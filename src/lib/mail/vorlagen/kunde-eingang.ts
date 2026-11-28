@@ -5,7 +5,8 @@
  * Bewusst nur die Bestätigung des Eingangs, keine Annahme des Vertrags. Die
  * Vertragsbestätigung mit AGB und Widerrufsbelehrung kommt als eigene Vorlage
  * (`vertragsbestaetigung`) nach Zahlung bzw. Vertragsschluss hinzu.
- * Kein Freitext aus dem Formular außer dem streng geprüften Namen.
+ * Kein Freitext aus dem Formular außer dem streng geprüften Namen. Projektanfragen nennen ihre Auswahlwerte, Zahlen
+ * und Anhänge nach Art (B28-OBJEKT-01, `projektMailZeilen`), Freitext nur als „übermittelt“.
  */
 
 import {
@@ -20,6 +21,7 @@ import {
   restZahlartenText,
 } from '../../autoschluessel-anfrage';
 import { istEinsendung } from '../../einsenden/vorgang';
+import { PROJEKT_ANGABEN_TITEL, PROJEKT_FREITEXT_HINWEIS, projektMailZeilen } from '../../projektanfrage/mail';
 import { VERPACKUNG_HINWEIS, versandBezeichnung } from '../../versand/varianten';
 import { formatDateTime } from '../../format';
 import type { BusinessRecord } from '../../types';
@@ -170,6 +172,15 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
       art: 'felder',
       zeilen: [...felder, ...zahlungsZeilen(vorgang), ...(ort?.felder ?? []), ...(restZahlart ? [['Zahlart des Rests', restZahlart] as [string, string]] : [])],
     });
+  }
+  // Projektanfrage (B28-OBJEKT-01): alle technischen Wünsche und Anhänge, ohne Freitext.
+  const projekt = projektMailZeilen(vorgang);
+  if (projekt) {
+    bausteine.push(
+      { art: 'ueberschrift', text: PROJEKT_ANGABEN_TITEL },
+      { art: 'felder', zeilen: projekt },
+      { art: 'absatz', text: PROJEKT_FREITEXT_HINWEIS },
+    );
   }
   if (art === 'termin' && vorgang.quote?.mode === 'pruefung') {
     bausteine.push({

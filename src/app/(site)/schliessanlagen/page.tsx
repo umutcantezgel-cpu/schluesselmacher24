@@ -18,6 +18,7 @@ import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schl
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { ErweiterbareAnlage, SystemVergleich, systemReiter } from '@/components/schliessanlagen/system-erklaerung';
+import { AnlageBeispiele } from '@/components/schliessanlagen/anlage-beispiele';
 import { BereichIcon } from '@/components/visual/bereich-icon';
 import { IconEinsteckschloss } from '@/components/visual/icons/einsteckschloss';
 import type { IconProps } from '@/components/visual/icons/icon-base';
@@ -345,6 +346,17 @@ export default async function SchliessanlagenPage() {
               gefertigt.
             </p>
 
+            {/* Preisweg (B28-OBJEKT-01, Briefing S. 7): Zylinder mit Festpreis im Shop, ganze Anlage nur über die Projektanfrage */}
+            <Alert tone="info" title="Einzelner Zylinder oder ganze Anlage?" className="mt-6">
+              Einen einzelnen Zylinder, den Sie selbst konfigurieren, kaufen Sie zum Festpreis im Shop, zum
+              Beispiel den{' '}
+              <Link href="/bks-pz-88" className="font-semibold text-primary hover:underline">
+                BKS PZ 88
+              </Link>
+              . Eine vollständige Schließanlage planen wir über eine kostenlose Projektanfrage. Dafür gibt es
+              keinen Pauschalpreis: Sie bekommen ein Angebot zu Ihrem Schließplan.
+            </Alert>
+
             <dl className="mt-6">
               <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
                 {process.label}
@@ -457,6 +469,9 @@ export default async function SchliessanlagenPage() {
             })}
           </ol>
         </div>
+
+        {/* Drei Beispiele als Schema (B28-OBJEKT-01, Briefing S. 7) */}
+        <AnlageBeispiele className="mt-16" />
       </Section>
 
       {/* Kleine Vorhaben */}

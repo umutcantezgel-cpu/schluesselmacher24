@@ -381,13 +381,13 @@ export function pages(): PageContent[] {
     {
       route: 'elektronische-zutrittsloesungen/konfigurator',
       headline: 'Elektronische Zutrittslösung: Bedarf erfassen',
-      subline: 'Acht Fragen zu Objekt, Umfang, Medien und Berechtigungen.',
+      subline: 'Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen.',
       intro:
         'Wir klären, wie viele Türen und Nutzer es gibt, womit geöffnet werden soll und wie die '
         + 'Berechtigungen aussehen. Daraus entsteht ein passender Vorschlag.',
       title: 'Zutrittslösung: Bedarf erfassen',
       description:
-        'Acht Fragen zu Objekt, Umfang, Medien und Berechtigungen: Wir klären, wie viele Türen '
+        'Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen: Wir klären, wie viele Türen '
         + 'und Nutzer es gibt und womit geöffnet werden soll.',
       links: [
         ['/elektronische-zutrittsloesungen', 'Überblick über die Lösungen'],

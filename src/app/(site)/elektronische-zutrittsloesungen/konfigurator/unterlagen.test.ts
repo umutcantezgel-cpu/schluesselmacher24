@@ -27,28 +27,31 @@ describe('Unterlagen im Zutrittskonfigurator', () => {
     expect(unterlagen).toBeLessThan(zusammenfassung);
   });
 
-  it('zeigt Grundriss und Fotos in der Zusammenfassung, auch ohne Dateien', () => {
-    const ohne = buildAnswerSummary(daten).find((s) => s.title === '9. Unterlagen')?.rows ?? [];
+  it('zeigt Grundriss, Fotos und weitere Unterlagen in der Zusammenfassung, auch ohne Dateien', () => {
+    const ohne = buildAnswerSummary(daten).find((s) => s.title === '10. Unterlagen')?.rows ?? [];
     expect(ohne).toEqual([
       { label: 'Grundriss', value: 'Nicht hochgeladen' },
       { label: 'Fotos von Türen und Bestand', value: 'Nicht hochgeladen' },
+      { label: 'Weitere Unterlagen', value: 'Nicht hochgeladen' },
     ]);
-    const mit = buildAnswerSummary(daten, { grundriss: 1, fotos: 3 }).find((s) => s.title === '9. Unterlagen')?.rows ?? [];
+    const mit = buildAnswerSummary(daten, { grundriss: 1, fotos: 3, dokumente: 2 }).find((s) => s.title === '10. Unterlagen')?.rows ?? [];
     expect(mit).toEqual([
       { label: 'Grundriss', value: '1 Datei' },
       { label: 'Fotos von Türen und Bestand', value: '3 Dateien' },
+      { label: 'Weitere Unterlagen', value: '2 Dateien' },
     ]);
-    // Die acht Abfragen bleiben vollständig und in ihrer Reihenfolge davor.
+    // Die neun Abfragen (B28-OBJEKT-01: dazu „Besondere Türen“) bleiben vollständig und in ihrer Reihenfolge davor.
     expect(buildAnswerSummary(daten).map((s) => s.title)).toEqual([
       '1. Objekt',
       '2. Umfang',
-      '3. Identmedium',
+      '3. Gewünschte Lösung',
       '4. Verwaltung',
-      '5. Berechtigungen',
+      '5. Nutzung und Berechtigungen',
       '6. Standorte',
-      '7. Integration',
-      '8. Service',
-      '9. Unterlagen',
+      '7. Vorhandene Technik',
+      '8. Besondere Türen',
+      '9. Projektablauf',
+      '10. Unterlagen',
     ]);
   });
 
@@ -62,19 +65,23 @@ describe('Unterlagen im Zutrittskonfigurator', () => {
       { fileName: 'tuer.jpg', sizeBytes: 1000, mimeType: 'image/jpeg', category: 'objektfoto', storageKey: '12', uploadToken: 'x'.repeat(43) },
     ]);
     expect(zutrittUploads([], [])).toEqual([]);
+    expect(zutrittUploads([], [], [datei('d1', 'tuerliste.pdf', 'application/pdf')])).toEqual([
+      { fileName: 'tuerliste.pdf', sizeBytes: 1000, mimeType: 'application/pdf', category: 'dokument' },
+    ]);
   });
 
   it('sendet die Dateien statt einer leeren Liste und wartet auf laufende Uploads', () => {
     expect(QUELLE).not.toMatch(/uploads: \[\]/);
-    expect(QUELLE).toMatch(/uploads: zutrittUploads\(grundrisse, fotos\)/);
+    expect(QUELLE).toMatch(/uploads: zutrittUploads\(grundrisse, fotos, dokumente\)/);
     expect(QUELLE.indexOf('await uploadsAbwarten()')).toBeGreaterThan(-1);
     expect(QUELLE.indexOf('await uploadsAbwarten()')).toBeLessThan(QUELLE.indexOf('response = await submitRecord('));
   });
 
   it('fragt vor dem Verlassen nach, solange Dateien gewählt sind', () => {
-    expect(QUELLE).toMatch(/ungesichert=\{grundrisse\.length > 0 \|\| fotos\.length > 0\}/);
+    expect(QUELLE).toMatch(/ungesichert=\{grundrisse\.length > 0 \|\| fotos\.length > 0 \|\| dokumente\.length > 0\}/);
     expect(QUELLE).toMatch(/\bmitDateien\b/);
     expect(QUELLE).toMatch(/<PhotoUpload\s+category="grundriss"[\s\S]{0,900}allowDocuments/);
     expect(QUELLE).toMatch(/<PhotoUpload\s+category="objektfoto"/);
+    expect(QUELLE).toMatch(/<PhotoUpload\s+category="dokument"[\s\S]{0,900}allowDocuments/);
   });
 });

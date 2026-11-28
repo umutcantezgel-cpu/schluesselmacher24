@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getPageContent, getSettings } from '@/lib/data';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { Alert } from '@/components/ui/alert';
+import { ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -11,6 +12,7 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { ZutrittKonfigurator } from './zutritt-konfigurator';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
+import { WerOeffnetWas } from '@/components/zutritt/wer-oeffnet-was';
 
 const ROUTE = 'elektronische-zutrittsloesungen/konfigurator';
 
@@ -20,22 +22,23 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo.title ?? 'Zutrittslösung: Bedarf erfassen',
     description:
       page?.seo.description
-      ?? 'Acht Fragen zu Objekt, Umfang, Medien und Berechtigungen: Wir klären, wie viele Türen und Nutzer '
+      ?? 'Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen: Wir klären, wie viele Türen und Nutzer '
         + 'es gibt und womit geöffnet werden soll.',
     alternates: { canonical: `/${ROUTE}` },
   };
 }
 
-/* Acht Abfragen — die Reihenfolge entspricht der Reihenfolge im Konfigurator. */
+/* Neun Abfragen (B28-OBJEKT-01: dazu „Besondere Türen“) — die Reihenfolge entspricht der Reihenfolge im Konfigurator. */
 const QUESTIONS = [
   'Objekt',
   'Umfang und Erweiterung',
-  'Identmedium',
+  'Gewünschte Lösung',
   'Verwaltung',
-  'Berechtigungen',
+  'Nutzung und Berechtigungen',
   'Standorte',
-  'Integration',
-  'Service',
+  'Vorhandene Technik',
+  'Besondere Türen',
+  'Projektablauf und Service',
 ];
 
 const RELATED_LINKS = [
@@ -67,12 +70,17 @@ export default async function ZutrittKonfiguratorPage() {
         title={page?.headline ?? 'Zutrittskonfigurator'}
         lead={
           page?.subline
-          ?? 'Acht Fragen zu Ihrem Objekt. Am Ende sehen Sie alle Angaben noch einmal, bevor Sie '
-            + 'absenden.'
+          ?? 'Neun Fragen zu Ihrem Objekt. Am Ende sehen Sie alle Angaben noch einmal, bevor Sie '
+            + 'kostenlos anfragen.'
         }
         crumbs={crumbs}
+        actions={
+          <ButtonLink href="#anfrage" size="lg" pfeil>
+            Kostenlos anfragen
+          </ButtonLink>
+        }
       >
-        {/* Die acht Abfragen als Stückliste: Mono-Nummer und Name, Haarlinien statt Kreise */}
+        {/* Die neun Abfragen als Stückliste: Mono-Nummer und Name, Haarlinien statt Kreise */}
         <ol className="grid gap-x-8 border-b border-border sm:grid-cols-2">
           {QUESTIONS.map((question, index) => (
             <li
@@ -86,14 +94,18 @@ export default async function ZutrittKonfiguratorPage() {
             </li>
           ))}
         </ol>
-        {/* Freiwilliger Schritt nach den acht Fragen (FA-QA-04C). */}
+        {/* Freiwilliger Schritt nach den neun Fragen (FA-QA-04C). */}
         <p className="mt-3 text-small text-foreground-muted">
-          Zum Schluss können Sie freiwillig einen Grundriss und Fotos Ihrer Türen hochladen.
+          Fotos der Türen laden Sie bei den besonderen Türen hoch, zum Schluss freiwillig einen Grundriss und
+          weitere Unterlagen.
         </p>
       </PageHeader>
 
-      <Section tight>
+      <Section tight id="anfrage">
         <div className="mx-auto max-w-3xl">
+          {/* Kundenerklärung oben (B28-OBJEKT-01, Briefing S. 13) */}
+          <WerOeffnetWas className="mb-6" />
+
           <Alert tone="info" title="Was Sie hier bekommen und was nicht" className="mb-8">
             <p>
               {process.hint} Preise nennen wir erst, wenn wir die Türsituation kennen: Sie hängen

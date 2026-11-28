@@ -13,6 +13,8 @@ import { variantenAus } from '@/lib/versand/varianten';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
 import { storageStatus } from '@/lib/integrations';
 import { PLANER_QUELLE, SCHNAPPSCHUSS_FELD, planerVorgang } from '@/lib/konfigurator/vorgang';
+import { SCHLIESSANLAGE_QUELLE, schliessanlageVorgang } from '@/lib/projektanfrage/schliessanlage';
+import { ZUTRITT_QUELLE, zutrittVorgang } from '@/lib/projektanfrage/zutritt';
 import { bewerbungPruefen, bewerbungZusammenfassung, type PartnerBewerbung } from '@/lib/partner/bewerbungsformular';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
 import { anfrageZusammenfassung } from '@/lib/server/autoschluessel-buchung';
@@ -357,6 +359,33 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
   } else if (SCHNAPPSCHUSS_FELD in payload) {
     payload = { ...payload };
     delete payload[SCHNAPPSCHUSS_FELD];
+  }
+
+  // Projektanfragen aus den Konfiguratoren für mechanische Schließanlagen und elektronische Zutrittslösungen
+  // (B28-OBJEKT-01): Der Server prüft jede Angabe mit den Regeln des Konfigurators (Auswahl nur aus den Listen,
+  // Pflichtangaben je Schritt, Zylindertypen aus dem Katalog) und baut Daten und Zusammenfassung selbst; die
+  // Zusammenfassung aus dem Browser fällt weg. Ein Projekt in diesen Bereichen ohne bekannte Quelle lehnt er ab.
+  const projektQuelle = payload.quelle === SCHLIESSANLAGE_QUELLE || payload.quelle === ZUTRITT_QUELLE;
+  const projektBereich = data.area === 'schliessanlagen' || data.area === 'elektronische-zutrittsloesungen';
+  if (projektQuelle || (data.kind === 'projekt' && projektBereich && payload.quelle !== PLANER_QUELLE)) {
+    if (data.kind !== 'projekt' || data.process !== 'projektkonfigurator') {
+      return { ok: false, notices: [], error: INVALID_INPUT };
+    }
+    let vorgang: { ok: true; payload: Record<string, unknown>; summary: SummarySection[] } | { ok: false };
+    if (data.area === 'schliessanlagen' && payload.quelle === SCHLIESSANLAGE_QUELLE) {
+      const katalog = await getCollection('cylinderCatalog');
+      const doorTypes = katalog.forms.filter((form) => form.active).map((form) => ({ id: form.id, label: form.label }));
+      vorgang = schliessanlageVorgang(payload, { contact: data.contact, doorTypes, uploads });
+    } else if (data.area === 'elektronische-zutrittsloesungen' && payload.quelle === ZUTRITT_QUELLE) {
+      vorgang = zutrittVorgang(payload, { contact: data.contact, uploads });
+    } else {
+      vorgang = { ok: false };
+    }
+    if (!vorgang.ok) {
+      return { ok: false, notices: [], error: INVALID_INPUT };
+    }
+    payload = vorgang.payload;
+    summary = vorgang.summary;
   }
 
   // Anfrage aus dem Konfigurator eines Zylindersystems (B28-MAGTEC-01): Solange die Preise nicht freigegeben

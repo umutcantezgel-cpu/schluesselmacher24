@@ -12,6 +12,7 @@ import { ArtikelKarte } from '../artikel/artikel-liste';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
+import { WerOeffnetWas } from '@/components/zutritt/wer-oeffnet-was';
 import { ButtonLink } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
@@ -357,7 +358,7 @@ const RELATED_LINKS = [
   {
     href: '/elektronische-zutrittsloesungen/konfigurator',
     label: 'Zutrittskonfigurator',
-    description: 'Acht Fragen zu Ihrem Objekt. Daraus erstellen wir das Angebot.',
+    description: 'Neun Fragen zu Ihrem Objekt, die Anfrage ist kostenlos. Daraus erstellen wir das Angebot.',
   },
   {
     href: '/schliessanlagen',
@@ -439,7 +440,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
         }
         actions={
           <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil>
-            Bedarf erfassen
+            Kostenlos anfragen
           </ButtonLink>
         }
       />
@@ -467,6 +468,9 @@ export default async function ElektronischeZutrittsloesungenPage() {
               </p>
               <p className="mt-1 text-small text-foreground-muted">{process.hint}</p>
             </div>
+
+            {/* Kundenerklärung oben (B28-OBJEKT-01, Briefing S. 13) */}
+            <WerOeffnetWas className="mt-6" />
           </div>
 
           <div className="lg:col-span-5">
@@ -691,7 +695,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
               nummer={nr(3)}
               eyebrow="So läuft Ihr Auftrag ab"
               title="Vom Bedarf zum Angebot"
-              lead="Der Konfigurator stellt acht Fragen zu Ihrem Objekt. Sie können jederzeit unterbrechen. Ihre Angaben bleiben im Browser gespeichert; hochgeladene Dateien wählen Sie danach neu aus."
+              lead="Der Konfigurator stellt neun Fragen zu Ihrem Objekt. Sie können jederzeit unterbrechen. Ihre Angaben bleiben im Browser gespeichert; hochgeladene Dateien wählen Sie danach neu aus."
             />
 
             {/* Ablauf aus den Rubrikdaten (G-10, G-11) */}
@@ -699,7 +703,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
             <div className="mt-7">
               <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil>
-                Bedarf erfassen
+                Kostenlos anfragen
               </ButtonLink>
             </div>
           </div>
