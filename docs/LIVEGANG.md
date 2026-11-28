@@ -135,7 +135,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
    - Prüfung der Pflichtvariablen (bricht mit klarer Meldung ab, wenn etwas fehlt; ganz ohne Datenbank baut nur das Schaufenster, siehe oben)
    - Migrationen, Seed (Firmendaten, Preise, Inhalte)
    - Anlage des ersten Backend-Zugangs
-   - Livegang-Prüfung (bricht ab, wenn Firmendaten oder Rechtsseiten noch Platzhalter enthalten)
+   - Livegang-Prüfung (bricht ab, wenn Firmendaten oder Rechtsseiten noch Platzhalter enthalten oder gepflegte Inhalte Test-, Alt- oder fremde Kontaktdaten tragen; jede Fundstelle steht mit Pfad im Admin im Build-Log, siehe `docs/betrieb/admin-alltag.md`, Abschnitt 13)
    - `next build`
 2. `https://schluesselmacher24.de/admin` mit `SEED_ADMIN_EMAIL` und `SEED_ADMIN_PASSWORD` anmelden und **sofort das Passwort ändern**.
 3. **Verwaltung → Einstellungen**:

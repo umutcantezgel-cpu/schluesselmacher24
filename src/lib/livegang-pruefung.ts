@@ -574,7 +574,7 @@ export const GEPRUEFTE_SAMMLUNGEN = [
   'fahrzeugmarken', 'fahrzeugreihen', 'umbau-beispiele', 'autoschluessel-leistungen', 'preisregeln', 'preisgruppen',
 ] as const satisfies readonly CollectionSlug[];
 
-export const GEPRUEFTE_GLOBALS = ['einstellungen', 'zylinderkatalog', 'zylindersysteme', 'richtwerte'] as const satisfies readonly GlobalSlug[];
+export const GEPRUEFTE_GLOBALS = ['einstellungen', 'zylinderkatalog', 'zylindersysteme', 'richtwerte', 'systemerklaerungen'] as const satisfies readonly GlobalSlug[];
 
 /** Sammlungen, die die Prüfung bewusst nicht liest, je mit Grund. */
 export const NICHT_GEPRUEFT: Readonly<Record<string, string>> = {
