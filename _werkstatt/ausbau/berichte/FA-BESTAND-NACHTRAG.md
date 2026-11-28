@@ -1,0 +1,103 @@
+# FA-BESTAND-NACHTRAG · Gegenprüfung der Zeilen mit abgenommenen Paketen
+
+Stand 29.11.2026. Grundlage: `berichte/FA-BESTAND.md`, Tabelle „Alle Anforderungen“, Urteile teilweise und fehlt.
+
+Verfahren: Geprüft wurden alle Zeilen mit Urteil teilweise oder fehlt, deren Paket abgenommen ist (Abschnitt „Abnahme“ im Paketbericht oder Status abgenommen bzw. committet in `FA-PLAN.md`). Je Zeile wurde die Lücke im heutigen Code, in `content/` und `scripts/` gesucht und mit Datei und Zeile belegt; der Abnahmebericht allein genügte nicht. Im Zweifel blieb das alte Urteil, bzw. die Zeile steht als „unklar“ mit Grund.
+
+Zählung: geprüfte Zeilen 82 · jetzt erfuellt 58 · weiter teilweise 6 · weiter fehlt 0 · wartet auf Menschen 17 · unklar 1.
+
+Nicht geprüft: die übrigen 46 Zeilen mit Urteil teilweise oder fehlt. 36 haben im Paket-Feld „keines“. 10 nennen ein Paket, das nicht abgenommen ist: FA-INHALT-04 (FA-20-01, -02, -03, -07; FA-25-14), FA-INHALT-04B (FA-20-04, -06) und FA-SEO-01D (FA-22-44, FA-22-45, FA-25-06).
+
+Hinweis an den Orchestrator (nicht geprüft, Paket-Feld „keines“): Nach den Berichten dürften FA-QA-04A und FA-QA-04B die Zeilen FA-26-01, FA-26-02 und FA-26-04 geschlossen haben, FA-QA-04C den Upload-Schritt im Zutritt-Konfigurator (FA-27-10). Das sollte mit einem eigenen Lauf belegt werden.
+
+Pfade sind relativ zum Repo `/home/user/schluesselmacher24`.
+
+| Kennung | altes Urteil | neues Urteil | Beleg oder was fehlt | Paket |
+|---|---|---|---|---|
+| FA-07-01 | teilweise | jetzt erfuellt | `src/payload/hooks/partner-bewerbung.ts:134` (bewerbungUebernehmen), eingehängt in `src/payload/collections/Partnerbetriebe.ts:72`; Zuordnung der Felder `src/lib/partner/bewerbungsformular.ts:267-296` | FA-PLATTFORM-01 |
+| FA-07-02 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:32-42` (genau neun Leistungen), `:77-81` (Auftragsarten am Partnerbetrieb); `src/lib/partner/gewinnung.ts:83` (nur Autoschlüssel und Fahrzeugschlüssel) | FA-PLATTFORM-01 |
+| FA-07-03 | teilweise | wartet auf Menschen | Prüfliste `src/lib/partner/pruefliste.ts:18-23, 114-124`; Vorlage „Ihr ausführender Betrieb“ `src/lib/mail/nachricht-vorlagen.ts:52-56`. Offen: Frage, wer Vertragspartner ist (Anwalt, MA-29); Versand bisher nur bei Abrechnung A außerhalb des Partnerwegs (Abnahme 01B) | FA-PLATTFORM-01B |
+| FA-07-04 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:33` (Autoschlüssel nachmachen), Auftragsart über `AUFTRAGSART_OPTIONEN` `:77-81` | FA-PLATTFORM-01 |
+| FA-07-05 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:34` (Programmierung und Anlernen) | FA-PLATTFORM-01 |
+| FA-07-06 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:35` (Schlüsselverlust) | FA-PLATTFORM-01 |
+| FA-07-07 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:36` (Keyless und Smart Key) | FA-PLATTFORM-01 |
+| FA-07-08 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:37` (Transponder) | FA-PLATTFORM-01 |
+| FA-07-09 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:38` (Funk) | FA-PLATTFORM-01 |
+| FA-07-10 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:39` (Fahrzeugöffnung im Zusammenhang mit Autoschlüsseln); Türöffnungen ausdrücklich ausgeschlossen `gewinnung.ts:83` | FA-PLATTFORM-01 |
+| FA-07-11 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:40` (Reparaturen und Gehäuse) | FA-PLATTFORM-01 |
+| FA-07-12 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:41` (Motorrad und weitere, mit Zusatz „Sofern der Partner dies anbietet“, Wortlaut des Inhabers). Welche Betriebe das anbieten, ist Pflege der Betriebsdaten | FA-PLATTFORM-01 |
+| FA-07-13 | teilweise | jetzt erfuellt | `src/payload/collections/Partnerbetriebe.ts:39-44` (je Prüfpunkt Häkchen, Datum, Prüfer, Notiz), `:280-289` (Gewerbe, Identität, fachliche Eignung). Die Notiz dient als Verweis auf den Nachweis | FA-PLATTFORM-01B |
+| FA-07-14 | teilweise | jetzt erfuellt | `src/payload/collections/Partnerbetriebe.ts:270-277` (Fahrzeugabdeckung), Prüfpunkt `src/lib/partner/pruefliste.ts:20` | FA-PLATTFORM-01 |
+| FA-07-15 | teilweise | jetzt erfuellt | `src/payload/collections/Partnerbetriebe.ts:255-266` (Geräte: Art, Hersteller, Typ), Prüfpunkt `pruefliste.ts:21` (Ausstattung) | FA-PLATTFORM-01 |
+| FA-07-16 | teilweise | jetzt erfuellt | `src/lib/partner/bewerbungsformular.ts:16` (MAX_RADIUS_KM 300, im Admin übernommen `Partnerbetriebe.ts:167`), `:74-84` (PLZ-Prüfung), `:125-158` (bewerbungPruefen, aufgerufen in `src/lib/actions/records.ts:285`); mobiler Einsatz `Partnerbetriebe.ts:248` | FA-PLATTFORM-01 |
+| FA-07-17 | fehlt | jetzt erfuellt | `src/payload/collections/Partnerbetriebe.ts:325-352` (Besuch: Datum, Prüfer, Ergebnis, Notiz, Fotos, nicht möglich); Freischaltung nur mit Besuch `src/lib/partner/pruefliste.ts:117-123`, `src/lib/partner/bewerbung.ts:55-71`. Den Besuch selbst leistet der Betrieb | FA-PLATTFORM-01B |
+| FA-07-18 | teilweise | wartet auf Menschen | Qualitätsstandard als Prüfpunkt `pruefliste.ts:124`; Datei oder Vertragsverweis `Partnerbetriebe.ts:401-414`. Offen: Vertragstext vom Anwalt, zehn Platzhalter in `src/lib/pdf/partnervertrag.ts` (MA-29) | FA-PLATTFORM-01B |
+| FA-07-19 | teilweise | jetzt erfuellt | Stand „gesperrt“ mit Grund `src/lib/partner/bewerbung.ts:18, 30, 82, 108`; Sperre mit Grund, seit und von `Partnerbetriebe.ts:381-395`; Warnung am Vorgang `src/lib/partner/lead-verlauf.ts:113-116` | FA-PLATTFORM-01B |
+| FA-08-09 | teilweise | jetzt erfuellt | `src/lib/partner/bewerbungsformular.ts:74-84, 136-145` (PLZ, Muster, Einsatzgebiet), serverseitig `src/lib/actions/records.ts:285` | FA-PLATTFORM-01 |
+| FA-08-10 | teilweise | jetzt erfuellt | `src/lib/partner/leistungen.ts:31-42` (nur die neun wählbar); Formular `src/app/(site)/partner-werden/partner-formular.tsx:475-489` | FA-PLATTFORM-01 |
+| FA-08-11 | teilweise | jetzt erfuellt | `src/payload/collections/Partnerbetriebe.ts:255-266` (Gerätefelder Art, Hersteller, Typ) | FA-PLATTFORM-01 |
+| FA-08-12 | fehlt | jetzt erfuellt | `src/payload/collections/Partnerbetriebe.ts:233-250` (Werkstatt: vorhanden, Anschrift, mobil); Pflichtschritt mit Anschrift laut Abnahme 01 | FA-PLATTFORM-01 |
+| FA-08-13 | teilweise | jetzt erfuellt | Radius serverseitig `bewerbungsformular.ts:142-145` (ganze Zahl 1 bis 300), gleiche Grenze am Partnerbetrieb `Partnerbetriebe.ts:167`; Region zählt erst mit abgehaktem Prüfpunkt `src/lib/partner/region.ts:68` | FA-PLATTFORM-01 |
+| FA-08-14 | teilweise | jetzt erfuellt | `src/payload/collections/Partnerbetriebe.ts:270-277` (Jahre, Schwerpunkte, Fahrzeugabdeckung) | FA-PLATTFORM-01 |
+| FA-08-16 | teilweise | jetzt erfuellt | Abdeckung über PLZ, Umkreis, Ort und Landkreis `src/lib/partner/region.ts:68, 174-197` (deckendePartner), `src/lib/orte/abfrage.ts:67`; Zuweisung mit Prüfung `src/payload/hooks/auftragsweg.ts:126-151`; Besuch als Bedingung `pruefliste.ts:117-123`. Der Vor-Ort-Besuch je Betrieb ist Aufgabe des Betriebs | FA-PLATTFORM-01B |
+| FA-08-17 | teilweise | jetzt erfuellt | Filter „wartet auf Zuordnung“ `src/lib/partner/lead-verlauf.ts:146`, `src/payload/collections/Vorgaenge.ts:191`, `src/payload/components/ZuordnungFilter.tsx`; Lead-Übersicht am Partner `src/payload/collections/Partnerbetriebe.ts:459-478` | FA-PLATTFORM-01B |
+| FA-09-01 | fehlt | jetzt erfuellt | `src/payload/collections/Orte.ts:33-102` (Name, Kreis, PLZ des Verwaltungssitzes, Gemeindeschlüssel); `src/payload/collections/Einsatzgebiete.ts:105-152` (Gemeindeschlüssel, Priorität, Suchvolumen, Fahrzeitminuten, Partnerregion) | FA-PLATTFORM-03, FA-PLATTFORM-03B |
+| FA-09-02 | teilweise | jetzt erfuellt | `content/orte/gemeinden.json` (10.751 Gemeinden), `kreise.json` (400), `postleitzahlen.json` (8.282), `LIZENZ.md`; Import `scripts/orte-import.mjs`. Die Lizenzbestätigung steht im Bericht, ist kein Code-Befund | FA-PLATTFORM-03 |
+| FA-09-03 | fehlt | jetzt erfuellt | `content/orte/gemeinden.json`; Import `scripts/orte-import.mjs`; Gemeindeschlüssel eindeutig `src/payload/collections/Orte.ts:56-60` | FA-PLATTFORM-03 |
+| FA-09-04 | teilweise | jetzt erfuellt | `src/lib/data/index.ts:242-254` (getCities liefert nach Priorität), `src/lib/orte/ortsseiten.ts:82-85` (Ordnung), `src/app/(site)/standorte/page.tsx:14-17` (Übersicht nutzt getCities); Partnerregion `Einsatzgebiete.ts:152` | FA-PLATTFORM-03, FA-PLATTFORM-03B |
+| FA-09-05 | teilweise | jetzt erfuellt | `src/lib/rechtliches/indexierung.ts:14-30` (Substanzregel: eigener Text, Mindestlänge 160 Zeichen, keine Textgleichheit, Gemeindebezug, Leistungsweg), `:98-100` (stadtIndexierbar nur ohne Gründe) | FA-PLATTFORM-03B |
+| FA-09-06 | teilweise | jetzt erfuellt | `src/lib/orte/ortsseiten.ts:162` (kontaktweg je Lage), `:200` (partnerbezug); `src/app/(site)/standorte/[city]/page.tsx:66-69` | FA-PLATTFORM-03B |
+| FA-09-07 | teilweise | jetzt erfuellt | `scripts/orte-import.mjs:702 ff.` (Abgleich über Gemeindeschlüssel), `:849-853` (Zugänge, Abgänge, Umbenennungen); `src/lib/orte/uebernahme-lauf.ts`; Test `src/lib/orte/uebernahme.db.test.ts:53` | FA-PLATTFORM-03 |
+| FA-09-08 | teilweise | jetzt erfuellt | Schlüssel eindeutig `src/payload/collections/Orte.ts:56-60`; Volllauf `src/lib/orte/uebernahme.db.test.ts:53`; Build-Zeit gemessen, 72 s (`berichte/FA-PLATTFORM-03B.md:121`) | FA-PLATTFORM-03 |
+| FA-AA-01 | fehlt | jetzt erfuellt | `content/orte/prioritaet.json` (348 Einträge mit Gemeindeschlüssel und Zuordnung); Priorität `Einsatzgebiete.ts:117`; Ansicht „Prioritätsorte“ `src/lib/orte/ortsseiten.ts:263-279`. Die Bestätigung der Reihenfolge durch den Inhaber liegt beim Bericht | FA-PLATTFORM-03, FA-PLATTFORM-03B |
+| FA-AA-02 | teilweise | jetzt erfuellt | wie FA-09-02: `content/orte/` mit amtlicher Basis (Gemeindeverzeichnis) | FA-PLATTFORM-03 |
+| FA-AA-03 | teilweise | jetzt erfuellt | Substanzregel `src/lib/rechtliches/indexierung.ts:14-30`; Lage und Gründe im Admin `src/payload/components/Ortsseiten.tsx:142` | FA-PLATTFORM-03B |
+| FA-AA-04 | teilweise | jetzt erfuellt | `scripts/orte-import.mjs` (schreibt `content/orte/`, achtstelliger Schlüssel, Abgleich); `src/lib/orte/uebernahme.ts` und Test `uebernahme.db.test.ts:53` (Stapel, Volllauf) | FA-PLATTFORM-03 |
+| FA-AA-05 | fehlt | jetzt erfuellt | Felder `Einsatzgebiete.ts:117, 136, 143, 152`; Auswertung `src/lib/orte/ortsseiten.ts:222` (Vorgänge je Gemeinde, nicht je PLZ), Ansicht `:263`. Suchvolumen und Fahrzeitwerte pflegt der Betrieb | FA-PLATTFORM-03B |
+| FA-AA-06 | teilweise | jetzt erfuellt | Leistungsweg in `src/lib/rechtliches/indexierung.ts:19-22`, Partnerdeckung `src/lib/orte/ortsseiten.ts:65` | FA-PLATTFORM-03B |
+| FA-AA-07 | fehlt | jetzt erfuellt | `content/orte/kreise.json`, `postleitzahlen.json` (Gemeindeschlüssel nur wo eindeutig); PLZ-Auskunft `src/lib/orte/abfrage.ts:67`; Kreis am Ort `src/payload/collections/Orte.ts:77-88` | FA-PLATTFORM-03, FA-PLATTFORM-03B |
+| FA-AA-08 | teilweise | jetzt erfuellt | Schlüssel und Adresse eindeutig `src/payload/collections/Orte.ts:56-70`; Zusatz bei Dubletten `scripts/orte-import.mjs:242-267` (slugsVergeben); Test `scripts/orte-import.test.ts:214-224`; Zuordnung ähnlicher Namen in `prioritaet.json` (Feld zuordnung) | FA-PLATTFORM-03 |
+| FA-AA-09 | fehlt | jetzt erfuellt | `content/orte/prioritaet.json` mit allen 348 Einträgen, vorher nur Wetzlar. Redaktionelle Texte je Ort bleiben Aufgabe des Betriebs (`docs/betrieb/orte-pflegen.md`) | FA-PLATTFORM-03 |
+| FA-AB-05 | teilweise | jetzt erfuellt | `src/app/(site)/standorte/quellenvermerk.tsx`; eingebunden in `standorte/page.tsx` und `standorte/[city]/page.tsx`; Volltext `content/orte/LIZENZ.md` | FA-PLATTFORM-03, FA-PLATTFORM-03B |
+| FA-12-04 | teilweise | wartet auf Menschen | Tutorial-Datensatz `content/tutorials.json` (zehn Themen), Videofeld `src/payload/collections/Tutorials.ts:86-141`, Bild je Schritt `Tutorials.ts:73-85`. Offen: Video (MA-60), echte Fotos (MA-05) | FA-INHALT-01 |
+| FA-14-04 | teilweise | wartet auf Menschen | Pflichtfrage Leistung `src/app/(site)/autoschluessel/gehaeuse/anfrage/anfrage-formular.tsx:121, 211`, Vorbelegung über `?leistung=` `:87`. Offen: eigener Einsendeweg mit Begleitschein nach Freigabe mit Zahlungslink (MA-27) | FA-SHOP-02C |
+| FA-21-01 | fehlt | jetzt erfuellt | Rubrik mit zehn Themen `content/tutorials.json`, Sammlung `src/payload/collections/Tutorials.ts`, Seiten unter `src/app/(site)/tutorials` | FA-INHALT-01 |
+| FA-21-02 | fehlt | wartet auf Menschen | Einbettungsbaustein `src/components/tutorial/tutorial-inhalt.tsx`, `video-rahmen.tsx:16` (youtube-nocookie erst nach Klick), wirkt nur mit `SM24_VIDEOS=an`. Offen: Prüfung des Anwalts (MA-63), Videos (MA-60) | FA-INHALT-01B |
+| FA-21-03 | teilweise | wartet auf Menschen | Tutorial 1 mit sieben Schritten in `content/tutorials.json`. Offen: Video (MA-60), Schrittfotos (MA-05) | FA-INHALT-01 |
+| FA-21-04 | teilweise | wartet auf Menschen | Tutorial 2 „Wie fotografiere ich einen Autoschlüssel richtig?“ (sechs Schritte, nennt Klappschlüssel). Offen: Video (MA-60) | FA-INHALT-01 |
+| FA-21-05 | teilweise | wartet auf Menschen | Tutorial 3 „Wo finde ich die benötigten Angaben im Fahrzeugschein?“ (drei Schritte). Offen: Video (MA-60), fachliche Prüfung der Fundstelle | FA-INHALT-01 |
+| FA-21-06 | teilweise | weiter teilweise | Tutorial 4 „Wie funktioniert Schlüssel nach Code?“ vorhanden, nennt die Codelinien nicht (kein Treffer in `content/tutorials.json`). Fehlt: Verweis auf die Codelinien; Video (MA-60) | FA-INHALT-01 |
+| FA-21-07 | teilweise | wartet auf Menschen | Tutorial 5 „Wie sende ich meinen Schlüssel ein?“ (fünf Schritte). Offen: Video (MA-60), Versandkosten und Versicherung (MA-18) | FA-INHALT-01 |
+| FA-21-08 | teilweise | wartet auf Menschen | Tutorial 6 „Wie messe ich einen Profilzylinder?“ (vier Schritte). Offen: Video (MA-60), Messpunkte fachlich prüfen | FA-INHALT-01 |
+| FA-21-09 | teilweise | wartet auf Menschen | Tutorial 7 „Was ist die Not- und Gefahrenfunktion?“ (vier Schritte). Offen: Video (MA-60) | FA-INHALT-01 |
+| FA-21-10 | teilweise | wartet auf Menschen | Tutorial 8 „Was bedeutet gleichschließend?“ (vier Schritte). Offen: Video (MA-60) | FA-INHALT-01 |
+| FA-21-11 | teilweise | wartet auf Menschen | Tutorial 9 „Was ist HS und GHS?“ (vier Schritte). Offen: Video (MA-60) | FA-INHALT-01 |
+| FA-21-12 | teilweise | unklar | Tutorial 10 „Wie funktioniert ein Gehäuseumbau?“ (vier Schritte) ist vorhanden. Ob es veröffentlicht ist, belegt der Bestand nicht; MA-60 nennt zwei Entwürfe. Grund der Unklarheit: Zuordnung der Entwürfe zu den Themen | FA-INHALT-01 |
+| FA-21-13 | fehlt | jetzt erfuellt | Videofeld mit Kennung, Titel, Dauer, Datum, Vorschaubild und Transkript `src/payload/collections/Tutorials.ts:86-141`. Die Videos selbst liefert MA-60 | FA-INHALT-01B |
+| FA-21-14 | fehlt | wartet auf Menschen | Videofeld und Einbettung nach Zustimmung `src/components/tutorial/video-rahmen.tsx`, Schalter `SM24_VIDEOS`; Einwilligung im Bereich `src/app/(site)/rechtliches/cookie-einstellungen/page.tsx`. Offen: Rechtsprüfung und Freigabe (MA-63) | FA-INHALT-01B |
+| FA-22-00 | teilweise | weiter teilweise | Canonical-Feld im Admin fehlt (kein Treffer in `src/payload`; `FA-PLAN.md`: FA-SEO-01 „Canonical-Feld im Admin offen“). Erledigt sind Videofeld (`Tutorials.ts:86`), Gehäusepflege (FA-SHOP-02C) und Partnerseiten (FA-PLATTFORM-02B) sowie das Testprotokoll je Rolle (`berichte/FA-QA-01-abnahme.md`, Abschnitt „Rechte je Rolle“) | FA-SEO-01D (Canonical, nicht abgenommen) |
+| FA-22-32 | fehlt | wartet auf Menschen | Videofeld `src/payload/collections/Tutorials.ts:86-141`, Zuordnung zu Seiten `Tutorials.ts:153` (erscheintAuf). Offen: Videos (MA-60), Freigabe der Einbettung (MA-63) | FA-INHALT-01 |
+| FA-22-40 | teilweise | jetzt erfuellt | Abdeckung über PLZ, Umkreis, Ort und Landkreis `src/lib/partner/region.ts:174-197` (deckendePartner), Auskunft `src/lib/orte/abdeckung.ts`; Regionen am Betrieb `Partnerbetriebe.ts:179` | FA-PLATTFORM-01B |
+| FA-22-41 | teilweise | jetzt erfuellt | Zuweisung nur mit abdeckendem Partner `src/payload/hooks/auftragsweg.ts:126-151`; Filter „wartet auf Zuordnung“ `src/payload/collections/Vorgaenge.ts:191`; Lead-Verlauf `src/lib/partner/lead-verlauf.ts:146` | FA-PLATTFORM-01B |
+| FA-26-06 | teilweise | jetzt erfuellt | Beispielzeichnungen je Upload-Feld `src/components/visual/generators/foto-beispiel.tsx`, Motive `src/lib/visual/motiv.ts` (Fahrzeugschein, Typenschild, Ersatznachweis, Gewerbeanmeldung, Schlüsselspitze; Bericht `berichte/FA-QA-04C.md`); Fotoanleitung als Tutorial am Fotoschritt (FA-INHALT-01B) | FA-INHALT-01B (Beleg FA-QA-04C) |
+| FA-26-09 | teilweise | weiter teilweise | Geräteprofile iPhone 13, iPad und Pixel 7 laufen als Chromium-Läufe (`berichte/FA-QA-01-abnahme.md`, Tabelle). Fehlt: WebKit (in der Umgebung nicht installiert), echte Geräte durch einen Menschen (M-07 laut `berichte/FA-QA-02.md`) | FA-QA-01 |
+| FA-27-01 | teilweise | jetzt erfuellt | `werkzeuge/pflichttests.mjs`; Pflichtläufe P-01 bis P-18 mit Protokollen in `protokolle/pflichttests/` (`berichte/FA-QA-01-abnahme.md`) | FA-QA-01 |
+| FA-27-02 | teilweise | jetzt erfuellt | P-01 bis „Termin bestätigt“ (SM24-T-2026-0001) im Browser bis zum Admin. Anzahlung ist Attrappe, echte Zahlung offen (Mensch) | FA-QA-01 |
+| FA-27-03 | teilweise | jetzt erfuellt | P-02 bestanden (Motorrad und Kleinstfahrzeuge, vier Geräteprofile). MA-38 betrifft nur die Freigabe der Ersatznachweise | FA-QA-01 |
+| FA-27-04 | teilweise | jetzt erfuellt | P-03 (Warenkorb, Kasse, Admin): Bestellung im Admin „Bezahlt“ über den Testweg. Echte Zahlung bleibt Mensch | FA-QA-01 |
+| FA-27-05 | teilweise | wartet auf Menschen | P-04 teilweise: E-Mail nicht prüfbar, da kein Mailversand (`berichte/FA-QA-01-abnahme.md`). Offen: echte Mails über den Mailanbieter (Zugang beim Inhaber, keine MA-Nummer im Bestand) | FA-QA-01 |
+| FA-27-06 | teilweise | weiter teilweise | P-05: „Label“ ist das Begleitschein-PDF, das Versandlabel ist zurückgestellt (FA-SHOP-07). Offen: Versandkonto (MA-08), Versandvarianten (MA-50), Rückversand im Admin | FA-QA-01 |
+| FA-27-07 | teilweise | wartet auf Menschen | P-06 teilweise: keine Gehäuseartikel in der frischen Datenbank, Zahlung nicht prüfbar. Offen: Artikel (MA-67), Freigabe des Gehäuse-Vorgangs (MA-68) | FA-QA-01 |
+| FA-27-08 | teilweise | jetzt erfuellt | P-07 (Konfigurator mit Positionen, Warenkorb, Kasse, Admin); P-15 BKS bis zur Kasse | FA-QA-01 |
+| FA-27-09 | teilweise | jetzt erfuellt | P-08 Schließanlagen mit Uploads bis zum Admin | FA-QA-01 |
+| FA-27-11 | teilweise | jetzt erfuellt | P-10 Sicherheitstechnik mit Uploads bis zum Admin | FA-QA-01 |
+| FA-27-12 | teilweise | jetzt erfuellt | P-11 nach Befund B1 bestanden (Nachlauf, `berichte/FA-QA-01-abnahme.md`; Behebung `src/payload/hooks/partner-pruefung.ts`). Der Vertragstext bleibt bei FA-07-18 (MA-29) | FA-QA-01, FA-PLATTFORM-01B |
+| FA-27-13 | teilweise | weiter teilweise | P-12 bestanden (Admin, zwei Rollen). Nicht geprüft: Auszahlungsfreigabe; Kundennachricht nur als Knopf, Versand braucht den Mailanbieter (Tabelle „Rechte je Rolle“) | FA-QA-01 |
+| FA-27-14 | teilweise | weiter teilweise | Profile iPhone, iPad und Android nur in Chromium. WebKit fehlt in der Umgebung; Safari und echte Geräte prüft ein Mensch (M-07) | FA-QA-01 |
+| FA-27-15 | teilweise | jetzt erfuellt | Testläufe je Hauptprozess bis zum Admin mit Protokoll (`berichte/FA-QA-01-abnahme.md`); `reste.mjs` ohne Fund außer den bekannten Platzhaltern (Vertragstext MA-29, Anfahrt MA-52) | FA-QA-01 |
+| FA-27-16 | teilweise | jetzt erfuellt | Abnahmebogen mit 18 Läufen, Protokoll und Kontaktbogen je Lauf (`berichte/FA-QA-01-abnahme.md`, `bilder/abschluss/FA-QA-01/`). Offen: echte Testbestellung und Testanfrage im Livesystem (Mensch) | FA-QA-01 |
+
+## Abnahme durch den Orchestrator (29.11.2026, gegen 00:10 MEZ)
+- Leser Haiku mit Belegstelle je Zeile; Orchestrator: alle in den 58 Zeilen genannten Pfade existieren (maschinell geprüft), Stichprobe FA-09-04, FA-AA-05, FA-22-40 im Code nachgelesen und bestätigt. Sieben Zeilen aus Abschnitt 27 stützen sich auf die Testläufe (Protokolle P-xx.json), nicht auf eine Codestelle; das ist für Prüfanforderungen der richtige Beleg.
+- Übernommen in `FA-BESTAND.md` (Kopf) und in den Abnahmebogen (Abschnitt 6): erfüllt 282, teilweise 65, fehlt 5, davon 17 fertig und wartend auf den Inhaber. Die Zählung je Abschnitt nimmt die Tabelle „Alle Anforderungen“; FA-09-04 steht dort als „fehlt“ (im Nachtrag als „teilweise“ übernommen), daher 65 statt 64 teilweise.
+- Hinweis zu FA-26-01, -02, -04 und FA-27-10 (Paket „keines“, vermutlich durch FA-QA-04A bis C geschlossen): bleibt für eine eigene Nachprüfung vorgemerkt.

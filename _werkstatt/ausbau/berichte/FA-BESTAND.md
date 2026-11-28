@@ -2,6 +2,8 @@
 
 Geprüfter Stand: Commit df6a22b. Verfahren: je Abschnitt ein Leser (Haiku), jedes Urteil unabhängig gegengeprüft (Opus), nur lesend auf einer festen Kopie des Stands. Grundlage: `berichte/FA-ABGLEICH.md` vom 15.11.2026.
 
+Nachtrag 29.11.2026 (`berichte/FA-BESTAND-NACHTRAG.md`): 82 offene Zeilen mit inzwischen abgenommenem Paket nachgeprüft, 58 jetzt erfüllt, 17 fertig und wartend auf den Inhaber. Neuer Stand: erfüllt 282 · teilweise 65 · fehlt 5.
+
 Ergebnis: 352 Anforderungen beurteilt · erfüllt 224 · teilweise 112 · fehlt 16 · von der Gegenprüfung korrigiert 64 · Lücken ohne Paket 36.
 
 ## Lücken am Code, die kein offenes Paket deckt

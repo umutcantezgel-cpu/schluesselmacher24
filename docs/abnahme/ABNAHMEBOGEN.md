@@ -974,15 +974,15 @@ Ihre Vorgabe: „Keine Demo Daten, Platzhalter oder falsche Kontaktdaten dürfen
 
 ## 6. Stand aller Anforderungen
 
-Die Zahlen stammen aus dem Bestand vom 16.11.2026 (352 Anforderungen aus der Arbeitsanweisung). Dazu kommt, welche Pakete seither abgenommen wurden. Eine Zeile wird nur dann als „erfüllt“ gezählt, wenn sie im Bestand so beurteilt wurde. Seit dem 16.11. sind 81 offene Zeilen bei Paketen, die abgenommen wurden. Diese Zeilen sind noch nicht einzeln gegengeprüft. Sie bleiben deshalb teilweise oder fehlt.
+Die Zahlen stammen aus dem Bestand vom 16.11.2026 (352 Anforderungen aus der Arbeitsanweisung). Am 29.11.2026 wurden die 82 offenen Zeilen nachgeprüft, deren Paket inzwischen abgenommen ist: 58 davon sind jetzt erfüllt, jede mit einer Stelle im Code oder einem Testlauf als Beleg (`_werkstatt/ausbau/berichte/FA-BESTAND-NACHTRAG.md`). 17 Zeilen sind fertig gebaut und warten nur auf Sie, etwa auf Videos, Fotos oder die Prüfung durch den Anwalt. Sie stehen in der letzten Spalte und zählen noch als teilweise oder fehlt.
 
-| Abschnitt der Arbeitsanweisung | Zeilen | erfüllt | teilweise | fehlt | davon bei abgenommenen Paketen |
+| Abschnitt der Arbeitsanweisung | Zeilen | erfüllt | teilweise | fehlt | davon fertig, wartet auf Sie |
 |---|---|---|---|---|---|
 | 05 Autoschlüssel | 21 | 17 | 4 | 0 | 0 |
 | 06 Fahrzeugdaten | 20 | 16 | 4 | 0 | 0 |
-| 07 Partnernetz | 19 | 0 | 18 | 1 | 19 |
-| 08 Partnergewinnung | 17 | 9 | 7 | 1 | 8 |
-| 09 Orte | 8 | 0 | 5 | 3 | 8 |
+| 07 Partnernetz | 19 | 17 | 2 | 0 | 2 |
+| 08 Partnergewinnung | 17 | 17 | 0 | 0 | 0 |
+| 09 Orte | 8 | 8 | 0 | 0 | 0 |
 | 10 Shop | 12 | 7 | 5 | 0 | 0 |
 | 11 Schlüssel nach Code | 19 | 16 | 3 | 0 | 0 |
 | 12 Schlüssel nach Vorlage | 7 | 6 | 1 | 0 | 1 |
@@ -994,19 +994,19 @@ Die Zahlen stammen aus dem Bestand vom 16.11.2026 (352 Anforderungen aus der Arb
 | 18 Sicherheitstechnik | 15 | 15 | 0 | 0 | 0 |
 | 19 Hersteller | 6 | 6 | 0 | 0 | 0 |
 | 20 Bilder | 8 | 2 | 5 | 1 | 0 |
-| 21 Tutorials | 14 | 0 | 10 | 4 | 14 |
-| 22 Admin | 47 | 36 | 9 | 2 | 3 |
+| 21 Tutorials | 14 | 2 | 10 | 2 | 10 |
+| 22 Admin | 47 | 38 | 7 | 2 | 1 |
 | 25 Suche und Mobil | 24 | 19 | 5 | 0 | 0 |
-| 26 Bedienbarkeit | 9 | 4 | 5 | 0 | 2 |
-| 27 Prüfung | 17 | 0 | 17 | 0 | 15 |
-| Anhang A | 9 | 0 | 5 | 4 | 9 |
-| Anhang B | 5 | 3 | 2 | 0 | 1 |
-| **Gesamt** | **352** | **224** | **112** | **16** | **81** |
+| 26 Bedienbarkeit | 9 | 5 | 4 | 0 | 0 |
+| 27 Prüfung | 17 | 10 | 7 | 0 | 2 |
+| Anhang A | 9 | 9 | 0 | 0 | 0 |
+| Anhang B | 5 | 4 | 1 | 0 | 0 |
+| **Gesamt** | **352** | **282** | **65** | **5** | **17** |
 
 Hinweise zur Tabelle:
 
 - Die Abschnitt-Nummern stammen aus dem Bestand. Die Kurznamen sind aus den Paketnamen abgeleitet. Die genauen Überschriften stehen in der Arbeitsanweisung.
-- Die Zeile „Abschnitt 27 Prüfung“ ist der Teil, den dieser Bogen selbst belegt. Dort stehen 15 von 17 Zeilen bei abgenommenen Paketen. Sie bleiben „teilweise“, bis ein Mensch die Belege gesehen hat.
+- Die Zeile „Abschnitt 27 Prüfung“ ist der Teil, den dieser Bogen selbst belegt. Was nur ein Mensch prüfen kann (echte Zahlung, echte Mails, Safari auf echten Geräten), bleibt dort „teilweise“.
 - Die Abschnitte 23 (Erreichbarkeit) und 24 (Mail und Auftritt) haben im Bestand keine eigenen Zeilen. Ihr Stand ist in dieser Tabelle nicht gezählt. Offen bleiben die Mail-Einrichtung (MA-32) und die Terminzeiten (MA-30, MA-51). Das ist eine OFFENE FRAGE für die Nachprüfung.
 
 **Pakete aus dem Briefing vom 28.11. (Plan des Orchestrators):**
