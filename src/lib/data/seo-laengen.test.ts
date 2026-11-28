@@ -558,6 +558,12 @@ const RUECKFAELLE_B = [
   'autoschluessel/customizing',
   'motorradschluessel',
   'motorradschluessel/anfrage',
+  // Objektseiten der elektronischen Zutrittslösungen (B28-OBJEKT-02): ohne Eintrag in content/seo.json; hier gelten
+  // die Längen, die Breite und die Prüfung auf Dopplungen über alle Seiten.
+  'elektronische-zutrittsloesungen/hotels',
+  'elektronische-zutrittsloesungen/klinik-und-pflege',
+  'elektronische-zutrittsloesungen/behoerden-und-verwaltung',
+  'elektronische-zutrittsloesungen/gewerbe-und-betriebe',
 ];
 
 describe('Feste Metadaten und Rückfälle der übrigen Seiten (FA-SEO-01B)', () => {

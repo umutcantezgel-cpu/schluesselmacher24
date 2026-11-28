@@ -13,6 +13,10 @@ import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
 import { WerOeffnetWas } from '@/components/zutritt/wer-oeffnet-was';
+import { BueroBeispiel } from '@/components/zutritt/buero-beispiel';
+import { ObjektKarten } from '@/components/zutritt/objekt-seite';
+import { SystemeAbschnitt } from '@/components/zutritt/systeme-abschnitt';
+import { TOR_HINWEIS } from '@/components/zutritt/systeme';
 import { ButtonLink } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
@@ -346,6 +350,21 @@ const FALLBACK_FAQ = [
       + 'einer Verwaltungsstelle verbunden. Änderungen und Sperren wirken dann ohne Gang zur Tür.',
   },
   {
+    // Systeme und Quellen: src/components/zutritt/systeme.ts (B28-OBJEKT-02); ixalo pro und BKS | smart bewusst nicht.
+    question: 'Welche elektronischen Systeme planen Sie?',
+    answer:
+      'Zum Beispiel ixalo | SE und ixalo | RFID von BKS als elektronische Schließsysteme, BKSremote zur Nachrüstung per Funk, '
+      + 'den BKS KeyManager zur Verwaltung, GEMOS access für größere Gebäude und BKS | hotel für Hotels. Welches System '
+      + 'zu Ihrem Objekt passt, klären wir mit Ihren Angaben.',
+  },
+  {
+    // Wandleser laut Herstellerseite des ixalo-Wandlesers RFID (Abruf 28.11.2026); Garagentor dort nicht genannt.
+    question: 'Kann ein Garagentor über einen Wandleser geöffnet werden?',
+    answer:
+      'Ein Wandleser steuert laut Hersteller über Relais oder Schnittstellen zum Beispiel Rolltore, Schranken oder '
+      + `Türöffner an. ${TOR_HINWEIS}`,
+  },
+  {
     question: 'Was kostet eine elektronische Zutrittslösung?',
     answer:
       'Das hängt von der Zahl der Türen und Nutzer ab, von den Medien, der Art der Verwaltung und '
@@ -459,7 +478,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
             <p className="prose-sm24 mt-4 max-w-2xl">
               Hier finden Sie die elf Bausteine, aus denen sich eine solche Lösung zusammensetzt.
               Sie brauchen nicht alle. In vielen Objekten reichen zwei oder drei. Welche das sind,
-              klären wir mit Ihren Angaben aus dem Konfigurator.
+              klären wir mit Ihren Angaben aus dem Konfigurator. Danach folgen die elektronischen
+              Systeme und ein Beispiel aus einem Büro mit Garage.
             </p>
 
             <div className="mt-6 rounded-lg border border-border bg-surface-muted p-4">
@@ -485,6 +505,18 @@ export default async function ElektronischeZutrittsloesungenPage() {
               }}
             />
           </div>
+        </div>
+
+        {/* Objektseiten früh auf der Seite (B28-OBJEKT-02): je Objekt eine Seite und die Anfrage mit vorbelegter Objektart */}
+        <div className="mt-12">
+          <h2 id="objekte" className="text-title font-semibold text-foreground">
+            Lösungen nach Objekt
+          </h2>
+          <p className="mt-2 max-w-measure text-small text-foreground-muted">
+            Hotels, Klinik und Pflege, Behörden und Gewerbe: je eine Seite mit den Bereichen, einem Beispiel für die
+            Berechtigungen und den Systemen, die dort oft passen.
+          </p>
+          <ObjektKarten className="mt-6" />
         </div>
       </Section>
 
@@ -595,12 +627,18 @@ export default async function ElektronischeZutrittsloesungenPage() {
         </Alert>
       </Section>
 
+      {/* Elektronische Systeme je mit Anker, belegte Herstellerangaben mit Herkunft (B28-OBJEKT-02) */}
+      <SystemeAbschnitt nummer={nr(2)} />
+
+      {/* Beispiel Büro mit Haustür, Garage und Transponderverlust (Briefing S. 11) */}
+      <BueroBeispiel nummer={nr(3)} />
+
       {/* Mechanisch oder elektronisch */}
       <Section id="mechanisch-oder-elektronisch">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
-              nummer={nr(2)}
+              nummer={nr(4)}
               eyebrow="Entscheidungshilfe"
               title="Mechanisch, elektronisch oder beides"
               lead="Das hängt weniger vom Objekt ab als davon, wie oft sich ändert, wer hinein darf."
@@ -692,7 +730,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
             <SectionHeading
-              nummer={nr(3)}
+              nummer={nr(5)}
               eyebrow="So läuft Ihr Auftrag ab"
               title="Vom Bedarf zum Angebot"
               lead="Der Konfigurator stellt neun Fragen zu Ihrem Objekt. Sie können jederzeit unterbrechen. Ihre Angaben bleiben im Browser gespeichert; hochgeladene Dateien wählen Sie danach neu aus."
@@ -726,7 +764,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
       {/* Fragen */}
       <Section>
         <SectionHeading
-          nummer={nr(4)}
+          nummer={nr(6)}
           eyebrow="Häufige Fragen"
           title="Häufige Fragen zu elektronischen Zutrittslösungen"
         />
@@ -735,7 +773,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
       {/* Interne Verlinkung: Haarlinienliste, die ganze Zeile ist der Link */}
       <Section tone="muted" tight>
-        <SectionHeading nummer={nr(5)} eyebrow="Weiterlesen" title="Passende Bereiche" />
+        <SectionHeading nummer={nr(7)} eyebrow="Weiterlesen" title="Passende Bereiche" />
 
         <ul className="mt-8 border-t border-border">
           {passendeBereiche.map((link, index) => (
