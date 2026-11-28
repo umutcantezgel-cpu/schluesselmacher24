@@ -30,3 +30,11 @@ Stand: 2026-11-28 · Sitzung 5e517e4d · Plan: `B28-PLAN.md` Nr. 7.
 - Dieselbe Probe nach der Zusammenführung von B28-OBJEKT-02 wiederholen.
 - Schalter `scripts/schaufenster.json` auf `"aktiv": false`. Erst wenn der Nutzer den Livegang anweist und die Datenbank in Vercel gesetzt ist (Anleitung, Abschnitt „Schaufenster“).
 - Was nur mit echten Konten geht (Stripe-Testkarte, Mails, Dateiablage), deckt der Chrome-Prompt ab.
+
+## Teil 2 (Endstand 2851c6c, 28.11. gegen 21:20 MEZ)
+- **Build mit neuer, leerer Datenbank** `sm24_frisch_2`: alle Migrationen, Seed (13 Kategorien, 21 Rubriken, Global Zylindersysteme), erster Zugang, Livegang-Prüfung ohne Befund, `next build` 206/206.
+- **Browser** (iPhone 13 und Desktop 1366 px): 15 Seiten, je 200, ohne Konsolenfehler und ohne seitliches Überlaufen.
+  - Seiten: Startseite, `/shop`, `/elektronische-zutrittsloesungen`, die vier Objektseiten, Konfigurator mit `?objekt=hotel`, `/schliessanlagen`, `/schliessanlagen/konfigurator`, `/abus-magtec`, `/abus-magtec/gleichschliessend`, `/bks-pz-88`, `/autoschluessel/anfrage`, `/artikel`.
+- **Startseite:** 15 Kacheln, „Onlineshop“ an Platz 7.
+- **Nachzug B28-AUTO-01C** (f430755): Die Startseite und `/autoschluessel` zeigten neben der kostenlosen Anfrage „Anzahlung 49,90 €“; jetzt heißt es „Anzahlung bei Buchung“.
+- **Ergebnis:** Der Code ist „Deploy Ready“, soweit er ohne Konten prüfbar ist. Offen sind nur Schritte, die Konten oder Freigaben brauchen: Dienste nach `docs/LIVEGANG.md` (Chrome-Prompt), Schaufenster-Schalter aus nach dem ersten grünen Deploy, Livegang auf Anweisung des Nutzers, Freigaben der Inhaberin.
