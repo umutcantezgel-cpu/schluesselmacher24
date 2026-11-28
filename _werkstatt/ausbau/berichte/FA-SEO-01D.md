@@ -83,3 +83,8 @@ Im ersten DB-Lauf scheiterten 8 Tests in vier Dateien: `tutorials.db.test.ts` sp
 - Nach dem Livegang: in der Search Console unter „Seiten“ prüfen, welche canonical Google für eine Nebenseite wählt, sobald ein Eintrag gesetzt ist.
 
 === ENDE FA-SEO-01D · BEREIT ZUR RÜCKGABE ===
+
+## Abnahme durch den Orchestrator (29.11.2026, gegen 00:30 MEZ)
+- Migration gelesen: nur `ADD COLUMN IF NOT EXISTS` und im `down` `DROP COLUMN IF EXISTS` der 16 Spalten. Stichprobe der Seitenvorlagen: je eine Zeile `...seoAdresse(page?.seo, { canonical })` statt `alternates`, sonst unverändert. Übernommen als e545e3d.
+- Gemeinsamer Stand: Typprüfung, Lint, Unit 5553, DB 223 grün; Build mit neuer, leerer Datenbank `sm24_frisch_4`: Migrationen bis `20261128_224250_seo_canonical`, Livegang-Prüfung ohne Fund, 206/206 Seiten; Stichprobe im laufenden Server: canonical auf fünf Seiten je die eigene Adresse, Sitemap 154 Adressen (wie vorher). Datenbank gelöscht.
+- Offene Fragen: (1) Nachzug in `tutorials.db.test.ts` bestätigt; (2) berichtigter Satz in der Anleitung bestätigt; (3) noindex bei gesetztem Haken über `seoAdresse` ist gemeint (robots.txt und Umgebungssperre unberührt); (4) `llms.txt` und „Passt dazu“ ohne Zweitfassungen: vorgemerkt als kleiner Nachzug; (5) volle Prüfung gegen die Sitemap: nicht nötig, die Search Console zeigt eine falsche Canonical; (6) eigenes noindex mit Canonical: so lassen, noindex gewinnt; (7) bestätigt.
