@@ -23,7 +23,7 @@ import { defaults } from '@/lib/data/defaults';
 import { VERPACKUNG_HINWEIS } from '@/lib/versand/varianten';
 import { ART_FUER_KUNDEN, kundenErstattung, kundenSendung } from '@/lib/kundenstatus';
 import { zahlungsAnsicht } from '@/lib/zahlung/ansicht';
-import { neuBuchenHref } from '@/lib/zahlung/neu-buchen';
+import { neuBuchenWeg, type NeuBuchenWeg } from '@/lib/server/autoschluessel-buchung';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { PageHeader } from '@/components/layout/page-header';
@@ -143,6 +143,25 @@ function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: O
 }
 
 const erster = (wert: string | string[] | undefined) => (Array.isArray(wert) ? wert[0] : wert);
+
+/**
+ * „Termin neu buchen“ (B28-AUTO-01B): ein Link zur Buchung (Assistent bzw. Buchungsseite der Freigabe) oder,
+ * wenn der persönliche Link der Freigabe nicht mehr gilt, der Hinweis mit dem Weg zum Kontakt.
+ */
+function NeuBuchenVerweis({ weg }: { weg: NeuBuchenWeg }) {
+  return weg.art === 'link' ? (
+    <Link href={weg.href} className="font-semibold text-primary hover:underline">
+      Termin neu buchen
+    </Link>
+  ) : (
+    <>
+      {weg.text}{' '}
+      <Link href={weg.href} className="font-semibold text-primary hover:underline">
+        Kontakt aufnehmen
+      </Link>
+    </>
+  );
+}
 
 async function loadAuthorisedRecord(props: BestellungSeiteProps) {
   const [{ id }, suche] = await Promise.all([props.params, props.searchParams]);
@@ -277,11 +296,9 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
   }
   // Freigegebene kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): verbindlicher Preis und der Weg zur Terminbuchung.
   const terminBuchbar = terminFreigabeOffen(record);
-  // Termin aus einer Freigabe: Neu gebucht wird über den Link aus der Freigabe-Mail, nicht mit einer neuen Anfrage.
-  const anfrageNummer = record.kind === 'termin' && typeof record.payload?.anfrageNummer === 'string' ? record.payload.anfrageNummer : null;
-  const neuBuchenText = anfrageNummer
-    ? `Über den persönlichen Link aus unserer E-Mail zur Freigabe Ihrer Anfrage ${anfrageNummer} buchen Sie neu.`
-    : null;
+  // Termin verfallen oder storniert (B28-AUTO-01B): Ein Termin aus einer Freigabe führt zurück auf deren
+  // Buchungsseite, solange ihr persönlicher Link gilt, sonst Hinweis mit Kontakt; ältere Termine in den Assistenten.
+  const neuBuchen = zahlung?.neuBuchen ? await neuBuchenWeg(record, token) : null;
   if (terminBuchbar) {
     abschnitte.push({ title: 'Verbindlicher Preis', rows: freigabeZeilen(record.terminFreigabe).map(([label, value]) => ({ label, value })) });
   }
@@ -550,13 +567,10 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                   <div className="mt-6 space-y-4">
                     <Alert tone={zahlung.ton} title={zahlung.titel} role={zahlung.ton === 'info' ? 'status' : 'note'}>
                       {zahlung.text}
-                      {zahlung.neuBuchen && neuBuchenText && <> {neuBuchenText}</>}
-                      {zahlung.neuBuchen && !neuBuchenText && (
+                      {neuBuchen && (
                         <>
                           {' '}
-                          <Link href={neuBuchenHref(record)} className="font-semibold text-primary hover:underline">
-                            Termin neu buchen
-                          </Link>
+                          <NeuBuchenVerweis weg={neuBuchen} />
                         </>
                       )}
                     </Alert>
@@ -588,14 +602,10 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
               <h2 className="text-title-sm font-semibold text-foreground">Wie es weitergeht</h2>
 
               {/* Erledigte Vorgänge versprechen keine weiteren Schritte (E6-OPUS-04). */}
-              {stand.erledigt && zahlung?.neuBuchen ? (
+              {stand.erledigt && neuBuchen ? (
                 <p className="mt-4 text-small leading-relaxed text-foreground-muted">
-                  Dieser Termin ist storniert. Einen neuen Termin können Sie jederzeit buchen.{' '}
-                  {neuBuchenText ?? (
-                    <Link href={neuBuchenHref(record)} className="font-semibold text-primary hover:underline">
-                      Termin neu buchen
-                    </Link>
-                  )}
+                  Dieser Termin ist storniert.{neuBuchen.art === 'link' ? ' Einen neuen Termin können Sie jederzeit buchen.' : ''}{' '}
+                  <NeuBuchenVerweis weg={neuBuchen} />
                 </p>
               ) : stand.erledigt ? (
                 <p className="mt-4 text-small leading-relaxed text-foreground-muted">

@@ -43,7 +43,8 @@ So erkennen Sie die Anfrage: Art „Anfrage“, Bereich „Autoschlüssel“, Nu
 Weitere Fälle:
 
 - **Preis oder Anzahlung ändern**, bevor der Kunde gebucht hat: Werte im Reiter ändern und speichern. Die Mail geht mit einem neuen Link erneut hinaus. Läuft schon ein gebuchter Termin, lehnt die Seite die Änderung ab; ändern Sie dann den Termin (Reiter **Zahlung**).
-- **Anzahlung nicht eingegangen**: Der Termin wird wie bisher automatisch storniert. Der Link aus der Freigabe-Mail gilt dann wieder, der Kunde kann neu buchen; der neue Termin verweist auf den alten.
+- **Nur ein Termin je Freigabe**: Solange der gebuchte Termin nicht storniert ist, lehnt die Seite jede weitere Buchung über denselben Link ab, auch wenn zwei Buchungen fast gleichzeitig ankommen.
+- **Anzahlung nicht eingegangen**: Der Termin wird wie bisher automatisch storniert. Der Link aus der Freigabe-Mail gilt dann wieder, der Kunde kann neu buchen; der neue Termin verweist auf den alten. „Termin neu buchen“ auf der Terminseite führt ihn zurück auf die Buchungsseite der Freigabe (nicht in den Assistenten). Haben Sie die Freigabe inzwischen mit neuem Link erneut gesendet oder die Anfrage abgeschlossen, sieht er stattdessen den Hinweis auf die neueste Mail und den Weg zum Kontakt.
 - **Geht nicht**: Status **Nicht möglich** und die Begründung unter **Hinweis an den Kunden** oder **Zusatz zur Statusmail**. Der Kunde erfährt, dass ihm keine Kosten entstehen.
 - **Telefonisch vereinbarter Termin**: wie bisher über **Telefontermin eintragen** über der Liste der Vorgänge, ohne Online-Anzahlung.
 - **Partnerweg** (nur wenn eingeschaltet): Bietet die Seite dem Kunden einen Partnerbetrieb an, wählt er ihn bei der Buchung. Dann zahlt er wie bisher den Gesamtbetrag vorab; den Termin stimmt der Partnerbetrieb ab.

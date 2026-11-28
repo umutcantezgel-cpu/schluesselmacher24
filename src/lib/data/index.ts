@@ -298,6 +298,32 @@ export interface VorgangsAnlage {
    * mit Zahlung, FA-KERN-05). Mit Zeitfenster gilt `termin.kunde`.
    */
   kunde?: KundenSperre;
+  /** Bindung an einen bestehenden Vorgang, geprüft und verknüpft in derselben Transaktion (B28-AUTO-01B). */
+  ausgang?: AusgangsBindung;
+}
+
+/**
+ * Bindet eine Anlage an einen bestehenden Vorgang (B28-AUTO-01B: der Termin aus der Freigabe einer kostenlosen
+ * Autoschlüssel-Anfrage). In derselben Transaktion wie Nummer und Vorgang wird
+ * 1. der Ausgangsvorgang zuerst gesperrt (`FOR UPDATE`) und danach frisch gelesen,
+ * 2. `pruefen` aufgerufen; wirft es (`AnlageAbgelehntFehler`), wird alles zurückgerollt und keine Nummer verbraucht,
+ * 3. nach dem Anlegen die Änderung aus `verknuepfen` an den Ausgangsvorgang geschrieben (etwa der Verweis auf den
+ *    neuen Termin).
+ * Zwei gleichzeitige Anlagen zum selben Ausgangsvorgang laufen so nacheinander; die zweite sieht in `pruefen` den
+ * Verweis der ersten. Ohne Datenbank gilt dasselbe über die Warteschlange des Dateimodus (`jsonNacheinander`).
+ */
+export interface AusgangsBindung {
+  /** Kennung des Ausgangsvorgangs. */
+  vorgangId: string;
+  /**
+   * Prüft den frisch gelesenen, gesperrten Ausgangsvorgang (`null`, wenn es ihn nicht gibt) und wirft, wenn die
+   * Anlage nicht zulässig ist. `nachNummer` liest einen weiteren Vorgang in derselben Transaktion. Andere
+   * Funktionen der Datenschicht ruft `pruefen` nicht auf: Sie liefen außerhalb der Transaktion, im Dateimodus
+   * warteten sie auf die eigene Warteschlange.
+   */
+  pruefen: (ausgang: Vorgang | null, nachNummer: (nummer: string) => Promise<Vorgang | null>) => void | Promise<void>;
+  /** Änderung am Ausgangsvorgang, sobald der neue Vorgang mit Nummer feststeht; `null`: nichts zu ändern. */
+  verknuepfen: (ausgang: Vorgang, neu: Vorgang) => VorgangsAenderung | null;
 }
 
 /** Zu dieser E-Mail-Adresse sind schon zu viele Termine ohne Zahlung offen. */
@@ -370,11 +396,22 @@ export async function getAppointments(von: string, bis: string): Promise<Vorgang
  * dessen Termin.
  */
 export async function vorgangAnlegen(anlage: VorgangsAnlage): Promise<Vorgang> {
-  if (useJson) return vorgangAnlegenOhneDatenbank(anlage);
+  if (useJson) return jsonNacheinander(() => vorgangAnlegenOhneDatenbank(anlage));
 
   const payload = await payloadInstanz();
-  return inTransaktion(payload, async ({ execute, req }) => {
-    // Reihenfolge der Sperren: erst Kunde, dann Tag — überall gleich, sonst droht eine Verklemmung.
+  return inTransaktion(payload, async (t) => {
+    const { execute, req } = t;
+    // Reihenfolge der Sperren: erst Ausgangsvorgang, dann Kunde, dann Tag — überall gleich, sonst droht eine
+    // Verklemmung. Der Ausgangsvorgang (B28-AUTO-01B) bleibt bis zum Ende gesperrt: Eine zweite Anlage zu ihm
+    // wartet hier und sieht danach den Verweis der ersten.
+    let ausgang: Vorgang | null = null;
+    if (anlage.ausgang) {
+      ausgang = await vorgangSperren(payload, t, { vorgangId: anlage.ausgang.vorgangId });
+      await anlage.ausgang.pruefen(ausgang, async (nummer) => {
+        const [treffer] = await vorgaengeFinden(payload, { nummer: { equals: nummer.trim().toUpperCase() } }, req());
+        return treffer ?? null;
+      });
+    }
     const kunde = anlage.termin?.kunde ?? (anlage.art === 'termin' ? anlage.kunde : undefined);
     if (kunde) {
       const email = kunde.email.trim().toLowerCase();
@@ -422,7 +459,11 @@ export async function vorgangAnlegen(anlage: VorgangsAnlage): Promise<Vorgang> {
       depth: 0,
       req: req(),
     })) as Vorgaenge;
-    return vorgangZuSeite(doc);
+    const neu = vorgangZuSeite(doc);
+    // Verweis am Ausgangsvorgang noch in derselben Transaktion: Termin und Verweis entstehen nur zusammen.
+    const verknuepfung = anlage.ausgang && ausgang ? anlage.ausgang.verknuepfen(ausgang, neu) : null;
+    if (ausgang && verknuepfung) await aenderungSchreiben(payload, t, ausgang, verknuepfung);
+    return neu;
   });
 }
 
@@ -432,9 +473,11 @@ export async function vorgangAnlegen(anlage: VorgangsAnlage): Promise<Vorgang> {
  */
 export async function appendRecord(record: Vorgang) {
   if (useJson) {
-    const items = await readRecordsFresh();
-    await adapter.write('records', [record, ...items]);
-    return record;
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      await adapter.write('records', [record, ...items]);
+      return record;
+    });
   }
   const payload = await payloadInstanz();
   const doc = (await payload.create({
@@ -453,12 +496,14 @@ export async function appendRecord(record: Vorgang) {
  */
 export async function updateRecord(id: string, patch: Partial<Vorgang>) {
   if (useJson) {
-    const items = await readRecordsFresh();
-    const current = items.find((r) => r.id === id);
-    if (!current) return null;
-    const next = { ...current, ...patch, updatedAt: new Date().toISOString() };
-    await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
-    return next;
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      const current = items.find((r) => r.id === id);
+      if (!current) return null;
+      const next = { ...current, ...patch, updatedAt: new Date().toISOString() };
+      await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
+      return next;
+    });
   }
   const current = await getRecord(id);
   if (!current) return null;
@@ -515,15 +560,17 @@ export async function vorgangAendern(
   aendern: (vorgang: Vorgang) => VorgangsAenderung | null,
 ): Promise<Vorgang | null> {
   if (useJson) {
-    // Dateimodus: ohne Datenbank gibt es keine Sperre — nur für Notfälle und Werkzeuge.
-    const items = await readRecordsFresh();
-    const current = items.find((r) => r.id === id);
-    if (!current) return null;
-    const aenderung = aendern(current);
-    if (!aenderung) return current;
-    const next: Vorgang = { ...current, ...aenderung, updatedAt: new Date().toISOString() };
-    await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
-    return next;
+    // Dateimodus: ohne Datenbank keine Zeilensperre, dafür nacheinander (`jsonNacheinander`) — nur für Notfälle und Werkzeuge.
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      const current = items.find((r) => r.id === id);
+      if (!current) return null;
+      const aenderung = aendern(current);
+      if (!aenderung) return current;
+      const next: Vorgang = { ...current, ...aenderung, updatedAt: new Date().toISOString() };
+      await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
+      return next;
+    });
   }
   if (!/^\d{1,15}$/.test(id)) return null;
   const payload = await payloadInstanz();
@@ -561,15 +608,17 @@ export interface TerminVerschiebung {
 export async function terminVerschieben(verschiebung: TerminVerschiebung): Promise<Vorgang | null> {
   const { vorgangId, neu, istFrei, aendern } = verschiebung;
   if (useJson) {
-    const items = await readRecordsFresh();
-    const current = items.find((r) => r.id === vorgangId);
-    if (!current) return null;
-    if (!istFrei(items.filter((r) => hatTerminImZeitraum(r, neu.date, neu.date)), current)) {
-      throw new TerminVergebenFehler(neu.date);
-    }
-    const next: Vorgang = { ...current, ...aendern(current), appointment: neu, updatedAt: new Date().toISOString() };
-    await adapter.write('records', items.map((r) => (r.id === vorgangId ? next : r)));
-    return next;
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      const current = items.find((r) => r.id === vorgangId);
+      if (!current) return null;
+      if (!istFrei(items.filter((r) => hatTerminImZeitraum(r, neu.date, neu.date)), current)) {
+        throw new TerminVergebenFehler(neu.date);
+      }
+      const next: Vorgang = { ...current, ...aendern(current), appointment: neu, updatedAt: new Date().toISOString() };
+      await adapter.write('records', items.map((r) => (r.id === vorgangId ? next : r)));
+      return next;
+    });
   }
   if (!/^\d{1,15}$/.test(vorgangId)) return null;
   const payload = await payloadInstanz();
@@ -802,9 +851,34 @@ async function vorgaengeFinden(
   return (result.docs as Vorgaenge[]).map(vorgangZuSeite);
 }
 
-/** Dateimodus: ohne Datenbank gibt es keine Transaktion — nur für Notfälle und Werkzeuge. */
+/**
+ * Dateimodus: Schreibende Zugriffe auf die Vorgänge laufen nacheinander (B28-AUTO-01B). Lesen, Prüfen und
+ * Schreiben einer Änderung bilden so einen Zug, den keine zweite Änderung desselben Serverprozesses unterbricht —
+ * wie die Sperren der Datenbank, nur innerhalb eines Prozesses. Mehrere Prozesse auf denselben Dateien sind im
+ * Dateimodus nicht vorgesehen (nur Notfälle und Werkzeuge; auf Vercel ist er ohnehin schreibgeschützt).
+ * Ein Fehler beendet nur den eigenen Zug, nie die Warteschlange.
+ */
+let jsonWarteschlange: Promise<unknown> = Promise.resolve();
+
+function jsonNacheinander<T>(arbeit: () => Promise<T>): Promise<T> {
+  const zug = jsonWarteschlange.then(arbeit);
+  jsonWarteschlange = zug.catch(() => undefined);
+  return zug;
+}
+
+/**
+ * Dateimodus: ohne Datenbank gibt es keine Transaktion — nur für Notfälle und Werkzeuge. Läuft in
+ * `jsonNacheinander`: Prüfungen, neuer Vorgang und Verweis am Ausgangsvorgang gehen in einem Schreibvorgang.
+ */
 async function vorgangAnlegenOhneDatenbank(anlage: VorgangsAnlage): Promise<Vorgang> {
   const items = await readRecordsFresh();
+  const ausgang = anlage.ausgang ? (items.find((r) => r.id === anlage.ausgang!.vorgangId) ?? null) : null;
+  if (anlage.ausgang) {
+    await anlage.ausgang.pruefen(ausgang, async (nummer) => {
+      const gesucht = nummer.trim().toUpperCase();
+      return items.find((r) => r.reference.toUpperCase() === gesucht) ?? null;
+    });
+  }
   const kunde = anlage.termin?.kunde ?? (anlage.art === 'termin' ? anlage.kunde : undefined);
   if (kunde && offeneTermine(items, kunde.email, kunde.abDatum) >= kunde.hoechstensOffen) {
     throw new ZuVieleOffeneTermineFehler();
@@ -827,7 +901,12 @@ async function vorgangAnlegenOhneDatenbank(anlage: VorgangsAnlage): Promise<Vorg
     reference: nummer,
     kind: anlage.art,
   };
-  await adapter.write('records', [record, ...items]);
+  const verknuepfung = anlage.ausgang && ausgang ? anlage.ausgang.verknuepfen(ausgang, record) : null;
+  const jetzt = new Date().toISOString();
+  const uebrige = verknuepfung && ausgang
+    ? items.map((r) => (r.id === ausgang.id ? { ...r, ...verknuepfung, updatedAt: jetzt } : r))
+    : items;
+  await adapter.write('records', [record, ...uebrige]);
   return record;
 }
 

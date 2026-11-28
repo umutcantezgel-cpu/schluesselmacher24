@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { getCities, getCollection, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
 import type { ImageSlot, KeyKind } from '@/lib/types';
+import { anzahlungBeiBuchungText } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatDuration } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import {
@@ -117,7 +118,8 @@ async function laden(makeSlug: string, modelSlug: string) {
   const werkstattSeite = werkstatt
     ? cities.find((city) => city.city === werkstatt.city && stadtIndexierbar(city))
     : undefined;
-  return { make, model, preise, werkstatt, werkstattSeite, texte };
+  // Anzahlung nur als Vorschlag der späteren Buchung laut Freigabe (B28-AUTO-01B), nie aus den Preisregeln.
+  return { make, model, preise, werkstatt, werkstattSeite, texte, anzahlungCents: settings.booking.depositCents };
 }
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
@@ -144,7 +146,7 @@ export default async function ModelPage(props: PageProps) {
 
   if (!geladen) notFound();
 
-  const { make, model, preise, werkstatt, werkstattSeite, texte } = geladen;
+  const { make, model, preise, werkstatt, werkstattSeite, texte, anzahlungCents } = geladen;
   const years = formatModelYears(model);
   const erfasst = hatBaujahre(model);
   const daten = eckdaten(preise);
@@ -244,12 +246,13 @@ export default async function ModelPage(props: PageProps) {
     },
     {
       titel: 'Anzahlung und Vorlauf',
+      // Die Anzahlung gehört zur verbindlichen Buchung nach der Freigabe, nicht zur kostenlosen Anfrage (B28-AUTO-01B).
       text: [
-        daten.anzahlung ? `Die Anzahlung für ${make.name} ${model.name} beträgt ${daten.anzahlung}. Sie wird vollständig auf den Gesamtpreis angerechnet.` : undefined,
+        anzahlungBeiBuchungText(anzahlungCents),
         daten.vorlauf ? `Bis zum frühesten Termin dauert es etwa ${daten.vorlauf}, weil wir den passenden Schlüssel vorher beschaffen.` : undefined,
       ]
         .filter(Boolean)
-        .join(' ') || 'Anzahlung und Vorlauf sehen Sie im Ablauf, sobald die Leistung gewählt ist.',
+        .join(' '),
     },
     {
       titel: 'Ein vorhandener Schlüssel hilft',
@@ -407,8 +410,9 @@ export default async function ModelPage(props: PageProps) {
                       <p className="font-mono text-title-sm font-semibold tabular-nums text-foreground">
                         {preisAngabe(zeile.quote)}
                       </p>
+                      {/* Ohne Anzahlung: Sie hängt nicht an der Leistung, sondern an der Freigabe (B28-AUTO-01B). */}
                       <p className="mt-1 text-caption text-foreground-muted">
-                        Anzahlung {formatCents(zeile.quote.depositCents)} · Termin {formatDuration(zeile.quote.slotMinutes)} ·
+                        Termin {formatDuration(zeile.quote.slotMinutes)} ·
                         Vorlauf ca. {zeile.quote.leadTimeDays} Tage ·{' '}
                         {zeile.quote.requiresVehicleOnSite ? 'Fahrzeug muss da sein' : 'ohne Fahrzeug'}
                       </p>

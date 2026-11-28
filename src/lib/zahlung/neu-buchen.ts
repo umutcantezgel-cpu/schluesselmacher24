@@ -36,6 +36,16 @@ export function neuBuchenHref(vorgang: AlterTermin): string {
   return suche ? `${NEU_BUCHEN_PFAD}?${suche}` : NEU_BUCHEN_PFAD;
 }
 
+/**
+ * Nummer der kostenlosen Autoschlüssel-Anfrage, aus deren Freigabe der Termin gebucht wurde (B28-AUTO-01);
+ * `null` bei Terminen aus dem früheren Assistenten und bei allen anderen Vorgängen. Solche Termine bucht der
+ * Kunde über die Buchungsseite der Freigabe neu, nicht mit einer neuen Anfrage (B28-AUTO-01B).
+ */
+export function anfrageNummerVon(vorgang: Pick<BusinessRecord, 'kind'> & { payload?: Record<string, unknown> }): string | null {
+  const nummer = vorgang.kind === 'termin' ? vorgang.payload?.anfrageNummer : undefined;
+  return typeof nummer === 'string' && VORGANGSNUMMER_MUSTER.test(nummer) ? nummer : null;
+}
+
 /** Vorgangsnummer aus der Adresse, nur in der erwarteten Form. */
 export function vorherAusAdresse(wert: string | undefined): string | undefined {
   const nummer = wert?.trim().toUpperCase();

@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import { istPartnerAnfrage } from './auftragsweg';
 import {
+  ANZAHLUNG_BEI_BUCHUNG,
   AUTOSCHLUESSEL_ANFRAGE_QUELLE,
   BAUJAHR_UNBEKANNT,
   anfrageKurz,
+  anzahlungBeiBuchungText,
   anzahlungFuerBuchung,
   baujahrGueltig,
   baujahrText,
@@ -33,6 +35,21 @@ describe('Anzahlung in den Einstellungen (Briefing vom 28.11.2026)', () => {
     expect(booking.depositCents).toBe(4_990);
     expect(booking.depositMinCents).toBeLessThanOrEqual(4_990);
     expect(booking.depositMaxCents).toBeGreaterThanOrEqual(4_990);
+  });
+});
+
+describe('Anzahlung auf Marken- und Modellseiten (B28-AUTO-01B)', () => {
+  it('nennt sie nur als Anzahlung der späteren verbindlichen Buchung laut Freigabe', () => {
+    const text = anzahlungBeiBuchungText(booking.depositCents);
+    expect(text.startsWith('Ihre Anfrage ist kostenlos und unverbindlich.')).toBe(true);
+    expect(text).toContain('Eine Anzahlung fällt erst an, wenn Sie nach unserer Prüfung Ihren Termin verbindlich buchen.');
+    expect(text).toContain(`Ihre Höhe nennen wir in der Freigabe, in der Regel ${formatCents(4_990)}.`);
+    expect(text).toContain('angerechnet');
+    expect(ANZAHLUNG_BEI_BUCHUNG).toBe('Anzahlung bei Buchung');
+  });
+
+  it('nimmt den Vorschlag, den auch die Freigabe nimmt, wenn das Team keine Anzahlung nennt', () => {
+    expect(anzahlungBeiBuchungText(booking.depositCents)).toContain(formatCents(anzahlungFuerBuchung({ totalCents: 34_900 }, booking)));
   });
 });
 

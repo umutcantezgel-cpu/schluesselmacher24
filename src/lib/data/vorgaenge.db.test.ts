@@ -9,13 +9,14 @@ import { submitRecord } from '@/lib/actions/records';
 import { terminBuchen } from '@/lib/actions/termin-buchung';
 import { buildReference } from '@/lib/reference';
 import { createRecord, type TrustedRecordInput } from '@/lib/server/create-record';
-import { createAccessToken } from '@/lib/server/access-token';
+import { createAccessToken, verifyAccessToken } from '@/lib/server/access-token';
 import { erkenneDateityp } from '@/lib/server/datei-pruefung';
 import { speichereKundendatei } from '@/lib/server/kundendateien';
 import sharp from 'sharp';
 import { startSignieren } from '@/lib/server/formular-schutz';
 import { resetRateLimits } from '@/lib/server/rate-limit';
 import type { PriceQuote, UploadRef, UploadSteckplatz } from '@/lib/types';
+import { AnlageAbgelehntFehler } from './anlage-abgelehnt';
 import {
   TerminVergebenFehler,
   ZuVieleOffeneTermineFehler,
@@ -27,6 +28,7 @@ import {
   updateRecord,
   vorgangAendern,
   vorgangAnlegen,
+  type AusgangsBindung,
   type NeuerVorgang,
 } from './index';
 
@@ -295,6 +297,105 @@ describe('Termine', () => {
     const { days } = await fetchSlots(belegt[0].appointment!.durationMinutes, belegt[0].quote?.leadTimeDays);
     const fenster = days.flatMap((d) => d.slots).find((s) => s.date === wunsch.date && s.time === wunsch.time);
     expect(fenster?.available ?? false).toBe(false);
+  });
+
+  /**
+   * Kostenlose Anfrage mit Freigabe (B28-AUTO-01B), mit eigener E-Mail-Adresse: Die Höchstzahl offener Termine
+   * je Adresse ist hier nicht Gegenstand.
+   */
+  async function freigegebeneAnfrage() {
+    const email = `freigabe-${process.pid}-${Date.now()}@example.org`;
+    const anfrage = await submitRecord({
+      kind: 'anfrage',
+      area: 'autoschluessel',
+      process: 'gefuehrte-anfrage',
+      contact: { ...contact, email },
+      payload: { quelle: 'autoschluessel-anfrage', note: 'Zweitschlüssel gewünscht, Testangabe.', entitlementConfirmed: true, year: '2018' },
+      summary: [],
+      uploads: await terminUnterlagen(),
+      verify,
+      schutz: schutz(),
+    });
+    expect(anfrage.ok, anfrage.error).toBe(true);
+    const { token, hash } = createAccessToken();
+    await vorgangAendern(anfrage.recordId!, () => ({ status: 'freigegeben', accessTokenHash: hash, terminFreigabe: { totalCents: 34_900 } }));
+    return { recordId: anfrage.recordId!, token, reference: anfrage.reference!, email };
+  }
+
+  /** Je Tag ein freies Fenster — so entscheidet nicht die Tagessperre, sondern die Bindung an die Anfrage. */
+  async function freieFenster(anzahl: number) {
+    const quote = await angebot();
+    const { days } = await fetchSlots(quote.slotMinutes, quote.leadTimeDays);
+    const fenster = days.flatMap((d) => d.slots.filter((s) => s.available).slice(0, 1)).slice(0, anzahl);
+    expect(fenster).toHaveLength(anzahl);
+    return fenster.map((s) => ({ date: s.date, time: s.time }));
+  }
+
+  it('bucht über denselben Link bei zwei gleichzeitigen Buchungen höchstens einen Termin (B28-AUTO-01B)', async () => {
+    const [erstes, zweites, drittes] = await freieFenster(3);
+    const link = await freigegebeneAnfrage();
+    const zustimmungen = { terms: true, deposit: true, earlyStart: true };
+    const buchung = (appointment: { date: string; time: string }) =>
+      terminBuchen({ recordId: link.recordId, token: link.token, appointment, consents: zustimmungen, schutz: schutz() });
+
+    const [a, b] = await Promise.all([buchung(erstes), buchung(zweites)]);
+    expect([a.ok, b.ok].filter(Boolean)).toHaveLength(1);
+    const gebucht = a.ok ? a : b;
+    expect((a.ok ? b : a).error).toContain(`bereits der Termin ${gebucht.reference}`);
+    const termin = await getRecordByReference(gebucht.reference!);
+    const anfrage = await getRecordByReference(link.reference);
+    expect(anfrage?.terminFreigabe?.bookedReference).toBe(gebucht.reference);
+    expect(anfrage?.timeline.map((e) => e.message)).toContain(`Termin gebucht: ${gebucht.reference}.`);
+    const termineDerAnfrage = await payload.find({
+      collection: 'vorgaenge',
+      where: { and: [{ art: { equals: 'termin' } }, { 'kontakt.email': { equals: link.email } }] },
+      depth: 0,
+      overrideAccess: true,
+    });
+    expect(termineDerAnfrage.docs.map((d) => d.nummer)).toEqual([gebucht.reference]);
+    // Derselbe persönliche Link wie die Anfrage: „Neu buchen“ führt von der Terminseite dorthin zurück.
+    expect(verifyAccessToken(link.token, termin?.accessTokenHash)).toBe(true);
+
+    // Anzahlung nicht eingegangen, Termin storniert: Der Link gilt wieder, der neue Termin verweist auf den alten.
+    await updateRecord(termin!.id, { status: 'storniert' });
+    const neu = await buchung(drittes);
+    expect(neu.ok, neu.error).toBe(true);
+    expect((await getRecordByReference(link.reference))?.terminFreigabe?.bookedReference).toBe(neu.reference);
+    expect((await getRecordByReference(neu.reference!))?.internalNotes.map((n) => n.message)).toContain(
+      `Folgetermin zu ${gebucht.reference}: Die Anzahlung dort ist nicht eingegangen.`,
+    );
+  });
+
+  it('sperrt die Anfrage beim Anlegen: drei gleichzeitige gebundene Anlagen ergeben einen Termin und eine Nummer', async () => {
+    const ausgang = await vorgangAnlegen({ art: 'anfrage', jahr: 2095, aufbauen: anfrage({ terminFreigabe: { totalCents: 34_900 } }) });
+    // Ohne Vorabprüfung: Alle drei lesen die Anfrage erst unter der Sperre.
+    const bindung: AusgangsBindung = {
+      vorgangId: ausgang.id,
+      pruefen: async (aktuell, nachNummer) => {
+        if (!aktuell) throw new AnlageAbgelehntFehler('Anfrage fehlt.');
+        const nummer = aktuell.terminFreigabe?.bookedReference;
+        const gebucht = nummer ? await nachNummer(nummer) : null;
+        if (gebucht && gebucht.status !== 'storniert') throw new AnlageAbgelehntFehler(`Schon gebucht: ${gebucht.reference}.`);
+      },
+      verknuepfen: (aktuell, neu) => ({ terminFreigabe: { ...aktuell.terminFreigabe, bookedReference: neu.reference } }),
+    };
+    const anlegen = () =>
+      vorgangAnlegen({ art: 'termin', jahr: 2095, aufbauen: anfrage({ area: 'autoschluessel', process: 'termin-mit-anzahlung' }), ausgang: bindung });
+
+    const ergebnisse = await Promise.allSettled([anlegen(), anlegen(), anlegen()]);
+    expect(ergebnisse.filter((e) => e.status === 'fulfilled')).toHaveLength(1);
+    const abgelehnt = ergebnisse.filter((e): e is PromiseRejectedResult => e.status === 'rejected');
+    expect(abgelehnt.map((e) => e.reason)).toEqual([expect.any(AnlageAbgelehntFehler), expect.any(AnlageAbgelehntFehler)]);
+    expect(abgelehnt.every((e) => String(e.reason.message) === 'Schon gebucht: SM24-T-2095-0001.')).toBe(true);
+    // Termin und Verweis in einer Transaktion; die Ablehnungen verbrauchen keine Nummer.
+    expect(await zaehlerstand('T-2095')).toBe(1);
+    expect((await getRecord(ausgang.id))?.terminFreigabe?.bookedReference).toBe('SM24-T-2095-0001');
+
+    // Eine Ablehnung rollt alles zurück, auch ohne Ausgangsvorgang.
+    await expect(
+      vorgangAnlegen({ art: 'termin', jahr: 2095, aufbauen: anfrage(), ausgang: { ...bindung, vorgangId: '999999999' } }),
+    ).rejects.toThrow('Anfrage fehlt.');
+    expect(await zaehlerstand('T-2095')).toBe(1);
   });
 
   it('prüft unter Sperre, auch ohne Vorabprüfung — und verbraucht dabei keine Nummer', async () => {

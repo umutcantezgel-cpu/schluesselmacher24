@@ -8,6 +8,8 @@ import type { BusinessRecord, PaymentInfo } from '@/lib/types';
 
 const { token, hash } = createAccessToken();
 let gespeichert: BusinessRecord | null = null;
+/** Weitere Vorgänge, etwa die freigegebene Anfrage zu einem Termin (B28-AUTO-01B). */
+let weitere: BusinessRecord[] = [];
 
 vi.mock('@/lib/server/rate-limit', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/server/rate-limit')>()),
@@ -15,6 +17,7 @@ vi.mock('@/lib/server/rate-limit', async (importOriginal) => ({
 }));
 vi.mock('@/lib/data', () => ({
   getRecord: async (id: string) => (gespeichert?.id === id ? gespeichert : null),
+  getRecordByReference: async (nummer: string) => weitere.find((r) => r.reference === nummer) ?? null,
   vorgangAendern: async (id: string, aendern: (v: BusinessRecord) => VorgangsAenderung | null) => {
     if (!gespeichert || gespeichert.id !== id) return null;
     const aenderung = aendern(gespeichert);
@@ -61,6 +64,7 @@ function vorgang(teil: Partial<BusinessRecord> = {}, zahlung: Partial<PaymentInf
 
 beforeEach(() => {
   gespeichert = vorgang();
+  weitere = [];
   zahlungStarten.mockReset();
   abrufen.mockReset();
   verbuchen.mockClear();
@@ -189,5 +193,96 @@ describe('zahlungFortsetzen: Fotoanfrage', () => {
       expect(await zahlungFortsetzen({ recordId: '42', token })).toMatchObject({ ok: false, meldung: expect.stringContaining('keine Zahlung möglich') });
     }
     expect(zahlungStarten).not.toHaveBeenCalled();
+  });
+});
+
+/*
+ * Termin aus der Freigabe einer kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01B): „Neu buchen“ führt zurück auf
+ * die Buchungsseite der Freigabe, solange deren persönlicher Link gilt (der Termin trägt denselben Link-Schlüssel),
+ * sonst zum Kontakt — nie in den Assistenten.
+ */
+describe('zahlungFortsetzen: Termin aus einer Freigabe', () => {
+  const ANFRAGE = 'SM24-A-2026-0042';
+
+  function freigabeTermin(teil: Partial<BusinessRecord> = {}, zahlung: Partial<PaymentInfo> = {}): BusinessRecord {
+    return vorgang(
+      {
+        kind: 'termin',
+        area: 'autoschluessel',
+        process: 'termin-mit-anzahlung',
+        reference: 'SM24-T-2026-0005',
+        lines: undefined,
+        totals: undefined,
+        payload: { anfrageNummer: ANFRAGE, makeSlug: 'volkswagen', modelSlug: 'golf', workingKeys: 1 },
+        ...teil,
+      },
+      { scope: 'anzahlung', amountCents: 4_990, ...zahlung },
+    );
+  }
+
+  function anfrage(teil: Partial<BusinessRecord> = {}): BusinessRecord {
+    return vorgang({
+      id: '7',
+      kind: 'anfrage',
+      area: 'autoschluessel',
+      process: 'gefuehrte-anfrage',
+      reference: ANFRAGE,
+      status: 'freigegeben',
+      lines: undefined,
+      totals: undefined,
+      payment: undefined,
+      payload: { quelle: 'autoschluessel-anfrage' },
+      terminFreigabe: { totalCents: 34_900, depositCents: 4_990, bookedReference: 'SM24-T-2026-0005' },
+      ...teil,
+    });
+  }
+
+  it('führt einen stornierten Termin zurück auf die Buchungsseite der Freigabe', async () => {
+    gespeichert = freigabeTermin({ status: 'storniert' }, { status: 'fehlgeschlagen' });
+    weitere = [anfrage()];
+    expect(await zahlungFortsetzen({ recordId: '42', token })).toEqual({
+      ok: false,
+      meldung: 'Dieser Termin ist storniert.',
+      neuBuchen: `/autoschluessel/termin-buchen/7?t=${encodeURIComponent(token)}`,
+    });
+  });
+
+  it('führt bei abgelaufener Reservierung ebenfalls zur Freigabe, nicht in den Assistenten', async () => {
+    gespeichert = freigabeTermin();
+    weitere = [anfrage()];
+    abrufen.mockResolvedValue({ id: 'cs_alt', status: 'expired', url: null });
+    const ergebnis = await zahlungFortsetzen({ recordId: '42', token });
+    expect(ergebnis).toEqual({
+      ok: false,
+      meldung: 'Die Reservierung ist abgelaufen – bitte buchen Sie den Termin neu.',
+      neuBuchen: `/autoschluessel/termin-buchen/7?t=${encodeURIComponent(token)}`,
+    });
+    expect(ergebnis.neuBuchen).not.toContain('/autoschluessel/anfrage');
+    expect(zahlungStarten).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['die Freigabe neu gesendet wurde (neuer Link)', () => anfrage({ accessTokenHash: createAccessToken().hash })],
+    ['die Anfrage nicht mehr freigegeben ist', () => anfrage({ status: 'nicht-moeglich' })],
+    ['die Anfrage fehlt', () => null],
+  ])('nennt den Kontakt statt eines Links, wenn %s', async (_fall, bauen) => {
+    gespeichert = freigabeTermin({ status: 'storniert' }, { status: 'fehlgeschlagen' });
+    const quelle = bauen();
+    weitere = quelle ? [quelle] : [];
+    const ergebnis = await zahlungFortsetzen({ recordId: '42', token });
+    expect(ergebnis).toMatchObject({ ok: false, kontakt: '/service-und-termin/kontakt' });
+    expect(ergebnis.neuBuchen).toBeUndefined();
+    expect(ergebnis.meldung).toContain('Dieser Termin ist storniert.');
+    expect(ergebnis.meldung).toContain(`Der persönliche Link zur Terminbuchung Ihrer Anfrage ${ANFRAGE} gilt nicht mehr.`);
+  });
+
+  it('lässt Termine aus dem früheren Assistenten beim alten Weg', async () => {
+    gespeichert = freigabeTermin({ status: 'storniert', payload: { makeSlug: 'volkswagen', modelSlug: 'golf', workingKeys: 1 } }, { status: 'fehlgeschlagen' });
+    weitere = [anfrage()];
+    expect(await zahlungFortsetzen({ recordId: '42', token })).toEqual({
+      ok: false,
+      meldung: 'Dieser Termin ist storniert.',
+      neuBuchen: '/autoschluessel/anfrage?marke=volkswagen&modell=golf&vorhanden=1&vorher=SM24-T-2026-0005',
+    });
   });
 });

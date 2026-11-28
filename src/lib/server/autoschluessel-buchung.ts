@@ -1,11 +1,20 @@
 import 'server-only';
 
 import { AUFTRAGSWEG_DATEN, faelligZeilen, standortText, type Auftragsweg } from '@/lib/auftragsweg';
-import { orientierungAbschnitt, restZahlartenText } from '@/lib/autoschluessel-anfrage';
+import {
+  istAutoschluesselAnfrage,
+  orientierungAbschnitt,
+  restZahlartenText,
+  terminBuchenPfad,
+  terminFreigabeOffen,
+} from '@/lib/autoschluessel-anfrage';
+import { getRecordByReference } from '@/lib/data';
 import { formatCents, formatDate, formatDuration } from '@/lib/format';
 import { buchungsOrt, terminBeimKunden } from '@/lib/terminort';
 import type { AppointmentInfo, BusinessRecord, KeyKind, PriceQuote, SummarySection, UploadRef } from '@/lib/types';
+import { anfrageNummerVon, neuBuchenHref } from '@/lib/zahlung/neu-buchen';
 
+import { verifyAccessToken } from './access-token';
 import type { CarKeyVerifyInput, GepruefteAngaben } from './create-record';
 import { carKeyVerifySchema } from './record-schema';
 import type { SteckplatzAngabe } from './unterlagen-pflicht';
@@ -183,4 +192,54 @@ export function terminZusammenfassung(eingabe: {
     { title: 'Anfrage', rows: [{ label: 'Kostenlose Anfrage', value: anfrage.reference }] },
     ...kunde,
   ];
+}
+
+/* ---------- Neu buchen (B28-AUTO-01B) ------------------------------------ */
+
+/** Kontaktseite, wenn eine neue Buchung über den Link nicht mehr geht. */
+export const KONTAKT_PFAD = '/service-und-termin/kontakt';
+
+/**
+ * Wohin „Termin neu buchen“ nach einem stornierten oder verfallenen Termin führt:
+ * - `link`: zur Buchung. Termine aus dem früheren Assistenten in den Assistenten (wie bisher, `neuBuchenHref`);
+ *   Termine aus einer Freigabe zurück auf deren Buchungsseite, über den persönlichen Link der Anfrage.
+ * - `kontakt`: Termin aus einer Freigabe, deren Link nicht mehr gilt (Freigabe neu gesendet, Anfrage nicht mehr
+ *   freigegeben, abgesagt oder nicht auffindbar). Dann ein Hinweis mit dem Weg zum Kontakt, nie der Assistent.
+ */
+export type NeuBuchenWeg = { art: 'link'; href: string } | { art: 'kontakt'; text: string; href: string };
+
+/** Hinweis, wenn der persönliche Link der Anfrage nicht mehr gilt. */
+export function linkGiltNichtMehr(anfrageNummer: string): string {
+  return (
+    `Der persönliche Link zur Terminbuchung Ihrer Anfrage ${anfrageNummer} gilt nicht mehr. Haben Sie von uns eine `
+    + 'neuere E-Mail mit Link zur Terminbuchung erhalten, nutzen Sie bitte diesen. Sonst melden Sie sich bei uns, '
+    + 'wir helfen Ihnen gern weiter.'
+  );
+}
+
+/**
+ * Weg zur neuen Buchung für einen Termin, dessen Seite mit `token` geöffnet ist (der Aufrufer hat ihn gegen den
+ * Termin geprüft). Ein Termin aus der Freigabe trägt denselben Link-Schlüssel wie die Anfrage
+ * (`createRecord`, `linkSchluessel`); gilt er bei der Anfrage noch und ist sie weiter freigegeben, entsteht daraus
+ * wieder ihr persönlicher Link. Ob dort gerade gebucht werden kann (etwa: der Termin ist noch nicht storniert),
+ * entscheidet die Buchungsseite selbst.
+ */
+export async function neuBuchenWeg(termin: BusinessRecord, token: string): Promise<NeuBuchenWeg> {
+  const anfrageNummer = anfrageNummerVon(termin);
+  if (!anfrageNummer) return { art: 'link', href: neuBuchenHref(termin) };
+  let anfrage: BusinessRecord | null = null;
+  try {
+    anfrage = await getRecordByReference(anfrageNummer);
+  } catch (fehler) {
+    console.error('[termin-buchung] Anfrage zum Termin nicht gelesen', fehler);
+  }
+  if (
+    anfrage
+    && istAutoschluesselAnfrage(anfrage)
+    && terminFreigabeOffen(anfrage)
+    && verifyAccessToken(token, anfrage.accessTokenHash)
+  ) {
+    return { art: 'link', href: terminBuchenPfad(anfrage.id, token) };
+  }
+  return { art: 'kontakt', text: linkGiltNichtMehr(anfrageNummer), href: KONTAKT_PFAD };
 }

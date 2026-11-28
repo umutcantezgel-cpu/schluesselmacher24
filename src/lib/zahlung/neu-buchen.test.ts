@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { BusinessRecord } from '../types';
-import { NEU_BUCHEN_PFAD, folgeterminErlaubt, neuBuchenHref, vorherAusAdresse } from './neu-buchen';
+import { NEU_BUCHEN_PFAD, anfrageNummerVon, folgeterminErlaubt, neuBuchenHref, vorherAusAdresse } from './neu-buchen';
 
 const termin = (payload: Record<string, unknown> = {}) => ({ kind: 'termin' as const, reference: 'SM24-T-2026-0042', payload });
 
@@ -36,5 +36,19 @@ describe('Termin neu buchen (E-120)', () => {
     expect(folgeterminErlaubt({ ...alt, kind: 'anfrage' }, 'erika.test@example.invalid')).toBe(false);
     expect(folgeterminErlaubt(alt, 'andere@example.invalid')).toBe(false);
     expect(folgeterminErlaubt(null, 'erika.test@example.invalid')).toBe(false);
+  });
+});
+
+describe('Termin aus einer Freigabe (B28-AUTO-01B)', () => {
+  it('erkennt den Termin aus einer kostenlosen Anfrage an deren Nummer', () => {
+    expect(anfrageNummerVon(termin({ anfrageNummer: 'SM24-A-2026-0007' }))).toBe('SM24-A-2026-0007');
+  });
+
+  it('kennt keine Anfrage bei Terminen aus dem früheren Assistenten, anderen Vorgängen und fremden Werten', () => {
+    expect(anfrageNummerVon(termin({ makeSlug: 'volkswagen' }))).toBeNull();
+    expect(anfrageNummerVon({ kind: 'anfrage', payload: { anfrageNummer: 'SM24-A-2026-0007' } })).toBeNull();
+    expect(anfrageNummerVon(termin({ anfrageNummer: '<b>SM24-A-2026-0007</b>' }))).toBeNull();
+    expect(anfrageNummerVon(termin({ anfrageNummer: 7 }))).toBeNull();
+    expect(anfrageNummerVon({ kind: 'termin' })).toBeNull();
   });
 });

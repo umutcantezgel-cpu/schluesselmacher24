@@ -35,11 +35,19 @@ vi.mock('@/lib/data', () => {
     getAppointments: async (von: string, bis: string) => termine(von, bis),
     getRecord: async (id: string) => stored.find((r) => r.id === id) ?? null,
     getRecordByReference: async (nummer: string) => stored.find((r) => r.reference === nummer) ?? null,
-    vorgangAnlegen: async ({ art, jahr, aufbauen, termin }: VorgangsAnlage) => {
+    // Wie die Datenschicht: Bindung an die Anfrage prüfen und verknüpfen (B28-AUTO-01B), Termin frisch prüfen.
+    vorgangAnlegen: async ({ art, jahr, aufbauen, termin, ausgang }: VorgangsAnlage) => {
+      const quelle = ausgang ? (stored.find((r) => r.id === ausgang.vorgangId) ?? null) : null;
+      if (ausgang) await ausgang.pruefen(quelle, async (nummer) => stored.find((r) => r.reference === nummer) ?? null);
       if (termin && !termin.istFrei(termine(termin.datum, termin.datum))) throw new TerminVergebenFehler(termin.datum);
       const nummer = buildReference(art, jahr, stored.length + 1);
       const record: BusinessRecord = { ...aufbauen(nummer), id: String(stored.length + 1), reference: nummer, kind: art };
       stored.unshift(record);
+      const verknuepfung = ausgang && quelle ? ausgang.verknuepfen(quelle, record) : null;
+      if (quelle && verknuepfung) {
+        const index = stored.findIndex((r) => r.id === quelle.id);
+        stored[index] = { ...stored[index], ...verknuepfung };
+      }
       return record;
     },
     vorgangAendern: async (id: string, aendern: (r: BusinessRecord) => Partial<BusinessRecord> | null) => {

@@ -20,6 +20,7 @@ import { standorteErmitteln } from '@/lib/partner/partnerweg-daten';
 import { verifyAccessToken } from '@/lib/server/access-token';
 import { verifyAusAnfrage } from '@/lib/server/autoschluessel-buchung';
 import { verifyCarKeyBooking } from '@/lib/server/create-record';
+import { terminNochBezahlbar } from '@/lib/zahlung/ansicht';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
@@ -115,12 +116,23 @@ export default async function TerminBuchenSeite(props: TerminBuchenSeiteProps) {
   // Schon gebucht: Nur ein stornierter Termin (etwa: Anzahlung nicht eingegangen) gibt die Buchung wieder frei.
   const gebucht = freigabe.bookedReference ? await getRecordByReference(freigabe.bookedReference) : null;
   if (gebucht && gebucht.status !== 'storniert') {
+    // Reservierung abgelaufen, Termin aber noch nicht storniert (B28-AUTO-01B): „Neu buchen“ kann hierher führen.
+    // Neu gebucht wird erst nach dem Storno; bis dahin kann die Zahlung noch eingehen.
+    const verfallen =
+      paymentStatus().configured
+      && gebucht.status === 'neu'
+      && (gebucht.payment?.status === 'offen' || gebucht.payment?.status === 'fehlgeschlagen')
+      && !terminNochBezahlbar(gebucht, new Date());
     return (
       <Hinweisseite
         id={anfrage.id}
         nummer={anfrage.reference}
-        titel="Ihr Termin ist gebucht"
-        text={`Zu dieser Anfrage ist der Termin ${gebucht.reference} gebucht. Den Stand sehen Sie über den Link in Ihrer Bestätigung oder mit der Terminnummer und Ihrer E-Mail-Adresse.`}
+        titel={verfallen ? 'Reservierung abgelaufen' : 'Ihr Termin ist gebucht'}
+        text={
+          verfallen
+            ? `Für Ihren Termin ${gebucht.reference} ist die Zahlung nicht rechtzeitig eingegangen. Sobald er storniert ist, können Sie über diesen Link neu buchen. Haben Sie inzwischen bezahlt, müssen Sie nichts tun.`
+            : `Zu dieser Anfrage ist der Termin ${gebucht.reference} gebucht. Den Stand sehen Sie über den Link in Ihrer Bestätigung oder mit der Terminnummer und Ihrer E-Mail-Adresse.`
+        }
       />
     );
   }

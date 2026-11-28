@@ -26,6 +26,11 @@ const einsendeImAdmin = new Map<string, { aktiv?: boolean; nurSonderfall?: boole
 const spaeterGeschaltet = new Set<string>();
 /** Bauformen des Zylinderkatalogs mit dem Haken „Preis nicht bestätigt“ (FA-SHOP-04). */
 const unbestaetigteBauformen = new Set<string>();
+/**
+ * Änderung „zwischen Vorabprüfung und Sperre“ (B28-AUTO-01B): läuft in vorgangAnlegen einmal vor der Prüfung des
+ * Ausgangsvorgangs, so wie eine Änderung des Teams, die während der Buchung gespeichert wird.
+ */
+const vorDerSperre: { aendern?: () => void } = {};
 
 /** Zylinderkatalog für die Kassentests: der Bestand, Haken „Preis nicht bestätigt“ nach Wahl. */
 function testKatalog() {
@@ -64,6 +69,7 @@ vi.mock('next/headers', () => ({
 vi.mock('@/lib/data', () => {
   class TerminVergebenFehler extends Error {}
   class ZuVieleOffeneTermineFehler extends Error {}
+  let warteschlange: Promise<unknown> = Promise.resolve();
   // Wie die Abfrage in vorgangAnlegen: offene, unbezahlte Termine je E-Mail-Adresse.
   const offene = (email: string, ab: string) =>
     stored.filter(
@@ -107,18 +113,36 @@ vi.mock('@/lib/data', () => {
     getAppointments: async (von: string, bis: string) => (vorab.veraltet ? [] : termine(von, bis)),
     getRecord: async (id: string) => stored.find((r) => r.id === id) ?? null,
     getRecordByReference: async (nummer: string) => stored.find((r) => r.reference === nummer) ?? null,
-    // Wie die Datenschicht: Termin unter Sperre frisch prüfen, dann Nummer vergeben.
-    vorgangAnlegen: async ({ art, jahr, aufbauen, termin }: VorgangsAnlage) => {
-      if (termin?.kunde && offene(termin.kunde.email, termin.kunde.abDatum) >= termin.kunde.hoechstensOffen) {
-        throw new ZuVieleOffeneTermineFehler();
-      }
-      if (termin && !termin.istFrei(termine(termin.datum, termin.datum))) {
-        throw new TerminVergebenFehler(termin.datum);
-      }
-      const nummer = buildReference(art, jahr, stored.length + 1);
-      const record: BusinessRecord = { ...aufbauen(nummer), id: String(stored.length + 1), reference: nummer, kind: art };
-      stored.unshift(record);
-      return record;
+    // Wie die Datenschicht: Ausgangsvorgang unter Sperre prüfen (B28-AUTO-01B), Termin unter Sperre frisch prüfen,
+    // dann Nummer vergeben und den Ausgangsvorgang verknüpfen. Nacheinander wie unter den Sperren der Datenbank.
+    vorgangAnlegen: (anlage: VorgangsAnlage) => {
+      const zug = warteschlange.then(async () => {
+        const { art, jahr, aufbauen, termin, ausgang } = anlage;
+        let quelle: BusinessRecord | null = null;
+        if (ausgang) {
+          vorDerSperre.aendern?.();
+          vorDerSperre.aendern = undefined;
+          quelle = stored.find((r) => r.id === ausgang.vorgangId) ?? null;
+          await ausgang.pruefen(quelle, async (nummer) => stored.find((r) => r.reference === nummer) ?? null);
+        }
+        if (termin?.kunde && offene(termin.kunde.email, termin.kunde.abDatum) >= termin.kunde.hoechstensOffen) {
+          throw new ZuVieleOffeneTermineFehler();
+        }
+        if (termin && !termin.istFrei(termine(termin.datum, termin.datum))) {
+          throw new TerminVergebenFehler(termin.datum);
+        }
+        const nummer = buildReference(art, jahr, stored.length + 1);
+        const record: BusinessRecord = { ...aufbauen(nummer), id: String(stored.length + 1), reference: nummer, kind: art };
+        stored.unshift(record);
+        const verknuepfung = ausgang && quelle ? ausgang.verknuepfen(quelle, record) : null;
+        if (quelle && verknuepfung) {
+          const index = stored.findIndex((r) => r.id === quelle!.id);
+          stored[index] = { ...stored[index], ...verknuepfung };
+        }
+        return record;
+      });
+      warteschlange = zug.catch(() => undefined);
+      return zug;
     },
     vorgangDateienSetzen: async (id: string, _ids: number[], uploads: BusinessRecord['uploads']) => {
       const index = stored.findIndex((r) => r.id === id);
@@ -239,6 +263,7 @@ beforeEach(() => {
   unbestaetigteBauformen.clear();
   ablage.an = false;
   ablage.dateien.clear();
+  vorDerSperre.aendern = undefined;
   resetRateLimits();
 });
 
@@ -826,6 +851,70 @@ describe('submitRecord', () => {
       const neu = stored.find((r) => r.reference === zwei.reference)!;
       expect(neu.internalNotes.map((n) => n.message)).toContain(`Folgetermin zu ${eins.reference}: Die Anzahlung dort ist nicht eingegangen.`);
       expect(stored.find((r) => r.reference === eins.reference)!.timeline.at(-1)?.message).toBe(`Neuer Termin gebucht: ${zwei.reference}.`);
+    });
+
+    it('bucht bei zwei gleichzeitigen Buchungen über denselben Link höchstens einen Termin (B28-AUTO-01B)', async () => {
+      const [erstes, zweites] = await freieFenster(2);
+      const anfrage = await anfragen();
+      const link = freigeben(anfrage.reference!);
+      // Beide bestehen die Vorabprüfung; erst die Bindung unter der Sperre entscheidet.
+      const [a, b] = await Promise.all([
+        terminBuchen({ ...link, appointment: erstes, consents: buchungsZustimmungen }),
+        terminBuchen({ ...link, appointment: zweites, consents: buchungsZustimmungen }),
+      ]);
+      expect([a.ok, b.ok].filter(Boolean)).toHaveLength(1);
+      const gebucht = a.ok ? a : b;
+      const abgelehnt = a.ok ? b : a;
+      expect(abgelehnt.error).toBe(`Zu dieser Anfrage ist bereits der Termin ${gebucht.reference} gebucht. Den Stand sehen Sie über den Link in Ihrer Bestätigung.`);
+      expect(termine()).toHaveLength(1);
+      expect(stored.find((r) => r.reference === anfrage.reference)!.terminFreigabe?.bookedReference).toBe(gebucht.reference);
+    });
+
+    it('prüft unter der Sperre neu: neuer Link, geänderter Preis oder eben gebuchter Termin (B28-AUTO-01B)', async () => {
+      const [erstes, zweites, drittes] = await freieFenster(3);
+      const anfrage = await anfragen();
+      const link = freigeben(anfrage.reference!);
+      const index = () => stored.findIndex((r) => r.reference === anfrage.reference);
+
+      // Das Team sendet die Freigabe während der Buchung neu: Der alte Link gilt nicht mehr.
+      vorDerSperre.aendern = () => {
+        stored[index()] = { ...stored[index()], accessTokenHash: createAccessToken().hash };
+      };
+      const alterLink = await terminBuchen({ ...link, appointment: erstes, consents: buchungsZustimmungen });
+      expect(alterLink.ok).toBe(false);
+      expect(alterLink.error).toContain('ungültig');
+      expect(termine()).toHaveLength(0);
+
+      // Preis geändert, ohne Mail an den Kunden: Gebucht wird nicht zu einem Preis, den die Seite nicht zeigte.
+      const neu = freigeben(anfrage.reference!);
+      vorDerSperre.aendern = () => {
+        stored[index()] = { ...stored[index()], terminFreigabe: { totalCents: GESAMTPREIS + 1_000 } };
+      };
+      const geaendert = await terminBuchen({ ...neu, appointment: zweites, consents: buchungsZustimmungen });
+      expect(geaendert.ok).toBe(false);
+      expect(geaendert.error).toContain('haben sich eben geändert');
+      expect(termine()).toHaveLength(0);
+
+      // Zwischen Vorabprüfung und Sperre ist ein Termin entstanden (etwa über ein zweites Fenster).
+      const dritter = freigeben(anfrage.reference!);
+      vorDerSperre.aendern = () => {
+        stored.unshift({ ...stored[index()], id: 'zwischendurch', reference: 'SM24-T-2026-0999', kind: 'termin', status: 'neu' });
+        stored[index()] = { ...stored[index()], terminFreigabe: { ...stored[index()].terminFreigabe, bookedReference: 'SM24-T-2026-0999' } };
+      };
+      const doppelt = await terminBuchen({ ...dritter, appointment: drittes, consents: buchungsZustimmungen });
+      expect(doppelt.ok).toBe(false);
+      expect(doppelt.error).toContain('bereits der Termin SM24-T-2026-0999');
+      expect(termine().map((t) => t.reference)).toEqual(['SM24-T-2026-0999']);
+    });
+
+    it('gibt dem Termin den persönlichen Link der Anfrage mit (Neu buchen, B28-AUTO-01B)', async () => {
+      const anfrage = await anfragen();
+      const link = freigeben(anfrage.reference!);
+      const gebucht = await terminBuchen({ ...link, appointment: await freiesFenster(), consents: buchungsZustimmungen });
+      expect(gebucht.ok, gebucht.error).toBe(true);
+      const termin = termine()[0];
+      expect(verifyAccessToken(link.token, termin.accessTokenHash)).toBe(true);
+      expect(termin.accessTokenHash).toBe(stored.find((r) => r.reference === anfrage.reference)!.accessTokenHash);
     });
 
     it('verknüpft eine neue Anfrage nur mit einem stornierten Termin derselben E-Mail-Adresse (E-120)', async () => {

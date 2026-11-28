@@ -166,15 +166,18 @@ function leistungen(namen: string[]): string {
   return aufzaehlung(namen.map((name) => `„${name}“`));
 }
 
-/** Eckdaten aus den Preisen: Anzahlung, Vorlauf, Fahrzeugbedarf je Leistung. */
+/**
+ * Eckdaten aus den Preisen: Vorlauf, Fahrzeugbedarf je Leistung. Keine Anzahlung (B28-AUTO-01B): Sie gehört zur
+ * verbindlichen Buchung nach der Freigabe und kommt von dort, nicht aus den Preisregeln
+ * (`anzahlungBeiBuchungText` in src/lib/autoschluessel-anfrage.ts).
+ */
 export function eckdaten(preise: LeistungsPreis[]) {
   const quotes = preise.flatMap((p) => p.mitSchluessel.map((z) => z.quote));
-  const anzahlung = spanne(quotes.map((q) => q.depositCents), formatCents);
   const vorlauf = spanne(quotes.map((q) => q.leadTimeDays), tage);
   const mitFahrzeug = preise.filter((p) => p.mitSchluessel.some((z) => z.quote.requiresVehicleOnSite)).map((p) => p.service.label);
   const ohneFahrzeug = preise.filter((p) => p.mitSchluessel.every((z) => !z.quote.requiresVehicleOnSite)).map((p) => p.service.label);
   const pruefung = preise.filter((p) => p.mitSchluessel.some((z) => erstNachPruefung(z.quote))).map((p) => p.service.label);
-  return { anzahlung, vorlauf, mitFahrzeug, ohneFahrzeug, pruefung };
+  return { vorlauf, mitFahrzeug, ohneFahrzeug, pruefung };
 }
 
 /** Werkstatt, falls in den Einstellungen gepflegt (`standort`). */

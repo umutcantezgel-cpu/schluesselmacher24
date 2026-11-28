@@ -9,9 +9,11 @@ import {
   vorgangAendern,
   vorgangAnlegen,
   vorgangDateienSetzen,
+  type AusgangsBindung,
   type TerminSperre,
   type VorgangsAenderung,
 } from '@/lib/data';
+import { AnlageAbgelehntFehler } from '@/lib/data/anlage-abgelehnt';
 import { buchungsOrt } from '@/lib/terminort';
 import { createPayment, storageStatus } from '@/lib/integrations';
 import { quoteCarKeyService } from '@/lib/pricing';
@@ -41,7 +43,7 @@ import type {
   UploadRef,
 } from '@/lib/types';
 
-import { createAccessToken } from './access-token';
+import { createAccessToken, hashToken } from './access-token';
 import { benachrichtigeNeuerVorgang } from './benachrichtigungen';
 import { OHNE_SPEICHER } from './ohne-speicher';
 
@@ -78,6 +80,19 @@ export interface TrustedRecordInput {
    * zusätzlich auf sie. Nur Server-Code setzt diese Angabe, nie der Browser.
    */
   dateienUebernehmen?: UploadRef[];
+  /**
+   * Bindung an einen bestehenden Vorgang, geprüft und verknüpft in derselben Transaktion wie die Anlage
+   * (B28-AUTO-01B: höchstens ein laufender Termin je Freigabe). Lehnt `pruefen` ab, meldet `createRecord` den
+   * Text des `AnlageAbgelehntFehler`. Nur Server-Code setzt diese Angabe.
+   */
+  ausgang?: AusgangsBindung;
+  /**
+   * Vorgegebener Link-Schlüssel statt eines neuen (B28-AUTO-01B): Der Termin aus einer Freigabe übernimmt den
+   * geprüften persönlichen Link der Anfrage. So führt „Neu buchen“ auf seiner Seite zurück auf die Buchungsseite
+   * der Freigabe, solange dieser Link dort noch gilt. Gespeichert wird wie immer nur der Hash. Nur Server-Code,
+   * nur mit einem Schlüssel, den der Server eben gegen den Ausgangsvorgang geprüft hat.
+   */
+  linkSchluessel?: string;
 }
 
 export interface CreateRecordResult {
@@ -121,7 +136,9 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
   if (!speichernMoeglich()) return { ok: false, notices, error: OHNE_SPEICHER };
   const now = new Date();
   const timestamp = now.toISOString();
-  const { token, hash } = createAccessToken();
+  const { token, hash } = input.linkSchluessel
+    ? { token: input.linkSchluessel, hash: hashToken(input.linkSchluessel) }
+    : createAccessToken();
 
   let settings: Settings;
   let saved: BusinessRecord;
@@ -139,6 +156,7 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
       // Jahr der Werkstatt: Silvester nach 23 Uhr UTC zählt schon das neue Jahr.
       jahr: jahrInBerlin(now),
       termin,
+      ...(input.ausgang ? { ausgang: input.ausgang } : {}),
       // Partnertermin ohne Zeitfenster mit Zahlung (FA-KERN-05): dieselbe Begrenzung je E-Mail-Adresse.
       ...(input.kind === 'termin' && !input.appointment && input.payment
         ? { kunde: { email: input.contact.email, hoechstensOffen: OFFENE_TERMINE_JE_EMAIL, abDatum: heuteInBerlin() } }
@@ -197,6 +215,9 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
     }
     if (error instanceof ZuVieleOffeneTermineFehler) {
       return { ok: false, notices, error: ZU_VIELE_OFFENE_TERMINE };
+    }
+    if (error instanceof AnlageAbgelehntFehler) {
+      return { ok: false, notices, error: error.message };
     }
     console.error('[vorgang] Speichern fehlgeschlagen', error);
     return { ok: false, notices, error: GENERIC_ERROR };

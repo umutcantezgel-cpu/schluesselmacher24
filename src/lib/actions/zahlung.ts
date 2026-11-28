@@ -6,23 +6,45 @@ import { checkoutAbrufen } from '@/lib/integrations/stripe';
 import { PARTNER_ZAHLUNG, istPartnerAnfrage } from '@/lib/auftragsweg';
 import { FOTOANFRAGE_ZAHLUNG, istFotoanfrage } from '@/lib/foto-freigabe';
 import { verifyAccessToken } from '@/lib/server/access-token';
+import { neuBuchenWeg } from '@/lib/server/autoschluessel-buchung';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 import { terminNochBezahlbar } from '@/lib/zahlung/ansicht';
-import { neuBuchenHref } from '@/lib/zahlung/neu-buchen';
 import { sitzungVerbuchen } from '@/lib/zahlung/verbuchen';
+import type { BusinessRecord } from '@/lib/types';
 
 export interface ZahlungFortsetzenErgebnis {
   ok: boolean;
   /** Zahlungsseite, auf die der Browser weitergeleitet wird. */
   url?: string;
   meldung?: string;
-  /** Termin verfallen: Adresse für eine neue Buchung. */
+  /**
+   * Termin verfallen: Adresse für eine neue Buchung — beim Termin aus einer Freigabe deren Buchungsseite
+   * (persönlicher Link der Anfrage), sonst der Assistent (B28-AUTO-01B).
+   */
   neuBuchen?: string;
+  /** Termin aus einer Freigabe, deren Link nicht mehr gilt: Weg zum Kontakt statt einer neuen Buchung. */
+  kontakt?: string;
 }
 
 const UNGUELTIG = 'Dieser Link ist ungültig. Bitte nutzen Sie den Link aus Ihrer Bestätigung.';
 const FEHLER = 'Die Zahlung konnte gerade nicht gestartet werden. Bitte versuchen Sie es in einigen Minuten erneut.';
 const ABGELAUFEN = 'Die Reservierung ist abgelaufen – bitte buchen Sie den Termin neu.';
+
+/**
+ * Antwort, wenn ein Termin neu gebucht werden muss: mit Weg zur Buchung, beim Termin aus einer Freigabe, deren
+ * Link nicht mehr gilt, mit Hinweis und Weg zum Kontakt (B28-AUTO-01B).
+ */
+async function neuBuchenAntwort(
+  vorgang: BusinessRecord,
+  token: string,
+  meldung: string,
+  ohneLink: string,
+): Promise<ZahlungFortsetzenErgebnis> {
+  const weg = await neuBuchenWeg(vorgang, token);
+  return weg.art === 'link'
+    ? { ok: false, meldung, neuBuchen: weg.href }
+    : { ok: false, meldung: `${ohneLink} ${weg.text}`, kontakt: weg.href };
+}
 
 /**
  * „Jetzt bezahlen“ / „Erneut bezahlen“ auf der Bestellseite.
@@ -52,7 +74,7 @@ export async function zahlungFortsetzen(eingabe: { recordId: string; token: stri
   const termin = vorgang.kind === 'termin';
   if (vorgang.status === 'storniert') {
     return termin
-      ? { ok: false, meldung: 'Dieser Termin ist storniert.', neuBuchen: neuBuchenHref(vorgang) }
+      ? neuBuchenAntwort(vorgang, token, 'Dieser Termin ist storniert.', 'Dieser Termin ist storniert.')
       : { ok: false, meldung: 'Das ist storniert. Eine Zahlung ist nicht mehr möglich.' };
   }
   if (vorgang.status === 'nicht-moeglich') {
@@ -95,7 +117,7 @@ export async function zahlungFortsetzen(eingabe: { recordId: string; token: stri
     }
     // Neue Zahlungsseite — beim Termin nur, solange er reserviert ist.
     if (termin && (zahlung.status !== 'offen' || !terminNochBezahlbar(vorgang, new Date()) || zahlung.checkoutSessionId)) {
-      return { ok: false, meldung: ABGELAUFEN, neuBuchen: neuBuchenHref(vorgang) };
+      return await neuBuchenAntwort(vorgang, token, ABGELAUFEN, 'Die Reservierung ist abgelaufen.');
     }
 
     const ergebnis = await createPayment({

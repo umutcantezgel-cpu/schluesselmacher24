@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import servicesJson from '../../content/car-key-services.json';
@@ -13,6 +16,7 @@ import {
   BESCHREIBUNG_MAX,
   BESCHREIBUNG_MIN,
   TITEL_MAX,
+  eckdaten,
   leistungsPreise,
   markenTexte,
   modellIndexierbar,
@@ -72,6 +76,31 @@ describe('leistungsPreise', () => {
     // Fester Preis mit Schlüssel, ohne Schlüssel nur ein Rahmen (quoteCarKeyService).
     expect(zweit.mitSchluessel[0].quote.mode).toBe('fest');
     expect(zweit.ohneSchluessel[0]?.quote.mode).toBe('rahmen');
+  });
+});
+
+describe('Anzahlung auf Marken- und Modellseiten (B28-AUTO-01B)', () => {
+  const seite = (datei: string) => readFileSync(path.join(process.cwd(), 'src', 'app', '(site)', 'autoschluessel', 'marken', datei), 'utf8');
+
+  it('nennt in den Eckdaten keine Anzahlung aus den Preisregeln, obwohl diese eigene Werte tragen', () => {
+    for (const [makeSlug, modelSlug, regelwert] of [['volkswagen', 'passat', 7_900], ['mercedes-benz', 'c-klasse', 8_000]] as const) {
+      const preise = leistungsPreise(marke(makeSlug), modell(makeSlug, modelSlug), kontext);
+      // Die Werte der Preisregeln bleiben unverändert (G9) …
+      expect(preise.flatMap((p) => p.mitSchluessel).some((z) => z.quote.depositCents === regelwert), `${makeSlug}/${modelSlug}`).toBe(true);
+      // … die Buchung nimmt aber die Anzahlung aus der Freigabe; die Seiten nennen deshalb keine aus den Regeln.
+      expect(eckdaten(preise)).not.toHaveProperty('anzahlung');
+    }
+  });
+
+  it('zeigt auf Modell- und Markenseite nur die Anzahlung der späteren Buchung laut Freigabe', () => {
+    const modellseite = seite('[make]/[model]/page.tsx');
+    expect(modellseite).not.toMatch(/quote\.depositCents/);
+    expect(modellseite).toContain('anzahlungBeiBuchungText(anzahlungCents)');
+    expect(modellseite).toContain('anzahlungCents: settings.booking.depositCents');
+    const markenseite = seite('[make]/page.tsx');
+    expect(markenseite).not.toMatch(/alle\.anzahlung/);
+    expect(markenseite).toContain('{ label: ANZAHLUNG_BEI_BUCHUNG, wert: deposit }');
+    expect(markenseite).toContain('const deposit = formatCents(settings.booking.depositCents);');
   });
 });
 

@@ -4,7 +4,8 @@ import { z } from 'zod';
 
 import { PARTNER_ZAHLUNG, restbetragCents, wegFuerStandort, zahlungsPlan, type Auftragsweg, type Terminstandort } from '@/lib/auftragsweg';
 import { buchungsQuote, terminFreigabeOffen, istAutoschluesselAnfrage } from '@/lib/autoschluessel-anfrage';
-import { getRecord, getRecordByReference, getSettings, vorgangAendern } from '@/lib/data';
+import { getRecord, getRecordByReference, getSettings, vorgangAendern, type AusgangsBindung } from '@/lib/data';
+import { AnlageAbgelehntFehler } from '@/lib/data/anlage-abgelehnt';
 import { formatDate } from '@/lib/format';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
 import { storageStatus } from '@/lib/integrations';
@@ -17,7 +18,7 @@ import { botVerdachtMelden, formularSchutzPruefen, scheinNummer } from '@/lib/se
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 import { requestedAppointmentSchema, terminZustimmungenSchema } from '@/lib/server/record-schema';
 import { fehlendePflichtunterlagen } from '@/lib/server/unterlagen-pflicht';
-import type { AppointmentInfo, PriceQuote, RecordConsents, SummarySection } from '@/lib/types';
+import type { AppointmentInfo, BusinessRecord, PriceQuote, RecordConsents, SummarySection, TerminFreigabeInfo } from '@/lib/types';
 
 /* ==========================================================================
    Verbindliche Terminbuchung nach der Freigabe (B28-AUTO-01, Schritt 3)
@@ -29,6 +30,14 @@ import type { AppointmentInfo, PriceQuote, RecordConsents, SummarySection } from
    Zeitfenster prüft der Server wie bisher zweimal (Vorabprüfung und unter Sperre beim Anlegen).
    Die Buchung legt einen Termin-Vorgang an wie bisher der Assistent: mit Anzahlung (Direktweg) oder
    Gesamtbetrag vorab (Partnerweg), reserviertem Zeitfenster und Eingangsbestätigung.
+
+   Höchstens ein laufender Termin je Freigabe (B28-AUTO-01B): Die Vorabprüfung unten antwortet nur schnell.
+   Entscheidend ist die Bindung an die Anfrage (`ausgang`): In derselben Transaktion wie die Anlage sperrt die
+   Datenschicht die Anfrage, prüft Link, Freigabe, Beträge und den zuletzt gebuchten Termin frisch und schreibt
+   den Verweis auf den neuen Termin. Zwei fast gleichzeitige Buchungen über denselben Link laufen so
+   nacheinander; die zweite sieht den Termin der ersten und wird abgelehnt (im Dateimodus über dessen
+   Warteschlange). Nur ein stornierter Termin (etwa: Anzahlung nicht eingegangen) gibt die Buchung wieder frei.
+   Der Termin übernimmt den persönlichen Link der Anfrage: „Neu buchen“ führt von seiner Seite dorthin zurück.
    ========================================================================== */
 
 export interface TerminBuchungEingabe {
@@ -72,6 +81,18 @@ const TERMIN_FEHLT = 'Bitte wählen Sie ein freies Zeitfenster aus.';
 const UNTERLAGEN_FEHLEN =
   'Zu Ihrer Anfrage fehlen noch Unterlagen, die wir vor einem Termin brauchen. Bitte melden Sie sich bei uns, wir helfen Ihnen weiter.';
 
+const FREIGABE_GEAENDERT =
+  'Die Angaben zu Ihrer Terminbuchung haben sich eben geändert. Bitte laden Sie die Seite neu und prüfen Sie Preis und Anzahlung.';
+
+/** Über diesen Link ist schon ein Termin gebucht, der noch läuft. */
+const bereitsGebucht = (nummer: string) =>
+  `Zu dieser Anfrage ist bereits der Termin ${nummer} gebucht. Den Stand sehen Sie über den Link in Ihrer Bestätigung.`;
+
+/** Gilt unter der Sperre noch dieselbe Freigabe wie bei der Vorabprüfung (Preis, Anzahlung, frühester Tag)? */
+function gleicheFreigabe(a: TerminFreigabeInfo, b: TerminFreigabeInfo): boolean {
+  return a.totalCents === b.totalCents && a.depositCents === b.depositCents && (a.earliestDate ?? '') === (b.earliestDate ?? '');
+}
+
 const eingabeSchema = z.object({
   recordId: z.string().min(1).max(40),
   token: z.string().min(1).max(128),
@@ -110,17 +131,11 @@ export async function terminBuchen(input: TerminBuchungEingabe): Promise<TerminB
   if (!terminFreigabeOffen(anfrage) || !anfrage.terminFreigabe) return { ok: false, notices: [], error: NICHT_FREIGEGEBEN };
   const freigabe = anfrage.terminFreigabe;
 
-  // Schon gebucht? Ein stornierter Termin (etwa: Anzahlung nicht eingegangen) gibt die Buchung wieder frei.
-  let vorher: Awaited<ReturnType<typeof getRecordByReference>> = null;
+  // Schon gebucht? Vorabprüfung für eine schnelle Antwort; verbindlich prüft die Bindung unten unter Sperre.
+  // Ein stornierter Termin (etwa: Anzahlung nicht eingegangen) gibt die Buchung wieder frei.
   if (freigabe.bookedReference) {
-    vorher = await getRecordByReference(freigabe.bookedReference);
-    if (vorher && vorher.status !== 'storniert') {
-      return {
-        ok: false,
-        notices: [],
-        error: `Zu dieser Anfrage ist bereits der Termin ${vorher.reference} gebucht. Den Stand sehen Sie über den Link in Ihrer Bestätigung.`,
-      };
-    }
+    const gebucht = await getRecordByReference(freigabe.bookedReference);
+    if (gebucht && gebucht.status !== 'storniert') return { ok: false, notices: [], error: bereitsGebucht(gebucht.reference) };
   }
 
   // Zustimmungen: alle Pflicht. Die Berechtigung hat der Kunde mit der Anfrage bestätigt (R13).
@@ -185,6 +200,33 @@ export async function terminBuchen(input: TerminBuchungEingabe): Promise<TerminB
   };
   const summary = terminZusammenfassung({ anfrage, angaben: verified.angaben, quote, weg, appointment, serviceId: verify.serviceId });
 
+  // Bindung an die Anfrage (B28-AUTO-01B): unter ihrer Sperre frisch prüfen, dann in derselben Transaktion verweisen.
+  const jetzt = new Date().toISOString();
+  const unterSperre: { vorher: BusinessRecord | null } = { vorher: null };
+  const ausgang: AusgangsBindung = {
+    vorgangId: anfrage.id,
+    pruefen: async (aktuell, nachNummer) => {
+      // Neuer Link (Freigabe erneut gesendet) oder keine Anfrage mehr: wie ein falscher Link.
+      if (!aktuell || !istAutoschluesselAnfrage(aktuell) || !verifyAccessToken(eingabe.token, aktuell.accessTokenHash)) {
+        throw new AnlageAbgelehntFehler(UNGUELTIG);
+      }
+      if (!terminFreigabeOffen(aktuell) || !aktuell.terminFreigabe) throw new AnlageAbgelehntFehler(NICHT_FREIGEGEBEN);
+      if (!gleicheFreigabe(aktuell.terminFreigabe, freigabe)) throw new AnlageAbgelehntFehler(FREIGABE_GEAENDERT);
+      const nummer = aktuell.terminFreigabe.bookedReference;
+      const gebucht = nummer ? await nachNummer(nummer) : null;
+      if (gebucht && gebucht.status !== 'storniert') throw new AnlageAbgelehntFehler(bereitsGebucht(gebucht.reference));
+      unterSperre.vorher = gebucht;
+    },
+    verknuepfen: (aktuell, termin) => ({
+      terminFreigabe: { ...aktuell.terminFreigabe, bookedReference: termin.reference, bookedAt: jetzt },
+      timeline: [...aktuell.timeline, { at: jetzt, actor: 'kunde', message: `Termin gebucht: ${termin.reference}.` }],
+      internalNotes: [
+        ...aktuell.internalNotes,
+        { at: jetzt, actor: 'system', message: `Termin ${termin.reference} über den Link zur Terminbuchung gebucht.` },
+      ],
+    }),
+  };
+
   const result = await createRecord({
     kind: 'termin',
     area: 'autoschluessel',
@@ -204,23 +246,19 @@ export async function terminBuchen(input: TerminBuchungEingabe): Promise<TerminB
       totalCents: quote.priceCents,
       remainderCents: restbetragCents(quote.priceCents, { amountCents: payment.amountCents, status: 'offen' }),
     },
+    ausgang,
+    // Derselbe persönliche Link wie die Anfrage: „Neu buchen“ auf der Terminseite führt dorthin zurück.
+    linkSchluessel: eingabe.token,
   });
   if (!result.ok || !result.reference || !result.recordId) {
     return { ok: false, notices: result.notices, error: result.error };
   }
 
-  // Anfrage und Termin aufeinander verweisen; ein Fehler kostet nur den Verweis, nie die Buchung.
-  const jetzt = new Date().toISOString();
+  // Der Verweis der Anfrage auf den Termin steht schon (Bindung oben). Hier nur noch die Notizen am Termin und
+  // am stornierten Vorgänger; ein Fehler kostet nur diese Notizen, nie die Buchung.
   const nummer = result.reference;
+  const vorher = unterSperre.vorher;
   try {
-    await vorgangAendern(anfrage.id, (v) => ({
-      terminFreigabe: { ...v.terminFreigabe, bookedReference: nummer, bookedAt: jetzt },
-      timeline: [...v.timeline, { at: jetzt, actor: 'kunde', message: `Termin gebucht: ${nummer}.` }],
-      internalNotes: [
-        ...v.internalNotes,
-        { at: jetzt, actor: 'system', message: `Termin ${nummer} über den Link zur Terminbuchung gebucht.` },
-      ],
-    }));
     const terminId = result.recordId;
     await vorgangAendern(terminId, (v) => ({
       internalNotes: [
@@ -238,7 +276,7 @@ export async function terminBuchen(input: TerminBuchungEingabe): Promise<TerminB
       }));
     }
   } catch (fehler) {
-    console.error('[termin-buchung] Anfrage und Termin nicht verknüpft', fehler);
+    console.error('[termin-buchung] Notizen zum Termin nicht gespeichert', fehler);
   }
 
   return {

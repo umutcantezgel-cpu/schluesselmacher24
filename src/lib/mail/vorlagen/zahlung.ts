@@ -4,7 +4,7 @@ import { PARTNER_NACH_ZAHLUNG, PARTNER_NICHT_ZUSTANDE, istPartnerAnfrage } from 
 import { formatCents, formatDate } from '../../format';
 import { istFotoanfrage } from '../../foto-freigabe';
 import type { BusinessRecord } from '../../types';
-import { neuBuchenHref } from '../../zahlung/neu-buchen';
+import { anfrageNummerVon, neuBuchenHref } from '../../zahlung/neu-buchen';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import {
   ANTWORT_HINWEIS,
@@ -106,7 +106,7 @@ export function kundeNichtAbgeschlossen({
   // Partnerweg (FA-KERN-04): Gesamtbetrag statt Anzahlung, kein reserviertes Zeitfenster der Werkstatt.
   const partnerTermin = vorgang.kind === 'termin' && vorgang.payment?.scope === 'gesamt';
   // Termin aus der Freigabe einer kostenlosen Anfrage (B28-AUTO-01): Neu gebucht wird über den Link aus der Freigabe-Mail.
-  const anfrageNummer = vorgang.kind === 'termin' && typeof vorgang.payload?.anfrageNummer === 'string' ? vorgang.payload.anfrageNummer : null;
+  const anfrageNummer = anfrageNummerVon(vorgang);
   const ueberFreigabeLink = anfrageNummer
     ? `Über den persönlichen Link aus unserer E-Mail zur Freigabe Ihrer Anfrage ${anfrageNummer} können Sie neu buchen.`
     : null;

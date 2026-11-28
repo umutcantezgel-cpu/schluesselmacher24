@@ -67,6 +67,25 @@ export const ERST_MIT_BUCHUNG =
 /** In der Anfrage gibt es weder Termin noch Zahlung. */
 export const OHNE_TERMIN_OHNE_ZAHLUNG = 'In diesem Schritt wählen Sie keinen Termin und zahlen nichts.';
 
+/* ---------- Anzahlung auf Marken- und Modellseiten (B28-AUTO-01B) -------- */
+
+/**
+ * Die Anzahlung gehört nur zur verbindlichen Buchung nach der Freigabe. Ihre Höhe setzt das Team dort
+ * (Vorschlag: `booking.depositCents` aus den Einstellungen); eine Anzahlung aus den Preisregeln nimmt die
+ * Buchung nicht. Marken- und Modellseiten nennen deshalb nur diesen Vorschlag, ausdrücklich als Anzahlung der
+ * späteren Buchung, und keine Beträge aus den Preisregeln.
+ */
+export const ANZAHLUNG_BEI_BUCHUNG = 'Anzahlung bei Buchung';
+
+/** Satz zur Anzahlung für Seiten vor der Anfrage: kostenlos anfragen, Anzahlung erst bei der Buchung laut Freigabe. */
+export function anzahlungBeiBuchungText(depositCents: number): string {
+  return (
+    `${ANFRAGE_KOSTENLOS} Eine Anzahlung fällt erst an, wenn Sie nach unserer Prüfung Ihren Termin verbindlich `
+    + `buchen. Ihre Höhe nennen wir in der Freigabe, in der Regel ${formatCents(depositCents)}. Sie wird vollständig `
+    + 'auf den Gesamtpreis angerechnet.'
+  );
+}
+
 /* ---------- Orientierungspreis ------------------------------------------ */
 
 /** Preis aus den Preisregeln als Text, ohne Zusage; `null`, wenn es keinen gibt (Prüfung). */

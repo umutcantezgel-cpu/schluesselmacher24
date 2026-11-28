@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
 import type { KeyKind, VehicleMake } from '@/lib/types';
+import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { aufzaehlung, eckdaten, leistungsPreise, markeIndexierbar, markenTexte, preisAb } from '@/lib/fahrzeug-texte';
@@ -81,12 +82,13 @@ export default async function MakePage(props: PageProps) {
   const models = [...make.models].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const kinds = keyKindsOfMake(make);
   const onSiteCount = models.filter((m) => m.requiresVehicleOnSite).length;
-  // Preise je Modell wie im Termin-Assistenten; Anzahlung und Vorlauf über alle Modelle und Leistungen.
+  // Preise je Modell wie im Termin-Assistenten; Vorlauf über alle Modelle und Leistungen. Die Anzahlung gehört zur
+  // verbindlichen Buchung nach der Freigabe: deren Vorschlag aus den Einstellungen, nie aus den Preisregeln (B28-AUTO-01B).
   const preiseJeModell = new Map(
     models.map((model) => [model.id, leistungsPreise(make, model, { services, rules, booking: settings.booking })]),
   );
   const alle = eckdaten([...preiseJeModell.values()].flat());
-  const deposit = alle.anzahlung ?? formatCents(settings.booking.depositCents);
+  const deposit = formatCents(settings.booking.depositCents);
   const vorlauf = alle.vorlauf ?? `${settings.booking.leadTimeDays} Tage`;
   const abPreis = (modelId: string) => {
     const ab = preisAb(preiseJeModell.get(modelId) ?? []);
@@ -103,7 +105,7 @@ export default async function MakePage(props: PageProps) {
 
   const felder = [
     { label: 'Hinterlegte Modelle', wert: formatNumber(models.length) },
-    { label: 'Anzahlung', wert: deposit },
+    { label: ANZAHLUNG_BEI_BUCHUNG, wert: deposit },
     { label: 'Vorlauf', wert: `ca. ${vorlauf}` },
   ];
 
