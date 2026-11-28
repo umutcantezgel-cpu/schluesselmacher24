@@ -1,6 +1,7 @@
 import { getCities, getCollection, getGuides, getServicePages } from '@/lib/data';
 import { areaByKey } from '@/lib/navigation';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
+import { istZweitfassung } from '@/lib/seo/kanonisch';
 import type { CityPage, Guide, PageContent, ServicePage } from '@/lib/types';
 
 /* ==========================================================================
@@ -87,22 +88,28 @@ export async function gegenrichtung(pfad: string, { ausser = [], max = 3 }: { au
 
 /* ---------- Quellen aus der Datenschicht --------------------------------- */
 
+/* Eine Zweitfassung (Canonical im Admin zeigt auf eine andere Seite, FA-SEO-01D) ist keine Quelle der
+   Gegenrichtung, so wie sie auch nicht in der Sitemap steht. */
+
 export function quellenAusSeiten(seiten: PageContent[]): VerweisQuelle[] {
   return seiten
-    .filter((seite) => !seite.seo.noindex && seite.headline?.trim())
-    .map((seite) => ({ pfad: seite.route ? `/${seite.route}` : '/', titel: seite.headline, links: seite.seo.internalLinks ?? [] }));
+    .map((seite) => ({ seite, pfad: seite.route ? `/${seite.route}` : '/' }))
+    .filter(({ seite, pfad }) => !seite.seo.noindex && seite.headline?.trim() && !istZweitfassung(seite.seo, pfad))
+    .map(({ seite, pfad }) => ({ pfad, titel: seite.headline, links: seite.seo.internalLinks ?? [] }));
 }
 
 export function quellenAusLeistungen(leistungen: ServicePage[]): VerweisQuelle[] {
   return leistungen
-    .filter((leistung) => !leistung.seo.noindex)
-    .map((leistung) => ({ pfad: `/${leistung.area}/${leistung.slug}`, titel: leistung.title, links: leistung.seo.internalLinks ?? [] }));
+    .map((leistung) => ({ leistung, pfad: `/${leistung.area}/${leistung.slug}` }))
+    .filter(({ leistung, pfad }) => !leistung.seo.noindex && !istZweitfassung(leistung.seo, pfad))
+    .map(({ leistung, pfad }) => ({ pfad, titel: leistung.title, links: leistung.seo.internalLinks ?? [] }));
 }
 
 export function quellenAusRatgebern(ratgeber: Guide[]): VerweisQuelle[] {
   return ratgeber
-    .filter((beitrag) => !beitrag.seo.noindex)
-    .map((beitrag) => ({ pfad: `/ratgeber/${beitrag.slug}`, titel: beitrag.title, links: beitrag.seo.internalLinks ?? [] }));
+    .map((beitrag) => ({ beitrag, pfad: `/ratgeber/${beitrag.slug}` }))
+    .filter(({ beitrag, pfad }) => !beitrag.seo.noindex && !istZweitfassung(beitrag.seo, pfad))
+    .map(({ beitrag, pfad }) => ({ pfad, titel: beitrag.title, links: beitrag.seo.internalLinks ?? [] }));
 }
 
 /**
@@ -111,7 +118,7 @@ export function quellenAusRatgebern(ratgeber: Guide[]): VerweisQuelle[] {
  * (`servicesOffered`): So verweist jede angebotene Leistung zurück auf den Ort (FA-25-17).
  */
 export function quellenAusOrten(orte: CityPage[]): VerweisQuelle[] {
-  return orte.filter(stadtIndexierbar).map((ort) => ({
+  return orte.filter((ort) => stadtIndexierbar(ort) && !istZweitfassung(ort.seo, `/standorte/${ort.slug}`)).map((ort) => ({
     pfad: `/standorte/${ort.slug}`,
     titel: `Schlüssel- und Schließtechnik in ${ort.city}`,
     links: [

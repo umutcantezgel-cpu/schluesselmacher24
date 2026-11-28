@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ortsseiteGruende } from '@/lib/rechtliches/indexierung';
 import type { CityPage } from '@/lib/types';
 
-import { eingehendeVerweise, passtDazu, quellenAusOrten, zielPfad, type VerweisQuelle } from './verweise';
+import { eingehendeVerweise, passtDazu, quellenAusOrten, quellenAusRatgebern, quellenAusSeiten, zielPfad, type VerweisQuelle } from './verweise';
 
 const QUELLEN: VerweisQuelle[] = [
   { pfad: '/ratgeber/zylinder-richtig-ausmessen', titel: 'Zylinder richtig ausmessen', links: [{ href: '/gleichschliessende-zylinder', label: 'x' }] },
@@ -75,6 +75,21 @@ describe('Verweisliste „Passt dazu“', () => {
     expect(quellen[0].titel).toBe('Schlüssel- und Schließtechnik in wetzlar');
     expect(quellen[0].links.map((l) => l.href)).toEqual(['/standorte', '/autoschluessel', '/schliessanlagen']);
     expect(eingehendeVerweise('/autoschluessel', quellen)).toEqual([{ href: '/standorte/wetzlar', label: 'Schlüssel- und Schließtechnik in wetzlar' }]);
+  });
+});
+
+describe('Gegenrichtung ohne Zweitfassungen (FA-SEO-01D)', () => {
+  it('nimmt eine Seite mit Canonical auf eine andere Adresse nicht als Quelle, eine mit eigener Adresse schon', () => {
+    const seite = (route: string, canonical?: string) =>
+      ({ route, headline: `Erfundene Seite ${route}`, seo: { internalLinks: [{ href: '/ziel', label: 'Ziel' }], ...(canonical ? { canonical } : {}) } }) as never;
+    const pfade = quellenAusSeiten([seite('haupt'), seite('neben', '/haupt'), seite('selbst', '/selbst')]).map((q) => q.pfad);
+    expect(pfade).toEqual(['/haupt', '/selbst']);
+  });
+
+  it('gilt ebenso für Ratgeber', () => {
+    const beitrag = (slug: string, canonical?: string) =>
+      ({ slug, title: `Erfundener Beitrag ${slug}`, seo: { internalLinks: [], ...(canonical ? { canonical } : {}) } }) as never;
+    expect(quellenAusRatgebern([beitrag('a'), beitrag('b', '/ratgeber/a')]).map((q) => q.pfad)).toEqual(['/ratgeber/a']);
   });
 });
 

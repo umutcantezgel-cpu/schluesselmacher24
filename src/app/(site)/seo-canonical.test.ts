@@ -268,7 +268,11 @@ describe('Eine Stelle für die Entscheidung', () => {
 
   it('Strukturdaten und Brotkrumen lesen den Eintrag nicht, sie behalten die eigene Adresse', () => {
     const ordner = path.resolve(__dirname, '../../components/seo');
-    for (const name of readdirSync(ordner).filter((n) => /\.tsx?$/.test(n) && !/\.test\./.test(n))) {
+    // Ausgenommen ist nur die Verweisliste „Passt dazu“ (verweise.ts): Sie lässt Zweitfassungen als Quelle weg
+    // (istZweitfassung), schreibt aber keine Adresse in Strukturdaten oder Brotkrumen.
+    const dateien = readdirSync(ordner).filter((n) => /\.tsx?$/.test(n) && !/\.test\./.test(n) && n !== 'verweise.ts');
+    expect(dateien).toEqual(expect.arrayContaining(['json-ld.tsx', 'seiten-daten.tsx']));
+    for (const name of dateien) {
       const quelle = readFileSync(path.join(ordner, name), 'utf8');
       expect(quelle, name).not.toMatch(/canonical|kanonisch/i);
     }
