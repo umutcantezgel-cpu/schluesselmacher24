@@ -232,6 +232,12 @@ export const KONTAKT_MUSTER = {
     /(?<!\p{L})nach Foto(?!\p{L})/giu,
   ],
   // „Demo“ als Wortanfang (nicht Demografie, Demontage …), Testnamen der Hersteller, Kennzeichnung der Beispielartikel
+  // Erreichbarkeit nur im Wortlaut des Inhabers (FA-23, R9): kein „24 Stunden geöffnet“ in gepflegten Texten
+  erreichbarkeit: [
+    /(?<!\d)24\s?(?:Stunden|h)\s+geöffnet/giu,
+    /rund\s+um\s+die\s+Uhr\s+geöffnet/giu,
+    /durchgehend\s+geöffnet/giu,
+  ],
   demo: /(?<!\p{L})(?:Demo(?!gra|kra|nst|nt)|Testwerk|Musterwerk|Musterbau|Testbau|Testhersteller|\(Beispiel\))/giu,
   email: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24}/g,
   // Inland +49 / 0049 / 0, Ausland mit Ländervorwahl; Mindestlängen in kontaktTreffer
@@ -263,12 +269,13 @@ export interface GueltigeKontakte {
   anschriften: ReadonlySet<string>;
 }
 
-export type KontaktPruefung = 'platzhalter' | 'alt' | 'demo' | 'mail' | 'telefon' | 'anschrift';
+export type KontaktPruefung = 'platzhalter' | 'alt' | 'erreichbarkeit' | 'demo' | 'mail' | 'telefon' | 'anschrift';
 
 /** Bezeichnung je Prüfung in der Meldung. */
 export const KONTAKT_PRUEFUNG_TITEL: Record<KontaktPruefung, string> = {
   platzhalter: 'Entwurfsrest oder Testangabe',
   alt: 'Ersetzte Angabe (frühere Anschrift, Zeit oder Bezeichnung)',
+  erreichbarkeit: 'Aussage zur Erreichbarkeit nicht im Wortlaut des Inhabers (FA-23)',
   demo: 'Test- oder Beispielname',
   mail: 'Mailadresse außerhalb der eigenen Domain',
   telefon: 'Telefonnummer, die nicht in den Einstellungen steht',
@@ -338,6 +345,7 @@ export function kontaktTreffer(text: string, gueltig: GueltigeKontakte): Kontakt
   };
   for (const muster of KONTAKT_MUSTER.platzhalter) suchen(muster, 'platzhalter');
   for (const muster of KONTAKT_MUSTER.alt) suchen(muster, 'alt');
+  for (const muster of KONTAKT_MUSTER.erreichbarkeit) suchen(muster, 'erreichbarkeit');
   suchen(KONTAKT_MUSTER.email, 'mail', (m) => mailFremd(m[0]));
   // „tel:“ vor der Nummer durch gleich viele Leerzeichen ersetzen: Die Stellen bleiben gleich.
   for (const m of text.replace(/\btel:/gi, '    ').matchAll(KONTAKT_MUSTER.telefon)) {
@@ -437,8 +445,11 @@ const TECHNISCHE_FELDER: ReadonlySet<string> = new Set([
   'id', 'kennung', 'slug', 'route', 'blockType', '_status', 'createdAt', 'updatedAt', 'publishedAt',
   'url', 'thumbnailURL', 'filename', 'mimeType', 'filesize', 'prefix', '_object_key', 'rolle', 'rollen',
 ]);
-/** Interne Felder, deren Wert nie erscheint und nicht ins Build-Protokoll gehört. */
-const INTERNE_FELDER: ReadonlySet<string> = new Set(['steuernummer']);
+/**
+ * Interne Felder, deren Wert nie auf der Seite erscheint: die Steuernummer (gehört nicht ins Build-Protokoll) und
+ * die Notiz zur Logo-Freigabe beim Hersteller (darf die Mailadresse des Herstellers nennen, die zugestimmt hat).
+ */
+export const INTERNE_FELDER: ReadonlySet<string> = new Set(['steuernummer', 'freigabeNotiz']);
 const ZEITSTEMPEL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 
 /** Ein Text aus einem Dokument: Pfad aus Feldnamen und Zeilen (ab 0), `verweis` für das Ziel eines Verweises im Rich Text. */

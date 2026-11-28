@@ -76,6 +76,7 @@ describe('Gleichstand mit dem Prüfwerkzeug reste.mjs', () => {
     expect(KONTAKT_MUSTER.platzhalter.map(form)).toEqual((konstante('PLATZHALTER') as RegExp[]).map(form));
     expect(KONTAKT_MUSTER.alt.map(form)).toEqual((konstante('ALT') as RegExp[]).map(form));
     expect(form(KONTAKT_MUSTER.demo)).toEqual(form(konstante('DEMO_WOERTER') as RegExp));
+    expect(KONTAKT_MUSTER.erreichbarkeit.map(form)).toEqual((konstante('ERREICHBARKEIT') as RegExp[]).map(form));
     expect(form(KONTAKT_MUSTER.email)).toEqual(form(konstante('EMAIL') as RegExp));
     expect(form(KONTAKT_MUSTER.telefon)).toEqual(form(konstante('TELEFON') as RegExp));
     const strasse = konstante('STRASSE') as string;

@@ -65,6 +65,15 @@ describe('kontaktFunde: Muster wie im Prüfwerkzeug, je Treffer und knapp kein T
     }
   });
 
+  it('Erreichbarkeit nicht im Wortlaut des Inhabers (FA-23, R9)', () => {
+    for (const wert of ['24 Stunden geöffnet', '24h geöffnet', 'Wir haben rund um die Uhr geöffnet', 'durchgehend geöffnet']) {
+      expect(pruefungen(wert), wert).toContain('erreichbarkeit');
+    }
+    for (const wert of ['Notdienst rund um die Uhr', '124 Stunden geöffnet', 'innerhalb von 24 Stunden', 'Montag geöffnet']) {
+      expect(pruefungen(wert), wert).not.toContain('erreichbarkeit');
+    }
+  });
+
   it('Test- und Beispielnamen', () => {
     for (const wert of ['Demo', 'Demoversion', 'Testwerk', 'Musterbau', 'Testhersteller', 'Zwischensumme (Beispiel)']) {
       expect(pruefungen(wert), wert).toEqual(['demo']);
@@ -195,7 +204,7 @@ describe('Erlaubte Fremdangaben (aus dem Prüfwerkzeug übernommen)', () => {
 });
 
 describe('dokumentTexte: Zeichenketten und Rich Text, ohne technische Felder', () => {
-  it('übergeht Kennungen, Zeitstempel, Status, Dateiangaben, Rollen und die Steuernummer', () => {
+  it('übergeht Kennungen, Zeitstempel, Status, Dateiangaben, Rollen, die Steuernummer und die interne Freigabenotiz', () => {
     const dokument = {
       id: 7,
       kennung: 'team@beispiel.test',
@@ -208,6 +217,7 @@ describe('dokumentTexte: Zeichenketten und Rich Text, ohne technische Felder', (
       filename: 'example.png',
       rollen: ['inhaber'],
       firma: { steuernummer: '030 23125 123', telefon: '030 23125 124' },
+      logoFreigabe: { freigabeNotiz: 'Zustimmung per Mail von marketing@hersteller.test' },
       aktiv: true,
       preis: 12.5,
       bild: 3,

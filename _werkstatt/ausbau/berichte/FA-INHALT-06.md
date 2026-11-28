@@ -108,3 +108,8 @@ Die Wegwerf-Datenbank `sm24_inhalt06` ist gelöscht. `sm24_pflicht` (Browser-Tes
 - Für das Team: Die Texte der fünf Schließsysteme und der elf Zutrittsbausteine sind jetzt im Admin unter **Inhalte** → **Erklärtexte Schließanlagen und Zutritt** pflegbar. Leer lassen heißt: der Standardtext gilt. Anleitung: `docs/betrieb/erklaertexte-pflegen.md`. Bitte keine Preise, keine Zusagen zu Normen und keine Herstellerversprechen eintragen.
 
 === ENDE FA-INHALT-06 · BEREIT ZUR RÜCKGABE ===
+
+## Abnahme durch den Orchestrator (28.11.2026, 23:35 MEZ)
+- Migration gelesen: nur `CREATE TYPE`, `CREATE TABLE`, Fremdschlüssel und Indizes des neuen Globals; `down` mit `IF EXISTS` in richtiger Reihenfolge. Übernommen als 7ee3af7.
+- Gemeinsamer Stand mit FA-QA-03C: Typprüfung, Lint, Unit 5500, DB 218; Build mit leerer Datenbank 206/206, Seed „16 angelegt“, Browser ohne Befund (siehe FA-QA-03C, Abnahme).
+- Offene Fragen: (1) feste Namen auf den Reiterknöpfen des Schließplans (`visual/**`) als Nachzug vorgemerkt, Wirkung nur, wenn der Betrieb einen Systemnamen ändert; (2) Vergleichstabelle bleibt ohne `anywhere`; (3) Speichern darf das Team wie bei den Seitentexten. Begriffsfrage „Zentralschlossanlage“ an die Inhaberin (MENSCHEN).

@@ -126,3 +126,17 @@ Livegang-Prüfung: 4 Funde unter „Kontaktdaten in den Inhalten“ (oben).
 - **Team**: Abschnitt 13 in `docs/betrieb/admin-alltag.md`. Die Meldung nennt den Pfad im Admin; dort das Feld korrigieren und neu veröffentlichen.
 
 === ENDE FA-QA-03C · BEREIT ZUR RÜCKGABE ===
+
+## Abnahme durch den Orchestrator (28.11.2026, 23:35 MEZ)
+- Übernommen als 88f099d. Nachzug 3358813: Das neue Global `systemerklaerungen` (FA-INHALT-06) steht in `GEPRUEFTE_GLOBALS`; `docs/LIVEGANG.md` nennt die Prüfung der Inhalte.
+- Build mit neuer, leerer Datenbank `sm24_frisch_3` auf dem gemeinsamen Stand (FA-INHALT-06 und FA-QA-03C): Migrationen mit `20261128_215901_systemerklaerungen`, Seed „systemerklaerungen: 16 angelegt“, Livegang-Prüfung „24119 Texte geprüft“ ohne Fund, `next build` 206/206. Browser (iPhone 13, Desktop) auf acht Seiten: 200, keine Konsolenfehler, kein seitliches Überlaufen. Datenbank danach gelöscht.
+- Entscheidungen zu den offenen Fragen:
+  1. ERREICHBARKEIT übernommen (drei Muster aus `reste.mjs`, Gleichstand-Test erweitert, Test mit Treffer und knapp kein Treffer; „Notdienst rund um die Uhr“ bleibt kein Fund).
+  2. „Max Muster“ bleibt draußen, solange `reste.mjs` es nicht kennt.
+  3. Unterdomains als Fund: bestätigt (Vorgabe `liegtAufEigenerDomain`).
+  4. Alternativtexte der Medien: nicht in diesem Paket; Teil von FA-INHALT-04B (Alt-Text-Pflicht).
+  5. Interne Notizen: Die Freigabenotiz beim Hersteller (`freigabeNotiz`, „Nur intern“) ist jetzt ausgenommen, weil sie die Mailadresse des zustimmenden Herstellers nennen darf; Test erweitert. Sonst gibt es in den geprüften Sammlungen kein als intern beschriebenes Feld.
+  6. Sperrtage und Orte bleiben ausgeschlossen: bestätigt.
+  7. Werkzeug-Test bei entfallendem `_werkstatt`: so lassen (G8); beim Abschluss mit entfernen.
+  8. Prüfung nach dem Build (beim Speichern oder täglich): vorgemerkt für die Zeit nach dem Livegang.
+- Prüfkette nach dem Nachzug: Typprüfung, Lint, Unit 5501, DB (Datei livegang-kontakte) 4 grün; `reste.mjs --nur erreichbarkeit` ohne Fund.
