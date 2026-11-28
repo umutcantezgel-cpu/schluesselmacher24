@@ -6,6 +6,7 @@
  */
 
 import { auftragswegZeilen } from '../auftragsweg';
+import { freigabeZeilen } from '../autoschluessel-anfrage';
 import { istEinsendung } from '../einsenden/vorgang';
 import { KATEGORIE_LABEL, positionArt } from '../druckansichten';
 import { fahrzeugklasseText } from '../fahrzeuge/anfrage-klassen';
@@ -265,6 +266,20 @@ export function vorgangsblattInhalt({ vorgang, firma, bilder = [], jetzt = new D
         },
         { name: 'Hinweis an den Kunden', wert: freigabe.note ?? '' },
         { name: 'Freigegeben am', wert: freigabe.approvedAt ? uhr(freigabe.approvedAt) : '' },
+      ],
+    });
+  }
+
+  // Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01).
+  const terminFreigabe = vorgang.terminFreigabe;
+  if (terminFreigabe && Object.keys(terminFreigabe).length) {
+    abschnitte.push({
+      titel: 'Terminbuchung freigegeben',
+      zeilen: [
+        ...freigabeZeilen(terminFreigabe).map(([name, wert]) => ({ name, wert })),
+        { name: 'Hinweis an den Kunden', wert: terminFreigabe.note ?? '' },
+        { name: 'Freigegeben am', wert: terminFreigabe.approvedAt ? uhr(terminFreigabe.approvedAt) : '' },
+        { name: 'Gebuchter Termin', wert: terminFreigabe.bookedReference ?? '', mono: true },
       ],
     });
   }

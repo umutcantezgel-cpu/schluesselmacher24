@@ -10,9 +10,11 @@ import { bestaetigungSenden } from '../hooks/bestaetigung-senden';
 import { kundenNachrichtSenden } from '../hooks/kunden-nachricht';
 import { korrekturText, stornoKorrekturVorAenderung } from '../hooks/storno-korrektur';
 import { druckansichten } from '../hooks/druckansichten';
+import { terminfreigabeVorAenderung } from '../hooks/terminfreigabe';
 import { terminAktionen } from '../hooks/termin-aktionen';
 import { vorgangNachAenderung, vorgangVorAenderung } from '../hooks/vorgang-benachrichtigen';
 import { AUFTRAGSWEGE, AUFTRAGSWEG_LABEL } from '../../lib/auftragsweg';
+import { AUTOSCHLUESSEL_ANFRAGE_QUELLE } from '../../lib/autoschluessel-anfrage';
 import { KATEGORIE_LABEL } from '../../lib/druckansichten';
 import { AUSZAHLUNG_LABEL, VERMITTLUNG_LABEL, VERMITTLUNG_STAENDE } from '../../lib/partner/vermittlung';
 import { LEAD_ERGEBNISSE, LEAD_RUECKGABEN } from '../../lib/partner/lead-verlauf';
@@ -46,6 +48,15 @@ export function steckplatzUebersicht(daten: Record<string, unknown> | null | und
 }
 
 export { VORGANG_STATUS };
+
+/** Kostenlose Autoschlüssel-Anfrage aus dem Assistenten (B28-AUTO-01): nur dann zeigt das Backend die Terminfreigabe. */
+function istAutoAnfrageImAdmin(data: Record<string, unknown> | null | undefined): boolean {
+  return (
+    data?.art === 'anfrage'
+    && data?.bereich === 'autoschluessel'
+    && (data?.daten as Record<string, unknown> | null | undefined)?.quelle === AUTOSCHLUESSEL_ANFRAGE_QUELLE
+  );
+}
 
 const AKTEURE = [
   { label: 'Kunde', value: 'kunde' },
@@ -195,7 +206,16 @@ export const Vorgaenge: CollectionConfig = {
     // Zahlungsstand ändert.
     // Storno mit Entscheidung zur Erstattung und Korrekturpositionen (FA-KERN-05) nach der Erstattung.
     // Lead-Verlauf (FA-PLATTFORM-01B) nach der Prüfung der Vermittlung: nur Wechsel, die gelten, kommen hinein.
-    beforeChange: [vorgangVorAenderung, vermittlungVorAenderung, leadVerlaufVorAenderung, stornoKorrekturVorAenderung, auftragswegVorAenderung],
+    // Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01) nach den Statusmails: Sie prüft Preis und
+    // Anzahlung beim Freigeben und merkt die Freigabe-Mail erneut vor, wenn sich die Angaben danach ändern.
+    beforeChange: [
+      vorgangVorAenderung,
+      terminfreigabeVorAenderung,
+      vermittlungVorAenderung,
+      leadVerlaufVorAenderung,
+      stornoKorrekturVorAenderung,
+      auftragswegVorAenderung,
+    ],
     afterChange: [vorgangNachAenderung, vermittlungNachAenderung],
   },
   endpoints: [bestaetigungSenden, kundenNachrichtSenden, ...terminAktionen, ...druckansichten],
@@ -302,7 +322,8 @@ export const Vorgaenge: CollectionConfig = {
         description:
           'Mail geht bei „Freigegeben“, „Nicht möglich“, „Wartet auf Kunde“, „Terminiert“, „Versendet“ '
           + 'und „Storniert“. Bei Schlüsseln nach Vorlage enthält die Freigabe Preis, Zahlungslink und '
-          + 'ggf. die Einsendeanweisung. '
+          + 'ggf. die Einsendeanweisung. Bei der kostenlosen Autoschlüssel-Anfrage enthält sie den verbindlichen '
+          + 'Preis und den persönlichen Link zur Terminbuchung. '
           + 'Haken entfernen, um diesen einen Wechsel still zu speichern.',
       },
     },
@@ -528,6 +549,92 @@ export const Vorgaenge: CollectionConfig = {
                   type: 'textarea',
                   label: 'Hinweis an den Kunden',
                   admin: { description: 'Erscheint in der Mail zur Freigabe bzw. als Begründung bei „Nicht möglich“.' },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Terminbuchung freigeben',
+          // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): prüfen, Preis nennen, Terminbuchung freigeben.
+          admin: { condition: (data) => istAutoAnfrageImAdmin(data) },
+          description:
+            'Kostenlose Autoschlüssel-Anfrage: Der Kunde hat noch keinen Termin und nichts bezahlt. Angaben und Unterlagen '
+            + 'prüfen, den verbindlichen Gesamtpreis eintragen und rechts den Status „Freigegeben“ setzen. Der Kunde erhält '
+            + 'dann per Mail Preis, Anzahlung und seinen persönlichen Link zur Terminbuchung; erst mit der Buchung und der '
+            + 'Anzahlung wird es verbindlich. Ändern Sie Preis, Anzahlung oder Datum danach, geht die Mail mit einem neuen '
+            + 'Link erneut hinaus (der alte gilt dann nicht mehr). Geht es nicht: Status „Nicht möglich“ und die Begründung '
+            + 'unter „Hinweis an den Kunden“. Die Buchung legt einen eigenen Termin-Vorgang an; seine Nummer steht unten.',
+          fields: [
+            {
+              name: 'terminfreigabe',
+              type: 'group',
+              label: 'Terminbuchung freigeben',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'gesamtpreisCent',
+                      type: 'number',
+                      label: 'Verbindlicher Gesamtpreis (Cent)',
+                      min: 0,
+                      admin: {
+                        width: '34%',
+                        step: 1,
+                        description: 'Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis zur Orientierung steht unter „Übersicht“.',
+                      },
+                    },
+                    {
+                      name: 'anzahlungCent',
+                      type: 'number',
+                      label: 'Anzahlung (Cent)',
+                      min: 0,
+                      admin: {
+                        width: '33%',
+                        step: 1,
+                        description: 'Leer lassen = Vorschlag aus den Einstellungen (Reiter Termine), höchstens der Gesamtpreis. Wird beim Freigeben eingetragen.',
+                      },
+                    },
+                    {
+                      name: 'fruehestensAb',
+                      type: 'date',
+                      label: 'Termin frühestens ab (optional)',
+                      admin: {
+                        width: '33%',
+                        date: { pickerAppearance: 'dayOnly', displayFormat: 'dd.MM.yyyy' },
+                        description: 'Etwa, wenn der Rohling erst bestellt werden muss. Leer = ab dem üblichen Vorlauf.',
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: 'restZahlarten',
+                  type: 'select',
+                  hasMany: true,
+                  label: 'Zahlart des Rests beim Termin',
+                  options: REST_ZAHLARTEN,
+                  admin: { description: 'Optional. Erscheint in Mail, Buchungsseite und Bestätigung, etwa „bar oder mit Karte“.' },
+                },
+                {
+                  name: 'hinweis',
+                  type: 'textarea',
+                  label: 'Hinweis an den Kunden',
+                  admin: { description: 'Erscheint in der Mail zur Freigabe und auf der Buchungsseite bzw. als Begründung bei „Nicht möglich“.' },
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'freigegebenAm', type: 'date', label: 'Freigegeben am', admin: { width: '34%', ...nurLesen, ...zeitpunkt }, ...systemFeld },
+                    {
+                      name: 'terminNummer',
+                      type: 'text',
+                      label: 'Gebuchter Termin (Vorgangsnummer)',
+                      admin: { width: '33%', ...nurLesen, description: 'Setzt die Buchung. Den Termin finden Sie über die Suche nach dieser Nummer.' },
+                      ...systemFeld,
+                    },
+                    { name: 'gebuchtAm', type: 'date', label: 'Gebucht am', admin: { width: '33%', ...nurLesen, ...zeitpunkt }, ...systemFeld },
+                  ],
                 },
               ],
             },

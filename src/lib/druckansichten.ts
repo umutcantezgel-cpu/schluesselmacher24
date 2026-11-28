@@ -13,6 +13,7 @@
    ========================================================================== */
 
 import { auftragswegZeilen } from './auftragsweg';
+import { freigabeZeilen } from './autoschluessel-anfrage';
 import { formatCents, formatDate, formatDateTime, formatDuration } from './format';
 import { fahrzeugklasseText } from './fahrzeuge/anfrage-klassen';
 import { escapeHtml } from './mail/html';
@@ -232,6 +233,21 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
         ['Originalschlüssel einsenden', freigabe.sendInRequired === undefined ? '' : freigabe.sendInRequired ? 'ja' : 'nein'],
         ['Hinweis an den Kunden', t(freigabe.note ?? '')],
         ['Freigegeben am', freigabe.approvedAt ? t(`${formatDateTime(freigabe.approvedAt)} Uhr`) : ''],
+      ]),
+      '</section>',
+    );
+  }
+
+  // Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01), wie im Vorgangsblatt.
+  const terminFreigabe = vorgang.terminFreigabe;
+  if (terminFreigabe && Object.keys(terminFreigabe).length) {
+    teile.push(
+      '<section><h2>Terminbuchung freigegeben</h2>',
+      tabelle([
+        ...freigabeZeilen(terminFreigabe).map(([name, wert]): [string, string] => [name, t(wert)]),
+        ['Hinweis an den Kunden', t(terminFreigabe.note ?? '')],
+        ['Freigegeben am', terminFreigabe.approvedAt ? t(`${formatDateTime(terminFreigabe.approvedAt)} Uhr`) : ''],
+        ['Gebuchter Termin', t(terminFreigabe.bookedReference ?? '')],
       ]),
       '</section>',
     );

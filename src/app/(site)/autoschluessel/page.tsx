@@ -613,7 +613,7 @@ export default async function AutoschluesselHubPage() {
         />
         <ul className="mt-6 grid border-t border-border md:grid-cols-2 md:gap-x-gutter">
           {[
-            { href: '/autoschluessel/anfrage', label: 'Termin anfragen', description: 'Fahrzeug wählen, Preis sehen, Termin buchen' },
+            { href: '/autoschluessel/anfrage', label: 'Termin anfragen', description: 'Kostenlos anfragen, nach der Prüfung Termin buchen' },
             { href: '/autoschluessel/marken', label: 'Marken und Modelle', description: 'Schlüsselarten je Fahrzeug nachschlagen' },
             { href: '/ratgeber/autoschluessel-verloren-was-tun', label: 'Schlüssel verloren: was tun?', description: 'Was Sie zuerst tun sollten' },
             { href: '/ratgeber/unterschied-kopie-und-programmierung', label: 'Kopie oder Programmierung?', description: 'Der Unterschied kurz erklärt' },

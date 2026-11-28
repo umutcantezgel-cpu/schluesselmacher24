@@ -312,15 +312,17 @@ export function pages(): PageContent[] {
     {
       route: 'autoschluessel/anfrage',
       headline: 'Autoschlüssel anfragen',
-      subline: 'Fahrzeug angeben, Fotos hochladen, Preis sehen, Termin buchen.',
+      // Erst kostenlos anfragen, später verbindlich buchen (B28-AUTO-01).
+      subline: 'Fahrzeug angeben, Fotos hochladen, kostenlos anfragen. Termin erst nach der Prüfung.',
       intro:
-        'Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Am '
-        + 'Ende sehen Sie den Preis oder den Preisrahmen, leisten eine Anzahlung und buchen einen '
-        + 'festen Termin. Ihre Eingaben werden im Browser zwischengespeichert.',
-      title: 'Autoschlüssel-Anfrage mit Termin',
+        'Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Die '
+        + 'Anfrage ist kostenlos und unverbindlich. Nach der Prüfung schicken wir Ihnen den verbindlichen '
+        + 'Preis und einen Link, über den Sie Ihren Termin mit Anzahlung buchen. Ihre Eingaben werden im '
+        + 'Browser zwischengespeichert.',
+      title: 'Autoschlüssel kostenlos anfragen',
       description:
-        'Sie geben Schritt für Schritt Fahrzeug und Schlüssel an und laden Fotos hoch. Am Ende '
-        + 'leisten Sie eine Anzahlung und buchen einen festen Termin.',
+        'Sie geben Fahrzeug und Schlüssel an und laden Fotos hoch. Die Anfrage ist kostenlos und '
+        + 'unverbindlich. Nach der Prüfung buchen Sie Ihren Termin mit Anzahlung.',
       links: [
         ['/autoschluessel', 'Alle Autoschlüssel-Leistungen'],
         ['/service-und-termin/terminstatus', 'Terminstatus abrufen'],

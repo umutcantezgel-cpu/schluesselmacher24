@@ -1,15 +1,7 @@
 'use server';
 
-import {
-  AUFTRAGSWEG_DATEN,
-  PARTNER_ZAHLUNG,
-  restbetragCents,
-  standortText,
-  wegFuerStandort,
-  zahlungsPlan,
-  type Auftragsweg,
-  type Terminstandort,
-} from '@/lib/auftragsweg';
+import { AUFTRAGSWEG_DATEN, type Terminstandort } from '@/lib/auftragsweg';
+import { baujahrGueltig, istAutoschluesselAnfrage } from '@/lib/autoschluessel-anfrage';
 import { getCollection, getRecordByReference, getRubrik, getSettings, vorgangAendern } from '@/lib/data';
 import { folgeterminErlaubt, vorherAusAdresse } from '@/lib/zahlung/neu-buchen';
 import { defaults } from '@/lib/data/defaults';
@@ -20,12 +12,11 @@ import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/
 import { storageStatus } from '@/lib/integrations';
 import { PLANER_QUELLE, SCHNAPPSCHUSS_FELD, planerVorgang } from '@/lib/konfigurator/vorgang';
 import { bewerbungPruefen, bewerbungZusammenfassung, type PartnerBewerbung } from '@/lib/partner/bewerbungsformular';
-import { standorteErmitteln } from '@/lib/partner/partnerweg-daten';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
-import { buchungsOrt } from '@/lib/terminort';
-import { createRecord, verifyCarKeyBooking, type GepruefteAngaben } from '@/lib/server/create-record';
+import { anfrageZusammenfassung } from '@/lib/server/autoschluessel-buchung';
+import { createRecord, verifyCarKeyBooking } from '@/lib/server/create-record';
 import { botVerdachtMelden, formularSchutzPruefen, scheinNummer } from '@/lib/server/formular-schutz';
-import { publicRecordSchema, terminZustimmungenSchema, type TerminZustimmungen } from '@/lib/server/record-schema';
+import { publicRecordSchema, type TerminZustimmungen } from '@/lib/server/record-schema';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 import {
   allgemeineVorlageAnfrage,
@@ -52,7 +43,6 @@ import type {
   ProcessKind,
   RecordConsents,
   RecordKind,
-  RemainderInfo,
   SummarySection,
   UploadRef,
 } from '@/lib/types';
@@ -61,9 +51,10 @@ import type {
  * Eingabe der Formulare und Konfiguratoren.
  *
  * `quote`, `appointment` und `payment` sind hier nur Wünsche des Browsers.
- * Der Server übernimmt davon nichts Preisbestimmendes: Für Autoschlüssel-
- * Termine leitet er Preis, Anzahlung und Termin über `verify` selbst her,
- * bei allen anderen Anfragen entfallen sie.
+ * Der Server übernimmt davon nichts: Termine entstehen seit B28-AUTO-01 nur
+ * über die Terminbuchung nach der Freigabe (`terminBuchen`), und die kostenlose
+ * Autoschlüssel-Anfrage prüft Fahrzeug und Leistung über `verify`, ohne Termin
+ * und ohne Zahlung.
  */
 export interface SubmitInput {
   kind: RecordKind;
@@ -85,11 +76,11 @@ export interface SubmitInput {
     workingKeys: number;
   };
   /**
-   * Nur Termine: gewählter Terminstandort (FA-KERN-03). Nur ein Wunsch: Der Server ermittelt die
-   * möglichen Standorte selbst; ohne passenden Partner oder ohne Schalter gilt die Werkstatt.
+   * Früher der gewählte Terminstandort eines Termins (FA-KERN-03). Termine bucht der Kunde seit
+   * B28-AUTO-01 über den persönlichen Link (`terminBuchen`); hier bleibt die Angabe ohne Wirkung.
    */
   terminstandort?: Terminstandort;
-  /** Nur Termine: Pflicht-Zustimmungen aus dem Anzahlungsschritt (alle müssen `true` sein). */
+  /** Früher die Zustimmungen des Anzahlungsschritts; ohne Wirkung, siehe `terminBuchen`. */
   consents?: { [K in keyof TerminZustimmungen]: boolean };
   /** Bot-Schutz: Honigtopf und signierter Startzeitpunkt. */
   schutz?: FormularSchutz;
@@ -196,43 +187,20 @@ function pflichtMeldung(
   return fehlt ? unterlagenMeldung(fehlt) : null;
 }
 
-const ZUSTIMMUNG_FEHLT =
-  'Bitte bestätigen Sie im Schritt „Anzahlung“ alle Punkte, um den Termin verbindlich zu buchen.';
-
-/** Zeilen der Zusammenfassung, die bei Terminen der Server aus den Stammdaten setzt. */
-const GEPRUEFTE_ZEILEN = new Set(['Gewünschte Leistung', 'Marke', 'Modell', 'Terminstandort']);
-
 /**
- * Leistung und Fahrzeug eines Termins aus den Stammdaten statt aus dem
- * Browser. Der Abschnitt steht vorn: Vertragsbestätigung und CSV-Export
- * lesen den ersten Treffer. Ein Modell außerhalb der Liste kennt nur der
- * Kunde — es bleibt als seine Angabe stehen, aber nicht als „Modell“.
+ * Termine entstehen nur noch über die Buchung nach der Freigabe (B28-AUTO-01): Die kostenlose Anfrage und
+ * die verbindliche, kostenpflichtige Buchung sind technisch getrennt.
  */
-function mitGeprueftenAngaben(summary: SummarySection[], angaben: GepruefteAngaben): SummarySection[] {
-  const browser = summary.map((abschnitt) => ({
-    ...abschnitt,
-    rows: abschnitt.rows.flatMap((zeile) => {
-      if (!GEPRUEFTE_ZEILEN.has(zeile.label)) return [zeile];
-      if (zeile.label === 'Modell' && !angaben.modell) return [{ label: 'Modell (Angabe des Kunden)', value: zeile.value }];
-      return [];
-    }),
-  }));
-  return [
-    {
-      title: 'Leistung und Fahrzeug',
-      rows: [
-        { label: 'Gewünschte Leistung', value: angaben.leistung },
-        { label: 'Marke', value: angaben.marke },
-        ...(angaben.modell ? [{ label: 'Modell', value: angaben.modell }] : []),
-      ],
-    },
-    ...browser,
-  ];
-}
+const TERMIN_NUR_UEBER_FREIGABE =
+  'Einen Termin buchen Sie über den persönlichen Link, den Sie nach der Prüfung Ihrer kostenlosen Anfrage von uns erhalten.';
+
+/** Die kostenlose Autoschlüssel-Anfrage verlangt wie bisher der Termin die bestätigte Berechtigung (R13). */
+const BERECHTIGUNG_FEHLT =
+  'Bitte bestätigen Sie im Schritt „Zulassungsbescheinigung Teil I“, dass Sie für dieses Fahrzeug einen Schlüssel anfertigen lassen dürfen.';
 
 /**
- * Öffentliche Aktion für Anfragen, Projekte und Autoschlüssel-Termine.
- * Bestellungen laufen ausschließlich über `submitOrder` in der Kasse.
+ * Öffentliche Aktion für Anfragen und Projekte, darunter die kostenlose Autoschlüssel-Anfrage.
+ * Bestellungen laufen ausschließlich über `submitOrder` in der Kasse, Termine über `terminBuchen`.
  */
 export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
   if (!(await allowRequest(LIMITS.vorgang))) {
@@ -278,10 +246,12 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
   ) {
     return { ok: false, notices: [], error: INVALID_INPUT };
   }
-  // Ein Termin ist immer ein Autoschlüssel-Termin; die Pflichtregel gilt für jeden (R13).
-  if (data.kind === 'termin' && data.area !== 'autoschluessel') {
-    return { ok: false, notices: [], error: INVALID_INPUT };
+  // Termine bucht der Kunde nur über den persönlichen Link nach der Freigabe (B28-AUTO-01, `terminBuchen`):
+  // Ein Termin direkt aus dem Browser, mit oder ohne Anzahlung, wird nicht angelegt.
+  if (data.kind === 'termin') {
+    return { ok: false, notices: [], error: TERMIN_NUR_UEBER_FREIGABE };
   }
+  const autoAnfrage = istAutoschluesselAnfrage(data);
 
   // Wege mit Pflichtunterlagen (FA-KERN-02): Steckplätze aus der Ablage bestätigen, bevor geprüft wird.
   // Die Einsendung hat keinen eigenen Unterlagen-Weg, verlangt aber Nachweise (Fahrzeugschein,
@@ -315,95 +285,42 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     partnerBewerbung = geprueft.bewerbung;
   }
 
-  let quote: PriceQuote | undefined;
-  let appointment: AppointmentInfo | undefined;
-  let payment: { scope: 'anzahlung' | 'gesamt'; amountCents: number; description: string } | undefined;
   let consents: RecordConsents | undefined;
   let summary = data.summary;
-  // Auftragsweg (FA-KERN-03, A-049): vom Server ermittelt, nie aus dem Browser übernommen.
-  let auftragsweg: Auftragsweg | undefined;
-  let remainder: RemainderInfo | undefined;
-  let art: RecordKind = data.kind;
-  let prozess: ProcessKind = data.process;
+  let anfrageAngaben: Record<string, unknown> | undefined;
 
-  if (data.kind === 'termin') {
-    // Zustimmungen sind Pflicht und werden als Nachweis gespeichert — nicht
-    // aus dem freien `payload`, sondern aus einem eigenen, geprüften Objekt.
-    const zustimmungen = terminZustimmungenSchema.safeParse(input.consents);
-    if (!zustimmungen.success) {
-      return { ok: false, notices: [], error: ZUSTIMMUNG_FEHLT };
-    }
-    consents = {
-      terms: true,
-      withdrawalNotice: true,
-      deposit: true,
-      authorization: true,
-      earlyStart: true,
-      at: new Date().toISOString(),
-      version: RECHTSTEXTE_FASSUNG,
-    };
-
-    // Ein Termin mit Anzahlung braucht die Angaben, aus denen der Server den
-    // Preis selbst ermittelt. Beträge aus dem Browser werden nie übernommen.
+  // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): kein Termin, keine Zahlung, keine Zustimmung zu
+  // Zahlungsbedingungen. Fahrzeug und Leistung prüft der Server gegen die Stammdaten; ein Preis aus den
+  // Preisregeln steht nur als unverbindliche Orientierung in der Zusammenfassung. Die Pflichtunterlagen
+  // (Fahrzeugschein, drei Schlüsselfotos außer bei bestätigtem Totalverlust, Beschreibung) prüft die Regel
+  // weiter unten wie bisher beim Termin (R13).
+  if (autoAnfrage) {
     if (!data.verify) {
       return { ok: false, notices: [], error: INVALID_INPUT };
     }
-    // Pflichtunterlagen (FA-KERN-02): Fahrzeugschein immer, auch bei Totalverlust; die drei Schlüsselfotos,
-    // außer bei ausdrücklich bestätigtem Totalverlust (keine funktionierenden Schlüssel und kein Schlüssel mehr);
-    // eine kurze Beschreibung des Anliegens.
-    const unterlagen = pflichtMeldung({ ...data, workingKeys: data.verify.workingKeys }, uploads);
-    if (unterlagen) {
-      return { ok: false, notices: [], error: unterlagen };
+    if (data.payload.entitlementConfirmed !== true) {
+      return { ok: false, notices: [], error: BERECHTIGUNG_FEHLT };
     }
-    const verified = await verifyCarKeyBooking(
-      data.verify,
-      data.appointment ? { date: data.appointment.date, time: data.appointment.time } : undefined,
-    );
+    // Baujahr Pflicht: vier Ziffern oder ausdrücklich „weiß ich nicht“; es erscheint auch in den Mails.
+    if (!baujahrGueltig(data.payload.year)) {
+      return { ok: false, notices: [], error: INVALID_INPUT };
+    }
+    const verified = await verifyCarKeyBooking(data.verify, undefined);
     if (!verified.ok) {
       return { ok: false, notices: [], error: verified.error };
     }
-    quote = verified.quote;
-    summary = mitGeprueftenAngaben(data.summary, verified.angaben);
-
-    // Auftragsweg aus Postleitzahl, gewähltem Standort, Leistung, Eigenbereich und Partnern (FA-KERN-03).
-    // Den Partner bietet der Server nur mit Schalter und passendem, freigeschaltetem Partner an.
-    const ermittlung = await standorteErmitteln({
-      postleitzahl: data.contact.postalCode ?? '',
-      land: data.contact.country,
-      leistung: data.verify.serviceId,
-    });
-    auftragsweg = wegFuerStandort(ermittlung, input.terminstandort);
-    const plan = zahlungsPlan(auftragsweg, verified.quote);
-    // Eigener Abschnitt direkt hinter „Leistung und Fahrzeug“; den ersten Abschnitt lesen Vertragsbestätigung und Export.
-    summary = [
-      summary[0],
-      { title: 'Terminstandort', rows: [{ label: 'Terminstandort', value: standortText(auftragsweg === 'partner' ? 'partner' : 'werkstatt', undefined, buchungsOrt(data.verify.serviceId)) }] },
-      ...summary.slice(1),
-    ];
-
-    if (plan.art === 'anzahlung') {
-      // Direktweg (Hauptzentrale, Eigenbereich): Anzahlung wie im Bestand, voll angerechnet, Rest beim Termin.
-      appointment = verified.appointment;
-      payment = {
-        scope: 'anzahlung',
-        amountCents: verified.quote.depositCents,
-        // Vom Server gebildet — der Text aus dem Browser geht nirgends hin.
-        description: 'Anzahlung Autoschlüssel-Termin',
-      };
-      if (typeof plan.gesamtCents === 'number') {
-        remainder = { totalCents: plan.gesamtCents, remainderCents: restbetragCents(plan.gesamtCents, { amountCents: plan.jetztCents, status: 'offen' }) };
-      }
-    } else if (plan.art === 'gesamt') {
-      // Partnerweg mit Festpreis: Gesamtbetrag sofort, nie nur die Anzahlung. Den genauen Termin stimmt der
-      // Partnerbetrieb nach der Zahlung ab; ein Zeitfenster der Werkstatt wird nicht belegt.
-      payment = { scope: 'gesamt', amountCents: plan.jetztCents, description: PARTNER_ZAHLUNG };
-      remainder = { totalCents: plan.gesamtCents, remainderCents: restbetragCents(plan.gesamtCents, { amountCents: plan.jetztCents, status: 'offen' }) };
-    } else {
-      // Partnerweg ohne Festpreis: Anfrage ohne Zahlung. Das Team trägt den Gesamtpreis ein und gibt frei;
-      // der Kunde erhält den persönlichen Zahlungslink über den Gesamtbetrag (vorgang-benachrichtigen.ts).
-      art = 'anfrage';
-      prozess = 'gefuehrte-anfrage';
-    }
+    summary = anfrageZusammenfassung(data.summary, verified.angaben, verified.quote);
+    // Die Angaben, aus denen die spätere Buchung Terminlänge und Vorlauf ableitet, aus der geprüften Eingabe.
+    anfrageAngaben = {
+      makeSlug: data.verify.makeSlug,
+      modelSlug: data.verify.modelSlug ?? null,
+      keyKind: data.verify.keyKind,
+      workingKeys: data.verify.workingKeys,
+      serviceId: data.verify.serviceId,
+      entitlementConfirmed: true,
+    };
+    // Nur die Berechtigung als Nachweis; AGB, Anzahlung und vorzeitiger Beginn gehören zur Buchung.
+    consents = { authorization: true, at: new Date().toISOString(), version: RECHTSTEXTE_FASSUNG };
   }
 
   // Anfrage aus dem Schließplan-Planer (E5-OPUS-03): Der Server prüft den Plan selbst und legt den
@@ -422,12 +339,12 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
   // leitet der Admin die Auftragsart, die Partnervorschläge und den Provisionsvorschlag ab. Mit geprüfter
   // Buchung gilt deshalb die geprüfte Leistung; eine abweichende Angabe aus dem Browser geht nirgends hin.
   if (data.verify) payload = { ...payload, serviceId: data.verify.serviceId };
-  // Den Auftragsweg in den Daten schreibt nur der Server (FA-KERN-03).
+  if (anfrageAngaben) payload = { ...payload, ...anfrageAngaben };
+  // Den Auftragsweg in den Daten schreibt nur der Server (FA-KERN-03); eine Anfrage hat noch keinen.
   if (AUFTRAGSWEG_DATEN in payload) {
     payload = { ...payload };
     delete payload[AUFTRAGSWEG_DATEN];
   }
-  if (auftragsweg) payload = { ...payload, [AUFTRAGSWEG_DATEN]: auftragsweg };
   if (data.kind === 'projekt' && payload.quelle === PLANER_QUELLE) {
     const vorgang = planerVorgang(payload, await getCollection('cylinderCatalog'));
     if (!vorgang.ok) {
@@ -474,9 +391,10 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     }
   }
 
-  // Pflichtunterlagen der Anfrage-Wege (FA-KERN-02): Motorrad, Gehäuse, Foto-Anfrage, gemeinsame Fahrzeug-Anfrage.
-  if (weg && weg !== 'termin') {
-    const fehlt = pflichtMeldung({ ...data, payload }, uploads);
+  // Pflichtunterlagen der Anfrage-Wege (FA-KERN-02): Motorrad, Gehäuse, Foto-Anfrage, gemeinsame Fahrzeug-Anfrage und
+  // die kostenlose Autoschlüssel-Anfrage (mit der geprüften Zahl funktionierender Schlüssel, wie bisher beim Termin).
+  if (weg) {
+    const fehlt = pflichtMeldung({ ...data, payload, workingKeys: autoAnfrage ? data.verify?.workingKeys : undefined }, uploads);
     if (fehlt) {
       return { ok: false, notices: [], error: fehlt };
     }
@@ -514,14 +432,15 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     }
   }
 
-  // Folgetermin nach nicht eingegangener Anzahlung (E-120): Verweis nur auf einen stornierten Termin derselben
-  // E-Mail-Adresse; sonst fällt er weg. Nach dem Anlegen bekommen beide Vorgänge einen Eintrag.
+  // Neue Anfrage nach nicht eingegangener Anzahlung (E-120): „Neuen Termin buchen“ führt in den Assistenten und
+  // damit zur kostenlosen Anfrage (B28-AUTO-01). Verweis nur auf einen stornierten Termin derselben E-Mail-Adresse;
+  // sonst fällt er weg. Nach dem Anlegen bekommen beide Vorgänge einen Eintrag.
   let vorherigerTermin: { id: string; reference: string } | null = null;
   if ('vorherigerVorgang' in payload) {
     const nummer = typeof payload.vorherigerVorgang === 'string' ? vorherAusAdresse(payload.vorherigerVorgang) : undefined;
     let alt: Awaited<ReturnType<typeof getRecordByReference>> = null;
     try {
-      alt = data.kind === 'termin' && nummer ? await getRecordByReference(nummer) : null;
+      alt = autoAnfrage && nummer ? await getRecordByReference(nummer) : null;
     } catch (fehler) {
       // Die Verknüpfung ist ein Zusatz: Ein Lesefehler kostet nur den Verweis, nie die Buchung.
       console.error('[termin] Vorheriger Termin nicht lesbar', fehler);
@@ -559,22 +478,16 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     return { ok: false, notices: [], error: INVALID_INPUT };
   }
 
+  // Ohne Termin, ohne Zahlung und ohne Preis: Beträge legt erst die Buchung nach der Freigabe fest.
   const result = await createRecord({
-    kind: art,
+    kind: data.kind,
     area: data.area,
-    process: prozess,
+    process: data.process,
     contact: data.contact,
     payload,
     summary,
     uploads,
-    quote,
-    appointment,
-    payment,
     consents,
-    // Auftragsweg und Gesamtpreis gleich beim Anlegen (FA-KERN-03, nachgezogen in FA-KERN-04). Der Weg steht
-    // zusätzlich in den Daten des Vorgangs (`auftragswegVon`).
-    auftragsweg,
-    remainder,
   });
 
   if (vorherigerTermin && result.ok && result.reference && result.recordId) {
@@ -583,17 +496,17 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
     const alt = vorherigerTermin;
     try {
       await vorgangAendern(alt.id, (v) => ({
-        timeline: [...v.timeline, { at: jetzt, actor: 'system', message: `Neuer Termin gebucht: ${neu}.` }],
-        internalNotes: [...v.internalNotes, { at: jetzt, actor: 'system', message: `Folgetermin ${neu} gebucht.` }],
+        timeline: [...v.timeline, { at: jetzt, actor: 'system', message: `Neue Anfrage gestellt: ${neu}.` }],
+        internalNotes: [...v.internalNotes, { at: jetzt, actor: 'system', message: `Neue Anfrage ${neu} gestellt.` }],
       }));
       await vorgangAendern(result.recordId, (v) => ({
         internalNotes: [
           ...v.internalNotes,
-          { at: jetzt, actor: 'system', message: `Folgetermin zu ${alt.reference}: Die Anzahlung dort ist nicht eingegangen.` },
+          { at: jetzt, actor: 'system', message: `Neue Anfrage zu ${alt.reference}: Die Anzahlung dort ist nicht eingegangen.` },
         ],
       }));
     } catch (fehler) {
-      console.error('[termin] Folgetermin nicht verknüpft', fehler);
+      console.error('[termin] Neue Anfrage nicht mit dem Termin verknüpft', fehler);
     }
   }
 

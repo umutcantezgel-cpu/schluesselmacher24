@@ -45,10 +45,10 @@ export function settings(): Settings {
     booking: {
       // Leitfaden Abschnitt 06: Standard-Vorlauf 7 bis 8 Tage.
       leadTimeDays: 7,
-      // Leitfaden Abschnitt 06: Standard-Anzahlung 69,90 Euro,
-      // je Fahrzeug oder Leistung etwa 50 bis 80 Euro einstellbar.
-      depositCents: 6990,
-      depositMinCents: 5000,
+      // Briefing der Inhaberin vom 28.11.2026 (B28-AUTO-01): Anzahlung 49,90 Euro, nur bei der Terminbuchung
+      // nach der kostenlosen Anfrage; Untergrenze so, dass 49,90 Euro zulässig sind (vorher 69,90 und 50 Euro).
+      depositCents: 4990,
+      depositMinCents: 4990,
       depositMaxCents: 8000,
       slotMinutes: 60,
       bookingHorizonDays: 90,

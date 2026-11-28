@@ -6,7 +6,7 @@ import { auftragsartFuerVorgang } from '@/lib/partner/leistungen';
 import { zylinderDetails } from '@/lib/cylinder-summary';
 import { priceCylinderOrder } from '@/lib/pricing';
 import { buildReference } from '@/lib/reference';
-import type { BusinessRecord, CylinderOrderDraft, UploadRef } from '@/lib/types';
+import type { BusinessRecord, CylinderOrderDraft, TerminFreigabeInfo, UploadRef } from '@/lib/types';
 
 /* Eingaben aus dem Browser dürfen keine Beträge, Termine oder Bestellungen
  * setzen. Diese Tests rufen die öffentlichen Aktionen so auf, wie es ein
@@ -105,6 +105,7 @@ vi.mock('@/lib/data', () => {
       return r && spaeterGeschaltet.has(id) ? { ...r, status: 'spaeter' as const } : r;
     },
     getAppointments: async (von: string, bis: string) => (vorab.veraltet ? [] : termine(von, bis)),
+    getRecord: async (id: string) => stored.find((r) => r.id === id) ?? null,
     getRecordByReference: async (nummer: string) => stored.find((r) => r.reference === nummer) ?? null,
     // Wie die Datenschicht: Termin unter Sperre frisch prüfen, dann Nummer vergeben.
     vorgangAnlegen: async ({ art, jahr, aufbauen, termin }: VorgangsAnlage) => {
@@ -118,6 +119,12 @@ vi.mock('@/lib/data', () => {
       const record: BusinessRecord = { ...aufbauen(nummer), id: String(stored.length + 1), reference: nummer, kind: art };
       stored.unshift(record);
       return record;
+    },
+    vorgangDateienSetzen: async (id: string, _ids: number[], uploads: BusinessRecord['uploads']) => {
+      const index = stored.findIndex((r) => r.id === id);
+      if (index < 0) return null;
+      stored[index] = { ...stored[index], uploads };
+      return stored[index];
     },
     updateRecord: async (id: string, patch: Partial<BusinessRecord>) => {
       const index = stored.findIndex((r) => r.id === id);
@@ -158,7 +165,7 @@ vi.mock('@/lib/server/kundendateien', async (importOriginal) => ({
     uploads.filter((u) => ablage.dateien.has(String(u.id))).map((u) => Number(u.id)),
 }));
 
-const aktionen = { ...(await import('./records')), ...(await import('./orders')) };
+const aktionen = { ...(await import('./records')), ...(await import('./orders')), ...(await import('./termin-buchung')) };
 const { resetRateLimits, RATE_LIMIT_MESSAGE } = await import('@/lib/server/rate-limit');
 const { createAccessToken, verifyAccessToken } = await import('@/lib/server/access-token');
 const { startSignieren } = await import('@/lib/server/formular-schutz');
@@ -169,8 +176,10 @@ const schutz = () => ({ start: startSignieren(Date.now() - 10_000), website: '' 
 
 type RecordEingabe = Parameters<typeof aktionen.submitRecord>[0];
 type OrderEingabe = Parameters<typeof aktionen.submitOrder>[0];
+type BuchungsEingabe = Parameters<typeof aktionen.terminBuchen>[0];
 const submitRecord = (input: RecordEingabe) => aktionen.submitRecord({ schutz: schutz(), ...input });
 const submitOrder = (input: OrderEingabe) => aktionen.submitOrder({ schutz: schutz(), ...input });
+const terminBuchen = (input: BuchungsEingabe) => aktionen.terminBuchen({ schutz: schutz(), ...input });
 
 const contact = {
   firstName: 'Erika',
@@ -201,8 +210,10 @@ const PARTNER_BEWERBUNG = {
   datenschutzAm: '2026-11-16T10:00:00.000Z',
 };
 
-/** Pflicht-Zustimmungen des Termin-Assistenten. */
+/** Pflicht-Zustimmungen, wie früher im Termin-Assistenten (mit Berechtigung). */
 const zustimmungen = { terms: true, deposit: true, authorization: true, earlyStart: true };
+/** Zustimmungen der Terminbuchung (B28-AUTO-01); die Berechtigung bestätigt der Kunde schon in der Anfrage. */
+const buchungsZustimmungen = { terms: true, deposit: true, earlyStart: true };
 
 /** Ohne Dateiablage (Tests) genügt die Angabe der ausgewählten Datei. */
 const fahrzeugschein = { fileName: 'fahrzeugschein.jpg', sizeBytes: 120_000, mimeType: 'image/jpeg', category: 'fahrzeugschein' as const, steckplatz: 'fahrzeugschein' as const };
@@ -526,8 +537,7 @@ describe('submitRecord', () => {
     expect(stored).toHaveLength(0);
   });
 
-  it('setzt die Anzahlung für Termine selbst, egal was der Browser schickt', async () => {
-    const settings = defaults.settings();
+  it('legt keinen Termin aus dem Browser an, auch mit Prüfangaben, Unterlagen und Zustimmungen (B28-AUTO-01)', async () => {
     const result = await submitRecord({
       kind: 'termin',
       area: 'autoschluessel',
@@ -547,23 +557,21 @@ describe('submitRecord', () => {
       },
       consents: zustimmungen,
     });
-    expect(result.ok).toBe(true);
-    const amount = stored[0].payment?.amountCents ?? 0;
-    expect(amount).toBeGreaterThanOrEqual(settings.booking.depositMinCents);
-    expect(amount).not.toBe(1);
+    expect(result.ok).toBe(false);
+    expect(result.error).toContain('persönlichen Link');
+    expect(stored).toHaveLength(0);
   });
 
   it('speichert die geprüfte Leistung, nicht die aus dem Browser (FA-PLATTFORM-01B, Auftragsart und Partnervorschlag)', async () => {
     const result = await submitRecord({
-      kind: 'termin',
+      kind: 'anfrage',
       area: 'autoschluessel',
-      process: 'termin-mit-anzahlung',
+      process: 'gefuehrte-anfrage',
       contact,
-      // Gefälscht: Die Daten nennen eine andere Leistung als die geprüfte Buchung.
-      payload: { note: BESCHREIBUNG, serviceId: 'fahrzeugoeffnung' },
+      // Gefälscht: Die Daten nennen eine andere Leistung als die geprüfte Anfrage.
+      payload: { quelle: 'autoschluessel-anfrage', note: BESCHREIBUNG, entitlementConfirmed: true, year: '2018', serviceId: 'fahrzeugoeffnung' },
       summary: [],
       uploads: [fahrzeugschein, ...dreiFotos],
-      payment: { scope: 'anzahlung', amountCents: 1, description: 'Anzahlung' },
       verify: {
         kind: 'autoschluessel',
         makeSlug: 'volkswagen',
@@ -572,7 +580,6 @@ describe('submitRecord', () => {
         keyKind: 'klappschluessel',
         workingKeys: 1,
       },
-      consents: zustimmungen,
     });
     expect(result.ok).toBe(true);
     expect(stored[0].payload.serviceId).toBe('zweitschluessel');
@@ -622,7 +629,12 @@ describe('submitRecord', () => {
     expect(stored).toHaveLength(0);
   });
 
-  describe('Terminvergabe', () => {
+  /*
+   * Kostenlose Anfrage, Freigabe und verbindliche Buchung (B28-AUTO-01): Die Pflichtunterlagen und die
+   * Berechtigung prüft der Server bei der Anfrage, Zustimmungen, Termin, Preis und Anzahlung bei der Buchung
+   * über den persönlichen Link. Die Prüfungen sind dieselben wie früher beim Termin aus dem Assistenten.
+   */
+  describe('Kostenlose Anfrage und Terminbuchung über den Link', () => {
     const verify = {
       kind: 'autoschluessel' as const,
       makeSlug: 'volkswagen',
@@ -631,6 +643,8 @@ describe('submitRecord', () => {
       keyKind: 'klappschluessel' as const,
       workingKeys: 1,
     };
+    /** Verbindlicher Gesamtpreis des Teams (erfunden). */
+    const GESAMTPREIS = 34_900;
 
     async function freiesFenster() {
       const { fetchQuote, fetchSlots } = await import('./booking');
@@ -638,24 +652,6 @@ describe('submitRecord', () => {
       const slots = await fetchSlots(quote.quote!.slotMinutes, quote.quote!.leadTimeDays);
       const slot = slots.days[0].slots.find((s) => s.available)!;
       return { date: slot.date, time: slot.time };
-    }
-
-    function buchen(appointment: { date: string; time: string }, anpassen: Partial<RecordEingabe> = {}) {
-      // Pflichtunterlagen (FA-KERN-02): Fahrzeugschein, drei Schlüsselfotos, kurze Beschreibung.
-      const { payload, ...rest } = anpassen;
-      return submitRecord({
-        kind: 'termin',
-        area: 'autoschluessel',
-        process: 'termin-mit-anzahlung',
-        contact,
-        payload: { note: BESCHREIBUNG, ...payload },
-        summary: [],
-        uploads: [fahrzeugschein, ...dreiFotos],
-        appointment: { ...appointment, durationMinutes: 1, location: 'werkstatt' },
-        verify,
-        consents: zustimmungen,
-        ...rest,
-      });
     }
 
     async function freieFenster(anzahl: number) {
@@ -669,57 +665,242 @@ describe('submitRecord', () => {
       });
     }
 
-    it('verknüpft einen Folgetermin nur mit einem stornierten Termin derselben E-Mail-Adresse (E-120)', async () => {
-      const [erstes, zweites, drittes] = await freieFenster(3);
-      expect((await buchen(erstes)).ok).toBe(true);
-      const alt = stored[0];
-      // Ohne Storno kein Verweis: Der alte Termin läuft noch.
-      expect((await buchen(zweites, { payload: { vorherigerVorgang: alt.reference } })).ok).toBe(true);
-      expect(stored[0].payload).not.toHaveProperty('vorherigerVorgang');
-      expect(alt.timeline.some((e) => e.message.startsWith('Neuer Termin gebucht'))).toBe(false);
+    /** Kostenlose Anfrage aus dem Assistenten: Fahrzeugschein, drei Schlüsselfotos, Beschreibung, Berechtigung, Baujahr. */
+    function anfragen(anpassen: Partial<RecordEingabe> = {}) {
+      const { payload, ...rest } = anpassen;
+      return submitRecord({
+        kind: 'anfrage',
+        area: 'autoschluessel',
+        process: 'gefuehrte-anfrage',
+        contact,
+        payload: { quelle: 'autoschluessel-anfrage', note: BESCHREIBUNG, entitlementConfirmed: true, year: '2018', ...payload },
+        summary: [],
+        uploads: [fahrzeugschein, ...dreiFotos],
+        verify,
+        ...rest,
+      });
+    }
 
-      // Anzahlung nicht eingegangen: Der alte Termin ist storniert.
+    /** Freigabe durch das Team (Admin): Gesamtpreis, Status „Freigegeben“, neuer persönlicher Link. */
+    function freigeben(reference: string, terminFreigabe: TerminFreigabeInfo = { totalCents: GESAMTPREIS }) {
+      const { token, hash } = createAccessToken();
+      const index = stored.findIndex((r) => r.reference === reference);
+      stored[index] = { ...stored[index], status: 'freigegeben', terminFreigabe, accessTokenHash: hash };
+      return { recordId: stored[index].id, token };
+    }
+
+    const termine = () => stored.filter((r) => r.kind === 'termin');
+
+    /** Anfrage, Freigabe und Buchung über den Link; `buchung` ändert nur die Eingabe der Buchung. */
+    async function buchen(
+      appointment: { date: string; time: string },
+      anpassen: Partial<RecordEingabe> = {},
+      buchung: Partial<BuchungsEingabe> = {},
+    ) {
+      const anfrage = await anfragen(anpassen);
+      if (!anfrage.ok || !anfrage.reference) return { ok: false, notices: [], error: anfrage.error, reference: undefined };
+      return terminBuchen({ ...freigeben(anfrage.reference), appointment, consents: buchungsZustimmungen, ...buchung });
+    }
+
+    it('legt die Anfrage ohne Termin, Zahlung und Zahlungszustimmungen an, mit Orientierung statt Zusage', async () => {
+      const result = await anfragen({
+        appointment: { ...(await freiesFenster()), durationMinutes: 60, location: 'werkstatt' },
+        payment: { scope: 'anzahlung', amountCents: 1, description: 'Anzahlung' },
+        consents: zustimmungen,
+      });
+      expect(result.ok, result.error).toBe(true);
+      expect(result.redirectUrl).toBeUndefined();
+      const anfrage = stored[0];
+      expect(anfrage).toMatchObject({ kind: 'anfrage', area: 'autoschluessel', process: 'gefuehrte-anfrage', status: 'neu' });
+      expect(anfrage.appointment).toBeUndefined();
+      expect(anfrage.payment).toBeUndefined();
+      expect(anfrage.quote).toBeUndefined();
+      expect(anfrage.consents).toMatchObject({ authorization: true });
+      expect(anfrage.consents?.terms).toBeUndefined();
+      expect(anfrage.payload).toMatchObject({ makeSlug: 'volkswagen', modelSlug: 'golf', keyKind: 'klappschluessel', workingKeys: 1, serviceId: 'zweitschluessel' });
+      const orientierung = anfrage.summary.find((a) => a.title === 'Preis (unverbindliche Orientierung)')!;
+      expect(orientierung.rows.map((z) => z.label)).toEqual(['Preis zur Orientierung', 'Verbindlicher Preis', 'Kosten der Anfrage']);
+    });
+
+    it('verlangt in der Anfrage die Berechtigung und ein gültiges Baujahr (R13, B28-AUTO-01)', async () => {
+      const ohne = await anfragen({ payload: { entitlementConfirmed: false } });
+      expect(ohne.ok).toBe(false);
+      expect(ohne.error).toContain('Zulassungsbescheinigung Teil I');
+      expect((await anfragen({ payload: { year: '' } })).ok).toBe(false);
+      expect((await anfragen({ payload: { year: '<b>1999</b>' } })).ok).toBe(false);
+      expect(stored).toHaveLength(0);
+      expect((await anfragen({ payload: { year: 'unbekannt' } })).ok).toBe(true);
+      expect(stored[0].payload.year).toBe('unbekannt');
+    });
+
+    it('nimmt aus dem Browser keine Preis- und Terminabschnitte in die Anfrage', async () => {
+      const result = await anfragen({
+        summary: [
+          { title: 'Preis und Anzahlung', rows: [{ label: 'Gesamtpreis', value: '1,00 €' }] },
+          { title: 'Termin', rows: [{ label: 'Datum', value: 'morgen' }] },
+          { title: 'Fahrzeug', rows: [{ label: 'Baujahr / Erstzulassung', value: '2018' }] },
+        ],
+      });
+      expect(result.ok).toBe(true);
+      const titel = stored[0].summary.map((a) => a.title);
+      expect(titel).toEqual(['Leistung und Fahrzeug', 'Fahrzeug', 'Preis (unverbindliche Orientierung)']);
+    });
+
+    it('bucht nur mit gültigem Link einer freigegebenen Anfrage mit Gesamtpreis', async () => {
+      const fenster = await freiesFenster();
+      expect((await anfragen()).ok).toBe(true);
+      const anfrage = stored[0];
+      const { token, hash } = createAccessToken();
+      stored[0] = { ...stored[0], accessTokenHash: hash };
+      // Noch nicht freigegeben.
+      const offen = await terminBuchen({ recordId: anfrage.id, token, appointment: fenster, consents: buchungsZustimmungen });
+      expect(offen.ok).toBe(false);
+      expect(offen.error).toContain('keine Terminbuchung möglich');
+      // Freigegeben ohne Preis: keine Buchung.
+      stored[0] = { ...stored[0], status: 'freigegeben' };
+      expect((await terminBuchen({ recordId: anfrage.id, token, appointment: fenster, consents: buchungsZustimmungen })).ok).toBe(false);
+      // Falscher oder fehlender Link-Schlüssel.
+      stored[0] = { ...stored[0], terminFreigabe: { totalCents: GESAMTPREIS } };
+      expect((await terminBuchen({ recordId: anfrage.id, token: 'a'.repeat(43), appointment: fenster, consents: buchungsZustimmungen })).error).toContain('ungültig');
+      expect((await terminBuchen({ recordId: anfrage.id, token: '', appointment: fenster, consents: buchungsZustimmungen })).ok).toBe(false);
+      // Nicht möglich: keine Buchung.
+      stored[0] = { ...stored[0], status: 'nicht-moeglich' };
+      expect((await terminBuchen({ recordId: anfrage.id, token, appointment: fenster, consents: buchungsZustimmungen })).ok).toBe(false);
+      expect(termine()).toHaveLength(0);
+      // Freigegeben mit Preis: gebucht.
+      stored[0] = { ...stored[0], status: 'freigegeben' };
+      const gebucht = await terminBuchen({ recordId: anfrage.id, token, appointment: fenster, consents: buchungsZustimmungen });
+      expect(gebucht.ok, gebucht.error).toBe(true);
+      expect(termine()).toHaveLength(1);
+    });
+
+    it('setzt Preis und Anzahlung aus der Freigabe, nie aus dem Browser; Anzahlung ohne Angabe 49,90 €', async () => {
+      const result = await buchen(await freiesFenster());
+      expect(result.ok, result.error).toBe(true);
+      const termin = termine()[0];
+      expect(termin).toMatchObject({ kind: 'termin', area: 'autoschluessel', process: 'termin-mit-anzahlung' });
+      expect(termin.payment).toMatchObject({ scope: 'anzahlung', amountCents: 4_990, status: 'offen' });
+      expect(termin.quote).toMatchObject({ mode: 'fest', priceCents: GESAMTPREIS, depositCents: 4_990, remainderCents: GESAMTPREIS - 4_990 });
+      expect(termin.remainder).toEqual({ totalCents: GESAMTPREIS, remainderCents: GESAMTPREIS });
+
+      // Anzahlung des Teams, höchstens der Gesamtpreis.
+      const anfrage = await anfragen({ contact: { ...contact, email: 'max@example.org' } });
+      const link = freigeben(anfrage.reference!, { totalCents: 3_000, depositCents: 4_990 });
+      const klein = await terminBuchen({ ...link, appointment: (await freieFenster(2))[1], consents: buchungsZustimmungen });
+      expect(klein.ok, klein.error).toBe(true);
+      expect(stored.find((r) => r.reference === klein.reference)!.payment).toMatchObject({ scope: 'anzahlung', amountCents: 3_000 });
+    });
+
+    it('verweist Anfrage und Termin aufeinander und übernimmt die Unterlagen der Anfrage', async () => {
+      // Kennzeichen, die das Backend auswertet, kommen nie über die Anfrage in den Termin (etwa der Telefontermin).
+      const result = await buchen(await freiesFenster(), { payload: { telefonisch: true, restZahlarten: ['bar'], anfrageNummer: 'SM24-A-2026-9999' } });
+      expect(result.ok).toBe(true);
+      const termin = termine()[0];
+      const anfrage = stored.find((r) => r.kind === 'anfrage')!;
+      expect(termin.payload).toMatchObject({ anfrageNummer: anfrage.reference, entitlementConfirmed: true, makeSlug: 'volkswagen', note: BESCHREIBUNG });
+      expect(termin.payload).not.toHaveProperty('quelle');
+      expect(termin.payload).not.toHaveProperty('telefonisch');
+      expect(termin.payload).not.toHaveProperty('restZahlarten');
+      expect(anfrage.terminFreigabe?.bookedReference).toBe(termin.reference);
+      expect(anfrage.status).toBe('freigegeben');
+      expect(termin.uploads.map((u) => u.steckplatz)).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze']);
+      expect(termin.summary.map((a) => a.title).slice(0, 5)).toEqual(['Leistung und Fahrzeug', 'Terminstandort', 'Preis und Anzahlung', 'Termin', 'Anfrage']);
+    });
+
+    it('bucht über denselben Link nur einmal; nach einem stornierten Termin wieder, mit Verweis (E-120)', async () => {
+      const [erstes, zweites, drittes] = await freieFenster(3);
+      const anfrage = await anfragen();
+      const link = freigeben(anfrage.reference!);
+      const eins = await terminBuchen({ ...link, appointment: erstes, consents: buchungsZustimmungen });
+      expect(eins.ok).toBe(true);
+      const doppelt = await terminBuchen({ ...link, appointment: zweites, consents: buchungsZustimmungen });
+      expect(doppelt.ok).toBe(false);
+      expect(doppelt.error).toContain(eins.reference!);
+      expect(termine()).toHaveLength(1);
+
+      // Anzahlung nicht eingegangen: Der erste Termin ist storniert, der Link gilt wieder.
+      const index = stored.findIndex((r) => r.reference === eins.reference);
+      stored[index] = { ...stored[index], status: 'storniert', payment: { ...stored[index].payment!, status: 'fehlgeschlagen' } };
+      const zwei = await terminBuchen({ ...link, appointment: drittes, consents: buchungsZustimmungen });
+      expect(zwei.ok, zwei.error).toBe(true);
+      const neu = stored.find((r) => r.reference === zwei.reference)!;
+      expect(neu.internalNotes.map((n) => n.message)).toContain(`Folgetermin zu ${eins.reference}: Die Anzahlung dort ist nicht eingegangen.`);
+      expect(stored.find((r) => r.reference === eins.reference)!.timeline.at(-1)?.message).toBe(`Neuer Termin gebucht: ${zwei.reference}.`);
+    });
+
+    it('verknüpft eine neue Anfrage nur mit einem stornierten Termin derselben E-Mail-Adresse (E-120)', async () => {
+      const [erstes] = await freieFenster(1);
+      expect((await buchen(erstes)).ok).toBe(true);
+      const alt = termine()[0];
+      // Ohne Storno kein Verweis: Der alte Termin läuft noch.
+      expect((await anfragen({ payload: { vorherigerVorgang: alt.reference } })).ok).toBe(true);
+      expect(stored[0].payload).not.toHaveProperty('vorherigerVorgang');
+
       const index = stored.findIndex((r) => r.id === alt.id);
       stored[index] = { ...stored[index], status: 'storniert', payment: { ...stored[index].payment!, status: 'fehlgeschlagen' } };
-      const result = await buchen(drittes, { payload: { vorherigerVorgang: alt.reference.toLowerCase() } });
+      const result = await anfragen({ payload: { vorherigerVorgang: alt.reference.toLowerCase() } });
       expect(result.ok).toBe(true);
       const neu = stored.find((r) => r.reference === result.reference)!;
       expect(neu.payload.vorherigerVorgang).toBe(alt.reference);
-      expect(neu.internalNotes.at(-1)?.message).toBe(`Folgetermin zu ${alt.reference}: Die Anzahlung dort ist nicht eingegangen.`);
-      const altNachher = stored.find((r) => r.id === alt.id)!;
-      expect(altNachher.timeline.at(-1)?.message).toBe(`Neuer Termin gebucht: ${neu.reference}.`);
-    });
+      expect(neu.internalNotes.at(-1)?.message).toBe(`Neue Anfrage zu ${alt.reference}: Die Anzahlung dort ist nicht eingegangen.`);
+      expect(stored.find((r) => r.id === alt.id)!.timeline.at(-1)?.message).toBe(`Neue Anfrage gestellt: ${neu.reference}.`);
 
-    it('übernimmt keinen Verweis auf den Termin einer anderen E-Mail-Adresse (E-120)', async () => {
-      const [erstes, zweites] = await freieFenster(2);
-      expect((await buchen(erstes, { contact: { ...contact, email: 'andere.person@example.invalid' } })).ok).toBe(true);
-      const fremd = stored[0];
-      const index = stored.findIndex((r) => r.id === fremd.id);
-      stored[index] = { ...stored[index], status: 'storniert' };
-      const result = await buchen(zweites, { payload: { vorherigerVorgang: fremd.reference } });
-      expect(result.ok).toBe(true);
-      expect(stored.find((r) => r.reference === result.reference)!.payload).not.toHaveProperty('vorherigerVorgang');
-      expect(stored.find((r) => r.id === fremd.id)!.timeline.some((e) => e.message.startsWith('Neuer Termin gebucht'))).toBe(false);
+      // Ein Termin einer anderen E-Mail-Adresse bleibt ohne Verweis.
+      const fremd = await anfragen({ contact: { ...contact, email: 'andere.person@example.invalid' }, payload: { vorherigerVorgang: alt.reference } });
+      expect(fremd.ok).toBe(true);
+      expect(stored.find((r) => r.reference === fremd.reference)!.payload).not.toHaveProperty('vorherigerVorgang');
     });
 
     it('speichert die Zustimmungen mit Zeitpunkt und Fassung der Rechtstexte', async () => {
       const result = await buchen(await freiesFenster());
       expect(result.ok).toBe(true);
-      expect(stored[0].consents).toMatchObject({ terms: true, withdrawalNotice: true, deposit: true, authorization: true, earlyStart: true });
-      expect(stored[0].consents?.version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(Date.parse(stored[0].consents?.at ?? '')).not.toBeNaN();
+      expect(termine()[0].consents).toMatchObject({ terms: true, withdrawalNotice: true, deposit: true, authorization: true, earlyStart: true });
+      expect(termine()[0].consents?.version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Date.parse(termine()[0].consents?.at ?? '')).not.toBeNaN();
     });
 
     it.each([
       ['ohne Zustimmungen', undefined],
-      ['ohne vorzeitigen Beginn', { ...zustimmungen, earlyStart: false }],
-      ['ohne AGB', { ...zustimmungen, terms: false }],
-      ['ohne Berechtigung', { ...zustimmungen, authorization: false }],
-    ])('lehnt Termine %s ab', async (_name, consents) => {
-      const result = await buchen(await freiesFenster(), { consents });
+      ['ohne vorzeitigen Beginn', { ...buchungsZustimmungen, earlyStart: false }],
+      ['ohne AGB', { ...buchungsZustimmungen, terms: false }],
+      ['ohne Anzahlung', { ...buchungsZustimmungen, deposit: false }],
+    ])('lehnt Buchungen %s ab', async (_name, consents) => {
+      const result = await buchen(await freiesFenster(), {}, { consents });
       expect(result.ok).toBe(false);
       expect(result.error).toContain('Anzahlung');
-      expect(stored).toHaveLength(0);
+      expect(termine()).toHaveLength(0);
+    });
+
+    it('lehnt die Buchung ohne bestätigte Berechtigung in der Anfrage ab (R13)', async () => {
+      const anfrage = await anfragen();
+      const link = freigeben(anfrage.reference!);
+      // Etwa ein älterer oder veränderter Vorgang ohne Nachweis der Berechtigung.
+      const index = stored.findIndex((r) => r.reference === anfrage.reference);
+      stored[index] = { ...stored[index], consents: undefined };
+      const result = await terminBuchen({ ...link, appointment: await freiesFenster(), consents: buchungsZustimmungen });
+      expect(result.ok).toBe(false);
+      expect(termine()).toHaveLength(0);
+    });
+
+    it('lehnt die Buchung ab, wenn der Anfrage Pflichtunterlagen fehlen (R13)', async () => {
+      const anfrage = await anfragen();
+      const link = freigeben(anfrage.reference!);
+      const index = stored.findIndex((r) => r.reference === anfrage.reference);
+      stored[index] = { ...stored[index], uploads: stored[index].uploads.filter((u) => u.category !== 'fahrzeugschein') };
+      const result = await terminBuchen({ ...link, appointment: await freiesFenster(), consents: buchungsZustimmungen });
+      expect(result.ok).toBe(false);
+      expect(result.error).toContain('Unterlagen');
+      expect(termine()).toHaveLength(0);
+    });
+
+    it('hält „frühestens ab“ aus der Freigabe ein', async () => {
+      const [erstes, zweites] = await freieFenster(2);
+      const anfrage = await anfragen();
+      const link = freigeben(anfrage.reference!, { totalCents: GESAMTPREIS, earliestDate: zweites.date });
+      const zuFrueh = await terminBuchen({ ...link, appointment: erstes, consents: buchungsZustimmungen });
+      expect(zuFrueh.ok).toBe(false);
+      expect(zuFrueh.error).toContain('ab');
+      expect((await terminBuchen({ ...link, appointment: zweites, consents: buchungsZustimmungen })).ok).toBe(true);
     });
 
     it('lässt höchstens zwei offene, unbezahlte Termine je E-Mail-Adresse zu', async () => {
@@ -756,21 +937,23 @@ describe('submitRecord', () => {
         ],
       });
       expect(result.ok).toBe(true);
-      const summary = stored[0].summary;
-      expect(summary[0].rows).toEqual([
-        { label: 'Gewünschte Leistung', value: 'Zweitschlüssel anfertigen' },
-        { label: 'Marke', value: make.name },
-        { label: 'Modell', value: model.name },
-      ]);
-      const zeilen = summary.flatMap((abschnitt) => abschnitt.rows);
-      expect(zeilen.map((z) => z.value)).not.toContain('2 Funkschlüssel inkl. Anlernen');
-      expect(zeilen.map((z) => z.value)).not.toContain('Ferrari');
-      expect(zeilen).toContainEqual({ label: 'Baujahr / Erstzulassung', value: '2015' });
+      for (const vorgang of [stored.find((r) => r.kind === 'anfrage')!, termine()[0]]) {
+        const summary = vorgang.summary;
+        expect(summary[0].rows).toEqual([
+          { label: 'Gewünschte Leistung', value: 'Zweitschlüssel anfertigen' },
+          { label: 'Marke', value: make.name },
+          { label: 'Modell', value: model.name },
+        ]);
+        const zeilen = summary.flatMap((abschnitt) => abschnitt.rows);
+        expect(zeilen.map((z) => z.value)).not.toContain('2 Funkschlüssel inkl. Anlernen');
+        expect(zeilen.map((z) => z.value)).not.toContain('Ferrari');
+        expect(zeilen).toContainEqual({ label: 'Baujahr / Erstzulassung', value: '2015' });
+      }
 
       // Die Vertragsbestätigung liest dieselben Zeilen.
       const { vertragsbestaetigung } = await import('@/lib/mail/vorlagen/vertragsbestaetigung');
       const mail = vertragsbestaetigung({
-        vorgang: stored[0],
+        vorgang: termine()[0],
         kontext: { site: 'https://schluesselmacher24.de' },
         settings: defaults.settings(),
         zahlarten: null,
@@ -785,13 +968,13 @@ describe('submitRecord', () => {
         verify: { ...verify, modelSlug: null },
         summary: [{ title: 'Fahrzeug', rows: [{ label: 'Modell', value: 'Golf Country (nicht in der Liste aufgeführt)' }] }],
       });
-      expect(result.ok).toBe(true);
-      const zeilen = stored[0].summary.flatMap((abschnitt) => abschnitt.rows);
+      expect(result.ok, result.error).toBe(true);
+      const zeilen = termine()[0].summary.flatMap((abschnitt) => abschnitt.rows);
       expect(zeilen.filter((z) => z.label === 'Modell')).toEqual([]);
       expect(zeilen).toContainEqual({ label: 'Modell (Angabe des Kunden)', value: 'Golf Country (nicht in der Liste aufgeführt)' });
     });
 
-    it('lehnt Termine ohne Fahrzeugschein ab — auch mit Schlüsselfotos', async () => {
+    it('lehnt Anfragen ohne Fahrzeugschein ab — auch mit Schlüsselfotos', async () => {
       const ohne = await buchen(await freiesFenster(), { uploads: dreiFotos });
       expect(ohne.ok).toBe(false);
       expect(ohne.error).toContain('Zulassungsbescheinigung Teil I');
@@ -805,7 +988,7 @@ describe('submitRecord', () => {
         uploads: [fahrzeugschein],
       });
       expect(result.ok, result.error).toBe(true);
-      expect(stored[0].uploads.map((u) => u.category)).toEqual(['fahrzeugschein']);
+      expect(termine()[0].uploads.map((u) => u.category)).toEqual(['fahrzeugschein']);
     });
 
     it('verlangt bei 0 funktionierenden Schlüsseln ohne Bestätigung die drei Fotos (defekter Schlüssel, FA-KERN-02)', async () => {
@@ -818,7 +1001,7 @@ describe('submitRecord', () => {
       expect(stored).toHaveLength(0);
     });
 
-    it('lehnt Termine mit zwei statt drei Schlüsselfotos ab (FA-KERN-02)', async () => {
+    it('lehnt Anfragen mit zwei statt drei Schlüsselfotos ab (FA-KERN-02)', async () => {
       const result = await buchen(await freiesFenster(), { uploads: [fahrzeugschein, ...zweiFotos] });
       expect(result.ok).toBe(false);
       expect(result.error).toContain('Spitze beziehungsweise des Profils von vorne');
@@ -828,7 +1011,7 @@ describe('submitRecord', () => {
       expect(stored).toHaveLength(0);
     });
 
-    it('lehnt Termine mit Ersatznachweis statt Fahrzeugschein ab, der Ersatzweg gilt nie für Autos (R13)', async () => {
+    it('lehnt Anfragen mit Ersatznachweis statt Fahrzeugschein ab, der Ersatzweg gilt nie für Autos (R13)', async () => {
       const result = await buchen(await freiesFenster(), {
         uploads: [ersatznachweis, typenschild, ...dreiFotos],
         payload: { klasse: 'e-scooter', ersatznachweis: 'kaufbeleg', roller: 'versicherungskennzeichen' },
@@ -838,7 +1021,7 @@ describe('submitRecord', () => {
       expect(stored).toHaveLength(0);
     });
 
-    it('verlangt im Termin eine kurze Beschreibung des Anliegens (FA-KERN-02)', async () => {
+    it('verlangt in der Anfrage eine kurze Beschreibung des Anliegens (FA-KERN-02)', async () => {
       const ohne = await buchen(await freiesFenster(), { payload: { note: 'kurz' } });
       expect(ohne.ok).toBe(false);
       expect(ohne.error).toContain('Beschreibung');
@@ -868,45 +1051,46 @@ describe('submitRecord', () => {
       expect(unbekannt.ok).toBe(false);
       expect(unbekannt.error).toContain('Spitze');
       expect(stored).toHaveLength(0);
-      // Richtig gespeichert: angenommen, der Steckplatz steht im Vorgang.
+      // Richtig gespeichert: angenommen, der Steckplatz steht in Anfrage und Termin, die Buchung prüft die gespeicherten Dateien.
       ablage.dateien.set('15', { kategorie: 'schluesselfoto', steckplatz: 'schluessel-spitze' });
       const richtig = await buchen(await freiesFenster(), { uploads: [...echt, mitKennung(dreiFotos[2], '15')] });
       expect(richtig.ok, richtig.error).toBe(true);
-      expect(stored[0].uploads.map((u) => u.steckplatz)).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze']);
+      expect(termine()[0].uploads.map((u) => u.steckplatz)).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze']);
+      expect(termine()[0].uploads.map((u) => u.storageKey)).toEqual(['11', '12', '13', '15']);
     });
 
     it('legt online gebuchte Termine in der Werkstatt an — auch mit Fahrzeug', async () => {
-      const result = await buchen(await freiesFenster(), { appointment: { ...(await freiesFenster()), durationMinutes: 1, location: 'vor-ort' } });
+      const result = await buchen(await freiesFenster());
       expect(result.ok).toBe(true);
-      expect(stored[0].quote?.requiresVehicleOnSite).toBe(true);
-      expect(stored[0].appointment?.location).toBe('werkstatt');
+      expect(termine()[0].quote?.requiresVehicleOnSite).toBe(true);
+      expect(termine()[0].appointment?.location).toBe('werkstatt');
     });
 
     it('übernimmt den geprüften Termin, nicht die Angaben des Browsers', async () => {
       const wunsch = await freiesFenster();
-      const result = await buchen(wunsch);
+      const result = await buchen(wunsch, {}, { appointment: { ...wunsch, durationMinutes: 1 } as BuchungsEingabe['appointment'] });
       expect(result.ok).toBe(true);
-      expect(stored[0].appointment?.date).toBe(wunsch.date);
-      expect(stored[0].appointment?.durationMinutes).not.toBe(1);
+      expect(termine()[0].appointment?.date).toBe(wunsch.date);
+      expect(termine()[0].appointment?.durationMinutes).not.toBe(1);
     });
 
     it('vergibt ein Zeitfenster nicht zweimal', async () => {
       const wunsch = await freiesFenster();
       expect((await buchen(wunsch)).ok).toBe(true);
-      const zweite = await buchen(wunsch);
+      const zweite = await buchen(wunsch, { contact: { ...contact, email: 'max@example.org' } });
       expect(zweite.ok).toBe(false);
       expect(zweite.error).toContain('nicht mehr frei');
-      expect(stored).toHaveLength(1);
+      expect(termine()).toHaveLength(1);
     });
 
     it('prüft beim Anlegen erneut, auch wenn die Vorabprüfung veraltet ist', async () => {
       const wunsch = await freiesFenster();
       expect((await buchen(wunsch)).ok).toBe(true);
       vorab.veraltet = true;
-      const zweite = await buchen(wunsch);
+      const zweite = await buchen(wunsch, { contact: { ...contact, email: 'max@example.org' } });
       expect(zweite.ok).toBe(false);
       expect(zweite.error).toContain('nicht mehr frei');
-      expect(stored).toHaveLength(1);
+      expect(termine()).toHaveLength(1);
     });
   });
 

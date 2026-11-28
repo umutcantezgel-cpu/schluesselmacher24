@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import type {
-  AppointmentInfo,
   CarKeyService,
   Erreichbarkeit,
   KeyKind,
@@ -15,24 +14,22 @@ import type {
   VehicleMake,
 } from '@/lib/types';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
-import { fetchQuote, fetchSlots, fetchTerminstandorte, type SlotsResponse, type StandorteResponse } from '@/lib/actions/booking';
+import { fetchQuote, fetchTerminstandorte, type StandorteResponse } from '@/lib/actions/booking';
 import {
-  KEIN_PARTNER_HINWEIS,
-  PARTNER_NACH_ZAHLUNG,
-  PARTNER_OHNE_FESTPREIS,
-  faelligZeilen,
-  standortText,
-  terminortZeile,
-  zustimmungNeuNoetig,
-  zustimmungsSchluessel,
-  zahlungsPlan,
-  type Auftragsweg,
-  type Terminstandort,
-} from '@/lib/auftragsweg';
+  ANFRAGE_KOSTENLOS,
+  ANFRAGE_WEITER,
+  AUTOSCHLUESSEL_ANFRAGE_QUELLE,
+  BAUJAHR_UNBEKANNT,
+  ERST_MIT_BUCHUNG,
+  OHNE_TERMIN_OHNE_ZAHLUNG,
+  ORIENTIERUNG_HINWEIS,
+  baujahrText,
+  orientierungText,
+} from '@/lib/autoschluessel-anfrage';
 import { submitRecord } from '@/lib/actions/records';
 import { erreichbarkeitSatz } from '@/lib/erreichbarkeit';
-import { formatCents, formatDuration } from '@/lib/format';
 import { aktionMelden } from '@/lib/statistik';
+import { SCHRITTE_AUTOSCHLUESSEL_ANFRAGE } from '@/lib/wege/naechste-schritte-listen';
 import { Alert } from '@/components/ui/alert';
 import { Card, CardBody } from '@/components/ui/card';
 import { InfoTip } from '@/components/ui/info-tip';
@@ -57,18 +54,14 @@ import { FahrzeugSuche, type FahrzeugWahl } from '@/components/autoschluessel/fa
 import { anfrageHref, KATALOG_QUELLE, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
 import { ETAPPEN } from '@/components/autoschluessel/etappen';
-import { PreisAnzeige } from '@/components/autoschluessel/preis-anzeige';
-import { TerminAuswahl } from '@/components/autoschluessel/termin-auswahl';
-import { Bestaetigung } from '@/components/autoschluessel/bestaetigung';
-import { GlyphInfo } from '@/components/visual/glyphen/info';
+import { AnfrageBestaetigung } from '@/components/autoschluessel/anfrage-bestaetigung';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
-import { GlyphPruefsiegel } from '@/components/visual/glyphen/pruefsiegel';
 import { GlyphWaage } from '@/components/visual/glyphen/waage';
 import { SchluesselartZeichnung } from '@/components/visual/schluesselart-zeichnung';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { telefonLink } from '@/lib/telefon';
 import { BESCHREIBUNG_MIN, beschreibungGueltig } from '@/lib/wege/nachweis';
-import { ausserhalbDerRegion, ausserhalbHinweis, buchungsOrt, terminBeimKunden } from '@/lib/terminort';
+import { ausserhalbDerRegion, ausserhalbHinweis } from '@/lib/terminort';
 import {
   schluesselfotosFreiwillig,
   unterlagenSchrittErfuellt,
@@ -77,15 +70,18 @@ import {
 import { leistungPasst, vorgewaehlteLeistung } from './leistung-vorwahl';
 
 /* ==========================================================================
-   Autoschlüssel – geführter Ablauf in fünf Etappen mit 13 Schritten
-   Prozessart: Termin mit Anzahlung.
-   Alle Fahrzeug-, Leistungs-, Preis- und Termindaten kommen aus der
-   Datenschicht; in dieser Datei steht kein fachlicher Wert fest.
+   Autoschlüssel – kostenlose Anfrage in drei Etappen mit elf Schritten (B28-AUTO-01)
+   Prozessart: geführte Anfrage. Kein Termin, keine Zahlung, keine Zustimmung zu
+   Zahlungsbedingungen: Das Team prüft die Anfrage und schickt den verbindlichen
+   Preis mit einem persönlichen Link; erst dort bucht der Kunde Termin und
+   Anzahlung (/autoschluessel/termin-buchen/[id]).
+   Alle Fahrzeug-, Leistungs- und Preisdaten kommen aus der Datenschicht; in
+   dieser Datei steht kein fachlicher Wert fest.
    ========================================================================== */
 
 const FLOW_ID = 'autoschluessel-anfrage';
 /** Erhöhen, sobald sich AssistentData ändert – alte Zwischenstände verfallen. */
-const FLOW_VERSION = 3;
+const FLOW_VERSION = 4;
 
 /** Kennung für „Modell nicht in der Liste“. */
 const OTHER_MODEL = '__nicht-aufgefuehrt';
@@ -119,7 +115,7 @@ const STEPS: FlowStep[] = [
     etappe: ETAPPEN.fahrzeug,
     short: 'Baujahr',
     title: 'Baujahr oder Erstzulassung',
-    hint: 'Innerhalb einer Baureihe ändert sich die Schlüsseltechnik oft mit dem Modelljahr.',
+    hint: 'Innerhalb einer Baureihe ändert sich die Schlüsseltechnik oft mit dem Modelljahr. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“.',
   },
   {
     id: 'fahrzeugdaten',
@@ -165,31 +161,17 @@ const STEPS: FlowStep[] = [
   },
   {
     id: 'kontakt',
-    etappe: ETAPPEN.preis,
+    etappe: ETAPPEN.anfrage,
     short: 'Kontakt',
     title: 'Wie erreichen wir Sie?',
-    hint: 'Über diese Angaben bestätigen wir den Termin und melden uns bei Rückfragen.',
+    hint: 'Über diese Angaben melden wir uns mit dem verbindlichen Preis, dem Link zur Terminbuchung und bei Rückfragen.',
   },
   {
-    id: 'preis',
-    etappe: ETAPPEN.preis,
-    short: 'Preis',
-    title: 'Preis für Ihren Fall',
-    hint: 'Aus Fahrzeug, Schlüsselart und Leistung ermitteln wir, was für Sie gilt.',
-  },
-  {
-    id: 'anzahlung',
-    etappe: ETAPPEN.anzahlung,
-    short: 'Anzahlung',
-    title: 'Anzahlung',
-    hint: 'Die Anzahlung reserviert Ihren Platz im Terminplan und wird vollständig angerechnet.',
-  },
-  {
-    id: 'termin',
-    etappe: ETAPPEN.termin,
-    short: 'Termin',
-    title: 'Termin auswählen',
-    hint: 'Wählen Sie ein freies Zeitfenster. Danach senden Sie Ihre Anfrage ab.',
+    id: 'absenden',
+    etappe: ETAPPEN.anfrage,
+    short: 'Absenden',
+    title: 'Kostenlos und unverbindlich anfragen',
+    hint: 'Prüfen Sie Ihre Angaben. Mit dem Absenden entstehen Ihnen keine Kosten.',
   },
 ];
 
@@ -253,6 +235,7 @@ interface AssistentData {
   generationen: NonNullable<KatalogEintrag['generationen']>;
   /** Gewählte Generation (Bezeichnung), freiwillig. */
   generation: string;
+  /** Jahr (vier Ziffern) oder `BAUJAHR_UNBEKANNT` („Weiß ich nicht“). */
   year: string;
   /** Monat der Erstzulassung, freiwillig ("1" bis "12"). */
   registrationMonth: string;
@@ -275,20 +258,6 @@ interface AssistentData {
   city: string;
   country: string;
   note: string;
-  depositAccepted: boolean;
-  /** AGB gelesen, Widerrufsbelehrung zur Kenntnis genommen. */
-  termsAccepted: boolean;
-  /** Ausdrückliches Verlangen nach Beginn vor Ende der Widerrufsfrist (§ 356 Abs. 4, § 357a Abs. 2 BGB). */
-  earlyStartRequested: boolean;
-  slotDate: string;
-  slotTime: string;
-  /** Gewählter Terminstandort (FA-KERN-03); der Partner erscheint nur, wenn der Server ihn anbietet. */
-  terminstandort: Terminstandort;
-}
-
-/** Ende der Reservierung ab jetzt (Stripe hält die Zahlungsseite 31 Minuten offen, angezeigt werden 30). */
-function reservierungsEnde(): string {
-  return new Date(Date.now() + 30 * 60 * 1000).toISOString();
 }
 
 /** Schlüssel für die Terminstandorte: Postleitzahl, Land und Leistung. */
@@ -316,8 +285,6 @@ export interface AssistentProps {
   /** Adresse, unter der die Suche den Fahrzeugkatalog nachlädt (G-14, A-047); ohne sie bleibt nur das Markenraster. */
   katalogAdresse?: string;
   services: CarKeyService[];
-  /** Ist ein Zahlungsdienstleister angebunden? */
-  paymentConfigured: boolean;
   /** Aufbewahrungsfristen in Tagen. */
   retentionDays: { vehicleRegistration: number; keyPhotos: number };
   /** Aktuelles Jahr – auf dem Server ermittelt, damit Server und Browser übereinstimmen. */
@@ -329,7 +296,7 @@ export interface AssistentProps {
   preselect: { makeSlug: string; modelSlug: string; workingKeys: number | null; serviceId?: string };
   /** Nummer eines stornierten Termins, dessen Anzahlung nicht einging (E-120); der Server prüft sie. */
   vorherigerVorgang?: string;
-  /** Werkstatt und Telefon über dem Buchungsknopf – fehlt der Standort, entfällt die Zeile. */
+  /** Werkstatt und Telefon über dem Absendeknopf – fehlt der Standort, entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
   /** Erreichbarkeit aus den Einstellungen, neben der Telefonnummer in der Hilfe bei den Unterlagen. */
   erreichbarkeit?: Erreichbarkeit;
@@ -343,7 +310,6 @@ export function Assistent({
   makes,
   katalogAdresse,
   services,
-  paymentConfigured,
   retentionDays,
   currentYear,
   preselect,
@@ -380,12 +346,6 @@ export function Assistent({
       city: '',
       country: COUNTRIES[0],
       note: '',
-      depositAccepted: false,
-      termsAccepted: false,
-      earlyStartRequested: false,
-      slotDate: '',
-      slotTime: '',
-      terminstandort: 'werkstatt',
     }),
     [preselect.makeSlug, preselect.modelSlug, preselect.workingKeys, preselect.serviceId],
   );
@@ -401,18 +361,12 @@ export function Assistent({
     fahrzeugschein: [],
   }));
 
-  /* Preis und Termine werden zusammen mit dem Schlüssel gespeichert, aus dem
-     sie ermittelt wurden. Ändert sich eine Eingabe, passt der Schlüssel nicht
+  /* Der Preis zur Orientierung wird zusammen mit dem Schlüssel gespeichert, aus
+     dem er ermittelt wurde. Ändert sich eine Eingabe, passt der Schlüssel nicht
      mehr – das alte Ergebnis gilt damit automatisch als überholt. */
   const [quoteResult, setQuoteResult] = useState<{
     key: string;
     quote: PriceQuote | null;
-    error: string | null;
-  } | null>(null);
-
-  const [slotsResult, setSlotsResult] = useState<{
-    key: string;
-    days: SlotsResponse | null;
     error: string | null;
   } | null>(null);
 
@@ -425,60 +379,20 @@ export function Assistent({
   const [vorschlag, setVorschlag] = useState<FahrzeugWahl | null>(null);
   const [done, setDone] = useState<{
     reference: string;
-    /** Fehlt im Partnerweg: Den Termin stimmt der Partnerbetrieb ab. */
-    appointment?: AppointmentInfo;
-    weg: Auftragsweg;
-    quote: PriceQuote;
     summary: SummarySection[];
     notices: string[];
-    redirectUrl?: string;
-    /** Bis wann der Termin ohne Anzahlung reserviert bleibt (ISO). */
-    reserviertBis?: string;
+    /** Preis aus den Preisregeln als Text, nur zur Orientierung. */
+    orientierung: string | null;
   } | null>(null);
 
-  /* Preis und Zeitfenster werden über einen Schlüssel an die Eingaben
-     gebunden. Die folgenden Funktionen sind bewusst vor dem Ablauf definiert,
-     weil die Schrittprüfung sie schon beim ersten Rendern braucht. */
+  /* Der Preis zur Orientierung wird über einen Schlüssel an die Eingaben
+     gebunden. Die Funktionen sind bewusst vor dem Ablauf definiert. */
   function quoteFor(current: AssistentData): PriceQuote | null {
     return quoteResult?.key === quoteKeyOf(current) ? quoteResult.quote : null;
   }
 
-  function slotsKeyOf(current: AssistentData): string {
-    const found = quoteFor(current);
-    return `${found?.slotMinutes ?? ''}|${found?.leadTimeDays ?? ''}`;
-  }
-
-  function slotsFor(current: AssistentData): SlotsResponse | null {
-    return slotsResult?.key === slotsKeyOf(current) ? slotsResult.days : null;
-  }
-
   function standorteFor(current: AssistentData): StandorteResponse | null {
     return standorteResult?.key === standorteKeyOf(current) ? standorteResult.daten : null;
-  }
-
-  /** Partner gewählt und vom Server angeboten? Sonst gilt der Werkstatttermin. */
-  function partnerGewaehlt(current: AssistentData): boolean {
-    return current.terminstandort === 'partner' && Boolean(standorteFor(current)?.standorte.some((s) => s.standort === 'partner'));
-  }
-
-  /** Weg zum gewählten Standort, wie ihn der Server ermitteln wird. */
-  function wegFor(current: AssistentData): Auftragsweg {
-    if (partnerGewaehlt(current)) return 'partner';
-    return standorteFor(current)?.standorte[0]?.weg ?? 'hauptzentrale';
-  }
-
-  /**
-   * Ein zwischengespeicherter Termin kann inzwischen vergeben sein. Erst wenn
-   * die Zeitfenster geladen sind, gilt eine Auswahl als gesichert.
-   */
-  function isSelectedSlotFree(current: AssistentData): boolean {
-    const loaded = slotsFor(current);
-    if (!loaded || !current.slotDate || !current.slotTime) return false;
-    return loaded.days.some(
-      (day) =>
-        day.date === current.slotDate &&
-        day.slots.some((entry) => entry.time === current.slotTime && entry.available),
-    );
   }
 
   const schutz = useFormularSchutz();
@@ -561,7 +475,7 @@ export function Assistent({
           ? current.modelOther.trim().length >= 2
           : Boolean(current.modelSlug);
       case 'baujahr':
-        return /^\d{4}$/.test(current.year);
+        return /^\d{4}$/.test(current.year) || current.year === BAUJAHR_UNBEKANNT;
       case 'fahrzeugdaten':
         return current.vin.trim() === '' || VIN_PATTERN.test(current.vin.trim());
       case 'schluesselart':
@@ -575,18 +489,6 @@ export function Assistent({
         return unterlagenSchrittErfuellt(stepId, current, files);
       case 'kontakt':
         return isContactComplete(current);
-      case 'preis':
-        return quoteFor(current) !== null;
-      case 'anzahlung':
-        return (
-          quoteFor(current) !== null
-          && current.depositAccepted
-          && current.termsAccepted
-          && current.earlyStartRequested
-        );
-      case 'termin':
-        // Partnerweg: Den Termin stimmt der Partnerbetrieb nach der Zahlung ab (FA-KERN-03).
-        return partnerGewaehlt(current) || isSelectedSlotFree(current);
       default:
         return true;
     }
@@ -601,7 +503,7 @@ export function Assistent({
           ? 'Bitte tragen Sie die Modellbezeichnung ein.'
           : 'Bitte wählen Sie ein Modell aus.';
       case 'baujahr':
-        return 'Bitte wählen Sie das Baujahr oder das Jahr der Erstzulassung.';
+        return 'Bitte wählen Sie das Baujahr oder das Jahr der Erstzulassung, oder „Weiß ich nicht“.';
       case 'fahrzeugdaten':
         return 'Die Fahrgestellnummer besteht aus genau 17 Zeichen. Bitte prüfen Sie die Eingabe oder lassen Sie das Feld leer.';
       case 'schluesselart':
@@ -618,12 +520,6 @@ export function Assistent({
         return 'Bitte laden Sie die Zulassungsbescheinigung hoch und bestätigen Sie Ihre Berechtigung.';
       case 'kontakt':
         return `Bitte füllen Sie Name, E-Mail-Adresse, Telefonnummer, Postleitzahl und Ort aus und beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen).`;
-      case 'preis':
-        return 'Der Preis wird noch ermittelt.';
-      case 'anzahlung':
-        return 'Bitte bestätigen Sie die Anzahlung, die AGB und den Beginn vor Ablauf der Widerrufsfrist, um fortzufahren.';
-      case 'termin':
-        return 'Bitte wählen Sie ein freies Zeitfenster aus.';
       default:
         return '';
     }
@@ -641,9 +537,6 @@ export function Assistent({
       year: '',
       keyKind: '',
       serviceId: '',
-      slotDate: '',
-      slotTime: '',
-      depositAccepted: false,
     });
   }
 
@@ -661,9 +554,6 @@ export function Assistent({
       year: '',
       keyKind: '',
       serviceId: '',
-      slotDate: '',
-      slotTime: '',
-      depositAccepted: false,
     };
     flow.updateAndGoTo(neu, ziel.art === 'gepflegt' ? 'baujahr' : 'modell');
   }
@@ -677,9 +567,6 @@ export function Assistent({
       year: '',
       keyKind: '',
       serviceId: '',
-      slotDate: '',
-      slotTime: '',
-      depositAccepted: false,
     });
   }
 
@@ -688,14 +575,11 @@ export function Assistent({
       keyKind: kind as KeyKind,
       // Leistung aus der Adresse (etwa von der Seite Fahrzeugöffnung), wenn sie zur Art passt (FA-05-09).
       serviceId: vorgewaehlteLeistung(preselect.serviceId ?? '', services, kind as KeyKind, data.workingKeys),
-      slotDate: '',
-      slotTime: '',
-      depositAccepted: false,
     });
   }
 
   function selectService(id: string) {
-    flow.update({ serviceId: id, slotDate: '', slotTime: '', depositAccepted: false });
+    flow.update({ serviceId: id });
   }
 
   function selectWorkingKeys(value: number) {
@@ -703,17 +587,17 @@ export function Assistent({
     // Eine vorgewählte Leistung, die zur neuen Zahl nicht mehr passt (Zweitschlüssel ohne Vorlage, Ersatz bei Verlust trotz
     // funktionierendem Schlüssel), entfällt.
     const serviceId = vorgewaehlteLeistung(data.serviceId, services, data.keyKind, value) || (data.keyKind ? '' : data.serviceId);
-    flow.update({ workingKeys: value, keinSchluesselMehr: value === 0 && data.keinSchluesselMehr, serviceId, slotDate: '', slotTime: '', depositAccepted: false });
+    flow.update({ workingKeys: value, keinSchluesselMehr: value === 0 && data.keinSchluesselMehr, serviceId });
   }
 
   function setSlotFiles(slot: UploadSlotId, next: PickedFile[]) {
     setFiles((prev) => ({ ...prev, [slot]: next }));
   }
 
-  /* ---------- Preis ermitteln ------------------------------------------- */
+  /* ---------- Preis zur Orientierung ermitteln -------------------------- */
 
-  const needsQuote =
-    flow.step.id === 'preis' || flow.step.id === 'anzahlung' || flow.step.id === 'termin';
+  // Nur als unverbindliche Orientierung im letzten Schritt; der Server prüft beim Absenden selbst.
+  const needsQuote = flow.step.id === 'absenden';
   const hasQuoteInputs = Boolean(
     data.makeSlug && data.serviceId && data.keyKind && data.workingKeys !== null,
   );
@@ -754,18 +638,15 @@ export function Assistent({
 
   /* ---------- Terminstandorte laden (FA-KERN-03) ------------------------- */
 
+  /* Nur für den Hinweis im Kontaktschritt: Termine in der Werkstatt, außer der Server bietet einen
+     Partnerbetrieb an. Den Terminort wählt der Kunde erst bei der Buchung nach der Freigabe. */
   const standorteKey = standorteKeyOf(data);
   const standorte = standorteFor(data);
-  const weg = wegFor(data);
-  const partnerweg = weg === 'partner';
-  const plan = quote ? zahlungsPlan(weg, quote) : null;
-  const werkstattStadt = werkstatt?.standort?.city;
-  // Ort des Direkttermins: Werkstatt oder beim Fahrzeug (Fahrzeugöffnung).
-  const direktOrt = buchungsOrt(data.serviceId);
   const kontaktVollstaendig = isContactComplete(data);
+  const needsStandorte = flow.step.id === 'kontakt' || flow.step.id === 'absenden';
 
   useEffect(() => {
-    if (!needsQuote || !kontaktVollstaendig) return;
+    if (!needsStandorte || !kontaktVollstaendig) return;
     let cancelled = false;
     fetchTerminstandorte({ postleitzahl: data.postalCode.trim(), land: data.country, leistung: data.serviceId })
       .then((daten) => {
@@ -778,55 +659,7 @@ export function Assistent({
     return () => {
       cancelled = true;
     };
-  }, [needsQuote, kontaktVollstaendig, standorteKey, data.postalCode, data.country, data.serviceId]);
-
-  // Die Zustimmung zur Zahlung gilt nur für den Betrag, den der Kunde bestätigt hat (FA-KERN-03): Wechselt
-  // der Zahlungsplan, etwa durch einen anderen Standort oder eine andere Postleitzahl, muss sie neu her.
-  const planSchluessel = zustimmungsSchluessel(plan);
-  const letzterPlan = useRef(planSchluessel);
-  const zustimmungGegeben = data.depositAccepted;
-  const setFlow = flow.set;
-  useEffect(() => {
-    if (!planSchluessel) return;
-    const vorher = letzterPlan.current;
-    letzterPlan.current = planSchluessel;
-    if (zustimmungGegeben && zustimmungNeuNoetig(vorher, planSchluessel)) setFlow('depositAccepted', false);
-  }, [planSchluessel, zustimmungGegeben, setFlow]);
-
-  /* ---------- Termine laden --------------------------------------------- */
-
-  const isSlotStep = flow.step.id === 'termin' && !partnerweg;
-  const slotMinutes = quote?.slotMinutes ?? null;
-  const leadTimeDays = quote?.leadTimeDays ?? null;
-  const slotsKey = slotsKeyOf(data);
-  const slots = slotsFor(data);
-  const slotsError = slotsResult?.key === slotsKey ? slotsResult.error : null;
-  const slotsLoading = isSlotStep && slotMinutes !== null && slotsResult?.key !== slotsKey;
-  const staleSlotSelection = Boolean(data.slotDate) && slots !== null && !isSelectedSlotFree(data);
-
-  useEffect(() => {
-    if (!isSlotStep || slotMinutes === null || leadTimeDays === null) return;
-
-    let cancelled = false;
-    const failure = 'Die freien Termine konnten nicht geladen werden. Bitte versuchen Sie es erneut.';
-
-    fetchSlots(slotMinutes, leadTimeDays)
-      .then((response) => {
-        if (cancelled) return;
-        setSlotsResult(
-          response.error
-            ? { key: slotsKey, days: null, error: response.error }
-            : { key: slotsKey, days: response, error: null },
-        );
-      })
-      .catch(() => {
-        if (!cancelled) setSlotsResult({ key: slotsKey, days: null, error: failure });
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [isSlotStep, slotMinutes, leadTimeDays, slotsKey]);
+  }, [needsStandorte, kontaktVollstaendig, standorteKey, data.postalCode, data.country, data.serviceId]);
 
   /* ---------- Zusammenfassung und Absenden ------------------------------ */
 
@@ -844,21 +677,8 @@ export function Assistent({
     return result;
   }
 
-  function priceValue(current: PriceQuote): string {
-    if (current.mode === 'fest' && current.priceCents !== undefined) {
-      return formatCents(current.priceCents);
-    }
-    if (current.mode === 'rahmen') {
-      if (current.priceFromCents !== undefined && current.priceToCents !== undefined) {
-        return `${formatCents(current.priceFromCents)} – ${formatCents(current.priceToCents)}`;
-      }
-      if (current.priceFromCents !== undefined) return `ab ${formatCents(current.priceFromCents)}`;
-      return 'Preisrahmen wird nach Prüfung genannt';
-    }
-    return 'Wird vor der verbindlichen Buchung geprüft';
-  }
-
-  function buildSummary(current: PriceQuote): SummarySection[] {
+  /** Angaben des Kunden. Leistung, Marke und Modell setzt der Server aus den Stammdaten, den Preis zur Orientierung ebenso. */
+  function buildSummary(current: PriceQuote | null): SummarySection[] {
     const vehicleRows = [
       { label: 'Marke', value: make?.name ?? '–' },
       {
@@ -868,9 +688,9 @@ export function Assistent({
       ...(data.generation ? [{ label: 'Generation', value: data.generation }] : []),
       {
         label: 'Baujahr / Erstzulassung',
-        value: data.registrationMonth
+        value: data.registrationMonth && data.year !== BAUJAHR_UNBEKANNT
           ? `${months.find((m) => m.value === data.registrationMonth)?.label ?? ''} ${data.year}`
-          : data.year,
+          : baujahrText(data.year),
       },
     ];
     if (data.engine.trim()) vehicleRows.push({ label: 'Motorisierung', value: data.engine.trim() });
@@ -891,61 +711,11 @@ export function Assistent({
           { label: 'Schlüsselart', value: keyKindLabel },
           { label: 'Funktionierende Schlüssel', value: workingKeysLabel },
           { label: 'Gewünschte Leistung', value: service?.label ?? '–' },
-          {
-            label: 'Fahrzeug beim Termin',
-            value: current.requiresVehicleOnSite ? 'wird benötigt' : 'nicht zwingend nötig',
-          },
+          ...(current
+            ? [{ label: 'Fahrzeug beim Termin', value: current.requiresVehicleOnSite ? 'wird benötigt' : 'nicht zwingend nötig' }]
+            : []),
         ],
       },
-      partnerweg
-        ? {
-            // Partnerweg (FA-KERN-03): nie nur die Anzahlung.
-            title: 'Preis und Zahlung',
-            rows: faelligZeilen('partner', current),
-          }
-        : {
-            title: 'Preis und Anzahlung',
-            rows: [
-              {
-                label:
-                  current.mode === 'fest'
-                    ? 'Gesamtpreis'
-                    : current.mode === 'rahmen'
-                      ? 'Preisrahmen'
-                      : 'Preis',
-                value: priceValue(current),
-              },
-              { label: 'Anzahlung', value: formatCents(current.depositCents) },
-              ...(current.mode === 'fest' && current.remainderCents !== undefined
-                ? [{ label: 'Restbetrag beim Termin', value: formatCents(current.remainderCents) }]
-                : []),
-            ],
-          },
-      partnerweg
-        ? {
-            title: 'Termin',
-            rows: [
-              { label: 'Terminstandort', value: standortText('partner') },
-              { label: 'Termin', value: 'stimmt der Partnerbetrieb nach Ihrer Zahlung mit Ihnen ab' },
-            ],
-          }
-        : {
-            title: 'Termin',
-            rows: [
-              { label: 'Terminstandort', value: standortText('werkstatt', werkstattStadt, buchungsOrt(data.serviceId)) },
-              { label: 'Datum', value: data.slotDate },
-              { label: 'Uhrzeit', value: `${data.slotTime} Uhr` },
-              { label: 'Eingeplante Dauer', value: formatDuration(current.slotMinutes) },
-              {
-                label: 'Art des Termins',
-                value: terminBeimKunden(data.serviceId)
-                  ? 'Bei Ihrem Fahrzeug (Ort nach telefonischer Absprache)'
-                  : current.requiresVehicleOnSite
-                    ? 'In der Werkstatt, mit Fahrzeug'
-                    : 'In der Werkstatt',
-              },
-            ],
-          },
       {
         title: 'Kontakt',
         rows: [
@@ -995,7 +765,6 @@ export function Assistent({
   }
 
   async function handleSubmit() {
-    if (!quote || (!partnerweg && (!data.slotDate || !data.slotTime))) return;
     // Laufende Uploads abschließen, damit ihre Kennungen mitgehen.
     await uploadsAbwarten();
 
@@ -1013,24 +782,14 @@ export function Assistent({
     setSubmitting(true);
     setSubmitError(null);
 
-    // Im Partnerweg stimmt der Partnerbetrieb den Termin ab; es wird kein Zeitfenster der Werkstatt belegt.
-    const appointment: AppointmentInfo | undefined = partnerweg
-      ? undefined
-      : {
-          date: data.slotDate,
-          time: data.slotTime,
-          durationMinutes: quote.slotMinutes,
-          // Online gebuchte Termine finden in der Werkstatt statt (Erg. Leitfaden §1),
-          // Leistungen beim Fahrzeug des Kunden (Fahrzeugöffnung) nach Absprache.
-          location: buchungsOrt(data.serviceId),
-        };
     const summary = buildSummary(quote);
 
     try {
+      // Kostenlose Anfrage (B28-AUTO-01): ohne Termin, ohne Zahlung, ohne Zustimmung zu Zahlungsbedingungen.
       const result = await submitRecord({
-        kind: 'termin',
+        kind: 'anfrage',
         area: 'autoschluessel',
-        process: 'termin-mit-anzahlung',
+        process: 'gefuehrte-anfrage',
         contact: {
           salutation: data.salutation || undefined,
           firstName: data.firstName.trim(),
@@ -1044,6 +803,7 @@ export function Assistent({
           country: data.country,
         },
         payload: {
+          quelle: AUTOSCHLUESSEL_ANFRAGE_QUELLE,
           ...(vorherigerVorgang ? { vorherigerVorgang } : {}),
           makeSlug: data.makeSlug,
           makeName: make?.name,
@@ -1051,7 +811,7 @@ export function Assistent({
           modelName,
           modelNotListed: isOtherModel,
           year: data.year,
-          registrationMonth: data.registrationMonth || null,
+          registrationMonth: data.year === BAUJAHR_UNBEKANNT ? null : data.registrationMonth || null,
           generation: data.generation || null,
           engine: data.engine.trim() || null,
           vin: data.vin.trim().toUpperCase() || null,
@@ -1062,21 +822,10 @@ export function Assistent({
           serviceLabel: service?.label,
           note: data.note.trim(),
           entitlementConfirmed: data.entitlementConfirmed,
-          depositAccepted: data.depositAccepted,
-        },
-        // Pflicht-Zustimmungen – der Server prüft sie und speichert sie mit Zeitpunkt.
-        consents: {
-          terms: data.termsAccepted,
-          deposit: data.depositAccepted,
-          authorization: data.entitlementConfirmed,
-          earlyStart: data.earlyStartRequested,
         },
         summary,
         uploads: buildUploads(),
-        quote,
-        appointment,
-        // Der Server leitet Preis, Anzahlung und Terminlänge aus diesen
-        // Angaben selbst her und prüft das Zeitfenster erneut.
+        // Der Server prüft Fahrzeug und Leistung gegen die Stammdaten; ein Preis daraus ist nur Orientierung.
         verify: {
           kind: 'autoschluessel',
           makeSlug: data.makeSlug,
@@ -1085,36 +834,20 @@ export function Assistent({
           keyKind: data.keyKind as KeyKind,
           workingKeys: data.workingKeys ?? 0,
         },
-        // Nur ein Wunsch: Der Server ermittelt Standort, Weg und Betrag selbst (FA-KERN-03).
-        terminstandort: partnerweg ? 'partner' : 'werkstatt',
-        payment: plan?.art === 'gesamt'
-          ? { scope: 'gesamt', amountCents: plan.jetztCents, description: 'Gesamtbetrag Autoschlüssel-Auftrag' }
-          : {
-              scope: 'anzahlung',
-              amountCents: quote.depositCents,
-              description: `Anzahlung für ${service?.label ?? 'Autoschlüssel-Leistung'}`,
-            },
         schutz: await schutz.daten(),
       });
       schutz.antwortBeachten(result);
 
       if (result.ok && result.reference) {
-        // Messung (nur mit Einwilligung in die Statistik): Terminanfrage abgesendet.
+        // Messung (nur mit Einwilligung in die Statistik): Anfrage zum Termin abgesendet.
         aktionMelden('terminanfrage', 'autoschluessel');
         setDone({
           reference: result.reference,
-          appointment,
-          weg,
-          quote,
           summary,
           notices: result.notices,
-          redirectUrl: result.redirectUrl,
-          // Stripe hält die Zahlungsseite 31 Minuten offen – angezeigt wird die sichere Untergrenze.
-          reserviertBis: result.redirectUrl ? reservierungsEnde() : undefined,
+          orientierung: quote ? orientierungText(quote) : null,
         });
         clearFlow(FLOW_ID);
-        // Wie in der Kasse: sofort zur Zahlungsseite. Ohne Anzahlung wird das Zeitfenster wieder frei.
-        if (result.redirectUrl) window.location.assign(result.redirectUrl);
       } else {
         setSubmitError(
           result.error ?? 'Ihre Anfrage konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.',
@@ -1129,16 +862,11 @@ export function Assistent({
 
   if (done) {
     return (
-      <Bestaetigung
+      <AnfrageBestaetigung
         reference={done.reference}
-        appointment={done.appointment}
-        weg={done.weg}
-        quote={done.quote}
         summary={done.summary}
         notices={done.notices}
-        redirectUrl={done.redirectUrl}
-        reserviertBis={done.reserviertBis}
-        werkstatt={werkstatt?.standort}
+        orientierung={done.orientierung}
       />
     );
   }
@@ -1150,20 +878,7 @@ export function Assistent({
   const anzeigeFlow =
     flow.step.id === 'schluesselfotos' && data.workingKeys === 0
       ? { ...flow, step: { ...flow.step, hint: fotosFreiwillig ? HINWEIS_KEIN_SCHLUESSEL_BESTAETIGT : HINWEIS_OHNE_SCHLUESSEL } }
-      : partnerweg && flow.step.id === 'anzahlung'
-        ? {
-            ...flow,
-            step: {
-              ...flow.step,
-              title: 'Zahlung',
-              hint: plan?.art === 'anfrage'
-                ? 'Ohne festen Preis senden Sie zuerst eine Anfrage. Bezahlt wird erst, wenn wir Ihnen den Gesamtpreis genannt haben.'
-                : 'Beim vermittelten Termin zahlen Sie den Gesamtbetrag vorab. Erst damit wird der Auftrag verbindlich.',
-            },
-          }
-        : partnerweg && flow.step.id === 'termin'
-          ? { ...flow, step: { ...flow.step, title: 'Termin beim Partnerbetrieb', hint: 'Den genauen Termin stimmt der Partnerbetrieb mit Ihnen ab.' } }
-          : flow;
+      : flow;
 
   // Telefon und Erreichbarkeit für Hilfe und Fehlermeldung (FA-QA-02).
   const hilfe = { telefon: werkstatt?.telefon, erreichbarkeit };
@@ -1174,8 +889,8 @@ export function Assistent({
       flow={anzeigeFlow}
       ungesichert={dateienGewaehlt}
       mitDateien
-      title="Autoschlüssel: Anfrage mit Termin"
-      submitLabel={partnerweg && plan?.art === 'anfrage' ? 'Anfrage senden' : 'Zahlungspflichtig buchen'}
+      title="Autoschlüssel: kostenlose Anfrage"
+      submitLabel="Kostenlos anfragen"
       onSubmit={handleSubmit}
       submitting={submitting}
       blockedHint={blockedHint(flow.step.id)}
@@ -1329,6 +1044,8 @@ export function Assistent({
                 onChange={(event) => flow.set('year', event.target.value)}
               >
                 <option value="">Bitte wählen</option>
+                {/* Baujahr Pflicht oder ausdrücklich „weiß ich nicht“ (B28-AUTO-01); wir gleichen es mit den Unterlagen ab. */}
+                <option value={BAUJAHR_UNBEKANNT}>Weiß ich nicht</option>
                 {years.map((year) => (
                   <option key={year} value={String(year)}>
                     {year}
@@ -1803,323 +1520,79 @@ export function Assistent({
         </div>
       )}
 
-      {/* 11 – Preis */}
-      {flow.step.id === 'preis' && (
-        <div className="space-y-5">
-          {quoteLoading && (
-            <p className="flex items-center gap-2 text-body text-foreground-muted" role="status">
-              <GlyphLaden size={17} className="animate-spin ruhig:animate-none" />
-              Ihr Preis wird ermittelt …
-            </p>
-          )}
-
-          {!quoteLoading && quoteError && (
-            <Alert tone="warning" title="Preis konnte nicht ermittelt werden">
-              {quoteError}
-            </Alert>
-          )}
-
-          {!quoteLoading && !quoteError && quote && (
-            <>
-              <Card variant="outline" className="rounded-none border-x-0">
-                <CardBody className="px-0 md:px-0">
-                  <p className="text-small leading-relaxed text-foreground">
-                    <span className="mb-1 block font-mono text-caption uppercase tracking-label text-foreground-muted">Grundlage</span>
-                    {make?.name} {modelName}, Baujahr <span className="font-mono tabular-nums">{data.year}</span>,{' '}
-                    {data.keyKind ? KEY_KIND_OPTIONS[data.keyKind as KeyKind].label : ''},{' '}
-                    {service?.label}.
-                  </p>
-                </CardBody>
-              </Card>
-
-              {/* Terminstandort (FA-KERN-03): Werkstatt immer; ein Partnerbetrieb nur, wenn der Server ihn anbietet. */}
-              <div className="space-y-3">
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Terminstandort</p>
-                {standorte && standorte.standorte.length > 1 ? (
-                  <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Terminstandort">
-                    {standorte.standorte.map((angebot) => (
-                      <OptionCard
-                        key={angebot.standort}
-                        name="terminstandort"
-                        value={angebot.standort}
-                        checked={(partnerweg ? 'partner' : 'werkstatt') === angebot.standort}
-                        // Anderer Standort, anderer Betrag: Die Zustimmung zur Zahlung muss neu gegeben werden.
-                        onSelect={() => flow.update({ terminstandort: angebot.standort, depositAccepted: false })}
-                        title={standortText(angebot.standort, werkstattStadt, direktOrt)}
-                        description={
-                          angebot.standort === 'partner'
-                            ? 'Zahlung des Gesamtbetrags vorab, der Partnerbetrieb stimmt den Termin mit Ihnen ab.'
-                            : 'Anzahlung jetzt, Rest beim Termin.'
-                        }
-                      />
-                    ))}
-                  </div>
-                ) : null}
-                <p className="text-body font-semibold text-foreground">{terminortZeile(weg, werkstattStadt, direktOrt)}</p>
-                {standorte?.ohnePartner && (
-                  <Alert tone="info" title="Noch kein Partnerbetrieb in Ihrer Region">
-                    {KEIN_PARTNER_HINWEIS}{' '}
-                    <Link href={ANFRAGE_OHNE_MARKE} className="font-semibold text-primary hover:underline">
-                      Zur Anfrage
-                    </Link>
-                  </Alert>
-                )}
-                <dl className="divide-y divide-border border-y border-border">
-                  {faelligZeilen(weg, quote).map((zeile) => (
-                    <div key={zeile.label} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
-                      <dt className="text-small text-foreground-muted">{zeile.label}</dt>
-                      <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{zeile.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              <PreisAnzeige quote={quote} beimKunden={terminBeimKunden(data.serviceId)} weg={weg} />
-
-              <div role="note" className="flex items-start gap-2 text-small leading-relaxed text-foreground-muted">
-                <GlyphWaage size={16} className="mt-0.5 shrink-0" />
-                <div className="min-w-0">
-                  <p className="font-semibold text-foreground">Prüfung vor der Ausführung</p>
-                  <p className="mt-1">
-                    Bevor wir arbeiten, sehen wir uns Ihre Fotos und die Zulassungsbescheinigung an.
-                    Ergibt sich daraus ein anderer Fall als hier angenommen, melden wir uns mit dem
-                    angepassten Preis. Sie entscheiden dann, ob der Termin bestehen bleibt.
-                  </p>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Preis wird für Anzahlung und Termin gebraucht */}
-      {(flow.step.id === 'anzahlung' || flow.step.id === 'termin') && !quote && (
-        <div className="space-y-4">
-          {quoteError ? (
-            <Alert tone="warning" title="Preis konnte nicht ermittelt werden">
-              <p>{quoteError}</p>
-              <p className="mt-2">
-                Bitte gehen Sie einen Schritt zurück und prüfen Sie Ihre Angaben.
+      {/* 11 – Absenden: kostenlos und unverbindlich, Preis nur zur Orientierung (B28-AUTO-01) */}
+      {flow.step.id === 'absenden' && (
+        <div className="space-y-6">
+          <Card variant="outline" className="rounded-none border-x-0">
+            <CardBody className="px-0 md:px-0">
+              <p className="text-small leading-relaxed text-foreground">
+                <span className="mb-1 block font-mono text-caption uppercase tracking-label text-foreground-muted">Ihre Anfrage</span>
+                {make?.name} {modelName}, Baujahr <span className="font-mono tabular-nums">{baujahrText(data.year)}</span>,{' '}
+                {data.keyKind ? KEY_KIND_OPTIONS[data.keyKind as KeyKind].label : ''},{' '}
+                {service?.label}.
               </p>
-            </Alert>
-          ) : (
-            <p className="flex items-center gap-2 text-body text-foreground-muted" role="status">
-              <GlyphLaden size={17} className="animate-spin ruhig:animate-none" />
-              Ihre Angaben werden geprüft …
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* 12 – Zahlung im Partnerweg (FA-KERN-03): Gesamtbetrag vorab oder Anfrage ohne Zahlung */}
-      {flow.step.id === 'anzahlung' && quote && partnerweg && (
-        <div className="space-y-5">
-          <p className="text-body font-semibold text-foreground">{terminortZeile('partner')}</p>
-          <dl className="divide-y divide-border border-y border-border">
-            {faelligZeilen('partner', quote).map((zeile) => (
-              <div key={zeile.label} className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
-                <dt className="text-small text-foreground-muted">{zeile.label}</dt>
-                <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{zeile.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="text-small leading-relaxed text-foreground-muted">
-            {plan?.art === 'anfrage' ? PARTNER_OHNE_FESTPREIS : PARTNER_NACH_ZAHLUNG}
-          </p>
-
-          {!paymentConfigured && plan?.art === 'gesamt' && (
-            <Alert tone="warning" title="Online-Zahlung ist noch nicht eingerichtet">
-              <p>
-                Ihr Vorgang wird mit dem Zahlungsstatus „offen“ angelegt. Wir melden uns mit den
-                Zahlungsinformationen. Bitte bewahren Sie Ihre Vorgangsnummer auf.
-              </p>
-            </Alert>
-          )}
-
-          <OptionCard
-            name="anzahlung"
-            value="bestaetigt"
-            multiple
-            checked={data.depositAccepted}
-            onSelect={() => flow.set('depositAccepted', !data.depositAccepted)}
-            title={
-              plan?.art === 'gesamt'
-                ? `Ich habe verstanden, dass der Gesamtbetrag von ${formatCents(plan.jetztCents)} vorab fällig ist.`
-                : 'Ich habe verstanden, dass mein Auftrag erst mit der Zahlung des Gesamtpreises verbindlich wird.'
-            }
-            description="Eine Anzahlung allein reicht beim vermittelten Termin nicht aus."
-          />
-
-          <p className="text-small leading-relaxed text-foreground-muted">
-            Bitte lesen Sie vor der Buchung unsere{' '}
-            <Link href="/rechtliches/agb" target="_blank" className="font-semibold text-primary hover:underline">
-              AGB
-            </Link>{' '}
-            und die{' '}
-            <Link href="/rechtliches/widerruf" target="_blank" className="font-semibold text-primary hover:underline">
-              Widerrufsbelehrung
-            </Link>
-            . Beide öffnen sich in einem neuen Fenster; Ihre Angaben bleiben hier erhalten.
-          </p>
-
-          <OptionCard
-            name="agb"
-            value="bestaetigt"
-            multiple
-            checked={data.termsAccepted}
-            onSelect={() => flow.set('termsAccepted', !data.termsAccepted)}
-            title="Ich habe die AGB gelesen und die Widerrufsbelehrung zur Kenntnis genommen."
-          />
-
-          <OptionCard
-            name="vorzeitiger-beginn"
-            value="verlangt"
-            multiple
-            checked={data.earlyStartRequested}
-            onSelect={() => flow.set('earlyStartRequested', !data.earlyStartRequested)}
-            title="Ich verlange ausdrücklich, dass Sie vor Ablauf der Widerrufsfrist mit der Leistung beginnen (z. B. Rohling bestellen)."
-            description="Mir ist bekannt, dass ich bei vollständiger Vertragserfüllung mein Widerrufsrecht verliere und bei Widerruf Wertersatz leiste."
-          />
-        </div>
-      )}
-
-      {/* 12 – Anzahlung */}
-      {flow.step.id === 'anzahlung' && quote && !partnerweg && (
-        <div className="space-y-5">
-          <p className="text-body font-semibold text-foreground">{terminortZeile(weg, werkstattStadt, direktOrt)}</p>
-          <dl className="border-y border-border py-5">
-            <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-              Jetzt fällig
-            </dt>
-            <dd className="mt-1 font-mono text-title font-semibold tabular-nums text-foreground">
-              {formatCents(quote.depositCents)}
-            </dd>
-          </dl>
+            </CardBody>
+          </Card>
 
           <div className="space-y-2">
-            <p className="text-small leading-relaxed text-foreground-muted">
-              Die Anzahlung wird <strong className="font-semibold text-foreground">vollständig
-              auf den Gesamtpreis angerechnet</strong>. Sie ist kein Zuschlag und keine
-              Bearbeitungsgebühr.
-            </p>
-            {quote.mode === 'fest' && quote.remainderCents !== undefined && (
-              <p className="text-small leading-relaxed text-foreground-muted">
-                Beim Termin verbleiben damit <span className="font-mono tabular-nums">{formatCents(quote.remainderCents)}</span>.
+            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Preis zur Orientierung</p>
+            {quoteLoading && (
+              <p className="flex items-center gap-2 text-body text-foreground-muted" role="status">
+                <GlyphLaden size={17} className="animate-spin ruhig:animate-none" />
+                Der Preis zur Orientierung wird ermittelt …
               </p>
             )}
-            {quote.mode !== 'fest' && (
-              <p className="text-small leading-relaxed text-foreground-muted">
-                Den Restbetrag nennen wir Ihnen, sobald der Gesamtpreis feststeht.
-              </p>
+            {!quoteLoading && quote && orientierungText(quote) && (
+              <p className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{orientierungText(quote)}</p>
+            )}
+            {!quoteLoading && (!quote || !orientierungText(quote)) && (
+              <p className="text-body text-foreground">Für Ihren Fall nennen wir den Preis nach der Prüfung.</p>
+            )}
+            {!quoteLoading && quote?.note && (
+              <p className="max-w-measure text-small leading-relaxed text-foreground-muted">{quote.note}</p>
+            )}
+            <p className="max-w-measure text-small leading-relaxed text-foreground-muted">
+              {ORIENTIERUNG_HINWEIS} Der Preis aus unserer Liste ist keine Zusage.
+            </p>
+            {!quoteLoading && quoteError && (
+              <p className="text-small text-foreground-muted">{quoteError} Sie können die Anfrage trotzdem absenden.</p>
             )}
           </div>
 
-          <div role="note" className="flex items-start gap-2 text-small leading-relaxed text-foreground-muted">
-            <GlyphInfo size={16} className="mt-0.5 shrink-0" />
+          <div role="note" className="flex items-start gap-2 rounded-lg border border-border bg-surface-muted p-4 text-small leading-relaxed text-foreground-muted">
+            <GlyphWaage size={16} className="mt-0.5 shrink-0" />
             <div className="min-w-0">
-              <p className="font-semibold text-foreground">Wofür die Anzahlung steht</p>
-              <p className="mt-1">
-                Mit der Anzahlung reservieren wir Ihnen ein festes Zeitfenster und beginnen mit der
-                Beschaffung des passenden Rohlings beziehungsweise Gehäuses. Dadurch entsteht uns
-                Aufwand, bevor Sie in der Werkstatt sind.
-              </p>
+              <p className="font-semibold text-foreground">{ANFRAGE_KOSTENLOS}</p>
+              <p className="mt-1">{OHNE_TERMIN_OHNE_ZAHLUNG} {ANFRAGE_WEITER} {ERST_MIT_BUCHUNG}</p>
             </div>
           </div>
 
-          {!paymentConfigured && (
-            <Alert tone="warning" title="Online-Zahlung ist noch nicht eingerichtet">
-              <p>
-                Ihr Vorgang wird mit dem Zahlungsstatus „offen“ angelegt. Wir melden uns mit den
-                Zahlungsinformationen. Bitte bewahren Sie Ihre Vorgangsnummer auf.
-              </p>
-            </Alert>
-          )}
+          <div className="space-y-3">
+            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">So geht es weiter</p>
+            <ol className="space-y-3">
+              {SCHRITTE_AUTOSCHLUESSEL_ANFRAGE.map((schritt, index) => (
+                <li key={schritt.titel} className="flex gap-3">
+                  <span className="font-mono text-small font-semibold tabular-nums text-foreground-muted">{index + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block text-body font-semibold text-foreground">{schritt.titel}</span>
+                    <span className="mt-0.5 block max-w-measure text-small leading-relaxed text-foreground-muted">{schritt.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-          <OptionCard
-            name="anzahlung"
-            value="bestaetigt"
-            multiple
-            checked={data.depositAccepted}
-            onSelect={() => flow.set('depositAccepted', !data.depositAccepted)}
-            title={`Ich habe verstanden, dass eine Anzahlung von ${formatCents(quote.depositCents)} anfällt.`}
-            description="Sie wird vollständig auf den Gesamtpreis angerechnet."
-          />
-
-          <p className="text-small leading-relaxed text-foreground-muted">
-            Bitte lesen Sie vor der Buchung unsere{' '}
-            <Link href="/rechtliches/agb" target="_blank" className="font-semibold text-primary hover:underline">
-              AGB
-            </Link>{' '}
-            und die{' '}
-            <Link href="/rechtliches/widerruf" target="_blank" className="font-semibold text-primary hover:underline">
-              Widerrufsbelehrung
-            </Link>
-            . Beide öffnen sich in einem neuen Fenster; Ihre Angaben bleiben hier erhalten.
-          </p>
-
-          <OptionCard
-            name="agb"
-            value="bestaetigt"
-            multiple
-            checked={data.termsAccepted}
-            onSelect={() => flow.set('termsAccepted', !data.termsAccepted)}
-            title="Ich habe die AGB gelesen und die Widerrufsbelehrung zur Kenntnis genommen."
-          />
-
-          <OptionCard
-            name="vorzeitiger-beginn"
-            value="verlangt"
-            multiple
-            checked={data.earlyStartRequested}
-            onSelect={() => flow.set('earlyStartRequested', !data.earlyStartRequested)}
-            title="Ich verlange ausdrücklich, dass Sie vor Ablauf der Widerrufsfrist mit der Leistung beginnen (z. B. Rohling bestellen)."
-            description="Mir ist bekannt, dass ich bei vollständiger Vertragserfüllung mein Widerrufsrecht verliere und bei Widerruf Wertersatz leiste."
-          />
-
-          <p className="flex items-start gap-2 text-small leading-relaxed text-foreground-subtle">
-            <GlyphPruefsiegel size={15} className="mt-0.5 shrink-0" />
-            Im nächsten Schritt wählen Sie Ihren Termin. Erst danach senden Sie die Anfrage ab.
-          </p>
         </div>
       )}
 
-      {/* Preis und Zahlung sind kritische Stellen: Telefon und Rückruf (FA Abschnitt 26, FA-QA-02). */}
-      {(flow.step.id === 'preis' || flow.step.id === 'anzahlung') && (
+      {/* Preis und Ablauf sind kritische Stellen: Telefon und Rückruf (FA Abschnitt 26, FA-QA-02). */}
+      {flow.step.id === 'absenden' && (
         <HilfeBlock
           hilfe={hilfe}
           stelle="preis"
-          titel="Fragen zu Preis oder Zahlung?"
-          satz="Wir erklären Ihnen Preis und Ablauf gern am Telefon, bevor Sie buchen."
+          titel="Fragen zu Preis oder Ablauf?"
+          satz="Wir erklären Ihnen Preis und Ablauf gern am Telefon, bevor Sie anfragen."
           className="mt-8"
-        />
-      )}
-
-      {/* 13 – Termin im Partnerweg: kein Zeitfenster der Werkstatt (FA-KERN-03) */}
-      {flow.step.id === 'termin' && quote && partnerweg && (
-        <div className="space-y-4">
-          <p className="text-body font-semibold text-foreground">{terminortZeile('partner')}</p>
-          <p className="text-small leading-relaxed text-foreground-muted">
-            {plan?.art === 'anfrage' ? PARTNER_OHNE_FESTPREIS : PARTNER_NACH_ZAHLUNG}
-          </p>
-        </div>
-      )}
-
-      {/* 13 – Termin */}
-      {flow.step.id === 'termin' && quote && !partnerweg && (
-        <TerminAuswahl
-          days={slots?.days ?? []}
-          loading={slotsLoading}
-          error={slotsError}
-          leadTimeDays={slots?.leadTimeDays ?? quote.leadTimeDays}
-          slotMinutes={quote.slotMinutes}
-          requiresVehicleOnSite={quote.requiresVehicleOnSite}
-          beimKunden={terminBeimKunden(data.serviceId)}
-          eigenbereichName={eigenbereich?.label}
-          werkstatt={werkstatt?.standort}
-          staleSelection={staleSlotSelection}
-          selectedDate={data.slotDate}
-          selectedTime={data.slotTime}
-          onSelect={(date, time) => flow.update({ slotDate: date, slotTime: time })}
         />
       )}
     </FlowShell>

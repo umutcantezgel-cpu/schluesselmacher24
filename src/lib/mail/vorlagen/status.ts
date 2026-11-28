@@ -6,6 +6,7 @@
  */
 
 import { istPartnerAnfrage } from '../../auftragsweg';
+import { istAutoschluesselAnfrage } from '../../autoschluessel-anfrage';
 import { istEinsendung } from '../../einsenden/vorgang';
 import { istFotoanfrage } from '../../foto-freigabe';
 import { zahlungEingegangen } from '../../partner/vermittlung';
@@ -13,6 +14,7 @@ import type { BusinessRecord, ShipmentCarrier } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import { freigabeMail } from './freigabe';
 import { partnerFreigabeMail } from './partner-freigabe';
+import { terminFreigabeMail } from './termin-freigabe';
 import { ANTWORT_HINWEIS, nummerBaustein, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
 
 /** Status, zu denen der Kunde eine Mail erhält. */
@@ -72,9 +74,15 @@ export interface StatusMailDaten {
   zahlungsLink?: string;
   /** Freigabe mit Einsendung: Anschrift der Werkstatt (`einsendeAnschrift`). */
   einsendeAnschrift?: string[];
+  /** Freigabe einer kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01): persönlicher Link zur Terminbuchung. */
+  terminLink?: string;
 }
 
-export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, einsendeAnschrift }: StatusMailDaten): MailInhalt {
+export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, einsendeAnschrift, terminLink }: StatusMailDaten): MailInhalt {
+  // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): verbindlicher Preis und Link zur Terminbuchung bzw. Absage.
+  if (istAutoschluesselAnfrage(vorgang) && (status === 'freigegeben' || status === 'nicht-moeglich')) {
+    return terminFreigabeMail({ vorgang, ergebnis: status, nachricht, kontext, terminLink });
+  }
   if (istFotoanfrage(vorgang) && (status === 'freigegeben' || status === 'nicht-moeglich' || status === 'wartet-auf-kunde')) {
     return freigabeMail({ vorgang, ergebnis: status, nachricht, kontext, zahlungsLink, einsendeAnschrift });
   }

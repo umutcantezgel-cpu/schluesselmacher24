@@ -30,6 +30,7 @@ import * as migration_20261116_100017_orte_stamm from './20261116_100017_orte_st
 import * as migration_20261116_134901_ortsseiten_stamm from './20261116_134901_ortsseiten_stamm';
 import * as migration_20261116_174304_tutorials from './20261116_174304_tutorials';
 import * as migration_20261128_172432_b28_shop_varianten from './20261128_172432_b28_shop_varianten';
+import * as migration_20261128_182710_b28_auto_terminfreigabe from './20261128_182710_b28_auto_terminfreigabe';
 
 export const migrations = [
   {
@@ -191,5 +192,10 @@ export const migrations = [
     up: migration_20261128_172432_b28_shop_varianten.up,
     down: migration_20261128_172432_b28_shop_varianten.down,
     name: '20261128_172432_b28_shop_varianten',
+  },
+  {
+    up: migration_20261128_182710_b28_auto_terminfreigabe.up,
+    down: migration_20261128_182710_b28_auto_terminfreigabe.down,
+    name: '20261128_182710_b28_auto_terminfreigabe',
   },
 ];

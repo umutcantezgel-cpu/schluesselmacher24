@@ -161,7 +161,9 @@ describe('Bedienbarkeit aller mehrstufigen Formulare (FA-QA-02, FA Abschnitt 26)
   });
 
   it('Preis- und Zahlungsschritte tragen Telefon und Rückruf', () => {
-    expect(lies('src/app/(site)/autoschluessel/anfrage/assistent.tsx')).toMatch(/flow\.step\.id === 'preis' \|\| flow\.step\.id === 'anzahlung'\) && \(\s*<HilfeBlock/);
+    // Kostenlose Anfrage (B28-AUTO-01): der Schritt mit dem Preis zur Orientierung; Anzahlung und Zahlung auf der Buchungsseite.
+    expect(lies('src/app/(site)/autoschluessel/anfrage/assistent.tsx')).toMatch(/flow\.step\.id === 'absenden' && \(\s*<HilfeBlock[\s\S]{0,60}stelle="preis"/);
+    expect(lies('src/app/(site)/autoschluessel/termin-buchen/[id]/termin-buchung.tsx')).toMatch(/<HilfeBlock[\s\S]{0,60}stelle="preis"/);
     expect(lies('src/app/(site)/gleichschliessende-zylinder/konfigurator/konfigurator.tsx')).toContain('stelle="preis"');
     expect(lies('src/components/konfigurator/schliessplan-planer.tsx')).toContain('stelle="preis"');
   });

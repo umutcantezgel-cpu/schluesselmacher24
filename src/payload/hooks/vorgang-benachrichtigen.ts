@@ -1,6 +1,7 @@
 import { APIError, isolateObjectProperty, type CollectionAfterChangeHook, type CollectionBeforeChangeHook, type PayloadRequest } from 'payload';
 
 import { istPartnerAnfrage, partnerFreigabeZahlbar } from '../../lib/auftragsweg';
+import { terminBuchenPfad, terminFreigabeOffen } from '../../lib/autoschluessel-anfrage';
 import { einstellungenZuSeite, vorgangAenderungZuPayload, vorgangZuSeite } from '../../lib/data/payload-mapping';
 import { EINSENDE_QUELLE } from '../../lib/einsenden/vorgang';
 import { formatCents } from '../../lib/format';
@@ -8,7 +9,7 @@ import { auftragErteiltVerlauf, freigabeZahlbar, istFotoanfrage } from '../../li
 import { kundenVerlauf } from '../../lib/kundenstatus';
 import { antwortAdresse, idempotenzSchluessel, sendeVorlage, vorlagenKontext } from '../../lib/mail/versand';
 import { BESTAETIGENDE_STATUS, sendeVertragsbestaetigung, vertragsbestaetigungOffen } from '../../lib/mail/vertrag';
-import { vorgangsLink } from '../../lib/mail/vorlagen/gemeinsam';
+import { ohneSchraegstrich, vorgangsLink } from '../../lib/mail/vorlagen/gemeinsam';
 import { istStatusMitMail, mailArtZumStatus, statusMail, type StatusMailDaten, type StatusMitMail } from '../../lib/mail/vorlagen/status';
 import { kundeBezahlt } from '../../lib/mail/vorlagen/zahlung';
 import type { AreaKey, BusinessRecord, MailLogEntry, Settings } from '../../lib/types';
@@ -29,7 +30,7 @@ import { statusBezeichnung } from '../fields/vorgang-status';
 /** Kennzeichen für Änderungen, die der Server selbst schreibt (kein erneuter Hook-Lauf). */
 export const SYSTEM_AENDERUNG = 'sm24System';
 
-interface Vorhaben {
+export interface Vorhaben {
   statusMail?: { status: StatusMitMail; nachricht?: string };
   /** Zahlung von Hand auf „bezahlt“ gesetzt. */
   zahlungsMail?: boolean;
@@ -40,6 +41,15 @@ interface Vorhaben {
 }
 
 const vorhabenSchluessel = (id: number | string) => `sm24Vorhaben:${id}`;
+
+/**
+ * Ergänzt die Vorhaben eines Speicherns aus einem weiteren Hook (etwa der Terminfreigabe, B28-AUTO-01):
+ * Die Mail geht wie jede Statusmail nach dem Speichern hinaus.
+ */
+export function vorhabenErgaenzen(req: PayloadRequest, id: number | string, teil: Vorhaben): void {
+  const schluessel = vorhabenSchluessel(id);
+  req.context[schluessel] = { ...((req.context[schluessel] as Vorhaben | undefined) ?? {}), ...teil };
+}
 
 /** Name des Benutzers für Notizen — nur intern sichtbar. */
 export function benutzerName(user: PayloadRequest['user']): string {
@@ -316,7 +326,18 @@ async function freigabeAngaben(
   status: StatusMitMail,
   settings: Settings | undefined,
   site: string,
-): Promise<{ mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift'>; hash?: string }> {
+): Promise<{ mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift' | 'terminLink'>; hash?: string; notiz?: string }> {
+  // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): neuer persönlicher Link zur Terminbuchung, auch ohne
+  // Online-Zahlung (dann bleibt die Anzahlung nach der Buchung offen, wie im Bestand).
+  if (status === 'freigegeben' && terminFreigabeOffen(vorgang)) {
+    const { createAccessToken } = await import('../../lib/server/access-token');
+    const neu = createAccessToken();
+    return {
+      mail: { terminLink: `${ohneSchraegstrich(site)}${terminBuchenPfad(vorgang.id, neu.token)}` },
+      hash: neu.hash,
+      notiz: 'Freigabe mit neuem persönlichem Link zur Terminbuchung gesendet; der bisherige Link gilt nicht mehr.',
+    };
+  }
   if (status !== 'freigegeben' || !(istFotoanfrage(vorgang) || istPartnerAnfrage(vorgang))) return { mail: {} };
   const mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift'> = {};
   let hash: string | undefined;
@@ -370,6 +391,7 @@ export const vorgangNachAenderung: CollectionAfterChangeHook<Vorgaenge> = async 
   const eintraege: MailLogEntry[] = [];
   /** Neuer Link-Schlüssel aus der Freigabe-Mail — nur, wenn sie mit ihm rausging. */
   let neuerLink: string | undefined;
+  let linkNotiz = 'Freigabe mit neuem persönlichem Zahlungslink gesendet; der bisherige Link gilt nicht mehr.';
 
   if (vorhaben.statusMail) {
     const { status, nachricht } = vorhaben.statusMail;
@@ -385,7 +407,10 @@ export const vorgangNachAenderung: CollectionAfterChangeHook<Vorgaenge> = async 
     // „Gesendet“ umfasst auch „möglicherweise gesendet“ (siehe versand.ts). Bei einer
     // Zeitüberschreitung kann die Mail ebenfalls angekommen sein — dann muss ihr Link gelten.
     const vielleichtZugestellt = eintrag.result === 'fehlgeschlagen' && /Zeitlimit/.test(eintrag.error ?? '');
-    if (freigabe.hash && (eintrag.result === 'gesendet' || vielleichtZugestellt)) neuerLink = freigabe.hash;
+    if (freigabe.hash && (eintrag.result === 'gesendet' || vielleichtZugestellt)) {
+      neuerLink = freigabe.hash;
+      if (freigabe.notiz) linkNotiz = freigabe.notiz;
+    }
   }
   if (vorhaben.zahlungsMail) {
     eintraege.push(
@@ -421,7 +446,7 @@ export const vorgangNachAenderung: CollectionAfterChangeHook<Vorgaenge> = async 
               {
                 at: new Date().toISOString(),
                 actor: 'system' as const,
-                message: 'Freigabe mit neuem persönlichem Zahlungslink gesendet; der bisherige Link gilt nicht mehr.',
+                message: linkNotiz,
               },
             ],
           }

@@ -2,8 +2,8 @@
    Auftragsweg und Zahlung für Autoschlüssel-Aufträge (FA-KERN-03, A-049)
 
    Vorgabe des Inhabers (Arbeitsanweisung vom 11.11.2026, Abschnitt 05):
-   - Hauptzentrale und regionaler Direkttermin: Anzahlung (Standard 69,90 Euro
-     aus den Einstellungen), voll angerechnet, Rest beim Termin vor Ort.
+   - Hauptzentrale und regionaler Direkttermin: Anzahlung (Standard aus den
+     Einstellungen, seit B28-AUTO-01 49,90 Euro), voll angerechnet, Rest beim Termin vor Ort.
    - Vermittelter Termin bei einem Partnerbetrieb: erst nach vollständiger
      Zahlung des Gesamtpreises verbindlich; die Anzahlung allein reicht nicht.
    - Der Kunde sieht vor der Zahlung, wo der Termin stattfindet und was fällig ist.
@@ -17,6 +17,7 @@
    Assistent laden diese Datei ebenfalls.
    ========================================================================== */
 
+import { AUTOSCHLUESSEL_ANFRAGE_QUELLE } from './autoschluessel-anfrage';
 import { formatCents, formatDateTime } from './format';
 import { plzMusterAusText, plzPasst } from './partner/postleitzahl-muster';
 // Die eine Definition der Abdeckung (FA-PLATTFORM-01C); region.ts importiert diese Datei nicht.
@@ -328,6 +329,8 @@ export function istPartnerAnfrage(
   vorgang: Pick<BusinessRecord, 'kind' | 'area' | 'auftragsweg'> & { payload?: Record<string, unknown> | null },
 ): boolean {
   if (vorgang.kind !== 'anfrage' || vorgang.area !== 'autoschluessel') return false;
+  // Die kostenlose Anfrage aus dem Assistenten (B28-AUTO-01) hat ihre eigene Freigabe: Termin und Zahlung erst über den Link.
+  if (vorgang.payload?.quelle === AUTOSCHLUESSEL_ANFRAGE_QUELLE) return false;
   return (vorgang.auftragsweg ?? vorgang.payload?.[AUFTRAGSWEG_DATEN]) === 'partner';
 }
 

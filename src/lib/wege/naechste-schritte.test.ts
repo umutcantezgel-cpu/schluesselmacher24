@@ -5,6 +5,7 @@ import { istFotoanfrage } from '../foto-freigabe';
 import { PLANER_QUELLE } from '../konfigurator/vorgang';
 import type { RecordKind } from '../types';
 import {
+  SCHRITTE_AUTOSCHLUESSEL_ANFRAGE,
   SCHRITTE_FOTOANFRAGE,
   SCHRITTE_NACH_ART,
   SCHRITTE_PLANER,
@@ -17,6 +18,7 @@ import {
 const ALLE = [
   ...Object.values(SCHRITTE_NACH_ART),
   SCHRITTE_FOTOANFRAGE,
+  SCHRITTE_AUTOSCHLUESSEL_ANFRAGE,
   SCHRITTE_SCHLIESSANLAGE,
   SCHRITTE_PLANER,
   SCHRITTE_ZUTRITT,
@@ -45,6 +47,9 @@ describe('So geht es weiter (G-38, E6-OPUS-01)', () => {
     expect(fall('projekt', 'schliessanlagen', 'projektkonfigurator', { quelle: PLANER_QUELLE })).toBe(SCHRITTE_PLANER);
     expect(fall('projekt', 'elektronische-zutrittsloesungen', 'projektkonfigurator')).toBe(SCHRITTE_ZUTRITT);
     expect(fall('termin', 'autoschluessel', 'termin-mit-anzahlung')).toBe(SCHRITTE_NACH_ART.termin);
+    // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): erst prüfen, dann verbindlich buchen.
+    expect(fall('anfrage', 'autoschluessel', 'gefuehrte-anfrage', { quelle: 'autoschluessel-anfrage' })).toBe(SCHRITTE_AUTOSCHLUESSEL_ANFRAGE);
+    expect(fall('anfrage', 'autoschluessel', 'gefuehrte-anfrage', { quelle: 'motorrad' })).toBe(SCHRITTE_NACH_ART.anfrage);
     expect(fall('partner', 'service-und-termin', 'gefuehrte-anfrage')).toBe(SCHRITTE_NACH_ART.partner);
     expect(fall('bestellung', 'schluessel-nach-code', 'kasse')).toBe(SCHRITTE_NACH_ART.bestellung);
   });
@@ -112,6 +117,7 @@ describe('Listen und Logik getrennt (FA-SEO-03D)', () => {
     const logik = (await import('./naechste-schritte')) as Record<string, unknown>;
     const namen = Object.keys(listen);
     expect(namen.sort()).toEqual([
+      'SCHRITTE_AUTOSCHLUESSEL_ANFRAGE',
       'SCHRITTE_EINSENDUNG',
       'SCHRITTE_FOTOANFRAGE',
       'SCHRITTE_NACH_ART',

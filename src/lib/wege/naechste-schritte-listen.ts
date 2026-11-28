@@ -110,3 +110,22 @@ export const SCHRITTE_SICHERHEITSTECHNIK: NaechsterSchritt[] = [
   { titel: 'Beratung', text: 'Wir beraten Sie am Telefon oder vor Ort, wenn Ihr Objekt in unserem Einsatzgebiet liegt.' },
   { titel: 'Angebot', text: 'Sie erhalten ein Angebot mit allen Kosten.' },
 ];
+
+/**
+ * Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): Prüfung, verbindlicher Preis mit Link zur Terminbuchung,
+ * erst dann Termin und Anzahlung.
+ */
+export const SCHRITTE_AUTOSCHLUESSEL_ANFRAGE: NaechsterSchritt[] = [
+  {
+    titel: 'Prüfung Ihrer Angaben',
+    text: 'Wir prüfen Fahrzeug, Schlüssel, Leistung und Unterlagen. Fehlt etwas, melden wir uns bei Ihnen. Die Anfrage ist kostenlos und unverbindlich.',
+  },
+  {
+    titel: 'Verbindlicher Preis per E-Mail',
+    text: 'Sie bekommen per E-Mail den verbindlichen Preis und einen persönlichen Link zur Terminbuchung, eine Rückfrage oder eine Absage.',
+  },
+  {
+    titel: 'Termin buchen mit Anzahlung',
+    text: 'Über den Link wählen Sie Ihren Termin und leisten die Anzahlung, die wir voll auf den Preis anrechnen. Erst damit wird es verbindlich.',
+  },
+];

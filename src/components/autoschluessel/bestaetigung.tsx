@@ -28,6 +28,10 @@ export interface BestaetigungProps {
   reserviertBis?: string;
   /** Werkstatt, in der der Termin stattfindet. */
   werkstatt?: CompanyLocation;
+  /** Überschrift; ohne Angabe „Ihre Anfrage ist bei uns eingegangen“. */
+  titel?: string;
+  /** Zahlart des Rests beim Termin, wie das Team sie nennt (B28-AUTO-01), etwa „bar oder mit Karte“. */
+  restZahlart?: string | null;
 }
 
 /** Abschlussansicht nach erfolgreichem Absenden. */
@@ -41,6 +45,8 @@ export function Bestaetigung({
   redirectUrl,
   reserviertBis,
   werkstatt,
+  titel = 'Ihre Anfrage ist bei uns eingegangen',
+  restZahlart,
 }: BestaetigungProps) {
   const plan = zahlungsPlan(weg, quote);
   const partner = weg === 'partner';
@@ -52,7 +58,7 @@ export function Bestaetigung({
           Eingegangen
         </p>
         <h2 className="mt-2 text-headline text-foreground">
-          Ihre Anfrage ist bei uns eingegangen
+          {titel}
         </h2>
 
         <div className="mt-5 rounded-lg border border-border bg-surface-muted p-5">
@@ -122,6 +128,9 @@ export function Bestaetigung({
                 Die Anzahlung wird vollständig auf den Gesamtpreis angerechnet.
                 {quote.mode === 'pruefung'
                   ? ' Verbindlich wird der Termin, sobald wir Ihre Unterlagen geprüft und Ihnen den Preis genannt haben.'
+                  : ''}
+                {restZahlart && quote.mode === 'fest' && quote.remainderCents !== undefined
+                  ? ` Den Rest von ${formatCents(quote.remainderCents)} zahlen Sie beim Termin ${restZahlart}.`
                   : ''}
               </p>
             </div>

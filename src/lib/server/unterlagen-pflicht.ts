@@ -1,6 +1,7 @@
 import type { Rubrik, RubrikNachweis, UploadRef, UploadSteckplatz } from '@/lib/types';
 
 // Relativ und ohne 'server-only': Die Regel nutzen auch das Backend (Vorgänge) und der Browser.
+import { AUTOSCHLUESSEL_ANFRAGE_QUELLE } from '../autoschluessel-anfrage';
 import { EINSENDE_QUELLE } from '../einsenden/vorgang';
 import {
   ANFRAGE_KLASSEN_DATEN,
@@ -243,8 +244,12 @@ export function fehlendeVorlageUnterlagen(beschreibung: unknown, uploads: readon
 
 /* ---------- Welcher Weg, welcher Fall ------------------------------------ */
 
-/** Wege mit Pflichtunterlagen. `fahrzeug-anfrage` ist die gemeinsame Anfrage aus FA-KERN-02B. */
-export type UnterlagenWeg = 'termin' | 'motorrad' | 'gehaeuse' | 'vorlage' | 'fahrzeug-anfrage';
+/**
+ * Wege mit Pflichtunterlagen. `fahrzeug-anfrage` ist die gemeinsame Anfrage aus FA-KERN-02B,
+ * `autoschluessel-anfrage` die kostenlose Anfrage des Autoschlüssel-Assistenten (B28-AUTO-01): Sie
+ * verlangt dieselben Unterlagen wie bisher der Termin, damit die spätere Buchung nichts lockert (R13).
+ */
+export type UnterlagenWeg = 'termin' | 'autoschluessel-anfrage' | 'motorrad' | 'gehaeuse' | 'vorlage' | 'fahrzeug-anfrage';
 
 /**
  * Bekannte Quellen der Anfrage-Wege je Bereich. Eine Anfrage in einem dieser Bereiche mit einer anderen
@@ -252,7 +257,7 @@ export type UnterlagenWeg = 'termin' | 'motorrad' | 'gehaeuse' | 'vorlage' | 'fa
  * (Bereich gleich Thema) und, bei „Schlüssel nach Vorlage“, ältere Foto-Anfragen ohne Quelle.
  */
 export const ANFRAGE_QUELLEN: Readonly<Partial<Record<string, readonly (string | undefined)[]>>> = {
-  autoschluessel: ['motorrad', 'gehaeuse', FAHRZEUG_ANFRAGE_QUELLE, undefined],
+  autoschluessel: ['motorrad', 'gehaeuse', FAHRZEUG_ANFRAGE_QUELLE, AUTOSCHLUESSEL_ANFRAGE_QUELLE, undefined],
   'schluessel-nach-vorlage': [FOTO_ANFRAGE_QUELLE, EINSENDE_QUELLE, undefined],
 };
 
@@ -290,6 +295,7 @@ export function unterlagenWeg(vorgang: { kind: string; area: string; payload: Re
   if (vorgang.kind === 'termin') return 'termin';
   if (vorgang.kind !== 'anfrage') return null;
   if (quelle === FAHRZEUG_ANFRAGE_QUELLE) return 'fahrzeug-anfrage';
+  if (vorgang.area === 'autoschluessel' && quelle === AUTOSCHLUESSEL_ANFRAGE_QUELLE) return 'autoschluessel-anfrage';
   if (vorgang.area === 'autoschluessel' && quelle === 'motorrad') return 'motorrad';
   if (vorgang.area === 'autoschluessel' && quelle === 'gehaeuse') return 'gehaeuse';
   if (vorgang.area === 'schluessel-nach-vorlage' && quelle !== EINSENDE_QUELLE) return 'vorlage';
@@ -297,14 +303,16 @@ export function unterlagenWeg(vorgang: { kind: string; area: string; payload: Re
 }
 
 /**
- * Der Fall eines Fahrzeugweges aus den Angaben des Vorgangs. Beim Termin gilt der Totalverlust nur mit
- * „keine funktionierenden Schlüssel“ und der ausdrücklichen Bestätigung. Das Gehäuse braucht immer den
- * Schlüssel. `null` bei unbekannter Klasse (die gemeinsame Anfrage muss eine nennen).
+ * Der Fall eines Fahrzeugweges aus den Angaben des Vorgangs. Beim Termin und bei der kostenlosen
+ * Autoschlüssel-Anfrage gilt der Totalverlust nur mit „keine funktionierenden Schlüssel“ und der
+ * ausdrücklichen Bestätigung. Das Gehäuse braucht immer den Schlüssel. `null` bei unbekannter Klasse (die
+ * gemeinsame Anfrage muss eine nennen).
  */
 export function fahrzeugFall(weg: Exclude<UnterlagenWeg, 'vorlage'>, payload: Record<string, unknown>, workingKeys?: number | null): FahrzeugFall | null {
   const bestaetigt = payload.keinSchluesselMehr === true;
   switch (weg) {
     case 'termin':
+    case 'autoschluessel-anfrage':
       return { klasse: 'auto', keinSchluesselMehr: bestaetigt && workingKeys === 0, beschreibung: payload.note };
     case 'motorrad':
       return { klasse: 'motorrad', keinSchluesselMehr: bestaetigt, beschreibung: payload.beschreibung };

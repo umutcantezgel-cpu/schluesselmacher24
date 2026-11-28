@@ -500,13 +500,13 @@
   {
     "route": "autoschluessel/anfrage",
     "headline": "Autoschlüssel anfragen",
-    "subline": "Fahrzeug angeben, Fotos hochladen, Preis sehen, Termin buchen.",
-    "intro": "Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Am Ende sehen Sie den Preis oder den Preisrahmen, leisten eine Anzahlung und buchen einen festen Termin. Ihre Eingaben werden im Browser zwischengespeichert.",
+    "subline": "Fahrzeug angeben, Fotos hochladen, kostenlos anfragen. Termin erst nach der Prüfung.",
+    "intro": "Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Die Anfrage ist kostenlos und unverbindlich. Nach der Prüfung schicken wir Ihnen den verbindlichen Preis und einen Link, über den Sie Ihren Termin mit Anzahlung buchen. Ihre Eingaben werden im Browser zwischengespeichert.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel-Anfrage mit Termin",
-      "description": "Sie geben Schritt für Schritt Fahrzeug und Schlüssel an und laden Fotos hoch. Am Ende leisten Sie eine Anzahlung und buchen einen festen Termin.",
+      "title": "Autoschlüssel kostenlos anfragen",
+      "description": "Sie geben Fahrzeug und Schlüssel an und laden Fotos hoch. Die Anfrage ist kostenlos und unverbindlich. Nach der Prüfung buchen Sie Ihren Termin mit Anzahlung.",
       "internalLinks": [
         {
           "href": "/autoschluessel",
@@ -518,7 +518,7 @@
         }
       ],
       "socialImage": {
-        "motif": "Vorschaubild für soziale Netzwerke: Autoschlüssel-Anfrage mit Termin und Anzahlung",
+        "motif": "Vorschaubild für soziale Netzwerke: kostenlose Autoschlüssel-Anfrage",
         "ratio": "16/9"
       }
     },

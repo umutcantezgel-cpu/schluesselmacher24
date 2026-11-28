@@ -10,6 +10,7 @@
    Reine Funktionen, nur relative Importe: Der Backend-Hook nutzt sie auch.
    ========================================================================== */
 
+import { istAutoschluesselAnfrage } from './autoschluessel-anfrage';
 import { EINSENDE_STATUS, istEinsendung } from './einsenden/vorgang';
 import { fotoanfrageVerlauf, istFotoanfrage } from './foto-freigabe';
 import { DIENSTLEISTER, verfolgungsLink } from './mail/vorlagen/status';
@@ -114,6 +115,24 @@ const EINSENDUNG: Partial<Record<RecordStatus, Eintrag>> = {
   versendet: { label: 'Versendet', text: 'Ihr Original und die Kopien sind auf dem Weg zu Ihnen.' },
 };
 
+/** Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): erst prüfen, dann verbindlich buchen. */
+const AUTO_ANFRAGE: Partial<Record<RecordStatus, Eintrag>> = {
+  neu: {
+    label: 'Eingegangen',
+    text: 'Ihre kostenlose Anfrage ist bei uns eingegangen. Wir prüfen sie und melden uns mit dem verbindlichen Preis und dem Link zur Terminbuchung.',
+  },
+  freigegeben: {
+    label: 'Freigegeben',
+    text:
+      'Wir haben Ihre Anfrage geprüft. Den verbindlichen Preis und den Link zur Terminbuchung finden Sie in unserer E-Mail. '
+      + 'Verbindlich wird es erst mit Ihrer Buchung.',
+  },
+  'nicht-moeglich': {
+    label: 'Nicht möglich',
+    text: 'Nach unserer Prüfung können wir diesen Auftrag leider nicht ausführen. Ihnen entstehen keine Kosten. Einzelheiten stehen in unserer E-Mail.',
+  },
+};
+
 /** Freigabe ohne Preis: Den Preis nennt das Team gesondert, die Seite verspricht ihn nicht (R4). */
 const OHNE_PREIS: Eintrag = { label: 'Freigegeben', text: 'Wir können Ihren Schlüssel nach Ihrer Vorlage anfertigen. Den Preis nennen wir Ihnen gesondert.' };
 const OHNE_PREIS_EINSENDUNG: Eintrag = { label: 'Freigegeben', text: 'Wir können Kopien Ihres Schlüssels anfertigen. Den Preis nennen wir Ihnen gesondert.' };
@@ -124,6 +143,7 @@ function eintrag(vorgang: Vorgang, status: RecordStatus): Eintrag {
   if (ohnePreis && istFotoanfrage(vorgang)) return OHNE_PREIS;
   if (istEinsendung(vorgang)) return EINSENDUNG[status] ?? FOTO[status] ?? ALLGEMEIN[status];
   if (istFotoanfrage(vorgang)) return FOTO[status] ?? ALLGEMEIN[status];
+  if (istAutoschluesselAnfrage(vorgang)) return AUTO_ANFRAGE[status] ?? ALLGEMEIN[status];
   if (vorgang.kind === 'bestellung') return BESTELLUNG[status] ?? ALLGEMEIN[status];
   if (vorgang.kind === 'termin') return TERMIN[status] ?? ALLGEMEIN[status];
   return ALLGEMEIN[status];

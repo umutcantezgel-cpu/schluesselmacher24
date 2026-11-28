@@ -32,6 +32,7 @@ import type {
   Zylinderkatalog,
 } from '@/payload-types';
 import { istAuftragsweg, plzMusterAusText, restbetragCents } from '../auftragsweg';
+import { fruehestensTag, istRestZahlart } from '../autoschluessel-anfrage';
 import { istEinsendung } from '../einsenden/vorgang';
 import { STANDARD_VARIANTEN, istVariantenKennung, variantenAus } from '../versand/varianten';
 import { rabattAusPreis, staffelPreis } from '../staffel';
@@ -40,6 +41,7 @@ import { istTutorialOrt } from '../tutorials/orte';
 import { istYoutubeKennung } from '../tutorials/youtube';
 import type {
   ApprovalInfo,
+  TerminFreigabeInfo,
   AreaKey,
   ArtikelMerkmal,
   ArtikelVariante,
@@ -1603,6 +1605,7 @@ export type VorgangsAenderung = Partial<
     | 'consents'
     | 'accessTokenHash'
     | 'approval'
+    | 'terminFreigabe'
     | 'referral'
     | 'auftragsweg'
     | 'remainder'
@@ -1732,6 +1735,40 @@ function freigabeZuPayload(approval: ApprovalInfo): NonNullable<VorgangDaten['fr
     sonderfallVersand: approval.sendInSpecialAllowed ?? null,
     hinweis: approval.note ?? null,
     freigegebenAm: approval.approvedAt,
+  };
+}
+
+/** Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01). Nur gefüllte Angaben. */
+function terminfreigabeZuSeite(f: Vorgaenge['terminfreigabe']): TerminFreigabeInfo | undefined {
+  if (!f) return undefined;
+  const info: TerminFreigabeInfo = {};
+  if (typeof f.gesamtpreisCent === 'number') info.totalCents = Number(f.gesamtpreisCent);
+  if (typeof f.anzahlungCent === 'number') info.depositCents = Number(f.anzahlungCent);
+  const tag = fruehestensTag(f.fruehestensAb);
+  if (tag) info.earliestDate = tag;
+  const arten = (f.restZahlarten ?? []).filter(istRestZahlart);
+  if (arten.length) info.restMethods = arten;
+  if (f.hinweis) info.note = f.hinweis;
+  if (f.freigegebenAm) info.approvedAt = f.freigegebenAm;
+  if (f.terminNummer) info.bookedReference = f.terminNummer;
+  if (f.gebuchtAm) info.bookedAt = f.gebuchtAm;
+  return Object.keys(info).length ? info : undefined;
+}
+
+/**
+ * Immer die ganze Gruppe (wie `freigabeZuPayload`). Das Datum „frühestens ab“ wird zur Mittagszeit
+ * gespeichert, damit es in deutscher Zeit derselbe Tag bleibt.
+ */
+function terminfreigabeZuPayload(info: TerminFreigabeInfo): NonNullable<VorgangDaten['terminfreigabe']> {
+  return {
+    gesamtpreisCent: info.totalCents ?? null,
+    anzahlungCent: info.depositCents ?? null,
+    fruehestensAb: info.earliestDate ? `${info.earliestDate}T12:00:00.000Z` : null,
+    restZahlarten: info.restMethods ?? null,
+    hinweis: info.note ?? null,
+    freigegebenAm: info.approvedAt,
+    terminNummer: info.bookedReference ?? null,
+    gebuchtAm: info.bookedAt ?? null,
   };
 }
 
@@ -1968,6 +2005,8 @@ export function vorgangZuSeite(doc: Vorgaenge): BusinessRecord {
   if (consents) record.consents = consents;
   const approval = freigabeZuSeite(doc.freigabe, istEinsendung(record));
   if (approval) record.approval = approval;
+  const terminFreigabe = terminfreigabeZuSeite(doc.terminfreigabe);
+  if (terminFreigabe) record.terminFreigabe = terminFreigabe;
   const referral = vermittlungZuSeite(doc.vermittlung);
   if (referral) record.referral = referral;
   if (istAuftragsweg(doc.auftragsweg)) record.auftragsweg = doc.auftragsweg;
@@ -2048,6 +2087,7 @@ export function vorgangZuPayload(record: BusinessRecord): VorgangDaten {
     einsendeSendung: record.einsendeSendung ? einsendeSendungZuPayload(record.einsendeSendung) : undefined,
     zustimmungen: record.consents ? zustimmungenZuPayload(record.consents) : undefined,
     freigabe: record.approval ? freigabeZuPayload(record.approval) : undefined,
+    terminfreigabe: record.terminFreigabe ? terminfreigabeZuPayload(record.terminFreigabe) : undefined,
     vermittlung: record.referral ? vermittlungZuPayload(record.referral) : undefined,
     auftragsweg: record.auftragsweg,
     restzahlung: record.remainder ? restzahlungZuPayload(record.remainder, record.payment) : undefined,
@@ -2081,6 +2121,7 @@ export function vorgangAenderungZuPayload(aenderung: VorgangsAenderung): Partial
   if (aenderung.consents !== undefined) daten.zustimmungen = zustimmungenZuPayload(aenderung.consents);
   if (aenderung.accessTokenHash !== undefined) daten.zugriffsHash = aenderung.accessTokenHash;
   if (aenderung.approval !== undefined) daten.freigabe = freigabeZuPayload(aenderung.approval);
+  if (aenderung.terminFreigabe !== undefined) daten.terminfreigabe = terminfreigabeZuPayload(aenderung.terminFreigabe);
   if (aenderung.referral !== undefined) daten.vermittlung = vermittlungZuPayload(aenderung.referral);
   if (aenderung.auftragsweg !== undefined) daten.auftragsweg = aenderung.auftragsweg;
   if (aenderung.remainder !== undefined) daten.restzahlung = restzahlungZuPayload(aenderung.remainder, aenderung.payment);

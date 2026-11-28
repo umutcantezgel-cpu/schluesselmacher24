@@ -72,6 +72,12 @@ export interface TrustedRecordInput {
   auftragsweg?: Auftragsweg;
   /** Gesamtpreis und Rest, vom Server ermittelt (FA-KERN-03). */
   remainder?: RemainderInfo;
+  /**
+   * Schon gespeicherte Unterlagen eines anderen Vorgangs, die dieser Vorgang mit übernimmt (B28-AUTO-01:
+   * der Termin aus der freigegebenen Anfrage). Die Kundendateien bleiben bei der Anfrage; der Termin verweist
+   * zusätzlich auf sie. Nur Server-Code setzt diese Angabe, nie der Browser.
+   */
+  dateienUebernehmen?: UploadRef[];
 }
 
 export interface CreateRecordResult {
@@ -147,8 +153,19 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
         payload: input.payload,
         summary: input.summary,
         // Kennung und Einmal-Schlüssel erst nach der Zuordnung übernehmen —
-        // der Schlüssel wird nie gespeichert.
-        uploads: input.uploads.map((upload, index) => ({
+        // der Schlüssel wird nie gespeichert. Übernommene Unterlagen behalten ihre Kennung.
+        uploads: input.dateienUebernehmen
+          ? input.dateienUebernehmen.map((upload, index) => ({
+              fileName: upload.fileName,
+              sizeBytes: upload.sizeBytes,
+              mimeType: upload.mimeType,
+              category: upload.category,
+              ...(upload.steckplatz ? { steckplatz: upload.steckplatz } : {}),
+              ...(upload.storageKey ? { storageKey: upload.storageKey } : {}),
+              id: `${buildRecordId(reference)}-datei-${index + 1}`,
+              uploadedAt: upload.uploadedAt,
+            }))
+          : input.uploads.map((upload, index) => ({
           fileName: upload.fileName,
           sizeBytes: upload.sizeBytes,
           mimeType: upload.mimeType,
@@ -188,7 +205,9 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
   // Ab hier ist der Vorgang gespeichert. Was jetzt scheitert, wird als Hinweis
   // gemeldet, nicht als Fehler — sonst bestellt der Kunde ein zweites Mal.
 
-  if (input.uploads.length > 0) {
+  if (input.dateienUebernehmen) {
+    saved = await dateienVerweisen(saved);
+  } else if (input.uploads.length > 0) {
     saved = await dateienZuordnen(saved, input.uploads, notices);
   }
 
@@ -470,6 +489,21 @@ export async function verifyCarKeyBooking(
 }
 
 /* ---------- Hochgeladene Dateien ----------------------------------------- */
+
+/**
+ * Übernommene Unterlagen (B28-AUTO-01): Der neue Vorgang verweist im Backend auf dieselben Kundendateien,
+ * damit das Team sie am Termin sieht. Ein Fehler kostet nur den Verweis, nie den Vorgang.
+ */
+async function dateienVerweisen(saved: BusinessRecord): Promise<BusinessRecord> {
+  const ids = saved.uploads.flatMap((upload) => (upload.storageKey && /^\d{1,15}$/.test(upload.storageKey) ? [Number(upload.storageKey)] : []));
+  if (ids.length === 0 || !storageStatus().configured) return saved;
+  try {
+    return (await vorgangDateienSetzen(saved.id, ids, saved.uploads)) ?? saved;
+  } catch (error) {
+    console.error('[vorgang] Unterlagen der Anfrage nicht verknüpft', error);
+    return saved;
+  }
+}
 
 const DATEIEN_NICHT_ZUGEORDNET =
   'Einige Ihrer Dateien konnten nicht übernommen werden. Wir melden uns, falls wir sie benötigen.';

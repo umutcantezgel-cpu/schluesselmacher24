@@ -232,7 +232,7 @@ export interface Vorgaenge {
    */
   auftragswegGrund?: string | null;
   /**
-   * Mail geht bei „Freigegeben“, „Nicht möglich“, „Wartet auf Kunde“, „Terminiert“, „Versendet“ und „Storniert“. Bei Schlüsseln nach Vorlage enthält die Freigabe Preis, Zahlungslink und ggf. die Einsendeanweisung. Haken entfernen, um diesen einen Wechsel still zu speichern.
+   * Mail geht bei „Freigegeben“, „Nicht möglich“, „Wartet auf Kunde“, „Terminiert“, „Versendet“ und „Storniert“. Bei Schlüsseln nach Vorlage enthält die Freigabe Preis, Zahlungslink und ggf. die Einsendeanweisung. Bei der kostenlosen Autoschlüssel-Anfrage enthält sie den verbindlichen Preis und den persönlichen Link zur Terminbuchung. Haken entfernen, um diesen einen Wechsel still zu speichern.
    */
   kundeInformieren?: boolean | null;
   /**
@@ -297,6 +297,34 @@ export interface Vorgaenge {
      * Erscheint in der Mail zur Freigabe bzw. als Begründung bei „Nicht möglich“.
      */
     hinweis?: string | null;
+  };
+  terminfreigabe?: {
+    /**
+     * Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis zur Orientierung steht unter „Übersicht“.
+     */
+    gesamtpreisCent?: number | null;
+    /**
+     * Leer lassen = Vorschlag aus den Einstellungen (Reiter Termine), höchstens der Gesamtpreis. Wird beim Freigeben eingetragen.
+     */
+    anzahlungCent?: number | null;
+    /**
+     * Etwa, wenn der Rohling erst bestellt werden muss. Leer = ab dem üblichen Vorlauf.
+     */
+    fruehestensAb?: string | null;
+    /**
+     * Optional. Erscheint in Mail, Buchungsseite und Bestätigung, etwa „bar oder mit Karte“.
+     */
+    restZahlarten?: ('bar' | 'karte' | 'ueberweisung')[] | null;
+    /**
+     * Erscheint in der Mail zur Freigabe und auf der Buchungsseite bzw. als Begründung bei „Nicht möglich“.
+     */
+    hinweis?: string | null;
+    freigegebenAm?: string | null;
+    /**
+     * Setzt die Buchung. Den Termin finden Sie über die Suche nach dieser Nummer.
+     */
+    terminNummer?: string | null;
+    gebuchtAm?: string | null;
   };
   partnerWarnung?: string | null;
   betriebHinweis?: string | null;
@@ -2941,6 +2969,18 @@ export interface VorgaengeSelect<T extends boolean = true> {
         sonderfallVersand?: T;
         hinweis?: T;
       };
+  terminfreigabe?:
+    | T
+    | {
+        gesamtpreisCent?: T;
+        anzahlungCent?: T;
+        fruehestensAb?: T;
+        restZahlarten?: T;
+        hinweis?: T;
+        freigegebenAm?: T;
+        terminNummer?: T;
+        gebuchtAm?: T;
+      };
   partnerWarnung?: T;
   betriebHinweis?: T;
   vermittlung?:
@@ -4671,6 +4711,9 @@ export interface Einstellungen {
     vorlaufTage: number;
     horizontTage: number;
     terminMinuten: number;
+    /**
+     * Betrag in Euro inklusive Umsatzsteuer. Vorschlag beim Freigeben einer Autoschlüssel-Anfrage zur Terminbuchung (Standard 49,90 €).
+     */
     anzahlung: number;
     anzahlungMin: number;
     anzahlungMax: number;

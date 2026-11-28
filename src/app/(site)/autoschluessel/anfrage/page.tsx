@@ -4,8 +4,6 @@ import { getCollection, getPageContent, getSettings, getVehicleMakes } from '@/l
 import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { jahrInBerlin } from '@/lib/berliner-zeit';
-import { paymentStatus } from '@/lib/integrations';
-import { PROCESS_LABELS } from '@/lib/navigation';
 import { WORKING_KEYS_OPTIONS } from '@/components/autoschluessel/optionen';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
@@ -22,10 +20,10 @@ const ROUTE = 'autoschluessel/anfrage';
 
 const FALLBACK_TITLE = 'Autoschlüssel anfragen';
 /** Suchergebnis-Texte ohne Daten, gleich content/seo.json (FA-SEO-01B). */
-const FALLBACK_SEO_TITLE = 'Autoschlüssel-Anfrage mit Termin';
+const FALLBACK_SEO_TITLE = 'Autoschlüssel kostenlos anfragen';
 const FALLBACK_DESCRIPTION =
-  'Sie geben Schritt für Schritt Fahrzeug und Schlüssel an und laden Fotos hoch. Am Ende '
-  + 'leisten Sie eine Anzahlung und buchen einen festen Termin.';
+  'Sie geben Fahrzeug und Schlüssel an und laden Fotos hoch. Die Anfrage ist kostenlos und unverbindlich. '
+  + 'Nach der Prüfung buchen Sie Ihren Termin mit Anzahlung.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
@@ -101,27 +99,25 @@ export default async function AutoschluesselAnfragePage(props: {
   const aktiveLeistungen = services.filter((entry) => entry.active);
   const serviceId = leistungAusAdresse(first(searchParams.leistung), aktiveLeistungen);
 
-  const payment = paymentStatus();
-
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
     { href: '/autoschluessel', label: 'Autoschlüssel' },
-    { href: '/autoschluessel/anfrage', label: 'Anfrage mit Termin' },
+    { href: '/autoschluessel/anfrage', label: 'Kostenlose Anfrage' },
   ];
 
   return (
     <>
       <SeitenDaten pfad="/autoschluessel/anfrage" name={page?.headline ?? FALLBACK_TITLE} crumbs={crumbs} />
       <PageHeader
-        eyebrow={PROCESS_LABELS['termin-mit-anzahlung'].label}
+        eyebrow="Kostenlose Anfrage"
         art="arbeit"
         title={page?.headline ?? FALLBACK_TITLE}
         leadClassName="max-sm:hidden"
         lead={
           page?.subline
           ?? 'Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. '
-            + 'Am Ende sehen Sie den Preis oder den Preisrahmen, leisten eine Anzahlung und buchen '
-            + 'einen festen Termin. Ihre Eingaben werden im Browser zwischengespeichert.'
+            + 'Die Anfrage ist kostenlos und unverbindlich. Nach der Prüfung schicken wir Ihnen den '
+            + 'verbindlichen Preis und einen Link, über den Sie Ihren Termin mit Anzahlung buchen.'
         }
         crumbs={crumbs}
       />
@@ -132,7 +128,6 @@ export default async function AutoschluesselAnfragePage(props: {
           makes={makes}
           katalogAdresse={KATALOG_ADRESSE.pkw}
           services={aktiveLeistungen}
-          paymentConfigured={payment.configured}
           retentionDays={{
             vehicleRegistration: settings.retentionDays.vehicleRegistration,
             keyPhotos: settings.retentionDays.keyPhotos,

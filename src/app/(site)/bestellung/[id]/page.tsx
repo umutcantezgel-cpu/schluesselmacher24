@@ -13,6 +13,7 @@ import { formatCents, formatDate, formatDateTime, formatDuration } from '@/lib/f
 import { mailHinweis } from '@/lib/mail/hinweise';
 import { vorgangOrtText, werkstattAnschrift } from '@/lib/terminort';
 import { auftragswegVon, auftragswegZeilen, istPartnerAnfrage, terminortZeile } from '@/lib/auftragsweg';
+import { ERST_MIT_BUCHUNG, freigabeZeilen, restZahlartenText, terminBuchenPfad, terminFreigabeOffen } from '@/lib/autoschluessel-anfrage';
 import type { OrderLine, OrderTotals, PaymentInfo, RecordStatus, SummarySection } from '@/lib/types';
 import { naechsteSchritte } from '@/lib/wege/naechste-schritte';
 import { begleitscheinAnzeigen, einsendeAngebotFuerVorgang } from '@/lib/einsenden/schein';
@@ -269,7 +270,20 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
     // offenen Betrag wäre missverständlich.
     const zahlungOffen = Boolean(record.payment && record.payment.status !== 'bezahlt' && record.payment.status !== 'teilweise-erstattet');
     const betraege = auftragswegZeilen(record).filter(([name]) => name !== 'Auftragsweg' && !(zahlungOffen && name.startsWith('Rest')));
+    // Zahlart des Rests, wie das Team sie bei der Freigabe genannt hat (B28-AUTO-01).
+    const restZahlart = weg !== 'partner' ? restZahlartenText(record.payload?.restZahlarten as unknown[] | undefined) : null;
+    if (restZahlart && !betraege.some(([name]) => name === 'Zahlart beim Termin')) betraege.push(['Zahlart des Rests', restZahlart]);
     if (betraege.length) abschnitte.push({ title: 'Beträge', rows: betraege.map(([label, value]) => ({ label, value })) });
+  }
+  // Freigegebene kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): verbindlicher Preis und der Weg zur Terminbuchung.
+  const terminBuchbar = terminFreigabeOffen(record);
+  // Termin aus einer Freigabe: Neu gebucht wird über den Link aus der Freigabe-Mail, nicht mit einer neuen Anfrage.
+  const anfrageNummer = record.kind === 'termin' && typeof record.payload?.anfrageNummer === 'string' ? record.payload.anfrageNummer : null;
+  const neuBuchenText = anfrageNummer
+    ? `Über den persönlichen Link aus unserer E-Mail zur Freigabe Ihrer Anfrage ${anfrageNummer} buchen Sie neu.`
+    : null;
+  if (terminBuchbar) {
+    abschnitte.push({ title: 'Verbindlicher Preis', rows: freigabeZeilen(record.terminFreigabe).map(([label, value]) => ({ label, value })) });
   }
 
   return (
@@ -345,6 +359,24 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                 </p>
               )}
             </div>
+
+            {terminBuchbar && (
+              <section className="border-t border-border pt-8">
+                <h2 className="text-title-sm font-semibold text-foreground">Termin buchen</h2>
+                <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
+                  {record.terminFreigabe?.bookedReference
+                    ? `Zu dieser Anfrage haben Sie den Termin ${record.terminFreigabe.bookedReference} gebucht. Ist er storniert, weil die Anzahlung nicht eingegangen ist, können Sie hier neu buchen.`
+                    : `Wir haben Ihre Anfrage geprüft. Wählen Sie jetzt Ihren Termin. ${ERST_MIT_BUCHUNG}`}
+                </p>
+                <Link
+                  href={terminBuchenPfad(record.id, token)}
+                  className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                >
+                  Termin wählen und verbindlich buchen
+                  <GlyphPfeilRechts size={18} />
+                </Link>
+              </section>
+            )}
 
             {begleitscheinHref && (
               <section className="border-t border-border pt-8">
@@ -518,7 +550,8 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                   <div className="mt-6 space-y-4">
                     <Alert tone={zahlung.ton} title={zahlung.titel} role={zahlung.ton === 'info' ? 'status' : 'note'}>
                       {zahlung.text}
-                      {zahlung.neuBuchen && (
+                      {zahlung.neuBuchen && neuBuchenText && <> {neuBuchenText}</>}
+                      {zahlung.neuBuchen && !neuBuchenText && (
                         <>
                           {' '}
                           <Link href={neuBuchenHref(record)} className="font-semibold text-primary hover:underline">
@@ -558,9 +591,11 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
               {stand.erledigt && zahlung?.neuBuchen ? (
                 <p className="mt-4 text-small leading-relaxed text-foreground-muted">
                   Dieser Termin ist storniert. Einen neuen Termin können Sie jederzeit buchen.{' '}
-                  <Link href={neuBuchenHref(record)} className="font-semibold text-primary hover:underline">
-                    Termin neu buchen
-                  </Link>
+                  {neuBuchenText ?? (
+                    <Link href={neuBuchenHref(record)} className="font-semibold text-primary hover:underline">
+                      Termin neu buchen
+                    </Link>
+                  )}
                 </p>
               ) : stand.erledigt ? (
                 <p className="mt-4 text-small leading-relaxed text-foreground-muted">

@@ -1072,6 +1072,30 @@ export interface RecordConsents {
 }
 
 /**
+ * Freigabe der Terminbuchung zu einer kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01, Backend: Gruppe
+ * `terminfreigabe`). Das Team trägt den verbindlichen Gesamtpreis ein und gibt frei; der Kunde bucht
+ * danach über seinen persönlichen Link Termin und Anzahlung. Nur gefüllte Angaben sind gesetzt.
+ */
+export interface TerminFreigabeInfo {
+  /** Verbindlicher Gesamtpreis in Cent. */
+  totalCents?: number;
+  /** Anzahlung in Cent; ohne Angabe gilt der Vorschlag aus den Einstellungen. */
+  depositCents?: number;
+  /** Frühester Termin als ISO-Datum in deutscher Zeit (JJJJ-MM-TT). */
+  earliestDate?: string;
+  /** Zahlarten des Rests beim Termin, so wie das Team sie nennt. */
+  restMethods?: RestZahlart[];
+  /** Hinweis an den Kunden (Freigabe) bzw. Begründung („Nicht möglich“). */
+  note?: string;
+  /** Zeitpunkt der Freigabe (ISO), setzt das System beim Status „freigegeben“. */
+  approvedAt?: string;
+  /** Vorgangsnummer des zuletzt gebuchten Termins. */
+  bookedReference?: string;
+  /** Zeitpunkt der Buchung (ISO). */
+  bookedAt?: string;
+}
+
+/**
  * Ergebnis der Foto-Prüfung bei „Schlüssel nach Vorlage“ (Backend: Gruppe
  * `freigabe`). Nur gefüllte Angaben sind gesetzt.
  */
@@ -1256,6 +1280,11 @@ export interface BusinessRecord {
   auftragsweg?: Auftragsweg;
   /** Gesamtpreis und Rest beim Termin (FA-KERN-03); fehlt, solange nichts feststeht. */
   remainder?: RemainderInfo;
+  /**
+   * Nur bei der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01): verbindlicher Preis, Anzahlung und
+   * Hinweise, mit denen das Team die Terminbuchung freigibt (Backend: Gruppe `terminfreigabe`).
+   */
+  terminFreigabe?: TerminFreigabeInfo;
   /** Partnerauszahlung (FA-KERN-04); nur bei vermittelten Aufträgen. */
   payout?: PayoutInfo;
   /** Vom Team dokumentierte Erstattung (FA-KERN-04). */

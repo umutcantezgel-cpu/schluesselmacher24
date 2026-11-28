@@ -6,6 +6,7 @@ import config from '@payload-config';
 import { submitOrder } from '@/lib/actions/orders';
 import { fetchQuote, fetchSlots } from '@/lib/actions/booking';
 import { submitRecord } from '@/lib/actions/records';
+import { terminBuchen } from '@/lib/actions/termin-buchung';
 import { buildReference } from '@/lib/reference';
 import { createRecord, type TrustedRecordInput } from '@/lib/server/create-record';
 import { createAccessToken } from '@/lib/server/access-token';
@@ -24,6 +25,7 @@ import {
   getSettings,
   terminVerschieben,
   updateRecord,
+  vorgangAendern,
   vorgangAnlegen,
   type NeuerVorgang,
 } from './index';
@@ -237,19 +239,31 @@ describe('Termine', () => {
     return { date: slot!.date, time: slot!.time };
   }
 
+  /**
+   * Kostenlose Anfrage, Freigabe und Buchung über den persönlichen Link (B28-AUTO-01). Die Freigabe stellt der
+   * Test über die Datenschicht nach (Status, verbindlicher Preis, Link-Schlüssel).
+   */
   async function buchen(wunsch: { date: string; time: string }) {
-    return submitRecord({
-      kind: 'termin',
+    const anfrage = await submitRecord({
+      kind: 'anfrage',
       area: 'autoschluessel',
-      process: 'termin-mit-anzahlung',
+      process: 'gefuehrte-anfrage',
       contact,
-      payload: { note: 'Zweitschlüssel gewünscht, Testangabe.' },
+      payload: { quelle: 'autoschluessel-anfrage', note: 'Zweitschlüssel gewünscht, Testangabe.', entitlementConfirmed: true, year: '2018' },
       summary: [],
-      // Pflichtunterlagen (FA-KERN-02): echte Kundendateien mit Steckplatz, je Buchung neu.
+      // Pflichtunterlagen (FA-KERN-02): echte Kundendateien mit Steckplatz, je Anfrage neu.
       uploads: await terminUnterlagen(),
-      appointment: { ...wunsch, durationMinutes: 45, location: 'werkstatt' },
       verify,
-      consents: { terms: true, deposit: true, authorization: true, earlyStart: true },
+      schutz: schutz(),
+    });
+    expect(anfrage.ok, anfrage.error).toBe(true);
+    const { token, hash } = createAccessToken();
+    await vorgangAendern(anfrage.recordId!, () => ({ status: 'freigegeben', accessTokenHash: hash, terminFreigabe: { totalCents: 34_900 } }));
+    return terminBuchen({
+      recordId: anfrage.recordId!,
+      token,
+      appointment: wunsch,
+      consents: { terms: true, deposit: true, earlyStart: true },
       schutz: schutz(),
     });
   }
@@ -265,6 +279,13 @@ describe('Termine', () => {
     const gebucht = await getRecordByReference((a.ok ? a : b).reference!);
     expect(gebucht?.uploads.map((u) => u.steckplatz)).toEqual(['fahrzeugschein', 'schluessel-vorderseite', 'schluessel-rueckseite', 'schluessel-spitze']);
     expect(gebucht?.uploads.every((u) => u.storageKey)).toBe(true);
+    // Preis und Anzahlung aus der Freigabe (B28-AUTO-01); der Termin verweist auf die Anfrage und ihre Kundendateien.
+    expect(gebucht?.payment).toMatchObject({ scope: 'anzahlung', amountCents: (await getSettings()).booking.depositCents, status: 'offen' });
+    expect(gebucht?.quote).toMatchObject({ mode: 'fest', priceCents: 34_900 });
+    const anfrage = await getRecordByReference(String(gebucht?.payload.anfrageNummer));
+    expect(anfrage?.terminFreigabe).toMatchObject({ totalCents: 34_900, bookedReference: gebucht?.reference, bookedAt: expect.any(String) });
+    const termindoc = await payload.findByID({ collection: 'vorgaenge', id: Number(gebucht!.id), depth: 0, overrideAccess: true });
+    expect((termindoc.dateien ?? []).map(Number).sort()).toEqual(gebucht!.uploads.map((u) => Number(u.storageKey)).sort());
 
     const belegt = (await getAppointments(wunsch.date, wunsch.date)).filter(
       (r) => r.appointment?.time === wunsch.time,

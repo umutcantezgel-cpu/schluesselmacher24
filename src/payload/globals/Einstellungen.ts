@@ -328,7 +328,15 @@ export const Einstellungen: GlobalConfig = {
               { name: 'terminMinuten', type: 'number', label: 'Terminlänge (Minuten)', required: true, min: 15, max: 480, admin: { width: '34%', step: 15 } },
             ] },
             { type: 'row', fields: [
-              euroFeld('anzahlung', 'Anzahlung', { required: true, admin: { width: '34%', step: 0.01 } }),
+              euroFeld('anzahlung', 'Anzahlung', {
+                required: true,
+                admin: {
+                  width: '34%',
+                  step: 0.01,
+                  // B28-AUTO-01: Vorschlag für die Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (Standard 49,90 €).
+                  description: 'Betrag in Euro inklusive Umsatzsteuer. Vorschlag beim Freigeben einer Autoschlüssel-Anfrage zur Terminbuchung (Standard 49,90 €).',
+                },
+              }),
               euroFeld('anzahlungMin', 'Anzahlung mindestens', { required: true, admin: { width: '33%', step: 0.01 } }),
               euroFeld('anzahlungMax', 'Anzahlung höchstens', { required: true, admin: { width: '33%', step: 0.01 } }),
             ] },

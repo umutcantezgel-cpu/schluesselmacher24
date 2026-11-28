@@ -101,8 +101,8 @@
   },
   "booking": {
     "leadTimeDays": 7,
-    "depositCents": 6990,
-    "depositMinCents": 5000,
+    "depositCents": 4990,
+    "depositMinCents": 4990,
     "depositMaxCents": 8000,
     "slotMinutes": 60,
     "bookingHorizonDays": 90,

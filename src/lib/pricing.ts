@@ -94,8 +94,8 @@ export function quoteCarKeyService(
   };
 
   if (mode === 'fest' && rule.priceCents !== undefined) {
-    // Die Anzahlung ist nie höher als der Festpreis: Bart fräsen für 69 € verlangt 69 € statt
-    // der Standard-Anzahlung von 69,90 € (Rest 0), auch wenn der Festpreis unter der Mindestanzahlung liegt.
+    // Die Anzahlung ist nie höher als der Festpreis: Liegt ein Festpreis unter der Standard-Anzahlung, ist die
+    // Anzahlung der Festpreis (Rest 0), auch wenn er unter der Mindestanzahlung liegt.
     if (rule.priceCents > 0) quote.depositCents = Math.min(depositCents, rule.priceCents);
     quote.priceCents = rule.priceCents;
     quote.remainderCents = Math.max(0, rule.priceCents - quote.depositCents);

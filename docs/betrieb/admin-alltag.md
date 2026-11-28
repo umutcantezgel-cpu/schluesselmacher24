@@ -23,6 +23,31 @@ Beim Versand: im Reiter **Versand** Versanddienst und Sendungsnummer eintragen, 
 
 Positionen und Summen einer bezahlten Bestellung bleiben fest. Sie sind der Beleg. Muss sich nach der Bestellung etwas am Betrag ändern, nutzen Sie eine Korrekturposition (Abschnitt 4).
 
+## 1a. Autoschlüssel-Anfrage prüfen und Termin freigeben
+
+Seit dem 28.11.2026 bucht der Kunde einen Autoschlüssel-Termin in zwei getrennten Schritten: Erst schickt er über den Assistenten unter `/autoschluessel/anfrage` eine **kostenlose, unverbindliche Anfrage** (ohne Termin, ohne Zahlung). Nach Ihrer Prüfung bekommt er per Mail den verbindlichen Preis und einen persönlichen Link, über den er Termin und Anzahlung bucht. Erst damit wird es verbindlich.
+
+So erkennen Sie die Anfrage: Art „Anfrage“, Bereich „Autoschlüssel“, Nummer mit „A“ (z. B. SM24-A-2026-0021). Im Vorgang gibt es den Reiter **Terminbuchung freigeben**. Unter **Übersicht** stehen Fahrzeug, Baujahr (oder „weiß ich nicht“), Schlüssel, Leistung, die Unterlagen und der **Preis zur Orientierung** aus den Preisregeln. Dieser Preis ist keine Zusage.
+
+1. Angaben und Unterlagen prüfen (Fahrzeugschein, Schlüsselfotos). Fehlt etwas: Status „Wartet auf Kunde“ und unter **Zusatz zur Statusmail** schreiben, was fehlt.
+2. Reiter **Terminbuchung freigeben** öffnen:
+   - **Verbindlicher Gesamtpreis (Cent)**: Pflicht, inklusive Umsatzsteuer (249,00 € = 24900).
+   - **Anzahlung (Cent)**: leer lassen, dann gilt der Vorschlag aus den Einstellungen (Reiter **Termine**, derzeit 49,90 €). Höchstens der Gesamtpreis, sonst zwischen den Grenzen aus den Einstellungen.
+   - **Termin frühestens ab** (optional), etwa wenn der Rohling erst bestellt werden muss.
+   - **Zahlart des Rests beim Termin** (optional), etwa „Bar“ und „Karte“. Erscheint in Mail, Buchungsseite und Bestätigung.
+   - **Hinweis an den Kunden** (optional), etwa „Bitte das Fahrzeug mitbringen“.
+3. Rechts den Status **Freigegeben** wählen, das Häkchen **Bei Statuswechsel Kunden per E-Mail informieren** gesetzt lassen und speichern. Ohne Gesamtpreis lehnt die Seite das Speichern mit einer Meldung ab.
+4. Der Kunde bekommt eine Mail mit Leistung, Fahrzeug, Gesamtpreis, Anzahlung, Rest und dem Knopf „Termin wählen und verbindlich buchen“. Der Link ist persönlich; ein früherer Link zu dieser Anfrage gilt danach nicht mehr. Die Mail steht im Reiter **E-Mails**.
+5. Bucht der Kunde, entsteht ein **eigener Termin-Vorgang** (Nummer mit „T“) mit Termin, Anzahlung, Zustimmungen und denselben Unterlagen. Seine Nummer steht in der Anfrage unter **Gebuchter Termin**, im Termin unter **Übersicht** im Abschnitt „Anfrage“. Ab hier läuft alles wie bei jedem Termin: Anzahlung, Erinnerung, Verschieben, Storno.
+
+Weitere Fälle:
+
+- **Preis oder Anzahlung ändern**, bevor der Kunde gebucht hat: Werte im Reiter ändern und speichern. Die Mail geht mit einem neuen Link erneut hinaus. Läuft schon ein gebuchter Termin, lehnt die Seite die Änderung ab; ändern Sie dann den Termin (Reiter **Zahlung**).
+- **Anzahlung nicht eingegangen**: Der Termin wird wie bisher automatisch storniert. Der Link aus der Freigabe-Mail gilt dann wieder, der Kunde kann neu buchen; der neue Termin verweist auf den alten.
+- **Geht nicht**: Status **Nicht möglich** und die Begründung unter **Hinweis an den Kunden** oder **Zusatz zur Statusmail**. Der Kunde erfährt, dass ihm keine Kosten entstehen.
+- **Telefonisch vereinbarter Termin**: wie bisher über **Telefontermin eintragen** über der Liste der Vorgänge, ohne Online-Anzahlung.
+- **Partnerweg** (nur wenn eingeschaltet): Bietet die Seite dem Kunden einen Partnerbetrieb an, wählt er ihn bei der Buchung. Dann zahlt er wie bisher den Gesamtbetrag vorab; den Termin stimmt der Partnerbetrieb ab.
+
 ## 2. Kunden anschreiben
 
 ### Mit Verlauf am Vorgang

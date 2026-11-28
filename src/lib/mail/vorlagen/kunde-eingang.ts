@@ -8,6 +8,17 @@
  * Kein Freitext aus dem Formular außer dem streng geprüften Namen.
  */
 
+import {
+  ANFRAGE_KOSTENLOS,
+  ANFRAGE_WEITER,
+  ERST_MIT_BUCHUNG,
+  ORIENTIERUNG_TITEL,
+  anfrageKurz,
+  baujahrGueltig,
+  baujahrText,
+  istAutoschluesselAnfrage,
+  restZahlartenText,
+} from '../../autoschluessel-anfrage';
 import { istEinsendung } from '../../einsenden/vorgang';
 import { VERPACKUNG_HINWEIS, versandBezeichnung } from '../../versand/varianten';
 import { formatDateTime } from '../../format';
@@ -97,6 +108,27 @@ function zahlungsHinweis(vorgang: BusinessRecord, onlineZahlung: boolean): Baust
   };
 }
 
+/**
+ * Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): eingegangen, kostenlos und unverbindlich, ohne Termin und
+ * ohne Zahlung. Verbindlich wird es erst mit der Buchung über den Link nach der Prüfung.
+ */
+const AUTO_ANFRAGE_EINLEITUNG =
+  `vielen Dank für Ihre Anfrage. ${ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt. `
+  + `${ANFRAGE_WEITER} ${ERST_MIT_BUCHUNG}`;
+
+/** Leistung und Fahrzeug der Autoschlüssel-Anfrage, dazu der Preis zur Orientierung, falls es einen gibt. */
+function autoAnfrageZeilen(vorgang: BusinessRecord): Array<[string, string]> {
+  const kurz = anfrageKurz(vorgang.summary);
+  const orientierung = vorgang.summary.find((abschnitt) => abschnitt.title === ORIENTIERUNG_TITEL)?.rows ?? [];
+  return [
+    ...(kurz.leistung ? [['Leistung', kurz.leistung] as [string, string]] : []),
+    ...(kurz.fahrzeug ? [['Fahrzeug', kurz.fahrzeug] as [string, string]] : []),
+    // Vom Server beim Absenden geprüft (vier Ziffern oder „weiß ich nicht“), nie freier Text.
+    ...(baujahrGueltig(vorgang.payload?.year) ? [['Baujahr / Erstzulassung', baujahrText(vorgang.payload?.year)] as [string, string]] : []),
+    ...orientierung.map((zeile): [string, string] => [zeile.label, zeile.value]),
+  ];
+}
+
 /** Einsendung (E6-OPUS-02): angemeldet, der Schlüssel kommt erst noch; der Begleitschein liegt auf der Vorgangsseite. */
 const EINSENDUNG_EINLEITUNG =
   'vielen Dank für Ihre Anmeldung. Bitte schicken Sie Ihren Schlüssel mit dem Begleitschein an unsere Werkstatt. '
@@ -105,14 +137,28 @@ const EINSENDUNG_EINLEITUNG =
 export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEingangDaten): MailInhalt {
   const art = vorgang.kind;
   const einsendung = istEinsendung(vorgang);
-  const betreff = einsendung ? `Ihre Einsendung ${vorgang.reference} ist angemeldet` : BETREFF[art].replace('{nr}', vorgang.reference);
-  const bausteine: Baustein[] = [{ art: 'absatz', text: einsendung ? EINSENDUNG_EINLEITUNG : EINLEITUNG[art] }, nummerBaustein(vorgang)];
+  const autoAnfrage = istAutoschluesselAnfrage(vorgang);
+  const betreff = einsendung
+    ? `Ihre Einsendung ${vorgang.reference} ist angemeldet`
+    : autoAnfrage
+      ? `Ihre kostenlose Anfrage ${vorgang.reference} ist eingegangen`
+      : BETREFF[art].replace('{nr}', vorgang.reference);
+  const einleitung = einsendung ? EINSENDUNG_EINLEITUNG : autoAnfrage ? AUTO_ANFRAGE_EINLEITUNG : EINLEITUNG[art];
+  const bausteine: Baustein[] = [{ art: 'absatz', text: einleitung }, nummerBaustein(vorgang)];
   // Einsendung (A-050, Punkt 5): gewählter Versand und der Verpackungshinweis des Inhabers.
   if (einsendung) {
     bausteine.push({ art: 'absatz', text: `Ihr Versand: ${versandBezeichnung(vorgang.payload?.versand, kontext.sendIn)}. ${VERPACKUNG_HINWEIS}` });
   }
 
-  const felder: Array<[string, string]> = [['Art', ART_LABEL[art]], ...terminZeilen(vorgang, kontext.firma)];
+  // Termin (B28-AUTO-01): Leistung aus den Stammdaten, Zahlart des Rests, wie das Team sie genannt hat.
+  const leistung = art === 'termin' ? anfrageKurz(vorgang.summary).leistung : undefined;
+  const restZahlart = art === 'termin' ? restZahlartenText(vorgang.payload?.restZahlarten as unknown[] | undefined) : null;
+  const felder: Array<[string, string]> = [
+    ['Art', ART_LABEL[art]],
+    ...(leistung ? [['Leistung', leistung] as [string, string]] : []),
+    ...terminZeilen(vorgang, kontext.firma),
+    ...(autoAnfrage ? autoAnfrageZeilen(vorgang) : []),
+  ];
   if (art === 'bestellung' && vorgang.lines?.length) {
     bausteine.push({ art: 'felder', zeilen: felder });
     bausteine.push({ art: 'ueberschrift', text: 'Ihre Bestellung' }, { art: 'felder', zeilen: positionsZeilen(vorgang) });
@@ -120,7 +166,10 @@ export function kundeEingang({ vorgang, token, onlineZahlung, kontext }: KundeEi
     // Terminort und Beträge vor der Zahlung (FA-KERN-03).
     const ort = terminortAngaben(vorgang, kontext.firma);
     if (ort) bausteine.push({ art: 'absatz', text: ort.zeile });
-    bausteine.push({ art: 'felder', zeilen: [...felder, ...zahlungsZeilen(vorgang), ...(ort?.felder ?? [])] });
+    bausteine.push({
+      art: 'felder',
+      zeilen: [...felder, ...zahlungsZeilen(vorgang), ...(ort?.felder ?? []), ...(restZahlart ? [['Zahlart des Rests', restZahlart] as [string, string]] : [])],
+    });
   }
   if (art === 'termin' && vorgang.quote?.mode === 'pruefung') {
     bausteine.push({

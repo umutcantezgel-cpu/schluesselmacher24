@@ -9,10 +9,12 @@
  * lesen dort. Diese Datei gibt sie weiter und wählt mit `naechsteSchritte()` die passende.
  */
 
+import { istAutoschluesselAnfrage } from '@/lib/autoschluessel-anfrage';
 import { istEinsendung } from '@/lib/einsenden/vorgang';
 import { istFotoanfrage } from '@/lib/foto-freigabe';
 import type { BusinessRecord } from '@/lib/types';
 import {
+  SCHRITTE_AUTOSCHLUESSEL_ANFRAGE,
   SCHRITTE_EINSENDUNG,
   SCHRITTE_FOTOANFRAGE,
   SCHRITTE_NACH_ART,
@@ -24,6 +26,7 @@ import {
 } from './naechste-schritte-listen';
 
 export {
+  SCHRITTE_AUTOSCHLUESSEL_ANFRAGE,
   SCHRITTE_EINSENDUNG,
   SCHRITTE_FOTOANFRAGE,
   SCHRITTE_NACH_ART,
@@ -48,6 +51,7 @@ type Vorgang = Pick<BusinessRecord, 'kind' | 'area' | 'process'> & { payload?: R
 export function naechsteSchritte(vorgang: Vorgang): NaechsterSchritt[] {
   if (istEinsendung(vorgang)) return SCHRITTE_EINSENDUNG;
   if (istFotoanfrage(vorgang)) return SCHRITTE_FOTOANFRAGE;
+  if (istAutoschluesselAnfrage(vorgang)) return SCHRITTE_AUTOSCHLUESSEL_ANFRAGE;
   if (vorgang.kind === 'anfrage' && vorgang.area === 'sicherheitstechnik' && vorgang.process === 'gefuehrte-anfrage') return SCHRITTE_SICHERHEITSTECHNIK;
   if (vorgang.kind === 'projekt' && vorgang.process === 'projektkonfigurator') {
     if (vorgang.area === 'elektronische-zutrittsloesungen') return SCHRITTE_ZUTRITT;

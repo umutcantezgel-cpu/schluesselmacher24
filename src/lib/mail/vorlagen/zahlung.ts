@@ -105,6 +105,11 @@ export function kundeNichtAbgeschlossen({
   const bausteine: Baustein[] = [];
   // Partnerweg (FA-KERN-04): Gesamtbetrag statt Anzahlung, kein reserviertes Zeitfenster der Werkstatt.
   const partnerTermin = vorgang.kind === 'termin' && vorgang.payment?.scope === 'gesamt';
+  // Termin aus der Freigabe einer kostenlosen Anfrage (B28-AUTO-01): Neu gebucht wird über den Link aus der Freigabe-Mail.
+  const anfrageNummer = vorgang.kind === 'termin' && typeof vorgang.payload?.anfrageNummer === 'string' ? vorgang.payload.anfrageNummer : null;
+  const ueberFreigabeLink = anfrageNummer
+    ? `Über den persönlichen Link aus unserer E-Mail zur Freigabe Ihrer Anfrage ${anfrageNummer} können Sie neu buchen.`
+    : null;
   if (partnerTermin) {
     bausteine.push(
       {
@@ -115,7 +120,9 @@ export function kundeNichtAbgeschlossen({
       },
       nummerBaustein(vorgang),
     );
-    if (terminFreigegeben) {
+    if (terminFreigegeben && ueberFreigabeLink) {
+      bausteine.push({ art: 'absatz', text: ueberFreigabeLink });
+    } else if (terminFreigegeben) {
       bausteine.push({ art: 'knopf', href: `${ohneSchraegstrich(kontext.site)}${neuBuchenHref(vorgang)}`, label: 'Neu buchen' });
     }
   } else if (istPartnerAnfrage(vorgang)) {
@@ -137,7 +144,9 @@ export function kundeNichtAbgeschlossen({
         : 'die Anzahlung für Ihren Termin ist nicht bei uns eingegangen. Wir melden uns bei Ihnen.',
     });
     bausteine.push(nummerBaustein(vorgang), { art: 'felder', zeilen: terminZeilen(vorgang, kontext.firma) });
-    if (terminFreigegeben) {
+    if (terminFreigegeben && ueberFreigabeLink) {
+      bausteine.push({ art: 'absatz', text: ueberFreigabeLink });
+    } else if (terminFreigegeben) {
       bausteine.push({ art: 'knopf', href: `${ohneSchraegstrich(kontext.site)}${neuBuchenHref(vorgang)}`, label: 'Neuen Termin buchen' });
     }
   } else if (istFotoanfrage(vorgang)) {

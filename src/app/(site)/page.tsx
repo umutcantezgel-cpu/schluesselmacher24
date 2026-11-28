@@ -127,9 +127,11 @@ export default async function HomePage() {
       title: 'Unterlagen hochladen',
       body: 'Den Fahrzeugschein und drei Fotos Ihres Schlüssels. Sind alle Schlüssel verloren, entfallen die Fotos.',
     },
-    { title: 'Preis oder Prüfung', body: 'Sie sehen einen festen Preis oder einen Preisrahmen. Manche Fälle prüfen wir zuerst von Hand.' },
-    { title: 'Anzahlung', body: `In der Regel ${deposit}. Sie wird voll auf den Preis angerechnet.` },
-    { title: 'Termin buchen', body: `Der früheste Termin ist in etwa ${leadDays}\u00a0Tagen. Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. `
+    // Erst kostenlos anfragen, später verbindlich buchen (B28-AUTO-01).
+    { title: 'Kostenlos anfragen', body: 'Kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Für viele Fahrzeuge sehen Sie vorab einen Preis zur Orientierung.' },
+    { title: 'Preis und Anzahlung', body: `Nach der Prüfung nennen wir Ihnen den verbindlichen Preis und schicken Ihnen den Link zur Terminbuchung. Die Anzahlung, in der Regel ${deposit}, wird voll angerechnet.` },
+    { title: 'Termin buchen', body: 'Über den Link wählen Sie Ihren Termin und leisten die Anzahlung. Erst damit wird es verbindlich. '
+      + `Der früheste Termin ist in etwa ${leadDays}\u00a0Tagen. Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. `
       + 'Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters.' },
   ];
 
