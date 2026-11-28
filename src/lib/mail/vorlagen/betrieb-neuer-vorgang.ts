@@ -4,11 +4,13 @@
  * Nur Eckdaten und der Link ins Backend: keine Zusammenfassung, keine
  * Fahrgestellnummer, keine Angaben aus dem Sicherheitscheck, keine
  * Lieferhinweise. Alles Weitere steht im Backend — die Mail liegt sonst in
- * fremden Postfächern und den Protokollen des Mailanbieters.
+ * fremden Postfächern und den Protokollen des Mailanbieters. Projektanfragen (B28-OBJEKT-01) nennen zusätzlich
+ * ihre Auswahlwerte und Zahlen wie die Kundenmail; Freitext steht im Vorgangsblatt (PDF) und im Backend.
  */
 
 import { KATEGORIE_LABEL } from '../../druckansichten';
 import type { BusinessRecord } from '../../types';
+import { projektMailZeilen } from '../../projektanfrage/mail';
 import { dateiBezeichnung } from '../../wege/nachweis';
 import { baueMail, type MailInhalt } from '../html';
 import { ART_LABEL, BEREICH_LABEL, terminZeilen, zahlungsZeilen, type VorlagenKontext } from './gemeinsam';
@@ -32,6 +34,8 @@ const ANHANG_ABSATZ: Record<'angehaengt' | 'fehlgeschlagen', string> = {
 export function betriebNeuerVorgang({ vorgang, adminUrl, kontext, anhang }: BetriebNeuerVorgangDaten): MailInhalt {
   const name = [vorgang.contact.firstName, vorgang.contact.lastName].filter(Boolean).join(' ');
   if (vorgang.kind === 'partner') return partnerBewerbung(vorgang, name, adminUrl, kontext);
+  // Projektangaben ohne die Zeile „Unterlagen“: Die steht schon unter den Eckdaten (unterlagenZeilen).
+  const projekt = projektMailZeilen(vorgang)?.filter(([label]) => label !== 'Unterlagen');
   return baueMail({
     betreff: `Neu: ${ART_LABEL[vorgang.kind]} ${vorgang.reference} – ${BEREICH_LABEL[vorgang.area] ?? vorgang.area}`,
     vorschau: `${ART_LABEL[vorgang.kind]} von ${name}`,
@@ -50,6 +54,7 @@ export function betriebNeuerVorgang({ vorgang, adminUrl, kontext, anhang }: Betr
           ...unterlagenZeilen(vorgang),
         ],
       },
+      ...(projekt?.length ? [{ art: 'ueberschrift' as const, text: 'Projektangaben' }, { art: 'felder' as const, zeilen: projekt }] : []),
       { art: 'knopf', href: adminUrl, label: 'Im Backend öffnen' },
       { art: 'absatz', text: anhang ? ANHANG_ABSATZ[anhang] : LETZTER_ABSATZ },
     ],

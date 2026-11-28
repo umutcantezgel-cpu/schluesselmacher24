@@ -25,12 +25,14 @@ describe('Zielgruppen im Schließanlagen-Konfigurator', () => {
   });
 
   it('verlangt bei mehreren Liegenschaften mindestens zwei und die Angabe zu übergreifenden Schlüsseln', () => {
-    const basis: ProjectData = { ...INITIAL, customerType: 'mehrere-liegenschaften' };
+    // Objektart und Standort sind seit B28-OBJEKT-01 Pflicht im selben Schritt.
+    const objekt = { objektart: 'liegenschaft', standort: '35576 Wetzlar' } as const;
+    const basis: ProjectData = { ...INITIAL, ...objekt, customerType: 'mehrere-liegenschaften' };
     expect(validateStep({ ...basis, properties: 1, crossPropertyKeys: 'ja' }, 'objekt')).toBe(false);
     expect(validateStep({ ...basis, properties: 3, crossPropertyKeys: '' }, 'objekt')).toBe(false);
     expect(validateStep({ ...basis, properties: 3, crossPropertyKeys: 'ja' }, 'objekt')).toBe(true);
     // Andere Zielgruppen brauchen die Zusatzfrage nicht.
-    expect(validateStep({ ...INITIAL, customerType: 'unternehmen' }, 'objekt')).toBe(true);
+    expect(validateStep({ ...INITIAL, ...objekt, customerType: 'unternehmen' }, 'objekt')).toBe(true);
   });
 
   it('nennt die Zielgruppe und ihre Angaben in der Zusammenfassung', () => {

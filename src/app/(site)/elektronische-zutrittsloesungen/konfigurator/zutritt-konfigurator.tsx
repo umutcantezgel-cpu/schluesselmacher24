@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { submitRecord } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { scrollVerhalten } from '@/lib/bewegung';
-import type { InfoHint, SummarySection, UploadRef } from '@/lib/types';
+import type { UploadRef } from '@/lib/types';
 import { aktionMelden } from '@/lib/statistik';
 import { Alert } from '@/components/ui/alert';
 import { FlowShell } from '@/components/flow/flow-shell';
@@ -15,384 +15,68 @@ import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
-import { Select, TextArea, TextInput } from '@/components/forms/controls';
+import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
 import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
 import { SummaryList } from '@/components/layout/summary-list';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { SCHRITTE_ZUTRITT } from '@/lib/wege/naechste-schritte-listen';
+import {
+  BERECHTIGUNGEN,
+  BESONDERE_TUEREN,
+  BLOCKED_HINTS,
+  ERWEITERUNG,
+  ERWEITERUNG_INFO,
+  INITIAL,
+  INTEGRATION,
+  LOESUNG,
+  MEDIEN,
+  NUTZER,
+  NUTZER_INFO,
+  OBJEKT,
+  PLANUNGSSTAND,
+  SERVICE,
+  STANDORTE,
+  TUEREN,
+  TUEREN_INFO,
+  VERWALTUNG,
+  VORHANDEN,
+  WUNSCHZEITRAUM,
+  ZUTRITT_QUELLE,
+  buildAnswerSummary,
+  buildContactSummary,
+  buildPayload,
+  fragtZuwachs,
+  isEmail,
+  nurZiffern,
+  toggleMulti,
+  validate,
+  type Choice,
+  type MehrfachFeld,
+  type ZutrittData,
+} from '@/lib/projektanfrage/zutritt';
 
 /* ==========================================================================
-   Zutrittskonfigurator — acht Abfragen, ein freiwilliger Schritt für Grundriss
-   und Fotos (FA-27-10), danach Zusammenfassung.
+   Zutrittskonfigurator — neun Abfragen, ein freiwilliger Schritt für Grundriss
+   und Unterlagen (FA-27-10), danach Zusammenfassung und vollständige Kontaktdaten.
    Erfasst wird ausschließlich der Bedarf. Preise, Systeme und Produkte
    werden hier bewusst nicht genannt; sie gehören ins spätere Angebot.
+   Auswahllisten, Prüfung und Zusammenfassung stehen in
+   `src/lib/projektanfrage/zutritt.ts`: Dieselben Regeln prüft der Server, und er
+   baut die Zusammenfassung selbst (B28-OBJEKT-01).
    ========================================================================== */
+
+export {
+  INITIAL,
+  buildAnswerSummary,
+  buildPayload,
+  fragtZuwachs,
+  validate,
+} from '@/lib/projektanfrage/zutritt';
+export type { ZutrittData, ZutrittDateien } from '@/lib/projektanfrage/zutritt';
 
 const FLOW_ID = 'zutritt-konfigurator';
 const FLOW_VERSION = 1;
-
-interface Choice {
-  id: string;
-  title: string;
-  description?: string;
-  info?: InfoHint;
-}
-
-/* ---------- 1 Objekt ----------------------------------------------------- */
-
-const OBJEKT: Choice[] = [
-  {
-    id: 'privat',
-    title: 'Privates Wohnobjekt',
-    description: 'Haus oder Wohnung mit festem Nutzerkreis.',
-  },
-  {
-    id: 'buero',
-    title: 'Büro',
-    description: 'Verwaltung, Kanzlei, Agentur oder ähnliche Büronutzung.',
-  },
-  {
-    id: 'praxis',
-    title: 'Praxis',
-    description: 'Räume mit Publikumsverkehr und getrennten Innenbereichen.',
-    info: {
-      title: 'Warum Praxen gesondert betrachtet werden',
-      body:
-        'In Praxen liegen Empfang, Behandlungsräume und Bereiche mit besonders schützenswerten '
-        + 'Unterlagen dicht beieinander. Häufig sollen nicht alle Beschäftigten überall hinein. '
-        + 'Das lässt sich über Gruppen sauber trennen.',
-    },
-  },
-  {
-    id: 'gewerbe',
-    title: 'Gewerbe',
-    description: 'Werkstatt, Lager, Produktion oder Handel.',
-  },
-  {
-    id: 'hausverwaltung',
-    title: 'Hausverwaltung',
-    description: 'Mehrparteienhaus oder Mietobjekt mit wechselnden Parteien.',
-    info: {
-      title: 'Besonderheit bei Mietobjekten',
-      body:
-        'Bei Mieterwechseln ist der Umgang mit Medien entscheidend: Elektronisch wird das alte '
-        + 'Medium gesperrt und ein neues ausgegeben, ohne Zylinder zu tauschen. Gemeinschaftstüren '
-        + 'wie Haus- und Kellereingang und die Wohnungstüren werden dabei getrennt betrachtet.',
-    },
-  },
-  {
-    id: 'mehrere-standorte',
-    title: 'Mehrere Standorte',
-    description: 'Ein Betrieb mit mehreren Liegenschaften oder Filialen.',
-    info: {
-      title: 'Mehrere Standorte gemeinsam verwalten',
-      body:
-        'Sollen Personen an mehreren Standorten mit demselben Medium hineinkommen, muss das von '
-        + 'Beginn an geplant werden. Nachträglich getrennte Anlagen zusammenzuführen ist deutlich '
-        + 'aufwendiger.',
-    },
-  },
-];
-
-/* ---------- 2 Umfang ----------------------------------------------------- */
-
-const TUEREN_INFO: InfoHint = {
-  title: 'Was zählt als Tür?',
-  body:
-    'Gezählt wird jede Tür, die später ein Medium erkennen soll — Hauseingang, Nebeneingang, '
-    + 'Büro, Technik- und Lagerraum. Türen, die mechanisch bleiben sollen, zählen hier nicht mit; '
-    + 'die erfassen wir in Abfrage 7.',
-};
-
-const NUTZER_INFO: InfoHint = {
-  title: 'Wer zählt als Nutzer?',
-  body:
-    'Jede Person, die eine eigene Berechtigung erhält — also ein eigenes Medium oder einen '
-    + 'eigenen PIN. Ein gemeinsamer Code für eine ganze Gruppe zählt als eine Berechtigung, ist '
-    + 'aber bei Personalwechsel weniger flexibel.',
-};
-
-const TUEREN: Choice[] = [
-  { id: '1', title: 'Eine Tür' },
-  { id: '2-5', title: '2 bis 5 Türen' },
-  { id: '6-15', title: '6 bis 15 Türen' },
-  { id: '16-40', title: '16 bis 40 Türen' },
-  { id: 'mehr-40', title: 'Mehr als 40 Türen' },
-  { id: 'unklar', title: 'Noch nicht bekannt' },
-];
-
-const NUTZER: Choice[] = [
-  { id: 'bis-5', title: 'Bis 5 Personen' },
-  { id: '6-20', title: '6 bis 20 Personen' },
-  { id: '21-50', title: '21 bis 50 Personen' },
-  { id: '51-200', title: '51 bis 200 Personen' },
-  { id: 'mehr-200', title: 'Mehr als 200 Personen' },
-  { id: 'unklar', title: 'Noch nicht bekannt' },
-];
-
-/* ---------- 2b Erweiterbarkeit ------------------------------------------- */
-
-const ERWEITERUNG_INFO: InfoHint = {
-  title: 'Warum wir nach später fragen',
-  body:
-    'Wie viele Türen und Nutzer ein System verwalten kann, hängt von seiner Auslegung ab. '
-    + 'Wer spätere Ergänzungen früh nennt, bekommt eine Anlage, die mitwachsen kann, statt sie '
-    + 'später umbauen zu müssen.',
-};
-
-const ERWEITERUNG: Choice[] = [
-  { id: 'keine', title: 'Nein, der Umfang bleibt so' },
-  { id: 'tueren', title: 'Ja, weitere Türen' },
-  { id: 'nutzer', title: 'Ja, weitere Nutzer' },
-  { id: 'beides', title: 'Ja, weitere Türen und Nutzer' },
-  { id: 'unklar', title: 'Noch nicht absehbar' },
-];
-
-/** Nur bei einem klaren Ja fragt der Konfigurator nach dem ungefähren Zuwachs. */
-export function fragtZuwachs(erweiterung: string): boolean {
-  return ['tueren', 'nutzer', 'beides'].includes(erweiterung);
-}
-
-/* ---------- 3 Identmedium ------------------------------------------------ */
-
-const MEDIEN: Choice[] = [
-  {
-    id: 'karte',
-    title: 'Zutrittskarte',
-    description: 'Karte im Scheckkartenformat, passt ins Portemonnaie.',
-    info: {
-      title: 'Zutrittskarte',
-      body:
-        'Unabhängig von Strom und Mobilfunk, für alle Nutzergruppen gleich bedienbar und einfach '
-        + 'zu beschriften. Eine Karte kann verloren gehen — sie wird dann gesperrt und ersetzt.',
-    },
-  },
-  {
-    id: 'transponder',
-    title: 'Transponder oder Schlüsselanhänger',
-    description: 'Kleines Medium am Schlüsselbund.',
-    info: {
-      title: 'Transponder',
-      body:
-        'Funktioniert wie die Karte, ist aber robuster und bleibt am Schlüsselbund. Sinnvoll, wenn '
-        + 'zusätzlich noch mechanische Schlüssel mitgeführt werden.',
-    },
-  },
-  {
-    id: 'smartphone',
-    title: 'Smartphone und App',
-    description: 'Berechtigung auf dem Mobiltelefon.',
-    info: {
-      title: 'Smartphone',
-      body:
-        'Spart die Übergabe eines Gegenstands und ist für kurzfristige Berechtigungen praktisch. '
-        + 'Setzt voraus, dass alle Beteiligten ein geeignetes Gerät besitzen und es nutzen wollen. '
-        + 'Wird deshalb meist zusätzlich zu Karte oder Transponder geführt.',
-    },
-  },
-  {
-    id: 'pin',
-    title: 'PIN-Code an einer Tastatur',
-    description: 'Zutritt über eine Zahlenkombination.',
-    info: {
-      title: 'PIN-Code',
-      body:
-        'Es muss nichts mitgeführt werden. Dafür muss der Code vertraulich bleiben: Wird er '
-        + 'weitergegeben, lässt sich später nicht mehr nachvollziehen, wer ihn kennt. Codes je '
-        + 'Person oder Gruppe zu vergeben, erleichtert den Wechsel.',
-    },
-  },
-  {
-    id: 'offen',
-    title: 'Noch offen — bitte beraten',
-    description: 'Wir schlagen ein passendes Medium vor.',
-  },
-];
-
-/* ---------- 4 Verwaltung ------------------------------------------------- */
-
-const VERWALTUNG: Choice[] = [
-  {
-    id: 'lokal',
-    title: 'Lokal verwaltet',
-    description: 'Änderungen werden direkt an der Tür eingespielt.',
-    info: {
-      title: 'Lokal verwaltete Systeme',
-      body:
-        'Berechtigungen werden mit einem Programmiergerät oder einem Mastermedium an die jeweilige '
-        + 'Tür gebracht. Vorteil: unabhängig von Netz und laufender Verbindung, technisch einfach. '
-        + 'Nachteil: Bei jeder Änderung muss jemand zu den betroffenen Türen gehen — bei vielen '
-        + 'Türen wird das aufwendig.',
-    },
-  },
-  {
-    id: 'online',
-    title: 'Online verwaltet',
-    description: 'Änderungen und Sperren wirken ohne Gang zur Tür.',
-    info: {
-      title: 'Online verwaltete Systeme',
-      body:
-        'Die Türen sind mit einer Verwaltungsstelle verbunden. Vorteil: Sperren wirken unmittelbar, '
-        + 'Änderungen sind auch bei vielen Türen schnell erledigt. Nachteil: Es braucht eine '
-        + 'Verbindung und eine laufende Betreuung des Systems.',
-    },
-  },
-  {
-    id: 'offen',
-    title: 'Noch offen — bitte beraten',
-    description: 'Wir empfehlen anhand von Türanzahl und Änderungsrhythmus.',
-  },
-];
-
-/* ---------- 5 Berechtigungen --------------------------------------------- */
-
-const BERECHTIGUNGEN: Choice[] = [
-  {
-    id: 'zeitlich-begrenzt',
-    title: 'Zeitlich begrenzte Berechtigungen',
-    description: 'Gültig ab einem Datum und bis zu einem Datum.',
-    info: {
-      title: 'Zeitlich begrenzt',
-      body:
-        'Die Berechtigung läuft von selbst ab — etwa für Handwerk, Reinigung oder befristete '
-        + 'Verträge. So bleiben keine alten Berechtigungen unbemerkt bestehen.',
-    },
-  },
-  {
-    id: 'gruppen',
-    title: 'Berechtigungsgruppen',
-    description: 'Rechte werden an der Gruppe gepflegt, nicht je Person.',
-    info: {
-      title: 'Gruppen statt Einzelrechte',
-      body:
-        'Personen mit gleichen Aufgaben werden zusammengefasst — etwa Verwaltung, Werkstatt, '
-        + 'Reinigung. Neue Personen übernehmen die Rechte ihrer Gruppe, Änderungen wirken auf alle '
-        + 'Mitglieder. Ab etwa zehn Nutzern spart das spürbar Aufwand.',
-    },
-  },
-  {
-    id: 'wochentage',
-    title: 'Berechtigungen nach Wochentag',
-    description: 'Zutritt nur an bestimmten Tagen.',
-    info: {
-      title: 'Nach Wochentag',
-      body:
-        'Zum Beispiel Reinigung nur dienstags und donnerstags. Feiertage und Ausnahmen sind je '
-        + 'nach System gesondert zu pflegen — das klären wir vor der Einrichtung.',
-    },
-  },
-  {
-    id: 'uhrzeiten',
-    title: 'Berechtigungen nach Uhrzeit',
-    description: 'Zutritt nur innerhalb bestimmter Zeitfenster.',
-    info: {
-      title: 'Nach Uhrzeit',
-      body:
-        'Ein Medium öffnet nur innerhalb des hinterlegten Zeitfensters, etwa werktags zwischen '
-        + 'Öffnung und Schließung. Zeitfenster können je Tür und je Gruppe unterschiedlich sein.',
-    },
-  },
-  {
-    id: 'keine',
-    title: 'Keine Einschränkungen nötig',
-    description: 'Alle berechtigten Personen dürfen jederzeit überall hinein.',
-  },
-];
-
-/* ---------- 6 Standorte -------------------------------------------------- */
-
-const STANDORTE: Choice[] = [
-  {
-    id: 'ein-objekt',
-    title: 'Ein Objekt',
-    description: 'Alle Türen befinden sich an einer Adresse.',
-  },
-  {
-    id: 'mehrere',
-    title: 'Mehrere Liegenschaften',
-    description: 'Türen verteilen sich auf mehrere Adressen.',
-    info: {
-      title: 'Mehrere Liegenschaften',
-      body:
-        'Wichtig ist die Frage, ob dieselben Personen an mehreren Standorten hineinkommen sollen. '
-        + 'Ist das der Fall, wird die Anlage von Beginn an gemeinsam aufgebaut. Sollen die '
-        + 'Standorte getrennt bleiben, planen wir sie als eigenständige Einheiten.',
-    },
-  },
-];
-
-/* ---------- 7 Integration ------------------------------------------------ */
-
-const INTEGRATION: Choice[] = [
-  {
-    id: 'ja',
-    title: 'Ja, vorhandene mechanische Anlage einbinden',
-    description: 'Mechanik bleibt teilweise bestehen und wird mitgeplant.',
-    info: {
-      title: 'Was Einbindung bedeutet',
-      body:
-        'Elektronisch werden nur die Türen ausgestattet, an denen sich der Nutzerkreis ändert. '
-        + 'Alle übrigen Türen bleiben mechanisch. Beide Teile werden gemeinsam geplant, damit die '
-        + 'Übersicht stimmig bleibt und Personen nicht doppelt ausgestattet werden müssen.',
-    },
-  },
-  {
-    id: 'nein',
-    title: 'Nein, rein elektronische Lösung',
-    description: 'Die betroffenen Türen werden vollständig elektronisch ausgestattet.',
-  },
-  {
-    id: 'unklar',
-    title: 'Noch unklar',
-    description: 'Wir sehen uns den Bestand an und schlagen etwas vor.',
-  },
-];
-
-/* ---------- 8 Service ---------------------------------------------------- */
-
-const SERVICE: Choice[] = [
-  {
-    id: 'montage',
-    title: 'Montage vor Ort',
-    description: 'Einbau der Zylinder, Beschläge und Leser durch uns.',
-    info: {
-      title: 'Montage',
-      body:
-        'Wir bauen die Komponenten ein und prüfen, ob die Türen sauber schließen. Bei Brand- und '
-        + 'Fluchttüren gelten besondere Anforderungen an die Ausführung; das sehen wir uns vorab an.',
-    },
-  },
-  {
-    id: 'einrichtung',
-    title: 'Einrichtung des Systems',
-    description: 'Anlegen von Nutzern, Gruppen, Türen und Zeitfenstern.',
-    info: {
-      title: 'Einrichtung',
-      body:
-        'Wir legen die Struktur gemeinsam mit Ihnen an: welche Gruppen es gibt, welche Türen dazu '
-        + 'gehören und welche Zeitfenster gelten. Danach übergeben wir die Verwaltung an Sie.',
-    },
-  },
-  {
-    id: 'einweisung',
-    title: 'Einweisung vor Ort',
-    description: 'Wir zeigen der verantwortlichen Person die Bedienung.',
-    info: {
-      title: 'Einweisung',
-      body:
-        'Die Person, die später Medien ausgibt und sperrt, sollte den Ablauf einmal selbst '
-        + 'durchgeführt haben — Medium anlegen, Rechte vergeben, Medium sperren, Ersatz ausgeben.',
-    },
-  },
-  {
-    id: 'keine',
-    title: 'Kein Service nötig',
-    description: 'Einbau und Einrichtung übernehmen Sie selbst.',
-  },
-];
-
-/* ---------- Schritte ----------------------------------------------------- */
 
 const STEPS: FlowStep[] = [
   {
@@ -405,13 +89,13 @@ const STEPS: FlowStep[] = [
     id: 'umfang',
     short: 'Umfang',
     title: '2. Wie groß ist der Umfang?',
-    hint: 'Anzahl der Türen und der Personen, die eine Berechtigung erhalten sollen.',
+    hint: 'Gebäude, Etagen, Türen und die Personen, die eine Berechtigung erhalten sollen.',
   },
   {
     id: 'medien',
-    short: 'Medium',
-    title: '3. Womit soll geöffnet werden?',
-    hint: 'Mehrfachauswahl möglich — daraus wird eine Kombination mehrerer Medien.',
+    short: 'Lösung',
+    title: '3. Welche Lösung wünschen Sie?',
+    hint: 'Mehrfachauswahl möglich. Wenn Sie unsicher sind, wählen Sie „Noch offen“.',
   },
   {
     id: 'verwaltung',
@@ -421,9 +105,9 @@ const STEPS: FlowStep[] = [
   },
   {
     id: 'berechtigungen',
-    short: 'Rechte',
-    title: '5. Welche Berechtigungen brauchen Sie?',
-    hint: 'Mehrfachauswahl möglich. Was Sie hier nicht brauchen, lassen Sie weg.',
+    short: 'Nutzung',
+    title: '5. Wer soll welche Tür öffnen können?',
+    hint: 'Mitarbeitende, Gäste und Gruppen getrennt, dazu unterschiedliche Rechte und Zeiten.',
   },
   {
     id: 'standorte',
@@ -433,21 +117,27 @@ const STEPS: FlowStep[] = [
   },
   {
     id: 'integration',
-    short: 'Integration',
-    title: '7. Soll vorhandene Mechanik eingebunden werden?',
-    hint: 'In vielen Objekten bleibt ein Teil der Türen bewusst mechanisch.',
+    short: 'Bestand',
+    title: '7. Was ist schon vorhanden?',
+    hint: 'Vorhandene Anlagen, Beschläge, Leser und Medien. In vielen Objekten bleibt ein Teil der Türen bewusst mechanisch.',
+  },
+  {
+    id: 'tueren',
+    short: 'Türen',
+    title: '8. Gibt es besondere Türen?',
+    hint: 'Eingänge, Tore, Flucht- und Brandschutztüren brauchen eine eigene Prüfung.',
   },
   {
     id: 'service',
-    short: 'Service',
-    title: '8. Welchen Service wünschen Sie?',
-    hint: 'Mehrfachauswahl möglich.',
+    short: 'Ablauf',
+    title: '9. Wie soll das Projekt ablaufen?',
+    hint: 'Planungsstand, gewünschter Termin und welchen Service Sie wünschen.',
   },
   {
     id: 'unterlagen',
     short: 'Unterlagen',
-    title: '9. Grundriss und Fotos hochladen',
-    hint: 'Freiwillig, aber hilfreich: Mit Grundriss und Fotos der Türen können wir die Türsituation genauer einschätzen.',
+    title: '10. Grundriss und Unterlagen hochladen',
+    hint: 'Freiwillig, aber hilfreich: Mit Grundriss und Unterlagen können wir die Türsituation genauer einschätzen.',
   },
   {
     id: 'zusammenfassung',
@@ -457,243 +147,68 @@ const STEPS: FlowStep[] = [
   },
 ];
 
-/* ---------- Daten -------------------------------------------------------- */
-
-export interface ZutrittData {
-  objekt: string;
-  tueren: string;
-  nutzer: string;
-  umfangNotiz: string;
-  /** Spätere Erweiterung (FA-17-18): ob Türen oder Nutzer hinzukommen sollen. */
-  erweiterung: string;
-  /** Ungefährer Zuwachs, freiwillig. */
-  erweiterungUmfang: string;
-  medien: string[];
-  verwaltung: string;
-  berechtigungen: string[];
-  standorte: string;
-  standorteNotiz: string;
-  integration: string;
-  integrationNotiz: string;
-  service: string[];
-  serviceNotiz: string;
-  anrede: string;
-  vorname: string;
-  nachname: string;
-  firma: string;
-  email: string;
-  telefon: string;
-  plz: string;
-  ort: string;
-  nachricht: string;
-}
-
-export const INITIAL: ZutrittData = {
-  objekt: '',
-  tueren: '',
-  nutzer: '',
-  umfangNotiz: '',
-  erweiterung: '',
-  erweiterungUmfang: '',
-  medien: [],
-  verwaltung: '',
-  berechtigungen: [],
-  standorte: '',
-  standorteNotiz: '',
-  integration: '',
-  integrationNotiz: '',
-  service: [],
-  serviceNotiz: '',
-  anrede: '',
-  vorname: '',
-  nachname: '',
-  firma: '',
-  email: '',
-  telefon: '',
-  plz: '',
-  ort: '',
-  nachricht: '',
-};
-
-/** Auswahlmöglichkeiten, die jede andere Auswahl ausschließen. */
-const EXCLUSIVE = new Set(['offen', 'keine']);
-
-function toggleMulti(current: string[], value: string): string[] {
-  if (EXCLUSIVE.has(value)) {
-    return current.includes(value) ? [] : [value];
-  }
-  const withoutExclusive = current.filter((id) => !EXCLUSIVE.has(id));
-  return withoutExclusive.includes(value)
-    ? withoutExclusive.filter((id) => id !== value)
-    : [...withoutExclusive, value];
-}
-
-function labelOf(choices: Choice[], id: string): string {
-  return choices.find((c) => c.id === id)?.title ?? 'Keine Angabe';
-}
-
-function labelsOf(choices: Choice[], ids: string[]): string {
-  if (ids.length === 0) return 'Keine Angabe';
-  return ids.map((id) => labelOf(choices, id)).join(', ');
-}
-
-function optionalRow(label: string, value: string) {
-  const trimmed = value.trim();
-  return trimmed ? [{ label, value: trimmed }] : [];
-}
-
-/** Nutzlast des Vorgangs: abhängige Felder nur, wenn ihre Frage gestellt wurde. */
-export function buildPayload(data: ZutrittData): ZutrittData {
-  return fragtZuwachs(data.erweiterung) ? { ...data } : { ...data, erweiterungUmfang: '' };
-}
-
-/** Anzahl der gewählten Dateien im Schritt „Unterlagen“ (FA-27-10). */
-export interface ZutrittDateien {
-  grundriss: number;
-  fotos: number;
-}
-
-const KEINE_DATEIEN: ZutrittDateien = { grundriss: 0, fotos: 0 };
-
-function dateienText(anzahl: number, ohne: string): string {
-  if (anzahl <= 0) return ohne;
-  return anzahl === 1 ? '1 Datei' : `${anzahl} Dateien`;
-}
-
-/** Die acht Abfragen und die Unterlagen als strukturierte Zusammenfassung. */
-export function buildAnswerSummary(data: ZutrittData, dateien: ZutrittDateien = KEINE_DATEIEN): SummarySection[] {
-  return [
-    {
-      title: '1. Objekt',
-      rows: [{ label: 'Art des Objekts', value: labelOf(OBJEKT, data.objekt) }],
-    },
-    {
-      title: '2. Umfang',
-      rows: [
-        { label: 'Anzahl Türen', value: labelOf(TUEREN, data.tueren) },
-        { label: 'Anzahl Nutzer', value: labelOf(NUTZER, data.nutzer) },
-        ...optionalRow('Ergänzung', data.umfangNotiz),
-        { label: 'Spätere Erweiterung', value: labelOf(ERWEITERUNG, data.erweiterung) },
-        ...(fragtZuwachs(data.erweiterung)
-          ? optionalRow('Ungefährer Zuwachs', data.erweiterungUmfang)
-          : []),
-      ],
-    },
-    {
-      title: '3. Identmedium',
-      rows: [{ label: 'Gewünschte Medien', value: labelsOf(MEDIEN, data.medien) }],
-    },
-    {
-      title: '4. Verwaltung',
-      rows: [{ label: 'Verwaltungsart', value: labelOf(VERWALTUNG, data.verwaltung) }],
-    },
-    {
-      title: '5. Berechtigungen',
-      rows: [{ label: 'Gewünschte Steuerung', value: labelsOf(BERECHTIGUNGEN, data.berechtigungen) }],
-    },
-    {
-      title: '6. Standorte',
-      rows: [
-        { label: 'Verteilung', value: labelOf(STANDORTE, data.standorte) },
-        ...optionalRow('Ergänzung', data.standorteNotiz),
-      ],
-    },
-    {
-      title: '7. Integration',
-      rows: [
-        { label: 'Vorhandene Mechanik', value: labelOf(INTEGRATION, data.integration) },
-        ...optionalRow('Angaben zum Bestand', data.integrationNotiz),
-      ],
-    },
-    {
-      title: '8. Service',
-      rows: [
-        { label: 'Gewünschte Leistungen', value: labelsOf(SERVICE, data.service) },
-        ...optionalRow('Ergänzung', data.serviceNotiz),
-      ],
-    },
-    {
-      title: '9. Unterlagen',
-      rows: [
-        { label: 'Grundriss', value: dateienText(dateien.grundriss, 'Nicht hochgeladen') },
-        { label: 'Fotos von Türen und Bestand', value: dateienText(dateien.fotos, 'Nicht hochgeladen') },
-      ],
-    },
-  ];
-}
-
 /**
- * Dateien für das Absenden: Grundriss als `grundriss`, Fotos als `objektfoto`. Ohne Steckplatz wie im
- * Sicherheitscheck; was gespeichert wird, ordnet der Server über Kennung und Einmal-Schlüssel zu.
+ * Dateien für das Absenden: Grundriss als `grundriss`, Fotos als `objektfoto`, weitere Unterlagen als `dokument`.
+ * Ohne Steckplatz wie im Sicherheitscheck; was gespeichert wird, ordnet der Server über Kennung und Einmal-Schlüssel zu.
  */
-export function zutrittUploads(grundrisse: PickedFile[], fotos: PickedFile[]): Array<Omit<UploadRef, 'id' | 'uploadedAt'>> {
+export function zutrittUploads(
+  grundrisse: PickedFile[],
+  fotos: PickedFile[],
+  dokumente: PickedFile[] = [],
+): Array<Omit<UploadRef, 'id' | 'uploadedAt'>> {
   return [
     ...grundrisse.map((file) => alsUpload(file, 'grundriss')),
     ...fotos.map((file) => alsUpload(file, 'objektfoto')),
+    ...dokumente.map((file) => alsUpload(file, 'dokument')),
   ];
 }
 
-function buildContactSummary(data: ZutrittData): SummarySection {
-  const name = [data.anrede, data.vorname, data.nachname].filter(Boolean).join(' ').trim();
-  return {
-    title: 'Kontakt',
-    rows: [
-      { label: 'Name', value: name || 'Keine Angabe' },
-      ...optionalRow('Firma', data.firma),
-      { label: 'E-Mail', value: data.email.trim() },
-      { label: 'Telefon', value: data.telefon.trim() },
-      ...optionalRow('Ort', [data.plz.trim(), data.ort.trim()].filter(Boolean).join(' ')),
-      ...optionalRow('Nachricht', data.nachricht),
-    ],
-  };
+/** Auswahl als Kartenliste: Einfach- oder Mehrfachauswahl mit sichtbarer Frage. */
+function Auswahl({
+  frage,
+  name,
+  choices,
+  gewaehlt,
+  onSelect,
+  multiple = false,
+  spalten = false,
+  sichtbar = true,
+  hinweis,
+}: {
+  frage: string;
+  name: string;
+  choices: Choice[];
+  gewaehlt: string | string[];
+  onSelect: (value: string) => void;
+  multiple?: boolean;
+  spalten?: boolean;
+  /** Frage sichtbar (Standard) oder nur für Hilfsmittel, wenn die Schrittüberschrift sie schon stellt. */
+  sichtbar?: boolean;
+  hinweis?: string;
+}) {
+  return (
+    <fieldset>
+      <legend className={sichtbar ? 'mb-3 text-small font-bold text-foreground' : 'sr-only'}>{frage}</legend>
+      {hinweis && <p className="-mt-1 mb-3 text-small text-foreground-muted">{hinweis}</p>}
+      <div className={spalten ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3'}>
+        {choices.map((choice) => (
+          <OptionCard
+            key={choice.id}
+            name={name}
+            value={choice.id}
+            checked={Array.isArray(gewaehlt) ? gewaehlt.includes(choice.id) : gewaehlt === choice.id}
+            onSelect={onSelect}
+            title={choice.title}
+            description={choice.description}
+            info={choice.info}
+            multiple={multiple}
+          />
+        ))}
+      </div>
+    </fieldset>
+  );
 }
 
-function isEmail(value: string): boolean {
-  const trimmed = value.trim();
-  return trimmed.length > 4 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
-}
-
-export function validate(data: ZutrittData, stepId: string): boolean {
-  switch (stepId) {
-    case 'objekt':
-      return data.objekt !== '';
-    case 'umfang':
-      return data.tueren !== '' && data.nutzer !== '' && data.erweiterung !== '';
-    case 'medien':
-      return data.medien.length > 0;
-    case 'verwaltung':
-      return data.verwaltung !== '';
-    case 'berechtigungen':
-      return data.berechtigungen.length > 0;
-    case 'standorte':
-      return data.standorte !== '';
-    case 'integration':
-      return data.integration !== '';
-    case 'service':
-      return data.service.length > 0;
-    case 'zusammenfassung':
-      return (
-        data.vorname.trim().length > 1
-        && data.nachname.trim().length > 1
-        && isEmail(data.email)
-        && data.telefon.trim().length > 4
-      );
-    default:
-      return true;
-  }
-}
-
-const BLOCKED_HINTS: Record<string, string> = {
-  objekt: 'Bitte wählen Sie eine Objektart aus.',
-  umfang: 'Bitte wählen Sie je einen Bereich für Türen und Nutzer und sagen Sie, ob später etwas hinzukommt.',
-  medien: 'Bitte wählen Sie mindestens ein Medium aus.',
-  verwaltung: 'Bitte wählen Sie eine Verwaltungsart aus.',
-  berechtigungen: 'Bitte wählen Sie mindestens einen Punkt aus.',
-  standorte: 'Bitte geben Sie an, ob es um ein oder mehrere Objekte geht.',
-  integration: 'Bitte geben Sie an, ob vorhandene Mechanik eingebunden werden soll.',
-  service: 'Bitte wählen Sie mindestens einen Punkt aus.',
-  zusammenfassung: 'Bitte ergänzen Sie Name, E-Mail-Adresse und Telefonnummer.',
-};
 
 interface SubmitState {
   reference: string;
@@ -711,6 +226,8 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
   // Dateien liegen nur im Browser-Zustand; die Rückfrage vor dem Verlassen nennt sie (mitDateien).
   const [grundrisse, setGrundrisse] = useState<PickedFile[]>([]);
   const [fotos, setFotos] = useState<PickedFile[]>([]);
+  // Weitere vorhandene Unterlagen wie Türlisten, Ausschreibung oder Pläne (B28-OBJEKT-01).
+  const [dokumente, setDokumente] = useState<PickedFile[]>([]);
 
   const flow = useFlow<ZutrittData>({
     id: FLOW_ID,
@@ -728,13 +245,15 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
 
   // Mehrfachauswahl: ausschließende Optionen wie "noch offen" leeren die übrigen.
   const toggle = useCallback(
-    (key: 'medien' | 'berechtigungen' | 'service', value: string) => {
-      set(key, toggleMulti(data[key], value));
+    (key: MehrfachFeld, value: string) => {
+      set(key, toggleMulti(data[key] ?? [], value));
     },
     [data, set],
   );
 
-  const answerSummary = buildAnswerSummary(data, { grundriss: grundrisse.length, fotos: fotos.length });
+  // Dieselbe Zusammenfassung baut der Server beim Absenden aus den geprüften Angaben (B28-OBJEKT-01).
+  const gesendet = buildPayload(data);
+  const answerSummary = buildAnswerSummary(gesendet, { grundriss: grundrisse.length, fotos: fotos.length, dokumente: dokumente.length });
 
   async function handleSubmit() {
     setSubmitting(true);
@@ -757,13 +276,14 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
           company: data.firma.trim() || undefined,
           email: data.email.trim(),
           phone: data.telefon.trim(),
+          street: data.strasse.trim() || undefined,
           postalCode: data.plz.trim() || undefined,
           city: data.ort.trim() || undefined,
           country: 'Deutschland',
         },
-        payload: { ...buildPayload(data) },
-        summary: [...answerSummary, buildContactSummary(data)],
-        uploads: zutrittUploads(grundrisse, fotos),
+        payload: { quelle: ZUTRITT_QUELLE, ...gesendet },
+        summary: [...answerSummary, buildContactSummary(gesendet)],
+        uploads: zutrittUploads(grundrisse, fotos, dokumente),
       });
     } catch {
       setSubmitting(false);
@@ -800,7 +320,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
           reference={result.reference}
           notices={result.notices}
           schritte={SCHRITTE_ZUTRITT}
-          summary={[...answerSummary, buildContactSummary(data)]}
+          summary={[...answerSummary, buildContactSummary(gesendet)]}
           zurueck={{ href: '/elektronische-zutrittsloesungen', label: 'Zurück zur Übersicht' }}
         />
       </div>
@@ -809,45 +329,67 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
 
   /* ---------- Ablauf ----------------------------------------------------- */
 
+  const schritt = flow.step?.id ?? '';
+
   return (
     <FlowShell
       schutz={schutz}
       abschlussHinweis={<AnfrageHinweis />}
       flow={flow}
       title="Zutrittskonfigurator"
-      submitLabel="Projekt absenden"
+      submitLabel="Kostenlos anfragen"
       onSubmit={handleSubmit}
       submitting={submitting}
-      blockedHint={BLOCKED_HINTS[flow.step?.id ?? '']}
-      ungesichert={grundrisse.length > 0 || fotos.length > 0}
+      blockedHint={BLOCKED_HINTS[schritt]}
+      ungesichert={grundrisse.length > 0 || fotos.length > 0 || dokumente.length > 0}
       mitDateien
     >
       {error && <AbsendeFehler fehler={error} hilfe={hilfe} titel="Übermittlung nicht möglich" />}
 
       {/* 1 Objekt */}
-      {flow.step?.id === 'objekt' && (
-        <fieldset>
-          <legend className="sr-only">Art des Objekts</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {OBJEKT.map((choice) => (
-              <OptionCard
-                key={choice.id}
-                name="objekt"
-                value={choice.id}
-                checked={data.objekt === choice.id}
-                onSelect={(value) => set('objekt', value)}
-                title={choice.title}
-                description={choice.description}
-                info={choice.info}
-              />
-            ))}
-          </div>
-        </fieldset>
+      {schritt === 'objekt' && (
+        <div className="space-y-6">
+          <Auswahl
+            frage="Art des Objekts"
+            sichtbar={false}
+            name="objekt"
+            choices={OBJEKT}
+            gewaehlt={data.objekt}
+            onSelect={(value) => (value === 'anderes' ? set('objekt', value) : flow.update({ objekt: value, objektAnders: '' }))}
+            spalten
+          />
+          {data.objekt === 'anderes' && (
+            <Field label="Welches Gebäude?" required hint="Zum Beispiel Schule, Vereinsheim oder Wohnheim.">
+              {({ id, describedBy }) => (
+                <TextInput
+                  id={id}
+                  aria-describedby={describedBy}
+                  value={data.objektAnders ?? ''}
+                  maxLength={200}
+                  onChange={(event) => set('objektAnders', event.target.value)}
+                />
+              )}
+            </Field>
+          )}
+        </div>
       )}
 
       {/* 2 Umfang */}
-      {flow.step?.id === 'umfang' && (
+      {schritt === 'umfang' && (
         <div className="space-y-8">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Anzahl Gebäude" required>
+              {({ id }) => (
+                <QuantityInput id={id} label="Anzahl Gebäude" value={data.gebaeude ?? 1} min={1} max={500} onChange={(value) => set('gebaeude', value)} />
+              )}
+            </Field>
+            <Field label="Anzahl Etagen" required hint="Im größten Gebäude, mit Keller und Tiefgarage.">
+              {({ id }) => (
+                <QuantityInput id={id} label="Anzahl Etagen" value={data.etagen ?? 1} min={1} max={200} onChange={(value) => set('etagen', value)} />
+              )}
+            </Field>
+          </div>
+
           <fieldset>
             <legend className="mb-3 flex items-center gap-2 text-small font-bold text-foreground">
               Wie viele Türen sollen elektronisch werden?
@@ -895,6 +437,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                 id={id}
                 aria-describedby={describedBy}
                 value={data.umfangNotiz}
+                maxLength={2000}
                 onChange={(event) => set('umfangNotiz', event.target.value)}
                 placeholder="Ihre Ergänzung"
               />
@@ -934,6 +477,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                   id={id}
                   aria-describedby={describedBy}
                   value={data.erweiterungUmfang}
+                  maxLength={300}
                   onChange={(event) => set('erweiterungUmfang', event.target.value)}
                 />
               )}
@@ -942,106 +486,131 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
         </div>
       )}
 
-      {/* 3 Identmedium */}
-      {flow.step?.id === 'medien' && (
-        <fieldset>
-          <legend className="sr-only">Gewünschte Identmedien</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {MEDIEN.map((choice) => (
-              <OptionCard
-                key={choice.id}
-                name="medien"
-                value={choice.id}
-                checked={data.medien.includes(choice.id)}
-                onSelect={(value) => toggle('medien', value)}
-                title={choice.title}
-                description={choice.description}
-                info={choice.info}
-                multiple
-              />
-            ))}
+      {/* 3 Gewünschte Lösung: Medium und Bausteine */}
+      {schritt === 'medien' && (
+        <div className="space-y-8">
+          <div>
+            <Auswahl
+              frage="Womit soll geöffnet werden?"
+              name="medien"
+              choices={MEDIEN}
+              gewaehlt={data.medien}
+              onSelect={(value) => toggle('medien', value)}
+              multiple
+              spalten
+            />
+            <p className="mt-4 text-small text-foreground-subtle">
+              Werden mehrere Medien gewählt, führen wir sie in derselben Anlage. In der Praxis ist die
+              Kombination aus einem festen Medium und PIN häufig.
+            </p>
           </div>
-          <p className="mt-4 text-small text-foreground-subtle">
-            Werden mehrere Medien gewählt, führen wir sie in derselben Anlage. In der Praxis ist die
-            Kombination aus einem festen Medium und PIN häufig.
-          </p>
-        </fieldset>
+          <Auswahl
+            frage="Welche Bausteine wünschen Sie?"
+            hinweis="Freiwillig, Mehrfachauswahl möglich. Was an welcher Tür passt, klären wir mit Ihnen."
+            name="loesung"
+            choices={LOESUNG}
+            gewaehlt={data.loesung ?? []}
+            onSelect={(value) => toggle('loesung', value)}
+            multiple
+            spalten
+          />
+        </div>
       )}
 
       {/* 4 Verwaltung */}
-      {flow.step?.id === 'verwaltung' && (
-        <fieldset>
-          <legend className="sr-only">Verwaltungsart</legend>
-          <div className="grid gap-3">
-            {VERWALTUNG.map((choice) => (
-              <OptionCard
-                key={choice.id}
-                name="verwaltung"
-                value={choice.id}
-                checked={data.verwaltung === choice.id}
-                onSelect={(value) => set('verwaltung', value)}
-                title={choice.title}
-                description={choice.description}
-                info={choice.info}
-              />
-            ))}
-          </div>
-        </fieldset>
+      {schritt === 'verwaltung' && (
+        <Auswahl
+          frage="Verwaltungsart"
+          sichtbar={false}
+          name="verwaltung"
+          choices={VERWALTUNG}
+          gewaehlt={data.verwaltung}
+          onSelect={(value) => set('verwaltung', value)}
+        />
       )}
 
       {/* Technische Fragen ohne Fachwissen: Telefon und Rückruf (FA-QA-02). Für „weiß nicht“ steht je Frage
           „offen“ oder „noch nicht bekannt“ bereit. */}
-      {(flow.step?.id === 'medien' || flow.step?.id === 'verwaltung' || flow.step?.id === 'integration') && (
+      {(schritt === 'medien' || schritt === 'verwaltung' || schritt === 'integration') && (
         <HilfeBlock
           hilfe={hilfe}
           stelle="technik"
-          satz="Wählen Sie „Noch offen“ oder „Noch unklar“, wenn Sie es nicht wissen. Wir beraten Sie gern am Telefon."
+          satz="Wählen Sie „Noch offen“, „Weiß ich nicht“ oder „Noch unklar“, wenn Sie es nicht wissen. Wir beraten Sie gern am Telefon."
           className="mt-8"
         />
       )}
 
-      {/* 5 Berechtigungen */}
-      {flow.step?.id === 'berechtigungen' && (
-        <fieldset>
-          <legend className="sr-only">Gewünschte Berechtigungssteuerung</legend>
-          <div className="grid gap-3">
-            {BERECHTIGUNGEN.map((choice) => (
-              <OptionCard
-                key={choice.id}
-                name="berechtigungen"
-                value={choice.id}
-                checked={data.berechtigungen.includes(choice.id)}
-                onSelect={(value) => toggle('berechtigungen', value)}
-                title={choice.title}
-                description={choice.description}
-                info={choice.info}
-                multiple
-              />
-            ))}
+      {/* 5 Nutzung und Berechtigungen */}
+      {schritt === 'berechtigungen' && (
+        <div className="space-y-8">
+          <div>
+            <p className="max-w-measure text-small text-foreground-muted">
+              Freiwillig, nur Ziffern. Mitarbeitende und Gäste getrennt, denn sie bekommen meist andere
+              Rechte: Gäste etwa nur ihr Zimmer und freigegebene Gemeinschaftsbereiche.
+            </p>
+            <div className="mt-4 grid gap-5 sm:grid-cols-3">
+              {([
+                ['mitarbeitende', 'Mitarbeitende', 'z. B. 25'],
+                ['gaeste', 'Gäste oder Besucher', 'z. B. 80'],
+                ['gruppen', 'Gruppen mit eigenen Rechten', 'z. B. 4'],
+              ] as const).map(([feld, label, beispiel]) => (
+                <Field key={feld} label={label}>
+                  {({ id, describedBy }) => (
+                    <TextInput
+                      id={id}
+                      aria-describedby={describedBy}
+                      inputMode="numeric"
+                      autoComplete="off"
+                      value={data[feld] ?? ''}
+                      placeholder={beispiel}
+                      onChange={(event) => set(feld, nurZiffern(event.target.value))}
+                    />
+                  )}
+                </Field>
+              ))}
+            </div>
           </div>
-        </fieldset>
+
+          <Auswahl
+            frage="Wie sollen die Berechtigungen gesteuert werden?"
+            hinweis="Mehrfachauswahl möglich. Was Sie hier nicht brauchen, lassen Sie weg."
+            name="berechtigungen"
+            choices={BERECHTIGUNGEN}
+            gewaehlt={data.berechtigungen}
+            onSelect={(value) => toggle('berechtigungen', value)}
+            multiple
+          />
+
+          <Field
+            label="Wer soll wann welche Türen öffnen?"
+            hint="Freiwillig. Zum Beispiel: Gäste nur ihr Zimmer und den Frühstücksraum, Reinigung werktags 6 bis 10 Uhr, Haustechnik überall."
+          >
+            {({ id, describedBy }) => (
+              <TextArea
+                id={id}
+                aria-describedby={describedBy}
+                value={data.berechtigungenNotiz ?? ''}
+                maxLength={2000}
+                onChange={(event) => set('berechtigungenNotiz', event.target.value)}
+                placeholder="Ihre Beschreibung"
+              />
+            )}
+          </Field>
+        </div>
       )}
 
       {/* 6 Standorte */}
-      {flow.step?.id === 'standorte' && (
+      {schritt === 'standorte' && (
         <div className="space-y-6">
-          <fieldset>
-            <legend className="sr-only">Verteilung der Türen</legend>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {STANDORTE.map((choice) => (
-                <OptionCard
-                  key={choice.id}
-                  name="standorte"
-                  value={choice.id}
-                  checked={data.standorte === choice.id}
-                  onSelect={(value) => set('standorte', value)}
-                  title={choice.title}
-                  description={choice.description}
-                  info={choice.info}
-                />
-              ))}
-            </div>
-          </fieldset>
+          <Auswahl
+            frage="Verteilung der Türen"
+            sichtbar={false}
+            name="standorte"
+            choices={STANDORTE}
+            gewaehlt={data.standorte}
+            onSelect={(value) => set('standorte', value)}
+            spalten
+          />
 
           {data.standorte === 'mehrere' && (
             <Field
@@ -1053,6 +622,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                   id={id}
                   aria-describedby={describedBy}
                   value={data.standorteNotiz}
+                  maxLength={2000}
                   onChange={(event) => set('standorteNotiz', event.target.value)}
                   placeholder="Ihre Angaben zu den Standorten"
                 />
@@ -1062,26 +632,42 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
         </div>
       )}
 
-      {/* 7 Integration */}
-      {flow.step?.id === 'integration' && (
-        <div className="space-y-6">
-          <fieldset>
-            <legend className="sr-only">Einbindung vorhandener Mechanik</legend>
-            <div className="grid gap-3">
-              {INTEGRATION.map((choice) => (
-                <OptionCard
-                  key={choice.id}
-                  name="integration"
-                  value={choice.id}
-                  checked={data.integration === choice.id}
-                  onSelect={(value) => set('integration', value)}
-                  title={choice.title}
-                  description={choice.description}
-                  info={choice.info}
-                />
-              ))}
-            </div>
-          </fieldset>
+      {/* 7 Vorhandene Technik */}
+      {schritt === 'integration' && (
+        <div className="space-y-8">
+          <Auswahl
+            frage="Was ist am Objekt schon vorhanden?"
+            hinweis="Mehrfachauswahl möglich."
+            name="vorhandeneTechnik"
+            choices={VORHANDEN}
+            gewaehlt={data.vorhandeneTechnik ?? []}
+            onSelect={(value) => toggle('vorhandeneTechnik', value)}
+            multiple
+            spalten
+          />
+
+          <Field
+            label="Bekannte Hersteller und Produkte"
+            hint="Freiwillig. Zum Beispiel Produkte von BKS oder die Bezeichnung auf Zylindern, Beschlägen, Lesern oder Karten."
+          >
+            {({ id, describedBy }) => (
+              <TextInput
+                id={id}
+                aria-describedby={describedBy}
+                value={data.bekannteProdukte ?? ''}
+                maxLength={500}
+                onChange={(event) => set('bekannteProdukte', event.target.value)}
+              />
+            )}
+          </Field>
+
+          <Auswahl
+            frage="Soll vorhandene Mechanik eingebunden werden?"
+            name="integration"
+            choices={INTEGRATION}
+            gewaehlt={data.integration}
+            onSelect={(value) => (value === 'nein' ? flow.update({ integration: value, integrationNotiz: '' }) : set('integration', value))}
+          />
 
           {data.integration !== 'nein' && (
             <Field
@@ -1093,6 +679,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                   id={id}
                   aria-describedby={describedBy}
                   value={data.integrationNotiz}
+                  maxLength={2000}
                   onChange={(event) => set('integrationNotiz', event.target.value)}
                   placeholder="Ihre Angaben zum Bestand"
                 />
@@ -1113,27 +700,99 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
         </div>
       )}
 
-      {/* 8 Service */}
-      {flow.step?.id === 'service' && (
-        <div className="space-y-6">
-          <fieldset>
-            <legend className="sr-only">Gewünschte Serviceleistungen</legend>
-            <div className="grid gap-3">
-              {SERVICE.map((choice) => (
-                <OptionCard
-                  key={choice.id}
-                  name="service"
-                  value={choice.id}
-                  checked={data.service.includes(choice.id)}
-                  onSelect={(value) => toggle('service', value)}
-                  title={choice.title}
-                  description={choice.description}
-                  info={choice.info}
-                  multiple
-                />
-              ))}
-            </div>
-          </fieldset>
+      {/* 8 Besondere Türen, mit Fotos */}
+      {schritt === 'tueren' && (
+        <div className="space-y-8">
+          <Auswahl
+            frage="Welche besonderen Türen gibt es?"
+            hinweis="Mehrfachauswahl möglich."
+            name="besondereTueren"
+            choices={BESONDERE_TUEREN}
+            gewaehlt={data.besondereTueren ?? []}
+            onSelect={(value) => toggle('besondereTueren', value)}
+            multiple
+            spalten
+          />
+
+          <Field
+            label="Hinweise zu diesen Türen"
+            hint="Freiwillig. Zum Beispiel: Tor mit Funkantrieb, Notausgang mit Panikstange, Serverraum nur für zwei Personen."
+          >
+            {({ id, describedBy }) => (
+              <TextArea
+                id={id}
+                aria-describedby={describedBy}
+                value={data.tuerenNotiz ?? ''}
+                maxLength={2000}
+                onChange={(event) => set('tuerenNotiz', event.target.value)}
+                placeholder="Ihre Hinweise"
+              />
+            )}
+          </Field>
+
+          <PhotoUpload
+            category="objektfoto"
+            id="zutritt-fotos"
+            label="Fotos von Türen und Bestand"
+            description={`Die Türen, die elektronisch werden sollen, und vorhandene Schlösser, Zylinder oder Leser. Freiwillig. Wir bewahren Fotos ${retention.objectPhotos} Tage auf.`}
+            example={{
+              motif: 'Beispielfoto: ganze Tür mit Schloss und Beschlag, gut ausgeleuchtet',
+              ratio: '4/3',
+            }}
+            files={fotos}
+            onChange={setFotos}
+            multiple
+            maxFiles={6}
+          />
+        </div>
+      )}
+
+      {/* 9 Projektablauf und Service */}
+      {schritt === 'service' && (
+        <div className="space-y-8">
+          <Auswahl
+            frage="Wie weit ist Ihre Planung?"
+            name="planungsstand"
+            choices={PLANUNGSSTAND}
+            gewaehlt={data.planungsstand ?? ''}
+            onSelect={(value) => set('planungsstand', value)}
+            spalten
+          />
+
+          <Auswahl
+            frage="Wann soll die Anlage fertig sein?"
+            hinweis="Ihre Wunschvorstellung. Den machbaren Zeitplan stimmen wir danach mit Ihnen ab."
+            name="wunschzeitraum"
+            choices={WUNSCHZEITRAUM}
+            gewaehlt={data.wunschzeitraum ?? ''}
+            onSelect={(value) => set('wunschzeitraum', value)}
+            spalten
+          />
+
+          <Field
+            label="Gewünschter Termin"
+            hint="Freiwillig, falls schon bekannt. Zum Beispiel: Eröffnung am 1. April, Umbau ab Juni."
+          >
+            {({ id, describedBy }) => (
+              <TextInput
+                id={id}
+                aria-describedby={describedBy}
+                value={data.wunschtermin ?? ''}
+                maxLength={200}
+                onChange={(event) => set('wunschtermin', event.target.value)}
+              />
+            )}
+          </Field>
+
+          <Auswahl
+            frage="Welchen Service und welche Montage brauchen Sie?"
+            hinweis="Mehrfachauswahl möglich."
+            name="service"
+            choices={SERVICE}
+            gewaehlt={data.service}
+            onSelect={(value) => toggle('service', value)}
+            multiple
+          />
 
           <Field
             label="Wünsche zur Terminlage oder zum Ablauf"
@@ -1144,6 +803,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                 id={id}
                 aria-describedby={describedBy}
                 value={data.serviceNotiz}
+                maxLength={2000}
                 onChange={(event) => set('serviceNotiz', event.target.value)}
                 placeholder="Ihre Ergänzung"
               />
@@ -1152,8 +812,8 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
         </div>
       )}
 
-      {/* 9 Unterlagen (FA-27-10): freiwillig, „Weiter“ geht auch ohne Datei */}
-      {flow.step?.id === 'unterlagen' && (
+      {/* 10 Unterlagen (FA-27-10): freiwillig, „Weiter“ geht auch ohne Datei */}
+      {schritt === 'unterlagen' && (
         <div className="space-y-8">
           <PhotoUpload
             category="grundriss"
@@ -1172,19 +832,24 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
           />
 
           <PhotoUpload
-            category="objektfoto"
-            id="zutritt-fotos"
-            label="Fotos von Türen und Bestand"
-            description={`Die Türen, die elektronisch werden sollen, und vorhandene Schlösser, Zylinder oder Leser. Wir bewahren Fotos ${retention.objectPhotos} Tage auf.`}
+            category="dokument"
+            id="zutritt-unterlagen"
+            label="Weitere Unterlagen"
+            description="Zum Beispiel Türliste, Ausschreibung, Leistungsverzeichnis oder vorhandene Pläne, als Foto oder PDF."
             example={{
-              motif: 'Beispielfoto: ganze Tür mit Schloss und Beschlag, gut ausgeleuchtet',
+              motif: 'Beispiel: Türliste als Tabelle mit Raum, Tür und gewünschter Ausstattung',
               ratio: '4/3',
             }}
-            files={fotos}
-            onChange={setFotos}
+            files={dokumente}
+            onChange={setDokumente}
             multiple
             maxFiles={6}
+            allowDocuments
           />
+
+          <p className="text-small text-foreground-muted">
+            Fotos der Türen laden Sie im Schritt „Türen“ hoch ({fotos.length === 1 ? '1 Foto' : `${fotos.length} Fotos`} gewählt).
+          </p>
 
           <Alert tone="info" title="Hochladen ist freiwillig">
             Ohne Unterlagen geht es auch weiter. Wir klären die offenen Punkte dann telefonisch oder
@@ -1194,8 +859,8 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
         </div>
       )}
 
-      {/* 10 Zusammenfassung und Kontakt */}
-      {flow.step?.id === 'zusammenfassung' && (
+      {/* 11 Zusammenfassung und Kontakt */}
+      {schritt === 'zusammenfassung' && (
         <div className="space-y-8">
           <section className="border-t border-border pt-6">
             <h3 className="text-title-sm font-semibold text-foreground">Ihre Angaben</h3>
@@ -1207,6 +872,9 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
 
           <section className="border-t border-border pt-6">
             <h3 className="text-title-sm font-semibold text-foreground">Wie erreichen wir Sie?</h3>
+            <p className="mt-1 text-small text-foreground-muted">
+              Für ein Angebot brauchen wir Ihre vollständige Anschrift.
+            </p>
 
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
               <Field label="Anrede">
@@ -1300,7 +968,19 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                 )}
               </Field>
 
-              <Field label="Postleitzahl">
+              <Field label="Straße und Hausnummer" required className="sm:col-span-2">
+                {({ id, describedBy }) => (
+                  <TextInput
+                    id={id}
+                    aria-describedby={describedBy}
+                    autoComplete="street-address"
+                    value={data.strasse ?? ''}
+                    onChange={(event) => set('strasse', event.target.value)}
+                  />
+                )}
+              </Field>
+
+              <Field label="Postleitzahl" required>
                 {({ id, describedBy }) => (
                   <TextInput
                     id={id}
@@ -1313,7 +993,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                 )}
               </Field>
 
-              <Field label="Ort">
+              <Field label="Ort" required>
                 {({ id, describedBy }) => (
                   <TextInput
                     id={id}
@@ -1321,6 +1001,23 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                     autoComplete="address-level2"
                     value={data.ort}
                     onChange={(event) => set('ort', event.target.value)}
+                  />
+                )}
+              </Field>
+
+              <Field
+                label="Anschrift des Objekts"
+                hint="Freiwillig, nur wenn das Objekt woanders liegt als Ihre Anschrift."
+                className="sm:col-span-2"
+              >
+                {({ id, describedBy }) => (
+                  <TextInput
+                    id={id}
+                    aria-describedby={describedBy}
+                    autoComplete="off"
+                    value={data.objektAdresse ?? ''}
+                    maxLength={300}
+                    onChange={(event) => set('objektAdresse', event.target.value)}
                   />
                 )}
               </Field>
@@ -1336,6 +1033,7 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
                   id={id}
                   aria-describedby={describedBy}
                   value={data.nachricht}
+                  maxLength={4000}
                   onChange={(event) => set('nachricht', event.target.value)}
                   placeholder="Ihre Nachricht"
                 />

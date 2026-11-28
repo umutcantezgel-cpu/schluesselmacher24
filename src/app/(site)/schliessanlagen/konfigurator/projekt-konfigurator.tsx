@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { submitRecord } from '@/lib/actions/records';
 import { formatNumber } from '@/lib/format';
-import type { ContactDetails, InfoHint, SummarySection, UploadRef } from '@/lib/types';
+import type { ContactDetails, InfoHint, UploadRef } from '@/lib/types';
 import { aktionMelden } from '@/lib/statistik';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
@@ -28,19 +28,49 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphPlus } from '@/components/visual/glyphen/plus';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { SCHRITTE_SCHLIESSANLAGE } from '@/lib/wege/naechste-schritte-listen';
+import {
+  CROSS_KEY_LABELS,
+  CUSTOMER_TYPES,
+  DESIRED_SYSTEM_LABELS,
+  HORIZON_LABELS,
+  INITIAL,
+  INSTALLATION_LABELS,
+  CONSULTATION_LABELS,
+  MASTER_LABELS,
+  OBJEKTARTEN,
+  SCHLIESSANLAGE_QUELLE,
+  SYSTEM_NAMES,
+  TIMEFRAME_LABELS,
+  buildPayloadBase,
+  buildSummary,
+  gesperrtHinweis,
+  isStepRelevant,
+  recommend,
+  tuerName,
+  validateStep,
+  type DateiName,
+  type DoorEntry,
+  type DoorTypeOption,
+  type GroupEntry,
+  type KeyEntry,
+  type ProjectData,
+} from '@/lib/projektanfrage/schliessanlage';
 
 /* ==========================================================================
-   Datenmodell des Konfigurators
+   Datenmodell, Prüfung und Zusammenfassung stehen in `src/lib/projektanfrage/schliessanlage.ts`: Dieselben
+   Regeln prüft der Server beim Absenden, und er baut die Zusammenfassung selbst (B28-OBJEKT-01).
    ========================================================================== */
 
-/** Zylinderbauform aus der Datenschicht — ohne Preisangaben. */
-export interface DoorTypeOption {
-  id: string;
-  label: string;
-  description: string;
-  measureLabels: { a: string; b?: string };
-  info: InfoHint;
-}
+export {
+  CUSTOMER_TYPES,
+  INITIAL,
+  buildPayloadBase,
+  buildSummary,
+  gesperrtHinweis,
+  recommend,
+  validateStep,
+} from '@/lib/projektanfrage/schliessanlage';
+export type { DoorTypeOption, ProjectData, Recommendation } from '@/lib/projektanfrage/schliessanlage';
 
 export interface ProjektKonfiguratorProps {
   doorTypes: DoorTypeOption[];
@@ -49,156 +79,7 @@ export interface ProjektKonfiguratorProps {
   hilfe?: HilfeKontakt;
 }
 
-interface DoorEntry {
-  uid: string;
-  label: string;
-  type: string;
-  measureA: string;
-  measureB: string;
-  qty: number;
-  note: string;
-}
-
-interface GroupEntry {
-  uid: string;
-  name: string;
-  doors: string;
-  people: number;
-}
-
-interface KeyEntry {
-  uid: string;
-  holder: string;
-  count: number;
-}
-
-export interface ProjectData {
-  /* 1 Kundentyp */
-  customerType:
-    | ''
-    | 'privat'
-    | 'unternehmen'
-    | 'hausverwaltung'
-    | 'oeffentlich'
-    | 'mehrere-liegenschaften'
-    | 'organisation';
-  organisation: string;
-
-  /* 2 Objekt */
-  buildings: number;
-  properties: number;
-  areas: number;
-  lockPoints: number;
-  objectNote: string;
-  /** Nur bei der Zielgruppe „Mehrere Liegenschaften“: Schlüssel über mehrere Liegenschaften hinweg. */
-  crossPropertyKeys: '' | 'ja' | 'nein' | 'unklar';
-
-  /* 3 Nutzer */
-  userCount: number;
-  keyHolders: number;
-  rolesNote: string;
-  differentRights: '' | 'ja' | 'nein';
-
-  /* 4 Bestehende Anlage */
-  hasExisting: '' | 'ja' | 'nein' | 'unbekannt';
-  existingManufacturer: string;
-  existingSystem: string;
-  securityCard: '' | 'ja' | 'nein' | 'unbekannt';
-  /** Gewünschtes System für die neue Anlage (Erg. Leitfaden §1: ABUS und BKS) — ohne Preis. */
-  desiredSystem: '' | 'abus' | 'bks' | 'offen';
-
-  /* 5 Erweiterung */
-  expandDoors: boolean;
-  expandUsers: boolean;
-  expandProperties: boolean;
-  expansionHorizon: '' | 'keine' | 'absehbar' | 'wahrscheinlich' | 'offen';
-  expansionNote: string;
-
-  /* 6 Türen */
-  doors: DoorEntry[];
-
-  /* 7 Berechtigungen */
-  masterKeyWanted: '' | 'ja' | 'nein' | 'unklar';
-  groups: GroupEntry[];
-  hierarchyNote: string;
-
-  /* 8 Schlüssel */
-  keys: KeyEntry[];
-  keyNote: string;
-
-  /* 10 Service */
-  installation: '' | 'ja' | 'nein' | 'unklar';
-  consultation: '' | 'werkstatt' | 'vor-ort' | 'telefon' | 'schriftlich';
-  timeframe: '' | 'sofort' | 'naechste-monate' | 'laufendes-jahr' | 'offen';
-  budget: string;
-  serviceNote: string;
-
-  /* Abschluss */
-  contact: ContactDetails;
-  consent: boolean;
-}
-
 const FLOW_ID = 'schliessanlagen-projekt';
-
-export const INITIAL: ProjectData = {
-  customerType: '',
-  organisation: '',
-
-  buildings: 1,
-  properties: 1,
-  areas: 1,
-  lockPoints: 1,
-  objectNote: '',
-  crossPropertyKeys: '',
-
-  userCount: 1,
-  keyHolders: 1,
-  rolesNote: '',
-  differentRights: '',
-
-  hasExisting: '',
-  existingManufacturer: '',
-  existingSystem: '',
-  securityCard: '',
-  desiredSystem: '',
-
-  expandDoors: false,
-  expandUsers: false,
-  expandProperties: false,
-  expansionHorizon: '',
-  expansionNote: '',
-
-  doors: [
-    { uid: 'tuer-1', label: '', type: '', measureA: '', measureB: '', qty: 1, note: '' },
-  ],
-
-  masterKeyWanted: '',
-  groups: [{ uid: 'gruppe-1', name: '', doors: '', people: 1 }],
-  hierarchyNote: '',
-
-  keys: [{ uid: 'schluessel-1', holder: '', count: 1 }],
-  keyNote: '',
-
-  installation: '',
-  consultation: '',
-  timeframe: '',
-  budget: '',
-  serviceNote: '',
-
-  contact: {
-    salutation: '',
-    firstName: '',
-    lastName: '',
-    company: '',
-    email: '',
-    phone: '',
-    street: '',
-    postalCode: '',
-    city: '',
-    country: 'Deutschland',
-  },
-  consent: false,
-};
 
 const STEPS: FlowStep[] = [
   {
@@ -268,475 +149,6 @@ const STEPS: FlowStep[] = [
     hint: 'Bitte prüfen Sie Ihre Angaben, bevor Sie das Projekt absenden.',
   },
 ];
-
-/* ==========================================================================
-   Beschriftungen und Ableitungen
-   ========================================================================== */
-
-/** Nutzlast des Vorgangs: übergreifende Schlüssel nur bei mehreren Liegenschaften. */
-export function buildPayloadBase(d: ProjectData): ProjectData {
-  return d.customerType === 'mehrere-liegenschaften' ? { ...d } : { ...d, crossPropertyKeys: '' };
-}
-
-export const CUSTOMER_TYPES: { value: ProjectData['customerType']; title: string; body: string }[] = [
-  {
-    value: 'privat',
-    title: 'Privat',
-    body: 'Eigenes Haus oder eigene Wohnung, meist mit Keller, Garage oder Gartentor.',
-  },
-  {
-    // Gespeicherter Wert bleibt „unternehmen“, damit ältere Vorgänge gültig bleiben.
-    value: 'unternehmen',
-    title: 'Gewerbe',
-    body: 'Unternehmen, Betrieb, Büro, Praxis, Werkstatt, Handel oder Lager.',
-  },
-  {
-    value: 'hausverwaltung',
-    title: 'Hausverwaltung',
-    body: 'Verwaltung von Wohn- oder Gewerbeobjekten mit mehreren Parteien.',
-  },
-  {
-    value: 'oeffentlich',
-    title: 'Öffentliche Einrichtung',
-    body: 'Verwaltung, Schule, Einrichtung mit Publikumsverkehr.',
-  },
-  {
-    value: 'mehrere-liegenschaften',
-    title: 'Mehrere Liegenschaften',
-    body: 'Mehrere Grundstücke oder Standorte, die eine gemeinsame Anlage bekommen sollen.',
-  },
-  {
-    value: 'organisation',
-    title: 'Sonstige Organisation',
-    body: 'Verein, Genossenschaft, Stiftung oder etwas anderes.',
-  },
-];
-
-const CUSTOMER_LABELS: Record<string, string> = Object.fromEntries(
-  CUSTOMER_TYPES.map((t) => [t.value, t.title]),
-);
-
-const CROSS_KEY_LABELS: Record<string, string> = {
-  ja: 'Ja, einzelne Schlüssel sollen mehrere Liegenschaften öffnen',
-  nein: 'Nein, jede Liegenschaft bleibt für sich',
-  unklar: 'Noch nicht entschieden',
-};
-
-const EXISTING_LABELS: Record<string, string> = {
-  ja: 'Ja, eine Anlage ist vorhanden',
-  nein: 'Nein, wir fangen neu an',
-  unbekannt: 'Unbekannt',
-};
-
-const CARD_LABELS: Record<string, string> = {
-  ja: 'Sicherungskarte liegt vor',
-  nein: 'Keine Sicherungskarte vorhanden',
-  unbekannt: 'Nicht bekannt',
-};
-
-const DESIRED_SYSTEM_LABELS: Record<string, string> = {
-  abus: 'ABUS',
-  bks: 'BKS',
-  offen: 'Noch offen – Beratung gewünscht',
-};
-
-const HORIZON_LABELS: Record<string, string> = {
-  keine: 'Keine Erweiterung vorgesehen',
-  absehbar: 'Erweiterung ist bereits absehbar',
-  wahrscheinlich: 'Erweiterung ist wahrscheinlich',
-  offen: 'Noch offen',
-};
-
-const MASTER_LABELS: Record<string, string> = {
-  ja: 'Ja, ein übergeordneter Schlüssel ist gewünscht',
-  nein: 'Nein, keinen Schlüssel über alle Türen',
-  unklar: 'Noch nicht entschieden',
-};
-
-const INSTALLATION_LABELS: Record<string, string> = {
-  ja: 'Montage durch uns gewünscht',
-  nein: 'Montage übernehmen wir selbst',
-  unklar: 'Noch offen',
-};
-
-const CONSULTATION_LABELS: Record<string, string> = {
-  werkstatt: 'Beratungstermin im Betrieb',
-  'vor-ort': 'Beratungstermin im Objekt',
-  telefon: 'Telefonische Beratung',
-  schriftlich: 'Zunächst nur schriftlich',
-};
-
-const TIMEFRAME_LABELS: Record<string, string> = {
-  sofort: 'So bald wie möglich',
-  'naechste-monate': 'In den nächsten Monaten',
-  'laufendes-jahr': 'Im laufenden Jahr',
-  offen: 'Zeitraum noch offen',
-};
-
-const SYSTEM_NAMES = {
-  gleichschliessung: 'Gleichschließung',
-  z: 'Zentralschlossanlage (Z)',
-  hs: 'Hauptschlüsselanlage (HS)',
-  ghs: 'Generalhauptschlüsselanlage (GHS)',
-} as const;
-
-export interface Recommendation {
-  system: string;
-  reasons: string[];
-}
-
-/**
- * Einordnung aus den Angaben — ausdrücklich ein Vorschlag.
- * Jede Regel nennt den Grund, damit die Empfehlung nachvollziehbar bleibt.
- */
-export function recommend(d: ProjectData): Recommendation {
-  const reasons: string[] = [];
-  let system: string;
-
-  if (d.differentRights === 'nein') {
-    system = SYSTEM_NAMES.gleichschliessung;
-    reasons.push('Alle Schlüssel sollen alle Türen öffnen — es sind keine Ebenen nötig.');
-  } else if (d.masterKeyWanted === 'nein') {
-    system = SYSTEM_NAMES.z;
-    reasons.push('Unterschiedliche Personen sollen unterschiedliche Türen öffnen.');
-    reasons.push('Ein Schlüssel über alle Türen ist ausdrücklich nicht gewünscht.');
-  } else if (d.buildings > 1 || d.properties > 1 || d.groups.length >= 4) {
-    system = SYSTEM_NAMES.ghs;
-    if (d.buildings > 1) reasons.push(`Sie haben ${formatNumber(d.buildings)} Gebäude angegeben.`);
-    if (d.properties > 1) {
-      reasons.push(`Sie haben ${formatNumber(d.properties)} Liegenschaften angegeben.`);
-    }
-    if (d.groups.length >= 4) {
-      reasons.push(`Sie haben ${formatNumber(d.groups.length)} Berechtigungsgruppen angelegt.`);
-    }
-    reasons.push('Für mehrere Ebenen über mehrere Einheiten ist eine übergeordnete Stufe sinnvoll.');
-  } else {
-    system = SYSTEM_NAMES.hs;
-    reasons.push('Die Nutzer sollen nur ihre eigenen Türen öffnen.');
-    reasons.push('Zusätzlich soll ein Schlüssel alle Türen der Anlage öffnen.');
-  }
-
-  if (d.customerType === 'mehrere-liegenschaften' && d.crossPropertyKeys === 'ja') {
-    reasons.push('Einzelne Schlüssel sollen über mehrere Liegenschaften hinweg schließen.');
-  }
-
-  if (d.masterKeyWanted === 'unklar') {
-    reasons.push(
-      'Ob es einen übergeordneten Schlüssel geben soll, ist noch offen — das klären wir im Gespräch.',
-    );
-  }
-
-  if (d.expandDoors || d.expandUsers || d.expandProperties) {
-    reasons.push('Sie rechnen mit Ergänzungen — wir halten dafür Reserven im Schließplan frei.');
-  }
-
-  if (d.hasExisting === 'ja') {
-    reasons.push('Eine bestehende Anlage ist vorhanden. Wir prüfen zuerst, ob sie erweitert werden kann.');
-  }
-
-  return { system, reasons };
-}
-
-/* ==========================================================================
-   Prüfung und Relevanz der Schritte
-   ========================================================================== */
-
-function isFilled(value: string): boolean {
-  return value.trim().length > 0;
-}
-
-export function validateStep(d: ProjectData, stepId: string): boolean {
-  switch (stepId) {
-    case 'kundentyp':
-      return d.customerType !== '';
-    case 'objekt':
-      return (
-        d.buildings >= 1
-        && d.areas >= 1
-        && d.lockPoints >= 1
-        && d.properties >= 1
-        && (d.customerType !== 'mehrere-liegenschaften'
-          || (d.properties >= 2 && d.crossPropertyKeys !== ''))
-      );
-    case 'nutzer':
-      return d.userCount >= 1 && d.keyHolders >= 1 && d.differentRights !== '';
-    case 'bestand':
-      return (
-        d.hasExisting !== ''
-        && (d.hasExisting !== 'ja' || d.securityCard !== '')
-        && d.desiredSystem !== ''
-      );
-    case 'erweiterung':
-      return d.expansionHorizon !== '';
-    case 'tueren':
-      return d.doors.length > 0 && d.doors.every((door) => isFilled(door.label) && door.qty >= 1);
-    case 'berechtigungen':
-      return (
-        d.masterKeyWanted !== ''
-        && d.groups.length > 0
-        && d.groups.every((group) => isFilled(group.name) && isFilled(group.doors))
-      );
-    case 'schluessel':
-      return d.keys.length > 0 && d.keys.every((entry) => isFilled(entry.holder) && entry.count >= 1);
-    case 'dokumente':
-      return true;
-    case 'service':
-      return d.installation !== '' && d.consultation !== '' && d.timeframe !== '';
-    case 'abschluss':
-      return (
-        isFilled(d.contact.firstName)
-        && isFilled(d.contact.lastName)
-        && d.contact.email.includes('@')
-        && isFilled(d.contact.phone)
-        && d.consent
-      );
-    default:
-      return true;
-  }
-}
-
-/**
- * Was im Schritt noch fehlt, in einem Satz (FA-QA-02): Der gesperrte Knopf „Weiter“ nennt die Angaben,
- * die `validateStep` verlangt, statt nur auf die Sterne zu verweisen.
- */
-export function gesperrtHinweis(d: ProjectData, stepId: string): string {
-  switch (stepId) {
-    case 'kundentyp':
-      return 'Bitte wählen Sie, für wen wir die Anlage planen.';
-    case 'objekt':
-      return d.customerType === 'mehrere-liegenschaften'
-        ? 'Bitte geben Sie mindestens zwei Liegenschaften an und beantworten Sie, ob Schlüssel mehrere Liegenschaften öffnen sollen.'
-        : 'Bitte geben Sie Gebäude, Bereiche und Schließstellen an, jeweils mindestens 1.';
-    case 'nutzer':
-      return 'Bitte geben Sie Nutzer und Schlüsselinhaber an (mindestens 1) und beantworten Sie, ob unterschiedliche Personen unterschiedliche Türen öffnen sollen.';
-    case 'bestand':
-      return d.hasExisting === 'ja'
-        ? 'Bitte beantworten Sie die Frage nach der Sicherungskarte und wählen Sie ein System für die neue Anlage.'
-        : 'Bitte beantworten Sie, ob es schon eine Schließanlage gibt, und wählen Sie ein System für die neue Anlage.';
-    case 'erweiterung':
-      return 'Bitte wählen Sie, wie sicher die Erweiterung ist.';
-    case 'tueren':
-      return 'Bitte geben Sie jeder Tür eine Bezeichnung und eine Anzahl. Zylindertyp und Maß dürfen offen bleiben.';
-    case 'berechtigungen':
-      return 'Bitte beantworten Sie die Frage nach dem Hauptschlüssel und geben Sie jeder Gruppe einen Namen und ihre Türen.';
-    case 'schluessel':
-      return 'Bitte tragen Sie bei jedem Eintrag Person, Rolle oder Gruppe und die Anzahl Schlüssel ein.';
-    case 'service':
-      return 'Bitte beantworten Sie die Fragen nach Montage, Beratung und Zeitraum.';
-    case 'abschluss':
-      return 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus und stimmen Sie der Datenschutzerklärung zu.';
-    default:
-      return '';
-  }
-}
-
-/**
- * Blendet den Berechtigungsblock aus, wenn ohnehin jeder Schlüssel jede Tür
- * öffnen soll. Pflichtangaben werden dadurch nicht versteckt: Die Frage nach
- * unterschiedlichen Rechten steht einen Schritt vorher.
- */
-function isStepRelevant(d: ProjectData, stepId: string): boolean {
-  if (stepId === 'berechtigungen') return d.differentRights !== 'nein';
-  return true;
-}
-
-/* ==========================================================================
-   Zusammenfassung
-   ========================================================================== */
-
-function doorLine(door: DoorEntry, types: DoorTypeOption[]): string {
-  const type = types.find((t) => t.id === door.type);
-  const parts = [door.label.trim()];
-  parts.push(type ? type.label : 'Zylindertyp offen');
-  if (isFilled(door.measureA) || isFilled(door.measureB)) {
-    parts.push(`${door.measureA.trim() || '?'} / ${door.measureB.trim() || '?'} mm`);
-  } else {
-    parts.push('Maß noch nicht gemessen');
-  }
-  parts.push(`${formatNumber(door.qty)} Stück`);
-  if (isFilled(door.note)) parts.push(door.note.trim());
-  return parts.join(' · ');
-}
-
-export function buildSummary(
-  d: ProjectData,
-  types: DoorTypeOption[],
-  planFiles: PickedFile[],
-  docFiles: PickedFile[],
-  rec: Recommendation,
-): SummarySection[] {
-  const expansion = [
-    d.expandDoors ? 'weitere Türen' : null,
-    d.expandUsers ? 'weitere Nutzer' : null,
-    d.expandProperties ? 'weitere Immobilien' : null,
-  ].filter(Boolean) as string[];
-
-  const sections: SummarySection[] = [
-    {
-      title: '1. Kundentyp',
-      rows: [
-        { label: 'Art des Auftraggebers', value: CUSTOMER_LABELS[d.customerType] ?? 'Keine Angabe' },
-        { label: 'Organisation', value: isFilled(d.organisation) ? d.organisation.trim() : 'Keine Angabe' },
-        ...(d.customerType === 'mehrere-liegenschaften'
-          ? [
-            {
-              label: 'Übergreifende Schlüssel',
-              value: CROSS_KEY_LABELS[d.crossPropertyKeys] ?? 'Keine Angabe',
-            },
-          ]
-          : []),
-      ],
-    },
-    {
-      title: '2. Objekt',
-      rows: [
-        { label: 'Gebäude', value: formatNumber(d.buildings) },
-        { label: 'Liegenschaften', value: formatNumber(d.properties) },
-        { label: 'Bereiche', value: formatNumber(d.areas) },
-        { label: 'Schließstellen (geschätzt)', value: formatNumber(d.lockPoints) },
-        { label: 'Hinweise zum Objekt', value: isFilled(d.objectNote) ? d.objectNote.trim() : 'Keine' },
-      ],
-    },
-    {
-      title: '3. Nutzer',
-      rows: [
-        { label: 'Nutzer insgesamt', value: formatNumber(d.userCount) },
-        { label: 'Schlüsselinhaber', value: formatNumber(d.keyHolders) },
-        {
-          label: 'Rollen und Abteilungen',
-          value: isFilled(d.rolesNote) ? d.rolesNote.trim() : 'Keine Angabe',
-        },
-        {
-          label: 'Unterschiedliche Rechte',
-          value:
-            d.differentRights === 'ja'
-              ? 'Ja, nicht jeder soll jede Tür öffnen'
-              : 'Nein, alle Schlüssel öffnen alle Türen',
-        },
-      ],
-    },
-    {
-      title: '4. Bestehende Anlage',
-      rows: [
-        { label: 'Anlage vorhanden', value: EXISTING_LABELS[d.hasExisting] ?? 'Keine Angabe' },
-        {
-          label: 'Hersteller',
-          value: isFilled(d.existingManufacturer) ? d.existingManufacturer.trim() : 'Keine Angabe',
-        },
-        {
-          label: 'System oder Anlagennummer',
-          value: isFilled(d.existingSystem) ? d.existingSystem.trim() : 'Keine Angabe',
-        },
-        { label: 'Sicherungskarte', value: CARD_LABELS[d.securityCard] ?? 'Keine Angabe' },
-        {
-          label: 'Gewünschtes System (neue Anlage)',
-          value: DESIRED_SYSTEM_LABELS[d.desiredSystem] ?? 'Keine Angabe',
-        },
-        {
-          label: 'Fotos und Schließplan',
-          value: planFiles.length > 0 ? planFiles.map((f) => f.name).join(', ') : 'Keine Dateien',
-        },
-      ],
-    },
-    {
-      title: '5. Erweiterung',
-      rows: [
-        { label: 'Geplante Ergänzungen', value: expansion.length > 0 ? expansion.join(', ') : 'Keine' },
-        { label: 'Zeitliche Einschätzung', value: HORIZON_LABELS[d.expansionHorizon] ?? 'Keine Angabe' },
-        {
-          label: 'Hinweise zur Erweiterung',
-          value: isFilled(d.expansionNote) ? d.expansionNote.trim() : 'Keine',
-        },
-      ],
-    },
-    {
-      title: '6. Türen',
-      rows: d.doors.map((door, index) => ({
-        label: `Position ${index + 1}`,
-        value: doorLine(door, types),
-      })),
-    },
-  ];
-
-  if (d.differentRights !== 'nein') {
-    sections.push({
-      title: '7. Berechtigungen',
-      rows: [
-        { label: 'Übergeordneter Schlüssel', value: MASTER_LABELS[d.masterKeyWanted] ?? 'Keine Angabe' },
-        ...d.groups.map((group, index) => ({
-          label: `Gruppe ${index + 1}`,
-          value: `${group.name.trim()} · ${group.doors.trim()} · ${formatNumber(group.people)} Personen`,
-        })),
-        {
-          label: 'Rangfolge und Hierarchie',
-          value: isFilled(d.hierarchyNote) ? d.hierarchyNote.trim() : 'Keine Angabe',
-        },
-      ],
-    });
-  } else {
-    sections.push({
-      title: '7. Berechtigungen',
-      rows: [
-        {
-          label: 'Berechtigungsstufen',
-          value: 'Nicht erforderlich — alle Schlüssel sollen alle Türen öffnen.',
-        },
-      ],
-    });
-  }
-
-  sections.push(
-    {
-      title: '8. Schlüssel',
-      rows: [
-        ...d.keys.map((entry, index) => ({
-          label: `Schlüssel ${index + 1}`,
-          value: `${entry.holder.trim()} · ${formatNumber(entry.count)} Stück`,
-        })),
-        {
-          label: 'Schlüssel gesamt (geplant)',
-          value: formatNumber(d.keys.reduce((sum, entry) => sum + entry.count, 0)),
-        },
-        { label: 'Hinweise zu den Schlüsseln', value: isFilled(d.keyNote) ? d.keyNote.trim() : 'Keine' },
-      ],
-    },
-    {
-      title: '9. Unterlagen',
-      rows: [
-        {
-          label: 'Hochgeladene Dateien',
-          value: docFiles.length > 0 ? docFiles.map((f) => f.name).join(', ') : 'Keine Dateien',
-        },
-      ],
-    },
-    {
-      title: '10. Service',
-      rows: [
-        { label: 'Montage', value: INSTALLATION_LABELS[d.installation] ?? 'Keine Angabe' },
-        { label: 'Beratung', value: CONSULTATION_LABELS[d.consultation] ?? 'Keine Angabe' },
-        { label: 'Gewünschter Zeitraum', value: TIMEFRAME_LABELS[d.timeframe] ?? 'Keine Angabe' },
-        { label: 'Budgetrahmen', value: isFilled(d.budget) ? d.budget.trim() : 'Keine Angabe' },
-        {
-          label: 'Hinweise zum Service',
-          value: isFilled(d.serviceNote) ? d.serviceNote.trim() : 'Keine',
-        },
-      ],
-    },
-    {
-      title: 'Einordnung (Vorschlag)',
-      rows: [
-        { label: 'Vorgeschlagenes System', value: rec.system },
-        { label: 'Begründung', value: rec.reasons.join(' ') },
-        {
-          label: 'Verbindlichkeit',
-          value: 'Vorschlag aus den Angaben. Wird im Beratungsgespräch geprüft.',
-        },
-      ],
-    },
-  );
-
-  return sections;
-}
 
 /* ==========================================================================
    Kleine Bausteine
@@ -950,7 +362,9 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
   // Dateien bleiben bewusst außerhalb des Zwischenspeichers: Vorschauen aus
   // dem Browser lassen sich nach einem Neuladen nicht wiederherstellen.
   const [planFiles, setPlanFiles] = useState<PickedFile[]>([]);
-  const [docFiles, setDocFiles] = useState<PickedFile[]>([]);
+  // Unterlagen (B28-OBJEKT-01): Skizzen und Grundrisse getrennt von Fotos der Türen und Zylinder.
+  const [skizzen, setSkizzen] = useState<PickedFile[]>([]);
+  const [fotos, setFotos] = useState<PickedFile[]>([]);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -958,10 +372,14 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
 
   const d = flow.data;
   const recommendation = useMemo(() => recommend(d), [d]);
-  const summary = useMemo(
-    () => buildSummary(d, doorTypes, planFiles, docFiles, recommendation),
-    [d, doorTypes, planFiles, docFiles, recommendation],
-  );
+  // Dieselbe Zusammenfassung baut der Server beim Absenden aus den geprüften Angaben (B28-OBJEKT-01).
+  const summary = useMemo(() => {
+    const unterlagen: DateiName[] = [
+      ...skizzen.map((file) => ({ name: file.name, category: 'grundriss' as const })),
+      ...fotos.map((file) => ({ name: file.name, category: 'objektfoto' as const })),
+    ];
+    return buildSummary(buildPayloadBase(d), doorTypes, planFiles, unterlagen, recommendation);
+  }, [d, doorTypes, planFiles, skizzen, fotos, recommendation]);
 
   function setContact<K extends keyof ContactDetails>(key: K, value: ContactDetails[K]) {
     flow.update({ contact: { ...d.contact, [key]: value } });
@@ -983,7 +401,9 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
   }
 
   function removeDoor(uid: string) {
-    flow.update({ doors: d.doors.filter((door) => door.uid !== uid) });
+    // Die Tür verschwindet auch aus der Schließmatrix.
+    const access = Object.fromEntries(Object.entries(d.access ?? {}).map(([gruppe, ids]) => [gruppe, ids.filter((id) => id !== uid)]));
+    flow.update({ doors: d.doors.filter((door) => door.uid !== uid), access });
   }
 
   function addGroup() {
@@ -995,7 +415,25 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
   }
 
   function removeGroup(uid: string) {
-    flow.update({ groups: d.groups.filter((g) => g.uid !== uid) });
+    const access = { ...(d.access ?? {}) };
+    delete access[uid];
+    flow.update({ groups: d.groups.filter((g) => g.uid !== uid), access });
+  }
+
+  /** Schließmatrix: Diese Gruppe öffnet diese Tür (oder nicht mehr). */
+  function setAccess(groupUid: string, doorUid: string, oeffnet: boolean) {
+    const jetzt = (d.access ?? {})[groupUid] ?? [];
+    const neu = oeffnet ? [...new Set([...jetzt, doorUid])] : jetzt.filter((id) => id !== doorUid);
+    flow.update({ access: { ...(d.access ?? {}), [groupUid]: neu } });
+  }
+
+  /** Alle Türen der Liste für eine Gruppe setzen oder lösen. */
+  function setAllAccess(groupUid: string, oeffnet: boolean) {
+    flow.update({ access: { ...(d.access ?? {}), [groupUid]: oeffnet ? d.doors.map((door) => door.uid) : [] } });
+  }
+
+  function oeffnet(groupUid: string, doorUid: string): boolean {
+    return ((d.access ?? {})[groupUid] ?? []).includes(doorUid);
   }
 
   function addKey() {
@@ -1020,7 +458,8 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
 
     const uploads: Array<Omit<UploadRef, 'id' | 'uploadedAt'>> = [
       ...planFiles.map((file) => alsUpload(file, 'dokument')),
-      ...docFiles.map((file) => alsUpload(file, 'grundriss')),
+      ...skizzen.map((file) => alsUpload(file, 'grundriss')),
+      ...fotos.map((file) => alsUpload(file, 'objektfoto')),
     ];
 
     try {
@@ -1030,12 +469,8 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
         area: 'schliessanlagen',
         process: 'projektkonfigurator',
         contact: d.contact,
-        payload: {
-          ...buildPayloadBase(d),
-          gewuenschtesSystem: DESIRED_SYSTEM_LABELS[d.desiredSystem] ?? null,
-          empfehlung: recommendation.system,
-          empfehlungBegruendung: recommendation.reasons,
-        },
+        // Empfehlung, Bauformen und Zusammenfassung bildet der Server selbst (B28-OBJEKT-01).
+        payload: { quelle: SCHLIESSANLAGE_QUELLE, ...buildPayloadBase(d) },
         summary,
         uploads,
       });
@@ -1088,7 +523,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
       onSubmit={handleSubmit}
       submitting={submitting}
       blockedHint={gesperrtHinweis(d, stepId)}
-      ungesichert={planFiles.length > 0 || docFiles.length > 0}
+      ungesichert={planFiles.length > 0 || skizzen.length > 0 || fotos.length > 0}
       mitDateien
     >
       {error && <AbsendeFehler fehler={error} hilfe={hilfe} titel="Das Absenden hat nicht geklappt" />}
@@ -1129,6 +564,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.organisation}
+                maxLength={200}
                 onChange={(e) => flow.set('organisation', e.target.value)}
                 autoComplete="organization"
               />
@@ -1140,6 +576,54 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
       {/* 2 Objekt */}
       {stepId === 'objekt' && (
         <div className="grid gap-6">
+          <Question title="Um welches Objekt geht es?" required hint="Wählen Sie, was am besten passt.">
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {OBJEKTARTEN.map((option) => (
+                <OptionCard
+                  key={option.value}
+                  name="objektart"
+                  value={option.value}
+                  checked={d.objektart === option.value}
+                  onSelect={(value) => flow.set('objektart', value as ProjectData['objektart'])}
+                  title={option.title}
+                  description={option.body}
+                />
+              ))}
+            </div>
+          </Question>
+
+          {d.objektart === 'anderes' && (
+            <Field label="Welches Objekt?" required hint="Zum Beispiel Vereinsheim, Kirche oder Ferienanlage.">
+              {({ id, describedBy }) => (
+                <TextInput
+                  id={id}
+                  aria-describedby={describedBy}
+                  value={d.objektartAnders}
+                  maxLength={200}
+                  onChange={(e) => flow.set('objektartAnders', e.target.value)}
+                />
+              )}
+            </Field>
+          )}
+
+          <Field
+            label="Standort des Objekts"
+            required
+            hint="Postleitzahl und Ort genügen, gern mit Straße. Bei mehreren Standorten den wichtigsten oder alle."
+          >
+            {({ id, describedBy }) => (
+              <TextInput
+                id={id}
+                aria-describedby={describedBy}
+                value={d.standort}
+                maxLength={200}
+                placeholder="z. B. 35576 Wetzlar"
+                autoComplete="off"
+                onChange={(e) => flow.set('standort', e.target.value)}
+              />
+            )}
+          </Field>
+
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Anzahl Gebäude"
                     required>
@@ -1186,16 +670,29 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
               )}
             </Field>
 
+            <Field label="Anzahl Türen" required hint="Alle Türen, die zur Anlage gehören sollen. Eine Schätzung genügt.">
+              {({ id }) => (
+                <QuantityInput
+                  id={id}
+                  label="Anzahl Türen"
+                  value={d.doorCount ?? 1}
+                  min={1}
+                  max={2000}
+                  onChange={(value) => flow.set('doorCount', value)}
+                />
+              )}
+            </Field>
+
             <Field
-              label="Schließstellen insgesamt"
+              label="Zylinder und Schließstellen insgesamt"
               required
               info={HINT_LOCK_POINTS}
-              hint="Eine Schätzung genügt."
+              hint="Jeder Zylinder zählt, auch an Briefkasten, Tor oder Schrank. Eine Schätzung genügt."
             >
               {({ id }) => (
                 <QuantityInput
                   id={id}
-                  label="Anzahl Schließstellen"
+                  label="Anzahl Zylinder und Schließstellen"
                   value={d.lockPoints}
                   min={1}
                   max={2000}
@@ -1242,6 +739,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.objectNote}
+                maxLength={2000}
                 onChange={(e) => flow.set('objectNote', e.target.value)}
               />
             )}
@@ -1293,6 +791,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.rolesNote}
+                maxLength={2000}
                 onChange={(e) => flow.set('rolesNote', e.target.value)}
               />
             )}
@@ -1365,6 +864,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                       id={id}
                       aria-describedby={describedBy}
                       value={d.existingManufacturer}
+                      maxLength={200}
                       onChange={(e) => flow.set('existingManufacturer', e.target.value)}
                     />
                   )}
@@ -1379,6 +879,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                       id={id}
                       aria-describedby={describedBy}
                       value={d.existingSystem}
+                      maxLength={200}
                       onChange={(e) => flow.set('existingSystem', e.target.value)}
                     />
                   )}
@@ -1510,6 +1011,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.expansionNote}
+                maxLength={2000}
                 onChange={(e) => flow.set('expansionNote', e.target.value)}
               />
             )}
@@ -1546,6 +1048,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                         invalid={invalid}
                         value={door.label}
                         placeholder="z. B. Haustür"
+                        maxLength={120}
                         onChange={(e) => updateDoor(door.uid, { label: e.target.value })}
                       />
                     )}
@@ -1593,6 +1096,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                           inputMode="numeric"
                           value={door.measureA}
                           placeholder="z. B. 30"
+                          maxLength={12}
                           onChange={(e) => updateDoor(door.uid, { measureA: e.target.value })}
                         />
                       )}
@@ -1609,6 +1113,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                           inputMode="numeric"
                           value={door.measureB}
                           placeholder="z. B. 35"
+                          maxLength={12}
                           onChange={(e) => updateDoor(door.uid, { measureB: e.target.value })}
                         />
                       )}
@@ -1636,6 +1141,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                           id={id}
                           aria-describedby={describedBy}
                           value={door.note}
+                          maxLength={300}
                           onChange={(e) => updateDoor(door.uid, { note: e.target.value })}
                         />
                       )}
@@ -1680,9 +1186,10 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
               <h3 className="text-small font-semibold text-foreground">Berechtigungsgruppen</h3>
               <InfoTip hint={HINT_GROUPS} />
             </div>
-            <p className="mb-4 text-small leading-snug text-foreground-muted">
-              Legen Sie je Gruppe fest, welche Türen sie öffnen soll. Die Bezeichnungen der Türen
-              aus dem vorherigen Schritt dürfen Sie hier einfach übernehmen.
+            <p className="mb-4 max-w-measure text-small leading-snug text-foreground-muted">
+              Legen Sie je Gruppe fest, welche Türen sie öffnen soll. Zum Beispiel: Die Geschäftsführung
+              öffnet alles, Team A nur die eigenen Räume, die Reinigung nur bestimmte Bereiche. Die Türen
+              stammen aus Ihrer Liste im vorherigen Schritt.
             </p>
 
             <ul className="grid gap-4">
@@ -1702,23 +1209,59 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                           id={id}
                           value={group.name}
                           placeholder="z. B. Werkstatt"
+                          maxLength={120}
                           onChange={(e) => updateGroup(group.uid, { name: e.target.value })}
                         />
                       )}
                     </Field>
 
+                    {/* Mobil: die Türen dieser Gruppe als Liste; ab 768 px steht die Matrix unter den Gruppen */}
+                    <fieldset className="md:hidden">
+                      <legend className="text-small font-semibold text-foreground">
+                        Diese Gruppe öffnet
+                        <span className="ml-1 text-danger" aria-hidden>*</span>
+                        <span className="sr-only"> (Pflichtangabe: mindestens eine Tür oder eine Angabe im Feld darunter)</span>
+                      </legend>
+                      <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
+                        <li>
+                          <label className="flex min-h-touch cursor-pointer items-center gap-3 px-3">
+                            <input
+                              type="checkbox"
+                              checked={d.doors.length > 0 && d.doors.every((door) => oeffnet(group.uid, door.uid))}
+                              onChange={(e) => setAllAccess(group.uid, e.target.checked)}
+                              className="h-6 w-6 shrink-0 rounded border-border-strong"
+                            />
+                            <span className="text-body font-semibold text-foreground">alle Türen</span>
+                          </label>
+                        </li>
+                        {d.doors.map((door, doorIndex) => (
+                          <li key={door.uid}>
+                            <label className="flex min-h-touch cursor-pointer items-center gap-3 px-3">
+                              <input
+                                type="checkbox"
+                                checked={oeffnet(group.uid, door.uid)}
+                                onChange={(e) => setAccess(group.uid, door.uid, e.target.checked)}
+                                className="h-6 w-6 shrink-0 rounded border-border-strong"
+                              />
+                              <span className="text-body text-foreground">{tuerName(door, doorIndex)}</span>
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    </fieldset>
+
                     <Field
-                      label="Diese Gruppe soll folgende Türen öffnen"
-                      required
-                      hint="Türen mit Komma trennen."
+                      label="Weitere Türen oder Bereiche"
+                      hint="Freiwillig: was nicht in Ihrer Türliste steht, zum Beispiel Briefkasten, Tor oder Schrank. Mit Komma trennen."
                     >
                       {({ id, describedBy }) => (
                         <TextArea
                           id={id}
                           aria-describedby={describedBy}
-                          rows={3}
+                          rows={2}
                           value={group.doors}
-                          placeholder="z. B. Haustür, Werkstatt, Lager hinten"
+                          placeholder="z. B. Briefkasten, Hoftor"
+                          maxLength={1000}
                           onChange={(e) => updateGroup(group.uid, { doors: e.target.value })}
                         />
                       )}
@@ -1749,6 +1292,57 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
             </div>
           </div>
 
+          {/* Schließmatrix Türen × Gruppen ab 768 px; darunter dieselbe Wahl je Gruppe als Liste (oben) */}
+          <div className="hidden md:block">
+            <h3 className="text-small font-semibold text-foreground">
+              Wer öffnet welche Tür?
+              <span className="ml-1 text-danger" aria-hidden>*</span>
+            </h3>
+            <p className="mt-1 max-w-measure text-small text-foreground-muted">
+              Ein Haken heißt: Diese Gruppe öffnet diese Tür. Jede Gruppe braucht mindestens einen Haken
+              oder eine Angabe unter „Weitere Türen oder Bereiche“.
+            </p>
+            <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+              <table className="w-full border-collapse text-small">
+                <caption className="sr-only">Schließmatrix: welche Gruppe welche Tür öffnet</caption>
+                <thead>
+                  <tr className="bg-surface-muted">
+                    <th scope="col" className="sticky left-0 bg-surface-muted px-3 py-2 text-left font-semibold text-foreground">
+                      Tür
+                    </th>
+                    {d.groups.map((group, index) => (
+                      <th key={group.uid} scope="col" className="min-w-24 px-2 py-2 text-center font-semibold text-foreground">
+                        {group.name.trim() || `Gruppe ${index + 1}`}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {d.doors.map((door, doorIndex) => (
+                    <tr key={door.uid} className="border-t border-border">
+                      <th scope="row" className="sticky left-0 bg-surface px-3 py-1 text-left font-semibold text-foreground">
+                        {tuerName(door, doorIndex)}
+                      </th>
+                      {d.groups.map((group, index) => (
+                        <td key={group.uid} className="px-2 py-1 text-center">
+                          <label className="inline-flex min-h-touch min-w-touch cursor-pointer items-center justify-center">
+                            <input
+                              type="checkbox"
+                              checked={oeffnet(group.uid, door.uid)}
+                              onChange={(e) => setAccess(group.uid, door.uid, e.target.checked)}
+                              aria-label={`„${group.name.trim() || `Gruppe ${index + 1}`}“ öffnet „${tuerName(door, doorIndex)}“`}
+                              className="h-6 w-6 rounded border-border-strong"
+                            />
+                          </label>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <Field
             label="Rangfolge zwischen den Gruppen"
             hint="Zum Beispiel: Die Leitung öffnet alles, die Haustechnik alles außer Büros."
@@ -1758,6 +1352,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.hierarchyNote}
+                maxLength={2000}
                 onChange={(e) => flow.set('hierarchyNote', e.target.value)}
               />
             )}
@@ -1792,6 +1387,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                         id={id}
                         value={entry.holder}
                         placeholder="z. B. Hausmeister"
+                        maxLength={120}
                         onChange={(e) => updateKey(entry.uid, { holder: e.target.value })}
                       />
                     )}
@@ -1838,6 +1434,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.keyNote}
+                maxLength={2000}
                 onChange={(e) => flow.set('keyNote', e.target.value)}
               />
             )}
@@ -1855,19 +1452,39 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
 
           <PhotoUpload
             category="grundriss"
-            id="projekt-dokumente"
-            label="Türlisten, Grundrisse, Fotos und vorhandene Pläne"
-            description="Bilder oder PDF-Dateien. Alles freiwillig — Sie können diesen Schritt auch überspringen."
+            id="projekt-skizzen"
+            label="Skizzen, Grundrisse und Türlisten"
+            description="Eine Handskizze mit eingezeichneten Türen genügt. Bilder oder PDF-Dateien, freiwillig."
             example={{
               motif: 'Beispielbild: Grundriss mit nummerierten Türen, gut lesbar abfotografiert',
               ratio: '4/3',
             }}
-            files={docFiles}
-            onChange={setDocFiles}
+            files={skizzen}
+            onChange={setSkizzen}
             multiple
             maxFiles={8}
             allowDocuments
           />
+
+          <PhotoUpload
+            category="objektfoto"
+            id="projekt-fotos"
+            label="Fotos von Türen und Zylindern"
+            description="Die ganze Tür und der eingebaute Zylinder von außen und innen. Freiwillig."
+            example={{
+              motif: 'Beispielfoto: ganze Tür mit Schloss und Beschlag, gut ausgeleuchtet',
+              ratio: '4/3',
+            }}
+            files={fotos}
+            onChange={setFotos}
+            multiple
+            maxFiles={8}
+          />
+
+          <p className="max-w-measure text-small text-foreground-muted">
+            Einen vorhandenen Schließplan, die Sicherungskarte und Fotos Ihrer Schlüssel laden Sie im Schritt
+            „Bestand“ hoch, wenn Sie dort „Ja, eine Anlage ist vorhanden“ wählen.
+          </p>
 
           <Alert tone="legal" title="Zu Ihren Dateien">
             Wir verwenden hochgeladene Unterlagen ausschließlich zur Bearbeitung Ihres Vorgangs.
@@ -1927,6 +1544,21 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
           </Question>
 
           <Field
+            label="Geplanter Einbautermin"
+            hint="Freiwillig, falls schon bekannt. Zum Beispiel: ab März oder vor dem Einzug am 1. Juni."
+          >
+            {({ id, describedBy }) => (
+              <TextInput
+                id={id}
+                aria-describedby={describedBy}
+                value={d.einbautermin ?? ''}
+                maxLength={200}
+                onChange={(e) => flow.set('einbautermin', e.target.value)}
+              />
+            )}
+          </Field>
+
+          <Field
             label="Budgetrahmen"
             info={HINT_BUDGET}
             hint="Freiwillig. Frei formulierbar, zum Beispiel als Rahmen oder Obergrenze."
@@ -1936,6 +1568,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.budget}
+                maxLength={200}
                 onChange={(e) => flow.set('budget', e.target.value)}
               />
             )}
@@ -1950,6 +1583,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 id={id}
                 aria-describedby={describedBy}
                 value={d.serviceNote}
+                maxLength={2000}
                 onChange={(e) => flow.set('serviceNote', e.target.value)}
               />
             )}

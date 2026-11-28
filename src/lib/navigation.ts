@@ -184,7 +184,7 @@ export const NAV_AREAS: NavArea[] = [
         title: 'Lösungen',
         links: [
           { href: '/elektronische-zutrittsloesungen', label: 'Überblick', description: 'Was elektronisch möglich ist' },
-          { href: '/elektronische-zutrittsloesungen/konfigurator', label: 'Zutrittskonfigurator', description: 'Acht Fragen zu Ihrem Objekt' },
+          { href: '/elektronische-zutrittsloesungen/konfigurator', label: 'Zutrittskonfigurator', description: 'Neun Fragen zu Ihrem Objekt' },
           { href: '/ratgeber/mechanisch-oder-elektronisch', label: 'Mechanisch oder elektronisch?', description: 'Entscheidungshilfe' },
         ],
       },
