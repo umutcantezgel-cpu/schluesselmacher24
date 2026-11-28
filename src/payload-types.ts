@@ -4569,7 +4569,7 @@ export interface Zylinderkatalog {
   createdAt?: string | null;
 }
 /**
- * Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec.1500. Anleitung: docs/betrieb/zylinder-pflegen.md, Abschnitt 9.
+ * Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec.1500. Schritt für Schritt: Anleitung „Zylinder pflegen“, Abschnitt 9.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "zylindersysteme".
@@ -4605,7 +4605,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je Schließung (bei der Sperrschließung einmal je Gruppe).
+     * Im Preis enthaltene Schlüssel je Schließung (bei der Sperrschließung einmal je Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4635,7 +4635,7 @@ export interface Zylindersysteme {
            */
           angeboten?: boolean | null;
           /**
-           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite.
+           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite. Nennen die Hinweise der Seite einen Maßbereich, sagen Sie bei einer Änderung bitte dem Entwickler Bescheid.
            */
           aussenMm: string;
           /**
@@ -4679,7 +4679,7 @@ export interface Zylindersysteme {
      */
     verlaengerungJeStufeUndSeite: number;
     /**
-     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
      */
     schluesselInklusive: number;
     /**
@@ -4713,7 +4713,7 @@ export interface Zylindersysteme {
            */
           angeboten?: boolean | null;
           /**
-           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite.
+           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite. Nennen die Hinweise der Seite einen Maßbereich, sagen Sie bei einer Änderung bitte dem Entwickler Bescheid.
            */
           aussenMm: string;
           /**

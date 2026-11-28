@@ -184,6 +184,10 @@ Vor der Freigabe Varianten, Machbarkeit und Schlüsselanzahl prüfen. Dann Haken
 2. Den Konfigurator mit mindestens zwei verschiedenen Maßen durchgehen und die Summe mit Ihrer Preisliste vergleichen.
 3. Bei Magtec: Mit Haken steht unten im Konfigurator **In den Warenkorb**, ohne Haken **Kostenlos anfragen**.
 
+### Texte mit Zahlen
+
+Einige Hinweise und Fragen der Seiten nennen Zahlen im Wortlaut, etwa „drei Schlüssel enthalten“, bei Magtec die Maße „30 bis 70 mm“ und bei PZ 88 „27 mm außen“ für die einseitige Gefahrenfunktion. Beträge setzt die Seite immer selbst aus den Werten oben ein. Ändern Sie **Schlüssel enthalten** oder die Maßbereiche, sagen Sie bitte dem Entwickler Bescheid, damit diese Texte passen.
+
 ### Was nicht hier steht
 
 Texte und Hinweise der Seiten, Lieferumfang, Servicetypen und Kürzel, Grundmaß und Stufen (30 mm, 5 mm, ab 35 mm) sowie neue Ausführungen stehen in `content/bks-pz88.json` und `content/abus-magtec.json` und ändert der Entwickler. Diese Dateien waren der Startwert der Preise: Beim ersten Start mit Datenbank übernimmt der Seed sie einmal. Danach gilt für Preise, Schlüsselregeln, Ausführungen und Maße das Admin; ein späteres Update überschreibt Ihre Werte nicht. Läuft die Seite im Notbetrieb ohne Datenbank (JSON-Modus), gelten die Dateien.

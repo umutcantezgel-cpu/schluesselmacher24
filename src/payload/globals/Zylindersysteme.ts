@@ -94,7 +94,9 @@ function ausfuehrungenFeld(basis: PflegeDaten): ArrayField {
     required: true,
     admin: {
       width: '50%',
-      description: 'Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite.',
+      description:
+        'Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite. '
+        + 'Nennen die Hinweise der Seite einen Maßbereich, sagen Sie bei einer Änderung bitte dem Entwickler Bescheid.',
     },
     validate: (wert: unknown) => ok(masseFehler(wert, basis.regeln)),
   };
@@ -198,7 +200,14 @@ function systemReiter(name: ZylinderSystemName): Tab {
     {
       type: 'row',
       fields: [
-        anzahl('schluesselInklusive', 'Schlüssel enthalten', 0, PFLEGE_GRENZEN.inklusiveMax, `Im Preis enthaltene Schlüssel ${schluesselBezug(basis)}.`),
+        anzahl(
+          'schluesselInklusive',
+          'Schlüssel enthalten',
+          0,
+          PFLEGE_GRENZEN.inklusiveMax,
+          `Im Preis enthaltene Schlüssel ${schluesselBezug(basis)}. Die Texte der Seite nennen ${r.schluesselInklusive}; `
+            + 'ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.',
+        ),
         betrag('schluesselPreis', 'Preis je weiterem Schlüssel', '25%', 'Für jeden Schlüssel über die enthaltenen hinaus.'),
         anzahl('schluesselMin', 'Schlüssel mindestens', 1, PFLEGE_GRENZEN.schluesselMax, `Kleinste wählbare Zahl ${schluesselBezug(basis)}.`),
         anzahl(
@@ -276,7 +285,7 @@ export const Zylindersysteme: GlobalConfig = {
     group: 'Shop',
     description:
       'Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec.1500. '
-      + 'Anleitung: docs/betrieb/zylinder-pflegen.md, Abschnitt 9.',
+      + 'Schritt für Schritt: Anleitung „Zylinder pflegen“, Abschnitt 9.',
   },
   access: { read: istTeam, update: istInhaber },
   hooks: { beforeChange: [zylindersystemePflegen], afterChange: [nachGlobalAenderung] },
