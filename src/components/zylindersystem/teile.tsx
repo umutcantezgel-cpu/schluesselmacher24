@@ -4,9 +4,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import {
-  PZ88_GRENZEN,
-  PZ88_NACHBESTELLUNG,
   SCHLIESSANLAGEN_ANFRAGE,
+  SYSTEM_GRENZEN,
   abPreisCents,
   angeboteneBauformen,
   ausfuehrungVon,
@@ -21,9 +20,9 @@ import {
   stueckpreisCents,
   variantenKennung,
   zylinderProblem,
-  type Pz88Aufstellung,
-} from '@/lib/bks-pz88/kern';
-import type { BksPz88Daten, Pz88Ausfuehrung, Pz88Bauform, Pz88Zylinder } from '@/lib/bks-pz88/typen';
+  type SystemAufstellung,
+} from '@/lib/zylindersystem/kern';
+import type { SystemAusfuehrung, SystemBauform, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { formatCents, formatMillimeter } from '@/lib/format';
 import type { InfoHint, SummarySection } from '@/lib/types';
 import { Field } from '@/components/forms/field';
@@ -44,35 +43,36 @@ import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
 import { ZylinderMassLive } from '@/components/visual/interaktiv/zylinder-mass-live';
 
 /*
- * Bausteine der Konfiguratoren BKS PZ 88 (Paket B28-PZ88-01): ein Zylinder zum Bearbeiten, seine
- * kompakte Zeile, die vollständige Übersicht vor dem Warenkorb und die Hinweise. Zahlen kommen nur aus
- * der Preisliste (`daten`); angeboten wird nur, was die Daten nennen.
+ * Bausteine der Konfiguratoren für Zylindersysteme (Pakete B28-PZ88-01, B28-MAGTEC-01): ein Zylinder zum
+ * Bearbeiten, seine kompakte Zeile, die vollständige Übersicht und die Hinweise. Zahlen kommen nur aus
+ * den Daten des Systems (`daten`); angeboten wird nur, was die Daten nennen. Wortlaut, der ein System
+ * betrifft (Herstellertyp, Sicherungskarte, Gefahrenfunktion), steht im Profil der Daten.
  */
 
 /** Bauform in einem Satz (Wortlaut wie im Zylinderkatalog des Bestands). */
-const BAUFORM_TEXT: Record<Pz88Bauform, string> = {
+const BAUFORM_TEXT: Record<SystemBauform, string> = {
   doppelzylinder: 'Auf beiden Seiten mit Schlüssel bedienbar. Die übliche Bauform für Haus-, Wohnungs- und Nebentüren.',
   knaufzylinder: 'Innen ein Drehknauf statt Schlüssel. Die Tür lässt sich von innen jederzeit ohne Schlüssel öffnen.',
   halbzylinder: 'Nur von einer Seite bedienbar. Üblich für Garagen, Technikräume, Schranken und Klappen.',
 };
 
-const BAUFORM_ICON: Record<Pz88Bauform, typeof IconProfilzylinder> = {
+const BAUFORM_ICON: Record<SystemBauform, typeof IconProfilzylinder> = {
   doppelzylinder: IconProfilzylinder,
   knaufzylinder: IconKnaufzylinder,
   halbzylinder: IconHalbzylinder,
 };
 
-/** Die Gefahrenfunktion in einem Satz. */
-export const GEFAHRENFUNKTION_SATZ =
-  'Gefahrenfunktion heißt: Der Zylinder lässt sich mit dem Schlüssel bedienen, auch wenn auf der anderen Seite ein Schlüssel steckt.';
-
-/** Erklärung einer Ausführung; Hinweise der Preisliste wortgleich. */
-function funktionText(a: Pz88Ausfuehrung, daten: BksPz88Daten): string {
+/**
+ * Erklärung einer Ausführung: die Beschreibung aus den Daten, sonst der Wortlaut des Bestands zu den
+ * Ausführungen von BKS PZ 88 (Hinweise der Preisliste wortgleich).
+ */
+function funktionText(a: SystemAusfuehrung, daten: ZylinderSystemDaten): string {
+  if (a.beschreibung) return a.beschreibung;
   switch (a.id) {
     case 'doppel-standard':
       return 'Ohne Gefahrenfunktion: Steckt innen ein Schlüssel, lässt sich von außen nicht aufschließen.';
     case 'doppel-gf-einseitig':
-      return `Von außen auch dann bedienbar, wenn innen ein Schlüssel steckt. ${daten.hinweise.gfEinseitig}`;
+      return `Von außen auch dann bedienbar, wenn innen ein Schlüssel steckt. ${daten.hinweise.gfEinseitig ?? ''}`;
     case 'doppel-gf-beidseitig':
       return 'Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt.';
     case 'knauf':
@@ -84,11 +84,17 @@ function funktionText(a: Pz88Ausfuehrung, daten: BksPz88Daten): string {
   }
 }
 
-/** Hinweis in beiden Wegen: ohne Sicherungskarte, Nachbestellung nur nach Prüfung der Berechtigung (R13). */
-export function Pz88Hinweis({ className }: { className?: string }) {
+/** „Doppelzylinder, Standard (BKS-Servicetyp 8890)“ oder ohne Herstellertyp nur der Name. */
+function nameMitTyp(a: SystemAusfuehrung, daten: ZylinderSystemDaten): string {
+  const typ = daten.profil.typBezeichnung;
+  return a.servicetyp !== undefined && typ ? `${ausfuehrungsName(a)} (${typ} ${a.servicetyp})` : ausfuehrungsName(a);
+}
+
+/** Hinweis in beiden Wegen: Sicherungskarte und Nachbestellung nur nach Prüfung der Berechtigung (R13). */
+export function SystemHinweis({ daten, className }: { daten: ZylinderSystemDaten; className?: string }) {
   return (
-    <Alert tone="info" title="Lieferung ohne Sicherungskarte" className={className}>
-      {PZ88_NACHBESTELLUNG}
+    <Alert tone="info" title={daten.profil.hinweisTitel} className={className}>
+      {daten.profil.nachbestellung}
     </Alert>
   );
 }
@@ -108,8 +114,8 @@ export function GrenzeHinweis({ text }: { text: string }) {
 /* ---------- Ein Zylinder: kompakte Zeile ---------------------------------- */
 
 export interface ZylinderZeileProps {
-  daten: BksPz88Daten;
-  zylinder: Pz88Zylinder;
+  daten: ZylinderSystemDaten;
+  zylinder: SystemZylinder;
   titel: string;
   /** Zusatz unter den Angaben, etwa die Schlüssel der Einzelschließung. */
   zusatz?: string;
@@ -127,7 +133,7 @@ export function ZylinderZeile({ daten, zylinder, titel, zusatz, betragCents, onB
       <div className="min-w-0 flex-1">
         <p className="text-body font-semibold text-foreground">{titel}</p>
         <p className="mt-1 text-small text-foreground-muted">
-          {zylinder.menge} × {a ? `${ausfuehrungsName(a)} (BKS-Servicetyp ${a.servicetyp})` : 'Ausführung fehlt'} ·{' '}
+          {zylinder.menge} × {a ? nameMitTyp(a, daten) : 'Ausführung fehlt'} ·{' '}
           <span className="whitespace-nowrap font-mono tabular-nums">{masseText(a, zylinder.aussenMm, zylinder.innenMm)}</span>
         </p>
         {zusatz && <p className="mt-1 text-small text-foreground-muted">{zusatz}</p>}
@@ -156,8 +162,8 @@ export function ZylinderZeile({ daten, zylinder, titel, zusatz, betragCents, onB
 
 /* ---------- Ein Zylinder: bearbeiten -------------------------------------- */
 
-export interface ZylinderEditorProps<T extends Pz88Zylinder> {
-  daten: BksPz88Daten;
+export interface ZylinderEditorProps<T extends SystemZylinder> {
+  daten: ZylinderSystemDaten;
   zylinder: T;
   titel: string;
   /** Höchste Stückzahl für diesen Zylinder (Grenze des Wegs abzüglich der übrigen). */
@@ -175,7 +181,7 @@ export interface ZylinderEditorProps<T extends Pz88Zylinder> {
   zwischensummeCents: number;
 }
 
-export function ZylinderEditor<T extends Pz88Zylinder>({
+export function ZylinderEditor<T extends SystemZylinder>({
   daten,
   zylinder,
   titel,
@@ -201,12 +207,14 @@ export function ZylinderEditor<T extends Pz88Zylinder>({
   const innenWerte = a.innenMm;
   const hatInnen = innenWerte !== undefined && zylinder.innenMm !== undefined && innenWerte.includes(zylinder.innenMm);
   const name = `zylinder-${zylinder.uid}`;
+  const typ = daten.profil.typBezeichnung;
+  const aussenHinweis = a.aussenMm.length === 1 ? `Bei dieser Ausführung immer ${masseBereich(a.aussenMm)}.` : `Möglich: ${masseBereich(a.aussenMm)}`;
 
-  const setze = (patch: Partial<Pz88Zylinder>) => onChange({ ...zylinder, ...patch });
+  const setze = (patch: Partial<SystemZylinder>) => onChange({ ...zylinder, ...patch });
   const waehleAusfuehrung = (id: string) => onChange(mitAusfuehrung(daten, zylinder, id));
   const waehleBauform = (bauform: string) => {
     if (bauform === a.bauform) return;
-    const erste = ausfuehrungenDerBauform(daten, bauform as Pz88Bauform)[0];
+    const erste = ausfuehrungenDerBauform(daten, bauform as SystemBauform)[0];
     if (erste) waehleAusfuehrung(erste.id);
   };
 
@@ -262,7 +270,7 @@ export function ZylinderEditor<T extends Pz88Zylinder>({
         {/* Funktion: nur die zur Bauform angebotenen Ausführungen */}
         <fieldset>
           <legend className="mb-1 text-small font-semibold text-foreground">Funktion</legend>
-          <p className="mb-3 text-small leading-relaxed text-foreground-muted">{GEFAHRENFUNKTION_SATZ}</p>
+          <p className="mb-3 text-small leading-relaxed text-foreground-muted">{daten.profil.gefahrenfunktionSatz}</p>
           <div className="space-y-3">
             {funktionen.map((f) => (
               <OptionCard
@@ -273,7 +281,7 @@ export function ZylinderEditor<T extends Pz88Zylinder>({
                 onSelect={waehleAusfuehrung}
                 title={f.funktionLabel}
                 description={funktionText(f, daten)}
-                meta={`Servicetyp ${f.servicetyp} · ab ${formatCents(abPreisCents(daten, f))}`}
+                meta={f.servicetyp !== undefined ? `Servicetyp ${f.servicetyp} · ab ${formatCents(abPreisCents(daten, f))}` : `ab ${formatCents(abPreisCents(daten, f))}`}
               />
             ))}
           </div>
@@ -287,7 +295,11 @@ export function ZylinderEditor<T extends Pz88Zylinder>({
           </div>
           <div className="mt-3 grid gap-4 lg:grid-cols-12">
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              <Field label={massBezeichnung(a, 'aussen')} hint={a.aussenMm.length === 1 ? `Bei dieser Ausführung immer ${masseBereich(a.aussenMm)}.` : `Möglich: ${masseBereich(a.aussenMm)}`} required>
+              <Field
+                label={massBezeichnung(a, 'aussen')}
+                hint={a.festesInnenMm === undefined ? aussenHinweis : `${aussenHinweis}. Die andere Seite hat fest ${formatMillimeter(a.festesInnenMm)}.`}
+                required
+              >
                 {({ id, describedBy }) => (
                   <Select
                     id={id}
@@ -347,7 +359,7 @@ export function ZylinderEditor<T extends Pz88Zylinder>({
                 id={id}
                 aria-describedby={describedBy}
                 value={zylinder.tuer ?? ''}
-                maxLength={PZ88_GRENZEN.tuerZeichen}
+                maxLength={SYSTEM_GRENZEN.tuerZeichen}
                 autoComplete="off"
                 onChange={(event) => setze({ tuer: event.target.value })}
               />
@@ -364,14 +376,20 @@ export function ZylinderEditor<T extends Pz88Zylinder>({
 
         {children}
 
-        {/* Stückpreis und Zwischensumme, mit Servicetyp und Kennung der Variante */}
+        {/* Stückpreis und Zwischensumme, mit Herstellertyp und Kennung der Variante */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-5">
           <p className="text-small text-foreground-muted">
-            BKS-Servicetyp <span className="font-mono tabular-nums text-foreground">{a.servicetyp}</span>
+            {a.servicetyp !== undefined && typ ? (
+              <>
+                {`${typ} `}
+                <span className="font-mono tabular-nums text-foreground">{a.servicetyp}</span>
+                {stueck !== null && ' · '}
+              </>
+            ) : null}
             {stueck !== null && (
               <>
-                {' · '}Kennung{' '}
-                <span className="font-mono tabular-nums text-foreground">{variantenKennung(a, zylinder.aussenMm, zylinder.innenMm)}</span>
+                Kennung{' '}
+                <span className="font-mono tabular-nums text-foreground">{variantenKennung(daten, a, zylinder.aussenMm, zylinder.innenMm)}</span>
                 {' · '}Stückpreis{' '}
                 <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatCents(stueck)}</span>
               </>
@@ -389,15 +407,18 @@ export function ZylinderEditor<T extends Pz88Zylinder>({
   );
 }
 
-/* ---------- Übersicht vor dem Warenkorb ----------------------------------- */
+/* ---------- Übersicht vor dem Warenkorb oder der Anfrage ------------------- */
 
-/** Vollständige Aufstellung als Schriftfeld: je Zylinder Ausführung, Servicetyp, Maße, Menge, Preise; Schlüssel; Summe. */
-export function Pz88Uebersicht({ aufstellung }: { aufstellung: Pz88Aufstellung }) {
+/**
+ * Vollständige Aufstellung als Schriftfeld: je Zylinder Ausführung, Herstellertyp, Maße, Menge, Preise;
+ * Schlüssel; Summe. Mit `preisHinweis` (Preise noch nicht freigegeben) steht der Satz unter dem Preis.
+ */
+export function SystemUebersicht({ aufstellung, preisHinweis }: { aufstellung: SystemAufstellung; preisHinweis?: string }) {
   const einzel = aufstellung.weg === 'einzel';
   const abschnitte: SummarySection[] = aufstellung.bloecke.map((b) => ({
     title: einzel ? b.titel : `Schließgruppe: ${b.titel}`,
     rows: [
-      ...b.posten.map((p) => ({ label: einzel ? 'Zylinder' : p.name, value: `${postenText(p)} · ${formatCents(p.summeCents)}` })),
+      ...b.posten.map((p) => ({ label: einzel ? 'Zylinder' : p.name, value: `${postenText(p, aufstellung.typBezeichnung)} · ${formatCents(p.summeCents)}` })),
       {
         label: einzel ? 'Schlüssel' : 'Schlüssel der Gruppe',
         value: `${schluesselText(aufstellung.weg, b.schluessel)} · ${formatCents(b.schluessel.zusaetzlichCents)}`,
@@ -421,13 +442,14 @@ export function Pz88Uebersicht({ aufstellung }: { aufstellung: Pz88Aufstellung }
     <div>
       <SummaryList sections={abschnitte} variante="schriftfeld" hervorheben="Gesamt" />
       <p className="mt-2 text-small text-foreground-muted">Bruttopreis inkl. 19 % USt., zzgl. Versand.</p>
+      {preisHinweis && <p className="mt-1 text-small font-semibold text-foreground">{preisHinweis}</p>}
       <PreisHinweis className="mt-1" />
     </div>
   );
 }
 
 /** Maßzeichnung je Zylinder in der Übersicht: Die Maße werden vor dem Bestellen sichtbar geprüft. */
-export function Pz88Zeichnungen({ aufstellung }: { aufstellung: Pz88Aufstellung }) {
+export function SystemZeichnungen({ aufstellung }: { aufstellung: SystemAufstellung }) {
   const posten = aufstellung.bloecke.flatMap((b) => b.posten.map((p) => ({ ...p, block: b.titel })));
   return (
     <div>

@@ -184,6 +184,10 @@ const SEITEN_MIT_RUECKFALL = [
   'bks-pz-88',
   'bks-pz-88/einzelschliessung',
   'bks-pz-88/sperrschliessung',
+  // ABUS Magtec.1500 (B28-MAGTEC-01): ebenso ohne Eintrag in content/seo.json.
+  'abus-magtec',
+  'abus-magtec/einzelschliessung',
+  'abus-magtec/gleichschliessend',
 ];
 
 function rueckfaelleAusQuelltext(route: string) {

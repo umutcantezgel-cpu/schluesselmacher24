@@ -1,7 +1,4 @@
-import { cn } from '@/lib/cn';
-import { ButtonLink } from '@/components/ui/button';
-
-import { SchliessungSchema } from './schliessung-schema';
+import { SystemWege, type SystemWeg } from '@/components/zylindersystem/wege';
 
 /*
  * Die zwei Bestellwege für BKS PZ 88 (Paket B28-PZ88-01) als große Schaltflächen mit dem Unterschied in
@@ -9,49 +6,28 @@ import { SchliessungSchema } from './schliessung-schema';
  * der gleichschließenden Zylinder kompakt. Ohne Preise und ohne Daten: Die Seite rechnet nichts.
  */
 
-const WEGE = [
+const WEGE: readonly SystemWeg[] = [
   {
-    art: 'einzel' as const,
+    art: 'einzel',
     nummer: 'Weg 1',
     titel: 'Einzelschließung',
     satz: 'Jeder Zylinder hat seine eigene Schließung. Zusatzschlüssel gehören zum jeweiligen Zylinder.',
     beispiel: 'Beispiel: Die Bürotür öffnet nicht mit dem Kellerschlüssel.',
     knopf: 'Einzelschließung zusammenstellen',
+    href: '/bks-pz-88/einzelschliessung',
   },
   {
-    art: 'sperr' as const,
+    art: 'sperr',
     nummer: 'Weg 2',
     titel: 'Sperrschließung',
     satz:
       'Mehrere Zylinder einer Gruppe schließen mit demselben Schlüssel. Zusatzschlüssel gehören zur Gruppe; mehrere getrennte Gruppen sind möglich.',
     beispiel: 'Beispiel: Haustür, Garage und Nebentür mit einem Schlüssel.',
     knopf: 'Sperrschließung zusammenstellen',
+    href: '/bks-pz-88/sperrschliessung',
   },
 ];
 
 export function Pz88Wege({ mitSchema = false, className }: { mitSchema?: boolean; className?: string }) {
-  return (
-    <ul className={cn('grid gap-4 md:grid-cols-2 md:gap-gutter', className)}>
-      {WEGE.map((weg) => (
-        <li key={weg.art} className="flex flex-col rounded-lg border border-border bg-surface p-5">
-          <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{weg.nummer}</p>
-          <h3 className="mt-1 text-title-sm font-semibold text-foreground">{weg.titel}</h3>
-          <p className="mt-2 text-small leading-relaxed text-foreground-muted">{weg.satz}</p>
-          <p className="mt-2 text-small leading-relaxed text-foreground">{weg.beispiel}</p>
-          {mitSchema && <SchliessungSchema art={weg.art} className="mt-4" />}
-          <div className="mt-auto pt-5">
-            {weg.art === 'einzel' ? (
-              <ButtonLink href="/bks-pz-88/einzelschliessung" size="lg" fullWidth pfeil className="justify-between text-left">
-                {weg.knopf}
-              </ButtonLink>
-            ) : (
-              <ButtonLink href="/bks-pz-88/sperrschliessung" size="lg" fullWidth pfeil className="justify-between text-left">
-                {weg.knopf}
-              </ButtonLink>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
+  return <SystemWege wege={WEGE} mitSchema={mitSchema} className={className} />;
 }

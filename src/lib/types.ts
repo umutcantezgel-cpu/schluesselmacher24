@@ -6,6 +6,7 @@
    ========================================================================== */
 
 import type { Pz88Bestellung } from './bks-pz88/typen';
+import type { SystemBestellung } from './zylindersystem/typen';
 
 /* ---------- Gemeinsame Bausteine ---------------------------------------- */
 
@@ -875,6 +876,19 @@ export type CartItem =
       note?: string;
     }
   | {
+      /**
+       * ABUS Magtec.1500 (Paket B28-MAGTEC-01): Einzelschließung oder gleichschließende Gruppen. Bestellbar erst,
+       * wenn die Inhaberin die Preise freigibt (`preiseBestaetigt` in den Daten); der Server prüft und berechnet
+       * alles neu und schreibt sie wie BKS PZ 88 als `zylinder-schliessung` fest.
+       */
+      kind: 'abus-magtec';
+      uid: string;
+      bestellung: SystemBestellung;
+      unitPriceCents: number;
+      qty: 1;
+      note?: string;
+    }
+  | {
       /** Standardartikel aus dem Shop (`/artikel`). */
       kind: 'standard';
       uid: string;
@@ -1208,7 +1222,7 @@ export interface OrderLine {
    * Art der festgeschriebenen Position. BKS PZ 88 wird als `zylinder-schliessung` festgeschrieben
    * (Anfertigung nach Kundenangaben), damit die Auswahl im Backend ohne Migration gleich bleibt.
    */
-  kind: Exclude<CartItem['kind'], 'bks-pz88'>;
+  kind: Exclude<CartItem['kind'], 'bks-pz88' | 'abus-magtec'>;
   /** Kennung des Artikels zum Zeitpunkt der Bestellung, z. B. "ms-01". */
   productId: string;
   label: string;

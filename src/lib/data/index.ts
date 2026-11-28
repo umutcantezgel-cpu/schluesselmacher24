@@ -34,6 +34,8 @@ import type {
 import { mitDatenbank } from '@/lib/umgebung';
 import { ladeBksPz88 } from '@/lib/bks-pz88/laden';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { Vorgaenge } from '@/payload-types';
 
 export type { CollectionName, Collections, DataAdapter, VorgangsAenderung };
@@ -75,6 +77,15 @@ export async function getSettings() {
  */
 export async function getBksPz88(): Promise<BksPz88Daten> {
   return ladeBksPz88(await getCollection('bksPz88'));
+}
+
+/**
+ * ABUS Magtec.1500 (Paket B28-MAGTEC-01): Preisraster, Ausführungen, Hinweise und der Schalter
+ * „Preise bestätigt“ aus dem Briefing, geprüft und typisiert. Seiten, Warenkorb, Kasse, Anfrage und
+ * Bestellprüfung lesen nur hierüber; die Freigabe der Preise ist so nur ein Datenwechsel.
+ */
+export async function getAbusMagtec(): Promise<AbusMagtecDaten> {
+  return ladeAbusMagtec(await getCollection('abusMagtec'));
 }
 
 export async function getVehicleMakes() {

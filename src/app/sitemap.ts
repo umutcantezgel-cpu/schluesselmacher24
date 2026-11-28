@@ -74,6 +74,10 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   { path: '/bks-pz-88', priority: 0.7 },
   { path: '/bks-pz-88/einzelschliessung', priority: 0.6 },
   { path: '/bks-pz-88/sperrschliessung', priority: 0.6 },
+  // ABUS Magtec.1500 (B28-MAGTEC-01): Übersicht und die zwei Wege.
+  { path: '/abus-magtec', priority: 0.7 },
+  { path: '/abus-magtec/einzelschliessung', priority: 0.6 },
+  { path: '/abus-magtec/gleichschliessend', priority: 0.6 },
   { path: '/schliessanlagen', priority: 0.8 },
   { path: '/schliessanlagen/konfigurator', priority: 0.7 },
   { path: '/schliessanlagen/konfigurator/schliessplan', priority: 0.7 },

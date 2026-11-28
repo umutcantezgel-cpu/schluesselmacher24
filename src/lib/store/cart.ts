@@ -4,6 +4,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import type { Pz88Bestellung } from '@/lib/bks-pz88/typen';
+import type { SystemBestellung } from '@/lib/zylindersystem/typen';
 import type { CartItem, CylinderOrderDraft, ProductClass, UploadRef } from '@/lib/types';
 
 interface CartState {
@@ -20,6 +21,8 @@ interface CartState {
   addCylinderOrder: (draft: CylinderOrderDraft, unitPriceCents: number, note?: string) => void;
   /** BKS PZ 88: Einzel- oder Sperrschließung als eine Position (Paket B28-PZ88-01). */
   addPz88: (bestellung: Pz88Bestellung, unitPriceCents: number) => void;
+  /** ABUS Magtec.1500: Einzelschließung oder gleichschließende Gruppen als eine Position (Paket B28-MAGTEC-01). */
+  addMagtec: (bestellung: SystemBestellung, unitPriceCents: number) => void;
   addStandard: (input: {
     productId: string;
     /** Gewählte Variante (B28-SHOP-01), nur bei Artikeln mit Varianten. */
@@ -42,7 +45,7 @@ function nextUid(prefix: string): string {
   return `${prefix}-${counter}-${Math.round(performance.now())}`;
 }
 
-/** Warenkorb für „Direkt kaufen“ — Code-Schlüssel, Zylinder-Schließungen (auch BKS PZ 88) und Standardartikel. */
+/** Warenkorb für „Direkt kaufen“ — Code-Schlüssel, Zylinder-Schließungen (auch BKS PZ 88 und ABUS Magtec) und Standardartikel. */
 export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
@@ -92,6 +95,11 @@ export const useCartStore = create<CartState>()(
       addPz88: (bestellung, unitPriceCents) =>
         set((state) => ({
           items: [...state.items, { kind: 'bks-pz88', uid: nextUid('pz'), bestellung, unitPriceCents, qty: 1 }],
+        })),
+
+      addMagtec: (bestellung, unitPriceCents) =>
+        set((state) => ({
+          items: [...state.items, { kind: 'abus-magtec', uid: nextUid('mt'), bestellung, unitPriceCents, qty: 1 }],
         })),
 
       addStandard: ({ productId, variantId, label, shippingClass, qty, unitPriceCents }) =>

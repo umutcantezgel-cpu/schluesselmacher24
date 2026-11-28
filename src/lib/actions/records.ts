@@ -2,7 +2,9 @@
 
 import { AUFTRAGSWEG_DATEN, type Terminstandort } from '@/lib/auftragsweg';
 import { baujahrGueltig, istAutoschluesselAnfrage } from '@/lib/autoschluessel-anfrage';
-import { getCollection, getRecordByReference, getRubrik, getSettings, vorgangAendern } from '@/lib/data';
+import { getAbusMagtec, getCollection, getRecordByReference, getRubrik, getSettings, vorgangAendern } from '@/lib/data';
+import { MAGTEC_GRUPPEN_SCHLUESSEL_MAX } from '@/lib/abus-magtec/kern';
+import { SYSTEM_ANFRAGE_QUELLE, systemAnfrageVorgang } from '@/lib/zylindersystem/anfrage';
 import { folgeterminErlaubt, vorherAusAdresse } from '@/lib/zahlung/neu-buchen';
 import { defaults } from '@/lib/data/defaults';
 import { begleitscheinZumVorgang } from '@/lib/einsenden/schein';
@@ -355,6 +357,21 @@ export async function submitRecord(input: SubmitInput): Promise<SubmitResult> {
   } else if (SCHNAPPSCHUSS_FELD in payload) {
     payload = { ...payload };
     delete payload[SCHNAPPSCHUSS_FELD];
+  }
+
+  // Anfrage aus dem Konfigurator eines Zylindersystems (B28-MAGTEC-01): Solange die Preise nicht freigegeben
+  // sind, endet ABUS Magtec in einer kostenlosen Anfrage. Der Server prüft die Zusammenstellung mit dem
+  // Fachkern und baut Daten und Zusammenfassung selbst; die Zusammenfassung aus dem Browser fällt weg.
+  if (payload.quelle === SYSTEM_ANFRAGE_QUELLE) {
+    if (data.kind !== 'anfrage' || data.area !== 'gleichschliessende-zylinder' || payload.system !== 'abus-magtec') {
+      return { ok: false, notices: [], error: INVALID_INPUT };
+    }
+    const vorgang = systemAnfrageVorgang(payload, await getAbusMagtec(), MAGTEC_GRUPPEN_SCHLUESSEL_MAX);
+    if (!vorgang.ok) {
+      return { ok: false, notices: [], error: vorgang.fehler ?? INVALID_INPUT };
+    }
+    payload = vorgang.payload;
+    summary = vorgang.summary;
   }
 
   // Einsendung (E6-OPUS-02): Der Server prüft die Angaben selbst und baut Payload und Zusammenfassung

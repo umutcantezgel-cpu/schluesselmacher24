@@ -22,6 +22,7 @@ import type {
   Tutorial,
 } from '@/lib/types';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 
 /**
  * Sammlungen, die im Backend gepflegt werden.
@@ -58,6 +59,8 @@ export interface Collections {
   tutorials: Tutorial[];
   /** BKS PZ 88: Preisregeln und Ausführungen der Preisliste (Paket B28-PZ88-01). */
   bksPz88: BksPz88Daten;
+  /** ABUS Magtec.1500: Preisraster, Ausführungen und Schalter „Preise bestätigt“ (Paket B28-MAGTEC-01). */
+  abusMagtec: AbusMagtecDaten;
 }
 
 export type CollectionName = keyof Collections;
