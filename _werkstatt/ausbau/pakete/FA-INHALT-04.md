@@ -13,6 +13,13 @@ Das Paket ist geteilt. Du baust Teil A (dieser Auftrag): die Punkte 1, 2 und 5 u
 
 Stand des Bestands seit dem Brief: Produkte haben `produktbild` und `weitereBilder` (Codeprodukte zeigen beide seit FA-SHOP-01B), Hersteller ein Logo-Feld mit Freigabe-Haken (FA-SHOP-01), Umbau-Beispiele mit Vorher- und Nachher-Bild kommen aus FA-SHOP-02, Tutorials mit Bildern je Schritt aus FA-INHALT-01 (prüfe, was davon schon abgenommen ist, und zähle diese Stellen als „füllbar“). Die Beispielzeilen der Uploads heißen ohne echtes Foto „Darauf muss zu sehen sein“ (FA-QA-02); mit einem echten Beispielfoto aus dem Admin darf dort wieder ein Bild stehen.
 
+## Nachtrag des Orchestrators (28.11.2026, 23:10 MEZ)
+- Punkt 1 ist erledigt: `_werkstatt/ausbau/BILDBEDARF.md` (274 sichtbare Bildstellen, 171 schon aus dem Admin füllbar, 103 nur gezeichnet: 69 fest im Code, 34 Beispielbilder in Formularen; dazu 39 Vorschaubilder über das SEO-Feld). Lies die Datei zuerst; prüfe ihre als „unklar“ markierten Stellen nach und berichtige sie in der Datei, wo du es sicher weißt.
+- Punkt 2 bezieht sich damit auf die 69 fest im Code gezeichneten Stellen (Teil B der Datei). Die 34 Beispielbilder in Formularen haben ihren eigenen Weg über das echte Beispielfoto (MA-05, FA-QA-02) und bleiben, wie sie sind.
+- Neu seit dem Paketentwurf (B28, 28.11.): Seiten `/bks-pz-88`, `/abus-magtec`, Objektseiten unter `/elektronische-zutrittsloesungen/*`, Artikel mit Varianten (Variante mit eigenem Foto). Ihre Bildstellen stehen in BILDBEDARF.md. Für `/abus-magtec` gilt die Notiz am Bildplatz: nur ein Herstellerfoto mit Nutzungsrechten oder ein eigenes Foto.
+- Die Redaktionsnotizen `note` am Bildplatz (etwa „Echtes Foto aus der eigenen Werkstatt“) erscheinen nicht auf der Seite (geprüft: `image-placeholder.tsx` liest `note` nicht). So bleibt es.
+- Die Erklärtexte auf `/schliessanlagen` und `/elektronische-zutrittsloesungen` stellt gerade FA-INHALT-06 auf ein Global um; arbeite auf dem Stand nach dessen Abnahme und fasse `system-erklaerung.tsx` und die `BLOCKS` nur für die Bildübergabe an.
+
 ## Lage
 Es liegen keine Fotos vor (MA-05). Die Seite hat Bildstellen (`ImageSlot` mit `motif`), die sich aus Daten zeichnen, solange kein Foto hinterlegt ist. Erfundene oder generierte Bilder, die als echte Werkstatt gelten könnten, sind ausgeschlossen (R4).
 
