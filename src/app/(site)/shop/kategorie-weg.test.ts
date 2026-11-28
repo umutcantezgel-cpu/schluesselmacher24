@@ -48,7 +48,7 @@ describe('Weg einer Shop-Kategorie', () => {
     });
     expect(kategorieWeg(kategorie('schliesstechnik-und-zubehoer'), 0)).toMatchObject({
       href: '/service-und-termin/anfrage?artikel=Schlie%C3%9Ftechnik%20und%20Zubeh%C3%B6r',
-      label: 'Artikel anfragen',
+      label: 'Individuelle Anfrage',
     });
   });
 
@@ -122,7 +122,7 @@ describe('Weg einer Shop-Kategorie', () => {
     // Leere zweite Kategorie: ehrlicher Zustand mit Anfrage statt „Zu den Artikeln“.
     const leer = anzahlJeKategorie(alle, haupt, { codeprodukte: [], artikel: [{ categoryId: 'schliesstechnik-und-zubehoer' }] });
     expect(leer.get('test-zweite')).toBe(0);
-    expect(kategorieWeg(zweite, leer.get('test-zweite')!).label).toBe('Artikel anfragen');
+    expect(kategorieWeg(zweite, leer.get('test-zweite')!).label).toBe('Individuelle Anfrage');
   });
 
   it('Titel und Beschreibung der Übersicht in den Längen', () => {
@@ -189,7 +189,7 @@ describe('Artikel je Kategorie (FA-10-10, FA-10-11, FA-10-01)', () => {
     expect(kategorieWeg({ ...weitere, ziel: '/sicherheitstechnik' }, 1, false).href).toBe('/sicherheitstechnik');
     expect(kategorieWeg(zubehoer, 1, true).href).toBe('/artikel');
     // Ohne Artikel: Anfrage mit dem Namen, wie bisher.
-    expect(kategorieWeg(weitere, 0, false)).toMatchObject({ label: 'Artikel anfragen', href: '/service-und-termin/anfrage?artikel=Test%20Technik' });
+    expect(kategorieWeg(weitere, 0, false)).toMatchObject({ label: 'Individuelle Anfrage', href: '/service-und-termin/anfrage?artikel=Test%20Technik' });
   });
 
   it('die Liste der Hauptkategorie verlinkt Unterkategorien mit Artikeln', () => {

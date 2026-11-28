@@ -49,7 +49,7 @@ describe('Shopübersicht /shop (B28-SHOP-01)', () => {
     expect(start).toBeGreaterThan(-1);
     const zeile = html.slice(start, html.indexOf('</li>', start));
     expect(zeile).toContain('Direkt bestellen können Sie hier derzeit nicht.');
-    expect(zeile).toContain('Artikel anfragen');
+    expect(zeile).toContain('Individuelle Anfrage');
     for (const name of ['Panikschlösser', 'Türgarnituren', 'Sicherheitsbeschläge']) expect(html).not.toContain(name);
   });
 });

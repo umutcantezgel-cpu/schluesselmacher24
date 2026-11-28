@@ -132,7 +132,7 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
             {!direktkauf && (
               <div className="mt-6">
                 <ButtonLink href={anfrage} variant="outline">
-                  Artikel anfragen
+                  Individuelle Anfrage
                 </ButtonLink>
               </div>
             )}
@@ -154,7 +154,7 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
               </h2>
               <div className="mt-6">
                 <ButtonLink href={anfrage} pfeil>
-                  Artikel anfragen
+                  Individuelle Anfrage
                 </ButtonLink>
               </div>
             </div>

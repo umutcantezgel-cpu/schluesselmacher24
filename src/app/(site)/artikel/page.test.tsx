@@ -83,7 +83,7 @@ describe('Artikelübersicht', () => {
       expect(html, String(i)).not.toContain('wählen die Stückzahl');
       expect(html, String(i)).not.toContain('Direkt kaufen');
       // Kein Sackgassen-Kopf: der Weg zur Anfrage steht auf der Seite.
-      expect(html, String(i)).toContain('Artikel anfragen');
+      expect(html, String(i)).toContain('Individuelle Anfrage');
       expect(html, String(i)).toMatch(/href="[^"]*artikel=Schlie%C3%9Ftechnik/);
     }
   });
@@ -105,7 +105,7 @@ describe('Artikelübersicht', () => {
   it('mit bestellbarem Artikel: kein zusätzlicher Anfrage-Knopf über der Liste', async () => {
     zustand.artikel = [artikel('b')];
     const html = await seite();
-    expect(html).not.toContain('Artikel anfragen');
+    expect(html).not.toContain('Individuelle Anfrage');
   });
 
   it('ohne Artikel: dieselbe Anfrage-Fassung im Kopf', async () => {

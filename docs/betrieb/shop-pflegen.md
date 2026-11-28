@@ -79,7 +79,7 @@ So erscheinen die Kategorien für Standardartikel (Art „Artikel“):
 - Ein Artikel in einer Kategorie einer anderen Art (etwa „Autoschlüsselgehäuse“) erscheint in keiner Artikelliste. Wählen Sie für Standardartikel eine Kategorie mit der Art „Artikel“ oder lassen Sie das Feld leer.
 - Jede weitere sichtbare Kategorie mit der Art „Artikel“ und jede Unterkategorie davon hat eine eigene Liste unter `/artikel/kategorie/…` mit Name und Beschreibung der Kategorie. Ist dort als **Ziel** `/artikel` eingetragen oder nichts, führt der Knopf im Shop trotzdem auf diese eigene Liste. Ein anderes Ziel bleibt.
 - Die Liste einer Hauptkategorie verlinkt ihre Unterkategorien, sobald dort Artikel stehen.
-- Ohne Artikel zeigt die Liste den Hinweis und **Artikel anfragen**. Ohne echten Artikel (nur Beispiele oder keine) erscheint sie nicht in Suchmaschinen und nicht in der Sitemap.
+- Ohne Artikel zeigt die Liste den Hinweis und **Individuelle Anfrage**. Ohne echten Artikel (nur Beispiele oder keine) erscheint sie nicht in Suchmaschinen und nicht in der Sitemap.
 - Auf der Seite eines Artikels steht oben in der Pfadzeile seine Kategorie, etwa „Shop › Schließtechnik und Zubehör › Name des Artikels“.
 
 Ein Artikel kommt in eine Kategorie über das Feld **Kategorie** rechts im Artikel.
@@ -211,6 +211,6 @@ Für Entwickler: Ohne Datenbank liest die Seite Standardartikel aus `content/sta
 
 - Auf der Startseite führt die Kachel **Onlineshop** an Platz 7 auf die Seite `/shop`. Sie steht unter **Inhalte › Rubriken** wie die übrigen Kacheln (Reihenfolge 65, zwischen Fahrradschlüssel und Schlüssel nach Vorlage). In der Navigation steht sie unter **Mehr**. Die Seite `/shop` zeigt dazu den Ablauf aus dieser Rubrik.
 - Neu unter **Shop › Shop-Kategorien**: die Hauptkategorie **Elektronische Zutrittslösungen** und unter **Schließtechnik und Zubehör** die Unterkategorien **Panikschlösser**, **Türgarnituren** und **Sicherheitsbeschläge**. Sie sind sofort zum Befüllen da: Im Artikel rechts unter **Kategorie** auswählen.
-- Ohne veröffentlichte Artikel erscheinen die Unterkategorien in keiner Liste und nicht in der Sitemap. Die Hauptkategorie steht auf `/shop` mit dem Hinweis und **Artikel anfragen**, bis es Artikel gibt.
+- Ohne veröffentlichte Artikel erscheinen die Unterkategorien in keiner Liste und nicht in der Sitemap. Die Hauptkategorie steht auf `/shop` mit dem Hinweis und **Individuelle Anfrage**, bis es Artikel gibt.
 - Sobald Artikel der Kategorie **Elektronische Zutrittslösungen** veröffentlicht sind, zeigt die Seite `/elektronische-zutrittsloesungen` den Abschnitt **Produkte mit Preisen** mit bis zu sechs Artikeln und dem Weg zur ganzen Liste. Ganze Projekte bleiben eine Anfrage über **Bedarf erfassen**, ohne Gesamtpreis.
 - Auf `/shop` stehen bei den gleichschließenden Zylindern die zwei Wege für BKS PZ 88 als eigene Einstiege. Laden Sie bei einer Hauptkategorie unter **Bild der Kategorie** ein Foto hoch, erscheint es dort über dem Namen.

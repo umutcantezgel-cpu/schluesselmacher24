@@ -171,7 +171,7 @@ export default async function ArtikelPage() {
             {!direktkauf && (
               <div className="mt-6">
                 <ButtonLink href={anfragePfad} variant="outline">
-                  Artikel anfragen
+                  Individuelle Anfrage
                 </ButtonLink>
               </div>
             )}
@@ -196,7 +196,7 @@ export default async function ArtikelPage() {
                   Zur Beratung
                 </ButtonLink>
                 <ButtonLink href={anfragePfad} variant="outline">
-                  Artikel anfragen
+                  Individuelle Anfrage
                 </ButtonLink>
               </div>
             </CardBody>

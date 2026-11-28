@@ -48,7 +48,7 @@ function istLeistungsAnfrage(ziel: string): boolean {
 /**
  * Weg einer Kategorie mit `anzahl` sichtbaren Produkten:
  * - Codeprodukte: mit Produkten die Produktliste, sonst „Code anfragen“.
- * - Artikel: mit Produkten die Artikelliste, sonst „Artikel anfragen“ mit dem Kategorienamen. Eine weitere
+ * - Artikel: mit Produkten die Artikelliste, sonst „Individuelle Anfrage“ mit dem Kategorienamen (Begriff der Inhaberin, Briefing 28.11.2026). Eine weitere
  *   Artikel-Kategorie (nicht die erste, `ersteArtikel` falsch), deren Ziel leer ist oder auf `/artikel` zeigt,
  *   führt auf ihre eigene Liste unter `/artikel/kategorie/…` (FA-10-11).
  * - Konfigurator: immer der Konfigurator.
@@ -69,7 +69,7 @@ export function kategorieWeg(
     case 'artikel':
       return anzahl > 0
         ? { href: artikelZiel(kategorie, ersteArtikel), label: 'Zu den Artikeln' }
-        : { href: artikelAnfragePfad(kategorie.name), label: 'Artikel anfragen', hinweis };
+        : { href: artikelAnfragePfad(kategorie.name), label: 'Individuelle Anfrage', hinweis };
     case 'konfigurator':
       return { href: kategorie.ziel, label: 'Zum Konfigurator' };
     default: {
