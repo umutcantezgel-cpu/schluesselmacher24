@@ -18,6 +18,7 @@ import { bauformen, umbauBeispiele } from './fahrzeugteile';
 import { tutorials } from './tutorials';
 import { bksPz88 } from './bks-pz88';
 import { abusMagtec } from './abus-magtec';
+import { systemerklaerungen } from './systemerklaerungen';
 
 function records(): BusinessRecord[] {
   return [];
@@ -51,6 +52,7 @@ export const defaults: { [K in CollectionName]: () => Collections[K] } = {
   tutorials,
   bksPz88,
   abusMagtec,
+  systemerklaerungen,
 };
 
 export { codeLineFamilies } from './code-lines';

@@ -37,6 +37,7 @@ import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { Vorgaenge } from '@/payload-types';
+import { erklaertexteMitStandard, type Erklaertexte } from './systemerklaerungen';
 
 export type { CollectionName, Collections, DataAdapter, VorgangsAenderung };
 
@@ -86,6 +87,24 @@ export async function getBksPz88(): Promise<BksPz88Daten> {
  */
 export async function getAbusMagtec(): Promise<AbusMagtecDaten> {
   return ladeAbusMagtec(await getCollection('abusMagtec'));
+}
+
+/**
+ * Erklärtexte der Schließsysteme (/schliessanlagen) und der Zutrittsbausteine (/elektronische-zutrittsloesungen),
+ * Paket FA-INHALT-06. Je Feld gilt der gepflegte Text, leer heißt Standardtext. Ohne Datenbank liest die Seite
+ * content/systemerklaerungen.json; scheitert das Lesen, gelten die Standardtexte: Die Seite bricht nie.
+ * Im `try` steht nur das Lesen der Daten, keine Anfrage-Funktion von Next.js (headers, cookies, notFound).
+ */
+export async function getSystemerklaerungen(): Promise<Erklaertexte> {
+  try {
+    return erklaertexteMitStandard(await getCollection('systemerklaerungen'));
+  } catch (fehler) {
+    console.warn(
+      'Erklärtexte nicht lesbar, es gelten die Standardtexte:',
+      fehler instanceof Error ? fehler.message : String(fehler),
+    );
+    return erklaertexteMitStandard(null);
+  }
 }
 
 export async function getVehicleMakes() {

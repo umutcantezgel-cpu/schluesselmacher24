@@ -25,7 +25,9 @@
  * selbst. Einträge mit offenem Entwurf oder im Papierkorb bleiben unberührt.
  *
  * Globals werden einmal übernommen; danach füllt der Seed nur neue Felder,
- * die noch leer sind (`GLOBAL_ERGAENZUNGEN`).
+ * die noch leer sind (`GLOBAL_ERGAENZUNGEN`). Ausnahme sind die Erklärtexte
+ * (FA-INHALT-06): je System und Baustein eine Zeile mit Startwert-Abgleich je
+ * Textfeld, siehe `erklaertexteUebernehmen`.
  */
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -38,6 +40,12 @@ import { ohneBeispiele } from '../lib/beispiele';
 import { JsonFileAdapter } from '../lib/data/json-adapter';
 import * as m from '../lib/data/payload-mapping';
 import { ZYLINDERSYSTEME, blockGefuellt, zylindersystemeZuPayload } from '../lib/data/zylindersysteme';
+import {
+  SCHLIESSSYSTEM_FELDER,
+  ZUTRITTSBAUSTEIN_FELDER,
+  erklaertexteMitStandard,
+  erklaertexteZuPayload,
+} from '../lib/data/systemerklaerungen';
 import { ladeAbusMagtec } from '../lib/abus-magtec/laden';
 import { ladeBksPz88 } from '../lib/bks-pz88/laden';
 import type { SystemPflege } from '../lib/zylindersystem/pflege';
@@ -449,6 +457,90 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     console.log(`  ${slug}: ergänzt (${Object.keys(aenderung).join(', ')})`);
   }
 
+  /**
+   * Erklärtexte (FA-INHALT-06): je System und Baustein eine Zeile im Global, Schlüssel ist die Kennung.
+   * Fehlende Zeilen legt der Seed mit dem Startwert an; eine Zeile, die das Team entfernt hat, kommt nicht
+   * wieder (dort gilt ohnehin der Standardtext). Je Textfeld gilt der Startwert-Abgleich: Steht noch der
+   * Wert darin, den der Seed zuletzt geschrieben hat, folgt das Feld dem aktuellen Startwert aus
+   * content/systemerklaerungen.json. Was das Team geändert oder geleert hat, bleibt.
+   */
+  async function erklaertexteUebernehmen() {
+    const slug = 'systemerklaerungen';
+    const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Daten;
+    const start = erklaertexteZuPayload(erklaertexteMitStandard(await quelle.read('systemerklaerungen'))) as unknown as Record<
+      string,
+      Daten[]
+    >;
+    const stand = (await payload.kv.get<Stand>(standVermerk(slug))) ?? {};
+    const bekannt = new Set((await payload.kv.get<{ schluessel: string[] }>(schluesselVermerk(slug)))?.schluessel ?? []);
+    /** Vergleichswert eines Felds: Text oder Liste der Stichpunkte, leer ist leer. */
+    const wert = (zeile: Daten, feld: string) =>
+      feld === 'stichpunkte'
+        ? (Array.isArray(zeile.stichpunkte) ? (zeile.stichpunkte as Daten[]) : []).map((punkt) => normal(punkt?.text))
+        : normal(zeile[feld]);
+    const summen = (zeile: Daten, felder: readonly string[]) =>
+      Object.fromEntries(felder.map((feld) => [feld, pruefsumme(wert(zeile, feld))]));
+    let angelegt = 0;
+    let abgeglichen = 0;
+    const daten: Daten = {};
+
+    for (const [liste, felder] of [
+      ['schliesssysteme', SCHLIESSSYSTEM_FELDER],
+      ['zutrittsbausteine', ZUTRITTSBAUSTEIN_FELDER],
+    ] as const) {
+      const vorhanden = Array.isArray(doc[liste]) ? (doc[liste] as Daten[]) : [];
+      const vorlagen = start[liste] ?? [];
+      const zeilen = vorhanden.map((zeile) => {
+        const vorlage = vorlagen.find((v) => v.kennung === zeile.kennung);
+        if (!vorlage) return zeile;
+        const schluessel = `${liste}:${String(zeile.kennung)}`;
+        bekannt.add(schluessel);
+        const eigenerStand = { ...stand[schluessel] };
+        const neu: Daten = { ...zeile };
+        let geaendert = false;
+        for (const feld of felder) {
+          const summeNeu = pruefsumme(wert(vorlage, feld));
+          const summeDb = pruefsumme(wert(zeile, feld));
+          if (summeDb === summeNeu) {
+            eigenerStand[feld] = summeNeu;
+            continue;
+          }
+          // Nur was der Seed selbst geschrieben hat, folgt dem Startwert; alles andere gehört dem Team.
+          if (eigenerStand[feld] !== summeDb) continue;
+          neu[feld] = vorlage[feld];
+          eigenerStand[feld] = summeNeu;
+          geaendert = true;
+        }
+        stand[schluessel] = eigenerStand;
+        if (geaendert) abgeglichen += 1;
+        return neu;
+      });
+      for (const vorlage of vorlagen) {
+        const schluessel = `${liste}:${String(vorlage.kennung)}`;
+        if (vorhanden.some((zeile) => zeile.kennung === vorlage.kennung) || bekannt.has(schluessel)) continue;
+        zeilen.push(vorlage);
+        bekannt.add(schluessel);
+        stand[schluessel] = summen(vorlage, felder);
+        angelegt += 1;
+      }
+      daten[liste] = zeilen;
+    }
+
+    if (angelegt || abgeglichen) {
+      try {
+        await payload.updateGlobal({ slug, data: daten as never, context });
+      } catch (fehler) {
+        // Ein Inhaltsproblem darf den Produktions-Build nicht abbrechen; der nächste Lauf versucht es erneut.
+        console.warn(`  ${slug}: nicht übernommen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
+        return;
+      }
+    }
+    await payload.kv.set(schluesselVermerk(slug), { schluessel: [...bekannt].sort() });
+    await payload.kv.set(standVermerk(slug), stand);
+    const teile = [angelegt && `${angelegt} angelegt`, abgeglichen && `${abgeglichen} abgeglichen`].filter(Boolean);
+    console.log(`  ${slug}: ${teile.length ? teile.join(', ') : 'aktuell'}`);
+  }
+
   const kennung = (doc: Daten) => (typeof doc.kennung === 'string' && doc.kennung ? doc.kennung : undefined);
 
   async function seed() {
@@ -770,6 +862,8 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       (d) => Boolean((d.tuerAbsicherung as { tuerarten?: unknown[] } | undefined)?.tuerarten?.length),
       async () => RICHTWERTE,
     );
+    // Erklärtexte der Schließsysteme und Zutrittsbausteine (FA-INHALT-06).
+    await erklaertexteUebernehmen();
 
     console.log('Fertig.');
   }

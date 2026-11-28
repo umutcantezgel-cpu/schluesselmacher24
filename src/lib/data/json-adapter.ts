@@ -35,6 +35,8 @@ const FILE_NAMES: Record<CollectionName, string> = {
   bksPz88: 'bks-pz88.json',
   // ABUS Magtec.1500 (B28-MAGTEC-01): Preisraster aus dem Briefing der Inhaberin, Rückfall in den Defaults.
   abusMagtec: 'abus-magtec.json',
+  // Erklärtexte (FA-INHALT-06): Rückfall in den Defaults; leere Felder ergänzt getSystemerklaerungen.
+  systemerklaerungen: 'systemerklaerungen.json',
 };
 
 /**

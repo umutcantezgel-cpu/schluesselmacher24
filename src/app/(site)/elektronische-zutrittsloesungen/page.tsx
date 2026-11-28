@@ -2,7 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-import { getCollection, getHersteller, getKategorien, getPageContent, getRubrik } from '@/lib/data';
+import { getCollection, getHersteller, getKategorien, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { systemerklaerungen as standardtexte } from '@/lib/data/defaults/systemerklaerungen';
+import {
+  ZUTRITTSBAUSTEIN_KENNUNGEN,
+  mitTexten,
+  type ZutrittsbausteinKennung,
+  type ZutrittsbausteinText,
+} from '@/lib/data/systemerklaerungen';
 import { sortiereArtikel } from '@/lib/artikel';
 import { ZUTRITT_KATEGORIE, kategorieAbschnitt } from '@/lib/data/shop';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
@@ -63,13 +70,11 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Fach-Icon oder Glyph eines Bausteins: beide nehmen `size` und `className`. */
 type BausteinIcon = ComponentType<{ size?: number; className?: string }>;
 
-/* Die elf Bausteine einer elektronischen Zutrittslösung — je Baustein wird
-   erklärt, was er leistet und wann er sinnvoll ist. */
-interface BuildingBlock {
-  id: string;
-  title: string;
-  body: string;
-  points: string[];
+/* Die elf Bausteine einer elektronischen Zutrittslösung — je Baustein wird erklärt, was er leistet
+   und wann er sinnvoll ist. Titel, Text und Stichpunkte pflegt der Betrieb im Admin (Global
+   „Erklärtexte Schließanlagen und Zutritt“, FA-INHALT-06); Symbol, Breite und Reihenfolge
+   (`ZUTRITTSBAUSTEIN_KENNUNGEN`) stehen hier im Code. */
+interface BausteinTeile {
   icon: BausteinIcon;
   /** Fach-Icons 40 px, Glyphen 24 px (KERN K-008a). */
   iconSize: 24 | 40;
@@ -77,167 +82,26 @@ interface BuildingBlock {
   wide?: boolean;
 }
 
-const BLOCKS: BuildingBlock[] = [
-  {
-    id: 'rfid',
-    title: 'RFID-Transponder und Zutrittskarten',
-    body:
-      'RFID heißt, dass ein Chip per Funk gelesen wird. Sie halten eine Karte oder einen '
-      + 'Transponder, also einen kleinen Anhänger mit Chip, vor einen Leser. Der Leser prüft, ob '
-      + 'Sie hinein dürfen. Das Medium hat keinen Bart und lässt sich nicht nachfeilen.',
-    points: [
-      'Karten im Scheckkartenformat, Schlüsselanhänger oder Aufkleber',
-      'Ein Medium kann mehrere Türen öffnen, ohne dass Schlüssel dazukommen',
-      'Ausgeben und Entziehen erledigen Sie in der Verwaltung, nicht an der Tür',
-    ],
-    icon: IconTransponder,
-    iconSize: 40,
-  },
-  {
-    id: 'smartphone',
-    title: 'Smartphone- und App-Steuerung',
-    body:
-      'Die Berechtigung liegt in einer App auf dem Smartphone. Das ist praktisch, wenn jemand '
-      + 'kurzfristig hinein muss und Sie keine Karte übergeben können.',
-    points: [
-      'Keine Übergabe eines Gegenstands nötig',
-      'Setzt voraus, dass alle Beteiligten ein geeignetes Gerät haben und bedienen wollen',
-      'Sinnvoll als Ergänzung, selten als einziges Medium',
-    ],
-    icon: IconSmarteFunktionen,
-    iconSize: 40,
-  },
-  {
-    id: 'pin',
-    title: 'PIN-Code und Tastatur',
-    body:
-      'Sie tippen eine Zahlenfolge an einer Tastatur ein. Mitnehmen müssen Sie nichts. Dafür muss '
-      + 'der Code bekannt sein und geheim bleiben.',
-    points: [
-      'Gut für Räume mit wechselnden, kurz anwesenden Personen',
-      'Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden',
-      'Häufig in Kombination mit Karte oder Transponder eingesetzt',
-    ],
-    icon: GlyphRaute,
-    iconSize: 24,
-  },
-  {
-    id: 'digitale-zylinder',
-    title: 'Digitale Zylinder',
-    body:
-      'Ein digitaler Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Erst '
-      + 'wenn er ein berechtigtes Medium erkennt, etwa eine Karte oder einen Transponder, können '
-      + 'Sie mit dem Knauf schließen.',
-    points: [
-      'In der Regel ohne Kabel und ohne Eingriff in das Türblatt',
-      'Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl',
-      'Läuft mit Batterie, deshalb gehört der Batteriewechsel in die Planung',
-    ],
-    icon: IconProfilzylinder,
-    iconSize: 40,
-  },
-  {
-    id: 'beschlaege',
-    title: 'Elektronische Beschläge und Smart Locks',
-    body:
-      'Hier wird nicht der Zylinder getauscht, sondern der Beschlag mit dem ganzen Griffbereich. '
-      + 'Das ist sinnvoll, wenn Sie zum Leser auch einen anderen Griff oder einen Schutzbeschlag '
-      + 'brauchen.',
-    points: [
-      'Leser und Griff bilden eine Einheit',
-      'Ob er passt, hängt von Türstärke, Schlossart und Dornmaß ab, dem Abstand von der Türkante zur Mitte des Zylinders',
-      'Bei Brand- und Fluchttüren gelten besondere Anforderungen an die Ausführung',
-    ],
-    icon: IconSchutzbeschlag,
-    iconSize: 40,
-  },
-  {
-    id: 'zeitlich-begrenzt',
-    title: 'Zeitlich begrenzte Zugangsberechtigungen',
-    body:
-      'Eine Berechtigung bekommt ein Start- und ein Enddatum. Danach öffnet das Medium nicht mehr, '
-      + 'auch wenn niemand es zurückgegeben hat.',
-    points: [
-      'Passend für Handwerk, Reinigung, Praktikum oder befristete Verträge',
-      'Verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben',
-      'Der Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern',
-    ],
-    icon: IconTermin,
-    iconSize: 40,
-  },
-  {
-    id: 'benutzerverwaltung',
-    title: 'Benutzerverwaltung und Berechtigungsgruppen',
-    body:
-      'Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die '
-      + 'Rechte pflegen Sie dann für die Gruppe, nicht für jede einzelne Person.',
-    points: [
-      'Neue Personen übernehmen die Rechte ihrer Gruppe',
-      'Änderungen wirken auf alle Mitglieder gleichzeitig',
-      'Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden',
-    ],
-    icon: GlyphPersonen,
-    iconSize: 24,
-  },
-  {
-    id: 'zeitprofile',
-    title: 'Berechtigungen nach Wochentag oder Uhrzeit',
-    body:
-      'Sie legen nicht nur fest, wer eine Tür öffnen darf, sondern auch wann. Ein Medium öffnet '
-      + 'dann nur in den hinterlegten Zeitfenstern.',
-    points: [
-      'Zum Beispiel Reinigung nur dienstags und donnerstags am Abend',
-      'Zeitfenster je Tür und je Gruppe unterschiedlich möglich',
-      'Feiertage und Ausnahmen sind je nach System gesondert zu pflegen',
-    ],
-    icon: GlyphUhr,
-    iconSize: 24,
-  },
-  {
-    id: 'sperren',
-    title: 'Verlorene Karten und Transponder schnell sperren',
-    body:
-      'Geht eine Karte oder ein Transponder verloren, wird das Medium gesperrt. Die Zylinder '
-      + 'bleiben, wie sie sind. Ganze Schließungen müssen Sie nicht austauschen.',
-    points: [
-      'Ersatzmedium wird mit denselben Rechten ausgegeben',
-      'Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden',
-      'Bei online verwalteten Anlagen wirkt die Sperre sofort',
-    ],
-    icon: GlyphVerbot,
-    iconSize: 24,
-  },
-  {
-    id: 'protokoll',
-    title: 'Ereignisprotokoll (optional)',
-    body:
-      'Manche Systeme können festhalten, welches Medium wann an welcher Tür verwendet wurde. Diese '
-      + 'Funktion ist optional und nur dort einsetzbar, wo System und Einsatzbereich das '
-      + 'rechtmäßig zulassen.',
-    points: [
-      'Umfang und Aufbewahrungsdauer werden vor der Einrichtung festgelegt',
-      'In vielen Objekten ist die Funktion nicht erforderlich und bleibt abgeschaltet',
-      'Ob und wie protokolliert wird, entscheiden Sie als Betreiber',
-    ],
-    icon: IconNachweis,
-    iconSize: 40,
-    wide: true,
-  },
-  {
-    id: 'kombination',
-    title: 'Kombination aus mechanischer und elektronischer Lösung',
-    body:
-      'Sie können beides verbinden. Türen, an denen die Nutzer oft wechseln, bekommen eine '
-      + 'elektronische Lösung. Wo sich selten etwas ändert, bleibt es beim mechanischen Schlüssel.',
-    points: [
-      'Häufig elektronisch an Haupteingang, Technik- und Lagerräumen',
-      'Mechanisch an Innentüren mit festem Nutzerkreis',
-      'Wir planen beide Teile zusammen, damit die Übersicht über alle Schlüssel und Medien stimmt',
-    ],
-    icon: IconKombinierteKonzepte,
-    iconSize: 40,
-  },
-];
+type BuildingBlock = BausteinTeile & ZutrittsbausteinText;
+
+const BLOCKS: Record<ZutrittsbausteinKennung, BausteinTeile> = {
+  rfid: { icon: IconTransponder, iconSize: 40 },
+  smartphone: { icon: IconSmarteFunktionen, iconSize: 40 },
+  pin: { icon: GlyphRaute, iconSize: 24 },
+  'digitale-zylinder': { icon: IconProfilzylinder, iconSize: 40 },
+  beschlaege: { icon: IconSchutzbeschlag, iconSize: 40 },
+  'zeitlich-begrenzt': { icon: IconTermin, iconSize: 40 },
+  benutzerverwaltung: { icon: GlyphPersonen, iconSize: 24 },
+  zeitprofile: { icon: GlyphUhr, iconSize: 24 },
+  sperren: { icon: GlyphVerbot, iconSize: 24 },
+  protokoll: { icon: IconNachweis, iconSize: 40, wide: true },
+  kombination: { icon: IconKombinierteKonzepte, iconSize: 40 },
+};
+
+/** Die Bausteine mit den Texten aus der Datenschicht; fehlt ein Text, gilt der Standardtext. */
+function bausteineMit(texte: readonly ZutrittsbausteinText[]): BuildingBlock[] {
+  return mitTexten(ZUTRITTSBAUSTEIN_KENNUNGEN, BLOCKS, texte, standardtexte().zutrittsbausteine);
+}
 
 /**
  * Spalte je Baustein, wie das CSS-Raster sie setzt: Die Zeilen füllen sich von links,
@@ -246,8 +110,8 @@ const BLOCKS: BuildingBlock[] = [
 function spaltenStart(spalten: number, breiteWide: number): number[] {
   const starts: number[] = [];
   let spalte = 0;
-  for (const block of BLOCKS) {
-    const breite = block.wide ? breiteWide : 1;
+  for (const id of ZUTRITTSBAUSTEIN_KENNUNGEN) {
+    const breite = BLOCKS[id].wide ? breiteWide : 1;
     if (spalte + breite > spalten) spalte = 0;
     starts.push(spalte);
     spalte = (spalte + breite) % spalten;
@@ -411,6 +275,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
   const rubrik = await getRubrik('elektronische-schliesssysteme');
   const page = await getPageContent(ROUTE);
   const hersteller = await getHersteller();
+  // Erklärtexte der Bausteine aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
+  const bausteine = bausteineMit((await getSystemerklaerungen()).zutrittsbausteine);
   // Produkte mit Preisen (B28-SHOP-01): veröffentlichte Artikel der Shop-Kategorie; ohne Artikel kein Abschnitt.
   // Projekte bleiben Anfrage über den Konfigurator, ohne Gesamtpreis.
   const [kategorien, alleArtikel] = await Promise.all([getKategorien(), getCollection('standardArticles')]);
@@ -563,7 +429,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
         {/* Haarlinien wie im Leistungsportfolio der Türtechnik; mobil eine Spalte */}
         <ul className="mt-12 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-          {BLOCKS.map((block, index) => {
+          {bausteine.map((block, index) => {
             const Icon = block.icon;
             const sm = SPALTE_AB_SM[index] > 0;
             const lg = SPALTE_AB_LG[index] > 0;
@@ -572,7 +438,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
                 key={block.id}
                 id={block.id}
                 className={cn(
-                  'border-b border-border',
+                  // Gepflegte Texte (FA-INHALT-06): Die Spalte darf schrumpfen, lange Wörter brechen um (A-068).
+                  'min-w-0 border-b border-border [overflow-wrap:anywhere]',
                   block.wide && 'lg:col-span-2',
                   block.id === 'kombination' && 'sm:col-span-2 lg:col-span-1',
                   sm && 'sm:border-l',
@@ -596,10 +463,10 @@ export default async function ElektronischeZutrittsloesungenPage() {
                   <p className="mt-2 text-small text-foreground-muted">{block.body}</p>
 
                   <ul className="mt-4 space-y-2 text-small text-foreground-muted">
-                    {block.points.map((point) => (
-                      <li key={point} className="flex gap-2.5">
+                    {block.points.map((point, punkt) => (
+                      <li key={`${punkt}-${point}`} className="flex gap-2.5">
                         <GlyphHaken size={16} className="mt-0.5 shrink-0 text-primary" />
-                        <span>{point}</span>
+                        <span className="min-w-0">{point}</span>
                       </li>
                     ))}
                   </ul>

@@ -148,12 +148,14 @@ export interface Config {
     zylinderkatalog: Zylinderkatalog;
     zylindersysteme: Zylindersysteme;
     richtwerte: Richtwerte;
+    systemerklaerungen: Systemerklaerungen;
     einstellungen: Einstellungen;
   };
   globalsSelect: {
     zylinderkatalog: ZylinderkatalogSelect<false> | ZylinderkatalogSelect<true>;
     zylindersysteme: ZylindersystemeSelect<false> | ZylindersystemeSelect<true>;
     richtwerte: RichtwerteSelect<false> | RichtwerteSelect<true>;
+    systemerklaerungen: SystemerklaerungenSelect<false> | SystemerklaerungenSelect<true>;
     einstellungen: EinstellungenSelect<false> | EinstellungenSelect<true>;
   };
   locale: null;
@@ -4779,6 +4781,110 @@ export interface Richtwerte {
   createdAt?: string | null;
 }
 /**
+ * Texte der Seiten „Schließanlagen“ und „Elektronische Zutrittslösungen“. Jedes Feld, das Sie leer lassen, zeigt auf der Seite den Standardtext. Bitte keine Preise, keine Zusagen zu Normen und keine Herstellerversprechen eintragen. Schritt für Schritt: Anleitung „Erklärtexte pflegen“.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "systemerklaerungen".
+ */
+export interface Systemerklaerungen {
+  id: number;
+  /**
+   * Ein Eintrag je System. Die Reihenfolge, die Abkürzungen (Z, HS, GHS) und die Zeichnungen stehen fest auf der Seite. Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an.
+   */
+  schliesssysteme?:
+    | {
+        /**
+         * Welches System dieser Eintrag erklärt.
+         */
+        kennung: 'gleichschliessung' | 'z' | 'hs' | 'ghs' | 'erweiterbar';
+        /**
+         * Volle Bezeichnung, etwa „Hauptschlüsselanlage“. Die Abkürzung in Klammern ergänzt die Seite selbst. Leer lassen heißt: der Standardtext gilt.
+         */
+        name?: string | null;
+        /**
+         * Der Text unter dem Namen. Leer lassen heißt: der Standardtext gilt.
+         */
+        erklaerung?: string | null;
+        /**
+         * Leer lassen heißt: der Standardtext gilt.
+         */
+        geeignetFuer?: string | null;
+        /**
+         * Spalte der Vergleichstabelle. Leer lassen heißt: der Standardtext gilt.
+         */
+        wasOeffnetWas?: string | null;
+        /**
+         * Spalte der Vergleichstabelle. Leer lassen heißt: der Standardtext gilt.
+         */
+        typischFuer?: string | null;
+        /**
+         * Spalte der Vergleichstabelle. Beginnt der Text mit „Ja“ oder „Begrenzt“, hebt die Seite dieses Wort hervor. Leer lassen heißt: der Standardtext gilt.
+         */
+        erweiterbar?: string | null;
+        /**
+         * Überschrift hinter dem Info-Symbol (i). Leer lassen heißt: der Standardtext gilt.
+         */
+        infoTitel?: string | null;
+        /**
+         * Text hinter dem Info-Symbol (i). Leer lassen heißt: der Standardtext gilt.
+         */
+        infoText?: string | null;
+        /**
+         * Kurze Merkpunkte mit Haken, je Zeile einer. Leere Zeilen fallen weg. Ohne Stichpunkte gelten die Standardpunkte.
+         */
+        stichpunkte?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Ein Eintrag je Baustein. Reihenfolge, Nummer und Symbol stehen fest auf der Seite. Bitte keinen Baustein doppelt anlegen; einen neuen Baustein legt der Entwickler an.
+   */
+  zutrittsbausteine?:
+    | {
+        /**
+         * Welchen Baustein dieser Eintrag erklärt.
+         */
+        kennung:
+          | 'rfid'
+          | 'smartphone'
+          | 'pin'
+          | 'digitale-zylinder'
+          | 'beschlaege'
+          | 'zeitlich-begrenzt'
+          | 'benutzerverwaltung'
+          | 'zeitprofile'
+          | 'sperren'
+          | 'protokoll'
+          | 'kombination';
+        /**
+         * Leer lassen heißt: der Standardtext gilt.
+         */
+        titel?: string | null;
+        /**
+         * Der Text unter dem Titel. Leer lassen heißt: der Standardtext gilt.
+         */
+        text?: string | null;
+        /**
+         * Kurze Merkpunkte mit Haken, je Zeile einer. Leere Zeilen fallen weg. Ohne Stichpunkte gelten die Standardpunkte.
+         */
+        stichpunkte?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "einstellungen".
  */
@@ -5320,6 +5426,49 @@ export interface RichtwerteSelect<T extends boolean = true> {
             };
         anfahrtVon?: T;
         anfahrtBis?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "systemerklaerungen_select".
+ */
+export interface SystemerklaerungenSelect<T extends boolean = true> {
+  schliesssysteme?:
+    | T
+    | {
+        kennung?: T;
+        name?: T;
+        erklaerung?: T;
+        geeignetFuer?: T;
+        wasOeffnetWas?: T;
+        typischFuer?: T;
+        erweiterbar?: T;
+        infoTitel?: T;
+        infoText?: T;
+        stichpunkte?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  zutrittsbausteine?:
+    | T
+    | {
+        kennung?: T;
+        titel?: T;
+        text?: T;
+        stichpunkte?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

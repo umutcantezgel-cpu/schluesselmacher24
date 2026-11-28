@@ -1,0 +1,71 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import type { Erklaertexte } from '@/lib/data/systemerklaerungen';
+
+/*
+ * /schliessanlagen liest die Erklärtexte der Systeme über die Datenschicht (Paket FA-INHALT-06): Ein im Admin
+ * gepflegter Text erscheint im Reiter, bei der erweiterbaren Anlage und im Vergleich; ohne gepflegten Text der
+ * Standardtext. Die Texte sind erfunden (G4).
+ */
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ prefetch: () => {}, push: () => {}, replace: () => {} }),
+  usePathname: () => '/schliessanlagen',
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+const zustand: { texte: Erklaertexte | null } = { texte: null };
+
+vi.mock('@/lib/data', async () => {
+  const { defaults } = await import('@/lib/data/defaults');
+  return {
+    getRubrik: async () => null,
+    getPageContent: async () => null,
+    getCodeLines: async () => [],
+    getSystemerklaerungen: async () => zustand.texte ?? defaults.systemerklaerungen(),
+  };
+});
+vi.mock('@/lib/tutorials/hinweise', () => ({ tutorialVerweiseFuer: async () => [] }));
+vi.mock('@/components/seo/verweise', () => ({ gegenrichtung: async () => [] }));
+
+const { defaults } = await import('@/lib/data/defaults');
+const { erklaertexteMitStandard } = await import('@/lib/data/systemerklaerungen');
+const { default: Seite } = await import('./page');
+
+const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/\s+/g, ' ');
+
+beforeEach(() => {
+  zustand.texte = null;
+});
+
+describe('/schliessanlagen: Erklärtexte aus der Datenschicht', () => {
+  it('zeigt ohne gepflegte Texte die Standardtexte aller fünf Systeme', async () => {
+    const t = text(renderToStaticMarkup(await Seite()));
+    for (const s of defaults.systemerklaerungen().schliesssysteme) {
+      expect(t, s.id).toContain(s.opensWhat);
+      expect(t, s.id).toContain(s.typicalFor);
+    }
+    expect(t).toContain(defaults.systemerklaerungen().schliesssysteme[0].explanation);
+  });
+
+  it('zeigt gepflegte Texte in Reiter, erweiterbarer Anlage und Vergleich; leere Felder zeigen den Standardtext', async () => {
+    zustand.texte = erklaertexteMitStandard({
+      schliesssysteme: [
+        { id: 'gleichschliessung', explanation: 'Erfundene Erklärung im ersten Reiter.', bullets: ['Erfundener Haken'] },
+        { id: 'erweiterbar', explanation: 'Erfundene Erklärung der Reserve.', typicalFor: '' },
+        { id: 'z', label: 'Erfundene Zentralanlage', opensWhat: 'Erfundene Zeile im Vergleich.' },
+      ],
+    });
+    const t = text(renderToStaticMarkup(await Seite()));
+    const standard = defaults.systemerklaerungen().schliesssysteme;
+    expect(t).toContain('Erfundene Erklärung im ersten Reiter.');
+    expect(t).toContain('Erfundener Haken');
+    expect(t).toContain('Erfundene Erklärung der Reserve.');
+    expect(t).toContain('Erfundene Zentralanlage (Z)');
+    expect(t).toContain('Erfundene Zeile im Vergleich.');
+    expect(t).not.toContain(standard.find((s) => s.id === 'gleichschliessung')!.explanation);
+    expect(t).not.toContain(standard.find((s) => s.id === 'erweiterbar')!.explanation);
+    expect(t).toContain(standard.find((s) => s.id === 'erweiterbar')!.typicalFor);
+  });
+});

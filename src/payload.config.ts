@@ -40,6 +40,7 @@ import { WebhookEreignisse } from './payload/collections/WebhookEreignisse';
 import { Widerrufe } from './payload/collections/Widerrufe';
 import { Einstellungen } from './payload/globals/Einstellungen';
 import { Richtwerte } from './payload/globals/Richtwerte';
+import { Systemerklaerungen } from './payload/globals/Systemerklaerungen';
 import { Zylinderkatalog } from './payload/globals/Zylinderkatalog';
 import { Zylindersysteme } from './payload/globals/Zylindersysteme';
 
@@ -112,7 +113,8 @@ export default buildConfig({
     InterneDateien,
     WebhookEreignisse,
   ],
-  globals: [Zylinderkatalog, Zylindersysteme, Richtwerte, Einstellungen],
+  // Erklärtexte (FA-INHALT-06) in der Gruppe Inhalte.
+  globals: [Zylinderkatalog, Zylindersysteme, Richtwerte, Systemerklaerungen, Einstellungen],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: poolKonfiguration(),

@@ -32,6 +32,7 @@ import * as migration_20261116_174304_tutorials from './20261116_174304_tutorial
 import * as migration_20261128_172432_b28_shop_varianten from './20261128_172432_b28_shop_varianten';
 import * as migration_20261128_182710_b28_auto_terminfreigabe from './20261128_182710_b28_auto_terminfreigabe';
 import * as migration_20261128_193139_b28_zylindersysteme from './20261128_193139_b28_zylindersysteme';
+import * as migration_20261128_215901_systemerklaerungen from './20261128_215901_systemerklaerungen';
 
 export const migrations = [
   {
@@ -203,5 +204,10 @@ export const migrations = [
     up: migration_20261128_193139_b28_zylindersysteme.up,
     down: migration_20261128_193139_b28_zylindersysteme.down,
     name: '20261128_193139_b28_zylindersysteme',
+  },
+  {
+    up: migration_20261128_215901_systemerklaerungen.up,
+    down: migration_20261128_215901_systemerklaerungen.down,
+    name: '20261128_215901_systemerklaerungen',
   },
 ];

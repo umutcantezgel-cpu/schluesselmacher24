@@ -23,6 +23,7 @@ import type {
 } from '@/lib/types';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
+import type { Erklaertexte } from './systemerklaerungen';
 
 /**
  * Sammlungen, die im Backend gepflegt werden.
@@ -61,6 +62,8 @@ export interface Collections {
   bksPz88: BksPz88Daten;
   /** ABUS Magtec.1500: Preisraster, Ausführungen und Schalter „Preise bestätigt“ (Paket B28-MAGTEC-01). */
   abusMagtec: AbusMagtecDaten;
+  /** Erklärtexte der Schließsysteme und Zutrittsbausteine (FA-INHALT-06), auch unvollständig gepflegt. */
+  systemerklaerungen: Erklaertexte;
 }
 
 export type CollectionName = keyof Collections;

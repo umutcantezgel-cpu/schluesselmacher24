@@ -1,5 +1,12 @@
-import type { InfoHint, LockSystemExplainer } from '@/lib/types';
+import type { ImageSlot, InfoHint, LockSystemExplainer } from '@/lib/types';
 import type { SchliessDetail, SchliessSystem } from '@/components/visual/interaktiv/schliessplan-interaktiv';
+import { systemerklaerungen as standardtexte } from '@/lib/data/defaults/systemerklaerungen';
+import {
+  SCHLIESSSYSTEM_KENNUNGEN,
+  mitTexten,
+  type SchliesssystemKennung,
+  type SchliesssystemText,
+} from '@/lib/data/systemerklaerungen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
@@ -8,9 +15,9 @@ import { Reveal } from '@/components/visual/motion/reveal';
 /**
  * Ein Schließsystem in Kundensprache.
  *
- * Erweitert den Typ aus der Datenschicht um die Spalten der
- * Vergleichstabelle. Sobald es eine Sammlung für Schließsysteme gibt,
- * kommen diese Angaben aus der Datenschicht statt aus dieser Datei.
+ * Erweitert den Typ aus der Datenschicht um die Spalten der Vergleichstabelle. Die Texte pflegt der
+ * Betrieb im Admin (Global „Erklärtexte Schließanlagen und Zutritt“, FA-INHALT-06); Kürzel und
+ * Zeichnungen stehen hier im Code.
  */
 export interface LockSystemEntry extends LockSystemExplainer {
   /** Wer welche Tür öffnet — Spalte der Vergleichstabelle. */
@@ -25,41 +32,25 @@ export interface LockSystemEntry extends LockSystemExplainer {
   bullets: string[];
 }
 
+/** Feste Teile eines Systems: Kürzel und Zeichnungen hängen am Schließplan-Generator und am Konfigurator. */
+interface SystemTeile {
+  short: string;
+  figure: ImageSlot;
+  /** Zeichnung im Infokasten. */
+  infoFigure: ImageSlot;
+}
+
 /**
- * Die fünf Systeme aus dem Leitfaden. Die Langform steht immer zuerst,
- * die Abkürzung folgt in Klammern — Vorwissen wird nicht vorausgesetzt.
+ * Die fünf Systeme aus dem Leitfaden, Reihenfolge nach `SCHLIESSSYSTEM_KENNUNGEN`. Die Langform steht
+ * immer zuerst, die Abkürzung folgt in Klammern — Vorwissen wird nicht vorausgesetzt.
  */
-export const LOCK_SYSTEMS: LockSystemEntry[] = [
-  {
-    id: 'gleichschliessung',
-    label: 'Gleichschließung',
+const SYSTEM_TEILE: Record<SchliesssystemKennung, SystemTeile> = {
+  gleichschliessung: {
     short: '',
-    explanation:
-      'Alle Zylinder haben dieselbe Schließung. Ein Schlüssel sperrt jede Tür, die dazugehört. '
-      + 'Es gibt keinen Schlüssel mit mehr Rechten und keinen Unterschied zwischen Personen. Wer '
-      + 'den Schlüssel hat, kommt überall hinein.',
-    suitableFor:
-      'Einfamilienhaus, Wohnung mit Keller und Garage, kleine Einheiten mit wenigen Türen und '
-      + 'nur einer Nutzergruppe.',
-    opensWhat: 'Jeder Schlüssel öffnet jede Tür der Anlage.',
-    typicalFor: 'Haus, Wohnung, Garage, Gartenhaus',
-    expandable: 'Begrenzt. Weitere Zylinder mit derselben Schließung sind möglich.',
-    info: {
-      title: 'Gleichschließung',
-      body:
-        'Gleichschließend heißt, dass alle Zylinder dieselbe Schließung haben. Das ist die '
-        + 'einfachste Form, ganz ohne Stufen im Schließplan. Sollen später einzelne Personen nur '
-        + 'einzelne Türen öffnen, reicht eine Gleichschließung nicht mehr aus.',
-      figure: {
-        motif: 'Schemazeichnung Gleichschließung: ein Schlüssel, Linien zu allen Türen',
-        ratio: '4/3',
-      },
+    infoFigure: {
+      motif: 'Schemazeichnung Gleichschließung: ein Schlüssel, Linien zu allen Türen',
+      ratio: '4/3',
     },
-    bullets: [
-      'Ein Schlüssel für alle Türen',
-      'Alle Schlüssel haben dieselben Rechte',
-      'Schnell geplant, wenige Angaben nötig',
-    ],
     figure: {
       motif: 'Schemazeichnung Gleichschließung: ein Schlüsselsymbol, Pfeile zu vier gleichen Türen',
       ratio: '4/3',
@@ -67,37 +58,12 @@ export const LOCK_SYSTEMS: LockSystemEntry[] = [
       note: 'Einfache technische Zeichnung, beschriftet, ohne Fotomaterial.',
     },
   },
-  {
-    id: 'z',
-    label: 'Zentralschlossanlage',
+  z: {
     short: 'Z',
-    explanation:
-      'Bei einer Zentralschlossanlage, auch Zentralschließung genannt, öffnen mehrere verschiedene '
-      + 'Einzelschlüssel dieselben gemeinsamen Türen. Im Mehrfamilienhaus hat jede Partei einen '
-      + 'eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder '
-      + 'Fahrradraum. Einen Schlüssel für alle Wohnungen gibt es hier nicht.',
-    suitableFor:
-      'Mehrfamilienhaus und Wohnanlage mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen.',
-    opensWhat:
-      'Jeder Schlüssel öffnet die eigene Tür und alle gemeinsamen Türen. Einen Hauptschlüssel gibt es nicht.',
-    typicalFor: 'Mehrfamilienhaus, Wohnanlage, Bürogemeinschaft',
-    expandable: 'Ja, wenn der Schließplan Reserven für weitere Parteien vorsieht.',
-    info: {
-      title: 'Zentralschlossanlage (Z)',
-      body:
-        'Das „Z“ steht für Zentralschloss. Man sagt auch Zentralschließung. Zentralschlösser '
-        + 'sitzen in den gemeinsamen Türen, und jeder Schlüssel der Anlage öffnet sie. Die '
-        + 'Wohnungstüren bleiben voneinander getrennt. So behält jede Partei ihren eigenen Bereich.',
-      figure: {
-        motif: 'Schemazeichnung Zentralschlossanlage: drei Wohnungsschlüssel, alle öffnen die Haustür',
-        ratio: '4/3',
-      },
+    infoFigure: {
+      motif: 'Schemazeichnung Zentralschlossanlage: drei Wohnungsschlüssel, alle öffnen die Haustür',
+      ratio: '4/3',
     },
-    bullets: [
-      'Die eigene Tür bleibt privat',
-      'Gemeinsame Türen öffnet jeder Schlüssel',
-      'Kein Schlüssel für alle Wohnungen',
-    ],
     figure: {
       motif: 'Schemazeichnung Zentralschlossanlage: Wohnungstüren getrennt, Haustür und Keller gemeinsam',
       ratio: '4/3',
@@ -105,38 +71,12 @@ export const LOCK_SYSTEMS: LockSystemEntry[] = [
       note: 'Einfache technische Zeichnung, beschriftet, ohne Fotomaterial.',
     },
   },
-  {
-    id: 'hs',
-    label: 'Hauptschlüsselanlage',
+  hs: {
     short: 'HS',
-    explanation:
-      'Bei einer Hauptschlüsselanlage hat jede Person feste Rechte. Ihr Schlüssel öffnet genau die '
-      + 'Türen, die ihr zugeordnet sind. Ein Hauptschlüssel öffnet alle ihm zugeordneten Türen, '
-      + 'meist alle Türen der Anlage. Wer welchen Schlüssel bekommt, legen wir vorher im '
-      + 'Schließplan fest.',
-    suitableFor:
-      'Betrieb, Praxis, Kanzlei, Schule oder Verwaltungsgebäude mit mehreren Abteilungen und '
-      + 'unterschiedlichen Zuständigkeiten.',
-    opensWhat:
-      'Jeder Nutzerschlüssel öffnet nur seine Türen. Der Hauptschlüssel öffnet alle Türen der Anlage.',
-    typicalFor: 'Betrieb, Praxis, Schule, Verwaltung',
-    expandable: 'Ja, wenn im Schließplan Reserven für weitere Türen und Nutzer eingeplant sind.',
-    info: {
-      title: 'Hauptschlüsselanlage (HS)',
-      body:
-        '„HS“ ist die übliche Abkürzung für Hauptschlüssel. Der Hauptschlüssel liegt meist bei '
-        + 'der Leitung oder der Haustechnik. Im Alltag öffnet jede Person nur die Türen, die sie '
-        + 'wirklich braucht. Geht ein Schlüssel verloren, hält sich der Aufwand so in Grenzen.',
-      figure: {
-        motif: 'Schemazeichnung Hauptschlüsselanlage: Hauptschlüssel über drei Abteilungsschlüsseln',
-        ratio: '4/3',
-      },
+    infoFigure: {
+      motif: 'Schemazeichnung Hauptschlüsselanlage: Hauptschlüssel über drei Abteilungsschlüsseln',
+      ratio: '4/3',
     },
-    bullets: [
-      'Ein Hauptschlüssel für alle Türen',
-      'Nutzerschlüssel nur für den eigenen Bereich',
-      'Schließplan legt die Rechte fest',
-    ],
     figure: {
       motif: 'Schemazeichnung Hauptschlüsselanlage: zwei Ebenen, Hauptschlüssel oben, Nutzerschlüssel unten',
       ratio: '4/3',
@@ -144,38 +84,12 @@ export const LOCK_SYSTEMS: LockSystemEntry[] = [
       note: 'Einfache technische Zeichnung, beschriftet, ohne Fotomaterial.',
     },
   },
-  {
-    id: 'ghs',
-    label: 'Generalhauptschlüsselanlage',
+  ghs: {
     short: 'GHS',
-    explanation:
-      'Eine Generalhauptschlüsselanlage hat mehrere Bereiche und mehrere Stufen. Jeder Bereich, '
-      + 'etwa ein Gebäude oder eine Abteilung, hat einen eigenen Hauptschlüssel. Ganz oben steht '
-      + 'der Generalhauptschlüssel, der alles öffnet. Jede Stufe lässt sich getrennt planen.',
-    suitableFor:
-      'Mehrere Gebäude, größere Liegenschaften, Hausverwaltungen mit vielen Objekten und '
-      + 'öffentliche Einrichtungen mit mehreren Bereichen.',
-    opensWhat:
-      'Nutzer, Abteilung oder Gebäude bilden eigene Stufen. Der Generalhauptschlüssel öffnet alles.',
-    typicalFor: 'Mehrere Gebäude, Hausverwaltung, öffentliche Einrichtung',
-    expandable: 'Ja. Das System ist auf Wachstum ausgelegt, wenn die Ebenen sauber geplant sind.',
-    info: {
-      title: 'Generalhauptschlüsselanlage (GHS)',
-      body:
-        '„GHS“ steht für Generalhauptschlüssel. Anders als bei der Hauptschlüsselanlage gibt es '
-        + 'eine Ebene mehr. Jedes Gebäude oder jede Abteilung hat einen eigenen Hauptschlüssel. '
-        + 'Darüber steht ein Schlüssel für die gesamte Liegenschaft. Je mehr Ebenen, desto '
-        + 'wichtiger ist eine saubere Planung von Anfang an.',
-      figure: {
-        motif: 'Schemazeichnung Generalhauptschlüsselanlage: drei Ebenen als Baumstruktur',
-        ratio: '4/3',
-      },
+    infoFigure: {
+      motif: 'Schemazeichnung Generalhauptschlüsselanlage: drei Ebenen als Baumstruktur',
+      ratio: '4/3',
     },
-    bullets: [
-      'Mehrere Ebenen über mehrere Gebäude',
-      'Je Gebäude ein eigener Hauptschlüssel',
-      'Ein Generalhauptschlüssel über allem',
-    ],
     figure: {
       motif: 'Schemazeichnung Generalhauptschlüsselanlage: Baumstruktur über zwei Gebäude',
       ratio: '4/3',
@@ -183,36 +97,12 @@ export const LOCK_SYSTEMS: LockSystemEntry[] = [
       note: 'Einfache technische Zeichnung, beschriftet, ohne Fotomaterial.',
     },
   },
-  {
-    id: 'erweiterbar',
-    label: 'Erweiterbare Anlage',
+  erweiterbar: {
     short: '',
-    explanation:
-      'Das ist kein eigenes Schließsystem, sondern eine Entscheidung bei der Planung. Im '
-      + 'Schließplan bleiben Plätze frei für Türen und Nutzer, die es heute noch nicht gibt. Das '
-      + 'geht bei jedem der vier Systeme. Ohne diese Reserve muss eine Anlage später unter '
-      + 'Umständen neu aufgebaut werden.',
-    suitableFor:
-      'Alle, die mit Umbau, Anbau, weiteren Mietparteien oder zusätzlichen Immobilien rechnen.',
-    opensWhat: 'Wie im gewählten System, dazu Reserven für später.',
-    typicalFor: 'Wachsende Betriebe, Bauvorhaben in Abschnitten, Verwaltungen mit Zukäufen',
-    expandable: 'Ja. Dafür ist diese Planung da.',
-    info: {
-      title: 'Erweiterbare Anlage',
-      body:
-        'Beim Anlegen des Schließplans legen wir fest, wie viele Türen und Schließungen später '
-        + 'noch dazukommen können. Sagen Sie uns dafür, was Sie in den nächsten Jahren vorhaben. '
-        + 'Das gilt auch, wenn noch nichts entschieden ist.',
-      figure: {
-        motif: 'Schemazeichnung erweiterbare Anlage: belegte und freie Plätze im Schließplan',
-        ratio: '4/3',
-      },
+    infoFigure: {
+      motif: 'Schemazeichnung erweiterbare Anlage: belegte und freie Plätze im Schließplan',
+      ratio: '4/3',
     },
-    bullets: [
-      'Freie Plätze im Schließplan',
-      'Spätere Türen ohne Neuaufbau',
-      'Muss zu Beginn festgelegt werden',
-    ],
     figure: {
       motif: 'Schemazeichnung erweiterbare Anlage: Schließplan-Raster mit belegten und freien Feldern',
       ratio: '4/3',
@@ -220,7 +110,20 @@ export const LOCK_SYSTEMS: LockSystemEntry[] = [
       note: 'Einfache technische Zeichnung, beschriftet, ohne Fotomaterial.',
     },
   },
-];
+};
+
+/**
+ * Die Systeme mit den Texten aus der Datenschicht (`getSystemerklaerungen`) und den festen Teilen aus
+ * dem Code. Fehlt ein Text, gilt der Standardtext.
+ */
+export function schliesssystemeMit(texte: readonly SchliesssystemText[]): LockSystemEntry[] {
+  return mitTexten(SCHLIESSSYSTEM_KENNUNGEN, SYSTEM_TEILE, texte, standardtexte().schliesssysteme).map(
+    ({ infoFigure, info, ...eintrag }) => ({ ...eintrag, info: { ...info, figure: infoFigure } }),
+  );
+}
+
+/** Die Systeme mit den Standardtexten (Startwert im Admin, Rückfall ohne Daten). */
+export const LOCK_SYSTEMS: LockSystemEntry[] = schliesssystemeMit(standardtexte().schliesssysteme);
 
 /** Vollständiger Name eines Systems, Abkürzung immer in Klammern dahinter. */
 export function systemName(entry: LockSystemEntry): string {
@@ -229,8 +132,8 @@ export function systemName(entry: LockSystemEntry): string {
 
 /**
  * Die vier Schließsysteme als Reiter des interaktiven Plans (B-14): Beschreibung, Merkpunkte,
- * Eignung und Info-Symbol kommen aus den Systemeinträgen. Die Erweiterbare Anlage hat keinen
- * Reiter, sie ist eine Planungsentscheidung (siehe `ErweiterbareAnlage`).
+ * Eignung und Info-Symbol kommen aus den Systemeinträgen (`schliesssystemeMit`). Die Erweiterbare
+ * Anlage hat keinen Reiter, sie ist eine Planungsentscheidung (siehe `ErweiterbareAnlage`).
  */
 const REITER: [SchliessSystem, string][] = [
   ['gleichschliessung', 'gleichschliessung'],
@@ -239,10 +142,10 @@ const REITER: [SchliessSystem, string][] = [
   ['generalhaupt', 'ghs'],
 ];
 
-export function systemReiter(): Partial<Record<SchliessSystem, SchliessDetail>> {
+export function systemReiter(systeme: readonly LockSystemEntry[]): Partial<Record<SchliessSystem, SchliessDetail>> {
   const reiter: Partial<Record<SchliessSystem, SchliessDetail>> = {};
   for (const [system, id] of REITER) {
-    const entry = LOCK_SYSTEMS.find((e) => e.id === id);
+    const entry = systeme.find((e) => e.id === id);
     if (!entry) continue;
     reiter[system] = {
       name: systemName(entry),
@@ -256,8 +159,8 @@ export function systemReiter(): Partial<Record<SchliessSystem, SchliessDetail>> 
 }
 
 /** Die erweiterbare Anlage: keine Schließart, sondern eine Entscheidung bei der Planung – ein Blatt mit Reserve. */
-export function ErweiterbareAnlage() {
-  const entry = LOCK_SYSTEMS.find((e) => e.id === 'erweiterbar');
+export function ErweiterbareAnlage({ systeme }: { systeme: readonly LockSystemEntry[] }) {
+  const entry = systeme.find((e) => e.id === 'erweiterbar');
   if (!entry) return null;
   return (
     <Reveal>
@@ -267,19 +170,20 @@ export function ErweiterbareAnlage() {
           <ImagePlaceholder slot={entry.figure} className="sm:aspect-3/2" frei />
         </div>
 
-        <div className="lg:col-span-7">
+        {/* Gepflegte Texte (FA-INHALT-06): Die Spalte darf schrumpfen, lange Wörter brechen um (A-068). */}
+        <div className="min-w-0 [overflow-wrap:anywhere] lg:col-span-7">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="text-title-sm font-bold text-foreground">{systemName(entry)}</h3>
+            <h3 className="min-w-0 text-title-sm font-bold text-foreground">{systemName(entry)}</h3>
             <InfoTip hint={entry.info} />
           </div>
 
           <p className="mt-3 max-w-measure text-body leading-relaxed text-foreground-muted">{entry.explanation}</p>
 
           <ul className="mt-5 grid max-w-measure gap-2.5">
-            {entry.bullets.map((bullet) => (
-              <li key={bullet} className="flex gap-2.5 text-small leading-relaxed text-foreground-muted">
+            {entry.bullets.map((bullet, index) => (
+              <li key={`${index}-${bullet}`} className="flex gap-2.5 text-small leading-relaxed text-foreground-muted">
                 <GlyphHaken size={16} className="mt-0.5 shrink-0 text-area-strong" />
-                {bullet}
+                <span className="min-w-0">{bullet}</span>
               </li>
             ))}
           </ul>
@@ -321,8 +225,11 @@ function ErweiterbarUrteil({ text }: { text: string }) {
   );
 }
 
-/** Vergleich der fünf Systeme: ab md Tabelle, darunter eine Leiste mit Anschnitt, je System eine Karte. */
-export function SystemVergleich() {
+/**
+ * Vergleich der fünf Systeme: ab md Tabelle, darunter eine Leiste mit Anschnitt, je System eine Karte.
+ * Gepflegte Texte brechen um; eine Karte wird bei einem sehr langen Wort breiter, bleibt aber in der Leiste.
+ */
+export function SystemVergleich({ systeme }: { systeme: readonly LockSystemEntry[] }) {
   return (
     <div>
       <div
@@ -331,7 +238,7 @@ export function SystemVergleich() {
         tabIndex={0}
         className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 pt-1 scroll-px-5 focus-visible:ring-inset sm:-mx-6 sm:px-6 sm:scroll-px-6 md:hidden"
       >
-        {LOCK_SYSTEMS.map((entry) => (
+        {systeme.map((entry) => (
           <div key={entry.id} className="shrink-0 basis-3/4 snap-start rounded-lg border border-border bg-surface p-5">
             <p className="text-title-sm font-semibold text-foreground">
               <SystemName entry={entry} />
@@ -384,7 +291,7 @@ export function SystemVergleich() {
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
-          {LOCK_SYSTEMS.map((entry) => (
+          {systeme.map((entry) => (
             <tr key={entry.id} className="align-top">
               <th scope="row" className="px-4 py-3 text-small font-bold text-foreground">
                 <SystemName entry={entry} />

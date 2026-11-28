@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-import { getCodeLines, getPageContent, getRubrik } from '@/lib/data';
+import { getCodeLines, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { PROCESS_LABELS } from '@/lib/navigation';
@@ -17,7 +17,12 @@ import { PageHeader } from '@/components/layout/page-header';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
-import { ErweiterbareAnlage, SystemVergleich, systemReiter } from '@/components/schliessanlagen/system-erklaerung';
+import {
+  ErweiterbareAnlage,
+  SystemVergleich,
+  schliesssystemeMit,
+  systemReiter,
+} from '@/components/schliessanlagen/system-erklaerung';
 import { AnlageBeispiele } from '@/components/schliessanlagen/anlage-beispiele';
 import { BereichIcon } from '@/components/visual/bereich-icon';
 import { IconEinsteckschloss } from '@/components/visual/icons/einsteckschloss';
@@ -261,11 +266,14 @@ const FALLBACK_FAQ = [
 export default async function SchliessanlagenPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('schliessanlage');
-  const [page, codeLines, tutorials] = await Promise.all([
+  const [page, codeLines, tutorials, erklaertexte] = await Promise.all([
     getPageContent(ROUTE),
     getCodeLines(),
     tutorialVerweiseFuer('schliessanlagen'),
+    getSystemerklaerungen(),
   ]);
+  // Erklärtexte der Systeme aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
+  const systeme = schliesssystemeMit(erklaertexte.schliesssysteme);
   // Gegenrichtung der Verweisliste (FA-SEO-01C): Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen.
   const weiterfuehrend: Array<{ href: string; label: string; body?: string }> = [
     ...WEITERFUEHREND,
@@ -403,12 +411,12 @@ export default async function SchliessanlagenPage() {
             lead="Vorwissen brauchen Sie nicht. Zuerst steht immer der volle Name, die übliche Abkürzung folgt in Klammern."
           />
           <div className="lg:col-span-7">
-            <SchliessplanInteraktiv anfang="gleichschliessung" tueren={4} gruppen={2} details={systemReiter()} />
+            <SchliessplanInteraktiv anfang="gleichschliessung" tueren={4} gruppen={2} details={systemReiter(systeme)} />
           </div>
         </div>
 
         <div className="mt-16">
-          <ErweiterbareAnlage />
+          <ErweiterbareAnlage systeme={systeme} />
         </div>
 
         <div className="mt-16">
@@ -418,7 +426,7 @@ export default async function SchliessanlagenPage() {
             Sie Ihr Objekt im Konfigurator. Daraus machen wir Ihnen einen Vorschlag.
           </p>
           <div className="mt-6">
-            <SystemVergleich />
+            <SystemVergleich systeme={systeme} />
           </div>
         </div>
 

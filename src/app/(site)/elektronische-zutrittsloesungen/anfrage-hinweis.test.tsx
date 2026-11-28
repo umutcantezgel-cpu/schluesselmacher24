@@ -27,6 +27,7 @@ vi.mock('@/lib/data', async () => {
     getHersteller: async () => defaults.hersteller(),
     getKategorien: async () => defaults.kategorien(),
     getCollection: async () => [],
+    getSystemerklaerungen: async () => defaults.systemerklaerungen(),
   };
 });
 

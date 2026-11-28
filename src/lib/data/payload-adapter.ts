@@ -6,6 +6,7 @@ import { getPayload, type CollectionSlug, type Payload, type Where } from 'paylo
 import type { CollectionName, Collections, DataAdapter } from './adapter';
 import { defaults } from './defaults';
 import * as m from './payload-mapping';
+import { erklaertexteAusGlobal, type SystemerklaerungenDoc } from './systemerklaerungen';
 import { abusMagtecAusGlobal, bksPz88AusGlobal, type ZylindersystemeDoc } from './zylindersysteme';
 import type {
   AutoschluesselLeistungen,
@@ -170,6 +171,12 @@ export class PayloadAdapter implements DataAdapter {
         return bksPz88AusGlobal(await zylindersysteme(payload));
       case 'abusMagtec':
         return abusMagtecAusGlobal(await zylindersysteme(payload));
+      // Erklärtexte (FA-INHALT-06): Global „Erklärtexte Schließanlagen und Zutritt“; leere Felder und fehlende
+      // Zeilen haben die Standardtexte (frische Datenbank ohne Seed eingeschlossen).
+      case 'systemerklaerungen': {
+        const doc = await payload.findGlobal({ slug: 'systemerklaerungen', depth: 0, overrideAccess: true });
+        return erklaertexteAusGlobal(doc as SystemerklaerungenDoc);
+      }
     }
   }
 
