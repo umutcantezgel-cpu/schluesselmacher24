@@ -1,4 +1,4 @@
-STATUS · Sitzung 8e76b2e3 · Branch claude/new-session-li9jsf · Etappe FA Priorität 5 bis 7 von 7 · Welle keine (FA-INHALT-01B und -01C abgenommen) · Pflicht FA 30/51 Pakete abgeschlossen, 8 weitere in Teilen · Kür 0/10 · Anforderungen FA 224/352 erfüllt laut Bestand vom 16.11. · Kriterien 0/22 · Ausnahmen 0 · Bestand grün (Commit FA-INHALT-01C; live auf main ist 0c2123d) · Herzschlag 03:50 (21.11.) · Fenster 11 % (bis 08:10) · Woche 69 % (bis Di 19:00; strengere Zählung 77 %) · Tempomat Bremse · Nächster Schritt: Anweisung des Nutzers zum Livegang der Hinweise; eBay-Export einarbeiten, sobald er da ist
+STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe B28 (Briefing 28.11.) · Welle keine (B28-PZ88-01 abgenommen) · Pflicht FA 30/51 · Kür 0/10 · Anforderungen FA 224/352 · Kriterien 0/22 · Ausnahmen 0 · Bestand grün (8aa6c50) · Herzschlag 17:15 (28.11.) · Fenster ? %/85 % · Woche ? % · Tempomat Halten · Nächster Schritt: Antworten zu MA-64 bis MA-68 abwarten
 
 # STATUS
 
