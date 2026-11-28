@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { ValidationError } from 'payload';
 
-import { variantenAngabe, variantenPruefen } from '@/payload/hooks/varianten-pruefung';
+import { problemStelle, variantenAngabe, variantenPruefen } from '@/payload/hooks/varianten-pruefung';
 import type { ArtikelVariante, StandardArticle } from '@/lib/types';
 
 import {
@@ -240,8 +240,10 @@ describe('Varianten: Prüfregeln im Backend', () => {
       aufruf(doppelt);
     } catch (fehler) {
       expect((fehler as ValidationError).data.errors).toEqual([
-        { path: 'varianten.1.wert1', message: 'Zeile 2: Die Kombination „DIN links, 55 mm“ gibt es schon in Zeile 1.' },
+        { path: 'varianten.1.wert1', message: 'Zeile 2: Die Kombination „DIN links, 55 mm“ gibt es schon in Zeile 1.', label: 'Variante 2: Merkmal 1' },
       ]);
+      // Die Sammelmeldung oben nennt die Stelle.
+      expect((fehler as Error).message).toContain('Variante 2: Merkmal 1');
     }
     // Codeprodukte und Teil-Updates ohne Varianten bleiben unberührt.
     expect(aufruf({ ...doppelt, typ: 'code_key' })).toBeTruthy();
@@ -251,6 +253,13 @@ describe('Varianten: Prüfregeln im Backend', () => {
     expect(aufruf({ ...ohnePreis, _status: 'draft' })).toBeTruthy();
     expect(() => aufruf({ ...ohnePreis, _status: 'published' })).toThrow(ValidationError);
     expect(() => aufruf({ _status: 'published' }, ohnePreis)).toThrow(ValidationError);
+  });
+
+  it('nennt die Stelle eines Problems verständlich', () => {
+    expect(problemStelle('variantenMerkmale')).toBe('Merkmale');
+    expect(problemStelle('variantenMerkmale.0.werte')).toBe('Merkmal 1: Werte');
+    expect(problemStelle('varianten')).toBe('Varianten');
+    expect(problemStelle('varianten.4.preis')).toBe('Variante 5: Preis');
   });
 
   it('Angabe in der Liste „Artikel“: Zahl der Varianten und ab welchem Preis', () => {

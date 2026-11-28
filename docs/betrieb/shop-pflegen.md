@@ -51,7 +51,7 @@ Auf der Seite stehen Codeprodukte nach Hersteller gruppiert, darunter nach Syste
 
 Schneller geht es mit einer Kopie: Einen ähnlichen Artikel öffnen, oben rechts im Menü **Duplizieren** wählen. Die Kopie bekommt eine neue Adresse mit „kopie“ darin und eine neue Kennung, und sie ist ein Entwurf. Adresse, Name, System, Codebereich und Code anpassen, dann veröffentlichen.
 
-Die Liste **Artikel** zeigt die Spalten Hersteller, System, Preis, Verfügbarkeit und Kategorie. Über **Spalten** oben lassen sich weitere einblenden.
+Die Liste **Artikel** zeigt die Spalten Hersteller, System, Preis, Varianten, Verfügbarkeit und Kategorie. Über **Spalten** oben lassen sich weitere einblenden. Die Spalte **Varianten** nennt bei Standardartikeln mit Varianten deren Zahl und den niedrigsten Preis, etwa „3 Varianten, ab 49,90 €“ (Abschnitt 9). Haben Sie die Spalten früher selbst eingestellt, blenden Sie **Varianten** über **Spalten** ein.
 
 ## 2. Neue Kategorie oder Unterkategorie anlegen
 
@@ -152,3 +152,65 @@ Viele Codeprodukte auf einmal, etwa die bestehenden Angebote, kommen über eine 
 6. Danach jedes neue Produkt im Backend öffnen: Produktbild hochladen, Texte prüfen, **Veröffentlichen**. Erst dann steht es im Shop.
 
 Nur eigene Angaben und Fotos verwenden. Keine Texte oder Bilder aus Angeboten anderer übernehmen.
+
+## 9. Standardartikel mit Varianten anlegen
+
+Varianten brauchen Sie, wenn es einen Artikel in mehreren Ausführungen mit eigenem Preis gibt, etwa eine Türgarnitur in DIN links und DIN rechts, in zwei Oberflächen oder mit zwei Dornmaßen. Kunden wählen auf der Seite des Artikels die Ausführung. Preis, Artikelnummer, Verfügbarkeit und, falls hinterlegt, das Bild wechseln dabei mit.
+
+Vorher: Gibt es den Hersteller unter **Shop › Hersteller** (Abschnitt 3) und die passende Kategorie unter **Shop › Shop-Kategorien**, etwa „Panikschlösser“ oder „Elektronische Zutrittslösungen“ (Abschnitt 2)?
+
+1. Links unter **Shop** auf **Artikel** klicken, dann oben rechts auf **Neu erstellen**.
+2. Rechts in der Seitenleiste:
+   - **Art des Artikels**: „Standardartikel“. Erst dann erscheint der Reiter **Varianten**.
+   - **Adresse (URL-Teil)**, **Verfügbarkeit** (gilt für den ganzen Artikel, meist „Lieferbar“) und **Kategorie**.
+3. Reiter **Artikel**: **Name** ohne die Ausführung, etwa „Schutzbeschlag“, dazu **Beschreibung**, **Hersteller**, **Eigenschaften**, die für alle Varianten gelten, **Lieferumfang** und **Lieferzeit**.
+4. Reiter **Preis und Versand**:
+   - **Preis je Stück** ist Pflicht. Mit Varianten zählt auf der Seite und in der Kasse aber nur der Preis der Variante. Tragen Sie hier am besten den niedrigsten Preis der Varianten ein.
+   - **Mengenrabatte** in Prozent gelten für jede Variante.
+   - **Höchstmenge je Bestellung** gilt je Variante, solange die Variante keine eigene hat.
+   - **Versandklasse** wie bei jedem Artikel.
+5. Reiter **Varianten**, oben **Merkmale**:
+   - **Merkmal hinzufügen**, als **Merkmal** etwa „Ausführung“ eintragen.
+   - Unter **Werte** „DIN links“ eintippen und die Eingabetaste drücken, dann „DIN rechts“ und wieder die Eingabetaste.
+   - Höchstens drei Merkmale, etwa „Ausführung“, „Oberfläche“ und „Dornmaß“. In dieser Reihenfolge stehen Merkmale und Werte auf der Seite.
+6. Darunter **Varianten**, je Ausführung eine Zeile über **Variante hinzufügen**:
+   - **Merkmal 1** bis **Merkmal 3**: je ein Wert, genau so geschrieben wie oben bei den Merkmalen.
+   - **Preis je Stück** in Euro inklusive Umsatzsteuer.
+   - **Verfügbarkeit**: „Lieferbar“, „Auf Anfrage“ oder „Derzeit nicht lieferbar“.
+   - Freiwillig: **Artikelnummer**, **Eigenes Bild** aus der Medienablage und **Höchstmenge je Bestellung**.
+   - Legen Sie nur Kombinationen an, die es gibt. Kunden können nur diese wählen.
+7. Reiter **Bilder**: **Produktbild** und **Weitere Fotos**. Die eigenen Bilder der Varianten kommen auf der Seite in dieselbe Galerie.
+8. Unten **Entwurf speichern**. Wenn alles stimmt: **Veröffentlichen**.
+
+Das prüft die Seite beim Speichern. Die Meldung steht direkt am Feld, oben steht die Stelle, etwa „Variante 2: Merkmal 1“:
+
+- Jede Kombination gibt es nur einmal. Eine doppelte Zeile nennt die Zeile, in der es sie schon gibt.
+- Jeder Wert einer Variante gehört zu seinem Merkmal. Ein Tippfehler wie „DIN Links“ statt „DIN links“ wird abgelehnt, die Meldung nennt die möglichen Werte.
+- Jedes Merkmal braucht einen Namen und mindestens einen Wert, kein Merkmal steht doppelt.
+- Beim Veröffentlichen braucht jede lieferbare Variante einen Preis über 0 €. Als Entwurf darf der Preis noch fehlen. Kennen Sie den Preis einer Ausführung nicht, wählen Sie „Auf Anfrage“.
+
+So erscheinen Varianten auf der Seite:
+
+- Auf der Seite des Artikels wählen Kunden je Merkmal einen Wert. Gibt es eine Kombination nicht, springt die Wahl auf eine passende Variante und sagt es dazu, etwa „nur mit DIN links“.
+- Varianten „Auf Anfrage“ und „Derzeit nicht lieferbar“ bleiben sichtbar, lassen sich aber nicht in den Warenkorb legen. Bei „Auf Anfrage“ führt **Diese Ausführung anfragen** in die Anfrage, Artikel und Ausführung sind dort schon eingetragen.
+- Unter der Beschreibung steht die Tabelle **Varianten und Preise** mit allen Ausführungen.
+- In Listen steht der niedrigste Preis der lieferbaren Varianten mit „ab“, wenn sich die Preise unterscheiden, dazu die Zahl der Varianten.
+- Jede Variante ist im Warenkorb eine eigene Position. Die Kasse prüft beim Absenden noch einmal, ob es die Variante gibt, ob sie lieferbar ist und wie viel sie kostet.
+- In der Bestellung steht der Name mit der Ausführung, etwa „Schutzbeschlag (DIN links, Edelstahl matt)“. Unter **Angaben** stehen die Merkmale und die Artikelnummer. So erscheint es im Vorgang, im PDF und in der Druckansicht; die Mail an den Kunden nennt den Namen mit der Ausführung.
+
+Ändern und Kopieren:
+
+- Preis einer Variante ändern und **Veröffentlichen**. Eingegangene Bestellungen behalten ihren Preis.
+- Fehlt eine Ausführung nur eine Zeit lang, setzen Sie ihre **Verfügbarkeit** auf „Derzeit nicht lieferbar“, statt die Zeile zu löschen. Löschen Sie eine Zeile, kann ein Warenkorb mit dieser Variante nicht mehr bestellen; der Kunde wählt dann neu.
+- **Duplizieren** (oben rechts im Menü) übernimmt Merkmale und Varianten. Die Kopie ist ein Entwurf, ihre Varianten bekommen neue Kennungen.
+- Ohne Zeilen unter **Varianten** verhält sich ein Artikel genau wie bisher, mit dem Preis aus **Preis und Versand**.
+
+Für Entwickler: Ohne Datenbank liest die Seite Standardartikel aus `content/standard-articles.json` (die Datei darf fehlen). Varianten stehen dort im selben Format wie auf der Seite: `merkmale` mit `name` und `werte`, `varianten` mit `id`, `werte` (ein Wert je Merkmal), `priceCents` und freiwillig `artikelnummer`, `availability`, `maxQty` und `bulkPrices`.
+
+## 10. Kachel „Onlineshop“ und Shop-Kategorien vom 28.11.2026
+
+- Auf der Startseite führt die Kachel **Onlineshop** an Platz 7 auf die Seite `/shop`. Sie steht unter **Inhalte › Rubriken** wie die übrigen Kacheln (Reihenfolge 65, zwischen Fahrradschlüssel und Schlüssel nach Vorlage). In der Navigation steht sie unter **Mehr**. Die Seite `/shop` zeigt dazu den Ablauf aus dieser Rubrik.
+- Neu unter **Shop › Shop-Kategorien**: die Hauptkategorie **Elektronische Zutrittslösungen** und unter **Schließtechnik und Zubehör** die Unterkategorien **Panikschlösser**, **Türgarnituren** und **Sicherheitsbeschläge**. Sie sind sofort zum Befüllen da: Im Artikel rechts unter **Kategorie** auswählen.
+- Ohne veröffentlichte Artikel erscheinen die Unterkategorien in keiner Liste und nicht in der Sitemap. Die Hauptkategorie steht auf `/shop` mit dem Hinweis und **Artikel anfragen**, bis es Artikel gibt.
+- Sobald Artikel der Kategorie **Elektronische Zutrittslösungen** veröffentlicht sind, zeigt die Seite `/elektronische-zutrittsloesungen` den Abschnitt **Produkte mit Preisen** mit bis zu sechs Artikeln und dem Weg zur ganzen Liste. Ganze Projekte bleiben eine Anfrage über **Bedarf erfassen**, ohne Gesamtpreis.
+- Auf `/shop` stehen bei den gleichschließenden Zylindern die zwei Wege für BKS PZ 88 als eigene Einstiege. Laden Sie bei einer Hauptkategorie unter **Bild der Kategorie** ein Foto hoch, erscheint es dort über dem Namen.

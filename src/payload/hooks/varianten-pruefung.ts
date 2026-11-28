@@ -31,9 +31,19 @@ export const variantenPruefen: CollectionBeforeValidateHook = ({ data, originalD
   throw new ValidationError({
     collection: collection?.slug ?? 'produkte',
     req,
-    errors: probleme.map((p) => ({ path: p.pfad, message: p.meldung })),
+    errors: probleme.map((p) => ({ path: p.pfad, message: p.meldung, label: problemStelle(p.pfad) })),
   });
 };
+
+const FELD_NAMEN: Record<string, string> = { name: 'Name', werte: 'Werte', preis: 'Preis', verfuegbarkeit: 'Verfügbarkeit', wert1: 'Merkmal 1', wert2: 'Merkmal 2', wert3: 'Merkmal 3' };
+
+/** Stelle eines Problems für die Sammelmeldung oben im Backend, etwa „Variante 2: Merkmal 1“. */
+export function problemStelle(pfad: string): string {
+  const [liste, zeile, feld] = pfad.split('.');
+  const art = liste === 'variantenMerkmale' ? 'Merkmal' : 'Variante';
+  if (zeile === undefined) return liste === 'variantenMerkmale' ? 'Merkmale' : 'Varianten';
+  return `${art} ${Number(zeile) + 1}: ${FELD_NAMEN[feld] ?? feld}`;
+}
 
 /** Zeilen, wie die Liste sie liest. */
 type ZeileGelesen = { preis?: number | null; verfuegbarkeit?: string | null } | null;

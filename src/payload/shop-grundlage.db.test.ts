@@ -48,11 +48,13 @@ const codeprodukt = {
 };
 
 describe('Shop-Kategorien', () => {
-  it('legt den Startbestand der neun Hauptkategorien an, „weitere Sicherheitstechnik“ verborgen', async () => {
+  it('legt den Startbestand der neun Hauptkategorien und der Kategorien vom 28.11.2026 an, „weitere Sicherheitstechnik“ verborgen', async () => {
     const kategorien = await adapter.read('kategorien');
     expect(kategorien.map((k) => k.id)).toEqual(defaults.kategorien().map((k) => k.id));
     expect(kategorien).toEqual(defaults.kategorien());
     expect(sichtbareKategorien(kategorien).map((k) => k.id)).not.toContain('weitere-sicherheitstechnik');
+    // Unterkategorien unter „Schließtechnik und Zubehör“ (B28-SHOP-01), vom Seed mit ihrer Hauptkategorie verknüpft.
+    expect(kategorien.filter((k) => k.eltern === 'schliesstechnik-und-zubehoer').map((k) => k.id)).toEqual(['panikschloesser', 'tuergarnituren', 'sicherheitsbeschlaege']);
   });
 
   it('der Seed legt nichts doppelt an und belebt eine gelöschte Kategorie nicht wieder', async () => {
@@ -66,7 +68,9 @@ describe('Shop-Kategorien', () => {
     } finally {
       await payload.update({ collection: 'kategorien', id, data: { deletedAt: null }, trash: true, context });
     }
-    expect((await payload.count({ collection: 'kategorien' })).totalDocs).toBe(9);
+    // Neun Hauptkategorien des Inhabers, seit B28-SHOP-01 dazu eine Hauptkategorie und drei Unterkategorien.
+    expect(defaults.kategorien()).toHaveLength(13);
+    expect((await payload.count({ collection: 'kategorien' })).totalDocs).toBe(13);
   });
 
   it('behält beim Umbenennen der Adresse die alte als Weiterleitung, die Kennung bleibt', async () => {
