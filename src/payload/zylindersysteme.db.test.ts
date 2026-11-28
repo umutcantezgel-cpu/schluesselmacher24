@@ -4,6 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 
 import config from '@payload-config';
 import { submitOrder } from '@/lib/actions/orders';
+import { heuteInBerlin } from '@/lib/berliner-zeit';
 import { getAbusMagtec, getBksPz88, getRecord, getSettings } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { PayloadAdapter } from '@/lib/data/payload-adapter';
@@ -159,7 +160,7 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
     await speichern({ bksPz88: { knaufzylinder: 46.9, verlaengerungJeStufeUndSeite: 3.5, schluesselPreis: 15.9 } });
     const gepflegt = await getBksPz88();
     expect(gepflegt.regeln).toMatchObject({ knaufzylinderCents: 4690, verlaengerungJeStufeUndSeiteCents: 350, schluesselCents: 1590 });
-    expect(gepflegt.preisstand).not.toBe(original.bksPz88.preisstand);
+    expect(gepflegt.preisstand).toBe(heuteInBerlin());
     const nachher = preisAufstellung(gepflegt, bestellung).summeCents;
     expect(nachher).toBe(4690 + 6 * 350 + 1590);
 
