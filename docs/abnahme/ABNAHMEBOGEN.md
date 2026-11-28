@@ -974,34 +974,34 @@ Ihre Vorgabe: „Keine Demo Daten, Platzhalter oder falsche Kontaktdaten dürfen
 
 ## 6. Stand aller Anforderungen
 
-Die Zahlen stammen aus dem Bestand vom 16.11.2026 (352 Anforderungen aus der Arbeitsanweisung). Am 29.11.2026 wurden die 82 offenen Zeilen nachgeprüft, deren Paket inzwischen abgenommen ist: 58 davon sind jetzt erfüllt, jede mit einer Stelle im Code oder einem Testlauf als Beleg (`_werkstatt/ausbau/berichte/FA-BESTAND-NACHTRAG.md`). 17 Zeilen sind fertig gebaut und warten nur auf Sie, etwa auf Videos, Fotos oder die Prüfung durch den Anwalt. Sie stehen in der letzten Spalte und zählen noch als teilweise oder fehlt.
+Die Zahlen stammen aus dem Bestand vom 16.11.2026 (352 Anforderungen aus der Arbeitsanweisung). Am 29.11.2026 wurden alle 118 offenen Zeilen nachgeprüft, deren Lücke einem Paket zugeordnet ist: 74 davon sind jetzt erfüllt, jede mit einer Stelle im Code oder einem Testlauf als Beleg (`_werkstatt/ausbau/berichte/FA-BESTAND-NACHTRAG.md`). 31 Zeilen sind fertig gebaut oder bewusst zurückgestellt und warten nur auf Sie, etwa auf Videos, Fotos, eine Entscheidung oder die Prüfung durch den Anwalt. 3 Zeilen sind durch eine Entscheidung anders gelöst. Diese stehen in den letzten beiden Spalten und zählen noch als teilweise oder fehlt.
 
-| Abschnitt der Arbeitsanweisung | Zeilen | erfüllt | teilweise | fehlt | davon fertig, wartet auf Sie |
-|---|---|---|---|---|---|
-| 05 Autoschlüssel | 21 | 17 | 4 | 0 | 0 |
-| 06 Fahrzeugdaten | 20 | 16 | 4 | 0 | 0 |
-| 07 Partnernetz | 19 | 17 | 2 | 0 | 2 |
-| 08 Partnergewinnung | 17 | 17 | 0 | 0 | 0 |
-| 09 Orte | 8 | 8 | 0 | 0 | 0 |
-| 10 Shop | 12 | 7 | 5 | 0 | 0 |
-| 11 Schlüssel nach Code | 19 | 16 | 3 | 0 | 0 |
-| 12 Schlüssel nach Vorlage | 7 | 6 | 1 | 0 | 1 |
-| 13 Einsenden | 10 | 8 | 2 | 0 | 0 |
-| 14 Gehäuse | 12 | 10 | 2 | 0 | 1 |
-| 15 Sperrschließungen | 12 | 11 | 1 | 0 | 0 |
-| 16 Schließanlagen | 21 | 20 | 1 | 0 | 0 |
-| 17 Zutritt | 20 | 19 | 1 | 0 | 0 |
-| 18 Sicherheitstechnik | 15 | 15 | 0 | 0 | 0 |
-| 19 Hersteller | 6 | 6 | 0 | 0 | 0 |
-| 20 Bilder | 8 | 2 | 5 | 1 | 0 |
-| 21 Tutorials | 14 | 2 | 10 | 2 | 10 |
-| 22 Admin | 47 | 38 | 7 | 2 | 1 |
-| 25 Suche und Mobil | 24 | 19 | 5 | 0 | 0 |
-| 26 Bedienbarkeit | 9 | 5 | 4 | 0 | 0 |
-| 27 Prüfung | 17 | 10 | 7 | 0 | 2 |
-| Anhang A | 9 | 9 | 0 | 0 | 0 |
-| Anhang B | 5 | 4 | 1 | 0 | 0 |
-| **Gesamt** | **352** | **282** | **65** | **5** | **17** |
+| Abschnitt der Arbeitsanweisung | Zeilen | erfüllt | teilweise | fehlt | davon fertig, wartet auf Sie | davon anders gelöst (Entscheidung) |
+|---|---|---|---|---|---|---|
+| 05 Autoschlüssel | 21 | 20 | 1 | 0 | 1 | 0 |
+| 06 Fahrzeugdaten | 20 | 17 | 3 | 0 | 3 | 0 |
+| 07 Partnernetz | 19 | 17 | 2 | 0 | 2 | 0 |
+| 08 Partnergewinnung | 17 | 17 | 0 | 0 | 0 | 0 |
+| 09 Orte | 8 | 8 | 0 | 0 | 0 | 0 |
+| 10 Shop | 12 | 9 | 3 | 0 | 2 | 1 |
+| 11 Schlüssel nach Code | 19 | 19 | 0 | 0 | 0 | 0 |
+| 12 Schlüssel nach Vorlage | 7 | 6 | 1 | 0 | 1 | 0 |
+| 13 Einsenden | 10 | 8 | 2 | 0 | 2 | 0 |
+| 14 Gehäuse | 12 | 11 | 1 | 0 | 1 | 0 |
+| 15 Sperrschließungen | 12 | 11 | 1 | 0 | 0 | 1 |
+| 16 Schließanlagen | 21 | 21 | 0 | 0 | 0 | 0 |
+| 17 Zutritt | 20 | 19 | 1 | 0 | 0 | 1 |
+| 18 Sicherheitstechnik | 15 | 15 | 0 | 0 | 0 | 0 |
+| 19 Hersteller | 6 | 6 | 0 | 0 | 0 | 0 |
+| 20 Bilder | 8 | 2 | 5 | 1 | 0 | 0 |
+| 21 Tutorials | 14 | 2 | 10 | 2 | 10 | 0 |
+| 22 Admin | 47 | 38 | 7 | 2 | 5 | 0 |
+| 25 Suche und Mobil | 24 | 19 | 5 | 0 | 1 | 0 |
+| 26 Bedienbarkeit | 9 | 8 | 1 | 0 | 0 | 0 |
+| 27 Prüfung | 17 | 12 | 5 | 0 | 2 | 0 |
+| Anhang A | 9 | 9 | 0 | 0 | 0 | 0 |
+| Anhang B | 5 | 4 | 1 | 0 | 1 | 0 |
+| **Gesamt** | **352** | **298** | **49** | **5** | **31** | **3** |
 
 Hinweise zur Tabelle:
 
