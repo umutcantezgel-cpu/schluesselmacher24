@@ -6,7 +6,7 @@
 //   sicher.sh --json --als-root -- env SM24_ADMIN_EMAIL=… SM24_ADMIN_PASSWORT=… SM24_TEAM_EMAIL=… SM24_TEAM_PASSWORT=… \
 //     SM24_PFLICHT_DB=postgres://…@127.0.0.1:5433/<db> SM24_PFLICHT_KOPIE=<Ordner des Builds> \
 //     node _werkstatt/ausbau/werkzeuge/pflichttests.mjs [--nur P-01,P-03] [--geraete desktop,iphone,ipad,android]
-//     [--bilder <ordner>] [--protokolle <ordner>] [--ohne-kontaktbogen] [--nur-kontaktbogen]
+//     [--bilder <ordner>] [--protokolle <ordner>] [--kontaktboegen <ordner>] [--ohne-kontaktbogen] [--nur-kontaktbogen]
 //
 // - Schreibende Anfragen an die eigene Seite erreichen den lokalen Server (Vorgänge entstehen in der lokalen
 //   Datenbank); Zahlung, Mail, Versand bleiben ohne Zugangsdaten (Attrappen nach G5). Fremde Ursprünge bricht
@@ -14,11 +14,11 @@
 // - Admin-Zugänge nur aus Umgebungsvariablen (erfundene Testzugänge, Anlage: pflicht-zugaenge.ts).
 // - SM24_PFLICHT_DB und SM24_PFLICHT_KOPIE braucht nur die Mail-Attrappe der Autoschlüssel-Freigabe (pflicht-link.ts).
 // - Je Lauf: protokolle/pflichttests/P-xx.json (Schritte, Erwartung, Ergebnis, Dauer je Gerät), Bilder unter
-//   bilder/arbeit/FA-QA-01 (nicht committet) und ein Kontaktbogen protokolle/pflichttests/P-xx-kontaktbogen.jpg.
+//   bilder/arbeit/FA-QA-01 (nicht committet) und ein Kontaktbogen bilder/abschluss/FA-QA-01/P-xx-kontaktbogen.jpg (committet).
 // - Ein Schritt, der am Produkt scheitert, ist ein Befund (G8); das Werkzeug lockert keine Erwartung.
 // Exit: 0 Lauf fertig (auch mit Befunden), 2 Bedienfehler, 1 technischer Fehler.
 import { spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BASIS_URL, PROTOKOLLE, REPO, WERKSTATT, argumente, ordner } from './lib.mjs';
@@ -471,7 +471,7 @@ function kontaktbogen(id, alleBilder, ziel) {
 
 async function main() {
   const args = argumente();
-  for (const k of ['nur', 'geraete', 'bilder', 'protokolle']) if (args[k] === true) bedienfehler(`--${k} braucht einen Wert`);
+  for (const k of ['nur', 'geraete', 'bilder', 'protokolle', 'kontaktboegen']) if (args[k] === true) bedienfehler(`--${k} braucht einen Wert`);
   const nur = typeof args.nur === 'string' ? args.nur.split(',').map((s) => s.trim().toUpperCase()) : LAEUFE.map((l) => l.id);
   const unbekannt = nur.filter((n) => !LAEUFE.some((l) => l.id === n));
   if (unbekannt.length) bedienfehler(`unbekannter Lauf: ${unbekannt.join(', ')}`);
@@ -479,22 +479,31 @@ async function main() {
   if (geraeteWahl?.some((g) => !PROFILE[g])) bedienfehler(`unbekanntes Gerät in ${args.geraete} (desktop, iphone, ipad, android)`);
   const bilderOrdner = typeof args.bilder === 'string' ? path.resolve(args.bilder) : path.join(WERKSTATT, 'bilder', 'arbeit', 'FA-QA-01');
   const protokollOrdner = typeof args.protokolle === 'string' ? path.resolve(args.protokolle) : path.join(PROTOKOLLE, 'pflichttests');
+  // Kontaktbögen werden committet: unter bilder/abschluss (protokolle/**/*.jpg ist in .gitignore ausgenommen).
+  const bogenOrdner = typeof args.kontaktboegen === 'string' ? path.resolve(args.kontaktboegen) : path.join(WERKSTATT, 'bilder', 'abschluss', 'FA-QA-01');
   ordner(bilderOrdner);
   ordner(protokollOrdner);
+  ordner(bogenOrdner);
+  if (args['nur-kontaktbogen']) {
+    for (const l of LAEUFE.filter((x) => nur.includes(x.id))) {
+      const laufBilder = path.join(bilderOrdner, l.id);
+      const bilder = (() => { try { return readdirSync(laufBilder).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(laufBilder, f)); } catch { return []; } })();
+      const bogen = kontaktbogen(l.id, bilder, path.join(bogenOrdner, `${l.id}-kontaktbogen.jpg`));
+      const pd = path.join(protokollOrdner, `${l.id}.json`);
+      if (bogen && existsSync(pd)) {
+        const prot = JSON.parse(readFileSync(pd, 'utf8'));
+        prot.kontaktbogen = path.relative(WERKSTATT, bogen);
+        writeFileSync(pd, `${JSON.stringify(prot, null, 2)}\n`);
+      }
+      console.log(`${l.id}: ${bogen ? path.relative(WERKSTATT, bogen) : 'kein Bild'} (${kernbilder(bilder).length} von ${bilder.length} Bildern)`);
+    }
+    return;
+  }
   try {
     const r = await fetch(`${BASIS_URL}/`, { signal: AbortSignal.timeout(8000) });
     if (r.status >= 500) throw new Error(`HTTP ${r.status}`);
   } catch (e) { console.error(`Technischer Fehler: Server ${BASIS_URL} antwortet nicht (${e.message})`); process.exit(1); }
 
-  if (args['nur-kontaktbogen']) {
-    for (const l of LAEUFE.filter((x) => nur.includes(x.id))) {
-      const laufBilder = path.join(bilderOrdner, l.id);
-      const bilder = (() => { try { return readdirSync(laufBilder).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(laufBilder, f)); } catch { return []; } })();
-      const bogen = kontaktbogen(l.id, bilder, path.join(protokollOrdner, `${l.id}-kontaktbogen.jpg`));
-      console.log(`${l.id}: ${bogen ? path.relative(WERKSTATT, bogen) : 'kein Bild'} (${kernbilder(bilder).length} von ${bilder.length} Bildern)`);
-    }
-    return;
-  }
   const webkit = webkitVerfuegbar();
   const gesamt = [];
   for (const l of LAEUFE.filter((x) => nur.includes(x.id))) {
@@ -521,7 +530,7 @@ async function main() {
       ergebnisse.push({ id: l.id, geraet: 'webkit', geraetName: 'WebKit (Näherung für Safari)', stand: webkit ? 'nicht ausgeführt' : 'nicht möglich', schritte: [], befunde: [], hinweise: [webkit ? 'WebKit vorhanden, in diesem Lauf nicht gewählt' : 'WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.'], bilder: [], dauer_ms: 0 });
     }
     const bilder = (() => { try { return readdirSync(laufBilder).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(laufBilder, f)); } catch { return []; } })();
-    const bogen = args['ohne-kontaktbogen'] ? null : kontaktbogen(l.id, bilder, path.join(protokollOrdner, `${l.id}-kontaktbogen.jpg`));
+    const bogen = args['ohne-kontaktbogen'] ? null : kontaktbogen(l.id, bilder, path.join(bogenOrdner, `${l.id}-kontaktbogen.jpg`));
     const gesamtStand = ergebnisse.some((e) => e.stand === 'Befund') ? 'Befund' : ergebnisse.every((e) => ['bestanden', 'nicht möglich', 'nicht ausgeführt'].includes(e.stand)) && ergebnisse.some((e) => e.stand === 'bestanden') ? 'bestanden' : 'teilweise';
     const protokoll = {
       skript: 'pflichttests',
