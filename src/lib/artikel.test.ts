@@ -316,3 +316,70 @@ describe('Gehäuse und Ersatzteile auf der Seite des Artikels (FA-SHOP-02B)', ()
     expect(fahrzeugteilHinweise({ ...teil, elektronik: 'nein' }).anfrage).toBe(false);
   });
 });
+
+describe('Varianten in Liste und Strukturdaten (B28-SHOP-01)', () => {
+  // Erfundene Testdaten (G4).
+  const mitVarianten = artikel({
+    merkmale: [{ name: 'Ausführung', werte: ['DIN links', 'DIN rechts', 'Sonder'] }],
+    varianten: [
+      { id: 'l', werte: ['DIN links'], priceCents: 4990 },
+      { id: 'r', werte: ['DIN rechts'], priceCents: 5490 },
+      { id: 's', werte: ['Sonder'], priceCents: 1000, availability: 'auf-anfrage' },
+    ],
+  });
+
+  it('„ab“ mit dem niedrigsten Preis der lieferbaren Varianten', () => {
+    expect(preisAb(mitVarianten)).toEqual({ cents: 4990, einzelCents: 4990, ab: true, abMenge: 1, varianten: 2 });
+    expect(preisAbText(mitVarianten)).toBe('ab 49,90 €');
+  });
+
+  it('gleiche Preise ohne „ab“; Staffeln des Artikels zählen je Variante', () => {
+    const gleich = artikel({
+      merkmale: [{ name: 'Farbe', werte: ['A', 'B'] }],
+      varianten: [
+        { id: 'a', werte: ['A'], priceCents: 3000 },
+        { id: 'b', werte: ['B'], priceCents: 3000 },
+      ],
+    });
+    expect(preisAbText(gleich)).toBe('30,00 €');
+    const staffel = artikel({
+      merkmale: gleich.merkmale,
+      varianten: [{ id: 'a', werte: ['A'], priceCents: 3000, bulkPrices: [{ minQty: 5, priceCents: 2700 }] }],
+    });
+    expect(preisAb(staffel)).toMatchObject({ cents: 2700, ab: true, abMenge: 5, varianten: 1 });
+  });
+
+  it('ohne lieferbare Variante zählen die Varianten mit Preis', () => {
+    const anfrage = artikel({
+      merkmale: mitVarianten.merkmale,
+      varianten: [{ id: 's', werte: ['Sonder'], priceCents: 1000, availability: 'auf-anfrage' }],
+    });
+    expect(preisAb(anfrage)).toMatchObject({ cents: 1000, varianten: 1 });
+  });
+
+  it('Strukturdaten: Spanne der lieferbaren Varianten als AggregateOffer', () => {
+    const produkt = produktJsonLd(mitVarianten, SITE)?.['@graph'][0] as { offers: Record<string, unknown> };
+    expect(produkt.offers).toMatchObject({
+      '@type': 'AggregateOffer',
+      lowPrice: '49.90',
+      highPrice: '54.90',
+      offerCount: 2,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+    });
+  });
+
+  it('Strukturdaten: gleiche Preise als ein Angebot, ohne lieferbare Variante gar keins (R8)', () => {
+    const gleich = artikel({ merkmale: mitVarianten.merkmale, varianten: [mitVarianten.varianten![0], { ...mitVarianten.varianten![1], priceCents: 4990 }] });
+    const produkt = produktJsonLd(gleich, SITE)?.['@graph'][0] as { offers: Record<string, unknown> };
+    expect(produkt.offers).toMatchObject({ '@type': 'Offer', price: '49.90' });
+    const keine = artikel({ merkmale: mitVarianten.merkmale, varianten: [mitVarianten.varianten![2]] });
+    expect(produktJsonLd(keine, SITE)).toBeNull();
+  });
+
+  it('ohne Varianten bleibt alles wie bisher', () => {
+    expect(preisAb(gestaffelt).varianten).toBeUndefined();
+    const produkt = produktJsonLd(gestaffelt, SITE)?.['@graph'][0] as { offers: Record<string, unknown> };
+    expect(produkt.offers).toMatchObject({ '@type': 'Offer', price: '40.00' });
+  });
+});

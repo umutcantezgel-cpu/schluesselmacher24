@@ -241,3 +241,26 @@ export function artikelKategorieKette(kategorien: ShopKategorie[], categoryId: s
 export function produkteDerKategorie<T extends { categoryId?: string }>(produkte: T[], kategorieId: string): T[] {
   return produkte.filter((p) => p.categoryId === kategorieId);
 }
+
+/* ---------- Produkte einer Kategorie auf einer Bereichsseite (B28-SHOP-01) ---------- */
+
+/** Kennung der Shop-Kategorie „Elektronische Zutrittslösungen“ (Briefing der Inhaberin vom 28.11.2026). */
+export const ZUTRITT_KATEGORIE = 'elektronische-zutrittsloesungen';
+
+/**
+ * Veröffentlichte Artikel einer sichtbaren Artikel-Kategorie für einen Abschnitt auf einer Bereichsseite, etwa
+ * „Produkte mit Preisen“ auf /elektronische-zutrittsloesungen: echte Artikel (keine Beispiele, keine
+ * Fahrzeugteile) dieser Kategorie und ihrer Unterkategorien, dazu die Adresse ihrer Liste. Ohne Artikel oder bei
+ * verborgener Kategorie `null`: Der Abschnitt erscheint dann nicht.
+ */
+export function kategorieAbschnitt<T extends { categoryId?: string; fahrzeugteil?: unknown; example?: boolean }>(
+  kategorien: ShopKategorie[],
+  artikel: T[],
+  kategorieId: string,
+): { kategorie: ShopKategorie; artikel: T[]; pfad: string } | null {
+  const kategorie = kategorien.find((k) => k.id === kategorieId);
+  if (!kategorie || !kategorieSichtbar(kategorien, kategorie)) return null;
+  const treffer = artikelDerKategorie(kategorien, artikel, kategorie.id, false).filter((a) => !a.example);
+  if (treffer.length === 0) return null;
+  return { kategorie, artikel: treffer, pfad: artikelListePfad(kategorie, ersteArtikelKategorie(kategorien)?.id) };
+}

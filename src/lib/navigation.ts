@@ -403,7 +403,8 @@ export function navigationsGruppen(rubriken: readonly Rubrik[]): NavGruppe[] {
       })),
       spalten: bereich?.columns ?? [],
       hinweis: bereich?.highlight,
-      weitere: aufbau.key === 'mehr' ? MEHR_LINKS : [],
+      // Steht eine Seite schon als Rubrik in der Gruppe (seit B28-SHOP-01 der Onlineshop), nicht ein zweites Mal.
+      weitere: aufbau.key === 'mehr' ? MEHR_LINKS.filter((link) => !eigene.some((r) => r.ziel === link.href)) : [],
       bereichHref: areaByKey(aufbau.bereich)?.href,
     };
   });

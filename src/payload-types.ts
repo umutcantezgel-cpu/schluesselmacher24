@@ -984,6 +984,10 @@ export interface Produkte {
    * In welcher Shop-Kategorie der Artikel steht.
    */
   kategorie?: (number | null) | Kategorien;
+  /**
+   * Zahl der Varianten und niedrigster Preis, aus dem Reiter „Varianten“.
+   */
+  variantenAngabe?: string | null;
   name: string;
   beschreibung: string;
   /**
@@ -1044,6 +1048,59 @@ export interface Produkte {
     | null;
   maxMenge: number;
   versandklasse: 'code-schluessel' | 'zylinder' | 'zubehoer';
+  /**
+   * Höchstens 3. Zum Beispiel „Ausführung“ mit „DIN links“ und „DIN rechts“ oder „Dornmaß“ mit „55 mm“ und „65 mm“. In dieser Reihenfolge erscheinen die Werte auf der Seite.
+   */
+  variantenMerkmale?:
+    | {
+        name: string;
+        /**
+         * Wert eintippen und mit der Eingabetaste bestätigen, dann den nächsten.
+         */
+        werte: string[];
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Je Variante eine Zeile mit eigenem Preis. Jede Kombination nur einmal. Lieferbare Varianten brauchen einen Preis über 0 €. Rabatte aus „Preis und Versand“ gelten auch für Varianten.
+   */
+  varianten?:
+    | {
+        /**
+         * Genau wie oben beim 1. Merkmal geschrieben.
+         */
+        wert1?: string | null;
+        /**
+         * Genau wie oben beim 2. Merkmal geschrieben.
+         */
+        wert2?: string | null;
+        /**
+         * Genau wie oben beim 3. Merkmal geschrieben.
+         */
+        wert3?: string | null;
+        /**
+         * In Euro inklusive Umsatzsteuer.
+         */
+        preis?: number | null;
+        /**
+         * Auf Anfrage oder nicht lieferbar: sichtbar, aber nicht bestellbar.
+         */
+        verfuegbarkeit?: ('lieferbar' | 'auf-anfrage' | 'nicht-lieferbar') | null;
+        /**
+         * Freiwillig.
+         */
+        artikelnummer?: string | null;
+        /**
+         * Freiwillig. Erscheint, wenn Kunden diese Variante wählen.
+         */
+        bild?: (number | null) | Medien;
+        /**
+         * Leer: Es gilt die Höchstmenge des Artikels.
+         */
+        maxMenge?: number | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * z. B. „3 bis 4 Ziffern“.
    */
@@ -3274,6 +3331,7 @@ export interface ProdukteSelect<T extends boolean = true> {
   beispiel?: T;
   verfuegbarkeit?: T;
   kategorie?: T;
+  variantenAngabe?: T;
   name?: T;
   beschreibung?: T;
   herstellerAuswahl?: T;
@@ -3304,6 +3362,26 @@ export interface ProdukteSelect<T extends boolean = true> {
       };
   maxMenge?: T;
   versandklasse?: T;
+  variantenMerkmale?:
+    | T
+    | {
+        name?: T;
+        werte?: T;
+        id?: T;
+      };
+  varianten?:
+    | T
+    | {
+        wert1?: T;
+        wert2?: T;
+        wert3?: T;
+        preis?: T;
+        verfuegbarkeit?: T;
+        artikelnummer?: T;
+        bild?: T;
+        maxMenge?: T;
+        id?: T;
+      };
   codeFormat?: T;
   codeMuster?: T;
   codeBeispiel?: T;

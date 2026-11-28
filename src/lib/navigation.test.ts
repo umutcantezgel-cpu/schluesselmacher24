@@ -136,7 +136,9 @@ describe('Hauptnavigation nach G-08', () => {
   it('führt unter Mehr Partner werden, Ratgeber und Kontakt (G-08)', () => {
     const mehr = gruppen.find((g) => g.key === 'mehr')!;
     expect(mehr.href).toBeUndefined();
-    expect(mehr.weitere).toBe(MEHR_LINKS);
+    // Der Shop steht seit B28-SHOP-01 als Rubrik „Onlineshop“ in der Gruppe, darum nicht ein zweites Mal unter „Außerdem“.
+    expect(mehr.weitere).toEqual(MEHR_LINKS.filter((l) => l.href !== '/shop'));
+    expect(mehr.rubriken.filter((r) => r.href === '/shop').map((r) => r.label)).toEqual(['Onlineshop']);
     expect(MEHR_LINKS.map((l) => l.href)).toEqual(expect.arrayContaining(['/partner-werden', '/ratgeber', '/service-und-termin/kontakt']));
   });
 

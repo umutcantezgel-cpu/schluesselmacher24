@@ -5,7 +5,10 @@ export const HINWEIS_PRODUKTE_FOLGEN = 'Direkt bestellen können Sie hier derzei
 
 /**
  * Startbestand der Shop-Kategorien: die neun Hauptkategorien aus Abschnitt 10
- * der Arbeitsanweisung des Inhabers, in seiner Reihenfolge. Jede führt auf den
+ * der Arbeitsanweisung des Inhabers, in seiner Reihenfolge, dazu seit dem
+ * 28.11.2026 (B28-SHOP-01) die Hauptkategorie „Elektronische Zutrittslösungen“
+ * und unter „Schließtechnik und Zubehör“ Panikschlösser, Türgarnituren und
+ * Sicherheitsbeschläge. Jede führt auf den
  * Weg, den es heute gibt. Kategorien ohne Produkte sagen das ehrlich und
  * führen in die passende Anfrage. „Weitere Sicherheitstechnik“ ist angelegt,
  * aber nicht sichtbar.
@@ -104,6 +107,55 @@ export function kategorien(): ShopKategorie[] {
       name: 'Schließtechnik und Zubehör',
       beschreibung: 'Artikel rund um Tür und Schloss.',
       reihenfolge: 80,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    // Unterkategorien und Hauptkategorie nach dem Briefing der Inhaberin vom 28.11.2026 (B28-SHOP-01). Artikel
+    // dazu pflegt die Inhaberin; ohne veröffentlichte Artikel erscheinen sie in keiner Liste und nicht in der Sitemap.
+    {
+      ...basis,
+      id: 'panikschloesser',
+      slug: 'panikschloesser',
+      name: 'Panikschlösser',
+      beschreibung: 'Schlösser für Türen in Flucht- und Rettungswegen. Von innen lässt sich die Tür jederzeit öffnen, auch wenn sie verschlossen ist.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 81,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'tuergarnituren',
+      slug: 'tuergarnituren',
+      name: 'Türgarnituren',
+      beschreibung: 'Drücker und Knäufe mit Rosetten oder Schildern für Haus- und Zimmertüren.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 82,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'sicherheitsbeschlaege',
+      slug: 'sicherheitsbeschlaege',
+      name: 'Sicherheitsbeschläge',
+      beschreibung: 'Schutzbeschläge für Haus- und Wohnungstüren. Sie schützen den Schließzylinder von außen gegen Abbrechen und Aufbohren.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 83,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'elektronische-zutrittsloesungen',
+      slug: 'elektronische-zutrittsloesungen',
+      name: 'Elektronische Zutrittslösungen',
+      beschreibung: 'Einzelne Teile elektronischer Schließsysteme zum direkten Bestellen. Ein ganzes Projekt planen wir mit Ihnen auf Anfrage.',
+      reihenfolge: 85,
       art: 'artikel',
       ziel: '/artikel',
       sichtbar: true,

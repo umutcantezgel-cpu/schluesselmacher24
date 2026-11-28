@@ -7,6 +7,7 @@ import {
   type FieldHook,
   type PayloadRequest,
   type RelationshipFieldSingleValidation,
+  type Tab,
   type TextField,
   type TextFieldSingleValidation,
 } from 'payload';
@@ -36,8 +37,10 @@ import {
   seoFeld,
   slugFeld,
 } from '../fields/gemeinsam';
+import { MERKMALE_MAX, VARIANTEN_MAX } from '../../lib/varianten';
 import { loeschsperre } from '../hooks/loeschsperre';
 import { erneuernHooks } from '../hooks/revalidate';
+import { variantenAngabeFeld, variantenPruefen } from '../hooks/varianten-pruefung';
 
 const istCodeSchluessel = (data: Record<string, unknown> | undefined) => data?.typ !== 'standard';
 
@@ -374,6 +377,114 @@ export const fahrzeugteilFeld: Field = {
   ],
 };
 
+/* ---------- Varianten von Standardartikeln (B28-SHOP-01) ---------------- */
+
+/** Feld „Wert für Merkmal n“ einer Variantenzeile; sichtbar, sobald es das Merkmal gibt. */
+const variantenWert = (stelle: 1 | 2 | 3): Field => ({
+  name: `wert${stelle}`,
+  type: 'text',
+  label: `Merkmal ${stelle}`,
+  maxLength: 80,
+  admin: {
+    width: '33%',
+    description: `Genau wie oben beim ${stelle}. Merkmal geschrieben.`,
+    condition: (data) => ((data?.variantenMerkmale as unknown[] | undefined)?.length ?? 0) >= stelle,
+  },
+});
+
+/**
+ * Reiter „Varianten“ (nur Standardartikel): bis zu drei Merkmale mit Werten und je Variante ein Wert je Merkmal,
+ * eigener Preis, Verfügbarkeit, Artikelnummer, Bild und Höchstmenge. Ohne Variantenzeilen gilt der Preis unter
+ * „Preis und Versand“ wie bisher. Die Prüfregeln stehen in `variantenPruefen`.
+ */
+export const variantenReiter: Tab = {
+  label: 'Varianten',
+  admin: { condition: istStandardartikel },
+  description:
+    'Nur ausfüllen, wenn es den Artikel in mehreren Ausführungen gibt, etwa DIN links und DIN rechts. '
+    + 'Erst oben die Merkmale mit ihren Werten anlegen, dann unten je Variante eine Zeile. '
+    + 'Ohne Varianten gilt der Preis unter „Preis und Versand“.',
+  fields: [
+    {
+      name: 'variantenMerkmale',
+      type: 'array',
+      label: 'Merkmale',
+      labels: { singular: 'Merkmal', plural: 'Merkmale' },
+      maxRows: MERKMALE_MAX,
+      admin: {
+        description: `Höchstens ${MERKMALE_MAX}. Zum Beispiel „Ausführung“ mit „DIN links“ und „DIN rechts“ oder „Dornmaß“ mit „55 mm“ und „65 mm“. In dieser Reihenfolge erscheinen die Werte auf der Seite.`,
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', label: 'Merkmal', required: true, maxLength: 40, admin: { width: '35%' } },
+            {
+              name: 'werte',
+              type: 'text',
+              hasMany: true,
+              label: 'Werte',
+              required: true,
+              maxLength: 80,
+              admin: { width: '65%', description: 'Wert eintippen und mit der Eingabetaste bestätigen, dann den nächsten.' },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'varianten',
+      type: 'array',
+      label: 'Varianten',
+      labels: { singular: 'Variante', plural: 'Varianten' },
+      maxRows: VARIANTEN_MAX,
+      admin: {
+        description:
+          'Je Variante eine Zeile mit eigenem Preis. Jede Kombination nur einmal. Lieferbare Varianten brauchen einen Preis über 0 €. '
+          + 'Rabatte aus „Preis und Versand“ gelten auch für Varianten.',
+      },
+      fields: [
+        { type: 'row', fields: [variantenWert(1), variantenWert(2), variantenWert(3)] },
+        {
+          type: 'row',
+          fields: [
+            euroFeld('preis', 'Preis je Stück', { admin: { width: '33%', step: 0.01, description: 'In Euro inklusive Umsatzsteuer.' } }),
+            {
+              name: 'verfuegbarkeit',
+              type: 'select',
+              label: 'Verfügbarkeit',
+              defaultValue: 'lieferbar',
+              options: VERFUEGBARKEIT_OPTIONEN,
+              admin: { width: '33%', isClearable: false, description: 'Auf Anfrage oder nicht lieferbar: sichtbar, aber nicht bestellbar.' },
+            },
+            { name: 'artikelnummer', type: 'text', label: 'Artikelnummer', maxLength: 60, admin: { width: '34%', description: 'Freiwillig.' } },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'bild',
+              type: 'upload',
+              relationTo: 'medien',
+              label: 'Eigenes Bild',
+              admin: { width: '50%', description: 'Freiwillig. Erscheint, wenn Kunden diese Variante wählen.' },
+            },
+            {
+              name: 'maxMenge',
+              type: 'number',
+              label: 'Höchstmenge je Bestellung',
+              min: 1,
+              max: 999,
+              admin: { width: '50%', step: 1, description: 'Leer: Es gilt die Höchstmenge des Artikels.' },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 /**
  * Artikel im Shop: Schlüssel nach Code und Standardartikel.
  *
@@ -386,7 +497,7 @@ export const Produkte: CollectionConfig = {
   admin: {
     group: 'Shop',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'herstellerAuswahl', 'system', 'preis', 'verfuegbarkeit', 'kategorie', '_status'],
+    defaultColumns: ['name', 'herstellerAuswahl', 'system', 'preis', 'variantenAngabe', 'verfuegbarkeit', 'kategorie', '_status'],
     listSearchableFields: ['name', 'kennung', 'hersteller', 'system', 'einsatz'],
     // Öffnet die Seite des Artikels. Sie zeigt die veröffentlichte Fassung; Entwürfe sind dort noch nicht zu sehen.
     preview: (doc) => vorschauPfad(doc),
@@ -404,7 +515,7 @@ export const Produkte: CollectionConfig = {
   },
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 50 },
   trash: true,
-  hooks: { ...erneuernHooks, beforeChange: [kopieAlsEntwurf], beforeDelete: [loeschsperre] },
+  hooks: { ...erneuernHooks, beforeValidate: [variantenPruefen], beforeChange: [kopieAlsEntwurf], beforeDelete: [loeschsperre] },
   fields: [
     {
       name: 'typ',
@@ -461,6 +572,20 @@ export const Produkte: CollectionConfig = {
       relationTo: 'kategorien',
       label: 'Kategorie',
       admin: { position: 'sidebar', description: 'In welcher Shop-Kategorie der Artikel steht.' },
+    },
+    {
+      // Nur Anzeige in der Liste und am Rand, nicht gespeichert (virtuell, keine Spalte in der Datenbank).
+      name: 'variantenAngabe',
+      type: 'text',
+      label: 'Varianten',
+      virtual: true,
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+        condition: istStandardartikel,
+        description: 'Zahl der Varianten und niedrigster Preis, aus dem Reiter „Varianten“.',
+      },
+      hooks: { afterRead: [variantenAngabeFeld] },
     },
     {
       type: 'tabs',
@@ -607,6 +732,7 @@ export const Produkte: CollectionConfig = {
             },
           ],
         },
+        variantenReiter,
         {
           label: 'Code',
           admin: { condition: istCodeSchluessel },

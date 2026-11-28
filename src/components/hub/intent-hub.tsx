@@ -40,7 +40,8 @@ export interface IntentHubProps {
 /**
  * Intent-Hub im ersten Bildschirm (G-01 bis G-05, K-013, FA-03): die Frage als h1, ein Satz, die
  * Kacheln aus den Rubriken, Anrufen. Kein Wischen, kein Karussell, kein Einklappen: Bei 390 × 844
- * stehen Frage, Satz, alle 14 Kacheln und die Zeile Anrufen über der unteren Leiste, bei 360 × 780
+ * stehen Frage, Satz, alle Kacheln (seit B28-SHOP-01 fünfzehn, auf dem Telefon weiter fünf Reihen) und die
+ * Zeile Anrufen über der unteren Leiste, bei 360 × 780
  * mindestens zwölf Kacheln; bei 1440 × 900 stehen alle vier Reihen im Bild. Dafür auf dem Telefon flache
  * Kacheln, knappe Abstände und der Satz in 15 px, ab 1280 px knappere Abstände und kompakte Kacheln
  * (Höhenrechnungen im Bericht FA-SOFORT-05). Das größte Element ist die Frage.

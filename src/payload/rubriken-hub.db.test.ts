@@ -12,7 +12,7 @@ import type { Rubriken } from '@/payload-types';
 import { inhalteUebernehmen } from './seed';
 
 /* Gegen die Testdatenbank (siehe src/test/db-global-setup.ts): Hub mit den 14 Hauptzugängen des
- * Inhabers (FA-SOFORT-05). Die Testdatenbank ist frisch migriert und geseedet; hier wird zusätzlich der
+ * Inhabers (FA-SOFORT-05) und seit B28-SHOP-01 dem Onlineshop als 15. Kachel. Die Testdatenbank ist frisch migriert und geseedet; hier wird zusätzlich der
  * Weg einer bestehenden Datenbank nachgestellt: alte Reihenfolge, Gehäuse im Hub, alte Namen. */
 
 let payload: Payload;
@@ -38,6 +38,9 @@ const FA03 = [
   'schluesseldienst-vor-ort',
   'beratung',
 ];
+
+/** Hub seit B28-SHOP-01: die 14 Hauptzugänge und der Onlineshop an Platz 7 (Reihenfolge 65, vom Seed angelegt). */
+const HUB = [...FA03.slice(0, 6), 'onlineshop', ...FA03.slice(6)];
 
 /** Reihenfolge vor FA-SOFORT-05, wie in einer bestehenden Datenbank. */
 const ALT: ReadonlyArray<[string, number]> = [
@@ -67,9 +70,10 @@ async function migrieren() {
 }
 
 describe('Rubriken nach Migration und Seed (FA-SOFORT-05)', () => {
-  it('frische Datenbank: Hub mit den 14 Zugängen, neue Symbole und Ersatznachweis gespeichert', async () => {
+  it('frische Datenbank: Hub mit den 14 Zugängen und dem Onlineshop, neue Symbole und Ersatznachweis gespeichert', async () => {
     const rubriken = await rubrikenAusDb();
-    expect(hubKacheln(rubriken).map((r) => r.id)).toEqual(FA03);
+    expect(hubKacheln(rubriken).map((r) => r.id)).toEqual(HUB);
+    expect(rubriken.find((r) => r.id === 'onlineshop')).toMatchObject({ ziel: '/shop', icon: 'warenkorb', reihenfolge: 65, navigation: 'mehr' });
     const nach = new Map(rubriken.map((r) => [r.id, r]));
     expect(nach.get('roller-und-kleinstfahrzeuge')).toMatchObject({ icon: 'roller', nachweis: 'fahrzeugschein', ziel: '/roller-und-kleinstfahrzeuge' });
     expect(nach.get('e-scooter')).toMatchObject({ icon: 'e-scooter', nachweis: 'ersatznachweis' });
@@ -77,7 +81,7 @@ describe('Rubriken nach Migration und Seed (FA-SOFORT-05)', () => {
     expect(nach.get('fahrradschluessel')).toMatchObject({ icon: 'fahrradschluessel', nachweis: 'ersatznachweis' });
     expect(nach.get('autoschluessel-gehaeuse')?.imHub).toBe(false);
     // Der Inhalt in der Datenbank gleicht dem Startinhalt (ohne Datenbank dieselben Kacheln).
-    expect(hubKacheln(defaults.rubriken()).map((r) => r.id)).toEqual(FA03);
+    expect(hubKacheln(defaults.rubriken()).map((r) => r.id)).toEqual(HUB);
   });
 
   it('bestehende Datenbank: die Datenmigration setzt Reihenfolge und Hub-Haken des Inhabers, wiederholbar', async () => {
@@ -85,13 +89,13 @@ describe('Rubriken nach Migration und Seed (FA-SOFORT-05)', () => {
       await payload.db.drizzle.execute(sql`UPDATE "rubriken" SET "reihenfolge" = ${reihenfolge} WHERE "kennung" = ${kennung};`);
     }
     await payload.db.drizzle.execute(sql`UPDATE "rubriken" SET "im_hub" = true WHERE "kennung" = 'autoschluessel-gehaeuse';`);
-    expect(hubKacheln(await rubrikenAusDb()).map((r) => r.id)).not.toEqual(FA03);
+    expect(hubKacheln(await rubrikenAusDb()).map((r) => r.id)).not.toEqual(HUB);
 
     await migrieren();
     await migrieren(); // wiederholbar: Wertelisten mit IF NOT EXISTS, Daten nur auf dem alten Startwert
 
     const rubriken = await rubrikenAusDb();
-    expect(hubKacheln(rubriken).map((r) => r.id)).toEqual(FA03);
+    expect(hubKacheln(rubriken).map((r) => r.id)).toEqual(HUB);
     expect(rubriken.find((r) => r.id === 'autoschluessel-gehaeuse')?.imHub).toBe(false);
   });
 
@@ -108,11 +112,11 @@ describe('Rubriken nach Migration und Seed (FA-SOFORT-05)', () => {
     const rubriken = await rubrikenAusDb();
     expect(rubriken.find((r) => r.id === 'beratung')?.reihenfolge).toBe(5);
     expect(rubriken.find((r) => r.id === 'sperrschliessung')?.reihenfolge).toBe(90);
-    expect(hubKacheln(rubriken).map((r) => r.id)).toEqual(['beratung', ...FA03.filter((id) => id !== 'beratung')]);
+    expect(hubKacheln(rubriken).map((r) => r.id)).toEqual(['beratung', ...HUB.filter((id) => id !== 'beratung')]);
 
     // Aufräumen für andere Tests: Reihenfolge aus dem Inhalt zurück.
     await payload.db.drizzle.execute(sql`UPDATE "rubriken" SET "reihenfolge" = 140 WHERE "kennung" = 'beratung';`);
-    expect(hubKacheln(await rubrikenAusDb()).map((r) => r.id)).toEqual(FA03);
+    expect(hubKacheln(await rubrikenAusDb()).map((r) => r.id)).toEqual(HUB);
   });
 
   it('bestehende Datenbank: der Seed gleicht alte Namen ab, gepflegte Namen bleiben', async () => {
@@ -146,7 +150,7 @@ describe('Rubriken nach Migration und Seed (FA-SOFORT-05)', () => {
     await inhalteUebernehmen(payload, { startwerte: [{ rubriken: [alt.vorOrt, alt.zutritt] }] });
     expect((await finde(vorOrt.id)).name).toBe('Service vor Ort nach Termin');
     expect((await finde(zutritt.id)).name).toBe('Vom Betrieb gepflegt');
-    expect(hubKacheln(await rubrikenAusDb()).map((r) => r.id)).toEqual(FA03);
+    expect(hubKacheln(await rubrikenAusDb()).map((r) => r.id)).toEqual(HUB);
 
     // Aufräumen für andere Tests: Name aus dem Inhalt zurück.
     await payload.update({ collection: 'rubriken', id: (await finde(zutritt.id)).id, data: { name: zutritt.name }, context });

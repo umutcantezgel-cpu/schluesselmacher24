@@ -64,6 +64,18 @@ describe('Raster des Hubs (G-02, FA-03, A-052)', () => {
     expect(reihen(kacheln, 4)).toEqual([4, 4, 4, 2]);
   });
 
+  it('zeichnet die 15 Kacheln (seit B28-SHOP-01 mit dem Onlineshop) auf dem Telefon in fünf vollen Reihen zu drei und ab 768 px in vier Reihen', () => {
+    const { klassen, kacheln } = raster(15);
+    expect(kacheln).toBe(15);
+    expect(klassen).toContain('grid-cols-3');
+    expect(klassen).toContain('md:grid-cols-4');
+    // Gleich viele Reihen wie bei 14 Kacheln: Die Höhe des Hubs bleibt.
+    expect(reihen(kacheln, 3)).toEqual([3, 3, 3, 3, 3]);
+    expect(reihen(kacheln, 4)).toEqual([4, 4, 4, 3]);
+    expect(reihen(kacheln, 3)).toHaveLength(reihen(14, 3).length);
+    expect(reihen(kacheln, 4)).toHaveLength(reihen(14, 4).length);
+  });
+
   it('zeichnet bei 13 Kacheln dieselben Spalten; die einzelne Kachel in der letzten Reihe ist hingenommen', () => {
     const { klassen, kacheln } = raster(13);
     expect(kacheln).toBe(13);
@@ -120,7 +132,7 @@ describe('Intent-Hub', () => {
     expect(new Set(namen).size).toBe(namen.length);
   });
 
-  it('zeigt genau die 14 Hauptzugänge des Inhabers in seiner Reihenfolge (FA-03, A-052)', () => {
+  it('zeigt die 14 Hauptzugänge des Inhabers in seiner Reihenfolge und den Onlineshop an Platz 7 (FA-03, A-052, B28-SHOP-01)', () => {
     expect(live.map((r) => r.id)).toEqual([
       'autoschluessel',
       'motorradschluessel',
@@ -128,6 +140,7 @@ describe('Intent-Hub', () => {
       'e-scooter',
       'seniorenmobile',
       'fahrradschluessel',
+      'onlineshop',
       'schluessel-nach-vorlage',
       'schluessel-nach-code',
       'sperrschliessung',
@@ -170,7 +183,7 @@ describe('Intent-Hub', () => {
   it('hält die Schrift der Kacheln bei mindestens 13 px und die Trefferfläche bei 44 px (FA-01)', () => {
     const html = renderToStaticMarkup(<IntentHub rubriken={live} />);
     const kacheln = [...html.matchAll(/<a [^>]*data-rubrik="[^"]+"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
-    expect(kacheln).toHaveLength(14);
+    expect(kacheln).toHaveLength(15);
     for (const kachel of kacheln) {
       // text-caption sind 12 px; die Kachel nutzt text-small (15 px) und größer.
       expect(kachel).not.toContain('text-caption');

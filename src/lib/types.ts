@@ -589,6 +589,40 @@ export interface StandardArticle {
   manufacturerId?: string;
   /** Gehäuse oder Ersatzteil für Autoschlüssel mit Fahrzeugbezug (FA-SHOP-02), nur wenn gepflegt. */
   fahrzeugteil?: FahrzeugTeil;
+  /**
+   * Merkmale der Varianten (B28-SHOP-01), höchstens drei, etwa „Ausführung“ mit „DIN links“ und „DIN rechts“.
+   * Nur zusammen mit `varianten`; fehlen sie, gilt der Preis des Artikels wie bisher.
+   */
+  merkmale?: ArtikelMerkmal[];
+  /** Varianten mit eigenem Preis (B28-SHOP-01); ohne Einträge verhält sich der Artikel wie bisher. */
+  varianten?: ArtikelVariante[];
+}
+
+/** Ein Merkmal der Varianten eines Artikels mit seinen Werten in der gepflegten Reihenfolge (B28-SHOP-01). */
+export interface ArtikelMerkmal {
+  name: string;
+  werte: string[];
+}
+
+/**
+ * Eine Variante eines Standardartikels (B28-SHOP-01): je Merkmal ein Wert, eigener Bruttopreis und eigene
+ * Verfügbarkeit. Die Kennung ist der Bezug von Warenkorb und Bestellung.
+ */
+export interface ArtikelVariante {
+  id: string;
+  /** Ein Wert je Merkmal, in der Reihenfolge der Merkmale. */
+  werte: string[];
+  /** Artikelnummer, nur wenn gepflegt. */
+  artikelnummer?: string;
+  priceCents: number;
+  /** Staffelpreise mit den Mengenrabatten des Artikels, nur wenn gepflegt. */
+  bulkPrices?: { minQty: number; priceCents: number }[];
+  /** Fehlt = lieferbar. */
+  availability?: Verfuegbarkeit;
+  /** Eigenes Bild, nur wenn gepflegt. */
+  bild?: MediaImage;
+  /** Eigene Höchstmenge je Bestellung; fehlt sie, gilt die des Artikels. */
+  maxQty?: number;
 }
 
 /* ---------- Gehäuse, Ersatzteile und Umbau-Beispiele (FA-SHOP-02) ------- */
@@ -845,6 +879,8 @@ export type CartItem =
       kind: 'standard';
       uid: string;
       productId: string;
+      /** Gewählte Variante (B28-SHOP-01), nur bei Artikeln mit Varianten; der Server prüft sie gegen den Artikel. */
+      variantId?: string;
       /** Anzeige im Warenkorb; Preis und Name prüft der Server beim Bestellen neu. */
       label: string;
       shippingClass: ProductClass;

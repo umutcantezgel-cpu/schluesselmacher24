@@ -385,7 +385,12 @@ describe('Shop-Grundlage (FA-SHOP-01)', () => {
     const start = defaults.kategorien();
     const ids = new Map(start.map((k, i) => [k.id, i + 1]));
     start.forEach((k, index) => {
-      expect(m.kategorieZuSeite(gespeichert(m.kategorieZuPayload(k, ids), index + 1) as never), k.id).toEqual(k);
+      const daten = m.kategorieZuPayload(k, ids);
+      // Unterkategorien des Startbestands (B28-SHOP-01): Verweis über die ID, gelesen mit depth 1 als Dokument.
+      const eltern = start.find((x) => x.id === k.eltern);
+      if (eltern) expect(daten.eltern, k.id).toBe(ids.get(eltern.id));
+      const doc = eltern ? { ...daten, eltern: gespeichert(m.kategorieZuPayload(eltern), ids.get(eltern.id)!) } : daten;
+      expect(m.kategorieZuSeite(gespeichert(doc, index + 1) as never), k.id).toEqual(k);
     });
     const unter = {
       ...start[0],
@@ -668,5 +673,64 @@ describe('Tutorials (FA-INHALT-01)', () => {
     const back = m.tutorialZuSeite(doc as never);
     expect(back.guideSlug).toBeUndefined();
     expect(back.places).toEqual(['schliessanlagen']);
+  });
+});
+
+describe('Varianten an Standardartikeln (B28-SHOP-01)', () => {
+  // Erfundene Testdaten (G4): Werte, Preise und Artikelnummern gibt es so nicht.
+  const merkmale = [
+    { name: 'Ausführung', werte: ['DIN links', 'DIN rechts'] },
+    { name: 'Dornmaß', werte: ['55 mm', '65 mm'] },
+  ];
+
+  it('verlustfrei hin und zurück; die Rabatte des Artikels gelten auch für jede Variante', async () => {
+    const [article] = await read('standardArticles');
+    const voll = {
+      ...article,
+      priceCents: 4000,
+      bulkPrices: [{ minQty: 5, priceCents: 3600 }],
+      merkmale,
+      varianten: [
+        { id: 'aaaaaaaaaaaaaaaaaaaaaaa1', werte: ['DIN links', '55 mm'], priceCents: 4990, artikelnummer: 'T-1', bulkPrices: [{ minQty: 5, priceCents: 4491 }] },
+        { id: 'aaaaaaaaaaaaaaaaaaaaaaa2', werte: ['DIN rechts', '65 mm'], priceCents: 5990, availability: 'auf-anfrage' as const, maxQty: 2, bulkPrices: [{ minQty: 5, priceCents: 5391 }] },
+      ],
+    };
+    const daten = m.standardartikelZuPayload(voll);
+    expect(daten.variantenMerkmale).toEqual(merkmale);
+    expect(daten.varianten?.[0]).toMatchObject({ id: 'aaaaaaaaaaaaaaaaaaaaaaa1', wert1: 'DIN links', wert2: '55 mm', wert3: null, preis: 49.9, verfuegbarkeit: 'lieferbar', artikelnummer: 'T-1', maxMenge: null });
+    expect(m.standardartikelZuSeite(gespeichert(daten, 1) as never)).toEqual(voll);
+  });
+
+  it('ohne Varianten fehlen die Felder ganz: der Artikel verhält sich wie bisher', async () => {
+    const [article] = await read('standardArticles');
+    const daten = m.standardartikelZuPayload(article);
+    expect(daten.varianten).toEqual([]);
+    expect(daten.variantenMerkmale).toEqual([]);
+    const seite = m.standardartikelZuSeite(gespeichert(daten, 1) as never);
+    expect('varianten' in seite).toBe(false);
+    expect('merkmale' in seite).toBe(false);
+  });
+
+  it('liest nur gültige Zeilen: ohne Preis nur auf Anfrage, keine Doppelten, nur Werte der Merkmale', async () => {
+    const [article] = await read('standardArticles');
+    const daten = {
+      ...m.standardartikelZuPayload(article),
+      variantenMerkmale: merkmale,
+      varianten: [
+        { id: 'z1', wert1: 'DIN links', wert2: '55 mm', preis: 10, verfuegbarkeit: 'lieferbar' },
+        { id: 'z2', wert1: 'DIN links', wert2: '55 mm', preis: 12, verfuegbarkeit: 'lieferbar' },
+        { id: 'z3', wert1: 'DIN rechts', wert2: '55 mm', preis: null, verfuegbarkeit: 'lieferbar' },
+        { id: 'z4', wert1: 'DIN rechts', wert2: '75 mm', preis: 10, verfuegbarkeit: 'lieferbar' },
+        { id: 'z5', wert1: 'DIN rechts', wert2: '65 mm', preis: null, verfuegbarkeit: 'auf-anfrage' },
+        { id: 'z6', wert1: 'DIN links', wert2: '65 mm', preis: 11, verfuegbarkeit: 'lieferbar', bild: { id: 3, url: '/api/medien/file/t.jpg', alt: '', width: 800, height: 800 }, maxMenge: 4 },
+      ],
+    };
+    const seite = m.standardartikelZuSeite(gespeichert(daten, 1) as never);
+    expect(seite.varianten?.map((v) => v.id)).toEqual(['z1', 'z5', 'z6']);
+    expect(seite.varianten?.[1]).toEqual({ id: 'z5', werte: ['DIN rechts', '65 mm'], priceCents: 0, availability: 'auf-anfrage' });
+    expect(seite.varianten?.[2]).toMatchObject({ maxQty: 4, bild: { url: '/api/medien/file/t.jpg', alt: `${article.name}: DIN links, 65 mm` } });
+    // Unvollständige Merkmale (Entwurf vor der Prüfung): keine Varianten statt halber Angaben.
+    const halb = { ...daten, variantenMerkmale: [...merkmale, { name: 'Farbe', werte: [] }] };
+    expect(m.standardartikelZuSeite(gespeichert(halb, 1) as never).varianten).toBeUndefined();
   });
 });

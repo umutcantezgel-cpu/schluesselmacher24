@@ -3,7 +3,8 @@ import type { Rubrik } from "@/lib/types";
 /**
  * Rubriken des Intent-Hubs und der Navigation (G-03, G-08, KERN K-014).
  * Reihenfolge der Hub-Kacheln nach der Arbeitsanweisung des Inhabers
- * (FA-03, A-052): 14 Hauptzugänge. Gepflegt wird im Backend
+ * (FA-03, A-052): 14 Hauptzugänge, dazu seit dem 28.11.2026 der Onlineshop als
+ * 15. Kachel an Platz 7 (B28-SHOP-01). Gepflegt wird im Backend
  * (Sammlung „Rubriken“); diese Liste ist der Startwert und der Inhalt ohne
  * Datenbank. Texte ohne Gedankenstriche und Floskeln (G-48).
  */
@@ -247,6 +248,48 @@ export function rubriken(): Rubrik[] {
       navigation: "autoschluessel",
       imHub: true,
       bereich: "autoschluessel",
+    },
+    {
+      // Onlineshop (Paket B28-SHOP-01): 15. Kachel nach dem Wunsch der Inhaberin vom 28.11.2026, zwischen
+      // Fahrradschlüssel und Schlüssel nach Vorlage; die Reihenfolge 65 lässt die übrigen 14 unverändert.
+      id: "onlineshop",
+      name: "Onlineshop",
+      laienname: "Onlineshop",
+      zusatz: "Artikel mit Preis bestellen",
+      erklaerung:
+        "Alle Kategorien des Shops auf einen Blick: Artikel mit Preis bestellen Sie direkt, alles andere fragen Sie bei uns an.",
+      icon: "warenkorb",
+      ziel: "/shop",
+      ablauf: [
+        {
+          titel: "Kategorie wählen",
+          text: "Im Shop sehen Sie alle Kategorien und ob Sie dort direkt bestellen oder anfragen.",
+          icon: "warenkorb",
+        },
+        {
+          titel: "Artikel und Ausführung wählen",
+          text: "Auf der Seite des Artikels stehen Preis und Angaben, bei Varianten auch die Ausführungen.",
+          icon: "pruefung",
+        },
+        {
+          titel: "Warenkorb und Kasse",
+          text: "Sie wählen die Versandart, geben Ihre Anschrift an und bezahlen.",
+          icon: "zahlung",
+        },
+        {
+          titel: "Versand oder Abholung",
+          text: "Wir versenden innerhalb Deutschlands, oder Sie holen die Bestellung bei uns ab.",
+          icon: "versand-paket",
+        },
+      ],
+      abschluss: "kasse",
+      pflichtUploads: [],
+      nachweis: "keiner",
+      status: "live",
+      reihenfolge: 65,
+      navigation: "mehr",
+      imHub: true,
+      bereich: "schluessel-nach-code",
     },
     {
       id: "schluessel-nach-vorlage",

@@ -2,7 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-import { getHersteller, getPageContent, getRubrik } from '@/lib/data';
+import { getCollection, getHersteller, getKategorien, getPageContent, getRubrik } from '@/lib/data';
+import { sortiereArtikel } from '@/lib/artikel';
+import { ZUTRITT_KATEGORIE, kategorieAbschnitt } from '@/lib/data/shop';
+import { PreisHinweis } from '@/components/recht/preis-hinweis';
+
+import { zuListenArtikel } from '../artikel/artikel-ansicht';
+import { ArtikelKarte } from '../artikel/artikel-liste';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
@@ -33,6 +39,9 @@ import { IconTermin } from '@/components/visual/icons/termin';
 import { IconTransponder } from '@/components/visual/icons/transponder';
 
 const ROUTE = 'elektronische-zutrittsloesungen';
+
+/** Höchstens so viele Produkte im Abschnitt; der Rest steht in der Liste der Kategorie. */
+const PRODUKTE_MAX = 6;
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
@@ -382,6 +391,13 @@ export default async function ElektronischeZutrittsloesungenPage() {
   const rubrik = await getRubrik('elektronische-schliesssysteme');
   const page = await getPageContent(ROUTE);
   const hersteller = await getHersteller();
+  // Produkte mit Preisen (B28-SHOP-01): veröffentlichte Artikel der Shop-Kategorie; ohne Artikel kein Abschnitt.
+  // Projekte bleiben Anfrage über den Konfigurator, ohne Gesamtpreis.
+  const [kategorien, alleArtikel] = await Promise.all([getKategorien(), getCollection('standardArticles')]);
+  const produkte = kategorieAbschnitt(kategorien, sortiereArtikel(alleArtikel), ZUTRITT_KATEGORIE);
+  const sichtbareProdukte = produkte?.artikel.slice(0, PRODUKTE_MAX) ?? [];
+  // Laufende Nummern: Mit dem Abschnitt der Produkte rücken die folgenden um eins nach.
+  const nr = (basis: number) => String(basis + (produkte ? 1 : 0)).padStart(2, '0');
   // Gegenrichtung der Verweisliste (FA-SEO-01C): Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen.
   const passendeBereiche: Array<{ href: string; label: string; description?: string }> = [
     ...RELATED_LINKS,
@@ -471,10 +487,38 @@ export default async function ElektronischeZutrittsloesungenPage() {
       {/* Hersteller früh auf der Seite (FA-INHALT-02): BKS, ABUS und BURG-WÄCHTER beim elektronischen Zutritt */}
       <HerstellerBereich hersteller={hersteller} bereich="zutritt" tone="sunken" />
 
+      {/* Produkte mit Preisen (B28-SHOP-01): nur mit veröffentlichten Artikeln der Kategorie */}
+      {produkte && (
+        <Section id="produkte" labelledBy="produkte-titel">
+          <SectionHeading
+            id="produkte-titel"
+            nummer="01"
+            eyebrow={PROCESS_LABELS.direktkauf.label}
+            title="Produkte mit Preisen"
+            lead="Einzelne Teile mit Preis bestellen Sie direkt im Shop. Ein ganzes Projekt planen wir mit Ihnen. Dafür gibt es keinen Gesamtpreis vorab, sondern ein Angebot nach Ihrer Anfrage."
+          />
+          <ul className="mt-8 border-t border-border">
+            {sichtbareProdukte.map((artikel) => (
+              <li key={artikel.id} className="border-b border-border">
+                <ArtikelKarte article={zuListenArtikel(artikel)} />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <ButtonLink href={produkte.pfad} variant="outline" pfeil prefetch={false}>
+              {produkte.artikel.length > sichtbareProdukte.length
+                ? `Alle ${produkte.artikel.length} Artikel ansehen`
+                : `Zur Kategorie ${produkte.kategorie.name}`}
+            </ButtonLink>
+            <PreisHinweis />
+          </div>
+        </Section>
+      )}
+
       {/* Die elf Bausteine */}
       <Section tone="muted" id="bausteine">
         <SectionHeading
-          nummer="01"
+          nummer={nr(1)}
           eyebrow="Bausteine"
           title="Elf Bausteine einer elektronischen Zutrittslösung"
           lead="Jeder Baustein löst eine Aufgabe. Zusammen ergeben sie die Lösung für Ihr Objekt."
@@ -552,7 +596,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
-              nummer="02"
+              nummer={nr(2)}
               eyebrow="Entscheidungshilfe"
               title="Mechanisch, elektronisch oder beides"
               lead="Das hängt weniger vom Objekt ab als davon, wie oft sich ändert, wer hinein darf."
@@ -644,7 +688,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
             <SectionHeading
-              nummer="03"
+              nummer={nr(3)}
               eyebrow="So läuft Ihr Auftrag ab"
               title="Vom Bedarf zum Angebot"
               lead="Der Konfigurator stellt acht Fragen zu Ihrem Objekt. Sie können jederzeit unterbrechen. Ihre Angaben bleiben im Browser gespeichert; hochgeladene Dateien wählen Sie danach neu aus."
@@ -678,7 +722,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
       {/* Fragen */}
       <Section>
         <SectionHeading
-          nummer="04"
+          nummer={nr(4)}
           eyebrow="Häufige Fragen"
           title="Häufige Fragen zu elektronischen Zutrittslösungen"
         />
@@ -687,7 +731,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
       {/* Interne Verlinkung: Haarlinienliste, die ganze Zeile ist der Link */}
       <Section tone="muted" tight>
-        <SectionHeading nummer="05" eyebrow="Weiterlesen" title="Passende Bereiche" />
+        <SectionHeading nummer={nr(5)} eyebrow="Weiterlesen" title="Passende Bereiche" />
 
         <ul className="mt-8 border-t border-border">
           {passendeBereiche.map((link, index) => (

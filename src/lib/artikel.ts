@@ -5,6 +5,7 @@ import { formatCents, formatNumber } from '@/lib/format';
 import { unitPriceForCodeLine } from '@/lib/pricing';
 import { getSiteUrl } from '@/lib/site-url';
 import { titelPasst } from '@/lib/titelbreite';
+import { hatVarianten, lieferbareVarianten, variantePreisdaten } from '@/lib/varianten';
 import {
   ELEKTRONIK_SATZ,
   SCHLUESSELTYP_LABEL,
@@ -22,6 +23,8 @@ import type { FahrzeugReihe, FahrzeugTeil, GehaeuseBauform, ShippingOption, Stan
    ========================================================================== */
 
 type Preisdaten = Pick<StandardArticle, 'priceCents' | 'bulkPrices' | 'maxQty'>;
+/** Preisdaten eines Artikels, auf Wunsch mit Varianten (B28-SHOP-01). */
+type ArtikelPreisdaten = Preisdaten & Partial<Pick<StandardArticle, 'merkmale' | 'varianten'>>;
 
 export interface Preisstufe {
   minQty: number;
@@ -70,10 +73,12 @@ export interface PreisAb {
   ab: boolean;
   /** Ab welcher Stückzahl der niedrigste Preis gilt. */
   abMenge: number;
+  /** Zahl der Varianten, aus denen der Preis stammt; fehlt ohne Varianten. */
+  varianten?: number;
 }
 
 /** Niedrigster bestellbarer Stückpreis und ab welcher Menge er gilt. */
-export function preisAb(article: Preisdaten): PreisAb {
+function preisAbOhneVarianten(article: Preisdaten): PreisAb {
   const stufen = preisstufen(article);
   const einzel = stufen[0] ?? { minQty: 1, priceCents: article.priceCents };
   const guenstigste = stufen.reduce((best, s) => (s.priceCents < best.priceCents ? s : best), einzel);
@@ -85,8 +90,30 @@ export function preisAb(article: Preisdaten): PreisAb {
   };
 }
 
+/**
+ * Niedrigster bestellbarer Stückpreis und ab welcher Menge er gilt. Mit Varianten (B28-SHOP-01) zählen die
+ * lieferbaren Varianten (ohne lieferbare alle mit Preis): „ab“ gilt, wenn ihre Preise verschieden sind oder eine
+ * Staffel günstiger ist; `einzelCents` ist dann der niedrigste Preis für ein Stück, `varianten` ihre Zahl.
+ */
+export function preisAb(article: ArtikelPreisdaten): PreisAb {
+  if (!hatVarianten(article)) return preisAbOhneVarianten(article);
+  const lieferbar = lieferbareVarianten(article);
+  const basis = (lieferbar.length ? lieferbar : (article.varianten ?? [])).filter((v) => v.priceCents > 0);
+  if (basis.length === 0) return preisAbOhneVarianten(article);
+  const je = basis.map((v) => preisAbOhneVarianten(variantePreisdaten(article, v)));
+  const guenstigste = je.reduce((best, p) => (p.cents < best.cents ? p : best), je[0]);
+  const hoechsterEinzel = Math.max(...je.map((p) => p.einzelCents));
+  return {
+    cents: guenstigste.cents,
+    einzelCents: Math.min(...je.map((p) => p.einzelCents)),
+    ab: guenstigste.cents < hoechsterEinzel,
+    abMenge: guenstigste.abMenge,
+    varianten: basis.length,
+  };
+}
+
 /** Preis für die Artikelkarte, z. B. „ab 36,00 €“. */
-export function preisAbText(article: Preisdaten): string {
+export function preisAbText(article: ArtikelPreisdaten): string {
   const { cents, ab } = preisAb(article);
   return ab ? `ab ${formatCents(cents)}` : formatCents(cents);
 }
@@ -223,11 +250,19 @@ export function produktJsonLd(
 ): Graph | null {
   // Nur bestellbare Artikel tragen ein Angebot: Beispiele, „auf Anfrage“ und „nicht lieferbar“ nicht (R8).
   if (!istBestellbar(article)) return null;
+  // Mit Varianten (B28-SHOP-01) zählen nur die lieferbaren; ihre Preise stehen sichtbar in der Tabelle der Seite.
+  const mitVarianten = hatVarianten(article);
+  const lieferbar = mitVarianten ? lieferbareVarianten(article) : [];
+  if (mitVarianten && lieferbar.length === 0) return null;
+  const preise = lieferbar.map((v) => unitPriceForCodeLine(variantePreisdaten(article, v), 1));
+  const tief = mitVarianten ? Math.min(...preise) : unitPriceForCodeLine(article, 1);
+  const hoch = mitVarianten ? Math.max(...preise) : tief;
 
   const pageUrl = `${siteUrl}${artikelPfad(article.slug)}`;
   const bilder = [
     article.image.bild?.url,
     ...article.gallery.map((bild) => bild.url),
+    ...(article.varianten ?? []).map((v) => v.bild?.url),
   ]
     .filter((url): url is string => Boolean(url))
     .map((url) => absoluteUrl(url, siteUrl));
@@ -245,15 +280,28 @@ export function produktJsonLd(
     ...(hersteller && !hersteller.startsWith('[')
       ? { brand: { '@type': 'Brand', name: hersteller } }
       : {}),
-    offers: {
-      '@type': 'Offer',
-      // Preis für ein Stück, so wie ihn die Kasse berechnet.
-      price: (unitPriceForCodeLine(article, 1) / 100).toFixed(2),
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
-      url: pageUrl,
-      seller: { '@id': `${siteUrl}/#organization` },
-    },
+    offers:
+      tief === hoch
+        ? {
+            '@type': 'Offer',
+            // Preis für ein Stück, so wie ihn die Kasse berechnet.
+            price: (tief / 100).toFixed(2),
+            priceCurrency: 'EUR',
+            availability: 'https://schema.org/InStock',
+            url: pageUrl,
+            seller: { '@id': `${siteUrl}/#organization` },
+          }
+        : {
+            // Varianten mit verschiedenen Preisen: Spanne der lieferbaren Varianten für ein Stück.
+            '@type': 'AggregateOffer',
+            lowPrice: (tief / 100).toFixed(2),
+            highPrice: (hoch / 100).toFixed(2),
+            offerCount: lieferbar.length,
+            priceCurrency: 'EUR',
+            availability: 'https://schema.org/InStock',
+            url: pageUrl,
+            seller: { '@id': `${siteUrl}/#organization` },
+          },
   };
 
   return { '@context': 'https://schema.org', '@graph': [produkt] };

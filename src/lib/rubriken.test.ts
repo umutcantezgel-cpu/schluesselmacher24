@@ -35,6 +35,12 @@ const FA03 = [
   'beratung',
 ];
 
+/**
+ * Die 15. Kachel „Onlineshop“ (Wunsch der Inhaberin vom 28.11.2026, B28-SHOP-01): Platz 7, nach „Fahrradschlüssel“
+ * und vor „Schlüssel nach Vorlage oder einschicken“. Die 14 Hauptzugänge behalten Namen, Reihenfolge und Zahl.
+ */
+const HUB = [...FA03.slice(0, 6), 'onlineshop', ...FA03.slice(6)];
+
 /** Seite unter einer Adresse: page.tsx im Ordner der Adresse (Routengruppe „(site)“). */
 function seiteVorhanden(ziel: string): boolean {
   return fs.existsSync(path.join(process.cwd(), 'src', 'app', '(site)', ...ziel.split('/').filter(Boolean), 'page.tsx'));
@@ -49,11 +55,32 @@ describe('Rubriken-Modell (G-03, G-11, KERN K-014)', () => {
     expect(JSON_INHALT).toEqual(ALLE);
   });
 
-  it('der Hub führt genau die 14 Hauptzugänge des Inhabers in seiner Reihenfolge, in Zehnerschritten', () => {
+  it('der Hub führt die 14 Hauptzugänge des Inhabers in Zehnerschritten und den Onlineshop an Platz 7', () => {
     const hub = sortiereRubriken(ALLE).filter((r) => r.imHub);
-    expect(hub.map((r) => r.id)).toEqual(FA03);
-    expect(hub.map((r) => r.reihenfolge)).toEqual(FA03.map((_, i) => (i + 1) * 10));
-    expect(hubKacheln(JSON_INHALT).map((r) => r.id)).toEqual(FA03);
+    expect(hub).toHaveLength(15);
+    expect(hub.map((r) => r.id)).toEqual(HUB);
+    // Die 14 behalten ihre Reihenfolge in Zehnerschritten; der Onlineshop liegt mit 65 dazwischen.
+    expect(hub.filter((r) => r.id !== 'onlineshop').map((r) => r.reihenfolge)).toEqual(FA03.map((_, i) => (i + 1) * 10));
+    expect(hub.find((r) => r.id === 'onlineshop')?.reihenfolge).toBe(65);
+    expect(hubKacheln(JSON_INHALT).map((r) => r.id)).toEqual(HUB);
+  });
+
+  it('die Kachel „Onlineshop“ führt in den Shop und verspricht nichts, was es nicht gibt (B28-SHOP-01)', () => {
+    const shop = ALLE.find((r) => r.id === 'onlineshop')!;
+    expect(shop).toMatchObject({
+      name: 'Onlineshop',
+      laienname: 'Onlineshop',
+      ziel: '/shop',
+      icon: 'warenkorb',
+      abschluss: 'kasse',
+      status: 'live',
+      imHub: true,
+      navigation: 'mehr',
+    });
+    // Ehrlich: direkt bestellen nur mit Preis, sonst Anfrage; kein Notdienst, keine Lieferzusage.
+    expect(shop.erklaerung).toMatch(/fragen Sie bei uns an/);
+    for (const t of texte(shop)) expect(t).not.toMatch(/notdienst|24 ?stunden|rund um die uhr|sofort|gratis|kostenlos/i);
+    expect(JSON_INHALT.find((r) => r.id === 'onlineshop')).toEqual(shop);
   });
 
   it('jede Kachel führt auf eine Seite, die es gibt (keine Sackgasse)', () => {
@@ -184,7 +211,7 @@ describe('Rubriken-Modell (G-03, G-11, KERN K-014)', () => {
   it('hubKacheln zeigt nur live geschaltete Hub-Rubriken in Reihenfolge', () => {
     const kacheln = hubKacheln(ALLE);
     expect(kacheln.every((r) => r.status === 'live' && r.imHub)).toBe(true);
-    expect(kacheln.map((r) => r.id)).toEqual(FA03.filter((id) => ALLE.find((r) => r.id === id)?.status === 'live'));
+    expect(kacheln.map((r) => r.id)).toEqual(HUB.filter((id) => ALLE.find((r) => r.id === id)?.status === 'live'));
   });
 
   it('rubrikenNachGruppe folgt der Navigation aus G-08', () => {

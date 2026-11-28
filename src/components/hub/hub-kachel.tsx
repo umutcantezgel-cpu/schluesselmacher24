@@ -35,7 +35,7 @@ export function kurzImNamen(kurz: string, name: string): boolean {
  * Hover und Fokus holen die Bereichsfarbe der Rubrik hinein (`.hub-tinte` in globals.css).
  *
  * Zwei Namen (FA-03, A-052): Auf dem Telefon steht der kurze Kachelname (`laienname`, ein bis zwei
- * Zeilen in 15 px), damit 14 Kacheln und Anrufen in den ersten Bildschirm passen. Den vollen Namen
+ * Zeilen in 15 px), damit 15 Kacheln (fünf Reihen) und Anrufen in den ersten Bildschirm passen. Den vollen Namen
  * des Inhabers (`name`) und die Laienerklärung (`zusatz`, G-09) hören Screenreader immer; sichtbar
  * sind beide ab 768 px, die Erklärung der Sperrschließung schon auf dem Telefon
  * (`ZUSATZ_AUF_DEM_TELEFON`). Name im Namen (WCAG 2.5.3): Steht der kurze Name als ganzes Wort im

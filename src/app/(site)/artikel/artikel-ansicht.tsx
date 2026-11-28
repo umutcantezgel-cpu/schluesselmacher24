@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import type { ShopKategorie, StandardArticle } from '@/lib/types';
+import { hatVarianten, variantenOhneBild } from '@/lib/varianten';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
@@ -25,6 +26,13 @@ export function zuListenArtikel(a: StandardArticle): ListenArtikel {
     example: a.example,
     ...(a.availability ? { availability: a.availability } : {}),
     deliveryTime: a.deliveryTime,
+    // Varianten (B28-SHOP-01) nur mit dem, was Preis und Verfügbarkeit der Karte brauchen.
+    ...(hatVarianten(a)
+      ? {
+          merkmale: a.merkmale,
+          varianten: variantenOhneBild(a.varianten),
+        }
+      : {}),
   };
 }
 

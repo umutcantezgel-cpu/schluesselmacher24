@@ -41,6 +41,8 @@ import { istYoutubeKennung } from '../tutorials/youtube';
 import type {
   ApprovalInfo,
   AreaKey,
+  ArtikelMerkmal,
+  ArtikelVariante,
   EinsendeVariante,
   BlockedDay,
   BusinessRecord,
@@ -437,7 +439,72 @@ export function standardartikelZuSeite(doc: Produkte): StandardArticle {
   Object.assign(article, shop.extra);
   const fahrzeugteil = fahrzeugteilZuSeite(doc.fahrzeugteil);
   if (fahrzeugteil) article.fahrzeugteil = fahrzeugteil;
+  const varianten = artikelVariantenZuSeite(doc);
+  if (varianten) Object.assign(article, varianten);
   return article;
+}
+
+/* ---------- Varianten (B28-SHOP-01) -------------------------------------- */
+
+/**
+ * Merkmale und Varianten eines Standardartikels. Nur vollständige Zeilen: ein Wert je Merkmal, der zum
+ * Merkmal gehört, und ein Preis (bei „auf Anfrage“ und „nicht lieferbar“ darf er fehlen und zählt dann 0).
+ * Lieferbare Zeilen ohne Preis über 0 € entfallen, damit die Kasse nie 0 € berechnet. Die Staffeln des
+ * Artikels gelten als Rabatt in Prozent auch für jede Variante. Ohne gültige Zeile: keine Varianten.
+ */
+export function artikelVariantenZuSeite(doc: Produkte): Pick<StandardArticle, 'merkmale' | 'varianten'> | undefined {
+  const merkmale: ArtikelMerkmal[] = (doc.variantenMerkmale ?? [])
+    .map((m) => ({ name: (m.name ?? '').trim(), werte: (m.werte ?? []).map((w) => w.trim()).filter(Boolean) }))
+    .filter((m) => m.name && m.werte.length > 0)
+    .slice(0, 3);
+  if (merkmale.length === 0 || merkmale.length !== (doc.variantenMerkmale ?? []).length) return undefined;
+  const staffeln = [...(doc.staffeln ?? [])].sort((a, b) => a.abMenge - b.abMenge);
+  const gesehen = new Set<string>();
+  const varianten: ArtikelVariante[] = [];
+  for (const zeile of doc.varianten ?? []) {
+    if (!zeile.id) continue;
+    const werte = [zeile.wert1, zeile.wert2, zeile.wert3].slice(0, merkmale.length).map((w) => (w ?? '').trim());
+    if (werte.some((w, i) => !w || !merkmale[i].werte.includes(w))) continue;
+    const schluessel = werte.join('\u0000');
+    if (gesehen.has(schluessel)) continue;
+    const availability = zeile.verfuegbarkeit && zeile.verfuegbarkeit !== 'lieferbar' ? zeile.verfuegbarkeit : undefined;
+    const priceCents = zuCent(zeile.preis);
+    if (!availability && priceCents <= 0) continue;
+    gesehen.add(schluessel);
+    const variante: ArtikelVariante = { id: zeile.id, werte, priceCents };
+    const artikelnummer = optText(zeile.artikelnummer?.trim());
+    if (artikelnummer) variante.artikelnummer = artikelnummer;
+    if (staffeln.length && priceCents > 0) {
+      variante.bulkPrices = staffeln.map((s) => ({ minQty: s.abMenge, priceCents: staffelPreis(priceCents, s.rabattProzent) }));
+    }
+    if (availability) variante.availability = availability;
+    const bild = medienBild(zeile.bild, `${doc.name}: ${werte.join(', ')}`);
+    if (bild) variante.bild = bild;
+    if (typeof zeile.maxMenge === 'number' && zeile.maxMenge >= 1) variante.maxQty = zeile.maxMenge;
+    varianten.push(variante);
+  }
+  return varianten.length ? { merkmale, varianten } : undefined;
+}
+
+/** Merkmale und Varianten für den Seed; ohne Varianten leere Listen. Die Staffeln der Varianten folgen aus dem Artikel. */
+export function artikelVariantenZuPayload(article: Pick<StandardArticle, 'merkmale' | 'varianten'>): Pick<
+  RequiredDataFromCollectionSlug<'produkte'>,
+  'variantenMerkmale' | 'varianten'
+> {
+  if (!article.merkmale?.length || !article.varianten?.length) return { variantenMerkmale: [], varianten: [] };
+  return {
+    variantenMerkmale: article.merkmale.map((m) => ({ name: m.name, werte: m.werte })),
+    varianten: article.varianten.map((v) => ({
+      id: v.id,
+      wert1: v.werte[0] ?? null,
+      wert2: v.werte[1] ?? null,
+      wert3: v.werte[2] ?? null,
+      preis: zuEuro(v.priceCents),
+      verfuegbarkeit: v.availability ?? 'lieferbar',
+      artikelnummer: v.artikelnummer ?? null,
+      maxMenge: v.maxQty ?? null,
+    })),
+  };
 }
 
 export function standardartikelZuPayload(article: StandardArticle, verweise?: ProduktVerweise): RequiredDataFromCollectionSlug<'produkte'> {
@@ -465,6 +532,7 @@ export function standardartikelZuPayload(article: StandardArticle, verweise?: Pr
     gpsr: gpsrZuPayload(article.gpsr),
     seo: seoZuPayload(article.seo),
     fahrzeugteil: fahrzeugteilZuPayload(article.fahrzeugteil, verweise),
+    ...artikelVariantenZuPayload(article),
     _status: 'published',
   };
 }

@@ -4,10 +4,11 @@ import { useId, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import { artikelPfad, filterArtikel, preisAb, preisAbText, schlagworte } from '@/lib/artikel';
-import { VERFUEGBARKEIT_LABEL, verfuegbarkeitVon } from '@/lib/data/shop';
+import { VERFUEGBARKEIT_LABEL } from '@/lib/data/shop';
 import { formatCents, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import type { StandardArticle } from '@/lib/types';
+import { artikelVerfuegbarkeit } from '@/lib/varianten';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
@@ -34,7 +35,7 @@ export type ListenArtikel = Pick<
   | 'tags'
   | 'example'
 > &
-  Partial<Pick<StandardArticle, 'availability' | 'deliveryTime'>>;
+  Partial<Pick<StandardArticle, 'availability' | 'deliveryTime' | 'merkmale' | 'varianten'>>;
 
 export interface ArtikelListeProps {
   articles: ListenArtikel[];
@@ -202,11 +203,13 @@ export function ArtikelListe({ articles, hinweis, className }: ArtikelListeProps
   );
 }
 
-function ArtikelKarte({ article }: { article: ListenArtikel }) {
+/** Eine Zeile der Artikelliste; auch für Abschnitte auf Bereichsseiten (B28-SHOP-01). */
+export function ArtikelKarte({ article }: { article: ListenArtikel }) {
   // Beim Preis „ab“ steht dabei, ab welcher Menge er gilt und was ein Stück kostet.
   const preis = preisAb(article);
-  // Verfügbarkeit (FA-22-10): Nur lieferbare Artikel zeigen Preis und Lieferzeit zum Bestellen.
-  const verfuegbarkeit = verfuegbarkeitVon(article);
+  // Verfügbarkeit (FA-22-10): Nur lieferbare Artikel zeigen Preis und Lieferzeit zum Bestellen. Mit Varianten
+  // (B28-SHOP-01) zählt, ob eine Variante lieferbar ist.
+  const verfuegbarkeit = artikelVerfuegbarkeit(article);
   const lieferbar = verfuegbarkeit === 'lieferbar';
   const lieferzeit = lieferbar ? article.deliveryTime?.trim() : undefined;
 
@@ -230,7 +233,13 @@ function ArtikelKarte({ article }: { article: ListenArtikel }) {
           {article.description}
         </p>
         {/* Staffel nur bei Mengenpreisen; „je Stück“ steht bereits unter dem Preis. */}
-        {lieferbar && preis.ab && (
+        {lieferbar && preis.varianten !== undefined && (
+          <p className="mt-1 text-caption text-foreground-muted">
+            {preis.varianten === 1 ? '1\u00a0Variante' : `${formatNumber(preis.varianten)}\u00a0Varianten`}
+            {preis.abMenge > 1 && <> · Staffelpreise ab {formatNumber(preis.abMenge)}{'\u00a0'}Stück</>}
+          </p>
+        )}
+        {lieferbar && preis.varianten === undefined && preis.ab && (
           <p className="mt-1 text-caption text-foreground-muted">
             ab {formatNumber(preis.abMenge)}{'\u00a0'}Stück · einzeln {formatCents(preis.einzelCents)}
           </p>

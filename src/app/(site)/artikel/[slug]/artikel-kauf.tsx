@@ -1,8 +1,21 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useId, useState } from 'react';
+import Link from 'next/link';
 
-import { aktiveStufe, preisstufen, staffelText } from '@/lib/artikel';
+import { aktiveStufe, artikelAnfragePfad, preisstufen, staffelText } from '@/lib/artikel';
+import { VERFUEGBARKEIT_LABEL } from '@/lib/data/shop';
+import {
+  angeboteneWerte,
+  kombinationVorhanden,
+  startVariante,
+  varianteBezeichnung,
+  varianteKurztext,
+  varianteNachId,
+  varianteNachWahl,
+  variantePreisdaten,
+  varianteVerfuegbarkeit,
+} from '@/lib/varianten';
 import { useHydrated } from '@/lib/client-state';
 import { formatCents, formatNumber } from '@/lib/format';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
@@ -15,13 +28,17 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
 import { Field } from '@/components/forms/field';
 import { QuantityInput } from '@/components/forms/controls';
+import { OptionCard } from '@/components/forms/option-card';
 import { GlyphWarenkorb } from '@/components/visual/glyphen/warenkorb';
 
-/** Was der Kaufbereich vom Artikel braucht. */
+import { useArtikelWahl } from './artikel-wahl';
+
+/** Was der Kaufbereich vom Artikel braucht; Varianten nur, wenn gepflegt (B28-SHOP-01). */
 export type KaufArtikel = Pick<
   StandardArticle,
   'id' | 'name' | 'priceCents' | 'bulkPrices' | 'maxQty' | 'shippingClass' | 'example'
->;
+> &
+  Partial<Pick<StandardArticle, 'merkmale' | 'varianten'>>;
 
 export interface ArtikelKaufProps {
   article: KaufArtikel;
@@ -39,13 +56,34 @@ export interface ArtikelKaufProps {
  */
 export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufProps) {
   const [wunsch, setWunsch] = useState(1);
-  const [hinzugefuegt, setHinzugefuegt] = useState<number | null>(null);
+  const [hinzugefuegt, setHinzugefuegt] = useState<{ menge: number; bezeichnung: string } | null>(null);
   const hinweisId = useId();
+  const wahlId = useId();
+
+  // Varianten (B28-SHOP-01): Die Wahl teilt sich der Kaufbereich mit der Galerie. Ohne Seite drumherum
+  // (Tests) gilt die erste lieferbare Variante.
+  const wahl = useArtikelWahl();
+  const mitVarianten = (article.merkmale?.length ?? 0) > 0 && (article.varianten?.length ?? 0) > 0;
+  const variante = mitVarianten
+    ? (varianteNachId(article, wahl?.variantId) ?? startVariante(article.varianten))
+    : undefined;
+  const [eigeneWahl, setEigeneWahl] = useState<string | undefined>(undefined);
+  const gewaehlt = mitVarianten && !wahl && eigeneWahl ? (varianteNachId(article, eigeneWahl) ?? variante) : variante;
+  const waehlen = (id: string) => {
+    if (wahl) wahl.waehlen(id);
+    else setEigeneWahl(id);
+    setHinzugefuegt(null);
+  };
+  const preisdaten = gewaehlt ? variantePreisdaten(article, gewaehlt) : article;
+  const varianteStand = gewaehlt ? varianteVerfuegbarkeit(gewaehlt) : 'lieferbar';
+  const bezeichnung = gewaehlt ? varianteBezeichnung(article.name, gewaehlt) : article.name;
+  const ohnePreis = preisdaten.priceCents <= 0;
 
   const addStandard = useCartStore((state) => state.addStandard);
   const imWarenkorb = useCartStore((state) =>
     state.items.reduce(
-      (summe, item) => (item.kind === 'standard' && item.productId === article.id ? summe + item.qty : summe),
+      (summe, item) =>
+        item.kind === 'standard' && item.productId === article.id && item.variantId === gewaehlt?.id ? summe + item.qty : summe,
       0,
     ),
   );
@@ -54,57 +92,130 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
   // damit Server- und Browserausgabe übereinstimmen.
   const geladen = useHydrated();
   const vorhanden = geladen ? imWarenkorb : 0;
-  const frei = Math.max(0, article.maxQty - vorhanden);
+  const frei = Math.max(0, preisdaten.maxQty - vorhanden);
   const menge = Math.min(Math.max(1, wunsch), Math.max(1, frei));
 
-  const stufen = useMemo(() => preisstufen(article), [article]);
+  const stufen = preisstufen(preisdaten);
   const aktiv = aktiveStufe(stufen, menge);
-  const stueckpreis = unitPriceForCodeLine(article, menge);
+  const stueckpreis = unitPriceForCodeLine(preisdaten, menge);
   const summe = stueckpreis * menge;
   const beispiel = article.example;
-  const bestellbar = !beispiel && frei > 0;
+  const bestellbar = !beispiel && frei > 0 && varianteStand === 'lieferbar' && !ohnePreis;
   const preisLabel = beispiel ? 'Beispielpreis je Stück' : 'Preis je Stück';
-  const staffel = staffelText(article, beispiel);
+  const staffel = staffelText(preisdaten, beispiel);
+  // Preise je Wert nur, wenn sich die Varianten im Preis unterscheiden.
+  const preiseVerschieden = new Set((article.varianten ?? []).map((v) => v.priceCents)).size > 1;
 
   function hinzufuegen() {
     if (!bestellbar) return;
     addStandard({
       productId: article.id,
-      label: article.name,
+      ...(gewaehlt ? { variantId: gewaehlt.id } : {}),
+      label: bezeichnung,
       shippingClass: article.shippingClass,
       qty: menge,
       // Staffel nach der Gesamtmenge im Warenkorb; maßgeblich bleibt die
       // Berechnung beim Absenden.
-      unitPriceCents: unitPriceForCodeLine(article, vorhanden + menge),
+      unitPriceCents: unitPriceForCodeLine(preisdaten, vorhanden + menge),
     });
-    setHinzugefuegt(menge);
+    setHinzugefuegt({ menge, bezeichnung });
   }
 
   const sperrgrund = beispiel
     ? 'Beispielartikel können nicht bestellt werden. Preis und Angaben sind Beispielwerte.'
-    : frei === 0
-      ? `Die Höchstmenge von ${formatNumber(article.maxQty)} Stück liegt bereits im Warenkorb.`
-      : null;
+    : varianteStand === 'auf-anfrage'
+      ? 'Diese Ausführung gibt es nur auf Anfrage. Sie legen sie nicht in den Warenkorb, sondern fragen sie bei uns an.'
+      : varianteStand === 'nicht-lieferbar' || ohnePreis
+        ? 'Diese Ausführung ist derzeit nicht lieferbar. Bitte wählen Sie eine andere Ausführung.'
+        : frei === 0
+          ? `Die Höchstmenge von ${formatNumber(preisdaten.maxQty)} Stück liegt bereits im Warenkorb.`
+          : null;
 
   return (
     <Card>
       <CardHeader>
         <h2 className="text-title-sm font-semibold text-foreground">
-          {beispiel ? 'Beispielartikel, nicht bestellbar' : 'Stückzahl wählen'}
+          {beispiel ? 'Beispielartikel, nicht bestellbar' : mitVarianten ? 'Ausführung und Stückzahl wählen' : 'Stückzahl wählen'}
         </h2>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
-          <span className="font-mono text-title font-semibold tabular-nums text-foreground">
-            {formatCents(stufen[0]?.priceCents ?? article.priceCents)}
-          </span>
-          <span className="text-small text-foreground-muted">{preisLabel}</span>
+          {ohnePreis ? (
+            <span className="text-title-sm font-semibold text-foreground">Preis auf Anfrage</span>
+          ) : (
+            <>
+              <span key={preisdaten.priceCents} className="animate-schleier-ein font-mono text-title font-semibold tabular-nums text-foreground">
+                {formatCents(stufen[0]?.priceCents ?? preisdaten.priceCents)}
+              </span>
+              <span className="text-small text-foreground-muted">{preisLabel}</span>
+            </>
+          )}
         </p>
+        {gewaehlt && (
+          <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-small text-foreground-muted">
+            <div className="flex gap-1">
+              <dt>Verfügbarkeit:</dt>
+              <dd className={cn('font-semibold', varianteStand === 'lieferbar' ? 'text-foreground' : 'text-foreground-muted')}>
+                {VERFUEGBARKEIT_LABEL[varianteStand]}
+              </dd>
+            </div>
+            {gewaehlt.artikelnummer && (
+              <div className="flex gap-1">
+                <dt>Artikelnummer:</dt>
+                <dd className="font-mono tabular-nums text-foreground">{gewaehlt.artikelnummer}</dd>
+              </div>
+            )}
+          </dl>
+        )}
       </CardHeader>
 
       <CardBody className="flex flex-col gap-6">
+        {mitVarianten && gewaehlt && (
+          <div className="flex flex-col gap-5">
+            {(article.merkmale ?? []).map((merkmal, index) => {
+              const werte = angeboteneWerte(article.merkmale, article.varianten, index);
+              if (werte.length === 0) return null;
+              return (
+                <fieldset key={`${index}-${merkmal.name}`}>
+                  <legend className="text-small font-semibold text-foreground">{merkmal.name}</legend>
+                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                    {werte.map((wert) => {
+                      const ziel = varianteNachWahl(article.varianten, gewaehlt, index, wert);
+                      const passt = kombinationVorhanden(article.varianten, gewaehlt, index, wert);
+                      const zielStand = ziel ? varianteVerfuegbarkeit(ziel) : 'nicht-lieferbar';
+                      // Was sich an der übrigen Wahl ändert, wenn es die Kombination so nicht gibt.
+                      const aenderung = ziel && !passt
+                        ? varianteKurztext({ werte: ziel.werte.filter((w, i) => i !== index && w !== gewaehlt.werte[i]) })
+                        : '';
+                      const beschreibung = [
+                        aenderung ? `nur mit ${aenderung}` : '',
+                        zielStand !== 'lieferbar' ? VERFUEGBARKEIT_LABEL[zielStand] : '',
+                      ].filter(Boolean).join(', ');
+                      return (
+                        <OptionCard
+                          key={wert}
+                          name={`${wahlId}-${index}`}
+                          value={wert}
+                          checked={gewaehlt.werte[index] === wert}
+                          onSelect={() => ziel && waehlen(ziel.id)}
+                          title={wert}
+                          description={beschreibung || undefined}
+                          meta={preiseVerschieden && ziel && ziel.priceCents > 0 && zielStand === 'lieferbar' ? formatCents(ziel.priceCents) : undefined}
+                        />
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              );
+            })}
+            <p className="sr-only" aria-live="polite">
+              {`Gewählt: ${varianteKurztext(gewaehlt)}. ${ohnePreis ? 'Preis auf Anfrage' : `${formatCents(preisdaten.priceCents)} je Stück`}. ${VERFUEGBARKEIT_LABEL[varianteStand]}.`}
+            </p>
+          </div>
+        )}
+
         <div>
           <Field
             label="Stückzahl"
-            hint={`Höchstens ${formatNumber(article.maxQty)} Stück je Bestellung.`}
+            hint={`Höchstens ${formatNumber(preisdaten.maxQty)} Stück je Bestellung.`}
             info={
               staffel
                 ? {
@@ -144,7 +255,7 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
             <div className="table-scroll mt-4">
               <table className="w-full border-collapse text-small">
                 <caption className="sr-only">
-                  Staffelpreise für {article.name}: {preisLabel} nach Stückzahl.
+                  Staffelpreise für {bezeichnung}: {preisLabel} nach Stückzahl.
                 </caption>
                 <thead>
                   <tr className="border-b border-border text-left">
@@ -191,7 +302,8 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
           )}
         </div>
 
-        {/* Preis */}
+        {/* Preis; ohne Preis (Ausführung auf Anfrage) entfällt die Rechnung. */}
+        {!ohnePreis && (
         <div className="rounded-lg border border-border bg-surface-muted p-4">
           <dl className="space-y-2 text-small">
             <div className="flex items-baseline justify-between gap-4">
@@ -224,6 +336,7 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
             Die Versandart wählen Sie im Warenkorb.
           </p>
         </div>
+        )}
 
         <div>
           <Button
@@ -243,6 +356,14 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
               {sperrgrund}
             </p>
           )}
+          {/* Ausführung auf Anfrage: der Weg in die bestehende Anfrage, mit Artikel und Ausführung vorbelegt. */}
+          {!beispiel && gewaehlt && varianteStand === 'auf-anfrage' && (
+            <p className="mt-2 text-center text-small">
+              <Link href={artikelAnfragePfad(bezeichnung)} prefetch={false} className="font-semibold text-primary hover:underline">
+                Diese Ausführung anfragen
+              </Link>
+            </p>
+          )}
         </div>
 
         {/* Bestätigung */}
@@ -250,7 +371,7 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
           {hinzugefuegt !== null && (
             <Alert tone="success" title="Im Warenkorb" role="status">
               <p>
-                {formatNumber(hinzugefuegt)} × {article.name} wurde in den Warenkorb gelegt.
+                {formatNumber(hinzugefuegt.menge)} × {hinzugefuegt.bezeichnung} wurde in den Warenkorb gelegt.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <ButtonLink href="/warenkorb">Zum Warenkorb</ButtonLink>

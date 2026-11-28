@@ -92,6 +92,53 @@
     "fruehereAdressen": []
   },
   {
+    "id": "panikschloesser",
+    "slug": "panikschloesser",
+    "name": "Panikschlösser",
+    "beschreibung": "Schlösser für Türen in Flucht- und Rettungswegen. Von innen lässt sich die Tür jederzeit öffnen, auch wenn sie verschlossen ist.",
+    "eltern": "schliesstechnik-und-zubehoer",
+    "reihenfolge": 81,
+    "art": "artikel",
+    "ziel": "/artikel",
+    "sichtbar": true,
+    "fruehereAdressen": []
+  },
+  {
+    "id": "tuergarnituren",
+    "slug": "tuergarnituren",
+    "name": "Türgarnituren",
+    "beschreibung": "Drücker und Knäufe mit Rosetten oder Schildern für Haus- und Zimmertüren.",
+    "eltern": "schliesstechnik-und-zubehoer",
+    "reihenfolge": 82,
+    "art": "artikel",
+    "ziel": "/artikel",
+    "sichtbar": true,
+    "fruehereAdressen": []
+  },
+  {
+    "id": "sicherheitsbeschlaege",
+    "slug": "sicherheitsbeschlaege",
+    "name": "Sicherheitsbeschläge",
+    "beschreibung": "Schutzbeschläge für Haus- und Wohnungstüren. Sie schützen den Schließzylinder von außen gegen Abbrechen und Aufbohren.",
+    "eltern": "schliesstechnik-und-zubehoer",
+    "reihenfolge": 83,
+    "art": "artikel",
+    "ziel": "/artikel",
+    "sichtbar": true,
+    "fruehereAdressen": []
+  },
+  {
+    "id": "elektronische-zutrittsloesungen",
+    "slug": "elektronische-zutrittsloesungen",
+    "name": "Elektronische Zutrittslösungen",
+    "beschreibung": "Einzelne Teile elektronischer Schließsysteme zum direkten Bestellen. Ein ganzes Projekt planen wir mit Ihnen auf Anfrage.",
+    "reihenfolge": 85,
+    "art": "artikel",
+    "ziel": "/artikel",
+    "sichtbar": true,
+    "fruehereAdressen": []
+  },
+  {
     "id": "weitere-sicherheitstechnik",
     "slug": "weitere-sicherheitstechnik",
     "name": "Weitere Sicherheitstechnik",

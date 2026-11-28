@@ -22,6 +22,8 @@ interface CartState {
   addPz88: (bestellung: Pz88Bestellung, unitPriceCents: number) => void;
   addStandard: (input: {
     productId: string;
+    /** Gewählte Variante (B28-SHOP-01), nur bei Artikeln mit Varianten. */
+    variantId?: string;
     label: string;
     shippingClass: ProductClass;
     qty: number;
@@ -92,9 +94,12 @@ export const useCartStore = create<CartState>()(
           items: [...state.items, { kind: 'bks-pz88', uid: nextUid('pz'), bestellung, unitPriceCents, qty: 1 }],
         })),
 
-      addStandard: ({ productId, label, shippingClass, qty, unitPriceCents }) =>
+      addStandard: ({ productId, variantId, label, shippingClass, qty, unitPriceCents }) =>
         set((state) => {
-          const existing = state.items.find((i) => i.kind === 'standard' && i.productId === productId);
+          // Gleicher Artikel in gleicher Variante wird zusammengefasst; jede Variante ist eine eigene Position.
+          const existing = state.items.find(
+            (i) => i.kind === 'standard' && i.productId === productId && i.variantId === variantId,
+          );
           if (existing) {
             return {
               items: state.items.map((i) =>
@@ -107,7 +112,16 @@ export const useCartStore = create<CartState>()(
           return {
             items: [
               ...state.items,
-              { kind: 'standard', uid: nextUid('st'), productId, label, shippingClass, qty, unitPriceCents },
+              {
+                kind: 'standard',
+                uid: nextUid('st'),
+                productId,
+                ...(variantId ? { variantId } : {}),
+                label,
+                shippingClass,
+                qty,
+                unitPriceCents,
+              },
             ],
           };
         }),

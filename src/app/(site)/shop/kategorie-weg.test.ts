@@ -35,6 +35,8 @@ describe('Weg einer Shop-Kategorie', () => {
       'Customizing und Modifikation',
       'Gleichschließende Zylinder und Sperrschließungen',
       'Schließtechnik und Zubehör',
+      // Briefing der Inhaberin vom 28.11.2026 (B28-SHOP-01)
+      'Elektronische Zutrittslösungen',
     ]);
   });
 
@@ -169,11 +171,15 @@ describe('Artikel je Kategorie (FA-10-10, FA-10-11, FA-10-01)', () => {
   });
 
   it('weitere Kategorien und Unterkategorien haben eine eigene Liste; die erste bleibt /artikel', () => {
-    expect(artikelListenKategorien(alle).map((k) => k.id)).toEqual(['test-beschlaege', 'test-technik']);
+    // Startbestand seit B28-SHOP-01: drei Unterkategorien unter „Schließtechnik und Zubehör“ und die Hauptkategorie
+    // „Elektronische Zutrittslösungen“, in der Reihenfolge der Daten.
+    const START = ['panikschloesser', 'tuergarnituren', 'sicherheitsbeschlaege', 'elektronische-zutrittsloesungen'];
+    expect(artikelListenKategorien(alle).map((k) => k.id)).toEqual(['test-beschlaege', ...START, 'test-technik']);
     expect(artikelListePfad(zubehoer, 'schliesstechnik-und-zubehoer')).toBe('/artikel');
     expect(artikelListePfad(unter, 'schliesstechnik-und-zubehoer')).toBe('/artikel/kategorie/test-beschlaege');
     // Verborgene „Weitere Sicherheitstechnik“ (Art Anfrage) bekommt keine Liste.
-    expect(artikelListenKategorien(KATEGORIEN)).toEqual([]);
+    expect(artikelListenKategorien(KATEGORIEN).map((k) => k.id)).toEqual(START);
+    expect(artikelListenKategorien(KATEGORIEN).map((k) => k.id)).not.toContain('weitere-sicherheitstechnik');
   });
 
   it('der Weg einer weiteren Artikel-Kategorie mit Ziel /artikel oder leer führt auf ihre eigene Liste', () => {

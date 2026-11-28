@@ -13,6 +13,7 @@ import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { PZ88_POSITION, aufstellungZeilen, preisAufstellung } from '@/lib/bks-pz88/kern';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
+import { standardPreisdaten, varianteBezeichnung, varianteNachId } from '@/lib/varianten';
 import { aktionMelden } from '@/lib/statistik';
 import type {
   Cart,
@@ -164,12 +165,14 @@ export function KasseFormular({
         }
         if (item.kind === 'standard') {
           const article = standardArticles.find((eintrag) => eintrag.id === item.productId) ?? null;
-          const qty = Math.min(Math.max(1, item.qty), Math.max(1, article?.maxQty ?? item.qty));
+          // Mit Varianten rechnen Preis und Höchstmenge der gewählten Variante (B28-SHOP-01).
+          const daten = article ? standardPreisdaten(article, item.variantId) : null;
+          const qty = Math.min(Math.max(1, item.qty), Math.max(1, daten?.maxQty ?? item.qty));
           return {
             ...item,
             qty,
             shippingClass: article?.shippingClass ?? item.shippingClass,
-            unitPriceCents: article ? unitPriceForCodeLine(article, qty) : item.unitPriceCents,
+            unitPriceCents: daten ? unitPriceForCodeLine(daten, qty) : item.unitPriceCents,
           };
         }
         if (item.kind === 'bks-pz88') {
@@ -203,8 +206,9 @@ export function KasseFormular({
         });
       } else if (item.kind === 'standard') {
         const article = standardArticles.find((eintrag) => eintrag.id === item.productId);
+        const variante = article ? varianteNachId(article, item.variantId) : undefined;
         artikel.push({
-          label: article?.name ?? item.label,
+          label: article ? (variante ? varianteBezeichnung(article.name, variante) : article.name) : item.label,
           value: `${item.qty} Stück · ${formatCents(item.unitPriceCents * item.qty)}`,
         });
       } else if (item.kind === 'bks-pz88') {

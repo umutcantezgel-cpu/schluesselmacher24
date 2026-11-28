@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCodeLines, getCollection, getKategorien, getShopKategorien } from '@/lib/data';
+import { getCodeLines, getCollection, getKategorien, getRubrik, getShopKategorien } from '@/lib/data';
+import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 import { codeKategorien, kategoriePfad } from '@/lib/codelinie';
 import { formatNumber } from '@/lib/format';
 import { PageHeader } from '@/components/layout/page-header';
+import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
+import { KompaktBild } from '@/components/ui/bild-flaeche';
 import { ButtonLink } from '@/components/ui/button';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 
@@ -19,6 +22,9 @@ export const metadata: Metadata = {
 };
 
 const CRUMBS = [{ href: '/shop', label: 'Shop' }];
+
+/** BKS PZ 88: Einzel- und Sperrschließung als eigene Einstiege bei den gleichschließenden Zylindern. */
+const PZ88_EINSTIEGE = Object.values(PZ88_POSITION).map((weg) => ({ href: weg.konfigurator, label: weg.label }));
 
 /**
  * Einstieg in den Shop nach Kategorien (FA-10, FA-SHOP-01B Punkt 1): die
@@ -34,6 +40,8 @@ export default async function ShopSeite() {
     getCodeLines(),
     getCollection('standardArticles'),
   ]);
+  // Rubrik „Onlineshop“ (B28-SHOP-01): Ziel der Hub-Kachel; Übergang und Ablauf aus ihren Daten.
+  const rubrik = await getRubrik('onlineshop');
   const haupt = sichtbar.filter((k) => !k.eltern);
   // Unterkategorien der Codeprodukte mit Linien; ohne Linien hätten sie nichts zu zeigen.
   const unterCode = codeKategorien(alle, lines).filter((k) => k.lines.length > 0);
@@ -52,6 +60,7 @@ export default async function ShopSeite() {
         lead="Hier sehen Sie alle Kategorien. Manches bestellen Sie direkt, anderes fragen Sie bei uns an."
         crumbs={CRUMBS}
         bereich="schluessel-nach-code"
+        rubrik={rubrik}
       />
 
       <Section tight labelledBy="kategorien-titel">
@@ -61,6 +70,10 @@ export default async function ShopSeite() {
             const zahl = anzahlen.get(kategorie.id) ?? 0;
             const weg = kategorieWeg(kategorie, zahl, kategorie.id === ersteArtikelId);
             const unter = kategorie.art === 'codeprodukte' ? unterCode.filter((k) => k.kategorie.eltern === kategorie.id) : [];
+            // Eigene Einstiege neben dem Konfigurator (B28-SHOP-01): die zwei Bestellwege für BKS PZ 88.
+            const einstiege = kategorie.art === 'konfigurator' && kategorie.ziel.startsWith('/gleichschliessende-zylinder') ? PZ88_EINSTIEGE : [];
+            // Foto der Kategorie nur, wenn die Inhaberin eines hinterlegt hat; ohne Foto bleibt die Zeile wie bisher.
+            const foto = kategorie.bild?.bild ? kategorie.bild : undefined;
             return (
               <li key={kategorie.id} id={kategorie.slug} className="scroll-mt-28 border-b border-border py-6">
                 <div className="grid gap-4 md:grid-cols-12 md:items-start md:gap-gutter">
@@ -68,6 +81,7 @@ export default async function ShopSeite() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0 md:col-span-7">
+                    {foto && <KompaktBild slot={foto} className="mb-3 max-w-48" sizes="12rem" />}
                     <h3 className="text-title-sm font-semibold text-foreground">{kategorie.name}</h3>
                     <p className="mt-1 max-w-measure text-body text-foreground-muted">{kategorie.beschreibung}</p>
                     {zahl > 0 && (
@@ -80,6 +94,21 @@ export default async function ShopSeite() {
                         <GlyphInfo size={16} className="mt-0.5 shrink-0" />
                         <span>{weg.hinweis}</span>
                       </p>
+                    )}
+                    {einstiege.length > 0 && (
+                      <ul className="mt-3 flex flex-wrap gap-x-6" aria-label={`Weitere Einstiege: ${kategorie.name}`}>
+                        {einstiege.map((einstieg) => (
+                          <li key={einstieg.href}>
+                            <Link
+                              href={einstieg.href}
+                              prefetch={false}
+                              className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+                            >
+                              {einstieg.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                     {unter.length > 0 && (
                       <ul className="mt-3 flex flex-wrap gap-x-6">
@@ -122,6 +151,8 @@ export default async function ShopSeite() {
           </span>
         </p>
       </Section>
+
+      <RubrikAblaufAbschnitt rubrik={rubrik} nummer="02" titel="So bestellen Sie im Shop" tone="muted" />
     </>
   );
 }

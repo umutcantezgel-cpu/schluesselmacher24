@@ -9,6 +9,7 @@ import { PZ88_POSITION, aufstellungZeilen, bereinigteBestellung, bestellDetails,
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { codePasst } from '@/lib/code-pattern';
 import { verfuegbarkeitVon } from '@/lib/data/shop';
+import { standardPositionPruefen } from '@/lib/varianten';
 import { validateCylinderDraft } from '@/lib/cylinder-rules';
 import { zylinderDetails } from '@/lib/cylinder-summary';
 import { herstellerAngabeProblem, systemeFuerSperrschliessung } from '@/lib/konfigurator/hersteller-angabe';
@@ -156,6 +157,7 @@ const cartItemSchema = z.discriminatedUnion('kind', [
     kind: z.literal('standard'),
     uid: z.string().max(80),
     productId: z.string().max(80),
+    variantId: z.string().max(80).optional(),
     label: z.string().max(200),
     shippingClass: z.enum(['code-schluessel', 'zylinder', 'zubehoer']),
     qty: z.number().int().min(1).max(999),
@@ -256,6 +258,8 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
   let pz88: BksPz88Daten | null = null;
 
   const verified: CartItem[] = [];
+  // Stückzahl je Standardartikel und Variante über alle Positionen (Höchstmenge).
+  const standardMengen = new Map<string, number>();
   const rows: SummarySection['rows'] = [];
   // Positionen zum Festschreiben — der Steuersatz folgt aus den Summen.
   const positions: Array<Omit<OrderLine, 'vatPercent'>> = [];
@@ -304,18 +308,27 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       }
       const gesperrt = nichtBestellbar(article);
       if (gesperrt) return fail(gesperrt);
-      if (item.qty > article.maxQty) {
-        return fail(`Von „${article.name}“ sind höchstens ${article.maxQty} Stück je Bestellung möglich.`);
+      // Varianten (B28-SHOP-01): Die gewählte Variante muss es geben und sie muss lieferbar sein; Preis,
+      // Höchstmenge, Bezeichnung und Angaben kommen aus ihr. Ohne Varianten gilt der Artikel wie bisher.
+      const pruefung = standardPositionPruefen(article, item.variantId);
+      if (!pruefung.ok) return fail(pruefung.fehler);
+      const { bezeichnung, details, preisdaten } = pruefung;
+      // Höchstmenge je Artikel und Variante, auch wenn dieselbe Wahl mehrfach im Warenkorb liegt.
+      const mengenSchluessel = `${article.id}\u0000${item.variantId ?? ''}`;
+      const menge = (standardMengen.get(mengenSchluessel) ?? 0) + item.qty;
+      standardMengen.set(mengenSchluessel, menge);
+      if (menge > preisdaten.maxQty) {
+        return fail(`Von „${bezeichnung}“ sind höchstens ${preisdaten.maxQty} Stück je Bestellung möglich.`);
       }
-      const unit = unitPriceForCodeLine(article, item.qty);
+      const unit = unitPriceForCodeLine(preisdaten, item.qty);
       // Name, Preis und Versandklasse kommen aus dem Artikel, nie aus dem Browser.
-      verified.push({ ...item, label: article.name, shippingClass: article.shippingClass, unitPriceCents: unit });
-      rows.push({ label: article.name, value: `${item.qty} Stück · ${formatCents(unit * item.qty)}` });
+      verified.push({ ...item, label: bezeichnung, shippingClass: article.shippingClass, unitPriceCents: unit });
+      rows.push({ label: bezeichnung, value: `${item.qty} Stück · ${formatCents(unit * item.qty)}` });
       positions.push({
         kind: 'standard',
         productId: article.id,
-        label: article.name,
-        details: '',
+        label: bezeichnung,
+        details,
         qty: item.qty,
         unitPriceCents: unit,
         totalCents: unit * item.qty,

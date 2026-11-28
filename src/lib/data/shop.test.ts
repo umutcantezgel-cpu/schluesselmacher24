@@ -6,10 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { defaults } from './defaults';
 import { HINWEIS_PRODUKTE_FOLGEN } from './defaults/kategorien';
 import {
+  ZUTRITT_KATEGORIE,
   angeboteneHersteller,
+  ersteArtikelKategorie,
   fruehereAdressenNachAenderung,
   hauptkategorien,
   istBestellbar,
+  kategorieAbschnitt,
   kategorieAufloesen,
   kategorieKette,
   kategorieSichtbar,
@@ -117,9 +120,9 @@ describe('Shop-Kategorien', () => {
 });
 
 describe('Startbestand (FA-SHOP-01)', () => {
-  it('führt die neun Hauptkategorien des Inhabers in seiner Reihenfolge', () => {
+  it('führt die neun Hauptkategorien des Inhabers in seiner Reihenfolge, dazu die Kategorien vom 28.11.2026', () => {
     const k = defaults.kategorien();
-    expect(k.map((x) => x.name)).toEqual([
+    expect(k.filter((x) => !x.eltern).map((x) => x.name)).toEqual([
       'Schlüssel nach Code',
       'Schlüssel nach Vorlage',
       'Autoschlüssel als Produkte',
@@ -128,11 +131,29 @@ describe('Startbestand (FA-SHOP-01)', () => {
       'Customizing und Modifikation',
       'Gleichschließende Zylinder und Sperrschließungen',
       'Schließtechnik und Zubehör',
+      // Briefing der Inhaberin vom 28.11.2026 (B28-SHOP-01)
+      'Elektronische Zutrittslösungen',
       'Weitere Sicherheitstechnik',
     ]);
-    expect(k.every((x) => !x.eltern)).toBe(true);
-    expect(new Set(k.map((x) => x.slug)).size).toBe(9);
+    // Unterkategorien nur unter „Schließtechnik und Zubehör“, genau die drei der Inhaberin.
+    expect(k.filter((x) => x.eltern).map((x) => [x.name, x.eltern])).toEqual([
+      ['Panikschlösser', 'schliesstechnik-und-zubehoer'],
+      ['Türgarnituren', 'schliesstechnik-und-zubehoer'],
+      ['Sicherheitsbeschläge', 'schliesstechnik-und-zubehoer'],
+    ]);
+    expect(new Set(k.map((x) => x.slug)).size).toBe(13);
+    expect(new Set(k.map((x) => x.reihenfolge)).size).toBe(13);
     expect(k.map((x) => x.reihenfolge)).toEqual([...k.map((x) => x.reihenfolge)].sort((a, b) => a - b));
+  });
+
+  it('die neuen Kategorien sind Artikellisten ohne erfundene Produkte (B28-SHOP-01, R4)', () => {
+    const k = Object.fromEntries(defaults.kategorien().map((x) => [x.id, x]));
+    for (const id of ['panikschloesser', 'tuergarnituren', 'sicherheitsbeschlaege', 'elektronische-zutrittsloesungen']) {
+      expect(k[id], id).toMatchObject({ art: 'artikel', ziel: '/artikel', sichtbar: true, fruehereAdressen: [] });
+      expect(k[id].hinweis, id).toBeUndefined();
+    }
+    expect(k['elektronische-zutrittsloesungen'].eltern).toBeUndefined();
+    expect(ersteArtikelKategorie(defaults.kategorien())?.id).toBe('schliesstechnik-und-zubehoer');
   });
 
   it('führt jede Kategorie auf einen Weg, den es gibt, und sagt ehrlich, wo Produkte fehlen', () => {
@@ -145,7 +166,8 @@ describe('Startbestand (FA-SHOP-01)', () => {
       expect(k[id]).toMatchObject({ art: 'anfrage', hinweis: HINWEIS_PRODUKTE_FOLGEN, sichtbar: true });
     }
     expect(k['weitere-sicherheitstechnik'].sichtbar).toBe(false);
-    expect(sichtbareKategorien(defaults.kategorien())).toHaveLength(8);
+    // Acht sichtbare Hauptkategorien des Inhabers, seit B28-SHOP-01 dazu vier Artikel-Kategorien.
+    expect(sichtbareKategorien(defaults.kategorien())).toHaveLength(12);
     // Jedes Ziel ist eine Seite der Anwendung.
     for (const x of defaults.kategorien()) {
       const pfad = x.ziel.split('?')[0].replace(/^\//, '');
@@ -167,5 +189,47 @@ describe('Startbestand (FA-SHOP-01)', () => {
     for (const x of defaults.kategorien()) {
       expect(`${x.name} ${x.beschreibung} ${x.hinweis ?? ''}`).not.toMatch(/[–—]/);
     }
+  });
+});
+
+describe('Produkte einer Kategorie auf einer Bereichsseite (B28-SHOP-01)', () => {
+  // Erfundene Testdaten (G4): Artikel nur mit Kennung und Kategorie.
+  const k = defaults.kategorien();
+  const unterZutritt: ShopKategorie = {
+    id: 'test-zutritt-leser',
+    slug: 'test-zutritt-leser',
+    name: 'Test Leser',
+    beschreibung: 'Test',
+    eltern: ZUTRITT_KATEGORIE,
+    reihenfolge: 86,
+    art: 'artikel',
+    ziel: '/artikel',
+    sichtbar: true,
+    fruehereAdressen: [],
+  };
+
+  it('ohne veröffentlichte Artikel kein Abschnitt (kein leeres Regal)', () => {
+    expect(kategorieAbschnitt(k, [], ZUTRITT_KATEGORIE)).toBeNull();
+    // Nur Beispiele, nur Fahrzeugteile oder Artikel anderer Kategorien zählen nicht.
+    const fremd = [
+      { id: 'a', categoryId: ZUTRITT_KATEGORIE, example: true },
+      { id: 'b', categoryId: ZUTRITT_KATEGORIE, fahrzeugteil: {} },
+      { id: 'c', categoryId: 'panikschloesser' },
+      { id: 'd' },
+    ];
+    expect(kategorieAbschnitt(k, fremd, ZUTRITT_KATEGORIE)).toBeNull();
+  });
+
+  it('zeigt die Artikel der Kategorie samt Unterkategorien und verweist auf ihre Liste', () => {
+    const artikel = [{ id: 'a', categoryId: ZUTRITT_KATEGORIE }, { id: 'b', categoryId: 'test-zutritt-leser' }, { id: 'c', categoryId: 'tuergarnituren' }];
+    const abschnitt = kategorieAbschnitt([...k, unterZutritt], artikel, ZUTRITT_KATEGORIE);
+    expect(abschnitt?.artikel.map((a) => a.id)).toEqual(['a', 'b']);
+    expect(abschnitt?.pfad).toBe('/artikel/kategorie/elektronische-zutrittsloesungen');
+    expect(abschnitt?.kategorie.name).toBe('Elektronische Zutrittslösungen');
+  });
+
+  it('eine verborgene Kategorie zeigt nichts', () => {
+    const verborgen = k.map((x) => (x.id === ZUTRITT_KATEGORIE ? { ...x, sichtbar: false } : x));
+    expect(kategorieAbschnitt(verborgen, [{ id: 'a', categoryId: ZUTRITT_KATEGORIE }], ZUTRITT_KATEGORIE)).toBeNull();
   });
 });

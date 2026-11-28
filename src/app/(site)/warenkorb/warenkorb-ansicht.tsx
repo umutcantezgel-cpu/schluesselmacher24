@@ -15,6 +15,7 @@ import { artikelAnfragePfad } from '@/lib/artikel';
 import { PZ88_POSITION, aufstellungZeilen, bestellungProblem, preisAufstellung, type Pz88Aufstellung } from '@/lib/bks-pz88/kern';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
+import { standardPositionPruefen, standardPreisdaten, varianteBezeichnung, varianteMerkmalText, varianteNachId } from '@/lib/varianten';
 import type {
   Cart,
   CartItem,
@@ -136,8 +137,10 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
         }
         if (item.kind === 'standard') {
           const article = standardArticles.find((eintrag) => eintrag.id === item.productId) ?? null;
-          const qty = Math.min(Math.max(1, item.qty), Math.max(1, article?.maxQty ?? item.qty));
-          const unitPriceCents = article ? unitPriceForCodeLine(article, qty) : item.unitPriceCents;
+          // Mit Varianten rechnen Preis und Höchstmenge der gewählten Variante (B28-SHOP-01).
+          const daten = article ? standardPreisdaten(article, item.variantId) : null;
+          const qty = Math.min(Math.max(1, item.qty), Math.max(1, daten?.maxQty ?? item.qty));
+          const unitPriceCents = daten ? unitPriceForCodeLine(daten, qty) : item.unitPriceCents;
           return {
             art: 'standard',
             item: { ...item, qty, unitPriceCents, shippingClass: article?.shippingClass ?? item.shippingClass },
@@ -184,7 +187,11 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
   const nichtVerfuegbar = positionen.some(
     (position) =>
       (position.art === 'code' && (!position.line || !position.line.active || verfuegbarkeitVon(position.line) !== 'lieferbar'))
-      || (position.art === 'standard' && (!position.article || position.article.example || verfuegbarkeitVon(position.article) !== 'lieferbar'))
+      || (position.art === 'standard'
+        && (!position.article
+          || position.article.example
+          || verfuegbarkeitVon(position.article) !== 'lieferbar'
+          || !standardPositionPruefen(position.article, position.item.variantId).ok))
       || (position.art === 'pz88' && position.problem !== null),
   );
 
@@ -390,13 +397,10 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
               <li key={position.item.uid} className="border-b border-border py-6">
                 <StandardPositionKarte
                   position={position}
-                  onQty={(wert) =>
-                    updateQty(
-                      position.item.uid,
-                      wert,
-                      position.article ? unitPriceForCodeLine(position.article, wert) : undefined,
-                    )
-                  }
+                  onQty={(wert) => {
+                    const daten = position.article ? standardPreisdaten(position.article, position.item.variantId) : null;
+                    updateQty(position.item.uid, wert, daten ? unitPriceForCodeLine(daten, wert) : undefined);
+                  }}
                   onRemove={() => entfernen(position.item.uid)}
                 />
               </li>
@@ -741,12 +745,18 @@ function StandardPositionKarte({
   onRemove: () => void;
 }) {
   const { item, article } = position;
+  // Varianten (B28-SHOP-01): gewählte Variante mit Merkmalen, Bild und Höchstmenge; der Server prüft sie erneut.
+  const variante = article ? varianteNachId(article, item.variantId) : undefined;
+  const pruefung = article ? standardPositionPruefen(article, item.variantId) : null;
+  const daten = article ? standardPreisdaten(article, item.variantId) : null;
+  const bild = variante?.bild ? { motif: variante.bild.alt || article!.name, ratio: '1/1' as const, bild: variante.bild } : article?.image;
+  const merkmale = article && variante ? varianteMerkmalText(article.merkmale, variante) : '';
   return (
     <div className="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:gap-x-4">
       <div className="flex gap-4 sm:contents">
-        {article && (
+        {bild && (
           <div className="hidden sm:col-span-2 sm:block">
-            <KompaktBild slot={article.image} />
+            <KompaktBild slot={bild} />
           </div>
         )}
 
@@ -772,16 +782,29 @@ function StandardPositionKarte({
               Diesen Artikel gibt es nicht mehr. Bitte entfernen Sie die Position.
             </p>
           )}
+          {merkmale && <p className="mt-1 text-small text-foreground-muted">{merkmale}</p>}
+          {variante?.artikelnummer && (
+            <p className="mt-1 font-mono text-caption tabular-nums text-foreground-muted">Artikelnummer {variante.artikelnummer}</p>
+          )}
           {article?.example && (
             <p className="mt-3 text-small font-semibold text-danger">
               Beispielartikel können nicht bestellt werden. Bitte entfernen Sie die Position.
             </p>
           )}
-          {article && !article.example && (
+          {article && !article.example && verfuegbarkeitVon(article) !== 'lieferbar' && (
             <VerfuegbarkeitZeile
               availability={article.availability}
               anfrage={{ href: artikelAnfragePfad(article.name), label: 'Artikel anfragen' }}
             />
+          )}
+          {article && !article.example && verfuegbarkeitVon(article) === 'lieferbar' && variante && (
+            <VerfuegbarkeitZeile
+              availability={variante.availability}
+              anfrage={{ href: artikelAnfragePfad(varianteBezeichnung(article.name, variante)), label: 'Diese Ausführung anfragen' }}
+            />
+          )}
+          {article && !article.example && verfuegbarkeitVon(article) === 'lieferbar' && !variante && pruefung && !pruefung.ok && (
+            <p className="mt-3 text-small font-semibold text-danger">{pruefung.fehler}</p>
           )}
         </div>
       </div>
@@ -794,8 +817,8 @@ function StandardPositionKarte({
               value={item.qty}
               onChange={onQty}
               min={1}
-              max={article?.maxQty ?? item.qty}
-              label={`Stückzahl ${article?.name ?? item.label}`}
+              max={daten?.maxQty ?? item.qty}
+              label={`Stückzahl ${article ? (variante ? varianteBezeichnung(article.name, variante) : article.name) : item.label}`}
             />
           </div>
         </div>

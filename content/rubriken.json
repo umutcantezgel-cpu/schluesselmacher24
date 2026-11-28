@@ -250,6 +250,45 @@
     "bereich": "autoschluessel"
   },
   {
+    "id": "onlineshop",
+    "name": "Onlineshop",
+    "laienname": "Onlineshop",
+    "zusatz": "Artikel mit Preis bestellen",
+    "erklaerung": "Alle Kategorien des Shops auf einen Blick: Artikel mit Preis bestellen Sie direkt, alles andere fragen Sie bei uns an.",
+    "icon": "warenkorb",
+    "ziel": "/shop",
+    "ablauf": [
+      {
+        "titel": "Kategorie wählen",
+        "text": "Im Shop sehen Sie alle Kategorien und ob Sie dort direkt bestellen oder anfragen.",
+        "icon": "warenkorb"
+      },
+      {
+        "titel": "Artikel und Ausführung wählen",
+        "text": "Auf der Seite des Artikels stehen Preis und Angaben, bei Varianten auch die Ausführungen.",
+        "icon": "pruefung"
+      },
+      {
+        "titel": "Warenkorb und Kasse",
+        "text": "Sie wählen die Versandart, geben Ihre Anschrift an und bezahlen.",
+        "icon": "zahlung"
+      },
+      {
+        "titel": "Versand oder Abholung",
+        "text": "Wir versenden innerhalb Deutschlands, oder Sie holen die Bestellung bei uns ab.",
+        "icon": "versand-paket"
+      }
+    ],
+    "abschluss": "kasse",
+    "pflichtUploads": [],
+    "nachweis": "keiner",
+    "status": "live",
+    "reihenfolge": 65,
+    "navigation": "mehr",
+    "imHub": true,
+    "bereich": "schluessel-nach-code"
+  },
+  {
     "id": "schluessel-nach-vorlage",
     "name": "Schlüssel nach Vorlage oder einschicken",
     "laienname": "Vorlage oder einschicken",

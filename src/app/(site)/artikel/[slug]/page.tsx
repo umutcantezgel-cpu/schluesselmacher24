@@ -16,7 +16,7 @@ import { getBauformen, getCollection, getFahrzeugkatalog, getKategorien, getSett
 import { formatCents } from '@/lib/format';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import { PROCESS_LABELS } from '@/lib/navigation';
-import type { ImageSlot } from '@/lib/types';
+import type { MediaImage, StandardArticle } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
@@ -41,7 +41,11 @@ import {
 import { VerfuegbarkeitHinweis } from '../../schluessel-nach-code/verfuegbarkeit-hinweis';
 import { GEHAEUSE_ANFRAGE_PFAD, TEILE_PFAD } from '../../autoschluessel/gehaeuse/teile/ansicht';
 
+import { artikelVerfuegbarkeit, hatVarianten, startVariante, variantenOhneBild, varianteVerfuegbarkeit } from '@/lib/varianten';
+
+import { ArtikelGalerie, type GalerieFoto } from './artikel-galerie';
 import { ArtikelKauf } from './artikel-kauf';
+import { ArtikelWahl } from './artikel-wahl';
 
 interface ArtikelSeiteProps {
   /** In Next.js 16 sind Routenparameter ein Promise. */
@@ -131,8 +135,14 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
   const versandarten = versandartenFuer(article, settings.shipping);
   const hersteller = herstellerVon(article.manufacturer);
   // Verfügbarkeit (FA-22-10): „auf Anfrage“ und „nicht lieferbar“ ersetzen den Kaufbereich; der Server sperrt die Bestellung.
-  const verfuegbarkeit = verfuegbarkeitVon(article);
+  // Mit Varianten (B28-SHOP-01) bleibt der Kaufbereich, solange der Artikel selbst lieferbar ist: Kunden sehen dort
+  // jede Ausführung, auch die auf Anfrage. Kopf und Versand nennen die Verfügbarkeit über alle Varianten.
+  const eigene = verfuegbarkeitVon(article);
+  const kaufbereich = eigene === 'lieferbar';
+  const verfuegbarkeit = artikelVerfuegbarkeit(article);
   const bestellbar = verfuegbarkeit === 'lieferbar';
+  const mitVarianten = hatVarianten(article);
+  const start = mitVarianten ? startVariante(article.varianten) : undefined;
 
   // Nur gepflegte Angaben — fehlende Werte werden nicht ergänzt.
   const eigenschaften = [
@@ -143,11 +153,21 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
     ...(bestellbar && article.deliveryTime.trim() ? [{ name: 'Lieferzeit', value: article.deliveryTime }] : []),
   ];
 
-  const galerie: ImageSlot[] = article.gallery.map((bild) => ({
-    motif: bild.alt || article.name,
-    ratio: '1/1',
-    bild,
-  }));
+  // Galerie (B28-SHOP-01): weitere Fotos und Fotos der Varianten, jedes Foto nur einmal.
+  const fotos: GalerieFoto[] = [];
+  const fotoNach = new Map<string, GalerieFoto>();
+  const fotoAufnehmen = (bild: MediaImage, variante?: string) => {
+    const vorhanden = fotoNach.get(bild.url);
+    if (vorhanden) {
+      if (variante) vorhanden.varianten.push(variante);
+      return;
+    }
+    const foto: GalerieFoto = { schluessel: `foto-${fotos.length + 1}`, bild, varianten: variante ? [variante] : [] };
+    fotoNach.set(bild.url, foto);
+    fotos.push(foto);
+  };
+  for (const bild of article.gallery) fotoAufnehmen(bild);
+  if (mitVarianten) for (const v of article.varianten ?? []) if (v.bild) fotoAufnehmen(v.bild, v.id);
 
   const baseLinks = [
     uebersicht,
@@ -165,6 +185,7 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
   // Laufende Nummern der Abschnitte; fehlt ein Abschnitt, rücken die folgenden nach.
   const reihe = [
     'beschreibung',
+    ...(mitVarianten ? ['varianten'] : []),
     ...(teilHinweise ? ['passung'] : []),
     ...(eigenschaften.length > 0 ? ['eigenschaften'] : []),
     ...(article.scope.trim() ? ['lieferumfang'] : []),
@@ -222,22 +243,19 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
       <Section tight>
         {/* Am Smartphone: Bild, Bestellung, Angaben. Ab Desktop steht die
             Bestellung rechts neben Bild und Angaben. */}
+        <ArtikelWahl start={start?.id}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-gutter">
           <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
-            <ImagePlaceholder slot={article.image} sizes="(min-width: 1024px) 58vw, 100vw" />
-            {galerie.length > 0 && (
-              <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="Weitere Bilder">
-                {galerie.map((slot, index) => (
-                  <li key={`${index}-${slot.bild?.url}`}>
-                    <ImagePlaceholder slot={slot} compact sizes="(min-width: 640px) 12rem, 33vw" />
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ArtikelGalerie
+              titel={article.name}
+              hauptbild={<ImagePlaceholder slot={article.image} sizes="(min-width: 1024px) 58vw, 100vw" />}
+              hauptVorschau={article.image}
+              fotos={fotos}
+            />
           </div>
 
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-start">
-            {bestellbar ? (
+            {kaufbereich ? (
               <ArtikelKauf
                 article={{
                   id: article.id,
@@ -247,12 +265,15 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                   maxQty: article.maxQty,
                   shippingClass: article.shippingClass,
                   example: article.example,
+                  ...(mitVarianten
+                    ? { merkmale: article.merkmale, varianten: variantenOhneBild(article.varianten) }
+                    : {}),
                 }}
                 weiterePfad={uebersicht.href}
               />
             ) : (
               <VerfuegbarkeitHinweis
-                verfuegbarkeit={verfuegbarkeit}
+                verfuegbarkeit={eigene}
                 was="Diesen Artikel"
                 anfrage={{ href: artikelAnfragePfad(article.name), label: 'Artikel anfragen' }}
                 uebersicht={uebersicht}
@@ -265,6 +286,13 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
               <SectionHeading nummer={nr('beschreibung')} eyebrow="Artikel" title="Beschreibung" />
             </div>
             <p className="prose-sm24 mt-4">{article.description}</p>
+
+            {mitVarianten && (
+              <div className="mt-12 border-t border-border pt-8">
+                <SectionHeading nummer={nr('varianten')} eyebrow="Ausführungen" title="Varianten und Preise" />
+                <VariantenTabelle article={article} />
+              </div>
+            )}
 
             {teilHinweise && (
               <div className="mt-12 border-t border-border pt-8">
@@ -362,6 +390,7 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
             <GpsrAngaben info={article.gpsr} className="mt-12 border-t border-border pt-8" />
           </div>
         </div>
+        </ArtikelWahl>
       </Section>
 
       <Section tone="muted" tight labelledBy="weiter-titel">
@@ -414,5 +443,61 @@ function EigenschaftWert({ wert }: { wert: string }) {
         ),
       )}
     </>
+  );
+}
+
+/**
+ * Alle Varianten mit Merkmalen, Artikelnummer, Preis und Verfügbarkeit (B28-SHOP-01): auf einen Blick und ohne
+ * Skript lesbar. Die Preise der Strukturdaten stehen damit sichtbar auf der Seite (R8).
+ */
+function VariantenTabelle({ article }: { article: StandardArticle }) {
+  const merkmale = article.merkmale ?? [];
+  const varianten = article.varianten ?? [];
+  const mitNummer = varianten.some((v) => v.artikelnummer);
+  return (
+    <div className="table-scroll mt-6">
+      <table className="w-full border-collapse text-small">
+        <caption className="sr-only">Varianten von {article.name} mit Preis je Stück und Verfügbarkeit.</caption>
+        <thead>
+          <tr className="border-b border-border text-left">
+            {merkmale.map((m) => (
+              <th key={m.name} scope="col" className="py-2 pr-4 font-semibold text-foreground-muted">
+                {m.name}
+              </th>
+            ))}
+            {mitNummer && (
+              <th scope="col" className="py-2 pr-4 font-semibold text-foreground-muted">
+                Artikelnummer
+              </th>
+            )}
+            <th scope="col" className="py-2 pr-4 text-right font-semibold text-foreground-muted">
+              Preis je Stück
+            </th>
+            <th scope="col" className="py-2 font-semibold text-foreground-muted">
+              Verfügbarkeit
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {varianten.map((v) => {
+            const stand = varianteVerfuegbarkeit(v);
+            return (
+              <tr key={v.id} className="border-b border-border last:border-0">
+                {merkmale.map((m, index) => (
+                  <td key={m.name} className="py-2 pr-4 text-foreground">
+                    {v.werte[index]}
+                  </td>
+                ))}
+                {mitNummer && <td className="py-2 pr-4 font-mono tabular-nums text-foreground-muted">{v.artikelnummer ?? ''}</td>}
+                <td className="whitespace-nowrap py-2 pr-4 text-right font-mono tabular-nums text-foreground">
+                  {v.priceCents > 0 ? formatCents(v.priceCents) : 'auf Anfrage'}
+                </td>
+                <td className="py-2 text-foreground-muted">{VERFUEGBARKEIT_LABEL[stand]}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
