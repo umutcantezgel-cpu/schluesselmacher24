@@ -161,6 +161,10 @@ export function tutorials(): Tutorial[] {
           text: 'Die Nummer steht auf dem Schlüssel oder am Schloss. Bei Schließanlagen und geschützten Systemen steht sie auf der Sicherungskarte oder im Schließplan.',
         },
         {
+          heading: 'Codelinie wählen',
+          text: 'Auf der Seite Schlüssel nach Code stehen alle Codelinien, die wir fertigen, mit Hersteller, Codebereich und Preis. Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt.',
+        },
+        {
           heading: 'Bestellen',
           text: 'Code eingeben, Stückzahl wählen, bezahlen. Bei geschütztem Profil laden Sie ein Foto der Sicherungskarte hoch. Sie ist Ihr Nachweis, dass Sie Nachschlüssel bestellen dürfen.',
         },
