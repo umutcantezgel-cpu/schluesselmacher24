@@ -143,11 +143,20 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
    - **Erreichbarkeit** und **Termine**: Aussage zur Erreichbarkeit prüfen, darunter die Terminzeiten der Werkstatt eintragen (sie steuern nur die buchbaren Termine); unter Termine das Bundesland für die gesetzlichen Feiertage (Standard Hessen).
    - **Versand**: Lieferzeiten je Versandart eintragen.
    - **Anbindungen**: Zahlung, E-Mail und Dateiablage müssen „eingerichtet“ zeigen. **Testmail an mich** senden.
+   - **Termine › Anzahlung**: 49,90 € (Vorgabe der Inhaberin vom 28.11.2026). Der Seed übernimmt sie nur in eine leere Datenbank; steht hier ein anderer Wert, von Hand setzen.
+   - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste der Inhaberin vergleichen; den Haken „Preise bestätigt (bestellbar)“ bei Magtec erst nach ihrer Freigabe setzen.
 
    Wichtig: Änderungen an `content/settings.json` wirken nach dem ersten Build nicht mehr, ab dann nur noch im Backend pflegen.
 4. Durchklicken mit der Stripe-Testkarte `4242 4242 4242 4242` (beliebiges Datum in der Zukunft, beliebige Prüfziffer):
-   - **Autoschlüssel-Termin buchen**: Weiterleitung zu Stripe → Zahlung → zurück auf die Bestellseite mit „bezahlt“. Kunde und Betrieb bekommen Mails, der Vorgang zeigt im Backend Zahlung und Mail-Protokoll.
-   - **Termin abbrechen**: Auf der Stripe-Seite zurück. Die Bestellseite zeigt „abgebrochen“ mit „Erneut bezahlen“. Nach 30 Minuten ist der Termin wieder frei.
+   - **Autoschlüssel: kostenlose Anfrage, Freigabe, Buchung** (Briefing der Inhaberin vom 28.11.2026):
+     1. `/autoschluessel/anfrage` bis „Kostenlos anfragen“ durchgehen (mit Testfotos und Fahrzeugschein-Testbild). Es darf keine Zahlung und keine Terminwahl geben; Kunde und Betrieb bekommen die Eingangsmail.
+     2. Im Backend den Vorgang öffnen, Reiter **Terminbuchung freigeben**: Gesamtpreis eintragen, Status „Freigegeben“, speichern. Der Kunde bekommt die Mail mit seinem persönlichen Link.
+     3. Link öffnen: Preis, Anzahlung (Standard 49,90 €), Rest, Terminort; Termin wählen, Zustimmungen, **Zahlungspflichtig buchen** → Stripe → zurück mit „bezahlt“. Der Termin ist ein eigener Vorgang (T-…), der auf die Anfrage verweist.
+     4. Denselben Link noch einmal öffnen: Er zeigt „Ihr Termin ist gebucht“, eine zweite Buchung ist nicht möglich.
+   - **Termin abbrechen**: Auf der Stripe-Seite zurück. Die Bestellseite zeigt „abgebrochen“ mit „Erneut bezahlen“. Nach 30 Minuten ist der Termin wieder frei; „Neu buchen“ führt zurück auf den Link der Freigabe.
+   - **Shop mit Varianten**: Unter Shop → Artikel einen Testartikel mit zwei Merkmalen und Varianten anlegen und veröffentlichen, auf der Artikelseite eine Variante wählen, bestellen, bezahlen. Der Vorgang nennt die Variante (z. B. „DIN rechts, 55 mm“). Danach den Testartikel in den Papierkorb.
+   - **BKS PZ 88**: Einzel- und Sperrschließung je einmal bis zur Zahlung. **ABUS Magtec**: endet als kostenlose Anfrage, solange unter Shop → Zylindersysteme der Haken „Preise bestätigt (bestellbar)“ fehlt.
+   - **Projektanfragen**: `/schliessanlagen/konfigurator` und `/elektronische-zutrittsloesungen/konfigurator` je einmal mit Testdaten absenden; Vorgang, PDF und Mails enthalten alle Angaben.
    - **Schlüssel nach Code bestellen**: Warenkorb → Kasse → Stripe → bezahlt.
    - **Foto hochladen** (Schlüssel nach Vorlage): Die Datei liegt danach in Supabase unter `sm24-dateien/kundendateien/`.
    - **Widerrufsformular** (Fußzeile „Vertrag widerrufen“): Eingangsbestätigung per Mail, Eintrag unter Aufträge → Widerrufe.
