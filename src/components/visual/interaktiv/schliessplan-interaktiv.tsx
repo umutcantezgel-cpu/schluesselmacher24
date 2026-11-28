@@ -30,6 +30,8 @@ const chipAus = 'border-border-strong bg-surface text-foreground-muted hover:bor
 export interface SchliessDetail {
   /** Name mit Abkürzung in Klammern, etwa „Hauptschlüsselanlage (HS)“. */
   name: string;
+  /** Name auf dem Reiterknopf ohne Abkürzung; gepflegt im Admin (FA-INHALT-06), sonst der feste Name. */
+  reiterName?: string;
   beschreibung: string;
   /** Kurze Merkpunkte mit Haken. */
   haken: string[];
@@ -159,7 +161,7 @@ export function SchliessplanInteraktiv({
               onKeyDown={(event) => systemTaste(event, index)}
               className={cn(segment, s === system ? chipAn : chipAus)}
             >
-              {SYSTEM_NAMEN[s]}
+              {details?.[s]?.reiterName?.trim() || SYSTEM_NAMEN[s]}
             </button>
           ))}
         </div>
@@ -207,13 +209,13 @@ export function SchliessplanInteraktiv({
         {detail && (
           <div className="border-t border-border pt-6">
             <div className="flex items-start justify-between gap-3">
-              <h3 className="text-title-sm font-bold text-foreground">{detail.name}</h3>
+              <h3 className="min-w-0 text-title-sm font-bold text-foreground [overflow-wrap:anywhere]">{detail.name}</h3>
               {detail.infoTip}
             </div>
             <p className="mt-3 max-w-measure text-body leading-relaxed text-foreground-muted">{detail.beschreibung}</p>
             <ul className="mt-5 grid max-w-measure gap-2.5">
-              {detail.haken.map((haken) => (
-                <li key={haken} className="flex gap-2.5 text-small leading-relaxed text-foreground-muted">
+              {detail.haken.map((haken, index) => (
+                <li key={`${index}-${haken}`} className="flex gap-2.5 text-small leading-relaxed text-foreground-muted">
                   <GlyphHaken size={16} className="mt-0.5 shrink-0 text-area-strong" />
                   {haken}
                 </li>

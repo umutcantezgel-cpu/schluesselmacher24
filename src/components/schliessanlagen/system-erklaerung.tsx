@@ -149,6 +149,7 @@ export function systemReiter(systeme: readonly LockSystemEntry[]): Partial<Recor
     if (!entry) continue;
     reiter[system] = {
       name: systemName(entry),
+      reiterName: entry.label,
       beschreibung: entry.explanation,
       haken: entry.bullets,
       geeignetFuer: entry.suitableFor,
