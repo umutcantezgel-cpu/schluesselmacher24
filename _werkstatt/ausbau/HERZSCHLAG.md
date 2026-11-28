@@ -1,7 +1,7 @@
 # HERZSCHLAG
-Zeit: 2026-11-28 17:15 MEZ
+Zeit: 2026-11-28 18:45 MEZ
 Sitzung: 5e517e4d
-Zustand: WARTET AUF DEN NUTZER. B28-PZ88-01 (BKS PZ 88: Einzel- und Sperrschließung mit Warenkorb und Kasse) ist abgenommen (Code 8aa6c50, Bericht berichte/B28-PZ88-01.md). Offen beim Nutzer und bei der Inhaberin: MA-64 bis MA-68 (Zugang zur Verwaltung braucht den echten Livegang, Farbe, PZ-88-Punkte, Shop-Varianten, Kacheln und Musterunterseite).
-Etappe und Welle: keine Welle. Kein Weckruf gespannt; die Sitzung arbeitet weiter, sobald der Nutzer schreibt.
-Letzter grüner Commit: 8aa6c50 (Typprüfung, Lint, Unit 4890, DB 190, Build 194/194, Browserprobe); live auf main ist 0c2123d
+Zustand: AKTIV. Auftrag des Nutzers (A-086, 18:45 bekräftigt): tagelang ohne Unterbrechung bis „Deploy Ready“ arbeiten; Plan in B28-PLAN.md. Weckrufe gespannt (20:42 und 23:43 MEZ).
+Etappe und Welle: B28-SHOP-01 (Varianten, Kachel Onlineshop, Kategorien) beim Opus-Baumeister; Recherche Herstellerangaben (Haiku) läuft; Paketaufträge B28-AUTO-01 und B28-MAGTEC-01 liegen bereit; Chrome-Prompt als Entwurf (CHROME-PROMPT.md).
+Letzter grüner Commit: 8aa6c50 (B28-PZ88-01); Zwischenstand c69d65f ungeprüft; live auf main ist 0c2123d
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
