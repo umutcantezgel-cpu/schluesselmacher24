@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { defaults } from '@/lib/data/defaults';
@@ -42,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Schicken Sie Ihren Schlüssel aus ganz Deutschland an unsere Werkstatt: Einsendung anmelden, '
         + 'Begleitschein beilegen. Original und Kopien kommen zu Ihnen zurück.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

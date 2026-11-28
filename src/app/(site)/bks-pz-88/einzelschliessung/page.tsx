@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBksPz88, getCollection, getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 import { PageHeader } from '@/components/layout/page-header';
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'BKS PZ 88 mit eigener Schließung je Zylinder: Bauform, Funktion, Außen- und Innenmaß, Stückzahl und '
         + 'Schlüssel wählen, Übersicht prüfen und bestellen.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

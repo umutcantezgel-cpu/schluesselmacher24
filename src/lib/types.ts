@@ -1358,6 +1358,11 @@ export interface SeoFields {
   /** Vorschaubild für soziale Netzwerke — als Platzhalter angelegt. */
   socialImage?: ImageSlot;
   noindex?: boolean;
+  /**
+   * Abweichende Hauptadresse aus dem Admin („Canonical (nur bei Bedarf)“), als Pfad ab „/“. Fehlt sie, gilt die
+   * Adresse der Seite. Die Entscheidung trifft `kanonischeAdresse` (src/lib/seo/kanonisch.ts).
+   */
+  canonical?: string;
 }
 
 /** Pflegbare Seitendaten je Route. */

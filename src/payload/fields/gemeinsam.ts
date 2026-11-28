@@ -1,4 +1,6 @@
-import type { ArrayField, CollectionSlug, Field, GroupField, NumberField, SelectField, TextField } from 'payload';
+import type { ArrayField, CollectionSlug, Field, FieldHook, GroupField, NumberField, SelectField, TextField } from 'payload';
+
+import { canonicalPruefen, canonicalZumSpeichern } from '../../lib/seo/kanonisch';
 
 /**
  * Wiederkehrende Felder des Backends. Beschriftungen und Hilfetexte sind für
@@ -183,6 +185,9 @@ export function infoFeld(name: string, label: string): GroupField {
   };
 }
 
+/** Beim Speichern: volle Adresse der eigenen Domain auf den Pfad kürzen, leer zu `null` (FA-SEO-01D). */
+const canonicalNormalisieren: FieldHook = ({ value }) => canonicalZumSpeichern(value);
+
 export function seoFeld(): GroupField {
   return {
     name: 'seo',
@@ -197,7 +202,10 @@ export function seoFeld(): GroupField {
         maxLength: 90,
         admin: {
           description:
-            'Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.',
+            'Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. '
+            + 'Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.',
+          // Länge und Breite unter dem Feld (FA-25-00): nur Hinweis, kein Speicherverbot.
+          components: { afterInput: ['/payload/components/SeoLaenge#SeoTitelLaenge'] },
         },
       },
       {
@@ -208,6 +216,7 @@ export function seoFeld(): GroupField {
         admin: {
           description:
             'Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.',
+          components: { afterInput: ['/payload/components/SeoLaenge#SeoBeschreibungLaenge'] },
         },
       },
       {
@@ -230,6 +239,23 @@ export function seoFeld(): GroupField {
         type: 'checkbox',
         label: 'Nicht in Suchmaschinen aufnehmen',
         defaultValue: false,
+        admin: { description: 'Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.' },
+      },
+      {
+        // Abweichende Hauptadresse (FA-SEO-01D, FA-22-42 bis FA-22-45): nur eigene Adressen; Regeln in src/lib/seo/kanonisch.ts.
+        name: 'canonical',
+        type: 'text',
+        label: 'Canonical (nur bei Bedarf)',
+        maxLength: 300,
+        hooks: { beforeValidate: [canonicalNormalisieren], beforeChange: [canonicalNormalisieren] },
+        validate: (wert: unknown) => canonicalPruefen(wert),
+        admin: {
+          description:
+            'Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse '
+            + 'der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der '
+            + 'Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in '
+            + 'Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.',
+        },
       },
       bildFeld('socialBild', 'Vorschaubild für soziale Netzwerke'),
     ],

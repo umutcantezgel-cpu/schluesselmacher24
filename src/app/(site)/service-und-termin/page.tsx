@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ComponentType } from 'react';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { getRichtwerte } from '@/lib/data/richtwerte';
 import { NAV_AREAS, PROCESS_LABELS } from '@/lib/navigation';
 import { enthaeltPlatzhalter, istPlatzhalter } from '@/lib/platzhalter';
@@ -31,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Hier stellen Sie eine allgemeine Anfrage, sehen den Stand Ihres Auftrags oder nehmen Kontakt mit '
         + 'uns auf. Wählen Sie den Weg, der zu Ihrem Anliegen passt.',
-    alternates: { canonical: '/service-und-termin' },
+    ...seoAdresse(page?.seo, { canonical: '/service-und-termin' }),
   };
 }
 

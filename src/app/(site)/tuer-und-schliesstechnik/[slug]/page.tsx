@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getServicePage, getServicePages } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
@@ -35,7 +36,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   return {
     title: page.seo.title,
     description: page.seo.description,
-    alternates: { canonical: `/${AREA}/${page.slug}` },
+    ...seoAdresse(page.seo, { canonical: `/${AREA}/${page.slug}` }),
     // Ohne eigene Angabe den Schlüssel weglassen, damit das Layout (Vorschau: noindex) gilt.
     ...(page.seo.noindex ? { robots: { index: false, follow: false } } : {}),
   };

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getCodeLines, getPageContent, getRubrik } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { herstellerPfad, kategoriePfad, verfuegbarkeitVon } from '@/lib/codelinie';
@@ -120,7 +121,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Ohne lieferbares Produkt versprechen Suchergebnis und Strukturdaten keine Bestellung (R4, R8);
   // auch wenn Produkte da sind, aber keines lieferbar ist (wie der Kopf, L-14).
   if (!gruppeLieferbar(lines)) {
-    return { ...OHNE_PRODUKTE_SEO, alternates: { canonical: `/${ROUTE}` } };
+    return { ...OHNE_PRODUKTE_SEO, ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }) };
   }
   return {
     title: page?.seo.title ?? 'Schlüssel nach Code bestellen',
@@ -128,7 +129,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir den '
         + 'passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

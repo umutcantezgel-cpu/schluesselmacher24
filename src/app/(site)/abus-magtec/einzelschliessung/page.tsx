@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getAbusMagtec, getCollection, getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'ABUS Magtec.1500 mit eigener Schließung je Zylinder: Bauform, Funktion, Maße, Stückzahl und Schlüssel '
         + 'wählen, dann die Übersicht prüfen und abschicken.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

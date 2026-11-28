@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatDuration } from '@/lib/format';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Ein Smart Key ist ein Schlüssel, den das Fahrzeug in der Nähe erkennt. Wir beschaffen '
         + 'Ersatz für Ihren Smart Key und lernen ihn an Ihrem Fahrzeug an.',
-    alternates: { canonical: '/autoschluessel/smart-key' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/smart-key' }),
   };
 }
 

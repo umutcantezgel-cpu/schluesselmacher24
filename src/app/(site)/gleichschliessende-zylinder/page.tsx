@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getCodeLines, getCollection, getHersteller, getPageContent, getRubrik } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { verweiseNachAbschnitt } from '@/lib/tutorials/tutorials';
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Ein Schlüssel für mehrere Türen: Sie wählen für jede Tür den passenden Zylinder und seine Maße. '
         + 'Alle Zylinder bekommen dieselbe Schließung.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

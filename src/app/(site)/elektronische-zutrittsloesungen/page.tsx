@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ComponentType } from 'react';
 
 import { getCollection, getHersteller, getKategorien, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { systemerklaerungen as standardtexte } from '@/lib/data/defaults/systemerklaerungen';
 import {
   ZUTRITTSBAUSTEIN_KENNUNGEN,
@@ -63,7 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Zutritt mit Karte, Transponder, PIN, App oder digitalem Zylinder. Geht ein Medium verloren, '
         + 'sperren Sie es selbst. Wir planen die Lösung für Ihr Objekt.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

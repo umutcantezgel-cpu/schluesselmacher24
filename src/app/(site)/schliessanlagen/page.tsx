@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ComponentType } from 'react';
 
 import { getCodeLines, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { PROCESS_LABELS } from '@/lib/navigation';
@@ -45,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur '
         + 'Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.',
-    alternates: { canonical: '/schliessanlagen' },
+    ...seoAdresse(page?.seo, { canonical: '/schliessanlagen' }),
   };
 }
 

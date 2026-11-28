@@ -8,6 +8,7 @@ import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { PasstDazu } from '@/components/seo/passt-dazu';
 import { ButtonLink } from '@/components/ui/button';
 import { getFahrzeugkatalog, getFahrzeugteile, getPageContent, getRubrik, getUmbauBeispiele } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { rubriken as startRubriken } from '@/lib/data/defaults/rubriken';
 import { SCHLUESSELTYP_LABEL, filterAuswahl } from '@/lib/data/fahrzeugteile';
 
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       page?.seo.description
       ?? 'Ältere Autoschlüssel in neuerer Gehäuseform: Wir prüfen an Fotos, Fahrzeug und Schlüsseltyp, ob Elektronik, Transponder, Tasten und Bart mit umziehen können.',
-    alternates: { canonical: CUSTOMIZING_PFAD },
+    ...seoAdresse(page?.seo, { canonical: CUSTOMIZING_PFAD }),
   };
 }
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { PageHeader } from '@/components/layout/page-header';
 import { getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 
 import { FahrzeugAnfrageInhalt, RUBRIK_PAUSIERT_LEAD, robotsNachStand, rubrikLive } from '@/components/fahrzeug-anfrage/seiten';
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       page?.seo.description
       ?? 'Motorradschlüssel in sechs Schritten: Motorrad, Schlüssel und Chip, Unterlagen und drei Fotos, Beschreibung, Kontakt und Absenden. Die Anfrage ist kein Vertrag.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
     // Schalter `indexierbar` der Klasse (ANFRAGE_FORMULAR.motorrad), wie bei den anderen Klassen; Rubrik nicht live: noindex.
     ...(await robotsNachStand('motorrad')),
   };

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getCollection, getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { jahrInBerlin } from '@/lib/berliner-zeit';
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: page?.seo.title ?? FALLBACK_SEO_TITLE,
     description: page?.seo.description ?? FALLBACK_DESCRIPTION,
-    alternates: { canonical: '/autoschluessel/anfrage' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/anfrage' }),
   };
 }
 

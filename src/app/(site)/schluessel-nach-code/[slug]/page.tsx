@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { getCodeLines } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { formatCents, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
@@ -105,7 +106,7 @@ export async function generateMetadata(props: CodeLinePageProps): Promise<Metada
   return {
     title: texte.metaTitel,
     description: texte.metaBeschreibung,
-    alternates: { canonical: codelinienPfad(line) },
+    ...seoAdresse(line.seo, { canonical: codelinienPfad(line) }),
     ...(codelinieIndexierbar(line) ? {} : { robots: { index: false, follow: true } }),
   };
 }

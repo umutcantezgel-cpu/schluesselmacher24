@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { gewinnungRoute, gewinnungSeite, gewinnungSeiteMitPflege } from '@/lib/partner/gewinnung';
 import { gepflegteGewinnungSeiten } from '@/components/partner/gewinnung-daten';
 import { GewinnungSeite } from '@/components/partner/gewinnung-seite';
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seite.titel,
     description: seite.beschreibung,
-    alternates: { canonical: SEITE.pfad },
+    ...seoAdresse((await getPageContent(ROUTE))?.seo, { canonical: SEITE.pfad }),
   };
 }
 

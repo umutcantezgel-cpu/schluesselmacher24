@@ -7,6 +7,7 @@ import { RubrikPausiertHinweis, UnterlagenAusRegel, robotsNachStand } from '@/co
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { ButtonLink } from '@/components/ui/button';
 import { getPageContent, getRubrik } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PasstDazu } from '@/components/seo/passt-dazu';
 
 const ROUTE = 'motorradschluessel';
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       page?.seo.description
       ?? 'Motorradschlüssel anfragen mit Fahrzeugschein, drei Fotos des Schlüssels und der Angabe zum Chip. Wir prüfen Ihre Angaben und melden uns mit Preis und Termin.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
     // Schalter `indexierbar` der Klasse (ANFRAGE_FORMULAR.motorrad), wie bei den anderen Klassen; Rubrik nicht live: noindex.
     ...(await robotsNachStand('motorrad')),
   };

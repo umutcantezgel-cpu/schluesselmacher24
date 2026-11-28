@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getGuides, getTutorial, getTutorials } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { areaByKey } from '@/lib/navigation';
 import { videosFreigegeben } from '@/lib/tutorials/freigabe';
 import { tutorialIndexierbar, tutorialPfad, videoDaten } from '@/lib/tutorials/tutorials';
@@ -23,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   return {
     title: tutorial.seo.title,
     description: tutorial.seo.description,
-    alternates: { canonical: tutorialPfad(tutorial) },
+    ...seoAdresse(tutorial.seo, { canonical: tutorialPfad(tutorial) }),
     // Ohne belegten eigenen Inhalt, oder solange ein Ratgeber das Thema ohne Video schon trägt: nicht indexieren (R3).
     ...(tutorialIndexierbar(tutorial) ? {} : { robots: { index: false, follow: true } }),
   };

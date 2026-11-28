@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ComponentType } from 'react';
 
 import { getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
@@ -36,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Einbruchschutz, Überwachung und Alarmierung: Mechanik hält auf, Meldetechnik erkennt, '
         + 'Alarmierung informiert. Wir planen die Bereiche gemeinsam statt einzeln.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

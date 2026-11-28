@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { PROCESS_LABELS } from '@/lib/navigation';
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Für die Prüfung genügen drei Fotos Ihres Schlüssels und Ihre Angaben dazu. Wir sagen Ihnen, ob '
         + 'wir ihn nachfertigen können. Den Schlüssel behalten Sie zunächst.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

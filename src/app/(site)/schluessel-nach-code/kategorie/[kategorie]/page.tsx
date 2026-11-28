@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { getCodeLines, getKategorien } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { HINWEIS_PRODUKTE_FOLGEN } from '@/lib/data/defaults/kategorien';
 import {
   codeKategorieAufloesen,
@@ -61,7 +62,7 @@ export async function generateMetadata(props: KategoriePageProps): Promise<Metad
   return {
     title: kategorie.seo?.title || texte?.metaTitel || kategorie.name,
     description: kategorie.seo?.description || texte?.metaBeschreibung || kategorie.beschreibung,
-    alternates: { canonical: kategoriePfad(kategorie.slug) },
+    ...seoAdresse(kategorie.seo, { canonical: kategoriePfad(kategorie.slug) }),
     // Ohne indexierbare Linie (leer, nur Beispiele oder ausgeblendet) hat die Seite nichts Eigenes für Suchmaschinen.
     ...(eintrag.lines.some(codelinieIndexierbar) && !kategorie.seo?.noindex ? {} : { robots: { index: false, follow: true } }),
   };

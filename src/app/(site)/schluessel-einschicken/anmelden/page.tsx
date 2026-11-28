@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { PageHeader } from '@/components/layout/page-header';
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { defaults } from '@/lib/data/defaults';
 import { PROCESS_LABELS } from '@/lib/navigation';
 
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       page?.seo.description
       ?? 'Einsendung in fünf Schritten anmelden und den Begleitschein als PDF erhalten: Schlüssel, Nachweis, Versand und Rücksendeanschrift.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

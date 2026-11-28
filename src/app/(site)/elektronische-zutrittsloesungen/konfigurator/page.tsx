@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen: Wir klären, wie viele Türen und Nutzer '
         + 'es gibt und womit geöffnet werden soll.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

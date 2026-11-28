@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatCents } from '@/lib/format';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Reagiert das Fahrzeug nicht mehr auf Knopfdruck? Wir prüfen Batterie, Tasten und '
         + 'Elektronik, reparieren Gehäuse und Funk oder fertigen einen neuen Schlüssel.',
-    alternates: { canonical: '/autoschluessel/funkschluessel' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/funkschluessel' }),
   };
 }
 

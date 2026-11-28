@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatDuration } from '@/lib/format';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir machen einen neuen oder vorhandenen Schlüssel Ihrem Fahrzeug bekannt. Zum Anlernen '
         + 'in Wetzlar brauchen wir in aller Regel Ihr Fahrzeug.',
-    alternates: { canonical: '/autoschluessel/programmieren' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/programmieren' }),
   };
 }
 

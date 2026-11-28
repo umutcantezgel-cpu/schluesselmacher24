@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { artikelAnfragePfad, istIndexierbar, sortiereArtikel } from '@/lib/artikel';
 import { artikelDerKategorie, artikelUnterkategorien, ersteArtikelKategorie, istBestellbar } from '@/lib/data/shop';
 import { getCollection, getKategorien, getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import type { NavLink } from '@/lib/navigation';
 import { ButtonLink } from '@/components/ui/button';
@@ -101,7 +102,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: page?.seo.title || TITEL,
     description: direktkauf ? page?.seo.description || BESCHREIBUNG : BESCHREIBUNG_ANFRAGE,
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
     ...(indexierbar ? {} : { robots: { index: false, follow: true } }),
   };
 }

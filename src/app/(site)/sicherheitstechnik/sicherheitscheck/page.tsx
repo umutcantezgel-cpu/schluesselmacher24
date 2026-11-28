@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { PageHeader } from '@/components/layout/page-header';
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Bestandsaufnahme Ihres Objekts in wenigen Schritten: Zugänge, erreichbare Fenster, Nebengebäude '
         + 'und vorhandene Technik. Daraus entsteht ein passender Vorschlag.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

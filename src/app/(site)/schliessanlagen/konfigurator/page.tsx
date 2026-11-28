@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getCollection, getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende sehen Sie '
         + 'eine Zusammenfassung, die wir als Projektbericht übernehmen.',
-    alternates: { canonical: '/schliessanlagen/konfigurator' },
+    ...seoAdresse(page?.seo, { canonical: '/schliessanlagen/konfigurator' }),
   };
 }
 

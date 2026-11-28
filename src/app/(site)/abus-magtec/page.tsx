@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getAbusMagtec, getCollection, getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { MAGTEC_SONDERANFRAGE } from '@/lib/abus-magtec/kern';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import {
@@ -54,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'ABUS Magtec.1500: mechanische Profilzylinder mit Magnettechnologie im Schlüssel, als Einzelschließung '
         + 'oder gleichschließende Gruppe nach Ihren Maßen.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

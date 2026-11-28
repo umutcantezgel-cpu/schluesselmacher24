@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { gepflegteGewinnungSeiten } from '@/components/partner/gewinnung-daten';
 import type { IconProps } from '@/components/visual/icons/icon-base';
 import { IconNachweis } from '@/components/visual/icons/nachweis';
@@ -36,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir geben geprüfte Anfragen zu Autoschlüsseln und Fahrzeugschlüsseln an Fachbetriebe vor Ort '
         + 'weiter. Bewerben Sie sich online als Partner.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

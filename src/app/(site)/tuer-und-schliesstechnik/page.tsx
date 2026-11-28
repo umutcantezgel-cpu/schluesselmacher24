@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ComponentType } from 'react';
 
 import { getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { getNachweise } from '@/lib/data/nachweise';
 import { getRichtwerte } from '@/lib/data/richtwerte';
 import { PROCESS_LABELS } from '@/lib/navigation';
@@ -45,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Zylinder, Einsteckschlösser, Mehrfachverriegelungen, Beschläge und Türschließer: Wir kümmern uns '
         + 'um die Technik, die dafür sorgt, dass Ihre Tür sauber schließt.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

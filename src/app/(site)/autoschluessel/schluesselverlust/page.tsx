@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
 import { ON_SITE_HINT } from '@/components/autoschluessel/key-kinds';
 
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Ihr Autoschlüssel ist verloren? Wir fertigen einen Ersatzschlüssel. Ist keiner mehr da, '
         + 'prüfen wir Ihre Unterlagen und den Fall zuerst einzeln.',
-    alternates: { canonical: '/autoschluessel/schluesselverlust' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/schluesselverlust' }),
   };
 }
 

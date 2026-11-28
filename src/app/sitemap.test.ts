@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { defaults } from '@/lib/data/defaults';
 import { ANFRAGE_FORMULAR } from '@/lib/fahrzeuge/anfrage-klassen';
 import { ortsseiteGruende, type Leistungsweg } from '@/lib/rechtliches/indexierung';
-import type { CityPage, CodeLine, ShopHersteller, ShopKategorie, StandardArticle, Tutorial, VehicleMake } from '@/lib/types';
+import type { CityPage, CodeLine, Guide, ServicePage, ShopHersteller, ShopKategorie, StandardArticle, Tutorial, VehicleMake } from '@/lib/types';
 import codeLinesJson from '../../content/code-lines.json';
 import vehiclesJson from '../../content/vehicles.json';
 
@@ -16,11 +16,14 @@ const daten: {
   linien: CodeLine[];
   marken: VehicleMake[];
   artikel: StandardArticle[];
-  seiten: Array<{ route: string; updatedAt?: string; seo: { noindex?: boolean } }>;
+  seiten: Array<{ route: string; updatedAt?: string; seo: { noindex?: boolean; canonical?: string } }>;
   kategorien: ShopKategorie[];
   hersteller: ShopHersteller[];
   tutorials: Tutorial[];
-} = { linien: [], marken: [], artikel: [], seiten: [], kategorien: defaults.kategorien(), hersteller: [], tutorials: [] };
+  /** Ratgeber und zusätzliche Leistungsseiten (FA-SEO-01D); leer außer im Block „Canonical und Haken“. */
+  ratgeber: Guide[];
+  leistungen: ServicePage[];
+} = { linien: [], marken: [], artikel: [], seiten: [], kategorien: defaults.kategorien(), hersteller: [], tutorials: [], ratgeber: [], leistungen: [] };
 
 // Rubrik Tutorials im Menü (FA-INHALT-01): aus, außer ein Test schaltet sie an.
 const tutorialsImMenue = vi.hoisted(() => ({ an: false }));
@@ -33,8 +36,9 @@ vi.mock('@/lib/data', () => ({
   getServicePages: async () => [
     { ...defaults.servicePages()[0], slug: 'sichtbar', seo: { ...defaults.servicePages()[0].seo, noindex: false } },
     { ...defaults.servicePages()[0], slug: 'versteckt', seo: { ...defaults.servicePages()[0].seo, noindex: true } },
+    ...daten.leistungen,
   ],
-  getGuides: async () => [],
+  getGuides: async () => daten.ratgeber,
   getKategorien: async () => daten.kategorien,
   getHersteller: async () => daten.hersteller,
   // Tutorials (FA-INHALT-01): getTutorials liefert nur veröffentlichte.
@@ -377,6 +381,140 @@ describe('Sitemap', () => {
       expect(urls).toEqual([]);
     } finally {
       daten.tutorials = [];
+    }
+  });
+});
+
+describe('Canonical und „Nicht in Suchmaschinen aufnehmen“ aus dem Admin (FA-SEO-01D)', () => {
+  const pfade = async () => (await sitemap()).map((eintrag) => new URL(eintrag.url).pathname);
+  const seo = (canonical?: string, noindex?: boolean) => ({ title: 'Test', description: '', internalLinks: [], ...(canonical ? { canonical } : {}), ...(noindex ? { noindex } : {}) });
+
+  /** Erfundene Testdaten (G4) in allen acht Sammlungen mit SEO-Angaben; `setzen` gibt je Eintrag die SEO-Angaben vor. */
+  function bestand(setzen: (art: string) => ReturnType<typeof seo> | undefined) {
+    const basisKategorien = defaults.kategorien();
+    const [vw] = vehiclesJson as VehicleMake[];
+    const [ratgeberA, ratgeberB] = defaults.guides();
+    const leistung = defaults.servicePages()[1];
+    const artikel = defaults.standardArticles()[0];
+    const linien = (codeLinesJson as CodeLine[]).map((line) => ({ ...line, example: false }));
+    daten.seiten = [
+      { route: 'autoschluessel/kopieren', seo: setzen('seite') ?? {} },
+      { route: 'fahrradschluessel/anfrage', seo: setzen('klasse') ?? {} },
+      { route: 'partner-werden/kooperation', seo: setzen('partner') ?? {} },
+      { route: 'werkstatt-rundgang', seo: setzen('eigene') ?? {} },
+    ];
+    daten.ratgeber = [{ ...ratgeberA, seo: setzen('ratgeber') ?? ratgeberA.seo }, ratgeberB];
+    daten.leistungen = [{ ...leistung, seo: setzen('leistung') ?? leistung.seo }];
+    daten.linien = linien.map((line) =>
+      line.id === 'ms-01' ? { ...line, seo: setzen('codelinie') ?? line.seo } : line.id === 'zy-01' ? { ...line, categoryId: 'briefkasten' } : line,
+    );
+    daten.artikel = [{ ...artikel, example: false, seo: setzen('artikel') ?? { ...artikel.seo, noindex: false } }];
+    daten.kategorien = [
+      ...basisKategorien,
+      { ...basisKategorien[0], id: 'briefkasten', slug: 'briefkasten', name: 'Briefkasten', eltern: 'schluessel-nach-code', reihenfolge: 11, seo: setzen('kategorie') },
+    ];
+    daten.marken = [{ ...vw, seo: setzen('marke') }];
+    daten.tutorials = defaults.tutorials().map((t) => (t.id === 'schluessel-richtig-fotografieren' ? { ...t, seo: setzen('tutorial') ?? t.seo } : t));
+    tutorialsImMenue.an = true;
+    // Bei der Ortsseite nur Canonical und Haken: Titel und Beschreibung entscheiden dort über die Veröffentlichung.
+    const ort = stadt('wetzlar', EIGEN('wetzlar'));
+    const { canonical, noindex } = setzen('ort') ?? {};
+    gebiete.liste = mitLage([
+      { ...ort, seo: { ...ort.seo, ...(canonical ? { canonical } : {}), ...(noindex ? { noindex } : {}) } },
+      stadt('giessen', `Eigener Text: ${EIGEN('giessen')} Mit eigener Abholung im Laden am Markt.`),
+    ]);
+  }
+
+  /** Die Adresse je Eintrag aus `bestand`. */
+  const ADRESSE: Record<string, string> = {
+    seite: '/autoschluessel/kopieren',
+    klasse: '/fahrradschluessel/anfrage',
+    partner: '/partner-werden/kooperation',
+    eigene: '/werkstatt-rundgang',
+    ratgeber: '/ratgeber/autoschluessel-verloren-was-tun',
+    leistung: `/${defaults.servicePages()[1].area}/${defaults.servicePages()[1].slug}`,
+    codelinie: '/schluessel-nach-code/ms-01',
+    artikel: `/artikel/${defaults.standardArticles()[0].slug}`,
+    kategorie: '/schluessel-nach-code/kategorie/briefkasten',
+    marke: `/autoschluessel/marken/${(vehiclesJson as VehicleMake[])[0].slug}`,
+    tutorial: '/tutorials/schluessel-richtig-fotografieren',
+    ort: '/standorte/wetzlar',
+  };
+
+  function aufraeumen() {
+    daten.seiten = [];
+    daten.ratgeber = [];
+    daten.leistungen = [];
+    daten.linien = [];
+    daten.artikel = [];
+    daten.kategorien = defaults.kategorien();
+    daten.marken = [];
+    daten.tutorials = [];
+    tutorialsImMenue.an = false;
+    gebiete.liste = [];
+  }
+
+  it('ohne Eintrag steht jede Seite der acht Sammlungen in der Sitemap', async () => {
+    bestand(() => undefined);
+    try {
+      const urls = await pfade();
+      for (const [art, pfad] of Object.entries(ADRESSE)) expect(urls, art).toContain(pfad);
+    } finally {
+      aufraeumen();
+    }
+  });
+
+  it('eine Zweitfassung (Canonical auf eine andere eigene Adresse) fehlt, ihr Ziel bleibt', async () => {
+    const ZIEL = '/autoschluessel/nachmachen';
+    bestand(() => seo(ZIEL));
+    try {
+      const urls = await pfade();
+      for (const [art, pfad] of Object.entries(ADRESSE)) expect(urls, art).not.toContain(pfad);
+      expect(urls).toContain(ZIEL);
+      // Die übrigen Einträge derselben Sammlungen bleiben.
+      expect(urls).toContain('/ratgeber/unterschied-kopie-und-programmierung');
+      expect(urls).toContain('/schluessel-nach-code/ms-02');
+      expect(urls).toContain('/standorte/giessen');
+    } finally {
+      aufraeumen();
+    }
+  });
+
+  it('ein Canonical auf die eigene Adresse gilt als leer, ein ungültiger wird übergangen', async () => {
+    bestand((art) => seo(ADRESSE[art]));
+    try {
+      const urls = await pfade();
+      for (const [art, pfad] of Object.entries(ADRESSE)) expect(urls, art).toContain(pfad);
+    } finally {
+      aufraeumen();
+    }
+    bestand(() => seo('https://beispiel-fremd.test/autoschluessel'));
+    try {
+      const urls = await pfade();
+      for (const [art, pfad] of Object.entries(ADRESSE)) expect(urls, art).toContain(pfad);
+    } finally {
+      aufraeumen();
+    }
+  });
+
+  it('der Haken „Nicht in Suchmaschinen aufnehmen“ wirkt in jeder Sammlung, auch bei Ratgebern und festen Seiten', async () => {
+    bestand(() => seo(undefined, true));
+    try {
+      const urls = await pfade();
+      for (const [art, pfad] of Object.entries(ADRESSE)) expect(urls, art).not.toContain(pfad);
+    } finally {
+      aufraeumen();
+    }
+  });
+
+  it('Haken und Canonical zugleich: der Haken gewinnt, die Seite fehlt, das Ziel bleibt', async () => {
+    bestand(() => seo('/autoschluessel/nachmachen', true));
+    try {
+      const urls = await pfade();
+      for (const [art, pfad] of Object.entries(ADRESSE)) expect(urls, art).not.toContain(pfad);
+      expect(urls).toContain('/autoschluessel/nachmachen');
+    } finally {
+      aufraeumen();
     }
   });
 });

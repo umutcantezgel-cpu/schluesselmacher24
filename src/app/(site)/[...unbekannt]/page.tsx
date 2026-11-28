@@ -6,6 +6,7 @@ import { Section } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { FotoFlaeche } from '@/components/ui/bild-flaeche';
 import { getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { PageContent } from '@/lib/types';
 import { eigeneSeiteAdresse } from '@/payload/hooks/seiten-adresse-pruefung';
 
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Parameter): Promise<Metadata>
   return {
     title: seite.seo.title || seite.headline,
     ...(seite.seo.description ? { description: seite.seo.description } : {}),
-    alternates: { canonical: `/${seite.route}` },
+    ...seoAdresse(seite.seo, { canonical: `/${seite.route}` }),
     ...(seite.seo.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

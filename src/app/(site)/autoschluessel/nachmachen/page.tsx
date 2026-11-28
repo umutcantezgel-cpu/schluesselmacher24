@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { formatCents } from '@/lib/format';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
 import { ON_SITE_HINT } from '@/components/autoschluessel/key-kinds';
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug in Wetzlar. Ist '
         + 'kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln.',
-    alternates: { canonical: '/autoschluessel/nachmachen' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/nachmachen' }),
   };
 }
 

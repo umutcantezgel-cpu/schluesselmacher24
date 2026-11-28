@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { sql } from '@payloadcms/db-postgres';
 import { getPayload, type Payload } from 'payload';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -143,5 +146,19 @@ describe('Migration 20261116_174304_tutorials', () => {
     await migration.up(args);
     expect(await tabelle('tutorials')).toBe('tutorials');
     expect(await spalte()).toBe(1);
+
+    // Spätere Migrationen, die die Tutorials-Tabellen erweitern (seit FA-SEO-01D: seo_canonical), wieder vorspielen.
+    // Sonst sähen die folgenden Testdateien derselben Datenbank das Schema von 20261116. Solche Migrationen müssen
+    // deshalb wiederholbar sein (IF NOT EXISTS).
+    const { migrations } = await import('../migrations');
+    const ordner = path.join(__dirname, '../migrations');
+    const spaetere = migrations.filter(
+      (m) => m.name > '20261116_174304_tutorials' && /"_?tutorials(?:_v)?"/.test(readFileSync(path.join(ordner, `${m.name}.ts`), 'utf8')),
+    );
+    for (const spaeter of spaetere) await spaeter.up(args);
+    const canonical = (await payload.db.drizzle.execute(
+      sql`SELECT 1 FROM information_schema.columns WHERE table_name IN ('tutorials', '_tutorials_v') AND column_name IN ('seo_canonical', 'version_seo_canonical')`,
+    )) as unknown as { rows: unknown[] };
+    expect(canonical.rows).toHaveLength(2);
   });
 });

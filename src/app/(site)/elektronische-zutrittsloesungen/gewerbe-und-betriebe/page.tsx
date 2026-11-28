@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { ObjektSeite } from '@/components/zutritt/objekt-seite';
 import { objektVon } from '@/components/zutritt/objekte';
 
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Elektronischer Zutritt für Gewerbe und größere Betriebe: Lager, Tore, Büros, mehrere Standorte und befristete '
         + 'Rechte für Dienstleister. Kostenlos anfragen.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

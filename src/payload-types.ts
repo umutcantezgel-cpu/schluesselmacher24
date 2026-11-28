@@ -1227,7 +1227,7 @@ export interface Produkte {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -1241,7 +1241,14 @@ export interface Produkte {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -1315,7 +1322,7 @@ export interface Kategorien {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -1329,7 +1336,14 @@ export interface Kategorien {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -1637,7 +1651,7 @@ export interface Fahrzeugmarken {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -1651,7 +1665,14 @@ export interface Fahrzeugmarken {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -2075,7 +2096,7 @@ export interface Seiten {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -2089,7 +2110,14 @@ export interface Seiten {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -2151,7 +2179,7 @@ export interface Leistungsseiten {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -2165,7 +2193,14 @@ export interface Leistungsseiten {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -2238,7 +2273,7 @@ export interface Ratgeber {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -2252,7 +2287,14 @@ export interface Ratgeber {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -2381,7 +2423,7 @@ export interface Tutorials {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -2395,7 +2437,14 @@ export interface Tutorials {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -2485,7 +2534,7 @@ export interface Einsatzgebiete {
    */
   seo?: {
     /**
-     * Am besten höchstens 40 Zeichen, das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel.
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
      */
     titel?: string | null;
     /**
@@ -2499,7 +2548,14 @@ export interface Einsatzgebiete {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -3487,6 +3543,7 @@ export interface ProdukteSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -3539,6 +3596,7 @@ export interface KategorienSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -3650,6 +3708,7 @@ export interface FahrzeugmarkenSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -3885,6 +3944,7 @@ export interface SeitenSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -3936,6 +3996,7 @@ export interface LeistungsseitenSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -3994,6 +4055,7 @@ export interface RatgeberSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -4059,6 +4121,7 @@ export interface TutorialsSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -4112,6 +4175,7 @@ export interface EinsatzgebieteSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {

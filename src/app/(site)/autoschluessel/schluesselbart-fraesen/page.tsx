@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
 
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir fräsen den Bart Ihres Autoschlüssels nach Vorlage oder nach Fahrzeugdaten. Der Bart '
         + 'ist der metallene Teil mit den Einschnitten, der ins Schloss passt.',
-    alternates: { canonical: '/autoschluessel/schluesselbart-fraesen' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/schluesselbart-fraesen' }),
   };
 }
 

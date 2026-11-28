@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactElement } from 'react';
 
 import { getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint, KeyKind } from '@/lib/types';
 import { formatCents } from '@/lib/format';
 import { PROCESS_LABELS } from '@/lib/navigation';
@@ -47,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Autoschlüssel nachmachen, programmieren und reparieren in Wetzlar. Wir klären zuerst, '
         + 'was Ihr Fahrzeug braucht. Danach buchen Sie einen festen Termin.',
-    alternates: { canonical: '/autoschluessel' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel' }),
   };
 }
 

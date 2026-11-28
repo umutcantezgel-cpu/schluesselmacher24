@@ -162,6 +162,7 @@ type SeoGruppe = {
   beschreibung?: string | null;
   interneLinks?: { href: string; label: string }[] | null;
   noindex?: boolean | null;
+  canonical?: string | null;
   socialBild?: BildGruppe;
 } | null | undefined;
 
@@ -175,6 +176,7 @@ export function seoZuSeite(seo: SeoGruppe, fallbackTitel: string): SeoFields {
     result.socialImage = bildZuSeite(seo.socialBild, fallbackTitel);
   }
   if (seo?.noindex) result.noindex = true;
+  if (seo?.canonical) result.canonical = seo.canonical;
   return result;
 }
 
@@ -187,7 +189,7 @@ export function eigeneSeoZuSeite(seo: SeoGruppe): SeoFields | undefined {
   const links = seo?.interneLinks ?? [];
   const bild = seo?.socialBild;
   const mitBild = Boolean(bild?.motiv || (bild?.bild && typeof bild.bild !== 'number'));
-  if (!seo?.titel && !seo?.beschreibung && !seo?.noindex && !links.length && !mitBild) return undefined;
+  if (!seo?.titel && !seo?.beschreibung && !seo?.noindex && !seo?.canonical && !links.length && !mitBild) return undefined;
   return seoZuSeite(seo, '');
 }
 
@@ -197,6 +199,7 @@ export function seoZuPayload(seo: SeoFields) {
     beschreibung: seo.description,
     interneLinks: seo.internalLinks.map(({ href, label }) => ({ href, label })),
     noindex: seo.noindex ?? false,
+    canonical: seo.canonical ?? null,
     socialBild: bildZuPayload(seo.socialImage),
   };
 }

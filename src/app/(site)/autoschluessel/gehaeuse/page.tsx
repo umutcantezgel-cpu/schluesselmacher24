@@ -7,6 +7,7 @@ import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { ButtonLink } from '@/components/ui/button';
 import { getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getUmbauBeispiele } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { PasstDazu } from '@/components/seo/passt-dazu';
@@ -32,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       page?.seo.description
       ?? 'Neues Gehäuse für Ihren Funkschlüssel, die Elektronik bleibt, wenn sie hineinpasst. Senden Sie Fahrzeug, drei Fotos und Fahrzeugschein, wir nennen den Preis.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

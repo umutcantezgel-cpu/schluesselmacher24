@@ -734,3 +734,47 @@ describe('Varianten an Standardartikeln (B28-SHOP-01)', () => {
     expect(m.standardartikelZuSeite(gespeichert(halb, 1) as never).varianten).toBeUndefined();
   });
 });
+
+describe('Canonical in den SEO-Angaben (FA-SEO-01D)', () => {
+  const MIT = { title: 'Titel', description: 'Beschreibung', internalLinks: [], canonical: '/autoschluessel/nachmachen' };
+
+  it('hin und zurück: gesetzt bleibt gesetzt, leer fehlt ganz', () => {
+    expect(m.seoZuPayload(MIT).canonical).toBe('/autoschluessel/nachmachen');
+    expect(m.seoZuSeite(m.seoZuPayload(MIT), '')).toEqual(MIT);
+    const ohne = { title: 'Titel', description: '', internalLinks: [] };
+    expect(m.seoZuPayload(ohne).canonical).toBeNull();
+    expect(m.seoZuSeite(m.seoZuPayload(ohne), '')).toEqual(ohne);
+    expect('canonical' in m.seoZuSeite({ titel: 'T', canonical: null }, '')).toBe(false);
+  });
+
+  it('eigene Angaben (Kategorien, Marken): ein Canonical allein zählt als gepflegt', () => {
+    expect(m.eigeneSeoZuSeite({ canonical: '/ratgeber' })).toEqual({ title: '', description: '', internalLinks: [], canonical: '/ratgeber' });
+    expect(m.eigeneSeoZuSeite({ canonical: null })).toBeUndefined();
+  });
+
+  it('jede Sammlung mit SEO-Angaben trägt den Eintrag durch Seed und Lesen', async () => {
+    const [pages, guides, servicePages, cities, tutorials, codeLines, kategorien] = await Promise.all([
+      read('pages'),
+      read('guides'),
+      read('servicePages'),
+      read('cities'),
+      read('tutorials'),
+      read('codeLines'),
+      read('kategorien'),
+    ]);
+    const mit = <T extends { seo: object }>(x: T): T => ({ ...x, seo: { ...x.seo, canonical: '/ratgeber' } });
+    expect(m.seiteZuSeite(gespeichert(m.seiteZuPayload(mit(pages[0])), 1) as never).seo.canonical).toBe('/ratgeber');
+    expect(m.ratgeberZuSeite(gespeichert(m.ratgeberZuPayload(mit(guides[0])), 1) as never).seo.canonical).toBe('/ratgeber');
+    expect(m.leistungsseiteZuSeite(gespeichert(m.leistungsseiteZuPayload(mit(servicePages[0])), 1) as never).seo.canonical).toBe('/ratgeber');
+    expect(m.einsatzgebietZuSeite(gespeichert(m.einsatzgebietZuPayload(mit(cities[0])), 1) as never).seo.canonical).toBe('/ratgeber');
+    expect(m.codeLineZuSeite(gespeichert(m.codeLineZuPayload(mit(codeLines[0])), 1) as never).seo.canonical).toBe('/ratgeber');
+    const tutorial = gespeichert(m.tutorialZuPayload(mit(tutorials[0]) as never), 1);
+    expect(m.tutorialZuSeite(tutorial as never).seo.canonical).toBe('/ratgeber');
+    const kategorie = { ...kategorien[0], seo: { title: '', description: '', internalLinks: [], canonical: '/ratgeber' } };
+    expect(m.kategorieZuSeite(gespeichert(m.kategorieZuPayload(kategorie), 1) as never).seo?.canonical).toBe('/ratgeber');
+    // Kein Eintrag im Bestand bekommt einen Wert.
+    for (const liste of [pages, guides, servicePages, cities, tutorials, codeLines]) {
+      expect(liste.filter((x) => (x.seo as { canonical?: string }).canonical)).toEqual([]);
+    }
+  });
+});

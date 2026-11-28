@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { PageHeader } from '@/components/layout/page-header';
 import { getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 
 import { AnfrageFormular } from './anfrage-formular';
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       page?.seo.description
       ?? 'In fünf Schritten zum neuen Gehäuse: Fahrzeug, Tasten, Fotos von Schlüssel und Fahrzeugschein, Kontakt und Absenden. Mit der Anfrage entsteht noch kein Vertrag.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

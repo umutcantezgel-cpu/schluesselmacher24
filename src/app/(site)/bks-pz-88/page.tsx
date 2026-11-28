@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBksPz88, getCollection, getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import {
   PZ88_AUSFUEHRUNG,
   PZ88_GRENZEN,
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'BKS PZ 88 Schließzylinder in Messing vernickelt nach Ihren Maßen: jeder Zylinder mit eigener Schließung '
         + 'oder mehrere Türen mit einem gemeinsamen Schlüssel.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

@@ -31,12 +31,22 @@ import { ANFRAGE_FORMULAR, FORMULAR_KLASSEN, type FormularKlasse } from '@/lib/f
 import { GEWINNUNG_SEITEN } from '@/lib/partner/gewinnung';
 import { ZUTRITT_OBJEKTE } from '@/components/zutritt/objekte';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
+import { istZweitfassung, type CanonicalAngaben } from '@/lib/seo/kanonisch';
 import { tutorialsVerlinkt } from '@/lib/tutorials/erreichbar';
 import { tutorialIndexierbar, tutorialPfad } from '@/lib/tutorials/tutorials';
 import { getSiteUrl } from '@/lib/site-url';
 import type { CodeLine } from '@/lib/types';
 
 const siteUrl = getSiteUrl();
+
+/**
+ * Steht die Seite unter dieser Adresse in der Sitemap? Nicht mit „Nicht in Suchmaschinen aufnehmen“ und nicht als
+ * Zweitfassung, deren Canonical aus dem Admin auf eine andere Adresse zeigt (FA-SEO-01D). Dieselbe Regel wie
+ * `seoAdresse` in den Metadaten der Seite.
+ */
+function eigeneHauptadresse(seo: CanonicalAngaben, pfad: string): boolean {
+  return !seo?.noindex && !istZweitfassung(seo, pfad);
+}
 
 /**
  * Feste Seiten. Neue Routen hier ergänzen. Seiten mit noindex (Impressum,
@@ -163,24 +173,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const nichtLive = new Set(FORMULAR_KLASSEN.filter((klasse) => !live.has(KLASSE_RUBRIK[klasse])));
 
   const seitenStand = new Map(pages.map((page) => [page.route, page.updatedAt]));
+  // SEO-Angaben der Seitentexte je fester Seite: Haken und Canonical aus dem Admin gelten auch hier (FA-SEO-01D).
+  const seitenSeo = new Map(pages.map((page) => [page.route, page.seo]));
 
   const gesperrt = gesperrteKlassenSeiten(nichtLive);
-  const entries: MetadataRoute.Sitemap = [...STATIC_ROUTES.filter((route) => !gesperrt.has(route.path)), ...klassenSeiten(nichtLive)].map((route) => ({
-    url: `${siteUrl}${route.path}`,
-    ...geaendert(seitenStand.get(route.path.replace(/^\//, ''))),
-    changeFrequency: 'weekly',
-    priority: route.priority,
-  }));
+  const entries: MetadataRoute.Sitemap = [...STATIC_ROUTES.filter((route) => !gesperrt.has(route.path)), ...klassenSeiten(nichtLive)]
+    .filter((route) => eigeneHauptadresse(seitenSeo.get(route.path.replace(/^\//, '')), route.path || '/'))
+    .map((route) => ({
+      url: `${siteUrl}${route.path}`,
+      ...geaendert(seitenStand.get(route.path.replace(/^\//, ''))),
+      changeFrequency: 'weekly',
+      priority: route.priority,
+    }));
 
   // Eigene Inhaltsseiten des Betreibers (FA-KERN-05): nur, wenn „Nicht in Suchmaschinen aufnehmen“ aus ist.
   for (const page of pages) {
-    if (eigeneSeiteAdresse([page.route]) && !page.seo?.noindex) {
+    if (eigeneSeiteAdresse([page.route]) && eigeneHauptadresse(page.seo, `/${page.route}`)) {
       entries.push({ url: `${siteUrl}/${page.route}`, ...geaendert(page.updatedAt), changeFrequency: 'monthly', priority: 0.4 });
     }
   }
 
   for (const make of makes) {
-    if (markeIndexierbar(make)) {
+    if (markeIndexierbar(make) && !istZweitfassung(make.seo, `/autoschluessel/marken/${make.slug}`)) {
       entries.push({
         url: `${siteUrl}/autoschluessel/marken/${make.slug}`,
         ...geaendert(make.updatedAt),
@@ -201,7 +215,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Seiten mit noindex gehören nicht in die Sitemap — Beispiele nie.
   const indexierbareLinien = codeLines.filter(codelinieIndexierbar);
-  for (const line of indexierbareLinien) {
+  for (const line of indexierbareLinien.filter((l) => !istZweitfassung(l.seo, codelinienPfad(l)))) {
     entries.push({
       url: `${siteUrl}${codelinienPfad(line)}`,
       ...geaendert(line.updatedAt),
@@ -213,7 +227,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Unterkategorien aus den Daten und Hersteller: nur sichtbare mit mindestens einer indexierbaren Linie
   // (keine leeren Seiten, keine Beispiele); eigenes noindex der Kategorie gilt auch hier.
   for (const { kategorie, lines } of codeKategorien(kategorien, indexierbareLinien)) {
-    if (lines.length === 0 || kategorie.seo?.noindex) continue;
+    if (lines.length === 0 || !eigeneHauptadresse(kategorie.seo, kategoriePfad(kategorie.slug))) continue;
     entries.push({
       url: `${siteUrl}${kategoriePfad(kategorie.slug)}`,
       ...zuletzt(lines),
@@ -234,19 +248,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Artikellisten je Kategorie (FA-10-10, FA-10-11): dieselbe Regel wie die Seiten; ohne indexierbaren Artikel keine Adresse.
   const ersteArtikel = ersteArtikelKategorie(kategorien);
   const artikelSeite = pages.find((page) => page.route === 'artikel');
-  if (artikelDerKategorie(kategorien, echteArtikel, ersteArtikel?.id ?? '', true).length > 0 && !artikelSeite?.seo.noindex) {
+  if (artikelDerKategorie(kategorien, echteArtikel, ersteArtikel?.id ?? '', true).length > 0 && eigeneHauptadresse(artikelSeite?.seo, '/artikel')) {
     entries.push({ url: `${siteUrl}/artikel`, changeFrequency: 'weekly', priority: 0.7 });
   }
   for (const kategorie of artikelListenKategorien(kategorien)) {
-    if (kategorie.seo?.noindex || artikelDerKategorie(kategorien, echteArtikel, kategorie.id, false).length === 0) continue;
-    entries.push({ url: `${siteUrl}${artikelListePfad(kategorie, ersteArtikel?.id)}`, changeFrequency: 'weekly', priority: 0.6 });
+    const pfad = artikelListePfad(kategorie, ersteArtikel?.id);
+    if (!eigeneHauptadresse(kategorie.seo, pfad) || artikelDerKategorie(kategorien, echteArtikel, kategorie.id, false).length === 0) continue;
+    entries.push({ url: `${siteUrl}${pfad}`, changeFrequency: 'weekly', priority: 0.6 });
   }
   // Liste der Gehäuse und Ersatzteile (FA-SHOP-02B): nur mit mindestens einem indexierbaren Teil, wie die Seite.
   const teileSeite = pages.find((page) => page.route === 'autoschluessel/gehaeuse/teile');
-  if (fahrzeugteile(echteArtikel).length > 0 && !teileSeite?.seo.noindex) {
+  if (fahrzeugteile(echteArtikel).length > 0 && eigeneHauptadresse(teileSeite?.seo, '/autoschluessel/gehaeuse/teile')) {
     entries.push({ url: `${siteUrl}/autoschluessel/gehaeuse/teile`, changeFrequency: 'weekly', priority: 0.6 });
   }
-  for (const article of echteArtikel) {
+  for (const article of echteArtikel.filter((a) => !istZweitfassung(a.seo, artikelPfad(a.slug)))) {
     entries.push({
       url: `${siteUrl}${artikelPfad(article.slug)}`,
       changeFrequency: 'monthly',
@@ -254,7 +269,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  for (const page of servicePages.filter((p) => !p.seo.noindex)) {
+  for (const page of servicePages.filter((p) => eigeneHauptadresse(p.seo, `/${p.area}/${p.slug}`))) {
     entries.push({
       url: `${siteUrl}/${page.area}/${page.slug}`,
       changeFrequency: 'monthly',
@@ -262,7 +277,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  for (const guide of guides) {
+  // Ratgeber: „Nicht in Suchmaschinen aufnehmen“ wirkt auch hier (FA-SEO-01D; vorher stand jeder Ratgeber in der Sitemap).
+  for (const guide of guides.filter((g) => eigeneHauptadresse(g.seo, `/ratgeber/${g.slug}`))) {
     entries.push({
       url: `${siteUrl}/ratgeber/${guide.slug}`,
       ...geaendert(guide.updatedAt),
@@ -276,7 +292,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // (`tutorialIndexierbar`, dieselbe Regel wie das noindex der Seite).
   if (tutorialsVerlinkt() && tutorials.length > 0) {
     entries.push({ url: `${siteUrl}/tutorials`, ...geaendert(...tutorials.map((t) => t.updatedAt)), changeFrequency: 'monthly', priority: 0.5 });
-    for (const tutorial of tutorials.filter(tutorialIndexierbar)) {
+    for (const tutorial of tutorials.filter((t) => tutorialIndexierbar(t) && !istZweitfassung(t.seo, tutorialPfad(t)))) {
       entries.push({ url: `${siteUrl}${tutorialPfad(tutorial)}`, ...geaendert(tutorial.updatedAt), changeFrequency: 'monthly', priority: 0.5 });
     }
   }
@@ -292,7 +308,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     });
   }
-  for (const city of gebiete) {
+  for (const city of gebiete.filter((c) => !istZweitfassung(c.seo, `/standorte/${c.slug}`))) {
     entries.push({
       url: `${siteUrl}/standorte/${city.slug}`,
       ...geaendert(city.updatedAt),

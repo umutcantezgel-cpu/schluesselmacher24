@@ -13,6 +13,7 @@ import {
   versandartenFuer,
 } from '@/lib/artikel';
 import { getBauformen, getCollection, getFahrzeugkatalog, getKategorien, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { formatCents } from '@/lib/format';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import { PROCESS_LABELS } from '@/lib/navigation';
@@ -94,7 +95,7 @@ export async function generateMetadata(props: ArtikelSeiteProps): Promise<Metada
   return {
     title: article.seo.title || article.name,
     description: article.seo.description || kurztext(article.description),
-    alternates: { canonical: artikelPfad(article.slug) },
+    ...seoAdresse(article.seo, { canonical: artikelPfad(article.slug) }),
     // Beispielartikel und bewusst ausgeschlossene Artikel nicht in Suchmaschinen.
     ...(istIndexierbar(article) ? {} : { robots: { index: false, follow: true } }),
   };

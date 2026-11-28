@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { Alert } from '@/components/ui/alert';
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Vor Ort weisen Sie '
         + 'bitte nach, dass Sie über das Fahrzeug verfügen dürfen.',
-    alternates: { canonical: '/autoschluessel/fahrzeugoeffnung' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/fahrzeugoeffnung' }),
   };
 }
 

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 
 import { ANFRAGE_FORMULAR } from '@/lib/fahrzeuge/anfrage-klassen';
+import { seoAdresse } from '@/lib/seo/kanonisch';
+import { seoDerSeite } from '@/lib/seo/seiten-seo';
 import { EinstiegSeite, seitenMetadata, type EinstiegAbschnitt } from '@/components/fahrzeug-anfrage/einstieg';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { getPageContent, getRubrik } from '@/lib/data';
@@ -35,7 +37,7 @@ const ABSCHNITTE: EinstiegAbschnitt[] = [
 
 export async function generateMetadata(): Promise<Metadata> {
   // Eigene kanonische Adresse dieser Seite; noindex nach dem Schalter der Klasse (seitenMetadata).
-  return { ...(await seitenMetadata('fahrrad', 'einstieg')), alternates: { canonical: ANFRAGE_FORMULAR['fahrrad'].einstieg ?? undefined } };
+  return { ...(await seitenMetadata('fahrrad', 'einstieg')), ...seoAdresse(await seoDerSeite(ANFRAGE_FORMULAR['fahrrad'].einstieg), { canonical: ANFRAGE_FORMULAR['fahrrad'].einstieg }) };
 }
 
 /** Einstiegsseite Fahrradschlüssel (FA-KERN-02B). */

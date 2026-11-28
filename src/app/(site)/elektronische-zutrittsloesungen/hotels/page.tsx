@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { ObjektSeite } from '@/components/zutritt/objekt-seite';
 import { objektVon } from '@/components/zutritt/objekte';
 
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Elektronischer Zutritt für Hotels: Gästekarten für Zimmer und Sonderbereiche, eigene Rechte für Personal und '
         + 'Lieferanten. Mit BKS | hotel kostenlos anfragen.',
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 

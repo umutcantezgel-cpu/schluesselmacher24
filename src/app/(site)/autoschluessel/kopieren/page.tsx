@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { Alert } from '@/components/ui/alert';
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir kopieren den mechanischen Teil Ihres Autoschlüssels nach Vorlage. Der Kopie fehlt '
         + 'der Transponder, darum klären wir vorab, was in Ihrem Fall reicht.',
-    alternates: { canonical: '/autoschluessel/kopieren' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/kopieren' }),
   };
 }
 

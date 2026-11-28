@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { partnerwegAktiv } from '@/lib/auftragsweg';
 import { getCities, getCity, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { kontaktweg, kreisAnzeige, partnerbezug, werkstattAnschrift } from '@/lib/orte/ortsseiten';
 import { areaByKey } from '@/lib/navigation';
 import { enthaeltPlatzhalter, istPlatzhalter } from '@/lib/platzhalter';
@@ -39,7 +40,7 @@ export async function generateMetadata(props: {
   return {
     title: city.seo.title,
     description: city.seo.description,
-    alternates: { canonical: `/standorte/${city.slug}` },
+    ...seoAdresse(city.seo, { canonical: `/standorte/${city.slug}` }),
     // Ohne eigenen Text oder ohne Leistungsweg verspricht die Seite Unbelegtes: nicht in Suchmaschinen (FA-09-05).
     ...(stadtIndexierbar(city) ? {} : { robots: { index: false, follow: true } }),
   };

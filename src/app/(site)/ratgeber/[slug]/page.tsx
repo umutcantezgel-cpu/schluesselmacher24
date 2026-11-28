@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getGuide, getGuides } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { areaByKey } from '@/lib/navigation';
 import { ablaufAusText } from '@/lib/visual/motiv';
 import { ButtonLink } from '@/components/ui/button';
@@ -27,7 +28,7 @@ export async function generateMetadata(props: {
   return {
     title: guide.seo.title,
     description: guide.seo.description,
-    alternates: { canonical: `/ratgeber/${guide.slug}` },
+    ...seoAdresse(guide.seo, { canonical: `/ratgeber/${guide.slug}` }),
   };
 }
 

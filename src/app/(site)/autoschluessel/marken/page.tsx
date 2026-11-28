@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { kontakt } from '@/lib/rechtliches/firma';
 import type { KeyKind, VehicleMake } from '@/lib/types';
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Welche Schlüsselart hat Ihr Fahrzeug, und muss es zum Anlernen vor Ort sein? Das hängt '
         + 'von Marke, Modell und Baujahr ab. Hier finden Sie die gängigen Fahrzeuge.',
-    alternates: { canonical: '/autoschluessel/marken' },
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel/marken' }),
   };
 }
 

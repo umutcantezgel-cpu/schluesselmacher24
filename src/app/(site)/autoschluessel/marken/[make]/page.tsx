@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { KeyKind, VehicleMake } from '@/lib/types';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatNumber } from '@/lib/format';
@@ -54,7 +55,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   return {
     title: texte.metaTitel,
     description: texte.metaBeschreibung,
-    alternates: { canonical: `/autoschluessel/marken/${make.slug}` },
+    ...seoAdresse(make.seo, { canonical: `/autoschluessel/marken/${make.slug}` }),
     ...(markeIndexierbar(make) ? {} : { robots: { index: false, follow: true } }),
   };
 }

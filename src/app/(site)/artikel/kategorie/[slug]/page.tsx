@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 
 import { artikelAnfragePfad, artikelKategorieBeschreibung, artikelKategorieTitel, istIndexierbar, sortiereArtikel } from '@/lib/artikel';
 import { getCollection, getKategorien } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { HINWEIS_PRODUKTE_FOLGEN } from '@/lib/data/defaults/kategorien';
 import {
   ARTIKEL_PFAD,
@@ -75,7 +76,7 @@ export async function generateMetadata(props: ArtikelKategorieProps): Promise<Me
   return {
     title: kategorie.seo?.title || artikelKategorieTitel(kategorie.name),
     description: kategorie.seo?.description || artikelKategorieBeschreibung(kategorie.name, artikel.some(istBestellbar)),
-    alternates: { canonical: artikelListePfad(kategorie, ersteId) },
+    ...seoAdresse(kategorie.seo, { canonical: artikelListePfad(kategorie, ersteId) }),
     ...(indexierbar ? {} : { robots: { index: false, follow: true } }),
   };
 }

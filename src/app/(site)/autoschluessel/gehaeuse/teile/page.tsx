@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { artikelPfad, istIndexierbar } from '@/lib/artikel';
 import { getBauformen, getFahrzeugkatalog, getFahrzeugteile, getPageContent } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { FILTER_PARAMETER, filterAuswahl, filterGesetzt, type FahrzeugteilFilter } from '@/lib/data/fahrzeugteile';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -64,7 +65,7 @@ export async function generateMetadata(props: SeiteProps): Promise<Metadata> {
     title: page?.seo.title ?? TITEL,
     // Nur Beispielartikel: kein Versprechen einer Auswahl (R4).
     description: teile.some((t) => !t.example) ? page?.seo.description ?? BESCHREIBUNG : BESCHREIBUNG_LEER,
-    alternates: { canonical: TEILE_PFAD },
+    ...seoAdresse(page?.seo, { canonical: TEILE_PFAD }),
     ...(indexierbar ? {} : { robots: { index: false, follow: true } }),
   };
 }

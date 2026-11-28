@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getCodeLines, getGuides, getHersteller, getHubRubriken, getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { NAV_AREAS } from '@/lib/navigation';
 import { kontakt } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
       page?.seo.description
       ?? 'Wir fertigen Autoschlüssel in unserer Werkstatt in Wetzlar und liefern Schlüssel nach Code in '
         + 'ganz Deutschland. Wir planen auch Schließanlagen.',
-    alternates: { canonical: '/' },
+    ...seoAdresse(page?.seo, { canonical: '/' }),
   };
 }
 
