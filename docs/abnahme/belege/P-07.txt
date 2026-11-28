@@ -1,0 +1,40 @@
+Prüflauf P-07 (erfundene Testdaten)
+Sperrschließungen: Hersteller, Zylindertyp, Maße, Optionen, mehrere Positionen, Preis
+Zeit: 2026-11-28T21:39:10.181Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Konfigurator /gleichschliessende-zylinder/konfigurator | bestanden | HTTP 200
+ 2. Fehlerfall: Weiter ohne Hersteller | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 3. Hersteller BKS | bestanden
+ 4. Zylindertyp und Maße: Position 1 Doppelzylinder 30/35, Not- und Gefahrenfunktion | bestanden
+ 5. Mehrere Positionen: „Weitere Tür hinzufügen“, Position 2 Knaufzylinder 30/30, 2 Stück | bestanden | Maßfelder A 2, B 2
+ 6. Fehlerfall: 0 gemeinsame Schlüssel | bestanden | Eingabe 0 korrigiert auf 1
+ 7. „Zurück“ ohne Datenverlust („Schutz und Optionen“) | bestanden | 4 Eingaben unverändert (über „Spätere Erweiterung“ und zurück)
+ 8. Zusammenfassung mit Preis | bestanden | Preis 235,80 €; Zylinder zusammenstellen dann Gemeinsame Schlüssel dann Schutz und Optionen dann Spätere Erweiterung dann Prüfen und in den Warenkorb legen
+ 9. In den Warenkorb | bestanden
+10. Warenkorb zeigt die Position | bestanden | Zylinder
+11. Versandart wählen | bestanden | 235,80 € + 7,95 € = 243,75 €
+12. Kasse öffnen | bestanden
+13. Kontaktdaten und Anschrift eintragen, Bestätigungen setzen | bestanden
+14. Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst) | bestanden | SM24-B-2026-0005; Hinweis: Zahlung offen
+15. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+16. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 30, Status neu, Art bestellung, Bereich gleichschliessende-zylinder
+17. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-B-2026-0005
+18. Admin: Bestellung: Art, Status „Neu“, Zahlung offen | bestanden | bestellung/neu/Zahlung offen
+19. Admin: Bestellung: Gesamtbetrag wie in der Kasse | bestanden | Admin 243,75 €, Kasse 243,75 €
+20. Admin: Bestellung: Positionen | bestanden | [["Gleichschließende Zylinder",1,23580,"Hersteller (Ihre Wahl): BKS\nDoppelzylinder: 30 mm / 35 mm · Not- und Gefahrenfun"]]
+
+Gerät iPhone 13 (Profil, Chromium): 17 Schritte, 17 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 17 Schritte, 17 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 17 Schritte, 17 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

@@ -1,0 +1,32 @@
+Prüflauf P-08 (erfundene Testdaten)
+Schließanlagen: alle Fragepfade, Uploads, Zusammenfassung, Adminbericht
+Zeit: 2026-11-28T21:39:57.066Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Konfigurator /schliessanlagen/konfigurator | bestanden | HTTP 200, „Wer plant das Projekt?“
+ 2. Fehlerfall: Weiter ohne Objektart | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 3. „Zurück“ ohne Datenverlust („Nutzer und Rollen“) | bestanden | 5 Eingaben unverändert (über „Bestehende Anlage“ und zurück)
+ 4. Fehlerfall: falsche Datei als Grundriss | bestanden | Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie, bei Unterlagen, PDF-Dokumente.
+ 5. Alle Fragepfade bis „Zusammenfassung und Kontakt“ (mit bestehender Anlage, Rechten, Erweiterung, Hauptschlüssel) | bestanden | Wer plant das Projekt?:weiter dann Ihr Objekt:weiter dann Nutzer und Rollen:weiter dann Bestehende Anlage:weiter dann Erweiterung in der Zukunft:weiter dann Tür
+ 6. Zusammenfassung nennt die Angaben | bestanden | Haustür, Mieter
+ 7. Projekt absenden | bestanden | Vorgangsnummer SM24-P-2026-0001
+ 8. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 9. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 34, Status neu, Art projekt, Bereich schliessanlagen
+10. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-P-2026-0001
+11. Admin: Projekt: Art, Unterlagen, Angaben | bestanden | projekt; Dateien dokument/ohne Datei, grundriss/ohne Datei, grundriss/ohne Datei, objektfoto/ohne Datei
+12. Adminbericht: Vorgangsblatt (PDF/Druckansicht) aus dem Admin | bestanden | 2 Bedienelement(e)
+
+Gerät iPhone 13 (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

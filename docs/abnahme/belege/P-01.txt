@@ -1,0 +1,54 @@
+Prüflauf P-01 (erfundene Testdaten)
+Fahrzeuganfrage: Marke, Modell, Baujahr, Fahrzeugschein, drei Fotos, Text, Anzahlung, Termin, Bestätigung, Admin (seit 28.11.: Anfrage, Freigabe, Buchung)
+Zeit: 2026-11-28T21:33:33.485Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Seite /autoschluessel/anfrage öffnen | bestanden | HTTP 200, „Welches Fahrzeug haben Sie?“
+ 2. Fehlerfall: Weiter ohne Marke | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 3. Marke aus der Datenbank wählen (Volkswagen) | bestanden | nächster Schritt „Welches Modell fahren Sie?“
+ 4. Modell wählen (Golf) | bestanden | nächster Schritt „Baujahr oder Erstzulassung“
+ 5. Baujahr 2018 eintragen | bestanden
+ 6. „Zurück“ ohne Datenverlust (Fahrzeugdaten dann Baujahr dann weiter) | bestanden | zurück zu „Baujahr oder Erstzulassung“, Wert erhalten: ja, wieder vor zu „Weitere Fahrzeugdaten (freiwillig)“
+ 7. Fehlerfall: falsche Datei als Schlüsselfoto (Textdatei) | bestanden | Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie, bei Unterlagen, PDF-Dokumente.
+ 8. Drei Schlüsselfotos hochladen (Vorderseite, Rückseite, Spitze) | bestanden | gespeichert 3, Fehler 0
+ 9. Fahrzeugschein hochladen und Berechtigung bestätigen | bestanden | gespeichert 1, Berechtigung an
+10. Fehlerfall: ungültige E-Mail-Adresse | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+11. Bis zur Zusammenfassung „Kostenlos und unverbindlich anfragen“ | bestanden | Schritte: Weitere Fahrzeugdaten (freiwillig):weiter dann Welche Schlüsselart haben Sie?:weiter dann Wie viele funktionierende Schlüssel haben Sie noch?:weiter d
+12. Preis zur Orientierung sichtbar | bestanden | 249,00 €
+13. Kostenlos anfragen (Absenden) | bestanden | Vorgangsnummer SM24-A-2026-0001
+14. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+15. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 1, Status neu, Art anfrage, Bereich autoschluessel
+16. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-A-2026-0001
+17. Admin: Status „Neu“, Art Anfrage, Bereich Autoschlüssel | bestanden | neu/anfrage/autoschluessel
+18. Admin: Unterlagen: drei Schlüsselfotos und Fahrzeugschein zugeordnet | bestanden | schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein
+19. Admin: Angaben: Marke, Modell, Baujahr, Text, Kontakt | bestanden | Volkswagen, Golf, 2018, Text, E-Mail
+20. Admin: Terminbuchung freigeben (Gesamtpreis 349,00 €, Anzahlung Standard, Status „Freigegeben“) | bestanden | Anzahlung vorbelegt: leer; Erfolgreich aktualisiert.
+21. Admin: Freigabe gespeichert | bestanden | Status freigegeben, gesamt 34900, Anzahlung 4990, freigegeben am 2026-11-28T21:32:54.374Z
+22. Persönlicher Link aus der Mail-Attrappe der Testumgebung | bestanden | /autoschluessel/termin-buchen/1?t=…
+23. Falscher Link-Schlüssel | bestanden | HTTP 404
+24. Buchungsseite mit persönlichem Link | bestanden | HTTP 200; Titel ok
+25. Fehlerfall: Buchen ohne Termin und Zustimmungen | bestanden | Buchung nicht möglichBitte wählen Sie ein freies Zeitfenster aus.Ihre Angaben bleiben erhalten. Versuchen Sie es noch einmal oder rufen Sie uns an: 06441 805627
+26. Termin wählen | bestanden | 6 Zeiten, gewählt: 09:00 Uhr Dauer 1 Std.
+27. Zustimmungen setzen (Anzahlung, AGB/Widerruf, vorzeitiger Beginn) | bestanden | 3 an
+28. Zahlungspflichtig buchen (Zahlung über Attrappe: kein Zahlungsdienst) | bestanden | Vorgangsnummer SM24-T-2026-0001; Hinweis Zahlung offen
+29. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 2, Status neu, Art termin, Bereich autoschluessel
+30. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-T-2026-0001
+31. Admin: Termin mit Datum, Anzahlung 4990 Cent, Zahlung offen | bestanden | Art termin, Termin {"datum":"2026-12-07","uhrzeit":"09:00","dauerMinuten":60,"ort":"werkstatt"}, Zahlung anzahlung/4990/offen
+32. Admin: Unterlagen aus der Anfrage am Termin | bestanden | schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein
+33. Admin: Anfrage nennt den gebuchten Termin | bestanden | SM24-T-2026-0001
+
+Gerät iPhone 13 (Profil, Chromium): 15 Schritte, 15 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 15 Schritte, 15 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 15 Schritte, 15 bestanden.
+
+Hinweise der Testumgebung:
+- Ohne angebundenen Mailversand bildet die Freigabe im Admin keinen Link. Der Lauf bildet ihn wie die Freigabe-Mail über pflicht-link.ts (Mail-Attrappe); die echte Mail prüft ein Mensch.
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

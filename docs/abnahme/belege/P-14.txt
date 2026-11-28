@@ -1,0 +1,38 @@
+Prüflauf P-14 (erfundene Testdaten)
+Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante
+Zeit: 2026-11-28T21:44:39.637Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 2. Admin: Standardartikel mit zwei Varianten anlegen und veröffentlichen | bestanden | Artikel erfolgreich erstellt.; Artikelseite HTTP 200
+ 3. Admin-Liste zeigt die Varianten mit Preis | bestanden | 2 Varianten, ab 49,90 €
+ 4. Artikelseite öffnen | bestanden | HTTP 200
+ 5. Variante „DIN rechts“ wählen | bestanden | 54,90 €; PRUEF-V2
+ 6. Fehlerfall: Menge über der Höchstmenge (25 bei höchstens 20) | bestanden | Eingabe 25 dann 20; Knopf bedienbar;
+ 7. In den Warenkorb | bestanden
+ 8. Warenkorb zeigt die Position | bestanden | DIN rechts
+ 9. Versandart wählen | bestanden | 54,90 € + 4,95 € = 59,85 €
+10. Kasse öffnen | bestanden
+11. Fehlerfall: Bestellen ohne Pflichtangaben | bestanden | Meldung: Bitte geben Sie Ihren Vornamen an. | Bitte geben Sie Ihren Nachnamen an.
+12. Kontaktdaten und Anschrift eintragen, Bestätigungen setzen | bestanden
+13. Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst) | bestanden | SM24-B-2026-0009; Hinweis: Zahlung offen
+14. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 50, Status neu, Art bestellung, Bereich schluessel-nach-code
+15. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-B-2026-0009
+16. Admin: Bestellung: Art, Status „Neu“, Zahlung offen | bestanden | bestellung/neu/Zahlung offen
+17. Admin: Bestellung: Gesamtbetrag wie in der Kasse | bestanden | Admin 59,85 €, Kasse 59,85 €
+18. Admin: Bestellung: Positionen | bestanden | [["PRÜFARTIKEL Türgarnitur mit Varianten (erfunden) (DIN rechts)",5490,"Ausführung: DIN rechts · Artikelnummer PRUEF-V2"]]
+
+Gerät iPhone 13 (Profil, Chromium): 14 Schritte, 14 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 14 Schritte, 14 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 14 Schritte, 14 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

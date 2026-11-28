@@ -1,0 +1,40 @@
+Prüflauf P-03 (erfundene Testdaten)
+Schlüssel nach Code: Hersteller, Produkt, Code, Warenkorb, Zahlung, Bestätigung, Adminstatus
+Zeit: 2026-11-28T21:35:44.307Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 2. Admin: Code-Schlüssel anlegen und veröffentlichen (erfundener Prüfartikel) | bestanden | Artikel erfolgreich erstellt.; Seite HTTP 200
+ 3. Hersteller: Seite /schluessel-nach-code zeigt den Hersteller und den Artikel | bestanden | Hersteller ja, Links 1
+ 4. Produkt öffnen | bestanden | HTTP 200
+ 5. Fehlerfall: Code im falschen Format („ABC“) | bestanden | gesperrt; *
+ 6. Fehlerfall: kein Code | bestanden | gesperrt
+ 7. Code 0812, Stückzahl 2, in den Warenkorb | bestanden | Warenkorb im Browser gespeichert
+ 8. Warenkorb zeigt die Position | bestanden | PRÜFARTIKEL Briefkastenschlüssel
+ 9. Versandart wählen | bestanden | 17,00 € + 4,95 € = 21,95 €
+10. Kasse öffnen | bestanden
+11. Fehlerfall: Bestellen ohne Pflichtangaben | bestanden | Meldung: Bitte geben Sie Ihren Vornamen an. | Bitte geben Sie Ihren Nachnamen an.
+12. Kontaktdaten und Anschrift eintragen, Bestätigungen setzen | bestanden
+13. Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst) | bestanden | SM24-B-2026-0001; Hinweis: Zahlung offen
+14. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 14, Status neu, Art bestellung, Bereich schluessel-nach-code
+15. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-B-2026-0001
+16. Admin: Bestellung: Art, Status „Neu“, Zahlung offen | bestanden | bestellung/neu/Zahlung offen
+17. Admin: Bestellung: Gesamtbetrag wie in der Kasse | bestanden | Admin 21,95 €, Kasse 21,95 €
+18. Admin: Bestellung: Positionen | bestanden | [["PRÜFARTIKEL Briefkastenschlüssel nach Code (erfunden)",2,1700,"code-schluessel"]]
+19. Admin: Zahlung als bezahlt vermerken und Status „In Fertigung“ setzen (Testweg ohne Zahlungsdienst) | bestanden | Bezahlt gewählt; Erfolgreich aktualisiert.
+20. Adminstatus beim Kunden sichtbar (Bestellseite) | bestanden | Admin in-fertigung, Zahlung bezahlt; Kundenseite zeigt „In Anfertigung“, Zahlung „bezahlt“ sichtbar
+
+Gerät iPhone 13 (Profil, Chromium): 14 Schritte, 14 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 14 Schritte, 14 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 14 Schritte, 14 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

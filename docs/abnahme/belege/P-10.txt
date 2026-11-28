@@ -1,0 +1,32 @@
+Prüflauf P-10 (erfundene Testdaten)
+Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt
+Zeit: 2026-11-28T21:41:26.095Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Sicherheitscheck /sicherheitstechnik/sicherheitscheck | bestanden | HTTP 200
+ 2. Fehlerfall: Weiter ohne Objektart | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 3. „Zurück“ ohne Datenverlust („Zugänge und leicht erreichbare Fenster“) | bestanden | 2 Eingaben unverändert (über „Garage, Keller, Nebengebäude und Außenflächen“ und zurück)
+ 4. Fehlerfall: kein Schwerpunkt gewählt | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 5. Fehlerfall: falsche Datei als Objektfoto | bestanden | Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie, bei Unterlagen, PDF-Dokumente.
+ 6. Uploads: Objektfoto und Grundriss | bestanden | gespeichert 4
+ 7. Zusammenfassung mit Bedarf | bestanden | Um welches Objekt geht es? dann Zugänge und leicht erreichbare Fenster dann Garage, Keller, Nebengebäude und Außenflächen dann Vorhandene Kamera-, Alarm- oder S
+ 8. Anfrage absenden (Kontakt) | bestanden | Vorgangsnummer SM24-A-2026-0025
+ 9. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+10. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 42, Status neu, Art anfrage, Bereich sicherheitstechnik
+11. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-A-2026-0025
+12. Admin: Bedarf, Budget, Kontakt und Uploads im Vorgang | bestanden | objektfoto/ohne Datei, objektfoto/ohne Datei, grundriss/ohne Datei, grundriss/ohne Datei
+
+Gerät iPhone 13 (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

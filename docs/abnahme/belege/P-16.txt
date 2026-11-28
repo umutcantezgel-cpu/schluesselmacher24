@@ -1,0 +1,30 @@
+Prüflauf P-16 (erfundene Testdaten)
+ABUS Magtec endet als Anfrage (Preise nicht bestätigt)
+Zeit: 2026-11-28T21:46:21.251Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. /abus-magtec/einzelschliessung | bestanden | HTTP 200
+ 2. „Zurück“ ohne Datenverlust („Zylinder zusammenstellen“) | bestanden | 10 Eingaben unverändert (über „Übersicht prüfen“ und zurück)
+ 3. Übersicht ohne Warenkorb | bestanden | kein Warenkorb-Knopf;
+ 4. Fehlerfall: Anfrage ohne Kontakt | bestanden | gesperrt
+ 5. Fehlerfall: ungültige E-Mail-Adresse | bestanden | Meldung: Absenden nicht möglichEinige Angaben sind unvollständig oder ungültig. Bitte prüfen Sie das Formular.Ihre Angaben bleiben erhalten. Versuchen Sie es no
+ 6. Kostenlos anfragen | bestanden | Vorgangsnummer SM24-A-2026-0029
+ 7. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 8. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 58, Status neu, Art anfrage, Bereich gleichschliessende-zylinder
+ 9. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-A-2026-0029
+10. Admin: Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung | bestanden | anfrage; Positionen 0
+
+Gerät iPhone 13 (Profil, Chromium): 7 Schritte, 7 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 7 Schritte, 7 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 7 Schritte, 7 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.
