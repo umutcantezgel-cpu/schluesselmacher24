@@ -158,6 +158,10 @@ export class PayloadAdapter implements DataAdapter {
         const { totalDocs } = await payload.count({ collection: 'tutorials', trash: true, overrideAccess: true });
         return totalDocs ? [] : defaults.tutorials();
       }
+      // BKS PZ 88 (B28-PZ88-01): noch ohne eigenes Global (keine Schemaänderung); es gilt die Preisliste
+      // aus content/bks-pz88.json. Ein späteres Global liefert hier dieselbe Form.
+      case 'bksPz88':
+        return defaults.bksPz88();
     }
   }
 

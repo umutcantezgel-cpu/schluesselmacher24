@@ -10,6 +10,8 @@ import { submitOrder } from '@/lib/actions/orders';
 import { cartTotals, priceCylinderOrder, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
 import { zylinderZeilen } from '@/lib/cylinder-summary';
+import { PZ88_POSITION, aufstellungZeilen, preisAufstellung } from '@/lib/bks-pz88/kern';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
 import { aktionMelden } from '@/lib/statistik';
 import type {
@@ -40,6 +42,8 @@ export interface KasseFormularProps {
   codeLines: CodeLine[];
   standardArticles: StandardArticle[];
   catalog: CylinderCatalog;
+  /** Preisliste BKS PZ 88: Einzel- und Sperrschließung rechnen damit wie der Server. */
+  pz88: BksPz88Daten;
   /** Ist ein Zahlungsdienstleister angebunden? */
   paymentConfigured: boolean;
   /** Aus `onlineZahlarten()`; `null` ohne Online-Zahlung. */
@@ -99,6 +103,7 @@ export function KasseFormular({
   codeLines,
   standardArticles,
   catalog,
+  pz88,
   paymentConfigured,
   zahlarten,
   werkstatt,
@@ -167,9 +172,12 @@ export function KasseFormular({
             unitPriceCents: article ? unitPriceForCodeLine(article, qty) : item.unitPriceCents,
           };
         }
+        if (item.kind === 'bks-pz88') {
+          return { ...item, unitPriceCents: preisAufstellung(pz88, item.bestellung).summeCents };
+        }
         return { ...item, unitPriceCents: priceCylinderOrder(item.draft, catalog).totalCents };
       }),
-    [items, codeLines, standardArticles, catalog],
+    [items, codeLines, standardArticles, catalog, pz88],
   );
 
   // Schlüssel nach Code und Zylinder werden nach Kundenangaben gefertigt — nur dann ist der Hinweis nötig.
@@ -199,6 +207,14 @@ export function KasseFormular({
           label: article?.name ?? item.label,
           value: `${item.qty} Stück · ${formatCents(item.unitPriceCents * item.qty)}`,
         });
+      } else if (item.kind === 'bks-pz88') {
+        const aufstellung = preisAufstellung(pz88, item.bestellung);
+        artikel.push({
+          label: PZ88_POSITION[item.bestellung.weg].label,
+          value: `${aufstellung.zylinderAnzahl} Zylinder · ${formatCents(aufstellung.summeCents)}`,
+        });
+        // Alle Maße, Servicetypen und Schlüssel, wie sie festgeschrieben werden.
+        for (const zeile of aufstellungZeilen(aufstellung)) artikel.push({ label: zeile.label, value: zeile.value });
       } else {
         const breakdown = priceCylinderOrder(item.draft, catalog);
         artikel.push({
@@ -256,7 +272,7 @@ export function KasseFormular({
       { title: 'Summe', rows: summenZeilen },
       { title: 'Kontakt und Lieferanschrift', rows: anschrift },
     ];
-  }, [positionen, codeLines, standardArticles, catalog, summen, versandart, werte]);
+  }, [positionen, codeLines, standardArticles, catalog, pz88, summen, versandart, werte]);
 
   async function absenden(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -5,6 +5,8 @@
    bewusst Daten und stehen nirgends fest im Quellcode.
    ========================================================================== */
 
+import type { Pz88Bestellung } from './bks-pz88/typen';
+
 /* ---------- Gemeinsame Bausteine ---------------------------------------- */
 
 /** Ein Bildplatz, der bewusst leer bleibt, bis ein echtes Motiv vorliegt. */
@@ -827,6 +829,18 @@ export type CartItem =
       note?: string;
     }
   | {
+      /**
+       * BKS PZ 88 (Paket B28-PZ88-01): Einzel- oder Sperrschließung aus den eigenen Konfiguratoren. Der
+       * Server prüft und berechnet alles neu; festgeschrieben wird sie als `zylinder-schliessung`.
+       */
+      kind: 'bks-pz88';
+      uid: string;
+      bestellung: Pz88Bestellung;
+      unitPriceCents: number;
+      qty: 1;
+      note?: string;
+    }
+  | {
       /** Standardartikel aus dem Shop (`/artikel`). */
       kind: 'standard';
       uid: string;
@@ -1130,7 +1144,11 @@ export interface TimelineEntry {
  * Bestellen kopiert — spätere Änderungen am Artikel ändern alte Bestellungen nicht.
  */
 export interface OrderLine {
-  kind: CartItem['kind'];
+  /**
+   * Art der festgeschriebenen Position. BKS PZ 88 wird als `zylinder-schliessung` festgeschrieben
+   * (Anfertigung nach Kundenangaben), damit die Auswahl im Backend ohne Migration gleich bleibt.
+   */
+  kind: Exclude<CartItem['kind'], 'bks-pz88'>;
   /** Kennung des Artikels zum Zeitpunkt der Bestellung, z. B. "ms-01". */
   productId: string;
   label: string;

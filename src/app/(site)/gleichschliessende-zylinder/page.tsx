@@ -19,6 +19,7 @@ import { InfoTip } from '@/components/ui/info-tip';
 import { PageHeader } from '@/components/layout/page-header';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
+import { Pz88Wege } from '@/components/bks-pz88/wege';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { BereichIcon } from '@/components/visual/bereich-icon';
@@ -215,6 +216,24 @@ export default async function CylinderOverviewPage() {
           ))}
         </dl>
       </PageHeader>
+
+      {/* BKS PZ 88 (Paket B28-PZ88-01): die zwei eigenen Bestellwege deutlich oben. Der Konfigurator dieser Seite
+          und alle Abschnitte darunter bleiben unverändert. */}
+      <Section id="bks-pz-88" tone="muted" tight>
+        <SectionHeading
+          eyebrow="BKS PZ 88"
+          title="BKS PZ 88: zwei eigene Bestellwege"
+          lead="Schließzylinder BKS PZ 88 in Messing vernickelt, ohne Sicherungskarte, nach Ihren Maßen: als Einzelschließung mit eigenem Schlüssel je Zylinder oder als Sperrschließung mit einem Schlüssel je Gruppe."
+        />
+        <Pz88Wege className="mt-8" />
+        <Link
+          href="/bks-pz-88"
+          className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+        >
+          Alles zu BKS PZ 88: Ausführungen, Messhilfe und Preise
+          <GlyphPfeilRechts size={16} className="transition-transform duration-quick zeiger:group-hover:translate-x-1" />
+        </Link>
+      </Section>
 
       {/* 01 Grundprinzip: Text links, Schließplan rechts */}
       <Section tight>

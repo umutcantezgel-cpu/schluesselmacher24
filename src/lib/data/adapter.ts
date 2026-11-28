@@ -21,6 +21,7 @@ import type {
   UmbauBeispiel,
   Tutorial,
 } from '@/lib/types';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 
 /**
  * Sammlungen, die im Backend gepflegt werden.
@@ -55,6 +56,8 @@ export interface Collections {
   umbauBeispiele: UmbauBeispiel[];
   /** Tutorials (FA-INHALT-01), auch unveröffentlichte; die Seite zeigt nur veröffentlichte. */
   tutorials: Tutorial[];
+  /** BKS PZ 88: Preisregeln und Ausführungen der Preisliste (Paket B28-PZ88-01). */
+  bksPz88: BksPz88Daten;
 }
 
 export type CollectionName = keyof Collections;

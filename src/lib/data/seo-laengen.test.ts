@@ -180,6 +180,10 @@ const SEITEN_MIT_RUECKFALL = [
   'elektronische-zutrittsloesungen/konfigurator',
   'gleichschliessende-zylinder',
   'gleichschliessende-zylinder/konfigurator',
+  // BKS PZ 88 (B28-PZ88-01): ohne Eintrag in content/seo.json, es gelten die Längenregeln.
+  'bks-pz-88',
+  'bks-pz-88/einzelschliessung',
+  'bks-pz-88/sperrschliessung',
 ];
 
 function rueckfaelleAusQuelltext(route: string) {

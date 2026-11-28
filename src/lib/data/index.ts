@@ -32,6 +32,8 @@ import type {
   UmbauEinsatz,
 } from '@/lib/types';
 import { mitDatenbank } from '@/lib/umgebung';
+import { ladeBksPz88 } from '@/lib/bks-pz88/laden';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import type { Vorgaenge } from '@/payload-types';
 
 export type { CollectionName, Collections, DataAdapter, VorgangsAenderung };
@@ -65,6 +67,14 @@ export async function getCollection<K extends CollectionName>(name: K): Promise<
 
 export async function getSettings() {
   return getCollection('settings');
+}
+
+/**
+ * BKS PZ 88 (Paket B28-PZ88-01): Preisregeln, Ausführungen und Hinweise der Preisliste, geprüft und
+ * typisiert. Seiten, Warenkorb, Kasse und Bestellprüfung lesen nur hierüber.
+ */
+export async function getBksPz88(): Promise<BksPz88Daten> {
+  return ladeBksPz88(await getCollection('bksPz88'));
 }
 
 export async function getVehicleMakes() {

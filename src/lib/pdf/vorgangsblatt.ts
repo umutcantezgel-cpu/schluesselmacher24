@@ -7,7 +7,7 @@
 
 import { auftragswegZeilen } from '../auftragsweg';
 import { istEinsendung } from '../einsenden/vorgang';
-import { KATEGORIE_LABEL, POSITION_LABEL } from '../druckansichten';
+import { KATEGORIE_LABEL, positionArt } from '../druckansichten';
 import { fahrzeugklasseText } from '../fahrzeuge/anfrage-klassen';
 import { formatCents, formatDate, formatDateTime, formatDuration } from '../format';
 import { ART_LABEL, BEREICH_LABEL, UMFANG_LABEL, ZAHLUNG_LABEL } from '../mail/vorlagen/gemeinsam';
@@ -181,16 +181,19 @@ export function vorgangsblattInhalt({ vorgang, firma, bilder = [], jetzt = new D
   }
 
   if (vorgang.lines?.length) {
+    // BKS PZ 88 (B28-PZ88-01): Die Angaben je Gruppe und Zylinder sind zu lang für die schmale Spalte. Sie
+    // stehen vollständig in einem eigenen Abschnitt unter der Tabelle, Zeile für Zeile über Seiten hinweg.
+    const eigenerAbschnitt = (line: { productId: string }) => (line.productId ?? '').startsWith('bks-pz88-');
     abschnitte.push({
       titel: 'Positionen',
       tabelle: {
         kopf: ['Menge', 'Artikel', 'Angaben', 'Einzelpreis', 'Summe'],
         breiten: [0.1, 0.34, 0.26, 0.15, 0.15],
         rechts: [0, 3, 4],
-        zeilen: vorgang.lines.map((line) => [
+        zeilen: vorgang.lines.map((line, index) => [
           String(line.qty),
-          `${line.label}\n${POSITION_LABEL[line.kind] ?? ''}`.trim(),
-          line.details ?? '',
+          `${line.label}\n${positionArt(line)}`.trim(),
+          eigenerAbschnitt(line) ? `Vollständig unter „Angaben zu Position ${index + 1}“` : (line.details ?? ''),
           formatCents(line.unitPriceCents),
           formatCents(line.totalCents),
         ]),
@@ -201,6 +204,16 @@ export function vorgangsblattInhalt({ vorgang, firma, bilder = [], jetzt = new D
             ]
           : undefined,
       },
+    });
+    vorgang.lines.forEach((line, index) => {
+      if (!eigenerAbschnitt(line) || !line.details) return;
+      abschnitte.push({
+        titel: `Angaben zu Position ${index + 1}: ${line.label}`,
+        zeilen: line.details.split('\n').map((text) => {
+          const trenner = text.indexOf(': ');
+          return trenner > 0 ? { name: text.slice(0, trenner), wert: text.slice(trenner + 2) } : { name: '', wert: text };
+        }),
+      });
     });
   }
 

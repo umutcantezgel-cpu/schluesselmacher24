@@ -16,6 +16,7 @@ export const VORHANDENE_ROUTEN: readonly string[] = [
   'autoschluessel',
   'beratung',
   'bestellung',
+  'bks-pz-88',
   'e-scooter',
   'elektronische-zutrittsloesungen',
   'fahrradschluessel',

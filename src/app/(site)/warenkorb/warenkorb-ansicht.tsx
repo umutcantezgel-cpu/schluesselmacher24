@@ -12,6 +12,8 @@ import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { VERFUEGBARKEIT_LABEL, verfuegbarkeitVon } from '@/lib/data/shop';
 import { artikelAnfragePfad } from '@/lib/artikel';
+import { PZ88_POSITION, aufstellungZeilen, bestellungProblem, preisAufstellung, type Pz88Aufstellung } from '@/lib/bks-pz88/kern';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import type {
   Cart,
@@ -42,6 +44,8 @@ export interface WarenkorbAnsichtProps {
   codeLines: CodeLine[];
   standardArticles: StandardArticle[];
   catalog: CylinderCatalog;
+  /** Preisliste BKS PZ 88: Positionen der Einzel- und Sperrschließung rechnen damit wie die Kasse. */
+  pz88: BksPz88Daten;
   /** Abholort bei der Versandart „Abholung“ — ohne gepflegten Standort entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
 }
@@ -52,10 +56,12 @@ const ABHOLUNG = 'abholung';
 type CodePosition = Extract<CartItem, { kind: 'code-schluessel' }>;
 type ZylinderPosition = Extract<CartItem, { kind: 'zylinder-schliessung' }>;
 type StandardPosition = Extract<CartItem, { kind: 'standard' }>;
+type Pz88Position = Extract<CartItem, { kind: 'bks-pz88' }>;
 
 type Position =
   | { art: 'code'; item: CodePosition; line: CodeLine | null }
   | { art: 'zylinder'; item: ZylinderPosition; breakdown: CylinderPriceBreakdown }
+  | { art: 'pz88'; item: Pz88Position; aufstellung: Pz88Aufstellung; problem: string | null }
   | { art: 'standard'; item: StandardPosition; article: StandardArticle | null };
 
 /** Versandarten, die zu allen Produktklassen im Warenkorb passen. */
@@ -106,7 +112,7 @@ function staffelHinweis(line: CodeLine): string | null {
   return `Einzelpreis ${formatCents(line.priceCents)} je Stück, ${stufen.join(', ')}.`;
 }
 
-export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, werkstatt }: WarenkorbAnsichtProps) {
+export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, werkstatt }: WarenkorbAnsichtProps) {
   const items = useCartStore((state) => state.items);
   const shippingOptionId = useCartStore((state) => state.shippingOptionId);
   const updateQty = useCartStore((state) => state.updateQty);
@@ -138,6 +144,16 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
             article,
           };
         }
+        if (item.kind === 'bks-pz88') {
+          // Preis wie beim Absenden aus der Preisliste; eine nicht mehr bestellbare Position ist gesperrt.
+          const aufstellung = preisAufstellung(pz88, item.bestellung);
+          return {
+            art: 'pz88',
+            item: { ...item, unitPriceCents: aufstellung.summeCents },
+            aufstellung,
+            problem: bestellungProblem(pz88, item.bestellung),
+          };
+        }
         const breakdown = priceCylinderOrder(item.draft, catalog);
         return {
           art: 'zylinder',
@@ -145,7 +161,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           breakdown,
         };
       }),
-    [items, codeLines, standardArticles, catalog],
+    [items, codeLines, standardArticles, catalog, pz88],
   );
 
   const versandarten = useMemo(() => passendeVersandarten(items, shipping), [items, shipping]);
@@ -168,7 +184,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
   const nichtVerfuegbar = positionen.some(
     (position) =>
       (position.art === 'code' && (!position.line || !position.line.active || verfuegbarkeitVon(position.line) !== 'lieferbar'))
-      || (position.art === 'standard' && (!position.article || position.article.example || verfuegbarkeitVon(position.article) !== 'lieferbar')),
+      || (position.art === 'standard' && (!position.article || position.article.example || verfuegbarkeitVon(position.article) !== 'lieferbar'))
+      || (position.art === 'pz88' && position.problem !== null),
   );
 
   if (!geladen) {
@@ -364,6 +381,10 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                     </Button>
                   </div>
                 </div>
+              </li>
+            ) : position.art === 'pz88' ? (
+              <li key={position.item.uid} className="border-b border-border py-6">
+                <Pz88PositionKarte position={position} onRemove={() => entfernen(position.item.uid)} />
               </li>
             ) : position.art === 'standard' ? (
               <li key={position.item.uid} className="border-b border-border py-6">
@@ -630,6 +651,80 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
             </Button>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Position BKS PZ 88 (Paket B28-PZ88-01): Einzel- oder Sperrschließung mit allen Zylindern, Maßen,
+ * Servicetypen und Schlüsseln. Stückzahl 1 für die ganze Zusammenstellung, wie beim Zylinder-Konfigurator.
+ */
+function Pz88PositionKarte({ position, onRemove }: { position: Extract<Position, { art: 'pz88' }>; onRemove: () => void }) {
+  const { item, aufstellung, problem } = position;
+  const weg = PZ88_POSITION[item.bestellung.weg];
+  const gruppen = item.bestellung.weg === 'sperr' ? item.bestellung.gruppen.length : 0;
+  return (
+    <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
+      <div className="hidden sm:col-span-2 sm:block">
+        {/* Bildplatz mit Motivbeschreibung (R7): kein Foto, das ein echtes Produkt vortäuscht. */}
+        <KompaktBild slot={{ motif: 'Produktfoto: BKS PZ 88 Schließzylinder mit Schlüsseln', ratio: '1/1' }} />
+      </div>
+
+      <div className="min-w-0 sm:col-span-7 sm:col-start-3">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <h3 className="text-title-sm font-semibold text-foreground">{weg.label}</h3>
+          <Badge tone="outline">Zusammenstellung</Badge>
+        </div>
+
+        <p className="mt-1 text-small text-foreground-muted">
+          {aufstellung.zylinderAnzahl} Zylinder ·{' '}
+          {item.bestellung.weg === 'einzel'
+            ? 'jeder mit eigener Schließung'
+            : gruppen === 1
+              ? 'eine Schließgruppe'
+              : `${gruppen} getrennte Schließgruppen`}{' '}
+          · {aufstellung.schluesselGesamt} Schlüssel
+        </p>
+
+        <dl className="mt-3 divide-y divide-border border-y border-border">
+          {aufstellungZeilen(aufstellung).map((zeile, index) => (
+            <div key={`${zeile.label}-${index}`} className="grid gap-0.5 py-2 sm:grid-cols-12 sm:gap-x-gutter">
+              <dt className="text-small font-semibold text-foreground-muted sm:col-span-4">{zeile.label}</dt>
+              <dd className="text-small text-foreground sm:col-span-8">{zeile.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {problem && (
+          <p className="mt-3 text-small font-semibold text-danger" role="note">
+            Diese Zusammenstellung ist so nicht bestellbar: {problem} Bitte entfernen Sie die Position und stellen Sie
+            sie im Konfigurator neu zusammen.
+          </p>
+        )}
+
+        <p className="mt-3 text-small text-foreground-muted">
+          Stückzahl 1 für die ganze Zusammenstellung. Ändern: Position entfernen und im Konfigurator neu
+          zusammenstellen.
+        </p>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Button variant="ghost" onClick={onRemove} className="px-0">
+            <GlyphPapierkorb size={16} />
+            Position entfernen
+            <span className="sr-only">: {weg.label}</span>
+          </Button>
+          <Link
+            href={weg.konfigurator}
+            className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+          >
+            Zum Konfigurator
+          </Link>
+        </div>
+      </div>
+
+      <div className="font-mono text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
+        {formatCents(item.unitPriceCents)}
       </div>
     </div>
   );

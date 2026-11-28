@@ -70,6 +70,10 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   { path: '/schluessel-nach-code', priority: 0.8 },
   { path: '/gleichschliessende-zylinder', priority: 0.8 },
   { path: '/gleichschliessende-zylinder/konfigurator', priority: 0.7 },
+  // BKS PZ 88 (B28-PZ88-01): Übersicht und die zwei Bestellwege.
+  { path: '/bks-pz-88', priority: 0.7 },
+  { path: '/bks-pz-88/einzelschliessung', priority: 0.6 },
+  { path: '/bks-pz-88/sperrschliessung', priority: 0.6 },
   { path: '/schliessanlagen', priority: 0.8 },
   { path: '/schliessanlagen/konfigurator', priority: 0.7 },
   { path: '/schliessanlagen/konfigurator/schliessplan', priority: 0.7 },

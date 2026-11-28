@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCodeLines, getCollection, getSettings } from '@/lib/data';
+import { getBksPz88, getCodeLines, getCollection, getSettings } from '@/lib/data';
 import { PageHeader } from '@/components/layout/page-header';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -27,11 +27,12 @@ const WEITERE_SEITEN = [
 export default async function WarenkorbPage() {
   // Die Positionen liegen im Browser; hier kommen nur die Stammdaten dazu,
   // damit im Warenkorb dieselben Preise wie beim Absenden gelten.
-  const [settings, codeLines, standardArticles, catalog] = await Promise.all([
+  const [settings, codeLines, standardArticles, catalog, pz88] = await Promise.all([
     getSettings(),
     getCodeLines(false),
     getCollection('standardArticles'),
     getCollection('cylinderCatalog'),
+    getBksPz88(),
   ]);
 
   return (
@@ -52,6 +53,7 @@ export default async function WarenkorbPage() {
             codeLines={codeLines}
             standardArticles={standardArticles}
             catalog={catalog}
+            pz88={pz88}
             werkstatt={werkstattAngaben(settings.company)}
           />
 

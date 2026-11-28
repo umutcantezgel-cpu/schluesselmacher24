@@ -39,6 +39,15 @@ export const POSITION_LABEL: Record<OrderLine['kind'], string> = {
   standard: 'Standardartikel',
 };
 
+/**
+ * Art einer Position zum Anzeigen. BKS PZ 88 wird als Zylinder-Schließung festgeschrieben (keine neue
+ * Auswahl im Backend), ist aber keine gleichschließende Zusammenstellung: Sie bekommt einen eigenen Namen,
+ * damit die Werkstatt Einzel- und Sperrschließung nicht verwechselt (Paket B28-PZ88-01).
+ */
+export function positionArt(line: Pick<OrderLine, 'kind' | 'productId'>): string {
+  return (line.productId ?? '').startsWith('bks-pz88-') ? 'Schließzylinder BKS PZ 88 nach Maß' : (POSITION_LABEL[line.kind] ?? '');
+}
+
 /** Text maskieren, Zeilenumbrüche erhalten. */
 function t(wert: string | number | undefined | null): string {
   return escapeHtml(String(wert ?? '')).replace(/\r?\n/g, '<br>');
@@ -156,7 +165,7 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
     const zeilen = vorgang.lines
       .map(
         (line) =>
-          `<tr><td class="zahl">${t(line.qty)}</td><td>${t(line.label)}<br><span class="leise">${t(POSITION_LABEL[line.kind])}</span></td>`
+          `<tr><td class="zahl">${t(line.qty)}</td><td>${t(line.label)}<br><span class="leise">${t(positionArt(line))}</span></td>`
           + `<td class="code">${t(line.details)}</td><td class="zahl">${t(formatCents(line.unitPriceCents))}</td>`
           + `<td class="zahl">${t(formatCents(line.totalCents))}</td></tr>`,
       )
@@ -266,6 +275,8 @@ export interface Produktionsposition {
   bezahltAm?: string;
   kunde: string;
   art: OrderLine['kind'];
+  /** Art zum Anzeigen (`positionArt`). */
+  artLabel: string;
   artikel: string;
   /** Code bzw. Zylinder, Maße, Funktionen und Schlüssel. */
   angaben: string;
@@ -307,6 +318,7 @@ export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsp
         bezahltAm: vorgang.payment?.paidAt,
         kunde: [name(vorgang), vorgang.contact.company].filter(Boolean).join(' · '),
         art: line.kind,
+        artLabel: positionArt(line),
         artikel: line.label,
         angaben: line.details,
         stueck: line.qty,
@@ -341,7 +353,7 @@ export function produktionslisteHtml({ vorgaenge, nonce, jetzt = new Date(), vor
           const nummer = vorgangLink ? `<a href="${escapeHtml(vorgangLink(p.vorgangId))}">${t(p.nummer)}</a>` : t(p.nummer);
           return (
             `<tr><td>${nummer}${p.bezahltAm ? `<br><span class="leise">bezahlt ${t(formatDateTime(p.bezahltAm))}</span>` : ''}</td>`
-            + `<td>${t(p.kunde)}</td><td>${t(p.artikel)}<br><span class="leise">${t(POSITION_LABEL[p.art])}</span></td>`
+            + `<td>${t(p.kunde)}</td><td>${t(p.artikel)}<br><span class="leise">${t(p.artLabel)}</span></td>`
             + `<td class="code">${t(p.angaben)}</td><td class="zahl">${t(p.stueck)}</td>`
             + `<td>${p.hinweise.map(t).join('<br>')}</td><td>${t(STATUS_LABEL[p.status])}</td><td>☐</td></tr>`
           );

@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import type { Pz88Bestellung } from '@/lib/bks-pz88/typen';
 import type { CartItem, CylinderOrderDraft, ProductClass, UploadRef } from '@/lib/types';
 
 interface CartState {
@@ -17,6 +18,8 @@ interface CartState {
     note?: string;
   }) => void;
   addCylinderOrder: (draft: CylinderOrderDraft, unitPriceCents: number, note?: string) => void;
+  /** BKS PZ 88: Einzel- oder Sperrschließung als eine Position (Paket B28-PZ88-01). */
+  addPz88: (bestellung: Pz88Bestellung, unitPriceCents: number) => void;
   addStandard: (input: {
     productId: string;
     label: string;
@@ -37,7 +40,7 @@ function nextUid(prefix: string): string {
   return `${prefix}-${counter}-${Math.round(performance.now())}`;
 }
 
-/** Warenkorb für „Direkt kaufen“ — Code-Schlüssel, Zylinder-Schließungen und Standardartikel. */
+/** Warenkorb für „Direkt kaufen“ — Code-Schlüssel, Zylinder-Schließungen (auch BKS PZ 88) und Standardartikel. */
 export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
@@ -82,6 +85,11 @@ export const useCartStore = create<CartState>()(
             ...state.items,
             { kind: 'zylinder-schliessung', uid: nextUid('zs'), draft, unitPriceCents, qty: 1, note },
           ],
+        })),
+
+      addPz88: (bestellung, unitPriceCents) =>
+        set((state) => ({
+          items: [...state.items, { kind: 'bks-pz88', uid: nextUid('pz'), bestellung, unitPriceCents, qty: 1 }],
         })),
 
       addStandard: ({ productId, label, shippingClass, qty, unitPriceCents }) =>

@@ -16,6 +16,7 @@ import { kategorien } from './kategorien';
 import { hersteller } from './hersteller';
 import { bauformen, umbauBeispiele } from './fahrzeugteile';
 import { tutorials } from './tutorials';
+import { bksPz88 } from './bks-pz88';
 
 function records(): BusinessRecord[] {
   return [];
@@ -47,6 +48,7 @@ export const defaults: { [K in CollectionName]: () => Collections[K] } = {
   bauformen,
   umbauBeispiele,
   tutorials,
+  bksPz88,
 };
 
 export { codeLineFamilies } from './code-lines';

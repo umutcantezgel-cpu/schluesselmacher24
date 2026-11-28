@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCodeLines, getCollection, getSettings } from '@/lib/data';
+import { getBksPz88, getCodeLines, getCollection, getSettings } from '@/lib/data';
 import { paymentStatus } from '@/lib/integrations';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { cn } from '@/lib/cn';
@@ -59,11 +59,12 @@ function RechtlicheLinks({ seite = false }: { seite?: boolean }) {
 }
 
 export default async function KassePage() {
-  const [settings, codeLines, standardArticles, catalog] = await Promise.all([
+  const [settings, codeLines, standardArticles, catalog, pz88] = await Promise.all([
     getSettings(),
     getCodeLines(false),
     getCollection('standardArticles'),
     getCollection('cylinderCatalog'),
+    getBksPz88(),
   ]);
 
   // Ohne angebundenen Zahlungsdienstleister wird die Bestellung mit dem
@@ -92,6 +93,7 @@ export default async function KassePage() {
           codeLines={codeLines}
           standardArticles={standardArticles}
           catalog={catalog}
+          pz88={pz88}
           paymentConfigured={zahlung.configured}
           zahlarten={onlineZahlarten()}
           werkstatt={werkstattAngaben(settings.company)}

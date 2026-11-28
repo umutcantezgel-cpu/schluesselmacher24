@@ -4,7 +4,9 @@ import { z } from 'zod';
 
 import { UPLOAD_KATEGORIEN } from '@/lib/server/datei-pruefung';
 
-import { getCollection, getSettings } from '@/lib/data';
+import { getBksPz88, getCollection, getSettings } from '@/lib/data';
+import { PZ88_POSITION, aufstellungZeilen, bereinigteBestellung, bestellDetails, bestellungProblem, preisAufstellung } from '@/lib/bks-pz88/kern';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { codePasst } from '@/lib/code-pattern';
 import { verfuegbarkeitVon } from '@/lib/data/shop';
 import { validateCylinderDraft } from '@/lib/cylinder-rules';
@@ -68,6 +70,39 @@ const uploadRefSchema = z.object({
   uploadedAt: z.string().max(40),
 });
 
+/**
+ * BKS PZ 88 (Paket B28-PZ88-01): nur die Form. Ausführung, Maße, Stückzahlen, Schlüssel und Grenzen
+ * prüft der Fachkern mit verständlichen Meldungen; die Obergrenzen hier liegen deshalb darüber.
+ */
+const pz88ZylinderSchema = z.object({
+  uid: z.string().max(80),
+  ausfuehrung: z.string().max(80),
+  aussenMm: z.number().int().min(1).max(400),
+  innenMm: z.number().int().min(1).max(400).optional(),
+  tuer: z.string().max(200).optional(),
+  menge: z.number().int().min(1).max(999),
+});
+
+const pz88BestellungSchema = z.discriminatedUnion('weg', [
+  z.object({
+    weg: z.literal('einzel'),
+    zylinder: z.array(pz88ZylinderSchema.extend({ schluessel: z.number().int().min(0).max(999) })).max(100),
+  }),
+  z.object({
+    weg: z.literal('sperr'),
+    gruppen: z
+      .array(
+        z.object({
+          uid: z.string().max(80),
+          name: z.string().max(200),
+          schluessel: z.number().int().min(0).max(999),
+          zylinder: z.array(pz88ZylinderSchema).max(100),
+        }),
+      )
+      .max(50),
+  }),
+]);
+
 const cartItemSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('code-schluessel'),
@@ -105,6 +140,14 @@ const cartItemSchema = z.discriminatedUnion('kind', [
         .optional(),
       herstellerAngabe: z.string().trim().min(1).max(80).optional(),
     }),
+    unitPriceCents: z.number().int().min(0),
+    qty: z.literal(1),
+    note: z.string().max(1000).optional(),
+  }),
+  z.object({
+    kind: z.literal('bks-pz88'),
+    uid: z.string().max(80),
+    bestellung: pz88BestellungSchema,
     unitPriceCents: z.number().int().min(0),
     qty: z.literal(1),
     note: z.string().max(1000).optional(),
@@ -209,6 +252,9 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
     getCollection('cylinderCatalog'),
   ]);
 
+  // BKS PZ 88: Preisliste nur laden, wenn eine solche Position im Warenkorb liegt.
+  let pz88: BksPz88Daten | null = null;
+
   const verified: CartItem[] = [];
   const rows: SummarySection['rows'] = [];
   // Positionen zum Festschreiben — der Steuersatz folgt aus den Summen.
@@ -273,6 +319,35 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
         qty: item.qty,
         unitPriceCents: unit,
         totalCents: unit * item.qty,
+      });
+    } else if (item.kind === 'bks-pz88') {
+      // BKS PZ 88 (B28-PZ88-01): Ausführung, Maße, Schlüssel und Grenzen aus den Daten prüfen und den
+      // Preis neu berechnen; der Betrag aus dem Browser zählt nicht.
+      pz88 ??= await getBksPz88();
+      const weg = PZ88_POSITION[item.bestellung.weg];
+      const bestellung = bereinigteBestellung(item.bestellung);
+      const problem = bestellungProblem(pz88, bestellung);
+      if (problem) return fail(`${weg.label}: ${problem}`);
+      const aufstellung = preisAufstellung(pz88, bestellung);
+      verified.push({ ...item, bestellung, unitPriceCents: aufstellung.summeCents });
+      rows.push({
+        label: weg.label,
+        value:
+          `${aufstellung.zylinderAnzahl} Zylinder · ${aufstellung.schluesselGesamt} Schlüssel · `
+          + formatCents(aufstellung.summeCents),
+      });
+      for (const zeile of aufstellungZeilen(aufstellung)) {
+        rows.push({ label: `— ${zeile.label}`, value: zeile.value });
+      }
+      // Festgeschrieben als Zylinder-Schließung: Anfertigung nach Kundenangaben, keine neue Auswahl im Backend.
+      positions.push({
+        kind: 'zylinder-schliessung',
+        productId: weg.productId,
+        label: weg.label,
+        details: bestellDetails(pz88, bestellung),
+        qty: 1,
+        unitPriceCents: aufstellung.summeCents,
+        totalCents: aufstellung.summeCents,
       });
     } else {
       const problem = validateCylinderDraft(item.draft, catalog);
@@ -372,7 +447,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
 
   return createRecord({
     kind: 'bestellung',
-    area: verified.some((i) => i.kind === 'zylinder-schliessung')
+    area: verified.some((i) => i.kind === 'zylinder-schliessung' || i.kind === 'bks-pz88')
       ? 'gleichschliessende-zylinder'
       : 'schluessel-nach-code',
     process: 'direktkauf',

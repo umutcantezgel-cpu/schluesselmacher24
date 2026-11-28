@@ -31,6 +31,8 @@ const FILE_NAMES: Record<CollectionName, string> = {
   umbauBeispiele: 'umbau-beispiele.json',
   // FA-INHALT-01: Tutorials, Rückfall in den Defaults.
   tutorials: 'tutorials.json',
+  // BKS PZ 88 (B28-PZ88-01): Preisliste der Inhaberin, Rückfall in den Defaults.
+  bksPz88: 'bks-pz88.json',
 };
 
 /**
