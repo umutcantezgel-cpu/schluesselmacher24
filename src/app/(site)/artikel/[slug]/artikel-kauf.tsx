@@ -77,7 +77,8 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
   const preisdaten = gewaehlt ? variantePreisdaten(article, gewaehlt) : article;
   const varianteStand = gewaehlt ? varianteVerfuegbarkeit(gewaehlt) : 'lieferbar';
   const bezeichnung = gewaehlt ? varianteBezeichnung(article.name, gewaehlt) : article.name;
-  const ohnePreis = preisdaten.priceCents <= 0;
+  // Nur Varianten können ohne Preis sein (auf Anfrage); ein Artikel ohne Varianten verhält sich wie bisher.
+  const ohnePreis = Boolean(gewaehlt) && preisdaten.priceCents <= 0;
 
   const addStandard = useCartStore((state) => state.addStandard);
   const imWarenkorb = useCartStore((state) =>
