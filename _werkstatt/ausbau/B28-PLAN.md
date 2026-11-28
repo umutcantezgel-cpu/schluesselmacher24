@@ -7,7 +7,7 @@ Reihenfolge (höchstens ein Paket mit Schemaänderung zur Zeit; Opus-Baumeister,
 | Nr. | Paket | Inhalt | Schema | Hängt an | Stand |
 |---|---|---|---|---|---|
 | 1 | B28-PZ88-01 | BKS PZ 88: Einzel- und Sperrschließung, Warenkorb, Kasse | nein | – | abgenommen (8aa6c50) |
-| 2 | B28-SHOP-01 | Varianten für Artikel, Kachel „Onlineshop“ (15.), Shop-Kategorien, Produkte auf /elektronische-zutrittsloesungen | ja | – | läuft |
+| 2 | B28-SHOP-01 | Varianten für Artikel, Kachel „Onlineshop“ (15.), Shop-Kategorien, Produkte auf /elektronische-zutrittsloesungen | ja | – | abgenommen (a467106) |
 | 3 | B28-PZ88-02 | Preisregeln PZ 88 im Admin (Global), Bestand als Startwert | ja | 2 | offen |
 | 4 | B28-MAGTEC | ABUS Magtec.1500: eigener mechanischer Bereich mit Konfigurator (Einzel und gleichschließend), Preisraster aus dem Briefing S. 8–10, gesperrt als „Preis nicht bestätigt“ bis zur Freigabe; Fachkern mit PZ 88 teilen | ggf. | 1 | offen |
 | 5 | B28-AUTO | Autoschlüssel: kostenlose Anfrage räumlich und technisch getrennt von der verbindlichen Terminbuchung; Anzahlung 49,90 € (Briefing S. 4, Untergrenze anpassen); Fahrzeugformular mit allen Feldern aus dem Briefing; Bestand prüfen | ggf. | – | offen |
