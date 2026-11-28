@@ -38,7 +38,8 @@ export const OBJEKT: Choice[] = [
         + 'braucht je nach Aufgabe andere Türen und Zeiten. Beides planen wir getrennt.',
     },
   },
-  { id: 'klinik', title: 'Klinik', description: 'Stationen, Behandlungsräume, Lager und Technik.' },
+  // Objektseite „Klinik und Pflege“ (B28-OBJEKT-02) belegt diese Wahl vor; die Kennung bleibt `klinik`.
+  { id: 'klinik', title: 'Klinik oder Pflege', description: 'Stationen, Behandlungs- und Personalräume, Lager und Technik.' },
   { id: 'behoerde', title: 'Behörde', description: 'Verwaltung mit Publikumsverkehr und internen Bereichen.' },
   { id: 'buero', title: 'Büro', description: 'Verwaltung, Kanzlei, Agentur oder ähnliche Büronutzung.' },
   {
@@ -82,6 +83,29 @@ export const OBJEKT: Choice[] = [
   },
   { id: 'anderes', title: 'Anderes Gebäude', description: 'Bitte beschreiben Sie es kurz.' },
 ];
+
+/* ---------- Vorbelegung aus der Adresse (B28-OBJEKT-02) ------------------- */
+
+/** Adresse der Projektanfrage für elektronische Zutrittslösungen. */
+export const ZUTRITT_ANFRAGE = '/elektronische-zutrittsloesungen/konfigurator';
+
+/**
+ * Objektart aus der Adresse (`?objekt=hotel`): Die Objektseiten und das Beispiel „Büro“ belegen damit die erste
+ * Frage vor. Nur bekannte Kennungen gelten; „Anderes Gebäude“ nicht, weil es eine Beschreibung verlangt.
+ * Alles andere ergibt keine Vorbelegung. Der Kunde kann die Wahl jederzeit ändern.
+ */
+export function objektAusAdresse(wert: unknown): string {
+  const roh = Array.isArray(wert) ? wert[0] : wert;
+  if (typeof roh !== 'string') return '';
+  const id = roh.trim().toLowerCase();
+  return id !== 'anderes' && OBJEKT.some((o) => o.id === id) ? id : '';
+}
+
+/** Link „Kostenlos anfragen“, auf Wunsch mit vorbelegter Objektart. */
+export function zutrittAnfrageHref(objekt?: string): string {
+  const id = objektAusAdresse(objekt);
+  return id ? `${ZUTRITT_ANFRAGE}?objekt=${id}` : ZUTRITT_ANFRAGE;
+}
 
 /* ---------- 2 Umfang ----------------------------------------------------- */
 

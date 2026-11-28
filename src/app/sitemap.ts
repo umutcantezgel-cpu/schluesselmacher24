@@ -29,6 +29,7 @@ import { markeIndexierbar, modellIndexierbar } from '@/lib/fahrzeug-texte';
 import { KLASSE_RUBRIK } from '@/components/fahrzeug-anfrage/rubrik';
 import { ANFRAGE_FORMULAR, FORMULAR_KLASSEN, type FormularKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
 import { GEWINNUNG_SEITEN } from '@/lib/partner/gewinnung';
+import { ZUTRITT_OBJEKTE } from '@/components/zutritt/objekte';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { tutorialsVerlinkt } from '@/lib/tutorials/erreichbar';
 import { tutorialIndexierbar, tutorialPfad } from '@/lib/tutorials/tutorials';
@@ -82,6 +83,8 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   { path: '/schliessanlagen/konfigurator', priority: 0.7 },
   { path: '/schliessanlagen/konfigurator/schliessplan', priority: 0.7 },
   { path: '/elektronische-zutrittsloesungen', priority: 0.8 },
+  // Objektseiten (B28-OBJEKT-02): Hotels, Klinik und Pflege, Behörden und Verwaltung, Gewerbe; Pfade aus den Seitendaten.
+  ...ZUTRITT_OBJEKTE.map((objekt) => ({ path: objekt.href, priority: 0.7 })),
   { path: '/elektronische-zutrittsloesungen/konfigurator', priority: 0.7 },
   { path: '/tuer-und-schliesstechnik', priority: 0.8 },
   { path: '/sicherheitstechnik', priority: 0.8 },

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Link from 'next/link';
 
 import { submitRecord } from '@/lib/actions/records';
@@ -9,6 +9,7 @@ import { scrollVerhalten } from '@/lib/bewegung';
 import type { UploadRef } from '@/lib/types';
 import { aktionMelden } from '@/lib/statistik';
 import { Alert } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
@@ -48,6 +49,7 @@ import {
   buildPayload,
   fragtZuwachs,
   isEmail,
+  labelOf,
   nurZiffern,
   toggleMulti,
   validate,
@@ -219,9 +221,11 @@ export interface ZutrittKonfiguratorProps {
   hilfe?: HilfeKontakt;
   /** Aufbewahrungsfristen aus den Einstellungen, in Tagen (wie im Sicherheitscheck). */
   retention: { floorPlans: number; objectPhotos: number };
+  /** Vorbelegung aus der Adresse (B28-OBJEKT-02): die Objektart, mit der eine Objektseite hierher verlinkt. */
+  vorbelegung?: { objekt?: string };
 }
 
-export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorProps) {
+export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKonfiguratorProps) {
   const schutz = useFormularSchutz();
   // Dateien liegen nur im Browser-Zustand; die Rückfrage vor dem Verlassen nennt sie (mitDateien).
   const [grundrisse, setGrundrisse] = useState<PickedFile[]>([]);
@@ -229,10 +233,15 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
   // Weitere vorhandene Unterlagen wie Türlisten, Ausschreibung oder Pläne (B28-OBJEKT-01).
   const [dokumente, setDokumente] = useState<PickedFile[]>([]);
 
+  // Objektart aus dem Link (B28-OBJEKT-02) als Startwert; ein gespeicherter Zwischenstand liegt darüber (useFlow).
+  const objektVorgabe = vorbelegung?.objekt ?? '';
+  const initial = useMemo<ZutrittData>(() => (objektVorgabe ? { ...INITIAL, objekt: objektVorgabe } : INITIAL), [objektVorgabe]);
+  const [vorgabeErledigt, setVorgabeErledigt] = useState(false);
+
   const flow = useFlow<ZutrittData>({
     id: FLOW_ID,
     steps: STEPS,
-    initial: INITIAL,
+    initial,
     version: FLOW_VERSION,
     validate,
   });
@@ -242,6 +251,10 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
   const [result, setResult] = useState<SubmitState | null>(null);
 
   const { data, set } = flow;
+
+  // Geladener Zwischenstand mit anderer Objektart als im Link: fragen, nicht still verwerfen (wie bei der Fahrzeugsuche).
+  // Nur solange der geladene Stand unverändert angezeigt wird; nach der ersten eigenen Eingabe gilt sie.
+  const vorgabeAnbieten = objektVorgabe !== '' && !vorgabeErledigt && flow.restored && data.objekt !== objektVorgabe;
 
   // Mehrfachauswahl: ausschließende Optionen wie "noch offen" leeren die übrigen.
   const toggle = useCallback(
@@ -345,6 +358,29 @@ export function ZutrittKonfigurator({ hilfe, retention }: ZutrittKonfiguratorPro
       mitDateien
     >
       {error && <AbsendeFehler fehler={error} hilfe={hilfe} titel="Übermittlung nicht möglich" />}
+
+      {vorgabeAnbieten && (
+        <Alert tone="info" title="Andere Objektart aus dem Link" className="mb-6" role="status">
+          <p>
+            Aus dem Link: {labelOf(OBJEKT, objektVorgabe)}. Bisher eingetragen:{' '}
+            {data.objekt ? labelOf(OBJEKT, data.objekt) : 'noch nichts'}.
+          </p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+            <Button
+              type="button"
+              onClick={() => {
+                flow.update({ objekt: objektVorgabe, objektAnders: '' });
+                setVorgabeErledigt(true);
+              }}
+            >
+              Objektart aus dem Link übernehmen
+            </Button>
+            <Button type="button" variant="outline" onClick={() => setVorgabeErledigt(true)}>
+              Bisherige Angabe behalten
+            </Button>
+          </div>
+        </Alert>
+      )}
 
       {/* 1 Objekt */}
       {schritt === 'objekt' && (

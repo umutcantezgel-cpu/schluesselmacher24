@@ -13,6 +13,7 @@ import { ZutrittKonfigurator } from './zutritt-konfigurator';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
 import { WerOeffnetWas } from '@/components/zutritt/wer-oeffnet-was';
+import { objektAusAdresse } from '@/lib/projektanfrage/zutritt';
 
 const ROUTE = 'elektronische-zutrittsloesungen/konfigurator';
 
@@ -49,10 +50,13 @@ const RELATED_LINKS = [
   { href: '/service-und-termin/kontakt', label: 'Kontakt' },
 ];
 
-export default async function ZutrittKonfiguratorPage() {
-  const page = await getPageContent(ROUTE);
+export default async function ZutrittKonfiguratorPage(props: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const [page, settings, suche] = await Promise.all([getPageContent(ROUTE), getSettings(), props.searchParams]);
   const process = PROCESS_LABELS.projektkonfigurator;
-  const settings = await getSettings();
+  // Objektart aus dem Link der Objektseiten (B28-OBJEKT-02): nur bekannte Kennungen, sonst ohne Vorbelegung.
+  const objekt = objektAusAdresse(suche.objekt);
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
@@ -117,6 +121,7 @@ export default async function ZutrittKonfiguratorPage() {
 
           <ZutrittKonfigurator
             hilfe={hilfeAus(settings)}
+            vorbelegung={objekt ? { objekt } : undefined}
             retention={{
               floorPlans: settings.retentionDays.floorPlans,
               objectPhotos: settings.retentionDays.projectDocuments,
