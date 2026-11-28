@@ -76,6 +76,7 @@ Tarif Pro (Haltepunkt). Umgebungsvariablen, Scope **nur Production**, laut Tabel
 - Erst nach der Freigabe des Nutzers: Merge bzw. Push auf `main` (wer das macht, legt der Nutzer fest) und Redeploy ohne Build-Cache.
 - Build-Log in Vercel verfolgen; Prüfung der Pflichtvariablen, Migrationen, Seed, erster Zugang, Livegang-Prüfung, `next build`. Jede Fehlermeldung (ohne Geheimnisse) an die Claude-Code-Sitzung; sie behebt den Code, du startest danach den Deploy neu.
 - Abnahme laut `docs/LIVEGANG.md` Abschnitt 6 mit der Stripe-Testkarte `4242 4242 4242 4242`: Autoschlüssel-Anfrage (kostenlos, ohne Zahlung), Freigabe im Admin und verbindliche Terminbuchung mit Anzahlung, Bestellung im Shop (BKS PZ 88), Schlüssel nach Code, Foto-Upload, Widerruf, beide Crons in Vercel einmal auslösen. Nach jedem Punkt eine Meldung.
+- Im Admin unter Verwaltung › Einstellungen prüfen: Reiter Termine › Anzahlung 49,90 € (Briefing der Inhaberin); Firma, Erreichbarkeit, Terminzeiten, Versand und Anbindungen laut `docs/LIVEGANG.md` Abschnitt 6.3. Abweichungen melden, nichts selbst ändern ohne Rückmeldung der Claude-Code-Sitzung.
 - Testvorgänge im Admin stornieren.
 
 ### 7 · Zugang für die Inhaberin
