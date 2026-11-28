@@ -50,7 +50,7 @@ export function LinienZeileInhalt({
         </span>
         <span className="mt-1 block font-mono text-small text-foreground-muted">
           {line.codeFormatLabel}
-          {codebereich && <span className="whitespace-nowrap"> · Codebereich {codebereich}</span>}
+          {codebereich && <span> · Codebereich {codebereich}</span>}
           {zusatz}
         </span>
       </span>

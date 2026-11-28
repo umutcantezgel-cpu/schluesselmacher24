@@ -63,6 +63,8 @@ describe('Shop-Liste nach Hersteller und System', () => {
     expect(html.indexOf('System M 2')).toBeGreaterThan(musterbau);
     // Codebereich und Lieferzeit stehen in der Zeile.
     expect(html).toContain('Codebereich 1 bis 500');
+    // Der Codebereich kommt aus dem Admin und muss auf dem Telefon umbrechen dürfen (FA-QA-01, Befund B2).
+    expect(html).not.toMatch(/whitespace-nowrap[^>]*>[^<]*Codebereich/);
     expect(html).toContain('Lieferzeit 2 bis 4 Werktage');
   });
 

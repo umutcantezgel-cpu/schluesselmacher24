@@ -1,4 +1,5 @@
 import {
+  APIError,
   isolateObjectProperty,
   type CollectionAfterChangeHook,
   type CollectionBeforeChangeHook,
@@ -34,15 +35,17 @@ import { SYSTEM_AENDERUNG, benutzerName } from './vorgang-benachrichtigen';
 
 type Daten = Record<string, unknown>;
 
+// Abweisungen als APIError mit 400: Nur so zeigt der Admin den deutschen Grund statt „Something went wrong.“ (FA-QA-01, B1).
+
 const MODELL_B_AUS = 'Modell B ist ausgeschaltet, bis Anwalt und Steuerberatung es freigeben (PARTNERMODELL: B).';
 
 export const partnerbetriebVorAenderung: CollectionBeforeChangeHook = ({ data, originalDoc, req }) => {
   if (!data) return data;
   // Nur Autoschlüssel und Fahrzeugschlüssel (FA-07-02): frühere Auftragsarten nicht neu setzen.
   const artFehler = auftragsartenPruefen(data.auftragsarten, originalDoc?.auftragsarten);
-  if (artFehler) throw new Error(artFehler);
+  if (artFehler) throw new APIError(artFehler, 400);
   const provisionFehler = provisionenPruefen(data.provisionen, originalDoc?.provisionen);
-  if (provisionFehler) throw new Error(provisionFehler);
+  if (provisionFehler) throw new APIError(provisionFehler, 400);
 
   const jetzt = new Date().toISOString();
   const bearbeiter = req.user ? benutzerName(req.user) : 'System';
@@ -50,7 +53,7 @@ export const partnerbetriebVorAenderung: CollectionBeforeChangeHook = ({ data, o
   // Prüfliste: Feld für Feld zusammenführen, Datum und Prüfer beim Abhaken; „Besuch nicht möglich“ nur mit Grund.
   const pruefliste: Pruefliste = prueflisteZusammenfuehren(data.pruefliste, originalDoc?.pruefliste, { jetzt, bearbeiter });
   const listeFehler = prueflisteSpeichernPruefen(pruefliste);
-  if (listeFehler) throw new Error(listeFehler);
+  if (listeFehler) throw new APIError(listeFehler, 400);
   data.pruefliste = pruefliste;
 
   const von = (originalDoc?.status ?? 'eingegangen') as BewerbungStatus;
@@ -65,7 +68,7 @@ export const partnerbetriebVorAenderung: CollectionBeforeChangeHook = ({ data, o
     sperrGrund: sperre.grund,
     sperrGrundVorher: (originalDoc?.sperre as Sperre | undefined)?.grund ?? null,
   });
-  if (fehler) throw new Error(fehler);
+  if (fehler) throw new APIError(fehler, 400);
 
   // Pausieren und Sperren mit Grund, Datum und Bearbeiter; beim Aufheben in die interne Notiz.
   const wechsel = sperreBeimWechsel(von, nach, sperre, { jetzt, bearbeiter });
@@ -77,7 +80,7 @@ export const partnerbetriebVorAenderung: CollectionBeforeChangeHook = ({ data, o
     data.notiz = notiz ? `${notiz}\n${wechsel.notizZeile}` : wechsel.notizZeile;
   }
 
-  if (data.abrechnungsmodell === 'B' && process.env.PARTNERMODELL_B !== 'aktiv') throw new Error(MODELL_B_AUS);
+  if (data.abrechnungsmodell === 'B' && process.env.PARTNERMODELL_B !== 'aktiv') throw new APIError(MODELL_B_AUS, 400);
   return data;
 };
 

@@ -27,7 +27,7 @@ import { herstellerAngabeProblem, systemeFuerSperrschliessung } from '@/lib/konf
 import { formatCents } from '@/lib/format';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
 import { storageStatus } from '@/lib/integrations';
-import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
+import { LIEFERLAND, bestellBereich, istSonderanfertigung } from '@/lib/kasse';
 import { availableShipping, cartTotals, priceCylinderOrder, unitPriceForCodeLine } from '@/lib/pricing';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
 import { createRecord } from '@/lib/server/create-record';
@@ -473,9 +473,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
 
   return createRecord({
     kind: 'bestellung',
-    area: verified.some((i) => i.kind === 'zylinder-schliessung' || i.kind === 'bks-pz88' || i.kind === 'abus-magtec')
-      ? 'gleichschliessende-zylinder'
-      : 'schluessel-nach-code',
+    area: bestellBereich(verified),
     process: 'direktkauf',
     contact: data.contact,
     payload: {
