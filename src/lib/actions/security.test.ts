@@ -799,6 +799,28 @@ describe('submitRecord', () => {
       expect(termine()).toHaveLength(1);
     });
 
+    it('meldet eine fehlende Berechtigung der Anfrage eigens, nicht als fehlende Zustimmung zur Buchung (B28-AUTO-01D)', async () => {
+      const fenster = await freiesFenster();
+      expect((await anfragen()).ok).toBe(true);
+      // Unvollständige Altdaten: Berechtigung im Inhalt oder in den Zustimmungen fehlt.
+      for (const altdaten of [
+        { payload: { ...stored[0].payload, entitlementConfirmed: false } },
+        { consents: { ...stored[0].consents, authorization: false } },
+      ]) {
+        const vorher = stored[0];
+        stored[0] = { ...stored[0], ...altdaten } as typeof vorher;
+        const ergebnis = await terminBuchen({ ...freigeben(stored[0].reference), appointment: fenster, consents: buchungsZustimmungen });
+        expect(ergebnis.ok).toBe(false);
+        expect(ergebnis.error).toContain('verfügen dürfen');
+        expect(ergebnis.error).not.toContain('AGB');
+        stored[0] = vorher;
+      }
+      expect(termine()).toHaveLength(0);
+      // Mit Berechtigung bucht derselbe Weg.
+      const gebucht = await terminBuchen({ ...freigeben(stored[0].reference), appointment: fenster, consents: buchungsZustimmungen });
+      expect(gebucht.ok, gebucht.error).toBe(true);
+    });
+
     it('setzt Preis und Anzahlung aus der Freigabe, nie aus dem Browser; Anzahlung ohne Angabe 49,90 €', async () => {
       const result = await buchen(await freiesFenster());
       expect(result.ok, result.error).toBe(true);

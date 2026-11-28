@@ -76,6 +76,9 @@ const NICHT_FREIGEGEBEN =
 const ZUSTIMMUNG_FEHLT =
   'Bitte bestätigen Sie die Anzahlung, die AGB und den Beginn vor Ablauf der Widerrufsfrist, um den Termin verbindlich zu buchen.';
 
+const BERECHTIGUNG_FEHLT =
+  'Zu Ihrer Anfrage fehlt noch die Bestätigung, dass Sie über das Fahrzeug verfügen dürfen. Bitte melden Sie sich bei uns, wir helfen Ihnen weiter.';
+
 const TERMIN_FEHLT = 'Bitte wählen Sie ein freies Zeitfenster aus.';
 
 const UNTERLAGEN_FEHLEN =
@@ -138,11 +141,13 @@ export async function terminBuchen(input: TerminBuchungEingabe): Promise<TerminB
     if (gebucht && gebucht.status !== 'storniert') return { ok: false, notices: [], error: bereitsGebucht(gebucht.reference) };
   }
 
-  // Zustimmungen: alle Pflicht. Die Berechtigung hat der Kunde mit der Anfrage bestätigt (R13).
-  const zustimmungen = terminZustimmungenSchema.safeParse({
-    ...eingabe.consents,
-    authorization: anfrage.payload.entitlementConfirmed === true && anfrage.consents?.authorization === true,
-  });
+  // Die Berechtigung hat der Kunde mit der Anfrage bestätigt (R13). Fehlt sie (nur bei unvollständigen Altdaten),
+  // eigene Meldung: Der Kunde kann sie auf dieser Seite nicht nachholen.
+  const berechtigt = anfrage.payload.entitlementConfirmed === true && anfrage.consents?.authorization === true;
+  if (!berechtigt) return { ok: false, notices: [], error: BERECHTIGUNG_FEHLT };
+
+  // Zustimmungen der Buchung: alle Pflicht.
+  const zustimmungen = terminZustimmungenSchema.safeParse({ ...eingabe.consents, authorization: berechtigt });
   if (!zustimmungen.success) return { ok: false, notices: [], error: ZUSTIMMUNG_FEHLT };
 
   const verify = verifyAusAnfrage(anfrage.payload);
