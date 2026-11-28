@@ -1,0 +1,441 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-09",
+  "titel": "Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung",
+  "zeit": "2026-11-28T21:40:44.382Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 15313
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10564
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10678
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10105
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-09-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-09",
+      "titel": "Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator mit Vorbelegung ?objekt=hotel",
+          "erwartung": "Objektart „Hotel“ vorgewählt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Hotel gewählt: ja",
+          "dauer_ms": 814
+        },
+        {
+          "nr": 2,
+          "name": "„Zurück“ ohne Datenverlust („2. Wie groß ist der Umfang?“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "20 Eingaben unverändert (über „3. Welche Lösung wünschen Sie?“ und zurück)",
+          "dauer_ms": 1002
+        },
+        {
+          "nr": 3,
+          "name": "Fehlerfall: Systemauswahl leer",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 1554
+        },
+        {
+          "nr": 4,
+          "name": "Fehlerfall: falsche Datei als Grundriss",
+          "erwartung": "Server lehnt ab",
+          "ergebnis": "ok",
+          "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
+          "dauer_ms": 648
+        },
+        {
+          "nr": 5,
+          "name": "Projektanfrage bis „Zusammenfassung und Kontakt“ mit Systemauswahl und Uploads",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "1. Um welches Objekt geht es?:weiter → 2. Wie groß ist der Umfang?:weiter → 3. Welche Lösung wünschen Sie?:weiter → 4. Wie soll die Anlage verwaltet werden?:weiter → 5. Wer soll welche Tür öffnen können?:weiter → 6. Ein Objekt oder mehrere Liegenschaften?:weiter → 7. Was ist schon vorhanden?:weiter → 8. Gibt es besondere Türen?:weiter → 9. Wie soll das Projekt ablaufen?:weiter → 10. Grundriss und ",
+          "dauer_ms": 2
+        },
+        {
+          "nr": 6,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Rückmeldung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0005",
+          "dauer_ms": 441
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1280
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0005 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 38, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 32
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0005",
+          "dauer_ms": 1733
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Systemauswahl und Objekt im Vorgang",
+          "erwartung": "Systemauswahl und Objekt im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Hotel, Wandleser, Beschlag, Karte, Online",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Uploads im Vorgang",
+          "erwartung": "Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "grundriss/–, grundriss/–, objektfoto/–, dokument/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0005",
+          "id": 38,
+          "art": "projekt",
+          "bereich": "elektronische-zutrittsloesungen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-09/P-09-desktop-01-zutritt-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-desktop-02-zutritt-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-desktop-03-admin-sm24-p-2026-0005.jpg"
+      ],
+      "dauer_ms": 15313,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-09",
+      "titel": "Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator mit Vorbelegung ?objekt=hotel",
+          "erwartung": "Objektart „Hotel“ vorgewählt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Hotel gewählt: ja",
+          "dauer_ms": 723
+        },
+        {
+          "nr": 2,
+          "name": "Projektanfrage bis „Zusammenfassung und Kontakt“ mit Systemauswahl und Uploads",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "1. Um welches Objekt geht es?:weiter → 2. Wie groß ist der Umfang?:weiter → 3. Welche Lösung wünschen Sie?:weiter → 4. Wie soll die Anlage verwaltet werden?:weiter → 5. Wer soll welche Tür öffnen können?:weiter → 6. Ein Objekt oder mehrere Liegenschaften?:weiter → 7. Was ist schon vorhanden?:weiter → 8. Gibt es besondere Türen?:weiter → 9. Wie soll das Projekt ablaufen?:weiter → 10. Grundriss und ",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 3,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Rückmeldung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0006",
+          "dauer_ms": 465
+        },
+        {
+          "nr": 4,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1603
+        },
+        {
+          "nr": 5,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0006 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 39, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 35
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0006",
+          "dauer_ms": 1875
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Systemauswahl und Objekt im Vorgang",
+          "erwartung": "Systemauswahl und Objekt im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Hotel, Wandleser, Beschlag, Karte, Online",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Uploads im Vorgang",
+          "erwartung": "Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "grundriss/–, objektfoto/–, dokument/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0006",
+          "id": 39,
+          "art": "projekt",
+          "bereich": "elektronische-zutrittsloesungen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-09/P-09-iphone-01-zutritt-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-iphone-02-zutritt-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-iphone-03-admin-sm24-p-2026-0006.jpg"
+      ],
+      "dauer_ms": 10564,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-09",
+      "titel": "Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator mit Vorbelegung ?objekt=hotel",
+          "erwartung": "Objektart „Hotel“ vorgewählt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Hotel gewählt: ja",
+          "dauer_ms": 736
+        },
+        {
+          "nr": 2,
+          "name": "Projektanfrage bis „Zusammenfassung und Kontakt“ mit Systemauswahl und Uploads",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "1. Um welches Objekt geht es?:weiter → 2. Wie groß ist der Umfang?:weiter → 3. Welche Lösung wünschen Sie?:weiter → 4. Wie soll die Anlage verwaltet werden?:weiter → 5. Wer soll welche Tür öffnen können?:weiter → 6. Ein Objekt oder mehrere Liegenschaften?:weiter → 7. Was ist schon vorhanden?:weiter → 8. Gibt es besondere Türen?:weiter → 9. Wie soll das Projekt ablaufen?:weiter → 10. Grundriss und ",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 3,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Rückmeldung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0007",
+          "dauer_ms": 467
+        },
+        {
+          "nr": 4,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1256
+        },
+        {
+          "nr": 5,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0007 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 40, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 45
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0007",
+          "dauer_ms": 1640
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Systemauswahl und Objekt im Vorgang",
+          "erwartung": "Systemauswahl und Objekt im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Hotel, Wandleser, Beschlag, Karte, Online",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Uploads im Vorgang",
+          "erwartung": "Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "grundriss/–, objektfoto/–, dokument/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0007",
+          "id": 40,
+          "art": "projekt",
+          "bereich": "elektronische-zutrittsloesungen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-09/P-09-ipad-01-zutritt-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-ipad-02-zutritt-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-ipad-03-admin-sm24-p-2026-0007.jpg"
+      ],
+      "dauer_ms": 10678,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-09",
+      "titel": "Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator mit Vorbelegung ?objekt=hotel",
+          "erwartung": "Objektart „Hotel“ vorgewählt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Hotel gewählt: ja",
+          "dauer_ms": 722
+        },
+        {
+          "nr": 2,
+          "name": "Projektanfrage bis „Zusammenfassung und Kontakt“ mit Systemauswahl und Uploads",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "1. Um welches Objekt geht es?:weiter → 2. Wie groß ist der Umfang?:weiter → 3. Welche Lösung wünschen Sie?:weiter → 4. Wie soll die Anlage verwaltet werden?:weiter → 5. Wer soll welche Tür öffnen können?:weiter → 6. Ein Objekt oder mehrere Liegenschaften?:weiter → 7. Was ist schon vorhanden?:weiter → 8. Gibt es besondere Türen?:weiter → 9. Wie soll das Projekt ablaufen?:weiter → 10. Grundriss und ",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 3,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Rückmeldung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0008",
+          "dauer_ms": 457
+        },
+        {
+          "nr": 4,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1548
+        },
+        {
+          "nr": 5,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0008 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 41, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 22
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0008",
+          "dauer_ms": 1638
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Systemauswahl und Objekt im Vorgang",
+          "erwartung": "Systemauswahl und Objekt im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Hotel, Wandleser, Beschlag, Karte, Online",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Uploads im Vorgang",
+          "erwartung": "Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "grundriss/–, objektfoto/–, dokument/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0008",
+          "id": 41,
+          "art": "projekt",
+          "bereich": "elektronische-zutrittsloesungen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-09/P-09-android-01-zutritt-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-android-02-zutritt-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-09/P-09-android-03-admin-sm24-p-2026-0008.jpg"
+      ],
+      "dauer_ms": 10105,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-09",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

@@ -1,0 +1,781 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-15",
+  "titel": "BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse",
+  "zeit": "2026-11-28T21:45:42.910Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 18670
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 13821
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 14727
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 15086
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-15-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-15",
+      "titel": "BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Einzelschließung /bks-pz-88/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 854
+        },
+        {
+          "nr": 2,
+          "name": "Fehlerfall: nicht angebotene Kombination (8892 mit Außenmaß über 27 mm)",
+          "erwartung": "Kombination nicht wählbar oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "wählbare Außenmaße: 27 mm",
+          "dauer_ms": 590
+        },
+        {
+          "nr": 3,
+          "name": "Doppelzylinder Standard (8890) 30/35, 2 Stück, 4 Schlüssel je Zylinder",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 274
+        },
+        {
+          "nr": 4,
+          "name": "Fehlerfall: 0 Schlüssel für den Zylinder",
+          "erwartung": "Wert wird abgelehnt oder auf den Mindestwert korrigiert",
+          "ergebnis": "ok",
+          "detail": "Eingabe 0 → 1; „Weiter“ bedienbar",
+          "dauer_ms": 454
+        },
+        {
+          "nr": 5,
+          "name": "„Zurück“ ohne Datenverlust („Zylinder zusammenstellen“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "11 Eingaben unverändert (über „Übersicht prüfen“ und zurück)",
+          "dauer_ms": 1042
+        },
+        {
+          "nr": 6,
+          "name": "Übersicht prüfen mit Bruttopreis",
+          "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 95,60 €",
+          "dauer_ms": 930
+        },
+        {
+          "nr": 7,
+          "name": "Einzelschließung in den Warenkorb",
+          "erwartung": "eine Position im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 271
+        },
+        {
+          "nr": 8,
+          "name": "Sperrschließung /bks-pz-88/sperrschliessung: Gruppe mit zwei Zylindern, 5 Schlüssel",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "Zylinder 2 angelegt",
+          "dauer_ms": 1424
+        },
+        {
+          "nr": 9,
+          "name": "Sperrschließung: Übersicht mit Preis",
+          "erwartung": "Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 89,60 €",
+          "dauer_ms": 60
+        },
+        {
+          "nr": 10,
+          "name": "Sperrschließung in den Warenkorb",
+          "erwartung": "zwei Positionen im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "2 Positionen",
+          "dauer_ms": 408
+        },
+        {
+          "nr": 11,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PZ 88“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PZ 88",
+          "dauer_ms": 716
+        },
+        {
+          "nr": 12,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "185,20 € + 7,95 € = 193,15 €",
+          "dauer_ms": 740
+        },
+        {
+          "nr": 13,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 646
+        },
+        {
+          "nr": 14,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 419
+        },
+        {
+          "nr": 15,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0013; Hinweis: Zahlung offen",
+          "dauer_ms": 3644
+        },
+        {
+          "nr": 16,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1702
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0013 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 54, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 27
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0013",
+          "dauer_ms": 1713
+        },
+        {
+          "nr": 19,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 20,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 193,15 €, Kasse 193,15 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 21,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"bks-pz88-einzel\",1,9560],[\"bks-pz88-sperr\",1,8960]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0013",
+          "id": 54,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Preise laut Übersicht: Einzel 95,60 €, Sperr 89,60 €; die Rechnung selbst belegen die 432 Prüfwerte der Unit-Tests (B28-PZ88-01)."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-01-pz88-einzel-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-02-pz88-sperr-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-06-admin-sm24-b-2026-0013.jpg"
+      ],
+      "dauer_ms": 18670,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-15",
+      "titel": "BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Einzelschließung /bks-pz-88/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 701
+        },
+        {
+          "nr": 2,
+          "name": "Doppelzylinder Standard (8890) 30/35, 2 Stück, 4 Schlüssel je Zylinder",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 96
+        },
+        {
+          "nr": 3,
+          "name": "Übersicht prüfen mit Bruttopreis",
+          "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 95,60 €",
+          "dauer_ms": 95
+        },
+        {
+          "nr": 4,
+          "name": "Einzelschließung in den Warenkorb",
+          "erwartung": "eine Position im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 52
+        },
+        {
+          "nr": 5,
+          "name": "Sperrschließung /bks-pz-88/sperrschliessung: Gruppe mit zwei Zylindern, 5 Schlüssel",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "Zylinder 2 angelegt",
+          "dauer_ms": 1397
+        },
+        {
+          "nr": 6,
+          "name": "Sperrschließung: Übersicht mit Preis",
+          "erwartung": "Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 89,60 €",
+          "dauer_ms": 56
+        },
+        {
+          "nr": 7,
+          "name": "Sperrschließung in den Warenkorb",
+          "erwartung": "zwei Positionen im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "2 Positionen",
+          "dauer_ms": 60
+        },
+        {
+          "nr": 8,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PZ 88“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PZ 88",
+          "dauer_ms": 682
+        },
+        {
+          "nr": 9,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "185,20 € + 7,95 € = 193,15 €",
+          "dauer_ms": 731
+        },
+        {
+          "nr": 10,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 688
+        },
+        {
+          "nr": 11,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 499
+        },
+        {
+          "nr": 12,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0014; Hinweis: Zahlung offen",
+          "dauer_ms": 3257
+        },
+        {
+          "nr": 13,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1321
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0014 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 55, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 60
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0014",
+          "dauer_ms": 1494
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 193,15 €, Kasse 193,15 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"bks-pz88-einzel\",1,9560],[\"bks-pz88-sperr\",1,8960]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0014",
+          "id": 55,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Preise laut Übersicht: Einzel 95,60 €, Sperr 89,60 €; die Rechnung selbst belegen die 432 Prüfwerte der Unit-Tests (B28-PZ88-01)."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-01-pz88-einzel-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-02-pz88-sperr-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-06-admin-sm24-b-2026-0014.jpg"
+      ],
+      "dauer_ms": 13821,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-15",
+      "titel": "BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Einzelschließung /bks-pz-88/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 689
+        },
+        {
+          "nr": 2,
+          "name": "Doppelzylinder Standard (8890) 30/35, 2 Stück, 4 Schlüssel je Zylinder",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 93
+        },
+        {
+          "nr": 3,
+          "name": "Übersicht prüfen mit Bruttopreis",
+          "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 95,60 €",
+          "dauer_ms": 78
+        },
+        {
+          "nr": 4,
+          "name": "Einzelschließung in den Warenkorb",
+          "erwartung": "eine Position im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 59
+        },
+        {
+          "nr": 5,
+          "name": "Sperrschließung /bks-pz-88/sperrschliessung: Gruppe mit zwei Zylindern, 5 Schlüssel",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "Zylinder 2 angelegt",
+          "dauer_ms": 1399
+        },
+        {
+          "nr": 6,
+          "name": "Sperrschließung: Übersicht mit Preis",
+          "erwartung": "Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 89,60 €",
+          "dauer_ms": 53
+        },
+        {
+          "nr": 7,
+          "name": "Sperrschließung in den Warenkorb",
+          "erwartung": "zwei Positionen im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "2 Positionen",
+          "dauer_ms": 55
+        },
+        {
+          "nr": 8,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PZ 88“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PZ 88",
+          "dauer_ms": 713
+        },
+        {
+          "nr": 9,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "185,20 € + 7,95 € = 193,15 €",
+          "dauer_ms": 744
+        },
+        {
+          "nr": 10,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 673
+        },
+        {
+          "nr": 11,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 429
+        },
+        {
+          "nr": 12,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0015; Hinweis: Zahlung offen",
+          "dauer_ms": 3661
+        },
+        {
+          "nr": 13,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1622
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0015 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 56, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 34
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0015",
+          "dauer_ms": 1639
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 193,15 €, Kasse 193,15 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"bks-pz88-einzel\",1,9560],[\"bks-pz88-sperr\",1,8960]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0015",
+          "id": 56,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Preise laut Übersicht: Einzel 95,60 €, Sperr 89,60 €; die Rechnung selbst belegen die 432 Prüfwerte der Unit-Tests (B28-PZ88-01)."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-01-pz88-einzel-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-02-pz88-sperr-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-06-admin-sm24-b-2026-0015.jpg"
+      ],
+      "dauer_ms": 14727,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-15",
+      "titel": "BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Einzelschließung /bks-pz-88/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 747
+        },
+        {
+          "nr": 2,
+          "name": "Doppelzylinder Standard (8890) 30/35, 2 Stück, 4 Schlüssel je Zylinder",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 104
+        },
+        {
+          "nr": 3,
+          "name": "Übersicht prüfen mit Bruttopreis",
+          "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 95,60 €",
+          "dauer_ms": 98
+        },
+        {
+          "nr": 4,
+          "name": "Einzelschließung in den Warenkorb",
+          "erwartung": "eine Position im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 55
+        },
+        {
+          "nr": 5,
+          "name": "Sperrschließung /bks-pz-88/sperrschliessung: Gruppe mit zwei Zylindern, 5 Schlüssel",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "Zylinder 2 angelegt",
+          "dauer_ms": 1530
+        },
+        {
+          "nr": 6,
+          "name": "Sperrschließung: Übersicht mit Preis",
+          "erwartung": "Preis in Euro",
+          "ergebnis": "ok",
+          "detail": "Preis 89,60 €",
+          "dauer_ms": 63
+        },
+        {
+          "nr": 7,
+          "name": "Sperrschließung in den Warenkorb",
+          "erwartung": "zwei Positionen im Warenkorb",
+          "ergebnis": "ok",
+          "detail": "2 Positionen",
+          "dauer_ms": 66
+        },
+        {
+          "nr": 8,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PZ 88“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PZ 88",
+          "dauer_ms": 708
+        },
+        {
+          "nr": 9,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "185,20 € + 7,95 € = 193,15 €",
+          "dauer_ms": 738
+        },
+        {
+          "nr": 10,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 738
+        },
+        {
+          "nr": 11,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 484
+        },
+        {
+          "nr": 12,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0016; Hinweis: Zahlung offen",
+          "dauer_ms": 3670
+        },
+        {
+          "nr": 13,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1700
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0016 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 57, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 42
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0016",
+          "dauer_ms": 1596
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 193,15 €, Kasse 193,15 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"bks-pz88-einzel\",1,9560],[\"bks-pz88-sperr\",1,8960]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0016",
+          "id": 57,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Preise laut Übersicht: Einzel 95,60 €, Sperr 89,60 €; die Rechnung selbst belegen die 432 Prüfwerte der Unit-Tests (B28-PZ88-01)."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-15/P-15-android-01-pz88-einzel-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-android-02-pz88-sperr-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-android-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-android-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-android-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-15/P-15-android-06-admin-sm24-b-2026-0016.jpg"
+      ],
+      "dauer_ms": 15086,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-15",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

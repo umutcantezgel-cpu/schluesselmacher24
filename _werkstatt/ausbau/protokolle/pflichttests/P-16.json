@@ -1,0 +1,409 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-16",
+  "titel": "ABUS Magtec endet als Anfrage (Preise nicht bestätigt)",
+  "zeit": "2026-11-28T21:46:21.251Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 10827
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9107
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9004
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 8662
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-16-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-16",
+      "titel": "ABUS Magtec endet als Anfrage (Preise nicht bestätigt)",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/abus-magtec/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“, Preise sichtbar",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 919
+        },
+        {
+          "nr": 2,
+          "name": "„Zurück“ ohne Datenverlust („Zylinder zusammenstellen“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "10 Eingaben unverändert (über „Übersicht prüfen“ und zurück)",
+          "dauer_ms": 1038
+        },
+        {
+          "nr": 3,
+          "name": "Übersicht ohne Warenkorb",
+          "erwartung": "kein „In den Warenkorb“, Weg „Kostenlos anfragen“",
+          "ergebnis": "ok",
+          "detail": "kein Warenkorb-Knopf; ",
+          "dauer_ms": 1011
+        },
+        {
+          "nr": 4,
+          "name": "Fehlerfall: Anfrage ohne Kontakt",
+          "erwartung": "„Kostenlos anfragen“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "gesperrt",
+          "dauer_ms": 820
+        },
+        {
+          "nr": 5,
+          "name": "Fehlerfall: ungültige E-Mail-Adresse",
+          "erwartung": "keine Anfrage, Hinweis am Feld oder gesperrter Knopf",
+          "ergebnis": "ok",
+          "detail": "Meldung: Absenden nicht möglichEinige Angaben sind unvollständig oder ungültig. Bitte prüfen Sie das Formular.Ihre Angaben bleiben erhalten. Versuchen Sie es noch einmal",
+          "dauer_ms": 1518
+        },
+        {
+          "nr": 6,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0029",
+          "dauer_ms": 474
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1620
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0029 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 58, Status neu, Art anfrage, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 24
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0029",
+          "dauer_ms": 1564
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "erwartung": "Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "ergebnis": "ok",
+          "detail": "anfrage; Positionen 0",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0029",
+          "id": 58,
+          "art": "anfrage",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-16/P-16-desktop-01-magtec-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-desktop-02-magtec-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-desktop-03-admin-sm24-a-2026-0029.jpg"
+      ],
+      "dauer_ms": 10827,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-16",
+      "titel": "ABUS Magtec endet als Anfrage (Preise nicht bestätigt)",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/abus-magtec/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“, Preise sichtbar",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 752
+        },
+        {
+          "nr": 2,
+          "name": "Übersicht ohne Warenkorb",
+          "erwartung": "kein „In den Warenkorb“, Weg „Kostenlos anfragen“",
+          "ergebnis": "ok",
+          "detail": "kein Warenkorb-Knopf; ",
+          "dauer_ms": 86
+        },
+        {
+          "nr": 3,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0030",
+          "dauer_ms": 3284
+        },
+        {
+          "nr": 4,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1633
+        },
+        {
+          "nr": 5,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0030 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 59, Status neu, Art anfrage, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 38
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0030",
+          "dauer_ms": 1561
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "erwartung": "Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "ergebnis": "ok",
+          "detail": "anfrage; Positionen 0",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0030",
+          "id": 59,
+          "art": "anfrage",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-16/P-16-iphone-01-magtec-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-iphone-02-magtec-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-iphone-03-admin-sm24-a-2026-0030.jpg"
+      ],
+      "dauer_ms": 9107,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-16",
+      "titel": "ABUS Magtec endet als Anfrage (Preise nicht bestätigt)",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/abus-magtec/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“, Preise sichtbar",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 726
+        },
+        {
+          "nr": 2,
+          "name": "Übersicht ohne Warenkorb",
+          "erwartung": "kein „In den Warenkorb“, Weg „Kostenlos anfragen“",
+          "ergebnis": "ok",
+          "detail": "kein Warenkorb-Knopf; ",
+          "dauer_ms": 72
+        },
+        {
+          "nr": 3,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0031",
+          "dauer_ms": 3334
+        },
+        {
+          "nr": 4,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1560
+        },
+        {
+          "nr": 5,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0031 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 60, Status neu, Art anfrage, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 21
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0031",
+          "dauer_ms": 1548
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "erwartung": "Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "ergebnis": "ok",
+          "detail": "anfrage; Positionen 0",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0031",
+          "id": 60,
+          "art": "anfrage",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-16/P-16-ipad-01-magtec-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-ipad-02-magtec-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-ipad-03-admin-sm24-a-2026-0031.jpg"
+      ],
+      "dauer_ms": 9004,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-16",
+      "titel": "ABUS Magtec endet als Anfrage (Preise nicht bestätigt)",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/abus-magtec/einzelschliessung",
+          "erwartung": "Schritt „Zylinder zusammenstellen“, Preise sichtbar",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 731
+        },
+        {
+          "nr": 2,
+          "name": "Übersicht ohne Warenkorb",
+          "erwartung": "kein „In den Warenkorb“, Weg „Kostenlos anfragen“",
+          "ergebnis": "ok",
+          "detail": "kein Warenkorb-Knopf; ",
+          "dauer_ms": 77
+        },
+        {
+          "nr": 3,
+          "name": "Kostenlos anfragen",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0032",
+          "dauer_ms": 3297
+        },
+        {
+          "nr": 4,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1240
+        },
+        {
+          "nr": 5,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0032 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 61, Status neu, Art anfrage, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 46
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0032",
+          "dauer_ms": 1499
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "erwartung": "Anfrage (nicht Bestellung) mit vollständiger Zusammenstellung",
+          "ergebnis": "ok",
+          "detail": "anfrage; Positionen 0",
+          "dauer_ms": 1
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0032",
+          "id": 61,
+          "art": "anfrage",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-16/P-16-android-01-magtec-uebersicht.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-android-02-magtec-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-16/P-16-android-03-admin-sm24-a-2026-0032.jpg"
+      ],
+      "dauer_ms": 8662,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-16",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

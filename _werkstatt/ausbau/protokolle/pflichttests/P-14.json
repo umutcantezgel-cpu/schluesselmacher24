@@ -1,0 +1,650 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-14",
+  "titel": "Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante",
+  "zeit": "2026-11-28T21:44:39.637Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 22253
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 12578
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 13258
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 13687
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-14-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-14",
+      "titel": "Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1246
+        },
+        {
+          "nr": 2,
+          "name": "Admin: Standardartikel mit zwei Varianten anlegen und veröffentlichen",
+          "erwartung": "Speichern „veröffentlicht“, Artikelseite erreichbar",
+          "ergebnis": "ok",
+          "detail": "Artikel erfolgreich erstellt.; Artikelseite HTTP 200",
+          "dauer_ms": 8134
+        },
+        {
+          "nr": 3,
+          "name": "Admin-Liste zeigt die Varianten mit Preis",
+          "erwartung": "„2 Varianten, ab 49,90 €“",
+          "ergebnis": "ok",
+          "detail": "2 Varianten, ab 49,90 €",
+          "dauer_ms": 962
+        },
+        {
+          "nr": 4,
+          "name": "Artikelseite öffnen",
+          "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 692
+        },
+        {
+          "nr": 5,
+          "name": "Variante „DIN rechts“ wählen",
+          "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
+          "ergebnis": "ok",
+          "detail": "54,90 €; PRUEF-V2",
+          "dauer_ms": 638
+        },
+        {
+          "nr": 6,
+          "name": "Fehlerfall: Menge über der Höchstmenge (25 bei höchstens 20)",
+          "erwartung": "Menge wird begrenzt oder Hinweis, kein Warenkorb mit 25",
+          "ergebnis": "ok",
+          "detail": "Eingabe 25 → 20; Knopf bedienbar; ",
+          "dauer_ms": 769
+        },
+        {
+          "nr": 7,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 65
+        },
+        {
+          "nr": 8,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „DIN rechts“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "DIN rechts",
+          "dauer_ms": 872
+        },
+        {
+          "nr": 9,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "54,90 € + 4,95 € = 59,85 €",
+          "dauer_ms": 734
+        },
+        {
+          "nr": 10,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 716
+        },
+        {
+          "nr": 11,
+          "name": "Fehlerfall: Bestellen ohne Pflichtangaben",
+          "erwartung": "keine Bestellung, Hinweis oder gesperrter Knopf",
+          "ergebnis": "ok",
+          "detail": "Meldung: Bitte geben Sie Ihren Vornamen an. | Bitte geben Sie Ihren Nachnamen an.",
+          "dauer_ms": 1357
+        },
+        {
+          "nr": 12,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 335
+        },
+        {
+          "nr": 13,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0009; Hinweis: Zahlung offen",
+          "dauer_ms": 2060
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0009 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 50, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 21
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0009",
+          "dauer_ms": 1452
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 59,85 €, Kasse 59,85 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Türgarnitur mit Varianten (erfunden) (DIN rechts)\",5490,\"Ausführung: DIN rechts · Artikelnummer PRUEF-V2\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0009",
+          "id": 50,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-01-admin-varianten.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-02-variante-gewaehlt.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-06-admin-sm24-b-2026-0009.jpg"
+      ],
+      "dauer_ms": 22253,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-14",
+      "titel": "Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Artikelseite öffnen",
+          "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 652
+        },
+        {
+          "nr": 2,
+          "name": "Variante „DIN rechts“ wählen",
+          "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
+          "ergebnis": "ok",
+          "detail": "54,90 €; PRUEF-V2",
+          "dauer_ms": 636
+        },
+        {
+          "nr": 3,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 57
+        },
+        {
+          "nr": 4,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „DIN rechts“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "DIN rechts",
+          "dauer_ms": 649
+        },
+        {
+          "nr": 5,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "54,90 € + 4,95 € = 59,85 €",
+          "dauer_ms": 727
+        },
+        {
+          "nr": 6,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 645
+        },
+        {
+          "nr": 7,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 277
+        },
+        {
+          "nr": 8,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0010; Hinweis: Zahlung offen",
+          "dauer_ms": 3651
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1596
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0010 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 51, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 29
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0010",
+          "dauer_ms": 1613
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 59,85 €, Kasse 59,85 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Türgarnitur mit Varianten (erfunden) (DIN rechts)\",5490,\"Ausführung: DIN rechts · Artikelnummer PRUEF-V2\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0010",
+          "id": 51,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-14/P-14-iphone-01-variante-gewaehlt.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-iphone-02-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-iphone-03-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-iphone-04-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-iphone-05-admin-sm24-b-2026-0010.jpg"
+      ],
+      "dauer_ms": 12578,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-14",
+      "titel": "Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Artikelseite öffnen",
+          "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 685
+        },
+        {
+          "nr": 2,
+          "name": "Variante „DIN rechts“ wählen",
+          "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
+          "ergebnis": "ok",
+          "detail": "54,90 €; PRUEF-V2",
+          "dauer_ms": 651
+        },
+        {
+          "nr": 3,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 73
+        },
+        {
+          "nr": 4,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „DIN rechts“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "DIN rechts",
+          "dauer_ms": 811
+        },
+        {
+          "nr": 5,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "54,90 € + 4,95 € = 59,85 €",
+          "dauer_ms": 738
+        },
+        {
+          "nr": 6,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 713
+        },
+        {
+          "nr": 7,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 294
+        },
+        {
+          "nr": 8,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0011; Hinweis: Zahlung offen",
+          "dauer_ms": 3664
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1733
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0011 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 52, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 27
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0011",
+          "dauer_ms": 1648
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 59,85 €, Kasse 59,85 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Türgarnitur mit Varianten (erfunden) (DIN rechts)\",5490,\"Ausführung: DIN rechts · Artikelnummer PRUEF-V2\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0011",
+          "id": 52,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-14/P-14-ipad-01-variante-gewaehlt.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-ipad-02-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-ipad-03-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-ipad-04-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-ipad-05-admin-sm24-b-2026-0011.jpg"
+      ],
+      "dauer_ms": 13258,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-14",
+      "titel": "Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Artikelseite öffnen",
+          "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 721
+        },
+        {
+          "nr": 2,
+          "name": "Variante „DIN rechts“ wählen",
+          "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
+          "ergebnis": "ok",
+          "detail": "54,90 €; PRUEF-V2",
+          "dauer_ms": 643
+        },
+        {
+          "nr": 3,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 58
+        },
+        {
+          "nr": 4,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „DIN rechts“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "DIN rechts",
+          "dauer_ms": 659
+        },
+        {
+          "nr": 5,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "54,90 € + 4,95 € = 59,85 €",
+          "dauer_ms": 730
+        },
+        {
+          "nr": 6,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 710
+        },
+        {
+          "nr": 7,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 305
+        },
+        {
+          "nr": 8,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0012; Hinweis: Zahlung offen",
+          "dauer_ms": 4448
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1617
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0012 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 53, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 30
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0012",
+          "dauer_ms": 1607
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 59,85 €, Kasse 59,85 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Türgarnitur mit Varianten (erfunden) (DIN rechts)\",5490,\"Ausführung: DIN rechts · Artikelnummer PRUEF-V2\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0012",
+          "id": 53,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-14/P-14-android-01-variante-gewaehlt.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-android-02-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-android-03-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-android-04-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-14/P-14-android-05-admin-sm24-b-2026-0012.jpg"
+      ],
+      "dauer_ms": 13687,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-14",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

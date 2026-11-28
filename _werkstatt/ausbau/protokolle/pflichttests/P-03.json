@@ -1,0 +1,667 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-03",
+  "titel": "Schlüssel nach Code: Hersteller, Produkt, Code, Warenkorb, Zahlung, Bestätigung, Adminstatus",
+  "zeit": "2026-11-28T21:35:44.307Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 23024
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 13073
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 12905
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 13221
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-03-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-03",
+      "titel": "Schlüssel nach Code: Hersteller, Produkt, Code, Warenkorb, Zahlung, Bestätigung, Adminstatus",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1332
+        },
+        {
+          "nr": 2,
+          "name": "Admin: Code-Schlüssel anlegen und veröffentlichen (erfundener Prüfartikel)",
+          "erwartung": "Speichern „veröffentlicht“, Seite /schluessel-nach-code/<slug> erreichbar",
+          "ergebnis": "ok",
+          "detail": "Artikel erfolgreich erstellt.; Seite HTTP 200",
+          "dauer_ms": 4385
+        },
+        {
+          "nr": 3,
+          "name": "Hersteller: Seite /schluessel-nach-code zeigt den Hersteller und den Artikel",
+          "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
+          "ergebnis": "ok",
+          "detail": "Hersteller ja, Links 1",
+          "dauer_ms": 829
+        },
+        {
+          "nr": 4,
+          "name": "Produkt öffnen",
+          "erwartung": "Produktseite mit Codefeld",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 671
+        },
+        {
+          "nr": 5,
+          "name": "Fehlerfall: Code im falschen Format („ABC“)",
+          "erwartung": "Hinweis, „In den Warenkorb“ gesperrt",
+          "ergebnis": "ok",
+          "detail": "gesperrt; *",
+          "dauer_ms": 525
+        },
+        {
+          "nr": 6,
+          "name": "Fehlerfall: kein Code",
+          "erwartung": "„In den Warenkorb“ gesperrt",
+          "ergebnis": "ok",
+          "detail": "gesperrt",
+          "dauer_ms": 315
+        },
+        {
+          "nr": 7,
+          "name": "Code 0812, Stückzahl 2, in den Warenkorb",
+          "erwartung": "Position im Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "Warenkorb im Browser gespeichert",
+          "dauer_ms": 542
+        },
+        {
+          "nr": 8,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PRÜFARTIKEL Briefkastenschlüssel",
+          "dauer_ms": 757
+        },
+        {
+          "nr": 9,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "17,00 € + 4,95 € = 21,95 €",
+          "dauer_ms": 730
+        },
+        {
+          "nr": 10,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 697
+        },
+        {
+          "nr": 11,
+          "name": "Fehlerfall: Bestellen ohne Pflichtangaben",
+          "erwartung": "keine Bestellung, Hinweis oder gesperrter Knopf",
+          "ergebnis": "ok",
+          "detail": "Meldung: Bitte geben Sie Ihren Vornamen an. | Bitte geben Sie Ihren Nachnamen an.",
+          "dauer_ms": 1365
+        },
+        {
+          "nr": 12,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 440
+        },
+        {
+          "nr": 13,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0001; Hinweis: Zahlung offen",
+          "dauer_ms": 2452
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0001 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 14, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 25
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0001",
+          "dauer_ms": 1486
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 21,95 €, Kasse 21,95 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Briefkastenschlüssel nach Code (erfunden)\",2,1700,\"code-schluessel\"]]",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 19,
+          "name": "Admin: Zahlung als bezahlt vermerken und Status „In Fertigung“ setzen (Testweg ohne Zahlungsdienst)",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Bezahlt gewählt; Erfolgreich aktualisiert.",
+          "dauer_ms": 3215
+        },
+        {
+          "nr": 20,
+          "name": "Adminstatus beim Kunden sichtbar (Bestellseite)",
+          "erwartung": "Status „In Fertigung“ auf /bestellung/<id>?t=…",
+          "ergebnis": "ok",
+          "detail": "Admin in-fertigung, Zahlung bezahlt; Kundenseite zeigt „In Anfertigung“, Zahlung „bezahlt“ sichtbar",
+          "dauer_ms": 742
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0001",
+          "id": 14,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-01-admin-code-artikel.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-02-code-produkt.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-06-admin-sm24-b-2026-0001.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-07-bestellung-status.jpg"
+      ],
+      "dauer_ms": 23024,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-03",
+      "titel": "Schlüssel nach Code: Hersteller, Produkt, Code, Warenkorb, Zahlung, Bestätigung, Adminstatus",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Hersteller: Seite /schluessel-nach-code zeigt den Hersteller und den Artikel",
+          "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
+          "ergebnis": "ok",
+          "detail": "Hersteller ja, Links 1",
+          "dauer_ms": 713
+        },
+        {
+          "nr": 2,
+          "name": "Produkt öffnen",
+          "erwartung": "Produktseite mit Codefeld",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 661
+        },
+        {
+          "nr": 3,
+          "name": "Code 0812, Stückzahl 2, in den Warenkorb",
+          "erwartung": "Position im Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "Warenkorb im Browser gespeichert",
+          "dauer_ms": 492
+        },
+        {
+          "nr": 4,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PRÜFARTIKEL Briefkastenschlüssel",
+          "dauer_ms": 655
+        },
+        {
+          "nr": 5,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "17,00 € + 4,95 € = 21,95 €",
+          "dauer_ms": 725
+        },
+        {
+          "nr": 6,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 707
+        },
+        {
+          "nr": 7,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 457
+        },
+        {
+          "nr": 8,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0002; Hinweis: Zahlung offen",
+          "dauer_ms": 3664
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1308
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0002 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 15, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 82
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0002",
+          "dauer_ms": 1559
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 21,95 €, Kasse 21,95 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Briefkastenschlüssel nach Code (erfunden)\",2,1700,\"code-schluessel\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0002",
+          "id": 15,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-03/P-03-iphone-01-code-produkt.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-iphone-02-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-iphone-03-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-iphone-04-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-iphone-05-admin-sm24-b-2026-0002.jpg"
+      ],
+      "dauer_ms": 13073,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-03",
+      "titel": "Schlüssel nach Code: Hersteller, Produkt, Code, Warenkorb, Zahlung, Bestätigung, Adminstatus",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Hersteller: Seite /schluessel-nach-code zeigt den Hersteller und den Artikel",
+          "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
+          "ergebnis": "ok",
+          "detail": "Hersteller ja, Links 1",
+          "dauer_ms": 713
+        },
+        {
+          "nr": 2,
+          "name": "Produkt öffnen",
+          "erwartung": "Produktseite mit Codefeld",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 661
+        },
+        {
+          "nr": 3,
+          "name": "Code 0812, Stückzahl 2, in den Warenkorb",
+          "erwartung": "Position im Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "Warenkorb im Browser gespeichert",
+          "dauer_ms": 504
+        },
+        {
+          "nr": 4,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PRÜFARTIKEL Briefkastenschlüssel",
+          "dauer_ms": 712
+        },
+        {
+          "nr": 5,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "17,00 € + 4,95 € = 21,95 €",
+          "dauer_ms": 725
+        },
+        {
+          "nr": 6,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 642
+        },
+        {
+          "nr": 7,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 417
+        },
+        {
+          "nr": 8,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0003; Hinweis: Zahlung offen",
+          "dauer_ms": 3654
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1249
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0003 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 16, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 36
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0003",
+          "dauer_ms": 1475
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 21,95 €, Kasse 21,95 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Briefkastenschlüssel nach Code (erfunden)\",2,1700,\"code-schluessel\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0003",
+          "id": 16,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-03/P-03-ipad-01-code-produkt.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-ipad-02-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-ipad-03-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-ipad-04-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-ipad-05-admin-sm24-b-2026-0003.jpg"
+      ],
+      "dauer_ms": 12905,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-03",
+      "titel": "Schlüssel nach Code: Hersteller, Produkt, Code, Warenkorb, Zahlung, Bestätigung, Adminstatus",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Hersteller: Seite /schluessel-nach-code zeigt den Hersteller und den Artikel",
+          "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
+          "ergebnis": "ok",
+          "detail": "Hersteller ja, Links 1",
+          "dauer_ms": 768
+        },
+        {
+          "nr": 2,
+          "name": "Produkt öffnen",
+          "erwartung": "Produktseite mit Codefeld",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 670
+        },
+        {
+          "nr": 3,
+          "name": "Code 0812, Stückzahl 2, in den Warenkorb",
+          "erwartung": "Position im Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "Warenkorb im Browser gespeichert",
+          "dauer_ms": 490
+        },
+        {
+          "nr": 4,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "PRÜFARTIKEL Briefkastenschlüssel",
+          "dauer_ms": 679
+        },
+        {
+          "nr": 5,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "17,00 € + 4,95 € = 21,95 €",
+          "dauer_ms": 726
+        },
+        {
+          "nr": 6,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 643
+        },
+        {
+          "nr": 7,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 415
+        },
+        {
+          "nr": 8,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0004; Hinweis: Zahlung offen",
+          "dauer_ms": 4044
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1254
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0004 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 17, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 31
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0004",
+          "dauer_ms": 1482
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 21,95 €, Kasse 21,95 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"PRÜFARTIKEL Briefkastenschlüssel nach Code (erfunden)\",2,1700,\"code-schluessel\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0004",
+          "id": 17,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-03/P-03-android-01-code-produkt.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-android-02-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-android-03-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-android-04-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-03/P-03-android-05-admin-sm24-b-2026-0004.jpg"
+      ],
+      "dauer_ms": 13221,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-03",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

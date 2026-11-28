@@ -1,0 +1,445 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-10",
+  "titel": "Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt",
+  "zeit": "2026-11-28T21:41:26.095Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 13771
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 8635
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10342
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 8322
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-10-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-10",
+      "titel": "Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Sicherheitscheck /sicherheitstechnik/sicherheitscheck",
+          "erwartung": "Schritt „Um welches Objekt geht es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 730
+        },
+        {
+          "nr": 2,
+          "name": "Fehlerfall: Weiter ohne Objektart",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 629
+        },
+        {
+          "nr": 3,
+          "name": "„Zurück“ ohne Datenverlust („Zugänge und leicht erreichbare Fenster“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "2 Eingaben unverändert (über „Garage, Keller, Nebengebäude und Außenflächen“ und zurück)",
+          "dauer_ms": 981
+        },
+        {
+          "nr": 4,
+          "name": "Fehlerfall: kein Schwerpunkt gewählt",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 1237
+        },
+        {
+          "nr": 5,
+          "name": "Fehlerfall: falsche Datei als Objektfoto",
+          "erwartung": "Server lehnt ab",
+          "ergebnis": "ok",
+          "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
+          "dauer_ms": 645
+        },
+        {
+          "nr": 6,
+          "name": "Uploads: Objektfoto und Grundriss",
+          "erwartung": "zwei Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 4",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 7,
+          "name": "Zusammenfassung mit Bedarf",
+          "erwartung": "Schwerpunkte, Budget sichtbar",
+          "ergebnis": "ok",
+          "detail": "Um welches Objekt geht es? → Zugänge und leicht erreichbare Fenster → Garage, Keller, Nebengebäude und Außenflächen → Vorhandene Kamera-, Alarm- oder Schließtechnik → Wo liegt Ihr Schwerpunkt? → Internet, WLAN und gewünschte App-Steuerung → Fotos und Grundriss hochladen → Budgetrahmen und Vor-Ort-Te",
+          "dauer_ms": 7
+        },
+        {
+          "nr": 8,
+          "name": "Anfrage absenden (Kontakt)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0025",
+          "dauer_ms": 666
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1284
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0025 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 42, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 52
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0025",
+          "dauer_ms": 1590
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "erwartung": "Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "objektfoto/–, objektfoto/–, grundriss/–, grundriss/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0025",
+          "id": 42,
+          "art": "anfrage",
+          "bereich": "sicherheitstechnik",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-10/P-10-desktop-01-sicherheit-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-10/P-10-desktop-02-admin-sm24-a-2026-0025.jpg"
+      ],
+      "dauer_ms": 13771,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-10",
+      "titel": "Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Sicherheitscheck /sicherheitstechnik/sicherheitscheck",
+          "erwartung": "Schritt „Um welches Objekt geht es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 680
+        },
+        {
+          "nr": 2,
+          "name": "Uploads: Objektfoto und Grundriss",
+          "erwartung": "zwei Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 3",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung mit Bedarf",
+          "erwartung": "Schwerpunkte, Budget sichtbar",
+          "ergebnis": "ok",
+          "detail": "Um welches Objekt geht es? → Zugänge und leicht erreichbare Fenster → Garage, Keller, Nebengebäude und Außenflächen → Vorhandene Kamera-, Alarm- oder Schließtechnik → Wo liegt Ihr Schwerpunkt? → Internet, WLAN und gewünschte App-Steuerung → Fotos und Grundriss hochladen → Budgetrahmen und Vor-Ort-Te",
+          "dauer_ms": 2
+        },
+        {
+          "nr": 4,
+          "name": "Anfrage absenden (Kontakt)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0026",
+          "dauer_ms": 1263
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1303
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0026 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 43, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 38
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0026",
+          "dauer_ms": 1594
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "erwartung": "Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "objektfoto/–, grundriss/–, grundriss/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0026",
+          "id": 43,
+          "art": "anfrage",
+          "bereich": "sicherheitstechnik",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-10/P-10-iphone-01-sicherheit-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-10/P-10-iphone-02-admin-sm24-a-2026-0026.jpg"
+      ],
+      "dauer_ms": 8635,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-10",
+      "titel": "Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Sicherheitscheck /sicherheitstechnik/sicherheitscheck",
+          "erwartung": "Schritt „Um welches Objekt geht es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 700
+        },
+        {
+          "nr": 2,
+          "name": "Uploads: Objektfoto und Grundriss",
+          "erwartung": "zwei Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 3",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung mit Bedarf",
+          "erwartung": "Schwerpunkte, Budget sichtbar",
+          "ergebnis": "ok",
+          "detail": "Um welches Objekt geht es? → Zugänge und leicht erreichbare Fenster → Garage, Keller, Nebengebäude und Außenflächen → Vorhandene Kamera-, Alarm- oder Schließtechnik → Wo liegt Ihr Schwerpunkt? → Internet, WLAN und gewünschte App-Steuerung → Fotos und Grundriss hochladen → Budgetrahmen und Vor-Ort-Te",
+          "dauer_ms": 2
+        },
+        {
+          "nr": 4,
+          "name": "Anfrage absenden (Kontakt)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0027",
+          "dauer_ms": 446
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1562
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0027 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 44, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 25
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0027",
+          "dauer_ms": 1646
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "erwartung": "Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "objektfoto/–, grundriss/–, grundriss/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0027",
+          "id": 44,
+          "art": "anfrage",
+          "bereich": "sicherheitstechnik",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-10/P-10-ipad-01-sicherheit-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-10/P-10-ipad-02-admin-sm24-a-2026-0027.jpg"
+      ],
+      "dauer_ms": 10342,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-10",
+      "titel": "Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Sicherheitscheck /sicherheitstechnik/sicherheitscheck",
+          "erwartung": "Schritt „Um welches Objekt geht es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 671
+        },
+        {
+          "nr": 2,
+          "name": "Uploads: Objektfoto und Grundriss",
+          "erwartung": "zwei Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 3",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung mit Bedarf",
+          "erwartung": "Schwerpunkte, Budget sichtbar",
+          "ergebnis": "ok",
+          "detail": "Um welches Objekt geht es? → Zugänge und leicht erreichbare Fenster → Garage, Keller, Nebengebäude und Außenflächen → Vorhandene Kamera-, Alarm- oder Schließtechnik → Wo liegt Ihr Schwerpunkt? → Internet, WLAN und gewünschte App-Steuerung → Fotos und Grundriss hochladen → Budgetrahmen und Vor-Ort-Te",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 4,
+          "name": "Anfrage absenden (Kontakt)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0028",
+          "dauer_ms": 1263
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1233
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0028 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 45, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 25
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0028",
+          "dauer_ms": 1574
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "erwartung": "Bedarf, Budget, Kontakt und Uploads im Vorgang",
+          "ergebnis": "ok",
+          "detail": "objektfoto/–, grundriss/–, grundriss/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0028",
+          "id": 45,
+          "art": "anfrage",
+          "bereich": "sicherheitstechnik",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-10/P-10-android-01-sicherheit-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-10/P-10-android-02-admin-sm24-a-2026-0028.jpg"
+      ],
+      "dauer_ms": 8322,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-10",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

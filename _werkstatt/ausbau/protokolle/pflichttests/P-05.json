@@ -1,0 +1,539 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-05",
+  "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
+  "zeit": "2026-11-28T21:37:17.299Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 19185
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9741
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9746
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10447
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-05-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-05",
+      "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-einschicken zeigt Kosten",
+          "erwartung": "Versandkosten bzw. Preise in Euro",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 748
+        },
+        {
+          "nr": 2,
+          "name": "Anmeldung /schluessel-einschicken/anmelden",
+          "erwartung": "Schritt „Was schicken Sie ein?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 640
+        },
+        {
+          "nr": 3,
+          "name": "Fehlerfall: Weiter ohne Schlüsselart",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 625
+        },
+        {
+          "nr": 4,
+          "name": "„Zurück“ ohne Datenverlust („Wie schicken Sie den Schlüssel?“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "3 Eingaben unverändert (über „Kontakt und Rücksendeanschrift“ und zurück)",
+          "dauer_ms": 1072
+        },
+        {
+          "nr": 5,
+          "name": "Fehlerfall: Postleitzahl der Rücksendeanschrift ungültig („123“)",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 642
+        },
+        {
+          "nr": 6,
+          "name": "Versandoptionen mit Kosten",
+          "erwartung": "DHL Paket, Einschreiben mit Betrag",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 7,
+          "name": "Zusammenfassung „Begleitschein erstellen“",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Was schicken Sie ein? → Ihr Nachweis → Wie schicken Sie den Schlüssel? → Kontakt und Rücksendeanschrift → Angaben prüfen und Begleitschein erstellen",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 8,
+          "name": "Begleitschein erstellen (Absenden)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0017",
+          "dauer_ms": 844
+        },
+        {
+          "nr": 9,
+          "name": "Label: Begleitschein als PDF herunterladen",
+          "erwartung": "Download einer PDF-Datei mit Inhalt",
+          "ergebnis": "ok",
+          "detail": "Begleitschein-SM24-A-2026-0017.pdf, 14758 Byte, Kopf %PDF-",
+          "dauer_ms": 85
+        },
+        {
+          "nr": 10,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1379
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0017 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 22, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 49
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0017",
+          "dauer_ms": 1526
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Einsendung: Versandvariante und Kopien im Vorgang",
+          "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
+          "ergebnis": "ok",
+          "detail": "anfrage/schluessel-nach-vorlage",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Tracking der Einsendung eintragen und Status „In Fertigung“",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Sendungsnummer zur Werkstatt eingetragen; Erfolgreich aktualisiert.",
+          "dauer_ms": 2919
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Rückversand mit Dienstleister und Sendungsnummer, Status „Versendet“",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.",
+          "dauer_ms": 3635
+        },
+        {
+          "nr": 16,
+          "name": "Kunde sieht Rückversand mit Sendungsverfolgung (Terminstatus)",
+          "erwartung": "Status „Versendet“ und Sendungsnummer",
+          "ergebnis": "ok",
+          "detail": "Admin versendet 00340434161094099999; Kunde zeigt Versendet, Sendungsverfolgung sichtbar",
+          "dauer_ms": 1141
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0017",
+          "id": 22,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Versandlabel des Versanddienstleisters ist zurückgestellt (FA-SHOP-07); geprüft wird der Begleitschein der Seite. Ein echtes Label prüft ein Mensch mit Versandkonto."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-01-einsenden-versand.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-02-einsenden-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-03-admin-sm24-a-2026-0017.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-04-admin-rueckversand.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-05-einsenden-status.jpg"
+      ],
+      "dauer_ms": 19185,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-05",
+      "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-einschicken zeigt Kosten",
+          "erwartung": "Versandkosten bzw. Preise in Euro",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 725
+        },
+        {
+          "nr": 2,
+          "name": "Anmeldung /schluessel-einschicken/anmelden",
+          "erwartung": "Schritt „Was schicken Sie ein?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 653
+        },
+        {
+          "nr": 3,
+          "name": "Versandoptionen mit Kosten",
+          "erwartung": "DHL Paket, Einschreiben mit Betrag",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 4,
+          "name": "Zusammenfassung „Begleitschein erstellen“",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Was schicken Sie ein? → Ihr Nachweis → Wie schicken Sie den Schlüssel? → Kontakt und Rücksendeanschrift → Angaben prüfen und Begleitschein erstellen",
+          "dauer_ms": 3
+        },
+        {
+          "nr": 5,
+          "name": "Begleitschein erstellen (Absenden)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0018",
+          "dauer_ms": 3271
+        },
+        {
+          "nr": 6,
+          "name": "Label: Begleitschein als PDF herunterladen",
+          "erwartung": "Download einer PDF-Datei mit Inhalt",
+          "ergebnis": "ok",
+          "detail": "Begleitschein-SM24-A-2026-0018.pdf, 14840 Byte, Kopf %PDF-",
+          "dauer_ms": 41
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1278
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0018 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 23, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 32
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0018",
+          "dauer_ms": 1519
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Einsendung: Versandvariante und Kopien im Vorgang",
+          "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
+          "ergebnis": "ok",
+          "detail": "anfrage/schluessel-nach-vorlage",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0018",
+          "id": 23,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Versandlabel des Versanddienstleisters ist zurückgestellt (FA-SHOP-07); geprüft wird der Begleitschein der Seite. Ein echtes Label prüft ein Mensch mit Versandkonto."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-05/P-05-iphone-01-einsenden-versand.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-iphone-02-einsenden-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-iphone-03-admin-sm24-a-2026-0018.jpg"
+      ],
+      "dauer_ms": 9741,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-05",
+      "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-einschicken zeigt Kosten",
+          "erwartung": "Versandkosten bzw. Preise in Euro",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 698
+        },
+        {
+          "nr": 2,
+          "name": "Anmeldung /schluessel-einschicken/anmelden",
+          "erwartung": "Schritt „Was schicken Sie ein?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 662
+        },
+        {
+          "nr": 3,
+          "name": "Versandoptionen mit Kosten",
+          "erwartung": "DHL Paket, Einschreiben mit Betrag",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 4,
+          "name": "Zusammenfassung „Begleitschein erstellen“",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Was schicken Sie ein? → Ihr Nachweis → Wie schicken Sie den Schlüssel? → Kontakt und Rücksendeanschrift → Angaben prüfen und Begleitschein erstellen",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 5,
+          "name": "Begleitschein erstellen (Absenden)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0019",
+          "dauer_ms": 2829
+        },
+        {
+          "nr": 6,
+          "name": "Label: Begleitschein als PDF herunterladen",
+          "erwartung": "Download einer PDF-Datei mit Inhalt",
+          "ergebnis": "ok",
+          "detail": "Begleitschein-SM24-A-2026-0019.pdf, 14802 Byte, Kopf %PDF-",
+          "dauer_ms": 41
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1256
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0019 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 24, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 31
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0019",
+          "dauer_ms": 1532
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Einsendung: Versandvariante und Kopien im Vorgang",
+          "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
+          "ergebnis": "ok",
+          "detail": "anfrage/schluessel-nach-vorlage",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0019",
+          "id": 24,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Versandlabel des Versanddienstleisters ist zurückgestellt (FA-SHOP-07); geprüft wird der Begleitschein der Seite. Ein echtes Label prüft ein Mensch mit Versandkonto."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-01-einsenden-versand.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-02-einsenden-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-03-admin-sm24-a-2026-0019.jpg"
+      ],
+      "dauer_ms": 9746,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-05",
+      "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-einschicken zeigt Kosten",
+          "erwartung": "Versandkosten bzw. Preise in Euro",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 767
+        },
+        {
+          "nr": 2,
+          "name": "Anmeldung /schluessel-einschicken/anmelden",
+          "erwartung": "Schritt „Was schicken Sie ein?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 674
+        },
+        {
+          "nr": 3,
+          "name": "Versandoptionen mit Kosten",
+          "erwartung": "DHL Paket, Einschreiben mit Betrag",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 4,
+          "name": "Zusammenfassung „Begleitschein erstellen“",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Was schicken Sie ein? → Ihr Nachweis → Wie schicken Sie den Schlüssel? → Kontakt und Rücksendeanschrift → Angaben prüfen und Begleitschein erstellen",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 5,
+          "name": "Begleitschein erstellen (Absenden)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0020",
+          "dauer_ms": 3284
+        },
+        {
+          "nr": 6,
+          "name": "Label: Begleitschein als PDF herunterladen",
+          "erwartung": "Download einer PDF-Datei mit Inhalt",
+          "ergebnis": "ok",
+          "detail": "Begleitschein-SM24-A-2026-0020.pdf, 14677 Byte, Kopf %PDF-",
+          "dauer_ms": 59
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1694
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0020 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 25, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 28
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0020",
+          "dauer_ms": 1600
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Einsendung: Versandvariante und Kopien im Vorgang",
+          "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
+          "ergebnis": "ok",
+          "detail": "anfrage/schluessel-nach-vorlage",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0020",
+          "id": 25,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Versandlabel des Versanddienstleisters ist zurückgestellt (FA-SHOP-07); geprüft wird der Begleitschein der Seite. Ein echtes Label prüft ein Mensch mit Versandkonto."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-05/P-05-android-01-einsenden-versand.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-android-02-einsenden-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-android-03-admin-sm24-a-2026-0020.jpg"
+      ],
+      "dauer_ms": 10447,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-05",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-08",
+  "titel": "Schließanlagen: alle Fragepfade, Uploads, Zusammenfassung, Adminbericht",
+  "zeit": "2026-11-28T21:39:57.066Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 15568
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9618
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 11407
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9619
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-08-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-08",
+      "titel": "Schließanlagen: alle Fragepfade, Uploads, Zusammenfassung, Adminbericht",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /schliessanlagen/konfigurator",
+          "erwartung": "erster Schritt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, „Wer plant das Projekt?“",
+          "dauer_ms": 779
+        },
+        {
+          "nr": 2,
+          "name": "Fehlerfall: Weiter ohne Objektart",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 627
+        },
+        {
+          "nr": 3,
+          "name": "„Zurück“ ohne Datenverlust („Nutzer und Rollen“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "5 Eingaben unverändert (über „Bestehende Anlage“ und zurück)",
+          "dauer_ms": 461
+        },
+        {
+          "nr": 4,
+          "name": "Fehlerfall: falsche Datei als Grundriss",
+          "erwartung": "Server lehnt ab",
+          "ergebnis": "ok",
+          "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
+          "dauer_ms": 670
+        },
+        {
+          "nr": 5,
+          "name": "Alle Fragepfade bis „Zusammenfassung und Kontakt“ (mit bestehender Anlage, Rechten, Erweiterung, Hauptschlüssel)",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Wer plant das Projekt?:weiter → Ihr Objekt:weiter → Nutzer und Rollen:weiter → Bestehende Anlage:weiter → Erweiterung in der Zukunft:weiter → Türen und Schließstellen:weiter → Wer darf welche Tür öffnen?:weiter → Anzahl der Schlüssel:weiter → Unterlagen hochladen:weiter → Montage, Beratung und Zeitraum:weiter → Zusammenfassung und Kontakt:ende",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 6,
+          "name": "Zusammenfassung nennt die Angaben",
+          "erwartung": "Tür, Gruppe, Schlüsselzahl sichtbar",
+          "ergebnis": "ok",
+          "detail": "Haustür, Mieter",
+          "dauer_ms": 2
+        },
+        {
+          "nr": 7,
+          "name": "Projekt absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0001",
+          "dauer_ms": 451
+        },
+        {
+          "nr": 8,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1290
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0001 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 34, Status neu, Art projekt, Bereich schliessanlagen",
+          "dauer_ms": 45
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0001",
+          "dauer_ms": 1729
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Projekt: Art, Unterlagen, Angaben",
+          "erwartung": "Projekt: Art, Unterlagen, Angaben",
+          "ergebnis": "ok",
+          "detail": "projekt; Dateien dokument/–, grundriss/–, grundriss/–, objektfoto/–",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 12,
+          "name": "Adminbericht: Vorgangsblatt (PDF/Druckansicht) aus dem Admin",
+          "erwartung": "Knopf „Vorgangsblatt“ vorhanden",
+          "ergebnis": "ok",
+          "detail": "2 Bedienelement(e)",
+          "dauer_ms": 1708
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0001",
+          "id": 34,
+          "art": "projekt",
+          "bereich": "schliessanlagen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-08/P-08-desktop-01-schliessanlage-uploads.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-desktop-02-schliessanlage-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-desktop-03-admin-sm24-p-2026-0001.jpg"
+      ],
+      "dauer_ms": 15568,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-08",
+      "titel": "Schließanlagen: alle Fragepfade, Uploads, Zusammenfassung, Adminbericht",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /schliessanlagen/konfigurator",
+          "erwartung": "erster Schritt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, „Wer plant das Projekt?“",
+          "dauer_ms": 694
+        },
+        {
+          "nr": 2,
+          "name": "Alle Fragepfade bis „Zusammenfassung und Kontakt“ (mit bestehender Anlage, Rechten, Erweiterung, Hauptschlüssel)",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Wer plant das Projekt?:weiter → Ihr Objekt:weiter → Nutzer und Rollen:weiter → Bestehende Anlage:weiter → Erweiterung in der Zukunft:weiter → Türen und Schließstellen:weiter → Wer darf welche Tür öffnen?:weiter → Anzahl der Schlüssel:weiter → Unterlagen hochladen:weiter → Montage, Beratung und Zeitraum:weiter → Zusammenfassung und Kontakt:ende",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung nennt die Angaben",
+          "erwartung": "Tür, Gruppe, Schlüsselzahl sichtbar",
+          "ergebnis": "ok",
+          "detail": "Haustür, Mieter",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 4,
+          "name": "Projekt absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0002",
+          "dauer_ms": 463
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1268
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0002 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 35, Status neu, Art projekt, Bereich schliessanlagen",
+          "dauer_ms": 32
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0002",
+          "dauer_ms": 1738
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Projekt: Art, Unterlagen, Angaben",
+          "erwartung": "Projekt: Art, Unterlagen, Angaben",
+          "ergebnis": "ok",
+          "detail": "projekt; Dateien dokument/–, grundriss/–, objektfoto/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0002",
+          "id": 35,
+          "art": "projekt",
+          "bereich": "schliessanlagen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-08/P-08-iphone-01-schliessanlage-uploads.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-iphone-02-schliessanlage-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-iphone-03-admin-sm24-p-2026-0002.jpg"
+      ],
+      "dauer_ms": 9618,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-08",
+      "titel": "Schließanlagen: alle Fragepfade, Uploads, Zusammenfassung, Adminbericht",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /schliessanlagen/konfigurator",
+          "erwartung": "erster Schritt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, „Wer plant das Projekt?“",
+          "dauer_ms": 693
+        },
+        {
+          "nr": 2,
+          "name": "Alle Fragepfade bis „Zusammenfassung und Kontakt“ (mit bestehender Anlage, Rechten, Erweiterung, Hauptschlüssel)",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Wer plant das Projekt?:weiter → Ihr Objekt:weiter → Nutzer und Rollen:weiter → Bestehende Anlage:weiter → Erweiterung in der Zukunft:weiter → Türen und Schließstellen:weiter → Wer darf welche Tür öffnen?:weiter → Anzahl der Schlüssel:weiter → Unterlagen hochladen:weiter → Montage, Beratung und Zeitraum:weiter → Zusammenfassung und Kontakt:ende",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung nennt die Angaben",
+          "erwartung": "Tür, Gruppe, Schlüsselzahl sichtbar",
+          "ergebnis": "ok",
+          "detail": "Haustür, Mieter",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 4,
+          "name": "Projekt absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0003",
+          "dauer_ms": 453
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1233
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0003 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 36, Status neu, Art projekt, Bereich schliessanlagen",
+          "dauer_ms": 42
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0003",
+          "dauer_ms": 1731
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Projekt: Art, Unterlagen, Angaben",
+          "erwartung": "Projekt: Art, Unterlagen, Angaben",
+          "ergebnis": "ok",
+          "detail": "projekt; Dateien dokument/–, grundriss/–, objektfoto/–",
+          "dauer_ms": 1
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0003",
+          "id": 36,
+          "art": "projekt",
+          "bereich": "schliessanlagen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-08/P-08-ipad-01-schliessanlage-uploads.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-ipad-02-schliessanlage-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-ipad-03-admin-sm24-p-2026-0003.jpg"
+      ],
+      "dauer_ms": 11407,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-08",
+      "titel": "Schließanlagen: alle Fragepfade, Uploads, Zusammenfassung, Adminbericht",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /schliessanlagen/konfigurator",
+          "erwartung": "erster Schritt",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, „Wer plant das Projekt?“",
+          "dauer_ms": 708
+        },
+        {
+          "nr": 2,
+          "name": "Alle Fragepfade bis „Zusammenfassung und Kontakt“ (mit bestehender Anlage, Rechten, Erweiterung, Hauptschlüssel)",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Wer plant das Projekt?:weiter → Ihr Objekt:weiter → Nutzer und Rollen:weiter → Bestehende Anlage:weiter → Erweiterung in der Zukunft:weiter → Türen und Schließstellen:weiter → Wer darf welche Tür öffnen?:weiter → Anzahl der Schlüssel:weiter → Unterlagen hochladen:weiter → Montage, Beratung und Zeitraum:weiter → Zusammenfassung und Kontakt:ende",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung nennt die Angaben",
+          "erwartung": "Tür, Gruppe, Schlüsselzahl sichtbar",
+          "ergebnis": "ok",
+          "detail": "Haustür, Mieter",
+          "dauer_ms": 5
+        },
+        {
+          "nr": 4,
+          "name": "Projekt absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-P-2026-0004",
+          "dauer_ms": 465
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1276
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-P-2026-0004 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 37, Status neu, Art projekt, Bereich schliessanlagen",
+          "dauer_ms": 34
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-P-2026-0004",
+          "dauer_ms": 1713
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Projekt: Art, Unterlagen, Angaben",
+          "erwartung": "Projekt: Art, Unterlagen, Angaben",
+          "ergebnis": "ok",
+          "detail": "projekt; Dateien dokument/–, grundriss/–, objektfoto/–",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-P-2026-0004",
+          "id": 37,
+          "art": "projekt",
+          "bereich": "schliessanlagen",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-08/P-08-android-01-schliessanlage-uploads.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-android-02-schliessanlage-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-08/P-08-android-03-admin-sm24-p-2026-0004.jpg"
+      ],
+      "dauer_ms": 9619,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-08",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

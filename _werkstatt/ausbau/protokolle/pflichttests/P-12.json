@@ -1,0 +1,278 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-12",
+  "titel": "Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte (zwei Rollen, FA-22-00)",
+  "zeit": "2026-11-28T21:52:21.666Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 25994
+    }
+  ],
+  "kontaktbogen": "protokolle/pflichttests/P-12-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-12",
+      "titel": "Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte (zwei Rollen, FA-22-00)",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1759
+        },
+        {
+          "nr": 2,
+          "name": "Inhaber: Produkte öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 2 Einträge",
+          "dauer_ms": 1155
+        },
+        {
+          "nr": 3,
+          "name": "Inhaber: Kategorien öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 13 Einträge",
+          "dauer_ms": 1036
+        },
+        {
+          "nr": 4,
+          "name": "Inhaber: Bestellungen und Vorgänge öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 67 Einträge",
+          "dauer_ms": 1135
+        },
+        {
+          "nr": 5,
+          "name": "Inhaber: Partnerbetriebe öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 2 Einträge",
+          "dauer_ms": 932
+        },
+        {
+          "nr": 6,
+          "name": "Inhaber: Inhalte (Seiten) öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 39 Einträge",
+          "dauer_ms": 919
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Mitarbeiter)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1670
+        },
+        {
+          "nr": 8,
+          "name": "Mitarbeiter: Produkte öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 2 Einträge",
+          "dauer_ms": 1102
+        },
+        {
+          "nr": 9,
+          "name": "Mitarbeiter: Kategorien öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 13 Einträge",
+          "dauer_ms": 968
+        },
+        {
+          "nr": 10,
+          "name": "Mitarbeiter: Bestellungen und Vorgänge öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 67 Einträge",
+          "dauer_ms": 1020
+        },
+        {
+          "nr": 11,
+          "name": "Mitarbeiter: Partnerbetriebe öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 2 Einträge",
+          "dauer_ms": 834
+        },
+        {
+          "nr": 12,
+          "name": "Mitarbeiter: Inhalte (Seiten) öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 39 Einträge",
+          "dauer_ms": 803
+        },
+        {
+          "nr": 13,
+          "name": "Kategorie ändern und zurücksetzen (Inhaber, Browser)",
+          "erwartung": "Name gespeichert, beim Kunden sichtbar, danach wieder hergestellt",
+          "ergebnis": "ok",
+          "detail": "„Türgarnituren (Prüfung)“ (auf der Kategorieseite sichtbar) → „Türgarnituren“",
+          "dauer_ms": 2840
+        },
+        {
+          "nr": 14,
+          "name": "Mitarbeiter: Artikel endgültig löschen gesperrt",
+          "erwartung": "HTTP 403 (nur Inhaber)",
+          "ergebnis": "ok",
+          "detail": "HTTP 403",
+          "dauer_ms": 14
+        },
+        {
+          "nr": 15,
+          "name": "Mitarbeiter: Artikel in den Papierkorb legen erlaubt",
+          "erwartung": "HTTP 200",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 51
+        },
+        {
+          "nr": 16,
+          "name": "Inhaber: Artikel endgültig löschen erlaubt",
+          "erwartung": "HTTP 200",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 50
+        },
+        {
+          "nr": 17,
+          "name": "Mitarbeiter: Zylindersysteme speichern gesperrt, Inhaber erlaubt",
+          "erwartung": "Mitarbeiter 403, Inhaber 200",
+          "ergebnis": "ok",
+          "detail": "Mitarbeiter 403, Inhaber 200",
+          "dauer_ms": 63
+        },
+        {
+          "nr": 18,
+          "name": "Mitarbeiter: Benutzer anlegen gesperrt",
+          "erwartung": "HTTP 403",
+          "ergebnis": "ok",
+          "detail": "HTTP 403",
+          "dauer_ms": 11
+        },
+        {
+          "nr": 19,
+          "name": "Pflegeprobe: Rechte des Mitarbeiterzugangs je Pflegeaufgabe (dokumentiert)",
+          "erwartung": "Ergebnis je Aufgabe festgehalten",
+          "ergebnis": "ok",
+          "detail": "Artikel als Entwurf anlegen: 201; Kategorie ändern: 200; Inhaltsseite ändern: 200; Ortsseite pflegen: 403; Partnerbetrieb prüfen (Notiz): 200; Einstellungen ändern: 403",
+          "dauer_ms": 409
+        },
+        {
+          "nr": 20,
+          "name": "Kunde: Knopf „Nachricht an den Kunden“ am Vorgang",
+          "erwartung": "Bedienelement vorhanden (Mitarbeiter)",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0015",
+          "dauer_ms": 1657
+        },
+        {
+          "nr": 21,
+          "name": "Storno einer Bestellung (Mitarbeiter, Browser)",
+          "erwartung": "Status „Storniert“ gespeichert, Erstattungsentscheidung vermerkt",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0015: storniert; Erfolgreich aktualisiert.",
+          "dauer_ms": 3277
+        },
+        {
+          "nr": 22,
+          "name": "Vermittlung und Auszahlung: Reiter am Vorgang für beide Rollen sichtbar",
+          "erwartung": "Reiter „Vermittlung“",
+          "ergebnis": "ok",
+          "detail": "Inhaber: ja, Mitarbeiter: ja",
+          "dauer_ms": 3263
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "rechte": [
+        [
+          "Artikel endgültig löschen",
+          "Mitarbeiter",
+          403
+        ],
+        [
+          "Artikel in den Papierkorb",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Artikel endgültig löschen",
+          "Inhaber",
+          200
+        ],
+        [
+          "Zylindersysteme speichern",
+          "Mitarbeiter",
+          403
+        ],
+        [
+          "Zylindersysteme speichern",
+          "Inhaber",
+          200
+        ],
+        [
+          "Benutzer anlegen",
+          "Mitarbeiter",
+          403
+        ]
+      ],
+      "pflegeprobe": [
+        [
+          "Artikel als Entwurf anlegen",
+          "Mitarbeiter",
+          201
+        ],
+        [
+          "Kategorie ändern",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Inhaltsseite ändern",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Ortsseite pflegen",
+          "Mitarbeiter",
+          403
+        ],
+        [
+          "Partnerbetrieb prüfen (Notiz)",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Einstellungen ändern",
+          "Mitarbeiter",
+          403
+        ]
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-01-admin-inhaber-liste.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-02-admin-team-liste.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-03-admin-storno.jpg"
+      ],
+      "dauer_ms": 25994,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    }
+  ]
+}
