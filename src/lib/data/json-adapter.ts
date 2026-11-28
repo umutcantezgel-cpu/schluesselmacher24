@@ -33,6 +33,8 @@ const FILE_NAMES: Record<CollectionName, string> = {
   tutorials: 'tutorials.json',
   // BKS PZ 88 (B28-PZ88-01): Preisliste der Inhaberin, Rückfall in den Defaults.
   bksPz88: 'bks-pz88.json',
+  // ABUS Magtec.1500 (B28-MAGTEC-01): Preisraster aus dem Briefing der Inhaberin, Rückfall in den Defaults.
+  abusMagtec: 'abus-magtec.json',
 };
 
 /**

@@ -162,6 +162,9 @@ export class PayloadAdapter implements DataAdapter {
       // aus content/bks-pz88.json. Ein späteres Global liefert hier dieselbe Form.
       case 'bksPz88':
         return defaults.bksPz88();
+      // ABUS Magtec.1500 (B28-MAGTEC-01): ebenso ohne Global; es gilt content/abus-magtec.json.
+      case 'abusMagtec':
+        return defaults.abusMagtec();
     }
   }
 

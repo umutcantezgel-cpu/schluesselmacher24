@@ -9,6 +9,7 @@
  * Dateien in src/app). Ein Test hält die Liste mit den Ordnern gleich.
  */
 export const VORHANDENE_ROUTEN: readonly string[] = [
+  'abus-magtec',
   'admin',
   'api',
   'artikel',

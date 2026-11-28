@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getCodeLines, getCollection, getKategorien, getRubrik, getShopKategorien } from '@/lib/data';
+import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 import { codeKategorien, kategoriePfad } from '@/lib/codelinie';
 import { formatNumber } from '@/lib/format';
@@ -23,8 +24,14 @@ export const metadata: Metadata = {
 
 const CRUMBS = [{ href: '/shop', label: 'Shop' }];
 
-/** BKS PZ 88: Einzel- und Sperrschließung als eigene Einstiege bei den gleichschließenden Zylindern. */
-const PZ88_EINSTIEGE = Object.values(PZ88_POSITION).map((weg) => ({ href: weg.konfigurator, label: weg.label }));
+/**
+ * BKS PZ 88 (Einzel- und Sperrschließung) und ABUS Magtec.1500 (Einzelschließung, gleichschließend, B28-MAGTEC-01)
+ * als eigene Einstiege bei den gleichschließenden Zylindern.
+ */
+const SYSTEM_EINSTIEGE = [...Object.values(PZ88_POSITION), ...Object.values(MAGTEC_POSITION)].map((weg) => ({
+  href: weg.konfigurator,
+  label: weg.label,
+}));
 
 /**
  * Einstieg in den Shop nach Kategorien (FA-10, FA-SHOP-01B Punkt 1): die
@@ -70,8 +77,8 @@ export default async function ShopSeite() {
             const zahl = anzahlen.get(kategorie.id) ?? 0;
             const weg = kategorieWeg(kategorie, zahl, kategorie.id === ersteArtikelId);
             const unter = kategorie.art === 'codeprodukte' ? unterCode.filter((k) => k.kategorie.eltern === kategorie.id) : [];
-            // Eigene Einstiege neben dem Konfigurator (B28-SHOP-01): die zwei Bestellwege für BKS PZ 88.
-            const einstiege = kategorie.art === 'konfigurator' && kategorie.ziel.startsWith('/gleichschliessende-zylinder') ? PZ88_EINSTIEGE : [];
+            // Eigene Einstiege neben dem Konfigurator (B28-SHOP-01, B28-MAGTEC-01): die Wege für BKS PZ 88 und ABUS Magtec.
+            const einstiege = kategorie.art === 'konfigurator' && kategorie.ziel.startsWith('/gleichschliessende-zylinder') ? SYSTEM_EINSTIEGE : [];
             // Foto der Kategorie nur, wenn die Inhaberin eines hinterlegt hat; ohne Foto bleibt die Zeile wie bisher.
             const foto = kategorie.bild?.bild ? kategorie.bild : undefined;
             return (

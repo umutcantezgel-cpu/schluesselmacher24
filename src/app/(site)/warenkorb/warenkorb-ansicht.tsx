@@ -12,8 +12,12 @@ import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { VERFUEGBARKEIT_LABEL, verfuegbarkeitVon } from '@/lib/data/shop';
 import { artikelAnfragePfad } from '@/lib/artikel';
-import { PZ88_POSITION, aufstellungZeilen, bestellungProblem, preisAufstellung, type Pz88Aufstellung } from '@/lib/bks-pz88/kern';
+import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
+import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { aufstellungZeilen, bestellungProblem, preisAufstellung, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
+import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import { standardPositionPruefen, standardPreisdaten, varianteBezeichnung, varianteMerkmalText, varianteNachId } from '@/lib/varianten';
 import type {
@@ -47,6 +51,8 @@ export interface WarenkorbAnsichtProps {
   catalog: CylinderCatalog;
   /** Preisliste BKS PZ 88: Positionen der Einzel- und Sperrschließung rechnen damit wie die Kasse. */
   pz88: BksPz88Daten;
+  /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01); ohne Daten ist eine solche Position nicht bestellbar. */
+  magtec?: AbusMagtecDaten;
   /** Abholort bei der Versandart „Abholung“ — ohne gepflegten Standort entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
 }
@@ -57,13 +63,19 @@ const ABHOLUNG = 'abholung';
 type CodePosition = Extract<CartItem, { kind: 'code-schluessel' }>;
 type ZylinderPosition = Extract<CartItem, { kind: 'zylinder-schliessung' }>;
 type StandardPosition = Extract<CartItem, { kind: 'standard' }>;
-type Pz88Position = Extract<CartItem, { kind: 'bks-pz88' }>;
+type SystemPosition = Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>;
 
 type Position =
   | { art: 'code'; item: CodePosition; line: CodeLine | null }
   | { art: 'zylinder'; item: ZylinderPosition; breakdown: CylinderPriceBreakdown }
-  | { art: 'pz88'; item: Pz88Position; aufstellung: Pz88Aufstellung; problem: string | null }
+  | { art: 'system'; item: SystemPosition; profil: SystemProfil; name: string; aufstellung: SystemAufstellung | null; problem: string | null }
   | { art: 'standard'; item: StandardPosition; article: StandardArticle | null };
+
+/** Profil je Art der Warenkorbposition, auch wenn die Daten des Systems fehlen. */
+const SYSTEM_PROFIL: Record<SystemPosition['kind'], SystemProfil> = { 'bks-pz88': PZ88_PROFIL, 'abus-magtec': MAGTEC_PROFIL };
+
+/** Position eines Zylindersystems ohne Daten (etwa ohne Preisraster): nicht bestellbar. */
+const SYSTEM_FEHLT = 'Die Angaben zu diesem System sind gerade nicht verfügbar.';
 
 /** Versandarten, die zu allen Produktklassen im Warenkorb passen. */
 function passendeVersandarten(items: CartItem[], shipping: ShippingOption[]): ShippingOption[] {
@@ -113,7 +125,7 @@ function staffelHinweis(line: CodeLine): string | null {
   return `Einzelpreis ${formatCents(line.priceCents)} je Stück, ${stufen.join(', ')}.`;
 }
 
-export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, werkstatt }: WarenkorbAnsichtProps) {
+export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt }: WarenkorbAnsichtProps) {
   const items = useCartStore((state) => state.items);
   const shippingOptionId = useCartStore((state) => state.shippingOptionId);
   const updateQty = useCartStore((state) => state.updateQty);
@@ -147,14 +159,22 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
             article,
           };
         }
-        if (item.kind === 'bks-pz88') {
-          // Preis wie beim Absenden aus der Preisliste; eine nicht mehr bestellbare Position ist gesperrt.
-          const aufstellung = preisAufstellung(pz88, item.bestellung);
+        if (item.kind === 'bks-pz88' || item.kind === 'abus-magtec') {
+          // Preis wie beim Absenden aus den Daten des Systems; eine nicht mehr bestellbare Position ist gesperrt,
+          // ebenso eine, deren Preise die Inhaberin noch nicht freigegeben hat (ABUS Magtec).
+          const daten: ZylinderSystemDaten | undefined = item.kind === 'bks-pz88' ? pz88 : magtec;
+          const profil = SYSTEM_PROFIL[item.kind];
+          if (!daten) {
+            return { art: 'system', item, profil, name: profil.position[item.bestellung.weg].label, aufstellung: null, problem: SYSTEM_FEHLT };
+          }
+          const aufstellung = preisAufstellung(daten, item.bestellung);
           return {
-            art: 'pz88',
+            art: 'system',
             item: { ...item, unitPriceCents: aufstellung.summeCents },
+            profil: daten.profil,
+            name: daten.name,
             aufstellung,
-            problem: bestellungProblem(pz88, item.bestellung),
+            problem: preisSperre(daten) ?? bestellungProblem(daten, item.bestellung),
           };
         }
         const breakdown = priceCylinderOrder(item.draft, catalog);
@@ -164,7 +184,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           breakdown,
         };
       }),
-    [items, codeLines, standardArticles, catalog, pz88],
+    [items, codeLines, standardArticles, catalog, pz88, magtec],
   );
 
   const versandarten = useMemo(() => passendeVersandarten(items, shipping), [items, shipping]);
@@ -192,7 +212,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           || position.article.example
           || verfuegbarkeitVon(position.article) !== 'lieferbar'
           || !standardPositionPruefen(position.article, position.item.variantId).ok))
-      || (position.art === 'pz88' && position.problem !== null),
+      || (position.art === 'system' && position.problem !== null),
   );
 
   if (!geladen) {
@@ -389,9 +409,9 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                   </div>
                 </div>
               </li>
-            ) : position.art === 'pz88' ? (
+            ) : position.art === 'system' ? (
               <li key={position.item.uid} className="border-b border-border py-6">
-                <Pz88PositionKarte position={position} onRemove={() => entfernen(position.item.uid)} />
+                <SystemPositionKarte position={position} onRemove={() => entfernen(position.item.uid)} />
               </li>
             ) : position.art === 'standard' ? (
               <li key={position.item.uid} className="border-b border-border py-6">
@@ -661,18 +681,19 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
 }
 
 /**
- * Position BKS PZ 88 (Paket B28-PZ88-01): Einzel- oder Sperrschließung mit allen Zylindern, Maßen,
- * Servicetypen und Schlüsseln. Stückzahl 1 für die ganze Zusammenstellung, wie beim Zylinder-Konfigurator.
+ * Position eines Zylindersystems (Pakete B28-PZ88-01, B28-MAGTEC-01): Einzelschließung oder Gruppen mit allen
+ * Zylindern, Maßen, Herstellertypen und Schlüsseln. Stückzahl 1 für die ganze Zusammenstellung, wie beim
+ * Zylinder-Konfigurator. Bezeichnung und Konfigurator kommen aus dem Profil des Systems.
  */
-function Pz88PositionKarte({ position, onRemove }: { position: Extract<Position, { art: 'pz88' }>; onRemove: () => void }) {
-  const { item, aufstellung, problem } = position;
-  const weg = PZ88_POSITION[item.bestellung.weg];
+function SystemPositionKarte({ position, onRemove }: { position: Extract<Position, { art: 'system' }>; onRemove: () => void }) {
+  const { item, profil, name, aufstellung, problem } = position;
+  const weg = profil.position[item.bestellung.weg];
   const gruppen = item.bestellung.weg === 'sperr' ? item.bestellung.gruppen.length : 0;
   return (
     <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
       <div className="hidden sm:col-span-2 sm:block">
         {/* Bildplatz mit Motivbeschreibung (R7): kein Foto, das ein echtes Produkt vortäuscht. */}
-        <KompaktBild slot={{ motif: 'Produktfoto: BKS PZ 88 Schließzylinder mit Schlüsseln', ratio: '1/1' }} />
+        <KompaktBild slot={{ motif: `Produktfoto: ${name} Schließzylinder mit Schlüsseln`, ratio: '1/1' }} />
       </div>
 
       <div className="min-w-0 sm:col-span-7 sm:col-start-3">
@@ -681,24 +702,28 @@ function Pz88PositionKarte({ position, onRemove }: { position: Extract<Position,
           <Badge tone="outline">Zusammenstellung</Badge>
         </div>
 
-        <p className="mt-1 text-small text-foreground-muted">
-          {aufstellung.zylinderAnzahl} Zylinder ·{' '}
-          {item.bestellung.weg === 'einzel'
-            ? 'jeder mit eigener Schließung'
-            : gruppen === 1
-              ? 'eine Schließgruppe'
-              : `${gruppen} getrennte Schließgruppen`}{' '}
-          · {aufstellung.schluesselGesamt} Schlüssel
-        </p>
+        {aufstellung && (
+          <>
+            <p className="mt-1 text-small text-foreground-muted">
+              {aufstellung.zylinderAnzahl} Zylinder ·{' '}
+              {item.bestellung.weg === 'einzel'
+                ? 'jeder mit eigener Schließung'
+                : gruppen === 1
+                  ? 'eine Schließgruppe'
+                  : `${gruppen} getrennte Schließgruppen`}{' '}
+              · {aufstellung.schluesselGesamt} Schlüssel
+            </p>
 
-        <dl className="mt-3 divide-y divide-border border-y border-border">
-          {aufstellungZeilen(aufstellung).map((zeile, index) => (
-            <div key={`${zeile.label}-${index}`} className="grid gap-0.5 py-2 sm:grid-cols-12 sm:gap-x-gutter">
-              <dt className="text-small font-semibold text-foreground-muted sm:col-span-4">{zeile.label}</dt>
-              <dd className="text-small text-foreground sm:col-span-8">{zeile.value}</dd>
-            </div>
-          ))}
-        </dl>
+            <dl className="mt-3 divide-y divide-border border-y border-border">
+              {aufstellungZeilen(aufstellung).map((zeile, index) => (
+                <div key={`${zeile.label}-${index}`} className="grid gap-0.5 py-2 sm:grid-cols-12 sm:gap-x-gutter">
+                  <dt className="text-small font-semibold text-foreground-muted sm:col-span-4">{zeile.label}</dt>
+                  <dd className="text-small text-foreground sm:col-span-8">{zeile.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
 
         {problem && (
           <p className="mt-3 text-small font-semibold text-danger" role="note">

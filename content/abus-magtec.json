@@ -1,0 +1,86 @@
+{
+  "_quelle": "Briefing der Inhaberin vom 28.11.2026, Abschnitte 7 bis 9 (Seiten 8 bis 10): Preisraster Magtec.1500, Maße, Schlüsselregel, Lieferumfang. Preise sind Werte der Inhaberin (G9) und nicht ohne Rückfrage zu ändern. Vor dem Verkauf will sie Varianten, Machbarkeit und Schlüsselanzahl noch einmal abgleichen; bis dahin steht preiseBestaetigt auf false (nur Anfrage). schluesselMin 3 entspricht den drei vorgesehenen Schlüsseln je Zylinder; schluesselMax 50 je Zylinder ist eine Schutzgrenze wie bei BKS PZ 88, kein Preis (Rückfrage an die Inhaberin). Die Prüfwerte aller Tabellenzellen stehen in src/lib/abus-magtec/preisraster-2026-11-28.fixture.json.",
+  "id": "abus-magtec",
+  "name": "ABUS Magtec.1500",
+  "angebot": "Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel und modular aufgebauten Profilzylindern",
+  "lieferumfang": "Eine Sicherungskarte je eigenständiger Schließung oder Gruppe; passende Befestigungsschraube je Zylinder.",
+  "abgrenzung": "Das ist keine elektronische Schließanlage. Dieser Bereich ist vollständig getrennt von BKS ixalo, RFID und den BKS-Hotelanwendungen.",
+  "laenge": "Die Länge der modularen Zylinder kann unter den vorgesehenen Voraussetzungen angepasst werden.",
+  "preisstand": "2026-11-28",
+  "preiseBestaetigt": false,
+  "nachbestellungSchluesselCents": 2990,
+  "regeln": {
+    "doppelzylinderCents": 4990,
+    "gefahrenfunktionAufpreisCents": 500,
+    "knaufzylinderCents": 5490,
+    "halbzylinderCents": 3990,
+    "verlaengerungJeStufeUndSeiteCents": 400,
+    "grundMm": 30,
+    "stufeMm": 5,
+    "ersteStufeAbMm": 35,
+    "schluesselInklusive": 3,
+    "schluesselCents": 990,
+    "schluesselMin": 3,
+    "schluesselMax": 50,
+    "schluesselJe": "zylinder"
+  },
+  "ausfuehrungen": [
+    {
+      "id": "doppel-standard",
+      "kuerzel": "DZ",
+      "bauform": "doppelzylinder",
+      "funktion": "standard",
+      "label": "Doppelzylinder",
+      "funktionLabel": "Standard",
+      "beschreibung": "Ohne Not- und Gefahrenfunktion: Steckt innen ein Schlüssel, lässt sich von außen nicht aufschließen.",
+      "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "gefahrenfunktionAufpreis": false
+    },
+    {
+      "id": "doppel-ng",
+      "kuerzel": "DZNG",
+      "bauform": "doppelzylinder",
+      "funktion": "not-und-gefahrenfunktion",
+      "label": "Doppelzylinder",
+      "funktionLabel": "Mit Not- und Gefahrenfunktion",
+      "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Kostet beim Doppelzylinder einen Aufpreis.",
+      "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "gefahrenfunktionAufpreis": true
+    },
+    {
+      "id": "knauf",
+      "kuerzel": "KZ",
+      "bauform": "knaufzylinder",
+      "funktion": "standard",
+      "label": "Knaufzylinder",
+      "funktionLabel": "Standard",
+      "beschreibung": "Das Innenmaß ist die Knaufseite. Einen Aufpreis für die Not- und Gefahrenfunktion berechnen wir beim Knaufzylinder nicht.",
+      "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "innenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70]
+    },
+    {
+      "id": "halb",
+      "kuerzel": "HZ",
+      "bauform": "halbzylinder",
+      "funktion": "standard",
+      "label": "Halbzylinder",
+      "funktionLabel": "Standard",
+      "beschreibung": "Sie wählen die Länge der Schlüsselseite von 30 bis 70 mm. Die andere Seite hat fest 10 mm, zum Beispiel 30/10.",
+      "aussenMm": [30, 35, 40, 45, 50, 55, 60, 65, 70],
+      "festesInnenMm": 10
+    }
+  ],
+  "hinweise": {
+    "knauf": "Das Innenmaß ist die Knaufseite. Einen Aufpreis für die Not- und Gefahrenfunktion berechnen wir beim Knaufzylinder nicht.",
+    "halb": "Bestellmaß ist die Länge der Schlüsselseite. Die andere Seite hat fest 10 mm; verlängert wird nur die Schlüsselseite.",
+    "verlaengerung": "Grundmaß ist 30 mm je Seite. Je 5 mm darüber kommt ein Zuschlag hinzu, je verlängerter Seite; beim Halbzylinder nur auf der Schlüsselseite.",
+    "schluessel": "Je bestelltem Zylinder sind drei Schlüssel vorgesehen und im Preis enthalten. In einer gleichschließenden Gruppe passen alle Schlüssel zu allen Zylindern der Gruppe.",
+    "freilauf": "Freilauf, Sonderoberflächen und abweichende Ausführungen gibt es nur nach Prüfung als Anfrage.",
+    "gefahrenfunktion": "Die Not- und Gefahrenfunktion gibt es beim Doppelzylinder gegen Aufpreis. Beim Knaufzylinder berechnen wir keinen zweiten Zuschlag dafür.",
+    "sondermasse": "Doppel- und Knaufzylinder gibt es je Seite von 30 bis 70 mm in 5-mm-Schritten, Halbzylinder von 30/10 bis 70/10. Sondermaße nur als Anfrage.",
+    "gruppe": "Für gleichschließende Gruppen gibt es keinen pauschalen Gruppenaufschlag.",
+    "nachbestellung": "Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung."
+  }
+}

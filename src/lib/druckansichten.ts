@@ -22,6 +22,7 @@ import { vorgangOrtText } from './terminort';
 import type { BusinessRecord, CompanyProfile, OrderLine, UploadRef } from './types';
 import { STATUS_LABEL } from './vorgang-status';
 import { dateiBezeichnung } from './wege/nachweis';
+import { systemZurPosition } from './zylindersystem/positionen';
 
 export const KATEGORIE_LABEL: Record<UploadRef['category'], string> = {
   schluesselfoto: 'Schlüsselfoto',
@@ -40,12 +41,13 @@ export const POSITION_LABEL: Record<OrderLine['kind'], string> = {
 };
 
 /**
- * Art einer Position zum Anzeigen. BKS PZ 88 wird als Zylinder-Schließung festgeschrieben (keine neue
- * Auswahl im Backend), ist aber keine gleichschließende Zusammenstellung: Sie bekommt einen eigenen Namen,
- * damit die Werkstatt Einzel- und Sperrschließung nicht verwechselt (Paket B28-PZ88-01).
+ * Art einer Position zum Anzeigen. BKS PZ 88 und ABUS Magtec werden als Zylinder-Schließung festgeschrieben
+ * (keine neue Auswahl im Backend), sind aber keine gleichschließende Zusammenstellung des Bestands: Sie
+ * bekommen einen eigenen Namen, damit die Werkstatt die Systeme und Wege nicht verwechselt (Pakete
+ * B28-PZ88-01, B28-MAGTEC-01).
  */
 export function positionArt(line: Pick<OrderLine, 'kind' | 'productId'>): string {
-  return (line.productId ?? '').startsWith('bks-pz88-') ? 'Schließzylinder BKS PZ 88 nach Maß' : (POSITION_LABEL[line.kind] ?? '');
+  return systemZurPosition(line.productId)?.positionArt ?? POSITION_LABEL[line.kind] ?? '';
 }
 
 /** Text maskieren, Zeilenumbrüche erhalten. */

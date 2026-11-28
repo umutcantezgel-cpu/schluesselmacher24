@@ -1,0 +1,74 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+
+/*
+ * Verlinkung ABUS Magtec.1500 (Paket B28-MAGTEC-01): auf der Rubrikseite der gleichschließenden Zylinder neben
+ * BKS PZ 88, in der Shop-Kategorie „Gleichschließende Zylinder und Sperrschließungen“ als eigene Einstiege und
+ * in der Sitemap. Die Abschnitte kommen ohne Daten und ohne Preise aus; Startseiten-Kacheln bleiben unberührt.
+ */
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ prefetch: () => {}, push: () => {}, replace: () => {} }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+vi.mock('@/lib/tutorials/erreichbar', () => ({ tutorialsVerlinkt: () => false }));
+
+vi.mock('@/lib/data', async () => {
+  const { defaults } = await import('@/lib/data/defaults');
+  const { sichtbareKategorien } = await import('@/lib/data/shop');
+  return {
+    getRubrik: async () => null,
+    getRubriken: async () => defaults.rubriken().map((r) => ({ ...r, status: 'live' as const })),
+    getPageContent: async () => null,
+    getCollection: async (name: string) => (name === 'cylinderCatalog' ? defaults.cylinderCatalog() : []),
+    getCodeLines: async () => [],
+    getHersteller: async () => defaults.hersteller(),
+    getTutorialsFuer: async () => [],
+    getTutorials: async () => [],
+    getShopKategorien: async () => sichtbareKategorien(defaults.kategorien()),
+    getKategorien: async () => defaults.kategorien(),
+    getVehicleMakes: async () => [],
+    getServicePages: async () => [],
+    getGuides: async () => [],
+    getCities: async () => [],
+  };
+});
+
+const { default: Rubrikseite } = await import('../gleichschliessende-zylinder/page');
+const { default: Shop } = await import('../shop/page');
+const { default: sitemap } = await import('../../sitemap');
+
+describe('Verlinkung ABUS Magtec.1500', () => {
+  it('Rubrikseite: eigener Abschnitt mit beiden Wegen neben BKS PZ 88, vor dem Grundprinzip', async () => {
+    const html = renderToStaticMarkup(await Rubrikseite());
+    const pz88 = html.indexOf('id="bks-pz-88"');
+    const magtec = html.indexOf('id="abus-magtec"');
+    expect(magtec).toBeGreaterThan(pz88);
+    expect(magtec).toBeLessThan(html.indexOf('Mehrere Zylinder, ein Schlüssel'));
+    expect(html).toContain('href="/abus-magtec/einzelschliessung"');
+    expect(html).toContain('href="/abus-magtec/gleichschliessend"');
+    expect(html).toContain('href="/abus-magtec"');
+    expect(html).toContain('Keine elektronische Schließanlage.');
+    // Der bestehende Konfigurator und die Wege für BKS PZ 88 bleiben.
+    expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
+    expect(html).toContain('href="/bks-pz-88/sperrschliessung"');
+  });
+
+  it('Shop: eigene Einstiege in der Kategorie der gleichschließenden Zylinder', async () => {
+    const html = renderToStaticMarkup(await Shop());
+    const start = html.indexOf('Gleichschließende Zylinder und Sperrschließungen');
+    expect(start).toBeGreaterThan(-1);
+    const zeile = html.slice(start, html.indexOf('</li></ul>', html.indexOf('href="/abus-magtec/gleichschliessend"')));
+    for (const href of ['/bks-pz-88/einzelschliessung', '/bks-pz-88/sperrschliessung', '/abus-magtec/einzelschliessung', '/abus-magtec/gleichschliessend']) {
+      expect(zeile).toContain(`href="${href}"`);
+    }
+    expect(zeile).toContain('ABUS Magtec.1500 gleichschließend');
+  });
+
+  it('Sitemap: Übersicht und beide Wege', async () => {
+    const pfade = (await sitemap()).map((e) => new URL(e.url).pathname);
+    for (const pfad of ['/abus-magtec', '/abus-magtec/einzelschliessung', '/abus-magtec/gleichschliessend']) expect(pfade).toContain(pfad);
+  });
+});

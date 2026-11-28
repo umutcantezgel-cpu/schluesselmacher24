@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Pz88Wege } from '@/components/bks-pz88/wege';
+import { MagtecWege } from '@/components/abus-magtec/wege';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { BereichIcon } from '@/components/visual/bereich-icon';
@@ -233,6 +234,23 @@ export default async function CylinderOverviewPage() {
           Alles zu BKS PZ 88: Ausführungen, Messhilfe und Preise
           <GlyphPfeilRechts size={16} className="transition-transform duration-quick zeiger:group-hover:translate-x-1" />
         </Link>
+
+        {/* ABUS Magtec.1500 (Paket B28-MAGTEC-01): eigener mechanischer Bereich neben PZ 88, ohne Daten und ohne Preise. */}
+        <div id="abus-magtec" className="mt-14 scroll-mt-28 border-t border-border pt-10">
+          <SectionHeading
+            eyebrow="ABUS Magtec.1500"
+            title="ABUS Magtec.1500: eigener mechanischer Bereich"
+            lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als gleichschließende Gruppe. Keine elektronische Schließanlage."
+          />
+          <MagtecWege className="mt-8" />
+          <Link
+            href="/abus-magtec"
+            className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+          >
+            Alles zu ABUS Magtec.1500: Abgrenzung, Messhilfe und Preistabellen
+            <GlyphPfeilRechts size={16} className="transition-transform duration-quick zeiger:group-hover:translate-x-1" />
+          </Link>
+        </div>
       </Section>
 
       {/* 01 Grundprinzip: Text links, Schließplan rechts */}

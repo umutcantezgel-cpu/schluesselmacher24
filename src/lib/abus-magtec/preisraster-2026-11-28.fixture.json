@@ -1,0 +1,2037 @@
+{
+ "_quelle": "Preistabellen des Briefings der Inhaberin vom 28.11.2026, Seiten 9 und 10 (Doppelzylinder Standard, Doppelzylinder mit Not und Gefahrenfunktion, Knaufzylinder: Zeilen Außenmaß, Spalten Innenmaß; Halbzylinder 30/10 bis 70/10), Zelle für Zelle aus dem Dokument übernommen. Preise brutto inkl. 19 % USt., ohne Versand, je Zylinder ohne zusätzliche Schlüssel.",
+ "beispiele": [
+  {
+   "text": "Rechenbeispiel: 30/45 mm als Standard kostet 49,90 € zuzüglich dreier Verlängerungsschritte à 4,00 €, also 61,90 €.",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 45,
+   "preisCents": 6190
+  }
+ ],
+ "gleicheSchliessung": {
+  "text": "Zwei Doppelzylinder 30/30 kosten zusammen 99,80 € und enthalten nach dem bisherigen Modell insgesamt 6 gleiche Schlüssel. Werden zwei zusätzliche Schlüssel bestellt, kommen 19,80 € dazu.",
+  "zylinderCents": 9980,
+  "schluesselEnthalten": 6,
+  "zusaetzlicheSchluessel": 2,
+  "zusaetzlichCents": 1980
+ },
+ "varianten": [
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 30,
+   "preis": "49,90",
+   "preisCents": 4990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 35,
+   "preis": "53,90",
+   "preisCents": 5390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 40,
+   "preis": "57,90",
+   "preisCents": 5790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 45,
+   "preis": "61,90",
+   "preisCents": 6190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 50,
+   "preis": "65,90",
+   "preisCents": 6590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 55,
+   "preis": "69,90",
+   "preisCents": 6990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 60,
+   "preis": "73,90",
+   "preisCents": 7390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 65,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 30,
+   "innenMm": 70,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 30,
+   "preis": "53,90",
+   "preisCents": 5390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 35,
+   "preis": "57,90",
+   "preisCents": 5790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 40,
+   "preis": "61,90",
+   "preisCents": 6190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 45,
+   "preis": "65,90",
+   "preisCents": 6590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 50,
+   "preis": "69,90",
+   "preisCents": 6990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 55,
+   "preis": "73,90",
+   "preisCents": 7390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 60,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 65,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 35,
+   "innenMm": 70,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 30,
+   "preis": "57,90",
+   "preisCents": 5790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 35,
+   "preis": "61,90",
+   "preisCents": 6190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 40,
+   "preis": "65,90",
+   "preisCents": 6590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 45,
+   "preis": "69,90",
+   "preisCents": 6990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 50,
+   "preis": "73,90",
+   "preisCents": 7390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 55,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 60,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 65,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 40,
+   "innenMm": 70,
+   "preis": "89,90",
+   "preisCents": 8990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 30,
+   "preis": "61,90",
+   "preisCents": 6190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 35,
+   "preis": "65,90",
+   "preisCents": 6590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 40,
+   "preis": "69,90",
+   "preisCents": 6990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 45,
+   "preis": "73,90",
+   "preisCents": 7390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 50,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 55,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 60,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 65,
+   "preis": "89,90",
+   "preisCents": 8990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 45,
+   "innenMm": 70,
+   "preis": "93,90",
+   "preisCents": 9390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 30,
+   "preis": "65,90",
+   "preisCents": 6590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 35,
+   "preis": "69,90",
+   "preisCents": 6990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 40,
+   "preis": "73,90",
+   "preisCents": 7390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 45,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 50,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 55,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 60,
+   "preis": "89,90",
+   "preisCents": 8990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 65,
+   "preis": "93,90",
+   "preisCents": 9390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 50,
+   "innenMm": 70,
+   "preis": "97,90",
+   "preisCents": 9790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 30,
+   "preis": "69,90",
+   "preisCents": 6990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 35,
+   "preis": "73,90",
+   "preisCents": 7390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 40,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 45,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 50,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 55,
+   "preis": "89,90",
+   "preisCents": 8990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 60,
+   "preis": "93,90",
+   "preisCents": 9390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 65,
+   "preis": "97,90",
+   "preisCents": 9790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 55,
+   "innenMm": 70,
+   "preis": "101,90",
+   "preisCents": 10190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 30,
+   "preis": "73,90",
+   "preisCents": 7390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 35,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 40,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 45,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 50,
+   "preis": "89,90",
+   "preisCents": 8990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 55,
+   "preis": "93,90",
+   "preisCents": 9390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 60,
+   "preis": "97,90",
+   "preisCents": 9790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 65,
+   "preis": "101,90",
+   "preisCents": 10190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 60,
+   "innenMm": 70,
+   "preis": "105,90",
+   "preisCents": 10590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 30,
+   "preis": "77,90",
+   "preisCents": 7790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 35,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 40,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 45,
+   "preis": "89,90",
+   "preisCents": 8990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 50,
+   "preis": "93,90",
+   "preisCents": 9390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 55,
+   "preis": "97,90",
+   "preisCents": 9790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 60,
+   "preis": "101,90",
+   "preisCents": 10190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 65,
+   "preis": "105,90",
+   "preisCents": 10590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 65,
+   "innenMm": 70,
+   "preis": "109,90",
+   "preisCents": 10990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 30,
+   "preis": "81,90",
+   "preisCents": 8190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 35,
+   "preis": "85,90",
+   "preisCents": 8590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 40,
+   "preis": "89,90",
+   "preisCents": 8990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 45,
+   "preis": "93,90",
+   "preisCents": 9390
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 50,
+   "preis": "97,90",
+   "preisCents": 9790
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 55,
+   "preis": "101,90",
+   "preisCents": 10190
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 60,
+   "preis": "105,90",
+   "preisCents": 10590
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 65,
+   "preis": "109,90",
+   "preisCents": 10990
+  },
+  {
+   "tabelle": "Doppelzylinder Standard",
+   "ausfuehrung": "doppel-standard",
+   "aussenMm": 70,
+   "innenMm": 70,
+   "preis": "113,90",
+   "preisCents": 11390
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 30,
+   "preis": "54,90",
+   "preisCents": 5490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 35,
+   "preis": "58,90",
+   "preisCents": 5890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 40,
+   "preis": "62,90",
+   "preisCents": 6290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 45,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 50,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 55,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 60,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 65,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 30,
+   "innenMm": 70,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 30,
+   "preis": "58,90",
+   "preisCents": 5890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 35,
+   "preis": "62,90",
+   "preisCents": 6290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 40,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 45,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 50,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 55,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 60,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 65,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 35,
+   "innenMm": 70,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 30,
+   "preis": "62,90",
+   "preisCents": 6290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 35,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 40,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 45,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 50,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 55,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 60,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 65,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 40,
+   "innenMm": 70,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 30,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 35,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 40,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 45,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 50,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 55,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 60,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 65,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 45,
+   "innenMm": 70,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 30,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 35,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 40,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 45,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 50,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 55,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 60,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 65,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 50,
+   "innenMm": 70,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 30,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 35,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 40,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 45,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 50,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 55,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 60,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 65,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 55,
+   "innenMm": 70,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 30,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 35,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 40,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 45,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 50,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 55,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 60,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 65,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 60,
+   "innenMm": 70,
+   "preis": "110,90",
+   "preisCents": 11090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 30,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 35,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 40,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 45,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 50,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 55,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 60,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 65,
+   "preis": "110,90",
+   "preisCents": 11090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 65,
+   "innenMm": 70,
+   "preis": "114,90",
+   "preisCents": 11490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 30,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 35,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 40,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 45,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 50,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 55,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 60,
+   "preis": "110,90",
+   "preisCents": 11090
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 65,
+   "preis": "114,90",
+   "preisCents": 11490
+  },
+  {
+   "tabelle": "Doppelzylinder mit Not und Gefahrenfunktion",
+   "ausfuehrung": "doppel-ng",
+   "aussenMm": 70,
+   "innenMm": 70,
+   "preis": "118,90",
+   "preisCents": 11890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 30,
+   "preis": "54,90",
+   "preisCents": 5490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 35,
+   "preis": "58,90",
+   "preisCents": 5890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 40,
+   "preis": "62,90",
+   "preisCents": 6290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 45,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 50,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 55,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 60,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 65,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 30,
+   "innenMm": 70,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 30,
+   "preis": "58,90",
+   "preisCents": 5890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 35,
+   "preis": "62,90",
+   "preisCents": 6290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 40,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 45,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 50,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 55,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 60,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 65,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 35,
+   "innenMm": 70,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 30,
+   "preis": "62,90",
+   "preisCents": 6290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 35,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 40,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 45,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 50,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 55,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 60,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 65,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 40,
+   "innenMm": 70,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 30,
+   "preis": "66,90",
+   "preisCents": 6690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 35,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 40,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 45,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 50,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 55,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 60,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 65,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 45,
+   "innenMm": 70,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 30,
+   "preis": "70,90",
+   "preisCents": 7090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 35,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 40,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 45,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 50,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 55,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 60,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 65,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 50,
+   "innenMm": 70,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 30,
+   "preis": "74,90",
+   "preisCents": 7490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 35,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 40,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 45,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 50,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 55,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 60,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 65,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 55,
+   "innenMm": 70,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 30,
+   "preis": "78,90",
+   "preisCents": 7890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 35,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 40,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 45,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 50,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 55,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 60,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 65,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 60,
+   "innenMm": 70,
+   "preis": "110,90",
+   "preisCents": 11090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 30,
+   "preis": "82,90",
+   "preisCents": 8290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 35,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 40,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 45,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 50,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 55,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 60,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 65,
+   "preis": "110,90",
+   "preisCents": 11090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 65,
+   "innenMm": 70,
+   "preis": "114,90",
+   "preisCents": 11490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 30,
+   "preis": "86,90",
+   "preisCents": 8690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 35,
+   "preis": "90,90",
+   "preisCents": 9090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 40,
+   "preis": "94,90",
+   "preisCents": 9490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 45,
+   "preis": "98,90",
+   "preisCents": 9890
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 50,
+   "preis": "102,90",
+   "preisCents": 10290
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 55,
+   "preis": "106,90",
+   "preisCents": 10690
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 60,
+   "preis": "110,90",
+   "preisCents": 11090
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 65,
+   "preis": "114,90",
+   "preisCents": 11490
+  },
+  {
+   "tabelle": "Knaufzylinder",
+   "ausfuehrung": "knauf",
+   "aussenMm": 70,
+   "innenMm": 70,
+   "preis": "118,90",
+   "preisCents": 11890
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 30,
+   "innenMm": 10,
+   "preis": "39,90",
+   "preisCents": 3990
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 35,
+   "innenMm": 10,
+   "preis": "43,90",
+   "preisCents": 4390
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 40,
+   "innenMm": 10,
+   "preis": "47,90",
+   "preisCents": 4790
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 45,
+   "innenMm": 10,
+   "preis": "51,90",
+   "preisCents": 5190
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 50,
+   "innenMm": 10,
+   "preis": "55,90",
+   "preisCents": 5590
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 55,
+   "innenMm": 10,
+   "preis": "59,90",
+   "preisCents": 5990
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 60,
+   "innenMm": 10,
+   "preis": "63,90",
+   "preisCents": 6390
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 65,
+   "innenMm": 10,
+   "preis": "67,90",
+   "preisCents": 6790
+  },
+  {
+   "tabelle": "Halbzylinder",
+   "ausfuehrung": "halb",
+   "aussenMm": 70,
+   "innenMm": 10,
+   "preis": "71,90",
+   "preisCents": 7190
+  }
+ ]
+}

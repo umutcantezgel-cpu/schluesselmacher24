@@ -10,8 +10,10 @@ import { submitOrder } from '@/lib/actions/orders';
 import { cartTotals, priceCylinderOrder, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
 import { zylinderZeilen } from '@/lib/cylinder-summary';
-import { PZ88_POSITION, aufstellungZeilen, preisAufstellung } from '@/lib/bks-pz88/kern';
+import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { aufstellungZeilen, preisAufstellung } from '@/lib/zylindersystem/kern';
 import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
 import { standardPreisdaten, varianteBezeichnung, varianteNachId } from '@/lib/varianten';
 import { aktionMelden } from '@/lib/statistik';
@@ -45,6 +47,8 @@ export interface KasseFormularProps {
   catalog: CylinderCatalog;
   /** Preisliste BKS PZ 88: Einzel- und Sperrschließung rechnen damit wie der Server. */
   pz88: BksPz88Daten;
+  /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01): rechnet wie der Server; ohne Daten gilt der Betrag der Position. */
+  magtec?: AbusMagtecDaten;
   /** Ist ein Zahlungsdienstleister angebunden? */
   paymentConfigured: boolean;
   /** Aus `onlineZahlarten()`; `null` ohne Online-Zahlung. */
@@ -105,6 +109,7 @@ export function KasseFormular({
   standardArticles,
   catalog,
   pz88,
+  magtec,
   paymentConfigured,
   zahlarten,
   werkstatt,
@@ -178,9 +183,12 @@ export function KasseFormular({
         if (item.kind === 'bks-pz88') {
           return { ...item, unitPriceCents: preisAufstellung(pz88, item.bestellung).summeCents };
         }
+        if (item.kind === 'abus-magtec') {
+          return magtec ? { ...item, unitPriceCents: preisAufstellung(magtec, item.bestellung).summeCents } : item;
+        }
         return { ...item, unitPriceCents: priceCylinderOrder(item.draft, catalog).totalCents };
       }),
-    [items, codeLines, standardArticles, catalog, pz88],
+    [items, codeLines, standardArticles, catalog, pz88, magtec],
   );
 
   // Schlüssel nach Code und Zylinder werden nach Kundenangaben gefertigt — nur dann ist der Hinweis nötig.
@@ -211,13 +219,18 @@ export function KasseFormular({
           label: article ? (variante ? varianteBezeichnung(article.name, variante) : article.name) : item.label,
           value: `${item.qty} Stück · ${formatCents(item.unitPriceCents * item.qty)}`,
         });
-      } else if (item.kind === 'bks-pz88') {
-        const aufstellung = preisAufstellung(pz88, item.bestellung);
+      } else if (item.kind === 'bks-pz88' || item.kind === 'abus-magtec') {
+        const daten = item.kind === 'bks-pz88' ? pz88 : magtec;
+        if (!daten) {
+          artikel.push({ label: MAGTEC_PROFIL.position[item.bestellung.weg].label, value: formatCents(item.unitPriceCents) });
+          continue;
+        }
+        const aufstellung = preisAufstellung(daten, item.bestellung);
         artikel.push({
-          label: PZ88_POSITION[item.bestellung.weg].label,
+          label: daten.profil.position[item.bestellung.weg].label,
           value: `${aufstellung.zylinderAnzahl} Zylinder · ${formatCents(aufstellung.summeCents)}`,
         });
-        // Alle Maße, Servicetypen und Schlüssel, wie sie festgeschrieben werden.
+        // Alle Maße, Herstellertypen und Schlüssel, wie sie festgeschrieben werden.
         for (const zeile of aufstellungZeilen(aufstellung)) artikel.push({ label: zeile.label, value: zeile.value });
       } else {
         const breakdown = priceCylinderOrder(item.draft, catalog);
@@ -276,7 +289,7 @@ export function KasseFormular({
       { title: 'Summe', rows: summenZeilen },
       { title: 'Kontakt und Lieferanschrift', rows: anschrift },
     ];
-  }, [positionen, codeLines, standardArticles, catalog, pz88, summen, versandart, werte]);
+  }, [positionen, codeLines, standardArticles, catalog, pz88, magtec, summen, versandart, werte]);
 
   async function absenden(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

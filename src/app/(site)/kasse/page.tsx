@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getBksPz88, getCodeLines, getCollection, getSettings } from '@/lib/data';
+import { getAbusMagtec, getBksPz88, getCodeLines, getCollection, getSettings } from '@/lib/data';
 import { paymentStatus } from '@/lib/integrations';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { cn } from '@/lib/cn';
@@ -59,12 +59,13 @@ function RechtlicheLinks({ seite = false }: { seite?: boolean }) {
 }
 
 export default async function KassePage() {
-  const [settings, codeLines, standardArticles, catalog, pz88] = await Promise.all([
+  const [settings, codeLines, standardArticles, catalog, pz88, magtec] = await Promise.all([
     getSettings(),
     getCodeLines(false),
     getCollection('standardArticles'),
     getCollection('cylinderCatalog'),
     getBksPz88(),
+    getAbusMagtec(),
   ]);
 
   // Ohne angebundenen Zahlungsdienstleister wird die Bestellung mit dem
@@ -94,6 +95,7 @@ export default async function KassePage() {
           standardArticles={standardArticles}
           catalog={catalog}
           pz88={pz88}
+          magtec={magtec}
           paymentConfigured={zahlung.configured}
           zahlarten={onlineZahlarten()}
           werkstatt={werkstattAngaben(settings.company)}

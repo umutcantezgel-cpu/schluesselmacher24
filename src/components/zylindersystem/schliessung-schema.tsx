@@ -3,9 +3,10 @@ import { GlyphSchluessel } from '@/components/visual/glyphen/schluessel';
 import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
 
 /*
- * Schema der zwei Bestellwege für BKS PZ 88 (Paket B28-PZ88-01) aus vorhandenen Bausteinen: Fach-Icon
- * Profilzylinder und Glyphe Schlüssel. Kein Foto und kein Fotoersatz (R7); die Beispiele sind die des
- * Briefings. Für Screenreader steht die Aussage als Bildbeschreibung, die Bausteine sind verborgen.
+ * Schema der zwei Bestellwege der Zylindersysteme (Pakete B28-PZ88-01, B28-MAGTEC-01) aus vorhandenen
+ * Bausteinen: Fach-Icon Profilzylinder und Glyphe Schlüssel. Kein Foto und kein Fotoersatz (R7); die
+ * Beispiele sind die des Briefings. Für Screenreader steht die Aussage als Bildbeschreibung, die Bausteine
+ * sind verborgen. Der Name des Gruppenwegs folgt dem System (BKS PZ 88: Sperrschließung).
  */
 
 const PILLE =
@@ -39,13 +40,13 @@ function Einzel() {
   );
 }
 
-/** Sperrschließung: Haustür, Garage und Nebentür in einer Gruppe, ein gemeinsamer Schlüssel. */
-function Sperr() {
+/** Gruppe: Haustür, Garage und Nebentür in einer Gruppe, ein gemeinsamer Schlüssel. */
+function Sperr({ gruppenWort }: { gruppenWort: string }) {
   const tueren = ['Haustür', 'Garage', 'Nebentür'];
   return (
     <div
       role="img"
-      aria-label="Schema Sperrschließung: Haustür, Garage und Nebentür bilden eine Schließgruppe. Ein gemeinsamer Schlüssel öffnet alle drei Türen."
+      aria-label={`Schema ${gruppenWort}: Haustür, Garage und Nebentür bilden eine Schließgruppe. Ein gemeinsamer Schlüssel öffnet alle drei Türen.`}
     >
       <div aria-hidden>
         <ul className="grid grid-cols-3 gap-2">
@@ -70,10 +71,19 @@ function Sperr() {
   );
 }
 
-export function SchliessungSchema({ art, className }: { art: 'einzel' | 'sperr'; className?: string }) {
+export function SchliessungSchema({
+  art,
+  gruppenWort = 'Sperrschließung',
+  className,
+}: {
+  art: 'einzel' | 'sperr';
+  /** Name des Gruppenwegs in der Bildbeschreibung, etwa „gleichschließende Gruppe“. */
+  gruppenWort?: string;
+  className?: string;
+}) {
   return (
     <figure className={cn('rounded-lg border border-border bg-surface p-4', className)}>
-      {art === 'einzel' ? <Einzel /> : <Sperr />}
+      {art === 'einzel' ? <Einzel /> : <Sperr gruppenWort={gruppenWort} />}
       <figcaption className="mt-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
         {art === 'einzel' ? 'Schema · je Tür ein eigener Schlüssel' : 'Schema · eine Gruppe, ein Schlüssel'}
       </figcaption>

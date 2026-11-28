@@ -19,6 +19,7 @@ import { STATUS_LABEL } from '../vorgang-status';
 import { dateiBezeichnung } from '../wege/nachweis';
 
 import { schnappschussAusVorgang } from '../konfigurator/vorgang';
+import { systemZurPosition } from '../zylindersystem/positionen';
 import type { Blatt, BlattAbschnitt, BlattBild, BlattZeile } from './blatt';
 import { schliessplanAbschnitte } from './schliessplan';
 
@@ -181,9 +182,10 @@ export function vorgangsblattInhalt({ vorgang, firma, bilder = [], jetzt = new D
   }
 
   if (vorgang.lines?.length) {
-    // BKS PZ 88 (B28-PZ88-01): Die Angaben je Gruppe und Zylinder sind zu lang für die schmale Spalte. Sie
-    // stehen vollständig in einem eigenen Abschnitt unter der Tabelle, Zeile für Zeile über Seiten hinweg.
-    const eigenerAbschnitt = (line: { productId: string }) => (line.productId ?? '').startsWith('bks-pz88-');
+    // BKS PZ 88 (B28-PZ88-01) und ABUS Magtec (B28-MAGTEC-01): Die Angaben je Gruppe und Zylinder sind zu lang
+    // für die schmale Spalte. Sie stehen vollständig in einem eigenen Abschnitt unter der Tabelle, Zeile für
+    // Zeile über Seiten hinweg.
+    const eigenerAbschnitt = (line: { productId: string }) => systemZurPosition(line.productId) !== undefined;
     abschnitte.push({
       titel: 'Positionen',
       tabelle: {

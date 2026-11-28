@@ -264,7 +264,7 @@ export function availableShipping(
   items: CartItem[],
   shipping: ShippingOption[],
 ): ShippingOption[] {
-  // Zylinder-Schließungen und BKS PZ 88 haben die Versandklasse „zylinder“.
+  // Zylinder-Schließungen, BKS PZ 88 und ABUS Magtec haben die Versandklasse „zylinder“.
   const classes = new Set<ProductClass>(
     items.map((i) =>
       i.kind === 'code-schluessel' ? 'code-schluessel' : i.kind === 'standard' ? i.shippingClass : 'zylinder',
