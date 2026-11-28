@@ -1,7 +1,7 @@
 # HERZSCHLAG
-Zeit: 2026-11-28 20:54 MEZ
+Zeit: 2026-11-28 21:28 MEZ
 Sitzung: 5e517e4d
 Zustand: AKTIV. Auftrag des Nutzers (A-086): tagelang ohne Unterbrechung bis „Deploy Ready“; Plan in B28-PLAN.md. Weckrufe gespannt (20:42 und 23:43 MEZ).
-Etappe und Welle: Sechs Pakete abgenommen und zusammengeführt (PZ88-01, SHOP-01, AUTO-01/01B, MAGTEC-01, PZ88-02, OBJEKT-01). Läuft: B28-OBJEKT-02 im Arbeitsbaum. Danach B28-DEPLOY und Chrome-Prompt.
-Letzter grüner Commit: 1502335 (Typprüfung, Lint, Unit 5386, DB 206, Build 198/198); live auf main ist 0c2123d
+Etappe und Welle: B28-Plan vollständig abgenommen (Deploy Ready ohne Konten). Läuft: FA-QA-01 (Pflichtläufe im Browser). Danach FA-INHALT-06, FA-INHALT-04 (codierbarer Teil), FA-SEO-01D, FA-QA-03C/D.
+Letzter grüner Commit: f430755 (9ad3ad1 voll geprüft: Unit 5434, DB 206, Build 206/206; danach nur Texte mit Typprüfung, Lint, Unit 5434; Build mit leerer Datenbank 206/206); live auf main ist 0c2123d
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
