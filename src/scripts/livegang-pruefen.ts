@@ -7,7 +7,11 @@
  * - Quelltext der Rechtsseiten unter src/app/(site)/rechtliches/,
  * - Beispiel-Einträge (A-046): SM24_BEISPIELE=1 oder ein veröffentlichtes
  *   Produkt aus den Musterdaten ohne Beispiel-Haken (ohne Datenbank
- *   content/code-lines.json und die Standardartikel).
+ *   content/code-lines.json und die Standardartikel),
+ * - Kontaktdaten in den Inhalten (FA-27-17): Testkontakte, frühere und fremde
+ *   Kontaktdaten und Redaktionsreste in den gepflegten Texten der Datenbank,
+ *   mit den Mustern des Prüfwerkzeugs reste.mjs (kontaktFunde). Ohne
+ *   Datenbank entfällt dieser Abschnitt: Dann gibt es keine gepflegten Texte.
  *
  * Seitenzahlen oder eine Mindestzahl an Codelinien erwartet die Prüfung nicht:
  * Ohne echte Produkte hat der Shop keine Produktseiten.
@@ -26,7 +30,17 @@ import { createLocalReq, getPayload } from 'payload';
 
 import { JsonFileAdapter } from '../lib/data/json-adapter';
 import { einstellungenZuPayload } from '../lib/data/payload-mapping';
-import { beispielFunde, firmendatenFunde, rechtsseitenFunde, umgebungsMailFunde, type Fund, type ProduktEintrag } from '../lib/livegang-pruefung';
+import {
+  beispielFunde,
+  firmendatenFunde,
+  gueltigeKontakte,
+  inhaltsTexte,
+  kontaktFunde,
+  rechtsseitenFunde,
+  umgebungsMailFunde,
+  type Fund,
+  type ProduktEintrag,
+} from '../lib/livegang-pruefung';
 import type { Settings } from '../lib/types';
 import { mitDatenbank } from '../lib/umgebung';
 
@@ -59,12 +73,36 @@ async function produkte(): Promise<ProduktEintrag[]> {
   return docs.map((doc) => ({ kennung: doc.kennung ?? '', name: doc.name, beispiel: doc.beispiel === true }));
 }
 
+/** Kontaktdaten in den gepflegten Inhalten der Datenbank (FA-27-17); ohne Datenbank gibt es keine. */
+async function inhaltsKontakte(): Promise<{ funde: Fund[]; texte: number } | null> {
+  if (!mitDatenbank()) return null;
+  const payload = await getPayload({ config });
+  const einstellungen = await payload.findGlobal({ slug: 'einstellungen', depth: 0, overrideAccess: true });
+  const texte = await inhaltsTexte(payload);
+  return { funde: kontaktFunde(texte, gueltigeKontakte(einstellungen)), texte: texte.length };
+}
+
 try {
   const funde = [
     ...(await firmendaten()),
     ...beispielFunde(await produkte()),
     ...rechtsseitenFunde(path.resolve(process.cwd(), 'src/app/(site)/rechtliches')),
   ];
+
+  // Eigener Abschnitt: Ein Fund ist ein Fehler wie die übrigen. Die Meldung nennt Sammlung, Eintrag, Feld,
+  // Fundstück, Auszug und den Pfad im Admin (docs/betrieb/admin-alltag.md, Abschnitt 13).
+  const kontakte = await inhaltsKontakte();
+  if (kontakte === null) {
+    console.log('Kontaktdaten in den Inhalten: ohne Datenbank keine gepflegten Inhalte, Abschnitt entfällt.');
+  } else if (kontakte.funde.length === 0) {
+    console.log(`Kontaktdaten in den Inhalten: ${kontakte.texte} Texte geprüft, keine Testkontakte, früheren oder fremden Kontaktdaten gefunden.`);
+  } else {
+    console.error(
+      `Kontaktdaten in den Inhalten: ${kontakte.texte} Texte geprüft, ${kontakte.funde.length} Funde `
+      + '(Testkontakte, frühere oder fremde Kontaktdaten, Redaktionsreste).',
+    );
+    for (const fund of kontakte.funde) console.error(`  ${fund.ort}\n    ${fund.hinweis}`);
+  }
 
   // Mailadressen der Umgebung: Hinweis, kein Abbruch. Absender und Antwortadresse dürfen erst
   // auf die eigene Domain zeigen, wenn das Postfach dort steht (docs/betrieb/mail-einrichten.md);
@@ -75,12 +113,15 @@ try {
     for (const hinweis of hinweise) console.warn(`  ${hinweis.ort}  ${hinweis.hinweis}`);
   }
 
+  const kontaktZahl = kontakte?.funde.length ?? 0;
   if (funde.length === 0) {
     console.log('Livegang-Prüfung: keine Platzhalter und keine veröffentlichten Beispiele gefunden.');
-    process.exit(0);
+    if (kontaktZahl === 0) process.exit(0);
+  } else {
+    console.error(`Livegang-Prüfung: ${funde.length} Funde (Platzhalter oder veröffentlichte Beispiele).`);
+    for (const fund of funde) console.error(`  ${fund.ort}  ${fund.hinweis}`);
   }
-  console.error(`Livegang-Prüfung: ${funde.length} Funde (Platzhalter oder veröffentlichte Beispiele).`);
-  for (const fund of funde) console.error(`  ${fund.ort}  ${fund.hinweis}`);
+  if (kontaktZahl > 0) console.error(`Livegang-Prüfung: ${kontaktZahl} Funde unter „Kontaktdaten in den Inhalten“ (oben).`);
   process.exit(1);
 } catch (error) {
   console.error('Livegang-Prüfung fehlgeschlagen.', error);
