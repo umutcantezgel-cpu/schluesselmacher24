@@ -29,3 +29,8 @@ Stand: 28.11.2026 · Prüfer · Auftrag `pakete/FA-QA-01.md` mit Nachtrag vom 28
 - Gehäuse-Freigabe: wartet auf die angekündigten Unterlagen der Inhaberin zum Gehäuseumbau (MA-68).
 - „Weiter“ bei gescheitertem Upload: Absenden meldet klar, was fehlt; kein Datenverlust. Bleibt als Verbesserung vorgemerkt, kein Befund.
 - Prüfkette nach den Korrekturen: Typprüfung, Lint, Unit 5440, DB 206 grün.
+
+## Nachlauf P-11 und P-13 (28.11.2026, gegen 23:45 MEZ)
+- Prüfkopie `/home/user/sm24-pflicht` auf Stand 6d705ee gebracht (`git archive`), Build mit `sm24_pflicht` (Migration systemerklaerungen, Livegang-Prüfung 24152 Texte ohne Fund, 210/210 Seiten).
+- `pflichttests.mjs --nur P-11,P-13`: beide **bestanden** auf Desktop, iPhone, iPad, Android. B1: Meldung im Admin „Von „eingegangen“ nach „freigeschaltet“ geht es nicht direkt.“ und „Vor der Freischaltung fehlt (12): …“. B2: `/schluessel-nach-code` auf iPhone 13 und Pixel 7 mit 0 px Überbreite.
+- Protokolle P-11.json und P-13.json sowie der Kontaktbogen P-11 sind damit auf dem neuen Stand.

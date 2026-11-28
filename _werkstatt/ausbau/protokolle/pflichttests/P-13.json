@@ -3,33 +3,33 @@
   "paket": "FA-QA-01",
   "lauf": "P-13",
   "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
-  "zeit": "2026-11-28T21:43:37.140Z",
+  "zeit": "2026-11-28T22:42:51.773Z",
   "server": "http://localhost:3000",
-  "stand": "Befund",
+  "stand": "bestanden",
   "geraete": [
     {
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 7602
+      "dauer_ms": 7394
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
-      "stand": "Befund",
-      "dauer_ms": 5787
+      "stand": "bestanden",
+      "dauer_ms": 6171
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 5869
+      "dauer_ms": 6428
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
-      "stand": "Befund",
-      "dauer_ms": 5759
+      "stand": "bestanden",
+      "dauer_ms": 6617
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 825
+          "dauer_ms": 736
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 706
+          "dauer_ms": 776
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 667
+          "dauer_ms": 695
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 666
+          "dauer_ms": 642
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 818
+          "dauer_ms": 870
         },
         {
           "nr": 6,
@@ -92,7 +92,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 698
+          "dauer_ms": 749
         },
         {
           "nr": 7,
@@ -100,7 +100,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 1514
+          "dauer_ms": 1162
         },
         {
           "nr": 8,
@@ -108,7 +108,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 1112
+          "dauer_ms": 1127
         }
       ],
       "befunde": [],
@@ -117,14 +117,14 @@
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-13/P-13-desktop-01-start-desktop.jpg"
       ],
-      "dauer_ms": 7602,
+      "dauer_ms": 7394,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
       "id": "P-13",
       "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
       "geraet": "iphone",
-      "stand": "Befund",
+      "stand": "bestanden",
       "schritte": [
         {
           "nr": 1,
@@ -132,7 +132,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 681
+          "dauer_ms": 756
         },
         {
           "nr": 2,
@@ -140,15 +140,15 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 692
+          "dauer_ms": 776
         },
         {
           "nr": 3,
           "name": "/schluessel-nach-code auf iPhone 13 (Profil, Chromium)",
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
-          "ergebnis": "Befund",
-          "detail": "HTTP 200, Überbreite 71px, Fehler keine",
-          "dauer_ms": 642
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 667
         },
         {
           "nr": 4,
@@ -156,7 +156,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 617
+          "dauer_ms": 615
         },
         {
           "nr": 5,
@@ -164,7 +164,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 646
+          "dauer_ms": 681
         },
         {
           "nr": 6,
@@ -172,7 +172,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 630
+          "dauer_ms": 710
         },
         {
           "nr": 7,
@@ -180,7 +180,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 660
+          "dauer_ms": 666
         },
         {
           "nr": 8,
@@ -188,18 +188,16 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 638
+          "dauer_ms": 696
         }
       ],
-      "befunde": [
-        "3. /schluessel-nach-code auf iPhone 13 (Profil, Chromium): HTTP 200, Überbreite 71px, Fehler keine"
-      ],
+      "befunde": [],
       "vorgaenge": [],
       "hinweise": [],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-13/P-13-iphone-01-start-iphone.jpg"
       ],
-      "dauer_ms": 5787,
+      "dauer_ms": 6171,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -214,7 +212,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 687
+          "dauer_ms": 724
         },
         {
           "nr": 2,
@@ -222,7 +220,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 729
+          "dauer_ms": 712
         },
         {
           "nr": 3,
@@ -230,7 +228,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 620
+          "dauer_ms": 681
         },
         {
           "nr": 4,
@@ -238,7 +236,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 607
+          "dauer_ms": 653
         },
         {
           "nr": 5,
@@ -246,7 +244,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 634
+          "dauer_ms": 675
         },
         {
           "nr": 6,
@@ -254,7 +252,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 643
+          "dauer_ms": 673
         },
         {
           "nr": 7,
@@ -262,7 +260,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 699
+          "dauer_ms": 760
         },
         {
           "nr": 8,
@@ -270,7 +268,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 703
+          "dauer_ms": 915
         }
       ],
       "befunde": [],
@@ -279,14 +277,14 @@
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-13/P-13-ipad-01-start-ipad.jpg"
       ],
-      "dauer_ms": 5869,
+      "dauer_ms": 6428,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
       "id": "P-13",
       "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
       "geraet": "android",
-      "stand": "Befund",
+      "stand": "bestanden",
       "schritte": [
         {
           "nr": 1,
@@ -294,7 +292,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 673
+          "dauer_ms": 783
         },
         {
           "nr": 2,
@@ -302,15 +300,15 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 681
+          "dauer_ms": 872
         },
         {
           "nr": 3,
           "name": "/schluessel-nach-code auf Pixel 7 (Profil, Chromium)",
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
-          "ergebnis": "Befund",
-          "detail": "HTTP 200, Überbreite 49px, Fehler keine",
-          "dauer_ms": 650
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 786
         },
         {
           "nr": 4,
@@ -318,7 +316,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 608
+          "dauer_ms": 716
         },
         {
           "nr": 5,
@@ -326,7 +324,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 630
+          "dauer_ms": 632
         },
         {
           "nr": 6,
@@ -334,7 +332,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 635
+          "dauer_ms": 652
         },
         {
           "nr": 7,
@@ -342,7 +340,7 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 655
+          "dauer_ms": 760
         },
         {
           "nr": 8,
@@ -350,18 +348,16 @@
           "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
           "ergebnis": "ok",
           "detail": "HTTP 200, Überbreite 0px, Fehler keine",
-          "dauer_ms": 667
+          "dauer_ms": 692
         }
       ],
-      "befunde": [
-        "3. /schluessel-nach-code auf Pixel 7 (Profil, Chromium): HTTP 200, Überbreite 49px, Fehler keine"
-      ],
+      "befunde": [],
       "vorgaenge": [],
       "hinweise": [],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-13/P-13-android-01-start-android.jpg"
       ],
-      "dauer_ms": 5759,
+      "dauer_ms": 6617,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
