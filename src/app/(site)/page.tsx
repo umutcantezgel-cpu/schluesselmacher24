@@ -27,6 +27,7 @@ import { ZylinderMassGrafik } from '@/components/visual/generators/zylinder-mass
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { FraesbahnBewegung } from '@/components/visual/interaktiv/fraesbahn-bewegung';
 import { cn } from '@/lib/cn';
+import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent('');
@@ -218,7 +219,7 @@ export default async function HomePage() {
             {/* Schriftfeld: die Eckdaten wie auf einer Zeichnung bemaßt; mobil die Anzahlung als eigene Zeile */}
             <dl className="mt-8 grid grid-cols-2 border-y border-border sm:grid-cols-3 lg:mt-10">
               {[
-                { label: 'Anzahlung', wert: deposit },
+                { label: ANZAHLUNG_BEI_BUCHUNG, wert: deposit },
                 { label: 'Vorlauf', wert: `ca.\u00a0${leadDays}\u00a0Tage` },
                 { label: 'Versand', wert: 'bundesweit' },
               ].map((feld, index) => (

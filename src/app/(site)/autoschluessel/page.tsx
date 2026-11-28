@@ -23,6 +23,7 @@ import { IconSchluesselKopieren } from '@/components/visual/icons/schluessel-kop
 import { IconSchluesselProgrammieren } from '@/components/visual/icons/schluessel-programmieren';
 import { AUFBAU_TEILE, AutoschluesselAufbau } from '@/components/visual/generators/autoschluessel-aufbau';
 import { standort } from '@/lib/rechtliches/firma';
+import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { PasstDazu } from '@/components/seo/passt-dazu';
@@ -347,7 +348,7 @@ export default async function AutoschluesselHubPage() {
         <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
           {[
             { label: 'Ablauf', wert: PROCESS_LABELS['termin-mit-anzahlung'].label, wort: true },
-            { label: 'Anzahlung', wert: deposit },
+            { label: ANZAHLUNG_BEI_BUCHUNG, wert: deposit },
             { label: 'Vorlauf', wert: `ca. ${leadDays}\u00a0Tage` },
             { label: 'Werkstatt', wert: standort(settings.company)?.city ?? settings.company.city, wort: true },
           ].map((feld, index) => (
