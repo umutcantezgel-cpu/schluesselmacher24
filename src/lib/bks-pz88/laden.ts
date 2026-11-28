@@ -8,8 +8,8 @@ import type { BksPz88Daten } from './typen';
 /* ==========================================================================
    BKS PZ 88: Daten laden und typisieren (Datenschicht, Server).
 
-   Die Datenschicht liefert den Inhalt von `content/bks-pz88.json` (JSON-Modus) oder den
-   Startbestand (Payload-Modus, solange es kein eigenes Global gibt). Diese Prüfung stellt sicher,
+   Die Datenschicht liefert den Inhalt von `content/bks-pz88.json` (JSON-Modus) oder die Preisregeln
+   aus dem Global „Zylindersysteme“ mit den Texten der Datei (Payload-Modus, B28-PZ88-02). Diese Prüfung stellt sicher,
    dass jede Zahl da ist und zusammenpasst; sonst bricht sie mit einer klaren Meldung ab, statt
    mit einem falschen Preis weiterzurechnen. Eigene Zahlen kommen hier nicht hinzu (G9). Die Prüfung
    selbst teilt PZ 88 mit den übrigen Zylindersystemen (`src/lib/zylindersystem/laden.ts`).

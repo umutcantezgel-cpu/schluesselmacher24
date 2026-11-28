@@ -41,6 +41,7 @@ import { Widerrufe } from './payload/collections/Widerrufe';
 import { Einstellungen } from './payload/globals/Einstellungen';
 import { Richtwerte } from './payload/globals/Richtwerte';
 import { Zylinderkatalog } from './payload/globals/Zylinderkatalog';
+import { Zylindersysteme } from './payload/globals/Zylindersysteme';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -111,7 +112,7 @@ export default buildConfig({
     InterneDateien,
     WebhookEreignisse,
   ],
-  globals: [Zylinderkatalog, Richtwerte, Einstellungen],
+  globals: [Zylinderkatalog, Zylindersysteme, Richtwerte, Einstellungen],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: poolKonfiguration(),

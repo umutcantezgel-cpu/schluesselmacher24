@@ -6,6 +6,7 @@ import { getPayload, type CollectionSlug, type Payload, type Where } from 'paylo
 import type { CollectionName, Collections, DataAdapter } from './adapter';
 import { defaults } from './defaults';
 import * as m from './payload-mapping';
+import { abusMagtecAusGlobal, bksPz88AusGlobal, type ZylindersystemeDoc } from './zylindersysteme';
 import type {
   AutoschluesselLeistungen,
   Bauformen,
@@ -34,6 +35,11 @@ export function payloadInstanz(): Promise<Payload> {
 }
 
 const VEROEFFENTLICHT: Where = { _status: { equals: 'published' } };
+
+/** Global der Zylindersysteme (B28-PZ88-02), ohne Anmeldung lesbar für die Seite. */
+async function zylindersysteme(payload: Payload): Promise<ZylindersystemeDoc> {
+  return (await payload.findGlobal({ slug: 'zylindersysteme', depth: 0, overrideAccess: true })) as ZylindersystemeDoc;
+}
 
 async function alle<T>(collection: CollectionSlug, where?: Where, sort?: string): Promise<T[]> {
   const payload = await payloadInstanz();
@@ -158,13 +164,12 @@ export class PayloadAdapter implements DataAdapter {
         const { totalDocs } = await payload.count({ collection: 'tutorials', trash: true, overrideAccess: true });
         return totalDocs ? [] : defaults.tutorials();
       }
-      // BKS PZ 88 (B28-PZ88-01): noch ohne eigenes Global (keine Schemaänderung); es gilt die Preisliste
-      // aus content/bks-pz88.json. Ein späteres Global liefert hier dieselbe Form.
+      // BKS PZ 88 und ABUS Magtec.1500 (B28-PZ88-02): Preisregeln aus dem Global „Zylindersysteme“, Texte
+      // aus content/*.json. Solange ein System dort leer ist (frische Datenbank ohne Seed), gilt der Startbestand.
       case 'bksPz88':
-        return defaults.bksPz88();
-      // ABUS Magtec.1500 (B28-MAGTEC-01): ebenso ohne Global; es gilt content/abus-magtec.json.
+        return bksPz88AusGlobal(await zylindersysteme(payload));
       case 'abusMagtec':
-        return defaults.abusMagtec();
+        return abusMagtecAusGlobal(await zylindersysteme(payload));
     }
   }
 

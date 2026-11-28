@@ -8,7 +8,7 @@ import { JsonFileAdapter } from './json-adapter';
 
 /*
  * ABUS Magtec.1500 in der Datenschicht (Paket B28-MAGTEC-01): JSON-Modus liest content/abus-magtec.json, der
- * Rückfall (auch für Payload, solange es kein eigenes Global gibt) ist dieselbe Datei. Keine Zahl kommt dazu;
+ * Rückfall (auch für Payload, solange das Global „Zylindersysteme“ leer ist) ist dieselbe Datei. Keine Zahl kommt dazu;
  * der Schalter „Preise bestätigt“ kommt aus den Daten.
  */
 

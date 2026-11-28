@@ -37,6 +37,10 @@ import type { CollectionName, Collections } from '../lib/data/adapter';
 import { ohneBeispiele } from '../lib/beispiele';
 import { JsonFileAdapter } from '../lib/data/json-adapter';
 import * as m from '../lib/data/payload-mapping';
+import { ZYLINDERSYSTEME, blockGefuellt, zylindersystemeZuPayload } from '../lib/data/zylindersysteme';
+import { ladeAbusMagtec } from '../lib/abus-magtec/laden';
+import { ladeBksPz88 } from '../lib/bks-pz88/laden';
+import type { SystemPflege } from '../lib/zylindersystem/pflege';
 import { ortsstammUebernehmen, umfangAusUmgebung, type OrtsstammUmfang } from '../lib/orte/uebernahme';
 import { altAufpreis, istVariantenKennung } from '../lib/versand/varianten';
 
@@ -405,7 +409,7 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
   }
 
   async function globalUebernehmen(
-    slug: 'einstellungen' | 'zylinderkatalog' | 'richtwerte',
+    slug: keyof typeof GLOBAL_ERGAENZUNGEN,
     gefuellt: (doc: Record<string, unknown>) => boolean,
     daten: () => Promise<Record<string, unknown>>,
   ) {
@@ -459,6 +463,17 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       'zylinderkatalog',
       (d) => Boolean((d.bauformen as unknown[] | undefined)?.length),
       async () => m.zylinderkatalogZuPayload(await quelle.read('cylinderCatalog')) as unknown as Record<string, unknown>,
+    );
+    // Preisregeln BKS PZ 88 und ABUS Magtec.1500 (B28-PZ88-02): Startwert exakt aus content/*.json, einmal;
+    // danach gilt, was im Admin steht.
+    await globalUebernehmen(
+      'zylindersysteme',
+      (d) => Object.keys(ZYLINDERSYSTEME).some((name) => blockGefuellt(d[name] as SystemPflege | undefined)),
+      async () =>
+        zylindersystemeZuPayload({
+          bksPz88: ladeBksPz88(await quelle.read('bksPz88')),
+          abusMagtec: ladeAbusMagtec(await quelle.read('abusMagtec')),
+        }) as unknown as Record<string, unknown>,
     );
 
     await eintraegeUebernehmen({
@@ -780,8 +795,9 @@ const GLOBAL_ERGAENZUNGEN = {
     'erreichbarkeit.zeilen',
   ],
   zylinderkatalog: [] as string[],
+  zylindersysteme: [] as string[],
   richtwerte: [] as string[],
-} satisfies Record<'einstellungen' | 'zylinderkatalog' | 'richtwerte', string[]>;
+} satisfies Record<'einstellungen' | 'zylinderkatalog' | 'zylindersysteme' | 'richtwerte', string[]>;
 
 /**
  * Nachweise, auf die sich Aussagen der Seite stützen. Der Betreiber hat die

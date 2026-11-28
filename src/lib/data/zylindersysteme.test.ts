@@ -1,0 +1,246 @@
+import { describe, expect, it } from 'vitest';
+
+import pz88Roh from '../../../content/bks-pz88.json';
+import magtecRoh from '../../../content/abus-magtec.json';
+import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
+import magtecRaster from '@/lib/abus-magtec/preisraster-2026-11-28.fixture.json';
+import { variantenKennung as pz88Kennung } from '@/lib/bks-pz88/kern';
+import { ladeBksPz88 } from '@/lib/bks-pz88/laden';
+import pz88Liste from '@/lib/bks-pz88/preisliste-2026-11-28.fixture.json';
+import { istAngeboten, preisAufstellung, stueckpreisCents } from '@/lib/zylindersystem/kern';
+import { pflegeZuSystem, systemZuPflege, type SystemPflege } from '@/lib/zylindersystem/pflege';
+
+import { abusMagtecAusGlobal, bksPz88AusGlobal, zylindersystemPruefen, zylindersystemeZuPayload } from './zylindersysteme';
+
+/*
+ * Global „Zylindersysteme (PZ 88, Magtec)“ ↔ Daten (Paket B28-PZ88-02): Der Startwert des Globals ist exakt der
+ * Inhalt von content/bks-pz88.json und content/abus-magtec.json; über das Global gelesen rechnet der Fachkern
+ * alle 432 PZ-88-Prüfwerte und jede Zelle des Magtec-Rasters unverändert. Änderungen im Global ändern genau die
+ * gepflegten Werte; die Speicherprüfung meldet Fehler im Klartext am Feld.
+ */
+
+const pz88 = ladeBksPz88(pz88Roh);
+const magtec = ladeAbusMagtec(magtecRoh);
+const start = zylindersystemeZuPayload({ bksPz88: pz88, abusMagtec: magtec });
+
+/** Wie Payload das Global zurückgibt: dieselben Werte, als JSON (Beträge als Zahl in Euro). */
+const gespeichert = <T>(wert: T): T => JSON.parse(JSON.stringify(wert)) as T;
+
+/** Startwert mit Änderungen an einem System. */
+function geaendert(block: SystemPflege, aenderung: Partial<SystemPflege>): SystemPflege {
+  return { ...gespeichert(block), ...aenderung };
+}
+
+/** Zeilen der Ausführungen mit Änderung an einer Kennung. */
+function mitZeile(block: SystemPflege, kennung: string, aenderung: Record<string, unknown>): SystemPflege {
+  return { ...gespeichert(block), ausfuehrungen: block.ausfuehrungen!.map((z) => (z.kennung === kennung ? { ...z, ...aenderung } : z)) };
+}
+
+describe('Startwert des Globals = Inhalt der JSON-Dateien', () => {
+  it('BKS PZ 88: Beträge in Euro, Schlüsselregeln, alle fünf Ausführungen angeboten mit den Maßen der Datei', () => {
+    expect(start.bksPz88).toEqual({
+      preisstand: '2026-11-28',
+      doppelzylinder: 29.9,
+      knaufzylinder: 44.9,
+      halbzylinder: 19.9,
+      gefahrenfunktionAufpreis: 5,
+      verlaengerungJeStufeUndSeite: 3,
+      schluesselInklusive: 3,
+      schluesselPreis: 14.9,
+      schluesselMin: 1,
+      schluesselMax: 50,
+      ausfuehrungen: pz88Roh.ausfuehrungen.map((a) => ({
+        kennung: a.id,
+        bezeichnung: `${a.label}, ${a.funktionLabel} (BKS-Servicetyp ${a.servicetyp})`,
+        angeboten: true,
+        aussenMm: a.aussenMm.join(', '),
+        ...('innenMm' in a && a.innenMm ? { innenMm: a.innenMm.join(', ') } : {}),
+      })),
+    });
+    // Kein Schalter „Preise bestätigt“ und kein Nachbestellpreis bei PZ 88.
+    expect(start.bksPz88).not.toHaveProperty('preiseBestaetigt');
+    expect(start.bksPz88).not.toHaveProperty('nachbestellungSchluessel');
+  });
+
+  it('ABUS Magtec.1500: mit Schalter „Preise bestätigt“ (aus) und Einzelschlüssel bei Nachbestellung', () => {
+    expect(start.abusMagtec).toMatchObject({
+      preiseBestaetigt: false,
+      preisstand: '2026-11-28',
+      doppelzylinder: 49.9,
+      knaufzylinder: 54.9,
+      halbzylinder: 39.9,
+      gefahrenfunktionAufpreis: 5,
+      verlaengerungJeStufeUndSeite: 4,
+      schluesselInklusive: 3,
+      schluesselPreis: 9.9,
+      schluesselMin: 3,
+      schluesselMax: 50,
+      nachbestellungSchluessel: 29.9,
+    });
+    expect(start.abusMagtec.ausfuehrungen).toEqual([
+      { kennung: 'doppel-standard', bezeichnung: 'Doppelzylinder, Standard (DZ)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70', innenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
+      { kennung: 'doppel-ng', bezeichnung: 'Doppelzylinder, Mit Not- und Gefahrenfunktion (DZNG)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70', innenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
+      { kennung: 'knauf', bezeichnung: 'Knaufzylinder, Standard (KZ)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70', innenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
+      { kennung: 'halb', bezeichnung: 'Halbzylinder, Standard (HZ)', angeboten: true, aussenMm: '30, 35, 40, 45, 50, 55, 60, 65, 70' },
+    ]);
+  });
+
+  it('über das Global gelesen sind beide Systeme exakt die geprüften Daten der Dateien', () => {
+    expect(bksPz88AusGlobal(gespeichert(start))).toEqual(pz88);
+    expect(abusMagtecAusGlobal(gespeichert(start))).toEqual(magtec);
+    // Rohdaten ohne Profil, Zusatzfelder der Datei (Quelle) fallen beim Laden weg.
+    expect(ladeBksPz88(pflegeZuSystem(pz88, systemZuPflege(pz88)))).toEqual(pz88);
+  });
+
+  it('leeres Global (frische Datenbank ohne Seed): es gilt der Startbestand', () => {
+    expect(bksPz88AusGlobal(null)).toEqual(pz88);
+    expect(bksPz88AusGlobal({ bksPz88: { ausfuehrungen: [] } })).toEqual(pz88);
+    expect(abusMagtecAusGlobal({})).toEqual(magtec);
+  });
+
+  it('der Startwert besteht die Speicherprüfung', () => {
+    expect(zylindersystemPruefen('bksPz88', gespeichert(start.bksPz88))).toEqual([]);
+    expect(zylindersystemPruefen('abusMagtec', gespeichert(start.abusMagtec))).toEqual([]);
+  });
+});
+
+describe('Preise über das Global: dieselben Prüfwerte wie aus der Datei', () => {
+  const daten = bksPz88AusGlobal(gespeichert(start));
+  const varianten = (pz88Liste as { varianten: Array<{ id: string; servicetyp: number; aussenMm: number; innenMm: number | null; preisCents: number }> }).varianten;
+
+  it('BKS PZ 88: alle 432 Prüfwerte der Preisliste mit dem Startwert, keine Variante darüber hinaus', () => {
+    expect(varianten).toHaveLength(432);
+    for (const v of varianten) {
+      const a = daten.ausfuehrungen.find((x) => x.servicetyp === v.servicetyp)!;
+      const innenMm = v.innenMm ?? undefined;
+      expect(istAngeboten(a, v.aussenMm, innenMm), v.id).toBe(true);
+      expect(pz88Kennung(a, v.aussenMm, innenMm)).toBe(v.id);
+      expect(stueckpreisCents(daten, { ausfuehrung: a.id, aussenMm: v.aussenMm, innenMm }), v.id).toBe(v.preisCents);
+    }
+    const angeboten = daten.ausfuehrungen.flatMap((a) =>
+      a.aussenMm.flatMap((aussen) => (a.innenMm ? a.innenMm.map((innen) => pz88Kennung(a, aussen, innen)) : [pz88Kennung(a, aussen)])),
+    );
+    expect(new Set(angeboten)).toEqual(new Set(varianten.map((v) => v.id)));
+  });
+
+  it('ABUS Magtec.1500: jede Zelle des Preisrasters mit dem Startwert', () => {
+    const m = abusMagtecAusGlobal(gespeichert(start));
+    const zellen = (magtecRaster as { varianten: Array<{ ausfuehrung: string; aussenMm: number; innenMm: number; preisCents: number }> }).varianten;
+    expect(zellen).toHaveLength(3 * 81 + 9);
+    for (const z of zellen) {
+      const a = m.ausfuehrungen.find((x) => x.id === z.ausfuehrung)!;
+      const innenMm = a.innenMm ? z.innenMm : undefined;
+      expect(stueckpreisCents(m, { ausfuehrung: a.id, aussenMm: z.aussenMm, innenMm })).toBe(z.preisCents);
+    }
+  });
+});
+
+describe('Änderungen im Global', () => {
+  it('ein geänderter Grundpreis ändert genau diesen Wert; die Aufstellung rechnet neu', () => {
+    const neu = bksPz88AusGlobal({ bksPz88: geaendert(start.bksPz88, { doppelzylinder: 31.9, schluesselPreis: 15.5 }) });
+    expect(neu.regeln).toEqual({ ...pz88.regeln, doppelzylinderCents: 3190, schluesselCents: 1550 });
+    expect(neu.ausfuehrungen).toEqual(pz88.ausfuehrungen);
+    const bestellung = {
+      weg: 'sperr' as const,
+      gruppen: [{ uid: 'g', name: 'Haus', schluessel: 5, zylinder: [{ uid: 'z', ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31, menge: 2 }] }],
+    };
+    expect(preisAufstellung(pz88, bestellung).summeCents).toBe(2 * 2990 + 2 * 1490);
+    expect(preisAufstellung(neu, bestellung).summeCents).toBe(2 * 3190 + 2 * 1550);
+  });
+
+  it('Magtec: der Schalter „Preise bestätigt“ und der Nachbestellpreis kommen aus dem Global', () => {
+    const neu = abusMagtecAusGlobal({ abusMagtec: geaendert(start.abusMagtec, { preiseBestaetigt: true, nachbestellungSchluessel: 31.5 }) });
+    expect(neu.preiseBestaetigt).toBe(true);
+    expect(neu.nachbestellungSchluesselCents).toBe(3150);
+    expect(neu.regeln).toEqual(magtec.regeln);
+  });
+
+  it('eine Ausführung ohne Haken „angeboten“ fällt weg; geänderte Maße gelten', () => {
+    let block = mitZeile(start.bksPz88, 'doppel-gf-einseitig', { angeboten: false });
+    block = mitZeile(block, 'halb', { aussenMm: '27, 31, 35, 40' });
+    const neu = bksPz88AusGlobal({ bksPz88: block });
+    expect(neu.ausfuehrungen.map((a) => a.id)).toEqual(['doppel-standard', 'doppel-gf-beidseitig', 'knauf', 'halb']);
+    expect(neu.ausfuehrungen.find((a) => a.id === 'halb')?.aussenMm).toEqual([27, 31, 35, 40]);
+    expect(stueckpreisCents(neu, { ausfuehrung: 'halb', aussenMm: 45 })).toBeNull();
+    expect(stueckpreisCents(neu, { ausfuehrung: 'doppel-gf-einseitig', aussenMm: 27, innenMm: 31 })).toBeNull();
+    // Texte, Servicetypen und Stufenrechnung bleiben aus der Datei.
+    expect(neu.hinweise).toEqual(pz88.hinweise);
+    expect(neu.regeln.grundMm).toBe(pz88.regeln.grundMm);
+  });
+});
+
+describe('Speicherprüfung im Klartext', () => {
+  const meldungen = (name: 'bksPz88' | 'abusMagtec', block: SystemPflege) => zylindersystemPruefen(name, block);
+
+  it('keine negativen Preise', () => {
+    expect(meldungen('bksPz88', geaendert(start.bksPz88, { doppelzylinder: -1 }))).toEqual([
+      { feld: 'doppelzylinder', meldung: 'Negative Preise gibt es nicht. Bitte einen Betrag ab 0 eintragen.' },
+    ]);
+    expect(meldungen('abusMagtec', geaendert(start.abusMagtec, { nachbestellungSchluessel: -2.5 }))).toEqual([
+      { feld: 'nachbestellungSchluessel', meldung: 'Negative Preise gibt es nicht. Bitte einen Betrag ab 0 eintragen.' },
+    ]);
+  });
+
+  it('Maßlisten aufsteigend, ohne Dubletten, passend zu den Preisstufen', () => {
+    expect(meldungen('bksPz88', mitZeile(start.bksPz88, 'knauf', { aussenMm: '27, 35, 31' }))).toEqual([
+      { feld: 'ausfuehrungen.3.aussenMm', meldung: 'Bitte die Maße aufsteigend eintragen: 31 mm steht hinter 35 mm.' },
+    ]);
+    expect(meldungen('bksPz88', mitZeile(start.bksPz88, 'knauf', { innenMm: '27, 31, 31, 35' }))).toEqual([
+      { feld: 'ausfuehrungen.3.innenMm', meldung: '31 mm steht doppelt in der Liste. Bitte jedes Maß nur einmal eintragen.' },
+    ]);
+    expect(meldungen('abusMagtec', mitZeile(start.abusMagtec, 'doppel-standard', { aussenMm: '30, 35, 37' }))).toEqual([
+      {
+        feld: 'ausfuehrungen.0.aussenMm',
+        meldung: '37 mm passt nicht in die Preisstufen: Ab 35 mm sind nur Maße im 5-mm-Raster möglich (35, 40, 45 …).',
+      },
+    ]);
+  });
+
+  it('Halbzylinder ohne Innenmaße, alle anderen mit', () => {
+    expect(meldungen('bksPz88', mitZeile(start.bksPz88, 'halb', { innenMm: '31' }))).toEqual([
+      { feld: 'ausfuehrungen.4.innenMm', meldung: '„Halbzylinder, Standard“ hat nur ein Maß (die Schlüsselseite). Bitte das Feld Innenmaße leer lassen.' },
+    ]);
+    expect(meldungen('bksPz88', mitZeile(start.bksPz88, 'knauf', { innenMm: '' }))[0]).toMatchObject({ feld: 'ausfuehrungen.3.innenMm' });
+  });
+
+  it('Schlüssel mindestens ≤ höchstens', () => {
+    expect(meldungen('bksPz88', geaendert(start.bksPz88, { schluesselMin: 6, schluesselMax: 5 }))).toEqual([
+      { feld: 'schluesselMax', meldung: '„Schlüssel höchstens“ (5) liegt unter „Schlüssel mindestens“ (6). Bitte die Höchstzahl erhöhen oder die Mindestzahl senken.' },
+    ]);
+    expect(meldungen('bksPz88', geaendert(start.bksPz88, { schluesselMin: 0 }))).toEqual([
+      { feld: 'schluesselMin', meldung: 'Bitte eine Zahl von 1 bis 100 eintragen.' },
+    ]);
+  });
+
+  it('mindestens eine Ausführung angeboten', () => {
+    const keine = { ...gespeichert(start.abusMagtec), ausfuehrungen: start.abusMagtec.ausfuehrungen!.map((z) => ({ ...z, angeboten: false })) };
+    expect(meldungen('abusMagtec', keine)).toEqual([
+      { feld: 'ausfuehrungen', meldung: 'Mindestens eine Ausführung muss angeboten sein. Bitte bei mindestens einer Ausführung den Haken „Angeboten“ setzen.' },
+    ]);
+  });
+
+  it('keine Ausführung hinzugefügt, gelöscht oder doppelt', () => {
+    const zeilen = gespeichert(start.bksPz88.ausfuehrungen!);
+    expect(meldungen('bksPz88', { ...gespeichert(start.bksPz88), ausfuehrungen: [...zeilen, { kennung: 'doppel-freilauf', angeboten: true, aussenMm: '30' }] })).toEqual([
+      {
+        feld: 'ausfuehrungen.5.kennung',
+        meldung: 'Die Ausführung „doppel-freilauf“ gibt es bei BKS PZ 88 nicht. Neue Ausführungen legt der Entwickler an; bitte diese Zeile entfernen.',
+      },
+    ]);
+    expect(meldungen('bksPz88', { ...gespeichert(start.bksPz88), ausfuehrungen: zeilen.slice(1) })[0]).toEqual({
+      feld: 'ausfuehrungen',
+      meldung:
+        'Die Ausführung „Doppelzylinder, Standard (BKS-Servicetyp 8890)“ fehlt. Bitte Ausführungen nicht löschen, sondern den Haken „Angeboten“ entfernen; laden Sie die Seite dazu ohne Speichern neu.',
+    });
+    expect(meldungen('bksPz88', { ...gespeichert(start.bksPz88), ausfuehrungen: [...zeilen, zeilen[0]] })[0]).toEqual({
+      feld: 'ausfuehrungen',
+      meldung: 'Die Ausführung „Doppelzylinder, Standard (BKS-Servicetyp 8890)“ steht doppelt. Bitte die zweite Zeile entfernen.',
+    });
+  });
+
+  it('fehlende Werte werden nie still zu 0', () => {
+    const ohne = geaendert(start.bksPz88, { halbzylinder: null });
+    expect(meldungen('bksPz88', ohne)).toEqual([{ feld: 'halbzylinder', meldung: 'Bitte einen Betrag eintragen.' }]);
+    expect(() => bksPz88AusGlobal({ bksPz88: ohne })).toThrow(/Daten zu BKS PZ 88 unvollständig/);
+  });
+});

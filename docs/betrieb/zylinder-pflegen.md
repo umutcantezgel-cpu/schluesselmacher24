@@ -2,10 +2,11 @@
 
 Diese Anleitung ist für das Team im Adminbereich unter `/admin`. Sie betrifft die Sperrschließungen (gleichschließende Zylinder) auf `/gleichschliessende-zylinder` und den Konfigurator. Alles hier geht ohne Entwickler.
 
-Zwei Stellen in der Gruppe **Shop**:
+Drei Stellen in der Gruppe **Shop**:
 
 - **Hersteller**: die Liste aller Hersteller, mit den Bereichen, in denen sie auf der Seite erscheinen.
 - **Zylinderkatalog**: Grundwerte, Bauformen, Funktionen, Extras und die Hersteller für den Konfigurator.
+- **Zylindersysteme (PZ 88, Magtec)**: Preise, Schlüsselregeln, Ausführungen und Maße von BKS PZ 88 und ABUS Magtec.1500 (Abschnitt 9).
 
 Den Zylinderkatalog speichern darf nur der Inhaber. Preise ändert nur der Inhaber oder wer von ihm einen bestätigten Preis bekommen hat.
 
@@ -110,3 +111,79 @@ Der Konfigurator `/gleichschliessende-zylinder/konfigurator` fragt in dieser Rei
 Preis sperren: Haken **Preis nicht bestätigt** am Eintrag setzen (Abschnitt 5). Der eingetragene Betrag bleibt stehen, verkauft wird er erst nach dem Entfernen des Hakens.
 
 Die Herstellerwahl aus dem Stamm ändert den Preis nicht. Soll ein Hersteller einen Aufpreis haben, legen Sie ihn im Zylinderkatalog an (Abschnitt 2); dann gilt dort dessen Preisregel, und die Wahl aus dem Stamm entfällt.
+
+## 9. Preise BKS PZ 88 und ABUS Magtec ändern
+
+Die Seiten `/bks-pz-88` und `/abus-magtec` mit ihren Konfiguratoren (Einzelschließung, Sperrschließung bzw. gleichschließend) rechnen nicht mit dem Zylinderkatalog, sondern mit eigenen Preisregeln. Diese stehen im Admin:
+
+**Shop › Zylindersysteme (PZ 88, Magtec)**, Reiter **BKS PZ 88** oder **ABUS Magtec.1500**.
+
+Speichern darf nur die Inhaberin; das Team kann die Werte ansehen.
+
+### So ändern Sie einen Preis
+
+1. `/admin` öffnen, links in der Gruppe **Shop** auf **Zylindersysteme (PZ 88, Magtec)** klicken.
+2. Den Reiter des Systems wählen.
+3. Den Betrag in Euro eintragen, inklusive Umsatzsteuer, höchstens zwei Nachkommastellen.
+4. **Speichern**. Ist etwas nicht in Ordnung, nennt das Feld den Grund; gespeichert wird dann nichts.
+5. Prüfen wie in „Nach dem Speichern prüfen“ unten.
+
+### Die Felder
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Preisstand** | Datum der Preise (JJJJ-MM-TT). Steht auf der Seite und in Anfragen. Ändern Sie Preise und lassen das Datum stehen, setzt es sich beim Speichern auf heute. Ein selbst eingetragenes Datum bleibt. |
+| **Grundpreis Doppelzylinder**, **Knaufzylinder**, **Halbzylinder** | Preis je Zylinder bei Maßen ohne Zuschlag. |
+| **Aufpreis Gefahrenfunktion** (bei Magtec: **Not- und Gefahrenfunktion**) | Kommt beim Doppelzylinder mit dieser Funktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es keinen Aufpreis dafür. |
+| **Zuschlag je Stufe und Seite** | Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite. Beim Halbzylinder zählt nur die Schlüsselseite. |
+| **Schlüssel enthalten** | Im Preis enthaltene Schlüssel. BKS PZ 88: je Schließung (bei der Sperrschließung einmal je Gruppe). ABUS Magtec: je bestelltem Zylinder. |
+| **Preis je weiterem Schlüssel** | Für jeden Schlüssel über die enthaltenen hinaus. |
+| **Schlüssel mindestens**, **Schlüssel höchstens** | Wählbarer Bereich, mit demselben Bezug wie „Schlüssel enthalten“. |
+| **Preise bestätigt (bestellbar)** (nur Magtec) | Ohne Haken steht auf der Seite „Preise in Abstimmung, Bestellung bald möglich“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist Magtec über Warenkorb und Kasse bestellbar. Im Bestand ist der Haken nicht gesetzt. |
+| **Einzelschlüssel bei Nachbestellung** (nur Magtec) | Steht auf der Seite. Nachbestellungen laufen immer als Anfrage, nach Prüfung der Berechtigung. |
+| **Ausführungen** | Je Ausführung **Angeboten** (ja oder nein), **Außenmaße** und **Innenmaße**. |
+
+So rechnet die Seite einen Zylinder: Grundpreis, beim Doppelzylinder mit Gefahrenfunktion plus Aufpreis, plus Zuschlag je Stufe und Seite. Beispiel BKS PZ 88 im Bestand: Doppelzylinder 45/45 mm = 29,90 € + 3 × 3,00 € (außen) + 3 × 3,00 € (innen) = 47,90 €. Schlüssel über die enthaltenen hinaus kommen dazu.
+
+### Maße
+
+- Ganze Millimeter, aufsteigend, mit Komma getrennt, z. B. `30, 35, 40, 45`. Jedes Maß nur einmal.
+- Ab 35 mm nur im 5-mm-Raster (35, 40, 45 …), damit jeder Preis eindeutig ist. Darunter sind auch andere Maße möglich (BKS PZ 88 hat 27 und 31 mm).
+- Beim Halbzylinder nur **Außenmaße** (die Schlüsselseite); **Innenmaße** bleiben leer. Beim ABUS-Magtec-Halbzylinder ist die zweite Seite fest 10 mm.
+- Beim Knaufzylinder sind die **Innenmaße** die Knaufseite.
+
+### Eine Ausführung abschalten
+
+Haken **Angeboten** entfernen und speichern. Die Ausführung verschwindet aus Konfigurator und Seite; ein älterer Warenkorb mit ihr wird in der Kasse mit einer Meldung abgelehnt. Mindestens eine Ausführung bleibt angeboten.
+
+Ausführungen bitte weder löschen noch hinzufügen: Jede trägt Texte, Servicetyp oder Kürzel und die Darstellung im Konfigurator. Eine neue Ausführung legt der Entwickler an. Haben Sie versehentlich eine Zeile gelöscht, laden Sie die Seite ohne Speichern neu.
+
+### Was beim Speichern geprüft wird
+
+- keine negativen Preise, höchstens zwei Nachkommastellen;
+- Maßlisten aufsteigend, ohne doppelte Maße, passend zu den Stufen;
+- Schlüssel mindestens nicht größer als Schlüssel höchstens, ganze Zahlen;
+- mindestens eine Ausführung angeboten, keine Ausführung gelöscht, doppelt oder hinzugefügt;
+- Preisstand als Datum JJJJ-MM-TT.
+
+Jede Meldung steht am betroffenen Feld. Gespeichert wird erst, wenn alles passt.
+
+### Wann eine Änderung gilt
+
+- Sofort nach dem Speichern für Seite, Konfigurator, Warenkorb und Kasse. Alle rechnen mit denselben Werten.
+- Schickt ein Kunde eine Bestellung mit dem alten Betrag ab, nimmt die Kasse sie nicht an und nennt den neuen Gesamtbetrag; der Kunde prüft die Übersicht und bestellt erneut.
+- Bestehende Bestellungen und Anfragen behalten ihre Preise. Eine Änderung gilt nur für neue Bestellungen.
+
+### ABUS Magtec freigeben
+
+Vor der Freigabe Varianten, Machbarkeit und Schlüsselanzahl prüfen. Dann Haken **Preise bestätigt (bestellbar)** setzen und speichern. Zurück zur reinen Anfrage: Haken entfernen und speichern; die Preise bleiben stehen.
+
+### Nach dem Speichern prüfen
+
+1. `/bks-pz-88` bzw. `/abus-magtec` öffnen: Stimmen die Preisbeispiele und der Preisstand?
+2. Den Konfigurator mit mindestens zwei verschiedenen Maßen durchgehen und die Summe mit Ihrer Preisliste vergleichen.
+3. Bei Magtec: Mit Haken steht unten im Konfigurator **In den Warenkorb**, ohne Haken **Kostenlos anfragen**.
+
+### Was nicht hier steht
+
+Texte und Hinweise der Seiten, Lieferumfang, Servicetypen und Kürzel, Grundmaß und Stufen (30 mm, 5 mm, ab 35 mm) sowie neue Ausführungen stehen in `content/bks-pz88.json` und `content/abus-magtec.json` und ändert der Entwickler. Diese Dateien waren der Startwert der Preise: Beim ersten Start mit Datenbank übernimmt der Seed sie einmal. Danach gilt für Preise, Schlüsselregeln, Ausführungen und Maße das Admin; ein späteres Update überschreibt Ihre Werte nicht. Läuft die Seite im Notbetrieb ohne Datenbank (JSON-Modus), gelten die Dateien.

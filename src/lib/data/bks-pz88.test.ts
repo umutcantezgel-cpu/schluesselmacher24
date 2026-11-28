@@ -8,7 +8,7 @@ import { JsonFileAdapter } from './json-adapter';
 
 /*
  * BKS PZ 88 in der Datenschicht (Paket B28-PZ88-01): JSON-Modus liest content/bks-pz88.json, der Rückfall
- * (auch für Payload, solange es kein eigenes Global gibt) ist dieselbe Datei. Keine Zahl kommt dazu.
+ * (auch für Payload, solange das Global „Zylindersysteme“ leer ist) ist dieselbe Datei. Keine Zahl kommt dazu.
  */
 
 describe('Datenschicht BKS PZ 88', () => {

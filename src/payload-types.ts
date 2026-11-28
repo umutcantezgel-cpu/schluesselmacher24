@@ -146,11 +146,13 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     zylinderkatalog: Zylinderkatalog;
+    zylindersysteme: Zylindersysteme;
     richtwerte: Richtwerte;
     einstellungen: Einstellungen;
   };
   globalsSelect: {
     zylinderkatalog: ZylinderkatalogSelect<false> | ZylinderkatalogSelect<true>;
+    zylindersysteme: ZylindersystemeSelect<false> | ZylindersystemeSelect<true>;
     richtwerte: RichtwerteSelect<false> | RichtwerteSelect<true>;
     einstellungen: EinstellungenSelect<false> | EinstellungenSelect<true>;
   };
@@ -4567,6 +4569,165 @@ export interface Zylinderkatalog {
   createdAt?: string | null;
 }
 /**
+ * Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec.1500. Anleitung: docs/betrieb/zylinder-pflegen.md, Abschnitt 9.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zylindersysteme".
+ */
+export interface Zylindersysteme {
+  id: number;
+  /**
+   * Preise in Euro inklusive Umsatzsteuer. Sie gelten für neue Bestellungen; bestehende Bestellungen behalten ihre Preise. Seite, Warenkorb und Kasse rechnen nach dem Speichern sofort mit diesen Werten.
+   */
+  bksPz88: {
+    /**
+     * Datum der Preise (JJJJ-MM-TT); steht auf der Seite und in Anfragen. Ändern Sie Preise und lassen dieses Datum stehen, setzt es sich beim Speichern auf heute.
+     */
+    preisstand: string;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag, ohne Gefahrenfunktion.
+     */
+    doppelzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    knaufzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    halbzylinder: number;
+    /**
+     * Kommt beim Doppelzylinder mit Gefahrenfunktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es dafür keinen Aufpreis.
+     */
+    gefahrenfunktionAufpreis: number;
+    /**
+     * Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite.
+     */
+    verlaengerungJeStufeUndSeite: number;
+    /**
+     * Im Preis enthaltene Schlüssel je Schließung (bei der Sperrschließung einmal je Gruppe).
+     */
+    schluesselInklusive: number;
+    /**
+     * Für jeden Schlüssel über die enthaltenen hinaus.
+     */
+    schluesselPreis: number;
+    /**
+     * Kleinste wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     */
+    schluesselMin: number;
+    /**
+     * Größte wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     */
+    schluesselMax: number;
+    /**
+     * Je Ausführung: angeboten ja oder nein und die wählbaren Maße. Bitte keine Ausführung hinzufügen oder löschen; zum Abschalten den Haken „Angeboten“ entfernen. Eine neue Ausführung legt der Entwickler an.
+     */
+    ausfuehrungen?:
+      | {
+          kennung: string;
+          /**
+           * Kommt beim Speichern aus dem Startbestand.
+           */
+          bezeichnung?: string | null;
+          /**
+           * Ohne Haken ist diese Ausführung nicht wählbar.
+           */
+          angeboten?: boolean | null;
+          /**
+           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite.
+           */
+          aussenMm: string;
+          /**
+           * Wie die Außenmaße; beim Knaufzylinder die Knaufseite. Beim Halbzylinder leer lassen.
+           */
+          innenMm?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Preise in Euro inklusive Umsatzsteuer. Sie gelten für neue Bestellungen; bestehende Bestellungen behalten ihre Preise. Seite, Warenkorb und Kasse rechnen nach dem Speichern sofort mit diesen Werten.
+   */
+  abusMagtec: {
+    /**
+     * Ohne Haken steht auf der Seite „Preise in Abstimmung“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist ABUS Magtec.1500 über Warenkorb und Kasse bestellbar.
+     */
+    preiseBestaetigt?: boolean | null;
+    /**
+     * Datum der Preise (JJJJ-MM-TT); steht auf der Seite und in Anfragen. Ändern Sie Preise und lassen dieses Datum stehen, setzt es sich beim Speichern auf heute.
+     */
+    preisstand: string;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag, ohne Not- und Gefahrenfunktion.
+     */
+    doppelzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    knaufzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    halbzylinder: number;
+    /**
+     * Kommt beim Doppelzylinder mit Not- und Gefahrenfunktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es dafür keinen Aufpreis.
+     */
+    gefahrenfunktionAufpreis: number;
+    /**
+     * Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite; beim Halbzylinder nur auf der Schlüsselseite.
+     */
+    verlaengerungJeStufeUndSeite: number;
+    /**
+     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     */
+    schluesselInklusive: number;
+    /**
+     * Für jeden Schlüssel über die enthaltenen hinaus.
+     */
+    schluesselPreis: number;
+    /**
+     * Kleinste wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     */
+    schluesselMin: number;
+    /**
+     * Größte wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     */
+    schluesselMax: number;
+    /**
+     * Steht auf der Seite. Nachbestellungen laufen immer als Anfrage, nach Prüfung der Berechtigung.
+     */
+    nachbestellungSchluessel: number;
+    /**
+     * Je Ausführung: angeboten ja oder nein und die wählbaren Maße. Bitte keine Ausführung hinzufügen oder löschen; zum Abschalten den Haken „Angeboten“ entfernen. Eine neue Ausführung legt der Entwickler an.
+     */
+    ausfuehrungen?:
+      | {
+          kennung: string;
+          /**
+           * Kommt beim Speichern aus dem Startbestand.
+           */
+          bezeichnung?: string | null;
+          /**
+           * Ohne Haken ist diese Ausführung nicht wählbar.
+           */
+          angeboten?: boolean | null;
+          /**
+           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite.
+           */
+          aussenMm: string;
+          /**
+           * Wie die Außenmaße; beim Knaufzylinder die Knaufseite. Beim Halbzylinder leer lassen.
+           */
+          innenMm?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "richtwerte".
  */
@@ -5048,6 +5209,65 @@ export interface ZylinderkatalogSelect<T extends boolean = true> {
         herstellerWebsite?: T;
         produktkennung?: T;
         sicherheitshinweise?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zylindersysteme_select".
+ */
+export interface ZylindersystemeSelect<T extends boolean = true> {
+  bksPz88?:
+    | T
+    | {
+        preisstand?: T;
+        doppelzylinder?: T;
+        knaufzylinder?: T;
+        halbzylinder?: T;
+        gefahrenfunktionAufpreis?: T;
+        verlaengerungJeStufeUndSeite?: T;
+        schluesselInklusive?: T;
+        schluesselPreis?: T;
+        schluesselMin?: T;
+        schluesselMax?: T;
+        ausfuehrungen?:
+          | T
+          | {
+              kennung?: T;
+              bezeichnung?: T;
+              angeboten?: T;
+              aussenMm?: T;
+              innenMm?: T;
+              id?: T;
+            };
+      };
+  abusMagtec?:
+    | T
+    | {
+        preiseBestaetigt?: T;
+        preisstand?: T;
+        doppelzylinder?: T;
+        knaufzylinder?: T;
+        halbzylinder?: T;
+        gefahrenfunktionAufpreis?: T;
+        verlaengerungJeStufeUndSeite?: T;
+        schluesselInklusive?: T;
+        schluesselPreis?: T;
+        schluesselMin?: T;
+        schluesselMax?: T;
+        nachbestellungSchluessel?: T;
+        ausfuehrungen?:
+          | T
+          | {
+              kennung?: T;
+              bezeichnung?: T;
+              angeboten?: T;
+              aussenMm?: T;
+              innenMm?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;

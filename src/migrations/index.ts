@@ -31,6 +31,7 @@ import * as migration_20261116_134901_ortsseiten_stamm from './20261116_134901_o
 import * as migration_20261116_174304_tutorials from './20261116_174304_tutorials';
 import * as migration_20261128_172432_b28_shop_varianten from './20261128_172432_b28_shop_varianten';
 import * as migration_20261128_182710_b28_auto_terminfreigabe from './20261128_182710_b28_auto_terminfreigabe';
+import * as migration_20261128_193139_b28_zylindersysteme from './20261128_193139_b28_zylindersysteme';
 
 export const migrations = [
   {
@@ -197,5 +198,10 @@ export const migrations = [
     up: migration_20261128_182710_b28_auto_terminfreigabe.up,
     down: migration_20261128_182710_b28_auto_terminfreigabe.down,
     name: '20261128_182710_b28_auto_terminfreigabe',
+  },
+  {
+    up: migration_20261128_193139_b28_zylindersysteme.up,
+    down: migration_20261128_193139_b28_zylindersysteme.down,
+    name: '20261128_193139_b28_zylindersysteme',
   },
 ];
