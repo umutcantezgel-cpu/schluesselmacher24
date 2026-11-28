@@ -38,3 +38,10 @@ Stand: 2026-11-28 · Sitzung 5e517e4d · Plan: `B28-PLAN.md` Nr. 7.
 - **Startseite:** 15 Kacheln, „Onlineshop“ an Platz 7.
 - **Nachzug B28-AUTO-01C** (f430755): Die Startseite und `/autoschluessel` zeigten neben der kostenlosen Anfrage „Anzahlung 49,90 €“; jetzt heißt es „Anzahlung bei Buchung“.
 - **Ergebnis:** Der Code ist „Deploy Ready“, soweit er ohne Konten prüfbar ist. Offen sind nur Schritte, die Konten oder Freigaben brauchen: Dienste nach `docs/LIVEGANG.md` (Chrome-Prompt), Schaufenster-Schalter aus nach dem ersten grünen Deploy, Livegang auf Anweisung des Nutzers, Freigaben der Inhaberin.
+
+## Teil 3 · Abhängigkeiten (28.11.2026, 23:05 MEZ)
+`npm audit --omit=dev` meldet 8 Funde (5 mittel, 3 hoch), keiner davon mit Wirkung auf die ausgelieferte Seite:
+- **esbuild ≤ 0.24.2** (mittel) über `drizzle-kit` ← `@payloadcms/db-postgres`: betrifft nur den esbuild-Entwicklungsserver, den die Produktion nie startet; kein Fix verfügbar.
+- **happy-dom ≤ 21.0.3** (hoch) über `@lexical/headless` ← `@payloadcms/richtext-lexical`: happy-dom lädt nur der Eintrag `@lexical/headless/dom`. Weder Payload (`richtext-lexical/dist`) noch unser Code (`src`) importieren ihn (Suche ohne Treffer), happy-dom wird zur Laufzeit also nie geladen. Der vorgeschlagene Fix wäre ein Rückschritt auf `richtext-lexical@3.78.0` (bricht), ein Zwang auf happy-dom 21 wäre ein Major-Sprung unter Lexical (G7). Entscheidung: nichts ändern, beim nächsten Payload-Minor neu prüfen.
+- Payload 3.92.1 → 3.94.2 ist als Minor verfügbar, aber ohne gemeldete Sicherheitslücke. Wegen Admin- und Migrationsrisiko kurz vor dem Livegang nicht eingespielt; als eigenes Paket nach dem Livegang möglich (alle `@payloadcms/*` gemeinsam, voller Prüflauf mit leerer Datenbank).
+- Next 16.4.6 ist der aktuelle Stand.
