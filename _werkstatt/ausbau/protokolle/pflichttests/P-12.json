@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-12",
   "titel": "Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte, Einstellungen, Benutzer, Auszahlungsfreigabe (zwei Rollen, FA-22-00, FA-27-13)",
-  "zeit": "2026-11-29T00:40:46.711Z",
+  "zeit": "2026-11-29T01:22:07.866Z",
   "server": "http://localhost:3000",
   "stand": "Befund",
   "geraete": [
@@ -11,7 +11,7 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "Befund",
-      "dauer_ms": 52860
+      "dauer_ms": 58673
     }
   ],
   "kontaktbogen": "bilder/abschluss/FA-QA-01/P-12-kontaktbogen.jpg",
@@ -28,15 +28,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1271
+          "dauer_ms": 1664
         },
         {
           "nr": 2,
           "name": "Inhaber: Produkte öffnen",
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
-          "detail": "REST 200, 2 Einträge",
-          "dauer_ms": 910
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 1066
         },
         {
           "nr": 3,
@@ -44,23 +44,23 @@
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
           "detail": "REST 200, 13 Einträge",
-          "dauer_ms": 902
+          "dauer_ms": 1066
         },
         {
           "nr": 4,
           "name": "Inhaber: Bestellungen und Vorgänge öffnen",
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
-          "detail": "REST 200, 75 Einträge",
-          "dauer_ms": 1032
+          "detail": "REST 200, 62 Einträge",
+          "dauer_ms": 1244
         },
         {
           "nr": 5,
           "name": "Inhaber: Partnerbetriebe öffnen",
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
-          "detail": "REST 200, 3 Einträge",
-          "dauer_ms": 779
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 957
         },
         {
           "nr": 6,
@@ -68,7 +68,7 @@
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
           "detail": "REST 200, 39 Einträge",
-          "dauer_ms": 795
+          "dauer_ms": 894
         },
         {
           "nr": 7,
@@ -76,15 +76,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1218
+          "dauer_ms": 1693
         },
         {
           "nr": 8,
           "name": "Mitarbeiter: Produkte öffnen",
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
-          "detail": "REST 200, 2 Einträge",
-          "dauer_ms": 904
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 1030
         },
         {
           "nr": 9,
@@ -92,23 +92,23 @@
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
           "detail": "REST 200, 13 Einträge",
-          "dauer_ms": 875
+          "dauer_ms": 1062
         },
         {
           "nr": 10,
           "name": "Mitarbeiter: Bestellungen und Vorgänge öffnen",
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
-          "detail": "REST 200, 75 Einträge",
-          "dauer_ms": 1023
+          "detail": "REST 200, 62 Einträge",
+          "dauer_ms": 1133
         },
         {
           "nr": 11,
           "name": "Mitarbeiter: Partnerbetriebe öffnen",
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
-          "detail": "REST 200, 3 Einträge",
-          "dauer_ms": 843
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 903
         },
         {
           "nr": 12,
@@ -116,7 +116,7 @@
           "erwartung": "Liste lädt",
           "ergebnis": "ok",
           "detail": "REST 200, 39 Einträge",
-          "dauer_ms": 780
+          "dauer_ms": 852
         },
         {
           "nr": 13,
@@ -124,7 +124,7 @@
           "erwartung": "Name gespeichert, beim Kunden sichtbar, danach wieder hergestellt",
           "ergebnis": "ok",
           "detail": "„Türgarnituren (Prüfung)“ (auf der Kategorieseite sichtbar) → „Türgarnituren“",
-          "dauer_ms": 2581
+          "dauer_ms": 2882
         },
         {
           "nr": 14,
@@ -132,7 +132,7 @@
           "erwartung": "HTTP 403 (nur Inhaber)",
           "ergebnis": "ok",
           "detail": "HTTP 403",
-          "dauer_ms": 10
+          "dauer_ms": 13
         },
         {
           "nr": 15,
@@ -140,7 +140,7 @@
           "erwartung": "HTTP 200",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 28
+          "dauer_ms": 43
         },
         {
           "nr": 16,
@@ -148,7 +148,7 @@
           "erwartung": "HTTP 200",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 28
+          "dauer_ms": 40
         },
         {
           "nr": 17,
@@ -156,7 +156,7 @@
           "erwartung": "Mitarbeiter 403, Inhaber 200",
           "ergebnis": "ok",
           "detail": "Mitarbeiter 403, Inhaber 200",
-          "dauer_ms": 38
+          "dauer_ms": 59
         },
         {
           "nr": 18,
@@ -164,7 +164,7 @@
           "erwartung": "HTTP 403",
           "ergebnis": "ok",
           "detail": "HTTP 403",
-          "dauer_ms": 8
+          "dauer_ms": 11
         },
         {
           "nr": 19,
@@ -172,23 +172,23 @@
           "erwartung": "Ergebnis je Aufgabe festgehalten",
           "ergebnis": "ok",
           "detail": "Artikel als Entwurf anlegen: 201; Kategorie ändern: 200; Inhaltsseite ändern: 200; Ortsseite pflegen (Einsatzgebiet): 200; Partnerbetrieb prüfen (Notiz): 200; Einstellungen ändern: 403",
-          "dauer_ms": 286
+          "dauer_ms": 381
         },
         {
           "nr": 20,
           "name": "Kunde: Knopf „Nachricht an den Kunden“ am Vorgang",
           "erwartung": "Bedienelement vorhanden (Mitarbeiter)",
           "ergebnis": "ok",
-          "detail": "SM24-B-2026-0020",
-          "dauer_ms": 1465
+          "detail": "SM24-B-2026-0008",
+          "dauer_ms": 1579
         },
         {
           "nr": 21,
           "name": "Storno einer Bestellung (Mitarbeiter, Browser)",
           "erwartung": "Status „Storniert“ gespeichert, Erstattungsentscheidung vermerkt",
           "ergebnis": "ok",
-          "detail": "SM24-B-2026-0020: storniert; Erfolgreich aktualisiert.",
-          "dauer_ms": 3193
+          "detail": "SM24-B-2026-0008: storniert; Erfolgreich aktualisiert.",
+          "dauer_ms": 3323
         },
         {
           "nr": 22,
@@ -196,7 +196,7 @@
           "erwartung": "Reiter „Vermittlung“",
           "ergebnis": "ok",
           "detail": "Inhaber: ja, Mitarbeiter: ja",
-          "dauer_ms": 2928
+          "dauer_ms": 3123
         },
         {
           "nr": 23,
@@ -204,7 +204,7 @@
           "erwartung": "Felder schreibgeschützt, kein Knopf „Speichern“",
           "ergebnis": "ok",
           "detail": "Feld „Bezeichnung“ des Eigenbereichs schreibgeschützt; Knöpfe „Speichern“: 0; bedienbare Felder: keine",
-          "dauer_ms": 2041
+          "dauer_ms": 2246
         },
         {
           "nr": 24,
@@ -212,7 +212,7 @@
           "erwartung": "Speichern erfolgreich, neuer Wert gespeichert; danach Startwert gespeichert und alle Einstellungen wie vor dem Schritt",
           "ergebnis": "ok",
           "detail": "„Wetzlar und Umgebung (Prüfung)“ (Erfolgreich aktualisiert.; im Quelltext von /autoschluessel/anfrage enthalten) → „Wetzlar und Umgebung“ (Erfolgreich aktualisiert.); alle Einstellungen wie vorher: ja",
-          "dauer_ms": 6298
+          "dauer_ms": 6938
         },
         {
           "nr": 25,
@@ -220,7 +220,7 @@
           "erwartung": "kein Knopf „Neu erstellen“ in der Liste; die Anlegemaske zeigt keine Eingabefelder, sondern einen Hinweis",
           "ergebnis": "ok",
           "detail": "Knöpfe „Neu erstellen“: 0; Eingabefelder der Maske: 0; Hinweis: „Nicht autorisiert - du musst angemeldet sein, um diese Anfrage zu stellen. Du hast keine Berechtigung, auf diese Seite zuzugreifen.“",
-          "dauer_ms": 2400
+          "dauer_ms": 2625
         },
         {
           "nr": 26,
@@ -228,64 +228,64 @@
           "erwartung": "Knopf „Neu erstellen“ vorhanden; Speichern erfolgreich, Zugang mit Rolle Mitarbeiter gespeichert; Löschen erfolgreich",
           "ergebnis": "ok",
           "detail": "Benutzer erfolgreich erstellt.; Rolle vorbelegt „Rollen * Mitarbeiter“, gespeichert [\"mitarbeiter\"]; Prüfzugang gelöscht (200)",
-          "dauer_ms": 1798
+          "dauer_ms": 1991
         },
         {
           "nr": 27,
           "name": "Vorbereitung: Prüfbestellung mit Partnerbetrieb bis „ausgeführt“ (Sitzung des Inhabers, dieselben Prüfregeln wie im Admin)",
           "erwartung": "jeder Wechsel gespeichert: bezahlt, neu, geprüft, an Partner vermittelt, angenommen, Termin bestätigt, ausgeführt; Auszahlungsstand „offen“",
           "ergebnis": "ok",
-          "detail": "SM24-B-2026-0009: Stand „erledigt“, Auszahlungsstand „offen“; Partner „Prüfschlüsseldienst desktop (erfunden)“, Auftragsart schluessel-nachmachen; Gesamtbetrag 59,85 €, Plattformanteil 5,00 €, Partnerbetrag 54,85 €",
-          "dauer_ms": 550
+          "detail": "SM24-B-2026-0001: Stand „erledigt“, Auszahlungsstand „offen“; Partner „Prüfschlüsseldienst desktop (erfunden)“, Auftragsart schluessel-nachmachen; Gesamtbetrag 21,95 €, Plattformanteil 5,00 €, Partnerbetrag 16,95 €",
+          "dauer_ms": 673
         },
         {
           "nr": 28,
           "name": "Mitarbeiter: Partnerauszahlung freigeben (Reiter Vermittlung, Browser)",
           "erwartung": "gesperrt: Stand „zur Auszahlung freigegeben“ nicht wählbar oder Speichern abgelehnt mit verständlicher Meldung; Stand bleibt „ausgeführt“",
           "ergebnis": "Befund",
-          "detail": "SM24-B-2026-0009: Meldung „Erfolgreich aktualisiert.“; danach Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Mitarbeiter (erfunden)“",
-          "dauer_ms": 3701
+          "detail": "SM24-B-2026-0001: Meldung „Erfolgreich aktualisiert.“; danach Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Mitarbeiter (erfunden)“",
+          "dauer_ms": 3951
         },
         {
           "nr": 29,
           "name": "Inhaber: Partnerauszahlung freigeben (Reiter Vermittlung, Browser)",
           "erwartung": "Speichern erfolgreich; Stand „zur Auszahlung freigegeben“, Auszahlungsstand „freigegeben“, „Freigegeben von“ nennt den Inhaberzugang, Notiz am Vorgang",
           "ergebnis": "ok",
-          "detail": "SM24-B-2026-0010 (neu vorbereitet, weil der erste Vorgang schon freigegeben ist): Erfolgreich aktualisiert.; Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Inhaber“ am 2026-11-29T00:40:36.429Z; Notiz vorhanden",
-          "dauer_ms": 4279
+          "detail": "SM24-B-2026-0002 (neu vorbereitet, weil der erste Vorgang schon freigegeben ist): Erfolgreich aktualisiert.; Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Inhaber (erfunden)“ am 2026-11-29T01:21:56.778Z; Notiz vorhanden",
+          "dauer_ms": 4705
         },
         {
           "nr": 30,
           "name": "Mitarbeiter: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser)",
           "erwartung": "gesperrt: Stand „ausgezahlt“ nicht wählbar oder Speichern abgelehnt mit verständlicher Meldung; Stand bleibt „zur Auszahlung freigegeben“",
           "ergebnis": "Befund",
-          "detail": "SM24-B-2026-0010: Meldung „Erfolgreich aktualisiert.“; danach Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T00:40:40.906Z",
-          "dauer_ms": 4469
+          "detail": "SM24-B-2026-0002: Meldung „Erfolgreich aktualisiert.“; danach Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T01:22:01.504Z",
+          "dauer_ms": 4733
         },
         {
           "nr": 31,
           "name": "Inhaber: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser)",
           "erwartung": "Speichern erfolgreich; Stand „ausgezahlt“ mit Datum, Weg „Überweisung“, Beleg; Notiz mit Partnerbetrag und Inhaberzugang (die Seite bewegt kein Geld)",
           "ergebnis": "ok",
-          "detail": "SM24-B-2026-0009: Erfolgreich aktualisiert.; Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T00:40:45.347Z, Weg ueberweisung, Beleg „PRÜF-BELEG Inhaber (erfunden)“; Notiz: „Partnerbetrag 54,85 € ausgezahlt am 29.11.2026, 01:40, per Überweisung, Beleg „PRÜF-BELEG Inhaber (erfunden)“ (Inhaber). Auszahlungsstand: ausgezahlt.“",
-          "dauer_ms": 4445
+          "detail": "SM24-B-2026-0001: Erfolgreich aktualisiert.; Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T01:22:06.269Z, Weg ueberweisung, Beleg „PRÜF-BELEG Inhaber (erfunden)“; Notiz: „Partnerbetrag 16,95 € ausgezahlt am 29.11.2026, 02:22, per Überweisung, Beleg „PRÜF-BELEG Inhaber (erfunden)“ (Prüfzugang Inhaber (erfunden)). Auszahlungsstand:“",
+          "dauer_ms": 4758
         }
       ],
       "befunde": [
-        "28. Mitarbeiter: Partnerauszahlung freigeben (Reiter Vermittlung, Browser): SM24-B-2026-0009: Meldung „Erfolgreich aktualisiert.“; danach Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Mitarbeiter (erfunden)“",
-        "30. Mitarbeiter: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser): SM24-B-2026-0010: Meldung „Erfolgreich aktualisiert.“; danach Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T00:40:40.906Z"
+        "28. Mitarbeiter: Partnerauszahlung freigeben (Reiter Vermittlung, Browser): SM24-B-2026-0001: Meldung „Erfolgreich aktualisiert.“; danach Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Mitarbeiter (erfunden)“",
+        "30. Mitarbeiter: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser): SM24-B-2026-0002: Meldung „Erfolgreich aktualisiert.“; danach Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T01:22:01.504Z"
       ],
       "vorgaenge": [
         {
-          "nummer": "SM24-B-2026-0009",
-          "id": 50,
+          "nummer": "SM24-B-2026-0001",
+          "id": 52,
           "art": "bestellung",
           "bereich": "schluessel-nach-code",
           "status": "Vermittlung bis „ausgeführt“ für die Auszahlungsprobe"
         },
         {
-          "nummer": "SM24-B-2026-0010",
-          "id": 51,
+          "nummer": "SM24-B-2026-0002",
+          "id": 53,
           "art": "bestellung",
           "bereich": "schluessel-nach-code",
           "status": "Vermittlung bis „ausgeführt“ für die Auszahlungsprobe"
@@ -293,7 +293,7 @@
       ],
       "hinweise": [
         "Anlegemaske für den Mitarbeiterzugang: Payload zeigt seinen Standardtext „Nicht autorisiert - du musst angemeldet sein, um diese Anfrage zu stellen. Du hast keine Berechtigung, auf diese Seite zuzugreifen.“, obwohl der Zugang angemeldet ist (Du-Form, keine Begründung). Kein Befund: Der Knopf fehlt, die Maske hat keine Felder.",
-        "Auszahlungsprobe an 2 Prüfbestellung(en) dieses Laufs (Partnerbetrieb „Prüfschlüsseldienst desktop (erfunden)“). Mitarbeiterzugang: „Prüfzugang Mitarbeiter (erfunden)“, Inhaberzugang: „Inhaber“. Auszahlung nur als Stand im Admin: aktiver Weg „Überweisung von Hand“, kein Zahlungsdienst (G5)."
+        "Auszahlungsprobe an 2 Prüfbestellung(en) dieses Laufs (Partnerbetrieb „Prüfschlüsseldienst desktop (erfunden)“). Mitarbeiterzugang: „Prüfzugang Mitarbeiter (erfunden)“, Inhaberzugang: „Prüfzugang Inhaber (erfunden)“. Auszahlung nur als Stand im Admin: aktiver Weg „Überweisung von Hand“, kein Zahlungsdienst (G5)."
       ],
       "rechte": [
         [
@@ -417,7 +417,7 @@
         "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-10-admin-auszahlung-mitarbeiter-ausgezahlt.jpg",
         "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-11-admin-auszahlung-inhaber-ausgezahlt.jpg"
       ],
-      "dauer_ms": 52860,
+      "dauer_ms": 58673,
       "geraetName": "Chromium Desktop 1440 × 900"
     }
   ]
