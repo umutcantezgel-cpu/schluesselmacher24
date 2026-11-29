@@ -7,7 +7,7 @@ import { seoAdresse } from '@/lib/seo/kanonisch';
 import { areaByKey } from '@/lib/navigation';
 import { ablaufAusText } from '@/lib/visual/motiv';
 import { ButtonLink } from '@/components/ui/button';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
 import { JsonLd, articleSchema } from '@/components/seo/json-ld';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -126,7 +126,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         crumbs={crumbs}
         /* Blickfang im Kopf (E4-L-23): die Ablaufzeichnung aus der Unterzeile, sonst die Fachgrafik zum Motiv. */
         visual={
-          <ImagePlaceholder
+          <KopfBildstelle
             slot={{ ...guide.image, visual: ablauf ?? guide.image.visual }}
             className={ablauf && !guide.image.bild?.url ? 'max-sm:aspect-4/3' : undefined}
             sizes="(min-width: 1024px) 40vw, 100vw"

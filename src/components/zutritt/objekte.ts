@@ -96,6 +96,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       },
     ],
     bild: {
+      stelle: 'zutritt-hotels',
       motif: 'Hotelkorridor mit Zimmertüren und elektronischen Beschlägen',
       ratio: '4/3',
       note: `Eigenes Foto aus einem Haus mit dessen Freigabe, ohne Gäste. ${ZEICHNUNG}`,
@@ -141,6 +142,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       'Wer an der Rezeption die Karten ausgibt und die Software bedient',
     ],
     planungBild: {
+      stelle: 'zutritt-hotels-rezeption',
       motif: 'Rezeption mit Ausgabe der Gästekarten',
       ratio: '16/9',
       note: `Eigenes Foto mit Freigabe des Hauses, ohne Personen. ${ZEICHNUNG}`,
@@ -202,6 +204,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       },
     ],
     bild: {
+      stelle: 'zutritt-klinik',
       motif: 'Klinikflur mit Stationstür und Wandleser',
       ratio: '4/3',
       note: `Eigenes Foto mit Freigabe des Hauses, ohne Personen. ${ZEICHNUNG}`,
@@ -306,6 +309,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       },
     ],
     bild: {
+      stelle: 'zutritt-behoerden',
       motif: 'Bürozugang mit Wandleser in einem Verwaltungsgebäude',
       ratio: '4/3',
       note: `Eigenes Foto mit Freigabe, ohne Personen und ohne lesbare Schilder. ${ZEICHNUNG}`,
@@ -413,6 +417,7 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
       },
     ],
     bild: {
+      stelle: 'zutritt-gewerbe',
       motif: 'Bürozugang mit Transponderleser in einem Gewerbebetrieb',
       ratio: '4/3',
       note: `Eigenes Foto mit Freigabe des Betriebs, ohne Personen. ${ZEICHNUNG}`,

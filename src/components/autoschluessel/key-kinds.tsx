@@ -61,6 +61,7 @@ export const KEY_KIND_HINT: InfoHint = {
     + 'vom Fahrzeug auf kurze Entfernung erkannt. Welche Art Ihr Fahrzeug tatsächlich hat, sehen wir '
     + 'auf Ihren Schlüsselfotos.',
   figure: {
+    stelle: 'autoschluessel-schluesselarten',
     motif: 'Vergleichsfoto: mechanischer Schlüssel, Klappschlüssel und Smart Key nebeneinander',
     ratio: '3/2',
     note: 'Eigene Aufnahme aus der Werkstatt, alle drei Bauformen im gleichen Maßstab.',

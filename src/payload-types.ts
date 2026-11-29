@@ -149,6 +149,7 @@ export interface Config {
     zylindersysteme: Zylindersysteme;
     richtwerte: Richtwerte;
     systemerklaerungen: Systemerklaerungen;
+    bildstellen: Bildstellen;
     einstellungen: Einstellungen;
   };
   globalsSelect: {
@@ -156,6 +157,7 @@ export interface Config {
     zylindersysteme: ZylindersystemeSelect<false> | ZylindersystemeSelect<true>;
     richtwerte: RichtwerteSelect<false> | RichtwerteSelect<true>;
     systemerklaerungen: SystemerklaerungenSelect<false> | SystemerklaerungenSelect<true>;
+    bildstellen: BildstellenSelect<false> | BildstellenSelect<true>;
     einstellungen: EinstellungenSelect<false> | EinstellungenSelect<true>;
   };
   locale: null;
@@ -1635,6 +1637,10 @@ export interface Fahrzeugmarken {
          * Eigener Text. Leer lassen = die Seite erzeugt ihn aus den Modelldaten.
          */
         einleitung?: string | null;
+        /**
+         * Eigenes Foto der typischen Schlüssel für dieses Modell, ohne Herstellerlogo. Es erscheint oben auf der Modellseite, zugeschnitten auf das Format 16:9. Ohne Foto zeigt die Seite eine Zeichnung.
+         */
+        bild?: (number | null) | Medien;
         /**
          * Eigener Titel und eigene Beschreibung der Modellseite. Leer = automatisch.
          */
@@ -3686,6 +3692,7 @@ export interface FahrzeugmarkenSelect<T extends boolean = true> {
         preisgruppe?: T;
         hinweise?: T;
         einleitung?: T;
+        bild?: T;
         seo?:
           | T
           | {
@@ -4949,6 +4956,90 @@ export interface Systemerklaerungen {
   createdAt?: string | null;
 }
 /**
+ * Eigene Fotos für Stellen, an denen die Seite heute eine Zeichnung zeigt. Fotos zu Produkten, Ratgebern, Leistungsseiten, Tutorials, Marken und Modellen pflegen Sie direkt dort.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bildstellen".
+ */
+export interface Bildstellen {
+  id: number;
+  /**
+   * Eine Zeile je Bildstelle: Stelle wählen, Foto aus den Medien wählen oder neu hochladen. Die Seite zeigt das Foto, zugeschnitten auf das Format der Stelle. Ohne Zeile zeigt die Stelle ihre Zeichnung. Ein Foto erscheint nur mit Bildbeschreibung (Alternativtext) aus den Medien.
+   */
+  fotos?:
+    | {
+        /**
+         * Seite, Lage auf der Seite, gewünschtes Motiv und Format.
+         */
+        stelle:
+          | 'startseite-kopf'
+          | 'autoschluessel-bart-zeichnung'
+          | 'autoschluessel-transponder'
+          | 'autoschluessel-marken'
+          | 'autoschluessel-schluesselarten'
+          | 'autoschluessel-funkschluessel'
+          | 'autoschluessel-funkschluessel-aufbau'
+          | 'autoschluessel-kopieren'
+          | 'autoschluessel-kopieren-vergleich'
+          | 'autoschluessel-nachmachen'
+          | 'autoschluessel-programmieren'
+          | 'autoschluessel-bart-fraesen'
+          | 'autoschluessel-schluesselverlust'
+          | 'autoschluessel-smart-key'
+          | 'autoschluessel-smart-key-notschluessel'
+          | 'autoschluessel-fahrzeugoeffnung'
+          | 'autoschluessel-art-mechanisch'
+          | 'autoschluessel-art-funk'
+          | 'autoschluessel-art-klapp'
+          | 'autoschluessel-art-keyless'
+          | 'vorlage-transponder'
+          | 'gleichschliessend-kopf'
+          | 'gleichschliessend-schema'
+          | 'gleichschliessend-stifte'
+          | 'bks-pz-88-kopf'
+          | 'bks-pz-88-produkt'
+          | 'abus-magtec-kopf'
+          | 'abus-magtec-produkt'
+          | 'warenkorb-gleichschliessend'
+          | 'schliessanlagen-kopf'
+          | 'schliessanlagen-schliessstellen'
+          | 'schliessanlagen-schliessplan'
+          | 'schliessanlagen-sicherungskarte'
+          | 'schliessanlagen-info-gleichschliessung'
+          | 'schliessanlagen-info-z'
+          | 'schliessanlagen-info-hs'
+          | 'schliessanlagen-info-ghs'
+          | 'schliessanlagen-info-erweiterbar'
+          | 'schliessanlagen-erweiterbar'
+          | 'schliessanlagen-gleichschliessung'
+          | 'schliessanlagen-konfigurator-rechte'
+          | 'schliessanlagen-konfigurator-hauptschluessel'
+          | 'zutritt-werkstatt'
+          | 'zutritt-transponderverlust'
+          | 'zutritt-tuerenuebersicht'
+          | 'zutritt-hotels'
+          | 'zutritt-hotels-rezeption'
+          | 'zutritt-klinik'
+          | 'zutritt-behoerden'
+          | 'zutritt-gewerbe'
+          | 'tuer-schliesstechnik-kopf'
+          | 'sicherheitstechnik-hauseingang'
+          | 'sicherheitscheck-oeffnungen'
+          | 'standorte-kopf'
+          | 'kontakt-eingang'
+          | 'kontakt-anfahrt'
+          | 'vor-ort-montage';
+        /**
+         * Nur eigene Fotos oder Fotos mit Nutzungsrecht. Querformat, ruhiger Hintergrund.
+         */
+        bild: number | Medien;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "einstellungen".
  */
@@ -5532,6 +5623,22 @@ export interface SystemerklaerungenSelect<T extends boolean = true> {
               text?: T;
               id?: T;
             };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bildstellen_select".
+ */
+export interface BildstellenSelect<T extends boolean = true> {
+  fotos?:
+    | T
+    | {
+        stelle?: T;
+        bild?: T;
         id?: T;
       };
   updatedAt?: T;

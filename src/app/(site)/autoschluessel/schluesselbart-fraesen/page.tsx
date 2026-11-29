@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent } from '@/lib/data';
+import { getBildstellen, getPageContent } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
@@ -26,6 +27,7 @@ const BART_HINT: InfoHint = {
     + 'der Schlüssel ins Schloss passt und sich drehen lässt. Mit der Elektronik im Griff hat er '
     + 'nichts zu tun.',
   figure: {
+    stelle: 'autoschluessel-bart-zeichnung',
     motif: 'Messzeichnung: Schlüsselbart mit Einschnittpositionen und Tiefenangaben',
     ratio: '3/2',
     note: 'Technische Zeichnung, keine Fotomontage.',
@@ -41,7 +43,7 @@ const VORLAGE_HINT: InfoHint = {
 };
 
 export default async function SchluesselbartFraesenPage() {
-  const page = await getPageContent(ROUTE);
+  const [page, fotos] = await Promise.all([getPageContent(ROUTE), getBildstellen()]);
 
   return (
     <LeistungsArtikel
@@ -60,11 +62,15 @@ export default async function SchluesselbartFraesenPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/schluesselbart-fraesen', label: 'Schlüsselbart fräsen' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: Schlüsselfräse im Betrieb, Rohling eingespannt, Späne sichtbar',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme aus der Werkstatt. Kein Stockfoto.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-bart-fraesen',
+          motif: 'Werkstattfoto: Schlüsselfräse im Betrieb, Rohling eingespannt, Späne sichtbar',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme aus der Werkstatt. Kein Stockfoto.',
+        },
+        fotos,
+      )}
       what={{
         title: 'So läuft es ab',
         paragraphs: [
@@ -84,7 +90,7 @@ export default async function SchluesselbartFraesenPage() {
           {
             title: 'Der Bart ist abgebrochen',
             body: 'Das Funkteil ist in Ordnung, nur der Bart fehlt. Dann ersetzen wir nur ihn.',
-            hint: BART_HINT,
+            hint: hinweisMitFoto(BART_HINT, fotos),
           },
           {
             title: 'Der Schlüssel ist abgenutzt',

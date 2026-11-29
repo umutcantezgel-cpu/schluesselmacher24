@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-import { getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { getBildstellen, getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
@@ -101,9 +102,10 @@ const PRINCIPLE = [
 export default async function SicherheitstechnikPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('sicherheitstechnik');
-  const [page, services] = await Promise.all([
+  const [page, services, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getServicePages(ROUTE),
+    getBildstellen(),
   ]);
 
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
@@ -194,12 +196,16 @@ export default async function SicherheitstechnikPage() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
             <ImagePlaceholder
-              slot={{
-                motif: 'Objektfoto: Hauseingang mit Außenkamera, Türkontakt und Sicherheitsbeschlag',
-                ratio: '4/3',
-                note: 'Eigene Aufnahme aus einem abgeschlossenen Projekt. Kein Stockfoto.',
-                visual: { generator: 'tuer-schutz', params: {} },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'sicherheitstechnik-hauseingang',
+                  motif: 'Objektfoto: Hauseingang mit Außenkamera, Türkontakt und Sicherheitsbeschlag',
+                  ratio: '4/3',
+                  note: 'Eigene Aufnahme aus einem abgeschlossenen Projekt. Kein Stockfoto.',
+                  visual: { generator: 'tuer-schutz', params: {} },
+                },
+                fotos,
+              )}
               ausschnitt={TUER_SCHUTZ_AUSSCHNITT}
             />
           </div>

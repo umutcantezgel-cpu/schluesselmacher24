@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getCities, getCollection, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
+import { getBildstellen, getCities, getCollection, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
+import { hinweisMitFoto } from '@/components/ui/bildstelle';
 import type { ImageSlot, KeyKind } from '@/lib/types';
 import { anzahlungBeiBuchungText } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatDuration } from '@/lib/format';
@@ -26,7 +27,7 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { ButtonLink } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { InfoTip } from '@/components/ui/info-tip';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
@@ -142,7 +143,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
 export default async function ModelPage(props: PageProps) {
   const { make: makeSlug, model: modelSlug } = await props.params;
-  const geladen = await laden(makeSlug, modelSlug);
+  const [geladen, fotos] = await Promise.all([laden(makeSlug, modelSlug), getBildstellen()]);
 
   if (!geladen) notFound();
 
@@ -202,10 +203,12 @@ export default async function ModelPage(props: PageProps) {
     .map((art) => SCHLUESSELARTEN_REIHE.find((eintrag) => eintrag.art === art))
     .filter((eintrag): eintrag is (typeof SCHLUESSELARTEN_REIHE)[number] => eintrag !== undefined);
 
+  // Foto am Modell im Admin (Fahrzeugmarken › Modelle › Foto, FA-INHALT-04); ohne Foto die Zeichnung.
   const bildstelle: ImageSlot = {
     motif: `Produktfoto: typische Schlüsselbauformen für ${make.name} ${model.name} nebeneinander`,
     ratio: '16/9',
     note: 'Eigene Aufnahme. Kein Herstellerlogo im Bild.',
+    ...(model.bild ? { bild: model.bild } : {}),
     ...(zeichenbar.length > 0
       ? {
           visual: {
@@ -284,7 +287,7 @@ export default async function ModelPage(props: PageProps) {
         }
         visual={
           <div className="sm:mx-auto sm:max-w-xl lg:-mr-8 lg:max-w-none xl:-mr-12">
-            <ImagePlaceholder slot={bildstelle} frei />
+            <KopfBildstelle slot={bildstelle} frei />
           </div>
         }
       >
@@ -293,7 +296,7 @@ export default async function ModelPage(props: PageProps) {
           <div className="col-span-2 py-4 max-sm:border-b max-sm:border-border sm:pr-4">
             <dt className="flex min-h-6 items-center gap-1.5 font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng">
               Schlüsselarten
-              {model.keyKinds.length > 0 && <InfoTip hint={KEY_KIND_HINT} />}
+              {model.keyKinds.length > 0 && <InfoTip hint={hinweisMitFoto(KEY_KIND_HINT, fotos)} />}
             </dt>
             <dd className="mt-1">
               {model.keyKinds.length > 0 ? (

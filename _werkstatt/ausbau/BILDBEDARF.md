@@ -2,16 +2,24 @@
 
 Aufnahmeliste für eigene Fotos aus Werkstatt und Büro.
 
-Stand: 28.11.2026
-Grundlage: Bestand im Quelltext (`src/`, `content/`) und die Feldliste der Payload-Sammlungen. Es liegen noch keine Fotos vor (MA-05). Keine Datei im Projekt wurde geändert.
+Stand: 28.11.2026, nachgezogen am 29.11.2026 mit FA-INHALT-04 (Teil A): Spalte „füllbar“ für die fest gezeichneten Stellen, geklärte Renderstellen, neue Zählung.
+Grundlage: Bestand im Quelltext (`src/`, `content/`) und die Feldliste der Payload-Sammlungen. Es liegen noch keine Fotos vor (MA-05).
+
+Wo ein Foto im Admin hinkommt: Bei Produkten, Ratgebern, Leistungsseiten, Tutorials, Marken, Modellen und im Zylinderkatalog direkt am Datensatz. Für die Stellen, die die Seite heute fest zeichnet, unter **Inhalte › Bildstellen**: Stelle wählen, Foto aus den Medien wählen. Ein Foto erscheint nur mit Bildbeschreibung (Alternativtext). Ohne Foto bleibt die Zeichnung.
 
 ## Zählung
 
-- Sichtbare Bildstellen: **274**
-  - aus dem Admin füllbar (das Feld gibt es schon): **171**
-  - nur gezeichnet, ohne Bildfeld: **103** (69 fest im Code, 34 Beispielbilder in Formularen)
+Seit FA-INHALT-04 (Teil A, 29.11.2026):
+
+- Sichtbare Bildstellen: **269**
+  - aus dem Admin füllbar: **235** (171 mit Feld schon vorher, dazu 64 fest gezeichnete Stellen: 63 über das Global „Bildstellen“ mit 57 Schlüsseln, eine über das neue Foto am Modell)
+  - nur gezeichnet, ohne Bildfeld: **34** Beispielbilder in Formularen (eigener Weg über das echte Beispielfoto, MA-05, FA-QA-02; bleiben, wie sie sind)
 - Vorschaubilder für soziale Netzwerke: **39** (nicht auf der Seite sichtbar, über das SEO-Feld füllbar)
-- Gesamt: **313**
+- Gesamt: **308**
+
+Gegenüber der ersten Zählung (274 sichtbar, 313 gesamt) fallen fünf Positionen aus Teil B1 weg: Nr. 49, 51, 53 und 55 stehen nicht auf der Seite (die vier Systeme zeigt der interaktive Plan), und Nr. 9 ist dieselbe Stelle wie D3 (Markenseite; der Code greift nur, solange am Datensatz weder Motiv noch Foto steht). Nr. 8 ist eine Stelle je Modellseite und zählt wie bisher als eine Position.
+
+Erste Zählung (28.11.2026, zum Vergleich): 274 sichtbar, davon 171 füllbar und 103 nur gezeichnet (69 fest im Code, 34 Beispielbilder in Formularen); 39 Vorschaubilder; 313 gesamt.
 
 Nicht mitgezählt sind Stellen, die sich erst beim Betrieb ergeben: Galerien mit weiteren Fotos, Varianten im Warenkorb, Hersteller-Logos, Kategoriebilder, Bilder in Seitenabschnitten und Vorher-Nachher-Paare.
 
@@ -34,6 +42,7 @@ Format: Alle Verhältnisse im Bestand sind Querformat (16/9, 3/2, 4/3) oder quad
 Die Seiten unter /autoschluessel/ brauchen vor allem Werkstattfotos.
 
 - Werkstattfoto: geöffneter Funkschlüssel auf der Reparaturmatte mit Platine und Batterie. Querformat (4/3). (/autoschluessel/funkschluessel)
+- Foto: Gehäuse, Platine, Batterie und Bart eines Funkschlüssels nebeneinander auf neutralem Grund. Querformat (3/2). Erscheint klein im Infokasten. (/autoschluessel/funkschluessel)
 - Vergleichsfoto: reiner Bartschlüssel neben vollständigem Funkschlüssel. Querformat (3/2). (/autoschluessel/kopieren)
 - Werkstattfoto: Kopierfräse mit eingespanntem Originalschlüssel und Rohling. Querformat (4/3). (/autoschluessel/kopieren)
 - Werkstattfoto: Schlüsselbearbeitung je Marke, ohne Herstellerlogo im Bild. Querformat (4/3). Ein Bild je Marke, zwölf Marken. (/autoschluessel/marken/[marke])
@@ -132,83 +141,85 @@ Zeichnungen (kein Foto nötig): Messzeichnung Profilzylinder, Schließplan der G
 
 Spalten: Nr, Datei:Zeile, Seite(n), Motiv, Seitenverhältnis, füllbar.
 
-"füllbar ja" heißt: Der Datensatz hat ein Bildfeld in der Medienablage. Feldname steht dabei. "füllbar nein" heißt: Das Motiv steht fest im Code, es gibt kein Feld.
+"füllbar ja" heißt: Es gibt einen Weg aus dem Admin, entweder ein Bildfeld am Datensatz (Feldname steht dabei) oder eine Stelle im Global „Bildstellen“ (Schlüssel steht dabei, `Bildstellen › schlüssel`). "füllbar nein" heißt: Das Motiv steht fest im Code, es gibt kein Feld.
 
 ### B1: Feste Stellen auf den Seiten (ohne Beispielbilder)
 
+Seit FA-INHALT-04 (Teil A) hat jede sichtbare Stelle dieser Tabelle einen Weg aus dem Admin: Die fest gezeichneten Stellen tragen im Code einen Schlüssel (`stelle`), im Admin ordnet der Betrieb unter **Inhalte › Bildstellen** einer Stelle ein Foto aus den Medien zu. Ohne Zuordnung bleibt die Zeichnung. Datei:Zeile nach dem Stand von FA-INHALT-04 (Zeile des Schlüssels `stelle` bzw. des Motivs; bei Nr. 59 bis 63 steht der Schlüssel im Assistenten, weil andere Formulare `optionen.ts` für die Fotoplätze laden). Infokästen zeigen ihre Grafik erst nach Antippen des Info-Symbols, klein.
+
 | Nr | Datei:Zeile | Seite(n) | Motiv | Verhältnis | füllbar |
 |---|---|---|---|---|---|
-| 1 | src/app/(site)/abus-magtec/page.tsx:198 | /abus-magtec | Messzeichnung Profilzylinder, Maß A außen und B innen (Zeichnung) | 16/9 | nein |
-| 2 | src/app/(site)/abus-magtec/page.tsx:290 | /abus-magtec | Produktfoto ABUS Magtec.1500 Doppelzylinder | 4/3 | nein |
-| 3 | src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx:52 | /autoschluessel/fahrzeugoeffnung | Werkstattfoto Öffnungswerkzeug an der Fahrertür | 4/3 | nein |
-| 4 | src/app/(site)/autoschluessel/funkschluessel/page.tsx:29 | /autoschluessel/funkschluessel | Explosionsdarstellung Funkschlüssel (Zeichnung) | 3/2 | nein |
-| 5 | src/app/(site)/autoschluessel/funkschluessel/page.tsx:56 | /autoschluessel/funkschluessel | Werkstattfoto Funkschlüssel auf Reparaturmatte | 4/3 | nein |
-| 6 | src/app/(site)/autoschluessel/kopieren/page.tsx:30 | /autoschluessel/kopieren | Vergleichsfoto Bartschlüssel neben Funkschlüssel | 3/2 | nein |
-| 7 | src/app/(site)/autoschluessel/kopieren/page.tsx:56 | /autoschluessel/kopieren | Werkstattfoto Kopierfräse mit Original und Rohling | 4/3 | nein |
-| 8 | src/app/(site)/autoschluessel/marken/[make]/[model]/page.tsx:206 | /autoschluessel/marken/[make]/[model] | Produktfoto Schlüsselbauformen je Modell (zusammengesetzt aus Marke und Modell) | 16/9 | nein |
-| 9 | src/app/(site)/autoschluessel/marken/[make]/page.tsx:198 | /autoschluessel/marken/[make] | Werkstattfoto Schlüsselbearbeitung, nur Ausweichstelle, wenn kein Foto da ist | 4/3 | nein im Code. Foto über Fahrzeugmarken.bild (siehe C) |
-| 10 | src/app/(site)/autoschluessel/marken/page.tsx:127 | /autoschluessel/marken | Werkstattfoto Schlüsselrohlinge sortiert im Regal | 4/3 | nein |
-| 11 | src/app/(site)/autoschluessel/nachmachen/page.tsx:44 | /autoschluessel/nachmachen | Werkstattfoto gefräster Autoschlüssel neben Original | 4/3 | nein |
-| 12 | src/app/(site)/autoschluessel/page.tsx:61 | /autoschluessel | Makroaufnahme geöffnetes Schlüsselgehäuse mit Transponder | 3/2 | nein |
-| 13 | src/app/(site)/autoschluessel/page.tsx:73 | /autoschluessel | Messzeichnung Schlüsselbart (Zeichnung) | 3/2 | nein |
-| 14 | src/app/(site)/autoschluessel/programmieren/page.tsx:30 | /autoschluessel/programmieren | Makroaufnahme geöffnetes Schlüsselgehäuse mit Transponder | 3/2 | nein |
-| 15 | src/app/(site)/autoschluessel/programmieren/page.tsx:63 | /autoschluessel/programmieren | Werkstattfoto Diagnosegerät an der Schnittstelle | 4/3 | nein |
-| 16 | src/app/(site)/autoschluessel/schluesselbart-fraesen/page.tsx:28 | /autoschluessel/schluesselbart-fraesen | Messzeichnung Schlüsselbart mit Einschnittpositionen (Zeichnung) | 3/2 | nein |
-| 17 | src/app/(site)/autoschluessel/schluesselbart-fraesen/page.tsx:63 | /autoschluessel/schluesselbart-fraesen | Werkstattfoto Schlüsselfräse im Betrieb | 4/3 | nein |
-| 18 | src/app/(site)/autoschluessel/schluesselverlust/page.tsx:51 | /autoschluessel/schluesselverlust | Werkstattfoto neuer Autoschlüssel mit Fahrzeugschein | 4/3 | nein |
-| 19 | src/app/(site)/autoschluessel/smart-key/page.tsx:31 | /autoschluessel/smart-key | Produktfoto Smart Key mit Notschlüssel | 3/2 | nein |
-| 20 | src/app/(site)/autoschluessel/smart-key/page.tsx:67 | /autoschluessel/smart-key | Werkstattfoto Smart Key beim Anlernen | 4/3 | nein |
-| 21 | src/app/(site)/bks-pz-88/page.tsx:182 | /bks-pz-88 | Messzeichnung Profilzylinder, Maß A und B (Zeichnung) | 16/9 | nein |
-| 22 | src/app/(site)/bks-pz-88/page.tsx:262 | /bks-pz-88 | Produktfoto BKS PZ 88 Doppelzylinder | 4/3 | nein |
-| 23 | src/app/(site)/elektronische-zutrittsloesungen/page.tsx:499 | /elektronische-zutrittsloesungen | Werkstattfoto digitaler Zylinder und Transponder neben mechanischem Zylinder | 4/3 | nein |
-| 24 | src/app/(site)/elektronische-zutrittsloesungen/page.tsx:752 | /elektronische-zutrittsloesungen | Schemazeichnung Türenübersicht eines Objekts (Zeichnung) | 3/2 | nein |
-| 25 | src/app/(site)/gleichschliessende-zylinder/page.tsx:185 | /gleichschliessende-zylinder | Messzeichnung Profilzylinder, Maß A und B (Zeichnung) | 16/9 | nein |
-| 26 | src/app/(site)/gleichschliessende-zylinder/page.tsx:309 | /gleichschliessende-zylinder | Schemazeichnung drei Türen, ein gemeinsamer Schlüssel (Zeichnung) | 3/2 | nein |
-| 27 | src/app/(site)/gleichschliessende-zylinder/page.tsx:323 | /gleichschliessende-zylinder | Schnitt durch den Zylinder, Stifte (Zeichnung, mit Ausschnitt unter 640 px) | 16/9 | nein |
-| 28 | src/app/(site)/page.tsx:182 | / | Werkstattfoto Schlüsselfräse mit Autoschlüssel in Bearbeitung | 4/3 | nein |
-| 29 | src/app/(site)/schliessanlagen/page.tsx:60 | /schliessanlagen | Schemazeichnung Grundriss mit markierten Schließstellen (Zeichnung) | 4/3 | nein. Renderstelle unklar |
-| 30 | src/app/(site)/schliessanlagen/page.tsx:75 | /schliessanlagen | Schemazeichnung Schließplan-Raster (Zeichnung) | 16/9 | nein. Renderstelle unklar |
-| 31 | src/app/(site)/schliessanlagen/page.tsx:90 | /schliessanlagen | Schemazeichnung Sicherungskarte mit Anlagennummer (Zeichnung) | 3/2 | nein. Renderstelle unklar |
-| 32 | src/app/(site)/schliessanlagen/page.tsx:305 | /schliessanlagen | Werkstattfoto Schließplan neben Profilzylindern | 16/9 | nein |
-| 33 | src/app/(site)/schliessanlagen/page.tsx:508 | /schliessanlagen | Schemazeichnung Gleichschließung, drei Schlüssel (Zeichnung) | 16/9 | nein |
-| 34 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:245 | /schliessanlagen/konfigurator | Schemazeichnung Grundriss mit nummerierten Schließstellen (Zeichnung) | 4/3 | nein |
-| 35 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:271 | /schliessanlagen/konfigurator | Schemazeichnung Schlüssel für alle Türen und Ebenen (Zeichnung) | 16/9 | nein |
-| 36 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:291 | /schliessanlagen/konfigurator | Schemazeichnung Sicherungskarte, neutral (Zeichnung) | 3/2 | nein |
-| 37 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:311 | /schliessanlagen/konfigurator | Schemazeichnung Hauptschlüssel über Nutzerschlüsseln (Zeichnung) | 16/9 | nein |
-| 38 | src/app/(site)/sicherheitstechnik/page.tsx:197 | /sicherheitstechnik | Objektfoto Hauseingang mit Außenkamera, Türkontakt, Beschlag | 4/3 | nein |
-| 39 | src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx:186 | /sicherheitstechnik/sicherheitscheck | Messzeichnung Gebäudeschnitt mit Öffnungen (Zeichnung) | 4/3 | nein |
-| 40 | src/app/(site)/standorte/page.tsx:60 | /standorte | Einsatzgebiete, Übersicht (Zeichnung, aus Daten) | 16/9 | nein |
-| 41 | src/app/(site)/tuer-und-schliesstechnik/page.tsx:173 | /tuer-und-schliesstechnik | Werkstattfoto Detail Mehrfachverriegelung im Querschnitt | 4/3 | nein |
-| 42 | src/app/(site)/service-und-termin/kontakt/page.tsx:177 | /service-und-termin/kontakt | Foto Eingang und Fassade mit Hausnummer | 4/3 | nein |
-| 43 | src/app/(site)/service-und-termin/kontakt/page.tsx:184 | /service-und-termin/kontakt | Anfahrtsskizze mit Lage und Haltestelle (Zeichnung oder Kartenausschnitt) | 4/3 | nein |
-| 44 | src/app/(site)/service-und-termin/vor-ort/page.tsx:166 | /service-und-termin/vor-ort | Montagesituation Zylindertausch an Wohnungstür | 4/3 | nein |
-| 45 | src/app/(site)/schluessel-nach-vorlage/page.tsx:420 | /schluessel-nach-vorlage | Werkstattfoto Fahrzeugschlüssel neben aufgeklapptem Kopf mit Transponder | 4/3 | nein |
-| 46 | src/app/(site)/warenkorb/warenkorb-ansicht.tsx:433 | /warenkorb | Produktfoto Satz gleichschließender Zylinder mit Schlüsseln | 1/1 | nein |
-| 47 | src/app/(site)/warenkorb/warenkorb-ansicht.tsx:696 | /warenkorb | Produktfoto Schließzylinder mit Schlüsseln, nur Ausweichstelle je Artikel | 1/1 | nein im Code. Produktfoto über Produkte.produktbild |
-| 48 | src/components/schliessanlagen/system-erklaerung.tsx:54 | /schliessanlagen (Komponente) | Schemazeichnung Gleichschließung, ein Schlüssel, Linien zu allen Türen | 4/3 | nein |
-| 49 | src/components/schliessanlagen/system-erklaerung.tsx:64 | /schliessanlagen (Komponente) | Schemazeichnung Gleichschließung, Schlüsselsymbol, Pfeile zu vier Türen | 4/3 | nein |
-| 50 | src/components/schliessanlagen/system-erklaerung.tsx:92 | /schliessanlagen (Komponente) | Schemazeichnung Zentralschlossanlage, drei Wohnungsschlüssel | 4/3 | nein |
-| 51 | src/components/schliessanlagen/system-erklaerung.tsx:102 | /schliessanlagen (Komponente) | Schemazeichnung Zentralschlossanlage, Wohnungstüren getrennt | 4/3 | nein |
-| 52 | src/components/schliessanlagen/system-erklaerung.tsx:131 | /schliessanlagen (Komponente) | Schemazeichnung Hauptschlüsselanlage | 4/3 | nein |
-| 53 | src/components/schliessanlagen/system-erklaerung.tsx:141 | /schliessanlagen (Komponente) | Schemazeichnung Hauptschlüsselanlage, zwei Ebenen | 4/3 | nein |
-| 54 | src/components/schliessanlagen/system-erklaerung.tsx:170 | /schliessanlagen (Komponente) | Schemazeichnung Generalhauptschlüsselanlage, drei Ebenen | 4/3 | nein |
-| 55 | src/components/schliessanlagen/system-erklaerung.tsx:180 | /schliessanlagen (Komponente) | Schemazeichnung Generalhauptschlüsselanlage, zwei Gebäude | 4/3 | nein |
-| 56 | src/components/schliessanlagen/system-erklaerung.tsx:207 | /schliessanlagen (Komponente) | Schemazeichnung erweiterbare Anlage, belegte und freie Plätze | 4/3 | nein |
-| 57 | src/components/schliessanlagen/system-erklaerung.tsx:217 | /schliessanlagen (Komponente) | Schemazeichnung erweiterbare Anlage, Raster | 4/3 | nein |
-| 58 | src/components/autoschluessel/key-kinds.tsx:64 | Autoschlüssel-Auswahl (Renderstelle unklar) | Vergleichsfoto mechanischer Schlüssel, Klappschlüssel, Smart Key | 3/2 | nein |
-| 59 | src/components/autoschluessel/optionen.ts:37 | Autoschlüssel-Auswahl (Renderstelle unklar) | Vergleichsfoto mechanischer Autoschlüssel ohne Tasten | 4/3 | nein |
-| 60 | src/components/autoschluessel/optionen.ts:51 | wie oben | Vergleichsfoto Funkschlüssel mit festem Bart und Tastenfeld | 4/3 | nein |
-| 61 | src/components/autoschluessel/optionen.ts:65 | wie oben | Vergleichsfoto Klappschlüssel zu und auf | 4/3 | nein |
-| 62 | src/components/autoschluessel/optionen.ts:79 | wie oben | Vergleichsfoto Smart Key mit Notschlüssel | 4/3 | nein |
-| 63 | src/components/autoschluessel/optionen.ts:93 | wie oben | Vergleichsfoto Türgriff mit Sensorfläche | 4/3 | nein |
-| 64 | src/components/zutritt/buero-beispiel.tsx:153 | /elektronische-zutrittsloesungen (Komponente) | Schemazeichnung Ablauf bei Transponderverlust (Zeichnung) | 16/9 | nein |
-| 65 | src/components/zutritt/objekte.ts:99 | Objektseiten Elektronische Zutrittslösungen (Slug je Objekt in objekte.ts) | Hotelkorridor mit Zimmertüren und elektronischen Beschlägen | 4/3 | nein |
-| 66 | src/components/zutritt/objekte.ts:144 | wie oben | Rezeption mit Ausgabe der Gästekarten | 16/9 | nein |
-| 67 | src/components/zutritt/objekte.ts:205 | wie oben | Klinikflur mit Stationstür und Wandleser | 4/3 | nein |
-| 68 | src/components/zutritt/objekte.ts:309 | wie oben | Bürozugang mit Wandleser, Verwaltungsgebäude | 4/3 | nein |
-| 69 | src/components/zutritt/objekte.ts:416 | wie oben | Bürozugang mit Transponderleser, Gewerbebetrieb | 4/3 | nein |
+| 1 | src/app/(site)/abus-magtec/page.tsx:207 | /abus-magtec | Messzeichnung Profilzylinder, Maß A außen und B innen (Zeichnung) | 16/9 | ja, Bildstellen › `abus-magtec-kopf` |
+| 2 | src/app/(site)/abus-magtec/page.tsx:303 | /abus-magtec | Produktfoto ABUS Magtec.1500 Doppelzylinder | 4/3 | ja, Bildstellen › `abus-magtec-produkt` |
+| 3 | src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx:55 | /autoschluessel/fahrzeugoeffnung | Werkstattfoto Öffnungswerkzeug an der Fahrertür | 4/3 | ja, Bildstellen › `autoschluessel-fahrzeugoeffnung` |
+| 4 | src/app/(site)/autoschluessel/funkschluessel/page.tsx:31 | /autoschluessel/funkschluessel (Infokasten Aufbau) | Foto: Gehäuse, Platine, Batterie und Bart eines Funkschlüssels nebeneinander (Notiz am Bildplatz: eigene Aufnahme; bisher als Zeichnung geführt) | 3/2 | ja, Bildstellen › `autoschluessel-funkschluessel-aufbau` |
+| 5 | src/app/(site)/autoschluessel/funkschluessel/page.tsx:60 | /autoschluessel/funkschluessel | Werkstattfoto Funkschlüssel auf Reparaturmatte | 4/3 | ja, Bildstellen › `autoschluessel-funkschluessel` |
+| 6 | src/app/(site)/autoschluessel/kopieren/page.tsx:32 | /autoschluessel/kopieren (Infokasten) | Vergleichsfoto Bartschlüssel neben Funkschlüssel | 3/2 | ja, Bildstellen › `autoschluessel-kopieren-vergleich` |
+| 7 | src/app/(site)/autoschluessel/kopieren/page.tsx:60 | /autoschluessel/kopieren | Werkstattfoto Kopierfräse mit Original und Rohling | 4/3 | ja, Bildstellen › `autoschluessel-kopieren` |
+| 8 | src/app/(site)/autoschluessel/marken/[make]/[model]/page.tsx:208 | /autoschluessel/marken/[make]/[model] | Produktfoto Schlüsselbauformen je Modell (zusammengesetzt aus Marke und Modell) | 16/9 | ja, neu: Fahrzeugmarken › Modelle › „Foto der Modellseite“ (je Modell) |
+| 9 | src/app/(site)/autoschluessel/marken/[make]/page.tsx:203 | /autoschluessel/marken/[make] | Werkstattfoto Schlüsselbearbeitung, nur Ausweichstelle, wenn kein Foto da ist | 4/3 | ja, Fahrzeugmarken.bild (Feld besteht; dieselbe Stelle wie D3, der Code greift nur ohne Motiv und Foto) |
+| 10 | src/app/(site)/autoschluessel/marken/page.tsx:131 | /autoschluessel/marken | Werkstattfoto Schlüsselrohlinge sortiert im Regal | 4/3 | ja, Bildstellen › `autoschluessel-marken` |
+| 11 | src/app/(site)/autoschluessel/nachmachen/page.tsx:47 | /autoschluessel/nachmachen | Werkstattfoto gefräster Autoschlüssel neben Original | 4/3 | ja, Bildstellen › `autoschluessel-nachmachen` |
+| 12 | src/app/(site)/autoschluessel/page.tsx:63 | /autoschluessel (Infokasten Transponder in der Themenliste) | Makroaufnahme geöffnetes Schlüsselgehäuse mit Transponder | 3/2 | ja, Bildstellen › `autoschluessel-transponder` |
+| 13 | src/app/(site)/autoschluessel/page.tsx:76 | /autoschluessel (Infokasten Schlüsselbart in der Themenliste) | Messzeichnung Schlüsselbart (Zeichnung) | 3/2 | ja, Bildstellen › `autoschluessel-bart-zeichnung` |
+| 14 | src/app/(site)/autoschluessel/programmieren/page.tsx:32 | /autoschluessel/programmieren (Infokasten) | Makroaufnahme geöffnetes Schlüsselgehäuse mit Transponder | 3/2 | ja, Bildstellen › `autoschluessel-transponder` |
+| 15 | src/app/(site)/autoschluessel/programmieren/page.tsx:67 | /autoschluessel/programmieren | Werkstattfoto Diagnosegerät an der Schnittstelle | 4/3 | ja, Bildstellen › `autoschluessel-programmieren` |
+| 16 | src/app/(site)/autoschluessel/schluesselbart-fraesen/page.tsx:30 | /autoschluessel/schluesselbart-fraesen (Infokasten) | Messzeichnung Schlüsselbart mit Einschnittpositionen (Zeichnung) | 3/2 | ja, Bildstellen › `autoschluessel-bart-zeichnung` |
+| 17 | src/app/(site)/autoschluessel/schluesselbart-fraesen/page.tsx:67 | /autoschluessel/schluesselbart-fraesen | Werkstattfoto Schlüsselfräse im Betrieb | 4/3 | ja, Bildstellen › `autoschluessel-bart-fraesen` |
+| 18 | src/app/(site)/autoschluessel/schluesselverlust/page.tsx:54 | /autoschluessel/schluesselverlust | Werkstattfoto neuer Autoschlüssel mit Fahrzeugschein | 4/3 | ja, Bildstellen › `autoschluessel-schluesselverlust` |
+| 19 | src/app/(site)/autoschluessel/smart-key/page.tsx:33 | /autoschluessel/smart-key (Infokasten) | Produktfoto Smart Key mit Notschlüssel | 3/2 | ja, Bildstellen › `autoschluessel-smart-key-notschluessel` |
+| 20 | src/app/(site)/autoschluessel/smart-key/page.tsx:71 | /autoschluessel/smart-key | Werkstattfoto Smart Key beim Anlernen | 4/3 | ja, Bildstellen › `autoschluessel-smart-key` |
+| 21 | src/app/(site)/bks-pz-88/page.tsx:191 | /bks-pz-88 | Messzeichnung Profilzylinder, Maß A und B (Zeichnung) | 16/9 | ja, Bildstellen › `bks-pz-88-kopf` |
+| 22 | src/app/(site)/bks-pz-88/page.tsx:275 | /bks-pz-88 | Produktfoto BKS PZ 88 Doppelzylinder | 4/3 | ja, Bildstellen › `bks-pz-88-produkt` |
+| 23 | src/app/(site)/elektronische-zutrittsloesungen/page.tsx:368 | /elektronische-zutrittsloesungen | Werkstattfoto digitaler Zylinder und Transponder neben mechanischem Zylinder | 4/3 | ja, Bildstellen › `zutritt-werkstatt` |
+| 24 | src/app/(site)/elektronische-zutrittsloesungen/page.tsx:626 | /elektronische-zutrittsloesungen | Schemazeichnung Türenübersicht eines Objekts (Zeichnung) | 3/2 | ja, Bildstellen › `zutritt-tuerenuebersicht` |
+| 25 | src/app/(site)/gleichschliessende-zylinder/page.tsx:190 | /gleichschliessende-zylinder | Messzeichnung Profilzylinder, Maß A und B (Zeichnung) | 16/9 | ja, Bildstellen › `gleichschliessend-kopf` |
+| 26 | src/app/(site)/gleichschliessende-zylinder/page.tsx:318 | /gleichschliessende-zylinder | Schemazeichnung drei Türen, ein gemeinsamer Schlüssel (Zeichnung) | 3/2 | ja, Bildstellen › `gleichschliessend-schema` |
+| 27 | src/app/(site)/gleichschliessende-zylinder/page.tsx:336 | /gleichschliessende-zylinder | Schnitt durch den Zylinder, Stifte (Zeichnung, mit Ausschnitt unter 640 px) | 16/9 | ja, Bildstellen › `gleichschliessend-stifte` |
+| 28 | src/app/(site)/page.tsx:122 | / | Werkstattfoto Schlüsselfräse mit Autoschlüssel in Bearbeitung | 4/3 | ja, Bildstellen › `startseite-kopf` |
+| 29 | src/app/(site)/schliessanlagen/page.tsx:68 | /schliessanlagen (Infokasten „Schließstelle“ im Abschnitt Begriffe) | Schemazeichnung Grundriss mit markierten Schließstellen (Zeichnung) | 4/3 | ja, Bildstellen › `schliessanlagen-schliessstellen` |
+| 30 | src/app/(site)/schliessanlagen/page.tsx:84 | /schliessanlagen (Infokasten „Schließplan“ im Abschnitt Begriffe) | Schemazeichnung Schließplan-Raster (Zeichnung) | 16/9 | ja, Bildstellen › `schliessanlagen-schliessplan` |
+| 31 | src/app/(site)/schliessanlagen/page.tsx:100 | /schliessanlagen (Infokasten „Sicherungskarte“ im Abschnitt Begriffe) | Schemazeichnung Sicherungskarte mit Anlagennummer (Zeichnung) | 3/2 | ja, Bildstellen › `schliessanlagen-sicherungskarte` |
+| 32 | src/app/(site)/schliessanlagen/page.tsx:322 | /schliessanlagen | Werkstattfoto Schließplan neben Profilzylindern | 16/9 | ja, Bildstellen › `schliessanlagen-kopf` |
+| 33 | src/app/(site)/schliessanlagen/page.tsx:529 | /schliessanlagen | Schemazeichnung Gleichschließung, drei Schlüssel (Zeichnung) | 16/9 | ja, Bildstellen › `schliessanlagen-gleichschliessung` |
+| 34 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:248 | /schliessanlagen/konfigurator (Infokasten) | Schemazeichnung Grundriss mit nummerierten Schließstellen (Zeichnung) | 4/3 | ja, Bildstellen › `schliessanlagen-schliessstellen` |
+| 35 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:275 | /schliessanlagen/konfigurator (Infokasten) | Schemazeichnung Schlüssel für alle Türen und Ebenen (Zeichnung) | 16/9 | ja, Bildstellen › `schliessanlagen-konfigurator-rechte` |
+| 36 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:296 | /schliessanlagen/konfigurator (Infokasten) | Schemazeichnung Sicherungskarte, neutral (Zeichnung) | 3/2 | ja, Bildstellen › `schliessanlagen-sicherungskarte` |
+| 37 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:317 | /schliessanlagen/konfigurator (Infokasten) | Schemazeichnung Hauptschlüssel über Nutzerschlüsseln (Zeichnung) | 16/9 | ja, Bildstellen › `schliessanlagen-konfigurator-hauptschluessel` |
+| 38 | src/app/(site)/sicherheitstechnik/page.tsx:201 | /sicherheitstechnik | Objektfoto Hauseingang mit Außenkamera, Türkontakt, Beschlag | 4/3 | ja, Bildstellen › `sicherheitstechnik-hauseingang` |
+| 39 | src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx:187 | /sicherheitstechnik/sicherheitscheck (Infokasten) | Messzeichnung Gebäudeschnitt mit Öffnungen (Zeichnung) | 4/3 | ja, Bildstellen › `sicherheitscheck-oeffnungen` |
+| 40 | src/app/(site)/standorte/page.tsx:62 | /standorte | Einsatzgebiete, Übersicht (Zeichnung, aus Daten) | 16/9 | ja, Bildstellen › `standorte-kopf` |
+| 41 | src/app/(site)/tuer-und-schliesstechnik/page.tsx:177 | /tuer-und-schliesstechnik | Werkstattfoto Detail Mehrfachverriegelung im Querschnitt | 4/3 | ja, Bildstellen › `tuer-schliesstechnik-kopf` |
+| 42 | src/app/(site)/service-und-termin/kontakt/page.tsx:179 | /service-und-termin/kontakt | Foto Eingang und Fassade mit Hausnummer | 4/3 | ja, Bildstellen › `kontakt-eingang` |
+| 43 | src/app/(site)/service-und-termin/kontakt/page.tsx:190 | /service-und-termin/kontakt | Anfahrtsskizze mit Lage und Haltestelle (Zeichnung oder Kartenausschnitt) | 4/3 | ja, Bildstellen › `kontakt-anfahrt` |
+| 44 | src/app/(site)/service-und-termin/vor-ort/page.tsx:168 | /service-und-termin/vor-ort | Montagesituation Zylindertausch an Wohnungstür | 4/3 | ja, Bildstellen › `vor-ort-montage` |
+| 45 | src/app/(site)/schluessel-nach-vorlage/page.tsx:426 | /schluessel-nach-vorlage | Werkstattfoto Fahrzeugschlüssel neben aufgeklapptem Kopf mit Transponder | 4/3 | ja, Bildstellen › `vorlage-transponder` |
+| 46 | src/app/(site)/warenkorb/warenkorb-ansicht.tsx:440 | /warenkorb | Produktfoto Satz gleichschließender Zylinder mit Schlüsseln | 1/1 | ja, Bildstellen › `warenkorb-gleichschliessend` |
+| 47 | src/app/(site)/warenkorb/warenkorb-ansicht.tsx:719 | /warenkorb (Position BKS PZ 88 oder ABUS Magtec.1500) | Produktfoto des Zylindersystems mit Schlüsseln (BKS PZ 88 oder ABUS Magtec.1500) | 1/1 | ja, Bildstellen › `bks-pz-88-produkt` bzw. `abus-magtec-produkt` (dasselbe Foto wie Nr. 22 und Nr. 2) |
+| 48 | src/components/schliessanlagen/system-erklaerung.tsx:56 | /schliessanlagen (Infokasten im Reiter Gleichschließung) | Schemazeichnung Gleichschließung, ein Schlüssel, Linien zu allen Türen | 4/3 | ja, Bildstellen › `schliessanlagen-info-gleichschliessung` |
+| 49 | src/components/schliessanlagen/system-erklaerung.tsx:61 | keine (nicht sichtbar) | Schemazeichnung Gleichschließung, Schlüsselsymbol, Pfeile zu vier Türen | 4/3 | entfällt: Die Seite zeigt diese Zeichnung nicht, die vier Systeme stehen im interaktiven Plan |
+| 50 | src/components/schliessanlagen/system-erklaerung.tsx:70 | /schliessanlagen (Infokasten im Reiter Zentralschlossanlage) | Schemazeichnung Zentralschlossanlage, drei Wohnungsschlüssel | 4/3 | ja, Bildstellen › `schliessanlagen-info-z` |
+| 51 | src/components/schliessanlagen/system-erklaerung.tsx:75 | keine (nicht sichtbar) | Schemazeichnung Zentralschlossanlage, Wohnungstüren getrennt | 4/3 | entfällt: Die Seite zeigt diese Zeichnung nicht, die vier Systeme stehen im interaktiven Plan |
+| 52 | src/components/schliessanlagen/system-erklaerung.tsx:84 | /schliessanlagen (Infokasten im Reiter Hauptschlüsselanlage) | Schemazeichnung Hauptschlüsselanlage | 4/3 | ja, Bildstellen › `schliessanlagen-info-hs` |
+| 53 | src/components/schliessanlagen/system-erklaerung.tsx:89 | keine (nicht sichtbar) | Schemazeichnung Hauptschlüsselanlage, zwei Ebenen | 4/3 | entfällt: Die Seite zeigt diese Zeichnung nicht, die vier Systeme stehen im interaktiven Plan |
+| 54 | src/components/schliessanlagen/system-erklaerung.tsx:98 | /schliessanlagen (Infokasten im Reiter Generalhauptschlüsselanlage) | Schemazeichnung Generalhauptschlüsselanlage, drei Ebenen | 4/3 | ja, Bildstellen › `schliessanlagen-info-ghs` |
+| 55 | src/components/schliessanlagen/system-erklaerung.tsx:103 | keine (nicht sichtbar) | Schemazeichnung Generalhauptschlüsselanlage, zwei Gebäude | 4/3 | entfällt: Die Seite zeigt diese Zeichnung nicht, die vier Systeme stehen im interaktiven Plan |
+| 56 | src/components/schliessanlagen/system-erklaerung.tsx:112 | /schliessanlagen (Infokasten bei der erweiterbaren Anlage) | Schemazeichnung erweiterbare Anlage, belegte und freie Plätze | 4/3 | ja, Bildstellen › `schliessanlagen-info-erweiterbar` |
+| 57 | src/components/schliessanlagen/system-erklaerung.tsx:117 | /schliessanlagen (Abschnitt erweiterbare Anlage) | Schemazeichnung erweiterbare Anlage, Raster | 4/3 | ja, Bildstellen › `schliessanlagen-erweiterbar` |
+| 58 | src/components/autoschluessel/key-kinds.tsx:64 | /autoschluessel/marken, /autoschluessel/marken/[make], /autoschluessel/marken/[make]/[model] (Infokasten Schlüsselarten) | Vergleichsfoto mechanischer Schlüssel, Klappschlüssel, Smart Key | 3/2 | ja, Bildstellen › `autoschluessel-schluesselarten` |
+| 59 | src/components/autoschluessel/optionen.ts:37 | /autoschluessel/anfrage (Infokasten im Schritt Schlüsselart) | Vergleichsfoto mechanischer Autoschlüssel ohne Tasten | 4/3 | ja, Bildstellen › `autoschluessel-art-mechanisch` (Schlüssel in `SCHLUESSELART_STELLE`, anfrage/assistent.tsx) |
+| 60 | src/components/autoschluessel/optionen.ts:51 | wie Nr. 59 | Vergleichsfoto Funkschlüssel mit festem Bart und Tastenfeld | 4/3 | ja, Bildstellen › `autoschluessel-art-funk` (Schlüssel in `SCHLUESSELART_STELLE`, anfrage/assistent.tsx) |
+| 61 | src/components/autoschluessel/optionen.ts:65 | wie Nr. 59 | Vergleichsfoto Klappschlüssel zu und auf | 4/3 | ja, Bildstellen › `autoschluessel-art-klapp` (Schlüssel in `SCHLUESSELART_STELLE`, anfrage/assistent.tsx) |
+| 62 | src/components/autoschluessel/optionen.ts:79 | /autoschluessel/anfrage (wie Nr. 59), Foto gemeinsam mit Nr. 19 | Vergleichsfoto Smart Key mit Notschlüssel | 4/3 | ja, Bildstellen › `autoschluessel-smart-key-notschluessel` (Schlüssel in `SCHLUESSELART_STELLE`, anfrage/assistent.tsx) |
+| 63 | src/components/autoschluessel/optionen.ts:93 | wie Nr. 59 | Vergleichsfoto Türgriff mit Sensorfläche | 4/3 | ja, Bildstellen › `autoschluessel-art-keyless` (Schlüssel in `SCHLUESSELART_STELLE`, anfrage/assistent.tsx) |
+| 64 | src/components/zutritt/buero-beispiel.tsx:155 | /elektronische-zutrittsloesungen (Beispiel Büro) | Schemazeichnung Ablauf bei Transponderverlust (Zeichnung) | 16/9 | ja, Bildstellen › `zutritt-transponderverlust` |
+| 65 | src/components/zutritt/objekte.ts:99 | /elektronische-zutrittsloesungen/hotels (Bereiche) | Hotelkorridor mit Zimmertüren und elektronischen Beschlägen | 4/3 | ja, Bildstellen › `zutritt-hotels` |
+| 66 | src/components/zutritt/objekte.ts:145 | /elektronische-zutrittsloesungen/hotels (Planung) | Rezeption mit Ausgabe der Gästekarten | 16/9 | ja, Bildstellen › `zutritt-hotels-rezeption` |
+| 67 | src/components/zutritt/objekte.ts:207 | /elektronische-zutrittsloesungen/klinik-und-pflege | Klinikflur mit Stationstür und Wandleser | 4/3 | ja, Bildstellen › `zutritt-klinik` |
+| 68 | src/components/zutritt/objekte.ts:312 | /elektronische-zutrittsloesungen/behoerden-und-verwaltung | Bürozugang mit Wandleser, Verwaltungsgebäude | 4/3 | ja, Bildstellen › `zutritt-behoerden` |
+| 69 | src/components/zutritt/objekte.ts:420 | /elektronische-zutrittsloesungen/gewerbe-und-betriebe | Bürozugang mit Transponderleser, Gewerbebetrieb | 4/3 | ja, Bildstellen › `zutritt-gewerbe` |
 
-Hinweis zu Nr. 58 bis 63 und 65 bis 69: Die Seite, auf der diese Bilder erscheinen, ist nicht bei jedem Eintrag einzeln nachvollzogen. Das ist als offene Frage markiert.
+Geklärt (FA-INHALT-04): Nr. 29 bis 31 stehen im Abschnitt „Begriffe“ auf /schliessanlagen, Nr. 58 bis 63 und 65 bis 69 wie in der Spalte „Seite(n)“. Nr. 58 erscheint auf /autoschluessel nicht (dort stehen nur Titel und Text des Hinweises). Mehrere Zeilen teilen sich ein Foto, wenn das Motiv gleich ist: Nr. 12 und 14, Nr. 13 und 16, Nr. 19 und 62, Nr. 29 und 34, Nr. 31 und 36, Nr. 47 mit Nr. 2 und 22.
 
 ### B2: Zylinderkatalog (Global, aus dem Admin)
 
@@ -250,14 +261,14 @@ Diese Bilder zeigen Kunden, was sie fotografieren sollen. Sie stehen im Code und
 | 96 | src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx:1475 | /schliessanlagen/konfigurator | Beispielfoto ganze Tür mit Schloss und Beschlag | 4/3 | nein |
 | 97 | src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx:957 | /sicherheitstechnik/sicherheitscheck | Beispielfoto Hauseingang frontal | 4/3 | nein |
 | 98 | src/app/(site)/sicherheitstechnik/sicherheitscheck/sicherheitscheck.tsx:972 | /sicherheitstechnik/sicherheitscheck | Beispiel Grundrisszeichnung einer Etage (Zeichnung) | 4/3 | nein |
-| 99 | src/components/autoschluessel/optionen.ts:162 | Autoschlüssel-Einsendung und Auswahl (Renderstelle unklar) | Beispielfoto Autoschlüssel von vorn | 16/9 | nein |
+| 99 | src/components/autoschluessel/optionen.ts:162 | /autoschluessel/anfrage (Foto-Schritt), /autoschluessel/gehaeuse/anfrage und die Anfrageformulare der Fahrzeugklassen (`SchluesselFotoFelder`) | Beispielfoto Autoschlüssel von vorn | 16/9 | nein |
 | 100 | src/components/autoschluessel/optionen.ts:177 | wie oben | Beispielfoto Autoschlüssel von hinten | 16/9 | nein |
 | 101 | src/components/autoschluessel/optionen.ts:193 | wie oben | Beispielfoto Blick auf die Spitze | 4/3 | nein |
 | 102 | src/components/autoschluessel/optionen.ts:209 | wie oben | Beispielfoto eingeprägte Nummern | 16/9 | nein |
 | 103 | src/components/autoschluessel/optionen.ts:219 | wie oben | Beispielfoto Zulassungsbescheinigung Teil I | 3/2 | nein |
-| 104 | src/components/fahrzeug-anfrage/kern.ts:313 | Fahrzeuganfrage (Seite unklar) | Beispielfoto Fahrzeugschein flach aufgelegt | 3/2 | nein |
-| 105 | src/components/fahrzeug-anfrage/kern.ts:319 | Fahrzeuganfrage (Seite unklar) | Beispielfoto Nachweis flach aufgelegt | 3/2 | nein |
-| 106 | src/components/fahrzeug-anfrage/kern.ts:325 | Fahrzeuganfrage (Seite unklar) | Beispielfoto Typenschild am Fahrzeug | 4/3 | nein |
+| 104 | src/components/fahrzeug-anfrage/kern.ts:313 | Anfrageformulare der Fahrzeugklassen (`FahrzeugAnfrageSeite`: /e-scooter, /fahrradschluessel, /motorradschluessel, /roller-und-kleinstfahrzeuge, /seniorenmobile jeweils /anfrage, dazu /autoschluessel/fahrzeug-nicht-gefunden) | Beispielfoto Fahrzeugschein flach aufgelegt | 3/2 | nein |
+| 105 | src/components/fahrzeug-anfrage/kern.ts:319 | Anfrageformulare der Fahrzeugklassen (`FahrzeugAnfrageSeite`: /e-scooter, /fahrradschluessel, /motorradschluessel, /roller-und-kleinstfahrzeuge, /seniorenmobile jeweils /anfrage, dazu /autoschluessel/fahrzeug-nicht-gefunden) | Beispielfoto Nachweis flach aufgelegt | 3/2 | nein |
+| 106 | src/components/fahrzeug-anfrage/kern.ts:325 | Anfrageformulare der Fahrzeugklassen (`FahrzeugAnfrageSeite`: /e-scooter, /fahrradschluessel, /motorradschluessel, /roller-und-kleinstfahrzeuge, /seniorenmobile jeweils /anfrage, dazu /autoschluessel/fahrzeug-nicht-gefunden) | Beispielfoto Typenschild am Fahrzeug | 4/3 | nein |
 
 ### B4: Datensätze (Sammlungen und Seed-Dateien)
 
@@ -302,10 +313,12 @@ Gelistet sind alle Felder vom Typ `upload` mit `relationTo` auf `medien` oder `i
 | Zylinderkatalog (Global) | messGrafik | medien | 16/9 | /abus-magtec, /bks-pz-88, /gleichschliessende-zylinder | Messzeichnung, auch Foto möglich |
 | Zylinderkatalog (Global) | grafik (Hersteller und Systeme) | medien | 4/3 | Zylinder-Seiten und Konfigurator | Renderstelle nicht einzeln geprüft |
 | Gemeinsame Felder | socialBild (SEO) | medien | 16/9 | Meta-Angaben aller Seiten mit SEO-Feld | Nicht sichtbar auf der Seite |
-| Gemeinsame Felder | grafik (Erklärgrafik, in gemeinsam.ts:181) | medien | 4/3 | Hinweise (InfoHint) | Sammlung, die das Feld nutzt, unklar |
+| Gemeinsame Felder | grafik (Erklärgrafik der Hilfsfunktion `infoFeld` in gemeinsam.ts) | medien | 4/3 | Infokästen des Zylinderkatalogs | Genutzt nur im Zylinderkatalog: „Erklärung: richtig messen“ (messInfo) und die Erklärungen der Bauformen, Funktionen und Extras (geklärt in FA-INHALT-04) |
+| Bildstellen (Global, neu FA-INHALT-04) | fotos: stelle (Auswahl) und bild | medien | Format der Stelle | 57 Stellen aus Teil B1, Liste in `src/lib/data/bildstellen-liste.ts` | Je Stelle ein Foto; ohne Zeile die Zeichnung; doppelte Stellen lehnt der Admin ab |
+| Fahrzeugmarken, Modell (neu FA-INHALT-04) | bild (Foto der Modellseite) | medien | 16/9 | /autoschluessel/marken/[make]/[model] | Kopfbild der Modellseite, sonst die Zeichnung der Schlüsselbauformen |
 | Nachweise | bild | interne-dateien | 4/3 | keine öffentliche Seite | Nur intern, nicht Teil dieser Liste |
 
-Nicht betroffen: Die Sammlungen Kundendateien und InterneDateien sind private Ablagen. Die Medienablage (`Medien.ts`) selbst wurde nicht geändert.
+Nicht betroffen: Die Sammlungen Kundendateien und InterneDateien sind private Ablagen. Die Medienablage (`Medien.ts`) selbst wurde nicht geändert. Seit FA-INHALT-04 erscheint jedes Foto aus der Medienablage nur mit Alternativtext auf der Seite (eine Prüfung in `src/lib/data/medien.ts`).
 
 ---
 
@@ -318,24 +331,35 @@ Nicht betroffen: Die Sammlungen Kundendateien und InterneDateien sind private Ab
 5. Die Seed-Dateien gibt es doppelt, im Ordner `content/` und im Ordner `content/startwerte/2026-10-25/`. Bei `seo.json` gibt es 39 Einträge gegenüber 24 im Startwerte-Ordner. Welche Fassung gilt, ist nicht geprüft.
 6. Die Bildstelle für die Vorher-Nachher-Paare zeigt ohne Foto nichts. Im Bestand gibt es keine Beispieldatensätze dafür.
 7. Die Seitenverhältnisse stimmen an einer Stelle nicht überein: Marken haben 16/9 im Datensatz, die Seite nutzt 4/3 als Ausweichstelle.
+8. Vier Zeichnungen in `system-erklaerung.tsx` (die Zeichnung je System für Gleichschließung, Z, HS und GHS) stehen nicht auf der Seite; dort zeigt der interaktive Plan die Systeme. Sie haben deshalb keine Bildstelle (Nr. 49, 51, 53, 55).
+9. Nr. 4 (Funkschlüssel, Infokasten Aufbau) war als Zeichnung geführt. Die Notiz am Bildplatz verlangt eine eigene Aufnahme aller Bauteile; sie steht jetzt in Teil A.
 
 ## Unklare Stellen (offene Fragen)
 
-- Nr. 29 bis 33 und Nr. 58 bis 63, 65 bis 69: Wo genau diese Bilder erscheinen, ist nicht bei jedem Eintrag geprüft. Zuordnung als "Renderstelle unklar" oder "Seite unklar" markiert.
-- `src/components/zutritt/objekt-seite.tsx:163`: Das Feld `planungBild` hat im Bestand kein Motiv. Ob es befüllt wird, ist unklar.
-- Leistungsseiten (Nr. D5): Die Zuordnung der 17 Motive zu den beiden Seitengruppen ist aus den Slugs abgeleitet, nicht aus dem Routing geprüft.
-- Tutorials: Acht von zehn Themen sind laut Notizen veröffentlicht, die beiden anderen nicht benannt. Deshalb ist unklar, welche Schritte live sind.
-- Ratgeber-Beitragsbilder: Foto oder Grafik ist offen.
-- Konfigurator-Messfoto (`gleichschliessende-zylinder/konfigurator/konfigurator.tsx:1340`) kommt aus dem Zylinderkatalog. Dort ist nicht geprüft, welches Feld es füllt.
-- Das Feld `grafik` in `gemeinsam.ts:181` ist keiner Sammlung eindeutig zugeordnet.
-- Die Anzahl der Kategorien für die Kategoriebilder ist nicht gezählt.
+Geklärt in FA-INHALT-04 (Teil A, 29.11.2026):
+
+- Nr. 29 bis 31: Infokästen im Abschnitt „Begriffe“ auf /schliessanlagen.
+- Nr. 58 bis 63, 65 bis 69 und 99 bis 106: Seiten stehen jetzt in der Spalte „Seite(n)“.
+- `src/components/zutritt/objekt-seite.tsx`, Feld `planungBild`: Es hat ein Motiv, aber nur auf der Objektseite Hotels (Rezeption mit Ausgabe der Gästekarten, Nr. 66). Die anderen drei Objektseiten haben kein Planungsbild.
+- Leistungsseiten (Nr. D5): Die Zuordnung steht im Datensatz (Feld `area` in content/service-pages.json: 10 Tür- und Schließtechnik, 7 Sicherheitstechnik); die Seiten /tuer-und-schliesstechnik/[slug] und /sicherheitstechnik/[slug] lesen nur ihren Bereich.
+- Tutorials: Im Startbestand (content/tutorials.json) sind 8 von 10 veröffentlicht; nicht veröffentlicht sind „angaben-im-fahrzeugschein“ und „gehaeuseumbau“. Was auf der Seite steht, entscheidet der Status im Admin.
+- Konfigurator-Messfoto (`gleichschliessende-zylinder/konfigurator/konfigurator.tsx`): Es nimmt die Erklärgrafik von Zylinderkatalog › „Erklärung: richtig messen“ (`messInfo.grafik`), sonst `messGrafik`.
+- Das Feld `grafik` in `infoFeld` (gemeinsam.ts) nutzt nur der Zylinderkatalog (siehe Teil C).
+- Kategorien: 13 im Startbestand (content/kategorien.json); im Admin können es mehr werden.
+
+Weiter offen:
+
+- Ratgeber-Beitragsbilder: Foto oder Grafik entscheidet der Inhaber.
+- Zylinderkatalog, `grafik` bei Herstellern und Systemen: Renderstelle nicht einzeln geprüft.
+- Seed-Dateien doppelt (Auffälligkeit 5): welche Fassung gilt, ist nicht geprüft.
 
 ---
 
 ## Zusammenfassung
 
-- 274 sichtbare Bildstellen, davon 171 aus dem Admin füllbar und 103 nur gezeichnet (69 fest im Code, 34 Beispielbilder in Formularen).
+- Seit FA-INHALT-04 (Teil A): 269 sichtbare Bildstellen, davon 235 aus dem Admin füllbar und 34 Beispielbilder in Formularen (eigener Weg über das echte Beispielfoto).
+- Die fest gezeichneten Stellen füllt der Betrieb unter Inhalte › Bildstellen (57 Stellen); die Modellseiten über das Foto am Modell.
 - 39 Vorschaubilder für soziale Netzwerke, nicht sichtbar, über das SEO-Feld füllbar.
-- Gesamt 313.
+- Gesamt 308 (erste Zählung: 274 sichtbar, 313 gesamt).
 - Auffällig ist der Bereich Schlüssel nach Code mit 104 Stellen, dann Shop und Ratgeber/Tutorials.
-- Nichts wurde geändert. Die einzige geschriebene Datei ist diese.
+- Erste Fassung (28.11.2026) ohne Änderung am Code; Nachtrag mit FA-INHALT-04 (Teil A), Bericht: berichte/FA-INHALT-04.md.

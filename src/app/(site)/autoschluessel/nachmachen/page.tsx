@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { formatCents } from '@/lib/format';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NachmachenPage() {
-  const [page, settings] = await Promise.all([getPageContent(ROUTE), getSettings()]);
+  const [page, settings, fotos] = await Promise.all([getPageContent(ROUTE), getSettings(), getBildstellen()]);
   const deposit = formatCents(settings.booking.depositCents);
   const leadDays = settings.booking.leadTimeDays;
 
@@ -41,11 +42,15 @@ export default async function NachmachenPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/nachmachen', label: 'Nachmachen' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: fertig gefräster Autoschlüssel neben dem Original auf der Werkbank',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme. Kennzeichnungen und Schlüsselnummern unkenntlich machen.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-nachmachen',
+          motif: 'Werkstattfoto: fertig gefräster Autoschlüssel neben dem Original auf der Werkbank',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme. Kennzeichnungen und Schlüsselnummern unkenntlich machen.',
+        },
+        fotos,
+      )}
       what={{
         title: 'Was wir machen',
         paragraphs: [

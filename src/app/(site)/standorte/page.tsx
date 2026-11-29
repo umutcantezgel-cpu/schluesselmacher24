@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCities, getSettings } from '@/lib/data';
+import { getBildstellen, getCities, getSettings } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { standort } from '@/lib/rechtliches/firma';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { Alert } from '@/components/ui/alert';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { GlyphOrt } from '@/components/visual/glyphen/ort';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
@@ -36,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StandortePage() {
-  const [cities, settings] = await Promise.all([sichtbareGebiete(), getSettings()]);
+  const [cities, settings, fotos] = await Promise.all([sichtbareGebiete(), getSettings(), getBildstellen()]);
   const werkstatt = standort(settings.company);
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
@@ -55,12 +56,16 @@ export default async function StandortePage() {
         }
         crumbs={crumbs}
         visual={
-          <ImagePlaceholder
-            slot={{
-              motif: 'Einsatzgebiete: Anfrage, Termin und Einsatz vor Ort',
-              ratio: '16/9',
-              visual: { generator: 'schluessel', params: { typ: 'zylinder' } },
-            }}
+          <KopfBildstelle
+            slot={mitFoto(
+              {
+                stelle: 'standorte-kopf',
+                motif: 'Einsatzgebiete: Anfrage, Termin und Einsatz vor Ort',
+                ratio: '16/9',
+                visual: { generator: 'schluessel', params: { typ: 'zylinder' } },
+              },
+              fotos,
+            )}
           />
         }
       />

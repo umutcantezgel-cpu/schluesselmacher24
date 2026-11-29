@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent } from '@/lib/data';
+import { getBildstellen, getPageContent } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -30,7 +31,7 @@ const ZERSTOERUNGSFREI_HINT: InfoHint = {
 };
 
 export default async function FahrzeugoeffnungPage() {
-  const page = await getPageContent(ROUTE);
+  const [page, fotos] = await Promise.all([getPageContent(ROUTE), getBildstellen()]);
 
   return (
     <LeistungsArtikel
@@ -49,11 +50,15 @@ export default async function FahrzeugoeffnungPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/fahrzeugoeffnung', label: 'Fahrzeugöffnung' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: Öffnungswerkzeug an der Fahrertür, Lackschutz angelegt',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme. Kennzeichen unkenntlich machen.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-fahrzeugoeffnung',
+          motif: 'Werkstattfoto: Öffnungswerkzeug an der Fahrertür, Lackschutz angelegt',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme. Kennzeichen unkenntlich machen.',
+        },
+        fotos,
+      )}
       what={{
         title: 'Was wir machen',
         paragraphs: [

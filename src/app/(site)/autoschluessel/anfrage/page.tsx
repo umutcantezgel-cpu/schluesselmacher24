@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getCollection, getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
+import { getBildstellen, getCollection, getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
+import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -73,7 +74,7 @@ const RELATED_LINKS = [
 export default async function AutoschluesselAnfragePage(props: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const [searchParams, page, makes, services, settings, tutorialsFotos, tutorialsSchein] = await Promise.all([
+  const [searchParams, page, makes, services, settings, tutorialsFotos, tutorialsSchein, bildstellen] = await Promise.all([
     props.searchParams,
     getPageContent(ROUTE),
     getVehicleMakes(),
@@ -81,6 +82,7 @@ export default async function AutoschluesselAnfragePage(props: {
     getSettings(),
     tutorialVerweiseFuer('autoschluessel-fotos'),
     tutorialVerweiseFuer('autoschluessel-fahrzeugschein'),
+    getBildstellen(),
   ]);
 
   // Vorbelegung aus ?marke= und ?modell= nur übernehmen, wenn sie zu den
@@ -139,6 +141,13 @@ export default async function AutoschluesselAnfragePage(props: {
           erreichbarkeit={erreichbarkeit(settings)}
           eigenbereich={settings.booking.ownArea}
           vorherigerVorgang={vorherigerVorgang}
+          bildstellen={fotosFuer(bildstellen, [
+            'autoschluessel-art-mechanisch',
+            'autoschluessel-art-funk',
+            'autoschluessel-art-klapp',
+            'autoschluessel-smart-key-notschluessel',
+            'autoschluessel-art-keyless',
+          ])}
           tutorialHinweise={{
             fotos:
               tutorialsFotos.length > 0 ? (

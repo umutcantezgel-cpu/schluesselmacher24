@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getSettings } from '@/lib/data';
+import { getBildstellen, getSettings } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { enthaeltPlatzhalter } from '@/lib/platzhalter';
 import { anbieterZeilen, standort } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
@@ -37,7 +38,7 @@ const ANFAHRT_HINWEIS =
   '[Platzhalter: Hinweise zur Anfahrt, zu Parkmöglichkeiten und zur Erreichbarkeit mit öffentlichen Verkehrsmitteln eintragen. Eine eingebettete Karte eines externen Anbieters ist erst nach Einwilligung zulässig und muss über die Cookie-Einstellungen gesteuert werden.]';
 
 export default async function KontaktPage() {
-  const settings = await getSettings();
+  const [settings, fotos] = await Promise.all([getSettings(), getBildstellen()]);
   const { company } = settings;
   const anbieter = anbieterZeilen(company).filter((zeile) => zeile !== company.country);
   const telefonHref = telefonLink(company.phone);
@@ -173,18 +174,26 @@ export default async function KontaktPage() {
 
           <div className="lg:col-span-5">
             <ImagePlaceholder
-              slot={{
-                motif: 'Foto des Betriebs: Eingang und Fassade mit Hausnummer',
-                ratio: '4/3',
-                note: 'Hilft Kundinnen und Kunden beim Wiederfinden vor Ort.',
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'kontakt-eingang',
+                  motif: 'Foto des Betriebs: Eingang und Fassade mit Hausnummer',
+                  ratio: '4/3',
+                  note: 'Hilft Kundinnen und Kunden beim Wiederfinden vor Ort.',
+                },
+                fotos,
+              )}
             />
             <ImagePlaceholder
-              slot={{
-                motif: 'Anfahrtsskizze: Lage, Parkmöglichkeiten und nächste Haltestelle',
-                ratio: '4/3',
-                note: 'Einfache Zeichnung oder Kartenausschnitt mit geklärten Nutzungsrechten.',
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'kontakt-anfahrt',
+                  motif: 'Anfahrtsskizze: Lage, Parkmöglichkeiten und nächste Haltestelle',
+                  ratio: '4/3',
+                  note: 'Einfache Zeichnung oder Kartenausschnitt mit geklärten Nutzungsrechten.',
+                },
+                fotos,
+              )}
               className="mt-4"
             />
             {!enthaeltPlatzhalter(ANFAHRT_HINWEIS) && (

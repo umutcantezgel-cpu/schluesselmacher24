@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatDuration } from '@/lib/format';
@@ -28,6 +29,7 @@ const TRANSPONDER_HINT: InfoHint = {
     + 'Antwortet er nicht richtig, bleibt die Wegfahrsperre aktiv. Dann springt der Motor nicht an, '
     + 'auch wenn der Bart passt und die Tür aufgeht.',
   figure: {
+    stelle: 'autoschluessel-transponder',
     motif: 'Makroaufnahme: geöffnetes Schlüsselgehäuse mit sichtbarem Transponder',
     ratio: '3/2',
   },
@@ -42,7 +44,7 @@ const FUNK_HINT: InfoHint = {
 };
 
 export default async function ProgrammierenPage() {
-  const [page, settings] = await Promise.all([getPageContent(ROUTE), getSettings()]);
+  const [page, settings, fotos] = await Promise.all([getPageContent(ROUTE), getSettings(), getBildstellen()]);
   const slot = formatDuration(settings.booking.slotMinutes);
 
   return (
@@ -60,11 +62,15 @@ export default async function ProgrammierenPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/programmieren', label: 'Programmieren' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: Diagnosegerät an der Schnittstelle im Fußraum eines Fahrzeugs',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme. Kennzeichen und Fahrgestellnummer unkenntlich machen.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-programmieren',
+          motif: 'Werkstattfoto: Diagnosegerät an der Schnittstelle im Fußraum eines Fahrzeugs',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme. Kennzeichen und Fahrgestellnummer unkenntlich machen.',
+        },
+        fotos,
+      )}
       what={{
         title: 'Was wir machen',
         paragraphs: [
@@ -84,7 +90,7 @@ export default async function ProgrammierenPage() {
           {
             title: 'Ein neuer Schlüssel kommt dazu',
             body: 'Jeder weitere Schlüssel muss angelernt werden, bevor er den Motor startet.',
-            hint: TRANSPONDER_HINT,
+            hint: hinweisMitFoto(TRANSPONDER_HINT, fotos),
           },
           {
             title: 'Die Funktasten reagieren nicht mehr',

@@ -1,5 +1,6 @@
 import type { BusinessRecord } from '@/lib/types';
 import type { CollectionName, Collections } from '../adapter';
+import type { Bildstellenfotos } from '@/lib/types';
 
 import { settings } from './settings';
 import { carKeyServices, pricingGroups, pricingRules } from './pricing';
@@ -22,6 +23,11 @@ import { systemerklaerungen } from './systemerklaerungen';
 
 function records(): BusinessRecord[] {
   return [];
+}
+
+/** Bildstellen (FA-INHALT-04): ohne Datenbank kein Foto, jede Stelle zeigt ihre Zeichnung. */
+function bildstellen(): Bildstellenfotos {
+  return {};
 }
 
 /**
@@ -53,6 +59,7 @@ export const defaults: { [K in CollectionName]: () => Collections[K] } = {
   bksPz88,
   abusMagtec,
   systemerklaerungen,
+  bildstellen,
 };
 
 export { codeLineFamilies } from './code-lines';

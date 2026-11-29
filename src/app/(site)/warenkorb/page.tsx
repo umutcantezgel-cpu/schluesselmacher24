@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getAbusMagtec, getBksPz88, getCodeLines, getCollection, getSettings } from '@/lib/data';
+import { getAbusMagtec, getBildstellen, getBksPz88, getCodeLines, getCollection, getSettings } from '@/lib/data';
+import { fotosFuer } from '@/components/ui/bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -27,14 +28,17 @@ const WEITERE_SEITEN = [
 export default async function WarenkorbPage() {
   // Die Positionen liegen im Browser; hier kommen nur die Stammdaten dazu,
   // damit im Warenkorb dieselben Preise wie beim Absenden gelten.
-  const [settings, codeLines, standardArticles, catalog, pz88, magtec] = await Promise.all([
+  const [settings, codeLines, standardArticles, catalog, pz88, magtec, bildstellen] = await Promise.all([
     getSettings(),
     getCodeLines(false),
     getCollection('standardArticles'),
     getCollection('cylinderCatalog'),
     getBksPz88(),
     getAbusMagtec(),
+    getBildstellen(),
   ]);
+  // Nur die Fotos der Positionen ohne eigenes Produktbild (FA-INHALT-04), nicht alle Bildstellen.
+  const fotos = fotosFuer(bildstellen, ['warenkorb-gleichschliessend', 'bks-pz-88-produkt', 'abus-magtec-produkt']);
 
   return (
     <>
@@ -57,6 +61,7 @@ export default async function WarenkorbPage() {
             pz88={pz88}
             magtec={magtec}
             werkstatt={werkstattAngaben(settings.company)}
+            bildstellen={fotos}
           />
 
           {/* Mobil Abstand von 64 px zur Summe; unten Platz für die Leiste „Gesamtbetrag · Zur Kasse“ (nur mit Positionen). */}

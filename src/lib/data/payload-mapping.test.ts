@@ -362,7 +362,8 @@ describe('Übersetzung Payload ↔ Seite', () => {
         motiv: 'Werkstatt',
         bild: {
           id: 4,
-          alt: '',
+          // Seit FA-INHALT-04 erscheint ein Foto nur mit Alternativtext aus der Medienablage (medien.test.ts).
+          alt: 'Werkstatt von außen',
           url: 'https://schluesselmacher24.de/api/medien/file/werkstatt.jpg?prefix=medien',
           sizes: { mittel: { url: 'https://schluesselmacher24.de/api/medien/file/werkstatt-960x540.jpg?prefix=medien', width: 960, height: 540 } },
           updatedAt: STAND,
@@ -371,7 +372,7 @@ describe('Übersetzung Payload ↔ Seite', () => {
       },
       'Fallback',
     );
-    expect(slot.bild).toEqual({ url: '/api/medien/file/werkstatt-960x540.jpg', alt: 'Werkstatt', width: 960, height: 540 });
+    expect(slot.bild).toEqual({ url: '/api/medien/file/werkstatt-960x540.jpg', alt: 'Werkstatt von außen', width: 960, height: 540 });
   });
 
   it('Standardinhalt ist vollständig übersetzbar', () => {
@@ -412,7 +413,7 @@ describe('Shop-Grundlage (FA-SHOP-01)', () => {
     const hersteller = { id: 'test-hersteller', slug: 'test-hersteller', name: 'Testhersteller', einsatz: 'Möbelschlösser', angeboten: true, reihenfolge: 10 };
     const daten = m.herstellerZuPayload(hersteller);
     expect(m.herstellerZuSeite(gespeichert(daten, 1) as never)).toEqual(hersteller);
-    const logo = { id: 7, url: '/api/medien/file/logo.png', alt: '', width: 200, height: 200 };
+    const logo = { id: 7, url: '/api/medien/file/logo.png', alt: 'Logo des Testherstellers', width: 200, height: 200 };
     const ohne = m.herstellerZuSeite(gespeichert({ ...daten, logo: { bild: logo, freigabe: false } }, 1) as never);
     expect(ohne.logo).toBeUndefined();
     const mit = m.herstellerZuSeite(gespeichert({ ...daten, logo: { bild: logo, freigabe: true } }, 1) as never);
@@ -591,12 +592,13 @@ describe('Gehäuse, Ersatzteile und Umbau-Beispiele (FA-SHOP-02)', () => {
   });
 
   it('Umbau-Beispiel nur mit Freigabe und beiden Fotos samt Beschriftung', () => {
-    const foto = (id: number, name: string) => ({ id, url: `/api/medien/file/${name}.jpg`, alt: '', width: 800, height: 600 });
+    // Alternativtext aus der Medienablage (seit FA-INHALT-04 Bedingung für jedes Foto auf der Seite).
+    const foto = (id: number, name: string, alt: string) => ({ id, url: `/api/medien/file/${name}.jpg`, alt, width: 800, height: 600 });
     const doc = {
       id: 5,
       titel: 'Funkschlüssel in Klappschlüssel',
-      vorher: { bild: foto(1, 'vorher'), beschriftung: 'Vorher: altes Gehäuse' },
-      nachher: { bild: foto(2, 'nachher'), beschriftung: 'Nachher: Klappschlüssel' },
+      vorher: { bild: foto(1, 'vorher', 'Vorher: altes Gehäuse'), beschriftung: 'Vorher: altes Gehäuse' },
+      nachher: { bild: foto(2, 'nachher', 'Nachher: Klappschlüssel'), beschriftung: 'Nachher: Klappschlüssel' },
       marke: 'Testmarke',
       reihe: { id: 21, kennung: 'testmarke-alpha' },
       schluesselart: 'funk',
@@ -722,13 +724,13 @@ describe('Varianten an Standardartikeln (B28-SHOP-01)', () => {
         { id: 'z3', wert1: 'DIN rechts', wert2: '55 mm', preis: null, verfuegbarkeit: 'lieferbar' },
         { id: 'z4', wert1: 'DIN rechts', wert2: '75 mm', preis: 10, verfuegbarkeit: 'lieferbar' },
         { id: 'z5', wert1: 'DIN rechts', wert2: '65 mm', preis: null, verfuegbarkeit: 'auf-anfrage' },
-        { id: 'z6', wert1: 'DIN links', wert2: '65 mm', preis: 11, verfuegbarkeit: 'lieferbar', bild: { id: 3, url: '/api/medien/file/t.jpg', alt: '', width: 800, height: 800 }, maxMenge: 4 },
+        { id: 'z6', wert1: 'DIN links', wert2: '65 mm', preis: 11, verfuegbarkeit: 'lieferbar', bild: { id: 3, url: '/api/medien/file/t.jpg', alt: 'Zylinder DIN links, 65 mm', width: 800, height: 800 }, maxMenge: 4 },
       ],
     };
     const seite = m.standardartikelZuSeite(gespeichert(daten, 1) as never);
     expect(seite.varianten?.map((v) => v.id)).toEqual(['z1', 'z5', 'z6']);
     expect(seite.varianten?.[1]).toEqual({ id: 'z5', werte: ['DIN rechts', '65 mm'], priceCents: 0, availability: 'auf-anfrage' });
-    expect(seite.varianten?.[2]).toMatchObject({ maxQty: 4, bild: { url: '/api/medien/file/t.jpg', alt: `${article.name}: DIN links, 65 mm` } });
+    expect(seite.varianten?.[2]).toMatchObject({ maxQty: 4, bild: { url: '/api/medien/file/t.jpg', alt: 'Zylinder DIN links, 65 mm' } });
     // Unvollständige Merkmale (Entwurf vor der Prüfung): keine Varianten statt halber Angaben.
     const halb = { ...daten, variantenMerkmale: [...merkmale, { name: 'Farbe', werte: [] }] };
     expect(m.standardartikelZuSeite(gespeichert(halb, 1) as never).varianten).toBeUndefined();

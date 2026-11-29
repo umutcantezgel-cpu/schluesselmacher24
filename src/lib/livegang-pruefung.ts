@@ -599,6 +599,7 @@ export const NICHT_GEPRUEFT: Readonly<Record<string, string>> = {
   'webhook-ereignisse': 'Technische Ereignisse der Zahlungsanbindung.',
   orte: 'Amtlicher Ortsstamm: nur über den Import gepflegt, im Admin nur lesbar, ohne eigene Seiten.',
   sperrtage: 'Interner Grund einer Terminsperre; Kunden sehen ihn nicht.',
+  bildstellen: 'Nur die Zuordnung von Bildstelle und Foto aus den Medien, kein eigener Text (FA-INHALT-04).',
 };
 
 /**

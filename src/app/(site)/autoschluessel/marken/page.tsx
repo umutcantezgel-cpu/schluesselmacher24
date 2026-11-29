@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
+import { getBildstellen, getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { kontakt } from '@/lib/rechtliches/firma';
@@ -50,12 +51,13 @@ function keyKindsOfMake(make: VehicleMake): KeyKind[] {
 }
 
 export default async function MarkenPage() {
-  const [page, makes, rubrik, katalog, settings] = await Promise.all([
+  const [page, makes, rubrik, katalog, settings, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getVehicleMakes(),
     getRubrik('schluesselfinder'),
     getFahrzeugkatalog(),
     getSettings(),
+    getBildstellen(),
   ]);
   // Alle Automarken des Katalogs von A bis Z (A-047): mit Markenseite dorthin, sonst in die Anfrage.
   // Es entstehen keine neuen Seiten (R2).
@@ -118,18 +120,22 @@ export default async function MarkenPage() {
               <span className="text-small font-semibold text-foreground">
                 Erklärung der Schlüsselarten
               </span>
-              <InfoTip hint={KEY_KIND_HINT} />
+              <InfoTip hint={hinweisMitFoto(KEY_KIND_HINT, fotos)} />
             </div>
           </div>
 
           <div className="lg:col-span-5">
             <ImagePlaceholder
-              slot={{
-                motif: 'Werkstattfoto: Schlüsselrohlinge verschiedener Fahrzeugmarken sortiert im Regal',
-                ratio: '4/3',
-                note: 'Eigene Aufnahme. Keine Herstellerlogos im Bild.',
-                visual: { generator: 'schluessel', params: { typ: 'transponder', anzahl: 3 } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'autoschluessel-marken',
+                  motif: 'Werkstattfoto: Schlüsselrohlinge verschiedener Fahrzeugmarken sortiert im Regal',
+                  ratio: '4/3',
+                  note: 'Eigene Aufnahme. Keine Herstellerlogos im Bild.',
+                  visual: { generator: 'schluessel', params: { typ: 'transponder', anzahl: 3 } },
+                },
+                fotos,
+              )}
             />
           </div>
         </div>

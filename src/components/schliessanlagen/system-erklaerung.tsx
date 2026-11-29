@@ -7,6 +7,7 @@ import {
   type SchliesssystemKennung,
   type SchliesssystemText,
 } from '@/lib/data/systemerklaerungen';
+import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { InfoTip } from '@/components/ui/info-tip';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
@@ -35,8 +36,12 @@ export interface LockSystemEntry extends LockSystemExplainer {
 /** Feste Teile eines Systems: Kürzel und Zeichnungen hängen am Schließplan-Generator und am Konfigurator. */
 interface SystemTeile {
   short: string;
+  /**
+   * Zeichnung der Erklärung. Auf der Seite steht nur die der erweiterbaren Anlage (`ErweiterbareAnlage`); die
+   * vier Schließsysteme zeigt der interaktive Plan. Deshalb hat nur sie eine Bildstelle (FA-INHALT-04).
+   */
   figure: ImageSlot;
-  /** Zeichnung im Infokasten. */
+  /** Zeichnung im Infokasten; Foto über das Global „Bildstellen“ (FA-INHALT-04). */
   infoFigure: ImageSlot;
 }
 
@@ -48,6 +53,7 @@ const SYSTEM_TEILE: Record<SchliesssystemKennung, SystemTeile> = {
   gleichschliessung: {
     short: '',
     infoFigure: {
+      stelle: 'schliessanlagen-info-gleichschliessung',
       motif: 'Schemazeichnung Gleichschließung: ein Schlüssel, Linien zu allen Türen',
       ratio: '4/3',
     },
@@ -61,6 +67,7 @@ const SYSTEM_TEILE: Record<SchliesssystemKennung, SystemTeile> = {
   z: {
     short: 'Z',
     infoFigure: {
+      stelle: 'schliessanlagen-info-z',
       motif: 'Schemazeichnung Zentralschlossanlage: drei Wohnungsschlüssel, alle öffnen die Haustür',
       ratio: '4/3',
     },
@@ -74,6 +81,7 @@ const SYSTEM_TEILE: Record<SchliesssystemKennung, SystemTeile> = {
   hs: {
     short: 'HS',
     infoFigure: {
+      stelle: 'schliessanlagen-info-hs',
       motif: 'Schemazeichnung Hauptschlüsselanlage: Hauptschlüssel über drei Abteilungsschlüsseln',
       ratio: '4/3',
     },
@@ -87,6 +95,7 @@ const SYSTEM_TEILE: Record<SchliesssystemKennung, SystemTeile> = {
   ghs: {
     short: 'GHS',
     infoFigure: {
+      stelle: 'schliessanlagen-info-ghs',
       motif: 'Schemazeichnung Generalhauptschlüsselanlage: drei Ebenen als Baumstruktur',
       ratio: '4/3',
     },
@@ -100,10 +109,12 @@ const SYSTEM_TEILE: Record<SchliesssystemKennung, SystemTeile> = {
   erweiterbar: {
     short: '',
     infoFigure: {
+      stelle: 'schliessanlagen-info-erweiterbar',
       motif: 'Schemazeichnung erweiterbare Anlage: belegte und freie Plätze im Schließplan',
       ratio: '4/3',
     },
     figure: {
+      stelle: 'schliessanlagen-erweiterbar',
       motif: 'Schemazeichnung erweiterbare Anlage: Schließplan-Raster mit belegten und freien Feldern',
       ratio: '4/3',
       visual: { generator: 'schliessplan', params: { system: 'generalhaupt', gruppen: 2, tueren: 6, reserve: 2 } },
@@ -114,11 +125,16 @@ const SYSTEM_TEILE: Record<SchliesssystemKennung, SystemTeile> = {
 
 /**
  * Die Systeme mit den Texten aus der Datenschicht (`getSystemerklaerungen`) und den festen Teilen aus
- * dem Code. Fehlt ein Text, gilt der Standardtext.
+ * dem Code. Fehlt ein Text, gilt der Standardtext. Mit `fotos` (Global „Bildstellen“, FA-INHALT-04) stehen
+ * eigene Fotos statt der Zeichnungen; ohne Foto bleibt die Zeichnung.
  */
-export function schliesssystemeMit(texte: readonly SchliesssystemText[]): LockSystemEntry[] {
+export function schliesssystemeMit(texte: readonly SchliesssystemText[], fotos?: Bildstellenfotos): LockSystemEntry[] {
   return mitTexten(SCHLIESSSYSTEM_KENNUNGEN, SYSTEM_TEILE, texte, standardtexte().schliesssysteme).map(
-    ({ infoFigure, info, ...eintrag }) => ({ ...eintrag, info: { ...info, figure: infoFigure } }),
+    ({ infoFigure, info, figure, ...eintrag }) => ({
+      ...eintrag,
+      figure: mitFoto(figure, fotos),
+      info: { ...info, figure: mitFoto(infoFigure, fotos) },
+    }),
   );
 }
 

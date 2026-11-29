@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { Bildstellenfotos } from '@/components/ui/bildstelle';
 import type { Erklaertexte } from '@/lib/data/systemerklaerungen';
 
 /*
@@ -15,11 +16,13 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { texte: Erklaertexte | null } = { texte: null };
+const zustand: { texte: Erklaertexte | null; fotos: Bildstellenfotos } = { texte: null, fotos: {} };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   return {
+    // Bildstellen (FA-INHALT-04): ohne Eintrag keine Fotos, jede Stelle zeigt ihre Zeichnung.
+    getBildstellen: async () => zustand.fotos,
     getRubrik: async () => null,
     getPageContent: async () => null,
     getCodeLines: async () => [],
@@ -37,6 +40,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, 
 
 beforeEach(() => {
   zustand.texte = null;
+  zustand.fotos = {};
 });
 
 describe('/schliessanlagen: Erklärtexte aus der Datenschicht', () => {
@@ -67,5 +71,27 @@ describe('/schliessanlagen: Erklärtexte aus der Datenschicht', () => {
     expect(t).not.toContain(standard.find((s) => s.id === 'gleichschliessung')!.explanation);
     expect(t).not.toContain(standard.find((s) => s.id === 'erweiterbar')!.explanation);
     expect(t).toContain(standard.find((s) => s.id === 'erweiterbar')!.typicalFor);
+  });
+});
+
+describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04)', () => {
+  const foto = (datei: string, alt: string) => ({ url: `/api/medien/file/${datei}`, alt, width: 960, height: 720 });
+
+  it('ohne Eintrag zeigt die Seite die Zeichnungen und kein Foto', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    expect(html).not.toContain('/api/medien/file/');
+  });
+
+  it('ein zugeordnetes Foto ersetzt die Zeichnung an seiner Stelle; das Kopfbild lädt vorrangig', async () => {
+    zustand.fotos = {
+      'schliessanlagen-kopf': foto('test-kopf.png', 'Erfundenes Testbild Kopf'),
+      'schliessanlagen-erweiterbar': foto('test-reserve.png', 'Erfundenes Testbild Reserve'),
+      'schliessanlagen-gleichschliessung': foto('test-gleich.png', 'Erfundenes Testbild Gleichschließung'),
+    };
+    const html = renderToStaticMarkup(await Seite());
+    expect(html).toMatch(/<img alt="Erfundenes Testbild Kopf" fetchPriority="high" loading="eager"/);
+    expect(html).toMatch(/<img alt="Erfundenes Testbild Reserve" loading="lazy"/);
+    expect(html).toMatch(/<img alt="Erfundenes Testbild Gleichschließung" loading="lazy"/);
+    expect(html.match(/<img /g)).toHaveLength(3);
   });
 });

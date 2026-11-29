@@ -14,7 +14,9 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock('@/lib/data', async () => ({ getPageContent: async () => null }));
+// Bildstellen (FA-INHALT-04): ohne Eintrag keine Fotos; ein Test ordnet erfundene Testbilder zu.
+const bildstellen: { fotos: Record<string, { url: string; alt: string }> } = { fotos: {} };
+vi.mock('@/lib/data', async () => ({ getPageContent: async () => null, getBildstellen: async () => bildstellen.fotos }));
 
 const { ZUTRITT_OBJEKTE } = await import('@/components/zutritt/objekte');
 const { QUELLEN, TOR_HINWEIS } = await import('@/components/zutritt/systeme');
@@ -206,4 +208,22 @@ describe('Sitemap: Objektseiten (B28-OBJEKT-02)', () => {
     for (const objekt of ZUTRITT_OBJEKTE) expect(pfade.filter((p) => p === objekt.href), objekt.href).toHaveLength(1);
     vi.unstubAllEnvs();
   }, 30_000);
+});
+
+describe('Objektseiten: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04)', () => {
+  it('ohne Eintrag die Zeichnungen; mit Eintrag das Foto an Bereich und Planung, nur auf der eigenen Seite', async () => {
+    expect(renderToStaticMarkup(await SEITEN.hotels.default())).not.toContain('/api/medien/file/');
+    bildstellen.fotos = {
+      'zutritt-hotels': { url: '/api/medien/file/test-flur.png', alt: 'Erfundenes Testbild Flur' },
+      'zutritt-hotels-rezeption': { url: '/api/medien/file/test-rezeption.png', alt: 'Erfundenes Testbild Rezeption' },
+    };
+    try {
+      const hotels = renderToStaticMarkup(await SEITEN.hotels.default());
+      expect(hotels).toContain('alt="Erfundenes Testbild Flur"');
+      expect(hotels).toContain('alt="Erfundenes Testbild Rezeption"');
+      expect(renderToStaticMarkup(await SEITEN['klinik-und-pflege'].default())).not.toContain('/api/medien/file/');
+    } finally {
+      bildstellen.fotos = {};
+    }
+  });
 });

@@ -37,6 +37,7 @@ import { istEinsendung } from '../einsenden/vorgang';
 import { STANDARD_VARIANTEN, istVariantenKennung, variantenAus } from '../versand/varianten';
 import { rabattAusPreis, staffelPreis } from '../staffel';
 import { TEILEARTEN_MIT_MARKE } from './fahrzeugteile';
+import { medienFuerSeite } from './medien';
 import { istTutorialOrt } from '../tutorials/orte';
 import { istYoutubeKennung } from '../tutorials/youtube';
 import type {
@@ -110,44 +111,18 @@ type BildGruppe = {
   hinweis?: string | null;
 } | null | undefined;
 
-/** Payload liefert Bildverweise je nach Tiefe als Zahl oder als Dokument. */
-const MEDIEN_PFAD = '/api/medien/file/';
-
 /**
- * Pfad eines Fotos für next/image — immer relativ und nur unter
- * /api/medien/file/. Payload liefert mit gesetzter `serverURL` (Produktion)
- * absolute Adressen, das Ablage-Plugin hängt `?prefix=…` an. Next.js lehnt
- * Suchparameter bei lokalen Bildern ohne Freigabe ab, und fremde Hosts sind
- * nicht freigegeben. Ohne `prefix` findet die Auslieferung die Datei über
- * ihren Namen (@payloadcms/plugin-cloud-storage, getFilePrefix).
+ * Payload liefert Bildverweise je nach Tiefe als Zahl oder als Dokument. Ob und wie ein Foto auf der
+ * Seite erscheint, entscheidet `medienFuerSeite` (./medien.ts): nur mit Alternativtext, nur unter
+ * /api/medien/file/ (FA-INHALT-04). Der Alternativtext kommt immer aus der Medienablage.
  */
-export function medienPfad(url: string | null | undefined): string | undefined {
-  if (!url) return undefined;
-  try {
-    const { pathname } = new URL(url, 'http://x');
-    return pathname.startsWith(MEDIEN_PFAD) ? pathname : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function medienBild(bild: number | Medien | null | undefined, motiv: string): MediaImage | undefined {
-  if (!bild || typeof bild === 'number') return undefined;
-  const url = medienPfad(bild.sizes?.mittel?.url ?? bild.url);
-  if (!url) return undefined;
-  return {
-    url,
-    alt: bild.alt || motiv,
-    width: bild.sizes?.mittel?.width ?? bild.width ?? undefined,
-    height: bild.sizes?.mittel?.height ?? bild.height ?? undefined,
-  };
-}
+export { medienPfad } from './medien';
 
 export function bildZuSeite(gruppe: BildGruppe, fallbackMotiv: string, fallbackFormat: ImageSlot['ratio'] = '16/9'): ImageSlot {
   const motif = gruppe?.motiv || fallbackMotiv;
   const slot: ImageSlot = { motif, ratio: gruppe?.format || fallbackFormat };
   if (gruppe?.hinweis) slot.note = gruppe.hinweis;
-  const bild = medienBild(gruppe?.bild, motif);
+  const bild = medienFuerSeite(gruppe?.bild);
   if (bild) slot.bild = bild;
   return slot;
 }
@@ -355,7 +330,7 @@ export function codeLineZuSeite(doc: Produkte): CodeLine {
   const deliveryTime = optText(doc.lieferzeit);
   if (deliveryTime) line.deliveryTime = deliveryTime;
   const gallery = (doc.weitereBilder ?? [])
-    .map((bild) => medienBild(bild, doc.name))
+    .map((bild) => medienFuerSeite(bild))
     .filter((bild): bild is MediaImage => Boolean(bild));
   if (gallery.length) line.gallery = gallery;
   Object.assign(line, shop.extra);
@@ -432,7 +407,7 @@ export function standardartikelZuSeite(doc: Produkte): StandardArticle {
     shippingClass: doc.versandklasse,
     image: bildZuSeite(doc.produktbild, doc.name, '1/1'),
     gallery: (doc.weitereBilder ?? [])
-      .map((bild) => medienBild(bild, doc.name))
+      .map((bild) => medienFuerSeite(bild))
       .filter((bild): bild is MediaImage => Boolean(bild)),
     tags: doc.schlagworte ?? [],
     seo,
@@ -483,7 +458,7 @@ export function artikelVariantenZuSeite(doc: Produkte): Pick<StandardArticle, 'm
       variante.bulkPrices = staffeln.map((s) => ({ minQty: s.abMenge, priceCents: staffelPreis(priceCents, s.rabattProzent) }));
     }
     if (availability) variante.availability = availability;
-    const bild = medienBild(zeile.bild, `${doc.name}: ${werte.join(', ')}`);
+    const bild = medienFuerSeite(zeile.bild);
     if (bild) variante.bild = bild;
     if (typeof zeile.maxMenge === 'number' && zeile.maxMenge >= 1) variante.maxQty = zeile.maxMenge;
     varianten.push(variante);
@@ -618,7 +593,7 @@ export function bauformZuPayload(bauform: GehaeuseBauform): RequiredDataFromColl
 function vergleichsbildZuSeite(gruppe: UmbauBeispiele['vorher'] | null | undefined): VergleichsBild | undefined {
   const beschriftung = gruppe?.beschriftung?.trim();
   if (!beschriftung) return undefined;
-  const bild = medienBild(gruppe?.bild, beschriftung);
+  const bild = medienFuerSeite(gruppe?.bild);
   return bild ? { ...bild, beschriftung } : undefined;
 }
 
@@ -757,6 +732,9 @@ export function fahrzeugmarkeZuSeite(doc: Fahrzeugmarken, gruppen?: Map<number, 
       if (m.einleitung) model.intro = m.einleitung;
       const seo = modellSeoZuSeite(m.seo);
       if (seo) model.seo = seo;
+      // Foto der Modellseite (FA-INHALT-04): nur mit Freigabe, sonst die Zeichnung.
+      const bild = medienFuerSeite(m.bild);
+      if (bild) model.bild = bild;
       return model;
     }),
   };
@@ -977,7 +955,7 @@ export function herstellerZuSeite(doc: Hersteller): ShopHersteller {
   // Bereiche (FA-SHOP-04) nur, wenn welche gepflegt sind; ohne Bereich erscheint der Hersteller nur auf der Startseite.
   if (doc.bereiche?.length) hersteller.bereiche = doc.bereiche.map((b) => ({ art: b.art, einsatz: b.einsatz }));
   if (doc.logo?.freigabe) {
-    const bild = medienBild(doc.logo.bild, `Logo ${doc.name}`);
+    const bild = medienFuerSeite(doc.logo.bild);
     if (bild) hersteller.logo = { motif: `Logo ${doc.name}`, ratio: '1/1', bild };
   }
   return hersteller;
@@ -2154,7 +2132,7 @@ function videoZuSeite(video: Tutorials['video']): TutorialVideo | undefined {
   if (video.dauer) ergebnis.duration = video.dauer;
   if (video.datum) ergebnis.date = video.datum.slice(0, 10);
   if (video.transkript) ergebnis.transcript = video.transkript;
-  const vorschaubild = medienBild(video.vorschaubild, video.titel || 'Vorschaubild des Videos');
+  const vorschaubild = medienFuerSeite(video.vorschaubild);
   if (vorschaubild) ergebnis.thumbnail = vorschaubild;
   return ergebnis;
 }

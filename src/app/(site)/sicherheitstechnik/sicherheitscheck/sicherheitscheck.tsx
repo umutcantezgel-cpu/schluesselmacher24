@@ -9,6 +9,7 @@ import type { InfoHint, SummarySection, UploadRef } from '@/lib/types';
 import { aktionMelden } from '@/lib/statistik';
 import { Alert } from '@/components/ui/alert';
 import { InfoTip } from '@/components/ui/info-tip';
+import { hinweisMitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { Field } from '@/components/forms/field';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
@@ -183,6 +184,7 @@ const HINT_WINDOWS: InfoHint = {
     + 'Aufstiegshilfen erreicht werden können — typischerweise im Erdgeschoss, über Anbauten, '
     + 'Balkone, Mülltonnen oder Garagendächer.',
   figure: {
+    stelle: 'sicherheitscheck-oeffnungen',
     motif: 'Messzeichnung: Gebäudeschnitt mit markierten, leicht erreichbaren Öffnungen',
     ratio: '4/3',
   },
@@ -431,9 +433,11 @@ export interface SicherheitscheckProps {
   retention: { floorPlans: number; objectPhotos: number };
   /** Telefon und Erreichbarkeit aus den Einstellungen, für die Hilfe an kritischen Stellen (FA-QA-02). */
   hilfe?: HilfeKontakt;
+  /** Eigenes Foto für den Infokasten „leicht erreichbar“ (Global „Bildstellen“, FA-INHALT-04). */
+  bildstellen?: Bildstellenfotos;
 }
 
-export function Sicherheitscheck({ retention, hilfe }: SicherheitscheckProps) {
+export function Sicherheitscheck({ retention, hilfe, bildstellen }: SicherheitscheckProps) {
   const [objectPhotos, setObjectPhotos] = useState<PickedFile[]>([]);
   const [floorPlans, setFloorPlans] = useState<PickedFile[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -725,7 +729,7 @@ export function Sicherheitscheck({ retention, hilfe }: SicherheitscheckProps) {
           <Field
             label="Leicht erreichbare Fenster und Balkontüren"
             hint="Eine Schätzung genügt. Null ist möglich."
-            info={HINT_WINDOWS}
+            info={hinweisMitFoto(HINT_WINDOWS, bildstellen)}
           >
             {({ id }) => (
               <QuantityInput

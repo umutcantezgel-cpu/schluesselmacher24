@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCollection, getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getCollection, getPageContent, getSettings } from '@/lib/data';
+import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { PageHeader } from '@/components/layout/page-header';
@@ -26,9 +27,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SchliessanlagenKonfiguratorPage() {
-  const [page, catalog] = await Promise.all([
+  const [page, catalog, alleFotos] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
+    getBildstellen(),
+  ]);
+  // Nur die Fotos der vier Infokästen mit Zeichnung (FA-INHALT-04), nicht alle Bildstellen.
+  const fotos = fotosFuer(alleFotos, [
+    'schliessanlagen-schliessstellen',
+    'schliessanlagen-konfigurator-rechte',
+    'schliessanlagen-sicherungskarte',
+    'schliessanlagen-konfigurator-hauptschluessel',
   ]);
 
   // Bauformen kommen aus der Datenschicht — hier ohne Preisangaben.
@@ -71,6 +80,7 @@ export default async function SchliessanlagenKonfiguratorPage() {
           hilfe={hilfeAus(await getSettings())}
           doorTypes={doorTypes}
           measuringInfo={catalog.measuringInfo}
+          bildstellen={fotos}
         />
       </Section>
 

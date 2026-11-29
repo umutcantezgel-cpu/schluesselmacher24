@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { getBildstellen, getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -127,10 +128,11 @@ function istPlatzhalterAntwort(text: string): boolean {
 export default async function SchluesselNachVorlagePage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('schluessel-nach-vorlage');
-  const [page, settings, tutorials] = await Promise.all([
+  const [page, settings, tutorials, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getSettings(),
     tutorialVerweiseFuer('schluessel-nach-vorlage'),
+    getBildstellen(),
   ]);
 
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
@@ -419,11 +421,15 @@ export default async function SchluesselNachVorlagePage() {
 
           <div className="lg:col-span-5">
             <ImagePlaceholder
-              slot={{
-                motif: 'Werkstattfoto: mechanischer Fahrzeugschlüssel neben aufgeklapptem Schlüsselkopf mit Transponder',
-                ratio: '4/3',
-                note: 'Zeigt den Unterschied zwischen mechanischem Bart und Elektronik.',
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'vorlage-transponder',
+                  motif: 'Werkstattfoto: mechanischer Fahrzeugschlüssel neben aufgeklapptem Schlüsselkopf mit Transponder',
+                  ratio: '4/3',
+                  note: 'Zeigt den Unterschied zwischen mechanischem Bart und Elektronik.',
+                },
+                fotos,
+              )}
             />
           </div>
         </div>

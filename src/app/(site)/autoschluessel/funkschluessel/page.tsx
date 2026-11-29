@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatCents } from '@/lib/format';
@@ -27,6 +28,7 @@ const AUFBAU_HINT: InfoHint = {
     + 'Transponder für die Wegfahrsperre. Dazu kommt der mechanische Bart. Jedes dieser Teile kann '
     + 'einzeln ausfallen. Deshalb suchen wir erst die Ursache und tauschen dann.',
   figure: {
+    stelle: 'autoschluessel-funkschluessel-aufbau',
     motif: 'Explosionsdarstellung: geöffneter Funkschlüssel mit Gehäuse, Platine, Batterie und Bart',
     ratio: '3/2',
     note: 'Eigene Aufnahme aller Bauteile nebeneinander auf neutralem Grund.',
@@ -34,7 +36,7 @@ const AUFBAU_HINT: InfoHint = {
 };
 
 export default async function FunkschluesselPage() {
-  const [page, settings] = await Promise.all([getPageContent(ROUTE), getSettings()]);
+  const [page, settings, fotos] = await Promise.all([getPageContent(ROUTE), getSettings(), getBildstellen()]);
   const deposit = formatCents(settings.booking.depositCents);
 
   return (
@@ -53,11 +55,15 @@ export default async function FunkschluesselPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/funkschluessel', label: 'Funkschlüssel' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: geöffneter Funkschlüssel auf der Reparaturmatte mit Platine und Batterie',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme, Bauteile deutlich erkennbar.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-funkschluessel',
+          motif: 'Werkstattfoto: geöffneter Funkschlüssel auf der Reparaturmatte mit Platine und Batterie',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme, Bauteile deutlich erkennbar.',
+        },
+        fotos,
+      )}
       what={{
         title: 'Was wir machen',
         paragraphs: [
@@ -80,7 +86,7 @@ export default async function FunkschluesselPage() {
               'Oft ist die Batterie schwach oder eine Taste ausgeschlagen. Lässt nur die Reichweite '
               + 'nach, kann auch eine gelöste Lötstelle die Ursache sein. Das lässt sich in vielen '
               + 'Fällen ohne neuen Schlüssel beheben.',
-            hint: AUFBAU_HINT,
+            hint: hinweisMitFoto(AUFBAU_HINT, fotos),
           },
           {
             title: 'Das Gehäuse ist gebrochen',

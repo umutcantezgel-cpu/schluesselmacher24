@@ -43,6 +43,7 @@ import { SchluesselGrafik } from '@/components/visual/generators/schluessel';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
+import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 
 export interface WarenkorbAnsichtProps {
   shipping: ShippingOption[];
@@ -55,7 +56,12 @@ export interface WarenkorbAnsichtProps {
   magtec?: AbusMagtecDaten;
   /** Abholort bei der Versandart „Abholung“ — ohne gepflegten Standort entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
+  /** Eigene Fotos der Zusammenstellungen aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto das Fach-Icon. */
+  bildstellen?: Bildstellenfotos;
 }
+
+/** Vorschaubild einer Position: höchstens etwa 9rem breit, ab sm sichtbar. */
+const VORSCHAU_GROESSE = '9rem';
 
 /** Kennung der Versandart „Abholung im Fachbetrieb“ in den Einstellungen. */
 const ABHOLUNG = 'abholung';
@@ -125,7 +131,7 @@ function staffelHinweis(line: CodeLine): string | null {
   return `Einzelpreis ${formatCents(line.priceCents)} je Stück, ${stufen.join(', ')}.`;
 }
 
-export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt }: WarenkorbAnsichtProps) {
+export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt, bildstellen }: WarenkorbAnsichtProps) {
   const items = useCartStore((state) => state.items);
   const shippingOptionId = useCartStore((state) => state.shippingOptionId);
   const updateQty = useCartStore((state) => state.updateQty);
@@ -411,7 +417,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
               </li>
             ) : position.art === 'system' ? (
               <li key={position.item.uid} className="border-b border-border py-6">
-                <SystemPositionKarte position={position} onRemove={() => entfernen(position.item.uid)} />
+                <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={() => entfernen(position.item.uid)} />
               </li>
             ) : position.art === 'standard' ? (
               <li key={position.item.uid} className="border-b border-border py-6">
@@ -429,10 +435,15 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                 <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
                   <div className="hidden sm:col-span-2 sm:block">
                     <KompaktBild
-                      slot={{
-                        motif: 'Produktfoto: Satz gleichschließender Zylinder mit gemeinsamen Schlüsseln',
-                        ratio: '1/1',
-                      }}
+                      slot={mitFoto(
+                        {
+                          stelle: 'warenkorb-gleichschliessend',
+                          motif: 'Produktfoto: Satz gleichschließender Zylinder mit gemeinsamen Schlüsseln',
+                          ratio: '1/1',
+                        },
+                        bildstellen,
+                      )}
+                      sizes={VORSCHAU_GROESSE}
                     />
                   </div>
 
@@ -685,7 +696,15 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
  * Zylindern, Maßen, Herstellertypen und Schlüsseln. Stückzahl 1 für die ganze Zusammenstellung, wie beim
  * Zylinder-Konfigurator. Bezeichnung und Konfigurator kommen aus dem Profil des Systems.
  */
-function SystemPositionKarte({ position, onRemove }: { position: Extract<Position, { art: 'system' }>; onRemove: () => void }) {
+function SystemPositionKarte({
+  position,
+  bildstellen,
+  onRemove,
+}: {
+  position: Extract<Position, { art: 'system' }>;
+  bildstellen?: Bildstellenfotos;
+  onRemove: () => void;
+}) {
   const { item, profil, name, aufstellung, problem } = position;
   const weg = profil.position[item.bestellung.weg];
   const gruppen = item.bestellung.weg === 'sperr' ? item.bestellung.gruppen.length : 0;
@@ -693,7 +712,18 @@ function SystemPositionKarte({ position, onRemove }: { position: Extract<Positio
     <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
       <div className="hidden sm:col-span-2 sm:block">
         {/* Bildplatz mit Motivbeschreibung (R7): kein Foto, das ein echtes Produkt vortäuscht. */}
-        <KompaktBild slot={{ motif: `Produktfoto: ${name} Schließzylinder mit Schlüsseln`, ratio: '1/1' }} />
+        <KompaktBild
+          slot={mitFoto(
+            {
+              // Dasselbe Produktfoto wie auf der Seite des Systems (Global „Bildstellen“, FA-INHALT-04).
+              stelle: item.kind === 'bks-pz88' ? 'bks-pz-88-produkt' : 'abus-magtec-produkt',
+              motif: `Produktfoto: ${name} Schließzylinder mit Schlüsseln`,
+              ratio: '1/1',
+            },
+            bildstellen,
+          )}
+          sizes={VORSCHAU_GROESSE}
+        />
       </div>
 
       <div className="min-w-0 sm:col-span-7 sm:col-start-3">
@@ -781,7 +811,7 @@ function StandardPositionKarte({
       <div className="flex gap-4 sm:contents">
         {bild && (
           <div className="hidden sm:col-span-2 sm:block">
-            <KompaktBild slot={bild} />
+            <KompaktBild slot={bild} sizes={VORSCHAU_GROESSE} />
           </div>
         )}
 

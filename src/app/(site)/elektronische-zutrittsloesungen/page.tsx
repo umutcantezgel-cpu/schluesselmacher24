@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-import { getCollection, getHersteller, getKategorien, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { getBildstellen, getCollection, getHersteller, getKategorien, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { systemerklaerungen as standardtexte } from '@/lib/data/defaults/systemerklaerungen';
 import {
@@ -280,7 +281,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
   const bausteine = bausteineMit((await getSystemerklaerungen()).zutrittsbausteine);
   // Produkte mit Preisen (B28-SHOP-01): veröffentlichte Artikel der Shop-Kategorie; ohne Artikel kein Abschnitt.
   // Projekte bleiben Anfrage über den Konfigurator, ohne Gesamtpreis.
-  const [kategorien, alleArtikel] = await Promise.all([getKategorien(), getCollection('standardArticles')]);
+  const [kategorien, alleArtikel, fotos] = await Promise.all([getKategorien(), getCollection('standardArticles'), getBildstellen()]);
   const produkte = kategorieAbschnitt(kategorien, sortiereArtikel(alleArtikel), ZUTRITT_KATEGORIE);
   const sichtbareProdukte = produkte?.artikel.slice(0, PRODUKTE_MAX) ?? [];
   // Laufende Nummern: Mit dem Abschnitt der Produkte rücken die folgenden um eins nach.
@@ -362,14 +363,18 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
           <div className="lg:col-span-5">
             <ImagePlaceholder
-              slot={{
-                motif:
-                  'Werkstattfoto: digitaler Zylinder und Transponder neben dem ausgebauten '
-                  + 'mechanischen Zylinder',
-                ratio: '4/3',
-                note: 'Echtes Foto aus der eigenen Werkstatt. Kein Stockfoto, kein Herstellerbild.',
-                visual: { generator: 'zutritt-signal', params: { medium: 'karte' } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'zutritt-werkstatt',
+                  motif:
+                    'Werkstattfoto: digitaler Zylinder und Transponder neben dem ausgebauten '
+                    + 'mechanischen Zylinder',
+                  ratio: '4/3',
+                  note: 'Echtes Foto aus der eigenen Werkstatt. Kein Stockfoto, kein Herstellerbild.',
+                  visual: { generator: 'zutritt-signal', params: { medium: 'karte' } },
+                },
+                fotos,
+              )}
             />
           </div>
         </div>
@@ -499,7 +504,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
       <SystemeAbschnitt nummer={nr(2)} />
 
       {/* Beispiel Büro mit Haustür, Garage und Transponderverlust (Briefing S. 11) */}
-      <BueroBeispiel nummer={nr(3)} />
+      <BueroBeispiel nummer={nr(3)} fotos={fotos} />
 
       {/* Mechanisch oder elektronisch */}
       <Section id="mechanisch-oder-elektronisch">
@@ -616,14 +621,18 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <ImagePlaceholder
-              slot={{
-                motif:
-                  'Schemazeichnung: Türenübersicht eines Objekts mit Kennzeichnung elektronisch und '
-                  + 'mechanisch ausgestatteter Türen',
-                ratio: '3/2',
-                note: 'Technische Zeichnung, keine Fotomontage.',
-                visual: { generator: 'zutritt-signal', params: { medium: 'smartphone' } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'zutritt-tuerenuebersicht',
+                  motif:
+                    'Schemazeichnung: Türenübersicht eines Objekts mit Kennzeichnung elektronisch und '
+                    + 'mechanisch ausgestatteter Türen',
+                  ratio: '3/2',
+                  note: 'Technische Zeichnung, keine Fotomontage.',
+                  visual: { generator: 'zutritt-signal', params: { medium: 'smartphone' } },
+                },
+                fotos,
+              )}
             />
           </div>
         </div>

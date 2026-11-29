@@ -19,6 +19,8 @@ vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   const { sichtbareKategorien } = await import('@/lib/data/shop');
   return {
+    // Bildstellen (FA-INHALT-04): ohne Datenbank keine Fotos, jede Stelle zeigt ihre Zeichnung.
+    getBildstellen: async () => ({}),
     getRubrik: async () => null,
     getRubriken: async () => defaults.rubriken().map((r) => ({ ...r, status: 'live' as const })),
     getPageContent: async () => null,

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getAbusMagtec, getCollection, getPageContent } from '@/lib/data';
+import { getAbusMagtec, getBildstellen, getCollection, getPageContent } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { MAGTEC_SONDERANFRAGE } from '@/lib/abus-magtec/kern';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
@@ -33,6 +34,7 @@ import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
@@ -150,7 +152,12 @@ const SCHRITTE = [
 ];
 
 export default async function AbusMagtecSeite() {
-  const [page, daten, katalog] = await Promise.all([getPageContent(ROUTE), getAbusMagtec(), getCollection('cylinderCatalog')]);
+  const [page, daten, katalog, fotos] = await Promise.all([
+    getPageContent(ROUTE),
+    getAbusMagtec(),
+    getCollection('cylinderCatalog'),
+    getBildstellen(),
+  ]);
   const r = daten.regeln;
   const bestaetigt = preiseBestaetigt(daten);
   const faq = page?.faq.length ? page.faq : fragen(daten);
@@ -194,12 +201,16 @@ export default async function AbusMagtecSeite() {
         crumbs={crumbs}
         bereich="gleichschliessende-zylinder"
         visual={
-          <ImagePlaceholder
-            slot={{
-              motif: 'Messzeichnung Profilzylinder mit Außenmaß A und Innenmaß B',
-              ratio: '16/9',
-              visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 30, innen: 30 } },
-            }}
+          <KopfBildstelle
+            slot={mitFoto(
+              {
+                stelle: 'abus-magtec-kopf',
+                motif: 'Messzeichnung Profilzylinder mit Außenmaß A und Innenmaß B',
+                ratio: '16/9',
+                visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 30, innen: 30 } },
+              },
+              fotos,
+            )}
             frei
           />
         }
@@ -287,13 +298,17 @@ export default async function AbusMagtecSeite() {
           <div className="lg:col-span-7">
             {/* Bildplatz für ein echtes Foto (R7, MA-66/68): nur ein Herstellerfoto mit Nutzungsrechten; bis dahin eine Zeichnung. */}
             <ImagePlaceholder
-              slot={{
-                motif: 'Produktfoto ABUS Magtec.1500 Doppelzylinder mit Schlüssel, Seitenansicht',
-                ratio: '4/3',
-                note: 'Nur ein echtes ABUS-Foto mit Nutzungsrechten oder ein eigenes Foto des gelieferten Zylinders.',
-                // Bis zum Foto eine Maßzeichnung mit dem Grundmaß 30 / 30 mm des Preisrasters.
-                visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 30, innen: 30 } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'abus-magtec-produkt',
+                  motif: 'Produktfoto ABUS Magtec.1500 Doppelzylinder mit Schlüssel, Seitenansicht',
+                  ratio: '4/3',
+                  note: 'Nur ein echtes ABUS-Foto mit Nutzungsrechten oder ein eigenes Foto des gelieferten Zylinders.',
+                  // Bis zum Foto eine Maßzeichnung mit dem Grundmaß 30 / 30 mm des Preisrasters.
+                  visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 30, innen: 30 } },
+                },
+                fotos,
+              )}
             />
           </div>
         </div>

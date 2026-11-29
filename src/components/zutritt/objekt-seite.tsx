@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { OBJEKT, labelOf, zutrittAnfrageHref } from '@/lib/projektanfrage/zutritt';
 import type { PageContent } from '@/lib/types';
+import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -29,7 +30,18 @@ import { TOR_HINWEIS, WANDLESER_AUSSAGEN, systemHref, systemVon } from './system
 
 const HAUPTSEITE = { href: '/elektronische-zutrittsloesungen', label: 'Elektronische Zutrittslösungen' };
 
-export function ObjektSeite({ objekt, page }: { objekt: ZutrittObjekt; page?: PageContent | null }) {
+/**
+ * `fotos`: eigene Fotos aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto zeigt die Seite die Zeichnung.
+ */
+export function ObjektSeite({
+  objekt,
+  page,
+  fotos,
+}: {
+  objekt: ZutrittObjekt;
+  page?: PageContent | null;
+  fotos?: Bildstellenfotos;
+}) {
   const titel = page?.headline || objekt.titel;
   const lead = page?.subline || objekt.lead;
   const faq = page?.faq.length ? page.faq : objekt.fragen.map(({ question, answer }) => ({ question, answer }));
@@ -93,7 +105,7 @@ export function ObjektSeite({ objekt, page }: { objekt: ZutrittObjekt; page?: Pa
             )}
           </div>
           <div className="lg:col-span-5">
-            <ImagePlaceholder slot={objekt.bild} />
+            <ImagePlaceholder slot={mitFoto(objekt.bild, fotos)} />
           </div>
         </div>
       </Section>
@@ -160,7 +172,7 @@ export function ObjektSeite({ objekt, page }: { objekt: ZutrittObjekt; page?: Pa
                 </li>
               ))}
             </ul>
-            {objekt.planungBild && <ImagePlaceholder slot={objekt.planungBild} className="mt-8" />}
+            {objekt.planungBild && <ImagePlaceholder slot={mitFoto(objekt.planungBild, fotos)} className="mt-8" />}
           </div>
           <div className="lg:col-span-5">
             <div className="rounded-lg border border-border bg-surface p-5 sm:p-6">

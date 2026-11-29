@@ -24,6 +24,7 @@ import type {
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { Erklaertexte } from './systemerklaerungen';
+import type { Bildstellenfotos } from '@/lib/types';
 
 /**
  * Sammlungen, die im Backend gepflegt werden.
@@ -64,6 +65,8 @@ export interface Collections {
   abusMagtec: AbusMagtecDaten;
   /** Erklärtexte der Schließsysteme und Zutrittsbausteine (FA-INHALT-06), auch unvollständig gepflegt. */
   systemerklaerungen: Erklaertexte;
+  /** Fotos der fest gezeichneten Bildstellen (FA-INHALT-04), nur Stellen mit freigegebenem Foto. */
+  bildstellen: Bildstellenfotos;
 }
 
 export type CollectionName = keyof Collections;

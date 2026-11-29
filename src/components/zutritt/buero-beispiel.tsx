@@ -3,6 +3,7 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 
 import { AussagenListe, Herkunft } from './aussagen';
 import { BerechtigungsTabelle, type BerechtigungsSchema } from './berechtigungen';
@@ -71,7 +72,7 @@ const VERLUST_AUSSAGEN = [
   ...WANDLESER_AUSSAGEN.filter((a) => a.id === 'programmierung'),
 ];
 
-export function BueroBeispiel({ nummer }: { nummer: string }) {
+export function BueroBeispiel({ nummer, fotos }: { nummer: string; fotos?: Bildstellenfotos }) {
   return (
     <Section id="beispiel-buero" tone="muted" labelledBy="beispiel-buero-titel">
       <SectionHeading
@@ -149,12 +150,16 @@ export function BueroBeispiel({ nummer }: { nummer: string }) {
           </div>
           <div className="lg:col-span-6">
             <ImagePlaceholder
-              slot={{
-                motif: 'Schemazeichnung: Ablauf bei Transponderverlust vom Melden bis zur geänderten Berechtigung',
-                ratio: '16/9',
-                note: 'Technische Zeichnung, kein Foto.',
-                visual: { generator: 'ablauf', params: { schritte: VERLUST.map((s) => s.kurz).join('|') } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'zutritt-transponderverlust',
+                  motif: 'Schemazeichnung: Ablauf bei Transponderverlust vom Melden bis zur geänderten Berechtigung',
+                  ratio: '16/9',
+                  note: 'Technische Zeichnung, kein Foto.',
+                  visual: { generator: 'ablauf', params: { schritte: VERLUST.map((s) => s.kurz).join('|') } },
+                },
+                fotos,
+              )}
             />
             <p className="mt-6 font-mono text-caption uppercase tracking-label text-foreground-muted">Was der Hersteller dazu nennt</p>
             <AussagenListe aussagen={VERLUST_AUSSAGEN} className="mt-3" />

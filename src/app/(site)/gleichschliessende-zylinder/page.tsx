@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCodeLines, getCollection, getHersteller, getPageContent, getRubrik } from '@/lib/data';
+import { getBildstellen, getCodeLines, getCollection, getHersteller, getPageContent, getRubrik } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -16,6 +17,7 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { InfoTip } from '@/components/ui/info-tip';
 import { PageHeader } from '@/components/layout/page-header';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
@@ -113,7 +115,7 @@ const BAUFORM_ICONS: Partial<Record<string, typeof IconProfilzylinder>> = {
 export default async function CylinderOverviewPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('sperrschliessung');
-  const [page, catalog, codeLines, hersteller, tutorials, tutorialsMessen, tutorialsFunktion] = await Promise.all([
+  const [page, catalog, codeLines, hersteller, tutorials, tutorialsMessen, tutorialsFunktion, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
     getCodeLines(),
@@ -121,6 +123,7 @@ export default async function CylinderOverviewPage() {
     tutorialVerweiseFuer('gleichschliessende-zylinder'),
     tutorialVerweiseFuer('gleichschliessende-zylinder-messen'),
     tutorialVerweiseFuer('gleichschliessende-zylinder-funktion'),
+    getBildstellen(),
   ]);
   // Tutorial-Hinweise (FA-INHALT-01B) je beim passenden Abschnitt: Messen bei der Messhilfe, Funktion bei der Funktion, der Rest beim Grundprinzip.
   const [hinweiseMessen, hinweiseFunktion, hinweiseGrundprinzip] = verweiseNachAbschnitt(tutorials, tutorialsMessen, tutorialsFunktion);
@@ -181,12 +184,16 @@ export default async function CylinderOverviewPage() {
         bereich={ROUTE}
         /* Blickfang im Kopf (E4-L-23): die bemaßte Zeichnung des Profilzylinders, auf Papier ohne Rahmen. */
         visual={
-          <ImagePlaceholder
-            slot={{
-              motif: 'Messzeichnung Profilzylinder mit Maß A und Maß B',
-              ratio: '16/9',
-              visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 30, innen: 40 } },
-            }}
+          <KopfBildstelle
+            slot={mitFoto(
+              {
+                stelle: 'gleichschliessend-kopf',
+                motif: 'Messzeichnung Profilzylinder mit Maß A und Maß B',
+                ratio: '16/9',
+                visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 30, innen: 40 } },
+              },
+              fotos,
+            )}
             frei
           />
         }
@@ -306,12 +313,16 @@ export default async function CylinderOverviewPage() {
 
           <div className="lg:col-span-7">
             <ImagePlaceholder
-              slot={{
-                motif: 'Schemazeichnung: drei Türen mit Zylindern, ein gemeinsamer Schlüssel',
-                ratio: '3/2',
-                note: 'Einfache technische Zeichnung, beschriftet. Kein Stockfoto.',
-                visual: { generator: 'schliessplan', params: { system: 'gleichschliessung', tueren: 3 } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'gleichschliessend-schema',
+                  motif: 'Schemazeichnung: drei Türen mit Zylindern, ein gemeinsamer Schlüssel',
+                  ratio: '3/2',
+                  note: 'Einfache technische Zeichnung, beschriftet. Kein Stockfoto.',
+                  visual: { generator: 'schliessplan', params: { system: 'gleichschliessung', tueren: 3 } },
+                },
+                fotos,
+              )}
             />
 
             {/* Kür K-01 (B-25): Beim Scrollen fährt der Schlüssel ein, die Stifte richten sich an der Trennlinie aus.
@@ -320,11 +331,15 @@ export default async function CylinderOverviewPage() {
               <ImagePlaceholder
                 frei
                 ausschnitt={STIFTZUHALTUNG_AUSSCHNITT}
-                slot={{
-                  motif: 'Schnitt durch den Zylinder: der passende Schlüssel richtet die Stifte aus',
-                  ratio: '16/9',
-                  visual: { generator: 'stiftzuhaltung', params: { szene: 'scroll' } },
-                }}
+                slot={mitFoto(
+                  {
+                    stelle: 'gleichschliessend-stifte',
+                    motif: 'Schnitt durch den Zylinder: der passende Schlüssel richtet die Stifte aus',
+                    ratio: '16/9',
+                    visual: { generator: 'stiftzuhaltung', params: { szene: 'scroll' } },
+                  },
+                  fotos,
+                )}
               />
               <figcaption className="mt-2 px-5 font-mono text-caption uppercase tracking-label text-foreground-muted sm:px-0">
                 Im Zylinder: Der passende Schlüssel hebt jeden Stift bis an die Trennlinie

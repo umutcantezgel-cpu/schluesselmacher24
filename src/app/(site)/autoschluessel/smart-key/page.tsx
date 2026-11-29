@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatDuration } from '@/lib/format';
@@ -29,6 +30,7 @@ const KEYLESS_HINT: InfoHint = {
     + 'öffnen und starten, ohne den Schlüssel in die Hand zu nehmen. Welche Variante Ihr Fahrzeug '
     + 'hat, sehen wir an Ihren Schlüsselfotos und den Fahrzeugdaten.',
   figure: {
+    stelle: 'autoschluessel-smart-key-notschluessel',
     motif: 'Produktfoto: Smart Key mit herausgezogenem mechanischem Notschlüssel',
     ratio: '3/2',
   },
@@ -43,7 +45,7 @@ const NOTSCHLUESSEL_HINT: InfoHint = {
 };
 
 export default async function SmartKeyPage() {
-  const [page, settings] = await Promise.all([getPageContent(ROUTE), getSettings()]);
+  const [page, settings, fotos] = await Promise.all([getPageContent(ROUTE), getSettings(), getBildstellen()]);
   const leadDays = settings.booking.leadTimeDays;
   const slot = formatDuration(settings.booking.slotMinutes);
 
@@ -64,11 +66,15 @@ export default async function SmartKeyPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/smart-key', label: 'Smart Key' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: Smart Key neben Diagnosegerät während des Anlernvorgangs',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme, Display des Geräts ohne Fahrzeugdaten.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-smart-key',
+          motif: 'Werkstattfoto: Smart Key neben Diagnosegerät während des Anlernvorgangs',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme, Display des Geräts ohne Fahrzeugdaten.',
+        },
+        fotos,
+      )}
       what={{
         title: 'Was wir machen',
         paragraphs: [
@@ -91,7 +97,7 @@ export default async function SmartKeyPage() {
               'Solange ein Schlüssel funktioniert, ist das der am besten planbare Fall. Nach einem '
               + 'Fahrzeugkauf mit nur einem Schlüssel lohnt sich das besonders. Ersatz ist hier '
               + 'aufwendiger als bei mechanischen Schlüsseln.',
-            hint: KEYLESS_HINT,
+            hint: hinweisMitFoto(KEYLESS_HINT, fotos),
           },
           {
             title: 'Ein Smart Key ist verloren gegangen',

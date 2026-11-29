@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-import { getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { getBildstellen, getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { getNachweise } from '@/lib/data/nachweise';
 import { getRichtwerte } from '@/lib/data/richtwerte';
@@ -11,7 +12,7 @@ import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { cn } from '@/lib/cn';
 import type { AreaKey } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { TUER_SCHUTZ_AUSSCHNITT } from '@/components/visual/generators/tuer-schutz';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
@@ -133,12 +134,13 @@ const EXPERT_FAQ = [
 ];
 
 export default async function TuerUndSchliesstechnikPage() {
-  const [page, services, richtwerte, nachweise, rubrik] = await Promise.all([
+  const [page, services, richtwerte, nachweise, rubrik, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getServicePages(ROUTE),
     getRichtwerte(),
     getNachweise(),
     getRubrik('tuer-und-schliesstechnik'),
+    getBildstellen(),
   ]);
 
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
@@ -169,13 +171,17 @@ export default async function TuerUndSchliesstechnikPage() {
         bereich={ROUTE}
         /* Blickfang im Kopf (E4-L-23): die nummerierte Tür, auf Papier ohne Rahmen. */
         visual={
-          <ImagePlaceholder
-            slot={{
-              motif: 'Werkstattfoto: Detailaufnahme einer massiven Mehrfachverriegelung im Querschnitt, Schwenkriegel greift in Schließblech',
-              ratio: '4/3',
-              note: 'Hochauflösendes Detailfoto zur Verdeutlichung der mechanischen Präzision.',
-              visual: { generator: 'tuer-schutz', params: {} },
-            }}
+          <KopfBildstelle
+            slot={mitFoto(
+              {
+                stelle: 'tuer-schliesstechnik-kopf',
+                motif: 'Werkstattfoto: Detailaufnahme einer massiven Mehrfachverriegelung im Querschnitt, Schwenkriegel greift in Schließblech',
+                ratio: '4/3',
+                note: 'Hochauflösendes Detailfoto zur Verdeutlichung der mechanischen Präzision.',
+                visual: { generator: 'tuer-schutz', params: {} },
+              },
+              fotos,
+            )}
             ausschnitt={TUER_SCHUTZ_AUSSCHNITT}
             frei
           />

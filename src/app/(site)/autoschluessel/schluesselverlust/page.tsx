@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
 import { ON_SITE_HINT } from '@/components/autoschluessel/key-kinds';
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SchluesselverlustPage() {
-  const [page, settings] = await Promise.all([getPageContent(ROUTE), getSettings()]);
+  const [page, settings, fotos] = await Promise.all([getPageContent(ROUTE), getSettings(), getBildstellen()]);
 
   return (
     <LeistungsArtikel
@@ -48,11 +49,15 @@ export default async function SchluesselverlustPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/schluesselverlust', label: 'Schlüsselverlust' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: neuer Autoschlüssel auf der Werkbank, daneben der Fahrzeugschein',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme. Kennzeichen, Namen und Schlüsselnummern unkenntlich machen.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-schluesselverlust',
+          motif: 'Werkstattfoto: neuer Autoschlüssel auf der Werkbank, daneben der Fahrzeugschein',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme. Kennzeichen, Namen und Schlüsselnummern unkenntlich machen.',
+        },
+        fotos,
+      )}
       what={{
         title: 'Was wir machen',
         paragraphs: [

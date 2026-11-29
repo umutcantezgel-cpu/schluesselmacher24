@@ -38,6 +38,7 @@ import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { Vorgaenge } from '@/payload-types';
 import { erklaertexteMitStandard, type Erklaertexte } from './systemerklaerungen';
+import { bildstellenGeprueft, type Bildstellenfotos } from './bildstellen';
 
 export type { CollectionName, Collections, DataAdapter, VorgangsAenderung };
 
@@ -104,6 +105,24 @@ export async function getSystemerklaerungen(): Promise<Erklaertexte> {
       fehler instanceof Error ? fehler.message : String(fehler),
     );
     return erklaertexteMitStandard(null);
+  }
+}
+
+/**
+ * Fotos der fest gezeichneten Bildstellen (Paket FA-INHALT-04) aus dem Global „Bildstellen“: Schlüssel → Foto.
+ * Die Seiten reichen das Foto mit `mitFoto` an ihre Bildstelle. Ohne Datenbank, ohne Eintrag oder bei einem
+ * Lesefehler ist die Zuordnung leer, und jede Stelle zeigt ihre Zeichnung: Die Seite bricht nie.
+ * Im `try` steht nur das Lesen der Daten, keine Anfrage-Funktion von Next.js.
+ */
+export async function getBildstellen(): Promise<Bildstellenfotos> {
+  try {
+    return bildstellenGeprueft(await getCollection('bildstellen'));
+  } catch (fehler) {
+    console.warn(
+      'Bildstellen nicht lesbar, es gelten die Zeichnungen:',
+      fehler instanceof Error ? fehler.message : String(fehler),
+    );
+    return {};
   }
 }
 

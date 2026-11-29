@@ -7,6 +7,7 @@ import type { CollectionName, Collections, DataAdapter } from './adapter';
 import { defaults } from './defaults';
 import * as m from './payload-mapping';
 import { erklaertexteAusGlobal, type SystemerklaerungenDoc } from './systemerklaerungen';
+import { bildstellenAusGlobal, type BildstellenDoc } from './bildstellen';
 import { abusMagtecAusGlobal, bksPz88AusGlobal, type ZylindersystemeDoc } from './zylindersysteme';
 import type {
   AutoschluesselLeistungen,
@@ -176,6 +177,11 @@ export class PayloadAdapter implements DataAdapter {
       case 'systemerklaerungen': {
         const doc = await payload.findGlobal({ slug: 'systemerklaerungen', depth: 0, overrideAccess: true });
         return erklaertexteAusGlobal(doc as SystemerklaerungenDoc);
+      }
+      // Bildstellen (FA-INHALT-04): Global „Bildstellen“ mit den Fotos (depth 1); nur Fotos mit Freigabe.
+      case 'bildstellen': {
+        const doc = await payload.findGlobal({ slug: 'bildstellen', depth: 1, overrideAccess: true });
+        return bildstellenAusGlobal(doc as BildstellenDoc);
       }
     }
   }

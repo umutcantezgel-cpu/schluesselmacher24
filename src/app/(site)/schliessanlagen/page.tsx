@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ComponentType } from 'react';
 
-import { getCodeLines, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { getBildstellen, getCodeLines, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -14,6 +15,7 @@ import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { InfoTip } from '@/components/ui/info-tip';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
@@ -63,6 +65,7 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
         + 'sind zwei. Auch Briefkästen, Schränke, Schranken oder Vorhangschlösser zählen mit, '
         + 'wenn sie in die Anlage aufgenommen werden sollen.',
       figure: {
+        stelle: 'schliessanlagen-schliessstellen',
         motif: 'Schemazeichnung Grundriss mit markierten Schließstellen an Türen und Nebenstellen',
         ratio: '4/3',
       },
@@ -78,6 +81,7 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
         + 'Schlüssel. Ein Kreuz heißt, dass dieser Schlüssel diese Tür öffnet. Wir stimmen den Plan '
         + 'vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage der Anlage.',
       figure: {
+        stelle: 'schliessanlagen-schliessplan',
         motif: 'Schemazeichnung Schließplan: Raster aus Türen, Schlüsseln und Kreuzen',
         ratio: '16/9',
       },
@@ -93,6 +97,7 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
         + 'Nachweis vorlegt, kann weitere Schlüssel für die Anlage bestellen. Finden Sie die Karte '
         + 'nicht, sagen Sie uns das im Konfigurator. Wir prüfen dann, welche Wege es gibt.',
       figure: {
+        stelle: 'schliessanlagen-sicherungskarte',
         motif: 'Schemazeichnung Sicherungskarte mit Anlagennummer, neutral ohne Herstellerbezug',
         ratio: '3/2',
       },
@@ -267,14 +272,16 @@ const FALLBACK_FAQ = [
 export default async function SchliessanlagenPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('schliessanlage');
-  const [page, codeLines, tutorials, erklaertexte] = await Promise.all([
+  const [page, codeLines, tutorials, erklaertexte, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getCodeLines(),
     tutorialVerweiseFuer('schliessanlagen'),
     getSystemerklaerungen(),
+    getBildstellen(),
   ]);
   // Erklärtexte der Systeme aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
-  const systeme = schliesssystemeMit(erklaertexte.schliesssysteme);
+  // Eigene Fotos statt der Zeichnungen aus dem Global „Bildstellen“ (FA-INHALT-04).
+  const systeme = schliesssystemeMit(erklaertexte.schliesssysteme, fotos);
   // Gegenrichtung der Verweisliste (FA-SEO-01C): Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen.
   const weiterfuehrend: Array<{ href: string; label: string; body?: string }> = [
     ...WEITERFUEHREND,
@@ -309,13 +316,17 @@ export default async function SchliessanlagenPage() {
         crumbs={[{ href: '/schliessanlagen', label: 'Schließanlagen' }]}
         /* Blickfang im Kopf: der Schließplan in Stufe HS, ohne Auswahlknöpfe. */
         visual={
-          <ImagePlaceholder
-            slot={{
-              motif: 'Werkstattfoto: Schließplan auf dem Tisch neben sortierten Profilzylindern',
-              ratio: '16/9',
-              note: 'Echtes Foto aus dem eigenen Betrieb. Kein Stockfoto.',
-              visual: { generator: 'schliessplan', params: { system: 'haupt', tueren: 4 } },
-            }}
+          <KopfBildstelle
+            slot={mitFoto(
+              {
+                stelle: 'schliessanlagen-kopf',
+                motif: 'Werkstattfoto: Schließplan auf dem Tisch neben sortierten Profilzylindern',
+                ratio: '16/9',
+                note: 'Echtes Foto aus dem eigenen Betrieb. Kein Stockfoto.',
+                visual: { generator: 'schliessplan', params: { system: 'haupt', tueren: 4 } },
+              },
+              fotos,
+            )}
             /* Mobil 16/9 aus ratio (Paketvorgabe), ab sm 3/2. Die schmale Fassung 360 × 162 steht mittig; oben und unten bleibt ein freier Rand. */
             className="sm:aspect-3/2"
             frei
@@ -389,7 +400,7 @@ export default async function SchliessanlagenPage() {
               <div key={item.term} className="border-b border-border py-5">
                 <dt className="flex items-start justify-between gap-3">
                   <span className="text-title-sm font-semibold text-foreground">{item.term}</span>
-                  <InfoTip hint={item.hint} />
+                  <InfoTip hint={hinweisMitFoto(item.hint, fotos)} />
                 </dt>
                 <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
                   {item.summary}
@@ -513,11 +524,15 @@ export default async function SchliessanlagenPage() {
           {/* Schemazeichnung der Gleichschließung: drei Schlüssel mit derselben Schließung. */}
           <ImagePlaceholder
             className="lg:col-span-5"
-            slot={{
-              motif: 'Schemazeichnung Gleichschließung: drei Schlüssel mit derselben Schließung',
-              ratio: '16/9',
-              visual: { generator: 'schluessel', params: { typ: 'zylinder', anzahl: 3 } },
-            }}
+            slot={mitFoto(
+              {
+                stelle: 'schliessanlagen-gleichschliessung',
+                motif: 'Schemazeichnung Gleichschließung: drei Schlüssel mit derselben Schließung',
+                ratio: '16/9',
+                visual: { generator: 'schluessel', params: { typ: 'zylinder', anzahl: 3 } },
+              },
+              fotos,
+            )}
             frei
           />
         </div>

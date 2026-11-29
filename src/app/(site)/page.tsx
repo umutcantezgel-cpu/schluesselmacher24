@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCodeLines, getGuides, getHersteller, getHubRubriken, getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getCodeLines, getGuides, getHersteller, getHubRubriken, getPageContent, getSettings } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { NAV_AREAS } from '@/lib/navigation';
 import { kontakt } from '@/lib/rechtliches/firma';
@@ -13,7 +14,8 @@ import { Eingangsinszenierung } from '@/components/visual/inszenierung/eingangsi
 import { formatCents } from '@/lib/format';
 import { ButtonLink } from '@/components/ui/button';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
-import { ImagePlaceholder, ausschnittStil, type GrafikAusschnitt } from '@/components/ui/image-placeholder';
+import { ausschnittStil, type GrafikAusschnitt } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { WerkstattZeile, werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
@@ -105,14 +107,26 @@ function heroZiele(codeProdukte: boolean): string[] {
 }
 
 export default async function HomePage() {
-  const [page, settings, guides, hubRubriken, codeLines, hersteller] = await Promise.all([
+  const [page, settings, guides, hubRubriken, codeLines, hersteller, fotos] = await Promise.all([
     getPageContent(''),
     getSettings(),
     getGuides(),
     getHubRubriken(),
     getCodeLines(),
     getHersteller(),
+    getBildstellen(),
   ]);
+  // Kopfbild: eigenes Foto aus dem Global „Bildstellen“ (FA-INHALT-04), sonst die Zeichnung der Fräsbahn.
+  const kopfbild = mitFoto(
+    {
+      stelle: 'startseite-kopf',
+      motif: 'Werkstattfoto: Schlüsselfräse mit Autoschlüssel in Bearbeitung',
+      ratio: '4/3',
+      note: 'Echtes Foto aus der eigenen Werkstatt. Kein Stockfoto.',
+      visual: { generator: 'profilschnitt', params: {} },
+    },
+    fotos,
+  );
   // „Bestellen ohne Termin“: Solange es keine echten Codeprodukte gibt, verspricht die Karte keine Bestellung (A-046).
   const codeProdukte = codeLines.length > 0;
   const codeZiel = codeProdukte ? '/schluessel-nach-code' : CODE_ANFRAGE_PFAD;
@@ -174,30 +188,27 @@ export default async function HomePage() {
 
           <div className="sm:mx-auto sm:w-full sm:max-w-xl lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:-mr-8 lg:max-w-none lg:self-end xl:-mr-12">
             <FraesbahnBewegung>
-              <ImagePlaceholder
+              <KopfBildstelle
                 frei
                 className="sm24-ausschnitt-bemasst"
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 ausschnitt={KOPF_AUSSCHNITT_MOBIL}
-                slot={{
-                  motif: 'Werkstattfoto: Schlüsselfräse mit Autoschlüssel in Bearbeitung',
-                  ratio: '4/3',
-                  note: 'Echtes Foto aus der eigenen Werkstatt. Kein Stockfoto.',
-                  visual: { generator: 'profilschnitt', params: {} },
-                }}
+                slot={kopfbild}
               />
             </FraesbahnBewegung>
-            {/* Im Telefon-Ausschnitt fehlt die Legende der Zeichnung; sie steht darunter */}
-            <p aria-hidden className="mt-2 flex items-center gap-5 font-mono text-caption text-foreground-muted sm:hidden">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-5 border-t-2 border-dashed border-foreground-muted" />
-                Rohling
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-0.5 w-5 bg-area-strong" />
-                gefrästes Profil
-              </span>
-            </p>
+            {/* Im Telefon-Ausschnitt fehlt die Legende der Zeichnung; sie steht darunter (nur zur Zeichnung, nicht zum Foto) */}
+            {!kopfbild.bild && (
+              <p aria-hidden className="mt-2 flex items-center gap-5 font-mono text-caption text-foreground-muted sm:hidden">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-5 border-t-2 border-dashed border-foreground-muted" />
+                  Rohling
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-0.5 w-5 bg-area-strong" />
+                  gefrästes Profil
+                </span>
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col lg:col-span-6">

@@ -13,6 +13,7 @@ import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { JsonLd, codelinieSchema } from '@/components/seo/json-ld';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
@@ -232,7 +233,7 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
             /* Produktbild im Kopf (FA-11-11), wenn ein eigenes Foto hinterlegt ist */
             <div>
               <figure className="m-0">
-                <ImagePlaceholder slot={produktbild} sizes="(min-width: 1024px) 40vw, 100vw" />
+                <KopfBildstelle slot={produktbild} sizes="(min-width: 1024px) 40vw, 100vw" />
               </figure>
               {weitereFotos}
             </div>

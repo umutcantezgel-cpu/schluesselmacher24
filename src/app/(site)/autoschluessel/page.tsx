@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 
-import { getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
+import { getBildstellen, getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
+import { hinweisMitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint, KeyKind } from '@/lib/types';
 import { formatCents } from '@/lib/format';
@@ -59,6 +60,7 @@ const TRANSPONDER_HINT: InfoHint = {
     + 'Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv. Dann springt der Motor nicht '
     + 'an, auch wenn der Bart passt und die Tür aufgeht.',
   figure: {
+    stelle: 'autoschluessel-transponder',
     motif: 'Makroaufnahme: geöffnetes Schlüsselgehäuse mit sichtbarem Transponder',
     ratio: '3/2',
     note: 'Eigene Werkstattaufnahme, Chip deutlich erkennbar.',
@@ -71,6 +73,7 @@ const BART_HINT: InfoHint = {
     'Der Bart ist der Teil aus Metall, der ins Schloss passt. Wir fräsen ihn nach einer Vorlage '
     + 'oder nach passenden Fahrzeugdaten. Mit der Elektronik im Schlüssel hat er nichts zu tun.',
   figure: {
+    stelle: 'autoschluessel-bart-zeichnung',
     motif: 'Messzeichnung: Schlüsselbart mit Einschnitten und Bezeichnung der Positionen',
     ratio: '3/2',
   },
@@ -280,10 +283,11 @@ const AUFBAU_LEISTUNGEN = AUFBAU_TEILE.map((teil) => ({ ...teil, ...AUFBAU_TEXTE
 export default async function AutoschluesselHubPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('autoschluessel');
-  const [page, settings, makes] = await Promise.all([
+  const [page, settings, makes, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getSettings(),
     getVehicleMakes(),
+    getBildstellen(),
   ]);
 
   const deposit = formatCents(settings.booking.depositCents);
@@ -493,7 +497,7 @@ export default async function AutoschluesselHubPage() {
                       <div className="grid grid-cols-12 gap-x-3 gap-y-2 py-4 md:items-start md:gap-4 md:py-5">
                         <div className="col-span-10 col-start-1 row-start-1 flex items-center md:col-span-4 lg:col-span-5">
                           <h4 className="text-body font-semibold text-foreground">{topic.term}</h4>
-                          {topic.hint && <InfoTip hint={topic.hint} className="relative z-raised ml-1.5" />}
+                          {topic.hint && <InfoTip hint={hinweisMitFoto(topic.hint, fotos)} className="relative z-raised ml-1.5" />}
                         </div>
                         <p className="col-span-10 col-start-1 row-start-2 text-small text-foreground-muted md:col-span-6 md:col-start-5 md:row-start-1 lg:col-span-6 lg:col-start-6">
                           {topic.body}

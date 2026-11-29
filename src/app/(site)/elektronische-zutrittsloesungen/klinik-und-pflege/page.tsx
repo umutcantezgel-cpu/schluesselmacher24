@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { getPageContent } from '@/lib/data';
+import { getBildstellen, getPageContent } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { ObjektSeite } from '@/components/zutritt/objekt-seite';
 import { objektVon } from '@/components/zutritt/objekte';
@@ -26,6 +26,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function KlinikUndPflegeSeite() {
-  const page = await getPageContent(ROUTE);
-  return <ObjektSeite objekt={objektVon('klinik-und-pflege')} page={page} />;
+  const [page, fotos] = await Promise.all([getPageContent(ROUTE), getBildstellen()]);
+  return <ObjektSeite objekt={objektVon('klinik-und-pflege')} page={page} fotos={fotos} />;
 }

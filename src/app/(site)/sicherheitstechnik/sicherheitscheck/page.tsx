@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getPageContent, getSettings } from '@/lib/data';
+import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
+import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -35,7 +36,7 @@ const RELATED_LINKS = [
 ];
 
 export default async function SicherheitscheckPage() {
-  const [page, settings] = await Promise.all([getPageContent(ROUTE), getSettings()]);
+  const [page, settings, bildstellen] = await Promise.all([getPageContent(ROUTE), getSettings(), getBildstellen()]);
 
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
 
@@ -79,6 +80,7 @@ export default async function SicherheitscheckPage() {
       <div className="shell py-8 md:py-12">
         <Sicherheitscheck
           hilfe={hilfeAus(settings)}
+          bildstellen={fotosFuer(bildstellen, ['sicherheitscheck-oeffnungen'])}
           retention={{
             floorPlans: settings.retentionDays.floorPlans,
             objectPhotos: settings.retentionDays.projectDocuments,

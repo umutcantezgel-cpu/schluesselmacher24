@@ -22,6 +22,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody } from '@/components/ui/card';
 import { InfoTip } from '@/components/ui/info-tip';
+import { hinweisMitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { SchliessplanGrafik } from '@/components/visual/generators/schliessplan';
 import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -77,6 +78,8 @@ export interface ProjektKonfiguratorProps {
   measuringInfo: InfoHint;
   /** Telefon und Erreichbarkeit aus den Einstellungen, für die Hilfe an kritischen Stellen (FA-QA-02). */
   hilfe?: HilfeKontakt;
+  /** Eigene Fotos der vier Infokästen mit Zeichnung (Global „Bildstellen“, FA-INHALT-04); ohne Foto das Fach-Icon. */
+  bildstellen?: Bildstellenfotos;
 }
 
 const FLOW_ID = 'schliessanlagen-projekt';
@@ -242,6 +245,7 @@ const HINT_LOCK_POINTS: InfoHint = {
     + 'Vorhangschloss oder Schranke. Eine Tür mit zwei Zylindern zählt doppelt. Eine Schätzung '
     + 'genügt — die genaue Liste entsteht im nächsten Schritt.',
   figure: {
+    stelle: 'schliessanlagen-schliessstellen',
     motif: 'Schemazeichnung Grundriss mit nummerierten Schließstellen',
     ratio: '4/3',
   },
@@ -268,6 +272,7 @@ const HINT_DIFFERENT_RIGHTS: InfoHint = {
     + 'eine Gleichschließung genügt. Sobald jemand eine Tür nicht öffnen können soll, planen wir '
     + 'eine Anlage mit mehreren Stufen. Diese Angabe steuert die folgenden Fragen.',
   figure: {
+    stelle: 'schliessanlagen-konfigurator-rechte',
     motif: 'Schemazeichnung: links ein Schlüssel für alle Türen, rechts Ebenen mit getrennten Rechten',
     ratio: '16/9',
   },
@@ -288,6 +293,7 @@ const HINT_SECURITY_CARD: InfoHint = {
     + 'vorlegt, kann weitere Schlüssel für die Anlage bestellen. Wenn Sie die Karte nicht finden, '
     + 'wählen Sie „Nicht bekannt“ — wir prüfen dann, welche Wege es gibt.',
   figure: {
+    stelle: 'schliessanlagen-sicherungskarte',
     motif: 'Schemazeichnung Sicherungskarte mit Anlagennummer, neutral ohne Herstellerbezug',
     ratio: '3/2',
   },
@@ -308,6 +314,7 @@ const HINT_MASTER_KEY: InfoHint = {
     + 'oder Verwaltung. Gibt es ihn, sprechen wir von einer Hauptschlüsselanlage (HS). Gibt es ihn '
     + 'bewusst nicht, ist häufig eine Zentralschlossanlage (Z) die passende Form.',
   figure: {
+    stelle: 'schliessanlagen-konfigurator-hauptschluessel',
     motif: 'Schemazeichnung: Hauptschlüssel über Nutzerschlüsseln, daneben Variante ohne Hauptschlüssel',
     ratio: '16/9',
   },
@@ -347,7 +354,7 @@ const HINT_BUDGET: InfoHint = {
    Konfigurator
    ========================================================================== */
 
-export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: ProjektKonfiguratorProps) {
+export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstellen }: ProjektKonfiguratorProps) {
   const schutz = useFormularSchutz();
 
   const flow = useFlow<ProjectData>({
@@ -686,7 +693,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
             <Field
               label="Zylinder und Schließstellen insgesamt"
               required
-              info={HINT_LOCK_POINTS}
+              info={hinweisMitFoto(HINT_LOCK_POINTS, bildstellen)}
               hint="Jeder Zylinder zählt, auch an Briefkasten, Tor oder Schrank. Eine Schätzung genügt."
             >
               {({ id }) => (
@@ -800,7 +807,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
           <Question
             title="Sollen unterschiedliche Personen unterschiedliche Türen öffnen?"
             required
-            info={HINT_DIFFERENT_RIGHTS}
+            info={hinweisMitFoto(HINT_DIFFERENT_RIGHTS, bildstellen)}
             hint="Diese Angabe entscheidet, ob wir Berechtigungsstufen planen müssen."
           >
             <OptionCard
@@ -886,7 +893,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
                 </Field>
               </div>
 
-              <Question title="Ist eine Sicherungskarte vorhanden?" required info={HINT_SECURITY_CARD}>
+              <Question title="Ist eine Sicherungskarte vorhanden?" required info={hinweisMitFoto(HINT_SECURITY_CARD, bildstellen)}>
                 <OptionCard
                   name="sicherungskarte"
                   value="ja"
@@ -1167,7 +1174,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe }: Projekt
           <Question
             title="Soll es einen Schlüssel geben, der alle Türen öffnet?"
             required
-            info={HINT_MASTER_KEY}
+            info={hinweisMitFoto(HINT_MASTER_KEY, bildstellen)}
           >
             {(['ja', 'nein', 'unklar'] as const).map((value) => (
               <OptionCard

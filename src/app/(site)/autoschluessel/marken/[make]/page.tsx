@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { getBildstellen, getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { hinweisMitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { KeyKind, VehicleMake } from '@/lib/types';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
@@ -71,14 +72,17 @@ function keyKindsOfMake(make: VehicleMake): KeyKind[] {
 
 export default async function MakePage(props: PageProps) {
   const { make: makeSlug } = await props.params;
-  const [make, settings, services, rules] = await Promise.all([
+  const [make, settings, services, rules, fotos] = await Promise.all([
     getVehicleMake(makeSlug),
     getSettings(),
     getCollection('carKeyServices'),
     getCollection('pricingRules'),
+    getBildstellen(),
   ]);
 
   if (!make) notFound();
+  // Infokasten Schlüsselarten mit dem Foto aus dem Global „Bildstellen“ (FA-INHALT-04).
+  const schluesselartenHinweis = hinweisMitFoto(KEY_KIND_HINT, fotos);
 
   const models = [...make.models].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const kinds = keyKindsOfMake(make);
@@ -188,7 +192,7 @@ export default async function MakePage(props: PageProps) {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <KeyKindBadges kinds={kinds} />
-              <InfoTip hint={KEY_KIND_HINT} />
+              <InfoTip hint={schluesselartenHinweis} />
             </div>
           </div>
 
@@ -231,7 +235,7 @@ export default async function MakePage(props: PageProps) {
                 <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
                   <span className="inline-flex items-center gap-2">
                     Schlüsselarten
-                    <InfoTip hint={KEY_KIND_HINT} />
+                    <InfoTip hint={schluesselartenHinweis} />
                   </span>
                 </th>
                 <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
@@ -318,7 +322,7 @@ export default async function MakePage(props: PageProps) {
                   <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
                     <span className="inline-flex items-center gap-2">
                       Schlüsselarten
-                      <InfoTip hint={KEY_KIND_HINT} />
+                      <InfoTip hint={schluesselartenHinweis} />
                     </span>
                   </dt>
                   <dd className="mt-2">

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCities, getRubrik, getSettings } from '@/lib/data';
+import { getBildstellen, getCities, getRubrik, getSettings } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
@@ -87,7 +88,7 @@ const SERVICES = [
 export default async function VorOrtPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('schluesseldienst-vor-ort');
-  const [settings, alleGebiete] = await Promise.all([getSettings(), getCities()]);
+  const [settings, alleGebiete, fotos] = await Promise.all([getSettings(), getCities(), getBildstellen()]);
   // Wie /standorte: Gebiete mit Platzhaltern versprächen Leistungen, die nicht belegt sind (Erg. Leitfaden §5).
   const cities = alleGebiete.filter(stadtIndexierbar);
 
@@ -162,12 +163,16 @@ export default async function VorOrtPage() {
           <div className="lg:col-span-5">
             {/* Fachzeichnung nach Motiv; der Ausschnitt hält die Legende unter 640 px lesbar (KERN 1.8) */}
             <ImagePlaceholder
-              slot={{
-                motif: 'Montagesituation: Zylindertausch an einer Wohnungstür',
-                ratio: '4/3',
-                note: 'Echtes Foto aus einem abgeschlossenen Auftrag, Persönlichkeitsrechte beachten.',
-                visual: { generator: 'tuer-schutz', params: { fokus: 'zylinder' } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'vor-ort-montage',
+                  motif: 'Montagesituation: Zylindertausch an einer Wohnungstür',
+                  ratio: '4/3',
+                  note: 'Echtes Foto aus einem abgeschlossenen Auftrag, Persönlichkeitsrechte beachten.',
+                  visual: { generator: 'tuer-schutz', params: { fokus: 'zylinder' } },
+                },
+                fotos,
+              )}
               ausschnitt={TUER_SCHUTZ_AUSSCHNITT}
             />
 

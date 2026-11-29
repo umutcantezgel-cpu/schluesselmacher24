@@ -7,6 +7,9 @@
 
 import type { Pz88Bestellung } from './bks-pz88/typen';
 import type { SystemBestellung } from './zylindersystem/typen';
+import type { BildstellenSchluessel } from './data/bildstellen-liste';
+
+export type { BildstellenSchluessel };
 
 /* ---------- Gemeinsame Bausteine ---------------------------------------- */
 
@@ -25,6 +28,11 @@ export interface ImageSlot {
   visual?: VisualRef;
   /** Echtes Foto aus der Medienbibliothek — hat Vorrang vor `visual`. */
   bild?: MediaImage;
+  /**
+   * Fester Schlüssel einer Bildstelle, deren Motiv im Code steht (FA-INHALT-04): Unter diesem Schlüssel
+   * ordnet der Betrieb im Global „Bildstellen“ ein Foto zu (`src/lib/data/bildstellen-liste.ts`).
+   */
+  stelle?: BildstellenSchluessel;
 }
 
 /** Eingabewerte eines Grafik-Generators — nur einfache, speicherbare Werte. */
@@ -44,6 +52,12 @@ export interface MediaImage {
   width?: number;
   height?: number;
 }
+
+/**
+ * Fotos der Bildstellen mit fester Zeichnung aus dem Global „Bildstellen“ (FA-INHALT-04), je Schlüssel ein Foto.
+ * Fehlt ein Schlüssel, zeigt die Stelle ihre Zeichnung.
+ */
+export type Bildstellenfotos = Partial<Record<BildstellenSchluessel, MediaImage>>;
 
 /** Kurzerklärung hinter einem Info-Symbol. */
 export interface InfoHint {
@@ -352,6 +366,8 @@ export interface VehicleModel {
   intro?: string;
   /** Nur gesetzt, wenn im Backend etwas eingetragen ist. */
   seo?: VehicleModelSeo;
+  /** Foto der Modellseite (Backend: `bild` am Modell, FA-INHALT-04); ohne Foto zeigt die Seite die Zeichnung. */
+  bild?: MediaImage;
 }
 
 /** Leistung im Autoschlüssel-Bereich. */

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getBksPz88, getCollection, getPageContent } from '@/lib/data';
+import { getBksPz88, getBildstellen, getCollection, getPageContent } from '@/lib/data';
+import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import {
   PZ88_AUSFUEHRUNG,
@@ -29,6 +30,7 @@ import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
@@ -135,7 +137,12 @@ const SCHRITTE = [
 ];
 
 export default async function BksPz88Seite() {
-  const [page, daten, katalog] = await Promise.all([getPageContent(ROUTE), getBksPz88(), getCollection('cylinderCatalog')]);
+  const [page, daten, katalog, fotos] = await Promise.all([
+    getPageContent(ROUTE),
+    getBksPz88(),
+    getCollection('cylinderCatalog'),
+    getBildstellen(),
+  ]);
   const r = daten.regeln;
   const faq = page?.faq.length ? page.faq : fragen(daten);
   const alleMasse = daten.ausfuehrungen.flatMap((a) => [...a.aussenMm, ...(a.innenMm ?? [])]);
@@ -178,12 +185,16 @@ export default async function BksPz88Seite() {
         crumbs={crumbs}
         bereich="gleichschliessende-zylinder"
         visual={
-          <ImagePlaceholder
-            slot={{
-              motif: 'Messzeichnung Profilzylinder mit Außenmaß A und Innenmaß B',
-              ratio: '16/9',
-              visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 31, innen: 31 } },
-            }}
+          <KopfBildstelle
+            slot={mitFoto(
+              {
+                stelle: 'bks-pz-88-kopf',
+                motif: 'Messzeichnung Profilzylinder mit Außenmaß A und Innenmaß B',
+                ratio: '16/9',
+                visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 31, innen: 31 } },
+              },
+              fotos,
+            )}
             frei
           />
         }
@@ -259,13 +270,17 @@ export default async function BksPz88Seite() {
           <div className="lg:col-span-7">
             {/* Bildplatz für ein echtes Produktfoto (R7); bis dahin eine Zeichnung, kein Fotoersatz. */}
             <ImagePlaceholder
-              slot={{
-                motif: 'Produktfoto BKS PZ 88 Doppelzylinder, Messing vernickelt, Seitenansicht',
-                ratio: '4/3',
-                note: 'Nur ein echtes Foto des gelieferten Zylinders.',
-                // Bis zum Foto eine Maßzeichnung mit wählbaren Maßen (45 / 45 mm wie im Preisbeispiel).
-                visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 45, innen: 45 } },
-              }}
+              slot={mitFoto(
+                {
+                  stelle: 'bks-pz-88-produkt',
+                  motif: 'Produktfoto BKS PZ 88 Doppelzylinder, Messing vernickelt, Seitenansicht',
+                  ratio: '4/3',
+                  note: 'Nur ein echtes Foto des gelieferten Zylinders.',
+                  // Bis zum Foto eine Maßzeichnung mit wählbaren Maßen (45 / 45 mm wie im Preisbeispiel).
+                  visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 45, innen: 45 } },
+                },
+                fotos,
+              )}
             />
           </div>
         </div>

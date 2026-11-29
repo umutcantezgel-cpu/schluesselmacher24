@@ -6,6 +6,8 @@ import Link from 'next/link';
 import type {
   CarKeyService,
   Erreichbarkeit,
+  ImageSlot,
+  InfoHint,
   KeyKind,
   OwnArea,
   PriceQuote,
@@ -33,6 +35,7 @@ import { SCHRITTE_AUTOSCHLUESSEL_ANFRAGE } from '@/lib/wege/naechste-schritte-li
 import { Alert } from '@/components/ui/alert';
 import { Card, CardBody } from '@/components/ui/card';
 import { InfoTip } from '@/components/ui/info-tip';
+import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { Field } from '@/components/forms/field';
@@ -304,6 +307,29 @@ export interface AssistentProps {
   eigenbereich?: OwnArea;
   /** Fertig gerenderte Tutorial-Hinweise der Seite bei der Hilfe der Unterlagen (FA-INHALT-01B, A-071). */
   tutorialHinweise?: { fotos?: ReactNode; fahrzeugschein?: ReactNode };
+  /** Eigene Fotos der Infokästen zu den Schlüsselarten (Global „Bildstellen“, FA-INHALT-04); ohne Foto das Fach-Icon. */
+  bildstellen?: Bildstellenfotos;
+}
+
+/**
+ * Bildstelle der Grafik im Infokasten je Schlüsselart (Global „Bildstellen“, FA-INHALT-04). Die Grafiken selbst
+ * stehen in `optionen.ts`; die Schlüssel stehen hier, weil nur dieser Schritt die Infokästen zeigt und andere
+ * Formulare `optionen.ts` für die Fotoplätze laden (A-071).
+ */
+const SCHLUESSELART_STELLE = {
+  mechanisch: { stelle: 'autoschluessel-art-mechanisch' },
+  funk: { stelle: 'autoschluessel-art-funk' },
+  klappschluessel: { stelle: 'autoschluessel-art-klapp' },
+  'smart-key': { stelle: 'autoschluessel-smart-key-notschluessel' },
+  keyless: { stelle: 'autoschluessel-art-keyless' },
+} as const satisfies Record<KeyKind, Required<Pick<ImageSlot, 'stelle'>>>;
+
+/** Erklärung zur Schlüsselart mit dem Foto ihrer Bildstelle, sonst unverändert. */
+function schluesselartHinweis(kind: KeyKind, bildstellen: Bildstellenfotos | undefined): InfoHint {
+  const info = KEY_KIND_OPTIONS[kind].info;
+  if (!info.figure) return info;
+  const figure = mitFoto({ ...info.figure, ...SCHLUESSELART_STELLE[kind] }, bildstellen);
+  return figure.bild ? { ...info, figure } : info;
 }
 
 export function Assistent({
@@ -318,6 +344,7 @@ export function Assistent({
   vorherigerVorgang,
   eigenbereich,
   tutorialHinweise,
+  bildstellen,
 }: AssistentProps) {
   const initial = useMemo<AssistentData>(
     () => ({
@@ -1158,7 +1185,7 @@ export function Assistent({
                 onSelect={selectKeyKind}
                 title={KEY_KIND_OPTIONS[kind].label}
                 description={KEY_KIND_OPTIONS[kind].description}
-                info={KEY_KIND_OPTIONS[kind].info}
+                info={schluesselartHinweis(kind, bildstellen)}
                 bildLage="oben"
                 bild={<SchluesselartZeichnung art={kind} />}
               />

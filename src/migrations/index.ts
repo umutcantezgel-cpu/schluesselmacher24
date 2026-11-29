@@ -34,6 +34,7 @@ import * as migration_20261128_182710_b28_auto_terminfreigabe from './20261128_1
 import * as migration_20261128_193139_b28_zylindersysteme from './20261128_193139_b28_zylindersysteme';
 import * as migration_20261128_215901_systemerklaerungen from './20261128_215901_systemerklaerungen';
 import * as migration_20261128_224250_seo_canonical from './20261128_224250_seo_canonical';
+import * as migration_20261128_234244_bilder from './20261128_234244_bilder';
 
 export const migrations = [
   {
@@ -215,5 +216,10 @@ export const migrations = [
     up: migration_20261128_224250_seo_canonical.up,
     down: migration_20261128_224250_seo_canonical.down,
     name: '20261128_224250_seo_canonical',
+  },
+  {
+    up: migration_20261128_234244_bilder.up,
+    down: migration_20261128_234244_bilder.down,
+    name: '20261128_234244_bilder',
   },
 ];

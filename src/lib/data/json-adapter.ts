@@ -37,6 +37,8 @@ const FILE_NAMES: Record<CollectionName, string> = {
   abusMagtec: 'abus-magtec.json',
   // Erklärtexte (FA-INHALT-06): Rückfall in den Defaults; leere Felder ergänzt getSystemerklaerungen.
   systemerklaerungen: 'systemerklaerungen.json',
+  // Bildstellen (FA-INHALT-04): Fotos gibt es nur mit Datenbank; ohne Datei ist die Zuordnung leer.
+  bildstellen: 'bildstellen.json',
 };
 
 /**

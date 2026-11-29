@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-import { getPageContent } from '@/lib/data';
+import { getBildstellen, getPageContent } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -28,13 +29,14 @@ const KOPIE_HINT: InfoHint = {
     + 'Elektronik, die das Fahrzeug erkennt. Was Sie brauchen, hängt davon ab, ob Ihr Fahrzeug eine '
     + 'Wegfahrsperre hat.',
   figure: {
+    stelle: 'autoschluessel-kopieren-vergleich',
     motif: 'Vergleichsfoto: reiner Bartschlüssel neben vollständigem Funkschlüssel',
     ratio: '3/2',
   },
 };
 
 export default async function KopierenPage() {
-  const page = await getPageContent(ROUTE);
+  const [page, fotos] = await Promise.all([getPageContent(ROUTE), getBildstellen()]);
 
   return (
     <LeistungsArtikel
@@ -53,11 +55,15 @@ export default async function KopierenPage() {
         { href: '/autoschluessel', label: 'Autoschlüssel' },
         { href: '/autoschluessel/kopieren', label: 'Kopieren' },
       ]}
-      image={{
-        motif: 'Werkstattfoto: Kopierfräse mit eingespanntem Originalschlüssel und Rohling',
-        ratio: '4/3',
-        note: 'Eigene Aufnahme, Original und Rohling nebeneinander im Spannfutter.',
-      }}
+      image={mitFoto(
+        {
+          stelle: 'autoschluessel-kopieren',
+          motif: 'Werkstattfoto: Kopierfräse mit eingespanntem Originalschlüssel und Rohling',
+          ratio: '4/3',
+          note: 'Eigene Aufnahme, Original und Rohling nebeneinander im Spannfutter.',
+        },
+        fotos,
+      )}
       what={{
         title: 'Was wir machen',
         paragraphs: [
@@ -77,7 +83,7 @@ export default async function KopierenPage() {
             body:
               'Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger '
               + 'Schlüssel.',
-            hint: KOPIE_HINT,
+            hint: hinweisMitFoto(KOPIE_HINT, fotos),
           },
           {
             title: 'Der Schlüssel soll nur aufschließen',
