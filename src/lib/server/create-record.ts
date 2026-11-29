@@ -21,7 +21,7 @@ import { buildRecordId } from '@/lib/reference';
 import { VERLAUF } from '@/lib/zahlung/uebergaenge';
 import { heuteInBerlin, jahrInBerlin } from '@/lib/berliner-zeit';
 import { availableSlots, minutenInBerlin } from '@/lib/scheduling';
-import { speichernMoeglich } from '@/lib/umgebung';
+import { kundenvorgaengeAnnehmen } from '@/lib/umgebung';
 import type {
   AppointmentInfo,
   AreaKey,
@@ -131,9 +131,11 @@ type PaymentRequest = NonNullable<TrustedRecordInput['payment']>;
 export async function createRecord(input: TrustedRecordInput): Promise<CreateRecordResult> {
   const notices: string[] = [];
   // Ohne Datenbank auf schreibgeschütztem Dateisystem lehnt die Datenschicht jedes
-  // Speichern ab (src/lib/data/json-adapter.ts). Das gleich und ehrlich sagen,
-  // statt „in einigen Minuten erneut“ zu versprechen.
-  if (!speichernMoeglich()) return { ok: false, notices, error: OHNE_SPEICHER };
+  // Speichern ab (src/lib/data/json-adapter.ts); in der Vorschau mit Verwaltung
+  // nimmt die Seite bewusst nichts an. Das gleich und ehrlich sagen, statt „in
+  // einigen Minuten erneut“ zu versprechen — vor jedem Zugriff auf Termine,
+  // Nummern oder Zahlung.
+  if (!kundenvorgaengeAnnehmen()) return { ok: false, notices, error: OHNE_SPEICHER };
   const now = new Date();
   const timestamp = now.toISOString();
   const { token, hash } = input.linkSchluessel

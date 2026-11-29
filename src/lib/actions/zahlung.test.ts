@@ -71,6 +71,25 @@ beforeEach(() => {
 });
 
 describe('zahlungFortsetzen', () => {
+  it('startet in der Vorschau mit Verwaltung keine Zahlung und ändert nichts am Vorgang', async () => {
+    const { OHNE_SPEICHER } = await import('@/lib/server/ohne-speicher');
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_DATA', undefined);
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    try {
+      abrufen.mockResolvedValue({ id: 'cs_alt', status: 'expired', url: null });
+      const vorher = gespeichert;
+      expect(await zahlungFortsetzen({ recordId: '42', token })).toEqual({ ok: false, meldung: OHNE_SPEICHER });
+      expect(abrufen).not.toHaveBeenCalled();
+      expect(zahlungStarten).not.toHaveBeenCalled();
+      expect(gespeichert).toBe(vorher);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('lehnt einen falschen Link-Schlüssel ab', async () => {
     expect(await zahlungFortsetzen({ recordId: '42', token: 'falsch' })).toMatchObject({ ok: false });
     expect(abrufen).not.toHaveBeenCalled();

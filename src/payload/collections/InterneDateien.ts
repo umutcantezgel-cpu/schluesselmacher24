@@ -2,6 +2,7 @@ import path from 'node:path';
 import type { CollectionConfig } from 'payload';
 
 import { istInhaber, istTeam } from '../access/rollen';
+import { dateiablagePruefen } from '../hooks/dateiablage';
 
 /**
  * Interne Unterlagen des Betriebs, etwa Fotos von Zertifikaten zu den
@@ -23,6 +24,8 @@ export const InterneDateien: CollectionConfig = {
     update: istTeam,
     delete: istInhaber,
   },
+  // Ohne Dateiablage auf Vercel: klare Meldung statt eines allgemeinen Fehlers (hooks/dateiablage.ts).
+  hooks: { beforeOperation: [dateiablagePruefen] },
   upload: {
     // Außerhalb von public/ und getrennt von den öffentlichen Medien.
     staticDir: path.resolve(process.cwd(), 'private-uploads', 'intern'),

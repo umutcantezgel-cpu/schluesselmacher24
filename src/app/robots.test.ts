@@ -45,6 +45,18 @@ describe('robots.txt', () => {
     expect(regeln.sitemap).toBeUndefined();
   });
 
+  it('nennt in der Vorschau mit Verwaltung (Produktion mit Datenbank, Schalter an) keine Sitemap', () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_DATA', '');
+    vi.stubEnv('SM24_INDEXIERUNG', '');
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    const regeln = robots();
+    expect(regeln.rules).toEqual([{ userAgent: '*', allow: '/', disallow: NIE }]);
+    expect(regeln.sitemap).toBeUndefined();
+  });
+
   it('nennt auf einem eigenen Server ohne SM24_INDEXIERUNG=an keine Sitemap', () => {
     vi.stubEnv('VERCEL', '');
     vi.stubEnv('NODE_ENV', 'production');

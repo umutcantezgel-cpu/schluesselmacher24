@@ -7,10 +7,12 @@ import { PARTNER_ZAHLUNG, istPartnerAnfrage } from '@/lib/auftragsweg';
 import { FOTOANFRAGE_ZAHLUNG, istFotoanfrage } from '@/lib/foto-freigabe';
 import { verifyAccessToken } from '@/lib/server/access-token';
 import { neuBuchenWeg } from '@/lib/server/autoschluessel-buchung';
+import { OHNE_SPEICHER } from '@/lib/server/ohne-speicher';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 import { terminNochBezahlbar } from '@/lib/zahlung/ansicht';
 import { sitzungVerbuchen } from '@/lib/zahlung/verbuchen';
 import type { BusinessRecord } from '@/lib/types';
+import { istVorschauMitVerwaltung } from '@/lib/umgebung';
 
 export interface ZahlungFortsetzenErgebnis {
   ok: boolean;
@@ -56,6 +58,9 @@ async function neuBuchenAntwort(
  * Zahlung erteilt der Kunde den Auftrag.
  */
 export async function zahlungFortsetzen(eingabe: { recordId: string; token: string }): Promise<ZahlungFortsetzenErgebnis> {
+  // Vorschau mit Verwaltung: keine Zahlung starten, nichts am Vorgang ändern (wie createRecord). Im Schaufenster
+  // gibt es ohnehin keinen Vorgang zum Link.
+  if (istVorschauMitVerwaltung()) return { ok: false, meldung: OHNE_SPEICHER };
   if (!(await allowRequest(LIMITS.zahlung))) return { ok: false, meldung: RATE_LIMIT_MESSAGE };
   const { recordId, token } = eingabe ?? {};
   if (typeof recordId !== 'string' || typeof token !== 'string' || recordId.length > 40) {

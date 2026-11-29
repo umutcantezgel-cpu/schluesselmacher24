@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload';
 
 import { STECKPLATZ_LABEL, UPLOAD_STECKPLAETZE } from '../../lib/wege/nachweis';
 import { istInhaber, istTeam } from '../access/rollen';
+import { dateiablagePruefen } from '../hooks/dateiablage';
 
 /**
  * Dateien, die Kunden über Formulare hochladen (Schlüsselfotos, Fahrzeugschein,
@@ -24,6 +25,8 @@ export const Kundendateien: CollectionConfig = {
     update: istTeam,
     delete: istInhaber,
   },
+  // Ohne Dateiablage auf Vercel: klare Meldung statt eines allgemeinen Fehlers (hooks/dateiablage.ts).
+  hooks: { beforeOperation: [dateiablagePruefen] },
   upload: {
     // Außerhalb von public/ und getrennt von den öffentlichen Medien.
     staticDir: path.resolve(process.cwd(), 'private-uploads'),

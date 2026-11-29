@@ -1,4 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /*
  * Kopfzeilen der Seite (FA-25-20, FA-SEO-01C): `next.config.ts` bindet die Regel aus
@@ -14,10 +17,43 @@ async function regeln(): Promise<Regel[]> {
   return (await config.headers!()) as Regel[];
 }
 
+/** `aktiv` aus scripts/schaufenster.json, wie es im Repository steht. */
+const dateiAktiv = (JSON.parse(readFileSync(path.join(process.cwd(), 'scripts', 'schaufenster.json'), 'utf8')) as { aktiv: boolean }).aktiv;
+
 const noindex = (liste: Regel[]) => liste.filter((r) => r.headers.some((h) => h.key === 'X-Robots-Tag' && /noindex/.test(h.value)));
 
 describe('Kopfzeilen aus next.config.ts', () => {
+  // next.config.ts setzt SM24_SCHAUFENSTER_DATEI; so stellt unstubAllEnvs den vorherigen Stand wieder her.
+  beforeEach(() => {
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', undefined);
+    vi.stubEnv('SM24_SCHAUFENSTER', undefined);
+    vi.stubEnv('DATABASE_URL', undefined);
+    vi.stubEnv('POSTGRES_URL', undefined);
+    vi.stubEnv('SM24_DATA', undefined);
+  });
   afterEach(() => vi.unstubAllEnvs());
+
+  it('setzt den Schaufenster-Schalter aus scripts/schaufenster.json in den Server-Code ein (FA-VORSCHAU-ADMIN)', async () => {
+    vi.resetModules();
+    const { default: config } = await import('../../next.config');
+    expect(config.env?.SM24_SCHAUFENSTER_DATEI).toBe(dateiAktiv ? '1' : '0');
+    // headers() läuft im Build-Prozess: dort derselbe Wert über process.env.
+    expect(process.env.SM24_SCHAUFENSTER_DATEI).toBe(dateiAktiv ? '1' : '0');
+  });
+
+  it('Vorschau mit Verwaltung (Produktion mit Datenbank, Schalter an): noindex für jede Adresse', async () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    const [regel] = noindex(await regeln());
+    expect(regel.source).toBe('/:path*');
+    expect(regel.missing).toBeUndefined();
+
+    // Schalter aus: voller Betrieb, die Produktionsdomain ist ausgenommen.
+    vi.stubEnv('SM24_SCHAUFENSTER', '0');
+    expect(noindex(await regeln())[0].missing).toHaveLength(1);
+  });
 
   it('Vorschau auf Vercel: noindex für jede Adresse, ohne Ausnahme', async () => {
     vi.stubEnv('NODE_ENV', 'production');

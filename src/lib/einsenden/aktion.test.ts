@@ -69,6 +69,22 @@ beforeEach(() => {
 });
 
 describe('sendungsnummerEintragen', () => {
+  it('speichert in der Vorschau mit Verwaltung nichts', async () => {
+    const { OHNE_SPEICHER } = await import('@/lib/server/ohne-speicher');
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_DATA', undefined);
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    try {
+      const antwort = await sendungsnummerEintragen({ recordId: '1', token: eigener.token, nummer: 'RR123456789DE' });
+      expect(antwort).toEqual({ ok: false, meldung: OHNE_SPEICHER });
+      expect(vorgaenge.get('1')?.einsendeSendung).toBeUndefined();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('speichert mit dem eigenen Link-Schlüssel die bereinigte Nummer', async () => {
     const antwort = await sendungsnummerEintragen({ recordId: '1', token: eigener.token, nummer: 'rr 123 456 789 de' });
     expect(antwort).toEqual({ ok: true, meldung: SENDUNGSNUMMER_MELDUNG.gespeichert, nummer: 'RR123456789DE' });

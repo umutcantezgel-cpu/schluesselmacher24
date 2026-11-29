@@ -14,7 +14,7 @@ import {
 import { aufbewahrenBis, speichereKundendatei } from '@/lib/server/kundendateien';
 import { OHNE_SPEICHER_UPLOAD } from '@/lib/server/ohne-speicher';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
-import { speichernMoeglich } from '@/lib/umgebung';
+import { kundenvorgaengeAnnehmen } from '@/lib/umgebung';
 import { UPLOAD_STECKPLAETZE, steckplatzPasst } from '@/lib/wege/nachweis';
 
 /*
@@ -69,9 +69,9 @@ export async function POST(request: Request): Promise<Response> {
     return fehler(403, 'Die Anfrage wurde abgelehnt. Bitte laden Sie die Datei direkt über unser Formular hoch.');
   }
 
-  // Schaufenster und Vorschauen ohne Datenbank: Auch das Formular lehnt danach ab.
-  // Deshalb hier nicht „trotzdem absenden“ versprechen.
-  if (!speichernMoeglich()) return fehler(503, OHNE_SPEICHER_UPLOAD);
+  // Schaufenster, Vorschau mit Verwaltung und Vorschauen ohne Datenbank: Auch das
+  // Formular lehnt danach ab. Deshalb hier nicht „trotzdem absenden“ versprechen.
+  if (!kundenvorgaengeAnnehmen()) return fehler(503, OHNE_SPEICHER_UPLOAD);
 
   if (!storageStatus().configured) {
     return fehler(

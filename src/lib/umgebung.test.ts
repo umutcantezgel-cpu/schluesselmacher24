@@ -9,11 +9,15 @@ import {
   indexierungErlaubt,
   istProduktion,
   istSchaufenster,
+  istSichtpruefung,
+  istVorschauMitVerwaltung,
+  kundenvorgaengeAnnehmen,
   mailKonfiguration,
   mitDatenbank,
   pruefhinweiseZeigen,
   OHNE_NOINDEX_HOST_MUSTER,
   PRODUKTIONS_HOST_MUSTER,
+  schaufensterSchalter,
   serverUrl,
   speichernMoeglich,
   suchmaschinenKopfzeilen,
@@ -28,7 +32,7 @@ const VARIABLEN = [
   'SM24_STORAGE', 'STORAGE_ENDPOINT', 'STORAGE_REGION', 'STORAGE_BUCKET', 'STORAGE_ACCESS_KEY', 'STORAGE_SECRET_KEY',
   'MAIL_PROVIDER', 'MAIL_API_KEY', 'MAIL_FROM_ADDRESS', 'MAIL_FROM_NAME', 'MAIL_REPLY_TO', 'MAIL_TEAM_ADDRESS',
   'MAIL_REDIRECT_TO', 'PAYMENT_PROVIDER', 'PAYMENT_API_KEY', 'PAYMENT_WEBHOOK_SECRET', 'PAYMENT_METHODS',
-  'PAYMENT_INVOICES', 'GOOGLE_SITE_VERIFICATION', 'SM24_INDEXIERUNG',
+  'PAYMENT_INVOICES', 'GOOGLE_SITE_VERIFICATION', 'SM24_INDEXIERUNG', 'SM24_SCHAUFENSTER', 'SM24_SCHAUFENSTER_DATEI',
 ];
 
 beforeEach(() => {
@@ -138,6 +142,104 @@ describe('Schaufenster', () => {
   });
 });
 
+describe('Vorschau mit Verwaltung (FA-VORSCHAU-ADMIN)', () => {
+  const vercelProduktion = () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+  };
+
+  it('Schalter: SM24_SCHAUFENSTER geht dem Wert aus scripts/schaufenster.json (SM24_SCHAUFENSTER_DATEI) vor', () => {
+    expect(schaufensterSchalter()).toBe(false);
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', '1');
+    expect(schaufensterSchalter()).toBe(true);
+    vi.stubEnv('SM24_SCHAUFENSTER', '0');
+    expect(schaufensterSchalter()).toBe(false);
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', '0');
+    vi.stubEnv('SM24_SCHAUFENSTER', ' 1 ');
+    expect(schaufensterSchalter()).toBe(true);
+    // Andere Werte zählen nicht; dann gilt die Datei.
+    vi.stubEnv('SM24_SCHAUFENSTER', 'ja');
+    expect(schaufensterSchalter()).toBe(false);
+    vi.stubEnv('SM24_SCHAUFENSTER', '');
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', '1');
+    expect(schaufensterSchalter()).toBe(true);
+  });
+
+  it('ohne Datenbank bleibt das Schaufenster, wie es war — mit oder ohne Schalter', () => {
+    vercelProduktion();
+    for (const schalter of [undefined, '1', '0']) {
+      vi.stubEnv('SM24_SCHAUFENSTER', schalter);
+      expect(istSchaufenster()).toBe(true);
+      expect(istVorschauMitVerwaltung()).toBe(false);
+      expect(istSichtpruefung()).toBe(true);
+      expect(speichernMoeglich()).toBe(false);
+      expect(kundenvorgaengeAnnehmen()).toBe(false);
+      expect(indexierungErlaubt()).toBe(false);
+      expect(pruefhinweiseZeigen()).toBe(true);
+    }
+  });
+
+  it('Datenbank und Schalter: Vorschau mit Verwaltung — speichert für das Backend, nimmt aber nichts von Kunden an', () => {
+    vercelProduktion();
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', '1');
+    expect(istSchaufenster()).toBe(false);
+    expect(istVorschauMitVerwaltung()).toBe(true);
+    expect(istSichtpruefung()).toBe(true);
+    expect(mitDatenbank()).toBe(true);
+    expect(speichernMoeglich()).toBe(true);
+    expect(kundenvorgaengeAnnehmen()).toBe(false);
+    expect(indexierungErlaubt()).toBe(false);
+    expect(suchmaschinenKopfzeilen()).toEqual([{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]);
+    expect(pruefhinweiseZeigen()).toBe(true);
+    // Auch SM24_INDEXIERUNG=an öffnet die Vorschau nicht für Suchmaschinen.
+    vi.stubEnv('SM24_INDEXIERUNG', 'an');
+    expect(indexierungErlaubt()).toBe(false);
+  });
+
+  it('Datenbank ohne Schalter: voller Betrieb wie bisher', () => {
+    vercelProduktion();
+    vi.stubEnv('POSTGRES_URL', 'postgres://vercel/db');
+    for (const [datei, umgebung] of [[undefined, undefined], ['0', undefined], ['1', '0']] as const) {
+      vi.stubEnv('SM24_SCHAUFENSTER_DATEI', datei);
+      vi.stubEnv('SM24_SCHAUFENSTER', umgebung);
+      expect(istVorschauMitVerwaltung()).toBe(false);
+      expect(istSichtpruefung()).toBe(false);
+      expect(kundenvorgaengeAnnehmen()).toBe(true);
+      expect(indexierungErlaubt()).toBe(true);
+      expect(pruefhinweiseZeigen()).toBe(false);
+    }
+  });
+
+  it('SM24_SCHAUFENSTER=1 macht aus der Produktion mit Datenbank die Vorschau, auch wenn die Datei aus ist', () => {
+    vercelProduktion();
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', '0');
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    expect(istVorschauMitVerwaltung()).toBe(true);
+    expect(kundenvorgaengeAnnehmen()).toBe(false);
+  });
+
+  it('gilt nur in der Produktion auf Vercel', () => {
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    // Lokal (auch als Produktionsbuild) und in Vercel-Vorschauen: Kundenwege wie bisher.
+    expect(istVorschauMitVerwaltung()).toBe(false);
+    expect(kundenvorgaengeAnnehmen()).toBe(true);
+    vi.stubEnv('NODE_ENV', 'production');
+    expect(istVorschauMitVerwaltung()).toBe(false);
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'preview');
+    expect(istVorschauMitVerwaltung()).toBe(false);
+    expect(kundenvorgaengeAnnehmen()).toBe(true);
+    // SM24_DATA=json: keine Datenbank, also Schaufenster.
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('SM24_DATA', 'json');
+    expect(istVorschauMitVerwaltung()).toBe(false);
+    expect(istSchaufenster()).toBe(true);
+  });
+});
+
 describe('Suchmaschinen', () => {
   it('erlaubt die Indexierung nur in der Produktion', () => {
     vi.stubEnv('NODE_ENV', 'development');
@@ -180,6 +282,9 @@ describe('Suchmaschinen', () => {
     { fall: 'Vercel-Produktion mit Datenbank, aber SM24_DATA=json', env: { VERCEL: '1', VERCEL_ENV: 'production', DATABASE_URL: 'postgres://x/db', SM24_DATA: 'json' }, erwartet: false },
     { fall: 'Vercel-Produktion mit Datenbank', env: { VERCEL: '1', VERCEL_ENV: 'production', DATABASE_URL: 'postgres://x/db' }, erwartet: true },
     { fall: 'Vercel-Produktion mit Datenbank, Schalter aus', env: { VERCEL: '1', VERCEL_ENV: 'production', DATABASE_URL: 'postgres://x/db', SM24_INDEXIERUNG: 'aus' }, erwartet: false },
+    { fall: 'Vorschau mit Verwaltung (Schalter aus der Datei)', env: { VERCEL: '1', VERCEL_ENV: 'production', DATABASE_URL: 'postgres://x/db', SM24_SCHAUFENSTER_DATEI: '1' }, erwartet: false },
+    { fall: 'Vorschau mit Verwaltung (SM24_SCHAUFENSTER=1)', env: { VERCEL: '1', VERCEL_ENV: 'production', DATABASE_URL: 'postgres://x/db', SM24_SCHAUFENSTER: '1' }, erwartet: false },
+    { fall: 'Vercel-Produktion mit Datenbank, Datei an, SM24_SCHAUFENSTER=0', env: { VERCEL: '1', VERCEL_ENV: 'production', DATABASE_URL: 'postgres://x/db', SM24_SCHAUFENSTER_DATEI: '1', SM24_SCHAUFENSTER: '0' }, erwartet: true },
   ];
 
   it.each(FAELLE)('$fall → indexierbar: $erwartet', ({ env, erwartet }) => {

@@ -1,10 +1,10 @@
 import 'server-only';
 
 /*
- * Meldungen für Umgebungen, die nichts speichern können: Schaufenster und
- * Vorschauen auf Vercel ohne Datenbank (speichernMoeglich in
- * src/lib/umgebung.ts). Ein späterer Versuch hilft dort nicht — deshalb ein
- * anderer Weg statt „bitte erneut versuchen“.
+ * Meldungen für Umgebungen, die keine Kundenvorgänge annehmen: Schaufenster,
+ * Vorschau mit Verwaltung und Vorschauen auf Vercel ohne Datenbank
+ * (kundenvorgaengeAnnehmen in src/lib/umgebung.ts). Ein späterer Versuch hilft
+ * dort nicht — deshalb ein anderer Weg statt „bitte erneut versuchen“.
  */
 
 /** Antwort auf jedes abgesendete Formular (src/lib/server/create-record.ts). */

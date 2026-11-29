@@ -41,7 +41,7 @@ SM24_DATA=json npx next build
 
 **Build.** `npm run build` ruft `scripts/build.mjs` auf:
 - In Produktion (`VERCEL_ENV=production`) bricht er ab, wenn Datenbank, `PAYLOAD_SECRET` oder `NEXT_PUBLIC_SITE_URL` fehlen.
-- Ausnahme Schaufenster: Steht in `scripts/schaufenster.json` `"aktiv": true`, baut die Produktion ohne Datenbank aus `content/*.json`. Das dient nur der Sichtprüfung: Die Seite nimmt nichts an, und Suchmaschinen bleiben gesperrt. `SM24_SCHAUFENSTER=1` oder `=0` in der Umgebung geht der Datei vor. Sobald eine Datenbank gesetzt ist, gilt wieder die volle Prüfung (`docs/LIVEGANG.md`).
+- Ausnahme Schaufenster: Steht in `scripts/schaufenster.json` `"aktiv": true`, baut die Produktion ohne Datenbank aus `content/*.json`. Das dient nur der Sichtprüfung: Die Seite nimmt nichts an, und Suchmaschinen bleiben gesperrt. `SM24_SCHAUFENSTER=1` oder `=0` in der Umgebung geht der Datei vor. Mit Datenbank wird daraus die Vorschau mit Verwaltung: Pflichtprüfung wie im vollen Betrieb (nur `NEXT_PUBLIC_SITE_URL` darf fehlen), das Backend ist nutzbar, Kunden gegenüber bleibt alles aus. Erst mit `"aktiv": false` gilt der volle Betrieb (`docs/LIVEGANG.md`).
 - Mit Datenbank laufen Migrationen (über die direkte Verbindung `DATABASE_URL_UNPOOLED`), Seed, Anlage des ersten Inhaber-Zugangs aus `SEED_ADMIN_*` und die Livegang-Prüfung (`npm run pruefen:livegang`; in Produktion ein Abbruch bei Platzhaltern in Firmendaten oder Rechtsseiten), danach `next build`.
 - Vorschau-Deployments überspringen Migration und Seed (`SM24_PREVIEW_MIGRATE=1` schaltet sie ein).
 - Lokal ohne externe `DATABASE_URL` startet `scripts/db.mjs` das eingebettete Postgres; als root scheitert dort `initdb`. Ohne Datenbank baut `SM24_DATA=json npx next build`.

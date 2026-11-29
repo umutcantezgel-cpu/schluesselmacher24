@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * ohne die Datenschicht anzufassen. Die Wege mit Datenbank prüft
  * create-record.db.test.ts. */
 
-const mocks = vi.hoisted(() => ({ getSettings: vi.fn(), vorgangAnlegen: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getSettings: vi.fn(), vorgangAnlegen: vi.fn(), createPayment: vi.fn() }));
 
 vi.mock('@/lib/data', () => ({
   TerminVergebenFehler: class TerminVergebenFehler extends Error {},
@@ -17,7 +17,7 @@ vi.mock('@/lib/data', () => ({
   vorgangAnlegen: mocks.vorgangAnlegen,
   vorgangDateienSetzen: vi.fn(),
 }));
-vi.mock('@/lib/integrations', () => ({ createPayment: vi.fn(), storageStatus: vi.fn(() => ({ configured: false })) }));
+vi.mock('@/lib/integrations', () => ({ createPayment: mocks.createPayment, storageStatus: vi.fn(() => ({ configured: false })) }));
 vi.mock('./benachrichtigungen', () => ({ benachrichtigeNeuerVorgang: vi.fn(async () => []) }));
 
 import { createRecord, OHNE_SPEICHER, type TrustedRecordInput } from './create-record';
@@ -33,7 +33,7 @@ const EINGABE: TrustedRecordInput = {
 } as unknown as TrustedRecordInput;
 
 beforeEach(() => {
-  for (const name of ['DATABASE_URL', 'POSTGRES_URL', 'SM24_DATA', 'VERCEL', 'VERCEL_ENV', 'SM24_READONLY_CONTENT']) {
+  for (const name of ['DATABASE_URL', 'POSTGRES_URL', 'SM24_DATA', 'VERCEL', 'VERCEL_ENV', 'SM24_READONLY_CONTENT', 'SM24_SCHAUFENSTER', 'SM24_SCHAUFENSTER_DATEI']) {
     vi.stubEnv(name, undefined);
   }
 });
@@ -73,6 +73,25 @@ describe('createRecord ohne Speicher', () => {
     expect((await createRecord(EINGABE)).error).toBe(OHNE_SPEICHER);
     expect(mocks.getSettings).not.toHaveBeenCalled();
     expect(mocks.vorgangAnlegen).not.toHaveBeenCalled();
+  });
+
+  it('lehnt in der Vorschau mit Verwaltung (Produktion mit Datenbank, Schalter an) ehrlich ab, ohne etwas anzulegen', async () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    // Schalter aus scripts/schaufenster.json (von next.config.ts eingesetzt) …
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', '1');
+    const termin = { ...EINGABE, kind: 'termin', appointment: { date: '2026-12-01', slot: '09:00' }, payment: { scope: 'anzahlung', amountCents: 4990, description: 'Anzahlung' } } as unknown as TrustedRecordInput;
+    for (const eingabe of [EINGABE, termin]) {
+      expect(await createRecord(eingabe)).toEqual({ ok: false, notices: [], error: OHNE_SPEICHER });
+    }
+    // … oder aus der Umgebung (SM24_SCHAUFENSTER=1 geht vor).
+    vi.stubEnv('SM24_SCHAUFENSTER_DATEI', '0');
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    expect((await createRecord(EINGABE)).error).toBe(OHNE_SPEICHER);
+    expect(mocks.getSettings).not.toHaveBeenCalled();
+    expect(mocks.vorgangAnlegen).not.toHaveBeenCalled();
+    expect(mocks.createPayment).not.toHaveBeenCalled();
   });
 
   it('nennt einen anderen Weg und verspricht keinen späteren Versuch', () => {

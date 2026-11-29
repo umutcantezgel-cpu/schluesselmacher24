@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,6 +21,25 @@ const mitVideos = videosFreiBei(process.env.SM24_VIDEOS);
  * (FA-INHALT-01C, A-076): So lädt keine Seite Skript der Einbettung. Mit Schalter kein Alias.
  */
 const videoAlias = videoRahmenAlias(mitVideos);
+
+/**
+ * Schaufenster-Schalter aus scripts/schaufenster.json (`aktiv`), beim Build gelesen. Fehlt die Datei oder ist
+ * sie ungültig, ist er aus — wie in scripts/build.mjs. Der Server-Code fragt `schaufensterSchalter()` in
+ * src/lib/umgebung.ts; die Datei selbst liegt nicht im Bundle. Deshalb setzt `env` unten den Wert als
+ * `SM24_SCHAUFENSTER_DATEI` wörtlich in den Code ein (auch in Vercel-Funktionen, die next.config.ts nie lesen).
+ * `headers()` läuft dagegen im Build-Prozess selbst und liest process.env: dort derselbe Wert.
+ * SM24_SCHAUFENSTER aus der Umgebung geht zur Laufzeit weiter vor.
+ */
+function schaufensterDatei(): '1' | '0' {
+  try {
+    const inhalt = JSON.parse(readFileSync(path.join(dirname, 'scripts', 'schaufenster.json'), 'utf8')) as { aktiv?: unknown };
+    return inhalt.aktiv === true ? '1' : '0';
+  } catch {
+    return '0';
+  }
+}
+const SCHAUFENSTER_DATEI = schaufensterDatei();
+process.env.SM24_SCHAUFENSTER_DATEI = SCHAUFENSTER_DATEI;
 
 /**
  * Content-Security-Policy.
@@ -70,6 +90,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Schaufenster-Schalter für den Server-Code (siehe schaufensterDatei oben); kein Geheimnis, nur '1' oder '0'.
+  env: { SM24_SCHAUFENSTER_DATEI: SCHAUFENSTER_DATEI },
   experimental: {
     /*
      * CSS als <style> im Kopf statt als eigene Datei: Auf langsamen Leitungen entfällt die

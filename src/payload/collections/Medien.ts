@@ -3,6 +3,7 @@ import type { CheckboxField, CollectionConfig, SelectField } from 'payload';
 import { select } from 'payload/shared';
 
 import { istTeam, oeffentlich } from '../access/rollen';
+import { dateiablagePruefen } from '../hooks/dateiablage';
 import { erneuernHooks } from '../hooks/revalidate';
 import { WORTMARKE_GROESSE, wortmarkeAblegen, wortmarkeAnbringen } from '../hooks/wortmarke';
 
@@ -79,6 +80,8 @@ export const Medien: CollectionConfig = {
       'Fotos höchstens 4 MB groß hochladen (JPEG, PNG, WebP oder AVIF), am besten im Querformat mit 1600 bis 2560 Pixel Breite. Schritt für Schritt: docs/betrieb/bilder-pflegen.md.',
   },
   hooks: {
+    // Ohne Dateiablage auf Vercel: klare Meldung statt eines allgemeinen Fehlers (hooks/dateiablage.ts).
+    beforeOperation: [dateiablagePruefen],
     // Fassung mit Wortmarke beim Hochladen (hooks/wortmarke.ts).
     beforeChange: [wortmarkeAnbringen],
     // Geänderte oder gelöschte Fotos erscheinen sofort auf den Seiten.

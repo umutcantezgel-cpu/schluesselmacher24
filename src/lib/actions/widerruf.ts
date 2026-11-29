@@ -14,7 +14,7 @@ import {
 import { nachDerAntwort, sendeWiderrufBetrieb, sendeWiderrufEingang } from '@/lib/server/benachrichtigungen';
 import { botVerdachtMelden, formularSchutzPruefen } from '@/lib/server/formular-schutz';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
-import { mitDatenbank } from '@/lib/umgebung';
+import { kundenvorgaengeAnnehmen, mitDatenbank } from '@/lib/umgebung';
 
 /** Formularwert als Text; fehlende Felder bleiben `undefined`. */
 function feld(formData: FormData, name: string): string | undefined {
@@ -87,7 +87,9 @@ export async function widerrufErklaeren(
       erklaerung: feld(formData, 'erklaerung'),
     },
     {
-      mitDatenbank: mitDatenbank(),
+      // Ohne Datenbank und in der Vorschau mit Verwaltung nichts speichern: Die Antwort verweist auf die
+      // E-Mail-Adresse des Betriebs (Status „ohne-speicher“), wie im Schaufenster.
+      mitDatenbank: mitDatenbank() && kundenvorgaengeAnnehmen(),
       firma: settings.company,
       jetzt: () => new Date(),
       vorgangFinden: widerrufVorgangFinden,

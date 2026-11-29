@@ -2,12 +2,13 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { sql } from '@payloadcms/db-postgres';
-import { ValidationError, getPayload, type Payload } from 'payload';
+import { APIError, ValidationError, getPayload, type Payload } from 'payload';
 import sharp from 'sharp';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import config from '@payload-config';
 import { STARTWERT_AUF_DEM_BILD } from '@/migrations/20261129_003304_medien_wortmarke';
+import { MELDUNG_OHNE_DATEIABLAGE } from '@/payload/hooks/dateiablage';
 import { lageDerWortmarke } from '@/payload/hooks/wortmarke';
 import type { Medien } from '@/payload-types';
 
@@ -149,5 +150,22 @@ describe('Medienablage: Original, Fassung mit Wortmarke, Angaben zu Kennzeichen 
     expect(await meldungen(payload.update({ collection: 'medien', id: ohneStelle.id, data: { alt: 'Erfundenes Bestandsbild, neu beschrieben' }, context }))).not.toEqual([]);
     const gespeichert = await payload.update({ collection: 'medien', id: ohneStelle.id, data: { aufDemBild: ['nichts'] }, context });
     expect(gespeichert.aufDemBild).toEqual(['nichts']);
+  });
+
+  it('auf Vercel ohne Dateiablage: klare Meldung statt eines allgemeinen Fehlers, kein Foto angelegt (FA-VORSCHAU-ADMIN)', async () => {
+    const vorher = (await payload.count({ collection: 'medien' })).totalDocs;
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('STORAGE_BUCKET', undefined);
+    try {
+      const fehler = await payload
+        .create({ collection: 'medien', data: { alt: 'Erfundenes Testbild', aufDemBild: ['nichts'] }, file: datei('testbild-ohne-ablage.png'), context })
+        .then(() => null, (e: unknown) => e);
+      expect(fehler).toBeInstanceOf(APIError);
+      expect((fehler as APIError).message).toBe(MELDUNG_OHNE_DATEIABLAGE);
+      expect((fehler as APIError).status).toBe(503);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect((await payload.count({ collection: 'medien' })).totalDocs).toBe(vorher);
   });
 });

@@ -109,6 +109,26 @@ describe('widerrufErklaeren', () => {
     expect(gespeichert).toHaveLength(0);
   });
 
+  it('speichert in der Vorschau mit Verwaltung nichts und verweist wie im Schaufenster auf die E-Mail-Adresse', async () => {
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgres://pooler/db');
+    vi.stubEnv('SM24_DATA', undefined);
+    vi.stubEnv('SM24_SCHAUFENSTER', '1');
+    try {
+      const ergebnis = await widerrufErklaeren(
+        null,
+        formular({ name: 'Erika Muster', email: 'erika@example.org', vorgangsnummer: 'SM24-T-2026-0007' }),
+      );
+      expect(ergebnis).toEqual({ status: 'ohne-speicher', email: 'info@schluesselmacher24.de' });
+      expect(gespeichert).toHaveLength(0);
+      expect(versand.kunde).toHaveLength(0);
+      expect(versand.betrieb).toHaveLength(0);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   describe('Bot-Schutz', () => {
     const eingabe = { name: 'Erika Muster', email: 'erika@example.org', vorgangsnummer: 'SM24-T-2026-0007' };
 

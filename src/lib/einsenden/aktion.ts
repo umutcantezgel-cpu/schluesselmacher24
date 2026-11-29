@@ -3,7 +3,9 @@
 import { getRecord, getSettings, vorgangAendern } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { verifyAccessToken } from '@/lib/server/access-token';
+import { OHNE_SPEICHER } from '@/lib/server/ohne-speicher';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
+import { istVorschauMitVerwaltung } from '@/lib/umgebung';
 
 import { einsendeAngebotFuerVorgang } from './schein';
 import { SENDUNGSNUMMER_MELDUNG, sendungsnummerAnwenden, type SendungsnummerErgebnis } from './sendung';
@@ -28,6 +30,9 @@ export async function sendungsnummerEintragen(eingabe: {
   nummer: string;
   variante?: string;
 }): Promise<SendungsnummerAntwort> {
+  // Vorschau mit Verwaltung: nichts am Vorgang ändern (wie createRecord). Im Schaufenster gibt es ohnehin keinen
+  // Vorgang zum Link.
+  if (istVorschauMitVerwaltung()) return { ok: false, meldung: OHNE_SPEICHER };
   if (!(await allowRequest(LIMITS.status))) return { ok: false, meldung: RATE_LIMIT_MESSAGE };
   const { recordId, token, nummer, variante } = eingabe ?? {};
   if (

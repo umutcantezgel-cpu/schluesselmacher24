@@ -4,9 +4,10 @@
  *
  * 1. Pflichtprüfungen: Ein Produktions-Build (VERCEL_ENV=production) bricht
  *    ab ohne Datenbank (Ausnahme: Schaufenster, siehe unten), ohne
- *    PAYLOAD_SECRET oder NEXT_PUBLIC_SITE_URL und ohne
- *    verschlüsselte Datenbankverbindung (DATABASE_CA_CERT oder sslmode). Fehlende
- *    Anbindungen (Cron, Dateiablage, Mail, Zahlung) ergeben Warnungen.
+ *    PAYLOAD_SECRET oder NEXT_PUBLIC_SITE_URL (Ausnahme: Vorschau mit
+ *    Verwaltung, siehe unten) und ohne verschlüsselte Datenbankverbindung
+ *    (DATABASE_CA_CERT oder sslmode). Fehlende Anbindungen (Cron, Dateiablage,
+ *    Mail, Zahlung) ergeben Warnungen.
  * 2. Mit Datenbank — lokal und in Produktion, in Vorschauen nur mit
  *    SM24_PREVIEW_MIGRATE=1:
  *    - lokales Postgres starten, falls keine externe Datenbank gesetzt ist
@@ -20,12 +21,18 @@
  *    Datenbank ändern.
  * 3. `next build`. Ohne Datenbank liest die Seite content/*.json.
  *
- * Schaufenster: Nur mit ausdrücklichem Schalter (scripts/schaufenster.json,
- * `aktiv: true`) darf ein Produktions-Build ohne Datenbank laufen. Die Seite
- * zeigt dann Gestaltung und Inhalte aus content/*.json, nimmt aber nichts an
- * und bleibt für Suchmaschinen gesperrt (src/lib/umgebung.ts). Sobald eine
- * Datenbank gesetzt ist, gilt die volle Pflichtprüfung — der Schalter lockert
- * sie nicht.
+ * Betriebsarten der Produktion (`betriebsart`), gesteuert vom Schalter
+ * scripts/schaufenster.json (`aktiv`) bzw. SM24_SCHAUFENSTER=1/0:
+ * - Schaufenster (Schalter an, keine Datenbank): Die Seite zeigt Gestaltung
+ *   und Inhalte aus content/*.json, nimmt nichts an und bleibt für
+ *   Suchmaschinen gesperrt (src/lib/umgebung.ts). Backend aus.
+ * - Vorschau mit Verwaltung (Schalter an, Datenbank gesetzt): Migrationen,
+ *   Seed, erster Zugang und Livegang-Prüfung wie im vollen Betrieb, das
+ *   Backend ist voll nutzbar. Kunden gegenüber gilt das Schaufenster: nichts
+ *   wird angenommen, Suchmaschinen bleiben gesperrt. Pflicht wie im vollen
+ *   Betrieb; nur NEXT_PUBLIC_SITE_URL darf fehlen (dann gilt die
+ *   Produktionsadresse von Vercel, src/lib/site-url.ts).
+ * - Voller Betrieb (Schalter aus): volle Pflichtprüfung.
  *
  * Bewusst reines Node-ESM ohne TypeScript-Importe: Die Prüfungen hier sind
  * eigenständig (gleiche Regeln wie src/lib/umgebung.ts). Jeder Fehler endet
@@ -70,11 +77,18 @@ export function istProduktionsBuild(env) {
 /** Schalter des Schaufensters, neben diesem Skript. */
 export const SCHAUFENSTER_DATEI = path.join(path.dirname(fileURLToPath(import.meta.url)), 'schaufenster.json');
 
+export const VORSCHAU_VERWALTUNG_HINWEIS =
+  'VORSCHAU MIT VERWALTUNG: Produktions-Build mit Datenbank, der Schaufenster-Schalter ist an (scripts/schaufenster.json '
+  + 'bzw. SM24_SCHAUFENSTER=1). Das Backend (/admin) ist voll nutzbar: anmelden, alle Bereiche ansehen, Inhalte bearbeiten. '
+  + 'Die Seite nimmt keine Bestellungen, Anfragen, Terminbuchungen, Widerrufe oder Uploads an und startet keine Zahlung; '
+  + 'Suchmaschinen bleiben gesperrt. Ende der Vorschau: in scripts/schaufenster.json "aktiv": false eintragen (oder '
+  + 'SM24_SCHAUFENSTER=0 in Vercel) und neu bauen, dann gilt der volle Betrieb mit voller Pflichtprüfung (docs/LIVEGANG.md).';
+
 export const SCHAUFENSTER_HINWEIS =
   'SCHAUFENSTER: Produktions-Build ohne Datenbank (Schalter in scripts/schaufenster.json). Die Seite zeigt Gestaltung und '
   + 'Inhalte aus content/*.json. Backend, Bestellungen, Anfragen, Uploads, E-Mails und Online-Zahlung sind aus, '
   + 'Suchmaschinen bleiben gesperrt. Ende des Schaufensters: Datenbank-Variablen in Vercel setzen (docs/LIVEGANG.md), '
-  + 'dann gilt wieder die volle Pflichtprüfung.';
+  + 'dann folgt die Vorschau mit Verwaltung, solange der Schalter an ist.';
 
 /**
  * Liest `aktiv` aus der Schalterdatei. Fehlt sie oder ist sie ungültig, ist
@@ -100,6 +114,22 @@ export function schaufensterErlaubt(env, dateiAktiv = false) {
   if (schalter === '1') return true;
   if (schalter === '0') return false;
   return dateiAktiv;
+}
+
+/**
+ * Betriebsart eines Builds.
+ * - `ausserhalb-der-produktion`: Vorschau oder lokal, keine Pflichtprüfung.
+ * - `schaufenster`: Produktion ohne Datenbank, Schalter an.
+ * - `vorschau-mit-verwaltung`: Produktion mit Datenbank, Schalter an.
+ * - `voller-betrieb`: Produktion ohne Schalter (mit oder, dann abgebrochen, ohne Datenbank).
+ * @param {Umgebung} env
+ * @param {{ schaufenster?: boolean }} [optionen] `schaufenster`: Schalter ist an (schaufensterErlaubt)
+ * @returns {'ausserhalb-der-produktion' | 'schaufenster' | 'vorschau-mit-verwaltung' | 'voller-betrieb'}
+ */
+export function betriebsart(env, { schaufenster = false } = {}) {
+  if (!istProduktionsBuild(env)) return 'ausserhalb-der-produktion';
+  if (!schaufenster) return 'voller-betrieb';
+  return datenbankUrl(env) ? 'vorschau-mit-verwaltung' : 'schaufenster';
 }
 
 /** sslmode-Werte, mit denen `pg` ohne eigenes Zertifikat verschlüsselt verbindet. */
@@ -139,18 +169,21 @@ export function pruefeUmgebung(env, { schaufenster = false } = {}) {
   const fehler = [];
   /** @type {string[]} */
   const warnungen = [];
-  if (!istProduktionsBuild(env)) return { fehler, warnungen };
+  const art = betriebsart(env, { schaufenster });
+  if (art === 'ausserhalb-der-produktion') return { fehler, warnungen };
 
   // Schaufenster: nur ganz ohne Datenbank. Geheimnis, Site-URL und Anbindungen
   // braucht es dann nicht — das Backend ist aus (src/payload/betrieb.ts), die
   // Adresse kommt von Vercel (src/lib/site-url.ts).
-  if (schaufenster && !datenbankUrl(env)) {
+  if (art === 'schaufenster') {
     warnungen.push(SCHAUFENSTER_HINWEIS);
     return { fehler, warnungen };
   }
-  if (schaufenster) {
-    warnungen.push('Der Schaufenster-Schalter ist noch an, wirkt aber nicht mehr: Eine Datenbank ist gesetzt. Bitte scripts/schaufenster.json auf "aktiv": false stellen.');
-  }
+  // Vorschau mit Verwaltung: dieselben Pflichten wie im vollen Betrieb (Datenbank
+  // verschlüsselt, Geheimnis, erster Zugang und Livegang-Prüfung in planeBuild),
+  // nur die Site-URL darf fehlen (siehe unten).
+  const vorschau = art === 'vorschau-mit-verwaltung';
+  if (vorschau) warnungen.push(VORSCHAU_VERWALTUNG_HINWEIS);
 
   if (!datenbankUrl(env)) fehler.push('DATABASE_URL (oder POSTGRES_URL) fehlt — ohne Datenbank kein Backend, keine Vorgänge.');
   else if (env.SM24_DATA === 'json') fehler.push('SM24_DATA=json ist in Produktion nicht erlaubt (Seite liefe ohne Datenbank).');
@@ -165,7 +198,19 @@ export function pruefeUmgebung(env, { schaufenster = false } = {}) {
   const geheimnis = wert(env, 'PAYLOAD_SECRET');
   if (!geheimnis) fehler.push('PAYLOAD_SECRET fehlt (mindestens 32 zufällige Zeichen, z. B. `openssl rand -hex 32`).');
   else if (geheimnis.length < 32) warnungen.push('PAYLOAD_SECRET ist kürzer als 32 Zeichen.');
-  if (!wert(env, 'NEXT_PUBLIC_SITE_URL')) fehler.push('NEXT_PUBLIC_SITE_URL fehlt (z. B. https://schluesselmacher24.de).');
+  if (!wert(env, 'NEXT_PUBLIC_SITE_URL')) {
+    // Ohne sie nimmt die Seite die Produktionsadresse von Vercel (VERCEL_PROJECT_PRODUCTION_URL,
+    // src/lib/site-url.ts) — für Links, Anmelde-Herkunft (src/payload/betrieb.ts) und Metadaten
+    // genügt das, solange nichts angenommen, gemailt oder bezahlt wird und nichts in den Index darf.
+    if (vorschau) {
+      warnungen.push(
+        'NEXT_PUBLIC_SITE_URL fehlt: Die Vorschau nutzt die Produktionsadresse von Vercel. Für den vollen Betrieb ist sie Pflicht '
+          + '(z. B. https://schluesselmacher24.de).',
+      );
+    } else {
+      fehler.push('NEXT_PUBLIC_SITE_URL fehlt (z. B. https://schluesselmacher24.de).');
+    }
+  }
 
   for (const { namen, folge } of ANBINDUNGEN) {
     const fehlend = namen.filter((name) => !wert(env, name));

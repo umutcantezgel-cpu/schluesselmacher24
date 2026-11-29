@@ -19,14 +19,45 @@ Im Schaufenster gilt:
 
 **Wann die Seite in Suchmaschinen erscheinen darf.** Das entscheidet eine Stelle (`indexierungErlaubt()` in `src/lib/umgebung.ts`), und zwar beim Build:
 
-- Produktion bei Vercel mit Datenbank: ja, aber nur unter `schluesselmacher24.de` und `www.schluesselmacher24.de`. Die Vercel-Adresse (`*.vercel.app`) und jede andere Adresse liefern weiter die Kopfzeile `X-Robots-Tag: noindex`.
-- Vorschau und Schaufenster: nein.
+- Produktion bei Vercel mit Datenbank und ohne Schaufenster-Schalter (voller Betrieb): ja, aber nur unter `schluesselmacher24.de` und `www.schluesselmacher24.de`. Die Vercel-Adresse (`*.vercel.app`) und jede andere Adresse liefern weiter die Kopfzeile `X-Robots-Tag: noindex`.
+- Vorschau, Schaufenster und Vorschau mit Verwaltung (siehe unten): nein.
 - Eigener Server außerhalb von Vercel: nur mit `SM24_INDEXIERUNG=an`.
 - `SM24_INDEXIERUNG=aus` ist die Notbremse: Dann wird nichts aufgenommen, auch nicht die Produktion.
 
 Der Wert muss beim Build gesetzt sein; jede Änderung braucht ein neues Deployment. Im Normalfall bleibt die Variable in Vercel leer.
 
-Das Schaufenster endet von selbst: Sobald in Vercel (Scope Production) eine Datenbank gesetzt ist (Schritte 2 und 5), gilt wieder die volle Pflichtprüfung, und der Build legt Tabellen, Inhalte und den ersten Zugang an. Danach in `scripts/schaufenster.json` `"aktiv": false` eintragen, sonst fiele die Produktion nach einem Verlust der Datenbank-Variablen still ins Schaufenster zurück. `SM24_SCHAUFENSTER=0` in Vercel verhindert auch ohne Commit weitere Schaufenster-Builds (`=1` erlaubt sie ohne die Datei). Die Variable wirkt nur beim Build: Das laufende Deployment bleibt erreichbar, bis ein anderes ausgeliefert oder es in Vercel entfernt wird.
+Sobald in Vercel (Scope Production) eine Datenbank gesetzt ist und der Schalter an bleibt, wird aus dem Schaufenster die **Vorschau mit Verwaltung** (nächster Abschnitt): Das Backend ist nutzbar, Kunden gegenüber bleibt alles aus. Den vollen Betrieb gibt es erst, wenn der Schalter aus ist: in `scripts/schaufenster.json` `"aktiv": false` eintragen oder in Vercel `SM24_SCHAUFENSTER=0` setzen (`=1` schaltet ihn ohne die Datei ein; die Variable geht der Datei vor). Mit ausgeschaltetem Schalter gilt die volle Pflichtprüfung, und eine Produktion ohne Datenbank-Variablen bricht ab, statt still ins Schaufenster zurückzufallen. Schalter und Variable wirken beim Build: Das laufende Deployment bleibt, wie es ist, bis ein neues ausgeliefert wird.
+
+## Vorschau mit Verwaltung: Backend ansehen vor dem Livegang
+
+Für die Zeit, in der die Inhaberin sich im Backend anmelden und alle Bereiche mit den Inhalten ansehen will, bevor Zahlung, Mail und Dateiablage eingerichtet sind und bevor echte Bestellungen angenommen werden.
+
+**Wann sie gilt:** Produktion bei Vercel, Datenbank gesetzt **und** Schaufenster-Schalter an (`scripts/schaufenster.json` mit `"aktiv": true`, so wie jetzt, oder `SM24_SCHAUFENSTER=1` in Vercel). Ohne Datenbank bleibt es beim Schaufenster, ohne Schalter gilt der volle Betrieb.
+
+**Einrichten in Vercel (Projekt `schluesselmacher24`, alle Variablen nur im Scope Production):**
+
+1. **Datenbank:** Am schnellsten über **Storage → Create Database → Neon** (Postgres, kostenloser Tarif, Region Frankfurt). Beim Verbinden mit dem Projekt nur die Umgebung **Production** anhaken, nicht Preview und nicht Development, und kein eigenes Präfix eintragen. Neon setzt die Verbindungen selbst: `DATABASE_URL` bzw. `POSTGRES_URL` (gepoolt) und `DATABASE_URL_UNPOOLED` bzw. `POSTGRES_URL_NON_POOLING` (direkt, für die Migrationen). Beide enthalten `sslmode=require` und sind damit verschlüsselt, `DATABASE_CA_CERT` braucht es dann nicht.
+   Alternative: die Supabase-Datenbank aus Abschnitt 2 mit `DATABASE_URL`, `DATABASE_URL_UNPOOLED` und `DATABASE_CA_CERT`. Ohne `DATABASE_CA_CERT` lehnt `pg` das Zertifikat von Supabase ab.
+2. **`PAYLOAD_SECRET`:** mindestens 32 zufällige Zeichen, z. B. `openssl rand -hex 32`. Es bleibt auch für den Livegang dasselbe.
+3. **`SEED_ADMIN_EMAIL`** und **`SEED_ADMIN_PASSWORD`** (mindestens 12 Zeichen): Daraus legt der erste Build den Zugang der Inhaberin an. Ohne sie bricht der Build ab, solange es noch keinen Zugang gibt.
+4. **`NEXT_PUBLIC_SITE_URL`** und **`NEXT_PUBLIC_SERVER_URL`** leer lassen, solange die Domain nicht im Projekt eingetragen ist (Schritt 5.3). Die Seite nimmt dann die Produktionsadresse von Vercel. Der Build warnt nur. Im vollen Betrieb ist `NEXT_PUBLIC_SITE_URL` Pflicht.
+5. Nicht nötig: `PAYMENT_*`, `MAIL_*` und `CRON_SECRET`. Der Build nennt sie als Warnung. `STORAGE_*` (Abschnitt 2) nur, wenn im Backend schon Bilder hochgeladen werden sollen.
+6. **Deployments →** neuestes Production-Deployment **→ Redeploy**. Im Build-Log steht zuerst `⚠ VORSCHAU MIT VERWALTUNG: …`, danach laufen Migrationen, Seed (Inhalte aus `content/*.json`), die Anlage des Zugangs („Zugang … angelegt“), die Livegang-Prüfung und `next build`. Bricht die Livegang-Prüfung ab, stehen die Fundstellen im Log (wie in Abschnitt 6).
+7. `https://<Produktionsadresse>/admin` öffnen und mit `SEED_ADMIN_EMAIL` und `SEED_ADMIN_PASSWORD` anmelden. Die Produktionsadresse steht in Vercel unter **Settings → Domains**, ohne eigene Domain ist es `<projekt>.vercel.app`. Nicht die Adresse eines einzelnen Deployments nehmen (`…-<kennung>.vercel.app`): Dort scheitert die Anmeldung, weil das Backend seine Schnittstelle unter der Produktionsadresse aufruft. Nach der ersten Anmeldung das Passwort ändern (oben rechts **Konto**) und es gut notieren. Ohne Mail-Anbindung kommt „Passwort vergessen“ nicht an. `SEED_ADMIN_PASSWORD` danach in Vercel löschen.
+
+**Was dann geht:**
+
+- Anmelden und jeden Bereich ansehen und bearbeiten, zum Beispiel Shop › Artikel und Zylindersysteme, Aufträge › Vorgänge (leer), Inhalte › Seiten, Ratgeber und Bildstellen, Verwaltung › Einstellungen. Die Seite liest ihre Inhalte jetzt aus der Datenbank, Änderungen sind dort sofort zu sehen.
+- Ab jetzt gilt der Stand im Backend. Änderungen an `content/*.json` wirken nicht mehr.
+
+**Was nicht geht (wie im Schaufenster):**
+
+- Bestellungen, Anfragen, Rückrufwünsche, Partnerbewerbungen, Terminbuchungen, Widerrufe, Uploads und „Jetzt bezahlen“ werden mit derselben ehrlichen Meldung abgelehnt. Es wird kein Vorgang angelegt, keine E-Mail verschickt und keine Zahlung gestartet.
+- Bilder und Dateien im Backend hochladen geht nur mit Dateiablage (`STORAGE_*`, Abschnitt 2). Ohne sie meldet das Backend „Hochladen ist hier noch nicht möglich. Für Dateien ist noch keine Dateiablage eingerichtet …“. Alles andere lässt sich trotzdem speichern.
+- Suchmaschinen: Jede Seite trägt noindex. Die Rechtsseiten zeigen den Kasten „Hinweis für die Redaktion“.
+- Die täglichen Crons tun ohne `CRON_SECRET` nichts.
+
+**Ende der Vorschau:** Abschnitte 2 bis 5 vervollständigen (Zahlung, Mail, Dateiablage, `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`, Domain), dann in `scripts/schaufenster.json` `"aktiv": false` eintragen (Commit auf `main`) oder in Vercel `SM24_SCHAUFENSTER=0` setzen und neu deployen. Ab diesem Build gilt der volle Betrieb mit voller Pflichtprüfung: Die Seite nimmt Bestellungen an, und unter der Domain dürfen Suchmaschinen sie aufnehmen. Bleibt es bei derselben Datenbank, bleibt alles erhalten, was im Backend gepflegt wurde. Kommt für den Livegang eine andere Datenbank (etwa Supabase Pro statt der kostenlosen Neon-Datenbank), beginnt sie wieder mit dem Seed. Gepflegte Inhalte dann vorher übertragen (`pg_dump`/`pg_restore`, siehe [Wiederherstellung](#wiederherstellung)) oder von Hand nachtragen.
 
 ## Überblick
 
@@ -131,7 +162,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
 
 ## 6. Erster Deploy und Abnahme
 
-1. **Deployments → Redeploy** auf `main`, ohne Build-Cache. Im Build-Log läuft:
+1. Vorher den Schaufenster-Schalter ausschalten (`scripts/schaufenster.json` `"aktiv": false` oder `SM24_SCHAUFENSTER=0`), sonst läuft die Vorschau mit Verwaltung und lehnt jede Testbestellung ab. Dann **Deployments → Redeploy** auf `main`, ohne Build-Cache. Im Build-Log läuft:
    - Prüfung der Pflichtvariablen (bricht mit klarer Meldung ab, wenn etwas fehlt; ganz ohne Datenbank baut nur das Schaufenster, siehe oben)
    - Migrationen, Seed (Firmendaten, Preise, Inhalte)
    - Anlage des ersten Backend-Zugangs

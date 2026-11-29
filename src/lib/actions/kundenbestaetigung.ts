@@ -3,7 +3,9 @@
 import { getRecord, vorgangAendern } from '@/lib/data';
 import { BESTAETIGUNG_MELDUNG, bestaetigungsLage, kundenbestaetigungAnwenden } from '@/lib/partner/kundenbestaetigung';
 import { verifyAccessToken } from '@/lib/server/access-token';
+import { OHNE_SPEICHER } from '@/lib/server/ohne-speicher';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
+import { istVorschauMitVerwaltung } from '@/lib/umgebung';
 
 export interface KundenbestaetigungErgebnis {
   ok: boolean;
@@ -17,6 +19,9 @@ export interface KundenbestaetigungErgebnis {
  * rufen Links zur Vorschau ab).
  */
 export async function ausfuehrungBestaetigen(eingabe: { recordId: string; key: string }): Promise<KundenbestaetigungErgebnis> {
+  // Vorschau mit Verwaltung: nichts am Vorgang ändern (wie createRecord). Im Schaufenster gibt es ohnehin keinen
+  // Vorgang zum Link.
+  if (istVorschauMitVerwaltung()) return { ok: false, meldung: OHNE_SPEICHER };
   if (!(await allowRequest(LIMITS.status))) return { ok: false, meldung: RATE_LIMIT_MESSAGE };
   const { recordId, key } = eingabe ?? {};
   if (typeof recordId !== 'string' || typeof key !== 'string' || recordId.length > 40 || key.length > 128) {
