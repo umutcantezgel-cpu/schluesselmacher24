@@ -101,3 +101,7 @@ Kurz:
 5. Foto der Bildstelle zuordnen: Inhalte › Bildstellen, im Datensatz oder am Modell.
 
 Entscheidung des Inhabers, die hier ankommt: Die Farbe der „24“ folgt der „24“ im Seitenkopf (heute Markenblau). Fällt die Entscheidung zu MA-65 auf Orange, genügt die Änderung in `area-theme.ts`; neue Fassungen tragen dann Orange (ältere siehe offene Frage 2).
+
+## Abnahme durch den Orchestrator (29.11.2026, gegen 02:15 MEZ)
+- Übernommen als a55f8b8. Gemeinsamer Stand: Typprüfung, Lint, Unit 5622, DB 232 grün; Build mit neuer, leerer Datenbank `sm24_schluss` in der Prüfkopie: Migrationen bis `20261129_003304_medien_wortmarke`, Livegang-Prüfung ohne Fund, 206/206.
+- Offene Fragen: (1) statischer Bold-Schnitt von @fontsource ist dieselbe Schrift: genügt; (2) Neuerzeugen vorhandener Fassungen nach einem Farbwechsel: erst, wenn es Fotos gibt und MA-65 entschieden ist; (3) Zuschnitt: Hinweis in der Anleitung genügt; (4) ältere Fotos: es gibt keine; (5) `filterOptions` am Feld `bild`: Anleitung genügt vorerst; (6) BILDBEDARF.md: Aufnahmeliste zieht beim Abschluss nach `docs/` um (vorgemerkt), Teil C wird dabei berichtigt; (7) Testreste in `private-uploads/`: vom Werkzeug ignoriert, vorgemerkt.
