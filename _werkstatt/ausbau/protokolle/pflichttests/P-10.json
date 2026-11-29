@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-10",
   "titel": "Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt",
-  "zeit": "2026-11-28T21:41:26.095Z",
+  "zeit": "2026-11-29T01:19:43.425Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 13771
+      "dauer_ms": 14552
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 8635
+      "dauer_ms": 9143
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10342
+      "dauer_ms": 9847
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 8322
+      "dauer_ms": 9122
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Schritt „Um welches Objekt geht es?“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 730
+          "dauer_ms": 855
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 629
+          "dauer_ms": 636
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
           "ergebnis": "ok",
           "detail": "2 Eingaben unverändert (über „Garage, Keller, Nebengebäude und Außenflächen“ und zurück)",
-          "dauer_ms": 981
+          "dauer_ms": 998
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 1237
+          "dauer_ms": 1249
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "Server lehnt ab",
           "ergebnis": "ok",
           "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
-          "dauer_ms": 645
+          "dauer_ms": 646
         },
         {
           "nr": 6,
@@ -100,15 +100,15 @@
           "erwartung": "Schwerpunkte, Budget sichtbar",
           "ergebnis": "ok",
           "detail": "Um welches Objekt geht es? → Zugänge und leicht erreichbare Fenster → Garage, Keller, Nebengebäude und Außenflächen → Vorhandene Kamera-, Alarm- oder Schließtechnik → Wo liegt Ihr Schwerpunkt? → Internet, WLAN und gewünschte App-Steuerung → Fotos und Grundriss hochladen → Budgetrahmen und Vor-Ort-Te",
-          "dauer_ms": 7
+          "dauer_ms": 13
         },
         {
           "nr": 8,
           "name": "Anfrage absenden (Kontakt)",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0025",
-          "dauer_ms": 666
+          "detail": "Vorgangsnummer SM24-A-2026-0037",
+          "dauer_ms": 691
         },
         {
           "nr": 9,
@@ -116,23 +116,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1284
+          "dauer_ms": 1720
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0025 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0037 im Admin",
           "ergebnis": "ok",
-          "detail": "id 42, Status neu, Art anfrage, Bereich sicherheitstechnik",
-          "dauer_ms": 52
+          "detail": "id 80, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 29
         },
         {
           "nr": 11,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0025",
-          "dauer_ms": 1590
+          "detail": "SM24-A-2026-0037",
+          "dauer_ms": 1812
         },
         {
           "nr": 12,
@@ -140,14 +140,14 @@
           "erwartung": "Bedarf, Budget, Kontakt und Uploads im Vorgang",
           "ergebnis": "ok",
           "detail": "objektfoto/–, objektfoto/–, grundriss/–, grundriss/–",
-          "dauer_ms": 0
+          "dauer_ms": 1
         }
       ],
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0025",
-          "id": 42,
+          "nummer": "SM24-A-2026-0037",
+          "id": 80,
           "art": "anfrage",
           "bereich": "sicherheitstechnik",
           "status": "neu"
@@ -156,9 +156,9 @@
       "hinweise": [],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-10/P-10-desktop-01-sicherheit-zusammenfassung.jpg",
-        "bilder/arbeit/FA-QA-01/P-10/P-10-desktop-02-admin-sm24-a-2026-0025.jpg"
+        "bilder/arbeit/FA-QA-01/P-10/P-10-desktop-02-admin-sm24-a-2026-0037.jpg"
       ],
-      "dauer_ms": 13771,
+      "dauer_ms": 14552,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -173,7 +173,7 @@
           "erwartung": "Schritt „Um welches Objekt geht es?“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 680
+          "dauer_ms": 795
         },
         {
           "nr": 2,
@@ -196,8 +196,8 @@
           "name": "Anfrage absenden (Kontakt)",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0026",
-          "dauer_ms": 1263
+          "detail": "Vorgangsnummer SM24-A-2026-0038",
+          "dauer_ms": 869
         },
         {
           "nr": 5,
@@ -205,23 +205,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1303
+          "dauer_ms": 1706
         },
         {
           "nr": 6,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0026 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0038 im Admin",
           "ergebnis": "ok",
-          "detail": "id 43, Status neu, Art anfrage, Bereich sicherheitstechnik",
-          "dauer_ms": 38
+          "detail": "id 81, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 33
         },
         {
           "nr": 7,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0026",
-          "dauer_ms": 1594
+          "detail": "SM24-A-2026-0038",
+          "dauer_ms": 1767
         },
         {
           "nr": 8,
@@ -235,8 +235,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0026",
-          "id": 43,
+          "nummer": "SM24-A-2026-0038",
+          "id": 81,
           "art": "anfrage",
           "bereich": "sicherheitstechnik",
           "status": "neu"
@@ -245,9 +245,9 @@
       "hinweise": [],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-10/P-10-iphone-01-sicherheit-zusammenfassung.jpg",
-        "bilder/arbeit/FA-QA-01/P-10/P-10-iphone-02-admin-sm24-a-2026-0026.jpg"
+        "bilder/arbeit/FA-QA-01/P-10/P-10-iphone-02-admin-sm24-a-2026-0038.jpg"
       ],
-      "dauer_ms": 8635,
+      "dauer_ms": 9143,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -262,7 +262,7 @@
           "erwartung": "Schritt „Um welches Objekt geht es?“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 700
+          "dauer_ms": 725
         },
         {
           "nr": 2,
@@ -285,8 +285,8 @@
           "name": "Anfrage absenden (Kontakt)",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0027",
-          "dauer_ms": 446
+          "detail": "Vorgangsnummer SM24-A-2026-0039",
+          "dauer_ms": 457
         },
         {
           "nr": 5,
@@ -294,23 +294,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1562
+          "dauer_ms": 1658
         },
         {
           "nr": 6,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0027 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0039 im Admin",
           "ergebnis": "ok",
-          "detail": "id 44, Status neu, Art anfrage, Bereich sicherheitstechnik",
-          "dauer_ms": 25
+          "detail": "id 82, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 35
         },
         {
           "nr": 7,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0027",
-          "dauer_ms": 1646
+          "detail": "SM24-A-2026-0039",
+          "dauer_ms": 1803
         },
         {
           "nr": 8,
@@ -324,8 +324,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0027",
-          "id": 44,
+          "nummer": "SM24-A-2026-0039",
+          "id": 82,
           "art": "anfrage",
           "bereich": "sicherheitstechnik",
           "status": "neu"
@@ -334,9 +334,9 @@
       "hinweise": [],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-10/P-10-ipad-01-sicherheit-zusammenfassung.jpg",
-        "bilder/arbeit/FA-QA-01/P-10/P-10-ipad-02-admin-sm24-a-2026-0027.jpg"
+        "bilder/arbeit/FA-QA-01/P-10/P-10-ipad-02-admin-sm24-a-2026-0039.jpg"
       ],
-      "dauer_ms": 10342,
+      "dauer_ms": 9847,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -351,7 +351,7 @@
           "erwartung": "Schritt „Um welches Objekt geht es?“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 671
+          "dauer_ms": 743
         },
         {
           "nr": 2,
@@ -367,15 +367,15 @@
           "erwartung": "Schwerpunkte, Budget sichtbar",
           "ergebnis": "ok",
           "detail": "Um welches Objekt geht es? → Zugänge und leicht erreichbare Fenster → Garage, Keller, Nebengebäude und Außenflächen → Vorhandene Kamera-, Alarm- oder Schließtechnik → Wo liegt Ihr Schwerpunkt? → Internet, WLAN und gewünschte App-Steuerung → Fotos und Grundriss hochladen → Budgetrahmen und Vor-Ort-Te",
-          "dauer_ms": 1
+          "dauer_ms": 2
         },
         {
           "nr": 4,
           "name": "Anfrage absenden (Kontakt)",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0028",
-          "dauer_ms": 1263
+          "detail": "Vorgangsnummer SM24-A-2026-0040",
+          "dauer_ms": 858
         },
         {
           "nr": 5,
@@ -383,23 +383,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1233
+          "dauer_ms": 1678
         },
         {
           "nr": 6,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0028 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0040 im Admin",
           "ergebnis": "ok",
-          "detail": "id 45, Status neu, Art anfrage, Bereich sicherheitstechnik",
-          "dauer_ms": 25
+          "detail": "id 83, Status neu, Art anfrage, Bereich sicherheitstechnik",
+          "dauer_ms": 30
         },
         {
           "nr": 7,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0028",
-          "dauer_ms": 1574
+          "detail": "SM24-A-2026-0040",
+          "dauer_ms": 1783
         },
         {
           "nr": 8,
@@ -413,8 +413,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0028",
-          "id": 45,
+          "nummer": "SM24-A-2026-0040",
+          "id": 83,
           "art": "anfrage",
           "bereich": "sicherheitstechnik",
           "status": "neu"
@@ -423,9 +423,9 @@
       "hinweise": [],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-10/P-10-android-01-sicherheit-zusammenfassung.jpg",
-        "bilder/arbeit/FA-QA-01/P-10/P-10-android-02-admin-sm24-a-2026-0028.jpg"
+        "bilder/arbeit/FA-QA-01/P-10/P-10-android-02-admin-sm24-a-2026-0040.jpg"
       ],
-      "dauer_ms": 8322,
+      "dauer_ms": 9122,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
