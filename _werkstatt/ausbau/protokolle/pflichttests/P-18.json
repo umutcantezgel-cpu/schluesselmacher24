@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-18",
   "titel": "Admin: Preise unter Shop › Zylindersysteme ändern, auf der Seite wiederfinden, zurücksetzen",
-  "zeit": "2026-11-28T21:47:00.075Z",
+  "zeit": "2026-11-29T01:25:58.798Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,7 +11,7 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 16619
+      "dauer_ms": 15862
     }
   ],
   "kontaktbogen": "bilder/abschluss/FA-QA-01/P-18-kontaktbogen.jpg",
@@ -28,7 +28,7 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1652
+          "dauer_ms": 1709
         },
         {
           "nr": 2,
@@ -36,7 +36,7 @@
           "erwartung": "Feld „Grundpreis Doppelzylinder“ mit Startwert",
           "ergebnis": "ok",
           "detail": "Startwert 29.9; Seite zeigt ab 29,90 €",
-          "dauer_ms": 3074
+          "dauer_ms": 3104
         },
         {
           "nr": 3,
@@ -44,7 +44,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.",
-          "dauer_ms": 472
+          "dauer_ms": 450
         },
         {
           "nr": 4,
@@ -52,7 +52,7 @@
           "erwartung": "„Doppelzylinder ab 31,90 €“",
           "ergebnis": "ok",
           "detail": "Seite: ab 31,90 €",
-          "dauer_ms": 843
+          "dauer_ms": 784
         },
         {
           "nr": 5,
@@ -60,7 +60,7 @@
           "erwartung": "Speichern scheitert mit Hinweis",
           "ergebnis": "ok",
           "detail": "Das folgende Feld ist nicht korrekt: bksPz88.doppelzylinder",
-          "dauer_ms": 1956
+          "dauer_ms": 1662
         },
         {
           "nr": 6,
@@ -68,7 +68,7 @@
           "erwartung": "Speichern erfolgreich, Seite zeigt wieder den Startwert",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.; Seite: ab 29,90 €",
-          "dauer_ms": 2936
+          "dauer_ms": 3125
         },
         {
           "nr": 7,
@@ -76,7 +76,7 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1796
+          "dauer_ms": 1646
         },
         {
           "nr": 8,
@@ -84,7 +84,7 @@
           "erwartung": "Feld schreibgeschützt oder Speichern abgelehnt",
           "ergebnis": "ok",
           "detail": "schreibgeschützt",
-          "dauer_ms": 2842
+          "dauer_ms": 2349
         }
       ],
       "befunde": [],
@@ -94,7 +94,7 @@
         "bilder/arbeit/FA-QA-01/P-18/P-18-desktop-01-admin-zylindersysteme.jpg",
         "bilder/arbeit/FA-QA-01/P-18/P-18-desktop-02-pz88-neuer-preis.jpg"
       ],
-      "dauer_ms": 16619,
+      "dauer_ms": 15862,
       "geraetName": "Chromium Desktop 1440 × 900"
     }
   ]
