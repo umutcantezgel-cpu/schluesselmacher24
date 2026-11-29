@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-09",
   "titel": "Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung",
-  "zeit": "2026-11-28T21:40:44.382Z",
+  "zeit": "2026-11-29T01:19:00.051Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 15313
+      "dauer_ms": 16257
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10564
+      "dauer_ms": 10964
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10678
+      "dauer_ms": 11605
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10105
+      "dauer_ms": 10868
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Objektart „Hotel“ vorgewählt",
           "ergebnis": "ok",
           "detail": "HTTP 200, Hotel gewählt: ja",
-          "dauer_ms": 814
+          "dauer_ms": 858
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
           "ergebnis": "ok",
           "detail": "20 Eingaben unverändert (über „3. Welche Lösung wünschen Sie?“ und zurück)",
-          "dauer_ms": 1002
+          "dauer_ms": 1024
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 1554
+          "dauer_ms": 1566
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "Server lehnt ab",
           "ergebnis": "ok",
           "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
-          "dauer_ms": 648
+          "dauer_ms": 650
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "letzter Schritt erreicht",
           "ergebnis": "ok",
           "detail": "1. Um welches Objekt geht es?:weiter → 2. Wie groß ist der Umfang?:weiter → 3. Welche Lösung wünschen Sie?:weiter → 4. Wie soll die Anlage verwaltet werden?:weiter → 5. Wer soll welche Tür öffnen können?:weiter → 6. Ein Objekt oder mehrere Liegenschaften?:weiter → 7. Was ist schon vorhanden?:weiter → 8. Gibt es besondere Türen?:weiter → 9. Wie soll das Projekt ablaufen?:weiter → 10. Grundriss und ",
-          "dauer_ms": 2
+          "dauer_ms": 4
         },
         {
           "nr": 6,
@@ -92,7 +92,7 @@
           "erwartung": "Rückmeldung mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "Vorgangsnummer SM24-P-2026-0005",
-          "dauer_ms": 441
+          "dauer_ms": 483
         },
         {
           "nr": 7,
@@ -100,15 +100,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1280
+          "dauer_ms": 1655
         },
         {
           "nr": 8,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-P-2026-0005 im Admin",
           "ergebnis": "ok",
-          "detail": "id 38, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
-          "dauer_ms": 32
+          "detail": "id 76, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 34
         },
         {
           "nr": 9,
@@ -116,7 +116,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-P-2026-0005",
-          "dauer_ms": 1733
+          "dauer_ms": 1798
         },
         {
           "nr": 10,
@@ -139,7 +139,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-P-2026-0005",
-          "id": 38,
+          "id": 76,
           "art": "projekt",
           "bereich": "elektronische-zutrittsloesungen",
           "status": "neu"
@@ -151,7 +151,7 @@
         "bilder/arbeit/FA-QA-01/P-09/P-09-desktop-02-zutritt-bestaetigt.jpg",
         "bilder/arbeit/FA-QA-01/P-09/P-09-desktop-03-admin-sm24-p-2026-0005.jpg"
       ],
-      "dauer_ms": 15313,
+      "dauer_ms": 16257,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -166,7 +166,7 @@
           "erwartung": "Objektart „Hotel“ vorgewählt",
           "ergebnis": "ok",
           "detail": "HTTP 200, Hotel gewählt: ja",
-          "dauer_ms": 723
+          "dauer_ms": 794
         },
         {
           "nr": 2,
@@ -182,7 +182,7 @@
           "erwartung": "Rückmeldung mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "Vorgangsnummer SM24-P-2026-0006",
-          "dauer_ms": 465
+          "dauer_ms": 469
         },
         {
           "nr": 4,
@@ -190,14 +190,14 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1603
+          "dauer_ms": 1673
         },
         {
           "nr": 5,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-P-2026-0006 im Admin",
           "ergebnis": "ok",
-          "detail": "id 39, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "detail": "id 77, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
           "dauer_ms": 35
         },
         {
@@ -206,7 +206,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-P-2026-0006",
-          "dauer_ms": 1875
+          "dauer_ms": 1926
         },
         {
           "nr": 7,
@@ -229,7 +229,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-P-2026-0006",
-          "id": 39,
+          "id": 77,
           "art": "projekt",
           "bereich": "elektronische-zutrittsloesungen",
           "status": "neu"
@@ -241,7 +241,7 @@
         "bilder/arbeit/FA-QA-01/P-09/P-09-iphone-02-zutritt-bestaetigt.jpg",
         "bilder/arbeit/FA-QA-01/P-09/P-09-iphone-03-admin-sm24-p-2026-0006.jpg"
       ],
-      "dauer_ms": 10564,
+      "dauer_ms": 10964,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -256,7 +256,7 @@
           "erwartung": "Objektart „Hotel“ vorgewählt",
           "ergebnis": "ok",
           "detail": "HTTP 200, Hotel gewählt: ja",
-          "dauer_ms": 736
+          "dauer_ms": 821
         },
         {
           "nr": 2,
@@ -264,7 +264,7 @@
           "erwartung": "letzter Schritt erreicht",
           "ergebnis": "ok",
           "detail": "1. Um welches Objekt geht es?:weiter → 2. Wie groß ist der Umfang?:weiter → 3. Welche Lösung wünschen Sie?:weiter → 4. Wie soll die Anlage verwaltet werden?:weiter → 5. Wer soll welche Tür öffnen können?:weiter → 6. Ein Objekt oder mehrere Liegenschaften?:weiter → 7. Was ist schon vorhanden?:weiter → 8. Gibt es besondere Türen?:weiter → 9. Wie soll das Projekt ablaufen?:weiter → 10. Grundriss und ",
-          "dauer_ms": 1
+          "dauer_ms": 3
         },
         {
           "nr": 3,
@@ -272,7 +272,7 @@
           "erwartung": "Rückmeldung mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "Vorgangsnummer SM24-P-2026-0007",
-          "dauer_ms": 467
+          "dauer_ms": 463
         },
         {
           "nr": 4,
@@ -280,15 +280,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1256
+          "dauer_ms": 1677
         },
         {
           "nr": 5,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-P-2026-0007 im Admin",
           "ergebnis": "ok",
-          "detail": "id 40, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
-          "dauer_ms": 45
+          "detail": "id 78, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 27
         },
         {
           "nr": 6,
@@ -296,7 +296,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-P-2026-0007",
-          "dauer_ms": 1640
+          "dauer_ms": 1868
         },
         {
           "nr": 7,
@@ -319,7 +319,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-P-2026-0007",
-          "id": 40,
+          "id": 78,
           "art": "projekt",
           "bereich": "elektronische-zutrittsloesungen",
           "status": "neu"
@@ -331,7 +331,7 @@
         "bilder/arbeit/FA-QA-01/P-09/P-09-ipad-02-zutritt-bestaetigt.jpg",
         "bilder/arbeit/FA-QA-01/P-09/P-09-ipad-03-admin-sm24-p-2026-0007.jpg"
       ],
-      "dauer_ms": 10678,
+      "dauer_ms": 11605,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -346,7 +346,7 @@
           "erwartung": "Objektart „Hotel“ vorgewählt",
           "ergebnis": "ok",
           "detail": "HTTP 200, Hotel gewählt: ja",
-          "dauer_ms": 722
+          "dauer_ms": 779
         },
         {
           "nr": 2,
@@ -362,7 +362,7 @@
           "erwartung": "Rückmeldung mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "Vorgangsnummer SM24-P-2026-0008",
-          "dauer_ms": 457
+          "dauer_ms": 471
         },
         {
           "nr": 4,
@@ -370,15 +370,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1548
+          "dauer_ms": 1686
         },
         {
           "nr": 5,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-P-2026-0008 im Admin",
           "ergebnis": "ok",
-          "detail": "id 41, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
-          "dauer_ms": 22
+          "detail": "id 79, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 33
         },
         {
           "nr": 6,
@@ -386,7 +386,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-P-2026-0008",
-          "dauer_ms": 1638
+          "dauer_ms": 1871
         },
         {
           "nr": 7,
@@ -409,7 +409,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-P-2026-0008",
-          "id": 41,
+          "id": 79,
           "art": "projekt",
           "bereich": "elektronische-zutrittsloesungen",
           "status": "neu"
@@ -421,7 +421,7 @@
         "bilder/arbeit/FA-QA-01/P-09/P-09-android-02-zutritt-bestaetigt.jpg",
         "bilder/arbeit/FA-QA-01/P-09/P-09-android-03-admin-sm24-p-2026-0008.jpg"
       ],
-      "dauer_ms": 10105,
+      "dauer_ms": 10868,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
