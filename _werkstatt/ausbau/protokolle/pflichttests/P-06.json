@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-06",
   "titel": "Gehäuse und Customizing: Produkt, Kompatibilität, Einsendung, Zahlung, Status",
-  "zeit": "2026-11-29T01:16:12.538Z",
+  "zeit": "2026-11-29T02:18:39.003Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 18211
+      "dauer_ms": 18556
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10840
+      "dauer_ms": 10826
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10961
+      "dauer_ms": 10974
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10973
+      "dauer_ms": 10607
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "keine Artikel, Weg „Gehäuse anfragen“",
-          "dauer_ms": 1263
+          "dauer_ms": 1203
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "Seite erreichbar, Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 711
+          "dauer_ms": 723
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 691
+          "dauer_ms": 673
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 635
+          "dauer_ms": 629
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
           "ergebnis": "ok",
           "detail": "3 Eingaben unverändert (über „Fotos von Schlüssel und Fahrzeugschein“ und zurück)",
-          "dauer_ms": 913
+          "dauer_ms": 1388
         },
         {
           "nr": 6,
@@ -92,7 +92,7 @@
           "erwartung": "Server lehnt ab",
           "ergebnis": "ok",
           "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
-          "dauer_ms": 658
+          "dauer_ms": 667
         },
         {
           "nr": 7,
@@ -107,8 +107,8 @@
           "name": "Anfrage absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0033",
-          "dauer_ms": 454
+          "detail": "Vorgangsnummer SM24-A-2026-0065",
+          "dauer_ms": 457
         },
         {
           "nr": 9,
@@ -116,23 +116,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1710
+          "dauer_ms": 1660
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0033 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0065 im Admin",
           "ergebnis": "ok",
-          "detail": "id 64, Status neu, Art anfrage, Bereich autoschluessel",
-          "dauer_ms": 32
+          "detail": "id 126, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 31
         },
         {
           "nr": 11,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0033",
-          "dauer_ms": 1675
+          "detail": "SM24-A-2026-0065",
+          "dauer_ms": 1725
         },
         {
           "nr": 12,
@@ -148,7 +148,7 @@
           "erwartung": "Übersicht, Kontakt, Zahlung, E-Mails (eine Freigabe mit Preis gibt es nur für Foto-Anfragen)",
           "ergebnis": "ok",
           "detail": "Übersicht, Vermittlung, Kontakt, Zahlung, E-Mails, Notizen und Verlauf",
-          "dauer_ms": 1631
+          "dauer_ms": 1621
         },
         {
           "nr": 14,
@@ -156,7 +156,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.",
-          "dauer_ms": 2509
+          "dauer_ms": 2494
         },
         {
           "nr": 15,
@@ -164,14 +164,14 @@
           "erwartung": "Status „In Prüfung“ sichtbar",
           "ergebnis": "ok",
           "detail": "Admin in-pruefung; Kunde „In Prüfung“",
-          "dauer_ms": 1200
+          "dauer_ms": 1205
         }
       ],
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0033",
-          "id": 64,
+          "nummer": "SM24-A-2026-0065",
+          "id": 126,
           "art": "anfrage",
           "bereich": "autoschluessel",
           "status": "neu"
@@ -184,10 +184,10 @@
       ],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-06/P-06-desktop-01-gehaeuse-pruefen.jpg",
-        "bilder/arbeit/FA-QA-01/P-06/P-06-desktop-02-admin-sm24-a-2026-0033.jpg",
+        "bilder/arbeit/FA-QA-01/P-06/P-06-desktop-02-admin-sm24-a-2026-0065.jpg",
         "bilder/arbeit/FA-QA-01/P-06/P-06-desktop-03-gehaeuse-status.jpg"
       ],
-      "dauer_ms": 18211,
+      "dauer_ms": 18556,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -202,7 +202,7 @@
           "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "keine Artikel, Weg „Gehäuse anfragen“",
-          "dauer_ms": 1069
+          "dauer_ms": 1010
         },
         {
           "nr": 2,
@@ -210,7 +210,7 @@
           "erwartung": "Seite erreichbar, Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 690
+          "dauer_ms": 700
         },
         {
           "nr": 3,
@@ -218,7 +218,7 @@
           "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 651
+          "dauer_ms": 681
         },
         {
           "nr": 4,
@@ -233,8 +233,8 @@
           "name": "Anfrage absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0034",
-          "dauer_ms": 2078
+          "detail": "Vorgangsnummer SM24-A-2026-0066",
+          "dauer_ms": 2075
         },
         {
           "nr": 6,
@@ -242,23 +242,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1643
+          "dauer_ms": 1703
         },
         {
           "nr": 7,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0034 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0066 im Admin",
           "ergebnis": "ok",
-          "detail": "id 65, Status neu, Art anfrage, Bereich autoschluessel",
-          "dauer_ms": 27
+          "detail": "id 127, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 33
         },
         {
           "nr": 8,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0034",
-          "dauer_ms": 1677
+          "detail": "SM24-A-2026-0066",
+          "dauer_ms": 1688
         },
         {
           "nr": 9,
@@ -272,8 +272,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0034",
-          "id": 65,
+          "nummer": "SM24-A-2026-0066",
+          "id": 127,
           "art": "anfrage",
           "bereich": "autoschluessel",
           "status": "neu"
@@ -284,9 +284,9 @@
       ],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-06/P-06-iphone-01-gehaeuse-pruefen.jpg",
-        "bilder/arbeit/FA-QA-01/P-06/P-06-iphone-02-admin-sm24-a-2026-0034.jpg"
+        "bilder/arbeit/FA-QA-01/P-06/P-06-iphone-02-admin-sm24-a-2026-0066.jpg"
       ],
-      "dauer_ms": 10840,
+      "dauer_ms": 10826,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -301,7 +301,7 @@
           "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "keine Artikel, Weg „Gehäuse anfragen“",
-          "dauer_ms": 1062
+          "dauer_ms": 1054
         },
         {
           "nr": 2,
@@ -309,7 +309,7 @@
           "erwartung": "Seite erreichbar, Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 715
+          "dauer_ms": 711
         },
         {
           "nr": 3,
@@ -317,7 +317,7 @@
           "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 668
+          "dauer_ms": 692
         },
         {
           "nr": 4,
@@ -332,8 +332,8 @@
           "name": "Anfrage absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0035",
-          "dauer_ms": 1662
+          "detail": "Vorgangsnummer SM24-A-2026-0067",
+          "dauer_ms": 1668
         },
         {
           "nr": 6,
@@ -341,23 +341,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1686
+          "dauer_ms": 1678
         },
         {
           "nr": 7,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0035 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0067 im Admin",
           "ergebnis": "ok",
-          "detail": "id 66, Status neu, Art anfrage, Bereich autoschluessel",
-          "dauer_ms": 34
+          "detail": "id 128, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 33
         },
         {
           "nr": 8,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0035",
-          "dauer_ms": 1702
+          "detail": "SM24-A-2026-0067",
+          "dauer_ms": 1681
         },
         {
           "nr": 9,
@@ -371,8 +371,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0035",
-          "id": 66,
+          "nummer": "SM24-A-2026-0067",
+          "id": 128,
           "art": "anfrage",
           "bereich": "autoschluessel",
           "status": "neu"
@@ -383,9 +383,9 @@
       ],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-06/P-06-ipad-01-gehaeuse-pruefen.jpg",
-        "bilder/arbeit/FA-QA-01/P-06/P-06-ipad-02-admin-sm24-a-2026-0035.jpg"
+        "bilder/arbeit/FA-QA-01/P-06/P-06-ipad-02-admin-sm24-a-2026-0067.jpg"
       ],
-      "dauer_ms": 10961,
+      "dauer_ms": 10974,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -400,7 +400,7 @@
           "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "keine Artikel, Weg „Gehäuse anfragen“",
-          "dauer_ms": 1143
+          "dauer_ms": 1031
         },
         {
           "nr": 2,
@@ -408,7 +408,7 @@
           "erwartung": "Seite erreichbar, Weg in die Anfrage",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 740
+          "dauer_ms": 682
         },
         {
           "nr": 3,
@@ -416,7 +416,7 @@
           "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 693
+          "dauer_ms": 657
         },
         {
           "nr": 4,
@@ -431,8 +431,8 @@
           "name": "Anfrage absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0036",
-          "dauer_ms": 2070
+          "detail": "Vorgangsnummer SM24-A-2026-0068",
+          "dauer_ms": 2063
         },
         {
           "nr": 6,
@@ -440,23 +440,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1680
+          "dauer_ms": 1649
         },
         {
           "nr": 7,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0036 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0068 im Admin",
           "ergebnis": "ok",
-          "detail": "id 67, Status neu, Art anfrage, Bereich autoschluessel",
-          "dauer_ms": 39
+          "detail": "id 129, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 32
         },
         {
           "nr": 8,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0036",
-          "dauer_ms": 1689
+          "detail": "SM24-A-2026-0068",
+          "dauer_ms": 1638
         },
         {
           "nr": 9,
@@ -470,8 +470,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0036",
-          "id": 67,
+          "nummer": "SM24-A-2026-0068",
+          "id": 129,
           "art": "anfrage",
           "bereich": "autoschluessel",
           "status": "neu"
@@ -482,9 +482,9 @@
       ],
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-06/P-06-android-01-gehaeuse-pruefen.jpg",
-        "bilder/arbeit/FA-QA-01/P-06/P-06-android-02-admin-sm24-a-2026-0036.jpg"
+        "bilder/arbeit/FA-QA-01/P-06/P-06-android-02-admin-sm24-a-2026-0068.jpg"
       ],
-      "dauer_ms": 10973,
+      "dauer_ms": 10607,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {

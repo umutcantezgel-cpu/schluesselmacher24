@@ -3,33 +3,33 @@
   "paket": "FA-QA-01",
   "lauf": "P-01",
   "titel": "Fahrzeuganfrage: Marke, Modell, Baujahr, Fahrzeugschein, drei Fotos, Text, Anzahlung, Termin, Bestätigung, Admin (seit 28.11.: Anfrage, Freigabe, Buchung)",
-  "zeit": "2026-11-29T02:13:50.398Z",
+  "zeit": "2026-11-29T02:21:31.857Z",
   "server": "http://localhost:3000",
-  "stand": "Befund",
+  "stand": "bestanden",
   "geraete": [
     {
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
-      "stand": "Befund",
-      "dauer_ms": 29328
+      "stand": "bestanden",
+      "dauer_ms": 32454
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 9381
+      "dauer_ms": 9829
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 9840
+      "dauer_ms": 10047
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 9327
+      "dauer_ms": 9515
     },
     {
       "geraet": "webkit",
@@ -44,7 +44,7 @@
       "id": "P-01",
       "titel": "Fahrzeuganfrage: Marke, Modell, Baujahr, Fahrzeugschein, drei Fotos, Text, Anzahlung, Termin, Bestätigung, Admin (seit 28.11.: Anfrage, Freigabe, Buchung)",
       "geraet": "desktop",
-      "stand": "Befund",
+      "stand": "bestanden",
       "schritte": [
         {
           "nr": 1,
@@ -52,7 +52,7 @@
           "erwartung": "Schritt 1 „Welches Fahrzeug haben Sie?“, Hinweis „Kostenlose Anfrage“",
           "ergebnis": "ok",
           "detail": "HTTP 200, „Welches Fahrzeug haben Sie?“",
-          "dauer_ms": 1727
+          "dauer_ms": 1586
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis, Schritt bleibt",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 639
+          "dauer_ms": 640
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "Option Volkswagen in der Markenliste, Schritt Modell",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Welches Modell fahren Sie?“",
-          "dauer_ms": 285
+          "dauer_ms": 296
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "Golf in der Modellliste, Schritt Baujahr",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Baujahr oder Erstzulassung“",
-          "dauer_ms": 582
+          "dauer_ms": 590
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "Auswahl 2018",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 18
+          "dauer_ms": 15
         },
         {
           "nr": 6,
@@ -92,7 +92,7 @@
           "erwartung": "2018 bleibt eingetragen",
           "ergebnis": "ok",
           "detail": "zurück zu „Baujahr oder Erstzulassung“, Wert erhalten: ja, wieder vor zu „Weitere Fahrzeugdaten (freiwillig)“",
-          "dauer_ms": 590
+          "dauer_ms": 593
         },
         {
           "nr": 7,
@@ -100,7 +100,7 @@
           "erwartung": "Server lehnt ab, Meldung sichtbar, nichts gespeichert",
           "ergebnis": "ok",
           "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
-          "dauer_ms": 1581
+          "dauer_ms": 1571
         },
         {
           "nr": 8,
@@ -108,7 +108,7 @@
           "erwartung": "drei Dateien „Gespeichert“",
           "ergebnis": "ok",
           "detail": "gespeichert 3, Fehler 0",
-          "dauer_ms": 392
+          "dauer_ms": 403
         },
         {
           "nr": 9,
@@ -116,7 +116,7 @@
           "erwartung": "Datei „Gespeichert“, Kästchen Berechtigung an",
           "ergebnis": "ok",
           "detail": "gespeichert 1, Berechtigung an",
-          "dauer_ms": 336
+          "dauer_ms": 348
         },
         {
           "nr": 10,
@@ -124,7 +124,7 @@
           "erwartung": "Hinweis am Feld, kein Weiter",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 655
+          "dauer_ms": 660
         },
         {
           "nr": 11,
@@ -132,7 +132,7 @@
           "erwartung": "letzter Schritt erreicht, ohne Termin und Zahlung",
           "ergebnis": "ok",
           "detail": "Schritte: Weitere Fahrzeugdaten (freiwillig):weiter → Welche Schlüsselart haben Sie?:weiter → Wie viele funktionierende Schlüssel haben Sie noch?:weiter → Was sollen wir für Sie tun?:weiter → Fotos Ihres Schlüssels:weiter → Zulassungsbescheinigung Teil I:weiter → Wie erreichen wir Sie?:weiter → Kostenlos und unverbindlich anfragen:ende",
-          "dauer_ms": 4
+          "dauer_ms": 8
         },
         {
           "nr": 12,
@@ -140,15 +140,15 @@
           "erwartung": "Betrag in Euro unter „Preis zur Orientierung“",
           "ergebnis": "ok",
           "detail": "249,00 €",
-          "dauer_ms": 3
+          "dauer_ms": 211
         },
         {
           "nr": 13,
           "name": "Kostenlos anfragen (Absenden)",
           "erwartung": "Bestätigung mit Vorgangsnummer SM24-A-…",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0045",
-          "dauer_ms": 458
+          "detail": "Vorgangsnummer SM24-A-2026-0001",
+          "dauer_ms": 471
         },
         {
           "nr": 14,
@@ -156,14 +156,14 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1935
+          "dauer_ms": 2208
         },
         {
           "nr": 15,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0045 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0001 im Admin",
           "ergebnis": "ok",
-          "detail": "id 102, Status neu, Art anfrage, Bereich autoschluessel",
+          "detail": "id 1, Status neu, Art anfrage, Bereich autoschluessel",
           "dauer_ms": 46
         },
         {
@@ -171,8 +171,8 @@
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0045",
-          "dauer_ms": 1815
+          "detail": "SM24-A-2026-0001",
+          "dauer_ms": 1876
         },
         {
           "nr": 17,
@@ -204,23 +204,23 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Anzahlung vorbelegt: leer; Erfolgreich aktualisiert.",
-          "dauer_ms": 3882
+          "dauer_ms": 4059
         },
         {
           "nr": 21,
           "name": "Admin: Freigabe gespeichert",
           "erwartung": "Status freigegeben, Gesamtpreis 34900 Cent, Anzahlung 4990 Cent",
           "ergebnis": "ok",
-          "detail": "Status freigegeben, gesamt 34900, Anzahlung 4990, freigegeben am 2026-11-29T02:13:11.763Z",
-          "dauer_ms": 30
+          "detail": "Status freigegeben, gesamt 34900, Anzahlung 4990, freigegeben am 2026-11-29T02:20:49.186Z",
+          "dauer_ms": 35
         },
         {
           "nr": 22,
           "name": "Persönlicher Link aus der Mail-Attrappe der Testumgebung",
           "erwartung": "Link /autoschluessel/termin-buchen/<id>?t=…",
           "ergebnis": "ok",
-          "detail": "/autoschluessel/termin-buchen/102?t=…",
-          "dauer_ms": 2516
+          "detail": "/autoschluessel/termin-buchen/1?t=…",
+          "dauer_ms": 2742
         },
         {
           "nr": 23,
@@ -228,7 +228,7 @@
           "erwartung": "HTTP 404",
           "ergebnis": "ok",
           "detail": "HTTP 404",
-          "dauer_ms": 1024
+          "dauer_ms": 1123
         },
         {
           "nr": 24,
@@ -236,7 +236,7 @@
           "erwartung": "Gesamtpreis 349,00 €, Anzahlung 49,90 €, Rest 299,10 €",
           "ergebnis": "ok",
           "detail": "HTTP 200; Titel ok",
-          "dauer_ms": 870
+          "dauer_ms": 889
         },
         {
           "nr": 25,
@@ -244,15 +244,15 @@
           "erwartung": "Knopf gesperrt oder Hinweis, keine Buchung",
           "ergebnis": "ok",
           "detail": "Buchung nicht möglichBitte wählen Sie ein freies Zeitfenster aus.Ihre Angaben bleiben erhalten. Versuchen Sie es noch einmal oder rufen Sie uns an: 06441 805627",
-          "dauer_ms": 881
+          "dauer_ms": 887
         },
         {
           "nr": 26,
           "name": "Termin wählen",
           "erwartung": "ein freier Termin ist auswählbar",
           "ergebnis": "ok",
-          "detail": "4 Zeiten, gewählt: 11:00 Uhr Dauer 1 Std.",
-          "dauer_ms": 552
+          "detail": "6 Zeiten, gewählt: 09:00 Uhr Dauer 1 Std.",
+          "dauer_ms": 548
         },
         {
           "nr": 27,
@@ -260,25 +260,70 @@
           "erwartung": "drei Kästchen an",
           "ergebnis": "ok",
           "detail": "3 an",
-          "dauer_ms": 508
+          "dauer_ms": 526
         },
         {
           "nr": 28,
           "name": "Zahlungspflichtig buchen (Zahlung über Attrappe: kein Zahlungsdienst)",
           "erwartung": "Bestätigung mit Terminnummer, Zahlung offen",
-          "ergebnis": "Befund",
-          "detail": "keine Vorgangsnummer; Meldungen: Buchung nicht möglichZu Ihrer E-Mail-Adresse sind bereits Termine offen, deren Anzahlung noch aussteht. Bitte schließen Sie zuerst deren Zahlung ab oder melden ; Hinweis Zahlung offen",
-          "dauer_ms": 1690
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-T-2026-0001; Hinweis Zahlung offen",
+          "dauer_ms": 2092
+        },
+        {
+          "nr": 29,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-T-2026-0001 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 2, Status neu, Art termin, Bereich autoschluessel",
+          "dauer_ms": 33
+        },
+        {
+          "nr": 30,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-T-2026-0001",
+          "dauer_ms": 1836
+        },
+        {
+          "nr": 31,
+          "name": "Admin: Termin mit Datum, Anzahlung 4990 Cent, Zahlung offen",
+          "erwartung": "Termin mit Datum, Anzahlung 4990 Cent, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "Art termin, Termin {\"datum\":\"2026-12-07\",\"uhrzeit\":\"09:00\",\"dauerMinuten\":60,\"ort\":\"werkstatt\"}, Zahlung anzahlung/4990/offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 32,
+          "name": "Admin: Unterlagen aus der Anfrage am Termin",
+          "erwartung": "Unterlagen aus der Anfrage am Termin",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 33,
+          "name": "Admin: Anfrage nennt den gebuchten Termin",
+          "erwartung": "terminfreigabe.terminNummer = SM24-T-2026-0001",
+          "ergebnis": "ok",
+          "detail": "SM24-T-2026-0001",
+          "dauer_ms": 29
         }
       ],
-      "befunde": [
-        "28. Zahlungspflichtig buchen (Zahlung über Attrappe: kein Zahlungsdienst): keine Vorgangsnummer; Meldungen: Buchung nicht möglichZu Ihrer E-Mail-Adresse sind bereits Termine offen, deren Anzahlung noch aussteht. Bitte schließen Sie zuerst deren Zahlung ab oder melden ; Hinweis Zahlung offen"
-      ],
+      "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0045",
-          "id": 102,
+          "nummer": "SM24-A-2026-0001",
+          "id": 1,
           "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        },
+        {
+          "nummer": "SM24-T-2026-0001",
+          "id": 2,
+          "art": "termin",
           "bereich": "autoschluessel",
           "status": "neu"
         }
@@ -291,12 +336,13 @@
         "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-02-fotos.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-03-zusammenfassung.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-04-bestaetigung.jpg",
-        "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-05-admin-sm24-a-2026-0045.jpg",
+        "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-05-admin-sm24-a-2026-0001.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-06-admin-freigabe.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-07-buchung.jpg",
-        "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-08-termin-bestaetigt.jpg"
+        "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-08-termin-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-01/P-01-desktop-09-admin-sm24-t-2026-0001.jpg"
       ],
-      "dauer_ms": 29328,
+      "dauer_ms": 32454,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -311,7 +357,7 @@
           "erwartung": "Schritt 1 „Welches Fahrzeug haben Sie?“, Hinweis „Kostenlose Anfrage“",
           "ergebnis": "ok",
           "detail": "HTTP 200, „Welches Fahrzeug haben Sie?“",
-          "dauer_ms": 797
+          "dauer_ms": 847
         },
         {
           "nr": 2,
@@ -319,7 +365,7 @@
           "erwartung": "Option Volkswagen in der Markenliste, Schritt Modell",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Welches Modell fahren Sie?“",
-          "dauer_ms": 271
+          "dauer_ms": 268
         },
         {
           "nr": 3,
@@ -327,7 +373,7 @@
           "erwartung": "Golf in der Modellliste, Schritt Baujahr",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Baujahr oder Erstzulassung“",
-          "dauer_ms": 216
+          "dauer_ms": 219
         },
         {
           "nr": 4,
@@ -335,7 +381,7 @@
           "erwartung": "Auswahl 2018",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 18
+          "dauer_ms": 16
         },
         {
           "nr": 5,
@@ -343,7 +389,7 @@
           "erwartung": "drei Dateien „Gespeichert“",
           "ergebnis": "ok",
           "detail": "gespeichert 3, Fehler 0",
-          "dauer_ms": 386
+          "dauer_ms": 397
         },
         {
           "nr": 6,
@@ -351,7 +397,7 @@
           "erwartung": "Datei „Gespeichert“, Kästchen Berechtigung an",
           "ergebnis": "ok",
           "detail": "gespeichert 1, Berechtigung an",
-          "dauer_ms": 324
+          "dauer_ms": 331
         },
         {
           "nr": 7,
@@ -367,15 +413,15 @@
           "erwartung": "Betrag in Euro unter „Preis zur Orientierung“",
           "ergebnis": "ok",
           "detail": "249,00 €",
-          "dauer_ms": 208
+          "dauer_ms": 205
         },
         {
           "nr": 9,
           "name": "Kostenlos anfragen (Absenden)",
           "erwartung": "Bestätigung mit Vorgangsnummer SM24-A-…",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0046",
-          "dauer_ms": 850
+          "detail": "Vorgangsnummer SM24-A-2026-0002",
+          "dauer_ms": 860
         },
         {
           "nr": 10,
@@ -383,14 +429,14 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1584
+          "dauer_ms": 1694
         },
         {
           "nr": 11,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0046 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0002 im Admin",
           "ergebnis": "ok",
-          "detail": "id 103, Status neu, Art anfrage, Bereich autoschluessel",
+          "detail": "id 3, Status neu, Art anfrage, Bereich autoschluessel",
           "dauer_ms": 30
         },
         {
@@ -398,8 +444,8 @@
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0046",
-          "dauer_ms": 1699
+          "detail": "SM24-A-2026-0002",
+          "dauer_ms": 1772
         },
         {
           "nr": 13,
@@ -429,8 +475,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0046",
-          "id": 103,
+          "nummer": "SM24-A-2026-0002",
+          "id": 3,
           "art": "anfrage",
           "bereich": "autoschluessel",
           "status": "neu"
@@ -441,9 +487,9 @@
         "bilder/arbeit/FA-QA-01/P-01/P-01-iphone-01-fotos.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-iphone-02-zusammenfassung.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-iphone-03-bestaetigung.jpg",
-        "bilder/arbeit/FA-QA-01/P-01/P-01-iphone-04-admin-sm24-a-2026-0046.jpg"
+        "bilder/arbeit/FA-QA-01/P-01/P-01-iphone-04-admin-sm24-a-2026-0002.jpg"
       ],
-      "dauer_ms": 9381,
+      "dauer_ms": 9829,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -458,7 +504,7 @@
           "erwartung": "Schritt 1 „Welches Fahrzeug haben Sie?“, Hinweis „Kostenlose Anfrage“",
           "ergebnis": "ok",
           "detail": "HTTP 200, „Welches Fahrzeug haben Sie?“",
-          "dauer_ms": 778
+          "dauer_ms": 815
         },
         {
           "nr": 2,
@@ -466,7 +512,7 @@
           "erwartung": "Option Volkswagen in der Markenliste, Schritt Modell",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Welches Modell fahren Sie?“",
-          "dauer_ms": 278
+          "dauer_ms": 294
         },
         {
           "nr": 3,
@@ -474,7 +520,7 @@
           "erwartung": "Golf in der Modellliste, Schritt Baujahr",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Baujahr oder Erstzulassung“",
-          "dauer_ms": 594
+          "dauer_ms": 576
         },
         {
           "nr": 4,
@@ -482,7 +528,7 @@
           "erwartung": "Auswahl 2018",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 17
+          "dauer_ms": 16
         },
         {
           "nr": 5,
@@ -490,7 +536,7 @@
           "erwartung": "drei Dateien „Gespeichert“",
           "ergebnis": "ok",
           "detail": "gespeichert 3, Fehler 0",
-          "dauer_ms": 386
+          "dauer_ms": 389
         },
         {
           "nr": 6,
@@ -498,7 +544,7 @@
           "erwartung": "Datei „Gespeichert“, Kästchen Berechtigung an",
           "ergebnis": "ok",
           "detail": "gespeichert 1, Berechtigung an",
-          "dauer_ms": 343
+          "dauer_ms": 344
         },
         {
           "nr": 7,
@@ -506,7 +552,7 @@
           "erwartung": "letzter Schritt erreicht, ohne Termin und Zahlung",
           "ergebnis": "ok",
           "detail": "Schritte: Baujahr oder Erstzulassung:weiter → Weitere Fahrzeugdaten (freiwillig):weiter → Welche Schlüsselart haben Sie?:weiter → Wie viele funktionierende Schlüssel haben Sie noch?:weiter → Was sollen wir für Sie tun?:weiter → Fotos Ihres Schlüssels:weiter → Zulassungsbescheinigung Teil I:weiter → Wie erreichen wir Sie?:weiter → Kostenlos und unverbindlich anfragen:ende",
-          "dauer_ms": 3
+          "dauer_ms": 4
         },
         {
           "nr": 8,
@@ -514,14 +560,14 @@
           "erwartung": "Betrag in Euro unter „Preis zur Orientierung“",
           "ergebnis": "ok",
           "detail": "249,00 €",
-          "dauer_ms": 1
+          "dauer_ms": 5
         },
         {
           "nr": 9,
           "name": "Kostenlos anfragen (Absenden)",
           "erwartung": "Bestätigung mit Vorgangsnummer SM24-A-…",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0047",
+          "detail": "Vorgangsnummer SM24-A-2026-0003",
           "dauer_ms": 451
         },
         {
@@ -530,23 +576,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1641
+          "dauer_ms": 1687
         },
         {
           "nr": 11,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0047 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0003 im Admin",
           "ergebnis": "ok",
-          "detail": "id 104, Status neu, Art anfrage, Bereich autoschluessel",
-          "dauer_ms": 35
+          "detail": "id 4, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 28
         },
         {
           "nr": 12,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0047",
-          "dauer_ms": 1739
+          "detail": "SM24-A-2026-0003",
+          "dauer_ms": 1747
         },
         {
           "nr": 13,
@@ -576,8 +622,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0047",
-          "id": 104,
+          "nummer": "SM24-A-2026-0003",
+          "id": 4,
           "art": "anfrage",
           "bereich": "autoschluessel",
           "status": "neu"
@@ -588,9 +634,9 @@
         "bilder/arbeit/FA-QA-01/P-01/P-01-ipad-01-fotos.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-ipad-02-zusammenfassung.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-ipad-03-bestaetigung.jpg",
-        "bilder/arbeit/FA-QA-01/P-01/P-01-ipad-04-admin-sm24-a-2026-0047.jpg"
+        "bilder/arbeit/FA-QA-01/P-01/P-01-ipad-04-admin-sm24-a-2026-0003.jpg"
       ],
-      "dauer_ms": 9840,
+      "dauer_ms": 10047,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -605,7 +651,7 @@
           "erwartung": "Schritt 1 „Welches Fahrzeug haben Sie?“, Hinweis „Kostenlose Anfrage“",
           "ergebnis": "ok",
           "detail": "HTTP 200, „Welches Fahrzeug haben Sie?“",
-          "dauer_ms": 773
+          "dauer_ms": 850
         },
         {
           "nr": 2,
@@ -613,7 +659,7 @@
           "erwartung": "Option Volkswagen in der Markenliste, Schritt Modell",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Welches Modell fahren Sie?“",
-          "dauer_ms": 266
+          "dauer_ms": 296
         },
         {
           "nr": 3,
@@ -621,7 +667,7 @@
           "erwartung": "Golf in der Modellliste, Schritt Baujahr",
           "ergebnis": "ok",
           "detail": "nächster Schritt „Baujahr oder Erstzulassung“",
-          "dauer_ms": 220
+          "dauer_ms": 244
         },
         {
           "nr": 4,
@@ -629,7 +675,7 @@
           "erwartung": "Auswahl 2018",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 22
+          "dauer_ms": 35
         },
         {
           "nr": 5,
@@ -637,7 +683,7 @@
           "erwartung": "drei Dateien „Gespeichert“",
           "ergebnis": "ok",
           "detail": "gespeichert 3, Fehler 0",
-          "dauer_ms": 383
+          "dauer_ms": 389
         },
         {
           "nr": 6,
@@ -645,7 +691,7 @@
           "erwartung": "Datei „Gespeichert“, Kästchen Berechtigung an",
           "ergebnis": "ok",
           "detail": "gespeichert 1, Berechtigung an",
-          "dauer_ms": 333
+          "dauer_ms": 331
         },
         {
           "nr": 7,
@@ -653,7 +699,7 @@
           "erwartung": "letzter Schritt erreicht, ohne Termin und Zahlung",
           "ergebnis": "ok",
           "detail": "Schritte: Baujahr oder Erstzulassung:weiter → Weitere Fahrzeugdaten (freiwillig):weiter → Welche Schlüsselart haben Sie?:weiter → Wie viele funktionierende Schlüssel haben Sie noch?:weiter → Was sollen wir für Sie tun?:weiter → Fotos Ihres Schlüssels:weiter → Zulassungsbescheinigung Teil I:weiter → Wie erreichen wir Sie?:weiter → Kostenlos und unverbindlich anfragen:ende",
-          "dauer_ms": 5
+          "dauer_ms": 2
         },
         {
           "nr": 8,
@@ -661,15 +707,15 @@
           "erwartung": "Betrag in Euro unter „Preis zur Orientierung“",
           "ergebnis": "ok",
           "detail": "249,00 €",
-          "dauer_ms": 2
+          "dauer_ms": 206
         },
         {
           "nr": 9,
           "name": "Kostenlos anfragen (Absenden)",
           "erwartung": "Bestätigung mit Vorgangsnummer SM24-A-…",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0048",
-          "dauer_ms": 861
+          "detail": "Vorgangsnummer SM24-A-2026-0004",
+          "dauer_ms": 462
         },
         {
           "nr": 10,
@@ -677,23 +723,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1649
+          "dauer_ms": 1706
         },
         {
           "nr": 11,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0048 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0004 im Admin",
           "ergebnis": "ok",
-          "detail": "id 105, Status neu, Art anfrage, Bereich autoschluessel",
-          "dauer_ms": 31
+          "detail": "id 5, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 33
         },
         {
           "nr": 12,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0048",
-          "dauer_ms": 1781
+          "detail": "SM24-A-2026-0004",
+          "dauer_ms": 1738
         },
         {
           "nr": 13,
@@ -723,8 +769,8 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0048",
-          "id": 105,
+          "nummer": "SM24-A-2026-0004",
+          "id": 5,
           "art": "anfrage",
           "bereich": "autoschluessel",
           "status": "neu"
@@ -735,9 +781,9 @@
         "bilder/arbeit/FA-QA-01/P-01/P-01-android-01-fotos.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-android-02-zusammenfassung.jpg",
         "bilder/arbeit/FA-QA-01/P-01/P-01-android-03-bestaetigung.jpg",
-        "bilder/arbeit/FA-QA-01/P-01/P-01-android-04-admin-sm24-a-2026-0048.jpg"
+        "bilder/arbeit/FA-QA-01/P-01/P-01-android-04-admin-sm24-a-2026-0004.jpg"
       ],
-      "dauer_ms": 9327,
+      "dauer_ms": 9515,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {

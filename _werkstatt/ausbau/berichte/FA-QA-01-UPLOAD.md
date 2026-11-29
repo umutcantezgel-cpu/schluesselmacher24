@@ -119,3 +119,9 @@ Entschieden (Orchestrator): Ausnahme bei 503 bleibt; Wortlaut des Hinweises best
 
 Offen:
 1. Nicht im Browser geprüft (kein Browser in diesem Paket): ein Upload, der während des Absendens scheitert (etwa Ratenbegrenzung in den Pflichttests). Erwartet wird: kein Vorgang und kein Warenkorb-Artikel, Hinweis am gesperrten Knopf bzw. im Schritt Absenden. Bitte beim nächsten Lauf der Pflichttests mit ansehen.
+
+## Abnahme durch den Orchestrator (29.11.2026, gegen 03:45 MEZ)
+- Übernommen als 306b513 (mit Nachzug Warenkorb und Absenden nach dem Warten). Entscheidungen: Ausnahme ohne Dateiablage (503) bestätigt; Wortlaut des Hinweises bestätigt; Zusammenfassungen und doppelte Feldmeldung unverändert.
+- Gemeinsamer Stand: Typprüfung, Lint, Unit 5651 grün; Build der Prüfkopie 210/210 (Datenbank `sm24_schluss`) und 206/206 (frische Datenbank `sm24_upload`).
+- Browser-Nachlauf der sechs Abläufe mit Pflichtfoto: P-02 bis P-06 bestanden auf vier Geräteprofilen (Datenbank `sm24_schluss`). P-01 brach dort erst bei der Buchung ab, weil zur Test-E-Mail aus dem Schlusslauf noch Termine mit offener Anzahlung bestanden (Schutzregel, kein Befund); auf frischer Datenbank `sm24_upload` bestanden.
+- Nicht im Browser geprüft: ein Upload, der genau während des Absendens scheitert (braucht eine gezielt gestörte Ablage); durch Unit- und Quelltests der Reihenfolge belegt.

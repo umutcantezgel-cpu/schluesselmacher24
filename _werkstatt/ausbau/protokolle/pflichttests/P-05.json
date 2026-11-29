@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-05",
   "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
-  "zeit": "2026-11-29T01:15:20.859Z",
+  "zeit": "2026-11-29T02:17:47.316Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 20201
+      "dauer_ms": 20254
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10252
+      "dauer_ms": 10601
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10461
+      "dauer_ms": 10745
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 10495
+      "dauer_ms": 10564
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Versandkosten bzw. Preise in Euro",
           "ergebnis": "ok",
           "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
-          "dauer_ms": 807
+          "dauer_ms": 806
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "Schritt „Was schicken Sie ein?“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 690
+          "dauer_ms": 678
         },
         {
           "nr": 3,
@@ -76,7 +76,7 @@
           "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
           "ergebnis": "ok",
           "detail": "3 Eingaben unverändert (über „Kontakt und Rücksendeanschrift“ und zurück)",
-          "dauer_ms": 1012
+          "dauer_ms": 1016
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 657
+          "dauer_ms": 647
         },
         {
           "nr": 6,
@@ -107,16 +107,16 @@
           "name": "Begleitschein erstellen (Absenden)",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0029",
-          "dauer_ms": 1215
+          "detail": "Vorgangsnummer SM24-A-2026-0061",
+          "dauer_ms": 1321
         },
         {
           "nr": 9,
           "name": "Label: Begleitschein als PDF herunterladen",
           "erwartung": "Download einer PDF-Datei mit Inhalt",
           "ergebnis": "ok",
-          "detail": "Begleitschein-SM24-A-2026-0029.pdf, 14739 Byte, Kopf %PDF-",
-          "dauer_ms": 49
+          "detail": "Begleitschein-SM24-A-2026-0061.pdf, 14717 Byte, Kopf %PDF-",
+          "dauer_ms": 45
         },
         {
           "nr": 10,
@@ -124,23 +124,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1644
+          "dauer_ms": 1630
         },
         {
           "nr": 11,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0029 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0061 im Admin",
           "ergebnis": "ok",
-          "detail": "id 60, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
-          "dauer_ms": 28
+          "detail": "id 122, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 27
         },
         {
           "nr": 12,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0029",
-          "dauer_ms": 1567
+          "detail": "SM24-A-2026-0061",
+          "dauer_ms": 1590
         },
         {
           "nr": 13,
@@ -148,7 +148,7 @@
           "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
           "ergebnis": "ok",
           "detail": "anfrage/schluessel-nach-vorlage",
-          "dauer_ms": 0
+          "dauer_ms": 1
         },
         {
           "nr": 14,
@@ -156,7 +156,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Sendungsnummer zur Werkstatt eingetragen; Erfolgreich aktualisiert.",
-          "dauer_ms": 2962
+          "dauer_ms": 2988
         },
         {
           "nr": 15,
@@ -164,7 +164,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.",
-          "dauer_ms": 3781
+          "dauer_ms": 3783
         },
         {
           "nr": 16,
@@ -172,14 +172,14 @@
           "erwartung": "Status „Versendet“ und Sendungsnummer",
           "ergebnis": "ok",
           "detail": "Admin versendet 00340434161094099999; Kunde zeigt Versendet, Sendungsverfolgung sichtbar",
-          "dauer_ms": 1120
+          "dauer_ms": 1147
         }
       ],
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0029",
-          "id": 60,
+          "nummer": "SM24-A-2026-0061",
+          "id": 122,
           "art": "anfrage",
           "bereich": "schluessel-nach-vorlage",
           "status": "neu"
@@ -191,11 +191,11 @@
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-01-einsenden-versand.jpg",
         "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-02-einsenden-bestaetigt.jpg",
-        "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-03-admin-sm24-a-2026-0029.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-03-admin-sm24-a-2026-0061.jpg",
         "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-04-admin-rueckversand.jpg",
         "bilder/arbeit/FA-QA-01/P-05/P-05-desktop-05-einsenden-status.jpg"
       ],
-      "dauer_ms": 20201,
+      "dauer_ms": 20254,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -210,7 +210,7 @@
           "erwartung": "Versandkosten bzw. Preise in Euro",
           "ergebnis": "ok",
           "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
-          "dauer_ms": 736
+          "dauer_ms": 808
         },
         {
           "nr": 2,
@@ -218,7 +218,7 @@
           "erwartung": "Schritt „Was schicken Sie ein?“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 661
+          "dauer_ms": 676
         },
         {
           "nr": 3,
@@ -226,7 +226,7 @@
           "erwartung": "DHL Paket, Einschreiben mit Betrag",
           "ergebnis": "ok",
           "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
-          "dauer_ms": 0
+          "dauer_ms": 1
         },
         {
           "nr": 4,
@@ -234,23 +234,23 @@
           "erwartung": "letzter Schritt erreicht",
           "ergebnis": "ok",
           "detail": "Was schicken Sie ein? → Ihr Nachweis → Wie schicken Sie den Schlüssel? → Kontakt und Rücksendeanschrift → Angaben prüfen und Begleitschein erstellen",
-          "dauer_ms": 1
+          "dauer_ms": 0
         },
         {
           "nr": 5,
           "name": "Begleitschein erstellen (Absenden)",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0030",
-          "dauer_ms": 3273
+          "detail": "Vorgangsnummer SM24-A-2026-0062",
+          "dauer_ms": 3287
         },
         {
           "nr": 6,
           "name": "Label: Begleitschein als PDF herunterladen",
           "erwartung": "Download einer PDF-Datei mit Inhalt",
           "ergebnis": "ok",
-          "detail": "Begleitschein-SM24-A-2026-0030.pdf, 14801 Byte, Kopf %PDF-",
-          "dauer_ms": 50
+          "detail": "Begleitschein-SM24-A-2026-0062.pdf, 14670 Byte, Kopf %PDF-",
+          "dauer_ms": 52
         },
         {
           "nr": 7,
@@ -258,23 +258,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1664
+          "dauer_ms": 1696
         },
         {
           "nr": 8,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0030 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0062 im Admin",
           "ergebnis": "ok",
-          "detail": "id 61, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
-          "dauer_ms": 24
+          "detail": "id 123, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 27
         },
         {
           "nr": 9,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0030",
-          "dauer_ms": 1560
+          "detail": "SM24-A-2026-0062",
+          "dauer_ms": 1708
         },
         {
           "nr": 10,
@@ -282,14 +282,14 @@
           "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
           "ergebnis": "ok",
           "detail": "anfrage/schluessel-nach-vorlage",
-          "dauer_ms": 0
+          "dauer_ms": 1
         }
       ],
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0030",
-          "id": 61,
+          "nummer": "SM24-A-2026-0062",
+          "id": 123,
           "art": "anfrage",
           "bereich": "schluessel-nach-vorlage",
           "status": "neu"
@@ -301,9 +301,9 @@
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-05/P-05-iphone-01-einsenden-versand.jpg",
         "bilder/arbeit/FA-QA-01/P-05/P-05-iphone-02-einsenden-bestaetigt.jpg",
-        "bilder/arbeit/FA-QA-01/P-05/P-05-iphone-03-admin-sm24-a-2026-0030.jpg"
+        "bilder/arbeit/FA-QA-01/P-05/P-05-iphone-03-admin-sm24-a-2026-0062.jpg"
       ],
-      "dauer_ms": 10252,
+      "dauer_ms": 10601,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -318,7 +318,7 @@
           "erwartung": "Versandkosten bzw. Preise in Euro",
           "ergebnis": "ok",
           "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
-          "dauer_ms": 765
+          "dauer_ms": 780
         },
         {
           "nr": 2,
@@ -326,115 +326,7 @@
           "erwartung": "Schritt „Was schicken Sie ein?“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 683
-        },
-        {
-          "nr": 3,
-          "name": "Versandoptionen mit Kosten",
-          "erwartung": "DHL Paket, Einschreiben mit Betrag",
-          "ergebnis": "ok",
-          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
-          "dauer_ms": 0
-        },
-        {
-          "nr": 4,
-          "name": "Zusammenfassung „Begleitschein erstellen“",
-          "erwartung": "letzter Schritt erreicht",
-          "ergebnis": "ok",
-          "detail": "Was schicken Sie ein? → Ihr Nachweis → Wie schicken Sie den Schlüssel? → Kontakt und Rücksendeanschrift → Angaben prüfen und Begleitschein erstellen",
-          "dauer_ms": 6
-        },
-        {
-          "nr": 5,
-          "name": "Begleitschein erstellen (Absenden)",
-          "erwartung": "Bestätigung mit Vorgangsnummer",
-          "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0031",
-          "dauer_ms": 2828
-        },
-        {
-          "nr": 6,
-          "name": "Label: Begleitschein als PDF herunterladen",
-          "erwartung": "Download einer PDF-Datei mit Inhalt",
-          "ergebnis": "ok",
-          "detail": "Begleitschein-SM24-A-2026-0031.pdf, 14845 Byte, Kopf %PDF-",
-          "dauer_ms": 42
-        },
-        {
-          "nr": 7,
-          "name": "Admin-Anmeldung (Testzugang Inhaber)",
-          "erwartung": "Dashboard nach Anmeldung",
-          "ergebnis": "ok",
-          "detail": "",
-          "dauer_ms": 1668
-        },
-        {
-          "nr": 8,
-          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0031 im Admin",
-          "ergebnis": "ok",
-          "detail": "id 62, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
-          "dauer_ms": 28
-        },
-        {
-          "nr": 9,
-          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
-          "erwartung": "Vorgangsnummer in der Ansicht",
-          "ergebnis": "ok",
-          "detail": "SM24-A-2026-0031",
-          "dauer_ms": 1633
-        },
-        {
-          "nr": 10,
-          "name": "Admin: Einsendung: Versandvariante und Kopien im Vorgang",
-          "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
-          "ergebnis": "ok",
-          "detail": "anfrage/schluessel-nach-vorlage",
-          "dauer_ms": 0
-        }
-      ],
-      "befunde": [],
-      "vorgaenge": [
-        {
-          "nummer": "SM24-A-2026-0031",
-          "id": 62,
-          "art": "anfrage",
-          "bereich": "schluessel-nach-vorlage",
-          "status": "neu"
-        }
-      ],
-      "hinweise": [
-        "Versandlabel des Versanddienstleisters ist zurückgestellt (FA-SHOP-07); geprüft wird der Begleitschein der Seite. Ein echtes Label prüft ein Mensch mit Versandkonto."
-      ],
-      "bilder": [
-        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-01-einsenden-versand.jpg",
-        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-02-einsenden-bestaetigt.jpg",
-        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-03-admin-sm24-a-2026-0031.jpg"
-      ],
-      "dauer_ms": 10461,
-      "geraetName": "iPad (gen 7) (Profil, Chromium)"
-    },
-    {
-      "id": "P-05",
-      "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
-      "geraet": "android",
-      "stand": "bestanden",
-      "schritte": [
-        {
-          "nr": 1,
-          "name": "Seite /schluessel-einschicken zeigt Kosten",
-          "erwartung": "Versandkosten bzw. Preise in Euro",
-          "ergebnis": "ok",
-          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
-          "dauer_ms": 759
-        },
-        {
-          "nr": 2,
-          "name": "Anmeldung /schluessel-einschicken/anmelden",
-          "erwartung": "Schritt „Was schicken Sie ein?“",
-          "ergebnis": "ok",
-          "detail": "HTTP 200",
-          "dauer_ms": 661
+          "dauer_ms": 681
         },
         {
           "nr": 3,
@@ -457,16 +349,16 @@
           "name": "Begleitschein erstellen (Absenden)",
           "erwartung": "Bestätigung mit Vorgangsnummer",
           "ergebnis": "ok",
-          "detail": "Vorgangsnummer SM24-A-2026-0032",
-          "dauer_ms": 3287
+          "detail": "Vorgangsnummer SM24-A-2026-0063",
+          "dauer_ms": 2940
         },
         {
           "nr": 6,
           "name": "Label: Begleitschein als PDF herunterladen",
           "erwartung": "Download einer PDF-Datei mit Inhalt",
           "ergebnis": "ok",
-          "detail": "Begleitschein-SM24-A-2026-0032.pdf, 14797 Byte, Kopf %PDF-",
-          "dauer_ms": 52
+          "detail": "Begleitschein-SM24-A-2026-0063.pdf, 14801 Byte, Kopf %PDF-",
+          "dauer_ms": 56
         },
         {
           "nr": 7,
@@ -474,23 +366,23 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1682
+          "dauer_ms": 1679
         },
         {
           "nr": 8,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
-          "erwartung": "Vorgang SM24-A-2026-0032 im Admin",
+          "erwartung": "Vorgang SM24-A-2026-0063 im Admin",
           "ergebnis": "ok",
-          "detail": "id 63, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
-          "dauer_ms": 36
+          "detail": "id 124, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 25
         },
         {
           "nr": 9,
           "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0032",
-          "dauer_ms": 1717
+          "detail": "SM24-A-2026-0063",
+          "dauer_ms": 1700
         },
         {
           "nr": 10,
@@ -504,8 +396,116 @@
       "befunde": [],
       "vorgaenge": [
         {
-          "nummer": "SM24-A-2026-0032",
-          "id": 63,
+          "nummer": "SM24-A-2026-0063",
+          "id": 124,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Versandlabel des Versanddienstleisters ist zurückgestellt (FA-SHOP-07); geprüft wird der Begleitschein der Seite. Ein echtes Label prüft ein Mensch mit Versandkonto."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-01-einsenden-versand.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-02-einsenden-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-05/P-05-ipad-03-admin-sm24-a-2026-0063.jpg"
+      ],
+      "dauer_ms": 10745,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-05",
+      "titel": "Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-einschicken zeigt Kosten",
+          "erwartung": "Versandkosten bzw. Preise in Euro",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 758
+        },
+        {
+          "nr": 2,
+          "name": "Anmeldung /schluessel-einschicken/anmelden",
+          "erwartung": "Schritt „Was schicken Sie ein?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 704
+        },
+        {
+          "nr": 3,
+          "name": "Versandoptionen mit Kosten",
+          "erwartung": "DHL Paket, Einschreiben mit Betrag",
+          "ergebnis": "ok",
+          "detail": "Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 20 € je Sendung, mit Sendungsverfolgung. ",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 4,
+          "name": "Zusammenfassung „Begleitschein erstellen“",
+          "erwartung": "letzter Schritt erreicht",
+          "ergebnis": "ok",
+          "detail": "Was schicken Sie ein? → Ihr Nachweis → Wie schicken Sie den Schlüssel? → Kontakt und Rücksendeanschrift → Angaben prüfen und Begleitschein erstellen",
+          "dauer_ms": 4
+        },
+        {
+          "nr": 5,
+          "name": "Begleitschein erstellen (Absenden)",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0064",
+          "dauer_ms": 3281
+        },
+        {
+          "nr": 6,
+          "name": "Label: Begleitschein als PDF herunterladen",
+          "erwartung": "Download einer PDF-Datei mit Inhalt",
+          "ergebnis": "ok",
+          "detail": "Begleitschein-SM24-A-2026-0064.pdf, 14669 Byte, Kopf %PDF-",
+          "dauer_ms": 46
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1664
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0064 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 125, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 26
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0064",
+          "dauer_ms": 1688
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Einsendung: Versandvariante und Kopien im Vorgang",
+          "erwartung": "Einsendung: Versandvariante und Kopien im Vorgang",
+          "ergebnis": "ok",
+          "detail": "anfrage/schluessel-nach-vorlage",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0064",
+          "id": 125,
           "art": "anfrage",
           "bereich": "schluessel-nach-vorlage",
           "status": "neu"
@@ -517,9 +517,9 @@
       "bilder": [
         "bilder/arbeit/FA-QA-01/P-05/P-05-android-01-einsenden-versand.jpg",
         "bilder/arbeit/FA-QA-01/P-05/P-05-android-02-einsenden-bestaetigt.jpg",
-        "bilder/arbeit/FA-QA-01/P-05/P-05-android-03-admin-sm24-a-2026-0032.jpg"
+        "bilder/arbeit/FA-QA-01/P-05/P-05-android-03-admin-sm24-a-2026-0064.jpg"
       ],
-      "dauer_ms": 10495,
+      "dauer_ms": 10564,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
