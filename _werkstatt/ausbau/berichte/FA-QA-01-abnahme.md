@@ -23,7 +23,7 @@ Geräte: Chromium Desktop 1.440 × 900 für jeden Lauf; Kundenstrecken zusätzli
 | P-09 | Elektronischer Zutritt | bestanden | 28.11.26 22:40 | alle vier | – | [P-09.json](../protokolle/pflichttests/P-09.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-09-kontaktbogen.jpg) |
 | P-10 | Sicherheitstechnik | bestanden | 28.11.26 22:41 | alle vier | – | [P-10.json](../protokolle/pflichttests/P-10.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-10-kontaktbogen.jpg) |
 | P-11 | Partner | Befund | 28.11.26 22:49 | alle vier (Bewerbung); Prüfung bis Leadzuordnung auf Desktop | Ablauf vollständig durchlaufen; Befund B1 (Fehlermeldung im Admin) | [P-11.json](../protokolle/pflichttests/P-11.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-11-kontaktbogen.jpg) |
-| P-12 | Admin (zwei Rollen, FA-22-00) | bestanden | 28.11.26 22:52 | Desktop | Kundennachricht: Knopf vorhanden, Versand braucht Mailanbieter | [P-12.json](../protokolle/pflichttests/P-12.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-12-kontaktbogen.jpg) |
+| P-12 | Admin (zwei Rollen, FA-22-00) | bestanden; eine Rechtefrage offen (B3, MA-70) | 29.11.26 01:40 | Desktop | Kundennachricht: Knopf vorhanden, Versand braucht Mailanbieter | [P-12.json](../protokolle/pflichttests/P-12.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-12-kontaktbogen.jpg) |
 | P-13 | Geräte | Befund | 28.11.26 22:43 | Desktop, iPhone, iPad, Android; WebKit nicht möglich | Befund B2 (Überbreite `/schluessel-nach-code` auf Telefonen); Safari und echte Geräte: Mensch | [P-13.json](../protokolle/pflichttests/P-13.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-13-kontaktbogen.jpg) |
 | P-14 | Shop-Artikel mit Varianten | bestanden | 28.11.26 22:44 | alle vier (Anlage im Admin auf Desktop) | Bestellung „offen“ | [P-14.json](../protokolle/pflichttests/P-14.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-14-kontaktbogen.jpg) |
 | P-15 | BKS PZ 88 Einzel- und Sperrschließung bis zur Kasse | bestanden | 28.11.26 22:45 | alle vier | Bestellung „offen“ | [P-15.json](../protokolle/pflichttests/P-15.json) | [Bogen](../bilder/abschluss/FA-QA-01/P-15-kontaktbogen.jpg) |
@@ -53,11 +53,11 @@ Im Lauf entstanden in der Testdatenbank 67 Vorgänge (32 Anfragen, 16 Bestellung
 | Artikel in den Papierkorb | erlaubt (200) | erlaubt |
 | Artikel endgültig löschen | gesperrt (403) | erlaubt (200) |
 | Zylindersysteme speichern | gesperrt (403), Feld schreibgeschützt | erlaubt (P-18) |
-| Einstellungen ändern | gesperrt (403) | nicht geprüft |
-| Benutzer anlegen | gesperrt (403) | nicht geprüft |
+| Einstellungen ändern | gesperrt (403); im Browser alle Felder schreibgeschützt, kein „Speichern“ (P-12, 29.11.) | erlaubt: im Browser geändert und zurückgesetzt (P-12, 29.11.) |
+| Benutzer anlegen | gesperrt (403); kein „Neu erstellen“, direkte Adresse ohne Eingabefelder (P-12, 29.11.) | erlaubt: Prüfzugang angelegt und gelöscht (P-12, 29.11.) |
 | Bestellung stornieren | erlaubt (im Browser, P-12) | erlaubt |
 | Nachricht an den Kunden | Knopf vorhanden | Knopf vorhanden |
-| Reiter Vermittlung und Auszahlung | sichtbar | sichtbar; Auszahlungsfreigabe nicht geprüft |
+| Reiter Vermittlung und Auszahlung | sichtbar; Freigabe und „ausgezahlt“ möglich (so gebaut: docs/betrieb/partnerauftrag-abrechnen.md, „Team“); ob nur der Inhaber freigeben soll, entscheidet der Inhaber (MA-70, Befund B3 im Lauf) | erlaubt: Freigabe und „ausgezahlt“ mit Weg und Beleg im Browser (P-12, 29.11.) |
 
 ## Pflegeprobe ohne Entwickler (FA-22-46)
 

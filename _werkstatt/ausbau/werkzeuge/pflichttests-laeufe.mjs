@@ -1,5 +1,6 @@
 // pflichttests-laeufe.mjs – Läufe P-02 bis P-18 der Pflichttests (FA-QA-01). Wird von pflichttests.mjs geladen.
 // Gemeinsame Bausteine kommen als Objekt `h` aus pflichttests.mjs (Admin-Auswahl, Speichern, Kasse, Prüfungen).
+import { randomBytes } from 'node:crypto';
 import { BASIS_URL } from './lib.mjs';
 import {
   DATEI, KUNDE, PROFILE, adminAnmelden, api, bisZumEnde, centText, euroZuCent, fehlermeldungen, felder, fuellen,
@@ -1210,6 +1211,310 @@ export async function p12({ lauf, browser, h }) {
     return ja(ergebnisse.every((e) => e.endsWith('ja')), ergebnisse.join(', '));
   });
   lauf.rechte = rechte;
+  await p12Inhaberrechte({ lauf, h, inh, team, rechte });
+}
+
+/**
+ * Nachtrag P-12 (29.11.2026): Einstellungen ändern, Benutzer anlegen und Partnerauszahlung freigeben im Browser
+ * für beide Rollen. Erwartung je Aufgabe: Inhaber darf, Mitarbeiter darf nicht (Bedienelement fehlt oder
+ * verständliche Meldung, Stand bleibt). Geänderte Einstellungen stellt der Schritt im selben Lauf wieder her und
+ * vergleicht sie mit dem Stand davor. Die Auszahlung ist nur ein Stand im Admin (Weg „Überweisung von Hand“,
+ * kein Zahlungsdienst, G5); geprüft wird an Prüfbestellungen der erfundenen Kundin mit einem freigeschalteten
+ * Partnerbetrieb aus P-11.
+ */
+async function p12Inhaberrechte({ lauf, h, inh, team, rechte }) {
+  const ich = async (s) => (await api(s, 'benutzer/me')).daten?.user ?? {};
+  const nameVon = (u) => (u?.name ?? '').trim() || u?.email || 'Team';
+  const inhName = nameVon(await ich(inh));
+  const teamName = nameVon(await ich(team));
+  /** Abgelehnt mit verständlicher Meldung: kein Erfolg, eine Meldung, und nicht die allgemeine Fehlermeldung. */
+  const verstaendlich = (r) => !r.ok && r.meldung.trim() !== '' && !/went wrong|An error|Error:/i.test(r.meldung);
+
+  /* ---- Einstellungen ---- */
+  const EINST_FELD = 'buchung__eigenbereich__bezeichnung';
+  const einstOeffnen = async (s) => {
+    await s.goto(`${BASIS_URL}/admin/globals/einstellungen`, { waitUntil: 'networkidle' });
+    await h.adminTab(s, 'Termine');
+    // Der Admin rendert Felder erst im sichtbaren Bereich: zur Gruppe „Regionaler Eigenbereich“ scrollen.
+    const f = s.locator(`#field-${EINST_FELD}`).first();
+    const da = await warteBis(async () => {
+      await s.locator('#field-buchung__eigenbereich').first().scrollIntoViewIfNeeded({ timeout: 1000 }).catch(() => {});
+      return (await f.count()) > 0;
+    }, 10000, 300);
+    if (!da) throw new Error('Feld „Bezeichnung“ des Eigenbereichs nicht gefunden');
+    await f.scrollIntoViewIfNeeded().catch(() => {});
+    return f;
+  };
+  await lauf.schritt('Mitarbeiter: Einstellungen im Browser nur lesen (Reiter Termine)', 'Felder schreibgeschützt, kein Knopf „Speichern“', async () => {
+    const f = await einstOeffnen(team);
+    const gesperrt = await f.isDisabled().catch(() => false);
+    const speichern = await team.getByRole('button', { name: /^Speichern$/ }).count();
+    const bedienbar = await team.evaluate(() => [...document.querySelectorAll('form input, form textarea')]
+      .filter((e) => e.type !== 'hidden' && !e.disabled && !e.readOnly && e.getBoundingClientRect().height > 0)
+      .map((e) => e.id || e.name || e.type));
+    await lauf.bild(team, 'admin-einstellungen-mitarbeiter');
+    const ok = gesperrt && speichern === 0 && bedienbar.length === 0;
+    rechte.push(['Einstellungen ändern', 'Mitarbeiter', ok ? 'schreibgeschützt, kein „Speichern“ (Browser)' : 'bearbeitbar (Browser)']);
+    return ja(ok, `Feld „Bezeichnung“ des Eigenbereichs ${gesperrt ? 'schreibgeschützt' : 'bearbeitbar'}; Knöpfe „Speichern“: ${speichern}; bedienbare Felder: ${bedienbar.slice(0, 5).join(', ') || 'keine'}`);
+  });
+  await lauf.schritt('Inhaber: Einstellung im Browser ändern, speichern und zurücksetzen (Termine › Regionaler Eigenbereich › Bezeichnung)', 'Speichern erfolgreich, neuer Wert gespeichert; danach Startwert gespeichert und alle Einstellungen wie vor dem Schritt', async () => {
+    const zusatz = ' (Prüfung)';
+    const lesen = async () => (await api(inh, 'globals/einstellungen?depth=0')).daten ?? {};
+    const koerper = (g) => { const k = structuredClone(g); for (const x of ['id', 'createdAt', 'updatedAt', 'globalType']) delete k[x]; return k; };
+    const perRest = async (g, wert) => { const k = koerper(g); k.buchung.eigenbereich.bezeichnung = wert; return api(inh, 'globals/einstellungen', { methode: 'POST', koerper: k }); };
+    let vorher = await lesen();
+    let alt = vorher?.buchung?.eigenbereich?.bezeichnung ?? '';
+    if (alt.endsWith(zusatz)) {
+      // Rest eines abgebrochenen früheren Laufs: erst zurücksetzen.
+      alt = alt.slice(0, -zusatz.length);
+      await perRest(vorher, alt);
+      vorher = await lesen();
+      lauf.hinweise.push(`Bezeichnung des Eigenbereichs aus einem früheren Lauf auf „${alt}“ zurückgesetzt.`);
+    }
+    if (!alt) return ja(false, 'Bezeichnung des Eigenbereichs ist leer');
+    const neu = `${alt}${zusatz}`;
+    let r1 = { ok: false, meldung: '' };
+    let geaendert = null;
+    let sichtbar = false;
+    let fehler = '';
+    try {
+      const f = await einstOeffnen(inh);
+      await f.fill(neu);
+      r1 = await h.adminSpeichern(inh);
+      geaendert = (await lesen())?.buchung?.eigenbereich?.bezeichnung;
+      await einstOeffnen(inh);
+      await lauf.bild(inh, 'admin-einstellungen-inhaber');
+      sichtbar = (await (await inh.request.get(`${BASIS_URL}/autoschluessel/anfrage`)).text()).includes(neu);
+    } catch (e) { fehler = `Fehler beim Ändern: ${String(e.message).split('\n')[0].slice(0, 120)}; `; }
+    // Zurücksetzen im Browser; scheitert das, über die Sitzung des Inhabers (der Schritt bleibt dann ein Befund).
+    let r2 = { ok: false, meldung: '' };
+    try {
+      const f = await einstOeffnen(inh);
+      await f.fill(alt);
+      r2 = await h.adminSpeichern(inh);
+    } catch (e) { fehler += `Fehler beim Zurücksetzen: ${String(e.message).split('\n')[0].slice(0, 120)}; `; }
+    let nachher = await lesen();
+    if (nachher?.buchung?.eigenbereich?.bezeichnung !== alt) {
+      await perRest(nachher, alt);
+      nachher = await lesen();
+      fehler += 'im Browser nicht zurückgesetzt, über die Sitzung zurückgesetzt; ';
+    }
+    const vergleich = (g) => JSON.stringify(koerper(g));
+    const gleich = vergleich(nachher) === vergleich(vorher);
+    const ok = !fehler && r1.ok && r2.ok && geaendert === neu && nachher?.buchung?.eigenbereich?.bezeichnung === alt && gleich;
+    rechte.push(['Einstellungen ändern', 'Inhaber', r1.ok && geaendert === neu ? 'erlaubt (Browser, danach zurückgesetzt)' : 'nicht gespeichert (Browser)']);
+    return ja(ok, `${fehler}„${geaendert ?? '–'}“ (${r1.meldung.slice(0, 40) || 'keine Meldung'}; im Quelltext von /autoschluessel/anfrage ${sichtbar ? 'enthalten' : 'nicht enthalten'}) → „${nachher?.buchung?.eigenbereich?.bezeichnung}“ (${r2.meldung.slice(0, 40) || 'keine Meldung'}); alle Einstellungen wie vorher: ${gleich ? 'ja' : 'nein'}`);
+  });
+
+  /* ---- Benutzer ---- */
+  await lauf.schritt('Mitarbeiter: Benutzer im Browser nicht anlegbar', 'kein Knopf „Neu erstellen“ in der Liste; die Anlegemaske zeigt keine Eingabefelder, sondern einen Hinweis', async () => {
+    await team.goto(`${BASIS_URL}/admin/collections/benutzer`, { waitUntil: 'networkidle' });
+    const knoepfe = await team.locator('a[href$="/collections/benutzer/create"]').count();
+    await team.goto(`${BASIS_URL}/admin/collections/benutzer/create`, { waitUntil: 'networkidle' });
+    await pause(600);
+    const maske = await team.locator('#field-email, #field-password').count();
+    const hinweis = (await team.evaluate(() => document.body.innerText)).split('\n').map((z) => z.trim()).filter((z) => /autorisiert|Berechtigung|nicht erlaubt|keinen Zugriff/i.test(z));
+    await lauf.bild(team, 'admin-benutzer-mitarbeiter');
+    const ok = knoepfe === 0 && maske === 0;
+    rechte.push(['Benutzer anlegen', 'Mitarbeiter', ok ? 'kein „Neu erstellen“, Maske gesperrt (Browser)' : 'Maske bedienbar (Browser)']);
+    if (hinweis.some((z) => /angemeldet sein/i.test(z))) {
+      lauf.hinweise.push(`Anlegemaske für den Mitarbeiterzugang: Payload zeigt seinen Standardtext „${hinweis.join(' ')}“, obwohl der Zugang angemeldet ist (Du-Form, keine Begründung). Kein Befund: Der Knopf fehlt, die Maske hat keine Felder.`);
+    }
+    return ja(ok, `Knöpfe „Neu erstellen“: ${knoepfe}; Eingabefelder der Maske: ${maske}; Hinweis: „${hinweis.join(' ').slice(0, 160) || 'keiner'}“`);
+  });
+  await lauf.schritt('Inhaber: Benutzer im Browser anlegen (Rolle Mitarbeiter) und danach endgültig löschen', 'Knopf „Neu erstellen“ vorhanden; Speichern erfolgreich, Zugang mit Rolle Mitarbeiter gespeichert; Löschen erfolgreich', async () => {
+    // Reste abgebrochener früherer Läufe entfernen (nur erfundene Prüfzugänge pflicht-neu-…@example.test).
+    const reste = (await api(inh, 'benutzer?where[email][like]=pflicht-neu-&limit=20&depth=0')).daten?.docs ?? [];
+    for (const u of reste) if (/^pflicht-neu-[a-z0-9]+@example\.test$/.test(u.email)) await api(inh, `benutzer/${u.id}`, { methode: 'DELETE' });
+    if (reste.length) lauf.hinweise.push(`${reste.length} Prüfzugang/Prüfzugänge aus einem früheren Lauf gelöscht.`);
+    await inh.goto(`${BASIS_URL}/admin/collections/benutzer`, { waitUntil: 'networkidle' });
+    const knopfNeu = inh.locator('a[href$="/collections/benutzer/create"]').first();
+    if (!(await knopfNeu.count())) return ja(false, 'kein Knopf „Neu erstellen“');
+    await knopfNeu.click();
+    if (!(await warteBis(async () => (await inh.locator('#field-email').count()) > 0, 10000))) return ja(false, 'Anlegemaske ohne Feld E-Mail');
+    const email = `pflicht-neu-${Date.now().toString(36)}@example.test`;
+    const passwort = `Pruef-${randomBytes(12).toString('base64url')}-lokal`;
+    await inh.locator('#field-email').fill(email);
+    await inh.locator('#field-password').fill(passwort);
+    await inh.locator('#field-confirm-password').fill(passwort);
+    await inh.locator('#field-name').fill('Prüfzugang neu (erfunden)');
+    const rolleVorgabe = (await inh.locator('#field-rollen').innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+    const r = await h.adminSpeichern(inh);
+    await lauf.bild(inh, 'admin-benutzer-angelegt');
+    const suchen = async () => (await api(inh, `benutzer?where[email][equals]=${encodeURIComponent(email)}&limit=1&depth=0`)).daten?.docs?.[0] ?? null;
+    const u = await suchen();
+    let geloescht = 'nicht angelegt';
+    if (u) {
+      const d = await api(inh, `benutzer/${u.id}`, { methode: 'DELETE' });
+      geloescht = d.status === 200 && !(await suchen()) ? 'gelöscht (200)' : `nicht gelöscht (HTTP ${d.status})`;
+    }
+    const ok = r.ok && u && JSON.stringify(u.rollen) === '["mitarbeiter"]' && geloescht.startsWith('gelöscht');
+    rechte.push(['Benutzer anlegen', 'Inhaber', r.ok && u ? 'erlaubt (Browser)' : 'nicht gespeichert (Browser)'], ['Benutzer löschen', 'Inhaber', geloescht]);
+    return ja(ok, `${r.meldung.slice(0, 60) || 'keine Meldung'}; Rolle vorbelegt „${rolleVorgabe.slice(0, 40)}“, gespeichert ${JSON.stringify(u?.rollen ?? null)}; Prüfzugang ${geloescht}`);
+  });
+
+  /* ---- Partnerauszahlung freigeben und vermerken ---- */
+  const freigabeGrund = 'Prüflauf FA-QA-01 (erfunden): Ausführung durch Rückruf beim Kunden bestätigt.';
+  const eigene = [];
+  let partner = null;
+  const lesenV = async (id) => (await api(inh, `vorgaenge/${id}?depth=0`)).daten;
+  const vorgangIm = async (stand, bevorzugt) => {
+    for (const id of [bevorzugt, ...eigene].filter(Boolean)) {
+      const d = await lesenV(id);
+      if (d?.vermittlung?.status === stand) return d;
+    }
+    return null;
+  };
+  /** Eine Prüfbestellung mit Gesamtzahlung bis „ausgeführt“ führen (Sitzung des Inhabers, dieselben Hooks und Regeln wie im Admin). */
+  const bereitstellen = async () => {
+    if (!partner) {
+      const docs = (await api(inh, 'partnerbetriebe?where[status][equals]=freigeschaltet&sort=-createdAt&limit=20&depth=0')).daten?.docs ?? [];
+      partner = docs.find((p) => (p.auftragsarten ?? []).length > 0) ?? null;
+      if (!partner) throw new Error('kein freigeschalteter Partnerbetrieb mit Auftragsart (P-11 legt einen an)');
+    }
+    const q = [
+      'where[art][equals]=bestellung', `where[kontakt.email][equals]=${encodeURIComponent(KUNDE.email)}`, 'where[status][not_equals]=storniert',
+      'where[vermittlung.status][exists]=false', 'where[zahlung.umfang][equals]=gesamt', 'where[zahlung.betragCent][greater_than]=100', 'sort=createdAt', 'limit=1', 'depth=0',
+    ];
+    const v = (await api(inh, `vorgaenge?${q.join('&')}`)).daten?.docs?.[0];
+    if (!v) throw new Error('keine freie Prüfbestellung mit Gesamtzahlung (P-03, P-07, P-14 oder P-15 legen welche an)');
+    const kette = [
+      ...(v.zahlung?.status === 'bezahlt' ? [] : [['Zahlung „Bezahlt“ von Hand', { zahlung: { status: 'bezahlt' } }]]),
+      ['neu', { vermittlung: { status: 'neu' } }],
+      ['geprüft', { vermittlung: { status: 'geprueft' } }],
+      ['an Partner vermittelt', { vermittlung: { status: 'partner-angefragt', partnerbetrieb: partner.id, auftragsart: partner.auftragsarten[0] } }],
+      ['vom Partner angenommen, Plattformanteil von Hand', { vermittlung: { status: 'angenommen', plattformanteilCent: Math.min(500, Math.floor(v.zahlung.betragCent / 4)) } }],
+      ['Termin bestätigt', { vermittlung: { status: 'termin-bestaetigt' } }],
+      ['ausgeführt', { vermittlung: { status: 'erledigt' } }],
+    ];
+    for (const [name, koerper] of kette) {
+      const r = await api(inh, `vorgaenge/${v.id}?depth=0`, { methode: 'PATCH', koerper });
+      if (r.status !== 200) throw new Error(`${v.nummer}, Schritt „${name}“: HTTP ${r.status} ${JSON.stringify(r.daten?.errors ?? r.daten).slice(0, 200)}`);
+    }
+    eigene.push(v.id);
+    lauf.vorgaenge.push({ nummer: v.nummer, id: v.id, art: v.art, bereich: v.bereich, status: 'Vermittlung bis „ausgeführt“ für die Auszahlungsprobe' });
+    return lesenV(v.id);
+  };
+  /** Rückt ein Feld in die Bildmitte, damit das Auswahlmenü darunter Platz hat (sonst liegt es am unteren Rand). */
+  const mittig = (l) => l.evaluate((e) => e.scrollIntoView({ block: 'center' })).catch(() => {});
+  /**
+   * Im Browser: Vorgang öffnen, Reiter Vermittlung, Stand wählen, Angaben dazu, Speichern; Bild der Gruppe Auszahlung.
+   * Scheitert die Bedienung vor dem Speichern (Zeitlimit eines Klicks), folgt genau ein zweiter Versuch mit neu geladener
+   * Ansicht; der erste steht in den Hinweisen. Nach dem Klick auf „Speichern“ gibt es keinen zweiten Versuch.
+   */
+  const imBrowser = async (s, wer, d, ziel) => {
+    const label = ziel === 'freigeben' ? 'zur Auszahlung freigegeben' : 'ausgezahlt';
+    for (let versuch = 1; ; versuch += 1) {
+      let phase = 'Vorgang öffnen';
+      try {
+        await vorgangImAdmin(s, d.id);
+        phase = 'Reiter Vermittlung';
+        await h.adminTab(s, 'Vermittlung');
+        const huelle = s.locator('#field-vermittlung__status').first();
+        await mittig(huelle);
+        let bedienbar = !(await huelle.locator('input').first().isDisabled().catch(() => false));
+        let grund = bedienbar ? '' : 'Auswahl „Stand der Vermittlung“ schreibgeschützt';
+        if (bedienbar) {
+          phase = 'Auswahl „Stand der Vermittlung“ öffnen';
+          await huelle.locator('.rs__control, [class*="react-select__control"]').first().click();
+          await pause(400);
+          phase = `Stand „${label}“ wählen`;
+          const option = s.locator('.rs__option, [class*="react-select__option"]').filter({ hasText: new RegExp(`^\\s*${label}\\s*$`) });
+          if (await option.count()) await option.first().click();
+          else { bedienbar = false; grund = `Stand „${label}“ nicht wählbar`; await s.keyboard.press('Escape'); }
+          await pause(300);
+        }
+        let r = { ok: false, meldung: '' };
+        if (bedienbar) {
+          if (ziel === 'freigeben') {
+            phase = 'Grund unter „Bestätigung durch das Team“';
+            const g = s.locator('#field-vermittlung__teamBestaetigungGrund').first();
+            await mittig(g);
+            await g.fill(freigabeGrund);
+          } else {
+            // Die Gruppe Auszahlung rendert der Admin erst im sichtbaren Bereich.
+            phase = 'Gruppe Auszahlung';
+            const weg = s.locator('#field-auszahlung__weg').first();
+            const da = await warteBis(async () => {
+              await s.locator('#field-auszahlung').first().scrollIntoViewIfNeeded({ timeout: 1000 }).catch(() => {});
+              return (await weg.count()) > 0;
+            }, 10000, 300);
+            if (!da) throw new Error('Feld „Weg“ der Auszahlung nicht gefunden');
+            phase = 'Weg „Überweisung“ wählen';
+            await mittig(weg);
+            await h.adminAuswahl(s, 'auszahlung__weg', /^Überweisung$/);
+            phase = 'Beleg eintragen';
+            await s.locator('#field-auszahlung__referenz').first().fill(`PRÜF-BELEG ${wer} (erfunden)`);
+          }
+          phase = 'Speichern';
+          r = await h.adminSpeichern(s);
+        }
+        await s.locator('#field-auszahlung').first().scrollIntoViewIfNeeded().catch(() => {});
+        await lauf.bild(s, `admin-auszahlung-${wer === 'Inhaber' ? 'inhaber' : 'mitarbeiter'}-${ziel === 'freigeben' ? 'freigabe' : 'ausgezahlt'}`);
+        return { bedienbar, grund, r, nach: await lesenV(d.id) };
+      } catch (e) {
+        const fehler = `${phase}: ${String(e.message ?? e).split('\n')[0].slice(0, 120)}`;
+        if (phase === 'Speichern' || versuch >= 2) throw new Error(fehler);
+        lauf.hinweise.push(`${wer}, ${label} an ${d.nummer}: erster Versuch im Browser vor dem Speichern abgebrochen (${fehler}); zweiter Versuch mit neu geladener Ansicht.`);
+      }
+    }
+  };
+  const stand = (d) => `Stand „${d?.vermittlung?.status ?? '–'}“, Auszahlungsstand „${d?.auszahlung?.stand ?? '–'}“`;
+  const gesperrtText = (e) => (e.bedienbar ? `Meldung „${e.r.meldung.slice(0, 140) || 'keine'}“` : e.grund);
+
+  let erster = null;
+  await lauf.schritt('Vorbereitung: Prüfbestellung mit Partnerbetrieb bis „ausgeführt“ (Sitzung des Inhabers, dieselben Prüfregeln wie im Admin)', 'jeder Wechsel gespeichert: bezahlt, neu, geprüft, an Partner vermittelt, angenommen, Termin bestätigt, ausgeführt; Auszahlungsstand „offen“', async () => {
+    erster = await bereitstellen();
+    const v = erster?.vermittlung ?? {};
+    return ja(v.status === 'erledigt' && erster?.auszahlung?.stand === 'offen' && v.festgeschriebenAm, `${erster?.nummer}: ${stand(erster)}; Partner „${partner?.firma}“, Auftragsart ${v.auftragsart}; Gesamtbetrag ${centText(v.gesamtCent)}, Plattformanteil ${centText(v.plattformanteilCent)}, Partnerbetrag ${centText(v.partnerbetragCent)}`);
+  });
+  if (!erster) return;
+  await lauf.schritt('Mitarbeiter: Partnerauszahlung freigeben (Reiter Vermittlung, Browser)', 'gesperrt: Stand „zur Auszahlung freigegeben“ nicht wählbar oder Speichern abgelehnt mit verständlicher Meldung; Stand bleibt „ausgeführt“', async () => {
+    const d = (await vorgangIm('erledigt', erster.id)) ?? (await bereitstellen());
+    const e = await imBrowser(team, 'Mitarbeiter', d, 'freigeben');
+    const gesperrt = !e.bedienbar || (e.nach?.vermittlung?.status === 'erledigt' && verstaendlich(e.r));
+    rechte.push(['Auszahlung freigeben', 'Mitarbeiter', gesperrt ? 'gesperrt (Browser)' : `erlaubt (Browser, freigegeben von „${e.nach?.auszahlung?.freigegebenVon ?? '–'}“)`]);
+    return ja(gesperrt, `${d.nummer}: ${gesperrtText(e)}; danach ${stand(e.nach)}, freigegeben von „${e.nach?.auszahlung?.freigegebenVon ?? '–'}“`);
+  });
+  let inhaberFrei = null;
+  await lauf.schritt('Inhaber: Partnerauszahlung freigeben (Reiter Vermittlung, Browser)', 'Speichern erfolgreich; Stand „zur Auszahlung freigegeben“, Auszahlungsstand „freigegeben“, „Freigegeben von“ nennt den Inhaberzugang, Notiz am Vorgang', async () => {
+    let d = await vorgangIm('erledigt', erster.id);
+    const neu = d ? '' : ' (neu vorbereitet, weil der erste Vorgang schon freigegeben ist)';
+    d ??= await bereitstellen();
+    const e = await imBrowser(inh, 'Inhaber', d, 'freigeben');
+    const a = e.nach?.auszahlung ?? {};
+    const notiz = (e.nach?.notizen ?? []).some((n) => n.text === `Partnerauszahlung freigegeben (${inhName}).`);
+    const ok = e.bedienbar && e.r.ok && e.nach?.vermittlung?.status === 'auszahlung-freigegeben' && a.stand === 'freigegeben' && a.freigegebenVon === inhName && Boolean(a.freigegebenAm) && notiz;
+    if (ok) inhaberFrei = d.id;
+    rechte.push(['Auszahlung freigeben', 'Inhaber', ok ? 'erlaubt (Browser)' : 'nicht gespeichert (Browser)']);
+    return ja(ok, `${d.nummer}${neu}: ${e.bedienbar ? e.r.meldung.slice(0, 60) || 'keine Meldung' : e.grund}; ${stand(e.nach)}, freigegeben von „${a.freigegebenVon ?? '–'}“ am ${a.freigegebenAm ?? '–'}; Notiz ${notiz ? 'vorhanden' : 'fehlt'}`);
+  });
+  /** Ein freigegebener Vorgang dieses Laufs; sonst einer, den der Inhaber über die Sitzung freigibt. */
+  const freigegeben = async (bevorzugt) => {
+    const d = await vorgangIm('auszahlung-freigegeben', bevorzugt);
+    if (d) return { d, neu: '' };
+    const v = await bereitstellen();
+    const r = await api(inh, `vorgaenge/${v.id}?depth=0`, { methode: 'PATCH', koerper: { vermittlung: { status: 'auszahlung-freigegeben', teamBestaetigungGrund: freigabeGrund } } });
+    if (r.status !== 200) throw new Error(`${v.nummer}: Freigabe über die Sitzung HTTP ${r.status}`);
+    return { d: await lesenV(v.id), neu: ' (neu vorbereitet und vom Inhaber über die Sitzung freigegeben)' };
+  };
+  await lauf.schritt('Mitarbeiter: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser)', 'gesperrt: Stand „ausgezahlt“ nicht wählbar oder Speichern abgelehnt mit verständlicher Meldung; Stand bleibt „zur Auszahlung freigegeben“', async () => {
+    const { d, neu } = await freigegeben(inhaberFrei);
+    const e = await imBrowser(team, 'Mitarbeiter', d, 'ausgezahlt');
+    const gesperrt = !e.bedienbar || (e.nach?.vermittlung?.status === 'auszahlung-freigegeben' && verstaendlich(e.r));
+    rechte.push(['Auszahlung als „ausgezahlt“ vermerken', 'Mitarbeiter', gesperrt ? 'gesperrt (Browser)' : 'erlaubt (Browser)']);
+    return ja(gesperrt, `${d.nummer}${neu}: ${gesperrtText(e)}; danach ${stand(e.nach)}, ausgezahlt am ${e.nach?.auszahlung?.ausgezahltAm ?? '–'}`);
+  });
+  await lauf.schritt('Inhaber: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser)', 'Speichern erfolgreich; Stand „ausgezahlt“ mit Datum, Weg „Überweisung“, Beleg; Notiz mit Partnerbetrag und Inhaberzugang (die Seite bewegt kein Geld)', async () => {
+    const { d, neu } = await freigegeben(inhaberFrei);
+    const e = await imBrowser(inh, 'Inhaber', d, 'ausgezahlt');
+    const a = e.nach?.auszahlung ?? {};
+    const notiz = (e.nach?.notizen ?? []).map((n) => n.text).find((t) => /^Partnerbetrag .* ausgezahlt am .*per Überweisung/.test(t) && t.includes(`(${inhName})`)) ?? '';
+    const ok = e.bedienbar && e.r.ok && e.nach?.vermittlung?.status === 'ausgezahlt' && a.stand === 'ausgezahlt' && Boolean(a.ausgezahltAm) && a.weg === 'ueberweisung' && a.referenz === 'PRÜF-BELEG Inhaber (erfunden)' && notiz;
+    rechte.push(['Auszahlung als „ausgezahlt“ vermerken', 'Inhaber', ok ? 'erlaubt (Browser)' : 'nicht gespeichert (Browser)']);
+    return ja(ok, `${d.nummer}${neu}: ${e.bedienbar ? e.r.meldung.slice(0, 60) || 'keine Meldung' : e.grund}; ${stand(e.nach)}, ausgezahlt am ${a.ausgezahltAm ?? '–'}, Weg ${a.weg ?? '–'}, Beleg „${a.referenz ?? '–'}“; Notiz: „${notiz.slice(0, 160) || 'fehlt'}“`);
+  });
+  lauf.hinweise.push(`Auszahlungsprobe an ${eigene.length} Prüfbestellung(en) dieses Laufs (Partnerbetrieb „${partner?.firma ?? '–'}“). Mitarbeiterzugang: „${teamName}“, Inhaberzugang: „${inhName}“. Auszahlung nur als Stand im Admin: aktiver Weg „Überweisung von Hand“, kein Zahlungsdienst (G5).`);
 }
 
 /* ---------- P-13 Geräte ---------- */

@@ -421,7 +421,7 @@ const LAEUFE = [
   { id: 'P-09', titel: 'Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung', geraete: KUNDENGERAETE, lauf: mitH(L.p09) },
   { id: 'P-10', titel: 'Sicherheitstechnik: Bedarf, Uploads, Zusammenfassung, Kontakt', geraete: KUNDENGERAETE, lauf: mitH(L.p10) },
   { id: 'P-11', titel: 'Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung', geraete: KUNDENGERAETE, lauf: mitH(L.p11) },
-  { id: 'P-12', titel: 'Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte (zwei Rollen, FA-22-00)', geraete: NUR_DESKTOP, lauf: mitH(L.p12) },
+  { id: 'P-12', titel: 'Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte, Einstellungen, Benutzer, Auszahlungsfreigabe (zwei Rollen, FA-22-00, FA-27-13)', geraete: NUR_DESKTOP, lauf: mitH(L.p12), bogen: 12 },
   { id: 'P-13', titel: 'Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome', geraete: KUNDENGERAETE, lauf: mitH(L.p13) },
   { id: 'P-14', titel: 'Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante', geraete: KUNDENGERAETE, lauf: mitH(L.p14) },
   { id: 'P-15', titel: 'BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse', geraete: KUNDENGERAETE, lauf: mitH(L.p15) },
@@ -441,11 +441,12 @@ async function mitZeitlimit(promise, ms) {
 }
 
 /**
- * Bilder des Kontaktbogens: je Lauf die entscheidenden Zustände, Desktop höchstens vier, je weiterem Gerät eines
- * (Bestätigung). Alle Bilder bleiben im Arbeitsordner (nicht committet).
+ * Bilder des Kontaktbogens: je Lauf die entscheidenden Zustände, Desktop höchstens vier (oder `bogen` des Laufs,
+ * etwa P-12 mit den Rechten beider Rollen), je weiterem Gerät eines (Bestätigung). Alle Bilder bleiben im
+ * Arbeitsordner (nicht committet).
  */
 const KERN = ['bestaetig', 'bestellung', 'termin-bestaetigt', 'admin-sm24', 'freigabe', 'buchung', 'zusammenfassung', 'varianten', 'status', 'fehler', 'meldung'];
-function kernbilder(bilder) {
+function kernbilder(bilder, desktop = 4) {
   const nachGeraet = new Map();
   for (const b of bilder) {
     const g = (/^P-\d{2}-([a-z]+)-/.exec(path.basename(b)) ?? [])[1] ?? 'desktop';
@@ -454,15 +455,15 @@ function kernbilder(bilder) {
   const rang = (b) => { const i = KERN.findIndex((k) => path.basename(b).includes(k)); return i < 0 ? KERN.length : i; };
   const auswahl = [];
   for (const [g, liste] of nachGeraet) {
-    const n = g === 'desktop' ? 4 : 1;
+    const n = g === 'desktop' ? desktop : 1;
     const gewaehlt = [...liste].sort((a, b) => rang(a) - rang(b)).slice(0, n);
     auswahl.push(...liste.filter((b) => gewaehlt.includes(b)));
   }
   return auswahl;
 }
 
-function kontaktbogen(id, alleBilder, ziel) {
-  const bilder = kernbilder(alleBilder);
+function kontaktbogen(id, alleBilder, ziel, desktop = 4) {
+  const bilder = kernbilder(alleBilder, desktop);
   if (bilder.length === 0) return null;
   const tmpJson = path.join(path.dirname(bilder[0]), `${id}-kontaktbogen.json`);
   const r = spawnSync(process.execPath, [path.join(HIER, 'kontaktbogen.mjs'), '--bilder', bilder.join(','), '--ziel', ziel, '--spalten', '4', '--titel', `${id} · FA-QA-01 Pflichttest`, '--json', tmpJson], { encoding: 'utf8', timeout: 120_000 });
@@ -488,14 +489,14 @@ async function main() {
     for (const l of LAEUFE.filter((x) => nur.includes(x.id))) {
       const laufBilder = path.join(bilderOrdner, l.id);
       const bilder = (() => { try { return readdirSync(laufBilder).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(laufBilder, f)); } catch { return []; } })();
-      const bogen = kontaktbogen(l.id, bilder, path.join(bogenOrdner, `${l.id}-kontaktbogen.jpg`));
+      const bogen = kontaktbogen(l.id, bilder, path.join(bogenOrdner, `${l.id}-kontaktbogen.jpg`), l.bogen);
       const pd = path.join(protokollOrdner, `${l.id}.json`);
       if (bogen && existsSync(pd)) {
         const prot = JSON.parse(readFileSync(pd, 'utf8'));
         prot.kontaktbogen = path.relative(WERKSTATT, bogen);
         writeFileSync(pd, `${JSON.stringify(prot, null, 2)}\n`);
       }
-      console.log(`${l.id}: ${bogen ? path.relative(WERKSTATT, bogen) : 'kein Bild'} (${kernbilder(bilder).length} von ${bilder.length} Bildern)`);
+      console.log(`${l.id}: ${bogen ? path.relative(WERKSTATT, bogen) : 'kein Bild'} (${kernbilder(bilder, l.bogen).length} von ${bilder.length} Bildern)`);
     }
     return;
   }
@@ -530,7 +531,7 @@ async function main() {
       ergebnisse.push({ id: l.id, geraet: 'webkit', geraetName: 'WebKit (Näherung für Safari)', stand: webkit ? 'nicht ausgeführt' : 'nicht möglich', schritte: [], befunde: [], hinweise: [webkit ? 'WebKit vorhanden, in diesem Lauf nicht gewählt' : 'WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.'], bilder: [], dauer_ms: 0 });
     }
     const bilder = (() => { try { return readdirSync(laufBilder).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(laufBilder, f)); } catch { return []; } })();
-    const bogen = args['ohne-kontaktbogen'] ? null : kontaktbogen(l.id, bilder, path.join(bogenOrdner, `${l.id}-kontaktbogen.jpg`));
+    const bogen = args['ohne-kontaktbogen'] ? null : kontaktbogen(l.id, bilder, path.join(bogenOrdner, `${l.id}-kontaktbogen.jpg`), l.bogen);
     const gesamtStand = ergebnisse.some((e) => e.stand === 'Befund') ? 'Befund' : ergebnisse.every((e) => ['bestanden', 'nicht möglich', 'nicht ausgeführt'].includes(e.stand)) && ergebnisse.some((e) => e.stand === 'bestanden') ? 'bestanden' : 'teilweise';
     const protokoll = {
       skript: 'pflichttests',

@@ -631,7 +631,7 @@ Text mit allen Schritten: [P-11.txt](belege/P-11.txt)
 
 **Was geprüft wurde:** Der Test meldete sich als Inhaberin und als Mitarbeiter an. Beide öffnen Produkte, Kategorien, Vorgänge, Partnerbetriebe und Seiten. Eine Kategorie wurde geändert und zurückgesetzt. Ein Artikel in den Papierkorb legen darf jeder. Endgültig löschen darf nur die Inhaberin. Die Zylindersysteme darf nur die Inhaberin speichern. Benutzer anlegen ist für den Mitarbeiter gesperrt. Eine Bestellung wurde storniert. Der Knopf „Nachricht an den Kunden“ ist da. Die Reiter „Vermittlung“ und „Auszahlung“ sind für beide sichtbar.
 
-**Ergebnis:** bestanden auf dem Desktop.
+**Ergebnis:** bestanden auf dem Desktop. Nachtrag vom 29.11.2026: Jetzt auch geprüft, dass nur die Inhaberin die Einstellungen ändern und Benutzer anlegen kann; der Mitarbeiter sieht dafür keine Knöpfe. Die Freigabe einer Partner-Auszahlung und der Vermerk „ausgezahlt“ funktionieren bei der Inhaberin. **Offen für Sie:** Heute darf auch ein Mitarbeiter eine Auszahlung freigeben und als ausgezahlt vermerken; so ist es bisher gebaut. Soll das nur die Inhaberin dürfen? (MA-70)
 
 **Rechte je Rolle (aus dem Test):**
 
