@@ -118,3 +118,8 @@ Zahlen: 269 sichtbare Bildstellen, 235 davon aus dem Admin füllbar (57 Stellen 
 - **Admin:** Das Feld `bild` im Global und am Modell hat keine `filterOptions`; ein nicht freigegebenes Foto lässt sich zuordnen, erscheint aber nicht. Teil B kann dort einen Hinweis oder einen Filter ergänzen.
 - **Migration:** Die von Teil B kommt nach `20261128_234244_bilder`.
 - `Medien.ts` und die Hooks der Medienablage sind unverändert.
+
+## Abnahme durch den Orchestrator (29.11.2026, gegen 01:25 MEZ)
+- Migration gelesen: nur neuer Typ, zwei neue Tabellen, je eine freiwillige Spalte `bild_id` am Fahrzeugmodell und in dessen Versionstabelle, Fremdschlüssel und Indizes; `down` mit `IF EXISTS` in richtiger Reihenfolge. Übernommen als 36662d9 auf dem Stand 390d334.
+- Gemeinsamer Stand: Typprüfung, Lint, Unit 5596, DB 227 grün; Build mit neuer, leerer Datenbank `sm24_frisch_5`: Migrationen bis `20261128_234244_bilder`, Livegang-Prüfung ohne Fund, 206/206. Browser (iPhone 13, Desktop) auf zwölf betroffenen Seiten: 200, keine Konsolenfehler, kein seitliches Überlaufen; Sichtprobe `/schliessanlagen`: Zeichnungen unverändert. Datenbank gelöscht.
+- Offene Fragen: (1) `sizes` im Infokasten erst, wenn Fotos da sind; (2) Kopfbild bleibt bei 960 px; (3) AVIF bleibt aus; (4) Bildunterschrift der Stifte-Zeichnung: vorgemerkt für den Tag, an dem dort ein Foto eingesetzt wird; (5) toter Code `figure`: bleibt bis zu einem Aufräumpaket.
