@@ -14,6 +14,7 @@ import {
   leereUnterlagen,
   pflichtFuer,
   schrittGueltig,
+  uploadGescheitertBei,
   vorbelegungAbweichung,
   type AnfrageSchritt,
   type FahrzeugAnfrageDaten,
@@ -57,6 +58,8 @@ export interface FahrzeugAnfrageZustand {
   pflicht: FehlendeUnterlage[];
   /** Was im Schritt Unterlagen noch fehlt. */
   fehlt: FehlendeUnterlage[];
+  /** Fehlt dort etwas nur, weil ein Upload gescheitert ist (FA-QA-01-UPLOAD)? */
+  uploadGescheitert: boolean;
   /** Erster unvollständiger Schritt (für das Absenden), sonst `null`. */
   offen: AnfrageSchritt | null;
   /**
@@ -109,6 +112,7 @@ export function useFahrzeugAnfrage({
   const pflicht = pflichtFuer(pflichtTabelle, flow.data);
   const fehlt = fehltImUnterlagenschritt(klasse, pflicht, flow.data, dateien);
   const offen = ersterOffenerSchritt(klasse, pflicht, flow.data, dateien, jahr);
+  const uploadGescheitert = uploadGescheitertBei(fehlt, dateien);
   const schritt = flow.step?.id;
   const gesperrt = (schritt === 'unterlagen' && fehlt.length > 0) || (schritt === 'absenden' && offen !== null);
 
@@ -130,6 +134,7 @@ export function useFahrzeugAnfrage({
     setFoto,
     pflicht,
     fehlt,
+    uploadGescheitert,
     offen,
     vorbelegungAnbieten,
     vorbelegungEntscheiden,

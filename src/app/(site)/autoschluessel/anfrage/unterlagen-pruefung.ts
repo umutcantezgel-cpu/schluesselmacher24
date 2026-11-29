@@ -1,4 +1,5 @@
 import { KEY_PHOTO_SLOTS } from '@/components/autoschluessel/optionen';
+import { hatNutzbareDatei, uploadGescheitert, type DateiStand } from '@/components/forms/upload-stand';
 
 /* ==========================================================================
    Prüfung der Unterlagen-Schritte im Autoschlüssel-Assistenten
@@ -8,8 +9,8 @@ import { KEY_PHOTO_SLOTS } from '@/components/autoschluessel/optionen';
 
 export type UploadSlotId = 'vorderseite' | 'rueckseite' | 'bart' | 'detail' | 'fahrzeugschein';
 
-/** Ausgewählte Dateien je Upload-Feld — gezählt wird nur die Anzahl. */
-export type DateienJeFeld = Record<UploadSlotId, readonly unknown[]>;
+/** Ausgewählte Dateien je Upload-Feld. Ein gescheiterter Upload zählt nicht (upload-stand.ts, FA-QA-01-UPLOAD). */
+export type DateienJeFeld = Record<UploadSlotId, readonly DateiStand[]>;
 
 /**
  * Die Schlüsselfotos sind nur freiwillig, wenn der Totalverlust ausdrücklich bestätigt ist (FA-KERN-02,
@@ -31,8 +32,22 @@ export function unterlagenSchrittErfuellt(
   dateien: DateienJeFeld,
 ): boolean {
   if (schritt === 'fahrzeugschein') {
-    return dateien.fahrzeugschein.length > 0 && angaben.entitlementConfirmed;
+    return hatNutzbareDatei(dateien.fahrzeugschein) && angaben.entitlementConfirmed;
   }
   if (schluesselfotosFreiwillig(angaben.workingKeys, angaben.keinSchluesselMehr)) return true;
-  return KEY_PHOTO_SLOTS.filter((slot) => slot.required).every((slot) => dateien[slot.id].length > 0);
+  return KEY_PHOTO_SLOTS.filter((slot) => slot.required).every((slot) => hatNutzbareDatei(dateien[slot.id]));
+}
+
+/**
+ * Fehlt im Schritt eine Pflichtdatei nur, weil ihr Upload gescheitert ist? Dann nennt der Hinweis am
+ * gesperrten Schritt den Grund (FA-QA-01-UPLOAD).
+ */
+export function unterlagenUploadGescheitert(
+  schritt: 'schluesselfotos' | 'fahrzeugschein',
+  angaben: { workingKeys: number | null; keinSchluesselMehr: boolean },
+  dateien: DateienJeFeld,
+): boolean {
+  if (schritt === 'fahrzeugschein') return uploadGescheitert(dateien.fahrzeugschein);
+  if (schluesselfotosFreiwillig(angaben.workingKeys, angaben.keinSchluesselMehr)) return false;
+  return uploadGescheitert(...KEY_PHOTO_SLOTS.filter((slot) => slot.required).map((slot) => dateien[slot.id]));
 }

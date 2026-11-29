@@ -15,6 +15,7 @@ import {
   payloadAus,
   pflichtFuer,
   schrittGueltig,
+  uploadGescheitertBei,
   uploadsAus,
   vorbelegungAus,
   zusammenfassung,
@@ -166,6 +167,31 @@ describe('Schritte', () => {
     expect(fehltImUnterlagenschritt('e-scooter', pflicht, { ...daten, keinTypenschild: true }, ohneSchild)).toEqual([]);
     // Eine Codekarte gilt nur beim Fahrrad.
     expect(fehltImUnterlagenschritt('e-scooter', pflicht, { ...daten, ersatznachweis: 'codekarte' }, volleDateien())).toEqual(['ersatznachweis-art']);
+  });
+
+  // FA-QA-01-UPLOAD: Ein gescheiterter Upload zählt nicht als Unterlage; „Weiter“ bleibt gesperrt.
+  it('zählt einen gescheiterten Upload nicht als Unterlage und nennt den Grund', () => {
+    const pflicht = pflichtFuer(pflichtTabelle('motorrad'), MOTORRAD);
+    const gescheitert = { ...volleDateien(), fahrzeugschein: [{ ...datei('schein.jpg'), status: 'fehler' as const }] };
+    const fehlt = fehltImUnterlagenschritt('motorrad', pflicht, MOTORRAD, gescheitert);
+    expect(fehlt).toEqual(['fahrzeugschein']);
+    expect(uploadGescheitertBei(fehlt, gescheitert)).toBe(true);
+    expect(ersterOffenerSchritt('motorrad', pflicht, MOTORRAD, gescheitert, JAHR)).toBe('unterlagen');
+    // Leeres Feld: Es fehlt etwas, aber nicht wegen eines Uploads.
+    expect(uploadGescheitertBei(['fahrzeugschein'], { ...volleDateien(), fahrzeugschein: [] })).toBe(false);
+    // Läuft der Upload noch, oder nimmt der Server gerade keine Dateien an (503), zählt die Datei wie bisher.
+    const laedt = { ...volleDateien(), fahrzeugschein: [{ ...datei('schein.jpg'), status: 'laedt' as const }] };
+    expect(fehltImUnterlagenschritt('motorrad', pflicht, MOTORRAD, laedt)).toEqual([]);
+    const ohneAblage = { ...volleDateien(), fahrzeugschein: [{ ...datei('schein.jpg'), status: 'fehler' as const, ohneAblage: true }] };
+    expect(fehltImUnterlagenschritt('motorrad', pflicht, MOTORRAD, ohneAblage)).toEqual([]);
+    // Schlüsselfoto und Typenschild folgen derselben Regel; FIN oder Bestätigung ersetzen das Typenschild weiter.
+    const fotoFehler = { ...volleDateien(), fotos: { ...volleDateien().fotos, 'schluessel-spitze': [{ ...datei('s.jpg'), status: 'fehler' as const }] } };
+    expect(fehltImUnterlagenschritt('motorrad', pflicht, MOTORRAD, fotoFehler)).toEqual(['schluessel-spitze']);
+    const daten = { ...MOTORRAD, ersatznachweis: 'kaufbeleg' as const };
+    const schildFehler = { ...volleDateien(), typenschild: [{ ...datei('typenschild.jpg'), status: 'fehler' as const }] };
+    const pflichtRoller = pflichtFuer(pflichtTabelle('e-scooter'), daten);
+    expect(fehltImUnterlagenschritt('e-scooter', pflichtRoller, daten, schildFehler)).toEqual(['typenschild']);
+    expect(fehltImUnterlagenschritt('e-scooter', pflichtRoller, { ...daten, keinTypenschild: true }, schildFehler)).toEqual([]);
   });
 
   it('prüft die FIN wie der Server (17 Zeichen ohne I, O und Q)', () => {

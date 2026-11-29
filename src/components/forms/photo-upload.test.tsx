@@ -9,6 +9,7 @@ import {
   MAX_UPLOAD_BYTES,
   MELDUNG_UPLOAD_ZU_GROSS,
   PhotoUpload,
+  alsUpload,
   auswahlGrenze,
   beispielFuerFeld,
   beispielSatz,
@@ -16,8 +17,12 @@ import {
   beispielZeigtBild,
   dateityp,
   kodiereUnterGrenze,
+  uploadErgebnisMerken,
+  uploadErgebnisVon,
   uploadFehler,
+  type PickedFile,
 } from './photo-upload';
+import { aktuellerStand, hatNutzbareDatei } from './upload-stand';
 import { MAX_BILD_BYTES, MAX_PDF_BYTES } from '@/lib/server/datei-pruefung';
 
 const BETONT =
@@ -221,5 +226,59 @@ describe('PhotoUpload · Größengrenzen (Vercel: 4,5 MB je Anfrage)', () => {
 
   it('Hilfetexte am Feld sind nicht kleiner als 15 px', () => {
     expect(vorlage()).not.toContain('text-caption');
+  });
+});
+
+describe('PhotoUpload · gescheiterter Upload in der Datei-Zeile (FA-QA-01-UPLOAD)', () => {
+  it('zeigt den Grund und lässt die Datei entfernen', () => {
+    const html = renderToStaticMarkup(
+      <PhotoUpload
+        id="foto-test"
+        label="Foto des Schlüssels"
+        description="Ein Foto hilft uns beim Abgleich."
+        example={beispiel}
+        category="schluesselfoto"
+        files={[
+          {
+            id: 'datei-x',
+            name: 'schluessel.jpg',
+            sizeBytes: 1000,
+            mimeType: 'image/jpeg',
+            previewUrl: 'blob:x',
+            status: 'fehler',
+            fehler: 'Zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.',
+          },
+        ]}
+        onChange={() => {}}
+      />,
+    );
+    expect(html).toContain('Zu viele Anfragen. Bitte versuchen Sie es gleich noch einmal.');
+    expect(html).toContain('schluessel.jpg entfernen');
+    expect(html).toContain('text-danger');
+  });
+});
+
+describe('PhotoUpload · Ergebnis nach dem Warten auf die Uploads (FA-QA-01-UPLOAD)', () => {
+  const laedt = (id: string): PickedFile => ({ id, name: `${id}.jpg`, sizeBytes: 1000, mimeType: 'image/jpeg', previewUrl: `blob:${id}`, status: 'laedt' });
+
+  it('hält einen gescheiterten Upload fest, den der Zustand des Formulars noch als „lädt“ führt', () => {
+    uploadErgebnisMerken('stand-fehler', { ok: false, fehler: 'Zu viele Anfragen.' });
+    expect(uploadErgebnisVon('stand-fehler')).toEqual({ ok: false, fehler: 'Zu viele Anfragen.' });
+    const jetzt = aktuellerStand([laedt('stand-fehler')], uploadErgebnisVon);
+    expect(jetzt[0]).toMatchObject({ status: 'fehler', fehler: 'Zu viele Anfragen.' });
+    expect(hatNutzbareDatei(jetzt)).toBe(false);
+  });
+
+  it('ein späterer Erfolg ersetzt den Fehler; Kennung und Schlüssel gehen mit', () => {
+    uploadErgebnisMerken('stand-erneut', { ok: false, fehler: 'Keine Verbindung.' });
+    uploadErgebnisMerken('stand-erneut', { ok: true, storageKey: '42', uploadToken: 'token' });
+    expect(uploadErgebnisVon('stand-erneut')).toEqual({ ok: true, storageKey: '42', uploadToken: 'token' });
+    expect(alsUpload(laedt('stand-erneut'), 'schluesselfoto')).toMatchObject({ storageKey: '42', uploadToken: 'token' });
+  });
+
+  it('merkt sich „ohne Ablage“ (503) und kennt Dateien ohne Ergebnis nicht', () => {
+    uploadErgebnisMerken('stand-ohne-ablage', { ok: false, fehler: 'Dateien können gerade nicht gespeichert werden.', ohneAblage: true });
+    expect(hatNutzbareDatei(aktuellerStand([laedt('stand-ohne-ablage')], uploadErgebnisVon))).toBe(true);
+    expect(uploadErgebnisVon('stand-unbekannt')).toBeUndefined();
   });
 });

@@ -16,7 +16,14 @@ import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hi
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import {
+  HINWEIS_UPLOAD_GESCHEITERT,
+  aktuellerStand,
+  hatNutzbareDatei,
+  mitUploadHinweis,
+  uploadGescheitert,
+} from '@/components/forms/upload-stand';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
@@ -291,11 +298,13 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
   };
 
   // Bei „Sicherungskarte ja“ gehört ein Foto der Karte dazu (R13); der Server prüft es noch einmal.
-  const karteFehlt = data.sicherungskarte === 'ja' && fotoKarte.length === 0;
+  // Ein gescheiterter Upload zählt nicht als Foto (FA-QA-01-UPLOAD).
+  const karteFehlt = data.sicherungskarte === 'ja' && !hatNutzbareDatei(fotoKarte);
   // Beim Absenden müssen alle drei Steckplätze wirklich belegt sein, auch nach einem Neuladen (FA-12-01).
-  const dreiFotos = fotoVorderseite.length > 0 && fotoRueckseite.length > 0 && fotoSpitze.length > 0;
+  const dreiFotos = hatNutzbareDatei(fotoVorderseite) && hatNutzbareDatei(fotoRueckseite) && hatNutzbareDatei(fotoSpitze);
+  const fotosDesSchritts = fotoStatus[flow.step?.id ?? ''];
   const aktuelleFotosOk =
-    (fotoStatus[flow.step?.id ?? '']?.length ?? 1) > 0
+    (fotosDesSchritts ? hatNutzbareDatei(fotosDesSchritts) : true)
     && !(flow.step?.id === 'nummern' && karteFehlt)
     && !(flow.step?.id === 'absenden' && (!dreiFotos || karteFehlt));
 
@@ -369,6 +378,12 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
     setFehler(null);
     // Laufende Uploads abschließen, damit ihre Kennungen mitgehen.
     await uploadsAbwarten();
+    // Scheiterte währenddessen ein Pflicht-Upload, nicht absenden: Der Schritt zeigt den Hinweis (FA-QA-01-UPLOAD).
+    const pflichtJetzt = [fotoVorderseite, fotoRueckseite, fotoSpitze, ...(data.sicherungskarte === 'ja' ? [fotoKarte] : [])];
+    if (pflichtJetzt.some((liste) => !hatNutzbareDatei(aktuellerStand(liste, uploadErgebnisVon)))) {
+      setSubmitting(false);
+      return;
+    }
 
     const alleFotos = [
       ...fotoVorderseite,
@@ -465,19 +480,27 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
 
   /* ---------- Ablauf ----------------------------------------------------- */
 
+  // Fehlt ein Foto nur, weil sein Upload gescheitert ist, sagt der Hinweis es dazu (FA-QA-01-UPLOAD).
+  const grundFotos = uploadGescheitert(fotoVorderseite, fotoRueckseite, fotoSpitze)
+    ? HINWEIS_UPLOAD_GESCHEITERT
+    : 'Das passiert, wenn die Seite neu geladen wurde.';
+  const grundKarte = uploadGescheitert(fotoKarte) ? HINWEIS_UPLOAD_GESCHEITERT : 'Das passiert, wenn die Seite neu geladen wurde.';
   const blockedHints: Record<string, string> = {
-    'foto-vorderseite': 'Bitte fügen Sie ein Foto der Vorderseite hinzu.',
-    'foto-rueckseite': 'Bitte fügen Sie ein Foto der Rückseite hinzu.',
-    'foto-spitze': 'Bitte fügen Sie ein Foto der Spitze beziehungsweise des Profils von vorne hinzu.',
+    'foto-vorderseite': mitUploadHinweis('Bitte fügen Sie ein Foto der Vorderseite hinzu.', uploadGescheitert(fotoVorderseite)),
+    'foto-rueckseite': mitUploadHinweis('Bitte fügen Sie ein Foto der Rückseite hinzu.', uploadGescheitert(fotoRueckseite)),
+    'foto-spitze': mitUploadHinweis(
+      'Bitte fügen Sie ein Foto der Spitze beziehungsweise des Profils von vorne hinzu.',
+      uploadGescheitert(fotoSpitze),
+    ),
     hersteller: 'Bitte tragen Sie den Hersteller ein oder wählen Sie „Hersteller ist nicht bekannt oder nicht lesbar“.',
     nummern: karteFehlt
-      ? 'Bitte laden Sie ein Foto Ihrer Sicherungskarte hoch.'
+      ? mitUploadHinweis('Bitte laden Sie ein Foto Ihrer Sicherungskarte hoch.', uploadGescheitert(fotoKarte))
       : 'Bitte übertragen Sie die Beschriftung oder wählen Sie „Auf dem Schlüssel ist nichts erkennbar“. Beantworten Sie außerdem die Frage nach der Sicherungskarte.',
     stueckzahl: `Bitte wählen Sie eine Stückzahl von 1 bis ${MAX_STUECK} und beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen).`,
     kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Wenn Sie eine Postleitzahl angeben, muss sie fünfstellig sein.',
     absenden: dreiFotos && karteFehlt
-      ? 'Es fehlt das Foto Ihrer Sicherungskarte. Das passiert, wenn die Seite neu geladen wurde. Bitte gehen Sie zum Schritt Nummern zurück.'
-      : 'Es fehlen Fotos. Das passiert, wenn die Seite neu geladen wurde. Bitte gehen Sie zu den Fotoschritten zurück.',
+      ? `Es fehlt das Foto Ihrer Sicherungskarte. ${grundKarte} Bitte gehen Sie zum Schritt Nummern zurück.`
+      : `Es fehlen Fotos. ${grundFotos} Bitte gehen Sie zu den Fotoschritten zurück.`,
   };
 
   return (
@@ -889,9 +912,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
 
           <SummaryList sections={summary} variante="schriftfeld" />
 
-          {(fotoVorderseite.length === 0
-            || fotoRueckseite.length === 0
-            || fotoSpitze.length === 0) && (
+          {!dreiFotos && (
             <Alert tone="warning" title="Fotos fehlen">
               Mindestens eine der drei Pflichtaufnahmen fehlt. Das passiert zum Beispiel, wenn
               die Seite zwischendurch neu geladen wurde. Fotos werden aus Datenschutzgründen

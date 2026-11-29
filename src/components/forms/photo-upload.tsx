@@ -14,6 +14,7 @@ import Image from 'next/image';
 import { formatFileSize } from '@/lib/format';
 import { UploadBeispiel, type BeispielFlaeche } from './upload-beispiel';
 import { visualFuerMotiv, visualFuerSteckplatz } from '@/lib/visual/motiv';
+import type { UploadErgebnis } from './upload-stand';
 
 export interface PickedFile {
   id: string;
@@ -29,6 +30,11 @@ export interface PickedFile {
   /** Einmal-Schlüssel, mit dem der Server die Datei dem Vorgang zuordnet. */
   uploadToken?: string;
   fehler?: string;
+  /**
+   * Der Upload scheiterte, weil der Server gerade keine Dateien annimmt (503). Dann zählt die Auswahl in
+   * den Pflichtprüfungen weiter (upload-stand.ts); der Server entscheidet beim Absenden.
+   */
+  ohneAblage?: boolean;
 }
 
 type UploadKategorie = UploadRef['category'];
@@ -42,6 +48,8 @@ type UploadMeta = Omit<UploadRef, 'id' | 'uploadedAt'>;
  * die Ergebnisse lesen kann — auch wenn sein eigener Zustand älter ist.
  */
 const ergebnisse = new Map<string, { storageKey: string; uploadToken: string }>();
+/** Gescheiterte Uploads je Datei, aus demselben Grund: Nach dem Warten sieht das Formular auch sie (FA-QA-01-UPLOAD). */
+const fehlschlaege = new Map<string, { fehler: string; ohneAblage?: true }>();
 const laufend = new Map<string, Promise<void>>();
 /** Originaldateien für „Erneut versuchen“. */
 const originale = new Map<string, File>();
@@ -55,6 +63,27 @@ function neueDateiId(): string {
 /** Wartet, bis alle gerade laufenden Uploads fertig oder gescheitert sind. */
 export async function uploadsAbwarten(): Promise<void> {
   await Promise.allSettled([...laufend.values()]);
+}
+
+/** Hält das Ergebnis eines Uploads fest; `alsUpload` und `uploadErgebnisVon` lesen es. */
+export function uploadErgebnisMerken(fileId: string, ergebnis: UploadErgebnis): void {
+  if (ergebnis.ok) {
+    ergebnisse.set(fileId, { storageKey: ergebnis.storageKey, uploadToken: ergebnis.uploadToken });
+    fehlschlaege.delete(fileId);
+  } else {
+    fehlschlaege.set(fileId, { fehler: ergebnis.fehler, ...(ergebnis.ohneAblage ? { ohneAblage: true as const } : {}) });
+  }
+}
+
+/**
+ * Festgehaltenes Ergebnis eines Uploads, auch wenn der Zustand des Formulars es noch nicht kennt. Nach
+ * `uploadsAbwarten()` mit `aktuellerStand(liste, uploadErgebnisVon)` aus upload-stand.ts lesen (FA-QA-01-UPLOAD).
+ */
+export function uploadErgebnisVon(fileId: string): UploadErgebnis | undefined {
+  const ergebnis = ergebnisse.get(fileId);
+  if (ergebnis) return { ok: true, ...ergebnis };
+  const fehlschlag = fehlschlaege.get(fileId);
+  return fehlschlag ? { ok: false, ...fehlschlag } : undefined;
 }
 
 /**
@@ -177,11 +206,20 @@ export function uploadFehler(status: number, daten: { error?: unknown }): string
   return 'Die Datei konnte nicht hochgeladen werden.';
 }
 
+/**
+ * Lehnte der Server ab, weil er gerade keine Dateien annimmt (503: keine Dateiablage eingerichtet oder
+ * Umgebung ohne Speicher, api/kunden-upload/route.ts)? Dann zählt die Auswahl in den Pflichtprüfungen
+ * weiter (upload-stand.ts); der Server entscheidet beim Absenden.
+ */
+export function uploadOhneAblage(status: number): boolean {
+  return status === 503;
+}
+
 async function hochladen(
   file: File,
   category: UploadKategorie,
   steckplatz?: UploadSteckplatz,
-): Promise<{ ok: true; storageKey: string; uploadToken: string } | { ok: false; fehler: string }> {
+): Promise<UploadErgebnis> {
   const { blob, name } = await verkleinern(file);
   // Prüfung nach dem Verkleinern: maßgeblich ist, was tatsächlich gesendet wird.
   if (blob.size > MAX_UPLOAD_BYTES) return { ok: false, fehler: MELDUNG_UPLOAD_ZU_GROSS };
@@ -193,7 +231,11 @@ async function hochladen(
     const response = await fetch('/api/kunden-upload', { method: 'POST', body });
     const daten = (await response.json().catch(() => ({}))) as { id?: unknown; uploadToken?: unknown; error?: unknown };
     if (!response.ok || typeof daten.uploadToken !== 'string' || daten.id === undefined) {
-      return { ok: false, fehler: uploadFehler(response.status, daten) };
+      return {
+        ok: false,
+        fehler: uploadFehler(response.status, daten),
+        ...(uploadOhneAblage(response.status) ? { ohneAblage: true as const } : {}),
+      };
     }
     return { ok: true, storageKey: String(daten.id), uploadToken: daten.uploadToken };
   } catch {
@@ -318,17 +360,18 @@ export function PhotoUpload({
     if (!category) return;
     const auftrag = hochladen(file, category, steckplatz).then((ergebnis) => {
       laufend.delete(fileId);
+      uploadErgebnisMerken(fileId, ergebnis);
       if (ergebnis.ok) {
-        ergebnisse.set(fileId, { storageKey: ergebnis.storageKey, uploadToken: ergebnis.uploadToken });
         aktualisieren(fileId, {
           status: 'fertig',
           storageKey: ergebnis.storageKey,
           uploadToken: ergebnis.uploadToken,
           fehler: undefined,
+          ohneAblage: undefined,
         });
         setMeldung(`${name} ist hochgeladen.`);
       } else {
-        aktualisieren(fileId, { status: 'fehler', fehler: ergebnis.fehler });
+        aktualisieren(fileId, { status: 'fehler', fehler: ergebnis.fehler, ohneAblage: ergebnis.ohneAblage });
         setMeldung(`${name}: ${ergebnis.fehler}`);
       }
     });
@@ -393,6 +436,7 @@ export function PhotoUpload({
     if (target) URL.revokeObjectURL(target.previewUrl);
     originale.delete(fileId);
     ergebnisse.delete(fileId);
+    fehlschlaege.delete(fileId);
     setzen(stand.current.filter((f) => f.id !== fileId));
     // Vorleseprogramme hören das Entfernen; die Ansage „ist hochgeladen“ bliebe sonst stehen (FA-QA-02).
     if (target) setMeldung(`${target.name} wurde entfernt.`);
@@ -402,7 +446,8 @@ export function PhotoUpload({
     const file = originale.get(fileId);
     const eintrag = stand.current.find((f) => f.id === fileId);
     if (!file || !eintrag) return;
-    aktualisieren(fileId, { status: 'laedt', fehler: undefined });
+    fehlschlaege.delete(fileId);
+    aktualisieren(fileId, { status: 'laedt', fehler: undefined, ohneAblage: undefined });
     starten(fileId, file, eintrag.name);
   }
 

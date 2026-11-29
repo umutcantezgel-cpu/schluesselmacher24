@@ -11,7 +11,8 @@ import { Field } from '@/components/forms/field';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AbsendeFehler } from '@/components/forms/hilfe';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten } from '@/components/forms/photo-upload';
+import { HINWEIS_UPLOAD_GESCHEITERT, aktuelleFelder, aktuellerStand, mitUploadHinweis } from '@/components/forms/upload-stand';
 import { SummaryList } from '@/components/layout/summary-list';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { Alert } from '@/components/ui/alert';
@@ -35,6 +36,7 @@ import {
   ROLLER_OPTIONEN,
   SCHLUESSEL_OPTIONEN,
   TRANSPONDER_OPTIONEN,
+  fehltImUnterlagenschritt,
   fehltSatz,
   finGueltig,
   flowKennung,
@@ -149,7 +151,7 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
   const [fehler, setFehler] = useState<string | null>(null);
   const schutz = useFormularSchutz();
 
-  const { flow, shellFlow, dateien, setDateien, setFoto, pflicht, fehlt, offen, vorbelegungAnbieten, vorbelegungEntscheiden } = useFahrzeugAnfrage({
+  const { flow, shellFlow, dateien, setDateien, setFoto, pflicht, fehlt, uploadGescheitert, offen, vorbelegungAnbieten, vorbelegungEntscheiden } = useFahrzeugAnfrage({
     klasse,
     pflichtTabelle,
     vorbelegung,
@@ -170,6 +172,17 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
     setFehler(null);
     // Laufende Uploads abschließen, damit ihre Kennungen mitgehen.
     await uploadsAbwarten();
+    // Scheiterte währenddessen ein Pflicht-Upload, nicht absenden: Der Schritt zeigt den Hinweis (FA-QA-01-UPLOAD).
+    const dateienJetzt = {
+      fahrzeugschein: aktuellerStand(dateien.fahrzeugschein, uploadErgebnisVon),
+      ersatznachweis: aktuellerStand(dateien.ersatznachweis, uploadErgebnisVon),
+      typenschild: aktuellerStand(dateien.typenschild, uploadErgebnisVon),
+      fotos: aktuelleFelder(dateien.fotos, uploadErgebnisVon),
+    };
+    if (fehltImUnterlagenschritt(klasse, pflicht, data, dateienJetzt).length > 0) {
+      setSubmitting(false);
+      return;
+    }
     try {
       const antwort = await submitRecord({
         schutz: await schutz.daten(),
@@ -228,11 +241,12 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
       (fahrzeugHinweis.length ? `Bitte tragen Sie ${fahrzeugHinweis.join(', ')} ein.` : '')
       + (formular.baujahr === 'freiwillig' ? ' Ein Baujahr hat vier Ziffern, wenn Sie es angeben.' : ''),
     schluessel: formular.chip ? 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist und ob er einen Chip hat.' : 'Bitte sagen Sie uns, ob noch ein Schlüssel da ist.',
-    unterlagen: fehltSatz(fehlt),
+    // Ein gescheiterter Upload zählt nicht als Datei; der Hinweis sagt dann, warum (FA-QA-01-UPLOAD).
+    unterlagen: mitUploadHinweis(fehltSatz(fehlt), uploadGescheitert),
     beschreibung: `Bitte beschreiben Sie Ihr Anliegen kurz, mit mindestens ${BESCHREIBUNG_MIN} Zeichen.`,
     kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Die Postleitzahl hat fünf Ziffern, wenn Sie sie angeben.',
     absenden: offen
-      ? `Im Schritt „${schrittName(offen)}“ fehlt noch etwas. Nach einem Neuladen der Seite wählen Sie die Dateien bitte erneut aus.`
+      ? `Im Schritt „${schrittName(offen)}“ fehlt noch etwas. ${offen === 'unterlagen' && uploadGescheitert ? HINWEIS_UPLOAD_GESCHEITERT : 'Nach einem Neuladen der Seite wählen Sie die Dateien bitte erneut aus.'}`
       : '',
   };
 

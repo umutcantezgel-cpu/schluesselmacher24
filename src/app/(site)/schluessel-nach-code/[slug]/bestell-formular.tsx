@@ -15,7 +15,8 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
 import { Field } from '@/components/forms/field';
 import { QuantityInput, TextInput } from '@/components/forms/controls';
-import { alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { aktuellerStand, hatNutzbareDatei, mitUploadHinweis, uploadGescheitert } from '@/components/forms/upload-stand';
 import { PhotoUploadAlleZeichnungen as PhotoUpload } from '@/components/forms/photo-upload-voll';
 import { codeFotoKategorie } from '@/lib/wege/nachweis';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
@@ -87,7 +88,8 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
 
   const showPhotoUpload = line.photoUpload !== 'nein';
   const photoRequired = line.photoUpload === 'pflicht';
-  const photoMissing = photoRequired && photos.length === 0;
+  // Ein gescheiterter Upload zählt nicht als Foto der Karte (FA-QA-01-UPLOAD).
+  const photoMissing = photoRequired && !hatNutzbareDatei(photos);
 
   const unitPriceCents = unitPriceForCodeLine(line, qty);
   const totalCents = unitPriceCents * qty;
@@ -120,7 +122,11 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
 
     // Laufende Uploads abschließen, damit Kennung und Schlüssel mitgehen.
     await uploadsAbwarten();
-    const photoRefs: UploadRef[] = photos.map((file) => ({
+    // Der Stand aus dem Klick kennt Uploads nicht, die während des Wartens scheiterten. Ist die Karte danach nicht
+    // hochgeladen, bleibt der Artikel draußen; das Formular zeigt dann den Hinweis am Knopf (FA-QA-01-UPLOAD).
+    const fotos = aktuellerStand(photos, uploadErgebnisVon);
+    if (photoRequired && !hatNutzbareDatei(fotos)) return;
+    const photoRefs: UploadRef[] = fotos.map((file) => ({
       id: file.id,
       ...alsUpload(file, codeFotoKategorie(line)),
       uploadedAt: new Date().toISOString(),
@@ -365,7 +371,7 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
               <span>
                 {!codeValid
                   ? 'Bitte tragen Sie zuerst den Schlüsselcode ein.'
-                  : 'Bitte fügen Sie noch das Foto Ihrer Sicherungskarte hinzu.'}
+                  : mitUploadHinweis('Bitte fügen Sie noch das Foto Ihrer Sicherungskarte hinzu.', uploadGescheitert(photos))}
               </span>
             </p>
           )}

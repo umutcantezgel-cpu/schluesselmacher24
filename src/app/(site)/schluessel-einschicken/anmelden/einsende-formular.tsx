@@ -9,7 +9,14 @@ import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import {
+  HINWEIS_UPLOAD_GESCHEITERT,
+  aktuellerStand,
+  hatNutzbareDatei,
+  mitUploadHinweis,
+  uploadGescheitert,
+} from '@/components/forms/upload-stand';
 import { SummaryList } from '@/components/layout/summary-list';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { Alert } from '@/components/ui/alert';
@@ -215,10 +222,12 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
   const { data } = flow;
   const fahrzeug = brauchtFahrzeugschein(data.schluesselart);
   // Bei „Sicherungskarte ja“ gehört ein Foto der Karte dazu (R13); der Server prüft es noch einmal.
-  const karteFehlt = !fahrzeug && data.sicherungskarte === 'ja' && fotoKarte.length === 0;
+  // Ein gescheiterter Upload zählt nicht als Foto (FA-QA-01-UPLOAD).
+  const karteFehlt = !fahrzeug && data.sicherungskarte === 'ja' && !hatNutzbareDatei(fotoKarte);
   // Autoschlüssel nur gegen den Fahrzeugschein (R13).
-  const scheinFehlt = fahrzeug && fotoSchein.length === 0;
+  const scheinFehlt = fahrzeug && !hatNutzbareDatei(fotoSchein);
   const nachweisFehlt = karteFehlt || scheinFehlt;
+  const uploadFehlgeschlagen = (scheinFehlt && uploadGescheitert(fotoSchein)) || (karteFehlt && uploadGescheitert(fotoKarte));
   // Auch beim Absenden: Nach einem Neuladen fehlt das Foto (FA-QA-02).
   const shellFlow = {
     ...flow,
@@ -263,6 +272,14 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
     setSubmitting(true);
     setFehler(null);
     await uploadsAbwarten();
+    // Scheiterte währenddessen der Upload des Nachweises, nicht absenden: Der Schritt zeigt den Hinweis (FA-QA-01-UPLOAD).
+    const nachweisJetzt = fahrzeug
+      ? aktuellerStand(fotoSchein, uploadErgebnisVon)
+      : data.sicherungskarte === 'ja' ? aktuellerStand(fotoKarte, uploadErgebnisVon) : null;
+    if (nachweisJetzt && !hatNutzbareDatei(nachweisJetzt)) {
+      setSubmitting(false);
+      return;
+    }
     try {
       const antwort = await submitRecord({
         schutz: await schutz.daten(),
@@ -327,15 +344,15 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
       ? `Bitte geben Sie an, wie viele Schlüssel (1 bis ${MAX_ORIGINALE}) und wie viele Kopien (1 bis ${MAX_KOPIEN}) es sind.`
       : 'Bitte wählen Sie, was Sie einschicken.',
     nachweis: scheinFehlt
-      ? 'Bitte fügen Sie ein Foto Ihres Fahrzeugscheins hinzu.'
+      ? mitUploadHinweis('Bitte fügen Sie ein Foto Ihres Fahrzeugscheins hinzu.', uploadFehlgeschlagen)
       : karteFehlt
-        ? 'Bitte fügen Sie ein Foto Ihrer Sicherungskarte hinzu.'
+        ? mitUploadHinweis('Bitte fügen Sie ein Foto Ihrer Sicherungskarte hinzu.', uploadFehlgeschlagen)
         : 'Bitte beantworten Sie die Frage nach der Sicherungskarte.',
     versand: gewaehlt?.nurSonderfall && !data.sonderfallBestaetigt
       ? 'Bitte bestätigen Sie den Hinweis zum Sonderfall oder wählen Sie eine andere Versandart.'
       : 'Bitte wählen Sie, wie Sie den Schlüssel schicken.',
     kontakt: 'Bitte füllen Sie Name, E-Mail, Telefon und die vollständige Rücksendeanschrift aus.',
-    absenden: `Es fehlt das Foto ${scheinFehlt ? 'Ihres Fahrzeugscheins' : 'Ihrer Sicherungskarte'}. Das passiert, wenn die Seite neu geladen wurde. Bitte gehen Sie zum Schritt Nachweis zurück.`,
+    absenden: `Es fehlt das Foto ${scheinFehlt ? 'Ihres Fahrzeugscheins' : 'Ihrer Sicherungskarte'}. ${uploadFehlgeschlagen ? HINWEIS_UPLOAD_GESCHEITERT : 'Das passiert, wenn die Seite neu geladen wurde.'} Bitte gehen Sie zum Schritt Nachweis zurück.`,
   };
 
   return (

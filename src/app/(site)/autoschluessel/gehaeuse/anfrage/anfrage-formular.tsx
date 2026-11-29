@@ -10,7 +10,15 @@ import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hi
 import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import {
+  HINWEIS_UPLOAD_GESCHEITERT,
+  aktuelleFelder,
+  aktuellerStand,
+  hatNutzbareDatei,
+  mitUploadHinweis,
+  uploadGescheitert,
+} from '@/components/forms/upload-stand';
 import { SummaryList } from '@/components/layout/summary-list';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { Alert } from '@/components/ui/alert';
@@ -113,8 +121,9 @@ function GehaeuseFormular({ hilfe, vorbelegung }: { hilfe?: HilfeKontakt; vorbel
   const data = useMemo(() => mitVorbelegung(flow.data, vorbelegung), [flow.data, vorbelegung]);
 
   // Fotos zählen nicht zum gespeicherten Zustand, deshalb wird die Weiter-Sperre hier ergänzt, auch
-  // beim Absenden: Nach einem Neuladen fehlen sie (FA-KERN-02).
-  const unterlagenFehlen = fotoSchein.length === 0 || !schluesselfotosVollstaendig(fotos);
+  // beim Absenden: Nach einem Neuladen fehlen sie (FA-KERN-02). Ein gescheiterter Upload zählt nicht (FA-QA-01-UPLOAD).
+  const unterlagenFehlen = !hatNutzbareDatei(fotoSchein) || !schluesselfotosVollstaendig(fotos);
+  const uploadFehlgeschlagen = uploadGescheitert(fotoSchein, ...Object.values(fotos));
   const fotosFehlen = (flow.step?.id === 'unterlagen' || flow.step?.id === 'absenden') && unterlagenFehlen;
   const shellFlow = { ...flow, canContinue: flow.canContinue && !fotosFehlen };
   // Ein Zwischenstand von vor FA-SHOP-02C kann hinter dem ersten Schritt fortsetzen, ohne die Frage gesehen zu haben.
@@ -128,6 +137,11 @@ function GehaeuseFormular({ hilfe, vorbelegung }: { hilfe?: HilfeKontakt; vorbel
     setFehler(null);
     // Laufende Uploads abschließen, damit ihre Kennungen mitgehen.
     await uploadsAbwarten();
+    // Scheiterte währenddessen ein Pflicht-Upload, nicht absenden: Der Schritt zeigt den Hinweis (FA-QA-01-UPLOAD).
+    if (!hatNutzbareDatei(aktuellerStand(fotoSchein, uploadErgebnisVon)) || !schluesselfotosVollstaendig(aktuelleFelder(fotos, uploadErgebnisVon))) {
+      setSubmitting(false);
+      return;
+    }
 
     try {
       const antwort = await submitRecord({
@@ -180,9 +194,12 @@ function GehaeuseFormular({ hilfe, vorbelegung }: { hilfe?: HilfeKontakt; vorbel
   const blockedHints: Record<string, string> = {
     fahrzeug: `Bitte wählen Sie, was wir für Sie tun sollen, und tragen Sie Marke (höchstens ${MAX_MARKE} Zeichen), Modell (höchstens ${MAX_MODELL} Zeichen) und ein Baujahr mit vier Ziffern ein.`,
     tasten: 'Bitte wählen Sie, wie viele Tasten der Schlüssel hat.',
-    unterlagen: 'Bitte fügen Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels und ein Foto oder PDF Ihres Fahrzeugscheins hinzu.',
+    unterlagen: mitUploadHinweis(
+      'Bitte fügen Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels und ein Foto oder PDF Ihres Fahrzeugscheins hinzu.',
+      uploadFehlgeschlagen,
+    ),
     kontakt: `Bitte beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen) und füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Die Postleitzahl hat fünf Ziffern, wenn Sie sie angeben.`,
-    absenden: 'Es fehlen Fotos oder der Fahrzeugschein. Das passiert, wenn die Seite neu geladen wurde. Bitte gehen Sie zum Schritt Fotos zurück.',
+    absenden: `Es fehlen Fotos oder der Fahrzeugschein. ${uploadFehlgeschlagen ? HINWEIS_UPLOAD_GESCHEITERT : 'Das passiert, wenn die Seite neu geladen wurde.'} Bitte gehen Sie zum Schritt Fotos zurück.`,
   };
 
   return (

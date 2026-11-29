@@ -16,6 +16,7 @@ import {
   type FormularKlasse,
   type RollerNachweis,
 } from '@/lib/fahrzeuge/anfrage-klassen';
+import { hatNutzbareDatei, uploadGescheitert, type DateiStand } from '@/components/forms/upload-stand';
 import { LIEFERLAND } from '@/lib/kasse';
 import { beschreibungGueltig, BESCHREIBUNG_MAX, BESCHREIBUNG_MIN, SCHLUESSEL_STECKPLAETZE } from '@/lib/wege/nachweis';
 import type { ContactDetails, ImageSlot, SummarySection, UploadRef } from '@/lib/types';
@@ -111,8 +112,11 @@ export function finGueltig(text: string): boolean {
 
 /* ---------- Ausgewählte Dateien je Steckplatz ------------------------------- */
 
-/** Ausgewählte Datei, wie sie das Upload-Feld meldet (photo-upload.tsx, PickedFile). */
-export interface DateiAngabe {
+/**
+ * Ausgewählte Datei, wie sie das Upload-Feld meldet (photo-upload.tsx, PickedFile). Ein gescheiterter Upload
+ * zählt nicht als vorhanden (upload-stand.ts, FA-QA-01-UPLOAD).
+ */
+export interface DateiAngabe extends DateiStand {
   id: string;
   name: string;
 }
@@ -155,19 +159,19 @@ export function eintragErfuellt(
 ): boolean {
   switch (eintrag) {
     case 'fahrzeugschein':
-      return dateien.fahrzeugschein.length > 0;
+      return hatNutzbareDatei(dateien.fahrzeugschein);
     case 'ersatznachweis':
-      return dateien.ersatznachweis.length > 0;
+      return hatNutzbareDatei(dateien.ersatznachweis);
     case 'ersatznachweis-art':
       return daten.ersatznachweis !== '' && ANFRAGE_KLASSEN_DATEN[klasse].ersatznachweise.includes(daten.ersatznachweis);
     case 'typenschild':
-      return finGueltig(daten.fin) || daten.keinTypenschild || dateien.typenschild.length > 0;
+      return finGueltig(daten.fin) || daten.keinTypenschild || hatNutzbareDatei(dateien.typenschild);
     case 'schloss-angaben':
       return schlossAngabenGueltig(daten);
     case 'schluessel-vorderseite':
     case 'schluessel-rueckseite':
     case 'schluessel-spitze':
-      return dateien.fotos[eintrag].length > 0;
+      return hatNutzbareDatei(dateien.fotos[eintrag]);
     case 'beschreibung':
       return beschreibungGueltig(daten.beschreibung);
   }
@@ -181,6 +185,33 @@ export function fehltImUnterlagenschritt(
   dateien: UnterlagenDateien,
 ): FehlendeUnterlage[] {
   return pflicht.filter((eintrag) => IM_UNTERLAGENSCHRITT.has(eintrag) && !eintragErfuellt(klasse, eintrag, daten, dateien));
+}
+
+/** Dateien des Feldes zu einem Eintrag der Pflichtliste; `null` für Einträge ohne Datei. */
+function dateienZu(eintrag: FehlendeUnterlage, dateien: UnterlagenDateien): readonly DateiAngabe[] | null {
+  switch (eintrag) {
+    case 'fahrzeugschein':
+    case 'ersatznachweis':
+    case 'typenschild':
+      return dateien[eintrag];
+    case 'schluessel-vorderseite':
+    case 'schluessel-rueckseite':
+    case 'schluessel-spitze':
+      return dateien.fotos[eintrag];
+    default:
+      return null;
+  }
+}
+
+/**
+ * Fehlt einer der Einträge nur, weil der Upload seiner Datei gescheitert ist? Dann nennt der Hinweis am
+ * gesperrten Schritt den Grund (FA-QA-01-UPLOAD).
+ */
+export function uploadGescheitertBei(fehlt: readonly FehlendeUnterlage[], dateien: UnterlagenDateien): boolean {
+  return fehlt.some((eintrag) => {
+    const liste = dateienZu(eintrag, dateien);
+    return liste !== null && uploadGescheitert(liste);
+  });
 }
 
 /** Kurze, verständliche Namen für die Meldung „Es fehlt noch …“ im Formular. */

@@ -41,7 +41,8 @@ import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { Field } from '@/components/forms/field';
 import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { aktuelleFelder, mitUploadHinweis } from '@/components/forms/upload-stand';
 import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import {
   KEY_KIND_OPTIONS,
@@ -68,6 +69,7 @@ import { ausserhalbDerRegion, ausserhalbHinweis } from '@/lib/terminort';
 import {
   schluesselfotosFreiwillig,
   unterlagenSchrittErfuellt,
+  unterlagenUploadGescheitert,
   type UploadSlotId,
 } from './unterlagen-pruefung';
 import { leistungPasst, vorgewaehlteLeistung } from './leistung-vorwahl';
@@ -493,7 +495,8 @@ export function Assistent({
 
   /* ---------- Schrittprüfung -------------------------------------------- */
 
-  function isStepComplete(current: AssistentData, stepId: string): boolean {
+  /** `dateien`: beim Absenden der Stand nach dem Warten auf die Uploads, sonst der Zustand (FA-QA-01-UPLOAD). */
+  function isStepComplete(current: AssistentData, stepId: string, dateien: Record<UploadSlotId, PickedFile[]> = files): boolean {
     switch (stepId) {
       case 'marke':
         return Boolean(current.makeSlug);
@@ -513,7 +516,7 @@ export function Assistent({
         return Boolean(current.serviceId);
       case 'schluesselfotos':
       case 'fahrzeugschein':
-        return unterlagenSchrittErfuellt(stepId, current, files);
+        return unterlagenSchrittErfuellt(stepId, current, dateien);
       case 'kontakt':
         return isContactComplete(current);
       default:
@@ -521,7 +524,7 @@ export function Assistent({
     }
   }
 
-  function blockedHint(stepId: string): string {
+  function blockedHint(stepId: string, dateien: Record<UploadSlotId, PickedFile[]> = files): string {
     switch (stepId) {
       case 'marke':
         return 'Bitte wählen Sie zuerst Ihr Fahrzeug.';
@@ -539,12 +542,19 @@ export function Assistent({
         return 'Bitte geben Sie an, wie viele Schlüssel noch funktionieren.';
       case 'leistung':
         return 'Bitte wählen Sie die gewünschte Leistung aus.';
+      // Ein gescheiterter Upload zählt nicht als Datei; der Hinweis sagt dann, warum (FA-QA-01-UPLOAD).
       case 'schluesselfotos':
-        return data.workingKeys === 0
-          ? 'Bitte laden Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels hoch oder bestätigen Sie, dass Sie keinen Schlüssel mehr haben.'
-          : 'Bitte laden Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels hoch.';
+        return mitUploadHinweis(
+          data.workingKeys === 0
+            ? 'Bitte laden Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels hoch oder bestätigen Sie, dass Sie keinen Schlüssel mehr haben.'
+            : 'Bitte laden Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels hoch.',
+          unterlagenUploadGescheitert(stepId, data, dateien),
+        );
       case 'fahrzeugschein':
-        return 'Bitte laden Sie die Zulassungsbescheinigung hoch und bestätigen Sie Ihre Berechtigung.';
+        return mitUploadHinweis(
+          'Bitte laden Sie die Zulassungsbescheinigung hoch und bestätigen Sie Ihre Berechtigung.',
+          unterlagenUploadGescheitert(stepId, data, dateien),
+        );
       case 'kontakt':
         return `Bitte füllen Sie Name, E-Mail-Adresse, Telefonnummer, Postleitzahl und Ort aus und beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen).`;
       default:
@@ -787,8 +797,8 @@ export function Assistent({
   }
 
   /** Erster Schritt, der noch nicht vollständig ist – sonst null. */
-  function firstIncompleteStep(): FlowStep | null {
-    return STEPS.find((step) => !isStepComplete(data, step.id)) ?? null;
+  function firstIncompleteStep(dateien: Record<UploadSlotId, PickedFile[]> = files): FlowStep | null {
+    return STEPS.find((step) => !isStepComplete(data, step.id, dateien)) ?? null;
   }
 
   async function handleSubmit() {
@@ -796,11 +806,13 @@ export function Assistent({
     await uploadsAbwarten();
 
     /* Ein geladener Zwischenstand enthält keine Dateien mehr. Deshalb vor dem
-       Absenden noch einmal jeden Schritt prüfen und notfalls dorthin zurück. */
-    const incomplete = firstIncompleteStep();
+       Absenden noch einmal jeden Schritt prüfen und notfalls dorthin zurück. Maßgeblich
+       ist der Stand nach dem Warten: Ein Upload kann inzwischen gescheitert sein (FA-QA-01-UPLOAD). */
+    const dateienJetzt = aktuelleFelder(files, uploadErgebnisVon);
+    const incomplete = firstIncompleteStep(dateienJetzt);
     if (incomplete) {
       setSubmitError(
-        `Bitte ergänzen Sie zuerst den Schritt „${incomplete.title}“. ${blockedHint(incomplete.id)}`,
+        `Bitte ergänzen Sie zuerst den Schritt „${incomplete.title}“. ${blockedHint(incomplete.id, dateienJetzt)}`,
       );
       flow.goTo(incomplete.id);
       return;

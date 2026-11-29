@@ -1,6 +1,7 @@
 'use client';
 
 import { PhotoUpload, alsUpload, type PickedFile } from '@/components/forms/photo-upload';
+import { hatNutzbareDatei } from '@/components/forms/upload-stand';
 import { Alert } from '@/components/ui/alert';
 import type { UploadRef } from '@/lib/types';
 import { SCHLUESSEL_STECKPLAETZE } from '@/lib/wege/nachweis';
@@ -32,9 +33,9 @@ export const FOTO_TIPPS = [
   'Heller, einfarbiger Untergrund, ohne Blitz und ohne Schatten.',
 ] as const;
 
-/** Sind alle drei Steckplätze belegt? */
+/** Sind alle drei Steckplätze belegt? Ein gescheiterter Upload zählt nicht (FA-QA-01-UPLOAD). */
 export function schluesselfotosVollstaendig(fotos: SchluesselFotos): boolean {
-  return SCHLUESSEL_STECKPLAETZE.every((platz) => fotos[platz].length > 0);
+  return SCHLUESSEL_STECKPLAETZE.every((platz) => hatNutzbareDatei(fotos[platz]));
 }
 
 /** Die drei Fotos für das Absenden, je mit ihrem Steckplatz. */

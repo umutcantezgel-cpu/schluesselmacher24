@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { schluesselfotosFreiwillig, unterlagenSchrittErfuellt, type DateienJeFeld } from './unterlagen-pruefung';
+import type { DateiStand } from '@/components/forms/upload-stand';
 
-const DATEI = { name: 'foto.jpg' };
+import { schluesselfotosFreiwillig, unterlagenSchrittErfuellt, unterlagenUploadGescheitert, type DateienJeFeld } from './unterlagen-pruefung';
+
+/** Datei ohne Upload-Stand, wie bisher gezählt. */
+const DATEI: DateiStand & { name: string } = { name: 'foto.jpg' };
+const GESCHEITERT: DateiStand & { name: string } = { name: 'foto.jpg', status: 'fehler' };
+const LAEDT: DateiStand & { name: string } = { name: 'foto.jpg', status: 'laedt' };
 
 function dateien(belegt: Partial<Record<keyof DateienJeFeld, number>> = {}): DateienJeFeld {
   const feld = (anzahl = 0) => Array.from({ length: anzahl }, () => DATEI);
@@ -51,5 +56,33 @@ describe('Unterlagen im Autoschlüssel-Assistenten', () => {
   it('verlangt die Bestätigung der Berechtigung zum Fahrzeugschein', () => {
     const angaben = { workingKeys: 0, keinSchluesselMehr: true, entitlementConfirmed: false };
     expect(unterlagenSchrittErfuellt('fahrzeugschein', angaben, dateien({ fahrzeugschein: 1 }))).toBe(false);
+  });
+
+  // FA-QA-01-UPLOAD: Ein gescheiterter Upload zählt nicht als Datei; ein laufender zählt wie bisher.
+  it('zählt einen gescheiterten Fahrzeugschein nicht und nennt den Grund', () => {
+    const angaben = { workingKeys: 1, keinSchluesselMehr: false, entitlementConfirmed: true };
+    const mitFehler = { ...dateien(), fahrzeugschein: [GESCHEITERT] };
+    expect(unterlagenSchrittErfuellt('fahrzeugschein', angaben, mitFehler)).toBe(false);
+    expect(unterlagenUploadGescheitert('fahrzeugschein', angaben, mitFehler)).toBe(true);
+    // Ein zweiter, gelungener Upload genügt; der Grund entfällt.
+    const ersetzt = { ...dateien(), fahrzeugschein: [GESCHEITERT, { name: 'schein.pdf', status: 'fertig' as const }] };
+    expect(unterlagenSchrittErfuellt('fahrzeugschein', angaben, ersetzt)).toBe(true);
+    expect(unterlagenUploadGescheitert('fahrzeugschein', angaben, ersetzt)).toBe(false);
+    // Läuft der Upload noch, zählt die Datei wie bisher.
+    expect(unterlagenSchrittErfuellt('fahrzeugschein', angaben, { ...dateien(), fahrzeugschein: [LAEDT] })).toBe(true);
+  });
+
+  it('zählt ein gescheitertes Schlüsselfoto nicht, außer bei bestätigtem Totalverlust', () => {
+    const angaben = { workingKeys: 1, keinSchluesselMehr: false, entitlementConfirmed: true };
+    const mitFehler = { ...dateien(ALLE_FOTOS), rueckseite: [GESCHEITERT] };
+    expect(unterlagenSchrittErfuellt('schluesselfotos', angaben, mitFehler)).toBe(false);
+    expect(unterlagenUploadGescheitert('schluesselfotos', angaben, mitFehler)).toBe(true);
+    // Leeres Feld ohne gescheiterten Upload: gesperrt, aber ohne den Satz zum Upload.
+    expect(unterlagenUploadGescheitert('schluesselfotos', angaben, dateien({ vorderseite: 1 }))).toBe(false);
+    // Gescheiterte freiwillige Nahaufnahme sperrt nichts.
+    expect(unterlagenSchrittErfuellt('schluesselfotos', angaben, { ...dateien(ALLE_FOTOS), detail: [GESCHEITERT] })).toBe(true);
+    const totalverlust = { workingKeys: 0, keinSchluesselMehr: true, entitlementConfirmed: true };
+    expect(unterlagenSchrittErfuellt('schluesselfotos', totalverlust, mitFehler)).toBe(true);
+    expect(unterlagenUploadGescheitert('schluesselfotos', totalverlust, mitFehler)).toBe(false);
   });
 });
