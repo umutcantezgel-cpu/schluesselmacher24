@@ -62,7 +62,7 @@ Wann nicht: bei fremden Fotos (etwa vom Hersteller), bei unruhigem Bildrand unte
 
 ## 6. Foto einer Bildstelle zuordnen
 
-Welche Stellen es gibt und welches Motiv dort gewünscht ist, steht in der Aufnahmeliste `_werkstatt/ausbau/BILDBEDARF.md` (Teil A, nach Seiten geordnet, mit Format und Hinweis zu Kennzeichen und Personen). Die Auswahl im Admin nennt jede Stelle ebenfalls mit Seite, Lage, Motiv und Format.
+Welche Stellen es gibt und welches Motiv dort gewünscht ist, steht in der Aufnahmeliste `docs/betrieb/fotoliste.md` (Teil A, nach Seiten geordnet, mit Format und Hinweis zu Kennzeichen und Personen). Die Auswahl im Admin nennt jede Stelle ebenfalls mit Seite, Lage, Motiv und Format.
 
 - **Fest gezeichnete Stellen** (Startseite, Autoschlüssel, Schließanlagen, Zutritt, Kontakt und andere): **Inhalte** → **Bildstellen** → **Foto hinzufügen**, die Stelle wählen (Seite, Lage, Motiv, Format), das Foto wählen, speichern. Jede Stelle gibt es nur einmal. Zeile löschen bringt die Zeichnung zurück.
 - **Datensätze mit eigenem Bildfeld** (Produkte, Ratgeber, Leistungsseiten, Tutorials, Kategorien, Fahrzeugmarken, Zylinderkatalog): das Foto direkt im Datensatz wählen und speichern.

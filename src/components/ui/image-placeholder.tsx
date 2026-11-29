@@ -55,7 +55,7 @@ export function ausschnittStil(a: GrafikAusschnitt): AusschnittStil {
  *
  * Es gibt keine sichtbaren Platzhalter und keine erzeugten Fotos: Die Grafiken
  * erklären die Sache und geben sich nicht als Foto aus. Welche Fotos fehlen,
- * steht für die Redaktion in `docs/gestaltung/MENSCHEN.md` und in `_werkstatt/ausbau/BILDBEDARF.md`.
+ * steht für die Redaktion in `docs/gestaltung/MENSCHEN.md` und in `docs/betrieb/fotoliste.md`.
  * Ohne Datenzugriff: Das Foto kommt immer mit der Bildstelle (FA-INHALT-04). Im Kopf der Seite lädt
  * `KopfBildstelle` (kopf-bildstelle.tsx) das Foto vorrangig; dieser Baustein bleibt dafür unverändert,
  * weil auch ein Client-Baustein ihn lädt (photo-upload-voll.tsx) und jedes Byte dort im Browser landet (A-071).

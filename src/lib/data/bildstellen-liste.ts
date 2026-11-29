@@ -8,7 +8,7 @@
 
    Nicht hier: Bildstellen, deren Datensatz schon ein Bildfeld hat (Produkte, Ratgeber, Leistungsseiten,
    Tutorials, Fahrzeugmarken mit Modellen, Zylinderkatalog), und die Beispielbilder der Formulare (MA-05,
-   FA-QA-02). Liste der Aufnahmen: _werkstatt/ausbau/BILDBEDARF.md.
+   FA-QA-02). Liste der Aufnahmen: docs/betrieb/fotoliste.md.
 
    Ohne Imports: Das Global liest die Liste für die Auswahl, die Typen nur ihre Schlüssel.
    ========================================================================== */

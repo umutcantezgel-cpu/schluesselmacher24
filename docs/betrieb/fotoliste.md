@@ -318,7 +318,7 @@ Gelistet sind alle Felder vom Typ `upload` mit `relationTo` auf `medien` oder `i
 | Fahrzeugmarken, Modell (neu FA-INHALT-04) | bild (Foto der Modellseite) | medien | 16/9 | /autoschluessel/marken/[make]/[model] | Kopfbild der Modellseite, sonst die Zeichnung der Schlüsselbauformen |
 | Nachweise | bild | interne-dateien | 4/3 | keine öffentliche Seite | Nur intern, nicht Teil dieser Liste |
 
-Nicht betroffen: Die Sammlungen Kundendateien und InterneDateien sind private Ablagen. Die Medienablage (`Medien.ts`) selbst wurde nicht geändert. Seit FA-INHALT-04 erscheint jedes Foto aus der Medienablage nur mit Alternativtext auf der Seite (eine Prüfung in `src/lib/data/medien.ts`).
+Nicht betroffen: Die Sammlungen Kundendateien und InterneDateien sind private Ablagen. Seit FA-INHALT-04 erscheint jedes Foto aus der Medienablage nur mit Alternativtext auf der Seite, seit FA-INHALT-04B zusätzlich nur mit geklärter Angabe zu Kennzeichen und Personen (eine Prüfung in `src/lib/data/medien.ts`). Die Medienablage hat dafür die Felder „Auf dem Bild sind“, die Bestätigungen und den Haken „Mit Wortmarke versehen“ (Anleitung: `docs/betrieb/bilder-pflegen.md`).
 
 ---
 
