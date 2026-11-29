@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-11",
   "titel": "Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung",
-  "zeit": "2026-11-28T22:42:24.572Z",
+  "zeit": "2026-11-29T01:21:08.370Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 60346
+      "dauer_ms": 61936
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 6885
+      "dauer_ms": 7443
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 6698
+      "dauer_ms": 7402
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 7131
+      "dauer_ms": 7390
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Schritt „Ihr Betrieb“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 1097
+          "dauer_ms": 806
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 634
+          "dauer_ms": 641
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "„Weiter“ gesperrt oder Hinweis",
           "ergebnis": "ok",
           "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
-          "dauer_ms": 633
+          "dauer_ms": 644
         },
         {
           "nr": 4,
@@ -76,15 +76,15 @@
           "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
           "ergebnis": "ok",
           "detail": "6 Eingaben unverändert (über „Leistungen“ und zurück)",
-          "dauer_ms": 336
+          "dauer_ms": 358
         },
         {
           "nr": 5,
           "name": "Bewerbung absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer (N)",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0009",
-          "dauer_ms": 245
+          "detail": "SM24-N-2026-0001",
+          "dauer_ms": 291
         },
         {
           "nr": 6,
@@ -92,15 +92,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1837
+          "dauer_ms": 1760
         },
         {
           "nr": 7,
           "name": "Prüfung: Bewerbung im Admin",
           "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0009 (partner, neu)",
-          "dauer_ms": 47
+          "detail": "SM24-N-2026-0001 (partner, neu)",
+          "dauer_ms": 37
         },
         {
           "nr": 8,
@@ -108,7 +108,7 @@
           "erwartung": "Speichern erfolgreich; Postleitzahl, Ort und Umkreis aus der Bewerbung übernommen",
           "ergebnis": "ok",
           "detail": "Partnerbetrieb erfolgreich erstellt.; PLZ 35578, Umkreis 30, Stand eingegangen",
-          "dauer_ms": 2298
+          "dauer_ms": 2244
         },
         {
           "nr": 9,
@@ -116,7 +116,7 @@
           "erwartung": "Stand bleibt; Meldung nennt den Grund (Reihenfolge der Prüfung)",
           "ergebnis": "ok",
           "detail": "Stand eingegangen; Meldung im Admin: „Von „eingegangen“ nach „freigeschaltet“ geht es nicht direkt.“",
-          "dauer_ms": 5382
+          "dauer_ms": 5854
         },
         {
           "nr": 10,
@@ -124,7 +124,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.; Stand in-pruefung",
-          "dauer_ms": 5385
+          "dauer_ms": 5325
         },
         {
           "nr": 11,
@@ -132,7 +132,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.; Stand vertrag-versendet",
-          "dauer_ms": 5428
+          "dauer_ms": 5284
         },
         {
           "nr": 12,
@@ -140,7 +140,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.; Stand vertrag-unterschrieben",
-          "dauer_ms": 5221
+          "dauer_ms": 5459
         },
         {
           "nr": 13,
@@ -148,7 +148,7 @@
           "erwartung": "Stand bleibt „Vertrag unterschrieben“; Meldung nennt die fehlenden Punkte",
           "ergebnis": "ok",
           "detail": "Stand vertrag-unterschrieben; Meldung im Admin: „Vor der Freischaltung fehlt (12): Gewerbenachweis prüfen Identität prüfen fachliche Eignung prüfen unterschriebenen Vert“",
-          "dauer_ms": 5216
+          "dauer_ms": 5031
         },
         {
           "nr": 14,
@@ -156,7 +156,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.",
-          "dauer_ms": 8664
+          "dauer_ms": 8942
         },
         {
           "nr": 15,
@@ -164,7 +164,7 @@
           "erwartung": "Stand „freigeschaltet“ gespeichert",
           "ergebnis": "ok",
           "detail": "Erfolgreich aktualisiert.; Stand freigeschaltet",
-          "dauer_ms": 5121
+          "dauer_ms": 5574
         },
         {
           "nr": 16,
@@ -172,15 +172,15 @@
           "erwartung": "Partnerbetrieb deckt 35578 Wetzlar ab",
           "ergebnis": "ok",
           "detail": "Umkreis 30 km, Punkt Region erledigt",
-          "dauer_ms": 18
+          "dauer_ms": 23
         },
         {
           "nr": 17,
           "name": "Leadzuordnung: Anfrage aus 35578 schlägt den Partnerbetrieb vor (Vermittlung „geprüft“)",
           "erwartung": "Feld „Passende Partnerbetriebe (Vorschlag)“ nennt die Firma",
           "ergebnis": "ok",
-          "detail": "SM24-A-2026-0004: Prüfschlüsseldienst desktop (erfunden) (Wetzlar): Postleitzahl 35578; Umkreis: 0 km von 35578 (bis 30 km)\nPrüfschlüsseldienst desktop (erfunden) (Wetzlar): Postleitzahl 35578; Umkreis: 0 km von 35578 ",
-          "dauer_ms": 8253
+          "detail": "SM24-A-2026-0016: Prüfschlüsseldienst desktop (erfunden) (Wetzlar): Postleitzahl 35578; Umkreis: 0 km von 35578 (bis 30 km)",
+          "dauer_ms": 8938
         }
       ],
       "befunde": [],
@@ -194,7 +194,7 @@
         "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-05-admin-partner-freigeschaltet.jpg",
         "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-06-admin-lead-vorschlag.jpg"
       ],
-      "dauer_ms": 60346,
+      "dauer_ms": 61936,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -209,15 +209,15 @@
           "erwartung": "Schritt „Ihr Betrieb“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 790
+          "dauer_ms": 823
         },
         {
           "nr": 2,
           "name": "Bewerbung absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer (N)",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0010",
-          "dauer_ms": 2288
+          "detail": "SM24-N-2026-0002",
+          "dauer_ms": 2097
         },
         {
           "nr": 3,
@@ -225,15 +225,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1271
+          "dauer_ms": 1679
         },
         {
           "nr": 4,
           "name": "Prüfung: Bewerbung im Admin",
           "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0010 (partner, neu)",
-          "dauer_ms": 50
+          "detail": "SM24-N-2026-0002 (partner, neu)",
+          "dauer_ms": 36
         }
       ],
       "befunde": [],
@@ -243,7 +243,7 @@
         "bilder/arbeit/FA-QA-01/P-11/P-11-iphone-01-partner-pruefen.jpg",
         "bilder/arbeit/FA-QA-01/P-11/P-11-iphone-02-partner-bestaetigt.jpg"
       ],
-      "dauer_ms": 6885,
+      "dauer_ms": 7443,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -258,15 +258,15 @@
           "erwartung": "Schritt „Ihr Betrieb“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 701
+          "dauer_ms": 801
         },
         {
           "nr": 2,
           "name": "Bewerbung absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer (N)",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0011",
-          "dauer_ms": 1893
+          "detail": "SM24-N-2026-0003",
+          "dauer_ms": 1887
         },
         {
           "nr": 3,
@@ -274,15 +274,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1291
+          "dauer_ms": 1672
         },
         {
           "nr": 4,
           "name": "Prüfung: Bewerbung im Admin",
           "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0011 (partner, neu)",
-          "dauer_ms": 58
+          "detail": "SM24-N-2026-0003 (partner, neu)",
+          "dauer_ms": 29
         }
       ],
       "befunde": [],
@@ -292,7 +292,7 @@
         "bilder/arbeit/FA-QA-01/P-11/P-11-ipad-01-partner-pruefen.jpg",
         "bilder/arbeit/FA-QA-01/P-11/P-11-ipad-02-partner-bestaetigt.jpg"
       ],
-      "dauer_ms": 6698,
+      "dauer_ms": 7402,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -307,15 +307,15 @@
           "erwartung": "Schritt „Ihr Betrieb“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 698
+          "dauer_ms": 769
         },
         {
           "nr": 2,
           "name": "Bewerbung absenden",
           "erwartung": "Bestätigung mit Vorgangsnummer (N)",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0012",
-          "dauer_ms": 2119
+          "detail": "SM24-N-2026-0004",
+          "dauer_ms": 2099
         },
         {
           "nr": 3,
@@ -323,15 +323,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1660
+          "dauer_ms": 1652
         },
         {
           "nr": 4,
           "name": "Prüfung: Bewerbung im Admin",
           "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
           "ergebnis": "ok",
-          "detail": "SM24-N-2026-0012 (partner, neu)",
-          "dauer_ms": 31
+          "detail": "SM24-N-2026-0004 (partner, neu)",
+          "dauer_ms": 28
         }
       ],
       "befunde": [],
@@ -341,7 +341,7 @@
         "bilder/arbeit/FA-QA-01/P-11/P-11-android-01-partner-pruefen.jpg",
         "bilder/arbeit/FA-QA-01/P-11/P-11-android-02-partner-bestaetigt.jpg"
       ],
-      "dauer_ms": 7131,
+      "dauer_ms": 7390,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
