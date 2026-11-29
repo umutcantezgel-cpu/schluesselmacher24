@@ -45,3 +45,7 @@ Stand: 2026-11-28 · Sitzung 5e517e4d · Plan: `B28-PLAN.md` Nr. 7.
 - **happy-dom ≤ 21.0.3** (hoch) über `@lexical/headless` ← `@payloadcms/richtext-lexical`: happy-dom lädt nur der Eintrag `@lexical/headless/dom`. Weder Payload (`richtext-lexical/dist`) noch unser Code (`src`) importieren ihn (Suche ohne Treffer), happy-dom wird zur Laufzeit also nie geladen. Der vorgeschlagene Fix wäre ein Rückschritt auf `richtext-lexical@3.78.0` (bricht), ein Zwang auf happy-dom 21 wäre ein Major-Sprung unter Lexical (G7). Entscheidung: nichts ändern, beim nächsten Payload-Minor neu prüfen.
 - Payload 3.92.1 → 3.94.2 ist als Minor verfügbar, aber ohne gemeldete Sicherheitslücke. Wegen Admin- und Migrationsrisiko kurz vor dem Livegang nicht eingespielt; als eigenes Paket nach dem Livegang möglich (alle `@payloadcms/*` gemeinsam, voller Prüflauf mit leerer Datenbank).
 - Next 16.4.6 ist der aktuelle Stand.
+
+## Teil 4 · Zugänglichkeit der neuen Seiten (29.11.2026, gegen 02:55 MEZ)
+- axe-core (WCAG 2.0 bis 2.2, Stufen A und AA) über `werkzeuge/a11y.mjs` auf dem Endstand a55f8b8 (Prüfkopie, Datenbank `sm24_schluss`), mobil 390 × 844 und Desktop 1440 × 900, je durchgescrollt: `/bks-pz-88` mit beiden Wegen, `/abus-magtec` und `/abus-magtec/gleichschliessend`, `/elektronische-zutrittsloesungen` und `/hotels`, `/shop`, `/artikel`, `/autoschluessel/anfrage`, `/schliessanlagen` und der Konfigurator.
+- Ergebnis: 24 von 24 Ansichten ohne Verstoß (0 critical, 0 serious, 0 moderate, 0 minor).
