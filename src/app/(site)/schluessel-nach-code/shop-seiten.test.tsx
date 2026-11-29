@@ -29,7 +29,7 @@ const STAMM: ShopHersteller[] = [
 describe('Herstellerlogo nur mit Freigabe (R12)', () => {
   const daten = m.herstellerZuPayload({ id: 'testwerk', slug: 'testwerk', name: 'Testwerk', einsatz: 'Test', angeboten: true, reihenfolge: 10 });
   // Alternativtext aus der Medienablage: seit FA-INHALT-04 Bedingung für jedes Foto auf der Seite.
-  const logo = { id: 7, url: '/api/medien/file/testwerk.png', alt: 'Logo Testwerk', width: 200, height: 100 };
+  const logo = { id: 7, url: '/api/medien/file/testwerk.png', alt: 'Logo Testwerk', aufDemBild: ['nichts'], width: 200, height: 100 };
   const seite = (freigabe: boolean) => m.herstellerZuSeite({ ...daten, id: 1, logo: { bild: logo, freigabe } } as never);
 
   it('ohne Freigabe steht der Name als Text, kein Bild', () => {

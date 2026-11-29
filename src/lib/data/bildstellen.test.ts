@@ -25,7 +25,7 @@ import { fahrzeugmarkeZuSeite } from './payload-mapping';
 const STAND = '2026-11-28T12:00:00.000Z';
 const WURZEL = process.cwd();
 const foto = (id: number, alt: string, datei = `testbild-${id}.png`) =>
-  ({ id, alt, url: `/api/medien/file/${datei}`, width: 960, height: 720, updatedAt: STAND, createdAt: STAND }) as never;
+  ({ id, alt, aufDemBild: ['nichts'], url: `/api/medien/file/${datei}`, width: 960, height: 720, updatedAt: STAND, createdAt: STAND }) as never;
 const bild = (datei: string, alt = 'Erfundenes Testbild, einfarbig'): MediaImage => ({ url: `/api/medien/file/${datei}`, alt });
 
 /** Alle Quelldateien unter src, ohne Tests und erzeugte Typen. */

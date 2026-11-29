@@ -28,7 +28,7 @@ function mitLogo(h: ShopHersteller, freigabe: boolean): ShopHersteller {
   const doc = {
     ...herstellerZuPayload(h),
     id: 1,
-    logo: { bild: { id: 7, url: '/api/medien/file/logo-test.png', alt: `Logo ${h.name}`, width: 400, height: 120 }, freigabe },
+    logo: { bild: { id: 7, url: '/api/medien/file/logo-test.png', alt: `Logo ${h.name}`, aufDemBild: ['nichts'], width: 400, height: 120 }, freigabe },
     updatedAt: '2026-11-16T00:00:00.000Z',
     createdAt: '2026-11-16T00:00:00.000Z',
   };

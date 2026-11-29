@@ -35,6 +35,7 @@ import * as migration_20261128_193139_b28_zylindersysteme from './20261128_19313
 import * as migration_20261128_215901_systemerklaerungen from './20261128_215901_systemerklaerungen';
 import * as migration_20261128_224250_seo_canonical from './20261128_224250_seo_canonical';
 import * as migration_20261128_234244_bilder from './20261128_234244_bilder';
+import * as migration_20261129_003304_medien_wortmarke from './20261129_003304_medien_wortmarke';
 
 export const migrations = [
   {
@@ -221,5 +222,10 @@ export const migrations = [
     up: migration_20261128_234244_bilder.up,
     down: migration_20261128_234244_bilder.down,
     name: '20261128_234244_bilder',
+  },
+  {
+    up: migration_20261129_003304_medien_wortmarke.up,
+    down: migration_20261129_003304_medien_wortmarke.down,
+    name: '20261129_003304_medien_wortmarke',
   },
 ];

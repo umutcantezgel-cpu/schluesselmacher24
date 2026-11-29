@@ -339,7 +339,7 @@ describe('Übersetzung Payload ↔ Seite', () => {
       {
         motiv: 'Werkstatt',
         format: '16/9',
-        bild: { id: 3, alt: 'Fräse in der Werkstatt', url: '/api/medien/file/fraese.jpg?2026', width: 1600, height: 900, updatedAt: STAND, createdAt: STAND },
+        bild: { id: 3, alt: 'Fräse in der Werkstatt', aufDemBild: ['nichts'], url: '/api/medien/file/fraese.jpg?2026', width: 1600, height: 900, updatedAt: STAND, createdAt: STAND },
       },
       'Fallback',
     );
@@ -362,8 +362,9 @@ describe('Übersetzung Payload ↔ Seite', () => {
         motiv: 'Werkstatt',
         bild: {
           id: 4,
-          // Seit FA-INHALT-04 erscheint ein Foto nur mit Alternativtext aus der Medienablage (medien.test.ts).
+          // Seit FA-INHALT-04 erscheint ein Foto nur mit Alternativtext, seit FA-INHALT-04B nur mit Angabe zu Kennzeichen und Personen (medien.test.ts).
           alt: 'Werkstatt von außen',
+          aufDemBild: ['nichts'],
           url: 'https://schluesselmacher24.de/api/medien/file/werkstatt.jpg?prefix=medien',
           sizes: { mittel: { url: 'https://schluesselmacher24.de/api/medien/file/werkstatt-960x540.jpg?prefix=medien', width: 960, height: 540 } },
           updatedAt: STAND,
@@ -413,7 +414,7 @@ describe('Shop-Grundlage (FA-SHOP-01)', () => {
     const hersteller = { id: 'test-hersteller', slug: 'test-hersteller', name: 'Testhersteller', einsatz: 'Möbelschlösser', angeboten: true, reihenfolge: 10 };
     const daten = m.herstellerZuPayload(hersteller);
     expect(m.herstellerZuSeite(gespeichert(daten, 1) as never)).toEqual(hersteller);
-    const logo = { id: 7, url: '/api/medien/file/logo.png', alt: 'Logo des Testherstellers', width: 200, height: 200 };
+    const logo = { id: 7, url: '/api/medien/file/logo.png', alt: 'Logo des Testherstellers', aufDemBild: ['nichts'], width: 200, height: 200 };
     const ohne = m.herstellerZuSeite(gespeichert({ ...daten, logo: { bild: logo, freigabe: false } }, 1) as never);
     expect(ohne.logo).toBeUndefined();
     const mit = m.herstellerZuSeite(gespeichert({ ...daten, logo: { bild: logo, freigabe: true } }, 1) as never);
@@ -457,7 +458,7 @@ describe('Shop-Grundlage (FA-SHOP-01)', () => {
     const doc = gespeichert({
       ...daten,
       // Ein hochgeladenes Bild und eine bloße Kennung (nicht aufgelöst): nur das Bild erscheint.
-      weitereBilder: [{ id: 7, url: '/api/medien/file/seite.webp', alt: 'Schlüssel von der Seite', width: 800, height: 800 }, 8],
+      weitereBilder: [{ id: 7, url: '/api/medien/file/seite.webp', alt: 'Schlüssel von der Seite', aufDemBild: ['nichts'], width: 800, height: 800 }, 8],
     }, 1);
     const gallery = m.codeLineZuSeite(doc as never).gallery;
     expect(gallery).toHaveLength(1);
@@ -593,7 +594,7 @@ describe('Gehäuse, Ersatzteile und Umbau-Beispiele (FA-SHOP-02)', () => {
 
   it('Umbau-Beispiel nur mit Freigabe und beiden Fotos samt Beschriftung', () => {
     // Alternativtext aus der Medienablage (seit FA-INHALT-04 Bedingung für jedes Foto auf der Seite).
-    const foto = (id: number, name: string, alt: string) => ({ id, url: `/api/medien/file/${name}.jpg`, alt, width: 800, height: 600 });
+    const foto = (id: number, name: string, alt: string) => ({ id, url: `/api/medien/file/${name}.jpg`, alt, aufDemBild: ['nichts'], width: 800, height: 600 });
     const doc = {
       id: 5,
       titel: 'Funkschlüssel in Klappschlüssel',
@@ -658,9 +659,9 @@ describe('Tutorials (FA-INHALT-01)', () => {
     expect(daten.video).toMatchObject({ youtube: 'abcDEF12_-x' });
     expect(m.tutorialZuSeite(gespeichert(daten, 1) as never)).toEqual({ ...mitVideo, updatedAt: STAND });
     // Eigenes Vorschaubild aus der Medienbibliothek (für Teil B), nur unter /api/medien/file/.
-    const mitBild = gespeichert({ ...daten, video: { ...daten.video, vorschaubild: { id: 5, url: '/api/medien/file/standbild.jpg', alt: 'Standbild', width: 1600, height: 900 } } }, 3);
+    const mitBild = gespeichert({ ...daten, video: { ...daten.video, vorschaubild: { id: 5, url: '/api/medien/file/standbild.jpg', alt: 'Standbild', aufDemBild: ['nichts'], width: 1600, height: 900 } } }, 3);
     expect(m.tutorialZuSeite(mitBild as never).video?.thumbnail).toEqual({ url: '/api/medien/file/standbild.jpg', alt: 'Standbild', width: 1600, height: 900 });
-    const fremdesBild = gespeichert({ ...daten, video: { ...daten.video, vorschaubild: { id: 6, url: 'https://i.ytimg.com/vi/x/hqdefault.jpg', alt: 'x' } } }, 4);
+    const fremdesBild = gespeichert({ ...daten, video: { ...daten.video, vorschaubild: { id: 6, url: 'https://i.ytimg.com/vi/x/hqdefault.jpg', alt: 'x', aufDemBild: ['nichts'] } } }, 4);
     expect(m.tutorialZuSeite(fremdesBild as never).video?.thumbnail).toBeUndefined();
     const kaputt = gespeichert({ ...daten, video: { ...daten.video, youtube: 'https://example.org/video' } }, 2);
     expect(m.tutorialZuSeite(kaputt as never).video).toBeUndefined();
@@ -724,7 +725,7 @@ describe('Varianten an Standardartikeln (B28-SHOP-01)', () => {
         { id: 'z3', wert1: 'DIN rechts', wert2: '55 mm', preis: null, verfuegbarkeit: 'lieferbar' },
         { id: 'z4', wert1: 'DIN rechts', wert2: '75 mm', preis: 10, verfuegbarkeit: 'lieferbar' },
         { id: 'z5', wert1: 'DIN rechts', wert2: '65 mm', preis: null, verfuegbarkeit: 'auf-anfrage' },
-        { id: 'z6', wert1: 'DIN links', wert2: '65 mm', preis: 11, verfuegbarkeit: 'lieferbar', bild: { id: 3, url: '/api/medien/file/t.jpg', alt: 'Zylinder DIN links, 65 mm', width: 800, height: 800 }, maxMenge: 4 },
+        { id: 'z6', wert1: 'DIN links', wert2: '65 mm', preis: 11, verfuegbarkeit: 'lieferbar', bild: { id: 3, url: '/api/medien/file/t.jpg', alt: 'Zylinder DIN links, 65 mm', aufDemBild: ['nichts'], width: 800, height: 800 }, maxMenge: 4 },
       ],
     };
     const seite = m.standardartikelZuSeite(gespeichert(daten, 1) as never);

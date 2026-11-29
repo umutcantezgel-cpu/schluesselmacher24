@@ -1380,7 +1380,7 @@ export interface Kategorien {
   deletedAt?: string | null;
 }
 /**
- * Fotos höchstens 4 MB groß hochladen (JPEG, PNG, WebP oder AVIF), am besten mit 1600–2560 Pixel Breite.
+ * Fotos höchstens 4 MB groß hochladen (JPEG, PNG, WebP oder AVIF), am besten im Querformat mit 1600 bis 2560 Pixel Breite. Schritt für Schritt: docs/betrieb/bilder-pflegen.md.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "medien".
@@ -1388,9 +1388,25 @@ export interface Kategorien {
 export interface Medien {
   id: number;
   /**
-   * Was ist auf dem Bild zu sehen? Wichtig für Barrierefreiheit und Suchmaschinen.
+   * Was ist auf dem Bild zu sehen? Ein kurzer Satz, etwa: „Schlüsselfräse fräst einen Autoschlüssel nach Code.“ Wichtig für Barrierefreiheit und Suchmaschinen. Ohne Beschreibung erscheint das Foto nicht auf der Seite.
    */
   alt: string;
+  /**
+   * Kennzeichen und erkennbare Personen sind persönliche Daten. Ein solches Foto erscheint erst auf der Seite, wenn Sie darunter bestätigen. Im Zweifel ein anderes Foto wählen. Keine Rechtsberatung.
+   */
+  aufDemBild: ('nichts' | 'kennzeichen' | 'personen')[];
+  /**
+   * Ohne diesen Haken erscheint das Foto nicht auf der Seite.
+   */
+  kennzeichenUnkenntlich?: boolean | null;
+  /**
+   * Ohne diesen Haken erscheint das Foto nicht auf der Seite.
+   */
+  einwilligungLiegtVor?: boolean | null;
+  /**
+   * Die Seite zeigt dann die Fassung mit der Wortmarke SCHLÜSSELMACHER24 unten rechts. Nur für eigene Fotos und nur, wenn das Bild dadurch nicht unruhig wirkt. Vorher ansehen: oben „Bildgrößen anzeigen“, dort „wortmarke“. Das Original bleibt unverändert. Fehlt die Fassung (ältere Fotos), die Datei einmal neu hochladen.
+   */
+  mitWortmarke?: boolean | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -1422,6 +1438,14 @@ export interface Medien {
       filename?: string | null;
     };
     gross?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    wortmarke?: {
       url?: string | null;
       width?: number | null;
       height?: number | null;
@@ -4254,6 +4278,10 @@ export interface NachweiseSelect<T extends boolean = true> {
  */
 export interface MedienSelect<T extends boolean = true> {
   alt?: T;
+  aufDemBild?: T;
+  kennzeichenUnkenntlich?: T;
+  einwilligungLiegtVor?: T;
+  mitWortmarke?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -4291,6 +4319,16 @@ export interface MedienSelect<T extends boolean = true> {
               filename?: T;
             };
         gross?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        wortmarke?:
           | T
           | {
               url?: T;

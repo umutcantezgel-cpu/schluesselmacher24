@@ -29,7 +29,7 @@ async function meldungen(speichern: Promise<unknown>): Promise<string[]> {
 async function testbild(alt: string, name: string) {
   const doc = await payload.create({
     collection: 'medien',
-    data: { alt },
+    data: { alt, aufDemBild: ['nichts'] },
     file: { data: png, mimetype: 'image/png', name, size: png.byteLength },
     context,
   });
@@ -54,7 +54,7 @@ describe('Medienablage und Global „Bildstellen“ (FA-INHALT-04)', () => {
     const vorher = (await payload.count({ collection: 'medien' })).totalDocs;
     expect(
       await meldungen(
-        payload.create({ collection: 'medien', data: { alt: '' }, file: { data: png, mimetype: 'image/png', name: 'testbild-ohne-alt.png', size: png.byteLength }, context }),
+        payload.create({ collection: 'medien', data: { alt: '', aufDemBild: ['nichts'] }, file: { data: png, mimetype: 'image/png', name: 'testbild-ohne-alt.png', size: png.byteLength }, context }),
       ),
     ).not.toEqual([]);
     expect((await payload.count({ collection: 'medien' })).totalDocs).toBe(vorher);
