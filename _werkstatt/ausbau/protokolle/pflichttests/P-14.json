@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-14",
   "titel": "Shop-Artikel mit Varianten: im Admin anlegen, veröffentlichen, Variante wählen, bestellen, Vorgang zeigt die Variante",
-  "zeit": "2026-11-28T21:44:39.637Z",
+  "zeit": "2026-11-29T01:23:39.738Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 22253
+      "dauer_ms": 23807
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 12578
+      "dauer_ms": 12825
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 13258
+      "dauer_ms": 13001
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 13687
+      "dauer_ms": 13637
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1246
+          "dauer_ms": 1666
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "Speichern „veröffentlicht“, Artikelseite erreichbar",
           "ergebnis": "ok",
           "detail": "Artikel erfolgreich erstellt.; Artikelseite HTTP 200",
-          "dauer_ms": 8134
+          "dauer_ms": 8667
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "„2 Varianten, ab 49,90 €“",
           "ergebnis": "ok",
           "detail": "2 Varianten, ab 49,90 €",
-          "dauer_ms": 962
+          "dauer_ms": 1024
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 692
+          "dauer_ms": 719
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
           "ergebnis": "ok",
           "detail": "54,90 €; PRUEF-V2",
-          "dauer_ms": 638
+          "dauer_ms": 661
         },
         {
           "nr": 6,
@@ -92,7 +92,7 @@
           "erwartung": "Menge wird begrenzt oder Hinweis, kein Warenkorb mit 25",
           "ergebnis": "ok",
           "detail": "Eingabe 25 → 20; Knopf bedienbar; ",
-          "dauer_ms": 769
+          "dauer_ms": 762
         },
         {
           "nr": 7,
@@ -100,7 +100,7 @@
           "erwartung": "Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 65
+          "dauer_ms": 43
         },
         {
           "nr": 8,
@@ -108,7 +108,7 @@
           "erwartung": "Position „DIN rechts“ sichtbar",
           "ergebnis": "ok",
           "detail": "DIN rechts",
-          "dauer_ms": 872
+          "dauer_ms": 847
         },
         {
           "nr": 9,
@@ -116,7 +116,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "54,90 € + 4,95 € = 59,85 €",
-          "dauer_ms": 734
+          "dauer_ms": 731
         },
         {
           "nr": 10,
@@ -124,7 +124,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 716
+          "dauer_ms": 720
         },
         {
           "nr": 11,
@@ -132,7 +132,7 @@
           "erwartung": "keine Bestellung, Hinweis oder gesperrter Knopf",
           "ergebnis": "ok",
           "detail": "Meldung: Bitte geben Sie Ihren Vornamen an. | Bitte geben Sie Ihren Nachnamen an.",
-          "dauer_ms": 1357
+          "dauer_ms": 1329
         },
         {
           "nr": 12,
@@ -140,7 +140,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 335
+          "dauer_ms": 305
         },
         {
           "nr": 13,
@@ -148,15 +148,15 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0009; Hinweis: Zahlung offen",
-          "dauer_ms": 2060
+          "dauer_ms": 2476
         },
         {
           "nr": 14,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0009 im Admin",
           "ergebnis": "ok",
-          "detail": "id 50, Status neu, Art bestellung, Bereich schluessel-nach-code",
-          "dauer_ms": 21
+          "detail": "id 88, Status neu, Art bestellung, Bereich tuer-und-schliesstechnik",
+          "dauer_ms": 28
         },
         {
           "nr": 15,
@@ -164,7 +164,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0009",
-          "dauer_ms": 1452
+          "dauer_ms": 1576
         },
         {
           "nr": 16,
@@ -172,7 +172,7 @@
           "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
           "ergebnis": "ok",
           "detail": "bestellung/neu/Zahlung offen",
-          "dauer_ms": 1
+          "dauer_ms": 0
         },
         {
           "nr": 17,
@@ -195,9 +195,9 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0009",
-          "id": 50,
+          "id": 88,
           "art": "bestellung",
-          "bereich": "schluessel-nach-code",
+          "bereich": "tuer-und-schliesstechnik",
           "status": "neu"
         }
       ],
@@ -210,7 +210,7 @@
         "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-05-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-14/P-14-desktop-06-admin-sm24-b-2026-0009.jpg"
       ],
-      "dauer_ms": 22253,
+      "dauer_ms": 23807,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -225,7 +225,7 @@
           "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 652
+          "dauer_ms": 731
         },
         {
           "nr": 2,
@@ -233,7 +233,7 @@
           "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
           "ergebnis": "ok",
           "detail": "54,90 €; PRUEF-V2",
-          "dauer_ms": 636
+          "dauer_ms": 650
         },
         {
           "nr": 3,
@@ -241,7 +241,7 @@
           "erwartung": "Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 57
+          "dauer_ms": 58
         },
         {
           "nr": 4,
@@ -249,7 +249,7 @@
           "erwartung": "Position „DIN rechts“ sichtbar",
           "ergebnis": "ok",
           "detail": "DIN rechts",
-          "dauer_ms": 649
+          "dauer_ms": 688
         },
         {
           "nr": 5,
@@ -257,7 +257,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "54,90 € + 4,95 € = 59,85 €",
-          "dauer_ms": 727
+          "dauer_ms": 738
         },
         {
           "nr": 6,
@@ -265,7 +265,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 645
+          "dauer_ms": 676
         },
         {
           "nr": 7,
@@ -273,7 +273,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 277
+          "dauer_ms": 287
         },
         {
           "nr": 8,
@@ -281,7 +281,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0010; Hinweis: Zahlung offen",
-          "dauer_ms": 3651
+          "dauer_ms": 3650
         },
         {
           "nr": 9,
@@ -289,15 +289,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1596
+          "dauer_ms": 1620
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0010 im Admin",
           "ergebnis": "ok",
-          "detail": "id 51, Status neu, Art bestellung, Bereich schluessel-nach-code",
-          "dauer_ms": 29
+          "detail": "id 89, Status neu, Art bestellung, Bereich tuer-und-schliesstechnik",
+          "dauer_ms": 28
         },
         {
           "nr": 11,
@@ -305,7 +305,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0010",
-          "dauer_ms": 1613
+          "dauer_ms": 1577
         },
         {
           "nr": 12,
@@ -336,9 +336,9 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0010",
-          "id": 51,
+          "id": 89,
           "art": "bestellung",
-          "bereich": "schluessel-nach-code",
+          "bereich": "tuer-und-schliesstechnik",
           "status": "neu"
         }
       ],
@@ -350,7 +350,7 @@
         "bilder/arbeit/FA-QA-01/P-14/P-14-iphone-04-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-14/P-14-iphone-05-admin-sm24-b-2026-0010.jpg"
       ],
-      "dauer_ms": 12578,
+      "dauer_ms": 12825,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -365,7 +365,7 @@
           "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 685
+          "dauer_ms": 695
         },
         {
           "nr": 2,
@@ -373,7 +373,7 @@
           "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
           "ergebnis": "ok",
           "detail": "54,90 €; PRUEF-V2",
-          "dauer_ms": 651
+          "dauer_ms": 649
         },
         {
           "nr": 3,
@@ -381,7 +381,7 @@
           "erwartung": "Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 73
+          "dauer_ms": 65
         },
         {
           "nr": 4,
@@ -389,7 +389,7 @@
           "erwartung": "Position „DIN rechts“ sichtbar",
           "ergebnis": "ok",
           "detail": "DIN rechts",
-          "dauer_ms": 811
+          "dauer_ms": 755
         },
         {
           "nr": 5,
@@ -397,7 +397,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "54,90 € + 4,95 € = 59,85 €",
-          "dauer_ms": 738
+          "dauer_ms": 729
         },
         {
           "nr": 6,
@@ -405,7 +405,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 713
+          "dauer_ms": 694
         },
         {
           "nr": 7,
@@ -413,7 +413,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 294
+          "dauer_ms": 298
         },
         {
           "nr": 8,
@@ -421,7 +421,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0011; Hinweis: Zahlung offen",
-          "dauer_ms": 3664
+          "dauer_ms": 3658
         },
         {
           "nr": 9,
@@ -429,14 +429,14 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1733
+          "dauer_ms": 1632
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0011 im Admin",
           "ergebnis": "ok",
-          "detail": "id 52, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "detail": "id 90, Status neu, Art bestellung, Bereich tuer-und-schliesstechnik",
           "dauer_ms": 27
         },
         {
@@ -445,7 +445,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0011",
-          "dauer_ms": 1648
+          "dauer_ms": 1579
         },
         {
           "nr": 12,
@@ -476,9 +476,9 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0011",
-          "id": 52,
+          "id": 90,
           "art": "bestellung",
-          "bereich": "schluessel-nach-code",
+          "bereich": "tuer-und-schliesstechnik",
           "status": "neu"
         }
       ],
@@ -490,7 +490,7 @@
         "bilder/arbeit/FA-QA-01/P-14/P-14-ipad-04-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-14/P-14-ipad-05-admin-sm24-b-2026-0011.jpg"
       ],
-      "dauer_ms": 13258,
+      "dauer_ms": 13001,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -505,7 +505,7 @@
           "erwartung": "Auswahl „Ausführung“, Preis ab 49,90 €",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 721
+          "dauer_ms": 678
         },
         {
           "nr": 2,
@@ -513,7 +513,7 @@
           "erwartung": "Preis wechselt auf 54,90 €, Artikelnummer PRUEF-V2",
           "ergebnis": "ok",
           "detail": "54,90 €; PRUEF-V2",
-          "dauer_ms": 643
+          "dauer_ms": 651
         },
         {
           "nr": 3,
@@ -521,7 +521,7 @@
           "erwartung": "Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 58
+          "dauer_ms": 47
         },
         {
           "nr": 4,
@@ -529,7 +529,7 @@
           "erwartung": "Position „DIN rechts“ sichtbar",
           "ergebnis": "ok",
           "detail": "DIN rechts",
-          "dauer_ms": 659
+          "dauer_ms": 661
         },
         {
           "nr": 5,
@@ -537,7 +537,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "54,90 € + 4,95 € = 59,85 €",
-          "dauer_ms": 730
+          "dauer_ms": 732
         },
         {
           "nr": 6,
@@ -545,7 +545,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 710
+          "dauer_ms": 695
         },
         {
           "nr": 7,
@@ -553,7 +553,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 305
+          "dauer_ms": 287
         },
         {
           "nr": 8,
@@ -561,7 +561,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0012; Hinweis: Zahlung offen",
-          "dauer_ms": 4448
+          "dauer_ms": 4454
         },
         {
           "nr": 9,
@@ -569,15 +569,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1617
+          "dauer_ms": 1636
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0012 im Admin",
           "ergebnis": "ok",
-          "detail": "id 53, Status neu, Art bestellung, Bereich schluessel-nach-code",
-          "dauer_ms": 30
+          "detail": "id 91, Status neu, Art bestellung, Bereich tuer-und-schliesstechnik",
+          "dauer_ms": 29
         },
         {
           "nr": 11,
@@ -585,7 +585,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0012",
-          "dauer_ms": 1607
+          "dauer_ms": 1617
         },
         {
           "nr": 12,
@@ -616,9 +616,9 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0012",
-          "id": 53,
+          "id": 91,
           "art": "bestellung",
-          "bereich": "schluessel-nach-code",
+          "bereich": "tuer-und-schliesstechnik",
           "status": "neu"
         }
       ],
@@ -630,7 +630,7 @@
         "bilder/arbeit/FA-QA-01/P-14/P-14-android-04-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-14/P-14-android-05-admin-sm24-b-2026-0012.jpg"
       ],
-      "dauer_ms": 13687,
+      "dauer_ms": 13637,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
