@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-15",
   "titel": "BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse",
-  "zeit": "2026-11-28T21:45:42.910Z",
+  "zeit": "2026-11-29T01:24:42.844Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 18670
+      "dauer_ms": 18853
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 13821
+      "dauer_ms": 14464
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 14727
+      "dauer_ms": 14527
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 15086
+      "dauer_ms": 14608
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Schritt „Zylinder zusammenstellen“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 854
+          "dauer_ms": 917
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "Kombination nicht wählbar oder Hinweis",
           "ergebnis": "ok",
           "detail": "wählbare Außenmaße: 27 mm",
-          "dauer_ms": 590
+          "dauer_ms": 601
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 274
+          "dauer_ms": 249
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "Wert wird abgelehnt oder auf den Mindestwert korrigiert",
           "ergebnis": "ok",
           "detail": "Eingabe 0 → 1; „Weiter“ bedienbar",
-          "dauer_ms": 454
+          "dauer_ms": 461
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
           "ergebnis": "ok",
           "detail": "11 Eingaben unverändert (über „Übersicht prüfen“ und zurück)",
-          "dauer_ms": 1042
+          "dauer_ms": 1050
         },
         {
           "nr": 6,
@@ -92,7 +92,7 @@
           "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 95,60 €",
-          "dauer_ms": 930
+          "dauer_ms": 946
         },
         {
           "nr": 7,
@@ -100,7 +100,7 @@
           "erwartung": "eine Position im Warenkorb",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 271
+          "dauer_ms": 248
         },
         {
           "nr": 8,
@@ -108,7 +108,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "Zylinder 2 angelegt",
-          "dauer_ms": 1424
+          "dauer_ms": 1484
         },
         {
           "nr": 9,
@@ -116,7 +116,7 @@
           "erwartung": "Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 89,60 €",
-          "dauer_ms": 60
+          "dauer_ms": 51
         },
         {
           "nr": 10,
@@ -124,7 +124,7 @@
           "erwartung": "zwei Positionen im Warenkorb",
           "ergebnis": "ok",
           "detail": "2 Positionen",
-          "dauer_ms": 408
+          "dauer_ms": 411
         },
         {
           "nr": 11,
@@ -132,7 +132,7 @@
           "erwartung": "Position „PZ 88“ sichtbar",
           "ergebnis": "ok",
           "detail": "PZ 88",
-          "dauer_ms": 716
+          "dauer_ms": 709
         },
         {
           "nr": 12,
@@ -140,7 +140,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "185,20 € + 7,95 € = 193,15 €",
-          "dauer_ms": 740
+          "dauer_ms": 752
         },
         {
           "nr": 13,
@@ -148,7 +148,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 646
+          "dauer_ms": 657
         },
         {
           "nr": 14,
@@ -156,7 +156,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 419
+          "dauer_ms": 453
         },
         {
           "nr": 15,
@@ -164,7 +164,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0013; Hinweis: Zahlung offen",
-          "dauer_ms": 3644
+          "dauer_ms": 3640
         },
         {
           "nr": 16,
@@ -172,15 +172,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1702
+          "dauer_ms": 1627
         },
         {
           "nr": 17,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0013 im Admin",
           "ergebnis": "ok",
-          "detail": "id 54, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
-          "dauer_ms": 27
+          "detail": "id 92, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 29
         },
         {
           "nr": 18,
@@ -188,7 +188,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0013",
-          "dauer_ms": 1713
+          "dauer_ms": 1644
         },
         {
           "nr": 19,
@@ -219,7 +219,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0013",
-          "id": 54,
+          "id": 92,
           "art": "bestellung",
           "bereich": "gleichschliessende-zylinder",
           "status": "neu"
@@ -236,7 +236,7 @@
         "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-05-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-15/P-15-desktop-06-admin-sm24-b-2026-0013.jpg"
       ],
-      "dauer_ms": 18670,
+      "dauer_ms": 18853,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -251,7 +251,7 @@
           "erwartung": "Schritt „Zylinder zusammenstellen“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 701
+          "dauer_ms": 723
         },
         {
           "nr": 2,
@@ -259,7 +259,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 96
+          "dauer_ms": 98
         },
         {
           "nr": 3,
@@ -267,7 +267,7 @@
           "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 95,60 €",
-          "dauer_ms": 95
+          "dauer_ms": 67
         },
         {
           "nr": 4,
@@ -275,7 +275,7 @@
           "erwartung": "eine Position im Warenkorb",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 52
+          "dauer_ms": 56
         },
         {
           "nr": 5,
@@ -283,7 +283,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "Zylinder 2 angelegt",
-          "dauer_ms": 1397
+          "dauer_ms": 1433
         },
         {
           "nr": 6,
@@ -291,7 +291,7 @@
           "erwartung": "Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 89,60 €",
-          "dauer_ms": 56
+          "dauer_ms": 45
         },
         {
           "nr": 7,
@@ -299,7 +299,7 @@
           "erwartung": "zwei Positionen im Warenkorb",
           "ergebnis": "ok",
           "detail": "2 Positionen",
-          "dauer_ms": 60
+          "dauer_ms": 54
         },
         {
           "nr": 8,
@@ -307,7 +307,7 @@
           "erwartung": "Position „PZ 88“ sichtbar",
           "ergebnis": "ok",
           "detail": "PZ 88",
-          "dauer_ms": 682
+          "dauer_ms": 661
         },
         {
           "nr": 9,
@@ -315,7 +315,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "185,20 € + 7,95 € = 193,15 €",
-          "dauer_ms": 731
+          "dauer_ms": 727
         },
         {
           "nr": 10,
@@ -323,7 +323,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 688
+          "dauer_ms": 658
         },
         {
           "nr": 11,
@@ -331,7 +331,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 499
+          "dauer_ms": 439
         },
         {
           "nr": 12,
@@ -339,7 +339,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0014; Hinweis: Zahlung offen",
-          "dauer_ms": 3257
+          "dauer_ms": 3668
         },
         {
           "nr": 13,
@@ -347,15 +347,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1321
+          "dauer_ms": 1623
         },
         {
           "nr": 14,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0014 im Admin",
           "ergebnis": "ok",
-          "detail": "id 55, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
-          "dauer_ms": 60
+          "detail": "id 93, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 27
         },
         {
           "nr": 15,
@@ -363,7 +363,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0014",
-          "dauer_ms": 1494
+          "dauer_ms": 1577
         },
         {
           "nr": 16,
@@ -394,7 +394,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0014",
-          "id": 55,
+          "id": 93,
           "art": "bestellung",
           "bereich": "gleichschliessende-zylinder",
           "status": "neu"
@@ -411,7 +411,7 @@
         "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-05-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-15/P-15-iphone-06-admin-sm24-b-2026-0014.jpg"
       ],
-      "dauer_ms": 13821,
+      "dauer_ms": 14464,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -426,7 +426,7 @@
           "erwartung": "Schritt „Zylinder zusammenstellen“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 689
+          "dauer_ms": 722
         },
         {
           "nr": 2,
@@ -434,7 +434,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 93
+          "dauer_ms": 139
         },
         {
           "nr": 3,
@@ -442,7 +442,7 @@
           "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 95,60 €",
-          "dauer_ms": 78
+          "dauer_ms": 79
         },
         {
           "nr": 4,
@@ -450,7 +450,7 @@
           "erwartung": "eine Position im Warenkorb",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 59
+          "dauer_ms": 58
         },
         {
           "nr": 5,
@@ -458,7 +458,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "Zylinder 2 angelegt",
-          "dauer_ms": 1399
+          "dauer_ms": 1453
         },
         {
           "nr": 6,
@@ -466,7 +466,7 @@
           "erwartung": "Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 89,60 €",
-          "dauer_ms": 53
+          "dauer_ms": 44
         },
         {
           "nr": 7,
@@ -474,7 +474,7 @@
           "erwartung": "zwei Positionen im Warenkorb",
           "ergebnis": "ok",
           "detail": "2 Positionen",
-          "dauer_ms": 55
+          "dauer_ms": 56
         },
         {
           "nr": 8,
@@ -482,7 +482,7 @@
           "erwartung": "Position „PZ 88“ sichtbar",
           "ergebnis": "ok",
           "detail": "PZ 88",
-          "dauer_ms": 713
+          "dauer_ms": 686
         },
         {
           "nr": 9,
@@ -490,7 +490,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "185,20 € + 7,95 € = 193,15 €",
-          "dauer_ms": 744
+          "dauer_ms": 751
         },
         {
           "nr": 10,
@@ -498,7 +498,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 673
+          "dauer_ms": 691
         },
         {
           "nr": 11,
@@ -506,7 +506,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 429
+          "dauer_ms": 435
         },
         {
           "nr": 12,
@@ -514,7 +514,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0015; Hinweis: Zahlung offen",
-          "dauer_ms": 3661
+          "dauer_ms": 3266
         },
         {
           "nr": 13,
@@ -522,15 +522,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1622
+          "dauer_ms": 1621
         },
         {
           "nr": 14,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0015 im Admin",
           "ergebnis": "ok",
-          "detail": "id 56, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
-          "dauer_ms": 34
+          "detail": "id 94, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 28
         },
         {
           "nr": 15,
@@ -538,7 +538,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0015",
-          "dauer_ms": 1639
+          "dauer_ms": 1632
         },
         {
           "nr": 16,
@@ -569,7 +569,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0015",
-          "id": 56,
+          "id": 94,
           "art": "bestellung",
           "bereich": "gleichschliessende-zylinder",
           "status": "neu"
@@ -586,7 +586,7 @@
         "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-05-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-15/P-15-ipad-06-admin-sm24-b-2026-0015.jpg"
       ],
-      "dauer_ms": 14727,
+      "dauer_ms": 14527,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -601,7 +601,7 @@
           "erwartung": "Schritt „Zylinder zusammenstellen“",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 747
+          "dauer_ms": 719
         },
         {
           "nr": 2,
@@ -609,7 +609,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 104
+          "dauer_ms": 103
         },
         {
           "nr": 3,
@@ -617,7 +617,7 @@
           "erwartung": "Schritt „Übersicht prüfen“, Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 95,60 €",
-          "dauer_ms": 98
+          "dauer_ms": 78
         },
         {
           "nr": 4,
@@ -625,7 +625,7 @@
           "erwartung": "eine Position im Warenkorb",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 55
+          "dauer_ms": 59
         },
         {
           "nr": 5,
@@ -633,7 +633,7 @@
           "erwartung": "Werte gesetzt",
           "ergebnis": "ok",
           "detail": "Zylinder 2 angelegt",
-          "dauer_ms": 1530
+          "dauer_ms": 1457
         },
         {
           "nr": 6,
@@ -641,7 +641,7 @@
           "erwartung": "Preis in Euro",
           "ergebnis": "ok",
           "detail": "Preis 89,60 €",
-          "dauer_ms": 63
+          "dauer_ms": 52
         },
         {
           "nr": 7,
@@ -649,7 +649,7 @@
           "erwartung": "zwei Positionen im Warenkorb",
           "ergebnis": "ok",
           "detail": "2 Positionen",
-          "dauer_ms": 66
+          "dauer_ms": 49
         },
         {
           "nr": 8,
@@ -657,7 +657,7 @@
           "erwartung": "Position „PZ 88“ sichtbar",
           "ergebnis": "ok",
           "detail": "PZ 88",
-          "dauer_ms": 708
+          "dauer_ms": 696
         },
         {
           "nr": 9,
@@ -665,7 +665,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "185,20 € + 7,95 € = 193,15 €",
-          "dauer_ms": 738
+          "dauer_ms": 746
         },
         {
           "nr": 10,
@@ -673,7 +673,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 738
+          "dauer_ms": 669
         },
         {
           "nr": 11,
@@ -681,7 +681,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 484
+          "dauer_ms": 457
         },
         {
           "nr": 12,
@@ -689,7 +689,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0016; Hinweis: Zahlung offen",
-          "dauer_ms": 3670
+          "dauer_ms": 3655
         },
         {
           "nr": 13,
@@ -697,15 +697,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1700
+          "dauer_ms": 1647
         },
         {
           "nr": 14,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0016 im Admin",
           "ergebnis": "ok",
-          "detail": "id 57, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
-          "dauer_ms": 42
+          "detail": "id 95, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 24
         },
         {
           "nr": 15,
@@ -713,7 +713,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0016",
-          "dauer_ms": 1596
+          "dauer_ms": 1582
         },
         {
           "nr": 16,
@@ -744,7 +744,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0016",
-          "id": 57,
+          "id": 95,
           "art": "bestellung",
           "bereich": "gleichschliessende-zylinder",
           "status": "neu"
@@ -761,7 +761,7 @@
         "bilder/arbeit/FA-QA-01/P-15/P-15-android-05-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-15/P-15-android-06-admin-sm24-b-2026-0016.jpg"
       ],
-      "dauer_ms": 15086,
+      "dauer_ms": 14608,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
