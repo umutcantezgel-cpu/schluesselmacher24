@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-03",
   "titel": "Schlüssel nach Code: Hersteller, Produkt, Code, Warenkorb, Zahlung, Bestätigung, Adminstatus",
-  "zeit": "2026-11-28T21:35:44.307Z",
+  "zeit": "2026-11-29T01:13:42.301Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,25 +11,25 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 23024
+      "dauer_ms": 23962
     },
     {
       "geraet": "iphone",
       "name": "iPhone 13 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 13073
+      "dauer_ms": 13737
     },
     {
       "geraet": "ipad",
       "name": "iPad (gen 7) (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 12905
+      "dauer_ms": 13794
     },
     {
       "geraet": "android",
       "name": "Pixel 7 (Profil, Chromium)",
       "stand": "bestanden",
-      "dauer_ms": 13221
+      "dauer_ms": 14450
     },
     {
       "geraet": "webkit",
@@ -52,7 +52,7 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1332
+          "dauer_ms": 1696
         },
         {
           "nr": 2,
@@ -60,7 +60,7 @@
           "erwartung": "Speichern „veröffentlicht“, Seite /schluessel-nach-code/<slug> erreichbar",
           "ergebnis": "ok",
           "detail": "Artikel erfolgreich erstellt.; Seite HTTP 200",
-          "dauer_ms": 4385
+          "dauer_ms": 4269
         },
         {
           "nr": 3,
@@ -68,7 +68,7 @@
           "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
           "ergebnis": "ok",
           "detail": "Hersteller ja, Links 1",
-          "dauer_ms": 829
+          "dauer_ms": 889
         },
         {
           "nr": 4,
@@ -76,7 +76,7 @@
           "erwartung": "Produktseite mit Codefeld",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 671
+          "dauer_ms": 703
         },
         {
           "nr": 5,
@@ -84,7 +84,7 @@
           "erwartung": "Hinweis, „In den Warenkorb“ gesperrt",
           "ergebnis": "ok",
           "detail": "gesperrt; *",
-          "dauer_ms": 525
+          "dauer_ms": 523
         },
         {
           "nr": 6,
@@ -92,7 +92,7 @@
           "erwartung": "„In den Warenkorb“ gesperrt",
           "ergebnis": "ok",
           "detail": "gesperrt",
-          "dauer_ms": 315
+          "dauer_ms": 319
         },
         {
           "nr": 7,
@@ -100,7 +100,7 @@
           "erwartung": "Position im Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "Warenkorb im Browser gespeichert",
-          "dauer_ms": 542
+          "dauer_ms": 554
         },
         {
           "nr": 8,
@@ -108,7 +108,7 @@
           "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
           "ergebnis": "ok",
           "detail": "PRÜFARTIKEL Briefkastenschlüssel",
-          "dauer_ms": 757
+          "dauer_ms": 1152
         },
         {
           "nr": 9,
@@ -116,7 +116,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "17,00 € + 4,95 € = 21,95 €",
-          "dauer_ms": 730
+          "dauer_ms": 732
         },
         {
           "nr": 10,
@@ -124,7 +124,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 697
+          "dauer_ms": 783
         },
         {
           "nr": 11,
@@ -132,7 +132,7 @@
           "erwartung": "keine Bestellung, Hinweis oder gesperrter Knopf",
           "ergebnis": "ok",
           "detail": "Meldung: Bitte geben Sie Ihren Vornamen an. | Bitte geben Sie Ihren Nachnamen an.",
-          "dauer_ms": 1365
+          "dauer_ms": 1338
         },
         {
           "nr": 12,
@@ -140,7 +140,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 440
+          "dauer_ms": 461
         },
         {
           "nr": 13,
@@ -148,15 +148,15 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0001; Hinweis: Zahlung offen",
-          "dauer_ms": 2452
+          "dauer_ms": 2113
         },
         {
           "nr": 14,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0001 im Admin",
           "ergebnis": "ok",
-          "detail": "id 14, Status neu, Art bestellung, Bereich schluessel-nach-code",
-          "dauer_ms": 25
+          "detail": "id 52, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 26
         },
         {
           "nr": 15,
@@ -164,7 +164,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0001",
-          "dauer_ms": 1486
+          "dauer_ms": 1557
         },
         {
           "nr": 16,
@@ -196,7 +196,7 @@
           "erwartung": "Speichern erfolgreich",
           "ergebnis": "ok",
           "detail": "Bezahlt gewählt; Erfolgreich aktualisiert.",
-          "dauer_ms": 3215
+          "dauer_ms": 3486
         },
         {
           "nr": 20,
@@ -204,14 +204,14 @@
           "erwartung": "Status „In Fertigung“ auf /bestellung/<id>?t=…",
           "ergebnis": "ok",
           "detail": "Admin in-fertigung, Zahlung bezahlt; Kundenseite zeigt „In Anfertigung“, Zahlung „bezahlt“ sichtbar",
-          "dauer_ms": 742
+          "dauer_ms": 772
         }
       ],
       "befunde": [],
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0001",
-          "id": 14,
+          "id": 52,
           "art": "bestellung",
           "bereich": "schluessel-nach-code",
           "status": "neu"
@@ -227,7 +227,7 @@
         "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-06-admin-sm24-b-2026-0001.jpg",
         "bilder/arbeit/FA-QA-01/P-03/P-03-desktop-07-bestellung-status.jpg"
       ],
-      "dauer_ms": 23024,
+      "dauer_ms": 23962,
       "geraetName": "Chromium Desktop 1440 × 900"
     },
     {
@@ -242,7 +242,7 @@
           "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
           "ergebnis": "ok",
           "detail": "Hersteller ja, Links 1",
-          "dauer_ms": 713
+          "dauer_ms": 827
         },
         {
           "nr": 2,
@@ -250,7 +250,7 @@
           "erwartung": "Produktseite mit Codefeld",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 661
+          "dauer_ms": 706
         },
         {
           "nr": 3,
@@ -258,7 +258,7 @@
           "erwartung": "Position im Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "Warenkorb im Browser gespeichert",
-          "dauer_ms": 492
+          "dauer_ms": 510
         },
         {
           "nr": 4,
@@ -266,7 +266,7 @@
           "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
           "ergebnis": "ok",
           "detail": "PRÜFARTIKEL Briefkastenschlüssel",
-          "dauer_ms": 655
+          "dauer_ms": 703
         },
         {
           "nr": 5,
@@ -274,7 +274,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "17,00 € + 4,95 € = 21,95 €",
-          "dauer_ms": 725
+          "dauer_ms": 734
         },
         {
           "nr": 6,
@@ -282,7 +282,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 707
+          "dauer_ms": 693
         },
         {
           "nr": 7,
@@ -290,7 +290,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 457
+          "dauer_ms": 444
         },
         {
           "nr": 8,
@@ -298,7 +298,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0002; Hinweis: Zahlung offen",
-          "dauer_ms": 3664
+          "dauer_ms": 3649
         },
         {
           "nr": 9,
@@ -306,15 +306,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1308
+          "dauer_ms": 1674
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0002 im Admin",
           "ergebnis": "ok",
-          "detail": "id 15, Status neu, Art bestellung, Bereich schluessel-nach-code",
-          "dauer_ms": 82
+          "detail": "id 53, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 27
         },
         {
           "nr": 11,
@@ -322,7 +322,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0002",
-          "dauer_ms": 1559
+          "dauer_ms": 1649
         },
         {
           "nr": 12,
@@ -353,7 +353,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0002",
-          "id": 15,
+          "id": 53,
           "art": "bestellung",
           "bereich": "schluessel-nach-code",
           "status": "neu"
@@ -367,7 +367,7 @@
         "bilder/arbeit/FA-QA-01/P-03/P-03-iphone-04-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-03/P-03-iphone-05-admin-sm24-b-2026-0002.jpg"
       ],
-      "dauer_ms": 13073,
+      "dauer_ms": 13737,
       "geraetName": "iPhone 13 (Profil, Chromium)"
     },
     {
@@ -382,7 +382,7 @@
           "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
           "ergebnis": "ok",
           "detail": "Hersteller ja, Links 1",
-          "dauer_ms": 713
+          "dauer_ms": 787
         },
         {
           "nr": 2,
@@ -390,7 +390,7 @@
           "erwartung": "Produktseite mit Codefeld",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 661
+          "dauer_ms": 716
         },
         {
           "nr": 3,
@@ -398,7 +398,7 @@
           "erwartung": "Position im Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "Warenkorb im Browser gespeichert",
-          "dauer_ms": 504
+          "dauer_ms": 524
         },
         {
           "nr": 4,
@@ -406,7 +406,7 @@
           "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
           "ergebnis": "ok",
           "detail": "PRÜFARTIKEL Briefkastenschlüssel",
-          "dauer_ms": 712
+          "dauer_ms": 705
         },
         {
           "nr": 5,
@@ -414,7 +414,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "17,00 € + 4,95 € = 21,95 €",
-          "dauer_ms": 725
+          "dauer_ms": 734
         },
         {
           "nr": 6,
@@ -422,7 +422,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 642
+          "dauer_ms": 679
         },
         {
           "nr": 7,
@@ -430,7 +430,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 417
+          "dauer_ms": 452
         },
         {
           "nr": 8,
@@ -438,7 +438,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0003; Hinweis: Zahlung offen",
-          "dauer_ms": 3654
+          "dauer_ms": 3657
         },
         {
           "nr": 9,
@@ -446,15 +446,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1249
+          "dauer_ms": 1676
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0003 im Admin",
           "ergebnis": "ok",
-          "detail": "id 16, Status neu, Art bestellung, Bereich schluessel-nach-code",
-          "dauer_ms": 36
+          "detail": "id 54, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 30
         },
         {
           "nr": 11,
@@ -462,7 +462,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0003",
-          "dauer_ms": 1475
+          "dauer_ms": 1575
         },
         {
           "nr": 12,
@@ -493,7 +493,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0003",
-          "id": 16,
+          "id": 54,
           "art": "bestellung",
           "bereich": "schluessel-nach-code",
           "status": "neu"
@@ -507,7 +507,7 @@
         "bilder/arbeit/FA-QA-01/P-03/P-03-ipad-04-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-03/P-03-ipad-05-admin-sm24-b-2026-0003.jpg"
       ],
-      "dauer_ms": 12905,
+      "dauer_ms": 13794,
       "geraetName": "iPad (gen 7) (Profil, Chromium)"
     },
     {
@@ -522,7 +522,7 @@
           "erwartung": "BURG-WÄCHTER und Prüfartikel verlinkt",
           "ergebnis": "ok",
           "detail": "Hersteller ja, Links 1",
-          "dauer_ms": 768
+          "dauer_ms": 787
         },
         {
           "nr": 2,
@@ -530,7 +530,7 @@
           "erwartung": "Produktseite mit Codefeld",
           "ergebnis": "ok",
           "detail": "HTTP 200",
-          "dauer_ms": 670
+          "dauer_ms": 695
         },
         {
           "nr": 3,
@@ -538,7 +538,7 @@
           "erwartung": "Position im Warenkorb gespeichert",
           "ergebnis": "ok",
           "detail": "Warenkorb im Browser gespeichert",
-          "dauer_ms": 490
+          "dauer_ms": 510
         },
         {
           "nr": 4,
@@ -546,7 +546,7 @@
           "erwartung": "Position „PRÜFARTIKEL Briefkastenschlüssel“ sichtbar",
           "ergebnis": "ok",
           "detail": "PRÜFARTIKEL Briefkastenschlüssel",
-          "dauer_ms": 679
+          "dauer_ms": 691
         },
         {
           "nr": 5,
@@ -554,7 +554,7 @@
           "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
           "ergebnis": "ok",
           "detail": "17,00 € + 4,95 € = 21,95 €",
-          "dauer_ms": 726
+          "dauer_ms": 735
         },
         {
           "nr": 6,
@@ -562,7 +562,7 @@
           "erwartung": "Formular „Kontaktdaten“",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 643
+          "dauer_ms": 687
         },
         {
           "nr": 7,
@@ -570,7 +570,7 @@
           "erwartung": "alle Pflichtfelder gefüllt",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 415
+          "dauer_ms": 449
         },
         {
           "nr": 8,
@@ -578,7 +578,7 @@
           "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0004; Hinweis: Zahlung offen",
-          "dauer_ms": 4044
+          "dauer_ms": 4459
         },
         {
           "nr": 9,
@@ -586,15 +586,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1254
+          "dauer_ms": 1688
         },
         {
           "nr": 10,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-B-2026-0004 im Admin",
           "ergebnis": "ok",
-          "detail": "id 17, Status neu, Art bestellung, Bereich schluessel-nach-code",
-          "dauer_ms": 31
+          "detail": "id 55, Status neu, Art bestellung, Bereich schluessel-nach-code",
+          "dauer_ms": 26
         },
         {
           "nr": 11,
@@ -602,7 +602,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-B-2026-0004",
-          "dauer_ms": 1482
+          "dauer_ms": 1609
         },
         {
           "nr": 12,
@@ -633,7 +633,7 @@
       "vorgaenge": [
         {
           "nummer": "SM24-B-2026-0004",
-          "id": 17,
+          "id": 55,
           "art": "bestellung",
           "bereich": "schluessel-nach-code",
           "status": "neu"
@@ -647,7 +647,7 @@
         "bilder/arbeit/FA-QA-01/P-03/P-03-android-04-bestellung.jpg",
         "bilder/arbeit/FA-QA-01/P-03/P-03-android-05-admin-sm24-b-2026-0004.jpg"
       ],
-      "dauer_ms": 13221,
+      "dauer_ms": 14450,
       "geraetName": "Pixel 7 (Profil, Chromium)"
     },
     {
