@@ -3,7 +3,7 @@
   "paket": "FA-QA-01",
   "lauf": "P-17",
   "titel": "Projektanfrage Schließanlage und elektronische Zutrittslösung: alle Angaben im Vorgang",
-  "zeit": "2026-11-28T21:46:42.659Z",
+  "zeit": "2026-11-29T01:25:42.348Z",
   "server": "http://localhost:3000",
   "stand": "bestanden",
   "geraete": [
@@ -11,7 +11,7 @@
       "geraet": "desktop",
       "name": "Chromium Desktop 1440 × 900",
       "stand": "bestanden",
-      "dauer_ms": 20739
+      "dauer_ms": 19604
     }
   ],
   "kontaktbogen": "bilder/abschluss/FA-QA-01/P-17-kontaktbogen.jpg",
@@ -28,7 +28,7 @@
           "erwartung": "Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "Vorgangsnummer SM24-P-2026-0009",
-          "dauer_ms": 514
+          "dauer_ms": 483
         },
         {
           "nr": 2,
@@ -36,7 +36,7 @@
           "erwartung": "Vorgangsnummer",
           "ergebnis": "ok",
           "detail": "Vorgangsnummer SM24-P-2026-0010",
-          "dauer_ms": 467
+          "dauer_ms": 461
         },
         {
           "nr": 3,
@@ -44,15 +44,15 @@
           "erwartung": "Dashboard nach Anmeldung",
           "ergebnis": "ok",
           "detail": "",
-          "dauer_ms": 1626
+          "dauer_ms": 1660
         },
         {
           "nr": 4,
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-P-2026-0009 im Admin",
           "ergebnis": "ok",
-          "detail": "id 62, Status neu, Art projekt, Bereich schliessanlagen",
-          "dauer_ms": 26
+          "detail": "id 100, Status neu, Art projekt, Bereich schliessanlagen",
+          "dauer_ms": 35
         },
         {
           "nr": 5,
@@ -60,7 +60,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-P-2026-0009",
-          "dauer_ms": 1756
+          "dauer_ms": 2015
         },
         {
           "nr": 6,
@@ -75,8 +75,8 @@
           "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
           "erwartung": "Vorgang SM24-P-2026-0010 im Admin",
           "ergebnis": "ok",
-          "detail": "id 63, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
-          "dauer_ms": 51
+          "detail": "id 101, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen",
+          "dauer_ms": 28
         },
         {
           "nr": 8,
@@ -84,7 +84,7 @@
           "erwartung": "Vorgangsnummer in der Ansicht",
           "ergebnis": "ok",
           "detail": "SM24-P-2026-0010",
-          "dauer_ms": 1799
+          "dauer_ms": 1844
         },
         {
           "nr": 9,
@@ -92,21 +92,21 @@
           "erwartung": "Zutritt: alle Angaben im Vorgang",
           "ergebnis": "ok",
           "detail": "14 von 14 Angaben im Vorgang",
-          "dauer_ms": 0
+          "dauer_ms": 1
         }
       ],
       "befunde": [],
       "vorgaenge": [
         {
           "nummer": "SM24-P-2026-0009",
-          "id": 62,
+          "id": 100,
           "art": "projekt",
           "bereich": "schliessanlagen",
           "status": "neu"
         },
         {
           "nummer": "SM24-P-2026-0010",
-          "id": 63,
+          "id": 101,
           "art": "projekt",
           "bereich": "elektronische-zutrittsloesungen",
           "status": "neu"
@@ -119,7 +119,7 @@
         "bilder/arbeit/FA-QA-01/P-17/P-17-desktop-03-admin-sm24-p-2026-0009.jpg",
         "bilder/arbeit/FA-QA-01/P-17/P-17-desktop-04-admin-sm24-p-2026-0010.jpg"
       ],
-      "dauer_ms": 20739,
+      "dauer_ms": 19604,
       "geraetName": "Chromium Desktop 1440 × 900"
     }
   ]
