@@ -9579,10 +9579,6 @@
     "sichtbar": true,
     "generationen": [
       {
-        "bezeichnung": "Baureihe 123",
-        "quelle": "Wikidata Q844176, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
         "bezeichnung": "W110",
         "quelle": "Wikidata Q565138, CC0 1.0 (Abruf 5.12.2026)"
       },
@@ -9597,6 +9593,10 @@
       {
         "bezeichnung": "W121",
         "quelle": "Wikidata Q15393249, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 123",
+        "quelle": "Wikidata Q844176, CC0 1.0 (Abruf 5.12.2026)"
       },
       {
         "bezeichnung": "W136",
@@ -9976,10 +9976,6 @@
     "sichtbar": true,
     "generationen": [
       {
-        "bezeichnung": "Baureihe 217",
-        "quelle": "Wikidata Q15730629, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
         "bezeichnung": "C140",
         "quelle": "Wikidata Q915837, CC0 1.0 (Abruf 5.12.2026)"
       },
@@ -9990,6 +9986,10 @@
       {
         "bezeichnung": "C216",
         "quelle": "Wikidata Q1921211, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 217",
+        "quelle": "Wikidata Q15730629, CC0 1.0 (Abruf 5.12.2026)"
       }
     ]
   },
@@ -10104,8 +10104,16 @@
         "quelle": "Wikidata Q1511429, CC0 1.0 (Abruf 5.12.2026)"
       },
       {
+        "bezeichnung": "C124",
+        "quelle": "Wikidata Q91027376, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
         "bezeichnung": "Baureihe 207",
         "quelle": "Wikidata Q15427300, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W207",
+        "quelle": "Wikidata Q11344085, CC0 1.0 (Abruf 5.12.2026)"
       },
       {
         "bezeichnung": "Baureihe 210",
@@ -10120,10 +10128,20 @@
         "quelle": "Wikidata Q1368464, CC0 1.0 (Abruf 5.12.2026)"
       },
       {
+        "bezeichnung": "W212",
+        "baujahrVon": 2009,
+        "baujahrBis": 2016,
+        "quelle": "Wikidata Q1478248, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
         "bezeichnung": "Baureihe 213",
         "baujahrVon": 2016,
         "baujahrBis": 2023,
         "quelle": "Wikidata Q20731986, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "V213",
+        "quelle": "Wikidata Q39074266, CC0 1.0 (Abruf 5.12.2026)"
       },
       {
         "bezeichnung": "Baureihe 214",
@@ -10133,24 +10151,6 @@
       {
         "bezeichnung": "Baureihe 238",
         "quelle": "Wikidata Q28016544, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "C124",
-        "quelle": "Wikidata Q91027376, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "V213",
-        "quelle": "Wikidata Q39074266, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "W207",
-        "quelle": "Wikidata Q11344085, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "W212",
-        "baujahrVon": 2009,
-        "baujahrBis": 2016,
-        "quelle": "Wikidata Q1478248, CC0 1.0 (Abruf 5.12.2026)"
       }
     ]
   },
@@ -10650,12 +10650,12 @@
         "quelle": "Wikidata Q15707845, CC0 1.0 (Abruf 5.12.2026)"
       },
       {
-        "bezeichnung": "Baureihe 639",
-        "quelle": "Wikidata Q1145837, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
         "bezeichnung": "W638",
         "quelle": "Wikidata Q1756653, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 639",
+        "quelle": "Wikidata Q1145837, CC0 1.0 (Abruf 5.12.2026)"
       }
     ]
   },
@@ -16298,6 +16298,10 @@
         "quelle": "Wikidata Q921838, CC0 1.0 (Abruf 5.12.2026)"
       },
       {
+        "bezeichnung": "Corolla E140",
+        "quelle": "Wikidata Q3536054, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
         "bezeichnung": "Corolla (E160)",
         "quelle": "Wikidata Q14517244, CC0 1.0 (Abruf 5.12.2026)"
       },
@@ -16308,10 +16312,6 @@
       {
         "bezeichnung": "Corolla 11. Generation",
         "quelle": "Wikidata Q97495845, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "Corolla E140",
-        "quelle": "Wikidata Q3536054, CC0 1.0 (Abruf 5.12.2026)"
       }
     ]
   },

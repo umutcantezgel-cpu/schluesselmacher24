@@ -46,8 +46,9 @@ const katalog = [
 ];
 
 describe('Varianten aus FZ 2.2', () => {
-  const { reihen, zaehler } = pkwVarianten(blatt, katalog);
-  const tsn = (id: string) => (reihen[id]?.v ?? []).map((v: unknown[]) => v[0]);
+  type Reihe = { n: string[]; v: Array<[string, number | null, string, number, number, number, number]> };
+  const { reihen, zaehler } = pkwVarianten(blatt, katalog) as { reihen: Record<string, Reihe>; zaehler: { ohneReihe: string[]; ohneMarke: string[] } };
+  const tsn = (id: string) => (reihen[id]?.v ?? []).map((v) => v[0]);
 
   it('ordnet nach dem längsten Namen zu: XC60 nicht zu Volvo 60, Transit Custom nicht zu Transit', () => {
     expect(tsn('volvo-xc60')).toEqual(['AA1']);

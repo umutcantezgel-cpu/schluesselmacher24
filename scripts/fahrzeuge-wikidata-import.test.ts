@@ -14,6 +14,7 @@ import {
   kennungAus,
   leseWikidata,
   literal,
+  ordneNachFolge,
   QUELLE_PRAEFIX,
   restNachReihe,
 } from './fahrzeuge-wikidata-import.mjs';
@@ -129,6 +130,21 @@ describe('Generationen aus Wikidata', () => {
   });
 });
 
+describe('Folge der Generationen ohne Baujahr', () => {
+  const g = (q: string, bezeichnung: string, baujahrVon?: number) => ({ q, bezeichnung, ...(baujahrVon ? { baujahrVon } : {}) });
+  const namen = (liste: Array<{ bezeichnung: string }>) => liste.map((x) => x.bezeichnung);
+
+  it('ordnet einen Baureihencode ohne Jahr hinter den nächstkleineren Code mit Jahr', () => {
+    const liste = [g('Q1', 'Testwagen E10', 1966), g('Q2', 'Testwagen (E160)'), g('Q3', 'Testwagen E140'), g('Q4', 'Testwagen E100', 1991), g('Q5', 'Testwagen 11. Generation')];
+    expect(namen(ordneNachFolge(liste, new Map()))).toEqual(['Testwagen E10', 'Testwagen E100', 'Testwagen E140', 'Testwagen (E160)', 'Testwagen 11. Generation']);
+  });
+
+  it('ordnet Mercedes-Baureihen nach der Nummer, der Buchstabe des Aufbaus folgt', () => {
+    const liste = [g('Q1', 'Baureihe 124', 1994), g('Q2', 'W212', 2009), g('Q3', 'C124'), g('Q4', 'Baureihe 210', 1995)];
+    expect(namen(ordneNachFolge(liste, new Map()))).toEqual(['Baureihe 124', 'C124', 'Baureihe 210', 'W212']);
+  });
+});
+
 describe('content/fahrzeugkatalog.json: Generationen', () => {
   const datei: FahrzeugReihe[] = JSON.parse(readFileSync(new URL('../content/fahrzeugkatalog.json', import.meta.url), 'utf8'));
   const gen = (id: string) => (datei.find((r) => r.id === id)?.generationen ?? []).map((g) => g.bezeichnung);
@@ -148,5 +164,8 @@ describe('content/fahrzeugkatalog.json: Generationen', () => {
     expect(gen('ford-bronco')).not.toContain('Bronco II');
     expect(gen('byd-seal')).not.toContain('Seal 06');
     expect(gen('bmw-8er')).toEqual(['8er (E31)', '8er (G15)']);
+    const corolla = gen('toyota-corolla');
+    expect(corolla.indexOf('Corolla E140')).toBeGreaterThan(corolla.indexOf('Corolla E110'));
+    expect(corolla.indexOf('Corolla E140')).toBeLessThan(corolla.indexOf('Corolla (E160)'));
   });
 });

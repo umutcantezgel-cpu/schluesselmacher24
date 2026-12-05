@@ -466,16 +466,40 @@ export function ordneNachFolge(liste, bez) {
     const m = /\bBaureihe (\d{3})\b/.exec(t) ?? /\b([A-Z]{1,2})(\d{2,3})[A-Z]?\)?$/.exec(t);
     return m ? { b: m.length > 2 ? m[1] : '', z: Number(m[m.length - 1]) } : null;
   };
+  // Mercedes-Benz („Baureihe 124“, „C124“, „W212“): der Buchstabe nennt den Aufbau, die Nummer die Baureihe; sie
+  // zählt zuerst, sonst stünden „C124“ und „W207“ hinter allen Baureihen.
+  const nurNummer = liste.some((g) => /\bBaureihe \d{3}\b/.test(g.bezeichnung));
+  const familie = (c) => (nurNummer ? '' : c.b);
   if (liste.some((g) => g.baujahrVon === undefined) && liste.every((g) => code(g.bezeichnung))) {
     return [...liste].sort((a, b) => {
       const x = code(a.bezeichnung);
       const y = code(b.bezeichnung);
-      return x.b.localeCompare(y.b) || x.z - y.z || sortierer.compare(a.bezeichnung, b.bezeichnung);
+      return familie(x).localeCompare(familie(y)) || x.z - y.z || x.b.localeCompare(y.b) || sortierer.compare(a.bezeichnung, b.bezeichnung);
     });
   }
   // Ohne Baujahr zählt zur Reihenfolge ein Jahr im Namen („Sprinter (1995)“); als Angabe übernommen wird es nicht.
   const jahrImNamen = (t) => Number(/\((?:19|20)\d{2}/.exec(t)?.[0].slice(1) ?? 0) || null;
-  const rang = (g) => schluesselVon.get(g.q) ?? jahrImNamen(g.bezeichnung) ?? 9999;
+  const basis = (g) => schluesselVon.get(g.q) ?? jahrImNamen(g.bezeichnung);
+  // Ohne Jahr und ohne Nachbarn in der Folge ordnet der Baureihencode ein: hinter den nächstkleineren Code derselben
+  // Familie mit Rang („Corolla E140“ hinter „E110“), sonst vor den nächstgrößeren. Als Angabe übernommen wird nichts.
+  const mitRang = liste.flatMap((g) => {
+    const r = basis(g);
+    const c = code(g.bezeichnung);
+    return r !== null && c ? [{ r, c }] : [];
+  });
+  const rang = (g) => {
+    const r = basis(g);
+    if (r !== null) return r;
+    const c = code(g.bezeichnung);
+    if (c) {
+      const gleich = mitRang.filter((x) => familie(x.c) === familie(c));
+      const davor = gleich.filter((x) => x.c.z < c.z).sort((a, b) => b.c.z - a.c.z)[0];
+      if (davor) return davor.r + 0.1 + c.z / 1e5;
+      const danach = gleich.filter((x) => x.c.z > c.z).sort((a, b) => a.c.z - b.c.z)[0];
+      if (danach) return danach.r - 0.4 + c.z / 1e5;
+    }
+    return 9999;
+  };
   return [...liste].sort(
     (a, b) => rang(a) - rang(b) || roemisch(a.bezeichnung) - roemisch(b.bezeichnung) || sortierer.compare(a.bezeichnung, b.bezeichnung),
   );

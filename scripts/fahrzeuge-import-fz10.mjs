@@ -130,7 +130,9 @@ export function fz10Ergaenzung(eintraege, katalog, quelle = FZ10_QUELLE) {
     jeMarke.get(r.marke).push(r);
   }
   const ids = new Set(katalog.map((r) => r.id));
+  /** @type {{ zeilen: number, sonstige: number, lkw: string[], vorhanden: number, neu: number, neueMarken: string[] }} */
   const zaehler = { zeilen: eintraege.length, sonstige: 0, lkw: [], vorhanden: 0, neu: 0, neueMarken: [] };
+  /** @type {import('../src/lib/types').FahrzeugReihe[]} */
   const reihen = [];
   for (const e of eintraege) {
     if (e.modellreihe === 'SONSTIGE') {
