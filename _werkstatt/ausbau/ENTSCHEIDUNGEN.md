@@ -620,3 +620,9 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Nicht genutzt: Wikidata-Marken (zu uneinheitlich), EEA-CO2-Daten (Endpunkt 503), kostenpflichtige Fahrzeugdatenbanken (keine Lizenz, G7/R11). Keine neue Laufzeitbibliothek: Auswahllisten mit Bordmitteln von React und HTML.
 - Pflicht bleibt: Fahrzeugschein als Nachweis in jedem Schlüsselweg (R13); ein Fahrzeug, das nicht in der Liste steht, geht wie bisher in die Anfrage.
 
+
+## A-090 · Livegang 12: Zusammenführung und Fahrzeugdatenbank auf main (2026-12-05 20:51, Nutzer)
+- Wortlaut (gekürzt): „bitte stell sicher, dass du nichts überschreibst bei Main … alles zusammen mergen, damit wir ein gebündeltes System haben … und dann auch alles live ist“; danach „Stelle einfach alles, was du hast, live“. Damit sind G2 und G3 für genau diesen Schritt aufgehoben.
+- Zusammengeführt (Merge, kein Überschreiben): main 6a015dd, claude/charming-heisenberg-q4ocfc (Herzschlag), claude/affectionate-franklin-15l40a (Redesign-Paket, nur Doku, auf G13 durchgesehen). Nicht übernommen: Dependabot-Updates (Payload, Entwicklung; ungeprüft, G7) und Altbranches vor der Bereinigung von main.
+- Seed-Lücke behoben: Generationen bestehender Fahrzeugreihen werden ergänzt, solange leer (56653b1); nachgestellt: 73 angelegt, 207 abgeglichen.
+- Geprüft: Typprüfung, Lint, Unit 5719, DB 234, Produktions-Build grün. Weg auf main als Fast-Forward; Vercel baut main. Schaufenster-Schalter unverändert an (Vorschau mit Verwaltung, noindex), Start für Kunden weiter erst nach Freigabe des Inhabers.
