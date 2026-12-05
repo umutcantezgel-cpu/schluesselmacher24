@@ -1,0 +1,208 @@
+{
+  "format_version": "sm24-json-1",
+  "instruction": "Create exactly one image that matches this specification. The scene and its object counts are binding; add nothing that is not described. If any field conflicts, follow priority_order.",
+  "priority_order": [
+    "output",
+    "hard_constraints",
+    "negative",
+    "scene",
+    "objects_anatomy",
+    "composition",
+    "camera",
+    "lighting",
+    "style",
+    "realism"
+  ],
+  "image_id": "14-K09-S-a",
+  "output": {
+    "aspect_ratio": "1:1",
+    "orientation": "square",
+    "number_of_images": 1,
+    "full_bleed": "the image fills the whole canvas: no borders, no frames, no letterboxing, no collage, no split screen",
+    "verbatim": "Square image, aspect ratio 1:1."
+  },
+  "intended_use": "product image on product cards and product pages of the web shop, cut out on white",
+  "scene": {
+    "summary": "A group of three electronic access parts: on the left an electronic knob cylinder in brushed stainless steel with a round electronic knob on one end and a smaller mechanical knob on the other, three-quarter view from the left, slightly from above.",
+    "details_verbatim": [
+      "A group of three electronic access parts: on the left an electronic knob cylinder in brushed stainless steel with a round electronic knob on one end and a smaller mechanical knob on the other, three-quarter view from the left, slightly from above.",
+      "Behind it in the middle stands a slim rectangular wall reader with a smooth dark glass front and a satin aluminium frame, straight frontal view, without display, symbols or lights.",
+      "On the right leans a blank white plastic access card without any print.",
+      "The cylinder has knobs on both ends and no keyway."
+    ],
+    "binding_rule": "Everything named here appears exactly as described, with exactly the stated number of each object; nothing else appears in the image."
+  },
+  "objects_anatomy": {
+    "note": "Reference anatomy only for objects that scene.details_verbatim names. Never add an object because it is listed here. If the scene says an object is outside the frame, hidden or absent, it stays out of the image.",
+    "objects": [
+      {
+        "object": "electronic cylinder",
+        "anatomy": [
+          "cross-section is the European profile: a round upper body about 17 mm in diameter merging into a narrower lower web about 10 mm wide, total height about 33 mm, like a keyhole silhouette",
+          "on the outside a round knob about 30 to 35 mm in diameter that contains the electronics, without a keyway",
+          "subtle seam lines and at most one tiny status light"
+        ],
+        "real_size": "length about 60 to 70 mm plus the knob",
+        "typical_errors_to_avoid": [
+          "display with characters",
+          "keyway in the electronic knob"
+        ]
+      },
+      {
+        "object": "access card",
+        "anatomy": [
+          "plain plastic card of credit-card size with rounded corners, completely blank: no print, no chip contacts, no numbers"
+        ],
+        "real_size": "85.6 x 54 mm",
+        "typical_errors_to_avoid": [
+          "printed logo or numbers",
+          "visible chip contacts"
+        ]
+      },
+      {
+        "object": "keypad or access reader",
+        "anatomy": [
+          "slim wall-mounted unit, rounded rectangle, matte black or brushed metal",
+          "keys without printed digits or symbols: blank keys or a smooth touch surface without visible characters",
+          "at most one small status LED glowing softly",
+          "mounted at about 1.0 to 1.2 m height beside the door frame"
+        ],
+        "real_size": "about 120 x 80 mm",
+        "typical_errors_to_avoid": [
+          "digits or letters on keys",
+          "display with text"
+        ]
+      }
+    ]
+  },
+  "style": {
+    "family": "e-commerce packshot",
+    "dna": {
+      "genre": "e-commerce packshot as in premium German hardware online shops",
+      "look": [
+        "product cut out on pure white, sharp from front to back",
+        "neutral, true colours; metal looks like real metal",
+        "centred, calm, nothing but the product"
+      ]
+    },
+    "verbatim": []
+  },
+  "composition": {
+    "verbatim": [
+      "The product group is centred and its longest side fills about 80 percent of the frame.",
+      "One clear subject, calm and uncluttered composition."
+    ]
+  },
+  "camera": {
+    "spec": {
+      "lens": "100 mm macro, no distortion",
+      "aperture": "f/11 to f/16 with a focus-stacked look: everything sharp",
+      "view": "as the scene states; otherwise frontal or slight three-quarter"
+    },
+    "verbatim": []
+  },
+  "lighting": {
+    "spec": {
+      "set_up": "even soft studio light from above and both sides",
+      "white_balance": "neutral 5000 K",
+      "background_exposure": "background exposed to pure white #FFFFFF",
+      "shadow": "no shadow, no reflection"
+    },
+    "verbatim": [
+      "Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours."
+    ]
+  },
+  "background": {
+    "spec": "pure white #FFFFFF everywhere, clean edges for a cut-out, no floor line",
+    "verbatim": [
+      "Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging."
+    ]
+  },
+  "color_palette": [
+    {
+      "name": "white",
+      "approx_hex": "#FFFFFF",
+      "use": "background"
+    },
+    {
+      "name": "nickel",
+      "approx_hex": "#B8BCC0",
+      "use": "metal"
+    },
+    {
+      "name": "black plastic",
+      "approx_hex": "#1E1F21",
+      "use": "plastic parts"
+    }
+  ],
+  "realism": {
+    "verbatim": [
+      "It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "details": {
+      "optics": "real lens rendering: subtle vignetting, natural depth-of-field falloff, no artificial bokeh shapes",
+      "surfaces": "visible micro-texture: fine brushing lines and tiny machining marks on metal, grain on wood, grain on plaster or stone",
+      "imperfections": "small and subtle only: faint dust, faint fingerprints on polished metal in scene images; no dirt and no damage unless the scene names it",
+      "noise": "fine natural sensor grain, a little stronger only in the deepest shadows",
+      "avoid_generator_artifacts": [
+        "waxy or plastic sheen",
+        "over-sharpened halos",
+        "perfectly uniform gradients",
+        "melted or merged small parts",
+        "repeated identical texture patches",
+        "reflections that do not match the surroundings"
+      ]
+    }
+  },
+  "series_consistency": "all packshots share pure white, the same neutral light and a fill of about 80 percent",
+  "hard_constraints": [
+    "Exactly the objects and counts of scene.details_verbatim; count every object before finishing.",
+    "Every object rests on a surface, hangs from a hook or ring, or is mounted; nothing floats. Contact shadows where objects touch.",
+    "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+    "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+    "No impossible shapes, no duplicated parts, no floating parts.",
+    "Real-world scale between objects as given in objects_anatomy.real_size.",
+    "No text of any kind anywhere: not on tags, screens, buttons, rulers, papers, packaging, walls or products.",
+    "No brand: no logo, emblem or recognisable product design of a real manufacturer.",
+    "No people. Hands only where the scene asks for them.",
+    "One single image in the exact aspect ratio of output.aspect_ratio."
+  ],
+  "negative": {
+    "verbatim": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "do_not_add": [
+      "packaging, boxes, labels",
+      "price tags",
+      "props or hands",
+      "glossy floor reflections",
+      "coloured backgrounds"
+    ]
+  },
+  "quality": [
+    "Premium commercial image quality with true-to-life materials and believable reflections."
+  ],
+  "self_check_before_output": {
+    "rule": "Check every point; if one fails, correct the image before you show it.",
+    "checks": [
+      "Is the image exactly 1:1 (square) and a single image without borders?",
+      "Does every object of the scene appear, in exactly the stated number, and nothing else?",
+      "Is there no letter, digit, symbol, logo or emblem anywhere, including tiny ones?",
+      "Is every key, cylinder, handle and lock mechanically correct as in objects_anatomy?",
+      "Do sizes between objects match real life?",
+      "Is the background pure white and does the subject fill the stated share of the frame?",
+      "Does it look like a real photograph from a professional camera, not like a waxy render?"
+    ]
+  }
+}

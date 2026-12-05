@@ -1,0 +1,152 @@
+{
+  "format_version": "sm24-json-1",
+  "instruction": "Create exactly one image that matches this specification. The scene and its object counts are binding; add nothing that is not described. If any field conflicts, follow priority_order.",
+  "priority_order": [
+    "output",
+    "hard_constraints",
+    "negative",
+    "scene",
+    "objects_anatomy",
+    "composition",
+    "camera",
+    "lighting",
+    "style",
+    "realism"
+  ],
+  "image_id": "DE-T1",
+  "output": {
+    "aspect_ratio": "16:9",
+    "orientation": "landscape",
+    "number_of_images": 1,
+    "full_bleed": "the image fills the whole canvas: no borders, no frames, no letterboxing, no collage, no split screen",
+    "verbatim": "Wide landscape image, aspect ratio 16:9."
+  },
+  "intended_use": "background surface of dark bands on the website, used with object-fit cover and a colour overlay",
+  "scene": {
+    "summary": "Seamless close-up of a very dark blue-anthracite mineral plaster wall with a fine, even, calm texture, lit softly and evenly from the upper left so that the grain is only just visible.",
+    "details_verbatim": [
+      "Seamless close-up of a very dark blue-anthracite mineral plaster wall with a fine, even, calm texture, lit softly and evenly from the upper left so that the grain is only just visible.",
+      "No objects, no edges, no joints, no light spots, no vignette."
+    ],
+    "binding_rule": "Everything named here appears exactly as described, with exactly the stated number of each object; nothing else appears in the image."
+  },
+  "objects_anatomy": {
+    "note": "Reference anatomy only for objects that scene.details_verbatim names. Never add an object because it is listed here. If the scene says an object is outside the frame, hidden or absent, it stays out of the image.",
+    "objects": []
+  },
+  "style": {
+    "family": "material surface",
+    "dna": {
+      "genre": "material photograph of a wall surface",
+      "look": [
+        "seamless, calm, even",
+        "texture only just visible",
+        "true dark colours"
+      ]
+    },
+    "verbatim": [
+      "Photorealistic material photograph with flat, even exposure, crisp fine detail and true dark colours; it must look like a genuine photograph from a professional camera, with natural fine grain and nothing over-smoothed."
+    ]
+  },
+  "composition": {
+    "verbatim": []
+  },
+  "camera": {
+    "spec": {
+      "view": "perpendicular to the wall",
+      "lens": "50 mm",
+      "aperture": "f/8, everything sharp"
+    },
+    "verbatim": []
+  },
+  "lighting": {
+    "spec": {
+      "key_light": "soft, even light from the upper left that grazes the grain very gently",
+      "forbidden": [
+        "light spots",
+        "vignette"
+      ]
+    },
+    "verbatim": []
+  },
+  "background": {
+    "spec": "the whole frame is the wall surface",
+    "verbatim": []
+  },
+  "color_palette": [
+    {
+      "name": "night blue-anthracite",
+      "approx_hex": "#141D29",
+      "use": "whole surface"
+    },
+    {
+      "name": "slightly lighter grain",
+      "approx_hex": "#1B2533",
+      "use": "fine texture"
+    }
+  ],
+  "realism": {
+    "verbatim": [
+      "Photorealistic material photograph with flat, even exposure, crisp fine detail and true dark colours; it must look like a genuine photograph from a professional camera, with natural fine grain and nothing over-smoothed."
+    ],
+    "details": {
+      "optics": "real lens rendering: subtle vignetting, natural depth-of-field falloff, no artificial bokeh shapes",
+      "surfaces": "visible micro-texture: fine brushing lines and tiny machining marks on metal, grain on wood, grain on plaster or stone",
+      "imperfections": "small and subtle only: faint dust, faint fingerprints on polished metal in scene images; no dirt and no damage unless the scene names it",
+      "noise": "fine natural sensor grain, a little stronger only in the deepest shadows",
+      "avoid_generator_artifacts": [
+        "waxy or plastic sheen",
+        "over-sharpened halos",
+        "perfectly uniform gradients",
+        "melted or merged small parts",
+        "repeated identical texture patches",
+        "reflections that do not match the surroundings"
+      ]
+    }
+  },
+  "series_consistency": "matches the dark text zone of the hero images",
+  "hard_constraints": [
+    "Exactly the objects and counts of scene.details_verbatim; count every object before finishing.",
+    "Every object rests on a surface, hangs from a hook or ring, or is mounted; nothing floats. Contact shadows where objects touch.",
+    "Real-world scale between objects as given in objects_anatomy.real_size.",
+    "No text of any kind anywhere: not on tags, screens, buttons, rulers, papers, packaging, walls or products.",
+    "No brand: no logo, emblem or recognisable product design of a real manufacturer.",
+    "No people. Hands only where the scene asks for them.",
+    "One single image in the exact aspect ratio of output.aspect_ratio."
+  ],
+  "negative": {
+    "verbatim": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "do_not_add": [
+      "objects",
+      "joints or edges",
+      "stains or cracks",
+      "light spots",
+      "vignette"
+    ]
+  },
+  "quality": [],
+  "self_check_before_output": {
+    "rule": "Check every point; if one fails, correct the image before you show it.",
+    "checks": [
+      "Is the image exactly 16:9 (landscape) and a single image without borders?",
+      "Does every object of the scene appear, in exactly the stated number, and nothing else?",
+      "Is there no letter, digit, symbol, logo or emblem anywhere, including tiny ones?",
+      "Is every key, cylinder, handle and lock mechanically correct as in objects_anatomy?",
+      "Do sizes between objects match real life?",
+      "Does it look like a real photograph from a professional camera, not like a waxy render?"
+    ]
+  }
+}

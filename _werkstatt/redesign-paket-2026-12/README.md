@@ -30,8 +30,10 @@ Arbeitspaket für das Redesign von schluesselmacher24.de: Claude in Chrome (CHRO
 | `auftraege.csv` | alle Bildaufträge mit Los, Reihenfolge, Prompt-Datei und Zieldatei | CHROME |
 | `prompts/` | ein fertiger Prompt je Auftrag als Textdatei | CHROME |
 | `gemini/` | alles für Gemini: `00-START.md`, eine Datei je Los in `lose/`, `ALLE-PROMPTS.md` | CHROME, Nutzer |
-| `fusion/` | Fusionslauf: `CODE-FUSIONSLAUF.md` (Prompt für CODE), `GEMINI-DESIGNELEMENTE.md` (21 neue Bildelemente), `CHROME-PROMPTS.md` (C1 bis C4) | CODE, CHROME |
+| `gemini-json/` | **Hauptweg für Gemini:** alle 313 Aufträge (292 Bilder und 21 Designelemente) als ausführliche JSON-Prompts; `00-START.md`, eine Datei je Los in `lose/` (jeder Prompt eine Zeile), lesbare Fassungen in `prompts/` | CHROME, Nutzer |
+| `fusion/` | Fusionslauf: `CODE-FUSIONSLAUF.md` (Prompt für CODE), `GEMINI-DESIGNELEMENTE.md` (21 neue Bildelemente), `CHROME-PROMPTS.md` (C1 bis C5; C5 ist der JSON-Gesamtlauf) | CODE, CHROME |
 | `werkzeuge/gemini_lose.py` | erzeugt `gemini/` neu aus `auftraege.csv` und `prompts/` | CODE |
+| `werkzeuge/json_prompts.py` | erzeugt `gemini-json/` neu aus `auftraege.csv`, `prompts/` und `fusion/GEMINI-DESIGNELEMENTE.md` | CODE |
 | `werkzeuge/prompts_extract.py` | erzeugt `prompts/` und `auftraege.csv` neu aus 14 und 15 | CODE |
 
 Neu erzeugen nach Änderungen an 14, 15, 16 oder 12 (aus dem Wurzelverzeichnis des Repositorys):
@@ -42,6 +44,10 @@ python3 -I _werkstatt/redesign-paket-2026-12/werkzeuge/prompts_extract.py _werks
 
 ```bash
 python3 -I _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_lose.py _werkstatt/redesign-paket-2026-12
+```
+
+```bash
+python3 -I _werkstatt/redesign-paket-2026-12/werkzeuge/json_prompts.py _werkstatt/redesign-paket-2026-12
 ```
 
 Im Paket liegen keine Bilder, keine Screenshots fremder Seiten und keine internen Daten. Entwürfe und Protokolle gehören nie ins Repository.

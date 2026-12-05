@@ -1,0 +1,186 @@
+{
+  "format_version": "sm24-json-1",
+  "instruction": "Create exactly one image that matches this specification. The scene and its object counts are binding; add nothing that is not described. If any field conflicts, follow priority_order.",
+  "priority_order": [
+    "output",
+    "hard_constraints",
+    "negative",
+    "scene",
+    "objects_anatomy",
+    "composition",
+    "camera",
+    "lighting",
+    "style",
+    "style_technique"
+  ],
+  "image_id": "14-A02-RO-c",
+  "output": {
+    "aspect_ratio": "1:1",
+    "orientation": "square",
+    "number_of_images": 1,
+    "full_bleed": "the image fills the whole canvas: no borders, no frames, no letterboxing, no collage, no split screen",
+    "verbatim": "Square image, aspect ratio 1:1."
+  },
+  "intended_use": "square tile image on a white card in the shop's task grid; the object must read clearly at 160 px",
+  "scene": {
+    "summary": "Two flat furniture or letterbox keys hang together on a small steel split ring.",
+    "details_verbatim": [
+      "Two flat furniture or letterbox keys hang together on a small steel split ring.",
+      "Both keys have short blades with symmetric cuts on both edges; one key has a plain nickel head and the other a moulded plastic head of the same shape.",
+      "The keys lie side by side in parallel, the ring at the upper left and the blades pointing to the lower right.",
+      "The only colour in the whole image is the plastic head of one key in a saturated pure signal orange, similar to RAL 2004; everything else stays grey and silver."
+    ],
+    "binding_rule": "Everything named here appears exactly as described, with exactly the stated number of each object; nothing else appears in the image."
+  },
+  "objects_anatomy": {
+    "note": "Reference anatomy only for objects that scene.details_verbatim names. Never add an object because it is listed here. If the scene says an object is outside the frame, hidden or absent, it stays out of the image.",
+    "objects": [
+      {
+        "object": "small flat key (letterbox or furniture)",
+        "anatomy": [
+          "small flat key with a simple bow and a short thin blade with a few simple cuts",
+          "plain metal, no markings"
+        ],
+        "real_size": "total length about 35 to 45 mm",
+        "typical_errors_to_avoid": [
+          "as large as a house key",
+          "car-key features"
+        ]
+      },
+      {
+        "object": "key ring",
+        "anatomy": [
+          "polished steel split ring of double-coiled flat wire",
+          "keys hang through the hole in their bows; when hanging they fan downwards with gravity"
+        ],
+        "real_size": "about 25 to 30 mm in diameter",
+        "typical_errors_to_avoid": [
+          "keys passing through the ring without a bow hole",
+          "ring merging into a key"
+        ]
+      }
+    ]
+  },
+  "style": {
+    "family": "studio product render (task tile)",
+    "dna": {
+      "genre": "premium photoreal product render as in hardware manufacturers' catalogues",
+      "look": [
+        "physically correct materials: brushed nickel, satin chrome, satin brass, matte black plastic",
+        "large, soft studio reflections that follow the shape of the object",
+        "crisp micro detail on edges and machined surfaces"
+      ]
+    },
+    "verbatim": [
+      "Materials: brushed nickel, satin chrome, satin brass and matte black plastic, neutral color temperature, crisp micro detail, no background props."
+    ]
+  },
+  "composition": {
+    "verbatim": [
+      "Three-quarter view from the upper left at about 30 degrees, object turned slightly to the right, filling about 90 percent of the square frame.",
+      "One clear subject, calm and uncluttered composition."
+    ]
+  },
+  "camera": {
+    "spec": {
+      "view": "three-quarter view from the upper left at about 30 degrees, object turned slightly to the right",
+      "lens": "about 100 mm equivalent, no distortion",
+      "focus": "everything sharp from front to back"
+    },
+    "verbatim": []
+  },
+  "lighting": {
+    "spec": {
+      "key_light": "large softbox from the upper left",
+      "fill_light": "gentle fill from the right",
+      "rim": "a faint rim light to separate the object from the white",
+      "shadow": "soft neutral-grey contact shadow directly beneath, no hard cast shadow"
+    },
+    "verbatim": [
+      "Large softbox light from the upper left, gentle fill from the right."
+    ]
+  },
+  "background": {
+    "spec": "pure white seamless (#FFFFFF), no horizon line, no gradient",
+    "verbatim": [
+      "Photorealistic studio product render, isolated on a pure white seamless background with a soft neutral-grey contact shadow directly beneath, no hard cast shadow."
+    ]
+  },
+  "color_palette": [
+    {
+      "name": "white",
+      "approx_hex": "#FFFFFF",
+      "use": "background"
+    },
+    {
+      "name": "nickel",
+      "approx_hex": "#B8BCC0",
+      "use": "metal"
+    },
+    {
+      "name": "satin brass",
+      "approx_hex": "#C8A96A",
+      "use": "only where the scene names brass"
+    },
+    {
+      "name": "matte black",
+      "approx_hex": "#1E1F21",
+      "use": "plastic parts"
+    },
+    {
+      "name": "accent orange",
+      "approx_hex": "#C04606",
+      "use": "only the one part the scene names"
+    }
+  ],
+  "series_consistency": "all tile renders share the same light set-up, the same viewing angle and the same fill of about 90 percent",
+  "hard_constraints": [
+    "Exactly the objects and counts of scene.details_verbatim; count every object before finishing.",
+    "Every object rests on a surface, hangs from a hook or ring, or is mounted; nothing floats. Contact shadows where objects touch.",
+    "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+    "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+    "No impossible shapes, no duplicated parts, no floating parts.",
+    "Real-world scale between objects as given in objects_anatomy.real_size.",
+    "No text of any kind anywhere: not on tags, screens, buttons, rulers, papers, packaging, walls or products.",
+    "No brand: no logo, emblem or recognisable product design of a real manufacturer.",
+    "No people. Hands only where the scene asks for them.",
+    "One single image in the exact aspect ratio of output.aspect_ratio."
+  ],
+  "negative": {
+    "verbatim": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "do_not_add": [
+      "labels, dimension lines, arrows",
+      "frames",
+      "background props",
+      "coloured backgrounds",
+      "glossy mirror floor"
+    ]
+  },
+  "quality": [
+    "Premium commercial image quality with true-to-life materials and believable reflections."
+  ],
+  "self_check_before_output": {
+    "rule": "Check every point; if one fails, correct the image before you show it.",
+    "checks": [
+      "Is the image exactly 1:1 (square) and a single image without borders?",
+      "Does every object of the scene appear, in exactly the stated number, and nothing else?",
+      "Is there no letter, digit, symbol, logo or emblem anywhere, including tiny ones?",
+      "Is every key, cylinder, handle and lock mechanically correct as in objects_anatomy?",
+      "Do sizes between objects match real life?",
+      "Is the background pure white and does the subject fill the stated share of the frame?"
+    ]
+  }
+}

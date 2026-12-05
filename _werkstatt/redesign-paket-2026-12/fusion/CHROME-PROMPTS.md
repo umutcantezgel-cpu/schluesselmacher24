@@ -1,6 +1,6 @@
 # Claude in Chrome · Zusatzprompts für den Fusionslauf
 
-Vier Blöcke, jeder für sich in das Seitenpanel von Claude in Chrome einzufügen. Reihenfolge: C2 und C3 sofort (Gemini), C1 bei Bedarf (wenn CODE Messwerte einer Seite fehlen), C4 nach jedem fertigen Block.
+Fünf Blöcke, jeder für sich in das Seitenpanel von Claude in Chrome einzufügen. **C5 ist der Hauptlauf für alle Bilder und ersetzt C2 und C3** (gleiche Aufträge, jetzt als ausführliche JSON-Prompts). C1 bei Bedarf (wenn CODE Messwerte einer Seite fehlen), C4 nach jedem fertigen Block.
 Rohadresse des Pakets: `https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/affectionate-franklin-15l40a/_werkstatt/redesign-paket-2026-12/<DATEI>`
 
 ## C1 · Referenz-Atlas (Messwerte für CODE)
@@ -69,3 +69,39 @@ Du bist CHROME im Projekt SM24. Aufgabe: fertige Bilder an CODE übergeben, nach
 
 Keine Datei umbenennen außer nach Schritt 1, keine Datei bearbeiten, nichts in ein öffentliches Repository hochladen.
 ```
+
+## C5 · JSON-Gesamtlauf aller Bilder und Designelemente (Hauptlauf)
+
+```text
+Du bist CHROME im Projekt SM24 und erzeugst in Gemini alle Bilder und Designelemente neu, diesmal mit ausführlichen JSON-Prompts. Es gelten PROMPT.md, Dokument 02 (Regeln), 16 (Ablauf, Ruheregel, Kontowechsel) und 17 (Prüfung, Übergabe) aus dem Paket. Rohadresse: PROMPT.md, Abschnitt 2.
+
+Quelle: gemini-json/00-START.md und die Los-Dateien gemini-json/lose/<Datei>. Jeder Auftrag steht dort als EINE Zeile im Codeblock: ein Einleitungssatz und direkt dahinter die JSON-Spezifikation. Diese Zeile ist der Prompt.
+
+Feste Entscheidungen (Fusionslauf, keine Rückfrage): Kacheln = Zeichnung (Render-Fassungen überspringen), A02 in Orange (Blau überspringen), Startseiten-Hero = H01. P1 und P2 entfallen.
+
+Schritt 0 · Bestand sichten (einmal, vor dem ersten Auftrag):
+- Alle bisher erzeugten Bilder in ~/SM24-Bilder (eingang, geprueft) ansehen. Behalten nur, wenn KL-1 bis KL-10 und die Prüfpunkte des Auftrags bestanden sind UND das Bild wie ein echtes Foto bzw. eine saubere Katalogzeichnung wirkt. Alles andere ist „neu“.
+- Liste an CODE: „[CHROME] JSON-SICHTUNG · erledigt · behalten <Zahl> (<Auftrags-IDs>), neu <Zahl>“. Behaltene Aufträge überspringst du im Lauf.
+- Frag den Nutzer einmal: „Darf ich in diesem Lauf das Konto wechseln, wenn eines ruht, ohne jedes Mal zu fragen?“ Nur bei „Ja“ wechselst du später selbständig (Dokument 16, Abschnitt 7.3); sonst fragst du bei jedem Wechsel.
+
+Reihenfolge: G-P1-01 bis G-P1-13, dann DE-DESIGNELEMENTE, dann G-P2-01 bis G-P2-12, dann G-P3-01 und G-P3-02. Nach den Losen G-P1-01, G-P1-05, G-P1-07, G-P2-01 und G-P3-01 wartest du auf „[CODE] … bestätigt“ (Dokument 16, Abschnitt 5.1).
+
+Je Auftrag:
+1. Richtiges Konto, „Neuer Chat“, Modell prüfen (bei „Lite“ nichts senden, Konto ruht).
+2. Die Zeile aus dem Codeblock über die Zwischenablage einfügen, nicht Zeichen für Zeichen tippen und keinen Zeilenumbruch einfügen (Enter sendet). Erstes Wort „Generate“, letztes Zeichen „}“. Nichts dazuschreiben. Absenden.
+3. Kommt Text statt Bild: technischer Fehlschlag, neuer Chat, gleiche Zeile (Dokument 16, Abschnitt 7.2).
+4. Nur das erste Bild zählt. Prüfen mit KL-1 bis KL-10 und den Prüfpunkten des Eintrags. Besonders: genaue Anzahl der Gegenstände, keine Schrift oder Zeichen, Mechanik wie im Eintrag „Bauteil-Anatomie“, richtiges Format, bei Hero-Bildern freie dunkle Textzone.
+5. Bestanden: „In Originalgröße herunterladen“, Protokollzeile mit bemerkung „json“. Ausschuss: nicht herunterladen, Grund ins Protokoll, neuer Versuch in neuem Chat. Nach dem dritten Ausschuss „[CHROME] <Auftrags-ID> · blockiert · <Grund>“ an CODE und weiter mit dem nächsten Auftrag. Nie im Chat nachbessern lassen.
+6. Mindestens 60 Sekunden zwischen zwei Absendungen, ein Auftrag und ein Tab zur Zeit.
+
+Zeitplan um die Nutzungsgrenzen (Dokument 16, Abschnitt 5 und 7):
+- Vor jedem Los und nach jeder Pro-Wiederholung den Nutzungsstand ablesen und ins Blatt Konten schreiben. Bilder je Fenster nach der Formel aus Dokument 16 (N = abrunden((80 − Startstand) / v)).
+- Bei 80 % Nutzung, Limit-Meldung oder „Lite“ ruht das Konto bis zur angezeigten Erneuerung; Uhrzeit ins Blatt Konten. Dann mit dem nächsten freigegebenen Konto weiter (nach der Antwort aus Schritt 0).
+- Ruhen alle Konten: „[CHROME] JSON-PAUSE · blockiert · alle Konten ruhen, früheste Erneuerung <Uhrzeit> bei <Konto>, nächster Auftrag <ID>“ an CODE und den Nutzer. Der Nutzer startet dich zu dieser Zeit mit „weiter“; du setzt beim genannten Auftrag fort.
+- Das Limit reizt du nie absichtlich aus; das Wochenlimit meldest du sofort.
+
+Meldungen: nach jedem Los „[CHROME] <Los>-JSON · erledigt · bestanden <Zahl>, Ausschuss <Zahl>, blockiert <Liste>“ an CODE, dann Übergabe nach C4 (Dateiname <Auftrags-ID oder DE-Kennung>-v<Versuch>.png). Kein Bild wird bearbeitet, beschnitten oder gefiltert; das macht CODE. Nichts in ein öffentliches Repository hochladen.
+
+Erster Schritt: gemini-json/00-START.md lesen, dann Schritt 0.
+```
+
