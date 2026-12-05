@@ -240,3 +240,27 @@ Voraussetzung: Dieser Stand ist auf `main` (Orchestrator). `scripts/schaufenster
    - Abschnitte 2 bis 5 in `docs/LIVEGANG.md` vervollständigen.
    - Dann `scripts/schaufenster.json` auf `"aktiv": false` stellen (Commit auf `main`) oder in Vercel `SM24_SCHAUFENSTER=0` setzen.
    - Neu deployen. Ab dann gilt die volle Pflichtprüfung, mit `NEXT_PUBLIC_SITE_URL` als Pflicht.
+
+## Nachtrag 05.12.2026: Erster Build mit Neon, Dauer und Domainrichtung
+
+**Messung der Dauer.** Die Vercel-Builds laufen vermutlich nicht in Frankfurt, die Neon-Datenbank schon. Deshalb wurde lokal über einen TCP-Proxy mit 45 ms je Richtung gemessen (90 ms Umlaufzeit, etwa Washington–Frankfurt), auf einer frischen Datenbank mit dem Stand von `main` (a5127f8, Code unverändert bis 71bec32):
+
+| Schritt | Dauer |
+|---|---|
+| Migrationen (frisch) | 36 s |
+| Seed (frisch), davon Fahrzeugreihen 2.914 einzeln angelegt | 1.293 s (≈ 21,5 min), davon ≈ 18,8 min |
+| Rest des Builds auf der geseedeten Datenbank: Migrationen und Seed als Abgleich, Zugang, Livegang-Prüfung, `next build` (206 Seiten) | 146 s |
+
+Der erste Build braucht damit etwa 25 Minuten plus die Installation bei Vercel. Das liegt unter der Grenze von 45 Minuten, und alle späteren Builds sind schnell.
+
+Die Produktionsprüfung „Datenbankverbindung wäre unverschlüsselt“ greift lokal, weil die Testdatenbank kein SSL hat. Gemessen wurde deshalb ohne Produktionsmodus, mit denselben Schritten. Die URLs von Neon enthalten `sslmode=require` und bestehen die Prüfung.
+
+**Abbruch wegen Zeitüberschreitung.** Nach einem Abbruch macht der Seed beim nächsten Redeploy weiter. Für die Fahrzeugreihen gibt es keinen Eintrag im Schnappschuss `content/startwerte/2026-10-25/`. Bei einem Wiederanlauf gelten deshalb nur die schon vorhandenen Reihen als bekannt, die fehlenden werden angelegt (`bekannteSchluessel` in `src/payload/seed.ts`).
+
+**Domainrichtung.** `schluesselmacher24.de` leitet per 308 auf `www` um. `VERCEL_PROJECT_PRODUCTION_URL` ist laut Vercel die kürzeste eigene Domain, also die Adresse ohne `www`. Das Canonical der Live-Seite zeigt ebenfalls `https://schluesselmacher24.de`.
+
+Geprüft im Quelltext von Payload 3.92.1:
+- Anmeldung und Token-Erneuerung rufen relative Adressen auf (`LoginForm`, `providers/Auth`). Die Anmeldung unter `www` geht also.
+- Endgültig löschen, Wiederherstellen und „Veröffentlichung zurücknehmen“ nutzen `formatAdminURL` mit `serverURL` und damit die Adresse ohne `www`. Daran scheitern sie unter `www` wegen `connect-src 'self'`.
+
+Abhilfe ohne Codeänderung: die Domainrichtung festlegen, wie in `docs/LIVEGANG.md` (Vorschau mit Verwaltung, Schritt 4) und im Chrome-Prompt A1 beschrieben.
