@@ -1,4 +1,4 @@
-# QUELLEN · Datenquellen, Lizenzen und Lücken (Stand 2026-11-03)
+# QUELLEN · Datenquellen, Lizenzen und Lücken (Stand 2026-12-05)
 
 Für jede Quelle: Zweck · Inhalt · Lizenz und Nutzung · Stand · Abruf · Ablage · Lücken. Vertrauliche oder große Rohdateien liegen in `_werkstatt/ausbau/daten/` (nie committet); ins Projekt gelangen nur abgeleitete, lizenzkonforme Auszüge mit Quellenvermerk.
 
@@ -21,11 +21,27 @@ Für jede Quelle: Zweck · Inhalt · Lizenz und Nutzung · Stand · Abruf · Abl
 - Ablage: `_werkstatt/ausbau/daten/kba/fz2_2026.xlsx` (nicht committet). Übernahme mit `node scripts/fahrzeuge-import-fz2.mjs [--trocken] [--liste]` direkt aus der xlsx-Datei (Bordmittel von Node, keine abgeleitete CSV).
 - Lücken: kein Baujahr, keine Generation; Handelsnamen auf 25 Zeichen gekürzt; die Sammelzeilen „SONSTIGE/NICHT GETYPT“ in FZ 2.6 (79 Zeilen, 1.438.872 Krafträder) nennen kein Modell; keine E-Scooter, Mofas mit Versicherungskennzeichen, Seniorenmobile und Fahrräder.
 
-### Wikidata · Automodelle mit Hersteller und Bauzeitraum
-- Zweck: Bauzeiträume je Generation, wo vorhanden.
-- Lizenz: strukturierte Daten CC0.
-- Abruf: Einzelseiten möglich; der SPARQL-Endpunkt ist per robots.txt für automatisierte Abrufe gesperrt („Disallow: /sparql“). Daher kein automatischer Massenabruf in diesem Lauf. Optional: Ein Mensch führt die vorbereitete Abfrage (erhebung/E1-fahrzeugquellen.md Abschnitt 2) im Browser aus und legt das CSV in `eingang` (MENSCHEN.md).
-- Lücken: Datumsfelder uneinheitlich (P571/P580, P2669/P582), Hersteller teils Konzern.
+### KBA FZ 2.2 · Motorisierungen je Modellreihe (FA-FAHRZEUGDB, A-089)
+- Zweck: genaue Fahrzeugauswahl nach Marke, Modell, Generation, Baujahr und Motorisierung (Leistung, Kraftstoff, Allrad, Cabriolet, Typschlüsselnummer).
+- Inhalt: dieselbe Datei wie oben (FZ 2, Stand 1.1.2026, SHA-256 8dc0b15c…). Blatt FZ 2.2, Spalten Hersteller, Handelsname, Typ-Schl.-Nr. (die ersten drei Zeichen von Feld 2.2 des Fahrzeugscheins), kW, Kraftstoffart, Allrad, Aufbauart, Insgesamt. 16.524 Typzeilen; 15.348 Motorisierungen in 966 Reihen des Katalogs, zusammen 46,68 Mio. von 49,49 Mio. Pkw.
+- Kürzel: Die Datei erklärt die Kraftstoffkürzel nicht, das Methodenpapier des KBA war nicht abrufbar (404). Belegt durch Handelsnamen derselben Datei: E bei „e-tron“, „ELECTRIC“ und Tesla, H bei „TFSIe“ und „hybrid“, G bei „g-tron“, G/B bei bivalenten Gasfahrzeugen; S als „Sonstige“, leer als „ohne Angabe“. Allrad „A“, Aufbauart „C“ = Cabriolet (Kopfzeile der Datei). Ein unbekanntes Kürzel bricht den Import ab.
+- Übernahme: `node scripts/fahrzeuge-varianten-import.mjs [--trocken] [--liste]` → `content/fahrzeugvarianten.json` (481 KB, 144 KB gzip; je Reihe Handelsnamen und Varianten [TSN, kW, Kraftstoff, Allrad, Cabriolet, Bestand, Handelsname]).
+- Lücken: kein Baujahr je Typschlüssel; die TSN ist nur zusammen mit der HSN eindeutig, die FZ 2.2 nicht nennt (deshalb nur als Filter innerhalb einer Reihe); Zeilen ohne sichere Marke oder Reihe (mehrmarkige Konzerne, Sammelnamen) bleiben ohne Motorisierung und werden mit `--liste` genannt.
+
+### KBA FZ 10 · Neuzulassungen von Pkw nach Marken und Modellreihen (FA-FAHRZEUGDB, A-089)
+- Zweck: Marken und Modellreihen, die nach dem Stichtag 1.1.2026 neu auf den Markt kamen und deshalb in FZ 12 und FZ 2 fehlen (Chery, Deepal, Denza, Dongfeng, Fisker, Geely, Jaecoo, Lucid, Maxus, NIO, Omoda, Rolls-Royce, Togg, VinFast, Zeekr und neue Reihen bekannter Marken).
+- Inhalt: Berichtszeitraum Oktober 2026, veröffentlicht 6. November 2026, Blatt FZ 10.1 (Marke, Modellreihe, Neuzulassungen im Monat und Januar bis Oktober). 483 Zeilen; übernommen 73 neue Reihen. „SONSTIGE“ (48 Zeilen) und Lkw-Baureihen in der Pkw-Statistik (DAF XF, Iveco Eurocargo und Stralis, MAN TGL bis TGX, Mercedes Actros, Arocs, Atego, Unimog, Volvo FH) bleiben draußen.
+- Lizenz: Blatt „Impressum“ wörtlich „© Kraftfahrt-Bundesamt, Flensburg“ und „Datenlizenz Deutschland - Namensnennung - Version 2.0“. Quellenvermerk je Zeile: „Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0“.
+- Abruf: https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_10.xlsx?__blob=publicationFile&v=3 (2026-12-05; ohne den Zusatz liefert der Server eine HTML-Seite), SHA-256 2c39559bcd928cefb27204e1d20d689da58c3a5c8154bb71856ffdaebcc7bff0, 189.631 Byte.
+- Ablage: `_werkstatt/ausbau/daten/kba/fz10_2026_10.xlsx` (nicht committet). Übernahme mit `node scripts/fahrzeuge-import-fz10.mjs [--trocken] [--liste]` nach FZ 12 und FZ 2; ein FZ-12- oder FZ-2-Lauf behält die FZ-10-Zeilen.
+- Lücken: Neuzulassungen sind kein Bestand (die Zeilen tragen keinen); keine Motorisierungen, kein Baujahr; Marken mit nur „SONSTIGE“ (JAC) fehlen.
+
+### Wikidata · Generationen mit Bauzeitraum (FA-FAHRZEUGDB, A-089)
+- Zweck: Generationen je Modellreihe („Golf VII“, „Passat B8“, „Corsa F“, „Baureihe 205“) mit Bauzeitraum, wo Wikidata ihn nennt.
+- Lizenz: strukturierte Daten CC0 1.0; je Generation steht die Kennung des Eintrags als Quelle („Wikidata Q…, CC0 1.0 (Abruf 5.12.2026)“).
+- Abruf: Der Endpunkt query.wikidata.org sperrt `/sparql` per robots.txt. Genutzt wurde der öffentliche Wikidata-Spiegel der Universität Freiburg (QLever, https://qlever.dev/api/wikidata; robots.txt ohne Sperre, geprüft 2026-12-05), fünf Abfragen mit 15 Sekunden Abstand (`node scripts/fahrzeuge-wikidata-import.mjs --abruf`, Abfragen im Skript). Rohdaten `_werkstatt/ausbau/daten/wikidata/a.tsv` bis `e.tsv` (nicht committet), SHA-256 a 9942177f…, b 0be19381…, c 3cfa7710…, d 43135c1e…, e 600f1994….
+- Übernahme: `node scripts/fahrzeuge-wikidata-import.mjs [--trocken] [--liste]`: 13.883 Automodelle; 602 Generationen für 208 Reihen, 119 davon mit Baujahr. Nur als Generation, was die Bezeichnung so ausweist und belegt ist (Teil der Modellreihe, Folge aus Vorgänger und Nachfolger, starke Angabe wie Generationswort, Jahr, Code in Klammern); römische Zählung allein nur mit Bauzeit oder in einer Folge. Verworfen: 926 Kandidaten (Ausstattungen, Aufbauten, Rennwagen, Konzepte, eigene Modelle wie „Bronco II“, „Seal 06“, „C4 Picasso“).
+- Lücken: Bauzeiträume nur für rund ein Fünftel der Generationen; viele Reihen ohne Generation (dann wählt der Kunde nur das Baujahr); Datumsfelder uneinheitlich (P571/P580, P2669/P582); Marken als Datensatz zu uneinheitlich, deshalb nicht übernommen.
 
 ### EEA · CO2-Monitoring Neuzulassungen 2010 bis 2025
 - Zweck: Kontrolle von Modellnamen und Zulassungsjahren (kein Bestand, kein Baujahr).
