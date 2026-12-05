@@ -170,12 +170,13 @@ describe('Objektseiten auf der Hauptseite (B28-OBJEKT-02)', () => {
     }
   });
 
-  it('nummeriert die Abschnitte fortlaufend: Bausteine, Systeme, Beispiel, Entscheidungshilfe, Ablauf, Fragen, Weiterlesen', () => {
+  it('ordnet die Abschnitte fortlaufend: Bausteine, Systeme, Beispiel, Entscheidungshilfe, Ablauf, Fragen, Weiterlesen', () => {
     const titel = ['Elf Bausteine', 'Elektronische Systeme im Überblick', 'Büro mit Haustür, Garage und mehreren Räumen', 'Mechanisch, elektronisch oder beides', 'Vom Bedarf zum Angebot', 'Häufige Fragen zu elektronischen Zutrittslösungen', 'Passende Bereiche'];
-    titel.forEach((t, index) => {
-      const nummer = String(index + 1).padStart(2, '0');
-      expect(html, t).toMatch(new RegExp(`>${nummer}<(?:(?!>0\\d<)[\\s\\S])*${t}`));
-    });
+    // Sektionsköpfe ohne Nummer (Dokument 07, Abschnitt 17): Die H2 der Seite folgen genau in dieser Reihenfolge aufeinander.
+    const h2 = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+    const start = h2.findIndex((t) => t.startsWith(titel[0]));
+    expect(start, h2.join(' | ')).toBeGreaterThanOrEqual(0);
+    titel.forEach((t, index) => expect(h2[start + index], t).toMatch(new RegExp(`^${t}`)));
   });
 
   it('Strukturdaten: jede Frage der FAQ steht sichtbar auf der Seite', () => {

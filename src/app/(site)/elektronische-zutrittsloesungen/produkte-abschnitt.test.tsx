@@ -59,13 +59,20 @@ beforeEach(() => {
   artikel = [];
 });
 
+/** Texte aller H2 der Seite in ihrer Reihenfolge (Sektionsköpfe ohne Nummer, Dokument 07, Abschnitt 17). */
+const ueberschriften = (html: string) => [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+
 describe('Elektronische Zutrittslösungen: Produkte mit Preisen', () => {
-  it('ohne veröffentlichte Artikel kein Abschnitt; die Nummern bleiben', async () => {
+  it('ohne veröffentlichte Artikel kein Abschnitt; die Bausteine bleiben der erste Abschnitt', async () => {
     artikel = [{ ...LESER, categoryId: 'tuergarnituren' }];
     const html = renderToStaticMarkup(await Seite());
     expect(html).not.toContain('Produkte mit Preisen');
     expect(html).not.toContain('id="produkte"');
-    expect(html).toMatch(/>01<[\s\S]*Elf Bausteine/);
+    // Die Bausteine sind der erste Abschnitt nach dem Einstieg: Davor steht kein Produktabschnitt.
+    const h2 = ueberschriften(html);
+    const bausteine = h2.findIndex((t) => t.startsWith('Elf Bausteine'));
+    expect(bausteine, h2.join(' | ')).toBeGreaterThan(0);
+    expect(h2[bausteine - 1]).not.toMatch(/^Produkte mit Preisen/);
   });
 
   it('mit Artikeln: Abschnitt vor den Bausteinen, Preis, Verweis auf Artikel und Kategorie, Projekte bleiben Anfrage', async () => {
@@ -79,8 +86,11 @@ describe('Elektronische Zutrittslösungen: Produkte mit Preisen', () => {
     expect(html).toContain('199,00');
     expect(html).toContain('href="/artikel/kategorie/elektronische-zutrittsloesungen"');
     expect(html).toContain('keinen Gesamtpreis vorab');
-    // Die folgenden Abschnitte rücken um eins nach.
-    expect(html).toMatch(/>02<[\s\S]*Elf Bausteine/);
+    // Die folgenden Abschnitte rücken um eins nach: Produkte ist der erste, die Bausteine der zweite Abschnitt.
+    const h2 = ueberschriften(html);
+    const bausteine = h2.findIndex((t) => t.startsWith('Elf Bausteine'));
+    expect(bausteine, h2.join(' | ')).toBeGreaterThan(0);
+    expect(h2[bausteine - 1]).toMatch(/^Produkte mit Preisen/);
     // Der Weg für Projekte bleibt die Anfrage.
     expect(html).toContain('href="/elektronische-zutrittsloesungen/konfigurator"');
   });

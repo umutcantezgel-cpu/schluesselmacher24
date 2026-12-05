@@ -8,7 +8,9 @@ export interface Crumb {
   label: string;
 }
 
-const linkKlasse = 'inline-flex min-h-6 items-center transition-colors duration-quick hover:text-accent hover:underline';
+/** Link in den Brotkrumen: Trefferfläche 44 px, Hover unterstrichen und dunkler (Dokument 07, Abschnitt 23). */
+const linkKlasse =
+  'inline-flex min-h-[44px] items-center text-foreground-muted underline-offset-[3px] transition-colors duration-quick hover:text-foreground hover:underline';
 
 /**
  * Brotkrumen. Die Links laden nicht beim Erscheinen vor, sondern erst nach dem großen Moment
@@ -18,7 +20,7 @@ export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?
   const ziele = ['/', ...crumbs.slice(0, -1).map((crumb) => crumb.href)];
   return (
     <nav aria-label="Brotkrumennavigation" className={cn('min-w-0', className)}>
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-small text-foreground-subtle">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 py-4 text-small text-foreground-muted">
         <li>
           {/* „Startseite“ statt „Start“: Lighthouse wertet „Start“ als nichtssagenden Linktext (E5-PRUEFER-02) */}
           <Link href="/" prefetch={false} className={linkKlasse}>
@@ -29,9 +31,9 @@ export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?
           const isLast = index === crumbs.length - 1;
           return (
             <li key={crumb.href} className="flex items-center gap-1.5">
-              <GlyphWinkelRechts size={14} className="shrink-0" />
+              <GlyphWinkelRechts size={16} className="shrink-0 text-foreground-subtle" aria-hidden="true" />
               {isLast ? (
-                <span className="font-semibold text-foreground-muted" aria-current="page">
+                <span className="font-semibold text-foreground" aria-current="page">
                   {crumb.label}
                 </span>
               ) : (

@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { BewegungSchalter } from '@/components/layout/bewegung-schalter';
-import { Profillinie } from '@/components/visual/profillinie';
+import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 import { getRubriken, getSettings } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { FOOTER_CONTENT, FOOTER_LEGAL, NAV_AREAS, WIDERRUF_BUTTON, type NavLink } from '@/lib/navigation';
@@ -24,17 +25,35 @@ const FOOTER_PARTNER: NavLink[] = [
   { href: '/partner-werden/kooperation', label: 'Kooperation für Betriebe' },
 ];
 
-/** Feldbeschriftung im Schriftfeld (Mono, Großbuchstaben). */
-function Feldtitel({ children }: { children: string }) {
-  return <p className="mb-3 font-mono text-caption uppercase tracking-label text-foreground-muted">{children}</p>;
-}
+/** Spaltentitel: 15 / 22 px, 700, normale Schreibung (Dokument 07, Abschnitt 24). */
+const titelKlasse = 'mb-3 text-small font-bold text-foreground';
 
+/** Link im Fuß: 15 / 22 px, Zeile 32 px am Desktop, 44 px am Telefon; Hover unterstrichen. */
 const linkKlasse =
-  'inline-flex min-h-touch items-center text-small text-foreground-muted transition-colors duration-quick hover:text-accent md:min-h-0 md:py-1';
+  'inline-flex min-h-touch items-center text-small text-foreground-muted underline-offset-[3px] transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8';
 
 /**
- * Fußbereich als Schriftfeld einer Werkstattzeichnung (KERN K-001): Felder mit
- * Haarlinien, Beschriftung in Mono, darüber die Profillinie als Abschluss.
+ * Spalte des Fußes. Ab 768 px stehen alle Spalten offen; am Telefon sind die Spalten als
+ * Akkordeon (`details`/`summary`) bedienbar, ohne JavaScript.
+ */
+function FussSpalte({ titel, nav, children }: { titel: string; nav: string; children: ReactNode }) {
+  return (
+    <nav aria-label={nav} className="border-b border-border pb-6 md:border-0 md:pb-0">
+      <details open className="group">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-small font-bold text-foreground marker:content-none [&::-webkit-details-marker]:hidden md:min-h-0 md:cursor-default">
+          <span>{titel}</span>
+          <GlyphWinkelUnten size={20} className="shrink-0 md:hidden" />
+        </summary>
+        <div className="mt-2 md:mt-3">{children}</div>
+      </details>
+    </nav>
+  );
+}
+
+/**
+ * Fußbereich: helle Fläche ohne Profillinie. Vier Spalten (Werkstatt und Kontakt, Leistungen,
+ * Service, Rechtliches) mit 24 px Abstand, darunter eine Zeile mit ©, Bewegungsschalter und dem
+ * Hinweis zu Umsatzsteuer und Versandkosten.
  */
 export async function SiteFooter() {
   // Der Fuß steht im Root-Layout jeder Seite: Ist die Datenbank kurz nicht
@@ -65,14 +84,10 @@ export async function SiteFooter() {
 
   return (
     <footer className="bg-surface-sunken pb-safe-nav">
-      <div className="shell pt-section-tight">
-        <Profillinie text="SCHLÜSSELMACHER24" groesse="gross" voll ruhig className="text-border-strong" />
-      </div>
-
-      <div className="shell pb-section-tight">
-        <div className="grid border-b border-border md:grid-cols-2 lg:grid-cols-12">
-          {/* Marke und Anschrift */}
-          <div className="border-b border-border py-8 md:border-r md:pr-8 lg:col-span-4 lg:border-b-0">
+      <div className="shell pb-8 pt-14">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {/* Werkstatt und Kontakt: Marke, Anschrift, Telefon, Erreichbarkeit im Wortlaut */}
+          <div className="border-b border-border pb-6 md:border-0 md:pb-0">
             <p className="flex items-baseline gap-1.5">
               <span className="font-display text-wortmarke font-bold tracking-tight text-foreground">SCHLÜSSELMACHER</span>
               <span className="font-display text-wortmarke font-bold tracking-tight text-accent">24</span>
@@ -105,19 +120,19 @@ export async function SiteFooter() {
                       {telefonHref ? (
                         <a
                           href={telefonHref}
-                          className="font-mono tabular-nums transition-colors duration-quick hover:text-accent"
+                          className="inline-flex min-h-touch items-center tabular-nums transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8"
                         >
                           {kontaktDaten.telefon}
                         </a>
                       ) : (
-                        <span className="font-mono tabular-nums">{kontaktDaten.telefon}</span>
+                        <span className="tabular-nums">{kontaktDaten.telefon}</span>
                       )}
                     </span>
                   )}
                   {kontaktDaten.email && (
                     <a
                       href={`mailto:${kontaktDaten.email}`}
-                      className="block transition-colors duration-quick hover:text-accent"
+                      className="inline-flex min-h-touch items-center transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8"
                     >
                       {kontaktDaten.email}
                     </a>
@@ -125,7 +140,7 @@ export async function SiteFooter() {
                 </address>
                 {werkstatt && (
                   <div className="mt-6">
-                    <Feldtitel>{werkstatt.label}</Feldtitel>
+                    <p className={titelKlasse}>{werkstatt.label}</p>
                     <address className="text-small not-italic text-foreground-muted">
                       {werkstatt.street}
                       <br />
@@ -135,12 +150,15 @@ export async function SiteFooter() {
                 )}
               </>
             )}
+
+            <div className="mt-6">
+              <p className={titelKlasse}>Erreichbarkeit</p>
+              <Erreichbarkeit angabe={erreichbarkeit(settings)} className="max-w-md" />
+            </div>
           </div>
 
-          {/* Bereiche und Erreichbarkeit */}
-          <div className="border-b border-border py-8 md:pl-8 lg:col-span-5 lg:border-b-0 lg:border-r lg:pr-8">
-            <Feldtitel>Leistungen</Feldtitel>
-            <ul className="grid grid-cols-2 gap-x-6">
+          <FussSpalte titel="Leistungen" nav="Leistungen">
+            <ul>
               {[...leistungen, ...FOOTER_SHOP].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkKlasse}>
@@ -149,52 +167,42 @@ export async function SiteFooter() {
                 </li>
               ))}
             </ul>
+          </FussSpalte>
 
-            <div className="mt-8">
-              <Feldtitel>Erreichbarkeit</Feldtitel>
-              <Erreichbarkeit angabe={erreichbarkeit(settings)} className="max-w-md" />
-            </div>
-          </div>
+          <FussSpalte titel="Service" nav="Service">
+            <ul>
+              {[...FOOTER_CONTENT, ...FOOTER_PARTNER].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkKlasse}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FussSpalte>
 
-          {/* Service und Rechtliches */}
-          <div className="grid grid-cols-2 gap-6 py-8 md:col-span-2 lg:col-span-3 lg:grid-cols-1 lg:pl-8">
-            <div>
-              <Feldtitel>Service</Feldtitel>
-              <ul>
-                {[...FOOTER_CONTENT, ...FOOTER_PARTNER].map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={linkKlasse}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <Feldtitel>Rechtliches</Feldtitel>
-              <ul>
-                {FOOTER_LEGAL.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={
-                        // Widerrufsbutton gut sichtbar hervorgehoben (Pflicht seit 19.06.2026)
-                        link.href === WIDERRUF_BUTTON.href
-                          ? `${linkKlasse} font-semibold text-foreground underline decoration-border-strong underline-offset-2`
-                          : linkKlasse
-                      }
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <FussSpalte titel="Rechtliches" nav="Rechtliches">
+            <ul>
+              {FOOTER_LEGAL.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={
+                      // Widerrufsbutton gut sichtbar hervorgehoben (Pflicht seit 19.06.2026)
+                      link.href === WIDERRUF_BUTTON.href
+                        ? `${linkKlasse} font-semibold text-foreground underline decoration-border-strong underline-offset-2`
+                        : linkKlasse
+                    }
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FussSpalte>
         </div>
 
-        <div className="flex flex-col gap-2 pt-6 font-mono text-caption text-foreground-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-small text-foreground-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {jahrInBerlin()} SCHLÜSSELMACHER24</p>
           <BewegungSchalter className="-ml-2 self-start sm:order-last sm:ml-0 sm:self-auto" />
           <p>Preise inklusive gesetzlicher Umsatzsteuer, zuzüglich Versandkosten.</p>

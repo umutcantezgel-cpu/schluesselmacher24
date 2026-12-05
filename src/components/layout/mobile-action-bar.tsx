@@ -64,7 +64,7 @@ export function MobileActionBar({ telefonHref }: { telefonHref?: string | null }
                 prefetch={false}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'relative flex min-h-touch-lg flex-col items-center justify-center gap-1 px-1 py-2 text-center text-caption font-semibold leading-tight transition-colors duration-quick',
+                  'relative flex min-h-touch-lg flex-col items-center justify-center gap-1 px-1 py-2 text-center font-sans text-caption font-semibold normal-case leading-tight tracking-normal transition-colors duration-quick',
                   active ? 'text-accent' : 'text-foreground-muted',
                 )}
               >
@@ -86,7 +86,7 @@ export function MobileActionBar({ telefonHref }: { telefonHref?: string | null }
           <li className="flex-auto">
             <a
               href={telefonHref}
-              className="relative flex min-h-touch-lg flex-col items-center justify-center gap-1 px-1 py-2 text-center text-caption font-semibold leading-tight text-foreground-muted transition-colors duration-quick"
+              className="relative flex min-h-touch-lg flex-col items-center justify-center gap-1 px-1 py-2 text-center font-sans text-caption font-semibold normal-case leading-tight tracking-normal text-foreground-muted transition-colors duration-quick"
             >
               <GlyphTelefon size={20} />
               Anrufen

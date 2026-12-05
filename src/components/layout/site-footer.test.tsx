@@ -22,7 +22,7 @@ vi.mock('@/lib/data', async () => {
 
 const { SiteFooter } = await import('./site-footer');
 const { defaults } = await import('@/lib/data/defaults');
-const { NAV_AREAS } = await import('@/lib/navigation');
+const { NAV_AREAS, WIDERRUF_BUTTON } = await import('@/lib/navigation');
 
 describe('SiteFooter', () => {
   it('fällt bei einem Datenbankfehler auf die Standardwerte zurück', async () => {
@@ -76,6 +76,24 @@ describe('SiteFooter', () => {
     for (const r of defaults.rubriken().filter((x) => x.status === 'live')) expect(html).toContain(`href="${r.ziel}"`);
     for (const area of NAV_AREAS) expect(html).toContain(`href="${area.href}"`);
     for (const r of defaults.rubriken().filter((x) => x.status !== 'live')) expect(html).not.toContain(`href="${r.ziel}"`);
+  });
+
+  it('zeigt den hellen Fuß ohne Profillinie, Mono und Versalien; Spalten sind Navigationen (Dokument 07, Abschnitt 24)', async () => {
+    zustand.fehler = false;
+    const html = renderToStaticMarkup(await SiteFooter());
+    expect(html).toContain('<footer class="bg-surface-sunken pb-safe-nav">');
+    expect(html).not.toMatch(/font-mono|uppercase|tracking-label/);
+    for (const nav of ['Leistungen', 'Service', 'Rechtliches']) expect(html).toContain(`aria-label="${nav}"`);
+    expect(html).toContain('<span class="font-display text-wortmarke font-bold tracking-tight text-foreground">SCHLÜSSELMACHER</span>');
+    expect(html).toContain('<span class="font-display text-wortmarke font-bold tracking-tight text-accent">24</span>');
+  });
+
+  it('hebt den Widerrufsbutton im Wortlaut und Ziel hervor (Pflicht)', async () => {
+    zustand.fehler = false;
+    const html = renderToStaticMarkup(await SiteFooter());
+    expect(html).toContain(`href="${WIDERRUF_BUTTON.href}"`);
+    expect(html).toContain('>Vertrag widerrufen<');
+    expect(html).toContain('font-semibold text-foreground underline');
   });
 
   it('trägt Service und Termin, seit der Verweis unter „Mehr“ fehlt (FA-QA-04A)', async () => {

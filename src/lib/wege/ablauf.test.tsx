@@ -81,11 +81,12 @@ describe('Ablauf je Rubrik aus den Daten (G-10, G-11, E6-OPUS-01)', () => {
     expect(html.match(/<h3 /g)).toHaveLength(foto.ablauf.length);
   });
 
-  it('setzt den Abschnitt mit „So läuft Ihr Auftrag ab“ und lässt ihn ohne Schritte weg', () => {
+  it('setzt den Ablauf-Abschnitt mit eigener Überschrift und lässt ihn ohne Schritte weg', () => {
     const code = rubrik('schluessel-nach-code');
     const html = renderToStaticMarkup(<RubrikAblaufAbschnitt rubrik={code} nummer="03" titel="Vom Code zum fertigen Schlüssel" />);
-    expect(html).toContain('So läuft Ihr Auftrag ab');
-    expect(html).toContain('Vom Code zum fertigen Schlüssel');
+    // Sektionskopf ohne Kicker und ohne Nummer (Dokument 07, Abschnitt 17): Die H2 benennt den Abschnitt.
+    expect(html).toMatch(new RegExp(`<h2[^>]*\\bid="ablauf-${code.id}-titel"[^>]*>Vom Code zum fertigen Schlüssel</h2>`));
+    expect(html).not.toContain('>03<');
     expect(html).toContain(`aria-labelledby="ablauf-${code.id}-titel"`);
     expect(html).toContain(`data-ablauf="${code.id}"`);
     expect(renderToStaticMarkup(<RubrikAblaufAbschnitt rubrik={null} titel="x" />)).toBe('');
