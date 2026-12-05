@@ -94,7 +94,8 @@ Reihenfolge: **1 Postfach → 2 Supabase → 3 Resend → 4 Stripe (Testmodus) �
    - Region → `STORAGE_REGION` (`eu-central-1`)
    - **New access key** → `STORAGE_ACCESS_KEY` und `STORAGE_SECRET_KEY`
    - `STORAGE_BUCKET=sm24-dateien`
-6. Tabellen müssen nicht von Hand angelegt werden, das erledigt der erste Produktions-Build über die Migrationen.
+6. **Vor dem ersten Build mit Datenbank: Project Settings → Data API → Daten-API ausschalten** (gibt es den Schalter nicht: unter „Exposed schemas“ alle Schemata entfernen). Die Seite nutzt die Daten-API von Supabase nicht; ihre Tabellen sollen nur über das eigene Backend erreichbar sein. Dazu **Authentication → Sign In / Providers → „Allow new users to sign up“ aus**, die Seite nutzt Supabase Auth nicht.
+7. Tabellen müssen nicht von Hand angelegt werden, das erledigt der erste Produktions-Build über die Migrationen.
 
 ## 3. Resend: E-Mail-Versand
 
