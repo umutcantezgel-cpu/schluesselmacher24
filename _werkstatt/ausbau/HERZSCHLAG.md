@@ -1,7 +1,7 @@
 # HERZSCHLAG
-Zeit: 2026-12-05 12:58 MEZ
+Zeit: 2026-12-05 13:22 MEZ
 Sitzung: 5e517e4d
-Zustand: WARTET AUF MENSCHEN (Supabase Pro, Variablen und Dienste in den Konten durch den Nutzer mit Claude in Chrome; die Vercel-Anbindung dieser Sitzung sieht nur das Team „Coday's projects“, nicht das Team des Projekts; dann Redeploy und „Datenbank steht“). Weckruf einmal täglich (06.12. 10:43 MEZ), solange nur gewartet wird; zwischen 02.12. und 05.12. lief keiner (Arbeitsprozess neu gestartet).
-Etappe und Welle: Livegang 11 erledigt (A-088); Chrome-Prompt auf Anweisung des Nutzers umgestellt: Supabase Pro direkt, heute alles einrichten und prüfen (Phase 0, A, B, C mit Testfenster), Start erst nach Freigabe des Inhabers (Teil 6); dazu ein privates Kontextdokument; erster Build gemessen (≈ 25 min). Der Inhaber ist ein Mann: „Inhaberin“ in Anleitungen und MENSCHEN durch „Inhaber“ ersetzt. Wartet auf den Nutzer (Termin beim Schlüsseldienst) und auf den Inhaber (WhatsApp vom 29.11. versendet; MA-64 bis MA-70).
-Letzter grüner Commit: 5883002 (Code); main = a5127f8 (Livegang 11: Vorschau mit Verwaltung bereit, öffentlich geprüft)
+Zustand: ÜBERGABE. Der Nutzer arbeitet ab jetzt in einer Sitzung eines anderen Kontos weiter (dort mit Vercel und weiteren Diensten über MCP verbunden). Stand auf main gebracht (Anweisung des Nutzers „Push … auf Main“, 05.12.2026). Offen bleibt WARTET AUF MENSCHEN: Supabase Pro, Variablen und Dienste nach `_werkstatt/ausbau/CHROME-PROMPT.md` (Phase 0, A, B, C mit Testfenster), Start erst nach Freigabe des Inhabers (Teil 6).
+Etappe und Welle: Livegang 11 erledigt (A-088); Chrome-Prompt auf Supabase Pro und Fertigstellung ohne Start umgestellt; erster Build gemessen (≈ 25 min); „Inhaber“ statt „Inhaberin“. Hinweise für die neue Sitzung: Startritual nach CLAUDE.md und LEITSTAND; private Unterlagen (Briefing, Kontextdokument) liegen nicht im Repo; in Phase 0 gilt die eigene Sitzungsadresse der neuen Sitzung.
+Letzter grüner Commit: 5883002 (Code); main = Stand dieses Commits (nur Anleitungen und Werkstatt seit a5127f8, Schaufenster weiter aktiv)
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
