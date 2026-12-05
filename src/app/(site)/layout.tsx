@@ -3,15 +3,17 @@ import type { ReactNode } from 'react';
 
 import { schriftKlassen } from '@/fonts/schriften';
 import { STARTSKRIPT } from '@/lib/bewegung';
+import { Topbar } from '@/components/layout/topbar';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { MobileActionBar } from '@/components/layout/mobile-action-bar';
 import { EinwilligungHinweis } from '@/components/statistik/einwilligung-hinweis';
 import { GoogleAnalytics } from '@/components/statistik/google-analytics';
-import { FachIcon } from '@/components/visual/fach-icon';
 import { JsonLd, localBusinessSchema } from '@/components/seo/json-ld';
+import { WarenkorbSchublade } from '@/components/warenkorb/warenkorb-schublade';
 import { getRubriken, getSettings } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
+import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { navigationsGruppen } from '@/lib/navigation';
 import { kontakt } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
@@ -76,12 +78,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     getSettings().catch(() => defaults.settings()),
   ]);
   const gruppen = navigationsGruppen(rubriken);
-  // Fach-Icons auf dem Server gezeichnet: Der Kopf ist eine Client-Komponente, so bleibt der Icon-Code aus dem Bündel.
-  const rubrikIcons = Object.fromEntries(
-    gruppen.flatMap((g) => g.rubriken).map((r) => [r.id, <FachIcon key={r.id} name={r.icon} size={28} />]),
-  );
   const nummer = kontakt(settings.company).telefon;
   const telefon = nummer ? { anzeige: nummer, href: telefonLink(nummer) } : null;
+  // Erreichbarkeit im Wortlaut der Einstellungen (R9, FA-23): Topbar oben, Menü am Ende.
+  const { kernaussage, zeilen } = erreichbarkeit(settings);
 
   return (
     <html
@@ -106,14 +106,18 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           Zum Inhalt springen
         </a>
 
-        <SiteHeader gruppen={gruppen} rubrikIcons={rubrikIcons} telefon={telefon} />
+        {/* Erreichbarkeit über dem Kopf (Dokument 07, Abschnitt 1); der Kopf steht im Fluss, `main` braucht keinen Abstand. */}
+        <Topbar kernaussage={kernaussage} zeilen={zeilen} telefon={telefon} />
+        <SiteHeader gruppen={gruppen} telefon={telefon} erreichbarkeit={{ kernaussage, zeilen }} />
 
-        <main id="inhalt" className="flex-1 pt-header">
+        <main id="inhalt" className="flex-1">
           {children}
         </main>
 
         <SiteFooter />
         <MobileActionBar telefonHref={telefon?.href} />
+        {/* Einmal im Layout; der Warenkorbknopf im Kopf öffnet sie. */}
+        <WarenkorbSchublade />
         {gaId && (
           <>
             <GoogleAnalytics messId={gaId} />

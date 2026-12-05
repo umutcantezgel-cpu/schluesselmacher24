@@ -31,7 +31,6 @@ const PRIMARY_KLASSE = /(?<![\w-])(?:[a-z-]+:)*(text|bg|border|ring|decoration|f
 const ERLAUBT: Record<string, string> = {
   'src/components/ui/button.tsx': 'Hauptknopf (Variante primary)',
   'src/components/flow/flow-shell.tsx': 'Zahlkreis des aktuellen Schritts',
-  'src/components/layout/site-header.tsx': 'Hauptknöpfe „Termin“ im Kopf und im mobilen Menü',
   'src/components/forms/photo-upload.tsx': 'Hauptknopf „Foto aufnehmen“',
   'src/app/(site)/layout.tsx': 'Sprunglink „Zum Inhalt“',
 };

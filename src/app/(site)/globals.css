@@ -168,9 +168,9 @@ header a[aria-label$='Startseite'] > span {
     /* Druck auf eine Kachel (B-34): derselbe Lichthof, kurz kräftiger */
     --leuchten-druck: 0 0 24px 2px oklch(var(--area) / 0.42);
 
-    /* Layout */
+    /* Layout. `--header-height` ist die Höhe des klebenden Kopfteils: am Telefon Zeile 1 (64 px); ab 768 px
+       steht der Kopf im Fluss und klebt nicht, dort ist sie 0 (Dokument 07, Abschnitt 2; Dokument 06, 12.4). */
     --header-height: 4rem;
-    --header-height-md: 5rem;
     --shell-max: 1280px;
     --shell-max-shop: 1440px;
     /* Höhe des kompakten Kopfs am Telefon (beim Hochscrollen) */
@@ -224,7 +224,7 @@ header a[aria-label$='Startseite'] > span {
 
   @media (min-width: 768px) {
     :root {
-      --header-height: var(--header-height-md);
+      --header-height: 0px;
     }
   }
 }
@@ -329,8 +329,15 @@ header a[aria-label$='Startseite'] > span {
 
   html {
     -webkit-text-size-adjust: 100%;
-    /* Fokus und Sprungziele nie unter dem festen Kopf (WCAG 2.4.11). */
-    scroll-padding-top: calc(var(--header-height) + 1rem);
+    /* Fokus und Sprungziele nie unter dem kompakten Kopf am Telefon (WCAG 2.4.11; Dokument 06, 12.1).
+       Ab 768 px steht der Kopf im Fluss: 1rem Luft genügt. */
+    scroll-padding-top: calc(var(--kopf-kompakt) + 1rem);
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 1rem;
+    }
   }
 
   /*
@@ -354,9 +361,21 @@ header a[aria-label$='Startseite'] > span {
   }
 
   /* Im laufenden Ablauf bleibt „Weiter“ die einzige Hauptaktion; der Kopfknopf kehrt auf der
-     Bestätigung zurück (dort fehlt `.sm24-ablauf`). Spezifität schlägt `sm:inline-flex`. */
+     Bestätigung zurück (dort fehlt `.sm24-ablauf`). Spezifität schlägt `md:inline-flex`. */
   body:has(.sm24-ablauf:not([data-eingebettet])) [data-kopfknopf] {
     display: none;
+  }
+
+  /* Im laufenden Ablauf klebt der Kopf auch am Telefon nicht; dort klebt das Fortschrittsband oben
+     (Dokument 11, Abschnitte 3.2 und 15). Ohne klebenden Kopf ist `--header-height` 0: Das Band
+     (`top-header`) sitzt ganz oben, die Sprungabstände betragen 4.5rem. */
+  html:has(.sm24-ablauf:not([data-eingebettet])) {
+    --header-height: 0px;
+  }
+
+  body:has(.sm24-ablauf:not([data-eingebettet])) [data-kopf] {
+    position: relative;
+    transform: none;
   }
 
   @media (min-width: 768px) {

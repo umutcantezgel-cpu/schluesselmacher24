@@ -113,5 +113,6 @@ Vorzeige-Seiten (F6, 1440 und 390 px): `/` (T1), `/autoschluessel` (T2), `/autos
 | 91 | `/tutorials` | T9 | |
 | 92 | `/tutorials/[slug]` | T9 | |
 | 93 | `/warenkorb` | T7 | Vorzeige-Seite |
+| 94 | `/suche` | T11 | Ergebnisseite der Seitensuche (F2), noindex |
 
-Summe: T1 1 · T2 10 · T3 31 · T4 8 · T5 3 · T6 9 · T7 5 · T8 15 · T9 4 · T10 6 · T11 1 (93) (zusätzlich `/suche` als T11, sobald es sie gibt).
+Summe: T1 1 · T2 10 · T3 31 · T4 8 · T5 3 · T6 9 · T7 5 · T8 15 · T9 4 · T10 6 · T11 2 (94; `/suche` seit F2).

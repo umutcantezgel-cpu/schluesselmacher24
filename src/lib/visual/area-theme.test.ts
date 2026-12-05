@@ -339,11 +339,26 @@ describe('Helle Seite: Die dunkle Fläche steht nur an dunklen Bändern (A-078, 
 
   it('Kopfzeile, Seitenkopf, erster Bildschirm, Fuß und die Leisten am Telefon tragen helle Flächen', () => {
     expect(quelle('src/components/layout/site-header.tsx')).toContain('z-header border-b border-border bg-surface"');
+    /* Fusionslauf F2: Die Suchzeile am Telefon und das Menü-Panel sind ebenfalls hell. */
+    expect(quelle('src/components/layout/site-header.tsx')).toContain('data-nicht-drucken="" className="bg-surface md:hidden"');
+    expect(quelle('src/components/layout/menue.tsx')).toContain("'fixed inset-y-0 right-0 z-drawer flex w-full flex-col bg-surface");
     expect(quelle('src/components/layout/page-header.tsx')).toContain('<header className="border-b border-border bg-surface">');
     expect(quelle('src/components/hub/intent-hub.tsx')).toContain('className="border-b border-border bg-surface"');
     expect(quelle('src/components/layout/site-footer.tsx')).toContain('<footer className="bg-surface-sunken pb-safe-nav">');
     expect(quelle('src/components/layout/mobile-action-bar.tsx')).toContain('border-t border-border bg-surface md:hidden');
     expect(quelle('src/components/flow/flow-shell.tsx')).toContain("'sm24-ablauf-leiste fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-surface p-4'");
+  });
+
+  it('dunkel sind im Kopfbereich nur die Topbar und Spalte 1 des Menüs (Dokument 07, Abschnitte 1 und 3)', () => {
+    const topbar = quelle('src/components/layout/topbar.tsx');
+    expect(topbar).toContain('<div role="region" aria-label="Erreichbarkeit" data-nicht-drucken="" className="flaeche-dunkel pt-safe">');
+    expect(topbar.match(/\bflaeche-dunkel\b/g)).toHaveLength(1);
+    const menue = quelle('src/components/layout/menue.tsx');
+    expect(menue.match(/\bflaeche-dunkel\b/g)).toHaveLength(1);
+    expect(menue).toContain('<ul aria-label="Bereiche" className="flaeche-dunkel w-[300px] shrink-0 overflow-y-auto overscroll-contain">');
+    /* Schleier 70 % über der Seite, keine Fläche in Handlungsfarbe */
+    expect(menue).toContain('bg-surface-ink/70');
+    expect(menue).not.toMatch(/-primary\b/);
   });
 
   it('die „24“ der Wortmarke bleibt in Farbe und Größe wie heute (Logo unverändert, G9, A-092-08)', () => {
