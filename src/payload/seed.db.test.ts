@@ -6,7 +6,7 @@ import config from '@payload-config';
 import type { CollectionName, Collections } from '@/lib/data/adapter';
 import { JsonFileAdapter } from '@/lib/data/json-adapter';
 import { defaults } from '@/lib/data/defaults';
-import type { CodeLine, PageContent, StandardArticle } from '@/lib/types';
+import type { CodeLine, FahrzeugReihe, PageContent, StandardArticle } from '@/lib/types';
 import * as m from '@/lib/data/payload-mapping';
 import { inhalteUebernehmen, type InhaltsQuelle, type Startwerte } from './seed';
 
@@ -219,6 +219,53 @@ describe('Beispiel-Einträge (A-046)', () => {
       expect(nachher.deletedAt ?? null).toBeNull();
     } finally {
       await payload.delete({ collection: 'produkte', id: bestand.id, trash: true, context });
+    }
+  });
+});
+
+describe('Fahrzeugreihen: Generationen (FA-FAHRZEUGDB)', () => {
+  /* Erfundene Reihen (G4): eine aus dem Livegang-Stand ohne Generationen, eine mit vom Betrieb gepflegten. */
+  const reihe = (id: string, generationen?: FahrzeugReihe['generationen']): FahrzeugReihe => ({
+    id, klasse: 'pkw', marke: 'Testmarke', reihe: id, quelle: 'Test', klonbar: 'unbekannt', gehaeuse: 'unbekannt', leistungen: [], sichtbar: true,
+    ...(generationen ? { generationen } : {}),
+  });
+  const g = (bezeichnung: string, baujahrVon?: number) => ({ bezeichnung, ...(baujahrVon ? { baujahrVon } : {}), quelle: 'Wikidata Q1, CC0 1.0' });
+  const quelleMitReihen = (reihen: FahrzeugReihe[]): InhaltsQuelle => ({
+    async read<K extends CollectionName>(name: K): Promise<Collections[K]> {
+      const inhalt = await dateien.read(name);
+      return (name === 'fahrzeugkatalog' ? [...(inhalt as FahrzeugReihe[]), ...reihen] : inhalt) as Collections[K];
+    },
+  });
+  const finde = async (kennung: string) => (await payload.find({ collection: 'fahrzeugreihen', where: { kennung: { equals: kennung } }, depth: 0 })).docs[0];
+  const namen = async (kennung: string) => ((await finde(kennung))?.generationen ?? []).map((x) => x.bezeichnung);
+
+  it('füllt leere Generationen einer schon angelegten Reihe und lässt gepflegte stehen', async () => {
+    const leer = await payload.create({ collection: 'fahrzeugreihen', data: m.fahrzeugreiheZuPayload(reihe('test-seed-gen-leer')), context });
+    const gepflegt = await payload.create({
+      collection: 'fahrzeugreihen',
+      data: m.fahrzeugreiheZuPayload(reihe('test-seed-gen-betrieb', [{ bezeichnung: 'Vom Betrieb', quelle: 'Betrieb' }])),
+      context,
+    });
+    try {
+      const neu = [g('Testwagen I', 1990), g('Testwagen II')];
+      await inhalteUebernehmen(payload, { quelle: quelleMitReihen([reihe('test-seed-gen-leer', neu), reihe('test-seed-gen-betrieb', neu)]), startwerte: [] });
+      expect(await namen('test-seed-gen-leer')).toEqual(['Testwagen I', 'Testwagen II']);
+      expect((await finde('test-seed-gen-leer'))?.generationen?.[0]?.baujahrVon).toBe(1990);
+      expect(await namen('test-seed-gen-betrieb')).toEqual(['Vom Betrieb']);
+
+      // Ein späterer Inhaltsstand (neue Folge) gilt für die vom Seed gefüllte Liste, nicht für die gepflegte.
+      const spaeter = [g('Testwagen I', 1990), g('Testwagen II'), g('Testwagen III')];
+      await inhalteUebernehmen(payload, { quelle: quelleMitReihen([reihe('test-seed-gen-leer', spaeter), reihe('test-seed-gen-betrieb', spaeter)]), startwerte: [] });
+      expect(await namen('test-seed-gen-leer')).toEqual(['Testwagen I', 'Testwagen II', 'Testwagen III']);
+      expect(await namen('test-seed-gen-betrieb')).toEqual(['Vom Betrieb']);
+
+      // Leert der Betrieb die Liste, bleibt sie leer.
+      await payload.update({ collection: 'fahrzeugreihen', id: leer.id, data: { generationen: [] }, context });
+      await inhalteUebernehmen(payload, { quelle: quelleMitReihen([reihe('test-seed-gen-leer', spaeter)]), startwerte: [] });
+      expect(await namen('test-seed-gen-leer')).toEqual([]);
+    } finally {
+      await payload.delete({ collection: 'fahrzeugreihen', id: leer.id, context });
+      await payload.delete({ collection: 'fahrzeugreihen', id: gepflegt.id, context });
     }
   });
 });

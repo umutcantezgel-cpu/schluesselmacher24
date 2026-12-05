@@ -746,6 +746,9 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       ],
     });
     // Fahrzeugkatalog (A-009): Zeilen anlegen, gepflegte Angaben (Klonbarkeit, Transponder) nie überschreiben.
+    // Generationen (FA-FAHRZEUGDB, A-089) kamen nach dem ersten Livegang-Stand: Bei einer schon angelegten
+    // Reihe füllt sie der Seed, solange sie in der Datenbank leer sind; danach gilt der Abgleich wie bei jedem
+    // Feld, eine vom Betrieb gepflegte oder geleerte Liste bleibt.
     await eintraegeUebernehmen({
       name: 'fahrzeugreihen',
       collection: 'fahrzeugreihen',
@@ -754,7 +757,7 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       schluessel: (r) => r.id,
       dbSchluessel: kennung,
       zuDaten: m.fahrzeugreiheZuPayload,
-      abgleich: [],
+      abgleich: [{ pfad: 'generationen', spalten: ['bezeichnung', 'baujahrVon', 'baujahrBis', 'quelle'], leerErgaenzen: true }],
     });
     await eintraegeUebernehmen({
       name: 'leistungsseiten',
