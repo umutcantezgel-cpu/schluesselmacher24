@@ -5,7 +5,7 @@ type Tone = 'neutral' | 'primary' | 'accent' | 'success' | 'warning' | 'danger' 
 
 const tones: Record<Tone, string> = {
   neutral: 'bg-surface-sunken text-foreground-muted',
-  primary: 'bg-primary-soft text-primary',
+  primary: 'bg-accent-soft text-accent',
   accent: 'bg-accent-soft text-accent',
   success: 'bg-success-soft text-success',
   warning: 'bg-warning-soft text-warning',

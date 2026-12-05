@@ -7,8 +7,8 @@ type Variant = 'default' | 'muted' | 'ink' | 'outline';
 const variants: Record<Variant, string> = {
   default: 'bg-surface border border-border',
   muted: 'bg-surface-muted border border-border',
-  /* Dunkle Karte: die Bühne (A-074), Inhalte folgen den neu belegten Tokens */
-  ink: 'buehne border border-border',
+  /* Dunkle Karte: die dunkle Fläche (Dokument 06, 2.5), Inhalte folgen den neu belegten Tokens */
+  ink: 'flaeche-dunkel border border-border',
   outline: 'bg-transparent border border-border',
 };
 
@@ -28,7 +28,7 @@ export function Card({ variant = 'default', interaktiv, className, children, ...
         'rounded-lg',
         variants[variant],
         interaktiv &&
-          'group relative transition duration-quick ease-standard focus-within:border-primary zeiger:hover:border-border-strong zeiger:hover:shadow-raised',
+          'group relative transition duration-quick ease-standard focus-within:border-accent zeiger:hover:border-border-strong zeiger:hover:shadow-raised',
         className,
       )}
       {...props}

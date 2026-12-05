@@ -1616,7 +1616,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
                         key={reason}
                         className="flex gap-2 text-small leading-relaxed text-foreground-muted"
                       >
-                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
                         {reason}
                       </li>
                     ))}
@@ -1627,7 +1627,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
                   </p>
                   <Link
                     href="/schliessanlagen#systeme"
-                    className="mt-4 inline-flex items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                   >
                     Systeme noch einmal nachlesen
                     <GlyphPfeilRechts size={15} />
@@ -1804,7 +1804,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
             />
             <span className="text-small leading-relaxed text-foreground-muted">
               Ich habe die{' '}
-              <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+              <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
                 Datenschutzerklärung
               </Link>{' '}
               gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung dieses

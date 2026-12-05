@@ -43,7 +43,7 @@ export function FehlerAnsicht({
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-gutter">
         <div className="lg:col-span-6">
           <p className="eyebrow">{eyebrow}</p>
-          <Profillinie text={title} className="mt-3 text-primary" />
+          <Profillinie text={title} className="mt-3 text-accent" />
           <h1 className="mt-4 text-display font-bold text-foreground">{title}</h1>
           <p className="mt-4 max-w-measure text-lead text-foreground-muted">{lead}</p>
           {children}

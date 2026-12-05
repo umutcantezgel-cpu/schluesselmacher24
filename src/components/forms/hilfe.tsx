@@ -33,7 +33,7 @@ export function TelefonHilfe({ telefon, erreichbarkeit, className }: HilfeKontak
       <p className="text-small text-foreground-muted">
         Rufen Sie uns an:{' '}
         {href ? (
-          <a href={href} className="inline-flex min-h-touch items-center whitespace-nowrap font-mono font-semibold tabular-nums text-primary underline">
+          <a href={href} className="inline-flex min-h-touch items-center whitespace-nowrap font-mono font-semibold tabular-nums text-accent underline">
             {telefon}
           </a>
         ) : (
@@ -91,7 +91,7 @@ export function HilfeBlock({
           )}
           {rueckruf && (
             <li>
-              <a href={RUECKRUF_HREF} className="inline-flex min-h-touch items-center font-semibold text-primary underline">
+              <a href={RUECKRUF_HREF} className="inline-flex min-h-touch items-center font-semibold text-accent underline">
                 Rückruf erbitten
               </a>
               : Wir rufen Sie an und klären Ihre Fragen.
@@ -128,7 +128,7 @@ export function AbsendeFehler({
           <>
             {' '}oder rufen Sie uns an:{' '}
             {href ? (
-              <a href={href} className="whitespace-nowrap font-mono font-semibold tabular-nums text-primary underline">
+              <a href={href} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent underline">
                 {hilfe.telefon}
               </a>
             ) : (
@@ -139,7 +139,7 @@ export function AbsendeFehler({
         ) : (
           <>
             {' '}oder{' '}
-            <a href={RUECKRUF_HREF} className="font-semibold text-primary underline">
+            <a href={RUECKRUF_HREF} className="font-semibold text-accent underline">
               erbitten Sie einen Rückruf
             </a>
             .

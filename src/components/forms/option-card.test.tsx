@@ -22,7 +22,7 @@ describe('OptionCard', () => {
   it('zeigt als Listenzeile Wahl und Fokus innen, ohne eigenen Rahmen', () => {
     const gewaehlt = karte({ zeile: true, checked: true });
     expect(gewaehlt).not.toContain('rounded-lg');
-    expect(gewaehlt).toContain('ring-inset ring-primary');
+    expect(gewaehlt).toContain('ring-inset ring-accent');
     expect(gewaehlt).toContain('fokus-innen:ring-inset');
     expect(gewaehlt).toContain('px-4 py-3');
     expect(karte({ zeile: true })).toContain('hover:bg-surface-muted');

@@ -77,7 +77,7 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
                     className={cn(
                       'block w-full rounded-lg border p-0.5 transition-colors duration-quick',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-                      gewaehlt ? 'border-primary ring-1 ring-primary' : 'border-border hover:border-border-strong',
+                      gewaehlt ? 'border-accent ring-1 ring-accent' : 'border-border hover:border-border-strong',
                     )}
                   >
                     {foto ? (

@@ -217,7 +217,7 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
                   <Link
                     href={codeAnfragePfad({ code: trimmed, schloss: line.name })}
                     prefetch={false}
-                    className="inline-flex min-h-touch items-center font-semibold text-primary hover:underline"
+                    className="inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
                   >
                     Code anfragen
                   </Link>
@@ -281,14 +281,14 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
                       key={`${index}-${tier.minQty}`}
                       className={cn(
                         'border-b border-border last:border-0',
-                        index === activeTierIndex && 'bg-primary-soft',
+                        index === activeTierIndex && 'bg-accent-soft',
                       )}
                     >
                       <th
                         scope="row"
                         className={cn(
                           'py-2 pr-4 text-left font-mono font-medium tabular-nums text-foreground-muted',
-                          index === activeTierIndex && 'font-bold text-primary',
+                          index === activeTierIndex && 'font-bold text-accent',
                         )}
                       >
                         {formatNumber(tier.minQty)} Stück
@@ -299,7 +299,7 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
                       <td
                         className={cn(
                           'py-2 font-mono tabular-nums text-foreground',
-                          index === activeTierIndex && 'font-bold text-primary',
+                          index === activeTierIndex && 'font-bold text-accent',
                         )}
                       >
                         {formatCents(tier.priceCents)}
@@ -408,7 +408,7 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
           Widerrufsrecht eingeschränkt sein — Einzelheiten stehen unter{' '}
           <Link
             href="/rechtliches/widerruf"
-            className="inline py-1 -my-1 font-semibold text-primary hover:underline"
+            className="inline py-1 -my-1 font-semibold text-accent hover:underline"
           >
             Widerruf und Rückgabe
           </Link>

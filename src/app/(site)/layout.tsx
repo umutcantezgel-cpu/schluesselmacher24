@@ -18,6 +18,7 @@ import { telefonLink } from '@/lib/telefon';
 import { getSiteUrl } from '@/lib/site-url';
 import { gaMessId } from '@/lib/statistik';
 import { googleVerifizierung, indexierungErlaubt } from '@/lib/umgebung';
+import { FARBVARIANTE } from '@/lib/visual/area-theme';
 
 import './globals.css';
 
@@ -60,8 +61,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   // Viewport-Metadaten verlangen einen Farbwert; er entspricht dem Seitenhintergrund (`--background`
-  // in globals.css): Die Seite ist hell (A-078), Browserleiste und Kopfzeile gehen ineinander über.
-  themeColor: '#fafbfd',
+  // in globals.css, Weiß in beiden Farbvarianten; Dokument 06, 12.4).
+  themeColor: '#ffffff',
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -86,6 +87,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html
       lang="de"
       className={`${schriftKlassen} h-full`}
+      // D-FARBE (A-092): Variante A schaltet die Handlungsfarbe in globals.css auf Orange.
+      data-farbe={FARBVARIANTE === 'A' ? 'a' : undefined}
       suppressHydrationWarning
     >
       <head>

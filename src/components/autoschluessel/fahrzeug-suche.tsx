@@ -154,11 +154,11 @@ export function FahrzeugSuche({
       {status === 'fehler' && (
         <p className="text-small text-foreground-muted" role="status">
           Die Fahrzeugliste ist gerade nicht erreichbar.{' '}
-          <button type="button" onClick={laden} className="font-semibold text-primary hover:underline">
+          <button type="button" onClick={laden} className="font-semibold text-accent hover:underline">
             Erneut versuchen
           </button>{' '}
           oder{' '}
-          <Link href={anfrageHref(suche)} className="font-semibold text-primary hover:underline">
+          <Link href={anfrageHref(suche)} className="font-semibold text-accent hover:underline">
             Fahrzeug anfragen
           </Link>
         </p>
@@ -174,7 +174,7 @@ export function FahrzeugSuche({
                   <span className="flex flex-wrap items-center gap-x-2 text-body font-semibold text-foreground">
                     {ziel.name}
                     {vorgeschlagen && (
-                      <span className="rounded-full bg-primary-soft px-2 font-mono text-caption font-semibold text-primary">Vorschlag</span>
+                      <span className="rounded-full bg-accent-soft px-2 font-mono text-caption font-semibold text-accent">Vorschlag</span>
                     )}
                   </span>
                   <span className="block text-small text-foreground-muted">{HINWEIS[ziel.art]}</span>
@@ -204,7 +204,7 @@ export function FahrzeugSuche({
       {suche.length >= 2 && status === 'bereit' && treffer.length === 0 && (
         <p className="scroll-mb-28 text-small text-foreground-muted">
           Kein Treffer für „{suche}“.{' '}
-          <Link href={anfrageHref(suche)} className="font-semibold text-primary hover:underline">
+          <Link href={anfrageHref(suche)} className="font-semibold text-accent hover:underline">
             Fahrzeug trotzdem anfragen
           </Link>
         </p>

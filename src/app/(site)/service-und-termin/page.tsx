@@ -246,12 +246,12 @@ export default async function ServiceUndTerminPage() {
                         ) : (
                           <Link
                             href={area.href}
-                            className="group flex min-h-touch items-center justify-between gap-3 text-small text-foreground transition-colors duration-quick hover:text-primary"
+                            className="group flex min-h-touch items-center justify-between gap-3 text-small text-foreground transition-colors duration-quick hover:text-accent"
                           >
                             <span>{area.label}</span>
                             <GlyphPfeilRechts
                               size={16}
-                              className="shrink-0 text-foreground-muted transition duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                              className="shrink-0 text-foreground-muted transition duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                             />
                           </Link>
                         )}
@@ -289,7 +289,7 @@ export default async function ServiceUndTerminPage() {
 
             <div className="mt-10 border-t border-border">
               <details className="group border-b border-border" open>
-                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-primary [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
                   <h3 className="min-w-0 text-title-sm font-semibold">
                     <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.1</span>
                     Ein Auftrag in fünf Schritten
@@ -316,7 +316,7 @@ export default async function ServiceUndTerminPage() {
                 </div>
               </details>
               <details className="group border-b border-border">
-                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-primary [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
                   <h3 className="min-w-0 text-title-sm font-semibold">
                     <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.2</span>
                     Produkte und Technik
@@ -335,7 +335,7 @@ export default async function ServiceUndTerminPage() {
                 </div>
               </details>
               <details className="group border-b border-border">
-                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-primary [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
                   <h3 className="min-w-0 text-title-sm font-semibold">
                     <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.3</span>
                     Erweitern und warten
@@ -354,7 +354,7 @@ export default async function ServiceUndTerminPage() {
                 </div>
               </details>
               <details className="group border-b border-border">
-                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-primary [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
                   <h3 className="min-w-0 text-title-sm font-semibold">
                     <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.4</span>
                     Gewerbeobjekte und öffentliche Einrichtungen
@@ -416,7 +416,7 @@ export default async function ServiceUndTerminPage() {
               <li key={link.href} className="border-b border-border">
                 <Link
                   href={link.href}
-                  className="group flex min-h-touch items-center justify-between gap-4 py-4 text-body font-semibold text-primary"
+                  className="group flex min-h-touch items-center justify-between gap-4 py-4 text-body font-semibold text-accent"
                 >
                   <span>{link.label}</span>
                   <GlyphPfeilRechts

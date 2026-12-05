@@ -598,7 +598,7 @@ export function PhotoUpload({
                         <button
                           type="button"
                           onClick={() => erneut(file.id)}
-                          className="inline-flex min-h-touch items-center gap-1 text-primary hover:underline"
+                          className="inline-flex min-h-touch items-center gap-1 text-accent hover:underline"
                         >
                           <GlyphZuruecksetzen size={14} aria-hidden />
                           Erneut versuchen

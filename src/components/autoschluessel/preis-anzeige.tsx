@@ -50,7 +50,7 @@ export function PreisAnzeige({ quote, beimKunden = false, weg }: PreisAnzeigePro
     <div className="space-y-4">
       {quote.mode === 'fest' && quote.priceCents !== undefined && (
         <div className="rounded-lg border border-border bg-surface px-5 py-4 md:px-6 md:py-5">
-          <p className="font-mono text-caption uppercase tracking-label text-primary">
+          <p className="font-mono text-caption uppercase tracking-label text-accent">
             Fester Preis für Ihre Angaben
           </p>
           <dl className="mt-3 divide-y divide-border">
@@ -77,7 +77,7 @@ export function PreisAnzeige({ quote, beimKunden = false, weg }: PreisAnzeigePro
 
       {quote.mode === 'rahmen' && (
         <div className="rounded-lg border border-border bg-surface px-5 py-4 md:px-6 md:py-5">
-          <p className="font-mono text-caption uppercase tracking-label text-primary">
+          <p className="font-mono text-caption uppercase tracking-label text-accent">
             Preisrahmen für Ihre Angaben
           </p>
           <dl className="mt-3 divide-y divide-border">

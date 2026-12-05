@@ -97,7 +97,7 @@ export default async function SicherheitscheckPage() {
                 href={link.href}
                 className="group flex min-h-touch items-center justify-between gap-4 py-5"
               >
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">
                   {link.label}
                 </span>
                 <GlyphPfeilRechts

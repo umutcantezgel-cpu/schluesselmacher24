@@ -894,7 +894,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
           <p className="text-small leading-relaxed text-foreground-subtle">
             Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung dieser Anfrage. Die Fotos
             werden nach {photoRetentionDays} Tagen gelöscht. Einzelheiten stehen in der{' '}
-            <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+            <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
               Datenschutzerklärung
             </Link>
             .
@@ -974,7 +974,7 @@ function FotoSchritt({
       <ul className="space-y-2">
         {AUFNAHME_HINWEISE.map((tipp) => (
           <li key={tipp} className="flex gap-2.5">
-            <GlyphHakenKreis size={15} className="mt-0.5 shrink-0 text-primary" />
+            <GlyphHakenKreis size={15} className="mt-0.5 shrink-0 text-accent" />
             <span className="text-small leading-relaxed text-foreground-muted">{tipp}</span>
           </li>
         ))}

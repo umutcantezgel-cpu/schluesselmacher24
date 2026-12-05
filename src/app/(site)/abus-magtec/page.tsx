@@ -262,7 +262,7 @@ export default async function AbusMagtecSeite() {
           Über diese Wege stellen Sie bis zu {SYSTEM_GRENZEN.einzelZylinder} Zylinder mit eigener Schließung oder bis zu{' '}
           {SYSTEM_GRENZEN.gruppen} Gruppen mit je bis zu {SYSTEM_GRENZEN.zylinderJeGruppe} Zylindern zusammen. Große
           objektbezogene Anlagen bleiben auf Anfrage: Dafür gibt es die{' '}
-          <Link href="/schliessanlagen" className="font-semibold text-primary hover:underline">
+          <Link href="/schliessanlagen" className="font-semibold text-accent hover:underline">
             kostenlose Anfrage für Schließanlagen
           </Link>
           .
@@ -289,7 +289,7 @@ export default async function AbusMagtecSeite() {
             </dl>
             <Link
               href="/elektronische-zutrittsloesungen"
-              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               Elektronische Zutrittslösungen finden Sie in einem eigenen Bereich
               <GlyphPfeilRechts size={16} className="shrink-0" />
@@ -342,7 +342,7 @@ export default async function AbusMagtecSeite() {
         </ul>
         <p className="mt-3 text-small text-foreground-muted">
           {daten.hinweise.sondermasse}{' '}
-          <Link href={MAGTEC_SONDERANFRAGE} className="font-semibold text-primary hover:underline">
+          <Link href={MAGTEC_SONDERANFRAGE} className="font-semibold text-accent hover:underline">
             Sondermaß oder andere Ausführung anfragen
           </Link>
         </p>
@@ -378,7 +378,7 @@ export default async function AbusMagtecSeite() {
             </Alert>
             <Link
               href="/ratgeber/zylinder-richtig-ausmessen"
-              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               <GlyphLineal size={16} />
               Ausführliche Anleitung zum Ausmessen
@@ -471,7 +471,7 @@ export default async function AbusMagtecSeite() {
         <SectionHeading nummer="05" eyebrow="Gut zu wissen" title="Sicherungskarte und Nachbestellung" />
         <Alert tone="info" title={daten.profil.hinweisTitel} className="mt-6 max-w-3xl">
           {daten.lieferumfang} {daten.hinweise.nachbestellung}{' '}
-          <Link href={MAGTEC_SONDERANFRAGE} className="font-semibold text-primary hover:underline">
+          <Link href={MAGTEC_SONDERANFRAGE} className="font-semibold text-accent hover:underline">
             Nachbestellung anfragen
           </Link>
         </Alert>
@@ -496,7 +496,7 @@ export default async function AbusMagtecSeite() {
           ].map((link) => (
             <li key={link.href} className="border-b border-border">
               <Link href={link.href} className="group flex min-h-touch-lg items-center justify-between gap-4 py-5">
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">{link.label}</span>
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">{link.label}</span>
                 <GlyphPfeilRechts
                   size={18}
                   className="shrink-0 text-foreground-muted transition-transform duration-quick zeiger:group-hover:translate-x-1"

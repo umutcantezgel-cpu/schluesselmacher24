@@ -237,7 +237,7 @@ export function ServiceArticle({
                       className="group flex min-h-touch items-center justify-between gap-4 py-3"
                     >
                       <span className="min-w-0">
-                        <span className="block text-body font-semibold text-foreground group-hover:text-primary">
+                        <span className="block text-body font-semibold text-foreground group-hover:text-accent">
                           {link.label}
                         </span>
                         {link.description && (

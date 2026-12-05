@@ -174,12 +174,12 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
                 <Link
                   href={link.href}
                   prefetch={false}
-                  className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                  className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground transition-colors duration-quick hover:text-accent"
                 >
                   {link.label}
                   <GlyphPfeilRechts
                     size={16}
-                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary"
+                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent"
                   />
                 </Link>
               </li>

@@ -93,7 +93,7 @@ export function HerstellerBereich({ hersteller, bereich, nummer, tone = 'default
                     <p className="mt-1.5 flex-1 text-small text-foreground-muted">{einsatz}</p>
                     <Link
                       href={BEREICHE[art].href}
-                      className="group mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                      className="group mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                     >
                       {BEREICHE[art].verweis}
                       <GlyphPfeilRechts size={16} className="transition-transform duration-quick group-hover:translate-x-1" />

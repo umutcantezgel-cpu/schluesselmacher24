@@ -115,7 +115,7 @@ export default async function KategoriePage(props: KategoriePageProps) {
                 <section key={gruppe.adresse ?? 'ohne'} aria-label={gruppe.name ?? 'Ohne Herstellerangabe'}>
                   {gruppe.name && gruppe.adresse && (
                     <h2 className="text-title-sm font-semibold text-foreground">
-                      <Link href={herstellerPfad(gruppe.adresse)} prefetch={false} className="hover:text-primary hover:underline">
+                      <Link href={herstellerPfad(gruppe.adresse)} prefetch={false} className="hover:text-accent hover:underline">
                         {gruppe.name}
                       </Link>
                     </h2>
@@ -134,7 +134,7 @@ export default async function KategoriePage(props: KategoriePageProps) {
               <Link
                 href={codeAnfragePfad({ schloss: kategorie.name })}
                 prefetch={false}
-                className="font-semibold text-primary hover:underline"
+                className="font-semibold text-accent hover:underline"
               >
                 Code anfragen
               </Link>
@@ -174,7 +174,7 @@ export default async function KategoriePage(props: KategoriePageProps) {
                       {ratgeber && (
                         <>
                           {' '}
-                          <Link href={`/ratgeber/${RATGEBER_FUNDSTELLE}`} className="font-semibold text-primary hover:underline">
+                          <Link href={`/ratgeber/${RATGEBER_FUNDSTELLE}`} className="font-semibold text-accent hover:underline">
                             Mehr im Ratgeber „{ratgeber.title}“.
                           </Link>
                         </>
@@ -199,12 +199,12 @@ export default async function KategoriePage(props: KategoriePageProps) {
                     <Link
                       href={link.href}
                       prefetch={false}
-                      className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                      className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground transition-colors duration-quick hover:text-accent"
                     >
                       {link.label}
                       <GlyphPfeilRechts
                         size={16}
-                        className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary"
+                        className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent"
                       />
                     </Link>
                   </li>

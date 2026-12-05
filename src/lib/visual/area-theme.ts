@@ -17,9 +17,10 @@ import type { AreaKey } from '@/lib/types';
  * Stelle: `MARKEN_FARBTON` und `MARKENBLAU` hier, `--primary*` und `--ring` in
  * `globals.css`.
  *
- * Die Seite ist hell (A-078). Für dunkle Bänder und Karten gibt es die „Bühne“
- * (`.buehne` in `globals.css`): derselbe Satz Tokens, dort mit hellen eisblauen
- * Lichtern neu belegt, auch `--area*`.
+ * Fusionslauf (A-092, Dokument 06): Für dunkle Bänder, Topbar, Hero-Grund und Karten gibt es die
+ * dunkle Fläche (`.flaeche-dunkel` in `globals.css`): derselbe Satz Tokens, dort hell neu belegt,
+ * auch `--area*`. Links und Auswahl tragen `--accent` (= `MARKENBLAU.strong`), die Handlungsfarbe
+ * `--primary` schaltet `FARBVARIANTE` unten.
  *
  * Werte als OKLCH-Tripel „L C H“ (wie alle Tokens in `globals.css`).
  * Abstufungsregel (ABSTUFUNG): ein Farbton H und vier feste Helligkeiten; die
@@ -189,3 +190,32 @@ export function contrastRatio(a: string, b: string): number {
   const lb = relativeLuminance(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
+
+/**
+ * D-FARBE (Dokument 06, 2.3/2.4; Fusionslauf A-092: Variante A „Blau + Orange“). Einzige Schaltstelle:
+ * `layout.tsx` setzt daraus `data-farbe` am `<html>`, `globals.css` trägt die Werte beider Varianten,
+ * `area-theme.test.ts` prüft, dass CSS und diese Konstanten gleich sind.
+ */
+export const FARBVARIANTE: 'A' | 'B' = 'A';
+
+/** Handlungsfarbe (`--primary`, `--primary-hover`, `--primary-soft`) je Variante auf hellem und dunklem Grund. */
+export const HANDLUNGSFARBE = {
+  B: {
+    hell: { primary: '0.36 0.13 262', hover: '0.29 0.11 262', soft: '0.96 0.018 262' },
+    /* Hover 0.94 statt 0.93 aus Dokument 06: mindestens 0.08 heller als die Fläche (A-092-07) */
+    dunkel: { primary: '0.86 0.07 250', hover: '0.94 0.025 250', soft: '0.34 0.06 262' },
+  },
+  A: {
+    hell: { primary: '0.555 0.168 41', hover: '0.49 0.15 41', soft: '0.965 0.017 52' },
+    dunkel: { primary: '0.72 0.15 50', hover: '0.8 0.11 55', soft: '0.34 0.06 41' },
+  },
+} as const;
+
+/**
+ * Farbe der „24“ der Wortmarke je Variante. Der Fusionslauf sagt „Logo unverändert“ (G9, A-092-08): In beiden
+ * Varianten bleibt die „24“ im Kopf das heutige Blau (#2E62C9); Dokument 06 sah für A Orange vor.
+ */
+export const WORTMARKE_24 = {
+  B: { hell: '0.52 0.17 262', dunkel: '0.84 0.07 250' },
+  A: { hell: '0.52 0.17 262', dunkel: '0.84 0.07 250' },
+} as const;

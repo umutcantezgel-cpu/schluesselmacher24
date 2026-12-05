@@ -244,7 +244,7 @@ function Weiter({ size = 18, className }: { size?: number; className?: string })
     <GlyphPfeilRechts
       size={size}
       className={cn(
-        'shrink-0 text-foreground-muted transition duration-quick ease-standard group-hover:text-primary group-focus-within:text-primary zeiger:group-hover:translate-x-1',
+        'shrink-0 text-foreground-muted transition duration-quick ease-standard group-hover:text-accent group-focus-within:text-accent zeiger:group-hover:translate-x-1',
         className,
       )}
     />
@@ -449,7 +449,7 @@ export default async function AutoschluesselHubPage() {
                       <Link
                         key={link.label}
                         href={link.href}
-                        className="group inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary transition-colors duration-quick hover:text-primary-hover"
+                        className="group inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent transition-colors duration-quick hover:text-accent"
                       >
                         {link.label}
                         <Weiter size={16} />
@@ -491,7 +491,7 @@ export default async function AutoschluesselHubPage() {
                   {group.topics.map((topic) => (
                     <li
                       key={topic.term}
-                      className="group relative border-b border-border transition-colors duration-quick hover:border-primary"
+                      className="group relative border-b border-border transition-colors duration-quick hover:border-accent"
                     >
                       {/* Telefon: Pfeil rechts neben Begriff und Erklärung; ab md drei Spalten */}
                       <div className="grid grid-cols-12 gap-x-3 gap-y-2 py-4 md:items-start md:gap-4 md:py-5">
@@ -555,7 +555,7 @@ export default async function AutoschluesselHubPage() {
               {/* Ausweg wie auf Markenübersicht und Markenseite (FA-KERN-02B); der Block selbst steht dort. */}
               <Link
                 href={anfrageHref()}
-                className="group inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary"
+                className="group inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent"
               >
                 Fahrzeug nicht gefunden?
                 <Weiter size={16} />
@@ -574,7 +574,7 @@ export default async function AutoschluesselHubPage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary"
+                    className="group inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent"
                   >
                     {link.label}
                     <Weiter size={16} />
@@ -589,7 +589,7 @@ export default async function AutoschluesselHubPage() {
               <li key={make.id}>
                 <Link
                   href={`/autoschluessel/marken/${make.slug}`}
-                  className="group flex min-h-touch items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-border bg-surface px-3.5 py-2.5 text-small font-semibold text-foreground transition-colors duration-quick hover:border-primary hover:text-primary"
+                  className="group flex min-h-touch items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-border bg-surface px-3.5 py-2.5 text-small font-semibold text-foreground transition-colors duration-quick hover:border-accent hover:text-accent"
                 >
                   {make.name}
                   <Weiter size={16} />
@@ -628,7 +628,7 @@ export default async function AutoschluesselHubPage() {
           ].map((link) => (
             <li
               key={link.href}
-              className="group relative flex items-center justify-between gap-4 border-b border-border py-5 transition-colors duration-quick hover:border-primary"
+              className="group relative flex items-center justify-between gap-4 border-b border-border py-5 transition-colors duration-quick hover:border-accent"
             >
               <div className="min-w-0">
                 <h3 className="text-body font-semibold text-foreground">{link.label}</h3>

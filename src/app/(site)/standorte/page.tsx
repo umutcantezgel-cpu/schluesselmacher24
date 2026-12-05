@@ -73,7 +73,7 @@ export default async function StandortePage() {
       <Section>
         {werkstatt && (
           <p className="mb-10 flex max-w-measure items-start gap-3 text-body text-foreground-muted">
-            <GlyphOrt size={20} className="mt-1 shrink-0 text-primary" />
+            <GlyphOrt size={20} className="mt-1 shrink-0 text-accent" />
             <span>
               <span className="font-semibold text-foreground">{werkstatt.label}:</span> {werkstatt.street},{' '}
               {werkstatt.postalCode} {werkstatt.city}
@@ -98,9 +98,9 @@ export default async function StandortePage() {
                     href={`/standorte/${city.slug}`}
                     className="group flex min-h-touch-lg items-center gap-4 py-5 transition-colors duration-quick sm:gap-6 sm:py-6"
                   >
-                    <GlyphOrt size={24} className="shrink-0 text-primary" />
+                    <GlyphOrt size={24} className="shrink-0 text-accent" />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-primary">
+                      <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
                         {city.city}
                       </span>
                       <span className="mt-1 block text-small text-foreground-muted">

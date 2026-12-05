@@ -79,7 +79,7 @@ export function FotoErgebnis({ record, einsendeAnschrift }: { record: BusinessRe
           Die Freigabe ist noch keine Fertigungszusage. Den Auftrag erteilen Sie mit der Zahlung unten; erst danach
           fertigen wir. Den Schlüssel fertigen wir eigens nach Ihrer Vorlage. Dafür besteht kein Widerrufsrecht
           (§ 312g Abs. 2 Nr. 1 BGB). Es gelten unsere{' '}
-          <Link href="/rechtliches/agb" className="font-semibold text-primary hover:underline">
+          <Link href="/rechtliches/agb" className="font-semibold text-accent hover:underline">
             AGB
           </Link>
           .

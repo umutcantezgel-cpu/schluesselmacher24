@@ -65,7 +65,7 @@ export function RubrikPausiertInhalt({
           <>
             Bitte rufen Sie uns an, wir helfen Ihnen gern weiter:{' '}
             {telefonHref ? (
-              <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-primary">
+              <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
                 {telefon}
               </a>
             ) : (
@@ -75,7 +75,7 @@ export function RubrikPausiertInhalt({
         ) : (
           <>
             Bitte schreiben Sie uns über das{' '}
-            <Link href="/service-und-termin/kontakt" className="font-semibold text-primary">
+            <Link href="/service-und-termin/kontakt" className="font-semibold text-accent">
               Kontaktformular
             </Link>
             . Wir melden uns bei Ihnen.
@@ -129,7 +129,7 @@ export function UnterlagenAusRegel({ klasse }: { klasse: FormularKlasse }) {
           <ul className="mt-3 space-y-2 text-body leading-relaxed text-foreground-muted">
             {weg.punkte.map((punkt) => (
               <li key={punkt} className="flex gap-3">
-                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                 <span>{punkt}</span>
               </li>
             ))}
@@ -223,7 +223,7 @@ export async function EinstiegSeite({
               <p className="text-body text-foreground-muted">
                 Lieber persönlich?{' '}
                 {telefonHref ? (
-                  <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-primary">
+                  <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
                     {hilfe.telefon}
                   </a>
                 ) : (

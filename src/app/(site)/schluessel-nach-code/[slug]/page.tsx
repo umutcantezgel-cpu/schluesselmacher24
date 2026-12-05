@@ -290,7 +290,7 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
                   <Link
                     href={codeAnfragePfad({ schloss: line.name })}
                     prefetch={false}
-                    className="inline py-1 -my-1 font-semibold text-primary hover:underline"
+                    className="inline py-1 -my-1 font-semibold text-accent hover:underline"
                   >
                     Code anfragen
                   </Link>
@@ -333,7 +333,7 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
                   <>
                     <Link
                       href={`/ratgeber/${RATGEBER_FUNDSTELLE}`}
-                      className="inline py-1 -my-1 font-semibold text-primary hover:underline"
+                      className="inline py-1 -my-1 font-semibold text-accent hover:underline"
                     >
                       Der Ratgeber zeigt die üblichen Fundstellen.
                     </Link>{' '}
@@ -342,7 +342,7 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
                 Ohne Code ist{' '}
                 <Link
                   href="/schluessel-nach-vorlage"
-                  className="inline py-1 -my-1 font-semibold text-primary hover:underline"
+                  className="inline py-1 -my-1 font-semibold text-accent hover:underline"
                 >
                   Schlüssel nach Vorlage
                 </Link>{' '}
@@ -386,7 +386,7 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
                 Nr. 1 BGB kein Widerrufsrecht. Einzelheiten stehen unter{' '}
                 <Link
                   href="/rechtliches/widerruf"
-                  className="inline py-1 -my-1 font-semibold text-primary hover:underline"
+                  className="inline py-1 -my-1 font-semibold text-accent hover:underline"
                 >
                   Widerruf und Rückgabe
                 </Link>
@@ -432,12 +432,12 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
                       <span className="w-6 shrink-0 font-mono text-caption tabular-nums text-foreground-muted sm:w-8">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <span className="min-w-0 flex-1 text-title-sm font-semibold text-foreground group-hover:text-primary">
+                      <span className="min-w-0 flex-1 text-title-sm font-semibold text-foreground group-hover:text-accent">
                         {link.label}
                       </span>
                       <GlyphPfeilRechts
                         size={18}
-                        className="shrink-0 text-foreground-muted transition-transform duration-base ease-standard group-hover:translate-x-1 group-hover:text-primary"
+                        className="shrink-0 text-foreground-muted transition-transform duration-base ease-standard group-hover:translate-x-1 group-hover:text-accent"
                       />
                     </Link>
                   </li>

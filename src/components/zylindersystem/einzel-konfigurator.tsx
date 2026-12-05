@@ -208,7 +208,7 @@ export function SystemEinzelKonfigurator({ daten, messhilfe, hilfe, ansicht, abs
           <div className="rounded-lg border border-border bg-surface p-4">
             <p className="text-small font-semibold text-foreground">{ansicht.seite.titel}</p>
             <p className="mt-1 text-small leading-relaxed text-foreground-muted">{ansicht.seite.text}</p>
-            <Link href={ansicht.seite.href} className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline">
+            <Link href={ansicht.seite.href} className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
               {ansicht.seite.linkText}
             </Link>
           </div>
@@ -244,7 +244,7 @@ export function SystemEinzelKonfigurator({ daten, messhilfe, hilfe, ansicht, abs
 
         {flow.step?.id === 'zylinder' && (
           <div className="space-y-4">
-            <a href="#weiterfuehrend" className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline">
+            <a href="#weiterfuehrend" className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline">
               <GlyphLineal size={16} className="shrink-0" />
               Zylinder richtig ausmessen
             </a>
@@ -334,7 +334,7 @@ export function SystemEinzelKonfigurator({ daten, messhilfe, hilfe, ansicht, abs
               satz={
                 <>
                   Die{' '}
-                  <Link href={ansicht.messhilfeHref} className="font-semibold text-primary underline">
+                  <Link href={ansicht.messhilfeHref} className="font-semibold text-accent underline">
                     Messhilfe
                   </Link>{' '}
                   zeigt, wo Sie messen. Oder rufen Sie uns an.

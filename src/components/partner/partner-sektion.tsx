@@ -32,7 +32,7 @@ export function PartnerSektion({ tone = 'default' }: { tone?: 'default' | 'muted
             </ButtonLink>
             <Link
               href={s.verweis.href}
-              className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-primary"
+              className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent"
             >
               {s.verweis.label}
               <GlyphPfeilRechts
@@ -44,11 +44,11 @@ export function PartnerSektion({ tone = 'default' }: { tone?: 'default' | 'muted
           </div>
         </div>
         <div className="lg:col-span-5">
-          <IconAutoschluessel size={56} aria-hidden className="hidden text-primary lg:block" />
+          <IconAutoschluessel size={56} aria-hidden className="hidden text-accent lg:block" />
           <ul className="mt-0 border-t border-border lg:mt-6">
             {s.punkte.map((punkt) => (
               <li key={punkt} className="flex items-center gap-3 border-b border-border py-4">
-                <GlyphHakenKreis size={18} aria-hidden className="shrink-0 text-primary" />
+                <GlyphHakenKreis size={18} aria-hidden className="shrink-0 text-accent" />
                 <span className="text-body font-semibold text-foreground">{punkt}</span>
               </li>
             ))}

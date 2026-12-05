@@ -176,7 +176,7 @@ export default async function AutoschluesselAnfragePage(props: {
                 className="group flex min-h-touch items-center justify-between gap-6 py-6"
               >
                 <span className="min-w-0">
-                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
+                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                     {link.label}
                   </span>
                   <span className="mt-1.5 block max-w-measure text-small leading-relaxed text-foreground-muted">
@@ -185,7 +185,7 @@ export default async function AutoschluesselAnfragePage(props: {
                 </span>
                 <GlyphPfeilRechts
                   size={18}
-                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                 />
               </Link>
             </li>

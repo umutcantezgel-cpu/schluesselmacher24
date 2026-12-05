@@ -54,6 +54,13 @@ describe('Schriftstufen der Website (FA-26-01)', () => {
     expect(TAILWIND).toMatch(/small:\s*\[\s*'var\(--text-small\)'/);
   });
 
+  it('der Kicker nutzt die Beschriftungsstufe text-caption (Dokument 06, Abschnitt 14)', () => {
+    const kicker = CSS.match(/\.kicker,\s*\.eyebrow\s*\{([^}]*)\}/);
+    expect(kicker).not.toBeNull();
+    expect(kicker![1]).toMatch(/@apply[^;]*\btext-caption\b/);
+    expect(kicker![1]).not.toMatch(/font-mono|uppercase|tracking-/);
+  });
+
   it('die Website setzt keine kleinere Schrift an den Stufen vorbei', () => {
     const funde: string[] = [];
     for (const datei of QUELLEN) {

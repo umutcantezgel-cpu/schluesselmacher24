@@ -114,7 +114,7 @@ export default async function CustomizingPage() {
           ))}
         </dl>
         {/* Satz gegen falsche Erwartungen im Wortlaut des Inhabers (FA-14-11), für Kunden als Grundsatz eingeleitet. */}
-        <figure className="mt-8 max-w-measure border-l-4 border-primary pl-4">
+        <figure className="mt-8 max-w-measure border-l-4 border-accent pl-4">
           <figcaption className="text-small font-semibold text-foreground-muted">{GRUNDSATZ_EINLEITUNG}</figcaption>
           <blockquote className="mt-1 text-body font-semibold leading-relaxed text-foreground">
             <p>{KEINE_FALSCHEN_VERSPRECHEN}</p>
@@ -170,7 +170,7 @@ export default async function CustomizingPage() {
             )}
             {/* Gewöhnlicher Verweis: Der Weg in die Liste geht auch ohne JavaScript. */}
             <p className="lg:col-span-2">
-              <Link href={alleGehaeuse} className="font-semibold text-primary underline-offset-2 hover:underline">
+              <Link href={alleGehaeuse} className="font-semibold text-accent underline-offset-2 hover:underline">
                 Alle Gehäuse ansehen
               </Link>
             </p>

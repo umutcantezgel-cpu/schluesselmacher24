@@ -81,7 +81,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
       {leiste && (
         <>
           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-px bg-border" />
-          <span aria-hidden="true" className="sm24-lesen-leiste absolute inset-y-0 left-0 w-0.5 bg-primary" />
+          <span aria-hidden="true" className="sm24-lesen-leiste absolute inset-y-0 left-0 w-0.5 bg-accent" />
         </>
       )}
       <ol className="border-t border-border">
@@ -91,7 +91,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             <li key={block.heading} className="border-b border-border">
               <a
                 href={`#${ankerKennung(block.heading)}`}
-                className="flex min-h-touch w-full items-baseline gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                className="flex min-h-touch w-full items-baseline gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
               >
                 <span
                   className={
@@ -149,7 +149,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
               return (
                 <section key={block.heading} className="flow-root" data-abschnitt={zu}>
                   {/* Trenner zwischen zwei Abschnitten: die Profillinie (B-02), gleicher Abstand oben und unten. Sie gehört zum Abschnitt, damit die Lesezeitleiste (B-24) lückenlos läuft. */}
-                  {index > 0 && <Profillinie text={block.heading} className="my-12 text-primary" />}
+                  {index > 0 && <Profillinie text={block.heading} className="my-12 text-accent" />}
                   <h2 id={ankerKennung(block.heading)} className="scroll-mt-28">
                     <span
                       aria-hidden="true"
@@ -171,7 +171,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           </div>
 
           <div>
-            <Profillinie text="Ihr nächster Schritt" className="my-12 text-primary" />
+            <Profillinie text="Ihr nächster Schritt" className="my-12 text-accent" />
             <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
               Ihr nächster Schritt
             </p>
@@ -199,12 +199,12 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                     <li key={eintrag.href} className="border-b border-border">
                       <Link
                         href={eintrag.href}
-                        className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                        className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
                       >
                         {eintrag.label}
                         <GlyphPfeilRechts
                           size={16}
-                          className="shrink-0 text-foreground-muted transition duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                          className="shrink-0 text-foreground-muted transition duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                         />
                       </Link>
                     </li>

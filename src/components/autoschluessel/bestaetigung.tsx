@@ -190,7 +190,7 @@ export function Bestaetigung({
         Stimmt etwas nicht?{' '}
         <Link
           href="/service-und-termin/kontakt"
-          className="rounded-sm font-semibold text-primary hover:underline"
+          className="rounded-sm font-semibold text-accent hover:underline"
         >
           Melden Sie sich bei uns
         </Link>{' '}

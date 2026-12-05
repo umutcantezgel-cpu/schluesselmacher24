@@ -228,7 +228,7 @@ export default async function SchluesselNachCodePage() {
               <Link
                 href="/schluessel-nach-vorlage"
                 prefetch={false}
-                className="font-semibold text-primary hover:underline"
+                className="font-semibold text-accent hover:underline"
               >
                 Dann hilft Ihnen Schlüssel nach Vorlage.
               </Link>
@@ -288,7 +288,7 @@ export default async function SchluesselNachCodePage() {
         {/* Code passt zu keiner Linie (FA-11-17): die Anfrage steht dauerhaft neben den Produkten. */}
         <p className="mt-6 text-small text-foreground-muted">
           Passt Ihr Code zu keinem Produkt, prüfen wir ihn auf Anfrage:{' '}
-          <Link href={CODE_ANFRAGE_PFAD} prefetch={false} className="font-semibold text-primary hover:underline">
+          <Link href={CODE_ANFRAGE_PFAD} prefetch={false} className="font-semibold text-accent hover:underline">
             Code anfragen
           </Link>
         </p>
@@ -346,7 +346,7 @@ export default async function SchluesselNachCodePage() {
                   <Link
                     href={kategoriePfad(kategorie.slug)}
                     prefetch={false}
-                    className="inline-flex min-h-touch items-center text-body font-semibold text-primary hover:underline"
+                    className="inline-flex min-h-touch items-center text-body font-semibold text-accent hover:underline"
                   >
                     {kategorie.name}
                   </Link>

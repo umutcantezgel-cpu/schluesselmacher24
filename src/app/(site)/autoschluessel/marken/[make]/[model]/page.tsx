@@ -517,7 +517,7 @@ export default async function ModelPage(props: PageProps) {
           <ol className="border-t border-border lg:col-span-7">
             {einordnung.map((punkt, index) => (
               <li key={punkt.titel} className="grid grid-cols-12 gap-x-4 border-b border-border py-6">
-                <span className="col-span-2 font-mono text-title font-semibold tabular-nums text-primary sm:col-span-1">
+                <span className="col-span-2 font-mono text-title font-semibold tabular-nums text-accent sm:col-span-1">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div className="col-span-10 sm:col-span-11">
@@ -551,7 +551,7 @@ export default async function ModelPage(props: PageProps) {
             {werkstattSeite && (
               <Link
                 href={`/standorte/${werkstattSeite.slug}`}
-                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
               >
                 Erreichbarkeit und Anreise: Standort {werkstattSeite.city}
                 <GlyphPfeilRechts size={16} />
@@ -563,7 +563,7 @@ export default async function ModelPage(props: PageProps) {
             <ol className="mt-3 border-t border-border">
               {texte.mitbringen.map((punkt, index) => (
                 <li key={punkt.titel} className="grid grid-cols-12 gap-x-4 border-b border-border py-4">
-                  <span className="col-span-2 font-mono text-title-sm font-semibold tabular-nums text-primary sm:col-span-1">
+                  <span className="col-span-2 font-mono text-title-sm font-semibold tabular-nums text-accent sm:col-span-1">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="col-span-10 sm:col-span-11">
@@ -650,10 +650,10 @@ export default async function ModelPage(props: PageProps) {
                     <li key={anderes.id}>
                       <Link
                         href={`/autoschluessel/marken/${make.slug}/${anderes.slug}`}
-                        className="group flex min-h-touch items-center justify-between gap-4 py-3 hover:text-primary"
+                        className="group flex min-h-touch items-center justify-between gap-4 py-3 hover:text-accent"
                       >
                         <span className="min-w-0">
-                          <span className="block text-body font-semibold text-foreground group-hover:text-primary">
+                          <span className="block text-body font-semibold text-foreground group-hover:text-accent">
                             {anderes.name}
                           </span>
                           <span className="block font-mono text-caption text-foreground-muted">
@@ -687,12 +687,12 @@ export default async function ModelPage(props: PageProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-primary"
+                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-accent"
                   >
                     {link.label}
                     <GlyphPfeilRechts
                       size={16}
-                      className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                      className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                     />
                   </Link>
                 </li>

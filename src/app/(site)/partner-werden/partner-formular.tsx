@@ -680,12 +680,12 @@ export function PartnerFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
                 type="checkbox"
                 checked={einwilligung}
                 onChange={(event) => setEinwilligung(event.target.checked)}
-                className="mt-0.5 size-5 shrink-0 accent-primary"
+                className="mt-0.5 size-5 shrink-0 accent-accent"
               />
               <span className="text-small leading-relaxed text-foreground">
                 Ich bin einverstanden, dass SCHLÜSSELMACHER24 meine Angaben und Nachweise zur Prüfung
                 dieser Bewerbung und zur Anbahnung einer Zusammenarbeit verarbeitet. Die{' '}
-                <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+                <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
                   Datenschutzhinweise
                 </Link>{' '}
                 habe ich zur Kenntnis genommen.

@@ -9,7 +9,7 @@ import { DRAW_DASHARRAY, motionStyle } from './motion/motion-style';
  * Das Profil wird aus `text` abgeleitet; gleicher Text ergibt dieselbe Linie.
  *
  * Mit `voll` läuft danach eine Haarlinie bis zum Rand des Elternelements.
- * Farbe über `currentColor` (z. B. `text-area` oder `text-primary`).
+ * Farbe über `currentColor` (z. B. `text-area` oder `text-accent`).
  * Dekorativ, deshalb `aria-hidden`. Die Linie zeichnet sich einmal (`sm24-draw`),
  * sobald ein Vorfahr `InView` den Bereich sichtbar meldet; ohne JavaScript oder
  * bei „Bewegung reduzieren“ steht sie sofort vollständig da.

@@ -42,14 +42,14 @@ function RechtlicheLinks({ seite = false }: { seite?: boolean }) {
           <Link
             href={link.href}
             className={cn(
-              'group inline-flex min-h-touch w-full items-center justify-between gap-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-primary',
+              'group inline-flex min-h-touch w-full items-center justify-between gap-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent',
               !seite && 'pr-4',
             )}
           >
             {link.label}
             <GlyphPfeilRechts
               size={16}
-              className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard group-hover:text-primary group-focus-visible:text-primary zeiger:group-hover:translate-x-1"
+              className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard group-hover:text-accent group-focus-visible:text-accent zeiger:group-hover:translate-x-1"
             />
           </Link>
         </li>

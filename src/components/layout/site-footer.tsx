@@ -30,7 +30,7 @@ function Feldtitel({ children }: { children: string }) {
 }
 
 const linkKlasse =
-  'inline-flex min-h-touch items-center text-small text-foreground-muted transition-colors duration-quick hover:text-primary md:min-h-0 md:py-1';
+  'inline-flex min-h-touch items-center text-small text-foreground-muted transition-colors duration-quick hover:text-accent md:min-h-0 md:py-1';
 
 /**
  * Fußbereich als Schriftfeld einer Werkstattzeichnung (KERN K-001): Felder mit
@@ -74,8 +74,8 @@ export async function SiteFooter() {
           {/* Marke und Anschrift */}
           <div className="border-b border-border py-8 md:border-r md:pr-8 lg:col-span-4 lg:border-b-0">
             <p className="flex items-baseline gap-1.5">
-              <span className="font-display text-title font-bold tracking-tight text-foreground">SCHLÜSSELMACHER</span>
-              <span className="font-display text-title font-bold tracking-tight text-primary">24</span>
+              <span className="font-display text-wortmarke font-bold tracking-tight text-foreground">SCHLÜSSELMACHER</span>
+              <span className="font-display text-wortmarke font-bold tracking-tight text-accent">24</span>
             </p>
             <p className="mt-3 max-w-xs text-small text-foreground-muted">
               Fachbetrieb für Autoschlüssel, Schlüssel- und Schließtechnik, elektronische
@@ -105,7 +105,7 @@ export async function SiteFooter() {
                       {telefonHref ? (
                         <a
                           href={telefonHref}
-                          className="font-mono tabular-nums transition-colors duration-quick hover:text-primary"
+                          className="font-mono tabular-nums transition-colors duration-quick hover:text-accent"
                         >
                           {kontaktDaten.telefon}
                         </a>
@@ -117,7 +117,7 @@ export async function SiteFooter() {
                   {kontaktDaten.email && (
                     <a
                       href={`mailto:${kontaktDaten.email}`}
-                      className="block transition-colors duration-quick hover:text-primary"
+                      className="block transition-colors duration-quick hover:text-accent"
                     >
                       {kontaktDaten.email}
                     </a>

@@ -77,7 +77,7 @@ export function TutorialInhalt({ tutorial, ratgeber, videosFrei = false }: Tutor
                 <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ausführlich im Ratgeber</p>
                 <Link
                   href={ratgeber.href}
-                  className="group mt-3 flex min-h-touch items-center justify-between gap-3 text-small font-semibold text-primary"
+                  className="group mt-3 flex min-h-touch items-center justify-between gap-3 text-small font-semibold text-accent"
                 >
                   <span className="[overflow-wrap:anywhere]">{ratgeber.label}</span>
                   <GlyphPfeilRechts
@@ -97,12 +97,12 @@ export function TutorialInhalt({ tutorial, ratgeber, videosFrei = false }: Tutor
                     <li key={link.href} className="border-b border-border">
                       <Link
                         href={link.href}
-                        className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                        className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
                       >
                         <span className="[overflow-wrap:anywhere]">{link.label}</span>
                         <GlyphPfeilRechts
                           size={16}
-                          className="shrink-0 text-foreground-muted transition duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary"
+                          className="shrink-0 text-foreground-muted transition duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent"
                         />
                       </Link>
                     </li>

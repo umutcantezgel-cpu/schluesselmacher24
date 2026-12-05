@@ -76,7 +76,7 @@ export function KraftradSuche({
       {status === 'fehler' && (
         <p className="text-small text-foreground-muted" role="status">
           Die Liste ist gerade nicht erreichbar. Tragen Sie Hersteller und Typ bitte selbst ein.{' '}
-          <button type="button" onClick={laden} className="font-semibold text-primary hover:underline">
+          <button type="button" onClick={laden} className="font-semibold text-accent hover:underline">
             Erneut versuchen
           </button>
         </p>

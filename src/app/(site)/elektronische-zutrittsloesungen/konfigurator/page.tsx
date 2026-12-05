@@ -138,12 +138,12 @@ export default async function ZutrittKonfiguratorPage(props: {
             <li key={link.href} className="border-b border-border">
               <Link
                 href={link.href}
-                className="group flex min-h-touch items-center justify-between gap-4 py-4 text-body font-semibold text-foreground hover:text-primary"
+                className="group flex min-h-touch items-center justify-between gap-4 py-4 text-body font-semibold text-foreground hover:text-accent"
               >
                 {link.label}
                 <GlyphPfeilRechts
                   size={16}
-                  className="shrink-0 text-primary transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
+                  className="shrink-0 text-accent transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
                 />
               </Link>
             </li>

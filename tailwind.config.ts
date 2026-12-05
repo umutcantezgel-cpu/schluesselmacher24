@@ -95,6 +95,8 @@ const config = {
           DEFAULT: 'oklch(var(--destructive) / <alpha-value>)',
           foreground: 'oklch(var(--destructive-foreground) / <alpha-value>)',
         },
+        /* Farbe der „24“ der Wortmarke (Dokument 06, 12.2) */
+        'wortmarke-24': 'oklch(var(--wortmarke-24) / <alpha-value>)',
         area: {
           DEFAULT: 'oklch(var(--area) / <alpha-value>)',
           strong: 'oklch(var(--area-strong) / <alpha-value>)',
@@ -107,12 +109,21 @@ const config = {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 4px)',
         sm: 'calc(var(--radius) - 6px)',
+        /* Fusionslauf (Dokument 06, Abschnitt 5): Karte 16, Bild 12, Knopf 10, Feld 8 */
+        karte: 'var(--radius-karte)',
+        bild: 'var(--radius-bild)',
+        knopf: 'var(--radius-knopf)',
+        feld: 'var(--radius-feld)',
       },
       /* Seitenverhältnisse der Bildstellen (ImageSlot.ratio) */
       aspectRatio: {
         '4/3': '4 / 3',
         '3/2': '3 / 2',
         '21/9': '21 / 9',
+        /* Hero Desktop, Karten, Hero mobil (Dokument 06, Abschnitt 9) */
+        '8/3': '8 / 3',
+        '16/10': '16 / 10',
+        '15/26': '15 / 26',
       },
       /* Typoskala (KERN K-005): fließend zwischen 390 und 1440 px. */
       fontSize: {
@@ -120,11 +131,15 @@ const config = {
         small: ['var(--text-small)', { lineHeight: '1.5' }],
         body: ['var(--text-body)', { lineHeight: '1.6' }],
         eingabe: ['var(--text-eingabe)', { lineHeight: '1.5' }],
-        lead: ['var(--text-lead)', { lineHeight: '1.55' }],
+        lead: ['var(--text-lead)', { lineHeight: '1.6' }],
         'title-sm': ['var(--text-title-sm)', { lineHeight: '1.35' }],
-        title: ['var(--text-title)', { lineHeight: '1.3' }],
-        headline: ['var(--text-headline)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
+        /* Fusionslauf (Dokument 06, Abschnitt 3): große Überschriften, 700, eng */
+        title: ['var(--text-title)', { lineHeight: '1.3', letterSpacing: '-0.01em' }],
+        headline: ['var(--text-headline)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+        seitentitel: ['var(--text-seitentitel)', { lineHeight: '1.17', letterSpacing: '-0.02em' }],
         display: ['var(--text-display)', { lineHeight: '1.04', letterSpacing: '-0.025em' }],
+        /* Wortmarke: Größe unverändert (G9) */
+        wortmarke: ['var(--text-wortmarke)', { lineHeight: '1.3' }],
       },
       borderWidth: {
         /* Haarlinie der Bemaßung */
@@ -137,7 +152,9 @@ const config = {
       },
       spacing: {
         section: 'var(--space-section)',
+        'section-unten': 'var(--space-section-unten)',
         'section-tight': 'var(--space-section-tight)',
+        'kopf-kompakt': 'var(--kopf-kompakt)',
         gutter: 'var(--space-gutter)',
         header: 'var(--header-height)',
       },
@@ -166,10 +183,13 @@ const config = {
       },
       maxWidth: {
         shell: 'var(--shell-max)',
+        'shell-shop': 'var(--shell-max-shop)',
         /* Messbreite für Fließtext: 60–75 Zeichen je Zeile */
         measure: '68ch',
       },
       boxShadow: {
+        /* nur Aufgaben-Kachel (Dokument 06, Abschnitt 6) */
+        karte: 'var(--schatten-karte)',
         raised: '0 1px 2px oklch(var(--shadow-color) / 0.06), 0 10px 24px -12px oklch(var(--shadow-color) / 0.22)',
         overlay: '0 2px 6px oklch(var(--shadow-color) / 0.08), 0 20px 44px -14px oklch(var(--shadow-color) / 0.3)',
         /* Leuchten der Kacheln und Hauptaktionen bei Hover und Fokus (B-30, Token --leuchten) */

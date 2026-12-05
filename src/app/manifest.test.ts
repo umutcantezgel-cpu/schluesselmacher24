@@ -7,8 +7,8 @@ describe('Web-App-Manifest', () => {
     const m = manifest();
     expect(m.short_name).toBe('SCHLÜSSELMACHER24');
     expect(m.lang).toBe('de');
-    // --background: 0.9882 0.0028 255 (globals.css, OKLCH; vorher HSL 214 45% 98.6%)
-    expect(m.background_color).toBe('#fafbfd');
+    // --background: 1 0 0 (globals.css, OKLCH; Dokument 06, 2.2, Fusionslauf A-092; vorher 0.9882 0.0028 255)
+    expect(m.background_color).toBe('#ffffff');
     expect(m.theme_color).toBe(m.background_color);
     expect(m.icons?.map((icon) => icon.src)).toEqual(['/favicon.ico', '/icon.svg', '/apple-icon']);
   });

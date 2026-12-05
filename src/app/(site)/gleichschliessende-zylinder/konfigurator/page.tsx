@@ -105,14 +105,14 @@ export default async function CylinderConfiguratorPage() {
             <li key={link.href} className="border-b border-border">
               <Link
                 href={link.href}
-                className="group flex min-h-touch-lg items-center justify-between gap-4 py-5 transition-colors duration-quick hover:text-primary"
+                className="group flex min-h-touch-lg items-center justify-between gap-4 py-5 transition-colors duration-quick hover:text-accent"
               >
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">
                   {link.label}
                 </span>
                 <GlyphPfeilRechts
                   size={18}
-                  className="shrink-0 text-foreground-muted transition duration-quick ease-standard ruhig:transition-none group-hover:text-primary group-focus-visible:text-primary zeiger:group-hover:translate-x-1"
+                  className="shrink-0 text-foreground-muted transition duration-quick ease-standard ruhig:transition-none group-hover:text-accent group-focus-visible:text-accent zeiger:group-hover:translate-x-1"
                 />
               </Link>
             </li>

@@ -178,7 +178,7 @@ export default async function SicherheitstechnikPage() {
                     <p className="mt-2 max-w-measure text-body text-foreground-muted">
                       {item.body}
                     </p>
-                    <span className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary">
+                    <span className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent">
                       {item.linkLabel}
                       <GlyphPfeilRechts
                         size={16}
@@ -319,7 +319,7 @@ export default async function SicherheitstechnikPage() {
           role="note"
           className="mt-12 flex max-w-3xl gap-4 rounded-lg border border-border bg-surface p-5 sm:p-6"
         >
-          <GlyphInfo size={22} className="mt-1 shrink-0 text-primary" />
+          <GlyphInfo size={22} className="mt-1 shrink-0 text-accent" />
           <div className="min-w-0">
             <p className="text-title-sm font-semibold text-foreground">
               Verantwortlich für die Nutzung ist die Betreiberin oder der Betreiber der Anlage
@@ -356,7 +356,7 @@ export default async function SicherheitstechnikPage() {
             <p className="mt-4">
               <Link
                 href="/rechtliches/datenschutz"
-                className="inline-flex min-h-touch items-center font-semibold text-primary hover:underline"
+                className="inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
               >
                 Hinweise zum Datenschutz
               </Link>
@@ -383,7 +383,7 @@ export default async function SicherheitstechnikPage() {
               <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">{eintrag.text}</p>
               <Link
                 href={eintrag.href}
-                className="group mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary"
+                className="group mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent"
               >
                 {eintrag.link}
                 <GlyphPfeilRechts
@@ -401,12 +401,12 @@ export default async function SicherheitstechnikPage() {
               <li key={link.href} className="border-b border-border">
                 <Link
                   href={link.href}
-                  className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                  className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
                 >
                   {link.label}
                   <GlyphPfeilRechts
                     size={16}
-                    className="shrink-0 text-primary transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
+                    className="shrink-0 text-accent transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
                   />
                 </Link>
               </li>

@@ -68,7 +68,7 @@ export function HerstellerAngabeWahl({ systeme, wert, onWahl }: HerstellerAngabe
       <p className="text-small leading-relaxed text-foreground-muted">{HERSTELLER_ANGABE_SATZ}</p>
       <p className="text-small leading-relaxed text-foreground-muted">
         Weitere Hersteller oder Sonderlösungen auf Anfrage. Schreiben Sie uns über die{' '}
-        <Link href="/service-und-termin/anfrage?thema=gleichschliessende-zylinder" className="font-semibold text-primary hover:underline">
+        <Link href="/service-und-termin/anfrage?thema=gleichschliessende-zylinder" className="font-semibold text-accent hover:underline">
           allgemeine Anfrage
         </Link>
         .
@@ -104,7 +104,7 @@ export function AnfrageWeg({ sperrText, href, mitPlan, hersteller, komponenten =
         {komponenten && mitPlan ? ' Zusatzkomponenten nennen Sie uns dort bitte bei den Hinweisen.' : ''}
       </p>
       <p className="mt-3">
-        <Link href={href} prefetch={false} className="font-semibold text-primary underline">
+        <Link href={href} prefetch={false} className="font-semibold text-accent underline">
           Zusammenstellung als Anfrage schicken
         </Link>
       </p>

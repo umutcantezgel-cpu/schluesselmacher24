@@ -198,7 +198,7 @@ function HilfeBeiUnterlagen({ telefon, erreichbarkeit }: { telefon?: string; err
           <li>
             Rufen Sie uns an:{' '}
             {telefonHref ? (
-              <a href={telefonHref} className="font-mono font-semibold tabular-nums text-primary">
+              <a href={telefonHref} className="font-mono font-semibold tabular-nums text-accent">
                 {telefon}
               </a>
             ) : (
@@ -211,7 +211,7 @@ function HilfeBeiUnterlagen({ telefon, erreichbarkeit }: { telefon?: string; err
           Später weitermachen: Ihre Angaben bleiben auf diesem Gerät gespeichert. Die Fotos wählen Sie dann bitte erneut aus.
         </li>
         <li>
-          <Link href="/beratung#rueckruf" className="font-semibold text-primary underline">
+          <Link href="/beratung#rueckruf" className="font-semibold text-accent underline">
             Rückruf erbitten
           </Link>
           : Wir rufen Sie an und klären Ihre Fragen.
@@ -1069,7 +1069,7 @@ export function Assistent({
                   listenZiel.art === 'anfrage' ? (
                     <p className="text-small text-foreground-muted">
                       Für den {listenZiel.name} prüfen wir Ihre Angaben persönlich.{' '}
-                      <Link href={anfrageHref({ marke: listenReihe.marke, reihe: listenReihe.reihe })} className="font-semibold text-primary hover:underline">
+                      <Link href={anfrageHref({ marke: listenReihe.marke, reihe: listenReihe.reihe })} className="font-semibold text-accent hover:underline">
                         Weiter zur Anfrage mit Fahrzeugschein und drei Schlüsselfotos
                       </Link>
                     </p>
@@ -1077,7 +1077,7 @@ export function Assistent({
                     <button
                       type="button"
                       onClick={() => fahrzeugGewaehlt({ ziel: listenZiel, eintrag: listenReihe })}
-                      className="inline-flex min-h-touch items-center text-body font-semibold text-primary hover:underline"
+                      className="inline-flex min-h-touch items-center text-body font-semibold text-accent hover:underline"
                     >
                       Weiter mit {listenZiel.name}
                     </button>
@@ -1212,7 +1212,7 @@ export function Assistent({
               <span>
                 Ihr Fahrzeug: <strong className="font-semibold">{make.name} {isOtherModel ? data.modelOther : (model?.name ?? '')}</strong>
               </span>
-              <button type="button" onClick={() => flow.goTo('marke')} className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline">
+              <button type="button" onClick={() => flow.goTo('marke')} className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
                 Ändern
               </button>
             </p>

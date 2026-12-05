@@ -102,7 +102,7 @@ export function VorherNachher({ vorher, nachher, titel, className, sizes = '(min
           value={anteil}
           aria-valuetext={reglerText(anteil)}
           onChange={(e) => setAnteil(Number(e.currentTarget.value))}
-          className="w-full accent-primary"
+          className="w-full accent-accent"
         />
         <p className="text-small text-foreground-muted">
           <span className="font-semibold text-foreground">Vorher:</span> {vorher.beschriftung}

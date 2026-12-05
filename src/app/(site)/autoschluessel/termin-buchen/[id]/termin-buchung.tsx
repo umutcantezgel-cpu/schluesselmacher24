@@ -357,11 +357,11 @@ export function TerminBuchung({
 
           <p className="text-small leading-relaxed text-foreground-muted">
             Bitte lesen Sie vor der Buchung unsere{' '}
-            <Link href="/rechtliches/agb" target="_blank" className="font-semibold text-primary hover:underline">
+            <Link href="/rechtliches/agb" target="_blank" className="font-semibold text-accent hover:underline">
               AGB
             </Link>{' '}
             und die{' '}
-            <Link href="/rechtliches/widerruf" target="_blank" className="font-semibold text-primary hover:underline">
+            <Link href="/rechtliches/widerruf" target="_blank" className="font-semibold text-accent hover:underline">
               Widerrufsbelehrung
             </Link>
             . Beide öffnen sich in einem neuen Fenster; Ihre Angaben bleiben hier erhalten.

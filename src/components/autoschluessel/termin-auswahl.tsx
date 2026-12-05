@@ -150,7 +150,7 @@ export function TerminAuswahl({
                   className={cn(
                     'min-h-touch w-24 shrink-0 snap-start rounded-lg border px-3 py-2.5 text-left transition-colors duration-quick',
                     offen
-                      ? 'border-primary bg-primary-soft'
+                      ? 'border-accent bg-accent-soft'
                       : 'border-border bg-surface hover:border-border-strong',
                   )}
                 >
@@ -185,7 +185,7 @@ export function TerminAuswahl({
                     className={cn(
                       'min-h-touch rounded-lg border px-3 py-2.5 text-left transition-colors duration-quick',
                       gewaehlt
-                        ? 'border-primary bg-primary-soft'
+                        ? 'border-accent bg-accent-soft'
                         : 'border-border bg-surface hover:border-border-strong',
                     )}
                   >

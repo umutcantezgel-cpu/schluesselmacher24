@@ -104,7 +104,7 @@ export function GrenzeHinweis({ text }: { text: string }) {
   return (
     <Alert tone="info" title="Größeres Vorhaben?">
       {text}{' '}
-      <Link href={SCHLIESSANLAGEN_ANFRAGE} className="font-semibold text-primary hover:underline">
+      <Link href={SCHLIESSANLAGEN_ANFRAGE} className="font-semibold text-accent hover:underline">
         Kostenlose Anfrage für Schließanlagen
       </Link>
     </Alert>

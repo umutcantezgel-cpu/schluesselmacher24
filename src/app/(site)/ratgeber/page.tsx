@@ -68,12 +68,12 @@ export default async function RatgeberPage() {
                           className={cn('group flex flex-col gap-2', guideIndex > 0 ? 'py-5' : 'pb-5 lg:pt-1')}
                         >
                           <span className="flex items-start justify-between gap-3">
-                            <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">
+                            <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">
                               {guide.title}
                             </span>
                             <GlyphPfeilRechts
                               size={18}
-                              className="mt-1 shrink-0 text-primary transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
+                              className="mt-1 shrink-0 text-accent transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
                             />
                           </span>
                           <span className="max-w-measure text-small text-foreground-muted">{guide.excerpt}</span>
@@ -92,7 +92,7 @@ export default async function RatgeberPage() {
         {tutorials.length > 0 && (
           <p className="mt-10 max-w-measure text-body text-foreground-muted">
             Kurze Schritt-für-Schritt-Anleitungen, zum Beispiel zu Fotos, Maßen und zur Einsendung, stehen in den{' '}
-            <Link href="/tutorials" className="font-semibold text-primary underline-offset-4 hover:underline">
+            <Link href="/tutorials" className="font-semibold text-accent underline-offset-4 hover:underline">
               Tutorials
             </Link>
             .

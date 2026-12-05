@@ -38,9 +38,9 @@ export function EinwilligungHinweis() {
       <p className="mt-1.5 text-small leading-relaxed text-foreground-muted">
         Mit Ihrer Einwilligung messen wir mit Google Analytics, wie die Seite genutzt wird. Dabei
         können Daten in die USA übertragen werden. Ohne Einwilligung bleibt die Statistik aus.
-        Mehr in der <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">Datenschutzerklärung</Link>{' '}
+        Mehr in der <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">Datenschutzerklärung</Link>{' '}
         und unter{' '}
-        <Link href="/rechtliches/cookie-einstellungen" className="font-semibold text-primary hover:underline">
+        <Link href="/rechtliches/cookie-einstellungen" className="font-semibold text-accent hover:underline">
           Cookie-Einstellungen
         </Link>
         .

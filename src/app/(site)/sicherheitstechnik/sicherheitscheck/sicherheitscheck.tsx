@@ -406,7 +406,7 @@ function LegalNotice({ className }: { className?: string }) {
         <li>Wir beraten technisch und leisten keine Rechtsberatung.</li>
       </ul>
       <p className="mt-3">
-        <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+        <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
           Hinweise zum Datenschutz
         </Link>
       </p>
@@ -1209,14 +1209,14 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
                 type="checkbox"
                 checked={data.privacy}
                 onChange={(event) => flow.set('privacy', event.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 rounded border-border-strong text-primary"
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-border-strong text-accent"
               />
               <span className="text-small leading-relaxed text-foreground-muted">
                 Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage
                 gespeichert und verarbeitet werden.{' '}
                 <Link
                   href="/rechtliches/datenschutz"
-                  className="font-semibold text-primary hover:underline"
+                  className="font-semibold text-accent hover:underline"
                 >
                   Hinweise zum Datenschutz
                 </Link>

@@ -61,12 +61,12 @@ export function OptionCard({
     ? [
         'relative transition-colors duration-quick',
         'fokus-innen:ring-2 fokus-innen:ring-inset fokus-innen:ring-ring',
-        checked ? 'bg-primary-soft ring-1 ring-inset ring-primary' : 'bg-surface hover:bg-surface-muted',
+        checked ? 'bg-accent-soft ring-1 ring-inset ring-accent' : 'bg-surface hover:bg-surface-muted',
       ]
     : [
         'relative rounded-lg border transition-colors duration-quick',
         'fokus-innen:ring-2 fokus-innen:ring-ring fokus-innen:ring-offset-2 fokus-innen:ring-offset-background',
-        checked ? 'border-primary bg-primary-soft' : 'border-border bg-surface hover:border-border-strong',
+        checked ? 'border-accent bg-accent-soft' : 'border-border bg-surface hover:border-border-strong',
       ];
   const bildOben = bild && bildLage === 'oben';
 
@@ -102,7 +102,7 @@ export function OptionCard({
           className={cn(
             'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border transition-colors duration-quick',
             multiple ? 'rounded' : 'rounded-full',
-            checked ? 'border-primary bg-primary text-primary-foreground' : 'border-border-strong bg-surface',
+            checked ? 'border-accent bg-accent text-accent-foreground' : 'border-border-strong bg-surface',
           )}
         >
           {checked && <GlyphHaken size={14} />}
@@ -144,7 +144,7 @@ export function OptionCard({
         </span>
       )}
 
-      {checked && children && <div className="border-t border-primary/20 p-4">{children}</div>}
+      {checked && children && <div className="border-t border-accent/20 p-4">{children}</div>}
     </div>
   );
 }

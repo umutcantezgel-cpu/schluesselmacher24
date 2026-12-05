@@ -109,8 +109,8 @@ export default async function GehaeuseTeilePage(props: SeiteProps) {
           ].map((link) => (
             <li key={link.href} className="border-b border-border">
               <Link href={link.href} className="group flex min-h-touch items-center gap-4 py-5">
-                <span className="min-w-0 flex-1 text-title-sm font-semibold text-foreground group-hover:text-primary">{link.label}</span>
-                <GlyphPfeilRechts size={18} className="shrink-0 text-foreground-muted group-hover:text-primary" />
+                <span className="min-w-0 flex-1 text-title-sm font-semibold text-foreground group-hover:text-accent">{link.label}</span>
+                <GlyphPfeilRechts size={18} className="shrink-0 text-foreground-muted group-hover:text-accent" />
               </Link>
             </li>
           ))}
@@ -266,7 +266,7 @@ function MitTeilen({ filter, teile, quellen }: { filter: FahrzeugteilFilter; tei
             ) : (
               <p className="mt-6 max-w-measure text-body text-foreground-muted">
                 Für Ihr Fahrzeug haben wir kein eigenes Teil. Fragen Sie uns gern über die{' '}
-                <Link href={GEHAEUSE_ANFRAGE_PFAD} className="font-semibold text-primary hover:underline">Gehäuse-Anfrage</Link>.
+                <Link href={GEHAEUSE_ANFRAGE_PFAD} className="font-semibold text-accent hover:underline">Gehäuse-Anfrage</Link>.
               </p>
             )}
             {gruppen.allgemein.length > 0 && (
@@ -292,7 +292,7 @@ function TeileListe({ karten }: { karten: TeilKarte[] }) {
             <CardBody className="flex h-full flex-col gap-3">
               <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{k.teileart}</p>
               <h3 className="text-title-sm font-semibold text-foreground">
-                <Link href={artikelPfad(k.slug)} className="after:absolute after:inset-0 hover:text-primary">
+                <Link href={artikelPfad(k.slug)} className="after:absolute after:inset-0 hover:text-accent">
                   {k.name}
                 </Link>
               </h3>

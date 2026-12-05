@@ -135,9 +135,9 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
                   aria-hidden
                   className={[
                     'flex h-6 w-11 items-center rounded-full p-0.5 transition-colors duration-quick ease-standard',
-                    checked ? 'bg-primary' : 'bg-surface-sunken',
+                    checked ? 'bg-accent' : 'bg-surface-sunken',
                     category.locked || !category.active ? 'opacity-60' : '',
-                    !category.locked && category.active && checked ? 'group-hover:bg-primary-hover' : '',
+                    !category.locked && category.active && checked ? 'group-hover:bg-accent/90' : '',
                     !category.locked && category.active && !checked ? 'group-hover:bg-surface-muted' : '',
                   ].join(' ')}
                 >
@@ -148,7 +148,7 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
                       checked ? 'translate-x-5' : 'translate-x-0',
                     ].join(' ')}
                   >
-                    {checked && <GlyphHaken size={14} className="text-primary" />}
+                    {checked && <GlyphHaken size={14} className="text-accent" />}
                   </span>
                 </span>
                 <span className="sr-only">{category.label} aktivieren</span>

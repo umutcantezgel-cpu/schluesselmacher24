@@ -74,25 +74,24 @@ header a[aria-label$='Startseite'] > span {
    Abstufungsregel auf hellem Grund: Text- und Aktionsfarbe L 0,36, Grafikfarbe
    L 0,52, Fokusring L 0,58, helle Flächen L 0,96; ein Farbton (262°). Neutrale
    Stufen im Stahlblau (H 255 bis 266, Buntheit unter 0,05).
-   Die Seite ist hell (A-078, Vorgabe des Nutzers vom 18.11.2026): Kopfzeile, erster
-   Bildschirm, Seitenkopf, Fuß und die Leisten am Telefon stehen auf hellem Grund.
-   Die Bühne (`.buehne`, weiter unten) belegt denselben Satz Tokens auf dunkelblauem
-   Grund neu, mit eisblauen Lichtern (Farbton 235°); sie bleibt als Baustein für
-   dunkle Bänder und Karten (`Section tone="ink"`, `Card variant="ink"`), die
-   zurzeit keine Seite nutzt. Den Farbton verschiebt man an einer Stelle:
-   `--primary*` und `--ring` hier, die Bühne darunter, `MARKENBLAU` in `area-theme.ts`.
+   Fusionslauf (A-092, Dokument 06): Flächen Weiß, Hellgrau und Fast-Schwarz im Wechsel.
+   Rollen: `--accent` (Markenblau #123780) für Links, Navigation, Auswahl; `--primary` ist die
+   Handlungsfarbe (Variante A: #C04606) nur für Hauptknopf, Kachelpfeil, Zahlkreis, Sprunglink;
+   die „24“ trägt `--wortmarke-24`. Die Variante schaltet `FARBVARIANTE` in `area-theme.ts`
+   über `data-farbe` am `<html>`. Die dunkle Fläche (`.flaeche-dunkel`, weiter unten) belegt
+   denselben Satz Tokens neu, ohne Verlauf und Licht.
    Bewusst KEINE Notdienst-Optik (kein Gelb/Schwarz, keine Signalfarben
-   als Flächen), kein Lila, kein Indigo, kein Neon. Kontraste, Farbraum und
-   Regel prüft `src/lib/visual/area-theme.test.ts` (auch für die Bühne).
+   als Flächen), kein Lila, kein Indigo, kein Neon, kein Verlauf. Kontraste, Farbraum und
+   Regel prüft `src/lib/visual/area-theme.test.ts` (auch für die dunkle Fläche).
    ========================================================================== */
 
 @layer base {
   :root {
     /* Flächen */
-    --background: 0.9882 0.0028 255;
+    --background: 1 0 0;
     --surface: 1 0 0;
-    --surface-muted: 0.971 0.0077 255;
-    --surface-sunken: 0.9377 0.0123 255;
+    --surface-muted: 0.972 0.003 255;
+    --surface-sunken: 0.945 0.005 255;
     --surface-ink: 0.2581 0.041 265.9;
     /* Plakette: helle Fläche unter freigegebenen Herstellerlogos, auch auf der Bühne hell */
     --plakette: 1 0 0;
@@ -100,28 +99,30 @@ header a[aria-label$='Startseite'] > span {
     /* Text */
     --foreground: 0.2497 0.0366 266;
     --foreground-muted: 0.4654 0.0347 262.8;
-    --foreground-subtle: 0.5408 0.0295 259.9;
-    --foreground-inverse: 0.9882 0.0028 255;
+    --foreground-subtle: 0.515 0.03 260;
+    --foreground-inverse: 1 0 0;
 
     /* Linien */
-    --border: 0.9091 0.0162 255;
-    --border-strong: 0.8119 0.024 255.1;
-    --input: 0.8684 0.0209 255.1;
+    --border: 0.922 0.006 255;
+    --border-strong: 0.62 0.02 258;
+    --input: 0.62 0.02 258;
     --ring: 0.58 0.19 262;
 
-    /* Primär — Markenblau (Links, Schaltflächen; die „24“ trägt auf hellem Grund die Grafikfarbe) */
+    /* Primär — Handlungsfarbe: Hauptknopf, Kachelpfeil, Zahlkreis, Sprunglink (Variante B hier, A im Block :root[data-farbe='a']) */
     --primary: 0.36 0.13 262;
     --primary-hover: 0.29 0.11 262;
     --primary-soft: 0.96 0.018 262;
     --primary-foreground: 1 0 0;
+    /* Farbe der „24“ der Wortmarke; Form und Größe bleiben (G9) */
+    --wortmarke-24: 0.52 0.17 262;
 
     /* Sekundär */
-    --secondary: 0.9487 0.0137 255;
+    --secondary: 0.955 0.006 255;
     --secondary-foreground: 0.2497 0.0366 266;
 
-    /* Akzent — Technisch-Teal, sparsam für Bestätigungen */
-    --accent: 0.485 0.069 209.4;
-    --accent-soft: 0.96 0.013 209.4;
+    /* Akzent — Markenblau (#123780): Links, Navigation, Auswahl, Haken, Balken (Dokument 06, 2.1) */
+    --accent: 0.36 0.13 262;
+    --accent-soft: 0.96 0.018 262;
     --accent-foreground: 1 0 0;
 
     /* Funktionsfarben — nur für Status, nie als Markenfläche */
@@ -133,20 +134,24 @@ header a[aria-label$='Startseite'] > span {
     --danger-soft: 0.96 0.013 25.4;
     /* Hinweis: neutral in der Tinte der Seite, kein zweiter Farbakzent */
     --info: 0.4654 0.0347 262.8;
-    --info-soft: 0.971 0.0077 255;
+    --info-soft: 0.972 0.003 255;
 
     /* Karten / Popover */
     --card: 1 0 0;
     --card-foreground: 0.2497 0.0366 266;
     --popover: 1 0 0;
     --popover-foreground: 0.2497 0.0366 266;
-    --muted: 0.9487 0.0137 255;
+    --muted: 0.955 0.006 255;
     --muted-foreground: 0.4654 0.0347 262.8;
     --destructive: 0.485 0.161 25.4;
     --destructive-foreground: 1 0 0;
 
-    /* Kanten: kleine Radien wie an einem Werkstück */
+    /* Kanten (Dokument 06, Abschnitt 5): Karte 16, Bild 12, Knopf 10, Feld 8; --radius bleibt für den Bestand */
     --radius: 0.625rem;
+    --radius-karte: 1rem;
+    --radius-bild: 0.75rem;
+    --radius-knopf: 0.625rem;
+    --radius-feld: 0.5rem;
 
     /* Haarlinie der Bemaßung (Augenbraue, Profillinie, Trenner) */
     --strich: 1.5px;
@@ -155,6 +160,8 @@ header a[aria-label$='Startseite'] > span {
 
     /* Schattenfarbe für `shadow-raised` und `shadow-overlay` */
     --shadow-color: 0.2744 0.0504 265.6;
+    /* Schatten nur an der Aufgaben-Kachel (Dokument 06, Abschnitt 6) */
+    --schatten-karte: 0 12px 32px -16px oklch(var(--shadow-color) / 0.3);
 
     /* Leuchten (B-30): Lichthof in der Bereichsfarbe bei Hover und Fokus, nur als Rückmeldung */
     --leuchten: 0 0 24px 0 oklch(var(--area) / 0.28);
@@ -164,7 +171,10 @@ header a[aria-label$='Startseite'] > span {
     /* Layout */
     --header-height: 4rem;
     --header-height-md: 5rem;
-    --shell-max: 1240px;
+    --shell-max: 1280px;
+    --shell-max-shop: 1440px;
+    /* Höhe des kompakten Kopfs am Telefon (beim Hochscrollen) */
+    --kopf-kompakt: 4rem;
 
     /* Typoskala — fließend zwischen 390 und 1440 px Breite (KERN K-005, 2.0 für Laien:
        Fließtext mobil 17 px, Eingaben 17 px, Hilfstexte 15 px; Einleitung und Kartentitel
@@ -176,19 +186,24 @@ header a[aria-label$='Startseite'] > span {
     --text-eingabe: 1.0625rem;
     --text-lead: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
     --text-title-sm: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
-    --text-title: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
-    --text-headline: clamp(1.625rem, 1.39rem + 0.95vw, 2.25rem);
-    --text-display: clamp(2.125rem, 1.5rem + 2.5vw, 3.75rem);
+    --text-title: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+    /* Wortmarke: der frühere Wert von --text-title, Größe unverändert (G9) */
+    --text-wortmarke: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+    --text-headline: clamp(1.75rem, 1.518rem + 0.952vw, 2.375rem);
+    --text-seitentitel: clamp(2rem, 1.629rem + 1.524vw, 3rem);
+    --text-display: clamp(2.375rem, 1.771rem + 2.476vw, 4rem);
 
-    /* Abstände der Abschnitte und Spalten */
-    --space-section: clamp(3.5rem, 2.6rem + 3.7vw, 6.5rem);
+    /* Abstände der Abschnitte und Spalten: oben 80/48 px (Dokument 03, 2.2) */
+    --space-section: clamp(3rem, 2.257rem + 3.048vw, 5rem);
+    /* Sektion unten: 56 px Desktop, 24 px mobil (Dokument 03, 2.2; A-092-06) */
+    --space-section-unten: clamp(1.5rem, 0.757rem + 3.048vw, 3.5rem);
     --space-section-tight: clamp(2.5rem, 2rem + 2vw, 4rem);
     --space-gutter: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
 
     /* Bewegung — Dauern und Kurven (KERN K-007) */
     --dauer-instant: 120ms;
-    --dauer-quick: 180ms;
-    --dauer-base: 280ms;
+    --dauer-quick: 200ms;
+    --dauer-base: 300ms;
     --dauer-slow: 400ms;
     --dauer-enter: 600ms;
     --dauer-scene: 900ms;
@@ -196,6 +211,15 @@ header a[aria-label$='Startseite'] > span {
     --kurve-enter: cubic-bezier(0.16, 1, 0.3, 1);
     --kurve-exit: cubic-bezier(0.4, 0, 1, 1);
     --kurve-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* D-FARBE Variante A „Blau + Orange“ (A-092; Dokument 06, 2.4): genau diese drei Zeilen. Orange nur auf
+     Hauptknopf, Kachelpfeil, Zahlkreis, Sprunglink; nie auf Links, Text, Fokus, Status, Feldrändern.
+     Die „24“ bleibt wie heute: Logo unverändert (Fusionslauf, G9; A-092-08). */
+  :root[data-farbe='a'] {
+    --primary: 0.555 0.168 41;
+    --primary-hover: 0.49 0.15 41;
+    --primary-soft: 0.965 0.017 52;
   }
 
   @media (min-width: 768px) {
@@ -206,79 +230,69 @@ header a[aria-label$='Startseite'] > span {
 }
 
 /* ==========================================================================
-   Bühne (A-074): dunkelblauer Grund mit eisblauen Lichtern, als ein Baustein.
-   `.buehne` belegt denselben Satz Tokens neu – kein zweites Farbsystem; Bausteine
-   darin nutzen weiter `bg-surface`, `text-foreground`, `text-primary`, `ring-ring`
-   usw. `.buehne-licht` legt einen ruhigen Verlauf nur aus CSS darunter (kein Bild,
-   keine Bewegung, kein Filter über Text). Wo ja: nur `Section tone="ink"` und
-   `Card variant="ink"` (dunkle Bänder und Karten; zurzeit von keiner Seite genutzt).
-   Wo nein (A-078): Kopfzeile, erster Bildschirm, Seitenkopf, Fuß, Leisten am Telefon,
-   Formulare, Kasse, Warenkorb, Lesetexte, Tabellen, Rechtstexte, Backend, PDF, E-Mails.
-   Die Seite ist hell; `.buehne-licht` ist zurzeit ohne Verwendung.
-   `--area*` kommen sonst aus `[data-area]` (Tailwind-Plugin): `.buehne[data-area]`
-   und `.buehne [data-area]` schlagen sie über die Spezifität, gleich ob die Bühne
-   innen oder außen steht. Nur am Bildschirm: Gedruckt gilt der helle Satz
-   (`@media screen`), die Bühne druckt nicht als dunkle Fläche.
-   Kontraste aller Paare prüft `src/lib/visual/area-theme.test.ts` („Bühne“).
-   Schicht „components“: Damit kennt Tailwind die Klasse, erlaubt Varianten und
-   liefert sie nur aus, wenn eine Seite sie nutzt.
+   Dunkle Fläche `.flaeche-dunkel` (Dokument 06, 2.5; ersetzt die Bühne mit Lichtverlauf).
+   Belegt jedes helle Token neu, ohne Verlauf und Licht (S3): Topbar, Hero-Grund, Beratungsband,
+   Menüspalte 1, dunkle Bänder und Karten (`Section tone="ink"`, `Card variant="ink"`). Bausteine
+   darin nutzen weiter `bg-surface`, `text-foreground`, `text-accent`, `ring-ring` usw.
+   Variante A: Die Handlungsfarbe wird auf Dunkel hellorange mit dunkler Schrift (F-06-5).
+   `--area*` kommen sonst aus `[data-area]` (Tailwind-Plugin): `.flaeche-dunkel[data-area]` und
+   `.flaeche-dunkel [data-area]` schlagen sie über die Spezifität. Nur am Bildschirm: Gedruckt gilt
+   der helle Satz (`@media screen`). Kontraste prüft `src/lib/visual/area-theme.test.ts`.
    ========================================================================== */
 @layer components {
   @media screen {
-    .buehne {
+    .flaeche-dunkel {
       /* Flächen */
-      --background: 0.2 0.055 264;
-      --surface: 0.255 0.065 264;
-      --surface-muted: 0.28 0.07 264;
-      --surface-sunken: 0.15 0.04 264;
-      --surface-ink: 0.15 0.04 264;
-      /* bleibt bewusst hell: dunkle oder durchsichtige Herstellerlogos brauchen ihre helle Fläche */
+      --background: 0.2581 0.041 265.9;
+      --surface: 0.29 0.045 265;
+      --card: 0.29 0.045 265;
+      --popover: 0.29 0.045 265;
+      --surface-muted: 0.31 0.045 265;
+      --muted: 0.31 0.045 265;
+      --info-soft: 0.31 0.045 265;
+      --secondary: 0.32 0.045 265;
+      --surface-sunken: 0.22 0.035 265;
+      --surface-ink: 0.22 0.035 265;
+      /* bleibt hell: dunkle oder durchsichtige Herstellerlogos brauchen ihre helle Fläche */
       --plakette: 1 0 0;
-      /* hellste Stelle des Lichts (= Markenblau `strong`) */
-      --licht: 0.36 0.13 262;
 
       /* Text */
       --foreground: 0.985 0.004 255;
-      --foreground-muted: 0.86 0.03 255;
-      --foreground-subtle: 0.76 0.04 255;
-      --foreground-inverse: 0.2 0.055 264;
+      --secondary-foreground: 0.985 0.004 255;
+      --card-foreground: 0.985 0.004 255;
+      --popover-foreground: 0.985 0.004 255;
+      --foreground-muted: 0.85 0.02 255;
+      --muted-foreground: 0.85 0.02 255;
+      --info: 0.85 0.02 255;
+      --foreground-subtle: 0.79 0.025 255;
+      --foreground-inverse: 0.2581 0.041 265.9;
+      --primary-foreground: 0.2581 0.041 265.9;
+      --accent-foreground: 0.2581 0.041 265.9;
+      --destructive-foreground: 0.2581 0.041 265.9;
 
       /* Linien: `--border` trennt ruhig, `--border-strong` und `--input` rahmen Bedienelemente (≥ 3:1) */
-      --border: 0.36 0.07 264;
-      --border-strong: 0.64 0.07 258;
-      --input: 0.64 0.07 258;
-      --ring: 0.8 0.11 235;
+      --border: 0.38 0.04 264;
+      --border-strong: 0.7 0.04 258;
+      --input: 0.7 0.04 258;
+      --ring: 0.8 0.1 245;
 
-      /* Primär — helle Aktion: Schaltfläche mit dunkler Schrift, Links, die „24“ */
-      --primary: 0.84 0.09 235;
-      --primary-hover: 0.93 0.035 235;
-      --primary-soft: 0.3 0.08 264;
-      --primary-foreground: 0.2 0.055 264;
+      /* Marke und Auswahl hell; Handlung in Variante B hellblau (A siehe unten) */
+      --accent: 0.84 0.07 250;
+      --accent-soft: 0.34 0.06 262;
+      --wortmarke-24: 0.84 0.07 250;
+      --primary: 0.86 0.07 250;
+      /* 0.94 statt 0.93: Hover mindestens 0.08 heller als die Fläche (A-092-07) */
+      --primary-hover: 0.94 0.025 250;
+      --primary-soft: 0.34 0.06 262;
 
-      --secondary: 0.3 0.07 264;
-      --secondary-foreground: 0.985 0.004 255;
-
-      /* Technisch-Teal und Statusfarben in einer hellen Stufe */
-      --accent: 0.82 0.08 209.4;
-      --accent-soft: 0.3 0.05 209.4;
-      --accent-foreground: 0.2 0.055 264;
+      /* Status in einer hellen Stufe */
       --success: 0.82 0.12 159.8;
       --success-soft: 0.3 0.05 159.8;
       --warning: 0.84 0.1 62.2;
       --warning-soft: 0.3 0.05 62.2;
-      --danger: 0.78 0.12 25.4;
+      --danger: 0.8 0.11 25.4;
+      --destructive: 0.8 0.11 25.4;
       --danger-soft: 0.3 0.06 25.4;
-      --info: 0.86 0.03 255;
-      --info-soft: 0.28 0.07 264;
-
-      --card: 0.255 0.065 264;
-      --card-foreground: 0.985 0.004 255;
-      --popover: 0.255 0.065 264;
-      --popover-foreground: 0.985 0.004 255;
-      --muted: 0.28 0.07 264;
-      --muted-foreground: 0.86 0.03 255;
-      --destructive: 0.78 0.12 25.4;
-      --destructive-foreground: 0.2 0.055 264;
 
       --shadow-color: 0.1 0.03 264;
 
@@ -286,27 +300,24 @@ header a[aria-label$='Startseite'] > span {
       color: oklch(var(--foreground));
     }
 
-    /* Grafik, Kennzeichnung und Leuchten der Bühne, auch gegen `[data-area]` darin */
-    .buehne,
-    .buehne[data-area],
-    .buehne [data-area] {
-      --area: 0.78 0.12 235;
-      --area-strong: 0.86 0.08 235;
-      --area-soft: 0.3 0.08 264;
-      --area-muted: 0.36 0.09 264;
-      --area-foreground: 0.2 0.055 264;
+    /* Grafik und Kennzeichnung der dunklen Fläche, auch gegen `[data-area]` darin */
+    .flaeche-dunkel,
+    .flaeche-dunkel[data-area],
+    .flaeche-dunkel [data-area] {
+      --area: 0.8 0.09 245;
+      --area-strong: 0.86 0.07 250;
+      --area-soft: 0.34 0.06 262;
+      --area-muted: 0.38 0.06 262;
+      --area-foreground: 0.2581 0.041 265.9;
       --leuchten: 0 0 24px 0 oklch(var(--area) / 0.28);
       --leuchten-druck: 0 0 24px 2px oklch(var(--area) / 0.42);
     }
 
-    /* Licht: von oben rechts über den Grund bis in die tiefste Stufe */
-    .buehne-licht {
-      background-image: radial-gradient(
-        ellipse 85% 130% at 100% 0%,
-        oklch(var(--licht)) 0%,
-        oklch(var(--background)) 60%,
-        oklch(var(--surface-sunken)) 100%
-      );
+    /* Variante A auf Dunkel: helles Orange mit dunkler Schrift (Dokument 06, 2.5); die „24“ bleibt (A-092-08) */
+    :root[data-farbe='a'] .flaeche-dunkel {
+      --primary: 0.72 0.15 50;
+      --primary-hover: 0.8 0.11 55;
+      --primary-soft: 0.34 0.06 41;
     }
   }
 }
@@ -397,20 +408,23 @@ header a[aria-label$='Startseite'] > span {
 }
 
 @layer components {
-  /* Seitenbreite — einheitlich für alle Bereiche */
+  /* Seitenbreite — 1280 px mit 24 px Rand auf allen Breiten (Grundregel des Fusionslaufs, A-092-05) */
   .shell {
-    @apply w-full mx-auto px-5 sm:px-6 lg:px-8;
+    @apply w-full mx-auto px-6;
     max-width: var(--shell-max);
   }
 
+  /* Shop-Listen 1440 px, gleicher Rand; `.shell-wide` bleibt als Alias für den Bestand */
+  .shell-shop,
   .shell-wide {
-    @apply w-full mx-auto px-5 sm:px-6 lg:px-8;
-    max-width: 1440px;
+    @apply w-full mx-auto px-6;
+    max-width: var(--shell-max-shop);
   }
 
-  /* Vertikaler Rhythmus — fließend über `--space-section` */
+  /* Vertikaler Rhythmus — oben 80/48 px, unten 56/24 px (Dokument 03, 2.2; A-092-06) */
   .section {
-    @apply py-section;
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section-unten);
   }
 
   .section-tight {
@@ -418,17 +432,13 @@ header a[aria-label$='Startseite'] > span {
   }
 
   /*
-   * Augenbrauen-Zeile über einer Überschrift: Mono, Großbuchstaben, davor eine
-   * Bemaßungsmarke (|—|) wie auf einer Werkstattzeichnung (KERN K-006).
+   * Kicker (Themenzeile): Plex Sans 14/20 px, 600, normale Schreibung, ohne Laufweite, Farbe `--accent`
+   * (Dokument 06, Abschnitt 3; Klärung K-11). Nur, wo er Information trägt; Sektionsköpfe stehen ohne.
+   * `.eyebrow` bleibt Alias, bis alle Sektionsköpfe umgebaut sind.
    */
+  .kicker,
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-mono text-caption font-medium uppercase tracking-label text-area-strong max-sm:tracking-label-eng;
-  }
-
-  .eyebrow::before {
-    content: '';
-    @apply h-2 w-3.5 shrink-0 border-x-strich border-current;
-    background: linear-gradient(currentColor, currentColor) center / 100% var(--strich) no-repeat;
+    @apply font-sans text-caption font-semibold leading-5 text-accent;
   }
 
   /* Laufende Abschnittsnummer („01“), die nur gerenderte Abschnitte zählt – für Seiten, deren
@@ -486,7 +496,7 @@ header a[aria-label$='Startseite'] > span {
   }
 
   .prose-sm24 a {
-    @apply font-semibold text-primary underline decoration-primary/40 underline-offset-2 transition-colors duration-quick hover:decoration-primary;
+    @apply font-semibold text-accent underline decoration-accent/40 underline-offset-2 transition-colors duration-quick hover:decoration-accent;
   }
 
   .prose-sm24 strong {

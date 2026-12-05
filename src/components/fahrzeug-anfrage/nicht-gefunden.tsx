@@ -44,7 +44,7 @@ export function FahrzeugNichtGefunden({ telefon, href = NICHT_GEFUNDEN_ADRESSE, 
         {href && (
           <Link
             href={href}
-            className="inline-flex min-h-touch items-center font-semibold text-primary underline-offset-2 hover:underline"
+            className="inline-flex min-h-touch items-center font-semibold text-accent underline-offset-2 hover:underline"
           >
             Fahrzeug anfragen
           </Link>
@@ -53,7 +53,7 @@ export function FahrzeugNichtGefunden({ telefon, href = NICHT_GEFUNDEN_ADRESSE, 
           <p className="text-small text-foreground-muted">
             {href ? 'Oder rufen Sie uns an:' : 'Rufen Sie uns an:'}{' '}
             {telefonHref ? (
-              <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-primary">
+              <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
                 {telefon}
               </a>
             ) : (

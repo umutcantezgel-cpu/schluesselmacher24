@@ -65,14 +65,14 @@ export function MobileActionBar({ telefonHref }: { telefonHref?: string | null }
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'relative flex min-h-touch-lg flex-col items-center justify-center gap-1 px-1 py-2 text-center text-caption font-semibold leading-tight transition-colors duration-quick',
-                  active ? 'text-primary' : 'text-foreground-muted',
+                  active ? 'text-accent' : 'text-foreground-muted',
                 )}
               >
                 {/* Markierung oben: wächst aus der Mitte, wenn der Bereich aktiv ist */}
                 <span
                   aria-hidden
                   className={cn(
-                    'absolute inset-x-5 top-0 h-0.5 rounded-full bg-primary transition-transform duration-base ease-standard',
+                    'absolute inset-x-5 top-0 h-0.5 rounded-full bg-accent transition-transform duration-base ease-standard',
                     active ? 'scale-x-100' : 'scale-x-0',
                   )}
                 />

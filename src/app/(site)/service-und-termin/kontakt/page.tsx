@@ -79,7 +79,7 @@ export default async function KontaktPage() {
             {company.isPlaceholder ? (
               /* Ohne hinterlegte Daten keine Anschrift, kein tel:- oder mailto:-Link mit Platzhalter */
               <p className="mt-6 flex max-w-measure gap-3 text-small text-foreground-muted">
-                <GlyphInfo size={18} className="mt-0.5 shrink-0 text-primary" />
+                <GlyphInfo size={18} className="mt-0.5 shrink-0 text-accent" />
                 <span>
                   Anschrift, Telefon und E-Mail sind noch nicht hinterlegt. Für Ihr Anliegen stellen Sie
                   bitte eine{' '}
@@ -93,7 +93,7 @@ export default async function KontaktPage() {
               <dl className="mt-6 border-t border-border">
                 <div className="border-b border-border py-5">
                   <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
-                    <GlyphOrt size={20} className="shrink-0 text-primary" />
+                    <GlyphOrt size={20} className="shrink-0 text-accent" />
                     <span className="min-w-0">{werkstatt ? 'Firmensitz' : 'Anschrift'}</span>
                   </dt>
                   <dd className="mt-2 pl-9 text-body text-foreground">
@@ -109,7 +109,7 @@ export default async function KontaktPage() {
                 {werkstatt && (
                   <div className="border-b border-border py-5">
                     <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
-                      <GlyphOrt size={20} className="shrink-0 text-primary" />
+                      <GlyphOrt size={20} className="shrink-0 text-accent" />
                       <span className="min-w-0">{werkstatt.label}</span>
                     </dt>
                     <dd className="mt-2 pl-9 text-body text-foreground">
@@ -122,14 +122,14 @@ export default async function KontaktPage() {
 
                 <div className="border-b border-border py-5">
                   <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
-                    <GlyphTelefon size={20} className="shrink-0 text-primary" />
+                    <GlyphTelefon size={20} className="shrink-0 text-accent" />
                     <span className="min-w-0">Telefon</span>
                   </dt>
                   <dd className="mt-2 pl-9 font-mono tabular-nums text-body text-foreground">
                     {telefonHref ? (
                       <a
                         href={telefonHref}
-                        className="inline-flex min-h-touch items-center hover:text-primary hover:underline"
+                        className="inline-flex min-h-touch items-center hover:text-accent hover:underline"
                       >
                         {company.phone}
                       </a>
@@ -141,13 +141,13 @@ export default async function KontaktPage() {
 
                 <div className="border-b border-border py-5">
                   <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
-                    <GlyphMail size={20} className="shrink-0 text-primary" />
+                    <GlyphMail size={20} className="shrink-0 text-accent" />
                     <span className="min-w-0">E-Mail</span>
                   </dt>
                   <dd className="mt-2 pl-9 break-words text-body text-foreground">
                     <a
                       href={`mailto:${company.email}`}
-                      className="inline-flex min-h-touch items-center hover:text-primary hover:underline"
+                      className="inline-flex min-h-touch items-center hover:text-accent hover:underline"
                     >
                       {company.email}
                     </a>

@@ -56,7 +56,7 @@ export default async function TutorialsPage() {
         {gruppen.length === 0 ? (
           <p className="max-w-measure text-body text-foreground-muted">
             Zurzeit ist kein Tutorial veröffentlicht. Antworten auf häufige Fragen finden Sie im{' '}
-            <Link href="/ratgeber" className="font-semibold text-primary underline-offset-4 hover:underline">
+            <Link href="/ratgeber" className="font-semibold text-accent underline-offset-4 hover:underline">
               Ratgeber
             </Link>
             .
@@ -83,12 +83,12 @@ export default async function TutorialsPage() {
                             className={cn('group flex flex-col gap-2', tutorialIndex > 0 ? 'py-5' : 'pb-5 lg:pt-1')}
                           >
                             <span className="flex items-start justify-between gap-3">
-                              <span className="min-w-0 text-title-sm font-semibold text-foreground [overflow-wrap:anywhere] group-hover:text-primary">
+                              <span className="min-w-0 text-title-sm font-semibold text-foreground [overflow-wrap:anywhere] group-hover:text-accent">
                                 {tutorial.title}
                               </span>
                               <GlyphPfeilRechts
                                 size={18}
-                                className="mt-1 shrink-0 text-primary transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
+                                className="mt-1 shrink-0 text-accent transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
                               />
                             </span>
                             <span className="max-w-measure text-small text-foreground-muted">{tutorial.answer}</span>

@@ -27,7 +27,7 @@ export function WerOeffnetWas({ knopf = false, className }: { knopf?: boolean; c
       <ul className="mt-3 space-y-1.5">
         {PUNKTE.map((punkt) => (
           <li key={punkt} className="flex gap-2 text-small leading-relaxed text-foreground">
-            <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+            <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
             {punkt}
           </li>
         ))}

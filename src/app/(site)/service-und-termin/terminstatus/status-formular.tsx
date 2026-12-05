@@ -198,7 +198,7 @@ export function TerminStatusFormular() {
                         href={ergebnis.sendung.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-flex min-h-touch items-center font-semibold text-primary underline"
+                        className="mt-1 inline-flex min-h-touch items-center font-semibold text-accent underline"
                       >
                         Sendung verfolgen
                       </a>
@@ -218,7 +218,7 @@ export function TerminStatusFormular() {
                         href={ergebnis.sendungZuUns.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-flex min-h-touch items-center font-semibold text-primary underline"
+                        className="mt-1 inline-flex min-h-touch items-center font-semibold text-accent underline"
                       >
                         Sendung verfolgen
                       </a>

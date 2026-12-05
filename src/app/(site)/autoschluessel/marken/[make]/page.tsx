@@ -273,7 +273,7 @@ export default async function MakePage(props: PageProps) {
                   <td className="px-4 py-3">
                     <Link
                       href={`/autoschluessel/marken/${make.slug}/${model.slug}`}
-                      className="inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                      className="inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                     >
                       Details
                       <GlyphPfeilRechts size={16} />
@@ -332,7 +332,7 @@ export default async function MakePage(props: PageProps) {
               </dl>
               <Link
                 href={`/autoschluessel/marken/${make.slug}/${model.slug}`}
-                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
               >
                 Details
                 <GlyphPfeilRechts size={16} />
@@ -388,7 +388,7 @@ export default async function MakePage(props: PageProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-primary"
+                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-accent"
                   >
                     {link.label}
                     <GlyphPfeilRechts

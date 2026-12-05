@@ -57,6 +57,25 @@ describe('UI-Glyphen: Vollständigkeit', () => {
       expect(quelle, datei).toContain("from '../icons/icon-base'");
     }
   });
+
+  it('die Glyphen des Fusionslaufs sind vorhanden', () => {
+    const fusionslauf = [
+      'versand',
+      'paket',
+      'werkzeug',
+      'schild',
+      'fahrzeug',
+      'zylinder',
+      'schluessel-plus',
+      'karte',
+      'warenkorb-plus',
+    ];
+    const vorhanden = new Map(geladen);
+    for (const datei of fusionslauf) {
+      expect(vorhanden.has(datei), datei).toBe(true);
+      expect(vorhanden.get(datei)?.[komponentenName(datei)], datei).toBeTypeOf('function');
+    }
+  });
 });
 
 describe.each(glyphen)('Glyph %s', (datei, Glyph) => {

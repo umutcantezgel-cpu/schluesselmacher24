@@ -117,12 +117,12 @@ function Autoschluessel({ details = false }: { details?: boolean }) {
       {details ? (
         <>
           {/* Taste und Transponder als Glaskapsel mit Spule im Kopf des Schlüssels */}
-          <circle cx={-117} cy={0} r={6} className="fill-primary-soft" stroke="currentColor" strokeWidth={LINIE} />
-          <rect x={-104} y={-5} width={34} height={10} rx={5} className="fill-primary-soft" stroke="currentColor" strokeWidth={HILFSLINIE} />
+          <circle cx={-117} cy={0} r={6} className="fill-accent-soft" stroke="currentColor" strokeWidth={LINIE} />
+          <rect x={-104} y={-5} width={34} height={10} rx={5} className="fill-accent-soft" stroke="currentColor" strokeWidth={HILFSLINIE} />
           <path d="M-100 0 l2 -3 l2 6 l2 -6 l2 6 l2 -6 l2 6 l2 -6 l2 6 l2 -6 l2 6 l2 -6 l2 3" stroke="currentColor" strokeWidth={HILFSLINIE} fill="none" />
         </>
       ) : (
-        <circle cx={-104} cy={0} r={7} className="fill-primary-soft" stroke="currentColor" strokeWidth={LINIE} />
+        <circle cx={-104} cy={0} r={7} className="fill-accent-soft" stroke="currentColor" strokeWidth={LINIE} />
       )}
       <path d={halm} className="fill-surface" stroke="currentColor" strokeWidth={LINIE} strokeLinejoin="round" />
     </g>
@@ -151,7 +151,7 @@ function ProfilZylinder({ z, kern }: { z: Zylinder; kern?: Teilstil }) {
       <rect x={z.x - steg / 2} y={z.y} width={steg} height={z.r * 1.6} rx={z.r * 0.3} className="fill-surface" stroke="currentColor" strokeWidth={LINIE} />
       <circle cx={z.x} cy={z.y} r={z.r} className="fill-surface" stroke="currentColor" strokeWidth={LINIE} />
       <g className={kern ? 'sm24-eingang-teil sm24-eingang-kern' : undefined} style={kern}>
-        <circle cx={z.x} cy={z.y} r={kernR} className="fill-primary-soft" stroke="currentColor" strokeWidth={HILFSLINIE} />
+        <circle cx={z.x} cy={z.y} r={kernR} className="fill-accent-soft" stroke="currentColor" strokeWidth={HILFSLINIE} />
         <rect x={z.x - kernR * 0.7} y={z.y - z.r * 0.08} width={kernR * 1.4} height={z.r * 0.16} rx={z.r * 0.06} className="fill-current" />
       </g>
     </g>
@@ -181,7 +181,7 @@ export function EingangSzene({ variante, className }: { variante: EingangVariant
       {a.tueren.map((z, i) => (
         <g
           key={i}
-          className="sm24-eingang-teil text-primary"
+          className="sm24-eingang-teil text-accent"
           style={teil(tuer.verzug + i * tuer.staffel, tuer.dauer, { deckkraft: '0', gross: '0.85' })}
         >
           <line
@@ -206,7 +206,7 @@ export function EingangSzene({ variante, className }: { variante: EingangVariant
       {/* Beschriftung von Bart und Transponder: blendet mit der letzten Tür ein */}
       {a.details && (
         <g
-          className="sm24-eingang-teil text-primary"
+          className="sm24-eingang-teil text-accent"
           style={teil(tuer.verzug + (a.tueren.length - 1) * tuer.staffel, tuer.dauer, { deckkraft: '0', gross: '1' })}
         >
           <Hinweis x={a.spitze.x - 30 * a.schluessel} y={a.spitze.y - 34} zuY={a.spitze.y - 9 * a.schluessel} text="Bart" />
@@ -215,7 +215,7 @@ export function EingangSzene({ variante, className }: { variante: EingangVariant
       )}
 
       {/* Paar aus Schlüssel und Tür 01: rückt zuletzt aus der Mitte in den Plan */}
-      <g className="sm24-eingang-teil text-primary" style={teil(paar.verzug, paar.dauer, { x: `${a.start.paarX}px`, gross: String(a.start.paarGross) })}>
+      <g className="sm24-eingang-teil text-accent" style={teil(paar.verzug, paar.dauer, { x: `${a.start.paarX}px`, gross: String(a.start.paarGross) })}>
         <ProfilZylinder z={a.tuer01} kern={teil(kern.verzug, kern.dauer, { dreh: '-90deg' })} />
         <g transform={`translate(${a.spitze.x} ${a.spitze.y}) scale(${a.schluessel})`}>
           <g className="sm24-eingang-teil sm24-eingang-schluessel" style={teil(schluessel.verzug, schluessel.dauer, { x: `${a.start.schluesselX / a.schluessel}px` })}>

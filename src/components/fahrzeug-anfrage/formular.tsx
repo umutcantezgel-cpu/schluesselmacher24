@@ -78,7 +78,7 @@ function TelefonMitErreichbarkeit({ telefon, erreichbarkeit }: { telefon?: strin
       <p className="text-small text-foreground-muted">
         Rufen Sie uns an:{' '}
         {telefonHref ? (
-          <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-primary">
+          <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
             {telefon}
           </a>
         ) : (
@@ -94,7 +94,7 @@ function TelefonMitErreichbarkeit({ telefon, erreichbarkeit }: { telefon?: strin
 function RueckrufZeile() {
   return (
     <>
-      <Link href="/beratung#rueckruf" className="font-semibold text-primary underline">
+      <Link href="/beratung#rueckruf" className="font-semibold text-accent underline">
         Rückruf erbitten
       </Link>
       : Wir rufen Sie an und klären Ihre Fragen.

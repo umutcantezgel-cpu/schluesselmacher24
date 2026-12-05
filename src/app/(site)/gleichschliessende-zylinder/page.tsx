@@ -237,7 +237,7 @@ export default async function CylinderOverviewPage() {
         <Pz88Wege className="mt-8" />
         <Link
           href="/bks-pz-88"
-          className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+          className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
         >
           Alles zu BKS PZ 88: Ausführungen, Messhilfe und Preise
           <GlyphPfeilRechts size={16} className="transition-transform duration-quick zeiger:group-hover:translate-x-1" />
@@ -253,7 +253,7 @@ export default async function CylinderOverviewPage() {
           <MagtecWege className="mt-8" />
           <Link
             href="/abus-magtec"
-            className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+            className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
           >
             Alles zu ABUS Magtec.1500: Abgrenzung, Messhilfe und Preistabellen
             <GlyphPfeilRechts size={16} className="transition-transform duration-quick zeiger:group-hover:translate-x-1" />
@@ -564,7 +564,7 @@ export default async function CylinderOverviewPage() {
 
             <Link
               href="/ratgeber/zylinder-richtig-ausmessen"
-              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               <GlyphLineal size={16} />
               Ausführliche Anleitung zum Ausmessen
@@ -737,7 +737,7 @@ export default async function CylinderOverviewPage() {
             </ul>
             <Link
               href={`/${ROUTE}/konfigurator`}
-              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               Zum Konfigurator
               <GlyphPfeilRechts
@@ -760,7 +760,7 @@ export default async function CylinderOverviewPage() {
             </ul>
             <Link
               href="/schliessanlagen"
-              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               Zu den Schließanlagen
               <GlyphPfeilRechts
@@ -801,7 +801,7 @@ export default async function CylinderOverviewPage() {
                 href={link.href}
                 className="group flex min-h-touch-lg items-center justify-between gap-4 py-5"
               >
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">
                   {link.label}
                 </span>
                 <GlyphPfeilRechts

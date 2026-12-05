@@ -150,13 +150,13 @@ const erster = (wert: string | string[] | undefined) => (Array.isArray(wert) ? w
  */
 function NeuBuchenVerweis({ weg }: { weg: NeuBuchenWeg }) {
   return weg.art === 'link' ? (
-    <Link href={weg.href} className="font-semibold text-primary hover:underline">
+    <Link href={weg.href} className="font-semibold text-accent hover:underline">
       Termin neu buchen
     </Link>
   ) : (
     <>
       {weg.text}{' '}
-      <Link href={weg.href} className="font-semibold text-primary hover:underline">
+      <Link href={weg.href} className="font-semibold text-accent hover:underline">
         Kontakt aufnehmen
       </Link>
     </>
@@ -367,7 +367,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                       href={sendung.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-primary hover:underline"
+                      className="ml-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-accent hover:underline"
                     >
                       Sendung verfolgen
                       <GlyphPfeilRechts size={18} />
@@ -387,7 +387,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                 </p>
                 <Link
                   href={terminBuchenPfad(record.id, token)}
-                  className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                  className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                 >
                   Termin wählen und verbindlich buchen
                   <GlyphPfeilRechts size={18} />
@@ -413,7 +413,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                     )}
                     <a
                       href={begleitscheinHref}
-                      className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                      className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                     >
                       Begleitschein herunterladen (PDF)
                       <GlyphPfeilRechts size={18} />
@@ -437,7 +437,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                           </p>
                           <a
                             href={`${begleitscheinHref}&v=${encodeURIComponent(option.art)}`}
-                            className="mt-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-primary hover:underline"
+                            className="mt-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-accent hover:underline"
                           >
                             Begleitschein für {option.titel} (PDF)
                             <GlyphPfeilRechts size={18} />
@@ -463,7 +463,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                         href={zuUns.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="ml-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-primary hover:underline"
+                        className="ml-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-accent hover:underline"
                       >
                         Sendung verfolgen
                         <GlyphPfeilRechts size={18} />
@@ -478,7 +478,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                 {nummerEintragbar && ohneVariante && (
                   <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
                     Haben Sie den Schlüssel abgeschickt? Nennen Sie uns die Sendungsnummer bitte über die{' '}
-                    <Link href="/service-und-termin/kontakt" className="font-semibold text-primary hover:underline">
+                    <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
                       Kontaktseite
                     </Link>
                     .
@@ -628,7 +628,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                 </p>
                 <Link
                   href="/service-und-termin/terminstatus"
-                  className="mt-3 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                  className="mt-3 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                 >
                   Stand abrufen
                   <GlyphPfeilRechts size={18} />
@@ -651,12 +651,12 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="group flex min-h-touch items-center justify-between gap-4 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                      className="group flex min-h-touch items-center justify-between gap-4 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
                     >
                       {link.label}
                       <GlyphPfeilRechts
                         size={18}
-                        className="shrink-0 text-primary transition-transform duration-quick group-hover:translate-x-1"
+                        className="shrink-0 text-accent transition-transform duration-quick group-hover:translate-x-1"
                       />
                     </Link>
                   </li>

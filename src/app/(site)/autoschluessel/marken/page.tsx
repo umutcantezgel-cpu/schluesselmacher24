@@ -159,7 +159,7 @@ export default async function MarkenPage() {
                   className="group flex items-start justify-between gap-4 py-6"
                 >
                   <span className="min-w-0">
-                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
+                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                       {make.name}
                     </span>
                     <span className="mt-1 block font-mono text-small tabular-nums text-foreground-muted">
@@ -200,7 +200,7 @@ export default async function MarkenPage() {
                     className="group flex min-h-touch items-center justify-between gap-3 py-3"
                   >
                     <span className="min-w-0">
-                      <span className="block text-body font-semibold text-foreground group-hover:text-primary">{marke}</span>
+                      <span className="block text-body font-semibold text-foreground group-hover:text-accent">{marke}</span>
                       <span className="block font-mono text-caption tabular-nums text-foreground-muted">
                         {`${formatNumber(reihen)} ${nomen(reihen, 'Modellreihe', 'Modellreihen')}`}
                       </span>
@@ -255,7 +255,7 @@ export default async function MarkenPage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-primary"
+                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-accent"
                   >
                     {link.label}
                     <GlyphPfeilRechts

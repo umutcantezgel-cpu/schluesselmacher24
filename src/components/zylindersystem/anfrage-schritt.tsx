@@ -155,7 +155,7 @@ export function AnfrageFelder({
         />
         <span className="text-small leading-relaxed text-foreground-muted">
           Ich habe die{' '}
-          <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+          <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
             Datenschutzerklärung
           </Link>{' '}
           gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage verarbeitet werden.

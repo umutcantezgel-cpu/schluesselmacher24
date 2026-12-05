@@ -109,7 +109,7 @@ export default async function ShopSeite() {
                             <Link
                               href={einstieg.href}
                               prefetch={false}
-                              className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+                              className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
                             >
                               {einstieg.label}
                             </Link>
@@ -124,7 +124,7 @@ export default async function ShopSeite() {
                             <Link
                               href={kategoriePfad(k.slug)}
                               prefetch={false}
-                              className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+                              className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
                             >
                               {k.name}
                             </Link>
@@ -151,7 +151,7 @@ export default async function ShopSeite() {
           <span>
             Einen Termin für Ihren Autoschlüssel in unserer Werkstatt fragen Sie getrennt vom Shop an, im
             Bereich{' '}
-            <Link href="/autoschluessel" className="font-semibold text-primary hover:underline">
+            <Link href="/autoschluessel" className="font-semibold text-accent hover:underline">
               Autoschlüssel
             </Link>
             .

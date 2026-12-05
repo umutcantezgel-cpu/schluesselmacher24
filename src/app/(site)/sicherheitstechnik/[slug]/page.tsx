@@ -158,7 +158,7 @@ export default async function SecurityDetailPage(props: PageProps) {
             role="note"
             className="flex gap-4 rounded-lg border border-border bg-surface p-5 sm:p-6"
           >
-            <GlyphInfo size={22} className="mt-1 shrink-0 text-primary" />
+            <GlyphInfo size={22} className="mt-1 shrink-0 text-accent" />
             <div className="min-w-0">
               <p className="text-title-sm font-semibold text-foreground">Recht und Verantwortung</p>
               <p className="mt-3 max-w-measure text-small leading-relaxed text-foreground-muted">
@@ -174,13 +174,13 @@ export default async function SecurityDetailPage(props: PageProps) {
               <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                 <Link
                   href={`/${AREA}#recht-und-verantwortung`}
-                  className="inline-flex min-h-touch items-center font-semibold text-primary hover:underline"
+                  className="inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
                 >
                   Alle Punkte im Überblick
                 </Link>
                 <Link
                   href="/rechtliches/datenschutz"
-                  className="inline-flex min-h-touch items-center font-semibold text-primary hover:underline"
+                  className="inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
                 >
                   Hinweise zum Datenschutz
                 </Link>
@@ -213,7 +213,7 @@ export default async function SecurityDetailPage(props: PageProps) {
                       {item.summary}
                     </span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-primary">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-accent">
                     Ansehen
                     <GlyphPfeilRechts
                       size={16}
@@ -235,7 +235,7 @@ export default async function SecurityDetailPage(props: PageProps) {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-primary hover:text-primary"
+                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-accent hover:text-accent"
               >
                 {link.label}
                 <GlyphPfeilRechts size={16} />

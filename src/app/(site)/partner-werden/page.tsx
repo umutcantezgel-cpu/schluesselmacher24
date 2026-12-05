@@ -173,7 +173,7 @@ export default async function PartnerWerdenPage() {
             <ul className="space-y-3">
               {PRUEFUNG.map((punkt) => (
                 <li key={punkt} className="flex gap-3">
-                  <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-primary" />
+                  <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-accent" />
                   <span className="text-small text-foreground-muted">{punkt}</span>
                 </li>
               ))}
@@ -181,7 +181,7 @@ export default async function PartnerWerdenPage() {
             {/* Besuch vor Ort, Ausstattung, Region und Radius, Pausieren und Sperren stehen im Qualitätsstandard. */}
             <Link
               href="/partner-werden/netzwerk-deutschland#netzwerk-qualitaet"
-              className="group mt-6 inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-primary"
+              className="group mt-6 inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent"
             >
               Der ganze Qualitätsstandard
               <GlyphPfeilRechts
@@ -240,7 +240,7 @@ export default async function PartnerWerdenPage() {
                 <li key={link.href} className="border-b border-border">
                   <Link
                     href={link.href}
-                    className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-primary"
+                    className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-accent"
                   >
                     {link.label}
                     <GlyphPfeilRechts

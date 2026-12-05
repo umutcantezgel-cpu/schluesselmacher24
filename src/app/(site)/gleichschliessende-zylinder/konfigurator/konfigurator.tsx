@@ -628,13 +628,13 @@ export function Konfigurator({
             </p>
             <Link
               href="/service-und-termin/kontakt"
-              className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+              className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
             >
               Unsicher? Wir beraten Sie
             </Link>
             <Link
               href="/schliessanlagen/konfigurator/schliessplan"
-              className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+              className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
             >
               Schließanlage im Schließplan-Planer
             </Link>
@@ -672,7 +672,7 @@ export function Konfigurator({
           <Alert tone="warning" title="Der Link ließ sich nicht öffnen">
             Er enthält keine Sperrschließung, die sich hier bestellen lässt, oder ist unvollständig. Einen Plan
             mit unterschiedlichen Schlüsseln öffnen Sie im{' '}
-            <Link href="/schliessanlagen/konfigurator/schliessplan" className="font-semibold text-primary hover:underline">
+            <Link href="/schliessanlagen/konfigurator/schliessplan" className="font-semibold text-accent hover:underline">
               Schließplan-Planer
             </Link>
             .
@@ -797,7 +797,7 @@ export function Konfigurator({
             </fieldset>
             <p className="text-small leading-relaxed text-foreground-muted">
               Weitere Hersteller oder Sonderlösungen auf Anfrage. Schreiben Sie uns über die{' '}
-              <Link href="/service-und-termin/anfrage" className="font-semibold text-primary hover:underline">
+              <Link href="/service-und-termin/anfrage" className="font-semibold text-accent hover:underline">
                 allgemeine Anfrage
               </Link>
               .
@@ -810,7 +810,7 @@ export function Konfigurator({
           <div className="space-y-4">
             <a
               href="#weiterfuehrend"
-              className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               <GlyphLineal size={16} className="shrink-0" />
               Zylinder richtig ausmessen
@@ -846,7 +846,7 @@ export function Konfigurator({
             {/* Weitere Bauformen nur aus dem Katalog; sonst der Weg in die Anfrage (FA-15-03). */}
             <p className="text-small leading-relaxed text-foreground-muted">
               Ihre Bauform ist nicht dabei?{' '}
-              <Link href={ANDERE_BAUFORM_ANFRAGE} className="font-semibold text-primary hover:underline">
+              <Link href={ANDERE_BAUFORM_ANFRAGE} className="font-semibold text-accent hover:underline">
                 Andere Bauform anfragen
               </Link>
             </p>
@@ -862,7 +862,7 @@ export function Konfigurator({
               <Alert tone="info" title={`Mehr als ${SET_UEBLICH.bis} Zylinder`}>
                 Bis {catalog.maxCylinders} Zylinder bestellen Sie hier direkt. Eine größere Schließung prüfen wir gern
                 vorab mit Ihnen:{' '}
-                <Link href="/service-und-termin/kontakt" className="font-semibold text-primary hover:underline">
+                <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
                   Frage zur Zusammenstellung stellen
                 </Link>
                 .
@@ -877,11 +877,11 @@ export function Konfigurator({
               satz={
                 <>
                   Die Anleitung{' '}
-                  <Link href="/gleichschliessende-zylinder#messen" className="font-semibold text-primary underline">
+                  <Link href="/gleichschliessende-zylinder#messen" className="font-semibold text-accent underline">
                     Zylinder richtig ausmessen
                   </Link>{' '}
                   zeigt, wo Sie messen. Oder rufen Sie uns an. Sie können uns auch eine{' '}
-                  <Link href="/service-und-termin/anfrage" className="font-semibold text-primary underline">
+                  <Link href="/service-und-termin/anfrage" className="font-semibold text-accent underline">
                     Anfrage mit Foto Ihres Zylinders
                   </Link>{' '}
                   schicken.

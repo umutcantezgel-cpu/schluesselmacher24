@@ -55,7 +55,7 @@ export default async function EinsendungAnmeldenPage() {
 
         <p className="mt-10 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-6 text-small">
           <span className="font-semibold text-foreground-muted">Lieber erst prüfen lassen? Ihr Schlüssel bleibt dabei zunächst bei Ihnen.</span>
-          <Link href="/schluessel-nach-vorlage/anfrage" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
+          <Link href="/schluessel-nach-vorlage/anfrage" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
             Schlüssel prüfen lassen
           </Link>
         </p>

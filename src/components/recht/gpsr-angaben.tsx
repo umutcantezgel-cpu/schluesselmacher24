@@ -72,7 +72,7 @@ export function GpsrAngaben({
                 {href ? (
                   <a
                     href={href}
-                    className="hover:text-primary hover:underline"
+                    className="hover:text-accent hover:underline"
                     {...(zeile.art === 'web' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
                     {zeile.wert}

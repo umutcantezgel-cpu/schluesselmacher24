@@ -98,8 +98,9 @@ describe('Wortmarke in der Seitenschrift, als Vektor', () => {
     expect(wortmarke).toMatch(/gap-1\.5/);
     expect(wortmarke.match(/font-display text-title-sm font-bold tracking-tight/g)).toHaveLength(2);
     expect(WORTMARKE_PFADE.laufweite).toBe(-25); // tracking-tight: −0,025 em
-    expect(WORTMARKE_PFADE.abstand).toBe(Math.round((1000 * 0.375) / 1.375)); // gap-1.5 bei text-title (höchstens 1,375 rem)
-    expect(token('text-title')).toMatch(/1\.375rem\)$/);
+    expect(WORTMARKE_PFADE.abstand).toBe(Math.round((1000 * 0.375) / 1.375)); // gap-1.5 bei text-wortmarke (höchstens 1,375 rem)
+    expect(token('text-wortmarke')).toMatch(/1\.375rem\)$/);
+    expect(wortmarke.match(/md:text-wortmarke/g)).toHaveLength(2);
   });
 
   it('SVG nur aus Pfaden, ohne Text und ohne Schriftangabe', () => {
@@ -113,8 +114,9 @@ describe('Wortmarke in der Seitenschrift, als Vektor', () => {
 });
 
 describe('Farben aus derselben Quelle wie der Seitenkopf', () => {
-  it('die „24“ hat die Farbe der „24“ im Seitenkopf (text-area auf :root, also DEFAULT_AREA_THEME.accent)', () => {
-    expect(KOPF).toMatch(/font-bold tracking-tight text-area md:text-title">24</);
+  it('die „24“ hat die Farbe der „24“ im Seitenkopf (--wortmarke-24, gleich DEFAULT_AREA_THEME.accent)', () => {
+    expect(KOPF).toMatch(/font-bold tracking-tight text-wortmarke-24 md:text-wortmarke">24</);
+    expect(token('wortmarke-24')).toBe(DEFAULT_AREA_THEME.accent);
     expect(WORTMARKE_FARBEN.ziffern).toBe(oklchZuHex(DEFAULT_AREA_THEME.accent));
   });
 

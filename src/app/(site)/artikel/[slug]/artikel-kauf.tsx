@@ -274,14 +274,14 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
                       key={stufe.minQty}
                       className={cn(
                         'border-b border-border last:border-0',
-                        index === aktiv && 'bg-primary-soft',
+                        index === aktiv && 'bg-accent-soft',
                       )}
                     >
                       <th
                         scope="row"
                         className={cn(
                           'py-2 pr-4 text-left font-mono font-medium tabular-nums text-foreground-muted',
-                          index === aktiv && 'font-bold text-primary',
+                          index === aktiv && 'font-bold text-accent',
                         )}
                       >
                         {formatNumber(stufe.minQty)} Stück
@@ -290,7 +290,7 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
                       <td
                         className={cn(
                           'py-2 font-mono tabular-nums text-foreground',
-                          index === aktiv && 'font-bold text-primary',
+                          index === aktiv && 'font-bold text-accent',
                         )}
                       >
                         {formatCents(stufe.priceCents)}
@@ -360,7 +360,7 @@ export function ArtikelKauf({ article, weiterePfad = '/artikel' }: ArtikelKaufPr
           {/* Ausführung auf Anfrage: der Weg in die bestehende Anfrage, mit Artikel und Ausführung vorbelegt. */}
           {!beispiel && gewaehlt && varianteStand === 'auf-anfrage' && (
             <p className="mt-2 text-center text-small">
-              <Link href={artikelAnfragePfad(bezeichnung)} prefetch={false} className="font-semibold text-primary hover:underline">
+              <Link href={artikelAnfragePfad(bezeichnung)} prefetch={false} className="font-semibold text-accent hover:underline">
                 Diese Ausführung anfragen
               </Link>
             </p>

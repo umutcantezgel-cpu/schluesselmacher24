@@ -35,7 +35,7 @@ export async function PasstDazu({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-primary hover:text-primary"
+                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-accent hover:text-accent"
               >
                 {link.label}
                 <GlyphPfeilRechts size={16} />

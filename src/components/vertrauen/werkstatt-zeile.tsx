@@ -53,7 +53,7 @@ export function WerkstattZeile({ standort: werkstatt, telefon, className }: Werk
             {telefonHref ? (
               <a
                 href={telefonHref}
-                className="whitespace-nowrap font-mono tabular-nums text-foreground transition-colors duration-quick hover:text-primary"
+                className="whitespace-nowrap font-mono tabular-nums text-foreground transition-colors duration-quick hover:text-accent"
               >
                 {telefon}
               </a>

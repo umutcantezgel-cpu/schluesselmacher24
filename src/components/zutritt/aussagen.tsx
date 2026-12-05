@@ -34,7 +34,7 @@ export function AussagenListe({
       <ul className="space-y-2.5">
         {aussagen.map((aussage) => (
           <li key={`${aussage.quelle}-${aussage.id}`} className="flex gap-2.5 text-small leading-relaxed text-foreground">
-            <GlyphHaken size={16} className="mt-1 shrink-0 text-primary" />
+            <GlyphHaken size={16} className="mt-1 shrink-0 text-accent" />
             <span>{aussage.text}</span>
           </li>
         ))}

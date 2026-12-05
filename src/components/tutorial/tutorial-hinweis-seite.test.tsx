@@ -66,6 +66,12 @@ function verweiseFuer(liste: Tutorial[], ort: TutorialOrt, videosFrei: boolean) 
 }
 
 describe('ohne Schalter oder ohne Video: Hinweis-HTML wie vor dem Paket', () => {
+  /*
+   * Fusionslauf (A-092, A-092-09): Klassen sind Aussehen und ändern sich mit der Gestaltung. Verglichen wird der
+   * Inhalt Zeichen für Zeichen: alle Elemente, Texte und übrigen Attribute, nur ohne `class`.
+   */
+  const ohneKlassen = (html: string) => html.replace(/ class="[^"]*"/g, '');
+  const ohneKlassenRender = (element: Parameters<typeof renderToStaticMarkup>[0]) => ohneKlassen(renderToStaticMarkup(element));
   it('der Stand ist vollständig erfasst (alle Orte, mit und ohne Probevideo, drei Darstellungen)', () => {
     expect(Object.keys(HINWEISE)).toHaveLength(TUTORIAL_ORTE.length * 2 * 3);
     expect(Object.values(HINWEISE).filter(Boolean).length).toBeGreaterThan(30);
@@ -78,14 +84,14 @@ describe('ohne Schalter oder ohne Video: Hinweis-HTML wie vor dem Paket', () => 
         const verweise = verweiseFuer(liste, ort, false);
         expect(verweise.some((v) => 'video' in v), `${ort} ${name}`).toBe(false);
         const k = `${ort}|${name}`;
-        expect(renderToStaticMarkup(<TutorialHinweisSeite verweise={verweise} ort={ort} className="mt-8" />), `${k} kompakt`).toBe(HINWEISE[`${k}|kompakt`]);
-        expect(renderToStaticMarkup(<TutorialHinweisSeite verweise={verweise} variante="verweis" ort={ort} />), `${k} verweis`).toBe(HINWEISE[`${k}|verweis`]);
-        expect(renderToStaticMarkup(<TutorialHinweis verweise={verweise} ort={ort} className="mt-8" />), `${k} kompakt`).toBe(HINWEISE[`${k}|kompakt`]);
-        expect(renderToStaticMarkup(<TutorialHinweis verweise={verweise} variante="verweis" ort={ort} />), `${k} verweis`).toBe(HINWEISE[`${k}|verweis`]);
+        expect(ohneKlassenRender(<TutorialHinweisSeite verweise={verweise} ort={ort} className="mt-8" />), `${k} kompakt`).toBe(ohneKlassen(HINWEISE[`${k}|kompakt`]));
+        expect(ohneKlassenRender(<TutorialHinweisSeite verweise={verweise} variante="verweis" ort={ort} />), `${k} verweis`).toBe(ohneKlassen(HINWEISE[`${k}|verweis`]));
+        expect(ohneKlassenRender(<TutorialHinweis verweise={verweise} ort={ort} className="mt-8" />), `${k} kompakt`).toBe(ohneKlassen(HINWEISE[`${k}|kompakt`]));
+        expect(ohneKlassenRender(<TutorialHinweis verweise={verweise} variante="verweis" ort={ort} />), `${k} verweis`).toBe(ohneKlassen(HINWEISE[`${k}|verweis`]));
         expect(
-          renderToStaticMarkup(<TutorialHinweis verweise={verweise} variante="verweis" neuesFenster ort={ort} className="mt-4" />),
+          ohneKlassenRender(<TutorialHinweis verweise={verweise} variante="verweis" neuesFenster ort={ort} className="mt-4" />),
           `${k} formular`,
-        ).toBe(HINWEISE[`${k}|formular`]);
+        ).toBe(ohneKlassen(HINWEISE[`${k}|formular`]));
       }
     }
   });
@@ -94,8 +100,8 @@ describe('ohne Schalter oder ohne Video: Hinweis-HTML wie vor dem Paket', () => 
     for (const { value } of TUTORIAL_ORTE) {
       const ort = value as TutorialOrt;
       const verweise = verweiseFuer(STAND, ort, true);
-      expect(renderToStaticMarkup(<TutorialHinweisSeite verweise={verweise} ort={ort} className="mt-8" />), ort).toBe(HINWEISE[`${ort}|stand|kompakt`]);
-      expect(renderToStaticMarkup(<TutorialHinweisSeite verweise={verweise} variante="verweis" ort={ort} />), ort).toBe(HINWEISE[`${ort}|stand|verweis`]);
+      expect(ohneKlassenRender(<TutorialHinweisSeite verweise={verweise} ort={ort} className="mt-8" />), ort).toBe(ohneKlassen(HINWEISE[`${ort}|stand|kompakt`]));
+      expect(ohneKlassenRender(<TutorialHinweisSeite verweise={verweise} variante="verweis" ort={ort} />), ort).toBe(ohneKlassen(HINWEISE[`${ort}|stand|verweis`]));
     }
   });
 });

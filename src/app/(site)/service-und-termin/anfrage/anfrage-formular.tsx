@@ -367,8 +367,8 @@ export function AllgemeineAnfrage({
                     <ul className="mt-3 divide-y divide-border border-y border-border">
                       {(GEFUEHRTE_WEGE[data.thema] ?? []).map((weg) => (
                         <li key={weg.href}>
-                          <Link href={weg.href} className="flex min-h-touch flex-col justify-center py-2 hover:text-primary">
-                            <span className="text-body font-semibold text-primary">{weg.titel}</span>
+                          <Link href={weg.href} className="flex min-h-touch flex-col justify-center py-2 hover:text-accent">
+                            <span className="text-body font-semibold text-accent">{weg.titel}</span>
                             <span className="text-small text-foreground-muted">{weg.satz}</span>
                           </Link>
                         </li>
@@ -382,7 +382,7 @@ export function AllgemeineAnfrage({
             {themaFest ? (
               <p className="mt-6 text-small text-foreground-muted">
                 Geht es um etwas anderes?{' '}
-                <Link href="/service-und-termin/anfrage" className="font-semibold text-primary hover:underline">
+                <Link href="/service-und-termin/anfrage" className="font-semibold text-accent hover:underline">
                   Zur allgemeinen Anfrage
                 </Link>
               </p>

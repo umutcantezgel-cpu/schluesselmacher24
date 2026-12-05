@@ -34,8 +34,8 @@ export function Section({ children, className, tone = 'default', tight, id, labe
         (tone === 'muted' || tone === 'sunken') && '-mt-px border-y border-border',
         tone === 'muted' && 'bg-surface-muted',
         tone === 'sunken' && 'bg-surface-sunken',
-        /* Dunkles Band: die Bühne (A-074), Inhalte folgen den neu belegten Tokens */
-        tone === 'ink' && 'buehne',
+        /* Dunkles Band: die dunkle Fläche (Dokument 06, 2.5), Inhalte folgen den neu belegten Tokens */
+        tone === 'ink' && 'flaeche-dunkel',
         className,
       )}
     >
@@ -53,7 +53,7 @@ export interface SectionHeadingProps {
   align?: 'left' | 'center';
   className?: string;
   /**
-   * Veraltet: Auf dunklem Grund (Bühne, `Section tone="ink"`) folgen Augenbraue, Titel und
+   * Veraltet: Auf dunklem Grund (dunkle Fläche, `Section tone="ink"`) folgen Augenbraue, Titel und
    * Einleitung den neu belegten Tokens von selbst; die Angabe ändert nichts mehr.
    */
   inverse?: boolean;

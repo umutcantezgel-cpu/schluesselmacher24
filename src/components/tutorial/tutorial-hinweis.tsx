@@ -72,7 +72,7 @@ function Verweis({ verweis, neuesFenster }: { verweis: TutorialVerweis; neuesFen
     <a
       href={verweis.href}
       {...(neuesFenster ? { target: '_blank', rel: 'noopener' } : {})}
-      className="group flex min-h-touch items-center justify-between gap-3 py-2 text-small font-semibold text-primary hover:underline"
+      className="group flex min-h-touch items-center justify-between gap-3 py-2 text-small font-semibold text-accent hover:underline"
     >
       {inhalt}
     </a>

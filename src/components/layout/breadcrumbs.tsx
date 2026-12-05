@@ -8,7 +8,7 @@ export interface Crumb {
   label: string;
 }
 
-const linkKlasse = 'inline-flex min-h-6 items-center transition-colors duration-quick hover:text-primary hover:underline';
+const linkKlasse = 'inline-flex min-h-6 items-center transition-colors duration-quick hover:text-accent hover:underline';
 
 /**
  * Brotkrumen. Die Links laden nicht beim Erscheinen vor, sondern erst nach dem großen Moment

@@ -58,7 +58,7 @@ export function BerechtigungsTabelle({
                 {tueren.map((tuer) => {
                   const darf = gruppe.tueren.includes(tuer);
                   return (
-                    <td key={tuer} className={cn('px-2 py-3 text-center', darf ? 'text-primary' : 'text-foreground-muted')}>
+                    <td key={tuer} className={cn('px-2 py-3 text-center', darf ? 'text-accent' : 'text-foreground-muted')}>
                       {darf ? (
                         <>
                           <GlyphHaken size={18} className="mx-auto" />

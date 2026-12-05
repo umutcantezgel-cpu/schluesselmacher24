@@ -107,7 +107,7 @@ export default async function HerstellerPage(props: HerstellerPageProps) {
           <Link
             href={codeAnfragePfad({ schloss: eintrag.name })}
             prefetch={false}
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             Code anfragen
           </Link>
@@ -128,7 +128,7 @@ export default async function HerstellerPage(props: HerstellerPageProps) {
                 <Link
                   href={link.href}
                   prefetch={false}
-                  className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-primary"
+                  className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-accent"
                 >
                   {link.label}
                   <GlyphPfeilRechts size={16} className="shrink-0 text-foreground-muted" />

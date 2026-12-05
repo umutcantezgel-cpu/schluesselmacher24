@@ -35,7 +35,7 @@ export function NachweiseListe({
       <ul className="mt-4 divide-y divide-border border-y border-border">
         {nachweise.map((nachweis) => (
           <li key={nachweis.id} className="flex items-start gap-3 py-3.5">
-            <GlyphPruefsiegel size={18} className="mt-0.5 text-primary" />
+            <GlyphPruefsiegel size={18} className="mt-0.5 text-accent" />
             <div className="min-w-0 flex-1">
               <p className="text-body font-semibold leading-snug text-foreground">{nachweis.titel}</p>
               <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-small leading-relaxed text-foreground-muted">

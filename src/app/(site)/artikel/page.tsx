@@ -225,11 +225,11 @@ export default async function ArtikelPage() {
                 <span className="w-6 shrink-0 font-mono text-caption tabular-nums text-foreground-muted sm:w-8">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="shrink-0 text-primary">
+                <span className="shrink-0 text-accent">
                   <WeiterIcon href={link.href} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
+                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                     {link.label}
                   </span>
                   {link.description && (
@@ -240,7 +240,7 @@ export default async function ArtikelPage() {
                 </span>
                 <GlyphPfeilRechts
                   size={18}
-                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                 />
               </Link>
             </li>

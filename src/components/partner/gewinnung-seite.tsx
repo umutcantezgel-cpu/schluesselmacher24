@@ -38,7 +38,7 @@ export function PunktListe({ punkte }: { punkte: GewinnungPunkt[] }) {
     <ul className="border-t border-border">
       {punkte.map((punkt) => (
         <li key={punkt.titel} className="flex gap-3 border-b border-border py-4">
-          <GlyphHakenKreis size={16} aria-hidden className="mt-1 shrink-0 text-primary" />
+          <GlyphHakenKreis size={16} aria-hidden className="mt-1 shrink-0 text-accent" />
           <div className="min-w-0">
             <h3 className="text-body font-semibold text-foreground">{punkt.titel}</h3>
             <p className="mt-1 max-w-measure text-small text-foreground-muted">{punkt.text}</p>
@@ -53,7 +53,7 @@ function TextVerweis({ verweis }: { verweis: GewinnungVerweis }) {
   return (
     <Link
       href={verweis.href}
-      className="group mt-6 inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-primary"
+      className="group mt-6 inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent"
     >
       {verweis.label}
       <GlyphPfeilRechts
@@ -79,7 +79,7 @@ function AbschnittInhalt({ abschnitt }: { abschnitt: GewinnungAbschnitt }) {
         <ul className="grid gap-x-gutter gap-y-3 sm:grid-cols-2">
           {abschnitt.liste.map((eintrag) => (
             <li key={eintrag} className="flex gap-3">
-              <GlyphHakenKreis size={16} aria-hidden className="mt-1 shrink-0 text-primary" />
+              <GlyphHakenKreis size={16} aria-hidden className="mt-1 shrink-0 text-accent" />
               <span className="text-body text-foreground-muted">{eintrag}</span>
             </li>
           ))}
@@ -224,13 +224,13 @@ export function GewinnungSeite({
             </div>
             {telefon && (
               <p className="mt-6 flex items-center gap-3 text-body text-foreground-muted">
-                <GlyphTelefon size={20} aria-hidden className="shrink-0 text-primary" />
+                <GlyphTelefon size={20} aria-hidden className="shrink-0 text-accent" />
                 <span>
                   Lieber telefonisch?{' '}
                   {telefonHref ? (
                     <a
                       href={telefonHref}
-                      className="inline-flex min-h-touch items-center font-mono font-semibold tabular-nums text-foreground hover:text-primary hover:underline"
+                      className="inline-flex min-h-touch items-center font-mono font-semibold tabular-nums text-foreground hover:text-accent hover:underline"
                     >
                       {telefon}
                     </a>
@@ -265,13 +265,13 @@ export function GewinnungLink({ href, label, text }: { href: string; label: stri
   return (
     <Link href={href} className="group flex min-h-touch items-start justify-between gap-4 py-4">
       <span className="min-w-0">
-        <span className="block text-body font-semibold text-primary">{label}</span>
+        <span className="block text-body font-semibold text-accent">{label}</span>
         <span className="mt-1 block text-small text-foreground-muted">{text}</span>
       </span>
       <GlyphPfeilRechts
         size={16}
         aria-hidden
-        className="mt-1 shrink-0 text-primary transition-transform duration-quick ease-standard group-hover:translate-x-1"
+        className="mt-1 shrink-0 text-accent transition-transform duration-quick ease-standard group-hover:translate-x-1"
       />
     </Link>
   );

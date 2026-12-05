@@ -50,7 +50,7 @@ export function JetztBezahlen({ recordId, token, label }: JetztBezahlenProps) {
           {meldung.neuBuchen && (
             <>
               {' '}
-              <Link href={meldung.neuBuchen} className="font-semibold text-primary hover:underline">
+              <Link href={meldung.neuBuchen} className="font-semibold text-accent hover:underline">
                 Termin neu buchen
               </Link>
             </>
@@ -59,7 +59,7 @@ export function JetztBezahlen({ recordId, token, label }: JetztBezahlenProps) {
           {meldung.kontakt && (
             <>
               {' '}
-              <Link href={meldung.kontakt} className="font-semibold text-primary hover:underline">
+              <Link href={meldung.kontakt} className="font-semibold text-accent hover:underline">
                 Kontakt aufnehmen
               </Link>
             </>

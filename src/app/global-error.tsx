@@ -12,11 +12,11 @@
    --primary in globals.css, die „24“ in der Grafikfarbe des Markenblaus (`accent` in area-theme.ts;
    geprüft in global-error.test.ts). */
 const FARBE = {
-  hintergrund: 'oklch(0.9882 0.0028 255)',
+  hintergrund: 'oklch(1 0 0)',
   flaeche: 'oklch(1 0 0)',
   text: 'oklch(0.2497 0.0366 266)',
   leise: 'oklch(0.4654 0.0347 262.8)',
-  linie: 'oklch(0.9091 0.0162 255)',
+  linie: 'oklch(0.922 0.006 255)',
   primaer: 'oklch(0.36 0.13 262)',
   marke: 'oklch(0.52 0.17 262)',
 };

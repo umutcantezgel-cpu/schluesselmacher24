@@ -130,7 +130,7 @@ export default async function SchliessanlagenKonfiguratorPage() {
                 className="group flex min-h-touch items-start justify-between gap-6 py-6 focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <span className="min-w-0">
-                  <span className="block text-body font-semibold text-foreground transition-colors duration-quick group-hover:text-primary">
+                  <span className="block text-body font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
                     {link.label}
                   </span>
                   <span className="mt-2 block max-w-measure text-small text-foreground-muted">
@@ -139,7 +139,7 @@ export default async function SchliessanlagenKonfiguratorPage() {
                 </span>
                 <GlyphPfeilRechts
                   size={18}
-                  className="mt-1 shrink-0 text-primary transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
+                  className="mt-1 shrink-0 text-accent transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1"
                 />
               </Link>
             </li>

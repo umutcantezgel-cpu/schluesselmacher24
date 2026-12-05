@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 
 export const VERSAND_UND_ZAHLUNG_HREF = '/rechtliches/versand-und-zahlung';
 
-const linkKlasse = 'underline decoration-border-strong underline-offset-2 hover:text-primary';
+const linkKlasse = 'underline decoration-border-strong underline-offset-2 hover:text-accent';
 
 interface PreisHinweisProps {
   /**

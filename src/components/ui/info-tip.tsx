@@ -46,7 +46,7 @@ export function InfoTip({ hint, className, label }: InfoTipProps) {
         aria-controls={panelId}
         className={cn(
           'inline-flex min-h-6 min-w-6 items-center justify-center rounded-full border border-border',
-          'bg-surface text-foreground-muted transition-colors duration-quick hover:bg-surface-muted hover:text-primary',
+          'bg-surface text-foreground-muted transition-colors duration-quick hover:bg-surface-muted hover:text-accent',
         )}
       >
         <GlyphInfo size={15} />

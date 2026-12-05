@@ -67,16 +67,16 @@ export default async function SchluesselNachVorlageAnfragePage() {
 
         <p className="mt-10 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-6 text-small">
           <span className="font-semibold text-foreground-muted">Verwandte Bereiche:</span>
-          <Link href="/schluessel-nach-vorlage" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
+          <Link href="/schluessel-nach-vorlage" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
             So funktioniert die Anfrage
           </Link>
-          <Link href="/schluessel-nach-code" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
+          <Link href="/schluessel-nach-code" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
             Schlüssel nach Code
           </Link>
-          <Link href="/autoschluessel/kopieren" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
+          <Link href="/autoschluessel/kopieren" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
             Autoschlüssel kopieren
           </Link>
-          <Link href="/autoschluessel/programmieren" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
+          <Link href="/autoschluessel/programmieren" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
             Programmieren und anlernen
           </Link>
         </p>

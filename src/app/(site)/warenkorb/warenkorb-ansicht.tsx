@@ -110,7 +110,7 @@ function VerfuegbarkeitZeile({
         {verfuegbarkeit === 'auf-anfrage' ? (
           <>
             Diese Position können Sie nicht über den Warenkorb bestellen. Bitte entfernen Sie sie.{' '}
-            <Link href={anfrage.href} prefetch={false} className="font-semibold text-primary hover:underline">
+            <Link href={anfrage.href} prefetch={false} className="font-semibold text-accent hover:underline">
               {anfrage.label}
             </Link>
           </>
@@ -273,7 +273,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
             {/* Kein Verweis auf einen Link an der Position: den gibt es nur bei „auf Anfrage“ (FA-INHALT-03I, L-12, L-18).
                 „Position“ bleibt, weil der Knopf „Position entfernen“ heißt. */}
             Bitte entfernen Sie die betroffene Position. Brauchen Sie das Produkt trotzdem, schreiben Sie uns über das{' '}
-            <Link href="/service-und-termin/kontakt" prefetch={false} className="font-semibold text-primary hover:underline">
+            <Link href="/service-und-termin/kontakt" prefetch={false} className="font-semibold text-accent hover:underline">
               Kontaktformular
             </Link>
             .
@@ -299,7 +299,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                         {position.line ? (
                           <Link
                             href={`/schluessel-nach-code/${position.line.slug}`}
-                            className="inline-flex min-h-touch items-center hover:text-primary hover:underline"
+                            className="inline-flex min-h-touch items-center hover:text-accent hover:underline"
                           >
                             {position.line.name}
                           </Link>
@@ -496,7 +496,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                       </Button>
                       <Link
                         href="/gleichschliessende-zylinder/konfigurator"
-                        className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+                        className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
                       >
                         Zusammenstellung ändern
                       </Link>
@@ -569,14 +569,14 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           Weiter einkaufen:{' '}
           <Link
             href="/schluessel-nach-code"
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             Schlüssel nach Code
           </Link>{' '}
           oder{' '}
           <Link
             href="/gleichschliessende-zylinder/konfigurator"
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             Zylinder-Konfigurator
           </Link>
@@ -775,7 +775,7 @@ function SystemPositionKarte({
           </Button>
           <Link
             href={weg.konfigurator}
-            className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+            className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
           >
             Zum Konfigurator
           </Link>
@@ -821,7 +821,7 @@ function StandardPositionKarte({
               {article ? (
                 <Link
                   href={`/artikel/${article.slug}`}
-                  className="inline-flex min-h-touch items-center hover:text-primary hover:underline"
+                  className="inline-flex min-h-touch items-center hover:text-accent hover:underline"
                 >
                   {article.name}
                 </Link>

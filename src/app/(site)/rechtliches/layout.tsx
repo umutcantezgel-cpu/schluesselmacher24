@@ -21,7 +21,7 @@ export default function RechtlichesLayout({ children }: { children: ReactNode })
               <li key={link.href} className="shrink-0 snap-start">
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-touch items-center rounded-md border border-border px-3 text-small text-foreground-muted hover:text-primary hover:underline lg:w-full lg:rounded-none lg:border-0 lg:px-0"
+                  className="inline-flex min-h-touch items-center rounded-md border border-border px-3 text-small text-foreground-muted hover:text-accent hover:underline lg:w-full lg:rounded-none lg:border-0 lg:px-0"
                 >
                   {link.label}
                 </Link>

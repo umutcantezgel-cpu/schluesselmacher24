@@ -89,7 +89,7 @@ export function AnlageBeispiele({ className }: { className?: string }) {
             <ul className="mt-4 space-y-2">
               {beispiel.punkte.map((punkt) => (
                 <li key={punkt} className="flex gap-2 text-small leading-relaxed text-foreground-muted">
-                  <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                  <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
                   {punkt}
                 </li>
               ))}
@@ -100,7 +100,7 @@ export function AnlageBeispiele({ className }: { className?: string }) {
 
       <p className="mt-6 max-w-2xl text-small leading-relaxed text-foreground-muted">
         Für keine dieser Anlagen gibt es einen Pauschalpreis. Sie beschreiben Ihr Objekt in einer kostenlosen{' '}
-        <Link href="/schliessanlagen/konfigurator" className="font-semibold text-primary hover:underline">
+        <Link href="/schliessanlagen/konfigurator" className="font-semibold text-accent hover:underline">
           Projektanfrage
         </Link>
         , wir melden uns mit einem Vorschlag für den Schließplan und einem Angebot.

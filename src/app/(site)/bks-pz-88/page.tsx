@@ -241,7 +241,7 @@ export default async function BksPz88Seite() {
           Über diese Wege bestellen Sie bis zu {PZ88_GRENZEN.einzelZylinder} Zylinder mit eigener Schließung oder bis zu{' '}
           {PZ88_GRENZEN.gruppen} Schließgruppen mit je bis zu {PZ88_GRENZEN.zylinderJeGruppe} Zylindern. Für größere
           Vorhaben oder unterschiedliche Rechte je Schlüssel stellen Sie eine{' '}
-          <Link href="/schliessanlagen" className="font-semibold text-primary hover:underline">
+          <Link href="/schliessanlagen" className="font-semibold text-accent hover:underline">
             kostenlose Anfrage für Schließanlagen
           </Link>
           .
@@ -343,7 +343,7 @@ export default async function BksPz88Seite() {
             </Alert>
             <Link
               href="/ratgeber/zylinder-richtig-ausmessen"
-              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               <GlyphLineal size={16} />
               Ausführliche Anleitung zum Ausmessen
@@ -445,7 +445,7 @@ export default async function BksPz88Seite() {
           ].map((link) => (
             <li key={link.href} className="border-b border-border">
               <Link href={link.href} className="group flex min-h-touch-lg items-center justify-between gap-4 py-5">
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">{link.label}</span>
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">{link.label}</span>
                 <GlyphPfeilRechts
                   size={18}
                   className="shrink-0 text-foreground-muted transition-transform duration-quick zeiger:group-hover:translate-x-1"

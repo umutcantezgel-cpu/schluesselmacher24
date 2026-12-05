@@ -57,10 +57,10 @@ const MEHR_MARKE: Record<Stufe | 'immer', string> = {
   '2xl': 'scale-x-100 2xl:scale-x-0',
 };
 const MEHR_TEXT: Record<Stufe | 'immer', string> = {
-  immer: 'text-primary',
+  immer: 'text-accent',
   lg: '',
-  xl: 'text-primary xl:text-foreground-muted',
-  '2xl': 'text-primary 2xl:text-foreground-muted',
+  xl: 'text-accent xl:text-foreground-muted',
+  '2xl': 'text-accent 2xl:text-foreground-muted',
 };
 
 export interface SiteHeaderProps {
@@ -155,11 +155,11 @@ export function SiteHeader({ gruppen, rubrikIcons = {}, telefon }: SiteHeaderPro
       <div className="shell-wide flex h-header items-center gap-4">
         {/* Wortmarke — bewusst ohne Bilddatei (Logo, unverändert) */}
         <Link href="/" prefetch={false} className="flex shrink-0 items-baseline gap-1.5" aria-label="SCHLÜSSELMACHER24 — Startseite">
-          <span className="font-display text-title-sm font-bold tracking-tight text-foreground md:text-title">
+          <span className="font-display text-title-sm font-bold tracking-tight text-foreground md:text-wortmarke">
             SCHLÜSSELMACHER
           </span>
           {/* Die „24“ in der Grafikfarbe des Markenblaus: Das dunkle Aktionsblau wäre von der Tinte der Wortmarke kaum zu unterscheiden (A-074, A-078). */}
-          <span className="font-display text-title-sm font-bold tracking-tight text-area md:text-title">24</span>
+          <span className="font-display text-title-sm font-bold tracking-tight text-wortmarke-24 md:text-wortmarke">24</span>
         </Link>
 
         {/* Hauptnavigation ab Desktop */}
@@ -176,7 +176,7 @@ export function SiteHeader({ gruppen, rubrikIcons = {}, telefon }: SiteHeaderPro
               <span
                 key={cartCount}
                 aria-hidden
-                className="sm24-pop [--sm24-duration:var(--dauer-quick)] absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 font-mono text-caption font-semibold tabular-nums text-primary-foreground"
+                className="sm24-pop [--sm24-duration:var(--dauer-quick)] absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 font-mono text-caption font-semibold tabular-nums text-accent-foreground"
               >
                 {cartCount > 99 ? '99+' : cartCount}
               </span>
@@ -260,7 +260,7 @@ function RubrikZeile({ rubrik, icon, dicht = false }: { rubrik: NavRubrik; icon?
       >
         <span className="shrink-0 text-area-strong">{icon}</span>
         <span className="min-w-0">
-          <span className="block text-small font-semibold text-foreground group-hover:text-primary">{rubrik.label}</span>
+          <span className="block text-small font-semibold text-foreground group-hover:text-accent">{rubrik.label}</span>
           {rubrik.zusatz && <span className="mt-0.5 block text-small text-foreground-muted">{rubrik.zusatz}</span>}
         </span>
       </Link>
@@ -276,7 +276,7 @@ function GruppenMenue({ gruppe, rubrikIcons }: { gruppe: NavGruppe; rubrikIcons:
         <div className="col-span-3 border-r border-border pr-8">
           <BereichIcon area={gruppe.bereich} size={48} className="text-area-strong" />
           {gruppe.href ? (
-            <Link href={gruppe.href} className="mt-4 block text-title font-bold text-foreground hover:text-primary">
+            <Link href={gruppe.href} className="mt-4 block text-title font-bold text-foreground hover:text-accent">
               {gruppe.label}
             </Link>
           ) : (
@@ -315,7 +315,7 @@ function GruppenMenue({ gruppe, rubrikIcons }: { gruppe: NavGruppe; rubrikIcons:
                     {column.links.map((link) => (
                       <li key={link.href}>
                         <Link href={link.href} className="group block">
-                          <span className="block text-small font-semibold text-foreground group-hover:text-primary">{link.label}</span>
+                          <span className="block text-small font-semibold text-foreground group-hover:text-accent">{link.label}</span>
                           {link.description && <span className="mt-0.5 block text-small text-foreground-subtle">{link.description}</span>}
                         </Link>
                       </li>
@@ -330,11 +330,11 @@ function GruppenMenue({ gruppe, rubrikIcons }: { gruppe: NavGruppe; rubrikIcons:
         {gruppe.hinweis && (
           <div className="col-span-3 rounded-lg border border-border bg-area-soft p-5">
             <p className="font-mono text-caption uppercase tracking-label text-area-strong">Nächster Schritt</p>
-            <Link href={gruppe.hinweis.href} className="group mt-2 block text-title-sm font-bold text-foreground hover:text-primary">
+            <Link href={gruppe.hinweis.href} className="group mt-2 block text-title-sm font-bold text-foreground hover:text-accent">
               {gruppe.hinweis.label}
               <GlyphPfeilRechts
                 size={18}
-                className="ml-1 inline-block align-text-bottom text-primary transition-transform duration-quick zeiger:group-hover:translate-x-1"
+                className="ml-1 inline-block align-text-bottom text-accent transition-transform duration-quick zeiger:group-hover:translate-x-1"
               />
             </Link>
             {gruppe.hinweis.description && <p className="mt-1.5 text-small text-foreground-muted">{gruppe.hinweis.description}</p>}
@@ -358,7 +358,7 @@ function MehrMenue({ gruppen, rubrikIcons }: { gruppen: NavGruppe[]; rubrikIcons
               <Link href={gruppe.href ?? '/'} className="group -m-2 flex gap-3 rounded-md p-2 hover:bg-surface-muted">
                 <BereichIcon area={gruppe.bereich} size={36} className="shrink-0 text-area-strong" />
                 <span>
-                  <span className="block text-body font-semibold text-foreground group-hover:text-primary">{gruppe.label}</span>
+                  <span className="block text-body font-semibold text-foreground group-hover:text-accent">{gruppe.label}</span>
                   {gruppe.zusatz && <span className="mt-1 block text-small text-foreground-muted">{gruppe.zusatz}</span>}
                 </span>
               </Link>
@@ -378,7 +378,7 @@ function MehrMenue({ gruppen, rubrikIcons }: { gruppen: NavGruppe[]; rubrikIcons
             {mehr.weitere.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="group block">
-                  <span className="block text-small font-semibold text-foreground group-hover:text-primary">{link.label}</span>
+                  <span className="block text-small font-semibold text-foreground group-hover:text-accent">{link.label}</span>
                   {link.description && <span className="mt-0.5 block text-small text-foreground-subtle">{link.description}</span>}
                 </Link>
               </li>
@@ -412,7 +412,7 @@ const DesktopNav = memo(function DesktopNav({ gruppen, pathname, openArea, setOp
       label: g.kurz,
       sichtbar: IN_LEISTE[LEISTE[g.key]!],
       marke: gruppeAktiv(pathname, g) ? 'scale-x-100' : 'scale-x-0',
-      text: gruppeAktiv(pathname, g) ? 'text-primary' : '',
+      text: gruppeAktiv(pathname, g) ? 'text-accent' : '',
     }));
   return (
     <nav className="ml-auto hidden lg:block" aria-label="Hauptnavigation">
@@ -436,8 +436,8 @@ const DesktopNav = memo(function DesktopNav({ gruppen, pathname, openArea, setOp
               aria-controls="megamenue"
               className={cn(
                 'relative inline-flex min-h-touch items-center gap-1 whitespace-nowrap rounded-md px-3 text-small font-semibold transition-colors duration-quick',
-                openArea === eintrag.key || eintrag.text === 'text-primary'
-                  ? 'text-primary'
+                openArea === eintrag.key || eintrag.text === 'text-accent'
+                  ? 'text-accent'
                   : cn('text-foreground-muted hover:bg-surface-muted hover:text-foreground', eintrag.text),
               )}
             >
@@ -453,7 +453,7 @@ const DesktopNav = memo(function DesktopNav({ gruppen, pathname, openArea, setOp
               <span
                 aria-hidden
                 className={cn(
-                  'absolute inset-x-3 -bottom-px h-0.5 bg-primary transition-transform duration-base ease-standard',
+                  'absolute inset-x-3 -bottom-px h-0.5 bg-accent transition-transform duration-base ease-standard',
                   eintrag.marke,
                 )}
               />
@@ -558,7 +558,7 @@ const MobilSchublade = memo(function MobilSchublade({
           {telefon?.href && (
             <a
               href={telefon.href}
-              className="flex min-h-touch-lg items-center justify-center gap-2 rounded-md border border-border px-4 text-body font-semibold text-primary"
+              className="flex min-h-touch-lg items-center justify-center gap-2 rounded-md border border-border px-4 text-body font-semibold text-accent"
             >
               <GlyphTelefon size={20} aria-hidden />
               Anrufen: <span className="font-mono tabular-nums">{telefon.anzeige}</span>

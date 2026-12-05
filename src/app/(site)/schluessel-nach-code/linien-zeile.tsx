@@ -42,7 +42,7 @@ export function LinienZeileInhalt({
         <KompaktBild slot={line.productImage} sizes="56px" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-balance text-body font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard group-hover:text-primary">
+        <span className="block text-balance text-body font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard group-hover:text-accent">
           {mitKennung(line) && (
             <span className="mr-2 whitespace-nowrap font-mono text-small tabular-nums">{codelinienKennung(line)}</span>
           )}
@@ -73,7 +73,7 @@ export function LinienZeileInhalt({
       </span>
       <GlyphPfeilRechts
         size={16}
-        className="shrink-0 self-center text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+        className="shrink-0 self-center text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
       />
     </>
   );

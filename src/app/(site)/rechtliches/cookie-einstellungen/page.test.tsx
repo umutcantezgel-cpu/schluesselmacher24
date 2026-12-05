@@ -30,16 +30,21 @@ describe('Cookie-Einstellungen', () => {
  * bleibt die Seite Zeichen für Zeichen wie vor dem Paket (`hinweis-vorher.json`, erfasst vor der ersten Änderung).
  */
 describe('Cookie-Einstellungen und Videos', () => {
+  /*
+   * Fusionslauf (A-092, A-092-09): Klassen sind Aussehen und ändern sich mit der Gestaltung. Verglichen wird der
+   * Inhalt Zeichen für Zeichen: alle Elemente, Texte und übrigen Attribute, nur ohne `class`.
+   */
+  const ohneKlassen = (html: string) => html.replace(/ class="[^"]*"/g, '');
   const ohne = (messId: string) => {
     vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', messId);
-    return renderToStaticMarkup(<CookieEinstellungenPage />);
+    return ohneKlassen(renderToStaticMarkup(<CookieEinstellungenPage />));
   };
 
   it('ohne Schalter: beide Fassungen Zeichen für Zeichen wie vorher', () => {
     for (const schalter of ['', 'aus']) {
       vi.stubEnv('SM24_VIDEOS', schalter);
-      expect(ohne(''), `ohne Statistik ${schalter}`).toBe(VORHER.cookieEinstellungen.ohneStatistik);
-      expect(ohne('G-TEST1234'), `mit Statistik ${schalter}`).toBe(VORHER.cookieEinstellungen.mitStatistik);
+      expect(ohne(''), `ohne Statistik ${schalter}`).toBe(ohneKlassen(VORHER.cookieEinstellungen.ohneStatistik));
+      expect(ohne('G-TEST1234'), `mit Statistik ${schalter}`).toBe(ohneKlassen(VORHER.cookieEinstellungen.mitStatistik));
     }
   });
 
@@ -57,8 +62,9 @@ describe('Cookie-Einstellungen und Videos', () => {
       // Kategorien, Speicherung und Schaltflächen bleiben wie ohne Schalter.
       const youtubeCookies = '<p>Cookies, die YouTube nach Ihrem Klick auf „Video laden“ setzt, speichern nicht wir. Sie löschen sie über die Einstellungen Ihres Browsers.</p>';
       expect(html.split(youtubeCookies)).toHaveLength(2);
-      const vorher = messId ? VORHER.cookieEinstellungen.mitStatistik : VORHER.cookieEinstellungen.ohneStatistik;
-      const ohneEinleitung = (text: string) => text.replace(/<p class="mt-3">[\s\S]*?<\/p>/, '');
+      const vorher = ohneKlassen(messId ? VORHER.cookieEinstellungen.mitStatistik : VORHER.cookieEinstellungen.ohneStatistik);
+      /* Einleitung: der erste Absatz nach der Überschrift (früher `<p class="mt-3">`) */
+      const ohneEinleitung = (text: string) => text.replace(/(<\/h1>)<p>[\s\S]*?<\/p>/, '$1');
       expect(ohneEinleitung(html.replace(youtubeCookies, ''))).toBe(ohneEinleitung(vorher));
       expect(vorher).not.toContain('Cookies, die YouTube');
     }

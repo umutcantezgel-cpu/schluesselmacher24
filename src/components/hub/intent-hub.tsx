@@ -83,12 +83,12 @@ export function IntentHub({ rubriken, satz, telefon, erreichbar, buehne }: Inten
           <CodeMotiv className="order-last mt-6 hidden sm:block xl:order-none xl:mt-0" />
           {telefon && (
             <p className="order-last mt-2 flex flex-wrap items-center gap-x-2 text-body text-foreground-muted xl:order-none xl:mt-auto">
-              <GlyphTelefon size={20} className="shrink-0 text-primary" />
+              <GlyphTelefon size={20} className="shrink-0 text-accent" />
               <span>Lieber anrufen:</span>
               {telefon.href ? (
                 <a
                   href={telefon.href}
-                  className="inline-flex min-h-touch items-center font-mono font-semibold tabular-nums text-primary transition-colors duration-quick hover:text-primary-hover"
+                  className="inline-flex min-h-touch items-center font-mono font-semibold tabular-nums text-accent transition-colors duration-quick hover:text-accent"
                 >
                   {telefon.anzeige}
                 </a>

@@ -138,7 +138,7 @@ export function ObjektSeite({
                 <div className="lg:col-span-5">
                   <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{system.art}</p>
                   <h3 className="mt-1 text-title-sm font-semibold text-foreground">
-                    <Link href={systemHref(system.id)} className="hover:text-primary hover:underline">
+                    <Link href={systemHref(system.id)} className="hover:text-accent hover:underline">
                       {system.name}
                     </Link>
                   </h3>
@@ -167,7 +167,7 @@ export function ObjektSeite({
             <ul className="mt-6 space-y-2.5">
               {objekt.planung.map((punkt) => (
                 <li key={punkt} className="flex gap-2.5 text-small leading-relaxed text-foreground">
-                  <GlyphHaken size={16} className="mt-1 shrink-0 text-primary" />
+                  <GlyphHaken size={16} className="mt-1 shrink-0 text-accent" />
                   <span>{punkt}</span>
                 </li>
               ))}
@@ -207,7 +207,7 @@ export function ObjektSeite({
           ].map((link) => (
             <li key={link.href} className="border-b border-border">
               <Link href={link.href} className="group flex min-h-touch-lg items-center justify-between gap-4 py-5">
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">{link.label}</span>
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">{link.label}</span>
                 <GlyphPfeilRechts
                   size={18}
                   className="shrink-0 text-foreground-muted transition-transform duration-quick zeiger:group-hover:translate-x-1"
@@ -228,20 +228,20 @@ export function ObjektKarten({ className }: { className?: string }) {
       {ZUTRITT_OBJEKTE.map((objekt) => (
         <li key={objekt.slug} className="flex flex-col rounded-lg border border-border bg-surface p-5 sm:p-6">
           <h3 className="text-title-sm font-semibold text-foreground">
-            <Link href={objekt.href} className="hover:text-primary hover:underline">
+            <Link href={objekt.href} className="hover:text-accent hover:underline">
               {objekt.name}
             </Link>
           </h3>
           <p className="mt-2 flex-1 text-small leading-relaxed text-foreground-muted">{objekt.karte}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href={objekt.href} className="inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline">
+            <Link href={objekt.href} className="inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline">
               Zur Seite
               <GlyphPfeilRechts size={16} className="shrink-0" />
             </Link>
             <Link
               href={zutrittAnfrageHref(objekt.objekt)}
               prefetch={false}
-              className="inline-flex min-h-touch items-center text-small font-semibold text-foreground hover:text-primary hover:underline"
+              className="inline-flex min-h-touch items-center text-small font-semibold text-foreground hover:text-accent hover:underline"
             >
               Kostenlos anfragen
             </Link>

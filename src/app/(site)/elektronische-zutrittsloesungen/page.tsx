@@ -471,7 +471,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
                   <ul className="mt-4 space-y-2 text-small text-foreground-muted">
                     {block.points.map((point, punkt) => (
                       <li key={`${punkt}-${point}`} className="flex gap-2.5">
-                        <GlyphHaken size={16} className="mt-0.5 shrink-0 text-primary" />
+                        <GlyphHaken size={16} className="mt-0.5 shrink-0 text-accent" />
                         <span className="min-w-0">{point}</span>
                       </li>
                     ))}
@@ -491,7 +491,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
             Wie wir mit personenbezogenen Daten umgehen, steht in unserer{' '}
             <Link
               href="/rechtliches/datenschutz"
-              className="font-semibold text-primary hover:underline"
+              className="font-semibold text-accent hover:underline"
             >
               Datenschutzerklärung
             </Link>
@@ -663,7 +663,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
+                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                     {link.label}
                   </span>
                   {link.description && (
@@ -672,7 +672,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
                     </span>
                   )}
                 </span>
-                <span className="flex shrink-0 items-center gap-1.5 text-small font-semibold text-primary">
+                <span className="flex shrink-0 items-center gap-1.5 text-small font-semibold text-accent">
                   Ansehen
                   <GlyphPfeilRechts
                     size={16}
@@ -690,7 +690,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
             Passt Ihr Vorhaben nicht genau hierher, stellen Sie eine{' '}
             <Link
               href="/service-und-termin/anfrage"
-              className="font-semibold text-primary hover:underline"
+              className="font-semibold text-accent hover:underline"
             >
               allgemeine Anfrage
             </Link>

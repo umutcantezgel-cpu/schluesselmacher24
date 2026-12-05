@@ -104,7 +104,7 @@ export default async function AutoschluesselGehaeusePage() {
           erhalten. Ob das bei Ihrem Schlüssel geht, sehen wir an Ihren Fotos.
         </p>
         <p className="mt-6">
-          <Link href="/autoschluessel/funkschluessel" className="font-semibold text-primary underline-offset-2 hover:underline">
+          <Link href="/autoschluessel/funkschluessel" className="font-semibold text-accent underline-offset-2 hover:underline">
             Funkschlüssel und Gehäuse im Überblick
           </Link>
         </p>
@@ -172,7 +172,7 @@ export default async function AutoschluesselGehaeusePage() {
           lead="Gehäuse, Tasten und weitere Teile für Ihren Schlüssel, soweit wir sie führen. Fehlt Ihr Teil, fragen Sie uns."
         />
         <p className="mt-6">
-          <Link href="/autoschluessel/gehaeuse/teile" className="font-semibold text-primary underline-offset-2 hover:underline">
+          <Link href="/autoschluessel/gehaeuse/teile" className="font-semibold text-accent underline-offset-2 hover:underline">
             Zu den Gehäusen und Ersatzteilen
           </Link>
         </p>

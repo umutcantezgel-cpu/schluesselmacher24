@@ -314,7 +314,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
             Form für {codeTrefferSichtbar} {codeTrefferSichtbar === 1 ? 'Produkt' : 'Produkte'}. Das heißt noch nicht,
             dass der Schlüssel zu Ihrem Schloss passt. Vergleichen Sie Hersteller und System mit den Angaben auf
             Ihrem Schloss. Im Zweifel hilft{' '}
-            <Link href={codeAnfragePfad({ code: query })} prefetch={false} className="font-semibold text-primary hover:underline">
+            <Link href={codeAnfragePfad({ code: query })} prefetch={false} className="font-semibold text-accent hover:underline">
               Code anfragen
             </Link>
             .
@@ -346,7 +346,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                   <li key={gruppe.adresse ?? 'ohne'} className="shrink-0 snap-start">
                     <a
                       href={`#hersteller-${gruppe.adresse ?? 'ohne'}`}
-                      className="inline-flex min-h-touch min-w-touch items-center justify-center whitespace-nowrap px-2 text-small font-semibold text-foreground-muted transition-colors duration-quick ease-standard hover:text-primary"
+                      className="inline-flex min-h-touch min-w-touch items-center justify-center whitespace-nowrap px-2 text-small font-semibold text-foreground-muted transition-colors duration-quick ease-standard hover:text-accent"
                     >
                       {gruppe.name ?? 'Ohne Hersteller'}
                     </a>
@@ -371,7 +371,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h3 id={titelId} className="text-title-sm font-semibold text-foreground">
                         {gruppe.name && gruppe.adresse ? (
-                          <Link href={herstellerPfad(gruppe.adresse)} prefetch={false} className="hover:text-primary hover:underline">
+                          <Link href={herstellerPfad(gruppe.adresse)} prefetch={false} className="hover:text-accent hover:underline">
                             {gruppe.name}
                           </Link>
                         ) : (
@@ -459,7 +459,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                             aria-expanded={offen}
                             aria-controls={listenId}
                             onClick={() => alleZeigen(schluessel)}
-                            className="flex min-h-touch w-full items-center justify-between gap-3 border-b border-border text-small font-semibold text-primary md:hidden"
+                            className="flex min-h-touch w-full items-center justify-between gap-3 border-b border-border text-small font-semibold text-accent md:hidden"
                           >
                             <span className="min-w-0">
                               {offen ? (
@@ -511,7 +511,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
               Unsicher, wo der Code steht?{' '}
               <Link
                 href="/ratgeber/schluesselcode-finden"
-                className="inline-flex min-h-touch items-center font-semibold text-primary hover:underline"
+                className="inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
               >
                 Ratgeber: Wo finde ich den Schlüsselcode?
               </Link>

@@ -101,7 +101,7 @@ function RueckfallText({ rueckfall }: { rueckfall: MeinFahrzeugRueckfall }) {
     return <>{rueckfall.feld === 'modell' ? 'Wählen Sie das Modell bitte im Filter darunter.' : 'Wählen Sie die Marke bitte im Filter darunter.'}</>;
   }
   return (
-    <Link href={rueckfall.href} className="font-semibold text-primary underline-offset-2 hover:underline">
+    <Link href={rueckfall.href} className="font-semibold text-accent underline-offset-2 hover:underline">
       {rueckfall.label}
     </Link>
   );

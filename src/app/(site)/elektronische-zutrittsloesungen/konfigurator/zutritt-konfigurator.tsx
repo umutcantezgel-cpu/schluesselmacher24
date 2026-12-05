@@ -727,7 +727,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
             Wie Sie mechanische und elektronische Türen sinnvoll aufteilen, erklären wir im{' '}
             <Link
               href="/ratgeber/mechanisch-oder-elektronisch"
-              className="font-semibold text-primary hover:underline"
+              className="font-semibold text-accent hover:underline"
             >
               Ratgeber zur Entscheidung
             </Link>
@@ -1083,7 +1083,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
               erstellen. Einzelheiten zur Verarbeitung stehen in der{' '}
               <Link
                 href="/rechtliches/datenschutz"
-                className="font-semibold text-primary hover:underline"
+                className="font-semibold text-accent hover:underline"
               >
                 Datenschutzerklärung
               </Link>

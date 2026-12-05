@@ -82,7 +82,7 @@ export function VideoEinbettung({
       </VideoRahmen>
       <p className="mt-3 max-w-measure text-small text-foreground-muted">
         {VIDEO_DATEN_SATZ}{' '}
-        <a href={VIDEO_DATENSCHUTZ_HREF} className="font-semibold text-primary underline">
+        <a href={VIDEO_DATENSCHUTZ_HREF} className="font-semibold text-accent underline">
           Mehr in der Datenschutzerklärung
         </a>
         .

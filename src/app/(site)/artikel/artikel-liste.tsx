@@ -138,8 +138,8 @@ export function ArtikelListe({ articles, hinweis, className }: ArtikelListeProps
                               'inline-flex min-h-touch items-center gap-1.5 rounded-lg border px-3.5 text-small font-semibold transition-colors duration-quick ease-standard',
                               'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',
                               an
-                                ? 'border-primary bg-primary-soft text-primary'
-                                : 'border-border-strong bg-surface text-foreground-muted hover:border-primary hover:text-foreground',
+                                ? 'border-accent bg-accent-soft text-accent'
+                                : 'border-border-strong bg-surface text-foreground-muted hover:border-accent hover:text-foreground',
                             )}
                           >
                             {an && <GlyphHaken size={14} />}
@@ -223,7 +223,7 @@ export function ArtikelKarte({ article }: { article: ListenArtikel }) {
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <h3 className="text-body font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard group-hover:text-primary">
+          <h3 className="text-body font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard group-hover:text-accent">
             {article.name}
           </h3>
           {article.example && <Badge tone="neutral">Beispiel</Badge>}
@@ -261,7 +261,7 @@ export function ArtikelKarte({ article }: { article: ListenArtikel }) {
 
       <GlyphPfeilRechts
         size={16}
-        className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+        className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
       />
     </Link>
   );

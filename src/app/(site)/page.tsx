@@ -221,7 +221,7 @@ export default async function HomePage() {
               <Link
                 href={codeZiel}
                 prefetch={false}
-                className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-primary"
+                className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent"
               >
                 {codeProdukte ? 'Schlüssel nach Code bestellen' : 'Schlüssel nach Code anfragen'}
                 <Weiter />
@@ -280,7 +280,7 @@ export default async function HomePage() {
                   </ButtonLink>
                   <Link
                     href="/autoschluessel"
-                    className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-primary sm:hidden"
+                    className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent sm:hidden"
                   >
                     Alle Leistungen
                     <Weiter />
@@ -338,7 +338,7 @@ export default async function HomePage() {
             title={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin bestellen oder anfragen'}
           />
           {/* Übersicht aller Shop-Kategorien (FA-10): was direkt bestellbar ist und was angefragt wird */}
-          <Link href="/shop" className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-primary">
+          <Link href="/shop" className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent">
             Alle Kategorien im Shop
             <Weiter />
           </Link>
@@ -375,7 +375,7 @@ export default async function HomePage() {
             <AreaScope key={angebot.href} area={angebot.area}>
               <Link
                 href={angebot.href}
-                className="group flex shrink-0 basis-4/5 snap-start flex-col overflow-hidden rounded-lg border border-border bg-surface transition duration-quick ease-standard focus-visible:border-primary md:basis-auto zeiger:hover:border-border-strong zeiger:hover:shadow-raised"
+                className="group flex shrink-0 basis-4/5 snap-start flex-col overflow-hidden rounded-lg border border-border bg-surface transition duration-quick ease-standard focus-visible:border-accent md:basis-auto zeiger:hover:border-border-strong zeiger:hover:shadow-raised"
               >
                 <div className="border-b border-border bg-area-soft/40 px-6 pt-6">{angebot.grafik}</div>
                 <div className="flex flex-1 flex-col p-6">
@@ -432,7 +432,7 @@ export default async function HomePage() {
                       <span className="min-w-0 flex-1">
                         <span className="block text-title-sm font-semibold text-foreground">{area.label}</span>
                         <span className="mt-1 block text-small text-foreground-muted">{area.summary}</span>
-                        <span className="mt-2 inline-flex items-center gap-1.5 text-small font-semibold text-primary">
+                        <span className="mt-2 inline-flex items-center gap-1.5 text-small font-semibold text-accent">
                           {area.highlight?.label ?? `Zum Bereich ${area.label}`}
                           <Weiter />
                         </span>
@@ -453,7 +453,7 @@ export default async function HomePage() {
       <Section tone="muted" tight labelledBy="ratgeber-titel">
         <div className="flex flex-wrap items-end justify-between gap-x-gutter gap-y-4">
           <SectionHeading id="ratgeber-titel" eyebrow="Ratgeber" title="Antworten auf häufige Fragen" />
-          <Link href="/ratgeber" className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-primary">
+          <Link href="/ratgeber" className="group inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent">
             Alle Ratgeber
             <Weiter />
           </Link>
@@ -471,8 +471,8 @@ export default async function HomePage() {
                   {NAV_AREAS.find((a) => a.key === guide.topic)?.label}
                 </span>
                 <span className="flex items-start justify-between gap-3">
-                  <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">{guide.title}</span>
-                  <Weiter className="mt-1 text-foreground-muted group-hover:text-primary group-focus-visible:text-primary" />
+                  <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">{guide.title}</span>
+                  <Weiter className="mt-1 text-foreground-muted group-hover:text-accent group-focus-visible:text-accent" />
                 </span>
                 <span className="max-w-measure text-small text-foreground-muted">{guide.excerpt}</span>
               </Link>

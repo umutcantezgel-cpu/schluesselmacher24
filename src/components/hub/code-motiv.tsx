@@ -58,7 +58,7 @@ export function CodeMotiv({ className }: { className?: string }) {
           strokeWidth={LINIE}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="sm24-draw text-primary"
+          className="sm24-draw text-accent"
           style={motionStyle(0.6, 0.9)}
         />
       </svg>

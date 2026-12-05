@@ -59,7 +59,7 @@ export function VerfuegbarkeitHinweis({ verfuegbarkeit, was, anfrage, uebersicht
               <Link
                 href={anfrage.href}
                 prefetch={false}
-                className="inline-flex min-h-touch items-center justify-center text-small font-semibold text-primary hover:underline"
+                className="inline-flex min-h-touch items-center justify-center text-small font-semibold text-accent hover:underline"
               >
                 {anfrage.label}
               </Link>

@@ -152,7 +152,7 @@ export default async function ServiceDetailPage(props: PageProps) {
                       {item.summary}
                     </span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-primary">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-accent">
                     Ansehen
                     <GlyphPfeilRechts
                       size={16}
@@ -174,7 +174,7 @@ export default async function ServiceDetailPage(props: PageProps) {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-primary hover:text-primary"
+                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-accent hover:text-accent"
               >
                 {link.label}
                 <GlyphPfeilRechts size={16} />

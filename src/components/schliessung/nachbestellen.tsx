@@ -61,7 +61,7 @@ export function NachbestellenAbschnitt({ linie, nummer, tone = 'default' }: Nach
             <ul className="min-w-0 space-y-3">
               {punkte.map((punkt) => (
                 <li key={punkt} className="flex gap-3">
-                  <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-primary" />
+                  <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-accent" />
                   <span className="text-small text-foreground-muted">{punkt}</span>
                 </li>
               ))}

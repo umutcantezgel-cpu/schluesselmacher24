@@ -90,7 +90,7 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
 
       <p className="text-small leading-relaxed text-foreground-muted">
         Stimmt etwas nicht?{' '}
-        <Link href="/service-und-termin/kontakt" className="rounded-sm font-semibold text-primary hover:underline">
+        <Link href="/service-und-termin/kontakt" className="rounded-sm font-semibold text-accent hover:underline">
           Melden Sie sich bei uns
         </Link>{' '}
         und nennen Sie Ihre Vorgangsnummer.

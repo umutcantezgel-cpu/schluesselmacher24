@@ -261,7 +261,7 @@ export default async function SchluesselEinschickenPage() {
               <ul className="mt-4 space-y-3">
                 {BEILAGE.map((eintrag) => (
                   <li key={eintrag} className="flex gap-3">
-                    <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-primary" />
+                    <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-accent" />
                     <span className="text-small text-foreground-muted">{eintrag}</span>
                   </li>
                 ))}
@@ -287,7 +287,7 @@ export default async function SchluesselEinschickenPage() {
         </div>
         <p className="mt-6 max-w-measure text-small text-foreground-muted">
           Den Stand Ihrer Einsendung sehen Sie jederzeit unter{' '}
-          <Link href="/service-und-termin/terminstatus" className="font-semibold text-primary hover:underline">
+          <Link href="/service-und-termin/terminstatus" className="font-semibold text-accent hover:underline">
             Stand des Vorgangs
           </Link>
           .

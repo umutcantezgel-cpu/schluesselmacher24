@@ -145,7 +145,7 @@ export default async function VorOrtPage() {
                       </ul>
                       <span
                         aria-hidden
-                        className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary"
+                        className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent"
                       >
                         {service.cta}
                         <GlyphPfeilRechts
@@ -196,7 +196,7 @@ export default async function VorOrtPage() {
                     <li key={city.id}>
                       <Link
                         href={`/standorte/${city.slug}`}
-                        className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+                        className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
                       >
                         {city.city}
                       </Link>

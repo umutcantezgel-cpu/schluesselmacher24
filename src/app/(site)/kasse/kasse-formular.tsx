@@ -654,15 +654,15 @@ export function KasseFormular({
                   setBestaetigungsFehler(null);
                 }}
                 aria-describedby="bestaetigung-fehler"
-                className="mt-0.5 size-5 shrink-0 accent-primary"
+                className="mt-0.5 size-5 shrink-0 accent-accent"
               />
               <span className="text-small leading-relaxed text-foreground">
                 Ich habe die{' '}
-                <Link href="/rechtliches/agb" className="font-semibold text-primary hover:underline">
+                <Link href="/rechtliches/agb" className="font-semibold text-accent hover:underline">
                   AGB
                 </Link>{' '}
                 und die{' '}
-                <Link href="/rechtliches/widerruf" className="font-semibold text-primary hover:underline">
+                <Link href="/rechtliches/widerruf" className="font-semibold text-accent hover:underline">
                   Widerrufsbelehrung
                 </Link>{' '}
                 zur Kenntnis genommen.
@@ -681,12 +681,12 @@ export function KasseFormular({
                       setBestaetigungsFehler(null);
                     }}
                     aria-describedby="bestaetigung-fehler"
-                    className="mt-0.5 size-5 shrink-0 accent-primary"
+                    className="mt-0.5 size-5 shrink-0 accent-accent"
                   />
                   <span className="text-small leading-relaxed text-foreground">
                     Mir ist bekannt, dass Schlüssel und Zylinder nach meinen Angaben angefertigt
                     werden. Einzelheiten dazu, was das für den Widerruf bedeutet, stehen in der{' '}
-                    <Link href="/rechtliches/widerruf" className="font-semibold text-primary hover:underline">
+                    <Link href="/rechtliches/widerruf" className="font-semibold text-accent hover:underline">
                       Widerrufsbelehrung
                     </Link>
                     .
@@ -724,7 +724,7 @@ export function KasseFormular({
         {!versandart && (
           <Alert tone="warning" title="Versandart fehlt">
             Bitte wählen Sie im{' '}
-            <Link href="/warenkorb" className="font-semibold text-primary hover:underline">
+            <Link href="/warenkorb" className="font-semibold text-accent hover:underline">
               Warenkorb
             </Link>{' '}
             eine Versandart.
@@ -774,7 +774,7 @@ export function KasseFormular({
 
         <p className="text-small leading-relaxed text-foreground-muted">
           Etwas ändern?{' '}
-          <Link href="/warenkorb" className="font-semibold text-primary hover:underline">
+          <Link href="/warenkorb" className="font-semibold text-accent hover:underline">
             Zurück zum Warenkorb
           </Link>
         </p>

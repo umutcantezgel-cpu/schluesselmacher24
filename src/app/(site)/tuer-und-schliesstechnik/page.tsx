@@ -269,12 +269,12 @@ export default async function TuerUndSchliesstechnikPage() {
               <dd className="mt-1">
                 <Link
                   href="#orientierung"
-                  className="group inline-flex min-h-touch items-center gap-2 text-title-sm font-semibold text-foreground transition-colors duration-quick ease-standard hover:text-primary"
+                  className="group inline-flex min-h-touch items-center gap-2 text-title-sm font-semibold text-foreground transition-colors duration-quick ease-standard hover:text-accent"
                 >
                   {process.label}
                   <GlyphPfeilRechts
                     size={18}
-                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard group-hover:text-primary group-focus-visible:text-primary zeiger:group-hover:translate-x-1"
+                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard group-hover:text-accent group-focus-visible:text-accent zeiger:group-hover:translate-x-1"
                   />
                 </Link>
               </dd>
@@ -364,7 +364,7 @@ export default async function TuerUndSchliesstechnikPage() {
             </div>
             <Link
               href={`/${ROUTE}/panik-und-fluchttuertechnik`}
-              className="group mt-6 inline-flex min-h-touch items-center gap-2 font-semibold text-primary transition-colors duration-quick ease-standard hover:text-primary-hover"
+              className="group mt-6 inline-flex min-h-touch items-center gap-2 font-semibold text-accent transition-colors duration-quick ease-standard hover:text-accent"
             >
               Zur Panik- und Fluchttürtechnik
               <GlyphPfeilRechts size={18} className="shrink-0 transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1" />

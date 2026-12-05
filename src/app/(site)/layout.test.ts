@@ -42,7 +42,8 @@ describe('Root-Layout', () => {
     const css = readFileSync(path.join(__dirname, 'globals.css'), 'utf8');
     const hintergrund = css.match(/--background:\s*([^;]+);/)?.[1].trim() ?? '';
     expect(hintergrund).not.toBe('');
-    expect(oklchZuHex(hintergrund)).toBe('#fafbfd');
+    /* Dokument 06, 2.2 (Fusionslauf A-092): Hintergrund Weiß wie sicher24 */
+    expect(oklchZuHex(hintergrund)).toBe('#ffffff');
     expect(layout).toContain(`themeColor: '${oklchZuHex(hintergrund)}'`);
     /* Die Kopfzeile steht hell, nicht auf der dunklen Bühne. */
     const kopf = readFileSync(path.join(process.cwd(), 'src/components/layout/site-header.tsx'), 'utf8');

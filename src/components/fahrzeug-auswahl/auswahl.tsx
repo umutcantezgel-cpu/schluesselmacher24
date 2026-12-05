@@ -142,7 +142,7 @@ export function MarkeModellAuswahl({ katalog, status, laden, marke, reiheId, onM
       {status === 'fehler' && (
         <p className="text-small text-foreground-muted sm:col-span-2" role="status">
           Die Fahrzeugliste ist gerade nicht erreichbar.{' '}
-          <button type="button" onClick={laden} className="font-semibold text-primary hover:underline">
+          <button type="button" onClick={laden} className="font-semibold text-accent hover:underline">
             Erneut versuchen
           </button>
         </p>
@@ -232,7 +232,7 @@ export function MotorisierungAuswahl({ reiheId, wahl, onWahl, maxLaenge = 200 }:
       {status === 'fehler' && (
         <p className="text-small text-foreground-muted" role="status">
           Die Liste der Motorisierungen ist gerade nicht erreichbar.{' '}
-          <button type="button" onClick={laden} className="font-semibold text-primary hover:underline">
+          <button type="button" onClick={laden} className="font-semibold text-accent hover:underline">
             Erneut versuchen
           </button>{' '}
           oder tragen Sie die Angabe unten selbst ein.

@@ -370,7 +370,7 @@ export default async function SchliessanlagenPage() {
             <Alert tone="info" title="Einzelner Zylinder oder ganze Anlage?" className="mt-6">
               Einen einzelnen Zylinder, den Sie selbst konfigurieren, kaufen Sie zum Festpreis im Shop, zum
               Beispiel den{' '}
-              <Link href="/bks-pz-88" className="font-semibold text-primary hover:underline">
+              <Link href="/bks-pz-88" className="font-semibold text-accent hover:underline">
                 BKS PZ 88
               </Link>
               . Eine vollständige Schließanlage planen wir über eine kostenlose Projektanfrage. Dafür gibt es
@@ -469,13 +469,13 @@ export default async function SchliessanlagenPage() {
                     </span>
                     <Icon size={24} className="mt-0.5 shrink-0 text-area-strong" />
                     <span className="min-w-0 flex-1">
-                      <h3 className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
+                      <h3 className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                         {item.title}
                       </h3>
                       <span className="mt-1.5 block max-w-measure text-small leading-relaxed text-foreground-muted">
                         {item.body}
                       </span>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-primary">
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-accent">
                         {item.linkLabel}
                         <GlyphPfeilRechts
                           size={16}
@@ -565,7 +565,7 @@ export default async function SchliessanlagenPage() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
+                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                       {link.label}
                     </span>
                     {link.body && (
@@ -576,7 +576,7 @@ export default async function SchliessanlagenPage() {
                   </span>
                   <GlyphPfeilRechts
                     size={18}
-                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                   />
                 </Link>
               </li>

@@ -359,7 +359,7 @@ export default async function SchluesselNachVorlagePage() {
         <Card className="mt-6">
           <CardBody>
             <p className="flex items-center gap-2 text-title-sm font-semibold text-foreground">
-              <GlyphLineal size={20} className="text-primary" />
+              <GlyphLineal size={20} className="text-accent" />
               Beschriftungen mitfotografieren
             </p>
             <p className="mt-2 max-w-measure text-small text-foreground-muted">
@@ -463,7 +463,7 @@ export default async function SchluesselNachVorlagePage() {
               Wählen Sie einen Versand mit Sendungsverfolgung und einer Haftung, die zum Wert Ihres
               Schlüssels passt. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar
               und nicht ersetzbar. Die Varianten mit Haftung und Kosten finden Sie unter{' '}
-              <Link href="/schluessel-einschicken" className="font-semibold text-primary underline-offset-4 hover:underline">
+              <Link href="/schluessel-einschicken" className="font-semibold text-accent underline-offset-4 hover:underline">
                 Schlüssel einschicken
               </Link>
               .
@@ -471,7 +471,7 @@ export default async function SchluesselNachVorlagePage() {
 
             <Link
               href="/schluessel-einschicken"
-              className="group mt-6 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="group mt-6 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               Alles zur Einsendung: Schlüssel einschicken
               <GlyphPfeilRechts
@@ -492,7 +492,7 @@ export default async function SchluesselNachVorlagePage() {
                   'Falls vorhanden: eine Kopie der Sicherungskarte oder des Berechtigungsnachweises.',
                 ].map((item) => (
                   <li key={item} className="flex gap-3">
-                    <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-primary" />
+                    <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-accent" />
                     <span className="text-small text-foreground-muted">{item}</span>
                   </li>
                 ))}
@@ -529,11 +529,11 @@ export default async function SchluesselNachVorlagePage() {
                 href={item.href}
                 className="group flex min-h-touch flex-col gap-2 py-5 transition-colors duration-quick"
               >
-                <span className="flex items-center justify-between gap-3 text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-primary">
+                <span className="flex items-center justify-between gap-3 text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
                   {item.label}
                   <GlyphPfeilRechts
                     size={16}
-                    className="shrink-0 text-primary transition-transform duration-quick ease-standard group-hover:translate-x-1"
+                    className="shrink-0 text-accent transition-transform duration-quick ease-standard group-hover:translate-x-1"
                   />
                 </span>
                 <span className="text-small text-foreground-muted">{item.body}</span>
@@ -552,7 +552,7 @@ export default async function SchluesselNachVorlagePage() {
                 <li key={link.href} className="border-b border-border">
                   <Link
                     href={link.href}
-                    className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-primary"
+                    className="group flex min-h-touch items-center justify-between gap-3 py-3 text-small font-semibold text-accent"
                   >
                     {link.label}
                     <GlyphPfeilRechts

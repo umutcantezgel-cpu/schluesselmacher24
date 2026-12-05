@@ -66,7 +66,7 @@ export function SystemeAbschnitt({ nummer }: { nummer: string }) {
               <li key={system.id}>
                 <a
                   href={`#${system.id}`}
-                  className="inline-flex min-h-touch items-center rounded-md border border-border bg-surface px-3 text-small font-semibold text-foreground hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-touch items-center rounded-md border border-border bg-surface px-3 text-small font-semibold text-foreground hover:border-accent hover:text-accent"
                 >
                   {system.name}
                 </a>
@@ -77,11 +77,11 @@ export function SystemeAbschnitt({ nummer }: { nummer: string }) {
         {/* Klare Trennung von den mechanischen Zylindern (Briefing Abschnitt 10). */}
         <p className="text-small leading-relaxed text-foreground-muted lg:col-span-5">
           Mechanische Zylinder gehören nicht dazu. Sie haben eigene Seiten:{' '}
-          <Link href="/abus-magtec" className="font-semibold text-primary hover:underline">
+          <Link href="/abus-magtec" className="font-semibold text-accent hover:underline">
             ABUS Magtec.1500
           </Link>{' '}
           und{' '}
-          <Link href="/bks-pz-88" className="font-semibold text-primary hover:underline">
+          <Link href="/bks-pz-88" className="font-semibold text-accent hover:underline">
             BKS PZ 88
           </Link>
           .

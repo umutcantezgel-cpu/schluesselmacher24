@@ -303,7 +303,7 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                 {/* Die Klärung vor dem Kauf läuft über die Anfrage; der Kassenweg hat keinen Prüfschritt. */}
                 {teilHinweise.anfrage && (
                   <p className="prose-sm24 mt-4">
-                    <Link href={GEHAEUSE_ANFRAGE_PFAD} className="font-semibold text-primary hover:underline">
+                    <Link href={GEHAEUSE_ANFRAGE_PFAD} className="font-semibold text-accent hover:underline">
                       Zur Gehäuse-Anfrage mit Fahrzeug und Fotos
                     </Link>
                   </p>
@@ -355,7 +355,7 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                 <ul className="mt-4 border-t border-border">
                   {versandarten.map((option) => (
                     <li key={option.id} className="flex items-start gap-4 border-b border-border py-4">
-                      <span className="shrink-0 text-primary">
+                      <span className="shrink-0 text-accent">
                         <IconLieferung size={24} />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -380,7 +380,7 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                 passen. Kosten, Zahlungswege und Bedingungen stehen unter{' '}
                 <Link
                   href="/rechtliches/versand-und-zahlung"
-                  className="font-semibold text-primary hover:underline"
+                  className="font-semibold text-accent hover:underline"
                 >
                   Zahlung und Versand
                 </Link>
@@ -410,15 +410,15 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                 href={link.href}
                 className="group flex min-h-touch items-center gap-4 py-5 transition-colors duration-quick ease-standard sm:gap-6"
               >
-                <span className="shrink-0 text-primary">
+                <span className="shrink-0 text-accent">
                   <WeiterIcon href={link.href} />
                 </span>
-                <span className="min-w-0 flex-1 text-title-sm font-semibold text-foreground group-hover:text-primary">
+                <span className="min-w-0 flex-1 text-title-sm font-semibold text-foreground group-hover:text-accent">
                   {link.label}
                 </span>
                 <GlyphPfeilRechts
                   size={18}
-                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary"
+                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent"
                 />
               </Link>
             </li>

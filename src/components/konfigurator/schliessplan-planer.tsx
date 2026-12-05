@@ -279,7 +279,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
           zurueck={{ href: '/schliessanlagen', label: 'Zurück zu den Schließanlagen' }}
         >
           <p className="mt-5 text-small leading-relaxed text-foreground-muted">
-            <Link href="/schliessanlagen#nachbestellen" className="font-semibold text-primary underline-offset-2 hover:underline">
+            <Link href="/schliessanlagen#nachbestellen" className="font-semibold text-accent underline-offset-2 hover:underline">
               So bestellen Sie später nach
             </Link>
           </p>
@@ -415,7 +415,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
               Für ein Haus oder ein kleines Team genügt meist eine Sperrschließung: ein Schlüssel für alle Türen. Für
               Firmen mit mehreren Bereichen empfehlen wir eine Schließanlage, in der jeder nur seine Türen öffnet.
             </p>
-            <Link href="/service-und-termin/kontakt" className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline">
+            <Link href="/service-und-termin/kontakt" className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
               Unsicher? Wir beraten Sie
             </Link>
           </div>
@@ -437,7 +437,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
           </fieldset>
           <p className="text-small text-foreground-muted">
             Lieber beschreiben statt planen?{' '}
-            <Link href="/schliessanlagen/konfigurator" className="font-semibold text-primary hover:underline">
+            <Link href="/schliessanlagen/konfigurator" className="font-semibold text-accent hover:underline">
               Projekt beschreiben, wir planen die Anlage
             </Link>
           </p>
@@ -455,7 +455,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
             satz={
               <>
                 Rufen Sie uns an, oder{' '}
-                <Link href="/schliessanlagen/konfigurator" className="font-semibold text-primary underline">
+                <Link href="/schliessanlagen/konfigurator" className="font-semibold text-accent underline">
                   beschreiben Sie Ihr Projekt
                 </Link>
                 : Dort dürfen Maße offen bleiben, wir klären sie mit Ihnen.
@@ -579,7 +579,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
                 />
                 <span className="text-small leading-relaxed text-foreground-muted">
                   Ich habe die{' '}
-                  <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+                  <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
                     Datenschutzerklärung
                   </Link>{' '}
                   gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung dieses Projekts verarbeitet werden.

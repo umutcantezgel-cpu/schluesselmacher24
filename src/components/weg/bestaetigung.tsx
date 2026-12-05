@@ -120,7 +120,7 @@ export function WegBestaetigung({
           <ol className="mt-4 border-t border-border">
             {schritte.map((schritt, index) => (
               <li key={schritt.titel} className="flex items-baseline gap-4 border-b border-border py-4">
-                <span aria-hidden className="w-6 shrink-0 font-mono text-small font-semibold tabular-nums text-primary">
+                <span aria-hidden className="w-6 shrink-0 font-mono text-small font-semibold tabular-nums text-accent">
                   {index + 1}
                 </span>
                 <div className="min-w-0">
@@ -155,7 +155,7 @@ export function WegBestaetigung({
         <p className="mt-8 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-6 text-small">
           <span className="font-semibold text-foreground-muted">Ebenfalls passend:</span>
           {weitere.map((weg) => (
-            <Link key={weg.href} href={weg.href} className="flex min-h-touch items-center font-semibold text-primary hover:underline">
+            <Link key={weg.href} href={weg.href} className="flex min-h-touch items-center font-semibold text-accent hover:underline">
               {weg.label}
             </Link>
           ))}
@@ -164,7 +164,7 @@ export function WegBestaetigung({
 
       <p className="mt-6 text-small leading-relaxed text-foreground-muted">
         Stimmt etwas nicht?{' '}
-        <Link href={KONTAKT_HREF} className="rounded-sm font-semibold text-primary hover:underline">
+        <Link href={KONTAKT_HREF} className="rounded-sm font-semibold text-accent hover:underline">
           Melden Sie sich bei uns
         </Link>{' '}
         und nennen Sie Ihre Vorgangsnummer.
