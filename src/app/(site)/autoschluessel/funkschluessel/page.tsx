@@ -42,6 +42,9 @@ export default async function FunkschluesselPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L04"
+      ratgeber={['R02', 'R18']}
+      ablaufRubrik="autoschluessel"
       content={page}
       fallback={{
         headline: 'Funkschlüssel und Funkfernbedienung',

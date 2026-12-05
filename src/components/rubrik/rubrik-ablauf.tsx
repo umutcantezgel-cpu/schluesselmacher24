@@ -1,6 +1,7 @@
 import { createElement, type ComponentType, type ReactNode } from 'react';
 
 import { Section, SectionHeading } from '@/components/layout/section';
+import { SchrittPillen } from '@/components/ui/schritt-pillen';
 import { fachIconKomponente } from '@/components/visual/fach-icon';
 import { GlyphDokument } from '@/components/visual/glyphen/dokument';
 import type { IconProps } from '@/components/visual/icons/icon-base';
@@ -37,24 +38,27 @@ export function ablaufText(text: string, werte: AblaufWerte = {}): string {
 }
 
 /**
- * „So läuft Ihr Auftrag ab“ (G-10) aus den Rubrikdaten (`rubrik.ablauf`): nummerierte Schritte mit
- * Fach-Icon. Eine neue Rubrik bekommt ihren Ablauf ohne Umbau (G-11).
+ * „So läuft Ihr Auftrag ab“ (G-10) aus den Rubrikdaten (`rubrik.ablauf`). Eine neue Rubrik bekommt ihren
+ * Ablauf ohne Umbau (G-11).
  *
- * - `schiene` (Standard): Schritte auf einer Schiene, deren Fortschritt mit dem Scrollen läuft (B-03,
- *   `sm24-scrub-*`, nur wo unterstützt; sonst steht die Schiene ruhig).
- * - `liste`: Stückliste mit Haarlinien, Nummer, großem Icon und Zwischenüberschrift je Schritt, für
- *   Seiten, deren Ablauf neben einer Erklärung steht.
+ * - `pillen` (Standard, Fusionslauf; Dokument 09, Abschnitt 2.5): Schrittpillen mit Zahlkreis, darunter die
+ *   Erklärung je Schritt als einfache Liste ohne Ziffern. `mitText={false}` zeigt nur die Pillen.
+ * - `liste`: Stückliste mit Haarlinien, Nummer, großem Icon und Zwischenüberschrift je Schritt; steht nur
+ *   noch, bis die letzten Seiten auf die Pillen umgestellt sind.
  */
 export function RubrikAblauf({
   rubrik,
   werte,
   className,
-  variante = 'schiene',
+  variante = 'pillen',
+  mitText = true,
 }: {
   rubrik: Pick<Rubrik, 'ablauf' | 'id'>;
   werte?: AblaufWerte;
   className?: string;
-  variante?: 'schiene' | 'liste';
+  variante?: 'pillen' | 'liste';
+  /** Nur `pillen`: Erklärung je Schritt unter den Pillen. */
+  mitText?: boolean;
 }) {
   if (!rubrik.ablauf.length) return null;
   if (variante === 'liste') {
@@ -79,42 +83,35 @@ export function RubrikAblauf({
     );
   }
   return (
-    <ol className={className ? `relative ${className}` : 'relative'} data-ablauf={rubrik.id}>
-      {/* Schiene und Fortschritt: der Strich füllt sich, während die Schritte vorbeiziehen */}
-      <span aria-hidden className="absolute bottom-6 left-5 top-6 w-px bg-border-strong" />
-      <span aria-hidden className="sm24-scrub-y absolute bottom-6 left-5 top-6 w-px bg-area" />
-      {rubrik.ablauf.map((schritt, index) => (
-        <li key={`${index}-${schritt.titel}`} className="relative flex gap-6 pb-10 last:pb-0">
-          <span
-            aria-hidden
-            className="sm24-scrub-marke relative z-raised flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-area bg-surface font-mono text-small font-semibold tabular-nums text-area-strong"
-          >
-            {index + 1}
-          </span>
-          <div className="pt-1.5">
-            <p className="flex items-center gap-2.5 text-title-sm font-semibold text-foreground">
-              <AblaufIcon name={schritt.icon} size={28} aria-hidden className="shrink-0 text-area-strong" />
-              <span>
+    <div className={className} data-ablauf={rubrik.id}>
+      {/* Mit Erklärung trägt die Liste darunter den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar. */}
+      <div aria-hidden={mitText ? true : undefined}>
+        <SchrittPillen schritte={rubrik.ablauf.map((schritt) => schritt.titel)} />
+      </div>
+      {mitText && (
+        <ul className="mt-6 max-w-[797px] space-y-3">
+          {rubrik.ablauf.map((schritt, index) => (
+            <li key={`${index}-${schritt.titel}`} className="text-body text-foreground-muted">
+              <span className="font-semibold text-foreground">
                 <span className="sr-only">Schritt {index + 1}: </span>
-                {schritt.titel}
+                {schritt.titel}:{' '}
               </span>
-            </p>
-            <p className="mt-1.5 max-w-measure text-body text-foreground-muted">{ablaufText(schritt.text, werte)}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+              {ablaufText(schritt.text, werte)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
 /**
- * Ganzer Abschnitt „So läuft Ihr Auftrag ab“ für Rubrikseiten ohne eigenen Platz für den Ablauf
- * (G-10): Überschrift links, Schritte auf der Schiene rechts, wie auf /autoschluessel.
+ * Ganzer Abschnitt „So läuft Ihr Auftrag ab“ für Rubrikseiten ohne eigenen Platz für den Ablauf (G-10):
+ * Überschrift, Schrittpillen mit Erklärung, darunter die Aktion (Dokument 09, Abschnitt 2.5).
  */
 export function RubrikAblaufAbschnitt({
   rubrik,
   titel,
-  nummer,
   lead,
   werte,
   tone,
@@ -122,6 +119,7 @@ export function RubrikAblaufAbschnitt({
 }: {
   rubrik: Pick<Rubrik, 'ablauf' | 'id'> | null | undefined;
   titel: string;
+  /** @deprecated Sektionsköpfe tragen keine Nummer mehr (Dokument 07, Abschnitt 17); die Angabe ändert nichts. */
   nummer?: string;
   lead?: string;
   werte?: AblaufWerte;
@@ -131,14 +129,10 @@ export function RubrikAblaufAbschnitt({
   if (!rubrik?.ablauf.length) return null;
   const id = `ablauf-${rubrik.id}-titel`;
   return (
-    <Section tone={tone} tight labelledBy={id}>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
-        <div className="lg:col-span-5">
-          <SectionHeading id={id} nummer={nummer} eyebrow="So läuft Ihr Auftrag ab" title={titel} lead={lead} />
-          {aktion && <div className="mt-7">{aktion}</div>}
-        </div>
-        <RubrikAblauf rubrik={rubrik} werte={werte} className="lg:col-span-7" />
-      </div>
+    <Section tone={tone} labelledBy={id}>
+      <SectionHeading id={id} title={titel} lead={lead} />
+      <RubrikAblauf rubrik={rubrik} werte={werte} />
+      {aktion && <div className="mt-8">{aktion}</div>}
     </Section>
   );
 }

@@ -50,6 +50,9 @@ export default async function ProgrammierenPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L09"
+      ratgeber={['R02', 'R11']}
+      ablaufRubrik="autoschluessel"
       content={page}
       fallback={{
         headline: 'Autoschlüssel programmieren und anlernen',

@@ -4,7 +4,7 @@ import { getBildstellen, getPageContent } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { SectionHeading } from '@/components/layout/section';
 import { Alert } from '@/components/ui/alert';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
 
@@ -41,6 +41,9 @@ export default async function KopierenPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L06"
+      ratgeber={['R02', 'R10']}
+      ablaufRubrik="autoschluessel"
       content={page}
       fallback={{
         headline: 'Autoschlüssel kopieren',
@@ -210,19 +213,13 @@ export default async function KopierenPage() {
         { href: '/autoschluessel', label: 'Alle Autoschlüssel-Leistungen', description: 'Zurück zur Übersicht' },
       ]}
     >
-      {/* Abgrenzung als eigener, deutlich sichtbarer Hinweis */}
-      <Section>
-        <SectionHeading
-          eyebrow="Kurz zusammengefasst"
-          title="Öffnen und Starten sind zwei verschiedene Dinge"
-          className="max-w-2xl"
-        />
-        <Alert tone="warning" title="Bitte vor der Beauftragung lesen" className="mt-6">
-          Eine Kopie öffnet bei vielen Fahrzeugen die Tür, startet aber den Motor nicht. Wollen Sie
-          mit dem Schlüssel auch fahren, muss zusätzlich die Elektronik angelernt werden. Was Ihr
-          Fahrzeug braucht, sagen wir Ihnen vor der Beauftragung.
-        </Alert>
-      </Section>
+      {/* Abgrenzung als eigener, deutlich sichtbarer Hinweis; die Vorlage gibt ihm seine Fläche */}
+      <SectionHeading title="Öffnen und Starten sind zwei verschiedene Dinge" />
+      <Alert tone="warning" title="Bitte vor der Beauftragung lesen" className="max-w-[797px]">
+        Eine Kopie öffnet bei vielen Fahrzeugen die Tür, startet aber den Motor nicht. Wollen Sie
+        mit dem Schlüssel auch fahren, muss zusätzlich die Elektronik angelernt werden. Was Ihr
+        Fahrzeug braucht, sagen wir Ihnen vor der Beauftragung.
+      </Alert>
     </LeistungsArtikel>
   );
 }

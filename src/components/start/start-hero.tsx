@@ -21,7 +21,8 @@ export interface StartHeroProps {
   titelId?: string;
 }
 
-function HeroBild({ bildId }: { bildId: string }) {
+/** Bild der Hero-Familie mit Art Direction (Desktop ab 768 px, sonst Hochformat); auch für dunkle Themenwelt-Köpfe. */
+export function HeroBild({ bildId }: { bildId: string }) {
   const eintrag = bildAusRegister(bildId);
   if (!eintrag) return null;
   const gemeinsam = { alt: eintrag.alt, sizes: '100vw', quality: 60 } as const;

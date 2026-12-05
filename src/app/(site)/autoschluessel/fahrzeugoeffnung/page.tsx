@@ -4,8 +4,6 @@ import { getBildstellen, getPageContent } from '@/lib/data';
 import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
-import { Section, SectionHeading } from '@/components/layout/section';
-import { Alert } from '@/components/ui/alert';
 import { LeistungsArtikel } from '@/components/seo/seiten-daten';
 
 const ROUTE = 'autoschluessel/fahrzeugoeffnung';
@@ -36,6 +34,17 @@ export default async function FahrzeugoeffnungPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L14"
+      ratgeber={['R01']}
+      ablaufRubrik="autoschluessel"
+      nachweis={{
+        title: 'Ohne Nachweis keine Öffnung',
+        body:
+          'Wir öffnen ein Fahrzeug nur, wenn die auftraggebende Person nachweisen kann, dass sie über das '
+          + 'Fahrzeug verfügen darf. Dafür brauchen wir ein amtliches Ausweisdokument und die '
+          + 'Zulassungsbescheinigung Teil I, bei Leasing- und Firmenfahrzeugen zusätzlich eine Bestätigung '
+          + 'des Halters. Diese Prüfung findet vor Beginn der Arbeit statt.',
+      }}
       content={page}
       fallback={{
         headline: 'Fahrzeugöffnung',
@@ -214,20 +223,6 @@ export default async function FahrzeugoeffnungPage() {
         { href: '/service-und-termin/vor-ort', label: 'Service vor Ort nach Termin', description: 'Was wir beim Kunden erledigen' },
         { href: '/autoschluessel', label: 'Alle Autoschlüssel-Leistungen', description: 'Zurück zur Übersicht' },
       ]}
-    >
-      <Section>
-        <SectionHeading
-          eyebrow="Voraussetzung"
-          title="Verfügungsberechtigung"
-          className="max-w-2xl"
-        />
-        <Alert tone="legal" title="Ohne Nachweis keine Öffnung" className="mt-6">
-          Wir öffnen ein Fahrzeug nur, wenn die auftraggebende Person nachweisen kann, dass sie über
-          das Fahrzeug verfügen darf. Dafür brauchen wir ein amtliches Ausweisdokument und die
-          Zulassungsbescheinigung Teil I, bei Leasing- und Firmenfahrzeugen zusätzlich eine
-          Bestätigung des Halters. Diese Prüfung findet vor Beginn der Arbeit statt.
-        </Alert>
-      </Section>
-    </LeistungsArtikel>
+    />
   );
 }

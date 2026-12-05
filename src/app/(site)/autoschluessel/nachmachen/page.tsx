@@ -29,6 +29,9 @@ export default async function NachmachenPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L08"
+      ratgeber={['R01', 'R10', 'R11']}
+      ablaufRubrik="autoschluessel"
       content={page}
       fallback={{
         headline: 'Autoschlüssel nachmachen',

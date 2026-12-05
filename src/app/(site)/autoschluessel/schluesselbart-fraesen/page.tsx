@@ -48,6 +48,9 @@ export default async function SchluesselbartFraesenPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L10"
+      ratgeber={['R10']}
+      ablaufRubrik="autoschluessel"
       content={page}
       fallback={{
         headline: 'Schlüsselbart fräsen',

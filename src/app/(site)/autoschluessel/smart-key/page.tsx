@@ -52,6 +52,9 @@ export default async function SmartKeyPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L12"
+      ratgeber={['R02', 'R11']}
+      ablaufRubrik="autoschluessel"
       content={page}
       fallback={{
         headline: 'Smart Key und Keyless',

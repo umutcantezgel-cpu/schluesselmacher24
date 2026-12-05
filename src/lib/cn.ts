@@ -11,10 +11,11 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["caption", "small", "body", "eingabe", "lead", "title-sm", "title", "headline", "display"],
+      text: ["caption", "small", "body", "eingabe", "lead", "title-sm", "title", "headline", "seitentitel", "display", "wortmarke"],
       tracking: ["label", "label-eng"],
       shadow: ["raised", "overlay"],
-      spacing: ["section", "section-tight", "gutter", "header"],
+      spacing: ["section", "section-unten", "section-tight", "kopf-kompakt", "gutter", "header"],
+      radius: ["karte", "bild", "knopf", "feld"],
       container: ["shell", "measure"],
       ease: ["standard", "enter", "exit", "draw"],
       animate: ["menue-ein", "schublade-ein", "schleier-ein"],

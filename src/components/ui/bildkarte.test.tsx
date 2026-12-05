@@ -155,3 +155,22 @@ describe('Bildkarte Ratgeber (Dokument 07, Abschnitt 15)', () => {
     expect(html).not.toMatch(PRIMARY);
   });
 });
+
+describe('Bildkarte klein: Format und Hinweis (Dokument 09, Abschnitt 3.1)', () => {
+  it('zeigt Leistungskarten im Format 4:3, sonst bleibt 16:10', () => {
+    expect(renderToStaticMarkup(<Bildkarte titel="Nachmachen" href="/n" bildId="L08" format="4/3" />)).toContain('aspect-[4/3]');
+    expect(renderToStaticMarkup(<Bildkarte titel="Nachmachen" href="/n" bildId="L08" />)).not.toContain('aspect-[4/3]');
+  });
+
+  it('setzt einen Hinweis neben den Titel, über dem Kartenlink; ohne Hinweis kein zusätzlicher Rahmen', () => {
+    const mit = renderToStaticMarkup(
+      <Bildkarte titel="Schlüsselbart fräsen" href="/b" kicker="Leistung" hinweis={<button type="button">Erklärung</button>} />,
+    );
+    expect(mit).toMatch(/<div class="flex items-start justify-between gap-3 mt-2"><h3 class="text-title font-bold text-foreground">/);
+    expect(mit).toContain('<span class="relative z-raised shrink-0"><button type="button">Erklärung</button></span>');
+    expect(mit.indexOf('<button')).toBeGreaterThan(mit.indexOf('href="/b"'));
+    const ohne = renderToStaticMarkup(<Bildkarte titel="Schlüsselbart fräsen" href="/b" kicker="Leistung" />);
+    expect(ohne).not.toContain('justify-between');
+    expect(ohne).toMatch(/<h3 class="text-title font-bold text-foreground mt-2">/);
+  });
+});

@@ -35,6 +35,10 @@ export interface BildkarteProps {
   ueberschrift?: 'h2' | 'h3';
   /** Inhalt im Text der großen Karte, z. B. Schrittpillen. */
   children?: ReactNode;
+  /** Bildformat der kleinen Karte: Standard 16:10, Leistungskarten der Themenwelt 4:3 (Dokument 09, Abschnitt 3.1). */
+  format?: '16/10' | '4/3';
+  /** Erklärung neben dem Titel der kleinen Karte (z. B. Infotipp); liegt über dem Kartenlink und bleibt bedienbar. */
+  hinweis?: ReactNode;
   /** Hauptknopf der großen Karte; er trägt den einzigen Link. */
   knopf?: ReactNode;
   className?: string;
@@ -67,6 +71,8 @@ export function Bildkarte({
   flaeche = 'surface',
   ueberschrift,
   children,
+  format = '16/10',
+  hinweis,
   knopf,
   className,
 }: BildkarteProps) {
@@ -106,28 +112,35 @@ export function Bildkarte({
   }
 
   const istRatgeber = variante === 'ratgeber';
+  const titelZeile = (
+    <Ueberschrift
+      className={cn('text-title font-bold text-foreground', kicker && !hinweis && 'mt-2', istRatgeber && 'line-clamp-2')}
+    >
+      {aktion && !istRatgeber ? (
+        titel
+      ) : (
+        <Link href={href} className={cn('focus-visible:outline-none zeiger:group-hover:underline', 'after:absolute after:inset-0')}>
+          {titel}
+        </Link>
+      )}
+    </Ueberschrift>
+  );
 
   return (
     <article
       className={cn('group relative flex h-full flex-col overflow-hidden rounded-karte', FOKUSRING, FLAECHE[flaeche], className)}
     >
-      <Bildrahmen bildId={bildId} foto={foto} ratio="16/10" sizes={bildSizes} radius="keiner" />
+      <Bildrahmen bildId={bildId} foto={foto} ratio={format} sizes={bildSizes} radius="keiner" />
       <div className="flex flex-1 flex-col p-5 md:p-[22px]">
         {kicker && <p className="text-caption font-semibold text-accent">{kicker}</p>}
-        <Ueberschrift
-          className={cn('text-title font-bold text-foreground', kicker && 'mt-2', istRatgeber && 'line-clamp-2')}
-        >
-          {aktion && !istRatgeber ? (
-            titel
-          ) : (
-            <Link
-              href={href}
-              className={cn('focus-visible:outline-none zeiger:group-hover:underline', 'after:absolute after:inset-0')}
-            >
-              {titel}
-            </Link>
-          )}
-        </Ueberschrift>
+        {hinweis ? (
+          <div className={cn('flex items-start justify-between gap-3', kicker && 'mt-2')}>
+            {titelZeile}
+            <span className="relative z-raised shrink-0">{hinweis}</span>
+          </div>
+        ) : (
+          titelZeile
+        )}
         {text && <p className={cn('mt-3 text-body text-foreground-muted', istRatgeber && 'line-clamp-2')}>{text}</p>}
         {aktion &&
           (istRatgeber ? (

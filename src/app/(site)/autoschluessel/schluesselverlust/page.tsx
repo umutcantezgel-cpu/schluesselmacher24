@@ -36,6 +36,9 @@ export default async function SchluesselverlustPage() {
   return (
     <LeistungsArtikel
       pfad={`/${ROUTE}`}
+      kopfbild="L11"
+      ratgeber={['R01', 'R11']}
+      ablaufRubrik="autoschluessel"
       content={page}
       fallback={{
         headline: 'Autoschlüssel verloren',

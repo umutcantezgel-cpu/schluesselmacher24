@@ -324,7 +324,6 @@ describe('Helle Seite: Die dunkle Fläche steht nur an dunklen Bändern (A-078, 
 
   it.each([
     'src/components/layout/site-header.tsx',
-    'src/components/layout/page-header.tsx',
     'src/components/layout/site-footer.tsx',
     'src/components/layout/mobile-action-bar.tsx',
     'src/components/layout/fehler-ansicht.tsx',
@@ -342,11 +341,24 @@ describe('Helle Seite: Die dunkle Fläche steht nur an dunklen Bändern (A-078, 
     /* Fusionslauf F2: Die Suchzeile am Telefon und das Menü-Panel sind ebenfalls hell. */
     expect(quelle('src/components/layout/site-header.tsx')).toContain('data-nicht-drucken="" className="bg-surface md:hidden"');
     expect(quelle('src/components/layout/menue.tsx')).toContain("'fixed inset-y-0 right-0 z-drawer flex w-full flex-col bg-surface");
-    expect(quelle('src/components/layout/page-header.tsx')).toContain('<header className="border-b border-border bg-surface">');
+    /* Fusionslauf T2/T3 (A-092-27): Leistungs- und Arbeitskopf hell, ohne Rand (Dokument 09, Abschnitt 2.3). */
+    expect(quelle('src/components/layout/page-header.tsx')).toContain('<header className="bg-surface">');
     expect(quelle('src/components/hub/intent-hub.tsx')).toContain('className="border-b border-border bg-surface"');
     expect(quelle('src/components/layout/site-footer.tsx')).toContain('<footer className="bg-surface-sunken pb-safe-nav">');
     expect(quelle('src/components/layout/mobile-action-bar.tsx')).toContain('border-t border-border bg-surface md:hidden');
     expect(quelle('src/components/flow/flow-shell.tsx')).toContain("'sm24-ablauf-leiste fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-surface p-4'");
+  });
+
+  it('der Seitenkopf ist hell; dunkel ist nur der Kopf der Themenwelt, wie der Hero der Startseite (Fusionsauftrag T2, A-092-27)', () => {
+    const kopf = quelle('src/components/layout/page-header.tsx');
+    expect(kopf.match(/\bflaeche-dunkel\b/g)).toHaveLength(1);
+    expect(kopf.match(/\bbuehne(?:-licht)?\b/g)).toBeNull();
+    const themenwelt = kopf.indexOf("if (art === 'themenwelt') {");
+    const hell = kopf.indexOf('<header className="bg-surface">');
+    const dunkel = kopf.indexOf('<header className="flaeche-dunkel relative isolate overflow-hidden">');
+    expect(themenwelt).toBeGreaterThan(0);
+    expect(dunkel).toBeGreaterThan(themenwelt);
+    expect(hell).toBeGreaterThan(dunkel);
   });
 
   it('dunkel sind im Kopfbereich nur die Topbar und Spalte 1 des Menüs (Dokument 07, Abschnitte 1 und 3)', () => {

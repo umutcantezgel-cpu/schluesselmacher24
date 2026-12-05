@@ -23,13 +23,19 @@ describe('So läuft Ihr Auftrag ab (G-10)', () => {
     expect(ablaufText('Standard {anzahlung}. Der Betrag wird angerechnet.', {})).toBe('Der Betrag wird angerechnet.');
   });
 
-  it('zeigt jeden Schritt mit Nummer, Fach-Icon und Text aus den Daten', () => {
+  it('zeigt jeden Schritt als Pille mit Zahlkreis und darunter mit Titel und Text aus den Daten', () => {
     const html = renderToStaticMarkup(<RubrikAblauf rubrik={auto} werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
-    expect(html.match(/<li\b/g)).toHaveLength(auto.ablauf.length);
-    for (const schritt of auto.ablauf) expect(html).toContain(schritt.titel);
-    expect(html.match(/<svg\b/g)?.length).toBe(auto.ablauf.length);
+    // Je Schritt eine Pille und eine Erklärzeile.
+    expect(html.match(/<li\b/g)).toHaveLength(2 * auto.ablauf.length);
+    auto.ablauf.forEach((schritt, index) => {
+      expect(html).toContain(`>${index + 1}</span><span class="text-caption font-semibold leading-5 text-foreground">${schritt.titel}</span>`);
+      expect(html).toContain(`<span class="sr-only">Schritt ${index + 1}: </span>${schritt.titel}`);
+    });
     expect(html).toContain('69,90 €');
     expect(html).not.toMatch(/\{[a-z]+\}/);
+    // Die Stückliste trägt je Schritt das Fach-Icon aus den Daten.
+    const liste = renderToStaticMarkup(<RubrikAblauf rubrik={auto} variante="liste" werte={{ anzahlung: '69,90 €', vorlauf: '7 Tage' }} />);
+    expect(liste.match(/<svg\b/g)?.length).toBe(auto.ablauf.length);
   });
 
   it('zeigt ohne Schritte nichts', () => {

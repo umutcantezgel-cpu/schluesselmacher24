@@ -50,7 +50,8 @@ describe('Ablauf je Rubrik aus den Daten (G-10, G-11, E6-OPUS-01)', () => {
   it('hat für jeden zugelassenen Icon-Namen ein Bild, auch für Glyphen wie „dokument“', () => {
     for (const name of RUBRIK_ICONS) expect(ablaufIconKomponente(name), name).toBeDefined();
     for (const r of RUBRIKEN) for (const s of r.ablauf) expect(ablaufIconKomponente(s.icon), `${r.id}: ${s.titel}`).toBeDefined();
-    const html = renderToStaticMarkup(<RubrikAblauf rubrik={rubrik('sicherheitstechnik')} />);
+    // Die Stückliste zeigt das Bild je Schritt; die Schrittpillen (Standard) tragen nur Zahl und Titel.
+    const html = renderToStaticMarkup(<RubrikAblauf rubrik={rubrik('sicherheitstechnik')} variante="liste" />);
     expect(html.match(/<svg/g)?.length ?? 0).toBeGreaterThanOrEqual(rubrik('sicherheitstechnik').ablauf.length);
   });
 
@@ -69,6 +70,23 @@ describe('Ablauf je Rubrik aus den Daten (G-10, G-11, E6-OPUS-01)', () => {
       const quelltext = readFileSync(path.join(process.cwd(), 'src/app/(site)', ziel, 'page.tsx'), 'utf8');
       expect(quelltext, ziel).not.toMatch(/^const (STEPS|ABLAUF)\b/m);
     }
+  });
+
+  it('setzt den Ablauf als Schrittpillen mit Erklärung je Schritt, ohne Mono-Ziffern und Fach-Icons (Dokument 09, Abschnitt 2.5)', () => {
+    const auto = rubrik('autoschluessel');
+    const html = renderToStaticMarkup(<RubrikAblauf rubrik={auto} werte={{ anzahlung: '50,00\u00a0€', vorlauf: '3\u00a0Tage' }} />);
+    expect(html).toMatch(/<ol class="flex flex-wrap gap-2[^"]*">/);
+    expect(html).toContain(`data-ablauf="${auto.id}"`);
+    expect(html).not.toMatch(/font-mono|>0[1-9]<|<svg/);
+    expect(html).not.toMatch(/\{(anzahlung|vorlauf)\}/);
+    for (const [index, s] of auto.ablauf.entries()) {
+      expect(html).toContain(`<span class="sr-only">Schritt ${index + 1}: </span>${s.titel}`);
+    }
+    // Die Erklärung trägt den Ablauf für Screenreader; die Pillen wiederholen ihn nur sichtbar.
+    expect(html).toMatch(/<div aria-hidden="true"><ol class="flex flex-wrap gap-2/);
+    const nurPillen = renderToStaticMarkup(<RubrikAblauf rubrik={auto} mitText={false} />);
+    expect(nurPillen).not.toContain('<ul');
+    expect(nurPillen).not.toContain('aria-hidden="true"><ol');
   });
 
   it('setzt die Liste mit Nummer, Icon und Zwischenüberschrift je Schritt', () => {
