@@ -30,7 +30,7 @@ Sobald in Vercel (Scope Production) eine Datenbank gesetzt ist und der Schalter 
 
 ## Vorschau mit Verwaltung: Backend ansehen vor dem Livegang
 
-Für die Zeit, in der die Inhaberin sich im Backend anmelden und alle Bereiche mit den Inhalten ansehen will, bevor Zahlung, Mail und Dateiablage eingerichtet sind und bevor echte Bestellungen angenommen werden.
+Für die Zeit, in der der Inhaber sich im Backend anmelden und alle Bereiche mit den Inhalten ansehen will, bevor Zahlung, Mail und Dateiablage eingerichtet sind und bevor echte Bestellungen angenommen werden.
 
 **Wann sie gilt:** Produktion bei Vercel, Datenbank gesetzt **und** Schaufenster-Schalter an (`scripts/schaufenster.json` mit `"aktiv": true`, so wie jetzt, oder `SM24_SCHAUFENSTER=1` in Vercel). Ohne Datenbank bleibt es beim Schaufenster, ohne Schalter gilt der volle Betrieb.
 
@@ -39,7 +39,7 @@ Für die Zeit, in der die Inhaberin sich im Backend anmelden und alle Bereiche m
 1. **Datenbank:** Am schnellsten über **Storage → Create Database → Neon** (Postgres, kostenloser Tarif, Region Frankfurt). Beim Verbinden mit dem Projekt nur die Umgebung **Production** anhaken, nicht Preview und nicht Development, und kein eigenes Präfix eintragen. Neon setzt die Verbindungen selbst: `DATABASE_URL` bzw. `POSTGRES_URL` (gepoolt) und `DATABASE_URL_UNPOOLED` bzw. `POSTGRES_URL_NON_POOLING` (direkt, für die Migrationen). Beide enthalten `sslmode=require` und sind damit verschlüsselt, `DATABASE_CA_CERT` braucht es dann nicht.
    Alternative: die Supabase-Datenbank aus Abschnitt 2 mit `DATABASE_URL`, `DATABASE_URL_UNPOOLED` und `DATABASE_CA_CERT`. Ohne `DATABASE_CA_CERT` lehnt `pg` das Zertifikat von Supabase ab.
 2. **`PAYLOAD_SECRET`:** mindestens 32 zufällige Zeichen, z. B. `openssl rand -hex 32`. Es bleibt auch für den Livegang dasselbe.
-3. **`SEED_ADMIN_EMAIL`** und **`SEED_ADMIN_PASSWORD`** (mindestens 12 Zeichen): Daraus legt der erste Build den Zugang der Inhaberin an. Ohne sie bricht der Build ab, solange es noch keinen Zugang gibt.
+3. **`SEED_ADMIN_EMAIL`** und **`SEED_ADMIN_PASSWORD`** (mindestens 12 Zeichen): Daraus legt der erste Build den Zugang des Inhabers an. Ohne sie bricht der Build ab, solange es noch keinen Zugang gibt.
 4. **`NEXT_PUBLIC_SITE_URL`** und **`NEXT_PUBLIC_SERVER_URL`** leer lassen. Die Seite nimmt dann die Produktionsadresse von Vercel (`VERCEL_PROJECT_PRODUCTION_URL`): ohne eigene Domain `<projekt>.vercel.app`, mit eigenen Domains die kürzeste, hier also `schluesselmacher24.de`. Der Build warnt nur. Im vollen Betrieb ist `NEXT_PUBLIC_SITE_URL` Pflicht.
    **Domainrichtung:** Leitet `schluesselmacher24.de` auf `www.schluesselmacher24.de` um (Stand 05.12.2026), zeigen Canonical und Backend auf eine Adresse, die nur umleitet. Die Anmeldung geht trotzdem (Payload ruft sie relativ auf), aber einzelne Aktionen im Backend (endgültig löschen, wiederherstellen, Veröffentlichung zurücknehmen) rufen die feste Adresse auf und scheitern an der Content-Security-Policy (`connect-src 'self'`). Deshalb vorher die Richtung festlegen: entweder wie in Schritt 5.3 `schluesselmacher24.de` als Hauptadresse und `www` leitet darauf um (empfohlen), oder bei `www` bleiben und `NEXT_PUBLIC_SERVER_URL=https://www.schluesselmacher24.de` setzen.
 5. Nicht nötig: `PAYMENT_*`, `MAIL_*` und `CRON_SECRET`. Der Build nennt sie als Warnung. `STORAGE_*` (Abschnitt 2) nur, wenn im Backend schon Bilder hochgeladen werden sollen.
@@ -175,12 +175,12 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
    - **Erreichbarkeit** und **Termine**: Aussage zur Erreichbarkeit prüfen, darunter die Terminzeiten der Werkstatt eintragen (sie steuern nur die buchbaren Termine); unter Termine das Bundesland für die gesetzlichen Feiertage (Standard Hessen).
    - **Versand**: Lieferzeiten je Versandart eintragen.
    - **Anbindungen**: Zahlung, E-Mail und Dateiablage müssen „eingerichtet“ zeigen. **Testmail an mich** senden.
-   - **Termine › Anzahlung**: 49,90 € (Vorgabe der Inhaberin vom 28.11.2026). Der Seed übernimmt sie nur in eine leere Datenbank; steht hier ein anderer Wert, von Hand setzen.
-   - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste der Inhaberin vergleichen; den Haken „Preise bestätigt (bestellbar)“ bei Magtec erst nach ihrer Freigabe setzen.
+   - **Termine › Anzahlung**: 49,90 € (Vorgabe des Inhabers vom 28.11.2026). Der Seed übernimmt sie nur in eine leere Datenbank; steht hier ein anderer Wert, von Hand setzen.
+   - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste des Inhabers vergleichen; den Haken „Preise bestätigt (bestellbar)“ bei Magtec erst nach seiner Freigabe setzen.
 
    Wichtig: Änderungen an `content/settings.json` wirken nach dem ersten Build nicht mehr, ab dann nur noch im Backend pflegen.
 4. Durchklicken mit der Stripe-Testkarte `4242 4242 4242 4242` (beliebiges Datum in der Zukunft, beliebige Prüfziffer):
-   - **Autoschlüssel: kostenlose Anfrage, Freigabe, Buchung** (Briefing der Inhaberin vom 28.11.2026):
+   - **Autoschlüssel: kostenlose Anfrage, Freigabe, Buchung** (Briefing des Inhabers vom 28.11.2026):
      1. `/autoschluessel/anfrage` bis „Kostenlos anfragen“ durchgehen (mit Testfotos und Fahrzeugschein-Testbild). Es darf keine Zahlung und keine Terminwahl geben; Kunde und Betrieb bekommen die Eingangsmail.
      2. Im Backend den Vorgang öffnen, Reiter **Terminbuchung freigeben**: Gesamtpreis eintragen, Status „Freigegeben“, speichern. Der Kunde bekommt die Mail mit seinem persönlichen Link.
      3. Link öffnen: Preis, Anzahlung (Standard 49,90 €), Rest, Terminort; Termin wählen, Zustimmungen, **Zahlungspflichtig buchen** → Stripe → zurück mit „bezahlt“. Der Termin ist ein eigener Vorgang (T-…), der auf die Anfrage verweist.

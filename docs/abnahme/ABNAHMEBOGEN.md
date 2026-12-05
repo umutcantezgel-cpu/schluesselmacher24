@@ -1,6 +1,6 @@
 # Abnahmebogen: Pflichttests und Stand aller Anforderungen
 
-Stand: 28.11.2026, abends. Für die Inhaberin. Erstellt im Auftrag FA-QA-03D (Prüfer und Dokumentar). Grundlage sind 18 Testläufe vom 28.11.2026 (22:33 bis 22:52 Uhr MEZ) und die Berichte FA-QA-01, FA-QA-01-abnahme und FA-QA-03C.
+Stand: 28.11.2026, abends. Für den Inhaber. Erstellt im Auftrag FA-QA-03D (Prüfer und Dokumentar). Grundlage sind 18 Testläufe vom 28.11.2026 (22:33 bis 22:52 Uhr MEZ) und die Berichte FA-QA-01, FA-QA-01-abnahme und FA-QA-03C.
 
 ## 1. Das Wichtigste in Kürze
 
@@ -369,7 +369,7 @@ Text mit allen Schritten: [P-06.txt](belege/P-06.txt)
 
 **Ein Mensch prüft einmal echt:** Die Gehäuseartikel mit Fotos und Preisen. Eine echte Anfrage und eine echte Zahlung.
 
-**Offen:** Wie Preis und Zahlung bei Gehäusen nach der Prüfung laufen sollen (OFFENE FRAGE, MA-69 Punkt 2). Die Artikel liefert die Inhaberin (MA-67, MA-53). Der Widerruf bei Anfertigungen muss der Anwalt prüfen (MA-27).
+**Offen:** Wie Preis und Zahlung bei Gehäusen nach der Prüfung laufen sollen (OFFENE FRAGE, MA-69 Punkt 2). Die Artikel liefert der Inhaber (MA-67, MA-53). Der Widerruf bei Anfertigungen muss der Anwalt prüfen (MA-27).
 
 ### 3.7 Sperrschließungen (Lauf P-07)
 
@@ -467,7 +467,7 @@ Text mit allen Schritten: [P-08.txt](belege/P-08.txt)
 
 ![P-08: desktop 03 admin sm24 p 2026 0001](belege/P-08-desktop-03-admin-sm24-p-2026-0001.jpg)
 
-**OFFENE FRAGE:** Im Admin zeigt die Liste der Unterlagen bei jeder Datei die Art, aber keinen Steckplatz (der Eintrag bleibt leer). Der Test prüfte nur, dass die Dateien da sind. Soll der Steckplatz im Admin erscheinen? Das entscheidet die Inhaberin.
+**OFFENE FRAGE:** Im Admin zeigt die Liste der Unterlagen bei jeder Datei die Art, aber keinen Steckplatz (der Eintrag bleibt leer). Der Test prüfte nur, dass die Dateien da sind. Soll der Steckplatz im Admin erscheinen? Das entscheidet der Inhaber.
 
 **Testersatz:** keiner für die Anfrage. Die Projektanfrage ist kostenlos.
 
@@ -623,19 +623,19 @@ Text mit allen Schritten: [P-11.txt](belege/P-11.txt)
 
 **Ein Mensch prüft einmal echt:** Der Ablauf mit einem echten Betrieb. Die Meldung im Admin muss man einmal selbst sehen.
 
-**Offen:** Der Vertragstext für Partnerbetriebe fehlt. Er kommt vom Anwalt (MA-29). Die Bedingungen für die Freischaltung und die Vermittlung bestätigt die Inhaberin (MA-16, MA-54).
+**Offen:** Der Vertragstext für Partnerbetriebe fehlt. Er kommt vom Anwalt (MA-29). Die Bedingungen für die Freischaltung und die Vermittlung bestätigt der Inhaber (MA-16, MA-54).
 
 ### 3.12 Admin mit zwei Rollen (Lauf P-12)
 
 **Ihre Zeile:** Admin (Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte).
 
-**Was geprüft wurde:** Der Test meldete sich als Inhaberin und als Mitarbeiter an. Beide öffnen Produkte, Kategorien, Vorgänge, Partnerbetriebe und Seiten. Eine Kategorie wurde geändert und zurückgesetzt. Ein Artikel in den Papierkorb legen darf jeder. Endgültig löschen darf nur die Inhaberin. Die Zylindersysteme darf nur die Inhaberin speichern. Benutzer anlegen ist für den Mitarbeiter gesperrt. Eine Bestellung wurde storniert. Der Knopf „Nachricht an den Kunden“ ist da. Die Reiter „Vermittlung“ und „Auszahlung“ sind für beide sichtbar.
+**Was geprüft wurde:** Der Test meldete sich als Inhaber und als Mitarbeiter an. Beide öffnen Produkte, Kategorien, Vorgänge, Partnerbetriebe und Seiten. Eine Kategorie wurde geändert und zurückgesetzt. Ein Artikel in den Papierkorb legen darf jeder. Endgültig löschen darf nur der Inhaber. Die Zylindersysteme darf nur der Inhaber speichern. Benutzer anlegen ist für den Mitarbeiter gesperrt. Eine Bestellung wurde storniert. Der Knopf „Nachricht an den Kunden“ ist da. Die Reiter „Vermittlung“ und „Auszahlung“ sind für beide sichtbar.
 
-**Ergebnis:** bestanden auf dem Desktop. Nachtrag vom 29.11.2026: Jetzt auch geprüft, dass nur die Inhaberin die Einstellungen ändern und Benutzer anlegen kann; der Mitarbeiter sieht dafür keine Knöpfe. Die Freigabe einer Partner-Auszahlung und der Vermerk „ausgezahlt“ funktionieren bei der Inhaberin. **Offen für Sie:** Heute darf auch ein Mitarbeiter eine Auszahlung freigeben und als ausgezahlt vermerken; so ist es bisher gebaut. Soll das nur die Inhaberin dürfen? (MA-70)
+**Ergebnis:** bestanden auf dem Desktop. Nachtrag vom 29.11.2026: Jetzt auch geprüft, dass nur der Inhaber die Einstellungen ändern und Benutzer anlegen kann; der Mitarbeiter sieht dafür keine Knöpfe. Die Freigabe einer Partner-Auszahlung und der Vermerk „ausgezahlt“ funktionieren beim Inhaber. **Offen für Sie:** Heute darf auch ein Mitarbeiter eine Auszahlung freigeben und als ausgezahlt vermerken; so ist es bisher gebaut. Soll das nur der Inhaber dürfen? (MA-70)
 
 **Rechte je Rolle (aus dem Test):**
 
-| Aufgabe | Mitarbeiter | Inhaberin |
+| Aufgabe | Mitarbeiter | Inhaber |
 |---|---|---|
 | Produkte, Kategorien, Vorgänge, Partner, Seiten öffnen | erlaubt | erlaubt |
 | Artikel endgültig löschen | gesperrt | erlaubt |
@@ -688,9 +688,9 @@ Text mit allen Schritten: [P-12.txt](belege/P-12.txt)
 
 **Testersatz:** Die Kundennachricht wird nicht wirklich versandt.
 
-**Ein Mensch prüft einmal echt:** Die Rechte der Inhaberin bei Einstellungen und Benutzern. Eine Kundennachricht, die wirklich ankommt. Die Auszahlung.
+**Ein Mensch prüft einmal echt:** Die Rechte des Inhabers bei Einstellungen und Benutzern. Eine Kundennachricht, die wirklich ankommt. Die Auszahlung.
 
-**Offen:** Wer darf Einstellungen und Benutzer sehen oder ändern? Das bestimmt die Inhaberin (MA-46).
+**Offen:** Wer darf Einstellungen und Benutzer sehen oder ändern? Das bestimmt der Inhaber (MA-46).
 
 ### 3.13 Geräte (Lauf P-13): bestanden nach Korrektur von B2
 
@@ -792,7 +792,7 @@ Text mit allen Schritten: [P-14.txt](belege/P-14.txt)
 
 **Ein Mensch prüft einmal echt:** Echte Produkte mit Varianten, Preisen und eigenen Fotos (MA-67).
 
-**Offen:** Die Beispielprodukte und ihre Preise liefert die Inhaberin (MA-67, MA-47).
+**Offen:** Die Beispielprodukte und ihre Preise liefert der Inhaber (MA-67, MA-47).
 
 ### 4.2 BKS PZ 88 bis zur Kasse (Lauf P-15)
 
@@ -891,7 +891,7 @@ Text mit allen Schritten: [P-16.txt](belege/P-16.txt)
 
 **Ein Mensch prüft einmal echt:** Eine echte Anfrage.
 
-**Offen:** Das Preisraster für ABUS Magtec steht im Briefing. Es geht erst live, wenn die Inhaberin es freigibt (MA-68 Punkt 4).
+**Offen:** Das Preisraster für ABUS Magtec steht im Briefing. Es geht erst live, wenn der Inhaber es freigibt (MA-68 Punkt 4).
 
 ### 4.4 Projektanfragen mit allen Angaben (Lauf P-17)
 
@@ -931,7 +931,7 @@ Text mit allen Schritten: [P-17.txt](belege/P-17.txt)
 
 ### 4.5 Zylindersysteme im Admin (Lauf P-18)
 
-**Was geprüft wurde:** Die Inhaberin ändert im Admin den Preis einer PZ 88 und speichert. Die Seite zeigt den neuen Preis. Ein negativer Preis wird abgelehnt. Danach wird der Preis auf den Bestandswert zurückgesetzt, und die Seite zeigt ihn wieder. Eine Mitarbeiterin sieht die Zylindersysteme nur lesen.
+**Was geprüft wurde:** Der Inhaber ändert im Admin den Preis einer PZ 88 und speichert. Die Seite zeigt den neuen Preis. Ein negativer Preis wird abgelehnt. Danach wird der Preis auf den Bestandswert zurückgesetzt, und die Seite zeigt ihn wieder. Eine Mitarbeiterin sieht die Zylindersysteme nur lesen.
 
 **Ergebnis:** bestanden auf dem Desktop.
 
@@ -960,9 +960,9 @@ Text mit allen Schritten: [P-18.txt](belege/P-18.txt)
 
 ![P-18: desktop 02 pz88 neuer preis](belege/P-18-desktop-02-pz88-neuer-preis.jpg)
 
-**Ein Mensch prüft einmal echt:** Die Inhaberin ändert einen Preis selbst und sieht die Änderung auf der Seite.
+**Ein Mensch prüft einmal echt:** Der Inhaber ändert einen Preis selbst und sieht die Änderung auf der Seite.
 
-**Offen:** Die Preise bestätigt die Inhaberin (MA-49, MA-66).
+**Offen:** Die Preise bestätigt der Inhaber (MA-49, MA-66).
 
 ## 5. Keine Demo-Daten, keine Platzhalter, keine falschen Kontaktdaten
 
@@ -1031,7 +1031,7 @@ Hinweise zur Tabelle:
 - FA-PLATTFORM-04 (Unterschrift des Partnervertrags als Upload): zurückgestellt bis zum Vertrag vom Anwalt (MA-29).
 - FA-INHALT-01 (Videos): wartet auf Anwalt und Videos (MA-60, MA-63).
 
-## 7. Was die Inhaberin selbst tun muss
+## 7. Was der Inhaber selbst tun muss
 
 Sortiert nach Wirkung. Jeder Punkt ist eine Aufgabe, die nur Sie oder der Anwalt erledigen können.
 
@@ -1084,7 +1084,7 @@ Sortiert nach Wirkung. Jeder Punkt ist eine Aufgabe, die nur Sie oder der Anwalt
 
 **D. Nach dem Livegang**
 
-- Die Testvorgänge gibt es nur in der Testdatenbank. Vor dem Livegang legt die Inhaberin eigene Testvorgänge an (Ihre Vorgabe aus Abschnitt 27). Danach werden sie wieder gelöscht.
+- Die Testvorgänge gibt es nur in der Testdatenbank. Vor dem Livegang legt der Inhaber eigene Testvorgänge an (Ihre Vorgabe aus Abschnitt 27). Danach werden sie wieder gelöscht.
 
 Alle Einträge stehen vollständig in MENSCHEN.md (MA-01 bis MA-69). Dieser Bogen wird nicht mit Preisen, Verträgen oder Zahlen aus dem Betrieb gefüllt. Diese Angaben gehen nur als Nachricht.
 

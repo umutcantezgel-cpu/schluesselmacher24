@@ -118,7 +118,7 @@ Die Seiten `/bks-pz-88` und `/abus-magtec` mit ihren Konfiguratoren (Einzelschli
 
 **Shop › Zylindersysteme (PZ 88, Magtec)**, Reiter **BKS PZ 88** oder **ABUS Magtec.1500**.
 
-Speichern darf nur die Inhaberin; das Team kann die Werte ansehen.
+Speichern darf nur der Inhaber; das Team kann die Werte ansehen.
 
 ### So ändern Sie einen Preis
 
