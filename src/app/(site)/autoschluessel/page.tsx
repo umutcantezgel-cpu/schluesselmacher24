@@ -20,6 +20,7 @@ import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Wischleiste } from '@/components/ui/wischleiste';
+import { Zahlkreis } from '@/components/ui/zahlkreis';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { KEY_KIND_HINT, ON_SITE_HINT, keyKindDescription, keyKindLabel } from '@/components/autoschluessel/key-kinds';
 import { SCHLUESSELARTEN_REIHE } from '@/components/autoschluessel/schluesselarten-reihe';
@@ -444,12 +445,7 @@ export default async function AutoschluesselHubPage() {
           <ol className="space-y-5">
             {AUFBAU_LEISTUNGEN.map((teil) => (
               <li key={teil.nr} className="flex gap-4">
-                <span
-                  aria-hidden="true"
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-small font-semibold tabular-nums text-accent-foreground"
-                >
-                  {teil.nr}
-                </span>
+                <Zahlkreis n={teil.nr} />
                 <div className="min-w-0">
                   <h3 className="text-body font-semibold text-foreground">{teil.name}</h3>
                   <p className="mt-1 text-body text-foreground-muted">{teil.text}</p>

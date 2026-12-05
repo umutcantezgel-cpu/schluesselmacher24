@@ -33,7 +33,7 @@ const ERLAUBT: Record<string, string> = {
   'src/components/flow/flow-shell.tsx': 'Zahlkreis des aktuellen Schritts',
   'src/components/forms/photo-upload.tsx': 'Hauptknopf „Foto aufnehmen“',
   'src/app/(site)/layout.tsx': 'Sprunglink „Zum Inhalt“',
-  'src/components/ui/schritt-pillen.tsx': 'Zahlkreis der Schrittpillen (F3, B1)',
+  'src/components/ui/zahlkreis.tsx': 'Zahlkreis der Schrittpillen und nummerierten Listen (F3, B1; F4)',
   'src/components/start/aufgaben-kacheln.tsx': 'Kachelpfeil der Aufgaben-Kacheln (F3, B2; D-FARBE)',
 };
 
