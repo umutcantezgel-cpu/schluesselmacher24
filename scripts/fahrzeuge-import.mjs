@@ -422,9 +422,15 @@ export const FZ2_PRAEFIX_FREMD = 'Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2,';
 /** Reihenfolge der Klassen wie KLASSEN_FOLGE in scripts/fahrzeuge-import-fz2.mjs. */
 const KLASSEN = ['pkw', 'kraftrad'];
 
-/** Zeile, die nicht aus diesem Lauf stammt und bleiben muss: aus FZ 2 oder einer anderen Klasse als pkw. */
+/** Erkennt Zeilen einer FZ-10-Übernahme (wie FZ10_PRAEFIX in scripts/fahrzeuge-import-fz10.mjs, Test hält beide gleich). */
+export const FZ10_PRAEFIX_FREMD = 'Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10,';
+
+/** Zeile, die nicht aus diesem Lauf stammt und bleiben muss: aus FZ 2, FZ 10 oder einer anderen Klasse als pkw. */
 export function istFremdeZeile(r) {
-  return (r.klasse ?? 'pkw') !== 'pkw' || (typeof r.quelle === 'string' && r.quelle.startsWith(FZ2_PRAEFIX_FREMD));
+  return (
+    (r.klasse ?? 'pkw') !== 'pkw'
+    || (typeof r.quelle === 'string' && (r.quelle.startsWith(FZ2_PRAEFIX_FREMD) || r.quelle.startsWith(FZ10_PRAEFIX_FREMD)))
+  );
 }
 
 /**

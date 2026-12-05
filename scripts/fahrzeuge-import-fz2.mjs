@@ -170,10 +170,11 @@ export function istSammelzeile(handelsname) {
 }
 
 /**
- * Liest ein Blatt „nach Herstellern und Handelsnamen“. `spalten` nennt die Kopftexte der Wertspalten.
+ * Liest ein Blatt „nach Herstellern und Handelsnamen“. `spalten` nennt die Kopftexte der Wertspalten,
+ * `textSpalten` die Kopftexte weiterer Merkmale, die als Text übernommen werden („kW“, „Kraftstoffart“).
  * Gibt je Typschlüsselzeile Hersteller, Handelsname und Werte zurück, dazu die Prüfsummen des KBA.
  */
-export function leseHandelsnamen(zeilen, blatt, spalten) {
+export function leseHandelsnamen(zeilen, blatt, spalten, textSpalten = {}) {
   const kopfIndex = zeilen.findIndex((z) => kopf(z.B) === 'Hersteller' && kopf(z.C) === 'Handelsname' && kopf(z.D) === 'Typ-Schl.-Nr.');
   if (kopfIndex < 0) throw new Error(`${blatt}: Kopfzeile „Hersteller, Handelsname, Typ-Schl.-Nr.“ fehlt`);
   const spalteVon = {};
@@ -181,6 +182,12 @@ export function leseHandelsnamen(zeilen, blatt, spalten) {
     const fund = [zeilen[kopfIndex], zeilen[kopfIndex + 1] ?? {}].flatMap((z) => Object.entries(z)).find(([, wert]) => kopf(wert) === text);
     if (!fund) throw new Error(`${blatt}: Spalte „${text}“ fehlt im Kopf`);
     spalteVon[schluesselName] = fund[0];
+  }
+  const textVon = {};
+  for (const [schluesselName, text] of Object.entries(textSpalten)) {
+    const fund = Object.entries(zeilen[kopfIndex]).find(([, wert]) => kopf(wert) === text);
+    if (!fund) throw new Error(`${blatt}: Spalte „${text}“ fehlt im Kopf`);
+    textVon[schluesselName] = fund[0];
   }
   /** @type {Array<{ zeile: number, hersteller: string, handelsname: string, typ: string, [wert: string]: any }>} */
   const typen = [];
@@ -214,7 +221,8 @@ export function leseHandelsnamen(zeilen, blatt, spalten) {
     }
     if (handelsname === null) throw new Error(`${ort}: Zeile ohne Handelsname`);
     if (z.D === undefined && !Object.values(spalteVon).some((s) => z[s] !== undefined)) continue;
-    typen.push({ zeile: i + 1, hersteller, handelsname, typ: (z.D ?? '').trim(), ...werte() });
+    const texte = Object.fromEntries(Object.entries(textVon).map(([n, s]) => [n, (z[s] ?? '').trim()]));
+    typen.push({ zeile: i + 1, hersteller, handelsname, typ: (z.D ?? '').trim(), ...texte, ...werte() });
   }
   if (!insgesamt) throw new Error(`${blatt}: Zeile „INSGESAMT“ fehlt`);
 
@@ -800,40 +808,20 @@ export function neueReihe(teil) {
 export const VORSAETZE = ['AMG'];
 
 /** Varianten eines Teils für den Abgleich: der Teil selbst und, wo ein Vorsatz vorn steht, der Rest. */
-function abgleichVarianten(teil) {
+export function abgleichVarianten(teil) {
   const gross = teil.toUpperCase();
   const v = VORSAETZE.find((w) => gross.startsWith(`${w} `));
   return v ? [teil, teil.slice(v.length + 1).trim()] : [teil];
 }
 
 /**
- * Pkw-Zeilen aus Blatt FZ 2.2, die der Katalog noch nicht führt. `katalog` sind die vorhandenen Zeilen.
- *
- * Marke: Markenwort im ersten Teil des Handelsnamens, sonst in einem weiteren Teil, sonst ein Markenwort,
- * das bei demselben Hersteller an einem Namen mit demselben ersten Wort belegt ist („Cooper Clubman,MINI“
- * belegt Cooper als MINI), sonst die Marke des Herstellers. Bei Herstellern mehrerer Marken ohne Beleg wird
- * der Name gelistet. Übernommen wird nur, was keiner Reihe derselben Marke entspricht (`entsprichtReihe`),
- * nicht genau wie eine Reihe einer anderen Marke heißt (Kooperationsmodelle wie „DUSTER“ bei Renault) und
- * nicht nur aus Ausstattungswörtern besteht.
+ * Deutung der Typzeilen aus FZ 2.2 (gemeinsam für pkwErgaenzung und den Import der Varianten,
+ * scripts/fahrzeuge-varianten-import.mjs): Sammelzeilen, Zeilen ohne Namen und Wohnmobil-Aufbauten fallen weg;
+ * je übrige Zeile die Marke (Markenwort vorn, Liste HANDELSNAMEN_MARKE, Markenwort in einem weiteren Teil,
+ * Beleg bei demselben Hersteller, sonst die Marke des Herstellers), die Namensteile ohne Markenwort und die
+ * Teile mit Markenwort (`mitWort`). Zeilen ohne sichere Marke zählt `zaehler`, statt zu raten (R4).
  */
-export function pkwErgaenzung(blatt, katalog, quelle = FZ2_QUELLE) {
-  const { typen } = leseHandelsnamen(blatt, 'FZ 2.2', { anzahl: 'Insgesamt', wohnmobile: 'Wohnmobile' });
-  const vorhandeneMarken = new Map();
-  for (const r of katalog) {
-    if ((r.klasse ?? 'pkw') !== 'pkw') continue;
-    if (!vorhandeneMarken.has(r.marke)) vorhandeneMarken.set(r.marke, []);
-    vorhandeneMarken.get(r.marke).push(r);
-  }
-  const vorhandeneIds = new Set(katalog.map((r) => r.id));
-  const schluesselJeMarke = new Map([...vorhandeneMarken].map(([m, rs]) => [m, reihenSchluessel(rs)]));
-  const alleSchluessel = new Map();
-  for (const [m, liste] of schluesselJeMarke) for (const s of liste) alleSchluessel.set(s.k, [...(alleSchluessel.get(s.k) ?? []), m]);
-  /** @type {Record<string, any>} */
-  const zaehler = {
-    typzeilen: typen.length, sammel: 0, ohneName: 0, wohnmobil: 0, wohnmobilBestand: 0, entspricht: 0, andereMarke: [],
-    nurMarke: 0, ausstattung: [], ohneMarke: [], neu: 0,
-  };
-
+export function pkwTypDeutung(typen, zaehler, ohneSichereMarke) {
   // 1. Je Zeile: Markenwort im ersten oder einem weiteren Teil, erstes Wort des Namens.
   const zeilen = [];
   for (const t of typen) {
@@ -873,8 +861,8 @@ export function pkwErgaenzung(blatt, katalog, quelle = FZ2_QUELLE) {
     belege.set(k, new Set([...(belege.get(k) ?? []), beleg]));
   }
 
-  // 2. Marke festlegen, mit dem Bestand abgleichen, neue Reihen bilden.
-  const gruppen = new Map();
+  // 2. Marke festlegen, Namensteile bilden.
+  const gedeutet = [];
   for (const { t, alle, ersterTreffer, weitererTreffer, erstesWort } of zeilen) {
     const beleg = belege.get(`${t.hersteller}|${erstesWort}`);
     const ausListe = ersterTreffer ? null : reiheAusHandelsnamen(alle[0], t.hersteller);
@@ -886,6 +874,7 @@ export function pkwErgaenzung(blatt, katalog, quelle = FZ2_QUELLE) {
       ?? PKW_HERSTELLER[t.hersteller];
     if (!marke) {
       zaehler.ohneMarke.push(`${t.hersteller}: ${t.handelsname}`);
+      ohneSichereMarke?.push({ t, alle });
       continue;
     }
     // Teile ohne Markenwort derselben Marke; Teile einer anderen Marke fallen weg. `mitWort` behält das
@@ -912,6 +901,42 @@ export function pkwErgaenzung(blatt, katalog, quelle = FZ2_QUELLE) {
       zaehler.ohneMarke.push(`${t.hersteller}: ${t.handelsname}`);
       continue;
     }
+    gedeutet.push({ t, marke, namensTeile, mitWort });
+  }
+  return gedeutet;
+}
+
+/**
+ * Pkw-Zeilen aus Blatt FZ 2.2, die der Katalog noch nicht führt. `katalog` sind die vorhandenen Zeilen.
+ *
+ * Marke: Markenwort im ersten Teil des Handelsnamens, sonst in einem weiteren Teil, sonst ein Markenwort,
+ * das bei demselben Hersteller an einem Namen mit demselben ersten Wort belegt ist („Cooper Clubman,MINI“
+ * belegt Cooper als MINI), sonst die Marke des Herstellers. Bei Herstellern mehrerer Marken ohne Beleg wird
+ * der Name gelistet. Übernommen wird nur, was keiner Reihe derselben Marke entspricht (`entsprichtReihe`),
+ * nicht genau wie eine Reihe einer anderen Marke heißt (Kooperationsmodelle wie „DUSTER“ bei Renault) und
+ * nicht nur aus Ausstattungswörtern besteht.
+ */
+export function pkwErgaenzung(blatt, katalog, quelle = FZ2_QUELLE) {
+  const { typen } = leseHandelsnamen(blatt, 'FZ 2.2', { anzahl: 'Insgesamt', wohnmobile: 'Wohnmobile' });
+  const vorhandeneMarken = new Map();
+  for (const r of katalog) {
+    if ((r.klasse ?? 'pkw') !== 'pkw') continue;
+    if (!vorhandeneMarken.has(r.marke)) vorhandeneMarken.set(r.marke, []);
+    vorhandeneMarken.get(r.marke).push(r);
+  }
+  const vorhandeneIds = new Set(katalog.map((r) => r.id));
+  const schluesselJeMarke = new Map([...vorhandeneMarken].map(([m, rs]) => [m, reihenSchluessel(rs)]));
+  const alleSchluessel = new Map();
+  for (const [m, liste] of schluesselJeMarke) for (const s of liste) alleSchluessel.set(s.k, [...(alleSchluessel.get(s.k) ?? []), m]);
+  /** @type {Record<string, any>} */
+  const zaehler = {
+    typzeilen: typen.length, sammel: 0, ohneName: 0, wohnmobil: 0, wohnmobilBestand: 0, entspricht: 0, andereMarke: [],
+    nurMarke: 0, ausstattung: [], ohneMarke: [], neu: 0,
+  };
+
+  // 1. und 2. Typzeilen deuten (Marke, Namensteile), dann mit dem Bestand abgleichen, neue Reihen bilden.
+  const gruppen = new Map();
+  for (const { t, marke, namensTeile, mitWort } of pkwTypDeutung(typen, zaehler)) {
     const liste = schluesselJeMarke.get(marke);
     if (
       liste

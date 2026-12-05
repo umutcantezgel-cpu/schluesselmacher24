@@ -199,7 +199,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Spider Mk2",
+        "quelle": "Wikidata Q91024162, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Spider Mk3",
+        "quelle": "Wikidata Q91025153, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "alfa-romeo-sport-wagon",
@@ -255,7 +265,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "B3 (E30)",
+        "quelle": "Wikidata Q90927339, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "B3 (F30)",
+        "quelle": "Wikidata Q60526088, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "alpina-b4",
@@ -281,7 +301,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "B5 (E60)",
+        "quelle": "Wikidata Q65048109, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "alpina-d3",
@@ -294,7 +320,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "D3 (F31)",
+        "quelle": "Wikidata Q90993308, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "alpina-d3s",
@@ -346,7 +378,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "XD3 (F25)",
+        "quelle": "Wikidata Q90993419, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "alpina-xd4",
@@ -377,6 +415,30 @@
     "sichtbar": true
   },
   {
+    "id": "alpine-a290",
+    "klasse": "pkw",
+    "marke": "Alpine",
+    "reihe": "A290",
+    "kbaName": "ALPINE A290",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "alpine-a390",
+    "klasse": "pkw",
+    "marke": "Alpine",
+    "reihe": "A390",
+    "kbaName": "ALPINE A390",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "aston-martin-v8",
     "klasse": "pkw",
     "marke": "Aston Martin",
@@ -389,7 +451,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "V8 (1996)",
+        "quelle": "Wikidata Q14545571, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-4a",
@@ -506,7 +574,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "80 B2",
+        "quelle": "Wikidata Q758725, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "80 B3",
+        "quelle": "Wikidata Q758726, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "80 B4",
+        "quelle": "Wikidata Q758727, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-80-c",
@@ -571,7 +653,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "100 C1",
+        "quelle": "Wikidata Q56322640, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "100 C2",
+        "quelle": "Wikidata Q758715, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "100 C3",
+        "quelle": "Wikidata Q758716, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "100 C4",
+        "quelle": "Wikidata Q758717, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-100s",
@@ -628,7 +728,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A1 8X",
+        "quelle": "Wikidata Q55523869, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-a2",
@@ -643,7 +749,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A2 8Z",
+        "quelle": "Wikidata Q140467090, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-a3",
@@ -661,7 +773,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A3 8L",
+        "quelle": "Wikidata Q473441, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A3 8P",
+        "quelle": "Wikidata Q758740, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A3 8V",
+        "quelle": "Wikidata Q758738, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A3 8Y",
+        "quelle": "Wikidata Q86849539, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-a4",
@@ -679,7 +809,38 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A4 B5",
+        "baujahrVon": 1994,
+        "baujahrBis": 2001,
+        "quelle": "Wikidata Q758741, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A4 B6",
+        "baujahrVon": 2000,
+        "baujahrBis": 2006,
+        "quelle": "Wikidata Q758742, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A4 B7",
+        "baujahrVon": 2004,
+        "baujahrBis": 2008,
+        "quelle": "Wikidata Q758743, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A4 B8",
+        "baujahrVon": 2007,
+        "baujahrBis": 2015,
+        "quelle": "Wikidata Q289369, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A4 B9",
+        "baujahrVon": 2015,
+        "quelle": "Wikidata Q20760348, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-a5",
@@ -694,7 +855,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A5 8T",
+        "quelle": "Wikidata Q26256457, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A5 F5",
+        "quelle": "Wikidata Q27103854, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-a6",
@@ -712,7 +883,29 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A6 C4",
+        "quelle": "Wikidata Q758748, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A6 C5",
+        "quelle": "Wikidata Q758749, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A6 C6",
+        "quelle": "Wikidata Q758750, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A6 C7",
+        "quelle": "Wikidata Q758751, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A6 C8",
+        "quelle": "Wikidata Q50807465, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-a7",
@@ -727,7 +920,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A7 C7",
+        "quelle": "Wikidata Q44954354, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A7 C8",
+        "quelle": "Wikidata Q42415737, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-a8",
@@ -742,7 +945,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "A8 D2",
+        "quelle": "Wikidata Q12062533, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A8 D3",
+        "quelle": "Wikidata Q57004937, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A8 D4",
+        "quelle": "Wikidata Q12062534, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "A8 D5",
+        "quelle": "Wikidata Q39079927, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-allroad",
@@ -781,7 +1002,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Coupé B2",
+        "quelle": "Wikidata Q2656132, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Coupé B3",
+        "quelle": "Wikidata Q156798, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-dkw",
@@ -933,7 +1164,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Q3 8U",
+        "quelle": "Wikidata Q31836045, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Q3 F3",
+        "quelle": "Wikidata Q56301637, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-q4",
@@ -963,7 +1204,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Q5 8R",
+        "quelle": "Wikidata Q28225771, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Q5 III",
+        "quelle": "Wikidata Q131514007, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-q6",
@@ -993,7 +1244,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Q7 4L",
+        "quelle": "Wikidata Q22987799, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Q7 4M",
+        "quelle": "Wikidata Q25381838, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-q8",
@@ -1005,6 +1266,18 @@
     "bestand": 47995,
     "rang": 191,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "audi-q9",
+    "klasse": "pkw",
+    "marke": "Audi",
+    "reihe": "Q9",
+    "kbaName": "AUDI Q9",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -1036,7 +1309,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "R8 4S",
+        "quelle": "Wikidata Q25382191, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "R8 42",
+        "quelle": "Wikidata Q23737533, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-rs",
@@ -1153,7 +1436,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "S4 C4",
+        "quelle": "Wikidata Q2870734, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-s5",
@@ -1205,7 +1494,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "S8 D2",
+        "quelle": "Wikidata Q9161855, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "S8 D3",
+        "quelle": "Wikidata Q9161856, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "S8 D4",
+        "quelle": "Wikidata Q9161858, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-sq2",
@@ -1285,7 +1588,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "TT 8J",
+        "quelle": "Wikidata Q28225736, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "TT 8N",
+        "quelle": "Wikidata Q28225732, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "audi-v8",
@@ -1385,7 +1698,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "1er (F40)",
+        "quelle": "Wikidata Q64085785, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "F70",
+        "quelle": "Wikidata Q126371582, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-2er",
@@ -1400,7 +1723,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "2er (F22)",
+        "quelle": "Wikidata Q20748311, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "2er (G42)",
+        "quelle": "Wikidata Q107447016, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-3-0",
@@ -1431,7 +1764,26 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "E30",
+        "quelle": "Wikidata Q838837, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "3er (E46)",
+        "quelle": "Wikidata Q756792, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "3er (E90)",
+        "baujahrVon": 2004,
+        "quelle": "Wikidata Q1146966, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "3er (F30)",
+        "quelle": "Wikidata Q626846, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-4er",
@@ -1446,7 +1798,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "4er (G22)",
+        "quelle": "Wikidata Q96026625, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-5er",
@@ -1464,7 +1822,37 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "E12",
+        "quelle": "Wikidata Q796444, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "5er (E28)",
+        "quelle": "Wikidata Q796446, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "E34",
+        "quelle": "Wikidata Q1328889, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "5er (E39)",
+        "quelle": "Wikidata Q1229005, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "E60",
+        "quelle": "Wikidata Q796464, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "F10",
+        "quelle": "Wikidata Q796486, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "G30",
+        "quelle": "Wikidata Q23637310, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-6er",
@@ -1479,7 +1867,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "6er (E63)",
+        "quelle": "Wikidata Q796462, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-7er",
@@ -1494,7 +1888,37 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "E23",
+        "quelle": "Wikidata Q796448, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "E32",
+        "quelle": "Wikidata Q796453, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "E38",
+        "quelle": "Wikidata Q1141639, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "E65",
+        "quelle": "Wikidata Q780998, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "F01",
+        "quelle": "Wikidata Q796488, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "7er (G11)",
+        "quelle": "Wikidata Q20084075, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "G70",
+        "quelle": "Wikidata Q111666207, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-8er",
@@ -1509,7 +1933,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "8er (E31)",
+        "quelle": "Wikidata Q11959928, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "8er (G15)",
+        "quelle": "Wikidata Q50122041, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-goggo-coupe",
@@ -1550,7 +1984,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "i3 (2013)",
+        "quelle": "Wikidata Q796785, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "i3 (2022)",
+        "quelle": "Wikidata Q111446755, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-i4",
@@ -1697,7 +2141,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "M4 (F82)",
+        "quelle": "Wikidata Q99736470, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "M4 (G82)",
+        "quelle": "Wikidata Q106352932, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-m5",
@@ -1710,7 +2164,29 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "M5 (E28)",
+        "quelle": "Wikidata Q2877227, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "M5 (E34)",
+        "quelle": "Wikidata Q2877229, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "M5 (E39)",
+        "quelle": "Wikidata Q9163497, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "M5 (E60)",
+        "quelle": "Wikidata Q9163498, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "M5 (F10)",
+        "quelle": "Wikidata Q9163499, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-m6",
@@ -1723,7 +2199,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "M6 (F06)",
+        "quelle": "Wikidata Q90992856, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-m8",
@@ -1936,7 +2418,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X1 (U11)",
+        "quelle": "Wikidata Q112222244, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-x2",
@@ -1951,7 +2439,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X2 (F39)",
+        "quelle": "Wikidata Q55271047, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-x3",
@@ -1969,7 +2463,26 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X3 (E83)",
+        "quelle": "Wikidata Q2647299, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "X3 (F25)",
+        "baujahrVon": 2010,
+        "quelle": "Wikidata Q1860725, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "G01",
+        "quelle": "Wikidata Q30875579, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "G45",
+        "quelle": "Wikidata Q126896746, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-x4",
@@ -1984,7 +2497,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X4 (F26)",
+        "quelle": "Wikidata Q50118567, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "X4 (G02)",
+        "quelle": "Wikidata Q50118131, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-x5",
@@ -2014,7 +2537,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X6 (E71)",
+        "quelle": "Wikidata Q18169801, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "X6 (F16)",
+        "quelle": "Wikidata Q17987957, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "X6 (G06)",
+        "quelle": "Wikidata Q65094373, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-x7",
@@ -2102,7 +2639,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Z4 E85",
+        "quelle": "Wikidata Q1754362, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Z4 (E89)",
+        "quelle": "Wikidata Q930466, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Z4 (G29)",
+        "quelle": "Wikidata Q39076484, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "bmw-z8",
@@ -2264,6 +2815,42 @@
     "sichtbar": true
   },
   {
+    "id": "cadillac-optiq",
+    "klasse": "pkw",
+    "marke": "Cadillac",
+    "reihe": "Optiq",
+    "kbaName": "CADILLAC OPTIQ",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "cadillac-vistiq",
+    "klasse": "pkw",
+    "marke": "Cadillac",
+    "reihe": "Vistiq",
+    "kbaName": "CADILLAC VISTIQ",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "chery-tiggo-9",
+    "klasse": "pkw",
+    "marke": "Chery",
+    "reihe": "Tiggo 9",
+    "kbaName": "CHERY TIGGO9",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "chevrolet-aveo",
     "klasse": "pkw",
     "marke": "Chevrolet",
@@ -2276,7 +2863,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Aveo T200",
+        "quelle": "Wikidata Q488154, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "chevrolet-camaro",
@@ -2291,7 +2884,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Camaro (1966)",
+        "quelle": "Wikidata Q5094379, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camaro (1970)",
+        "quelle": "Wikidata Q5094382, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camaro (1982)",
+        "quelle": "Wikidata Q3560561, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "chevrolet-captiva",
@@ -2321,7 +2928,41 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Corvette C1",
+        "quelle": "Wikidata Q1135708, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corvette C2",
+        "quelle": "Wikidata Q1135703, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corvette C3",
+        "quelle": "Wikidata Q1135709, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corvette C4",
+        "quelle": "Wikidata Q1071134, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corvette C5",
+        "quelle": "Wikidata Q1135711, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corvette C6",
+        "quelle": "Wikidata Q1119538, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corvette C7",
+        "quelle": "Wikidata Q1135713, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corvette C8",
+        "quelle": "Wikidata Q60851987, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "chevrolet-cruze",
@@ -2392,7 +3033,15 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Malibu, 4. Generation",
+        "baujahrVon": 1978,
+        "baujahrBis": 1983,
+        "quelle": "Wikidata Q17379569, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "chevrolet-matiz",
@@ -2437,7 +3086,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Orlando (2018)",
+        "quelle": "Wikidata Q59780361, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "chevrolet-rezzo",
@@ -2465,7 +3120,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Spark M300",
+        "quelle": "Wikidata Q59823750, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Spark M400",
+        "quelle": "Wikidata Q59823936, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "chevrolet-tahoe",
@@ -2624,7 +3289,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Berlingo II",
+        "quelle": "Wikidata Q18610844, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Berlingo III",
+        "quelle": "Wikidata Q118237449, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "citroen-bx",
@@ -2697,7 +3372,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "C1 I",
+        "quelle": "Wikidata Q18589895, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C1 II",
+        "quelle": "Wikidata Q18745484, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "citroen-c2",
@@ -2727,7 +3412,29 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "C3 (CC21)",
+        "quelle": "Wikidata Q108760254, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C3 I",
+        "quelle": "Wikidata Q16039942, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C3 II",
+        "quelle": "Wikidata Q2974494, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C3 III",
+        "quelle": "Wikidata Q20724366, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C3 IV",
+        "quelle": "Wikidata Q123113826, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "citroen-c4",
@@ -2742,7 +3449,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "C4 (2020)",
+        "quelle": "Wikidata Q86670161, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "citroen-c4-cactus",
@@ -2772,7 +3485,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "C5 I",
+        "quelle": "Wikidata Q18589891, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C5 II",
+        "quelle": "Wikidata Q18745497, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "citroen-c6",
@@ -2869,7 +3592,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Jumper (1. Generation)",
+        "quelle": "Wikidata Q118220416, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Jumper (2. Generation)",
+        "quelle": "Wikidata Q118220493, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "citroen-jumpy",
@@ -2884,7 +3617,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Jumpy I",
+        "quelle": "Wikidata Q118235738, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Jumpy II",
+        "quelle": "Wikidata Q118235746, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Jumpy III",
+        "quelle": "Wikidata Q118235751, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "citroen-nemo",
@@ -3041,7 +3788,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Dokker I",
+        "quelle": "Wikidata Q82263266, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Dokker II",
+        "quelle": "Wikidata Q126083830, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "dacia-duster",
@@ -3056,7 +3813,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Duster I",
+        "quelle": "Wikidata Q48746330, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Duster II",
+        "quelle": "Wikidata Q39075664, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Duster III",
+        "quelle": "Wikidata Q118956997, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "dacia-jogger",
@@ -3101,7 +3872,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Logan I",
+        "quelle": "Wikidata Q3011626, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Logan II",
+        "quelle": "Wikidata Q48746437, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Logan III",
+        "quelle": "Wikidata Q82258584, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "dacia-sandero",
@@ -3116,7 +3901,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Sandero I",
+        "quelle": "Wikidata Q20965598, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sandero II",
+        "quelle": "Wikidata Q20965597, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sandero III",
+        "quelle": "Wikidata Q81656534, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "dacia-spring",
@@ -3128,6 +3927,18 @@
     "bestand": 35182,
     "rang": 224,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "dacia-striker",
+    "klasse": "pkw",
+    "marke": "Dacia",
+    "reihe": "Striker",
+    "kbaName": "DACIA STRIKER",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -3211,7 +4022,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Charade (2011)",
+        "quelle": "Wikidata Q1157550, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "daihatsu-copen",
@@ -3356,6 +4173,42 @@
     "sichtbar": true
   },
   {
+    "id": "deepal-s05",
+    "klasse": "pkw",
+    "marke": "Deepal",
+    "reihe": "S05",
+    "kbaName": "DEEPAL S05",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "deepal-s07",
+    "klasse": "pkw",
+    "marke": "Deepal",
+    "reihe": "S07",
+    "kbaName": "DEEPAL S07",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "denza-z9",
+    "klasse": "pkw",
+    "marke": "Denza",
+    "reihe": "Z9",
+    "kbaName": "DENZA Z9",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "dodge-caliber",
     "klasse": "pkw",
     "marke": "Dodge",
@@ -3380,6 +4233,18 @@
     "bestand": 2190,
     "rang": 535,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "dongfeng-box",
+    "klasse": "pkw",
+    "marke": "Dongfeng",
+    "reihe": "Box",
+    "kbaName": "DONGFENG BOX",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -3440,6 +4305,18 @@
     "bestand": 7942,
     "rang": 386,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "ds-8",
+    "klasse": "pkw",
+    "marke": "DS",
+    "reihe": "8",
+    "kbaName": "DS 8",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -3611,6 +4488,30 @@
     "kbaName": "FERRARI (I): 812 GTS / 812 Superfast",
     "bestand": 820,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "ferrari-849-testarossa",
+    "klasse": "pkw",
+    "marke": "Ferrari",
+    "reihe": "849 Testarossa",
+    "kbaName": "FERRARI 849 TESTAROSSA",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "ferrari-amalfi",
+    "klasse": "pkw",
+    "marke": "Ferrari",
+    "reihe": "Amalfi",
+    "kbaName": "FERRARI AMALFI",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -3824,7 +4725,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Bravo (1995-2001)",
+        "quelle": "Wikidata Q82094936, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-cinquecento",
@@ -3839,7 +4746,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Cinquecento I",
+        "baujahrVon": 1991,
+        "baujahrBis": 1993,
+        "quelle": "Wikidata Q133256802, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Cinquecento II",
+        "baujahrVon": 1993,
+        "baujahrBis": 1994,
+        "quelle": "Wikidata Q133256811, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-coupe",
@@ -3884,7 +4805,23 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Doblò Mk1",
+        "baujahrVon": 2000,
+        "baujahrBis": 2009,
+        "quelle": "Wikidata Q118236623, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Doblò Mk2",
+        "quelle": "Wikidata Q90670742, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Doblò Mk3",
+        "quelle": "Wikidata Q118236629, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-ducato",
@@ -3902,7 +4839,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Ducato (1. Generation)",
+        "quelle": "Wikidata Q110197291, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Ducato (2. Generation)",
+        "quelle": "Wikidata Q110197292, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Ducato (3. Generation)",
+        "quelle": "Wikidata Q110197294, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-fiorino",
@@ -3917,7 +4868,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Fiorino (2007)",
+        "quelle": "Wikidata Q1146709, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-freemont",
@@ -4001,7 +4958,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Palio I",
+        "baujahrVon": 1996,
+        "baujahrBis": 2010,
+        "quelle": "Wikidata Q133262035, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Palio II",
+        "baujahrVon": 2011,
+        "baujahrBis": 2017,
+        "quelle": "Wikidata Q10282058, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-panda",
@@ -4037,6 +5008,18 @@
     "sichtbar": true
   },
   {
+    "id": "fiat-qubo",
+    "klasse": "pkw",
+    "marke": "Fiat",
+    "reihe": "Qubo",
+    "kbaName": "FIAT QUBO",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "fiat-scudo",
     "klasse": "pkw",
     "marke": "Fiat",
@@ -4049,7 +5032,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Scudo I",
+        "quelle": "Wikidata Q118235373, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scudo II",
+        "quelle": "Wikidata Q118235396, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scudo III",
+        "quelle": "Wikidata Q118235426, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-sedici",
@@ -4079,7 +5076,27 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Seicento I",
+        "baujahrVon": 1998,
+        "baujahrBis": 2000,
+        "quelle": "Wikidata Q133257678, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Seicento II",
+        "baujahrVon": 2000,
+        "baujahrBis": 2005,
+        "quelle": "Wikidata Q133257707, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Seicento III",
+        "baujahrVon": 2005,
+        "baujahrBis": 2010,
+        "quelle": "Wikidata Q133257713, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "fiat-stilo",
@@ -4139,6 +5156,28 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Ulysse I",
+        "quelle": "Wikidata Q118236350, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Ulysse II",
+        "quelle": "Wikidata Q118236354, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
+  },
+  {
+    "id": "fisker-ocean",
+    "klasse": "pkw",
+    "marke": "Fisker",
+    "reihe": "Ocean",
+    "kbaName": "FISKER OCEAN",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
     "sichtbar": true
   },
   {
@@ -4168,6 +5207,24 @@
     "gehaeuse": "unbekannt",
     "leistungen": [],
     "sichtbar": true
+  },
+  {
+    "id": "ford-bronco",
+    "klasse": "pkw",
+    "marke": "Ford",
+    "reihe": "Bronco",
+    "kbaName": "FORD BRONCO",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Bronco (2020)",
+        "quelle": "Wikidata Q88893773, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-business",
@@ -4210,7 +5267,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Capri (2024)",
+        "quelle": "Wikidata Q126572368, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-cougar",
@@ -4240,7 +5303,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "EcoSport (2. Generation)",
+        "quelle": "Wikidata Q90702584, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-edge",
@@ -4255,7 +5324,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Edge (2. Generation)",
+        "quelle": "Wikidata Q90702580, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-escort",
@@ -4270,7 +5345,36 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Escort MK I",
+        "quelle": "Wikidata Q66204615, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Escort MK II",
+        "baujahrVon": 1974,
+        "quelle": "Wikidata Q66235180, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Escort MK III",
+        "baujahrVon": 1980,
+        "quelle": "Wikidata Q66422645, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Escort MK IV",
+        "baujahrVon": 1986,
+        "quelle": "Wikidata Q66627213, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Escort MK V",
+        "quelle": "Wikidata Q89541547, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Escort MK VI",
+        "quelle": "Wikidata Q98058132, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-explorer",
@@ -4303,7 +5407,41 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Fiesta Mk1",
+        "quelle": "Wikidata Q19481222, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fiesta Mk2",
+        "quelle": "Wikidata Q19481225, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fiesta ’89",
+        "baujahrVon": 1989,
+        "quelle": "Wikidata Q5467775, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fiesta ’96",
+        "baujahrVon": 1995,
+        "quelle": "Wikidata Q31837515, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fiesta ’02",
+        "baujahrVon": 2002,
+        "quelle": "Wikidata Q31837516, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fiesta ’09",
+        "baujahrVon": 2008,
+        "quelle": "Wikidata Q12063185, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fiesta ’18",
+        "quelle": "Wikidata Q31837520, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-focus",
@@ -4321,7 +5459,32 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Focus Mk I",
+        "quelle": "Wikidata Q5467780, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Focus '04",
+        "quelle": "Wikidata Q5467779, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Focus 2. Generation",
+        "baujahrVon": 2008,
+        "baujahrBis": 2011,
+        "quelle": "Wikidata Q5467778, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Focus (3. Generation)",
+        "quelle": "Wikidata Q4038895, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Focus (4. Generation)",
+        "baujahrVon": 2018,
+        "quelle": "Wikidata Q90020491, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-fusion",
@@ -4351,7 +5514,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Galaxy 3. Generation",
+        "quelle": "Wikidata Q123399555, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-granada",
@@ -4364,7 +5533,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Granada MK I",
+        "quelle": "Wikidata Q90923657, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Granada MK II",
+        "quelle": "Wikidata Q90020446, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-grand-c-max",
@@ -4394,7 +5573,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Ka Mk II",
+        "quelle": "Wikidata Q11859799, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-kuga",
@@ -4412,7 +5597,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Kuga (2. Generation)",
+        "quelle": "Wikidata Q90702597, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-maverick",
@@ -4442,7 +5633,33 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Mondeo 1. Generation",
+        "baujahrVon": 1993,
+        "baujahrBis": 1996,
+        "quelle": "Wikidata Q21243926, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mondeo mk 2",
+        "baujahrVon": 1996,
+        "baujahrBis": 2000,
+        "quelle": "Wikidata Q21243942, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mondeo 2. Generation",
+        "baujahrVon": 2001,
+        "baujahrBis": 2007,
+        "quelle": "Wikidata Q18355800, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mondeo 3. Generation",
+        "baujahrVon": 2007,
+        "baujahrBis": 2014,
+        "quelle": "Wikidata Q18390006, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-mustang",
@@ -4457,7 +5674,18 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Mustang I",
+        "baujahrVon": 1962,
+        "quelle": "Wikidata Q5467872, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mustang VII",
+        "quelle": "Wikidata Q113986865, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-mustang-mach-e",
@@ -4517,7 +5745,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "S-Max (2. Generation)",
+        "quelle": "Wikidata Q139601351, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-scorpio",
@@ -4545,7 +5779,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Sierra Mk1",
+        "quelle": "Wikidata Q90020485, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sierra Mk2",
+        "quelle": "Wikidata Q90924029, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-street-ka",
@@ -4571,7 +5815,37 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Taunus G93A",
+        "quelle": "Wikidata Q1436978, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Taunus P1",
+        "quelle": "Wikidata Q1436937, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Taunus P2",
+        "quelle": "Wikidata Q1436935, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Taunus P3",
+        "quelle": "Wikidata Q2736658, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Taunus P4",
+        "quelle": "Wikidata Q1436942, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Taunus P5",
+        "quelle": "Wikidata Q1436944, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Taunus P6",
+        "quelle": "Wikidata Q1436946, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-transit",
@@ -4592,7 +5866,19 @@
     "alias": [
       "Tourneo"
     ],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Transit Mk2",
+        "baujahrVon": 1977,
+        "baujahrBis": 1986,
+        "quelle": "Wikidata Q25461182, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Transit (2019)",
+        "quelle": "Wikidata Q131412915, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "ford-transit-connect",
@@ -4640,6 +5926,54 @@
     "sichtbar": true
   },
   {
+    "id": "geely-e2",
+    "klasse": "pkw",
+    "marke": "Geely",
+    "reihe": "E2",
+    "kbaName": "GEELY E2",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "geely-e5",
+    "klasse": "pkw",
+    "marke": "Geely",
+    "reihe": "E5",
+    "kbaName": "GEELY E5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "geely-monjaro",
+    "klasse": "pkw",
+    "marke": "Geely",
+    "reihe": "Monjaro",
+    "kbaName": "GEELY MONJARO",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "geely-starray",
+    "klasse": "pkw",
+    "marke": "Geely",
+    "reihe": "Starray",
+    "kbaName": "GEELY STARRAY",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "genesis-g80",
     "klasse": "pkw",
     "marke": "Genesis",
@@ -4650,7 +5984,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "G80 (RG3)",
+        "quelle": "Wikidata Q138771339, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "genesis-gv60",
@@ -4733,6 +6073,42 @@
     "sichtbar": true
   },
   {
+    "id": "gwm-ora-5",
+    "klasse": "pkw",
+    "marke": "GWM",
+    "reihe": "ORA 5",
+    "kbaName": "GWM ORA 5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "gwm-ora-07",
+    "klasse": "pkw",
+    "marke": "GWM",
+    "reihe": "ORA 07",
+    "kbaName": "GWM ORA 07",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "gwm-wey-03",
+    "klasse": "pkw",
+    "marke": "GWM",
+    "reihe": "WEY 03",
+    "kbaName": "GWM WEY 03",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "gwm-wey-05",
     "klasse": "pkw",
     "marke": "GWM",
@@ -4760,7 +6136,49 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Accord (1976)",
+        "quelle": "Wikidata Q91026638, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 1. Generation",
+        "quelle": "Wikidata Q1319709, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 2. Generation",
+        "quelle": "Wikidata Q1515648, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 3. Generation",
+        "quelle": "Wikidata Q1626467, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 4. Generation",
+        "quelle": "Wikidata Q1626468, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 5. Generation",
+        "quelle": "Wikidata Q1626472, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 6. Generation",
+        "quelle": "Wikidata Q1626473, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 9. Generation",
+        "quelle": "Wikidata Q27576500, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 10. Generation",
+        "quelle": "Wikidata Q55525531, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Accord 11. Generation",
+        "quelle": "Wikidata Q119522715, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "honda-civic",
@@ -4775,7 +6193,56 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Civic 1. Generation",
+        "quelle": "Wikidata Q844777, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 2. Generation",
+        "quelle": "Wikidata Q844774, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 3. Generation",
+        "quelle": "Wikidata Q844767, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 4. Generation",
+        "quelle": "Wikidata Q1268524, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 5. Generation",
+        "quelle": "Wikidata Q1518795, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 6. Generation",
+        "quelle": "Wikidata Q1626569, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 7. Generation",
+        "quelle": "Wikidata Q1519939, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 8. Generation",
+        "quelle": "Wikidata Q1506812, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 9. Generation",
+        "baujahrVon": 2011,
+        "baujahrBis": 2016,
+        "quelle": "Wikidata Q1626573, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 10. Generation",
+        "baujahrVon": 2015,
+        "quelle": "Wikidata Q27061986, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Civic 11. Generation",
+        "quelle": "Wikidata Q107002471, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "honda-cr-v",
@@ -4790,7 +6257,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "CR-V (3. Generation)",
+        "quelle": "Wikidata Q27279006, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "CR-V (4. Generation)",
+        "quelle": "Wikidata Q27247515, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "CR-V (5. Generation)",
+        "quelle": "Wikidata Q112702286, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "honda-cr-z",
@@ -4906,7 +6387,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Integra DC5",
+        "quelle": "Wikidata Q2140380, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "honda-jazz",
@@ -4964,7 +6451,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Prelude 1. Generation (SN)",
+        "quelle": "Wikidata Q100300546, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Prelude (6. Generation)",
+        "quelle": "Wikidata Q136677702, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "honda-s2000",
@@ -5120,6 +6617,18 @@
     "bestand": 892,
     "rang": 644,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "hyundai-g90",
+    "klasse": "pkw",
+    "marke": "Hyundai",
+    "reihe": "G90",
+    "kbaName": "HYUNDAI G90",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -5629,6 +7138,30 @@
     "sichtbar": true
   },
   {
+    "id": "jaecoo-5",
+    "klasse": "pkw",
+    "marke": "Jaecoo",
+    "reihe": "5",
+    "kbaName": "JAECOO 5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "jaecoo-7",
+    "klasse": "pkw",
+    "marke": "Jaecoo",
+    "reihe": "7",
+    "kbaName": "JAECOO 7",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "jaguar-e-pace",
     "klasse": "pkw",
     "marke": "Jaguar",
@@ -5774,7 +7307,43 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "XJ (XJ40)",
+        "quelle": "Wikidata Q2712946, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "XJ (X300)",
+        "quelle": "Wikidata Q1299383, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "XJ (X308)",
+        "quelle": "Wikidata Q1678516, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "XJ (X350)",
+        "quelle": "Wikidata Q1678522, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "XJ (X358)",
+        "quelle": "Wikidata Q59904932, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "XJ (X351)",
+        "baujahrVon": 2010,
+        "baujahrBis": 2019,
+        "quelle": "Wikidata Q1678526, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "XJ (Mark I)",
+        "quelle": "Wikidata Q14524056, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "XJ 13",
+        "quelle": "Wikidata Q1280758, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "jaguar-xk",
@@ -5789,7 +7358,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "XK (X100)",
+        "quelle": "Wikidata Q1658078, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "jeep-avenger",
@@ -5937,7 +7512,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Rexton (1. Generation)",
+        "quelle": "Wikidata Q120647391, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Rexton (2. Generation)",
+        "quelle": "Wikidata Q120647415, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "kgm-rodius",
@@ -6023,7 +7608,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Carnival (KA4)",
+        "quelle": "Wikidata Q135728097, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "kia-ceed",
@@ -6056,6 +7647,18 @@
     "sichtbar": true
   },
   {
+    "id": "kia-ev2",
+    "klasse": "pkw",
+    "marke": "Kia",
+    "reihe": "EV2",
+    "kbaName": "KIA EV2",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "kia-ev3",
     "klasse": "pkw",
     "marke": "Kia",
@@ -6078,6 +7681,18 @@
     "kbaName": "KIA MOTORS (ROK) / KIA MOTORS (SK): EV4",
     "bestand": 722,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "kia-ev5",
+    "klasse": "pkw",
+    "marke": "Kia",
+    "reihe": "EV5",
+    "kbaName": "KIA EV5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -6114,6 +7729,18 @@
     "sichtbar": true
   },
   {
+    "id": "kia-k4",
+    "klasse": "pkw",
+    "marke": "Kia",
+    "reihe": "K4",
+    "kbaName": "KIA K4",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "kia-magentis",
     "klasse": "pkw",
     "marke": "Kia",
@@ -6141,7 +7768,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Niro (SG2)",
+        "quelle": "Wikidata Q109735634, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "kia-opirus",
@@ -6209,6 +7842,18 @@
     "bestand": 63680,
     "rang": 162,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "kia-seltos",
+    "klasse": "pkw",
+    "marke": "Kia",
+    "reihe": "Seltos",
+    "kbaName": "KIA SELTOS",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -6397,7 +8042,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Niva 2016",
+        "quelle": "Wikidata Q90922799, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "lada-samara",
@@ -6541,7 +8192,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Ypsilon (L21)",
+        "quelle": "Wikidata Q124415369, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "land-rover-defender",
@@ -6616,7 +8273,15 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Range Rover (P38A)",
+        "baujahrVon": 1994,
+        "baujahrBis": 2001,
+        "quelle": "Wikidata Q7292685, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "land-rover-range-rover-evoque",
@@ -6658,6 +8323,30 @@
     "bestand": 8706,
     "rang": 370,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "leapmotor-b03x",
+    "klasse": "pkw",
+    "marke": "Leapmotor",
+    "reihe": "B03X",
+    "kbaName": "LEAPMOTOR B03X",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "leapmotor-b05",
+    "klasse": "pkw",
+    "marke": "Leapmotor",
+    "reihe": "B05",
+    "kbaName": "LEAPMOTOR B05",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -6762,7 +8451,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "IS (XE20)",
+        "quelle": "Wikidata Q6537926, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "IS (XE30)",
+        "quelle": "Wikidata Q21208921, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "lexus-lbx",
@@ -6787,6 +8486,18 @@
     "kbaName": "TOYOTA EUROPE (B): LEXUS LC500",
     "bestand": 360,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "lexus-lm",
+    "klasse": "pkw",
+    "marke": "Lexus",
+    "reihe": "LM",
+    "kbaName": "LEXUS LM",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -6844,7 +8555,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "NX (AZ20)",
+        "quelle": "Wikidata Q109043423, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "lexus-rc300h",
@@ -6911,7 +8628,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "SC 430 (UZZ40)",
+        "quelle": "Wikidata Q90570277, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "lexus-ux",
@@ -6923,6 +8646,18 @@
     "bestand": 5121,
     "rang": 430,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "lotus-eletre",
+    "klasse": "pkw",
+    "marke": "Lotus",
+    "reihe": "Eletre",
+    "kbaName": "LOTUS ELETRE",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -6944,6 +8679,18 @@
     "sichtbar": true
   },
   {
+    "id": "lotus-emeya",
+    "klasse": "pkw",
+    "marke": "Lotus",
+    "reihe": "Emeya",
+    "kbaName": "LOTUS EMEYA",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "lotus-emira",
     "klasse": "pkw",
     "marke": "Lotus",
@@ -6951,6 +8698,30 @@
     "kbaName": "LOTUS (UK): Emira Turbo,Emira / Emira V6 SE,Emira,Emira V",
     "bestand": 353,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "lucid-air",
+    "klasse": "pkw",
+    "marke": "Lucid",
+    "reihe": "Air",
+    "kbaName": "LUCID AIR",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "lucid-gravity",
+    "klasse": "pkw",
+    "marke": "Lucid",
+    "reihe": "Gravity",
+    "kbaName": "LUCID GRAVITY",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -6966,6 +8737,30 @@
     "bestand": 3153,
     "rang": 487,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "lynk-co-02",
+    "klasse": "pkw",
+    "marke": "Lynk & Co",
+    "reihe": "02",
+    "kbaName": "LYNK & CO 02",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "lynk-co-08",
+    "klasse": "pkw",
+    "marke": "Lynk & Co",
+    "reihe": "08",
+    "kbaName": "LYNK & CO 08",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -7085,7 +8880,33 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Quattroporte (2003)",
+        "quelle": "Wikidata Q3850762, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Quattroporte I",
+        "quelle": "Wikidata Q1907005, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Quattroporte II",
+        "quelle": "Wikidata Q1907016, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Quattroporte III",
+        "quelle": "Wikidata Q14912926, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Quattroporte IV",
+        "quelle": "Wikidata Q14912925, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Quattroporte VI",
+        "quelle": "Wikidata Q3850763, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "maserati-spyder",
@@ -7095,6 +8916,18 @@
     "kbaName": "MASERATI (I): SPYDER GT,-CAMBIOCORSA",
     "bestand": 358,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "maxus-deliver-7",
+    "klasse": "pkw",
+    "marke": "Maxus",
+    "reihe": "Deliver 7",
+    "kbaName": "MAXUS DELIVER 7",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -7228,6 +9061,18 @@
     "bestand": 141110,
     "rang": 86,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "mazda-cx-6",
+    "klasse": "pkw",
+    "marke": "Mazda",
+    "reihe": "CX-6",
+    "kbaName": "MAZDA CX-6",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -7485,7 +9330,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "W139",
+        "quelle": "Wikidata Q15487668, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W152",
+        "quelle": "Wikidata Q15487020, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-180",
@@ -7721,7 +9576,34 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 123",
+        "quelle": "Wikidata Q844176, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W110",
+        "quelle": "Wikidata Q565138, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W114",
+        "quelle": "Wikidata Q909527, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W120",
+        "quelle": "Wikidata Q564798, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W121",
+        "quelle": "Wikidata Q15393249, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W136",
+        "baujahrVon": 1936,
+        "quelle": "Wikidata Q43741, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-280",
@@ -7908,7 +9790,32 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 168",
+        "baujahrVon": 1997,
+        "baujahrBis": 2004,
+        "quelle": "Wikidata Q442752, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 169",
+        "baujahrVon": 2004,
+        "baujahrBis": 2012,
+        "quelle": "Wikidata Q1703678, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W176",
+        "baujahrVon": 2012,
+        "baujahrBis": 2018,
+        "quelle": "Wikidata Q1921363, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W177",
+        "baujahrVon": 2018,
+        "quelle": "Wikidata Q47543124, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-amg-eqe",
@@ -7964,7 +9871,26 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "W245",
+        "baujahrVon": 2005,
+        "baujahrBis": 2011,
+        "quelle": "Wikidata Q1921324, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W246",
+        "baujahrVon": 2011,
+        "baujahrBis": 2018,
+        "quelle": "Wikidata Q1921367, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W247",
+        "baujahrVon": 2018,
+        "quelle": "Wikidata Q56885004, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-c-klasse",
@@ -7982,7 +9908,32 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 202",
+        "quelle": "Wikidata Q691904, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 203",
+        "quelle": "Wikidata Q11344082, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 204",
+        "baujahrVon": 2007,
+        "quelle": "Wikidata Q2008468, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 205",
+        "baujahrVon": 2014,
+        "quelle": "Wikidata Q15312688, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 206",
+        "baujahrVon": 2021,
+        "quelle": "Wikidata Q105642743, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-citan",
@@ -7997,7 +9948,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "W415",
+        "quelle": "Wikidata Q110039905, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W420",
+        "quelle": "Wikidata Q110474929, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-cl-klasse",
@@ -8012,7 +9973,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 217",
+        "quelle": "Wikidata Q15730629, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C140",
+        "quelle": "Wikidata Q915837, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C215",
+        "quelle": "Wikidata Q1890875, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C216",
+        "quelle": "Wikidata Q1921211, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-cla-klasse",
@@ -8027,7 +10006,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 117",
+        "quelle": "Wikidata Q63323782, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 118",
+        "quelle": "Wikidata Q60536728, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C178",
+        "quelle": "Wikidata Q133327446, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-clc",
@@ -8103,7 +10096,63 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 124",
+        "baujahrVon": 1994,
+        "quelle": "Wikidata Q1511429, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 207",
+        "quelle": "Wikidata Q15427300, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 210",
+        "baujahrVon": 1995,
+        "baujahrBis": 2002,
+        "quelle": "Wikidata Q977429, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 211",
+        "baujahrVon": 2002,
+        "baujahrBis": 2009,
+        "quelle": "Wikidata Q1368464, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 213",
+        "baujahrVon": 2016,
+        "baujahrBis": 2023,
+        "quelle": "Wikidata Q20731986, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 214",
+        "baujahrVon": 2023,
+        "quelle": "Wikidata Q116869238, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 238",
+        "quelle": "Wikidata Q28016544, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "C124",
+        "quelle": "Wikidata Q91027376, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "V213",
+        "quelle": "Wikidata Q39074266, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W207",
+        "quelle": "Wikidata Q11344085, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W212",
+        "baujahrVon": 2009,
+        "baujahrBis": 2016,
+        "quelle": "Wikidata Q1478248, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-e-klasse-coupe",
@@ -8237,7 +10286,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "W460",
+        "quelle": "Wikidata Q32361673, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W461",
+        "quelle": "Wikidata Q56322375, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W463",
+        "quelle": "Wikidata Q32361672, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W464",
+        "quelle": "Wikidata Q47455211, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-gl-klasse-gls",
@@ -8252,7 +10319,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X166",
+        "quelle": "Wikidata Q1343719, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "X167",
+        "quelle": "Wikidata Q63248671, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-gla",
@@ -8267,7 +10344,14 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "H247",
+        "baujahrVon": 2019,
+        "quelle": "Wikidata Q78154512, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-glb",
@@ -8297,7 +10381,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X253",
+        "quelle": "Wikidata Q27962540, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "X254",
+        "quelle": "Wikidata Q112194089, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-l-300-reihe",
@@ -8383,7 +10477,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 251",
+        "quelle": "Wikidata Q4044016, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-s-klasse",
@@ -8398,7 +10498,38 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 116",
+        "quelle": "Wikidata Q642412, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 126",
+        "baujahrVon": 1979,
+        "quelle": "Wikidata Q81485, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 140",
+        "quelle": "Wikidata Q1057104, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 220",
+        "quelle": "Wikidata Q1755495, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 221",
+        "quelle": "Wikidata Q1546410, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 222",
+        "quelle": "Wikidata Q13222076, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 223",
+        "quelle": "Wikidata Q98834076, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-sl",
@@ -8461,7 +10592,30 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Sprinter (1995)",
+        "quelle": "Wikidata Q110291867, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sprinter (2000)",
+        "quelle": "Wikidata Q110291869, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sprinter (2006–2013)",
+        "quelle": "Wikidata Q110291946, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sprinter (2014)",
+        "baujahrVon": 2014,
+        "quelle": "Wikidata Q104530069, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sprinter (2018)",
+        "quelle": "Wikidata Q91027389, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-tour-spw",
@@ -8489,7 +10643,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Baureihe 447",
+        "quelle": "Wikidata Q15707845, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Baureihe 639",
+        "quelle": "Wikidata Q1145837, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "W638",
+        "quelle": "Wikidata Q1756653, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mercedes-benz-vaneo",
@@ -8552,6 +10720,24 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Vito (W447)",
+        "quelle": "Wikidata Q25461239, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
+  },
+  {
+    "id": "mercedes-benz-vl",
+    "klasse": "pkw",
+    "marke": "Mercedes-Benz",
+    "reihe": "VL",
+    "kbaName": "MERCEDES VL",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
     "sichtbar": true
   },
   {
@@ -8575,6 +10761,30 @@
     "kbaName": "SAIC (RC): MG HS",
     "bestand": 8816,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "mg-im5",
+    "klasse": "pkw",
+    "marke": "MG",
+    "reihe": "IM5",
+    "kbaName": "MG ROEWE IM5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "mg-im6",
+    "klasse": "pkw",
+    "marke": "MG",
+    "reihe": "IM6",
+    "kbaName": "MG ROEWE IM6",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -8710,6 +10920,30 @@
     "bestand": 4673,
     "rang": 445,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "mg-s6",
+    "klasse": "pkw",
+    "marke": "MG",
+    "reihe": "S6",
+    "kbaName": "MG ROEWE S6",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "mg-s9",
+    "klasse": "pkw",
+    "marke": "MG",
+    "reihe": "S9",
+    "kbaName": "MG ROEWE S9",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -8894,7 +11128,37 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Galant (2. Generation)",
+        "quelle": "Wikidata Q120638232, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Galant (3. Generation)",
+        "quelle": "Wikidata Q120638225, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Galant (4. Generation)",
+        "quelle": "Wikidata Q120638219, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Galant (5. Generation)",
+        "quelle": "Wikidata Q120637477, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Galant (6. Generation)",
+        "quelle": "Wikidata Q120637189, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Galant (9. Generation)",
+        "quelle": "Wikidata Q120637110, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Galant EA0",
+        "quelle": "Wikidata Q1589311, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mitsubishi-grandis",
@@ -8963,7 +11227,41 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Lancer (2017)",
+        "quelle": "Wikidata Q120645862, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Lancer (CJ0)",
+        "quelle": "Wikidata Q25638535, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Lancer II",
+        "quelle": "Wikidata Q25638530, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Lancer III",
+        "quelle": "Wikidata Q25638532, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Lancer IV",
+        "quelle": "Wikidata Q25638533, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Lancer V",
+        "quelle": "Wikidata Q25638531, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Lancer VI",
+        "quelle": "Wikidata Q25638534, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Lancer VII",
+        "quelle": "Wikidata Q25638537, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mitsubishi-mirage-space-star",
@@ -9008,7 +11306,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Pajero (5. Generation)",
+        "quelle": "Wikidata Q141501713, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "mitsubishi-pajero-pinin",
@@ -9076,6 +11380,54 @@
     "bestand": 1253,
     "rang": 609,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "nio-el6",
+    "klasse": "pkw",
+    "marke": "NIO",
+    "reihe": "EL6",
+    "kbaName": "NIO EL6",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "nio-es8",
+    "klasse": "pkw",
+    "marke": "NIO",
+    "reihe": "ES8",
+    "kbaName": "NIO ES8",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "nio-et5",
+    "klasse": "pkw",
+    "marke": "NIO",
+    "reihe": "ET5",
+    "kbaName": "NIO ET5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "nio-firefly",
+    "klasse": "pkw",
+    "marke": "NIO",
+    "reihe": "Firefly",
+    "kbaName": "NIO FIREFLY",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -9235,6 +11587,18 @@
     "sichtbar": true
   },
   {
+    "id": "nissan-interstar",
+    "klasse": "pkw",
+    "marke": "Nissan",
+    "reihe": "Interstar",
+    "kbaName": "NISSAN INTERSTAR",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "nissan-juke",
     "klasse": "pkw",
     "marke": "Nissan",
@@ -9262,7 +11626,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Leaf (1. Generation)",
+        "quelle": "Wikidata Q38278176, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "nissan-maxima",
@@ -9290,7 +11660,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Micra (K10)",
+        "quelle": "Wikidata Q131339943, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Micra (K11)",
+        "quelle": "Wikidata Q131339964, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Micra (K12)",
+        "quelle": "Wikidata Q120752349, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "nissan-murano",
@@ -9320,7 +11704,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Note (E11)",
+        "quelle": "Wikidata Q113648974, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Note (E12)",
+        "quelle": "Wikidata Q11509846, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Note (E13)",
+        "quelle": "Wikidata Q114566698, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "nissan-nv200",
@@ -9438,7 +11836,23 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Primera P10",
+        "quelle": "Wikidata Q1452346, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Primera P11",
+        "quelle": "Wikidata Q1993760, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Primera P12",
+        "baujahrVon": 2001,
+        "baujahrBis": 2007,
+        "quelle": "Wikidata Q1794866, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "nissan-pulsar",
@@ -9468,7 +11882,24 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Qashqai (J10)",
+        "quelle": "Wikidata Q116256985, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Qashqai J11",
+        "baujahrVon": 2013,
+        "baujahrBis": 2021,
+        "quelle": "Wikidata Q141966217, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Qashqai J12",
+        "baujahrVon": 2021,
+        "quelle": "Wikidata Q141966233, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "nissan-serena",
@@ -9507,7 +11938,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Terrano (2027)",
+        "quelle": "Wikidata Q142318095, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "nissan-tiida",
@@ -9522,7 +11959,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Tiida (C11)",
+        "quelle": "Wikidata Q119845666, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "nissan-townstar",
@@ -9549,6 +11992,37 @@
     "bestand": 58880,
     "rang": 171,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "X-Trail I",
+        "baujahrVon": 2000,
+        "quelle": "Wikidata Q126424490, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
+  },
+  {
+    "id": "omoda-5",
+    "klasse": "pkw",
+    "marke": "Omoda",
+    "reihe": "5",
+    "kbaName": "OMODA 5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "omoda-9",
+    "klasse": "pkw",
+    "marke": "Omoda",
+    "reihe": "9",
+    "kbaName": "OMODA 9",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -9677,7 +12151,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Ascona A",
+        "quelle": "Wikidata Q2025064, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Ascona B",
+        "quelle": "Wikidata Q14524484, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Ascona C",
+        "quelle": "Wikidata Q2025067, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-astra",
@@ -9695,7 +12183,34 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Astra F",
+        "quelle": "Wikidata Q898479, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Astra G",
+        "quelle": "Wikidata Q1333038, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Astra H",
+        "quelle": "Wikidata Q1777731, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Astra J",
+        "quelle": "Wikidata Q2068639, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Astra K",
+        "quelle": "Wikidata Q21387421, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Astra L",
+        "baujahrVon": 2021,
+        "quelle": "Wikidata Q108273102, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-calibra",
@@ -9771,7 +12286,44 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Corsa A",
+        "baujahrVon": 1982,
+        "baujahrBis": 1993,
+        "quelle": "Wikidata Q725321, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corsa B",
+        "baujahrVon": 1993,
+        "baujahrBis": 2000,
+        "quelle": "Wikidata Q1142757, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corsa C",
+        "baujahrVon": 2000,
+        "baujahrBis": 2006,
+        "quelle": "Wikidata Q2623139, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corsa D",
+        "baujahrVon": 2006,
+        "baujahrBis": 2014,
+        "quelle": "Wikidata Q840279, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corsa E",
+        "baujahrVon": 2014,
+        "baujahrBis": 2019,
+        "quelle": "Wikidata Q17433343, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corsa F",
+        "baujahrVon": 2019,
+        "quelle": "Wikidata Q64864080, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-crossland-x",
@@ -9862,7 +12414,20 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Insignia A",
+        "baujahrVon": 2008,
+        "baujahrBis": 2017,
+        "quelle": "Wikidata Q29561480, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Insignia B",
+        "baujahrVon": 2017,
+        "quelle": "Wikidata Q96638978, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-kadett",
@@ -9877,7 +12442,29 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Kadett A",
+        "quelle": "Wikidata Q1716828, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Kadett B",
+        "quelle": "Wikidata Q1508836, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Kadett C",
+        "quelle": "Wikidata Q1804278, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Kadett D",
+        "quelle": "Wikidata Q1752896, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Kadett E",
+        "quelle": "Wikidata Q2025180, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-kapitan-p-l",
@@ -9918,7 +12505,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Manta A",
+        "quelle": "Wikidata Q90926117, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Manta B",
+        "quelle": "Wikidata Q90997609, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-manta-a-l",
@@ -9972,7 +12569,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Meriva A",
+        "quelle": "Wikidata Q2025198, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Meriva B",
+        "quelle": "Wikidata Q2025195, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-mokka",
@@ -9990,7 +12597,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Mokka A",
+        "quelle": "Wikidata Q97730969, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mokka B",
+        "quelle": "Wikidata Q97705167, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-monza",
@@ -10018,7 +12635,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Movano A",
+        "quelle": "Wikidata Q118221168, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Movano B",
+        "quelle": "Wikidata Q118221212, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Movano C",
+        "quelle": "Wikidata Q118221219, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-mv6",
@@ -10072,7 +12703,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Omega A",
+        "quelle": "Wikidata Q2025217, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Omega B",
+        "quelle": "Wikidata Q1559112, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-record-d",
@@ -10236,7 +12877,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Vectra A",
+        "quelle": "Wikidata Q10788244, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Vectra B",
+        "baujahrVon": 1995,
+        "baujahrBis": 2002,
+        "quelle": "Wikidata Q10788208, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Vectra C",
+        "baujahrVon": 2002,
+        "baujahrBis": 2008,
+        "quelle": "Wikidata Q10788153, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-vivaro",
@@ -10251,7 +12910,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Vivaro A",
+        "quelle": "Wikidata Q118222725, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Vivaro B",
+        "quelle": "Wikidata Q118222790, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Vivaro C",
+        "quelle": "Wikidata Q118222826, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-zafira",
@@ -10266,7 +12939,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Zafira A",
+        "quelle": "Wikidata Q3882867, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Zafira B",
+        "quelle": "Wikidata Q3882868, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Zafira C",
+        "quelle": "Wikidata Q3882869, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "opel-zafira-life",
@@ -10431,7 +13118,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "308 II",
+        "quelle": "Wikidata Q3377742, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "308 III",
+        "quelle": "Wikidata Q97190015, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "peugeot-309",
@@ -10577,7 +13274,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "2008 I",
+        "quelle": "Wikidata Q71425148, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "2008 II",
+        "quelle": "Wikidata Q64901292, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "peugeot-3008",
@@ -10592,7 +13299,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "3008 B",
+        "quelle": "Wikidata Q25377650, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "3008 C",
+        "quelle": "Wikidata Q122167461, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "peugeot-4007",
@@ -10637,7 +13354,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "5008 II",
+        "quelle": "Wikidata Q28919318, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "peugeot-bipper",
@@ -10667,7 +13390,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Boxer (1. Generation)",
+        "quelle": "Wikidata Q118220453, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Boxer (2. Generation)",
+        "quelle": "Wikidata Q118220513, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "peugeot-expert",
@@ -10682,7 +13415,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Expert I",
+        "quelle": "Wikidata Q118235530, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Expert II",
+        "quelle": "Wikidata Q118235554, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Expert III",
+        "quelle": "Wikidata Q118235566, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "peugeot-ion",
@@ -10727,7 +13474,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Partner I",
+        "quelle": "Wikidata Q18589881, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Partner II",
+        "quelle": "Wikidata Q18589880, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Partner III",
+        "quelle": "Wikidata Q118238129, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "peugeot-rcz",
@@ -10775,6 +13536,18 @@
     "sichtbar": true
   },
   {
+    "id": "polestar-3",
+    "klasse": "pkw",
+    "marke": "Polestar",
+    "reihe": "3",
+    "kbaName": "POLESTAR 3",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "polestar-4",
     "klasse": "pkw",
     "marke": "Polestar",
@@ -10784,6 +13557,18 @@
     "bestand": 3017,
     "rang": 496,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "polestar-5",
+    "klasse": "pkw",
+    "marke": "Polestar",
+    "reihe": "5",
+    "kbaName": "POLESTAR 5",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -10992,7 +13777,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Cayenne (Typ E4)",
+        "quelle": "Wikidata Q138002323, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "porsche-cayman",
@@ -11007,7 +13798,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Cayman I",
+        "quelle": "Wikidata Q2104564, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Cayman II",
+        "quelle": "Wikidata Q2104566, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "porsche-macan",
@@ -11022,7 +13823,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Macan (Typ 95B)",
+        "quelle": "Wikidata Q124370229, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "porsche-panamera",
@@ -11139,7 +13946,20 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Captur I",
+        "baujahrVon": 2013,
+        "baujahrBis": 2019,
+        "quelle": "Wikidata Q71447868, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Captur II",
+        "baujahrVon": 2019,
+        "quelle": "Wikidata Q65147399, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-clio",
@@ -11157,7 +13977,39 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Clio I",
+        "baujahrVon": 1990,
+        "baujahrBis": 1999,
+        "quelle": "Wikidata Q3425018, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Clio II",
+        "baujahrVon": 1998,
+        "quelle": "Wikidata Q5114820, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Clio III",
+        "baujahrVon": 2005,
+        "quelle": "Wikidata Q2085581, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Clio IV",
+        "baujahrVon": 2012,
+        "quelle": "Wikidata Q3425021, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Clio V",
+        "baujahrVon": 2019,
+        "quelle": "Wikidata Q48756503, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Clio VI",
+        "quelle": "Wikidata Q131659037, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-espace",
@@ -11172,7 +14024,35 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Espace I",
+        "quelle": "Wikidata Q17651865, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Espace II",
+        "quelle": "Wikidata Q17651866, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Espace III",
+        "baujahrVon": 1996,
+        "baujahrBis": 2002,
+        "quelle": "Wikidata Q17651867, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Espace IV",
+        "quelle": "Wikidata Q18145995, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Espace V",
+        "quelle": "Wikidata Q18745152, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Espace VI",
+        "quelle": "Wikidata Q117319875, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-fluence",
@@ -11218,7 +14098,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Kangoo I",
+        "quelle": "Wikidata Q18589929, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Kangoo II",
+        "quelle": "Wikidata Q26208439, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Kangoo III",
+        "quelle": "Wikidata Q55599306, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-koleos",
@@ -11233,7 +14127,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Koleos I",
+        "quelle": "Wikidata Q55599307, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Koleos II",
+        "quelle": "Wikidata Q55599308, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-laguna",
@@ -11248,7 +14152,23 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Laguna I",
+        "quelle": "Wikidata Q16595566, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Laguna II",
+        "baujahrVon": 2001,
+        "baujahrBis": 2007,
+        "quelle": "Wikidata Q16595571, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Laguna III",
+        "quelle": "Wikidata Q16595574, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-master",
@@ -11263,7 +14183,27 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Master I",
+        "quelle": "Wikidata Q18589924, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Master II",
+        "baujahrVon": 1997,
+        "baujahrBis": 2010,
+        "quelle": "Wikidata Q18589921, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Master III",
+        "quelle": "Wikidata Q18589918, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Master IV",
+        "quelle": "Wikidata Q125416416, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-megane",
@@ -11281,7 +14221,26 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Mégane I",
+        "quelle": "Wikidata Q16595579, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mégane II",
+        "quelle": "Wikidata Q16595583, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mégane III",
+        "quelle": "Wikidata Q16595586, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Mégane IV",
+        "baujahrBis": 2024,
+        "quelle": "Wikidata Q20899924, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-modus",
@@ -11384,7 +14343,26 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Scénic I",
+        "quelle": "Wikidata Q16041093, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scénic II",
+        "quelle": "Wikidata Q3425081, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scénic III",
+        "quelle": "Wikidata Q2366830, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scénic IV",
+        "baujahrVon": 2016,
+        "quelle": "Wikidata Q29993764, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-symbioz",
@@ -11442,7 +14420,22 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Trafic I",
+        "quelle": "Wikidata Q16041198, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Trafic II",
+        "baujahrVon": 2000,
+        "quelle": "Wikidata Q109905284, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Trafic III",
+        "quelle": "Wikidata Q118221446, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "renault-twingo",
@@ -11497,6 +14490,30 @@
     "bestand": 79417,
     "rang": 139,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "rolls-royce-cullinan",
+    "klasse": "pkw",
+    "marke": "Rolls-Royce",
+    "reihe": "Cullinan",
+    "kbaName": "ROLLS ROYCE CULLINAN",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "rolls-royce-spectre",
+    "klasse": "pkw",
+    "marke": "Rolls-Royce",
+    "reihe": "Spectre",
+    "kbaName": "ROLLS ROYCE SPECTRE",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -11625,7 +14642,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Alhambra Mk1",
+        "quelle": "Wikidata Q90698882, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Alhambra Mk2",
+        "quelle": "Wikidata Q90698902, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "seat-altea",
@@ -11766,7 +14793,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Ibiza II",
+        "quelle": "Wikidata Q20926412, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Ibiza IV",
+        "quelle": "Wikidata Q28502474, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Ibiza V",
+        "quelle": "Wikidata Q28662965, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "seat-inca",
@@ -11797,7 +14838,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Leon I",
+        "quelle": "Wikidata Q15847025, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Leon II",
+        "quelle": "Wikidata Q15847026, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Leon III",
+        "quelle": "Wikidata Q15847027, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Leon IV",
+        "quelle": "Wikidata Q83901696, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "seat-marbella",
@@ -11822,6 +14881,18 @@
     "bestand": 67240,
     "rang": 149,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "seat-raval",
+    "klasse": "pkw",
+    "marke": "SEAT",
+    "reihe": "Raval",
+    "kbaName": "SEAT RAVAL",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -11885,7 +14956,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Toledo I",
+        "quelle": "Wikidata Q3476824, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Toledo II",
+        "quelle": "Wikidata Q3476819, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Toledo III",
+        "quelle": "Wikidata Q3476820, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Toledo IV",
+        "quelle": "Wikidata Q18412995, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "skoda-105",
@@ -11959,6 +15048,18 @@
     "sichtbar": true
   },
   {
+    "id": "skoda-epiq",
+    "klasse": "pkw",
+    "marke": "Škoda",
+    "reihe": "Epiq",
+    "kbaName": "SKODA EPIQ",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "skoda-fabia",
     "klasse": "pkw",
     "marke": "Škoda",
@@ -11974,7 +15075,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Fabia I",
+        "quelle": "Wikidata Q391966, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fabia II",
+        "quelle": "Wikidata Q391971, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fabia III",
+        "quelle": "Wikidata Q18410434, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fabia IV",
+        "quelle": "Wikidata Q106751466, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "skoda-felicia",
@@ -12037,7 +15156,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Kodiaq I",
+        "quelle": "Wikidata Q123566165, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Kodiaq II",
+        "quelle": "Wikidata Q123566168, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "skoda-octavia",
@@ -12052,6 +15181,42 @@
     "bestandsModell": "skoda/octavia",
     "baujahrVon": 1996,
     "baujahrQuelle": "Bestand: content/vehicles.json",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Octavia (1959)",
+        "baujahrVon": 1959,
+        "quelle": "Wikidata Q2439814, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Octavia I",
+        "quelle": "Wikidata Q392017, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Octavia II",
+        "baujahrVon": 2004,
+        "quelle": "Wikidata Q392018, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Octavia III",
+        "quelle": "Wikidata Q1609671, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Octavia IV",
+        "quelle": "Wikidata Q75030046, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
+  },
+  {
+    "id": "skoda-peaq",
+    "klasse": "pkw",
+    "marke": "Škoda",
+    "reihe": "Peaq",
+    "kbaName": "SKODA PEAQ",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -12131,7 +15296,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Superb I",
+        "quelle": "Wikidata Q392063, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Superb II",
+        "quelle": "Wikidata Q392067, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Superb III",
+        "quelle": "Wikidata Q19758190, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Superb IV",
+        "quelle": "Wikidata Q124037559, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "skoda-yeti",
@@ -12206,7 +15389,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Forfour (W453)",
+        "quelle": "Wikidata Q24195994, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "smart-fortwo",
@@ -12221,7 +15410,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Fortwo (W450)",
+        "quelle": "Wikidata Q3962967, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Fortwo (W451)",
+        "quelle": "Wikidata Q3962969, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "smart-roadster",
@@ -12264,7 +15463,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "BRZ (ZD8)",
+        "quelle": "Wikidata Q109045180, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "subaru-crosstrek",
@@ -12322,7 +15527,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Impreza (2007)",
+        "quelle": "Wikidata Q3976483, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "subaru-justy",
@@ -12352,7 +15563,37 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Legacy (1. Generation)",
+        "quelle": "Wikidata Q7630813, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Legacy (2. Generation)",
+        "quelle": "Wikidata Q7630814, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Legacy (3. Generation)",
+        "quelle": "Wikidata Q2037586, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Legacy (4. Generation)",
+        "quelle": "Wikidata Q4050299, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Legacy (5. Generation)",
+        "quelle": "Wikidata Q7630808, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Legacy (6. Generation)",
+        "quelle": "Wikidata Q18393087, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Legacy (7. Generation)",
+        "quelle": "Wikidata Q62568911, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "subaru-levorg",
@@ -12382,7 +15623,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Outback (5. Generation)",
+        "quelle": "Wikidata Q90920931, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Outback (6. Generation)",
+        "quelle": "Wikidata Q100152215, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "subaru-solterra",
@@ -12407,6 +15658,18 @@
     "bestand": 1485,
     "rang": 584,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "subaru-uncharted",
+    "klasse": "pkw",
+    "marke": "Subaru",
+    "reihe": "Uncharted",
+    "kbaName": "SUBARU UNCHARTED",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -12672,7 +15935,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Swift 2004",
+        "quelle": "Wikidata Q17371581, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "suzuki-sx4-classic",
@@ -12780,6 +16049,30 @@
     "sichtbar": true
   },
   {
+    "id": "togg-t10f",
+    "klasse": "pkw",
+    "marke": "Togg",
+    "reihe": "T10F",
+    "kbaName": "TOGG T10F",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "togg-t10x",
+    "klasse": "pkw",
+    "marke": "Togg",
+    "reihe": "T10X",
+    "kbaName": "TOGG T10X",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
     "id": "toyota-auris",
     "klasse": "pkw",
     "marke": "Toyota",
@@ -12852,7 +16145,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "C-HR (AX20)",
+        "quelle": "Wikidata Q124672626, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-camry",
@@ -12867,7 +16166,38 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Camry (XV10)",
+        "quelle": "Wikidata Q860065, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camry (XV20)",
+        "quelle": "Wikidata Q7830759, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camry (XV30)",
+        "quelle": "Wikidata Q7830761, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camry (XV40)",
+        "quelle": "Wikidata Q7830762, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camry (XV50)",
+        "baujahrVon": 2011,
+        "quelle": "Wikidata Q7830760, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camry (XV70)",
+        "quelle": "Wikidata Q104541218, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Camry (XV80)",
+        "quelle": "Wikidata Q125228953, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-carina",
@@ -12897,7 +16227,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Celica (T230)",
+        "quelle": "Wikidata Q90928181, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-corolla",
@@ -12915,7 +16251,69 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Corolla E10",
+        "baujahrVon": 1966,
+        "baujahrBis": 1970,
+        "quelle": "Wikidata Q2779557, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E20",
+        "baujahrVon": 1970,
+        "baujahrBis": 1978,
+        "quelle": "Wikidata Q3536055, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E30",
+        "baujahrVon": 1974,
+        "baujahrBis": 1981,
+        "quelle": "Wikidata Q3536057, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E70",
+        "baujahrVon": 1979,
+        "baujahrBis": 1987,
+        "quelle": "Wikidata Q3536058, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E80",
+        "baujahrVon": 1983,
+        "baujahrBis": 1987,
+        "quelle": "Wikidata Q3536061, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E90",
+        "quelle": "Wikidata Q1977620, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E100",
+        "baujahrVon": 1991,
+        "baujahrBis": 1998,
+        "quelle": "Wikidata Q1873250, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E110",
+        "quelle": "Wikidata Q921838, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla (E160)",
+        "quelle": "Wikidata Q14517244, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla (E210)",
+        "quelle": "Wikidata Q55533476, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla 11. Generation",
+        "quelle": "Wikidata Q97495845, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Corolla E140",
+        "quelle": "Wikidata Q3536054, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-corolla-verso",
@@ -13014,7 +16412,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Highlander (XU40)",
+        "quelle": "Wikidata Q97183332, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Highlander (XU70)",
+        "quelle": "Wikidata Q97183339, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-iq",
@@ -13057,7 +16465,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Mirai II",
+        "quelle": "Wikidata Q97368241, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-mr-2",
@@ -13128,7 +16542,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Prius (XW11)",
+        "quelle": "Wikidata Q91450545, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Prius (XW30)",
+        "quelle": "Wikidata Q7830858, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Prius (XW50)",
+        "quelle": "Wikidata Q56306224, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-prius-plus",
@@ -13158,7 +16586,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "ProAce I",
+        "quelle": "Wikidata Q118235648, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "ProAce II",
+        "quelle": "Wikidata Q118235651, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-rav4",
@@ -13206,7 +16644,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Supra (A70)",
+        "quelle": "Wikidata Q90925185, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-urban-cruiser",
@@ -13269,7 +16713,31 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Yaris (XP10)",
+        "baujahrVon": 1999,
+        "baujahrBis": 2006,
+        "quelle": "Wikidata Q106612214, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Yaris (XP9)",
+        "quelle": "Wikidata Q106612215, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Yaris (XP13)",
+        "quelle": "Wikidata Q110903182, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Yaris (XP150)",
+        "quelle": "Wikidata Q60740801, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Yaris (XP21, seit 2020)",
+        "quelle": "Wikidata Q106244191, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "toyota-yaris-verso",
@@ -13333,6 +16801,30 @@
     "kbaName": "SACHSENRING: TRABANT P 601L,LS,LL,LH,L",
     "bestand": 19167,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "vinfast-vf-6",
+    "klasse": "pkw",
+    "marke": "VinFast",
+    "reihe": "VF 6",
+    "kbaName": "VINFAST VF 6",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "vinfast-vf-8",
+    "klasse": "pkw",
+    "marke": "VinFast",
+    "reihe": "VF 8",
+    "kbaName": "VINFAST VF 8",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
@@ -13470,7 +16962,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Bora (2007)",
+        "quelle": "Wikidata Q12072925, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Bora (2018)",
+        "quelle": "Wikidata Q10392360, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-caddy",
@@ -13485,7 +16987,29 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Caddy (Typ 2K)",
+        "quelle": "Wikidata Q18510655, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Caddy (Typ 9KV)",
+        "quelle": "Wikidata Q18510648, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Caddy (Typ 9U)",
+        "quelle": "Wikidata Q18510651, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Caddy (Typ 14D)",
+        "quelle": "Wikidata Q18510639, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Caddy V",
+        "quelle": "Wikidata Q86727675, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-california",
@@ -13554,7 +17078,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Crafter (1. Generation)",
+        "quelle": "Wikidata Q109814587, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Crafter (2. Generation)",
+        "quelle": "Wikidata Q109814588, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-derby",
@@ -13615,7 +17149,56 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Golf I",
+        "baujahrVon": 1974,
+        "baujahrBis": 1983,
+        "quelle": "Wikidata Q1545536, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Golf II",
+        "baujahrVon": 1983,
+        "baujahrBis": 1992,
+        "quelle": "Wikidata Q1393500, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Golf III",
+        "baujahrVon": 1991,
+        "baujahrBis": 1997,
+        "quelle": "Wikidata Q1361914, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Golf IV",
+        "baujahrVon": 1997,
+        "baujahrBis": 2003,
+        "quelle": "Wikidata Q1419308, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Golf V",
+        "baujahrVon": 2003,
+        "baujahrBis": 2009,
+        "quelle": "Wikidata Q1428988, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Golf VI",
+        "baujahrVon": 2008,
+        "baujahrBis": 2012,
+        "quelle": "Wikidata Q1417956, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Golf VII",
+        "baujahrVon": 2012,
+        "baujahrBis": 2021,
+        "quelle": "Wikidata Q62362, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Golf VIII",
+        "baujahrVon": 2019,
+        "quelle": "Wikidata Q56403002, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-hochraumkombi",
@@ -13729,7 +17312,32 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Jetta I",
+        "quelle": "Wikidata Q2506811, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Jetta II",
+        "quelle": "Wikidata Q282455, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Jetta V",
+        "baujahrVon": 2005,
+        "baujahrBis": 2010,
+        "quelle": "Wikidata Q2506848, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Jetta VI",
+        "quelle": "Wikidata Q1537473, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Jetta VII",
+        "baujahrVon": 2018,
+        "quelle": "Wikidata Q56218637, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-k-70",
@@ -13768,7 +17376,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Karmann-Ghia Typ 34",
+        "quelle": "Wikidata Q2506839, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-lt",
@@ -13783,7 +17397,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "LT I",
+        "baujahrVon": 1975,
+        "baujahrBis": 1996,
+        "quelle": "Wikidata Q126057520, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "LT II",
+        "baujahrVon": 1996,
+        "baujahrBis": 2006,
+        "quelle": "Wikidata Q126057761, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-lupo",
@@ -13855,7 +17483,61 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Passat B1",
+        "baujahrVon": 1973,
+        "baujahrBis": 1980,
+        "quelle": "Wikidata Q1543320, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B2",
+        "baujahrVon": 1980,
+        "baujahrBis": 1988,
+        "quelle": "Wikidata Q30600, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B3",
+        "baujahrVon": 1988,
+        "baujahrBis": 1993,
+        "quelle": "Wikidata Q1784892, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B4",
+        "baujahrVon": 1993,
+        "baujahrBis": 1997,
+        "quelle": "Wikidata Q1785526, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B5",
+        "baujahrVon": 1996,
+        "baujahrBis": 2005,
+        "quelle": "Wikidata Q2007797, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B6",
+        "baujahrVon": 2005,
+        "baujahrBis": 2010,
+        "quelle": "Wikidata Q2007788, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B7",
+        "baujahrVon": 2010,
+        "baujahrBis": 2015,
+        "quelle": "Wikidata Q1140232, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B8",
+        "baujahrVon": 2014,
+        "baujahrBis": 2024,
+        "quelle": "Wikidata Q15305561, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Passat B9",
+        "quelle": "Wikidata Q122145519, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-phaeton",
@@ -13888,7 +17570,43 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Polo I",
+        "baujahrVon": 1975,
+        "baujahrBis": 1981,
+        "quelle": "Wikidata Q2712614, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Polo II",
+        "baujahrVon": 1981,
+        "baujahrBis": 1994,
+        "quelle": "Wikidata Q460634, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Polo III",
+        "baujahrVon": 1994,
+        "baujahrBis": 2009,
+        "quelle": "Wikidata Q500900, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Polo IV",
+        "baujahrVon": 2001,
+        "baujahrBis": 2009,
+        "quelle": "Wikidata Q1468621, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Polo V",
+        "baujahrVon": 2009,
+        "quelle": "Wikidata Q2063072, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Polo VI",
+        "baujahrVon": 2017,
+        "quelle": "Wikidata Q30349121, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-scirocco",
@@ -13903,7 +17621,25 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Scirocco GT24",
+        "quelle": "Wikidata Q1796873, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scirocco I",
+        "quelle": "Wikidata Q18029036, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scirocco II",
+        "quelle": "Wikidata Q18029037, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Scirocco III",
+        "quelle": "Wikidata Q18029039, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-sharan",
@@ -13918,7 +17654,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Sharan I",
+        "quelle": "Wikidata Q2506929, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Sharan II",
+        "quelle": "Wikidata Q2506933, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-t-cross",
@@ -13951,7 +17697,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "T-Roc I",
+        "quelle": "Wikidata Q135984189, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "T-Roc II",
+        "quelle": "Wikidata Q135984188, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-taigo",
@@ -13999,7 +17755,23 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Tiguan I",
+        "baujahrVon": 2007,
+        "baujahrBis": 2018,
+        "quelle": "Wikidata Q66723843, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Tiguan II",
+        "quelle": "Wikidata Q27903023, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Tiguan III",
+        "quelle": "Wikidata Q122382000, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-touareg",
@@ -14014,7 +17786,21 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Touareg I",
+        "quelle": "Wikidata Q2506940, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Touareg II",
+        "quelle": "Wikidata Q1278173, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Touareg III",
+        "quelle": "Wikidata Q55524893, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-touran",
@@ -14029,7 +17815,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Touran I",
+        "quelle": "Wikidata Q15229546, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Touran II",
+        "quelle": "Wikidata Q15229553, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-transporter",
@@ -14047,7 +17843,17 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "Transporter T4",
+        "quelle": "Wikidata Q3222834, CC0 1.0 (Abruf 5.12.2026)"
+      },
+      {
+        "bezeichnung": "Transporter T5",
+        "quelle": "Wikidata Q3565043, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volkswagen-typ-2",
@@ -14376,7 +18182,13 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true
+    "sichtbar": true,
+    "generationen": [
+      {
+        "bezeichnung": "XC70 (2025)",
+        "quelle": "Wikidata Q134405276, CC0 1.0 (Abruf 5.12.2026)"
+      }
+    ]
   },
   {
     "id": "volvo-xc90",
@@ -14444,6 +18256,90 @@
     "bestand": 1208,
     "rang": 612,
     "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "xpeng-l03",
+    "klasse": "pkw",
+    "marke": "XPeng",
+    "reihe": "L03",
+    "kbaName": "XPENG L03",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "xpeng-p7",
+    "klasse": "pkw",
+    "marke": "XPeng",
+    "reihe": "P7",
+    "kbaName": "XPENG P7",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "xpeng-x9",
+    "klasse": "pkw",
+    "marke": "XPeng",
+    "reihe": "X9",
+    "kbaName": "XPENG X9",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "zeekr-001",
+    "klasse": "pkw",
+    "marke": "Zeekr",
+    "reihe": "001",
+    "kbaName": "ZEEKR 001",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "zeekr-7gt",
+    "klasse": "pkw",
+    "marke": "Zeekr",
+    "reihe": "7GT",
+    "kbaName": "ZEEKR 7GT",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "zeekr-7x",
+    "klasse": "pkw",
+    "marke": "Zeekr",
+    "reihe": "7X",
+    "kbaName": "ZEEKR 7X",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
+    "klonbar": "unbekannt",
+    "gehaeuse": "unbekannt",
+    "leistungen": [],
+    "sichtbar": true
+  },
+  {
+    "id": "zeekr-x",
+    "klasse": "pkw",
+    "marke": "Zeekr",
+    "reihe": "X",
+    "kbaName": "ZEEKR X",
+    "quelle": "Quelle: Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0",
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
