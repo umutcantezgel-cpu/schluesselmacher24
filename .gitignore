@@ -64,3 +64,8 @@ dev_server.log
 # Bildschirmfotos aus Proben gehören nicht ins Repository (Größe); sie liegen im Arbeitsordner der Sitzung.
 _werkstatt/ausbau/protokolle/**/bilder/
 _werkstatt/ausbau/protokolle/**/*.png
+
+# Fusionslauf (AP-01, G13): Bildeingang, Rohdateien und Exportordner nie ins Repository
+/SM24-Bilder/
+Gemini_Generated_Image_*
+/_werkstatt/ausbau/bilder/eingang/
