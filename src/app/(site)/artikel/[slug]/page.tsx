@@ -16,20 +16,16 @@ import { getBauformen, getCollection, getFahrzeugkatalog, getKategorien, getSett
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { formatCents } from '@/lib/format';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
-import { PROCESS_LABELS } from '@/lib/navigation';
 import type { MediaImage, StandardArticle } from '@/lib/types';
+import { cn } from '@/lib/cn';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
-import { PageHeader } from '@/components/layout/page-header';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { PfeilLink } from '@/components/ui/pfeil-link';
+import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
+import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { Section, SectionHeading } from '@/components/layout/section';
-import { monoTeile } from '@/components/layout/summary-list';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { IconLieferung } from '@/components/visual/icons/lieferung';
-import { IconRueckgabe } from '@/components/visual/icons/rueckgabe';
-import { IconVersandPaket } from '@/components/visual/icons/versand-paket';
-import { IconWarenkorb } from '@/components/visual/icons/warenkorb';
 
 import {
   VERFUEGBARKEIT_LABEL,
@@ -44,25 +40,14 @@ import { GEHAEUSE_ANFRAGE_PFAD, TEILE_PFAD } from '../../autoschluessel/gehaeuse
 
 import { artikelVerfuegbarkeit, hatVarianten, startVariante, variantenOhneBild, varianteVerfuegbarkeit } from '@/lib/varianten';
 
-import { ArtikelGalerie, type GalerieFoto } from './artikel-galerie';
+import { WeiterLinks } from '../artikel-ansicht';
+import { ArtikelGalerie, FOTO_RAHMEN, HAUPTBILD_SIZES, type GalerieFoto } from './artikel-galerie';
 import { ArtikelKauf } from './artikel-kauf';
 import { ArtikelWahl } from './artikel-wahl';
 
 interface ArtikelSeiteProps {
   /** In Next.js 16 sind Routenparameter ein Promise. */
   params: Promise<{ slug: string }>;
-}
-
-/** Fach-Icon je Ziel der Weiterlesen-Liste; ohne eigenes Motiv der Warenkorb. */
-function WeiterIcon({ href }: { href: string }) {
-  switch (href) {
-    case '/rechtliches/versand-und-zahlung':
-      return <IconVersandPaket size={32} />;
-    case '/rechtliches/widerruf':
-      return <IconRueckgabe size={32} />;
-    default:
-      return <IconWarenkorb size={32} />;
-  }
 }
 
 /** Nach dem Build veröffentlichte Artikel werden beim ersten Aufruf erzeugt. */
@@ -183,17 +168,9 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
     ),
   ];
 
-  // Laufende Nummern der Abschnitte; fehlt ein Abschnitt, rücken die folgenden nach.
-  const reihe = [
-    'beschreibung',
-    ...(mitVarianten ? ['varianten'] : []),
-    ...(teilHinweise ? ['passung'] : []),
-    ...(eigenschaften.length > 0 ? ['eigenschaften'] : []),
-    ...(article.scope.trim() ? ['lieferumfang'] : []),
-    'versand',
-    'weiter',
-  ];
-  const nr = (abschnitt: string) => String(reihe.indexOf(abschnitt) + 1).padStart(2, '0');
+  // Verfügbarkeit und Lieferzeit direkt unter dem Kaufknopf; mit Varianten nennt die Kaufbox die gewählte Ausführung.
+  const lieferzeit = bestellbar && article.deliveryTime.trim() ? article.deliveryTime : undefined;
+  const hauptFoto = article.image.bild?.url ? article.image.bild : undefined;
 
   return (
     <>
@@ -207,142 +184,161 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
       />
       {produkt && <JsonLd data={produkt} />}
 
-      <PageHeader
-        eyebrow={
-          article.example
-            ? 'Beispielartikel'
-            : bestellbar
-              ? PROCESS_LABELS.direktkauf.label
-              : VERFUEGBARKEIT_LABEL[verfuegbarkeit]
-        }
-        title={article.name}
-        crumbs={crumbs}
-      >
-        {(article.example || article.tags.length > 0) && (
-          <div className="grid gap-4">
-            {article.example && (
-              <Alert tone="info" title="Beispielartikel, nicht bestellbar">
-                <p>
-                  Dieser Artikel zeigt nur, wie Artikel im Shop dargestellt werden. Preis und
-                  Angaben sind Beispielwerte. Sie können diesen Artikel nicht bestellen.
-                </p>
-              </Alert>
-            )}
-            {article.tags.length > 0 && (
-              <ul className="flex flex-wrap gap-2" aria-label="Schlagworte">
-                {article.tags.map((tag) => (
-                  <li key={tag}>
-                    <Badge tone="outline">{tag}</Badge>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </PageHeader>
+      <div className="shell pt-2">
+        <Breadcrumbs crumbs={crumbs} className="mb-2 lg:mb-4" />
+      </div>
 
-      <Section tight>
-        {/* Am Smartphone: Bild, Bestellung, Angaben. Ab Desktop steht die
-            Bestellung rechts neben Bild und Angaben. */}
+      <Section tight className="pt-4 lg:pt-6">
+        {/* Zwei Spalten ab 1024 px (Dokument 10, Abschnitt 5.0): Galerie links, Kaufspalte rechts und fest beim
+            Scrollen. Am Smartphone: Galerie, Kopfzeilen, Kaufbox, darunter die Abschnitte. */}
         <ArtikelWahl start={start?.id}>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-gutter">
-          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
-            <ArtikelGalerie
-              titel={article.name}
-              hauptbild={<ImagePlaceholder slot={article.image} sizes="(min-width: 1024px) 58vw, 100vw" />}
-              hauptVorschau={article.image}
-              fotos={fotos}
-            />
-          </div>
-
-          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-start">
-            {kaufbereich ? (
-              <ArtikelKauf
-                article={{
-                  id: article.id,
-                  name: article.name,
-                  priceCents: article.priceCents,
-                  bulkPrices: article.bulkPrices,
-                  maxQty: article.maxQty,
-                  shippingClass: article.shippingClass,
-                  example: article.example,
-                  ...(mitVarianten
-                    ? { merkmale: article.merkmale, varianten: variantenOhneBild(article.varianten) }
-                    : {}),
-                }}
-                weiterePfad={uebersicht.href}
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-10">
+            <div className="min-w-0">
+              <ArtikelGalerie
+                titel={article.name}
+                hauptbild={
+                  hauptFoto ? (
+                    <div className={FOTO_RAHMEN}>
+                      <Bildrahmen
+                        foto={{ ...hauptFoto, alt: hauptFoto.alt || article.name }}
+                        ratio="1/1"
+                        einpassen="contain"
+                        radius="keiner"
+                        className="bg-surface"
+                        sizes={HAUPTBILD_SIZES}
+                        lcp
+                      />
+                    </div>
+                  ) : (
+                    // Ohne Foto die ruhige Fläche 16:10, kein Kategorie- oder Ersatzbild (Abschnitt 5.1).
+                    <Bildrahmen ratio="16/10" sizes={HAUPTBILD_SIZES} />
+                  )
+                }
+                hauptVorschau={article.image}
+                fotos={fotos}
               />
-            ) : (
-              <VerfuegbarkeitHinweis
-                verfuegbarkeit={eigene}
-                was="Diesen Artikel"
-                anfrage={{ href: artikelAnfragePfad(article.name), label: 'Artikel anfragen' }}
-                uebersicht={uebersicht}
-              />
-            )}
-          </div>
-
-          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2">
-            <div className="border-t border-border pt-8">
-              <SectionHeading nummer={nr('beschreibung')} eyebrow="Artikel" title="Beschreibung" />
             </div>
-            <p className="prose-sm24 mt-4">{article.description}</p>
+
+            <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+              {hersteller && <p className="text-small font-medium text-foreground-muted">{hersteller}</p>}
+              <h1 className={cn('text-balance text-seitentitel font-bold text-foreground', hersteller && 'mt-1')}>
+                {article.name}
+              </h1>
+              {article.tags.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Schlagworte">
+                  {article.tags.slice(0, 3).map((tag) => (
+                    <li key={tag}>
+                      <Badge tone="neutral">{tag}</Badge>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {article.example && (
+                <Alert tone="info" title="Beispielartikel, nicht bestellbar" className="mt-4">
+                  <p>
+                    Dieser Artikel zeigt nur, wie Artikel im Shop dargestellt werden. Preis und
+                    Angaben sind Beispielwerte. Sie können diesen Artikel nicht bestellen.
+                  </p>
+                </Alert>
+              )}
+
+              <div className="mt-6">
+                {kaufbereich ? (
+                  <ArtikelKauf
+                    article={{
+                      id: article.id,
+                      name: article.name,
+                      priceCents: article.priceCents,
+                      bulkPrices: article.bulkPrices,
+                      maxQty: article.maxQty,
+                      shippingClass: article.shippingClass,
+                      example: article.example,
+                      ...(mitVarianten
+                        ? { merkmale: article.merkmale, varianten: variantenOhneBild(article.varianten) }
+                        : {}),
+                    }}
+                    weiterePfad={uebersicht.href}
+                    nachKnopf={
+                      mitVarianten ? undefined : (
+                        <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className="mt-3 justify-center" />
+                      )
+                    }
+                  />
+                ) : (
+                  <VerfuegbarkeitHinweis
+                    verfuegbarkeit={eigene}
+                    was="Diesen Artikel"
+                    anfrage={{ href: artikelAnfragePfad(article.name), label: 'Artikel anfragen' }}
+                    uebersicht={uebersicht}
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Abschnitte untereinander in einer Spalte bis 797 px, ohne Nummern und Reiter (Abschnitt 5.3). */}
+          <div className="mt-14 max-w-[797px] space-y-14">
+            <section aria-labelledby="beschreibung-titel">
+              <SectionHeading id="beschreibung-titel" title="Beschreibung" className="mb-4" />
+              <p className="prose-sm24">{article.description}</p>
+            </section>
 
             {mitVarianten && (
-              <div className="mt-12 border-t border-border pt-8">
-                <SectionHeading nummer={nr('varianten')} eyebrow="Ausführungen" title="Varianten und Preise" />
+              <section aria-labelledby="varianten-titel">
+                <SectionHeading id="varianten-titel" title="Varianten und Preise" className="mb-4" />
                 <VariantenTabelle article={article} />
-              </div>
+              </section>
             )}
 
             {teilHinweise && (
-              <div className="mt-12 border-t border-border pt-8">
-                <SectionHeading nummer={nr('passung')} eyebrow="Kompatibilität" title="Passt das Teil zu Ihrem Schlüssel?" />
-                <p className="prose-sm24 mt-4">{teilHinweise.kompatibilitaet}</p>
+              <section aria-labelledby="passung-titel">
+                <SectionHeading id="passung-titel" title="Passt das Teil zu Ihrem Schlüssel?" className="mb-4" />
+                <p className="prose-sm24">{teilHinweise.kompatibilitaet}</p>
                 <p className="prose-sm24 mt-4 font-semibold text-foreground">{teilHinweise.elektronik}</p>
                 {/* Die Klärung vor dem Kauf läuft über die Anfrage; der Kassenweg hat keinen Prüfschritt. */}
                 {teilHinweise.anfrage && (
-                  <p className="prose-sm24 mt-4">
-                    <Link href={GEHAEUSE_ANFRAGE_PFAD} className="font-semibold text-accent hover:underline">
+                  <p className="mt-4">
+                    <PfeilLink href={GEHAEUSE_ANFRAGE_PFAD} variante="sektion">
                       Zur Gehäuse-Anfrage mit Fahrzeug und Fotos
-                    </Link>
+                    </PfeilLink>
                   </p>
                 )}
-              </div>
+              </section>
             )}
 
             {eigenschaften.length > 0 && (
-              <div className="mt-12 border-t border-border pt-8">
-                <SectionHeading nummer={nr('eigenschaften')} eyebrow="Angaben" title="Eigenschaften" />
-                {/* Schriftfeld statt Tabelle: untereinander auch am Smartphone */}
-                <dl aria-label={`Eigenschaften von ${article.name}`} className="mt-6">
-                  {eigenschaften.map((eintrag, index) => (
-                    <div
-                      key={`${index}-${eintrag.name}`}
-                      className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4"
-                    >
-                      <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng sm:col-span-4">
-                        {eintrag.name}
-                      </dt>
-                      <dd className="text-body text-foreground sm:col-span-8">
-                        <EigenschaftWert wert={eintrag.value} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+              <section aria-labelledby="eigenschaften-titel">
+                <SectionHeading id="eigenschaften-titel" title="Eigenschaften" className="mb-4" />
+                {/* Zwei Spalten: Begriff und Wert, Zahlen mit Tabellenziffern (Abschnitt 5.3). */}
+                <table className="w-full border-collapse">
+                  <caption className="sr-only">Eigenschaften von {article.name}</caption>
+                  <tbody>
+                    {eigenschaften.map((eintrag, index) => (
+                      <tr key={`${index}-${eintrag.name}`} className="border-b border-border first:border-t">
+                        <th
+                          scope="row"
+                          className="w-2/5 py-3 pr-4 text-left align-top text-small font-semibold text-foreground"
+                        >
+                          {eintrag.name}
+                        </th>
+                        <td className="py-3 align-top text-body tabular-nums text-foreground">{eintrag.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
             )}
 
             {article.scope.trim() && (
-              <div className="mt-12 border-t border-border pt-8">
-                <SectionHeading nummer={nr('lieferumfang')} eyebrow="Umfang" title="Lieferumfang" />
-                <p className="prose-sm24 mt-4">{article.scope}</p>
-              </div>
+              <section aria-labelledby="lieferumfang-titel">
+                <SectionHeading id="lieferumfang-titel" title="Lieferumfang" className="mb-4" />
+                <p className="prose-sm24">{article.scope}</p>
+              </section>
             )}
 
-            <div className="mt-12 border-t border-border pt-8">
-              <SectionHeading nummer={nr('versand')} eyebrow="Lieferung" title="Versand" />
-              <p className="prose-sm24 mt-4">
+            <section aria-labelledby="versand-titel">
+              <SectionHeading id="versand-titel" title="Versand" className="mb-4" />
+              <p className="prose-sm24">
                 {bestellbar
                   ? 'Die Versandart wählen Sie im Warenkorb.'
                   : verfuegbarkeit === 'auf-anfrage'
@@ -351,26 +347,21 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                 {versandarten.length > 0 && ' Für diesen Artikel kommen folgende Versandarten in Frage:'}
               </p>
               {versandarten.length > 0 && (
-                /* Stückliste mit Haarlinien: Name und Betrag je Versandart, Betrag in Mono */
+                /* Name und Betrag je Versandart, Betrag mit Tabellenziffern */
                 <ul className="mt-4 border-t border-border">
                   {versandarten.map((option) => (
-                    <li key={option.id} className="flex items-start gap-4 border-b border-border py-4">
-                      <span className="shrink-0 text-accent">
-                        <IconLieferung size={24} />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-                          <span className="text-body font-semibold text-foreground">{option.label}</span>
-                          <span className="font-mono text-body tabular-nums text-foreground">
-                            {formatCents(option.priceCents)}
-                          </span>
+                    <li key={option.id} className="border-b border-border py-4">
+                      <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <span className="text-body font-semibold text-foreground">{option.label}</span>
+                        <span className="text-body font-semibold tabular-nums text-foreground">
+                          {formatCents(option.priceCents)}
                         </span>
-                        {option.description && (
-                          <span className="mt-1 block max-w-measure text-small text-foreground-muted">
-                            {option.description}
-                          </span>
-                        )}
                       </span>
+                      {option.description && (
+                        <span className="mt-1 block max-w-measure text-small text-foreground-muted">
+                          {option.description}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -378,71 +369,19 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
               <p className="prose-sm24 mt-4">
                 Liegen mehrere Artikel im Warenkorb, stehen die Versandarten zur Wahl, die zu allen
                 passen. Kosten, Zahlungswege und Bedingungen stehen unter{' '}
-                <Link
-                  href="/rechtliches/versand-und-zahlung"
-                  className="font-semibold text-accent hover:underline"
-                >
-                  Zahlung und Versand
-                </Link>
-                .
+                <Link href="/rechtliches/versand-und-zahlung">Zahlung und Versand</Link>.
               </p>
-            </div>
+            </section>
 
-            <GpsrAngaben info={article.gpsr} className="mt-12 border-t border-border pt-8" />
+            <GpsrAngaben info={article.gpsr} />
           </div>
-        </div>
         </ArtikelWahl>
       </Section>
 
       <Section tone="muted" tight labelledBy="weiter-titel">
-        <SectionHeading
-          id="weiter-titel"
-          nummer={nr('weiter')}
-          eyebrow="Weiter im Shop"
-          title="Passende Seiten zu diesem Artikel"
-        />
-
-        {/* Stückliste mit Fach-Icons: die ganze Zeile ist der Link */}
-        <ol className="mt-8 border-t border-border">
-          {links.map((link) => (
-            <li key={link.href} className="border-b border-border">
-              <Link
-                href={link.href}
-                className="group flex min-h-touch items-center gap-4 py-5 transition-colors duration-quick ease-standard sm:gap-6"
-              >
-                <span className="shrink-0 text-accent">
-                  <WeiterIcon href={link.href} />
-                </span>
-                <span className="min-w-0 flex-1 text-title-sm font-semibold text-foreground group-hover:text-accent">
-                  {link.label}
-                </span>
-                <GlyphPfeilRechts
-                  size={18}
-                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent"
-                />
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <SectionHeading id="weiter-titel" title="Weiter im Shop" />
+        <WeiterLinks links={links} />
       </Section>
-    </>
-  );
-}
-
-/** Wert einer Eigenschaft: reine Zahlen ganz in Mono, sonst Zahlen mit Einheit in Mono und Text in der Grundschrift (K-006). */
-function EigenschaftWert({ wert }: { wert: string }) {
-  if (/^[\d.,\s×x/–-]+$/.test(wert)) return <span className="font-mono tabular-nums">{wert}</span>;
-  return (
-    <>
-      {monoTeile(wert).map((teil, index) =>
-        teil.mono ? (
-          <span key={index} className="whitespace-nowrap font-mono tabular-nums">
-            {teil.text}
-          </span>
-        ) : (
-          teil.text
-        ),
-      )}
     </>
   );
 }
@@ -489,8 +428,8 @@ function VariantenTabelle({ article }: { article: StandardArticle }) {
                     {v.werte[index]}
                   </td>
                 ))}
-                {mitNummer && <td className="py-2 pr-4 font-mono tabular-nums text-foreground-muted">{v.artikelnummer ?? ''}</td>}
-                <td className="whitespace-nowrap py-2 pr-4 text-right font-mono tabular-nums text-foreground">
+                {mitNummer && <td className="py-2 pr-4 font-mono text-caption tabular-nums text-foreground-muted">{v.artikelnummer ?? ''}</td>}
+                <td className="whitespace-nowrap py-2 pr-4 text-right font-semibold tabular-nums text-foreground">
                   {v.priceCents > 0 ? formatCents(v.priceCents) : 'auf Anfrage'}
                 </td>
                 <td className="py-2 text-foreground-muted">{VERFUEGBARKEIT_LABEL[stand]}</td>

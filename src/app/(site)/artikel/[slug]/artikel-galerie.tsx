@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 
-import { FotoFlaeche, KompaktBild } from '@/components/ui/bild-flaeche';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { cn } from '@/lib/cn';
 import type { ImageSlot, MediaImage } from '@/lib/types';
 
@@ -27,6 +27,12 @@ export interface ArtikelGalerieProps {
 }
 
 const HAUPT = 'haupt';
+
+/** Rahmen um ein Produktfoto (Dokument 10, Abschnitt 5.1): weiße Fläche, Haarlinie, Innenrand, Foto eingepasst. */
+export const FOTO_RAHMEN = 'rounded-bild border border-border bg-surface p-4 sm:p-8';
+
+/** Anzeigebreiten des Hauptbilds: 584 px in der linken Spalte, darunter die volle Breite. */
+export const HAUPTBILD_SIZES = '(min-width: 1024px) 584px, 100vw';
 
 /**
  * Galerie der Artikelseite (B28-SHOP-01): Produktbild, weitere Fotos und Fotos der Varianten. Die Vorschauen
@@ -53,17 +59,24 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
   return (
     <div>
       {aktivFoto ? (
-        <FotoFlaeche
-          slot={{ motif: aktivFoto.bild.alt || titel, ratio: '1/1', bild: aktivFoto.bild }}
-          sizes="(min-width: 1024px) 58vw, 100vw"
-        />
+        <div className={FOTO_RAHMEN}>
+          <Bildrahmen
+            foto={{ ...aktivFoto.bild, alt: aktivFoto.bild.alt || titel }}
+            ratio="1/1"
+            einpassen="contain"
+            radius="keiner"
+            className="bg-surface"
+            sizes={HAUPTBILD_SIZES}
+          />
+        </div>
       ) : (
         hauptbild
       )}
 
       {eintraege.length > 1 && (
         <>
-          <ul className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5" aria-label={`Bilder zu ${titel}`}>
+          {/* Vorschaubilder 80 × 80 px, nur ab zwei Bildern; die gewählte mit 2 px Rand (Dokument 10, Abschnitt 5.1). */}
+          <ul className="mt-2 flex flex-wrap gap-2" aria-label={`Bilder zu ${titel}`}>
             {eintraege.map((eintrag, index) => {
               const gewaehlt = eintrag.schluessel === aktiv;
               const foto = fotos.find((f) => f.schluessel === eintrag.schluessel);
@@ -75,15 +88,17 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
                     aria-label={`Bild ${index + 1} von ${eintraege.length} zeigen: ${eintrag.alt}`}
                     onClick={() => setManuell({ schluessel: eintrag.schluessel, variante: wahl?.variantId })}
                     className={cn(
-                      'block w-full rounded-lg border p-0.5 transition-colors duration-quick',
+                      'block size-20 overflow-hidden rounded-feld bg-surface p-1 transition-colors duration-quick',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-                      gewaehlt ? 'border-accent ring-1 ring-accent' : 'border-border hover:border-border-strong',
+                      gewaehlt ? 'border-2 border-accent' : 'border border-border hover:border-border-strong',
                     )}
                   >
                     {foto ? (
-                      <FotoFlaeche slot={{ motif: eintrag.alt, ratio: '1/1', bild: foto.bild }} sizes="(min-width: 640px) 9rem, 25vw" />
+                      <Bildrahmen foto={{ ...foto.bild, alt: '' }} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
+                    ) : hauptVorschau.bild?.url ? (
+                      <Bildrahmen foto={{ ...hauptVorschau.bild, alt: '' }} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
                     ) : (
-                      <KompaktBild slot={{ ...hauptVorschau, ratio: '1/1' }} sizes="(min-width: 640px) 9rem, 25vw" />
+                      <Bildrahmen ratio="1/1" radius="keiner" sizes="80px" />
                     )}
                   </button>
                 </li>
