@@ -48,6 +48,7 @@ export const RESERVIERTE_NAMEN: readonly string[] = [
   'apple-icon',
   'assets',
   'datenschutz',
+  'datenschutzerklaerung',
   'favicon',
   'feed',
   'graphql',
@@ -80,6 +81,8 @@ export const RESERVIERTE_NAMEN: readonly string[] = [
   'vercel',
   'vorschau',
   'widerruf',
+  'widerrufsbelehrung',
+  'widerrufsrecht',
   'wp-admin',
   'wp-login',
 ];

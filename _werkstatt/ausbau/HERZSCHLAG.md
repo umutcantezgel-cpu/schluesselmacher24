@@ -1,7 +1,7 @@
 # HERZSCHLAG
-Zeit: 2026-12-05 19:58 MEZ
-Sitzung: 01WfGir8 (Sitzungsbranch claude/lucid-maxwell-yjlzn0)
-Zustand: FA-FAHRZEUGDB umgesetzt und geprüft (A-089). Daten: 87 Pkw-Marken, 1.077 Modellreihen, 602 Generationen (Wikidata, CC0), 15.358 Motorisierungsvarianten mit Typschlüssel (KBA FZ 2.2). Weg: Listen Marke → Modell → Generation → Baujahr → Motorisierung mit Suche nach Typschlüssel oder Leistung im Autoschlüssel-Assistenten und im Formular „Fahrzeug nicht gefunden“.
-Prüfung: Typprüfung und Lint grün, Unit 343 Dateien / 5712 Tests grün (vor den letzten Ergänzungen; danach betroffene 293 + 18 grün), Produktions-Build grün, Browser-Sichtprobe Desktop und Handy ohne Konsolenfehler (Fotos nur lokal in daten/proben).
-Offen: kein Livegang (G3); Übernahme auf main nur nach Anweisung des Nutzers. Generationen ohne Baujahr (483 von 602) bleiben ohne Jahr, weil die Quelle keins nennt (R4).
-Letzter grüner Commit: 1436de6
+Zeit: 2026-12-05 19:51 MEZ
+Sitzung: 5e517e4d
+Zustand: ZWEITER BUILD FERTIG. B3 erledigt (Sandbox-Webhook mit www und API-Version 2026-08-26.dahlia, PAYMENT_WEBHOOK_SECRET und PAYMENT_API_KEY um 18:23 und 18:29 ersetzt). Production-Deployment dpl_DS1yP63bPTwvVpR5qez1cJv6HwfM seit 18:34 MEZ auf allen Domains (Redeploy von main 5eb69ce: Migrationen ohne Änderung, Seed ohne Änderung, Build 2 min). Geprüft: Startseite, /admin/login und Impressum 200 mit noindex, Webhook lehnt unsignierte Anfragen mit 400 ab. Block C: C1 (Anmeldung über „Passwort vergessen“, Reset-Mail kam an; Übersicht, Vorgänge, Seitentexte, Einstellungen ohne Fehler; Shop › Artikel leer, richtig: echte Artikel liefert der Inhaber, Beispielartikel kommen nie in die Datenbank), C3 (SEED_ADMIN_PASSWORD gelöscht), C4 (Testmail gesendet; Anbindungen Zahlung, Mail, Dateiablage eingerichtet) und C6 (beide Crons 200) erledigt. Offen: C2 (Testbild des Nutzers), C5 (mit dem Inhaber); Stand 19:51: ein Zugang, Dateiablage leer, keine Vorgänge. Alter Sandbox-Webhook ohne www soll deaktiviert werden (Chrome). Stripe-Live-Konto nicht aktiviert (Inhaber). B1 (Postfach bei Zoho) verschoben. LG-01 (Kurzadressen, dd7ccbe) auf dem Arbeitsbranch, auf main nur mit ausdrücklichem Okay. Start für Kunden erst nach Freigabe des Inhabers.
+Etappe und Welle: Livegang, Einrichtung über Schnittstellen (nach A-088); Block C.
+Letzter grüner Commit: dd7ccbe (LG-01, Unit 5682); main = 5eb69ce (nur Anleitungen und Werkstatt, Schaufenster aktiv)
+ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
