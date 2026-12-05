@@ -35,7 +35,7 @@
 | 9 | Messhilfe | auf Fläche 8 | 104 | keine | statisch |
 | 10 | Direkt bestellen | `--background` | ≈ 420 | K07 | `getCodeLines()` |
 | 11 | Hersteller | `--background` | ≈ 300 | keine (E05 nur mit Freigabe) | `hersteller.json` |
-| 12 | Beratung und Kontakt | `--surface-ink` | ≈ 800 | B02 (später E02) | `settings.company`, Erreichbarkeit |
+| 12 | Beratung und Kontakt | `--surface-ink` | ≈ 800 | ohne Bild bis E02; B02 nur nach Freigabe (F-15-7) | `settings.company`, Erreichbarkeit |
 | 13 | Hausverwaltung, Gewerbe, Partner | `--background`, Kasten `--surface-muted` | ≈ 830 | B01 | `NAV_AREAS`, `PARTNER_SEKTION` |
 | 14 | Ratgeber | `--surface-muted` | ≈ 640 | R01 bis R04 | `getGuides()` |
 | 15 | Häufige Fragen | `--background` | ≈ 600 | keine | FAQ der Leistungsseiten |
@@ -58,7 +58,7 @@
 | Ziel | Telefonlink mit 44 px Trefferhöhe (Innenabstand, ohne die Leiste zu erhöhen) | 44 × 44 px |
 
 **Daten:** `erreichbarkeit(settings)` (`src/lib/erreichbarkeit.ts:15`); Telefon aus `kontakt(settings.company).telefon` (`src/lib/rechtliches/firma.ts:74`) mit `telefonLink()`. Ohne veröffentlichte Nummer entfällt der Link.
-**Text (Bestand, Wortlaut `content/settings.json:95-99`):** „24 Stunden erreichbar“ · „Notdienst rund um die Uhr“ · „Werkstatt und persönliche Beratung nach Terminvereinbarung“. Nie fest im Code, nie gekürzt (R9). Mobil stehen die Zeilen 2 und 3 im Menü und im Fuß (Dokument 11).
+**Text (Bestand, Wortlaut `content/settings.json:95-99`):** „24 Stunden erreichbar“ · „Notdienst rund um die Uhr“ · „Werkstatt und persönliche Beratung nach Terminvereinbarung“. Nie fest im Code, nie gekürzt (R9). Mobil stehen alle drei Zeilen im Menü (Dokument 11, Abschnitt 4) und im Fuß.
 
 ---
 
@@ -94,7 +94,7 @@
 Tablet 768 bis 1023 px: Desktopbild mit `object-position: right center`, Höhe ≈ 640 px (unsicher, am Bild prüfen).
 
 **Tokens:** Knopf `--primary`, Hover `--primary-hover`, `--radius-knopf`, auf der dunklen Fläche #AFD5FE mit dunkler Schrift, Fokus `--ring` (#86C5FA) mit 2 px Abstand. Keine Überlagerung, kein Verlauf (S3), keine Bewertungsbox; der Platz bleibt frei.
-**Bild (D-HERO):** H01 (Empfehlung), sonst H02 oder H03; `src/bilder/hero/sm24-h01-hero-haustuer-blaue-stunde.webp` und `…-mobil.webp`. Art Direction mit `getImageProps()` und `<picture>`: `<source media="(min-width: 768px)">` Desktopbild, `<img>` Mobilbild (Dokument 07, Abschnitt 6) (Next-Doku `node_modules/next/dist/docs/01-app/03-api-reference/02-components/image.md`, „Art direction“). `sizes="100vw"`. Nur dieses Bild mit `loading="eager"` und `fetchPriority="high"`; kein `priority`, kein `preload`. Alt-Text aus Dokument 17 mit „(KI-generiert)“. **Kontrast:** In der Textzone (Desktop x 116 bis 811, y 96 bis 519; mobil x 24 bis 366, y 56 bis etwa 430) kein Bildpunkt heller als etwa 118 von 255; sonst neu erzeugen, nicht abdunkeln (Dokument 17, MS-1). Verbindlich sind die Schwellen von MS-1 in Dokument 17 (Klärung K-05, Dokument 20: Mittelwert höchstens 45, kein Punkt über 110, höchstens 5 % der Punkte mit relativer Luminanz über 0,183). Mobil liegt die Textzone in der freien Fläche: STIL-H und alle Mobil-Prompts lassen die oberen 65 % frei, die Motivgruppe sitzt im untersten Drittel (Klärung K-04, Dokument 20; F-08-5 damit erledigt). Lead mobil bleibt höchstens drei Zeilen.
+**Bild (D-HERO):** H01 (Empfehlung), sonst H02 oder H03; `src/bilder/hero/sm24-h01-hero-haustuer-blaue-stunde.webp` und `…-mobil.webp`. Art Direction mit `getImageProps()` und `<picture>`: `<source media="(min-width: 768px)">` Desktopbild, `<img>` Mobilbild (Dokument 07, Abschnitt 6) (Next-Doku `node_modules/next/dist/docs/01-app/03-api-reference/02-components/image.md`, „Art direction“). `sizes="100vw"`. Nur dieses Bild mit `loading="eager"` und `fetchPriority="high"`; kein `priority`, kein `preload`. Alt-Text aus Dokument 17 mit „(KI-generiert)“. **Kontrast:** In der Textzone (Desktop x 116 bis 811, y 96 bis 519; mobil x 24 bis 366, y 56 bis etwa 440) gelten die Schwellen von MS-1; sonst neu erzeugen, nicht abdunkeln (Dokument 17). Verbindlich sind die Schwellen von MS-1 in Dokument 17 (Klärung K-05, Dokument 20: Mittelwert höchstens 45, kein Punkt über 110, höchstens 5 % der Punkte mit relativer Luminanz über 0,183). Mobil liegt die Textzone in der freien Fläche: STIL-H und alle Mobil-Prompts lassen die oberen 65 % frei, die Motivgruppe sitzt zwischen etwa 66 und 92 % der Bildhöhe (Klärungen K-04 und K-31, Dokument 20; F-08-5 damit erledigt). Lead mobil bleibt höchstens drei Zeilen.
 **Daten:** H1 und Lead aus `getPageContent('')`; Codeziel `codeZiel` (`page.tsx:131-132`, ohne Codeprodukte `CODE_ANFRAGE_PFAD`); `SpaetVorladen` mit `heroZiele()` bleibt (`page.tsx:103-105`).
 **Text:**
 - H1, Entwurf, Freigabe Inhaber: „Schlüssel und Autoschlüssel aus Wetzlar“. Passt zum Titel „Schlüsselwerkstatt in Wetzlar“ (`seo.json`) und trägt alle sechs Kacheln.
@@ -198,7 +198,7 @@ Ersetzt „Direkt kaufen“ mit Zeichnungsblättern (`page.tsx:332-393`) und „
 | KI-Hinweis | Etikett unten rechts im Bild (Dokument 05, 4.4) | gleich |
 
 **Spaltenzahl** (dieses Dokument entscheidet, Klärung K-30, Dokument 20; Dokument 12 übernimmt sie): drei kleine Karten à 387 px, mit freigegebenem C05 vier à 284 px.
-**Bilder:** C01 groß; C02, C03, C04 klein; C05 als vierte Karte erst mit freigegebenem Bild. `src/bilder/karten/`, 1600 × 1000. `sizes` groß `(min-width: 1024px) 503px, 100vw`, klein `(min-width: 1024px) 387px, 293px` (bei vier Karten `284px`).
+**Bilder:** C01 groß; C02, C03, C04 klein; C05 als vierte Karte erst mit freigegebenem Bild. `src/bilder/karten/`, 1600 × 1000. `sizes` groß `(min-width: 1024px) 503px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 48px)` (Dokument 11, Abschnitt 13; Klärung K-36), klein `(min-width: 1024px) 387px, 293px` (bei vier Karten `284px`).
 **Text:**
 - H2, Entwurf: „Selbst zusammenstellen und anfragen“. Unterzeile, Entwurf: „Zylinder bestellen Sie direkt. Für Schließanlage und Zutritt erhalten Sie nach der Prüfung ein Angebot.“
 - C01: Themenzeile „Schließanlagen“; H3, Entwurf: „Schließanlage planen“; Text (Bestand, `src/lib/navigation.ts:457`): „Sie erfassen Ihr Projekt, wir erstellen daraus ein Angebot.“; Pills (Bestand, `rubriken.json`, Rubrik `schliessanlage`, Zeilen 419 bis 434): Türen und Schlüssel planen · Schließplan prüfen · Bestellen oder Angebot · Fertigung; Knopf, Entwurf: „Schließanlage planen“ zu `/schliessanlagen/konfigurator`.
@@ -244,7 +244,7 @@ Statt des Karussells „Beliebte Produkte“ steht **eine Zylinder-Karte zum Kon
 | Text, Aktionen | Dunkles Band nach Dokument 07, Abschnitt 13; darunter E-Mail-Link, unterstrichen | untereinander, volle Breite |
 | Zusagen | `haken-kreis` in `--accent` der dunklen Fläche (#A8CFF7), Titel 17 px 700, Satz 15/22 `--foreground-muted` (#C5CFDB) | gleich |
 
-**Bild:** B02 (Werkbank, keine Personen), `src/bilder/baender/sm24-b02-band-beratung.webp`, `sizes="(min-width: 1024px) 695px, 100vw"`, Etikett mit dunklen Tokens. E02 ersetzt es nur mit Einwilligung; kein generiertes Teamfoto.
+**Bild:** zunächst keins. Das Band bleibt ohne Bild, bis E02 (echtes Foto, nur mit Einwilligung) vorliegt oder der Inhaber B02 (Beratungstisch, KI-generiert) freigibt (F-15-7, D-ECHTFOTOS). Mit B02: `src/bilder/baender/sm24-b02-band-beratung.webp`, `sizes` nach Dokument 11, Abschnitt 13 (Klärung K-36), Etikett nach Dokument 07, Abschnitt 19 (`--plakette`). Kein generiertes Teamfoto, keine Werkstattszene.
 **Daten:** `kontakt(settings.company)`: ohne Nummer entfällt „Anrufen“ und der Sekundärknopf wird Primärknopf; ohne E-Mail entfällt der Link. Keine Nummer, keine Adresse fest im Code.
 **Text:** H2, Entwurf: „Beratung und Kontakt“. Lead (Bestand, `VERTRAUENSBASIS`, `page.tsx:71-73`): „Hinter SCHLÜSSELMACHER24 steht die Schlüssel Schmiede in Wetzlar mit Werkstatt, fachlicher Beratung und eigener Fertigung.“ Primär (Bestand) „Anrufen“. Sekundär, Entwurf: „Anfrage stellen“ zu `/beratung`. E-Mail, Entwurf: „E-Mail schreiben“. Erreichbarkeit im Wortlaut wie Abschnitt 2. Zusagen (Bestand, `TRUST_POINTS`, `page.tsx:75-92`): „Fachbetrieb mit eigener Werkstatt“, „Erst prüfen, dann buchen“, „Stand selbst abrufen“, „Anzahlung zählt zum Preis“ mit ihren Sätzen (bisher unter „Warum bei uns“, `page.tsx:296`).
 
@@ -253,7 +253,7 @@ Statt des Karussells „Beliebte Produkte“ steht **eine Zylinder-Karte zum Kon
 ## 13. Hausverwaltung und Gewerbe, Partner
 
 **Kasten:** Desktop 1208 × ≈ 473, `--surface-muted`, Radius 16, `overflow: hidden`; Text links 609 px mit `padding: 48px` (H2, Lead, Hakenliste, Primär- und Sekundärknopf nebeneinander); Bild rechts 503 px volle Höhe (`cover`, `min-height: 380px`). Hakenliste 17/26 px, `haken-kreis` 22 px `--accent`, `padding-left: 34px`, Abstand 12, jeder Punkt ein Link. Mobil: Text `padding: 20px`, Knöpfe untereinander, Bild 342 × 228 unten.
-**Bild:** B01, 4:3, `sizes="(min-width: 1024px) 503px, 100vw"`, Etikett unten rechts.
+**Bild:** B01, 4:3, `sizes="(min-width: 1024px) 503px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 48px)"` (Dokument 11, Abschnitt 13; Klärung K-36), Etikett unten rechts.
 **Text:** H2, Entwurf: „Für Hausverwaltung und Gewerbe“. Lead (Bestand, `page.tsx:423`): „Für Schließanlagen, elektronische Zutrittslösungen und Sicherheitstechnik fragen wir Ihren Bedarf Schritt für Schritt ab. Am Ende steht eine Zusammenfassung. Daraus erstellen wir Ihr Angebot.“ Hakenliste: Bezeichnung und Ziel aus `NAV_AREAS` (Bestand) für `schliessanlagen`, `elektronische-zutrittsloesungen`, `sicherheitstechnik`, dazu, Entwurf: „Nachschlüssel mit Sicherungskarte“ zu `/schliessanlagen` und „Service vor Ort nach Termin“ zu `/service-und-termin/vor-ort`. Primär, Entwurf: „Projekt anfragen“ zu `/beratung`; Sekundär, Entwurf: „Schließanlagen ansehen“ zu `/schliessanlagen`.
 
 **Partnerleiste (FA-08-02):** 48 px unter dem Kasten, gleiche Sektion: 1208 px, Rand 1 px `--border`, Radius 16, `padding: 32px 40px`; links H2 28/34 px und Sätze 17 px, rechts Hakenliste mit `haken-kreis`, darunter Sekundärknopf und Textlink (nur ein Hauptknopf je Bildschirmhöhe). Mobil gestapelt. Texte unverändert aus `PARTNER_SEKTION` (`src/lib/partner/gewinnung.ts:275`); H2 „Autoschlüssel-Profi? Partner werden“ bleibt (`partner.test.tsx:79`). Es entfallen Kicker und Fach-Icon (`src/components/partner/partner-sektion.tsx:47`).
@@ -447,7 +447,7 @@ D-HUB, D-HERO, D-KACHELSTIL, D-FARBE, D-NAV und D-KATEGORIEN führt Dokument 02;
 - [ ] F01 bis F06, Pills, Eckdaten aus den Einstellungen, Nachweis sichtbar (Rote Linie R13)
 - [ ] C01 groß, C02 bis C04 klein, mobil Wischleiste mit Anschnitt und Namen; Messhilfe als Aussage
 - [ ] Direkt bestellen: eine Karte mit K07, ohne Preis
-- [ ] Hersteller als Schriftzug; Beratungsband mit B02, Kontakt nur aus den Einstellungen, Erreichbarkeit im Wortlaut; B01-Kasten und Partnerleiste mit Bestandstexten
+- [ ] Hersteller als Schriftzug; Beratungsband ohne Bild bis E02 oder Freigabe von B02, Kontakt nur aus den Einstellungen, Erreichbarkeit im Wortlaut; B01-Kasten und Partnerleiste mit Bestandstexten
 - [ ] Ratgeber R01 bis R04 ohne Nummern; FAQ wörtlich aus dem Bestand, keine `FAQPage`
 - [ ] Abschlusstext aus `intro`; Zahlarten nur aus `onlineZahlarten()`
 - [ ] Fuß ohne Profillinie und Mono, Inhalt und Widerrufsknopf unverändert

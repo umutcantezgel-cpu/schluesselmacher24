@@ -132,12 +132,12 @@ Ergebnis: Über hellen Bildstellen, also genau bei hellen Produkt- und Studiobil
 | Wortlaut | „KI generiert“ | **„KI-generiert“**; in Kaufwegen **„KI-generiert · Symbolbild“** (beides Entwurf, Freigabe Inhaber, Frage F-05-1) |
 | Technik | `::after` aus Datenattribut | **echtes HTML-Element** (`<span>`) im `<figure>` direkt nach dem Bild, serverseitig gerendert; nie ins Bild eingebrannt, nie nur `title` oder Tooltip |
 | Schrift | 12 px Mukta 400 | IBM Plex Sans, Stufe `--text-caption` (0,875 rem = **14 px**), Gewicht 500, Zeilenhöhe 20 px, normale Schreibung, keine Versalien |
-| Fläche | #FFFFFF bei 75 % Deckkraft | `--background` (#FFFFFF nach Dokument 06; heute #FAFBFD), **100 % deckend**, kein `opacity`, kein `backdrop-filter` (S3) |
-| Text | #424D57 bei 75 % | `--foreground` (heute #192133): 16,07:1 auf #FFFFFF, 15,52:1 auf #FAFBFD; unabhängig vom Foto, weil die Fläche deckt |
+| Fläche | #FFFFFF bei 75 % Deckkraft | `--plakette` (bleibt auch auf dunklen Flächen weiß), **100 % deckend**, kein `opacity`, kein `backdrop-filter` (S3); maßgeblich ist Dokument 07, Abschnitt 19 |
+| Text | #424D57 bei 75 % | `--surface-ink` (15,67:1 auf `--plakette`); unabhängig vom Foto, weil die Fläche deckt |
 | Innenabstand | 4/8 px | 4 px oben und unten, 8 px seitlich (0,25 rem / 0,5 rem); Höhe damit 28 px |
 | Breite | ≈ 72 px | ≈ 100 bis 110 px für „KI-generiert“, ≈ 190 bis 210 px für „KI-generiert · Symbolbild“ (**unsicher**, Schätzung; CODE misst am Gerät) |
-| Form | oben links 8 px | oben links `--radius-feld` (8 px); übrige Ecken 0; die Ecke unten rechts folgt dem Bildradius `--radius-bild` (12 px), weil der Bildrahmen `overflow: hidden` hat |
-| Position | unten rechts bündig | **unten rechts bündig** (`position:absolute; right:0; bottom:0; z-index:1`); Sonderfälle in 4.5 |
+| Form | oben links 8 px | alle Ecken `--radius-feld` (8 px), 8 px Abstand vom Bildrand (Dokument 07, Abschnitt 19) |
+| Position | unten rechts bündig | **unten rechts**, 8 px vom Rand (`position:absolute; z-index:1`); Sonderfälle in 4.5 |
 | Bedienung | – | `pointer-events: none`; das Etikett ist kein Bedienelement und fängt keinen Klick der umgebenden Karte ab |
 | Alt-Text | ohne KI-Hinweis | Alt-Text endet mit **„(KI-generiert)“**, in Kaufwegen mit **„(KI-generiert, Symbolbild)“**; den Zusatz hängt die Komponente an, nicht die Redaktion (4.6) |
 | Bildschirmleser | liest nichts | Das sichtbare Etikett trägt `aria-hidden="true"`, weil der Alt-Text dieselbe Information schon trägt; so hört niemand den Hinweis doppelt. Im HTML bleibt der Text für Menschen und Maschinen sichtbar (R1). |
@@ -147,7 +147,7 @@ Ergebnis: Über hellen Bildstellen, also genau bei hellen Produkt- und Studiobil
 
 **Ecken-Ordnung:** Badges und Schritt-Pills liegen nur oben links im Bild. Unten rechts gehört dem Etikett. So kollidiert nichts (Referenzanalyse vom 05.12.2026, nicht im Paket).
 
-**Dunkler Bühnenbereich:** Liegt ein Bild in einem Bereich mit der Klasse `.buehne` (`src/app/(site)/globals.css`, Zeile 228 ff.), wechseln dort `--background` und `--foreground` auf die dunklen Werte. Das Etikett folgt diesen Tokens und bleibt lesbar (Kontrast prüft `src/lib/visual/area-theme.test.ts`). Eigene Farbwerte für das Etikett gibt es nicht (S2).
+**Dunkler Bühnenbereich:** Auch auf `.buehne` und anderen dunklen Flächen bleibt das Etikett weiß (`--plakette`) mit Text `--surface-ink`; es gibt nur eine Gestaltung, festgelegt in Dokument 07, Abschnitt 19.
 
 ### 4.5 Sonderfälle
 

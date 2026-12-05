@@ -20,7 +20,7 @@
 **Stand:** 05.12.2026.
 **Grundlage:**
 - Referenzanalyse Pfeiffer & May, BKS, Burg-Wächter und Gräfe24 vom 05.12.2026, Teile zu Identität, Token-Vorschlägen und Synthese (Analyse vom 04./05.12.2026, nicht im Paket).
-- P&M-Analysepaket, erfasst am 04.12.2026 (nicht im Paket): README, `02-design-identitaet.md`, `05-komponenten-bibliothek.md`, `07-ux-analyse.md`, `08-umsetzungsleitfaden.md`, `tokens/tokens.css`, Bildausschnitte der Bausteine.
+- P&M-Analysepaket, erfasst am 04.12.2026 (nicht im Paket): Design-Identität, Komponentenbibliothek, UX-Analyse, Umsetzungsleitfaden, Token-Datei und Bildausschnitte der Bausteine.
 - SM24-Bestand, nur gelesen:
   - `src/app/(site)/globals.css`
   - `tailwind.config.ts`
@@ -40,7 +40,7 @@ Das Dokument bettet keine Aufnahme ein. Dateinamen stehen nur als Beleg; die Aus
 
   | Kennzeichen | Bedeutung |
   |---|---|
-  | **Paket** | Wert aus dem P&M-Analysepaket. Laut Paket stammt er aus CSS-Variablen und `getComputedStyle()` der Live-Seite, erfasst am 04.12.2026 (`02-design-identitaet.md`, Kopf). |
+  | **Paket** | Wert aus dem P&M-Analysepaket. Laut Paket stammt er aus CSS-Variablen und `getComputedStyle()` der Live-Seite, erfasst am 04.12.2026. |
   | **Rechnung** | eigene Kontrastrechnung nach WCAG 2.x |
   | **Bestand** | SM24 heute, mit Datei und Zeile |
   | **Vorschlag** | Ableitung für SM24; den endgültigen Wert setzt Dokument 06 |
@@ -435,7 +435,7 @@ Weitere Regeln:
 
 ## 10. Komponenten: Spezifikation und Übertrag
 
-Alle P&M-Werte stammen aus dem Paket (`05-komponenten-bibliothek.md`, Abschnitte 2.1 bis 2.24). Die Ausschnitte heißen wie im Paket. Je Baustein folgt die Zeile „Für SM24“.
+Alle P&M-Werte stammen aus der P&M-Analyse vom 04.12.2026 (nicht im Paket), Bausteine 2.1 bis 2.24. Je Baustein folgt die Zeile „Für SM24“.
 
 ### 10.1 Bereichskachel (`NavigationCard`)
 **P&M:**

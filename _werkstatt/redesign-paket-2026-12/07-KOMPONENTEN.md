@@ -26,7 +26,7 @@
 
 Ersetzt: neu (heute keine). Datei: `src/components/layout/topbar.tsx` (neu), in `src/app/(site)/layout.tsx` vor `SiteHeader`. Bild-IDs: keine.
 
-- **Anatomie:** `.flaeche-dunkel`-Leiste, darin `.shell` mit drei gleich breiten Feldern, getrennt durch 1-px-Linien `--border`. Feld 1: GlyphUhr und die Kernaussage. Feld 2: GlyphTelefon und Telefonlink. Feld 3: zweite Erreichbarkeitszeile. Alle Texte kommen aus `content/settings.json:95-99` (`reachability`) und `kontakt`, nie fest im Code (R9).
+- **Anatomie:** `.flaeche-dunkel`-Leiste, darin `.shell` mit drei gleich breiten Feldern, getrennt durch 1-px-Linien `--border`. Feld 1: GlyphUhr und „24 Stunden erreichbar“. Feld 2: GlyphTelefon und „Notdienst rund um die Uhr“ als Telefonlink. Feld 3: GlyphKalender und „Werkstatt und persönliche Beratung nach Terminvereinbarung“. Alle drei Zeilen stehen immer und ungekürzt da (wie Dokument 08, Abschnitt 2). Alle Texte kommen aus `content/settings.json:95-99` (`reachability`) und `kontakt`, nie fest im Code (R9).
 - **Maße:** Desktop 36 px hoch, Text 14 / 20 px, 600, Glyphe 16 px, Abstand Glyphe zu Text 8 px. Mobil 44 px hoch, damit der Telefonlink die Zielgröße 44 px erreicht (Klärung K-13, Dokument 20; Einzelheiten Dokument 11, Abschnitt 2), eine Zeile: Kernaussage links, Telefonlink rechts. Die beiden übrigen Zeilen stehen im Menü und im Fuß (Dokument 11).
 - **Tokens:** Grund `--background` der dunklen Fläche (#1A2338), Text `--foreground` (#F8FAFD, 15,01:1), Telefonlink `--accent` (#A8CFF7, 9,64:1), Trennlinien `--border`.
 - **Zustände:** Telefonlink Hover unterstrichen, Fokus Ring (#86C5FA). Ohne Nummer entfällt Feld 2.
@@ -66,7 +66,7 @@ Ersetzt: Megamenü und `MobilSchublade` in `site-header.tsx`, Bereichs-Icons im 
 - **Bewegung:** Einblenden 300 ms (`--dauer-base`), Keyframe `menue-ein` (Bestand); ruhig ohne.
 
 **Mobil**
-- **Anatomie:** eigener Vollbild-Dialog über den ganzen Bildschirm (`position: fixed; inset: 0`) mit eigener Kopfzeile („Menü“ als Dialogtitel, rechts „Menü schließen“) und der Suche darunter, weiß, Ränder 24 px (Klärung K-16, Dokument 20; Aufbau nach Dokument 11, Abschnitt 4). Akkordeon: Hauptpunkte 20 / 28 px, 600, `--foreground` (nicht Handlungsfarbe), Zeilen 56 px mit Trennlinie `--border`, rechts Aufklappknopf 44 × 44 px mit Glyphe `winkel-unten` (dreht sich 180°, 200 ms). Unterpunkte 17 / 26 px, 400, Zeilen 48 px, 16 px eingerückt. Am Ende die zwei Erreichbarkeitszeilen im Wortlaut der Einstellungen und ein Knopf „Anrufen“ (Kontur, volle Breite, 48 px).
+- **Anatomie:** eigener Vollbild-Dialog über den ganzen Bildschirm (`position: fixed; inset: 0`) mit eigener Kopfzeile („Menü“ als Dialogtitel, rechts „Menü schließen“) und der Suche darunter, weiß, Ränder 24 px (Klärung K-16, Dokument 20; Aufbau nach Dokument 11, Abschnitt 4). Akkordeon: Hauptpunkte 20 / 28 px, 600, `--foreground` (nicht Handlungsfarbe), Zeilen 56 px mit Trennlinie `--border`, rechts Aufklappknopf 44 × 44 px mit Glyphe `winkel-unten` (dreht sich 180°, 200 ms). Unterpunkte 17 / 26 px, 400, Zeilen 48 px, 16 px eingerückt. Am Ende die drei Erreichbarkeitszeilen im Wortlaut der Einstellungen (`content/settings.json:95-99`) und ein Knopf „Anrufen“ (Kontur, volle Breite, 48 px).
 - **Bewegung:** Einblenden 200 ms; ruhig ohne.
 
 **Zustände:** Einträge Hover: Desktop Spalte 1 Grund `--surface-muted` der dunklen Fläche, Spalten 2 und 3 Grund `--surface-muted`; Fokus: Ring; aktiv: wie „aktiver Eintrag“.
@@ -186,7 +186,7 @@ Ersetzt: `src/components/ui/badge.tsx` (Töne bleiben; `primary` entfällt zugun
 
 ## 13. Dunkles Band
 
-Ersetzt: `Section tone="ink"` und `Card variant="ink"` mit `.buehne` (`section.tsx`, `card.tsx`). Datei: `src/components/layout/band-dunkel.tsx` (neu). Bild-IDs: B02 (später E02, nur mit Einwilligung).
+Ersetzt: `Section tone="ink"` und `Card variant="ink"` mit `.buehne` (`section.tsx`, `card.tsx`). Datei: `src/components/layout/band-dunkel.tsx` (neu). Bild: E02 (echt, nur mit Einwilligung) oder B02 nach Freigabe (F-15-7); sonst ohne Bild.
 
 - **Anatomie:** `.flaeche-dunkel` in voller Breite; in `.shell` links Text (H2, Lead, Aktionszeile, Erreichbarkeit), rechts Bild.
 - **Maße:** Desktop Innenabstand 88 px oben, 64 px unten; Text 465 px, Bild 695 px (16:9, Radius `--radius-bild`), Abstand 48 px. H2 `text-headline`; Lead 32 px Abstand zur Aktionszeile. Mobil 48 / 48 px, gestapelt: Text, Knöpfe untereinander, Bild.
@@ -249,7 +249,7 @@ Ersetzt: neu. Datei: `src/components/ui/ki-hinweis.tsx` (neu), genutzt vom Bildr
 - **Form a, Etikett im Bild** (nur wenn das Bild mit mindestens 240 px Breite und mindestens 160 px Höhe dargestellt wird; Klärung K-09, Dokument 20): `position: absolute`, unten rechts, 8 px vom Rand; Grund `--plakette`, Text `--surface-ink` (15,67:1), 14 / 20 px, 500, Innenabstand 4 × 8 px, Radius `--radius-feld`, 100 % deckend, kein `opacity`, kein `backdrop-filter`.
 - **Form b, Textzeile** (alle kleineren Darstellungen, also unter 240 px Breite oder unter 160 px Höhe: Aufgaben-Kachel, Kategorie-Kachel, Fahrzeugklasse; echter Text): Zeile im Kachelfuß, 14 / 20 px, `--foreground-muted` (6,97:1 auf Weiß, 6,43:1 auf `--surface-muted`).
 - **Hero:** Etikett rechts in der Flucht von `.shell`, 128 px über der Unterkante (Desktop: 112 px Überlappung plus 16 px), mobil 72 px (56 plus 16), damit keine Kachel es verdeckt.
-- **Steuerung:** Feld `kiGeneriert` je Bild: für statische Bilder im Bildverzeichnis unter `src/bilder/` (Aufbau nach Dokument 17), für Payload-Medien als zusätzliches Feld mit JSON-Rückfall (G6). Ist `kiGeneriert` wahr, erscheinen Etikett oder Zeile und der Alt-Text endet mit „(KI-generiert)“.
+- **Steuerung:** Feld `kiGeneriert` je Bild: für statische Bilder im Bildverzeichnis unter `src/bilder/` (Aufbau nach Dokument 17), für Payload-Medien als zusätzliches Feld mit JSON-Rückfall (G6). Ist `kiGeneriert` wahr, erscheinen Etikett oder Zeile und der Alt-Text endet mit „(KI-generiert)“; in Kaufwegen (Feld `symbolbild`) mit „(KI-generiert, Symbolbild)“, das Etikett lautet dann „KI-generiert · Symbolbild“ (Klärung K-09). Dieser Abschnitt ist für die Gestaltung des Etiketts maßgeblich (Dokumente 05, 06, 08 verweisen hierher).
 - **Barrierefreiheit:** Der Alt-Text trägt die Kennzeichnung; das sichtbare Etikett ist `aria-hidden="true"`. Mindestschrift 14 px (`schriftstufen.test.ts`). Test `ki-hinweis.test.tsx`: Etikett und Alt-Endung bei `kiGeneriert`, keins bei Echtfoto, Schrift 14 px, Kontrast.
 
 ## 20. Bildrahmen mit Vorrang

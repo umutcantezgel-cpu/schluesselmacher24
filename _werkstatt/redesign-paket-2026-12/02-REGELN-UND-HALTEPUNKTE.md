@@ -76,7 +76,7 @@
 42. Keine erkennbaren Personen. Hände nur, wo der Bildauftrag in Dokument 14 oder 15 sie ausdrücklich vorsieht, am Handgelenk angeschnitten.
 43. Kein generiertes Bild als eigene Werkstatt, eigenes Team, eigenes Gebäude oder echter Kundenauftrag (R4). Szenen sind neutrale Anwendungsbilder.
 44. Konkrete Herstellermodelle nur als Echtfoto (E03, E04). KI-Bilder zeigen Produktgruppen; K19 bis K21 sind ausdrücklich Symbolbilder.
-45. Keine Bilder, die Öffnungs- oder Einbruchstechniken anleiten. L14 (Fahrzeugöffnung) zeigt nur das Werkzeug mit Lackschutz an der Tür, keine Handgriffe einer Technik. Keine lesbaren Schließanlagen-, Sicherungskarten- oder Schlüsselnummern; Prägungen sind bewusst unscharf (etwa L16, R05, R12).
+45. Keine Bilder, die Öffnungs- oder Einbruchstechniken anleiten. L14 (Fahrzeugöffnung) zeigt nur den Lackschutz an der geschlossenen Tür und einen geschlossenen Werkzeugkoffer; nichts steckt im Türspalt, keine Handgriffe einer Technik. Keine lesbaren Schließanlagen-, Sicherungskarten- oder Schlüsselnummern; Prägungen sind bewusst unscharf (etwa L16, R05, R12).
 46. Nur echtes Angebot (Dokument 12): keine Tresore, Briefkastenanlagen, Mülltonnenschlösser, Pfefferspray, keine Eigenmarke.
 47. Mechanisch plausibel: Schlüssel mit Reide, Schulter und Bart mit Einschnitten, der Bart passt zum Profil; Profilzylinder mit korrekter Form. Unplausibles ist Ausschuss.
 48. Jedes KI-Bild wird auf der Seite sichtbar als „KI-generiert“ gekennzeichnet; das setzt CODE nach Dokument 17 um, du prüfst es in P7.

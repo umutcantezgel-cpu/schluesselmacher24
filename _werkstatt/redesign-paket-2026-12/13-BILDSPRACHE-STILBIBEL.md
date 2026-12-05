@@ -46,7 +46,7 @@ Vier Bildwirkungen, je Familie eine:
 - Ein generiertes Bild zeigt Produkte, Szenen und Situationen. Es gibt sich nie als „unsere Werkstatt“, „unser Team“, „unser Gebäude“ oder „Kundenauftrag“ aus. Bildunterschriften und Alt-Texte sagen das auch nicht.
 - Werkstatt, Gebäude, Team und konkrete Markenprodukte kommen nur als echte Fotos (Abschnitt 2.8).
 - Keine erkennbaren Personen. Hände nur dort, wo die Bildliste sie verlangt (C03, C04, L29, L38, L54, R11, R13, B03), angeschnitten am Handgelenk. Bei den Smartphone-Motiven L17, R09 und R10 ist eine haltende Hand zulässig, wenn Dokument 15 sie im Bildauftrag nennt; ein schwebendes Telefon wäre ein Fehlbild.
-- Keine Szene, die nach Einbruch, Gewalt oder Angst aussieht (R9: keine Angstmache). Das Öffnungswerkzeug in L14 ist ein Werkstatt-Einsatz am Tag, kein nächtlicher Zugriff.
+- Keine Szene, die nach Einbruch, Gewalt oder Angst aussieht (R9: keine Angstmache). L14 zeigt nur Lackschutz an der geschlossenen Tür und einen geschlossenen Werkzeugkoffer am Tag; kein Werkzeug im Türspalt, kein nächtlicher Zugriff.
 
 ### 2.2 Kein Kopieren (Rote Linie R11)
 Stil, Licht, Format und Bildfüllung dürfen den Referenzen folgen; Motive nicht. Diese Motive der Referenzseiten werden **nicht** nachgestellt, und die SM24-Gegenstücke unterscheiden sich sichtbar:
@@ -57,7 +57,7 @@ Stil, Licht, Format und Bildfüllung dürfen den Referenzen folgen; Motive nicht
 | sicher24-Kachel: zwei lose Schlüssel, einer mit rotem Kopf | A02 | zwei flache Möbel- oder Briefkastenschlüssel **an einem kleinen Ring**, Akzent Orange oder Blau |
 | sicher24-Kachel: Doppelzylinder mit einem liegenden Schlüssel | A03 | Zylinder schräg von vorn, **zwei gleiche** Schlüssel davor |
 | sicher24-Kachel: Mehrfamilienhaus mit Schlüssel | A04 | Hausmodell mit einem **Ring aus vier** Zylinderschlüsseln |
-| sicher24-Szene: Grundriss mit Schlüsselbund mit farbigen Kappen und grünem Bleistift | C01 | Bauplan-Ausdruck mit Schlüsseln an **nummerierten Anhängern** (Ziffern unlesbar), schräge Draufsicht |
+| sicher24-Szene: Grundriss mit Schlüsselbund mit farbigen Kappen und grünem Bleistift | C01 | Bauplan-Ausdruck mit Schlüsseln an **leeren Anhängern** (ohne Ziffern und Schrift, F-15-2), schräge Draufsicht |
 | sicher24-Szene: Doppelzylinder mit Messschieber und rotem Bleistift | R03, R14 | Zollstock an der Haustürkante bzw. Lineal neben ausgebautem Zylinder; kein Messschieber |
 | sicher24-Szene: grauer Schlüsselschrank mit bunten Anhängern | B01 | Wandschrank aus Holz und Weiß, frontal, Anhänger hell und unleserlich |
 | Gräfe24-Hero: Hände setzen Zylinder ein, oranger Schraubendreher | L29 | Wohnungstür von außen im Treppenhaus, eigener Ausschnitt, Schraubendreher neutral, Klingelschild unkenntlich |
@@ -385,7 +385,7 @@ Photorealistic close-up product photo in its place of use. The main subject is c
 - **Hände** nur in L29 (Zylindertausch), L38 (Zollstock am Türfalz), L54 (Schlüssel in der Hand).
 - **Objektszenen** L22 bis L26 (Hotel, Rezeption, Klinik, Verwaltung, Gewerbe): menschenleer, ruhig, Tageslicht durch Fenster; keine Beschilderung mit Text.
 - **Fahrzeugszenen** L09, L14, L47 bis L51: Ausschnitt so eng, dass keine Marke erkennbar ist; kein Kennzeichen; Lackschutz bei L14 sichtbar.
-- Zuschnittreserve: Hauptmotiv in den mittleren 80 % der Breite und 90 % der Höhe, weil Kopfbilder mobil enger geschnitten werden (Dokument 09, 11).
+- Zuschnittreserve: Hauptmotiv in den mittleren 80 % der Breite und 90 % der Höhe, als Sicherheitsabstand; Kopfbilder behalten mobil ihr Format (Dokument 09, Klärung K-38).
 
 **Gut:** L27 Schwenkriegel greift ins Schließblech, Edelstahl scharf, Türfalz hell, Hintergrund weich. **Schlecht:** L03 Rohlingsregal mit Herstellernamen auf den Fächern; L36 Notausgang-Schild mit Text; L44 App-Oberfläche mit lesbaren Menüpunkten.
 
@@ -393,7 +393,7 @@ Photorealistic close-up product photo in its place of use. The main subject is c
 
 **Zweck und IDs:** C01 bis C06, Karten im Band „Konfiguratoren“ der Startseite und auf Übersichten; C01 ist die große Karte.
 **Format:** erzeugen 3:2; Endformat 16:10 (1600 × 1000 px). Der Zuschnitt von 3:2 auf 16:10 nimmt 6,25 % der Höhe weg; die große Karte schneidet 16:10 weiter auf ≈ 1,3:1 und behält dabei nur ≈ 81 % der Breite. **Hauptmotiv also in den mittleren 80 % der Breite und 90 % der Höhe.**
-**Besonderheiten:** C01 mit nummerierten Anhängern, Ziffern unlesbar (Abstand zu sicher24, Abschnitt 2.2). C03 und C04 mit Händen. C05 Briefkastenschloss mit Schlüssel, nie eine Briefkastenanlage. C06 Notizblock mit Haken, ohne Schrift.
+**Besonderheiten:** C01 mit leeren Anhängern (ohne Ziffern und Schrift, F-15-2) (Abstand zu sicher24, Abschnitt 2.2). C03 und C04 mit Händen. C05 Briefkastenschloss mit Schlüssel, nie eine Briefkastenanlage. C06 Notizblock mit Haken, ohne Schrift.
 **Gut:** C02 drei Profilzylinder in einer Reihe auf heller Eiche, davor ein gemeinsamer Schlüssel, Fensterlicht von links. **Schlecht:** C01 mit farbigen Kappen wie bei sicher24; Bauplan mit lesbaren Raumnamen.
 
 ### 4.8 R · Ratgeber und Tutorials
@@ -408,8 +408,8 @@ Photorealistic close-up product photo in its place of use. The main subject is c
 **Zweck und IDs:** B01 Band „Für Hausverwaltung und Gewerbe“ (Startseite), B02 Band „Beratung“ ohne Teamfoto, B03 Kopf `/partner-werden`, B04 Kopf `/service-und-termin`, B05 Fehlerseite.
 **Referenz:** sicher24 Geschäftskunden-Kasten mit Bild rechts (Motiv grauer Schlüsselschrank) und Burg-Wächter Bild-Text-Wechsel mit großem Foto (Foto 530 × 530 px). Dokument 05 übernimmt den Bild-Text-Wechsel ohne versetzte dunkle Fläche.
 **Format:** B01 4:3, B02 bis B05 16:9; Endformat gleich dem erzeugten Format, Zuschnitt auf der Seite nach Dokument 08 (B01, B02) und Dokument 09 (B03 bis B05), Einzelheiten in Dokument 12, Anhang A (Klärung K-22).
-**Besonderheiten:** B01 Holz-und-Weiß-Wandschrank frontal, Anhänger unleserlich. B02 Werkbank mit unscharfer Rohlingswand, **ohne Personen**, ohne Firmenschild (R4: kein „unsere Werkstatt“). B03 nur Hände. B05 viel Weißraum, ein einzelner Schlüssel, Motiv klein und ruhig.
-**Schlecht:** B02 mit Mitarbeitenden oder Schild über der Werkbank; B04 Werkzeugtasche mit Herstellerlogo; Treppenhaus mit Namensschildern.
+**Besonderheiten:** B01 Holz-und-Weiß-Wandschrank frontal, Anhänger unleserlich. B02 heller Beratungstisch mit Schlüsseln, Profilzylinder und Notizbuch, **ohne Personen**, ohne Werkbank, Rohlingswand und Firmenschild (R4: kein „unsere Werkstatt“); auf der Seite nur nach Freigabe (F-15-7). B03 nur Hände. B05 viel Weißraum, ein einzelner Schlüssel, Motiv klein und ruhig.
+**Schlecht:** B02 mit Mitarbeitenden, Werkbank, Rohlingswand oder Schild; B04 Werkzeugtasche mit Herstellerlogo; Treppenhaus mit Namensschildern.
 
 ---
 
@@ -473,7 +473,7 @@ Ergebnis ins Bildprotokoll (Spalten nach Dokument 16): K.-o.-Kürzel oder Q-Punk
 | K4 | Markenähnlichkeit: Fahrzeug erinnert an Marke oder Modell; Produkt trägt typische Merkmale eines Herstellers | Markenähnlichkeits-Probe (Abschnitt 4.4) | F, L mit Fahrzeugen, alle Produkte |
 | K5 | Wasserzeichen, Signet, Stempel, Rahmen, Generator-Zeichen, Signatur | Ecken und Ränder bei 100 % | alle |
 | K6 | Artefakte an Händen: falsche Fingerzahl, verschmolzene Finger, verdrehte Gelenke, Hand ohne Arm, Ringe, Tätowierungen | 100-%-Ansicht | Bilder mit Händen |
-| K7 | Falsches Format: Seitenverhältnis weicht mehr als 1 % ab, oder Bild kleiner als die Mindestgröße der Familie (A 704 × 704 px; übrige nach Dokument 17) | Pixelmaße ablesen | alle |
+| K7 | Falsches Format: Seitenverhältnis weicht mehr als 1 % ab (1 bis 2 % nur bei einem von CODE bestätigten Raster, Klärung K-06), oder Bild kleiner als die Mindestgröße der Familie (A 704 × 704 px; übrige nach Dokument 17) | Pixelmaße ablesen | alle |
 | K8 | Motiv nicht an der vorgeschriebenen Stelle: bei A, K, F, L, C, R, B nicht mittig bzw. nicht in der Zuschnittreserve; beim Hero nicht im rechten Drittel (Desktop) bzw. nicht zwischen etwa 66 und 92 % der Bildhöhe (mobil, Klärung K-31), oder Objekte in der Textzone | Zuschnittprobe | alle |
 | K9 | Motiv außerhalb des SM24-Angebots oder falsches Produkt (Tresor, Briefkastenanlage, Mülltonnenschloss) | Abgleich mit Dokument 12 | alle |
 | K10 | Nachgestelltes Referenzmotiv | Abstandsprobe (Abschnitt 2.2) | alle |

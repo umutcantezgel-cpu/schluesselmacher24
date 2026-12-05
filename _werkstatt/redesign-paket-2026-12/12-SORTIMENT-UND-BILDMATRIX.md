@@ -55,7 +55,7 @@ Spalte „Bilder“: Kopf = Kopfbild der Seite; Kachel = Bild in Startseiten- od
 | 22 | Schließtechnik und Zubehör als Artikel | `/artikel/kategorie/*` | Kasse (heute Anfrage) | Kacheln K10 bis K13 | Artikelbilder später echt |
 | 23 | Sicherheitstechnik (7 Bereiche) | `/sicherheitstechnik`, `/[slug]` | Beratung | Inhalt L28 · Kachel K14 · Leistungen L40 bis L46 · Karte C06 | |
 | 24 | Service vor Ort nach Termin | `/service-und-termin/vor-ort` | Anfrage | Kopf L29 · Band B04 | Region laut Einstellung; keine erkennbare Wohnung |
-| 25 | Allgemeine Anfrage | `/beratung` | Beratung | Band B02 | |
+| 25 | Allgemeine Anfrage | `/beratung` | Beratung | Band ohne Bild (B02 nur nach Freigabe, F-15-7) | |
 | 26 | Onlineshop-Standardartikel | `/artikel` | Kasse | keine generierten | Alle 8 heute Muster (`example: true`); nur echte Produktfotos |
 | 27 | Partnerprogramm | `/partner-werden` und 4 Unterseiten | Bewerbung | Kopf B03 | |
 | 28 | Ratgeber (8) und Tutorials (10) | `/ratgeber/*`, `/tutorials/*` | Verweis | R01 bis R18 | Tutorial-Schrittfotos bleiben Sache des Inhabers (G-45) |
@@ -115,7 +115,7 @@ F01 Pkw · F02 Motorrad · F03 Roller · F04 E-Scooter · F05 Seniorenmobil · F
 | Eigenmarke des Wettbewerbers | keine Eigenmarke | nichts übernehmen |
 | Bewertungs-Widgets, Siegel, Sternezahl | keine belegten Bewertungen | weglassen (R5) |
 | Zahlungs-Logos über die echten Zahlarten hinaus | nur echte Zahlarten aus der Kasse | nur die angebotenen nennen |
-| Teamfoto in der Beratung | kein freigegebenes Teamfoto | Band B02 ohne Personen; Teamfoto nur echt (E02) |
+| Teamfoto in der Beratung | kein freigegebenes Teamfoto | Band ohne Bild bis E02; B02 (Beratungstisch) nur nach Freigabe (F-15-7); Teamfoto nur echt (E02) |
 
 **Unsicher, Rückfrage an den Inhaber (F-12-2):** Hebelzylinder (nur als Code-Serie denkbar), elektrische Türöffner (allenfalls Zutritt), Panzerriegel und Schließbleche (passen zu Türzusatzschlössern und Mehrfachverriegelungen, sind aber keine Artikel), Fenstergriffe und Schlüsselsafe (nur Musterartikel). Bis zur Antwort entsteht dafür keine Kachel. Die Leistungsseiten L42 und L43 zeigen diese Dinge nur als Teil einer Beratungsleistung.
 
@@ -297,7 +297,7 @@ Maßgeblich für Titel und Untertitel der Kacheln sind Abschnitt 3.1 und Dokumen
 | L11 | 2 | Neuer Autoschlüssel auf Werkbank neben einem Dokument ohne lesbaren Text | 4:3 | `autoschluessel-schluesselverlust` |
 | L12 | 2 | Smart Key neben Diagnosegerät beim Anlernen | 4:3 | `autoschluessel-smart-key` |
 | L13 | 2 | Smart Key mit herausgezogenem Notschlüssel | 3:2 | `autoschluessel-smart-key-notschluessel` |
-| L14 | 2 | Öffnungswerkzeug an Fahrertür mit Lackschutz, kein Kennzeichen | 4:3 | `autoschluessel-fahrzeugoeffnung` |
+| L14 | 2 | Lackschutz an geschlossener Fahrertür, geschlossener Werkzeugkoffer daneben, nichts im Türspalt, kein Kennzeichen | 4:3 | `autoschluessel-fahrzeugoeffnung` |
 | L15 | 2 | Mechanischer Fahrzeugschlüssel neben aufgeklapptem Schlüsselkopf mit Transponder | 4:3 | `vorlage-transponder` |
 | L16 | 1 | Makro: Schlüsselkopf mit eingeprägtem Code, Prägung bewusst unscharf und unlesbar, daneben kleiner Möbelschlüssel | 16:9 | Kopf `/schluessel-nach-code` |
 | L17 | 1 | Drei Hausschlüssel auf hellem Tisch, Smartphone fotografiert sie von oben | 16:9 | Kopf `/schluessel-nach-vorlage` |
@@ -342,7 +342,7 @@ Maßgeblich für Titel und Untertitel der Kacheln sind Abschnitt 3.1 und Dokumen
 ### C · Konfiguratoren und Werkzeuge (Startseite Band „Konfiguratoren“, wie sicher24)
 | ID | P | Motiv | Gen | Ziel |
 |---|---|---|---|---|
-| C01 | 1 | Bauplan-Ausdruck einer Wohnanlage, darauf Schlüssel mit nummerierten Anhängern und Bleistift (anders als bei sicher24: Anhänger statt farbiger Kappen, Draufsicht schräg) | 3:2 | `/schliessanlagen/konfigurator` (große Karte) |
+| C01 | 1 | Bauplan-Ausdruck einer Wohnanlage, darauf Schlüssel mit leeren Anhängern (ohne Ziffern und Schrift, F-15-2) und Bleistift (anders als bei sicher24: Anhänger statt farbiger Kappen, Draufsicht schräg) | 3:2 | `/schliessanlagen/konfigurator` (große Karte) |
 | C02 | 1 | Drei Profilzylinder in einer Reihe, davor gemeinsamer Schlüssel, Werkbank Holz | 3:2 | `/gleichschliessende-zylinder/konfigurator` |
 | C03 | 1 | Hand hält Transponderkarte an Wandleser neben Glastür (nur Hand) | 3:2 | `/elektronische-zutrittsloesungen/konfigurator` |
 | C04 | 1 | Smartphone fotografiert Autoschlüssel auf Tisch (nur Hände) | 3:2 | `/autoschluessel/anfrage` |
@@ -374,8 +374,8 @@ Maßgeblich für Titel und Untertitel der Kacheln sind Abschnitt 3.1 und Dokumen
 ### B · Bänder und Abschnittsbilder
 | ID | P | Motiv | Gen | Ziel | Endformat und Zuschnitt (Dokument 08, 09) |
 |---|---|---|---|---|---|
-| B01 | 1 | Offener Schlüsselschrank mit beschrifteten (unleserlichen) Anhängern – anders als sicher24: Wandschrank aus Holz/Weiß, Frontalansicht | 4:3 | Startseite Band „Für Hausverwaltung und Gewerbe“ | 4:3; im Kasten rechts 503 px breit, `cover` auf volle Kastenhöhe (mindestens 380 px), mobil 342 × 228 unter dem Text (Dokument 08, Abschnitt 13) |
-| B02 | 1 | Werkbank mit Schlüsselrohlingen-Wand im Hintergrund, unscharf, keine Personen | 16:9 | Startseite Band „Beratung“ (ohne Teamfoto) | 16:9; 695 × 391, mobil 342 × 192 (Dokument 08, Abschnitt 12) |
+| B01 | 1 | Offener Schlüsselschrank mit leeren Anhängern (ohne Ziffern und Schrift, F-15-2) – anders als sicher24: Wandschrank aus Holz/Weiß, Frontalansicht | 4:3 | Startseite Band „Für Hausverwaltung und Gewerbe“ | 4:3; im Kasten rechts 503 px breit, `cover` auf volle Kastenhöhe (mindestens 380 px), mobil 342 × 228 unter dem Text (Dokument 08, Abschnitt 13) |
+| B02 | 1 | Heller Beratungstisch mit Schlüsseln, Profilzylinder und Notizbuch, keine Personen, keine Werkbank, keine Rohlingswand; nur nach Freigabe (F-15-7) | 16:9 | Startseite Band „Beratung“ (ohne Teamfoto) | 16:9; 695 × 391, mobil 342 × 192 (Dokument 08, Abschnitt 12) |
 | B03 | 2 | Werkbank mit Programmiergerät und Autoschlüsseln, nur Hände | 16:9 | `/partner-werden` Kopf | 16:9; Kopfbild 503 × 283, mobil 342 × 192 (Dokument 09, Abschnitte 2.3 und 3.13) |
 | B04 | 2 | Werkzeugtasche vor Wohnungstür im Treppenhaus | 16:9 | `/service-und-termin` Kopf | 16:9; Kopfbild 503 × 283, mobil 342 × 192 (Dokument 09, Abschnitte 2.3 und 3.13) |
 | B05 | 3 | Einzelner Schlüssel auf hellem Grund, viel Weißraum | 16:9 | Fehlerseite/404 | 16:9; Kopfbild 503 × 283, mobil 342 × 192 (Dokument 09, Abschnitte 2.3 und 3.16) |

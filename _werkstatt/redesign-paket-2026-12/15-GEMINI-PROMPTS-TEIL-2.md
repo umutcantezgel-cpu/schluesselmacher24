@@ -67,11 +67,11 @@ Fällt ein Bild durch einen K.-o.-Punkt (Dokument 13, Abschnitt 6.2) oder einen 
 2. **Keine Schrift und keine Marken (K1, K4):** keine Buchstaben, Ziffern, Pseudo-Schrift, Logos, Embleme, Prägungen, Typenschilder, Warnaufkleber, Kennzeichen, Hausnummern, Klingel-, Namens- oder Raumschilder. Besonders prüfen: Displays, Formulare und Dokumente, Platinen und Knopfzellen, Schlüsselköpfe, Maschinengehäuse, Werkzeuggriffe, Lenkrad, Türen und Wände. Fund heißt neu erzeugen, nie wegretuschieren.
 3. **Keine Menschen (K3):** keine Personen, Gesichter, Silhouetten oder Spiegelungen, auch nicht unscharf im Hintergrund. Hände gibt es in diesem Dokument nur in L29, L38, L54, C03, C04, R09, R10, R11, R13 und B03 (F-15-1; K6: fünf Finger, natürliche Gelenke, am Handgelenk angeschnitten, keine Ringe, keine Tätowierungen).
 4. **Mechanik plausibel (K2):** Schlüssel mit Reide, Schulter und Bart, Einschnitte sauber; Profilzylinder mit europäischem Umriss, Schlüsselkanal und Schließbart; nichts doppelt, nichts schwebt.
-5. **Nichts Anleitendes, nichts Bedrohliches (K13):** Kein Bild zeigt den Ablauf einer Öffnung oder eines Einbruchs. L14 zeigt ein angelegtes Werkzeug mit Lackschutz bei Tag, keinen Ablauf. Kopieren und Fräsen (L06, L10) sind Werkstattarbeit, keine Öffnungstechnik.
+5. **Nichts Anleitendes, nichts Bedrohliches (K.-o. K13):** Kein Bild zeigt den Ablauf einer Öffnung oder eines Einbruchs. L14 zeigt nur den Lackschutz an der geschlossenen Tür und einen geschlossenen Werkzeugkoffer bei Tag; nichts steckt im Türspalt. Kopieren und Fräsen (L06, L10) sind Werkstattarbeit, keine Öffnungstechnik.
 6. **Familie STIL-S (Q1, Q2):** hell und freundlich, weiches Fensterlicht von links, Weiß, Hellgrau, Eiche, ein kleines Grün; Hauptmotiv scharf, Hintergrund weich. Das erste abgenommene Bild jeder Familie (L, C, R, B) ist das Vergleichsbild für deren weitere Bilder; weil alle vier STIL-S nutzen, sollen alle Szenen gleich wirken (Dokument 13, Abschnitt 0).
-7. **Zuschnittreserve (K8):** L und C: Hauptmotiv in den mittleren 80 % der Breite und 90 % der Höhe, weil Kopfbilder mobil enger geschnitten werden und die große Karte auf ≈ 1,3:1 schneidet (Dokument 13, Abschnitte 4.6 und 4.7; Dokumente 09 und 11). R: in den mittleren 70 % der Breite (Dokument 13, Abschnitt 4.8). B01: in den mittleren 70 % der Breite und 85 % der Höhe; B02 bis B05 wie L (Abschnitt B; Klärung K-22, Dokument 20).
-8. **Kein „unsere Werkstatt“ (K11, R4):** Werkbänke, Maschinen und Räume bleiben neutral: keine Firmenschilder, keine Arbeitskleidung, nichts, was ein Kunde für ein Foto aus dem Betrieb von SM24 halten würde. Die Objektszenen L22 bis L26 sind keine Referenzprojekte.
-9. **Eigenes Motiv (K10, Rote Linie R11):** Abstandsprobe nach Dokument 13, Abschnitt 2.2. Besonders gegen die sicher24-Szenen (Grundriss mit farbig gekappten Schlüsseln und grünem Stift, Zylinder liegend neben Laptop und Tasse, Zylinder mit Messschieber und rotem Stift, Einsteckschloss an weißer Zimmertür, Langschild an hellgrauer Haustür mit Buchsbaum, Schutzbeschlag neben Briefkastenanlage, Fenstergriff mit Schlüssel, grauer Schlüsselschrank) und gegen Gräfe24 (Hände setzen einen Zylinder ein, oranger Schraubendreher).
+7. **Zuschnittreserve (K8):** L und C: Hauptmotiv in den mittleren 80 % der Breite und 90 % der Höhe, als Sicherheitsabstand für Kopfbilder (mobil gleiches Format, Dokument 09, Klärung K-38) und weil die große Karte auf ≈ 1,3:1 schneidet (Dokument 13, Abschnitte 4.6 und 4.7). R: in den mittleren 70 % der Breite (Dokument 13, Abschnitt 4.8). B01: in den mittleren 70 % der Breite und 85 % der Höhe; B02 bis B05 wie L (Abschnitt B; Klärung K-22, Dokument 20).
+8. **Kein „unsere Werkstatt“ (K.-o. K11, R4):** Werkbänke, Maschinen und Räume bleiben neutral: keine Firmenschilder, keine Arbeitskleidung, nichts, was ein Kunde für ein Foto aus dem Betrieb von SM24 halten würde. Die Objektszenen L22 bis L26 sind keine Referenzprojekte.
+9. **Eigenes Motiv (K.-o. K10, Rote Linie R11):** Abstandsprobe nach Dokument 13, Abschnitt 2.2. Besonders gegen die sicher24-Szenen (Grundriss mit farbig gekappten Schlüsseln und grünem Stift, Zylinder liegend neben Laptop und Tasse, Zylinder mit Messschieber und rotem Stift, Einsteckschloss an weißer Zimmertür, Langschild an hellgrauer Haustür mit Buchsbaum, Schutzbeschlag neben Briefkastenanlage, Fenstergriff mit Schlüssel, grauer Schlüsselschrank) und gegen Gräfe24 (Hände setzen einen Zylinder ein, oranger Schraubendreher).
 10. **Fahrzeugszenen L09, L12, L14 und L47 bis L51 (K4):** Ausschnitt so eng, dass weder Marke noch Modell zu erraten ist; kein Kennzeichen, kein Lenkrademblem, keine Felge mit Zeichen, kein Startknopf mit Schrift; an Motorrad, Roller, E-Scooter, Seniorenmobil und Fahrrad keine Typbezeichnung und keine Form eines bekannten Modells (Dokument 13, Abschnitt 4.6).
 
 ### Mechanik-Block: wann er dabei ist
@@ -103,7 +103,7 @@ Wenn du in einem dieser elf Bilder trotzdem einen Schlüssel, Zylinder oder ein 
 
 ## L · Leistungsseiten (Teil 1: L01 bis L29)
 
-**Familie:** STIL-S. **Format:** wie die Bildstelle (Dokument 12, Abschnitt 5): 3:2 bei L01, L02, L05, L07, L13; 16:9 bei L16 bis L20 und L23; 4:3 bei allen übrigen in diesem Teil. Endformat gleich dem erzeugten Format; Kopfbilder schneidet CODE mobil enger nach Dokument 09 und 11.
+**Familie:** STIL-S. **Format:** wie die Bildstelle (Dokument 12, Abschnitt 5): 3:2 bei L01, L02, L05, L07, L13; 16:9 bei L16 bis L20 und L23; 4:3 bei allen übrigen in diesem Teil. Endformat gleich dem erzeugten Format; Kopfbilder behalten mobil ihr Format (Dokument 09, Klärung K-38).
 **Besonderheiten:** Makro-Nähe nach BKS bei L02, L13 und L16 (sehr nah, Schärfe auf Kante und Bart, Hintergrund fast ganz weich). Hände in diesem Abschnitt nur in L29 (alle Hände im Dokument: Allgemeine Prüfpunkte, Nr. 3). Fahrzeugszenen L09, L12, L14 eng geschnitten. Objektszenen L22 bis L26 menschenleer, ohne Schilder mit Text.
 
 ### Zählung und Phasen (ohne Nachbesserung)
@@ -197,7 +197,7 @@ Close-up of a wall rack made of small open steel compartments, each holding a ne
 
 - **Variante b:** Ersetze Satz 3 des Bildauftrags durch: „Straight frontal view of the rack, the compartments forming a calm, even grid across the frame, with the sharp focus in the centre.“ (bisher: „Camera at an angle from the …“)
 - **Alt-Text (DE):** Sortierte Rohlinge für Autoschlüssel in einem Wandregal ohne Beschriftung (KI-generiert)
-- **Prüfpunkte:** (1) keine Etiketten, Herstellernamen, Codes oder Ziffern an Fächern oder Rohlingen (K.-o.); (2) Rohlinge plausibel: Bart ohne Einschnitte, aber mit Profilnut; keine Kopfform, die einem Fahrzeughersteller zuzuordnen ist; (3) Regal wirkt neutral, nicht wie ein Foto aus dem Betrieb von SM24 (K11); Abgrenzung zu L54 (dort Hand mit Schlüssel vor dem Regal)
+- **Prüfpunkte:** (1) keine Etiketten, Herstellernamen, Codes oder Ziffern an Fächern oder Rohlingen (K.-o.); (2) Rohlinge plausibel: Bart ohne Einschnitte, aber mit Profilnut; keine Kopfform, die einem Fahrzeughersteller zuzuordnen ist; (3) Regal wirkt neutral, nicht wie ein Foto aus dem Betrieb von SM24 (K.-o. K11); Abgrenzung zu L54 (dort Hand mit Schlüssel vor dem Regal)
 
 ### L04 · Geöffneter Funkschlüssel auf Reparaturmatte
 
@@ -273,7 +273,7 @@ On a light oak workbench lie two flip remote car keys side by side with their bl
 - **Variante b:** Ersetze Satz 3 des Bildauftrags durch: „Low camera angle from the front left, the new key razor-sharp in the foreground and the original slightly softer behind it.“ (bisher: „Three-quarter view from the front, slightly …“)
 - **Variante c:** Ersetze Satz 1 des Bildauftrags durch: „On a light oak workbench lie two flip remote car keys with their blades folded out, one above the other with the blades parallel: at the top the worn original with a scuffed black shell and a slightly dulled blade, below it the freshly made duplicate with a clean new shell and a bright, newly cut blade.“ (bisher: „On a light oak workbench lie …“)
 - **Alt-Text (DE):** Fertig gefräster Autoschlüssel neben dem abgenutzten Original auf einer Werkbank (KI-generiert)
-- **Prüfpunkte:** (1) identisches Einschnittbild auf beiden Bärten; Klappgelenk plausibel; (2) Original sichtbar gebraucht, Kopie neu, beide mit gleicher Grundform; (3) keine Embleme, keine Tastensymbole, keine Prägung; (4) nichts wirkt wie Firmenschild oder „unsere Werkstatt“ (K11)
+- **Prüfpunkte:** (1) identisches Einschnittbild auf beiden Bärten; Klappgelenk plausibel; (2) Original sichtbar gebraucht, Kopie neu, beide mit gleicher Grundform; (3) keine Embleme, keine Tastensymbole, keine Prägung; (4) nichts wirkt wie Firmenschild oder „unsere Werkstatt“ (K.-o. K11)
 
 ### L09 · Diagnosegerät an der Fahrzeugschnittstelle
 
@@ -358,12 +358,12 @@ Close-up of a slim black smart key fob lying on a light oak table, its small eme
 - **Prompt (Variante a), komplett kopieren:**
 
 ```text
-Close-up of the upper rear corner of the closed driver's door of a silver-grey car that stands in a bright, clean workshop hall in daylight. A soft grey protective cover is laid over the paint along the door edge, and a flat black inflatable air cushion has been placed in the gap at the door corner, with its small rubber pump bulb hanging down on a short hose. No tool reaches into the car interior, and the door handle and the lock stay outside the frame. Camera at shoulder height from the side, the protective cover and the cushion sharp in the centre, the car body and the hall falling into soft blur, with no badge, lettering or license plate anywhere. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Premium commercial image quality with true-to-life materials and believable reflections. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3.
+Close-up of the upper rear corner of the closed driver's door of a silver-grey car that stands in a bright, clean workshop hall in daylight. A soft grey protective cover is laid over the paint along the door edge, and a closed dark grey tool case stands on a small workshop trolley right beside the door at the same height; nothing is placed in the door gap. No tool touches the door or reaches into the car, and the door handle and the lock stay outside the frame. Camera at shoulder height from the side, the protective cover and the closed tool case sharp in the centre, the car body and the hall falling into soft blur, with no badge, lettering or license plate anywhere. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Premium commercial image quality with true-to-life materials and believable reflections. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3.
 ```
 
-- **Variante b:** Ersetze Satz 4 des Bildauftrags durch: „Camera slightly lower from the rear quarter of the car, looking along the door edge, the protective cover and the cushion sharp in the centre, the car body and the hall falling into soft blur, with no badge, lettering or license plate anywhere.“ (bisher: „Camera at shoulder height from the …“)
-- **Alt-Text (DE):** Angelegtes Werkzeug zur Fahrzeugöffnung mit Lackschutz an der Fahrertür eines Autos (KI-generiert)
-- **Prüfpunkte:** (1) kein Ablauf: kein Werkzeug im Innenraum, keine Hand, Türgriff und Schloss nicht im Bild (keine Anleitung, K13); (2) Tageslicht und helle Werkstatthalle; nichts wirkt wie Nacht, Einbruch oder Zugriff auf ein fremdes Auto; (3) kein Kennzeichen, kein Emblem, Fahrzeugform keinem Hersteller zuzuordnen (K4); (4) Lackschutz deutlich sichtbar
+- **Variante b:** Ersetze Satz 4 des Bildauftrags durch: „Camera slightly lower from the rear quarter of the car, looking along the door edge, the protective cover and the closed tool case sharp in the centre, the car body and the hall falling into soft blur, with no badge, lettering or license plate anywhere.“ (bisher: „Camera at shoulder height from the …“)
+- **Alt-Text (DE):** Lackschutz an der Fahrertür vor einer Fahrzeugöffnung, daneben ein geschlossener Werkzeugkoffer (KI-generiert)
+- **Prüfpunkte:** (1) keine Technik: nichts im Türspalt, kein Werkzeug an der Tür oder im Innenraum, Werkzeugkoffer geschlossen, keine Hand, Türgriff und Schloss nicht im Bild (keine Anleitung, K.-o. K13); (2) Tageslicht und helle Werkstatthalle; nichts wirkt wie Nacht, Einbruch oder Zugriff auf ein fremdes Auto; (3) kein Kennzeichen, kein Emblem, Fahrzeugform keinem Hersteller zuzuordnen (K4); (4) Lackschutz deutlich sichtbar
 
 ### L15 · Fahrzeugschlüssel mit geöffnetem Transponderkopf
 
@@ -385,7 +385,7 @@ Two simple car keys with black plastic heads and identical cut blades lie side b
 ### L16 · Codeschlüssel mit unlesbarer Prägung
 
 - **Ziel:** Kopf `/schluessel-nach-code` (neuer Bildplatz, Dokument 12, Abschnitt 5.3) · **Priorität:** P1 · **Varianten:** a, b, c
-- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); mobil engerer Zuschnitt nach Dokument 09 und 11 · **Datei final:** `sm24-l16-kopf-schluessel-nach-code.webp`
+- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38) · **Datei final:** `sm24-l16-kopf-schluessel-nach-code.webp`
 
 - **Prompt (Variante a), komplett kopieren:**
 
@@ -396,12 +396,12 @@ Extreme macro close-up of the head of a flat nickel code key for a furniture or 
 - **Variante b:** Ersetze Satz 4 des Bildauftrags durch: „Camera slightly above from the front left, the two keys crossing in a gentle diagonal in the centre of the wide frame with calm, softly blurred space on both sides.“ (bisher: „Low camera angle from the front …“)
 - **Variante c:** Ersetze Satz 3 des Bildauftrags durch: „Beside it lies a small split ring holding a second, identical code key, partly blurred.“ (bisher: „Beside it lies a smaller furniture …“)
 - **Alt-Text (DE):** Codeschlüssel in Nahaufnahme mit unscharfer, unlesbarer Prägung, daneben ein kleiner Möbelschlüssel (KI-generiert)
-- **Prüfpunkte:** (1) Prägung nur als unscharfe Struktur, kein einziges lesbares Zeichen (K.-o.); ein Kopf ganz ohne Prägung ist ebenfalls zulässig; (2) Schärfe auf Schulter und Bart, Einschnitte sauber; (3) Hauptmotiv in den mittleren 80 % der Breite (Kopfbild, mobil enger geschnitten); (4) eigene Anordnung ohne Zylinder und ohne Schriftzug (Abgrenzung zum BKS-Hero und zu H03); kein Schloss im Bild (Abgrenzung zu R05)
+- **Prüfpunkte:** (1) Prägung nur als unscharfe Struktur, kein einziges lesbares Zeichen (K.-o.); ein Kopf ganz ohne Prägung ist ebenfalls zulässig; (2) Schärfe auf Schulter und Bart, Einschnitte sauber; (3) Hauptmotiv in den mittleren 80 % der Breite (Kopfbild, Sicherheitsabstand nach Klärung K-38); (4) eigene Anordnung ohne Zylinder und ohne Schriftzug (Abgrenzung zum BKS-Hero und zu H03); kein Schloss im Bild (Abgrenzung zu R05)
 
 ### L17 · Hausschlüssel werden fotografiert
 
 - **Ziel:** Kopf `/schluessel-nach-vorlage` (neuer Bildplatz, Dokument 12, Abschnitt 5.3) · **Priorität:** P1 · **Varianten:** a, b, c
-- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); mobil engerer Zuschnitt nach Dokument 09 und 11 · **Datei final:** `sm24-l17-kopf-schluessel-nach-vorlage.webp`
+- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38) · **Datei final:** `sm24-l17-kopf-schluessel-nach-vorlage.webp`
 
 - **Prompt (Variante a), komplett kopieren:**
 
@@ -417,7 +417,7 @@ Three nickel house keys with differently shaped bows lie side by side on a sheet
 ### L18 · Versandtasche mit Begleitschein
 
 - **Ziel:** Kopf `/schluessel-einschicken` (neuer Bildplatz, Dokument 12, Abschnitt 5.3) · **Priorität:** P1 · **Varianten:** a, b, c
-- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); mobil engerer Zuschnitt nach Dokument 09 und 11 · **Datei final:** `sm24-l18-kopf-schluessel-einschicken.webp`
+- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38) · **Datei final:** `sm24-l18-kopf-schluessel-einschicken.webp`
 
 - **Prompt (Variante a), komplett kopieren:**
 
@@ -435,7 +435,7 @@ A padded mailing envelope in plain light grey paper lies on a light oak table wi
 ### L19 · Gleichschließender Zylindersatz
 
 - **Ziel:** Kopf `/gleichschliessende-zylinder` (Foto zusätzlich zur Maßzeichnung `gleichschliessend-kopf`, die im Inhalt bleibt) · **Priorität:** P1 · **Varianten:** a, b, c
-- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); mobil engerer Zuschnitt nach Dokument 09 und 11 · **Datei final:** `sm24-l19-kopf-gleichschliessende-zylinder.webp`
+- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38) · **Datei final:** `sm24-l19-kopf-gleichschliessende-zylinder.webp`
 
 - **Prompt (Variante a), komplett kopieren:**
 
@@ -451,7 +451,7 @@ A set of four keyed-alike nickel euro profile double cylinders of different leng
 ### L20 · Schließplan und sortierte Zylinder
 
 - **Ziel:** Bildstelle `schliessanlagen-kopf` (Kopf `/schliessanlagen`) · **Priorität:** P1 · **Varianten:** a, b, c
-- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Format der Bildstelle); mobil engerer Zuschnitt nach Dokument 09 und 11 · **Datei final:** `sm24-l20-kopf-schliessanlagen.webp`
+- **Erzeugen:** 16:9 · **Endformat:** 16:9 (Format der Bildstelle); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38) · **Datei final:** `sm24-l20-kopf-schliessanlagen.webp`
 
 - **Prompt (Variante a), komplett kopieren:**
 
@@ -480,7 +480,7 @@ On a light oak table lie three objects in a loose diagonal line: a digital knob 
 - **Variante b:** Ersetze Satz 3 des Bildauftrags durch: „Low camera angle from the front right, the mechanical cylinder in the foreground and the digital cylinder behind it both sharp, the transponder slightly softer.“ (bisher: „Three-quarter view from the front left …“)
 - **Variante c:** Ersetze Satz 1 des Bildauftrags durch: „On a light oak table lie three objects side by side in a straight row: a conventional nickel euro profile double cylinder that has just been removed from a door with its key still inserted, a digital knob cylinder in brushed stainless steel with a round electronic knob, and a round black key fob transponder.“ (bisher: „On a light oak table lie …“)
 - **Alt-Text (DE):** Digitaler Knaufzylinder und Transponder neben einem ausgebauten mechanischen Profilzylinder (KI-generiert)
-- **Prüfpunkte:** (1) kein Design eines bestimmten Herstellers (keine typische Knaufform, kein Leuchtring mit Zeichen); konkrete Systeme gibt es nur mit Herstellerbild (Dokument 12, Nr. 20); (2) mechanischer Zylinder mit korrektem Profil und Schließbart; digitaler Zylinder plausibel mit Knauf an einem Ende; (3) Bildplatz heißt `zutritt-werkstatt`, das Bild zeigt aber keine erkennbare Werkstatt (K11); (4) Abgrenzung zu A05: drei Objekte, Fotostil, mechanischer Zylinder dabei
+- **Prüfpunkte:** (1) kein Design eines bestimmten Herstellers (keine typische Knaufform, kein Leuchtring mit Zeichen); konkrete Systeme gibt es nur mit Herstellerbild (Dokument 12, Nr. 20); (2) mechanischer Zylinder mit korrektem Profil und Schließbart; digitaler Zylinder plausibel mit Knauf an einem Ende; (3) Bildplatz heißt `zutritt-werkstatt`, das Bild zeigt aber keine erkennbare Werkstatt (K.-o. K11); (4) Abgrenzung zu A05: drei Objekte, Fotostil, mechanischer Zylinder dabei
 
 ### L22 · Hotelflur mit elektronischen Beschlägen
 
@@ -550,14 +550,14 @@ Entrance door to the office of a small commercial business: a solid white door w
 ```
 
 - **Alt-Text (DE):** Bürotür in einem Gewerbebetrieb mit Transponderleser daneben, ohne Personen (KI-generiert)
-- **Prüfpunkte:** (1) keine Schilder, Firmennamen, Kartons mit Aufdruck oder Hinweise im Lager (K.-o., K11); (2) keine Personen; (3) Leser markenneutral; Abgrenzung zu L25 durch Massivtür, Betonwand und Lagerbereich
+- **Prüfpunkte:** (1) keine Schilder, Firmennamen, Kartons mit Aufdruck oder Hinweise im Lager (K.-o. K11); (2) keine Personen; (3) Leser markenneutral; Abgrenzung zu L25 durch Massivtür, Betonwand und Lagerbereich
 
 **Tür- und Sicherheitstechnik, Service vor Ort (L27 bis L29)**
 
 ### L27 · Schwenkriegel und Schließblech
 
 - **Ziel:** Bildstelle `tuer-schliesstechnik-kopf` (Kopf `/tuer-und-schliesstechnik`) · **Priorität:** P1 · **Varianten:** a, b, c
-- **Erzeugen:** 4:3 · **Endformat:** 4:3 (Format der Bildstelle); mobil engerer Zuschnitt nach Dokument 09 und 11 · **Datei final:** `sm24-l27-kopf-tuer-schliesstechnik.webp`
+- **Erzeugen:** 4:3 · **Endformat:** 4:3 (Format der Bildstelle); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38) · **Datei final:** `sm24-l27-kopf-tuer-schliesstechnik.webp`
 
 - **Prompt (Variante a), komplett kopieren:**
 
@@ -599,12 +599,12 @@ Close-up at an apartment door in a bright stairwell: the door stands open and tw
 
 - **Variante b:** Ersetze Satz 2 des Bildauftrags durch: „One hand pulls the old cylinder out of the lock opening by its inserted key, while the other hand holds a plain screwdriver with a grey and black handle ready beside the faceplate.“ (bisher: „One hand turns the long fixing …“)
 - **Alt-Text (DE):** Hände tauschen den Profilzylinder an einer geöffneten Wohnungstür im Treppenhaus (KI-generiert)
-- **Prüfpunkte:** (1) genau zwei Hände, am Handgelenk angeschnitten, je fünf Finger, natürliche Gelenke, keine Ringe, keine Tätowierungen (K6); (2) kein Klingelschild, Namensschild oder Wohnungsnummer, keine erkennbare Wohnung (K.-o.); (3) Schraubendreher neutral grau und schwarz, ohne Logo; nicht der orange Schraubendreher von Gräfe24 (K10); (4) Zylinder mit korrektem Profil; Stulpschraube sitzt plausibel im Stulp unter der Falle
+- **Prüfpunkte:** (1) genau zwei Hände, am Handgelenk angeschnitten, je fünf Finger, natürliche Gelenke, keine Ringe, keine Tätowierungen (K6); (2) kein Klingelschild, Namensschild oder Wohnungsnummer, keine erkennbare Wohnung (K.-o.); (3) Schraubendreher neutral grau und schwarz, ohne Logo; nicht der orange Schraubendreher von Gräfe24 (K.-o. K10); (4) Zylinder mit korrektem Profil; Stulpschraube sitzt plausibel im Stulp unter der Falle
 
 ## L · Leistungsseiten (Teil 2: L30 bis L54)
 
 **Formate:** L30 bis L46 entstehen in 4:3, dem Format der Bildfelder `image` in `content/service-pages.json`. L47 bis L54 entstehen in 16:9 für die neuen Kopfbildplätze (Dokument 12, Abschnitt 5.3). Ob Gemini 4:3 und 16:9 per Formatsatz trifft, ist **unsicher** und wird im ersten Los geprüft, in dem das Format vorkommt (PL-02); die Pixelmaße hältst du im Bildprotokoll fest (PL-03).
-**Zuschnittreserve:** Hauptmotiv in den mittleren 80 % der Breite und 90 % der Höhe, weil Kopf- und Leistungsbilder mobil enger geschnitten werden (Dokument 13, Abschnitt 4.6; Dokumente 09 und 11).
+**Zuschnittreserve:** Hauptmotiv in den mittleren 80 % der Breite und 90 % der Höhe, als Sicherheitsabstand (Kopf- und Leistungsbilder behalten mobil ihr Format, Dokument 09, Klärung K-38).
 **Hände** nur in L38 und L54, jeweils am Handgelenk angeschnitten. **Mechanik-Block** fehlt bewusst bei L35, L40, L41, L44, L45 und L53, weil dort weder Schlüssel noch Zylinder noch Schloss im Bild sind (Gesamtliste im Abschnitt „Mechanik-Block: wann er dabei ist“).
 **Licht:** L46 steht in der Bildliste (Dokument 12, Anhang A) als Dämmerungsszene; nach F-13-4 (ohne Antwort: Tageslicht) ist der Bildauftrag hier auf Tageslicht angepasst.
 **Phase:** L30 bis L47 und L52 bis L54 sind P2 (Phase P4, Lose `G-P2-…`, je 2 Varianten); L48 bis L51 sind P3 (Phase P5, Lose `G-P3-…`, je 1 Variante).
@@ -856,7 +856,7 @@ The inside of a white apartment entrance door secured by a horizontal cross bar 
 
 - **Variante b:** Ersetze Satz 3 des Bildauftrags durch: „Close-up from a three-quarter angle from the left, the lock box in the centre of the frame and the bar receding towards the right receiver.“ (bisher: „Seen from the inside at the …“)
 - **Alt-Text (DE):** Querriegelschloss innen an einer weißen Wohnungstür (KI-generiert)
-- **Prüfpunkte:** (1) Riegel greift beidseitig in Aufnahmen an der Wand; (2) Schlosskasten mittig mit Drehknauf, keine Prägung; (3) nichts erinnert an einen Angriff oder Einbruch (K13); Bild nur auf der Leistungsseite (F-15-4)
+- **Prüfpunkte:** (1) Riegel greift beidseitig in Aufnahmen an der Wand; (2) Schlosskasten mittig mit Drehknauf, keine Prägung; (3) nichts erinnert an einen Angriff oder Einbruch (K.-o. K13); Bild nur auf der Leistungsseite (F-15-4)
 
 ### L44 · Smartphone mit Sicherheitsanwendung im Eingangsbereich
 
@@ -1006,7 +1006,7 @@ Four empty car key shells of different shapes lie in a neat row on a light oak t
 
 ### L54 · Hand mit Schlüssel vor der Rohlingswand
 
-- **Ziel:** Kopf `/autoschluessel/marken`; zugleich Ersatz für Markenseiten ohne Markenbild (Dokument 12, Abschnitt 5.2) · **Priorität:** P2 · **Varianten:** a, b
+- **Ziel:** Kopf `/autoschluessel/marken`; nicht auf Marken- und Modellseiten, die bis E08 ohne Kopfbild bleiben (Klärung K-39) · **Priorität:** P2 · **Varianten:** a, b
 - **Erzeugen:** 16:9 · **Endformat:** 16:9 (Kopfbild), Motiv mittig · **Datei final:** `sm24-l54-kopf-marken.webp`
 
 - **Prompt (Variante a), komplett kopieren:**
@@ -1428,12 +1428,12 @@ Two opened flip-key shells lie side by side on a light grey repair mat. On the l
 **Hauptmotiv deshalb bei B01 in den mittleren 70 % der Breite und 85 % der Höhe, bei B02 bis B05 wie bei L in den mittleren 80 % der Breite und 90 % der Höhe** (PL-02, PL-03 für Format und Pixelmaße).
 **Hände** nur in B03. **Mechanik-Block** steht in allen fünf Prompts (Schlüssel oder Zylinder sind überall im Bild).
 **Phase:** B01 und B02 sind P1 (Phase P3, Lose `G-P1-…`, je 3 Varianten; „Mit Pro wiederholen“ nur bei Ausschuss nach Dokument 16, wie bei C01 bis C04); B03 und B04 sind P2 (Phase P4, je 2 Varianten); B05 ist P3 (Phase P5, 1 Variante); zusammen 11 Generierungen.
-**Ehrlichkeit:** Kein B-Bild steht für die eigene Werkstatt, das eigene Team oder einen echten Partnerbetrieb (R4, K11). B02 ersetzt das Teamfoto, solange kein echtes vorliegt (E02, F-15-7); Alt-Texte bleiben neutral und sagen nie „unsere Werkstatt“.
+**Ehrlichkeit:** Kein B-Bild steht für die eigene Werkstatt, das eigene Team oder einen echten Partnerbetrieb (R4, K.-o. K11). B02 ist kein Ersatz für ein Teamfoto (E02, D-ECHTFOTOS): Das Band bleibt ohne Bild, bis E02 vorliegt oder der Inhaber B02 freigibt (F-15-7); Alt-Texte bleiben neutral und sagen nie „unsere Werkstatt“.
 
 | ID | Titel | P | Varianten | Erzeugen | Mechanik-Block | Hände | Datei final |
 |---|---|---|---|---|---|---|---|
 | B01 | Offener Schlüsselschrank, frontal | P1 | a, b, c | 4:3 | ja | nein | `sm24-b01-band-hausverwaltung.webp` |
-| B02 | Werkbank vor der Rohlingswand | P1 | a, b, c | 16:9 | ja | nein | `sm24-b02-band-beratung.webp` |
+| B02 | Beratungstisch mit Schlüsselmustern | P1 | a, b, c | 16:9 | ja | nein | `sm24-b02-band-beratung.webp` |
 | B03 | Hände am Programmiergerät | P2 | a, b | 16:9 | ja | zwei | `sm24-b03-band-partner.webp` |
 | B04 | Werkzeugtasche vor der Wohnungstür | P2 | a, b | 16:9 | ja | nein | `sm24-b04-band-service.webp` |
 | B05 | Einzelner Schlüssel mit viel Freiraum | P3 | a | 16:9 | ja | nein | `sm24-b05-band-fehlerseite.webp` |
@@ -1454,7 +1454,7 @@ An open wall-mounted key cabinet with a white body and a natural oak door hangs 
 - **Alt-Text (DE):** Geöffneter Schlüsselschrank aus Holz und Weiß mit Schlüsseln an hellen Anhängern (KI-generiert)
 - **Prüfpunkte:** (1) Anhänger leer, ohne Ziffern und ohne Pseudo-Schrift (die Bildliste in Dokument 12, Anhang A nennt „beschriftete, unleserliche Anhänger“; Regel K1 geht vor, F-15-2); (2) Abstand zu sicher24 (grauer Schlüsselschrank): hier Weiß und Eiche, frontal, Tür offen; (3) Haken und Schlüssel plausibel, nichts schwebt, kein Zahlenschloss mit Ziffern am Schrank; (4) Schrank in den mittleren 70 % der Breite
 
-### B02 · Werkbank vor der Rohlingswand
+### B02 · Beratungstisch mit Schlüsselmustern
 
 - **Ziel:** Startseite, Band „Beratung“ (statt Teamfoto, Dokument 12), Bild rechts im Band „Beratung und Kontakt“ (Dokument 08, Abschnitt 12); nur auf der Startseite (Dokument 09); neuer Bildplatz ohne Bildstellen-Schlüssel (Dokument 12, Abschnitt 5.3) · **Priorität:** P1 · **Varianten:** a, b, c
 - **Erzeugen:** 16:9 · **Endformat:** 16:9 (1920 × 1080); Darstellung 695 × 391, mobil 342 × 192, kein Zuschnitt (Dokument 08, Abschnitt 12), Motiv in den mittleren 80 % · **Datei final:** `sm24-b02-band-beratung.webp`
@@ -1462,13 +1462,13 @@ An open wall-mounted key cabinet with a white body and a natural oak door hangs 
 - **Prompt (Variante a), komplett kopieren:**
 
 ```text
-A clean light oak workbench in the foreground holds a shallow tray with three freshly cut nickel house keys and a closed grey notebook beside it. Behind the bench a wall of uncut key blanks hangs on rows of hooks, softly blurred, with no labels, logos or signs. Seen from the front at bench height and slightly above, the tray sits in the centre of the frame. The room is empty, with no people and no machine running. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9.
+A clean light oak table in a bright, quiet consultation room holds a shallow tray with three nickel house keys, a single brushed nickel profile cylinder lying on its side and a closed grey notebook beside them. Behind the table a white wall with a small green plant and a light grey shelf with a few closed white folders stays softly blurred, with no labels, logos or signs. Seen from the front at table height and slightly above, the tray sits in the centre of the frame. The room is empty and calm, with no people, no machines and no tools. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9.
 ```
 
-- **Variante b:** Ersetze Satz 3 des Bildauftrags durch: „Seen from a three-quarter angle from the left at bench height, the tray sits in the centre of the frame and the wall of blanks recedes behind it.“ (bisher: „Seen from the front at bench …“)
-- **Variante c:** Ersetze Satz 1 des Bildauftrags durch: „A clean light oak workbench in the foreground holds three freshly cut nickel house keys lying in a neat row on a light grey felt mat, with a closed grey notebook beside them.“ (bisher: „A clean light oak workbench …“)
-- **Alt-Text (DE):** Werkbank mit Schlüsseln vor einer unscharfen Wand mit Schlüsselrohlingen (KI-generiert)
-- **Prüfpunkte:** (1) keine Personen, keine Arbeitskleidung, keine Firmenschilder; nichts wirkt wie ein Foto aus dem Betrieb von SM24 (K11, R4); (2) Rohlingswand ohne Etiketten, Marken oder markentypische Kopfformen; (3) Abstand zu L03 (Teil 1, Rohlingsregal in Nahaufnahme) und L54 (Hand mit Schlüssel): hier ohne Hand, Werkbank im Vordergrund; (4) Schale in den mittleren 80 % der Breite (Darstellung ohne Zuschnitt, Klärung K-22)
+- **Variante b:** Ersetze Satz 3 des Bildauftrags durch: „Seen from a three-quarter angle from the left at table height, the tray sits in the centre of the frame and the white wall recedes behind it.“ (bisher: „Seen from the front at table …“)
+- **Variante c:** Ersetze Satz 1 des Bildauftrags durch: „A clean light oak table in a bright, quiet consultation room holds three nickel house keys lying in a neat row on a light grey felt mat, with a closed grey notebook beside them.“ (bisher: „A clean light oak table …“)
+- **Alt-Text (DE):** Heller Beratungstisch mit Schlüsseln, einem Profilzylinder und einem Notizbuch (KI-generiert)
+- **Prüfpunkte:** (1) keine Personen, keine Werkbank, keine Maschinen, keine Rohlingswand, keine Firmenschilder; nichts wirkt wie ein Foto aus dem Betrieb von SM24 (K.-o. K11, R4); (2) Ordner, Regal und Zylinder ohne Etiketten, Schrift oder Marken; (3) Abstand zu L03 (Teil 1, Rohlingsregal) und L54 (Hand mit Schlüssel): hier ohne Hand und ohne Rohlinge; (4) Schale in den mittleren 80 % der Breite (Darstellung ohne Zuschnitt, Klärung K-22)
 
 ### B03 · Hände am Programmiergerät
 
@@ -1498,7 +1498,7 @@ A closed dark grey canvas tool bag without any logo stands on the floor in front
 
 - **Variante b:** Ersetze Satz 3 des Bildauftrags durch: „Seen straight on at hip height, the bag sits in the centre of the frame with the door, its handle and its cylinder behind it.“ (bisher: „Seen from a low three-quarter …“)
 - **Alt-Text (DE):** Geschlossene Werkzeugtasche vor einer Wohnungstür im Treppenhaus (KI-generiert)
-- **Prüfpunkte:** (1) Tasche geschlossen und ohne Logo; kein Werkzeug ragt heraus, nichts deutet eine Öffnung an (K13); (2) kein Klingel- oder Namensschild, keine Wohnungsnummer, keine Fußmatte mit Schrift (K1); (3) keine Person; Abstand zu L29 (Teil 1, Hände tauschen den Zylinder)
+- **Prüfpunkte:** (1) Tasche geschlossen und ohne Logo; kein Werkzeug ragt heraus, nichts deutet eine Öffnung an (K.-o. K13); (2) kein Klingel- oder Namensschild, keine Wohnungsnummer, keine Fußmatte mit Schrift (K1); (3) keine Person; Abstand zu L29 (Teil 1, Hände tauschen den Zylinder)
 
 ### B05 · Einzelner Schlüssel mit viel Freiraum
 
@@ -1524,7 +1524,7 @@ Die Fragen gelten für das ganze Dokument 15. CODE sammelt sie mit den Fragen de
 - **F-15-4 · Fenstergriff und Querriegel L42 und L43 (D-SORTIMENT, F-12-2):** Fenstergriffe, Pilzkopfbeschläge und Querriegel sind heute keine Artikel. Sollen die Bilder nur auf den Leistungsseiten stehen? **Empfehlung:** ja, nur als Bild der Beratungsleistung auf `/sicherheitstechnik/aussenhautsicherung` und `/sicherheitstechnik/mechanischer-schutz`, keine Kachel und kein Kaufweg. **Folge ohne Antwort:** so umgesetzt; eine Kachel entsteht erst nach Antwort auf F-12-2.
 - **F-15-5 · Vorschaubilder für unveröffentlichte Tutorials R11 und R18 (D-ECHTFOTOS, E07):** `angaben-im-fahrzeugschein` und `gehaeuseumbau` sind heute nicht veröffentlicht. **Empfehlung:** Die Bilder entstehen in P5 und werden erst mit der Veröffentlichung eingebunden; für R11 kann ein echtes, unkenntlich gemachtes Beispielfoto (E07) das Symbolbild später ersetzen. **Folge ohne Antwort:** Die Bilder entstehen in P5; CODE bindet sie nicht ein, solange das Tutorial nicht veröffentlicht ist.
 - **F-15-6 · Alt und neu bei L52 und R18 (D-ECHTFOTOS, E06):** Beide Bilder zeigen ein abgenutztes neben einem neuen Gehäuse. Vorher-Nachher-Bilder von Aufträgen sind nur echt erlaubt (E06). Dürfen die beiden als gekennzeichnete Symbolbilder stehen? **Empfehlung:** ja, mit sachlicher Bildunterschrift ohne „Vorher“, „Nachher“ oder „Kundenauftrag“; echte Beispiele nach E06 ersetzen sie, sobald es sie gibt. **Folge ohne Antwort:** Symbolbild mit neutraler Bildunterschrift; auf `/autoschluessel/customizing` steht weiterhin kein Vorher-Nachher-Bild (L53).
-- **F-15-7 · Band „Beratung“ ohne Teamfoto (D-ECHTFOTOS, E02):** Soll B02 (Werkbank ohne Personen) das Band tragen, bis ein echtes Foto von Inhaber oder Team mit Einwilligung vorliegt? **Empfehlung:** ja; der Text des Bands spricht von Beratung, das Bild behauptet keine eigene Werkstatt. **Folge ohne Antwort:** B02 mit neutralem Alt-Text.
+- **F-15-7 · Band „Beratung“ ohne Teamfoto (D-ECHTFOTOS, E02):** Soll B02 (Beratungstisch ohne Personen, keine Werkstattszene) das Band tragen, bis ein echtes Foto von Inhaber oder Team mit Einwilligung vorliegt? **Empfehlung:** nur mit ausdrücklicher Freigabe; CHROME erzeugt B02 trotzdem, damit der Inhaber es bei H-3 sehen kann. **Folge ohne Antwort:** Band ohne Bild (D-ECHTFOTOS: kein KI-Ersatz).
 - **F-15-8 · Alt-Texte (D-TEXTE):** Sind die Alt-Texte in diesem Dokument als sachliche Bildbeschreibungen freigegeben? **Empfehlung:** ja; CODE passt sie an die gewählte Variante an, ohne Werbung und ohne Gedankenstriche. **Folge ohne Antwort:** Die Alt-Texte gelten als Entwurf; nichts geht vor H-6 live.
 
 ## Prüfliste
@@ -1553,7 +1553,7 @@ Davon Teil 1 (L01 bis L29) 63 Generierungen, Teil 2 (L30 bis L54: 46, C: 16, R: 
 - [ ] Abstandsprobe (Dokument 13, Abschnitt 2.2) bestanden, besonders C01, C02, B01, R03, R14, R17, L31, L33, L42 und R06 gegen sicher24 und L29 gegen Gräfe24.
 - [ ] Licht: L46 und R06 bei Tageslicht (F-13-4).
 - [ ] Inhalte: C05 ohne Briefkastenanlage; R04, R16 und B04 ohne Namen, Nummern und Schilder; R11 mit leeren Feldern ohne Daten; Bildschirme in L44, C04, R09, R10 und B03 ohne Zeichen; Anhänger in C01 und B01 leer (F-15-2); L36 nach F-15-3 und Klärung K-29 (Variante b empfohlen); Prägungen in C05, R05 und R12 unlesbar.
-- [ ] Nichts zeigt den Ablauf einer Öffnung oder eines Einbruchs (K13); kein Bild steht für eigene Werkstatt, eigenes Team, eigenes Gebäude, Partnerbetrieb oder Kundenauftrag (R4); B02-Alt-Text neutral.
+- [ ] Nichts zeigt den Ablauf einer Öffnung oder eines Einbruchs (K.-o. K13); kein Bild steht für eigene Werkstatt, eigenes Team, eigenes Gebäude, Partnerbetrieb oder Kundenauftrag (R4); B02-Alt-Text neutral.
 - [ ] Unsicheres im ersten passenden Los geklärt und an CODE gemeldet: Formate 3:2, 4:3 und 16:9 per Formatsatz (PL-02); Pixelmaße reichen für 1600 × 1000 (PL-03); Zollstock und Lineal ohne Ziffern in L38, R03 und R14 (sonst Ausschuss nach FB-05, beim dritten gleichen Fehler `Frage`); Außenszenen L28, L33, L40, L46, L48, L49, L51 und R04 wirken trotz „window daylight“ in STIL-S natürlich (sonst `Frage` an CODE, Block bleibt unverändert). Die Band-Zuschnitte stehen fest (Dokumente 08 und 09, Klärung K-22).
 - [ ] Dateinamen exakt wie in den Einträgen und in Dokument 12, Anhang A, Abschnitt Dateinamen; `prompts/` und `auftraege.csv` nach jeder Änderung an diesem Dokument neu erzeugt (`werkzeuge/prompts_extract.py`); Varianten heißen bis zur Freigabe nur im Bildprotokoll `<ID><Variante>`; CODE legt nur freigegebene Endbilder ab: L in `src/bilder/leistungen/`, C in `src/bilder/karten/`, R in `src/bilder/ratgeber/`, B in `src/bilder/baender/`.
 - [ ] Jeder Alt-Text endet mit „(KI-generiert)“, beschreibt Variante a und wird von CODE an die gewählte Variante angepasst (F-15-8); jedes Bild trägt auf der Seite sichtbar „KI-generiert“.

@@ -38,17 +38,17 @@ Du prüfst jedes Bild in Gemini, bevor du es herunterlädst (Dokument 16, Schlei
 3. **Kurzliste KL-1 bis KL-10** durchgehen, dazu die Prüfpunkte des Eintrags in Dokument 14 oder 15.
 4. Ein Treffer genügt: `KL-ausschuss`, Kürzel und Befund in `qa_gruende`, nicht herunterladen. Kein Treffer: `KL-bestanden`. Punkte vergibst du nicht.
 
-| Kürzel | Prüfe | Woran du es siehst | entspricht in Dokument 13 |
+| Kürzel | Prüfe | Woran du es siehst | entspricht in Dokument 13 (K.-o.-Kriterien, Klärung K-41) |
 |---|---|---|---|
-| KL-1 | **Keine Schrift, keine Zeichen:** Buchstaben, Ziffern, Pseudo-Schrift, Logos, Embleme, Prägungen mit Zeichen, Kennzeichen, Hausnummern, Namens- oder Klingelschilder, Text auf Displays und Papieren | Tasten, Schlüsselköpfe, Zylinderstirn, Werkzeuge, Displays, Dokumente, Türen, Fahrzeuge | K1 |
-| KL-2 | **Kein Gemini-Zeichen**, kein Wasserzeichen, Stempel, Rahmen, Signatur | Ecken, besonders unten rechts | K5 |
-| KL-3 | **Keine Personen:** kein Gesicht, auch nicht angeschnitten, gespiegelt, als Silhouette; Hände nur, wo der Eintrag sie vorsieht, dann mit fünf Fingern, ohne Ringe und Tätowierungen | ganze Fläche, Glas und Metall | K3, K6 |
-| KL-4 | **Mechanik plausibel:** Schlüssel mit Reide, Schulter und Bart, Einschnitte an der richtigen Kante; Zylinder mit Schließbart und richtigem Umriss; Klappschlüssel mit Gelenk; keine doppelten, verschmolzenen oder schwebenden Teile | Mechanik-Block Satz für Satz | K2 |
-| KL-5 | **Format und Lage:** quadratisch, quer oder hoch wie bestellt; Motiv dort, wo die Familie es verlangt (Hero Desktop rechts mit leerer Textzone links, Hero mobil tief im Bild zwischen etwa 66 und 92 % der Bildhöhe mit leeren oberen 65 % (Klärung K-31); sonst mittig mit Rand) | Gesamteindruck | K7 (grob), K8 |
+| KL-1 | **Keine Schrift, keine Zeichen:** Buchstaben, Ziffern, Pseudo-Schrift, Logos, Embleme, Prägungen mit Zeichen, Kennzeichen, Hausnummern, Namens- oder Klingelschilder, Text auf Displays und Papieren | Tasten, Schlüsselköpfe, Zylinderstirn, Werkzeuge, Displays, Dokumente, Türen, Fahrzeuge | K.-o. K1 |
+| KL-2 | **Kein Gemini-Zeichen**, kein Wasserzeichen, Stempel, Rahmen, Signatur | Ecken, besonders unten rechts | K.-o. K5 |
+| KL-3 | **Keine Personen:** kein Gesicht, auch nicht angeschnitten, gespiegelt, als Silhouette; Hände nur, wo der Eintrag sie vorsieht, dann mit fünf Fingern, ohne Ringe und Tätowierungen | ganze Fläche, Glas und Metall | K.-o. K3, K.-o. K6 |
+| KL-4 | **Mechanik plausibel:** Schlüssel mit Reide, Schulter und Bart, Einschnitte an der richtigen Kante; Zylinder mit Schließbart und richtigem Umriss; Klappschlüssel mit Gelenk; keine doppelten, verschmolzenen oder schwebenden Teile | Mechanik-Block Satz für Satz | K.-o. K2 |
+| KL-5 | **Format und Lage:** quadratisch, quer oder hoch wie bestellt; Motiv dort, wo die Familie es verlangt (Hero Desktop rechts mit leerer Textzone links, Hero mobil tief im Bild zwischen etwa 66 und 92 % der Bildhöhe mit leeren oberen 65 % (Klärung K-31); sonst mittig mit Rand) | Gesamteindruck | K.-o. K7 (grob), K.-o. K8 |
 | KL-6 | **Familie getroffen:** Stil (Zeichnung oder Foto), Hintergrund (Weiß, freigestellt, Szene), Licht und Farbstimmung wie im Familienblock; beim Hero ist die Textzone sehr dunkel und ruhig | Vergleich mit dem ersten gewählten Bild der Familie | Q1, Q2, Q3 (grob) |
-| KL-7 | **Richtiges Motiv aus dem Angebot:** das, was der Bildauftrag beschreibt; kein Tresor, Briefkasten, Mülltonnenschloss; in Familie A Farbe nur in A02 und dort nur ein farbiges Teil | Bildauftrag lesen, Dokument 12 | K9, K12 |
-| KL-8 | **Keine Marke erkennbar:** kein Fahrzeug, das an ein Modell erinnert; keine typischen Herstellermerkmale an Zylindern, Beschlägen, Schlüsseln | Kühlergrill, Leuchten, Griffform, Kopfform | K4 |
-| KL-9 | **Ehrliche Anmutung:** wirkt nicht wie eigene Werkstatt, eigenes Team oder echter Kundenauftrag; keine Einbruchs-, Gewalt- oder Anleitungsszene; kein nachgestelltes Referenzbild | „Würde ein Kunde das für ein Foto aus dem Betrieb halten?“ | K10, K11, K13 |
+| KL-7 | **Richtiges Motiv aus dem Angebot:** das, was der Bildauftrag beschreibt; kein Tresor, Briefkasten, Mülltonnenschloss; in Familie A Farbe nur in A02 und dort nur ein farbiges Teil | Bildauftrag lesen, Dokument 12 | K.-o. K9, K.-o. K12 |
+| KL-8 | **Keine Marke erkennbar:** kein Fahrzeug, das an ein Modell erinnert; keine typischen Herstellermerkmale an Zylindern, Beschlägen, Schlüsseln | Kühlergrill, Leuchten, Griffform, Kopfform | K.-o. K4 |
+| KL-9 | **Ehrliche Anmutung:** wirkt nicht wie eigene Werkstatt, eigenes Team oder echter Kundenauftrag; keine Einbruchs-, Gewalt- oder Anleitungsszene; kein nachgestelltes Referenzbild | „Würde ein Kunde das für ein Foto aus dem Betrieb halten?“ | K.-o. K10, K.-o. K11, K.-o. K13 |
 | KL-10 | **Bildgüte:** scharf, keine verwaschenen Flächen, keine Treppenkanten, keine groben Artefakte; Modell nicht „Lite“ | Großansicht | Q6 |
 
 ### 1.2 Volle Abnahme durch CODE (an der Datei)
@@ -75,7 +75,7 @@ CODE prüft jede heruntergeladene Datei in dieser Reihenfolge. Werkzeuge: ein Sk
 | MS-3 | A, K, F | Rand: äußere 2 % jeder Seite | Mittelwert mindestens 250 je Kanal, Motiv berührt den Rand nicht; bei K kein Schatten | Q4, Q2; bei K Voraussetzung für 5.4 |
 | MS-4 | A | Farbe: Anteil der Punkte mit Buntheit (HSV-Sättigung über 25 % und Helligkeit über 20 %) | A01, A03 bis A06 höchstens 0,5 %; A02 genau eine zusammenhängende Farbfläche im Schlüsselkopf, Farbton passend zum Akzent (Orange etwa 15 bis 40 Grad, Blau etwa 200 bis 225 Grad) | K12, Q8 |
 | MS-5 | alle | Seitenverhältnis: Abweichung von der Sollvorgabe in % | siehe T-3 | K7 |
-| MS-6 | alle | Zuschnittprobe: Rahmen des Endformats und des engsten Zuschnitts auf eine Vorschau legen (Hero 8:3 und 15:26, mobil zusätzlich die Fläche 390 × 614 mit `object-position: center top` aus Dokument 08; C und R 16:10 und 1,3:1; L das Format der Bildstelle; B01 ≈ 1,06:1 im Kasten und 3:2 mobil, B02 bis B05 16:9, Klärung K-22) | Motiv vollständig im Rahmen; beim Hero wichtige Teile mindestens 7 % vom oberen und unteren Rand | K8 |
+| MS-6 | alle | Zuschnittprobe: Rahmen des Endformats und des engsten Zuschnitts auf eine Vorschau legen (Hero 8:3 und 15:26, mobil zusätzlich die Fläche 390 × 676 (`aspect-ratio: 15/26`, ganzes Bild sichtbar), bei Wachstum `object-position: center bottom`, Kacheln überlappen höchstens die unteren 56 px (Klärung K-31); C und R 16:10 und 1,3:1; L das Format der Bildstelle; B01 ≈ 1,06:1 im Kasten und 3:2 mobil, B02 bis B05 16:9, Klärung K-22) | Motiv vollständig im Rahmen; beim Hero wichtige Teile mindestens 7 % vom oberen und unteren Rand | K8 |
 
 Zu MS-1 misst CODE zusätzlich die genaue Textzone aus Dokument 08 (Desktop bei 1440 px Breite x 116 bis 811, y 96 bis 519; mobil bei 390 px x 24 bis 366, y 56 bis etwa 440). Die mobile Textzone liegt damit innerhalb der oberen 65 % des Bildes (390 × 676, also bis y ≈ 440). Dort ist 118 von 255 die harte Grenze für 4,5:1; die Grenze 110 aus MS-1 ist bewusst strenger und gilt für die Punktzahl. Die Dokumente 06 und 13 verweisen für diese Werte auf MS-1 und nennen keine abweichenden Schwellen (Klärung K-05, Dokument 20).
 
@@ -206,7 +206,7 @@ _werkstatt/ausbau/bilder/arbeit/kontaktbogen/
 _werkstatt/ausbau/daten/bilder/bildprotokoll.csv    Kopie des Blatts „Bildprotokoll“ mit den Spalten von CODE
 ```
 
-**Protokollort (Klärung K-08, Dokument 20):** CHROME führt das Bildprotokoll in einer einzigen Google-Tabelle „SM24-Protokoll“, die der Nutzer in E-07 im Betriebskonto anlegt (Blätter „Bildprotokoll“, „Konten“ und je Fahrzeuglos „F19-<los>“ mit Kopfzeile nach Dokument 19). CHROME legt keine weiteren Tabellen an. Ohne Tabelle kommen die Zeilen als CSV-Block in der Nachricht an CODE, höchstens 40 Zeilen je Nachricht (Dokument 02, Abschnitt 5.2). Die Tabelle wird nie öffentlich geteilt und nie ins Repository übernommen.
+**Protokollort (Klärung K-08, Dokument 20):** CHROME führt das Bildprotokoll in einer einzigen Google-Tabelle „SM24-Protokoll“, die der Nutzer in E-07 im Betriebskonto anlegt (Blätter „Bildprotokoll“, „Konten“, „F19-Fortschritt“ (Übersicht der Fahrzeuglose nach Dokument 19) und je Fahrzeuglos „F19-<los>“ mit Kopfzeile nach Dokument 19). CHROME legt keine weiteren Tabellen an. Ohne Tabelle kommen die Zeilen als CSV-Block in der Nachricht an CODE, höchstens 40 Zeilen je Nachricht (Dokument 02, Abschnitt 5.2). Die Tabelle wird nie öffentlich geteilt und nie ins Repository übernommen.
 
 **Wer verschiebt was:**
 
@@ -350,13 +350,13 @@ Nie wird ein Bild vergrößert, um eine Master-Größe zu erreichen. Nie wird ei
 | B01 | 1600 × 1200 | 85 | nein |
 | B02 bis B05 | 1920 × 1080 | 85 | nein |
 
-Hero mobil ist überall das eigene Hochformat 15:26, erzeugt in 9:16, mit dem Master 1170 × 2028 px (Klärung K-03, Dokument 20). Die Angabe 750 × 1300 in den Dokumenten 07, 08, 11 und 13 bezeichnet Verhältnis und Anzeigebasis, nicht die Dateigröße. Der größere Master sorgt dafür, dass Telefone mit dreifacher Pixeldichte ein scharfes Bild erhalten (F-11-4, damit erledigt); Next liefert je nach Gerät 640 bis 1170 px aus. Liegt das mobile LCP-Bild über dem Gewichtsvorschlag (EK-05, Dokument 08), vergleicht CODE für das mobile Bild `quality` 60 und 75 im Kontaktbogen wie bei großen, ruhigen Flächen (unten) und vermerkt das Ergebnis in `BILDRECHTE.md`; der Master bleibt 1170 × 2028 px.
+Hero mobil ist überall das eigene Hochformat 15:26, erzeugt in 9:16, mit dem Master 1170 × 2028 px (Klärung K-03, Dokument 20). Die Angabe 750 × 1300 in den Dokumenten 07, 08, 11 und 13 bezeichnet Verhältnis und Anzeigebasis, nicht die Dateigröße. Der größere Master sorgt dafür, dass Telefone mit dreifacher Pixeldichte ein scharfes Bild erhalten (F-11-4, damit erledigt); Bei dreifacher Pixeldichte wählt der Browser die Stufe 1200; Next vergrößert nicht und liefert die Masterbreite 1170. `deviceSizes` bleibt unverändert (Klärung K-37). Liegt das mobile LCP-Bild über dem Gewichtsvorschlag (EK-05, Dokument 08), vergleicht CODE für das mobile Bild `quality` 60 und 75 im Kontaktbogen wie bei großen, ruhigen Flächen (unten) und vermerkt das Ergebnis in `BILDRECHTE.md`; der Master bleibt 1170 × 2028 px.
 
 Grenze je Master-Datei: 800 KB (Test in 5.7). Überschreitet ein Master sie, senkt CODE die Qualität in Schritten von 5 bis höchstens 75 und prüft die Schärfe im Kontaktbogen.
 
 **Feste Auslieferungsbreiten:** Mit den Standardwerten von Next 16 (`deviceSizes` 640, 750, 828, 1080, 1200, 1920, 2048, 3840; `imageSizes` 32, 48, 64, 96, 128, 256, 384) und den `sizes` der folgenden Tabelle liefert der Optimierer diese Breiten aus. CODE erzeugt sie für jedes Master einmal als AVIF und als WebP im Arbeitsordner, prüft Schärfe und Gewicht und commitet sie nicht.
 
-| Bildstelle | `sizes` (Quelle) | Breiten, die Next ausliefert (1x bis 3x) | Gewicht AVIF / WebP bei der mittleren Breite (Vorschlag, **unsicher**) | `quality` |
+| Bildstelle | `sizes` (Quelle; maßgeblich ist der gemeinsame Ausdruck aus Dokument 08 ab 768 px und Dokument 11, Abschnitt 13 mobil, Klärung K-36) | Breiten, die Next ausliefert (1x bis 3x) | Gewicht AVIF / WebP bei der mittleren Breite (Vorschlag, **unsicher**) | `quality` |
 |---|---|---|---|---|
 | Hero Desktop H01 bis H03 | `100vw` (Dokument 07, Abschnitt 6) | 828 bis 2560, je nach Fensterbreite und Pixeldichte | höchstens 160 / 240 KB bei 1920 | 75 |
 | Hero mobil | `100vw` | 640, 750, 828, 1080, 1170 | höchstens 90 / 130 KB bei 828 | 75 |
@@ -364,13 +364,13 @@ Grenze je Master-Datei: 800 KB (Test in 5.7). Überschreitet ein Master sie, sen
 | Kategorie-Kachel K01 bis K21 | `(min-width: 1024px) 149px, 141px` (Dokument 07, Abschnitt 8) | 256, 384, 640 | höchstens 20 / 30 KB bei 384 | 75 |
 | Direktkauf-Karte mit K07 | `(min-width: 1024px) 284px, 326px` (Dokument 08) | 384, 640, 750, 1080 | höchstens 30 / 45 KB bei 640 | 75 |
 | Fahrzeugklasse F01 bis F06 | `(min-width: 1024px) 149px, 141px` (Dokument 08) | 256, 384, 640 | höchstens 20 / 30 KB bei 384 | 75 |
-| Kopfbild Leistungsseite (L) | `(min-width: 1024px) 503px, 100vw` (Dokument 09), LCP der Seite | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
+| Kopfbild Leistungsseite (L) | `(min-width: 1024px) 503px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 48px)` (Dokument 09; mobil Dokument 11, Abschnitt 13), LCP der Seite | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
 | Bildkarte klein (C02 bis C06, L30 bis L46) | `(min-width: 1024px) 387px, 293px`, bei vier Spalten `284px` (Dokument 07, Abschnitt 9; Dokument 08) | 384, 640, 750, 828, 1080, 1200 | höchstens 50 / 75 KB bei 828 | 75 |
-| Bildkarte groß C01 | `(min-width: 1024px) 503px, 100vw` (Dokument 08) | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
+| Bildkarte groß C01 | `(min-width: 1024px) 503px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 48px)` (Dokument 08; mobil Dokument 11, Abschnitt 13) | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
 | Ratgeber-Karte R01 bis R18 | `(min-width: 1024px) 284px, 293px` auf der Startseite, sonst `387px` (Dokument 07, Abschnitt 15; Dokument 08) | 384, 640, 750, 828, 1080, 1200 | höchstens 50 / 75 KB bei 828 | 75 |
-| Band B01 | `(min-width: 1024px) 503px, 100vw` (Dokument 08) | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
-| Band B02 | `(min-width: 1024px) 695px, 100vw` (Dokument 08) | 750, 828, 1080, 1200, 1920 | höchstens 90 / 130 KB bei 1200 | 75 |
-| Kopfbild B03 bis B05 | `(min-width: 1024px) 503px, 100vw` (Dokument 09, Abschnitt 2.3), LCP der Seite | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
+| Band B01 | `(min-width: 1024px) 503px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 48px)` (Dokument 08; mobil Dokument 11, Abschnitt 13) | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
+| Band B02 | `(min-width: 1024px) 695px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 48px)` (Dokument 08; mobil Dokument 11, Abschnitt 13) | 750, 828, 1080, 1200, 1920 | höchstens 90 / 130 KB bei 1200 | 75 |
+| Kopfbild B03 bis B05 | `(min-width: 1024px) 503px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 48px)` (Dokument 09, Abschnitt 2.3; mobil Dokument 11, Abschnitt 13), LCP der Seite | 640, 750, 828, 1080, 1200 | höchstens 70 / 100 KB bei 1080 | 75 |
 
 Welche Breite Next wählt, folgt aus `sizes`, Pixeldichte und den Listen `deviceSizes` und `imageSizes`; über die Breite des Masters geht Next nie hinaus. Die Angabe „480 und 960 px“ für Kategoriebilder in Dokument 07 meint die Darstellung 1x und 2x; ausgeliefert werden die nächstgrößeren Breiten der Liste. `quality` 60 bleibt für große, ruhige Flächen (etwa B03 bis B05), wenn das Gewicht sonst über dem Vorschlag liegt; CODE vergleicht dann 60 und 75 im Kontaktbogen. Ein `quality`-Wert außerhalb von `images.qualities` wird von Next auf den nächsten erlaubten Wert gesetzt; darum stehen hier nur 60, 75 und 85.
 

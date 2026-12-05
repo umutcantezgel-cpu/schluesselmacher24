@@ -280,7 +280,7 @@ Alle nutzen `LeistungsArtikel` und damit die Vorlage. Das Bild, das heute in „
 ### 3.13 Service und Termin, Vor-Ort, Kontakt, Beratung, Partner
 
 - `/service-und-termin`: **Kopf** B04 (16:9). Die Kopfgrafik `AblaufGrafik` (`service-und-termin/page.tsx:157-160`) geht; `PHASEN_SCHRITTE` (Bestand) werden Schrittpillen im ersten Abschnitt. Abschluss: Dunkles Band. `/anfrage` und `/terminstatus`: Arbeitsseiten ohne Kopfbild.
-- `/service-und-termin/vor-ort`: **Kopf** L29 (4:3, Bildstelle `vor-ort-montage`, heute neben dem Ablauf `vor-ort/page.tsx:168`; dort entfällt es). Erreichbarkeit nur im Wortlaut. Rote Linie R13: Rubrik `schluesseldienst-vor-ort` hat kein belegtes `nachweis`; ein Kasten erscheint nur mit vorhandenem Seitentext (prüfen, unsicher).
+- `/service-und-termin/vor-ort`: **Kopf** L29 (4:3, Bildstelle `vor-ort-montage`, heute neben dem Ablauf `vor-ort/page.tsx:168`; dort entfällt es). Erreichbarkeit nur im Wortlaut. Rote Linie R13: Nachweis im Bestand vorhanden (`vor-ort/page.tsx:179-183`, `Alert` „Nachweis der Verfügungsberechtigung“); der Kasten ist Pflicht und bleibt im Wortlaut erhalten.
 - `/service-und-termin/kontakt`: **Kopf** E01 (`kontakt-eingang`, `kontakt/page.tsx:179`), nur Echtfoto; ohne E01 ohne Bild. Anfahrtsskizze (`:190`) bleibt als Funktion. Anschrift, Telefon, Erreichbarkeit unverändert aus den Einstellungen (G9).
 - `/beratung`: Kopf ohne Bild (keine ID, F-09-4). Formular unverändert.
 - `/partner-werden`: **Kopf** B03 (16:9). Unterseiten `auftraege-erhalten`, `kfz-betriebe`, `kooperation`, `netzwerk-deutschland` (Vorlage `components/partner/gewinnung-seite.tsx`): Kopf ohne Bild (F-09-4); `AblaufGrafik` (`:156-161`) geht und wird Schrittpillen aus denselben Schrittdaten.
@@ -369,7 +369,7 @@ Spalte **RL R13** (Rote Linie R13): x = Hinweiskasten Pflicht (Ort nach 2.4), n 
 | `/tuer-und-schliesstechnik` · `/tuer-und-schliesstechnik/[slug]` (10) | L27 · L30 bis L39 | F-09-5 | Themenwelt · Leistung |
 | `/sicherheitstechnik` · `/sicherheitstechnik/[slug]` (7) | L28 · L40 bis L46 | – | Themenwelt · Leistung |
 | `/sicherheitstechnik/sicherheitscheck`, `/service-und-termin/anfrage`, `/service-und-termin/terminstatus`, `/beratung` | – (F-09-4 für `/beratung`) | – | Arbeitsseite |
-| `/service-und-termin` · `/service-und-termin/vor-ort` · `/service-und-termin/kontakt` | B04 · L29 · E01 oder – | – (vor-ort unsicher) | Themenwelt · Leistung |
+| `/service-und-termin` · `/service-und-termin/vor-ort` · `/service-und-termin/kontakt` | B04 · L29 · E01 oder – | vor-ort: Bestandstext `vor-ort/page.tsx:179-183`, Kasten Pflicht | Themenwelt · Leistung |
 | `/partner-werden` · vier Unterseiten | B03 · – | – | Leistung |
 | `/ratgeber` · `/ratgeber/[slug]` (8) | – · R01 bis R08 | – | Liste · Beitrag |
 | `/tutorials` · `/tutorials/[slug]` (10) | – · R09 bis R18 | – | Liste · Beitrag |

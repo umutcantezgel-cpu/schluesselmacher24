@@ -260,22 +260,22 @@ Die Antwort gibst du wörtlich an CODE weiter (`[CHROME] H-1 · erledigt · Nutz
 
 ### 4.2 Kennungen im Protokoll
 
-| Schritt | `auftrag_id` | `stil` | `akzent` | `prompt_ref` | `seitenverhaeltnis_soll` | Dokument 13 |
-|---|---|---|---|---|---|---|
-| M-01 | A01a | Z | - | `14:A01:Z:a` | 1:1 | M1 |
-| M-02 | A01a | R | - | `14:A01:R:a` | 1:1 | M2 |
-| M-03 | A02a | Z | O | `14:A02:Z+O:a` | 1:1 | M3 |
-| M-04 | A02a | Z | B | `14:A02:Z+B:a` | 1:1 | M4 |
-| M-05 | A02a | R | O | `14:A02:R+O:a` | 1:1 | M5 |
-| M-06 | A02a | R | B | `14:A02:R+B:a` | 1:1 | M6 |
-| M-07 | H01a | - | - | `14:H01:D:a` | 21:9 | |
-| M-08 | H01a-M | - | - | `14:H01:M:a` | 9:16 | |
-| M-09 | H02a | - | - | `14:H02:D:a` | 21:9 | |
-| M-10 | H02a-M | - | - | `14:H02:M:a` | 9:16 | |
-| M-11 | H03a | - | - | `14:H03:D:a` | 21:9 | |
-| M-12 | H03a-M | - | - | `14:H03:M:a` | 9:16 | |
+| Schritt | `auftrag_id` | `stil` | `akzent` | `prompt_ref` | `seitenverhaeltnis_soll` |
+|---|---|---|---|---|---|
+| M-01 | A01a | Z | - | `14:A01:Z:a` | 1:1 |
+| M-02 | A01a | R | - | `14:A01:R:a` | 1:1 |
+| M-03 | A02a | Z | O | `14:A02:Z+O:a` | 1:1 |
+| M-04 | A02a | Z | B | `14:A02:Z+B:a` | 1:1 |
+| M-05 | A02a | R | O | `14:A02:R+O:a` | 1:1 |
+| M-06 | A02a | R | B | `14:A02:R+B:a` | 1:1 |
+| M-07 | H01a | - | - | `14:H01:D:a` | 21:9 |
+| M-08 | H01a-M | - | - | `14:H01:M:a` | 9:16 |
+| M-09 | H02a | - | - | `14:H02:D:a` | 21:9 |
+| M-10 | H02a-M | - | - | `14:H02:M:a` | 9:16 |
+| M-11 | H03a | - | - | `14:H03:D:a` | 21:9 |
+| M-12 | H03a-M | - | - | `14:H03:M:a` | 9:16 |
 
-Dieselbe `auftrag_id` kommt mehrfach vor (A01a als Zeichnung und als Render). Eindeutig wird die Zeile durch `stil` und `akzent`. Die Promptdatei ergibt sich aus `prompt_ref` (Abschnitt 8.2), etwa `14:A02:Z+O:a` → `prompts/14-A02-ZO-a.txt`. Die Musterrunde folgt Klärung K-01 (Dokument 20): A01 und A02 je als Zeichnung und Render, nur A02 trägt Farbe, A03 ist nicht Teil der Musterrunde. Dokument 13 nennt die sechs A-Muster M1 bis M6; im Protokoll und in Meldungen gelten die Schritt-IDs M-01 bis M-06.
+Dieselbe `auftrag_id` kommt mehrfach vor (A01a als Zeichnung und als Render). Eindeutig wird die Zeile durch `stil` und `akzent`. Die Promptdatei ergibt sich aus `prompt_ref` (Abschnitt 8.2), etwa `14:A02:Z+O:a` → `prompts/14-A02-ZO-a.txt`. Die Musterrunde folgt Klärung K-01 (Dokument 20): A01 und A02 je als Zeichnung und Render, nur A02 trägt Farbe, A03 ist nicht Teil der Musterrunde. Die A-Muster heißen überall M-01 bis M-06, auch in Dokument 13 (Klärung K-34).
 
 ### 4.3 Was nach H-2 aus der Musterrunde wird
 
