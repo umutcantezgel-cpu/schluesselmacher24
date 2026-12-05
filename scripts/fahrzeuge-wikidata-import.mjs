@@ -157,9 +157,12 @@ export const BAUREIHEN_MARKEN = new Set(['BMW', 'Mercedes-Benz', 'Alpina']);
 /** Typen, die kein Serienfahrzeug sind: Rennwagen-Modell, Konzeptfahrzeug, Prototyp, Rallyeauto, Rennwagen. */
 export const KEINE_SERIE = new Set(['Q90834785', 'Q850270', 'Q1061524', 'Q2266284', 'Q673687', 'Q752392']);
 
+/** Einzelne Renn- und Versuchsfahrzeuge, die Wikidata als Automodell führt (Jaguar XJ13, VW Scirocco GT24). */
+export const KEIN_SERIENMODELL = new Set(['Q1280758', 'Q1796873']);
+
 /** Wörter, die eine Ausstattung, einen Aufbau, ein Sportmodell oder einen anderen Markt bezeichnen. */
 const KEINE_GENERATION =
-  /\b(rally\d?|rallye|wrc|s\d{3,4}|r\d|gt\d|concept|konzept|prototyp\w*|study|studie|north american|china|chinese|usa|us-version|indien|india|japan|sedan|limousine|kombi|variant|avant|touring|sportback|cabrio\w*|coupe|coupé|roadster|allroad|plus|sportsvan|van|pickup|pick-up|electric|elektro|e-tron|hybrid|gti|gtd|gte|opc|rs\s?\d*|amg|cup|racing|race|trophy|facelift|camping|cross|scout|stepway|verso|classic|country|playa|type r|z\d\d|zr\d|zl\d|grand sport|st|active|4tc|north america\w*|acura|r|r\d+|vr\d|v\d{1,2}|g\d0|gt)\b/i;
+  /\b(rally\d?|rallye|wrc|s\d{3,4}|r\d|gt\d+|concept|konzept|prototyp\w*|study|studie|north american|china|chinese|usa|us-version|indien|india|japan|sedan|limousine|kombi|variant|avant|touring|sportback|cabrio\w*|coupe|coupé|roadster|allroad|plus|sportsvan|van|pickup|pick-up|electric|elektro|e-tron|hybrid|gti|gtd|gte|opc|rs\s?\d*|amg|cup|racing|race|trophy|facelift|camping|cross|scout|stepway|verso|classic|country|playa|type r|z\d\d|zr\d|zl\d|grand sport|st|active|4tc|north america\w*|acura|r|r\d+|vr\d|v\d{1,2}|g\d0|gt)\b/i;
 
 /**
  * Rest des Namens nach Marke und Reihe, wenn der Name damit beginnt („VW Golf VII“ mit Volkswagen/Golf → „VII“).
@@ -297,7 +300,7 @@ export function generationenAusWikidata(katalog, { eintraege, bez, jahre }) {
   const name = (it) => it.de ?? it.en ?? null;
   const istSerie = (q) => {
     const typen = bez.get(q)?.P31 ?? eintraege.get(q)?.typen ?? new Set();
-    return (typen.has('Q3231690') || typen.has('Q59773381')) && ![...typen].some((t) => KEINE_SERIE.has(t));
+    return !KEIN_SERIENMODELL.has(q) && (typen.has('Q3231690') || typen.has('Q59773381')) && ![...typen].some((t) => KEINE_SERIE.has(t));
   };
   // Teile je Modellreihe (P179).
   const teile = new Map();
@@ -385,8 +388,9 @@ export function generationenAusWikidata(katalog, { eintraege, bez, jahre }) {
       // ohne Reihennamen („Mercedes-Benz Baureihe 205“, „BMW E90“).
       const r = restVon(it);
       // Ganzer Generationsname nur als Teil der Reihe oder bei Marken mit Baureihencodes („BMW E90“, „W205“);
-      // sonst führte die Folge zu Nachfolgemodellen („Ferrari F12“ nach dem 599 GTB).
-      const ganz = weg === 'P179' || (weg === 'Folge' && BAUREIHEN_MARKEN.has(marke)) ? [it.de, it.en].find((x) => istGenerationsName(x, marke)) : undefined;
+      // sonst führte die Folge zu Nachfolgemodellen („Ferrari F12“ nach dem 599 GTB). Reine Typnummern („Mercedes-Benz
+      // 260“) liefen über viele Baureihen; ihnen ordnet die Folge keine ganzen Baureihennamen zu.
+      const ganz = weg === 'P179' || (weg === 'Folge' && BAUREIHEN_MARKEN.has(marke) && !/^\d+$/.test(reihe.reihe)) ? [it.de, it.en].find((x) => istGenerationsName(x, marke)) : undefined;
       const anzeige = r && istGenerationsRest(r.rest, buchstaben >= 2) ? r.name : ganz;
       if (!anzeige) {
         verworfen.push({ id: reihe.id, q, name: n, grund: 'keine Generationsbezeichnung' });

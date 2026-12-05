@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { Select, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
@@ -121,7 +121,7 @@ export function MarkeModellAuswahl({ katalog, status, laden, marke, reiheId, onM
           </Select>
         )}
       </Field>
-      <Field label={modellLabel} hint={marke && bereit ? `${reihen.length} Modellreihen` : undefined}>
+      <Field label={modellLabel} hint={marke && bereit ? `${reihen.length} ${reihen.length === 1 ? 'Modellreihe' : 'Modellreihen'}` : undefined}>
         {({ id, describedBy }) => (
           <Select
             id={id}
@@ -178,7 +178,8 @@ const LEER: MotorWahl = { motor: '', typschluessel: '', angabe: '' };
 
 /** Wahl aus einer Motorisierung und, wenn eindeutig oder gewählt, ihrem Typschlüssel. */
 function wahlAus(m: Motorisierung, tsn = ''): MotorWahl {
-  const variante = tsn ? m.varianten.find((v) => v.tsn === tsn) : m.varianten.length === 1 ? m.varianten[0] : undefined;
+  const mitTsn = m.varianten.filter((v) => v.tsn);
+  const variante = tsn ? mitTsn.find((v) => v.tsn === tsn) : mitTsn.length === 1 ? mitTsn[0] : undefined;
   return { motor: m.schluessel, typschluessel: variante?.tsn ?? '', angabe: motorAngabe(m, variante) };
 }
 
@@ -200,17 +201,28 @@ export function MotorisierungAuswahl({ reiheId, wahl, onWahl, maxLaenge = 200 }:
     [gewaehlt, gefiltert],
   );
   const hinweisId = useId();
+  /** Typschlüssel der gewählten Motorisierung (Varianten ohne Typschlüssel zählen nicht). */
+  const tsnListe = gewaehlt?.varianten.filter((v) => v.tsn) ?? [];
 
   const mitListe = status === 'bereit' && alle.length > 0;
-  const frei = !mitListe || wahl.motor === MOTOR_FREI;
+  // Freie Angabe ohne Listenwahl (etwa nach einem Modellwechsel) zeigt die Liste als „Nicht in der Liste“.
+  const motorWert = wahl.motor || (mitListe && wahl.angabe.trim() ? MOTOR_FREI : '');
+  const frei = !mitListe || motorWert === MOTOR_FREI;
+  /** Stammt die Wahl aus der Suche? Dann nimmt die Suche sie auch zurück; eine Wahl von Hand bleibt. */
+  const automatisch = useRef(false);
 
   function filterAendern(text: string) {
     setFilter(text);
+    // Nur ein vollständiger Typschlüssel mit genau einem Treffer wird übernommen, nie ein Zwischenstand.
+    const tsn = tsnAusEingabe(text);
     const treffer = filtereMotorisierungen(alle, text);
-    // Ein eindeutiger Treffer wird übernommen, beim Typschlüssel mit diesem Schlüssel.
-    if (text.trim() && treffer.length === 1) {
-      const tsn = tsnAusEingabe(text);
-      onWahl(wahlAus(treffer[0], tsn && treffer[0].varianten.some((v) => v.tsn === tsn) ? tsn : ''));
+    const eindeutig = tsn && treffer.length === 1 && treffer[0].varianten.some((v) => v.tsn === tsn) ? treffer[0] : null;
+    if (eindeutig && tsn && (!wahl.motor || automatisch.current)) {
+      automatisch.current = true;
+      onWahl(wahlAus(eindeutig, tsn));
+    } else if (!eindeutig && automatisch.current) {
+      automatisch.current = false;
+      onWahl(LEER);
     }
   }
 
@@ -250,16 +262,17 @@ export function MotorisierungAuswahl({ reiheId, wahl, onWahl, maxLaenge = 200 }:
             {filter.trim()
               ? gefiltert.length === 0
                 ? 'Keine Motorisierung passt. Prüfen Sie die Eingabe oder wählen Sie „Nicht in der Liste“.'
-                : `${gefiltert.length} von ${alle.length} Motorisierungen passen.`
-              : `${alle.length} Motorisierungen laut Kraftfahrt-Bundesamt.`}
+                : `${gefiltert.length} von ${alle.length} Motorisierungen ${gefiltert.length === 1 ? 'passt' : 'passen'}.`
+              : `${alle.length} ${alle.length === 1 ? 'Motorisierung' : 'Motorisierungen'} laut Kraftfahrt-Bundesamt.`}
           </p>
           <Field label="Motorisierung (freiwillig)">
             {({ id, describedBy }) => (
               <Select
                 id={id}
                 aria-describedby={describedBy}
-                value={wahl.motor}
+                value={motorWert}
                 onChange={(event) => {
+                  automatisch.current = false;
                   const wert = event.target.value;
                   if (wert === MOTOR_FREI) onWahl({ motor: MOTOR_FREI, typschluessel: '', angabe: '' });
                   else {
@@ -282,7 +295,7 @@ export function MotorisierungAuswahl({ reiheId, wahl, onWahl, maxLaenge = 200 }:
               </Select>
             )}
           </Field>
-          {gewaehlt && gewaehlt.varianten.length > 1 && (
+          {gewaehlt && tsnListe.length > 1 && (
             <Field label="Typschlüssel aus Feld 2.2 (freiwillig)" hint="Steht im Fahrzeugschein unter 2.2, die ersten drei Zeichen.">
               {({ id, describedBy }) => (
                 <Select
@@ -290,10 +303,13 @@ export function MotorisierungAuswahl({ reiheId, wahl, onWahl, maxLaenge = 200 }:
                   aria-describedby={describedBy}
                   className="font-mono"
                   value={wahl.typschluessel}
-                  onChange={(event) => onWahl(wahlAus(gewaehlt, event.target.value))}
+                  onChange={(event) => {
+                    automatisch.current = false;
+                    onWahl(wahlAus(gewaehlt, event.target.value));
+                  }}
                 >
                   <option value="">Weiß ich nicht</option>
-                  {gewaehlt.varianten.map((v) => (
+                  {tsnListe.map((v) => (
                     <option key={v.tsn} value={v.tsn}>
                       {v.tsn}
                       {v.handelsname ? ` · ${v.handelsname}` : ''}
@@ -303,10 +319,10 @@ export function MotorisierungAuswahl({ reiheId, wahl, onWahl, maxLaenge = 200 }:
               )}
             </Field>
           )}
-          {gewaehlt && gewaehlt.varianten.length === 1 && (
+          {gewaehlt && tsnListe.length === 1 && (
             <p className="text-small text-foreground-muted">
-              Typschlüssel <span className="font-mono font-semibold text-foreground">{gewaehlt.varianten[0].tsn}</span>
-              {gewaehlt.varianten[0].handelsname ? ` (${gewaehlt.varianten[0].handelsname})` : ''}
+              Typschlüssel <span className="font-mono font-semibold text-foreground">{tsnListe[0].tsn}</span>
+              {tsnListe[0].handelsname ? ` (${tsnListe[0].handelsname})` : ''}
             </p>
           )}
         </>
@@ -323,7 +339,10 @@ export function MotorisierungAuswahl({ reiheId, wahl, onWahl, maxLaenge = 200 }:
               aria-describedby={describedBy}
               value={wahl.angabe}
               maxLength={maxLaenge}
-              onChange={(event) => onWahl({ motor: mitListe ? MOTOR_FREI : '', typschluessel: '', angabe: event.target.value })}
+              onChange={(event) => {
+                automatisch.current = false;
+                onWahl({ motor: mitListe ? MOTOR_FREI : '', typschluessel: '', angabe: event.target.value });
+              }}
               autoComplete="off"
             />
           )}

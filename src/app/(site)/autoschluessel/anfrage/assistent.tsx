@@ -491,11 +491,16 @@ export function Assistent({
     if (!data.makeSlug || !data.modelSlug || data.modelSlug === OTHER_MODEL) return null;
     return katalogStand.katalog.find((e) => e.bestandsModell === `${data.makeSlug}/${data.modelSlug}`) ?? null;
   }, [katalogStand.katalog, data.reiheId, data.makeSlug, data.modelSlug]);
-  /** Generationen zur Auswahl: aus der gewählten Reihe, sonst aus der Reihe des gepflegten Modells. */
-  const generationen = useMemo(
-    () => (data.generationen.length > 0 ? data.generationen : (reihe?.generationen ?? [])),
-    [data.generationen, reihe],
-  );
+  /**
+   * Generationen zur Auswahl: aus der gewählten Reihe, sonst aus der Reihe des gepflegten Modells. Beim gepflegten
+   * Modell nur die, deren Bauzeitraum seine Jahre berührt (sonst böte „Golf I“ die Jahre ab 2003 an).
+   */
+  const generationen = useMemo(() => {
+    const alle = data.generationen.length > 0 ? data.generationen : (reihe?.generationen ?? []);
+    if (!model) return alle;
+    const bis = model.yearTo ?? currentYear;
+    return alle.filter((g) => !g.baujahrVon || (g.baujahrVon <= bis && (g.baujahrBis ?? currentYear) >= model.yearFrom));
+  }, [data.generationen, reihe, model, currentYear]);
   const reiheFuerMotor = data.reiheId || reihe?.id || null;
   useEffect(() => {
     // Generationen und Motorisierungen brauchen den Katalog auch ohne Suche (Weg über das Markenraster).
@@ -1122,7 +1127,7 @@ export function Assistent({
           {/* Generation nur bei Reihen, die welche tragen (A-047); sonst bleibt es beim Baujahr. */}
           {generationen.length > 0 && (
             <div className="sm:col-span-2">
-              <Field label="Generation (freiwillig)" hint="Grenzt die Jahre auf den Bauzeitraum der Generation ein. Quelle der Generationen: Wikidata (CC0).">
+              <Field label="Generation (freiwillig)" hint="Mit bekanntem Bauzeitraum grenzt sie die Jahre ein. Quelle der Generationen: Wikidata (CC0).">
                 {({ id, describedBy }) => (
                   <Select
                     id={id}

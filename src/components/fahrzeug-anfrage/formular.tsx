@@ -6,7 +6,7 @@ import { useMemo, useState } from 'react';
 import { SchluesselFotoFelder } from '@/components/autoschluessel/schluessel-fotos';
 import { useKatalog } from '@/components/autoschluessel/fahrzeug-suche';
 import { KATALOG_ADRESSE, KATALOG_QUELLE, KRAFTRAD_QUELLE } from '@/components/autoschluessel/fahrzeug-ziel';
-import { MarkeModellAuswahl, MotorisierungAuswahl, type MotorWahl } from '@/components/fahrzeug-auswahl/auswahl';
+import { MarkeModellAuswahl, MOTOR_FREI, MotorisierungAuswahl, type MotorWahl } from '@/components/fahrzeug-auswahl/auswahl';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
@@ -183,8 +183,12 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
     ? (katalog.katalog.find((e) => e.marke === data.hersteller.trim() && e.reihe === data.modell.trim()) ?? null)
     : null;
   const marke = listenMarke || reihe?.marke || (katalog.katalog.some((e) => e.marke === data.hersteller.trim()) ? data.hersteller.trim() : '');
-  /** Andere Reihe: Generation und Motorisierung aus der Liste gelten nicht mehr. */
-  const ohneReihenAngaben = { generation: '', motor: '', typschluessel: '', motorisierung: '' };
+  /** Andere Reihe: Generation und Motorisierung aus der Liste gelten nicht mehr; eine frei eingetragene Angabe bleibt. */
+  const ohneReihenAngaben = {
+    generation: '',
+    typschluessel: '',
+    ...(data.motor && data.motor !== MOTOR_FREI ? { motor: '', motorisierung: '' } : {}),
+  };
   const schrittName = (id: AnfrageSchritt) => schritteFuer(klasse).find((s) => s.id === id)?.short ?? id;
 
   async function absenden() {

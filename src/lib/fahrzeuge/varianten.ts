@@ -86,7 +86,15 @@ export function motorisierungen(varianten: readonly FahrzeugVariante[]): Motoris
   for (const v of varianten) {
     const schluessel = motorSchluessel(v);
     const m = jeSchluessel.get(schluessel) ?? { schluessel, kw: v.kw, kraftstoff: v.kraftstoff, allrad: v.allrad, cabrio: v.cabrio, varianten: [] };
-    m.varianten.push(v);
+    // Gleicher Typschlüssel mehrfach (mehrere Handelsnamen): eine Variante, Bestände addiert, Namen verbunden.
+    const gleich = m.varianten.find((x) => x.tsn === v.tsn);
+    if (!gleich) m.varianten.push({ ...v });
+    else {
+      gleich.bestand += v.bestand;
+      if (v.handelsname && !gleich.handelsname.split(' / ').includes(v.handelsname)) {
+        gleich.handelsname = [gleich.handelsname, v.handelsname].filter(Boolean).join(' / ');
+      }
+    }
     jeSchluessel.set(schluessel, m);
   }
   const liste = [...jeSchluessel.values()];
@@ -125,7 +133,7 @@ export function motorisierungText(m: Pick<Motorisierung, 'kw' | 'kraftstoff' | '
  */
 export function motorAngabe(m: Pick<Motorisierung, 'kw' | 'kraftstoff' | 'allrad' | 'cabrio'>, variante?: Pick<FahrzeugVariante, 'tsn' | 'handelsname'> | null): string {
   const teile = [motorisierungText(m).replace(/ · /g, ', ')];
-  if (variante) teile.push(`Typschlüssel ${variante.tsn}${variante.handelsname ? ` (${variante.handelsname})` : ''}`);
+  if (variante?.tsn) teile.push(`Typschlüssel ${variante.tsn}${variante.handelsname ? ` (${variante.handelsname})` : ''}`);
   return teile.join(', ');
 }
 
@@ -151,19 +159,23 @@ export function tsnAusEingabe(text: string): string | null {
 export function filtereMotorisierungen(liste: readonly Motorisierung[], eingabe: string): Motorisierung[] {
   const text = eingabe.trim();
   if (!text) return [...liste];
+  const zahl = /^\d{2,4}$/.test(text) ? Number(text) : null;
+  const passtLeistung = (m: Motorisierung) => zahl !== null && m.kw !== null && (Math.abs(m.kw - zahl) <= 1 || Math.abs(psAusKw(m.kw) - zahl) <= 1);
   const tsn = tsnAusEingabe(text);
   if (tsn) {
-    const treffer = liste
-      .map((m) => ({ ...m, varianten: m.varianten.filter((v) => v.tsn === tsn) }))
-      .filter((m) => m.varianten.length > 0);
-    if (treffer.length) return treffer;
-    // Mit Ziffern (und nicht bloß eine Leistung) ist es eindeutig ein Typschlüssel, der in der Reihe fehlt.
-    if (/\d/.test(text) && !/^\d{2,4}$/.test(text)) return [];
+    const jeTsn = new Map(
+      liste
+        .map((m) => ({ ...m, varianten: m.varianten.filter((v) => v.tsn === tsn) }))
+        .filter((m) => m.varianten.length > 0)
+        .map((m) => [m.schluessel, m]),
+    );
+    // Eine reine Zahl kann Leistung oder numerischer Typschlüssel sein („165“): beides, in der Folge der Liste.
+    if (zahl !== null) return liste.flatMap((m) => jeTsn.get(m.schluessel) ?? (passtLeistung(m) ? [m] : []));
+    if (jeTsn.size) return [...jeTsn.values()];
+    // Mit Ziffern ist es eindeutig ein Typschlüssel, der in der Reihe fehlt.
+    if (/\d/.test(text)) return [];
   }
-  const zahl = /^\d{2,4}$/.test(text) ? Number(text) : null;
-  if (zahl !== null) {
-    return liste.filter((m) => m.kw !== null && (Math.abs(m.kw - zahl) <= 1 || Math.abs(psAusKw(m.kw) - zahl) <= 1));
-  }
+  if (zahl !== null) return liste.filter(passtLeistung);
   const woerter = text.toLowerCase().split(/\s+/).filter(Boolean);
   return liste.filter((m) => {
     const inhalt = [motorisierungText(m), ...m.varianten.map((v) => v.handelsname)].join(' ').toLowerCase();

@@ -117,3 +117,37 @@ describe('content/fahrzeugvarianten.json in der Auswahl', () => {
     }
   });
 });
+
+describe('Befunde des Reviews vor Livegang 12', () => {
+  /* Erfundene Typschlüssel (G4): „165“ ist zugleich numerischer Typschlüssel und Leistung. */
+  const daten: VariantenRoh = {
+    n: ['Testwagen 118', 'Testwagen 118 Sport', 'Testwagen alt'],
+    v: [
+      ['165', 95, 'B', 0, 0, 100, 0],
+      ['XA1', 165, 'B', 0, 0, 50, 0],
+      ['XA2', 165, 'D', 0, 0, 40, 0],
+      ['XB1', 70, 'B', 0, 0, 30, 0],
+      ['XB1', 70, 'B', 0, 0, 20, 1],
+      ['', 50, 'B', 0, 0, 5, 2],
+    ],
+  };
+  const liste = motorisierungen(variantenAus(daten));
+
+  it('zeigt bei einer reinen Zahl Typschlüssel- und Leistungstreffer zusammen', () => {
+    expect(filtereMotorisierungen(liste, '165').map((m) => m.schluessel)).toEqual(['95|B|0|0', '165|B|0|0', '165|D|0|0']);
+    expect(filtereMotorisierungen(liste, 'XA1').map((m) => m.schluessel)).toEqual(['165|B|0|0']);
+  });
+
+  it('fasst gleiche Typschlüssel einer Motorisierung zusammen', () => {
+    const m70 = liste.find((m) => m.schluessel === '70|B|0|0');
+    expect(m70?.varianten).toHaveLength(1);
+    expect(m70?.varianten[0]).toMatchObject({ tsn: 'XB1', bestand: 50, handelsname: 'Testwagen 118 / Testwagen 118 Sport' });
+    // Die Eingangsdaten bleiben unverändert.
+    expect(variantenAus(daten)[3].handelsname).toBe('Testwagen 118');
+  });
+
+  it('nennt keinen leeren Typschlüssel', () => {
+    const m50 = liste.find((m) => m.schluessel === '50|B|0|0');
+    expect(m50 && motorAngabe(m50, m50.varianten[0])).toBe('50 kW (68 PS), Benzin');
+  });
+});

@@ -7338,10 +7338,6 @@
       {
         "bezeichnung": "XJ (Mark I)",
         "quelle": "Wikidata Q14524056, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "XJ 13",
-        "quelle": "Wikidata Q1280758, CC0 1.0 (Abruf 5.12.2026)"
       }
     ]
   },
@@ -9330,17 +9326,7 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true,
-    "generationen": [
-      {
-        "bezeichnung": "W139",
-        "quelle": "Wikidata Q15487668, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "W152",
-        "quelle": "Wikidata Q15487020, CC0 1.0 (Abruf 5.12.2026)"
-      }
-    ]
+    "sichtbar": true
   },
   {
     "id": "mercedes-benz-180",
@@ -9576,34 +9562,7 @@
     "klonbar": "unbekannt",
     "gehaeuse": "unbekannt",
     "leistungen": [],
-    "sichtbar": true,
-    "generationen": [
-      {
-        "bezeichnung": "W110",
-        "quelle": "Wikidata Q565138, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "W114",
-        "quelle": "Wikidata Q909527, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "W120",
-        "quelle": "Wikidata Q564798, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "W121",
-        "quelle": "Wikidata Q15393249, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "Baureihe 123",
-        "quelle": "Wikidata Q844176, CC0 1.0 (Abruf 5.12.2026)"
-      },
-      {
-        "bezeichnung": "W136",
-        "baujahrVon": 1936,
-        "quelle": "Wikidata Q43741, CC0 1.0 (Abruf 5.12.2026)"
-      }
-    ]
+    "sichtbar": true
   },
   {
     "id": "mercedes-benz-280",
@@ -17623,10 +17582,6 @@
     "leistungen": [],
     "sichtbar": true,
     "generationen": [
-      {
-        "bezeichnung": "Scirocco GT24",
-        "quelle": "Wikidata Q1796873, CC0 1.0 (Abruf 5.12.2026)"
-      },
       {
         "bezeichnung": "Scirocco I",
         "quelle": "Wikidata Q18029036, CC0 1.0 (Abruf 5.12.2026)"

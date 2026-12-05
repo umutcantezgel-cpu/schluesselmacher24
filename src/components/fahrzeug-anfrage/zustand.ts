@@ -103,7 +103,8 @@ export function useFahrzeugAnfrage({
   const { update } = flow;
   const vorbelegungEntscheiden = useCallback(
     (uebernehmen: boolean) => {
-      if (uebernehmen) update({ hersteller, modell });
+      // Anderes Fahrzeug: Generation und Motorisierung des vorigen gelten nicht mehr.
+      if (uebernehmen) update({ hersteller, modell, generation: '', motor: '', typschluessel: '', motorisierung: '' });
       setVorbelegungErledigt(true);
     },
     [update, hersteller, modell],
