@@ -86,7 +86,8 @@ Erst nach dem Ja des Nutzers ändern. Meldung mit der gewählten Richtung.
 
 ### A4 · Neu deployen (Haltepunkt)
 1. Nach dem Ja des Nutzers: **Deployments** → das oberste Production-Deployment (Branch `main`) → Menü „…“ → **Redeploy**, „Use existing Build Cache“ **aus**.
-2. Build-Log verfolgen. Erwartet, in dieser Reihenfolge: zuerst `⚠ VORSCHAU MIT VERWALTUNG: …`, dann Datenbank bereitstellen, Migrationen, Seed (legt rund 3.000 Fahrzeugreihen und alle Inhalte an, das dauert einige Minuten), „Zugang … angelegt“, Livegang-Prüfung, `next build`, am Ende Status **Ready**.
+2. Build-Log verfolgen. Erwartet, in dieser Reihenfolge: zuerst `⚠ VORSCHAU MIT VERWALTUNG: …`, dann Datenbank bereitstellen, Migrationen, Seed (legt rund 3.000 Fahrzeugreihen, über 10.000 Orte und alle Inhalte an), „Zugang … angelegt“, Livegang-Prüfung, `next build`, am Ende Status **Ready**. **Der erste Build dauert lange**, gemessen mit simulierter Entfernung zwischen Build-Server und Datenbank etwa eine halbe Stunde, fast alles davon im Seed. Das ist normal; nicht abbrechen. Alle späteren Builds sind schnell, weil der Seed dann nur noch abgleicht.
+   Bricht der Build nach 45 Minuten mit einer Zeitüberschreitung ab: melden und nach dem Ja des Nutzers noch einmal **Redeploy**. Der Seed macht dort weiter, wo er stand; Angelegtes bleibt erhalten.
 3. Melde die Zeile mit `VORSCHAU MIT VERWALTUNG`, die Dauer der Schritte, soweit sichtbar, und das Ergebnis. Bricht der Build ab: die letzten 30 Zeilen ohne Geheimnisse melden und auf die Antwort warten. Bricht die Livegang-Prüfung mit „Kontaktdaten in den Inhalten“ ab, jede Fundstelle so melden, wie sie im Log steht.
 
 ### A5 · Anmeldung prüfen
