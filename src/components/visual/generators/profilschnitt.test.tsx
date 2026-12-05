@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -157,10 +157,36 @@ describe('Schrift des Profilschnitts (FA-QA-04D)', () => {
     for (const zahl of Object.values(ausschnitt)) expect(typeof zahl).toBe('number');
     return ausschnitt as { x: number; y: number; breite: number; hoehe: number };
   }
-  const CODELINIE = seitenAusschnitt('schluessel-nach-code/[slug]/page.tsx', 'PROFILSCHNITT_HALM');
+  /*
+   * Jede Seite, die den Profilschnitt in einem Telefon-Ausschnitt zeigt (`ausschnitt={PROFILSCHNITT_…}`), wird hier
+   * gefunden und mit ihrem Ausschnitt geprüft. Seit dem Fusionslauf zeigt keine Seite mehr einen solchen Ausschnitt;
+   * kommt einer hinzu, gelten für ihn dieselben Prüfungen wie früher für die Codelinie.
+   */
+  function seitenDateien(ordner: string): string[] {
+    return readdirSync(join(process.cwd(), 'src/app/(site)', ordner), { withFileTypes: true }).flatMap((eintrag) => {
+      const pfad = ordner ? `${ordner}/${eintrag.name}` : eintrag.name;
+      if (eintrag.isDirectory()) return seitenDateien(pfad);
+      return /\.tsx$/.test(eintrag.name) && !/\.test\.tsx$/.test(eintrag.name) ? [pfad] : [];
+    });
+  }
+  const AUSSCHNITTE = seitenDateien('').flatMap((datei) => {
+    const quelle = readFileSync(join(process.cwd(), 'src/app/(site)', datei), 'utf8');
+    return [...new Set([...quelle.matchAll(/ausschnitt=\{(PROFILSCHNITT_[A-Z_]+)\}/g)].map((m) => m[1]))]
+      .filter((name) => name !== 'PROFILSCHNITT_AUSSCHNITT')
+      .map((name) => ({ datei, ausschnitt: seitenAusschnitt(datei, name) }));
+  });
 
-  it('liest den Ausschnitt der Codelinie aus ihrem Quelltext', () => {
-    expect(CODELINIE).toEqual({ x: 128, y: 98, breite: 334, hoehe: 190 });
+  it('die Codelinienseite zeigt den Profilschnitt nicht mehr im Kopf: Echtfotos in der Galerie, die Zeichnung zum Code steht am Codefeld (Fusionslauf, Dokument 10, Abschnitt 5.1)', () => {
+    const seite = readFileSync(join(process.cwd(), 'src/app/(site)/schluessel-nach-code/[slug]/page.tsx'), 'utf8');
+    expect(seite).not.toMatch(/profilschnitt|PROFILSCHNITT_HALM|KopfBildstelle/i);
+    expect(seite).toMatch(/<ArtikelGalerie\b/);
+    const formular = readFileSync(join(process.cwd(), 'src/app/(site)/schluessel-nach-code/[slug]/bestell-formular.tsx'), 'utf8');
+    expect(formular).toMatch(/<LiveSchluessel\b/);
+    // Ein Telefon-Ausschnitt einer Seite muss die Zeichnung erkennbar halten: höchstens die volle Fläche.
+    for (const { datei, ausschnitt } of AUSSCHNITTE) {
+      expect(ausschnitt.breite, datei).toBeLessThanOrEqual(PROFILSCHNITT_GROESSE.breite);
+      expect(ausschnitt.hoehe, datei).toBeLessThanOrEqual(PROFILSCHNITT_GROESSE.hoehe);
+    }
   });
 
   it('die Startseite zeigt den Profilschnitt nicht mehr: ihr Kopf ist der Hero mit Foto (Fusionslauf, Dokument 08, Abschnitt 4)', () => {
@@ -169,8 +195,10 @@ describe('Schrift des Profilschnitts (FA-QA-04D)', () => {
     expect(start).toMatch(/<StartHero\b/);
   });
 
-  it('ist bei 360 px im Ausschnitt (320 px) und bei 1024 px im Seitenkopf (383 px) mindestens 14 px groß', () => {
-    expect(bildschirmPx(PROFIL_SCHRIFT, 320, CODELINIE.breite)).toBeGreaterThanOrEqual(14);
+  it('ist in jedem Telefon-Ausschnitt einer Seite (320 px) und in voller Fläche ab 383 px mindestens 14 px groß', () => {
+    for (const { datei, ausschnitt } of AUSSCHNITTE) {
+      expect(bildschirmPx(PROFIL_SCHRIFT, 320, ausschnitt.breite), datei).toBeGreaterThanOrEqual(14);
+    }
     expect(bildschirmPx(PROFIL_SCHRIFT, 383, 480)).toBeGreaterThanOrEqual(14);
     for (const k of kaesten(zeichne({ einschnitte: '35274163' }))) expect(k.groesse).toBe(PROFIL_SCHRIFT);
   });
@@ -188,7 +216,7 @@ describe('Schrift des Profilschnitts (FA-QA-04D)', () => {
     const alle = kaesten(zeichne({ einschnitte: '35274163' }));
     const sichtbar = alle.filter((k) => /^\d$/.test(k.inhalt) || k.inhalt.startsWith('Halm'));
     expect(sichtbar).toHaveLength(9);
-    for (const a of [CODELINIE]) {
+    for (const a of AUSSCHNITTE.map((eintrag) => eintrag.ausschnitt)) {
       for (const k of sichtbar) {
         expect(k.links).toBeGreaterThanOrEqual(a.x);
         expect(k.rechts).toBeLessThanOrEqual(a.x + a.breite);

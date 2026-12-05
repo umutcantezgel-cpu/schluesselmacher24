@@ -12,7 +12,6 @@ import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { Alert } from '@/components/ui/alert';
 import { Button, ButtonLink } from '@/components/ui/button';
-import { Card, CardBody, CardHeader } from '@/components/ui/card';
 import { Field } from '@/components/forms/field';
 import { QuantityInput, TextInput } from '@/components/forms/controls';
 import { alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
@@ -150,15 +149,17 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
   }
 
   return (
-    <Card>
-      <CardHeader>
+    /* Optionsbox (Dokument 10, Abschnitt 5.2): Codefeld, Zeichnung zum Code, Stückzahl, Rechnung und Kaufknopf
+       auf einer Fläche. */
+    <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
+      <div>
         <h2 className="text-title-sm font-semibold text-foreground">Schlüssel nach Code bestellen</h2>
         <p className="mt-1 text-small leading-relaxed text-foreground-muted">
           Wir fertigen nur nach dem Code, den Sie hier eintragen.
         </p>
-      </CardHeader>
+      </div>
 
-      <CardBody className="flex flex-col gap-6">
+      <div className="mt-5 flex flex-col gap-6">
         {/* Schlüsselcode */}
         <Field
           label="Schlüsselcode"
@@ -266,11 +267,11 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
                   Staffelpreise für {line.name}: Preis je Stück nach Stückzahl.
                 </caption>
                 <thead>
-                  <tr className="border-b border-border text-left">
-                    <th scope="col" className="py-2 pr-4 font-semibold text-foreground-muted">
+                  <tr className="h-10 border-b border-border-strong text-left">
+                    <th scope="col" className="pr-4 font-semibold text-foreground-muted">
                       Ab Stückzahl
                     </th>
-                    <th scope="col" className="py-2 font-semibold text-foreground-muted">
+                    <th scope="col" className="text-right font-semibold text-foreground-muted">
                       Preis je Stück
                     </th>
                   </tr>
@@ -280,14 +281,14 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
                     <tr
                       key={`${index}-${tier.minQty}`}
                       className={cn(
-                        'border-b border-border last:border-0',
+                        'h-10 border-b border-border last:border-0',
                         index === activeTierIndex && 'bg-accent-soft',
                       )}
                     >
                       <th
                         scope="row"
                         className={cn(
-                          'py-2 pr-4 text-left font-mono font-medium tabular-nums text-foreground-muted',
+                          'pl-2 pr-4 text-left font-medium tabular-nums text-foreground-muted',
                           index === activeTierIndex && 'font-bold text-accent',
                         )}
                       >
@@ -298,7 +299,7 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
                       </th>
                       <td
                         className={cn(
-                          'py-2 font-mono tabular-nums text-foreground',
+                          'pr-2 text-right tabular-nums text-foreground',
                           index === activeTierIndex && 'font-bold text-accent',
                         )}
                       >
@@ -340,19 +341,19 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
         )}
 
         {/* Preis */}
-        <div className="rounded-lg border border-border bg-surface-muted p-4">
+        <div className="border-t border-border pt-4">
           <dl className="space-y-2 text-small">
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-foreground-muted">Preis je Stück</dt>
-              <dd className="font-mono font-semibold tabular-nums text-foreground">{formatCents(unitPriceCents)}</dd>
+              <dd className="font-semibold tabular-nums text-foreground">{formatCents(unitPriceCents)}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-foreground-muted">Stückzahl</dt>
-              <dd className="font-mono font-semibold tabular-nums text-foreground">{formatNumber(qty)}</dd>
+              <dd className="font-semibold tabular-nums text-foreground">{formatNumber(qty)}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 border-t border-border pt-2">
               <dt className="font-bold text-foreground">Zwischensumme</dt>
-              <dd className="font-mono text-title-sm font-bold tabular-nums text-foreground">
+              <dd className="text-[1.25rem] font-bold leading-7 tabular-nums text-foreground sm:text-[1.5rem] sm:leading-8">
                 {formatCents(totalCents)}
               </dd>
             </div>
@@ -414,7 +415,7 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
           </Link>
           .
         </p>
-      </CardBody>
-    </Card>
+      </div>
+    </div>
   );
 }
