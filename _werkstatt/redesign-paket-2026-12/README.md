@@ -29,12 +29,18 @@ Arbeitspaket für das Redesign von schluesselmacher24.de: Claude in Chrome (CHRO
 | `20-UMSETZUNG-UND-ABNAHME.md` | Arbeitspakete, Prüfschritte, Abnahme, alle Entscheidungen und Fragen | CODE, Inhaber |
 | `auftraege.csv` | alle Bildaufträge mit Los, Reihenfolge, Prompt-Datei und Zieldatei | CHROME |
 | `prompts/` | ein fertiger Prompt je Auftrag als Textdatei | CHROME |
+| `gemini/` | alles für Gemini: `00-START.md`, eine Datei je Los in `lose/`, `ALLE-PROMPTS.md` | CHROME, Nutzer |
+| `werkzeuge/gemini_lose.py` | erzeugt `gemini/` neu aus `auftraege.csv` und `prompts/` | CODE |
 | `werkzeuge/prompts_extract.py` | erzeugt `prompts/` und `auftraege.csv` neu aus 14 und 15 | CODE |
 
 Neu erzeugen nach Änderungen an 14, 15, 16 oder 12 (aus dem Wurzelverzeichnis des Repositorys):
 
 ```bash
 python3 -I _werkstatt/redesign-paket-2026-12/werkzeuge/prompts_extract.py _werkstatt/redesign-paket-2026-12 _werkstatt/redesign-paket-2026-12
+```
+
+```bash
+python3 -I _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_lose.py _werkstatt/redesign-paket-2026-12
 ```
 
 Im Paket liegen keine Bilder, keine Screenshots fremder Seiten und keine internen Daten. Entwürfe und Protokolle gehören nie ins Repository.
