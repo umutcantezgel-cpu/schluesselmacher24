@@ -546,3 +546,7 @@ Ergebnis ins Bildprotokoll (Spalten nach Dokument 16): K.-o.-Kürzel oder Q-Punk
 - [ ] Widersprüche H02/H03 mit STIL-H, L46/R06 mit STIL-S und F02 mit STIL-F an CODE gemeldet, bevor Kontingent verbraucht wird.
 - [ ] Entwürfe und Musterbilder nie im Repository; Endbilder nur nach Freigabe unter `src/bilder/`.
 - [ ] Jedes Endbild auf der Website mit „KI-generiert“ gekennzeichnet (Dokument 05, Abschnitt 4), nie mit einem Gegenhinweis.
+
+## Nachtrag 05.12.2026 · Echtheitssatz der Fotofamilien
+
+Alle Foto-Prompts (H, K, F und die Szenen L, C, R, B) tragen hinter dem Satz „… believable reflections.“ einen Echtheitssatz „It must look like a genuine … photograph …“ je Familie (Hero: Langzeitbelichtung, Packshot und Fahrzeug: Studiofoto, Szene: Vollformatkamera mit natürlichen Materialspuren). Zeichnungen und Renders der Familie A bleiben ohne diesen Satz. Quelle der Prompts sind weiter Dokument 14 und 15; `prompts/` und `gemini/` sind daraus neu erzeugt.

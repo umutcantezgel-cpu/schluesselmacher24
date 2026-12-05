@@ -30,6 +30,7 @@ Arbeitspaket für das Redesign von schluesselmacher24.de: Claude in Chrome (CHRO
 | `auftraege.csv` | alle Bildaufträge mit Los, Reihenfolge, Prompt-Datei und Zieldatei | CHROME |
 | `prompts/` | ein fertiger Prompt je Auftrag als Textdatei | CHROME |
 | `gemini/` | alles für Gemini: `00-START.md`, eine Datei je Los in `lose/`, `ALLE-PROMPTS.md` | CHROME, Nutzer |
+| `fusion/` | Fusionslauf: `CODE-FUSIONSLAUF.md` (Prompt für CODE), `GEMINI-DESIGNELEMENTE.md` (21 neue Bildelemente), `CHROME-PROMPTS.md` (C1 bis C4) | CODE, CHROME |
 | `werkzeuge/gemini_lose.py` | erzeugt `gemini/` neu aus `auftraege.csv` und `prompts/` | CODE |
 | `werkzeuge/prompts_extract.py` | erzeugt `prompts/` und `auftraege.csv` neu aus 14 und 15 | CODE |
 
