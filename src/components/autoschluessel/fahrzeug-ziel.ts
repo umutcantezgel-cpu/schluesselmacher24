@@ -1,5 +1,6 @@
 import type { FahrzeugKlasse, FahrzeugReihe, VehicleMake } from '@/lib/types';
 import { NICHT_GEFUNDEN_ADRESSE } from '@/lib/fahrzeuge/anfrage-klassen';
+import { reihenDerMarke } from '@/lib/fahrzeuge/auswahl';
 import type { SuchReihe } from '@/lib/fahrzeuge/suche';
 
 /** Schlanker Eintrag des Fahrzeugkatalogs für die Suche im Browser (G-14). */
@@ -87,6 +88,20 @@ export function markenZuordnung(index: readonly KatalogEintrag[], makes: readonl
     if (makeSlug && bekannte.has(makeSlug) && !zuordnung.has(e.marke)) zuordnung.set(e.marke, makeSlug);
   }
   return zuordnung;
+}
+
+/**
+ * Modellreihen des Katalogs je gepflegter Marke, in der Folge der Liste Marke → Modell (A-089, A-091): Grundlage
+ * der Zahl an den Marken-Kacheln des Assistenten und der Liste im Schritt Modell, damit beide dasselbe anbieten
+ * wie die Liste. Marken ohne Reihe im Katalog fehlen.
+ */
+export function reihenJeBestandsmarke(index: readonly KatalogEintrag[], marken: ReadonlyMap<string, string>): Map<string, KatalogEintrag[]> {
+  const jeMarke = new Map<string, KatalogEintrag[]>();
+  for (const [marke, makeSlug] of marken) {
+    const reihen = reihenDerMarke(index, marke);
+    if (reihen.length > 0) jeMarke.set(makeSlug, [...(jeMarke.get(makeSlug) ?? []), ...reihen]);
+  }
+  return jeMarke;
 }
 
 /** Wohin ein Treffer führt: gepflegtes Modell, gepflegte Marke oder Anfrage. */

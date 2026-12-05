@@ -6,7 +6,9 @@ import { defaults } from '@/lib/data/defaults';
 import { sucheFahrzeuge } from '@/lib/fahrzeuge/suche';
 import type { FahrzeugReihe } from '@/lib/types';
 
-import { anfrageHref, fahrzeugZiel, KATALOG_ADRESSE, KATALOG_QUELLE, katalogIndex, KRAFTRAD_QUELLE, markenAZ, markenZuordnung } from './fahrzeug-ziel';
+import { reihenDerMarke } from '@/lib/fahrzeuge/auswahl';
+
+import { anfrageHref, fahrzeugZiel, KATALOG_ADRESSE, KATALOG_QUELLE, katalogIndex, KRAFTRAD_QUELLE, markenAZ, markenZuordnung, reihenJeBestandsmarke } from './fahrzeug-ziel';
 
 const KATALOG = JSON.parse(readFileSync(path.join(process.cwd(), 'content/fahrzeugkatalog.json'), 'utf8')) as FahrzeugReihe[] | { reihen: FahrzeugReihe[] };
 const reihen: FahrzeugReihe[] = Array.isArray(KATALOG) ? KATALOG : (Object.values(KATALOG).find(Array.isArray) as FahrzeugReihe[]);
@@ -63,6 +65,43 @@ describe('Fahrzeugwahl aus dem Katalog (G-14, G-15)', () => {
   it('nennt die Quelle des Katalogs nach Datenlizenz (MA-17)', () => {
     expect(KATALOG_QUELLE).toContain('Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026');
     expect(KATALOG_QUELLE).toContain('Datenlizenz Deutschland, Namensnennung, Version 2.0');
+  });
+});
+
+describe('Modellzahl der Marken-Kacheln im Assistenten (A-091)', () => {
+  const jeMarke = reihenJeBestandsmarke(index, marken);
+
+  it('zählt je gepflegter Marke alle Modellreihen des Katalogs, wie die Liste Marke → Modell', () => {
+    for (const [marke, makeSlug] of marken) {
+      expect(jeMarke.get(makeSlug)?.map((e) => e.id)).toEqual(reihenDerMarke(index, marke).map((e) => e.id));
+    }
+    const vw = jeMarke.get('volkswagen') ?? [];
+    expect(vw.length).toBeGreaterThan(makes.find((m) => m.slug === 'volkswagen')!.models.length);
+    expect(vw.every((e) => e.marke === 'Volkswagen' && (e.klasse ?? 'pkw') === 'pkw')).toBe(true);
+  });
+
+  it('bietet jedes gepflegte Modell in der Liste seiner Marke an, als Weg mit Preis', () => {
+    for (const make of makes) {
+      const liste = jeMarke.get(make.slug) ?? [];
+      for (const model of make.models) {
+        const eintrag = liste.find((e) => e.bestandsModell === `${make.slug}/${model.slug}`);
+        expect(eintrag, `${make.slug}/${model.slug}`).toBeDefined();
+        expect(fahrzeugZiel(eintrag!, makes, marken)).toMatchObject({ art: 'gepflegt', makeSlug: make.slug, modelSlug: model.slug });
+      }
+    }
+  });
+
+  it('führt jede übrige Reihe einer gepflegten Marke in „Modell nicht aufgeführt“ derselben Marke', () => {
+    for (const [makeSlug, liste] of jeMarke) {
+      for (const e of liste.filter((x) => !x.bestandsModell)) {
+        expect(fahrzeugZiel(e, makes, marken)).toMatchObject({ art: 'marke', makeSlug, modelOther: e.reihe });
+      }
+    }
+  });
+
+  it('lässt Marken ohne Reihe im Katalog weg', () => {
+    expect(reihenJeBestandsmarke(index, new Map([['Gibt es nicht', 'volkswagen']])).size).toBe(0);
+    expect(reihenJeBestandsmarke([], marken).size).toBe(0);
   });
 });
 

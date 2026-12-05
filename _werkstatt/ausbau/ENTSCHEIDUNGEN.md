@@ -626,3 +626,8 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Zusammengeführt (Merge, kein Überschreiben): main 6a015dd, claude/charming-heisenberg-q4ocfc (Herzschlag), claude/affectionate-franklin-15l40a (Redesign-Paket, nur Doku, auf G13 durchgesehen). Nicht übernommen: Dependabot-Updates (Payload, Entwicklung; ungeprüft, G7) und Altbranches vor der Bereinigung von main.
 - Seed-Lücke behoben: Generationen bestehender Fahrzeugreihen werden ergänzt, solange leer (56653b1); nachgestellt: 73 angelegt, 207 abgeglichen.
 - Geprüft: Typprüfung, Lint, Unit 5719, DB 234, Produktions-Build grün. Weg auf main als Fast-Forward; Vercel baut main. Schaufenster-Schalter unverändert an (Vorschau mit Verwaltung, noindex), Start für Kunden weiter erst nach Freigabe des Inhabers.
+
+## A-091 · Modellzahl der Marken-Kacheln aus der Fahrzeugdatenbank (2026-12-05 21:55, Inhaber über den Nutzer)
+- Rückmeldung zur Fahrzeugauswahl (Sprachnachricht 21:26): Die Auswahl über Listen passt; die Marken-Kacheln im Assistenten zeigen aber die gepflegten Modelle (live Volkswagen 6, Škoda 4) statt der Datenbank und sollen angepasst werden.
+- Umsetzung: Die Kachel zählt die Modellreihen, die die Liste Marke → Modell für die Marke anbietet (Volkswagen 52, Škoda 19); der Schritt Modell bietet danach genau diese Reihen als Liste an. Gepflegte Modelle führen wie bisher in den Weg mit Preis, alle übrigen als „Modell nicht aufgeführt“ mit dem Namen der Reihe samt Generationen und Motorisierungen. Ohne Katalog oder bei Ladefehler bleiben die gepflegten Modelle als Karten und ihre Zahl. Während der Katalog lädt, keine Zahl.
+- Nicht geändert: Markenübersicht und Markenseiten („… Modelle hinterlegt“ zählt dort die Modelle mit Schlüsseldaten); Preise, Anfrageweg, Daten.

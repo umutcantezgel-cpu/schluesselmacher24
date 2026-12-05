@@ -55,7 +55,7 @@ import {
   serviceInfo,
 } from '@/components/autoschluessel/optionen';
 import { FahrzeugSuche, useKatalog, type FahrzeugWahl } from '@/components/autoschluessel/fahrzeug-suche';
-import { anfrageHref, fahrzeugZiel, KATALOG_QUELLE, markenZuordnung, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
+import { anfrageHref, fahrzeugZiel, KATALOG_QUELLE, markenZuordnung, reihenJeBestandsmarke, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
 import { MarkeModellAuswahl, MotorisierungAuswahl, type MotorWahl } from '@/components/fahrzeug-auswahl/auswahl';
 import { generationText, jahreZurAuswahl } from '@/lib/fahrzeuge/auswahl';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
@@ -485,6 +485,27 @@ export function Assistent({
   const katalogLaden = katalogStand.laden;
   const katalogLadenWennDa = useMemo(() => (katalogAdresse ? katalogLaden : () => {}), [katalogAdresse, katalogLaden]);
   const katalogMarken = useMemo(() => markenZuordnung(katalogStand.katalog, makes), [katalogStand.katalog, makes]);
+  /** Modellreihen des Katalogs je gepflegter Marke: Zahl an den Marken-Kacheln und Liste im Schritt Modell (A-091). */
+  const katalogReihenJeMarke = useMemo(() => reihenJeBestandsmarke(katalogStand.katalog, katalogMarken), [katalogStand.katalog, katalogMarken]);
+  /**
+   * Liste statt Karten im Schritt Modell, sobald der Katalog die Marke kennt (während er lädt, die Liste im
+   * Ladezustand). Ohne Katalog, bei einem Fehler oder ohne Reihen der Marke bleiben die gepflegten Modelle.
+   */
+  const modellReihen = make ? (katalogReihenJeMarke.get(make.slug) ?? []) : [];
+  const modellAusListe =
+    Boolean(katalogAdresse) && katalogStand.status !== 'fehler' && !(katalogStand.status === 'bereit' && modellReihen.length === 0);
+  /** „Mein Modell ist nicht aufgeführt“ mit eigener Bezeichnung; eine Reihe aus der Liste zählt nicht dazu. */
+  const freiesModell = isOtherModel && !data.reiheId;
+
+  /**
+   * Zahl an einer Marken-Kachel: so viele Modelle, wie der Schritt Modell danach anbietet, mit Katalog die
+   * Modellreihen der Datenbank. Solange der Katalog lädt, keine Zahl (nie eine, die gleich wieder wechselt).
+   */
+  function modellZahl(entry: VehicleMake): number | null {
+    if (!katalogAdresse || katalogStand.status === 'fehler') return entry.models.length;
+    if (katalogStand.status !== 'bereit') return null;
+    return katalogReihenJeMarke.get(entry.slug)?.length || entry.models.length;
+  }
   /** Reihe des Katalogs: aus Suche oder Liste, sonst die Reihe, die auf das gepflegte Modell verweist. */
   const reihe = useMemo<KatalogEintrag | null>(() => {
     if (data.reiheId) return katalogStand.katalog.find((e) => e.id === data.reiheId) ?? null;
@@ -503,8 +524,8 @@ export function Assistent({
   }, [data.generationen, reihe, model, currentYear]);
   const reiheFuerMotor = data.reiheId || reihe?.id || null;
   useEffect(() => {
-    // Generationen und Motorisierungen brauchen den Katalog auch ohne Suche (Weg über das Markenraster).
-    if (flow.step.id === 'baujahr' || flow.step.id === 'fahrzeugdaten') katalogLadenWennDa();
+    // Modellliste, Generationen und Motorisierungen brauchen den Katalog auch ohne Suche (Weg über das Markenraster).
+    if (flow.step.id === 'modell' || flow.step.id === 'baujahr' || flow.step.id === 'fahrzeugdaten') katalogLadenWennDa();
   }, [flow.step.id, katalogLadenWennDa]);
 
   /** Auswahl über die Listen Marke → Modell im ersten Schritt. */
@@ -647,6 +668,31 @@ export function Assistent({
       modelOther: '',
       ...OHNE_REIHE,
       ...(data.motor ? { engine: '' } : {}),
+      year: '',
+      keyKind: '',
+      serviceId: '',
+    });
+  }
+
+  /**
+   * Modellreihe aus der Liste im Schritt Modell (A-091): ein gepflegtes Modell wie seine Karte, jede andere Reihe
+   * als „Modell nicht aufgeführt“ mit ihrem Namen, beide mit Reihe (Generationen, Motorisierungen) wie ein
+   * Treffer der Suche. Gepflegt zählt nur ein Modell der gewählten Marke.
+   */
+  function modellReiheGewaehlt(eintrag: KatalogEintrag | null) {
+    if (!eintrag) {
+      selectModel('');
+      return;
+    }
+    const ziel = fahrzeugZiel(eintrag, makes, katalogMarken);
+    const gepflegt = ziel.art === 'gepflegt' && ziel.makeSlug === data.makeSlug ? ziel.modelSlug : '';
+    flow.update({
+      modelSlug: gepflegt || OTHER_MODEL,
+      modelOther: gepflegt ? '' : eintrag.reihe,
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
+      generationen: eintrag.generationen ?? [],
+      reiheId: eintrag.id,
       year: '',
       keyKind: '',
       serviceId: '',
@@ -1042,17 +1088,25 @@ export function Assistent({
             </>
           )}
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
-            {makes.map((entry) => (
-              <OptionCard
-                key={entry.id}
-                name="marke"
-                value={entry.slug}
-                checked={data.makeSlug === entry.slug}
-                onSelect={selectMake}
-                title={entry.name}
-                description={<span className="whitespace-nowrap font-mono tabular-nums">{entry.models.length} Modelle</span>}
-              />
-            ))}
+            {makes.map((entry) => {
+              // Zahl wie im Schritt Modell danach (A-091); während der Katalog lädt, eine leere Zeile gleicher Höhe.
+              const zahl = modellZahl(entry);
+              return (
+                <OptionCard
+                  key={entry.id}
+                  name="marke"
+                  value={entry.slug}
+                  checked={data.makeSlug === entry.slug}
+                  onSelect={selectMake}
+                  title={entry.name}
+                  description={
+                    <span className="whitespace-nowrap font-mono tabular-nums">
+                      {zahl === null ? ' ' : `${zahl} ${zahl === 1 ? 'Modell' : 'Modelle'}`}
+                    </span>
+                  }
+                />
+              );
+            })}
           </div>
           {/* Fester Block am Ende des Fahrzeugschritts (FA-KERN-02B): Fahrzeug nicht gefunden, mit Telefon. */}
           <FahrzeugNichtGefunden href={ANFRAGE_OHNE_MARKE} telefon={werkstatt?.telefon} erreichbarkeit={erreichbarkeit} />
@@ -1064,29 +1118,68 @@ export function Assistent({
       {/* 2 – Modell */}
       {flow.step.id === 'modell' && make && (
         <div className="space-y-4">
-          <div className="grid gap-2 sm:grid-cols-2">
-            {make.models.map((entry) => (
+          {modellAusListe ? (
+            <>
+              {/* Alle Modellreihen der Marke aus dem Fahrzeugkatalog, so viele wie an der Kachel (A-091). */}
+              <Field
+                label="Modell"
+                hint={
+                  katalogStand.status === 'bereit'
+                    ? `${modellReihen.length} ${modellReihen.length === 1 ? 'Modellreihe' : 'Modellreihen'} von ${make.name}`
+                    : undefined
+                }
+              >
+                {({ id, describedBy }) => (
+                  <Select
+                    id={id}
+                    aria-describedby={describedBy}
+                    value={reihe && modellReihen.some((r) => r.id === reihe.id) ? reihe.id : ''}
+                    disabled={katalogStand.status !== 'bereit'}
+                    onChange={(event) => modellReiheGewaehlt(modellReihen.find((r) => r.id === event.target.value) ?? null)}
+                  >
+                    <option value="">{katalogStand.status === 'bereit' ? 'Bitte wählen' : 'Liste wird geladen …'}</option>
+                    {modellReihen.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.reihe}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
               <OptionCard
-                key={entry.id}
                 name="modell"
-                value={entry.slug}
-                checked={data.modelSlug === entry.slug}
+                value={OTHER_MODEL}
+                checked={freiesModell}
                 onSelect={selectModel}
-                title={entry.name}
-                description={`ab ${entry.yearFrom}${entry.yearTo ? ` bis ${entry.yearTo}` : ''}`}
+                title="Mein Modell ist nicht aufgeführt"
+                description="Wir ordnen Ihr Fahrzeug anhand Ihrer Angaben und Fotos manuell zu."
               />
-            ))}
-            <OptionCard
-              name="modell"
-              value={OTHER_MODEL}
-              checked={isOtherModel}
-              onSelect={selectModel}
-              title="Mein Modell ist nicht aufgeführt"
-              description="Wir ordnen Ihr Fahrzeug anhand Ihrer Angaben und Fotos manuell zu."
-            />
-          </div>
+            </>
+          ) : (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {make.models.map((entry) => (
+                <OptionCard
+                  key={entry.id}
+                  name="modell"
+                  value={entry.slug}
+                  checked={data.modelSlug === entry.slug}
+                  onSelect={selectModel}
+                  title={entry.name}
+                  description={`ab ${entry.yearFrom}${entry.yearTo ? ` bis ${entry.yearTo}` : ''}`}
+                />
+              ))}
+              <OptionCard
+                name="modell"
+                value={OTHER_MODEL}
+                checked={freiesModell}
+                onSelect={selectModel}
+                title="Mein Modell ist nicht aufgeführt"
+                description="Wir ordnen Ihr Fahrzeug anhand Ihrer Angaben und Fotos manuell zu."
+              />
+            </div>
+          )}
 
-          {isOtherModel && (
+          {freiesModell && (
             <Field
               label="Modellbezeichnung"
               required
