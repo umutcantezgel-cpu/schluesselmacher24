@@ -173,6 +173,11 @@ export interface AnfrageFormularDaten {
   baujahr: 'pflicht' | 'freiwillig' | null;
   /** Katalogsuche der Krafträder aus FZ 2 (A-047) als Erleichterung; die freie Eingabe bleibt. */
   katalog: 'kraftrad' | null;
+  /**
+   * Pkw-Auswahl über Listen (FA-FAHRZEUGDB, A-089): Marke → Modell aus dem Pkw-Katalog, dazu Generation und
+   * Motorisierung mit Typschlüssel. Die freie Eingabe von Marke und Modell bleibt.
+   */
+  fahrzeugListe?: boolean;
   /** Wird die Frage nach dem Chip im Schlüssel gestellt? */
   chip: boolean;
   /** Beispiel im Feld Beschreibung. */
@@ -289,12 +294,13 @@ export const ANFRAGE_FORMULAR: Readonly<Record<FormularKlasse, AnfrageFormularDa
     indexierbar: false,
     titel: 'Fahrzeug nicht gefunden: Anfrage',
     fahrzeugFrage: 'Um welches Fahrzeug geht es?',
-    fahrzeugHinweis: 'Tragen Sie Marke, Modell und Baujahr so ein, wie sie im Fahrzeugschein stehen.',
+    fahrzeugHinweis: 'Wählen Sie Marke und Modell aus der Liste oder tragen Sie sie so ein, wie sie im Fahrzeugschein stehen.',
     fahrzeugKurz: 'Fahrzeug',
     hersteller: { label: 'Marke', hinweis: 'So, wie sie im Fahrzeugschein steht.', pflicht: true, max: 60 },
     modell: { label: 'Modell', hinweis: 'So genau wie möglich, zum Beispiel mit Ausstattung.', pflicht: true, max: 80 },
     baujahr: 'pflicht',
     katalog: null,
+    fahrzeugListe: true,
     chip: true,
     beschreibungBeispiel: 'Zweitschlüssel gewünscht, das Fahrzeug war in der Suche nicht dabei.',
     bestaetigung: 'Ihre Fahrzeug-Anfrage ist bei uns',

@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
 import { SchluesselFotoFelder } from '@/components/autoschluessel/schluessel-fotos';
-import { KRAFTRAD_QUELLE } from '@/components/autoschluessel/fahrzeug-ziel';
+import { useKatalog } from '@/components/autoschluessel/fahrzeug-suche';
+import { KATALOG_ADRESSE, KATALOG_QUELLE, KRAFTRAD_QUELLE } from '@/components/autoschluessel/fahrzeug-ziel';
+import { MarkeModellAuswahl, MotorisierungAuswahl, type MotorWahl } from '@/components/fahrzeug-auswahl/auswahl';
 import { FlowShell } from '@/components/flow/flow-shell';
-import { TextArea, TextInput } from '@/components/forms/controls';
+import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AbsendeFehler } from '@/components/forms/hilfe';
@@ -21,6 +23,7 @@ import { Erreichbarkeit as ErreichbarkeitAnzeige } from '@/components/vertrauen/
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { ANFRAGE_FORMULAR, ANFRAGE_KLASSEN_DATEN, ERSATZNACHWEISE, FAHRZEUG_ANFRAGE_QUELLE, type FormularKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
+import { generationText } from '@/lib/fahrzeuge/auswahl';
 import { clearFlow } from '@/lib/flow/use-flow';
 import { telefonLink } from '@/lib/telefon';
 import type { Erreichbarkeit } from '@/lib/types';
@@ -165,6 +168,23 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
     || dateien.typenschild.length > 0
     || Object.values(dateien.fotos).some((liste) => liste.length > 0);
   const summary = useMemo(() => zusammenfassung(klasse, data), [klasse, data]);
+
+  /*
+   * Pkw-Auswahl über Listen (FA-FAHRZEUGDB, A-089): Marke und Modell aus dem Pkw-Katalog füllen die Felder
+   * Marke und Modell; stimmen beide mit einer Reihe überein (auch aus der Vorbelegung der Suche), bieten
+   * Generation und Motorisierung die Listen dieser Reihe an.
+   */
+  const mitListe = Boolean(formular.fahrzeugListe);
+  const katalog = useKatalog(KATALOG_ADRESSE.pkw);
+  const katalogLaden = katalog.laden;
+  const listeLaden = useMemo(() => (mitListe ? katalogLaden : () => {}), [mitListe, katalogLaden]);
+  const [listenMarke, setListenMarke] = useState('');
+  const reihe = mitListe
+    ? (katalog.katalog.find((e) => e.marke === data.hersteller.trim() && e.reihe === data.modell.trim()) ?? null)
+    : null;
+  const marke = listenMarke || reihe?.marke || (katalog.katalog.some((e) => e.marke === data.hersteller.trim()) ? data.hersteller.trim() : '');
+  /** Andere Reihe: Generation und Motorisierung aus der Liste gelten nicht mehr. */
+  const ohneReihenAngaben = { generation: '', motor: '', typschluessel: '', motorisierung: '' };
   const schrittName = (id: AnfrageSchritt) => schritteFuer(klasse).find((s) => s.id === id)?.short ?? id;
 
   async function absenden() {
@@ -307,6 +327,29 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
               />
             </div>
           )}
+          {mitListe && (
+            <div className="space-y-3 rounded-lg border border-border bg-surface p-4 sm:col-span-2">
+              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Aus der Liste wählen</p>
+              <MarkeModellAuswahl
+                katalog={katalog.katalog}
+                status={katalog.status}
+                laden={listeLaden}
+                marke={marke}
+                reiheId={reihe?.id ?? ''}
+                onMarke={setListenMarke}
+                onReihe={(eintrag) =>
+                  eintrag
+                    ? flow.update({
+                        hersteller: eintrag.marke.slice(0, formular.hersteller?.max ?? 60),
+                        modell: eintrag.reihe.slice(0, formular.modell?.max ?? 80),
+                        ...ohneReihenAngaben,
+                      })
+                    : undefined
+                }
+              />
+              <p className="text-small text-foreground-muted">Nicht in der Liste? Tragen Sie Marke und Modell unten selbst ein.</p>
+            </div>
+          )}
           {klassenDaten.schloss && (
             <>
               <div className="sm:col-span-2">
@@ -329,7 +372,7 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
             <div className="sm:col-span-2">
               <Field label={formular.hersteller.label} required={formular.hersteller.pflicht} hint={`${formular.hersteller.hinweis} Höchstens ${formular.hersteller.max} Zeichen.`}>
                 {({ id, describedBy, invalid }) => (
-                  <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="off" maxLength={formular.hersteller!.max} value={data.hersteller} onChange={(e) => flow.set('hersteller', e.target.value)} />
+                  <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="off" maxLength={formular.hersteller!.max} value={data.hersteller} onChange={(e) => (mitListe ? flow.update({ hersteller: e.target.value, ...ohneReihenAngaben }) : flow.set('hersteller', e.target.value))} />
                 )}
               </Field>
             </div>
@@ -338,7 +381,7 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
             <div className="sm:col-span-2">
               <Field label={formular.modell.label} required={formular.modell.pflicht} hint={`${formular.modell.hinweis} Höchstens ${formular.modell.max} Zeichen.`}>
                 {({ id, describedBy, invalid }) => (
-                  <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="off" maxLength={formular.modell!.max} value={data.modell} onChange={(e) => flow.set('modell', e.target.value)} />
+                  <TextInput id={id} aria-describedby={describedBy} invalid={invalid} autoComplete="off" maxLength={formular.modell!.max} value={data.modell} onChange={(e) => (mitListe ? flow.update({ modell: e.target.value, ...ohneReihenAngaben }) : flow.set('modell', e.target.value))} />
                 )}
               </Field>
             </div>
@@ -354,6 +397,31 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
               )}
             </Field>
           )}
+          {mitListe && reihe?.generationen && reihe.generationen.length > 0 ? (
+            <Field label="Generation (freiwillig)" hint="Quelle der Generationen: Wikidata (CC0).">
+              {({ id, describedBy }) => (
+                <Select id={id} aria-describedby={describedBy} value={data.generation} onChange={(e) => flow.set('generation', e.target.value)}>
+                  <option value="">Weiß ich nicht</option>
+                  {(reihe.generationen ?? []).map((g) => (
+                    <option key={g.bezeichnung} value={g.bezeichnung}>
+                      {generationText(g)}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+          ) : null}
+          {mitListe && (
+            <div className="sm:col-span-2">
+              <MotorisierungAuswahl
+                key={reihe?.id ?? 'ohne-reihe'}
+                reiheId={reihe?.id ?? null}
+                wahl={{ motor: data.motor, typschluessel: data.typschluessel, angabe: data.motorisierung }}
+                onWahl={(wahl: MotorWahl) => flow.update({ motor: wahl.motor, typschluessel: wahl.typschluessel, motorisierung: wahl.angabe })}
+              />
+            </div>
+          )}
+          {mitListe && <p className="text-caption text-foreground-muted sm:col-span-2">{KATALOG_QUELLE}</p>}
           {klasse === 'roller' && (
             <fieldset className="space-y-3 sm:col-span-2">
               <legend className="mb-1 text-body font-semibold text-foreground">Hat Ihr Fahrzeug einen Fahrzeugschein?</legend>

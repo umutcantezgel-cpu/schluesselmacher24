@@ -54,8 +54,10 @@ import {
   WORKING_KEYS_OPTIONS,
   serviceInfo,
 } from '@/components/autoschluessel/optionen';
-import { FahrzeugSuche, type FahrzeugWahl } from '@/components/autoschluessel/fahrzeug-suche';
-import { anfrageHref, KATALOG_QUELLE, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
+import { FahrzeugSuche, useKatalog, type FahrzeugWahl } from '@/components/autoschluessel/fahrzeug-suche';
+import { anfrageHref, fahrzeugZiel, KATALOG_QUELLE, markenZuordnung, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
+import { MarkeModellAuswahl, MotorisierungAuswahl, type MotorWahl } from '@/components/fahrzeug-auswahl/auswahl';
+import { generationText, jahreZurAuswahl } from '@/lib/fahrzeuge/auswahl';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
 import { ETAPPEN } from '@/components/autoschluessel/etappen';
 import { AnfrageBestaetigung } from '@/components/autoschluessel/anfrage-bestaetigung';
@@ -86,7 +88,7 @@ import { leistungPasst, vorgewaehlteLeistung } from './leistung-vorwahl';
 
 const FLOW_ID = 'autoschluessel-anfrage';
 /** Erhöhen, sobald sich AssistentData ändert – alte Zwischenstände verfallen. */
-const FLOW_VERSION = 4;
+const FLOW_VERSION = 5;
 
 /** Kennung für „Modell nicht in der Liste“. */
 const OTHER_MODEL = '__nicht-aufgefuehrt';
@@ -240,6 +242,12 @@ interface AssistentData {
   generationen: NonNullable<KatalogEintrag['generationen']>;
   /** Gewählte Generation (Bezeichnung), freiwillig. */
   generation: string;
+  /** Kennung der Reihe im Fahrzeugkatalog aus Suche oder Liste (FA-FAHRZEUGDB); leer, wenn unbekannt. */
+  reiheId: string;
+  /** Gewählte Motorisierung aus der Liste (Schlüssel) oder „frei“; leer: keine Angabe. */
+  motor: string;
+  /** Typschlüssel aus Feld 2.2 (drei Zeichen), freiwillig. */
+  typschluessel: string;
   /** Jahr (vier Ziffern) oder `BAUJAHR_UNBEKANNT` („Weiß ich nicht“). */
   year: string;
   /** Monat der Erstzulassung, freiwillig ("1" bis "12"). */
@@ -355,6 +363,9 @@ export function Assistent({
       modelOther: '',
       generationen: [],
       generation: '',
+      reiheId: '',
+      motor: '',
+      typschluessel: '',
       year: '',
       registrationMonth: '',
       engine: '',
@@ -466,6 +477,36 @@ export function Assistent({
     [services, data.serviceId],
   );
 
+  /*
+   * Fahrzeugkatalog (FA-FAHRZEUGDB): dieselbe Ladung wie die Suche. Er liefert die Liste Marke → Modell, die
+   * Reihe zu einem gepflegten Modell (Generationen, Motorisierungen) und das Ziel eines Listeneintrags.
+   */
+  const katalogStand = useKatalog(katalogAdresse ?? '');
+  const katalogLaden = katalogStand.laden;
+  const katalogLadenWennDa = useMemo(() => (katalogAdresse ? katalogLaden : () => {}), [katalogAdresse, katalogLaden]);
+  const katalogMarken = useMemo(() => markenZuordnung(katalogStand.katalog, makes), [katalogStand.katalog, makes]);
+  /** Reihe des Katalogs: aus Suche oder Liste, sonst die Reihe, die auf das gepflegte Modell verweist. */
+  const reihe = useMemo<KatalogEintrag | null>(() => {
+    if (data.reiheId) return katalogStand.katalog.find((e) => e.id === data.reiheId) ?? null;
+    if (!data.makeSlug || !data.modelSlug || data.modelSlug === OTHER_MODEL) return null;
+    return katalogStand.katalog.find((e) => e.bestandsModell === `${data.makeSlug}/${data.modelSlug}`) ?? null;
+  }, [katalogStand.katalog, data.reiheId, data.makeSlug, data.modelSlug]);
+  /** Generationen zur Auswahl: aus der gewählten Reihe, sonst aus der Reihe des gepflegten Modells. */
+  const generationen = useMemo(
+    () => (data.generationen.length > 0 ? data.generationen : (reihe?.generationen ?? [])),
+    [data.generationen, reihe],
+  );
+  const reiheFuerMotor = data.reiheId || reihe?.id || null;
+  useEffect(() => {
+    // Generationen und Motorisierungen brauchen den Katalog auch ohne Suche (Weg über das Markenraster).
+    if (flow.step.id === 'baujahr' || flow.step.id === 'fahrzeugdaten') katalogLadenWennDa();
+  }, [flow.step.id, katalogLadenWennDa]);
+
+  /** Auswahl über die Listen Marke → Modell im ersten Schritt. */
+  const [listenMarke, setListenMarke] = useState('');
+  const [listenReihe, setListenReihe] = useState<KatalogEintrag | null>(null);
+  const listenZiel = listenReihe ? fahrzeugZiel(listenReihe, makes, katalogMarken) : null;
+
   const years = useMemo(() => {
     const from = model
       ? model.yearFrom
@@ -474,13 +515,8 @@ export function Assistent({
         : currentYear;
     const to = model?.yearTo ?? currentYear;
     // Gewählte Generation mit Bauzeitraum (A-047): nur ihre Jahre, sonst die Jahre wie bisher.
-    const generation = data.generationen.find((g) => g.bezeichnung === data.generation);
-    const von = generation?.baujahrVon ? Math.max(from, generation.baujahrVon) : from;
-    const bis = generation?.baujahrBis ? Math.min(to, generation.baujahrBis) : to;
-    const list: number[] = [];
-    for (let year = bis >= von ? bis : to; year >= (bis >= von ? von : from); year -= 1) list.push(year);
-    return list;
-  }, [make, model, currentYear, data.generationen, data.generation]);
+    return jahreZurAuswahl(from, to, generationen.find((g) => g.bezeichnung === data.generation));
+  }, [make, model, currentYear, generationen, data.generation]);
 
   const months = useMemo(() => {
     const formatter = new Intl.DateTimeFormat('de-DE', { month: 'long' });
@@ -564,13 +600,16 @@ export function Assistent({
 
   /* ---------- Auswahl zurücksetzen, wenn sich die Grundlage ändert ------- */
 
+  /** Neue Reihe: Generation, Motorisierung und Typschlüssel gelten nicht mehr. */
+  const OHNE_REIHE: Partial<AssistentData> = { generationen: [], generation: '', reiheId: '', motor: '', typschluessel: '' };
+
   function selectMake(slug: string) {
     flow.update({
       makeSlug: slug,
       modelSlug: '',
       modelOther: '',
-      generationen: [],
-      generation: '',
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
       year: '',
       keyKind: '',
       serviceId: '',
@@ -586,8 +625,10 @@ export function Assistent({
       makeSlug: ziel.makeSlug,
       modelSlug: ziel.art === 'gepflegt' ? ziel.modelSlug : OTHER_MODEL,
       modelOther: ziel.art === 'gepflegt' ? '' : ziel.modelOther,
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
       generationen: eintrag.generationen ?? [],
-      generation: '',
+      reiheId: eintrag.id,
       year: '',
       keyKind: '',
       serviceId: '',
@@ -599,8 +640,8 @@ export function Assistent({
     flow.update({
       modelSlug: slug,
       modelOther: '',
-      generationen: [],
-      generation: '',
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
       year: '',
       keyKind: '',
       serviceId: '',
@@ -853,6 +894,8 @@ export function Assistent({
           registrationMonth: data.year === BAUJAHR_UNBEKANNT ? null : data.registrationMonth || null,
           generation: data.generation || null,
           engine: data.engine.trim() || null,
+          typschluessel: data.typschluessel || null,
+          fahrzeugreihe: reiheFuerMotor,
           vin: data.vin.trim().toUpperCase() || null,
           keyKind: data.keyKind,
           workingKeys: data.workingKeys,
@@ -954,6 +997,42 @@ export function Assistent({
           {katalogAdresse && (
             <>
               <FahrzeugSuche katalogAdresse={katalogAdresse} makes={makes} onWahl={fahrzeugGewaehlt} onVorschlag={setVorschlag} mitQuelle={false} nichtGefunden={false} />
+              {/* Alle Marken und Modelle über Listen (FA-FAHRZEUGDB, A-089). */}
+              <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
+                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Oder aus der Liste wählen</p>
+                <MarkeModellAuswahl
+                  katalog={katalogStand.katalog}
+                  status={katalogStand.status}
+                  laden={katalogLadenWennDa}
+                  marke={listenMarke}
+                  reiheId={listenReihe?.id ?? ''}
+                  onMarke={setListenMarke}
+                  onReihe={(eintrag) => {
+                    setListenReihe(eintrag);
+                    const ziel = eintrag ? fahrzeugZiel(eintrag, makes, katalogMarken) : null;
+                    // Wie der erste Treffer der Suche: „Weiter“ übernimmt das gewählte Fahrzeug (A-025).
+                    setVorschlag(eintrag && ziel && ziel.art !== 'anfrage' ? { ziel, eintrag } : null);
+                  }}
+                />
+                {listenReihe && listenZiel && (
+                  listenZiel.art === 'anfrage' ? (
+                    <p className="text-small text-foreground-muted">
+                      Für den {listenZiel.name} prüfen wir Ihre Angaben persönlich.{' '}
+                      <Link href={anfrageHref({ marke: listenReihe.marke, reihe: listenReihe.reihe })} className="font-semibold text-primary hover:underline">
+                        Weiter zur Anfrage mit Fahrzeugschein und drei Schlüsselfotos
+                      </Link>
+                    </p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => fahrzeugGewaehlt({ ziel: listenZiel, eintrag: listenReihe })}
+                      className="inline-flex min-h-touch items-center text-body font-semibold text-primary hover:underline"
+                    >
+                      Weiter mit {listenZiel.name}
+                    </button>
+                  )
+                )}
+              </div>
               <p className="pt-2 font-mono text-caption uppercase tracking-label text-foreground-muted">Oder Marke wählen</p>
             </>
           )}
@@ -1041,9 +1120,9 @@ export function Assistent({
             </p>
           )}
           {/* Generation nur bei Reihen, die welche tragen (A-047); sonst bleibt es beim Baujahr. */}
-          {data.generationen.length > 0 && (
+          {generationen.length > 0 && (
             <div className="sm:col-span-2">
-              <Field label="Generation (freiwillig)" hint="Grenzt die Jahre auf den Bauzeitraum der Generation ein.">
+              <Field label="Generation (freiwillig)" hint="Grenzt die Jahre auf den Bauzeitraum der Generation ein. Quelle der Generationen: Wikidata (CC0).">
                 {({ id, describedBy }) => (
                   <Select
                     id={id}
@@ -1052,10 +1131,9 @@ export function Assistent({
                     onChange={(event) => flow.update({ generation: event.target.value, year: '' })}
                   >
                     <option value="">Weiß ich nicht</option>
-                    {data.generationen.map((g) => (
+                    {generationen.map((g) => (
                       <option key={g.bezeichnung} value={g.bezeichnung}>
-                        {g.bezeichnung}
-                        {g.baujahrVon ? ` (${g.baujahrVon} bis ${g.baujahrBis ?? 'heute'})` : ''}
+                        {generationText(g)}
                       </option>
                     ))}
                   </Select>
@@ -1126,20 +1204,13 @@ export function Assistent({
       {/* 4 – Freiwillige Fahrzeugdaten */}
       {flow.step.id === 'fahrzeugdaten' && (
         <div className="space-y-5">
-          <Field
-            label="Motorisierung (freiwillig)"
-            hint="Zum Beispiel Leistung in kW oder die Motorkennung aus dem Fahrzeugschein."
-          >
-            {({ id, describedBy }) => (
-              <TextInput
-                id={id}
-                aria-describedby={describedBy}
-                value={data.engine}
-                onChange={(event) => flow.set('engine', event.target.value)}
-                autoComplete="off"
-              />
-            )}
-          </Field>
+          {/* Motorisierung aus der Liste der Reihe (KBA FZ 2.2) mit Typschlüssel, sonst frei (FA-FAHRZEUGDB). */}
+          <MotorisierungAuswahl
+            key={reiheFuerMotor ?? 'ohne-reihe'}
+            reiheId={reiheFuerMotor}
+            wahl={{ motor: data.motor, typschluessel: data.typschluessel, angabe: data.engine }}
+            onWahl={(wahl: MotorWahl) => flow.update({ motor: wahl.motor, typschluessel: wahl.typschluessel, engine: wahl.angabe })}
+          />
 
           <Field
             label="Fahrgestellnummer / FIN (freiwillig)"

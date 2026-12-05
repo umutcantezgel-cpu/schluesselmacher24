@@ -269,3 +269,34 @@ describe('Absenden', () => {
     expect(vorbelegungAus({})).toEqual({ hersteller: '', modell: '' });
   });
 });
+
+describe('Auswahl aus der Fahrzeugliste (FA-FAHRZEUGDB)', () => {
+  /* Erfundenes Fahrzeug und erfundener Typschlüssel (G4). */
+  const daten: FahrzeugAnfrageDaten = {
+    ...INITIAL,
+    ...KONTAKT,
+    hersteller: 'Testmarke',
+    modell: 'Testwagen',
+    baujahr: '2016',
+    schluessel: 'vorhanden',
+    generation: 'Testwagen II',
+    motor: '110|D|0|0',
+    typschluessel: 'ZZ1',
+    motorisierung: '110 kW (150 PS), Diesel, Typschlüssel ZZ1 (Testwagen)',
+  };
+
+  it('übergibt Generation, Motorisierung und Typschlüssel nur im Formular mit Liste', () => {
+    const zeilen = zusammenfassung('nicht-gefunden', daten).flatMap((a) => a.rows);
+    expect(zeilen).toContainEqual({ label: 'Generation', value: 'Testwagen II' });
+    expect(zeilen).toContainEqual({ label: 'Motorisierung', value: daten.motorisierung });
+    expect(payloadAus('nicht-gefunden', daten)).toMatchObject({ generation: 'Testwagen II', motorisierung: daten.motorisierung, typschluessel: 'ZZ1' });
+    const motorrad = payloadAus('motorrad', daten);
+    expect(motorrad).not.toHaveProperty('typschluessel');
+    expect(motorrad).not.toHaveProperty('generation');
+  });
+
+  it('nimmt nur einen Typschlüssel in der Form des KBA', () => {
+    expect(payloadAus('nicht-gefunden', { ...daten, typschluessel: 'zz1<' })).not.toHaveProperty('typschluessel');
+    expect(String(payloadAus('nicht-gefunden', { ...daten, motorisierung: 'x'.repeat(300) }).motorisierung)).toHaveLength(200);
+  });
+});

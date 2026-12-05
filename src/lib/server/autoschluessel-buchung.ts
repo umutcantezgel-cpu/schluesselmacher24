@@ -114,6 +114,8 @@ const TERMIN_ANGABEN = [
   'registrationMonth',
   'generation',
   'engine',
+  'typschluessel',
+  'fahrzeugreihe',
   'vin',
   'keyKind',
   'workingKeys',

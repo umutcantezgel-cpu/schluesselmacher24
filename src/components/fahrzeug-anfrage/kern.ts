@@ -36,6 +36,14 @@ export interface FahrzeugAnfrageDaten {
   hersteller: string;
   modell: string;
   baujahr: string;
+  /** Pkw ohne Festpreis (FA-FAHRZEUGDB): Generation aus der Liste der Reihe, freiwillig. */
+  generation: string;
+  /** Motorisierung aus der Liste (Schlüssel) oder „frei“; leer: keine Angabe. */
+  motor: string;
+  /** Typschlüssel aus Feld 2.2 (drei Zeichen), freiwillig. */
+  typschluessel: string;
+  /** Motorisierung als Text (aus der Liste oder frei eingetragen), freiwillig. */
+  motorisierung: string;
   /** Roller: zugelassen (Fahrzeugschein) oder mit Versicherungskennzeichen. */
   roller: RollerNachweis | '';
   /** Fahrrad: Hersteller und Schlüsselnummer des Schlosses. */
@@ -64,6 +72,10 @@ export const INITIAL: FahrzeugAnfrageDaten = {
   hersteller: '',
   modell: '',
   baujahr: '',
+  generation: '',
+  motor: '',
+  typschluessel: '',
+  motorisierung: '',
   roller: '',
   schlossHersteller: '',
   schluesselnummer: '',
@@ -380,6 +392,10 @@ export function zusammenfassung(klasse: FormularKlasse, daten: FahrzeugAnfrageDa
   }
   if (formular.modell) zeilen.push({ label: formular.modell.label.replace(' (freiwillig)', ''), value: daten.modell.trim() || 'keine Angabe' });
   if (formular.baujahr) zeilen.push({ label: 'Baujahr', value: daten.baujahr.trim() || 'keine Angabe' });
+  if (formular.fahrzeugListe) {
+    if (daten.generation.trim()) zeilen.push({ label: 'Generation', value: daten.generation.trim() });
+    if (daten.motorisierung.trim()) zeilen.push({ label: 'Motorisierung', value: daten.motorisierung.trim() });
+  }
   if (klasse === 'roller') {
     zeilen.push({ label: 'Nachweis', value: daten.roller === 'versicherungskennzeichen' ? 'Versicherungskennzeichen' : daten.roller === 'zulassung' ? 'Fahrzeugschein' : 'noch offen' });
   }
@@ -444,6 +460,9 @@ export function payloadAus(klasse: FormularKlasse, daten: FahrzeugAnfrageDaten):
     ...(formular.hersteller ? { hersteller: daten.hersteller.trim() } : {}),
     ...(formular.modell ? { modell: daten.modell.trim() } : {}),
     ...(formular.baujahr && /^\d{4}$/.test(baujahr) ? { baujahr: Number(baujahr) } : {}),
+    ...(formular.fahrzeugListe && daten.generation.trim() ? { generation: daten.generation.trim() } : {}),
+    ...(formular.fahrzeugListe && daten.motorisierung.trim() ? { motorisierung: daten.motorisierung.trim().slice(0, 200) } : {}),
+    ...(formular.fahrzeugListe && /^[A-Z0-9]{3}$/.test(daten.typschluessel) ? { typschluessel: daten.typschluessel } : {}),
     ...(klasse === 'roller' && daten.roller ? { roller: daten.roller } : {}),
     ...(klassenDaten.schloss ? { schlossHersteller: daten.schlossHersteller.trim(), schluesselnummer: daten.schluesselnummer.trim() } : {}),
     ...(formular.chip ? { transponder: daten.transponder || 'unklar' } : {}),
