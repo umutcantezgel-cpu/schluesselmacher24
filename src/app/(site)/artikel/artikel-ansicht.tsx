@@ -1,9 +1,11 @@
-import Link from 'next/link';
-
 import type { ShopKategorie, StandardArticle } from '@/lib/types';
+import type { NavLink } from '@/lib/navigation';
+import { kategorieBildId } from '@/lib/shop/kategorie-bild';
 import { hatVarianten, variantenOhneBild } from '@/lib/varianten';
+import { ButtonLink } from '@/components/ui/button';
+import { KategorieKachel } from '@/components/ui/kategorie-kachel';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
 import type { ListenArtikel } from './artikel-liste';
 
@@ -56,34 +58,71 @@ export function BeispielHinweis({ beispiele, gesamt }: { beispiele: number; gesa
   );
 }
 
-/** Verweise auf die Unterkategorien mit Artikeln; ohne solche erscheint nichts. */
+/**
+ * Unterkategorien mit Artikeln als Kategorie-Kacheln (Dokument 10, Abschnitt 4.1, Punkt 4): Bild der Familie K,
+ * sonst der ruhige Platzhalter; die Anzahl steht in der Kachel als Zusatz. Ohne Unterkategorie erscheint nichts.
+ */
 export function UnterkategorienListe({ eintraege }: { eintraege: Array<{ kategorie: ShopKategorie; href: string; anzahl: number }> }) {
   if (eintraege.length === 0) return null;
   return (
-    <nav aria-label="Unterkategorien" className="mt-6">
-      <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Unterkategorien</p>
-      <ul className="mt-3 border-t border-border">
+    <nav aria-labelledby="unterkategorien-titel" className="mt-8">
+      <h3 id="unterkategorien-titel" className="text-title-sm font-semibold text-foreground">
+        Unterkategorien
+      </h3>
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
         {eintraege.map(({ kategorie, href, anzahl }) => (
-          <li key={kategorie.id} className="border-b border-border">
-            <Link
+          <li key={kategorie.id}>
+            <KategorieKachel
+              titel={kategorie.name}
               href={href}
-              prefetch={false}
-              className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground transition-colors duration-quick hover:text-accent"
-            >
-              <span>
-                {kategorie.name}
-                <span className="ml-2 font-mono text-caption font-normal tabular-nums text-foreground-muted">
-                  {anzahl} Artikel
-                </span>
-              </span>
-              <GlyphPfeilRechts
-                size={16}
-                className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent"
-              />
-            </Link>
+              bildId={kategorieBildId(kategorie.slug)}
+              hinweis={`${anzahl}\u00a0Artikel`}
+            />
           </li>
         ))}
       </ul>
     </nav>
+  );
+}
+
+/**
+ * Leerzustand der Artikellisten (Dokument 10, Abschnitt 4.3): Kasten bis 797 px, linksbündig, ein Hauptknopf
+ * „Individuelle Anfrage“, daneben der Textlink zur Beratung. Texte aus dem Bestand.
+ */
+export function ArtikelLeer({ anfrage, titelId }: { anfrage: string; titelId?: string }) {
+  return (
+    <div className="max-w-[797px] rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
+      <h2 id={titelId} className="text-title font-bold text-foreground">
+        Hier gibt es gerade keine Artikel.
+      </h2>
+      <p className="mt-3 text-body text-foreground-muted">
+        Suchen Sie Zubehör oder ein Ersatzteil für Schlüssel, Schloss oder Tür, fragen Sie uns. Wir beraten Sie und
+        sagen Ihnen, was passt.
+      </p>
+      <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-x-6">
+        <ButtonLink href={anfrage} pfeil className="w-full sm:w-auto">
+          Individuelle Anfrage
+        </ButtonLink>
+        <PfeilLink href="/beratung" variante="sektion">
+          Zur Beratung
+        </PfeilLink>
+      </div>
+    </div>
+  );
+}
+
+/** Weiterführende Ziele am Seitenende als Textlinks mit Pfeil (Dokument 10, Abschnitt 4.1, Punkt 8); ohne Nummern und Icons. */
+export function WeiterLinks({ links }: { links: NavLink[] }) {
+  return (
+    <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+      {links.map((link) => (
+        <li key={link.href}>
+          <PfeilLink href={link.href} variante="sektion" className="text-lead">
+            {link.label}
+          </PfeilLink>
+          {link.description && <p className="mt-1 max-w-measure text-body text-foreground-muted">{link.description}</p>}
+        </li>
+      ))}
+    </ul>
   );
 }

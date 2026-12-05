@@ -19,6 +19,8 @@ export interface SectionProps {
   tone?: 'default' | 'muted' | 'sunken' | 'ink';
   /** Weniger vertikaler Abstand. */
   tight?: boolean;
+  /** `shop`: Inhaltsbreite der Shop-Listen (1440 px, Dokument 10, Abschnitt 2); sonst die Seitenbreite. */
+  breite?: 'standard' | 'shop';
   id?: string;
   /** Beschriftung des Abschnitts für Screenreader (verweist auf die Überschrift). */
   labelledBy?: string;
@@ -34,7 +36,7 @@ export interface SectionProps {
  * `InView`: Einstiegsbewegungen darin (`sm24-*`) starten erst, wenn der Abschnitt
  * ins Bild kommt (KERN K-007).
  */
-export function Section({ children, className, tone = 'default', tight, id, labelledBy, link }: SectionProps) {
+export function Section({ children, className, tone = 'default', tight, breite = 'standard', id, labelledBy, link }: SectionProps) {
   return (
     <section
       id={id}
@@ -51,7 +53,7 @@ export function Section({ children, className, tone = 'default', tight, id, labe
         className,
       )}
     >
-      <InView className="shell">
+      <InView className={breite === 'shop' ? 'shell-shop' : 'shell'}>
         {children}
         {link && (
           <div className="mt-8 md:hidden">

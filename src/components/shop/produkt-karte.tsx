@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import { Badge } from '@/components/ui/badge';
 import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { cn } from '@/lib/cn';
@@ -18,8 +19,10 @@ export interface ProduktKarteProps {
   /** Hersteller als Text, ohne Logo (R12). */
   hersteller?: string;
   artikelnummer?: string;
-  /** Fertig formatierter Preis, z. B. aus `preisAbText`. */
-  preis: string;
+  /** Fertig formatierter Preis, z. B. aus `preisAbText`; ohne Preis (nicht bestellbar) nur die Verfügbarkeit. */
+  preis?: string;
+  /** Neutrale Kennzeichnung aus den Daten, z. B. „Beispiel“ (R4); kein Werbeabzeichen. */
+  kennzeichen?: string;
   /** Pflichtzusatz unter dem Preis, z. B. `<PreisHinweis alle />`. */
   preisHinweis?: ReactNode;
   verfuegbarkeit?: VerfuegbarkeitWert;
@@ -36,6 +39,7 @@ export function ProduktKarte({
   artikelnummer,
   preis,
   preisHinweis,
+  kennzeichen,
   verfuegbarkeit,
   lieferzeit,
   bildId,
@@ -63,7 +67,12 @@ export function ProduktKarte({
       />
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-        {hersteller && <p className="text-caption font-medium leading-5 text-foreground-muted">{hersteller}</p>}
+        {(hersteller || kennzeichen) && (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {hersteller && <p className="text-caption font-medium leading-5 text-foreground-muted">{hersteller}</p>}
+            {kennzeichen && <Badge tone="neutral">{kennzeichen}</Badge>}
+          </div>
+        )}
 
         <h3 className="mt-1 text-lead font-bold leading-7 text-foreground">
           <Link
@@ -79,10 +88,10 @@ export function ProduktKarte({
         )}
 
         <div className="mt-auto pt-4">
-          <p className="text-title font-bold tabular-nums text-foreground">{preis}</p>
-          {preisHinweis && <div className="mt-1">{preisHinweis}</div>}
+          {preis && <p className="text-title font-bold tabular-nums text-foreground">{preis}</p>}
+          {preis && preisHinweis && <div className="mt-1">{preisHinweis}</div>}
           {verfuegbarkeit && (
-            <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className="mt-3" />
+            <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className={preis ? 'mt-3' : undefined} />
           )}
           {!verfuegbarkeit && lieferzeit && (
             <p className="mt-3 text-small text-foreground-muted">Lieferzeit {lieferzeit}</p>

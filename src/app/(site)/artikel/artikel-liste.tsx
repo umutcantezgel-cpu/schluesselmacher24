@@ -11,12 +11,12 @@ import type { StandardArticle } from '@/lib/types';
 import { artikelVerfuegbarkeit } from '@/lib/varianten';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardBody } from '@/components/ui/card';
 import { KompaktBild } from '@/components/ui/bild-flaeche';
+import { ProduktKarte } from '@/components/shop/produkt-karte';
+import { gepflegt } from '@/lib/codelinie';
 import { Field } from '@/components/forms/field';
 import { TextInput } from '@/components/forms/controls';
 import { GlyphFilter } from '@/components/visual/glyphen/filter';
-import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
 
@@ -121,42 +121,29 @@ export function ArtikelListe({ articles, hinweis, className }: ArtikelListeProps
                 <p className="mt-1 text-small leading-snug text-foreground-muted">
                   Jedes weitere Schlagwort zeigt zusätzliche Artikel.
                 </p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {alleSchlagworte.map((tag) => {
-                    const an = gewaehlt.includes(tag);
-                    return (
-                      <li key={tag}>
-                        <label className="relative inline-flex cursor-pointer">
-                          <input
-                            type="checkbox"
-                            className="peer sr-only"
-                            checked={an}
-                            onChange={() => umschalten(tag)}
-                          />
-                          <span
-                            className={cn(
-                              'inline-flex min-h-touch items-center gap-1.5 rounded-lg border px-3.5 text-small font-semibold transition-colors duration-quick ease-standard',
-                              'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',
-                              an
-                                ? 'border-accent bg-accent-soft text-accent'
-                                : 'border-border-strong bg-surface text-foreground-muted hover:border-accent hover:text-foreground',
-                            )}
-                          >
-                            {an && <GlyphHaken size={14} />}
-                            {tag}
-                          </span>
-                        </label>
-                      </li>
-                    );
-                  })}
+                {/* Schlagwort-Kästchen: 24 px in 44 px Trefferfläche, gewählt in Markenblau (Dokument 10, Abschnitt 4.1) */}
+                <ul className="mt-3 flex flex-wrap gap-x-6">
+                  {alleSchlagworte.map((tag) => (
+                    <li key={tag}>
+                      <label className="flex min-h-touch cursor-pointer items-center gap-3 text-body text-foreground">
+                        <input
+                          type="checkbox"
+                          className="size-6 shrink-0 cursor-pointer rounded-[4px] border-border-strong accent-accent"
+                          checked={gewaehlt.includes(tag)}
+                          onChange={() => umschalten(tag)}
+                        />
+                        {tag}
+                      </label>
+                    </li>
+                  ))}
                 </ul>
               </fieldset>
             </>
           )}
 
           <div className="mt-4 flex min-h-touch flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-small tabular-nums text-foreground-muted" aria-live="polite">
-              <strong key={treffer.length} className="inline-block sm24-pop [--sm24-duration:var(--dauer-quick)] font-bold text-foreground">{formatNumber(treffer.length)}</strong>
+            <p className="text-small tabular-nums text-foreground-muted" aria-live="polite">
+              <strong className="font-bold text-foreground">{formatNumber(treffer.length)}</strong>
               {'\u00a0'}Artikel von {formatNumber(articles.length)}
             </p>
 
@@ -174,32 +161,68 @@ export function ArtikelListe({ articles, hinweis, className }: ArtikelListeProps
       {hinweis}
 
       {treffer.length > 0 ? (
-        <ul className="border-t border-border">
+        // Raster in der Shop-Breite: 4 Spalten ab 1280 px, 2 ab 768 px, mobil eine (Dokument 10, Abschnitt 4.1).
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
           {treffer.map((article) => (
-            <li key={article.id} className="border-b border-border">
-              <ArtikelKarte article={article} />
+            <li key={article.id}>
+              <ArtikelKachel article={article} />
             </li>
           ))}
         </ul>
       ) : (
-        <Card variant="muted">
-          <CardBody className="flex flex-col items-start gap-4 py-8 text-left sm:items-center sm:text-center">
-            <div>
-              <p className="text-body font-bold text-foreground">
-                Zu Ihrer Auswahl passt kein Artikel.
-              </p>
-              <p className="mt-2 max-w-md text-small leading-relaxed text-foreground-muted">
-                Setzen Sie die Filter zurück oder suchen Sie mit einem anderen Begriff.
-              </p>
-            </div>
-            <Button type="button" variant="outline" onClick={zuruecksetzen}>
-              <GlyphZuruecksetzen size={16} />
-              Filter zurücksetzen
-            </Button>
-          </CardBody>
-        </Card>
+        <div className="max-w-[797px] rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
+          <p className="text-title font-bold text-foreground">Zu Ihrer Auswahl passt kein Artikel.</p>
+          <p className="mt-2 text-body text-foreground-muted">
+            Setzen Sie die Filter zurück oder suchen Sie mit einem anderen Begriff.
+          </p>
+          <Button type="button" variant="outline" onClick={zuruecksetzen} className="mt-6">
+            <GlyphZuruecksetzen size={16} />
+            Filter zurücksetzen
+          </Button>
+        </div>
       )}
     </div>
+  );
+}
+
+/** Staffel- und Variantenzeile unter dem Preis, Text wie bisher in der Zeile (Dokument 10, Abschnitt 4.2). */
+function staffelZeile(preis: ReturnType<typeof preisAb>): string | null {
+  if (preis.varianten !== undefined) {
+    const varianten = preis.varianten === 1 ? '1\u00a0Variante' : `${formatNumber(preis.varianten)}\u00a0Varianten`;
+    return preis.abMenge > 1 ? `${varianten} · Staffelpreise ab ${formatNumber(preis.abMenge)}\u00a0Stück` : varianten;
+  }
+  return preis.ab ? `ab ${formatNumber(preis.abMenge)}\u00a0Stück · einzeln ${formatCents(preis.einzelCents)}` : null;
+}
+
+/**
+ * Karte im Raster der Artikellisten (Dokument 10, Abschnitt 4.2): Foto oder ruhiger Platzhalter, Hersteller
+ * nur gepflegt, Titel als Link, Preis mit „je Stück“ und Staffelzeile, Verfügbarkeit. Ohne Lieferbarkeit kein
+ * Preis, nur die Verfügbarkeit (FA-22-10). Kein Warenkorbknopf.
+ */
+function ArtikelKachel({ article }: { article: ListenArtikel }) {
+  const preis = preisAb(article);
+  const verfuegbarkeit = artikelVerfuegbarkeit(article);
+  const lieferbar = verfuegbarkeit === 'lieferbar';
+  const lieferzeit = lieferbar ? article.deliveryTime?.trim() || undefined : undefined;
+  const staffel = lieferbar ? staffelZeile(preis) : null;
+  const foto = article.image?.bild?.url ? article.image.bild : undefined;
+  return (
+    <ProduktKarte
+      titel={article.name}
+      href={artikelPfad(article.slug)}
+      hersteller={gepflegt(article.manufacturer)}
+      kennzeichen={article.example ? 'Beispiel' : undefined}
+      foto={foto}
+      preis={lieferbar ? preisAbText(article) : undefined}
+      preisHinweis={
+        <>
+          <p className="text-small text-foreground-muted">je Stück</p>
+          {staffel && <p className="mt-1 text-small text-foreground-muted">{staffel}</p>}
+        </>
+      }
+      verfuegbarkeit={verfuegbarkeit}
+      lieferzeit={lieferzeit}
+    />
   );
 }
 
@@ -247,10 +270,10 @@ export function ArtikelKarte({ article }: { article: ListenArtikel }) {
         {lieferzeit && <p className="mt-1 text-caption text-foreground-muted">Lieferzeit {lieferzeit}</p>}
       </div>
 
-      {/* Preis rechts in Mono, darunter die Einheit (Muster Code-Shop); ohne Lieferbarkeit die Verfügbarkeit */}
+      {/* Preis rechts in Plex mit Tabellenziffern, darunter die Einheit; ohne Lieferbarkeit die Verfügbarkeit */}
       {lieferbar ? (
         <p className="shrink-0 text-right">
-          <span className="block whitespace-nowrap font-mono text-body font-semibold tabular-nums text-foreground">
+          <span className="block whitespace-nowrap text-body font-semibold tabular-nums text-foreground">
             {preisAbText(article)}
           </span>
           <span className="block text-caption text-foreground-muted">je Stück</span>

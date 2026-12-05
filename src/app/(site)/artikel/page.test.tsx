@@ -18,6 +18,8 @@ vi.mock('@/lib/data', () => ({
   getPageContent: async () => null,
   getCollection: async () => zustand.artikel,
   getKategorien: async () => (await import('@/lib/data/defaults')).defaults.kategorien(),
+  // Kontaktkarte im Kopf (Dokument 10, Abschnitt 4.1): Erreichbarkeit und Nummer aus den Einstellungen.
+  getSettings: async () => (await import('@/lib/data/defaults')).defaults.settings(),
 }));
 
 const { default: Seite } = await import('./page');

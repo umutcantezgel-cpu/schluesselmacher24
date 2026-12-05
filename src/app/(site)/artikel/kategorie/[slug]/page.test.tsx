@@ -23,6 +23,8 @@ const zustand: { artikel: StandardArticle[]; kategorien: ShopKategorie[] } = { a
 vi.mock('@/lib/data', () => ({
   getCollection: async () => zustand.artikel,
   getKategorien: async () => zustand.kategorien,
+  // Kontaktkarte im Kopf (Dokument 10, Abschnitt 4.1): Erreichbarkeit und Nummer aus den Einstellungen.
+  getSettings: async () => (await import('@/lib/data/defaults')).defaults.settings(),
 }));
 
 const { defaults } = await import('@/lib/data/defaults');

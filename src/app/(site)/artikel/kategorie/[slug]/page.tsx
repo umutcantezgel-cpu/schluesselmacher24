@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { artikelAnfragePfad, artikelKategorieBeschreibung, artikelKategorieTitel, istIndexierbar, sortiereArtikel } from '@/lib/artikel';
-import { getCollection, getKategorien } from '@/lib/data';
+import { getCollection, getKategorien, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { HINWEIS_PRODUKTE_FOLGEN } from '@/lib/data/defaults/kategorien';
 import {
@@ -22,11 +21,10 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
+import { KontaktKarte } from '@/components/shop/kontakt-karte';
 import { ButtonLink } from '@/components/ui/button';
-import { GlyphInfo } from '@/components/visual/glyphen/info';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
-import { BeispielHinweis, UnterkategorienListe, zuListenArtikel } from '../../artikel-ansicht';
+import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, zuListenArtikel } from '../../artikel-ansicht';
 import { ArtikelListe } from '../../artikel-liste';
 
 interface ArtikelKategorieProps {
@@ -83,7 +81,7 @@ export async function generateMetadata(props: ArtikelKategorieProps): Promise<Me
 
 export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps) {
   const { slug } = await props.params;
-  const geladen = await laden(slug);
+  const [geladen, settings] = await Promise.all([laden(slug), getSettings()]);
   if (!geladen) notFound();
   const { kategorie, artikel, unter, kette, ersteId } = geladen;
 
@@ -112,33 +110,30 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
         title={kategorie.name}
         lead={kategorie.beschreibung}
         crumbs={crumbs}
+        funktion={<KontaktKarte settings={settings} />}
       />
 
-      <Section tight labelledBy="artikel-titel">
+      <Section tight breite="shop" labelledBy="artikel-titel">
         {artikel.length > 0 ? (
           <>
-            <div className="border-t border-border pt-8">
-              <SectionHeading
-                id="artikel-titel"
-                nummer="01"
-                eyebrow="Auswahl"
-                title="Artikel auswählen"
-                lead={
-                  direktkauf
-                    ? 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften, Lieferumfang und Staffelpreise und wählen die Stückzahl.'
-                    : 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften und Lieferumfang.'
-                }
-              />
-            </div>
+            <SectionHeading
+              id="artikel-titel"
+              title="Artikel auswählen"
+              lead={
+                direktkauf
+                  ? 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften, Lieferumfang und Staffelpreise und wählen die Stückzahl.'
+                  : 'Öffnen Sie einen Artikel. Dort finden Sie Eigenschaften und Lieferumfang.'
+              }
+            />
             {!direktkauf && (
-              <div className="mt-6">
+              <div className="mb-6">
                 <ButtonLink href={anfrage} variant="outline">
                   Individuelle Anfrage
                 </ButtonLink>
               </div>
             )}
             <UnterkategorienListe eintraege={unter} />
-            <PreisHinweis alle className="mt-4" />
+            <PreisHinweis alle className="mt-8" />
             <ArtikelListe
               articles={artikel.map(zuListenArtikel)}
               hinweis={beispiele > 0 ? <BeispielHinweis beispiele={beispiele} gesamt={artikel.length} /> : null}
@@ -146,46 +141,19 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
             />
           </>
         ) : (
-          /* Noch keine Artikel: ehrlicher Zustand mit der Anfrage, wie der Weg im Shop (FA-SHOP-01B, Punkt 1). */
-          <div role="note" className="flex max-w-measure items-start gap-3">
-            <GlyphInfo size={18} className="mt-1 shrink-0 text-foreground-muted" />
-            <div className="min-w-0">
-              <h2 id="artikel-titel" className="text-body font-semibold text-foreground">
-                {kategorie.hinweis?.trim() || HINWEIS_PRODUKTE_FOLGEN}
-              </h2>
-              <div className="mt-6">
-                <ButtonLink href={anfrage} pfeil>
-                  Individuelle Anfrage
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
+          /* Noch keine Artikel: der Hinweis der Kategorie als Satz über dem Leerzustand (Dokument 10, Abschnitt 4.3). */
+          <>
+            <p role="note" className="mb-6 max-w-[797px] text-lead text-foreground">
+              {kategorie.hinweis?.trim() || HINWEIS_PRODUKTE_FOLGEN}
+            </p>
+            <ArtikelLeer anfrage={anfrage} titelId="artikel-titel" />
+          </>
         )}
       </Section>
 
       <Section tone="muted" tight labelledBy="weiter-titel">
-        <nav aria-labelledby="weiter-titel">
-          <p id="weiter-titel" className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-            Weiter im Shop
-          </p>
-          <ul className="mt-3 border-t border-border">
-            {weiter.map((link) => (
-              <li key={link.href} className="border-b border-border">
-                <Link
-                  href={link.href}
-                  prefetch={false}
-                  className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground transition-colors duration-quick hover:text-accent"
-                >
-                  {link.label}
-                  <GlyphPfeilRechts
-                    size={16}
-                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <SectionHeading id="weiter-titel" title="Weiter im Shop" />
+        <WeiterLinks links={weiter} />
       </Section>
     </>
   );

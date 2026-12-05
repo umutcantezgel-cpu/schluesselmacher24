@@ -60,4 +60,20 @@ describe('ProduktKarte', () => {
     const html = renderToStaticMarkup(<ProduktKarte {...basis} />);
     expect(html).not.toMatch(/Bestseller|Topseller|Sterne|Bewertung/i);
   });
+
+  it('zeigt ohne Preis nur die Verfügbarkeit, ohne leere Preiszeile und ohne Pflichtzusatz', () => {
+    const html = renderToStaticMarkup(
+      <ProduktKarte titel="Testschloss" href="/artikel/test-schloss" verfuegbarkeit="auf-anfrage" preisHinweis={<span>je Stück</span>} />,
+    );
+    expect(html).not.toContain('text-title font-bold');
+    expect(html).not.toContain('je Stück');
+    expect(html).toContain('role="status"');
+  });
+
+  it('kennzeichnet einen Beispielartikel neutral neben dem Hersteller', () => {
+    const html = renderToStaticMarkup(<ProduktKarte {...basis} hersteller="BKS" kennzeichen="Beispiel" />);
+    expect(html.indexOf('BKS')).toBeLessThan(html.indexOf('Beispiel'));
+    expect(html).toMatch(/<span[^>]*>Beispiel<\/span>/);
+    expect(renderToStaticMarkup(<ProduktKarte {...basis} />)).not.toContain('Beispiel');
+  });
 });
