@@ -16,10 +16,13 @@ export interface BereichskachelProps {
   href: string;
   /** Glyphe aus src/components/visual/glyphen/ (immer `aria-hidden`). */
   glyph: ComponentType<IconProps>;
+  /** Überschriftenebene des Titels; Kacheln stehen meist unter einer H2 der Sektion. */
+  ueberschrift?: 'h2' | 'h3';
   className?: string;
 }
 
-export function Bereichskachel({ titel, text, href, glyph: Glyphe, className }: BereichskachelProps) {
+export function Bereichskachel({ titel, text, href, glyph: Glyphe, ueberschrift = 'h3', className }: BereichskachelProps) {
+  const Titel = ueberschrift;
   return (
     <div
       className={cn(
@@ -28,14 +31,14 @@ export function Bereichskachel({ titel, text, href, glyph: Glyphe, className }: 
       )}
     >
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-feld bg-accent-soft text-accent">
-        <Glyphe size={24} />
+        <Glyphe size={24} aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
-        <h2 className="text-body leading-6 font-bold text-foreground">
+        <Titel className="text-body leading-6 font-bold text-foreground">
           <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
             {titel}
           </Link>
-        </h2>
+        </Titel>
         {text ? <p className="mt-1 text-small leading-[22px] text-foreground-muted">{text}</p> : null}
       </div>
       <GlyphWinkelRechts

@@ -19,10 +19,13 @@ export interface KategorieKachelProps {
   hinweis?: string;
   /** Produkt-Symbolbild im Kaufweg: unter dem Bild steht „Symbolbild“. */
   kaufweg?: boolean;
+  /** Überschriftenebene des Titels; Kacheln stehen meist unter einer H2 der Sektion. */
+  ueberschrift?: 'h2' | 'h3';
   className?: string;
 }
 
-export function KategorieKachel({ titel, href, bildId, format = '1/1', hinweis, kaufweg, className }: KategorieKachelProps) {
+export function KategorieKachel({ titel, href, bildId, format = '1/1', hinweis, kaufweg, ueberschrift = 'h3', className }: KategorieKachelProps) {
+  const Titel = ueberschrift;
   return (
     <div
       className={cn(
@@ -39,11 +42,11 @@ export function KategorieKachel({ titel, href, bildId, format = '1/1', hinweis, 
         kaufweg={kaufweg}
         className="w-full"
       />
-      <h2 className="mt-3 text-body leading-6 font-bold text-foreground">
+      <Titel className="mt-3 text-body leading-6 font-bold text-foreground">
         <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none zeiger:group-hover:underline">
           {titel}
         </Link>
-      </h2>
+      </Titel>
       {hinweis ? <p className="mt-1 text-caption leading-5 text-foreground-muted">{hinweis}</p> : null}
     </div>
   );

@@ -86,6 +86,8 @@ describe('Bildrahmen', () => {
     expect(html).toContain('aria-hidden="true"');
     expect(html).not.toContain('alt=');
     expect(html).not.toMatch(/role="img"/);
+    // Haarlinie innen: Die Fläche bleibt auf getöntem Grund sichtbar.
+    expect(html).toMatch(/^<div aria-hidden="true" class="[^"]*\bring-1 ring-inset ring-border\b/);
   });
 
   it('Symbolbild: Zeile nur bei kaufweg und symbolbild, nie bei Echtfotos, nie beim Platzhalter', () => {

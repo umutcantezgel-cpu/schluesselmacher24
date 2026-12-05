@@ -57,7 +57,7 @@ describe('Liste der Bildstellen', () => {
       expect(text, b.schluessel).not.toMatch(/platzhalter|demo|muster|todo|lorem|nach Foto|\[\p{L}/iu);
     }
     expect(bildstellenBeschriftung(BILDSTELLEN[0])).toBe(
-      'Startseite › Kopf: Schlüsselfräse mit Autoschlüssel in Bearbeitung (Querformat 4:3)',
+      'Startseite › Beratungsband: Schlüsselfräse mit Autoschlüssel in Bearbeitung (Querformat 4:3)',
     );
     expect(bildstellenBeschriftung(BILDSTELLEN.find((b) => b.schluessel === 'standorte-kopf')!)).toMatch(/\(Zeichnung, breit 16:9\)$/);
   });
@@ -157,7 +157,7 @@ describe('Global „Bildstellen“ im Admin', () => {
     expect(pruefen([])).toBe(true);
     expect(pruefen(undefined)).toBe(true);
     const meldung = pruefen([{ stelle: 'startseite-kopf', bild: 1 }, { stelle: 'startseite-kopf', bild: 2 }]);
-    expect(meldung).toMatch(/^Jede Bildstelle darf es nur einmal geben\. Doppelt: Startseite › Kopf: /);
+    expect(meldung).toMatch(/^Jede Bildstelle darf es nur einmal geben\. Doppelt: Startseite › Beratungsband: /);
     expect(doppelteBildstellen([{ stelle: 'a' }, { stelle: 'b' }, { stelle: 'a' }, { stelle: '' }, null, 'x'])).toEqual(['a']);
   });
 

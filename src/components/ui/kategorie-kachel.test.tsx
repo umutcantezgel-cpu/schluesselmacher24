@@ -10,7 +10,12 @@ describe('KategorieKachel', () => {
     expect(html).toContain('Zylinder');
     expect(html).toContain('after:absolute');
     expect(html).toContain('after:inset-0');
-    expect(html).toContain('<h2');
+    // Kacheln stehen unter der H2 ihrer Sektion: Titel als h3, auf Wunsch h2
+    expect(html).toMatch(/<h3[^>]*><a [^>]*href="\/gleichschliessende-zylinder"/);
+    expect(html).not.toContain('<h2');
+    const alsH2 = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/gleichschliessende-zylinder" bildId="K07" ueberschrift="h2" />);
+    expect(alsH2).toMatch(/<h2[^>]*><a /);
+    expect(alsH2).not.toContain('<h3');
   });
 
   it('hat die Flächenklassen ohne Rand und ohne Schatten', () => {

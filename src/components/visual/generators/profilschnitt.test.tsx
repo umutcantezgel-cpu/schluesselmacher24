@@ -157,16 +157,19 @@ describe('Schrift des Profilschnitts (FA-QA-04D)', () => {
     for (const zahl of Object.values(ausschnitt)) expect(typeof zahl).toBe('number');
     return ausschnitt as { x: number; y: number; breite: number; hoehe: number };
   }
-  const STARTSEITE = seitenAusschnitt('page.tsx', 'KOPF_AUSSCHNITT_MOBIL');
   const CODELINIE = seitenAusschnitt('schluessel-nach-code/[slug]/page.tsx', 'PROFILSCHNITT_HALM');
 
-  it('liest die Ausschnitte der Seiten aus ihrem Quelltext', () => {
-    expect(STARTSEITE).toEqual({ x: 62, y: 98, breite: 350, hoehe: 190 });
+  it('liest den Ausschnitt der Codelinie aus ihrem Quelltext', () => {
     expect(CODELINIE).toEqual({ x: 128, y: 98, breite: 334, hoehe: 190 });
   });
 
+  it('die Startseite zeigt den Profilschnitt nicht mehr: ihr Kopf ist der Hero mit Foto (Fusionslauf, Dokument 08, Abschnitt 4)', () => {
+    const start = readFileSync(join(process.cwd(), 'src/app/(site)/page.tsx'), 'utf8');
+    expect(start).not.toMatch(/profilschnitt|KOPF_AUSSCHNITT_MOBIL|KopfBildstelle|FraesbahnBewegung/i);
+    expect(start).toMatch(/<StartHero\b/);
+  });
+
   it('ist bei 360 px im Ausschnitt (320 px) und bei 1024 px im Seitenkopf (383 px) mindestens 14 px groß', () => {
-    expect(bildschirmPx(PROFIL_SCHRIFT, 320, STARTSEITE.breite)).toBeGreaterThanOrEqual(14);
     expect(bildschirmPx(PROFIL_SCHRIFT, 320, CODELINIE.breite)).toBeGreaterThanOrEqual(14);
     expect(bildschirmPx(PROFIL_SCHRIFT, 383, 480)).toBeGreaterThanOrEqual(14);
     for (const k of kaesten(zeichne({ einschnitte: '35274163' }))) expect(k.groesse).toBe(PROFIL_SCHRIFT);
@@ -185,7 +188,7 @@ describe('Schrift des Profilschnitts (FA-QA-04D)', () => {
     const alle = kaesten(zeichne({ einschnitte: '35274163' }));
     const sichtbar = alle.filter((k) => /^\d$/.test(k.inhalt) || k.inhalt.startsWith('Halm'));
     expect(sichtbar).toHaveLength(9);
-    for (const a of [STARTSEITE, CODELINIE]) {
+    for (const a of [CODELINIE]) {
       for (const k of sichtbar) {
         expect(k.links).toBeGreaterThanOrEqual(a.x);
         expect(k.rechts).toBeLessThanOrEqual(a.x + a.breite);

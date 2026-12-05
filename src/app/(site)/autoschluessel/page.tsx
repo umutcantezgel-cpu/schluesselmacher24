@@ -29,6 +29,7 @@ import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { PasstDazu } from '@/components/seo/passt-dazu';
+import { AUTOSCHLUESSEL_FAQ } from './faq';
 
 const ROUTE = 'autoschluessel';
 
@@ -190,47 +191,6 @@ const TOPIC_GROUPS: TopicGroup[] = [
   },
 ];
 
-const FAQ = [
-  {
-    question: 'Muss mein Fahrzeug für einen neuen Autoschlüssel vor Ort sein?',
-    answer:
-      'Wenn wir nur den Bart fräsen, muss Ihr Fahrzeug oft nicht da sein. Muss der Schlüssel '
-      + 'elektronisch angelernt werden, brauchen wir das Fahrzeug. Ob das für Ihr Fahrzeug gilt, sehen Sie auf der Modellseite und im Ablauf.',
-  },
-  {
-    question: 'Was kostet ein neuer Autoschlüssel?',
-    answer:
-      'Das hängt vom Fahrzeug und von der Schlüsselart ab. Nach der Wahl Ihres Fahrzeugs sehen Sie '
-      + 'einen festen Preis oder einen Preisrahmen. Manche Fälle prüfen wir zuerst von Hand. Erst '
-      + 'danach buchen Sie einen Termin.',
-  },
-  {
-    question: 'Warum brauchen Sie Fotos von meinem Schlüssel?',
-    answer:
-      'Auf den Fotos sehen wir, welches Gehäuse, welcher Rohling und welche Elektronik verbaut sind. '
-      + 'Der Rohling ist der Schlüssel vor dem Fräsen. Drei Fotos aus verschiedenen Richtungen reichen meist aus. So sparen wir Rückfragen, und beim '
-      + 'Termin fehlt seltener etwas. Sind alle Schlüssel verloren, entfallen die Fotos.',
-  },
-  {
-    question: 'Kann ich meinen Schlüssel einschicken?',
-    answer:
-      'Für Arbeiten nur am Bart geht das oft. Muss der Schlüssel am Fahrzeug angelernt werden, hilft '
-      + 'der Versand nicht. Dann brauchen Sie einen Termin mit Fahrzeug.',
-  },
-  {
-    question: 'Wofür ist die Anzahlung?',
-    answer:
-      'Die Anzahlung sichert Ihren Termin und die Beschaffung des passenden Schlüssels. Sie wird '
-      + 'vollständig auf den Gesamtpreis angerechnet.',
-  },
-  {
-    question: 'Mein Schlüssel ist im Fahrzeug eingeschlossen. Was kann ich tun?',
-    answer:
-      'Dafür gibt es die Fahrzeugöffnung als eigene Leistung. Halten Sie einen Nachweis bereit, dass '
-      + 'Sie über das Fahrzeug verfügen dürfen: Ihren Ausweis und den Fahrzeugschein. Steht das '
-      + 'Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters.',
-  },
-];
 
 /** Begriffe der Schlüsselarten-Liste: die vier Bauformen, danach Keyless als Zusatz des Smart Key. */
 const SCHLUESSELARTEN_BEGRIFFE: KeyKind[] = [...SCHLUESSELARTEN_REIHE.map(({ art }) => art), 'keyless'];
@@ -329,7 +289,7 @@ export default async function AutoschluesselHubPage() {
           service: { name: page?.headline ?? 'Autoschlüssel', description: kurztext },
           description: page?.seo.description,
           crumbs: [{ href: '/autoschluessel', label: 'Autoschlüssel' }],
-          faq: page?.faq?.length ? page.faq : FAQ,
+          faq: page?.faq?.length ? page.faq : AUTOSCHLUESSEL_FAQ,
         })}
       />
 
@@ -607,7 +567,7 @@ export default async function AutoschluesselHubPage() {
           title="Was vor dem Auftrag meist offen ist"
           className="max-w-2xl"
         />
-        <Accordion items={page?.faq?.length ? page.faq : FAQ} className="mt-8 max-w-2xl" />
+        <Accordion items={page?.faq?.length ? page.faq : AUTOSCHLUESSEL_FAQ} className="mt-8 max-w-2xl" />
       </Section>
 
       {/* Weiterführend als Stückliste mit Haarlinien; die ganze Zeile ist der Link */}

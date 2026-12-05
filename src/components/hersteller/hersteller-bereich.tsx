@@ -10,6 +10,8 @@ import { BEREICHE, herstellerFuerAnzeige, type HerstellerBereichArt, type Herste
 
 /*
  * Systeme, mit denen wir arbeiten (FA-INHALT-02; Arbeitsanweisung Abschnitte 15, 17, 19).
+ * Aussehen nach Fusionslauf (Dokument 08, Abschnitt 11): ohne Kicker, Bereichstitel 14 px 600,
+ * Karten Radius 16 auf getönter Fläche (auf getönter Sektion weiß), drei Spalten, mobil gestapelt.
  * Ruhige Karten je Hersteller: Name als Schriftzug in der Seitenschrift, kein nachgebautes
  * Logo, keine Herstellerfarben. Ein Logo ersetzt den Schriftzug nur, wenn die Datenschicht
  * es herausgibt (Haken „Freigabe liegt vor“ und Datei, R12), dann in Originalfarben mit
@@ -21,7 +23,6 @@ export interface HerstellerBereichProps {
   hersteller: ShopHersteller[];
   /** Nur die Hersteller dieses Bereichs. Ohne Angabe (Startseite): alle mit allen Bereichen. */
   bereich?: HerstellerBereichArt;
-  nummer?: string;
   tone?: 'default' | 'muted' | 'sunken';
   id?: string;
   className?: string;
@@ -67,18 +68,22 @@ function Schriftzug({ eintrag }: { eintrag: HerstellerEintrag }) {
   return <h3 className="text-title font-bold tracking-tight text-foreground">{eintrag.name}</h3>;
 }
 
-export function HerstellerBereich({ hersteller, bereich, nummer, tone = 'default', id = 'hersteller', className }: HerstellerBereichProps) {
+export function HerstellerBereich({ hersteller, bereich, tone = 'default', id = 'hersteller', className }: HerstellerBereichProps) {
   const eintraege = herstellerFuerAnzeige(hersteller, bereich);
   if (eintraege.length === 0) return null;
   const titelId = `${id}-titel`;
 
   return (
     <Section tone={tone} tight id={id} labelledBy={titelId} className={className}>
-      <SectionHeading nummer={nummer} eyebrow="Hersteller" title={TITEL} lead={einleitung(eintraege, bereich)} id={titelId} />
+      <SectionHeading title={TITEL} lead={einleitung(eintraege, bereich)} id={titelId} />
 
-      <ul className={cn('mt-8 grid gap-4 sm:grid-cols-2', eintraege.length >= 3 && 'lg:grid-cols-3')}>
+      <ul className={cn('grid gap-4 md:grid-cols-2 lg:gap-6', eintraege.length >= 3 && 'lg:grid-cols-3')}>
         {eintraege.map((eintrag) => (
-          <li key={eintrag.id} data-hersteller={eintrag.id} className="flex flex-col rounded-lg border border-border bg-surface p-6">
+          <li
+            key={eintrag.id}
+            data-hersteller={eintrag.id}
+            className={cn('flex flex-col rounded-karte p-6', tone === 'default' ? 'bg-surface-muted' : 'bg-surface')}
+          >
             <Schriftzug eintrag={eintrag} />
 
             {eintrag.bereiche.length === 0 ? (
@@ -89,14 +94,17 @@ export function HerstellerBereich({ hersteller, bereich, nummer, tone = 'default
               <ul className="mt-4 flex flex-1 flex-col border-t border-border">
                 {eintrag.bereiche.map(({ art, einsatz }) => (
                   <li key={art} className="flex flex-1 flex-col border-b border-border py-4 last:border-b-0 last:pb-0">
-                    <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{BEREICHE[art].titel}</p>
+                    <p className="text-caption font-semibold text-foreground-muted">{BEREICHE[art].titel}</p>
                     <p className="mt-1.5 flex-1 text-small text-foreground-muted">{einsatz}</p>
                     <Link
                       href={BEREICHE[art].href}
-                      className="group mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-accent hover:underline"
+                      className="group mt-2 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                     >
                       {BEREICHE[art].verweis}
-                      <GlyphPfeilRechts size={16} className="transition-transform duration-quick group-hover:translate-x-1" />
+                      <GlyphPfeilRechts
+                        size={16}
+                        className="shrink-0 transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
+                      />
                     </Link>
                   </li>
                 ))}

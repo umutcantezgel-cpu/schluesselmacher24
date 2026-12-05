@@ -17,6 +17,9 @@ export interface AccordionItem {
 
 export function Accordion({ items, className }: { items: AccordionItem[]; className?: string }) {
   const [open, setOpen] = useState<number | null>(0);
+  // Überblenden nur nach einem Klick: Die beim Laden offene erste Antwort steht sofort da und hängt
+  // nicht an der Einblendung des Abschnitts (kein Auftritt beim Scrollen, Dokument 09, Abschnitt 0).
+  const [geklickt, setGeklickt] = useState(false);
   const baseId = useId();
 
   if (items.length === 0) return null;
@@ -31,7 +34,10 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
             <h3>
               <button
                 type="button"
-                onClick={() => setOpen(isOpen ? null : index)}
+                onClick={() => {
+                  setGeklickt(true);
+                  setOpen(isOpen ? null : index);
+                }}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 className={cn(
@@ -58,7 +64,7 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
               hidden={!isOpen}
               className={cn(
                 'max-w-[68ch] pb-[22px] text-body leading-[27px] text-foreground',
-                isOpen && 'sm24-fade [--sm24-duration:var(--dauer-quick)]',
+                isOpen && geklickt && 'sm24-fade [--sm24-duration:var(--dauer-quick)]',
               )}
             >
               {/* Antworttext: `hyphens-auto` wie im Bestand, Zeilenmaß über die Breite der Fläche. */}

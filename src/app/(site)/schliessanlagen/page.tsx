@@ -37,6 +37,7 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SchliessplanInteraktiv } from '@/components/visual/interaktiv/schliessplan-interaktiv';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { gegenrichtung } from '@/components/seo/verweise';
+import { SCHLIESSANLAGEN_FAQ } from './faq';
 
 const ROUTE = 'schliessanlagen';
 
@@ -195,79 +196,6 @@ const WEITERFUEHREND = [
   },
 ];
 
-/** Fällt nur ein, solange in der Datenschicht keine Fragen gepflegt sind. */
-const FALLBACK_FAQ = [
-  {
-    question: 'Muss ich die Abkürzungen Z, HS und GHS kennen, bevor ich anfrage?',
-    answer:
-      'Nein. Im Konfigurator beschreiben Sie Ihr Objekt und wer welche Tür öffnen soll. Daraus '
-      + 'machen wir einen Vorschlag für das passende System und besprechen ihn mit Ihnen.',
-  },
-  {
-    question: 'Was ist der Unterschied zwischen einer Gleichschließung und einer Schließanlage?',
-    answer:
-      'Bei einer Gleichschließung öffnet jeder Schlüssel jede Tür. Eine Schließanlage legt fest, '
-      + 'wer welche Tür öffnen darf. Dafür hat sie Stufen, vom Nutzerschlüssel bis zum '
-      + 'Hauptschlüssel.',
-  },
-  {
-    question: 'Kann ich eine Anlage später erweitern?',
-    answer:
-      'Das entscheidet sich bei der Planung. Sieht der Schließplan Reserven für weitere Türen und '
-      + 'Nutzer vor, lassen sich später Schließstellen ergänzen. Sagen Sie uns deshalb im '
-      + 'Konfigurator, was Sie in den nächsten Jahren vorhaben.',
-  },
-  {
-    question: 'Ich habe schon eine Anlage. Können Sie sie ergänzen?',
-    answer:
-      'Das hängt vom vorhandenen System und vom Nachweis ab. Geben Sie im Konfigurator Hersteller, '
-      + 'System und Sicherungskarte an, soweit Sie sie kennen. Laden Sie vorhandene Pläne oder '
-      + 'Fotos hoch. Wir prüfen dann, was möglich ist.',
-  },
-  {
-    question: 'Wie kommt der Preis zustande?',
-    answer:
-      'Eine Schließanlage wird nach Ihrem Schließplan gefertigt. Preis und Aufwand hängen von der '
-      + 'Zahl der Schließstellen, Schlüssel und Ebenen ab. Deshalb nennen wir einen Betrag erst '
-      + 'nach der Erfassung und nicht vorab auf der Seite.',
-  },
-  {
-    question: 'Brauchen alle Türen denselben Zylinder?',
-    answer:
-      'Nein. In einer Anlage können Zylinder verschieden ausgestattet sein. Außentüren bekommen '
-      + 'zum Beispiel mehr Schutz gegen Aufbohren und Ziehen, Innentüren eine einfachere '
-      + 'Ausführung. Welche Tür was braucht, halten wir im Schließplan fest.',
-  },
-  {
-    question: 'Was passiert, wenn ein Hauptschlüssel verloren geht?',
-    answer:
-      'Ein Hauptschlüssel öffnet viele Türen. Bei einer rein mechanischen Anlage müssen deshalb '
-      + 'meist die betroffenen Zylinder getauscht oder umgestellt werden. Gehen an einer Tür oft '
-      + 'Schlüssel verloren, kann dort eine elektronische Lösung sinnvoll sein. Eine verlorene '
-      + 'Karte oder ein verlorener Transponder lässt sich dort sperren.',
-  },
-  {
-    question: 'Wer darf Nachschlüssel bestellen?',
-    answer:
-      'Bei Anlagen mit Sicherungskarte nur, wer die Karte vorlegt. Ob das Schlüsselprofil, also '
-      + 'die Form des Schlüssels, zusätzlich geschützt ist und wie lange, hängt vom Hersteller und '
-      + 'vom System ab. Bewahren Sie die Karte getrennt von den Schlüsseln auf.',
-  },
-  {
-    question: 'Was gilt an Flucht- und Rettungswegen?',
-    answer:
-      'Türen in Flucht- und Rettungswegen müssen sich in Fluchtrichtung jederzeit ohne Schlüssel '
-      + 'öffnen lassen. Für Notausgänge gilt DIN EN 179, für Paniktüren DIN EN 1125. Dafür gibt es '
-      + 'eigene Verschlüsse und passende Zylinder. Kennzeichnen Sie solche Türen im Konfigurator. '
-      + 'Dann berücksichtigen wir sie im Schließplan.',
-  },
-  {
-    question: 'Wie pflege ich die Zylinder?',
-    answer:
-      'Verwenden Sie kein Öl und kein Kriechöl. Beides verharzt und zieht Schmutz an. Geeignet ist '
-      + 'ein Pflegespray für Schließzylinder nach Angabe des Herstellers.',
-  },
-];
 
 export default async function SchliessanlagenPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
@@ -287,7 +215,7 @@ export default async function SchliessanlagenPage() {
     ...WEITERFUEHREND,
     ...(await gegenrichtung(`/${ROUTE}`, { ausser: WEITERFUEHREND.map((link) => link.href) })),
   ];
-  const faq = page?.faq?.length ? page.faq : FALLBACK_FAQ;
+  const faq = page?.faq?.length ? page.faq : SCHLIESSANLAGEN_FAQ;
   const process = PROCESS_LABELS.projektkonfigurator;
 
   // Sichtbarer Kurztext im Seitenkopf, zugleich Beschreibung der Leistung in den Strukturdaten (FA-25-10).

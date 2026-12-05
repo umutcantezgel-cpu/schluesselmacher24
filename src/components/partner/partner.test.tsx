@@ -83,4 +83,15 @@ describe('Startseiten-Sektion „Autoschlüssel-Profi? Partner werden“', () =>
     expect(html).toContain('href="/partner-werden/auftraege-erhalten"');
     expect(text).toContain('So erhalten Sie Aufträge');
   });
+
+  it('ist eine gerahmte Leiste ohne Kicker und Fach-Icon, mit Kontur-Knopf statt Hauptknopf (Dokument 08, Abschnitt 13)', () => {
+    const html = renderToStaticMarkup(<PartnerSektion />);
+    expect(html).toMatch(/^<section aria-labelledby="partner-sektion-titel" class="rounded-karte border border-border /);
+    expect(html).not.toContain(PARTNER_SEKTION.augenbraue);
+    expect(html).not.toMatch(/eyebrow|kicker/);
+    const knopf = html.match(/<a [^>]*href="\/partner-werden"[^>]*>/)?.[0] ?? '';
+    expect(knopf).toContain('border-accent');
+    expect(knopf).not.toContain('bg-primary');
+    expect(html.match(/<svg/g)).toHaveLength(PARTNER_SEKTION.punkte.length + 1);
+  });
 });

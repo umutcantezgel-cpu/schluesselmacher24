@@ -108,6 +108,14 @@ const nextConfig: NextConfig = {
    * aus den Anfragewegen), daher für alle Routen.
    */
   serverExternalPackages: ['pdfkit'],
+  /*
+   * Bilder des Fusionslaufs (Dokument 08, Abschnitt 20; Dokument 17): AVIF vor WebP, sonst das Original.
+   * Erlaubte Qualitäten: 60 für den Hero, 75 Standard, 85 für Produktbilder (seit Next 16 Pflichtliste).
+   */
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    qualities: [60, 75, 85],
+  },
   outputFileTracingIncludes: {
     '/*': ['./content/**/*'],
     '/**': [

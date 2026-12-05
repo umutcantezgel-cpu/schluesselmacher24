@@ -19,6 +19,8 @@ export interface BandDunkelProps {
   zeilen?: string[];
   bildId?: BildrahmenProps['bildId'];
   foto?: BildrahmenProps['foto'];
+  /** Zusatz unter Text und Bild in voller Breite, z. B. die Zusagen der Startseite (Dokument 08, Abschnitt 17). */
+  children?: ReactNode;
   id?: string;
   className?: string;
 }
@@ -26,7 +28,7 @@ export interface BandDunkelProps {
 /** Anzeigebreiten des Bildes im Band (Dokument 07, Abschnitt 13: 695 px ab lg, sonst Vollbreite minus Rand). */
 const BILD_SIZES = '(min-width: 1024px) 695px, calc(100vw - 48px)';
 
-export function BandDunkel({ titel, lead, aktionen, zeilen, bildId, foto, id, className }: BandDunkelProps) {
+export function BandDunkel({ titel, lead, aktionen, zeilen, bildId, foto, children, id, className }: BandDunkelProps) {
   const titelId = `${id ?? 'band-dunkel'}-titel`;
   const mitBild = Boolean(bildId || foto);
 
@@ -57,6 +59,7 @@ export function BandDunkel({ titel, lead, aktionen, zeilen, bildId, foto, id, cl
             </div>
           )}
         </div>
+        {children ? <div className="mt-12">{children}</div> : null}
       </div>
     </section>
   );

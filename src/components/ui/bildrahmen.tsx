@@ -120,9 +120,10 @@ export function Bildrahmen({
     return bild;
   }
 
-  // Vorrang 3: ruhiger Platzhalter, dekorativ und ohne Alt-Text.
+  // Vorrang 3: ruhiger Platzhalter, dekorativ und ohne Alt-Text. Die Haarlinie innen hält die Fläche
+  // auch auf getöntem Grund (`surface-muted`) sichtbar, damit das Layout ohne Bilder fertig aussieht.
   return (
-    <div aria-hidden="true" className={cn(rahmen, 'flex items-center justify-center')}>
+    <div aria-hidden="true" className={cn(rahmen, 'flex items-center justify-center ring-1 ring-inset ring-border')}>
       <GlyphBildFehlt size={32} className="text-foreground-subtle" />
     </div>
   );

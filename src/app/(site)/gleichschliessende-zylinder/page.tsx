@@ -34,6 +34,7 @@ import { GlyphSchluessel } from '@/components/visual/glyphen/schluessel';
 import { IconHalbzylinder } from '@/components/visual/icons/halbzylinder';
 import { IconKnaufzylinder } from '@/components/visual/icons/knaufzylinder';
 import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
+import { GLEICHSCHLIESSUNG_FAQ } from './faq';
 
 /** Telefon-Ausschnitt der Stiftzuhaltung (viewBox 480 × 270): Beschriftung „Trennlinie“, Gehäuse und alle fünf Stifte. */
 const STIFTZUHALTUNG_AUSSCHNITT = { x: 58, y: 30, breite: 370, hoehe: 200, vollBreite: 480, vollHoehe: 270 } as const;
@@ -55,48 +56,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Wird nur genutzt, solange in der Datenschicht keine Fragen gepflegt sind. */
-const FALLBACK_FAQ = [
-  {
-    question: 'Was bedeutet „gleichschließend“ genau?',
-    answer:
-      'Alle bestellten Zylinder bekommen dieselbe Schließung. Ein Schlüssel sperrt dann jede '
-      + 'dieser Türen. Bauform und Maße dürfen sich von Tür zu Tür unterscheiden.',
-  },
-  {
-    question: 'Passen die neuen Zylinder in meine vorhandenen Türen?',
-    answer:
-      'Das hängt von den Maßen ab. Messen Sie jeden vorhandenen Zylinder einzeln aus. Im '
-      + 'Konfigurator geben Sie die Maße für jede Tür getrennt an. Türen im selben Haus haben oft '
-      + 'unterschiedliche Maße.',
-  },
-  {
-    question: 'Kann ich Doppelzylinder, Knaufzylinder und Halbzylinder mischen?',
-    answer:
-      'Ja. Die Bauform wählen Sie für jede Tür getrennt. Für die Gleichschließung zählt nicht die '
-      + 'Bauform. Wichtig ist, dass alle Zylinder aus derselben Bestellung stammen.',
-  },
-  {
-    question: 'Wie viele Schlüssel bekomme ich?',
-    answer:
-      'Die Zahl der Schlüssel legen Sie im zweiten Schritt des Konfigurators fest. Einige sind im '
-      + 'Preis enthalten, jeder weitere wird einzeln berechnet. Jeder dieser Schlüssel sperrt alle '
-      + 'Zylinder der Bestellung.',
-  },
-  {
-    question: 'Kann ich später weitere Zylinder mit derselben Schließung nachbestellen?',
-    answer:
-      'Ja, wenn wir Ihre Schließung hinterlegen. Das wählen Sie im Konfigurator als Option aus. '
-      + 'Ohne Hinterlegung können wir später nicht in jedem Fall passende Zylinder nachfertigen.',
-  },
-  {
-    question: 'Wann brauche ich statt einer Gleichschließung eine Schließanlage?',
-    answer:
-      'Sobald nicht mehr jede Person überall hinein soll. Bei einer Gleichschließung öffnet jeder '
-      + 'Schlüssel jede Tür. Wenn Sie festlegen möchten, wer welche Tür öffnet, brauchen Sie eine '
-      + 'Schließanlage.',
-  },
-];
 
 /** Beispiel einer Bestellung, kein echter Auftrag; keine Preis- oder Produktangabe. */
 const ORDER_EXAMPLE = [
@@ -131,7 +90,7 @@ export default async function CylinderOverviewPage() {
   const forms = catalog.forms.filter((form) => form.active);
   const functions = catalog.functions.filter((fn) => fn.active);
   const extras = catalog.extras.filter((extra) => extra.active);
-  const faq = page?.faq.length ? page.faq : FALLBACK_FAQ;
+  const faq = page?.faq.length ? page.faq : GLEICHSCHLIESSUNG_FAQ;
 
   // Gepflegte Verweise zuerst, ergänzende danach — doppelte Ziele entfallen.
   const relatedLinks = [

@@ -33,7 +33,7 @@ export interface BildstellenEintrag {
 
 /** Alle Bildstellen in der Reihenfolge der Seiten. */
 export const BILDSTELLEN = [
-  { schluessel: 'startseite-kopf', seite: 'Startseite', lage: 'Kopf', motiv: 'Schlüsselfräse mit Autoschlüssel in Bearbeitung', format: '4/3', art: 'foto' },
+  { schluessel: 'startseite-kopf', seite: 'Startseite', lage: 'Beratungsband', motiv: 'Schlüsselfräse mit Autoschlüssel in Bearbeitung', format: '4/3', art: 'foto' },
 
   { schluessel: 'autoschluessel-bart-zeichnung', seite: 'Autoschlüssel, Schlüsselbart fräsen', lage: 'Infokasten Schlüsselbart', motiv: 'Schlüsselbart mit Einschnitten und Tiefen', format: '3/2', art: 'zeichnung' },
   { schluessel: 'autoschluessel-transponder', seite: 'Autoschlüssel, Programmieren', lage: 'Infokasten Transponder', motiv: 'geöffnetes Schlüsselgehäuse mit sichtbarem Transponder, Nahaufnahme', format: '3/2', art: 'foto' },

@@ -133,4 +133,25 @@ describe('Accordion: Bedienung', () => {
     expect(knoepfe()[1].getAttribute('aria-expanded')).toBe('false');
     await act(async () => wurzel.unmount());
   });
+
+  it('zeigt die beim Laden offene Antwort ohne Einblendung und blendet erst nach einem Klick über', async () => {
+    // Die erste Antwort hängt nicht an der Einblendung des Abschnitts (kein Auftritt beim Scrollen).
+    const start = markup();
+    const erste = start.getElementById(start.querySelector('h3 button')!.getAttribute('aria-controls')!)!;
+    expect(erste.hasAttribute('hidden')).toBe(false);
+    expect(erste.className).not.toContain('sm24-fade');
+
+    const wurzel = createRoot(behaelter);
+    await act(async () => {
+      wurzel.render(<Accordion items={fragen} />);
+    });
+    const knoepfe = () => [...behaelter.querySelectorAll('h3 button')] as HTMLButtonElement[];
+    await act(async () => {
+      knoepfe()[2].click();
+    });
+    const panel = behaelter.querySelector(`#${CSS.escape(knoepfe()[2].getAttribute('aria-controls')!)}`)!;
+    expect(panel.hasAttribute('hidden')).toBe(false);
+    expect(panel.className).toContain('sm24-fade');
+    await act(async () => wurzel.unmount());
+  });
 });

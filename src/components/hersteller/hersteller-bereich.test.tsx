@@ -175,4 +175,21 @@ describe('HerstellerBereich: Logos nur mit Freigabe (R12)', () => {
   it('Startbestand trägt kein Logo', () => {
     expect(zeichne(startbestand())).not.toContain('<img');
   });
+
+  it('zeigt das Fusionsaussehen: kein Kicker, Bereichstitel ohne Mono, Karten Radius 16 mit Tonwechsel (Dokument 08, Abschnitt 11)', () => {
+    const html = zeichne(startbestand());
+    expect(html).not.toMatch(/font-mono|uppercase|tracking-label/);
+    expect(html).not.toMatch(/>Hersteller</);
+    expect(html).toContain('<p class="text-caption font-semibold text-foreground-muted">');
+    const karten = html.match(/<li data-hersteller="[^"]+" class="([^"]*)"/g) ?? [];
+    expect(karten).toHaveLength(3);
+    for (const karte of karten) {
+      expect(karte).toContain('rounded-karte');
+      expect(karte).toContain('bg-surface-muted');
+      expect(karte).not.toMatch(/(?<![\w-])border(?![\w-])/);
+    }
+    expect(html).toContain('lg:grid-cols-3');
+    const getoent = renderToStaticMarkup(<HerstellerBereich hersteller={startbestand()} tone="sunken" />);
+    expect(getoent).toMatch(/<li data-hersteller="bks" class="[^"]*\bbg-surface\b(?!-)/);
+  });
 });

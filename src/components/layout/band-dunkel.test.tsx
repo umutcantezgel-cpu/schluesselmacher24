@@ -84,10 +84,23 @@ describe('BandDunkel', () => {
     expect(html).toContain('sizes="(min-width: 1024px) 695px, calc(100vw - 48px)"');
   });
 
+  it('setzt einen Zusatz in voller Breite 48 px unter Text und Bild, innerhalb der Sektion', () => {
+    const html = renderToStaticMarkup(
+      <BandDunkel titel="Titel" bildId="K07">
+        <ul data-zusatz="ja">
+          <li>Zusage</li>
+        </ul>
+      </BandDunkel>,
+    );
+    expect(html).toContain('<div class="mt-12"><ul data-zusatz="ja"><li>Zusage</li></ul></div></div></section>');
+    expect(html.indexOf('data-zusatz')).toBeGreaterThan(html.indexOf('alt="Testbild"'));
+  });
+
   it('Leerfall: ohne Zeilen und Aktionen keine Liste und kein Aktionsbereich', () => {
     const html = renderToStaticMarkup(<BandDunkel titel="Nur Titel" zeilen={[]} />);
     expect(html).not.toContain('<ul');
     expect(html).not.toContain('mt-8 flex');
+    expect(html).not.toContain('class="mt-12"');
   });
 
   it('nennt kein Telefon und keine Erreichbarkeit fest im Baustein', () => {
