@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { withPayload } from '@payloadcms/next/withPayload';
 import type { NextConfig } from 'next';
 
+import { KURZE_RECHTSADRESSEN } from './src/lib/rechtliches/kurzadressen';
 import { VIDEO_RAHMEN_HOST, videoRahmenAlias, videosFreiBei } from './src/lib/tutorials/freigabe';
 import { suchmaschinenKopfzeilen } from './src/lib/umgebung';
 
@@ -139,12 +140,15 @@ const nextConfig: NextConfig = {
     // Suchmaschinen: noindex als Kopfzeile für jede Adresse außer der Produktionsdomain (FA-25-20, FA-SEO-01C).
     return [{ source: '/(.*)', headers: securityHeaders }, ...suchmaschinenKopfzeilen()];
   },
-  // Frühere Adressen mit verlorenem Akzent (Datenmigration 20261025 „leitfaden_daten“).
   async redirects() {
     return [
+      // Frühere Adressen mit verlorenem Akzent (Datenmigration 20261025 „leitfaden_daten“).
       { source: '/autoschluessel/marken/koda', destination: '/autoschluessel/marken/skoda', permanent: true },
       { source: '/autoschluessel/marken/koda/:model', destination: '/autoschluessel/marken/skoda/:model', permanent: true },
       { source: '/autoschluessel/marken/renault/m-gane', destination: '/autoschluessel/marken/renault/megane', permanent: true },
+      // Kurze Adressen der Rechtstexte, wie Besucher und Prüfdienste sie eintippen. Die Namen
+      // sind für eigene Seiten gesperrt (RESERVIERTE_NAMEN), die Texte selbst bleiben unverändert.
+      ...KURZE_RECHTSADRESSEN.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 };
