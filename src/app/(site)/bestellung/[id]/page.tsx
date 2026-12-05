@@ -44,11 +44,11 @@ interface BestellungSeiteProps {
   searchParams: Promise<{ t?: string | string[]; abbruch?: string | string[]; rueckkehr?: string | string[] }>;
 }
 
-type Tonfall = 'neutral' | 'primary' | 'accent' | 'success' | 'warning' | 'danger' | 'outline';
+type Tonfall = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'outline';
 
 const STATUS_TONE: Record<RecordStatus, Tonfall> = {
-  neu: 'primary',
-  'in-pruefung': 'primary',
+  neu: 'accent',
+  'in-pruefung': 'accent',
   geprueft: 'accent',
   freigegeben: 'success',
   'nicht-moeglich': 'danger',

@@ -1,0 +1,51 @@
+import { Children, type ReactNode } from 'react';
+
+import { cn } from '@/lib/cn';
+
+/*
+ * Wischleiste mit Anschnitt (Dokument 07, Abschnitt 18; F3 Paket B3).
+ * Unter 768 px eine Leiste zum Wischen: Karten 293 px, die nächste ist rechts angeschnitten.
+ * Ab md dasselbe HTML als Raster. Keine Punkte, keine Pfeile, kein automatisches Weiterlaufen.
+ */
+
+export interface WischleisteProps {
+  /** ID der Überschrift des Bereichs (`aria-labelledby`). */
+  labelledBy: string;
+  /** Anzahl der Spalten im Raster ab 768 px. */
+  spalten?: 3 | 4;
+  /** Die Karten; jede wird in ein Listenelement gelegt. */
+  children: ReactNode;
+  className?: string;
+}
+
+const RASTER: Record<3 | 4, string> = {
+  3: 'md:grid-cols-3',
+  4: 'md:grid-cols-2 lg:grid-cols-4',
+};
+
+export function Wischleiste({ labelledBy, spalten = 3, children, className }: WischleisteProps) {
+  const karten = Children.toArray(children);
+
+  return (
+    <div
+      role="region"
+      aria-labelledby={labelledBy}
+      tabIndex={0}
+      className={cn('rounded-karte focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
+    >
+      <ul
+        className={cn(
+          '-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-6 px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ruhig:scroll-auto',
+          'md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0',
+          RASTER[spalten],
+        )}
+      >
+        {karten.map((karte, index) => (
+          <li key={index} className="w-[293px] shrink-0 snap-start md:w-auto">
+            {karte}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

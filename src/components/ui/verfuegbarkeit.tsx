@@ -1,10 +1,20 @@
+import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
+import { GlyphUhr } from '@/components/visual/glyphen/uhr';
+import { GlyphVerbot } from '@/components/visual/glyphen/verbot';
 import { VERFUEGBARKEIT_LABEL } from '@/lib/data/shop';
+import { cn } from '@/lib/cn';
 import type { Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
 
 /*
  * Verfügbarkeit mit Symbol, Farbe und Text (Dokument 04, Abschnitt 10.5; F3 Paket B1).
- * Gerüst des Orchestrators: Schnittstelle fest, Aussehen baut B1. Text nur aus den Daten (R4).
+ * Immer Glyphe + Text (nie Farbe allein), `role="status"`. Text nur aus den Daten (R4).
  */
+
+const zustaende: Record<VerfuegbarkeitWert, { farbe: string; icon: typeof GlyphHakenKreis }> = {
+  lieferbar: { farbe: 'text-success', icon: GlyphHakenKreis },
+  'auf-anfrage': { farbe: 'text-info', icon: GlyphUhr },
+  'nicht-lieferbar': { farbe: 'text-foreground-muted', icon: GlyphVerbot },
+};
 
 export interface VerfuegbarkeitProps {
   wert: VerfuegbarkeitWert;
@@ -14,10 +24,14 @@ export interface VerfuegbarkeitProps {
 }
 
 export function Verfuegbarkeit({ wert, lieferzeit, className }: VerfuegbarkeitProps) {
+  const { farbe, icon: Icon } = zustaende[wert];
   return (
-    <p className={className}>
-      {VERFUEGBARKEIT_LABEL[wert]}
-      {lieferzeit ? ` · ${lieferzeit}` : null}
+    <p role="status" className={cn('flex items-center gap-2 text-small font-medium', farbe, className)}>
+      <Icon size={16} className="shrink-0" />
+      <span>
+        {VERFUEGBARKEIT_LABEL[wert]}
+        {lieferzeit ? ` · ${lieferzeit}` : null}
+      </span>
     </p>
   );
 }

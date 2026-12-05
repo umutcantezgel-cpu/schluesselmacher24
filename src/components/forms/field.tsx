@@ -26,7 +26,7 @@ export function Field({ label, hint, info, error, required, children, className 
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn('flex flex-col gap-2', className)}>
       <div className="flex items-center gap-2">
         <label htmlFor={id} className="text-small font-semibold text-foreground">
           {label}
@@ -43,13 +43,13 @@ export function Field({ label, hint, info, error, required, children, className 
       {children({ id, describedBy, invalid: Boolean(error) })}
 
       {hint && (
-        <p id={hintId} className="text-small leading-snug text-foreground-subtle">
+        <p id={hintId} className="text-small leading-snug text-foreground-muted">
           {hint}
         </p>
       )}
       {error && (
         <p id={errorId} className="flex items-start gap-1.5 text-small font-semibold text-danger" role="alert">
-          <GlyphWarnung size={16} className="mt-0.5 shrink-0" />
+          <GlyphWarnung size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
           <span className="min-w-0">{error}</span>
         </p>
       )}

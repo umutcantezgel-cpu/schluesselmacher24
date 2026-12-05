@@ -14,14 +14,14 @@ import { TextInput } from '@/components/forms/controls';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphSuche } from '@/components/visual/glyphen/suche';
 
-const STATUS_TON: Record<RecordStatus, 'neutral' | 'primary' | 'success' | 'warning' | 'danger'> = {
-  neu: 'primary',
-  'in-pruefung': 'primary',
-  geprueft: 'primary',
+const STATUS_TON: Record<RecordStatus, 'neutral' | 'accent' | 'success' | 'warning' | 'danger'> = {
+  neu: 'accent',
+  'in-pruefung': 'accent',
+  geprueft: 'accent',
   freigegeben: 'success',
   'nicht-moeglich': 'danger',
   'wartet-auf-kunde': 'warning',
-  'in-fertigung': 'primary',
+  'in-fertigung': 'accent',
   terminiert: 'success',
   versendet: 'success',
   abgeschlossen: 'success',

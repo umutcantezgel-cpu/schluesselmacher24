@@ -1,0 +1,90 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import { QuantityInput, Select, TextArea, TextInput } from './controls';
+
+const klassen = (html: string) => /class="([^"]*)"/.exec(html)?.[1].split(' ') ?? [];
+
+describe('TextInput', () => {
+  it('ist 48 px hoch mit Radius feld und Kontur input', () => {
+    const k = klassen(renderToStaticMarkup(<TextInput name="x" />));
+    expect(k).toContain('h-12');
+    expect(k).toContain('rounded-feld');
+    expect(k).toContain('border');
+    expect(k).toContain('border-input');
+    expect(k).toContain('text-eingabe');
+    expect(k).toContain('placeholder:text-foreground-subtle');
+    expect(k).toContain('zeiger:hover:border-foreground-muted');
+    expect(k).not.toContain('rounded-lg');
+  });
+
+  it('zeigt den Fehlerzustand mit 2 px Rand in danger und aria-invalid', () => {
+    const html = renderToStaticMarkup(<TextInput name="x" invalid />);
+    const k = klassen(html);
+    expect(k).toContain('border-2');
+    expect(k).toContain('border-danger');
+    expect(k).not.toContain('border-input');
+    expect(html).toContain('aria-invalid="true"');
+  });
+
+  it('zeigt im Ruhezustand kein aria-invalid', () => {
+    expect(renderToStaticMarkup(<TextInput name="x" />)).not.toContain('aria-invalid');
+  });
+
+  it('setzt im gesperrten Zustand Grund surface-muted und den Cursor', () => {
+    const k = klassen(renderToStaticMarkup(<TextInput name="x" disabled />));
+    expect(k).toContain('disabled:bg-surface-muted');
+    expect(k).toContain('disabled:cursor-not-allowed');
+  });
+});
+
+describe('TextArea', () => {
+  it('hat Mindesthöhe 32 und Innenabstand oben und unten, ohne feste Höhe 48', () => {
+    const k = klassen(renderToStaticMarkup(<TextArea name="t" />));
+    expect(k).toContain('min-h-32');
+    expect(k).toContain('py-3');
+    expect(k).toContain('rounded-feld');
+    expect(k).toContain('border-input');
+    expect(k).not.toContain('h-12');
+  });
+});
+
+describe('Select', () => {
+  it('zeigt rechts den Winkel nach unten als dekorative Glyphe', () => {
+    const html = renderToStaticMarkup(
+      <Select name="s">
+        <option value="a">A</option>
+      </Select>,
+    );
+    const k = /<select[^>]*class="([^"]*)"/.exec(html)![1].split(' ');
+    expect(k).toContain('appearance-none');
+    expect(k).toContain('pr-11');
+    expect(k).toContain('h-12');
+    expect(html).toContain('<div class="relative w-full">');
+    expect(html).toMatch(/<svg[^>]*aria-hidden="true"[^>]*class="[^"]*pointer-events-none absolute right-3\.5/);
+    expect(html).toContain('M13.5 19L24 29.5L34.5 19');
+    expect(html).toContain('<option value="a">A</option>');
+  });
+
+  it('setzt den Fehlerzustand wie das Textfeld', () => {
+    const html = renderToStaticMarkup(
+      <Select name="s" invalid>
+        <option value="a">A</option>
+      </Select>,
+    );
+    expect(/<select[^>]*class="([^"]*)"/.exec(html)![1].split(' ')).toContain('border-danger');
+    expect(html).toContain('aria-invalid="true"');
+  });
+});
+
+describe('QuantityInput', () => {
+  it('hat Rahmen feld, 48 px Höhe und beschriftete Schaltflächen', () => {
+    const html = renderToStaticMarkup(<QuantityInput value={2} onChange={() => {}} label="Schlüssel" />);
+    expect(html).toContain('h-12');
+    expect(html).toContain('rounded-feld');
+    expect(html).not.toContain('font-mono');
+    expect(html).toContain('Schlüssel verringern');
+    expect(html).toContain('Schlüssel erhöhen');
+    expect(html).toContain('aria-label="Schlüssel"');
+  });
+});

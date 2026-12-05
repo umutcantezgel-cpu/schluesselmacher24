@@ -1226,7 +1226,7 @@ function PositionCard({
       <CardHeader className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-body font-semibold text-foreground">Position {index + 1}</h3>
-          <Badge tone="primary">{form.label}</Badge>
+          <Badge tone="accent">{form.label}</Badge>
         </div>
         {canRemove && (
           <Button variant="ghost" size="md" onClick={onRemove}>

@@ -212,7 +212,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
             <GlyphFilter size={17} />
             {filterOpen ? 'Filter ausblenden' : 'Filter anzeigen'}
             {activeCount > 0 && (
-              <Badge tone="primary">
+              <Badge tone="accent">
                 {activeCount}
                 <span className="sr-only"> aktiv</span>
               </Badge>
@@ -422,7 +422,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                                     line={line}
                                     zusatz={
                                       treffer && (
-                                        <Badge tone="primary" className="ml-2 align-middle font-sans">
+                                        <Badge tone="accent" className="ml-2 align-middle font-sans">
                                           Code hat die richtige Form
                                         </Badge>
                                       )

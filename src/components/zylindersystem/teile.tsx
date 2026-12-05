@@ -225,7 +225,7 @@ export function ZylinderEditor<T extends SystemZylinder>({
           <h3 ref={ueberschrift} tabIndex={-1} className="text-body font-semibold text-foreground">
             {titel}
           </h3>
-          <Badge tone="primary">{a.label}</Badge>
+          <Badge tone="accent">{a.label}</Badge>
         </div>
         <div className="flex flex-wrap gap-2">
           {onEntfernen && (

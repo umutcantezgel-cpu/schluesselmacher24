@@ -112,7 +112,7 @@ export function ArtikelListe({ articles, hinweis, className }: ArtikelListeProps
                 >
                   <GlyphFilter size={17} />
                   {filterOffen ? 'Schlagworte ausblenden' : 'Schlagworte anzeigen'}
-                  {gewaehlt.length > 0 && <Badge tone="primary">{gewaehlt.length} aktiv</Badge>}
+                  {gewaehlt.length > 0 && <Badge tone="accent">{gewaehlt.length} aktiv</Badge>}
                 </Button>
               </div>
 

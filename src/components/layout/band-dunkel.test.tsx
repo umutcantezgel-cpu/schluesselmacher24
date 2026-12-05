@@ -1,0 +1,97 @@
+import { readFileSync } from 'node:fs';
+import Link from 'next/link';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+
+import { BandDunkel } from './band-dunkel';
+
+vi.mock('@/bilder/register', () => ({
+  bildAusRegister: (id: string) =>
+    id === 'K07'
+      ? {
+          id: 'K07',
+          datei: { src: '/test.webp', width: 960, height: 960, blurDataURL: 'data:image/webp;base64,AA' },
+          pfad: 'src/bilder/test/k07.webp',
+          breite: 960,
+          hoehe: 960,
+          alt: 'Testbild',
+          symbolbild: false,
+        }
+      : undefined,
+}));
+
+const aktionen = (
+  <>
+    <a href="tel:+490000000000" className="inline-flex h-12 items-center rounded-knopf bg-primary px-6 text-primary-foreground">
+      Anrufen
+    </a>
+    <Link href="/terminanfrage" className="inline-flex h-12 items-center rounded-knopf border border-border-strong px-6 text-foreground">
+      Terminanfrage
+    </Link>
+  </>
+);
+const zeilen = ['Montag bis Freitag erreichbar', 'Samstag nach Vereinbarung', 'Notdienst nach Absprache'];
+
+describe('BandDunkel', () => {
+  it('ist eine Sektion in voller Breite mit dunkler Fläche und benennt sich über die Überschrift', () => {
+    const html = renderToStaticMarkup(<BandDunkel id="beratung" titel="Wir beraten Sie gern" />);
+    expect(html).toMatch(/^<section id="beratung" aria-labelledby="beratung-titel" class="flaeche-dunkel w-full">/);
+    expect(html).toContain('<h2 id="beratung-titel" class="text-headline font-bold text-foreground">Wir beraten Sie gern</h2>');
+  });
+
+  it('innen .shell mit 48 px mobil und 88 px oben, 64 px unten ab lg', () => {
+    const html = renderToStaticMarkup(<BandDunkel titel="Titel" />);
+    expect(html).toContain('class="shell py-12 lg:pt-[88px] lg:pb-16"');
+  });
+
+  it('Lead in text-lead und foreground-muted, Aktionszeile mit 32 px Abstand', () => {
+    const html = renderToStaticMarkup(<BandDunkel titel="Titel" lead="Kurz gesagt." aktionen={aktionen} />);
+    expect(html).toContain('<p class="mt-3 text-lead text-foreground-muted">Kurz gesagt.</p>');
+    expect(html).toContain('<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">');
+    expect(html).toContain('href="tel:+490000000000"');
+    expect(html).toContain('href="/terminanfrage"');
+  });
+
+  it('Erreichbarkeitszeilen als Liste mit Glyphe uhr 16 px, aria-hidden, Wortlaut aus dem Aufrufer', () => {
+    const html = renderToStaticMarkup(<BandDunkel titel="Titel" zeilen={zeilen} />);
+    expect(html).toContain('<ul class="mt-8 space-y-2">');
+    expect(html.match(/<li /g)).toHaveLength(3);
+    for (const zeile of zeilen) {
+      expect(html).toContain(`<span>${zeile}</span>`);
+    }
+    const glyphen = html.match(/<svg[^>]*width="16"[^>]*>/g) ?? [];
+    expect(glyphen).toHaveLength(3);
+    for (const glyphe of glyphen) {
+      expect(glyphe).toContain('aria-hidden="true"');
+    }
+  });
+
+  it('ohne Bild einspaltig mit Text bis 720 px, ohne Bildrahmen', () => {
+    const html = renderToStaticMarkup(<BandDunkel titel="Titel" lead="Lead" aktionen={aktionen} />);
+    expect(html).toContain('<div class="max-w-[720px]">');
+    expect(html).not.toContain('lg:grid');
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('aria-hidden="true" class="relative');
+  });
+
+  it('mit Bild zweispaltig ab lg, Text bis 465 px, Bild 16/9 mit Radius bild und der vorgegebenen sizes', () => {
+    const html = renderToStaticMarkup(<BandDunkel titel="Titel" bildId="K07" />);
+    expect(html).toContain('lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,695px)]');
+    expect(html).toContain('lg:max-w-[465px]');
+    expect(html).toContain('aspect-video');
+    expect(html).toContain('rounded-bild');
+    expect(html).toContain('alt="Testbild"');
+    expect(html).toContain('sizes="(min-width: 1024px) 695px, calc(100vw - 48px)"');
+  });
+
+  it('Leerfall: ohne Zeilen und Aktionen keine Liste und kein Aktionsbereich', () => {
+    const html = renderToStaticMarkup(<BandDunkel titel="Nur Titel" zeilen={[]} />);
+    expect(html).not.toContain('<ul');
+    expect(html).not.toContain('mt-8 flex');
+  });
+
+  it('nennt kein Telefon und keine Erreichbarkeit fest im Baustein', () => {
+    const quelltext = readFileSync(new URL('./band-dunkel.tsx', import.meta.url), 'utf8');
+    expect(quelltext).not.toMatch(/\+49|\d{2,}[ -]\d{3,}|Montag|Samstag|Notdienst/);
+  });
+});

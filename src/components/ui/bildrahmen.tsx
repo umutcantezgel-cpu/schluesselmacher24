@@ -1,8 +1,13 @@
+import Image from 'next/image';
+
+import { GlyphBildFehlt } from '@/components/visual/glyphen/bild-fehlt';
+import { bildAusRegister } from '@/bilder/register';
 import { cn } from '@/lib/cn';
 
 /*
  * Bildrahmen des Fusionslaufs (Dokument 07, Abschnitt 20; F3 Paket B6).
- * Gerüst des Orchestrators: Schnittstelle fest, Inneres baut B6 (Register-Bild, Echtfoto, Platzhalter).
+ * Vorrang: (1) Echtfoto `foto`, (2) Register-Bild zu `bildId`, (3) ruhiger Platzhalter im Seitenverhältnis.
+ * Kein Rückfall auf Fach-Icons oder Generatorgrafiken.
  */
 
 /** Seitenverhältnisse der Bildstellen (Dokument 07, Abschnitt 20). */
@@ -38,11 +43,87 @@ const VERHAELTNIS: Record<Bildverhaeltnis, string> = {
   '15/26': 'aspect-15/26',
 };
 
-export function Bildrahmen({ ratio, radius = 'bild', className }: BildrahmenProps) {
+export function Bildrahmen({
+  bildId,
+  foto,
+  ratio,
+  sizes,
+  lcp = false,
+  einpassen = 'cover',
+  radius = 'bild',
+  kaufweg = false,
+  className,
+}: BildrahmenProps) {
+  const rahmen = cn(
+    'relative w-full overflow-hidden bg-surface-muted',
+    VERHAELTNIS[ratio],
+    radius === 'bild' && 'rounded-bild',
+    className,
+  );
+  const ladeart = lcp
+    ? { loading: 'eager' as const, fetchPriority: 'high' as const }
+    : { loading: 'lazy' as const };
+  const passform = einpassen === 'contain' ? 'object-contain' : 'object-cover';
+
+  // Vorrang 1: Echtfoto. Bei Echtfotos gibt es nie die Zeile „Symbolbild“.
+  if (foto) {
+    return (
+      <div className={rahmen}>
+        {foto.width && foto.height ? (
+          <Image
+            src={foto.url}
+            alt={foto.alt}
+            width={foto.width}
+            height={foto.height}
+            sizes={sizes}
+            className={cn('absolute inset-0 h-full w-full', passform)}
+            {...ladeart}
+          />
+        ) : (
+          <Image
+            src={foto.url}
+            alt={foto.alt}
+            fill
+            sizes={sizes}
+            className={cn('absolute inset-0 h-full w-full', passform)}
+            {...ladeart}
+          />
+        )}
+      </div>
+    );
+  }
+
+  // Vorrang 2: Bild aus dem Bildregister.
+  const eintrag = bildId ? bildAusRegister(bildId) : undefined;
+  if (eintrag) {
+    const bild = (
+      <div className={rahmen}>
+        <Image
+          src={eintrag.datei}
+          alt={eintrag.alt}
+          fill
+          sizes={sizes}
+          placeholder={einpassen === 'cover' ? 'blur' : 'empty'}
+          className={cn('absolute inset-0 h-full w-full', passform)}
+          {...ladeart}
+        />
+      </div>
+    );
+    if (kaufweg && eintrag.symbolbild) {
+      return (
+        <figure className="w-full">
+          {bild}
+          <figcaption className="mt-2 text-caption text-foreground-muted">Symbolbild</figcaption>
+        </figure>
+      );
+    }
+    return bild;
+  }
+
+  // Vorrang 3: ruhiger Platzhalter, dekorativ und ohne Alt-Text.
   return (
-    <div
-      aria-hidden="true"
-      className={cn('relative w-full overflow-hidden bg-surface-muted', VERHAELTNIS[ratio], radius === 'bild' && 'rounded-bild', className)}
-    />
+    <div aria-hidden="true" className={cn(rahmen, 'flex items-center justify-center')}>
+      <GlyphBildFehlt size={32} className="text-foreground-subtle" />
+    </div>
   );
 }

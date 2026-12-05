@@ -11,17 +11,58 @@ function karte(props: Partial<Parameters<typeof OptionCard>[0]> = {}): string {
   );
 }
 
+const klassen = (html: string) => /class="([^"]*)"/.exec(html)?.[1].split(' ') ?? [];
+
 describe('OptionCard', () => {
-  it('ist ohne Angabe eine einzeln gerahmte Karte mit Fokusring außen', () => {
+  it('ist ohne Angabe eine einzeln gerahmte Karte mit 1 px Kontur input und Fokusring außen', () => {
     const html = karte();
-    expect(html).toMatch(/^<div class="relative rounded-lg border /);
+    expect(html).toMatch(/^<div class="relative rounded-feld min-h-14 /);
+    expect(html).toContain('border border-input bg-surface');
+    expect(html).toContain('zeiger:hover:border-foreground-muted');
     expect(html).toContain('fokus-innen:ring-offset-2');
-    expect(html).toContain('flex min-h-touch cursor-pointer items-start gap-3 p-4');
+    expect(html).toContain('flex min-h-touch cursor-pointer items-start gap-3 px-4 py-3');
+    expect(html).not.toContain('rounded-lg');
+  });
+
+  it('zeigt gewählt 2 px Akzent auf accent-soft und gleicht den Innenabstand aus', () => {
+    const html = karte({ checked: true });
+    const karten = klassen(html);
+    expect(karten).toContain('border-2');
+    expect(karten).toContain('border-accent');
+    expect(karten).toContain('bg-accent-soft');
+    expect(karten).not.toContain('border-input');
+    expect(html).toContain('px-[15px] py-[11px]');
+  });
+
+  it('zeigt ungewählt weder Akzentrand noch Akzentfläche', () => {
+    const karten = klassen(karte());
+    expect(karten).not.toContain('border-accent');
+    expect(karten).not.toContain('bg-accent-soft');
+    expect(karten).not.toContain('border-2');
+  });
+
+  it('zeigt das Auswahl-Kästchen 24 × 24 in einer Trefferfläche von mindestens 44 px', () => {
+    const html = karte();
+    expect(html).toContain('min-h-touch');
+    const kaestchen = /<span aria-hidden="true" class="([^"]*)"/.exec(html) ?? /<span aria-hidden class="([^"]*)"/.exec(html);
+    expect(kaestchen).not.toBeNull();
+    expect(kaestchen![1].split(' ')).toEqual(expect.arrayContaining(['h-6', 'w-6']));
+    expect(kaestchen![1].split(' ')).not.toContain('h-5');
+  });
+
+  it('zeigt das gewählte Kästchen in Akzent mit Haken 16 px', () => {
+    const html = karte({ checked: true });
+    const kaestchen = /<span aria-hidden="true" class="([^"]*)"[^>]*>(.*?)<\/span>/.exec(html);
+    expect(kaestchen).not.toBeNull();
+    expect(kaestchen![1].split(' ')).toEqual(expect.arrayContaining(['border-accent', 'bg-accent', 'text-accent-foreground']));
+    expect(kaestchen![2]).toMatch(/<svg[^>]*width="16"/);
+    expect(karte().match(/text-accent-foreground/)).toBeNull();
   });
 
   it('zeigt als Listenzeile Wahl und Fokus innen, ohne eigenen Rahmen', () => {
     const gewaehlt = karte({ zeile: true, checked: true });
     expect(gewaehlt).not.toContain('rounded-lg');
+    expect(gewaehlt).not.toContain('rounded-feld');
     expect(gewaehlt).toContain('ring-inset ring-accent');
     expect(gewaehlt).toContain('fokus-innen:ring-inset');
     expect(gewaehlt).toContain('px-4 py-3');

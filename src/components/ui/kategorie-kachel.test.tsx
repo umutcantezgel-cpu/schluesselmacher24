@@ -1,0 +1,68 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import { KategorieKachel } from './kategorie-kachel';
+
+describe('KategorieKachel', () => {
+  it('verlinkt die Beschriftung als Ziel der ganzen Kachel', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/gleichschliessende-zylinder" bildId="K07" />);
+    expect(html).toContain('href="/gleichschliessende-zylinder"');
+    expect(html).toContain('Zylinder');
+    expect(html).toContain('after:absolute');
+    expect(html).toContain('after:inset-0');
+    expect(html).toContain('<h2');
+  });
+
+  it('hat die Flächenklassen ohne Rand und ohne Schatten', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/x" />);
+    expect(html).toContain('bg-surface-muted');
+    expect(html).toContain('rounded-bild');
+    expect(html).toContain('px-4');
+    expect(html).toContain('py-[18px]');
+    expect(html).not.toContain('border-border');
+    expect(html).not.toContain('shadow');
+  });
+
+  it('hat die Mindestgröße 165 × 200 px und Hover-Fläche secondary', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/x" />);
+    expect(html).toContain('min-h-[200px]');
+    expect(html).toContain('min-w-[165px]');
+    expect(html).toContain('zeiger:hover:bg-secondary');
+    expect(html).toContain('zeiger:group-hover:underline');
+    expect(html).toContain('has-[:focus-visible]:ring-2');
+    expect(html).toContain('has-[:focus-visible]:ring-ring');
+  });
+
+  it('gibt das Bild im Bildrahmen 1:1 in voller Innenbreite aus', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/x" bildId="K07" />);
+    expect(html).toContain('aspect-square');
+    expect(html).toContain('w-full');
+    expect(html).toContain('bg-surface-muted');
+  });
+
+  it('setzt das Format 4:3 für Fahrzeug- und Schlüsselarten', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Motorrad" href="/motorradschluessel" bildId="F02" format="4/3" />);
+    expect(html).toContain('aspect-[4/3]');
+    expect(html).not.toContain('aspect-square');
+  });
+
+  it('zeigt den Hinweis als Zusatz und erfindet keine Artikelzahl', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Tresor" href="/x" hinweis="Auf Anfrage" />);
+    expect(html).toContain('Auf Anfrage');
+    expect(html).toContain('text-foreground-muted');
+    expect(html).toContain('text-caption');
+    expect(html).not.toMatch(/\d+ (Artikel|Produkte)/);
+  });
+
+  it('funktioniert ohne Bild und ohne Hinweis', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Ohne Bild" href="/x" />);
+    expect(html).toContain('Ohne Bild');
+    expect(html).not.toContain('Auf Anfrage');
+    expect(html).toContain('aria-hidden="true"');
+  });
+
+  it('kennzeichnet Symbolbilder im Kaufweg nicht mit KI-Zeile', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Symbol" href="/x" bildId="K19" format="4/3" kaufweg />);
+    expect(html).not.toContain('KI-generiert');
+  });
+});

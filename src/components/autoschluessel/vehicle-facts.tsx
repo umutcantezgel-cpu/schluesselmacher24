@@ -23,7 +23,7 @@ export function formatModelYears(model: Pick<VehicleModel, 'yearFrom' | 'yearTo'
 /** Kennzeichnung, ob das Fahrzeug zum Anlernen mitkommen muss; die Erklärung sitzt im Chip. */
 export function OnSiteBadge({ required }: { required: boolean }) {
   return required ? (
-    <Badge tone="primary">
+    <Badge tone="accent">
       Fahrzeug zum Anlernen nötig
       <InfoTip hint={ON_SITE_HINT} className="-my-1 -mr-1" />
     </Badge>

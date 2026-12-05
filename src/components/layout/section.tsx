@@ -1,32 +1,12 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { InView } from '@/components/visual/motion/in-view';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { cn } from '@/lib/cn';
 
 /** Sektionslink „Alle … →“ (Dokument 07, Abschnitt 17): 18 / 28 px, 500, unterstrichen. */
 export interface SektionsLink {
   href: string;
   label: string;
-}
-
-function SektionsLinkKnopf({ link, className }: { link: SektionsLink; className?: string }) {
-  return (
-    <Link
-      href={link.href}
-      className={cn(
-        'group inline-flex min-h-touch items-center gap-2 text-[1.125rem] leading-7 font-medium text-foreground underline decoration-1 underline-offset-[3px] transition-colors duration-quick hover:decoration-2',
-        className,
-      )}
-    >
-      {link.label}
-      {/* Pfeil in Akzentfarbe: Links tragen `accent`, nicht die Handlungsfarbe (Farbrollen, Dokument 06). */}
-      <GlyphPfeilRechts
-        size={20}
-        className="shrink-0 text-accent transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
-      />
-    </Link>
-  );
 }
 
 export interface SectionProps {
@@ -75,7 +55,7 @@ export function Section({ children, className, tone = 'default', tight, id, labe
         {children}
         {link && (
           <div className="mt-8 md:hidden">
-            <SektionsLinkKnopf link={link} />
+            <PfeilLink href={link.href} variante="sektion">{link.label}</PfeilLink>
           </div>
         )}
       </InView>
@@ -138,7 +118,7 @@ export function SectionHeading({ title, lead, align = 'left', className, id, lin
       </div>
       {link && (
         <div className="hidden md:flex md:w-[387px] md:shrink-0 md:justify-end">
-          <SektionsLinkKnopf link={link} />
+          <PfeilLink href={link.href} variante="sektion">{link.label}</PfeilLink>
         </div>
       )}
     </div>
