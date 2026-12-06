@@ -48,12 +48,12 @@ export default async function WiderrufPage() {
 
       <WiderrufButton />
 
-      <h2 id="belehrung-waren">1. Widerrufsbelehrung für Käufe im Shop</h2>
+      <h2 className="text-title font-bold" id="belehrung-waren">1. Widerrufsbelehrung für Käufe im Shop</h2>
       <p>Gilt für Bestellungen von Waren, soweit das Widerrufsrecht nicht nach Abschnitt 3 ausgeschlossen ist.</p>
       <Rechtstext abschnitte={widerrufsbelehrung('waren', company)} />
       <p className="font-semibold">Ende der Widerrufsbelehrung</p>
 
-      <h2 id="belehrung-dienstleistungen">2. Widerrufsbelehrung für Dienstleistungen und Autoschlüssel-Termine</h2>
+      <h2 className="text-title font-bold" id="belehrung-dienstleistungen">2. Widerrufsbelehrung für Dienstleistungen und Autoschlüssel-Termine</h2>
       <p>Gilt für Verträge über Dienstleistungen, insbesondere für gebuchte Autoschlüssel-Termine.</p>
       <Rechtstext abschnitte={widerrufsbelehrung('dienstleistung', company)} />
       <p className="font-semibold">Ende der Widerrufsbelehrung</p>
@@ -65,11 +65,11 @@ export default async function WiderrufPage() {
         ]}
       />
 
-      <h2 id="anzahlung">5. Anzahlung auf Autoschlüssel-Termine</h2>
+      <h2 className="text-title font-bold" id="anzahlung">5. Anzahlung auf Autoschlüssel-Termine</h2>
       <p>
         Für Autoschlüssel-Termine erheben wir eine Anzahlung (derzeit{' '}
-        <span className="font-mono tabular-nums">{formatCents(booking.depositMinCents)}</span> bis{' '}
-        <span className="font-mono tabular-nums">{formatCents(booking.depositMaxCents)}</span>, je nach
+        <span className="tabular-nums">{formatCents(booking.depositMinCents)}</span> bis{' '}
+        <span className="tabular-nums">{formatCents(booking.depositMaxCents)}</span>, je nach
         Fahrzeug und Leistung). Sie wird vollständig mit dem Endpreis verrechnet.
       </p>
       <p>
@@ -89,7 +89,7 @@ export default async function WiderrufPage() {
         die Schaltfläche „Vertrag widerrufen“.
       </p>
 
-      <h2 id="ruecksendung">7. Rücksendung und Mängel</h2>
+      <h2 className="text-title font-bold" id="ruecksendung">7. Rücksendung und Mängel</h2>
       <p>
         Bitte legen Sie einer Rücksendung Ihre Vorgangsnummer bei, damit wir sie zuordnen können.
         Eine vorherige Ankündigung
@@ -101,7 +101,7 @@ export default async function WiderrufPage() {
         Vorgangsnummer; wir besprechen dann das weitere Vorgehen mit Ihnen.
       </p>
 
-      <h2 id="originalschluessel">8. Eingesandte Originalschlüssel</h2>
+      <h2 className="text-title font-bold" id="originalschluessel">8. Eingesandte Originalschlüssel</h2>
       <p>
         Für Schlüssel nach Vorlage genügen in der Regel Fotos. Brauchen wir das Original, fordern
         wir es ausdrücklich an und nennen Ihnen Versandadresse und Umfang. Wählen Sie dann bitte
@@ -118,7 +118,7 @@ export default async function WiderrufPage() {
  */
 function WiderrufButton() {
   return (
-    <div className="my-6 rounded-lg border border-border-strong bg-surface p-4">
+    <div className="my-6 rounded-karte bg-surface-muted p-5 sm:p-6">
       <p className="font-semibold text-foreground">Sie möchten einen Vertrag widerrufen?</p>
       <p className="mt-1">
         <Link href={WIDERRUF_ERKLAEREN_HREF}>Vertrag widerrufen</Link> – online, mit sofortiger

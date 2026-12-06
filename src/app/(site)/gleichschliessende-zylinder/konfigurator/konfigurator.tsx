@@ -1096,7 +1096,7 @@ export function Konfigurator({
                 ) : (
                   <>
                     Mit „Ja“ ist die Option „{erweiterbarOption.label}“ für{' '}
-                    <span className="whitespace-nowrap font-mono tabular-nums">
+                    <span className="whitespace-nowrap font-semibold tabular-nums">
                       {formatCents(erweiterbarOption.priceCents)}
                     </span>{' '}
                     {erweiterbarOption.unit === 'stueck' ? 'je Zylinder' : 'einmalig'} gewählt und in der
@@ -1131,11 +1131,11 @@ export function Konfigurator({
                 Schrift in der Zeichnung bei jeder Fensterbreite über 14 px (FA-26-01; im Browser
                 gemessen: 1024 px zwei Spalten, 1280 px drei Spalten mit etwa 237 px je Zeichnung). */}
             <div>
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ihre Zylinder</p>
+              <p className="text-caption font-semibold text-foreground-muted">Ihre Zylinder</p>
               <ul className="mt-2 grid gap-x-gutter border-t border-border sm:grid-cols-2 xl:grid-cols-3">
                 {data.items.map((item, index) => (
                   <li key={item.uid} className="border-b border-border py-4">
-                    <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                    <p className="text-caption font-semibold text-foreground-muted">
                       Position {index + 1}
                     </p>
                     <ZylinderMassLive
@@ -1351,14 +1351,14 @@ function PositionCard({
             <p className="text-small leading-relaxed text-foreground-muted lg:col-span-5">
             Gemessen wird ab der Mitte der Stulpschraube, der langen Schraube in der Türkante. Maß A messen Sie
             nach außen{form.measures === 'beide' ? ', Maß B nach innen' : ''}. Gesamtlänge dieser Position:{' '}
-            <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatMillimeter(item.measureAMm + (item.measureBMm ?? 0))}</span>.{' '}
+            <span className="whitespace-nowrap tabular-nums text-foreground">{formatMillimeter(item.measureAMm + (item.measureBMm ?? 0))}</span>.{' '}
             {form.priceUnconfirmed ? (
               <>Den Preis dieser Bauform nennen wir Ihnen im Angebot.</>
             ) : (
               <>
                 Bis{' '}
-                <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatMillimeter(form.baseLengthMm)}</span> gilt der Grundpreis, darüber kommen{' '}
-                <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatCents(form.lengthSurchargeCents)}</span> je angefangene <span className="whitespace-nowrap font-mono tabular-nums text-foreground">5 mm</span> hinzu.
+                <span className="whitespace-nowrap tabular-nums text-foreground">{formatMillimeter(form.baseLengthMm)}</span> gilt der Grundpreis, darüber kommen{' '}
+                <span className="whitespace-nowrap tabular-nums text-foreground">{formatCents(form.lengthSurchargeCents)}</span> je angefangene <span className="whitespace-nowrap tabular-nums text-foreground">5 mm</span> hinzu.
               </>
             )}
             </p>
@@ -1423,10 +1423,10 @@ function PositionCard({
           </Field>
 
           <p className="ml-auto text-right">
-            <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <span className="block text-caption font-semibold text-foreground-muted">
               Zwischensumme
             </span>
-            <span className="mt-1 block font-mono text-title-sm font-semibold tabular-nums text-foreground">
+            <span className="mt-1 block text-title-sm font-bold tabular-nums text-foreground">
               {positionPreisOffen ? 'auf Anfrage' : formatCents(positionTotal)}
             </span>
           </p>

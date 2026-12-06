@@ -8,7 +8,6 @@ import { PROCESS_LABELS } from '@/lib/navigation';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { PageHeader } from '@/components/layout/page-header';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { IconSicherheitscheck } from '@/components/visual/icons/sicherheitscheck';
 import { Sicherheitscheck } from './sicherheitscheck';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
@@ -48,8 +47,7 @@ export default async function SicherheitscheckPage() {
 
   return (
     <>
-      {/* Arbeitskopf (Muster Assistent und Kasse): Fach-Icon als Anker, Ablauf als Schriftfeld.
-          PageHeader zeigt das Bereichs-Icon nur in der Erzählansicht; deshalb steht das Fach-Icon hier. */}
+      {/* Arbeitskopf (Muster Assistent und Kasse): kompakt, ohne Bild; der Ablauf steht als Textfeld darunter. */}
       <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'Sicherheitscheck'} crumbs={crumbs} />
       <PageHeader
         art="arbeit"
@@ -62,18 +60,13 @@ export default async function SicherheitscheckPage() {
         }
         crumbs={crumbs}
       >
-        <div className="flex items-start gap-4 border-y border-border py-6">
-          <IconSicherheitscheck size={40} className="mt-0.5 shrink-0 text-area-strong" />
-          <div className="min-w-0">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-              Ablauf
-            </p>
-            <p className="mt-2 text-title-sm font-semibold text-foreground">{process.label}</p>
-            <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
-              {process.hint} Ihr Zwischenstand wird im Browser gespeichert, damit Sie den Check
-              unterbrechen und später fortsetzen können.
-            </p>
-          </div>
+        <div className="border-y border-border py-6">
+          <p className="text-caption font-semibold text-foreground-muted">Ablauf</p>
+          <p className="mt-2 text-title-sm font-semibold text-foreground">{process.label}</p>
+          <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
+            {process.hint} Ihr Zwischenstand wird im Browser gespeichert, damit Sie den Check
+            unterbrechen und später fortsetzen können.
+          </p>
         </div>
       </PageHeader>
 
@@ -88,8 +81,8 @@ export default async function SicherheitscheckPage() {
         />
       </div>
 
-      <Section tone="muted" tight>
-        <SectionHeading nummer="01" eyebrow="Weiterlesen" title="Passende Seiten" />
+      <Section tone="muted" tight labelledBy="weiterlesen-titel">
+        <SectionHeading id="weiterlesen-titel" title="Passende Seiten" />
         <ul className="mt-8 border-t border-border">
           {RELATED_LINKS.map((link) => (
             <li key={link.href} className="border-b border-border">

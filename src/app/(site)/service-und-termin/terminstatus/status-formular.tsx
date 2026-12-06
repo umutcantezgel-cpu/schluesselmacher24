@@ -85,7 +85,7 @@ export function TerminStatusFormular() {
 
   return (
     <div className="max-w-3xl">
-      <form onSubmit={suchen} className="rounded-lg border border-border bg-surface p-5 md:p-6">
+      <form onSubmit={suchen} className="rounded-karte bg-surface-muted p-5 md:p-6">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field
             label="Vorgangsnummer"
@@ -141,7 +141,7 @@ export function TerminStatusFormular() {
           <div>
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
               <div>
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <p className="text-caption font-semibold text-foreground-muted">
                   Vorgangsnummer
                 </p>
                 <p className="mt-1 break-words font-mono text-title-sm font-semibold tabular-nums text-foreground">
@@ -159,7 +159,7 @@ export function TerminStatusFormular() {
             <dl className="mt-5 border-t border-border">
               <div className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4">
                 <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Eingegangen am</dt>
-                <dd className="font-mono text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
+                <dd className="text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
                   {formatDateTime(ergebnis.createdAt)}
                 </dd>
               </div>
@@ -167,7 +167,7 @@ export function TerminStatusFormular() {
                 <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">
                   Zuletzt geändert
                 </dt>
-                <dd className="font-mono text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
+                <dd className="text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
                   {formatDateTime(ergebnis.updatedAt)}
                 </dd>
               </div>
@@ -177,7 +177,7 @@ export function TerminStatusFormular() {
                   <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Termin</dt>
                   <dd className="text-body text-foreground sm:col-span-7 sm:text-right">
                     {formatDate(ergebnis.appointment.date)}, {ergebnis.appointment.time} Uhr ·{' '}
-                    <span className="font-mono tabular-nums">
+                    <span className="tabular-nums">
                       {formatDuration(ergebnis.appointment.durationMinutes)}
                     </span>
                     {ergebnis.ort && <span className="block">{ergebnis.ort}</span>}
@@ -232,7 +232,7 @@ export function TerminStatusFormular() {
                   <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Zahlung</dt>
                   <dd className="text-body text-foreground sm:col-span-7 sm:text-right">
                     {ergebnis.payment.scope === 'anzahlung' ? 'Anzahlung' : 'Gesamtbetrag'}{' '}
-                    <span className="font-mono tabular-nums">{formatCents(ergebnis.payment.amountCents)}</span>:{' '}
+                    <span className="tabular-nums">{formatCents(ergebnis.payment.amountCents)}</span>:{' '}
                     {ZAHLUNG_TEXT[ergebnis.payment.status]}
                     {ergebnis.payment.paidAt && `, bezahlt am ${formatDateTime(ergebnis.payment.paidAt)}`}
                   </dd>
@@ -249,14 +249,14 @@ export function TerminStatusFormular() {
               <ol className="mt-4 space-y-4 border-l border-border pl-5">
                 {ergebnis.timeline.map((entry, index) => (
                   <li key={`${entry.at}-${index}`} className="relative">
-                    <p className="relative font-mono text-caption tabular-nums text-foreground-muted">
+                    <p className="relative text-caption tabular-nums text-foreground-muted">
                       <span
                         aria-hidden
                         className="absolute -left-5 top-1/2 h-px w-5 bg-border"
                       />
                       <span
                         aria-hidden
-                        className="absolute -left-6 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-area-strong ring-4 ring-background"
+                        className="absolute -left-6 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-background"
                       />
                       {formatDateTime(entry.at)}
                     </p>

@@ -31,17 +31,17 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
         Anzahlung bei Terminaufträgen.
       </p>
 
-      <h2>Liefergebiet</h2>
+      <h2 className="text-title font-bold">Liefergebiet</h2>
       <p>Wir liefern ausschließlich an Lieferanschriften in Deutschland.</p>
 
-      <h2>Versandarten</h2>
+      <h2 className="text-title font-bold">Versandarten</h2>
       {/* Mobil gestapelte Zeilen mit denselben Angaben (KERN 1.6); die Tabelle erscheint ab md */}
       <dl className="mt-4 border-t border-border md:hidden">
         {shipping.map((option) => (
           <div key={option.id} className="border-b border-border py-3">
             <dt className="flex items-baseline justify-between gap-4 font-semibold text-foreground">
               <span>{option.label}</span>
-              <span className="whitespace-nowrap font-mono tabular-nums">{kosten(option.priceCents)}</span>
+              <span className="whitespace-nowrap tabular-nums">{kosten(option.priceCents)}</span>
             </dt>
             <dd className="mt-1 text-small text-foreground-muted">{option.description}</dd>
             <dd className="mt-1 text-small text-foreground-muted">
@@ -77,7 +77,7 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
                 {mitLieferzeit.length > 0 && (
                   <td className="py-3 pr-4 text-foreground-muted">{angabe(option.deliveryTime) ?? '–'}</td>
                 )}
-                <td className="py-3 text-right font-mono font-semibold tabular-nums text-foreground">
+                <td className="py-3 text-right font-semibold tabular-nums text-foreground">
                   {kosten(option.priceCents)}
                 </td>
               </tr>
@@ -98,7 +98,7 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
 
       {mitLieferzeit.length > 0 && (
         <>
-          <h2>Lieferzeiten</h2>
+          <h2 className="text-title font-bold">Lieferzeiten</h2>
           <ul>
             {mitLieferzeit.map((option) => (
               <li key={option.id}>
@@ -113,7 +113,7 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
         </>
       )}
 
-      <h2>Zahlungsarten</h2>
+      <h2 className="text-title font-bold">Zahlungsarten</h2>
       {online ? (
         <>
           <p>
@@ -133,13 +133,13 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
         </p>
       )}
 
-      <h2>Anzahlung bei Terminaufträgen</h2>
+      <h2 className="text-title font-bold">Anzahlung bei Terminaufträgen</h2>
       <p>
         Für Autoschlüssel-Termine erheben wir eine Anzahlung. Sie beträgt standardmäßig{' '}
-        <strong className="font-mono tabular-nums">{formatCents(booking.depositCents)}</strong> und
+        <strong className="tabular-nums">{formatCents(booking.depositCents)}</strong> und
         liegt je nach Fahrzeug und Leistung zwischen{' '}
-        <span className="font-mono tabular-nums">{formatCents(booking.depositMinCents)}</span> und{' '}
-        <span className="font-mono tabular-nums">{formatCents(booking.depositMaxCents)}</span>. Die
+        <span className="tabular-nums">{formatCents(booking.depositMinCents)}</span> und{' '}
+        <span className="tabular-nums">{formatCents(booking.depositMaxCents)}</span>. Die
         Anzahlung wird <strong>vollständig mit dem Endpreis verrechnet</strong>.
       </p>
       <p>
@@ -148,7 +148,7 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
       </p>
       <p>
         Der früheste Termin liegt in der Regel etwa{' '}
-        <span className="font-mono tabular-nums">{booking.leadTimeDays} Tage</span> in der Zukunft,
+        <span className="tabular-nums">{booking.leadTimeDays} Tage</span> in der Zukunft,
         damit Beschaffung und Vorbereitung sicher abgeschlossen sind.
       </p>
       <p>
@@ -158,7 +158,7 @@ export function VersandInhalt({ settings, zahlarten }: VersandInhaltProps) {
         widerrufen können Sie auch <Link href={WIDERRUF_ERKLAEREN_HREF}>online</Link>.
       </p>
 
-      <h2>Preise</h2>
+      <h2 className="text-title font-bold">Preise</h2>
       <p>
         Alle Preise sind Endpreise einschließlich der gesetzlichen Umsatzsteuer von derzeit 19 %.
         Versandkosten kommen hinzu und werden im Warenkorb gesondert ausgewiesen.

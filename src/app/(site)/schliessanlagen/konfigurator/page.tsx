@@ -84,8 +84,8 @@ export default async function SchliessanlagenKonfiguratorPage() {
         />
       </Section>
 
-      <Section tone="muted" tight>
-        <SectionHeading nummer="01" eyebrow="Fragen" title="Noch unsicher?" />
+      <Section tone="muted" tight labelledBy="noch-unsicher">
+        <SectionHeading id="noch-unsicher" title="Noch unsicher?" />
         <ul className="mt-8 grid border-t border-border md:grid-cols-2">
           {[
             {
@@ -127,7 +127,7 @@ export default async function SchliessanlagenKonfiguratorPage() {
             <li key={link.href} className="border-b border-border md:pr-10">
               <Link
                 href={link.href}
-                className="group flex min-h-touch items-start justify-between gap-6 py-6 focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="group flex min-h-touch items-start justify-between gap-6 py-6 focus-visible:rounded-feld focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <span className="min-w-0">
                   <span className="block text-body font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">

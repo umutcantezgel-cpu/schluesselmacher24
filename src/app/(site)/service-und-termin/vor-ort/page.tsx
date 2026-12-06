@@ -2,16 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBildstellen, getCities, getRubrik, getSettings } from '@/lib/data';
-import { mitFoto } from '@/components/ui/bildstelle';
+import { fotoDerStelle, mitFoto } from '@/components/ui/bildstelle';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { PageHeader } from '@/components/layout/page-header';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
-import { TUER_SCHUTZ_AUSSCHNITT } from '@/components/visual/generators/tuer-schutz';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
 import { EinsatzFormular } from './einsatz-formular';
@@ -175,8 +174,8 @@ export default async function VorOrtPage() {
 
           <div className="lg:col-span-5">
             {/* Fachzeichnung nach Motiv; der Ausschnitt hält die Legende unter 640 px lesbar (KERN 1.8) */}
-            <ImagePlaceholder
-              slot={mitFoto(
+            <Bildrahmen
+              foto={fotoDerStelle(mitFoto(
                 {
                   stelle: 'vor-ort-montage',
                   motif: 'Montagesituation: Zylindertausch an einer Wohnungstür',
@@ -185,8 +184,9 @@ export default async function VorOrtPage() {
                   visual: { generator: 'tuer-schutz', params: { fokus: 'zylinder' } },
                 },
                 fotos,
-              )}
-              ausschnitt={TUER_SCHUTZ_AUSSCHNITT}
+              ))}
+              ratio="4/3"
+              sizes="(min-width: 1024px) 503px, 100vw"
             />
 
             {cities.length > 0 && (

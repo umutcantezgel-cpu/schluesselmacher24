@@ -1203,7 +1203,7 @@ export function Sicherheitscheck({ retention, hilfe, bildstellen }: Sicherheitsc
             )}
           </Field>
 
-          <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"

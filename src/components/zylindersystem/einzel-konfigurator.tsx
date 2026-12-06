@@ -205,7 +205,7 @@ export function SystemEinzelKonfigurator({ daten, messhilfe, hilfe, ansicht, abs
       {...(abschluss.art === 'anfrage' ? { schutz: abschluss.schutz } : {})}
       seite={
         <div className="space-y-4">
-          <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
             <p className="text-small font-semibold text-foreground">{ansicht.seite.titel}</p>
             <p className="mt-1 text-small leading-relaxed text-foreground-muted">{ansicht.seite.text}</p>
             <Link href={ansicht.seite.href} className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
@@ -221,16 +221,16 @@ export function SystemEinzelKonfigurator({ daten, messhilfe, hilfe, ansicht, abs
         <div aria-live="polite">
           <dl className="grid grid-cols-3 border-y border-border">
             <div className="py-4 pr-3">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Zylinder</dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.zylinderAnzahl}</dd>
+              <dt className="text-caption font-semibold text-foreground-muted">Zylinder</dt>
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.zylinderAnzahl}</dd>
             </div>
             <div className="border-l border-border py-4 pl-3 pr-3">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Schlüssel</dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.schluesselGesamt}</dd>
+              <dt className="text-caption font-semibold text-foreground-muted">Schlüssel</dt>
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.schluesselGesamt}</dd>
             </div>
             <div className="border-l border-border py-4 pl-3">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Summe</dt>
-              <dd key={aufstellung.summeCents} className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground animate-schleier-ein">
+              <dt className="text-caption font-semibold text-foreground-muted">Summe</dt>
+              <dd key={aufstellung.summeCents} className="mt-1 text-title font-bold tabular-nums text-foreground animate-schleier-ein">
                 {formatCents(aufstellung.summeCents)}
               </dd>
             </div>

@@ -347,7 +347,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
                       value={linkStatus.url}
                       aria-label="Link zum Plan"
                       onFocus={(e) => e.currentTarget.select()}
-                      className="mt-2 w-full rounded-lg border border-input bg-surface px-3 py-2 font-mono text-caption text-foreground"
+                      className="mt-2 w-full rounded-feld border border-input bg-surface px-3 py-2 text-caption text-foreground"
                     />
                   )}
                 </>
@@ -409,7 +409,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
             </Alert>
           )}
           {/* Privat oder Unternehmen (G-30): Empfehlung vor der Wahl, mit Beratung als Ausweg */}
-          <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
             <p className="text-small font-semibold text-foreground">Haus, kleines Team oder Firma?</p>
             <p className="mt-1 text-small leading-relaxed text-foreground-muted">
               Für ein Haus oder ein kleines Team genügt meist eine Sperrschließung: ein Schlüssel für alle Türen. Für
@@ -476,7 +476,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
         <div className="space-y-6">
           <PlanBefunde plan={d.plan} katalog={katalog} />
           {herstellerHinweis}
-          <figure className="m-0 rounded-lg border border-border bg-surface p-3 sm:p-4">
+          <figure className="m-0 rounded-karte bg-surface-muted p-3 sm:p-4">
             <ZylinderMassGrafik params={{ beschlag: 'an' }} title="So messen Sie Maß A und Maß B: ab der Mitte der Stulpschraube bis zum Zylinderende" />
             <figcaption className="mt-2 text-small text-foreground-muted">
               Gemessen wird ab der Mitte der Stulpschraube bis zum Zylinderende. Maß A misst man nach außen, Maß B nach innen. Ein Schutzbeschlag zählt mit.
@@ -500,7 +500,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
                       e.priceUnconfirmed ? (
                         'Preis auf Anfrage'
                       ) : preis.art === 'preis' ? (
-                        <span className="font-mono tabular-nums">
+                        <span className="font-semibold tabular-nums">
                           {formatCents(e.priceCents)} {e.unit === 'stueck' ? 'je Zylinder' : 'einmalig'}
                         </span>
                       ) : undefined
@@ -510,7 +510,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
               </div>
             </fieldset>
           )}
-          <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+          <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-feld bg-surface-muted p-4">
             <input
               type="checkbox"
               checked={d.plan.masseGeprueft === true}
@@ -570,7 +570,7 @@ export function SchliessplanPlaner({ katalog, hilfe }: { katalog: CylinderCatalo
                   )}
                 </Field>
               </div>
-              <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+              <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-feld bg-surface-muted p-4">
                 <input
                   type="checkbox"
                   checked={d.consent}

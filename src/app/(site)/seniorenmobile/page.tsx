@@ -44,7 +44,6 @@ export default async function SeniorenmobilePage() {
   const ablauf = (
     <RubrikAblaufAbschnitt
       rubrik={await getRubrik('seniorenmobile')}
-      nummer={String(ABSCHNITTE.length + 1).padStart(2, '0')}
       titel="So läuft Ihre Anfrage ab"
     />
   );

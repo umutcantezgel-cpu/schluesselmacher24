@@ -85,16 +85,13 @@ export default async function ZutrittKonfiguratorPage(props: {
           </ButtonLink>
         }
       >
-        {/* Die neun Abfragen als Stückliste: Mono-Nummer und Name, Haarlinien statt Kreise */}
+        {/* Die neun Abfragen als Liste: die Reihenfolge trägt <ol>, Haarlinien statt Kreise */}
         <ol className="grid gap-x-8 border-b border-border sm:grid-cols-2">
-          {QUESTIONS.map((question, index) => (
+          {QUESTIONS.map((question) => (
             <li
               key={question}
               className="flex items-baseline gap-4 border-t border-border py-2.5 text-small text-foreground"
             >
-              <span className="font-mono text-caption tabular-nums text-foreground-muted">
-                {String(index + 1).padStart(2, '0')}
-              </span>
               {question}
             </li>
           ))}
@@ -131,8 +128,8 @@ export default async function ZutrittKonfiguratorPage(props: {
         </div>
       </Section>
 
-      <Section tone="muted" tight>
-        <SectionHeading nummer="01" eyebrow="Weiterlesen" title="Passende Seiten" />
+      <Section tone="muted" tight labelledBy="weiterlesen-titel">
+        <SectionHeading id="weiterlesen-titel" title="Passende Seiten" />
         <ul className="mt-8 grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
           {RELATED_LINKS.map((link) => (
             <li key={link.href} className="border-b border-border">

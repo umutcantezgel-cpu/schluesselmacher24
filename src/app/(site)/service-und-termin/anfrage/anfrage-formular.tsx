@@ -359,7 +359,7 @@ export function AllgemeineAnfrage({
                   description="Zum Beispiel eine Frage zu Ihrem Schlüssel oder eine Zusammenarbeit als Betrieb. Sie beschreiben es, wir melden uns."
                 />
                 {data.anliegenArt === 'schluessel' && (
-                  <div className="rounded-lg border border-border bg-surface p-4" role="status">
+                  <div className="rounded-karte bg-surface-muted p-5 sm:p-6" role="status">
                     <p className="text-body font-semibold text-foreground">Bitte wählen Sie den passenden Weg</p>
                     <p className="mt-1 text-small text-foreground-muted">
                       Einen Schlüssel fertigen wir nur mit Unterlagen. Die geführten Wege sagen Ihnen genau, was wir brauchen.

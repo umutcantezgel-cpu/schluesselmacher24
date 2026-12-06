@@ -23,6 +23,7 @@ import {
   type SystemAufstellung,
 } from '@/lib/zylindersystem/kern';
 import type { SystemAusfuehrung, SystemBauform, SystemZylinder, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { cn } from '@/lib/cn';
 import { formatCents, formatMillimeter } from '@/lib/format';
 import type { InfoHint, SummarySection } from '@/lib/types';
 import { Field } from '@/components/forms/field';
@@ -93,7 +94,7 @@ function nameMitTyp(a: SystemAusfuehrung, daten: ZylinderSystemDaten): string {
 /** Hinweis in beiden Wegen: Sicherungskarte und Nachbestellung nur nach Prüfung der Berechtigung (R13). */
 export function SystemHinweis({ daten, className }: { daten: ZylinderSystemDaten; className?: string }) {
   return (
-    <Alert tone="info" title={daten.profil.hinweisTitel} className={className}>
+    <Alert tone="nachweis" title={daten.profil.hinweisTitel} className={className}>
       {daten.profil.nachbestellung}
     </Alert>
   );
@@ -123,13 +124,15 @@ export interface ZylinderZeileProps {
   betragCents: number;
   onBearbeiten: () => void;
   onEntfernen?: () => void;
+  /** Zusätzliche Klassen, etwa Rand und Fläche, wenn die Zeile auf einer hellgrauen Fläche steht. */
+  className?: string;
 }
 
-export function ZylinderZeile({ daten, zylinder, titel, zusatz, betragCents, onBearbeiten, onEntfernen }: ZylinderZeileProps) {
+export function ZylinderZeile({ daten, zylinder, titel, zusatz, betragCents, onBearbeiten, onEntfernen, className }: ZylinderZeileProps) {
   const a = ausfuehrungVon(daten, zylinder.ausfuehrung);
   const problem = zylinderProblem(daten, zylinder);
   return (
-    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 rounded-lg border border-border bg-surface p-4">
+    <div className={cn('flex flex-wrap items-start justify-between gap-x-4 gap-y-3 rounded-karte bg-surface-muted p-5 sm:p-6', className)}>
       <div className="min-w-0 flex-1">
         <p className="text-body font-semibold text-foreground">{titel}</p>
         <p className="mt-1 text-small text-foreground-muted">
@@ -145,7 +148,7 @@ export function ZylinderZeile({ daten, zylinder, titel, zusatz, betragCents, onB
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 font-mono text-body font-semibold tabular-nums text-foreground">{formatCents(betragCents)}</span>
+        <span className="mr-2 text-body font-semibold tabular-nums text-foreground">{formatCents(betragCents)}</span>
         <Button variant="outline" size="md" onClick={onBearbeiten}>
           Bearbeiten<span className="sr-only">: {titel}</span>
         </Button>
@@ -179,6 +182,8 @@ export interface ZylinderEditorProps<T extends SystemZylinder> {
   children?: ReactNode;
   /** Zwischensumme dieses Zylinders (samt Schlüssel in der Einzelschließung). */
   zwischensummeCents: number;
+  /** Zusätzliche Klassen der Karte, etwa Rand und Fläche auf einer hellgrauen Fläche. */
+  className?: string;
 }
 
 export function ZylinderEditor<T extends SystemZylinder>({
@@ -193,6 +198,7 @@ export function ZylinderEditor<T extends SystemZylinder>({
   onEntfernen,
   children,
   zwischensummeCents,
+  className,
 }: ZylinderEditorProps<T>) {
   const ueberschrift = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -219,7 +225,7 @@ export function ZylinderEditor<T extends SystemZylinder>({
   };
 
   return (
-    <Card>
+    <Card className={className}>
       <CardHeader className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <h3 ref={ueberschrift} tabIndex={-1} className="text-body font-semibold text-foreground">
@@ -259,7 +265,7 @@ export function ZylinderEditor<T extends SystemZylinder>({
                   title={liste[0]?.label ?? bauform}
                   description={BAUFORM_TEXT[bauform]}
                   meta={`ab ${formatCents(ab)}`}
-                  bild={<Icon size={40} className="text-area-strong" />}
+                  bild={<Icon size={40} className="text-accent" />}
                   bildLage="oben"
                 />
               );
@@ -391,13 +397,13 @@ export function ZylinderEditor<T extends SystemZylinder>({
                 Kennung{' '}
                 <span className="font-mono tabular-nums text-foreground">{variantenKennung(daten, a, zylinder.aussenMm, zylinder.innenMm)}</span>
                 {' · '}Stückpreis{' '}
-                <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatCents(stueck)}</span>
+                <span className="whitespace-nowrap font-semibold tabular-nums text-foreground">{formatCents(stueck)}</span>
               </>
             )}
           </p>
           <p className="ml-auto text-right">
-            <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">Zwischensumme</span>
-            <span key={zwischensummeCents} className="mt-1 block font-mono text-title-sm font-semibold tabular-nums text-foreground animate-schleier-ein">
+            <span className="block text-caption font-semibold text-foreground-muted">Zwischensumme</span>
+            <span key={zwischensummeCents} className="mt-1 block text-title font-bold tabular-nums text-foreground animate-schleier-ein">
               {stueck === null ? 'Maße wählen' : formatCents(zwischensummeCents)}
             </span>
           </p>
@@ -453,12 +459,12 @@ export function SystemZeichnungen({ aufstellung }: { aufstellung: SystemAufstell
   const posten = aufstellung.bloecke.flatMap((b) => b.posten.map((p) => ({ ...p, block: b.titel })));
   return (
     <div>
-      <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ihre Zylinder</p>
+      <p className="text-caption font-semibold text-foreground-muted">Ihre Zylinder</p>
       <ul className="mt-2 grid gap-x-gutter border-t border-border sm:grid-cols-2 xl:grid-cols-3">
         {posten.map((p) =>
           p.ausfuehrung ? (
             <li key={p.uid} className="border-b border-border py-4">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <p className="text-caption font-semibold text-foreground-muted">
                 {aufstellung.weg === 'einzel' ? p.name : `${p.block} · ${p.name}`}
               </p>
               <ZylinderMassLive form={p.ausfuehrung.bauform} aussen={p.aussenMm} innen={p.innenMm} name={p.ausfuehrung.label} schmal className="mt-2" />

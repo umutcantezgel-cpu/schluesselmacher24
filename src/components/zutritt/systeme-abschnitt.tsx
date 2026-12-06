@@ -17,7 +17,7 @@ function SystemEintrag({ system }: { system: ZutrittSystem }) {
   return (
     <li id={system.id} className="grid gap-6 border-b border-border py-8 lg:grid-cols-12 lg:gap-gutter">
       <div className="lg:col-span-5">
-        <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{system.art}</p>
+        <p className="text-caption font-semibold text-foreground-muted">{system.art}</p>
         <h3 className="mt-2 text-title font-semibold text-foreground">{system.name}</h3>
         <p className="mt-2 text-small leading-relaxed text-foreground-muted">{system.kurz}</p>
         {(system.geoeffnetMit || system.bauteile) && (
@@ -40,7 +40,7 @@ function SystemEintrag({ system }: { system: ZutrittSystem }) {
       </div>
       {system.aussagen.length > 0 && (
         <div className="lg:col-span-7">
-          <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Was der Hersteller nennt</p>
+          <p className="text-caption font-semibold text-foreground-muted">Was der Hersteller nennt</p>
           <AussagenListe aussagen={system.aussagen} className="mt-3" />
         </div>
       )}
@@ -48,13 +48,11 @@ function SystemEintrag({ system }: { system: ZutrittSystem }) {
   );
 }
 
-export function SystemeAbschnitt({ nummer }: { nummer: string }) {
+export function SystemeAbschnitt() {
   return (
     <Section id="systeme" labelledBy="systeme-titel">
       <SectionHeading
         id="systeme-titel"
-        nummer={nummer}
-        eyebrow="Systeme"
         title="Elektronische Systeme im Überblick"
         lead="Systeme von BKS und GEMOS: So organisieren sie den Zutritt über Transponder, Karte, Beschlag oder Wandleser. Welches zu Ihrem Objekt passt, klären wir mit Ihren Angaben."
       />
@@ -66,7 +64,7 @@ export function SystemeAbschnitt({ nummer }: { nummer: string }) {
               <li key={system.id}>
                 <a
                   href={`#${system.id}`}
-                  className="inline-flex min-h-touch items-center rounded-md border border-border bg-surface px-3 text-small font-semibold text-foreground hover:border-accent hover:text-accent"
+                  className="inline-flex min-h-touch items-center rounded-feld border border-border bg-surface px-3 text-small font-semibold text-foreground hover:border-accent hover:text-accent"
                 >
                   {system.name}
                 </a>

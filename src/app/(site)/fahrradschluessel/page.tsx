@@ -45,7 +45,6 @@ export default async function FahrradschluesselPage() {
   const ablauf = (
     <RubrikAblaufAbschnitt
       rubrik={await getRubrik('fahrradschluessel')}
-      nummer={String(ABSCHNITTE.length + 1).padStart(2, '0')}
       titel="So läuft Ihre Anfrage ab"
     />
   );

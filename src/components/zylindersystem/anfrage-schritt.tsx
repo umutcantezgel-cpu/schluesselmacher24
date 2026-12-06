@@ -108,10 +108,10 @@ export function AnfrageFelder({
   const setze = (patch: Partial<SystemAnfrageDaten>) => onChange({ ...wert, ...patch });
   return (
     <div className="space-y-5">
-      <p className="rounded-lg border border-border bg-surface p-4 text-small leading-relaxed text-foreground-muted">
+      <p className="rounded-karte bg-surface-muted p-5 sm:p-6 text-small leading-relaxed text-foreground-muted">
         Ihre Zusammenstellung: <span className="font-semibold text-foreground">{aufstellung.zylinderAnzahl} Zylinder</span> und{' '}
         <span className="font-semibold text-foreground">{aufstellung.schluesselGesamt} Schlüssel</span>, laut Preisraster{' '}
-        <span className="whitespace-nowrap font-mono font-semibold tabular-nums text-foreground">{formatCents(aufstellung.summeCents)}</span>.
+        <span className="whitespace-nowrap font-semibold tabular-nums text-foreground">{formatCents(aufstellung.summeCents)}</span>.
         {preisHinweis ? ` ${preisHinweis}. Den verbindlichen Preis nennen wir Ihnen im Angebot.` : ''}
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -146,7 +146,7 @@ export function AnfrageFelder({
           )}
         </Field>
       </div>
-      <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+      <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-karte bg-surface-muted p-5 sm:p-6">
         <input
           type="checkbox"
           checked={wert.consent}

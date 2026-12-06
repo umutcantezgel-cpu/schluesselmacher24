@@ -10,7 +10,7 @@ import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
@@ -56,14 +56,13 @@ export default async function KontaktPage() {
       <SeitenDaten pfad="/service-und-termin/kontakt" name="So erreichen Sie uns" crumbs={crumbs} />
       <PageHeader
         bereich="service-und-termin"
-        eyebrow="Kontakt"
         title="So erreichen Sie uns"
         lead="Hier finden Sie Anschrift, Telefon und E-Mail. Für einen Auftrag nutzen Sie am besten den passenden Ablauf, dort fragen wir gleich alles Nötige ab."
         crumbs={crumbs}
         actions={<ButtonLink href="/service-und-termin/anfrage">Anfrage stellen</ButtonLink>}
       />
 
-      <Section>
+      <Section labelledBy="kontakt-anschrift">
         {/* Redaktionshinweis nur im Entwicklungsmodus (D-016), wie im Fuß */}
         {company.isPlaceholder && process.env.NODE_ENV !== 'production' && (
           <Alert tone="warning" title="Kontaktdaten noch nicht hinterlegt" className="mb-8">
@@ -74,7 +73,7 @@ export default async function KontaktPage() {
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading nummer="01" eyebrow="Erreichbarkeit" title="Anschrift und Kontakt" />
+            <SectionHeading id="kontakt-anschrift" title="Anschrift und Kontakt" />
 
             {company.isPlaceholder ? (
               /* Ohne hinterlegte Daten keine Anschrift, kein tel:- oder mailto:-Link mit Platzhalter */
@@ -92,7 +91,7 @@ export default async function KontaktPage() {
             ) : (
               <dl className="mt-6 border-t border-border">
                 <div className="border-b border-border py-5">
-                  <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="flex items-center gap-4 text-caption font-semibold text-foreground-muted">
                     <GlyphOrt size={20} className="shrink-0 text-accent" />
                     <span className="min-w-0">{werkstatt ? 'Firmensitz' : 'Anschrift'}</span>
                   </dt>
@@ -108,7 +107,7 @@ export default async function KontaktPage() {
 
                 {werkstatt && (
                   <div className="border-b border-border py-5">
-                    <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                    <dt className="flex items-center gap-4 text-caption font-semibold text-foreground-muted">
                       <GlyphOrt size={20} className="shrink-0 text-accent" />
                       <span className="min-w-0">{werkstatt.label}</span>
                     </dt>
@@ -121,11 +120,11 @@ export default async function KontaktPage() {
                 )}
 
                 <div className="border-b border-border py-5">
-                  <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="flex items-center gap-4 text-caption font-semibold text-foreground-muted">
                     <GlyphTelefon size={20} className="shrink-0 text-accent" />
                     <span className="min-w-0">Telefon</span>
                   </dt>
-                  <dd className="mt-2 pl-9 font-mono tabular-nums text-body text-foreground">
+                  <dd className="mt-2 pl-9 tabular-nums text-body text-foreground">
                     {telefonHref ? (
                       <a
                         href={telefonHref}
@@ -140,7 +139,7 @@ export default async function KontaktPage() {
                 </div>
 
                 <div className="border-b border-border py-5">
-                  <dt className="flex items-center gap-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="flex items-center gap-4 text-caption font-semibold text-foreground-muted">
                     <GlyphMail size={20} className="shrink-0 text-accent" />
                     <span className="min-w-0">E-Mail</span>
                   </dt>
@@ -173,8 +172,8 @@ export default async function KontaktPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <ImagePlaceholder
-              slot={mitFoto(
+            <Bildrahmen
+              foto={mitFoto(
                 {
                   stelle: 'kontakt-eingang',
                   motif: 'Foto des Betriebs: Eingang und Fassade mit Hausnummer',
@@ -182,10 +181,12 @@ export default async function KontaktPage() {
                   note: 'Hilft Kundinnen und Kunden beim Wiederfinden vor Ort.',
                 },
                 fotos,
-              )}
+              ).bild}
+              ratio="4/3"
+              sizes="(min-width: 1024px) 40vw, 100vw"
             />
-            <ImagePlaceholder
-              slot={mitFoto(
+            <Bildrahmen
+              foto={mitFoto(
                 {
                   stelle: 'kontakt-anfahrt',
                   motif: 'Anfahrtsskizze: Lage, Parkmöglichkeiten und nächste Haltestelle',
@@ -193,7 +194,9 @@ export default async function KontaktPage() {
                   note: 'Einfache Zeichnung oder Kartenausschnitt mit geklärten Nutzungsrechten.',
                 },
                 fotos,
-              )}
+              ).bild}
+              ratio="4/3"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="mt-4"
             />
             {!enthaeltPlatzhalter(ANFAHRT_HINWEIS) && (
@@ -203,10 +206,9 @@ export default async function KontaktPage() {
         </div>
       </Section>
 
-      <Section tone="muted">
+      <Section tone="muted" labelledBy="kontakt-nachricht">
         <SectionHeading
-          nummer="02"
-          eyebrow="Nachricht"
+          id="kontakt-nachricht"
           title="Nachricht schreiben"
           lead="Schreiben Sie uns eine kurze Frage, gern mit Foto. Wir antworten auf dem Weg, den Sie wählen."
         />

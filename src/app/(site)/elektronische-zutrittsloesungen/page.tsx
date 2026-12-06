@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBildstellen, getCollection, getHersteller, getKategorien, getPageContent, getRubrik, getSettings, getSystemerklaerungen } from '@/lib/data';
-import { mitFoto } from '@/components/ui/bildstelle';
+import { fotoDerStelle, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { systemerklaerungen as standardtexte } from '@/lib/data/defaults/systemerklaerungen';
 import {
@@ -32,6 +32,7 @@ import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { Bildkarte } from '@/components/ui/bildkarte';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { Wischleiste } from '@/components/ui/wischleiste';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
@@ -279,8 +280,6 @@ export default async function ElektronischeZutrittsloesungenPage() {
   const [kategorien, alleArtikel, fotos, settings] = await Promise.all([getKategorien(), getCollection('standardArticles'), getBildstellen(), getSettings()]);
   const produkte = kategorieAbschnitt(kategorien, sortiereArtikel(alleArtikel), ZUTRITT_KATEGORIE);
   const sichtbareProdukte = produkte?.artikel.slice(0, PRODUKTE_MAX) ?? [];
-  // Laufende Nummern: Mit dem Abschnitt der Produkte rücken die folgenden um eins nach.
-  const nr = (basis: number) => String(basis + (produkte ? 1 : 0)).padStart(2, '0');
   // Gegenrichtung der Verweisliste (FA-SEO-01C): Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen.
   const passendeBereiche: Array<{ href: string; label: string; description?: string }> = [
     ...RELATED_LINKS,
@@ -352,8 +351,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <ImagePlaceholder
-              slot={mitFoto(
+            <Bildrahmen
+              foto={fotoDerStelle(mitFoto(
                 {
                   stelle: 'zutritt-werkstatt',
                   motif:
@@ -364,7 +363,9 @@ export default async function ElektronischeZutrittsloesungenPage() {
                   visual: { generator: 'zutritt-signal', params: { medium: 'karte' } },
                 },
                 fotos,
-              )}
+              ))}
+              ratio="4/3"
+              sizes="(min-width: 1024px) 503px, 100vw"
             />
           </div>
         </div>
@@ -502,10 +503,10 @@ export default async function ElektronischeZutrittsloesungenPage() {
       </Section>
 
       {/* Elektronische Systeme je mit Anker, belegte Herstellerangaben mit Herkunft (B28-OBJEKT-02) */}
-      <SystemeAbschnitt nummer={nr(2)} />
+      <SystemeAbschnitt />
 
       {/* Beispiel Büro mit Haustür, Garage und Transponderverlust (Briefing S. 11) */}
-      <BueroBeispiel nummer={nr(3)} fotos={fotos} />
+      <BueroBeispiel fotos={fotos} />
 
       {/* Mechanisch oder elektronisch */}
       <Section id="mechanisch-oder-elektronisch" labelledBy="mechanisch-titel">

@@ -580,7 +580,7 @@ describe('SchliessplanGrafik – Schrift auf dem Bildschirm (FA-QA-04D)', () => 
     // Projekt-Konfigurator auf dem Telefon: Der Kasten reicht bis an den Kartenrand (318 px) und hat links und
     // rechts keinen eigenen Innenabstand. Die Abnahme hat mit `px-2` 302 px und 13,4 px Schrift gemessen.
     const konfigurator = readFileSync('src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx', 'utf8');
-    const kasten = /className="(-mx-5 border-y[^"]*lg:col-span-5)"/.exec(konfigurator)?.[1] ?? '';
+    const kasten = /className="(-mx-5 bg-surface-muted[^"]*lg:col-span-5)"/.exec(konfigurator)?.[1] ?? '';
     expect(kasten).toContain('sm:p-5');
     expect(kasten.split(' ').filter((klasse) => /^p[xlr]?-/.test(klasse))).toEqual([]);
     // Startseite: breiter Plan „haupt, 4 Türen“ als Ausschnitt im Kasten mit p-4 (286 px).
@@ -596,7 +596,7 @@ describe('SchliessplanGrafik – Schrift auf dem Bildschirm (FA-QA-04D)', () => 
     // Kopf /schliessanlagen: frei in 5 von 12 Spalten, Fläche 3:2 – Breite und Höhe begrenzen.
     const kopfMassstab = Math.min(kopf5 / 480, (kopf5 * 2) / 3 / 300);
     expect(SCHLIESSPLAN_SCHRIFT.breit * kopfMassstab).toBeGreaterThanOrEqual(14);
-    // Projekt-Konfigurator: Karte (Rand 1, px-6) in 960 px, darin 5 von 12 Spalten (gap-8), Kasten mit Rand 1 und p-5.
+    // Projekt-Konfigurator: Karte (Rand 1, px-6) in 960 px, darin 5 von 12 Spalten (gap-8), Kasten mit p-5; die Rechnung zieht weiter einen Rand von 1 px ab, das ist die vorsichtige Seite (der Kasten hat jetzt keinen Rand).
     const karte = 960 - 2 - 48;
     const konfigurator = (5 * (karte - 11 * 32)) / 12 + 4 * 32 - 2 - 40;
     expect(konfigurator).toBeGreaterThan(318);

@@ -50,22 +50,22 @@ export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile;
       <h1 className="text-headline font-bold text-balance">Impressum</h1>
       {hinweis}
 
-      <h2>Angaben gemäß § 5 DDG</h2>
+      <h2 className="text-title font-bold">Angaben gemäß § 5 DDG</h2>
       <Zeilen zeilen={[firmenname(company), ...(inhaber ? [inhaber] : []), ...sitzZeilen(company)]} />
 
       {(telefon || email) && (
         <>
-          <h2>Kontakt</h2>
+          <h2 className="text-title font-bold">Kontakt</h2>
           <p>
             {telefon && (
               <>
                 Telefon:{' '}
                 {telefonHref ? (
-                  <a href={telefonHref} className="font-mono tabular-nums">
+                  <a href={telefonHref} className="tabular-nums">
                     {telefon}
                   </a>
                 ) : (
-                  <span className="font-mono tabular-nums">{telefon}</span>
+                  <span className="tabular-nums">{telefon}</span>
                 )}
               </>
             )}
@@ -81,24 +81,24 @@ export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile;
 
       {werkstatt && (
         <>
-          <h2>{werkstatt.label}</h2>
+          <h2 className="text-title font-bold">{werkstatt.label}</h2>
           <Zeilen zeilen={[werkstatt.street, `${werkstatt.postalCode} ${werkstatt.city}`]} />
         </>
       )}
 
       {ust && (
         <>
-          <h2>Umsatzsteuer-Identifikationsnummer</h2>
+          <h2 className="text-title font-bold">Umsatzsteuer-Identifikationsnummer</h2>
           <p>
             Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:{' '}
-            <span className="font-mono tabular-nums">{ust}</span>
+            <span className="tabular-nums">{ust}</span>
           </p>
         </>
       )}
 
       {register && (
         <>
-          <h2>Registereintrag</h2>
+          <h2 className="text-title font-bold">Registereintrag</h2>
           <p>
             Registergericht: {register.gericht}
             <br />
@@ -109,7 +109,7 @@ export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile;
 
       {(beruf || kammer) && (
         <>
-          <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+          <h2 className="text-title font-bold">Berufsbezeichnung und berufsrechtliche Regelungen</h2>
           <ul>
             {beruf && <li>Berufsbezeichnung: {beruf}</li>}
             {kammer && <li>Zuständige Kammer: {kammer}</li>}
@@ -127,25 +127,25 @@ export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile;
 
       {verantwortlich.length > 0 && (
         <>
-          <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+          <h2 className="text-title font-bold">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
           <Zeilen zeilen={verantwortlich} />
         </>
       )}
 
-      <h2>Verbraucherstreitbeilegung</h2>
+      <h2 className="text-title font-bold">Verbraucherstreitbeilegung</h2>
       <p>
         Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer
         Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).
       </p>
 
-      <h2>Haftung für Inhalte</h2>
+      <h2 className="text-title font-bold">Haftung für Inhalte</h2>
       <p>
         Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich.
         Wir bemühen uns, die Angaben aktuell und richtig zu halten, übernehmen aber keine Gewähr
         für ihre Vollständigkeit und Aktualität.
       </p>
 
-      <h2>Haftung für Links</h2>
+      <h2 className="text-title font-bold">Haftung für Links</h2>
       <p>
         Diese Website enthält Links zu Websites Dritter, auf deren Inhalte wir keinen Einfluss
         haben. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Zum Zeitpunkt der
@@ -153,7 +153,7 @@ export function ImpressumInhalt({ company, hinweis }: { company: CompanyProfile;
         entfernen wir den betreffenden Link umgehend.
       </p>
 
-      <h2>Urheberrecht</h2>
+      <h2 className="text-title font-bold">Urheberrecht</h2>
       <p>
         Texte, Grafiken und Fotos auf dieser Website unterliegen dem deutschen Urheberrecht.
         Vervielfältigung, Bearbeitung, Verbreitung und jede Verwertung außerhalb der Grenzen des

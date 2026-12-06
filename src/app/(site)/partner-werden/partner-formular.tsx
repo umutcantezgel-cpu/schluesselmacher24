@@ -549,7 +549,7 @@ export function PartnerFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
                 Schlüsselfräsmaschinen, Programmiergeräte und Diagnosegeräte, je mit Hersteller und Typ.
               </p>
               {data.geraete.map((geraet, index) => (
-                <div key={index} className="grid gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-12">
+                <div key={index} className="grid gap-4 rounded-karte bg-surface-muted p-5 sm:grid-cols-12 sm:p-6">
                   <Field label={`Gerät ${index + 1}: Art`} required className="sm:col-span-4">
                     {({ id, invalid }) => (
                       <Select id={id} invalid={invalid} value={geraet.art} onChange={(e) => geraetSetzen(index, { art: e.target.value as GeraeteArt | '' })}>
@@ -675,7 +675,7 @@ export function PartnerFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
               Vertragsschluss zur Prüfung.
             </Alert>
 
-            <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+            <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-feld border border-border bg-surface p-4">
               <input
                 type="checkbox"
                 checked={einwilligung}

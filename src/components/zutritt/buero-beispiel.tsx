@@ -8,6 +8,7 @@ import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { AussagenListe, Herkunft } from './aussagen';
 import { BerechtigungsTabelle, type BerechtigungsSchema } from './berechtigungen';
 import { TOR_HINWEIS, WANDLESER_AUSSAGEN, aussageVon } from './systeme';
+import { Zahlkreis } from '@/components/ui/zahlkreis';
 
 /*
  * Beispiel aus dem Briefing der Inhaberin (S. 11, Paket B28-OBJEKT-02): Büro mit Haustür, Garage mit zwei Toren und
@@ -72,13 +73,11 @@ const VERLUST_AUSSAGEN = [
   ...WANDLESER_AUSSAGEN.filter((a) => a.id === 'programmierung'),
 ];
 
-export function BueroBeispiel({ nummer, fotos }: { nummer: string; fotos?: Bildstellenfotos }) {
+export function BueroBeispiel({ fotos }: { fotos?: Bildstellenfotos }) {
   return (
     <Section id="beispiel-buero" tone="muted" labelledBy="beispiel-buero-titel">
       <SectionHeading
         id="beispiel-buero-titel"
-        nummer={nummer}
-        eyebrow="Beispiel"
         title="Büro mit Haustür, Garage und mehreren Räumen"
         lead="So wird aus einer Türliste ein Berechtigungsschema. Und so gehen Sie vor, wenn ein Transponder verloren geht."
       />
@@ -87,7 +86,7 @@ export function BueroBeispiel({ nummer, fotos }: { nummer: string; fotos?: Bilds
         {/* Schritt 1: Türen und Bauteile */}
         <li className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-5">
-            <p className="font-mono text-caption uppercase tracking-label text-area-strong">Schritt 1</p>
+            <p className="text-caption font-semibold text-foreground-muted">Schritt 1</p>
             <h3 className="mt-2 text-title-sm font-semibold text-foreground">Türen festlegen</h3>
             <p className="mt-2 text-small leading-relaxed text-foreground-muted">
               Zum Beispiel mit ixalo | SE oder ixalo | RFID: Zylinder an den Innentüren, an der Haustür ein Zylinder
@@ -114,7 +113,7 @@ export function BueroBeispiel({ nummer, fotos }: { nummer: string; fotos?: Bilds
 
         {/* Schritt 2: Berechtigungsschema */}
         <li>
-          <p className="font-mono text-caption uppercase tracking-label text-area-strong">Schritt 2</p>
+          <p className="text-caption font-semibold text-foreground-muted">Schritt 2</p>
           <h3 className="mt-2 text-title-sm font-semibold text-foreground">Berechtigungen vergeben</h3>
           <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
             Jede Gruppe bekommt nur die Türen, die sie braucht. Neue Mitarbeitende übernehmen die Rechte ihrer Gruppe.
@@ -129,14 +128,12 @@ export function BueroBeispiel({ nummer, fotos }: { nummer: string; fotos?: Bilds
         {/* Schritt 3: Transponderverlust als Abfolge */}
         <li className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-6">
-            <p className="font-mono text-caption uppercase tracking-label text-area-strong">Schritt 3</p>
+            <p className="text-caption font-semibold text-foreground-muted">Schritt 3</p>
             <h3 className="mt-2 text-title-sm font-semibold text-foreground">Ein Transponder geht verloren</h3>
             <ol className="mt-5 border-t border-border">
               {VERLUST.map((schritt, index) => (
-                <li key={schritt.titel} className="flex items-baseline gap-4 border-b border-border py-4">
-                  <span aria-hidden className="w-8 shrink-0 font-mono text-small font-semibold tabular-nums text-area-strong">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+                <li key={schritt.titel} className="flex items-start gap-4 border-b border-border py-4">
+                  <Zahlkreis n={index + 1} className="mt-0.5" />
                   <div className="min-w-0">
                     <p className="text-body font-semibold text-foreground">{schritt.titel}</p>
                     <p className="mt-1 text-small text-foreground-muted">{schritt.text}</p>
@@ -161,7 +158,7 @@ export function BueroBeispiel({ nummer, fotos }: { nummer: string; fotos?: Bilds
                 fotos,
               )}
             />
-            <p className="mt-6 font-mono text-caption uppercase tracking-label text-foreground-muted">Was der Hersteller dazu nennt</p>
+            <p className="mt-6 text-caption font-semibold text-foreground-muted">Was der Hersteller dazu nennt</p>
             <AussagenListe aussagen={VERLUST_AUSSAGEN} className="mt-3" />
           </div>
         </li>

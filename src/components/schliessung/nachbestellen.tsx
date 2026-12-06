@@ -1,7 +1,6 @@
 import { ButtonLink } from '@/components/ui/button';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
-import { IconSicherungskarte } from '@/components/visual/icons/sicherungskarte';
 import type { CodeLine } from '@/lib/types';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 
@@ -22,7 +21,6 @@ export function sicherungskartenLinie(lines: readonly CodeLine[]): CodeLine | un
 
 interface NachbestellenAbschnittProps {
   linie: CodeLine | undefined;
-  nummer: string;
   tone?: 'default' | 'muted';
 }
 
@@ -30,7 +28,7 @@ interface NachbestellenAbschnittProps {
  * Nachbestellweg für Schließungen mit Sicherungskarte (Leitfaden Kap. 09/10): weitere Schlüssel
  * nach Code, mit Foto der Karte. Texte aus der Codelinie und der Katalog-Option „Sicherungskarte“.
  */
-export function NachbestellenAbschnitt({ linie, nummer, tone = 'default' }: NachbestellenAbschnittProps) {
+export function NachbestellenAbschnitt({ linie, tone = 'default' }: NachbestellenAbschnittProps) {
   const punkte = [
     linie
       ? `Code der Schließung eingeben (${linie.codeFormatLabel}).`
@@ -45,8 +43,6 @@ export function NachbestellenAbschnitt({ linie, nummer, tone = 'default' }: Nach
         <div className="lg:col-span-5">
           <SectionHeading
             id="nachbestellen-titel"
-            nummer={nummer}
-            eyebrow="Nachbestellen"
             title="Schlüssel nachbestellen (mit Sicherungskarte)"
             lead={
               linie
@@ -56,9 +52,8 @@ export function NachbestellenAbschnitt({ linie, nummer, tone = 'default' }: Nach
           />
         </div>
         <div className="lg:col-span-7">
-          <div className="flex items-start gap-4 border-t border-border pt-6">
-            <IconSicherungskarte size={40} className="shrink-0 text-area-strong" />
-            <ul className="min-w-0 space-y-3">
+          <div className="border-t border-border pt-6">
+            <ul className="space-y-3">
               {punkte.map((punkt) => (
                 <li key={punkt} className="flex gap-3">
                   <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-accent" />

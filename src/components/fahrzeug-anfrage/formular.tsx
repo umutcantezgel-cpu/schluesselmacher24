@@ -78,11 +78,11 @@ function TelefonMitErreichbarkeit({ telefon, erreichbarkeit }: { telefon?: strin
       <p className="text-small text-foreground-muted">
         Rufen Sie uns an:{' '}
         {telefonHref ? (
-          <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
+          <a href={telefonHref} className="whitespace-nowrap font-semibold tabular-nums text-accent">
             {telefon}
           </a>
         ) : (
-          <span className="whitespace-nowrap font-mono tabular-nums">{telefon}</span>
+          <span className="whitespace-nowrap tabular-nums">{telefon}</span>
         )}
       </p>
       {erreichbarkeit && <ErreichbarkeitAnzeige angabe={erreichbarkeit} />}
@@ -109,7 +109,7 @@ function RueckrufZeile() {
  */
 function HilfeAmFahrzeug({ telefon, erreichbarkeit }: { telefon?: string; erreichbarkeit?: Erreichbarkeit }) {
   return (
-    <div data-block={HILFE_FAHRZEUG_KENNUNG} className="rounded-lg border border-border bg-surface-muted p-4">
+    <div data-block={HILFE_FAHRZEUG_KENNUNG} className="rounded-karte bg-surface-muted p-5 sm:p-6">
       <p className="text-body font-semibold text-foreground">Unsicher bei einer Angabe?</p>
       <p className="mt-1 max-w-measure text-small text-foreground-muted">Wir helfen Ihnen beim Suchen und Ausfüllen.</p>
       <TelefonMitErreichbarkeit telefon={telefon} erreichbarkeit={erreichbarkeit} />
@@ -123,7 +123,7 @@ function HilfeAmFahrzeug({ telefon, erreichbarkeit }: { telefon?: string; erreic
 /** Hilfe im Unterlagenschritt: Telefon und Erreichbarkeit, später weitermachen, Rückruf. */
 function HilfeBeiUnterlagen({ telefon, erreichbarkeit }: { telefon?: string; erreichbarkeit?: Erreichbarkeit }) {
   return (
-    <div className="rounded-lg border border-border bg-surface-muted p-4">
+    <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
       <p className="text-body font-semibold text-foreground">Unsicher, was Sie hochladen sollen?</p>
       <TelefonMitErreichbarkeit telefon={telefon} erreichbarkeit={erreichbarkeit} />
       <ul className="mt-3 max-w-measure space-y-2 text-small text-foreground-muted">
@@ -332,8 +332,8 @@ export function FahrzeugAnfrageFormular({ klasse, pflichtTabelle, telefon, errei
             </div>
           )}
           {mitListe && (
-            <div className="space-y-3 rounded-lg border border-border bg-surface p-4 sm:col-span-2">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Aus der Liste wählen</p>
+            <div className="space-y-3 rounded-karte bg-surface-muted p-5 sm:col-span-2 sm:p-6">
+              <p className="text-caption font-semibold text-foreground-muted">Aus der Liste wählen</p>
               <MarkeModellAuswahl
                 katalog={katalog.katalog}
                 status={katalog.status}

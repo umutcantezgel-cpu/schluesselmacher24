@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBildstellen, getPageContent, getRubrik, getServicePages, getSettings } from '@/lib/data';
-import { mitFoto } from '@/components/ui/bildstelle';
+import { fotoDerStelle, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
@@ -10,13 +10,12 @@ import { ButtonLink } from '@/components/ui/button';
 import { Bildkarte } from '@/components/ui/bildkarte';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Wischleiste } from '@/components/ui/wischleiste';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { gegenrichtung } from '@/components/seo/verweise';
-import { TUER_SCHUTZ_AUSSCHNITT } from '@/components/visual/generators/tuer-schutz';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
@@ -184,8 +183,8 @@ export default async function SicherheitstechnikPage() {
         {/* Hauseingang als Blickfang, daneben der Ablauf als Schriftfeld */}
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
-            <ImagePlaceholder
-              slot={mitFoto(
+            <Bildrahmen
+              foto={fotoDerStelle(mitFoto(
                 {
                   stelle: 'sicherheitstechnik-hauseingang',
                   motif: 'Objektfoto: Hauseingang mit Außenkamera, Türkontakt und Sicherheitsbeschlag',
@@ -194,8 +193,9 @@ export default async function SicherheitstechnikPage() {
                   visual: { generator: 'tuer-schutz', params: {} },
                 },
                 fotos,
-              )}
-              ausschnitt={TUER_SCHUTZ_AUSSCHNITT}
+              ))}
+              ratio="4/3"
+              sizes="(min-width: 1024px) 709px, 100vw"
             />
           </div>
 

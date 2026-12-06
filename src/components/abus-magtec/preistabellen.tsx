@@ -13,13 +13,13 @@ import { ausfuehrungsName, stueckpreisCents } from '@/lib/zylindersystem/kern';
 const BETRAG = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const euro = (cents: number | null) => (cents === null ? '–' : BETRAG.format(cents / 100));
 
-const KOPF = 'px-3 py-2 font-mono text-caption uppercase tracking-label text-foreground-muted';
-const ZELLE = 'px-3 py-2 text-right font-mono text-small tabular-nums text-foreground';
+const KOPF = 'px-3 py-2 text-left text-caption font-semibold text-foreground-muted';
+const ZELLE = 'px-3 py-2 text-right text-small font-semibold tabular-nums text-foreground';
 
 function Rahmen({ titel, children }: { titel: string; children: ReactNode }) {
   return (
     // Eigenes Scrollfeld für schmale Bildschirme; per Tastatur erreichbar und benannt.
-    <div role="region" aria-label={titel} tabIndex={0} className="mt-3 overflow-x-auto rounded-lg border border-border bg-surface">
+    <div role="region" aria-label={titel} tabIndex={0} className="mt-3 overflow-x-auto rounded-karte bg-surface-muted p-2 sm:p-3">
       {children}
     </div>
   );
@@ -39,7 +39,7 @@ export function MagtecPreistabellen({ daten }: { daten: AbusMagtecDaten }) {
               <table className="w-full min-w-[40rem] border-collapse text-left">
                 <caption className="sr-only">{`${titel}. Zeilen: Außenmaß, Spalten: Innenmaß${a.bauform === 'knaufzylinder' ? ' (Knaufseite)' : ''}, je in Millimetern.`}</caption>
                 <thead>
-                  <tr className="border-b border-border bg-surface-muted">
+                  <tr className="border-b border-border">
                     <th scope="col" className={KOPF}>
                       Außen / Innen
                     </th>
@@ -53,7 +53,7 @@ export function MagtecPreistabellen({ daten }: { daten: AbusMagtecDaten }) {
                 <tbody className="divide-y divide-border">
                   {a.aussenMm.map((aussen) => (
                     <tr key={aussen}>
-                      <th scope="row" className={`${KOPF} bg-surface-muted`}>
+                      <th scope="row" className={KOPF}>
                         {aussen}
                       </th>
                       {(a.innenMm ?? []).map((innen) => (
@@ -80,17 +80,17 @@ export function MagtecPreistabellen({ daten }: { daten: AbusMagtecDaten }) {
                 <caption className="sr-only">{`${titel}, je Länge der Schlüsselseite${fest === undefined ? '' : ` (die andere Seite fest ${fest} mm)`}.`}</caption>
                 <tbody className="divide-y divide-border">
                   <tr>
-                    <th scope="row" className={`${KOPF} bg-surface-muted`}>
+                    <th scope="row" className={KOPF}>
                       {fest === undefined ? 'Schlüsselseite' : 'Außen / Innen'}
                     </th>
                     {a.aussenMm.map((aussen) => (
-                      <td key={aussen} className={`${ZELLE} text-foreground-muted`}>
+                      <td key={aussen} className={`${ZELLE} font-mono font-normal text-foreground-muted`}>
                         {fest === undefined ? aussen : `${aussen}/${fest}`}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <th scope="row" className={`${KOPF} bg-surface-muted`}>
+                    <th scope="row" className={KOPF}>
                       Preis
                     </th>
                     {a.aussenMm.map((aussen) => (

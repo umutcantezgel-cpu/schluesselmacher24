@@ -45,7 +45,6 @@ export default async function EScooterPage() {
   const ablauf = (
     <RubrikAblaufAbschnitt
       rubrik={await getRubrik('e-scooter')}
-      nummer={String(ABSCHNITTE.length + 1).padStart(2, '0')}
       titel="So läuft Ihre Anfrage ab"
     />
   );

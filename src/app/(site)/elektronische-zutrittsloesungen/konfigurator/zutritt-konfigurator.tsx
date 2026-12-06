@@ -190,7 +190,7 @@ function Auswahl({
 }) {
   return (
     <fieldset>
-      <legend className={sichtbar ? 'mb-3 text-small font-bold text-foreground' : 'sr-only'}>{frage}</legend>
+      <legend className={sichtbar ? 'mb-3 text-small font-semibold text-foreground' : 'sr-only'}>{frage}</legend>
       {hinweis && <p className="-mt-1 mb-3 text-small text-foreground-muted">{hinweis}</p>}
       <div className={spalten ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3'}>
         {choices.map((choice) => (
@@ -427,7 +427,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
           </div>
 
           <fieldset>
-            <legend className="mb-3 flex items-center gap-2 text-small font-bold text-foreground">
+            <legend className="mb-3 flex items-center gap-2 text-small font-semibold text-foreground">
               Wie viele Türen sollen elektronisch werden?
             </legend>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -446,7 +446,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
           </fieldset>
 
           <fieldset>
-            <legend className="mb-3 text-small font-bold text-foreground">
+            <legend className="mb-3 text-small font-semibold text-foreground">
               Wie viele Personen sollen eine Berechtigung erhalten?
             </legend>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -481,7 +481,7 @@ export function ZutrittKonfigurator({ hilfe, retention, vorbelegung }: ZutrittKo
           </Field>
 
           <fieldset>
-            <legend className="mb-3 text-small font-bold text-foreground">
+            <legend className="mb-3 text-small font-semibold text-foreground">
               Sollen später Türen oder Nutzer hinzukommen?
             </legend>
             <div className="grid gap-3 sm:grid-cols-2">

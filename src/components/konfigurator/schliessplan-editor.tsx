@@ -112,12 +112,12 @@ export function TuerenListe({ plan, katalog, onChange }: EditorProps) {
           const mitSchutz = tuer.optionen?.includes(SCHUTZ_OPTION_ID) ?? false;
           return (
             <li key={tuer.id}>
-              <fieldset className="rounded-lg border border-border bg-surface p-4 sm:p-5">
+              <fieldset className="rounded-karte bg-surface-muted p-5 sm:p-6">
                 <legend className="sr-only">
                   Tür {index + 1}: {tuer.bezeichnung || 'ohne Bezeichnung'}
                 </legend>
                 <div className="flex items-center justify-between gap-3">
-                  <p aria-hidden className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <p aria-hidden className="text-caption font-semibold text-foreground-muted">
                     Tür {nr2(index + 1)}
                   </p>
                   <div className="flex flex-wrap justify-end gap-1">
@@ -289,12 +289,12 @@ export function SchluesselMatrix({ plan, onChange }: Omit<EditorProps, 'katalog'
           const alle = plan.tueren.length > 0 && plan.tueren.every((t) => darf(s.id, t.id));
           return (
             <li key={s.id}>
-              <fieldset className="rounded-lg border border-border bg-surface p-4 sm:p-5">
+              <fieldset className="rounded-karte bg-surface-muted p-5 sm:p-6">
                 <legend className="sr-only">
                   Schlüssel {index + 1}: {s.bezeichnung || 'ohne Bezeichnung'}
                 </legend>
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <p className="text-caption font-semibold text-foreground-muted">
                     <span aria-hidden>Schlüssel {nr2(index + 1)} · </span>
                     {EBENE_TEXT[ebene(plan, s.id)]}
                   </p>
@@ -354,7 +354,7 @@ export function SchluesselMatrix({ plan, onChange }: Omit<EditorProps, 'katalog'
                 {/* Mobil: die Türen dieses Schlüssels als Liste; ab 768 px steht die Matrix darunter */}
                 <fieldset className="mt-4 md:hidden">
                   <legend className="text-small font-semibold text-foreground">Dieser Schlüssel schließt</legend>
-                  <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
+                  <ul className="mt-2 divide-y divide-border rounded-feld bg-surface">
                     <li>
                       <label className="flex min-h-touch cursor-pointer items-center gap-3 px-3">
                         <input
@@ -396,7 +396,7 @@ export function SchluesselMatrix({ plan, onChange }: Omit<EditorProps, 'katalog'
         <div className="hidden md:block">
           <h3 className="text-title-sm font-bold text-foreground">Schließmatrix</h3>
           <p className="mt-1 max-w-measure text-small text-foreground-muted">Ein Haken heißt: Dieser Schlüssel schließt diese Tür.</p>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+          <div className="mt-4 overflow-x-auto rounded-feld border border-border">
             <table className="w-full border-collapse text-small">
               <caption className="sr-only">Schließmatrix: welcher Schlüssel welche Tür schließt</caption>
               <thead>
@@ -416,7 +416,7 @@ export function SchluesselMatrix({ plan, onChange }: Omit<EditorProps, 'katalog'
                   <tr key={s.id} className="border-t border-border">
                     <th scope="row" className="sticky left-0 bg-surface px-3 py-1 text-left font-semibold text-foreground">
                       {s.bezeichnung || 'Schlüssel'}
-                      <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">× {s.anzahl}</span>
+                      <span className="block text-caption font-normal tabular-nums text-foreground-muted">× {s.anzahl}</span>
                     </th>
                     {plan.tueren.map((t) => (
                       <td key={t.id} className="px-2 py-1 text-center">
@@ -489,23 +489,23 @@ export function PlanSumme({ plan, katalog, extraIds = [] }: { plan: Schliessplan
   const preis = preisFuerPlan(plan, katalog, extraIds);
   const schluessel = plan.schluessel.reduce((n, s) => n + s.anzahl, 0);
   return (
-    <div className="rounded-lg border border-border bg-surface p-4">
+    <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
       <dl className="grid grid-cols-2 gap-3">
         <div>
-          <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Türen</dt>
-          <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{plan.tueren.length}</dd>
+          <dt className="text-caption font-semibold text-foreground-muted">Türen</dt>
+          <dd className="text-title-sm font-semibold tabular-nums text-foreground">{plan.tueren.length}</dd>
         </div>
         <div>
-          <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Schlüssel</dt>
-          <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{schluessel}</dd>
+          <dt className="text-caption font-semibold text-foreground-muted">Schlüssel</dt>
+          <dd className="text-title-sm font-semibold tabular-nums text-foreground">{schluessel}</dd>
         </div>
         <div className="col-span-2 border-t border-border pt-3">
-          <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+          <dt className="text-caption font-semibold text-foreground-muted">
             {preis.art === 'preis' ? 'Gesamtpreis' : 'Preis'}
           </dt>
           <dd className="text-title-sm font-semibold text-foreground">
             {preis.art === 'preis' ? (
-              <span className="font-mono tabular-nums">{formatCents(preis.aufstellung.totalCents)}</span>
+              <span className="font-semibold tabular-nums">{formatCents(preis.aufstellung.totalCents)}</span>
             ) : preis.art === 'angebot' ? (
               'mit dem Angebot'
             ) : (
