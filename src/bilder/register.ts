@@ -37,12 +37,15 @@ import bildK20 from './kategorien/sm24-k20-zylinder-knauf.webp';
 import bildK21 from './kategorien/sm24-k21-zylinder-halb.webp';
 import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
+import bildL04 from './leistungen/sm24-l04-autoschluessel-funkschluessel.webp';
 import bildL11 from './leistungen/sm24-l11-autoschluessel-schluesselverlust.webp';
 import bildL12 from './leistungen/sm24-l12-autoschluessel-smart-key.webp';
+import bildL13 from './leistungen/sm24-l13-autoschluessel-notschluessel.webp';
 import bildL15 from './leistungen/sm24-l15-vorlage-transponder.webp';
 import bildL18 from './leistungen/sm24-l18-kopf-schluessel-einschicken.webp';
 import bildL19 from './leistungen/sm24-l19-kopf-gleichschliessende-zylinder.webp';
 import bildL21 from './leistungen/sm24-l21-zutritt-zylinder-transponder.webp';
+import bildL22 from './leistungen/sm24-l22-zutritt-hotelflur.webp';
 import bildL23 from './leistungen/sm24-l23-zutritt-rezeption.webp';
 import bildL25 from './leistungen/sm24-l25-zutritt-verwaltung.webp';
 import bildL28 from './leistungen/sm24-l28-sicherheitstechnik-hauseingang.webp';
@@ -52,19 +55,25 @@ import bildL34 from './leistungen/sm24-l34-tuer-zusatzschloss.webp';
 import bildL35 from './leistungen/sm24-l35-tuer-tuerschliesser.webp';
 import bildL37 from './leistungen/sm24-l37-tuer-reparatur.webp';
 import bildL38 from './leistungen/sm24-l38-tuer-beratung.webp';
+import bildL39 from './leistungen/sm24-l39-tuer-montage.webp';
 import bildL40 from './leistungen/sm24-l40-sicherheit-video.webp';
 import bildL41 from './leistungen/sm24-l41-sicherheit-alarm.webp';
+import bildL42 from './leistungen/sm24-l42-sicherheit-aussenhaut.webp';
 import bildL44 from './leistungen/sm24-l44-sicherheit-smart.webp';
 import bildL45 from './leistungen/sm24-l45-sicherheit-paniktaster.webp';
 import bildL46 from './leistungen/sm24-l46-sicherheit-konzept.webp';
+import bildL48 from './leistungen/sm24-l48-kopf-roller.webp';
 import bildL49 from './leistungen/sm24-l49-kopf-e-scooter.webp';
+import bildL50 from './leistungen/sm24-l50-kopf-seniorenmobil.webp';
 import bildL54 from './leistungen/sm24-l54-kopf-marken.webp';
 import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
 import bildR02 from './ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp';
 import bildR08 from './ratgeber/sm24-r08-ratgeber-mechanisch-elektronisch.webp';
 import bildR11 from './ratgeber/sm24-r11-tutorial-fahrzeugschein.webp';
 import bildR12 from './ratgeber/sm24-r12-tutorial-schluessel-nach-code.webp';
+import bildR15 from './ratgeber/sm24-r15-tutorial-not-gefahrenfunktion.webp';
 import bildR17 from './ratgeber/sm24-r17-tutorial-hs-ghs.webp';
+import bildR18 from './ratgeber/sm24-r18-tutorial-gehaeuseumbau.webp';
 
 /* ==========================================================================
    Bildregister des Fusionslaufs (F5).
@@ -439,6 +448,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Geöffneter Kopf eines Autoschlüssels mit sichtbarem Transponder in Nahaufnahme',
     symbolbild: false,
   },
+  L04: {
+    id: 'L04',
+    datei: bildL04,
+    pfad: 'src/bilder/leistungen/sm24-l04-autoschluessel-funkschluessel.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Geöffneter Funkschlüssel mit Platine und Knopfzelle auf einer Reparaturmatte',
+    symbolbild: false,
+  },
   L11: {
     id: 'L11',
     datei: bildL11,
@@ -455,6 +473,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Smart Key neben einem Diagnosegerät auf dem Fahrzeugsitz beim Anlernen',
+    symbolbild: false,
+  },
+  L13: {
+    id: 'L13',
+    datei: bildL13,
+    pfad: 'src/bilder/leistungen/sm24-l13-autoschluessel-notschluessel.webp',
+    breite: 1920,
+    hoehe: 1280,
+    alt: 'Smart Key mit herausgezogenem Notschlüssel in Nahaufnahme',
     symbolbild: false,
   },
   L15: {
@@ -491,6 +518,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Digitaler Knaufzylinder und Transponder neben einem ausgebauten mechanischen Profilzylinder',
+    symbolbild: false,
+  },
+  L22: {
+    id: 'L22',
+    datei: bildL22,
+    pfad: 'src/bilder/leistungen/sm24-l22-zutritt-hotelflur.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Heller Hotelflur mit Zimmertüren und elektronischen Türbeschlägen, ohne Personen',
     symbolbild: false,
   },
   L23: {
@@ -574,6 +610,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Hand misst mit einem Zollstock den Falz einer weißen Türzarge neben dem Schließblech',
     symbolbild: false,
   },
+  L39: {
+    id: 'L39',
+    datei: bildL39,
+    pfad: 'src/bilder/leistungen/sm24-l39-tuer-montage.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Akkuschrauber auf einem Tritt neben einer halb geöffneten Tür mit neu montiertem Türdrücker',
+    symbolbild: false,
+  },
   L40: {
     id: 'L40',
     datei: bildL40,
@@ -590,6 +635,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Bedienteil einer Alarmanlage an einer hellen Flurwand',
+    symbolbild: false,
+  },
+  L42: {
+    id: 'L42',
+    datei: bildL42,
+    pfad: 'src/bilder/leistungen/sm24-l42-sicherheit-aussenhaut.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Abschließbarer Fenstergriff und Pilzkopfzapfen am Flügel eines leicht geöffneten Fensters',
     symbolbild: false,
   },
   L44: {
@@ -619,6 +673,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Hauseingang mit Kamera, Bewegungsmelder und Wegeleuchten bei Tageslicht',
     symbolbild: false,
   },
+  L48: {
+    id: 'L48',
+    datei: bildL48,
+    pfad: 'src/bilder/leistungen/sm24-l48-kopf-roller.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Schlüssel steckt im Zündschloss eines Motorrollers',
+    symbolbild: false,
+  },
   L49: {
     id: 'L49',
     datei: bildL49,
@@ -626,6 +689,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1080,
     alt: 'Schlüssel steckt im Schloss am Lenkrohr eines E-Scooters',
+    symbolbild: false,
+  },
+  L50: {
+    id: 'L50',
+    datei: bildL50,
+    pfad: 'src/bilder/leistungen/sm24-l50-kopf-seniorenmobil.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Bedienpult eines Seniorenmobils mit steckendem Zündschlüssel',
     symbolbild: false,
   },
   L54: {
@@ -682,6 +754,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Spindschloss mit steckendem Codeschlüssel und Zweitschlüssel',
     symbolbild: false,
   },
+  R15: {
+    id: 'R15',
+    datei: bildR15,
+    pfad: 'src/bilder/ratgeber/sm24-r15-tutorial-not-gefahrenfunktion.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Doppelzylinder mit je einem steckenden Schlüssel auf beiden Seiten',
+    symbolbild: false,
+  },
   R17: {
     id: 'R17',
     datei: bildR17,
@@ -689,6 +770,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1600,
     hoehe: 1000,
     alt: 'Schlüsselbund mit einem hervorgehobenen Schlüssel mit schwarzer Kappe',
+    symbolbild: false,
+  },
+  R18: {
+    id: 'R18',
+    datei: bildR18,
+    pfad: 'src/bilder/ratgeber/sm24-r18-tutorial-gehaeuseumbau.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Altes Klappschlüsselgehäuse mit Elektronik neben einem neuen leeren Gehäuse',
     symbolbild: false,
   },
 };

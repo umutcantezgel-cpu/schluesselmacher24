@@ -178,6 +178,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `14:K03:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K03-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: a (nach Bildinhalt, nicht protokolliert)
 
+## K06 · Klappschlüssel im Wunschgehäuse
+
+- Motiv: Klappschlüssel im Wunschgehäuse
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k06-kategorie-customizing.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `14:K06:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K06-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
 ## K07 · Drei gleichschließende Zylinder
 
 - Motiv: Drei gleichschließende Zylinder
@@ -282,6 +291,60 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `14:K21:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K21-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L01 · Drei Autoschlüsselarten nebeneinander
+
+- Motiv: Drei Autoschlüsselarten nebeneinander
+- Format: erzeugt 4:3 (2400x1792 px), Soll 3:2, Master `src/bilder/leistungen/sm24-l01-autoschluessel-schluesselarten.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L01:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L01-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
+## L02 · Geöffnetes Gehäuse mit Transponder
+
+- Motiv: Geöffnetes Gehäuse mit Transponder
+- Format: erzeugt 4:3 (2400x1792 px), Soll 3:2, Master `src/bilder/leistungen/sm24-l02-autoschluessel-transponder.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L02:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L02-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
+## L04 · Geöffneter Funkschlüssel auf Reparaturmatte
+
+- Motiv: Geöffneter Funkschlüssel auf Reparaturmatte
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l04-autoschluessel-funkschluessel.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L04:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L04-S-a.txt` oder `15:L04:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L04-S-b.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Tastensatz, Realsatz, Variationssatz)
+- Variante: a oder b (Protokoll L04a-v1 oder L04b-v2, nach Bildinhalt nicht eindeutig)
+- Eingelesen: F5c (A-103)
+
+## L11 · Neuer Autoschlüssel bei Schlüsselverlust
+
+- Motiv: Neuer Autoschlüssel bei Schlüsselverlust
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l11-autoschluessel-schluesselverlust.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L11:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L11-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
+## L12 · Smart Key beim Anlernen
+
+- Motiv: Smart Key beim Anlernen
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l12-autoschluessel-smart-key.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L12:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L12-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
+## L13 · Smart Key mit Notschlüssel
+
+- Motiv: Smart Key mit Notschlüssel
+- Format: erzeugt 4:3 (2400x1792 px), Soll 3:2, Master `src/bilder/leistungen/sm24-l13-autoschluessel-notschluessel.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L13:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L13-S-b.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Tastensatz, Realsatz, Variationssatz)
+- Variante: b (Protokoll L13b-v3, nach Bildinhalt)
+- Eingelesen: F5c (A-103)
+
 ## L15 · Fahrzeugschlüssel mit geöffnetem Transponderkopf
 
 - Motiv: Fahrzeugschlüssel mit geöffnetem Transponderkopf
@@ -306,6 +369,24 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L19:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L19-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L21 · Digitaler und mechanischer Zylinder
+
+- Motiv: Digitaler und mechanischer Zylinder
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l21-zutritt-zylinder-transponder.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L21:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L21-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
+## L22 · Hotelflur mit elektronischen Beschlägen
+
+- Motiv: Hotelflur mit elektronischen Beschlägen
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l22-zutritt-hotelflur.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L22:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L22-S-a.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Realsatz)
+- Variante: a (Protokoll L22a)
+- Eingelesen: F5c (A-103)
+
 ## L23 · Hotelrezeption mit Kartenausgabe
 
 - Motiv: Hotelrezeption mit Kartenausgabe
@@ -321,6 +402,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:L25:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L25-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## L28 · Hauseingang mit Sicherheitstechnik
+
+- Motiv: Hauseingang mit Sicherheitstechnik
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l28-sicherheitstechnik-hauseingang.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L28:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L28-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
 
 ## L30 · Profil- und Spezialzylinder auf der Werkbank
 
@@ -346,6 +436,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L34:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L34-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L35 · Obentürschließer mit Gleitschiene
+
+- Motiv: Obentürschließer mit Gleitschiene
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l35-tuer-tuerschliesser.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L35:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L35-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
 ## L37 · Ausgebautes Einsteckschloss mit Werkzeug
 
 - Motiv: Ausgebautes Einsteckschloss mit Werkzeug
@@ -362,6 +461,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L38:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L38-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L39 · Akkuschrauber neben neu montiertem Beschlag
+
+- Motiv: Akkuschrauber neben neu montiertem Beschlag
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l39-tuer-montage.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L39:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L39-S-b.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: b (Protokoll L39b)
+- Eingelesen: F5c (A-103)
+
 ## L40 · Außenkamera an der Hausfassade
 
 - Motiv: Außenkamera an der Hausfassade
@@ -369,6 +477,24 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:L40:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L40-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## L41 · Alarm-Bedienteil im Flur
+
+- Motiv: Alarm-Bedienteil im Flur
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l41-sicherheit-alarm.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L41:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L41-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
+## L42 · Abschließbarer Fenstergriff und Pilzkopfverriegelung
+
+- Motiv: Abschließbarer Fenstergriff und Pilzkopfverriegelung
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l42-sicherheit-aussenhaut.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L42:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L42-S-b.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: b (Protokoll L42b)
+- Eingelesen: F5c (A-103)
 
 ## L44 · Smartphone mit Sicherheitsanwendung im Eingangsbereich
 
@@ -378,6 +504,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L44:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L44-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L45 · Paniktaster an der Wand
+
+- Motiv: Paniktaster an der Wand
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l45-sicherheit-paniktaster.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L45:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L45-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
+
 ## L46 · Hauseingang mit Kamera, Melder und Wegeleuchten
 
 - Motiv: Hauseingang mit Kamera, Melder und Wegeleuchten
@@ -386,6 +521,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L46:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L46-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L48 · Rollerschlüssel im Zündschloss
+
+- Motiv: Rollerschlüssel im Zündschloss
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/leistungen/sm24-l48-kopf-roller.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L48:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L48-S-a.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Frässatz, Realsatz)
+- Variante: a (Protokoll L48a)
+- Eingelesen: F5c (A-103)
+
 ## L49 · E-Scooter-Lenker mit Schloss und Schlüssel
 
 - Motiv: E-Scooter-Lenker mit Schloss und Schlüssel
@@ -393,6 +537,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:L49:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L49-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## L50 · Bedienpult eines Seniorenmobils
+
+- Motiv: Bedienpult eines Seniorenmobils
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/leistungen/sm24-l50-kopf-seniorenmobil.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L50:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L50-S-a.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Tastensatz, Frässatz, Realsatz, Variationssatz)
+- Variante: a (Protokoll L50a-v1, Korrekturrunde)
+- Eingelesen: F5c (A-103)
 
 ## L54 · Hand mit Schlüssel vor der Rohlingswand
 
@@ -409,6 +562,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:R01:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R01-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## R02 · Mechanischer Schlüssel und geöffneter Funkschlüssel
+
+- Motiv: Mechanischer Schlüssel und geöffneter Funkschlüssel
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R02:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R02-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
+- Variante: nicht protokolliert
+- Eingelesen: F5b (A-096)
 
 ## R08 · Mechanischer und digitaler Zylinder
 
@@ -434,6 +596,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:R12:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R12-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## R15 · Doppelzylinder mit zwei steckenden Schlüsseln
+
+- Motiv: Doppelzylinder mit zwei steckenden Schlüsseln
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r15-tutorial-not-gefahrenfunktion.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R15:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R15-S-a.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Frässatz, Realsatz)
+- Variante: a (Protokoll R15a)
+- Eingelesen: F5c (A-103)
+
 ## R17 · Schlüsselbund mit hervorgehobenem Schlüssel
 
 - Motiv: Schlüsselbund mit hervorgehobenem Schlüssel
@@ -441,3 +612,12 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:R17:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R17-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## R18 · Altes und neues Klappschlüsselgehäuse
+
+- Motiv: Altes und neues Klappschlüsselgehäuse
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r18-tutorial-gehaeuseumbau.webp`
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R18:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R18-S-a.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Frässatz, Realsatz)
+- Variante: a (Protokoll R18a)
+- Eingelesen: F5c (A-103)
