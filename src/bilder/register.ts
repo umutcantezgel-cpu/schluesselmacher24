@@ -21,6 +21,7 @@ import bildH03 from './hero/sm24-h03-hero-schluessel-stillleben.webp';
 import bildK01 from './kategorien/sm24-k01-kategorie-schluessel-nach-code.webp';
 import bildK02 from './kategorien/sm24-k02-kategorie-schluessel-nach-vorlage.webp';
 import bildK03 from './kategorien/sm24-k03-kategorie-autoschluessel.webp';
+import bildK06 from './kategorien/sm24-k06-kategorie-customizing.webp';
 import bildK07 from './kategorien/sm24-k07-kategorie-gleichschliessende-zylinder.webp';
 import bildK08 from './kategorien/sm24-k08-kategorie-schliessanlagen.webp';
 import bildK09 from './kategorien/sm24-k09-kategorie-zutritt.webp';
@@ -34,22 +35,36 @@ import bildK18 from './kategorien/sm24-k18-schluesselart-keyless.webp';
 import bildK19 from './kategorien/sm24-k19-zylinder-doppel.webp';
 import bildK20 from './kategorien/sm24-k20-zylinder-knauf.webp';
 import bildK21 from './kategorien/sm24-k21-zylinder-halb.webp';
+import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
+import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
+import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
+import bildL04 from './leistungen/sm24-l04-autoschluessel-funkschluessel.webp';
+import bildL11 from './leistungen/sm24-l11-autoschluessel-schluesselverlust.webp';
+import bildL12 from './leistungen/sm24-l12-autoschluessel-smart-key.webp';
 import bildL15 from './leistungen/sm24-l15-vorlage-transponder.webp';
 import bildL18 from './leistungen/sm24-l18-kopf-schluessel-einschicken.webp';
 import bildL19 from './leistungen/sm24-l19-kopf-gleichschliessende-zylinder.webp';
+import bildL21 from './leistungen/sm24-l21-zutritt-zylinder-transponder.webp';
 import bildL23 from './leistungen/sm24-l23-zutritt-rezeption.webp';
 import bildL25 from './leistungen/sm24-l25-zutritt-verwaltung.webp';
+import bildL28 from './leistungen/sm24-l28-sicherheitstechnik-hauseingang.webp';
 import bildL30 from './leistungen/sm24-l30-tuer-profilzylinder.webp';
 import bildL31 from './leistungen/sm24-l31-tuer-einsteckschloss.webp';
 import bildL34 from './leistungen/sm24-l34-tuer-zusatzschloss.webp';
+import bildL35 from './leistungen/sm24-l35-tuer-tuerschliesser.webp';
 import bildL37 from './leistungen/sm24-l37-tuer-reparatur.webp';
 import bildL38 from './leistungen/sm24-l38-tuer-beratung.webp';
 import bildL40 from './leistungen/sm24-l40-sicherheit-video.webp';
+import bildL41 from './leistungen/sm24-l41-sicherheit-alarm.webp';
 import bildL44 from './leistungen/sm24-l44-sicherheit-smart.webp';
+import bildL45 from './leistungen/sm24-l45-sicherheit-paniktaster.webp';
 import bildL46 from './leistungen/sm24-l46-sicherheit-konzept.webp';
 import bildL49 from './leistungen/sm24-l49-kopf-e-scooter.webp';
+import bildL50 from './leistungen/sm24-l50-kopf-seniorenmobil.webp';
 import bildL54 from './leistungen/sm24-l54-kopf-marken.webp';
 import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
+import bildR02 from './ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp';
+import bildR04 from './ratgeber/sm24-r04-ratgeber-schliessanlage.webp';
 import bildR08 from './ratgeber/sm24-r08-ratgeber-mechanisch-elektronisch.webp';
 import bildR11 from './ratgeber/sm24-r11-tutorial-fahrzeugschein.webp';
 import bildR12 from './ratgeber/sm24-r12-tutorial-schluessel-nach-code.webp';
@@ -284,6 +299,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Klapp-Funkschlüssel und Smart Key nebeneinander',
     symbolbild: true,
   },
+  K06: {
+    id: 'K06',
+    datei: bildK06,
+    pfad: 'src/bilder/kategorien/sm24-k06-kategorie-customizing.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Klappschlüssel in mattschwarzem Gehäuse mit roter Zierleiste',
+    symbolbild: true,
+  },
   K07: {
     id: 'K07',
     datei: bildK07,
@@ -401,6 +425,60 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Halbzylinder in exakter Seitenansicht, vernickelt, ohne Prägung',
     symbolbild: true,
   },
+  L01: {
+    id: 'L01',
+    datei: bildL01,
+    pfad: 'src/bilder/leistungen/sm24-l01-autoschluessel-schluesselarten.webp',
+    breite: 1920,
+    hoehe: 1280,
+    alt: 'Mechanischer Autoschlüssel, Klapp-Funkschlüssel und Smart Key nebeneinander auf einer hellen Steinfläche',
+    symbolbild: false,
+  },
+  L02: {
+    id: 'L02',
+    datei: bildL02,
+    pfad: 'src/bilder/leistungen/sm24-l02-autoschluessel-transponder.webp',
+    breite: 1920,
+    hoehe: 1280,
+    alt: 'Geöffneter Kopf eines Autoschlüssels mit sichtbarem Transponder in Nahaufnahme',
+    symbolbild: false,
+  },
+  L03: {
+    id: 'L03',
+    datei: bildL03,
+    pfad: 'src/bilder/leistungen/sm24-l03-autoschluessel-rohlinge.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Sortierte Rohlinge für Autoschlüssel in einem Wandregal ohne Beschriftung',
+    symbolbild: false,
+  },
+  L04: {
+    id: 'L04',
+    datei: bildL04,
+    pfad: 'src/bilder/leistungen/sm24-l04-autoschluessel-funkschluessel.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Geöffneter Funkschlüssel mit Platine und Knopfzelle auf einer Reparaturmatte',
+    symbolbild: false,
+  },
+  L11: {
+    id: 'L11',
+    datei: bildL11,
+    pfad: 'src/bilder/leistungen/sm24-l11-autoschluessel-schluesselverlust.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Neuer Autoschlüssel auf einer Werkbank neben einem gefalteten Formular ohne lesbaren Inhalt',
+    symbolbild: false,
+  },
+  L12: {
+    id: 'L12',
+    datei: bildL12,
+    pfad: 'src/bilder/leistungen/sm24-l12-autoschluessel-smart-key.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Smart Key neben einem Diagnosegerät auf dem Fahrzeugsitz beim Anlernen',
+    symbolbild: false,
+  },
   L15: {
     id: 'L15',
     datei: bildL15,
@@ -428,6 +506,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Satz aus vier gleichschließenden Profilzylindern mit identischen Schlüsseln auf einer Werkbank',
     symbolbild: false,
   },
+  L21: {
+    id: 'L21',
+    datei: bildL21,
+    pfad: 'src/bilder/leistungen/sm24-l21-zutritt-zylinder-transponder.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Digitaler Knaufzylinder und Transponder neben einem ausgebauten mechanischen Profilzylinder',
+    symbolbild: false,
+  },
   L23: {
     id: 'L23',
     datei: bildL23,
@@ -444,6 +531,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Glastür zu einem Bürobereich in einem Verwaltungsgebäude, daneben ein Wandleser, ohne Personen',
+    symbolbild: false,
+  },
+  L28: {
+    id: 'L28',
+    datei: bildL28,
+    pfad: 'src/bilder/leistungen/sm24-l28-sicherheitstechnik-hauseingang.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Moderner Hauseingang mit Außenkamera, Türkontakt und Schutzbeschlag, ohne Personen',
     symbolbild: false,
   },
   L30: {
@@ -473,6 +569,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Türzusatzschloss mit Drehknauf innen an einer weißen Wohnungstür',
     symbolbild: false,
   },
+  L35: {
+    id: 'L35',
+    datei: bildL35,
+    pfad: 'src/bilder/leistungen/sm24-l35-tuer-tuerschliesser.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Obentürschließer mit Gleitschiene an einer halb geöffneten weißen Tür',
+    symbolbild: false,
+  },
   L37: {
     id: 'L37',
     datei: bildL37,
@@ -500,6 +605,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Weiße Außenkamera an einer hellen Hausfassade unter dem Dachüberstand',
     symbolbild: false,
   },
+  L41: {
+    id: 'L41',
+    datei: bildL41,
+    pfad: 'src/bilder/leistungen/sm24-l41-sicherheit-alarm.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Bedienteil einer Alarmanlage an einer hellen Flurwand',
+    symbolbild: false,
+  },
   L44: {
     id: 'L44',
     datei: bildL44,
@@ -507,6 +621,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Smartphone mit einer Sicherheitsanwendung auf einer Konsole im Eingangsbereich',
+    symbolbild: false,
+  },
+  L45: {
+    id: 'L45',
+    datei: bildL45,
+    pfad: 'src/bilder/leistungen/sm24-l45-sicherheit-paniktaster.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Paniktaster mit rotem Druckknopf an einer hellen Wand',
     symbolbild: false,
   },
   L46: {
@@ -527,6 +650,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Schlüssel steckt im Schloss am Lenkrohr eines E-Scooters',
     symbolbild: false,
   },
+  L50: {
+    id: 'L50',
+    datei: bildL50,
+    pfad: 'src/bilder/leistungen/sm24-l50-kopf-seniorenmobil.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Bedienpult eines Seniorenmobils mit steckendem Zündschlüssel',
+    symbolbild: false,
+  },
   L54: {
     id: 'L54',
     datei: bildL54,
@@ -543,6 +675,24 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1600,
     hoehe: 1000,
     alt: 'Leere Schlüsselschale auf einer Kommode im Flur, daneben nur ein Hausschlüsselbund',
+    symbolbild: false,
+  },
+  R02: {
+    id: 'R02',
+    datei: bildR02,
+    pfad: 'src/bilder/ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Mechanischer Autoschlüssel neben einem geöffneten Funkschlüssel mit Platine',
+    symbolbild: false,
+  },
+  R04: {
+    id: 'R04',
+    datei: bildR04,
+    pfad: 'src/bilder/ratgeber/sm24-r04-ratgeber-schliessanlage.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Eingang eines Mehrfamilienhauses mit Klingeltableau ohne Namen',
     symbolbild: false,
   },
   R08: {

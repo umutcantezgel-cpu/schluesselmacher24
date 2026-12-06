@@ -194,6 +194,7 @@ export default async function SicherheitstechnikPage() {
                 },
                 fotos,
               ))}
+              bildId="L28"
               ratio="4/3"
               sizes="(min-width: 1024px) 709px, 100vw"
             />

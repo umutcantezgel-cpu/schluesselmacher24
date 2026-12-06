@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatDuration } from '@/lib/format';
@@ -30,6 +31,7 @@ const TRANSPONDER_HINT: InfoHint = {
     + 'auch wenn der Bart passt und die Tür aufgeht.',
   figure: {
     stelle: 'autoschluessel-transponder',
+    bildId: 'L02',
     motif: 'Makroaufnahme: geöffnetes Schlüsselgehäuse mit sichtbarem Transponder',
     ratio: '3/2',
   },
@@ -93,7 +95,7 @@ export default async function ProgrammierenPage() {
           {
             title: 'Ein neuer Schlüssel kommt dazu',
             body: 'Jeder weitere Schlüssel muss angelernt werden, bevor er den Motor startet.',
-            hint: hinweisMitFoto(TRANSPONDER_HINT, fotos),
+            hint: hinweisMitRegisterbild(hinweisMitFoto(TRANSPONDER_HINT, fotos)),
           },
           {
             title: 'Die Funktasten reagieren nicht mehr',

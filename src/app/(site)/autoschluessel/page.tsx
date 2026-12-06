@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { getBildstellen, getGuides, getPageContent, getRubrik, getRubriken, getSettings, getTutorials, getVehicleMakes } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatCents } from '@/lib/format';
@@ -70,6 +71,7 @@ const TRANSPONDER_HINT: InfoHint = {
     + 'an, auch wenn der Bart passt und die Tür aufgeht.',
   figure: {
     stelle: 'autoschluessel-transponder',
+    bildId: 'L02',
     motif: 'Makroaufnahme: geöffnetes Schlüsselgehäuse mit sichtbarem Transponder',
     ratio: '3/2',
     note: 'Eigene Werkstattaufnahme, Chip deutlich erkennbar.',
@@ -412,7 +414,7 @@ export default async function AutoschluesselHubPage() {
               bildId={karte.bildId}
               format="4/3"
               sizes="(min-width: 1024px) 284px, 293px"
-              hinweis={karte.hint ? <InfoTip hint={hinweisMitFoto(karte.hint, fotos)} /> : undefined}
+              hinweis={karte.hint ? <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(karte.hint, fotos))} /> : undefined}
             />
           ))}
         </Wischleiste>
@@ -426,7 +428,7 @@ export default async function AutoschluesselHubPage() {
                     <PfeilLink href={topic.href} variante="sektion">
                       {topic.term}
                     </PfeilLink>
-                    {topic.hint && <InfoTip hint={hinweisMitFoto(topic.hint, fotos)} />}
+                    {topic.hint && <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(topic.hint, fotos))} />}
                   </div>
                   <p className="text-body text-foreground-muted">{topic.body}</p>
                 </li>

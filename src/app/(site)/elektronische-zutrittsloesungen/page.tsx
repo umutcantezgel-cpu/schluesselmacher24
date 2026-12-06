@@ -364,6 +364,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
                 },
                 fotos,
               ))}
+              bildId="L21"
               ratio="4/3"
               sizes="(min-width: 1024px) 503px, 100vw"
             />

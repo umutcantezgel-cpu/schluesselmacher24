@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { getBildstellen, getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getVehicleMakes } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { kontakt } from '@/lib/rechtliches/firma';
@@ -121,7 +122,7 @@ export default async function MarkenPage() {
               <span className="text-small font-semibold text-foreground">
                 Erklärung der Schlüsselarten
               </span>
-              <InfoTip hint={hinweisMitFoto(KEY_KIND_HINT, fotos)} />
+              <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(KEY_KIND_HINT, fotos))} />
             </div>
           </div>
 
@@ -139,6 +140,7 @@ export default async function MarkenPage() {
                   fotos,
                 ).bild
               }
+              bildId="L03"
               ratio="4/3"
               sizes="(min-width: 1024px) 503px, 100vw"
             />

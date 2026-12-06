@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { getBildstellen, getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
 import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { KeyKind, VehicleMake } from '@/lib/types';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
@@ -82,7 +83,7 @@ export default async function MakePage(props: PageProps) {
 
   if (!make) notFound();
   // Infokasten Schlüsselarten mit dem Foto aus dem Global „Bildstellen“ (FA-INHALT-04).
-  const schluesselartenHinweis = hinweisMitFoto(KEY_KIND_HINT, fotos);
+  const schluesselartenHinweis = hinweisMitRegisterbild(hinweisMitFoto(KEY_KIND_HINT, fotos));
 
   const models = [...make.models].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const kinds = keyKindsOfMake(make);

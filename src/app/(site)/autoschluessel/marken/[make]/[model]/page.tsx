@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { getBildstellen, getCities, getCollection, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
 import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import type { ImageSlot, KeyKind } from '@/lib/types';
 import { anzahlungBeiBuchungText } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatDuration } from '@/lib/format';
@@ -277,7 +278,7 @@ export default async function ModelPage(props: PageProps) {
           <div className="col-span-2 py-4 max-sm:border-b max-sm:border-border sm:pr-4">
             <dt className="flex min-h-6 items-center gap-1.5 text-caption font-semibold text-foreground-muted">
               Schlüsselarten
-              {model.keyKinds.length > 0 && <InfoTip hint={hinweisMitFoto(KEY_KIND_HINT, fotos)} />}
+              {model.keyKinds.length > 0 && <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(KEY_KIND_HINT, fotos))} />}
             </dt>
             <dd className="mt-1">
               {model.keyKinds.length > 0 ? (

@@ -33,6 +33,11 @@ export interface ImageSlot {
    * ordnet der Betrieb im Global „Bildstellen“ ein Foto zu (`src/lib/data/bildstellen-liste.ts`).
    */
   stelle?: BildstellenSchluessel;
+  /**
+   * Kennung eines Bildes im Bildregister (`src/bilder/register.ts`), z. B. `L02` (Paket F5b): Hat die
+   * Stelle kein Foto, setzt der Server dieses Bild ein (`mitRegisterbild`). Ein Foto bleibt vorn.
+   */
+  bildId?: string;
 }
 
 /** Eingabewerte eines Grafik-Generators — nur einfache, speicherbare Werte. */
