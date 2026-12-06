@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getAbusMagtec, getBildstellen, getCollection, getPageContent, getSettings } from '@/lib/data';
-import { mitFoto } from '@/components/ui/bildstelle';
+import { mitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { MAGTEC_SONDERANFRAGE } from '@/lib/abus-magtec/kern';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
@@ -329,7 +329,7 @@ export default async function AbusMagtecSeite() {
           <div className="lg:col-span-7">
             <Bildrahmen
               bildId="E04"
-              foto={produktFoto.bild}
+              foto={fotoDerStelle(produktFoto)}
               ratio="4/3"
               sizes="(min-width: 1024px) 609px, 100vw"
             />

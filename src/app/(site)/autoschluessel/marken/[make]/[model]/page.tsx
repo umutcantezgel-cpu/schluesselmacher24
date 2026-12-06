@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getBildstellen, getCities, getCollection, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
-import { hinweisMitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import type { ImageSlot, KeyKind } from '@/lib/types';
 import { anzahlungBeiBuchungText } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatDuration } from '@/lib/format';
@@ -270,7 +270,7 @@ export default async function ModelPage(props: PageProps) {
             Termin anfragen
           </ButtonLink>
         }
-        bild={{ foto: bildstelle.bild, ratio: '4/3' }}
+        bild={{ foto: fotoDerStelle(bildstelle), ratio: '4/3' }}
       >
         {/* Schriftfeld wie auf der Themenseite Autoschlüssel: Kennzahlen als Felder, Zahlen mit Ziffernbreite. */}
         <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">

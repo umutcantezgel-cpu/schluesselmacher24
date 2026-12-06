@@ -453,22 +453,11 @@ header a[aria-label$='Startseite'] > span {
   /*
    * Kicker (Themenzeile): Plex Sans 14/20 px, 600, normale Schreibung, ohne Laufweite, Farbe `--accent`
    * (Dokument 06, Abschnitt 3; Klärung K-11). Nur, wo er Information trägt; Sektionsköpfe stehen ohne.
-   * `.eyebrow` bleibt Alias, bis alle Sektionsköpfe umgebaut sind.
+   * `.eyebrow` bleibt als Alias stehen (schriftstufen.test prüft die gemeinsame Regel).
    */
   .kicker,
   .eyebrow {
     @apply font-sans text-caption font-semibold leading-5 text-accent;
-  }
-
-  /* Laufende Abschnittsnummer („01“), die nur gerenderte Abschnitte zählt – für Seiten, deren
-     Abschnitte je nach Daten fehlen (Bestellseite). Zähler am Behälter, Nummer in der Augenbraue. */
-  .sm24-zaehlung {
-    counter-reset: sm24-abschnitt;
-  }
-
-  .sm24-zaehlung .sm24-nummer::before {
-    counter-increment: sm24-abschnitt;
-    content: counter(sm24-abschnitt, decimal-leading-zero);
   }
 
   /* Fließtext in redaktionellen Bereichen */
@@ -825,8 +814,8 @@ header a[aria-label$='Startseite'] > span {
      * Lesefortschritt im Ratgeber (B-24): `.sm24-lesen` umschließt Artikel und
      * Verzeichnis. Die Leiste am Verzeichnis wächst, während der Artikel
      * (`.sm24-lesen-artikel`) durch den Bildschirm läuft; die Nummer des
-     * Abschnitts (`data-abschnitt`), der die Leselinie bei 40 % kreuzt, wird
-     * Primärfarbe (`.sm24-lesen-nummer` mit `data-zu`). Höchstens sechs Abschnitte.
+     * Abschnitts (`data-abschnitt`), der die Leselinie bei 40 % kreuzt, steht im
+     * Verzeichnis in Markenblau (`.sm24-lesen-eintrag` mit `data-zu`). Höchstens sechs Abschnitte.
      */
 
   /*
@@ -926,32 +915,32 @@ header a[aria-label$='Startseite'] > span {
     view-timeline-name: --abschnitt-6;
   }
 
-  :where(:root[data-bewegung='an']) .sm24-lesen-nummer {
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag {
     animation: sm24-lesen-aktiv linear none;
     animation-range: cover 0% cover 100%;
   }
 
-  :where(:root[data-bewegung='an']) .sm24-lesen-nummer[data-zu='1'] {
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='1'] {
     animation-timeline: --abschnitt-1;
   }
 
-  :where(:root[data-bewegung='an']) .sm24-lesen-nummer[data-zu='2'] {
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='2'] {
     animation-timeline: --abschnitt-2;
   }
 
-  :where(:root[data-bewegung='an']) .sm24-lesen-nummer[data-zu='3'] {
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='3'] {
     animation-timeline: --abschnitt-3;
   }
 
-  :where(:root[data-bewegung='an']) .sm24-lesen-nummer[data-zu='4'] {
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='4'] {
     animation-timeline: --abschnitt-4;
   }
 
-  :where(:root[data-bewegung='an']) .sm24-lesen-nummer[data-zu='5'] {
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='5'] {
     animation-timeline: --abschnitt-5;
   }
 
-  :where(:root[data-bewegung='an']) .sm24-lesen-nummer[data-zu='6'] {
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='6'] {
     animation-timeline: --abschnitt-6;
   }
 }
@@ -959,7 +948,7 @@ header a[aria-label$='Startseite'] > span {
 @keyframes sm24-lesen-aktiv {
   from,
   to {
-    color: oklch(var(--primary));
+    color: oklch(var(--accent));
   }
 }
 

@@ -9,6 +9,7 @@ import { getPageContent } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { PageContent } from '@/lib/types';
 import { eigeneSeiteAdresse } from '@/payload/hooks/seiten-adresse-pruefung';
+import { fotoDerStelle } from '@/components/ui/bildstelle';
 
 /**
  * Unbekannte Adressen auf oberster Ebene: Die Website hat eigene Root-Layouts je
@@ -79,7 +80,7 @@ export default async function UnbekannteSeite({ params }: Parameter) {
               </div>
               {/* Nur ein echtes Foto aus den Medien, mit Alternativtext (sonst das Motiv). */}
               {abschnitt.image?.bild?.url && (
-                <Bildrahmen foto={abschnitt.image.bild} ratio="16/10" sizes="(min-width: 1024px) 42rem, 100vw" className="mt-6" />
+                <Bildrahmen foto={fotoDerStelle(abschnitt.image)} ratio="16/10" sizes="(min-width: 1024px) 42rem, 100vw" className="mt-6" />
               )}
             </div>
           ))}

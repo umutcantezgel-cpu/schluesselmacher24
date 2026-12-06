@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBildstellen, getSettings } from '@/lib/data';
-import { mitFoto } from '@/components/ui/bildstelle';
+import { mitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { enthaeltPlatzhalter } from '@/lib/platzhalter';
 import { anbieterZeilen, standort } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
@@ -173,7 +173,7 @@ export default async function KontaktPage() {
 
           <div className="lg:col-span-5">
             <Bildrahmen
-              foto={mitFoto(
+              foto={fotoDerStelle(mitFoto(
                 {
                   stelle: 'kontakt-eingang',
                   motif: 'Foto des Betriebs: Eingang und Fassade mit Hausnummer',
@@ -181,12 +181,12 @@ export default async function KontaktPage() {
                   note: 'Hilft Kundinnen und Kunden beim Wiederfinden vor Ort.',
                 },
                 fotos,
-              ).bild}
+              ))}
               ratio="4/3"
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
             <Bildrahmen
-              foto={mitFoto(
+              foto={fotoDerStelle(mitFoto(
                 {
                   stelle: 'kontakt-anfahrt',
                   motif: 'Anfahrtsskizze: Lage, Parkmöglichkeiten und nächste Haltestelle',
@@ -194,7 +194,7 @@ export default async function KontaktPage() {
                   note: 'Einfache Zeichnung oder Kartenausschnitt mit geklärten Nutzungsrechten.',
                 },
                 fotos,
-              ).bild}
+              ))}
               ratio="4/3"
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="mt-4"

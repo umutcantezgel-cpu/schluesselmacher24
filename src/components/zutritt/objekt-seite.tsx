@@ -4,7 +4,6 @@ import { PROCESS_LABELS } from '@/lib/navigation';
 import { OBJEKT, labelOf, zutrittAnfrageHref } from '@/lib/projektanfrage/zutritt';
 import type { PageContent } from '@/lib/types';
 import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
-import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -217,36 +216,5 @@ export function ObjektSeite({
         </ul>
       </Section>
     </>
-  );
-}
-
-/** Karten der Objektseiten für die Hauptseite: Seite ansehen oder direkt mit vorbelegter Objektart anfragen. */
-export function ObjektKarten({ className }: { className?: string }) {
-  return (
-    <ul className={cn('grid gap-4 sm:grid-cols-2 lg:grid-cols-4', className)}>
-      {ZUTRITT_OBJEKTE.map((objekt) => (
-        <li key={objekt.slug} className="flex flex-col rounded-karte border border-border bg-surface p-5 sm:p-6">
-          <h3 className="text-title-sm font-semibold text-foreground">
-            <Link href={objekt.href} className="hover:text-accent hover:underline">
-              {objekt.name}
-            </Link>
-          </h3>
-          <p className="mt-2 flex-1 text-small leading-relaxed text-foreground-muted">{objekt.karte}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href={objekt.href} className="inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline">
-              Zur Seite
-              <GlyphPfeilRechts size={16} className="shrink-0" />
-            </Link>
-            <Link
-              href={zutrittAnfrageHref(objekt.objekt)}
-              prefetch={false}
-              className="inline-flex min-h-touch items-center text-small font-semibold text-foreground hover:text-accent hover:underline"
-            >
-              Kostenlos anfragen
-            </Link>
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 }

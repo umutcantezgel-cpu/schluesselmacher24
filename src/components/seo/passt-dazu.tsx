@@ -29,7 +29,7 @@ export async function PasstDazu({
   return (
     <Section tight tone={tone}>
       <nav aria-labelledby="passt-dazu-titel">
-        <SectionHeading id="passt-dazu-titel" eyebrow="Weiterlesen" title="Passt dazu" />
+        <SectionHeading id="passt-dazu-titel" title="Passt dazu" />
         <ul className="mt-6 flex flex-wrap gap-3">
           {links.map((link) => (
             <li key={link.href}>

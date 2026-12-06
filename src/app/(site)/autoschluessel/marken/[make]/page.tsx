@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { getBildstellen, getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
-import { hinweisMitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { KeyKind, VehicleMake } from '@/lib/types';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
@@ -198,7 +198,7 @@ export default async function MakePage(props: PageProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <Bildrahmen foto={make.image?.bild} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
+            <Bildrahmen foto={make.image ? fotoDerStelle(make.image) : undefined} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
           </div>
         </div>
       </Section>

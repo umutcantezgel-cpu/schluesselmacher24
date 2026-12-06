@@ -84,11 +84,13 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         </>
       )}
       <ol className="border-t border-border">
-        {guide.body.map((block) => (
+        {guide.body.map((block, index) => (
           <li key={block.heading} className="border-b border-border">
+            {/* `data-zu`: Der Eintrag des Abschnitts, der gerade die Leselinie kreuzt, steht in Markenblau (B-24). */}
             <a
               href={`#${ankerKennung(block.heading)}`}
-              className="flex min-h-touch w-full items-baseline py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
+              data-zu={index < 6 ? index + 1 : undefined}
+              className="sm24-lesen-eintrag flex min-h-touch w-full items-baseline py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
             >
               {block.heading}
             </a>

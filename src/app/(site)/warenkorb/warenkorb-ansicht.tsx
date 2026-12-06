@@ -43,7 +43,7 @@ import { SchluesselGrafik } from '@/components/visual/generators/schluessel';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
-import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { mitFoto, type Bildstellenfotos, fotoDerStelle } from '@/components/ui/bildstelle';
 
 export interface WarenkorbAnsichtProps {
   shipping: ShippingOption[];
@@ -435,14 +435,14 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                 <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
                   <div className="hidden sm:col-span-2 sm:block">
                     <Bildrahmen
-                      foto={mitFoto(
+                      foto={fotoDerStelle(mitFoto(
                         {
                           stelle: 'warenkorb-gleichschliessend',
                           motif: 'Produktfoto: Satz gleichschließender Zylinder mit gemeinsamen Schlüsseln',
                           ratio: '1/1',
                         },
                         bildstellen,
-                      ).bild}
+                      ))}
                       ratio="1/1"
                       einpassen="contain"
                       sizes={VORSCHAU_GROESSE}
@@ -714,7 +714,7 @@ function SystemPositionKarte({
       <div className="hidden sm:col-span-2 sm:block">
         {/* Bildplatz mit Motivbeschreibung (R7): nur das Produktfoto der Bildstelle, kein Foto, das ein echtes Produkt vortäuscht. */}
         <Bildrahmen
-          foto={mitFoto(
+          foto={fotoDerStelle(mitFoto(
             {
               // Dasselbe Produktfoto wie auf der Seite des Systems (Global „Bildstellen“, FA-INHALT-04).
               stelle: item.kind === 'bks-pz88' ? 'bks-pz-88-produkt' : 'abus-magtec-produkt',
@@ -722,7 +722,7 @@ function SystemPositionKarte({
               ratio: '1/1',
             },
             bildstellen,
-          ).bild}
+          ))}
           ratio="1/1"
           einpassen="contain"
           sizes={VORSCHAU_GROESSE}
@@ -815,7 +815,7 @@ function StandardPositionKarte({
       <div className="flex gap-4 sm:contents">
         {bild && (
           <div className="hidden sm:col-span-2 sm:block">
-            <Bildrahmen foto={bild.bild} ratio="1/1" einpassen="contain" sizes={VORSCHAU_GROESSE} className="bg-surface" />
+            <Bildrahmen foto={bild ? fotoDerStelle(bild) : undefined} ratio="1/1" einpassen="contain" sizes={VORSCHAU_GROESSE} className="bg-surface" />
           </div>
         )}
 
