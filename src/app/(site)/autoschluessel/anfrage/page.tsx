@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { getBildstellen, getCollection, getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -11,7 +10,7 @@ import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { WeiterLinks } from '@/app/(site)/artikel/artikel-ansicht';
 import { KATALOG_ADRESSE } from '@/components/autoschluessel/fahrzeug-ziel';
 import { Assistent } from './assistent';
 import { vorherAusAdresse } from '@/lib/zahlung/neu-buchen';
@@ -161,36 +160,13 @@ export default async function AutoschluesselAnfragePage(props: {
         />
       </div>
 
-      <Section tone="muted" tight>
+      <Section tone="muted" tight labelledBy="verwandt-titel">
         <SectionHeading
-          eyebrow="Weiterführend"
+          id="verwandt-titel"
           title="Passende Seiten zu diesem Ablauf"
           lead="Falls Sie vor dem Absenden noch etwas nachlesen möchten."
-          className="[&_h2]:text-title [&_h2]:tracking-normal"
         />
-        <ul className="mt-8 border-t border-border">
-          {RELATED_LINKS.map((link) => (
-            <li key={link.href} className="border-b border-border">
-              <Link
-                href={link.href}
-                className="group flex min-h-touch items-center justify-between gap-6 py-6"
-              >
-                <span className="min-w-0">
-                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
-                    {link.label}
-                  </span>
-                  <span className="mt-1.5 block max-w-measure text-small leading-relaxed text-foreground-muted">
-                    {link.description}
-                  </span>
-                </span>
-                <GlyphPfeilRechts
-                  size={18}
-                  className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard ruhig:transition-none zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <WeiterLinks links={RELATED_LINKS} />
       </Section>
     </>
   );

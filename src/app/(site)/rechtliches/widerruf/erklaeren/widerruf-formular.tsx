@@ -18,7 +18,7 @@ function Eingangsbestaetigung({ ergebnis }: { ergebnis: Extract<WiderrufErgebnis
       <Alert tone="success" title="Ihr Widerruf ist bei uns eingegangen" role="status">
         <p>
           Eingegangen am{' '}
-          <strong className="font-mono tabular-nums">{eingangszeitText(ergebnis.eingangAm)}</strong>{' '}
+          <strong className="font-semibold tabular-nums">{eingangszeitText(ergebnis.eingangAm)}</strong>{' '}
           (deutsche Zeit). Maßgeblich für die Frist ist dieser Zeitpunkt.
         </p>
       </Alert>
@@ -31,7 +31,7 @@ function Eingangsbestaetigung({ ergebnis }: { ergebnis: Extract<WiderrufErgebnis
           ['Erklärung', WIDERRUF_ERKLAERUNG],
         ].map(([label, wert]) => (
           <div key={label} className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4">
-            <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted sm:col-span-4">
+            <dt className="text-caption font-semibold text-foreground-muted sm:col-span-4">
               {label}
             </dt>
             <dd className="break-words text-body text-foreground sm:col-span-8">{wert}</dd>
@@ -97,7 +97,7 @@ export function WiderrufFormular({ vorgangsnummer = '' }: { vorgangsnummer?: str
       action={absenden}
       onSubmit={vorDemAbsenden}
       noValidate
-      className="relative mt-6 rounded-lg border border-border bg-surface p-5 md:p-6"
+      className="relative mt-6 rounded-karte bg-surface-muted p-5 md:p-6"
     >
       <SchutzFelder schutz={schutz} />
       {ergebnis?.status === 'fehler' && (
@@ -207,7 +207,7 @@ export function WiderrufFormular({ vorgangsnummer = '' }: { vorgangsnummer?: str
         </Field>
       </div>
 
-      <p className="mt-6 rounded-md border-l-2 border-border-strong bg-surface-muted px-4 py-3 text-small text-foreground">
+      <p className="mt-6 rounded-feld bg-surface px-4 py-3 text-small text-foreground">
         Mit dem Absenden erklären Sie: „{WIDERRUF_ERKLAERUNG}“
       </p>
 

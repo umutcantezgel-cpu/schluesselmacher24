@@ -191,18 +191,18 @@ const STEPS: FlowStep[] = [
 function HilfeBeiUnterlagen({ telefon, erreichbarkeit }: { telefon?: string; erreichbarkeit?: Erreichbarkeit }) {
   const telefonHref = telefonLink(telefon);
   return (
-    <div className="rounded-lg border border-border bg-surface-muted p-4">
+    <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
       <p className="text-body font-semibold text-foreground">Sie kommen hier nicht weiter?</p>
       <ul className="mt-2 max-w-measure space-y-2 text-small text-foreground-muted">
         {telefon && (
           <li>
             Rufen Sie uns an:{' '}
             {telefonHref ? (
-              <a href={telefonHref} className="font-mono font-semibold tabular-nums text-accent">
+              <a href={telefonHref} className="font-semibold tabular-nums text-accent">
                 {telefon}
               </a>
             ) : (
-              <span className="font-mono tabular-nums">{telefon}</span>
+              <span className="tabular-nums">{telefon}</span>
             )}
             {erreichbarkeit && <span className="block">{erreichbarkeitSatz(erreichbarkeit)}</span>}
           </li>
@@ -1049,8 +1049,8 @@ export function Assistent({
             <>
               <FahrzeugSuche katalogAdresse={katalogAdresse} makes={makes} onWahl={fahrzeugGewaehlt} onVorschlag={setVorschlag} mitQuelle={false} nichtGefunden={false} />
               {/* Alle Marken und Modelle über Listen (FA-FAHRZEUGDB, A-089). */}
-              <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Oder aus der Liste wählen</p>
+              <div className="space-y-3 rounded-karte bg-surface-muted p-5 sm:p-6">
+                <p className="text-caption font-semibold text-foreground-muted">Oder aus der Liste wählen</p>
                 <MarkeModellAuswahl
                   katalog={katalogStand.katalog}
                   status={katalogStand.status}
@@ -1084,7 +1084,7 @@ export function Assistent({
                   )
                 )}
               </div>
-              <p className="pt-2 font-mono text-caption uppercase tracking-label text-foreground-muted">Oder Marke wählen</p>
+              <p className="pt-2 text-caption font-semibold text-foreground-muted">Oder Marke wählen</p>
             </>
           )}
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
@@ -1100,7 +1100,7 @@ export function Assistent({
                   onSelect={selectMake}
                   title={entry.name}
                   description={
-                    <span className="whitespace-nowrap font-mono tabular-nums">
+                    <span className="whitespace-nowrap tabular-nums">
                       {zahl === null ? ' ' : `${zahl} ${zahl === 1 ? 'Modell' : 'Modelle'}`}
                     </span>
                   }
@@ -1254,7 +1254,7 @@ export function Assistent({
                 id={id}
                 aria-describedby={describedBy}
                 invalid={invalid}
-                className="font-mono tabular-nums"
+                className="tabular-nums"
                 value={data.year}
                 onChange={(event) => flow.set('year', event.target.value)}
               >
@@ -1502,7 +1502,7 @@ export function Assistent({
             onChange={(next) => setSlotFiles('fahrzeugschein', next)}
           />
 
-          <Alert tone="legal" title="Zweck und Aufbewahrung">
+          <Alert tone="nachweis" title="Zweck und Aufbewahrung">
             <p>
               Wir fertigen Fahrzeugschlüssel ausschließlich für Berechtigte. Die
               Zulassungsbescheinigung dient allein diesem Nachweis und der Zuordnung Ihres
@@ -1734,8 +1734,8 @@ export function Assistent({
           <Card variant="outline" className="rounded-none border-x-0">
             <CardBody className="px-0 md:px-0">
               <p className="text-small leading-relaxed text-foreground">
-                <span className="mb-1 block font-mono text-caption uppercase tracking-label text-foreground-muted">Ihre Anfrage</span>
-                {make?.name} {modelName}, Baujahr <span className="font-mono tabular-nums">{baujahrText(data.year)}</span>,{' '}
+                <span className="mb-1 block text-caption font-semibold text-foreground-muted">Ihre Anfrage</span>
+                {make?.name} {modelName}, Baujahr <span className="tabular-nums">{baujahrText(data.year)}</span>,{' '}
                 {data.keyKind ? KEY_KIND_OPTIONS[data.keyKind as KeyKind].label : ''},{' '}
                 {service?.label}.
               </p>
@@ -1743,7 +1743,7 @@ export function Assistent({
           </Card>
 
           <div className="space-y-2">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Preis zur Orientierung</p>
+            <p className="text-caption font-semibold text-foreground-muted">Preis zur Orientierung</p>
             {quoteLoading && (
               <p className="flex items-center gap-2 text-body text-foreground-muted" role="status">
                 <GlyphLaden size={17} className="animate-spin ruhig:animate-none" />
@@ -1751,7 +1751,7 @@ export function Assistent({
               </p>
             )}
             {!quoteLoading && quote && orientierungText(quote) && (
-              <p className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{orientierungText(quote)}</p>
+              <p className="text-title-sm font-semibold tabular-nums text-foreground">{orientierungText(quote)}</p>
             )}
             {!quoteLoading && (!quote || !orientierungText(quote)) && (
               <p className="text-body text-foreground">Für Ihren Fall nennen wir den Preis nach der Prüfung.</p>
@@ -1767,7 +1767,7 @@ export function Assistent({
             )}
           </div>
 
-          <div role="note" className="flex items-start gap-2 rounded-lg border border-border bg-surface-muted p-4 text-small leading-relaxed text-foreground-muted">
+          <div role="note" className="flex items-start gap-2 rounded-karte bg-surface-muted p-5 text-small leading-relaxed text-foreground-muted sm:p-6">
             <GlyphWaage size={16} className="mt-0.5 shrink-0" />
             <div className="min-w-0">
               <p className="font-semibold text-foreground">{ANFRAGE_KOSTENLOS}</p>
@@ -1776,15 +1776,12 @@ export function Assistent({
           </div>
 
           <div className="space-y-3">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">So geht es weiter</p>
+            <p className="text-caption font-semibold text-foreground-muted">So geht es weiter</p>
             <ol className="space-y-3">
-              {SCHRITTE_AUTOSCHLUESSEL_ANFRAGE.map((schritt, index) => (
-                <li key={schritt.titel} className="flex gap-3">
-                  <span className="font-mono text-small font-semibold tabular-nums text-foreground-muted">{index + 1}</span>
-                  <span className="min-w-0">
-                    <span className="block text-body font-semibold text-foreground">{schritt.titel}</span>
-                    <span className="mt-0.5 block max-w-measure text-small leading-relaxed text-foreground-muted">{schritt.text}</span>
-                  </span>
+              {SCHRITTE_AUTOSCHLUESSEL_ANFRAGE.map((schritt) => (
+                <li key={schritt.titel}>
+                  <span className="block text-body font-semibold text-foreground">{schritt.titel}</span>
+                  <span className="mt-0.5 block max-w-measure text-small leading-relaxed text-foreground-muted">{schritt.text}</span>
                 </li>
               ))}
             </ol>

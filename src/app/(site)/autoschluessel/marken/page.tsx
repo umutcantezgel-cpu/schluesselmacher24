@@ -13,7 +13,7 @@ import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { ButtonLink } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { KeyKindBadges, KEY_KIND_HINT } from '@/components/autoschluessel/key-kinds';
 import { anfrageHref, KATALOG_QUELLE, katalogIndex, markenAZ, markenZuordnung } from '@/components/autoschluessel/fahrzeug-ziel';
@@ -77,6 +77,7 @@ export default async function MarkenPage() {
     <>
       <SeitenDaten pfad="/autoschluessel/marken" name={page?.headline ?? 'Marken und Modelle'} crumbs={crumbs} />
       <PageHeader
+        art="erzaehl"
         eyebrow="Fahrzeuge"
         title={page?.headline ?? 'Marken und Modelle'}
         lead={
@@ -93,10 +94,10 @@ export default async function MarkenPage() {
         }
       />
 
-      <Section>
+      <Section labelledBy="marken-was">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading title="Was Sie hier finden" />
+            <SectionHeading id="marken-was" title="Was Sie hier finden" />
             <div className="prose-sm24 mt-5">
               <p>
                 {page?.intro
@@ -125,25 +126,29 @@ export default async function MarkenPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <ImagePlaceholder
-              slot={mitFoto(
-                {
-                  stelle: 'autoschluessel-marken',
-                  motif: 'Werkstattfoto: Schlüsselrohlinge verschiedener Fahrzeugmarken sortiert im Regal',
-                  ratio: '4/3',
-                  note: 'Eigene Aufnahme. Keine Herstellerlogos im Bild.',
-                  visual: { generator: 'schluessel', params: { typ: 'transponder', anzahl: 3 } },
-                },
-                fotos,
-              )}
+            <Bildrahmen
+              foto={
+                mitFoto(
+                  {
+                    stelle: 'autoschluessel-marken',
+                    motif: 'Werkstattfoto: Schlüsselrohlinge verschiedener Fahrzeugmarken sortiert im Regal',
+                    ratio: '4/3',
+                    note: 'Eigene Aufnahme. Keine Herstellerlogos im Bild.',
+                    visual: { generator: 'schluessel', params: { typ: 'transponder', anzahl: 3 } },
+                  },
+                  fotos,
+                ).bild
+              }
+              ratio="4/3"
+              sizes="(min-width: 1024px) 503px, 100vw"
             />
           </div>
         </div>
       </Section>
 
-      <Section tone="muted">
+      <Section tone="muted" labelledBy="marken-hersteller">
         <SectionHeading
-          eyebrow="Übersicht"
+          id="marken-hersteller"
           title="Alle erfassten Hersteller"
           lead="Nach dem Alphabet sortiert. Bei jeder Marke steht, wie viele Modelle wir hinterlegt haben."
         />
@@ -162,7 +167,7 @@ export default async function MarkenPage() {
                     <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                       {make.name}
                     </span>
-                    <span className="mt-1 block font-mono text-small tabular-nums text-foreground-muted">
+                    <span className="mt-1 block text-small tabular-nums text-foreground-muted">
                       {`${formatNumber(make.models.length)} ${nomen(make.models.length, 'Modell', 'Modelle')} hinterlegt`}
                     </span>
                     <span className="mt-3 block">
@@ -184,9 +189,9 @@ export default async function MarkenPage() {
       </Section>
 
       {azMarken.length > 0 && (
-        <Section>
+        <Section labelledBy="marken-az">
           <SectionHeading
-            eyebrow="Von A bis Z"
+            id="marken-az"
             title="Alle Automarken im Fahrzeugkatalog"
             lead={`Hier stehen ${formatNumber(azMarken.length)} Automarken aus der Statistik des Kraftfahrt-Bundesamts. Hat eine Marke eine eigene Seite, kommen Sie dorthin. Sonst kommen Sie zur Anfrage, und wir prüfen Ihr Fahrzeug einzeln.`}
           />
@@ -201,7 +206,7 @@ export default async function MarkenPage() {
                   >
                     <span className="min-w-0">
                       <span className="block text-body font-semibold text-foreground group-hover:text-accent">{marke}</span>
-                      <span className="block font-mono text-caption tabular-nums text-foreground-muted">
+                      <span className="block text-caption tabular-nums text-foreground-muted">
                         {`${formatNumber(reihen)} ${nomen(reihen, 'Modellreihe', 'Modellreihen')}`}
                       </span>
                       {!slug && <span className="block text-caption text-foreground-muted">Wir prüfen Ihr Fahrzeug auf Anfrage.</span>}
@@ -217,17 +222,18 @@ export default async function MarkenPage() {
         </Section>
       )}
 
-      <Section tight>
+      <Section tight labelledBy="marken-weiter">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading
+              id="marken-weiter"
               title="Der nächste Schritt"
               lead="Bei der Terminanfrage wählen Sie Marke, Modell und Baujahr. Dann laden Sie den Fahrzeugschein und drei Fotos Ihres Schlüssels hoch. Sind alle Schlüssel verloren, entfallen die Fotos."
             />
             {/* Ablauf aus den Rubrikdaten (G-10, G-11) */}
             {rubrik && (
               <>
-                <p className="mt-8 font-mono text-caption uppercase tracking-label text-foreground-muted">So läuft Ihr Auftrag ab</p>
+                <p className="mt-8 text-caption font-semibold text-foreground-muted">So läuft Ihr Auftrag ab</p>
                 <RubrikAblauf rubrik={rubrik} className="mt-5" />
               </>
             )}
@@ -242,7 +248,7 @@ export default async function MarkenPage() {
           </div>
 
           <nav aria-label="Weiterführende Seiten" className="lg:col-span-5">
-            <h2 className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <h2 className="text-caption font-semibold text-foreground-muted">
               Passend dazu
             </h2>
             <ul className="mt-4 divide-y divide-border border-y border-border">

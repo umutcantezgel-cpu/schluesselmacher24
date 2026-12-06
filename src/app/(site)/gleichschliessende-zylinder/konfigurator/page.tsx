@@ -94,12 +94,8 @@ export default async function CylinderConfiguratorPage() {
       </Section>
 
       {/* Zusatzabstand, damit die feste Ablauf-Navigation nichts verdeckt. */}
-      <Section id="weiterfuehrend" tone="muted" tight className="pb-28 md:pb-14">
-        <SectionHeading
-          eyebrow="Weiterführend"
-          title="Wenn Sie vorher etwas nachlesen möchten"
-          className="[&_h2]:text-title [&_h2]:tracking-normal"
-        />
+      <Section id="weiterfuehrend" labelledBy="weiterfuehrend-titel" tone="muted" tight className="pb-28 md:pb-14">
+        <SectionHeading id="weiterfuehrend-titel" title="Wenn Sie vorher etwas nachlesen möchten" />
         <ul className="mt-8 border-t border-border">
           {RELATED_LINKS.map((link) => (
             <li key={link.href} className="border-b border-border">

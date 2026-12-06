@@ -25,16 +25,16 @@ export interface AnfrageBestaetigungProps {
 export function AnfrageBestaetigung({ reference, summary, notices, orientierung }: AnfrageBestaetigungProps) {
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-border bg-surface p-6">
+      <div>
         <CheckDraw title="Eingegangen" size={56} />
-        <p className="mt-4 font-mono text-caption uppercase tracking-label text-success">Eingegangen</p>
+        <p className="mt-4 text-caption font-semibold text-success">Eingegangen</p>
         <h2 className="mt-2 text-headline text-foreground">Ihre kostenlose Anfrage ist bei uns eingegangen</h2>
         <p className="mt-3 max-w-measure text-body leading-relaxed text-foreground-muted">
           {ANFRAGE_KOSTENLOS} Sie haben noch keinen Termin gebucht und nichts bezahlt.
         </p>
 
-        <div className="mt-5 rounded-lg border border-border bg-surface-muted p-5">
-          <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ihre Vorgangsnummer</p>
+        <div className="mt-5 rounded-karte bg-surface-muted p-5 sm:p-6">
+          <p className="text-caption font-semibold text-foreground-muted">Ihre Vorgangsnummer</p>
           <p className="mt-1 break-words font-mono text-headline tabular-nums text-foreground">{reference}</p>
           <p className="mt-2 text-small leading-relaxed text-foreground-muted">
             Bitte heben Sie diese Nummer auf. Mit ihr und Ihrer E-Mail-Adresse sehen Sie jederzeit
@@ -46,13 +46,10 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
       <section aria-labelledby="anfrage-weiter">
         <h3 id="anfrage-weiter" className="text-title-sm font-semibold text-foreground">So geht es weiter</h3>
         <ol className="mt-3 space-y-3">
-          {SCHRITTE_AUTOSCHLUESSEL_ANFRAGE.map((schritt, index) => (
-            <li key={schritt.titel} className="flex gap-3">
-              <span className="font-mono text-small font-semibold tabular-nums text-foreground-muted">{index + 1}</span>
-              <span className="min-w-0">
-                <span className="block text-body font-semibold text-foreground">{schritt.titel}</span>
-                <span className="mt-0.5 block max-w-measure text-small leading-relaxed text-foreground-muted">{schritt.text}</span>
-              </span>
+          {SCHRITTE_AUTOSCHLUESSEL_ANFRAGE.map((schritt) => (
+            <li key={schritt.titel}>
+              <span className="block text-body font-semibold text-foreground">{schritt.titel}</span>
+              <span className="mt-0.5 block max-w-measure text-small leading-relaxed text-foreground-muted">{schritt.text}</span>
             </li>
           ))}
         </ol>
@@ -60,7 +57,7 @@ export function AnfrageBestaetigung({ reference, summary, notices, orientierung 
 
       {orientierung && (
         <p className="max-w-measure text-small leading-relaxed text-foreground-muted">
-          Preis zur Orientierung: <span className="font-mono tabular-nums text-foreground">{orientierung}</span>. {ORIENTIERUNG_HINWEIS}
+          Preis zur Orientierung: <span className="tabular-nums text-foreground">{orientierung}</span>. {ORIENTIERUNG_HINWEIS}
         </p>
       )}
 

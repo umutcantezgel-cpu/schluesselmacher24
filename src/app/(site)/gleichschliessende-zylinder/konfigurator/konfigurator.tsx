@@ -615,7 +615,7 @@ export function Konfigurator({
       seite={
         <div className="space-y-4">
           {/* Laienerklärung mit Beispiel (G-09) und der Weg zur Schließanlage */}
-          <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
             <p className="text-small font-semibold text-foreground">Sperrschließung: ein Schlüssel für alle Türen</p>
             <p className="mt-1 text-small leading-relaxed text-foreground-muted">
               Bei einer Schließanlage ist das anders. Dort öffnet der Schlüssel des Kindes etwa nur sein Zimmer und
@@ -658,7 +658,7 @@ export function Konfigurator({
                     value={linkStatus.url}
                     aria-label="Link zur Zusammenstellung"
                     onFocus={(e) => e.currentTarget.select()}
-                    className="mt-2 w-full rounded-lg border border-input bg-surface px-3 py-2 font-mono text-caption text-foreground"
+                    className="mt-2 w-full rounded-feld border border-input bg-surface px-3 py-2 font-mono text-caption text-foreground"
                   />
                 )}
               </>
@@ -709,40 +709,40 @@ export function Konfigurator({
           </Alert>
         )}
 
-        {/* Laufende Summe — in jedem Schritt sichtbar, als Schriftfeld in Mono */}
+        {/* Laufende Summe — in jedem Schritt sichtbar */}
         <div aria-live="polite">
           <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
             <div className="py-4 pr-3 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Zylinder
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {breakdown.cylinderCount}
               </dd>
             </div>
             <div className="border-l border-border py-4 pl-3 pr-3 sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Schlüssel
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {data.keyCount}
               </dd>
             </div>
             <div className="py-4 pr-3 sm:border-l sm:border-border sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Optionen
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {draft.extraIds.length}
               </dd>
             </div>
             <div className="border-l border-border py-4 pl-3 pr-3 sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Laufende Summe
               </dt>
               <dd
                 key={summeText}
-                className="mt-1 font-mono text-title font-semibold tabular-nums text-foreground animate-schleier-ein"
+                className="mt-1 text-title font-bold tabular-nums text-foreground animate-schleier-ein"
               >
                 {summeText}
               </dd>
@@ -929,10 +929,10 @@ export function Konfigurator({
                   )}
                 </Field>
 
-                <dl className="divide-y divide-border rounded-lg border border-border">
+                <dl className="divide-y divide-border rounded-karte border border-border bg-surface">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
                     <dt className="text-small text-foreground-muted">Im Grundpreis enthalten</dt>
-                    <dd className="font-mono text-body font-semibold tabular-nums text-foreground">
+                    <dd className="text-body font-semibold tabular-nums text-foreground">
                       {catalog.includedKeys} Stück
                     </dd>
                   </div>
@@ -942,13 +942,13 @@ export function Konfigurator({
                         ? `Zusätzliche Schlüssel, ${PREIS_AUF_ANFRAGE}`
                         : `Zusätzliche Schlüssel je ${formatCents(catalog.keyPriceCents)}`}
                     </dt>
-                    <dd className="font-mono text-body font-semibold tabular-nums text-foreground">
+                    <dd className="text-body font-semibold tabular-nums text-foreground">
                       {extraKeys} Stück
                     </dd>
                   </div>
                   <div className="flex flex-wrap items-baseline justify-between gap-2 bg-surface-muted px-4 py-3">
                     <dt className="text-small font-semibold text-foreground">Summe Schlüssel</dt>
-                    <dd className="font-mono text-body font-bold tabular-nums text-foreground">
+                    <dd className="text-body font-bold tabular-nums text-foreground">
                       {preisOffen ? 'auf Anfrage' : formatCents(breakdown.keysCents)}
                     </dd>
                   </div>
@@ -990,9 +990,9 @@ export function Konfigurator({
               </div>
             </fieldset>
 
-            <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-surface-muted px-4 py-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-karte bg-surface-muted p-5 sm:p-6">
               <p className="text-small font-semibold text-foreground">Summe Optionen</p>
-              <p className="font-mono text-body font-bold tabular-nums text-foreground">
+              <p className="text-body font-bold tabular-nums text-foreground">
                 {preisOffen ? 'auf Anfrage' : formatCents(breakdown.extrasCents)}
               </p>
             </div>
@@ -1006,7 +1006,7 @@ export function Konfigurator({
                 <p className="mb-3 text-small leading-relaxed text-foreground-muted">
                   Weitere Teile mit derselben Schließung. Freiwillig — Stückzahl 0 heißt: nicht gewählt.
                 </p>
-                <ul className="divide-y divide-border rounded-lg border border-border">
+                <ul className="divide-y divide-border rounded-karte bg-surface-muted">
                   {hersteller.components.map((komponente, index) => {
                     const qty = data.components.find((wahl) => wahl.name === komponente.name)?.qty ?? 0;
                     return (
@@ -1016,7 +1016,7 @@ export function Konfigurator({
                           {komponente.description && (
                             <p className="mt-0.5 text-small text-foreground-muted">{komponente.description}</p>
                           )}
-                          <p className="mt-1 font-mono text-small tabular-nums text-foreground-muted">
+                          <p className="mt-1 text-small tabular-nums text-foreground-muted">
                             {hersteller.priceUnconfirmed ? PREIS_AUF_ANFRAGE : `${formatCents(komponente.priceCents)} je Stück`}
                           </p>
                         </div>
@@ -1032,9 +1032,9 @@ export function Konfigurator({
                     );
                   })}
                 </ul>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-surface-muted px-4 py-3">
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 rounded-karte bg-surface-muted p-5 sm:p-6">
                   <p className="text-small font-semibold text-foreground">Summe Zusatzkomponenten</p>
-                  <p className="font-mono text-body font-bold tabular-nums text-foreground">
+                  <p className="text-body font-bold tabular-nums text-foreground">
                     {preisOffen ? 'auf Anfrage' : formatCents(breakdown.componentsCents)}
                   </p>
                 </div>
@@ -1042,7 +1042,7 @@ export function Konfigurator({
             )}
 
             <p className="text-small leading-relaxed text-foreground-muted">
-              Optionen mit Preis je Zylinder werden für jeden Zylinder dieser Bestellung gerechnet, zurzeit <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{breakdown.cylinderCount} Stück</span>.
+              Optionen mit Preis je Zylinder werden für jeden Zylinder dieser Bestellung gerechnet, zurzeit <span className="whitespace-nowrap tabular-nums text-foreground">{breakdown.cylinderCount} Stück</span>.
               Sie können jede Option wieder abwählen.
             </p>
           </div>

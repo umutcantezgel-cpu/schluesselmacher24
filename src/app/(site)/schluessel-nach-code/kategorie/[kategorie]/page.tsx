@@ -104,8 +104,6 @@ export default async function KategoriePage(props: KategoriePageProps) {
           <>
             <SectionHeading
               id="linien-titel"
-              nummer="01"
-              eyebrow="Produkte"
               title="Alle Produkte dieser Kategorie"
               lead="Geordnet nach Hersteller und System. Jedes Produkt hat eine eigene Seite. Dort steht, wie sein Code aussieht, mit einem Beispiel."
             />
@@ -122,7 +120,7 @@ export default async function KategoriePage(props: KategoriePageProps) {
                   )}
                   {gruppe.systeme.map((system) => (
                     <div key={system.name ?? 'ohne-system'} className="mt-4">
-                      {system.name && <p className="eyebrow">System {system.name}</p>}
+                      {system.name && <p className="text-caption font-semibold text-foreground-muted">System {system.name}</p>}
                       <LinienListe lines={system.lines} className={system.name ? 'mt-3' : undefined} />
                     </div>
                   ))}
@@ -163,7 +161,7 @@ export default async function KategoriePage(props: KategoriePageProps) {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
             {texte && (
               <div className="lg:col-span-7">
-                <SectionHeading id="angaben-titel" nummer="02" eyebrow="Angaben" title="Angaben zu dieser Kategorie" />
+                <SectionHeading id="angaben-titel" title="Angaben zu dieser Kategorie" />
                 <div className="prose-sm24 mt-5">
                   {texte.absaetze.map((absatz) => (
                     <p key={absatz}>{absatz}</p>
@@ -186,7 +184,7 @@ export default async function KategoriePage(props: KategoriePageProps) {
             )}
 
             <nav aria-label="Weitere Kategorien" className={texte ? 'lg:col-span-5' : 'lg:col-span-7'}>
-              <p id={texte ? undefined : 'angaben-titel'} className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <p id={texte ? undefined : 'angaben-titel'} className="text-caption font-semibold text-foreground-muted">
                 Weiter im Shop
               </p>
               <ul className="mt-3 border-t border-border">

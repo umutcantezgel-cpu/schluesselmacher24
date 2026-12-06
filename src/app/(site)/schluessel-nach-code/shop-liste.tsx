@@ -192,7 +192,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
 
         {/* Zähler und Filter-Knopf in einer Zeile; der Knopf nur am Smartphone (unter 360 px darf er umbrechen) */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="whitespace-nowrap font-mono text-small tabular-nums text-foreground-muted" aria-live="polite">
+          <p className="whitespace-nowrap text-small tabular-nums text-foreground-muted" aria-live="polite">
             <strong className="font-bold text-foreground">{results.length}</strong> von {lines.length} {lines.length === 1 ? 'Produkt' : 'Produkten'}
             {codeTrefferSichtbar > 0 && (
               <span className="sr-only">
@@ -378,7 +378,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                           'Ohne Herstellerangabe'
                         )}
                       </h3>
-                      <p className="font-mono text-caption tabular-nums text-foreground-muted">
+                      <p className="text-caption font-semibold tabular-nums text-foreground-muted">
                         {gruppe.lines.length} {gruppe.lines.length === 1 ? 'Produkt' : 'Produkte'}
                         {/* „Preis je Stück“ nur, wenn mindestens ein Produkt der Gruppe einen Preis zeigt (R9) */}
                         {gruppe.lines.some((line) => verfuegbarkeitVon(line) === 'lieferbar') && ' · Preis je Stück'}
@@ -392,7 +392,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                     const listenId = `${id}-gruppe-${schluessel}`;
                     return (
                       <div key={systemGruppe.name ?? 'ohne-system'} className={cn(mitKoepfen && 'mt-6')}>
-                        {systemGruppe.name && <h4 className="eyebrow">System {systemGruppe.name}</h4>}
+                        {systemGruppe.name && <h4 className="text-caption font-semibold text-foreground-muted">System {systemGruppe.name}</h4>}
                         <ul id={listenId} className={cn('border-t border-border', systemGruppe.name && 'mt-3')}>
                           {systemGruppe.lines.map((line, zeile) => {
                             const aufgeklappteZeile = zeile >= VORSCHAU && offen;
@@ -466,7 +466,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                                 'Weniger anzeigen'
                               ) : (
                                 <>
-                                  Alle <span className="font-mono tabular-nums">{systemGruppe.lines.length}</span> anzeigen
+                                  Alle <span className="font-semibold tabular-nums">{systemGruppe.lines.length}</span> anzeigen
                                 </>
                               )}
                             </span>

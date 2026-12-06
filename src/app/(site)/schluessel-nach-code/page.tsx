@@ -12,22 +12,13 @@ import { PROCESS_LABELS } from '@/lib/navigation';
 import type { NavLink } from '@/lib/navigation';
 import type { Rubrik, RubrikSchritt } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
-import { ausschnittStil } from '@/components/ui/image-placeholder';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
-import { BereichIcon } from '@/components/visual/bereich-icon';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { IconGleichschliessendeZylinder } from '@/components/visual/icons/gleichschliessende-zylinder';
-import { IconSicherungskarte } from '@/components/visual/icons/sicherungskarte';
-import { IconSchluesselNachVorlage } from '@/components/visual/icons/schluessel-nach-vorlage';
-import { IconVersandPaket } from '@/components/visual/icons/versand-paket';
-import {
-  CODE_FUNDSTELLE_AUSSCHNITT,
-  CodeFundstelleGrafik,
-} from '@/components/visual/generators/code-fundstelle';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
+import { WeiterLinks } from '../artikel/artikel-ansicht';
 
 import { HerstellerMarke } from './hersteller-marke';
 import { ShopListe } from './shop-liste';
@@ -66,22 +57,6 @@ const BASE_LINKS: NavLink[] = [
     description: 'Was Sie bei uns direkt bestellen oder anfragen können.',
   },
 ];
-
-/** Fach-Icon je Ziel der Weiterlesen-Liste; ohne eigenes Motiv der Bereich. */
-function WeiterIcon({ href }: { href: string }) {
-  switch (href) {
-    case '/schluessel-nach-vorlage':
-      return <IconSchluesselNachVorlage size={32} />;
-    case '/ratgeber/schluesselcode-finden':
-      return <IconSicherungskarte size={32} />;
-    case '/gleichschliessende-zylinder':
-      return <IconGleichschliessendeZylinder size={32} />;
-    case '/rechtliches/versand-und-zahlung':
-      return <IconVersandPaket size={32} />;
-    default:
-      return <BereichIcon area="schluessel-nach-code" size={32} />;
-  }
-}
 
 /** Titel und Beschreibung ohne lieferbares Codeprodukt (A-046, FA-INHALT-03I): nichts ist direkt bestellbar. */
 const OHNE_PRODUKTE_SEO = {
@@ -203,16 +178,7 @@ export default async function SchluesselNachCodePage() {
             </ButtonLink>
           )
         }
-        visual={
-          /* Blickfang im Kopf (E4-L-23): die Fundstelle allein auf Papier, ohne zweite Kopfzeile;
-             der Wortlaut steht im Alternativtext (E6-BEFUND2-H05, U10). */
-          <div className="sm24-ausschnitt overflow-hidden" style={ausschnittStil(CODE_FUNDSTELLE_AUSSCHNITT)}>
-            <CodeFundstelleGrafik
-              params={{ ort: 'schluesselkopf', beschriftung: true }}
-              title="Wo steht der Code? Schlüsselnummer auf dem Schlüsselkopf"
-            />
-          </div>
-        }
+        bild={{ bildId: 'L16', ratio: '16/9' }}
       >
         {/* Hinweis als Zeile mit Glyphe, ohne Rahmen und Fettung (K-006, E6-BEFUND2-H05, U2) */}
         <div role="note" className="flex max-w-measure items-start gap-3 text-small leading-relaxed text-foreground-muted">
@@ -242,8 +208,6 @@ export default async function SchluesselNachCodePage() {
         <Section id="codelinien" tight labelledBy="trefferliste-titel">
           <SectionHeading
             id="trefferliste-titel"
-            nummer="01"
-            eyebrow="Anfrage"
             title="Code anfragen"
             lead={
               page?.intro
@@ -273,8 +237,6 @@ export default async function SchluesselNachCodePage() {
       <Section id="codelinien" tight labelledBy="trefferliste-titel">
         <SectionHeading
           id="trefferliste-titel"
-          nummer="01"
-          eyebrow="Produkte"
           title="Passenden Schlüssel finden"
           lead={
             page?.intro
@@ -299,8 +261,6 @@ export default async function SchluesselNachCodePage() {
       <Section tone="muted" tight labelledBy="kategorien-titel">
         <SectionHeading
           id="kategorien-titel"
-          nummer="02"
-          eyebrow="Hersteller"
           title="Schlüssel nach Hersteller"
           lead="Für jeden Hersteller gibt es eine eigene Seite mit seinen Systemen und Codes."
         />
@@ -313,10 +273,10 @@ export default async function SchluesselNachCodePage() {
                 className="group flex min-h-touch-lg items-center gap-4 py-4 transition-colors duration-quick"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block text-body font-semibold text-foreground group-hover:text-area-strong">
+                  <span className="block text-body font-semibold text-foreground group-hover:text-accent">
                     {eintrag.name}
                   </span>
-                  <span className="mt-0.5 block font-mono text-caption tabular-nums text-foreground-muted">
+                  <span className="mt-0.5 block text-caption tabular-nums text-foreground-muted">
                     {formatNumber(eintrag.lines.length)} {eintrag.lines.length === 1 ? 'Produkt' : 'Produkte'}
                     {eintrag.systeme.some((sys) => sys.name) &&
                       ` · ${eintrag.systeme.filter((sys) => sys.name).length} ${eintrag.systeme.filter((sys) => sys.name).length === 1 ? 'System' : 'Systeme'}`}
@@ -330,7 +290,7 @@ export default async function SchluesselNachCodePage() {
                 )}
                 <GlyphPfeilRechts
                   size={16}
-                  className="shrink-0 text-foreground-subtle transition-transform duration-base ease-standard group-hover:translate-x-1 group-hover:text-area-strong"
+                  className="shrink-0 text-foreground-subtle transition-transform duration-base ease-standard group-hover:translate-x-1 group-hover:text-accent"
                 />
               </Link>
             </li>
@@ -339,7 +299,7 @@ export default async function SchluesselNachCodePage() {
 
         {kategorienMitLinien.length > 0 && (
           <>
-            <p className="mt-10 font-mono text-caption uppercase tracking-label text-foreground-muted">Nach Kategorie</p>
+            <p className="mt-10 text-caption font-semibold text-foreground-muted">Nach Kategorie</p>
             <ul className="mt-3 flex flex-wrap gap-x-6 border-t border-border pt-2">
               {kategorienMitLinien.map(({ kategorie }) => (
                 <li key={kategorie.id}>
@@ -364,7 +324,6 @@ export default async function SchluesselNachCodePage() {
       {/* Ablauf aus den Rubrikdaten (G-10, G-11); ohne Direktkauf die Schritte der Anfrage (FA-INHALT-03I) */}
       <RubrikAblaufAbschnitt
         rubrik={ablaufRubrik}
-        nummer={ohneProdukte || !mitUebersicht ? '02' : '03'}
         titel={direktkauf ? 'Vom Code zum fertigen Schlüssel' : 'Vom Code zur Anfrage'}
         lead={
           direktkauf
@@ -388,8 +347,6 @@ export default async function SchluesselNachCodePage() {
       <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading
           id="weiter-titel"
-          nummer={ohneProdukte || !mitUebersicht ? '03' : '04'}
-          eyebrow="Weiterlesen"
           title="Passende Bereiche und Erklärungen"
           lead="Hier geht es weiter, wenn der Code fehlt oder mehrere Türen zusammengehören."
         />
@@ -397,38 +354,10 @@ export default async function SchluesselNachCodePage() {
         {/* Tutorial-Hinweis (FA-INHALT-01B): erscheint nur mit veröffentlichtem, zugeordnetem Tutorial. */}
         <TutorialHinweisSeite verweise={tutorials} ort="schluessel-nach-code" className="mt-8 max-w-3xl" />
 
-        {/* Stückliste mit Fach-Icons: die ganze Zeile ist der Link */}
-        <ol className="mt-8 border-t border-border">
-          {links.map((link, index) => (
-            <li key={link.href} className="border-b border-border">
-              <Link
-                href={link.href}
-                className="group flex min-h-touch items-center gap-4 py-6 transition-colors duration-quick ease-standard sm:gap-6"
-              >
-                <span className="w-6 shrink-0 font-mono text-caption tabular-nums text-foreground-muted sm:w-8">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="shrink-0 text-area-strong">
-                  <WeiterIcon href={link.href} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-title-sm font-semibold text-foreground group-hover:text-area-strong">
-                    {link.label}
-                  </span>
-                  {link.description && (
-                    <span className="mt-1 block max-w-measure text-small text-foreground-muted">
-                      {link.description}
-                    </span>
-                  )}
-                </span>
-                <GlyphPfeilRechts
-                  size={18}
-                  className="shrink-0 text-foreground-subtle transition-transform duration-base ease-standard group-hover:translate-x-1 group-hover:text-area-strong"
-                />
-              </Link>
-            </li>
-          ))}
-        </ol>
+        {/* Weiterführende Ziele als Textlinks mit Pfeil, ohne Nummern und Icons */}
+        <div className="mt-8">
+          <WeiterLinks links={links} />
+        </div>
       </Section>
     </>
   );
