@@ -1,7 +1,7 @@
 # JSON-Prompts für alle fehlenden Bilder (Paket BP-JSON, 6. Dezember 2026)
 
 Hier liegen die Prompts für jedes Bild, das der Seite noch fehlt, als JSON für Gemini. Stand der Zählung:
-**142 Aufträge: 136 für 77 Bildlücken und 6 Nachbesserungen für 2 Bilder** (Bild-ID je Fassung; Desktop und Mobil
+**129 Aufträge: 123 für 68 Bildlücken und 6 Nachbesserungen für 2 Bilder** (Bild-ID je Fassung; Desktop und Mobil
 zählen einzeln). Fehlend heißt: Die Bild-ID hat noch keinen Eintrag im Bildregister `src/bilder/register.ts`. Bilder,
 die schon geliefert und eingelesen sind, stehen hier nicht mehr, außer den Nachbesserungen in J-15.
 
@@ -26,6 +26,12 @@ einer anderen Sitzung (`00-START.md`, `prompts/`, Lose `P1-PROBELAUF.md`, `P2-MU
 `G-P3-02.md` und `DE-DESIGNELEMENTE.md`, Generator `../werkzeuge/json_prompts.py`). Sie deckt alle Aufträge ab, auch die
 schon gelieferten. Die Lose J-01 bis J-15 hier enthalten nur, was der Seite noch fehlt, dazu die Nachbesserungen.
 
+**Nachtrag 6.12., abends (F5c, A-103):** Aus der Lieferung von heute Abend sind neun Bilder eingelesen: L04, L13, L22,
+L39, L42, L48, L50, R15 und R18. Ihre 13 Aufträge sind aus den Losen gefallen; Platz und Nummer der übrigen bleiben,
+die Lücken in den Losen bleiben frei. Für R07, L08 und L32 hat kein Bild bestanden (R07 Tür offen, L08 Spur von
+Original und Kopie verschieden, L32 Prägezeichen auf dem Stulp). Ihre Aufträge haben dafür neue Zusatzvorgaben.
+A03 bis A05 kamen nur als Render, H03 mobil hielt die Messung der Textzone nicht: Diese Aufträge bleiben offen.
+
 Die Lückenanalyse gegen sicher24 und die Bildmatrix (`LUECKENANALYSE.md`) hat keine weitere Lücke ohne Auftrag gefunden.
 Offen sind dort nur gelieferte Bilder ohne Bildstelle und Stellen, die echtes Material des Inhabers brauchen.
 
@@ -35,7 +41,7 @@ Offen sind dort nur gelieferte Bilder ohne Bildstelle und Stellen, die echtes Ma
 |---|---|
 | `lose/J-01.md` bis `lose/J-15.md` | **Arbeitsdateien.** Je Los bis zu zehn Aufträge: Kopfzeile mit Lieferdatei, Format, Ziel, Alt-Text und Prüfpunkten, darunter der JSON-Block zum Einfügen. |
 | `auftraege/<auftrag_id>.json` | Ein Auftrag vollständig: `auftrag` (Angaben auf Deutsch), `gemini_prompt` (das JSON für Gemini), `prompt_text` (der Originalprompt als Fließtext, Rückfall). |
-| `alle-prompts.json` | Alle 142 Aufträge in einer Datei, z. B. für die Gemini-API (Plan B, Dokument 16). |
+| `alle-prompts.json` | Alle 129 Aufträge in einer Datei, z. B. für die Gemini-API (Plan B, Dokument 16). |
 | `LUECKENANALYSE.md` | Ergebnis der Lückenanalyse: was eingebaut wird, was nur der Inhaber liefern kann, was ohne Auftrag bleibt und warum. |
 | `index.json` | Übersicht: Auftrag, Bild-ID, Variante, Fassung, Priorität, Los, Lieferdatei, Zieldatei, Format, Quelle. |
 | `../werkzeuge/gemini_json.py` | Erzeugt alles hier neu (siehe unten). |
@@ -56,16 +62,16 @@ Die Varianten a, b und c sind je ein eigener Auftrag in einem eigenen Chat (Doku
 Fassung auf die Seite kommt, entscheidet der Inhaber. Bildet Gemini das JSON nicht sauber ab, gilt der Fließtext
 `prompt_text` aus `auftraege/<auftrag_id>.json` (dieselben Sätze, nur ohne Gliederung).
 
-**Eilweg:** Zuerst nur diese 77 Aufträge erzeugen. Sie füllen jede Lücke einmal; die Varianten b und c folgen danach.
+**Eilweg:** Zuerst nur diese 68 Aufträge erzeugen. Sie füllen jede Lücke einmal; die Varianten b und c folgen danach.
 
 H01a-M, DE-H1, DE-H1-mobil, DE-H2, DE-H2-mobil, DE-H3, DE-H3-mobil, DE-H4, DE-H4-mobil, DE-H5, DE-H5-mobil,
 A03a, A04a, A05a, A06a, F01a, F02a, K04a, K17a, L08a, L16a, L17a, L20a, L27a, DE-01 bis DE-10, DE-T1, B03a, K05a,
-K11a, L05a, L06a, L07a, L09a, L10a, L13a, L14a, L29a, L32a, L33a, L36a, L39a, L42a, L43a, L47a, L52a, L53a, R03a,
-R05a, R06a, R07a, L22a, L24a, L26a, L48a, L51a, R09a, R10a, R13a, R14a, R15a, R16a, R18a, H02a-M, H03a-M, L03a, L04a, R04a, L50a.
+K11a, L05a, L06a, L07a, L09a, L10a, L14a, L29a, L32a, L33a, L36a, L43a, L47a, L52a, L53a, R03a,
+R05a, R06a, R07a, L24a, L26a, L51a, R09a, R10a, R13a, R14a, R16a, H02a-M, H03a-M, L03a, R04a.
 
 Nachbesserung (J-15, keine Lücke): K20a und K21a, sobald der Inhaber neue Bilder will (MA-73).
 
-**Erst nach Rückfrage:** L20, L27, DE-01 bis DE-08, DE-10, DE-T1, B03, H02 und H03 mobil sowie R18 haben im Code noch keine
+**Erst nach Rückfrage:** L20, L27, DE-01 bis DE-08, DE-10, DE-T1, B03, H02 und H03 mobil haben im Code noch keine
 Bildstelle. Nach der Lieferung erscheinen sie nirgends von selbst (Gründe in `LUECKENANALYSE.md`). Wer Zeit sparen will,
 erzeugt zuerst alle anderen Aufträge.
 
@@ -93,19 +99,19 @@ Eine ID je Datei. Endung `.png`, `.jpg` oder `.webp`. Kein Zuschnitt, keine Bear
 | J-05 | 10 | P1 | L16, L17, L20, L27 |
 | J-06 | 10 | P1 2, P2 8 | L27, DE-01 bis DE-08 |
 | J-07 | 10 | P2 | DE-09, DE-10, DE-T1, B03, K05, K11, L05 |
-| J-08 | 10 | P2 | L05, L06, L07, L09, L10, L13 |
-| J-09 | 10 | P2 | L13, L14, L29, L32, L33, L36 |
-| J-10 | 10 | P2 | L36, L39, L42, L43, L47, L52 |
+| J-08 | 9 | P2 | L05, L06, L07, L09, L10 |
+| J-09 | 9 | P2 | L14, L29, L32, L33, L36 |
+| J-10 | 6 | P2 | L36, L43, L47, L52 |
 | J-11 | 10 | P2 | L52, L53, R03, R05, R06, R07 |
-| J-12 | 10 | P2 1, P3 9 | R07, L22, L24, L26, L48, L51, R09, R10, R13, R14 |
-| J-13 | 9 | P1 6, P3 3 | R15, R16, R18, H02 mobil, H03 mobil |
-| J-14 | 7 | P2 6, P3 1 | L03, L04, R04, L50 |
+| J-12 | 8 | P2 1, P3 7 | R07, L24, L26, L51, R09, R10, R13, R14 |
+| J-13 | 7 | P1 6, P3 1 | R16, H02 mobil, H03 mobil |
+| J-14 | 4 | P2 | L03, R04 |
 | J-15 | 6 | P1 | K20, K21 (Nachbesserung) |
 
 Hinweise:
 
 - **A03 bis A06** nur als Zeichnung (D-KACHELSTIL). Renderfassungen sind nicht mehr enthalten.
-- **J-14** kam als letztes Los dazu, damit sich in J-01 bis J-13 nichts verschiebt. Es darf vorgezogen werden: An den vier Stellen steht auf der Produktion heute der Platzhalter (Kopf von `/autoschluessel/funkschluessel` und `/seniorenmobile`, Inhalt von `/autoschluessel/marken`, Ratgeber „Welche Schließanlage passt zu meinem Objekt?“).
+- **J-14** kam als letztes Los dazu, damit sich in J-01 bis J-13 nichts verschiebt. Es darf vorgezogen werden: An den zwei Stellen steht auf der Produktion heute der Platzhalter (Inhalt von `/autoschluessel/marken`, Ratgeber „Welche Schließanlage passt zu meinem Objekt?“). L04 und L50 sind seit F5c wieder belegt (A-103).
 - **J-15** sind Nachbesserungen: K20 und K21 stehen schon auf der Seite. Neue Bilder ersetzen die Master nur nach Wahl des Inhabers (MA-73); bis dahin bleiben die bisherigen live. Prüfen wie immer mit KL-1 bis KL-10, dazu besonders: keine Stirnseite und kein Schlüsselkanal zu sehen, Ober- und Unterkante waagrecht und parallel.
 - **H02 und H03 mobil** (J-13) nur, wenn der Inhaber den Kopf der Startseite wechseln will. Gewählt ist H01 (D-HERO); H02 und H03 liegen als Desktop-Reserve vor.
 - **E01 bis E08** sind echte Fotos des Inhabers und werden nie erzeugt. Marken- und Modellseiten bleiben bis E08 ohne Kopfbild (K-39): Dasselbe erzeugte Bild auf 60 Seiten brächte keinen Informationsgewinn (R3).

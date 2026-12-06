@@ -2198,7 +2198,8 @@
   ],
   "extra_safeguards": [
    "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "The two key blades must have exactly the same cut pattern, notch for notch, so that the new key is visibly an exact copy of the original."
+   "The two key blades must have exactly the same cut pattern, notch for notch, so that the new key is visibly an exact copy of the original.",
+   "Both blades carry the same track: the same length along the blade, the same number of waves and the same edge profile; the new copy has the same round release button as the original."
   ],
   "output": {
    "aspect_ratio": "4:3",
@@ -2269,7 +2270,8 @@
   ],
   "extra_safeguards": [
    "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "The two key blades must have exactly the same cut pattern, notch for notch, so that the new key is visibly an exact copy of the original."
+   "The two key blades must have exactly the same cut pattern, notch for notch, so that the new key is visibly an exact copy of the original.",
+   "Both blades carry the same track: the same length along the blade, the same number of waves and the same edge profile; the new copy has the same round release button as the original."
   ],
   "output": {
    "aspect_ratio": "4:3",
@@ -2339,7 +2341,8 @@
   ],
   "extra_safeguards": [
    "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "The two key blades must have exactly the same cut pattern, notch for notch, so that the new key is visibly an exact copy of the original."
+   "The two key blades must have exactly the same cut pattern, notch for notch, so that the new key is visibly an exact copy of the original.",
+   "Both blades carry the same track: the same length along the blade, the same number of waves and the same edge profile; the new copy has the same round release button as the original."
   ],
   "output": {
    "aspect_ratio": "4:3",
@@ -4768,143 +4771,6 @@
    "sentence": "Landscape image, aspect ratio 4:3."
   }
  },
- "L13a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "Close-up of a slim black smart key fob lying on a light oak table, its small emergency key pulled halfway out of a slot at the end of the fob.",
-   "The short metal blade of the emergency key with its clean cuts is clearly visible, and the fob has plain buttons without symbols.",
-   "Very close macro view from the front left at a low angle, razor-sharp focus on the blade of the emergency key, the rest of the fob and the table falling into soft blur."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "one slim black smart key fob lying on a light oak table",
-   "the small emergency key pulled halfway out of a slot at the end of the fob",
-   "the short metal blade of the emergency key with clean cuts, clearly visible",
-   "the fob with plain buttons",
-   "razor-sharp focus on the blade of the emergency key, with the rest of the fob and the table in soft blur"
-  ],
-  "checkpoints": [
-   "Emergency key plausible: short blade with clean cuts, head fits into the opening of the smart key.",
-   "No emblems, no button symbols, no embossing.",
-   "Macro close-up: sharp focus on the blade, background soft."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind.",
-   "The emergency key is still inserted in the fob and only pulled halfway out of its slot; it must not lie separately beside the fob.",
-   "The buttons of the fob are flat and blank: no raised or printed symbols."
-  ],
-  "output": {
-   "aspect_ratio": "3:2",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 3:2."
-  }
- },
- "L13b": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "Close-up of a slim black smart key fob lying on a light oak table, its small emergency key fully removed and lying parallel next to the fob.",
-   "The short metal blade of the emergency key with its clean cuts is clearly visible, and the fob has plain buttons without symbols.",
-   "Very close macro view from the front left at a low angle, razor-sharp focus on the blade of the emergency key, the rest of the fob and the table falling into soft blur."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "one slim black smart key fob lying on a light oak table",
-   "one small emergency key fully removed and lying parallel next to the fob",
-   "the short metal blade of the emergency key with clean cuts, clearly visible",
-   "the fob with plain buttons",
-   "razor-sharp focus on the blade of the emergency key, with the rest of the fob and the table in soft blur"
-  ],
-  "checkpoints": [
-   "Emergency key plausible: short blade with clean cuts, head fits into the opening of the smart key.",
-   "No emblems, no button symbols, no embossing.",
-   "Macro close-up: sharp focus on the blade, background soft."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind.",
-   "The buttons of the fob are flat and blank: no raised or printed symbols."
-  ],
-  "output": {
-   "aspect_ratio": "3:2",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 3:2."
-  }
- },
  "L14a": {
   "image_type": "Photorealistic close-up product photo in its place of use.",
   "scene": [
@@ -5218,6 +5084,9 @@
    "distorted or melted geometry",
    "extra or merged fingers"
   ],
+  "extra_safeguards": [
+   "The faceplate is completely smooth metal: no stamped, engraved or embossed characters, numbers, marks or logos anywhere on it, also not below the bolts or the latch."
+  ],
   "output": {
    "aspect_ratio": "4:3",
    "orientation": "landscape",
@@ -5281,6 +5150,9 @@
    "bokeh balls",
    "distorted or melted geometry",
    "extra or merged fingers"
+  ],
+  "extra_safeguards": [
+   "The faceplate is completely smooth metal: no stamped, engraved or embossed characters, numbers, marks or logos anywhere on it, also not below the bolts or the latch."
   ],
   "output": {
    "aspect_ratio": "4:3",
@@ -5521,264 +5393,6 @@
    "Show the panic bar across nearly the full door width, plausibly fixed at both ends.",
    "Show no people and no lettering on the door or the wall.",
    "Show no sign above the door."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "output": {
-   "aspect_ratio": "4:3",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 4:3."
-  }
- },
- "L39a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "A half-open white interior door with a freshly mounted brushed stainless steel lever handle on a round rose and a matching round escutcheon with a profile cylinder below it.",
-   "On a small light oak step stool right next to the door edge lies a compact cordless screwdriver in plain grey and black with a bit inserted, beside a small dish of screws.",
-   "Close-up at handle height from a three-quarter angle on the opening side, the handle and the screwdriver together in the centre of the frame.",
-   "A bright room with white walls and a light oak floor is softly blurred behind."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "a half-open white interior door with a freshly mounted brushed stainless steel lever handle on a round rose",
-   "a matching round escutcheon with a profile cylinder below the handle",
-   "a compact cordless screwdriver in plain grey and black with a bit inserted, lying on a small light oak step stool right next to the door edge",
-   "a small dish of screws beside the screwdriver on the step stool",
-   "the handle and the screwdriver together in the centre of the frame",
-   "a bright room with white walls and a light oak floor, softly blurred behind"
-  ],
-  "checkpoints": [
-   "Show a cordless screwdriver with no brand, no lettering, and not in the typical colour of a well-known tool brand.",
-   "Show the handle and cylinder rose plausibly mounted.",
-   "Show no hands and no people."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "output": {
-   "aspect_ratio": "4:3",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 4:3."
-  }
- },
- "L39b": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "A half-open white interior door with a freshly mounted brushed stainless steel lever handle on a round rose and a matching round escutcheon with a profile cylinder below it.",
-   "On a small light oak step stool right next to the door edge lies a compact cordless screwdriver in plain grey and black with a bit inserted, beside a small dish of screws.",
-   "Wider view from inside the room at hip height, the door edge with the handle and the step stool with the screwdriver together in the centre of the frame.",
-   "A bright room with white walls and a light oak floor is softly blurred behind."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "a half-open white interior door with a freshly mounted brushed stainless steel lever handle on a round rose",
-   "a matching round escutcheon with a profile cylinder below the handle",
-   "a compact cordless screwdriver in plain grey and black with a bit inserted, lying on a small light oak step stool right next to the door edge",
-   "a small dish of screws beside the screwdriver on the step stool",
-   "the door edge with the handle and the step stool with the screwdriver together in the centre of the frame",
-   "a bright room with white walls and a light oak floor, softly blurred behind"
-  ],
-  "checkpoints": [
-   "Show a cordless screwdriver with no brand, no lettering, and not in the typical colour of a well-known tool brand.",
-   "Show the handle and cylinder rose plausibly mounted.",
-   "Show no hands and no people."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "output": {
-   "aspect_ratio": "4:3",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 4:3."
-  }
- },
- "L42a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "A white tilt-and-turn window stands slightly open, and the narrow edge of the sash shows a fitting with a mushroom-head locking cam next to a matching steel keeper on the frame.",
-   "Just above, the white lockable window handle with a small key cylinder in its base is visible, without a key inserted.",
-   "Close-up along the sash edge from the inside at a low three-quarter angle, the mushroom-head cam in the centre of the frame and the handle soft above it.",
-   "A bright room with a light windowsill and a softly blurred green garden outside."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "one white tilt-and-turn window stands slightly open",
-   "a mushroom-head locking cam in the centre of the frame along the narrow sash edge, next to a matching steel keeper on the frame",
-   "a white lockable window handle with a small key cylinder in its base, softly blurred, just above the cam, with no key inserted",
-   "a bright room with a light windowsill",
-   "a softly blurred green garden outside the window"
-  ],
-  "checkpoints": [
-   "The mushroom-head locking cam and the steel keeper are plausible and nothing floats.",
-   "The lockable handle has a small key cylinder, no key is inserted and there is no curtain.",
-   "No lettering or text anywhere in the image."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "output": {
-   "aspect_ratio": "4:3",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 4:3."
-  }
- },
- "L42b": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "A white tilt-and-turn window stands slightly open, and the narrow edge of the sash shows a fitting with a mushroom-head locking cam next to a matching steel keeper on the frame.",
-   "Just above, the white lockable window handle with a small key cylinder in its base is visible, without a key inserted.",
-   "Close-up from the inside at handle height, the lockable handle in the centre of the frame and the mushroom-head cam soft below it at the open sash edge.",
-   "A bright room with a light windowsill and a softly blurred green garden outside."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "one white tilt-and-turn window stands slightly open",
-   "a white lockable window handle with a small key cylinder in its base, with no key inserted, in the centre of the frame",
-   "a mushroom-head locking cam, softly blurred below the handle at the open sash edge, next to a matching steel keeper on the frame",
-   "a bright room with a light windowsill",
-   "a softly blurred green garden outside the window"
-  ],
-  "checkpoints": [
-   "The mushroom-head locking cam and the steel keeper are plausible and nothing floats.",
-   "The lockable handle has a small key cylinder, no key is inserted and there is no curtain.",
-   "No lettering or text anywhere in the image."
   ],
   "strictly_forbidden": [
    "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
@@ -6775,6 +6389,9 @@
    "distorted or melted geometry",
    "extra or merged fingers"
   ],
+  "extra_safeguards": [
+   "The door is fully closed and sits flush in its frame: no gap, no visible free door edge with a protruding latch, no view past the door into another room; coat rail and plant stand in the apartment hallway on the viewer's side of the door."
+  ],
   "output": {
    "aspect_ratio": "16:9",
    "orientation": "landscape",
@@ -6839,78 +6456,14 @@
    "distorted or melted geometry",
    "extra or merged fingers"
   ],
+  "extra_safeguards": [
+   "The door is fully closed and sits flush in its frame: no gap, no visible free door edge with a protruding latch, no view past the door into another room; coat rail and plant stand in the apartment hallway on the viewer's side of the door."
+  ],
   "output": {
    "aspect_ratio": "16:9",
    "orientation": "landscape",
    "number_of_images": 1,
    "sentence": "Landscape image, aspect ratio 16:9."
-  }
- },
- "L22a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "A bright, quiet hotel corridor with light grey carpet, white walls and a row of room doors in natural oak veneer along the right side, seen at eye level.",
-   "Each door has a slim stainless-steel electronic lock fitting with a lever handle and a small dark reader field, and the nearest fitting in the foreground is razor-sharp while the corridor behind it falls into soft blur.",
-   "Soft daylight enters through a window on the left side of the corridor.",
-   "The doors carry no room numbers, no signs and no door hangers."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "a bright, quiet hotel corridor with light grey carpet and white walls, seen at eye level",
-   "a row of room doors in natural oak veneer along the right side",
-   "each door with a slim stainless-steel electronic lock fitting, lever handle and small dark reader field",
-   "the nearest fitting in the foreground razor-sharp, with the corridor behind it in soft blur",
-   "soft daylight entering through a window on the left side of the corridor"
-  ],
-  "checkpoints": [
-   "Show no room numbers, signs, pictograms or door hangers.",
-   "Show no people, not even blurred at the far end of the corridor.",
-   "Show brand-neutral fittings, with no illuminated character display on the reader field."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
-  ],
-  "output": {
-   "aspect_ratio": "4:3",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 4:3."
   }
  },
  "L24a": {
@@ -7043,71 +6596,6 @@
    "orientation": "landscape",
    "number_of_images": 1,
    "sentence": "Landscape image, aspect ratio 4:3."
-  }
- },
- "L48a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "Close-up of the ignition lock in the smooth light grey inner leg shield panel of a modern motor scooter, with a key with a black plastic head inserted.",
-   "The round lock face sits in the centre of the frame, and the curved panel around it is plain and without any markings.",
-   "Seen from the seat side at a slight angle from above, with a bright courtyard softly blurred behind."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "a close-up of the ignition lock in the smooth light grey inner leg shield panel of a modern motor scooter",
-   "one key with a black plastic head inserted in the lock",
-   "the round lock face centred in the frame, with the curved panel around it plain and without markings",
-   "seen from the seat side at a slight angle from above, with a bright courtyard softly blurred behind"
-  ],
-  "checkpoints": [
-   "Show the leg shield panel plain, with no brand, emblem or lettering, and without the form of any known scooter model.",
-   "Show the key plausibly seated in the lock.",
-   "Show no person and no number plate."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
-  ],
-  "output": {
-   "aspect_ratio": "16:9",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 16:9."
   }
  },
  "L51a": {
@@ -7440,72 +6928,6 @@
    "sentence": "Landscape image, aspect ratio 16:9."
   }
  },
- "R15a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "A nickel double profile cylinder lies on its side on a light oak table.",
-   "One key is fully inserted from the left and a second identical key is inserted from the right at the same time.",
-   "Seen from the front at a low angle, the cylinder with both keys sits in the centre of the frame.",
-   "A white wall and a small green plant are softly blurred in the background."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "one nickel double profile cylinder lying on its side on a light oak table",
-   "one key fully inserted from the left side of the cylinder",
-   "one second identical key fully inserted from the right side at the same time",
-   "the cylinder with both keys seen from the front at a low angle, centred in the frame",
-   "a white wall and a small green plant softly blurred in the background"
-  ],
-  "checkpoints": [
-   "Both keys are fully inserted and identical; the cylinder's bit is visible in the centre.",
-   "Nothing is fused or doubled."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
-  ],
-  "output": {
-   "aspect_ratio": "16:9",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 16:9."
-  }
- },
  "R16a": {
   "image_type": "Photorealistic close-up product photo in its place of use.",
   "scene": [
@@ -7548,73 +6970,6 @@
    "No door numbers, name plates or room signs.",
    "The image does not look like a photomontage; perspective and light are consistent.",
    "The doors carry mechanical lever handles and profile cylinders."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
-  ],
-  "output": {
-   "aspect_ratio": "16:9",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 16:9."
-  }
- },
- "R18a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "Two opened flip-key shells lie side by side on a light grey repair mat.",
-   "On the left lies an old, scratched shell with its circuit board and folded blade still inside, and on the right lies a new, empty matte black shell of the same shape.",
-   "A precision screwdriver with a plain grey handle lies in front of them.",
-   "Seen from the front at an angle of about forty-five degrees from above, both shells sit in the centre of the frame."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "exactly two opened flip-key shells lying side by side on a light grey repair mat",
-   "on the left an old, scratched shell with its circuit board and folded blade still inside",
-   "on the right a new, empty matte black shell of the same shape",
-   "a precision screwdriver with a plain grey handle lying in front of both shells",
-   "both shells seen from the front at about forty-five degrees from above, in the centre of the frame"
-  ],
-  "checkpoints": [
-   "The circuit board carries no lettering and the shell no emblem.",
-   "Not a customer example; not captioned as a before-and-after of an order.",
-   "Both shells are open, with the tool lying in front of them."
   ],
   "strictly_forbidden": [
    "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
@@ -8169,146 +7524,6 @@
    "sentence": "Landscape image, aspect ratio 4:3."
   }
  },
- "L04a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "An opened remote car key lies on a light grey repair mat on a bright workbench: the plastic shell is split into two halves, the small dark green circuit board with its button contacts lies beside them and a plain coin cell battery rests next to the board.",
-   "A slim precision screwdriver with a plain grey handle and a small plastic opening lever lie neatly at the edge of the mat.",
-   "Three-quarter view from the front, slightly from above, the opened key in the centre and in sharp focus.",
-   "In the soft background a white wall and a small green plant."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "an opened remote car key lying on a light grey repair mat on a bright workbench",
-   "the plastic shell split into two halves",
-   "a small dark green circuit board with button contacts lying beside the shell halves",
-   "a plain coin cell battery resting next to the board",
-   "a slim precision screwdriver with a plain grey handle and a small plastic opening lever lying neatly at the edge of the mat",
-   "a white wall and a small green plant in the soft background",
-   "three-quarter view from the front, slightly from above, the opened key in the centre and in sharp focus"
-  ],
-  "checkpoints": [
-   "The circuit board shows no lettering and no component numbers, and the coin cell shows no print; an image with any lettering or component numbers on the circuit board or any print on the coin cell is to be discarded.",
-   "The parts fit together: the shell has a battery compartment, the circuit board matches the size of the shell, and the key blade is attached to the shell.",
-   "The screwdriver and the opening lever show no logo, and the shell shows no emblem."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind."
-  ],
-  "output": {
-   "aspect_ratio": "4:3",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 4:3."
-  }
- },
- "L04b": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "An opened remote car key lies on a light grey repair mat on a bright workbench: the plastic shell is split into two halves, the small dark green circuit board with its button contacts lies beside them and a plain coin cell battery rests next to the board.",
-   "A slim precision screwdriver with a plain grey handle and a small plastic opening lever lie neatly at the edge of the mat.",
-   "Low camera angle from the front right, the circuit board and the opened shell in sharp focus in the centre, the tools softly blurred at the edge.",
-   "In the soft background a white wall and a small green plant."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "an opened remote car key lying on a light grey repair mat on a bright workbench",
-   "the plastic shell split into two halves",
-   "a small dark green circuit board with button contacts lying beside the shell halves",
-   "a plain coin cell battery resting next to the board",
-   "a slim precision screwdriver with a plain grey handle and a small plastic opening lever lying neatly at the edge of the mat",
-   "a white wall and a small green plant in the soft background",
-   "low camera angle from the front right, the circuit board and the opened shell in sharp focus in the centre, the tools softly blurred at the edge"
-  ],
-  "checkpoints": [
-   "The circuit board shows no lettering and no component numbers, and the coin cell shows no print; an image with any lettering or component numbers on the circuit board or any print on the coin cell is to be discarded.",
-   "The parts fit together: the shell has a battery compartment, the circuit board matches the size of the shell, and the key blade is attached to the shell.",
-   "The screwdriver and the opening lever show no logo, and the shell shows no emblem."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind."
-  ],
-  "output": {
-   "aspect_ratio": "4:3",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 4:3."
-  }
- },
  "R04a": {
   "image_type": "Photorealistic close-up product photo in its place of use.",
   "scene": [
@@ -8441,76 +7656,6 @@
   ],
   "extra_safeguards": [
    "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind."
-  ],
-  "output": {
-   "aspect_ratio": "16:9",
-   "orientation": "landscape",
-   "number_of_images": 1,
-   "sentence": "Landscape image, aspect ratio 16:9."
-  }
- },
- "L50a": {
-  "image_type": "Photorealistic close-up product photo in its place of use.",
-  "scene": [
-   "Close-up of the control panel on the tiller of a four-wheeled mobility scooter, with a key inserted in the round key switch in the middle of the panel.",
-   "The panel has a plain rotary knob without markings, a few round buttons without symbols and a dark blank display, framed by the two handlebar grips.",
-   "Seen from the seat slightly from above, with the front basket softly blurred below and a bright garden path behind."
-  ],
-  "camera": [
-   "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
-  ],
-  "composition": [
-   "The main subject is centred so that it survives a tighter crop on all sides.",
-   "One clear subject, calm and uncluttered composition."
-  ],
-  "lighting": [
-   "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
-  ],
-  "materials": [
-   "Realistic brushed stainless steel and nickel."
-  ],
-  "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
-  "hardware_rules": [
-   "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
-   "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
-   "No impossible shapes, no duplicated parts, no floating parts."
-  ],
-  "realism_and_quality": [
-   "Premium commercial image quality with true-to-life materials and believable reflections.",
-   "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
-  ],
-  "must_show": [
-   "close-up of the control panel on the tiller of a four-wheeled mobility scooter",
-   "a key inserted in the round key switch in the middle of the panel",
-   "a plain rotary knob without markings",
-   "a few round buttons without symbols",
-   "a dark blank display",
-   "the panel framed by the two handlebar grips",
-   "seen from the seat slightly from above, with the front basket softly blurred below and a bright garden path behind"
-  ],
-  "checkpoints": [
-   "The control panel shows no digits, scales, symbols or brand marks; the rotary knob, the buttons and the display are blank.",
-   "The key sits plausibly inside the round key switch.",
-   "No person and no hands are visible."
-  ],
-  "strictly_forbidden": [
-   "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
-   "No recognizable human faces."
-  ],
-  "avoid": [
-   "cartoon or comic look",
-   "plastic CGI look",
-   "oversaturated colors",
-   "gradient backdrops",
-   "lens flares",
-   "bokeh balls",
-   "distorted or melted geometry",
-   "extra or merged fingers"
-  ],
-  "extra_safeguards": [
-   "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
-   "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind.",
-   "Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
   ],
   "output": {
    "aspect_ratio": "16:9",

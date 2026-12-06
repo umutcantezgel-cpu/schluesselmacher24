@@ -1106,34 +1106,6 @@
   "quelle": "prompts/15-L10-S-b.txt"
  },
  {
-  "auftrag_id": "L13a",
-  "bild_id": "L13",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Smart Key mit Notschlüssel",
-  "prioritaet": "P2",
-  "los": "J-08",
-  "nr_im_los": 10,
-  "lieferdatei": "L13a.png",
-  "datei_final": "src/bilder/leistungen/sm24-l13-autoschluessel-notschluessel.webp",
-  "seitenverhaeltnis": "3:2",
-  "quelle": "prompts/15-L13-S-a.txt"
- },
- {
-  "auftrag_id": "L13b",
-  "bild_id": "L13",
-  "variante": "b",
-  "fassung": "desktop",
-  "titel": "Smart Key mit Notschlüssel",
-  "prioritaet": "P2",
-  "los": "J-09",
-  "nr_im_los": 1,
-  "lieferdatei": "L13b.png",
-  "datei_final": "src/bilder/leistungen/sm24-l13-autoschluessel-notschluessel.webp",
-  "seitenverhaeltnis": "3:2",
-  "quelle": "prompts/15-L13-S-b.txt"
- },
- {
   "auftrag_id": "L14a",
   "bild_id": "L14",
   "variante": "a",
@@ -1272,62 +1244,6 @@
   "datei_final": "src/bilder/leistungen/sm24-l36-tuer-panik-fluchttuer.webp",
   "seitenverhaeltnis": "4:3",
   "quelle": "prompts/15-L36-S-b.txt"
- },
- {
-  "auftrag_id": "L39a",
-  "bild_id": "L39",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Akkuschrauber neben neu montiertem Beschlag",
-  "prioritaet": "P2",
-  "los": "J-10",
-  "nr_im_los": 2,
-  "lieferdatei": "L39a.png",
-  "datei_final": "src/bilder/leistungen/sm24-l39-tuer-montage.webp",
-  "seitenverhaeltnis": "4:3",
-  "quelle": "prompts/15-L39-S-a.txt"
- },
- {
-  "auftrag_id": "L39b",
-  "bild_id": "L39",
-  "variante": "b",
-  "fassung": "desktop",
-  "titel": "Akkuschrauber neben neu montiertem Beschlag",
-  "prioritaet": "P2",
-  "los": "J-10",
-  "nr_im_los": 3,
-  "lieferdatei": "L39b.png",
-  "datei_final": "src/bilder/leistungen/sm24-l39-tuer-montage.webp",
-  "seitenverhaeltnis": "4:3",
-  "quelle": "prompts/15-L39-S-b.txt"
- },
- {
-  "auftrag_id": "L42a",
-  "bild_id": "L42",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Abschließbarer Fenstergriff und Pilzkopfverriegelung",
-  "prioritaet": "P2",
-  "los": "J-10",
-  "nr_im_los": 4,
-  "lieferdatei": "L42a.png",
-  "datei_final": "src/bilder/leistungen/sm24-l42-sicherheit-aussenhaut.webp",
-  "seitenverhaeltnis": "4:3",
-  "quelle": "prompts/15-L42-S-a.txt"
- },
- {
-  "auftrag_id": "L42b",
-  "bild_id": "L42",
-  "variante": "b",
-  "fassung": "desktop",
-  "titel": "Abschließbarer Fenstergriff und Pilzkopfverriegelung",
-  "prioritaet": "P2",
-  "los": "J-10",
-  "nr_im_los": 5,
-  "lieferdatei": "L42b.png",
-  "datei_final": "src/bilder/leistungen/sm24-l42-sicherheit-aussenhaut.webp",
-  "seitenverhaeltnis": "4:3",
-  "quelle": "prompts/15-L42-S-b.txt"
  },
  {
   "auftrag_id": "L43a",
@@ -1554,20 +1470,6 @@
   "quelle": "prompts/15-R07-S-b.txt"
  },
  {
-  "auftrag_id": "L22a",
-  "bild_id": "L22",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Hotelflur mit elektronischen Beschlägen",
-  "prioritaet": "P3",
-  "los": "J-12",
-  "nr_im_los": 2,
-  "lieferdatei": "L22a.png",
-  "datei_final": "src/bilder/leistungen/sm24-l22-zutritt-hotelflur.webp",
-  "seitenverhaeltnis": "4:3",
-  "quelle": "prompts/15-L22-S-a.txt"
- },
- {
   "auftrag_id": "L24a",
   "bild_id": "L24",
   "variante": "a",
@@ -1594,20 +1496,6 @@
   "datei_final": "src/bilder/leistungen/sm24-l26-zutritt-gewerbe.webp",
   "seitenverhaeltnis": "4:3",
   "quelle": "prompts/15-L26-S-a.txt"
- },
- {
-  "auftrag_id": "L48a",
-  "bild_id": "L48",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Rollerschlüssel im Zündschloss",
-  "prioritaet": "P3",
-  "los": "J-12",
-  "nr_im_los": 5,
-  "lieferdatei": "L48a.png",
-  "datei_final": "src/bilder/leistungen/sm24-l48-kopf-roller.webp",
-  "seitenverhaeltnis": "16:9",
-  "quelle": "prompts/15-L48-S-a.txt"
  },
  {
   "auftrag_id": "L51a",
@@ -1680,20 +1568,6 @@
   "quelle": "prompts/15-R14-S-a.txt"
  },
  {
-  "auftrag_id": "R15a",
-  "bild_id": "R15",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Doppelzylinder mit zwei steckenden Schlüsseln",
-  "prioritaet": "P3",
-  "los": "J-13",
-  "nr_im_los": 1,
-  "lieferdatei": "R15a.png",
-  "datei_final": "src/bilder/ratgeber/sm24-r15-tutorial-not-gefahrenfunktion.webp",
-  "seitenverhaeltnis": "16:9",
-  "quelle": "prompts/15-R15-S-a.txt"
- },
- {
   "auftrag_id": "R16a",
   "bild_id": "R16",
   "variante": "a",
@@ -1706,20 +1580,6 @@
   "datei_final": "src/bilder/ratgeber/sm24-r16-tutorial-gleichschliessend.webp",
   "seitenverhaeltnis": "16:9",
   "quelle": "prompts/15-R16-S-a.txt"
- },
- {
-  "auftrag_id": "R18a",
-  "bild_id": "R18",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Altes und neues Klappschlüsselgehäuse",
-  "prioritaet": "P3",
-  "los": "J-13",
-  "nr_im_los": 3,
-  "lieferdatei": "R18a.png",
-  "datei_final": "src/bilder/ratgeber/sm24-r18-tutorial-gehaeuseumbau.webp",
-  "seitenverhaeltnis": "16:9",
-  "quelle": "prompts/15-R18-S-a.txt"
  },
  {
   "auftrag_id": "H02a-M",
@@ -1834,34 +1694,6 @@
   "quelle": "prompts/15-L03-S-b.txt"
  },
  {
-  "auftrag_id": "L04a",
-  "bild_id": "L04",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Geöffneter Funkschlüssel auf Reparaturmatte",
-  "prioritaet": "P2",
-  "los": "J-14",
-  "nr_im_los": 3,
-  "lieferdatei": "L04a.png",
-  "datei_final": "src/bilder/leistungen/sm24-l04-autoschluessel-funkschluessel.webp",
-  "seitenverhaeltnis": "4:3",
-  "quelle": "prompts/15-L04-S-a.txt"
- },
- {
-  "auftrag_id": "L04b",
-  "bild_id": "L04",
-  "variante": "b",
-  "fassung": "desktop",
-  "titel": "Geöffneter Funkschlüssel auf Reparaturmatte",
-  "prioritaet": "P2",
-  "los": "J-14",
-  "nr_im_los": 4,
-  "lieferdatei": "L04b.png",
-  "datei_final": "src/bilder/leistungen/sm24-l04-autoschluessel-funkschluessel.webp",
-  "seitenverhaeltnis": "4:3",
-  "quelle": "prompts/15-L04-S-b.txt"
- },
- {
   "auftrag_id": "R04a",
   "bild_id": "R04",
   "variante": "a",
@@ -1888,20 +1720,6 @@
   "datei_final": "src/bilder/ratgeber/sm24-r04-ratgeber-schliessanlage.webp",
   "seitenverhaeltnis": "16:9",
   "quelle": "prompts/15-R04-S-b.txt"
- },
- {
-  "auftrag_id": "L50a",
-  "bild_id": "L50",
-  "variante": "a",
-  "fassung": "desktop",
-  "titel": "Bedienpult eines Seniorenmobils",
-  "prioritaet": "P3",
-  "los": "J-14",
-  "nr_im_los": 7,
-  "lieferdatei": "L50a.png",
-  "datei_final": "src/bilder/leistungen/sm24-l50-kopf-seniorenmobil.webp",
-  "seitenverhaeltnis": "16:9",
-  "quelle": "prompts/15-L50-S-a.txt"
  },
  {
   "auftrag_id": "K20a",

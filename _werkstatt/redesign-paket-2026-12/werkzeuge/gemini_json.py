@@ -226,10 +226,19 @@ LEHREN_ID = {
     ],
     "L08": [
         "The two key blades must have exactly the same cut pattern, notch for notch, so that the new key is visibly an exact copy of the original.",
+        # Lehre aus der Jury F5c (A-103): Nr. 207, 215 und 238 zeigten verschiedene Spuren, der Kopie fehlte die Taste.
+        "Both blades carry the same track: the same length along the blade, the same number of waves and the same edge profile; the new copy has the same round release button as the original.",
     ],
     "L13": [
         "The emergency key is still inserted in the fob and only pulled halfway out of its slot; it must not lie separately beside the fob.",
         "The buttons of the fob are flat and blank: no raised or printed symbols.",
+    ],
+    # Lehren aus der Jury F5c (A-103): R07 Nr. 164 zeigte die Tür offen mit Blick in den Flur, L32 Nr. 183 Prägezeichen auf dem Stulp.
+    "R07": [
+        "The door is fully closed and sits flush in its frame: no gap, no visible free door edge with a protruding latch, no view past the door into another room; coat rail and plant stand in the apartment hallway on the viewer's side of the door.",
+    ],
+    "L32": [
+        "The faceplate is completely smooth metal: no stamped, engraved or embossed characters, numbers, marks or logos anywhere on it, also not below the bolts or the latch.",
     ],
     "R05": [
         "Keep to exactly this motif: one small flat furniture key on the edge of a half-open wooden drawer and the small round lock in the drawer front; no other keys, no other furniture, no cabinet doors.",

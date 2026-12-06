@@ -13,6 +13,11 @@ in diesem Ordner; mit dem Nachtrag MA-71 heute 77 Bild-IDs und 136 JSON-Prompts,
 Offen bleiben sieben Stellen, an die nur echtes Material des Inhabers gehört, und einige Aufträge, für die der Code noch
 keine Bildstelle hat (unten).
 
+**Nachtrag 6.12., abends (F5c, A-103):** Neun Lücken sind gefüllt: L04, L13, L22, L39, L42, L48, L50, R15 und R18
+(R18 liegt bereit, bis das Tutorial veröffentlicht ist). Ihre Aufträge sind aus den Losen gefallen; heute stehen
+hier 68 Bild-IDs mit 123 JSON-Prompts und die 6 Nachbesserungen für K20 und K21. Die Tabellen unten zeigen den Stand
+vor F5c; an den Stellen der neun Bilder steht auf dem Arbeitsbranch kein Platzhalter mehr.
+
 ## Eingebaut (Paket BP-STELLEN-2, A-099)
 
 | Bild-ID | Seite | Stelle | Grundlage |
