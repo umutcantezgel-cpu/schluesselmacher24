@@ -81,7 +81,9 @@ describe('Kopfverhalten: Darstellung im Kopf und in globals.css', () => {
   it('gleitet nur per transform (200 ms, Kurve standard), im ruhigen Modus sofort, bei Fokus im Kopf sichtbar', () => {
     expect(header).toContain('max-md:transition-transform max-md:duration-quick max-md:ease-standard ruhig:transition-none');
     expect(header).toContain('max-md:data-[kopf=weg]:-translate-y-full');
-    expect(header).toContain('max-md:data-[kopf=weg]:focus-within:translate-y-0');
+    // Nur ein sichtbarer Fokus (Tastatur) holt den Kopf zurück; ein Fokus nach Tippen auf Menü oder Warenkorb nicht.
+    expect(header).toContain('max-md:has-[:focus-visible]:data-[kopf=weg]:translate-y-0');
+    expect(header).not.toContain('focus-within');
     expect(header).not.toMatch(/transition-(?:all|\[)|data-\[kopf=[a-z]+\]:(?:top|h|hidden|block)/);
   });
 
@@ -172,6 +174,21 @@ describe('useKopfVerhalten im Browser', () => {
     zeichnen(false);
     scrollen(900);
     expect(kopf().dataset.kopf).toBe('weg');
+  });
+
+  it('hält nicht fest, wenn der Fokus nach Tippen ohne sichtbaren Fokusring im Kopf liegt', () => {
+    zeichnen();
+    const knopf = kopf().querySelector('button')!;
+    act(() => knopf.focus());
+    const echt = Element.prototype.matches;
+    vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, auswahl: string) {
+      return auswahl === ':focus-visible' ? false : echt.call(this, auswahl);
+    });
+    scrollen(400);
+    expect(document.activeElement).toBe(knopf);
+    expect(kopf().dataset.kopf).toBe('weg');
+    scrollen(380);
+    expect(kopf().dataset.kopf).toBe('kompakt');
   });
 
   it('bleibt ab 768 px voll', () => {

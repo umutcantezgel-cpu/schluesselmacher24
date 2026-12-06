@@ -123,7 +123,7 @@ export function SiteHeader({ gruppen, telefon, erreichbarkeit }: SiteHeaderProps
       <header
         ref={kopfRef}
         data-kopf="voll"
-        className="relative max-md:sticky max-md:top-0 max-md:transition-transform max-md:duration-quick max-md:ease-standard ruhig:transition-none max-md:data-[kopf=weg]:-translate-y-full max-md:data-[kopf=weg]:focus-within:translate-y-0 z-header border-b border-border bg-surface"
+        className="relative max-md:sticky max-md:top-0 max-md:transition-transform max-md:duration-quick max-md:ease-standard ruhig:transition-none max-md:data-[kopf=weg]:-translate-y-full max-md:has-[:focus-visible]:data-[kopf=weg]:translate-y-0 z-header border-b border-border bg-surface"
       >
         <div className="shell flex h-16 items-center max-[359px]:px-4 md:h-24">
           <MenueKnopf offen={menueOffen} onClick={umschalten} className="mr-4 hidden md:inline-flex" />

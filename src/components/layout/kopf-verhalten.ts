@@ -47,11 +47,25 @@ export function anfangsStand(scrollY: number): KopfStand {
   return { zustand: y > KOPF_GRENZE ? 'kompakt' : 'voll', bezug: y };
 }
 
-/** Liegt der Fokus im Kopf oder in der Suchzeile darunter, wechselt der Kopf nicht. */
+/**
+ * Sichtbarer Fokus (`:focus-visible`, etwa von der Tastatur oder im Suchfeld). Ein Fokus, der nach Tippen oder
+ * Klicken auf Menü oder Warenkorb am Knopf bleibt, zählt nicht: Sonst bliebe der Kopf nach dem Schließen am
+ * Telefon stehen, bis man woanders hintippt. Browser ohne `:focus-visible` halten wie bisher bei jedem Fokus.
+ */
+function sichtbarerFokus(element: Element): boolean {
+  try {
+    return element.matches(':focus-visible');
+  } catch {
+    return true;
+  }
+}
+
+/** Liegt ein sichtbarer Fokus im Kopf oder in der Suchzeile darunter, wechselt der Kopf nicht. */
 function fokusImKopf(kopf: HTMLElement): boolean {
   const aktiv = document.activeElement;
   if (!(aktiv instanceof Element) || aktiv === document.body) return false;
-  return kopf.contains(aktiv) || aktiv.closest('[data-kopf-suche]') !== null;
+  if (!kopf.contains(aktiv) && aktiv.closest('[data-kopf-suche]') === null) return false;
+  return sichtbarerFokus(aktiv);
 }
 
 /**

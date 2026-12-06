@@ -393,6 +393,17 @@ header a[aria-label$='Startseite'] > span {
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight text-foreground;
     text-wrap: balance;
+    /* Ein Wort, das allein nicht in die Zeile passt, bricht um, statt die Seite zu verbreitern. */
+    overflow-wrap: break-word;
+  }
+
+  /* Lange Komposita in Überschriften („Mehrfachverriegelungen“, „Versicherungskennzeichen“) sind bei 360 px
+     breiter als die Spalte: Am Telefon trennen (nur Wörter ab 12 Zeichen, je Teil mindestens 5), am Desktop nicht. */
+  @media (max-width: 47.99rem) {
+    h1, h2, h3 {
+      hyphens: auto;
+      hyphenate-limit-chars: 12 5 5;
+    }
   }
 
   p {
