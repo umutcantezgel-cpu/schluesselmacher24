@@ -64,7 +64,9 @@ export function OptionCard({
         checked ? 'bg-accent-soft ring-1 ring-inset ring-accent' : 'bg-surface hover:bg-surface-muted',
       ]
     : [
-        'relative rounded-feld min-h-14 transition-colors duration-quick',
+        'relative rounded-feld min-h-14 transition-[color,background-color,border-color,transform] duration-quick',
+        // Motion-Paket M4: taktiles Einrasten beim Drücken, nur mit Bewegung „an“.
+        'bewegt:active:scale-[0.985]',
         'fokus-innen:ring-2 fokus-innen:ring-ring fokus-innen:ring-offset-2 fokus-innen:ring-offset-background',
         // Gewählt 2 px Akzent, ungewählt 1 px; der Innenabstand gleicht den Unterschied aus (kein Springen).
         checked ? 'border-2 border-accent bg-accent-soft' : 'border border-input bg-surface zeiger:hover:border-foreground-muted',
@@ -106,7 +108,7 @@ export function OptionCard({
             checked ? 'border-accent bg-accent text-accent-foreground' : 'border-border-strong bg-surface',
           )}
         >
-          {checked && <GlyphHaken size={16} aria-hidden="true" />}
+          {checked && <GlyphHaken size={16} aria-hidden="true" className="sm24-haken-pop" />}
         </span>
 
         <span className="min-w-0 flex-1">

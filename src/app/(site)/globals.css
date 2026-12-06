@@ -1337,6 +1337,41 @@ header a[aria-label$='Startseite'] > span {
   animation-play-state: paused;
 }
 
+/* Motion-Paket M4: Beträge und Summen rollen ein (ohne Überschwingen, R9); der Haken einer
+   Auswahl rastet mit kurzer Feder ein. Ohne „an“ steht alles sofort. */
+@keyframes sm24-wert-rollen {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.45em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-haken-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-wert-rollen {
+  animation: sm24-wert-rollen 320ms var(--kurve-enter) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-haken-pop {
+  animation: sm24-haken-pop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 /* Ruhige Darstellung („ruhig“, Systemeinstellung ohne Wahl oder ohne JavaScript) — Layout darf dadurch nicht brechen */
 :where(:root:not([data-bewegung='an'])),
 :where(:root:not([data-bewegung='an'])) *,

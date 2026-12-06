@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { GlyphVersand } from '@/components/visual/glyphen/versand';
+import { MagneticSlot } from '@/components/visual/motion/magnetic-slot';
+import { motionStyle } from '@/components/visual/motion/motion-style';
 import { cn } from '@/lib/cn';
 import type { Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
 
@@ -12,6 +14,8 @@ import { MengenWaehler } from './mengen-waehler';
  * Reihenfolge: Preis mit Pflichtzusatz, Verfügbarkeit, Mengenwähler und Hauptknopf, Lieferzeile, Hinweis.
  * Der Hauptknopf kommt als Slot vom Aufrufer (z. B. `Button` „In den Warenkorb“), damit die Warenkorb-Logik
  * unverändert bleibt. Preis kommt als fertiger Text aus `preisAbText` bzw. `formatCents`.
+ * Motion-Paket M4: Der Preis rollt bei jedem Wechsel ohne Überschwingen ein (R9), die Verfügbarkeit folgt,
+ * der Hauptknopf sitzt mit feinem Zeiger in einer magnetischen Fassung.
  */
 
 export interface KaufboxMenge {
@@ -42,11 +46,17 @@ export function Kaufbox({ preis, preisHinweis, verfuegbarkeit, lieferzeit, menge
   return (
     <div className={cn('flex flex-col gap-4 rounded-karte border border-border p-6', className)}>
       <div>
-        <p className="text-headline font-bold tabular-nums text-foreground">{preis}</p>
+        <p key={preis} className="sm24-wert-rollen text-headline font-bold tabular-nums text-foreground">
+          {preis}
+        </p>
         {preisHinweis && <div className="mt-1">{preisHinweis}</div>}
       </div>
 
-      {verfuegbarkeit && <Verfuegbarkeit wert={verfuegbarkeit} />}
+      {verfuegbarkeit && (
+        <div className="sm24-ein-teil" style={motionStyle(0.12, 0.5)}>
+          <Verfuegbarkeit wert={verfuegbarkeit} />
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-3">
         {menge && (
@@ -57,7 +67,9 @@ export function Kaufbox({ preis, preisHinweis, verfuegbarkeit, lieferzeit, menge
             beiAenderung={menge.beiAenderung}
           />
         )}
-        <div className="min-w-0 flex-1 [&>*]:w-full">{knopf}</div>
+        <div className="min-w-0 flex-1 [&>*]:w-full">
+          <MagneticSlot className="[&>*]:w-full">{knopf}</MagneticSlot>
+        </div>
       </div>
 
       {lieferzeit && (

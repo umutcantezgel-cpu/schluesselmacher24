@@ -16,11 +16,15 @@ import type { CartItem } from '@/lib/types';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { ButtonLink } from '@/components/ui/button';
 import { GlyphKreuz } from '@/components/visual/glyphen/kreuz';
+import { motionStyle } from '@/components/visual/motion/motion-style';
+import { SM24_CADENCE } from '@/components/visual/motion/springs';
 
 /**
  * Warenkorb-Schublade (Fusionslauf F2): fährt von rechts herein, wie das Menü. Zeigt nur an und führt weiter;
  * Preise kommen aus dem Warenkorb-Store und werden genauso summiert wie auf der Warenkorbseite.
  * Steht einmal im Layout und liest ihren Zustand aus `useWarenkorbSchublade`.
+ * Motion-Paket M4: Öffnen gleitet mit langer Auslaufkurve, Schließen bleibt kurz; die Positionen fahren bei
+ * jedem Öffnen gestaffelt ein (Takt `SM24_CADENCE.micro`). Beträge stehen still (R9).
  */
 
 /** Knopf als Kontur (Rand 2 px in Akzentfarbe, 48 px hoch, volle Breite). */
@@ -150,8 +154,8 @@ export function WarenkorbSchublade() {
         onKeyDown={fokusFalle}
         className={cn(
           'fixed inset-y-0 right-0 z-drawer flex w-[min(440px,100vw)] flex-col bg-surface',
-          'transition-transform duration-base ease-standard ruhig:transition-none',
-          offen ? 'translate-x-0 shadow-overlay' : 'translate-x-full',
+          'transition-transform ruhig:transition-none',
+          offen ? 'translate-x-0 shadow-overlay duration-slow ease-enter' : 'translate-x-full duration-base ease-standard',
         )}
       >
         <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
@@ -178,11 +182,19 @@ export function WarenkorbSchublade() {
           )}
 
           {zeigen.length > 0 && (
-            <ul aria-label="Positionen" className="divide-y divide-border border-y border-border">
-              {zeigen.map((item) => {
+            <ul
+              key={offen ? 'offen' : 'zu'}
+              aria-label="Positionen"
+              className="divide-y divide-border border-y border-border"
+            >
+              {zeigen.map((item, index) => {
                 const { titel, zeile } = bezeichnung(item);
                 return (
-                  <li key={item.uid} className="flex items-start justify-between gap-4 py-4">
+                  <li
+                    key={item.uid}
+                    className="sm24-ein-teil flex items-start justify-between gap-4 py-4"
+                    style={motionStyle(0.14 + Math.min(index, 8) * SM24_CADENCE.micro, 0.5)}
+                  >
                     <div className="min-w-0">
                       <p className="font-semibold text-foreground">{titel}</p>
                       {zeile && <p className="text-small text-foreground-muted">{zeile}</p>}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { m } from 'framer-motion';
 import type { FlowState, FlowStep } from '@/lib/flow/use-flow';
 import { useVerlassenWarnung, type VerlassenGrund } from '@/lib/flow/verlassen-warnung';
 import { cn } from '@/lib/cn';
@@ -12,6 +13,7 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphSpeichern } from '@/components/visual/glyphen/speichern';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
 import { Zahlkreis } from '@/components/ui/zahlkreis';
+import { SM24_SPRINGS } from '@/components/visual/motion/springs';
 
 export interface FlowShellProps<T extends object> {
   flow: FlowState<T>;
@@ -110,12 +112,25 @@ type PillenZustand = 'jetzt' | 'fertig' | 'offen';
  * Schrittpille wie die Schrittpillen der Bausteine (F3, B1), hier bedienbar (Fusionsauftrag T6): der
  * aktuelle Schritt mit Zahlkreis, erledigte mit Haken, offene mit leiser Ziffer. Die Tippfläche von 44 px
  * trägt der Knopf darum, die Pille selbst ist 36 px hoch. Schrift 15 px (FA-QA-02).
+ * Motion-Paket M4: Ein Akzentring gleitet per `layoutId` von Pille zu Pille (`SM24_SPRINGS.glide`);
+ * bei „ruhig“ springt er ohne Bewegung (MotionConfig).
  */
-function Pille({ zustand, n, children }: { zustand: PillenZustand; n: number; children: ReactNode }) {
+function Pille({
+  zustand,
+  n,
+  marke,
+  children,
+}: {
+  zustand: PillenZustand;
+  n: number;
+  /** Kennung der gleitenden Markierung; eine je Ablauf. */
+  marke?: string;
+  children: ReactNode;
+}) {
   return (
     <span
       className={cn(
-        'inline-flex h-9 items-center gap-2 rounded-full border pl-1 pr-3.5 text-small font-semibold leading-5 transition-colors duration-quick ease-standard',
+        'relative inline-flex h-9 items-center gap-2 rounded-full border pl-1 pr-3.5 text-small font-semibold leading-5 transition-colors duration-quick ease-standard',
         zustand === 'jetzt' && 'border-foreground bg-surface text-foreground',
         zustand === 'fertig' && 'border-border bg-surface text-foreground group-hover:border-foreground',
         zustand === 'offen' && 'border-border text-foreground-subtle',
@@ -135,6 +150,14 @@ function Pille({ zustand, n, children }: { zustand: PillenZustand; n: number; ch
         </span>
       )}
       {children}
+      {zustand === 'jetzt' && marke ? (
+        <m.span
+          layoutId={marke}
+          aria-hidden="true"
+          transition={SM24_SPRINGS.glide}
+          className="pointer-events-none absolute -inset-px rounded-full border-2 border-accent"
+        />
+      ) : null}
     </span>
   );
 }
@@ -272,6 +295,9 @@ export function FlowShell<T extends object>({
     flow.back();
   };
 
+  // Eine gleitende Markierung je Ablauf (Motion-Paket M4).
+  const pillenMarke = `${useId()}-pille`;
+
   const schrittknopf = (s: FlowStep, i: number) => (
     <button
       type="button"
@@ -312,7 +338,7 @@ export function FlowShell<T extends object>({
               aria-current={jetzt ? 'step' : undefined}
               className="group inline-flex min-h-touch items-center disabled:cursor-default"
             >
-              <Pille zustand={jetzt ? 'jetzt' : fertig ? 'fertig' : 'offen'} n={n + 1}>
+              <Pille zustand={jetzt ? 'jetzt' : fertig ? 'fertig' : 'offen'} n={n + 1} marke={pillenMarke}>
                 {e.name}
               </Pille>
             </button>
@@ -344,7 +370,7 @@ export function FlowShell<T extends object>({
             aria-current={i === flow.stepIndex ? 'step' : undefined}
             className="group inline-flex min-h-touch items-center disabled:cursor-default"
           >
-            <Pille zustand={zustandVon(i, flow.stepIndex)} n={i + 1}>
+            <Pille zustand={zustandVon(i, flow.stepIndex)} n={i + 1} marke={pillenMarke}>
               {s.short}
             </Pille>
           </button>
@@ -389,7 +415,7 @@ export function FlowShell<T extends object>({
               <span className="text-caption font-semibold text-foreground-muted">{summe.label}</span>
               <span
                 key={summe.wert}
-                className="animate-schleier-ein text-body font-bold tabular-nums text-foreground"
+                className="sm24-wert-rollen text-body font-bold tabular-nums text-foreground"
               >
                 {summe.wert}
               </span>
@@ -407,7 +433,7 @@ export function FlowShell<T extends object>({
           aria-valuetext={`${fortschrittText(flow)}, ${percent} Prozent`}
         >
           <div
-            className="h-full origin-left rounded-full bg-accent transition-transform duration-slow ease-standard"
+            className="h-full origin-left rounded-full bg-accent transition-transform duration-slow ease-enter"
             style={{ transform: `scaleX(${Math.max(flow.progress, 0.04)})` }}
           />
         </div>
@@ -498,7 +524,7 @@ export function FlowShell<T extends object>({
                   <span className="text-caption font-semibold text-foreground-muted">{summe.label}</span>
                   <span
                     key={summe.wert}
-                    className="animate-schleier-ein text-lead font-bold tabular-nums text-foreground"
+                    className="sm24-wert-rollen text-lead font-bold tabular-nums text-foreground"
                   >
                     {summe.wert}
                   </span>
