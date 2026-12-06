@@ -22,37 +22,32 @@
   "reference_images": {
     "how_to_use": "the attached reference images are the brand's own drafts; use each only for the stated purpose",
     "files": {
-      "R1-pose-und-farbe.png": "pose, framing, badge layout and colour placement only; redraw everything new in the requested style, never trace its line quality",
-      "R2-pose-skizze.png": "pose and proportions only",
-      "R3-farbpalette.png": "colour values only; never render the swatches or their labels"
+      "R1-pose-sw.png": "pose, framing and badge layout only; redraw everything new in the requested style, never trace its simple line quality",
+      "R2-pose-skizze.png": "pose and proportions only"
     }
   },
   "scene": {
-    "summary": "Logo emblem: a perfectly circular badge filled with deep brand blue #123780 and a thin light inner ring, on a plain white background. Inside the badge, shown from mid-chest up and facing the viewer, is an original, fictional master locksmith invented for this brand: a friendly man in his early sixties with a kind, warm, well-proportioned face, soft laugh lines, rosy cheeks, round thin wire-rim glasses, a neatly trimmed short white beard and white moustache, a gentle closed-mouth smile and eyes slightly squinted from smiling; he wears a dark navy flat cap with a short brim, a white work shirt with the sleeves rolled up to the elbows and a royal-blue work apron with one small chest pocket that holds a single orange screwdriver handle. his right hand is raised above head height and holds the key bow in a natural fist: exactly five fingers, four fingers wrapped around the bow, the thumb resting in front, anatomically correct proportions; his other arm is out of frame. He holds exactly one large classic bit key (warded key): a round ring bow with one round hole, a straight round shank, a simple rectangular bit with two steps; burnt orange #C04606 with lighter orange highlights #E07A3A; the key is held upright by its bow, blade pointing up, the bit facing the viewer's right. The tip of the key breaks out of the circle at the upper left; three short white sparkle strokes beside the key tip.",
+    "summary": "Logo emblem: a perfectly circular badge filled with solid black and a thin white inner ring, on a plain white background. Inside the badge, facing the viewer, is an original, fictional master locksmith invented for this brand: a man in his early sixties with a kind, characterful, well-proportioned face, soft laugh lines, round thin wire-rim glasses, a neatly trimmed short white beard and white moustache, a calm, confident closed-mouth half-smile; his eyes are open and look straight into the camera; he wears a flat cap with a short brim and the collar of a white work shirt is just visible. tight portrait: only his face, the top of the neck and his right hand are in the picture; because he faces the camera, his right hand appears on the viewer's left, raised beside his face at cheek height with the forearm coming up from the lower edge, and holds the key bow between thumb and fingers to show the key: exactly five fingers, anatomically correct proportions; no other body parts, his left hand is not visible. He holds exactly one large classic bit key (warded key): a round ring bow with one round hole, a straight round shank, a simple rectangular bit with two steps; drawn in black and white with a crisp metallic highlight; the key is held upright by its bow, blade pointing up, the bit facing the viewer's right, presented to the viewer. The face fills most of the badge; the key sits to the viewer's left of the face.",
     "binding_rule": "Everything named here appears exactly as described, with exactly the stated number of each object; nothing else appears in the image."
   },
   "character": {
-    "description": "an original, fictional master locksmith invented for this brand: a friendly man in his early sixties with a kind, warm, well-proportioned face, soft laugh lines, rosy cheeks, round thin wire-rim glasses, a neatly trimmed short white beard and white moustache, a gentle closed-mouth smile and eyes slightly squinted from smiling; he wears a dark navy flat cap with a short brim, a white work shirt with the sleeves rolled up to the elbows and a royal-blue work apron with one small chest pocket that holds a single orange screwdriver handle",
-    "pose": "his right hand is raised above head height and holds the key bow in a natural fist: exactly five fingers, four fingers wrapped around the bow, the thumb resting in front, anatomically correct proportions; his other arm is out of frame",
+    "description": "an original, fictional master locksmith invented for this brand: a man in his early sixties with a kind, characterful, well-proportioned face, soft laugh lines, round thin wire-rim glasses, a neatly trimmed short white beard and white moustache, a calm, confident closed-mouth half-smile; his eyes are open and look straight into the camera; he wears a flat cap with a short brim and the collar of a white work shirt is just visible",
+    "pose": "tight portrait: only his face, the top of the neck and his right hand are in the picture; because he faces the camera, his right hand appears on the viewer's left, raised beside his face at cheek height with the forearm coming up from the lower edge, and holds the key bow between thumb and fingers to show the key: exactly five fingers, anatomically correct proportions; no other body parts, his left hand is not visible",
     "face_quality": "draw the face with special care: symmetrical glasses, both eyes at the same height, natural friendly expression, no caricature exaggeration"
   },
   "objects_anatomy": {
-    "key": "exactly one large classic bit key (warded key): a round ring bow with one round hole, a straight round shank, a simple rectangular bit with two steps; burnt orange #C04606 with lighter orange highlights #E07A3A; the key is held upright by its bow, blade pointing up, the bit facing the viewer's right"
+    "key": "exactly one large classic bit key (warded key): a round ring bow with one round hole, a straight round shank, a simple rectangular bit with two steps; drawn in black and white with a crisp metallic highlight; the key is held upright by its bow, blade pointing up, the bit facing the viewer's right, presented to the viewer"
   },
-  "style": "hand-drawn editorial illustration with clean, confident ink outlines in dark navy #0F1E36 of slightly varying line weight, soft cel shading with two tones per colour, a very subtle paper-grain texture, warm and trustworthy; illustrated, not photorealistic, not anime, not caricature.",
+  "style": "black-and-white ink illustration with a cinematic, high-contrast noir look: dramatic light from the upper right, deep solid blacks, crisp cross-hatching in the shadows, clean confident contour lines, bright rim light on the glasses and the key, intense but kind direct gaze; beautifully and carefully drawn, illustrated, not photorealistic, not anime, not caricature.",
   "colours": {
-    "badge_background": "#123780",
-    "key": "#C04606",
-    "key_highlight": "#E07A3A",
-    "outlines": "#0F1E36",
-    "cap": "#23314F",
-    "apron": "#2B4C9B",
-    "shirt": "#F4F6FA",
-    "skin": "warm light skin tone",
-    "beard": "#E5E7EB"
+    "palette": "strictly monochrome: pure black #000000, pure white #FFFFFF and neutral greys only",
+    "badge_background": "solid black",
+    "note": "the website may later tint the black to its ink colour #0F1E36"
   },
   "hard_constraints": [
-    "one person, one key, one raised hand",
+    "one face, one key, one raised right hand",
+    "black and white only",
+    "direct eye contact with the viewer",
     "logo must stay readable when shown at 64 px",
     "centered composition with even margins"
   ],
@@ -62,11 +57,13 @@
     "no resemblance to any real person, actor, celebrity or existing film, game or comic character",
     "no second key, no key ring or bunch of keys, no padlock",
     "no extra fingers, no extra hands or arms",
-    "no sunglasses",
+    "no sunglasses, no long leather coat, no trench coat",
+    "no green tint, no digital rain, no falling code or characters, no computer screens",
+    "no colour at all: only black, white and neutral greys",
     "no photorealism, no photograph, no 3D render, no plastic look",
     "no copying of the labels or swatches from the reference images",
     "no gradients outside the badge",
     "no drop shadow under the badge"
   ],
-  "verbatim_prompt": "Logo emblem: a perfectly circular badge filled with deep brand blue #123780 and a thin light inner ring, on a plain white background. Inside the badge, shown from mid-chest up and facing the viewer, is an original, fictional master locksmith invented for this brand: a friendly man in his early sixties with a kind, warm, well-proportioned face, soft laugh lines, rosy cheeks, round thin wire-rim glasses, a neatly trimmed short white beard and white moustache, a gentle closed-mouth smile and eyes slightly squinted from smiling; he wears a dark navy flat cap with a short brim, a white work shirt with the sleeves rolled up to the elbows and a royal-blue work apron with one small chest pocket that holds a single orange screwdriver handle. his right hand is raised above head height and holds the key bow in a natural fist: exactly five fingers, four fingers wrapped around the bow, the thumb resting in front, anatomically correct proportions; his other arm is out of frame. He holds exactly one large classic bit key (warded key): a round ring bow with one round hole, a straight round shank, a simple rectangular bit with two steps; burnt orange #C04606 with lighter orange highlights #E07A3A; the key is held upright by its bow, blade pointing up, the bit facing the viewer's right. The tip of the key breaks out of the circle at the upper left; three short white sparkle strokes beside the key tip. Style: hand-drawn editorial illustration with clean, confident ink outlines in dark navy #0F1E36 of slightly varying line weight, soft cel shading with two tones per colour, a very subtle paper-grain texture, warm and trustworthy; illustrated, not photorealistic, not anime, not caricature. Avoid: no text, letters, numbers or words anywhere; no watermark, signature or logo of any brand; no resemblance to any real person, actor, celebrity or existing film, game or comic character; no second key, no key ring or bunch of keys, no padlock; no extra fingers, no extra hands or arms; no sunglasses; no photorealism, no photograph, no 3D render, no plastic look; no copying of the labels or swatches from the reference images; no gradients outside the badge; no drop shadow under the badge."
+  "verbatim_prompt": "Logo emblem: a perfectly circular badge filled with solid black and a thin white inner ring, on a plain white background. Inside the badge, facing the viewer, is an original, fictional master locksmith invented for this brand: a man in his early sixties with a kind, characterful, well-proportioned face, soft laugh lines, round thin wire-rim glasses, a neatly trimmed short white beard and white moustache, a calm, confident closed-mouth half-smile; his eyes are open and look straight into the camera; he wears a flat cap with a short brim and the collar of a white work shirt is just visible. tight portrait: only his face, the top of the neck and his right hand are in the picture; because he faces the camera, his right hand appears on the viewer's left, raised beside his face at cheek height with the forearm coming up from the lower edge, and holds the key bow between thumb and fingers to show the key: exactly five fingers, anatomically correct proportions; no other body parts, his left hand is not visible. He holds exactly one large classic bit key (warded key): a round ring bow with one round hole, a straight round shank, a simple rectangular bit with two steps; drawn in black and white with a crisp metallic highlight; the key is held upright by its bow, blade pointing up, the bit facing the viewer's right, presented to the viewer. The face fills most of the badge; the key sits to the viewer's left of the face. Style: black-and-white ink illustration with a cinematic, high-contrast noir look: dramatic light from the upper right, deep solid blacks, crisp cross-hatching in the shadows, clean confident contour lines, bright rim light on the glasses and the key, intense but kind direct gaze; beautifully and carefully drawn, illustrated, not photorealistic, not anime, not caricature. Avoid: no text, letters, numbers or words anywhere; no watermark, signature or logo of any brand; no resemblance to any real person, actor, celebrity or existing film, game or comic character; no second key, no key ring or bunch of keys, no padlock; no extra fingers, no extra hands or arms; no sunglasses, no long leather coat, no trench coat; no green tint, no digital rain, no falling code or characters, no computer screens; no colour at all: only black, white and neutral greys; no photorealism, no photograph, no 3D render, no plastic look; no copying of the labels or swatches from the reference images; no gradients outside the badge; no drop shadow under the badge."
 }

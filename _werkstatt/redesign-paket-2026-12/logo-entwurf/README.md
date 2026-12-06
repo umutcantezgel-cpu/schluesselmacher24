@@ -18,8 +18,10 @@ Prototyp für ein neues Logo. Die Figur ist eine eigene: ein freundlicher Schlü
 3. Eine einfarbige Fassung ergänzen (Stempel, Rechnung, Fahrzeugbeschriftung) und ein Favicon-Set aus `bildzeichen.svg` erzeugen (16, 32, 180, 192, 512 px).
 4. Nach Freigabe über die Token einbauen: `--wortmarke-24` und das Logo-Element im Kopf (A-092-08). Die Tests dazu fachlich nachziehen.
 
-## Hochwertige Fassung mit Gemini
+## Hochwertige Fassung mit Gemini (Schwarz-Weiß-Porträt)
 
-Der Vektorentwurf ist nur Platzhalter für Pose, Aufbau und Farben. Die gezeichnete Fassung entsteht mit Gemini, Anleitung in `gemini/00-START.md`:
-- drei eigene Referenzbilder in `gemini/referenz/`: Pose mit Farbe, Pose als Skizze, Farbpalette;
-- vier JSON-Prompts in `gemini/prompts/`: LG-01 Emblem gezeichnet, LG-02 Emblem flach zum Vektorisieren, LG-03 Figur freigestellt, LG-04 Bildzeichen Hand mit Schlüssel.
+Neue Richtung vom 06.12.2026: nur das Gesicht frontal mit Blick in die Kamera, daneben die rechte Hand (im Bild links), die den Schlüssel zeigt. Schwarz-Weiß, kontrastreich und dramatisch gezeichnet, nicht fotorealistisch. Die Figur bleibt die eigene (Schiebermütze, runde Brille, weißer Bart), ohne Film- oder Personenbezug. Vorlage für den Aufbau ist `portraet-referenz.svg`.
+
+Anleitung in `gemini/00-START.md`:
+- zwei eigene Referenzbilder in `gemini/referenz/`: Aufbau in Schwarz-Weiß und Pose als Skizze;
+- vier JSON-Prompts in `gemini/prompts/`: LG-01 Emblem gezeichnet, LG-02 Emblem zweifarbig zum Vektorisieren, LG-03 Porträt freigestellt, LG-04 Bildzeichen Hand mit Schlüssel.
