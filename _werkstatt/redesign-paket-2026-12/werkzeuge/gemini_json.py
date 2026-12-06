@@ -236,6 +236,8 @@ LEHREN_ID = {
     ],
     "K21": [
         "Clearly a half cylinder: only one body half with the keyway on the outer face and the cam at the inner end; it must not look like a double cylinder.",
+        # Härtung aus der Jury zu A-102: Dokument 14, K21 Prüfpunkt (1) „Schließbart am inneren Ende“.
+        "For this half cylinder the general rule of a cam in the middle gives way: the cam sits at the inner end, exactly as the scene describes.",
     ],
 }
 

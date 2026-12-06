@@ -21,6 +21,11 @@ hatten eine Zusatzvorgabe, die einen Kontaktschatten erlaubte, obwohl ihr Origin
 jetzt „no shadow at all“. Platz und Nummer im Los bleiben. Wer diese Aufträge schon erzeugt hat, prüft wie bisher mit
 KL-6 (Hintergrund wie im Familienblock, also ohne Schatten).
 
+**Zwei Fassungen im selben Ordner (seit 4078bd0):** Hier liegt jetzt auch die JSON-Fassung aller 313 Bildaufträge aus
+einer anderen Sitzung (`00-START.md`, `prompts/`, Lose `P1-PROBELAUF.md`, `P2-MUSTERRUNDE.md`, `G-P1-01.md` bis
+`G-P3-02.md` und `DE-DESIGNELEMENTE.md`, Generator `../werkzeuge/json_prompts.py`). Sie deckt alle Aufträge ab, auch die
+schon gelieferten. Die Lose J-01 bis J-15 hier enthalten nur, was der Seite noch fehlt, dazu die Nachbesserungen.
+
 Die Lückenanalyse gegen sicher24 und die Bildmatrix (`LUECKENANALYSE.md`) hat keine weitere Lücke ohne Auftrag gefunden.
 Offen sind dort nur gelieferte Bilder ohne Bildstelle und Stellen, die echtes Material des Inhabers brauchen.
 
