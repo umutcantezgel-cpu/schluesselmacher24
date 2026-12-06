@@ -12,7 +12,9 @@ Fehlend heißt: Bild-ID ohne Eintrag in `src/bilder/register.ts`; bei den Köpfe
 DE-H1 bis DE-H5 zählt die Fassung (Desktop, Mobil) einzeln. A03 bis A06 nur als Zeichnung (D-KACHELSTIL).
 
 Aufruf (aus der Repository-Wurzel):
-  python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py [--anreicherung <datei.json>] [--pruefen]
+  python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py [--anreicherung <datei.json>] [--lose-fest <index.json>] [--pruefen]
+
+--lose-fest hält Los und Nummer der Aufträge aus einem früheren Lauf fest; neue Aufträge kommen in neue Lose am Ende.
 
 --pruefen schreibt nichts und prüft nur: Treue (jeder Originalsatz genau einmal), Schema, Vollständigkeit.
 """
@@ -320,7 +322,24 @@ def designelemente() -> list[dict]:
 PRIO_ORDNUNG = {"P1": 1, "P2": 2, "P3": 3}
 
 
-def auftraege(anreicherung: dict) -> tuple[list[dict], list[str]]:
+def lose_zuweisen(liste: list[dict], fest: dict[str, tuple[str, int]]) -> None:
+    """Los und Nummer je Auftrag (Liste nach Rang sortiert).
+
+    Aufträge aus `fest` (index.json eines früheren Laufs) behalten Los und Nummer, damit begonnene Lose gültig
+    bleiben; gelieferte fallen heraus und hinterlassen eine Lücke. Neue Aufträge kommen nach Rang in neue Lose hinter
+    dem letzten bisherigen. Ohne `fest` werden alle Aufträge der Reihe nach in Lose zu je LOS_GROESSE verteilt.
+    """
+    letztes = max((int(los[2:]) for los, _ in fest.values()), default=0)
+    neu = [a for a in liste if a["auftrag_id"] not in fest]
+    for a in liste:
+        if a["auftrag_id"] in fest:
+            a["los"], a["nr_im_los"] = fest[a["auftrag_id"]]
+    for i, a in enumerate(neu):
+        a["los"] = f"J-{letztes + i // LOS_GROESSE + 1:02d}"
+        a["nr_im_los"] = i % LOS_GROESSE + 1
+
+
+def auftraege(anreicherung: dict, lose_fest: dict[str, tuple[str, int]] | None = None) -> tuple[list[dict], list[str]]:
     probleme: list[str] = []
     vorhanden, mit_mobil = register_ids()
     doku = doku_eintraege()
@@ -399,14 +418,14 @@ def auftraege(anreicherung: dict) -> tuple[list[dict], list[str]]:
         return (gruppe, bid, a["fassung"] != "desktop", a["variante"])
 
     liste.sort(key=rang)
-    for i, a in enumerate(liste):
-        a["los"] = f"J-{i // LOS_GROESSE + 1:02d}"
-        a["nr_im_los"] = i % LOS_GROESSE + 1
+    lose_zuweisen(liste, lose_fest or {})
+    for a in liste:
         a["lieferdatei"] = lieferdatei(a)
         anr = anreicherung.get(a["auftrag_id"]) or anreicherung.get(a["bild_id"], {})
         a["gemini_prompt"], unbekannt = gemini_prompt(a, anr)
         for s in unbekannt:
             probleme.append(f"{a['auftrag_id']}: Familiensatz ohne Feld: {s[:70]}")
+    liste.sort(key=lambda a: (a["los"], a["nr_im_los"]))
     return liste, probleme
 
 
@@ -494,6 +513,9 @@ def pruefen(liste: list[dict], anreicherung: dict) -> list[str]:
     namen = [a["lieferdatei"] for a in liste]
     if len(namen) != len(set(namen)):
         probleme.append("doppelte Lieferdateinamen")
+    plaetze = [(a["los"], a["nr_im_los"]) for a in liste]
+    if len(plaetze) != len(set(plaetze)):
+        probleme.append("zwei Aufträge auf demselben Platz eines Loses")
     return probleme
 
 
@@ -584,9 +606,13 @@ def main() -> int:
     ap.add_argument("--anreicherung", type=Path)
     ap.add_argument("--pruefen", action="store_true")
     ap.add_argument("--liste", action="store_true", help="nur Bild-IDs und Aufträge ausgeben")
+    ap.add_argument("--lose-fest", type=Path, help="index.json eines früheren Laufs: bestehende Aufträge behalten Los und Nummer")
     args = ap.parse_args()
     anreicherung = json.loads(args.anreicherung.read_text(encoding="utf-8")) if args.anreicherung else {}
-    liste, probleme = auftraege(anreicherung)
+    lose_fest = None
+    if args.lose_fest:
+        lose_fest = {e["auftrag_id"]: (e["los"], e["nr_im_los"]) for e in json.loads(args.lose_fest.read_text(encoding="utf-8"))}
+    liste, probleme = auftraege(anreicherung, lose_fest)
     probleme += pruefen(liste, anreicherung)
     if args.liste:
         for a in liste:

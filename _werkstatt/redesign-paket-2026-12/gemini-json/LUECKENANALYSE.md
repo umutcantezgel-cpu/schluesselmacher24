@@ -9,7 +9,7 @@ Entscheidungen geprüft. Ergebnis: 60 Funde. Kein Text und kein Bild von sicher2
 wurde nur, wo dort ein Bild steht.
 
 **Ergebnis:** Für jede Lücke, die ein erzeugtes Bild füllen darf, gibt es schon einen Auftrag (73 Bild-IDs, 129 JSON-Prompts
-in diesem Ordner). **Neue Aufträge: keine.** Die sieben schon gelieferten Bilder ohne Bildstelle sind eingebaut (A-099).
+in diesem Ordner; mit dem Nachtrag MA-71 heute 77 Bild-IDs und 136 JSON-Prompts). **Neue Aufträge: keine.** Die sieben schon gelieferten Bilder ohne Bildstelle sind eingebaut (A-099).
 Offen bleiben sieben Stellen, an die nur echtes Material des Inhabers gehört, und einige Aufträge, für die der Code noch
 keine Bildstelle hat (unten).
 
@@ -32,6 +32,19 @@ Dazu:
   Zeichnung (A-092-41; Dokument 09, 3.14). Kein Bildauftrag nötig.
 - **Vorbereitet:** Die Infokästen für L07 (`/autoschluessel/kopieren`) und L13 (`/autoschluessel/smart-key`) tragen ihre
   Bild-ID. Nach dem Einlesen erscheinen die Bilder dort von selbst; ein Foto der Stelle geht vor.
+
+## Nachtrag MA-71: vier Bilder wieder offen (A-100)
+
+Am 6.12. abends hat der Nutzer die Rohbilder von L03, L04, L50 und R04 gelöscht. Die vier Bilder sind aus dem Register
+entfernt; seit Livegang 15 zeigt auch die Produktion an ihren Stellen den ruhigen Platzhalter mit Bild-ID. Ihre sieben
+Aufträge stehen im neuen Los J-14. Die Prüfpunkte stammen aus der Jury zu MA-71 (`../werkzeuge/anreicherung.json`).
+
+| Bild-ID | Aufträge | Platzhalter auf |
+|---|---|---|
+| L03 | L03a, L03b | `/autoschluessel/marken` (Bild im Inhalt) |
+| L04 | L04a, L04b | `/autoschluessel/funkschluessel` (Kopf), `/autoschluessel` (Leistungskarte Funkschlüssel) |
+| R04 | R04a, R04b | `/ratgeber/welche-schliessanlage-passt` (Kopf), Ratgeber-Karten auf `/` und `/ratgeber` |
+| L50 | L50a | `/seniorenmobile` (Kopf; die Seite steht bewusst nicht in der Sitemap) |
 
 ## Aufträge ohne Bildstelle im Code
 
@@ -75,8 +88,10 @@ Diese Bilder erscheinen nach der Lieferung **nirgends von selbst**. Vor dem Erze
 
 ## Platzhalter auf der Seite heute
 
-Stand nach BP-STELLEN-2, lokal am Produktionsserver über alle 154 Seiten der Sitemap erfasst. 45 Bild-IDs warten
-auf 102 Seiten als ruhiger Platzhalter. Jeder Platzhalter trägt `data-bild-id`. Für jede ID gibt es einen Auftrag hier,
+Stand nach Livegang 15 (1dcdf4d), öffentlich auf der Produktion über alle 154 Seiten der Sitemap erfasst (6.12., 18:39,
+nur lesend). 48 Bild-IDs warten auf 43 Seiten als ruhiger Platzhalter, dazu L50 auf `/seniorenmobile` (nicht in der
+Sitemap). Mit den Fotostellen ohne Bild-ID zeigen 105 der 154 Seiten mindestens einen Platzhalter (vorher 102; neu sind
+`/autoschluessel/marken`, `/autoschluessel/funkschluessel` und `/ratgeber/welche-schliessanlage-passt`). Jeder Platzhalter trägt `data-bild-id`. Für jede ID gibt es einen Auftrag hier,
 außer E03 und E04 (nur echte Fotos). Ohne Bild-ID warten nur Fotostellen des Inhabers: 61 Marken- und Modellseiten (E08),
 die Kontaktseite (E01 und Anfahrt) und die Schritte der zwei Foto-Tutorials (E07).
 
@@ -94,6 +109,8 @@ die Kontaktseite (E01 und Anfahrt) und die Schritte der zwei Foto-Tutorials (E07
 | K05 | `/` |
 | K11 | `/` |
 | K17 | `/autoschluessel` |
+| L03 | `/autoschluessel/marken` |
+| L04 | `/autoschluessel`, `/autoschluessel/funkschluessel` |
 | L05 | `/autoschluessel` |
 | L06 | `/autoschluessel`, `/autoschluessel/kopieren` |
 | L08 | `/autoschluessel`, `/autoschluessel/nachmachen` |
@@ -118,6 +135,7 @@ die Kontaktseite (E01 und Anfahrt) und die Schritte der zwei Foto-Tutorials (E07
 | L52 | `/autoschluessel/gehaeuse` |
 | L53 | `/autoschluessel/customizing` |
 | R03 | `/`, `/ratgeber`, `/ratgeber/zylinder-richtig-ausmessen` |
+| R04 | `/`, `/ratgeber`, `/ratgeber/welche-schliessanlage-passt` |
 | R05 | `/ratgeber`, `/ratgeber/schluesselcode-finden` |
 | R06 | `/ratgeber`, `/ratgeber/einbruchschutz-wo-anfangen` |
 | R07 | `/ratgeber`, `/ratgeber/schluessel-verloren-wohnung` |

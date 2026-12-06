@@ -1,0 +1,90 @@
+{
+  "auftrag": {
+    "auftrag_id": "L03a",
+    "bild_id": "L03",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Rohlingsregal ohne Beschriftung",
+    "prioritaet": "P2",
+    "los": "J-14",
+    "nr_im_los": 1,
+    "ziel": "Bildstelle `autoschluessel-marken` (Inhalt `/autoschluessel/marken`)",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3 (Format der Bildstelle)",
+    "datei_final": "src/bilder/leistungen/sm24-l03-autoschluessel-rohlinge.webp",
+    "lieferdatei": "L03a.png",
+    "alt_text": "Sortierte Rohlinge für Autoschlüssel in einem Wandregal ohne Beschriftung (KI-generiert)",
+    "pruefpunkte": "(1) keine Etiketten, Herstellernamen, Codes oder Ziffern an Fächern oder Rohlingen (K.-o.); (2) Rohlinge plausibel: Bart ohne Einschnitte, aber mit Profilnut; keine Kopfform, die einem Fahrzeughersteller zuzuordnen ist; (3) Regal wirkt neutral, nicht wie ein Foto aus dem Betrieb von SM24 (K.-o. K11); Abgrenzung zu L54 (dort Hand mit Schlüssel vor dem Regal)",
+    "quelle": "prompts/15-L03-S-a.txt",
+    "quelle_sha256_12": "5f7b437e4231"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Close-up of a wall rack made of small open steel compartments, each holding a neat bundle of uncut car key blanks of one kind: plain metal blades with black plastic heads, bare flip-key blades and slim blades for smart key emergency keys.",
+      "The compartment fronts are plain and completely unlabelled, without any tags, stickers or printed codes.",
+      "Camera at an angle from the front left so that the rows of compartments recede diagonally into soft blur, with the sharp focus on the middle rows.",
+      "At the edge of the frame a white workbench top and a light grey wall, softly blurred."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "close-up of a wall rack made of small open steel compartments",
+      "each compartment holds a neat bundle of uncut car key blanks of one kind",
+      "plain metal blades with black plastic heads, bare flip-key blades and slim blades for smart key emergency keys",
+      "compartment fronts plain and completely unlabelled, without tags, stickers or printed codes",
+      "a white workbench top and a light grey wall at the edge of the frame, softly blurred",
+      "camera at an angle from the front left, the rows of compartments receding diagonally into soft blur, sharp focus on the middle rows"
+    ],
+    "checkpoints": [
+      "No labels, manufacturer names, codes or digits on the compartments or on the key blanks; an image showing any of these is to be discarded.",
+      "Key blanks are plausible: blades without cuts but with a profile groove; no key head shape that could be assigned to a vehicle manufacturer.",
+      "The rack looks neutral and nothing suggests a photo of a real shop; an image that looks like a photo of a real shop is to be discarded. No hand and no key held in front of the rack."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "Close-up of a wall rack made of small open steel compartments, each holding a neat bundle of uncut car key blanks of one kind: plain metal blades with black plastic heads, bare flip-key blades and slim blades for smart key emergency keys. The compartment fronts are plain and completely unlabelled, without any tags, stickers or printed codes. Camera at an angle from the front left so that the rows of compartments recede diagonally into soft blur, with the sharp focus on the middle rows. At the edge of the frame a white workbench top and a light grey wall, softly blurred. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

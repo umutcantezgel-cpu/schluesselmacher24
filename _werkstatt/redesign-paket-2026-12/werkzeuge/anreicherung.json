@@ -1750,5 +1750,117 @@
    "Show the stone slab as a wall-mounted console seen straight on; the upper 65 percent of the image stays empty negative space.",
    "Light the scene with warm sidelight from the side, otherwise cool dusk light."
   ]
+ },
+ "L03a": {
+  "must_show": [
+   "close-up of a wall rack made of small open steel compartments",
+   "each compartment holds a neat bundle of uncut car key blanks of one kind",
+   "plain metal blades with black plastic heads, bare flip-key blades and slim blades for smart key emergency keys",
+   "compartment fronts plain and completely unlabelled, without tags, stickers or printed codes",
+   "a white workbench top and a light grey wall at the edge of the frame, softly blurred",
+   "camera at an angle from the front left, the rows of compartments receding diagonally into soft blur, sharp focus on the middle rows"
+  ],
+  "checkpoints": [
+   "No labels, manufacturer names, codes or digits on the compartments or on the key blanks; an image showing any of these is to be discarded.",
+   "Key blanks are plausible: blades without cuts but with a profile groove; no key head shape that could be assigned to a vehicle manufacturer.",
+   "The rack looks neutral and nothing suggests a photo of a real shop; an image that looks like a photo of a real shop is to be discarded. No hand and no key held in front of the rack."
+  ]
+ },
+ "L03b": {
+  "must_show": [
+   "close-up of a wall rack made of small open steel compartments",
+   "each compartment holds a neat bundle of uncut car key blanks of one kind",
+   "plain metal blades with black plastic heads, bare flip-key blades and slim blades for smart key emergency keys",
+   "compartment fronts plain and completely unlabelled, without tags, stickers or printed codes",
+   "a white workbench top and a light grey wall at the edge of the frame, softly blurred",
+   "straight frontal view of the rack, the compartments forming a calm, even grid across the frame, sharp focus in the centre"
+  ],
+  "checkpoints": [
+   "No labels, manufacturer names, codes or digits on the compartments or on the key blanks; an image showing any of these is to be discarded.",
+   "Key blanks are plausible: blades without cuts but with a profile groove; no key head shape that could be assigned to a vehicle manufacturer.",
+   "The rack looks neutral and nothing suggests a photo of a real shop; an image that looks like a photo of a real shop is to be discarded. No hand and no key held in front of the rack."
+  ]
+ },
+ "L04a": {
+  "must_show": [
+   "an opened remote car key lying on a light grey repair mat on a bright workbench",
+   "the plastic shell split into two halves",
+   "a small dark green circuit board with button contacts lying beside the shell halves",
+   "a plain coin cell battery resting next to the board",
+   "a slim precision screwdriver with a plain grey handle and a small plastic opening lever lying neatly at the edge of the mat",
+   "a white wall and a small green plant in the soft background",
+   "three-quarter view from the front, slightly from above, the opened key in the centre and in sharp focus"
+  ],
+  "checkpoints": [
+   "The circuit board shows no lettering and no component numbers, and the coin cell shows no print; an image with any lettering or component numbers on the circuit board or any print on the coin cell is to be discarded.",
+   "The parts fit together: the shell has a battery compartment, the circuit board matches the size of the shell, and the key blade is attached to the shell.",
+   "The screwdriver and the opening lever show no logo, and the shell shows no emblem."
+  ]
+ },
+ "L04b": {
+  "must_show": [
+   "an opened remote car key lying on a light grey repair mat on a bright workbench",
+   "the plastic shell split into two halves",
+   "a small dark green circuit board with button contacts lying beside the shell halves",
+   "a plain coin cell battery resting next to the board",
+   "a slim precision screwdriver with a plain grey handle and a small plastic opening lever lying neatly at the edge of the mat",
+   "a white wall and a small green plant in the soft background",
+   "low camera angle from the front right, the circuit board and the opened shell in sharp focus in the centre, the tools softly blurred at the edge"
+  ],
+  "checkpoints": [
+   "The circuit board shows no lettering and no component numbers, and the coin cell shows no print; an image with any lettering or component numbers on the circuit board or any print on the coin cell is to be discarded.",
+   "The parts fit together: the shell has a battery compartment, the circuit board matches the size of the shell, and the key blade is attached to the shell.",
+   "The screwdriver and the opening lever show no logo, and the shell shows no emblem."
+  ]
+ },
+ "R04a": {
+  "must_show": [
+   "the entrance of a modern apartment building with a glass and anthracite aluminium front door",
+   "a vertical brushed stainless steel pull handle and a profile cylinder in the door",
+   "a brushed stainless steel bell panel mounted on the light rendered wall beside the door",
+   "one column of plain round buttons on the bell panel, with no name fields, labels or numbers",
+   "a clean light grey stone step and a small ornamental grass in a planter",
+   "soft daylight",
+   "seen from a slight three-quarter angle at eye level, the pull handle and the bell panel sit in the centre of the frame"
+  ],
+  "checkpoints": [
+   "The bell panel has no name fields, signs or numbers, and no house number or labelled letterbox is visible.",
+   "The image clearly shows an apartment building entrance with a bell panel; there is no camera and no detector of any kind, such as a motion detector or alarm sensor, anywhere in the image, including built into the bell panel.",
+   "There is no light grey front door, no long escutcheon plate and no box tree.",
+   "The outdoor scene is bright and naturally lit."
+  ]
+ },
+ "R04b": {
+  "must_show": [
+   "the entrance of a modern apartment building with a glass and anthracite aluminium front door",
+   "a vertical brushed stainless steel pull handle and a profile cylinder in the door",
+   "a brushed stainless steel bell panel mounted on the light rendered wall beside the door",
+   "one column of plain round buttons on the bell panel, with no name fields, labels or numbers",
+   "a clean light grey stone step and a small ornamental grass in a planter",
+   "soft daylight",
+   "close-up from a three-quarter angle from the right, the bell panel and the pull handle with the cylinder fill the centre of the frame"
+  ],
+  "checkpoints": [
+   "The bell panel has no name fields, signs or numbers, and no house number or labelled letterbox is visible.",
+   "The image clearly shows an apartment building entrance with a bell panel; there is no camera and no detector of any kind, such as a motion detector or alarm sensor, anywhere in the image, including built into the bell panel.",
+   "There is no light grey front door, no long escutcheon plate and no box tree.",
+   "The outdoor scene is bright and naturally lit."
+  ]
+ },
+ "L50a": {
+  "must_show": [
+   "close-up of the control panel on the tiller of a four-wheeled mobility scooter",
+   "a key inserted in the round key switch in the middle of the panel",
+   "a plain rotary knob without markings",
+   "a few round buttons without symbols",
+   "a dark blank display",
+   "the panel framed by the two handlebar grips",
+   "seen from the seat slightly from above, with the front basket softly blurred below and a bright garden path behind"
+  ],
+  "checkpoints": [
+   "The control panel shows no digits, scales, symbols or brand marks; the rotary knob, the buttons and the display are blank.",
+   "The key sits plausibly inside the round key switch.",
+   "No person and no hands are visible."
+  ]
  }
 }

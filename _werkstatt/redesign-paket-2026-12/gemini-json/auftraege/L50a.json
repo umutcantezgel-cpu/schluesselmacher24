@@ -1,0 +1,92 @@
+{
+  "auftrag": {
+    "auftrag_id": "L50a",
+    "bild_id": "L50",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Bedienpult eines Seniorenmobils",
+    "prioritaet": "P3",
+    "los": "J-14",
+    "nr_im_los": 7,
+    "ziel": "Kopf `/seniorenmobile` (neuer Bildplatz, Dokument 12, Abschnitt 5.3)",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:9 (Kopfbild), Motiv mittig",
+    "datei_final": "src/bilder/leistungen/sm24-l50-kopf-seniorenmobil.webp",
+    "lieferdatei": "L50a.png",
+    "alt_text": "Bedienpult eines Seniorenmobils mit steckendem Zündschlüssel (KI-generiert)",
+    "pruefpunkte": "(1) Pult ohne Ziffern, Skalen, Symbole oder Marke; (2) Schlüssel plausibel im Schalter; (3) keine Person, keine Hände",
+    "quelle": "prompts/15-L50-S-a.txt",
+    "quelle_sha256_12": "b1b475402417"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Close-up of the control panel on the tiller of a four-wheeled mobility scooter, with a key inserted in the round key switch in the middle of the panel.",
+      "The panel has a plain rotary knob without markings, a few round buttons without symbols and a dark blank display, framed by the two handlebar grips.",
+      "Seen from the seat slightly from above, with the front basket softly blurred below and a bright garden path behind."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "close-up of the control panel on the tiller of a four-wheeled mobility scooter",
+      "a key inserted in the round key switch in the middle of the panel",
+      "a plain rotary knob without markings",
+      "a few round buttons without symbols",
+      "a dark blank display",
+      "the panel framed by the two handlebar grips",
+      "seen from the seat slightly from above, with the front basket softly blurred below and a bright garden path behind"
+    ],
+    "checkpoints": [
+      "The control panel shows no digits, scales, symbols or brand marks; the rotary knob, the buttons and the display are blank.",
+      "The key sits plausibly inside the round key switch.",
+      "No person and no hands are visible."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
+      "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind.",
+      "Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "Close-up of the control panel on the tiller of a four-wheeled mobility scooter, with a key inserted in the round key switch in the middle of the panel. The panel has a plain rotary knob without markings, a few round buttons without symbols and a dark blank display, framed by the two handlebar grips. Seen from the seat slightly from above, with the front basket softly blurred below and a bright garden path behind. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess. All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind. Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
+}

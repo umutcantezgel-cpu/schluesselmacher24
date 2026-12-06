@@ -1,9 +1,13 @@
 # JSON-Prompts für alle fehlenden Bilder (Paket BP-JSON, 6. Dezember 2026)
 
 Hier liegen die Prompts für jedes Bild, das der Seite noch fehlt, als JSON für Gemini. Stand der Zählung:
-**129 Aufträge für 73 Bildlücken** (Bild-ID je Fassung; Desktop und Mobil zählen einzeln). Fehlend heißt: Die
+**136 Aufträge für 77 Bildlücken** (Bild-ID je Fassung; Desktop und Mobil zählen einzeln). Fehlend heißt: Die
 Bild-ID hat noch keinen Eintrag im Bildregister `src/bilder/register.ts`. Bilder, die schon geliefert und
 eingelesen sind, stehen hier nicht mehr.
+
+**Nachtrag 6.12., 18:40 (MA-71):** L03, L04, L50 und R04 sind wieder offen. Ihre Rohbilder sind gelöscht, die vier
+Bilder sind aus dem Register entfernt (A-100) und zeigen auf der Seite den Platzhalter. Ihre sieben Aufträge stehen
+im neuen Los **J-14**. Die Lose J-01 bis J-13 sind unverändert: Wer dort schon arbeitet, macht einfach weiter.
 
 Die Lückenanalyse gegen sicher24 und die Bildmatrix (`LUECKENANALYSE.md`) hat keine weitere Lücke ohne Auftrag gefunden.
 Offen sind dort nur gelieferte Bilder ohne Bildstelle und Stellen, die echtes Material des Inhabers brauchen.
@@ -12,9 +16,9 @@ Offen sind dort nur gelieferte Bilder ohne Bildstelle und Stellen, die echtes Ma
 
 | Pfad | Inhalt |
 |---|---|
-| `lose/J-01.md` bis `lose/J-13.md` | **Arbeitsdateien.** Je Los bis zu zehn Aufträge: Kopfzeile mit Lieferdatei, Format, Ziel, Alt-Text und Prüfpunkten, darunter der JSON-Block zum Einfügen. |
+| `lose/J-01.md` bis `lose/J-14.md` | **Arbeitsdateien.** Je Los bis zu zehn Aufträge: Kopfzeile mit Lieferdatei, Format, Ziel, Alt-Text und Prüfpunkten, darunter der JSON-Block zum Einfügen. |
 | `auftraege/<auftrag_id>.json` | Ein Auftrag vollständig: `auftrag` (Angaben auf Deutsch), `gemini_prompt` (das JSON für Gemini), `prompt_text` (der Originalprompt als Fließtext, Rückfall). |
-| `alle-prompts.json` | Alle 129 Aufträge in einer Datei, z. B. für die Gemini-API (Plan B, Dokument 16). |
+| `alle-prompts.json` | Alle 136 Aufträge in einer Datei, z. B. für die Gemini-API (Plan B, Dokument 16). |
 | `LUECKENANALYSE.md` | Ergebnis der Lückenanalyse: was eingebaut wird, was nur der Inhaber liefern kann, was ohne Auftrag bleibt und warum. |
 | `index.json` | Übersicht: Auftrag, Bild-ID, Variante, Fassung, Priorität, Los, Lieferdatei, Zieldatei, Format, Quelle. |
 | `../werkzeuge/gemini_json.py` | Erzeugt alles hier neu (siehe unten). |
@@ -35,12 +39,12 @@ Die Varianten a, b und c sind je ein eigener Auftrag in einem eigenen Chat (Doku
 Fassung auf die Seite kommt, entscheidet der Inhaber. Bildet Gemini das JSON nicht sauber ab, gilt der Fließtext
 `prompt_text` aus `auftraege/<auftrag_id>.json` (dieselben Sätze, nur ohne Gliederung).
 
-**Eilweg:** Zuerst nur diese 73 Aufträge erzeugen. Sie füllen jede Lücke einmal; die Varianten b und c folgen danach.
+**Eilweg:** Zuerst nur diese 77 Aufträge erzeugen. Sie füllen jede Lücke einmal; die Varianten b und c folgen danach.
 
 H01a-M, DE-H1, DE-H1-mobil, DE-H2, DE-H2-mobil, DE-H3, DE-H3-mobil, DE-H4, DE-H4-mobil, DE-H5, DE-H5-mobil,
 A03a, A04a, A05a, A06a, F01a, F02a, K04a, K17a, L08a, L16a, L17a, L20a, L27a, DE-01 bis DE-10, DE-T1, B03a, K05a,
 K11a, L05a, L06a, L07a, L09a, L10a, L13a, L14a, L29a, L32a, L33a, L36a, L39a, L42a, L43a, L47a, L52a, L53a, R03a,
-R05a, R06a, R07a, L22a, L24a, L26a, L48a, L51a, R09a, R10a, R13a, R14a, R15a, R16a, R18a, H02a-M, H03a-M.
+R05a, R06a, R07a, L22a, L24a, L26a, L48a, L51a, R09a, R10a, R13a, R14a, R15a, R16a, R18a, H02a-M, H03a-M, L03a, L04a, R04a, L50a.
 
 **Erst nach Rückfrage:** L20, L27, DE-01 bis DE-08, DE-10, DE-T1, B03, H02 und H03 mobil sowie R18 haben im Code noch keine
 Bildstelle. Nach der Lieferung erscheinen sie nirgends von selbst (Gründe in `LUECKENANALYSE.md`). Wer Zeit sparen will,
@@ -76,10 +80,12 @@ Eine ID je Datei. Endung `.png`, `.jpg` oder `.webp`. Kein Zuschnitt, keine Bear
 | J-11 | 10 | P2 | L52, L53, R03, R05, R06, R07 |
 | J-12 | 10 | P2 1, P3 9 | R07, L22, L24, L26, L48, L51, R09, R10, R13, R14 |
 | J-13 | 9 | P1 6, P3 3 | R15, R16, R18, H02 mobil, H03 mobil |
+| J-14 | 7 | P2 6, P3 1 | L03, L04, R04, L50 |
 
 Hinweise:
 
 - **A03 bis A06** nur als Zeichnung (D-KACHELSTIL). Renderfassungen sind nicht mehr enthalten.
+- **J-14** kam als letztes Los dazu, damit sich in J-01 bis J-13 nichts verschiebt. Es darf vorgezogen werden: Die vier IDs waren schon live und zeigen jetzt den Platzhalter (Kopf von `/autoschluessel/funkschluessel` und `/seniorenmobile`, Inhalt von `/autoschluessel/marken`, Ratgeber „Welche Schließanlage passt zu meinem Objekt?“).
 - **H02 und H03 mobil** (J-13) nur, wenn der Inhaber den Kopf der Startseite wechseln will. Gewählt ist H01 (D-HERO); H02 und H03 liegen als Desktop-Reserve vor.
 - **E01 bis E08** sind echte Fotos des Inhabers und werden nie erzeugt. Marken- und Modellseiten bleiben bis E08 ohne Kopfbild (K-39): Dasselbe erzeugte Bild auf 60 Seiten brächte keinen Informationsgewinn (R3).
 
@@ -128,10 +134,13 @@ python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py --anreicherun
 ```
 
 ```bash
-python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py --anreicherung _werkstatt/redesign-paket-2026-12/werkzeuge/anreicherung.json
+python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py --anreicherung _werkstatt/redesign-paket-2026-12/werkzeuge/anreicherung.json --lose-fest _werkstatt/redesign-paket-2026-12/gemini-json/index.json
 ```
 
 Der erste Befehl prüft nur (Treue, Schema, Vollständigkeit), der zweite schreibt. Nach jedem Einlesen neuer Bilder
-erneut laufen lassen: Gelieferte IDs fallen dann aus den Losen heraus.
+erneut laufen lassen: Gelieferte IDs fallen dann aus den Losen heraus. `--lose-fest` liest Los und Nummer aus dem
+bisherigen `index.json`: Jeder Auftrag behält seinen Platz, neue Aufträge kommen in ein neues Los dahinter (so J-14),
+Lücken in einem Los bleiben frei. Ohne die Option werden alle Lose neu nach Priorität gebildet; das nur, solange
+noch niemand an den Losen arbeitet.
 
 Quellen: `prompts/*.txt` (Dokumente 14 und 15, wortgleich), `fusion/GEMINI-DESIGNELEMENTE.md`, `auftraege.csv`.
