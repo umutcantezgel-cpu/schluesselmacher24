@@ -37,8 +37,6 @@ import bildK20 from './kategorien/sm24-k20-zylinder-knauf.webp';
 import bildK21 from './kategorien/sm24-k21-zylinder-halb.webp';
 import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
-import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
-import bildL04 from './leistungen/sm24-l04-autoschluessel-funkschluessel.webp';
 import bildL11 from './leistungen/sm24-l11-autoschluessel-schluesselverlust.webp';
 import bildL12 from './leistungen/sm24-l12-autoschluessel-smart-key.webp';
 import bildL15 from './leistungen/sm24-l15-vorlage-transponder.webp';
@@ -60,11 +58,9 @@ import bildL44 from './leistungen/sm24-l44-sicherheit-smart.webp';
 import bildL45 from './leistungen/sm24-l45-sicherheit-paniktaster.webp';
 import bildL46 from './leistungen/sm24-l46-sicherheit-konzept.webp';
 import bildL49 from './leistungen/sm24-l49-kopf-e-scooter.webp';
-import bildL50 from './leistungen/sm24-l50-kopf-seniorenmobil.webp';
 import bildL54 from './leistungen/sm24-l54-kopf-marken.webp';
 import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
 import bildR02 from './ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp';
-import bildR04 from './ratgeber/sm24-r04-ratgeber-schliessanlage.webp';
 import bildR08 from './ratgeber/sm24-r08-ratgeber-mechanisch-elektronisch.webp';
 import bildR11 from './ratgeber/sm24-r11-tutorial-fahrzeugschein.webp';
 import bildR12 from './ratgeber/sm24-r12-tutorial-schluessel-nach-code.webp';
@@ -443,24 +439,6 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Geöffneter Kopf eines Autoschlüssels mit sichtbarem Transponder in Nahaufnahme',
     symbolbild: false,
   },
-  L03: {
-    id: 'L03',
-    datei: bildL03,
-    pfad: 'src/bilder/leistungen/sm24-l03-autoschluessel-rohlinge.webp',
-    breite: 1920,
-    hoehe: 1440,
-    alt: 'Sortierte Rohlinge für Autoschlüssel in einem Wandregal ohne Beschriftung',
-    symbolbild: false,
-  },
-  L04: {
-    id: 'L04',
-    datei: bildL04,
-    pfad: 'src/bilder/leistungen/sm24-l04-autoschluessel-funkschluessel.webp',
-    breite: 1920,
-    hoehe: 1440,
-    alt: 'Geöffneter Funkschlüssel mit Platine und Knopfzelle auf einer Reparaturmatte',
-    symbolbild: false,
-  },
   L11: {
     id: 'L11',
     datei: bildL11,
@@ -650,15 +628,6 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Schlüssel steckt im Schloss am Lenkrohr eines E-Scooters',
     symbolbild: false,
   },
-  L50: {
-    id: 'L50',
-    datei: bildL50,
-    pfad: 'src/bilder/leistungen/sm24-l50-kopf-seniorenmobil.webp',
-    breite: 1920,
-    hoehe: 1080,
-    alt: 'Bedienpult eines Seniorenmobils mit steckendem Zündschlüssel',
-    symbolbild: false,
-  },
   L54: {
     id: 'L54',
     datei: bildL54,
@@ -684,15 +653,6 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1600,
     hoehe: 1000,
     alt: 'Mechanischer Autoschlüssel neben einem geöffneten Funkschlüssel mit Platine',
-    symbolbild: false,
-  },
-  R04: {
-    id: 'R04',
-    datei: bildR04,
-    pfad: 'src/bilder/ratgeber/sm24-r04-ratgeber-schliessanlage.webp',
-    breite: 1600,
-    hoehe: 1000,
-    alt: 'Eingang eines Mehrfamilienhauses mit Klingeltableau ohne Namen',
     symbolbild: false,
   },
   R08: {
