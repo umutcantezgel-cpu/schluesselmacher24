@@ -10,6 +10,7 @@ import { CheckDraw } from '@/components/visual/motion/check-draw';
 import { scrollVerhalten } from '@/lib/bewegung';
 import type { SummarySection } from '@/lib/types';
 import type { NaechsterSchritt } from '@/lib/wege/naechste-schritte';
+import { Zahlkreis } from '@/components/ui/zahlkreis';
 
 /** Statusabruf mit Vorgangsnummer und E-Mail-Adresse. */
 export const STATUS_HREF = '/service-und-termin/terminstatus';
@@ -76,20 +77,20 @@ export function WegBestaetigung({
       <div className="flex items-center gap-4">
         <CheckDraw title={marke} size={56} />
         {/* Hilfsmittel hören die Marke schon am Haken (role="img") */}
-        <p aria-hidden className="font-mono text-caption uppercase tracking-label text-success">
+        <p aria-hidden className="text-small font-semibold text-success">
           {marke}
         </p>
       </div>
 
       {/* Beim Fokus sagen Hilfsmittel mit der Überschrift auch die Vorgangsnummer an */}
-      <h2 ref={ueberschrift} tabIndex={-1} aria-describedby={nummerId} className="mt-5 text-headline text-foreground focus:outline-none">
+      <h2 ref={ueberschrift} tabIndex={-1} aria-describedby={nummerId} className="mt-5 text-headline font-bold text-foreground focus:outline-none">
         {titel}
       </h2>
       <div className="mt-3 max-w-measure text-body leading-relaxed text-foreground-muted">{text}</div>
 
-      <div className="mt-6 rounded-lg border border-border bg-surface-muted p-5">
+      <div className="mt-6 rounded-karte bg-surface-muted p-5 sm:p-6">
         <div id={nummerId}>
-          <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ihre Vorgangsnummer</p>
+          <p className="text-caption font-semibold text-foreground-muted">Ihre Vorgangsnummer</p>
           <p className="mt-1 break-words font-mono text-headline tabular-nums text-foreground">{reference}</p>
         </div>
         <p className="mt-2 text-small leading-relaxed text-foreground-muted">
@@ -119,10 +120,8 @@ export function WegBestaetigung({
           </h3>
           <ol className="mt-4 border-t border-border">
             {schritte.map((schritt, index) => (
-              <li key={schritt.titel} className="flex items-baseline gap-4 border-b border-border py-4">
-                <span aria-hidden className="w-6 shrink-0 font-mono text-small font-semibold tabular-nums text-accent">
-                  {index + 1}
-                </span>
+              <li key={schritt.titel} className="flex items-start gap-4 border-b border-border py-4">
+                <Zahlkreis n={index + 1} className="mt-0.5" />
                 <div className="min-w-0">
                   <p className="text-body font-semibold text-foreground">{schritt.titel}</p>
                   <p className="mt-1 text-small leading-relaxed text-foreground-muted">{schritt.text}</p>

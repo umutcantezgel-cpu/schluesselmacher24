@@ -56,7 +56,7 @@ describe('FlowShell', () => {
 
   it('setzt im Standard die Schrittliste unter das Band und Weiter rechtsbündig ab Tablet', () => {
     const html = rahmen();
-    expect(html).toContain('mt-3 hidden flex-wrap gap-x-4 gap-y-1 md:flex');
+    expect(html).toContain('mt-3 hidden flex-wrap gap-x-2 gap-y-1 md:flex');
     expect(html).not.toContain('lg:col-span-8');
     expect(html).toContain('md:ml-auto md:w-auto');
     expect(html).toContain('w-full');
@@ -67,7 +67,7 @@ describe('FlowShell', () => {
     expect(html).toContain('lg:grid lg:grid-cols-12');
     expect(html).toContain('lg:col-span-8');
     expect(html).toContain('lg:sticky lg:top-36 lg:col-span-4');
-    expect(html).toContain('flex flex-col gap-1');
+    expect(html).toContain('flex flex-col items-start gap-1');
     expect(html).not.toContain('mt-3 hidden flex-wrap');
     expect(html.indexOf('data-test="seite"')).toBeGreaterThan(html.indexOf('aria-current="step"'));
     expect(html.indexOf('data-test="inhalt"')).toBeLessThan(html.indexOf('data-test="seite"'));

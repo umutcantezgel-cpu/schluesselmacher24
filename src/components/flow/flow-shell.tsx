@@ -11,6 +11,7 @@ import { GlyphPfeilLinks } from '@/components/visual/glyphen/pfeil-links';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphSpeichern } from '@/components/visual/glyphen/speichern';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
+import { Zahlkreis } from '@/components/ui/zahlkreis';
 
 export interface FlowShellProps<T extends object> {
   flow: FlowState<T>;
@@ -101,6 +102,44 @@ export function verlassenGrundAus({
   if (submitting) return { dateien: false, ungespeichert: false };
   return { dateien: ungesichert, ungespeichert: !saved };
 }
+
+/** Zustand einer Pille in der Schrittliste. */
+type PillenZustand = 'jetzt' | 'fertig' | 'offen';
+
+/**
+ * Schrittpille wie die Schrittpillen der Bausteine (F3, B1), hier bedienbar (Fusionsauftrag T6): der
+ * aktuelle Schritt mit Zahlkreis, erledigte mit Haken, offene mit leiser Ziffer. Die Tippfläche von 44 px
+ * trägt der Knopf darum, die Pille selbst ist 36 px hoch. Schrift 15 px (FA-QA-02).
+ */
+function Pille({ zustand, n, children }: { zustand: PillenZustand; n: number; children: ReactNode }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex h-9 items-center gap-2 rounded-full border pl-1 pr-3.5 text-small font-semibold leading-5 transition-colors duration-quick ease-standard',
+        zustand === 'jetzt' && 'border-foreground bg-surface text-foreground',
+        zustand === 'fertig' && 'border-border bg-surface text-foreground group-hover:border-foreground',
+        zustand === 'offen' && 'border-border text-foreground-subtle',
+      )}
+    >
+      {zustand === 'jetzt' ? (
+        <Zahlkreis n={n} />
+      ) : (
+        <span
+          aria-hidden="true"
+          className={cn(
+            'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-caption font-semibold leading-none tabular-nums',
+            zustand === 'fertig' ? 'bg-surface-muted text-foreground' : 'border border-border',
+          )}
+        >
+          {zustand === 'fertig' ? <GlyphHaken size={14} /> : n}
+        </span>
+      )}
+      {children}
+    </span>
+  );
+}
+
+const zustandVon = (i: number, jetzt: number): PillenZustand => (i === jetzt ? 'jetzt' : i < jetzt ? 'fertig' : 'offen');
 
 const ohneAbo = () => () => {};
 const amAnfangOhneHistorie = () => true;
@@ -256,7 +295,7 @@ export function FlowShell<T extends object>({
   );
 
   const etappenliste = (
-    <ol className={mitSeite ? 'flex flex-col gap-2' : 'mt-3 hidden flex-wrap gap-x-5 gap-y-1 md:flex'}>
+    <ol className={mitSeite ? 'flex flex-col items-start gap-1' : 'mt-3 hidden flex-wrap gap-x-2 gap-y-1 md:flex'}>
       {etappen.map((e, n) => {
         const fertig = e.bis < flow.stepIndex;
         const jetzt = n === etappeJetzt;
@@ -271,25 +310,11 @@ export function FlowShell<T extends object>({
               }}
               disabled={e.von > flow.stepIndex || jetzt}
               aria-current={jetzt ? 'step' : undefined}
-              className={cn(
-                'inline-flex min-h-touch items-center gap-2 text-small font-semibold transition-colors duration-quick ease-standard',
-                jetzt && 'text-accent',
-                fertig && 'text-foreground-muted hover:text-accent',
-                !jetzt && !fertig && 'cursor-default text-foreground-subtle',
-              )}
+              className="group inline-flex min-h-touch items-center disabled:cursor-default"
             >
-              <span
-                aria-hidden
-                className={cn(
-                  'flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-caption tabular-nums',
-                  jetzt && 'border-primary bg-primary text-primary-foreground',
-                  fertig && 'border-border-strong',
-                  !jetzt && !fertig && 'border-border',
-                )}
-              >
-                {fertig ? <GlyphHaken size={14} /> : n + 1}
-              </span>
-              {e.name}
+              <Pille zustand={jetzt ? 'jetzt' : fertig ? 'fertig' : 'offen'} n={n + 1}>
+                {e.name}
+              </Pille>
             </button>
             {mitSeite && jetzt && e.bis > e.von && (
               <ol className="ml-8 mt-1 flex flex-col gap-0.5 border-l border-border pl-3">
@@ -305,7 +330,7 @@ export function FlowShell<T extends object>({
   );
 
   const schrittliste = etappen.length > 0 ? etappenliste : (
-    <ol className={mitSeite ? 'flex flex-col gap-1' : 'mt-3 hidden flex-wrap gap-x-4 gap-y-1 md:flex'}>
+    <ol className={mitSeite ? 'flex flex-col items-start gap-1' : 'mt-3 hidden flex-wrap gap-x-2 gap-y-1 md:flex'}>
       {flow.steps.map((s, i) => (
         <li key={s.id}>
           <button
@@ -317,21 +342,11 @@ export function FlowShell<T extends object>({
             }}
             disabled={i > flow.stepIndex}
             aria-current={i === flow.stepIndex ? 'step' : undefined}
-            className={cn(
-              'inline-flex min-h-touch items-center gap-1.5 text-small font-semibold transition-colors duration-quick ease-standard',
-              i === flow.stepIndex && 'text-accent',
-              i < flow.stepIndex && 'text-foreground-muted hover:text-accent',
-              i > flow.stepIndex && 'cursor-default text-foreground-subtle',
-            )}
+            className="group inline-flex min-h-touch items-center disabled:cursor-default"
           >
-            {i < flow.stepIndex ? (
-              <GlyphHaken size={14} />
-            ) : (
-              <span aria-hidden className="font-mono tabular-nums">
-                {i + 1}.
-              </span>
-            )}
-            {s.short}
+            <Pille zustand={zustandVon(i, flow.stepIndex)} n={i + 1}>
+              {s.short}
+            </Pille>
           </button>
         </li>
       ))}
@@ -357,7 +372,7 @@ export function FlowShell<T extends object>({
           {/* Lesbar groß (FA-QA-02: Hilfetexte nicht unter 14 px). Vorleseprogramme hören den Wechsel mit der
               Überschrift des neuen Schritts, die auf diese Zeile verweist: eine Ansage mit Titel und Schrittzahl
               statt zweier (FA-QA-04E; vorher sprach zusätzlich diese Zeile als Live-Region). */}
-          <p id={bandId} className="min-w-0 truncate whitespace-nowrap text-small font-mono tabular-nums text-foreground-muted">
+          <p id={bandId} className="min-w-0 truncate whitespace-nowrap text-small font-semibold tabular-nums text-foreground">
             {etappe ? (
               <>
                 Schritt {etappeJetzt + 1} von {etappen.length} · {etappe.name}
@@ -371,10 +386,10 @@ export function FlowShell<T extends object>({
           </p>
           {summe && (
             <p className="hidden shrink-0 items-baseline gap-2 md:flex">
-              <span className="font-mono text-caption uppercase tracking-label text-foreground-muted">{summe.label}</span>
+              <span className="text-caption font-semibold text-foreground-muted">{summe.label}</span>
               <span
                 key={summe.wert}
-                className="animate-schleier-ein font-mono text-small font-semibold tabular-nums text-foreground"
+                className="animate-schleier-ein text-body font-bold tabular-nums text-foreground"
               >
                 {summe.wert}
               </span>
@@ -405,7 +420,7 @@ export function FlowShell<T extends object>({
 
           {/* Hinweis auf wiederhergestellten Stand */}
           {flow.restored && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface-muted px-4 py-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-karte bg-surface-muted px-4 py-3">
               <p className="flex items-center gap-2 text-small text-foreground-muted">
                 <GlyphSpeichern size={16} />
                 Ihr Zwischenstand von zuletzt wurde geladen.
@@ -480,12 +495,10 @@ export function FlowShell<T extends object>({
               {/* Mobil steht die laufende Summe links, wie in der Leiste des Warenkorbs. */}
               {summe && (
                 <p className="mr-auto flex min-w-0 flex-col md:hidden">
-                  <span className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-                    {summe.label}
-                  </span>
+                  <span className="text-caption font-semibold text-foreground-muted">{summe.label}</span>
                   <span
                     key={summe.wert}
-                    className="animate-schleier-ein font-mono text-body font-semibold tabular-nums text-foreground"
+                    className="animate-schleier-ein text-lead font-bold tabular-nums text-foreground"
                   >
                     {summe.wert}
                   </span>

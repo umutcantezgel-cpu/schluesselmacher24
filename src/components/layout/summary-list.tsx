@@ -36,7 +36,7 @@ function MonoText({ text, muster }: { text: string; muster?: RegExp }) {
     <>
       {monoTeile(text, muster).map((teil, index): ReactNode =>
         teil.mono ? (
-          <span key={index} className="whitespace-nowrap font-mono tabular-nums">
+          <span key={index} className="whitespace-nowrap tabular-nums">
             {teil.text}
           </span>
         ) : (
@@ -74,7 +74,7 @@ function SchriftfeldWert({ text, muster }: { text: string; muster?: RegExp }) {
       <span className="block text-small text-foreground-muted">
         <MonoText text={geteilt.angaben} muster={muster} />
       </span>
-      <span className="block whitespace-nowrap font-mono tabular-nums">{geteilt.betrag}</span>
+      <span className="block whitespace-nowrap tabular-nums">{geteilt.betrag}</span>
     </>
   );
 }
@@ -114,7 +114,7 @@ export function SummaryList({
       <div className={cn('space-y-6', className)}>
         {sections.map((section) => (
           <div key={section.title}>
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{section.title}</p>
+            <p className="text-small font-semibold text-foreground">{section.title}</p>
             <dl className="mt-2 border-t border-border">
               {section.rows.map((row, index) => {
                 const hervorgehoben = row.label === hervorheben;
@@ -138,7 +138,7 @@ export function SummaryList({
                         className={cn(
                           'ml-auto min-w-0 max-w-full break-words text-right',
                           hervorgehoben
-                            ? 'font-mono text-title font-semibold tabular-nums text-foreground'
+                            ? 'text-title font-bold tabular-nums text-foreground'
                             : leerWert
                               ? 'text-small text-foreground-muted'
                               : 'text-small text-foreground',
@@ -162,7 +162,7 @@ export function SummaryList({
                       className={cn(
                         'sm:col-span-7 sm:text-right',
                         hervorgehoben
-                          ? 'font-mono text-title font-semibold tabular-nums text-foreground'
+                          ? 'text-title font-bold tabular-nums text-foreground'
                           : leerWert
                             ? 'text-small text-foreground-muted'
                             : 'text-body text-foreground',
@@ -183,8 +183,8 @@ export function SummaryList({
   return (
     <div className={cn('space-y-5', className)}>
       {sections.map((section) => (
-        <div key={section.title} className="overflow-hidden rounded-lg border border-border bg-surface">
-          <p className="border-b border-border bg-surface-muted px-4 py-2.5 text-caption font-mono uppercase tracking-label text-foreground-muted">
+        <div key={section.title} className="overflow-hidden rounded-karte bg-surface-muted">
+          <p className="border-b border-border px-4 py-3 text-small font-semibold text-foreground">
             {section.title}
           </p>
           <dl className="divide-y divide-border">

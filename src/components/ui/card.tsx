@@ -3,10 +3,11 @@ import { cn } from '@/lib/cn';
 
 type Variant = 'default' | 'muted' | 'ink' | 'outline';
 
-/* Werkstückkanten (KERN K-003, Prinzip 5): Haarlinie, kleiner Radius, Tiefe über Flächenstufen. */
+/* Ruhige Karte des Fusionslaufs (Dokument 07, Abschnitt 11): hellgraue Fläche ohne Rand und Schatten,
+   Radius aus dem Token. `outline` bleibt für Karten auf hellgrauen Abschnitten. */
 const variants: Record<Variant, string> = {
-  default: 'bg-surface border border-border',
-  muted: 'bg-surface-muted border border-border',
+  default: 'bg-surface-muted',
+  muted: 'bg-surface-muted',
   /* Dunkle Karte: die dunkle Fläche (Dokument 06, 2.5), Inhalte folgen den neu belegten Tokens */
   ink: 'flaeche-dunkel border border-border',
   outline: 'bg-transparent border border-border',
@@ -15,8 +16,8 @@ const variants: Record<Variant, string> = {
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: Variant;
   /**
-   * Die ganze Karte ist bedienbar (enthält einen Link oder Knopf): Rahmen und
-   * Schatten antworten auf Hover (nur feiner Zeiger, B-06) und auf Fokus darin.
+   * Die ganze Karte ist bedienbar (enthält einen Link oder Knopf): Die Fläche antwortet auf Hover
+   * (nur feiner Zeiger, B-06), ein Ring auf Tastaturfokus darin.
    */
   interaktiv?: boolean;
 }
@@ -25,10 +26,10 @@ export function Card({ variant = 'default', interaktiv, className, children, ...
   return (
     <div
       className={cn(
-        'rounded-lg',
+        'rounded-karte',
         variants[variant],
         interaktiv &&
-          'group relative transition duration-quick ease-standard focus-within:border-accent zeiger:hover:border-border-strong zeiger:hover:shadow-raised',
+          'group relative transition-colors duration-quick ease-standard has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background zeiger:hover:bg-surface-sunken',
         className,
       )}
       {...props}

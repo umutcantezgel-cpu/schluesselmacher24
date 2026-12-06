@@ -30,7 +30,6 @@ const PRIMARY_KLASSE = /(?<![\w-])(?:[a-z-]+:)*(text|bg|border|ring|decoration|f
  */
 const ERLAUBT: Record<string, string> = {
   'src/components/ui/button.tsx': 'Hauptknopf (Variante primary)',
-  'src/components/flow/flow-shell.tsx': 'Zahlkreis des aktuellen Schritts',
   'src/components/forms/photo-upload.tsx': 'Hauptknopf „Foto aufnehmen“',
   'src/app/(site)/layout.tsx': 'Sprunglink „Zum Inhalt“',
   'src/components/ui/zahlkreis.tsx': 'Zahlkreis der Schrittpillen und nummerierten Listen (F3, B1; F4)',
@@ -72,10 +71,9 @@ describe('Farbrollen: Marke ≠ Handlung (Dokument 06, 13 Schritt 2)', () => {
     for (const [datei, klassen] of alle) {
       for (const k of klassen) {
         const ohneVariante = k.replace(/^(?:[a-z-]+:)*/, '');
-        // erlaubt: Fläche bg-primary(-hover), Schrift darauf text-primary-foreground, Rand nur am Zahlkreis
+        // erlaubt: Fläche bg-primary(-hover) und Schrift darauf text-primary-foreground; Ränder in Handlungsfarbe gibt es nicht
         if (/^bg-primary(?:-hover)?$/.test(ohneVariante)) continue;
         if (ohneVariante === 'text-primary-foreground') continue;
-        if (ohneVariante === 'border-primary' && datei === 'src/components/flow/flow-shell.tsx') continue;
         // Kachelpfeil: genau eine Glyphe in der Aufgaben-Kachel (eigene Prüfung unten)
         if (ohneVariante === 'text-primary' && datei === KACHELPFEIL) continue;
         verboten.push(`${datei}: ${k}`);
