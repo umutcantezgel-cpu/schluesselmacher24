@@ -135,8 +135,13 @@ export function Bildrahmen({
 
   // Vorrang 3: ruhiger Platzhalter, dekorativ und ohne Alt-Text. Die Haarlinie innen hält die Fläche
   // auch auf getöntem Grund (`surface-muted`) sichtbar, damit das Layout ohne Bilder fertig aussieht.
+  // `data-bild-id` nennt die fehlende ID, damit Prüfungen jede Lücke ihrem Bildauftrag zuordnen (BP-JSON).
   return (
-    <div aria-hidden="true" className={cn(rahmen, 'flex items-center justify-center ring-1 ring-inset ring-border')}>
+    <div
+      aria-hidden="true"
+      className={cn(rahmen, 'flex items-center justify-center ring-1 ring-inset ring-border')}
+      data-bild-id={bildId}
+    >
       <GlyphBildFehlt size={32} className="text-foreground-subtle" />
     </div>
   );

@@ -4,6 +4,7 @@ import { PROCESS_LABELS } from '@/lib/navigation';
 import { OBJEKT, labelOf, zutrittAnfrageHref } from '@/lib/projektanfrage/zutritt';
 import type { PageContent } from '@/lib/types';
 import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { mitRegisterbild } from '@/components/ui/bildstelle-register';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -172,7 +173,9 @@ export function ObjektSeite({
                 </li>
               ))}
             </ul>
-            {objekt.planungBild && <ImagePlaceholder slot={mitFoto(objekt.planungBild, fotos)} className="mt-8" />}
+            {objekt.planungBild && (
+              <ImagePlaceholder slot={mitRegisterbild(mitFoto(objekt.planungBild, fotos))} className="mt-8" />
+            )}
           </div>
           <div className="lg:col-span-5">
             <div className="rounded-karte border border-border bg-surface p-5 sm:p-6">

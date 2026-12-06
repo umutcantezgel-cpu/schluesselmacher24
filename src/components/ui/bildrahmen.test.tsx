@@ -134,6 +134,13 @@ describe('Bildrahmen', () => {
     expect(html).toMatch(/^<div aria-hidden="true" class="[^"]*\bring-1 ring-inset ring-border\b/);
   });
 
+  it('Platzhalter nennt die fehlende Bild-ID für Prüfungen (data-bild-id), ohne ID kein Attribut', () => {
+    const mitId = renderToStaticMarkup(<Bildrahmen bildId="ZZ99" ratio="4/3" sizes={SIZES} />);
+    expect(mitId).toMatch(/^<div aria-hidden="true" class="[^"]*" data-bild-id="ZZ99">/);
+    const ohneId = renderToStaticMarkup(<Bildrahmen ratio="4/3" sizes={SIZES} />);
+    expect(ohneId).not.toContain('data-bild-id');
+  });
+
   it('Symbolbild: Zeile nur bei kaufweg und symbolbild, nie bei Echtfotos, nie beim Platzhalter', () => {
     const mitZeile = renderToStaticMarkup(<Bildrahmen bildId="K07" ratio="1/1" sizes={SIZES} kaufweg />);
     expect(mitZeile).toContain('<figure');

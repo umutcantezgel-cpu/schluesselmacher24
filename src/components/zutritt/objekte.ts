@@ -143,6 +143,8 @@ export const ZUTRITT_OBJEKTE: readonly ZutrittObjekt[] = [
     ],
     planungBild: {
       stelle: 'zutritt-hotels-rezeption',
+      // Registerbild L23 statt der Zeichnung, solange kein eigenes Foto da ist (Dokument 09, Abschnitt 3.10; Dokument 12).
+      bildId: 'L23',
       motif: 'Rezeption mit Ausgabe der Gästekarten',
       ratio: '16/9',
       note: `Eigenes Foto mit Freigabe des Hauses, ohne Personen. ${ZEICHNUNG}`,

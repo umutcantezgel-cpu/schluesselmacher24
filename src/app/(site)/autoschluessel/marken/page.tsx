@@ -87,6 +87,7 @@ export default async function MarkenPage() {
             + 'zu uns muss.'
         }
         crumbs={crumbs}
+        bild={{ bildId: 'L54', ratio: '16/9' }}
         actions={
           /* Ein Knopftext je Ziel (A-031) */
           <ButtonLink href="/autoschluessel/anfrage" pfeil>

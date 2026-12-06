@@ -55,14 +55,16 @@ const WEITER = [
     href: '/tuer-und-schliesstechnik',
     link: 'Zur Tür- und Schließtechnik',
   },
-  {
-    etikett: 'Bestandsaufnahme',
-    titel: 'Sicherheitscheck',
-    text: 'Zehn Schritte zu Objekt, Zugängen, vorhandener Technik, Schwerpunkten und Unterlagen. Ihr Zwischenstand bleibt erhalten.',
-    href: `/${ROUTE}/sicherheitscheck`,
-    link: 'Sicherheitscheck starten',
-  },
 ] as const;
+
+/** Der Sicherheitscheck als große Bildkarte C06 unter den Bereichen (Dokument 09, Abschnitt 3.12). */
+const CHECK = {
+  etikett: 'Bestandsaufnahme',
+  titel: 'Sicherheitscheck',
+  text: 'Zehn Schritte zu Objekt, Zugängen, vorhandener Technik, Schwerpunkten und Unterlagen. Ihr Zwischenstand bleibt erhalten.',
+  href: `/${ROUTE}/sicherheitscheck`,
+  link: 'Sicherheitscheck starten',
+} as const;
 
 /** Der Grundsatz, nach dem wir die Bereiche zusammenstellen. */
 const PRINCIPLE = [
@@ -105,12 +107,13 @@ export default async function SicherheitstechnikPage() {
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
   /* Verweise der Redaktion ohne die Ziele, die Abschnitt 04 schon zeigt, dazu die Gegenrichtung der
      Verweisliste (Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen; FA-SEO-01C). */
+  const gezeigt = [...WEITER, CHECK];
   const redaktion = (page?.seo.internalLinks ?? []).filter(
-    (link) => !WEITER.some((eintrag) => eintrag.href === link.href),
+    (link) => !gezeigt.some((eintrag) => eintrag.href === link.href),
   );
   const weitereLinks = [
     ...redaktion,
-    ...(await gegenrichtung(`/${ROUTE}`, { ausser: [...WEITER, ...redaktion].map((link) => link.href) })),
+    ...(await gegenrichtung(`/${ROUTE}`, { ausser: [...gezeigt, ...redaktion].map((link) => link.href) })),
   ];
 
   return (
@@ -239,6 +242,22 @@ export default async function SicherheitstechnikPage() {
             />
           ))}
         </Wischleiste>
+
+        <Bildkarte
+          variante="gross"
+          bildId="C06"
+          kicker={CHECK.etikett}
+          titel={CHECK.titel}
+          ueberschrift="h3"
+          href={CHECK.href}
+          text={CHECK.text}
+          className="mt-12"
+          knopf={
+            <ButtonLink href={CHECK.href} size="lg" pfeil className="w-full sm:w-auto">
+              {CHECK.link}
+            </ButtonLink>
+          }
+        />
       </Section>
 
       {/* Recht und Verantwortung: Kasten mit Haarlinien */}
@@ -299,12 +318,12 @@ export default async function SicherheitstechnikPage() {
         </div>
       </Section>
 
-      {/* Weiterlesen: Grundschutz und Bestandsaufnahme als Liste, darunter die
-          Seitenverweise aus der Redaktion als Haarlinienzeilen */}
+      {/* Weiterlesen: der Grundschutz als Eintrag (die Bestandsaufnahme steht als große Bildkarte C06
+          unter den Bereichen), darunter die Seitenverweise aus der Redaktion als Haarlinienzeilen */}
       <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading id="weiter-titel" title="Passende Seiten" />
 
-        <ul className="mt-8 grid border-t border-border md:grid-cols-2">
+        <ul className="mt-8 border-t border-border">
           {WEITER.map((eintrag, index) => (
             <li
               key={eintrag.href}

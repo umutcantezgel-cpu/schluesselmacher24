@@ -14,6 +14,7 @@ import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { AUFGABEN } from '@/lib/start/aufgaben';
 import { START_KATEGORIEN } from '@/lib/start/kategorien';
+import { RATGEBER_BILD } from '@/lib/ratgeber-bilder';
 import { HUB_FRAGE } from '@/components/hub/intent-hub';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
 import { PartnerSektion } from '@/components/partner/partner-sektion';
@@ -89,13 +90,8 @@ const FAHRZEUGKLASSEN = [
   ['fahrradschluessel', 'F06'],
 ] as const;
 
-/** Bilder der ersten vier Ratgeber (R01 bis R04, Dokument 08, Abschnitt 14). */
-const RATGEBER_BILD: Record<string, string> = {
-  'autoschluessel-verloren-was-tun': 'R01',
-  'unterschied-kopie-und-programmierung': 'R02',
-  'zylinder-richtig-ausmessen': 'R03',
-  'welche-schliessanlage-passt': 'R04',
-};
+/** Anzeigebreiten der kleinen Konfigurator-Karten bei vier Spalten (Dokument 11, Abschnitt 13: 284 px statt 387 px). */
+const KLEINE_KARTE_VIER = '(min-width: 1024px) 284px, (min-width: 768px) calc(50vw - 48px), 293px';
 
 /** Ziele der Knöpfe im ersten Bildschirm, spät vorgeladen (D-044). Ohne Codeprodukte führt der Code-Verweis in „Code anfragen“ (A-046). */
 function heroZiele(codeProdukte: boolean): string[] {
@@ -274,9 +270,11 @@ export default async function HomePage() {
         <h3 id="konfiguratoren-weitere" className="sr-only">
           Weitere Konfiguratoren
         </h3>
-        <Wischleiste labelledBy="konfiguratoren-weitere" className="mt-6">
+        {/* Vier kleine Karten à 284 px, seit C05 geliefert ist (Dokument 08, Abschnitt 8; Dokument 11, Abschnitt 13) */}
+        <Wischleiste labelledBy="konfiguratoren-weitere" spalten={4} className="mt-6">
           <Bildkarte
             bildId="C02"
+            sizes={KLEINE_KARTE_VIER}
             kicker="Sperrschließung"
             titel="Gleichschließende Zylinder"
             href="/gleichschliessende-zylinder/konfigurator"
@@ -285,6 +283,7 @@ export default async function HomePage() {
           />
           <Bildkarte
             bildId="C03"
+            sizes={KLEINE_KARTE_VIER}
             kicker="Zutritt"
             titel="Elektronische Zutrittslösungen"
             href="/elektronische-zutrittsloesungen/konfigurator"
@@ -293,11 +292,27 @@ export default async function HomePage() {
           />
           <Bildkarte
             bildId="C04"
+            sizes={KLEINE_KARTE_VIER}
             kicker="Autoschlüssel"
             titel="Autoschlüssel anfragen"
             href="/autoschluessel/anfrage"
             text="Kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Für viele Fahrzeuge sehen Sie vorab einen Preis zur Orientierung."
             aktion="Fahrzeug wählen"
+          />
+          {/* C05: Themenzeile und Text aus dem Bestand, je nachdem, ob Codeprodukte im Shop stehen (Dokument 08, Abschnitt 8) */}
+          <Bildkarte
+            bildId="C05"
+            sizes={KLEINE_KARTE_VIER}
+            kicker={codeProdukte ? 'Direkt kaufen' : 'Auf Anfrage'}
+            titel="Schlüssel nach Code"
+            href={codeZiel}
+            text={
+              codeProdukte
+                ? 'Sie geben den Code ein, wählen die Stückzahl und bestellen. Ihr Originalschlüssel bleibt bei Ihnen.'
+                : 'Sie nennen uns den Code Ihres Schlosses, wir prüfen ihn und melden uns. '
+                  + 'Ihr Originalschlüssel bleibt bei Ihnen.'
+            }
+            aktion={codeProdukte ? 'Schlüssel nach Code bestellen' : 'Schlüssel nach Code anfragen'}
           />
         </Wischleiste>
         <HinweisLeiste

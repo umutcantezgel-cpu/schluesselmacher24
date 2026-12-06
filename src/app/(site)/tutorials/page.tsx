@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { Bildkarte } from '@/components/ui/bildkarte';
+import { TUTORIAL_BILD } from '@/lib/ratgeber-bilder';
 
 export async function generateMetadata(): Promise<Metadata> {
   const tutorials = await getTutorials();
@@ -69,6 +70,7 @@ export default async function TutorialsPage() {
                   href={`/tutorials/${tutorial.slug}`}
                   text={tutorial.answer}
                   kicker={areaByKey(tutorial.topic)?.label}
+                  bildId={TUTORIAL_BILD[tutorial.slug]}
                   format="16/10"
                   sizes="(min-width: 1024px) 387px, (min-width: 768px) 50vw, 100vw"
                 />

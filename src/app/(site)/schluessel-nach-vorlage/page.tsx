@@ -427,6 +427,7 @@ export default async function SchluesselNachVorlagePage() {
                 },
                 fotos,
               ))}
+              bildId="L15"
               ratio="4/3"
               sizes="(min-width: 1024px) 503px, 100vw"
             />

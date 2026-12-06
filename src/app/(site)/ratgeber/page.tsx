@@ -8,6 +8,7 @@ import { Section } from '@/components/layout/section';
 import { Bildkarte } from '@/components/ui/bildkarte';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { fotoDerStelle } from '@/components/ui/bildstelle';
+import { RATGEBER_BILD } from '@/lib/ratgeber-bilder';
 
 export const metadata: Metadata = {
   title: 'Ratgeber',
@@ -56,6 +57,7 @@ export default async function RatgeberPage() {
                 kicker={areaByKey(guide.topic)?.label}
                 aktion="Weiterlesen"
                 foto={fotoDerStelle(guide.image)}
+                bildId={RATGEBER_BILD[guide.slug]}
                 format="16/10"
                 sizes="(min-width: 1024px) 387px, (min-width: 768px) 50vw, 100vw"
               />
