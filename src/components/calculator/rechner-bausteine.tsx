@@ -18,9 +18,9 @@ export function RechnerRahmen({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-surface p-5 md:p-6">
+    <div className="rounded-karte border border-border bg-surface p-5 md:p-6">
       <div className="flex gap-3 border-b border-border pb-5">
-        <GlyphRechner size={20} className="mt-1 text-area-strong" />
+        <GlyphRechner size={20} className="mt-1 text-accent" />
         <div className="min-w-0">
           <h3 className="text-title font-semibold text-foreground">{titel}</h3>
           <p className="mt-1 text-small leading-relaxed text-foreground-muted">{einleitung}</p>
@@ -53,7 +53,7 @@ export function Auswahlgruppe({
       <div
         className={
           liste
-            ? 'mt-3 divide-y divide-border overflow-hidden rounded-lg border border-border'
+            ? 'mt-3 divide-y divide-border overflow-hidden rounded-karte border border-border'
             : 'mt-3 grid grid-cols-kacheln gap-3'
         }
       >
@@ -70,7 +70,7 @@ export function Auswahlgruppe({
 export function Fokusrahmen({ children }: { children: ReactNode }) {
   return (
     // self-start: Der Rahmen folgt der Karte und wird nicht auf die Zeilenhöhe der Nachbarkarte gestreckt.
-    <div className="self-start rounded-lg fokus-innen:ring-2 fokus-innen:ring-ring fokus-innen:ring-offset-2 fokus-innen:ring-offset-background">
+    <div className="self-start rounded-karte fokus-innen:ring-2 fokus-innen:ring-ring fokus-innen:ring-offset-2 fokus-innen:ring-offset-background">
       {children}
     </div>
   );
@@ -103,17 +103,17 @@ export function RichtwertErgebnis({
 }: RichtwertErgebnisProps) {
   return (
     <div className="space-y-4">
-      <div aria-live="polite" className="rounded-lg border border-border bg-surface-muted p-4 md:p-5">
+      <div aria-live="polite" className="rounded-karte border border-border bg-surface-muted p-4 md:p-5">
         {ergebnis.art === 'unvollstaendig' ? (
           <p className="text-body leading-relaxed text-foreground-muted">{aufforderung}</p>
         ) : (
           <>
             {ergebnis.art === 'spanne' ? (
               <>
-                <p className="font-mono text-caption font-bold uppercase tracking-label text-foreground-muted">
+                <p className="text-caption font-semibold text-foreground-muted">
                   Richtwert für Ihre Auswahl
                 </p>
-                <p className="mt-1 font-mono text-headline font-bold tabular-nums text-foreground">
+                <p className="mt-1 text-headline font-bold tabular-nums text-foreground">
                   {spanneText(ergebnis.spanne)}
                 </p>
                 <p className="mt-1 text-small text-foreground-muted">
@@ -129,7 +129,7 @@ export function RichtwertErgebnis({
                 <div key={zeile.label} className="grid gap-0.5 py-2.5 sm:grid-cols-12 sm:gap-3">
                   <dt className="text-small font-semibold text-foreground-muted sm:col-span-4">{zeile.label}</dt>
                   {/* Wie ein Schriftfeld: alle Angaben in Mono, Zahlen mit fester Ziffernbreite (K-005a) */}
-                  <dd className="font-mono text-small tabular-nums text-foreground sm:col-span-8">{zeile.wert}</dd>
+                  <dd className="text-small tabular-nums text-foreground sm:col-span-8">{zeile.wert}</dd>
                 </div>
               ))}
             </dl>

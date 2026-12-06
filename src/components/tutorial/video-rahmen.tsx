@@ -55,7 +55,7 @@ export function VideoRahmen({ kennung, titel, children }: VideoRahmenProps) {
   }, [geladen]);
 
   return (
-    <div data-video-rahmen="" className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface-muted">
+    <div data-video-rahmen="" className="relative aspect-video w-full overflow-hidden rounded-bild border border-border bg-surface-muted">
       {geladen ? (
         <iframe
           ref={player}

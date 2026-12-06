@@ -33,11 +33,11 @@ export function TelefonHilfe({ telefon, erreichbarkeit, className }: HilfeKontak
       <p className="text-small text-foreground-muted">
         Rufen Sie uns an:{' '}
         {href ? (
-          <a href={href} className="inline-flex min-h-touch items-center whitespace-nowrap font-mono font-semibold tabular-nums text-accent underline">
+          <a href={href} className="inline-flex min-h-touch items-center whitespace-nowrap font-semibold tabular-nums text-accent underline">
             {telefon}
           </a>
         ) : (
-          <span className="whitespace-nowrap font-mono tabular-nums">{telefon}</span>
+          <span className="whitespace-nowrap tabular-nums">{telefon}</span>
         )}
       </p>
       {erreichbarkeit && <ErreichbarkeitAnzeige angabe={erreichbarkeit} />}
@@ -77,7 +77,7 @@ export function HilfeBlock({
   className,
 }: HilfeBlockProps) {
   return (
-    <div data-block={HILFE_BLOCK} data-stelle={stelle} className={cn('rounded-lg border border-border bg-surface-muted p-4', className)}>
+    <div data-block={HILFE_BLOCK} data-stelle={stelle} className={cn('rounded-karte border border-border bg-surface-muted p-4', className)}>
       <p className="text-body font-semibold text-foreground">{titel}</p>
       {satz && <p className="mt-1 max-w-measure text-small text-foreground-muted">{satz}</p>}
       <TelefonHilfe telefon={hilfe?.telefon} erreichbarkeit={hilfe?.erreichbarkeit} className="mt-2" />
@@ -128,11 +128,11 @@ export function AbsendeFehler({
           <>
             {' '}oder rufen Sie uns an:{' '}
             {href ? (
-              <a href={href} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent underline">
+              <a href={href} className="whitespace-nowrap font-semibold tabular-nums text-accent underline">
                 {hilfe.telefon}
               </a>
             ) : (
-              <span className="whitespace-nowrap font-mono tabular-nums">{hilfe.telefon}</span>
+              <span className="whitespace-nowrap tabular-nums">{hilfe.telefon}</span>
             )}
             .
           </>

@@ -39,7 +39,7 @@ function Fassade({ video, titel, sizes }: { video: FassadenVideo; titel: string;
   // Namen des Knopfs und am Rahmen des Players.
   return (
     <div className="absolute inset-0 flex flex-col items-start gap-0.5 p-3 pb-16 sm:gap-1 sm:p-6 sm:pb-24">
-      <p className="shrink-0 font-mono text-caption uppercase tracking-label text-foreground-muted">
+      <p className="shrink-0 text-caption font-semibold text-foreground-muted">
         Video
         {dauer && (
           <>
@@ -129,12 +129,12 @@ export function VideoHinweis({
       {einbetten ? (
         <VideoEinbettung video={video} titel={videoTitel} />
       ) : (
-        <p className="max-w-measure rounded-lg border border-border bg-surface-muted p-5 text-small text-foreground-muted sm:p-6">
+        <p className="max-w-measure rounded-karte border border-border bg-surface-muted p-5 text-small text-foreground-muted sm:p-6">
           {VIDEO_HINWEIS_TEXT}
         </p>
       )}
       {transkript && (
-        <details className="mt-4 max-w-measure rounded-lg border border-border">
+        <details className="mt-4 max-w-measure rounded-karte border border-border">
           <summary className="flex min-h-touch cursor-pointer items-center px-5 text-small font-semibold text-foreground">
             {TRANSKRIPT_TITEL}
           </summary>

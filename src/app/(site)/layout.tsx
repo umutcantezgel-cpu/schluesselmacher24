@@ -101,7 +101,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <JsonLd data={localBusinessSchema(settings)} />
         <a
           href="#inhalt"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-skip focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-small focus:font-semibold focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-skip focus:rounded-feld focus:bg-primary focus:px-4 focus:py-3 focus:text-small focus:font-semibold focus:text-primary-foreground"
         >
           Zum Inhalt springen
         </a>

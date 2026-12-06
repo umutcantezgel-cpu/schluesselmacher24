@@ -88,12 +88,12 @@ export function IntentHub({ rubriken, satz, telefon, erreichbar, buehne }: Inten
               {telefon.href ? (
                 <a
                   href={telefon.href}
-                  className="inline-flex min-h-touch items-center font-mono font-semibold tabular-nums text-accent transition-colors duration-quick hover:text-accent"
+                  className="inline-flex min-h-touch items-center font-semibold tabular-nums text-accent transition-colors duration-quick hover:text-accent"
                 >
                   {telefon.anzeige}
                 </a>
               ) : (
-                <span className="font-mono font-semibold tabular-nums text-foreground">{telefon.anzeige}</span>
+                <span className="font-semibold tabular-nums text-foreground">{telefon.anzeige}</span>
               )}
               {erreichbar && <span className="basis-full text-small font-semibold text-foreground">{erreichbar}</span>}
             </p>

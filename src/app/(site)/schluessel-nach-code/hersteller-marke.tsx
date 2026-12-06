@@ -16,7 +16,7 @@ export function HerstellerMarke({ name, logo, className }: { name: string; logo?
       <p className={cn('flex items-center gap-3', className)}>
         {/* Helle Plakette (`bg-plakette`, auch auf der dunklen Bühne des Seitenkopfs hell), damit dunkle
             oder durchsichtige Logos sichtbar bleiben; Außenmaß wie vorher. */}
-        <span className="block h-12 w-24 shrink-0 rounded-md bg-plakette p-1.5">
+        <span className="block h-12 w-24 shrink-0 rounded-bild bg-plakette p-1.5">
           <span className="relative block h-full w-full">
             <Image src={bild.url} alt={`Logo ${name}`} fill sizes="96px" className="object-contain object-left" />
           </span>
@@ -26,7 +26,7 @@ export function HerstellerMarke({ name, logo, className }: { name: string; logo?
     );
   }
   return (
-    <p className={cn('font-mono text-caption uppercase tracking-label text-foreground-muted', className)}>
+    <p className={cn('text-caption font-semibold text-foreground-muted', className)}>
       Hersteller: <span className="font-semibold text-foreground">{name}</span>
     </p>
   );

@@ -66,10 +66,10 @@ export function RubrikAblauf({
       <ol className={className ? `border-t border-border ${className}` : 'border-t border-border'} data-ablauf={rubrik.id}>
         {rubrik.ablauf.map((schritt, index) => (
           <li key={`${index}-${schritt.titel}`} className="flex gap-5 border-b border-border py-6">
-            <span aria-hidden className="w-6 shrink-0 pt-1 font-mono text-caption tabular-nums text-foreground-muted">
+            <span aria-hidden className="w-6 shrink-0 pt-1 text-caption tabular-nums text-foreground-muted">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <AblaufIcon name={schritt.icon} size={40} aria-hidden className="shrink-0 text-area-strong" />
+            <AblaufIcon name={schritt.icon} size={40} aria-hidden className="shrink-0 text-accent" />
             <div className="min-w-0">
               <h3 className="text-title-sm font-semibold text-foreground">
                 <span className="sr-only">Schritt {index + 1}: </span>

@@ -184,7 +184,7 @@ export function BestellFormular({ line, werkstatt, anfangsCode, fundstelle }: Be
                   autoCapitalize="characters"
                   spellCheck={false}
                   placeholder={line.codeExample}
-                  className={cn('font-mono tracking-wide', codeValid && 'pr-11')}
+                  className={cn('font-mono', codeValid && 'pr-11')}
                   onChange={(event) => {
                     setCode(event.target.value);
                     markDirty();

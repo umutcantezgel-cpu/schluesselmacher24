@@ -60,7 +60,7 @@ export function InfoTip({ hint, className, label }: InfoTipProps) {
           role="note"
           className={cn(
             'absolute left-0 top-9 z-header block w-tipp',
-            'rounded-lg border border-border bg-surface p-4 shadow-overlay',
+            'rounded-karte border border-border bg-surface p-4',
           )}
         >
           <span className="mb-2 flex items-start justify-between gap-3">

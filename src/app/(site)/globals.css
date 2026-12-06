@@ -464,6 +464,9 @@ header a[aria-label$='Startseite'] > span {
   .prose-sm24 {
     @apply max-w-measure text-body text-foreground-muted;
     hyphens: auto;
+    /* Lange Adressen in Rechtstexten (etwa der Link zur Widerrufsbelehrung) brechen am Telefon um,
+       statt die Seite zu verbreitern; normale Wörter trennt weiter `hyphens`. */
+    overflow-wrap: anywhere;
   }
 
   .prose-sm24 p + p {

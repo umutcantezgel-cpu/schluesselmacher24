@@ -38,7 +38,7 @@ export function BerechtigungsTabelle({
           <caption className="sr-only">{beschriftung}</caption>
           <thead>
             <tr className="border-b border-border-strong">
-              <th scope="col" className="py-2.5 pr-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <th scope="col" className="py-2.5 pr-4 text-caption font-semibold text-foreground-muted">
                 Wer
               </th>
               {tueren.map((tuer) => (

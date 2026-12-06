@@ -40,7 +40,7 @@ function Etikett({ children, className }: { children: string; className?: string
   return (
     <span
       className={cn(
-        'rounded bg-surface px-2 py-0.5 text-small font-semibold text-foreground shadow-sm',
+        'rounded-feld bg-surface px-2 py-0.5 text-small font-semibold text-foreground',
         className,
       )}
     >
@@ -52,7 +52,7 @@ function Etikett({ children, className }: { children: string; className?: string
 function Einzelbild({ bild, etikett, sizes }: { bild: VergleichsBild; etikett: 'Vorher' | 'Nachher'; sizes: string }) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-surface-muted">
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-bild bg-surface-muted">
         <Image src={bild.url} alt={bild.alt || bild.beschriftung} fill sizes={sizes} className="object-cover" />
         <Etikett className="absolute left-2 top-2">{etikett}</Etikett>
       </div>
@@ -81,12 +81,12 @@ export function VorherNachher({ vorher, nachher, titel, className, sizes = '(min
 
       {/* Bewegt: ein Bild mit Trennlinie und Regler. */}
       <div className="hidden flex-col gap-2 bewegt:flex" data-ansicht="regler">
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-surface-muted">
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-bild bg-surface-muted">
           <Image src={vorher.url} alt={vorher.alt || vorher.beschriftung} fill sizes={sizes} className="object-cover" />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${anteil}%)` }}>
             <Image src={nachher.url} alt={nachher.alt || nachher.beschriftung} fill sizes={sizes} className="object-cover" />
           </div>
-          <div aria-hidden className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-surface shadow" style={{ left: `${anteil}%` }} />
+          <div aria-hidden className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-surface" style={{ left: `${anteil}%` }} />
           <Etikett className="absolute left-2 top-2">Vorher</Etikett>
           <Etikett className="absolute right-2 top-2">Nachher</Etikett>
         </div>

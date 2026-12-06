@@ -105,7 +105,7 @@ export function TutorialHinweis({ verweise, variante = 'kompakt', neuesFenster =
       {...{ [TUTORIAL_HINWEIS]: '' }}
       data-ort={ort}
       data-variante="kompakt"
-      className={cn('rounded-lg border border-border bg-surface p-4 sm:p-5', className)}
+      className={cn('rounded-karte bg-surface-muted p-5 sm:p-6', className)}
     >
       <p className="text-small font-semibold text-foreground">{titel} Schritt für Schritt</p>
       <ul className="mt-1 divide-y divide-border">

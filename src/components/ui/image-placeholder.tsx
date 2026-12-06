@@ -70,7 +70,7 @@ export function ImagePlaceholder({
 }: ImagePlaceholderProps) {
   if (slot.bild?.url) return <FotoFlaeche slot={slot} className={className} sizes={sizes} />;
 
-  const flaeche = frei ? '' : 'rounded-lg border border-border bg-surface';
+  const flaeche = frei ? '' : 'rounded-bild border border-border bg-surface';
   const ref = compact ? null : (slot.visual ?? visualFuerMotiv(slot.motif));
   /* Unter 640 px die schmale Fassung mit größerer Schrift, wo der Generator eine hat. Sie hat
      Vorrang vor einem Ausschnitt: Ein Ausschnitt hilft breiten Bäumen nicht, die schmale

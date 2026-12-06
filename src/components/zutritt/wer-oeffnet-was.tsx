@@ -17,7 +17,7 @@ const PUNKTE = [
 
 export function WerOeffnetWas({ knopf = false, className }: { knopf?: boolean; className?: string }) {
   return (
-    <section aria-labelledby="wer-oeffnet-was" className={cn('rounded-lg border border-border bg-surface p-5 sm:p-6', className)}>
+    <section aria-labelledby="wer-oeffnet-was" className={cn('rounded-karte bg-surface-muted p-5 sm:p-6', className)}>
       <h2 id="wer-oeffnet-was" className="text-title-sm font-semibold text-foreground">
         Wer soll welche Tür öffnen können?
       </h2>

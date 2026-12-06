@@ -29,7 +29,7 @@ function Quelle({ quelle }: { quelle: OrtsstammQuelle }) {
 export function Quellenvermerk({ mitPostleitzahlen = true }: { mitPostleitzahlen?: boolean }) {
   return (
     <aside aria-label="Quellen der Ortsdaten" className="text-caption text-foreground-muted">
-      <p className="font-mono uppercase tracking-label">Quellen der Ortsdaten</p>
+      <p className="text-caption font-semibold text-foreground-muted">Quellen der Ortsdaten</p>
       <ul className="mt-2 space-y-1">
         <Quelle quelle={ORTSSTAMM_QUELLEN.gemeinden} />
         {mitPostleitzahlen && <Quelle quelle={ORTSSTAMM_QUELLEN.postleitzahlen} />}

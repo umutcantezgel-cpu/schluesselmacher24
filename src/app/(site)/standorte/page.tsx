@@ -99,7 +99,7 @@ export default async function StandortePage() {
                         {city.onSiteRadiusKm > 0 ? (
                           <>
                             Einsatzradius etwa{' '}
-                            <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{city.onSiteRadiusKm} km</span>
+                            <span className="whitespace-nowrap tabular-nums text-foreground">{city.onSiteRadiusKm} km</span>
                           </>
                         ) : (
                           'Einsätze vor Ort nach Prüfung'

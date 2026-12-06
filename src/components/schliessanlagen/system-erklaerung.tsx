@@ -183,7 +183,7 @@ export function ErweiterbareAnlage({ systeme }: { systeme: readonly LockSystemEn
     <Reveal>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
         {/* Ohne Kartenrahmen auf getönter Fläche; unter 640 px bis an den Rand (Hülle `shell`, px-5). */}
-        <div className="-mx-5 overflow-hidden bg-area-soft/40 sm:mx-0 sm:rounded-lg lg:col-span-5">
+        <div className="-mx-5 overflow-hidden bg-surface-muted sm:mx-0 sm:rounded-karte lg:col-span-5">
           <ImagePlaceholder slot={entry.figure} className="sm:aspect-3/2" frei />
         </div>
 
@@ -199,14 +199,14 @@ export function ErweiterbareAnlage({ systeme }: { systeme: readonly LockSystemEn
           <ul className="mt-5 grid max-w-measure gap-2.5">
             {entry.bullets.map((bullet, index) => (
               <li key={`${index}-${bullet}`} className="flex gap-2.5 text-small leading-relaxed text-foreground-muted">
-                <GlyphHaken size={16} className="mt-0.5 shrink-0 text-area-strong" />
+                <GlyphHaken size={16} className="mt-0.5 shrink-0 text-accent" />
                 <span className="min-w-0">{bullet}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-6 max-w-measure border-t border-border pt-4">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Geeignet für</p>
+            <p className="text-caption font-semibold text-foreground-muted">Geeignet für</p>
             <p className="mt-1.5 text-small leading-relaxed text-foreground">{entry.suitableFor}</p>
           </div>
         </div>
@@ -223,7 +223,7 @@ function SystemName({ entry }: { entry: LockSystemEntry }) {
       {entry.short && (
         <>
           {' '}
-          <span className="font-mono">({entry.short})</span>
+          <span>({entry.short})</span>
         </>
       )}
     </>
@@ -256,25 +256,25 @@ export function SystemVergleich({ systeme }: { systeme: readonly LockSystemEntry
         className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 pt-1 scroll-px-5 focus-visible:ring-inset sm:-mx-6 sm:px-6 sm:scroll-px-6 md:hidden"
       >
         {systeme.map((entry) => (
-          <div key={entry.id} className="shrink-0 basis-3/4 snap-start rounded-lg border border-border bg-surface p-5">
+          <div key={entry.id} className="shrink-0 basis-3/4 snap-start rounded-karte border border-border bg-surface p-5">
             <p className="text-title-sm font-semibold text-foreground">
               <SystemName entry={entry} />
             </p>
             <dl className="mt-3 divide-y divide-border">
               <div className="py-3 first:pt-0">
-                <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <dt className="text-caption font-semibold text-foreground-muted">
                   Wer öffnet was
                 </dt>
                 <dd className="mt-1 text-small leading-relaxed text-foreground-muted">{entry.opensWhat}</dd>
               </div>
               <div className="py-3">
-                <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <dt className="text-caption font-semibold text-foreground-muted">
                   Typisch für
                 </dt>
                 <dd className="mt-1 text-small leading-relaxed text-foreground-muted">{entry.typicalFor}</dd>
               </div>
               <div className="py-3 last:pb-0">
-                <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <dt className="text-caption font-semibold text-foreground-muted">
                   Erweiterbar
                 </dt>
                 <dd className="mt-1 text-small leading-relaxed text-foreground-muted">

@@ -34,8 +34,8 @@ export function SystemWege({
   return (
     <ul className={cn('grid gap-4 md:grid-cols-2 md:gap-gutter', className)}>
       {wege.map((weg) => (
-        <li key={weg.art} className="flex flex-col rounded-lg border border-border bg-surface p-5">
-          <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{weg.nummer}</p>
+        <li key={weg.art} className="flex flex-col rounded-karte border border-border bg-surface p-5">
+          <p className="text-caption font-semibold text-foreground-muted">{weg.nummer}</p>
           <h3 className="mt-1 text-title-sm font-semibold text-foreground">{weg.titel}</h3>
           <p className="mt-2 text-small leading-relaxed text-foreground-muted">{weg.satz}</p>
           <p className="mt-2 text-small leading-relaxed text-foreground">{weg.beispiel}</p>

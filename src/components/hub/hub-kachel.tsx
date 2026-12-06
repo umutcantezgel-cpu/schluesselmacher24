@@ -59,7 +59,7 @@ export function HubKachel({ rubrik }: { rubrik: Rubrik }) {
           href={rubrik.ziel}
           prefetch={false}
           data-rubrik={rubrik.id}
-          className="group flex min-h-touch w-full flex-col items-center justify-center gap-1 rounded-lg border border-border bg-surface px-1.5 py-1.5 text-center transition duration-quick ease-standard hover:border-area-strong focus-visible:border-area-strong bewegt:hover:shadow-leuchten bewegt:focus-visible:shadow-leuchten bewegt:active:scale-kachel bewegt:active:shadow-leuchten-druck md:min-h-24 md:items-start md:justify-start md:gap-2 md:p-4 md:text-left xl:min-h-20 xl:gap-1.5 xl:p-3"
+          className="group flex min-h-touch w-full flex-col items-center justify-center gap-1 rounded-feld border border-border bg-surface px-1.5 py-1.5 text-center transition duration-quick ease-standard hover:border-area-strong focus-visible:border-area-strong bewegt:hover:shadow-leuchten bewegt:focus-visible:shadow-leuchten bewegt:active:scale-kachel bewegt:active:shadow-leuchten-druck md:min-h-24 md:items-start md:justify-start md:gap-2 md:p-4 md:text-left xl:min-h-20 xl:gap-1.5 xl:p-3"
         >
           {mitIcon && (
             <span data-area="allgemein" className="hub-tinte contents">

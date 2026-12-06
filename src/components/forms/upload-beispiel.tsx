@@ -56,7 +56,7 @@ export function UploadBeispiel({ slot }: { slot: ImageSlot }) {
   }
   if (ref && zeichnung) {
     return (
-      <div className={cn('relative w-full overflow-hidden', 'rounded-lg border border-border bg-surface', ratios[slot.ratio])}>
+      <div className={cn('relative w-full overflow-hidden', 'rounded-bild border border-border bg-surface', ratios[slot.ratio])}>
         {createElement(zeichnung, { params: ref.params ?? {}, title: '', className: cn('absolute inset-0 h-full w-full') })}
       </div>
     );

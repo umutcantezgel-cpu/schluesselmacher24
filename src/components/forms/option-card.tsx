@@ -121,7 +121,7 @@ export function OptionCard({
             {meta && (
               <span
                 className={cn(
-                  'font-mono text-small font-semibold tabular-nums text-foreground-muted',
+                  'text-small font-semibold tabular-nums text-foreground-muted',
                   metaSpalte && 'shrink-0 whitespace-nowrap',
                 )}
               >

@@ -20,7 +20,7 @@ export function BewegungSchalter({ className }: { className?: string }) {
       aria-pressed={an}
       onClick={() => setzeBewegung(an ? 'ruhig' : 'an')}
       className={cn(
-        'sm24-bewegung-schalter inline-flex min-h-touch items-center gap-2 rounded-md px-2 text-foreground-muted transition-colors duration-quick hover:text-foreground',
+        'sm24-bewegung-schalter inline-flex min-h-touch items-center gap-2 rounded-feld px-2 text-foreground-muted transition-colors duration-quick hover:text-foreground',
         className,
       )}
     >

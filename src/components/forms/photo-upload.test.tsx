@@ -26,9 +26,9 @@ import { aktuellerStand, hatNutzbareDatei } from './upload-stand';
 import { MAX_BILD_BYTES, MAX_PDF_BYTES } from '@/lib/server/datei-pruefung';
 
 const BETONT =
-  'inline-flex min-h-touch items-center justify-center gap-2 rounded-lg bg-primary px-4 text-body font-semibold text-primary-foreground hover:bg-primary-hover';
+  'inline-flex min-h-touch items-center justify-center gap-2 rounded-feld bg-primary px-4 text-body font-semibold text-primary-foreground hover:bg-primary-hover';
 const RUHIG =
-  'inline-flex min-h-touch items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted';
+  'inline-flex min-h-touch items-center justify-center gap-2 rounded-feld border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted';
 
 const beispiel: ImageSlot = { motif: 'Beispielfoto', ratio: '4/3' };
 

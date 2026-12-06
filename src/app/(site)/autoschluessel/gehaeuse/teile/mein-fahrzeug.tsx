@@ -75,7 +75,7 @@ export function MeinFahrzeug({ filter = {}, rueckfall }: { filter?: Fahrzeugteil
       )}
 
       {treffer.length > 0 && (
-        <ul className="divide-y divide-border rounded-lg border border-border bg-surface" aria-label="Treffer">
+        <ul className="divide-y divide-border rounded-karte border border-border bg-surface" aria-label="Treffer">
           {treffer.map(({ reihe }) => (
             <li key={reihe.id}>
               <Link

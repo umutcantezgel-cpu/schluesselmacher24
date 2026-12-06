@@ -26,11 +26,11 @@ function Einzel() {
       <ul aria-hidden className="grid grid-cols-2 gap-3">
         {tueren.map(({ tuer, schluessel }) => (
           <li key={tuer} className="flex flex-col items-center gap-2 text-center">
-            <IconProfilzylinder size={44} className="text-area-strong" />
+            <IconProfilzylinder size={44} className="text-accent" />
             <span className="text-small font-semibold text-foreground">{tuer}</span>
-            <span className="h-5 w-0.5 bg-area" />
+            <span className="h-5 w-0.5 bg-border-strong" />
             <span className={PILLE}>
-              <GlyphSchluessel size={16} className="text-area-strong" />
+              <GlyphSchluessel size={16} className="text-accent" />
               {schluessel}
             </span>
           </li>
@@ -52,17 +52,17 @@ function Sperr({ gruppenWort }: { gruppenWort: string }) {
         <ul className="grid grid-cols-3 gap-2">
           {tueren.map((tuer) => (
             <li key={tuer} className="flex flex-col items-center gap-2 text-center">
-              <IconProfilzylinder size={44} className="text-area-strong" />
+              <IconProfilzylinder size={44} className="text-accent" />
               <span className="text-small font-semibold text-foreground">{tuer}</span>
             </li>
           ))}
         </ul>
         {/* Klammer unter den drei Türen: eine Gruppe, ein Schlüssel */}
-        <div className="mx-[16.5%] mt-2 h-4 rounded-b-lg border-x-2 border-b-2 border-area" />
-        <div className="mx-auto h-4 w-0.5 bg-area" />
+        <div className="mx-[16.5%] mt-2 h-4 rounded-b-feld border-x-2 border-b-2 border-border-strong" />
+        <div className="mx-auto h-4 w-0.5 bg-border-strong" />
         <p className="flex justify-center">
           <span className={PILLE}>
-            <GlyphSchluessel size={16} className="text-area-strong" />
+            <GlyphSchluessel size={16} className="text-accent" />
             Ein Schlüssel für alle drei
           </span>
         </p>
@@ -82,9 +82,9 @@ export function SchliessungSchema({
   className?: string;
 }) {
   return (
-    <figure className={cn('rounded-lg border border-border bg-surface p-4', className)}>
+    <figure className={cn('rounded-karte border border-border bg-surface p-4', className)}>
       {art === 'einzel' ? <Einzel /> : <Sperr gruppenWort={gruppenWort} />}
-      <figcaption className="mt-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+      <figcaption className="mt-3 text-caption font-semibold text-foreground-muted">
         {art === 'einzel' ? 'Schema · je Tür ein eigener Schlüssel' : 'Schema · eine Gruppe, ein Schlüssel'}
       </figcaption>
     </figure>

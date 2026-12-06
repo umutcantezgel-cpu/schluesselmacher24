@@ -161,7 +161,7 @@ export function WarenkorbSchublade() {
             type="button"
             onClick={schliessen}
             aria-label="Warenkorb schließen"
-            className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-md hover:bg-surface-muted"
+            className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-feld hover:bg-surface-muted"
           >
             <GlyphKreuz size={22} aria-hidden="true" />
           </button>

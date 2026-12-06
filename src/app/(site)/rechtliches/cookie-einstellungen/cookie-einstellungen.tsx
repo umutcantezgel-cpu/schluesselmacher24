@@ -111,7 +111,7 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
   }
 
   return (
-    <div className="not-prose my-8 rounded-lg border border-border bg-surface p-5 md:p-6">
+    <div className="not-prose my-8 rounded-karte bg-surface-muted p-5 sm:p-6">
       <ul className="divide-y divide-border">
         {kategorien.map((category) => {
           const checked = category.locked ? true : consent[category.id];
@@ -192,7 +192,7 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
       )}
 
       {consent.updatedAt && (
-        <p className="mt-3 font-mono text-caption tabular-nums text-foreground-muted">
+        <p className="mt-3 text-caption tabular-nums text-foreground-muted">
           Zuletzt gespeichert: {new Date(consent.updatedAt).toLocaleString('de-DE')}
         </p>
       )}

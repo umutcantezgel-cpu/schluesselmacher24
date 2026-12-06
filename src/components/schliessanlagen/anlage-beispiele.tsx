@@ -67,14 +67,14 @@ export function AnlageBeispiele({ className }: { className?: string }) {
 
       <ol className="mt-8 grid gap-6 lg:grid-cols-3">
         {BEISPIELE.map((beispiel, index) => (
-          <li key={beispiel.titel} className="flex flex-col rounded-lg border border-border bg-surface p-5">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+          <li key={beispiel.titel} className="flex flex-col rounded-karte border border-border bg-surface p-5">
+            <p className="text-caption font-semibold text-foreground-muted">
               Beispiel {String(index + 1).padStart(2, '0')}
             </p>
             <h4 className="mt-2 text-title-sm font-semibold text-foreground">{beispiel.titel}</h4>
             <p className="mt-1 text-small text-foreground-muted">{beispiel.lead}</p>
 
-            <div className="-mx-5 mt-4 border-y border-border bg-surface-muted py-3 sm:mx-0 sm:rounded-lg sm:border sm:p-3">
+            <div className="-mx-5 mt-4 border-y border-border bg-surface-muted py-3 sm:mx-0 sm:rounded-karte sm:border sm:p-3">
               <div className="sm:hidden">
                 <SchliessplanGrafik params={{ ...beispiel.params, format: 'schmal' }} title={beispiel.grafikTitel} />
               </div>
@@ -82,7 +82,7 @@ export function AnlageBeispiele({ className }: { className?: string }) {
                 <SchliessplanGrafik params={beispiel.params} title={beispiel.grafikTitel} />
               </div>
             </div>
-            <p className="mt-2 font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <p className="mt-2 text-caption font-semibold text-foreground-muted">
               Schema: {beispiel.system}
             </p>
 

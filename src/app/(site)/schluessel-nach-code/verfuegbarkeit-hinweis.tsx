@@ -41,7 +41,7 @@ export function VerfuegbarkeitHinweis({ verfuegbarkeit, was, anfrage, uebersicht
   return (
     <Card>
       <CardHeader>
-        <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Verfügbarkeit</p>
+        <p className="text-caption font-semibold text-foreground-muted">Verfügbarkeit</p>
         <h2 className="mt-1 text-title-sm font-semibold text-foreground">{VERFUEGBARKEIT_LABEL[verfuegbarkeit]}</h2>
       </CardHeader>
       <CardBody className="flex flex-col gap-4">

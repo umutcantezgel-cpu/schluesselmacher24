@@ -35,7 +35,7 @@ export function OnSiteBadge({ required }: { required: boolean }) {
 /** Baujahre als Mono-Feld in der Chipzeile des Kopfes. */
 export function BaujahrFeld({ years }: { years: string }) {
   return (
-    <span className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+    <span className="text-caption font-semibold text-foreground-muted">
       Baujahre · <span className="normal-case tabular-nums text-foreground">{years}</span>
     </span>
   );

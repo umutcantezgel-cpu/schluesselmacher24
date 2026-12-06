@@ -52,7 +52,7 @@ export function NachweiseListe({
                 {nachweis.gueltigBis && (
                   <div className="flex gap-1">
                     <dt>Gültig bis:</dt>
-                    <dd className="font-mono tabular-nums">
+                    <dd className="tabular-nums">
                       <time dateTime={nachweis.gueltigBis}>{formatDateShort(nachweis.gueltigBis)}</time>
                     </dd>
                   </div>

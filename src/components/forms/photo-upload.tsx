@@ -490,14 +490,14 @@ export function PhotoUpload({
         <div
           className={cn(
             // Nur so hoch wie die Knöpfe, nicht wie das Beispielbild daneben (E4-JURY-02: „Ablage halb so hoch“)
-            'flex flex-col justify-center gap-2 self-start rounded-lg border border-dashed p-4',
+            'flex flex-col justify-center gap-2 self-start rounded-karte border border-dashed p-4',
             shownError ? 'border-danger bg-danger-soft' : 'border-border-strong bg-surface-muted',
           )}
         >
           <button
             type="button"
             onClick={() => cameraRef.current?.click()}
-            className={kamera === 'ruhig' ? 'inline-flex min-h-touch items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted' : 'inline-flex min-h-touch items-center justify-center gap-2 rounded-lg bg-primary px-4 text-body font-semibold text-primary-foreground hover:bg-primary-hover'}
+            className={kamera === 'ruhig' ? 'inline-flex min-h-touch items-center justify-center gap-2 rounded-feld border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted' : 'inline-flex min-h-touch items-center justify-center gap-2 rounded-feld bg-primary px-4 text-body font-semibold text-primary-foreground hover:bg-primary-hover'}
           >
             <GlyphKamera size={18} aria-hidden />
             Foto aufnehmen
@@ -505,12 +505,12 @@ export function PhotoUpload({
           <button
             type="button"
             onClick={() => galleryRef.current?.click()}
-            className="inline-flex min-h-touch items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted"
+            className="inline-flex min-h-touch items-center justify-center gap-2 rounded-feld border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted"
           >
             <GlyphBildHochladen size={18} aria-hidden />
             {allowDocuments ? 'Datei auswählen' : 'Aus Galerie wählen'}
           </button>
-          <p className="text-center font-mono tabular-nums text-small text-foreground-muted">
+          <p className="text-center tabular-nums text-small text-foreground-muted">
             Fotos bis {formatFileSize(MAX_AUSWAHL_FOTO_BYTES)}
             {allowDocuments ? ` · PDF bis ${formatFileSize(MAX_UPLOAD_BYTES)}` : ''}
             {multiple ? ` · bis zu ${maxFiles} Dateien` : ''}
@@ -546,13 +546,13 @@ export function PhotoUpload({
       {files.length > 0 && (
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {files.map((file) => (
-            <li key={file.id} className="relative overflow-hidden rounded-lg border border-border bg-surface">
+            <li key={file.id} className="relative overflow-hidden rounded-karte border border-border bg-surface">
               {file.mimeType.startsWith('image/') ? (
                 <div className="relative aspect-square w-full">
                   <Image src={file.previewUrl} alt="" fill className="object-cover" unoptimized />
                 </div>
               ) : (
-                <div className="flex aspect-square w-full items-center justify-center bg-surface-muted font-mono text-caption font-semibold uppercase tracking-label text-foreground-muted">
+                <div className="flex aspect-square w-full items-center justify-center bg-surface-muted text-caption font-semibold text-foreground-muted">
                   PDF
                 </div>
               )}

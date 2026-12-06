@@ -165,7 +165,7 @@ export function FahrzeugSuche({
       )}
 
       {treffer.length > 0 && (
-        <ul ref={liste} className="scroll-mb-28 divide-y divide-border rounded-lg border border-border bg-surface" aria-label="Treffer">
+        <ul ref={liste} className="scroll-mb-28 divide-y divide-border rounded-karte border border-border bg-surface" aria-label="Treffer">
           {treffer.map(({ ziel, eintrag }, i) => {
             const vorgeschlagen = Boolean(onVorschlag) && i === 0 && ziel.art !== 'anfrage';
             const inhalt = (
@@ -174,7 +174,7 @@ export function FahrzeugSuche({
                   <span className="flex flex-wrap items-center gap-x-2 text-body font-semibold text-foreground">
                     {ziel.name}
                     {vorgeschlagen && (
-                      <span className="rounded-full bg-accent-soft px-2 font-mono text-caption font-semibold text-accent">Vorschlag</span>
+                      <span className="rounded-full bg-accent-soft px-2 text-caption font-semibold text-accent">Vorschlag</span>
                     )}
                   </span>
                   <span className="block text-small text-foreground-muted">{HINWEIS[ziel.art]}</span>
