@@ -96,3 +96,24 @@ describe('Rubrikseite Gleichschließende Zylinder: Sperre für unbestätigte Pre
     expect(text).toContain('bekommen ein Angebot');
   });
 });
+
+/* Kaufweg (Dokument 05, 4.5c; Dokument 09, 3.8): Die Bauform-Bilder stehen neben dem Grundpreis,
+ * darum trägt jedes generierte Bild die Zeile „Symbolbild“ (Livegang 14). */
+describe('Rubrikseite Gleichschließende Zylinder: Kennzeichnung der Bauform-Bilder', () => {
+  beforeEach(() => {
+    zustand.katalog = cylinderCatalog();
+  });
+
+  it('zeigt unter Doppel-, Knauf- und Halbzylinder die Zeile „Symbolbild“', async () => {
+    const { bildAusRegister } = await import('@/bilder/register');
+    const html = renderToStaticMarkup(await Seite());
+    const figuren = html.match(/<figure\b[\s\S]*?<\/figure>/g) ?? [];
+    for (const id of ['K19', 'K20', 'K21']) {
+      const alt = bildAusRegister(id)?.alt;
+      expect(alt, id).toBeTruthy();
+      const figur = figuren.find((f) => f.includes(`alt="${alt}"`));
+      expect(figur, id).toBeDefined();
+      expect(figur, id).toMatch(/<figcaption[^>]*>Symbolbild<\/figcaption>/);
+    }
+  });
+});

@@ -322,10 +322,12 @@ export default async function CylinderOverviewPage() {
                 className="grid gap-5 border-b border-border py-6 md:grid-cols-12 md:gap-gutter"
               >
                 <div className="md:col-span-5">
+                  {/* Kaufweg: Das Bild steht neben dem Grundpreis, darum die Zeile „Symbolbild“ (Dokument 05, 4.5c; Dokument 09, 3.8). */}
                   <Bildrahmen
                     bildId={BAUFORM_BILD[form.id]}
                     ratio="4/3"
                     sizes="(min-width: 1024px) 284px, 50vw"
+                    kaufweg
                   />
                   <div className="mt-4 min-w-0">
                     <div className="flex items-start justify-between gap-3">
