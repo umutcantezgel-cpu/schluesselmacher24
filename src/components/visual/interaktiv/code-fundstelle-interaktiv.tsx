@@ -86,11 +86,13 @@ export function CodeFundstelleInteraktiv({ texte, className }: CodeFundstelleInt
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${aktiv.ort}`}
-        className={cn(FLAECHE, gewechselt && 'sm24-ruhig')}
+        className={cn(FLAECHE, 'relative overflow-hidden', gewechselt && 'sm24-ruhig')}
       >
         <div key={aktiv.ort} className={cn(gewechselt && 'animate-schleier-ein')}>
           <CodeFundstelleGrafik params={{ ort: aktiv.ort }} title="" />
         </div>
+        {/* Motion-Paket M3: Scannerlinie fährt nach dem Wechsel einmal über die Fundstelle. */}
+        {gewechselt ? <span key={`scan-${aktiv.ort}`} aria-hidden="true" className="sm24-scanlinie" /> : null}
         {texte?.[aktiv.ort] && <p className="mt-4 max-w-measure text-body text-foreground-muted">{texte[aktiv.ort]}</p>}
       </div>
     </div>

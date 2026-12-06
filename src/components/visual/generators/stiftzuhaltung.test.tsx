@@ -114,24 +114,34 @@ describe('StiftzuhaltungGrafik', () => {
 
   // Fingerabdrücke neu genommen mit FA-QA-04D (Schrift 22, „Trennlinie“ bei x 146); geändert sind nur
   // Schriftgröße und Lage der zwei Beschriftungen, die Länge jeder Ausgabe ist gleich geblieben.
+  // Motion-Paket M3 (A-105): Bei passendem Schlüssel (alle Stifte richtig) kommt genau ein Pfad
+  // „sm24-trenn-blitz“ auf der Trennlinie hinzu (+100 Zeichen); alle anderen Zustände sind unverändert.
   it('ohne szene bleibt die Ausgabe unverändert (Fingerabdruck vor E6-GRAFIKER-11)', () => {
     const fingerabdruecke: [unknown, number, number][] = [
-      [{}, 2348589670, 7362],
+      [{}, 1682326455, 7462],
       [{ zustand: 'passt-nicht' }, 458589357, 8132],
       [{ zustand: 'abgebrochen', code: '500' }, 580167323, 8179],
       [{ zustand: 'passt-nicht', einschnitte: '37264', code: '4711' }, 3072678790, 8258],
-      [{ zustand: 'passt', einschnitte: '37264' }, 3539121810, 7362],
-      [{ zustand: 'passt', code: '404' }, 100318785, 7487],
-      [{ zustand: 'passt', einschnitte: [9, 0, 9, 0, 9], code: '9' }, 4180095455, 7485],
+      [{ zustand: 'passt', einschnitte: '37264' }, 3562965307, 7462],
+      [{ zustand: 'passt', code: '404' }, 1048540252, 7587],
+      [{ zustand: 'passt', einschnitte: [9, 0, 9, 0, 9], code: '9' }, 407914074, 7585],
       [{ zustand: 'abgebrochen' }, 3564876458, 8054],
-      [{ einschnitte: [1, 2, 3, 4, 5], code: 12 }, 2403287969, 7474],
-      [{ code: 7 }, 4014084124, 7485],
+      [{ einschnitte: [1, 2, 3, 4, 5], code: 12 }, 2853900092, 7574],
+      [{ code: 7 }, 1849391213, 7585],
     ];
     for (const [params, fingerabdruck, laenge] of fingerabdruecke) {
       const html = zeichne(params);
       expect(html).toHaveLength(laenge);
       expect(hash(html)).toBe(fingerabdruck);
     }
+  });
+
+  it('zeichnet den Trennlinien-Blitz genau einmal, wenn alle Stifte passen, sonst nie (Motion-Paket M3)', () => {
+    const blitz = /<path class="sm24-trenn-blitz stroke-accent" fill="none" stroke-width="[^"]+" d="M[^"]+H[^"]+"><\/path>/g;
+    expect(zeichne({ zustand: 'passt' }).match(blitz)).toHaveLength(1);
+    expect(zeichne({}).match(blitz)).toHaveLength(1);
+    expect(zeichne({ zustand: 'passt-nicht' })).not.toContain('sm24-trenn-blitz');
+    expect(zeichne({ zustand: 'abgebrochen' })).not.toContain('sm24-trenn-blitz');
   });
 
   it('zeigt die Szene nur mit szene: scroll und nur bei passt', () => {

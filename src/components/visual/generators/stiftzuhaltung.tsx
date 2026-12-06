@@ -407,6 +407,15 @@ export function StiftzuhaltungGrafik({ params, title, className }: VisualProps) 
       >
         Trennlinie
       </text>
+      {/* Motion-Paket M3 (DE-MOTION-02): Passt der Schlüssel, blitzt die Trennlinie einmal auf. */}
+      {bohrungen.every((b) => b.richtig) ? (
+        <path
+          className="sm24-trenn-blitz stroke-accent"
+          fill="none"
+          strokeWidth={LINIE}
+          d={`M${TRENNLINIE.von} ${KERN_OBEN}H${TRENNLINIE.bis}`}
+        />
+      ) : null}
 
       {/* Versatz der falschen Fugen zur Trennlinie */}
       {bohrungen

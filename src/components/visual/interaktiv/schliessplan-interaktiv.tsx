@@ -118,7 +118,7 @@ export function SchliessplanInteraktiv({
         type="button"
         aria-pressed={an}
         onClick={() => setAuswahl(an ? null : { art: 'schluessel', kennung: s.kennung })}
-        className={cn(chip, an ? chipAn : chipAus)}
+        className={cn(chip, 'sm24-bestaetigen relative', an ? chipAn : chipAus)}
       >
         {s.kuerzel}
       </button>
@@ -133,7 +133,7 @@ export function SchliessplanInteraktiv({
         type="button"
         aria-pressed={an}
         onClick={() => setAuswahl(an ? null : { art: 'tuer', kennung: t })}
-        className={cn(chip, an ? chipAn : chipAus)}
+        className={cn(chip, 'sm24-bestaetigen relative', an ? chipAn : chipAus)}
       >
         {tuerName(t)}
       </button>

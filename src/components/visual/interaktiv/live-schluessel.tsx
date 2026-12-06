@@ -39,7 +39,7 @@ export function LiveSchluessel({ code, verzoegerung = 250, className }: LiveSchl
   return (
     <figure
       className={cn(
-        'rounded-lg border border-border bg-surface p-4 sm:p-6',
+        'relative overflow-hidden rounded-lg border border-border bg-surface p-4 sm:p-6',
         gewechselt && (ausRohling ? 'sm24-nur-zeichnen' : 'sm24-ruhig'),
         className,
       )}
@@ -50,6 +50,8 @@ export function LiveSchluessel({ code, verzoegerung = 250, className }: LiveSchl
           title={angezeigt ? 'Darstellung eines Schlüsselprofils zum eingegebenen Code' : 'Schlüssel in Seitenansicht'}
         />
       </div>
+      {/* Motion-Paket M3: Messstrahl fährt nach jedem Profilwechsel einmal über den Schlüssel. */}
+      {gewechselt ? <span key={`laser-${angezeigt}`} aria-hidden="true" className="sm24-laser" /> : null}
       <figcaption className="mt-3 font-mono text-caption uppercase tracking-label text-foreground-subtle">
         {angezeigt ? 'Darstellung zum Code – keine echte Schließung' : 'Profil erscheint nach Eingabe des Codes'}
       </figcaption>

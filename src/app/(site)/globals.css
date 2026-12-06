@@ -1209,6 +1209,134 @@ header a[aria-label$='Startseite'] > span {
   display: none;
 }
 
+/* Motion-Paket M3: Scannerlinie, Messstrahl, federndes Dehnen, Bestätigungswelle, Trennlinien-Blitz. */
+.sm24-scanlinie,
+.sm24-laser,
+.sm24-trenn-blitz {
+  opacity: 0;
+}
+
+.sm24-scanlinie {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: oklch(var(--accent));
+  pointer-events: none;
+}
+
+.sm24-laser {
+  position: absolute;
+  top: 1rem;
+  bottom: 2.5rem;
+  left: 0;
+  width: 1px;
+  background-color: oklch(var(--accent));
+  pointer-events: none;
+}
+
+@keyframes sm24-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes sm24-laser {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes sm24-feder-dehnen {
+  0% {
+    transform: scaleX(0.96);
+  }
+  55% {
+    transform: scaleX(1.012);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sm24-welle {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes sm24-blitz {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-scanlinie {
+  animation: sm24-scan 700ms var(--kurve-standard) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-laser {
+  animation: sm24-laser 650ms var(--kurve-standard) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-feder-dehnen {
+  animation: sm24-feder-dehnen 420ms var(--kurve-enter) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-bestaetigen[aria-pressed='true']::after {
+  position: absolute;
+  inset: -3px;
+  border: 1px solid oklch(var(--accent));
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+  animation: sm24-welle 520ms var(--kurve-enter) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-trenn-blitz {
+  animation: sm24-blitz 900ms var(--kurve-standard) 1.5s both;
+}
+
+:where(:root[data-bewegung='an']) [data-zustand='wait'] .sm24-trenn-blitz {
+  animation-play-state: paused;
+}
+
 /* Ruhige Darstellung („ruhig“, Systemeinstellung ohne Wahl oder ohne JavaScript) — Layout darf dadurch nicht brechen */
 :where(:root:not([data-bewegung='an'])),
 :where(:root:not([data-bewegung='an'])) *,

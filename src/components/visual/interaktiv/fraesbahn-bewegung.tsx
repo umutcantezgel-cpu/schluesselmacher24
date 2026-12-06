@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
+import { SparksCanvas } from '@/components/visual/motion/sparks-canvas';
 import { bewegungReduziert } from '@/lib/bewegung';
 
 /** Punkte aus `data-fraesbahn` („x,y x,y …“) lesen; Unsinn ergibt eine leere Liste. */
@@ -96,6 +97,8 @@ export function abhebenSchluesselbilder(wert: string | null | undefined): Keyfra
 export function FraesbahnBewegung({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [zustand, setZustand] = useState<'wait' | 'play'>('wait');
+  /* Motion-Paket M3: Späne fliegen, solange der Fräser fährt (DE-MOTION-06). */
+  const [schneidet, setSchneidet] = useState(false);
 
   useEffect(() => {
     const huelle = ref.current;
@@ -130,7 +133,15 @@ export function FraesbahnBewegung({ children, className }: { children: ReactNode
 
       const optionen = fahrtOptionen(getComputedStyle(profil));
       if (!optionen.duration) continue;
-      const animationen = [fraeser.animate(bilder, optionen)];
+      const fahrt = fraeser.animate(bilder, optionen);
+      const animationen = [fahrt];
+      fahrt.ready.then(() => {
+        if (aktiv) window.setTimeout(() => aktiv && setSchneidet(true), Number(optionen.delay) || 0);
+      });
+      fahrt.finished.then(
+        () => aktiv && setSchneidet(false),
+        () => undefined,
+      );
 
       /* Das Rad dreht sich gegenläufig, solange der Fräser fährt. */
       const rad = fraeser.querySelector<SVGGElement>('[data-fraesrad] > path');
@@ -172,8 +183,9 @@ export function FraesbahnBewegung({ children, className }: { children: ReactNode
   }, [zustand]);
 
   return (
-    <div ref={ref} data-motion="B-01" data-zustand={zustand} className={cn(className)}>
+    <div ref={ref} data-motion="B-01" data-zustand={zustand} className={cn('relative', className)}>
       {children}
+      <SparksCanvas emitting={schneidet} quelle="[data-fraesrad]" />
     </div>
   );
 }

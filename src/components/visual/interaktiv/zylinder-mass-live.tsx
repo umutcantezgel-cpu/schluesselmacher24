@@ -42,9 +42,12 @@ export function ZylinderMassLive({ form, aussen, innen, name, schmal = false, cl
   return (
     <figure className={cn('sm24-ruhig', className)}>
       {/* Unter 640 px die schmale Fassung: Die Zeichnung ist dort etwa 250 px breit. */}
-      <div key={`${bauform}-${aussen}-${innen ?? ''}`} className="animate-schleier-ein">
-        <ZylinderMassGrafik params={{ ...params, format: 'schmal' }} title={titel} className={schmal ? undefined : 'sm:hidden'} />
-        {!schmal && <ZylinderMassGrafik params={params} title={titel} className="hidden sm:block" />}
+      {/* Motion-Paket M3: Die Zeichnung dehnt sich bei jedem neuen Maß kurz federnd (nur bei Bewegung „an“). */}
+      <div key={`${bauform}-${aussen}-${innen ?? ''}`} className="sm24-feder-dehnen">
+        <div className="animate-schleier-ein">
+          <ZylinderMassGrafik params={{ ...params, format: 'schmal' }} title={titel} className={schmal ? undefined : 'sm:hidden'} />
+          {!schmal && <ZylinderMassGrafik params={params} title={titel} className="hidden sm:block" />}
+        </div>
       </div>
       <figcaption className="mt-2 text-balance font-mono text-caption uppercase tracking-label text-foreground-muted">
         Schematisch. Maßgeblich sind die gewählten Maße
