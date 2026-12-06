@@ -363,7 +363,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                 <section
                   key={gruppe.adresse ?? 'ohne'}
                   id={`hersteller-${gruppe.adresse ?? 'ohne'}`}
-                  className="scroll-mt-14"
+                  className="min-w-0 scroll-mt-14"
                   aria-labelledby={mitKoepfen ? titelId : undefined}
                   aria-label={mitKoepfen ? undefined : 'Produkte'}
                 >

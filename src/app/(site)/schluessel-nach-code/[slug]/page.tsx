@@ -254,7 +254,8 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
                 </li>
               )}
               <li>
-                <Badge tone="neutral">
+                {/* Lange Codeformate brechen am Telefon um, statt die Seite zu verbreitern. */}
+                <Badge tone="neutral" className="h-auto min-h-7 whitespace-normal py-1">
                   Aufbau des Codes: <span className="font-mono font-medium tabular-nums text-foreground">{line.codeFormatLabel}</span>
                 </Badge>
               </li>

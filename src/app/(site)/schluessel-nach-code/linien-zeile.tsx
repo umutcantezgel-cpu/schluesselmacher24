@@ -50,13 +50,13 @@ export function LinienZeileInhalt({
         />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-balance text-body font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard group-hover:text-accent">
+        <span className="block text-balance text-body font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard [overflow-wrap:anywhere] hyphens-auto group-hover:text-accent">
           {mitKennung(line) && (
             <span className="mr-2 whitespace-nowrap text-small font-semibold tabular-nums text-foreground-muted">{codelinienKennung(line)}</span>
           )}
           {codelinienTitel(line)}
         </span>
-        <span className="mt-1 block font-mono text-small text-foreground-muted">
+        <span className="mt-1 block font-mono text-small text-foreground-muted [overflow-wrap:anywhere] hyphens-auto">
           {line.codeFormatLabel}
           {codebereich && <span> · Codebereich {codebereich}</span>}
           {zusatz}
