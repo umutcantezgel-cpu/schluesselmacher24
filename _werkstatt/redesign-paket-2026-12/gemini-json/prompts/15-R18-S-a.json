@@ -1,0 +1,222 @@
+{
+  "format_version": "sm24-json-1",
+  "instruction": "Create exactly one image that matches this specification. The scene and its object counts are binding; add nothing that is not described. If any field conflicts, follow priority_order.",
+  "priority_order": [
+    "output",
+    "hard_constraints",
+    "negative",
+    "scene",
+    "objects_anatomy",
+    "composition",
+    "camera",
+    "lighting",
+    "style",
+    "realism"
+  ],
+  "image_id": "15-R18-S-a",
+  "output": {
+    "aspect_ratio": "16:9",
+    "orientation": "landscape",
+    "number_of_images": 1,
+    "full_bleed": "the image fills the whole canvas: no borders, no frames, no letterboxing, no collage, no split screen",
+    "verbatim": "Landscape image, aspect ratio 16:9."
+  },
+  "intended_use": "content image in guides, service pages and product pages; often cropped to 4:3, 3:2 or 16:9",
+  "scene": {
+    "summary": "Two opened flip-key shells lie side by side on a light grey repair mat.",
+    "details_verbatim": [
+      "Two opened flip-key shells lie side by side on a light grey repair mat.",
+      "On the left lies an old, scratched shell with its circuit board and folded blade still inside, and on the right lies a new, empty matte black shell of the same shape.",
+      "A precision screwdriver with a plain grey handle lies in front of them.",
+      "Seen from the front at an angle of about forty-five degrees from above, both shells sit in the centre of the frame."
+    ],
+    "binding_rule": "Everything named here appears exactly as described, with exactly the stated number of each object; nothing else appears in the image."
+  },
+  "objects_anatomy": {
+    "note": "Reference anatomy only for objects that scene.details_verbatim names. Never add an object because it is listed here. If the scene says an object is outside the frame, hidden or absent, it stays out of the image.",
+    "objects": [
+      {
+        "object": "flip remote car key",
+        "anatomy": [
+          "plastic housing in black or anthracite, ergonomic, with 2 or 3 rubber buttons on the top face, plain without any symbols",
+          "a metal key blade attached by a pivot at one end of the housing; folded out it extends straight in line with the housing, folded in it lies in a groove of the housing",
+          "a car-type blade: a laser-cut blade with a wavy track milled into the flat faces, or a classic edge-cut blade",
+          "a small release button on the side near the pivot and an eyelet for a key ring at the other end"
+        ],
+        "real_size": "housing about 60 to 70 mm, blade about 40 mm",
+        "typical_errors_to_avoid": [
+          "blade folded out at an angle",
+          "a blade on both ends",
+          "buttons with lock or unlock symbols or letters",
+          "emblem on the housing"
+        ]
+      },
+      {
+        "object": "car key with fixed blade or opened shell",
+        "anatomy": [
+          "a car key with a fixed blade: plastic head (with plain buttons only if the scene says remote) and a metal blade that sticks straight out of the head and cannot fold",
+          "an opened remote key: two plastic shell halves lying apart, a small dark green circuit board with tiny button contacts and no printed text, one plain silver coin cell without markings",
+          "the blade stays attached to one shell half when the scene says so; nothing is broken"
+        ],
+        "real_size": "head about 35 to 45 mm, blade about 40 mm, coin cell about 20 mm",
+        "typical_errors_to_avoid": [
+          "readable text on the board or battery",
+          "a folding mechanism on a fixed-blade key"
+        ]
+      }
+    ]
+  },
+  "style": {
+    "family": "product at its place of use",
+    "dna": {
+      "genre": "bright product-in-use photography as in premium lock and security brands",
+      "look": [
+        "one product at its real place of use, close and sharp",
+        "friendly, tidy, modern German home, office or workshop",
+        "white, light grey, natural oak, a small touch of green",
+        "high-key but with gentle modelling shadows"
+      ]
+    },
+    "verbatim": [
+      "Photorealistic close-up product photo in its place of use.",
+      "Realistic brushed stainless steel and nickel."
+    ]
+  },
+  "composition": {
+    "verbatim": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ]
+  },
+  "camera": {
+    "spec": {
+      "body": "full-frame camera",
+      "lens": "50 to 85 mm",
+      "aperture": "f/2.8 to f/4, focus on the main subject",
+      "background_blur": "soft natural blur, no artificial bokeh balls",
+      "height_and_angle": "as the scene states"
+    },
+    "verbatim": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ]
+  },
+  "lighting": {
+    "spec": {
+      "key_light": "soft natural window daylight from the left",
+      "white_balance": "neutral-warm 5200 K",
+      "shadows": "soft, falling to the right, never harsh",
+      "forbidden": [
+        "flash look",
+        "coloured light",
+        "spotlights"
+      ]
+    },
+    "verbatim": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ]
+  },
+  "background": {
+    "spec": "tidy modern interior in white, light grey and natural oak with a small green plant, softly blurred, no readable details",
+    "verbatim": []
+  },
+  "color_palette": [
+    {
+      "name": "warm white",
+      "approx_hex": "#F7F7F5",
+      "use": "walls, doors"
+    },
+    {
+      "name": "light grey",
+      "approx_hex": "#D9DCDF",
+      "use": "surfaces"
+    },
+    {
+      "name": "natural oak",
+      "approx_hex": "#C9A27A",
+      "use": "floors, tables"
+    },
+    {
+      "name": "plant green",
+      "approx_hex": "#6E8B5A",
+      "use": "one small plant, out of focus"
+    },
+    {
+      "name": "nickel",
+      "approx_hex": "#B8BCC0",
+      "use": "hardware"
+    }
+  ],
+  "realism": {
+    "verbatim": [
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "details": {
+      "optics": "real lens rendering: subtle vignetting, natural depth-of-field falloff, no artificial bokeh shapes",
+      "surfaces": "visible micro-texture: fine brushing lines and tiny machining marks on metal, grain on wood, grain on plaster or stone",
+      "imperfections": "small and subtle only: faint dust, faint fingerprints on polished metal in scene images; no dirt and no damage unless the scene names it",
+      "noise": "fine natural sensor grain, a little stronger only in the deepest shadows",
+      "avoid_generator_artifacts": [
+        "waxy or plastic sheen",
+        "over-sharpened halos",
+        "perfectly uniform gradients",
+        "melted or merged small parts",
+        "repeated identical texture patches",
+        "reflections that do not match the surroundings"
+      ]
+    }
+  },
+  "series_consistency": "all scene images share the same bright interior world, the same window light from the left and the same calm palette",
+  "hard_constraints": [
+    "Exactly the objects and counts of scene.details_verbatim; count every object before finishing.",
+    "Every object rests on a surface, hangs from a hook or ring, or is mounted; nothing floats. Contact shadows where objects touch.",
+    "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+    "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+    "No impossible shapes, no duplicated parts, no floating parts.",
+    "Real-world scale between objects as given in objects_anatomy.real_size.",
+    "No text of any kind anywhere: not on tags, screens, buttons, rulers, papers, packaging, walls or products.",
+    "No brand: no logo, emblem or recognisable product design of a real manufacturer.",
+    "No people. Hands only where the scene asks for them.",
+    "One single image in the exact aspect ratio of output.aspect_ratio."
+  ],
+  "negative": {
+    "verbatim": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces.",
+      "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "do_not_add": [
+      "people or faces (hands only where the scene asks)",
+      "pets",
+      "clutter or cables",
+      "readable papers, books, posters or screens",
+      "clocks with numerals",
+      "branded products",
+      "extra keys, cylinders or tools beyond the scene"
+    ]
+  },
+  "quality": [
+    "Premium commercial image quality with true-to-life materials and believable reflections."
+  ],
+  "self_check_before_output": {
+    "rule": "Check every point; if one fails, correct the image before you show it.",
+    "checks": [
+      "Is the image exactly 16:9 (landscape) and a single image without borders?",
+      "Does every object of the scene appear, in exactly the stated number, and nothing else?",
+      "Is there no letter, digit, symbol, logo or emblem anywhere, including tiny ones?",
+      "Is every key, cylinder, handle and lock mechanically correct as in objects_anatomy?",
+      "Do sizes between objects match real life?",
+      "Does the light come softly from the left, and is the background calm, bright and unreadable?",
+      "Does it look like a real photograph from a professional camera, not like a waxy render?"
+    ]
+  }
+}

@@ -45,6 +45,7 @@ Ordneransicht für den Nutzer: `https://github.com/umutcantezgel-cpu/schluesselm
 | `20-UMSETZUNG-UND-ABNAHME.md` | Umsetzung durch CODE, Prüfschritte PR und AB, Abnahme, alle offenen Fragen | P7, P8 |
 | `auftraege.csv` | alle 292 Bildaufträge mit Los, Reihenfolge, `prompt_ref`, Promptdatei, Format, Zieldatei | ab P1 |
 | `prompts/` | ein fertiger Prompt je `prompt_ref` als Textdatei | ab P1 |
+| `gemini-json/00-START.md`, `gemini-json/lose/<Los>.md` | **Vorrang:** dieselben Aufträge als ausführliche JSON-Prompts (je Prompt eine Zeile), mit Format, Zieldatei, Alt-Text, Prüfpunkten und Bauteil-Anatomie; Ablauf in `fusion/CHROME-PROMPTS.md`, Block C5 | ab sofort, Hauptweg |
 | `gemini/00-START.md`, `gemini/lose/<Los>.md` | dieselben Prompts wortgleich, je Los eine Datei in Arbeitsreihenfolge, mit Format, Zieldatei, Alt-Text und Prüfpunkten; `P1-PROBELAUF.md`, `P2-MUSTERRUNDE.md`, `G-P1-01.md` bis `G-P3-02.md` | ab P1, bequemster Weg |
 
 ## 3. Vorrang
