@@ -30,8 +30,9 @@ Arbeitspaket für das Redesign von schluesselmacher24.de: Claude in Chrome (CHRO
 | `auftraege.csv` | alle Bildaufträge mit Los, Reihenfolge, Prompt-Datei und Zieldatei | CHROME |
 | `prompts/` | ein fertiger Prompt je Auftrag als Textdatei | CHROME |
 | `gemini/` | alles für Gemini: `00-START.md`, eine Datei je Los in `lose/`, `ALLE-PROMPTS.md` | CHROME, Nutzer |
-| `gemini-json/` | **Hauptweg für Gemini:** alle 313 Aufträge (292 Bilder und 21 Designelemente) als ausführliche JSON-Prompts; `00-START.md`, eine Datei je Los in `lose/` (jeder Prompt eine Zeile), lesbare Fassungen in `prompts/` | CHROME, Nutzer |
-| `fusion/` | Fusionslauf: `CODE-FUSIONSLAUF.md` (Prompt für CODE), `GEMINI-DESIGNELEMENTE.md` (21 neue Bildelemente), `CHROME-PROMPTS.md` (C1 bis C5; C5 ist der JSON-Gesamtlauf) | CODE, CHROME |
+| `gemini-json/` | Zwei Bestände im selben Ordner: `README.md`, `auftraege/`, `alle-prompts.json`, `index.json` und `LUECKENANALYSE.md` sind die 129 Aufträge für fehlende Bilder aus BP-JSON (A-098, Vorrang für Lücken). **Gesamtbestand:** alle 313 Aufträge (292 Bilder und 21 Designelemente) als ausführliche JSON-Prompts; `00-START.md`, eine Datei je Los in `lose/` (jeder Prompt eine Zeile), lesbare Fassungen in `prompts/` | CHROME, Nutzer |
+| `fusion/` | Fusionslauf: `CODE-FUSIONSLAUF.md` (Prompt für CODE), `GEMINI-DESIGNELEMENTE.md` (21 neue Bildelemente), `CHROME-PROMPTS.md` (C1 bis C5; C5 ist der JSON-Gesamtlauf); **neu:** `CODE-REVERSE-ENGINEERING.md` (RE-Lauf: sicher24 und Gräfe24 strukturell zerlegen, Blaupause, alle Routen angleichen) | CODE, CHROME |
+| `re-lauf/` | Übergabe des RE-Prompts: `START-HIER.md` (Stand, nächste Schritte), `BEFUNDE.md` (Befunde der zweiten Prüfung, noch nicht eingearbeitet) | CODE |
 | `werkzeuge/gemini_lose.py` | erzeugt `gemini/` neu aus `auftraege.csv` und `prompts/` | CODE |
 | `werkzeuge/json_prompts.py` | erzeugt `gemini-json/` neu aus `auftraege.csv`, `prompts/` und `fusion/GEMINI-DESIGNELEMENTE.md` | CODE |
 | `werkzeuge/prompts_extract.py` | erzeugt `prompts/` und `auftraege.csv` neu aus 14 und 15 | CODE |
