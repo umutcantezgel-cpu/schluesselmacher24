@@ -85,7 +85,7 @@ Eine ID je Datei. Endung `.png`, `.jpg` oder `.webp`. Kein Zuschnitt, keine Bear
 Hinweise:
 
 - **A03 bis A06** nur als Zeichnung (D-KACHELSTIL). Renderfassungen sind nicht mehr enthalten.
-- **J-14** kam als letztes Los dazu, damit sich in J-01 bis J-13 nichts verschiebt. Es darf vorgezogen werden: Die vier IDs waren schon live und zeigen jetzt den Platzhalter (Kopf von `/autoschluessel/funkschluessel` und `/seniorenmobile`, Inhalt von `/autoschluessel/marken`, Ratgeber „Welche Schließanlage passt zu meinem Objekt?“).
+- **J-14** kam als letztes Los dazu, damit sich in J-01 bis J-13 nichts verschiebt. Es darf vorgezogen werden: An den vier Stellen steht auf der Produktion heute der Platzhalter (Kopf von `/autoschluessel/funkschluessel` und `/seniorenmobile`, Inhalt von `/autoschluessel/marken`, Ratgeber „Welche Schließanlage passt zu meinem Objekt?“).
 - **H02 und H03 mobil** (J-13) nur, wenn der Inhaber den Kopf der Startseite wechseln will. Gewählt ist H01 (D-HERO); H02 und H03 liegen als Desktop-Reserve vor.
 - **E01 bis E08** sind echte Fotos des Inhabers und werden nie erzeugt. Marken- und Modellseiten bleiben bis E08 ohne Kopfbild (K-39): Dasselbe erzeugte Bild auf 60 Seiten brächte keinen Informationsgewinn (R3).
 

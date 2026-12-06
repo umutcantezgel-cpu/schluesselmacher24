@@ -36,7 +36,7 @@ Dazu:
 ## Nachtrag MA-71: vier Bilder wieder offen (A-100)
 
 Am 6.12. abends hat der Nutzer die Rohbilder von L03, L04, L50 und R04 gelöscht. Die vier Bilder sind aus dem Register
-entfernt; seit Livegang 15 zeigt auch die Produktion an ihren Stellen den ruhigen Platzhalter mit Bild-ID. Ihre sieben
+entfernt. Live waren sie nie; seit Livegang 15 steht an ihren Stellen auf der Produktion der ruhige Platzhalter mit Bild-ID. Ihre sieben
 Aufträge stehen im neuen Los J-14. Die Prüfpunkte stammen aus der Jury zu MA-71 (`../werkzeuge/anreicherung.json`).
 
 | Bild-ID | Aufträge | Platzhalter auf |
