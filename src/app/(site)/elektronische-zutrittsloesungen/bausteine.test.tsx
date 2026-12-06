@@ -25,6 +25,7 @@ vi.mock('@/lib/data', async () => {
     getRubrik: async () => null,
     getPageContent: async () => null,
     getHersteller: async () => defaults.hersteller(),
+    getSettings: async () => defaults.settings(),
     getKategorien: async () => defaults.kategorien(),
     getCollection: async () => [],
     getSystemerklaerungen: async () => zustand.texte ?? defaults.systemerklaerungen(),
@@ -65,18 +66,19 @@ describe('Bausteine aus der Datenschicht', () => {
   it('zeigt ohne gepflegte Texte alle elf Bausteine mit den Standardtexten, in der Reihenfolge des Codes', async () => {
     const html = renderToStaticMarkup(await Seite());
     const t = text(bausteinListe(html));
+    // Die Reihenfolge trägt die Liste (geordnete Liste); Zählungen je Baustein stehen nicht mehr da.
+    expect(bausteinListe(html)).toMatch(/<ol\b/);
     const standard = defaults.systemerklaerungen().zutrittsbausteine;
     let zuletzt = -1;
     for (const [index, b] of standard.entries()) {
       expect(html, b.id).toContain(`id="${ZUTRITTSBAUSTEIN_KENNUNGEN[index]}"`);
-      expect(t).toContain(`Baustein ${index + 1} `);
       const stelle = t.indexOf(b.title);
       expect(stelle, b.id).toBeGreaterThan(zuletzt);
       zuletzt = stelle;
       expect(t, b.id).toContain(b.body);
       for (const punkt of b.points) expect(t, b.id).toContain(punkt);
     }
-    expect(t).not.toContain('Baustein 12');
+    expect(t).not.toMatch(/Baustein \d/);
   });
 
   it('zeigt gepflegte Titel, Texte und Stichpunkte; leere Felder und leere Listen zeigen den Standard', async () => {

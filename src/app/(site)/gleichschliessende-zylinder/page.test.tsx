@@ -24,6 +24,8 @@ vi.mock('@/lib/data', async () => {
     getCollection: async () => zustand.katalog,
     getCodeLines: async () => defaults.codeLines(),
     getHersteller: async () => defaults.hersteller(),
+    // Einstellungen für das Abschlussband der Seite (Fusionslauf T3).
+    getSettings: async () => defaults.settings(),
     // Tutorial-Hinweis der Seite (FA-INHALT-01B): hier ohne zugeordnetes Tutorial.
     getTutorialsFuer: async () => [],
   };

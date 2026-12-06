@@ -8,6 +8,7 @@ import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { PageHeader } from '@/components/layout/page-header';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { TUER_SCHUTZ_AUSSCHNITT } from '@/components/visual/generators/tuer-schutz';
@@ -100,7 +101,6 @@ export default async function VorOrtPage() {
 
   return (
     <>
-      {/* Kopf: Fach-Icon als Anker und Ziel des Seitenwechsels (B-13) */}
       <SeitenDaten pfad="/service-und-termin/vor-ort" name="Arbeiten vor Ort und in unserer Werkstatt" crumbs={crumbs} />
       <PageHeader
         rubrik={rubrik}
@@ -109,33 +109,46 @@ export default async function VorOrtPage() {
         title="Arbeiten vor Ort und in unserer Werkstatt"
         lead="Nicht jede Arbeit geht per Versand. Hier lesen Sie, was vor Ort passiert und was Sie dafür vorbereiten sollten."
         crumbs={crumbs}
-        actions={<ButtonLink href="#einsatz">Einsatz anfragen</ButtonLink>}
+        bild={{ bildId: 'L29', ratio: '4/3' }}
+        actions={
+          <ButtonLink href="#einsatz" size="lg" pfeil className="w-full sm:w-auto">
+            Einsatz anfragen
+          </ButtonLink>
+        }
       />
 
-      <Section>
+      {/* Nachweis der Verfügungsberechtigung direkt unter dem Kopf (Regel 9, R13) */}
+      <div className="shell pt-8">
+        <div data-nachweis="">
+          <Alert tone="nachweis" title="Nachweis der Verfügungsberechtigung">
+            Vor Arbeiten an Fahrzeugen, Türen und Schließanlagen weisen Sie bitte nach, dass Sie
+            über das Objekt verfügen dürfen. Das schützt Sie und uns. Welche Nachweise wir
+            benötigen, sagen wir Ihnen bei der Terminbestätigung.
+          </Alert>
+        </div>
+      </div>
+
+      <Section labelledBy="leistungen-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading nummer="01" eyebrow="Vor Ort" title="Leistungen im Überblick" />
+            <SectionHeading id="leistungen-titel" title="Leistungen im Überblick" />
 
             {/* Stückliste statt Karten: die ganze Zeile ist der Link zum Ablauf */}
             <ol className="mt-12 border-t border-border">
-              {SERVICES.map((service, index) => (
+              {SERVICES.map((service) => (
                 <li key={service.title} className="group relative border-b border-border">
-                  <Link href={service.href} className="absolute inset-0 rounded-lg">
+                  <Link href={service.href} className="absolute inset-0 rounded-karte">
                     <span className="sr-only">
                       {service.title}: {service.cta}
                     </span>
                   </Link>
-                  <div className="pointer-events-none grid grid-cols-12 gap-x-4 py-6">
-                    <span className="col-span-2 font-mono text-title font-semibold tabular-nums text-area-strong sm:col-span-1">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div className="col-span-10 sm:col-span-11">
-                      <p className="text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-area-strong">
+                  <div className="pointer-events-none py-6">
+                    <div>
+                      <p className="text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
                         {service.title}
                       </p>
                       <p className="mt-2 max-w-measure text-small text-foreground-muted">{service.body}</p>
-                      <p className="mt-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                      <p className="mt-4 text-caption font-semibold text-foreground-muted">
                         Bitte vorbereiten
                       </p>
                       <ul className="mt-2 space-y-1 text-small text-foreground-muted">
@@ -176,15 +189,9 @@ export default async function VorOrtPage() {
               ausschnitt={TUER_SCHUTZ_AUSSCHNITT}
             />
 
-            <Alert tone="legal" title="Nachweis der Verfügungsberechtigung" className="mt-6">
-              Vor Arbeiten an Fahrzeugen, Türen und Schließanlagen weisen Sie bitte nach, dass Sie
-              über das Objekt verfügen dürfen. Das schützt Sie und uns. Welche Nachweise wir
-              benötigen, sagen wir Ihnen bei der Terminbestätigung.
-            </Alert>
-
             {cities.length > 0 && (
               <div className="mt-12 border-t border-border pt-6">
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <p className="text-caption font-semibold text-foreground-muted">
                   Einsatzgebiete
                 </p>
                 <p className="mt-2 max-w-measure text-small text-foreground-muted">
@@ -225,8 +232,6 @@ export default async function VorOrtPage() {
       <Section id="einsatz" tone="muted" labelledBy="einsatz-titel">
         <SectionHeading
           id="einsatz-titel"
-          nummer="02"
-          eyebrow="Anfrage"
           title="Einsatz anfragen"
           lead="Sagen Sie uns, wo und was zu tun ist. Wir klären, ob die Werkstatt zu Ihnen kommen kann."
         />
@@ -236,7 +241,9 @@ export default async function VorOrtPage() {
       </Section>
 
       {/* Ablauf aus den Rubrikdaten (G-10, G-11) */}
-      <RubrikAblaufAbschnitt rubrik={rubrik} nummer="03" titel="Vom Anliegen zum Termin" />
+      <RubrikAblaufAbschnitt rubrik={rubrik} titel="Vom Anliegen zum Termin" />
+
+      <AbschlussBand settings={settings} anfrage={{ href: '#einsatz', label: 'Einsatz anfragen' }} />
     </>
   );
 }

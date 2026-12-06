@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getServicePage, getServicePages } from '@/lib/data';
+import { getServicePage, getServicePages, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -15,6 +16,20 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
 const AREA = 'tuer-und-schliesstechnik';
 const AREA_LABEL = 'Tür- und Schließtechnik';
+
+/** Kopfbild je Leistung (Bildregister). */
+const KOPFBILD: Record<string, string> = {
+  'profilzylinder-und-spezialzylinder': 'L30',
+  einsteckschloesser: 'L31',
+  mehrfachverriegelungen: 'L32',
+  schutzbeschlaege: 'L33',
+  tuerzusatzschloesser: 'L34',
+  tuerschliesser: 'L35',
+  'panik-und-fluchttuertechnik': 'L36',
+  'reparatur-und-austausch': 'L37',
+  'technische-beratung': 'L38',
+  'montage-und-anpassung': 'L39',
+};
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -44,7 +59,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
 export default async function ServiceDetailPage(props: PageProps) {
   const { slug } = await props.params;
-  const [page, all] = await Promise.all([getServicePage(AREA, slug), getServicePages(AREA)]);
+  const [page, all, settings] = await Promise.all([getServicePage(AREA, slug), getServicePages(AREA), getSettings()]);
 
   if (!page) notFound();
 
@@ -60,6 +75,8 @@ export default async function ServiceDetailPage(props: PageProps) {
     ...page.seo.internalLinks,
     { href: `/${AREA}`, label: `Übersicht ${AREA_LABEL}` },
   ].filter((link, index, list) => list.findIndex((l) => l.href === link.href) === index);
+
+  const foto = page.image.bild?.url ? page.image.bild : undefined;
 
   return (
     <>
@@ -79,73 +96,56 @@ export default async function ServiceDetailPage(props: PageProps) {
         title={page.title}
         lead={page.summary}
         crumbs={crumbs}
+        bild={{ bildId: KOPFBILD[page.slug], foto, ratio: '4/3' }}
         actions={
-          <ButtonLink href={page.ctaHref} size="lg" pfeil>
+          <ButtonLink href={page.ctaHref} size="lg" pfeil className="w-full sm:w-auto">
             {page.ctaLabel}
           </ButtonLink>
         }
       />
 
       {/* Leistungsumfang */}
-      <Section tight>
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-gutter">
-          <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Leistungsumfang" title="Das gehört dazu" />
+      <Section tight labelledBy="umfang-titel">
+        <div className="max-w-[797px]">
+          <SectionHeading id="umfang-titel" title="Das gehört dazu" />
 
-            <ul className="mt-6 space-y-3">
-              {page.bullets.map((bullet) => (
-                <li key={bullet} className="flex gap-3">
-                  <span
-                    aria-hidden
-                    className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-area-soft text-area-strong"
-                  >
-                    <GlyphHaken size={14} />
-                  </span>
-                  <span className="text-body leading-relaxed text-foreground-muted">{bullet}</span>
-                </li>
-              ))}
-            </ul>
+          <ul className="mt-6 space-y-3">
+            {page.bullets.map((bullet) => (
+              <li key={bullet} className="flex gap-3">
+                <GlyphHaken size={18} aria-hidden="true" className="mt-1 shrink-0 text-accent" />
+                <span className="text-body leading-relaxed text-foreground-muted">{bullet}</span>
+              </li>
+            ))}
+          </ul>
 
-            {/* Kasten im Etikett-Stil: Ablauf wie ein Schriftfeld */}
-            <div className="mt-8 rounded-lg border border-border bg-surface-muted p-5">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-                So läuft es ab
-              </p>
-              <p className="mt-2 text-body font-bold text-foreground">{process.label}</p>
-              <p className="mt-1 text-small leading-relaxed text-foreground-muted">
-                {process.hint}
-              </p>
-              <div className="mt-5">
-                <ButtonLink href={page.ctaHref} variant="outline">
-                  {page.ctaLabel}
-                </ButtonLink>
-              </div>
+          {/* Ablauf als Kasten: Schrittname, Erklärung und ein Textlink zur Anfrage */}
+          <div className="mt-8 rounded-karte border border-border bg-surface-muted p-5">
+            <p className="text-caption font-semibold text-foreground-muted">So läuft es ab</p>
+            <p className="mt-2 text-body font-bold text-foreground">{process.label}</p>
+            <p className="mt-1 text-small leading-relaxed text-foreground-muted">{process.hint}</p>
+            <div className="mt-5">
+              <PfeilLink href={page.ctaHref} variante="sektion">
+                {page.ctaLabel}
+              </PfeilLink>
             </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <ImagePlaceholder slot={page.image} />
           </div>
         </div>
       </Section>
 
       {/* Weitere Leistungen des Bereichs: Haarlinienliste, ganze Zeile ist der Link */}
       {others.length > 0 && (
-        <Section tone="muted" tight>
-          <SectionHeading
-            eyebrow="Ebenfalls im Bereich"
-            title={`Weitere Leistungen der ${AREA_LABEL}`}
-          />
+        <Section tone="muted" tight labelledBy="weitere-titel">
+          <SectionHeading id="weitere-titel" title={`Weitere Leistungen der ${AREA_LABEL}`} />
 
           <ul className="mt-8 border-t border-border">
             {others.map((item) => (
               <li key={item.id} className="border-b border-border">
                 <Link
                   href={`/${AREA}/${item.slug}`}
-                  className="group flex min-h-touch flex-col gap-3 py-6 transition-colors duration-quick hover:text-area-strong sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+                  className="group flex min-h-touch flex-col gap-3 py-6 transition-colors duration-quick hover:text-accent sm:flex-row sm:items-start sm:justify-between sm:gap-8"
                 >
                   <span className="min-w-0">
-                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-area-strong">
+                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                       {item.title}
                     </span>
                     <span className="mt-2 block max-w-measure text-small leading-relaxed text-foreground-muted">
@@ -167,14 +167,14 @@ export default async function ServiceDetailPage(props: PageProps) {
       )}
 
       {/* Interne Verlinkung */}
-      <Section tight>
-        <SectionHeading eyebrow="Weiterlesen" title="Passende Seiten" />
+      <Section tight labelledBy="passend-titel">
+        <SectionHeading id="passend-titel" title="Passende Seiten" />
         <ul className="mt-6 flex flex-wrap gap-3">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-accent hover:text-accent"
+                className="inline-flex min-h-touch items-center gap-2 rounded-knopf border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-accent hover:text-accent"
               >
                 {link.label}
                 <GlyphPfeilRechts size={16} />
@@ -183,6 +183,8 @@ export default async function ServiceDetailPage(props: PageProps) {
           ))}
         </ul>
       </Section>
+
+      <AbschlussBand settings={settings} anfrage={{ href: page.ctaHref, label: page.ctaLabel }} />
     </>
   );
 }

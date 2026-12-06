@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ComponentType } from 'react';
 
-import { getBildstellen, getCodeLines, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { getBildstellen, getCodeLines, getPageContent, getRubrik, getSettings, getSystemerklaerungen } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
@@ -11,12 +10,13 @@ import { PROCESS_LABELS } from '@/lib/navigation';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import type { InfoHint } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { InfoTip } from '@/components/ui/info-tip';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
-import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -27,12 +27,6 @@ import {
   systemReiter,
 } from '@/components/schliessanlagen/system-erklaerung';
 import { AnlageBeispiele } from '@/components/schliessanlagen/anlage-beispiele';
-import { BereichIcon } from '@/components/visual/bereich-icon';
-import { IconEinsteckschloss } from '@/components/visual/icons/einsteckschloss';
-import type { IconProps } from '@/components/visual/icons/icon-base';
-import { IconPruefung } from '@/components/visual/icons/pruefung';
-import { GlyphGebaeude } from '@/components/visual/glyphen/gebaeude';
-import { GlyphPersonen } from '@/components/visual/glyphen/personen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SchliessplanInteraktiv } from '@/components/visual/interaktiv/schliessplan-interaktiv';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -106,14 +100,8 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
   },
 ];
 
-/** Zeichen des Bereichs Schließanlagen für die Zeile „Mehrere Gebäude“. */
-function BereichsZeichen(props: IconProps) {
-  return <BereichIcon area="schliessanlagen" {...props} />;
-}
-
-const AUDIENCES: { icon: ComponentType<IconProps>; title: string; body: string; href: string; linkLabel: string }[] = [
+const AUDIENCES: { title: string; body: string; href: string; linkLabel: string }[] = [
   {
-    icon: IconEinsteckschloss,
     title: 'Privat',
     body:
       'Haus oder Wohnung mit Nebentüren wie Keller, Garage, Gartentor oder Briefkasten. Meist '
@@ -122,7 +110,6 @@ const AUDIENCES: { icon: ComponentType<IconProps>; title: string; body: string; 
     linkLabel: 'Zu den gleichschließenden Zylindern',
   },
   {
-    icon: GlyphGebaeude,
     title: 'Gewerbe',
     body:
       'Büro, Werkstatt, Lager oder Serverraum. Nicht jede Person braucht jede Tür. Bei einer '
@@ -132,7 +119,6 @@ const AUDIENCES: { icon: ComponentType<IconProps>; title: string; body: string; 
     linkLabel: 'Schließanlage konfigurieren',
   },
   {
-    icon: GlyphPersonen,
     title: 'Hausverwaltung',
     body:
       'Mehrere Parteien teilen sich Türen wie Hauseingang und Keller, und Mieter wechseln. Bei '
@@ -142,7 +128,6 @@ const AUDIENCES: { icon: ComponentType<IconProps>; title: string; body: string; 
     linkLabel: 'Schließanlage konfigurieren',
   },
   {
-    icon: IconPruefung,
     title: 'Öffentliche Einrichtung',
     body:
       'Schule, Verwaltung oder Einrichtung mit Publikumsverkehr. Hier gibt es viele Bereiche mit '
@@ -151,7 +136,6 @@ const AUDIENCES: { icon: ComponentType<IconProps>; title: string; body: string; 
     linkLabel: 'Schließanlage konfigurieren',
   },
   {
-    icon: BereichsZeichen,
     title: 'Mehrere Liegenschaften',
     body:
       'Mehrere Standorte oder eine größere Liegenschaft. Bei einer Generalhauptschlüsselanlage '
@@ -200,12 +184,13 @@ const WEITERFUEHREND = [
 export default async function SchliessanlagenPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('schliessanlage');
-  const [page, codeLines, tutorials, erklaertexte, fotos] = await Promise.all([
+  const [page, codeLines, tutorials, erklaertexte, fotos, settings] = await Promise.all([
     getPageContent(ROUTE),
     getCodeLines(),
     tutorialVerweiseFuer('schliessanlagen'),
     getSystemerklaerungen(),
     getBildstellen(),
+    getSettings(),
   ]);
   // Erklärtexte der Systeme aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
   // Eigene Fotos statt der Zeichnungen aus dem Global „Bildstellen“ (FA-INHALT-04).
@@ -222,6 +207,9 @@ export default async function SchliessanlagenPage() {
   const kurztext =
     page?.subline ?? 'Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage.';
 
+  // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
+  const kopfFoto = mitFoto({ stelle: 'schliessanlagen-kopf', motif: 'Schließanlage: Schlüssel und Zylinder eines Objekts', ratio: '16/9' }, fotos).bild;
+
   return (
     <>
       <JsonLd
@@ -235,51 +223,34 @@ export default async function SchliessanlagenPage() {
         })}
       />
 
+      {/* Themenwelt mit dunklem Kopf: das Bild der Hero-Familie liegt als Fläche dahinter (Paket P6) */}
       <PageHeader
+        art="themenwelt"
+        bild={{ bildId: 'DE-H3', foto: kopfFoto }}
         rubrik={rubrik}
         eyebrow="Leistungsbereich"
         bereich={ROUTE}
         title={page?.headline ?? 'Mechanische Schließanlagen'}
         lead={kurztext}
         crumbs={[{ href: '/schliessanlagen', label: 'Schließanlagen' }]}
-        /* Blickfang im Kopf: der Schließplan in Stufe HS, ohne Auswahlknöpfe. */
-        visual={
-          <KopfBildstelle
-            slot={mitFoto(
-              {
-                stelle: 'schliessanlagen-kopf',
-                motif: 'Werkstattfoto: Schließplan auf dem Tisch neben sortierten Profilzylindern',
-                ratio: '16/9',
-                note: 'Echtes Foto aus dem eigenen Betrieb. Kein Stockfoto.',
-                visual: { generator: 'schliessplan', params: { system: 'haupt', tueren: 4 } },
-              },
-              fotos,
-            )}
-            /* Mobil 16/9 aus ratio (Paketvorgabe), ab sm 3/2. Die schmale Fassung 360 × 162 steht mittig; oben und unten bleibt ein freier Rand. */
-            className="sm:aspect-3/2"
-            frei
-          />
-        }
         actions={
           <>
-            <ButtonLink href="/schliessanlagen/konfigurator" prefetch={false} size="lg" pfeil>
+            <ButtonLink href="/schliessanlagen/konfigurator" prefetch={false} size="lg" pfeil className="w-full sm:w-auto">
               Schließanlage konfigurieren
             </ButtonLink>
             {/* Ziel des Kopfknopfs erst nach der Fräsbahn vorladen (D-044) */}
             <SpaetVorladen ziele={['/schliessanlagen/konfigurator']} />
             {/* Schließplan-Planer (E5-OPUS-01): Türen, Schlüssel und Matrix selbst anlegen */}
-            <ButtonLink href="/schliessanlagen/konfigurator/schliessplan" prefetch={false} size="lg" variant="outline">
+            <PfeilLink href="/schliessanlagen/konfigurator/schliessplan" variante="sektion">
               Schließplan selbst anlegen
-            </ButtonLink>
-            <ButtonLink href="#systeme" size="lg" variant="outline">
-              Zu den Systemen
-            </ButtonLink>
+            </PfeilLink>
           </>
         }
       />
 
       {/* Einstieg: Text und Ablauf links, Begriffe als Haarlinienliste rechts */}
-      <Section tight>
+      <Section tight labelledBy="einstieg-titel">
+        <SectionHeading id="einstieg-titel" title="So läuft die Planung ab" />
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
             <p className="text-body leading-relaxed text-foreground-muted">
@@ -305,8 +276,14 @@ export default async function SchliessanlagenPage() {
               keinen Pauschalpreis: Sie bekommen ein Angebot zu Ihrem Schließplan.
             </Alert>
 
+            <div className="mt-6">
+              <PfeilLink href="#systeme" variante="sektion">
+                Zu den Systemen
+              </PfeilLink>
+            </div>
+
             <dl className="mt-6">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 {process.label}
               </dt>
               <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
@@ -317,7 +294,7 @@ export default async function SchliessanlagenPage() {
             {/* Schritte aus den Rubrikdaten (G-10, G-11) */}
             {rubrik && (
               <>
-                <p className="mt-8 font-mono text-caption uppercase tracking-label text-foreground-muted">So läuft Ihr Auftrag ab</p>
+                <p className="mt-8 text-caption font-semibold text-foreground-muted">So läuft Ihr Auftrag ab</p>
                 <RubrikAblauf rubrik={rubrik} className="mt-5" />
               </>
             )}
@@ -345,8 +322,6 @@ export default async function SchliessanlagenPage() {
           <SectionHeading
             id="systeme-titel"
             className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
-            nummer="01"
-            eyebrow="Systeme"
             title="Die fünf Systeme in einfacher Sprache"
             lead="Vorwissen brauchen Sie nicht. Zuerst steht immer der volle Name, die übliche Abkürzung folgt in Klammern."
           />
@@ -374,47 +349,38 @@ export default async function SchliessanlagenPage() {
         <TutorialHinweisSeite verweise={tutorials} ort="schliessanlagen" className="mt-10 max-w-3xl" />
       </Section>
 
-      {/* Für wen: Stückliste, ganze Zeile ist der Link */}
+      {/* Für wen: Liste, ganze Zeile ist der Link */}
       <Section labelledBy="fuer-wen-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading
             id="fuer-wen-titel"
             className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start"
-            nummer="02"
-            eyebrow="Für wen"
             title="Welche Anlage zu wem passt"
             lead="Die Zuordnung ist ein Anhaltspunkt, keine Festlegung. Entscheidend sind Ihre Türen und Ihre Zuständigkeiten."
           />
 
           <ol className="border-t border-border lg:col-span-8">
-            {AUDIENCES.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.title} className="border-b border-border">
-                  <Link href={item.href} className="group flex min-h-touch gap-4 py-6 sm:gap-6">
-                    <span className="w-6 shrink-0 pt-1 font-mono text-caption tabular-nums text-foreground-muted">
-                      {String(index + 1).padStart(2, '0')}
+            {AUDIENCES.map((item) => (
+              <li key={item.title} className="border-b border-border">
+                <Link href={item.href} className="group flex min-h-touch py-6">
+                  <span className="min-w-0 flex-1">
+                    <h3 className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
+                      {item.title}
+                    </h3>
+                    <span className="mt-1.5 block max-w-measure text-small leading-relaxed text-foreground-muted">
+                      {item.body}
                     </span>
-                    <Icon size={24} className="mt-0.5 shrink-0 text-area-strong" />
-                    <span className="min-w-0 flex-1">
-                      <h3 className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
-                        {item.title}
-                      </h3>
-                      <span className="mt-1.5 block max-w-measure text-small leading-relaxed text-foreground-muted">
-                        {item.body}
-                      </span>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-accent">
-                        {item.linkLabel}
-                        <GlyphPfeilRechts
-                          size={16}
-                          className="transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
-                        />
-                      </span>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-accent">
+                      {item.linkLabel}
+                      <GlyphPfeilRechts
+                        size={16}
+                        className="transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
+                      />
                     </span>
-                  </Link>
-                </li>
-              );
-            })}
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ol>
         </div>
 
@@ -423,23 +389,23 @@ export default async function SchliessanlagenPage() {
       </Section>
 
       {/* Kleine Vorhaben */}
-      <Section tone="muted" tight>
+      <Section tone="muted" tight labelledBy="gleich-titel">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading nummer="03" eyebrow="Gleichschließung" title="Wenige Türen, ein Schlüssel für alles" />
+            <SectionHeading id="gleich-titel" title="Wenige Türen, ein Schlüssel für alles" />
             <p className="mt-3 text-body leading-relaxed text-foreground-muted">
               Dafür brauchen Sie keinen Schließplan. Gleichschließende Zylinder stellen Sie selbst
               zusammen und bestellen sie direkt. Sie wählen Bauform, Maße und die Zahl der
               gemeinsamen Schlüssel. Der Projektkonfigurator lohnt sich erst, wenn verschiedene
               Personen verschiedene Türen öffnen sollen.
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/gleichschliessende-zylinder">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-6">
+              <ButtonLink href="/gleichschliessende-zylinder" className="w-full sm:w-auto">
                 Zu den gleichschließenden Zylindern
               </ButtonLink>
-              <ButtonLink href="/schliessanlagen/konfigurator" variant="outline">
+              <PfeilLink href="/schliessanlagen/konfigurator" variante="sektion">
                 Trotzdem Schließanlage konfigurieren
-              </ButtonLink>
+              </PfeilLink>
             </div>
 
             <Alert tone="info" title="Woran Sie den Unterschied erkennen" className="mt-8">
@@ -470,28 +436,25 @@ export default async function SchliessanlagenPage() {
       <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} nummer="04" />
 
       {/* Fragen */}
-      <Section tone="muted">
-        <SectionHeading nummer="05" eyebrow="Fragen" title="Häufige Fragen zu Schließanlagen" />
+      <Section tone="muted" labelledBy="fragen-titel">
+        <SectionHeading id="fragen-titel" title="Häufige Fragen zu Schließanlagen" />
         <div className="mt-8">
           <Accordion items={faq} />
         </div>
       </Section>
 
-      {/* Weiterführend: nummerierte Stückliste mit Haarlinien */}
-      <Section tight>
+      {/* Weiterführend: Stückliste mit Haarlinien */}
+      <Section tight labelledBy="weiter-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
-          <SectionHeading nummer="06" eyebrow="Weiterlesen" title="Passend dazu" className="lg:col-span-4" />
+          <SectionHeading id="weiter-titel" title="Passend dazu" className="lg:col-span-4" />
 
           <ol className="border-t border-border lg:col-span-8">
-            {weiterfuehrend.map((link, index) => (
+            {weiterfuehrend.map((link) => (
               <li key={link.href} className="border-b border-border">
                 <Link
                   href={link.href}
                   className="group flex min-h-touch items-center gap-4 py-5 transition-colors duration-quick ease-standard sm:gap-6"
                 >
-                  <span className="w-6 shrink-0 self-start pt-1 font-mono text-caption tabular-nums text-foreground-muted sm:w-8">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                       {link.label}
@@ -512,6 +475,11 @@ export default async function SchliessanlagenPage() {
           </ol>
         </div>
       </Section>
+
+      <AbschlussBand
+        settings={settings}
+        anfrage={{ href: '/schliessanlagen/konfigurator', label: 'Schließanlage konfigurieren' }}
+      />
     </>
   );
 }

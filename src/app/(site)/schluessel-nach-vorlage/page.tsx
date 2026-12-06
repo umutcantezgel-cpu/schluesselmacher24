@@ -10,12 +10,12 @@ import { PROCESS_LABELS } from '@/lib/navigation';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import type { ImageSlot } from '@/lib/types';
 import { cn } from '@/lib/cn';
-import { SchluesselGrafik } from '@/components/visual/generators/schluessel';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
-import { GlyphLineal } from '@/components/visual/glyphen/lineal';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { motionStyle } from '@/components/visual/motion/motion-style';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Card, CardBody } from '@/components/ui/card';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
@@ -206,6 +206,10 @@ export default async function SchluesselNachVorlagePage() {
         ];
   const faq = faqQuelle.filter((frage) => !istPlatzhalterAntwort(frage.answer));
 
+  // Der Nachweistext (Sicherungskarte, Berechtigung) steht direkt unter dem Kopf (R13); die Strukturdaten behalten ihn.
+  const nachweis = faq.find((frage) => /Sicherungskarte/.test(frage.question));
+  const faqAusblendung = faq.filter((frage) => frage !== nachweis);
+
   const links = page?.seo.internalLinks ?? [];
 
   /* Schriftfeld im Kopf: nur Angaben, die auch in den Abschnitten stehen. */
@@ -234,7 +238,6 @@ export default async function SchluesselNachVorlagePage() {
         })}
       />
 
-      {/* Großer Moment (B-04): Zeichnung „Vorlage und Kopie“ im Kopf, auf Papier */}
       <PageHeader
         rubrik={rubrik}
         eyebrow={process.label}
@@ -242,17 +245,9 @@ export default async function SchluesselNachVorlagePage() {
         lead={kurztext}
         crumbs={[{ href: '/schluessel-nach-vorlage', label: 'Schlüssel nach Vorlage' }]}
         bereich="schluessel-nach-vorlage"
-        visual={
-          <div className="rounded-lg border border-border bg-surface p-4 sm:p-6">
-            <SchluesselGrafik
-              params={{ typ: 'zylinder', anzahl: 2 }}
-              title="Zeichnung: Schlüssel und Kopie nach Vorlage"
-              className="w-full"
-            />
-          </div>
-        }
+        bild={{ bildId: 'L17', ratio: '16/9' }}
         actions={
-          <ButtonLink href="/schluessel-nach-vorlage/anfrage" size="lg" pfeil>
+          <ButtonLink href="/schluessel-nach-vorlage/anfrage" size="lg" pfeil className="w-full sm:w-auto">
             Schlüssel prüfen lassen
           </ButtonLink>
         }
@@ -275,10 +270,10 @@ export default async function SchluesselNachVorlagePage() {
                 index > 0 && 'sm:border-l sm:pl-4',
               )}
             >
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 {feld.label}
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {feld.wert}
               </dd>
             </div>
@@ -286,14 +281,22 @@ export default async function SchluesselNachVorlagePage() {
         </dl>
       </PageHeader>
 
+      {nachweis && (
+        <div className="shell pb-12 lg:pb-16">
+          <div data-nachweis="">
+            <Alert tone="nachweis" title={nachweis.question}>
+              {nachweis.answer}
+            </Alert>
+          </div>
+        </div>
+      )}
+
       {/* Ablauf als Stückliste mit Fach-Icons; die Überschrift nennt keine Zahl (R4, E6-OPUS-01) */}
       <Section labelledBy="ablauf-titel">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <SectionHeading
               id="ablauf-titel"
-              nummer="01"
-              eyebrow="So läuft Ihr Auftrag ab"
               title="Von der Anfrage bis zum Schlüssel"
               lead={process.hint}
             />
@@ -310,40 +313,35 @@ export default async function SchluesselNachVorlagePage() {
             </Alert>
 
             <div className="mt-7">
-              <ButtonLink href="/schluessel-nach-vorlage/anfrage" pfeil>
+              <PfeilLink href="/schluessel-nach-vorlage/anfrage" variante="sektion">
                 Schlüssel prüfen lassen
-              </ButtonLink>
+              </PfeilLink>
             </div>
           </div>
 
           {/* Ablauf aus den Rubrikdaten (G-10, G-11): dieselben Schritte wie überall, wo die Rubrik erscheint */}
-          {rubrik && <RubrikAblauf rubrik={rubrik} variante="liste" className="lg:col-span-7" />}
+          {rubrik && <RubrikAblauf rubrik={rubrik} className="lg:col-span-7" />}
         </div>
       </Section>
 
-      {/* Die drei Aufnahmen als Zeichnungsblätter mit Haarlinien (Muster Schlüsselarten-Reihe) */}
-      <Section tone="muted" id="fotos">
+      {/* Die drei Aufnahmen als Fotoblätter mit Haarlinien */}
+      <Section tone="muted" id="fotos" labelledBy="fotos-titel">
         <SectionHeading
-          nummer="02"
-          eyebrow="Vorbereitung"
+          id="fotos-titel"
           title="Diese drei Aufnahmen brauchen wir"
           lead="Die Fotos sollen scharf und hell sein, ohne Blitzreflexe. Der Schlüssel soll das Bild fast ganz ausfüllen. Beschriftungen und Prägungen müssen lesbar sein."
         />
 
         {/* Ab md teilen sich die Blätter die Zeilen (Subgrid): Die Titel stehen auf
             einer Linie, auch wenn die Bildformate aus den Daten verschieden sind. */}
-        <ol className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-karte border border-border bg-border md:grid-cols-3">
           {PHOTOS.map((photo, index) => (
             <li
               key={photo.title}
               className="flex flex-col bg-surface p-4 sm:p-5 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0"
             >
               <div className="sm24-reveal" style={motionStyle(index * 0.12)}>
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-                  <span className="tabular-nums">{String(index + 1).padStart(2, '0')}</span>
-                  <span aria-hidden> · </span>
-                  Foto
-                </p>
+                <p className="text-caption font-semibold text-foreground-muted">Foto</p>
                 <ImagePlaceholder slot={photo.slot} frei className="mt-2" />
               </div>
               <h3 className="mt-3 text-title-sm font-semibold text-foreground">{photo.title}</h3>
@@ -358,8 +356,7 @@ export default async function SchluesselNachVorlagePage() {
 
         <Card className="mt-6">
           <CardBody>
-            <p className="flex items-center gap-2 text-title-sm font-semibold text-foreground">
-              <GlyphLineal size={20} className="text-accent" />
+            <p className="text-title-sm font-semibold text-foreground">
               Beschriftungen mitfotografieren
             </p>
             <p className="mt-2 max-w-measure text-small text-foreground-muted">
@@ -375,12 +372,11 @@ export default async function SchluesselNachVorlagePage() {
       </Section>
 
       {/* Autoschlüssel */}
-      <Section id="autoschluessel">
+      <Section id="autoschluessel" labelledBy="autoschluessel-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading
-              nummer="03"
-              eyebrow="Sonderfall Fahrzeuge"
+              id="autoschluessel-titel"
               title="Auch für mechanische Autoschlüssel"
               lead="Der Bart lässt sich nach Vorlage anfertigen. Die Elektronik ist ein eigener Schritt."
             />
@@ -409,13 +405,13 @@ export default async function SchluesselNachVorlagePage() {
               Schlüssel nutzt, klären wir mit Ihrer Anfrage.
             </Alert>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/autoschluessel/kopieren" variant="outline">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-6">
+              <PfeilLink href="/autoschluessel/kopieren" variante="sektion">
                 Autoschlüssel kopieren
-              </ButtonLink>
-              <ButtonLink href="/autoschluessel/programmieren" variant="outline">
+              </PfeilLink>
+              <PfeilLink href="/autoschluessel/programmieren" variante="sektion">
                 Programmieren und anlernen
-              </ButtonLink>
+              </PfeilLink>
             </div>
           </div>
 
@@ -436,12 +432,11 @@ export default async function SchluesselNachVorlagePage() {
       </Section>
 
       {/* Einsendung: wenn die Fertigung das Original braucht, oder direkt über die Einsendung */}
-      <Section tone="sunken" id="einsendung">
+      <Section tone="muted" id="einsendung" labelledBy="einsendung-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
-              nummer="04"
-              eyebrow="Original einsenden"
+              id="einsendung-titel"
               title="Wenn die Fertigung das Original braucht"
               lead="Bei ungewöhnlichen Profilen oder unleserlichen Prägungen ist eine sichere Fertigung nur am Original möglich. Dann senden Sie den Schlüssel ein."
             />
@@ -508,16 +503,15 @@ export default async function SchluesselNachVorlagePage() {
       </Section>
 
       {/* Fragen (Platzhalter-Antworten werden nicht angezeigt) */}
-      <Section id="fragen">
-        <SectionHeading nummer="05" eyebrow="Fragen" title="Häufige Fragen zur Anfrage nach Vorlage" />
-        <Accordion items={faq} className="mt-8" />
+      <Section id="fragen" labelledBy="fragen-titel">
+        <SectionHeading id="fragen-titel" title="Häufige Fragen zur Anfrage nach Vorlage" />
+        <Accordion items={faqAusblendung} className="mt-8" />
       </Section>
 
       {/* Weiterführend */}
-      <Section tone="muted" tight>
+      <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading
-          nummer="06"
-          eyebrow="Weiter im Thema"
+          id="weiter-titel"
           title="Passende Bereiche"
           lead="Vielleicht passt einer dieser Wege besser zu Ihrem Fall."
         />
@@ -544,7 +538,7 @@ export default async function SchluesselNachVorlagePage() {
 
         {links.length > 0 && (
           <div className="mt-10">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <p className="text-caption font-semibold text-foreground-muted">
               Ebenfalls passend
             </p>
             <ul className="mt-3 border-t border-border">
@@ -566,6 +560,11 @@ export default async function SchluesselNachVorlagePage() {
           </div>
         )}
       </Section>
+
+      <AbschlussBand
+        settings={settings}
+        anfrage={{ href: '/schluessel-nach-vorlage/anfrage', label: 'Schlüssel prüfen lassen' }}
+      />
     </>
   );
 }

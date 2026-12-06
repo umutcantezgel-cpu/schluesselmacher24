@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ComponentType } from 'react';
 
-import { getBildstellen, getCollection, getHersteller, getKategorien, getPageContent, getRubrik, getSystemerklaerungen } from '@/lib/data';
+import { getBildstellen, getCollection, getHersteller, getKategorien, getPageContent, getRubrik, getSettings, getSystemerklaerungen } from '@/lib/data';
 import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { systemerklaerungen as standardtexte } from '@/lib/data/defaults/systemerklaerungen';
@@ -14,48 +13,49 @@ import {
 } from '@/lib/data/systemerklaerungen';
 import { sortiereArtikel } from '@/lib/artikel';
 import { ZUTRITT_KATEGORIE, kategorieAbschnitt } from '@/lib/data/shop';
+import { zutrittAnfrageHref } from '@/lib/projektanfrage/zutritt';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 
 import { zuListenArtikel } from '../artikel/artikel-ansicht';
-import { ArtikelKarte } from '../artikel/artikel-liste';
+import { ArtikelKachel } from '../artikel/artikel-liste';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
 import { WerOeffnetWas } from '@/components/zutritt/wer-oeffnet-was';
 import { BueroBeispiel } from '@/components/zutritt/buero-beispiel';
-import { ObjektKarten } from '@/components/zutritt/objekt-seite';
+import { ZUTRITT_OBJEKTE } from '@/components/zutritt/objekte';
 import { SystemeAbschnitt } from '@/components/zutritt/systeme-abschnitt';
 import { TOR_HINWEIS } from '@/components/zutritt/systeme';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
+import { Bildkarte } from '@/components/ui/bildkarte';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { InfoTip } from '@/components/ui/info-tip';
+import { Wischleiste } from '@/components/ui/wischleiste';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { gegenrichtung } from '@/components/seo/verweise';
-import { ZutrittSignalGrafik } from '@/components/visual/generators/zutritt-signal';
 import { GlyphGebaeude } from '@/components/visual/glyphen/gebaeude';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
-import { GlyphPersonen } from '@/components/visual/glyphen/personen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { GlyphRaute } from '@/components/visual/glyphen/raute';
-import { GlyphUhr } from '@/components/visual/glyphen/uhr';
-import { GlyphVerbot } from '@/components/visual/glyphen/verbot';
-import { IconKombinierteKonzepte } from '@/components/visual/icons/kombinierte-konzepte';
-import { IconNachweis } from '@/components/visual/icons/nachweis';
-import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
-import { IconSchutzbeschlag } from '@/components/visual/icons/schutzbeschlag';
-import { IconSmarteFunktionen } from '@/components/visual/icons/smarte-funktionen';
-import { IconTermin } from '@/components/visual/icons/termin';
-import { IconTransponder } from '@/components/visual/icons/transponder';
 
 const ROUTE = 'elektronische-zutrittsloesungen';
 
 /** Höchstens so viele Produkte im Abschnitt; der Rest steht in der Liste der Kategorie. */
 const PRODUKTE_MAX = 6;
+
+/** Bildstelle je Objektseite (Dokument 12): Hotels L22, Klinik und Pflege L24, Behörden L25, Gewerbe L26. */
+const OBJEKT_BILD: Record<string, string> = {
+  hotels: 'L22',
+  'klinik-und-pflege': 'L24',
+  'behoerden-und-verwaltung': 'L25',
+  'gewerbe-und-betriebe': 'L26',
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
@@ -69,35 +69,30 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Fach-Icon oder Glyph eines Bausteins: beide nehmen `size` und `className`. */
-type BausteinIcon = ComponentType<{ size?: number; className?: string }>;
-
 /* Die elf Bausteine einer elektronischen Zutrittslösung — je Baustein wird erklärt, was er leistet
    und wann er sinnvoll ist. Titel, Text und Stichpunkte pflegt der Betrieb im Admin (Global
-   „Erklärtexte Schließanlagen und Zutritt“, FA-INHALT-06); Symbol, Breite und Reihenfolge
+   „Erklärtexte Schließanlagen und Zutritt“, FA-INHALT-06); Breite und Reihenfolge
    (`ZUTRITTSBAUSTEIN_KENNUNGEN`) stehen hier im Code. */
 interface BausteinTeile {
-  icon: BausteinIcon;
-  /** Fach-Icons 40 px, Glyphen 24 px (KERN K-008a). */
-  iconSize: 24 | 40;
   /** Baustein über zwei Spalten, wenn er zusätzlichen Hinweis trägt. */
   wide?: boolean;
 }
 
 type BuildingBlock = BausteinTeile & ZutrittsbausteinText;
 
+/** Ohne Symbole: Die Bausteine sind eine Liste, die Reihenfolge trägt sie (Ausbaulauf, keine Fach-Icons in Listen). */
 const BLOCKS: Record<ZutrittsbausteinKennung, BausteinTeile> = {
-  rfid: { icon: IconTransponder, iconSize: 40 },
-  smartphone: { icon: IconSmarteFunktionen, iconSize: 40 },
-  pin: { icon: GlyphRaute, iconSize: 24 },
-  'digitale-zylinder': { icon: IconProfilzylinder, iconSize: 40 },
-  beschlaege: { icon: IconSchutzbeschlag, iconSize: 40 },
-  'zeitlich-begrenzt': { icon: IconTermin, iconSize: 40 },
-  benutzerverwaltung: { icon: GlyphPersonen, iconSize: 24 },
-  zeitprofile: { icon: GlyphUhr, iconSize: 24 },
-  sperren: { icon: GlyphVerbot, iconSize: 24 },
-  protokoll: { icon: IconNachweis, iconSize: 40, wide: true },
-  kombination: { icon: IconKombinierteKonzepte, iconSize: 40 },
+  rfid: {},
+  smartphone: {},
+  pin: {},
+  'digitale-zylinder': {},
+  beschlaege: {},
+  'zeitlich-begrenzt': {},
+  benutzerverwaltung: {},
+  zeitprofile: {},
+  sperren: {},
+  protokoll: { wide: true },
+  kombination: {},
 };
 
 /** Die Bausteine mit den Texten aus der Datenschicht; fehlt ein Text, gilt der Standardtext. */
@@ -281,7 +276,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
   const bausteine = bausteineMit((await getSystemerklaerungen()).zutrittsbausteine);
   // Produkte mit Preisen (B28-SHOP-01): veröffentlichte Artikel der Shop-Kategorie; ohne Artikel kein Abschnitt.
   // Projekte bleiben Anfrage über den Konfigurator, ohne Gesamtpreis.
-  const [kategorien, alleArtikel, fotos] = await Promise.all([getKategorien(), getCollection('standardArticles'), getBildstellen()]);
+  const [kategorien, alleArtikel, fotos, settings] = await Promise.all([getKategorien(), getCollection('standardArticles'), getBildstellen(), getSettings()]);
   const produkte = kategorieAbschnitt(kategorien, sortiereArtikel(alleArtikel), ZUTRITT_KATEGORIE);
   const sichtbareProdukte = produkte?.artikel.slice(0, PRODUKTE_MAX) ?? [];
   // Laufende Nummern: Mit dem Abschnitt der Produkte rücken die folgenden um eins nach.
@@ -311,22 +306,17 @@ export default async function ElektronischeZutrittsloesungenPage() {
         })}
       />
 
-      {/* Großer Moment: Medium, Funk, Leser und Freigabe; die Bewegung steckt im Generator. */}
       <PageHeader
+        art="themenwelt"
+        bild={{ bildId: 'DE-H4' }}
         rubrik={rubrik}
         eyebrow={process.label}
         title={page?.headline ?? 'Elektronische Zutrittslösungen'}
         lead={kurztext}
         crumbs={[{ href: `/${ROUTE}`, label: 'Elektronische Zutrittslösungen' }]}
         bereich="elektronische-zutrittsloesungen"
-        visual={
-          <ZutrittSignalGrafik
-            params={{ medium: 'transponder' }}
-            title="Zeichnung: Transponder öffnet eine Tür mit Leser"
-          />
-        }
         actions={
-          <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil>
+          <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil className="w-full sm:w-auto">
             Kostenlos anfragen
           </ButtonLink>
         }
@@ -350,8 +340,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
               Systeme und ein Beispiel aus einem Büro mit Garage.
             </p>
 
-            <div className="mt-6 rounded-lg border border-border bg-surface-muted p-4">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <div className="mt-6 rounded-karte border border-border bg-surface-muted p-4">
+              <p className="text-caption font-semibold text-foreground-muted">
                 {process.label}
               </p>
               <p className="mt-1 text-small text-foreground-muted">{process.hint}</p>
@@ -379,17 +369,39 @@ export default async function ElektronischeZutrittsloesungenPage() {
           </div>
         </div>
 
-        {/* Objektseiten früh auf der Seite (B28-OBJEKT-02): je Objekt eine Seite und die Anfrage mit vorbelegter Objektart */}
-        <div className="mt-12">
-          <h2 id="objekte" className="text-title font-semibold text-foreground">
-            Lösungen nach Objekt
-          </h2>
-          <p className="mt-2 max-w-measure text-small text-foreground-muted">
-            Hotels, Klinik und Pflege, Behörden und Gewerbe: je eine Seite mit den Bereichen, einem Beispiel für die
-            Berechtigungen und den Systemen, die dort oft passen.
-          </p>
-          <ObjektKarten className="mt-6" />
-        </div>
+      </Section>
+
+      {/* Objektseiten früh auf der Seite (B28-OBJEKT-02): je Objekt eine Bildkarte, darunter die Anfrage mit vorbelegter Objektart */}
+      <Section tone="muted" labelledBy="objekte">
+        <SectionHeading
+          id="objekte"
+          title="Lösungen nach Objekt"
+          lead="Hotels, Klinik und Pflege, Behörden und Gewerbe: je eine Seite mit den Bereichen, einem Beispiel für die Berechtigungen und den Systemen, die dort oft passen."
+        />
+        <Wischleiste labelledBy="objekte" spalten={4}>
+          {ZUTRITT_OBJEKTE.map((objekt) => (
+            <Bildkarte
+              key={objekt.slug}
+              titel={objekt.name}
+              href={objekt.href}
+              text={objekt.karte}
+              aktion="Zur Seite"
+              bildId={OBJEKT_BILD[objekt.slug]}
+              format="4/3"
+              sizes="(min-width: 1024px) 284px, 293px"
+            />
+          ))}
+        </Wischleiste>
+        <ul className="mt-6 grid gap-x-gutter gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+          {ZUTRITT_OBJEKTE.map((objekt) => (
+            <li key={objekt.slug}>
+              <PfeilLink href={zutrittAnfrageHref(objekt.objekt)} variante="sektion">
+                Kostenlos anfragen
+                <span className="sr-only"> für {objekt.name}</span>
+              </PfeilLink>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* Hersteller früh auf der Seite (FA-INHALT-02): BKS, ABUS und BURG-WÄCHTER beim elektronischen Zutritt */}
@@ -400,20 +412,19 @@ export default async function ElektronischeZutrittsloesungenPage() {
         <Section id="produkte" labelledBy="produkte-titel">
           <SectionHeading
             id="produkte-titel"
-            nummer="01"
-            eyebrow={PROCESS_LABELS.direktkauf.label}
             title="Produkte mit Preisen"
             lead="Einzelne Teile mit Preis bestellen Sie direkt im Shop. Ein ganzes Projekt planen wir mit Ihnen. Dafür gibt es keinen Gesamtpreis vorab, sondern ein Angebot nach Ihrer Anfrage."
           />
-          <ul className="mt-8 border-t border-border">
+          {/* Produktkarten wie in den Artikellisten (Dokument 10, Abschnitt 4.2). */}
+          <ul className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
             {sichtbareProdukte.map((artikel) => (
-              <li key={artikel.id} className="border-b border-border">
-                <ArtikelKarte article={zuListenArtikel(artikel)} />
+              <li key={artikel.id}>
+                <ArtikelKachel article={zuListenArtikel(artikel)} />
               </li>
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <ButtonLink href={produkte.pfad} variant="outline" pfeil prefetch={false}>
+            <ButtonLink href={produkte.pfad} pfeil prefetch={false}>
               {produkte.artikel.length > sichtbareProdukte.length
                 ? `Alle ${produkte.artikel.length} Artikel ansehen`
                 : `Zur Kategorie ${produkte.kategorie.name}`}
@@ -424,19 +435,17 @@ export default async function ElektronischeZutrittsloesungenPage() {
       )}
 
       {/* Die elf Bausteine */}
-      <Section tone="muted" id="bausteine">
+      <Section tone="muted" id="bausteine" labelledBy="bausteine-titel">
         <SectionHeading
-          nummer={nr(1)}
-          eyebrow="Bausteine"
+          id="bausteine-titel"
           title="Elf Bausteine einer elektronischen Zutrittslösung"
           lead="Jeder Baustein löst eine Aufgabe. Zusammen ergeben sie die Lösung für Ihr Objekt."
           className="sm24-reveal"
         />
 
         {/* Haarlinien wie im Leistungsportfolio der Türtechnik; mobil eine Spalte */}
-        <ul className="mt-12 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
           {bausteine.map((block, index) => {
-            const Icon = block.icon;
             const sm = SPALTE_AB_SM[index] > 0;
             const lg = SPALTE_AB_LG[index] > 0;
             return (
@@ -454,18 +463,11 @@ export default async function ElektronischeZutrittsloesungenPage() {
                 )}
               >
                 <div className="flex h-full flex-col py-6 sm:p-8">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center text-area-strong">
-                      <Icon size={block.iconSize} />
-                    </span>
-                    <span className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-                      Baustein {index + 1}
-                    </span>
+                  <div className="flex items-start gap-3">
+                    <h3 className="text-title-sm font-semibold text-foreground">{block.title}</h3>
                     {block.id === 'rfid' && <InfoTip hint={MEDIA_HINT} />}
                     {block.id === 'sperren' && <InfoTip hint={ADMIN_HINT} />}
                   </div>
-
-                  <h3 className="mt-6 text-title-sm font-semibold text-foreground">{block.title}</h3>
                   <p className="mt-2 text-small text-foreground-muted">{block.body}</p>
 
                   <ul className="mt-4 space-y-2 text-small text-foreground-muted">
@@ -476,12 +478,11 @@ export default async function ElektronischeZutrittsloesungenPage() {
                       </li>
                     ))}
                   </ul>
-
                 </div>
               </li>
             );
           })}
-        </ul>
+        </ol>
 
         {/* Hinweis zu Baustein 10 unter der Liste: In der Zelle machte er sie mehr als
             doppelt so hoch wie ihre Nachbarin, auf dem Tablet blieb daneben eine Lücke. */}
@@ -507,12 +508,11 @@ export default async function ElektronischeZutrittsloesungenPage() {
       <BueroBeispiel nummer={nr(3)} fotos={fotos} />
 
       {/* Mechanisch oder elektronisch */}
-      <Section id="mechanisch-oder-elektronisch">
+      <Section id="mechanisch-oder-elektronisch" labelledBy="mechanisch-titel">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
-              nummer={nr(4)}
-              eyebrow="Entscheidungshilfe"
+              id="mechanisch-titel"
               title="Mechanisch, elektronisch oder beides"
               lead="Das hängt weniger vom Objekt ab als davon, wie oft sich ändert, wer hinein darf."
             />
@@ -525,13 +525,13 @@ export default async function ElektronischeZutrittsloesungenPage() {
               die richtige Lösung.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink href="/ratgeber/mechanisch-oder-elektronisch" variant="outline" pfeil>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <ButtonLink href="/ratgeber/mechanisch-oder-elektronisch" pfeil>
                 Zum Ratgeber
               </ButtonLink>
-              <ButtonLink href="/schliessanlagen" variant="outline">
+              <PfeilLink href="/schliessanlagen" variante="sektion">
                 Mechanische Schließanlagen
-              </ButtonLink>
+              </PfeilLink>
             </div>
           </div>
 
@@ -543,13 +543,13 @@ export default async function ElektronischeZutrittsloesungenPage() {
               </caption>
               <thead>
                 <tr className="border-b border-border-strong">
-                  <th scope="col" className="py-2.5 pr-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <th scope="col" className="py-2.5 pr-4 text-caption font-semibold text-foreground-muted">
                     Situation
                   </th>
-                  <th scope="col" className="py-2.5 pr-4 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <th scope="col" className="py-2.5 pr-4 text-caption font-semibold text-foreground-muted">
                     Mechanisch
                   </th>
-                  <th scope="col" className="py-2.5 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <th scope="col" className="py-2.5 text-caption font-semibold text-foreground-muted">
                     Elektronisch
                   </th>
                 </tr>
@@ -579,13 +579,13 @@ export default async function ElektronischeZutrittsloesungenPage() {
                 <div key={row.situation} className="border-b border-border py-5">
                   <dt className="text-title-sm font-semibold text-foreground">{row.situation}</dt>
                   <dd className="mt-3 text-small text-foreground-muted">
-                    <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+                    <span className="block text-caption font-semibold text-foreground-muted">
                       Mechanisch
                     </span>
                     {row.mechanisch}
                   </dd>
                   <dd className="mt-2 text-small text-foreground-muted">
-                    <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+                    <span className="block text-caption font-semibold text-foreground-muted">
                       Elektronisch
                     </span>
                     {row.elektronisch}
@@ -599,18 +599,17 @@ export default async function ElektronischeZutrittsloesungenPage() {
 
       {/* Ablauf */}
       {/* Gegenstück zu 02: Zeichnung links, Schritte als nummerierte Stückliste rechts */}
-      <Section tone="muted" tight>
+      <Section tone="muted" tight labelledBy="ablauf-titel">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
             <SectionHeading
-              nummer={nr(5)}
-              eyebrow="So läuft Ihr Auftrag ab"
+              id="ablauf-titel"
               title="Vom Bedarf zum Angebot"
               lead="Der Konfigurator stellt neun Fragen zu Ihrem Objekt. Sie können jederzeit unterbrechen. Ihre Angaben bleiben im Browser gespeichert; hochgeladene Dateien wählen Sie danach neu aus."
             />
 
             {/* Ablauf aus den Rubrikdaten (G-10, G-11) */}
-            {rubrik && <RubrikAblauf rubrik={rubrik} variante="liste" className="mt-7" />}
+            {rubrik && <RubrikAblauf rubrik={rubrik} className="mt-7" />}
 
             <div className="mt-7">
               <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil>
@@ -639,29 +638,25 @@ export default async function ElektronischeZutrittsloesungenPage() {
       </Section>
 
       {/* Fragen */}
-      <Section>
+      <Section labelledBy="faq-titel">
         <SectionHeading
-          nummer={nr(6)}
-          eyebrow="Häufige Fragen"
+          id="faq-titel"
           title="Häufige Fragen zu elektronischen Zutrittslösungen"
         />
         <Accordion items={faq} className="mt-8" />
       </Section>
 
       {/* Interne Verlinkung: Haarlinienliste, die ganze Zeile ist der Link */}
-      <Section tone="muted" tight>
-        <SectionHeading nummer={nr(7)} eyebrow="Weiterlesen" title="Passende Bereiche" />
+      <Section tone="muted" tight labelledBy="bereiche-titel">
+        <SectionHeading id="bereiche-titel" title="Passende Bereiche" />
 
         <ul className="mt-8 border-t border-border">
-          {passendeBereiche.map((link, index) => (
+          {passendeBereiche.map((link) => (
             <li key={link.href} className="border-b border-border">
               <Link
                 href={link.href}
                 className="group flex items-center gap-4 py-5 transition-colors duration-quick sm:gap-6 sm:py-6"
               >
-                <span className="hidden w-8 shrink-0 font-mono text-caption tabular-nums text-foreground-muted sm:block">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                     {link.label}
@@ -698,6 +693,8 @@ export default async function ElektronischeZutrittsloesungenPage() {
           </span>
         </p>
       </Section>
+
+      <AbschlussBand settings={settings} anfrage={{ href: `/${ROUTE}/konfigurator`, label: 'Kostenlos anfragen' }} />
     </>
   );
 }

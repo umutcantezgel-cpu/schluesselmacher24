@@ -76,13 +76,13 @@ describe('Übersicht /bks-pz-88', () => {
     expect(t).toContain(PZ88_NACHBESTELLUNG);
   });
 
-  it('zeigt den Unterschied mit beiden Beispielen, Schema und zwei großen Wegen', async () => {
+  it('zeigt den Unterschied mit beiden Beispielen und zwei gleich großen Wegkarten', async () => {
     const h = await html(Uebersicht);
     const t = await text(Uebersicht);
     expect(t).toContain('Die Bürotür öffnet nicht mit dem Kellerschlüssel.');
     expect(t).toContain('Haustür, Garage und Nebentür mit einem Schlüssel.');
-    expect(h).toContain('aria-label="Schema Einzelschließung');
-    expect(h).toContain('aria-label="Schema Sperrschließung');
+    expect(h).toMatch(/<h3[^>]*>Einzelschließung<\/h3>/);
+    expect(h).toMatch(/<h3[^>]*>Sperrschließung<\/h3>/);
     expect(h).toContain('href="/bks-pz-88/einzelschliessung"');
     expect(h).toContain('href="/bks-pz-88/sperrschliessung"');
     expect(t).toContain('Einzelschließung zusammenstellen');

@@ -13,13 +13,14 @@ import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Card, CardBody } from '@/components/ui/card';
 import { PageHeader } from '@/components/layout/page-header';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
-import { GlyphOrt } from '@/components/visual/glyphen/ort';
 import { PasstDazu } from '@/components/seo/passt-dazu';
 import { VERPACKUNG_HINWEIS } from '@/lib/versand/varianten';
 
@@ -142,6 +143,7 @@ export default async function SchluesselEinschickenPage() {
       />
 
       <PageHeader
+        bild={{ bildId: 'L18', ratio: '16/9' }}
         rubrik={rubrik}
         eyebrow="Schlüssel nach Vorlage"
         title={page?.headline ?? 'Schlüssel einschicken'}
@@ -150,26 +152,34 @@ export default async function SchluesselEinschickenPage() {
         bereich="schluessel-nach-vorlage"
         actions={
           <>
-            <ButtonLink href={ANMELDEN} size="lg" pfeil>
+            <ButtonLink href={ANMELDEN} size="lg" pfeil className="w-full sm:w-auto">
               Einsendung anmelden
             </ButtonLink>
-            <ButtonLink href="/schluessel-nach-vorlage/anfrage" size="lg" variant="outline">
+            <PfeilLink href="/schluessel-nach-vorlage/anfrage" variante="sektion">
               Schlüssel prüfen lassen
-            </ButtonLink>
+            </PfeilLink>
           </>
         }
       >
         {page?.intro && <p className="max-w-measure text-body text-foreground-muted">{page.intro}</p>}
       </PageHeader>
 
-      {/* 01 Ablauf aus den Rubrikdaten (G-10, G-11); die Anfrage mit Fotos steht gleichberechtigt daneben (FA-12) */}
+      {/* Nachweiskasten direkt unter dem Kopf (R13): Sicherungskarte als Berechtigungsnachweis */}
+      <div className="shell pt-8">
+        <div data-nachweis="">
+          <Alert tone="nachweis" title="Sicherungskarte als Nachweis">
+            Solche Schlüssel fertigen wir nur gegen die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen. Bei der
+            Anmeldung laden Sie deshalb ein Foto der Sicherungskarte hoch.
+          </Alert>
+        </div>
+      </div>
+
+      {/* Ablauf aus den Rubrikdaten (G-10, G-11); die Anfrage mit Fotos steht gleichberechtigt daneben (FA-12) */}
       <Section labelledBy="ablauf-titel">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <SectionHeading
               id="ablauf-titel"
-              nummer="01"
-              eyebrow="So läuft Ihr Auftrag ab"
               title="Von Ihrer Sendung zurück zu Ihnen"
               lead="Sie schicken aus ganz Deutschland und müssen nicht zu uns kommen. Die Rücksendung geht an eine Anschrift in Deutschland."
             />
@@ -193,16 +203,14 @@ export default async function SchluesselEinschickenPage() {
             <TutorialHinweisSeite verweise={tutorials} ort="schluessel-einschicken" className="mt-7" />
           </div>
 
-          {rubrik && <RubrikAblauf rubrik={rubrik} variante="liste" className="lg:col-span-7" />}
+          {rubrik && <RubrikAblauf rubrik={rubrik} className="lg:col-span-7" />}
         </div>
       </Section>
 
-      {/* 02 Versand: Varianten des Inhabers mit Haftung als Zahl und Kosten (A-050, R9) */}
+      {/* Versand: Varianten des Inhabers mit Haftung als Zahl und Kosten (A-050, R9) */}
       <Section tone="muted" labelledBy="versand-titel">
         <SectionHeading
           id="versand-titel"
-          nummer="02"
-          eyebrow="Versand"
           title="So schicken Sie den Schlüssel"
           lead={angebot.satz}
         />
@@ -225,20 +233,17 @@ export default async function SchluesselEinschickenPage() {
         <p className="mt-6 max-w-measure text-small text-foreground-subtle">{angebot.haftungHinweis}</p>
       </Section>
 
-      {/* 03 Wohin und was beiliegen soll */}
+      {/* Wohin und was beiliegen soll */}
       <Section labelledBy="wohin-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
               id="wohin-titel"
-              nummer="03"
-              eyebrow="Wohin"
               title="An unsere Werkstatt"
               lead="Die Anschrift steht auch auf Ihrem Begleitschein, zusammen mit Ihrer Vorgangsnummer."
             />
             {anschrift ? (
-              <address className="mt-6 flex items-start gap-3 rounded-lg border border-border bg-surface p-5 not-italic">
-                <GlyphOrt size={20} className="mt-0.5 shrink-0 text-area-strong" />
+              <address className="mt-6 rounded-karte border border-border bg-surface p-5 not-italic">
                 <span className="text-small leading-relaxed text-foreground">
                   <span className="block font-semibold">{anschrift.titel}</span>
                   {anschrift.zeilen.map((zeile) => (
@@ -271,9 +276,9 @@ export default async function SchluesselEinschickenPage() {
         </div>
       </Section>
 
-      {/* 04 Verpackung, Versand und Rücksendung */}
+      {/* Verpackung, Versand und Rücksendung */}
       <Section tone="muted" labelledBy="zurueck-titel">
-        <SectionHeading id="zurueck-titel" nummer="04" eyebrow="Rücksendung" title="Sicher hin und zurück" />
+        <SectionHeading id="zurueck-titel" title="Sicher hin und zurück" />
         <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-gutter">
           <Alert tone="legal" title="Versand mit Sendungsverfolgung">
             Wählen Sie einen Versand mit Sendungsverfolgung und einer Haftung, die zum Wert Ihres Schlüssels passt. Ein Schlüssel im
@@ -294,13 +299,14 @@ export default async function SchluesselEinschickenPage() {
         </p>
       </Section>
 
-      {/* 05 Fragen */}
+      {/* Fragen */}
       <Section labelledBy="fragen-titel">
-        <SectionHeading id="fragen-titel" nummer="05" eyebrow="Fragen" title="Häufige Fragen zur Einsendung" />
+        <SectionHeading id="fragen-titel" title="Häufige Fragen zur Einsendung" />
         <Accordion items={faq} className="mt-8" />
       </Section>
       {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
-      <PasstDazu pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} />
+      <PasstDazu tone="muted" pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} />
+      <AbschlussBand settings={settings} anfrage={{ href: ANMELDEN, label: 'Einsendung anmelden' }} />
     </>
   );
 }

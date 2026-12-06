@@ -6,7 +6,6 @@ import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
-import { AblaufGrafik } from '@/components/visual/generators/ablauf';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphTelefon } from '@/components/visual/glyphen/telefon';
@@ -27,10 +26,6 @@ const BAUSTEINE: Record<NonNullable<GewinnungAbschnitt['baustein']>, GewinnungPu
   leistungen: PARTNER_LEISTUNGEN,
   qualitaet: PARTNER_QUALITAET,
 };
-
-function nummer(index: number): string {
-  return String(index + 1).padStart(2, '0');
-}
 
 /** Stückliste mit Haarlinien: Titel und Erklärung je Punkt. */
 export function PunktListe({ punkte }: { punkte: GewinnungPunkt[] }) {
@@ -91,7 +86,7 @@ function AbschnittInhalt({ abschnitt }: { abschnitt: GewinnungAbschnitt }) {
 
 /**
  * Gemeinsame Vorlage der Partnerseiten unter /partner-werden (FA-08-03 bis FA-08-08): Kopf mit
- * Klarstellung „nur Fahrzeugschlüssel“, optional der Ablauf mit Grafik, die eigenen Abschnitte,
+ * Klarstellung „nur Fahrzeugschlüssel“, optional der Ablauf als Schrittpillen, die eigenen Abschnitte,
  * Verweise auf die übrigen Partnerseiten und ein nächster Schritt mit Telefon. Inhalte aus
  * `src/lib/partner/gewinnung.ts`.
  */
@@ -112,7 +107,9 @@ export function GewinnungSeite({
   const telefonHref = telefonLink(telefon);
   const weitere = weitereGepflegt ?? weitereGewinnungSeiten(seite.slug);
   const versatz = seite.ablauf ? 1 : 0;
-  const ablaufTitel = seite.ablauf ? `Ablauf eines Partnerauftrags: ${seite.ablauf.stationen.join(', ')}` : '';
+  // Abschnitte wechseln ab Standard, der Abschluss steht immer auf der Gegenfläche zum letzten Abschnitt.
+  const tonVon = (index: number): 'muted' | 'default' => ((index + versatz) % 2 === 1 ? 'muted' : 'default');
+  const weiterTone = tonVon(seite.abschnitte.length - 1) === 'muted' ? 'default' : 'muted';
 
   return (
     <>
@@ -143,32 +140,13 @@ export function GewinnungSeite({
 
       {seite.ablauf && (
         <Section labelledBy={`${seite.slug}-ablauf-titel`}>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                id={`${seite.slug}-ablauf-titel`}
-                nummer="01"
-                eyebrow={seite.ablauf.augenbraue}
-                title={seite.ablauf.ueberschrift}
-                lead={seite.ablauf.einleitung}
-              />
-              <div className="mt-8 rounded-lg bg-area-soft/40 p-4 sm:p-6">
-                <AblaufGrafik
-                  params={{ schritte: seite.ablauf.stationen.join('|'), format: 'schmal' }}
-                  title={ablaufTitel}
-                  className="sm:hidden"
-                />
-                <AblaufGrafik
-                  params={{ schritte: seite.ablauf.stationen.join('|') }}
-                  title={ablaufTitel}
-                  className="hidden sm:block"
-                />
-              </div>
-            </div>
-            <RubrikAblauf
-              rubrik={{ id: `partner-${seite.slug}`, ablauf: seite.ablauf.schritte }}
-              className="lg:col-span-7"
-            />
+          <SectionHeading
+            id={`${seite.slug}-ablauf-titel`}
+            title={seite.ablauf.ueberschrift}
+            lead={seite.ablauf.einleitung}
+          />
+          <div className="mt-8">
+            <RubrikAblauf rubrik={{ id: `partner-${seite.slug}`, ablauf: seite.ablauf.schritte }} />
           </div>
         </Section>
       )}
@@ -177,15 +155,13 @@ export function GewinnungSeite({
         <Section
           key={abschnitt.id}
           id={abschnitt.id}
-          tone={(index + versatz) % 2 === 1 ? 'muted' : 'default'}
+          tone={tonVon(index)}
           labelledBy={`${abschnitt.id}-titel`}
         >
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
             <div className="lg:col-span-5">
               <SectionHeading
                 id={`${abschnitt.id}-titel`}
-                nummer={nummer(index + versatz)}
-                eyebrow={abschnitt.augenbraue}
                 title={abschnitt.ueberschrift}
                 lead={abschnitt.einleitung}
               />
@@ -198,12 +174,11 @@ export function GewinnungSeite({
         </Section>
       ))}
 
-      <Section tone="sunken" labelledBy={`${seite.slug}-weiter-titel`}>
+      <Section tone={weiterTone} labelledBy={`${seite.slug}-weiter-titel`}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
               id={`${seite.slug}-weiter-titel`}
-              eyebrow="Nächster Schritt"
               title={seite.naechsterSchritt.ueberschrift}
               lead={seite.naechsterSchritt.text}
             />
@@ -230,19 +205,19 @@ export function GewinnungSeite({
                   {telefonHref ? (
                     <a
                       href={telefonHref}
-                      className="inline-flex min-h-touch items-center font-mono font-semibold tabular-nums text-foreground hover:text-accent hover:underline"
+                      className="inline-flex min-h-touch items-center font-semibold tabular-nums text-foreground hover:text-accent hover:underline"
                     >
                       {telefon}
                     </a>
                   ) : (
-                    <span className="font-mono tabular-nums text-foreground">{telefon}</span>
+                    <span className="tabular-nums text-foreground">{telefon}</span>
                   )}
                 </span>
               </p>
             )}
           </div>
           <nav aria-label="Weitere Seiten für Partner" className="lg:col-span-7">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Weitere Seiten für Partner</p>
+            <p className="text-caption font-semibold text-foreground-muted">Weitere Seiten für Partner</p>
             <ul className="mt-3 border-t border-border">
               <li className="border-b border-border">
                 <GewinnungLink href={PARTNER_HAUPTSEITE} label="Partner werden und bewerben" text="Der ganze Weg von der Bewerbung bis zur Freischaltung." />

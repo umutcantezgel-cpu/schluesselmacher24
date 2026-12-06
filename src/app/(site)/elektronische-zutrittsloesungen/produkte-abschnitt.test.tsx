@@ -25,6 +25,7 @@ vi.mock('@/lib/data', async () => {
     getRubrik: async () => null,
     getPageContent: async () => null,
     getHersteller: async () => defaults.hersteller(),
+    getSettings: async () => defaults.settings(),
     getKategorien: async () => defaults.kategorien(),
     getCollection: async () => artikel,
     getSystemerklaerungen: async () => defaults.systemerklaerungen(),

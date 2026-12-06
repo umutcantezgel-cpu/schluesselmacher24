@@ -7,8 +7,8 @@ import { standort } from '@/lib/rechtliches/firma';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { Alert } from '@/components/ui/alert';
-import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
 import { GlyphOrt } from '@/components/visual/glyphen/ort';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
@@ -43,10 +43,15 @@ export default async function StandortePage() {
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [{ href: '/standorte', label: 'Einsatzgebiete' }];
 
+  // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
+  const kopfFoto = mitFoto({ stelle: 'standorte-kopf', motif: 'Einsatzgebiete: Anfrage, Termin und Einsatz vor Ort', ratio: '16/9' }, fotos).bild;
+
   return (
     <>
       <SeitenDaten pfad="/standorte" name={cities.length > 0 ? 'Vor Ort und deutschlandweit' : 'Werkstatt und Versand'} crumbs={crumbs} />
       <PageHeader
+        art="themenwelt"
+        bild={{ foto: kopfFoto }}
         eyebrow="Einsatzgebiete"
         title={cities.length > 0 ? 'Vor Ort und deutschlandweit' : 'Werkstatt und Versand'}
         lead={
@@ -55,22 +60,9 @@ export default async function StandortePage() {
             : 'Schlüssel nach Code und gleichschließende Zylinder versenden wir innerhalb Deutschlands. Vor-Ort-Leistungen stimmen wir im Einzelfall mit Ihnen ab.'
         }
         crumbs={crumbs}
-        visual={
-          <KopfBildstelle
-            slot={mitFoto(
-              {
-                stelle: 'standorte-kopf',
-                motif: 'Einsatzgebiete: Anfrage, Termin und Einsatz vor Ort',
-                ratio: '16/9',
-                visual: { generator: 'schluessel', params: { typ: 'zylinder' } },
-              },
-              fotos,
-            )}
-          />
-        }
       />
 
-      <Section>
+      <Section labelledBy={cities.length > 0 ? 'regionen-titel' : undefined}>
         {werkstatt && (
           <p className="mb-10 flex max-w-measure items-start gap-3 text-body text-foreground-muted">
             <GlyphOrt size={20} className="mt-1 shrink-0 text-accent" />
@@ -84,8 +76,7 @@ export default async function StandortePage() {
         {cities.length > 0 && (
           <>
             <SectionHeading
-              nummer="01"
-              eyebrow="Vor-Ort-Gebiete"
+              id="regionen-titel"
               title="Regionen"
               lead="Jeder Ort hat eigene Angaben zu Werkstatt, Anreise und angebotenen Leistungen."
             />
@@ -143,6 +134,8 @@ export default async function StandortePage() {
           <Quellenvermerk />
         </div>
       </Section>
+
+      <AbschlussBand settings={settings} anfrage={{ href: '/service-und-termin/anfrage', label: 'Allgemeine Anfrage' }} />
     </>
   );
 }

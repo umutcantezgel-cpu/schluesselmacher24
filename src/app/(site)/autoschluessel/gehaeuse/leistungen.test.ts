@@ -31,11 +31,13 @@ describe('Gehäuse-Leistungen', () => {
     }
   });
 
-  it('ein Ablauf auf der Seite: die Leistungen verweisen auf Abschnitt 01 und schicken erst nach der Rückmeldung (R13)', () => {
-    expect(LEISTUNGEN_ABLAUF_VERWEIS).toMatch(/unter 01/);
+  it('ein Ablauf auf der Seite: die Leistungen verweisen auf seinen Titel und schicken erst nach der Rückmeldung (R13)', () => {
+    // Abschnitte tragen keine Nummern mehr (Fusionslauf): der Verweis nennt den Titel, den die Seite wirklich zeigt.
+    const titel = LEISTUNGEN_ABLAUF_VERWEIS.match(/oben unter „([^“]+)“/)?.[1];
+    expect(titel).toBe('Vom Fahrzeug bis zum Preis');
     expect(LEISTUNGEN_ABLAUF_VERWEIS).toMatch(/erst nach unserer Rückmeldung/);
     const seite = readFileSync(path.join(__dirname, 'page.tsx'), 'utf8');
-    expect(seite).toMatch(/<RubrikAblaufAbschnitt[\s\S]*?nummer="01"/);
+    expect(seite).toMatch(new RegExp(`<RubrikAblaufAbschnitt[\\s\\S]*?titel="${titel}"`));
     expect(seite).not.toContain('GEHAEUSE_ABLAUF');
     // Der Vorspann nennt den Preis nach den Fotos, nicht erst nach dem Einschicken.
     expect(seite).toContain('wenn wir die Fotos Ihres Schlüssels gesehen haben');
@@ -56,7 +58,9 @@ describe('Gehäuse-Leistungen', () => {
     // Die ausgeschriebene Adresse der Seite ist dieselbe wie an der einen Stelle `ANFRAGE_PFAD`.
     expect(seite.match(/const ANFRAGE = '([^']+)';/)?.[1]).toBe(ANFRAGE_PFAD);
     expect(anfrageAdresse()).toBe(ANFRAGE_PFAD);
-    expect(seite.match(/<ButtonLink href=\{ANFRAGE\}[^>]*>\s*Anfrage stellen/g)?.length).toBeGreaterThanOrEqual(2);
+    // Hauptknopf im Kopf und Textlink am Ablauf: beide ohne Parameter (Knopf oder Pfeil-Link nach Dokument 07).
+    expect(seite.match(/<ButtonLink href=\{ANFRAGE\}[^>]*>\s*Anfrage stellen/g)?.length).toBeGreaterThanOrEqual(1);
+    expect(seite.match(/<(?:ButtonLink|PfeilLink) href=\{ANFRAGE\}[^>]*>\s*Anfrage stellen/g)?.length).toBeGreaterThanOrEqual(2);
     expect(LEISTUNGEN_ABLAUF_VERWEIS).not.toMatch(/Schreiben Sie in der Anfrage/);
   });
 });

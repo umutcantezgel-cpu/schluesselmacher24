@@ -24,6 +24,8 @@ vi.mock('@/lib/data', async () => {
     getCodeLines: async () => defaults.codeLines(),
     getHersteller: async () => defaults.hersteller(),
     getTutorialsFuer: async () => [],
+    // Abschlussband am Seitenende (Fusionslauf, Dokument 09): Erreichbarkeit aus den Einstellungen.
+    getSettings: async () => defaults.settings(),
   };
 });
 

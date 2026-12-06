@@ -54,7 +54,7 @@ export const GEHAEUSE_LEISTUNGEN: readonly GehaeuseLeistung[] = [
  * Leistung mit `?leistung=`); der frühere Behelfssatz „Schreiben Sie in der Anfrage, …“ ist entfallen.
  */
 export const LEISTUNGEN_ABLAUF_VERWEIS =
-  'Wie es abläuft, steht oben unter 01. Ihren Schlüssel schicken Sie erst nach unserer Rückmeldung.';
+  'Wie es abläuft, steht oben unter „Vom Fahrzeug bis zum Preis“. Ihren Schlüssel schicken Sie erst nach unserer Rückmeldung.';
 
 /**
  * Empfohlene Versandart für einen Schlüssel mit Elektronik: die erste aktive Variante, die der Betrieb für

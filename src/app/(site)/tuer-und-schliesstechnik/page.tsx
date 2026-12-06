@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ComponentType } from 'react';
 
-import { getBildstellen, getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { getBildstellen, getPageContent, getRubrik, getServicePages, getSettings } from '@/lib/data';
 import { mitFoto } from '@/components/ui/bildstelle';
-import { seoAdresse } from '@/lib/seo/kanonisch';
 import { getNachweise } from '@/lib/data/nachweise';
 import { getRichtwerte } from '@/lib/data/richtwerte';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
-import { SpaetVorladen } from '@/lib/spaet-vorladen';
-import { cn } from '@/lib/cn';
 import type { AreaKey } from '@/lib/types';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
-import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
-import { TUER_SCHUTZ_AUSSCHNITT } from '@/components/visual/generators/tuer-schutz';
+import { Bildkarte } from '@/components/ui/bildkarte';
+import { Wischleiste } from '@/components/ui/wischleiste';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -22,20 +20,10 @@ import { TuerAbsicherungRechner } from '@/components/calculator/tuer-absicherung
 import { NachweiseListe } from '@/components/vertrauen/nachweise-liste';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { AreaScope } from '@/components/visual/area-scope';
-import { BereichIcon } from '@/components/visual/bereich-icon';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { IconEinsteckschloss } from '@/components/visual/icons/einsteckschloss';
-import { IconMehrfachverriegelung } from '@/components/visual/icons/mehrfachverriegelung';
-import { IconMontage } from '@/components/visual/icons/montage';
-import { IconPanikFluchttuer } from '@/components/visual/icons/panik-fluchttuer';
-import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
-import { IconReparaturAustausch } from '@/components/visual/icons/reparatur-austausch';
-import { IconSchutzbeschlag } from '@/components/visual/icons/schutzbeschlag';
-import { IconTechnischeBeratung } from '@/components/visual/icons/technische-beratung';
-import { IconTuerschliesser } from '@/components/visual/icons/tuerschliesser';
-import { IconTuerzusatzschloss } from '@/components/visual/icons/tuerzusatzschloss';
 import { PasstDazu } from '@/components/seo/passt-dazu';
+import { SpaetVorladen } from '@/lib/spaet-vorladen';
 
 const ROUTE = 'tuer-und-schliesstechnik';
 
@@ -51,18 +39,18 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Fach-Icon je Leistung — rein dekorativ, die Inhalte kommen aus der Datenschicht. */
-const SERVICE_ICONS: Record<string, ComponentType<{ size?: number; className?: string }>> = {
-  'profilzylinder-und-spezialzylinder': IconProfilzylinder,
-  einsteckschloesser: IconEinsteckschloss,
-  mehrfachverriegelungen: IconMehrfachverriegelung,
-  schutzbeschlaege: IconSchutzbeschlag,
-  tuerzusatzschloesser: IconTuerzusatzschloss,
-  tuerschliesser: IconTuerschliesser,
-  'panik-und-fluchttuertechnik': IconPanikFluchttuer,
-  'reparatur-und-austausch': IconReparaturAustausch,
-  'technische-beratung': IconTechnischeBeratung,
-  'montage-und-anpassung': IconMontage,
+/** Bildstelle je Leistung für die Kachel (Kennung aus der Bildstellenliste). */
+const KACHELBILD: Record<string, string> = {
+  'profilzylinder-und-spezialzylinder': 'L30',
+  einsteckschloesser: 'L31',
+  mehrfachverriegelungen: 'L32',
+  schutzbeschlaege: 'L33',
+  tuerzusatzschloesser: 'L34',
+  tuerschliesser: 'L35',
+  'panik-und-fluchttuertechnik': 'L36',
+  'reparatur-und-austausch': 'L37',
+  'technische-beratung': 'L38',
+  'montage-und-anpassung': 'L39',
 };
 
 /** Angrenzende Bereiche — die Hauptnavigation bleibt davon unberührt. `area` färbt die Zeile in der Bereichsfarbe. */
@@ -93,18 +81,6 @@ const RELATED_AREAS: { area: AreaKey; href: string; label: string; body: string 
   },
 ];
 
-/** Marke im Fließtext: die Nummer des Bauteils in der Kopfzeichnung (`tuer-schutz`). */
-function Marke({ nummer }: { nummer: number }) {
-  return (
-    <span
-      aria-hidden
-      className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-area-strong align-middle font-mono text-caption font-semibold tabular-nums text-surface"
-    >
-      {nummer}
-    </span>
-  );
-}
-
 const EXPERT_FAQ = [
   {
     question: 'Wann reicht ein neuer Zylinder und wann muss mehr an der Tür erneuert werden?',
@@ -134,14 +110,24 @@ const EXPERT_FAQ = [
 ];
 
 export default async function TuerUndSchliesstechnikPage() {
-  const [page, services, richtwerte, nachweise, rubrik, fotos] = await Promise.all([
+  const [page, services, richtwerte, nachweise, rubrik, settings, fotos] = await Promise.all([
     getPageContent(ROUTE),
     getServicePages(ROUTE),
     getRichtwerte(),
     getNachweise(),
     getRubrik('tuer-und-schliesstechnik'),
+    getSettings(),
     getBildstellen(),
   ]);
+  // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle geht dem Bild der Hero-Familie (DE-H5) vor.
+  const kopfFoto = mitFoto(
+    {
+      stelle: 'tuer-schliesstechnik-kopf',
+      motif: 'Werkstattfoto: Detailaufnahme einer massiven Mehrfachverriegelung im Querschnitt, Schwenkriegel greift in Schließblech',
+      ratio: '4/3',
+    },
+    fotos,
+  ).bild;
 
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
 
@@ -164,31 +150,22 @@ export default async function TuerUndSchliesstechnikPage() {
       />
 
       <PageHeader
+        art="themenwelt"
+        bild={{ bildId: 'DE-H5', foto: kopfFoto }}
         eyebrow="Leistungsbereich"
         title={page?.headline ?? 'Tür- und Schließtechnik'}
         lead={kurztext}
         crumbs={[{ href: `/${ROUTE}`, label: 'Tür- und Schließtechnik' }]}
         bereich={ROUTE}
-        /* Blickfang im Kopf (E4-L-23): die nummerierte Tür, auf Papier ohne Rahmen. */
-        visual={
-          <KopfBildstelle
-            slot={mitFoto(
-              {
-                stelle: 'tuer-schliesstechnik-kopf',
-                motif: 'Werkstattfoto: Detailaufnahme einer massiven Mehrfachverriegelung im Querschnitt, Schwenkriegel greift in Schließblech',
-                ratio: '4/3',
-                note: 'Hochauflösendes Detailfoto zur Verdeutlichung der mechanischen Präzision.',
-                visual: { generator: 'tuer-schutz', params: {} },
-              },
-              fotos,
-            )}
-            ausschnitt={TUER_SCHUTZ_AUSSCHNITT}
-            frei
-          />
-        }
         actions={
           <>
-            <ButtonLink href={`/service-und-termin/anfrage?thema=${ROUTE}`} prefetch={false} size="lg" pfeil>
+            <ButtonLink
+              href={`/service-und-termin/anfrage?thema=${ROUTE}`}
+              prefetch={false}
+              size="lg"
+              pfeil
+              className="w-full sm:w-auto"
+            >
               Anfrage starten
             </ButtonLink>
             {/* Ziel des Kopfknopfs erst nach der Fräsbahn vorladen (D-044) */}
@@ -197,13 +174,12 @@ export default async function TuerUndSchliesstechnikPage() {
         }
       />
 
-      {/* Tiefgreifende Fachliche Einführung. Mobil in dieser Reihenfolge: Überschrift 01, Rechner, Text, Liste, Schriftfeld. */}
-      <Section tight>
+      {/* Tiefgreifende Fachliche Einführung. Mobil in dieser Reihenfolge: Überschrift, Rechner, Text, Liste, Schriftfeld. */}
+      <Section tight labelledBy="grundlagen-titel">
         {/* Ab lg: Überschrift und Text links, der hohe Rechner rechts über beide Zeilen – ohne Leerfläche links. */}
         <div className="grid gap-12 lg:grid-cols-12 lg:grid-rows-kopf lg:items-start lg:gap-x-gutter lg:gap-y-8">
           <SectionHeading
-            nummer="01"
-            eyebrow="Grundlagen"
+            id="grundlagen-titel"
             title="Eine Tür ist so sicher wie ihr schwächstes Teil"
             lead="Zylinder, Schloss, Beschlag und Schließblech arbeiten zusammen. Deshalb sehen wir uns die ganze Tür an und nicht nur ein Teil."
             className="lg:col-span-7 lg:row-start-1"
@@ -225,10 +201,10 @@ export default async function TuerUndSchliesstechnikPage() {
 
               <h3 className="mt-8 mb-4 text-title font-bold text-foreground tracking-tight">Vier Teile, die zusammenarbeiten</h3>
               <p>
-                Der <strong>Profilzylinder</strong><Marke nummer={3} /> erkennt den richtigen Schlüssel.
+                Der <strong>Profilzylinder</strong> erkennt den richtigen Schlüssel.
                 Das <strong>Einsteckschloss</strong> macht aus der Drehung des Schlüssels das Ver- und Entriegeln.
-                Der <strong>Schutzbeschlag</strong><Marke nummer={2} /> schützt den Zylinder vor Ziehen und Abbrechen.
-                Das <strong>Schließblech</strong><Marke nummer={4} /> im Rahmen nimmt den Riegel auf und leitet die Kraft in die Wand.
+                Der <strong>Schutzbeschlag</strong> schützt den Zylinder vor Ziehen und Abbrechen.
+                Das <strong>Schließblech</strong> im Rahmen nimmt den Riegel auf und leitet die Kraft in die Wand.
               </p>
             </div>
 
@@ -240,7 +216,7 @@ export default async function TuerUndSchliesstechnikPage() {
                 { title: 'Mehrfachverriegelung', desc: 'Die Tür schließt an mehreren Punkten über ihre ganze Höhe. Das macht das Aufhebeln deutlich schwerer.' }
               ].map((item, idx) => (
                 <li key={idx} className="flex gap-4 border-b border-border py-6">
-                  <GlyphHakenKreis size={22} className="mt-0.5 shrink-0 text-area-strong" />
+                  <GlyphHakenKreis size={22} className="mt-0.5 shrink-0 text-accent" />
                   <div className="min-w-0">
                     <strong className="block text-title-sm font-semibold text-foreground">{item.title}</strong>
                     <span className="mt-1 block max-w-measure text-small text-foreground-muted">{item.desc}</span>
@@ -263,7 +239,7 @@ export default async function TuerUndSchliesstechnikPage() {
 
             {/* Schriftfeld: der Ablauf in diesem Bereich wie eine Zeile der Bemaßung; das Ziel führt zum Rechner. */}
             <dl className="border-t border-border py-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-gutter">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 So läuft Ihr Auftrag ab
               </dt>
               <dd className="mt-1">
@@ -292,68 +268,36 @@ export default async function TuerUndSchliesstechnikPage() {
         </div>
       </Section>
 
-      {/* Leistungsportfolio: Haarlinien wie der Schnelleinstieg der Startseite */}
-      <Section tone="muted">
+      {/* Leistungsportfolio: Kacheln mit Bild, in einer Wischleiste */}
+      <Section tone="muted" labelledBy="leistungen-titel">
         <SectionHeading
-          nummer="02"
-          eyebrow="Leistungen"
+          id="leistungen-titel"
           title="Unsere Leistungen an der Tür"
           lead="Hier finden Sie unsere Leistungen an der Tür, vom Zylinder bis zum Türschließer. Jede Leistung hat eine eigene Seite."
         />
 
-        {/* Zweispaltige Haarlinienliste ab lg: zehn Leistungen ergeben fünf volle Zeilen ohne Waise.
-            Mobil: Icon, Titel, Pfeil; die Beschreibung erscheint ab 640 px. Die ganze Zeile ist der Link. */}
-        <ul className="mt-12 grid border-t border-border lg:grid-cols-2">
-          {services.map((service, index) => {
-            const Icon = SERVICE_ICONS[service.slug];
-            return (
-              <li
-                key={service.id}
-                className={cn('border-b border-border', index % 2 === 1 && 'lg:border-l')}
-              >
-                <Link
-                  href={`/tuer-und-schliesstechnik/${service.slug}`}
-                  className={cn(
-                    'group flex min-h-touch-lg items-center gap-4 py-5 transition-colors duration-quick sm:gap-6 sm:py-6',
-                    index % 2 === 1 ? 'lg:pl-gutter' : 'lg:pr-gutter',
-                  )}
-                >
-                  {Icon ? (
-                    <Icon size={24} className="shrink-0 text-area-strong sm:h-8 sm:w-8" />
-                  ) : (
-                    <BereichIcon area={ROUTE} size={24} className="shrink-0 text-area-strong sm:h-8 sm:w-8" />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-area-strong">
-                      {service.title}
-                    </span>
-                    <span className="mt-1 hidden max-w-measure text-small text-foreground-muted sm:block">
-                      {service.summary}
-                    </span>
-                  </span>
-                  <GlyphPfeilRechts
-                    size={18}
-                    className="shrink-0 text-foreground-muted transition-transform duration-quick group-hover:translate-x-1"
-                  />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <Wischleiste labelledBy="leistungen-titel" spalten={3} className="mt-12">
+          {services.map((service) => (
+            <Bildkarte
+              key={service.id}
+              variante="klein"
+              titel={service.title}
+              href={`/tuer-und-schliesstechnik/${service.slug}`}
+              text={service.summary}
+              bildId={KACHELBILD[service.slug]}
+              format="4/3"
+              sizes="(min-width: 1024px) 387px, 293px"
+            />
+          ))}
+        </Wischleiste>
       </Section>
 
       {/* Normen und Brandschutz: Warnung auf Papier mit Leiste links (KERN K-006), nicht als dunkle Fläche */}
-      <Section tone="sunken" tight>
+      <Section tight labelledBy="normen-titel">
         <div className="grid lg:grid-cols-12 lg:gap-gutter">
-          <div className="rounded-md border border-l-2 border-border border-l-warning bg-surface p-6 md:p-8 lg:col-span-8">
-            <div className="flex items-center gap-3">
-              <IconPanikFluchttuer size={40} className="shrink-0 text-area-strong" />
-              <p className="eyebrow">
-                <span className="tabular-nums text-foreground-muted">03</span>
-                Normen und Brandschutz
-              </p>
-            </div>
-            <h2 className="mt-3 text-headline font-bold text-foreground">Fluchttüren und Brandschutztüren</h2>
+          <div className="rounded-karte border border-l-2 border-border border-l-warning bg-surface p-6 md:p-8 lg:col-span-8">
+            <p className="text-caption font-semibold text-foreground-muted">Normen und Brandschutz</p>
+            <h2 id="normen-titel" className="mt-2 text-headline font-bold text-foreground">Fluchttüren und Brandschutztüren</h2>
             <div className="prose-sm24 mt-6">
               <p>
                 An Brand-, Rauchschutz- und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Wird dort etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen. Im Schadensfall kann das zu Fragen der Haftung führen.
@@ -376,10 +320,9 @@ export default async function TuerUndSchliesstechnikPage() {
       </Section>
 
       {/* FAQ Sektion */}
-      <Section id="fachwissen">
+      <Section id="fachwissen" tone="muted" labelledBy="faq-titel">
         <SectionHeading
-          nummer="04"
-          eyebrow="Fragen und Antworten"
+          id="faq-titel"
           title="Häufige Fragen zur Türtechnik"
           lead="Kurze Antworten zu Zylindern, Schlössern, elektronischer Nachrüstung und Pflege."
           className="max-w-3xl"
@@ -389,20 +332,19 @@ export default async function TuerUndSchliesstechnikPage() {
         </div>
       </Section>
 
-      {/* Angrenzende Bereiche: nummerierte Bereichsliste mit Fach-Icon je Bereich; die ganze Zeile ist der Link, der Pfeil steht auf Titelhöhe. */}
-      <Section tone="muted" tight>
+      {/* Angrenzende Bereiche: Liste mit Haarlinien; die ganze Zeile ist der Link. */}
+      <Section tight labelledBy="angrenzend-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading
-            nummer="05"
-            eyebrow="Angrenzende Bereiche"
+            id="angrenzend-titel"
             title="Wenn es um mehr als eine Tür geht"
             lead="Oft beginnt es mit einer Tür. Diese Bereiche schließen daran an."
             className="lg:col-span-5"
           />
 
-          {/* Mobil eine Leiste mit Anschnitt; ab md eine Liste mit Haarlinien über die volle Breite; ab lg 5/7 neben der Überschrift (Muster H08 05). */}
+          {/* Mobil eine Leiste mit Anschnitt; ab md eine Liste mit Haarlinien über die volle Breite; ab lg 5/7 neben der Überschrift. */}
           <ol className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:block md:overflow-visible md:border-t md:border-border md:px-0 md:pb-0 md:scroll-px-0 lg:col-span-7">
-            {RELATED_AREAS.map((item, index) => (
+            {RELATED_AREAS.map((item) => (
               <li
                 key={item.href}
                 className="shrink-0 basis-3/4 snap-start md:basis-auto md:border-b md:border-border"
@@ -410,17 +352,10 @@ export default async function TuerUndSchliesstechnikPage() {
                 <AreaScope area={item.area}>
                   <Link
                     href={item.href}
-                    className="group flex h-full flex-wrap items-center gap-x-3 gap-y-4 rounded-lg border border-border bg-surface p-6 transition-colors duration-quick ease-standard hover:border-area md:flex-nowrap md:items-start md:gap-6 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-5"
+                    className="group flex h-full flex-wrap items-center gap-x-3 gap-y-4 rounded-karte border border-border bg-surface p-6 transition-colors duration-quick ease-standard hover:border-area md:flex-nowrap md:items-start md:gap-6 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-5"
                   >
-                    <span
-                      aria-hidden
-                      className="font-mono text-caption tabular-nums text-foreground-muted md:w-8 md:shrink-0 md:pt-1"
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <BereichIcon area={item.area} size={32} className="shrink-0 text-area-strong md:-mt-1" />
                     <span className="order-last basis-full md:order-none md:min-w-0 md:flex-1 md:basis-auto">
-                      <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-area-strong">
+                      <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
                         {item.label}
                       </span>
                       <span className="mt-1 block max-w-measure text-small leading-relaxed text-foreground-muted">
@@ -429,7 +364,7 @@ export default async function TuerUndSchliesstechnikPage() {
                     </span>
                     <GlyphPfeilRechts
                       size={18}
-                      className="ml-auto shrink-0 text-foreground-muted transition-transform duration-quick ease-standard group-hover:text-area-strong group-focus-visible:text-area-strong zeiger:group-hover:translate-x-1 md:ml-0 md:mt-1"
+                      className="ml-auto shrink-0 text-foreground-muted transition-transform duration-quick ease-standard group-hover:text-accent group-focus-visible:text-accent zeiger:group-hover:translate-x-1 md:ml-0 md:mt-1"
                     />
                   </Link>
                 </AreaScope>
@@ -440,6 +375,11 @@ export default async function TuerUndSchliesstechnikPage() {
       </Section>
       {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
       <PasstDazu pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} />
+
+      <AbschlussBand
+        settings={settings}
+        anfrage={{ href: `/service-und-termin/anfrage?thema=${ROUTE}`, label: 'Anfrage starten' }}
+      />
     </>
   );
 }

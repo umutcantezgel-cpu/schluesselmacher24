@@ -1,15 +1,9 @@
-import type { ComponentType } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getPageContent, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { gepflegteGewinnungSeiten } from '@/components/partner/gewinnung-daten';
-import type { IconProps } from '@/components/visual/icons/icon-base';
-import { IconNachweis } from '@/components/visual/icons/nachweis';
-import { IconPruefung } from '@/components/visual/icons/pruefung';
-import { IconWerkstatt } from '@/components/visual/icons/werkstatt';
-import { IconZahlung } from '@/components/visual/icons/zahlung';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { Alert } from '@/components/ui/alert';
@@ -17,6 +11,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { GewinnungLink, PunktListe } from '@/components/partner/gewinnung-seite';
 import {
   HAUPTSEITE_ZAHLWEG,
@@ -46,23 +41,21 @@ export async function generateMetadata(): Promise<Metadata> {
  * Schritte 03 und 04 hängen vom Zahlweg ab und kommen aus `gewinnung.ts`, damit Hauptseite und
  * Partnerseiten denselben Zahlweg nennen (G9).
  */
-const ABLAUF: Array<{ icon: ComponentType<IconProps>; title: string; body: string }> = [
+const ABLAUF: Array<{ title: string; body: string }> = [
   {
-    icon: IconPruefung,
     title: 'Wir prüfen die Anfrage',
     body:
       'Kundinnen und Kunden stellen ihre Anfrage bei uns. Wir prüfen sie fachlich und klären, was gebraucht '
       + 'wird, zum Beispiel Fahrzeug, Schlüsselart und Berechtigung.',
   },
   {
-    icon: IconWerkstatt,
     title: 'Ihr Betrieb übernimmt nach Abstimmung',
     body:
       'Passt die Anfrage zu Ihrem Einsatzgebiet und Ihren Leistungen, fragen wir Sie an. Sie übernehmen den '
       + 'Auftrag erst nach Abstimmung mit uns.',
   },
-  { icon: IconZahlung, title: HAUPTSEITE_ZAHLWEG[0].titel, body: HAUPTSEITE_ZAHLWEG[0].text },
-  { icon: IconNachweis, title: HAUPTSEITE_ZAHLWEG[1].titel, body: HAUPTSEITE_ZAHLWEG[1].text },
+  { title: HAUPTSEITE_ZAHLWEG[0].titel, body: HAUPTSEITE_ZAHLWEG[0].text },
+  { title: HAUPTSEITE_ZAHLWEG[1].titel, body: HAUPTSEITE_ZAHLWEG[1].text },
 ];
 
 /* Was vor einer Freischaltung geprüft und vereinbart wird (Erg. Leitfaden §7). */
@@ -75,7 +68,11 @@ const PRUEFUNG = [
 ];
 
 export default async function PartnerWerdenPage() {
-  const [page, partnerSeiten] = await Promise.all([getPageContent(ROUTE), gepflegteGewinnungSeiten()]);
+  const [page, partnerSeiten, settings] = await Promise.all([
+    getPageContent(ROUTE),
+    gepflegteGewinnungSeiten(),
+    getSettings(),
+  ]);
   const links = page?.seo.internalLinks ?? [];
 
   return (
@@ -90,6 +87,7 @@ export default async function PartnerWerdenPage() {
       />
 
       <PageHeader
+        art="themenwelt"
         eyebrow="Für Fachbetriebe"
         title={page?.headline ?? 'Partner werden'}
         lead={
@@ -98,7 +96,7 @@ export default async function PartnerWerdenPage() {
         }
         crumbs={[{ href: `/${ROUTE}`, label: 'Partner werden' }]}
         actions={
-          <ButtonLink href="#bewerbung" size="lg" pfeil>
+          <ButtonLink href="#bewerbung" size="lg" pfeil className="w-full sm:w-auto">
             Jetzt bewerben
           </ButtonLink>
         }
@@ -115,8 +113,6 @@ export default async function PartnerWerdenPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               id="leistungen-titel"
-              nummer="01"
-              eyebrow="Leistungen"
               title="Leistungen im Partnernetz"
               lead="Niemand muss alle anbieten. Nennen Sie in der Bewerbung Ihre Leistungen und Geräte."
             />
@@ -132,28 +128,17 @@ export default async function PartnerWerdenPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               id="ablauf-titel"
-              nummer="02"
-              eyebrow="Ablauf"
               title="So funktioniert die Vermittlung"
               lead="Wir prüfen jede Anfrage, bevor sie an einen Partnerbetrieb geht. Ihr Betrieb bleibt eigenständig."
             />
           </div>
           <ol className="border-t border-border lg:col-span-7">
-            {ABLAUF.map((schritt, index) => {
-              const Icon = schritt.icon;
-              return (
-                <li key={schritt.title} className="flex gap-5 border-b border-border py-6">
-                  <span className="w-6 shrink-0 pt-1 font-mono text-caption tabular-nums text-foreground-muted">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <Icon size={40} className="shrink-0 text-area-strong" />
-                  <div className="min-w-0">
-                    <h3 className="text-title-sm font-semibold text-foreground">{schritt.title}</h3>
-                    <p className="mt-1 max-w-measure text-small text-foreground-muted">{schritt.body}</p>
-                  </div>
-                </li>
-              );
-            })}
+            {ABLAUF.map((schritt) => (
+              <li key={schritt.title} className="border-b border-border py-6">
+                <h3 className="text-title-sm font-semibold text-foreground">{schritt.title}</h3>
+                <p className="mt-1 max-w-measure text-small text-foreground-muted">{schritt.body}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </Section>
@@ -163,8 +148,6 @@ export default async function PartnerWerdenPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               id="pruefung-titel"
-              nummer="03"
-              eyebrow="Vor der Freischaltung"
               title="Wir prüfen jeden Partnerbetrieb"
               lead="Kundinnen und Kunden sollen sich auf jeden vermittelten Betrieb verlassen können."
             />
@@ -200,8 +183,6 @@ export default async function PartnerWerdenPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               id="mehr-titel"
-              nummer="04"
-              eyebrow="Mehr für Partner"
               title="Alles zum Partnernetz"
               lead="Jede Seite beantwortet eine eigene Frage, bevor Sie sich bewerben."
             />
@@ -219,8 +200,6 @@ export default async function PartnerWerdenPage() {
       <Section id="bewerbung" labelledBy="bewerbung-titel">
         <SectionHeading
           id="bewerbung-titel"
-          nummer="05"
-          eyebrow="Bewerbung"
           title="Als Partnerbetrieb bewerben"
           lead="Wenige Angaben genügen. Wir melden uns nach der Prüfung per E-Mail oder Telefon."
         />
@@ -229,12 +208,12 @@ export default async function PartnerWerdenPage() {
           und den Anfragen in Ihrer Region ab.
         </Alert>
         <div className="mt-8">
-          <PartnerFormular hilfe={hilfeAus(await getSettings())} />
+          <PartnerFormular hilfe={hilfeAus(settings)} />
         </div>
 
         {links.length > 0 && (
           <div className="mt-12 max-w-3xl">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ebenfalls passend</p>
+            <p className="text-caption font-semibold text-foreground-muted">Ebenfalls passend</p>
             <ul className="mt-3 border-t border-border">
               {links.map((link) => (
                 <li key={link.href} className="border-b border-border">
@@ -254,6 +233,8 @@ export default async function PartnerWerdenPage() {
           </div>
         )}
       </Section>
+
+      <AbschlussBand settings={settings} anfrage={{ href: '#bewerbung', label: 'Jetzt bewerben' }} />
     </>
   );
 }

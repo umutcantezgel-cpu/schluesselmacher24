@@ -6,8 +6,10 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { PasstDazu } from '@/components/seo/passt-dazu';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
-import { getFahrzeugkatalog, getFahrzeugteile, getPageContent, getRubrik, getUmbauBeispiele } from '@/lib/data';
+import { PfeilLink } from '@/components/ui/pfeil-link';
+import { getFahrzeugkatalog, getFahrzeugteile, getPageContent, getRubrik, getSettings, getUmbauBeispiele } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { rubriken as startRubriken } from '@/lib/data/defaults/rubriken';
 import { SCHLUESSELTYP_LABEL, filterAuswahl } from '@/lib/data/fahrzeugteile';
@@ -50,12 +52,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * und echte Umbau-Beispiele, sobald welche freigegeben sind.
  */
 export default async function CustomizingPage() {
-  const [rubrik, page, teile, beispiele, katalog] = await Promise.all([
+  const [rubrik, page, teile, beispiele, katalog, settings] = await Promise.all([
     getRubrik('customizing'),
     getPageContent(ROUTE),
     getFahrzeugteile(),
     getUmbauBeispiele('customizing'),
     getFahrzeugkatalog(),
+    getSettings(),
   ]);
   // Die Prüfung ist Kern der Seite: Fehlt die Rubrik in einer Datenbank noch (vor dem Seed), gilt der Startinhalt.
   const ablaufRubrik = rubrik ?? startRubriken().find((r) => r.id === 'customizing') ?? null;
@@ -64,9 +67,7 @@ export default async function CustomizingPage() {
   // Auswahl nur mit Gehäusen, die es gibt: kein Filter führt in eine leere Liste.
   const gehaeuse = teile.filter((a) => a.fahrzeugteil.teileart === 'gehaeuse');
   const auswahl = filterAuswahl(gehaeuse);
-  const nummern = ['moeglich', 'bedingungen', 'pruefung', 'auswahl', ...(beispiele.length ? ['beispiele'] : [])];
   const alleGehaeuse = teileAdresse({ teileart: 'gehaeuse' });
-  const nr = (abschnitt: string) => String(nummern.indexOf(abschnitt) + 1).padStart(2, '0');
 
   return (
     <>
@@ -78,15 +79,16 @@ export default async function CustomizingPage() {
         title={titel}
         lead={kurztext}
         crumbs={CRUMBS}
+        bild={{ bildId: 'L53', ratio: '16/9' }}
         actions={
-          <ButtonLink href={UMBAU_ANFRAGE} size="lg" pfeil>
+          <ButtonLink href={UMBAU_ANFRAGE} size="lg" pfeil className="w-full sm:w-auto">
             Umbau anfragen
           </ButtonLink>
         }
       />
 
       <Section labelledBy="cust-moeglich">
-        <SectionHeading id="cust-moeglich" nummer={nr('moeglich')} eyebrow="Möglich" title="Was wir umbauen" />
+        <SectionHeading id="cust-moeglich" title="Was wir umbauen" />
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {MOEGLICH.map((m) => (
             <li key={m.titel} className="border-t border-border pt-4">
@@ -100,8 +102,6 @@ export default async function CustomizingPage() {
       <Section tone="muted" labelledBy="cust-bedingungen">
         <SectionHeading
           id="cust-bedingungen"
-          nummer={nr('bedingungen')}
-          eyebrow="Bedingungen"
           title="Was übernommen werden muss"
           lead="Ein neues Gehäuse ist nur eine Hülle. Die Technik Ihres Schlüssels zieht mit um."
         />
@@ -125,20 +125,17 @@ export default async function CustomizingPage() {
       {/* Ablauf der Prüfung aus den Rubrikdaten (G-10, G-11): im Admin pflegbar, ohne zweite Liste im Code. */}
       <RubrikAblaufAbschnitt
         rubrik={ablaufRubrik}
-        nummer={nr('pruefung')}
         titel="So prüfen wir, ob es geht"
         aktion={
-          <ButtonLink href={UMBAU_ANFRAGE} pfeil>
+          <PfeilLink href={UMBAU_ANFRAGE} variante="sektion">
             Umbau anfragen
-          </ButtonLink>
+          </PfeilLink>
         }
       />
 
       <Section tone="muted" labelledBy="cust-auswahl">
         <SectionHeading
           id="cust-auswahl"
-          nummer={nr('auswahl')}
-          eyebrow="Auswahl"
           title="Nach Fahrzeug oder Schlüsseltyp"
           lead={
             gehaeuse.length
@@ -180,21 +177,23 @@ export default async function CustomizingPage() {
             <ButtonLink href={UMBAU_ANFRAGE} pfeil>
               Umbau anfragen
             </ButtonLink>
-            <ButtonLink href={GEHAEUSE_PFAD} variant="outline">
+            <PfeilLink href={GEHAEUSE_PFAD} variante="sektion">
               Gehäusetausch und Reparatur
-            </ButtonLink>
+            </PfeilLink>
           </div>
         )}
       </Section>
 
       {beispiele.length > 0 && (
         <Section labelledBy="cust-beispiele">
-          <SectionHeading id="cust-beispiele" nummer={nr('beispiele')} eyebrow="Beispiele" title="Vorher und nachher" />
+          <SectionHeading id="cust-beispiele" title="Vorher und nachher" />
           <UmbauBeispiele beispiele={beispiele} katalog={katalog} />
         </Section>
       )}
 
       <PasstDazu pfad={CUSTOMIZING_PFAD} eigene={page?.seo.internalLinks} />
+
+      <AbschlussBand settings={settings} anfrage={{ href: UMBAU_ANFRAGE, label: 'Umbau anfragen' }} />
     </>
   );
 }

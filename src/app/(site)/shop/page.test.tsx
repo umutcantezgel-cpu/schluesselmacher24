@@ -22,6 +22,7 @@ vi.mock('@/lib/data', async () => {
     getCodeLines: async () => [],
     getCollection: async () => [],
     getRubrik: async (id: string) => defaults.rubriken().find((r) => r.id === id) ?? null,
+    getSettings: async () => defaults.settings(),
   };
 });
 

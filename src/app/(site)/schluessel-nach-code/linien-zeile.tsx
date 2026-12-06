@@ -4,7 +4,7 @@ import type { CodeLine } from '@/lib/types';
 import { codelinienKennung, codelinienTitel, gepflegt, verfuegbarkeitVon, VERFUEGBARKEIT_LABEL } from '@/lib/codelinie';
 import { staffelStufen } from '@/lib/codelinie-texte';
 import { formatCents } from '@/lib/format';
-import { KompaktBild } from '@/components/ui/bild-flaeche';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
 /** Hat der Name eine Serienkennung („… Serie MS-01“)? Sonst steht der Titel allein. */
@@ -38,13 +38,21 @@ export function LinienZeileInhalt({
   const lieferzeit = lieferbar ? gepflegt(line.deliveryTime) : undefined;
   return (
     <>
+      {/* Nur ein echtes Produktfoto, sonst die ruhige Fläche (Dokument 10, Abschnitt 0, Punkt 4). */}
       <span aria-hidden className="w-12 shrink-0 self-start sm:w-14">
-        <KompaktBild slot={line.productImage} sizes="56px" />
+        <Bildrahmen
+          foto={line.productImage.bild?.url ? { ...line.productImage.bild, alt: '' } : undefined}
+          ratio="1/1"
+          einpassen="contain"
+          radius="bild"
+          className="bg-surface"
+          sizes="56px"
+        />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-balance text-body font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard group-hover:text-accent">
           {mitKennung(line) && (
-            <span className="mr-2 whitespace-nowrap font-mono text-small tabular-nums">{codelinienKennung(line)}</span>
+            <span className="mr-2 whitespace-nowrap text-small font-semibold tabular-nums text-foreground-muted">{codelinienKennung(line)}</span>
           )}
           {codelinienTitel(line)}
         </span>
@@ -57,7 +65,7 @@ export function LinienZeileInhalt({
       <span className="shrink-0 text-right">
         {lieferbar ? (
           <>
-            <span className="block whitespace-nowrap font-mono text-body font-semibold tabular-nums text-foreground">
+            <span className="block whitespace-nowrap text-body font-bold tabular-nums text-foreground">
               {formatCents(line.priceCents)}
             </span>
             {staffelZeigen && staffel && (

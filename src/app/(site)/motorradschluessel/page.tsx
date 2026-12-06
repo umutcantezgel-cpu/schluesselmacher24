@@ -4,9 +4,10 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { RubrikPausiertHinweis, UnterlagenAusRegel, robotsNachStand } from '@/components/fahrzeug-anfrage/einstieg';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { ButtonLink } from '@/components/ui/button';
-import { getPageContent, getRubrik } from '@/lib/data';
+import { getPageContent, getRubrik, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PasstDazu } from '@/components/seo/passt-dazu';
 
@@ -32,7 +33,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Rubrikseite Motorradschlüssel (G-19, E6-BAUMEISTER-01): Ablauf, Chip-Frage, Weg in die Anfrage. */
 export default async function MotorradschluesselPage() {
-  const [rubrik, page] = await Promise.all([getRubrik('motorradschluessel'), getPageContent(ROUTE)]);
+  const [rubrik, page, settings] = await Promise.all([
+    getRubrik('motorradschluessel'),
+    getPageContent(ROUTE),
+    getSettings(),
+  ]);
   // Rubrik nicht live (FA-KERN-05): Hinweis mit Telefon statt der Knöpfe zur Anfrage.
   const live = rubrik?.status === 'live';
 
@@ -60,19 +65,19 @@ export default async function MotorradschluesselPage() {
         lead={kurztext}
         crumbs={CRUMBS}
         bereich="autoschluessel"
+        bild={{ bildId: 'L47', ratio: '16/9' }}
         actions={
           live ? (
-            <ButtonLink href={ANFRAGE} size="lg" pfeil>
+            <ButtonLink href={ANFRAGE} size="lg" pfeil className="w-full sm:w-auto">
               Anfrage stellen
             </ButtonLink>
           ) : undefined
         }
       />
 
-      {/* 01 Ablauf aus den Rubrikdaten (G-10) */}
+      {/* Ablauf aus den Rubrikdaten (G-10) */}
       <RubrikAblaufAbschnitt
         rubrik={rubrik}
-        nummer="01"
         titel="Vom Fahrzeugschein bis zum Preis"
         aktion={
           live ? (
@@ -83,18 +88,18 @@ export default async function MotorradschluesselPage() {
         }
       />
 
-      {/* 02 Die Pflichtfrage nach dem Chip (G-19, R9) */}
+      {/* Die Pflichtfrage nach dem Chip (G-19, R9) */}
       <Section tone="muted" labelledBy="chip-titel">
-        <SectionHeading id="chip-titel" nummer="02" eyebrow="Wegfahrsperre" title="Chip im Schlüssel" />
+        <SectionHeading id="chip-titel" title="Chip im Schlüssel" />
         <p className="mt-6 max-w-measure text-body leading-relaxed text-foreground-muted">
           Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Deshalb fragen wir, ob Ihr
           Schlüssel einen Chip hat. Wenn Sie es nicht wissen, wählen Sie „Weiß ich nicht“; wir klären es anhand Ihrer Fotos.
         </p>
       </Section>
 
-      {/* 03 Unterlagen aus der Pflichtregel, nicht von Hand abgeschrieben (FA-KERN-02B) */}
+      {/* Unterlagen aus der Pflichtregel, nicht von Hand abgeschrieben (FA-KERN-02B) */}
       <Section labelledBy="unterlagen-titel">
-        <SectionHeading id="unterlagen-titel" nummer="03" eyebrow="Für die Anfrage" title="Das brauchen wir von Ihnen" />
+        <SectionHeading id="unterlagen-titel" title="Das brauchen wir von Ihnen" />
         <div className="mt-6 max-w-3xl">
           <UnterlagenAusRegel klasse="motorrad" />
         </div>
@@ -110,6 +115,15 @@ export default async function MotorradschluesselPage() {
       </Section>
       {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
       <PasstDazu pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} />
+
+      <AbschlussBand
+        settings={settings}
+        anfrage={
+          live
+            ? { href: ANFRAGE, label: 'Anfrage stellen' }
+            : { href: '/service-und-termin/kontakt', label: 'Kontaktformular' }
+        }
+      />
     </>
   );
 }

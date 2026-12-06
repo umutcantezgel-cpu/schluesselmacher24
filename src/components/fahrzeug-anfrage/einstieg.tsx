@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { Alert } from '@/components/ui/alert';
@@ -65,11 +66,11 @@ export function RubrikPausiertInhalt({
           <>
             Bitte rufen Sie uns an, wir helfen Ihnen gern weiter:{' '}
             {telefonHref ? (
-              <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
+              <a href={telefonHref} className="whitespace-nowrap font-semibold tabular-nums text-accent">
                 {telefon}
               </a>
             ) : (
-              <span className="whitespace-nowrap font-mono tabular-nums">{telefon}</span>
+              <span className="whitespace-nowrap tabular-nums">{telefon}</span>
             )}
           </>
         ) : (
@@ -149,6 +150,15 @@ export interface EinstiegAbschnitt {
   absaetze: string[];
 }
 
+/** Kopfbild je Fahrzeugklasse aus dem Bildregister (Format 16/9); ohne Eintrag steht kein Bild im Kopf. */
+export const KOPFBILD: Partial<Record<FormularKlasse, string>> = {
+  motorrad: 'L47',
+  roller: 'L48',
+  'e-scooter': 'L49',
+  seniorenmobil: 'L50',
+  fahrrad: 'L51',
+};
+
 /**
  * Einstiegsseite einer neuen Klasse nach dem Muster von /motorradschluessel: was wir tun, was bei dieser
  * Fahrzeugart anders ist, was wir brauchen (aus der Regel), Knopf zur Anfrage, Telefon. Keine Preise,
@@ -169,9 +179,16 @@ export async function EinstiegSeite({
 }) {
   const formular = ANFRAGE_FORMULAR[klasse];
   const kopfDaten = KLASSEN_SEITEN[klasse].einstieg!;
-  const [kopf, hilfe, live] = await Promise.all([kopfMit(kopfDaten), hilfeAngaben(), rubrikLive(klasse)]);
+  const [kopf, hilfe, live, settings] = await Promise.all([
+    kopfMit(kopfDaten),
+    hilfeAngaben(),
+    rubrikLive(klasse),
+    getSettings(),
+  ]);
   const telefonHref = telefonLink(hilfe.telefon);
   const crumbs = [...bereichsKrume(klasse), { href: formular.einstieg!, label: kopf.headline }];
+  const bildId = KOPFBILD[klasse];
+  const letzter = abschnitte.length - 1;
 
   return (
     <>
@@ -181,53 +198,59 @@ export async function EinstiegSeite({
         lead={kopf.subline}
         crumbs={crumbs}
         bereich="autoschluessel"
+        bild={bildId ? { bildId, ratio: '16/9' } : undefined}
         actions={
           live ? (
-            <ButtonLink href={formular.anfrage} size="lg" pfeil>
+            <ButtonLink href={formular.anfrage} size="lg" pfeil className="w-full sm:w-auto">
               Anfrage stellen
             </ButtonLink>
           ) : undefined
         }
       />
 
-      <Section>
-        <div className="max-w-measure space-y-10">
-          {kopf.intro && <p className="text-body leading-relaxed text-foreground">{kopf.intro}</p>}
-          {abschnitte.map((abschnitt, i) => (
-            <div key={abschnitt.titel}>
-              <SectionHeading nummer={String(i + 1).padStart(2, '0')} title={abschnitt.titel} />
+      {/* Abschnitte wechseln rückwärts ab, damit der letzte immer gedeckt zum Ablauf oder zu den Unterlagen steht. */}
+      {abschnitte.map((abschnitt, i) => (
+        <Section
+          key={abschnitt.titel}
+          tone={(letzter - i) % 2 === 0 ? 'muted' : 'default'}
+          labelledBy={`abschnitt-${i}-titel`}
+        >
+          <div className="max-w-measure">
+            {i === 0 && kopf.intro && <p className="text-body leading-relaxed text-foreground">{kopf.intro}</p>}
+            <div className={i === 0 && kopf.intro ? 'mt-10' : undefined}>
+              <SectionHeading id={`abschnitt-${i}-titel`} title={abschnitt.titel} />
               <div className="mt-4 space-y-3 text-body leading-relaxed text-foreground-muted">
                 {abschnitt.absaetze.map((absatz) => (
                   <p key={absatz}>{absatz}</p>
                 ))}
               </div>
             </div>
-          ))}
-        </div>
-      </Section>
+          </div>
+        </Section>
+      ))}
 
       {ablauf}
 
-      <Section tone="muted" labelledBy="unterlagen-titel">
-        <SectionHeading id="unterlagen-titel" nummer={String(abschnitte.length + (ablauf ? 2 : 1)).padStart(2, '0')} eyebrow="Für die Anfrage" title="Das brauchen wir von Ihnen" />
+      <Section tone={ablauf ? 'muted' : 'default'} labelledBy="unterlagen-titel">
+        <SectionHeading id="unterlagen-titel" title="Das brauchen wir von Ihnen" />
         <div className="mt-6 max-w-3xl">
           <UnterlagenAusRegel klasse={klasse} />
         </div>
         {!live && <RubrikPausiertInhalt className="mt-8" telefon={hilfe.telefon} angabe={hilfe.erreichbarkeit} />}
         {live && (
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <ButtonLink href={formular.anfrage} size="lg" pfeil>
+            <ButtonLink href={formular.anfrage} size="lg" pfeil className="w-full sm:w-auto">
               Anfrage stellen
             </ButtonLink>
             {hilfe.telefon && (
               <p className="text-body text-foreground-muted">
                 Lieber persönlich?{' '}
                 {telefonHref ? (
-                  <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
+                  <a href={telefonHref} className="whitespace-nowrap font-semibold tabular-nums text-accent">
                     {hilfe.telefon}
                   </a>
                 ) : (
-                  <span className="whitespace-nowrap font-mono tabular-nums">{hilfe.telefon}</span>
+                  <span className="whitespace-nowrap tabular-nums">{hilfe.telefon}</span>
                 )}
               </p>
             )}
@@ -235,6 +258,15 @@ export async function EinstiegSeite({
         )}
         {live && hilfe.telefon && <ErreichbarkeitAnzeige angabe={hilfe.erreichbarkeit} className="mt-4" />}
       </Section>
+
+      <AbschlussBand
+        settings={settings}
+        anfrage={
+          live
+            ? { href: formular.anfrage, label: 'Anfrage stellen' }
+            : { href: '/service-und-termin/kontakt', label: 'Kontaktformular' }
+        }
+      />
     </>
   );
 }

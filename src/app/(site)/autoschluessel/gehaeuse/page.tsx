@@ -5,7 +5,9 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { getFahrzeugkatalog, getPageContent, getRubrik, getSettings, getUmbauBeispiele } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
@@ -77,28 +79,28 @@ export default async function AutoschluesselGehaeusePage() {
         lead={kurztext}
         crumbs={CRUMBS}
         bereich="autoschluessel"
+        bild={{ bildId: 'L52', ratio: '16/9' }}
         actions={
-          <ButtonLink href={ANFRAGE} size="lg" pfeil>
+          <ButtonLink href={ANFRAGE} size="lg" pfeil className="w-full sm:w-auto">
             Anfrage stellen
           </ButtonLink>
         }
       />
 
-      {/* 01 Ablauf aus den Rubrikdaten (G-10) */}
+      {/* Ablauf aus den Rubrikdaten (G-10) */}
       <RubrikAblaufAbschnitt
         rubrik={rubrik}
-        nummer="01"
         titel="Vom Fahrzeug bis zum Preis"
         aktion={
-          <ButtonLink href={ANFRAGE} pfeil>
+          <PfeilLink href={ANFRAGE} variante="sektion">
             Anfrage stellen
-          </ButtonLink>
+          </PfeilLink>
         }
       />
 
-      {/* 02 Wann ein neues Gehäuse hilft (G-20, R9) */}
+      {/* Wann ein neues Gehäuse hilft (G-20, R9) */}
       <Section tone="muted" labelledBy="gehaeuse-titel">
-        <SectionHeading id="gehaeuse-titel" nummer="02" eyebrow="Gehäuse" title="Wann ein neues Gehäuse hilft" />
+        <SectionHeading id="gehaeuse-titel" title="Wann ein neues Gehäuse hilft" />
         <p className="mt-6 max-w-measure text-body leading-relaxed text-foreground-muted">
           Ist das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle; die vorhandene Elektronik bleibt
           erhalten. Ob das bei Ihrem Schlüssel geht, sehen wir an Ihren Fotos.
@@ -111,12 +113,10 @@ export default async function AutoschluesselGehaeusePage() {
         {/* Tutorial-Hinweis (FA-INHALT-01B): erscheint erst mit veröffentlichtem Tutorial zum Gehäuseumbau. */}
         <TutorialHinweisSeite verweise={tutorials} ort="autoschluessel-gehaeuse" className="mt-8 max-w-3xl" />
       </Section>
-      {/* 03 Leistungen mit Einsendung (FA-SHOP-02B, Punkt 2): ohne Preis des Inhabers als Anfrage (A-036). */}
+      {/* Leistungen mit Einsendung (FA-SHOP-02B, Punkt 2): ohne Preis des Inhabers als Anfrage (A-036). */}
       <Section labelledBy="leistungen-titel">
         <SectionHeading
           id="leistungen-titel"
-          nummer="03"
-          eyebrow="Leistungen"
           title="Tausch, Reparatur und Umbau"
           lead="Alle drei Leistungen beginnen mit der Gehäuse-Anfrage. Den Preis nennen wir Ihnen, wenn wir die Fotos Ihres Schlüssels gesehen haben."
         />
@@ -128,28 +128,28 @@ export default async function AutoschluesselGehaeusePage() {
               <p className="text-small leading-relaxed text-foreground">{leistung.bedingung}</p>
               {/* Eigener Verweis mit Vorbelegung (FA-SHOP-02C): Die Anfrage nimmt die Leistung als Angabe mit. */}
               <p className="mt-auto pt-2">
-                <ButtonLink href={anfrageAdresse(leistung.kennung)} variant="outline" pfeil>
+                <PfeilLink href={anfrageAdresse(leistung.kennung)} variante="karte">
                   {leistung.verweis}
-                </ButtonLink>
+                </PfeilLink>
               </p>
             </li>
           ))}
         </ul>
-        {/* Ein Ablauf auf der Seite: Er steht in Abschnitt 01 (Rubrikdaten), hier nur der Verweis. */}
+        {/* Ein Ablauf auf der Seite: Er steht im Ablauf am Anfang (Rubrikdaten), hier nur der Verweis. */}
         <p className="mt-8 max-w-measure text-body leading-relaxed text-foreground-muted">{LEISTUNGEN_ABLAUF_VERWEIS}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href={ANFRAGE} pfeil>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+          <PfeilLink href={ANFRAGE} variante="sektion">
             Anfrage stellen
-          </ButtonLink>
-          <ButtonLink href="/autoschluessel/customizing" variant="outline">
+          </PfeilLink>
+          <PfeilLink href="/autoschluessel/customizing" variante="sektion">
             Mehr zum Customizing
-          </ButtonLink>
+          </PfeilLink>
         </div>
       </Section>
 
-      {/* 04 Einsenden: Versandart und Verpackung aus dem vorhandenen Einsendeweg (FA-SHOP-03), kein zweiter Weg. */}
-      <Section tone="muted" labelledBy="einsenden-titel">
-        <SectionHeading id="einsenden-titel" nummer="04" eyebrow="Einsenden" title="Den Schlüssel sicher schicken" />
+      {/* Einsenden: Versandart und Verpackung aus dem vorhandenen Einsendeweg (FA-SHOP-03), kein zweiter Weg. */}
+      <Section tone="muted" id="einsenden" labelledBy="einsenden-titel">
+        <SectionHeading id="einsenden-titel" title="Den Schlüssel sicher schicken" />
         <div className="mt-6 grid max-w-measure gap-4 text-body leading-relaxed text-foreground-muted">
           <p>Schicken Sie Ihren Schlüssel erst, wenn wir uns gemeldet haben. Mit unserer Rückmeldung sagen wir Ihnen, wohin und wie.</p>
           {versand && (
@@ -162,12 +162,10 @@ export default async function AutoschluesselGehaeusePage() {
         </div>
       </Section>
 
-      {/* 05 Gehäuse und Ersatzteile als Liste mit Filter nach Fahrzeug (FA-SHOP-02B, Punkt 1). */}
+      {/* Gehäuse und Ersatzteile als Liste mit Filter nach Fahrzeug (FA-SHOP-02B, Punkt 1). */}
       <Section labelledBy="teile-verweis-titel">
         <SectionHeading
           id="teile-verweis-titel"
-          nummer="05"
-          eyebrow="Teile"
           title="Gehäuse und Ersatzteile"
           lead="Gehäuse, Tasten und weitere Teile für Ihren Schlüssel, soweit wir sie führen. Fehlt Ihr Teil, fragen Sie uns."
         />
@@ -178,16 +176,18 @@ export default async function AutoschluesselGehaeusePage() {
         </p>
       </Section>
 
-      {/* 06 Vorher und nachher: nur mit echten, freigegebenen Umbau-Beispielen (R4). */}
+      {/* Vorher und nachher: nur mit echten, freigegebenen Umbau-Beispielen (R4). */}
       {beispiele.length > 0 && (
         <Section tone="muted" labelledBy="beispiele-titel">
-          <SectionHeading id="beispiele-titel" nummer="06" eyebrow="Beispiele" title="Vorher und nachher" />
+          <SectionHeading id="beispiele-titel" title="Vorher und nachher" />
           <UmbauBeispiele beispiele={beispiele} katalog={katalog} />
         </Section>
       )}
 
       {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
       <PasstDazu pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} />
+
+      <AbschlussBand settings={settings} anfrage={{ href: ANFRAGE, label: 'Anfrage stellen' }} />
     </>
   );
 }

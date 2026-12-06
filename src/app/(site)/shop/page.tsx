@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCodeLines, getCollection, getKategorien, getRubrik, getShopKategorien } from '@/lib/data';
+import { getCodeLines, getCollection, getKategorien, getRubrik, getSettings, getShopKategorien } from '@/lib/data';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 import { codeKategorien, kategoriePfad } from '@/lib/codelinie';
@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { KompaktBild } from '@/components/ui/bild-flaeche';
 import { ButtonLink } from '@/components/ui/button';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
@@ -41,11 +42,12 @@ const SYSTEM_EINSTIEGE = [...Object.values(PZ88_POSITION), ...Object.values(MAGT
  * nicht. Der Termin für Autoschlüssel bleibt ein eigener Weg.
  */
 export default async function ShopSeite() {
-  const [sichtbar, alle, lines, artikel] = await Promise.all([
+  const [sichtbar, alle, lines, artikel, settings] = await Promise.all([
     getShopKategorien(),
     getKategorien(),
     getCodeLines(),
     getCollection('standardArticles'),
+    getSettings(),
   ]);
   // Rubrik „Onlineshop“ (B28-SHOP-01): Ziel der Hub-Kachel; Übergang und Ablauf aus ihren Daten.
   const rubrik = await getRubrik('onlineshop');
@@ -62,6 +64,7 @@ export default async function ShopSeite() {
       <SeitenDaten pfad="/shop" name="Shop" beschreibung={SHOP_SEO.description} crumbs={CRUMBS} />
 
       <PageHeader
+        art="themenwelt"
         eyebrow="Shop"
         title="Was möchten Sie bestellen?"
         lead="Hier sehen Sie alle Kategorien. Manches bestellen Sie direkt, anderes fragen Sie bei uns an."
@@ -71,9 +74,9 @@ export default async function ShopSeite() {
       />
 
       <Section tight labelledBy="kategorien-titel">
-        <SectionHeading id="kategorien-titel" nummer="01" eyebrow="Kategorien" title="Alle Kategorien" />
+        <SectionHeading id="kategorien-titel" title="Alle Kategorien" />
         <ol className="mt-8 border-t border-border">
-          {haupt.map((kategorie, index) => {
+          {haupt.map((kategorie) => {
             const zahl = anzahlen.get(kategorie.id) ?? 0;
             const weg = kategorieWeg(kategorie, zahl, kategorie.id === ersteArtikelId);
             const unter = kategorie.art === 'codeprodukte' ? unterCode.filter((k) => k.kategorie.eltern === kategorie.id) : [];
@@ -84,15 +87,12 @@ export default async function ShopSeite() {
             return (
               <li key={kategorie.id} id={kategorie.slug} className="scroll-mt-28 border-b border-border py-6">
                 <div className="grid gap-4 md:grid-cols-12 md:items-start md:gap-gutter">
-                  <span className="font-mono text-caption tabular-nums text-foreground-muted md:col-span-1">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <div className="min-w-0 md:col-span-7">
+                  <div className="min-w-0 md:col-span-8">
                     {foto && <KompaktBild slot={foto} className="mb-3 max-w-48" sizes="12rem" />}
                     <h3 className="text-title-sm font-semibold text-foreground">{kategorie.name}</h3>
                     <p className="mt-1 max-w-measure text-body text-foreground-muted">{kategorie.beschreibung}</p>
                     {zahl > 0 && (
-                      <p className="mt-2 font-mono text-caption tabular-nums text-foreground-muted">
+                      <p className="mt-2 text-caption tabular-nums text-foreground-muted">
                         {formatNumber(zahl)} {kategorie.art === 'codeprodukte' ? (zahl === 1 ? 'Produkt' : 'Produkte') : 'Artikel'}
                       </p>
                     )}
@@ -159,7 +159,9 @@ export default async function ShopSeite() {
         </p>
       </Section>
 
-      <RubrikAblaufAbschnitt rubrik={rubrik} nummer="02" titel="So bestellen Sie im Shop" tone="muted" />
+      <RubrikAblaufAbschnitt rubrik={rubrik} titel="So bestellen Sie im Shop" tone="muted" />
+
+      <AbschlussBand settings={settings} anfrage={{ href: '/service-und-termin/anfrage', label: 'Anfrage zu einer Leistung' }} />
     </>
   );
 }

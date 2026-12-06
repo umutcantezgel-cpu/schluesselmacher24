@@ -35,6 +35,7 @@ vi.mock('@/lib/data', async () => {
     getServicePages: async () => [],
     getGuides: async () => [],
     getCities: async () => [],
+    getSettings: async () => defaults.settings(),
   };
 });
 

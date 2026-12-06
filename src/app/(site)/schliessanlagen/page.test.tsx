@@ -27,6 +27,7 @@ vi.mock('@/lib/data', async () => {
     getPageContent: async () => null,
     getCodeLines: async () => [],
     getSystemerklaerungen: async () => zustand.texte ?? defaults.systemerklaerungen(),
+    getSettings: async () => defaults.settings(),
   };
 });
 vi.mock('@/lib/tutorials/hinweise', () => ({ tutorialVerweiseFuer: async () => [] }));
@@ -82,7 +83,7 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     expect(html).not.toContain('/api/medien/file/');
   });
 
-  it('ein zugeordnetes Foto ersetzt die Zeichnung an seiner Stelle; das Kopfbild lädt vorrangig', async () => {
+  it('ein zugeordnetes Foto ersetzt die Zeichnung an seiner Stelle; das Kopffoto füllt den dunklen Kopf und lädt vorrangig', async () => {
     zustand.fotos = {
       'schliessanlagen-kopf': foto('test-kopf.png', 'Erfundenes Testbild Kopf'),
       'schliessanlagen-erweiterbar': foto('test-reserve.png', 'Erfundenes Testbild Reserve'),
@@ -93,5 +94,8 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     expect(html).toMatch(/<img alt="Erfundenes Testbild Reserve" loading="lazy"/);
     expect(html).toMatch(/<img alt="Erfundenes Testbild Gleichschließung" loading="lazy"/);
     expect(html.match(/<img /g)).toHaveLength(3);
+    // Das Kopffoto liegt im dunklen Kopf der Themenwelt vor der H1.
+    expect(html.indexOf('Erfundenes Testbild Kopf')).toBeLessThan(html.indexOf('<h1'));
+    expect(html.slice(0, html.indexOf('Erfundenes Testbild Kopf'))).toContain('flaeche-dunkel');
   });
 });

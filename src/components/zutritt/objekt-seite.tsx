@@ -12,7 +12,7 @@ import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
-import { ZutrittSignalGrafik } from '@/components/visual/generators/zutritt-signal';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
@@ -29,6 +29,14 @@ import { TOR_HINWEIS, WANDLESER_AUSSAGEN, systemHref, systemVon } from './system
  */
 
 const HAUPTSEITE = { href: '/elektronische-zutrittsloesungen', label: 'Elektronische Zutrittslösungen' };
+
+/** Kopfbild je Objektkennung (Bildregister). */
+const KOPFBILD: Record<string, string> = {
+  hotels: 'L22',
+  'klinik-und-pflege': 'L24',
+  'behoerden-und-verwaltung': 'L25',
+  'gewerbe-und-betriebe': 'L26',
+};
 
 /**
  * `fotos`: eigene Fotos aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto zeigt die Seite die Zeichnung.
@@ -69,25 +77,23 @@ export function ObjektSeite({
         title={titel}
         lead={lead}
         crumbs={crumbs}
-        bereich="elektronische-zutrittsloesungen"
-        visual={<ZutrittSignalGrafik params={{ medium: objekt.medium }} title={`Zeichnung: ${objekt.medium === 'karte' ? 'Karte' : 'Transponder'} öffnet eine Tür mit Leser`} />}
+        bild={{ bildId: KOPFBILD[objekt.slug], ratio: '4/3' }}
         actions={
           <>
-            <ButtonLink href={anfrage} size="lg" pfeil prefetch={false}>
+            <ButtonLink href={anfrage} size="lg" pfeil prefetch={false} className="w-full sm:w-auto">
               Kostenlos anfragen
             </ButtonLink>
-            <ButtonLink href={`${HAUPTSEITE.href}#systeme`} size="lg" variant="outline">
+            <PfeilLink href={`${HAUPTSEITE.href}#systeme`} variante="sektion">
               Alle Systeme
-            </ButtonLink>
+            </PfeilLink>
           </>
         }
       />
 
-      {/* 01 Bereiche des Objekts */}
-      <Section id="bereiche" tight>
+      <Section id="bereiche" labelledBy="bereiche-titel" tight>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading nummer="01" eyebrow="Bereiche" title="Welche Bereiche wir betrachten" />
+            <SectionHeading id="bereiche-titel" title="Welche Bereiche wir betrachten" />
             <ul className="mt-6 border-t border-border">
               {objekt.bereiche.map((bereich) => (
                 <li key={bereich.titel} className="border-b border-border py-4">
@@ -110,11 +116,9 @@ export function ObjektSeite({
         </div>
       </Section>
 
-      {/* 02 Beispiel: wer darf wohin */}
-      <Section id="beispiel" tone="muted">
+      <Section id="beispiel" labelledBy="beispiel-titel" tone="muted">
         <SectionHeading
-          nummer="02"
-          eyebrow="Beispiel"
+          id="beispiel-titel"
           title="Wer darf wohin?"
           lead="Ein vereinfachtes Beispiel zum Verstehen. Ihre Gruppen und Türen legen wir mit Ihnen fest."
         />
@@ -122,11 +126,9 @@ export function ObjektSeite({
         <p className="mt-4 max-w-measure text-small leading-relaxed text-foreground-muted">{objekt.schemaHinweis}</p>
       </Section>
 
-      {/* 03 Passende Systeme mit belegten Herstellerangaben */}
-      <Section id="systeme">
+      <Section id="systeme" labelledBy="systeme-titel">
         <SectionHeading
-          nummer="03"
-          eyebrow="Systeme"
+          id="systeme-titel"
           title="Diese Systeme kommen oft in Frage"
           lead="Was der Hersteller zu den Systemen nennt, die hier häufig passen. Welches es bei Ihnen wird, klären wir nach Ihrer Anfrage."
         />
@@ -136,7 +138,7 @@ export function ObjektSeite({
             return (
               <li key={eintrag.id} className="grid gap-4 border-b border-border py-6 lg:grid-cols-12 lg:gap-gutter">
                 <div className="lg:col-span-5">
-                  <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{system.art}</p>
+                  <p className="text-caption font-semibold text-foreground-muted">{system.art}</p>
                   <h3 className="mt-1 text-title-sm font-semibold text-foreground">
                     <Link href={systemHref(system.id)} className="hover:text-accent hover:underline">
                       {system.name}
@@ -159,11 +161,10 @@ export function ObjektSeite({
         <Herkunft aussagen={alleAussagen} className="mt-4" />
       </Section>
 
-      {/* 04 Planung und Anfrage */}
-      <Section id="planung" tone="muted">
+      <Section id="planung" labelledBy="planung-titel" tone="muted">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading nummer="04" eyebrow="Planung" title="Was wir mit Ihnen klären" />
+            <SectionHeading id="planung-titel" title="Was wir mit Ihnen klären" />
             <ul className="mt-6 space-y-2.5">
               {objekt.planung.map((punkt) => (
                 <li key={punkt} className="flex gap-2.5 text-small leading-relaxed text-foreground">
@@ -175,7 +176,7 @@ export function ObjektSeite({
             {objekt.planungBild && <ImagePlaceholder slot={mitFoto(objekt.planungBild, fotos)} className="mt-8" />}
           </div>
           <div className="lg:col-span-5">
-            <div className="rounded-lg border border-border bg-surface p-5 sm:p-6">
+            <div className="rounded-karte border border-border bg-surface p-5 sm:p-6">
               <h3 className="text-title-sm font-semibold text-foreground">Projektanfrage</h3>
               <p className="mt-2 text-small leading-relaxed text-foreground-muted">
                 In der Anfrage ist die Objektart „{objektart}“ schon ausgewählt. Grundriss, Fotos der Türen und weitere
@@ -190,15 +191,13 @@ export function ObjektSeite({
         </div>
       </Section>
 
-      {/* 05 Fragen */}
-      <Section tight>
-        <SectionHeading nummer="05" eyebrow="Häufige Fragen" title={`Fragen zu Zutrittslösungen für ${objekt.name}`} />
+      <Section tight labelledBy="fragen-titel">
+        <SectionHeading id="fragen-titel" title={`Fragen zu Zutrittslösungen für ${objekt.name}`} />
         <Accordion items={faq} className="mt-8" />
       </Section>
 
-      {/* 06 Weiterlesen */}
-      <Section tone="muted" tight>
-        <SectionHeading nummer="06" eyebrow="Weiterlesen" title="Passende Seiten" />
+      <Section tone="muted" tight labelledBy="weiterlesen-titel">
+        <SectionHeading id="weiterlesen-titel" title="Passende Seiten" />
         <ul className="mt-8 border-t border-border">
           {[
             HAUPTSEITE,
@@ -226,7 +225,7 @@ export function ObjektKarten({ className }: { className?: string }) {
   return (
     <ul className={cn('grid gap-4 sm:grid-cols-2 lg:grid-cols-4', className)}>
       {ZUTRITT_OBJEKTE.map((objekt) => (
-        <li key={objekt.slug} className="flex flex-col rounded-lg border border-border bg-surface p-5 sm:p-6">
+        <li key={objekt.slug} className="flex flex-col rounded-karte border border-border bg-surface p-5 sm:p-6">
           <h3 className="text-title-sm font-semibold text-foreground">
             <Link href={objekt.href} className="hover:text-accent hover:underline">
               {objekt.name}

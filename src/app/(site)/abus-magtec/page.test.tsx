@@ -113,12 +113,12 @@ describe('Übersicht /abus-magtec', () => {
     expect(t).toContain('Direkt kaufen');
   });
 
-  it('zwei große Wege mit Schema, Messhilfe, Fragen in den Strukturdaten und eine eigene canonical', async () => {
+  it('zwei gleich große Wegkarten, Messhilfe, Fragen in den Strukturdaten und eine eigene canonical', async () => {
     const h = await html(Uebersicht);
     expect(h).toContain('href="/abus-magtec/einzelschliessung"');
     expect(h).toContain('href="/abus-magtec/gleichschliessend"');
-    expect(h).toContain('aria-label="Schema Einzelschließung');
-    expect(h).toContain('aria-label="Schema Gleichschließend');
+    expect(h).toMatch(/<h3[^>]*>Einzelschließung<\/h3>/);
+    expect(h).toMatch(/<h3[^>]*>Gleichschließende Gruppe<\/h3>/);
     expect(h).toContain('id="messen"');
     expect(h).toContain('"@type":"FAQPage"');
     expect((await generateMetadata()).alternates?.canonical).toBe('/abus-magtec');

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getBildstellen, getCodeLines, getCollection, getHersteller, getPageContent, getRubrik } from '@/lib/data';
+import { getBildstellen, getCodeLines, getCollection, getHersteller, getPageContent, getRubrik, getSettings } from '@/lib/data';
 import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
@@ -17,23 +17,18 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
-import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { PageHeader } from '@/components/layout/page-header';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Pz88Wege } from '@/components/bks-pz88/wege';
 import { MagtecWege } from '@/components/abus-magtec/wege';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
-import { BereichIcon } from '@/components/visual/bereich-icon';
-import { GlyphInfo } from '@/components/visual/glyphen/info';
-import { GlyphLineal } from '@/components/visual/glyphen/lineal';
+import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { GlyphSchluessel } from '@/components/visual/glyphen/schluessel';
-import { IconHalbzylinder } from '@/components/visual/icons/halbzylinder';
-import { IconKnaufzylinder } from '@/components/visual/icons/knaufzylinder';
-import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
 import { GLEICHSCHLIESSUNG_FAQ } from './faq';
 
 /** Telefon-Ausschnitt der Stiftzuhaltung (viewBox 480 × 270): Beschriftung „Trennlinie“, Gehäuse und alle fünf Stifte. */
@@ -64,17 +59,17 @@ const ORDER_EXAMPLE = [
   { position: 'Kellertür', form: 'Doppelzylinder', measure: '55 / 30' },
 ];
 
-/** Fach-Icon je Bauform (Schlüssel: `forms[].id`). Unbekannte Bauformen zeigen das Bereichs-Icon. */
-const BAUFORM_ICONS: Partial<Record<string, typeof IconProfilzylinder>> = {
-  doppelzylinder: IconProfilzylinder,
-  knaufzylinder: IconKnaufzylinder,
-  halbzylinder: IconHalbzylinder,
+/** Bild je Bauform aus dem Bildregister (Schlüssel: `forms[].id`). Unbekannte Bauformen zeigen den Platzhalter. */
+const BAUFORM_BILD: Partial<Record<string, string>> = {
+  doppelzylinder: 'K19',
+  knaufzylinder: 'K20',
+  halbzylinder: 'K21',
 };
 
 export default async function CylinderOverviewPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('sperrschliessung');
-  const [page, catalog, codeLines, hersteller, tutorials, tutorialsMessen, tutorialsFunktion, fotos] = await Promise.all([
+  const [page, catalog, codeLines, hersteller, tutorials, tutorialsMessen, tutorialsFunktion, fotos, settings] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
     getCodeLines(),
@@ -83,6 +78,7 @@ export default async function CylinderOverviewPage() {
     tutorialVerweiseFuer('gleichschliessende-zylinder-messen'),
     tutorialVerweiseFuer('gleichschliessende-zylinder-funktion'),
     getBildstellen(),
+    getSettings(),
   ]);
   // Tutorial-Hinweise (FA-INHALT-01B) je beim passenden Abschnitt: Messen bei der Messhilfe, Funktion bei der Funktion, der Rest beim Grundprinzip.
   const [hinweiseMessen, hinweiseFunktion, hinweiseGrundprinzip] = verweiseNachAbschnitt(tutorials, tutorialsMessen, tutorialsFunktion);
@@ -121,6 +117,9 @@ export default async function CylinderOverviewPage() {
     ? 'Ein Schlüssel für mehrere Türen. Sie stellen die Zylinder selbst zusammen und bekommen ein Angebot.'
     : page?.subline ?? 'Ein Schlüssel für mehrere Türen. Sie stellen die Zylinder selbst zusammen und bestellen direkt.';
 
+  // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
+  const kopfFoto = mitFoto({ stelle: 'gleichschliessend-kopf', motif: 'Messzeichnung Profilzylinder mit Maß A und Maß B', ratio: '16/9' }, fotos).bild;
+
   return (
     <>
       <JsonLd
@@ -135,34 +134,21 @@ export default async function CylinderOverviewPage() {
       />
 
       <PageHeader
+        art="themenwelt"
+        bild={{ bildId: 'DE-H2', foto: kopfFoto }}
         rubrik={rubrik}
         eyebrow={PROCESS_LABELS.direktkauf.label}
         title={page?.headline ?? 'Gleichschließende Zylinder (Sperrschließung)'}
         lead={kurztext}
         crumbs={[{ href: `/${ROUTE}`, label: 'Gleichschließende Zylinder (Sperrschließung)' }]}
         bereich={ROUTE}
-        /* Blickfang im Kopf (E4-L-23): die bemaßte Zeichnung des Profilzylinders, auf Papier ohne Rahmen. */
-        visual={
-          <KopfBildstelle
-            slot={mitFoto(
-              {
-                stelle: 'gleichschliessend-kopf',
-                motif: 'Messzeichnung Profilzylinder mit Maß A und Maß B',
-                ratio: '16/9',
-                visual: { generator: 'zylinder-mass', params: { bauform: 'profil-doppel', aussen: 30, innen: 40 } },
-              },
-              fotos,
-            )}
-            frei
-          />
-        }
         actions={
-          <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil>
+          <ButtonLink href={`/${ROUTE}/konfigurator`} size="lg" pfeil className="w-full sm:w-auto">
             Zylinder zusammenstellen
           </ButtonLink>
         }
       >
-        {/* Schriftfeld: die Eckdaten wie auf einer Zeichnung bemaßt; mobil zweispaltig */}
+        {/* Eckdaten: die Werte stehen in einer ruhigen Reihe, mobil zweispaltig */}
         <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
           {facts.map((fact, index) => (
             <div
@@ -174,10 +160,10 @@ export default async function CylinderOverviewPage() {
                 index === 2 && 'sm:border-l sm:border-border sm:pl-4',
               )}
             >
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 {fact.label}
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {fact.value}
               </dd>
             </div>
@@ -187,9 +173,9 @@ export default async function CylinderOverviewPage() {
 
       {/* BKS PZ 88 (Paket B28-PZ88-01): die zwei eigenen Bestellwege deutlich oben. Der Konfigurator dieser Seite
           und alle Abschnitte darunter bleiben unverändert. */}
-      <Section id="bks-pz-88" tone="muted" tight>
+      <Section id="bks-pz-88" tone="muted" tight labelledBy="bks-pz-88-titel">
         <SectionHeading
-          eyebrow="BKS PZ 88"
+          id="bks-pz-88-titel"
           title="BKS PZ 88: zwei eigene Bestellwege"
           lead="Schließzylinder BKS PZ 88 in Messing vernickelt, ohne Sicherungskarte, nach Ihren Maßen: als Einzelschließung mit eigenem Schlüssel je Zylinder oder als Sperrschließung mit einem Schlüssel je Gruppe."
         />
@@ -205,7 +191,7 @@ export default async function CylinderOverviewPage() {
         {/* ABUS Magtec.1500 (Paket B28-MAGTEC-01): eigener mechanischer Bereich neben PZ 88, ohne Daten und ohne Preise. */}
         <div id="abus-magtec" className="mt-14 scroll-mt-28 border-t border-border pt-10">
           <SectionHeading
-            eyebrow="ABUS Magtec.1500"
+            id="abus-magtec-titel"
             title="ABUS Magtec.1500: eigener mechanischer Bereich"
             lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als gleichschließende Gruppe. Keine elektronische Schließanlage."
           />
@@ -220,13 +206,12 @@ export default async function CylinderOverviewPage() {
         </div>
       </Section>
 
-      {/* 01 Grundprinzip: Text links, Schließplan rechts */}
-      <Section tight>
+      {/* Grundprinzip: Text links, Schließplan rechts */}
+      <Section tight labelledBy="grundprinzip-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
-              nummer="01"
-              eyebrow="Einfach erklärt"
+              id="grundprinzip-titel"
               title="Mehrere Zylinder, ein Schlüssel"
               lead={page?.intro}
             />
@@ -260,7 +245,7 @@ export default async function CylinderOverviewPage() {
                   key={item}
                   className="flex items-start gap-3 border-b border-border py-4 text-small text-foreground-muted"
                 >
-                  <GlyphSchluessel size={18} className="mt-0.5 shrink-0 text-area-strong" />
+                  <GlyphHaken size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
                   {item}
                 </li>
               ))}
@@ -300,7 +285,7 @@ export default async function CylinderOverviewPage() {
                   fotos,
                 )}
               />
-              <figcaption className="mt-2 px-5 font-mono text-caption uppercase tracking-label text-foreground-muted sm:px-0">
+              <figcaption className="mt-2 px-5 text-caption text-foreground-muted sm:px-0">
                 Im Zylinder: Der passende Schlüssel hebt jeden Stift bis an die Trennlinie
               </figcaption>
             </figure>
@@ -311,7 +296,7 @@ export default async function CylinderOverviewPage() {
         {rubrik && (
           <div className="mt-14 grid gap-8 border-t border-border pt-10 lg:grid-cols-12 lg:gap-gutter">
             <div className="lg:col-span-5">
-              <h3 className="font-mono text-caption uppercase tracking-label text-foreground-muted">So läuft Ihr Auftrag ab</h3>
+              <h3 className="text-caption font-semibold text-foreground-muted">So läuft Ihr Auftrag ab</h3>
               <p className="mt-2 text-title-sm font-semibold text-foreground">Von der Zusammenstellung bis zur Lieferung</p>
             </div>
             <RubrikAblauf rubrik={rubrik} className="lg:col-span-7" />
@@ -322,30 +307,27 @@ export default async function CylinderOverviewPage() {
       {/* Hersteller früh auf der Seite (FA-INHALT-02): BKS und ABUS bei Sperrschließungen */}
       <HerstellerBereich hersteller={hersteller} bereich="sperrschliessung" tone="sunken" />
 
-      {/* 02 Bauformen: Stückliste mit Fach-Icons */}
-      <Section id="bauformen" tone="muted">
+      {/* Bauformen: Stückliste mit Bild je Bauform */}
+      <Section id="bauformen" tone="muted" labelledBy="bauformen-titel">
         <SectionHeading
-          nummer="02"
-          eyebrow="Bauformen"
+          id="bauformen-titel"
           title="Welche Bauform passt an welche Tür?"
           lead="Die Bauform bestimmt, wie Sie den Zylinder bedienen, zum Beispiel mit Schlüssel auf beiden Seiten oder mit Knauf. Sie wählen sie im Konfigurator für jede Tür einzeln."
         />
 
         <ul className="mt-10 border-t border-border">
-          {forms.map((form) => {
-            const Icon = BAUFORM_ICONS[form.id];
-            return (
+          {forms.map((form) => (
               <li
                 key={form.id}
                 className="grid gap-5 border-b border-border py-6 md:grid-cols-12 md:gap-gutter"
               >
-                <div className="flex items-start gap-4 md:col-span-5">
-                  {Icon ? (
-                    <Icon size={40} className="mt-0.5 shrink-0 text-area-strong" />
-                  ) : (
-                    <BereichIcon area={ROUTE} size={40} className="mt-0.5 shrink-0 text-area-strong" />
-                  )}
-                  <div className="min-w-0">
+                <div className="md:col-span-5">
+                  <Bildrahmen
+                    bildId={BAUFORM_BILD[form.id]}
+                    ratio="4/3"
+                    sizes="(min-width: 1024px) 284px, 50vw"
+                  />
+                  <div className="mt-4 min-w-0">
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-title-sm font-semibold text-foreground">{form.label}</h3>
                       <InfoTip hint={form.info} />
@@ -374,7 +356,7 @@ export default async function CylinderOverviewPage() {
                     </div>
                     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
                       <dt className="font-semibold text-foreground-muted">Grundpreis</dt>
-                      <dd className="text-right font-mono tabular-nums text-foreground">
+                      <dd className="text-right tabular-nums text-foreground">
                         {form.priceUnconfirmed ? PREIS_AUF_ANFRAGE : formatCents(form.basePriceCents)}
                       </dd>
                     </div>
@@ -393,8 +375,7 @@ export default async function CylinderOverviewPage() {
                   )}
                 </div>
               </li>
-            );
-          })}
+          ))}
         </ul>
         {formOffen && (
           <p className="mt-4 max-w-measure text-small text-foreground-muted">
@@ -405,11 +386,10 @@ export default async function CylinderOverviewPage() {
         <PreisHinweis alle className="mt-4" />
       </Section>
 
-      {/* 03 Funktion: zwei Spalten durch eine Haarlinie ab md */}
-      <Section>
+      {/* Funktion: zwei Spalten durch eine Haarlinie ab md */}
+      <Section labelledBy="funktion-titel">
         <SectionHeading
-          nummer="03"
-          eyebrow="Funktion"
+          id="funktion-titel"
           title="Funktion des Zylinders"
           lead="Für jede Tür legen Sie fest, was passiert, wenn innen ein Schlüssel steckt. Mit der Not- und Gefahrenfunktion lässt sich die Tür dann trotzdem von außen öffnen. Nicht jede Funktion gibt es für jede Bauform."
         />
@@ -447,7 +427,7 @@ export default async function CylinderOverviewPage() {
               ) : fn.surchargeCents > 0 && (
                 <p className="mt-3 text-small text-foreground-muted">
                   Aufpreis je Zylinder:{' '}
-                  <span className="font-mono tabular-nums text-foreground">
+                  <span className="tabular-nums text-foreground">
                     {formatCents(fn.surchargeCents)}
                   </span>
                 </p>
@@ -460,18 +440,17 @@ export default async function CylinderOverviewPage() {
         <TutorialHinweisSeite verweise={hinweiseFunktion} variante="verweis" ort="gleichschliessende-zylinder" className="mt-6" />
       </Section>
 
-      {/* 04 Messhilfe: nummerierte Schritte links, Messzeichnung rechts */}
-      <Section id="messen" tone="muted">
+      {/* Messhilfe: nummerierte Schritte links, Messzeichnung rechts */}
+      <Section id="messen" tone="muted" labelledBy="messen-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
-              nummer="04"
-              eyebrow="Messhilfe"
+              id="messen-titel"
               title={catalog.measuringInfo.title}
               lead={catalog.measuringInfo.body}
             />
 
-            <ol className="mt-7 border-t border-border">
+            <ol className="mt-7 list-decimal border-t border-border pl-6 marker:font-semibold marker:text-foreground-muted">
               {[
                 {
                   title: 'Stulpschraube suchen',
@@ -489,20 +468,12 @@ export default async function CylinderOverviewPage() {
                   title: 'Jede Tür einzeln notieren',
                   body: 'Türen desselben Gebäudes haben oft verschiedene Maße. Notieren Sie sie getrennt, bevor Sie den Konfigurator öffnen.',
                 },
-              ].map((step, index) => (
-                <li key={step.title} className="flex items-baseline gap-4 border-b border-border py-5">
-                  <span
-                    aria-hidden
-                    className="w-8 shrink-0 font-mono text-small font-semibold tabular-nums text-area-strong"
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-title-sm font-semibold text-foreground">{step.title}</p>
-                    <p className="mt-1 text-small text-foreground-muted">
-                      {step.body}
-                    </p>
-                  </div>
+              ].map((step) => (
+                <li key={step.title} className="min-w-0 border-b border-border py-5 pl-2">
+                  <p className="text-title-sm font-semibold text-foreground">{step.title}</p>
+                  <p className="mt-1 text-small text-foreground-muted">
+                    {step.body}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -513,19 +484,15 @@ export default async function CylinderOverviewPage() {
               Maße deshalb vor dem Absenden noch einmal.
             </Alert>
 
-            <p className="mt-5 flex items-start gap-3 text-small text-foreground-muted">
-              <GlyphInfo size={18} className="mt-0.5 shrink-0 text-foreground-muted" />
-              <span>
-                Im Konfigurator wählen Sie Maß A und Maß B in Schritten von fünf Millimetern aus.
-                Zeichnung und Messhinweis stehen dort direkt neben der Auswahl.
-              </span>
+            <p className="mt-5 max-w-measure text-small text-foreground-muted">
+              Im Konfigurator wählen Sie Maß A und Maß B in Schritten von fünf Millimetern aus.
+              Zeichnung und Messhinweis stehen dort direkt neben der Auswahl.
             </p>
 
             <Link
               href="/ratgeber/zylinder-richtig-ausmessen"
               className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
-              <GlyphLineal size={16} />
               Ausführliche Anleitung zum Ausmessen
             </Link>
 
@@ -539,31 +506,30 @@ export default async function CylinderOverviewPage() {
         </div>
       </Section>
 
-      {/* 05 Bestellbeispiel: ab md Tabelle, darunter dieselben Daten als gestapelte Zeilen */}
-      <Section id="bestellbeispiel" tight>
+      {/* Bestellbeispiel: ab md Tabelle, darunter dieselben Daten als gestapelte Zeilen */}
+      <Section id="bestellbeispiel" tight labelledBy="bestellbeispiel-titel">
         <SectionHeading
-          nummer="05"
-          eyebrow="Beispiel"
+          id="bestellbeispiel-titel"
           title="Beispiel für eine Bestellung"
           lead="Drei Türen mit verschiedenen Maßen bekommen eine gemeinsame Schließung. Wie viele Schlüssel Sie dazu möchten, legen Sie selbst fest."
         />
 
-        <table className="mt-8 hidden w-full border-collapse overflow-hidden rounded-lg border border-border bg-surface text-left md:table">
+        <table className="mt-8 hidden w-full border-collapse overflow-hidden rounded-karte border border-border bg-surface text-left md:table">
           <caption className="sr-only">
             Beispiel für eine Bestellung mit drei gleichschließenden Zylindern
           </caption>
           <thead>
             <tr className="border-b border-border bg-surface-muted">
-              <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                 Tür
               </th>
-              <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                 Bauform
               </th>
-              <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                 Maß A / Maß B
               </th>
-              <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                 Schließung
               </th>
             </tr>
@@ -589,19 +555,19 @@ export default async function CylinderOverviewPage() {
             <div key={row.position} className="border-b border-border py-5">
               <dt className="text-title-sm font-semibold text-foreground">{row.position}</dt>
               <dd className="mt-3 text-small text-foreground-muted">
-                <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <span className="block text-caption font-semibold text-foreground-muted">
                   Bauform
                 </span>
                 {row.form}
               </dd>
-              <dd className="mt-2 font-mono text-small tabular-nums text-foreground">
-                <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dd className="mt-2 text-small tabular-nums text-foreground">
+                <span className="block text-caption font-semibold text-foreground-muted">
                   Maß A / Maß B
                 </span>
-                {row.measure} mm
+                <span className="font-mono">{row.measure} mm</span>
               </dd>
               <dd className="mt-2 text-small text-foreground-muted">
-                <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <span className="block text-caption font-semibold text-foreground-muted">
                   Schließung
                 </span>
                 gleichschließend
@@ -632,14 +598,19 @@ export default async function CylinderOverviewPage() {
         </div>
       </Section>
 
-      {/* 06 Schutz und Optionen: Stückliste mit Preisen */}
-      <Section tone="muted" tight>
+      {/* Schutz und Optionen: Stückliste mit Preisen */}
+      <Section tone="muted" tight labelledBy="schutz-titel">
         <SectionHeading
-          nummer="06"
-          eyebrow="Schutz und Optionen"
+          id="schutz-titel"
           title="Was Sie zusätzlich festlegen können"
-          lead="Diese Optionen wählen Sie im dritten Schritt des Konfigurators. Dazu gehört die Sicherungskarte, also ein Nachweis, ohne den niemand Nachschlüssel bestellen kann. Jede Option können Sie einzeln abwählen."
+          lead="Diese Optionen wählen Sie im dritten Schritt des Konfigurators. Jede Option können Sie einzeln abwählen."
         />
+
+        <div data-nachweis="" className="mt-8 max-w-[797px]">
+          <Alert tone="nachweis">
+            Dazu gehört die Sicherungskarte, also ein Nachweis, ohne den niemand Nachschlüssel bestellen kann.
+          </Alert>
+        </div>
 
         <ul className="mt-10 border-t border-border">
           {extras.map((extra) => (
@@ -659,7 +630,7 @@ export default async function CylinderOverviewPage() {
                   <span className="text-foreground">{PREIS_AUF_ANFRAGE}</span>
                 ) : (
                   <>
-                    <span className="font-mono tabular-nums text-foreground">
+                    <span className="tabular-nums text-foreground">
                       {formatCents(extra.priceCents)}
                     </span>{' '}
                     {extra.unit === 'stueck' ? 'je Zylinder' : 'einmalig je Bestellung'}
@@ -672,11 +643,10 @@ export default async function CylinderOverviewPage() {
         <PreisHinweis alle className="mt-4" />
       </Section>
 
-      {/* 07 Abgrenzung: zwei Spalten durch eine Haarlinie */}
-      <Section id="abgrenzung">
+      {/* Abgrenzung: zwei Spalten durch eine Haarlinie */}
+      <Section id="abgrenzung" labelledBy="abgrenzung-titel">
         <SectionHeading
-          nummer="07"
-          eyebrow="Abgrenzung"
+          id="abgrenzung-titel"
           title="Gleichschließung oder Schließanlage?"
           lead="Mit beiden haben Sie weniger Schlüssel. Der Unterschied ist, ob verschiedene Personen verschiedene Türen öffnen sollen."
         />
@@ -689,7 +659,7 @@ export default async function CylinderOverviewPage() {
               Einfamilienhäuser, Wohnungen mit Nebenräumen, Garagen und kleine Betriebe, in denen
               jede Person überall hinein darf.
             </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-small text-foreground-muted marker:text-area">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-small text-foreground-muted">
               <li>Alle Schlüssel haben dieselben Rechte</li>
               <li>Direkt im Konfigurator bestellbar</li>
               <li>Erweiterbar nur, wenn die Schließung hinterlegt wird</li>
@@ -712,7 +682,7 @@ export default async function CylinderOverviewPage() {
               Hier legen Sie fest, wer welche Tür öffnen darf. Das passt für Mehrfamilienhäuser,
               Verwaltungen, Praxen und Betriebe mit mehreren Bereichen.
             </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-small text-foreground-muted marker:text-area">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-small text-foreground-muted">
               <li>Verschiedene Rechte, zum Beispiel ein Hauptschlüssel für alle Türen</li>
               <li>Sie erfassen Ihr Vorhaben im Projektkonfigurator, statt direkt zu kaufen</li>
               <li>Wir planen mit Schließplan und schicken Ihnen ein Angebot</li>
@@ -731,24 +701,22 @@ export default async function CylinderOverviewPage() {
         </div>
       </Section>
 
-      {/* 08 Nachbestellen mit Sicherungskarte */}
+      {/* Nachbestellen mit Sicherungskarte */}
       <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} nummer="08" tone="muted" />
 
-      {/* 09 Fragen */}
-      <Section tight>
+      {/* Fragen */}
+      <Section tight labelledBy="fragen-titel">
         <SectionHeading
-          nummer="09"
-          eyebrow="Fragen und Antworten"
+          id="fragen-titel"
           title="Häufige Fragen zur Gleichschließung"
         />
         <Accordion items={faq} className="mt-8" />
       </Section>
 
-      {/* 10 Weiterlesen: Stückliste, die ganze Zeile ist der Link */}
-      <Section tone="muted" tight>
+      {/* Weiterlesen: Stückliste, die ganze Zeile ist der Link */}
+      <Section tone="muted" tight labelledBy="weiterlesen-titel">
         <SectionHeading
-          nummer="10"
-          eyebrow="Weiterlesen"
+          id="weiterlesen-titel"
           title="Passende Bereiche"
           lead="Passt eine Gleichschließung nicht, finden Sie hier andere Wege."
         />
@@ -772,6 +740,8 @@ export default async function CylinderOverviewPage() {
           ))}
         </ul>
       </Section>
+
+      <AbschlussBand settings={settings} anfrage={{ href: `/${ROUTE}/konfigurator`, label: 'Zylinder zusammenstellen' }} />
     </>
   );
 }

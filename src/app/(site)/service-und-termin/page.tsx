@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ComponentType } from 'react';
 
 import { getPageContent, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -8,21 +7,15 @@ import { getRichtwerte } from '@/lib/data/richtwerte';
 import { NAV_AREAS, PROCESS_LABELS } from '@/lib/navigation';
 import { enthaeltPlatzhalter, istPlatzhalter } from '@/lib/platzhalter';
 import { cn } from '@/lib/cn';
-import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
-import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { Accordion } from '@/components/ui/accordion';
+import { SchrittPillen } from '@/components/ui/schritt-pillen';
 import { PageHeader } from '@/components/layout/page-header';
 import { ServiceEinsatzRechner } from '@/components/calculator/service-einsatz-rechner';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
-import { AblaufGrafik } from '@/components/visual/generators/ablauf';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
-import { IconBeratungTelefon } from '@/components/visual/icons/beratung-telefon';
-import type { IconProps } from '@/components/visual/icons/icon-base';
-import { IconServiceUndTermin } from '@/components/visual/icons/service-und-termin';
-import { IconStandort } from '@/components/visual/icons/standort';
-import { IconTermin } from '@/components/visual/icons/termin';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent('service-und-termin');
@@ -36,35 +29,31 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Fach-Icon je Weg (ab 24 px, ohne farbigen Kasten, KERN K-008a). */
-const ENTRIES: Array<{ href: string; label: string; description: string; icon: ComponentType<IconProps> }> = [
+/** Die Wege dieser Seite; die Zeile ist der Link, ohne Fach-Icon. */
+const ENTRIES: Array<{ href: string; label: string; description: string }> = [
   {
     href: '/service-und-termin/anfrage',
     label: 'Anfrage zu einer Leistung',
     description: 'Frage oder Anliegen zu einem unserer Fachbereiche.',
-    icon: IconServiceUndTermin,
   },
   {
     href: '/service-und-termin/terminstatus',
     label: 'Terminstatus',
     description: 'Stand Ihres Auftrags mit Vorgangsnummer und E-Mail-Adresse abrufen.',
-    icon: IconTermin,
   },
   {
     href: '/service-und-termin/vor-ort',
     label: 'Service vor Ort nach Termin',
     description: 'Was wir direkt bei Ihnen im Objekt erledigen.',
-    icon: IconStandort,
   },
   {
     href: '/service-und-termin/kontakt',
     label: 'Kontakt',
     description: 'Anschrift, Telefon, E-Mail und Erreichbarkeit.',
-    icon: IconBeratungTelefon,
   },
 ];
 
-/** Die fünf Phasen eines Auftrags: Kopfzeichnung (Abschnitt 03) und Definitionsliste (03.1). */
+/** Die fünf Phasen eines Auftrags: Schrittpillen (Abschnitt 03) und Definitionsliste (03.1). */
 const PHASEN: Array<{ kurz: string; name: string; text: string }> = [
   {
     kurz: 'Bedarfsanalyse',
@@ -92,8 +81,6 @@ const PHASEN: Array<{ kurz: string; name: string; text: string }> = [
     text: 'Zum Schluss bekommen Sie alle Unterlagen. Dazu gehören Sicherungskarten, Schließpläne, Bedienungsanleitungen und Protokolle. So bleibt die Anlage nachvollziehbar und lässt sich später erweitern.',
   },
 ];
-const PHASEN_SCHRITTE = PHASEN.map((p) => p.kurz).join('|');
-const PHASEN_TITEL = `Phasen eines Auftrags: ${PHASEN.map((p) => p.kurz).join(', ')}`;
 
 /** Sichtbare FAQ der Seite — auch Grundlage der strukturierten Daten. */
 const SERVICE_FAQ = [
@@ -133,7 +120,6 @@ export default async function ServiceUndTerminPage() {
 
   const ablauf = PROCESS_LABELS['gefuehrte-anfrage'];
   const prozesse = Object.keys(PROCESS_LABELS) as Array<keyof typeof PROCESS_LABELS>;
-  const weitereLinks = (page?.seo.internalLinks ?? []).filter((link) => !enthaeltPlatzhalter(link.label));
 
   return (
     <>
@@ -147,76 +133,62 @@ export default async function ServiceUndTerminPage() {
         })}
       />
 
-      {/* Kopf: Phasenzeichnung als Blickfang, Fach-Icon klein neben der Augenbraue (B-13) */}
       <PageHeader
+        art="themenwelt"
         bereich="service-und-termin"
         eyebrow="Service und Termin"
         title={page?.headline ?? 'Service und Termin'}
         lead={ohnePlatzhalter(page?.subline)}
         crumbs={[{ href: '/service-und-termin', label: 'Service und Termin' }]}
-        visual={
-          <div className="rounded-lg bg-area-soft/40 p-4 sm:p-6">
-            <AblaufGrafik params={{ schritte: PHASEN_SCHRITTE, format: 'schmal' }} title={PHASEN_TITEL} className="sm:hidden" />
-            <AblaufGrafik params={{ schritte: PHASEN_SCHRITTE }} title={PHASEN_TITEL} className="hidden sm:block" />
-          </div>
-        }
       >
         <dl className="grid grid-cols-2 border-y border-border">
           <div className="py-4">
-            <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Wege</dt>
-            <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
-              {ENTRIES.length}
-            </dd>
+            <dt className="text-caption font-semibold text-foreground-muted">Wege</dt>
+            <dd className="mt-1 text-title font-bold tabular-nums text-foreground">{ENTRIES.length}</dd>
           </div>
           <div className="border-l border-border py-4 pl-3 sm:pl-4">
-            <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ablauf</dt>
-            <dd className="mt-1 text-title-sm font-semibold text-foreground">{ablauf.label}</dd>
+            <dt className="text-caption font-semibold text-foreground-muted">Ablauf</dt>
+            <dd className="mt-1 text-title font-bold text-foreground">{ablauf.label}</dd>
           </div>
         </dl>
       </PageHeader>
 
-      {/* 01 Wege: Stückliste mit Fach-Icons, die ganze Zeile ist der Link */}
-      <Section>
+      {/* Wege: Stückliste, die ganze Zeile ist der Link */}
+      <Section labelledBy="wege-titel">
         <SectionHeading
-          nummer="01"
-          eyebrow="Anliegen"
+          id="wege-titel"
           title="Wählen Sie Ihr Anliegen"
           lead={ohnePlatzhalter(page?.intro)}
         />
 
         <ul className="mt-12 border-t border-border">
-          {ENTRIES.map((entry) => {
-            const Icon = entry.icon;
-            return (
-              <li key={entry.href} className="group relative border-b border-border">
-                {/* Ein Link deckt die Zeile ab; sein Name ist das Linkziel. */}
-                <Link href={entry.href} className="absolute inset-0 rounded-lg">
-                  <span className="sr-only">{entry.label}</span>
-                </Link>
-                <div className="pointer-events-none flex items-center gap-5 py-6 sm:gap-8">
-                  <Icon size={40} className="shrink-0 text-area-strong" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-area-strong">
-                      {entry.label}
-                    </p>
-                    <p className="mt-2 max-w-measure text-small text-foreground-muted">{entry.description}</p>
-                  </div>
-                  <GlyphPfeilRechts
-                    size={18}
-                    className="shrink-0 text-foreground-muted transition-transform duration-quick zeiger:group-hover:translate-x-1"
-                  />
+          {ENTRIES.map((entry) => (
+            <li key={entry.href} className="group relative border-b border-border">
+              {/* Ein Link deckt die Zeile ab; sein Name ist das Linkziel. */}
+              <Link href={entry.href} className="absolute inset-0 rounded-feld">
+                <span className="sr-only">{entry.label}</span>
+              </Link>
+              <div className="pointer-events-none flex items-center gap-5 py-6 sm:gap-8">
+                <div className="min-w-0 flex-1">
+                  <p className="text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
+                    {entry.label}
+                  </p>
+                  <p className="mt-2 max-w-measure text-small text-foreground-muted">{entry.description}</p>
                 </div>
-              </li>
-            );
-          })}
+                <GlyphPfeilRechts
+                  size={18}
+                  className="shrink-0 text-foreground-muted transition-transform duration-quick zeiger:group-hover:translate-x-1"
+                />
+              </div>
+            </li>
+          ))}
         </ul>
       </Section>
 
-      {/* 02 Bereiche: Haarlinienraster, keine Karten */}
-      <Section tone="muted">
+      {/* Bereiche: Haarlinienraster, keine Karten */}
+      <Section tone="muted" labelledBy="bereiche-titel">
         <SectionHeading
-          nummer="02"
-          eyebrow="Wege zu uns"
+          id="bereiche-titel"
           title="Vier Abläufe"
           lead="Je nach Anliegen ist ein anderer Weg der schnellste. Die Bedienung ist überall gleich."
         />
@@ -228,7 +200,7 @@ export default async function ServiceUndTerminPage() {
               <li
                 key={key}
                 className={cn(
-                  'shrink-0 basis-3/4 snap-start rounded-lg border border-border bg-surface p-5 md:basis-auto md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-8',
+                  'shrink-0 basis-3/4 snap-start rounded-karte border border-border bg-surface p-5 md:basis-auto md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-8',
                   index % 2 === 1 && 'md:border-l',
                   index % 4 === 0 ? 'lg:border-l-0' : 'lg:border-l',
                 )}
@@ -265,19 +237,20 @@ export default async function ServiceUndTerminPage() {
         </ul>
       </Section>
 
-      {/* 03 Vorgehen: Kopf läuft mit (5/7), Teile 03.1–03.4 einklappbar (B-09), Phasen als Definitionsliste */}
-      <Section>
+      {/* Vorgehen: Kopf läuft mit, Teile 03.1–03.4 einklappbar, Phasen als Schrittpillen und Definitionsliste */}
+      <Section labelledBy="vorgehen-titel">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
-              nummer="03"
-              eyebrow="Vorgehen"
+              id="vorgehen-titel"
               title="So arbeiten wir"
               lead="Wir planen Schließ- und Sicherheitstechnik als Ganzes, nicht als einzelne Produkte."
             />
           </div>
 
           <div className="lg:col-span-7">
+            <SchrittPillen schritte={PHASEN.map((phase) => phase.kurz)} className="mb-10" />
+
             <div className="prose-sm24">
               <p>
                 Jeder Auftrag beginnt mit einem genauen Blick auf das, was schon da ist. Wir suchen
@@ -290,10 +263,7 @@ export default async function ServiceUndTerminPage() {
             <div className="mt-10 border-t border-border">
               <details className="group border-b border-border" open>
                 <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
-                  <h3 className="min-w-0 text-title-sm font-semibold">
-                    <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.1</span>
-                    Ein Auftrag in fünf Schritten
-                  </h3>
+                  <h3 className="min-w-0 text-title-sm font-semibold">Ein Auftrag in fünf Schritten</h3>
                   <GlyphWinkelUnten size={18} className="shrink-0 text-foreground-muted transition-transform duration-base ease-standard group-open:rotate-180" />
                 </summary>
                 <div className="sm24-fade pb-8 [--sm24-duration:var(--dauer-quick)]">
@@ -303,12 +273,9 @@ export default async function ServiceUndTerminPage() {
                     </p>
                   </div>
                   <dl className="mt-6 max-w-measure border-t border-border">
-                    {PHASEN.map((phase, i) => (
+                    {PHASEN.map((phase) => (
                       <div key={phase.kurz} className="border-b border-border py-5 last:border-b-0">
-                        <dt className="flex items-baseline gap-3 text-title-sm font-semibold text-foreground">
-                          <span className="font-mono text-caption font-normal tabular-nums text-foreground-muted">{String(i + 1).padStart(2, '0')}</span>
-                          <span>{phase.name}</span>
-                        </dt>
+                        <dt className="text-title-sm font-semibold text-foreground">{phase.name}</dt>
                         <dd className="mt-2 hyphens-auto text-body text-foreground-muted">{phase.text}</dd>
                       </div>
                     ))}
@@ -317,10 +284,7 @@ export default async function ServiceUndTerminPage() {
               </details>
               <details className="group border-b border-border">
                 <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
-                  <h3 className="min-w-0 text-title-sm font-semibold">
-                    <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.2</span>
-                    Produkte und Technik
-                  </h3>
+                  <h3 className="min-w-0 text-title-sm font-semibold">Produkte und Technik</h3>
                   <GlyphWinkelUnten size={18} className="shrink-0 text-foreground-muted transition-transform duration-base ease-standard group-open:rotate-180" />
                 </summary>
                 <div className="sm24-fade pb-8 [--sm24-duration:var(--dauer-quick)]">
@@ -336,10 +300,7 @@ export default async function ServiceUndTerminPage() {
               </details>
               <details className="group border-b border-border">
                 <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
-                  <h3 className="min-w-0 text-title-sm font-semibold">
-                    <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.3</span>
-                    Erweitern und warten
-                  </h3>
+                  <h3 className="min-w-0 text-title-sm font-semibold">Erweitern und warten</h3>
                   <GlyphWinkelUnten size={18} className="shrink-0 text-foreground-muted transition-transform duration-base ease-standard group-open:rotate-180" />
                 </summary>
                 <div className="sm24-fade pb-8 [--sm24-duration:var(--dauer-quick)]">
@@ -355,10 +316,7 @@ export default async function ServiceUndTerminPage() {
               </details>
               <details className="group border-b border-border">
                 <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 py-5 text-foreground transition-colors duration-quick hover:text-accent [&::-webkit-details-marker]:hidden">
-                  <h3 className="min-w-0 text-title-sm font-semibold">
-                    <span className="block font-mono text-caption font-normal tabular-nums text-foreground-muted">03.4</span>
-                    Gewerbeobjekte und öffentliche Einrichtungen
-                  </h3>
+                  <h3 className="min-w-0 text-title-sm font-semibold">Gewerbeobjekte und öffentliche Einrichtungen</h3>
                   <GlyphWinkelUnten size={18} className="shrink-0 text-foreground-muted transition-transform duration-base ease-standard group-open:rotate-180" />
                 </summary>
                 <div className="sm24-fade pb-8 [--sm24-duration:var(--dauer-quick)]">
@@ -377,11 +335,10 @@ export default async function ServiceUndTerminPage() {
         </div>
       </Section>
 
-      {/* 04 Rechenhilfe */}
-      <Section tone="sunken" id="orientierung">
+      {/* Rechenhilfe */}
+      <Section tone="muted" id="orientierung" labelledBy="orientierung-titel">
         <SectionHeading
-          nummer="04"
-          eyebrow="Orientierung"
+          id="orientierung-titel"
           title="Womit Sie bei einem Serviceeinsatz rechnen können"
           lead="Für häufige Leistungen vor Ort erhalten Sie hier eine erste Orientierung. Den verbindlichen Preis nennen wir nach der Prüfung Ihrer Anfrage."
         />
@@ -393,42 +350,22 @@ export default async function ServiceUndTerminPage() {
         </div>
       </Section>
 
-      {/* 05 Fragen */}
-      <Section>
+      {/* Fragen */}
+      <Section labelledBy="fragen-titel">
         <SectionHeading
-          nummer="05"
-          eyebrow="Fachwissen"
+          id="fragen-titel"
           title="Häufige Fragen"
           lead="Antworten zu Ablauf, Technik und Kosten."
         />
         <Accordion items={SERVICE_FAQ} className="mt-12 max-w-4xl" />
       </Section>
 
-      {/* 06 Erreichbarkeit, darunter die Verweise als Stückliste */}
-      <Section tight tone="muted">
-        <SectionHeading nummer="06" eyebrow="Erreichbarkeit" title="So erreichen Sie uns" />
-
-        <Erreichbarkeit angabe={erreichbarkeit(settings)} groesse="gross" className="mt-12 max-w-xl border-t border-border pt-6" />
-
-        {weitereLinks.length > 0 && (
-          <ul className="mt-12 border-t border-border">
-            {weitereLinks.map((link) => (
-              <li key={link.href} className="border-b border-border">
-                <Link
-                  href={link.href}
-                  className="group flex min-h-touch items-center justify-between gap-4 py-4 text-body font-semibold text-accent"
-                >
-                  <span>{link.label}</span>
-                  <GlyphPfeilRechts
-                    size={18}
-                    className="shrink-0 transition-transform duration-quick zeiger:group-hover:translate-x-1"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>
+      {/* Erreichbarkeit: Abschluss der Seite; die Verweise der Seite stehen als Wege oben. */}
+      <AbschlussBand
+        settings={settings}
+        anfrage={{ href: '/service-und-termin/anfrage', label: 'Anfrage zu einer Leistung' }}
+        titel="So erreichen Sie uns"
+      />
     </>
   );
 }

@@ -1,30 +1,24 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ComponentType } from 'react';
 
-import { getBildstellen, getPageContent, getRubrik, getServicePages } from '@/lib/data';
+import { getBildstellen, getPageContent, getRubrik, getServicePages, getSettings } from '@/lib/data';
 import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
-import { cn } from '@/lib/cn';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
+import { Bildkarte } from '@/components/ui/bildkarte';
+import { PfeilLink } from '@/components/ui/pfeil-link';
+import { Wischleiste } from '@/components/ui/wischleiste';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { gegenrichtung } from '@/components/seo/verweise';
-import { BereichIcon } from '@/components/visual/bereich-icon';
 import { TUER_SCHUTZ_AUSSCHNITT } from '@/components/visual/generators/tuer-schutz';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { IconAlarmtechnik } from '@/components/visual/icons/alarmtechnik';
-import { IconAussenhautsicherung } from '@/components/visual/icons/aussenhautsicherung';
-import { IconKombinierteKonzepte } from '@/components/visual/icons/kombinierte-konzepte';
-import { IconMechanischerSchutz } from '@/components/visual/icons/mechanischer-schutz';
-import { IconPanikAlarmtaster } from '@/components/visual/icons/panik-alarmtaster';
-import { IconSmarteFunktionen } from '@/components/visual/icons/smarte-funktionen';
-import { IconVideoueberwachung } from '@/components/visual/icons/videoueberwachung';
 
 import { HINWEIS_TON_UND_AUFZEICHNUNG } from './rechtshinweis-ton';
 
@@ -42,18 +36,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Fach-Icon je Leistung — rein dekorativ, die Inhalte kommen aus der Datenschicht. */
-const SERVICE_ICONS: Record<string, ComponentType<{ size?: number; className?: string }>> = {
-  videoueberwachung: IconVideoueberwachung,
-  alarmtechnik: IconAlarmtechnik,
-  aussenhautsicherung: IconAussenhautsicherung,
-  'mechanischer-schutz': IconMechanischerSchutz,
-  'smarte-funktionen': IconSmarteFunktionen,
-  'panik-und-alarmtaster': IconPanikAlarmtaster,
-  'kombinierte-konzepte': IconKombinierteKonzepte,
+/** Bildstelle je Leistung für die Kachel (Kennung aus der Bildstellenliste). */
+const KACHELBILD: Record<string, string> = {
+  videoueberwachung: 'L40',
+  alarmtechnik: 'L41',
+  aussenhautsicherung: 'L42',
+  'mechanischer-schutz': 'L43',
+  'smarte-funktionen': 'L44',
+  'panik-und-alarmtaster': 'L45',
+  'kombinierte-konzepte': 'L46',
 };
 
-/** Der Grundsatz, nach dem wir die Bereiche zusammenstellen. */
 /** Abschnitt 04: Grundlage und Einstieg, mit denselben Texten wie bisher in den Karten. */
 const WEITER = [
   {
@@ -72,6 +65,7 @@ const WEITER = [
   },
 ] as const;
 
+/** Der Grundsatz, nach dem wir die Bereiche zusammenstellen. */
 const PRINCIPLE = [
   {
     term: 'Mechanik hält auf',
@@ -102,10 +96,11 @@ const PRINCIPLE = [
 export default async function SicherheitstechnikPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('sicherheitstechnik');
-  const [page, services, fotos] = await Promise.all([
+  const [page, services, fotos, settings] = await Promise.all([
     getPageContent(ROUTE),
     getServicePages(ROUTE),
     getBildstellen(),
+    getSettings(),
   ]);
 
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
@@ -131,8 +126,8 @@ export default async function SicherheitstechnikPage() {
         })}
       />
 
-      {/* Kopf: Fach-Icon als Anker und Ziel des Seitenwechsels (B-13) */}
       <PageHeader
+        art="themenwelt"
         rubrik={rubrik}
         bereich="sicherheitstechnik"
         eyebrow="Leistungsbereich"
@@ -140,52 +135,46 @@ export default async function SicherheitstechnikPage() {
         lead={page?.subline}
         crumbs={[{ href: `/${ROUTE}`, label: 'Sicherheitstechnik' }]}
         actions={
-          <ButtonLink href={`/${ROUTE}/sicherheitscheck`} size="lg" pfeil>
+          <ButtonLink href={`/${ROUTE}/sicherheitscheck`} size="lg" pfeil className="w-full sm:w-auto">
             Sicherheitscheck starten
           </ButtonLink>
         }
       />
 
-      {/* 01 Grundsatz: Kopf links, nummerierte Stückliste rechts */}
-      <Section>
+      {/* Grundsatz: Überschrift links, Liste rechts; darunter Hauseingang und Ablauf */}
+      <Section labelledBy="einordnung-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading
+            id="einordnung-titel"
             className="lg:col-span-5"
-            nummer="01"
-            eyebrow="Einordnung"
             title="Mechanik hält auf, Meldetechnik erkennt, Alarmierung informiert"
             lead={page?.intro}
           />
 
           <ol className="border-t border-border lg:col-span-7">
-            {PRINCIPLE.map((item, index) => (
+            {PRINCIPLE.map((item) => (
               <li key={item.term} className="group relative border-b border-border">
                 {/* Die ganze Zeile ist der Link: ein Link deckt die Zeile ab, sein Name ist nur das Linkziel. */}
                 <Link
                   href={item.href}
-                  className="absolute inset-0 rounded-lg"
+                  className="absolute inset-0 rounded-karte"
                 >
                   <span className="sr-only">{item.linkLabel}</span>
                 </Link>
-                <div className="pointer-events-none grid grid-cols-12 gap-x-4 py-6">
-                  <span className="col-span-2 font-mono text-title font-semibold tabular-nums text-area-strong sm:col-span-1">
-                    {String(index + 1).padStart(2, '0')}
+                <div className="pointer-events-none py-6">
+                  <p className="text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
+                    {item.term}
+                  </p>
+                  <p className="mt-2 max-w-measure text-body text-foreground-muted">
+                    {item.body}
+                  </p>
+                  <span className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent">
+                    {item.linkLabel}
+                    <GlyphPfeilRechts
+                      size={16}
+                      className="transition-transform duration-quick group-hover:translate-x-1"
+                    />
                   </span>
-                  <div className="col-span-10 sm:col-span-11">
-                    <p className="text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-area-strong">
-                      {item.term}
-                    </p>
-                    <p className="mt-2 max-w-measure text-body text-foreground-muted">
-                      {item.body}
-                    </p>
-                    <span className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent">
-                      {item.linkLabel}
-                      <GlyphPfeilRechts
-                        size={16}
-                        className="transition-transform duration-quick group-hover:translate-x-1"
-                      />
-                    </span>
-                  </div>
                 </div>
               </li>
             ))}
@@ -211,7 +200,7 @@ export default async function SicherheitstechnikPage() {
           </div>
 
           <div className="border-y border-border py-6 lg:col-span-5">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <p className="text-caption font-semibold text-foreground-muted">
               So läuft Ihr Auftrag ab
             </p>
             <p className="mt-2 text-title-sm font-semibold text-foreground">{process.label}</p>
@@ -219,105 +208,49 @@ export default async function SicherheitstechnikPage() {
             {/* Schritte aus den Rubrikdaten (G-10, G-11) */}
             {rubrik && <RubrikAblauf rubrik={rubrik} className="mt-6" />}
             <div className="mt-5">
-              <ButtonLink href={`/${ROUTE}/sicherheitscheck`} variant="outline">
+              <PfeilLink href={`/${ROUTE}/sicherheitscheck`} variante="sektion">
                 Sicherheitscheck starten
-              </ButtonLink>
+              </PfeilLink>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* 02 Bereiche: Raster mit Haarlinien wie die Tür- und Schließtechnik */}
-      <Section tone="muted">
+      {/* Bereiche: Kacheln mit Bild, in einer Wischleiste */}
+      <Section tone="muted" labelledBy="bereiche-titel">
         <SectionHeading
-          nummer="02"
-          eyebrow="Bereiche"
+          id="bereiche-titel"
           title="Die Bereiche im Einzelnen"
           lead="Jeder Bereich hat eine eigene Seite. Welche Bereiche zu Ihrem Gebäude passen, klären wir im Sicherheitscheck."
         />
 
-        <ul className="mt-12 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => {
-            const Icon = SERVICE_ICONS[service.slug];
-            const anzahl = services.length;
-            const letzte = index === anzahl - 1;
-            /* Die letzte Zelle füllt die Restzeile: bei 2 Spalten (sm) und 3 Spalten (lg)
-               bleibt keine Zelle allein stehen. Ist sie breiter, liegt Icon neben Text. */
-            const breitSm = letzte && anzahl % 2 === 1;
-            const breitLg = letzte && anzahl % 3 !== 0;
-            return (
-              <li
-                key={service.id}
-                className={cn(
-                  'border-b border-border',
-                  index % 2 === 1 ? 'sm:border-l' : 'sm:border-l-0',
-                  index % 3 === 0 ? 'lg:border-l-0' : 'lg:border-l',
-                  breitSm ? 'sm:col-span-2' : 'sm:col-span-1',
-                  breitLg ? (anzahl % 3 === 1 ? 'lg:col-span-3' : 'lg:col-span-2') : 'lg:col-span-1',
-                )}
-              >
-                <Link
-                  href={`/${ROUTE}/${service.slug}`}
-                  className={cn(
-                    'group flex h-full flex-col p-6 transition-colors duration-quick hover:bg-area-soft sm:p-8',
-                    breitSm && 'sm:flex-row sm:items-center sm:gap-8',
-                    breitLg && 'lg:flex-row lg:items-center lg:gap-8',
-                    breitSm && !breitLg && 'lg:flex-col',
-                  )}
-                >
-                  {Icon ? (
-                    <Icon size={40} className="shrink-0 text-area-strong" />
-                  ) : (
-                    <BereichIcon area={ROUTE} size={40} className="shrink-0 text-area-strong" />
-                  )}
-                  <span
-                    className={cn(
-                      'mt-6 block min-w-0 flex-1',
-                      breitSm && 'sm:mt-0',
-                      breitLg ? 'lg:mt-0' : breitSm && 'lg:mt-6',
-                    )}
-                  >
-                    <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-area-strong">
-                      {service.title}
-                    </span>
-                    <span className="mt-2 block text-small text-foreground-muted">
-                      {service.summary}
-                    </span>
-                  </span>
-                  <span
-                    className={cn(
-                      'mt-6 flex shrink-0 items-center justify-between gap-3',
-                      breitSm && 'sm:mt-0',
-                      breitLg ? 'lg:mt-0' : breitSm && 'lg:mt-6',
-                    )}
-                  >
-                    <span className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-                      Zum Bereich
-                    </span>
-                    <GlyphPfeilRechts
-                      size={18}
-                      className="shrink-0 text-foreground-muted transition-transform duration-quick group-hover:translate-x-1"
-                    />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <Wischleiste labelledBy="bereiche-titel" spalten={3} className="mt-12">
+          {services.map((service) => (
+            <Bildkarte
+              key={service.id}
+              variante="klein"
+              titel={service.title}
+              href={`/${ROUTE}/${service.slug}`}
+              text={service.summary}
+              bildId={KACHELBILD[service.slug]}
+              format="4/3"
+              sizes="(min-width: 1024px) 387px, 293px"
+            />
+          ))}
+        </Wischleiste>
       </Section>
 
-      {/* 03 Recht und Verantwortung: Kasten mit Haarlinien */}
-      <Section id="recht-und-verantwortung">
+      {/* Recht und Verantwortung: Kasten mit Haarlinien */}
+      <Section id="recht-und-verantwortung" labelledBy="recht-titel">
         <SectionHeading
-          nummer="03"
-          eyebrow="Recht und Verantwortung"
+          id="recht-titel"
           title="Was Sie beim Betrieb von Video, Audio und Protokollen beachten müssen"
           lead="Diese Punkte klären wir vor der Planung, damit die Technik so aufgebaut wird, wie Sie sie später auch betreiben dürfen."
         />
 
         <div
           role="note"
-          className="mt-12 flex max-w-3xl gap-4 rounded-lg border border-border bg-surface p-5 sm:p-6"
+          className="mt-12 flex max-w-3xl gap-4 rounded-karte border border-border bg-surface p-5 sm:p-6"
         >
           <GlyphInfo size={22} className="mt-1 shrink-0 text-accent" />
           <div className="min-w-0">
@@ -365,18 +298,18 @@ export default async function SicherheitstechnikPage() {
         </div>
       </Section>
 
-      {/* 04 · Weiterlesen: Grundschutz und Bestandsaufnahme als Stückliste, darunter die
+      {/* Weiterlesen: Grundschutz und Bestandsaufnahme als Liste, darunter die
           Seitenverweise aus der Redaktion als Haarlinienzeilen */}
-      <Section tone="muted" tight>
-        <SectionHeading nummer="04" eyebrow="Weiterlesen" title="Passende Seiten" />
+      <Section tone="muted" tight labelledBy="weiter-titel">
+        <SectionHeading id="weiter-titel" title="Passende Seiten" />
 
         <ul className="mt-8 grid border-t border-border md:grid-cols-2">
           {WEITER.map((eintrag, index) => (
             <li
               key={eintrag.href}
-              className={cn('border-b border-border py-6 md:px-8', index === 0 ? 'md:pl-0' : 'md:border-l md:pr-0')}
+              className={index === 0 ? 'border-b border-border py-6 md:pr-8' : 'border-b border-border py-6 md:border-l md:px-8'}
             >
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <p className="text-caption font-semibold text-foreground-muted">
                 {eintrag.etikett}
               </p>
               <p className="mt-2 text-title-sm font-semibold text-foreground">{eintrag.titel}</p>
@@ -414,6 +347,11 @@ export default async function SicherheitstechnikPage() {
           </ul>
         )}
       </Section>
+
+      <AbschlussBand
+        settings={settings}
+        anfrage={{ href: `/${ROUTE}/sicherheitscheck`, label: 'Sicherheitscheck starten' }}
+      />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import { RubrikAnkunft } from '@/components/rubrik/rubrik-ankunft';
 import { HeroBild } from '@/components/start/start-hero';
 import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
@@ -134,11 +135,26 @@ export function PageHeader({
   if (art === 'themenwelt') {
     return (
       <header className="flaeche-dunkel relative isolate overflow-hidden">
-        {bild?.bildId && (
+        {/* Ein Foto der Bildstelle (vom Betrieb hochgeladen) geht dem Bild der Hero-Familie vor, wie beim Kopfbild
+            der Leistungsseite. Es trägt keinen geplanten Negativraum, darum dunkelt ein Verlauf die Textseite ab. */}
+        {bild?.foto ? (
+          <div className="absolute inset-0 -z-10">
+            <Image
+              src={bild.foto.url}
+              alt={bild.foto.alt}
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover object-[right_center]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/20" />
+          </div>
+        ) : bild?.bildId ? (
           <div className="absolute inset-0 -z-10">
             <HeroBild bildId={bild.bildId} />
           </div>
-        )}
+        ) : null}
         <div className="shell pb-12 pt-2 lg:min-h-[520px] lg:pb-20">
           {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-6 lg:mb-12" />}
           <div className="max-w-[695px]">{text}</div>
