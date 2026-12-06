@@ -696,7 +696,11 @@ export default async function ElektronischeZutrittsloesungenPage() {
         </p>
       </Section>
 
-      <AbschlussBand settings={settings} anfrage={{ href: `/${ROUTE}/konfigurator`, label: 'Kostenlos anfragen' }} />
+      <AbschlussBand
+        settings={settings}
+        anfrage={{ href: `/${ROUTE}/konfigurator`, label: 'Kostenlos anfragen' }}
+        dekor="signal"
+      />
     </>
   );
 }

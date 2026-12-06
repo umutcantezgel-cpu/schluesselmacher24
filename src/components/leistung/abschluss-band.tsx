@@ -1,4 +1,5 @@
 import { BandDunkel } from '@/components/layout/band-dunkel';
+import type { BandDekor } from '@/components/layout/band-dunkel-buehne';
 import { ButtonLink } from '@/components/ui/button';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { kontakt } from '@/lib/rechtliches/firma';
@@ -19,9 +20,18 @@ export interface AbschlussBandProps {
   titel?: string;
   lead?: string;
   id?: string;
+  /** Schwebende Tiefenebene des Bandes (Motion-Paket M6); Standard `zylinder`. */
+  dekor?: BandDekor;
 }
 
-export function AbschlussBand({ settings, anfrage, titel = 'Beratung und Kontakt', lead, id = 'abschluss' }: AbschlussBandProps) {
+export function AbschlussBand({
+  settings,
+  anfrage,
+  titel = 'Beratung und Kontakt',
+  lead,
+  id = 'abschluss',
+  dekor,
+}: AbschlussBandProps) {
   const { telefon: nummer } = kontakt(settings.company);
   const href = telefonLink(nummer);
   const erreichbar = erreichbarkeit(settings);
@@ -30,6 +40,7 @@ export function AbschlussBand({ settings, anfrage, titel = 'Beratung und Kontakt
       id={id}
       titel={titel}
       lead={lead}
+      dekor={dekor}
       zeilen={[erreichbar.kernaussage, ...erreichbar.zeilen]}
       aktionen={
         <>

@@ -99,8 +99,12 @@ export interface SectionHeadingProps {
  * Kopf zu Inhalt 32 px (`mb-8`).
  */
 export function SectionHeading({ title, lead, align = 'left', className, id, link }: SectionHeadingProps) {
+  // Motion-Paket M6: Titel steigt hinter einer Maske auf, Einleitung und Rechts-Link folgen um 90 ms versetzt
+  // (`data-ein-art="titel"`, reines CSS über den EinBeobachter); das Markup der Überschrift bleibt unverändert.
   return (
     <div
+      data-ein="wait"
+      data-ein-art="titel"
       className={cn(
         'mb-8',
         link ? 'md:flex md:items-end md:justify-between md:gap-8' : 'max-w-2xl',

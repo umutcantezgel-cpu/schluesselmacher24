@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { RubrikAnkunft } from '@/components/rubrik/rubrik-ankunft';
 import { HeroBild } from '@/components/start/start-hero';
 import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
+import { IrisReveal } from '@/components/visual/motion/iris-reveal';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import type { AreaKey, Rubrik } from '@/lib/types';
 import { cn } from '@/lib/cn';
@@ -56,6 +57,8 @@ export interface PageHeaderProps {
   haken?: string[];
   /** Funktionszeichnung, die als Funktion bleibt (Dokument 09, Abschnitt 4); steht, wenn kein Bild gesetzt ist. */
   funktion?: ReactNode;
+  /** Auftritt des Kopfbildes (Motion-Paket M6): `iris` öffnet es beim ersten Bild als Blende (DE-MOTION-04). */
+  bildAuftritt?: 'iris';
   /**
    * @deprecated Kopfzeichnung des alten Kopfes. Steht nur noch, bis die Route auf `bild` oder `funktion`
    * umgestellt ist (Dokument 09, Abschnitt 6: jeder Zwischenstand bleibt lauffähig).
@@ -96,6 +99,7 @@ export function PageHeader({
   haken,
   funktion,
   visual,
+  bildAuftritt,
 }: PageHeaderProps) {
   const ankunft = rubrik && rubrik.status === 'live' && art !== 'arbeit' ? rubrik : null;
   const titelGroesse = art === 'themenwelt' ? 'text-display' : art === 'arbeit' ? 'text-headline' : 'text-seitentitel';
@@ -174,15 +178,21 @@ export function PageHeader({
         {mitSpalte ? (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,609px)_minmax(0,503px)] lg:items-center lg:justify-between lg:gap-x-16">
             {mitBild && bild ? (
-              <div className="lg:order-2">
-                <Bildrahmen
-                  bildId={bild.bildId}
-                  foto={bild.foto}
-                  ratio={bild.ratio ?? '4/3'}
-                  sizes={KOPFBILD_SIZES}
-                  lcp
-                />
-              </div>
+              bildAuftritt === 'iris' ? (
+                <IrisReveal sofort className="lg:order-2">
+                  <Bildrahmen bildId={bild.bildId} foto={bild.foto} ratio={bild.ratio ?? '4/3'} sizes={KOPFBILD_SIZES} lcp />
+                </IrisReveal>
+              ) : (
+                <div className="lg:order-2">
+                  <Bildrahmen
+                    bildId={bild.bildId}
+                    foto={bild.foto}
+                    ratio={bild.ratio ?? '4/3'}
+                    sizes={KOPFBILD_SIZES}
+                    lcp
+                  />
+                </div>
+              )
             ) : null}
             <div className="min-w-0 lg:order-1">{text}</div>
             {zeichnung ? <div className="min-w-0 lg:order-2">{zeichnung}</div> : null}

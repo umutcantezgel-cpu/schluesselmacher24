@@ -13,6 +13,8 @@ import { SchrittPillen } from '@/components/ui/schritt-pillen';
 import { Wischleiste } from '@/components/ui/wischleiste';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphMinus } from '@/components/visual/glyphen/minus';
+import { motionStyle } from '@/components/visual/motion/motion-style';
+import { SM24_CADENCE } from '@/components/visual/motion/springs';
 import { cn } from '@/lib/cn';
 import type { RatgeberKarte } from '@/lib/ratgeber/karten';
 import type { ImageSlot, InfoHint, PageContent, RubrikSchritt } from '@/lib/types';
@@ -170,6 +172,7 @@ export function LeistungsVorlage({
         lead={subline}
         crumbs={crumbs}
         bild={bild}
+        bildAuftritt="iris"
         haken={haken}
         actions={
           <>
@@ -223,8 +226,13 @@ export function LeistungsVorlage({
           <SectionHeading id="ablauf-titel" title={ablaufTitel} />
           <SchrittPillen schritte={schritte.map((schritt) => schritt.titel)} />
           <ul className="mt-8 grid max-w-[797px] gap-4">
-            {schritte.map((schritt) => (
-              <li key={schritt.titel} className="text-body text-foreground-muted">
+            {schritte.map((schritt, index) => (
+              <li
+                key={schritt.titel}
+                className="text-body text-foreground-muted"
+                data-ein="wait"
+                style={motionStyle(0.1 + Math.min(index, 8) * SM24_CADENCE.card)}
+              >
                 <span className="font-semibold text-foreground">{schritt.titel}: </span>
                 {schritt.text}
               </li>

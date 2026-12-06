@@ -1444,6 +1444,56 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
+/* Motion-Paket M6: Iris-Blende (DE-MOTION-04) und Abschnittstitel hinter der Maske.
+   Die Blende öffnet von einem kleinen Achteck in der Mitte zu einem Achteck, das die Fläche ganz deckt;
+   der Titel steigt über eine feste Bodenlinie auf, Einleitung und Rechts-Link folgen um 90 bzw. 180 ms. */
+@keyframes sm24-iris {
+  from {
+    clip-path: polygon(44% 38%, 56% 38%, 62% 44%, 62% 56%, 56% 62%, 44% 62%, 38% 56%, 38% 44%);
+  }
+  to {
+    clip-path: polygon(20% -30%, 80% -30%, 130% 20%, 130% 80%, 80% 130%, 20% 130%, -30% 80%, -30% 20%);
+  }
+}
+
+@keyframes sm24-titel-maske {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+    clip-path: inset(0 0 0.5em 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='iris'] {
+  animation: sm24-iris 650ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='iris'] img {
+  animation: sm24-ein-zoom 900ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='titel'] h2 {
+  animation: sm24-titel-maske 700ms var(--kurve-enter) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='titel'] h2 ~ p {
+  animation: sm24-ein 600ms var(--kurve-enter) 90ms backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='titel'] > div ~ div {
+  animation: sm24-ein 600ms var(--kurve-enter) 180ms backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='iris'] img,
+:where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='titel'] :is(h2, h2 ~ p, div ~ div) {
+  animation-play-state: paused;
+}
+
 /* Ruhige Darstellung („ruhig“, Systemeinstellung ohne Wahl oder ohne JavaScript) — Layout darf dadurch nicht brechen */
 :where(:root:not([data-bewegung='an'])),
 :where(:root:not([data-bewegung='an'])) *,

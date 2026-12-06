@@ -92,7 +92,8 @@ describe('BandDunkel', () => {
         </ul>
       </BandDunkel>,
     );
-    expect(html).toContain('<div class="mt-12"><ul data-zusatz="ja"><li>Zusage</li></ul></div></div></section>');
+    // Motion-Paket M6: Shell und Bühne liegen in einer Hülle (relative isolate) innerhalb der Sektion.
+    expect(html).toContain('<div class="mt-12"><ul data-zusatz="ja"><li>Zusage</li></ul></div></div></div></section>');
     expect(html.indexOf('data-zusatz')).toBeGreaterThan(html.indexOf('alt="Testbild"'));
   });
 
