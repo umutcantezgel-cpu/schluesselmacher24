@@ -1,0 +1,89 @@
+{
+  "auftrag": {
+    "auftrag_id": "R16a",
+    "bild_id": "R16",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Ein Schlüssel vor drei gleichen Türen",
+    "prioritaet": "P3",
+    "los": "J-13",
+    "nr_im_los": 2,
+    "ziel": "Tutorial `was-bedeutet-gleichschliessend` (Vorschaubild, neues Feld in `content/tutorials.json`, additiv)",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:10 (1600 × 1000) als Vorschaubild",
+    "datei_final": "src/bilder/ratgeber/sm24-r16-tutorial-gleichschliessend.webp",
+    "lieferdatei": "R16a.png",
+    "alt_text": "Ein Schlüssel auf einer Bank vor drei gleichen Türen in einem hellen Flur (KI-generiert)",
+    "pruefpunkte": "(1) keine Türnummern, Namens- oder Raumschilder (K1); (2) keine Fotomontage-Wirkung, Perspektive und Licht stimmig; (3) Abstand zu L22 (Teil 1, Hotelflur mit elektronischen Beschlägen): hier mechanische Drücker und Zylinder",
+    "quelle": "prompts/15-R16-S-a.txt",
+    "quelle_sha256_12": "3f6eb7edb4f9"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "A bright corridor is seen straight on, with three identical white doors side by side, each with a brushed stainless steel lever handle and a profile cylinder.",
+      "In the foreground, in the centre, a single nickel key lies on the edge of a light oak bench in sharp focus, while the doors are softly blurred.",
+      "The scene is a real photograph of one room, not a composite or a collage.",
+      "A light grey floor and a small green plant at the end of the corridor complete the calm scene."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "exactly three identical white doors side by side in a bright corridor, seen straight on",
+      "each door with a brushed stainless steel lever handle and a profile cylinder",
+      "exactly one nickel key lying on the edge of a light oak bench in the foreground, centred, in sharp focus",
+      "the doors softly blurred behind the key",
+      "a light grey floor and a small green plant at the end of the corridor"
+    ],
+    "checkpoints": [
+      "No door numbers, name plates or room signs.",
+      "The image does not look like a photomontage; perspective and light are consistent.",
+      "The doors carry mechanical lever handles and profile cylinders."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "A bright corridor is seen straight on, with three identical white doors side by side, each with a brushed stainless steel lever handle and a profile cylinder. In the foreground, in the centre, a single nickel key lies on the edge of a light oak bench in sharp focus, while the doors are softly blurred. The scene is a real photograph of one room, not a composite or a collage. A light grey floor and a small green plant at the end of the corridor complete the calm scene. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

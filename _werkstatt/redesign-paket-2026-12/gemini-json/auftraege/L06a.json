@@ -1,0 +1,89 @@
+{
+  "auftrag": {
+    "auftrag_id": "L06a",
+    "bild_id": "L06",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Kopierfräse mit Original und Rohling",
+    "prioritaet": "P2",
+    "los": "J-08",
+    "nr_im_los": 2,
+    "ziel": "Bildstelle `autoschluessel-kopieren`; Kopf `/autoschluessel/kopieren` (Dokument 12, Nr. 1c)",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3 (Format der Bildstelle); als Kopf Zuschnitt nach Dokument 09",
+    "datei_final": "src/bilder/leistungen/sm24-l06-autoschluessel-kopieren.webp",
+    "lieferdatei": "L06a.png",
+    "alt_text": "Schlüsselkopierfräse mit eingespanntem Originalschlüssel und Rohling (KI-generiert)",
+    "pruefpunkte": "(1) Original mit Einschnitten, Rohling ohne Einschnitte, beide mit gleicher Grundform; (2) Maschine plausibel: Taster über dem Original, Fräser über dem Rohling; keine Phantasieteile; (3) keine Typenschilder, Warnaufkleber, Skalen mit Ziffern oder Herstellerformen",
+    "quelle": "prompts/15-L06-S-a.txt",
+    "quelle_sha256_12": "c9d04b1c1ac0"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Close-up of a compact key copying machine on a bright workbench, showing its two side-by-side vices with brushed steel jaws.",
+      "In the left vice the original car key is clamped with its cut blade under a fine steel tracer, and in the right vice an uncut blank of the same shape is clamped under a small cutter wheel.",
+      "The machine body is plain light grey, without labels, symbols or warning stickers.",
+      "Three-quarter view from the front right, slightly from above, the two vices sharp in the centre and the rest of the machine falling into soft blur."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "a compact key copying machine with two side-by-side vices, both with brushed steel jaws, on a bright workbench",
+      "in the left vice a car key with a cut blade, clamped under a fine steel tracer",
+      "in the right vice an uncut blank of the same shape, clamped under a small cutter wheel",
+      "a plain light grey machine body",
+      "three-quarter view from the front right, slightly from above, the two vices sharp in the centre of the frame and the rest of the machine in soft blur"
+    ],
+    "checkpoints": [
+      "original with cuts and blank without cuts, both of the same basic shape",
+      "machine plausible: tracer above the original, cutter above the blank, no fantastical parts",
+      "no nameplates, warning stickers, digit scales or manufacturer-specific shapes"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "Close-up of a compact key copying machine on a bright workbench, showing its two side-by-side vices with brushed steel jaws. In the left vice the original car key is clamped with its cut blade under a fine steel tracer, and in the right vice an uncut blank of the same shape is clamped under a small cutter wheel. The machine body is plain light grey, without labels, symbols or warning stickers. Three-quarter view from the front right, slightly from above, the two vices sharp in the centre and the rest of the machine falling into soft blur. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

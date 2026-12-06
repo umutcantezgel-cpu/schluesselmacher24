@@ -1,0 +1,88 @@
+{
+  "auftrag": {
+    "auftrag_id": "L24a",
+    "bild_id": "L24",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Klinikflur mit Wandleser",
+    "prioritaet": "P3",
+    "los": "J-12",
+    "nr_im_los": 3,
+    "ziel": "Bildstelle `zutritt-klinik` (Objektseite Klinik und Pflege)",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3 (Format der Bildstelle)",
+    "datei_final": "src/bilder/leistungen/sm24-l24-zutritt-klinik.webp",
+    "lieferdatei": "L24a.png",
+    "alt_text": "Heller Klinikflur mit Stationstür und Wandleser, ohne Personen (KI-generiert)",
+    "pruefpunkte": "(1) keine Stationsschilder, Piktogramme, Hinweise oder Aufkleber auf dem Glas (K.-o.); (2) keine Patienten, kein Personal, keine Betten oder Geräte; (3) Wandleser markenneutral, ohne Leuchtanzeige mit Zeichen",
+    "quelle": "prompts/15-L24-S-a.txt",
+    "quelle_sha256_12": "95f77e7ddb80"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "A bright, calm clinic corridor with a pale grey floor and white walls, seen at eye level from slightly to the left.",
+      "In the centre stands a wide white double door to a ward with narrow glass panels and stainless-steel lever handles, and beside it on the wall at door handle height hangs a slim white wall reader with a dark reading field, razor-sharp in focus.",
+      "The corridor behind falls into soft blur, with daylight from a window on the left.",
+      "There are no beds, no medical equipment and no signs, pictograms or notices anywhere."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "a bright, calm clinic corridor with a pale grey floor and white walls, seen at eye level from slightly to the left",
+      "one wide white double door in the centre with narrow glass panels and stainless-steel lever handles",
+      "beside it, at door handle height, a slim white wall reader with a dark reading field, razor-sharp in focus",
+      "the corridor behind in soft blur with daylight from a window on the left"
+    ],
+    "checkpoints": [
+      "Show no ward signs, pictograms, notices or stickers on the glass.",
+      "Show no patients, no staff, no beds and no equipment.",
+      "Show a brand-neutral wall reader, with no illuminated display showing characters."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "A bright, calm clinic corridor with a pale grey floor and white walls, seen at eye level from slightly to the left. In the centre stands a wide white double door to a ward with narrow glass panels and stainless-steel lever handles, and beside it on the wall at door handle height hangs a slim white wall reader with a dark reading field, razor-sharp in focus. The corridor behind falls into soft blur, with daylight from a window on the left. There are no beds, no medical equipment and no signs, pictograms or notices anywhere. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
+}

@@ -1,0 +1,74 @@
+{
+  "auftrag": {
+    "auftrag_id": "DE-09",
+    "bild_id": "DE-09",
+    "variante": null,
+    "fassung": "desktop",
+    "titel": "Seite nicht gefunden",
+    "prioritaet": "P2",
+    "los": "J-07",
+    "nr_im_los": 1,
+    "ziel": "404-Seite",
+    "seitenverhaeltnis_erzeugen": "1:1",
+    "endformat": null,
+    "datei_final": "src/bilder/illustrationen/sm24-de09-nicht-gefunden.webp",
+    "lieferdatei": "DE-09.png",
+    "alt_text": "Alter Bartschlüssel neben einem leeren Schlüsselschild",
+    "pruefpunkte": null,
+    "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
+    "quelle_sha256_12": "fdf01b2b9ac8"
+  },
+  "gemini_prompt": {
+    "image_type": "Refined hand-drawn catalogue product illustration: fine dark-grey ink contour lines, delicate pencil hatching in the shadows, soft grey watercolour wash, metallic highlights suggested by leaving the white paper blank.",
+    "scene": [
+      "A single old-fashioned bit key with an ornate round bow lies alone next to a small empty keyhole escutcheon plate."
+    ],
+    "camera": [
+      "Three-quarter view from the upper left at about 30 degrees, object turned slightly to the right, filling about 90 percent of the square frame with a small even margin."
+    ],
+    "composition": [
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "background": "Pure white paper background, soft grey contact shadow directly beneath, no cast shadow, no background props.",
+    "colour_palette": "Almost monochrome grey and silver.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections."
+    ],
+    "must_show": [
+      "exactly one old-fashioned bit key with an ornate round bow",
+      "the bit key lying alone",
+      "a small empty keyhole escutcheon plate lying next to the key"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "This must be a hand-drawn ink and watercolour illustration on white paper, not a photograph and not a 3D render: visible ink contour lines, pencil hatching and a soft grey wash.",
+      "Keep the paper pure white right up to all four image edges (no grey paper tone, no vignette, no frame, no border) and keep the drawing almost colourless in grey and silver.",
+      "The ornate round bow of the bit key stays unbranded: no keyhole-shaped cut-out in the bow, no bow shape that resembles a known lock brand, no emblem recess; the only keyhole in the image is the opening in the escutcheon plate."
+    ],
+    "output": {
+      "aspect_ratio": "1:1",
+      "orientation": "square",
+      "number_of_images": 1,
+      "sentence": "Square image, aspect ratio 1:1."
+    }
+  },
+  "prompt_text": "A single old-fashioned bit key with an ornate round bow lies alone next to a small empty keyhole escutcheon plate. Refined hand-drawn catalogue product illustration: fine dark-grey ink contour lines, delicate pencil hatching in the shadows, soft grey watercolour wash, metallic highlights suggested by leaving the white paper blank. Almost monochrome grey and silver. Three-quarter view from the upper left at about 30 degrees, object turned slightly to the right, filling about 90 percent of the square frame with a small even margin. Pure white paper background, soft grey contact shadow directly beneath, no cast shadow, no background props. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Square image, aspect ratio 1:1. This must be a hand-drawn ink and watercolour illustration on white paper, not a photograph and not a 3D render: visible ink contour lines, pencil hatching and a soft grey wash. Keep the paper pure white right up to all four image edges (no grey paper tone, no vignette, no frame, no border) and keep the drawing almost colourless in grey and silver. The ornate round bow of the bit key stays unbranded: no keyhole-shaped cut-out in the bow, no bow shape that resembles a known lock brand, no emblem recess; the only keyhole in the image is the opening in the escutcheon plate."
+}

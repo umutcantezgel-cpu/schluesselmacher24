@@ -1,0 +1,86 @@
+{
+  "auftrag": {
+    "auftrag_id": "R07b",
+    "bild_id": "R07",
+    "variante": "b",
+    "fassung": "desktop",
+    "titel": "Wohnungstür von innen",
+    "prioritaet": "P2",
+    "los": "J-12",
+    "nr_im_los": 1,
+    "ziel": "Ratgeber `schluessel-verloren-wohnung`, Feld `image` in `content/guides.json`; Karte auf `/ratgeber`",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:10 (1600 × 1000) für Karten, 16:9 im Beitragskopf",
+    "datei_final": "src/bilder/ratgeber/sm24-r07-ratgeber-wohnung-verloren.webp",
+    "lieferdatei": "R07b.png",
+    "alt_text": "Weiße Wohnungstür von innen mit Türdrücker und Profilzylinder (KI-generiert)",
+    "pruefpunkte": "(1) Zylinder unter dem Drücker, Rosetten plausibel; (2) kein Namensschild, kein Türspion mit Schrift; (3) Abstand zu L34 und L43 (Zusatzschloss, Querriegel) und zu sicher24 (offene weiße Zimmertür): hier geschlossene Wohnungseingangstür ohne Zusatzschloss",
+    "quelle": "prompts/15-R07-S-b.txt",
+    "quelle_sha256_12": "dd9c42ce1725"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "A closed white apartment entrance door is seen from inside the apartment.",
+      "It has a brushed stainless steel lever handle on a round rose and, below it, a round escutcheon with a nickel profile cylinder.",
+      "Seen straight on at the height of the cylinder, the handle and the cylinder sit in the centre of the frame.",
+      "In the softly blurred hallway a slim coat rail and a small green plant."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one closed white apartment entrance door, seen from inside the apartment",
+      "a brushed stainless steel lever handle on a round rose",
+      "below the handle a round escutcheon with a nickel profile cylinder",
+      "handle and cylinder centred in the frame, seen straight on at the height of the cylinder",
+      "softly blurred hallway with a slim coat rail and a small green plant"
+    ],
+    "checkpoints": [
+      "Show the cylinder below the handle, with plausible roses.",
+      "Show no name plate and no peephole with lettering.",
+      "Show a closed apartment entrance door without an additional lock."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "A closed white apartment entrance door is seen from inside the apartment. It has a brushed stainless steel lever handle on a round rose and, below it, a round escutcheon with a nickel profile cylinder. Seen straight on at the height of the cylinder, the handle and the cylinder sit in the centre of the frame. In the softly blurred hallway a slim coat rail and a small green plant. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9."
+}

@@ -1,0 +1,84 @@
+{
+  "auftrag": {
+    "auftrag_id": "K17c",
+    "bild_id": "K17",
+    "variante": "c",
+    "fassung": "desktop",
+    "titel": "Klappschlüssel zu und auf",
+    "prioritaet": "P1",
+    "los": "J-04",
+    "nr_im_los": 7,
+    "ziel": "Bildstelle `autoschluessel-art-klapp` (Auswahlkarte im Anfrage-Assistenten)",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3, mit Alpha (weißer Grund entfernt nach Dokument 17)",
+    "datei_final": "src/bilder/kategorien/sm24-k17-schluesselart-klapp.webp",
+    "lieferdatei": "K17c.png",
+    "alt_text": "Klappschlüssel zweimal, links zugeklappt und rechts ausgeklappt (KI-generiert)",
+    "pruefpunkte": "(1) beide Schlüssel identisch bis auf den Klappzustand; (2) Klappgelenk plausibel; eingeklappter Bart liegt im Kopf; (3) Tasten ohne Symbole, kein Emblem",
+    "quelle": "prompts/14-K17-S-c.txt",
+    "quelle_sha256_12": "4a6c49703a3c"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging.",
+    "scene": [
+      "The same flip remote car key shown twice side by side: on the left with the blade folded into the head, on the right with the blade folded out.",
+      "Both keys lie horizontally in frontal view, buttons facing the camera, the unfolded blade pointing to the right.",
+      "The heads are black plastic with three plain, unmarked buttons and a small metal release button on the side."
+    ],
+    "composition": [
+      "The product group is centred and its longest side fills about 80 percent of the frame.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours."
+    ],
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "exactly two keys, both the same flip remote car key, shown side by side",
+      "the left key with its blade folded into the head",
+      "the right key with its blade folded out",
+      "both keys lying horizontally in frontal view, buttons facing the camera, the unfolded blade pointing to the right",
+      "each black plastic head with three plain, unmarked buttons",
+      "a small metal release button on the side of each head"
+    ],
+    "checkpoints": [
+      "both keys identical apart from the folded state of the blade",
+      "hinge plausible; the folded blade lies inside the head",
+      "buttons without symbols, no emblem"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product.",
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
+      "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "The same flip remote car key shown twice side by side: on the left with the blade folded into the head, on the right with the blade folded out. Both keys lie horizontally in frontal view, buttons facing the camera, the unfolded blade pointing to the right. The heads are black plastic with three plain, unmarked buttons and a small metal release button on the side. Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging. The product group is centred and its longest side fills about 80 percent of the frame. Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess. All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind."
+}

@@ -1,0 +1,85 @@
+{
+  "auftrag": {
+    "auftrag_id": "R06b",
+    "bild_id": "R06",
+    "variante": "b",
+    "fassung": "desktop",
+    "titel": "Terrassentür mit abschließbarem Griff",
+    "prioritaet": "P2",
+    "los": "J-11",
+    "nr_im_los": 9,
+    "ziel": "Ratgeber `einbruchschutz-wo-anfangen`, Feld `image` in `content/guides.json`; Karte auf `/ratgeber`",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:10 (1600 × 1000) für Karten, 16:9 im Beitragskopf",
+    "datei_final": "src/bilder/ratgeber/sm24-r06-ratgeber-einbruchschutz.webp",
+    "lieferdatei": "R06b.png",
+    "alt_text": "Terrassentür mit abschließbarem Griff in einem hellen Wohnraum (KI-generiert)",
+    "pruefpunkte": "(1) Tageslicht statt Abendlicht der Bildliste in Dokument 12, Anhang A (F-13-4); (2) Abstand zu sicher24 (Fenster mit steckendem Schlüssel) und zu L42 (Nahaufnahme am Fensterflügel mit Pilzkopf): hier Terrassentür, kein Schlüssel; (3) keine Person im Garten, keine Spiegelung im Glas",
+    "quelle": "prompts/15-R06-S-b.txt",
+    "quelle_sha256_12": "2fef953157c1"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "A large terrace door with a slim anthracite frame is seen from inside a bright living room, next to a fixed window of the same style.",
+      "Its lockable handle in brushed stainless steel has a small round cylinder at its base, with no key inserted.",
+      "Seen in a wider view at standing height, the handle is in sharp focus in the centre of the frame and the whole terrace door and window are visible around it.",
+      "Soft bright afternoon daylight, a light oak floor and a garden with green shrubs outside complete the scene, and there is no curtain in front of the glass."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "a large terrace door with a slim anthracite frame, seen from inside a bright living room, next to a fixed window of the same style",
+      "a lockable handle in brushed stainless steel with a small round cylinder at its base and no key inserted",
+      "seen in a wider view at standing height, the handle in sharp focus in the centre of the frame with the whole terrace door and window visible around it",
+      "soft bright afternoon daylight, a light oak floor and a garden with green shrubs outside"
+    ],
+    "checkpoints": [
+      "Daylight rather than evening light.",
+      "The image shows a terrace door with no key inserted.",
+      "No person in the garden, no reflection in the glass."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "A large terrace door with a slim anthracite frame is seen from inside a bright living room, next to a fixed window of the same style. Its lockable handle in brushed stainless steel has a small round cylinder at its base, with no key inserted. Seen in a wider view at standing height, the handle is in sharp focus in the centre of the frame and the whole terrace door and window are visible around it. Soft bright afternoon daylight, a light oak floor and a garden with green shrubs outside complete the scene, and there is no curtain in front of the glass. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9."
+}

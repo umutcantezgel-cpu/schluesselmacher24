@@ -1,0 +1,87 @@
+{
+  "auftrag": {
+    "auftrag_id": "L27a",
+    "bild_id": "L27",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Schwenkriegel und Schließblech",
+    "prioritaet": "P1",
+    "los": "J-05",
+    "nr_im_los": 10,
+    "ziel": "Bildstelle `tuer-schliesstechnik-kopf` (Kopf `/tuer-und-schliesstechnik`)",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3 (Format der Bildstelle); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38)",
+    "datei_final": "src/bilder/leistungen/sm24-l27-kopf-tuer-schliesstechnik.webp",
+    "lieferdatei": "L27a.png",
+    "alt_text": "Schwenkriegel einer Mehrfachverriegelung am Schließblech im Türfalz, Nahaufnahme (KI-generiert)",
+    "pruefpunkte": "(1) Riegel und Schließblech mechanisch plausibel: Haken passt in die Öffnung, Stulp durchgehend, nichts schwebt; (2) keine Prägung, Normzeichen oder Herstellerangaben auf Stulp und Blech; (3) Türfalz hell, Edelstahl scharf, Hintergrund weich (Gut-Beispiel in Dokument 13, Abschnitt 4.6); (4) Hauptmotiv in den mittleren 80 % der Breite (Kopfbild)",
+    "quelle": "prompts/15-L27-S-a.txt",
+    "quelle_sha256_12": "26dc88c5c4d9"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Close-up of the edge of a white front door standing slightly ajar and the matching frame: a stainless-steel hook bolt of a multi-point lock has swung out of the long faceplate on the door edge.",
+      "The hook bolt sits directly in front of the opening of a sturdy steel strike plate mounted in the rebate of the frame, ready to engage.",
+      "Camera close to the gap between door edge and frame, looking along the rebate at the height of the bolt, the bolt and the strike plate razor-sharp and the rest of the faceplate and the hallway behind falling into soft blur.",
+      "The faceplate and the strike plate have plain surfaces without engravings or markings."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "a white front door standing slightly ajar and its matching frame",
+      "a stainless-steel hook bolt of a multi-point lock swung out of the long faceplate on the door edge",
+      "the hook bolt directly in front of the opening of a sturdy steel strike plate mounted in the rebate of the frame, ready to engage",
+      "the bolt and the strike plate razor-sharp, with the rest of the faceplate and the hallway behind in soft blur",
+      "faceplate and strike plate with plain surfaces"
+    ],
+    "checkpoints": [
+      "The bolt and strike plate are mechanically plausible: the hook fits into the opening, the faceplate is continuous, and nothing floats.",
+      "No embossing, standard marks or manufacturer markings on the faceplate and strike plate.",
+      "Door rebate bright, stainless steel sharp, background soft.",
+      "The main subject lies within the middle 80 % of the width (header image)."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "Close-up of the edge of a white front door standing slightly ajar and the matching frame: a stainless-steel hook bolt of a multi-point lock has swung out of the long faceplate on the door edge. The hook bolt sits directly in front of the opening of a sturdy steel strike plate mounted in the rebate of the frame, ready to engage. Camera close to the gap between door edge and frame, looking along the rebate at the height of the bolt, the bolt and the strike plate razor-sharp and the rest of the faceplate and the hallway behind falling into soft blur. The faceplate and the strike plate have plain surfaces without engravings or markings. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3."
+}

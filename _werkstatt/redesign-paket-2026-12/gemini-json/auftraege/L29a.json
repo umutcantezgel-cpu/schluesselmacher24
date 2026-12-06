@@ -1,0 +1,90 @@
+{
+  "auftrag": {
+    "auftrag_id": "L29a",
+    "bild_id": "L29",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Zylindertausch an der Wohnungstür",
+    "prioritaet": "P2",
+    "los": "J-09",
+    "nr_im_los": 4,
+    "ziel": "Bildstelle `vor-ort-montage`; Kopf `/service-und-termin/vor-ort`",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3 (Format der Bildstelle); als Kopf Zuschnitt nach Dokument 09",
+    "datei_final": "src/bilder/leistungen/sm24-l29-vor-ort-zylindertausch.webp",
+    "lieferdatei": "L29a.png",
+    "alt_text": "Hände tauschen den Profilzylinder an einer geöffneten Wohnungstür im Treppenhaus (KI-generiert)",
+    "pruefpunkte": "(1) genau zwei Hände, am Handgelenk angeschnitten, je fünf Finger, natürliche Gelenke, keine Ringe, keine Tätowierungen (K6); (2) kein Klingelschild, Namensschild oder Wohnungsnummer, keine erkennbare Wohnung (K.-o.); (3) Schraubendreher neutral grau und schwarz, ohne Logo; nicht der orange Schraubendreher von Gräfe24 (K.-o. K10); (4) Zylinder mit korrektem Profil; Stulpschraube sitzt plausibel im Stulp unter der Falle",
+    "quelle": "prompts/15-L29-S-a.txt",
+    "quelle_sha256_12": "b6e7b1bf1b24"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Close-up at an apartment door in a bright stairwell: the door stands open and two hands work at its narrow edge.",
+      "One hand turns the long fixing screw in the faceplate with a plain screwdriver with a grey and black handle, while the other hand holds a new nickel euro profile cylinder with its key inserted, ready to fit.",
+      "Camera on the stairwell side at the height of the lock, the faceplate, the screwdriver tip and the new cylinder razor-sharp, the light grey door leaf and the stairwell wall falling into soft blur.",
+      "The apartment interior is not visible, and there is no doorbell, name plate or door number in the frame."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "two hands working at the narrow edge of an open apartment door in a bright stairwell",
+      "one hand turning the long fixing screw in the faceplate with a plain screwdriver with a grey and black handle",
+      "the other hand holding a new nickel euro profile cylinder with its key inserted, ready to fit",
+      "the screwdriver tip, the faceplate and the new cylinder razor-sharp at the height of the lock",
+      "the light grey door leaf and the stairwell wall falling into soft blur"
+    ],
+    "checkpoints": [
+      "Exactly two hands, cropped at the wrist, five fingers each, natural joints, no rings, no tattoos.",
+      "No doorbell, name plate or door number; no recognisable apartment.",
+      "Screwdriver neutral grey and black, without logo; not orange.",
+      "Cylinder with correct profile; the long fixing screw sits plausibly in the faceplate below the latch."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "Close-up at an apartment door in a bright stairwell: the door stands open and two hands work at its narrow edge. One hand turns the long fixing screw in the faceplate with a plain screwdriver with a grey and black handle, while the other hand holds a new nickel euro profile cylinder with its key inserted, ready to fit. Camera on the stairwell side at the height of the lock, the faceplate, the screwdriver tip and the new cylinder razor-sharp, the light grey door leaf and the stairwell wall falling into soft blur. The apartment interior is not visible, and there is no doorbell, name plate or door number in the frame. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

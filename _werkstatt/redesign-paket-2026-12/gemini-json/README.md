@@ -1,0 +1,133 @@
+# JSON-Prompts für alle fehlenden Bilder (Paket BP-JSON, 6. Dezember 2026)
+
+Hier liegen die Prompts für jedes Bild, das der Seite noch fehlt, als JSON für Gemini. Stand der Zählung:
+**129 Aufträge für 73 Bildlücken** (Bild-ID je Fassung; Desktop und Mobil zählen einzeln). Fehlend heißt: Die
+Bild-ID hat noch keinen Eintrag im Bildregister `src/bilder/register.ts`. Bilder, die schon geliefert und
+eingelesen sind, stehen hier nicht mehr.
+
+Die Lückenanalyse gegen sicher24 und die Bildmatrix (`LUECKENANALYSE.md`) hat keine weitere Lücke ohne Auftrag gefunden.
+Offen sind dort nur gelieferte Bilder ohne Bildstelle und Stellen, die echtes Material des Inhabers brauchen.
+
+## Was wo liegt
+
+| Pfad | Inhalt |
+|---|---|
+| `lose/J-01.md` bis `lose/J-13.md` | **Arbeitsdateien.** Je Los bis zu zehn Aufträge: Kopfzeile mit Lieferdatei, Format, Ziel, Alt-Text und Prüfpunkten, darunter der JSON-Block zum Einfügen. |
+| `auftraege/<auftrag_id>.json` | Ein Auftrag vollständig: `auftrag` (Angaben auf Deutsch), `gemini_prompt` (das JSON für Gemini), `prompt_text` (der Originalprompt als Fließtext, Rückfall). |
+| `alle-prompts.json` | Alle 129 Aufträge in einer Datei, z. B. für die Gemini-API (Plan B, Dokument 16). |
+| `LUECKENANALYSE.md` | Ergebnis der Lückenanalyse: was eingebaut wird, was nur der Inhaber liefern kann, was ohne Auftrag bleibt und warum. |
+| `index.json` | Übersicht: Auftrag, Bild-ID, Variante, Fassung, Priorität, Los, Lieferdatei, Zieldatei, Format, Quelle. |
+| `../werkzeuge/gemini_json.py` | Erzeugt alles hier neu (siehe unten). |
+| `../werkzeuge/anreicherung.json` | Pflichtelemente (`must_show`) und Prüfpunkte (`checkpoints`) je Auftrag, aus dem Bildauftrag abgeleitet und gegengeprüft. |
+
+## Ablauf je Auftrag
+
+1. Los öffnen (Reihenfolge unten), beim nächsten offenen Auftrag beginnen.
+2. **Neuer Chat** in Gemini. Den JSON-Block des Auftrags **vollständig und unverändert** einfügen, ohne Zusatz, absenden.
+3. **Nur das erste Bild zählt.** Prüfen mit der Kurzliste KL-1 bis KL-10 (unten) und den Prüfpunkten des Auftrags.
+4. Besteht es: „In Originalgröße herunterladen“ und unter dem Namen der **Lieferdatei** speichern.
+5. Besteht es nicht (Dokument 16, Abschnitt 6.2): neuer Chat mit demselben JSON (Versuch 2). Bei Priorität P1 und
+   Grund KL-1, KL-4 oder KL-3 (nur Hände) stattdessen einmal „Mit Pro wiederholen“ im selben Chat. Fällt auch
+   Versuch 2 durch: neuer Chat mit Nano Banana 2 (Versuch 3). Danach den Auftrag zurückstellen und den Grund notieren.
+   Kein Nachbessern per Folgeanfrage.
+
+Die Varianten a, b und c sind je ein eigener Auftrag in einem eigenen Chat (Dokument 16, Abschnitt 6.1); welche
+Fassung auf die Seite kommt, entscheidet der Inhaber. Bildet Gemini das JSON nicht sauber ab, gilt der Fließtext
+`prompt_text` aus `auftraege/<auftrag_id>.json` (dieselben Sätze, nur ohne Gliederung).
+
+**Eilweg:** Zuerst nur diese 73 Aufträge erzeugen. Sie füllen jede Lücke einmal; die Varianten b und c folgen danach.
+
+H01a-M, DE-H1, DE-H1-mobil, DE-H2, DE-H2-mobil, DE-H3, DE-H3-mobil, DE-H4, DE-H4-mobil, DE-H5, DE-H5-mobil,
+A03a, A04a, A05a, A06a, F01a, F02a, K04a, K17a, L08a, L16a, L17a, L20a, L27a, DE-01 bis DE-10, DE-T1, B03a, K05a,
+K11a, L05a, L06a, L07a, L09a, L10a, L13a, L14a, L29a, L32a, L33a, L36a, L39a, L42a, L43a, L47a, L52a, L53a, R03a,
+R05a, R06a, R07a, L22a, L24a, L26a, L48a, L51a, R09a, R10a, R13a, R14a, R15a, R16a, R18a, H02a-M, H03a-M.
+
+## Namen der Lieferdateien
+
+Der Name sagt dem Eingangswerkzeug, welches Bild es ist. Er steht bei jedem Auftrag in der Kopfzeile.
+
+| Art | Muster | Beispiel |
+|---|---|---|
+| Bild mit Variante | `<Bild-ID><Variante>.png` | `L09a.png`, `R05b.png`, `K17c.png` |
+| Kopfbild mobil | `<Bild-ID><Variante>-mobil.png` | `H01a-mobil.png` |
+| Designelement | `<DE-Kennung>.png` | `DE-01.png`, `DE-T1.png` |
+| Designelement-Kopf | `<DE-Kennung>.png`, mobil mit `-mobil` | `DE-H1.png`, `DE-H1-mobil.png` |
+
+Eine ID je Datei. Endung `.png`, `.jpg` oder `.webp`. Kein Zuschnitt, keine Bearbeitung: Zuschnitt auf das Master-Maß und WebP macht das Werkzeug.
+
+## Reihenfolge der Lose
+
+| Los | Aufträge | Priorität | Bild-IDs |
+|---|---|---|---|
+| J-01 | 10 | P1 | H01 mobil, DE-H1, DE-H1 mobil, DE-H2, DE-H2 mobil, DE-H3, DE-H3 mobil, DE-H4 |
+| J-02 | 10 | P1 | DE-H4 mobil, DE-H5, DE-H5 mobil, A03, A04, A05 |
+| J-03 | 10 | P1 | A05, A06, F01, F02 |
+| J-04 | 10 | P1 | F02, K04, K17, L08 |
+| J-05 | 10 | P1 | L16, L17, L20, L27 |
+| J-06 | 10 | P1 2, P2 8 | L27, DE-01 bis DE-08 |
+| J-07 | 10 | P2 | DE-09, DE-10, DE-T1, B03, K05, K11, L05 |
+| J-08 | 10 | P2 | L05, L06, L07, L09, L10, L13 |
+| J-09 | 10 | P2 | L13, L14, L29, L32, L33, L36 |
+| J-10 | 10 | P2 | L36, L39, L42, L43, L47, L52 |
+| J-11 | 10 | P2 | L52, L53, R03, R05, R06, R07 |
+| J-12 | 10 | P2 1, P3 9 | R07, L22, L24, L26, L48, L51, R09, R10, R13, R14 |
+| J-13 | 9 | P1 6, P3 3 | R15, R16, R18, H02 mobil, H03 mobil |
+
+Hinweise:
+
+- **A03 bis A06** nur als Zeichnung (D-KACHELSTIL). Renderfassungen sind nicht mehr enthalten.
+- **H02 und H03 mobil** (J-13) nur, wenn der Inhaber den Kopf der Startseite wechseln will. Gewählt ist H01 (D-HERO); H02 und H03 liegen als Desktop-Reserve vor.
+- **E01 bis E08** sind echte Fotos des Inhabers und werden nie erzeugt. Marken- und Modellseiten bleiben bis E08 ohne Kopfbild (K-39): Dasselbe erzeugte Bild auf 60 Seiten brächte keinen Informationsgewinn (R3).
+
+## Kurzliste KL-1 bis KL-10
+
+Volltext mit Prüfstellen: `../gemini/00-START.md`, Dokument 17, Abschnitt 1.1. Ein K.-o.-Punkt reicht zum Verwerfen.
+
+| Nr. | Prüfung |
+|---|---|
+| KL-1 | Keine Schrift, keine Zeichen, keine Logos, Embleme, Kennzeichen, Hausnummern, Displaytexte |
+| KL-2 | Kein Gemini-Zeichen, kein Wasserzeichen, Stempel, Rahmen, keine Signatur (Ecken prüfen) |
+| KL-3 | Keine Personen, kein Gesicht; Hände nur, wo der Auftrag sie vorsieht, mit fünf Fingern, ohne Ringe und Tätowierungen |
+| KL-4 | Mechanik plausibel: Schlüssel mit Reide, Schulter und Bart; Zylinder mit Schließbart; nichts doppelt, verschmolzen oder schwebend |
+| KL-5 | Format und Lage wie bestellt; Hero Desktop rechts mit leerer Textzone links, Hero mobil tief im Bild mit leeren oberen 65 % |
+| KL-6 | Familie getroffen: Stil, Hintergrund, Licht und Farbstimmung wie im Familienblock |
+| KL-7 | Richtiges Motiv aus dem Angebot, genau das, was der Auftrag beschreibt (Anzahl der Teile zählen) |
+| KL-8 | Keine Marke erkennbar, kein Fahrzeug, das an ein Modell erinnert |
+| KL-9 | Ehrliche Anmutung: kein vorgetäuschter eigener Betrieb, keine Einbruchs- oder Anleitungsszene |
+| KL-10 | Bildgüte: scharf, keine verwaschenen Flächen, keine Treppenkanten, keine Artefakte |
+
+## Aufbau des JSON
+
+`gemini_prompt` gliedert die Sätze des Originalprompts nach Aufgabe: `image_type`, `scene`, `camera`, `composition`,
+`background`, `lighting`, `colour_palette`, `materials`, `people`, `hardware_rules`, `realism_and_quality`,
+`strictly_forbidden`, `avoid`, `output`. **Jeder Satz des Originals steht genau einmal im JSON**; das prüft das
+Werkzeug bei jedem Lauf. Dazu kommen drei Felder:
+
+- `must_show`: Pflichtelemente, nur aus den Sätzen des Auftrags abgeleitet, nichts Neues.
+- `checkpoints`: die Prüfpunkte des Auftrags als Vorgaben, ohne Gegenstände, die die Szene nicht enthält (keine Einladung an das Modell).
+- `extra_safeguards`: Lehren aus den verworfenen Bildern von F5 und F5b, zum Beispiel: echtes Foto statt Zeichnung, wo verlangt; Zahl der Teile genau; Halb- und Doppelzylinder unterscheiden; Notschlüssel im Gehäuse; Bärte gleich geschnitten.
+
+## Abgabe und Einlesen
+
+1. Lieferdateien auf den Branch `bilder/eingang` in den Ordner `_werkstatt/ausbau/bilder/eingang/` legen (wie beim Einlesen F5b).
+2. Das Einlesen übernimmt `node _werkstatt/ausbau/werkzeuge/bilder-einlesen.mjs` (Zuordnung über den Dateinamen,
+   Zuschnitt auf das Master-Maß, WebP, Register). Probelauf ohne Schreiben: `--trocken`.
+3. Sobald eine ID im Register steht, erscheint das Bild an seiner Bildstelle; der ruhige Platzhalter verschwindet von selbst.
+   Jeder Platzhalter trägt `data-bild-id`, damit sich jede Lücke auf der Seite ihrem Auftrag hier zuordnen lässt.
+
+## Neu erzeugen
+
+Aus der Repository-Wurzel:
+
+```bash
+python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py --anreicherung _werkstatt/redesign-paket-2026-12/werkzeuge/anreicherung.json --pruefen
+```
+
+```bash
+python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py --anreicherung _werkstatt/redesign-paket-2026-12/werkzeuge/anreicherung.json
+```
+
+Der erste Befehl prüft nur (Treue, Schema, Vollständigkeit), der zweite schreibt. Nach jedem Einlesen neuer Bilder
+erneut laufen lassen: Gelieferte IDs fallen dann aus den Losen heraus.
+
+Quellen: `prompts/*.txt` (Dokumente 14 und 15, wortgleich), `fusion/GEMINI-DESIGNELEMENTE.md`, `auftraege.csv`.

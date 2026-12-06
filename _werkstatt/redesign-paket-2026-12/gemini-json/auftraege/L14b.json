@@ -1,0 +1,83 @@
+{
+  "auftrag": {
+    "auftrag_id": "L14b",
+    "bild_id": "L14",
+    "variante": "b",
+    "fassung": "desktop",
+    "titel": "Fahrzeugöffnung mit Lackschutz",
+    "prioritaet": "P2",
+    "los": "J-09",
+    "nr_im_los": 3,
+    "ziel": "Bildstelle `autoschluessel-fahrzeugoeffnung`; Kopf `/autoschluessel/fahrzeugoeffnung` (Dokument 12, Nr. 1h)",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3 (Format der Bildstelle); als Kopf Zuschnitt nach Dokument 09",
+    "datei_final": "src/bilder/leistungen/sm24-l14-autoschluessel-fahrzeugoeffnung.webp",
+    "lieferdatei": "L14b.png",
+    "alt_text": "Lackschutz an der Fahrertür vor einer Fahrzeugöffnung, daneben ein geschlossener Werkzeugkoffer (KI-generiert)",
+    "pruefpunkte": "(1) keine Technik: nichts im Türspalt, kein Werkzeug an der Tür oder im Innenraum, Werkzeugkoffer geschlossen, keine Hand, Türgriff und Schloss nicht im Bild (keine Anleitung, K.-o. K13); (2) Tageslicht und helle Werkstatthalle; nichts wirkt wie Nacht, Einbruch oder Zugriff auf ein fremdes Auto; (3) kein Kennzeichen, kein Emblem, Fahrzeugform keinem Hersteller zuzuordnen (K4); (4) Lackschutz deutlich sichtbar",
+    "quelle": "prompts/15-L14-S-b.txt",
+    "quelle_sha256_12": "899d2d3eff2b"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Close-up of the upper rear corner of the closed driver's door of a silver-grey car that stands in a bright, clean workshop hall in daylight.",
+      "A soft grey protective cover is laid over the paint along the door edge, and a closed dark grey tool case stands on a small workshop trolley right beside the door at the same height; nothing is placed in the door gap.",
+      "No tool touches the door or reaches into the car, and the door handle and the lock stay outside the frame.",
+      "Camera slightly lower from the rear quarter of the car, looking along the door edge, the protective cover and the closed tool case sharp in the centre, the car body and the hall falling into soft blur, with no badge, lettering or license plate anywhere."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "the upper rear corner of the closed driver's door of one silver-grey car",
+      "a soft grey protective cover laid over the paint along the door edge",
+      "one closed dark grey tool case standing on a small workshop trolley right beside the door at the same height",
+      "the door edge seen from slightly lower at the rear quarter of the car, looking along the edge",
+      "the protective cover and the closed tool case sharp in the centre",
+      "the car body and a bright, clean workshop hall in daylight falling into soft blur"
+    ],
+    "checkpoints": [
+      "No technology: nothing in the door gap, no tool on the door or in the interior, tool case closed, no hand, door handle and lock outside the frame; no how-to content.",
+      "Daylight and bright workshop hall; nothing looks like night, break-in or access to someone else's car.",
+      "No license plate, no emblem, vehicle shape not attributable to any manufacturer.",
+      "Protective cover clearly visible."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "Close-up of the upper rear corner of the closed driver's door of a silver-grey car that stands in a bright, clean workshop hall in daylight. A soft grey protective cover is laid over the paint along the door edge, and a closed dark grey tool case stands on a small workshop trolley right beside the door at the same height; nothing is placed in the door gap. No tool touches the door or reaches into the car, and the door handle and the lock stay outside the frame. Camera slightly lower from the rear quarter of the car, looking along the door edge, the protective cover and the closed tool case sharp in the centre, the car body and the hall falling into soft blur, with no badge, lettering or license plate anywhere. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3."
+}

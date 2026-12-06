@@ -1,0 +1,90 @@
+{
+  "auftrag": {
+    "auftrag_id": "L16b",
+    "bild_id": "L16",
+    "variante": "b",
+    "fassung": "desktop",
+    "titel": "Codeschlüssel mit unlesbarer Prägung",
+    "prioritaet": "P1",
+    "los": "J-05",
+    "nr_im_los": 2,
+    "ziel": "Kopf `/schluessel-nach-code` (neuer Bildplatz, Dokument 12, Abschnitt 5.3)",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:9 (Kopfbild); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38)",
+    "datei_final": "src/bilder/leistungen/sm24-l16-kopf-schluessel-nach-code.webp",
+    "lieferdatei": "L16b.png",
+    "alt_text": "Codeschlüssel in Nahaufnahme mit unscharfer, unlesbarer Prägung, daneben ein kleiner Möbelschlüssel (KI-generiert)",
+    "pruefpunkte": "(1) Prägung nur als unscharfe Struktur, kein einziges lesbares Zeichen (K.-o.); ein Kopf ganz ohne Prägung ist ebenfalls zulässig; (2) Schärfe auf Schulter und Bart, Einschnitte sauber; (3) Hauptmotiv in den mittleren 80 % der Breite (Kopfbild, Sicherheitsabstand nach Klärung K-38); (4) eigene Anordnung ohne Zylinder und ohne Schriftzug (Abgrenzung zum BKS-Hero und zu H03); kein Schloss im Bild (Abgrenzung zu R05)",
+    "quelle": "prompts/15-L16-S-b.txt",
+    "quelle_sha256_12": "742e4a653018"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Extreme macro close-up of the head of a flat nickel code key for a furniture or letterbox lock lying on a light oak surface, with a short stamped marking on the head.",
+      "The focus plane lies on the shoulder and the cut blade, so that the stamped marking falls into deep blur and cannot be read at all.",
+      "Beside it lies a smaller furniture key with a plain black plastic head, partly blurred.",
+      "Camera slightly above from the front left, the two keys crossing in a gentle diagonal in the centre of the wide frame with calm, softly blurred space on both sides."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "extreme macro close-up of the head of a flat nickel code key for a furniture or letterbox lock, lying on a light oak surface",
+      "a short stamped marking on the head, rendered in deep blur and not readable",
+      "the focus plane lies on the shoulder and the cut blade",
+      "beside it a smaller furniture key with a plain black plastic head, partly blurred",
+      "the two keys crossing in a gentle diagonal in the centre of a wide frame, with calm, softly blurred space on both sides"
+    ],
+    "checkpoints": [
+      "stamped marking only as an unsharp structure, not a single readable character; a head with no stamping at all is also acceptable",
+      "focus on shoulder and blade, cuts clean",
+      "main subject within the central 80 percent of the width",
+      "composition of its own, without lettering; the two keys are the only subject"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "Extreme macro close-up of the head of a flat nickel code key for a furniture or letterbox lock lying on a light oak surface, with a short stamped marking on the head. The focus plane lies on the shoulder and the cut blade, so that the stamped marking falls into deep blur and cannot be read at all. Beside it lies a smaller furniture key with a plain black plastic head, partly blurred. Camera slightly above from the front left, the two keys crossing in a gentle diagonal in the centre of the wide frame with calm, softly blurred space on both sides. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

@@ -1,0 +1,77 @@
+{
+  "auftrag": {
+    "auftrag_id": "K11b",
+    "bild_id": "K11",
+    "variante": "b",
+    "fassung": "desktop",
+    "titel": "Türdrücker-Garnitur",
+    "prioritaet": "P2",
+    "los": "J-07",
+    "nr_im_los": 9,
+    "ziel": "Kategorie `tuergarnituren` (Kategorieraster „Türgarnituren und Beschläge“)",
+    "seitenverhaeltnis_erzeugen": "1:1",
+    "endformat": "1:1, mit Alpha (weißer Grund entfernt nach Dokument 17)",
+    "datei_final": "src/bilder/kategorien/sm24-k11-kategorie-tuergarnituren.webp",
+    "lieferdatei": "K11b.png",
+    "alt_text": "Türdrücker-Garnitur aus mattem Edelstahl mit Rund-Rosetten (KI-generiert)",
+    "pruefpunkte": "(1) zwei gleiche Drücker, plausibel gespiegelt; Rosetten rund und paarweise gleich; (2) Lochung der Schlüsselrosetten in korrekter Profilzylinderform; (3) keine losen Schrauben, keine Verpackung",
+    "quelle": "prompts/14-K11-S-b.txt",
+    "quelle_sha256_12": "df1ea7f16189"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging.",
+    "scene": [
+      "A door handle set in matte brushed stainless steel laid out flat: two straight lever handles with round rosettes and two matching round escutcheon rosettes with a euro-profile cylinder cut-out.",
+      "Straight frontal view from above, the two lever handles stacked one above the other on the left and the two escutcheons stacked on the right.",
+      "The square spindle lies between the handles."
+    ],
+    "composition": [
+      "The product group is centred and its longest side fills about 80 percent of the frame.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "two matching straight lever handles in matte brushed stainless steel, each with a round rosette",
+      "two matching round escutcheon rosettes with a euro-profile cylinder cut-out",
+      "the two lever handles are stacked one above the other on the left",
+      "the two escutcheons are stacked on the right",
+      "a square spindle lies between the handles",
+      "the set is laid out flat in a straight frontal view from above"
+    ],
+    "checkpoints": [
+      "Exactly two identical door handles, plausibly mirrored; the rosettes are round and identical in pairs.",
+      "The keyhole cut-out in the key rosettes has the correct euro-profile cylinder shape.",
+      "No loose screws and no packaging are visible."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product."
+    ],
+    "output": {
+      "aspect_ratio": "1:1",
+      "orientation": "square",
+      "number_of_images": 1,
+      "sentence": "Square image, aspect ratio 1:1."
+    }
+  },
+  "prompt_text": "A door handle set in matte brushed stainless steel laid out flat: two straight lever handles with round rosettes and two matching round escutcheon rosettes with a euro-profile cylinder cut-out. Straight frontal view from above, the two lever handles stacked one above the other on the left and the two escutcheons stacked on the right. The square spindle lies between the handles. Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging. The product group is centred and its longest side fills about 80 percent of the frame. Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Square image, aspect ratio 1:1. The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product."
+}

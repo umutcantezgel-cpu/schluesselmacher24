@@ -1,0 +1,77 @@
+{
+  "auftrag": {
+    "auftrag_id": "K04c",
+    "bild_id": "K04",
+    "variante": "c",
+    "fassung": "desktop",
+    "titel": "Leeres Klappschlüssel-Gehäuse",
+    "prioritaet": "P1",
+    "los": "J-04",
+    "nr_im_los": 4,
+    "ziel": "Kategorie `autoschluesselgehaeuse` (Kategorieraster „Gehäuse und Ersatzteile“ → `/autoschluessel/gehaeuse/teile`)",
+    "seitenverhaeltnis_erzeugen": "1:1",
+    "endformat": "1:1, mit Alpha (weißer Grund entfernt nach Dokument 17)",
+    "datei_final": "src/bilder/kategorien/sm24-k04-kategorie-gehaeuse.webp",
+    "lieferdatei": "K04c.png",
+    "alt_text": "Leeres Klappschlüssel-Gehäuse in zwei Hälften mit losem Tastengummi (KI-generiert)",
+    "pruefpunkte": "(1) Gehäuse wirklich leer: kein Bart, keine Platine, keine Batterie; (2) keine Marke und kein Emblem auf der Außenseite; (3) Tastengummi ohne Symbole",
+    "quelle": "prompts/14-K04-S-c.txt",
+    "quelle_sha256_12": "c2bac110a85b"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging.",
+    "scene": [
+      "An empty replacement shell for a flip remote car key, opened into its two plastic halves that lie side by side with the inner sides facing the camera, straight top view.",
+      "The halves show the empty battery compartment, the moulded guides for the circuit board and the hinge seat of the flip mechanism, without any metal blade inside.",
+      "Between the two halves lies a loose black rubber button pad with three plain buttons."
+    ],
+    "composition": [
+      "The product group is centred and its longest side fills about 80 percent of the frame.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "two empty plastic halves of a flip car-key shell lying side by side with the inner sides facing the camera, seen from straight above",
+      "the halves show an empty battery compartment, moulded circuit-board guides and a hinge seat",
+      "a loose black rubber button pad with three plain buttons lying between the two halves"
+    ],
+    "checkpoints": [
+      "The housing must be truly empty: no key blade, no circuit board and no battery.",
+      "No brand and no emblem on the outside of the housing.",
+      "The rubber button pad must be free of any symbols."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product.",
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
+      "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind.",
+      "The rubber button pad has exactly three completely blank buttons: no lock, unlock or trunk pictograms, no raised symbols."
+    ],
+    "output": {
+      "aspect_ratio": "1:1",
+      "orientation": "square",
+      "number_of_images": 1,
+      "sentence": "Square image, aspect ratio 1:1."
+    }
+  },
+  "prompt_text": "An empty replacement shell for a flip remote car key, opened into its two plastic halves that lie side by side with the inner sides facing the camera, straight top view. The halves show the empty battery compartment, the moulded guides for the circuit board and the hinge seat of the flip mechanism, without any metal blade inside. Between the two halves lies a loose black rubber button pad with three plain buttons. Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging. The product group is centred and its longest side fills about 80 percent of the frame. Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Square image, aspect ratio 1:1. The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess. All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind. The rubber button pad has exactly three completely blank buttons: no lock, unlock or trunk pictograms, no raised symbols."
+}

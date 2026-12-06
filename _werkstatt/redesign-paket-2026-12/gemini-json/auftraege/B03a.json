@@ -1,0 +1,94 @@
+{
+  "auftrag": {
+    "auftrag_id": "B03a",
+    "bild_id": "B03",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Hände am Programmiergerät",
+    "prioritaet": "P2",
+    "los": "J-07",
+    "nr_im_los": 4,
+    "ziel": "Kopf `/partner-werden` (Dokument 09; die vier Unterseiten ohne Kopfbild, F-09-4); neuer Bildplatz ohne Bildstellen-Schlüssel (Dokument 12, Abschnitt 5.3)",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:9 (1920 × 1080); Kopfbild 503 × 283, mobil 342 × 192, kein Zuschnitt (Dokument 09, Abschnitt 2.3), Motiv in den mittleren 80 %",
+    "datei_final": "src/bilder/baender/sm24-b03-band-partner.webp",
+    "lieferdatei": "B03a.png",
+    "alt_text": "Hände halten einen Autoschlüssel an ein Programmiergerät auf einer Werkbank (KI-generiert)",
+    "pruefpunkte": "(1) zwei Hände nach K6; (2) Gerät ohne Logo, Bildschirm dunkel und leer, Tasten ohne Symbole; Schlüssel ohne Emblem; (3) Abstand zu L09 (Diagnosegerät im Fahrzeug) und L12 (Smart Key, Tablet im Auto); kein Hinweis auf einen echten Partnerbetrieb",
+    "quelle": "prompts/15-B03-S-a.txt",
+    "quelle_sha256_12": "2ff19b29526c"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Two hands, cropped at the wrists, work at a light oak bench: one hand holds a flip remote car key close to the reading coil of a compact grey handheld key programming device, while the other hand steadies the device.",
+      "The device has a dark blank screen and plain buttons without any symbols.",
+      "Two more car keys and a small screwdriver with a plain grey handle lie beside it.",
+      "Seen from the front and slightly above, the hands, the key and the device sit in the centre of the frame.",
+      "A bright room with a window is softly blurred in the background."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "two hands, cropped at the wrists, work at a light oak bench",
+      "one hand holds a flip remote car key close to the reading coil of a compact grey handheld key programming device",
+      "the other hand steadies the device",
+      "the device has a dark blank screen and plain buttons without any symbols",
+      "two more car keys lie beside the device",
+      "a small screwdriver with a plain grey handle lies beside the device",
+      "the hands, the key and the device sit in the centre of the frame, seen from the front and slightly above"
+    ],
+    "checkpoints": [
+      "Exactly two hands are visible.",
+      "The device has no logo, its screen is dark and blank, and its buttons carry no symbols; the key has no emblem.",
+      "No sign pointing to a real partner business is visible."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
+      "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind.",
+      "Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "Two hands, cropped at the wrists, work at a light oak bench: one hand holds a flip remote car key close to the reading coil of a compact grey handheld key programming device, while the other hand steadies the device. The device has a dark blank screen and plain buttons without any symbols. Two more car keys and a small screwdriver with a plain grey handle lie beside it. Seen from the front and slightly above, the hands, the key and the device sit in the centre of the frame. A bright room with a window is softly blurred in the background. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess. All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind. Reader faces, keypads and displays stay blank and dark: no ring symbols, no icons, no characters, no status pictograms."
+}

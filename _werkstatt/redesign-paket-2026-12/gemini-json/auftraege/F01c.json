@@ -1,0 +1,78 @@
+{
+  "auftrag": {
+    "auftrag_id": "F01c",
+    "bild_id": "F01",
+    "variante": "c",
+    "fassung": "desktop",
+    "titel": "Kompakt-Pkw",
+    "prioritaet": "P1",
+    "los": "J-03",
+    "nr_im_los": 8,
+    "ziel": "`/autoschluessel` Abschnitt Fahrzeugklassen; Fahrzeugauswahl (Dokument 18); Fahrzeugklassen-Band Startseite",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3",
+    "datei_final": "src/bilder/fahrzeugklassen/sm24-f01-klasse-pkw.webp",
+    "lieferdatei": "F01c.png",
+    "alt_text": "Generischer silbergrauer Kompaktwagen ohne Markenzeichen in Dreiviertel-Frontansicht (KI-generiert)",
+    "pruefpunkte": "(1) K.-o.: Erinnert das Fahrzeug an ein erkennbares Serienmodell oder trägt es eine markentypische Form (Kühlergrill, Lichtgrafik, Tankform, Silhouette), wird es verworfen und neu erzeugt, auch wenn kein Logo zu sehen ist; (2) kein Emblem, kein Kennzeichen, kein Schriftzug, auch nicht an Felgen, Reifen oder Heck; (3) Fahrzeug füllt etwa 80 % der Bildbreite, weicher Bodenschatten, sauberer weißer Grund",
+    "quelle": "prompts/14-F01-S-c.txt",
+    "quelle_sha256_12": "2344778beda8"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic studio photograph of a generic, unbranded vehicle of an invented design that does not resemble any specific real model or manufacturer.",
+    "scene": [
+      "A generic compact five-door hatchback in metallic silver-grey with short overhangs, a gently sloping bonnet and calm, smooth body surfaces.",
+      "The front has slim headlights joined by a thin horizontal light strip and a low, plain air intake, and the wheels are simple dark grey multi-spoke alloys.",
+      "The area where a front number plate would sit is a smooth, empty surface.",
+      "The car is seen from the front left."
+    ],
+    "composition": [
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "background": "Isolated on a pure white seamless background with a soft floor shadow, three-quarter front view from slightly above, the vehicle fills about 80 percent of the frame width.",
+    "lighting": [
+      "Even studio lighting, neutral paint colours."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine studio photograph from a professional camera: true paint texture with faint orange peel, natural rubber and plastic surfaces, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one generic compact five-door hatchback in metallic silver-grey",
+      "slim headlights joined by a thin horizontal light strip and a low, plain air intake at the front",
+      "simple dark grey multi-spoke alloy wheels",
+      "a smooth, empty surface where a front number plate would sit",
+      "the car seen from the front left"
+    ],
+    "checkpoints": [
+      "The vehicle must not resemble a recognisable production model or carry manufacturer-typical design features, even when no logo is visible.",
+      "No emblem, no number plate and no lettering anywhere, including on the wheels, tyres or rear.",
+      "The vehicle fills about 80 percent of the image width, with a soft floor shadow on a clean white background."
+    ],
+    "strictly_forbidden": [
+      "No badges, no emblems, no grille logo, no lettering, no license plate.",
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "A generic compact five-door hatchback in metallic silver-grey with short overhangs, a gently sloping bonnet and calm, smooth body surfaces. The front has slim headlights joined by a thin horizontal light strip and a low, plain air intake, and the wheels are simple dark grey multi-spoke alloys. The area where a front number plate would sit is a smooth, empty surface. The car is seen from the front left. Photorealistic studio photograph of a generic, unbranded vehicle of an invented design that does not resemble any specific real model or manufacturer. No badges, no emblems, no grille logo, no lettering, no license plate. Isolated on a pure white seamless background with a soft floor shadow, three-quarter front view from slightly above, the vehicle fills about 80 percent of the frame width. Even studio lighting, neutral paint colours. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine studio photograph from a professional camera: true paint texture with faint orange peel, natural rubber and plastic surfaces, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product."
+}

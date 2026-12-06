@@ -1,0 +1,91 @@
+{
+  "auftrag": {
+    "auftrag_id": "R10a",
+    "bild_id": "R10",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Hand fotografiert einen Autoschlüssel von oben",
+    "prioritaet": "P3",
+    "los": "J-12",
+    "nr_im_los": 8,
+    "ziel": "Tutorial `autoschluessel-richtig-fotografieren` (Vorschaubild, neues Feld in `content/tutorials.json`, additiv)",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:10 (1600 × 1000) als Vorschaubild",
+    "datei_final": "src/bilder/ratgeber/sm24-r10-tutorial-autoschluessel-fotografieren.webp",
+    "lieferdatei": "R10a.png",
+    "alt_text": "Hand fotografiert einen Klapp-Funkschlüssel auf weißem Papier von oben (KI-generiert)",
+    "pruefpunkte": "(1) eine Hand nach K6; (2) Bildschirm ohne Text; Schlüssel ohne Emblem, Tasten ohne Symbole; (3) Abstand zu C04 (zwei Hände, Eichentisch, Telefon quer) und zu R09",
+    "quelle": "prompts/15-R10-S-a.txt",
+    "quelle_sha256_12": "5c59ae2b50e7"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "A flip remote car key with its blade folded out lies on a sheet of plain white paper on a light grey table.",
+      "One hand, cropped at the wrist, holds a smartphone flat directly above the key, and the phone screen shows only the camera view of the key, without any on-screen text, icons or buttons.",
+      "Seen from slightly behind and above the phone, the screen and the key below it sit in the centre of the frame.",
+      "A bright room with a window and a small green plant is softly blurred in the background."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one flip remote car key with its blade folded out, lying on a sheet of plain white paper on a light grey table",
+      "one hand, cropped at the wrist, holding a smartphone flat directly above the key",
+      "the phone screen showing only the camera view of the key",
+      "seen from slightly behind and above the phone, with the screen and key centred in the frame",
+      "a bright room with a window and a small green plant softly blurred in the background"
+    ],
+    "checkpoints": [
+      "Show one hand, cropped at the wrist, with five fingers and no ring.",
+      "Show a screen without text, a key without an emblem, and buttons without symbols.",
+      "Show only one hand, with the phone held flat above the key."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
+      "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind.",
+      "The phone screen shows only the camera view of the key: no icons, no characters, no status pictograms."
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "A flip remote car key with its blade folded out lies on a sheet of plain white paper on a light grey table. One hand, cropped at the wrist, holds a smartphone flat directly above the key, and the phone screen shows only the camera view of the key, without any on-screen text, icons or buttons. Seen from slightly behind and above the phone, the screen and the key below it sit in the centre of the frame. A bright room with a window and a small green plant is softly blurred in the background. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess. All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind. The phone screen shows only the camera view of the key: no icons, no characters, no status pictograms."
+}

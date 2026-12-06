@@ -1,0 +1,88 @@
+{
+  "auftrag": {
+    "auftrag_id": "L20a",
+    "bild_id": "L20",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Schließplan und sortierte Zylinder",
+    "prioritaet": "P1",
+    "los": "J-05",
+    "nr_im_los": 7,
+    "ziel": "Bildstelle `schliessanlagen-kopf` (Kopf `/schliessanlagen`)",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:9 (Format der Bildstelle); gleiches Format mobil, die Reserve ist nur Sicherheitsabstand (Dokument 09, Klärung K-38)",
+    "datei_final": "src/bilder/leistungen/sm24-l20-kopf-schliessanlagen.webp",
+    "lieferdatei": "L20a.png",
+    "alt_text": "Ausgedruckter Schließplan als leeres Raster neben nach Länge sortierten Profilzylindern (KI-generiert)",
+    "pruefpunkte": "(1) Raster ohne Namen, Nummern, Buchstaben, Kopfzeile oder Logo (K.-o.); (2) Abgrenzung zu sicher24 und C01: kein Grundriss, keine farbigen Schlüsselkappen, kein Stift, kein Schlüsselbund auf dem Blatt; (3) Zylinder plausibel, ohne Prägung, sichtbar nach Länge geordnet; (4) Hauptmotiv in den mittleren 80 % der Breite",
+    "quelle": "prompts/15-L20-S-a.txt",
+    "quelle_sha256_12": "efd6f20441de"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "On a light oak table lies a printed locking plan sheet showing only a clean grid of rows and columns, with small black dots in some of the cells and no letters, numbers or names anywhere.",
+      "Beside the sheet, a shallow light grey tray with compartments holds nickel euro profile cylinders sorted by length, each lying with its keyway facing the camera.",
+      "Three-quarter view from the front left, slightly from above, the cylinders sharp in the centre and the plan sheet softer at the side.",
+      "In the soft background a white wall and a small green plant."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "a printed locking plan sheet on a light oak table showing only a clean grid of rows and columns",
+      "small black dots in some of the cells of the grid",
+      "a shallow light grey tray with compartments beside the sheet",
+      "nickel euro profile cylinders sorted by length in the tray, each lying with its keyway facing the camera",
+      "the cylinders sharp in the centre and the plan sheet softer at the side",
+      "a white wall and a small green plant in the soft background"
+    ],
+    "checkpoints": [
+      "The grid is free of names, numbers, letters, header line and logo.",
+      "The plan sheet shows only the grid and the dots, with nothing else on it.",
+      "Cylinders plausible, without any embossing, visibly ordered by length.",
+      "The main subject lies within the middle 80 % of the width."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "On a light oak table lies a printed locking plan sheet showing only a clean grid of rows and columns, with small black dots in some of the cells and no letters, numbers or names anywhere. Beside the sheet, a shallow light grey tray with compartments holds nickel euro profile cylinders sorted by length, each lying with its keyway facing the camera. Three-quarter view from the front left, slightly from above, the cylinders sharp in the centre and the plan sheet softer at the side. In the soft background a white wall and a small green plant. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9."
+}

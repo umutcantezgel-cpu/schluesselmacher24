@@ -1,0 +1,75 @@
+{
+  "auftrag": {
+    "auftrag_id": "DE-H1",
+    "bild_id": "DE-H1",
+    "variante": null,
+    "fassung": "desktop",
+    "titel": "Themenwelt Autoschlüssel",
+    "prioritaet": "P1",
+    "los": "J-01",
+    "nr_im_los": 4,
+    "ziel": "Kopf /autoschluessel",
+    "seitenverhaeltnis_erzeugen": "21:9",
+    "endformat": null,
+    "datei_final": "src/bilder/kopf/sm24-deh1-autoschluessel.webp",
+    "lieferdatei": "DE-H1.png",
+    "alt_text": "Klapp-Funkschlüssel und Smart Key auf einem dunklen Steinpfeiler vor einem geparkten Auto am Abend",
+    "pruefpunkte": null,
+    "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
+    "quelle_sha256_12": "54a391e3513e"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic architectural photograph at blue hour, straight-on view parallel to the facade, eye level, 35 mm lens, no perspective distortion, deep focus.",
+    "scene": [
+      "A dark grey car stands parked in a clean residential carport, seen from the side at the rear wheel, without badge or license plate.",
+      "On a dark stone pillar in the foreground lie a modern flip remote car key and a black keyless smart key fob."
+    ],
+    "composition": [
+      "The subject group occupies only the right third of the frame; the left 55 to 60 percent is an empty, very dark blue-anthracite surface with fine texture and no objects, as calm negative space for white headline text.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Cool, dim ambient dusk light with one warm practical light source around 2700 K, strong warm-cold contrast, low-key, high dynamic range, crisp detail."
+    ],
+    "people": "No people.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine long-exposure architectural photograph from a professional camera: natural noise in the deepest shadows, subtle real imperfections in render, stone and metal, realistic light spill and falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one dark grey car parked in a clean residential carport, seen from the side at the rear wheel",
+      "one modern flip remote car key and one black keyless smart key fob lying on a dark stone pillar in the foreground",
+      "subject group in the right third of the frame, with the left 55 to 60 percent empty, very dark blue-anthracite negative space"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Keep the whole left 55 to 60 percent of the image very dark and calm (deep blue-anthracite): no sky, no windows, no lamps, no bright reflections, no light spots and no light cone may fall into this zone; all light sources and highlights stay inside the subject group on the right.",
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "21:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Wide panoramic landscape image, aspect ratio 21:9."
+    }
+  },
+  "prompt_text": "A dark grey car stands parked in a clean residential carport, seen from the side at the rear wheel, without badge or license plate. On a dark stone pillar in the foreground lie a modern flip remote car key and a black keyless smart key fob. Photorealistic architectural photograph at blue hour, straight-on view parallel to the facade, eye level, 35 mm lens, no perspective distortion, deep focus. The subject group occupies only the right third of the frame; the left 55 to 60 percent is an empty, very dark blue-anthracite surface with fine texture and no objects, as calm negative space for white headline text. Cool, dim ambient dusk light with one warm practical light source around 2700 K, strong warm-cold contrast, low-key, high dynamic range, crisp detail. No people. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine long-exposure architectural photograph from a professional camera: natural noise in the deepest shadows, subtle real imperfections in render, stone and metal, realistic light spill and falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Wide panoramic landscape image, aspect ratio 21:9. Keep the whole left 55 to 60 percent of the image very dark and calm (deep blue-anthracite): no sky, no windows, no lamps, no bright reflections, no light spots and no light cone may fall into this zone; all light sources and highlights stay inside the subject group on the right. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

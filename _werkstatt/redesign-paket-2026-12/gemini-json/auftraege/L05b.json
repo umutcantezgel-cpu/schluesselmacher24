@@ -1,0 +1,91 @@
+{
+  "auftrag": {
+    "auftrag_id": "L05b",
+    "bild_id": "L05",
+    "variante": "b",
+    "fassung": "desktop",
+    "titel": "Funkschlüssel in Einzelteilen",
+    "prioritaet": "P2",
+    "los": "J-08",
+    "nr_im_los": 1,
+    "ziel": "Bildstelle `autoschluessel-funkschluessel-aufbau` (Infokasten Aufbau auf `/autoschluessel/funkschluessel`)",
+    "seitenverhaeltnis_erzeugen": "3:2",
+    "endformat": "3:2 (Format der Bildstelle)",
+    "datei_final": "src/bilder/leistungen/sm24-l05-autoschluessel-funkschluessel-aufbau.webp",
+    "lieferdatei": "L05b.png",
+    "alt_text": "Einzelteile eines Klapp-Funkschlüssels nebeneinander: Gehäusehälften, Platine, Knopfzelle, Tastengummi und Schlüsselbart (KI-generiert)",
+    "pruefpunkte": "(1) alle Teile genau einmal vorhanden: zwei Gehäusehälften, Platine, Knopfzelle, Tastengummi, Bart mit Klappgelenk; (2) Bart mit sauberen Einschnitten (Wendebart symmetrisch), Gelenk plausibel; (3) keine Schrift auf Platine und Knopfzelle, keine Tastensymbole; Abgrenzung zu L04 (dort geöffnet auf der Matte mit Werkzeug)",
+    "quelle": "prompts/15-L05-S-b.txt",
+    "quelle_sha256_12": "c32e3aa3a6ce"
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "Exploded flat-lay of all parts of a flip remote car key, laid out in a gentle arc with even gaps on a light oak workbench.",
+      "From left to right lie the upper and lower plastic shell halves, the dark green circuit board, a plain coin cell battery, the black rubber button pad and the separate folding metal blade with its hinge.",
+      "Straight top view from above, every part sharp and clearly separated, the parts centred in the frame with calm space above and below."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "a flip remote car key disassembled into its separate parts, laid out in a gentle arc with even gaps on a light oak workbench",
+      "exactly two plastic shell halves, upper and lower, at the far left",
+      "one dark green circuit board next to the shell halves",
+      "one plain coin cell battery",
+      "one black rubber button pad",
+      "one separate folding metal blade with its hinge at the far right",
+      "seen straight from above, every part sharp and clearly separated, centred with calm space above and below"
+    ],
+    "checkpoints": [
+      "all parts present exactly once: two shell halves, circuit board, coin cell battery, rubber button pad, blade with folding hinge",
+      "blade with clean cuts, symmetrical reversible blade, plausible hinge",
+      "no lettering on the circuit board and the coin cell, no button symbols"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
+      "All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind."
+    ],
+    "output": {
+      "aspect_ratio": "3:2",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 3:2."
+    }
+  },
+  "prompt_text": "Exploded flat-lay of all parts of a flip remote car key, laid out in a gentle arc with even gaps on a light oak workbench. From left to right lie the upper and lower plastic shell halves, the dark green circuit board, a plain coin cell battery, the black rubber button pad and the separate folding metal blade with its hinge. Straight top view from above, every part sharp and clearly separated, the parts centred in the frame with calm space above and below. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 3:2. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess. All buttons are completely blank: no lock or unlock pictograms, no padlock icons, no arrows, no dots, no raised or printed symbols of any kind."
+}
