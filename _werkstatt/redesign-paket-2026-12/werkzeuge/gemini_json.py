@@ -10,6 +10,8 @@ Aufgabe gegliedert (Szene, Kamera, Licht, Material, Verbote …). Dazu kommen
 
 Fehlend heißt: Bild-ID ohne Eintrag in `src/bilder/register.ts`; bei den Köpfen H01 bis H03 und
 DE-H1 bis DE-H5 zählt die Fassung (Desktop, Mobil) einzeln. A03 bis A06 nur als Zeichnung (D-KACHELSTIL).
+Dazu kommen Nachbesserungen: Bild-IDs aus `NACHBESSERUNG`, die im Register stehen, deren Master aber neu erzeugt
+werden soll (Befund mit Entscheidung). Sie bekommen Aufträge wie fehlende IDs, mit dem Feld `nachbesserung`.
 
 Aufruf (aus der Repository-Wurzel):
   python3 _werkstatt/redesign-paket-2026-12/werkzeuge/gemini_json.py [--anreicherung <datei.json>] [--lose-fest <index.json>] [--pruefen]
@@ -34,6 +36,12 @@ ZIEL = PAKET / "gemini-json"
 REGISTER = WURZEL / "src" / "bilder" / "register.ts"
 
 LOS_GROESSE = 10
+
+# Bild-IDs mit Master im Register, die neu erzeugt werden sollen: Grund und Entscheidung (A-101, A-102).
+NACHBESSERUNG: dict[str, str] = {
+    "K20": "Ersetzt den Master von Livegang 14 (F5 Nr. 087): Er zeigt den Knaufzylinder leicht schräg statt in exakter Seitenansicht (Sichtprüfung Livegang 15, A-101; Rückfrage MA-73).",
+    "K21": "Ersetzt den Master von Livegang 14 (F5 Nr. 035): Er zeigt den Halbzylinder in Dreiviertelansicht statt in exakter Seitenansicht (Sichtprüfung Livegang 15, A-101; Rückfrage MA-73).",
+}
 
 # ---------------------------------------------------------------- Sätze und Familienblock
 
@@ -178,6 +186,19 @@ LEHREN_FAMILIE = {
     "packshot": [
         "The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border; only a soft contact shadow directly beneath the product.",
     ],
+    # Fassung für Bildaufträge, die „no shadow“ verlangen (E-Commerce-Packshot zum Freistellen, A-102):
+    # Die Fassung oben erlaubte dort einen Kontaktschatten und widersprach dem Original.
+    "packshot_ohne_schatten": [
+        "The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border, and no shadow at all, not even a contact shadow beneath the product.",
+    ],
+    # Exakte Seitenansicht eines Profilzylinders (K19 bis K21; Befund der Sichtprüfung LG15, A-101): Der Mechanik-Satz
+    # „a visible keyway on the face“ ließ Gemini den Zylinder drehen. Dokument 14 gibt dem Bildauftrag Vorrang
+    # (Prüfpunkt 1 bei K19); das steht hier im Prompt selbst.
+    "seitenansicht_zylinder": [
+        "Camera exactly level with the cylinder axis and square to its long side, like a technical side elevation shot from a distance with a long telephoto lens: no perspective, no three-quarter view, no view from above or below.",
+        "Neither end face is visible: both ends of the body, and the knob if there is one, show only their straight side outline, never an ellipse or a circle; the top and bottom outlines of the body run perfectly horizontal and parallel over the full length.",
+        "In this exact side view the keyway on the end face cannot be seen; the general rule about a visible keyway on the face gives way to the exact side view, and the cylinder must never be turned to show the keyway.",
+    ],
     "hero_desktop": [
         "Keep the whole left 55 to 60 percent of the image very dark and calm (deep blue-anthracite): no sky, no windows, no lamps, no bright reflections, no light spots and no light cone may fall into this zone; all light sources and highlights stay inside the subject group on the right.",
     ],
@@ -232,15 +253,17 @@ LEHREN_ID_AUSSER = {
 VERNEINT_RE = re.compile(r"\b(?:no|without(?: a| any)?)\s+(?:\w+\s+)?keys?\b(?:\s+inserted)?")
 
 
-def lehren_fuer(bid: str, fassung: str, szene_text: str) -> list[str]:
+def lehren_fuer(bid: str, fassung: str, szene_text: str, ohne_schatten: bool = False) -> list[str]:
     lehren: list[str] = []
     if re.fullmatch(r"A\d\d|DE-(?:0[1-9]|10)", bid):
         lehren += LEHREN_FAMILIE["zeichnung"]
     if re.fullmatch(r"[KF]\d\d", bid):
-        lehren += LEHREN_FAMILIE["packshot"]
+        lehren += LEHREN_FAMILIE["packshot_ohne_schatten" if ohne_schatten else "packshot"]
     if re.fullmatch(r"H\d\d|DE-H\d", bid):
         lehren += LEHREN_FAMILIE["hero_mobil" if fassung == "mobil" else "hero_desktop"]
     t = szene_text.lower()
+    if re.search(r"exact side view perpendicular to the cylinder axis", t):
+        lehren += LEHREN_FAMILIE["seitenansicht_zylinder"]
     # Ein Schlüsselzylinder ist kein Schlüssel im Bild (L42: Fenstergriff mit Zylinder, ohne Schlüssel).
     t_schluessel = re.sub(r"\bkey cylinders?\b", " ", VERNEINT_RE.sub(" ", t))
     if re.search(r"\bkey\b|\bkeys\b|key fob|smart key|remote", t_schluessel):
@@ -358,7 +381,7 @@ def auftraege(anreicherung: dict, lose_fest: dict[str, tuple[str, int]] | None =
                 continue
             if not mobil and bid in vorhanden:
                 continue
-        elif bid in vorhanden:
+        elif bid in vorhanden and bid not in NACHBESSERUNG:
             continue
         prompt = (PAKET / z["prompt_datei"]).read_text(encoding="utf-8").strip()
         d = doku.get(bid, {})
@@ -377,6 +400,7 @@ def auftraege(anreicherung: dict, lose_fest: dict[str, tuple[str, int]] | None =
             "quelle": z["prompt_datei"],
             "seitenverhaeltnis": z["seitenverhaeltnis_soll"],
             "prompt": prompt,
+            "nachbesserung": NACHBESSERUNG.get(bid) if bid in vorhanden else None,
         })
 
     for de in designelemente():
@@ -438,7 +462,7 @@ def lieferdatei(a: dict) -> str:
 
 def gemini_prompt(a: dict, anr: dict) -> tuple[dict, list[str]]:
     szene, felder, unbekannt = zerlegen(a["prompt"])
-    lehren = lehren_fuer(a["bild_id"], a["fassung"], " ".join(szene))
+    lehren = lehren_fuer(a["bild_id"], a["fassung"], " ".join(szene), ohne_schatten=bool(re.search(r"\bno shadow\b", a["prompt"])))
     obj: dict = {}
     for feld in FELDER:
         if feld == "scene":
@@ -545,6 +569,7 @@ def auftrag_json(a: dict) -> dict:
             "pruefpunkte": a["pruefpunkte"] or None,
             "quelle": a["quelle"],
             "quelle_sha256_12": sha(a["prompt"]),
+            **({"nachbesserung": a["nachbesserung"]} if a.get("nachbesserung") else {}),
         },
         "gemini_prompt": a["gemini_prompt"],
         "prompt_text": a["prompt"] + (
@@ -564,6 +589,8 @@ def los_markdown(los: str, eintraege: list[dict]) -> str:
         z.append(f"- **Lieferdatei:** `{a['lieferdatei']}` · **Format:** {a['seitenverhaeltnis']} · **Priorität:** {a['prioritaet']}")
         if a["ziel"]:
             z.append(f"- **Ziel:** {a['ziel']}")
+        if a.get("nachbesserung"):
+            z.append(f"- **Nachbesserung:** {a['nachbesserung']}")
         z.append(f"- **Datei final:** `{a['datei_final']}` · **Alt-Text:** {a['alt_text']}")
         if a["pruefpunkte"]:
             z.append(f"- **Prüfpunkte:** {a['pruefpunkte']}")
@@ -593,6 +620,7 @@ def schreiben(liste: list[dict]) -> None:
         (ZIEL / "lose" / f"{los}.md").write_text(los_markdown(los, eintraege) + "\n", encoding="utf-8")
     index = [
         {k: a[k] for k in ("auftrag_id", "bild_id", "variante", "fassung", "titel", "prioritaet", "los", "nr_im_los", "lieferdatei", "datei_final", "seitenverhaeltnis", "quelle")}
+        | ({"nachbesserung": True} if a.get("nachbesserung") else {})
         for a in liste
     ]
     (ZIEL / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

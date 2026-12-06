@@ -9,7 +9,7 @@ Entscheidungen geprüft. Ergebnis: 60 Funde. Kein Text und kein Bild von sicher2
 wurde nur, wo dort ein Bild steht.
 
 **Ergebnis:** Für jede Lücke, die ein erzeugtes Bild füllen darf, gibt es schon einen Auftrag (73 Bild-IDs, 129 JSON-Prompts
-in diesem Ordner; mit dem Nachtrag MA-71 heute 77 Bild-IDs und 136 JSON-Prompts). **Neue Aufträge: keine.** Die sieben schon gelieferten Bilder ohne Bildstelle sind eingebaut (A-099).
+in diesem Ordner; mit dem Nachtrag MA-71 heute 77 Bild-IDs und 136 JSON-Prompts, dazu 6 Nachbesserungen für K20 und K21 im Los J-15). **Neue Lücken: keine.** Die sieben schon gelieferten Bilder ohne Bildstelle sind eingebaut (A-099).
 Offen bleiben sieben Stellen, an die nur echtes Material des Inhabers gehört, und einige Aufträge, für die der Code noch
 keine Bildstelle hat (unten).
 
@@ -45,6 +45,21 @@ Aufträge stehen im neuen Los J-14. Die Prüfpunkte stammen aus der Jury zu MA-7
 | L04 | L04a, L04b | `/autoschluessel/funkschluessel` (Kopf), `/autoschluessel` (Leistungskarte Funkschlüssel) |
 | R04 | R04a, R04b | `/ratgeber/welche-schliessanlage-passt` (Kopf), Ratgeber-Karten auf `/` und `/ratgeber` |
 | L50 | L50a | `/seniorenmobile` (Kopf; die Seite steht bewusst nicht in der Sitemap) |
+
+## Nachtrag A-102: Nachbesserung K20 und K21
+
+Keine Lücke, aber ein Bildmangel aus der Sichtprüfung von Livegang 15 (A-101): Die Master von K20 (Knaufzylinder,
+F5 Nr. 087) und K21 (Halbzylinder, F5 Nr. 035) zeigen den Zylinder schräg statt in exakter Seitenansicht
+(Dokument 13, 4.3). K19 ist richtig. Im Eingang gibt es keine bessere Fassung (F5: K20 Nr. 041, 087, 091 und
+K21 Nr. 031, 035, alle schräg; F5b: keine). Die Ursache liegt im Prompt: Der Mechanik-Satz „a visible keyway on the
+face“ ließ Gemini den Zylinder drehen. Dokument 14 gibt dem Bildauftrag nur in den Prüfpunkten Vorrang; die
+Nachbesserungsaufträge sagen es im Prompt selbst. Die bisherigen Bilder bleiben live, bis der Inhaber entscheidet
+(MA-73).
+
+| Bild-ID | Aufträge | Stellen |
+|---|---|---|
+| K20 | K20a, K20b, K20c | `/gleichschliessende-zylinder` (Bauform-Liste), Konfigurator (Bauform-Karte „Knaufzylinder“) |
+| K21 | K21a, K21b, K21c | `/gleichschliessende-zylinder` (Bauform-Liste), Konfigurator (Bauform-Karte „Halbzylinder“) |
 
 ## Aufträge ohne Bildstelle im Code
 

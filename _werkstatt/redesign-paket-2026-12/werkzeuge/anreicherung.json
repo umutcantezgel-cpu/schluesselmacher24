@@ -1862,5 +1862,101 @@
    "The key sits plausibly inside the round key switch.",
    "No person and no hands are visible."
   ]
+ },
+ "K20a": {
+  "must_show": [
+   "one single euro-profile knob cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the left half ends in a flat end face",
+   "a round turning knob fixed on the axis of the right half",
+   "the cam in the middle, pointing down",
+   "the threaded fixing hole visible in the web below the cam"
+  ],
+  "checkpoints": [
+   "Exact side view without perspective: no end face and no keyway visible.",
+   "The knob sits coaxially on the cylinder axis and does not float.",
+   "The cam sits in the middle; the threaded fixing hole is in the web below it.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K20b": {
+  "must_show": [
+   "one single euro-profile knob cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the right half ends in a flat end face",
+   "a round turning knob fixed on the axis of the left half",
+   "the cam in the middle, pointing down",
+   "the threaded fixing hole visible in the web below the cam"
+  ],
+  "checkpoints": [
+   "Exact side view without perspective: no end face and no keyway visible.",
+   "The knob sits coaxially on the cylinder axis and does not float.",
+   "The cam sits in the middle; the threaded fixing hole is in the web below it.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K20c": {
+  "must_show": [
+   "one single euro-profile knob cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the left half ends in a flat end face",
+   "an oval turning knob with a flat grip fixed on the axis of the right half",
+   "the cam in the middle, pointing down",
+   "the threaded fixing hole visible in the web below the cam"
+  ],
+  "checkpoints": [
+   "Exact side view without perspective: no end face and no keyway visible.",
+   "The knob sits coaxially on the cylinder axis and does not float.",
+   "The cam sits in the middle; the threaded fixing hole is in the web below it.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K21a": {
+  "must_show": [
+   "one single euro-profile half cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the cylinder body with the keyway end on the left",
+   "the rotating cam near the right end of the body, pointing down",
+   "the threaded fixing hole visible in the web just beside the cam"
+  ],
+  "checkpoints": [
+   "Only one cylinder half with the cam at its inner end; no second cylinder body.",
+   "Exact side view without perspective: no end face visible.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K21b": {
+  "must_show": [
+   "one single euro-profile half cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the cylinder body with the keyway end on the right",
+   "the rotating cam near the left end of the body, pointing down",
+   "the threaded fixing hole visible in the web just beside the cam"
+  ],
+  "checkpoints": [
+   "Only one cylinder half with the cam at its inner end; no second cylinder body.",
+   "Exact side view without perspective: no end face visible.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K21c": {
+  "must_show": [
+   "one single euro-profile half cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the cylinder body with the keyway end on the left",
+   "the rotating cam near the right end of the body, turned slightly so that its rounded tip shows below the web",
+   "the threaded fixing hole visible in the web just beside the cam"
+  ],
+  "checkpoints": [
+   "Only one cylinder half with the cam at its inner end; no second cylinder body.",
+   "Exact side view without perspective: no end face visible.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
  }
 }
