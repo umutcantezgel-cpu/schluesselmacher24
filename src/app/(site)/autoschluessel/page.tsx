@@ -377,7 +377,10 @@ export default async function AutoschluesselHubPage() {
               ))}
             </dl>
             <p className="mt-6 text-small text-foreground-muted">
-              Die Anzahlung wird vollständig auf den Gesamtpreis angerechnet. Bis zum Termin vergehen etwa {leadDays}
+              {/* Wortlaut wie vor dem Fusionslauf (G9: Zahlungsaussagen bleiben, nur die Gestalt ist neu). */}
+              Die Anzahlung beträgt in der Regel <span className="tabular-nums text-foreground">{deposit}</span>. Sie wird
+              vollständig auf den Gesamtpreis angerechnet. Bis zum Termin vergehen etwa{' '}
+              <span className="tabular-nums text-foreground">{leadDays}</span>
               {'\u00a0'}Tage, weil wir den passenden Schlüssel erst beschaffen. Bei manchen Fahrzeugen und Leistungen
               können andere Werte gelten. Sie sehen sie im Ablauf, bevor Sie verbindlich buchen.
             </p>
