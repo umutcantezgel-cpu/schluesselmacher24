@@ -2,6 +2,8 @@ import Link from 'next/link';
 
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { motionStyle } from '@/components/visual/motion/motion-style';
+import { TiltCard } from '@/components/visual/motion/tilt-card';
 import { cn } from '@/lib/cn';
 import type { Aufgabe } from '@/lib/start/aufgaben';
 
@@ -9,6 +11,8 @@ import type { Aufgabe } from '@/lib/start/aufgaben';
  * Aufgaben-Kacheln (Dokument 07, Abschnitt 7; Dokument 08, Abschnitt 5; F3 Paket B2).
  * Sechs Kacheln, die überlappend in den Hero ragen. Die ganze Kachel ist der Link (Titel mit ::after).
  * Kachelpfeil in `primary` ist eine freigegebene Ausnahme (Handlungsfarbe der Kachel).
+ * Motion-Paket M1: gestaffelter Einflug (CSS, `.sm24-kachel-ein`), 3D-Neigung mit feinem Zeiger
+ * (`TiltCard`, ±3,5°), Abheben beim Darüberfahren und ein Pfeil, der mit Federrückstoß vorzieht.
  */
 
 export interface AufgabenKachelnProps {
@@ -27,29 +31,31 @@ export function AufgabenKacheln({ kacheln, ueberlappend = true, className }: Auf
         className,
       )}
     >
-      {kacheln.map((kachel) => (
-        <li key={kachel.id} className="h-full">
+      {kacheln.map((kachel, index) => (
+        <li key={kachel.id} className="sm24-kachel-ein h-full" style={motionStyle(0.08 + index * 0.055)}>
           <article className="relative h-full">
-            <div className="group relative flex h-full flex-col rounded-karte border border-border bg-surface pt-6 px-5 pb-[22px] shadow-karte transition-colors duration-quick ease-standard zeiger:hover:border-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
-              <Bildrahmen
-                bildId={kachel.bildId}
-                ratio="1/1"
-                sizes="(min-width: 1024px) 112px, 88px"
-                einpassen="contain"
-                radius="keiner"
-                className="w-[88px] shrink-0 lg:w-[112px]"
-              />
-              <h2 className="mt-4 text-lead leading-6 font-bold text-foreground lg:text-title lg:leading-[26px]">
-                <Link href={kachel.href} className="after:absolute after:inset-0 focus-visible:outline-none">
-                  {kachel.titel}
-                </Link>
-              </h2>
-              <p className="mt-1 text-small leading-[22px] text-foreground-muted">{kachel.satz}</p>
-              <GlyphPfeilRechts
-                size={16}
-                className="absolute top-[22px] right-5 text-primary transition-transform duration-quick ease-standard bewegt:zeiger:group-hover:translate-x-1"
-              />
-            </div>
+            <TiltCard className="h-full rounded-karte" maxGrad={3.5}>
+              <div className="group relative flex h-full flex-col rounded-karte border border-border bg-surface pt-6 px-5 pb-[22px] shadow-karte transition-[color,background-color,border-color,transform] duration-quick ease-standard zeiger:hover:border-accent bewegt:zeiger:hover:-translate-y-1 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+                <Bildrahmen
+                  bildId={kachel.bildId}
+                  ratio="1/1"
+                  sizes="(min-width: 1024px) 112px, 88px"
+                  einpassen="contain"
+                  radius="keiner"
+                  className="w-[88px] shrink-0 lg:w-[112px]"
+                />
+                <h2 className="mt-4 text-lead leading-6 font-bold text-foreground lg:text-title lg:leading-[26px]">
+                  <Link href={kachel.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                    {kachel.titel}
+                  </Link>
+                </h2>
+                <p className="mt-1 text-small leading-[22px] text-foreground-muted">{kachel.satz}</p>
+                <GlyphPfeilRechts
+                  size={16}
+                  className="absolute top-[22px] right-5 text-primary transition-transform duration-base ease-[cubic-bezier(0.34,1.56,0.64,1)] bewegt:zeiger:group-hover:-translate-y-0.5 bewegt:zeiger:group-hover:translate-x-1"
+                />
+              </div>
+            </TiltCard>
           </article>
         </li>
       ))}

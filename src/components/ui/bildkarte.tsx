@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { cn } from '@/lib/cn';
+import { motionStyle } from '@/components/visual/motion/motion-style';
 
 import { Bildrahmen, type BildrahmenProps } from './bildrahmen';
 import { PfeilLink } from './pfeil-link';
@@ -81,16 +82,20 @@ export function Bildkarte({
 
   if (variante === 'gross') {
     return (
-      <article className={cn('overflow-hidden rounded-karte md:grid md:grid-cols-[minmax(0,503px)_1fr]', FLAECHE[flaeche], className)}>
+      <article
+        className={cn('overflow-hidden rounded-karte md:grid md:grid-cols-[minmax(0,503px)_1fr]', FLAECHE[flaeche], className)}
+        data-ein="wait"
+        data-ein-art="buehne"
+      >
         <Bildrahmen
           bildId={bildId}
           foto={foto}
           ratio="16/10"
           sizes={bildSizes}
           radius="keiner"
-          className="md:aspect-auto md:h-full md:min-h-[380px]"
+          className="sm24-ein-blende md:aspect-auto md:h-full md:min-h-[380px]"
         />
-        <div className="flex flex-col p-5 md:px-12 md:py-11">
+        <div className="sm24-ein-teil flex flex-col p-5 md:px-12 md:py-11" style={motionStyle(0.12)}>
           {kicker && <p className="text-caption font-semibold text-accent">{kicker}</p>}
           <Ueberschrift className={cn('text-headline font-bold text-foreground', kicker && 'mt-2')}>{titel}</Ueberschrift>
           {text && <p className="mt-5 text-body text-foreground-muted">{text}</p>}
@@ -129,8 +134,16 @@ export function Bildkarte({
   return (
     <article
       className={cn('group relative flex h-full flex-col overflow-hidden rounded-karte', FOKUSRING, FLAECHE[flaeche], className)}
+      data-ein="wait"
     >
-      <Bildrahmen bildId={bildId} foto={foto} ratio={format} sizes={bildSizes} radius="keiner" />
+      <Bildrahmen
+        bildId={bildId}
+        foto={foto}
+        ratio={format}
+        sizes={bildSizes}
+        radius="keiner"
+        className="sm24-foto-zoom overflow-hidden"
+      />
       <div className="flex flex-1 flex-col p-5 md:p-[22px]">
         {kicker && <p className="text-caption font-semibold text-accent">{kicker}</p>}
         {hinweis ? (

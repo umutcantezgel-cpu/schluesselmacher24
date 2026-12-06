@@ -38,6 +38,7 @@ import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphTelefon } from '@/components/visual/glyphen/telefon';
+import { MagneticSlot } from '@/components/visual/motion/magnetic-slot';
 
 import { startseitenFragen } from './start-fragen';
 
@@ -155,9 +156,11 @@ export default async function HomePage() {
           <>
             {/* Ziele des ersten Bildschirms spät vorladen (D-044) */}
             <SpaetVorladen ziele={heroZiele(codeProdukte)} />
-            <ButtonLink href="/autoschluessel/anfrage" prefetch={false} size="lg" pfeil className="w-full sm:w-auto">
-              Autoschlüssel-Termin anfragen
-            </ButtonLink>
+            <MagneticSlot className="w-full sm:w-auto">
+              <ButtonLink href="/autoschluessel/anfrage" prefetch={false} size="lg" pfeil className="w-full sm:w-auto">
+                Autoschlüssel-Termin anfragen
+              </ButtonLink>
+            </MagneticSlot>
             <Link
               href={codeZiel}
               prefetch={false}
@@ -185,9 +188,9 @@ export default async function HomePage() {
           link={{ href: '/shop', label: 'Alle Kategorien im Shop' }}
         />
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-6">
-          {START_KATEGORIEN.map((k) => (
+          {START_KATEGORIEN.map((k, index) => (
             <li key={k.id}>
-              <KategorieKachel titel={k.titel} href={k.href} bildId={k.bildId} hinweis={k.hinweis} ueberschrift="h3" />
+              <KategorieKachel titel={k.titel} href={k.href} bildId={k.bildId} hinweis={k.hinweis} ueberschrift="h3" index={index} />
             </li>
           ))}
         </ul>
@@ -202,9 +205,9 @@ export default async function HomePage() {
           link={{ href: '/autoschluessel', label: 'Alle Leistungen' }}
         />
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
-          {fahrzeuge.map((f) => (
+          {fahrzeuge.map((f, index) => (
             <li key={f.id}>
-              <KategorieKachel titel={f.titel} href={f.href} bildId={f.bildId} format="4/3" ueberschrift="h3" />
+              <KategorieKachel titel={f.titel} href={f.href} bildId={f.bildId} format="4/3" ueberschrift="h3" index={index} />
             </li>
           ))}
         </ul>

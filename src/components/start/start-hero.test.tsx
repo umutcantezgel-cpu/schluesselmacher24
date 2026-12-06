@@ -26,7 +26,10 @@ describe('StartHero (Dokument 08, Abschnitt 4; D-HERO)', () => {
   it('ist eine dunkle Sektion, benannt über die H1 mit der Hub-Frage', () => {
     const html = renderToStaticMarkup(<StartHero titel="Wobei können wir Ihnen helfen?" lead="Kurz gesagt." aktionen={aktionen} />);
     expect(html).toMatch(/^<section aria-labelledby="start-titel" class="flaeche-dunkel relative isolate overflow-hidden">/);
-    expect(html).toContain('<h1 id="start-titel" class="text-balance text-display font-bold text-foreground">Wobei können wir Ihnen helfen?</h1>');
+    // Motion-Paket M1: Die H1 steigt Wort für Wort aus der Maske; Text und Klassen bleiben gleich streng geprüft.
+    const h1 = html.match(/<h1 id="start-titel" class="sm24-maske-text text-balance text-display font-bold text-foreground">(.*?)<\/h1>/)?.[1] ?? '';
+    expect(h1.replace(/<[^>]+>/g, '')).toBe('Wobei können wir Ihnen helfen?');
+    expect(h1.match(/class="sm24-maske-wort"/g)).toHaveLength(5);
     expect(html).toContain('text-lead text-foreground-muted');
     expect(html).toContain('href="/autoschluessel/anfrage"');
     expect(html.match(/<h1/g)).toHaveLength(1);

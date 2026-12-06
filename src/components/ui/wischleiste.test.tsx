@@ -21,7 +21,9 @@ describe('Wischleiste (Dokument 07, Abschnitt 18)', () => {
     const html = renderToStaticMarkup(<Wischleiste labelledBy="x">{karten}</Wischleiste>);
     expect(html).toMatch(/^<div[^>]*><ul class="[^"]*">/);
     expect((html.match(/<li /g) ?? []).length).toBe(4);
-    expect(html).toContain('<li class="w-[293px] shrink-0 snap-start md:w-auto"><span>Karte 1</span></li>');
+    // Motion-Paket M2: Jede Karte blendet gestaffelt ein (data-ein, Verzögerung je Position).
+    expect(html).toContain('<li class="w-[293px] shrink-0 snap-start md:w-auto" data-ein="wait" style="--sm24-delay:0s"><span>Karte 1</span></li>');
+    expect(html).toContain('<li class="w-[293px] shrink-0 snap-start md:w-auto" data-ein="wait" style="--sm24-delay:0.075s"><span>Karte 2</span></li>');
   });
 
   it('wischt unter 768 px mit 293 px breiten Karten, Abstand 24 px und angeschnittenem Rand', () => {

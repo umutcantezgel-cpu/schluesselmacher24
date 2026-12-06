@@ -1,11 +1,15 @@
 import { Children, type ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
+import { motionStyle } from '@/components/visual/motion/motion-style';
+
+import { WischFortschritt } from './wisch-fortschritt';
 
 /*
  * Wischleiste mit Anschnitt (Dokument 07, Abschnitt 18; F3 Paket B3).
  * Unter 768 px eine Leiste zum Wischen: Karten 293 px, die nächste ist rechts angeschnitten.
  * Ab md dasselbe HTML als Raster. Keine Punkte, keine Pfeile, kein automatisches Weiterlaufen.
+ * Motion-Paket M2: Karten blenden gestaffelt ein (`data-ein`), mobil zeigt eine 2-px-Spur den Fortschritt.
  */
 
 export interface WischleisteProps {
@@ -41,11 +45,17 @@ export function Wischleiste({ labelledBy, spalten = 3, children, className }: Wi
         )}
       >
         {karten.map((karte, index) => (
-          <li key={index} className="w-[293px] shrink-0 snap-start md:w-auto">
+          <li
+            key={index}
+            className="w-[293px] shrink-0 snap-start md:w-auto"
+            data-ein="wait"
+            style={motionStyle(Math.min(index, 7) * 0.075)}
+          >
             {karte}
           </li>
         ))}
       </ul>
+      <WischFortschritt />
     </div>
   );
 }

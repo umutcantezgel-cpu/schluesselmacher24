@@ -21,6 +21,7 @@ import { getSiteUrl } from '@/lib/site-url';
 import { gaMessId } from '@/lib/statistik';
 import { googleVerifizierung, indexierungErlaubt } from '@/lib/umgebung';
 import { FARBVARIANTE } from '@/lib/visual/area-theme';
+import { MotionProvider } from '@/components/visual/motion/motion-provider';
 
 import './globals.css';
 
@@ -106,18 +107,21 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           Zum Inhalt springen
         </a>
 
-        {/* Erreichbarkeit über dem Kopf (Dokument 07, Abschnitt 1); der Kopf steht im Fluss, `main` braucht keinen Abstand. */}
-        <Topbar kernaussage={kernaussage} zeilen={zeilen} telefon={telefon} />
-        <SiteHeader gruppen={gruppen} telefon={telefon} erreichbarkeit={{ kernaussage, zeilen }} />
+        {/* Bewegungslaufzeit (Motion-Paket M0): Funktionen laden nach dem ersten Rendern nach. */}
+        <MotionProvider>
+          {/* Erreichbarkeit über dem Kopf (Dokument 07, Abschnitt 1); der Kopf steht im Fluss, `main` braucht keinen Abstand. */}
+          <Topbar kernaussage={kernaussage} zeilen={zeilen} telefon={telefon} />
+          <SiteHeader gruppen={gruppen} telefon={telefon} erreichbarkeit={{ kernaussage, zeilen }} />
 
-        <main id="inhalt" className="flex-1">
-          {children}
-        </main>
+          <main id="inhalt" className="flex-1">
+            {children}
+          </main>
 
-        <SiteFooter />
-        <MobileActionBar telefonHref={telefon?.href} />
-        {/* Einmal im Layout; der Warenkorbknopf im Kopf öffnet sie. */}
-        <WarenkorbSchublade />
+          <SiteFooter />
+          <MobileActionBar telefonHref={telefon?.href} />
+          {/* Einmal im Layout; der Warenkorbknopf im Kopf öffnet sie. */}
+          <WarenkorbSchublade />
+        </MotionProvider>
         {gaId && (
           <>
             <GoogleAnalytics messId={gaId} />

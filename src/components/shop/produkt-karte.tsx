@@ -49,11 +49,12 @@ export function ProduktKarte({
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col rounded-karte bg-surface-muted p-2',
+        'group relative flex h-full flex-col rounded-karte bg-surface-muted p-2 transition-transform duration-quick ease-standard bewegt:active:scale-[0.985]',
         // Fokusring um die ganze Karte, sobald der Titellink den Fokus hat.
         'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background',
         className,
       )}
+      data-ein="wait"
     >
       <Bildrahmen
         bildId={bildId}
@@ -63,7 +64,7 @@ export function ProduktKarte({
         einpassen="contain"
         radius="bild"
         kaufweg
-        className="bg-surface"
+        className="sm24-foto-zoom overflow-hidden bg-surface"
       />
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">

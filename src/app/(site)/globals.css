@@ -992,6 +992,223 @@ header a[aria-label$='Startseite'] > span {
   display: none;
 }
 
+/* ==========================================================================
+   Motion-Paket M0 (Futuristic Precision): Maskentext, HUD-Raster, Glas-Chip, Flugmaske.
+   Bewegung nur bei html[data-bewegung="an"]; ruhig und ohne JavaScript steht das Endbild.
+   ========================================================================== */
+
+/* Kinetische Maskentypografie: Wörter steigen aus einer harten Maske (KineticMaskText). */
+.sm24-maske {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.1em 0.14em;
+  margin-block: -0.1em -0.14em;
+}
+
+.sm24-maske-wort {
+  display: inline-block;
+  max-width: 100%;
+}
+
+@keyframes sm24-maske {
+  from {
+    transform: translate3d(0, calc(100% + 0.3em), 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-maske-wort {
+  animation: sm24-maske var(--sm24-duration, 550ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
+}
+
+:where(:root[data-bewegung='an']) [data-zustand='wait'] .sm24-maske-wort {
+  animation-play-state: paused;
+}
+
+/* DE-MOTION-01 · HUD-Raster (HudReticle): Punktraster als SVG-Muster, Eckklammern, Fadenkreuz am Zeiger.
+   Ohne Verlauf (Dokument 06, Abschnitt 14): nur Punkte und 1-px-Linien. */
+.sm24-hud-raster {
+  color: oklch(var(--accent) / 0.16);
+}
+
+.sm24-hud-ecke {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 0 solid oklch(var(--accent) / 0.45);
+}
+
+.sm24-hud-ecke[data-ecke='lo'] {
+  top: 12px;
+  left: 12px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.sm24-hud-ecke[data-ecke='ro'] {
+  top: 12px;
+  right: 12px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.sm24-hud-ecke[data-ecke='lu'] {
+  bottom: 12px;
+  left: 12px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.sm24-hud-ecke[data-ecke='ru'] {
+  right: 12px;
+  bottom: 12px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.sm24-hud-zeiger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  transition: opacity var(--dauer-base) var(--kurve-standard);
+}
+
+.sm24-hud-zeiger::before,
+.sm24-hud-zeiger::after {
+  position: absolute;
+  content: '';
+  background-color: oklch(var(--accent) / 0.55);
+}
+
+.sm24-hud-zeiger::before {
+  top: 13.5px;
+  left: 0;
+  width: 28px;
+  height: 1px;
+}
+
+.sm24-hud-zeiger::after {
+  top: 0;
+  left: 13.5px;
+  width: 1px;
+  height: 28px;
+}
+
+/* Schwebender Glas-Chip über dunklen Flächen (Blur unter 20 px). */
+.sm24-glass-pill {
+  border: 1px solid oklch(1 0 0 / 0.16);
+  background-color: oklch(1 0 0 / 0.08);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+
+/* Motion-Paket M1: Kachel-Einflug der Startseite (gestaffelt über --sm24-delay) und Puls im Glas-Chip. */
+@keyframes sm24-kachel-ein {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-kachel-ein {
+  animation: sm24-kachel-ein var(--sm24-duration, 700ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
+}
+
+@keyframes sm24-puls {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-puls {
+  animation: sm24-puls 2.4s ease-in-out infinite;
+}
+
+/* Motion-Paket M2: Einblendungen über den EinBeobachter (data-ein="wait" → "play").
+   Füllmodus backwards: Nach der Einblendung gelten wieder die normalen Regeln (Hover, Einrasten). */
+@keyframes sm24-ein {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--ein-y, 18px), 0) scale(var(--ein-skala, 0.97));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-ein-blende {
+  from {
+    clip-path: inset(0 0 100% 0 round 12px);
+  }
+  to {
+    clip-path: inset(0 0 0% 0 round 12px);
+  }
+}
+
+@keyframes sm24-ein-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) [data-ein]:not([data-ein-art]) {
+  animation: sm24-ein var(--sm24-duration, 650ms) var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-ein-blende {
+  animation: sm24-ein-blende 600ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-ein-blende img {
+  animation: sm24-ein-zoom 900ms var(--kurve-enter) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-ein-teil {
+  animation: sm24-ein var(--sm24-duration, 650ms) var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein='wait'],
+:where(:root[data-bewegung='an']) [data-ein='wait'] :is(.sm24-ein-blende, .sm24-ein-blende img, .sm24-ein-teil) {
+  animation-play-state: paused;
+}
+
+/* Fotozoom beim Darüberfahren (Karten mit .group), nur mit feinem Zeiger und Bewegung „an“. */
+.sm24-foto-zoom img {
+  transition: transform 600ms var(--kurve-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(:root[data-bewegung='an']) .group:hover .sm24-foto-zoom img {
+    transform: scale(1.04);
+  }
+}
+
+/* Wisch-Fortschritt: nur sichtbar, wenn die Leiste überläuft (WischFortschritt setzt data-bereit). */
+[data-wischfortschritt]:not([data-bereit]) {
+  display: none;
+}
+
 /* Ruhige Darstellung („ruhig“, Systemeinstellung ohne Wahl oder ohne JavaScript) — Layout darf dadurch nicht brechen */
 :where(:root:not([data-bewegung='an'])),
 :where(:root:not([data-bewegung='an'])) *,

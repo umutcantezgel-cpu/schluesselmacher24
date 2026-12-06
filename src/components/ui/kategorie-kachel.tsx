@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { cn } from '@/lib/cn';
+import { motionStyle } from '@/components/visual/motion/motion-style';
 import type { KachelFormat } from '@/lib/start/aufgaben';
 
 /*
@@ -22,16 +23,30 @@ export interface KategorieKachelProps {
   /** Überschriftenebene des Titels; Kacheln stehen meist unter einer H2 der Sektion. */
   ueberschrift?: 'h2' | 'h3';
   className?: string;
+  /** Position im Raster für die Bento-Welle (Motion-Paket M2): Verzögerung min(index, 11) × 35 ms. */
+  index?: number;
 }
 
-export function KategorieKachel({ titel, href, bildId, format = '1/1', hinweis, kaufweg, ueberschrift = 'h3', className }: KategorieKachelProps) {
+export function KategorieKachel({
+  titel,
+  href,
+  bildId,
+  format = '1/1',
+  hinweis,
+  kaufweg,
+  ueberschrift = 'h3',
+  className,
+  index = 0,
+}: KategorieKachelProps) {
   const Titel = ueberschrift;
   return (
     <div
       className={cn(
-        'group relative flex h-full min-h-[200px] min-w-[165px] flex-col rounded-bild bg-surface-muted px-4 py-[18px] transition-colors duration-quick ease-standard zeiger:hover:bg-secondary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
+        'group relative flex h-full min-h-[200px] min-w-[165px] flex-col rounded-bild bg-surface-muted px-4 py-[18px] transition-[color,background-color,transform] duration-quick ease-standard zeiger:hover:bg-secondary bewegt:active:scale-[0.985] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
         className,
       )}
+      data-ein="wait"
+      style={motionStyle(Math.min(Math.max(index, 0), 11) * 0.035)}
     >
       <Bildrahmen
         bildId={bildId}
@@ -40,7 +55,7 @@ export function KategorieKachel({ titel, href, bildId, format = '1/1', hinweis, 
         einpassen="contain"
         radius="keiner"
         kaufweg={kaufweg}
-        className="w-full"
+        className="w-full transition-transform duration-[280ms] ease-enter bewegt:zeiger:group-hover:-translate-y-[5px] bewegt:zeiger:group-hover:scale-[1.06]"
       />
       <Titel className="mt-3 text-body leading-6 font-bold text-foreground">
         <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none zeiger:group-hover:underline">
