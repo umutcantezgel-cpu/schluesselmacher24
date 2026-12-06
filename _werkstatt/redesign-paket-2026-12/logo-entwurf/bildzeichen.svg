@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Schlüsselmacher24 – Bildzeichen klein (Favicon, Entwurf)</title>
+  <circle cx="256" cy="256" r="248" fill="#123780"/>
+  <g fill="#C04606" stroke="#0F1E36" stroke-width="10" stroke-linejoin="round">
+    <path d="M232 70 L280 70 L280 98 L336 98 L336 132 L310 132 L310 154 L336 154 L336 192 L280 192 L280 268 L232 268 Z"/>
+    <rect x="212" y="258" width="88" height="34" rx="10" fill="#E07A3A"/>
+    <circle cx="256" cy="362" r="96"/>
+  </g>
+  <circle cx="256" cy="352" r="34" fill="#123780" stroke="#0F1E36" stroke-width="10"/>
+</svg>
