@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { getBildstellen, getPageContent, getRubrik, getSettings } from '@/lib/data';
-import { mitFoto } from '@/components/ui/bildstelle';
+import { fotoDerStelle, mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -20,6 +20,7 @@ import { Card, CardBody } from '@/components/ui/card';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -416,8 +417,8 @@ export default async function SchluesselNachVorlagePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <ImagePlaceholder
-              slot={mitFoto(
+            <Bildrahmen
+              foto={fotoDerStelle(mitFoto(
                 {
                   stelle: 'vorlage-transponder',
                   motif: 'Werkstattfoto: mechanischer Fahrzeugschlüssel neben aufgeklapptem Schlüsselkopf mit Transponder',
@@ -425,7 +426,9 @@ export default async function SchluesselNachVorlagePage() {
                   note: 'Zeigt den Unterschied zwischen mechanischem Bart und Elektronik.',
                 },
                 fotos,
-              )}
+              ))}
+              ratio="4/3"
+              sizes="(min-width: 1024px) 503px, 100vw"
             />
           </div>
         </div>

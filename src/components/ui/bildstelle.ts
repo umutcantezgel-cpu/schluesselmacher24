@@ -21,6 +21,15 @@ export function mitFoto(slot: ImageSlot, fotos: Bildstellenfotos | undefined): I
   return foto ? { ...slot, bild: foto } : slot;
 }
 
+/**
+ * Das Foto einer Bildstelle für den Bildrahmen (Fusionslauf, A-092-41): Alt-Text aus dem Foto, sonst das Motiv.
+ * Ohne Foto `undefined`; der Bildrahmen zeigt dann seinen ruhigen Platzhalter statt einer Ersatzzeichnung.
+ */
+export function fotoDerStelle(slot: ImageSlot): { url: string; alt: string; width?: number; height?: number } | undefined {
+  if (!slot.bild?.url) return undefined;
+  return { ...slot.bild, alt: slot.bild.alt || slot.motif };
+}
+
 /** Erklärung hinter dem Info-Symbol mit dem Foto ihrer Bildstelle. */
 export function hinweisMitFoto<T extends InfoHint>(hint: T, fotos: Bildstellenfotos | undefined): T {
   if (!hint.figure) return hint;
