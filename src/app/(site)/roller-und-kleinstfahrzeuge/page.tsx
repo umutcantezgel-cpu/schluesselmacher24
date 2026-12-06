@@ -45,7 +45,6 @@ export default async function RollerPage() {
   const ablauf = (
     <RubrikAblaufAbschnitt
       rubrik={await getRubrik('roller-und-kleinstfahrzeuge')}
-      nummer={String(ABSCHNITTE.length + 1).padStart(2, '0')}
       titel="So läuft Ihre Anfrage ab"
     />
   );
