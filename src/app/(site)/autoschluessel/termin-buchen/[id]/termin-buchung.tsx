@@ -64,13 +64,13 @@ function reservierungsEnde(): string {
   return new Date(Date.now() + 30 * 60 * 1000).toISOString();
 }
 
-function Zeilen({ zeilen }: { zeilen: Array<{ label: string; value: string }> }) {
+function Zeilen({ zeilen }: { zeilen: Array<{ label: string; value: string; code?: boolean }> }) {
   return (
     <dl className="divide-y divide-border border-y border-border">
       {zeilen.map((zeile) => (
         <div key={zeile.label} className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
           <dt className="text-small text-foreground-muted">{zeile.label}</dt>
-          <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{zeile.value}</dd>
+          <dd className={zeile.code ? 'font-mono text-title-sm font-semibold tabular-nums text-foreground' : 'text-title-sm font-semibold tabular-nums text-foreground'}>{zeile.value}</dd>
         </div>
       ))}
     </dl>
@@ -201,7 +201,7 @@ export function TerminBuchung({
   }
 
   const anfrageZeilen = [
-    { label: 'Ihre Anfrage', value: anfrageNummer },
+    { label: 'Ihre Anfrage', value: anfrageNummer, code: true },
     ...(fahrzeug ? [{ label: 'Fahrzeug', value: fahrzeug }] : []),
     ...(baujahr ? [{ label: 'Baujahr / Erstzulassung', value: baujahr }] : []),
     ...(leistung ? [{ label: 'Leistung', value: leistung }] : []),
@@ -308,8 +308,8 @@ export function TerminBuchung({
           ) : (
             <>
               <dl className="border-y border-border py-5">
-                <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Jetzt fällig</dt>
-                <dd className="mt-1 font-mono text-title font-semibold tabular-nums text-foreground">{formatCents(quote.depositCents)}</dd>
+                <dt className="text-caption font-semibold text-foreground-muted">Jetzt fällig</dt>
+                <dd className="mt-1 text-title font-semibold tabular-nums text-foreground">{formatCents(quote.depositCents)}</dd>
               </dl>
               <div className="space-y-2">
                 <p className="text-small leading-relaxed text-foreground-muted">
@@ -319,12 +319,12 @@ export function TerminBuchung({
                 </p>
                 {quote.remainderCents !== undefined && (
                   <p className="text-small leading-relaxed text-foreground-muted">
-                    Beim Termin verbleiben damit <span className="font-mono tabular-nums">{formatCents(quote.remainderCents)}</span>.
+                    Beim Termin verbleiben damit <span className="font-semibold tabular-nums">{formatCents(quote.remainderCents)}</span>.
                     {restZahlart ? ` Den Rest zahlen Sie beim Termin ${restZahlart}.` : ''}
                   </p>
                 )}
               </div>
-              <div role="note" className="flex items-start gap-2 text-small leading-relaxed text-foreground-muted">
+              <div role="note" className="flex items-start gap-2 rounded-karte bg-surface-muted p-5 text-small leading-relaxed text-foreground-muted sm:p-6">
                 <GlyphInfo size={16} className="mt-0.5 shrink-0" />
                 <div className="min-w-0">
                   <p className="font-semibold text-foreground">Wofür die Anzahlung steht</p>

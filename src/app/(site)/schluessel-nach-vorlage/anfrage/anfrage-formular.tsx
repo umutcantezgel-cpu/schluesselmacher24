@@ -703,7 +703,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
         <div className="max-w-3xl space-y-6">
           <div>
             <div className="flex items-center gap-2">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Gewünschte Stückzahl</p>
+              <p className="text-caption font-semibold text-foreground-muted">Gewünschte Stückzahl</p>
               <InfoTip hint={HINT_STUECKZAHL} />
             </div>
             <div className="mt-2">
@@ -847,7 +847,7 @@ export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: 
 
           <div className="border-t border-border pt-5">
             <div className="flex items-center gap-2">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Anschrift (freiwillig)</p>
+              <p className="text-caption font-semibold text-foreground-muted">Anschrift (freiwillig)</p>
               <InfoTip hint={HINT_ANSCHRIFT} />
             </div>
 
@@ -967,7 +967,7 @@ function FotoSchritt({
     <div className="max-w-3xl space-y-5">
       {vorab && <p className="text-small leading-relaxed text-foreground-muted">{vorab}</p>}
       <div className="flex items-center gap-2">
-        <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Worauf es bei der Aufnahme ankommt</p>
+        <p className="text-caption font-semibold text-foreground-muted">Worauf es bei der Aufnahme ankommt</p>
         <InfoTip hint={hint} />
       </div>
 

@@ -11,7 +11,6 @@ import { Card, CardBody } from '@/components/ui/card';
 import { SummaryList } from '@/components/layout/summary-list';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
 import { GlyphKalender } from '@/components/visual/glyphen/kalender';
-import { IconZahlung } from '@/components/visual/icons/zahlung';
 
 export interface BestaetigungProps {
   reference: string;
@@ -52,17 +51,17 @@ export function Bestaetigung({
   const partner = weg === 'partner';
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-border bg-surface p-6">
+      <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
         <CheckDraw title="Eingegangen" size={56} />
-        <p className="mt-4 font-mono text-caption uppercase tracking-label text-success">
+        <p className="mt-4 text-caption font-semibold text-success">
           Eingegangen
         </p>
         <h2 className="mt-2 text-headline text-foreground">
           {titel}
         </h2>
 
-        <div className="mt-5 rounded-lg border border-border bg-surface-muted p-5">
-          <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+        <div className="mt-5 rounded-karte border border-border bg-surface p-5">
+          <p className="text-caption font-semibold text-foreground-muted">
             Ihre Vorgangsnummer
           </p>
           <p className="mt-1 break-words font-mono text-headline tabular-nums text-foreground">
@@ -82,7 +81,7 @@ export function Bestaetigung({
           {faelligZeilen(weg, quote).map((zeile) => (
             <div key={zeile.label} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
               <dt className="text-small text-foreground-muted">{zeile.label}</dt>
-              <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{zeile.value}</dd>
+              <dd className="text-title-sm font-semibold tabular-nums text-foreground">{zeile.value}</dd>
             </div>
           ))}
         </dl>
@@ -99,13 +98,13 @@ export function Bestaetigung({
           <CardBody className="flex items-start gap-3">
             <GlyphKalender size={18} className="mt-0.5 shrink-0 text-foreground-subtle" />
             <div>
-              <p className="font-mono text-caption uppercase tracking-label text-foreground">Ihr Termin</p>
-              <p className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <p className="text-caption font-semibold text-foreground-muted">Ihr Termin</p>
+              <p className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {formatDate(appointment.date)}, {appointment.time} Uhr
               </p>
               <p className="mt-1 text-small leading-relaxed text-foreground-muted">
                 Eingeplant sind{' '}
-                <span className="font-mono tabular-nums text-foreground">{formatDuration(appointment.durationMinutes)}</span>.
+                <span className="tabular-nums text-foreground">{formatDuration(appointment.durationMinutes)}</span>.
                 {' '}
                 {terminOrtText(appointment, { mitFahrzeug: quote.requiresVehicleOnSite, werkstatt })}.
                 {appointment.location === 'werkstatt' && quote.requiresVehicleOnSite
@@ -118,10 +117,9 @@ export function Bestaetigung({
 
         <Card>
           <CardBody className="flex items-start gap-3">
-            <IconZahlung size={24} className="mt-0.5 shrink-0 text-area-strong" />
             <div>
-              <p className="font-mono text-caption uppercase tracking-label text-foreground">Anzahlung</p>
-              <p className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <p className="text-caption font-semibold text-foreground-muted">Anzahlung</p>
+              <p className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {formatCents(quote.depositCents)}
               </p>
               <p className="mt-1 text-small leading-relaxed text-foreground-muted">

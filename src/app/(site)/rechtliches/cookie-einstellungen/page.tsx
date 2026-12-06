@@ -59,7 +59,7 @@ export default function CookieEinstellungenPage() {
 
       <CookieSettings statistikAktiv={statistik} />
 
-      <h2>Was genau gespeichert wird</h2>
+      <h2 className="text-title font-bold">Was genau gespeichert wird</h2>
       <ul>
         <li>
           <strong>Warenkorb</strong> — damit ausgewählte Artikel beim Wechsel zwischen Seiten
@@ -90,7 +90,7 @@ export default function CookieEinstellungenPage() {
 
       {statistik && (
         <>
-          <h2>Statistik mit Google Analytics</h2>
+          <h2 className="text-title font-bold">Statistik mit Google Analytics</h2>
           <p>
             Nur mit Ihrer Einwilligung lädt die Seite Google Analytics 4. Google setzt dann die
             Cookies <code>_ga</code> und <code>_ga_…</code> mit einer zufälligen Kennung (Laufzeit bis
@@ -101,7 +101,7 @@ export default function CookieEinstellungenPage() {
         </>
       )}
 
-      <h2>Online-Zahlung</h2>
+      <h2 className="text-title font-bold">Online-Zahlung</h2>
       <p>
         Für die Online-Zahlung leiten wir Sie auf die Bezahlseite von Stripe weiter. Auf unserer
         Website selbst werden dafür keine Skripte oder Cookies von Stripe geladen. Was Stripe auf

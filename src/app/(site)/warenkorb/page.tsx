@@ -66,8 +66,7 @@ export default async function WarenkorbPage() {
 
           {/* Mobil Abstand von 64 px zur Summe; unten Platz für die Leiste „Gesamtbetrag · Zur Kasse“ (nur mit Positionen). */}
           <section className="mt-16 pb-24 md:pb-0 lg:col-span-8 lg:mt-0 korb-leer:pb-0 korb-leer:lg:col-span-4">
-            <p className="eyebrow"><span className="text-foreground-muted tabular-nums">01</span>Weiterlesen</p>
-            <h2 className="mt-3 text-title-sm font-semibold text-foreground">Passend dazu</h2>
+            <h2 className="text-title-sm font-semibold text-foreground">Passend dazu</h2>
             {/* Haarlinienliste, einspaltig: die ganze Zeile ist der Link, der Pfeil rückt bei feinem Zeiger vor (B-06). */}
             <ul className="mt-4 border-t border-border">
               {WEITERE_SEITEN.map((link) => (

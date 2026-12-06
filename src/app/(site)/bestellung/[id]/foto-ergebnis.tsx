@@ -55,7 +55,7 @@ export function FotoErgebnis({ record, einsendeAnschrift }: { record: BusinessRe
 
   return (
     <section className="border-t border-border pt-8">
-      <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Freigabe</p>
+      <p className="text-caption font-semibold text-foreground-muted">Freigabe</p>
       <h2 className="mt-1 text-title font-semibold text-foreground">Ergebnis der Prüfung</h2>
 
       <dl className="mt-6 divide-y divide-border border-y border-border text-small">

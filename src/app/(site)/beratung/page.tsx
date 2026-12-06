@@ -56,6 +56,7 @@ export default async function BeratungPage() {
       <PageHeader
         rubrik={await getRubrik('beratung')}
         bereich="service-und-termin"
+        art="arbeit"
         eyebrow="Beratung mit Rückruf"
         title="Allgemeine Anfrage"
         lead="Passt Ihr Anliegen zu keinem der anderen Wege, sind Sie hier richtig. Schildern Sie es kurz, wir rufen Sie zurück."
@@ -63,24 +64,23 @@ export default async function BeratungPage() {
         actions={<ButtonLink href="#rueckruf">Rückruf anfragen</ButtonLink>}
       />
 
-      {/* 01 Ablauf aus den Rubrikdaten (G-10) */}
+      {/* Ablauf aus den Rubrikdaten (G-10) */}
       <RubrikAblaufAbschnitt
         rubrik={await getRubrik('beratung')}
-        nummer="01"
         titel="Vom Anliegen bis zur Lösung"
         aktion={<ButtonLink href="#rueckruf">Rückruf anfragen</ButtonLink>}
       />
 
-      {/* 02 Wegweiser zu den Themen mit eigenem Weg */}
+      {/* Wegweiser zu den Themen mit eigenem Weg */}
       <Section tone="muted" labelledBy="themen-titel">
-        <SectionHeading id="themen-titel" nummer="02" eyebrow="Wegweiser" title="Themen mit eigenem Weg" />
+        <SectionHeading id="themen-titel" title="Themen mit eigenem Weg" />
         <p className="mt-4 max-w-measure text-small text-foreground-muted">
           Für diese Themen gibt es eine eigene Seite mit einem passenden Weg. Dort finden Sie auch die Anfrage für Ihr Anliegen.
         </p>
         <ul className="mt-8 max-w-measure divide-y divide-border border-y border-border">
           {THEMEN_MIT_EIGENEM_WEG.map((thema) => (
             <li key={thema.href} className="py-5">
-              <Link href={thema.href} className="text-body font-semibold text-foreground underline">
+              <Link href={thema.href} className="inline-flex min-h-touch items-center text-body font-semibold text-foreground underline">
                 {thema.label}
               </Link>
               <p className="mt-1 text-small text-foreground-muted">{thema.text}</p>
@@ -89,12 +89,10 @@ export default async function BeratungPage() {
         </ul>
       </Section>
 
-      {/* 03 Rückruf-Anfrage in drei Schritten, Antwortweg Telefon */}
+      {/* Rückruf-Anfrage in drei Schritten, Antwortweg Telefon */}
       <Section id="rueckruf" labelledBy="rueckruf-titel">
         <SectionHeading
           id="rueckruf-titel"
-          nummer="03"
-          eyebrow="Rückruf"
           title="Rückruf anfragen"
           lead="Sie nennen Ihr Anliegen und einen Zeitraum. Wir rufen Sie unter Ihrer Telefonnummer an."
         />

@@ -96,8 +96,6 @@ export default async function GehaeuseTeilePage(props: SeiteProps) {
       <Section tone="muted" tight labelledBy="teile-weiter">
         <SectionHeading
           id="teile-weiter"
-          nummer={teile.length ? '03' : '01'}
-          eyebrow="Weiter"
           title="Lieber tauschen lassen?"
           lead="Wir setzen die Technik Ihres Schlüssels in ein neues Gehäuse oder reparieren Tasten und Mechanik, wenn das bei Ihrem Schlüssel geht."
         />
@@ -183,8 +181,6 @@ function MitTeilen({ filter, teile, quellen }: { filter: FahrzeugteilFilter; tei
         <div className="border-t border-border pt-8">
           <SectionHeading
             id="teile-auswahl"
-            nummer="01"
-            eyebrow="Auswahl"
             title="Ihr Fahrzeug und Ihr Schlüssel"
             lead="Die Auswahl zeigt nur Merkmale, die es bei unseren Teilen gibt."
           />
@@ -242,10 +238,11 @@ function MitTeilen({ filter, teile, quellen }: { filter: FahrzeugteilFilter; tei
         <div className="border-t border-border pt-8">
           <SectionHeading
             id="teile-titel"
-            nummer="02"
-            eyebrow={`${treffer} ${treffer === 1 ? 'Teil' : 'Teile'}`}
             title={mitFahrzeug ? 'Für Ihr Fahrzeug' : 'Gehäuse und Ersatzteile'}
           />
+          <p className="-mt-4 text-caption font-semibold text-foreground-muted">
+            {`${treffer} ${treffer === 1 ? 'Teil' : 'Teile'}`}
+          </p>
         </div>
         {treffer === 0 ? (
           <div className="mt-6 max-w-measure space-y-4 text-body text-foreground-muted">
@@ -290,7 +287,7 @@ function TeileListe({ karten }: { karten: TeilKarte[] }) {
         <li key={k.id}>
           <Card interaktiv className="h-full">
             <CardBody className="flex h-full flex-col gap-3">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">{k.teileart}</p>
+              <p className="text-caption font-semibold text-foreground-muted">{k.teileart}</p>
               <h3 className="text-title-sm font-semibold text-foreground">
                 <Link href={artikelPfad(k.slug)} className="after:absolute after:inset-0 hover:text-accent">
                   {k.name}
@@ -313,7 +310,7 @@ function TeileListe({ karten }: { karten: TeilKarte[] }) {
                   </div>
                 )}
               </dl>
-              <p className="mt-auto font-mono text-body tabular-nums text-foreground">{k.preis}</p>
+              <p className="mt-auto text-body font-semibold tabular-nums text-foreground">{k.preis}</p>
             </CardBody>
           </Card>
         </li>

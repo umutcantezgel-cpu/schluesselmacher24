@@ -31,7 +31,7 @@ describe('Bestaetigung', () => {
   });
 
   it('zeigt den Bestätigungshaken CheckDraw mit Titel „Eingegangen“ in 56 px', () => {
-    expect(html).toMatch(/^<div class="space-y-6"><div class="rounded-lg border border-border bg-surface p-6"><svg[^>]*\brole="img"/);
+    expect(html).toMatch(/^<div class="space-y-6"><div class="rounded-karte bg-surface-muted p-5 sm:p-6"><svg[^>]*\brole="img"/);
     expect(html).toContain('<title>Eingegangen</title>');
     expect(html).toContain('aria-label="Eingegangen"');
     expect(html).toMatch(/<svg[^>]*width="56"[^>]*height="56"/);
@@ -43,7 +43,7 @@ describe('Bestaetigung', () => {
     expect(html).toContain('2. Oktober 2026, 09:00 Uhr');
     expect(html).toContain('Anzahlung');
     expect(html).toContain('50,00');
-    expect(html).toMatch(/Eingeplant sind <span class="font-mono tabular-nums text-foreground">1 Std\.<\/span>\./);
+    expect(html).toMatch(/Eingeplant sind <span class="tabular-nums text-foreground">1 Std\.<\/span>\./);
   });
 
   it('nennt die Werkstatt als Ort und bittet bei Fahrzeugleistungen um das Fahrzeug', () => {

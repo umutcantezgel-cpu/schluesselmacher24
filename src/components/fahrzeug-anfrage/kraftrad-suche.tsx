@@ -83,7 +83,7 @@ export function KraftradSuche({
       )}
 
       {treffer.length > 0 && (
-        <ul ref={liste} className="scroll-mb-48 divide-y divide-border rounded-lg border border-border bg-surface" aria-label="Treffer">
+        <ul ref={liste} className="scroll-mb-48 divide-y divide-border rounded-feld border border-border bg-surface" aria-label="Treffer">
           {treffer.map((eintrag) => (
             <li key={eintrag.id}>
               <button

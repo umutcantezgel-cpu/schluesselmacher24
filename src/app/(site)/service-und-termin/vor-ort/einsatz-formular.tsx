@@ -343,7 +343,7 @@ export function EinsatzFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
             ))}
           </fieldset>
 
-          <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+          <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-feld border border-border bg-surface p-4">
             <input
               type="checkbox"
               checked={data.berechtigt}

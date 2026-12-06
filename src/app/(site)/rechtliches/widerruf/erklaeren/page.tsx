@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { PageHeader } from '@/components/layout/page-header';
 import { getSettings } from '@/lib/data';
 import { mailStatus } from '@/lib/integrations';
 import { anbieterEinzeilig, firmaVeroeffentlichbar, kontakt } from '@/lib/rechtliches/firma';
@@ -27,7 +28,7 @@ export default async function WiderrufErklaerenPage(props: WiderrufErklaerenProp
 
   return (
     <>
-      <h1 className="text-headline font-bold text-balance">Vertrag widerrufen</h1>
+      <PageHeader art="arbeit" title="Vertrag widerrufen" />
       <p className="mt-3">
         Hier erklären Sie den Widerruf eines Vertrags, den Sie mit uns über diese Website
         geschlossen haben – etwa einer Bestellung oder eines Autoschlüssel-Termins. Nach dem

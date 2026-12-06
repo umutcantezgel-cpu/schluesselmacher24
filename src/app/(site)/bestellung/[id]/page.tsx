@@ -96,7 +96,7 @@ export const metadata: Metadata = {
 function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: OrderTotals }) {
   return (
     <section className="border-t border-border pt-8">
-      <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Positionen</p>
+      <p className="text-caption font-semibold text-foreground-muted">Positionen</p>
       <h2 className="mt-1 text-title font-semibold text-foreground">Bestellte Artikel</h2>
 
       <ul className="mt-6 divide-y divide-border border-y border-border">
@@ -104,14 +104,14 @@ function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: O
           <li key={`${line.productId}-${index}`} className="py-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <p className="text-body font-semibold text-foreground">{line.label}</p>
-              <p className="font-mono text-body font-semibold tabular-nums text-foreground">{formatCents(line.totalCents)}</p>
+              <p className="text-body font-semibold tabular-nums text-foreground">{formatCents(line.totalCents)}</p>
             </div>
             {line.details && (
               <p className="mt-1 whitespace-pre-line text-small leading-relaxed text-foreground-muted">
                 {line.details}
               </p>
             )}
-            <p className="mt-1 text-small text-foreground-muted"><span className="font-mono tabular-nums">{line.qty}</span> Stück zu je <span className="font-mono tabular-nums">{formatCents(line.unitPriceCents)}</span> · inkl. <span className="font-mono tabular-nums">{line.vatPercent}</span> % USt.</p>
+            <p className="mt-1 text-small text-foreground-muted"><span className="tabular-nums">{line.qty}</span> Stück zu je <span className="tabular-nums">{formatCents(line.unitPriceCents)}</span> · inkl. <span className="tabular-nums">{line.vatPercent}</span> % USt.</p>
           </li>
         ))}
       </ul>
@@ -120,21 +120,21 @@ function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: O
         <dl className="mt-6 space-y-3 text-small">
           <div className="flex flex-wrap justify-between gap-4">
             <dt className="text-foreground-muted">Artikel</dt>
-            <dd className="font-mono tabular-nums text-foreground">{formatCents(totals.itemsCents)}</dd>
+            <dd className="font-semibold tabular-nums text-foreground">{formatCents(totals.itemsCents)}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-4">
             <dt className="text-foreground-muted">
               Versand{totals.shippingLabel ? ` · ${totals.shippingLabel}` : ''}
             </dt>
-            <dd className="font-mono tabular-nums text-foreground">{formatCents(totals.shippingCents)}</dd>
+            <dd className="font-semibold tabular-nums text-foreground">{formatCents(totals.shippingCents)}</dd>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-border pt-4">
             <dt className="text-body font-semibold text-foreground">Gesamtbetrag</dt>
-            <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{formatCents(totals.totalCents)}</dd>
+            <dd className="text-title font-bold tabular-nums text-foreground">{formatCents(totals.totalCents)}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-4">
             <dt className="text-foreground-muted">Enthaltene Umsatzsteuer</dt>
-            <dd className="font-mono tabular-nums text-foreground">{formatCents(totals.vatCents)}</dd>
+            <dd className="font-semibold tabular-nums text-foreground">{formatCents(totals.vatCents)}</dd>
           </div>
         </dl>
       )}
@@ -319,11 +319,10 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
 
       <div className="shell py-8 md:py-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-gutter">
-          {/* Abschnittsnummern zählt CSS (.sm24-zaehlung): Artikel und Zahlung erscheinen nur mit Daten */}
-          <div className="sm24-zaehlung space-y-12 lg:col-span-7">
+          <div className="space-y-12 lg:col-span-7">
             {/* Vorgangsnummer und Stand */}
             <section className="border-t border-border pt-8">
-              <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Bestätigung</p>
+              <p className="text-caption font-semibold text-foreground-muted">Bestätigung</p>
               <h2 className="mt-1 text-title font-semibold text-foreground">Ihre Vorgangsnummer</h2>
               <p className="mt-4 select-all break-all font-mono text-headline font-bold tabular-nums text-foreground">
                 {record.reference}
@@ -404,7 +403,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                 {einsendung || !versandAngebot ? (
                   <>
                     {gewaehlteVariante && (
-                      <div className="mt-4 max-w-measure rounded-lg border border-border bg-surface p-4 text-small text-foreground-muted">
+                      <div className="mt-4 max-w-measure rounded-karte bg-surface-muted p-5 text-small text-foreground-muted sm:p-6">
                         <p className="font-semibold text-foreground">Ihr Versand: {gewaehlteVariante.titel}</p>
                         <p className="mt-1">
                           <VarianteBeschreibung option={gewaehlteVariante} mitStand />
@@ -426,7 +425,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                     </p>
                     <ul className="mt-4 grid max-w-measure gap-4">
                       {versandAngebot.optionen.map((option) => (
-                        <li key={option.art} className="rounded-lg border border-border bg-surface p-4 text-small text-foreground-muted">
+                        <li key={option.art} className="rounded-karte bg-surface-muted p-5 text-small text-foreground-muted sm:p-6">
                           <p className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
                             {option.titel}
                             {option.empfohlen && <Badge tone="success">Empfehlung</Badge>}
@@ -531,7 +530,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
             {/* Zahlung */}
             {record.payment && (
               <section className="border-t border-border pt-8">
-                <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Abrechnung</p>
+                <p className="text-caption font-semibold text-foreground-muted">Abrechnung</p>
                 <h2 className="mt-1 text-title font-semibold text-foreground">Zahlung</h2>
 
                 <dl className="mt-6 divide-y divide-border border-y border-border text-small">
@@ -539,7 +538,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                     <dt className="text-foreground-muted">
                       {PAYMENT_SCOPE_LABELS[record.payment.scope]}
                     </dt>
-                    <dd className="font-mono text-body font-semibold tabular-nums text-foreground">
+                    <dd className="text-body font-semibold tabular-nums text-foreground">
                       {formatCents(record.payment.amountCents)}
                     </dd>
                   </div>
@@ -588,7 +587,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
 
             {/* Angaben */}
             <section className="border-t border-border pt-8">
-              <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Übersicht</p>
+              <p className="text-caption font-semibold text-foreground-muted">Übersicht</p>
               <h2 className="mt-1 text-title font-semibold text-foreground">Ihre Angaben</h2>
               <div className="mt-6">
                 <SummaryList sections={abschnitte} variante="schriftfeld" hervorheben="Gesamtbetrag" />

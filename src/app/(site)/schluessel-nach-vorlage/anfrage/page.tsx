@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import { getPageContent, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -7,6 +6,8 @@ import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { PageHeader } from '@/components/layout/page-header';
+import { Section, SectionHeading } from '@/components/layout/section';
+import { WeiterLinks } from '@/app/(site)/artikel/artikel-ansicht';
 import { AnfrageFormular } from './anfrage-formular';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
@@ -65,22 +66,19 @@ export default async function SchluesselNachVorlageAnfragePage() {
           }
         />
 
-        <p className="mt-10 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-6 text-small">
-          <span className="font-semibold text-foreground-muted">Verwandte Bereiche:</span>
-          <Link href="/schluessel-nach-vorlage" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
-            So funktioniert die Anfrage
-          </Link>
-          <Link href="/schluessel-nach-code" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
-            Schlüssel nach Code
-          </Link>
-          <Link href="/autoschluessel/kopieren" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
-            Autoschlüssel kopieren
-          </Link>
-          <Link href="/autoschluessel/programmieren" className="flex min-h-touch items-center font-semibold text-accent hover:underline">
-            Programmieren und anlernen
-          </Link>
-        </p>
       </div>
+
+      <Section tone="muted" labelledBy="verwandte-bereiche">
+        <SectionHeading id="verwandte-bereiche" title="Verwandte Bereiche" />
+        <WeiterLinks
+          links={[
+            { href: '/schluessel-nach-vorlage', label: 'So funktioniert die Anfrage' },
+            { href: '/schluessel-nach-code', label: 'Schlüssel nach Code' },
+            { href: '/autoschluessel/kopieren', label: 'Autoschlüssel kopieren' },
+            { href: '/autoschluessel/programmieren', label: 'Programmieren und anlernen' },
+          ]}
+        />
+      </Section>
     </>
   );
 }

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
-import { FotoFlaeche } from '@/components/ui/bild-flaeche';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { getPageContent } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { PageContent } from '@/lib/types';
@@ -67,7 +67,7 @@ export default async function UnbekannteSeite({ params }: Parameter) {
           {seite.intro && <p className="text-body leading-relaxed text-foreground">{seite.intro}</p>}
           {seite.sections.map((abschnitt) => (
             <div key={abschnitt.heading}>
-              <h2 className="text-h3 font-semibold text-foreground">{abschnitt.heading}</h2>
+              <h2 className="text-title font-semibold text-foreground">{abschnitt.heading}</h2>
               <div className="mt-4 space-y-3 text-body leading-relaxed text-foreground-muted">
                 {abschnitt.body
                   .split(/\n{2,}/)
@@ -79,13 +79,13 @@ export default async function UnbekannteSeite({ params }: Parameter) {
               </div>
               {/* Nur ein echtes Foto aus den Medien, mit Alternativtext (sonst das Motiv). */}
               {abschnitt.image?.bild?.url && (
-                <FotoFlaeche slot={abschnitt.image} className="mt-6" sizes="(min-width: 1024px) 42rem, 100vw" />
+                <Bildrahmen foto={abschnitt.image.bild} ratio="16/10" sizes="(min-width: 1024px) 42rem, 100vw" className="mt-6" />
               )}
             </div>
           ))}
           {seite.faq.length > 0 && (
             <div>
-              <h2 className="text-h3 font-semibold text-foreground">Häufige Fragen</h2>
+              <h2 className="text-title font-semibold text-foreground">Häufige Fragen</h2>
               <dl className="mt-4 space-y-6">
                 {seite.faq.map((eintrag) => (
                   <div key={eintrag.question}>

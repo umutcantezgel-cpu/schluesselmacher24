@@ -1,6 +1,8 @@
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical';
 import { LinkJSXConverter, RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
 
+import { PageHeader } from '@/components/layout/page-header';
+import { Section } from '@/components/layout/section';
 import type { RichTextDocument } from '@/lib/types';
 
 /**
@@ -37,10 +39,12 @@ export function Eigentext({ dokument }: { dokument: RichTextDocument }) {
 export function EigentextSeite({ titel, dokument }: { titel: string; dokument: RichTextDocument }) {
   return (
     <>
-      <h1 className="text-headline font-bold text-balance">{titel}</h1>
-      <div className="mt-6">
-        <Eigentext dokument={dokument} />
-      </div>
+      <PageHeader art="arbeit" title={titel} />
+      <Section>
+        <div className="max-w-[797px]">
+          <Eigentext dokument={dokument} />
+        </div>
+      </Section>
     </>
   );
 }

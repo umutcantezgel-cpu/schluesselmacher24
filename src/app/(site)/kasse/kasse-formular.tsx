@@ -434,17 +434,17 @@ export function KasseFormular({
         )}
 
         {/* Mobil oben: Gesamtbetrag einklappbar (B-09). Die volle Übersicht steht vor dem Knopf. */}
-        <details className="group overflow-hidden rounded-lg border border-border bg-surface lg:hidden">
-          <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 transition-colors duration-quick hover:bg-surface-muted [&::-webkit-details-marker]:hidden">
+        <details className="group overflow-hidden rounded-karte bg-surface-muted lg:hidden">
+          <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 transition-colors duration-quick hover:bg-surface [&::-webkit-details-marker]:hidden">
             <span className="text-small font-semibold text-foreground">
-              Bestellübersicht · <span className="font-mono tabular-nums">{formatCents(summen.totalCents)}</span>
+              Bestellübersicht · <span className="tabular-nums">{formatCents(summen.totalCents)}</span>
             </span>
             <GlyphWinkelUnten
               size={18}
               className="shrink-0 text-foreground-subtle transition-transform duration-base ease-standard group-open:rotate-180"
             />
           </summary>
-          <div className="sm24-fade border-t border-border px-4 py-4 [--sm24-duration:var(--dauer-quick)]">
+          <div className="sm24-fade border-t border-border px-5 py-4 [--sm24-duration:var(--dauer-quick)]">
             <SummaryList dicht sections={uebersicht} variante="schriftfeld" hervorheben="Gesamtbetrag" leer="Noch nicht ausgefüllt" />
           </div>
         </details>
@@ -453,8 +453,7 @@ export function KasseFormular({
 
         <section className="border-t border-border pt-8">
           <header>
-            <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" /></p>
-            <h2 className="mt-1 text-title font-semibold text-foreground">Kontaktdaten</h2>
+            <h2 className="text-title font-semibold text-foreground">Kontaktdaten</h2>
           </header>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Field label="Anrede" hint="Freiwillige Angabe." className="sm:col-span-2 sm:max-w-xs">
@@ -562,8 +561,7 @@ export function KasseFormular({
 
         <section className="border-t border-border pt-8">
           <header>
-            <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" /></p>
-            <h2 className="mt-1 text-title font-semibold text-foreground">Lieferanschrift</h2>
+            <h2 className="text-title font-semibold text-foreground">Lieferanschrift</h2>
           </header>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Field label="Straße und Hausnummer" required error={fehler.street} className="sm:col-span-2">
@@ -641,11 +639,10 @@ export function KasseFormular({
 
         <section className="border-t border-border pt-8">
           <header>
-            <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" /></p>
-            <h2 className="mt-1 text-title font-semibold text-foreground">Erforderliche Bestätigungen</h2>
+            <h2 className="text-title font-semibold text-foreground">Erforderliche Bestätigungen</h2>
           </header>
           <div className="mt-6 space-y-3">
-            <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+            <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-feld border border-border bg-surface p-4">
               <input
                 type="checkbox"
                 checked={agbBestaetigt}
@@ -671,7 +668,7 @@ export function KasseFormular({
 
             {/* Gleiche Breite wie die Karte darüber: das Info-Symbol sitzt rechts oben in der Karte. */}
             {mitAnfertigung && (
-              <div className="flex min-h-touch items-start rounded-lg border border-border bg-surface">
+              <div className="flex min-h-touch items-start rounded-feld border border-border bg-surface">
                 <label className="flex flex-1 cursor-pointer items-start gap-3 p-4">
                   <input
                     type="checkbox"
@@ -718,7 +715,7 @@ export function KasseFormular({
       <div className="space-y-6 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
         <h2 className="text-title-sm font-semibold text-foreground">Bestellübersicht</h2>
 
-        {/* Schriftfeld mit Haarlinien: Zahlen in Mono, Gesamtsumme groß */}
+        {/* Schriftfeld mit Haarlinien: Zahlen in Plex mit tabellarischen Ziffern, Gesamtsumme groß */}
         <SummaryList dicht sections={uebersicht} variante="schriftfeld" hervorheben="Gesamtbetrag" leer="Noch nicht ausgefüllt" />
 
         {!versandart && (
@@ -758,7 +755,7 @@ export function KasseFormular({
         {/* Mobil steht der Betrag direkt über dem Knopf, damit er beim Absenden im Blick bleibt. */}
         <div className="flex items-baseline justify-between gap-4 lg:hidden">
           <span className="text-small font-semibold text-foreground-muted">Gesamtbetrag</span>
-          <span className="font-mono text-title-sm font-semibold tabular-nums text-foreground">
+          <span className="text-title-sm font-semibold tabular-nums text-foreground">
             {formatCents(summen.totalCents)}
           </span>
         </div>

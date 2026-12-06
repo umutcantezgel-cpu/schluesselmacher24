@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { fotoDerStelle } from '@/components/ui/bildstelle';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import type { Tutorial } from '@/lib/types';
 import { belegteSchritte } from '@/lib/tutorials/tutorials';
@@ -34,32 +35,26 @@ export function TutorialInhalt({ tutorial, ratgeber, videosFrei = false }: Tutor
 
         {schritte.length > 0 && (
           <section aria-labelledby="schritte-titel">
-            <h2 id="schritte-titel" className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <h2 id="schritte-titel" className="text-title font-bold text-foreground">
               Schritt für Schritt
             </h2>
             <ol className="mt-4 border-t border-border">
               {schritte.map((schritt, index) => (
                 <li key={`${index}-${schritt.heading}`} className="grid gap-5 border-b border-border py-7">
-                  <div className="flex gap-4">
-                    <span
-                      aria-hidden="true"
-                      className="w-8 shrink-0 pt-0.5 font-mono text-small font-semibold tabular-nums text-area-strong"
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-title-sm font-semibold text-foreground [overflow-wrap:anywhere]">
-                        <span className="sr-only">Schritt {index + 1}: </span>
-                        {schritt.heading}
-                      </h3>
-                      <p className="mt-2 max-w-measure text-body text-foreground-muted">{schritt.text}</p>
-                    </div>
+                  <div className="min-w-0">
+                    <h3 className="text-title-sm font-semibold text-foreground [overflow-wrap:anywhere]">
+                      <span className="sr-only">Schritt {index + 1}: </span>
+                      {schritt.heading}
+                    </h3>
+                    <p className="mt-2 max-w-measure text-body text-foreground-muted">{schritt.text}</p>
                   </div>
                   {/* Das Bild steht unter dem Text und nie in einer schmalen Spalte: Nur so bleibt die Schrift
                       der Zeichnungen bei jeder Fensterbreite mindestens 14 px groß (`schritt-bild.ts`). */}
                   {schritt.image && (
                     <div className={SCHRITT_BILD_EINZUG}>
-                      <ImagePlaceholder slot={schritt.image} className={SCHRITT_BILD_KLASSE} sizes={SCHRITT_BILD_SIZES} />
+                      <div className={`w-full ${SCHRITT_BILD_KLASSE}`}>
+                        <Bildrahmen foto={fotoDerStelle(schritt.image)} ratio={schritt.image.ratio} sizes={SCHRITT_BILD_SIZES} />
+                      </div>
                     </div>
                   )}
                 </li>
@@ -73,8 +68,8 @@ export function TutorialInhalt({ tutorial, ratgeber, videosFrei = false }: Tutor
         <aside className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <div className="space-y-8">
             {ratgeber && (
-              <div className="rounded-lg border border-border bg-surface p-5">
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ausführlich im Ratgeber</p>
+              <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
+                <p className="text-caption font-semibold text-foreground-muted">Ausführlich im Ratgeber</p>
                 <Link
                   href={ratgeber.href}
                   className="group mt-3 flex min-h-touch items-center justify-between gap-3 text-small font-semibold text-accent"
@@ -89,7 +84,7 @@ export function TutorialInhalt({ tutorial, ratgeber, videosFrei = false }: Tutor
             )}
             {weiter.length > 0 && (
               <nav aria-labelledby="tutorial-weiter">
-                <p id="tutorial-weiter" className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <p id="tutorial-weiter" className="text-caption font-semibold text-foreground-muted">
                   Weiter
                 </p>
                 <ul className="mt-3 border-t border-border">

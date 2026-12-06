@@ -75,6 +75,9 @@ const STEPS: FlowStep[] = [
 ];
 const STEPS_ANFRAGE: FlowStep[] = [...STEPS, ANFRAGE_SCHRITT];
 
+/** Kasten innerhalb einer hellgrauen Gruppenfläche: Rand und Papierfläche setzen ihn ab. */
+const AUF_GRAUER_FLAECHE = 'border border-border bg-surface';
+
 interface GruppenStand {
   gruppen: SystemGruppe[];
   anfrage?: SystemAnfrageDaten;
@@ -235,7 +238,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
       {...(abschluss.art === 'anfrage' ? { schutz: abschluss.schutz } : {})}
       seite={
         <div className="space-y-4">
-          <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
             <p className="text-small font-semibold text-foreground">{ansicht.seite.titel}</p>
             <p className="mt-1 text-small leading-relaxed text-foreground-muted">{ansicht.seite.text}</p>
             <Link href={ansicht.seite.href} className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
@@ -251,20 +254,20 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
         <div aria-live="polite">
           <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
             <div className="py-4 pr-3 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Gruppen</dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">{data.gruppen.length}</dd>
+              <dt className="text-caption font-semibold text-foreground-muted">Gruppen</dt>
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">{data.gruppen.length}</dd>
             </div>
             <div className="border-l border-border py-4 pl-3 pr-3 sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Zylinder</dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.zylinderAnzahl}</dd>
+              <dt className="text-caption font-semibold text-foreground-muted">Zylinder</dt>
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.zylinderAnzahl}</dd>
             </div>
             <div className="border-t border-border py-4 pr-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Schlüssel</dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.schluesselGesamt}</dd>
+              <dt className="text-caption font-semibold text-foreground-muted">Schlüssel</dt>
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">{aufstellung.schluesselGesamt}</dd>
             </div>
             <div className="border-l border-t border-border py-4 pl-3 pr-3 sm:border-t-0 sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">Summe</dt>
-              <dd key={aufstellung.summeCents} className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground animate-schleier-ein">
+              <dt className="text-caption font-semibold text-foreground-muted">Summe</dt>
+              <dd key={aufstellung.summeCents} className="mt-1 text-title font-bold tabular-nums text-foreground animate-schleier-ein">
                 {formatCents(aufstellung.summeCents)}
               </dd>
             </div>
@@ -294,12 +297,12 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
                 ? `${rahmen.inklusive} sind enthalten (${r.schluesselInklusive} je Zylinder), jeder weitere kostet ${formatCents(r.schluesselCents)}. Möglich sind ${rahmen.min} bis ${rahmen.max}. Jeder Schlüssel schließt alle Zylinder dieser Gruppe.`
                 : `${rahmen.inklusive} sind enthalten, jeder weitere kostet ${formatCents(r.schluesselCents)}. Jeder Schlüssel schließt alle Zylinder dieser Gruppe.`;
               return (
-                <section key={gruppe.uid} aria-labelledby={kopfId} className="overflow-hidden rounded-lg border-2 border-area/40 bg-surface">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-area-soft px-4 py-3">
+                <section key={gruppe.uid} aria-labelledby={kopfId} className="overflow-hidden rounded-karte bg-surface-muted">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
                     <h3 id={kopfId} className="text-body font-semibold text-foreground">
                       {gruppe.name.trim() ? (
                         <>
-                          <span className="block font-mono text-small tabular-nums text-foreground-muted">Schließgruppe {gi + 1}</span>
+                          <span className="block text-small tabular-nums text-foreground-muted">Schließgruppe {gi + 1}</span>
                           <span className="block">{titel}</span>
                         </>
                       ) : (
@@ -314,7 +317,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
                     )}
                   </div>
 
-                  <div className="space-y-5 p-4">
+                  <div className="space-y-5 p-5 sm:p-6">
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Name der Gruppe (freiwillig)" hint="Zum Beispiel „Haus“ oder „Gartenhaus“.">
                         {({ id, describedBy }) => (
@@ -364,6 +367,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
                                   onFertig={() => setOffen(null)}
                                   onEntfernen={gruppe.zylinder.length > 1 ? () => zylinderEntfernen(gruppe, z.uid) : undefined}
                                   zwischensummeCents={posten?.summeCents ?? 0}
+                                  className={AUF_GRAUER_FLAECHE}
                                 />
                               ) : (
                                 <ZylinderZeile
@@ -376,6 +380,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
                                     setFokus(z.uid);
                                   }}
                                   onEntfernen={gruppe.zylinder.length > 1 ? () => zylinderEntfernen(gruppe, z.uid) : undefined}
+                                  className={AUF_GRAUER_FLAECHE}
                                 />
                               )}
                             </li>
@@ -393,10 +398,10 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
                     )}
 
                     {block && (
-                      <dl className="divide-y divide-border rounded-lg border border-border text-small">
+                      <dl className="divide-y divide-border rounded-karte border border-border bg-surface text-small">
                         <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
                           <dt className="text-foreground-muted">Zylinder dieser Gruppe</dt>
-                          <dd className="font-mono font-semibold tabular-nums text-foreground">{block.zylinderAnzahl} Stück</dd>
+                          <dd className="font-semibold tabular-nums text-foreground">{block.zylinderAnzahl} Stück</dd>
                         </div>
                         <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
                           <dt className="text-foreground-muted">Schlüssel</dt>
@@ -404,7 +409,7 @@ export function SystemGruppenKonfigurator({ daten, messhilfe, hilfe, ansicht, ab
                         </div>
                         <div className="flex flex-wrap items-baseline justify-between gap-2 bg-surface-muted px-4 py-3">
                           <dt className="font-semibold text-foreground">Summe der Gruppe</dt>
-                          <dd key={block.summeCents} className="font-mono font-bold tabular-nums text-foreground animate-schleier-ein">
+                          <dd key={block.summeCents} className="text-title font-bold tabular-nums text-foreground animate-schleier-ein">
                             {formatCents(block.summeCents)}
                           </dd>
                         </div>

@@ -57,7 +57,6 @@ export default async function AnfragePage(props: {
     <>
       <SeitenDaten pfad="/service-und-termin/anfrage" name={codeAnfrage ? 'Code anfragen' : 'Anfrage zu einer Leistung'} crumbs={crumbs} />
       <PageHeader
-        eyebrow="Geführte Anfrage"
         bereich="service-und-termin"
         art="arbeit"
         title={codeAnfrage ? 'Code anfragen' : 'Anfrage zu einer Leistung'}

@@ -214,14 +214,14 @@ function ListRow({
   return (
     <li className="border-t border-border pt-4">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+        <p className="text-caption font-semibold text-foreground-muted">
           {title}
         </p>
         {canRemove && (
           <button
             type="button"
             onClick={onRemove}
-            className="inline-flex min-h-touch items-center gap-1.5 rounded-lg px-3 text-small font-semibold text-foreground-muted transition-colors duration-quick hover:bg-surface-muted hover:text-danger"
+            className="inline-flex min-h-touch items-center gap-1.5 rounded-feld px-3 text-small font-semibold text-foreground-muted transition-colors duration-quick hover:bg-surface-muted hover:text-danger"
           >
             <GlyphPapierkorb size={16} />
             Entfernen
@@ -1229,7 +1229,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
                         <span className="ml-1 text-danger" aria-hidden>*</span>
                         <span className="sr-only"> (Pflichtangabe: mindestens eine Tür oder eine Angabe im Feld darunter)</span>
                       </legend>
-                      <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
+                      <ul className="mt-2 divide-y divide-border rounded-karte bg-surface-muted">
                         <li>
                           <label className="flex min-h-touch cursor-pointer items-center gap-3 px-3">
                             <input
@@ -1309,7 +1309,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
               Ein Haken heißt: Diese Gruppe öffnet diese Tür. Jede Gruppe braucht mindestens einen Haken
               oder eine Angabe unter „Weitere Türen oder Bereiche“.
             </p>
-            <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+            <div className="mt-4 overflow-x-auto rounded-feld border border-border">
               <table className="w-full border-collapse text-small">
                 <caption className="sr-only">Schließmatrix: welche Gruppe welche Tür öffnet</caption>
                 <thead>
@@ -1427,7 +1427,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
 
           <p className="text-small text-foreground-muted">
             Geplante Schlüssel insgesamt:{' '}
-            <strong className="font-mono font-semibold tabular-nums text-foreground">
+            <strong className="font-semibold tabular-nums text-foreground">
               {formatNumber(d.keys.reduce((sum, entry) => sum + entry.count, 0))}
             </strong> Stück
           </p>
@@ -1606,7 +1606,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
               {/* Ab lg Text und Plan nebeneinander; darunter steht der Plan in voller Breite, damit seine Beschriftung lesbar bleibt (KERN 1.8) */}
               <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
                 <div className="max-w-measure lg:col-span-7">
-                  <p className="eyebrow">Vorschlag aus Ihren Angaben</p>
+                  <p className="text-caption font-semibold text-foreground-muted">Vorschlag aus Ihren Angaben</p>
                   <p className="mt-2 text-title-sm font-bold text-foreground">
                     Ihre Angaben sprechen für eine {recommendation.system}.
                   </p>
@@ -1633,7 +1633,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
                     <GlyphPfeilRechts size={15} />
                   </Link>
                 </div>
-                <div className="-mx-5 border-y border-border bg-surface py-4 sm:mx-0 sm:rounded-lg sm:border sm:p-5 lg:col-span-5">
+                <div className="-mx-5 bg-surface-muted py-4 sm:mx-0 sm:rounded-karte sm:p-5 lg:col-span-5">
                   {/* Unter 640 px die schmale Fassung bis an den Kartenrand, ohne Innenabstand links und rechts: Bei 360 px Fensterbreite sind das 318 px und 14,1 px Schrift; mit 8 px Innenabstand waren es 302 px und 13,4 px (im Browser gemessen). Darüber die breite Fassung (FA-26-01, Rechnung in schliessplan.test.tsx) */}
                   <div className="sm:hidden">
                     <SchliessplanGrafik
@@ -1647,7 +1647,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
                       title="Schematische Darstellung des vorgeschlagenen Systems"
                     />
                   </div>
-                  <p className="mt-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <p className="mt-3 text-caption font-semibold text-foreground-muted">
                     Schema des Systems – nicht Ihr Schließplan
                   </p>
                 </div>
@@ -1795,7 +1795,7 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
             <SummaryList sections={summary} variante="schriftfeld" className="mt-5" />
           </div>
 
-          <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+          <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-feld bg-surface-muted p-4">
             <input
               type="checkbox"
               checked={d.consent}

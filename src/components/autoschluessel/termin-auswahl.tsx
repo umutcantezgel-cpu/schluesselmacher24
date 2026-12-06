@@ -148,19 +148,19 @@ export function TerminAuswahl({
                   aria-pressed={offen}
                   onClick={() => setOffenerTag(tag.date)}
                   className={cn(
-                    'min-h-touch w-24 shrink-0 snap-start rounded-lg border px-3 py-2.5 text-left transition-colors duration-quick',
+                    'min-h-touch w-24 shrink-0 snap-start rounded-feld border px-3 py-2.5 text-left transition-colors duration-quick',
                     offen
                       ? 'border-accent bg-accent-soft'
                       : 'border-border bg-surface hover:border-border-strong',
                   )}
                 >
-                  <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <span className="block text-caption font-semibold text-foreground-muted">
                     {wochentag}
                   </span>
-                  <span className="mt-0.5 block font-mono text-small font-semibold tabular-nums text-foreground">
+                  <span className="mt-0.5 block text-small font-semibold tabular-nums text-foreground">
                     {datum}
                   </span>
-                  <span className="mt-0.5 block font-mono text-caption tabular-nums text-foreground-muted">
+                  <span className="mt-0.5 block text-caption tabular-nums text-foreground-muted">
                     {`${tag.slots.length} frei`}
                   </span>
                 </button>
@@ -183,18 +183,18 @@ export function TerminAuswahl({
                     aria-pressed={gewaehlt}
                     onClick={() => onSelect(slot.date, slot.time)}
                     className={cn(
-                      'min-h-touch rounded-lg border px-3 py-2.5 text-left transition-colors duration-quick',
+                      'min-h-touch rounded-feld border px-3 py-2.5 text-left transition-colors duration-quick',
                       gewaehlt
                         ? 'border-accent bg-accent-soft'
                         : 'border-border bg-surface hover:border-border-strong',
                     )}
                   >
-                    <span className="block font-mono text-small font-semibold tabular-nums text-foreground">
+                    <span className="block text-small font-semibold tabular-nums text-foreground">
                       {`${slot.time} Uhr`}
                     </span>
                     <span className="mt-0.5 block text-caption text-foreground-muted">
                       Dauer{' '}
-                      <span className="font-mono tabular-nums">{formatDuration(slot.durationMinutes)}</span>
+                      <span className="tabular-nums">{formatDuration(slot.durationMinutes)}</span>
                     </span>
                   </button>
                 );
@@ -220,7 +220,7 @@ export function TerminAuswahl({
           <p className="mt-2">{AUSSENEINSATZ_HINWEIS}</p>
         </Alert>
       ) : (
-        <div role="note" className="flex items-start gap-2 text-small leading-relaxed text-foreground-muted">
+        <div role="note" className="flex items-start gap-2 rounded-karte bg-surface-muted p-5 text-small leading-relaxed text-foreground-muted sm:p-6">
           <GlyphOrt size={16} className="mt-0.5 shrink-0" />
           <div className="min-w-0">
             <p className="font-semibold text-foreground">
@@ -231,17 +231,17 @@ export function TerminAuswahl({
         </div>
       )}
 
-      <div role="note" className="flex items-start gap-2 text-small leading-relaxed text-foreground-muted">
+      <div role="note" className="flex items-start gap-2 rounded-karte bg-surface-muted p-5 text-small leading-relaxed text-foreground-muted sm:p-6">
         <GlyphInfo size={16} className="mt-0.5 shrink-0" />
         <div className="min-w-0">
           <p className="font-semibold text-foreground">
-            Frühester Termin nach etwa <span className="font-mono tabular-nums">{`${leadTimeDays}\xa0Tagen`}</span>
+            Frühester Termin nach etwa <span className="tabular-nums">{`${leadTimeDays}\xa0Tagen`}</span>
           </p>
           <p className="mt-1">
             Der Vorlauf entsteht durch die Prüfung Ihrer Unterlagen und die Beschaffung des passenden
             Rohlings beziehungsweise Schlüsselgehäuses. Deshalb bieten wir erst Termine ab diesem
             Zeitpunkt an. Jeder Termin ist mit{' '}
-            <span className="font-mono tabular-nums">{formatDuration(slotMinutes)}</span> eingeplant.
+            <span className="tabular-nums">{formatDuration(slotMinutes)}</span> eingeplant.
           </p>
         </div>
       </div>

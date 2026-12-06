@@ -19,7 +19,7 @@ import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { kontakt } from '@/lib/rechtliches/firma';
 import { ButtonLink } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import {
   KeyKindBadges,
@@ -125,6 +125,7 @@ export default async function MakePage(props: PageProps) {
         })}
       />
       <PageHeader
+        art="erzaehl"
         eyebrow="Fahrzeugmarke"
         title={`Autoschlüssel für ${make.name}`}
         lead={`Für ${aufzaehlung(models.map((m) => m.name))} sehen Sie Baujahre, Schlüsselarten und Preise. Es sind dieselben Preise wie bei der Terminanfrage.`}
@@ -147,10 +148,10 @@ export default async function MakePage(props: PageProps) {
                 index === 2 && 'border-l border-border pl-3 sm:pl-4',
               )}
             >
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 {feld.label}
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {feld.wert}
               </dd>
             </div>
@@ -159,10 +160,10 @@ export default async function MakePage(props: PageProps) {
       </PageHeader>
 
       {/* Einordnung der Marke */}
-      <Section>
+      <Section labelledBy="make-einordnung">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading title={`Diese Schlüssel gibt es für ${make.name}`} />
+            <SectionHeading id="make-einordnung" title={`Diese Schlüssel gibt es für ${make.name}`} />
 
             <div className="prose-sm24 mt-5">
               {make.intro ? (
@@ -197,54 +198,46 @@ export default async function MakePage(props: PageProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <ImagePlaceholder
-              slot={
-                make.image ?? {
-                  motif: `Werkstattfoto: Schlüsselbearbeitung ${make.name}`,
-                  ratio: '4/3',
-                  note: 'Eigene Aufnahme, kein Herstellerlogo im Bild.',
-                }
-              }
-            />
+            <Bildrahmen foto={make.image?.bild} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
           </div>
         </div>
       </Section>
 
       {/* Modelltabelle: ab md Tabelle, darunter dieselben Daten als Stückliste */}
-      <Section tone="muted" id="modelle">
+      <Section tone="muted" id="modelle" labelledBy="make-modelle">
         <SectionHeading
-          eyebrow="Modelle"
+          id="make-modelle"
           title={`Alle erfassten ${make.name}-Modelle`}
           lead="Zu jedem Modell stehen Baujahre, Schlüsselarten und der niedrigste Preis. Sie sehen auch, ob das Fahrzeug zum Anlernen bei uns sein muss."
         />
 
         <div className="mt-8 hidden md:block">
-          <table className="w-full border-collapse overflow-hidden rounded-lg border border-border bg-surface text-left">
+          <table className="w-full border-collapse overflow-hidden rounded-karte border border-border bg-surface text-left">
             <caption className="sr-only">
               Modelle der Marke {make.name} mit Baujahren, Schlüsselarten und der Angabe, ob das
               Fahrzeug vor Ort sein muss
             </caption>
             <thead>
               <tr className="border-b border-border bg-surface-muted">
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   Modell
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   Baujahre
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   <span className="inline-flex items-center gap-2">
                     Schlüsselarten
                     <InfoTip hint={schluesselartenHinweis} />
                   </span>
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   <span className="inline-flex items-center gap-2">
                     Fahrzeug vor Ort
                     <InfoTip hint={ON_SITE_HINT} />
                   </span>
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   Leistungen
                 </th>
                 <th scope="col" className="px-4 py-3">
@@ -258,7 +251,7 @@ export default async function MakePage(props: PageProps) {
                   <th scope="row" className="px-4 py-3 text-body font-semibold text-foreground">
                     {model.name}
                   </th>
-                  <td className="px-4 py-3 font-mono text-small tabular-nums text-foreground-muted">
+                  <td className="px-4 py-3 text-small tabular-nums text-foreground-muted">
                     {formatModelYears(model)}
                   </td>
                   <td className="px-4 py-3">
@@ -267,7 +260,7 @@ export default async function MakePage(props: PageProps) {
                   <td className="px-4 py-3 text-small text-foreground-muted">
                     {onSiteLabel(model.requiresVehicleOnSite)}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-small tabular-nums text-foreground">
+                  <td className="whitespace-nowrap px-4 py-3 text-small font-semibold tabular-nums text-foreground">
                     {abPreis(model.id)}
                   </td>
                   <td className="px-4 py-3">
@@ -294,15 +287,15 @@ export default async function MakePage(props: PageProps) {
               <p className="text-title-sm font-semibold text-foreground">{model.name}</p>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">
                 <div>
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     Baujahre
                   </dt>
-                  <dd className="mt-1 font-mono text-small tabular-nums text-foreground-muted">
+                  <dd className="mt-1 text-small tabular-nums text-foreground-muted">
                     {formatModelYears(model)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     <span className="inline-flex items-center gap-2">
                       Fahrzeug vor Ort
                       <InfoTip hint={ON_SITE_HINT} />
@@ -313,13 +306,13 @@ export default async function MakePage(props: PageProps) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     Leistungen
                   </dt>
-                  <dd className="mt-1 font-mono text-small tabular-nums text-foreground">{abPreis(model.id)}</dd>
+                  <dd className="mt-1 text-small font-semibold tabular-nums text-foreground">{abPreis(model.id)}</dd>
                 </div>
                 <div className="col-span-2">
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     <span className="inline-flex items-center gap-2">
                       Schlüsselarten
                       <InfoTip hint={schluesselartenHinweis} />
@@ -356,10 +349,11 @@ export default async function MakePage(props: PageProps) {
       </Section>
 
       {/* Nächster Schritt */}
-      <Section tight>
+      <Section tight labelledBy="make-weiter">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading
+              id="make-weiter"
               title="Der nächste Schritt"
               lead={`Wählen Sie Ihr ${make.name}-Modell und laden Sie Fahrzeugschein und Schlüsselfotos hoch. Sind alle Schlüssel verloren, entfallen die Fotos. Den Preis oder Preisrahmen sehen Sie vor der Buchung.`}
             />
@@ -374,7 +368,7 @@ export default async function MakePage(props: PageProps) {
           </div>
 
           <nav aria-label="Weiterführende Seiten" className="lg:col-span-5">
-            <h2 className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <h2 className="text-caption font-semibold text-foreground-muted">
               Passend dazu
             </h2>
             <ul className="mt-4 divide-y divide-border border-y border-border">

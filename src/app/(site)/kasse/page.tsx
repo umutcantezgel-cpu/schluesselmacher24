@@ -72,11 +72,10 @@ export default async function KassePage() {
   // Zahlungsstatus „offen“ angelegt. Das gehört auf die Seite.
   const zahlung = paymentStatus();
 
-  // Ein Wrapper für die ganze Seite, damit die Nummern der Abschnitte durchlaufen (CSS-Zähler).
-  // Der Gruppenname gilt für `korb-leer:`: Im leeren Zustand (`.sm24-leerzustand`) stehen die
+  // Ein Wrapper für die ganze Seite. Der Gruppenname gilt für `korb-leer:`: Im leeren Zustand (`.sm24-leerzustand`) stehen die
   // Rechtlichen Hinweise in der Seitenspalte, sonst als Band unten.
   return (
-    <div className="group/warenkorb sm24-zaehlung">
+    <div className="group/warenkorb">
       <PageHeader
         eyebrow="Direkt kaufen"
         art="arbeit"
@@ -102,10 +101,7 @@ export default async function KassePage() {
         />
 
         <section aria-labelledby="kasse-rechtliches-leer" className="hidden lg:col-span-4 korb-leer:lg:block">
-          <p className="eyebrow">
-            <span className="sm24-nummer tabular-nums text-foreground-muted" />
-          </p>
-          <h2 id="kasse-rechtliches-leer" className="mt-1 text-title-sm font-semibold text-foreground">
+          <h2 id="kasse-rechtliches-leer" className="text-title-sm font-semibold text-foreground">
             Rechtliche Hinweise
           </h2>
           <RechtlicheLinks seite />
@@ -113,10 +109,7 @@ export default async function KassePage() {
       </div>
 
       <Section tone="muted" tight labelledBy="kasse-rechtliches" className="korb-leer:lg:hidden">
-        <p className="eyebrow">
-          <span className="sm24-nummer tabular-nums text-foreground-muted" />
-        </p>
-        <h2 id="kasse-rechtliches" className="mt-1 text-title font-semibold text-foreground">
+        <h2 id="kasse-rechtliches" className="text-title font-semibold text-foreground">
           Rechtliche Hinweise
         </h2>
         <RechtlicheLinks />

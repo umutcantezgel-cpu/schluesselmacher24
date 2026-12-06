@@ -37,7 +37,7 @@ export interface FahrzeugNichtGefundenProps {
 export function FahrzeugNichtGefunden({ telefon, href = NICHT_GEFUNDEN_ADRESSE, erreichbarkeit, satz = NICHT_GEFUNDEN_SATZ, className }: FahrzeugNichtGefundenProps) {
   const telefonHref = telefonLink(telefon);
   return (
-    <div data-block={NICHT_GEFUNDEN_KENNUNG} className={cn('rounded-lg border border-border bg-surface p-4 sm:p-5', className)}>
+    <div data-block={NICHT_GEFUNDEN_KENNUNG} className={cn('rounded-karte bg-surface-muted p-5 sm:p-6', className)}>
       <p className="text-body font-semibold text-foreground">Fahrzeug nicht gefunden?</p>
       <p className="mt-1 max-w-measure text-small leading-relaxed text-foreground-muted">{satz}</p>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
@@ -53,11 +53,11 @@ export function FahrzeugNichtGefunden({ telefon, href = NICHT_GEFUNDEN_ADRESSE, 
           <p className="text-small text-foreground-muted">
             {href ? 'Oder rufen Sie uns an:' : 'Rufen Sie uns an:'}{' '}
             {telefonHref ? (
-              <a href={telefonHref} className="whitespace-nowrap font-mono font-semibold tabular-nums text-accent">
+              <a href={telefonHref} className="whitespace-nowrap font-semibold tabular-nums text-accent">
                 {telefon}
               </a>
             ) : (
-              <span className="whitespace-nowrap font-mono tabular-nums">{telefon}</span>
+              <span className="whitespace-nowrap tabular-nums">{telefon}</span>
             )}
           </p>
         )}

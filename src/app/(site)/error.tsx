@@ -1,6 +1,7 @@
 'use client';
 
-import { Button, ButtonLink } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { FehlerAnsicht } from '@/components/layout/fehler-ansicht';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
 
@@ -11,18 +12,15 @@ export default function Fehler({ error, retry }: { error: Error & { digest?: str
       eyebrow="Technischer Fehler"
       title="Diese Seite konnte nicht geladen werden."
       lead="Beim Laden ist ein Fehler aufgetreten. Versuchen Sie es erneut; bleibt der Fehler, erreichen Sie uns über die Kontaktseite."
-      zustand="abgebrochen"
-      code="500"
-      bildunterschrift="Schnitt A–A · Schlüssel abgebrochen"
       aktionen={
         <>
           <Button onClick={() => retry()}>
             <GlyphZuruecksetzen size={18} />
             Erneut versuchen
           </Button>
-          <ButtonLink href="/service-und-termin/kontakt" variant="outline">
+          <PfeilLink href="/service-und-termin/kontakt" variante="sektion">
             Kontakt aufnehmen
-          </ButtonLink>
+          </PfeilLink>
         </>
       }
     >

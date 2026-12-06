@@ -23,7 +23,6 @@ export default function TerminStatusPage() {
     <>
       <SeitenDaten pfad="/service-und-termin/terminstatus" name="Stand Ihres Auftrags" crumbs={crumbs} />
       <PageHeader
-        eyebrow="Terminstatus"
         bereich="service-und-termin"
         art="arbeit"
         title="Stand Ihres Auftrags"

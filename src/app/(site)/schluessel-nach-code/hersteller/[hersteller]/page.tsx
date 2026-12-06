@@ -84,7 +84,7 @@ export default async function HerstellerPage(props: HerstellerPageProps) {
       </PageHeader>
 
       <Section tight labelledBy="hersteller-linien">
-        <SectionHeading id="hersteller-linien" nummer="01" eyebrow="Produkte" title={`Schlüssel für Schlösser von ${eintrag.name}`} />
+        <SectionHeading id="hersteller-linien" title={`Schlüssel für Schlösser von ${eintrag.name}`} />
         <div className="prose-sm24 mt-4">
           {einsatz && <p>{einsatz}</p>}
           {texte.absaetze.map((absatz) => (
@@ -96,7 +96,7 @@ export default async function HerstellerPage(props: HerstellerPageProps) {
         <div className="mt-8 grid gap-10">
           {eintrag.systeme.map((system) => (
             <section key={system.name ?? 'ohne-system'} aria-label={system.name ? `System ${system.name}` : 'Weitere Produkte'}>
-              {system.name && <h2 className="eyebrow">System {system.name}</h2>}
+              {system.name && <h2 className="text-caption font-semibold text-foreground-muted">System {system.name}</h2>}
               <LinienListe lines={system.lines} className={system.name ? 'mt-4' : undefined} />
             </section>
           ))}
@@ -116,7 +116,7 @@ export default async function HerstellerPage(props: HerstellerPageProps) {
 
       <Section tone="muted" tight>
         <nav aria-label="Weitere Hersteller">
-          <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+          <p className="text-caption font-semibold text-foreground-muted">
             {andere.length > 0 ? 'Weitere Hersteller' : 'Weiter im Shop'}
           </p>
           <ul className="mt-3 border-t border-border">

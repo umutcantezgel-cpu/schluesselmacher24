@@ -324,7 +324,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
         zurueck={{ href: '/schluessel-einschicken', label: 'Zurück zum Einschicken' }}
       >
         {schein && (
-          <div className="mt-6 rounded-lg border border-border bg-surface p-5">
+          <div className="mt-6 rounded-karte bg-surface-muted p-5 sm:p-6">
             <p className="text-body font-semibold text-foreground">Begleitschein</p>
             <p className="mt-1 text-small leading-relaxed text-foreground-muted">
               Drucken Sie ihn aus oder schreiben Sie die Anschrift ab. Den Begleitschein finden Sie auch auf Ihrer Vorgangsseite.
@@ -414,7 +414,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
           </fieldset>
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Schlüssel in der Sendung</p>
+              <p className="text-caption font-semibold text-foreground-muted">Schlüssel in der Sendung</p>
               <div className="mt-2">
                 <QuantityInput
                   label="Schlüssel in der Sendung"
@@ -426,7 +426,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
               </div>
             </div>
             <div>
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Gewünschte Kopien</p>
+              <p className="text-caption font-semibold text-foreground-muted">Gewünschte Kopien</p>
               <div className="mt-2">
                 <QuantityInput
                   label="Gewünschte Kopien"
@@ -544,7 +544,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
             />
           ))}
           {angebot.sonderfaelle.length > 0 && (
-            <details className="rounded-lg border border-border p-4" open={gewaehlt?.nurSonderfall === true}>
+            <details className="rounded-karte bg-surface-muted p-5 sm:p-6" open={gewaehlt?.nurSonderfall === true}>
               <summary className="min-h-touch cursor-pointer text-small font-semibold text-foreground">Sonderfall: höhere Absicherung</summary>
               <div className="mt-3 space-y-3">
                 {angebot.sonderfaelle.map((option) => (
@@ -573,7 +573,7 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
             </details>
           )}
           {gewaehlt && (
-            <p className="rounded-lg border border-border bg-surface p-4 text-small text-foreground">
+            <p className="rounded-karte bg-surface-muted p-5 text-small text-foreground sm:p-6">
               <span className="font-semibold">Ihre Kosten für den Versand ({gewaehlt.titel}):</span> {kostenSatz(gewaehlt)}.
               {gewaehlt.stand && <span className="mt-1 block text-caption text-foreground-subtle">Stand: {gewaehlt.stand}</span>}
             </p>

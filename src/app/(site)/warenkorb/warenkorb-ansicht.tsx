@@ -31,8 +31,8 @@ import type {
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
-import { Card, CardBody, CardHeader } from '@/components/ui/card';
-import { KompaktBild } from '@/components/ui/bild-flaeche';
+import { Card, CardBody } from '@/components/ui/card';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { OptionCard } from '@/components/forms/option-card';
 import { QuantityInput } from '@/components/forms/controls';
@@ -60,8 +60,8 @@ export interface WarenkorbAnsichtProps {
   bildstellen?: Bildstellenfotos;
 }
 
-/** Vorschaubild einer Position: höchstens etwa 9rem breit, ab sm sichtbar. */
-const VORSCHAU_GROESSE = '9rem';
+/** Vorschaubild einer Position: höchstens 96 px breit, ab sm sichtbar. */
+const VORSCHAU_GROESSE = '96px';
 
 /** Kennung der Versandart „Abholung im Fachbetrieb“ in den Einstellungen. */
 const ABHOLUNG = 'abholung';
@@ -265,7 +265,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
     <div className="grid gap-10 lg:col-span-12 lg:grid-cols-12 lg:items-start lg:gap-gutter">
       <div className="space-y-6 lg:col-span-8">
         <h2 className="text-title-sm font-semibold text-foreground">
-          Positionen <span className="font-mono text-small font-normal tabular-nums text-foreground-muted">({positionen.length})</span>
+          Positionen <span className="text-small font-normal tabular-nums text-foreground-muted">({positionen.length})</span>
         </h2>
 
         {nichtVerfuegbar && (
@@ -289,7 +289,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                   <div className="flex gap-4 sm:contents">
                     {/* Schlüsselprofil des Codes auf Sunken-Fläche; mobil 64 px breit links vom Titel. */}
                     {position.line && (
-                      <div className="sm24-ruhig w-16 shrink-0 self-start overflow-hidden rounded-lg bg-surface-sunken sm:col-span-2 sm:w-auto">
+                      <div className="sm24-ruhig w-16 shrink-0 self-start overflow-hidden rounded-bild bg-surface sm:col-span-2 sm:w-auto">
                         <CodeProfilBild code={position.item.code} />
                       </div>
                     )}
@@ -392,7 +392,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                       </div>
                     </div>
 
-                    <div className="text-right font-mono text-small tabular-nums sm:col-span-3 sm:col-start-10">
+                    <div className="text-right text-small tabular-nums sm:col-span-3 sm:col-start-10">
                       <p key={position.item.unitPriceCents * position.item.qty} className="text-title-sm font-semibold text-foreground animate-schleier-ein">
                         {formatCents(position.item.unitPriceCents * position.item.qty)}
                       </p>
@@ -434,16 +434,19 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
               <li key={position.item.uid} className="border-b border-border py-6">
                 <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
                   <div className="hidden sm:col-span-2 sm:block">
-                    <KompaktBild
-                      slot={mitFoto(
+                    <Bildrahmen
+                      foto={mitFoto(
                         {
                           stelle: 'warenkorb-gleichschliessend',
                           motif: 'Produktfoto: Satz gleichschließender Zylinder mit gemeinsamen Schlüsseln',
                           ratio: '1/1',
                         },
                         bildstellen,
-                      )}
+                      ).bild}
+                      ratio="1/1"
+                      einpassen="contain"
                       sizes={VORSCHAU_GROESSE}
+                      className="bg-surface"
                     />
                   </div>
 
@@ -503,7 +506,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                     </div>
                   </div>
 
-                  <div className="font-mono text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
+                  <div className="text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
                     {formatCents(position.item.unitPriceCents)}
                   </div>
                 </div>
@@ -586,20 +589,18 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
 
       {/* Rechts ab lg nur Summe und Kasse */}
       <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-        <Card>
-          <CardHeader>
-            <h2 className="text-title-sm font-semibold text-foreground">Summe</h2>
-          </CardHeader>
-          <CardBody>
-            {/* Schriftfeld: Beträge in Mono, Haarlinien zwischen den Zeilen. Wechselt der Wert, blendet er ein (B-20). */}
-            <dl className="border-y border-border">
+        <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
+          <h2 className="text-title-sm font-semibold text-foreground">Summe</h2>
+          <div className="mt-4">
+            {/* Beträge in Plex mit tabellarischen Ziffern, Trennlinien zwischen den Zeilen. Wechselt der Wert, blendet er ein (B-20). */}
+            <dl className="divide-y divide-border">
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-small text-foreground-muted">Zwischensumme</dt>
-                <dd className="font-mono text-small font-semibold tabular-nums text-foreground">
+                <dd className="text-small font-semibold tabular-nums text-foreground">
                   {formatCents(summen.itemsCents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+              <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-small text-foreground-muted">Versand</dt>
                 <dd
                   key={summen.shippingCents}
@@ -608,25 +609,25 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                   {gewaehlteVersandart && (
                     <span className="block text-foreground-muted">{gewaehlteVersandart.label}</span>
                   )}
-                  <span className="block whitespace-nowrap font-mono font-semibold tabular-nums text-foreground">
+                  <span className="block whitespace-nowrap font-semibold tabular-nums text-foreground">
                     {formatCents(summen.shippingCents)}
                   </span>
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 border-t border-border py-4">
+              <div className="flex items-baseline justify-between gap-4 py-4">
                 <dt className="font-semibold text-foreground">Gesamtbetrag</dt>
                 <dd
                   key={summen.totalCents}
-                  className="animate-schleier-ein font-mono text-title font-semibold tabular-nums text-foreground"
+                  className="animate-schleier-ein text-title font-bold tabular-nums text-foreground"
                 >
                   {formatCents(summen.totalCents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+              <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-caption text-foreground-muted">
                   darin enthaltene Umsatzsteuer ({Math.round(summen.vatRate * 100)} %)
                 </dt>
-                <dd className="font-mono text-caption tabular-nums text-foreground-muted">
+                <dd className="text-caption tabular-nums text-foreground-muted">
                   {formatCents(summen.vatCents)}
                 </dd>
               </div>
@@ -658,8 +659,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                 Server berechnet. Maßgeblich sind die dort hinterlegten Preise.
               </span>
             </p>
-          </CardBody>
-        </Card>
+          </div>
+        </div>
       </div>
 
       {/* Mobil eigene Leiste unten: Gesamtbetrag und Kasse. Die globale Aktionsleiste blendet sich dann aus (globals.css). */}
@@ -671,7 +672,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           <p className="text-small text-foreground-muted">
             Gesamtbetrag <span
               key={summen.totalCents}
-              className="animate-schleier-ein font-mono text-body font-semibold tabular-nums text-foreground"
+              className="animate-schleier-ein text-body font-semibold tabular-nums text-foreground"
             >
               {formatCents(summen.totalCents)}
             </span>
@@ -711,9 +712,9 @@ function SystemPositionKarte({
   return (
     <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
       <div className="hidden sm:col-span-2 sm:block">
-        {/* Bildplatz mit Motivbeschreibung (R7): kein Foto, das ein echtes Produkt vortäuscht. */}
-        <KompaktBild
-          slot={mitFoto(
+        {/* Bildplatz mit Motivbeschreibung (R7): nur das Produktfoto der Bildstelle, kein Foto, das ein echtes Produkt vortäuscht. */}
+        <Bildrahmen
+          foto={mitFoto(
             {
               // Dasselbe Produktfoto wie auf der Seite des Systems (Global „Bildstellen“, FA-INHALT-04).
               stelle: item.kind === 'bks-pz88' ? 'bks-pz-88-produkt' : 'abus-magtec-produkt',
@@ -721,8 +722,11 @@ function SystemPositionKarte({
               ratio: '1/1',
             },
             bildstellen,
-          )}
+          ).bild}
+          ratio="1/1"
+          einpassen="contain"
           sizes={VORSCHAU_GROESSE}
+          className="bg-surface"
         />
       </div>
 
@@ -782,7 +786,7 @@ function SystemPositionKarte({
         </div>
       </div>
 
-      <div className="font-mono text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
+      <div className="text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
         {formatCents(item.unitPriceCents)}
       </div>
     </div>
@@ -811,7 +815,7 @@ function StandardPositionKarte({
       <div className="flex gap-4 sm:contents">
         {bild && (
           <div className="hidden sm:col-span-2 sm:block">
-            <KompaktBild slot={bild} sizes={VORSCHAU_GROESSE} />
+            <Bildrahmen foto={bild.bild} ratio="1/1" einpassen="contain" sizes={VORSCHAU_GROESSE} className="bg-surface" />
           </div>
         )}
 
@@ -878,7 +882,7 @@ function StandardPositionKarte({
           </div>
         </div>
 
-        <div className="text-right font-mono text-small tabular-nums sm:col-span-3 sm:col-start-10">
+        <div className="text-right text-small tabular-nums sm:col-span-3 sm:col-start-10">
           <p key={item.unitPriceCents * item.qty} className="animate-schleier-ein text-title-sm font-semibold text-foreground">
             {formatCents(item.unitPriceCents * item.qty)}
           </p>

@@ -5,9 +5,8 @@ import { notFound } from 'next/navigation';
 import { getGuide, getGuides } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { areaByKey } from '@/lib/navigation';
-import { ablaufAusText } from '@/lib/visual/motiv';
 import { ButtonLink } from '@/components/ui/button';
-import { KopfBildstelle } from '@/components/ui/kopf-bildstelle';
+import { fotoDerStelle } from '@/components/ui/bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
 import { JsonLd, articleSchema } from '@/components/seo/json-ld';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -62,7 +61,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   ];
 
   // Der Gedankenstrich hängt am Ende der ersten Zeile, nicht vorn in der zweiten (Befund D00/M00).
-  const anzeigeTitel = guide.title.replace(' — ', '\u00a0— ');
+  const anzeigeTitel = guide.title.replace(' — ', ' — ');
 
   // Weiterlesen: verwandte Beiträge zuerst, dann die internen Links – ohne den Schritt-Knopf
   // und ohne doppelte Ziele.
@@ -85,35 +84,19 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         </>
       )}
       <ol className="border-t border-border">
-        {guide.body.map((block, index) => {
-          const zu = index < 6 ? index + 1 : undefined;
-          return (
-            <li key={block.heading} className="border-b border-border">
-              <a
-                href={`#${ankerKennung(block.heading)}`}
-                className="flex min-h-touch w-full items-baseline gap-3 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
-              >
-                <span
-                  className={
-                    zu
-                      ? 'sm24-lesen-nummer font-mono text-caption tabular-nums text-foreground-muted'
-                      : 'font-mono text-caption tabular-nums text-foreground-muted'
-                  }
-                  data-zu={zu}
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {block.heading}
-              </a>
-            </li>
-          );
-        })}
+        {guide.body.map((block) => (
+          <li key={block.heading} className="border-b border-border">
+            <a
+              href={`#${ankerKennung(block.heading)}`}
+              className="flex min-h-touch w-full items-baseline py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
+            >
+              {block.heading}
+            </a>
+          </li>
+        ))}
       </ol>
     </div>
   );
-
-  // Ablaufzeichnung aus der Unterzeile (B-23); ohne Ablauf bleibt die Fachgrafik zum Motiv.
-  const ablauf = ablaufAusText(guide.excerpt);
 
   return (
     <>
@@ -124,15 +107,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         title={anzeigeTitel}
         lead={guide.excerpt}
         crumbs={crumbs}
-        /* Blickfang im Kopf (E4-L-23): die Ablaufzeichnung aus der Unterzeile, sonst die Fachgrafik zum Motiv. */
-        visual={
-          <KopfBildstelle
-            slot={{ ...guide.image, visual: ablauf ?? guide.image.visual }}
-            className={ablauf && !guide.image.bild?.url ? 'max-sm:aspect-4/3' : undefined}
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            frei
-          />
-        }
+        /* Kopfbild: das Foto der Bildstelle; ohne Foto zeigt der Rahmen seinen ruhigen Platzhalter. */
+        bild={{ foto: fotoDerStelle(guide.image), ratio: '16/9' }}
       />
 
       {/* Raster: Text 8 Spalten, Seitenleiste 4. Der gemeinsame Vorfahr trägt den Lesefortschritt (B-24). */}
@@ -142,7 +118,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           {inhalt(false)}
         </nav>
 
-        <article className="sm24-lesen-artikel min-w-0 lg:col-span-8">
+        <article className="sm24-lesen-artikel min-w-0 max-w-[797px] lg:col-span-8">
           <div className="prose-sm24">
             {guide.body.map((block, index) => {
               const zu = index < 6 ? index + 1 : undefined;
@@ -150,18 +126,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                 <section key={block.heading} className="flow-root" data-abschnitt={zu}>
                   {/* Trenner zwischen zwei Abschnitten: die Profillinie (B-02), gleicher Abstand oben und unten. Sie gehört zum Abschnitt, damit die Lesezeitleiste (B-24) lückenlos läuft. */}
                   {index > 0 && <Profillinie text={block.heading} className="my-12 text-accent" />}
-                  <h2 id={ankerKennung(block.heading)} className="scroll-mt-28">
-                    <span
-                      aria-hidden="true"
-                      className={
-                        zu
-                          ? 'sm24-lesen-nummer block font-mono text-small font-semibold tabular-nums text-foreground-muted'
-                          : 'block font-mono text-small font-semibold tabular-nums text-foreground-muted'
-                      }
-                      data-zu={zu}
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                  <h2 id={ankerKennung(block.heading)} className="scroll-mt-28 text-title font-bold text-foreground">
                     {block.heading}
                   </h2>
                   <p>{block.text}</p>
@@ -172,9 +137,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
 
           <div>
             <Profillinie text="Ihr nächster Schritt" className="my-12 text-accent" />
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-              Ihr nächster Schritt
-            </p>
+            <p className="text-caption font-semibold text-foreground-muted">Ihr nächster Schritt</p>
             <ButtonLink
               href={guide.nextStep.href}
               className="mt-4 w-full justify-between text-left sm:w-auto"
@@ -193,7 +156,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
 
             {weiterlesen.length > 0 && (
               <div>
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Weiterlesen</p>
+                <p className="text-caption font-semibold text-foreground-muted">Weiterlesen</p>
                 <ul className="mt-3 border-t border-border">
                   {weiterlesen.map((eintrag) => (
                     <li key={eintrag.href} className="border-b border-border">
