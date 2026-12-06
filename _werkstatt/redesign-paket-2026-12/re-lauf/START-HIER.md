@@ -19,7 +19,12 @@ Der Inhaber will SM24 noch näher an sicher24.de (Leitbild) und graefe24.de (Sho
 
 ## Was offen ist
 
-- **Zweite Prüfung (v3):** Vier Prüfer sind gelaufen: Schmiede-Abnahme, Konsistenz, Repo-Fakten, Ausführbarkeit und Recht. Ihre Befunde stehen in `BEFUNDE.md`. Gegengeprüft ist nur, was dort als gegengeprüft markiert ist. Eingearbeitet ist noch nichts. Der Nutzer hat die Prüfung im Sinne von Rapid Prototyping beendet.
+- **Zweite Prüfung (v3):** Vier Prüfer sind gelaufen: Schmiede-Abnahme, Konsistenz, Repo-Fakten, Ausführbarkeit und Recht. Ihre 69 Befunde stehen in `BEFUNDE.md` (3 blocker, 42 wichtig, 24 klein). Gegengeprüft sind die Befunde aus Schmiede und Konsistenz: 18 bestätigt, 14 verworfen; die übrigen 37 sind nicht gegengeprüft. Eingearbeitet ist noch nichts, denn der Nutzer hat die Prüfung im Sinne von Rapid Prototyping beendet.
+- **Schmiede-Abnahme:** 19 von 26 Punkten, keine 0; die Freigabe-Schwelle liegt bei 23. Nach Einschätzung des Prüfers reichen die Fixes F-01 bis F-07 für 25 bis 26 Punkte.
+- **Die drei Blocker, kurz:**
+  1. Gleichzeitigkeit, Herzschlag (ausfuehrung/RE-B01): Ein 150 Minuten alter Herzschlag heißt im Livegang meist „wartet auf den Nutzer“, nicht „beendet“. Der RE-Lauf darf dann nicht auf ARBEITSBRANCH schreiben oder mergen, denn das nächste „Stell alles live“ brächte ihn ungeprüft auf main. Er bleibt auf seinem Zweig, bis der Nutzer das Zusammenführen anweist.
+  2. Gleichzeitigkeit, Basis (konsistenz/V3-01, bestätigt): Nach jedem Merge von ARBEITSBRANCH zählen Proben gegen den Basis-Commit fremde Änderungen als eigene. Die Basis muss nach jedem Merge neu gezogen werden, oder die Proben vergleichen nur die eigenen Commits.
+  3. Abrufregel (ausfuehrung/RE-B02): Eine Bedienung löst mehrere Anfragen gleichzeitig aus. Bedienungen zählen deshalb als ein Seitenaufruf, mit einer Warteschlange in page.route. Nachgeladene Bilder beim Scrollen sind Unteranfragen.
 
 ## Nächste Schritte (eine Möglichkeit wählen)
 
