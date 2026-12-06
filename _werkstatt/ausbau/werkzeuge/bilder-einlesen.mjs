@@ -94,11 +94,25 @@ export function familieVon(id) {
 
 // ---------------------------------------------------------------- Alt-Text
 
-/** Alt-Text ohne Zusatz: „Zeichnung: … · Render: …“ auf den Zeichnungsteil kürzen, Klammerzusätze und Leerraum entfernen. */
+/**
+ * Akzent der Aufgaben-Kachel A02 nach D-FARBE (Variante A, Blau und Orange): Die Kachel trägt den
+ * orangen Kunststoffkopf (ENTSCHEIDUNGEN A-094). Wechselt der Inhaber, nur diesen Wert ändern.
+ */
+export const AKZENT_ZEICHNUNG = 'ORANGE';
+
+/**
+ * Alt-Text ohne Zusatz (Dokument 17, Abschnitt 6.1): Bei mehreren Fassungen „Zeichnung: … · Render: …“
+ * oder „Zeichnung ORANGE: … · Zeichnung BLAU: … · Render …“ gilt der Zeichnungsteil (D-KACHELSTIL),
+ * bei Farbangaben der mit dem Akzent aus D-FARBE. Danach Klammerzusätze und Leerraum entfernen.
+ */
 export function altBereinigen(text) {
   let t = String(text ?? '').trim();
-  const m = t.match(/^Zeichnung: (.+?) · Render: .*$/s);
-  if (m) t = m[1];
+  const teile = t.split(' · ').map((teil) => teil.match(/^(Zeichnung|Render)(?: ([A-ZÄÖÜ]+))?: (.+)$/s));
+  if (teile.length > 1 && teile.every(Boolean)) {
+    const zeichnungen = teile.filter((m) => m[1] === 'Zeichnung');
+    const wahl = zeichnungen.find((m) => m[2] === AKZENT_ZEICHNUNG) ?? zeichnungen.find((m) => !m[2]) ?? zeichnungen[0];
+    if (wahl) t = wahl[3];
+  }
   t = t.replace(/\s*\([^()]*\)/g, '');
   t = t.replace(/^Symbolbild:\s*/, '');
   return t.replace(/\s+/g, ' ').trim();

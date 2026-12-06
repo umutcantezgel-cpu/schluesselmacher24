@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import { bildAusRegister } from '@/bilder/register';
+
 import { Bildkarte } from './bildkarte';
 
 const klassen = (html: string, index = 0) => {
@@ -28,10 +30,17 @@ describe('Bildkarte klein (Dokument 07, Abschnitt 9)', () => {
   });
 
   it('zeigt das Bild im Format 16:10 ohne Radius und mit den Standardgrößen', () => {
+    // C02 ist seit F5 eingelesen: Bild mit Alt-Text aus dem Register und den Standardgrößen.
     const html = renderToStaticMarkup(<Bildkarte titel="Autoschlüssel" href="/a" bildId="C02" />);
     expect(klassen(html, 1)).toContain('aspect-16/10');
-    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain(`alt="${bildAusRegister('C02')?.alt}"`);
+    expect(html).toContain('sizes="(min-width: 1024px) 387px, 293px"');
     expect(klassen(html, 1)).not.toContain('rounded-bild');
+    // Ohne eingelesenes Bild: Platzhalter im selben Format, dekorativ.
+    const ohneBild = renderToStaticMarkup(<Bildkarte titel="Autoschlüssel" href="/a" bildId="ZZ99" />);
+    expect(klassen(ohneBild, 1)).toContain('aspect-16/10');
+    expect(ohneBild).toContain('aria-hidden="true"');
+    expect(klassen(ohneBild, 1)).not.toContain('rounded-bild');
   });
 
   it('gibt dem Inhalt p-5 mobil und 22 px ab md', () => {

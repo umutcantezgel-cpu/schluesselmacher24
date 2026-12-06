@@ -2,7 +2,7 @@
 // Ausführen: node --test _werkstatt/ausbau/werkzeuge/bilder-einlesen.test.mjs
 import { test, before, after, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -150,6 +150,13 @@ describe('Texte und Quellen', () => {
     assert.equal(altBereinigen(roh), 'Zeichnung eines Klapp-Funkschlüssels mit Transponderchip');
     assert.equal(altBereinigen('Gepolstert   (KI)  mit  Schlüssel'), 'Gepolstert mit Schlüssel');
     assert.equal(altBereinigen('Symbolbild: Zylinder (KI-generiert)'), 'Zylinder');
+  });
+
+  test('Alt-Bereinigung bei Farbfassungen: Zeichnung im Akzent aus D-FARBE, nie die ganze Liste', () => {
+    const roh =
+      'Zeichnung ORANGE: Zeichnung zweier Möbelschlüssel, einer mit orangem Kopf (KI-generiert) · Zeichnung BLAU: Zeichnung zweier Möbelschlüssel, einer mit blauem Kopf (KI-generiert) · Render ORANGE: Darstellung zweier Möbelschlüssel, einer mit orangem Kopf (KI-generiert) · Render BLAU: Darstellung zweier Möbelschlüssel, einer mit blauem Kopf (KI-generiert)';
+    assert.equal(altBereinigen(roh), 'Zeichnung zweier Möbelschlüssel, einer mit orangem Kopf');
+    assert.doesNotMatch(altBereinigen(roh), /·|BLAU|Render|:/);
   });
 
   test('CSV-Zeile mit stil Z gewinnt, sonst die erste Zeile', () => {
@@ -383,10 +390,26 @@ describe('Einlesen mit erfundenen Testbildern', () => {
   });
 });
 
+/** Leerer Registerblock, wie ihn der Einleser ohne Einträge schreibt. */
+const LEERES_REGISTER =
+  '/** Alle freigegebenen Bilder nach ID. Leer, solange keine Bilder eingelesen sind. */\n' +
+  'export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {};\n';
+
+/** Register ohne Bildimporte und ohne Registerblock: Importzeile des Typs, Kopf, Typen und Funktion. */
+function geruestTeile(quelltext) {
+  return quelltext
+    .replace(/^import bild\S* from '[^']+';\n/gm, '')
+    .replace(/\/\*\* Alle freigegebenen Bilder nach ID\.[^\n]*\nexport const BILDREGISTER[^\n]*?(?:\{\};\n|\{\n[\s\S]*?\n\};\n)/, '');
+}
+
 describe('Register-Gerüst', () => {
-  test('ohne Einträge entsteht das Gerüst unverändert', () => {
-    const vorlage = readFileSync(ECHTES_GERUEST, 'utf8');
-    assert.equal(registerQuelltext(vorlage, []), vorlage);
+  test('ohne Einträge entsteht das leere Gerüst; Kopf, Typen und Funktion bleiben zeichengleich', () => {
+    const echt = readFileSync(ECHTES_GERUEST, 'utf8');
+    const leer = registerQuelltext(echt, []);
+    assert.doesNotMatch(leer, /^import bild/m, 'ohne Einträge keine Bildimporte');
+    assert.ok(leer.includes(LEERES_REGISTER), 'leerer Registerblock');
+    assert.equal(geruestTeile(leer), geruestTeile(echt), 'Gerüst außerhalb der Einträge unverändert');
+    assert.equal(registerQuelltext(leer, []), leer, 'leeres Gerüst bleibt beim zweiten Lauf gleich');
   });
 
   test('registerErzeugen ohne Master im Katalog: leeres Register wie das Gerüst', async () => {
@@ -395,6 +418,19 @@ describe('Register-Gerüst', () => {
     copyFileSync(ECHTES_GERUEST, join(leer, 'src', 'bilder', 'register.ts'));
     const r = await registerErzeugen({ wurzel: leer, katalog: leseKatalog(quellen) });
     assert.equal(r.anzahl, 0);
-    assert.equal(readFileSync(join(leer, 'src', 'bilder', 'register.ts'), 'utf8'), readFileSync(ECHTES_GERUEST, 'utf8'));
+    const echt = readFileSync(ECHTES_GERUEST, 'utf8');
+    assert.equal(readFileSync(join(leer, 'src', 'bilder', 'register.ts'), 'utf8'), registerQuelltext(echt, []));
+  });
+
+  test('das Register im Repository ist genau die Ausgabe des Einlesers (nie von Hand geänderte Einträge)', async () => {
+    const echteWurzel = resolve(HIER, '..', '..', '..');
+    const kopie = mkdtempSync(join(basis, 'abgleich-'));
+    mkdirSync(join(kopie, 'src', 'bilder'), { recursive: true });
+    for (const eintrag of readdirSync(join(echteWurzel, 'src', 'bilder'), { withFileTypes: true })) {
+      if (eintrag.isDirectory()) symlinkSync(join(echteWurzel, 'src', 'bilder', eintrag.name), join(kopie, 'src', 'bilder', eintrag.name));
+    }
+    copyFileSync(ECHTES_GERUEST, join(kopie, 'src', 'bilder', 'register.ts'));
+    await registerErzeugen({ wurzel: kopie, katalog: leseKatalog() });
+    assert.equal(readFileSync(join(kopie, 'src', 'bilder', 'register.ts'), 'utf8'), readFileSync(ECHTES_GERUEST, 'utf8'));
   });
 });

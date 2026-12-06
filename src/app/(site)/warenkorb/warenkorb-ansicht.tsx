@@ -434,6 +434,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
               <li key={position.item.uid} className="border-b border-border py-6">
                 <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
                   <div className="hidden sm:col-span-2 sm:block">
+                    {/* Ohne Echtfoto das Symbolbild K07 mit der Zeile „Symbolbild“: der Warenkorb ist ein Kaufweg (Dokument 10, F-10-2). */}
                     <Bildrahmen
                       foto={fotoDerStelle(mitFoto(
                         {
@@ -443,6 +444,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                         },
                         bildstellen,
                       ))}
+                      bildId="K07"
+                      kaufweg
                       ratio="1/1"
                       einpassen="contain"
                       sizes={VORSCHAU_GROESSE}

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Bildrahmen } from './bildrahmen';
+import { Bildrahmen, istFreisteller } from './bildrahmen';
 
 vi.mock('@/bilder/register', () => ({
   bildAusRegister: (id: string) =>
@@ -16,7 +16,18 @@ vi.mock('@/bilder/register', () => ({
           alt: 'Testschlüssel auf hellem Grund',
           symbolbild: true,
         }
-      : undefined,
+      : id === 'L99'
+        ? {
+            id: 'L99',
+            // Wie ein Import ohne Unschärfe-Platzhalter (etwa in Vitest): darf nie mit placeholder="blur" laufen.
+            datei: '/src/bilder/test/l99.webp',
+            pfad: 'src/bilder/test/l99.webp',
+            breite: 1920,
+            hoehe: 1080,
+            alt: 'Testszene im Flur',
+            symbolbild: false,
+          }
+        : undefined,
 }));
 
 const SIZES = '(min-width: 1024px) 387px, 293px';
@@ -65,6 +76,39 @@ describe('Bildrahmen', () => {
     expect(contain).toContain('object-contain');
     expect(contain).not.toContain('object-cover');
     expect(contain).not.toContain('data:image/webp;base64,AA');
+  });
+
+  it('ohne Angabe passt der Rahmen Freisteller (A, K, F, DE-01 bis DE-10) ein und füllt Szenen; eine Angabe hat Vorrang', () => {
+    for (const id of ['A01', 'K07', 'K21', 'F06', 'DE-01', 'DE-09', 'DE-10']) expect(istFreisteller(id), id).toBe(true);
+    for (const id of ['DE-11', 'DE-H1', 'H01', 'L05', 'C02', 'R11', 'B01', 'E03', 'K7', 'K070', '', undefined]) {
+      expect(istFreisteller(id), String(id)).toBe(false);
+    }
+    const freisteller = renderToStaticMarkup(<Bildrahmen bildId="K07" ratio="4/3" sizes={SIZES} />);
+    expect(freisteller).toContain('object-contain mix-blend-multiply');
+    expect(freisteller).not.toContain('object-cover');
+    const szene = renderToStaticMarkup(<Bildrahmen bildId="L99" ratio="16/9" sizes={SIZES} />);
+    expect(szene).toContain('object-cover');
+    expect(szene).not.toContain('object-contain');
+    const ausdruecklich = renderToStaticMarkup(<Bildrahmen bildId="K07" ratio="4/3" sizes={SIZES} einpassen="cover" />);
+    expect(ausdruecklich).toContain('object-cover');
+    expect(ausdruecklich).not.toContain('mix-blend-multiply');
+  });
+
+  it('Szene ohne Unschärfe-Platzhalter im Import: Bild ohne blur und ohne Fehler', () => {
+    const html = renderToStaticMarkup(<Bildrahmen bildId="L99" ratio="16/9" sizes={SIZES} einpassen="cover" />);
+    expect(html).toContain('alt="Testszene im Flur"');
+    expect(html).toContain('object-cover');
+    expect(html).not.toContain('data:image');
+    expect(html).not.toContain('blur');
+  });
+
+  it('Freisteller aus dem Register gehen per mix-blend-multiply in der getönten Fläche auf, Szenen und Echtfotos nicht (Dokument 17, 5.4)', () => {
+    const freisteller = renderToStaticMarkup(<Bildrahmen bildId="K07" ratio="4/3" sizes={SIZES} einpassen="contain" />);
+    expect(freisteller).toMatch(/<img[^>]*class="[^"]*\bobject-contain mix-blend-multiply\b/);
+    const szene = renderToStaticMarkup(<Bildrahmen bildId="K07" ratio="4/3" sizes={SIZES} einpassen="cover" />);
+    expect(szene).not.toContain('mix-blend-multiply');
+    const echtfoto = renderToStaticMarkup(<Bildrahmen foto={foto} ratio="1/1" sizes={SIZES} einpassen="contain" />);
+    expect(echtfoto).not.toContain('mix-blend-multiply');
   });
 
   it('Radius bild gibt rounded-bild, keiner keine Rundung, Seitenverhältnis wie angegeben', () => {

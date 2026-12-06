@@ -1,4 +1,59 @@
 import type { StaticImageData } from 'next/image';
+import bildA01 from './aufgaben/sm24-a01-aufgabe-autoschluessel.webp';
+import bildA02 from './aufgaben/sm24-a02-aufgabe-schluessel-nach-code.webp';
+import bildB01 from './baender/sm24-b01-band-hausverwaltung.webp';
+import bildB02 from './baender/sm24-b02-band-beratung.webp';
+import bildB04 from './baender/sm24-b04-band-service.webp';
+import bildB05 from './baender/sm24-b05-band-fehlerseite.webp';
+import bildC01 from './karten/sm24-c01-karte-schliessanlage.webp';
+import bildC02 from './karten/sm24-c02-karte-zylinder.webp';
+import bildC03 from './karten/sm24-c03-karte-zutritt.webp';
+import bildC04 from './karten/sm24-c04-karte-autoschluessel-anfrage.webp';
+import bildC05 from './karten/sm24-c05-karte-code.webp';
+import bildC06 from './karten/sm24-c06-karte-sicherheitscheck.webp';
+import bildF03 from './fahrzeugklassen/sm24-f03-klasse-roller.webp';
+import bildF04 from './fahrzeugklassen/sm24-f04-klasse-e-scooter.webp';
+import bildF05 from './fahrzeugklassen/sm24-f05-klasse-seniorenmobil.webp';
+import bildF06 from './fahrzeugklassen/sm24-f06-klasse-fahrrad.webp';
+import bildH01 from './hero/sm24-h01-hero-haustuer-blaue-stunde.webp';
+import bildH02 from './hero/sm24-h02-hero-schluesselfraese.webp';
+import bildH03 from './hero/sm24-h03-hero-schluessel-stillleben.webp';
+import bildK01 from './kategorien/sm24-k01-kategorie-schluessel-nach-code.webp';
+import bildK02 from './kategorien/sm24-k02-kategorie-schluessel-nach-vorlage.webp';
+import bildK03 from './kategorien/sm24-k03-kategorie-autoschluessel.webp';
+import bildK07 from './kategorien/sm24-k07-kategorie-gleichschliessende-zylinder.webp';
+import bildK08 from './kategorien/sm24-k08-kategorie-schliessanlagen.webp';
+import bildK09 from './kategorien/sm24-k09-kategorie-zutritt.webp';
+import bildK10 from './kategorien/sm24-k10-kategorie-panikschloesser.webp';
+import bildK12 from './kategorien/sm24-k12-kategorie-sicherheitsbeschlaege.webp';
+import bildK13 from './kategorien/sm24-k13-kategorie-schliesstechnik.webp';
+import bildK14 from './kategorien/sm24-k14-kategorie-sicherheitstechnik.webp';
+import bildK15 from './kategorien/sm24-k15-schluesselart-mechanisch.webp';
+import bildK16 from './kategorien/sm24-k16-schluesselart-funk.webp';
+import bildK18 from './kategorien/sm24-k18-schluesselart-keyless.webp';
+import bildK19 from './kategorien/sm24-k19-zylinder-doppel.webp';
+import bildK20 from './kategorien/sm24-k20-zylinder-knauf.webp';
+import bildK21 from './kategorien/sm24-k21-zylinder-halb.webp';
+import bildL15 from './leistungen/sm24-l15-vorlage-transponder.webp';
+import bildL18 from './leistungen/sm24-l18-kopf-schluessel-einschicken.webp';
+import bildL19 from './leistungen/sm24-l19-kopf-gleichschliessende-zylinder.webp';
+import bildL23 from './leistungen/sm24-l23-zutritt-rezeption.webp';
+import bildL25 from './leistungen/sm24-l25-zutritt-verwaltung.webp';
+import bildL30 from './leistungen/sm24-l30-tuer-profilzylinder.webp';
+import bildL31 from './leistungen/sm24-l31-tuer-einsteckschloss.webp';
+import bildL34 from './leistungen/sm24-l34-tuer-zusatzschloss.webp';
+import bildL37 from './leistungen/sm24-l37-tuer-reparatur.webp';
+import bildL38 from './leistungen/sm24-l38-tuer-beratung.webp';
+import bildL40 from './leistungen/sm24-l40-sicherheit-video.webp';
+import bildL44 from './leistungen/sm24-l44-sicherheit-smart.webp';
+import bildL46 from './leistungen/sm24-l46-sicherheit-konzept.webp';
+import bildL49 from './leistungen/sm24-l49-kopf-e-scooter.webp';
+import bildL54 from './leistungen/sm24-l54-kopf-marken.webp';
+import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
+import bildR08 from './ratgeber/sm24-r08-ratgeber-mechanisch-elektronisch.webp';
+import bildR11 from './ratgeber/sm24-r11-tutorial-fahrzeugschein.webp';
+import bildR12 from './ratgeber/sm24-r12-tutorial-schluessel-nach-code.webp';
+import bildR17 from './ratgeber/sm24-r17-tutorial-hs-ghs.webp';
 
 /* ==========================================================================
    Bildregister des Fusionslaufs (F5).
@@ -29,8 +84,504 @@ export interface BildEintrag {
   symbolbild: boolean;
 }
 
-/** Alle freigegebenen Bilder nach ID. Leer, solange keine Bilder eingelesen sind. */
-export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {};
+/** Alle freigegebenen Bilder nach ID. */
+export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
+  A01: {
+    id: 'A01',
+    datei: bildA01,
+    pfad: 'src/bilder/aufgaben/sm24-a01-aufgabe-autoschluessel.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Zeichnung eines Klapp-Funkschlüssels mit ausgeklapptem Bart und eines kleinen Transponderchips',
+    symbolbild: false,
+  },
+  A02: {
+    id: 'A02',
+    datei: bildA02,
+    pfad: 'src/bilder/aufgaben/sm24-a02-aufgabe-schluessel-nach-code.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Zeichnung zweier flacher Möbelschlüssel an einem kleinen Ring, einer mit orangem Kunststoffkopf',
+    symbolbild: false,
+  },
+  B01: {
+    id: 'B01',
+    datei: bildB01,
+    pfad: 'src/bilder/baender/sm24-b01-band-hausverwaltung.webp',
+    breite: 1600,
+    hoehe: 1200,
+    alt: 'Geöffneter Schlüsselschrank aus Holz und Weiß mit Schlüsseln an hellen Anhängern',
+    symbolbild: false,
+  },
+  B02: {
+    id: 'B02',
+    datei: bildB02,
+    pfad: 'src/bilder/baender/sm24-b02-band-beratung.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Heller Beratungstisch mit Schlüsseln, einem Profilzylinder und einem Notizbuch',
+    symbolbild: false,
+  },
+  B04: {
+    id: 'B04',
+    datei: bildB04,
+    pfad: 'src/bilder/baender/sm24-b04-band-service.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Geschlossene Werkzeugtasche vor einer Wohnungstür im Treppenhaus',
+    symbolbild: false,
+  },
+  B05: {
+    id: 'B05',
+    datei: bildB05,
+    pfad: 'src/bilder/baender/sm24-b05-band-fehlerseite.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Einzelner Hausschlüssel auf einer weißen Tischplatte mit viel Freiraum',
+    symbolbild: false,
+  },
+  C01: {
+    id: 'C01',
+    datei: bildC01,
+    pfad: 'src/bilder/karten/sm24-c01-karte-schliessanlage.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Lageplan einer Wohnanlage mit einzelnen Schlüsseln an weißen Anhängern und einem Bleistift',
+    symbolbild: false,
+  },
+  C02: {
+    id: 'C02',
+    datei: bildC02,
+    pfad: 'src/bilder/karten/sm24-c02-karte-zylinder.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Drei gleichschließende Profilzylinder in einer Reihe mit einem gemeinsamen Schlüssel auf einer Werkbank',
+    symbolbild: false,
+  },
+  C03: {
+    id: 'C03',
+    datei: bildC03,
+    pfad: 'src/bilder/karten/sm24-c03-karte-zutritt.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Hand hält eine Zugangskarte an einen Wandleser neben einer Glastür',
+    symbolbild: false,
+  },
+  C04: {
+    id: 'C04',
+    datei: bildC04,
+    pfad: 'src/bilder/karten/sm24-c04-karte-autoschluessel-anfrage.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Zwei Hände fotografieren einen Klapp-Funkschlüssel mit dem Smartphone',
+    symbolbild: false,
+  },
+  C05: {
+    id: 'C05',
+    datei: bildC05,
+    pfad: 'src/bilder/karten/sm24-c05-karte-code.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Briefkastenschloss mit steckendem flachem Schlüssel und Zweitschlüssel',
+    symbolbild: false,
+  },
+  C06: {
+    id: 'C06',
+    datei: bildC06,
+    pfad: 'src/bilder/karten/sm24-c06-karte-sicherheitscheck.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Notizblock mit abgehakter Liste auf einer Konsole vor der Haustür',
+    symbolbild: false,
+  },
+  F03: {
+    id: 'F03',
+    datei: bildF03,
+    pfad: 'src/bilder/fahrzeugklassen/sm24-f03-klasse-roller.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Generischer hellgrauer Motorroller ohne Markenzeichen',
+    symbolbild: false,
+  },
+  F04: {
+    id: 'F04',
+    datei: bildF04,
+    pfad: 'src/bilder/fahrzeugklassen/sm24-f04-klasse-e-scooter.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Generischer schwarzer E-Scooter ohne Markenzeichen',
+    symbolbild: false,
+  },
+  F05: {
+    id: 'F05',
+    datei: bildF05,
+    pfad: 'src/bilder/fahrzeugklassen/sm24-f05-klasse-seniorenmobil.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Generisches weiß-silbernes Seniorenmobil mit Korb ohne Markenzeichen',
+    symbolbild: false,
+  },
+  F06: {
+    id: 'F06',
+    datei: bildF06,
+    pfad: 'src/bilder/fahrzeugklassen/sm24-f06-klasse-fahrrad.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Generisches Trekkingrad mit Rahmenschloss, in dem der Schlüssel steckt',
+    symbolbild: false,
+  },
+  H01: {
+    id: 'H01',
+    datei: bildH01,
+    pfad: 'src/bilder/hero/sm24-h01-hero-haustuer-blaue-stunde.webp',
+    breite: 2560,
+    hoehe: 960,
+    alt: 'Moderne nachtblaue Haustür mit senkrechter Edelstahl-Griffstange neben einer dunklen Klinkerwand, beleuchtet von einem Deckenspot im Vordach in der Abenddämmerung',
+    symbolbild: false,
+  },
+  H02: {
+    id: 'H02',
+    datei: bildH02,
+    pfad: 'src/bilder/hero/sm24-h02-hero-schluesselfraese.webp',
+    breite: 2560,
+    hoehe: 960,
+    alt: 'Schlüsselfräse fräst Einschnitte in den Bart eines Autoschlüssels, feine Metallspäne auf Spannbacke und Werkbank',
+    symbolbild: false,
+  },
+  H03: {
+    id: 'H03',
+    datei: bildH03,
+    pfad: 'src/bilder/hero/sm24-h03-hero-schluessel-stillleben.webp',
+    breite: 2560,
+    hoehe: 960,
+    alt: 'Klapp-Funkschlüssel, Hausschlüssel und Transponder auf einer dunklen Steinplatte im seitlichen warmen Licht',
+    symbolbild: false,
+  },
+  K01: {
+    id: 'K01',
+    datei: bildK01,
+    pfad: 'src/bilder/kategorien/sm24-k01-kategorie-schluessel-nach-code.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Drei Codeschlüssel für Möbel, Briefkasten und Spind, fächerförmig angeordnet',
+    symbolbild: true,
+  },
+  K02: {
+    id: 'K02',
+    datei: bildK02,
+    pfad: 'src/bilder/kategorien/sm24-k02-kategorie-schluessel-nach-vorlage.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Zwei Schlüsselrohlinge und ein fertig gefräster Hausschlüssel nebeneinander',
+    symbolbild: true,
+  },
+  K03: {
+    id: 'K03',
+    datei: bildK03,
+    pfad: 'src/bilder/kategorien/sm24-k03-kategorie-autoschluessel.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Klapp-Funkschlüssel und Smart Key nebeneinander',
+    symbolbild: true,
+  },
+  K07: {
+    id: 'K07',
+    datei: bildK07,
+    pfad: 'src/bilder/kategorien/sm24-k07-kategorie-gleichschliessende-zylinder.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Drei gleiche Profilzylinder mit drei gleichen Schlüsseln',
+    symbolbild: true,
+  },
+  K08: {
+    id: 'K08',
+    datei: bildK08,
+    pfad: 'src/bilder/kategorien/sm24-k08-kategorie-schliessanlagen.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Vier Profilzylinder mit Schlüsseln, deren Kappen in vier gedämpften Farben gehalten sind',
+    symbolbild: true,
+  },
+  K09: {
+    id: 'K09',
+    datei: bildK09,
+    pfad: 'src/bilder/kategorien/sm24-k09-kategorie-zutritt.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Digitaler Knaufzylinder, Wandleser und Transponderkarte',
+    symbolbild: true,
+  },
+  K10: {
+    id: 'K10',
+    datei: bildK10,
+    pfad: 'src/bilder/kategorien/sm24-k10-kategorie-panikschloesser.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Panik-Einsteckschloss mit Edelstahlstulp',
+    symbolbild: true,
+  },
+  K12: {
+    id: 'K12',
+    datei: bildK12,
+    pfad: 'src/bilder/kategorien/sm24-k12-kategorie-sicherheitsbeschlaege.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Schutzbeschlag aus Edelstahl mit Knauf und Zylinderabdeckung',
+    symbolbild: true,
+  },
+  K13: {
+    id: 'K13',
+    datei: bildK13,
+    pfad: 'src/bilder/kategorien/sm24-k13-kategorie-schliesstechnik.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Einsteckschloss und Profilzylinder nebeneinander',
+    symbolbild: true,
+  },
+  K14: {
+    id: 'K14',
+    datei: bildK14,
+    pfad: 'src/bilder/kategorien/sm24-k14-kategorie-sicherheitstechnik.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Weiße Kuppelkamera und weißer Bewegungsmelder',
+    symbolbild: true,
+  },
+  K15: {
+    id: 'K15',
+    datei: bildK15,
+    pfad: 'src/bilder/kategorien/sm24-k15-schluesselart-mechanisch.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Mechanischer Autoschlüssel ohne Tasten mit sichtbarem Bart',
+    symbolbild: true,
+  },
+  K16: {
+    id: 'K16',
+    datei: bildK16,
+    pfad: 'src/bilder/kategorien/sm24-k16-schluesselart-funk.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Funkschlüssel mit festem Bart und Tastenfeld',
+    symbolbild: true,
+  },
+  K18: {
+    id: 'K18',
+    datei: bildK18,
+    pfad: 'src/bilder/kategorien/sm24-k18-schluesselart-keyless.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Ausschnitt einer silbernen Autotür mit Türgriff und Sensorfläche',
+    symbolbild: true,
+  },
+  K19: {
+    id: 'K19',
+    datei: bildK19,
+    pfad: 'src/bilder/kategorien/sm24-k19-zylinder-doppel.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Profil-Doppelzylinder in exakter Seitenansicht, vernickelt, ohne Prägung',
+    symbolbild: true,
+  },
+  K20: {
+    id: 'K20',
+    datei: bildK20,
+    pfad: 'src/bilder/kategorien/sm24-k20-zylinder-knauf.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Knaufzylinder in exakter Seitenansicht, vernickelt, ohne Prägung',
+    symbolbild: true,
+  },
+  K21: {
+    id: 'K21',
+    datei: bildK21,
+    pfad: 'src/bilder/kategorien/sm24-k21-zylinder-halb.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Halbzylinder in exakter Seitenansicht, vernickelt, ohne Prägung',
+    symbolbild: true,
+  },
+  L15: {
+    id: 'L15',
+    datei: bildL15,
+    pfad: 'src/bilder/leistungen/sm24-l15-vorlage-transponder.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Mechanischer Fahrzeugschlüssel neben einem baugleichen Schlüssel mit geöffnetem Kopf und sichtbarem Transponder',
+    symbolbild: false,
+  },
+  L18: {
+    id: 'L18',
+    datei: bildL18,
+    pfad: 'src/bilder/leistungen/sm24-l18-kopf-schluessel-einschicken.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Gepolsterte Versandtasche mit einem Hausschlüssel im Beutel und einem leeren Begleitschein',
+    symbolbild: false,
+  },
+  L19: {
+    id: 'L19',
+    datei: bildL19,
+    pfad: 'src/bilder/leistungen/sm24-l19-kopf-gleichschliessende-zylinder.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Satz aus vier gleichschließenden Profilzylindern mit identischen Schlüsseln auf einer Werkbank',
+    symbolbild: false,
+  },
+  L23: {
+    id: 'L23',
+    datei: bildL23,
+    pfad: 'src/bilder/leistungen/sm24-l23-zutritt-rezeption.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Leere Hotelrezeption mit Kartenkodiergerät und zwei Schlüsselkarten',
+    symbolbild: false,
+  },
+  L25: {
+    id: 'L25',
+    datei: bildL25,
+    pfad: 'src/bilder/leistungen/sm24-l25-zutritt-verwaltung.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Glastür zu einem Bürobereich in einem Verwaltungsgebäude, daneben ein Wandleser, ohne Personen',
+    symbolbild: false,
+  },
+  L30: {
+    id: 'L30',
+    datei: bildL30,
+    pfad: 'src/bilder/leistungen/sm24-l30-tuer-profilzylinder.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Doppelzylinder, Knaufzylinder und Halbzylinder mit je einem Schlüssel auf einer Werkbank',
+    symbolbild: false,
+  },
+  L31: {
+    id: 'L31',
+    datei: bildL31,
+    pfad: 'src/bilder/leistungen/sm24-l31-tuer-einsteckschloss.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Stulp eines Einsteckschlosses mit Falle und Riegel an der Kante einer hellgrauen Wohnungstür',
+    symbolbild: false,
+  },
+  L34: {
+    id: 'L34',
+    datei: bildL34,
+    pfad: 'src/bilder/leistungen/sm24-l34-tuer-zusatzschloss.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Türzusatzschloss mit Drehknauf innen an einer weißen Wohnungstür',
+    symbolbild: false,
+  },
+  L37: {
+    id: 'L37',
+    datei: bildL37,
+    pfad: 'src/bilder/leistungen/sm24-l37-tuer-reparatur.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Ausgebautes Einsteckschloss mit Profilzylinder und Schraubendreher auf einer Werkbank',
+    symbolbild: false,
+  },
+  L38: {
+    id: 'L38',
+    datei: bildL38,
+    pfad: 'src/bilder/leistungen/sm24-l38-tuer-beratung.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Hand misst mit einem Zollstock den Falz einer weißen Türzarge neben dem Schließblech',
+    symbolbild: false,
+  },
+  L40: {
+    id: 'L40',
+    datei: bildL40,
+    pfad: 'src/bilder/leistungen/sm24-l40-sicherheit-video.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Weiße Außenkamera an einer hellen Hausfassade unter dem Dachüberstand',
+    symbolbild: false,
+  },
+  L44: {
+    id: 'L44',
+    datei: bildL44,
+    pfad: 'src/bilder/leistungen/sm24-l44-sicherheit-smart.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Smartphone mit einer Sicherheitsanwendung auf einer Konsole im Eingangsbereich',
+    symbolbild: false,
+  },
+  L46: {
+    id: 'L46',
+    datei: bildL46,
+    pfad: 'src/bilder/leistungen/sm24-l46-sicherheit-konzept.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Hauseingang mit Kamera, Bewegungsmelder und Wegeleuchten bei Tageslicht',
+    symbolbild: false,
+  },
+  L49: {
+    id: 'L49',
+    datei: bildL49,
+    pfad: 'src/bilder/leistungen/sm24-l49-kopf-e-scooter.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Schlüssel steckt im Schloss am Lenkrohr eines E-Scooters',
+    symbolbild: false,
+  },
+  L54: {
+    id: 'L54',
+    datei: bildL54,
+    pfad: 'src/bilder/leistungen/sm24-l54-kopf-marken.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Hand hält einen Autoschlüssel vor einer unscharfen Wand mit Schlüsselrohlingen',
+    symbolbild: false,
+  },
+  R01: {
+    id: 'R01',
+    datei: bildR01,
+    pfad: 'src/bilder/ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Leere Schlüsselschale auf einer Kommode im Flur, daneben nur ein Hausschlüsselbund',
+    symbolbild: false,
+  },
+  R08: {
+    id: 'R08',
+    datei: bildR08,
+    pfad: 'src/bilder/ratgeber/sm24-r08-ratgeber-mechanisch-elektronisch.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Mechanischer Profilzylinder und digitaler Knaufzylinder nebeneinander',
+    symbolbild: false,
+  },
+  R11: {
+    id: 'R11',
+    datei: bildR11,
+    pfad: 'src/bilder/ratgeber/sm24-r11-tutorial-fahrzeugschein.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Finger zeigt auf ein leeres Feld eines Formulars, das einem Fahrzeugschein nachempfunden ist',
+    symbolbild: false,
+  },
+  R12: {
+    id: 'R12',
+    datei: bildR12,
+    pfad: 'src/bilder/ratgeber/sm24-r12-tutorial-schluessel-nach-code.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Spindschloss mit steckendem Codeschlüssel und Zweitschlüssel',
+    symbolbild: false,
+  },
+  R17: {
+    id: 'R17',
+    datei: bildR17,
+    pfad: 'src/bilder/ratgeber/sm24-r17-tutorial-hs-ghs.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Schlüsselbund mit einem hervorgehobenen Schlüssel mit schwarzer Kappe',
+    symbolbild: false,
+  },
+};
 
 /** Das Bild zu einer ID oder `undefined`, wenn es (noch) nicht eingelesen ist. */
 export function bildAusRegister(id: string): BildEintrag | undefined {

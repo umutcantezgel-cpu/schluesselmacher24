@@ -20,7 +20,8 @@ vi.mock('@/lib/data', async () => {
   };
 });
 
-const { SiteFooter } = await import('./site-footer');
+const { SiteFooter, KI_SATZ, kiSatzNoetig } = await import('./site-footer');
+const { BILDREGISTER } = await import('@/bilder/register');
 const { defaults } = await import('@/lib/data/defaults');
 const { NAV_AREAS, WIDERRUF_BUTTON } = await import('@/lib/navigation');
 
@@ -94,6 +95,20 @@ describe('SiteFooter', () => {
     expect(html).toContain(`href="${WIDERRUF_BUTTON.href}"`);
     expect(html).toContain('>Vertrag widerrufen<');
     expect(html).toContain('font-semibold text-foreground underline');
+  });
+
+  it('kennzeichnet generierte Bilder mit einem Satz im Fuß, sobald das Register Bilder enthält (Fusionslauf, R7)', async () => {
+    expect(kiSatzNoetig({})).toBe(false);
+    expect(kiSatzNoetig({ A01: {} })).toBe(true);
+    expect(KI_SATZ).toBe('Abbildungen auf dieser Website sind teilweise mit KI erstellte Symbolbilder.');
+    expect(KI_SATZ).not.toMatch(/[–—]/);
+    zustand.fehler = false;
+    const html = renderToStaticMarkup(await SiteFooter());
+    if (Object.keys(BILDREGISTER).length > 0) {
+      expect(html).toContain(`<p class="mt-4 text-small text-foreground-muted">${KI_SATZ}</p>`);
+    } else {
+      expect(html).not.toContain(KI_SATZ);
+    }
   });
 
   it('trägt Service und Termin, seit der Verweis unter „Mehr“ fehlt (FA-QA-04A)', async () => {

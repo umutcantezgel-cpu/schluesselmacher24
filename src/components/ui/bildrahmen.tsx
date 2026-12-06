@@ -23,7 +23,10 @@ export interface BildrahmenProps {
   sizes: string;
   /** Größtes Bild im ersten Bildschirm: lädt sofort mit hoher Priorität. Höchstens eins je Seite. */
   lcp?: boolean;
-  /** `cover` für Szenen, `contain` für Freisteller (A, K, F, DE-01 bis DE-10). */
+  /**
+   * `cover` für Szenen, `contain` für Freisteller (A, K, F, DE-01 bis DE-10). Ohne Angabe folgt die Einpassung
+   * der Bildfamilie der `bildId` (`istFreisteller`), damit ein Freisteller nie beschnitten als weißes Kästchen steht.
+   */
   einpassen?: 'cover' | 'contain';
   /** `bild` für freistehende Bilder (12 px), `keiner` in Karten. */
   radius?: 'bild' | 'keiner';
@@ -43,13 +46,18 @@ const VERHAELTNIS: Record<Bildverhaeltnis, string> = {
   '15/26': 'aspect-15/26',
 };
 
+/** Freisteller nach Dokument 17 (Familien A, K, F und DE-01 bis DE-10): Motiv auf weißem Grund, wird eingepasst statt beschnitten. */
+export function istFreisteller(bildId?: string): boolean {
+  return bildId !== undefined && /^(?:[AKF]\d{2}|DE-(?:0[1-9]|10))$/.test(bildId);
+}
+
 export function Bildrahmen({
   bildId,
   foto,
   ratio,
   sizes,
   lcp = false,
-  einpassen = 'cover',
+  einpassen = istFreisteller(bildId) ? 'contain' : 'cover',
   radius = 'bild',
   kaufweg = false,
   className,
@@ -93,9 +101,14 @@ export function Bildrahmen({
     );
   }
 
-  // Vorrang 2: Bild aus dem Bildregister.
+  // Vorrang 2: Bild aus dem Bildregister. Freisteller (A, K, F, DE-01 bis DE-10) liegen als Master auf
+  // weißem Grund; `mix-blend-multiply` lässt das Weiß in der getönten Fläche des Rahmens aufgehen, statt
+  // ein weißes Kästchen zu zeigen (Dokument 17, Abschnitt 5.4, Rückfall ohne Freistellung).
   const eintrag = bildId ? bildAusRegister(bildId) : undefined;
   if (eintrag) {
+    // Unschärfe-Platzhalter nur bei Szenen und nur, wenn der statische Import einen mitbringt (Next erzeugt
+    // ihn beim Build für WebP; ohne ihn würde `placeholder="blur"` einen Fehler werfen).
+    const unschaerfe = einpassen === 'cover' && typeof eintrag.datei === 'object' && Boolean(eintrag.datei.blurDataURL);
     const bild = (
       <div className={rahmen}>
         <Image
@@ -103,8 +116,8 @@ export function Bildrahmen({
           alt={eintrag.alt}
           fill
           sizes={sizes}
-          placeholder={einpassen === 'cover' ? 'blur' : 'empty'}
-          className={cn('absolute inset-0 h-full w-full', passform)}
+          placeholder={unschaerfe ? 'blur' : 'empty'}
+          className={cn('absolute inset-0 h-full w-full', passform, einpassen === 'contain' && 'mix-blend-multiply')}
           {...ladeart}
         />
       </div>

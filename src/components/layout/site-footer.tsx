@@ -10,6 +10,18 @@ import { anbieterZeilen, kontakt, standort } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
 import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
+import { BILDREGISTER } from '@/bilder/register';
+
+/**
+ * Kennzeichnung generierter Bilder (Fusionslauf, R7): kein Etikett im Bild, sondern ein Satz im
+ * Fuß, sobald das Bildregister Bilder enthält. Der Wortlaut ist ein Entwurf zur Prüfung (R10).
+ */
+export const KI_SATZ = 'Abbildungen auf dieser Website sind teilweise mit KI erstellte Symbolbilder.';
+
+/** Der Satz steht im Fuß, sobald mindestens ein generiertes Bild eingelesen ist. */
+export function kiSatzNoetig(register: Readonly<Record<string, unknown>> = BILDREGISTER): boolean {
+  return Object.keys(register).length > 0;
+}
 
 /**
  * Shop-Seiten ohne eigenen Leistungsbereich: stehen im Anschluss an die Bereiche. Die Übersicht
@@ -207,6 +219,7 @@ export async function SiteFooter() {
           <BewegungSchalter className="-ml-2 self-start sm:order-last sm:ml-0 sm:self-auto" />
           <p>Preise inklusive gesetzlicher Umsatzsteuer, zuzüglich Versandkosten.</p>
         </div>
+        {kiSatzNoetig() && <p className="mt-4 text-small text-foreground-muted">{KI_SATZ}</p>}
       </div>
     </footer>
   );
