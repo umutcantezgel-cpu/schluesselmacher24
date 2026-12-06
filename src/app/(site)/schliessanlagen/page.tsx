@@ -433,7 +433,7 @@ export default async function SchliessanlagenPage() {
       </Section>
 
       {/* Nachbestellen mit Sicherungskarte */}
-      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} nummer="04" />
+      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} />
 
       {/* Fragen */}
       <Section tone="muted" labelledBy="fragen-titel">

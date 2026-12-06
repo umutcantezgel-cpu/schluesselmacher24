@@ -702,7 +702,7 @@ export default async function CylinderOverviewPage() {
       </Section>
 
       {/* Nachbestellen mit Sicherungskarte */}
-      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} nummer="08" tone="muted" />
+      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} tone="muted" />
 
       {/* Fragen */}
       <Section tight labelledBy="fragen-titel">
