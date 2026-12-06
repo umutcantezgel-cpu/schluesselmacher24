@@ -18,6 +18,8 @@ Prototyp für ein neues Logo. Die Figur ist eine eigene: ein freundlicher Schlü
 3. Eine einfarbige Fassung ergänzen (Stempel, Rechnung, Fahrzeugbeschriftung) und ein Favicon-Set aus `bildzeichen.svg` erzeugen (16, 32, 180, 192, 512 px).
 4. Nach Freigabe über die Token einbauen: `--wortmarke-24` und das Logo-Element im Kopf (A-092-08). Die Tests dazu fachlich nachziehen.
 
-## Optional: gemalte Fassung mit Gemini
+## Hochwertige Fassung mit Gemini
 
-Gezeichnete Illustration eines freundlichen älteren Schlüsselmachers (eigene Figur), Brustbild frontal in einem kreisrunden Abzeichen. Er trägt eine dunkelblaue Schiebermütze, eine runde Brille, einen kurzen weißen Bart, ein weißes Hemd mit hochgekrempelten Ärmeln und eine blaue Arbeitsschürze mit Stift in der Brusttasche. Er lächelt mit geschlossenen Augen und hält mit der rechten Hand einen großen orangefarbenen Bartschlüssel senkrecht hoch, der oben aus dem Kreis ragt. Stil: klare Konturlinien, flache Farben, leichte Schattierung, nicht fotorealistisch. Farben: Hintergrund #123780, Schlüssel #C04606, Konturen #0F1E36. Kein Text, keine Marken, keine Ähnlichkeit mit realen Personen oder Filmfiguren.
+Der Vektorentwurf ist nur Platzhalter für Pose, Aufbau und Farben. Die gezeichnete Fassung entsteht mit Gemini, Anleitung in `gemini/00-START.md`:
+- drei eigene Referenzbilder in `gemini/referenz/`: Pose mit Farbe, Pose als Skizze, Farbpalette;
+- vier JSON-Prompts in `gemini/prompts/`: LG-01 Emblem gezeichnet, LG-02 Emblem flach zum Vektorisieren, LG-03 Figur freigestellt, LG-04 Bildzeichen Hand mit Schlüssel.
