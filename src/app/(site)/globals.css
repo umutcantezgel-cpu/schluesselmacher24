@@ -1372,6 +1372,78 @@ header a[aria-label$='Startseite'] > span {
   animation: sm24-haken-pop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Motion-Paket M5: Brotkrumen und Suchtreffer laufen von links ein, die Vorschlagsliste klappt auf,
+   FAQ-Antworten klappen in der Höhe (interpolate-size; ohne Unterstützung sofort), Plus/Minus dreht. */
+@keyframes sm24-ein-links {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-aufklappen {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-dreh-ein {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1.05);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) :is(.sm24-krume, .sm24-option-ein) {
+  animation: sm24-ein-links var(--sm24-duration, 360ms) var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-aufklappen {
+  transform-origin: top center;
+  animation: sm24-aufklappen 220ms var(--kurve-enter) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-dreh-ein {
+  animation: sm24-dreh-ein 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-klappe {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  transition:
+    height 280ms var(--kurve-enter),
+    padding-bottom 280ms var(--kurve-enter),
+    display 280ms allow-discrete;
+}
+
+:where(:root[data-bewegung='an']) .sm24-klappe[hidden] {
+  height: 0;
+  padding-bottom: 0;
+}
+
+@starting-style {
+  :where(:root[data-bewegung='an']) .sm24-klappe:not([hidden]) {
+    height: 0;
+    padding-bottom: 0;
+  }
+}
+
 /* Ruhige Darstellung („ruhig“, Systemeinstellung ohne Wahl oder ohne JavaScript) — Layout darf dadurch nicht brechen */
 :where(:root:not([data-bewegung='an'])),
 :where(:root:not([data-bewegung='an'])) *,

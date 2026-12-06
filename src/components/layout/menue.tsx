@@ -23,6 +23,8 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphTelefon } from '@/components/visual/glyphen/telefon';
 import { GlyphUhr } from '@/components/visual/glyphen/uhr';
 import { GlyphWinkelRechts } from '@/components/visual/glyphen/winkel-rechts';
+import { motionStyle } from '@/components/visual/motion/motion-style';
+import { SM24_CADENCE } from '@/components/visual/motion/springs';
 import { aktiverEintrag, rubrikAbschnitte, type NavGruppe } from '@/lib/navigation';
 import { cn } from '@/lib/cn';
 
@@ -192,6 +194,14 @@ const ZEILE_HELL = cn('flex min-h-12 w-full items-center px-4 py-3 text-left tex
 const ZEILE_SCHMAL = cn('flex min-h-12 w-full items-center gap-4 px-6 py-3 text-left text-body', UEBERGANG, 'zeiger:hover:bg-surface-muted', RING_INNEN);
 /** Textlink in Akzentfarbe mit Pfeil (nächster Schritt, „Alle anzeigen“). */
 const PFEIL_LINK = 'font-semibold text-accent';
+/**
+ * Motion-Paket M5: Einträge fahren bei jedem Öffnen gestaffelt ein (das Menü hängt je Öffnen neu ein),
+ * Takt `SM24_CADENCE.micro` nach 80 ms. Panel und Ebenen behalten ihre 300 ms (Dokument 11).
+ */
+function staffel(index: number) {
+  return motionStyle(0.08 + Math.min(index, 10) * SM24_CADENCE.micro, 0.45);
+}
+
 /** Ebene des schmalen Menüs; die Ebenen schieben von rechts nach. */
 const EBENE =
   'absolute inset-0 overflow-y-auto overscroll-contain bg-surface pb-safe-area transition-[transform,visibility] duration-base ease-standard ruhig:transition-none';
@@ -445,10 +455,10 @@ function BreitesMenue({ baum, auswahl, setAuswahl, pathname, basis, schliessenRe
       <nav aria-label="Hauptnavigation" className="flex min-h-0 flex-1" onClick={beiLinkKlick}>
         {/* Spalte 1: Hauptbereiche auf der dunklen Fläche */}
         <ul aria-label="Bereiche" className="flaeche-dunkel w-[300px] shrink-0 overflow-y-auto overscroll-contain">
-          {baum.map((eintrag) => {
+          {baum.map((eintrag, index) => {
             const aktiv = eintrag.key === bereich?.key;
             return (
-              <li key={eintrag.key} className="border-b border-border">
+              <li key={eintrag.key} className="sm24-ein-teil border-b border-border" style={staffel(index)}>
                 <button
                   type="button"
                   aria-expanded={aktiv}
@@ -605,8 +615,8 @@ function SchmalesMenue({
             <Seitensuche variante="menue" />
           </div>
           <ul aria-label="Bereiche" className="mt-4 border-t border-border">
-            {baum.map((eintrag) => (
-              <li key={eintrag.key} className="border-b border-border">
+            {baum.map((eintrag, index) => (
+              <li key={eintrag.key} className="sm24-ein-teil border-b border-border" style={staffel(index)}>
                 <button
                   type="button"
                   id={knopfId(basis, 'bereich', eintrag.key)}

@@ -47,11 +47,12 @@ const KOPF_ZIELE = ['/', '/warenkorb', TERMIN_HREF] as const;
  * Symbolknopf: mobil 44 × 44, von 768 bis 1023 px 48 × 48 ohne sichtbare Beschriftung (Name über
  * `aria-label`), ab 1024 px 64 px hoch mit Beschriftung unter der Glyphe; einheitlich 80 px breit, damit
  * „Warenkorb“ und „Schließen“ in den Knopf passen und der Wechsel des Menüknopfs nichts verschiebt.
- * Keine Fläche in Handlungsfarbe.
+ * Keine Fläche in Handlungsfarbe. Motion-Paket M5: leichtes Wachsen beim Darüberfahren, Einrasten beim Drücken.
  */
 const SYMBOLKNOPF = cn(
   'relative inline-flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1 rounded-knopf text-foreground',
-  'transition-colors duration-quick ease-standard zeiger:hover:bg-surface-muted active:bg-secondary',
+  'transition-[color,background-color,transform] duration-quick ease-standard zeiger:hover:bg-surface-muted active:bg-secondary',
+  'bewegt:zeiger:hover:scale-105 bewegt:active:scale-[0.94]',
   'md:h-12 md:w-12 lg:h-16 lg:w-20',
 );
 /** Beschriftung unter der Glyphe: 14/20, 500, erst ab 1024 px sichtbar. */

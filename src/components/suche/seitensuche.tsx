@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
 
 import { GlyphSuche } from '@/components/visual/glyphen/suche';
+import { motionStyle } from '@/components/visual/motion/motion-style';
 import { cn } from '@/lib/cn';
 import type { SucheEintrag, SucheGruppe } from '@/lib/suche';
 
@@ -152,6 +153,7 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
         placeholder="Wonach suchen Sie? Zum Beispiel Autoschlüssel oder Zylinder"
         className={cn(
           'w-full rounded-feld border border-input bg-surface text-foreground placeholder:text-foreground-subtle zeiger:hover:border-foreground-muted focus-visible:border-ring',
+          'transition-[border-color,box-shadow] duration-quick ease-standard',
           variante === 'kopf' ? 'h-14 pl-5 pr-14 text-[1.125rem]' : 'h-12 pl-12 pr-4 text-eingabe',
         )}
       />
@@ -172,7 +174,7 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
 
       <div
         className={cn(
-          'absolute left-0 right-0 top-full z-overlay mt-2 max-h-[70vh] overflow-y-auto rounded-feld border border-border bg-surface py-1 shadow-overlay',
+          'sm24-aufklappen absolute left-0 right-0 top-full z-overlay mt-2 max-h-[70vh] overflow-y-auto rounded-feld border border-border bg-surface py-1 shadow-overlay',
           !listeOffen && 'hidden',
         )}
       >
@@ -196,8 +198,9 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
                     role="option"
                     aria-selected={istAktiv}
                     href={treffer.href}
+                    style={motionStyle(Math.min(i, 10) * 0.025, 0.24)}
                     className={cn(
-                      'mx-1 flex min-h-12 items-center rounded-knopf px-3 py-2 text-body text-foreground no-underline',
+                      'sm24-option-ein mx-1 flex min-h-12 items-center rounded-knopf px-3 py-2 text-body text-foreground no-underline',
                       istAktiv ? 'bg-surface-muted' : 'zeiger:hover:bg-surface-muted',
                     )}
                   >

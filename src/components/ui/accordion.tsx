@@ -8,6 +8,8 @@ import { GlyphPlus } from '@/components/visual/glyphen/plus';
 /*
  * FAQ-Akkordeon (Dokument 07, Abschnitt 16; Fusionslauf F3 Paket B5): ruhig, ohne Kästen und ohne Trennlinien.
  * Die Frage ist eine Überschrift der Ebene 3 mit einem Schalter über die ganze Zeile, der Plus-Kreis sitzt rechts.
+ * Motion-Paket M5: Nach dem ersten Klick klappen Antworten in der Höhe auf und zu (`.sm24-klappe`, reines CSS,
+ * `hidden` bleibt die Wahrheit für Vorleser und Suchmaschinen), das Plus/Minus dreht herein.
  */
 
 export interface AccordionItem {
@@ -54,7 +56,11 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
                   aria-hidden="true"
                   className="absolute top-1/2 right-[10px] flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-accent-soft text-accent lg:right-3"
                 >
-                  {isOpen ? <GlyphMinus size={20} /> : <GlyphPlus size={20} />}
+                  {isOpen ? (
+                    <GlyphMinus size={20} className={geklickt ? 'sm24-dreh-ein' : undefined} />
+                  ) : (
+                    <GlyphPlus size={20} className={geklickt ? 'sm24-dreh-ein' : undefined} />
+                  )}
                 </span>
               </button>
             </h3>
@@ -64,6 +70,7 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
               hidden={!isOpen}
               className={cn(
                 'max-w-[68ch] pb-[22px] text-body leading-[27px] text-foreground',
+                geklickt && 'sm24-klappe',
                 isOpen && geklickt && 'sm24-fade [--sm24-duration:var(--dauer-quick)]',
               )}
             >
