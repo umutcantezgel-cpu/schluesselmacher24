@@ -25,7 +25,8 @@ const HREFS = [...FESTE, SERVICE].map((item) => item.href);
 /**
  * Feste Aktionsleiste am unteren Rand, nur auf schmalen Geräten (Daumenzone). An vierter Stelle
  * „Anrufen“ als `tel:`-Link (Auftrag 11: Anrufen von jeder Rubrik in einem Schritt, K-013); ohne
- * wählbare Nummer „Service“.
+ * wählbare Nummer „Service“. Motion-Paket M7: Die Leiste fährt beim Laden federnd von unten ein, die Ziele
+ * rasten beim Tippen ein (nur Bewegung „an“).
  */
 export function MobileActionBar({ telefonHref }: { telefonHref?: string | null }) {
   const pathname = usePathname();
@@ -49,7 +50,7 @@ export function MobileActionBar({ telefonHref }: { telefonHref?: string | null }
     <nav
       aria-label="Schnellzugriff"
       data-aktionsleiste
-      className="pb-safe-area fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-surface md:hidden"
+      className="sm24-leiste-ein pb-safe-area fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-surface md:hidden"
     >
       {/* Spalten nach Inhalt statt gleich breit. Seit die Beschriftung 14 px hat (FA-QA-04A), darf
           „Termin anfragen“ auf schmalen Telefonen zweizeilig stehen; pb-safe-nav (5rem) reicht dafür. */}
@@ -64,7 +65,7 @@ export function MobileActionBar({ telefonHref }: { telefonHref?: string | null }
                 prefetch={false}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'relative flex min-h-touch-lg flex-col items-center justify-center gap-1 px-1 py-2 text-center font-sans text-caption font-semibold normal-case leading-tight tracking-normal transition-colors duration-quick',
+                  'relative flex min-h-touch-lg flex-col items-center justify-center gap-1 px-1 py-2 text-center font-sans text-caption font-semibold normal-case leading-tight tracking-normal transition-[color,transform] duration-quick bewegt:active:scale-[0.97]',
                   active ? 'text-accent' : 'text-foreground-muted',
                 )}
               >

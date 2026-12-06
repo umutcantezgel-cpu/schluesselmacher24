@@ -23,7 +23,8 @@ const SIZES = '(min-width: 1280px) 560px, 0px';
 /**
  * Bühne des dunklen Bandes (Motion-Paket M6): HUD-Raster (DE-MOTION-01) und leise Lichtpunkte als
  * Hintergrund, dazu ab 1280 px die schwebende Hardware (DE-FLY-02 bzw. DE-FLY-03, weiche Kante im Bild)
- * mit Scroll-Parallax. Rein schmückend (`aria-hidden`), hinter dem Text (`-z-10`), nur bei Bewegung „an“.
+ * mit Scroll-Parallax. Rein schmückend (`aria-hidden`), hinter dem Text (`-z-10`), nur bei Bewegung „an“. Die ganze
+ * Ebene mischt sich aufhellend mit dem Band (die Hülle erbt dessen Hintergrund), so verschwindet der dunkle Bildgrund.
  */
 export function BandDunkelBuehne({ dekor }: { dekor: BandDekor }) {
   const bewegung = useBewegung();
@@ -41,7 +42,7 @@ function Buehne({ dekor }: { dekor: BandDekor }) {
   const bild = quelle ? getImageProps({ src: quelle, alt: '', sizes: SIZES, quality: 75 }).props : null;
 
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden mix-blend-lighten">
       <HudReticle className="opacity-70" zeiger={false} />
       <AmbientParticles />
       {bild ? (
@@ -56,7 +57,7 @@ function Buehne({ dekor }: { dekor: BandDekor }) {
             decoding="async"
             loading="lazy"
             style={{ y, scale: skala, opacity: deckkraft }}
-            className="h-auto w-full max-w-[640px] mix-blend-lighten"
+            className="h-auto w-full max-w-[640px]"
           />
         </div>
       ) : null}

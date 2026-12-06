@@ -22,6 +22,7 @@ import { gaMessId } from '@/lib/statistik';
 import { googleVerifizierung, indexierungErlaubt } from '@/lib/umgebung';
 import { FARBVARIANTE } from '@/lib/visual/area-theme';
 import { MotionProvider } from '@/components/visual/motion/motion-provider';
+import { ScrollHud } from '@/components/visual/motion/scroll-hud';
 
 import './globals.css';
 
@@ -119,6 +120,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
           <SiteFooter />
           <MobileActionBar telefonHref={telefon?.href} />
+          <ScrollHud />
           {/* Einmal im Layout; der Warenkorbknopf im Kopf öffnet sie. */}
           <WarenkorbSchublade />
         </MotionProvider>

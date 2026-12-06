@@ -42,7 +42,7 @@ export function BandDunkel({ titel, lead, aktionen, zeilen, bildId, foto, childr
 
   return (
     <section id={id} aria-labelledby={titelId} className={cn('flaeche-dunkel w-full', className)}>
-      <div className="relative isolate">
+      <div className="relative isolate [background:inherit]">
         <BandDunkelBuehne dekor={schmuck} />
         <div className="shell py-12 lg:pt-[88px] lg:pb-16">
           <div className={cn(mitBild && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,695px)] lg:items-center lg:gap-12')}>
