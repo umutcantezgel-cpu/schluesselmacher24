@@ -9,20 +9,41 @@ Entscheidungen geprüft. Ergebnis: 60 Funde. Kein Text und kein Bild von sicher2
 wurde nur, wo dort ein Bild steht.
 
 **Ergebnis:** Für jede Lücke, die ein erzeugtes Bild füllen darf, gibt es schon einen Auftrag (73 Bild-IDs, 129 JSON-Prompts
-in diesem Ordner). **Neue Aufträge: keine.** Offen sind sieben schon gelieferte Bilder ohne Bildstelle und sieben Stellen, an die nur
-echtes Material des Inhabers gehört.
+in diesem Ordner). **Neue Aufträge: keine.** Die sieben schon gelieferten Bilder ohne Bildstelle sind eingebaut (A-099).
+Offen bleiben sieben Stellen, an die nur echtes Material des Inhabers gehört, und einige Aufträge, für die der Code noch
+keine Bildstelle hat (unten).
 
-## Geliefert, aber noch ohne Bildstelle
-
-Einbau im Paket BP-STELLEN-2.
+## Eingebaut (Paket BP-STELLEN-2, A-099)
 
 | Bild-ID | Seite | Stelle | Grundlage |
 |---|---|---|---|
-| B04 | `/service-und-termin/vor-ort` | Rahmen `vor-ort-montage` neben „Leistungen im Überblick“ (heute leer) | Dokument 12, Nr. 24; A-092-33 schließt B04 nur im dunklen Kopf aus |
-| B05 | Fehlerseite (404) | Rahmen der Fehleransicht, bis DE-09 geliefert ist | Dokument 09, 3.16; Dokument 12, Nr. 30 |
-| K19, K20, K21 | `/gleichschliessende-zylinder/konfigurator` | Auswahlkarten der Bauform (Doppel-, Knauf-, Halbzylinder), mit „Symbolbild“ | Dokument 12, Nr. 15 und 5.2; Dokument 03, 4.21 |
+| B04 | `/service-und-termin/vor-ort` | Rahmen neben dem Ablauf (Stelle `vor-ort-montage`): ohne Foto B04 in 16:9, mit Foto wie bisher 4:3 | Dokument 12, Nr. 24 („Kopf L29 · Band B04“); A-092-33 schließt B04 nur im dunklen Kopf aus |
+| B05 | Fehlerseite (404) und Fehleransicht | Bild der Fehleransicht, bis DE-09 geliefert ist; danach wechselt sie von selbst auf DE-09 | Dokument 09, 3.16; Dokument 12, Nr. 30 |
+| K19, K20, K21 | `/gleichschliessende-zylinder/konfigurator` | Auswahlkarten der Bauform, Bild oben mit der Zeile „Symbolbild“ | Dokument 12, Nr. 15 und 5.2; Dokument 03, 4.21 |
 | R12 | `/tutorials/so-funktioniert-schluessel-nach-code` | Seitenkopf 16:9 | Dokument 09, 3.14 (Kopf zeigt das Vorschaubild) |
 | R17 | `/tutorials/hs-und-ghs` | Seitenkopf 16:9 | Dokument 09, 3.14 |
+
+Dazu:
+
+- **Tutorial-Köpfe:** Die acht veröffentlichten Tutorials zeigen im Kopf ihr Vorschaubild: R12 und R17 als Bild, R09, R10
+  und R13 bis R16 bis zur Lieferung als ruhigen Platzhalter mit der Bild-ID, wie bei den Ratgeber-Köpfen (A-097).
+- **Funktionszeichnungen in Tutorials wiederhergestellt:** Seit F4 standen die Schließpläne und die Messzeichnung als leere
+  Rahmen in den Schritten (`was-bedeutet-gleichschliessend`, `hs-und-ghs`, `profilzylinder-messen`). Sie zeigen wieder die
+  Zeichnung (A-092-41; Dokument 09, 3.14). Kein Bildauftrag nötig.
+- **Vorbereitet:** Die Infokästen für L07 (`/autoschluessel/kopieren`) und L13 (`/autoschluessel/smart-key`) tragen ihre
+  Bild-ID. Nach dem Einlesen erscheinen die Bilder dort von selbst; ein Foto der Stelle geht vor.
+
+## Aufträge ohne Bildstelle im Code
+
+Diese Bilder erscheinen nach der Lieferung **nirgends von selbst**. Vor dem Erzeugen entscheiden, ob und wo sie stehen sollen:
+
+| Bild-ID | Grund |
+|---|---|
+| L20, L27 | Gedacht für die Köpfe von `/schliessanlagen` und `/tuer-und-schliesstechnik`. Diese Köpfe sind seit der Fusion dunkel (DE-H3, DE-H5); ein helles Foto hält dort keinen Textkontrast (wie L19, A-097). |
+| DE-01 bis DE-08, DE-10, DE-T1 | Designelemente des Fusionslaufs (Einschicken, Beratung, Code, Messhilfe, Leerzustände, Nachweis, dunkle Fläche). Im Code gibt es für sie noch keine Bildstelle; nach der Lieferung baut der Code sie ein. |
+| B03 | Nach A-092-33 nicht im dunklen Kopf von `/partner-werden`. Der Platz in einem Abschnitt entsteht mit der Lieferung. |
+| H02, H03 (mobil) | Nur, falls der Inhaber den Kopf der Startseite wechselt (D-HERO). |
+| R18 | Tutorial `gehaeuseumbau` ist nicht veröffentlicht (F-15-5). |
 
 ## Nur echtes Material des Inhabers (nie erzeugen)
 
@@ -51,3 +72,58 @@ Einbau im Paket BP-STELLEN-2.
 | `/partner-werden` | Auftrag B03 besteht; nach der Lieferung ein Platz in einem Abschnitt, nicht im dunklen Kopf (A-092-33) |
 | Formular- und Arbeitsseiten, Rechtsseiten, Kasse | Kein Bild (Dokument 09; Dokument 12, Abschnitt 4: keine Zahlungslogos) |
 | L15, L23, L54, C05, C06, L01, L02; Bild-IDs R01 bis R18 an den Ratgeber- und Tutorial-Karten | Schon eingebaut (52008a3, A-097; 8598bbf, A-095) |
+
+## Platzhalter auf der Seite heute
+
+Stand nach BP-STELLEN-2, lokal am Produktionsserver über alle 154 Seiten der Sitemap erfasst. 45 Bild-IDs warten
+auf 102 Seiten als ruhiger Platzhalter. Jeder Platzhalter trägt `data-bild-id`. Für jede ID gibt es einen Auftrag hier,
+außer E03 und E04 (nur echte Fotos). Ohne Bild-ID warten nur Fotostellen des Inhabers: 61 Marken- und Modellseiten (E08),
+die Kontaktseite (E01 und Anfahrt) und die Schritte der zwei Foto-Tutorials (E07).
+
+| Bild-ID | Seiten |
+|---|---|
+| A03 | `/` |
+| A04 | `/` |
+| A05 | `/` |
+| A06 | `/` |
+| E03 | `/bks-pz-88` |
+| E04 | `/abus-magtec` |
+| F01 | `/` |
+| F02 | `/`, `/autoschluessel` |
+| K04 | `/` |
+| K05 | `/` |
+| K11 | `/` |
+| K17 | `/autoschluessel` |
+| L05 | `/autoschluessel` |
+| L06 | `/autoschluessel`, `/autoschluessel/kopieren` |
+| L08 | `/autoschluessel`, `/autoschluessel/nachmachen` |
+| L09 | `/autoschluessel`, `/autoschluessel/programmieren` |
+| L10 | `/autoschluessel`, `/autoschluessel/schluesselbart-fraesen` |
+| L14 | `/autoschluessel`, `/autoschluessel/fahrzeugoeffnung` |
+| L16 | `/schluessel-nach-code` |
+| L17 | `/schluessel-nach-vorlage` |
+| L22 | `/elektronische-zutrittsloesungen`, `/elektronische-zutrittsloesungen/hotels` |
+| L24 | `/elektronische-zutrittsloesungen`, `/elektronische-zutrittsloesungen/klinik-und-pflege` |
+| L26 | `/elektronische-zutrittsloesungen`, `/elektronische-zutrittsloesungen/gewerbe-und-betriebe` |
+| L29 | `/service-und-termin/vor-ort` |
+| L32 | `/tuer-und-schliesstechnik`, `/tuer-und-schliesstechnik/mehrfachverriegelungen` |
+| L33 | `/tuer-und-schliesstechnik`, `/tuer-und-schliesstechnik/schutzbeschlaege` |
+| L36 | `/tuer-und-schliesstechnik`, `/tuer-und-schliesstechnik/panik-und-fluchttuertechnik` |
+| L39 | `/tuer-und-schliesstechnik`, `/tuer-und-schliesstechnik/montage-und-anpassung` |
+| L42 | `/sicherheitstechnik`, `/sicherheitstechnik/aussenhautsicherung` |
+| L43 | `/sicherheitstechnik`, `/sicherheitstechnik/mechanischer-schutz` |
+| L47 | `/motorradschluessel` |
+| L48 | `/roller-und-kleinstfahrzeuge` |
+| L51 | `/fahrradschluessel` |
+| L52 | `/autoschluessel/gehaeuse` |
+| L53 | `/autoschluessel/customizing` |
+| R03 | `/`, `/ratgeber`, `/ratgeber/zylinder-richtig-ausmessen` |
+| R05 | `/ratgeber`, `/ratgeber/schluesselcode-finden` |
+| R06 | `/ratgeber`, `/ratgeber/einbruchschutz-wo-anfangen` |
+| R07 | `/ratgeber`, `/ratgeber/schluessel-verloren-wohnung` |
+| R09 | `/tutorials`, `/tutorials/schluessel-richtig-fotografieren` |
+| R10 | `/tutorials`, `/autoschluessel/kopieren`, `/autoschluessel/nachmachen`, `/autoschluessel/schluesselbart-fraesen`, `/tutorials/autoschluessel-richtig-fotografieren` |
+| R13 | `/tutorials`, `/tutorials/schluessel-richtig-einschicken` |
+| R14 | `/tutorials` |
+| R15 | `/tutorials`, `/tutorials/not-und-gefahrenfunktion` |
+| R16 | `/tutorials`, `/tutorials/was-bedeutet-gleichschliessend` |

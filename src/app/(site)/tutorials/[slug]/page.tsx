@@ -7,6 +7,7 @@ import { areaByKey } from '@/lib/navigation';
 import { videosFreigegeben } from '@/lib/tutorials/freigabe';
 import { tutorialIndexierbar, tutorialPfad, videoDaten } from '@/lib/tutorials/tutorials';
 import { PageHeader } from '@/components/layout/page-header';
+import { TUTORIAL_BILD } from '@/lib/ratgeber-bilder';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { TutorialInhalt } from '@/components/tutorial/tutorial-inhalt';
 
@@ -51,7 +52,14 @@ export default async function TutorialPage(props: { params: Promise<{ slug: stri
   return (
     <>
       <SeitenDaten pfad={pfad} name={tutorial.title} beschreibung={tutorial.answer} crumbs={crumbs} {...(video ? { video } : {})} />
-      <PageHeader eyebrow={area ? `Tutorial · ${area.label}` : 'Tutorial'} title={tutorial.title} lead={tutorial.answer} crumbs={crumbs} />
+      {/* Kopf mit dem Vorschaubild des Tutorials, 16:9 im geteilten Kopf wie im Ratgeber (Dokument 09, Abschnitt 3.14; A-099) */}
+      <PageHeader
+        eyebrow={area ? `Tutorial · ${area.label}` : 'Tutorial'}
+        title={tutorial.title}
+        lead={tutorial.answer}
+        crumbs={crumbs}
+        bild={TUTORIAL_BILD[tutorial.slug] ? { bildId: TUTORIAL_BILD[tutorial.slug], ratio: '16/9' } : undefined}
+      />
       <TutorialInhalt
         tutorial={tutorial}
         ratgeber={guide ? { href: `/ratgeber/${guide.slug}`, label: guide.title } : null}

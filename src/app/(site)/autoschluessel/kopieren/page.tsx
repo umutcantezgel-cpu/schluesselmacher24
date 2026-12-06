@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { getBildstellen, getPageContent } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { SectionHeading } from '@/components/layout/section';
@@ -30,6 +31,8 @@ const KOPIE_HINT: InfoHint = {
     + 'Wegfahrsperre hat.',
   figure: {
     stelle: 'autoschluessel-kopieren-vergleich',
+    // Generiertes Bild L07 (Dokument 15), sobald es eingelesen ist; ein Foto der Stelle geht vor (A-099).
+    bildId: 'L07',
     motif: 'Vergleichsfoto: reiner Bartschlüssel neben vollständigem Funkschlüssel',
     ratio: '3/2',
   },
@@ -86,7 +89,7 @@ export default async function KopierenPage() {
             body:
               'Bei älteren Fahrzeugen ohne elektronische Wegfahrsperre ist die Kopie ein vollwertiger '
               + 'Schlüssel.',
-            hint: hinweisMitFoto(KOPIE_HINT, fotos),
+            hint: hinweisMitRegisterbild(hinweisMitFoto(KOPIE_HINT, fotos)),
           },
           {
             title: 'Der Schlüssel soll nur aufschließen',

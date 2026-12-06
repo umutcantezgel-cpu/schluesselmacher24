@@ -16,6 +16,7 @@ import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import { Konfigurator } from './konfigurator';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { hilfeAus } from '@/components/forms/hilfe-daten';
+import { formBilder } from './form-bilder';
 
 const ROUTE = 'gleichschliessende-zylinder/konfigurator';
 
@@ -77,6 +78,7 @@ export default async function CylinderConfiguratorPage() {
         <Konfigurator
           hilfe={hilfeAus(await getSettings())}
           catalog={catalog}
+          formBilder={formBilder()}
           systeme={systeme}
           tutorialHinweise={{
             messen:

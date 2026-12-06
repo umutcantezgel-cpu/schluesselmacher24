@@ -29,6 +29,7 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { BAUFORM_BILD } from '@/lib/konfigurator/bauform-bild';
 import { GLEICHSCHLIESSUNG_FAQ } from './faq';
 
 /** Telefon-Ausschnitt der Stiftzuhaltung (viewBox 480 × 270): Beschriftung „Trennlinie“, Gehäuse und alle fünf Stifte. */
@@ -58,13 +59,6 @@ const ORDER_EXAMPLE = [
   { position: 'Wohnungstür', form: 'Doppelzylinder', measure: '40 / 40' },
   { position: 'Kellertür', form: 'Doppelzylinder', measure: '55 / 30' },
 ];
-
-/** Bild je Bauform aus dem Bildregister (Schlüssel: `forms[].id`). Unbekannte Bauformen zeigen den Platzhalter. */
-const BAUFORM_BILD: Partial<Record<string, string>> = {
-  doppelzylinder: 'K19',
-  knaufzylinder: 'K20',
-  halbzylinder: 'K21',
-};
 
 export default async function CylinderOverviewPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)

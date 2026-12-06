@@ -42,6 +42,10 @@ A03a, A04a, A05a, A06a, F01a, F02a, K04a, K17a, L08a, L16a, L17a, L20a, L27a, DE
 K11a, L05a, L06a, L07a, L09a, L10a, L13a, L14a, L29a, L32a, L33a, L36a, L39a, L42a, L43a, L47a, L52a, L53a, R03a,
 R05a, R06a, R07a, L22a, L24a, L26a, L48a, L51a, R09a, R10a, R13a, R14a, R15a, R16a, R18a, H02a-M, H03a-M.
 
+**Erst nach Rückfrage:** L20, L27, DE-01 bis DE-08, DE-10, DE-T1, B03, H02 und H03 mobil sowie R18 haben im Code noch keine
+Bildstelle. Nach der Lieferung erscheinen sie nirgends von selbst (Gründe in `LUECKENANALYSE.md`). Wer Zeit sparen will,
+erzeugt zuerst alle anderen Aufträge.
+
 ## Namen der Lieferdateien
 
 Der Name sagt dem Eingangswerkzeug, welches Bild es ist. Er steht bei jedem Auftrag in der Kopfzeile.

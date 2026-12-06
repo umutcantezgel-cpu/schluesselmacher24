@@ -1,5 +1,5 @@
 import { bildAusRegister } from '@/bilder/register';
-import type { ImageSlot, InfoHint } from '@/lib/types';
+import type { ImageSlot, InfoHint, MediaImage } from '@/lib/types';
 
 /* ==========================================================================
    Registerbild an eine Bildstelle reichen (Paket F5b).
@@ -11,16 +11,25 @@ import type { ImageSlot, InfoHint } from '@/lib/types';
    (A-071, Livegang 14). Client-Bausteine importieren weiter nur `bildstelle.ts`.
    ========================================================================== */
 
-/** Die Bildstelle mit ihrem Registerbild, wenn sie kein Foto hat und eine bekannte `bildId` trägt. */
-export function mitRegisterbild(slot: ImageSlot): ImageSlot {
-  if (slot.bild?.url || !slot.bildId) return slot;
-  const eintrag = bildAusRegister(slot.bildId);
-  if (!eintrag) return slot;
+/**
+ * Adresse, Alt-Text und Maße eines Registerbilds als schlichte Daten, die der Server an eine Client-Komponente
+ * reicht (etwa die Formbilder im Konfigurator, A-099); `undefined`, wenn die ID nicht eingelesen ist.
+ */
+export function registerbildDaten(bildId: string): MediaImage | undefined {
+  const eintrag = bildAusRegister(bildId);
+  if (!eintrag) return undefined;
   // Next liefert beim statischen Import ein Objekt mit `src`; außerhalb von Next (Vitest) ist es der Pfad selbst.
   const datei: unknown = eintrag.datei;
   const url = typeof datei === 'string' ? datei : eintrag.datei.src;
-  if (!url) return slot;
-  return { ...slot, bild: { url, alt: eintrag.alt, width: eintrag.breite, height: eintrag.hoehe } };
+  if (!url) return undefined;
+  return { url, alt: eintrag.alt, width: eintrag.breite, height: eintrag.hoehe };
+}
+
+/** Die Bildstelle mit ihrem Registerbild, wenn sie kein Foto hat und eine bekannte `bildId` trägt. */
+export function mitRegisterbild(slot: ImageSlot): ImageSlot {
+  if (slot.bild?.url || !slot.bildId) return slot;
+  const bild = registerbildDaten(slot.bildId);
+  return bild ? { ...slot, bild } : slot;
 }
 
 /** Erklärung hinter dem Info-Symbol mit dem Registerbild ihrer Grafik (nach `hinweisMitFoto` aufrufen). */

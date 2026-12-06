@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { tutorials } from '@/lib/data/defaults/tutorials';
 import type { Tutorial } from '@/lib/types';
 
-import { TutorialInhalt } from './tutorial-inhalt';
+import { TutorialInhalt, funktionszeichnung } from './tutorial-inhalt';
 import { TRANSKRIPT_TITEL, VIDEO_HINWEIS_TEXT, VideoHinweis } from './video-hinweis';
 
 /* Tutorial-Seite, Teil A (FA-INHALT-01): vollständig ohne Video; mit Video nur ein ruhiger Hinweis, der nichts
@@ -78,5 +78,49 @@ describe('VideoHinweis', () => {
       expect(ohne).not.toContain('<details');
       expect(ohne).not.toContain(TRANSKRIPT_TITEL);
     }
+  });
+});
+
+/* A-099: Schemata und Messhilfen bleiben Funktionszeichnungen (A-092-41; Dokument 09, Abschnitt 3.14). Beispielfotos
+ * zeigen ohne Foto den ruhigen Platzhalter, denn sie sind Sache des Inhabers (G-45). */
+describe('Bilder der Tutorial-Schritte', () => {
+  it('erkennt Schließpläne und Maß A/B als Funktionszeichnung', () => {
+    expect(funktionszeichnung({ motif: 'Schemazeichnung Hauptschlüsselanlage', ratio: '4/3' })?.visual)
+      .toEqual({ generator: 'schliessplan', params: { system: 'haupt' } });
+    expect(funktionszeichnung({ motif: 'Schemazeichnung Generalhauptschlüsselanlage', ratio: '4/3' })?.visual?.params)
+      .toEqual({ system: 'generalhaupt' });
+    expect(
+      funktionszeichnung({ motif: 'Schließplan einer Gleichschließung: mehrere Türen, ein gemeinsamer Schlüssel', ratio: '3/2' })
+        ?.visual?.params,
+    ).toEqual({ system: 'gleichschliessung' });
+    expect(funktionszeichnung({ motif: 'Messzeichnung Profilzylinder mit Maß A und Maß B', ratio: '16/9' })?.visual?.generator)
+      .toBe('zylinder-mass');
+  });
+
+  it('lässt Beispielfotos und Stellen mit Foto ohne Zeichnung', () => {
+    expect(funktionszeichnung({ motif: 'Beispielfoto: Schlüssel flach von oben, Kopf und Bart vollständig im Bild', ratio: '4/3' }))
+      .toBeNull();
+    expect(funktionszeichnung({ motif: 'Beispielfoto: Autoschlüssel von hinten mit lesbarer Kennzeichnung', ratio: '16/9' }))
+      .toBeNull();
+    expect(
+      funktionszeichnung({ motif: 'Schemazeichnung Hauptschlüsselanlage', ratio: '4/3', bild: { url: '/api/medien/file/hs.jpg', alt: 'Plan' } }),
+    ).toBeNull();
+  });
+
+  it('zeichnet in jedem Tutorial jede Schemazeichnung und keinen leeren Rahmen an ihrer Stelle', () => {
+    for (const id of ['was-bedeutet-gleichschliessend', 'hs-und-ghs', 'profilzylinder-messen']) {
+      const tutorial = start.find((t) => t.id === id)!;
+      const html = renderToStaticMarkup(<TutorialInhalt tutorial={tutorial} ratgeber={null} videosFrei={false} />);
+      const schemata = tutorial.steps.filter((schritt) => schritt.image && funktionszeichnung(schritt.image)).length;
+      expect(schemata, id).toBeGreaterThan(0);
+      expect((html.match(/<svg[^>]*role="img"/g) ?? []).length, id).toBeGreaterThanOrEqual(schemata);
+      expect(html, id).not.toMatch(/<div aria-hidden="true" class="[^"]*ring-border/);
+    }
+  });
+
+  it('zeigt die Beispielfotos zum Fotografieren weiter als ruhigen Platzhalter', () => {
+    const html = renderToStaticMarkup(<TutorialInhalt tutorial={fotografieren} ratgeber={null} videosFrei={false} />);
+    const fotos = fotografieren.steps.filter((schritt) => schritt.image).length;
+    expect((html.match(/<div aria-hidden="true" class="[^"]*ring-border/g) ?? []).length).toBe(fotos);
   });
 });

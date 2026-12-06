@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -10,6 +11,7 @@ import type {
   CylinderLineItem,
   CylinderManufacturer,
   InfoHint,
+  MediaImage,
   SummarySection,
 } from '@/lib/types';
 import {
@@ -267,11 +269,14 @@ function positionTotalCents(catalog: CylinderCatalog, item: CylinderLineItem, ma
 
 export function Konfigurator({
   catalog,
+  formBilder,
   hilfe,
   systeme = KEINE_SYSTEME,
   tutorialHinweise,
 }: {
   catalog: CylinderCatalog;
+  /** Formbild je Bauform (`forms[].id`), vom Server aus dem Register gelöst (`form-bilder.ts`, A-099). */
+  formBilder?: Readonly<Partial<Record<string, MediaImage>>>;
   hilfe?: HilfeKontakt;
   /** Systeme der Stammliste für Sperrschließungen (FA-SHOP-04B); wählbar, solange der Katalog keine Hersteller anbietet. */
   systeme?: HerstellerSystem[];
@@ -827,6 +832,7 @@ export function Konfigurator({
               <PositionCard
                 key={item.uid}
                 catalog={catalog}
+                formBilder={formBilder}
                 hersteller={hersteller}
                 item={item}
                 index={index}
@@ -1184,6 +1190,7 @@ export function Konfigurator({
 
 interface PositionCardProps {
   catalog: CylinderCatalog;
+  formBilder?: Readonly<Partial<Record<string, MediaImage>>>;
   /** Gewählter Hersteller: begrenzt die Bauformen und trägt seinen Aufpreis bei. */
   hersteller?: CylinderManufacturer;
   item: CylinderLineItem;
@@ -1197,6 +1204,7 @@ interface PositionCardProps {
 
 function PositionCard({
   catalog,
+  formBilder,
   hersteller,
   item,
   index,
@@ -1263,6 +1271,8 @@ function PositionCard({
                 title={option.label}
                 description={option.description}
                 info={option.info}
+                bild={formBilder?.[option.id] ? <FormSymbolbild bild={formBilder[option.id]!} /> : undefined}
+                bildLage="oben"
                 meta={
                   option.priceUnconfirmed || hersteller?.priceUnconfirmed
                     ? PREIS_AUF_ANFRAGE
@@ -1433,5 +1443,25 @@ function PositionCard({
         </div>
       </CardBody>
     </Card>
+  );
+}
+
+/**
+ * Formbild in der Auswahlkarte der Bauform (K19 bis K21). Kaufweg: Unter dem Produktbild steht „Symbolbild“
+ * (Fusionslauf, LG14-1). Die Karte nennt die Bauform im Titel, darum ist das Bild für Screenreader ausgeblendet.
+ */
+function FormSymbolbild({ bild }: { bild: MediaImage }) {
+  return (
+    <span aria-hidden="true" className="block">
+      <Image
+        src={bild.url}
+        alt=""
+        width={bild.width ?? 1200}
+        height={bild.height ?? 900}
+        sizes="96px"
+        className="aspect-[4/3] w-full object-contain mix-blend-multiply"
+      />
+      <span className="mt-1 block text-caption text-foreground-muted">Symbolbild</span>
+    </span>
   );
 }

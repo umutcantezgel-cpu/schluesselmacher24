@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatDuration } from '@/lib/format';
@@ -31,6 +32,8 @@ const KEYLESS_HINT: InfoHint = {
     + 'hat, sehen wir an Ihren Schlüsselfotos und den Fahrzeugdaten.',
   figure: {
     stelle: 'autoschluessel-smart-key-notschluessel',
+    // Generiertes Bild L13 (Dokument 15), sobald es eingelesen ist; ein Foto der Stelle geht vor (A-099).
+    bildId: 'L13',
     motif: 'Produktfoto: Smart Key mit herausgezogenem mechanischem Notschlüssel',
     ratio: '3/2',
   },
@@ -100,7 +103,7 @@ export default async function SmartKeyPage() {
               'Solange ein Schlüssel funktioniert, ist das der am besten planbare Fall. Nach einem '
               + 'Fahrzeugkauf mit nur einem Schlüssel lohnt sich das besonders. Ersatz ist hier '
               + 'aufwendiger als bei mechanischen Schlüsseln.',
-            hint: hinweisMitFoto(KEYLESS_HINT, fotos),
+            hint: hinweisMitRegisterbild(hinweisMitFoto(KEYLESS_HINT, fotos)),
           },
           {
             title: 'Ein Smart Key ist verloren gegangen',

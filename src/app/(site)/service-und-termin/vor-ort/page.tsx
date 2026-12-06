@@ -91,6 +91,17 @@ export default async function VorOrtPage() {
   const [settings, alleGebiete, fotos] = await Promise.all([getSettings(), getCities(), getBildstellen()]);
   // Wie /standorte: Gebiete mit Platzhaltern versprächen Leistungen, die nicht belegt sind (Erg. Leitfaden §5).
   const cities = alleGebiete.filter(stadtIndexierbar);
+  // Foto der Stelle aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto zeigt der Rahmen B04 (A-099).
+  const montageFoto = fotoDerStelle(mitFoto(
+    {
+      stelle: 'vor-ort-montage',
+      motif: 'Montagesituation: Zylindertausch an einer Wohnungstür',
+      ratio: '4/3',
+      note: 'Echtes Foto aus einem abgeschlossenen Auftrag, Persönlichkeitsrechte beachten.',
+      visual: { generator: 'tuer-schutz', params: { fokus: 'zylinder' } },
+    },
+    fotos,
+  ));
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
@@ -173,19 +184,12 @@ export default async function VorOrtPage() {
           </div>
 
           <div className="lg:col-span-5">
-            {/* Fachzeichnung nach Motiv; der Ausschnitt hält die Legende unter 640 px lesbar (KERN 1.8) */}
+            {/* Foto der Stelle `vor-ort-montage` (4:3); bis dahin das Band B04 aus dem Register in 16:9
+                (Dokument 12, Nr. 24: „Kopf L29 · Band B04“; A-099). */}
             <Bildrahmen
-              foto={fotoDerStelle(mitFoto(
-                {
-                  stelle: 'vor-ort-montage',
-                  motif: 'Montagesituation: Zylindertausch an einer Wohnungstür',
-                  ratio: '4/3',
-                  note: 'Echtes Foto aus einem abgeschlossenen Auftrag, Persönlichkeitsrechte beachten.',
-                  visual: { generator: 'tuer-schutz', params: { fokus: 'zylinder' } },
-                },
-                fotos,
-              ))}
-              ratio="4/3"
+              foto={montageFoto}
+              bildId="B04"
+              ratio={montageFoto ? '4/3' : '16/9'}
               sizes="(min-width: 1024px) 503px, 100vw"
             />
 
