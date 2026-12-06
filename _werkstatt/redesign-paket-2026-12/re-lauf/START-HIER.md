@@ -28,12 +28,12 @@ Der Inhaber will SM24 noch näher an sicher24.de (Leitbild) und graefe24.de (Sho
 
 ## Nächste Schritte (eine Möglichkeit wählen)
 
-1. **Direkt starten:** die Gebrauchsanleitung am Ende von `../fusion/CODE-REVERSE-ENGINEERING.md` befolgen. Der Lauf funktioniert auch ohne die offenen Befunde; Lücken fängt er über Denkprotokoll, NEBEL.md und MENSCHEN.md ab.
-2. **Vorher nachschärfen** (etwa 30 Minuten, ohne neue Prüfrunde):
+1. **Empfohlen: vorher nachschärfen** (etwa 30 Minuten, ohne neue Prüfrunde). Zuerst die drei Blocker, vor allem RE-B01: Ohne diesen Fix kann ein unfertiger Umbau über ARBEITSBRANCH live gehen.
    - `BEFUNDE.md` lesen;
    - die Befunde der Schwere „blocker“ und „wichtig“ direkt im Block von `../fusion/CODE-REVERSE-ENGINEERING.md` einarbeiten, Format beibehalten, keine verschachtelten Codeblöcke, letzte Zeile des Blocks bleibt „ENDE DES RE-AUFTRAGS“;
    - Commit „DOKU: RE-Prompt nachgeschärft“, Push nach den Regeln des LEITSTANDS;
-   - danach weiter wie in Schritt 1.
+   - danach starten wie in Schritt 2.
+2. **Starten:** die Gebrauchsanleitung am Ende von `../fusion/CODE-REVERSE-ENGINEERING.md` befolgen. Ohne die Blocker-Fixes geht das nur, wenn der Nutzer bis zum Ende des Laufs keinen Livegang anweist.
 
 ## Regeln für diese Übergabe
 
