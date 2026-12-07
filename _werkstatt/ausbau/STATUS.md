@@ -166,3 +166,13 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe
   - Sichtprüfung: 66 Aufrufe mit Beispielen, 48 live; alle 49 Ziele des Suchindex erreichbar
   - Offen: echte Angebote, Fotos, Lieferzeiten und Freigaben des Inhabers (A-110, „Offen beim Inhaber“); live gibt es nichts zu kaufen, bis echte Angebote gepflegt sind
   - Nächster Schritt: Rückmeldung des Nutzers; Push auf main nur auf neue Anweisung
+- 2026-12-07 09:34 · Sitzung 5e517e4d · Livegang 18 (A-111)
+  - Fertig:
+    - Auf Anweisung „Live stellen alles“ Fast-Forward main b231b0e..6925b1b um 07:31: Shop-Umbau (A-110) und Runde 3 der Bildaufträge (A-109); Build 208 von 208 Seiten, Produktion seit 07:34
+    - Öffentlich geprüft, nur lesend: 154 von 154 Seiten der Sitemap und 7 Zusatzseiten mit 200, Fehlerseite 404, noindex in Kopf und Meta, Satz im Fuß, 89 Bildadressen als AVIF, 185 Linkziele, Suchindex mit 49 Zielen, alle 60 Beispiele mit 404
+    - Beträge gegen den Vorgänger: neu nur „ab 19,90 €“ auf / und /shop, lokal und live gleich
+    - Browser 34 Seiten bei 1440 und 390 px ohne Fehler; Kaufweg bis /kasse ohne Absenden; Schublade, Menü und sichtbarer Fokus per Tastatur
+    - Gegenprüfung mit Jury: kein Mangel durch den Livegang; Bestandsbefunde und ein Wortlaut für den Inhaber in A-111
+    - Vercel ohne Laufzeitfehler
+  - Offen: Freigaben des Inhabers (A-110, MA-68 Punkt 4, Wortlaut „Bestellung bald möglich“ auf / und /shop), kleines Folgepaket aus der Bestandsliste in A-111 nur auf Anweisung, MA-72 bis MA-74
+  - Nächster Schritt: Rückmeldung des Nutzers; Push auf main nur auf neue Anweisung

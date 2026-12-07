@@ -961,3 +961,79 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Start von Bestellung und Online-Zahlung; Autoschlüssel als Ware (FA-SHOP-06);
   - Freigabe der Ab-Preise auf `/shop` und der Startseite und des neuen Platzes von „Direkt bestellen“;
   - Bestätigung der Auslegung, welche Muster übernommen werden und welche nicht.
+
+## A-111 · Livegang 18: Shop-Umbau auf main, öffentlich geprüft (2026-12-07 07:30, Nutzer)
+- Der Nutzer schrieb am 07.12. um 07:30 „Live stellen alles“. Damit sind G2 und G3 für genau diesen Schritt aufgehoben (wie A-093, A-095, A-101, A-106 und A-108).
+- Umfang: der Arbeitsbranch seit main b231b0e, 13 Commits bis 6925b1b:
+  - SHOP-1 (fbc7b04) und SHOP-2 (b963ecf) mit dem Shop-Umbau (A-110);
+  - BP-JSON-3 (16f89fa, f7185bc) mit Runde 3 der Bildaufträge (A-109);
+  - der Bericht zu Livegang 17 (4bcecd7) und acht Herzschläge.
+- Nicht enthalten, weil der Inhaber freigeben muss und Voraussetzungen fehlen (wie A-093): Schaufenster aus (Bestellungen und Zahlungen), Suchmaschinen, Stripe live, Postfach (B1). Die echte Produktion mit Datenbank ist MA-23. Live gibt es weiter nichts zu kaufen, und Formulare speichern nichts. Alle Codelinien und Standardartikel sind Beispiele und öffentlich ausgeblendet.
+- Vor dem Push geprüft (07:30):
+  - main b231b0e ist Vorfahr von 6925b1b, also Fast-Forward.
+  - Der Unterschied umfasst 319 Dateien, davon 227 Bildaufträge unter `_werkstatt/redesign-paket-2026-12/gemini-json`. Er berührt keine gesperrten Pfade (Bildeingang, Aufklärung, Arbeitsstand, Daten, .env, Schlüssel).
+  - In den hinzugefügten Zeilen stehen keine Geheimnisse, Modellkennungen oder persönlichen Angaben, und kein neuer Zugriff auf Umgebungsvariablen. Die Bildaufträge verweisen mit Rohadressen auf das öffentliche Repository selbst, wie schon das Redesign-Paket.
+  - Keine Migration, kein Schema, keine Änderung an package.json, Lockfile, next.config, vercel.json oder Proxy.
+  - Die Prüfungen liefen grün am 07.12. um 04:33 auf b963ecf (A-110: tsc, ESLint, Unit 6982, DB 234, Build). 6925b1b ändert gegenüber b963ecf nur HERZSCHLAG.md.
+- Fast-Forward main b231b0e..6925b1b um 07:31:14. Der Build bei Vercel lief grün durch, mit 208 von 208 Seiten; vorher waren es 207, neu ist `/suche/index-daten`. Die Produktion liefert seit 07:34:49 aus.
+- Öffentlich geprüft, nur lesend, höchstens ein Abruf je Sekunde, Browser mit Attrappen (G5):
+  - HTTP wie bei LG17:
+    - robots.txt ist unverändert. 154 von 154 Seiten der Sitemap und 7 Zusatzseiten antworten mit 200, die Fehlerseite mit 404.
+    - Jede Seite hat noindex im X-Robots-Tag und im Meta-Tag, den Satz zu KI-Symbolbildern und das Startskript. Es gibt keine Spur von R18.
+    - Die fünf Nebendomains leiten mit 308 auf www.
+    - 89 von 89 Bildadressen antworten mit 200 als AVIF (größtes 76 KB).
+    - 185 Linkziele aus 94 Seiten antworten alle mit 200.
+  - Der Suchindex `/suche/index-daten` antwortet mit 200, JSON und noindex. Er hat 62 Einträge (42 Leistungen, 12 Kategorien, 8 Ratgeber) mit 49 Zielen. Alle Ziele sind erreichbar, Beispiele fehlen, und der Index passt zu `/shop` und den leeren Kategorieseiten.
+  - Abgleich mit der Grundlinie von LG17:
+    - Die Register-IDs je Seite unterscheiden sich nur auf `/` und `/shop`, wie A-110 es vorsieht: die Formbilder K19 und K20, auf `/shop` dazu K07. Insgesamt sind es dieselben 93 IDs.
+    - Das HTML jeder Seite wächst um rund 5 KB: Shop-Knopf im Kopf und Daten des Shop-Blocks im Menü (E1-09). Auf `/` kommen rund 20 KB für „Direkt bestellen“ dazu.
+    - Der Browserlauf von LG17 (19 Seiten) ergibt dasselbe Bild.
+    - Der Zähler „entfernte Bilder“ im Prüfskript folgt noch der Regel aus MA-71 und zählt auf sechs Seiten L03, L04 und R04. Diese Bilder sind seit F5c und F5d wieder belegt; die Regel ist veraltet.
+  - Beträge auf 161 Pfaden, mit b231b0e und 6925b1b lokal mit gleichen Daten gebaut: vorher 856, jetzt 858, live 858.
+    - Neu ist nur „ab 19,90 €“ von BKS PZ 88 (Preisliste A-085) auf `/` und `/shop`.
+    - Lokal und live stimmen Betrag für Betrag überein.
+    - Die Ab-Preise an diesen beiden Stellen stehen in A-110 noch unter „Offen beim Inhaber“.
+  - Alle 60 Beispiel-Codelinien und -Artikel antworten beim Direktaufruf mit 404.
+  - Browser: 34 Seiten bei 1440 und 390 px laufen ohne Konsolenfehler (außer dem gewollten 404 der Fehlerseite), ohne Fehlanfragen und ohne Überlauf. Bilder mit spätem Laden erscheinen beim Scrollen.
+  - Shop-Abläufe bei 1440, 390 und 360 px:
+    - Die Suche im Kopf schlägt zu „C214“ den Code-Weg vor und zu „Schlüssel“ 8 Einträge mit 34 Treffern.
+    - Die leere Schublade hat Fokusfalle, Escape und Fokusrückgabe. So zeigt es die Nachmessung der Jury; die Erstmessung bei 360 px lag vor dem Animationsbild.
+    - Auf `/shop` haben alle 40 Tastaturhalte einen sichtbaren Fokus.
+  - Kaufweg bis zur Kasse, ohne Absenden:
+    - BKS PZ 88 Einzelschließung zusammengestellt und in den Warenkorb gelegt. Die Schublade öffnet sich nicht von selbst.
+    - Geöffnet zeigt sie die Anzahl im Titel, „Neu“ (nach 7 s weg), die Position, die Zwischensumme und den Pflichtzusatz.
+    - Warenkorb: 29,90 € plus Versand 7,95 € = 37,85 €, darin 6,04 € USt.
+    - `/kasse` lädt; abgeschickt wurde nichts.
+  - Sichtbarer Fokus per Bildvergleich:
+    - Jeder Halt im Bild auf `/` und `/shop` und in der Schublade zeigt einen Ring.
+    - Der Notdienst-Link der Topbar ragt am Desktop 4 px über den oberen Rand. Sein Ring ist an drei Seiten sichtbar, wie vorher.
+  - Server-Aktion beim Laden:
+    - Die fünf geprüften Formularseiten rufen beim Laden `formularStarten` auf (signierter Startzeitpunkt für den Bot-Schutz). Die Aktion schreibt nichts und ist seit 6b15c5b unverändert.
+    - Die Attrappe kennt nur die lokalen Kennungen und hat den Aufruf deshalb abgefangen: Lokal heißt die Aktion 00773133…, live 00364cee…. Zugeordnet wurde sie über das Skriptpaket der Produktion.
+  - Vercel meldet seit dem Livegang weder Laufzeitfehler noch Logzeilen. Gegenprobe: Dieselbe Abfrage über drei Tage liefert Zeilen älterer Deployments.
+- Befunde mit Jury (Gegenprüfung, Urteil nach Rohdaten). Die Gruppe Schublade und Vercel haben zwei Jurys unabhängig voneinander beurteilt, mit gleichem Ergebnis.
+  - Kein Mangel:
+    - S1 und S2 waren Messfehler der ersten Skripte, denn Playwright hält die geschlossene Schublade für sichtbar.
+    - S3: Die Schublade füllt mobil die volle Breite, wie E1-08 es vorsieht.
+    - V-02: Node 22.x ist festgelegt; nur die ungenutzte Projekteinstellung nennt 24.x. Die Wartung von Node 22 endet laut öffentlichem Zeitplan Ende April 2027. Den Wechsel auf 24 rechtzeitig per Denkprotokoll planen (G7).
+    - V-03: die neue statische Route nach A-110.
+    - V-04: Der oberste Commit ist ein Herzschlag, wie in LG16.
+    - Am Desktop hat das Menü keinen Shop-Block. So legt es E1-09 fest: Knopf „Shop“ im Kopf ab 768 px, Block nur im schmalen Menü.
+    - Für Zylindersysteme zeigt die Schublade kein Foto (im Browserlauf kein Bild). Laut Code steht dort eine Fach-Glyphe, wie E1-08 es vorsieht.
+  - Darstellung (Jury mit Nachmessung in Produktion und in beiden Bauten):
+    - LG18-01: Auf `/abus-magtec` steht im Kopf „Zylinder: ab 39,90 €“, darunter „Preise in Abstimmung, Bestellung bald möglich.“ Das ist das Soll aus B28-MAGTEC-01 und Bestand seit 9fbe4db (live seit LG10). Bei 1440 × 900 beginnen Hinweis und Pflichtzusatz 5 px unter der Bildschirmkante; ob sie mit dem Betrag zusammen sichtbar sein sollen, gehört zur Rechtsprüfung. Offen bleibt die Freigabe der 25 Magtec-Beträge (MA-68, Punkt 4).
+    - LG18-06: Brotkrumen brechen mobil um, der Trenner steht dann am Zeilenanfang. 07-KOMPONENTEN § 23 erlaubt das. Bestand, pixelgleich mit b231b0e.
+    - LG18-07: „Direkt bestellen“ auf `/shop` hat bei 1440 px vier Spalten und drei Kacheln. Das ist neu und so festgelegt (E1-11; R4 verbietet leere Platzhalterkarten).
+    - LG18-08: Zwei Suchfelder auf `/suche` (Kopf und Seite) sind Bestand seit F2. Neu sind das Typ-Label „Kategorie“ und die Produkte an erster Stelle (A-110 P8, E1-10). Das Label stimmt, weil der Index im Schaufenster keine Artikel hat.
+    - LG18-S4: `/suche?q=C214` meldet „keine Seite gefunden“. Das ist Bestand und erfüllt das Soll: Der Leerzustand bietet Anrufen und Kontakt, der Code-Vorschlag steht in den Vorschlägen des Suchfelds. Neu ist nur der Link „Anrufen“.
+  - Neu mit LG18, Wortlaut zur Prüfung beim Inhaber (R10): „Preise in Abstimmung, Bestellung bald möglich“ steht jetzt auch an der Magtec-Kachel auf `/shop` und auf der Startseite. Der Wortlaut kommt aus B28-MAGTEC-01; A-059 meidet „bald“ als Zusage.
+  - Bestand, nicht mit dem Livegang entstanden; Kandidaten für ein kleines Folgepaket:
+    - `/kasse` zeigt im Schaufenster „Zahlungspflichtig bestellen“ ohne vorherigen Hinweis. Dass nichts gesendet wird, erfährt man erst nach dem Absenden.
+    - Menü: Beim Öffnen springt der Fokus nicht ins Panel; am Desktop landen die ersten Tabs auf Kopfelementen hinter dem Panel (WCAG 2.4.11).
+    - Bei offenem Menü und offener Schublade ist der Hintergrund nicht inert; es gibt nur eine Fokusfalle mit aria-modal. Diese Falle hat eine Lücke: Nach einem Klick auf eine freie Stelle im Panel liegt der Fokus auf BODY. Shift+Tab führt dann auf verdeckte Elemente, mobil auf „Anrufen“ in der Aktionsleiste, am Desktop auf „Bewegung“. Abhilfe: den übrigen Inhalt inert setzen.
+    - Der Platzhalter der Suche ist mobil abgeschnitten. Vorher war es ebenso, mit einem längeren Text.
+    - Bei 768 px ist das Suchfeld im Kopf wegen des Shop-Knopfs schmaler, 190 statt 246 px.
+    - Leerzustand der Codeliste: „Code anfragen“ übernimmt den Code aus der Adresse nicht, obwohl die Anfrage ihn vorbelegen kann.
+    - Suche: Das Feld der Ergebnisseite übernimmt den Suchbegriff nicht. Erkennt die Suche einen Schlüsselcode, könnte die Ergebnisseite den Code-Vorschlag zeigen (zu S4). Doppelte Treffer mit gleichem Titel und Ziel: „Schlüssel nach Code“ als Kategorie und als Leistung, „Customizing und Modifikation“ zweimal.
+- Offen aus A-110 und weiter gültig: Sobald es echte Artikel gibt oder das Schaufenster endet, `/suche/index-daten` abrufen und mit den Daten vergleichen. Ob `revalidatePath` die statische Route erneuert, ist nicht belegt.
+- Rückfall: Die Produktion aus b231b0e bleibt bei Vercel als Rollback-Kandidat; zurückgerollt wird nur auf Anweisung. Jeder weitere Push auf main braucht eine neue Anweisung.
