@@ -42,7 +42,7 @@ ROH = ("https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/r
        "/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/")
 PRAEFIX = "Generate exactly one image that follows this JSON specification precisely: "
 STAND = "7.12.2026"
-FASSUNG = 1
+FASSUNG = 2
 
 # Gemini kennt beim Seitenverhältnis 1:1, 9:16, 3:4, 4:3 und 16:9 (wie Runde 3).
 REGLER = {"1:1": "1:1", "4:3": "4:3", "3:2": "4:3", "16:9": "16:9", "21:9": "16:9", "9:16": "9:16", "3:4": "3:4"}
@@ -70,8 +70,8 @@ LICHT = {
     "F": ("The light is large and soft, coming from above and from both sides: long, smooth reflections flow along the "
           "body and reveal its shape, paint and glass show deep, clean highlights, and the soft floor shadow lies "
           "directly under the vehicle and fades out smoothly into the pure white."),
-    "H": ("Cool blue-hour skylight gives soft, low ambient light; the single warm light source of about 2700 K described "
-          "in the scene falls off quickly with distance, grazes the nearby surfaces and reveals their texture; "
+    "H": ("Cool blue-hour skylight gives soft, low ambient light; the single warm light source of about 2700 K falls "
+          "off quickly with distance from its source, grazes the surfaces close to it and reveals their texture; "
           "everything outside its reach stays in deep, cool shadow, and no light or highlight reaches the empty area "
           "reserved for text."),
 }
@@ -93,8 +93,8 @@ ECHT = {
           "clean, without grain, vignette or gradient."),
     "H": ("This must look like a real long-exposure architectural photograph, not like a 3D visualisation: true "
           "verticals; natural luminance noise only in the deepest shadows; real materials with subtle weathering where "
-          "the light falls; light sources without glow, halos or starbursts; no HDR look, nothing over-smoothed or too "
-          "perfect."),
+          "the light falls; light sources stay crisp, without a hazy glow around them, halos or starbursts; no HDR "
+          "look, nothing over-smoothed or too perfect."),
     "T": ("This must look like a real photograph of a real wall: the grain is irregular and natural and never repeats as "
           "a pattern; nothing looks generated, smoothed or tiled."),
 }
@@ -163,6 +163,10 @@ DATEN: dict[str, dict] = {
     "DE-H1": {
         "pruefen": "Schlüssel mit glatter Rückseite oben, keine Tasten; Auto ohne Marke; linke 55–60 % leer und dunkel",
         "foto": [FOTO_H, "Deep focus from the keys on the pillar in the foreground to the wheel of the car behind them."],
+        "licht": ["The single warm light comes from outside the right edge of the frame, low, at about the height of "
+                  "the pillar top, and its source is never visible; it grazes the top of the pillar and the two keys "
+                  "and reaches the rear wheel, while the window line, the roof and the rear end of the car stay in "
+                  "deep shadow."],
         "masse": ["The stone pillar is about 1 m high and 40 cm wide; each key is a small hand-held object about 6 to "
                   "10 cm long lying flat on top of the pillar; the rear wheel of the car is about 65 cm in diameter."],
         "oberflaeche": [SCHALE_RUECKEN, BART, "The smart key fob is smooth black plastic with a soft satin sheen.",
@@ -172,10 +176,11 @@ DATEN: dict[str, dict] = {
                         "sidewall."],
     },
     "A04a": {
-        "pruefen": "genau vier gleiche Hausschlüssel am flach liegenden Ring; Zeichnung wie die übrigen Aufgaben-Kacheln",
+        "pruefen": ("genau vier Hausschlüssel gleicher Form mit sichtbar verschiedenen Einschnitten am flach liegenden "
+                    "Ring; Zeichnung wie die übrigen Aufgaben-Kacheln"),
         "masse": ["The architectural model is a small desk model about 20 cm tall; each house key is about 6 cm long, "
-                  "so the keys in front reach about a third of the height of the model; the split ring is about 3 cm "
-                  "across."],
+                  "about a third of the height of the model; the split ring is about 3 cm across, and the ring and the "
+                  "keys lie flat on the paper in front of the model."],
     },
     "F01a": {
         "pruefen": "Auto erinnert an keine Marke; Front ohne Grill-Logo, Kennzeichenfeld leer; weicher Bodenschatten",
@@ -214,7 +219,7 @@ DATEN: dict[str, dict] = {
     },
     "L08a": {
         "pruefen": "beide Bärte mit gleicher Spur; links abgenutzt, rechts neu; Tasten leer",
-        "foto": ["Close-up photograph: full-frame camera, 85 mm lens at f/5.6, ISO 200, about 50 cm from the keys, "
+        "foto": ["Close-up photograph: full-frame camera, 85 mm lens at f/11, ISO 200, about 1 m from the keys, "
                  "viewpoint as described in the scene.",
                  "Focus on the two key blades, which lie in the same plane, so both cut patterns are equally sharp; the "
                  "workbench and the room behind them fall gradually out of focus."],
@@ -238,8 +243,8 @@ DATEN: dict[str, dict] = {
     },
     "L52a": {
         "pruefen": "beide Schlüssel gleiches Modell und gleiche Spur; links abgenutzt, rechts neues Gehäuse",
-        "foto": ["Close-up photograph: full-frame camera, 85 mm lens at f/5.6, ISO 200, seen from above at about forty "
-                 "degrees as described.",
+        "foto": ["Close-up photograph: full-frame camera, 85 mm lens at f/11, ISO 200, about 1 m from the keys, seen from "
+                 "above at about forty degrees as described.",
                  "Focus on both keys, which lie in the same plane, so both shells and blades are equally sharp; the "
                  "workbench edge and the plant behind fall gradually out of focus."],
         "masse": [FLIPKEY],
@@ -266,9 +271,11 @@ DATEN: dict[str, dict] = {
                         EICHE],
     },
     "R10a": {
-        "pruefen": "Handy waagerecht über dem Schlüssel, Bildschirm zeigt nur den Schlüssel, kein Text; eine Hand",
-        "foto": ["Photograph: full-frame camera, 50 mm lens at f/8, ISO 200, seen from slightly behind and above the "
-                 "phone as described.",
+        "pruefen": ("Handy waagerecht über dem Schlüssel, Schlüssel auf dem Papier sichtbar, Bildschirm zeigt nur den "
+                    "Schlüssel, kein Text; eine Hand"),
+        "foto": ["Photograph: full-frame camera, 50 mm lens at f/8, ISO 200, about 70 cm from the phone, seen from "
+                 "behind and above it, looking down at about 45 degrees, so that in the picture the key on the paper "
+                 "shows just below the near edge of the phone and is not hidden by it.",
                  "At f/8 both the phone screen and the key below it are sharp, while the room behind falls out of "
                  "focus."],
         "masse": ["The smartphone is about 15 cm long and 7 cm wide; the flip key is about 10 cm long with its blade "
@@ -385,6 +392,10 @@ DATEN: dict[str, dict] = {
     },
     "DE-H1-mobil": {
         "pruefen": LAGE + "; Schlüssel mit glatter Rückseite oben; Auto ohne Marke",
+        "licht": ["The single warm light comes from outside the right edge of the frame, low, at about the height of "
+                  "the pillar top, and its source is never visible; it grazes the top of the pillar and the two keys "
+                  "and reaches the rear wheel, while the back wall and the roof of the carport above stay dark and "
+                  "unlit."],
         "foto": [FOTO_H, FOTO_H_MOBIL],
         "masse": ["The stone pillar is about 1 m high and 40 cm wide; each key is a small hand-held object about 6 to "
                   "10 cm long lying flat on top of the pillar; the rear wheel of the car is about 65 cm in diameter."],
@@ -412,6 +423,9 @@ DATEN: dict[str, dict] = {
     },
     "DE-H4-mobil": {
         "pruefen": LAGE + "; Leser ohne Bildschirm, Text oder Logo",
+        "licht": ["Here the single warm light source is only the small status light on the reader: a tiny warm point "
+                  "that faintly lights just the face of the reader around it, while the glass door and the facade "
+                  "receive only the cool blue-hour light."],
         "foto": [FOTO_H, FOTO_H_MOBIL],
         "masse": ["The glass entrance door is about 2.1 m high; the wall reader is about 15 cm high and 8 cm wide, "
                   "mounted beside the door at about 1.05 m."],
@@ -480,12 +494,17 @@ DATEN: dict[str, dict] = {
     "DE-05": {"pruefen": "Karte ohne Zeichen; Schlüssel und passender Zylinder; Zeichnung",
               "masse": ["The plastic card has the size of a bank card, about 8.6 by 5.4 cm; the house key is about 6 cm "
                         "long; the profile cylinder about 7 cm."]},
-    "DE-06": {"pruefen": "Zylinder in Seitenansicht, Maßlinien ohne Zahlen; Zeichnung",
-              "masse": ["The profile cylinder is about 7 cm long and 1.7 cm wide, with the cam in the middle."]},
+    "DE-06": {"pruefen": "Zylinder liegend, Längsseite quer im Bild (leichte Schrägsicht von oben links wie bei allen "
+                         "Zeichnungen ist richtig), Maßlinien ohne Zahlen; Zeichnung",
+              "masse": ["The profile cylinder is about 7 cm long and 1.7 cm wide, with the cam in the middle; it lies with "
+                        "its long side across the frame, so that the dimension lines run parallel to it, from the cam to "
+                        "each end face."]},
     "DE-07": {"pruefen": "leerer Drahtkorb mit zwei Henkeln; Zeichnung",
               "masse": ["The wire shopping basket is about 35 cm wide and 20 cm high."]},
     "DE-08": {"pruefen": "Lupe über einem Hausschlüssel, darunter leicht vergrößert; Zeichnung",
-              "masse": ["The lens of the magnifying glass is about 7 cm across; the house key is about 6 cm long."]},
+              "masse": ["The lens of the magnifying glass is about 7 cm across; the house key is about 6 cm long.",
+                        "Only the part of the key seen through the lens appears slightly magnified, and only inside the "
+                        "rim of the lens; outside the lens the key keeps its true size, and it stays one single key."]},
     "DE-10": {"pruefen": "Karte ohne Gesicht, Text und Symbole; Zeichnung",
               "masse": ["The card has the size of a bank card, about 8.6 by 5.4 cm; the car key and the house key are "
                         "each about 6 to 10 cm long."]},
@@ -650,21 +669,22 @@ KS_WANN = {
 
 
 def tabelle(liste: list[dict]) -> str:
-    z = ["| Nr | ID | Format | W | Motiv | Besonders prüfen |", "|---|---|---|---|---|---|"]
+    z = ["| Nr | ID | Format | W | Motiv | Besonders prüfen | Korrektur |", "|---|---|---|---|---|---|---|"]
     teil = 0
     for a in liste:
         if a["teil"] != teil:
             teil = a["teil"]
-            z.append(f"| | **Teil {teil}** | | | {TEILE[teil]} | |")
+            z.append(f"| | **Teil {teil}** | | | {TEILE[teil]} | | |")
+        ks = ", ".join(k.removeprefix("KS-") for k in a["korrektur_erlaubt"])
         z.append(f"| {a['nr']} | {a['auftrag_id']} | {a['regler']} | {'W' if a['weissgrund'] else ''} | "
-                 f"{a['titel']} | {a['pruefen']} |")
+                 f"{a['titel']} | {a['pruefen']} | {ks} |")
     return "\n".join(z)
 
 
 def katalog(mod) -> str:
-    z = ["| Fehler (genau dieser eine) | Satz, wörtlich im selben Chat senden |", "|---|---|"]
+    z = ["| Kürzel | Fehler (genau dieser eine) | Satz, wörtlich im selben Chat senden |", "|---|---|---|"]
     for k, wann in KS_WANN.items():
-        z.append(f"| {wann} | {mod.KORREKTUREN[k]} |")
+        z.append(f"| {k.removeprefix('KS-')} | {wann} | {mod.KORREKTUREN[k]} |")
     return "\n".join(z)
 
 
@@ -673,7 +693,7 @@ def start_md(liste: list[dict], mod) -> str:
     konten = "\n".join(f"| {k} | `{u}` | {h} |" for k, u, h in KONTEN)
     t = START.replace("<<ANZAHL>>", str(len(liste))).replace("<<PFLICHT>>", str(pflicht))
     t = t.replace("<<KONTEN>>", konten).replace("<<KATALOG>>", katalog(mod)).replace("<<ROH>>", ROH + "p/")
-    t = t.replace("<<TABELLE>>", tabelle(liste)).replace("<<STAND>>", STAND)
+    t = t.replace("<<TABELLE>>", tabelle(liste)).replace("<<STAND>>", STAND).replace("<<FASSUNG>>", str(FASSUNG))
     return t
 
 
@@ -694,6 +714,7 @@ def readme_md(liste: list[dict]) -> str:
     t = README.replace("<<ANZAHL>>", str(len(liste))).replace("<<T1>>", str(anzahl[1]))
     t = t.replace("<<T2>>", str(anzahl[2])).replace("<<T3>>", str(anzahl[3]))
     t = t.replace("<<ZMIN>>", str(zeichen[0])).replace("<<ZMAX>>", str(zeichen[-1])).replace("<<STAND>>", STAND)
+    t = t.replace("<<FASSUNG>>", str(FASSUNG))
     return t
 
 
@@ -734,7 +755,7 @@ def main() -> None:
     print(f"geschrieben: {len(dateien)} Dateien nach {ZIEL.relative_to(PAKET.parent.parent)}")
 
 
-START = r"""# Bilder erzeugen · Runde 4 (Stand <<STAND>>)
+START = r"""# Bilder erzeugen · Runde 4 (Fassung <<FASSUNG>>, Stand <<STAND>>)
 
 Diesen ganzen Text in Claude in Chrome einfügen. Die fünf Gemini-Konten bleiben in Chrome angemeldet.
 
@@ -750,8 +771,10 @@ wichtigsten.
 |---|---|---|
 <<KONTEN>>
 
-Je Konto ein eigener Tab, dazu ein Tab „Prompt“. Vor dem ersten Bild in einem Konto liest du das angezeigte Modell.
-Steht dort „Lite“ oder „Flash-Lite“, nutzt du dieses Konto nicht.
+Je Konto ein eigener Tab, dazu ein Tab „Prompt“. Steht in der Adresse eines Konto-Tabs nach dem Laden nicht mehr
+dieselbe Nummer wie in der Tabelle (bei K3 etwa /u/9/), nutzt du dieses Konto nicht und notierst das. Vor dem ersten
+Bild in einem Konto liest du das angezeigte Modell. Steht dort „Lite“ oder „Flash-Lite“, ruht das Konto wie bei einer
+Limit-Meldung (Abschnitt 2, Limits).
 
 ## 2 · Ablauf je Zeile
 
@@ -761,18 +784,22 @@ Steht dort „Lite“ oder „Flash-Lite“, nutzt du dieses Konto nicht.
    Er beginnt mit „Generate exactly one image“ und endet mit `}`.
 3. **Neuer Chat** im Tab des Kontos, dann „Bild erstellen“ wählen (über „+“ oder „Tools“). Gibt es eine Auswahl für
    das Seitenverhältnis, stellst du das **Format** der Zeile ein.
-4. Den Prompt **vollständig und unverändert** einfügen, ohne Zusatz. Anfang und Ende im Eingabefeld prüfen, senden.
+4. Den Prompt **vollständig und unverändert** einfügen, ohne Zusatz: im Tab „Prompt“ den ganzen Text markieren und
+   kopieren (Strg+A, Strg+C; am Mac Cmd statt Strg) und im Eingabefeld mit Strg+V einfügen. Nie in Teilen abschreiben,
+   nie kürzen. Nur wenn Kopieren nicht geht, gibst du den ganzen Text in einem Stück unverändert ein. Anfang und Ende
+   im Eingabefeld prüfen, senden.
 5. Warten, bis das Bild ganz geladen ist, höchstens 3 Minuten. Nur das erste Bild zählt.
 6. **Prüfen** nach Abschnitt 3.
    - **Bestanden:** über den Download-Pfeil am Bild herunterladen (nie ins Bild klicken, das öffnet den Editor);
      fragt Gemini nach der Größe, die Originalgröße wählen. Sofort die Protokollzeile schreiben (Abschnitt 5).
-   - **Genau ein Fehler aus Abschnitt 4:** den passenden Satz einmal im selben Chat senden und das neue Bild wie ein
-     erstes prüfen.
+   - **Genau ein Fehler aus Abschnitt 4,** dessen Kürzel in der Spalte „Korrektur“ der Zeile steht: den passenden
+     Satz einmal im selben Chat senden und das neue Bild wie ein erstes prüfen.
    - **Sonst:** zweiter Versuch in einem neuen Chat im nächsten Konto. Fällt auch er durch, ist die Zeile
      zurückgestellt. Weiter mit der nächsten.
 
 **Technischer Fehler** (Fehlermeldung, nur Text, Rückfrage, nach 3 Minuten kein Bild): zählt nicht als Versuch; neuer
-Chat, gleiche Zeile. Auf Rückfragen von Gemini antwortest du nicht. **Ablehnung** wegen Richtlinien: einmal neu in einem
+Chat im nächsten Konto, gleiche Zeile. Nach drei technischen Fehlern derselben Zeile ist sie zurückgestellt (Grund:
+technischer Fehler). Auf Rückfragen von Gemini antwortest du nicht. **Ablehnung** wegen Richtlinien: einmal neu in einem
 neuen Chat; bei der zweiten Ablehnung ist die Zeile zurückgestellt (Wortlaut notieren).
 
 **Limits:** Bei einer Limit-Meldung oder wenn die Anzeige auf „Lite“ wechselt, ruht das Konto bis zur angezeigten
@@ -787,11 +814,13 @@ Großansicht ohne Klick ins Bild (Tab zoomen ist erlaubt). Ein Bild besteht nur,
    oder Hausnummern; kein Wasserzeichen und kein Stern in den Ecken.
 2. **Keine Personen, keine Gesichter**, auch nicht gespiegelt. Hände nur, wo die Zeile sie nennt: je fünf Finger,
    keine Ringe, keine Uhr.
-3. **Mechanik stimmt:** Schlüssel mit Reide und gefrästem Bart; nichts doppelt, verschmolzen oder schwebend; die
-   Anzahl stimmt.
+3. **Mechanik stimmt:** Schlüssel mit Reide und gefrästem Bart (nur der Rohling in L06a und DE-02 darf glatt sein);
+   nichts doppelt, verschmolzen oder schwebend (ein Freisteller ohne Schatten wie K17a schwebt nicht); die Anzahl
+   stimmt.
 4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt.
 5. **Wirkt echt:** Ein Foto sieht aus wie ein echtes Foto, nicht wie ein 3D-Render, ohne Wachs- oder Plastikglanz,
-   ohne Lampen oder Lichttechnik im Bild. Eine Zeichnung sieht aus wie Tusche und Bleistift auf Papier. Bei **W** ist
+   ohne Studiolicht oder andere Lichttechnik im Bild (eine Leuchte, die die Zeile zeigen soll, wie in H01a-M und
+   DE-H2-mobil, ist richtig). Eine Zeichnung sieht aus wie Tusche und Bleistift auf Papier. Bei **W** ist
    der Hintergrund bis an alle Ränder rein weiß.
 6. **Keine Marke erkennbar:** Auto, Motorrad und Schlüsselköpfe erinnern an kein echtes Modell.
 
@@ -799,12 +828,13 @@ Im Zweifel gilt ein Bild als nicht bestanden.
 
 ## 4 · Korrektursätze
 
-Nur bei genau einem dieser Fehler, einmal je Versuch, wörtlich im selben Chat:
+Nur bei genau einem dieser Fehler, einmal je Versuch, wörtlich im selben Chat, und nur, wenn sein Kürzel in der
+Spalte „Korrektur“ der Zeile steht (Abschnitt 6):
 
 <<KATALOG>>
 
 Kein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falscher Blickwinkel, falsche Anzahl, Marke
-erkennbar oder mehrere Fehler zugleich.
+erkennbar, mehrere Fehler zugleich oder ein Fehler, dessen Kürzel nicht in der Spalte „Korrektur“ der Zeile steht.
 
 ## 5 · Protokoll und Übergabe
 
@@ -815,8 +845,9 @@ erkennbar oder mehrere Fehler zugleich.
   Ruhezeiten der Konten. Dann bittest du mich, die heruntergeladenen Dateien `Gemini_Generated_Image_*` als ZIP an
   Claude Code zu geben.
 - **Fortsetzen:** Schreibe ich „weiter ab Nr. N“, beginnst du bei Zeile N.
-- **Zugabe:** Sind alle Zeilen erledigt und noch Konten frei, erzeugst du für die Zeilen 1 bis <<PFLICHT>> je ein
-  zweites Bild (gleicher Prompt, neuer Chat) und protokollierst es als `ID-2`.
+- **Zugabe:** Sind alle Zeilen erledigt und noch Konten frei, folgt ein eigener Durchgang für die Zeilen 1 bis
+  <<PFLICHT>>: je Zeile ein weiteres Bild (gleicher Prompt, neuer Chat), geprüft nach Abschnitt 3. Nur ein bestandenes
+  Bild lädst du herunter und protokollierst es als `ID-2`; „je Zeile genau eins“ gilt für den ersten Durchgang.
 
 ## 6 · Liste
 
@@ -826,7 +857,7 @@ Von oben nach unten abarbeiten. **Prompt-Adresse** einer Zeile: `<<ROH>>` + ID +
 <<TABELLE>>
 """
 
-README = r"""# Runde 4 · Bilderzeugung, fotorealistisch geschärft (BP-JSON-4, Stand <<STAND>>)
+README = r"""# Runde 4 · Bilderzeugung, fotorealistisch geschärft (BP-JSON-4, Fassung <<FASSUNG>>, Stand <<STAND>>)
 
 **Wozu:** Mit diesem Paket erzeugt Claude in Chrome über die fünf Gemini-Konten alle Bilder, die der Seite heute noch
 fehlen. Es macht nur das: Bilder erzeugen, prüfen und herunterladen. **Start:** den ganzen Text aus `START-CHROME.md`
@@ -882,6 +913,30 @@ Stilbibel bleiben wörtlich, damit neue Bilder zu den Bildern passen, die schon 
 - **Eine Berichtigung:** L05 ist eine Draufsicht. Dort hieß das Feld `camera` bisher „Hintergrund weich“, und dieser
   Hintergrund widersprach der Draufsicht. Jetzt füllt die Werkbank das ganze Bild.
 - Die Einzeiler haben <<ZMIN>> bis <<ZMAX>> Zeichen.
+
+## Gegenprüfung (Fassung 2)
+
+Sechs Prüfer haben Fassung 1 gegengelesen: Szenen, Köpfe, Freisteller und Zeichnungen, Startblatt, Vollständigkeit.
+Eine Jury hat jeden ihrer 30 Befunde entschieden (14 angepasst übernommen, 16 abgelehnt) und 5 eigene ergänzt.
+Geändert:
+
+- **Schärfe passend zur Optik:** L08 und L52 mit f/11 aus etwa 1 m. R10 aus etwa 70 cm unter 45 Grad, damit der
+  Schlüssel unter dem Handy sichtbar bleibt.
+- **Köpfe:** Der Lichtsatz verweist nicht mehr auf eine Lampe „in der Szene“. DE-H1 bekommt in beiden Fassungen eine
+  Lichtquelle rechts außerhalb des Bildes, DE-H4 mobil nur das Statuslicht. Lichtquellen bleiben klar, ohne Dunsthof.
+- **Zeichnungen:** DE-06 liegt mit der Längsseite quer im Bild, DE-08 vergrößert nur innerhalb der Lupe. A04 zeigt
+  vier Schlüssel gleicher Form mit verschiedenen Einschnitten, flach vor dem Modell.
+- **Startblatt:**
+  - Den Prompt über die Zwischenablage einfügen.
+  - Die Kontonummer im Tab prüfen.
+  - „Lite“ ruht wie ein Limit.
+  - Ein technischer Fehler läuft im nächsten Konto weiter; nach drei Fehlern ist die Zeile zurückgestellt.
+  - Ausnahmen gelten für die Rohlinge (L06, DE-02), den Freisteller (K17) und die gewollten Leuchten (H01, DE-H2 mobil).
+  - Die Zugabe ist ein eigener Durchgang.
+  - Korrektursätze gelten nur mit einem Kürzel aus der Spalte „Korrektur“ der Zeile (wie in Runde 3).
+- **Abgelehnt** unter anderem: der Nocken am Zylinderende (beim Doppelzylinder sitzt er in der Mitte), ein
+  Kontaktschatten bei K17 (Stilbibel: Freisteller ohne Schatten) und Dateinamen im Protokoll (Claude in Chrome sieht
+  die Downloadliste nicht).
 
 ## Nach dem Lauf (CODE)
 

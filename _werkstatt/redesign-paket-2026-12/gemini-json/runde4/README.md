@@ -1,4 +1,4 @@
-# Runde 4 · Bilderzeugung, fotorealistisch geschärft (BP-JSON-4, Stand 7.12.2026)
+# Runde 4 · Bilderzeugung, fotorealistisch geschärft (BP-JSON-4, Fassung 2, Stand 7.12.2026)
 
 **Wozu:** Mit diesem Paket erzeugt Claude in Chrome über die fünf Gemini-Konten alle Bilder, die der Seite heute noch
 fehlen. Es macht nur das: Bilder erzeugen, prüfen und herunterladen. **Start:** den ganzen Text aus `START-CHROME.md`
@@ -53,7 +53,31 @@ Stilbibel bleiben wörtlich, damit neue Bilder zu den Bildern passen, die schon 
   Das Werkzeug lehnt diese Wörter und alle Lichttechnik-Wörter in den neuen Feldern ab.
 - **Eine Berichtigung:** L05 ist eine Draufsicht. Dort hieß das Feld `camera` bisher „Hintergrund weich“, und dieser
   Hintergrund widersprach der Draufsicht. Jetzt füllt die Werkbank das ganze Bild.
-- Die Einzeiler haben 1668 bis 7246 Zeichen.
+- Die Einzeiler haben 1668 bis 7275 Zeichen.
+
+## Gegenprüfung (Fassung 2)
+
+Sechs Prüfer haben Fassung 1 gegengelesen: Szenen, Köpfe, Freisteller und Zeichnungen, Startblatt, Vollständigkeit.
+Eine Jury hat jeden ihrer 30 Befunde entschieden (14 angepasst übernommen, 16 abgelehnt) und 5 eigene ergänzt.
+Geändert:
+
+- **Schärfe passend zur Optik:** L08 und L52 mit f/11 aus etwa 1 m. R10 aus etwa 70 cm unter 45 Grad, damit der
+  Schlüssel unter dem Handy sichtbar bleibt.
+- **Köpfe:** Der Lichtsatz verweist nicht mehr auf eine Lampe „in der Szene“. DE-H1 bekommt in beiden Fassungen eine
+  Lichtquelle rechts außerhalb des Bildes, DE-H4 mobil nur das Statuslicht. Lichtquellen bleiben klar, ohne Dunsthof.
+- **Zeichnungen:** DE-06 liegt mit der Längsseite quer im Bild, DE-08 vergrößert nur innerhalb der Lupe. A04 zeigt
+  vier Schlüssel gleicher Form mit verschiedenen Einschnitten, flach vor dem Modell.
+- **Startblatt:**
+  - Den Prompt über die Zwischenablage einfügen.
+  - Die Kontonummer im Tab prüfen.
+  - „Lite“ ruht wie ein Limit.
+  - Ein technischer Fehler läuft im nächsten Konto weiter; nach drei Fehlern ist die Zeile zurückgestellt.
+  - Ausnahmen gelten für die Rohlinge (L06, DE-02), den Freisteller (K17) und die gewollten Leuchten (H01, DE-H2 mobil).
+  - Die Zugabe ist ein eigener Durchgang.
+  - Korrektursätze gelten nur mit einem Kürzel aus der Spalte „Korrektur“ der Zeile (wie in Runde 3).
+- **Abgelehnt** unter anderem: der Nocken am Zylinderende (beim Doppelzylinder sitzt er in der Mitte), ein
+  Kontaktschatten bei K17 (Stilbibel: Freisteller ohne Schatten) und Dateinamen im Protokoll (Claude in Chrome sieht
+  die Downloadliste nicht).
 
 ## Nach dem Lauf (CODE)
 
