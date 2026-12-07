@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-07 09:35 MEZ
+Zeit: 2026-12-07 10:16 MEZ
 Sitzung: 5e517e4d (Branch claude/charming-heisenberg-q4ocfc); Stand ef3142b7 aus Sitzung 01WfGir8 übernommen, dort kein Push mehr auf main
-Zustand: Livegang 18 abgeschlossen (A-111). Auf Anweisung des Nutzers („Live stellen alles“, 07:30) Fast-Forward main b231b0e..6925b1b um 07:31; die Produktion liefert den Shop-Umbau (A-110) seit 07:34 aus. Öffentliche Prüfung fertig, kein Mangel durch den Livegang, Vercel ohne Laufzeitfehler (Stand 09:35).
+Zustand: Livegang 19 beginnt auf Anweisung des Nutzers („Die vier Bilder bleiben drin, alles live stellen“, 10:12). Die vier Bilder sind L03, L04, L50 und R04 (MA-71), in den neuen Fassungen aus F5c und F5d schon live; es ändert sich nichts an ihnen.
 Stand Livegang: main = 6925b1b = Produktion; Rollback-Kandidat b231b0e. Offen: Freigaben des Inhabers (A-110, MA-68 Punkt 4, Wortlaut „Bestellung bald möglich“ auf / und /shop), MA-72, MA-73, MA-74, bindende Bildauswahl und Logo-Entscheidung, DE-H1 und A04 ohne Bild.
-Etappe und Welle: LG18 abgeschlossen; A-111 und STATUS in 1c2d290. Bestandsbefunde stehen als kleines Folgepaket in A-111, umgesetzt wird nur auf Anweisung. Lokale Vergleichsbauten beendet und entfernt.
+Etappe und Welle: LG19: Entscheidung festhalten (A-112, MA-71), Prüfung vor dem Push, Fast-Forward main, Deployment, öffentliche Prüfung.
 Letzter grüner Commit: b963ecf (SHOP-2)
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
