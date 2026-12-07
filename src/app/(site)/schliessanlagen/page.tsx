@@ -227,6 +227,7 @@ export default async function SchliessanlagenPage() {
       <PageHeader
         art="themenwelt"
         bild={{ bildId: 'DE-H3', foto: kopfFoto }}
+        bildAuftritt="iris"
         rubrik={rubrik}
         eyebrow="Leistungsbereich"
         bereich={ROUTE}

@@ -4,6 +4,7 @@ import base from './vitest.config';
 
 /** Tests gegen eine echte, frisch aufgesetzte Postgres-Datenbank (`*.db.test.ts`). */
 export default defineConfig({
+  plugins: base.plugins,
   resolve: base.resolve,
   test: {
     environment: 'node',

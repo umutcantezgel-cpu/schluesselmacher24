@@ -152,6 +152,7 @@ export default async function TuerUndSchliesstechnikPage() {
       <PageHeader
         art="themenwelt"
         bild={{ bildId: 'DE-H5', foto: kopfFoto }}
+        bildAuftritt="iris"
         eyebrow="Leistungsbereich"
         title={page?.headline ?? 'Tür- und Schließtechnik'}
         lead={kurztext}

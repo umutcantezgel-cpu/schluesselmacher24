@@ -321,6 +321,7 @@ export default async function AutoschluesselHubPage() {
       <PageHeader
         art="themenwelt"
         bild={{ bildId: 'DE-H1' }}
+        bildAuftritt="iris"
         rubrik={rubrik}
         eyebrow="Themenwelt Autoschlüssel"
         title={page?.headline ?? 'Autoschlüssel'}

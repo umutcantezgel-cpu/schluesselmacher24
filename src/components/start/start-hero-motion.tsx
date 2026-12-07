@@ -25,7 +25,8 @@ function bild(src: typeof autoschluessel, sizes: string) {
 /**
  * Bühne der Startseite (Motion-Paket M1): HUD-Raster (DE-MOTION-01), Transponder-Ring
  * (DE-FLY-04, dreht in 50 s) und der einfliegende Autoschlüssel (DE-FLY-01, weiche Kante im Bild selbst) mit Schweben,
- * Zeiger- und Scroll-Parallax, dazu der Glas-Chip (DE-MOTION-05). Rein schmückend
+ * Zeiger- und Scroll-Parallax. Den Glas-Chip (DE-MOTION-05) hat der Nutzer am 07.12.2026 aus dem Hero
+ * genommen, damit die Aufgaben-Kacheln höher stehen (A-107). Rein schmückend
  * (`aria-hidden`), nur ab 1024 px im freien rechten Drittel und nur bei Bewegung „an“: Auf
  * dem Server, bei „ruhig“ und mobil bleibt der Hero, wie er ist (Text und Foto zuerst).
  */
@@ -106,10 +107,6 @@ export function StartHeroMotion() {
           </m.div>
         </m.div>
       </m.div>
-      <div className="sm24-glass-pill absolute bottom-[208px] right-[7%] inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[14px] leading-5 text-foreground">
-        <span className="sm24-puls h-2 w-2 rounded-full bg-accent" />
-        Werkstatt in Wetzlar
-      </div>
     </div>
   );
 }

@@ -142,7 +142,7 @@ export function Bildkarte({
         ratio={format}
         sizes={bildSizes}
         radius="keiner"
-        className="sm24-foto-zoom overflow-hidden"
+        className="sm24-foto-zoom sm24-ein-blende overflow-hidden"
       />
       <div className="flex flex-1 flex-col p-5 md:p-[22px]">
         {kicker && <p className="text-caption font-semibold text-accent">{kicker}</p>}

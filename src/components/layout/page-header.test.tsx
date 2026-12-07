@@ -155,6 +155,19 @@ describe('PageHeader (Dokument 09, Abschnitt 2.3; Fusionslauf T2 und T3)', () =>
     expect(html.indexOf('aria-label="Brotkrumennavigation"')).toBeLessThan(html.indexOf('<h1'));
   });
 
+  it('öffnet das Themenwelt-Bild mit bildAuftritt „iris“ sofort als Blende (Motion-Paket M6), sonst unverändert', () => {
+    const mitIris = renderToStaticMarkup(<PageHeader art="themenwelt" title="Autoschlüssel" bild={{ bildId: 'DE-H1' }} bildAuftritt="iris" />);
+    expect(mitIris).toContain('<div class="absolute inset-0 -z-10"><div data-ein-art="iris" class="sm24-iris absolute inset-0"><picture>');
+    // `sofort`: über dem Falz wartet die Blende nicht auf den EinBeobachter.
+    expect(mitIris).not.toContain('data-ein="wait"');
+    expect(mitIris.match(/<img [^>]*>/g)).toHaveLength(1);
+    const ohneIris = renderToStaticMarkup(<PageHeader art="themenwelt" title="Autoschlüssel" bild={{ bildId: 'DE-H1' }} />);
+    expect(ohneIris).not.toContain('sm24-iris');
+    // Ohne freigegebenes Bild keine leere Blende: die ruhige dunkle Fläche bleibt.
+    const ohneBild = renderToStaticMarkup(<PageHeader art="themenwelt" title="Schließanlagen" bild={{ bildId: 'DE-H3' }} bildAuftritt="iris" />);
+    expect(ohneBild).not.toMatch(/sm24-iris|data-ein-art|<img|<picture/);
+  });
+
   it('bleibt in der Themenwelt ohne freigegebenes Bild eine ruhige dunkle Fläche: kein Platzhalter, kein Verlauf', () => {
     const html = renderToStaticMarkup(<PageHeader art="themenwelt" title="Schließanlagen" bild={{ bildId: 'DE-H3' }} />);
     expect(html).toContain('flaeche-dunkel');

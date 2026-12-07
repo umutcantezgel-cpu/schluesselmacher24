@@ -3,23 +3,26 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 /**
- * Verhalten des Kopfs am Telefon (Dokument 07, Abschnitt 2; Dokument 11, Abschnitt 3.2): Nur Zeile 1 klebt.
- * Beim Runterscrollen gleitet sie hinaus, beim Hochscrollen kehrt sie kompakt zurück, ganz oben ist der Kopf
- * wieder voll. Der Zustand steht als `data-kopf="voll|weg|kompakt"` am `<header>`; die Darstellung (nur
- * `transform`, kein Höhenwechsel, kein Layoutsprung) regeln die Klassen dort. Ab 768 px steht der Kopf im
- * Fluss und bleibt `voll`.
+ * Verhalten des Kopfs (Dokument 07, Abschnitt 2; Dokument 11, Abschnitt 3.2; A-107): Der Kopf klebt auf allen
+ * Breiten, am Telefon Zeile 1, ab 768 px die ganze Kopfzeile mit Menü, Suche und Warenkorb. Beim Runterscrollen
+ * gleitet er hinaus, beim Hochscrollen kehrt er kompakt zurück (Menü sofort erreichbar), ganz oben ist er wieder
+ * voll. Der Zustand steht als `data-kopf="voll|weg|kompakt"` am `<header>`; die Darstellung (nur `transform`,
+ * kein Höhenwechsel, kein Layoutsprung) regeln die Klassen dort. In Abläufen klebt der Kopf nicht (globals.css).
  */
 
 export type KopfZustand = 'voll' | 'weg' | 'kompakt';
 
-/** Bis hierher (Topbar 44 px plus Zeile 1 64 px) steht der Kopf an seiner Stelle. */
+/** Bis hierher (Topbar 44 px plus Zeile 1 64 px) steht der Kopf am Telefon an seiner Stelle. */
 export const KOPF_GRENZE = 108;
+
+/** Ab 768 px: Topbar 44 px plus Kopfzeile 96 px. */
+export const KOPF_GRENZE_BREIT = 140;
 
 /** So weit muss die Seite in eine Richtung laufen, bevor der Kopf wechselt (kein Flattern). */
 export const KOPF_SCHWELLE = 8;
 
-/** Ab dieser Breite steht der Kopf im Fluss und klebt nicht (Umbruchpunkt `md`). */
-export const KOPF_FLUSS_AB = '(min-width: 768px)';
+/** Ab dieser Breite gilt die Grenze der hohen Kopfzeile (Umbruchpunkt `md`). */
+export const KOPF_BREIT_AB = '(min-width: 768px)';
 
 export interface KopfStand {
   zustand: KopfZustand;
@@ -31,10 +34,10 @@ export interface KopfStand {
  * Nächster Zustand aus dem Scrollstand. Negativer Stand (Gummiband am Seitenanfang) zählt als 0.
  * Mit `halten` (Fokus im Kopf, offenes Menü) bleibt der Zustand, nur der Bezug wandert mit.
  */
-export function naechsterKopfStand(stand: KopfStand, scrollY: number, halten = false): KopfStand {
+export function naechsterKopfStand(stand: KopfStand, scrollY: number, halten = false, grenze = KOPF_GRENZE): KopfStand {
   const y = Math.max(0, scrollY);
   if (halten) return { zustand: stand.zustand, bezug: y };
-  if (y <= KOPF_GRENZE) return { zustand: 'voll', bezug: y };
+  if (y <= grenze) return { zustand: 'voll', bezug: y };
   const weg = y - stand.bezug;
   if (weg >= KOPF_SCHWELLE) return { zustand: 'weg', bezug: y };
   if (weg <= -KOPF_SCHWELLE) return { zustand: 'kompakt', bezug: y };
@@ -42,9 +45,9 @@ export function naechsterKopfStand(stand: KopfStand, scrollY: number, halten = f
 }
 
 /** Zustand beim Laden: Wer mitten auf der Seite einsteigt (Zurück, Sprungziel), sieht den kompakten Kopf. */
-export function anfangsStand(scrollY: number): KopfStand {
+export function anfangsStand(scrollY: number, grenze = KOPF_GRENZE): KopfStand {
   const y = Math.max(0, scrollY);
-  return { zustand: y > KOPF_GRENZE ? 'kompakt' : 'voll', bezug: y };
+  return { zustand: y > grenze ? 'kompakt' : 'voll', bezug: y };
 }
 
 /**
@@ -82,8 +85,9 @@ export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhal
   useEffect(() => {
     const kopf = kopfRef.current;
     if (!kopf) return;
-    const fluss = window.matchMedia(KOPF_FLUSS_AB);
-    let stand: KopfStand = fluss.matches ? { zustand: 'voll', bezug: Math.max(0, window.scrollY) } : anfangsStand(window.scrollY);
+    const breit = window.matchMedia(KOPF_BREIT_AB);
+    const grenze = () => (breit.matches ? KOPF_GRENZE_BREIT : KOPF_GRENZE);
+    let stand: KopfStand = anfangsStand(window.scrollY, grenze());
     let bild = 0;
 
     const schreiben = (zustand: KopfZustand) => {
@@ -92,11 +96,7 @@ export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhal
 
     const messen = () => {
       bild = 0;
-      if (fluss.matches) {
-        stand = { zustand: 'voll', bezug: Math.max(0, window.scrollY) };
-      } else {
-        stand = naechsterKopfStand(stand, window.scrollY, festhaltenRef.current || fokusImKopf(kopf));
-      }
+      stand = naechsterKopfStand(stand, window.scrollY, festhaltenRef.current || fokusImKopf(kopf), grenze());
       schreiben(stand.zustand);
     };
 
@@ -106,10 +106,10 @@ export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhal
 
     schreiben(stand.zustand);
     window.addEventListener('scroll', anstossen, { passive: true });
-    fluss.addEventListener('change', anstossen);
+    breit.addEventListener('change', anstossen);
     return () => {
       window.removeEventListener('scroll', anstossen);
-      fluss.removeEventListener('change', anstossen);
+      breit.removeEventListener('change', anstossen);
       if (bild) window.cancelAnimationFrame(bild);
     };
   }, [kopfRef]);

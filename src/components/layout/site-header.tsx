@@ -23,9 +23,10 @@ import { Menue, MENUE_ID } from './menue';
 /* ==========================================================================
    Kopf (Fusionslauf F2; Dokument 07, Abschnitt 2; Dokument 11, Abschnitt 3)
    Ab 768 px: Menüknopf, Wortmarke, großes Suchfeld, drei beschriftete Symbolknöpfe (Anrufen, Termin,
-   Warenkorb); der Kopf steht im Fluss und scrollt mit. Darunter: Wortmarke, Warenkorb und Menü in Zeile 1,
-   die als einzige klebt (weg beim Runterscrollen, kompakt zurück beim Hochscrollen, `kopf-verhalten.ts`);
-   die Suchzeile folgt außerhalb des `<header>` im Fluss. Das Menü fährt von rechts herein (`menue.tsx`).
+   Warenkorb). Darunter: Wortmarke, Warenkorb und Menü in Zeile 1; die Suchzeile folgt außerhalb des
+   `<header>` im Fluss. Der Kopf klebt auf allen Breiten: weg beim Runterscrollen, kompakt zurück beim
+   Hochscrollen, damit Menü und Suche ohne Weg nach oben bereitstehen (`kopf-verhalten.ts`, A-107).
+   Das Menü fährt von rechts herein (`menue.tsx`).
    ========================================================================== */
 
 export interface SiteHeaderProps {
@@ -124,7 +125,7 @@ export function SiteHeader({ gruppen, telefon, erreichbarkeit }: SiteHeaderProps
       <header
         ref={kopfRef}
         data-kopf="voll"
-        className="relative max-md:sticky max-md:top-0 max-md:transition-transform max-md:duration-quick max-md:ease-standard ruhig:transition-none max-md:data-[kopf=weg]:-translate-y-full max-md:has-[:focus-visible]:data-[kopf=weg]:translate-y-0 z-header border-b border-border bg-surface"
+        className="sticky top-0 transition-transform duration-quick ease-standard ruhig:transition-none data-[kopf=weg]:-translate-y-full has-[:focus-visible]:data-[kopf=weg]:translate-y-0 z-header border-b border-border bg-surface"
       >
         <div className="shell flex h-16 items-center max-[359px]:px-4 md:h-24">
           <MenueKnopf offen={menueOffen} onClick={umschalten} className="mr-4 hidden md:inline-flex" />

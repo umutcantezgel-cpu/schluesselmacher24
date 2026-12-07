@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   anfangsStand,
   KOPF_GRENZE,
+  KOPF_GRENZE_BREIT,
   KOPF_SCHWELLE,
   naechsterKopfStand,
   useKopfVerhalten,
@@ -29,9 +30,21 @@ function folge(staende: number[], start: KopfStand = { zustand: 'voll', bezug: 0
 }
 
 describe('Kopfverhalten: Zustände nach Dokument 11, Abschnitt 3.2', () => {
-  it('Grenze 108 px (Topbar 44 plus Zeile 1 64) und Schwelle 8 px', () => {
+  it('Grenze 108 px (Topbar 44 plus Zeile 1 64), ab 768 px 140 px (Topbar 44 plus Kopfzeile 96), Schwelle 8 px', () => {
     expect(KOPF_GRENZE).toBe(108);
+    expect(KOPF_GRENZE_BREIT).toBe(140);
     expect(KOPF_SCHWELLE).toBe(8);
+  });
+
+  it('nimmt ab 768 px die Grenze der hohen Kopfzeile', () => {
+    let stand: KopfStand = { zustand: 'voll', bezug: 0 };
+    const zustaende = [120, 140, 150, 300, 290].map((y) => {
+      stand = naechsterKopfStand(stand, y, false, KOPF_GRENZE_BREIT);
+      return stand.zustand;
+    });
+    expect(zustaende).toEqual(['voll', 'voll', 'weg', 'weg', 'kompakt']);
+    expect(anfangsStand(KOPF_GRENZE_BREIT, KOPF_GRENZE_BREIT).zustand).toBe('voll');
+    expect(anfangsStand(KOPF_GRENZE_BREIT + 1, KOPF_GRENZE_BREIT).zustand).toBe('kompakt');
   });
 
   it('bis 108 px voll, darüber nach mindestens 8 px nach unten weg', () => {
@@ -69,20 +82,21 @@ describe('Kopfverhalten: Zustände nach Dokument 11, Abschnitt 3.2', () => {
 describe('Kopfverhalten: Darstellung im Kopf und in globals.css', () => {
   const header = KOPF.match(/<header\s[^>]*?className="([^"]+)"/)?.[1] ?? '';
 
-  it('nur Zeile 1 klebt am Telefon; ab 768 px steht der Kopf im Fluss', () => {
-    expect(header).toMatch(/^relative max-md:sticky max-md:top-0 /);
+  it('klebt auf allen Breiten (am Telefon Zeile 1, ab 768 px die Kopfzeile mit Menü), nie fixiert', () => {
+    expect(header).toMatch(/^sticky top-0 /);
     expect(header).toMatch(/z-header border-b border-border bg-surface$/);
-    expect(header).not.toMatch(/(?:^|\s)(?:fixed|md:sticky|lg:sticky)(?:\s|$)/);
+    expect(header).not.toMatch(/(?:^|\s)(?:fixed|relative|max-md:sticky|md:static|md:relative)(?:\s|$)/);
     expect(KOPF).toContain('data-kopf="voll"');
     // Die Suchzeile liegt außerhalb des <header> im Fluss.
     expect(KOPF.indexOf('data-kopf-suche')).toBeGreaterThan(KOPF.indexOf('</header>'));
   });
 
   it('gleitet nur per transform (200 ms, Kurve standard), im ruhigen Modus sofort, bei Fokus im Kopf sichtbar', () => {
-    expect(header).toContain('max-md:transition-transform max-md:duration-quick max-md:ease-standard ruhig:transition-none');
-    expect(header).toContain('max-md:data-[kopf=weg]:-translate-y-full');
+    expect(header).toContain('sticky top-0 transition-transform duration-quick ease-standard ruhig:transition-none');
+    expect(header).toContain(' data-[kopf=weg]:-translate-y-full');
     // Nur ein sichtbarer Fokus (Tastatur) holt den Kopf zurück; ein Fokus nach Tippen auf Menü oder Warenkorb nicht.
-    expect(header).toContain('max-md:has-[:focus-visible]:data-[kopf=weg]:translate-y-0');
+    expect(header).toContain(' has-[:focus-visible]:data-[kopf=weg]:translate-y-0');
+    expect(header).not.toContain('max-md:');
     expect(header).not.toContain('focus-within');
     expect(header).not.toMatch(/transition-(?:all|\[)|data-\[kopf=[a-z]+\]:(?:top|h|hidden|block)/);
   });
@@ -91,8 +105,9 @@ describe('Kopfverhalten: Darstellung im Kopf und in globals.css', () => {
     expect(CSS).toMatch(/body:has\(\.sm24-ablauf:not\(\[data-eingebettet\]\)\) \[data-kopf\] \{\s*position: relative;\s*transform: none;/);
     expect(CSS).toMatch(/html:has\(\.sm24-ablauf:not\(\[data-eingebettet\]\)\) \{\s*--header-height: 0px;/);
     expect(CSS).toMatch(/html \{[^}]*scroll-padding-top: calc\(var\(--kopf-kompakt\) \+ 1rem\);/);
-    expect(CSS).toMatch(/@media \(min-width: 768px\) \{\s*html \{\s*scroll-padding-top: 1rem;/);
+    expect(CSS).not.toMatch(/@media \(min-width: 768px\) \{\s*html \{\s*scroll-padding-top: 1rem;/);
     expect(CSS).toContain('--kopf-kompakt: 4rem;');
+    expect(CSS).toMatch(/@media \(min-width: 768px\) \{\s*:root \{\s*--header-height: 6rem;\s*--kopf-kompakt: 6rem;/);
     expect(CSS).not.toContain('--header-height-md');
   });
 });
@@ -191,10 +206,23 @@ describe('useKopfVerhalten im Browser', () => {
     expect(kopf().dataset.kopf).toBe('kompakt');
   });
 
-  it('bleibt ab 768 px voll', () => {
+  it('gleitet ab 768 px ebenso hinaus und kehrt beim Hochscrollen mit dem Menü zurück', () => {
     breit = true;
     zeichnen();
-    scrollen(600);
+    scrollen(130);
     expect(kopf().dataset.kopf).toBe('voll');
+    scrollen(600);
+    expect(kopf().dataset.kopf).toBe('weg');
+    scrollen(560);
+    expect(kopf().dataset.kopf).toBe('kompakt');
+    scrollen(0);
+    expect(kopf().dataset.kopf).toBe('voll');
+  });
+
+  it('steigt ab 768 px mitten auf der Seite mit sichtbarem Kopf ein', () => {
+    breit = true;
+    (window as unknown as { scrollY: number }).scrollY = 900;
+    zeichnen();
+    expect(kopf().dataset.kopf).toBe('kompakt');
   });
 });

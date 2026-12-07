@@ -45,11 +45,11 @@ describe('Root-Layout', () => {
     /* Dokument 06, 2.2 (Fusionslauf A-092): Hintergrund Weiß wie sicher24 */
     expect(oklchZuHex(hintergrund)).toBe('#ffffff');
     expect(layout).toContain(`themeColor: '${oklchZuHex(hintergrund)}'`);
-    /* Die Kopfzeile steht hell, nicht auf der dunklen Bühne; nicht fixiert, am Telefon klebt nur Zeile 1
-       (Dokument 07, Abschnitt 2; Dokument 11, Abschnitt 3.2). */
+    /* Die Kopfzeile steht hell, nicht auf der dunklen Bühne; nicht fixiert, sie klebt auf allen Breiten und
+       kehrt beim Hochscrollen zurück (Dokument 07, Abschnitt 2; Dokument 11, Abschnitt 3.2; A-107). */
     const kopf = readFileSync(path.join(process.cwd(), 'src/components/layout/site-header.tsx'), 'utf8');
     expect(kopf).not.toMatch(/\bbuehne\b/);
-    expect(kopf).toMatch(/<header\s[^>]*className="relative max-md:sticky max-md:top-0 [^"]*z-header border-b border-border bg-surface"\s*>/);
+    expect(kopf).toMatch(/<header\s[^>]*className="sticky top-0 [^"]*z-header border-b border-border bg-surface"\s*>/);
     expect(kopf).not.toMatch(/<header\s[^>]*className="[^"]*\bfixed\b/);
   });
 
@@ -80,9 +80,8 @@ describe('Root-Layout', () => {
   it('hält Fokus und Sprungziele frei vom Kopf: scroll-padding nach Dokument 06, 12.1', () => {
     const css = readFileSync(path.join(__dirname, 'globals.css'), 'utf8');
     expect(css).toMatch(/html \{[^}]*scroll-padding-top: calc\(var\(--kopf-kompakt\) \+ 1rem\);/);
-    expect(css).toMatch(/@media \(min-width: 768px\) \{\s*html \{\s*scroll-padding-top: 1rem;/);
-    // Höhe des klebenden Kopfteils: am Telefon Zeile 1, ab 768 px keine (Kopf im Fluss).
+    // Höhe des klebenden Kopfs: am Telefon Zeile 1 (4rem), ab 768 px die Kopfzeile (6rem), auch für Sprungziele.
     expect(css).toMatch(/--header-height: 4rem;/);
-    expect(css).toMatch(/@media \(min-width: 768px\) \{\s*:root \{\s*--header-height: 0px;/);
+    expect(css).toMatch(/@media \(min-width: 768px\) \{\s*:root \{\s*--header-height: 6rem;\s*--kopf-kompakt: 6rem;/);
   });
 });

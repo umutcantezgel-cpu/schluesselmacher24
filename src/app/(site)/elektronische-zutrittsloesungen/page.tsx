@@ -308,6 +308,7 @@ export default async function ElektronischeZutrittsloesungenPage() {
       <PageHeader
         art="themenwelt"
         bild={{ bildId: 'DE-H4' }}
+        bildAuftritt="iris"
         rubrik={rubrik}
         eyebrow={process.label}
         title={page?.headline ?? 'Elektronische Zutrittslösungen'}

@@ -130,6 +130,7 @@ export default async function CylinderOverviewPage() {
       <PageHeader
         art="themenwelt"
         bild={{ bildId: 'DE-H2', foto: kopfFoto }}
+        bildAuftritt="iris"
         rubrik={rubrik}
         eyebrow={PROCESS_LABELS.direktkauf.label}
         title={page?.headline ?? 'Gleichschließende Zylinder (Sperrschließung)'}

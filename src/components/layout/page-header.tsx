@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
+import { bildAusRegister } from '@/bilder/register';
 import { RubrikAnkunft } from '@/components/rubrik/rubrik-ankunft';
 import { HeroBild } from '@/components/start/start-hero';
 import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
@@ -57,7 +58,10 @@ export interface PageHeaderProps {
   haken?: string[];
   /** Funktionszeichnung, die als Funktion bleibt (Dokument 09, Abschnitt 4); steht, wenn kein Bild gesetzt ist. */
   funktion?: ReactNode;
-  /** Auftritt des Kopfbildes (Motion-Paket M6): `iris` öffnet es beim ersten Bild als Blende (DE-MOTION-04). */
+  /**
+   * Auftritt des Kopfbildes (Motion-Paket M6): `iris` öffnet es beim ersten Bild als Blende (DE-MOTION-04), in der
+   * Bildspalte wie im dunklen Themenwelt-Kopf (Bild der Hero-Familie, etwa DE-H1 bis DE-H5).
+   */
   bildAuftritt?: 'iris';
   /**
    * @deprecated Kopfzeichnung des alten Kopfes. Steht nur noch, bis die Route auf `bild` oder `funktion`
@@ -156,7 +160,13 @@ export function PageHeader({
           </div>
         ) : bild?.bildId ? (
           <div className="absolute inset-0 -z-10">
-            <HeroBild bildId={bild.bildId} />
+            {bildAuftritt === 'iris' && bildAusRegister(bild.bildId) ? (
+              <IrisReveal sofort className="absolute inset-0">
+                <HeroBild bildId={bild.bildId} />
+              </IrisReveal>
+            ) : (
+              <HeroBild bildId={bild.bildId} />
+            )}
           </div>
         ) : null}
         <div className="shell pb-12 pt-2 lg:min-h-[520px] lg:pb-20">

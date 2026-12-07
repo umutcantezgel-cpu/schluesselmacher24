@@ -35,9 +35,9 @@ describe('StartHero (Dokument 08, Abschnitt 4; D-HERO)', () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
   });
 
-  it('lässt unten Platz für die überlappenden Aufgaben-Kacheln (104 px mobil, 184 px ab lg)', () => {
+  it('lässt unten Platz für die überlappenden Aufgaben-Kacheln (80 px mobil, 168 px ab lg; Kacheln im ersten Bildschirm)', () => {
     const html = renderToStaticMarkup(<StartHero titel="Titel" />);
-    expect(html).toContain('class="shell pb-[104px] pt-14 lg:min-h-[680px] lg:pb-[184px] lg:pt-24"');
+    expect(html).toContain('class="shell pb-[80px] pt-10 lg:min-h-[560px] lg:pb-[168px] lg:pt-24"');
   });
 
   it('zeigt mit Bild Art Direction: Desktopbild ab 768 px als source, Hochformat im img, nur dieses Bild sofort', () => {

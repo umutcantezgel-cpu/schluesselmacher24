@@ -18,6 +18,33 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `14:A02:Z+O:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-A02-ZO-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: a (nach Bildinhalt, nicht protokolliert)
 
+## A03 · Doppelzylinder mit zwei Schlüsseln
+
+- Motiv: Doppelzylinder mit zwei Schlüsseln
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/aufgaben/sm24-a03-aufgabe-zylinder.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `14:A03:Z:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-A03-Z-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/A03a.json` (Los J-02)
+- Variante: a (Protokoll A03a)
+- Eingelesen: F5d (A-107)
+
+## A05 · Digitaler Knaufzylinder mit Transponder
+
+- Motiv: Digitaler Knaufzylinder mit Transponder
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/aufgaben/sm24-a05-aufgabe-zutritt.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `14:A05:Z:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-A05-Z-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/A05a.json` (Los J-02)
+- Variante: a (Protokoll A05a)
+- Eingelesen: F5d (A-107)
+
+## A06 · Versandtasche mit Hausschlüssel
+
+- Motiv: Versandtasche mit Hausschlüssel
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/aufgaben/sm24-a06-aufgabe-einschicken.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `14:A06:Z:c` in `_werkstatt/redesign-paket-2026-12/prompts/14-A06-Z-c.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/A06c.json` (Los J-03)
+- Variante: c (Protokoll A06c)
+- Eingelesen: F5d (A-107)
+
 ## B01 · Offener Schlüsselschrank, frontal
 
 - Motiv: Offener Schlüsselschrank, frontal
@@ -97,6 +124,51 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:C06:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-C06-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## DE-09 · Seite nicht gefunden
+
+- Motiv: Seite nicht gefunden
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/illustrationen/sm24-de09-nicht-gefunden.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/DE-09.json` (Los J-07; Bildidee nach `fusion/GEMINI-DESIGNELEMENTE.md`)
+- Variante: eine Fassung (Protokoll DE-09)
+- Eingelesen: F5d (A-107)
+
+## DE-H2 · Themenwelt Gleichschließende Zylinder
+
+- Motiv: Themenwelt Gleichschließende Zylinder
+- Format: erzeugt 16:9 (2752x1536 px), Soll 21:9, Master `src/bilder/kopf/sm24-deh2-gleichschliessend.webp` (2560x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/DE-H2.json` (Los J-01; Bildidee nach `fusion/GEMINI-DESIGNELEMENTE.md`)
+- Variante: eine Fassung (Protokoll DE-H2)
+- Eingelesen: F5d (A-107)
+
+## DE-H3 · Themenwelt Schließanlagen
+
+- Motiv: Themenwelt Schließanlagen
+- Format: erzeugt 16:9 (2752x1536 px), Soll 21:9, Master `src/bilder/kopf/sm24-deh3-schliessanlagen.webp` (2560x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/DE-H3.json` (Los J-01; Bildidee nach `fusion/GEMINI-DESIGNELEMENTE.md`)
+- Variante: eine Fassung (Protokoll DE-H3)
+- Eingelesen: F5d (A-107)
+
+## DE-H4 · Themenwelt Elektronische Zutrittslösungen
+
+- Motiv: Themenwelt Elektronische Zutrittslösungen
+- Format: erzeugt 16:9 (2752x1536 px), Soll 21:9, Master `src/bilder/kopf/sm24-deh4-zutritt.webp` (2560x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/DE-H4.json` (Los J-01; Bildidee nach `fusion/GEMINI-DESIGNELEMENTE.md`)
+- Variante: eine Fassung (Protokoll DE-H4)
+- Eingelesen: F5d (A-107)
+
+## DE-H5 · Themenwelt Tür- und Schließtechnik
+
+- Motiv: Themenwelt Tür- und Schließtechnik
+- Format: erzeugt 16:9 (2752x1536 px), Soll 21:9, Master `src/bilder/kopf/sm24-deh5-tuer.webp` (2560x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/DE-H5.json` (Los J-02; Bildidee nach `fusion/GEMINI-DESIGNELEMENTE.md`)
+- Variante: eine Fassung (Protokoll DE-H5)
+- Eingelesen: F5d (A-107)
 
 ## F03 · Motorroller
 
@@ -178,6 +250,24 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `14:K03:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K03-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: a (nach Bildinhalt, nicht protokolliert)
 
+## K04 · Leeres Klappschlüssel-Gehäuse
+
+- Motiv: Leeres Klappschlüssel-Gehäuse
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k04-kategorie-gehaeuse.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `14:K04:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K04-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/K04a.json` (Los J-04)
+- Variante: a (Protokoll K04a)
+- Eingelesen: F5d (A-107)
+
+## K05 · Geöffneter Funkschlüssel
+
+- Motiv: Geöffneter Funkschlüssel
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k05-kategorie-gehaeuse-reparatur.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `14:K05:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K05-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/K05a.json` (Los J-07)
+- Variante: a (Protokoll K05a)
+- Eingelesen: F5d (A-107)
+
 ## K06 · Klappschlüssel im Wunschgehäuse
 
 - Motiv: Klappschlüssel im Wunschgehäuse
@@ -218,6 +308,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `14:K10:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/14-K10-S-b.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: b (nach Bildinhalt, nicht protokolliert)
+
+## K11 · Türdrücker-Garnitur
+
+- Motiv: Türdrücker-Garnitur
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k11-kategorie-tuergarnituren.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `14:K11:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K11-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/K11a.json` (Los J-07)
+- Variante: a (Protokoll K11a)
+- Eingelesen: F5d (A-107)
 
 ## K12 · Schutzbeschlag
 
@@ -309,6 +408,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: nicht protokolliert
 - Eingelesen: F5b (A-096)
 
+## L03 · Rohlingsregal ohne Beschriftung
+
+- Motiv: Rohlingsregal ohne Beschriftung
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l03-autoschluessel-rohlinge.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L03:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L03-S-b.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L03b.json` (Los J-14)
+- Variante: b (Protokoll L03b)
+- Eingelesen: F5d (A-107)
+
 ## L04 · Geöffneter Funkschlüssel auf Reparaturmatte
 
 - Motiv: Geöffneter Funkschlüssel auf Reparaturmatte
@@ -317,6 +425,33 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L04:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L04-S-a.txt` oder `15:L04:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L04-S-b.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Tastensatz, Realsatz, Variationssatz)
 - Variante: a oder b (Protokoll L04a-v1 oder L04b-v2, nach Bildinhalt nicht eindeutig)
 - Eingelesen: F5c (A-103)
+
+## L07 · Bartschlüssel neben Funkschlüssel
+
+- Motiv: Bartschlüssel neben Funkschlüssel
+- Format: erzeugt 4:3 (2400x1792 px), Soll 3:2, Master `src/bilder/leistungen/sm24-l07-autoschluessel-kopieren-vergleich.webp` (1920x1280 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L07:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L07-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L07a.json` (Los J-08)
+- Variante: a (Protokoll L07a)
+- Eingelesen: F5d (A-107)
+
+## L09 · Diagnosegerät an der Fahrzeugschnittstelle
+
+- Motiv: Diagnosegerät an der Fahrzeugschnittstelle
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l09-autoschluessel-programmieren.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L09:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L09-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L09a.json` (Los J-08)
+- Variante: a (Protokoll L09a)
+- Eingelesen: F5d (A-107)
+
+## L10 · Schlüsselfräse im Betrieb
+
+- Motiv: Schlüsselfräse im Betrieb
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l10-autoschluessel-bart-fraesen.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L10:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L10-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L10a.json` (Los J-08)
+- Variante: a (Protokoll L10a)
+- Eingelesen: F5d (A-107)
 
 ## L11 · Neuer Autoschlüssel bei Schlüsselverlust
 
@@ -345,6 +480,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: b (Protokoll L13b-v3, nach Bildinhalt)
 - Eingelesen: F5c (A-103)
 
+## L14 · Fahrzeugöffnung mit Lackschutz
+
+- Motiv: Fahrzeugöffnung mit Lackschutz
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l14-autoschluessel-fahrzeugoeffnung.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L14:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L14-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L14a.json` (Los J-09)
+- Variante: a (Protokoll L14a)
+- Eingelesen: F5d (A-107)
+
 ## L15 · Fahrzeugschlüssel mit geöffnetem Transponderkopf
 
 - Motiv: Fahrzeugschlüssel mit geöffnetem Transponderkopf
@@ -352,6 +496,24 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:L15:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L15-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## L16 · Codeschlüssel mit unlesbarer Prägung
+
+- Motiv: Codeschlüssel mit unlesbarer Prägung
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/leistungen/sm24-l16-kopf-schluessel-nach-code.webp` (1920x1080 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L16:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L16-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L16a.json` (Los J-05)
+- Variante: a (Protokoll L16a)
+- Eingelesen: F5d (A-107)
+
+## L17 · Hausschlüssel werden fotografiert
+
+- Motiv: Hausschlüssel werden fotografiert
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/leistungen/sm24-l17-kopf-schluessel-nach-vorlage.webp` (1920x1080 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L17:S:c` in `_werkstatt/redesign-paket-2026-12/prompts/15-L17-S-c.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L17c.json` (Los J-05)
+- Variante: c (Protokoll L17c)
+- Eingelesen: F5d (A-107)
 
 ## L18 · Versandtasche mit Begleitschein
 
@@ -403,6 +565,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L25:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L25-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L26 · Zugang im Gewerbebetrieb
+
+- Motiv: Zugang im Gewerbebetrieb
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l26-zutritt-gewerbe.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L26:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L26-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L26a.json` (Los J-12)
+- Variante: a (Protokoll L26a)
+- Eingelesen: F5d (A-107)
+
 ## L28 · Hauseingang mit Sicherheitstechnik
 
 - Motiv: Hauseingang mit Sicherheitstechnik
@@ -427,6 +598,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:L31:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L31-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## L33 · Schutzbeschlag mit Zylinderabdeckung
+
+- Motiv: Schutzbeschlag mit Zylinderabdeckung
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l33-tuer-schutzbeschlag.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L33:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L33-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L33a.json` (Los J-09)
+- Variante: a (Protokoll L33a)
+- Eingelesen: F5d (A-107)
 
 ## L34 · Türzusatzschloss innen an der Wohnungstür
 
@@ -496,6 +676,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: b (Protokoll L42b)
 - Eingelesen: F5c (A-103)
 
+## L43 · Querriegelschloss innen an der Wohnungstür
+
+- Motiv: Querriegelschloss innen an der Wohnungstür
+- Format: erzeugt 4:3 (2400x1792 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l43-sicherheit-mechanisch.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L43:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L43-S-b.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L43b.json` (Los J-10)
+- Variante: b (Protokoll L43b)
+- Eingelesen: F5d (A-107)
+
 ## L44 · Smartphone mit Sicherheitsanwendung im Eingangsbereich
 
 - Motiv: Smartphone mit Sicherheitsanwendung im Eingangsbereich
@@ -520,6 +709,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:L46:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L46-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## L47 · Motorradschlüssel im Zündschloss
+
+- Motiv: Motorradschlüssel im Zündschloss
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/leistungen/sm24-l47-kopf-motorrad.webp` (1920x1080 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L47:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L47-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L47a.json` (Los J-10)
+- Variante: a (Protokoll L47a)
+- Eingelesen: F5d (A-107)
 
 ## L48 · Rollerschlüssel im Zündschloss
 
@@ -547,6 +745,24 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: a (Protokoll L50a-v1, Korrekturrunde)
 - Eingelesen: F5c (A-103)
 
+## L51 · Rahmenschloss am Fahrrad
+
+- Motiv: Rahmenschloss am Fahrrad
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/leistungen/sm24-l51-kopf-fahrrad.webp` (1920x1080 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L51:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L51-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L51a.json` (Los J-12)
+- Variante: a (Protokoll L51a)
+- Eingelesen: F5d (A-107)
+
+## L53 · Leere Schlüsselgehäuse in verschiedenen Formen
+
+- Motiv: Leere Schlüsselgehäuse in verschiedenen Formen
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/leistungen/sm24-l53-kopf-customizing.webp` (1920x1080 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:L53:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L53-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/L53a.json` (Los J-11)
+- Variante: a (Protokoll L53a)
+- Eingelesen: F5d (A-107)
+
 ## L54 · Hand mit Schlüssel vor der Rohlingswand
 
 - Motiv: Hand mit Schlüssel vor der Rohlingswand
@@ -572,6 +788,24 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: nicht protokolliert
 - Eingelesen: F5b (A-096)
 
+## R04 · Hauseingang mit Klingeltableau ohne Namen
+
+- Motiv: Hauseingang mit Klingeltableau ohne Namen
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r04-ratgeber-schliessanlage.webp` (1600x1000 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R04:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-R04-S-b.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R04b.json` (Los J-14)
+- Variante: b (Protokoll R04b)
+- Eingelesen: F5d (A-107)
+
+## R06 · Terrassentür mit abschließbarem Griff
+
+- Motiv: Terrassentür mit abschließbarem Griff
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r06-ratgeber-einbruchschutz.webp` (1600x1000 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R06:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R06-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R06a.json` (Los J-11)
+- Variante: a (Protokoll R06a)
+- Eingelesen: F5d (A-107)
+
 ## R08 · Mechanischer und digitaler Zylinder
 
 - Motiv: Mechanischer und digitaler Zylinder
@@ -579,6 +813,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:R08:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R08-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## R09 · Hand fotografiert einen Hausschlüssel
+
+- Motiv: Hand fotografiert einen Hausschlüssel
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r09-tutorial-schluessel-fotografieren.webp` (1600x1000 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R09:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R09-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R09a.json` (Los J-12)
+- Variante: a (Protokoll R09a)
+- Eingelesen: F5d (A-107)
 
 ## R11 · Leeres Formular nach Art eines Fahrzeugscheins
 
@@ -596,6 +839,24 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:R12:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R12-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## R13 · Schlüssel in der Versandtasche
+
+- Motiv: Schlüssel in der Versandtasche
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r13-tutorial-einschicken.webp` (1600x1000 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R13:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R13-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R13a.json` (Los J-12)
+- Variante: a (Protokoll R13a)
+- Eingelesen: F5d (A-107)
+
+## R14 · Ausgebauter Zylinder neben dem Lineal
+
+- Motiv: Ausgebauter Zylinder neben dem Lineal
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r14-tutorial-profilzylinder-messen.webp` (1600x1000 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R14:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R14-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R14a.json` (Los J-12)
+- Variante: a (Protokoll R14a)
+- Eingelesen: F5d (A-107)
+
 ## R15 · Doppelzylinder mit zwei steckenden Schlüsseln
 
 - Motiv: Doppelzylinder mit zwei steckenden Schlüsseln
@@ -604,6 +865,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:R15:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R15-S-a.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Frässatz, Realsatz)
 - Variante: a (Protokoll R15a)
 - Eingelesen: F5c (A-103)
+
+## R16 · Ein Schlüssel vor drei gleichen Türen
+
+- Motiv: Ein Schlüssel vor drei gleichen Türen
+- Format: erzeugt 16:9 (2752x1536 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r16-tutorial-gleichschliessend.webp` (1600x1000 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `15:R16:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R16-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R16a.json` (Los J-13)
+- Variante: a (Protokoll R16a)
+- Eingelesen: F5d (A-107)
 
 ## R17 · Schlüsselbund mit hervorgehobenem Schlüssel
 

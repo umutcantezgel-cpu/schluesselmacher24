@@ -168,12 +168,13 @@ header a[aria-label$='Startseite'] > span {
     /* Druck auf eine Kachel (B-34): derselbe Lichthof, kurz kräftiger */
     --leuchten-druck: 0 0 24px 2px oklch(var(--area) / 0.42);
 
-    /* Layout. `--header-height` ist die Höhe des klebenden Kopfteils: am Telefon Zeile 1 (64 px); ab 768 px
-       steht der Kopf im Fluss und klebt nicht, dort ist sie 0 (Dokument 07, Abschnitt 2; Dokument 06, 12.4). */
+    /* Layout. `--header-height` ist die Höhe des klebenden Kopfs: am Telefon Zeile 1 (64 px), ab 768 px die
+       Kopfzeile (96 px); er klebt auf allen Breiten und kehrt beim Hochscrollen zurück (Dokument 07, Abschnitt 2;
+       Dokument 06, 12.4; A-107). */
     --header-height: 4rem;
     --shell-max: 1280px;
     --shell-max-shop: 1440px;
-    /* Höhe des kompakten Kopfs am Telefon (beim Hochscrollen) */
+    /* Höhe des kompakten Kopfs beim Hochscrollen (am Telefon 64 px, ab 768 px 96 px) */
     --kopf-kompakt: 4rem;
 
     /* Typoskala — fließend zwischen 390 und 1440 px Breite (KERN K-005, 2.0 für Laien:
@@ -224,7 +225,8 @@ header a[aria-label$='Startseite'] > span {
 
   @media (min-width: 768px) {
     :root {
-      --header-height: 0px;
+      --header-height: 6rem;
+      --kopf-kompakt: 6rem;
     }
   }
 }
@@ -329,15 +331,9 @@ header a[aria-label$='Startseite'] > span {
 
   html {
     -webkit-text-size-adjust: 100%;
-    /* Fokus und Sprungziele nie unter dem kompakten Kopf am Telefon (WCAG 2.4.11; Dokument 06, 12.1).
-       Ab 768 px steht der Kopf im Fluss: 1rem Luft genügt. */
+    /* Fokus und Sprungziele nie unter dem zurückkehrenden Kopf (WCAG 2.4.11; Dokument 06, 12.1): am Telefon
+       4rem, ab 768 px 6rem (`--kopf-kompakt`), dazu 1rem Luft. */
     scroll-padding-top: calc(var(--kopf-kompakt) + 1rem);
-  }
-
-  @media (min-width: 768px) {
-    html {
-      scroll-padding-top: 1rem;
-    }
   }
 
   /*

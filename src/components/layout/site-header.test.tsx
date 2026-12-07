@@ -106,12 +106,13 @@ afterEach(() => {
 });
 
 describe('Kopf: Aufbau (Dokument 07, Abschnitt 2)', () => {
-  it('ist die Landmarke <header>, hell, nicht fixiert, Zustand voll', () => {
+  it('ist die Landmarke <header>, hell, klebend statt fixiert, Zustand voll', () => {
     zeichnen();
     expect(kopf().getAttribute('data-kopf')).toBe('voll');
     const k = klassen(kopf());
-    expect(k).toEqual(expect.arrayContaining(['relative', 'max-md:sticky', 'max-md:top-0', 'z-header', 'border-b', 'border-border', 'bg-surface']));
+    expect(k).toEqual(expect.arrayContaining(['sticky', 'top-0', 'z-header', 'border-b', 'border-border', 'bg-surface']));
     expect(k).not.toContain('fixed');
+    expect(k).not.toContain('relative');
     expect(kopf().querySelector('.shell')?.className).toContain('h-16');
     expect(kopf().querySelector('.shell')?.className).toContain('md:h-24');
   });

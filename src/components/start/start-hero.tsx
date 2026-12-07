@@ -13,7 +13,8 @@ import { StartHeroMotion } from './start-hero-motion';
  * direction“), darunter das Hochformat 15:26. Nur dieses Bild lädt sofort (`eager`, `fetchPriority`
  * high); kein `priority`, kein Vorladen. Ohne freigegebenes Bild bleibt die dunkle Fläche allein
  * (Ausweichform, Dokument 07, Abschnitt 20): kein Platzhalter, keine Zeichnung, kein Verlauf.
- * Unten bleibt Platz für die Aufgaben-Kacheln, die 112 px (mobil 56 px) in den Hero ragen.
+ * Unten bleibt Platz für die Aufgaben-Kacheln, die 112 px (mobil 56 px) in den Hero ragen; der Hero ist so
+ * niedrig, dass die Kacheln bei 1440 × 900 ganz im ersten Bildschirm stehen (A-107, Nutzerwunsch 07.12.2026).
  * Motion-Paket M1: Die H1 steigt Wort für Wort aus der Maske, Lead und Aktionen folgen gestaffelt
  * (reines CSS, ohne JavaScript und bei „ruhig“ sofort da). Nur mit Bild kommt die Bühne dazu
  * (`StartHeroMotion`); ohne Bild bleibt die dunkle Fläche allein.
@@ -60,7 +61,7 @@ export function StartHero({ titel, lead, aktionen, bildId = 'H01', titelId = 'st
         <HeroBild bildId={bildId} />
         {mitBild ? <StartHeroMotion /> : null}
       </div>
-      <div className="shell pb-[104px] pt-14 lg:min-h-[680px] lg:pb-[184px] lg:pt-24">
+      <div className="shell pb-[80px] pt-10 lg:min-h-[560px] lg:pb-[168px] lg:pt-24">
         <div className="max-w-[695px]">
           <KineticMaskText
             as="h1"
