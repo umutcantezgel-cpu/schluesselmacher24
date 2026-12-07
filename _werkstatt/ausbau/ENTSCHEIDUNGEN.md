@@ -1037,3 +1037,13 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - Suche: Das Feld der Ergebnisseite übernimmt den Suchbegriff nicht. Erkennt die Suche einen Schlüsselcode, könnte die Ergebnisseite den Code-Vorschlag zeigen (zu S4). Doppelte Treffer mit gleichem Titel und Ziel: „Schlüssel nach Code“ als Kategorie und als Leistung, „Customizing und Modifikation“ zweimal.
 - Offen aus A-110 und weiter gültig: Sobald es echte Artikel gibt oder das Schaufenster endet, `/suche/index-daten` abrufen und mit den Daten vergleichen. Ob `revalidatePath` die statische Route erneuert, ist nicht belegt.
 - Rückfall: Die Produktion aus b231b0e bleibt bei Vercel als Rollback-Kandidat; zurückgerollt wird nur auf Anweisung. Jeder weitere Push auf main braucht eine neue Anweisung.
+
+## A-112 · Livegang 19: Die vier Bilder aus MA-71 bleiben, alles auf main (2026-12-07 10:12, Nutzer)
+- Der Nutzer schrieb am 07.12. um 10:12 „Die vier Bilder bleiben drin, alles live stellen“. Damit sind G2 und G3 für genau diesen Schritt aufgehoben (wie A-093, A-095, A-101, A-106, A-108 und A-111).
+- Die vier Bilder sind L03, L04, L50 und R04 aus MA-71:
+  - Nach A-100 waren sie entfernt. Mit den Aufträgen aus Los J-14 sind sie neu erzeugt und wieder belegt: L04 und L50 in F5c (A-103), L03 und R04 in F5d (A-107). Live sind sie seit Livegang 16 und 17.
+  - Sie bleiben, wie sie sind. Runde 3 (A-109) hat keine Aufträge für sie. Verbindlich wählt weiter der Inhaber (A-094).
+  - Bildstellen: L03 im Inhalt von `/autoschluessel/marken`; L04 im Kopf von `/autoschluessel/funkschluessel` und in der Leistungskarte Funkschlüssel auf `/autoschluessel`; L50 im Kopf von `/seniorenmobile` (bewusst nicht in der Sitemap); R04 im Kopf des Ratgebers „Welche Schließanlage passt?“ und in den Ratgeber-Karten auf `/` und `/ratgeber`.
+  - MA-71 hat einen Nachtrag, die Lückenanalyse der Bildaufträge einen Stand.
+- Umfang: der Arbeitsbranch seit main 6925b1b, nur Werkstatt-Dateien: A-111 und STATUS (1c2d290), drei Herzschläge und diese Entscheidung. Code, Inhalte und Bilder ändern sich nicht.
+- Nicht enthalten, wie in A-111: Schaufenster aus (Bestellungen und Zahlungen), Suchmaschinen, Stripe live, Postfach (B1). Das Folgepaket aus A-111 ist ohne Anweisung nicht gebaut.

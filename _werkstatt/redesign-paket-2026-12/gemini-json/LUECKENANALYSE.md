@@ -51,6 +51,9 @@ Aufträge stehen im neuen Los J-14. Die Prüfpunkte stammen aus der Jury zu MA-7
 | R04 | R04a, R04b | `/ratgeber/welche-schliessanlage-passt` (Kopf), Ratgeber-Karten auf `/` und `/ratgeber` |
 | L50 | L50a | `/seniorenmobile` (Kopf; die Seite steht bewusst nicht in der Sitemap) |
 
+**Stand 7.12. (A-112):** Alle vier Stellen sind wieder belegt, mit neu erzeugten Bildern aus diesen Aufträgen: L04 und L50 in F5c (A-103),
+L03 und R04 in F5d (A-107). Live sind sie seit Livegang 16 und 17. Der Nutzer hat am 7.12. bestätigt, dass sie bleiben.
+
 ## Nachtrag A-102: Nachbesserung K20 und K21
 
 Keine Lücke, aber ein Bildmangel aus der Sichtprüfung von Livegang 15 (A-101): Die Master von K20 (Knaufzylinder,
