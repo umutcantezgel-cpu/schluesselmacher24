@@ -1045,5 +1045,5 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Sie bleiben, wie sie sind. Runde 3 (A-109) hat keine Aufträge für sie. Verbindlich wählt weiter der Inhaber (A-094).
   - Bildstellen: L03 im Inhalt von `/autoschluessel/marken`; L04 im Kopf von `/autoschluessel/funkschluessel` und in der Leistungskarte Funkschlüssel auf `/autoschluessel`; L50 im Kopf von `/seniorenmobile` (bewusst nicht in der Sitemap); R04 im Kopf des Ratgebers „Welche Schließanlage passt?“ und in den Ratgeber-Karten auf `/` und `/ratgeber`.
   - MA-71 hat einen Nachtrag, die Lückenanalyse der Bildaufträge einen Stand.
-- Umfang: der Arbeitsbranch seit main 6925b1b, nur Werkstatt-Dateien: A-111 und STATUS (1c2d290), drei Herzschläge und diese Entscheidung. Code, Inhalte und Bilder ändern sich nicht.
+- Umfang: der Arbeitsbranch seit main 6925b1b, nur Werkstatt-Dateien: A-111 und STATUS (1c2d290), sechs Herzschläge und diese Entscheidung (6424355). Code, Inhalte und Bilder ändern sich nicht.
 - Nicht enthalten, wie in A-111: Schaufenster aus (Bestellungen und Zahlungen), Suchmaschinen, Stripe live, Postfach (B1). Das Folgepaket aus A-111 ist ohne Anweisung nicht gebaut.
