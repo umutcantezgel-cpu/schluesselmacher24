@@ -18,6 +18,12 @@ keine Bildstelle hat (unten).
 hier 68 Bild-IDs mit 123 JSON-Prompts und die 6 Nachbesserungen für K20 und K21. Die Tabellen unten zeigen den Stand
 vor F5c; an den Stellen der neun Bilder steht auf dem Arbeitsbranch kein Platzhalter mehr.
 
+**Stand 7.12., 15:41 (Runde 4, BP-JSON-4, A-113):** Live steht noch für 19 Bild-IDs ein Platzhalter. Für 17 davon hat
+das Paket `runde4/` je einen Auftrag (Teil 1): DE-H1, A04, F01, F02, K17, L05, L06, L08, L24, L29, L32, L36, L52,
+R03, R05, R07 und R10. Die beiden übrigen, E03 und E04, brauchen echte Fotos des Inhabers. Dazu kommen die Mobil-Köpfe
+für H01 und DE-H1 bis DE-H5 (Teil 2) und die geplanten Bilder ohne Bildstelle B03, L20, L27, DE-01 bis DE-08, DE-10 und
+DE-T1 (Teil 3).
+
 ## Eingebaut (Paket BP-STELLEN-2, A-099)
 
 | Bild-ID | Seite | Stelle | Grundlage |

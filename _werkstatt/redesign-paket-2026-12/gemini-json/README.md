@@ -50,6 +50,14 @@ Sie sind eingearbeitet, unter anderem: Shift-Objektiv für alle Mobil-Köpfe, de
 Riegel, der Lichtsatz ist positiv gefasst, und Fehlbilder werden nicht mehr aufgezählt. Lose und Nummern bleiben gleich.
 Neue Versuche nehmen Fassung 2; die Fassung steht in jeder Protokollzeile.
 
+**Nachtrag 7.12., 15:41 (Runde 4, BP-JSON-4, A-113):** Für den nächsten Lauf gilt das Paket **`runde4/`**. Es ist
+einfacher als Runde 3 und enthält nur, was der Seite heute fehlt: 36 Zeilen, je Bildstelle ein Auftrag. Das sind 17
+Platzhalter (Teil 1), 6 Mobil-Köpfe (Teil 2) und 13 geplante Bilder ohne Bildstelle (Teil 3). Claude in Chrome bekommt
+einen einzigen Text, `runde4/START-CHROME.md`, und holt jeden Prompt über die Rohadresse aus `runde4/p/`. Ein
+Laufwerkzeug und eine CSV gibt es nicht. Grundlage sind die gehärteten Aufträge der Runde 3 (Fassung 2). Dazu kommen
+Felder für echte Fotosprache: Kamera, Maße, Lichtwirkung, Oberflächen und Echtheit, bei Zeichnungen die
+Zeichengenauigkeit. `runde3/` bleibt als Nachschlagewerk.
+
 ## Was wo liegt
 
 | Pfad | Inhalt |
@@ -192,6 +200,12 @@ Danach das Paket der Runde 3 neu bauen (liest `auftraege/`, schreibt `runde3/`; 
 
 ```bash
 python3 _werkstatt/redesign-paket-2026-12/werkzeuge/runde3_paket.py
+```
+
+Das Paket der Runde 4 entsteht ebenso aus `auftraege/` (schreibt `runde4/`; `--pruefen` schreibt nichts):
+
+```bash
+python3 _werkstatt/redesign-paket-2026-12/werkzeuge/runde4_paket.py
 ```
 
 Quellen: `prompts/*.txt` (Dokumente 14 und 15, wortgleich), `fusion/GEMINI-DESIGNELEMENTE.md`, `auftraege.csv`.
