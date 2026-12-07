@@ -1136,3 +1136,39 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Der Lauf selbst: Der Nutzer fügt `START-CHROME.md` in Claude in Chrome ein.
   - Danach CODE: Zuordnung der Downloads, eigene Prüfung, Einlesen mit `bilder-einlesen.mjs`, Register und Bildstellen. Ein Bild geht erst nach dieser Prüfung live.
   - MA-72, MA-73 und die bindende Bildwahl des Inhabers (A-094).
+
+## A-114 · Livegang 20, Einfrieren und Übergabe an einen neuen Chat (2026-12-07 18:18, Nutzer)
+- Der Nutzer schrieb am 07.12. um 18:18: „Okay, stell alles live, friere alles ein, was du jetzt hier in diesem Chat hast. Wir hören jetzt hier auf und wir fangen einen neuen Chat an. Dafür brauche ich jetzt von dir einen Übergabe-Prompt, den du ausgeben kannst, damit ich in einem neuen Chat weitermachen kann. Mit den Aufgaben und mit der Webseite.“
+- Damit sind G2 und G3 für genau diese Schritte aufgehoben (wie A-111 und A-112): Livegang 20 und ein zweiter Fast-Forward von main auf den eingefrorenen Stand. Mit dieser Entscheidung endet die Sitzung 5e517e4d.
+- Livegang 20:
+  - Umfang: der Arbeitsbranch seit main 56a7954 (Livegang 19), nur Werkstatt-Dateien. Das sind Runde 4 (BP-JSON-4, A-113) mit `gemini-json/runde4/` und `werkzeuge/runde4_paket.py`, die Nachträge in Lückenanalyse und README von `gemini-json`, A-113, STATUS und Herzschläge. Code, Inhalte, Bilder und Konfiguration ändern sich nicht.
+  - Vor dem Push geprüft (18:20):
+    - main 56a7954 ist Vorfahr von 411b2a5, also Fast-Forward.
+    - Der Unterschied umfasst 46 Dateien unter `_werkstatt/` (41 neu, 5 geändert; 2825 Zeilen hinzu, 4 entfernt). Keine gesperrten Pfade; in den hinzugefügten Zeilen stehen keine Geheimnisse, Modellkennungen oder persönlichen Angaben.
+    - Build und Laufzeit lesen keine dieser Dateien: `tsconfig.json` schließt `_werkstatt` aus, die Dateiverfolgung in `next.config.ts` nimmt nur `content/`, Schriften und pdfkit mit. Die Prüfungen von b963ecf (A-110) gelten weiter.
+  - Fast-Forward main 56a7954..411b2a5 um 18:21:30. Der Build bei Vercel lief grün; die Produktion liefert seit 18:24 das neue Deployment aus, auf allen sechs Domains.
+  - Öffentlich geprüft, nur lesend, höchstens ein Abruf je Sekunde, mit `werkzeuge/livegang/lauf.sh` gegen die Grundlinie von Livegang 19:
+    - Messwerte ohne Abweichung: 161 Seiten (154 der Sitemap und 7 Zusatzseiten) und die Fehlerseite, Status, noindex in Kopf und Meta, Satz zu KI-Symbolbildern, Startskript, 93 Register-IDs und 858 Beträge auf 82 Seiten.
+    - Der Suchindex ist bytegleich, alle 60 Beispiele antworten mit 404. robots.txt ist gleich, die fünf Nebendomains leiten mit 308 auf www.
+    - HTML gegen Livegang 19: 148 von 162 Seiten sind nach dem Ersetzen der Deployment-Kennung bytegleich. Bei 14 Seiten unterscheiden sich nur Reihenfolge und Nummerierung der RSC-Nutzlast aus dem Build. Markup ohne Skripte, sichtbarer Text, Skriptdateien und RSC-Zeilen sind auf allen 162 Seiten gleich.
+    - Vercel meldet keine Laufzeitfehler.
+  - Gegenprüfung durch zwei unabhängige Prüfer (Haiku) mit eigenen Methoden; keine Aussage ist widerlegt.
+    - Gleichheit: Vorfahr und Pfade bestätigt, Build-Konfiguration gelesen. Zwölf frische Abrufe stimmen im sichtbaren Text und in den Skriptdateien mit Livegang 19 überein, noindex steht überall in Kopf und Meta.
+    - Auslieferung: Das Deployment ist READY, Ziel production, Commit 411b2a5, mit allen sechs Domains. Das Deployment von Livegang 19 (56a7954) steht als Rückfall bereit. Keine Laufzeitfehler; robots.txt, Sitemap mit 154 Adressen, Suchindex mit noindex, Nebendomains mit 308.
+    - Ein Prüfer vermutete einen Verstoß gegen G13, weil Werkstatt-Dateien im öffentlichen Repo auf main liegen; die Dateien selbst hatte er nicht gelesen. Am Inhalt widerlegt: keine Angaben zu Einkauf, Provision, Verträgen, Zahlen des Inhabers oder Kunden, keine Fotos. Die Dateien lagen vorher schon auf dem öffentlichen Arbeitsbranch, und die Webseite liefert `_werkstatt/` nicht aus (404). Eine Jury war nicht nötig.
+    - Hinweis ohne Handlung: /kontakt antwortet mit 404. Die Adresse kommt nur in Tests vor, keine Seite verlinkt sie.
+- Einfrieren:
+  - Gesichert, bisher nur im Scratchpad oder ungetrackt:
+    - `werkzeuge/livegang/`: die Prüfwerkzeuge der Livegänge (`lauf.sh`, `http.mjs`, `vergleich.mjs`, `vergleich-tief.mjs`, `LIESMICH.md`);
+    - `werkzeuge/workflows/`: die Workflow-Skripte dieser Sitzung als Archiv mit `LIESMICH.md`, ohne Team- und Projektkennungen;
+    - `berichte/BP-JSON-4-gegenpruefung.json` und `BP-JSON-4-schlusspruefung.json`;
+    - `redesign-paket-2026-12/werkzeuge/runde4_rohadressen.py`.
+  - Nicht gesichert sind die Rohdaten im Scratchpad: HTML-Abzüge der Livegänge, Bildausschnitte und das Runde-4-ZIP. Sie lassen sich neu erzeugen oder gehören nach MA-74 nicht nach GitHub.
+  - Lokale Zweige `fa-*` aus früheren Etappen: Alle ihre Commits sind per Patch im Repo enthalten.
+  - PRUEFPUNKT ist neu geschrieben, STATUS hat eine neue Kopfzeile und einen Eintrag, HERZSCHLAG steht auf ÜBERGABE. Weckrufe sind keine offen, einen Wachhund gibt es nicht.
+  - Letzter Schritt: Herzschlag ÜBERGABE, Push, dann der zweite Fast-Forward von main auf genau diesen Stand. Der Unterschied enthält nur Werkstatt-Dateien. Das Ergebnis steht in der Schlussantwort an den Nutzer; die neue Sitzung prüft beim Start, dass `origin/main` gleich dem Kopf des Arbeitsbranchs ist.
+- Übergabe:
+  - `_werkstatt/ausbau/UEBERGABE.md` ist der Übergabe-Prompt für den neuen Chat. Er enthält den Start, die Webseite heute, die offenen Aufgaben, die Regeln, die Arbeitsweise des Nutzers, Werkzeuge, bekannte Fallen und die Statuszeile. Offene Aufgaben sind der Runde-4-Lauf, die Entscheidungen von Nutzer und Inhaber und Code nur auf Anweisung.
+  - Der Nutzer bekommt ihn als Text im Chat und als Datei.
+  - Gegenprüfung durch drei Prüfer (Fakten, frischer Chat, Vollständigkeit und Sicherheit) und eine Jury: läuft bei diesem Zwischenstand; das Ergebnis trägt der nächste Commit nach.
+- Offen: alles aus Abschnitt 3 von `UEBERGABE.md`, vor allem der Runde-4-Lauf (A-113) und MA-74.

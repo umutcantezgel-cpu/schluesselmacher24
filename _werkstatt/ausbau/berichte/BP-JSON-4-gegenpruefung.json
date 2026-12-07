@@ -1,0 +1,651 @@
+{
+ "befunde": [
+  {
+   "pruefer": "szene-1",
+   "auftrag": "R10a",
+   "feld": "scene / must_show / critical_details (Sichtbarkeit des Schlüssels unter dem Telefon)",
+   "schwere": "hoch",
+   "problem": "Physisch widersprüchlich: Das Telefon liegt flach und direkt über dem Schlüssel, ist aber undurchsichtig. Von oben gesehen verdeckt es den Schlüssel vollständig, der Schlüssel kann also nicht gleichzeitig 'unter dem Telefon' und im Bild sichtbar sein. Die Bildvorgabe verlangt beides (Telefon mit Kamerabild und sichtbarer Schlüssel darunter). Das Bildmodell würde einen Schlüssel durch das Telefon hindurch oder daneben zeichnen.",
+   "beleg": "scene: \"One hand, cropped at the wrist, holds a smartphone flat directly above the key\" / scene: \"Seen from slightly behind and above the phone, the screen and the key below it sit in the centre of the frame.\"",
+   "vorschlag": "One hand, cropped at the wrist, holds a smartphone flat about 10 cm above the table, offset to the side of the key rather than over it, with its screen facing up and its rear camera facing down onto the key, so that the key lies fully visible just beside the phone's lower edge."
+  },
+  {
+   "pruefer": "szene-1",
+   "auftrag": "R10a",
+   "feld": "photography",
+   "schwere": "mittel",
+   "problem": "Schärfe physikalisch nicht erreichbar: Bei 50 mm und f/8 aus üblicher Nahdistanz (rund 40 bis 60 cm) beträgt die Schärfentiefe nur etwa 3 bis 6 cm. Telefonschirm und Schlüssel liegen aber rund 10 cm in der Tiefe auseinander. Beide können nicht zugleich scharf sein. Die Aussage ist zudem an die verdeckte Anordnung gekoppelt.",
+   "beleg": "photography: \"At f/8 both the phone screen and the key below it are sharp, while the room behind falls out of focus.\"",
+   "vorschlag": "Photograph from about 1 m with a 50 mm lens at f/16, ISO 200: the phone screen and the key on the table are both in focus, while the room behind falls gradually out of focus."
+  },
+  {
+   "pruefer": "szene-1",
+   "auftrag": "L08a",
+   "feld": "photography",
+   "schwere": "mittel",
+   "problem": "Optik widerspricht der Bildvorgabe: Bei 85 mm, f/5.6 und etwa 50 cm Abstand beträgt die Schärfentiefe nur rund 1 cm. Zwei 10 cm lange Schlüssel in Dreiviertelansicht von schräg oben lassen sich so nicht über ihre Länge scharf abbilden. Die Vorgabe 'both keys sharp' ist damit physikalisch nicht erreichbar, auch wenn die Klingen in einer Ebene liegen.",
+   "beleg": "photography: \"Close-up photograph: full-frame camera, 85 mm lens at f/5.6, ISO 200, about 50 cm from the keys, viewpoint as described in the scene.\" / scene: \"Three-quarter view from the front, slightly from above, both keys sharp in the centre of the frame.\"",
+   "vorschlag": "Close-up photograph: full-frame camera, 85 mm lens at f/11, ISO 200, about 1 m from the keys, viewpoint as described in the scene, with the focus on the two blades, which lie in one plane."
+  },
+  {
+   "pruefer": "szene-1",
+   "auftrag": "L29a",
+   "feld": "critical_details (Lage des Zylindernockens)",
+   "schwere": "mittel",
+   "problem": "Mechanisch unplausibel: Bei einem Europrofilzylinder sitzt der Nocken am inneren Ende des Zylinderkörpers und nicht in der Mitte. Die Angabe 'halfway along' würde das Bild zu einer falschen Einbaugeometrie verleiten. Hinweis: Der Familienblock hardware_rules nennt ebenfalls 'a cam in the middle'. Das ist außerhalb des Prüfgegenstands, hat aber denselben Fehler.",
+   "beleg": "critical_details: \"Halfway along the cylinder body sits the flat steel cam, turned down in line with the narrow web, so that the cylinder can slide into the lock.\"",
+   "vorschlag": "The flat steel cam sits at the inner end of the cylinder body, out of view, turned in line with the narrow web, so that the cylinder can slide into the lock."
+  },
+  {
+   "pruefer": "szene-1",
+   "auftrag": "L29a",
+   "feld": "scene / critical_details (Ort der Zylinderübergabe)",
+   "schwere": "mittel",
+   "problem": "Zweideutig und mechanisch widersprüchlich: Die Szene spielt an der schmalen Türkante, der neue Zylinder wird aber 'just in front of the escutcheon opening' gehalten. Die Rosette sitzt auf der Türblattfläche, nicht an der Schmalkante. Zudem heißt es 'never a cylinder' für die Schmalkante. Das Modell kann nicht entscheiden, wo der Zylinder gehalten wird und ob er von der Flächen- oder der Kantenseite einzusetzen ist.",
+   "beleg": "critical_details: \"the hand holds it by its body just in front of the escutcheon opening, ready to push it in.\" / critical_details: \"the narrow edge with the faceplate shows only the latch, the bolt and the head of the long fixing screw, never a cylinder or a keyway.\"",
+   "vorschlag": "The hand holds the new cylinder by its body in front of the round escutcheon on the face of the door, its keyed end pointing toward the opening, ready to push it in from the face side; the narrow edge shows only the faceplate, the latch and the head of the long fixing screw."
+  },
+  {
+   "pruefer": "szene-2",
+   "auftrag": "R03a",
+   "feld": "true_scale",
+   "schwere": "mittel",
+   "problem": "Das neue Maßfeld macht den Rahmen des alten Szenentexts unmöglich: Eine gefaltete Zollstock-Einheit von 23 cm liegt nicht 'von der Falle bis zum Zylinderende' über der Türkante (Türblattdicke etwa 5 bis 7 cm), und critical_details verlangt zugleich, dass die gleich langen Enden über beide Türflächen hinausragen. Szene und Maßangabe beschreiben damit zwei verschiedene Anordnungen des Maßbands.",
+   "beleg": "true_scale: \"The folded folding rule is about 23 cm long and 1.6 cm wide\"; scene: \"runs across the door edge from the forend to the end of the cylinder\"; critical_details: \"equal lengths reach past the inner and the outer face of the door\"",
+   "vorschlag": "Replace the scene phrase with: \"...and rests across the door edge, its two ends reaching past the inner and the outer face of the door, with the folded folding rule about 23 cm long.\""
+  },
+  {
+   "pruefer": "szene-2",
+   "auftrag": "L27a",
+   "feld": "photography",
+   "schwere": "niedrig",
+   "problem": "Die Blickrichtung 'entlang der Falz' auf Bolzenhöhe ist zweideutig: Die Falz verläuft senkrecht, und bei 85 mm und f/4 aus nächster Nähe reicht die Schärfentiefe nur wenige Millimeter. Die Formulierung kann dazu führen, dass die 20 cm lange Schließplatte in Blickrichtung verschwimmt oder der Bolzen nicht eindeutig zur Platte zeigt. Eine eindeutige Blickrichtung würde die beiden scharfen Hauptelemente besser absichern.",
+   "beleg": "scene: \"Camera close to the gap between door edge and frame, looking along the rebate at the height of the bolt\"; photography: \"85 mm lens at f/4\"",
+   "vorschlag": "Camera close to the gap between door edge and frame, looking straight across the gap at bolt height, so that the hook bolt and the face of the strike plate are both in sharp focus."
+  },
+  {
+   "pruefer": "koepfe",
+   "auftrag": "DE-H1",
+   "feld": "light_behaviour",
+   "schwere": "mittel",
+   "problem": "Das Feld verweist auf eine warme Lichtquelle, die 'in der Szene beschrieben' sei. Die Szene beschreibt aber keine Lampe; die Lichtquelle taucht nur im Feld lighting auf und ist nirgends platziert. Das Bildmodell kann dadurch eine sichtbare Lampe ins Bild setzen.",
+   "beleg": "\"the single warm light source of about 2700 K described in the scene falls off quickly with distance\"",
+   "vorschlag": "Cool blue-hour skylight gives soft, low ambient light; the single warm light source of about 2700 K lies outside the frame and is not visible; its light falls off quickly with distance and grazes the nearby surfaces, revealing their texture; everything outside its reach stays in deep, cool shadow, and no light or highlight reaches the empty area reserved for text."
+  },
+  {
+   "pruefer": "koepfe",
+   "auftrag": "DE-H1-mobil",
+   "feld": "light_behaviour",
+   "schwere": "mittel",
+   "problem": "Derselbe Fehler wie in DE-H1: Die Szene beschreibt keine warme Lichtquelle, das Feld verweist aber auf eine 'in der Szene beschriebene' Quelle. Eine sichtbare Lampe im Bild wäre die Folge.",
+   "beleg": "\"the single warm light source of about 2700 K described in the scene falls off quickly with distance\"",
+   "vorschlag": "Cool blue-hour skylight gives soft, low ambient light; the single warm light source of about 2700 K lies outside the frame and is not visible; its light falls off quickly with distance and grazes the nearby surfaces, revealing their texture; everything outside its reach stays in deep, cool shadow, and no light or highlight reaches the empty area reserved for text."
+  },
+  {
+   "pruefer": "koepfe",
+   "auftrag": "DE-H3-mobil",
+   "feld": "light_behaviour",
+   "schwere": "mittel",
+   "problem": "Widerspruch zur Szene: Die Szene legt die einzige warme Lichtquelle weit hinter die Türen ('warm light spilling from one open office far behind'). Das Feld sagt aber, sie 'grazes the nearby surfaces', also streife die nahen Flächen. Ein weit entferntes, schwaches Licht kann die nahen Flächen nicht streifen; das Modell würde sonst die Korridorwände oder Türen vorne warm beleuchten.",
+   "beleg": "Szene: \"warm light spilling from one open office far behind\"; Feld: \"the single warm light source of about 2700 K described in the scene falls off quickly with distance, grazes the nearby surfaces and reveals their texture\"",
+   "vorschlag": "Cool blue-hour skylight gives soft, low ambient light; the single warm light source of about 2700 K lies far behind the doors at the end of the corridor and is not visible; its light falls off quickly with distance and reaches only the glass and floor at the far end, while the near doors and the corridor walls stay in cool blue shadow, and no light reaches the empty area reserved for text."
+  },
+  {
+   "pruefer": "koepfe",
+   "auftrag": "DE-H4-mobil",
+   "feld": "authenticity",
+   "schwere": "mittel",
+   "problem": "Direkter Widerspruch: Die Szene verlangt einen leuchtenden Statuslicht-Punkt ('glowing'), das Feld authenticity verbietet aber jeden Glow an Lichtquellen. Das Modell bekommt zwei gegensätzliche Anweisungen für dasselbe Lichtobjekt.",
+   "beleg": "Szene: \"a small warm status light glowing on the reader\"; authenticity: \"light sources without glow, halos or starbursts\"",
+   "vorschlag": "light sources appear as tiny, sharp points without halos or starbursts; the small status light on the reader is a tiny, sharp point of light, not a glowing area"
+  },
+  {
+   "pruefer": "koepfe",
+   "auftrag": "DE-H4-mobil",
+   "feld": "light_behaviour",
+   "schwere": "mittel",
+   "problem": "Sachlich falsch: Die Lichtquelle der Szene ist ein winziges Statuslicht am Leser. Ein so kleiner LED-Punkt kann die Tür und die Fassade nicht streifen und Oberflächenstrukturen nicht sichtbar machen. Das Feld verleitet das Bildmodell zu einem warmen Lichtschein über Glas und Putz, der physikalisch nicht passt.",
+   "beleg": "\"the single warm light source of about 2700 K described in the scene falls off quickly with distance, grazes the nearby surfaces and reveals their texture\" (Szene: \"a small warm status light glowing on the reader\")",
+   "vorschlag": "Cool blue-hour skylight gives soft, low ambient light; the small warm status light on the reader is a tiny point of light that casts no visible light on the door or the facade, and no light or highlight reaches the empty area reserved for text."
+  },
+  {
+   "pruefer": "freisteller-zeichnung",
+   "auftrag": "K17a",
+   "feld": "light_behaviour",
+   "schwere": "mittel",
+   "problem": "Das neue Feld light_behaviour verlangt, dass das Produkt keinen Schatten und keine Spiegelung wirft. Die Szene stellt beide Schlüssel aufrecht ohne sichtbare Auflage, ohne Props und ohne Bodenkontakt dar. Ohne jeden Kontaktschatten wirken die Schlüssel schwebend und physikalisch nicht gestützt; das neue Feld verschärft den alten Konflikt zwischen aufrechter Standposition und 'no shadow at all'.",
+   "beleg": "light_behaviour: \"...the product casts no shadow and no reflection.\" / scene: \"Both keys stand upright in frontal view, buttons facing the camera, the unfolded blade pointing down.\" / hardware_rules: \"No impossible shapes, no duplicated parts, no floating parts.\"",
+   "vorschlag": "The keys stand on a surface that is not shown; only a very faint contact shadow touches the lowest points of the blade and the bow of each key, and no cast shadow or reflection spreads across the background."
+  },
+  {
+   "pruefer": "freisteller-zeichnung",
+   "auftrag": "DE-06",
+   "feld": "camera",
+   "schwere": "mittel",
+   "problem": "Die Kamera verlangt eine Dreiviertelansicht von oben links um 30 Grad. Die Szene verlangt dagegen eine Seitenansicht mit Maßlinien, die die Länge von der Mitte bis zu den Stirnflächen angeben. Das neue Feld drawing_precision verlangt 'accurate proportions' und 'correct mechanical detail'. In einer perspektivischen Dreiviertelansicht sind Längenmaße aber verzerrt, die Maßlinien stimmen dann nicht mehr. Das Bildmodell wird zwischen beiden Blickwinkeln zerrissen.",
+   "beleg": "camera: \"Three-quarter view from the upper left at about 30 degrees, object turned slightly to the right...\" / scene: \"A single profile cylinder lies on its side, shown in side view, with thin drawn dimension lines...\" / drawing_precision: \"accurate proportions and correct mechanical detail\"",
+   "vorschlag": "Orthographic side view, camera square to the long axis of the cylinder with no perspective, so that the dimension lines read as true lengths."
+  },
+  {
+   "pruefer": "freisteller-zeichnung",
+   "auftrag": "DE-08",
+   "feld": "true_scale",
+   "schwere": "mittel",
+   "problem": "Das neue Feld true_scale gibt den Schlüssel mit etwa 6 cm Länge an. Die Szene verlangt, dass der Teil des Schlüssels unter der Lupe vergrößert dargestellt wird. Ohne Präzisierung kann das Modell den ganzen Schlüssel oder den vergrößerten Abschnitt als eigenes, größeres Objekt zeichnen. Der Maßangabe widerspricht das, und drawing_precision verlangt zugleich genaue Proportionen. Die Optik ist nicht klar gemacht, dass nur die Lupe vergrößert.",
+   "beleg": "true_scale: \"...the house key is about 6 cm long.\" / scene: \"...the part of the key under the lens slightly enlarged.\" / drawing_precision: \"accurate proportions and correct mechanical detail\"",
+   "vorschlag": "The key itself is drawn at its true length of about 6 cm; only the section seen through the lens is optically magnified, slightly, and the enlargement appears only inside the rim of the lens."
+  },
+  {
+   "pruefer": "freisteller-zeichnung",
+   "auftrag": "DE-02",
+   "feld": "drawing_precision",
+   "schwere": "niedrig",
+   "problem": "Die Szene zeigt Klemmbacken und Fräsrad ohne Maschinenkörper. Die Hardwareregel verbietet schwebende Teile. Das neue Feld drawing_precision verlangt 'correct mechanical detail', also eine mechanisch plausible Darstellung. Ein Klemmbacken und ein Fräsrad ohne jede Verbindung zu einer Grundplatte oder einem Arm sind nicht mechanisch korrekt und verleiten das Modell zu schwebenden Teilen.",
+   "beleg": "scene: \"Only the clamp, the blank and the cutter wheel are shown, without the machine body.\" / hardware_rules: \"No impossible shapes, no duplicated parts, no floating parts.\" / drawing_precision: \"...correct mechanical detail...\"",
+   "vorschlag": "Only the clamp jaws, the blank and the cutter wheel with its arm are shown, the machine frame cropped at the picture edge, so that each part visibly connects to a steel base plate or an arm running out of the frame."
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Prompt ins Eingabefeld bringen (Schritt 4)",
+   "feld": "2",
+   "schwere": "hoch",
+   "problem": "Schritt 4 verlangt, den Prompt „vollständig und unverändert“ einzufügen, sagt aber nicht, wie. Ein Browser-Agent kann einen rund 3 bis 7 KB langen Text tippen (langsam, Zeichen gehen verloren) oder kürzen. Die Prompt-Dateien sind 1,6 bis 7,2 KB groß.",
+   "beleg": "„Den Prompt vollständig und unverändert einfügen, ohne Zusatz. Anfang und Ende im Eingabefeld prüfen, senden.“",
+   "vorschlag": "„Den Prompt im Tab „Prompt“ komplett kopieren (Seitentext lesen oder Strg+A, Strg+C) und im Eingabefeld mit Strg+V einfügen. Nicht abtippen und nicht kürzen. Anfang „Generate exactly one image“ und Ende „}“ im Eingabefeld prüfen, dann senden.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Erkennen, wann ein Bild fertig ist (Schritt 5)",
+   "feld": "2",
+   "schwere": "mittel",
+   "problem": "„Fertig geladen“ ist nicht beschrieben. Der Agent kann nicht sicher erkennen, ob der Bildaufbau abgeschlossen ist, und er weiß nicht, was er bei mehreren Bildern tun soll.",
+   "beleg": "„Warten, bis das Bild ganz geladen ist, höchstens 3 Minuten. Nur das erste Bild zählt.“",
+   "vorschlag": "„Warten, bis am Bild der Download-Pfeil erscheint und keine Ladeanzeige mehr läuft; höchstens 3 Minuten. Liefert Gemini mehr als ein Bild, wird nur das erste geprüft und heruntergeladen; die übrigen nicht öffnen und nicht laden.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Zuordnung der Downloads sichern (Abschnitt 5)",
+   "feld": "5",
+   "schwere": "hoch",
+   "problem": "Die Zuordnung hängt an der Reihenfolge der Downloads. Gemini-Dateien heißen „Gemini_Generated_Image_*“ mit Zeitstempel und ohne ID. Ein versehentlicher Download oder ein Fehlklick verschiebt alle folgenden Zuordnungen, und Chrome benennt doppelte Namen um (z. B. „(1)“).",
+   "beleg": "„Die Reihenfolge der Downloads ordnet später die Dateien zu.“",
+   "vorschlag": "„Nach jedem Download den Dateinamen aus der Chrome-Downloadliste in die Protokollzeile übernehmen: `Nr · ID · Konto · ok · hh:mm:ss · Dateiname · was man sieht (5 bis 8 Wörter)`. Die Übergabe enthält diese Tabelle.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Widerspruch: ein Bild je Zeile und Zugabe (Abschnitt 5 und Auftrag)",
+   "feld": "5",
+   "schwere": "mittel",
+   "problem": "Der Auftrag und Abschnitt 5 sagen „je Zeile genau eins“ bzw. „genau ein Bild“. Die Zugabe verlangt aber für die Zeilen 1 bis 17 ein zweites Bild, das ebenfalls heruntergeladen wird (ID-2). Der Agent kann nicht entscheiden, welche Regel gilt.",
+   "beleg": "„Lade nur bestandene Bilder herunter, je Zeile genau eins.“ und „Zugabe: … erzeugst du für die Zeilen 1 bis 17 je ein zweites Bild … und protokollierst es als `ID-2`.“",
+   "vorschlag": "„Lade je Zeile nur ein bestandenes Bild herunter. Die Zugabe ist ein eigener Durchgang: Sie erzeugt je Zeile 1 bis 17 ein zweites Bild, lädt es nur bei Bestehen herunter und protokolliert es als `ID-2`.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Technischer Fehler ohne Obergrenze (Abschnitt 2)",
+   "feld": "2",
+   "schwere": "mittel",
+   "problem": "Ein technischer Fehler zählt nicht als Versuch und hat keine Grenze. Der Text sagt nicht, in welchem Konto der neue Chat läuft. Bei einem dauerhaften Fehler kann der Agent endlos auf derselben Zeile hängen.",
+   "beleg": "„zählt nicht als Versuch; neuer Chat, gleiche Zeile.“",
+   "vorschlag": "„Technischer Fehler: neuer Chat im nächsten Konto, gleiche Zeile. Nach zwei technischen Fehlern in Folge bei derselben Zeile wird sie zurückgestellt (Grund: technischer Fehler).“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Ablehnung: Konto und Zählung unklar (Abschnitt 2)",
+   "feld": "2",
+   "schwere": "mittel",
+   "problem": "Eine Ablehnung soll „einmal neu in einem neuen Chat“ laufen. Ob im selben oder im nächsten Konto, bleibt offen. Außerdem fällt eine Ablehnung nach Schritt 6 („Sonst“) unter den zweiten Versuch im nächsten Konto. Beide Regeln passen nicht zusammen.",
+   "beleg": "„Ablehnung wegen Richtlinien: einmal neu in einem neuen Chat; bei der zweiten Ablehnung ist die Zeile zurückgestellt.“ und „Sonst: zweiter Versuch in einem neuen Chat im nächsten Konto.“",
+   "vorschlag": "„Ablehnung wegen Richtlinien: einmal neu, in einem neuen Chat im nächsten Konto. Bei der zweiten Ablehnung ist die Zeile zurückgestellt (Wortlaut notieren). Eine Ablehnung zählt nicht als zusätzlicher Versuch nach dem Prüfen.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Modell „Lite“: dauerhaft oder bis zur Ruhezeit? (Abschnitt 1 und 2)",
+   "feld": "1",
+   "schwere": "mittel",
+   "problem": "Abschnitt 1 sagt, das Konto wird bei „Lite“ nicht genutzt. Abschnitt 2 sagt, es ruht bis zur angezeigten Zeit. Ob das Konto dauerhaft ausfällt oder später wieder genutzt wird, ist unklar. Außerdem fehlt, wo das Modell angezeigt wird.",
+   "beleg": "„Steht dort „Lite“ oder „Flash-Lite“, nutzt du dieses Konto nicht.“ und „wenn die Anzeige auf „Lite“ wechselt, ruht das Konto bis zur angezeigten Zeit“",
+   "vorschlag": "„Zeigt ein Konto „Lite“ oder „Flash-Lite“ (Modellanzeige im Eingabebereich, vor dem ersten Bild im Konto), ruht es wie bei einem Limit (Abschnitt 2, Limits) und wird bis zur angezeigten Zeit übersprungen.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Captcha ausdrücklich nicht lösen (Abschnitt 2, Limits)",
+   "feld": "2",
+   "schwere": "mittel",
+   "problem": "Bei Captcha ruht das Konto bis morgen. Es steht nicht ausdrücklich da, dass der Agent das Captcha nicht lösen darf. Außerdem ist „morgen“ ohne Datum und ohne Hinweis zur Zeitzone angegeben.",
+   "beleg": "„Bei Captcha oder „ungewöhnlicher Datenverkehr“ ruht es bis morgen.“",
+   "vorschlag": "„Bei Captcha oder „ungewöhnlicher Datenverkehr“ das Captcha nicht lösen. Das Konto ruht bis zum nächsten Kalendertag (Datum und Uhrzeit notieren) und wird übersprungen.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Prüfung in Großansicht ohne Klick (Abschnitt 3)",
+   "feld": "3",
+   "schwere": "niedrig",
+   "problem": "Die Großansicht soll „ohne Klick ins Bild“ erfolgen, und Schritt 2 verbietet das Klicken auf das Bild. Ein Browser-Agent weiß nicht, wie er die Großansicht öffnet, sodass nur die Vorschau bleibt, in der Details schwer zu prüfen sind.",
+   "beleg": "„Großansicht ohne Klick ins Bild (Tab zoomen ist erlaubt).“",
+   "vorschlag": "„Prüfen in der größten Darstellung, die ohne Klick auf das Bild erreichbar ist (Browser-Zoom auf 100 bis 200 % erhöhen, damit Details lesbar werden). Ist das nicht möglich, im Zweifel als nicht bestanden werten.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Konto-Adressen ohne Schema und ohne Kontrolle (Abschnitt 1)",
+   "feld": "1",
+   "schwere": "niedrig",
+   "problem": "Die Adressen stehen ohne https://. Außerdem prüft der Text nicht, ob das Konto beim Öffnen der Adresse wirklich das gewünschte Google-Konto ist. Google kann auf ein anderes /u/N umleiten.",
+   "beleg": "„K1 | `gemini.google.com/u/2/app`“",
+   "vorschlag": "„Adressen als `https://gemini.google.com/u/2/app` usw. öffnen. Vor dem ersten Bild prüfen, dass die URL die Kontonummer des Tabs enthält (/u/N/); sonst das Konto nicht nutzen und Hinweis notieren.“"
+  },
+  {
+   "pruefer": "chrome",
+   "auftrag": "Reihenfolge nach übersprungenem K3 (Abschnitt 2, Schritt 1)",
+   "feld": "2",
+   "schwere": "niedrig",
+   "problem": "Bei einer W-Zeile, die auf K3 fällt, wird „das nächste Konto“ genommen. Der Text sagt nicht, ob die Rotation danach bei K4 weiterläuft oder wieder bei K3 ansetzt. Der Agent könnte so mehrfach dasselbe Konto treffen.",
+   "beleg": "„Zeilen mit W (weißer Hintergrund) nie in K3: dann das nächste Konto.“",
+   "vorschlag": "„Zeilen mit W nie in K3: dann wird das nächste Konto der Reihe genommen (K4), und die Reihe läuft von dort weiter (K5, K1, K2, K4 …).“"
+  },
+  {
+   "pruefer": "vollstaendig",
+   "auftrag": "DE-T1 (reihe.json, Eintrag nr 36; Quelle gemini-json/auftraege/DE-T1.json)",
+   "feld": "reihe.json",
+   "schwere": "mittel",
+   "problem": "Das Feld alt_text ist eine Anweisung statt eines Alt-Texts: 'leer (`alt=\"\"`, reine Gestaltung)'. Der Importer altBereinigen (_werkstatt/ausbau/werkzeuge/bilder-einlesen.mjs, Funktion altBereinigen, Z. 103-115) entfernt die Klammer und macht daraus den sichtbaren Alt-Text 'leer'. Die dekorative Fläche DE-T1 bekäme so einen falschen Alt-Text, obwohl sie alt=\"\" haben muss.",
+   "beleg": "reihe.json, Eintrag nr 36: \"alt_text\": \"leer (`alt=\\\"\\\"`, reine Gestaltung)\"; gleich in gemini-json/auftraege/DE-T1.json, Feld auftrag.alt_text.",
+   "vorschlag": "In reihe.json und in gemini-json/auftraege/DE-T1.json alt_text auf den leeren String \"\" setzen und die Begründung 'dekorativ' in ein eigenes Feld (z. B. hinweis) verschieben. Danach den Importer prüfen, damit ein leerer alt_text als alt=\"\" übernommen wird und nicht als Platzhalter."
+  },
+  {
+   "pruefer": "vollstaendig",
+   "auftrag": "A04a (Zeile 2 von auftraege.csv: Stil Z und R)",
+   "feld": "readme",
+   "schwere": "niedrig",
+   "problem": "auftraege.csv hat für A04a zwei Zeilen mit unterschiedlichem alt_text: Stil R 'Darstellung eines Mehrfamilienhaus-Modells ...' und Stil Z 'Zeichnung eines ...'. reihe.json nimmt Z. Die Wahl ist inhaltlich richtig (A04 gehört zur Zeichnungsfamilie, README Z. 48-50), wird aber nirgends begründet, und die Render-Zeile fehlt in der Reihe ohne Hinweis.",
+   "beleg": "auftraege.csv, Zeilen für A04a: stil 'Z' mit alt 'Zeichnung eines Mehrfamilienhaus-Modells ...' und stil 'R' mit alt 'Darstellung eines ...'; README.md Z. 48: 'A04 steht in der Reihe der Aufgaben-Kacheln neben A01 bis A06, die alle gezeichnet sind.'",
+   "vorschlag": "Im README unter 'Zeichnungen bleiben Zeichnungen' einen Satz ergänzen: 'Von A04 nimmt die Reihe nur die Zeichnungsfassung (Stil Z aus auftraege.csv); die Render-Zeile R bleibt aus.'"
+  },
+  {
+   "pruefer": "vollstaendig",
+   "auftrag": "Alle 36 Einträge mit '(KI-generiert)' im alt_text (z. B. nr 2 A04a, nr 6 L08a, nr 9 L05a)",
+   "feld": "reihe.json",
+   "schwere": "niedrig",
+   "problem": "alt_text in reihe.json trägt den Klammerzusatz '(KI-generiert)' aus der CSV. Das Register führt den Alt-Text ohne Klammerzusatz (Kommentar in register.ts zu BildEintrag.alt). Der Importer entfernt die Klammer zwar selbst (altBereinigen), die README sagt aber, der Alt-Text stehe in reihe.json 'für CODE beim Einlesen' und ist damit nicht direkt übernahmefertig.",
+   "beleg": "reihe.json, nr 2: \"alt_text\": \"Zeichnung eines Mehrfamilienhaus-Modells ... (KI-generiert)\"; src/bilder/register.ts, Kommentar zu BildEintrag.alt: 'nur das Bild beschrieben, ohne Zusatz in Klammern'; bilder-einlesen.mjs altBereinigen entfernt '\\s*\\([^()]*\\)'.",
+   "vorschlag": "Entweder den Klammerzusatz in reihe.json entfernen oder im README klarstellen, dass CODE altBereinigen vor dem Eintrag ins Register ausführt. Beides ist unkritisch, solange der Importer läuft."
+  }
+ ],
+ "geprueft": [
+  {
+   "pruefer": "szene-1",
+   "geprueft": [
+    "L06a",
+    "L52a",
+    "L05a"
+   ]
+  },
+  {
+   "pruefer": "szene-2",
+   "geprueft": [
+    "L24a",
+    "L32a",
+    "L36b",
+    "R05a",
+    "R07a",
+    "B03a",
+    "L20a"
+   ]
+  },
+  {
+   "pruefer": "koepfe",
+   "geprueft": [
+    "H01a-M",
+    "DE-H2-mobil",
+    "DE-H5-mobil",
+    "DE-T1"
+   ]
+  },
+  {
+   "pruefer": "freisteller-zeichnung",
+   "geprueft": [
+    "F01a",
+    "F02a",
+    "A04a",
+    "DE-01",
+    "DE-03",
+    "DE-04",
+    "DE-05",
+    "DE-07",
+    "DE-10"
+   ]
+  },
+  {
+   "pruefer": "chrome",
+   "geprueft": [
+    "START-CHROME.md vollständig gelesen (Abschnitte 1 bis 6, 36 Zeilen).",
+    "Prompt-Adresse in Abschnitt 6: Zusammensetzung aus Basis-URL, ID und .txt ist für alle Zeilen konsistent; das Beispiel DE-H1 stimmt.",
+    "Alle 36 IDs aus Abschnitt 6 haben eine Datei in runde4/p/; alle beginnen mit „Generate exactly one image“ und enden mit „}“.",
+    "Der Arbeitsbranch claude/charming-heisenberg-q4ocfc existiert auf origin (ls-remote), und die Prompt-Dateien sind im Commit 0f757dc enthalten, daher ist die Rohadresse erreichbar.",
+    "Sonderfälle durchgespielt: erster Start, Kontowechsel, W-Zeilen mit K3, Korrektur im selben Chat, zweiter Versuch, technischer Fehler, Ablehnung, Limit in einem und in allen Konten, Fortsetzen, Zugabe, Übergabe.",
+    "Keine Dateien geändert."
+   ]
+  },
+  {
+   "pruefer": "vollstaendig",
+   "geprueft": [
+    "Frage 1: Alle Bildverweise in src/, lib/, app/, components/, content/ (ohne Tests und register.ts) per Skript gegen die 105 Register-IDs abgeglichen. Die Fehlliste ist genau die 17 Teil-1-IDs der README (DE-H1, A04, F01, F02, K17, L08, L06, L52, L05, R10, L29, L24, L32, L36, R03, R05, R07), alle in reihe.json. E03 und E04 (src/app/(site)/bks-pz-88/page.tsx:303, abus-magtec/page.tsx:331) sind E-IDs und bewusst ausgelassen. Test-only IDs (L99, ZZ99, TEST-01) und Fahrzeugcodes in content/fahrzeugkatalog.json sind keine Bildstellen. DE-FLY-01 bis 04 und DE-MOTION-xx sind Motion-Assets (src/bilder/motion/*.webp, direkte Imports), keine Runde-4-Planung.",
+    "Frage 2: README-Aussage 'Mobil-Köpfe werden vom Code gezeigt' bestätigt. HeroBild in src/components/start/start-hero.tsx Z. 38 und 42 nutzt eintrag.mobil mit media 768px; page-header.tsx Z. 165/168 rendert über HeroBild; bilder-einlesen.mjs Z. 83 (Endung -mobil), Z. 197 (Zielpfad), Z. 385 (mobilPfad nur für Familie H, familieVon Z. 88) und register.ts Z. 124 (Feld mobil) bestätigt. Kein Register-Eintrag hat derzeit ein mobil-Feld, passend zu 'heute das beschnittene Querbild'. H02 und H03 haben keine Bildstelle: Suche nach H02/H03 in src, content, lib, app, components ergibt nur einen Kommentar in info-tip.tsx Z. 32. K20 und K21 sind im Register (register.ts Z. 545 und 554) und im Code verwendet (lib/konfigurator/bauform-bild.ts Z. 8-10, lib/shop/kategorie-bild.ts Z. 27).",
+    "Frage 3: Für alle 36 Zeilen Abgleich von datei_final, alt_text und ziel mit auftraege.csv bzw. gemini-json/auftraege/<ID>.json. Alle datei_final-Pfade, Ordner und ziel-Werte stimmen. Seitenverhältnis (seitenverhaeltnis) stimmt mit CSV seitenverhaeltnis_soll und JSON seitenverhaeltnis_erzeugen überein. Die regler-Zuordnung ist überall korrekt: 21:9 zu 16:9 (DE-H1), 3:2 zu 4:3 (L05a), 16:9, 4:3, 9:16, 1:1 jeweils identisch. Die 36 p/<ID>.txt existieren und entsprechen dem Feld prompt. Zeichenangaben 1668 bis 7246 stimmen mit README Z. 56. Die Ziele R03, R05, R07 (guides.json image 16/9), L32, L36 (service-pages.json image 4/3) und R10 (tutorials.json ohne image-Feld, als neues Feld angekündigt) sind plausibel.",
+    "Frage 4: Alle 19 CSV-bild_ids ohne Registereintrag sind in reihe.json (B03, L20, L27 als Teil 3). Die DE-Elemente DE-01 bis DE-08, DE-10, DE-H1, DE-T1 und die mobilen DE-H2 bis DE-H5 stehen in reihe.json. DE-09 und die Desktop-Fassungen DE-H2 bis DE-H5 sind bereits im Register. Nicht aufgenommene CSV-Zeilen sind Varianten b und c (README Z. 30 begründet das), H01b-M und H01c-M (Variantenregel), sowie H02a-M bis H03c-M (README Z. 29 begründet das) und K20/K21 (README Z. 28). Keine ungeklärte Lücke.",
+    "Weitere Prüfung: Der Generator werkzeuge/runde4_paket.py existiert (README Z. 68). altBereinigen in bilder-einlesen.mjs (Z. 103-115) entfernt Klammerzusätze und Zeichnung/Render-Präfixe, dadurch funktioniert der Import für die '(KI-generiert)'-Alt-Texte."
+   ]
+  }
+ ],
+ "jury": {
+  "entscheidungen": [
+   {
+    "nr": 1,
+    "auftrag": "R10a",
+    "feld": "photography (DATEN R10a, foto, Satz 1)",
+    "urteil": "abwandeln",
+    "begruendung": "Der Kern stimmt nur halb: Aus dem Standpunkt der Szene (schräg hinter und über dem Telefon) verdeckt ein 10 cm hoch gehaltenes Telefon den Schlüssel nicht, er erscheint im Bild knapp unter der vorderen Telefonkante (Parallaxe). Gefährlich ist nur, dass der Blickwinkel unbestimmt ist; bei steiler Aufsicht verschwindet der Schlüssel. Der Vorschlag (Telefon seitlich versetzt) widerspricht critical_details, must_show und der Prüfspalte (alle: direkt über dem Schlüssel), und scene/critical_details sind keine änderbaren Felder. Besser: Abstand und Blickwinkel im neuen Feld photography festlegen. Mit etwa 70 cm hält f/8 rund 9 cm Schärfentiefe, genug für Bildschirm und Schlüssel (siehe 2).",
+    "alt": "\"foto\": [\"Photograph: full-frame camera, 50 mm lens at f/8, ISO 200, seen from slightly behind and above the \"\n                 \"phone as described.\",",
+    "neu": "\"foto\": [\"Photograph: full-frame camera, 50 mm lens at f/8, ISO 200, about 70 cm from the phone, seen from \"\n                 \"behind and above it, looking down at about 45 degrees, so that in the picture the key on the paper \"\n                 \"shows just below the near edge of the phone and is not hidden by it.\","
+   },
+   {
+    "nr": 2,
+    "auftrag": "R10a",
+    "feld": "photography (DATEN R10a, foto, Satz 2)",
+    "urteil": "ablehnen",
+    "begruendung": "f/16 aus 1 m widerspricht dem wörtlichen Familienblock STIL-S (shallow depth of field, background softly blurred), macht Hand, Telefon und Schlüssel klein und den Raum schärfer. Das physikalische Problem löst die Abwandlung von 1: Bei etwa 70 cm reicht f/8 für rund 9 cm Schärfentiefe; der Tiefenabstand Bildschirm-Schlüssel beträgt unter 45 Grad etwa 7 cm. Der Satz 'both ... are sharp' bleibt damit richtig.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 3,
+    "auftrag": "L08a",
+    "feld": "photography (DATEN L08a, foto, Satz 1)",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt: 85 mm, f/5.6 aus 50 cm ergeben rund 1,2 cm Schärfentiefe; zwei 10 cm lange Schlüssel in Dreiviertelansicht werden so teilweise unscharf, und die Prüfung 'beide Bärte mit gleicher Spur' braucht zwei lesbare Bärte. f/11 aus etwa 1 m gibt rund 9 cm, der Raum dahinter bleibt weich. Übernommen werden nur Blende und Abstand; der Fokussatz steht schon als zweiter Satz im Feld und würde sonst doppelt.",
+    "alt": "\"foto\": [\"Close-up photograph: full-frame camera, 85 mm lens at f/5.6, ISO 200, about 50 cm from the keys, \"",
+    "neu": "\"foto\": [\"Close-up photograph: full-frame camera, 85 mm lens at f/11, ISO 200, about 1 m from the keys, \""
+   },
+   {
+    "nr": 4,
+    "auftrag": "L29a",
+    "feld": "critical_details (Lage des Nockens)",
+    "urteil": "ablehnen",
+    "begruendung": "Sachlich falsch: Beim Europrofil-Doppelzylinder, wie er in Wohnungstüren sitzt, liegt der Schließbart in der Mitte zwischen beiden Zylinderhälften, an der Bohrung der Stulpschraube; nur beim Halbzylinder sitzt er am Ende. So steht es auch in der Stilbibel 3.4 (fachliche Erläuterung zum Mechanik-Block). Zudem ist critical_details kein änderbares Feld.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 5,
+    "auftrag": "L29a",
+    "feld": "scene / critical_details (Ort der Zylinderübergabe)",
+    "urteil": "ablehnen",
+    "begruendung": "Kein Widerspruch: critical_details sagt bereits, dass die Öffnung durch die Türblattfläche und die runde Rosette geht und die Schmalkante nur Falle, Riegel und Schraubenkopf zeigt. Die Kamera auf der Treppenhausseite sieht Fläche und Kante zugleich. Der Vorschlag wiederholt das nur mit anderen Worten und betrifft ein nicht änderbares Feld.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 6,
+    "auftrag": "R03a",
+    "feld": "true_scale / scene (Lage des Zollstocks)",
+    "urteil": "ablehnen",
+    "begruendung": "Kein Widerspruch: Ein gefalteter 2-m-Zollstock ist etwa 23 cm lang. Quer zum Türblatt über den Riegel gelegt überspannt er die Türdicke von etwa 6 bis 7 cm und ragt beidseitig gleich weit hinaus; genau das beschreiben scene ('across the door edge from the forend to the end of the cylinder') und critical_details. Die Maßangabe stimmt; scene ist nicht änderbar.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 7,
+    "auftrag": "L27a",
+    "feld": "scene / photography (Blickrichtung)",
+    "urteil": "ablehnen",
+    "begruendung": "scene ist kein änderbares Feld. Der Vorschlag 'straight across the gap' wäre schlechter: Das Schließblech sitzt im Falz und zeigt zur Türkante; von quer über den Spalt sähe man es nur von der Kante. photography legt den Fokus schon auf Schwenkriegel und Schließblech, die unmittelbar nebeneinander liegen; ein Gewinn im Bild ist nicht belegt.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 8,
+    "auftrag": "DE-H1",
+    "feld": "light_behaviour (DATEN DE-H1, neue Zeile licht)",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt: Die Szene von DE-H1 beschreibt keine Lichtquelle, der gemeinsame Baustein verweist aber auf eine 'described in the scene'. Der Vorschlag ersetzt den Baustein für alle sieben H-Prompts und würde H01a-M und DE-H2-mobil die verlangte, sichtbare Leuchte verbieten. Darum: den Verweis im gemeinsamen Baustein streichen (Ersetzung unter 10) und für DE-H1 eine eigene Zeile über den Mechanismus 'licht' anhängen, die die Quelle rechts außerhalb des Bildes festlegt; so bleiben die linke Textfläche und die obere Wagenpartie dunkel wie in critical_details.",
+    "alt": "\"foto\": [FOTO_H, \"Deep focus from the keys on the pillar in the foreground to the wheel of the car behind them.\"],",
+    "neu": "\"foto\": [FOTO_H, \"Deep focus from the keys on the pillar in the foreground to the wheel of the car behind them.\"],\n        \"licht\": [\"The single warm light comes from outside the right edge of the frame, low, at about the height of \"\n                  \"the pillar top, and its source is never visible; it grazes the top of the pillar and the two keys \"\n                  \"and reaches the rear wheel, while the window line, the roof and the rear end of the car stay in \"\n                  \"deep shadow.\"],"
+   },
+   {
+    "nr": 9,
+    "auftrag": "DE-H1-mobil",
+    "feld": "light_behaviour (DATEN DE-H1-mobil, neue Zeile licht)",
+    "urteil": "abwandeln",
+    "begruendung": "Wie 8: Die Szene nennt keine Lichtquelle. Der Ersatz des gemeinsamen Bausteins würde H01a-M und DE-H2-mobil schaden. Eigene Zeile für DE-H1-mobil, abgestimmt auf critical_details (obere 65 % nur unbeleuchtete Rückwand und Dach, ohne Lampen oder Lichtflecken); Lichtquelle wie beim Desktopbild, damit beide Fassungen zusammenpassen. Setzt die Ersetzung unter 10 voraus.",
+    "alt": "\"pruefen\": LAGE + \"; Schlüssel mit glatter Rückseite oben; Auto ohne Marke\",",
+    "neu": "\"pruefen\": LAGE + \"; Schlüssel mit glatter Rückseite oben; Auto ohne Marke\",\n        \"licht\": [\"The single warm light comes from outside the right edge of the frame, low, at about the height of \"\n                  \"the pillar top, and its source is never visible; it grazes the top of the pillar and the two keys \"\n                  \"and reaches the rear wheel, while the back wall and the roof of the carport above stay dark and \"\n                  \"unlit.\"],"
+   },
+   {
+    "nr": 10,
+    "auftrag": "DE-H3-mobil",
+    "feld": "light_behaviour (gemeinsamer Baustein LICHT['H'])",
+    "urteil": "abwandeln",
+    "begruendung": "Der behauptete Widerspruch beruht auf einer Lesart: 'nearby' meint die Flächen nahe der Quelle, nicht nahe der Kamera, und das live gezeigte DE-H3 sieht genau so aus (warmes Licht nur ganz hinten). Die Lesart ist aber möglich, und der Baustein enthält zugleich den falschen Verweis aus 8 und 9. Ein einziger, eindeutiger Satz im gemeinsamen Baustein löst beides für alle H-Prompts. Der Vorschlag selbst (nahe Türen in kühlem Schatten, eigener Ersatz nur für DE-H3-mobil) ist mit dem Werkzeug nicht umsetzbar, ohne den Baustein zu verdoppeln, und nicht nötig.",
+    "alt": "\"H\": (\"Cool blue-hour skylight gives soft, low ambient light; the single warm light source of about 2700 K described \"\n          \"in the scene falls off quickly with distance, grazes the nearby surfaces and reveals their texture; \"",
+    "neu": "\"H\": (\"Cool blue-hour skylight gives soft, low ambient light; the single warm light source of about 2700 K falls \"\n          \"off quickly with distance from its source, grazes the surfaces close to it and reveals their texture; \""
+   },
+   {
+    "nr": 11,
+    "auftrag": "DE-H4-mobil",
+    "feld": "authenticity (gemeinsamer Baustein ECHT['H'])",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt: 'glowing' (Szene) gegen 'without glow' (authenticity) kann dazu führen, dass das Statuslicht aus bleibt. Der Vorschlag ('tiny, sharp points') passt nicht für alle H-Prompts: In H01a-M fällt ein Lichtkegel, in DE-H5-mobil Licht durch einen Spalt. Gemeint ist im Baustein der Lichthof um eine Quelle; das wird so benannt. Damit darf eine Quelle leuchten, ohne Hof und Strahlen.",
+    "alt": "\"the light falls; light sources without glow, halos or starbursts; no HDR look, nothing over-smoothed or too \"\n          \"perfect.\"),",
+    "neu": "\"the light falls; light sources stay crisp, without a hazy glow around them, halos or starbursts; no HDR \"\n          \"look, nothing over-smoothed or too perfect.\"),"
+   },
+   {
+    "nr": 12,
+    "auftrag": "DE-H4-mobil",
+    "feld": "light_behaviour (DATEN DE-H4-mobil, neue Zeile licht)",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt: Die einzige warme Quelle ist ein winziges Statuslicht; es kann Tür und Fassade nicht streifen. Das live gezeigte DE-H4 zeigt genau das: ein kleiner warmer Punkt, Tür und Putz nur im kühlen Licht. Der Vorschlag ersetzt den gemeinsamen Baustein, was das Werkzeug je Motiv nicht kann; darum eine eigene Zeile über 'licht', passend zum geschärften Baustein aus 10 ('grazes the surfaces close to it').",
+    "alt": "\"pruefen\": LAGE + \"; Leser ohne Bildschirm, Text oder Logo\",",
+    "neu": "\"pruefen\": LAGE + \"; Leser ohne Bildschirm, Text oder Logo\",\n        \"licht\": [\"Here the single warm light source is only the small status light on the reader: a tiny warm point \"\n                  \"that faintly lights just the face of the reader around it, while the glass door and the facade \"\n                  \"receive only the cool blue-hour light.\"],"
+   },
+   {
+    "nr": 13,
+    "auftrag": "K17a",
+    "feld": "light_behaviour",
+    "urteil": "ablehnen",
+    "begruendung": "Der Familienblock STIL-K verlangt wörtlich 'no shadow, no reflection', die Stilbibel 4.3 'reines Weiß, ohne Schatten', und extra_safeguards von K17a verbietet ausdrücklich auch einen Kontaktschatten. Stehende Schlüssel frontal ohne Schatten sind die Norm der Familie ('frontal, standing upright'). Ein Kontaktschatten würde die W-Prüfung brechen und das Freistellen stören. Die Gefahr, dass CHROME den Freisteller als schwebend wertet, regelt der eigene Befund zu Abschnitt 3.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 14,
+    "auftrag": "DE-06",
+    "feld": "true_scale und Prüfspalte (DATEN DE-06)",
+    "urteil": "abwandeln",
+    "begruendung": "Der Widerspruch zwischen camera (Dreiviertelansicht) und scene (Seitenansicht) ist echt. Das Feld camera ist aber der wörtliche Familienblock STIL-A-ZEICHNUNG und darf nicht ersetzt werden. Die Maßlinien tragen keine Zahlen, eine leichte Schrägsicht schadet dem Motiv nicht. Das eigentliche Risiko ist der Lauf: Die Prüfspalte verlangt 'Seitenansicht', CHROME würde ein familiengerechtes Bild als falschen Blickwinkel verwerfen. Darum: Prüfspalte an die Familie anpassen und in true_scale die Längsachse quer zum Bild festlegen.",
+    "alt": "\"DE-06\": {\"pruefen\": \"Zylinder in Seitenansicht, Maßlinien ohne Zahlen; Zeichnung\",\n              \"masse\": [\"The profile cylinder is about 7 cm long and 1.7 cm wide, with the cam in the middle.\"]},",
+    "neu": "\"DE-06\": {\"pruefen\": \"Zylinder liegend, Längsseite quer im Bild (leichte Schrägsicht von oben links wie bei allen \"\n                         \"Zeichnungen ist richtig), Maßlinien ohne Zahlen; Zeichnung\",\n              \"masse\": [\"The profile cylinder is about 7 cm long and 1.7 cm wide, with the cam in the middle; it lies with \"\n                        \"its long side across the frame, so that the dimension lines run parallel to it, from the cam to \"\n                        \"each end face.\"]},"
+   },
+   {
+    "nr": 15,
+    "auftrag": "DE-08",
+    "feld": "true_scale (DATEN DE-08)",
+    "urteil": "abwandeln",
+    "begruendung": "Sinnvoll: Lupenbilder scheitern oft an einem zweiten oder ganz vergrößerten Schlüssel (must_show: exactly one plain house key; hardware_rules: no duplicated parts). Die Klarstellung gehört als zweiter Satz in true_scale; der Vorschlagstext wiederholt die 6 cm und ist sprachlich holprig, darum knapper und mit 'one single key'.",
+    "alt": "\"masse\": [\"The lens of the magnifying glass is about 7 cm across; the house key is about 6 cm long.\"]},",
+    "neu": "\"masse\": [\"The lens of the magnifying glass is about 7 cm across; the house key is about 6 cm long.\",\n                        \"Only the part of the key seen through the lens appears slightly magnified, and only inside the \"\n                        \"rim of the lens; outside the lens the key keeps its true size, and it stays one single key.\"]},"
+   },
+   {
+    "nr": 16,
+    "auftrag": "DE-02",
+    "feld": "drawing_precision / scene",
+    "urteil": "ablehnen",
+    "begruendung": "Der Vorschlag widerspricht der Szene ('without the machine body') und der Prüfspalte ('nur Spannbacken, Rohling und Fräser, ohne Maschine'), und ein Arm, der aus dem Bild läuft, bricht den freien weißen Rand der W-Kachel. Freigestellte Baugruppen mit Kontaktschatten sind in Katalogzeichnungen üblich; Spannbacke, Rohling und Fräser berühren einander. scene ist nicht änderbar.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 17,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 2, Schritt 4",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt und wichtig: Ohne Weg schreibt ein Agent 1,7 bis 7,2 KB JSON womöglich selbst ab und verändert oder kürzt ihn. Frühere Starttexte (00-START.md, fusion/CHROME-PROMPTS.md) verlangten ausdrücklich die Zwischenablage; Runde 4 hat das verloren. 'Seitentext lesen' aus dem Vorschlag kopiert nichts und fällt weg. Dazu ein Ausweg, falls die Zwischenablage nicht geht, sonst stünde der ganze Lauf.",
+    "alt": "4. Den Prompt **vollständig und unverändert** einfügen, ohne Zusatz. Anfang und Ende im Eingabefeld prüfen, senden.",
+    "neu": "4. Den Prompt **vollständig und unverändert** einfügen, ohne Zusatz: im Tab „Prompt“ den ganzen Text markieren und\n   kopieren (Strg+A, Strg+C; am Mac Cmd statt Strg) und im Eingabefeld mit Strg+V einfügen. Nie in Teilen abschreiben,\n   nie kürzen. Nur wenn Kopieren nicht geht, gibst du den ganzen Text in einem Stück unverändert ein. Anfang und Ende\n   im Eingabefeld prüfen, senden."
+   },
+   {
+    "nr": 18,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 2, Schritt 5",
+    "urteil": "ablehnen",
+    "begruendung": "Der Download-Pfeil erscheint bei Gemini am Bild oft erst beim Überfahren mit der Maus; als Fertig-Zeichen würde er falsche Zeitüberschreitungen und damit technische Fehler erzeugen. 'ganz geladen, höchstens 3 Minuten' und 'Nur das erste Bild zählt' sind klar genug.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 19,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 5, Zuordnung der Downloads",
+    "urteil": "ablehnen",
+    "begruendung": "Den Dateinamen sieht Claude in Chrome meist nicht: Die Downloadliste gehört zur Browseroberfläche, nicht zur Seite, und Seiten unter chrome:// kann eine Erweiterung in der Regel nicht lesen. Eine Pflichtspalte lädt zum Erfinden von Namen ein, was die Zuordnung verschlechtert. Zugeordnet wird ohnehin über sekundengenaue Uhrzeit und Sichtmerkmale (Protokollzeile; Auftrag 01, Punkt 17; README, Betriebsart B).",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 20,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 5, Zugabe",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt: 'je Zeile genau eins' und die Zugabe mit 'ID-2' widersprechen sich für einen wörtlich lesenden Agenten, und die Zugabe sagt nicht, dass auch das Zweitbild geprüft wird. Klarstellung direkt im Zugabe-Punkt statt einer zweiten Fassung des ersten Punkts (sonst stünde die Regel doppelt).",
+    "alt": "- **Zugabe:** Sind alle Zeilen erledigt und noch Konten frei, erzeugst du für die Zeilen 1 bis <<PFLICHT>> je ein\n  zweites Bild (gleicher Prompt, neuer Chat) und protokollierst es als `ID-2`.",
+    "neu": "- **Zugabe:** Sind alle Zeilen erledigt und noch Konten frei, folgt ein eigener Durchgang für die Zeilen 1 bis\n  <<PFLICHT>>: je Zeile ein weiteres Bild (gleicher Prompt, neuer Chat), geprüft nach Abschnitt 3. Nur ein bestandenes\n  Bild lädst du herunter und protokollierst es als `ID-2`; „je Zeile genau eins“ gilt für den ersten Durchgang."
+   },
+   {
+    "nr": 21,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 2, Technischer Fehler",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt: Ohne Obergrenze kann eine Zeile, auf die Gemini nur mit Text antwortet, den Lauf endlos binden. Runde 3 hatte die Grenze (drei technische Fehlschläge desselben Auftrags, dann zurückstellen); zwei wären zu streng, weil solche Fehler oft vorübergehend sind. Wechsel ins nächste Konto wie vorgeschlagen.",
+    "alt": "**Technischer Fehler** (Fehlermeldung, nur Text, Rückfrage, nach 3 Minuten kein Bild): zählt nicht als Versuch; neuer\nChat, gleiche Zeile.",
+    "neu": "**Technischer Fehler** (Fehlermeldung, nur Text, Rückfrage, nach 3 Minuten kein Bild): zählt nicht als Versuch; neuer\nChat im nächsten Konto, gleiche Zeile. Nach drei technischen Fehlern derselben Zeile ist sie zurückgestellt (Grund:\ntechnischer Fehler)."
+   },
+   {
+    "nr": 22,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 2, Ablehnung",
+    "urteil": "ablehnen",
+    "begruendung": "Die Regel ist in sich geschlossen: ein Neuversuch in neuem Chat, bei der zweiten Ablehnung zurückgestellt. Eine Ablehnung liefert kein Bild, Schritt 6 ('Sonst') greift also nicht. Welches Konto den Neuversuch macht, ändert am Ergebnis nichts; der Vorschlagssatz 'zählt nicht als zusätzlicher Versuch nach dem Prüfen' wäre eher neu unklar.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 23,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 1, Modell „Lite“",
+    "urteil": "abwandeln",
+    "begruendung": "Belegt: Abschnitt 1 schließt ein Konto mit 'Lite' dauerhaft aus, Abschnitt 2 lässt es bis zur angezeigten Zeit ruhen. Gleiche Behandlung gibt dem Lauf das Konto später zurück. Wo Gemini das Modell anzeigt, ändert sich mit der Oberfläche und bleibt weg.",
+    "alt": "Steht dort „Lite“ oder „Flash-Lite“, nutzt du dieses Konto nicht.",
+    "neu": "Steht dort „Lite“ oder „Flash-Lite“, ruht das Konto wie bei einer Limit-Meldung (Abschnitt 2, Limits)."
+   },
+   {
+    "nr": 24,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 2, Captcha",
+    "urteil": "ablehnen",
+    "begruendung": "Claude in Chrome löst Captchas nach seinen eigenen Regeln ohnehin nicht; 'bis morgen' ist eindeutig genug, und der Lauf geht mit den übrigen Konten weiter. Kein messbarer Gewinn.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 25,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 3, Großansicht",
+    "urteil": "ablehnen",
+    "begruendung": "Tab-Zoom ist schon erlaubt, und 'Im Zweifel gilt ein Bild als nicht bestanden' steht bereits am Ende von Abschnitt 3. Der Zusatz brächte nur eine zweite, weichere Fassung derselben Regel.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 26,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 1, Konten",
+    "urteil": "abwandeln",
+    "begruendung": "Die fehlende Kontrolle ist ein echtes Risiko: Leitet Google eine nicht angemeldete Nummer um, laufen zwei Tabs im selben Konto, Limits und die K3-Regel greifen falsch. Runde 3 prüfte den Kontopfad noch. Das Schema https:// braucht es nicht (Chrome und das Navigationswerkzeug ergänzen es).",
+    "alt": "Je Konto ein eigener Tab, dazu ein Tab „Prompt“.",
+    "neu": "Je Konto ein eigener Tab, dazu ein Tab „Prompt“. Steht in der Adresse eines Konto-Tabs nach dem Laden nicht mehr\ndieselbe Nummer wie in der Tabelle (bei K3 etwa /u/9/), nutzt du dieses Konto nicht und notierst das."
+   },
+   {
+    "nr": 27,
+    "auftrag": "START-CHROME",
+    "feld": "Abschnitt 2, Schritt 1 (K3 überspringen)",
+    "urteil": "ablehnen",
+    "begruendung": "Beide Lesarten sind unschädlich: Höchstens bekommt ein Konto ein Bild mehr. Das Beispiel im Vorschlag ('K5, K1, K2, K4 …') ist falsch, weil es K3 auch für Zeilen ohne W auslässt.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 28,
+    "auftrag": "DE-T1",
+    "feld": "reihe.json alt_text",
+    "urteil": "ablehnen",
+    "begruendung": "Unbelegt: bilder-einlesen.mjs liest die DE-Alt-Texte nicht aus reihe.json, sondern aus GEMINI-DESIGNELEMENTE.md, und behandelt 'leer' ausdrücklich (leseDesignelemente: /^leer\\b/ ergibt ''); registerErzeugen führt DE-T1 dann bewusst als dekorativ ohne Registereintrag. Ein Alt-Text 'leer' entsteht nicht.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 29,
+    "auftrag": "A04a",
+    "feld": "README",
+    "urteil": "ablehnen",
+    "begruendung": "Ohne Wirkung: leseAuftraege nimmt je Bild-ID fest die Zeile mit stil Z; die README begründet schon, warum A04 gezeichnet wird. Weder Bild noch Lauf ändern sich.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 30,
+    "auftrag": "alle",
+    "feld": "reihe.json alt_text",
+    "urteil": "ablehnen",
+    "begruendung": "Ohne Wirkung: altBereinigen entfernt Klammerzusätze, und der Importer liest die Alt-Texte aus auftraege.csv bzw. GEMINI-DESIGNELEMENTE.md, nicht aus reihe.json. Der Befund nennt sich selbst unkritisch.",
+    "alt": "",
+    "neu": ""
+   }
+  ],
+  "eigene": [
+   {
+    "auftrag": "H01a-M, DE-H2-mobil (START-CHROME)",
+    "feld": "Abschnitt 3, Punkt 5 'Wirkt echt'",
+    "problem": "Die Prüfung verlangt 'ohne Lampen oder Lichttechnik im Bild'. H01a-M verlangt aber in scene und must_show eine sichtbare Einbauleuchte im Vordach, DE-H2-mobil eine sichtbare Wandleuchte zwischen den Türen (wie das live gezeigte DE-H2). Mit 'Im Zweifel nicht bestanden' verwirft CHROME genau die richtigen Bilder beider Zeilen. Gemeint war Studiotechnik (KL-6 der Runde 3: 'keine Lichttechnik im Bild').",
+    "alt": "ohne Lampen oder Lichttechnik im Bild.",
+    "neu": "ohne Studiolicht oder andere Lichttechnik im Bild (eine Leuchte, die die Zeile zeigen soll, wie in H01a-M und\n   DE-H2-mobil, ist richtig)."
+   },
+   {
+    "auftrag": "A04a",
+    "feld": "Prüfspalte (DATEN A04a, pruefen)",
+    "problem": "'Besonders prüfen' verlangt 'genau vier gleiche Hausschlüssel', der Prompt aber 'four cylinder keys of the same shape but with different cuts', checkpoints 'exactly four keys with visibly different cuts' (Schließanlage: verschiedene Schlüssel). CHROME prüft nach Abschnitt 3, Punkt 4 gegen diese Spalte und verwirft richtige Bilder oder lässt Bilder mit vier gleichen Bärten durch. Pflichtzeile 2.",
+    "alt": "\"pruefen\": \"genau vier gleiche Hausschlüssel am flach liegenden Ring; Zeichnung wie die übrigen Aufgaben-Kacheln\",",
+    "neu": "\"pruefen\": \"genau vier Hausschlüssel gleicher Form mit sichtbar verschiedenen Einschnitten am flach liegenden Ring; \"\n                   \"Zeichnung wie die übrigen Aufgaben-Kacheln\","
+   },
+   {
+    "auftrag": "A04a",
+    "feld": "true_scale (DATEN A04a, masse)",
+    "problem": "Der neue Satz 'so the keys in front reach about a third of the height of the model' lässt sich als senkrechte Ausdehnung lesen, also stehende oder hängende Schlüssel. Genau das ist der bekannte Ausschussgrund von A04 (eigener Korrektursatz KS-RING: Ring steht aufrecht). Gemeint ist nur das Größenverhältnis.",
+    "alt": "\"so the keys in front reach about a third of the height of the model; the split ring is about 3 cm \"\n                  \"across.\"],",
+    "neu": "\"about a third of the height of the model; the split ring is about 3 cm across, and the ring and the keys lie \"\n                  \"flat on the paper in front of the model.\"],"
+   },
+   {
+    "auftrag": "L06a, DE-02, K17a (START-CHROME)",
+    "feld": "Abschnitt 3, Punkt 3 'Mechanik stimmt'",
+    "problem": "Die Prüfung verlangt für jeden Schlüssel einen gefrästen Bart und nichts Schwebendes, ohne Ausnahme. L06a verlangt aber einen glatten, ungefrästen Rohling (critical_details), DE-02 zeigt einen Rohling beim Fräsen, und K17a ist ein schattenloser Freisteller stehender Schlüssel (STIL-K). Runde 3 begrenzte Korrektursätze je Zeile ('Korrektur erlaubt'); Runde 4 hat das verloren. CHROME kann darum L06a verwerfen oder mit KS-BART den Rohling fräsen lassen und K17a mit KS-AUFLAGE einen Schatten geben, der die W-Prüfung bricht.",
+    "alt": "3. **Mechanik stimmt:** Schlüssel mit Reide und gefrästem Bart; nichts doppelt, verschmolzen oder schwebend; die\n   Anzahl stimmt.",
+    "neu": "3. **Mechanik stimmt:** Schlüssel mit Reide und gefrästem Bart (nur der Rohling in L06a und DE-02 darf glatt sein);\n   nichts doppelt, verschmolzen oder schwebend (ein Freisteller ohne Schatten wie K17a schwebt nicht); die Anzahl\n   stimmt."
+   },
+   {
+    "auftrag": "L52a",
+    "feld": "photography (DATEN L52a, foto, Satz 1)",
+    "problem": "Gleicher Fehler wie Befund 3, von keinem Prüfer gemeldet: 85 mm bei f/5.6 ergeben aus der nötigen Nähe (etwa 60 bis 70 cm) nur rund 2 cm Schärfentiefe; die Schlüssel liegen unter etwa 40 Grad schräg im Raum. Der zweite Satz verlangt beide Gehäuse und Bärte gleich scharf, und die Prüfung 'gleiche Spur' braucht zwei lesbare Bärte. Pflichtzeile 8.",
+    "alt": "\"foto\": [\"Close-up photograph: full-frame camera, 85 mm lens at f/5.6, ISO 200, seen from above at about forty \"",
+    "neu": "\"foto\": [\"Close-up photograph: full-frame camera, 85 mm lens at f/11, ISO 200, about 1 m from the keys, seen from \"\n                 \"above at about forty \""
+   }
+  ]
+ }
+}

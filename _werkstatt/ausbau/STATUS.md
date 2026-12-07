@@ -1,4 +1,4 @@
-STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe B28 abgeschlossen, Anschluss FA-Rest · Welle: FA-QA-01 (Browser, Hauptbaum), FA-INHALT-06 (Worktree sm24-magtec, Branch fa-inhalt06, DB-Tests 5434), FA-QA-03C (Worktree sm24-qa03c, DB-Tests 5435) · Pflicht FA 30/51 · Kür 0/10 · Anforderungen FA 224/352 · Kriterien 0/22 · Ausnahmen 0 · Bestand grün (f430755) · Herzschlag 22:44 · Stand 28.11. 22:50 MEZ
+STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · ÜBERGABE (A-114): Livegang 20 erledigt, Stand eingefroren, main = Arbeitsbranch · Anforderungen FA 298/352 (Stand 29.11.) · Kriterien 0/22 (ABNAHME nicht fortgeschrieben) · Bestand grün (b963ecf) · Herzschlag 18:21 · Stand 07.12. 18:42 MEZ · Nächster Schritt: neue Sitzung nach _werkstatt/ausbau/UEBERGABE.md
 
 # STATUS
 
@@ -196,3 +196,12 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe
     - Paket konsistent; Rohadressen 36 von 36 mit 200 und inhaltsgleich
   - Offen: Lauf des Nutzers mit Claude in Chrome und fünf Konten; danach Einlesen durch CODE; MA-72, MA-73, MA-74, bindende Bildwahl des Inhabers
   - Nächster Schritt: Startblatt und ZIP beim Nutzer; nach dem Lauf das ZIP der Downloads an CODE (nie über GitHub)
+- 2026-12-07 18:42 · Sitzung 5e517e4d · Livegang 20, Einfrieren und Übergabe (A-114)
+  - Fertig:
+    - Livegang 20: main per Fast-Forward 56a7954..411b2a5, nur Werkstatt-Dateien (Runde 4); Build grün, seit 18:24 auf allen sechs Domains
+    - Öffentliche Prüfung gegen Livegang 19: 161 Seiten und Fehlerseite ohne Abweichung der Messwerte, Suchindex bytegleich, 60 Beispiele mit 404, robots.txt gleich, Nebendomains mit 308; HTML auf 148 von 162 Seiten bytegleich, sonst nur RSC-Reihenfolge; keine Laufzeitfehler
+    - Gegenprüfung durch zwei Prüfer: nichts widerlegt; eine Vermutung zu G13 am Inhalt widerlegt
+    - Eingefroren: Livegang-Werkzeuge, Workflow-Archiv, Berichte der Runde-4-Prüfungen und die Prüfung der Rohadressen gesichert; PRUEFPUNKT neu, HERZSCHLAG auf ÜBERGABE; keine Weckrufe, kein Wachhund
+    - Übergabe-Prompt UEBERGABE.md geschrieben; Gegenprüfung durch drei Prüfer und Jury läuft
+  - Offen: Runde-4-Lauf des Nutzers, MA-74, Entscheidungen von Nutzer und Inhaber (UEBERGABE.md Abschnitt 3)
+  - Nächster Schritt: Die neue Sitzung startet mit UEBERGABE.md und wartet dann auf den Nutzer
