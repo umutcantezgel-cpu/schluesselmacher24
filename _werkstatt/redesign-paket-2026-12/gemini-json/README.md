@@ -45,6 +45,11 @@ Nachbesserung, Z Rest), Einzeiler je Auftrag in `runde3/prompts/`, Protokollvorl
 selben Chat, nur mit einem festen Satz aus dem Katalog und nur bei genau einem Fehler. Die Lose J-xx bleiben als
 Nachschlagewerk; erzeugt wird nach `runde3/`.
 
+**Fassung 2 (7.12., 03:42, A-109):** Die Gegenprüfung hat 28 Befunde zu den `critical_details` bestätigt.
+Sie sind eingearbeitet, unter anderem: Shift-Objektiv für alle Mobil-Köpfe, der Zollstock bei R03 liegt nur auf dem
+Riegel, der Lichtsatz ist positiv gefasst, und Fehlbilder werden nicht mehr aufgezählt. Lose und Nummern bleiben gleich.
+Neue Versuche nehmen Fassung 2; die Fassung steht in jeder Protokollzeile.
+
 ## Was wo liegt
 
 | Pfad | Inhalt |

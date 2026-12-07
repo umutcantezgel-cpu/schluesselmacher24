@@ -1,4 +1,4 @@
-# Runde 3 · Bilderzeugung mit fünf Gemini-Konten (Paket BP-JSON-3, Fassung 1 vom 7.12.2026, 02:47)
+# Runde 3 · Bilderzeugung mit fünf Gemini-Konten (Paket BP-JSON-3, Fassung 2 vom 7.12.2026, 03:42)
 
 **Für:** den Chrome-Agenten (Claude in Chrome, mit oder ohne Claude Code). **Ziel:** Für alle 74 offenen
 Bildaufträge (40 Bildstellen, Desktop und Mobil einzeln) bestandene Bilder erzeugen, reihum über die Konten
@@ -7,7 +7,7 @@ bis zur Limit-Meldung am 7.12. ausdrücklich beauftragt; du fragst vor einem Kon
 
 Neu gegenüber den Losen J-01 bis J-15: Jeder Prompt hat ein Feld `critical_details` mit Vorgaben gegen genau die
 Fehler, an denen die Bilder am 6.12. gescheitert sind. Neu ist auch **eine Korrektur je Versuch** im selben Chat mit
-einem festen Satz aus dem Katalog (Abschnitt 8). Einzeiler: 1328 bis 5408 Zeichen.
+einem festen Satz aus dem Katalog (Abschnitt 8). Einzeiler: 1328 bis 5619 Zeichen.
 
 ## 0 · Kurzfassung
 

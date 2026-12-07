@@ -878,4 +878,14 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 
   Das ZIP liegt beim Nutzer. Bilder kommen wie bisher über den Eingang, nie über GitHub.
 - Abweichend von A-104 läuft eine Gegenprüfung der Zusatzvorgaben durch acht Agenten (vier Prüfer, vier Widerleger). Der Nutzer hat für diese Sitzung Ultracode gewählt (Workflows mit Gegenprüfung), und das geht A-104 als spätere Wahl vor. Dazu kommt: Jede widersprüchliche Vorgabe kostet Kontingent der Gemini-Konten. Bestätigte Befunde gehen als Fassung 2 in das Paket.
+- **Fassung 2 (03:42):** Die Gegenprüfung hat 28 Befunde bestätigt (2 hoch, 15 mittel, 11 niedrig). Alle 28 stehen wortgleich in `critical_details` der genannten Aufträge; ein Abgleich je Auftrag ergibt 0 Abweichungen. Die beiden hohen:
+  - Mobil-Köpfe: Eine waagerechte Kamera ohne Shift legt die Kamerahöhe in die Bildmitte, und „eye level“ setzt sie in die Motivgruppe. Neu ist deshalb ein nach oben verschobenes Shift-Objektiv; die Gruppe steht zwischen 66 und 92 % der Bildhöhe. Der Satz gilt für alle 14 Mobil-Aufträge, auch für H03 und DE-H1 mobil, die im Befund nicht genannt waren.
+  - R03: Der Zollstock liegt nur noch auf dem Riegel. Der Zylinder als zweite Auflage war hinzugedichtet und geometrisch unmöglich.
+- Weitere Änderungen in Fassung 2:
+  - Lichtsatz positiv gefasst: Licht erscheint nur als Glanz auf dem Produkt, der Weißgrund bleibt leer. Damit nennt der Prompt keine Lichtformer mehr, und bei F02 entfällt der Widerspruch zum Pflicht-Seitenständer. K20 und K21 sind sinngemäß übertragen.
+  - Zusätze: Bildränder bei H01 mobil, ein Zylinder je Tür bei DE-H2 mobil, Kamera im Flur bei DE-H3 mobil, Lichtspalt an der freien Kante bei DE-H5 mobil, ein Bart je Schlüssel bei K17, Blattbreite und Drückerrichtung bei R07, Schließbart bei L29a.
+  - Ersatz nur für eine Variante (`R3_ERSATZ`): Bei F01c ist die Lichtleiste erlaubt, bei L20c steht die Zylinderreihe statt der Schale, bei L27c greift der Haken schon in die Öffnung.
+  - Ohne Wörter, die Fehlbilder locken: keine Aufzählung von Fehlteilen bei L05 und L36, kein „hand's width“ und kein „finger“ ohne Hände im Auftrag (L36, L27), „flat“ statt „horizontally“ bei R10, Ring durch jede Reide bei A04.
+- Eine zweite Gegenprüfung mit zwei Linsen hat die sinngemäß übertragenen Stellen bestätigt: K20 und K21, den Kamerasatz für H03 und DE-H1 mobil sowie die Reihenfolge der Sätze. Sie fand einen Grammatikfehler: Der Lage-Satz von DE-H5 mobil steht jetzt in der Mehrzahl.
+- Treueprüfung 0 Probleme. Lose und Nummern sind unverändert (`--lose-fest`). Das Laufwerkzeug ist an einer Kopie getestet. Das Paket trägt Fassung 2 in Startanleitung, Warteschlange und Protokoll. Das ZIP `SM24-Runde3-Gemini-Fassung2.zip` liegt beim Nutzer; ein laufender Lauf mit Fassung 1 kann weiterlaufen, neue Versuche nehmen Fassung 2.
 

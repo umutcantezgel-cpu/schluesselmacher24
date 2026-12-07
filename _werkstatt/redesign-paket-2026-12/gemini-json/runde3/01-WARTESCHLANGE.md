@@ -89,7 +89,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) genau vier Schlüssel mit erkennbar unterschiedlichen Einschnitten; (2) Modell ohne Hausnummer, Klingelschild, Briefkasten oder Schrift; (3) sachliches Architekturmodell, kein Spielzeughaus, kein Satteldach-Klischee; (4) Haus und Ring zusammen füllen etwa 90 %
 - **Runde 3 besonders prüfen:** genau vier Hausschlüssel gleicher Form mit verschiedenen Einschnitten, Ring liegt flach (KL-4); Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-RING`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/A04a.txt` (3781 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/A04a.txt
+- **Einzeiler:** `prompts/A04a.txt` (3854 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/A04a.txt
 
 ### 2 · A04b · Stufe A1
 
@@ -99,7 +99,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) genau vier Schlüssel mit erkennbar unterschiedlichen Einschnitten; (2) Modell ohne Hausnummer, Klingelschild, Briefkasten oder Schrift; (3) sachliches Architekturmodell, kein Spielzeughaus, kein Satteldach-Klischee; (4) Haus und Ring zusammen füllen etwa 90 %
 - **Runde 3 besonders prüfen:** genau vier Hausschlüssel gleicher Form mit verschiedenen Einschnitten, Ring liegt flach (KL-4); Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-RING`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/A04b.txt` (3781 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/A04b.txt
+- **Einzeiler:** `prompts/A04b.txt` (3854 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/A04b.txt
 
 ### 3 · A04c · Stufe A1
 
@@ -109,7 +109,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) genau vier Schlüssel mit erkennbar unterschiedlichen Einschnitten; (2) Modell ohne Hausnummer, Klingelschild, Briefkasten oder Schrift; (3) sachliches Architekturmodell, kein Spielzeughaus, kein Satteldach-Klischee; (4) Haus und Ring zusammen füllen etwa 90 %
 - **Runde 3 besonders prüfen:** genau vier Hausschlüssel gleicher Form mit verschiedenen Einschnitten, Ring liegt flach (KL-4); Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-RING`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/A04c.txt` (3812 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/A04c.txt
+- **Einzeiler:** `prompts/A04c.txt` (3885 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/A04c.txt
 
 ### 4 · K17a · Stufe A1
 
@@ -119,7 +119,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) beide Schlüssel identisch bis auf den Klappzustand; (2) Klappgelenk plausibel; eingeklappter Bart liegt im Kopf; (3) Tasten ohne Symbole, kein Emblem
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K17a.txt` (4142 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K17a.txt
+- **Einzeiler:** `prompts/K17a.txt` (4313 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K17a.txt
 
 ### 5 · K17b · Stufe A1
 
@@ -129,7 +129,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) beide Schlüssel identisch bis auf den Klappzustand; (2) Klappgelenk plausibel; eingeklappter Bart liegt im Kopf; (3) Tasten ohne Symbole, kein Emblem
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K17b.txt` (4142 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K17b.txt
+- **Einzeiler:** `prompts/K17b.txt` (4313 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K17b.txt
 
 ### 6 · K17c · Stufe A1
 
@@ -139,7 +139,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) beide Schlüssel identisch bis auf den Klappzustand; (2) Klappgelenk plausibel; eingeklappter Bart liegt im Kopf; (3) Tasten ohne Symbole, kein Emblem
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K17c.txt` (4163 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K17c.txt
+- **Einzeiler:** `prompts/K17c.txt` (4334 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K17c.txt
 
 ### 7 · L08a · Stufe A1
 
@@ -149,7 +149,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) identisches Einschnittbild auf beiden Bärten; Klappgelenk plausibel; (2) Original sichtbar gebraucht, Kopie neu, beide mit gleicher Grundform; (3) keine Embleme, keine Tastensymbole, keine Prägung; (4) nichts wirkt wie Firmenschild oder „unsere Werkstatt“ (K.-o. K11)
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); beide Bärte mit derselben Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-SPUR`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L08a.txt` (4437 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L08a.txt
+- **Einzeiler:** `prompts/L08a.txt` (4528 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L08a.txt
 
 ### 8 · L08b · Stufe A1
 
@@ -159,7 +159,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) identisches Einschnittbild auf beiden Bärten; Klappgelenk plausibel; (2) Original sichtbar gebraucht, Kopie neu, beide mit gleicher Grundform; (3) keine Embleme, keine Tastensymbole, keine Prägung; (4) nichts wirkt wie Firmenschild oder „unsere Werkstatt“ (K.-o. K11)
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); beide Bärte mit derselben Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-SPUR`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L08b.txt` (4548 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L08b.txt
+- **Einzeiler:** `prompts/L08b.txt` (4639 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L08b.txt
 
 ### 9 · L08c · Stufe A1
 
@@ -169,7 +169,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) identisches Einschnittbild auf beiden Bärten; Klappgelenk plausibel; (2) Original sichtbar gebraucht, Kopie neu, beide mit gleicher Grundform; (3) keine Embleme, keine Tastensymbole, keine Prägung; (4) nichts wirkt wie Firmenschild oder „unsere Werkstatt“ (K.-o. K11)
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); beide Bärte mit derselben Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-SPUR`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L08c.txt` (4487 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L08c.txt
+- **Einzeiler:** `prompts/L08c.txt` (4578 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L08c.txt
 
 ### 10 · DE-H1 · Stufe A1
 
@@ -179,7 +179,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** None
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/DE-H1.txt` (3838 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H1.txt
+- **Einzeiler:** `prompts/DE-H1.txt` (3811 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H1.txt
 
 ### 11 · F01a · Stufe A1
 
@@ -189,7 +189,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) K.-o.: Erinnert das Fahrzeug an ein erkennbares Serienmodell oder trägt es eine markentypische Form (Kühlergrill, Lichtgrafik, Tankform, Silhouette), wird es verworfen und neu erzeugt, auch wenn kein Logo zu sehen ist; (2) kein Emblem, kein Kennzeichen, kein Schriftzug, auch nicht an Felgen, Reifen oder Heck; (3) Fahrzeug füllt etwa 80 % der Bildbreite, weicher Bodenschatten, sauberer weißer Grund
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/F01a.txt` (3641 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F01a.txt
+- **Einzeiler:** `prompts/F01a.txt` (3659 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F01a.txt
 
 ### 12 · F01b · Stufe A1
 
@@ -199,7 +199,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) K.-o.: Erinnert das Fahrzeug an ein erkennbares Serienmodell oder trägt es eine markentypische Form (Kühlergrill, Lichtgrafik, Tankform, Silhouette), wird es verworfen und neu erzeugt, auch wenn kein Logo zu sehen ist; (2) kein Emblem, kein Kennzeichen, kein Schriftzug, auch nicht an Felgen, Reifen oder Heck; (3) Fahrzeug füllt etwa 80 % der Bildbreite, weicher Bodenschatten, sauberer weißer Grund
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/F01b.txt` (3643 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F01b.txt
+- **Einzeiler:** `prompts/F01b.txt` (3661 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F01b.txt
 
 ### 13 · F01c · Stufe A1
 
@@ -209,7 +209,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) K.-o.: Erinnert das Fahrzeug an ein erkennbares Serienmodell oder trägt es eine markentypische Form (Kühlergrill, Lichtgrafik, Tankform, Silhouette), wird es verworfen und neu erzeugt, auch wenn kein Logo zu sehen ist; (2) kein Emblem, kein Kennzeichen, kein Schriftzug, auch nicht an Felgen, Reifen oder Heck; (3) Fahrzeug füllt etwa 80 % der Bildbreite, weicher Bodenschatten, sauberer weißer Grund
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/F01c.txt` (3776 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F01c.txt
+- **Einzeiler:** `prompts/F01c.txt` (3810 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F01c.txt
 
 ### 14 · F02a · Stufe A1
 
@@ -219,7 +219,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) K.-o.: Erinnert das Fahrzeug an ein erkennbares Serienmodell oder trägt es eine markentypische Form (Kühlergrill, Lichtgrafik, Tankform, Silhouette), wird es verworfen und neu erzeugt, auch wenn kein Logo zu sehen ist; (2) Tank, Motordeckel und Auspuff ohne Schriftzug oder Emblem; kein Kennzeichen und kein Kennzeichenhalter mit Schild; (3) Dreiviertelansicht (Variante a, c, wie alle Fahrzeugklassen nach STIL-F) bzw. Seitenansicht (Variante b) wie verlangt (Klärung K-33); Seitenständer plausibel
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/F02a.txt` (3649 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F02a.txt
+- **Einzeiler:** `prompts/F02a.txt` (3680 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F02a.txt
 
 ### 15 · F02b · Stufe A1
 
@@ -229,7 +229,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) K.-o.: Erinnert das Fahrzeug an ein erkennbares Serienmodell oder trägt es eine markentypische Form (Kühlergrill, Lichtgrafik, Tankform, Silhouette), wird es verworfen und neu erzeugt, auch wenn kein Logo zu sehen ist; (2) Tank, Motordeckel und Auspuff ohne Schriftzug oder Emblem; kein Kennzeichen und kein Kennzeichenhalter mit Schild; (3) Dreiviertelansicht (Variante a, c, wie alle Fahrzeugklassen nach STIL-F) bzw. Seitenansicht (Variante b) wie verlangt (Klärung K-33); Seitenständer plausibel
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/F02b.txt` (3654 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F02b.txt
+- **Einzeiler:** `prompts/F02b.txt` (3685 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F02b.txt
 
 ### 16 · F02c · Stufe A1
 
@@ -239,7 +239,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) K.-o.: Erinnert das Fahrzeug an ein erkennbares Serienmodell oder trägt es eine markentypische Form (Kühlergrill, Lichtgrafik, Tankform, Silhouette), wird es verworfen und neu erzeugt, auch wenn kein Logo zu sehen ist; (2) Tank, Motordeckel und Auspuff ohne Schriftzug oder Emblem; kein Kennzeichen und kein Kennzeichenhalter mit Schild; (3) Dreiviertelansicht (Variante a, c, wie alle Fahrzeugklassen nach STIL-F) bzw. Seitenansicht (Variante b) wie verlangt (Klärung K-33); Seitenständer plausibel
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/F02c.txt` (3656 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F02c.txt
+- **Einzeiler:** `prompts/F02c.txt` (3687 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/F02c.txt
 
 ### 17 · L05a · Stufe A1
 
@@ -249,7 +249,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) alle Teile genau einmal vorhanden: zwei Gehäusehälften, Platine, Knopfzelle, Tastengummi, Bart mit Klappgelenk; (2) Bart mit sauberen Einschnitten (Wendebart symmetrisch), Gelenk plausibel; (3) keine Schrift auf Platine und Knopfzelle, keine Tastensymbole; Abgrenzung zu L04 (dort geöffnet auf der Matte mit Werkzeug)
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L05a.txt` (4612 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L05a.txt
+- **Einzeiler:** `prompts/L05a.txt` (4604 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L05a.txt
 
 ### 18 · L05b · Stufe A1
 
@@ -259,7 +259,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) alle Teile genau einmal vorhanden: zwei Gehäusehälften, Platine, Knopfzelle, Tastengummi, Bart mit Klappgelenk; (2) Bart mit sauberen Einschnitten (Wendebart symmetrisch), Gelenk plausibel; (3) keine Schrift auf Platine und Knopfzelle, keine Tastensymbole; Abgrenzung zu L04 (dort geöffnet auf der Matte mit Werkzeug)
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L05b.txt` (4604 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L05b.txt
+- **Einzeiler:** `prompts/L05b.txt` (4596 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L05b.txt
 
 ### 19 · L06a · Stufe A1
 
@@ -287,7 +287,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) genau zwei Hände, am Handgelenk angeschnitten, je fünf Finger, natürliche Gelenke, keine Ringe, keine Tätowierungen (K6); (2) kein Klingelschild, Namensschild oder Wohnungsnummer, keine erkennbare Wohnung (K.-o.); (3) Schraubendreher neutral grau und schwarz, ohne Logo; nicht der orange Schraubendreher von Gräfe24 (K.-o. K10); (4) Zylinder mit korrektem Profil; Stulpschraube sitzt plausibel im Stulp unter der Falle
 - **Runde 3 besonders prüfen:** Hände nur wie beschrieben, je fünf Finger, keine Ringe (KL-3)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L29a.txt` (4747 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L29a.txt
+- **Einzeiler:** `prompts/L29a.txt` (4893 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L29a.txt
 
 ### 22 · L29b · Stufe A1
 
@@ -323,9 +323,8 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 
 - **Lieferdatei:** `L36b.png` · **Regler:** 4:3 (Prompt 4:3) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Panikstange über fast die ganze Türbreite, plausibel an beiden Enden befestigt; (2) Variante a: Rettungszeichen nur als Piktogramm, ohne Buchstaben, Figur nicht verzerrt oder gespiegelt; sonst verwerfen (F-15-3); (3) keine Personen, keine Schrift an Tür oder Wand; (4) Variante b ohne Zeichen ist die empfohlene Fassung; Variante a bleibt nur, wenn das Piktogramm ohne Schrift und ohne Normzeichen gelingt (Klärung K-29, Dokument 20); Alt-Text bei Variante a: „Fluchttür mit Panikstange und Rettungszeichen in einem hellen Flur (KI-generiert)“
-- **Runde 3 besonders prüfen:** Hände nur wie beschrieben, je fünf Finger, keine Ringe (KL-3)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L36b.txt` (3810 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L36b.txt
+- **Einzeiler:** `prompts/L36b.txt` (3817 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L36b.txt
 
 ### 26 · L52a · Stufe A1
 
@@ -335,7 +334,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) beide Schlüssel gleich in Form und Bart, nur das Gehäuse unterscheidet sich; (2) Tasten ohne Symbole, keine Embleme; (3) nichts deutet einen echten Kundenauftrag an (kein Begleitschein, kein Etikett), F-15-6
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); beide Bärte mit derselben Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-SPUR`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L52a.txt` (4297 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L52a.txt
+- **Einzeiler:** `prompts/L52a.txt` (4353 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L52a.txt
 
 ### 27 · L52b · Stufe A1
 
@@ -345,7 +344,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) beide Schlüssel gleich in Form und Bart, nur das Gehäuse unterscheidet sich; (2) Tasten ohne Symbole, keine Embleme; (3) nichts deutet einen echten Kundenauftrag an (kein Begleitschein, kein Etikett), F-15-6
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); beide Bärte mit derselben Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-SPUR`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L52b.txt` (4406 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L52b.txt
+- **Einzeiler:** `prompts/L52b.txt` (4574 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L52b.txt
 
 ### 28 · R07a · Stufe A1
 
@@ -354,7 +353,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Lieferdatei:** `R07a.png` · **Regler:** 16:9 (Prompt 16:9) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Zylinder unter dem Drücker, Rosetten plausibel; (2) kein Namensschild, kein Türspion mit Schrift; (3) Abstand zu L34 und L43 (Zusatzschloss, Querriegel) und zu sicher24 (offene weiße Zimmertür): hier geschlossene Wohnungseingangstür ohne Zusatzschloss
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/R07a.txt` (3749 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R07a.txt
+- **Einzeiler:** `prompts/R07a.txt` (3937 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R07a.txt
 
 ### 29 · R07b · Stufe A1
 
@@ -363,7 +362,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Lieferdatei:** `R07b.png` · **Regler:** 16:9 (Prompt 16:9) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Zylinder unter dem Drücker, Rosetten plausibel; (2) kein Namensschild, kein Türspion mit Schrift; (3) Abstand zu L34 und L43 (Zusatzschloss, Querriegel) und zu sicher24 (offene weiße Zimmertür): hier geschlossene Wohnungseingangstür ohne Zusatzschloss
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/R07b.txt` (3717 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R07b.txt
+- **Einzeiler:** `prompts/R07b.txt` (3905 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R07b.txt
 
 ### 30 · R05a · Stufe A1
 
@@ -391,7 +390,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Zollstock nur mit Strichen, ohne Ziffern; erscheinen Ziffern, verwerfen (**unsicher**, ob Gemini das einhält; FB-05); (2) Zollstock liegt plausibel auf dem Riegel und schwebt nicht; keine Hände; (3) Abstand zu sicher24 (Messschieber, roter Stift, liegender Zylinder) und zu L38 (Hand am Falz der Zarge)
 - **Runde 3 besonders prüfen:** Hände nur wie beschrieben, je fünf Finger, keine Ringe (KL-3)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/R03a.txt` (4249 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R03a.txt
+- **Einzeiler:** `prompts/R03a.txt` (4299 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R03a.txt
 
 ### 33 · R03b · Stufe A1
 
@@ -401,7 +400,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Zollstock nur mit Strichen, ohne Ziffern; erscheinen Ziffern, verwerfen (**unsicher**, ob Gemini das einhält; FB-05); (2) Zollstock liegt plausibel auf dem Riegel und schwebt nicht; keine Hände; (3) Abstand zu sicher24 (Messschieber, roter Stift, liegender Zylinder) und zu L38 (Hand am Falz der Zarge)
 - **Runde 3 besonders prüfen:** Hände nur wie beschrieben, je fünf Finger, keine Ringe (KL-3)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/R03b.txt` (4302 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R03b.txt
+- **Einzeiler:** `prompts/R03b.txt` (4352 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R03b.txt
 
 ### 34 · L24a · Stufe A1
 
@@ -421,7 +420,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) eine Hand nach K6; (2) Bildschirm ohne Text; Schlüssel ohne Emblem, Tasten ohne Symbole; (3) Abstand zu C04 (zwei Hände, Eichentisch, Telefon quer) und zu R09
 - **Runde 3 besonders prüfen:** alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); Hände nur wie beschrieben, je fünf Finger, keine Ringe (KL-3)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/R10a.txt` (4441 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R10a.txt
+- **Einzeiler:** `prompts/R10a.txt` (4433 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/R10a.txt
 
 ## Stufe B · Mobil-Köpfe 9:16 (Klassenstopp nach zwei KL-5-Fehlschlägen)
 
@@ -433,7 +432,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Negativraum leer und gleichmäßig dunkel: Desktop die linken 55 bis 60 %, Mobil die oberen 65 % (Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, unten ein schmaler ruhiger Bodenstreifen; Klärung K-31); Tür, Vordach und Pflanzkübel mit Luft zum oberen und unteren Rand (Zuschnitt auf 8:3); (2) Tür in Nachtblau-Anthrazit mit senkrechter Stoßgriffstange und flächenbündigem Profilzylinder, kein Schlüssel steckt, kein Drückergriff; (3) genau eine warme Lichtquelle (Deckenspot im Vordach); keine Wandleuchte, kein Ornamentglas, kein Olivenbaum, keine Betonstufen; (4) keine Hausnummer, kein Klingelschild, kein Briefkasten, keine Schrift
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H01a-M.txt` (5283 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H01a-M.txt
+- **Einzeiler:** `prompts/H01a-M.txt` (5545 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H01a-M.txt
 
 ### 37 · H01b-M · Stufe B
 
@@ -443,7 +442,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Negativraum leer und gleichmäßig dunkel: Desktop die linken 55 bis 60 %, Mobil die oberen 65 % (Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, unten ein schmaler ruhiger Bodenstreifen; Klärung K-31); Tür, Vordach und Pflanzkübel mit Luft zum oberen und unteren Rand (Zuschnitt auf 8:3); (2) Tür in Nachtblau-Anthrazit mit senkrechter Stoßgriffstange und flächenbündigem Profilzylinder, kein Schlüssel steckt, kein Drückergriff; (3) genau eine warme Lichtquelle (Deckenspot im Vordach); keine Wandleuchte, kein Ornamentglas, kein Olivenbaum, keine Betonstufen; (4) keine Hausnummer, kein Klingelschild, kein Briefkasten, keine Schrift
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H01b-M.txt` (5357 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H01b-M.txt
+- **Einzeiler:** `prompts/H01b-M.txt` (5619 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H01b-M.txt
 
 ### 38 · H01c-M · Stufe B
 
@@ -453,7 +452,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Negativraum leer und gleichmäßig dunkel: Desktop die linken 55 bis 60 %, Mobil die oberen 65 % (Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, unten ein schmaler ruhiger Bodenstreifen; Klärung K-31); Tür, Vordach und Pflanzkübel mit Luft zum oberen und unteren Rand (Zuschnitt auf 8:3); (2) Tür in Nachtblau-Anthrazit mit senkrechter Stoßgriffstange und flächenbündigem Profilzylinder, kein Schlüssel steckt, kein Drückergriff; (3) genau eine warme Lichtquelle (Deckenspot im Vordach); keine Wandleuchte, kein Ornamentglas, kein Olivenbaum, keine Betonstufen; (4) keine Hausnummer, kein Klingelschild, kein Briefkasten, keine Schrift
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H01c-M.txt` (5297 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H01c-M.txt
+- **Einzeiler:** `prompts/H01c-M.txt` (5559 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H01c-M.txt
 
 ### 39 · DE-H2-mobil · Stufe B
 
@@ -463,7 +462,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** None
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/DE-H2-mobil.txt` (3774 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H2-mobil.txt
+- **Einzeiler:** `prompts/DE-H2-mobil.txt` (4094 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H2-mobil.txt
 
 ### 40 · DE-H3-mobil · Stufe B
 
@@ -473,7 +472,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** None
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/DE-H3-mobil.txt` (3744 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H3-mobil.txt
+- **Einzeiler:** `prompts/DE-H3-mobil.txt` (4042 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H3-mobil.txt
 
 ### 41 · DE-H4-mobil · Stufe B
 
@@ -483,7 +482,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** None
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/DE-H4-mobil.txt` (3671 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H4-mobil.txt
+- **Einzeiler:** `prompts/DE-H4-mobil.txt` (3718 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H4-mobil.txt
 
 ### 42 · DE-H5-mobil · Stufe B
 
@@ -493,7 +492,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** None
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/DE-H5-mobil.txt` (3625 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H5-mobil.txt
+- **Einzeiler:** `prompts/DE-H5-mobil.txt` (3852 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H5-mobil.txt
 
 ### 43 · DE-H1-mobil · Stufe B
 
@@ -503,7 +502,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** None
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5); alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4); Fahrzeug erinnert an kein echtes Modell, keine Embleme (KL-8)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/DE-H1-mobil.txt` (4512 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H1-mobil.txt
+- **Einzeiler:** `prompts/DE-H1-mobil.txt` (4559 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/DE-H1-mobil.txt
 
 ## Stufe C · ohne Bildstelle im Code oder Nachbesserung nach Wahl des Inhabers (MA-73)
 
@@ -515,7 +514,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) nur eine Zylinderhälfte, Schließbart am inneren Ende; kein zweiter Zylinderkörper; (2) exakte Seitenansicht, keine Stirnfläche sichtbar; (3) vernickelt, keine Prägung, kein Logo; Kennzeichnung später „KI-generiert · Symbolbild“
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K21a.txt` (4628 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K21a.txt
+- **Einzeiler:** `prompts/K21a.txt` (4622 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K21a.txt
 
 ### 45 · K21b · Stufe C
 
@@ -525,7 +524,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) nur eine Zylinderhälfte, Schließbart am inneren Ende; kein zweiter Zylinderkörper; (2) exakte Seitenansicht, keine Stirnfläche sichtbar; (3) vernickelt, keine Prägung, kein Logo; Kennzeichnung später „KI-generiert · Symbolbild“
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K21b.txt` (4628 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K21b.txt
+- **Einzeiler:** `prompts/K21b.txt` (4622 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K21b.txt
 
 ### 46 · K21c · Stufe C
 
@@ -535,7 +534,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) nur eine Zylinderhälfte, Schließbart am inneren Ende; kein zweiter Zylinderkörper; (2) exakte Seitenansicht, keine Stirnfläche sichtbar; (3) vernickelt, keine Prägung, kein Logo; Kennzeichnung später „KI-generiert · Symbolbild“
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K21c.txt` (4725 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K21c.txt
+- **Einzeiler:** `prompts/K21c.txt` (4719 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K21c.txt
 
 ### 47 · K20a · Stufe C
 
@@ -545,7 +544,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) exakte Seitenansicht; Knauf sitzt koaxial auf der Achse und schwebt nicht; (2) Schließbart mittig, Befestigungsgewinde im Steg; (3) vernickelt, keine Prägung, kein Logo; Kennzeichnung später „KI-generiert · Symbolbild“
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K20a.txt` (4444 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K20a.txt
+- **Einzeiler:** `prompts/K20a.txt` (4451 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K20a.txt
 
 ### 48 · K20b · Stufe C
 
@@ -555,7 +554,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) exakte Seitenansicht; Knauf sitzt koaxial auf der Achse und schwebt nicht; (2) Schließbart mittig, Befestigungsgewinde im Steg; (3) vernickelt, keine Prägung, kein Logo; Kennzeichnung später „KI-generiert · Symbolbild“
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K20b.txt` (4444 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K20b.txt
+- **Einzeiler:** `prompts/K20b.txt` (4451 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K20b.txt
 
 ### 49 · K20c · Stufe C
 
@@ -565,7 +564,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) exakte Seitenansicht; Knauf sitzt koaxial auf der Achse und schwebt nicht; (2) Schließbart mittig, Befestigungsgewinde im Steg; (3) vernickelt, keine Prägung, kein Logo; Kennzeichnung später „KI-generiert · Symbolbild“
 - **Runde 3 besonders prüfen:** Grund rein weiß bis an alle Ränder, kein Grau, keine Lichttechnik (KL-6)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-WEISS`, `KS-PERSON`
-- **Einzeiler:** `prompts/K20c.txt` (4478 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K20c.txt
+- **Einzeiler:** `prompts/K20c.txt` (4485 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/K20c.txt
 
 ### 50 · DE-01 · Stufe C
 
@@ -711,7 +710,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Lieferdatei:** `L20c.png` · **Regler:** 16:9 (Prompt 16:9) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Raster ohne Namen, Nummern, Buchstaben, Kopfzeile oder Logo (K.-o.); (2) Abgrenzung zu sicher24 und C01: kein Grundriss, keine farbigen Schlüsselkappen, kein Stift, kein Schlüsselbund auf dem Blatt; (3) Zylinder plausibel, ohne Prägung, sichtbar nach Länge geordnet; (4) Hauptmotiv in den mittleren 80 % der Breite
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L20c.txt` (4078 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L20c.txt
+- **Einzeiler:** `prompts/L20c.txt` (4090 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L20c.txt
 
 ### 65 · L27a · Stufe C
 
@@ -720,7 +719,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Lieferdatei:** `L27a.png` · **Regler:** 4:3 (Prompt 4:3) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Riegel und Schließblech mechanisch plausibel: Haken passt in die Öffnung, Stulp durchgehend, nichts schwebt; (2) keine Prägung, Normzeichen oder Herstellerangaben auf Stulp und Blech; (3) Türfalz hell, Edelstahl scharf, Hintergrund weich (Gut-Beispiel in Dokument 13, Abschnitt 4.6); (4) Hauptmotiv in den mittleren 80 % der Breite (Kopfbild)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L27a.txt` (4110 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L27a.txt
+- **Einzeiler:** `prompts/L27a.txt` (4079 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L27a.txt
 
 ### 66 · L27b · Stufe C
 
@@ -729,7 +728,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Lieferdatei:** `L27b.png` · **Regler:** 4:3 (Prompt 4:3) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Riegel und Schließblech mechanisch plausibel: Haken passt in die Öffnung, Stulp durchgehend, nichts schwebt; (2) keine Prägung, Normzeichen oder Herstellerangaben auf Stulp und Blech; (3) Türfalz hell, Edelstahl scharf, Hintergrund weich (Gut-Beispiel in Dokument 13, Abschnitt 4.6); (4) Hauptmotiv in den mittleren 80 % der Breite (Kopfbild)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L27b.txt` (4095 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L27b.txt
+- **Einzeiler:** `prompts/L27b.txt` (4064 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L27b.txt
 
 ### 67 · L27c · Stufe C
 
@@ -738,7 +737,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Lieferdatei:** `L27c.png` · **Regler:** 4:3 (Prompt 4:3) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Riegel und Schließblech mechanisch plausibel: Haken passt in die Öffnung, Stulp durchgehend, nichts schwebt; (2) keine Prägung, Normzeichen oder Herstellerangaben auf Stulp und Blech; (3) Türfalz hell, Edelstahl scharf, Hintergrund weich (Gut-Beispiel in Dokument 13, Abschnitt 4.6); (4) Hauptmotiv in den mittleren 80 % der Breite (Kopfbild)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L27c.txt` (4114 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L27c.txt
+- **Einzeiler:** `prompts/L27c.txt` (4110 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L27c.txt
 
 ### 68 · L36a · Stufe C
 
@@ -746,9 +745,8 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 
 - **Lieferdatei:** `L36a.png` · **Regler:** 4:3 (Prompt 4:3) · Szene, jedes Konto
 - **Prüfpunkte:** (1) Panikstange über fast die ganze Türbreite, plausibel an beiden Enden befestigt; (2) Variante a: Rettungszeichen nur als Piktogramm, ohne Buchstaben, Figur nicht verzerrt oder gespiegelt; sonst verwerfen (F-15-3); (3) keine Personen, keine Schrift an Tür oder Wand; (4) Variante b ohne Zeichen ist die empfohlene Fassung; Variante a bleibt nur, wenn das Piktogramm ohne Schrift und ohne Normzeichen gelingt (Klärung K-29, Dokument 20); Alt-Text bei Variante a: „Fluchttür mit Panikstange und Rettungszeichen in einem hellen Flur (KI-generiert)“
-- **Runde 3 besonders prüfen:** Hände nur wie beschrieben, je fünf Finger, keine Ringe (KL-3)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/L36a.txt` (4255 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L36a.txt
+- **Einzeiler:** `prompts/L36a.txt` (4262 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/L36a.txt
 
 ### 69 · H02a-M · Stufe C
 
@@ -758,7 +756,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Fräser greift plausibel am Bart an, der Schlüssel ist fest eingespannt; keine Funken, keine Hände; (2) Maschine ohne Typenschild, Schriftzug oder Skala mit Ziffern; Schlüsselkopf ohne Emblem; (3) kühles Dämmerlicht mit genau einem warmen Lichtakzent; Negativraum leer (Desktop die linken 55 bis 60 %, Mobil die oberen 65 %); (4) Hintergrund ist eine ruhige dunkle Wand, kein erkennbarer Werkstattraum mit Regalen oder Schildern
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H02a-M.txt` (5071 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H02a-M.txt
+- **Einzeiler:** `prompts/H02a-M.txt` (5118 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H02a-M.txt
 
 ### 70 · H02b-M · Stufe C
 
@@ -768,7 +766,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Fräser greift plausibel am Bart an, der Schlüssel ist fest eingespannt; keine Funken, keine Hände; (2) Maschine ohne Typenschild, Schriftzug oder Skala mit Ziffern; Schlüsselkopf ohne Emblem; (3) kühles Dämmerlicht mit genau einem warmen Lichtakzent; Negativraum leer (Desktop die linken 55 bis 60 %, Mobil die oberen 65 %); (4) Hintergrund ist eine ruhige dunkle Wand, kein erkennbarer Werkstattraum mit Regalen oder Schildern
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H02b-M.txt` (5103 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H02b-M.txt
+- **Einzeiler:** `prompts/H02b-M.txt` (5150 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H02b-M.txt
 
 ### 71 · H02c-M · Stufe C
 
@@ -778,7 +776,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) Fräser greift plausibel am Bart an, der Schlüssel ist fest eingespannt; keine Funken, keine Hände; (2) Maschine ohne Typenschild, Schriftzug oder Skala mit Ziffern; Schlüsselkopf ohne Emblem; (3) kühles Dämmerlicht mit genau einem warmen Lichtakzent; Negativraum leer (Desktop die linken 55 bis 60 %, Mobil die oberen 65 %); (4) Hintergrund ist eine ruhige dunkle Wand, kein erkennbarer Werkstattraum mit Regalen oder Schildern
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5)
 - **Korrektur erlaubt:** `KS-SCHRIFT`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H02c-M.txt` (5089 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H02c-M.txt
+- **Einzeiler:** `prompts/H02c-M.txt` (5136 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H02c-M.txt
 
 ### 72 · H03a-M · Stufe C
 
@@ -788,7 +786,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) genau drei Gegenstände: Klapp-Funkschlüssel, Hausschlüssel, Transponder; nichts Weiteres auf der Platte; (2) Funkschlüssel ohne Emblem, Tasten ohne Symbole; Hausschlüssel mit plausiblem Bart; (3) Steinplatte als Konsole an der Wand, kein Tisch in Aufsicht; Negativraum leer (Desktop die linken 55 bis 60 %, Mobil die oberen 65 %); (4) warmes Streiflicht von der Seite, sonst kühles Dämmerlicht
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5); alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H03a-M.txt` (5408 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H03a-M.txt
+- **Einzeiler:** `prompts/H03a-M.txt` (5455 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H03a-M.txt
 
 ### 73 · H03b-M · Stufe C
 
@@ -798,7 +796,7 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) genau drei Gegenstände: Klapp-Funkschlüssel, Hausschlüssel, Transponder; nichts Weiteres auf der Platte; (2) Funkschlüssel ohne Emblem, Tasten ohne Symbole; Hausschlüssel mit plausiblem Bart; (3) Steinplatte als Konsole an der Wand, kein Tisch in Aufsicht; Negativraum leer (Desktop die linken 55 bis 60 %, Mobil die oberen 65 %); (4) warmes Streiflicht von der Seite, sonst kühles Dämmerlicht
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5); alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H03b-M.txt` (5349 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H03b-M.txt
+- **Einzeiler:** `prompts/H03b-M.txt` (5396 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H03b-M.txt
 
 ### 74 · H03c-M · Stufe C
 
@@ -808,4 +806,4 @@ Reihenfolge der Stufen: **A1 → B → A2 → C → Z**. A2 und Z entstehen erst
 - **Prüfpunkte:** (1) genau drei Gegenstände: Klapp-Funkschlüssel, Hausschlüssel, Transponder; nichts Weiteres auf der Platte; (2) Funkschlüssel ohne Emblem, Tasten ohne Symbole; Hausschlüssel mit plausiblem Bart; (3) Steinplatte als Konsole an der Wand, kein Tisch in Aufsicht; Negativraum leer (Desktop die linken 55 bis 60 %, Mobil die oberen 65 %); (4) warmes Streiflicht von der Seite, sonst kühles Dämmerlicht
 - **Runde 3 besonders prüfen:** Lage: Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, darüber nur dunkle, leere Fläche (KL-5); alle Tasten glatt und leer (KL-1); Bart mit deutlich gefräster Spur (KL-4)
 - **Korrektur erlaubt:** `KS-TASTEN`, `KS-SCHRIFT`, `KS-BART`, `KS-AUFLAGE`, `KS-LAGE`, `KS-PERSON`
-- **Einzeiler:** `prompts/H03c-M.txt` (5184 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H03c-M.txt
+- **Einzeiler:** `prompts/H03c-M.txt` (5231 Zeichen) · https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/prompts/H03c-M.txt

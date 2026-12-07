@@ -274,13 +274,17 @@ VERNEINT_RE = re.compile(r"\b(?:no|without(?: a| any)?)\s+(?:\w+\s+)?keys?\b(?:\
 # Mobile Köpfe: In 14 von 14 Versuchen saß die Motivgruppe bei 33 bis 58 % statt ab 66 % der Bildhöhe (KL-5).
 R3_MOBIL_LAGE = (
     "Vertical layout, measured from the top edge of the image: from 0 to 65 percent of the height there is only {oben}; "
-    "{gruppe} begins at about 66 percent of the height and ends at about 92 percent, above a narrow calm dark floor strip."
+    "{gruppe} {beginnt} at about 66 percent of the height and {endet} at about 92 percent, above a narrow calm dark floor strip."
 )
+# Fassung 2 (Gegenprüfung, A-109, Befund hoch): Waagerechte Kamera ohne Shift legt die Kamerahöhe auf die Bildmitte, und
+# „eye level“ legt sie in die Motivgruppe; nur ein nach oben verschobenes Shift-Objektiv bringt die Gruppe ins untere Drittel.
 R3_MOBIL_KAMERA = (
-    "The camera stays level and the frame takes in a lot of the dark empty area above the subject group, so that the group "
-    "appears small in the lowest third of the image; do not centre the group vertically and do not let it fill the frame."
+    "The camera stays level and the 35 mm lens is an architectural shift lens shifted upward, so the frame shows a tall stretch "
+    "of the dark empty area above the subject group; the group appears small in the lowest third of the image, between about 66 "
+    "and 92 percent of the image height."
 )
-R3_MOBIL: dict[str, tuple[str, str]] = {
+# Motivgruppe, Ruhezone darüber und, wenn die Gruppe in der Mehrzahl steht, True (Verben „begin“ und „end“).
+R3_MOBIL: dict[str, tuple[str, str] | tuple[str, str, bool]] = {
     "H01": ("the entrance group (canopy, door, clinker side wall and planter)",
             "the plain, dark, finely textured rendered facade above the canopy, without windows, lamps, sky or openings"),
     "H02": ("the key cutting machine on the workbench with its work lamp",
@@ -289,35 +293,90 @@ R3_MOBIL: dict[str, tuple[str, str]] = {
             "the plain dark blue-anthracite wall above the slab, without objects, lamps or light spots"),
     "DE-H1": ("the stone pillar with the two keys and the rear wheel of the car behind it",
               "the dark, unlit back wall and roof of the carport, without lamps, sky or light spots"),
-    "DE-H2": ("the two identical doors with their lever handles and cylinders, the warm downlight just above and between them",
-              "the plain, dark wall of a tall hallway above the doors, without lamps, windows or objects"),
+    # Fassung 2 (A-109): Ein Downlight „just above“ verlangt eine Decke direkt über den Türen (Zeile 603: Deckenkante in
+    # Bildmitte); die Leuchte sitzt deshalb an der Wand zwischen den Türen, und die Wand läuft über den oberen Bildrand.
+    "DE-H2": ("the two identical doors with their lever handles and cylinders, together with the single small warm downlight "
+              "mounted on the wall between them at the height of the door tops,",
+              "the plain, dark wall of a tall hallway above the doors, one bare surface that continues beyond the top edge of the "
+              "image, without lamps, windows or objects", True),
     "DE-H3": ("the corridor floor with the three glass-and-steel doors receding into depth and the warm light far behind",
               "the dark, plain ceiling and upper walls of the corridor, without lamps or windows"),
     "DE-H4": ("the dark glass entrance door with the slim wall reader beside it",
               "the plain, dark facade wall above the door, without lamps, windows or signs"),
+    # Dreiteilige Gruppe, deshalb Mehrzahl (Gegenprüfung von Fassung 2).
     "DE-H5": ("the heavy wooden door standing slightly ajar, its lever handle and the warm light falling through the gap",
-              "the plain, dark wall above the door frame, without lamps or objects"),
+              "the plain, dark wall above the door frame, without lamps or objects", True),
 }
 
+# Zusätze nur für die mobile Fassung (Fassung 2, Gegenprüfung A-109): Bildränder bei H01 (Zeilen 743, 744, 746), ein Zylinder je
+# Tür bei DE-H2 (Zeile 603), Kamera im Flur bei DE-H3 (Zeilen 737, 738), Lichtspalt nur an der freien Türkante bei DE-H5 (Zeile 742).
+R3_MOBIL_ZUSATZ: dict[str, list[str]] = {
+    "H01": [
+        "The whole entrance group sits inside the frame with plain dark render visible to its left and right, so the canopy, the "
+        "clinker side wall and the planter all end well inside the left and right edges of the image.",
+    ],
+    "DE-H2": [
+        "Each door has exactly one flush profile cylinder, set directly below its lever handle, and the door leaf above the handle "
+        "is smooth and plain.",
+    ],
+    "DE-H3": [
+        "The camera stands inside the corridor and looks straight along its length toward the warm light of the open office far "
+        "behind, so the three glass-and-steel doors line the corridor wall one behind another, each appearing smaller than the one "
+        "before.",
+    ],
+    "DE-H5": [
+        "The warm light falls through one narrow vertical gap along the free edge of the door on the handle side, so the door "
+        "clearly reads as standing ajar, and the hinge side stays dark.",
+    ],
+}
+
+# Rückfall für Prompts mit „softbox“ ohne eigenen Lichtsatz (seit Fassung 2 ungenutzt).
 R3_LICHTTECHNIK = (
     "No lighting equipment appears anywhere in the image: no softbox, umbrella, lamp, stand or light panel, "
     "only soft reflections of the light on the product."
 )
+# Fassung 2 (Gegenprüfung, A-109): Die Aufzählung im Rückfallsatz nennt die Lichtformer erneut und steht bei F01 und F02 neben
+# Pflichtteilen (Scheinwerfer, Seitenständer, Lichtleiste); positiv gefasst: Licht nur als Glanz auf dem Produkt, Weißgrund leer.
+# K20 und K21 tragen denselben Satz und sind sinngemäß übertragen (nicht eigens gegengeprüft).
+R3_LICHT: dict[str, str] = {
+    "K17": "The light shows only as soft, even highlights on the black plastic and the metal of the keys, while the pure white "
+           "background around them stays completely empty.",
+    "F01": "The light shows only as soft highlights on the paint, glass and wheels of the car, while around it there is only the "
+           "pure white background and the car's soft floor shadow.",
+    "F02": "The light shows only as soft highlights on the paint, metal and tyres of the motorcycle, while around it there is only "
+           "the pure white background and the motorcycle's soft floor shadow.",
+    "K20": "The light shows only as soft, even highlights on the satin metal of the cylinder and its knob, while the pure white "
+           "background around it stays completely empty.",
+    "K21": "The light shows only as soft, even highlights on the satin metal of the cylinder, while the pure white background "
+           "around it stays completely empty.",
+}
+
+# Sätze, die eine Variante in Fassung 2 über R3_ERSATZ austauscht (Wortlaut der übrigen Varianten).
+F01_SCHEINWERFER = (
+    "The headlights are plain, simple light units without inner graphics, without a light signature and without a characteristic "
+    "outline; nothing on the front resembles a brand-typical grille shape."
+)
+L20_RAND = "The whole tray and the plan sheet sit inside the frame with a margin; nothing is cut off at the image edges."
+L27_HAKEN = (
+    "The hook bolt is a flat, solid stainless-steel hook plate about one centimetre thick with crisp machined edges that swings out "
+    "of a slot in the faceplate; its hook tip points toward the opening of the strike plate in the frame, ready to hook behind its edge."
+)
 
 # Je Bild-ID (alle Varianten und Fassungen).
 R3_ID: dict[str, list[str]] = {
-    # A04: Ring stand in 5 von 5 J-Versuchen senkrecht; einmal nur drei Schlüssel (Zeilen 608 bis 671).
+    # A04: Ring stand in 5 von 5 J-Versuchen senkrecht; einmal nur drei Schlüssel (Zeilen 608 bis 671). Fassung 2 (A-109): Ring
+    # durch jede Reide (Zeile 669), ohne das Hängebild von „hang“.
     "A04": [
-        "Exactly four keys hang on the ring, no more and no fewer. All four are the same kind of flat house key (cylinder key) "
-        "with the same plain round metal bow and the same size; only the cuts along their blades differ.",
+        "Exactly four keys are on the ring, no more and no fewer, and the ring passes through the hole in the bow of each of the "
+        "four keys. All four are the same kind of flat house key (cylinder key) with the same plain round metal bow and the same "
+        "size; only the cuts along their blades differ.",
         "The steel split ring lies flat on the paper in the same plane as the keys; it never stands upright, and nothing floats above the paper.",
     ],
     # F01, F02, DE-H1: Fahrzeuge in 12 von 12 Versuchen nah an einem Serienmodell (KL-8).
     "F01": [
         "This car is an invented, anonymous design that does not look like any real make or model: deliberately plain and simplified "
         "like a neutral configurator base model, with calm surfaces, no sharp character lines, no sculpted creases and no brand-typical front.",
-        "The headlights are plain, simple light units without inner graphics, without a light signature and without a characteristic "
-        "outline; nothing on the front resembles a brand-typical grille shape.",
+        F01_SCHEINWERFER,
         "The wheel centres are plain, smooth caps without any emblem; there is no badge, lettering or emblem anywhere on the body, "
         "the glass, the wheels or the tyres.",
     ],
@@ -334,30 +393,35 @@ R3_ID: dict[str, list[str]] = {
         "plain back shell and its folded-out metal blade with clearly milled cuts; the smart key fob shows its plain, smooth back.",
     ],
     # K17: Bart ungeschnitten, Gelenk und Löseknopf an verschiedenen Enden, Bart beim eingeklappten Schlüssel sichtbar.
+    # Fassung 2 (A-109): Größe und Umriss nur für die Kopfschale (aufgeklappt ist der Umriss anders); ein Bart je Schlüssel (Zeile 618).
     "K17": [
-        "Both pictures show the very same key: identical black shell, identical size and outline, the same three buttons in the same "
-        "layout and the same small metal release button at the same place.",
+        "The two keys are exact copies of one key and differ only in the position of the blade: the same black head shell with "
+        "identical size and outline, the same three buttons in the same layout and the same small metal release button at the same place.",
         "The blade is hinged at the end of the key head from which it folds out, and the small metal release button sits right next to "
         "this hinge; folded in, the blade lies completely inside a slot along the head, so that no metal blade is visible on the folded "
         "key, only the slot line.",
+        "Each key has exactly one blade; on the key with the folded-out blade, the slot along the head is empty.",
         "The folded-out blade is a real cut key blade with a clearly milled wavy track along its length, not a smooth uncut blank.",
     ],
-    # L08: Spur verschieden (Leiterkerben, Kammkerben), Kopie ungefräst, Tastensymbole (F5c und J-Lose).
+    # L08: Spur verschieden (Leiterkerben, Kammkerben), Kopie ungefräst, Tastensymbole (F5c und J-Lose). Fassung 2 (A-109):
+    # Abnutzung nur an Schale und Bart wie in der Szene, weil „abgenutzte Tasten“ zu verblassten Zeichen werden (Zeilen 398, 512).
     "L08": [
         "Both blades show the same laser-cut wavy groove along the blade, with the same number of waves at the same positions, like "
         "two copies of one key; on the new key the cut edges are bright and fresh.",
-        "All buttons on both keys are smooth and blank; the original's buttons are only worn, never marked with symbols.",
+        "All buttons on both keys are smooth and completely blank; the original shows its age only on its scuffed shell and slightly "
+        "dulled blade, and its buttons are as smooth and blank as those of the new key.",
     ],
-    # L05: Tastensymbole, Bart als gegabeltes Blech, Schrägsicht, Platine schwarz, Werkzeug im Bild.
+    # L05: Tastensymbole, Bart als gegabeltes Blech, Schrägsicht, Platine schwarz, Werkzeug im Bild. Fassung 2 (A-109): Fehlbilder
+    # (Gabelblech, Werkzeug, Schrauben) nicht mehr nennen, sondern positiv beschreiben (Zeilen 704, 705).
     "L05": [
         "Camera exactly overhead, looking straight down at the workbench: a true flat lay, every part seen from directly above, "
         "without perspective or tilt.",
         "The button tops on the rubber pad are smooth and completely blank, without any symbol, pictogram or embossed mark.",
-        "The folding metal blade is a real cut car key blade: one straight blade with a clearly milled wavy track along its length and "
-        "a small hinge block at one end, never a forked or flat stamped sheet.",
+        "The folding metal blade is a real cut car key blade: a single solid, straight steel blade with a clearly milled wavy track "
+        "along its length and a small hinge block at one end.",
         "The circuit board is dark green with small plain components and no printed letters or numbers; the coin cell is plain metal "
         "without any printing.",
-        "Only these six parts lie on the bare oak surface; no tools, screws or other objects anywhere in the frame.",
+        "The six parts are the only objects in the picture; they lie on the bare light oak surface with even gaps between them.",
     ],
     # L06: Original und Rohling verschieden geformt, gegenläufig oder Spitze an Spitze eingespannt.
     "L06": [
@@ -384,27 +448,32 @@ R3_ID: dict[str, list[str]] = {
         "the lever handle, and from this angle it is only partly visible or not at all.",
         "The faceplate is one continuous, smooth stainless steel strip from top to bottom, fixed with a few plain countersunk screws.",
     ],
-    # L36: Stange über die Türkante hinaus, Tür ohne Zarge, Drücker und zweiter Zylinder auf der Stangenseite.
+    # L36: Stange über die Türkante hinaus, Tür ohne Zarge, Drücker und zweiter Zylinder auf der Stangenseite. Fassung 2 (A-109):
+    # kein „hand's width“ (der Auftrag hat keine Hände) und keine Liste der Fehlteile (Zeilen 176, 353, 354, 639).
     "L36": [
         "The panic bar is mounted on this face of the door leaf and is shorter than the leaf: both end housings sit on the door leaf, "
-        "a hand's width inside its vertical edges; it never reaches onto the frame or the wall.",
+        "about ten centimetres inside its vertical edges; it never reaches onto the frame or the wall.",
         "The door is a full-height single steel door, about two metres high, in a steel frame set into the white wall; the wall continues "
         "on both sides of the door and above it.",
-        "On this side the panic bar is the only door hardware: no lever handle, no extra lock and no second cylinder.",
+        "On this side the panic bar is the only door hardware, and the grey steel leaf around it is plain and smooth.",
     ],
-    # L52: Tastensymbole, Tastenzahl, Bartlänge und Spur verschieden, markennahe Schale.
+    # L52: Tastensymbole, Tastenzahl, Bartlänge und Spur verschieden, markennahe Schale. Fassung 2 (A-109): „faded“ als stumpfere
+    # Farbe bei gleich glatter Oberfläche, weil der alte Schlüssel in 4 von 4 Versuchen Zeichen trug (Zeilen 643, 644, 727, 728).
     "L52": [
         "Both keys are the same model: the same simple oval shell outline and size, exactly three buttons in the same layout, the same "
         "blade length and the same milled wavy track; only the shell surfaces differ (left scratched and rubbed, right clean matte black).",
-        "All buttons on both keys are blank: the old key's rubber buttons are faded and worn but carry no symbols or marks at all.",
+        "All buttons on both keys are smooth, blank pads; on the old key the faded rubber is simply duller and slightly greyish, with "
+        "the same even surface as the buttons of the new key.",
         "The shell outline is plain and neutral and does not resemble the key of any car brand.",
     ],
-    # R03: Zollstock schwebt in 9 von 9 Versuchen; Riegel und Falle in falscher Höhe.
+    # R03: Zollstock schwebt in 9 von 9 Versuchen; Riegel und Falle in falscher Höhe. Fassung 2 (A-109, Befund hoch): Der
+    # Zylinder war als zweite Auflage hinzugedichtet und liegt geometrisch nicht in einer Ebene mit dem Riegel; Auflage nur der Riegel.
     "R03": [
         "The lock is correct: the bevelled latch comes out of the faceplate at the height of the lever handle, and the extended square "
         "dead bolt comes out lower down, at the height of the cylinder.",
-        "The folding rule is folded closed into one short straight stack and rests level on two supports, on top of the extended dead "
-        "bolt and on top of the protruding cylinder end; it is balanced across them, and no part of it floats in front of the door.",
+        "The folding rule is folded closed into one short straight stack that lies flat and level across the top of the extended dead "
+        "bolt, at a right angle to the door leaf and centred on the bolt, so that its weight rests on the bolt and equal lengths reach "
+        "past the inner and the outer face of the door.",
     ],
     # R05: Schloss im Korpus statt in der Schubladenfront, Schlüssel steht hochkant, Blick über die Rückwand (F5c, J-Lose).
     "R05": [
@@ -414,19 +483,23 @@ R3_ID: dict[str, list[str]] = {
         "The small flat key lies flat across the top edge of this drawer front, its head overhanging slightly toward the camera directly "
         "above the lock; it does not stand upright, lean or balance on its edge.",
     ],
-    # R07: Tür offen mit Blick in den Flur (F5c, A-103), Drücker über die Türkante.
+    # R07: Tür offen mit Blick in den Flur (F5c, A-103), Drücker über die Türkante. Fassung 2 (A-109): Blattbreite und
+    # Drückerrichtung (Zeilen 201, 202).
     "R07": [
         "It is the apartment's entrance door: a solid white door leaf without glass, surrounded by its visible white door frame, fully "
         "closed, with no name plate, number or lettering.",
+        "The door leaf has the full width of an entrance door, about ninety centimetres, and the lever handle points from its rose "
+        "toward the hinge side of the door, ending well inside the leaf.",
     ],
     # L24: Drücker der Doppeltür nicht gespiegelt, rechter Drücker über den Mittelstoß.
     "L24": [
         "The two lever handles of the double door are mirror images of each other: each lever points away from the central joint "
         "toward the hinge side of its own leaf; neither lever reaches across the joint.",
     ],
-    # R10: Telefon nicht über dem Schlüssel, hochkant, Bild seitenverkehrt, Tastensymbol.
+    # R10: Telefon nicht über dem Schlüssel, hochkant, Bild seitenverkehrt, Tastensymbol. Fassung 2 (A-109): „flat“ wie in der
+    # Szene, weil „horizontally“ beim Telefon Querformat heißt (Abgrenzung zu C04 und R09).
     "R10": [
-        "The smartphone is held horizontally, parallel to the table, about a hand's width directly above the key, its screen facing up "
+        "The smartphone is held flat, parallel to the table, about a hand's width directly above the key, its screen facing up "
         "toward the camera and its rear camera facing down at the key.",
         "The screen shows the key from above exactly as it lies below the phone, the same way round and slightly enlarged.",
         "The flip key lies with its plain back side up, so that no buttons are visible, and its folded-out blade shows clearly milled cuts.",
@@ -439,22 +512,20 @@ R3_ID: dict[str, list[str]] = {
     # L20: Schale angeschnitten, Schließkanäle ohne Schlüssel verdreht, Schlüssel neben dem Kanal.
     "L20": [
         "Every keyway stands in its normal upright position, because a cylinder core can only turn with a key inserted.",
-        "The whole tray and the plan sheet sit inside the frame with a margin; nothing is cut off at the image edges.",
+        L20_RAND,
     ],
-    # L27: Haken als Rundstab oder Garderobenhaken, zeigt vom Schließblech weg.
-    "L27": [
-        "The hook bolt is a flat, solid stainless-steel hook plate about as thick as a finger that swings out of a slot in the faceplate; "
-        "its hook tip points toward the opening of the strike plate in the frame, ready to hook behind its edge. It is not a round bar, "
-        "not a coat hook and not a handle.",
-    ],
+    # L27: Haken als Rundstab oder Garderobenhaken, zeigt vom Schließblech weg. Fassung 2 (A-109): etwa 1 cm statt „finger“ (kein
+    # Körperteil ohne Hände im Auftrag) und ohne Liste der Fehlformen (Zeilen 117, 118, 320); L27c über R3_ERSATZ.
+    "L27": [L27_HAKEN],
 }
 
 # Je Auftrag (Variante oder Fassung).
 R3_AUFTRAG: dict[str, list[str]] = {
+    # Fassung 2 (A-109): Fensterlinie und Heck prägen die Form am stärksten (KL-8, Zeilen 599, 600); sichtbar nur Rad und Flanke.
     "DE-H1": [
-        "The car is an invented, anonymous design that matches no real make or model; only the rear part of its side is visible (rear "
-        "wheel, part of the rear door and rear side window), mostly in deep shadow: no tail light, no badge, no lettering and no "
-        "characteristic design line can be seen.",
+        "The car is an invented, anonymous design that matches no real make or model; only the lower rear part of its side is "
+        "visible, the rear wheel and the lower body panel beside it, while the window line, the roof and the rear end of the car "
+        "stay in deep shadow.",
     ],
     "DE-H1-mobil": [
         "The car is an invented, anonymous design that matches no real make or model; only its rear wheel and the lower edge of its side "
@@ -464,6 +535,9 @@ R3_AUFTRAG: dict[str, list[str]] = {
     "L29a": [
         "The new cylinder is a real euro profile cylinder: a long body with a round upper part and a narrower lower web, the key inserted "
         "in the keyway on its end face; the hand holds it by its body just in front of the escutcheon opening, ready to push it in.",
+        # Fassung 2 (A-109): Schließbart statt schwarzem Ring (Zeile 634).
+        "Halfway along the cylinder body sits the flat steel cam, turned down in line with the narrow web, so that the cylinder can "
+        "slide into the lock.",
         "The screwdriver tip sits in the head of the long fixing screw in the faceplate below the latch, and its shaft is straight and free; "
         "nothing else crosses it.",
     ],
@@ -475,22 +549,53 @@ R3_AUFTRAG: dict[str, list[str]] = {
         "The small green rescue sign hangs on the white wall above the door frame, completely inside the picture with space above it; "
         "it is never on the door leaf.",
     ],
-    "L52b": ["Camera exactly overhead, looking straight down: a true flat lay without perspective."],
+    # Fassung 2 (A-109): Werkbankkante und Pflanze brauchen einen Ort, sonst weicht Gemini in die Schrägsicht aus (Zeile 728).
+    "L52b": [
+        "Camera exactly overhead, looking straight down onto the mat as a true flat lay; the light oak workbench edge and the small "
+        "green plant appear only at the edges of the picture, softly out of focus."
+    ],
     "L20c": ["Each key sits in the keyway on the end face of its cylinder, in line with the cylinder axis."],
+}
+
+# Fassung 2 (Gegenprüfung, A-109): Austausch eines gemeinsamen Satzes nur für eine Variante, deren Szene davon abweicht.
+#   F01c: Die Pflicht-Lichtleiste ist selbst eine Lichtsignatur (Zeilen 682, 683).
+#   L20c: keine Schale in der Szene, sondern eine Reihe Zylinder (der Satz brachte einen neuen Gegenstand).
+#   L27c: Der Haken greift laut Szene schon in die Öffnung (Zeile 119).
+R3_ERSATZ: dict[str, dict[str, str]] = {
+    "F01c": {
+        F01_SCHEINWERFER: "The headlights are plain, simple light units without inner graphics and without a characteristic outline, "
+                          "joined only by the thin plain light strip; nothing on the front resembles a brand-typical grille shape.",
+    },
+    "L20c": {
+        L20_RAND: "The whole row of cylinders and the plan sheet sit inside the frame with a margin; nothing is cut off at the image edges.",
+    },
+    "L27c": {
+        L27_HAKEN: "The hook bolt is a flat, solid stainless-steel hook plate about one centimetre thick with crisp machined edges that "
+                   "swings out of a slot in the faceplate and already reaches into the opening of the strike plate in the frame, its "
+                   "hook tip about to catch behind the edge of that opening.",
+    },
 }
 
 
 def r3_details(a: dict) -> list[str]:
     """Vorgaben der Runde 3 für einen Auftrag (leer, wenn es keine gibt)."""
-    bid, fassung = a["bild_id"], a["fassung"]
+    bid, fassung, aid = a["bild_id"], a["fassung"], a["auftrag_id"]
     out: list[str] = []
     if fassung == "mobil" and bid in R3_MOBIL:
-        gruppe, oben = R3_MOBIL[bid]
-        out += [R3_MOBIL_LAGE.format(gruppe=gruppe, oben=oben), R3_MOBIL_KAMERA]
-    out += R3_AUFTRAG.get(a["auftrag_id"], [])
+        gruppe, oben, *mehrzahl = R3_MOBIL[bid]
+        viele = bool(mehrzahl and mehrzahl[0])
+        lage = R3_MOBIL_LAGE.format(
+            gruppe=gruppe, oben=oben, beginnt="begin" if viele else "begins", endet="end" if viele else "ends"
+        )
+        out += [lage, R3_MOBIL_KAMERA, *R3_MOBIL_ZUSATZ.get(bid, [])]
+    out += R3_AUFTRAG.get(aid, [])
     out += R3_ID.get(bid, [])
     if "softbox" in a["prompt"].lower():
-        out.append(R3_LICHTTECHNIK)
+        out.append(R3_LICHT.get(bid, R3_LICHTTECHNIK))
+    for alt, neu in R3_ERSATZ.get(aid, {}).items():
+        if alt not in out:
+            raise ValueError(f"{aid}: Satz für den Austausch fehlt in den Vorgaben: {alt[:60]} …")
+        out[out.index(alt)] = neu
     return out
 
 

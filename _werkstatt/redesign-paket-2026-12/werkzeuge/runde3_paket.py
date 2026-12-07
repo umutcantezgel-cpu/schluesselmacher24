@@ -34,8 +34,8 @@ ROH = ("https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/r
        "/_werkstatt/redesign-paket-2026-12/gemini-json/runde3/")
 PRAEFIX = "Generate exactly one image that follows this JSON specification precisely: "
 # Fassung des Pakets: bei jeder inhaltlichen Änderung der Einzeiler um eins erhöhen (steht im Protokoll jeder Zeile).
-FASSUNG = 1
-FASSUNG_STAND = "7.12.2026, 02:47"
+FASSUNG = 2
+FASSUNG_STAND = "7.12.2026, 03:42"
 
 # Reihenfolge (Planung Runde 3, Restliste vom 7.12. 00:30). Innerhalb einer Bildstelle gilt die Lückenregel.
 STUFEN = {
