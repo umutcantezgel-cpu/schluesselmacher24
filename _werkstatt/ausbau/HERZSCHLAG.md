@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-06 23:06 MEZ
+Zeit: 2026-12-07 01:00 MEZ
 Sitzung: 5e517e4d (Branch claude/charming-heisenberg-q4ocfc); Stand ef3142b7 aus Sitzung 01WfGir8 übernommen, dort kein Push mehr auf main
-Zustand: Livegang 16 abgeschlossen (A-106): main = f9c9327 seit 22:38 (F5c, Motion-Paket M0 bis M7, RE-Prompt v4, Bildaufträge), Produktion seit 22:41 auf allen sechs Domains, öffentlich geprüft ohne Befund (HTTP 154 Seiten, Browser 120 Aufrufe an und ruhig, Sichtprüfung 66 Ausschnitte, Vercel ohne Laufzeitfehler). Rückfrage MA-74 (Rohbilder im öffentlichen Repository) offen.
-Stand Livegang: main = f9c9327; Rollback-Kandidat fab6fdd. Vorschau mit Verwaltung live, Schaufenster an, noindex; offen C2 (Testbild), C5 (Inhaber), Stripe-Live-Konto, alter Sandbox-Webhook ohne www, B1 (Postfach), bindende Bildauswahl des Inhabers, MA-72, MA-73, MA-74. Start für Kunden erst nach Freigabe des Inhabers. Jeder weitere Push auf main braucht eine neue Anweisung.
-Etappe und Welle: wartet auf Antworten zu MA-72 bis MA-74 und auf die Sichtung durch den Nutzer; nichts Neues live ohne Anweisung.
-Letzter grüner Commit: f9c9327 auf main (Code wie MOTION-M7, alle Prüfungen grün); Dokumente danach nur auf dem Arbeitsbranch
+Zustand: neuer Auftrag des Nutzers (F5d + Motion-Verzahnung, Rapid Prototyping, Push auf main ausdrücklich angewiesen). main 0ac3e1b (43 J-Lose-Bilder, drei Bildprotokolle, STAND.md, Logo-Pakete) in den Arbeitsbranch übernommen (e6d3bd1). Phase 1 läuft: Zuordnung der 43 Rohbilder zu 30 bestandenen Bild-IDs per Bildinhalt, danach Auswahl je ID, Einlesen, Bildstellen; Phase 2 Motion-Abgleich M0 bis M7.
+Stand Livegang: main = 0ac3e1b (Bildeingang des Nutzers, Code wie f9c9327); Produktion = f9c9327 seit 06.12. 22:41; Rollback-Kandidat f9c9327. Offen: MA-72, MA-73, MA-74, bindende Bildauswahl des Inhabers.
+Etappe und Welle: F5d Phase 1 (zuordnen, auswählen, einlesen), dann Bildstellen, Motion, Prüfungen, Livegang 17.
+Letzter grüner Commit: f9c9327 (Code); seither nur Bildeingang und Dokumente
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
