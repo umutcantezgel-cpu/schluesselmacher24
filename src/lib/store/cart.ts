@@ -31,6 +31,8 @@ interface CartState {
     shippingClass: ProductClass;
     qty: number;
     unitPriceCents: number;
+    /** Produktfoto nur zur Anzeige in Schublade und Warenkorb (A-110); geht nicht in die Bestellung. */
+    bildUrl?: string;
   }) => void;
   updateQty: (uid: string, qty: number, unitPriceCents?: number) => void;
   remove: (uid: string) => void;
@@ -102,7 +104,7 @@ export const useCartStore = create<CartState>()(
           items: [...state.items, { kind: 'abus-magtec', uid: nextUid('mt'), bestellung, unitPriceCents, qty: 1 }],
         })),
 
-      addStandard: ({ productId, variantId, label, shippingClass, qty, unitPriceCents }) =>
+      addStandard: ({ productId, variantId, label, shippingClass, qty, unitPriceCents, bildUrl }) =>
         set((state) => {
           // Gleicher Artikel in gleicher Variante wird zusammengefasst; jede Variante ist eine eigene Position.
           const existing = state.items.find(
@@ -112,7 +114,7 @@ export const useCartStore = create<CartState>()(
             return {
               items: state.items.map((i) =>
                 i.uid === existing.uid && i.kind === 'standard'
-                  ? { ...i, qty: i.qty + qty, unitPriceCents }
+                  ? { ...i, qty: i.qty + qty, unitPriceCents, ...(bildUrl && !i.bildUrl ? { bildUrl } : {}) }
                   : i,
               ),
             };
@@ -129,6 +131,7 @@ export const useCartStore = create<CartState>()(
                 shippingClass,
                 qty,
                 unitPriceCents,
+                ...(bildUrl ? { bildUrl } : {}),
               },
             ],
           };

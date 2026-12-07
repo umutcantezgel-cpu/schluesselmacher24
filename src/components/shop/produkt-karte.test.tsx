@@ -50,10 +50,23 @@ describe('ProduktKarte', () => {
     expect(html.indexOf('36,00 €')).toBeLessThan(html.indexOf('inkl. 19 % USt.'));
   });
 
-  it('hat keinen Warenkorbknopf und keine Bildausgabe außerhalb des Bildrahmens', () => {
+  it('hat ohne Handlung keinen Knopf und keine Bildausgabe außerhalb des Bildrahmens', () => {
     const html = renderToStaticMarkup(<ProduktKarte {...basis} />);
     expect(html).not.toContain('<button');
     expect(html).toContain('aria-hidden="true"');
+  });
+
+  it('setzt die Handlung unter Preis und Verfügbarkeit und über den Kartenlink (A-110)', () => {
+    const html = renderToStaticMarkup(
+      <ProduktKarte {...basis} verfuegbarkeit="lieferbar" handlung={<button type="button">In den Warenkorb</button>} />,
+    );
+    expect(html.indexOf('36,00 €')).toBeLessThan(html.indexOf('role="status"'));
+    expect(html.indexOf('role="status"')).toBeLessThan(html.indexOf('<button'));
+    const huelle = html.match(/<div class="([^"]*)"><button/)?.[1].split(' ') ?? [];
+    expect(huelle).toContain('relative');
+    expect(huelle).toContain('z-10');
+    // Die Kaufzone beginnt mit einer Haarlinie.
+    expect(html).toMatch(/<div class="border-t border-border pt-4">/);
   });
 
   it('nennt keine Bewertungen, Siegel oder Sterne', () => {

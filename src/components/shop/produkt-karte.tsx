@@ -9,8 +9,10 @@ import type { Verfuegbarkeit as VerfuegbarkeitWert } from '@/lib/types';
 
 /*
  * Produktkarte für Produktlisten (Dokument 07, Abschnitt 11; Dokument 04, Abschnitt 10.2; F3 Paket B4).
- * Ruhige Karte auf hellgrauer Fläche, ohne Rand und Schatten. Kein Warenkorbknopf: der Kauf geschieht
- * auf der Artikelseite. Preis und Pflichtzusatz kommen fertig formatiert von außen (G9).
+ * Ruhige Karte auf hellgrauer Fläche, ohne Rand und Schatten. Seit dem Shop-Umbau (A-110, Plan E1-02) hat sie
+ * unter einer Haarlinie eine Kaufzone: Preis mit Pflichtzusatz, Verfügbarkeit und darunter die Handlung aus
+ * dem Slot `handlung` (z. B. `InDenWarenkorb` oder „Ausführung wählen“). Die Handlung liegt über dem
+ * Kartenlink. Preis und Pflichtzusatz kommen fertig formatiert von außen (G9).
  */
 
 export interface ProduktKarteProps {
@@ -29,6 +31,11 @@ export interface ProduktKarteProps {
   lieferzeit?: string;
   bildId?: BildrahmenProps['bildId'];
   foto?: BildrahmenProps['foto'];
+  /**
+   * Handlung unter der Kaufzone (A-110): Schnellkauf, „Ausführung wählen“ oder „Anfragen“. Ohne Angabe bleibt
+   * der Titel der einzige Link der Karte.
+   */
+  handlung?: ReactNode;
   className?: string;
 }
 
@@ -44,14 +51,15 @@ export function ProduktKarte({
   lieferzeit,
   bildId,
   foto,
+  handlung,
   className,
 }: ProduktKarteProps) {
   return (
     <article
       className={cn(
         'group relative flex h-full flex-col rounded-karte bg-surface-muted p-2 transition-transform duration-quick ease-standard bewegt:active:scale-[0.985]',
-        // Fokusring um die ganze Karte, sobald der Titellink den Fokus hat.
-        'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background',
+        // Fokusring um die ganze Karte, sobald der Titellink den Fokus hat (nicht bei der Handlung, die ihren eigenen Ring trägt).
+        'has-[.karten-link:focus-visible]:ring-2 has-[.karten-link:focus-visible]:ring-ring has-[.karten-link:focus-visible]:ring-offset-2 has-[.karten-link:focus-visible]:ring-offset-background',
         className,
       )}
       data-ein="wait"
@@ -78,7 +86,7 @@ export function ProduktKarte({
         <h3 className="mt-1 text-lead font-bold leading-7 text-foreground">
           <Link
             href={href}
-            className="text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none zeiger:group-hover:underline"
+            className="karten-link text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none zeiger:group-hover:underline"
           >
             {titel}
           </Link>
@@ -88,15 +96,19 @@ export function ProduktKarte({
           <p className="mt-2 font-mono text-caption leading-5 tabular-nums text-foreground-muted">{artikelnummer}</p>
         )}
 
+        {/* Kaufzone unter einer Haarlinie (A-110): Preis, Pflichtzusatz, Verfügbarkeit, dann die Handlung. */}
         <div className="mt-auto pt-4">
-          {preis && <p className="text-title font-bold tabular-nums text-foreground">{preis}</p>}
-          {preis && preisHinweis && <div className="mt-1">{preisHinweis}</div>}
-          {verfuegbarkeit && (
-            <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className={preis ? 'mt-3' : undefined} />
-          )}
-          {!verfuegbarkeit && lieferzeit && (
-            <p className="mt-3 text-small text-foreground-muted">Lieferzeit {lieferzeit}</p>
-          )}
+          <div className="border-t border-border pt-4">
+            {preis && <p className="text-title font-bold tabular-nums text-foreground">{preis}</p>}
+            {preis && preisHinweis && <div className="mt-1">{preisHinweis}</div>}
+            {verfuegbarkeit && (
+              <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className={preis ? 'mt-3' : undefined} />
+            )}
+            {!verfuegbarkeit && lieferzeit && (
+              <p className="mt-3 text-small text-foreground-muted">Lieferzeit {lieferzeit}</p>
+            )}
+          </div>
+          {handlung && <div className="relative z-10 mt-4">{handlung}</div>}
         </div>
       </div>
     </article>

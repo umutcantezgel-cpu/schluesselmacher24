@@ -922,6 +922,11 @@ export type CartItem =
       qty: number;
       unitPriceCents: number;
       note?: string;
+      /**
+       * Produktfoto für Schublade und Warenkorb (Shop-Umbau A-110, E1-08), beim Hinzufügen gemerkt. Nur
+       * Anzeige: Die Bestellung kennt das Feld nicht, der Server verwirft es (zod entfernt unbekannte Felder).
+       */
+      bildUrl?: string;
     };
 
 export interface Cart {
