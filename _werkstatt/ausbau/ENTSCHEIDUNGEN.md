@@ -1047,3 +1047,29 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - MA-71 hat einen Nachtrag, die Lückenanalyse der Bildaufträge einen Stand.
 - Umfang: der Arbeitsbranch seit main 6925b1b, nur Werkstatt-Dateien: A-111 und STATUS (1c2d290), sechs Herzschläge und diese Entscheidung (6424355). Code, Inhalte und Bilder ändern sich nicht.
 - Nicht enthalten, wie in A-111: Schaufenster aus (Bestellungen und Zahlungen), Suchmaschinen, Stripe live, Postfach (B1). Das Folgepaket aus A-111 ist ohne Anweisung nicht gebaut.
+- Vor dem Push geprüft (10:17):
+  - main 6925b1b ist Vorfahr von 56a7954, also Fast-Forward.
+  - Der Unterschied umfasst fünf Markdown-Dateien unter `_werkstatt/` (ENTSCHEIDUNGEN, STATUS, HERZSCHLAG, MENSCHEN, Lückenanalyse) mit 101 hinzugefügten Zeilen. Keine gesperrten Pfade; in den hinzugefügten Zeilen stehen keine Geheimnisse, Modellkennungen oder persönlichen Angaben.
+  - Code, Inhalte, Bilder, package.json, Lockfile und Konfiguration sind unverändert. Die Prüfungen von b963ecf (A-110) gelten weiter.
+- Fast-Forward main 6925b1b..56a7954 um 10:18:53. Der Build bei Vercel lief grün; die Produktion liefert seit 10:21:50 das neue Deployment aus.
+- Öffentlich geprüft, nur lesend, höchstens ein Abruf je Sekunde, Browser mit Attrappen (G5):
+  - Messwerte wie in LG18:
+    - 161 Seiten (154 der Sitemap und 7 Zusatzseiten) und die Fehlerseite stimmen überein: Status, noindex in Kopf und Meta, Satz zu KI-Symbolbildern, Startskript, 93 Register-IDs, Platzhalter und 858 Beträge.
+    - Der Suchindex ist bytegleich, alle 60 Beispiele antworten mit 404.
+    - robots.txt ist unverändert, die fünf Nebendomains leiten mit 308 auf www.
+  - HTML gegen LG18:
+    - 142 von 162 Seiten sind nach dem Ersetzen der Deployment-Kennung bytegleich.
+    - Bei 20 Seiten unterscheiden sich nur Reihenfolge, Nummerierung und Stückelung der RSC-Nutzlast aus dem Build.
+    - Markup ohne Skripte, sichtbarer Text, Skriptdateien und RSC-Zeilen sind auf allen 162 Seiten gleich.
+  - Die vier Bilder sind bei 1440 und 390 px an allen sieben Stellen geladen und sichtbar, ohne Konsolenfehler und Fehlanfragen.
+    - Die sechs Bildadressen antworten mit 200 als AVIF (3 bis 15 KB).
+    - Die Motive entsprechen den Aufträgen.
+  - Vercel meldet keine Laufzeitfehler.
+  - Gegenprüfung durch zwei unabhängige Prüfer mit eigenen Methoden. Keine Aussage ist widerlegt, eine Jury war nicht nötig.
+    - Gleichheit: Build und Laufzeit lesen keine der geänderten Dateien (geprüft: next.config.ts, scripts/build.mjs, vercel.json, .vercelignore, src/). Titel, Meta-Angaben, Links, JSON-LD, Bildquellen, Alt-Texte, h1 und h2 sind auf allen 162 Seiten gleich. Frische Abrufe bestätigen noindex und robots.txt.
+    - Bilder: Die sieben Bildstellen sind vollständig. Das ist auch über Zuordnungstabellen, Karten-Listen, Tutorials, Menü und Suche geprüft. Die Alt-Texte entsprechen dem Register, und die Motive zeigen keine Schrift, Marken oder Namen.
+  - Kleine Befunde, alle Bestand seit LG16 und LG17, ohne Handlung jetzt:
+    - L50: Der Alt-Text nennt einen steckenden Zündschlüssel. Im Bild ist er nur von der Schmalseite zu sehen (weicher Mangel aus A-103).
+    - L03: Der Alt-Text sagt „Wandregal“; das Bild zeigt eher ein Fächerregal auf einer Theke.
+    - Beide Alt-Texte können im Folgepaket genauer werden.
+  - Die Prüfregel „entfernte Bilder“ aus MA-71 entfällt mit dieser Entscheidung.

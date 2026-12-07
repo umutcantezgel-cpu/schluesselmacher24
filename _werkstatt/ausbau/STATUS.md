@@ -176,3 +176,13 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe
     - Vercel ohne Laufzeitfehler
   - Offen: Freigaben des Inhabers (A-110, MA-68 Punkt 4, Wortlaut „Bestellung bald möglich“ auf / und /shop), kleines Folgepaket aus der Bestandsliste in A-111 nur auf Anweisung, MA-72 bis MA-74
   - Nächster Schritt: Rückmeldung des Nutzers; Push auf main nur auf neue Anweisung
+- 2026-12-07 10:34 · Sitzung 5e517e4d · Livegang 19 (A-112)
+  - Fertig:
+    - Entscheidung des Nutzers festgehalten: Die vier Bilder L03, L04, L50 und R04 (MA-71) bleiben in ihren neuen Fassungen aus F5c und F5d
+    - Auf Anweisung „alles live stellen“ Fast-Forward main 6925b1b..56a7954 um 10:18 (nur Werkstatt-Markdown), Produktion seit 10:21
+    - Öffentlich geprüft: 161 Seiten und Fehlerseite mit denselben Messwerten wie LG18 (noindex, Satz, 93 Register-IDs, 858 Beträge), Suchindex bytegleich, 60 Beispiele 404, robots.txt gleich, fünf Nebendomains 308
+    - HTML: Text, Markup und Skriptdateien auf allen 162 Seiten gleich; bei 20 Seiten nur andere Reihenfolge der RSC-Nutzlast aus dem Build
+    - Die vier Bilder an allen sieben Stellen bei 1440 und 390 px geladen und sichtbar, AVIF 200
+    - Gegenprüfung durch zwei Prüfer: nichts widerlegt; Vercel ohne Laufzeitfehler
+  - Offen: Alt-Texte von L03 und L50 genauer (Folgepaket), Freigaben des Inhabers (A-110, MA-68 Punkt 4, Wortlaut „Bestellung bald möglich“), MA-72 bis MA-74
+  - Nächster Schritt: Rückmeldung des Nutzers; Push auf main nur auf neue Anweisung
