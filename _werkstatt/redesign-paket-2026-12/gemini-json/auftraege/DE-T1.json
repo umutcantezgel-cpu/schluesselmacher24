@@ -16,7 +16,11 @@
     "alt_text": "leer (`alt=\"\"`, reine Gestaltung)",
     "pruefpunkte": null,
     "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
-    "quelle_sha256_12": "de8b743a0b2d"
+    "quelle_sha256_12": "de8b743a0b2d",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-PERSON"
+    ]
   },
   "gemini_prompt": {
     "image_type": "Photorealistic material photograph with flat, even exposure, crisp fine detail and true dark colours; it must look like a genuine photograph from a professional camera, with natural fine grain and nothing over-smoothed.",

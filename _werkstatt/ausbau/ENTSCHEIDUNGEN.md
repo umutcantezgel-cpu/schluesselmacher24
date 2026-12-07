@@ -854,3 +854,28 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Browser bei 1440 × 900 und 390 × 844 auf denselben 19 Seiten wie lokal: gleiches Ergebnis. Keine Konsolenfehler, keine Fehlanfragen, kein Überlauf. Alle neuen Bilder geladen, L07 nach dem Öffnen der Erklärung, DE-09 auf der Fehlerseite. Iris an DE-H2 bis DE-H5 offen. Kein Glas-Chip, Kacheln bei 1440 × 900 ganz im ersten Bildschirm. Der Kopf kommt beim Hochscrollen bei 390, 768, 1440 und 1920 px mit Menü zurück. Die angeschnittene Wischkarte spielt in Ruhe (0,167 über 0,15).
   - Vercel meldet seit dem Livegang keine Laufzeitfehler.
 - Rückfall: Die Produktion aus 0ac3e1b (Code wie f9c9327) bleibt bei Vercel als Rollback-Kandidat; zurückrollen nur auf Anweisung. Jeder weitere Push auf main braucht eine neue Anweisung.
+
+## A-109 · Runde 3 der Bildaufträge: Paket für fünf Gemini-Konten, eine Korrektur je Versuch (2026-12-07 02:47, Nutzer und Orchestrator)
+- Auftrag des Nutzers vom 07.12.: JSON-Prompts für alle fehlenden Bilder als Download, damit der Chrome-Agent mit fünf Gemini-Konten bis an deren Grenzen arbeiten kann. Restliste nach F5d: 74 Aufträge für 40 Bildfassungen. Die Ausschussgründe aus `bildprotokoll-2026-12-07-0030.csv` sind ausgewertet.
+- Härtung im Generator `gemini_json.py`: Das neue Feld `critical_details` steht direkt nach `scene`. Es enthält Vorgaben je Bild-ID gegen die beobachteten Fehler:
+  - Lage der Mobil-Köpfe in Prozent der Bildhöhe;
+  - keine Lichttechnik;
+  - blanke Tasten, gefräster Bart, gleiche Spur, flacher Ring;
+  - erfundene Fahrzeuge;
+  - Lage von Zylinder und Schloss;
+  - Hände.
+
+  Jeder Originalsatz steht weiter genau einmal im Prompt, die Treueprüfung ist grün.
+- Abweichend von der README der Lose („kein Nachbessern per Folgeanfrage“) erlaubt Runde 3 **eine Korrektur je Versuch** im selben Chat. Sie gilt nur bei genau einem Fehler und nur mit einem festen Satz aus dem Katalog (KS-TASTEN bis KS-DRUECKER), freigegeben je Auftrag. Grundlage: Am 6.12. haben Korrekturrunden Tastensymbole, ungefräste Bärte und falsche Teile zuverlässig beseitigt, stehende Schlüssel aber nicht (eingang/STAND.md).
+- Ablauf in Stufen: A1 (Lücken mit Bildstelle) → B (Mobil-Köpfe, mit Klassenstopp nach zwei KL-5-Fehlschlägen) → A2 (Auswahlvarianten) → C (ohne Bildstelle oder Nachbesserung, MA-73) → Z. Es gilt die Lückenregel je Bildstelle, und Versuch 2 läuft möglichst in einem anderen Konto. K3 bekommt Weißgrund-Aufträge zuletzt.
+- Auf Wunsch des Nutzers ruht ein Konto erst bei der Limit-Meldung, nicht schon bei 80 %. Kontowechsel laufen ohne Rückfrage. Beides weicht von Dokument 16, Abschnitte 7.1 und 7.3, ab.
+- Paket `gemini-json/runde3/`, gebaut von `werkzeuge/runde3_paket.py`, Fassung 1. Es enthält:
+  - die Startanleitung;
+  - die Warteschlange;
+  - 74 Einzeiler;
+  - die Protokollvorlage;
+  - das Laufwerkzeug `lauf.py` (Quelle `werkzeuge/runde3_lauf.py`), mit erfundenen Downloads getestet: Ablage, Korrektur, Versuch 2, technische Fehler, Limit, Ablehnung, Klassenstopp, Bericht.
+
+  Das ZIP liegt beim Nutzer. Bilder kommen wie bisher über den Eingang, nie über GitHub.
+- Abweichend von A-104 läuft eine Gegenprüfung der Zusatzvorgaben durch acht Agenten (vier Prüfer, vier Widerleger). Der Nutzer hat für diese Sitzung Ultracode gewählt (Workflows mit Gegenprüfung), und das geht A-104 als spätere Wahl vor. Dazu kommt: Jede widersprüchliche Vorgabe kostet Kontingent der Gemini-Konten. Bestätigte Befunde gehen als Fassung 2 in das Paket.
+

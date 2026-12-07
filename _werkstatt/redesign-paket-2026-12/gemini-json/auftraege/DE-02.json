@@ -16,7 +16,12 @@
     "alt_text": "Schlüsselrohling in der Spannbacke einer Kopierfräse mit feinen Metallspänen",
     "pruefpunkte": null,
     "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
-    "quelle_sha256_12": "d72ecac4f071"
+    "quelle_sha256_12": "d72ecac4f071",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-WEISS",
+      "KS-PERSON"
+    ]
   },
   "gemini_prompt": {
     "image_type": "Refined hand-drawn catalogue product illustration: fine dark-grey ink contour lines, delicate pencil hatching in the shadows, soft grey watercolour wash, metallic highlights suggested by leaving the white paper blank.",

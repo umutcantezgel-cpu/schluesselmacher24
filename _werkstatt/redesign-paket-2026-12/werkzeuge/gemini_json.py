@@ -113,6 +113,7 @@ KLASSEN: list[tuple[str, str]] = [
 FELDER = [
     "image_type",
     "scene",
+    "critical_details",
     "camera",
     "composition",
     "background",
@@ -262,6 +263,292 @@ LEHREN_ID_AUSSER = {
 }
 # Verneinte Schlüssel („with no key inserted“, „without a key“) zählen nicht als Schlüssel im Bild.
 VERNEINT_RE = re.compile(r"\b(?:no|without(?: a| any)?)\s+(?:\w+\s+)?keys?\b(?:\s+inserted)?")
+
+
+# ---------------------------------------------------------------- Runde 3 (BP-JSON-3, 7. Dezember 2026)
+
+# Gezielte Vorgaben aus den Ausschussgründen der J-Lose (bildprotokoll-2026-12-07-0030.csv, Zeilen 594 bis 748), der
+# Läufe davor (eingang/STAND.md) und aus F5c (A-103). Sie stehen als `critical_details` direkt hinter der Szene, damit
+# Gemini sie früh liest. Jeder Satz präzisiert die Szene; keiner widerspricht ihr oder bringt einen neuen Gegenstand.
+
+# Mobile Köpfe: In 14 von 14 Versuchen saß die Motivgruppe bei 33 bis 58 % statt ab 66 % der Bildhöhe (KL-5).
+R3_MOBIL_LAGE = (
+    "Vertical layout, measured from the top edge of the image: from 0 to 65 percent of the height there is only {oben}; "
+    "{gruppe} begins at about 66 percent of the height and ends at about 92 percent, above a narrow calm dark floor strip."
+)
+R3_MOBIL_KAMERA = (
+    "The camera stays level and the frame takes in a lot of the dark empty area above the subject group, so that the group "
+    "appears small in the lowest third of the image; do not centre the group vertically and do not let it fill the frame."
+)
+R3_MOBIL: dict[str, tuple[str, str]] = {
+    "H01": ("the entrance group (canopy, door, clinker side wall and planter)",
+            "the plain, dark, finely textured rendered facade above the canopy, without windows, lamps, sky or openings"),
+    "H02": ("the key cutting machine on the workbench with its work lamp",
+            "the plain dark blue-anthracite workshop wall, without shelves, tools, signs or light spots"),
+    "H03": ("the stone shelf slab with the three keys on it",
+            "the plain dark blue-anthracite wall above the slab, without objects, lamps or light spots"),
+    "DE-H1": ("the stone pillar with the two keys and the rear wheel of the car behind it",
+              "the dark, unlit back wall and roof of the carport, without lamps, sky or light spots"),
+    "DE-H2": ("the two identical doors with their lever handles and cylinders, the warm downlight just above and between them",
+              "the plain, dark wall of a tall hallway above the doors, without lamps, windows or objects"),
+    "DE-H3": ("the corridor floor with the three glass-and-steel doors receding into depth and the warm light far behind",
+              "the dark, plain ceiling and upper walls of the corridor, without lamps or windows"),
+    "DE-H4": ("the dark glass entrance door with the slim wall reader beside it",
+              "the plain, dark facade wall above the door, without lamps, windows or signs"),
+    "DE-H5": ("the heavy wooden door standing slightly ajar, its lever handle and the warm light falling through the gap",
+              "the plain, dark wall above the door frame, without lamps or objects"),
+}
+
+R3_LICHTTECHNIK = (
+    "No lighting equipment appears anywhere in the image: no softbox, umbrella, lamp, stand or light panel, "
+    "only soft reflections of the light on the product."
+)
+
+# Je Bild-ID (alle Varianten und Fassungen).
+R3_ID: dict[str, list[str]] = {
+    # A04: Ring stand in 5 von 5 J-Versuchen senkrecht; einmal nur drei Schlüssel (Zeilen 608 bis 671).
+    "A04": [
+        "Exactly four keys hang on the ring, no more and no fewer. All four are the same kind of flat house key (cylinder key) "
+        "with the same plain round metal bow and the same size; only the cuts along their blades differ.",
+        "The steel split ring lies flat on the paper in the same plane as the keys; it never stands upright, and nothing floats above the paper.",
+    ],
+    # F01, F02, DE-H1: Fahrzeuge in 12 von 12 Versuchen nah an einem Serienmodell (KL-8).
+    "F01": [
+        "This car is an invented, anonymous design that does not look like any real make or model: deliberately plain and simplified "
+        "like a neutral configurator base model, with calm surfaces, no sharp character lines, no sculpted creases and no brand-typical front.",
+        "The headlights are plain, simple light units without inner graphics, without a light signature and without a characteristic "
+        "outline; nothing on the front resembles a brand-typical grille shape.",
+        "The wheel centres are plain, smooth caps without any emblem; there is no badge, lettering or emblem anywhere on the body, "
+        "the glass, the wheels or the tyres.",
+    ],
+    "F02": [
+        "This motorcycle is an invented, anonymous design that does not look like any real make or model: simple, plain shapes for tank, "
+        "side covers, headlight and exhaust, without the characteristic tank shape, frame layout or exhaust of any known manufacturer.",
+        "The side stand is on the motorcycle's left side: standing on it, the motorcycle leans slightly to its left onto the stand, as in "
+        "reality; it never stands perfectly upright on a folded-out side stand.",
+        "There is no lettering, number or emblem on tank, side covers, engine, exhaust, wheels or tyres.",
+    ],
+    "DE-H1": [
+        "The wheel is a plain dark multi-spoke wheel with a smooth, plain centre cap without any emblem.",
+        "Both keys lie on the pillar with their smooth back sides facing up, so that no buttons are visible: the flip key shows its "
+        "plain back shell and its folded-out metal blade with clearly milled cuts; the smart key fob shows its plain, smooth back.",
+    ],
+    # K17: Bart ungeschnitten, Gelenk und Löseknopf an verschiedenen Enden, Bart beim eingeklappten Schlüssel sichtbar.
+    "K17": [
+        "Both pictures show the very same key: identical black shell, identical size and outline, the same three buttons in the same "
+        "layout and the same small metal release button at the same place.",
+        "The blade is hinged at the end of the key head from which it folds out, and the small metal release button sits right next to "
+        "this hinge; folded in, the blade lies completely inside a slot along the head, so that no metal blade is visible on the folded "
+        "key, only the slot line.",
+        "The folded-out blade is a real cut key blade with a clearly milled wavy track along its length, not a smooth uncut blank.",
+    ],
+    # L08: Spur verschieden (Leiterkerben, Kammkerben), Kopie ungefräst, Tastensymbole (F5c und J-Lose).
+    "L08": [
+        "Both blades show the same laser-cut wavy groove along the blade, with the same number of waves at the same positions, like "
+        "two copies of one key; on the new key the cut edges are bright and fresh.",
+        "All buttons on both keys are smooth and blank; the original's buttons are only worn, never marked with symbols.",
+    ],
+    # L05: Tastensymbole, Bart als gegabeltes Blech, Schrägsicht, Platine schwarz, Werkzeug im Bild.
+    "L05": [
+        "Camera exactly overhead, looking straight down at the workbench: a true flat lay, every part seen from directly above, "
+        "without perspective or tilt.",
+        "The button tops on the rubber pad are smooth and completely blank, without any symbol, pictogram or embossed mark.",
+        "The folding metal blade is a real cut car key blade: one straight blade with a clearly milled wavy track along its length and "
+        "a small hinge block at one end, never a forked or flat stamped sheet.",
+        "The circuit board is dark green with small plain components and no printed letters or numbers; the coin cell is plain metal "
+        "without any printing.",
+        "Only these six parts lie on the bare oak surface; no tools, screws or other objects anywhere in the frame.",
+    ],
+    # L06: Original und Rohling verschieden geformt, gegenläufig oder Spitze an Spitze eingespannt.
+    "L06": [
+        "The original and the blank are the same car key type with the same black plastic head and the same blade shape; the only "
+        "difference is that the original blade has cut notches and the blank blade is smooth and uncut.",
+        "Both keys lie parallel and point in the same direction, each clamped in its own vice, heads on the same side and blade tips "
+        "on the same side; never tip to tip and never mirrored.",
+        "The fine steel tracer touches the cut edge of the original blade, and the small cutter wheel sits right above the uncut edge "
+        "of the blank, both at the same height.",
+    ],
+    # L29: kein Europrofil, Zylinder schwebt oder klebt an der Tür, Zylinderloch im Stulp, Draht über dem Schraubendreher.
+    "L29": [
+        "The lock opening for the cylinder goes through the face of the door leaf, through the round escutcheon, perpendicular to the "
+        "leaf; the narrow edge with the faceplate shows only the latch, the bolt and the head of the long fixing screw, never a "
+        "cylinder or a keyway.",
+        "Exactly two hands with five fingers each, no rings, no tattoos; no other loose parts, wires or pins anywhere in the frame.",
+    ],
+    # L32: doppelte Verriegelungen, Zylinder im Stulp, Prägezeichen (F5c), Hauptschloss ohne Falle.
+    "L32": [
+        "All locking parts come out of the one faceplate on the narrow door edge only: in the middle the bevelled latch at the height "
+        "of the lever handle and the square bolt a little below it, one round steel locking bolt above and one below; nothing protrudes "
+        "anywhere else on the door.",
+        "The faceplate never shows a cylinder or a keyway: the profile cylinder sits in the escutcheon on the face of the door leaf below "
+        "the lever handle, and from this angle it is only partly visible or not at all.",
+        "The faceplate is one continuous, smooth stainless steel strip from top to bottom, fixed with a few plain countersunk screws.",
+    ],
+    # L36: Stange über die Türkante hinaus, Tür ohne Zarge, Drücker und zweiter Zylinder auf der Stangenseite.
+    "L36": [
+        "The panic bar is mounted on this face of the door leaf and is shorter than the leaf: both end housings sit on the door leaf, "
+        "a hand's width inside its vertical edges; it never reaches onto the frame or the wall.",
+        "The door is a full-height single steel door, about two metres high, in a steel frame set into the white wall; the wall continues "
+        "on both sides of the door and above it.",
+        "On this side the panic bar is the only door hardware: no lever handle, no extra lock and no second cylinder.",
+    ],
+    # L52: Tastensymbole, Tastenzahl, Bartlänge und Spur verschieden, markennahe Schale.
+    "L52": [
+        "Both keys are the same model: the same simple oval shell outline and size, exactly three buttons in the same layout, the same "
+        "blade length and the same milled wavy track; only the shell surfaces differ (left scratched and rubbed, right clean matte black).",
+        "All buttons on both keys are blank: the old key's rubber buttons are faded and worn but carry no symbols or marks at all.",
+        "The shell outline is plain and neutral and does not resemble the key of any car brand.",
+    ],
+    # R03: Zollstock schwebt in 9 von 9 Versuchen; Riegel und Falle in falscher Höhe.
+    "R03": [
+        "The lock is correct: the bevelled latch comes out of the faceplate at the height of the lever handle, and the extended square "
+        "dead bolt comes out lower down, at the height of the cylinder.",
+        "The folding rule is folded closed into one short straight stack and rests level on two supports, on top of the extended dead "
+        "bolt and on top of the protruding cylinder end; it is balanced across them, and no part of it floats in front of the door.",
+    ],
+    # R05: Schloss im Korpus statt in der Schubladenfront, Schlüssel steht hochkant, Blick über die Rückwand (F5c, J-Lose).
+    "R05": [
+        "Clear furniture geometry: a light oak chest of drawers seen from the front, its top drawer pulled out halfway toward the camera. "
+        "The drawer front is the panel facing the camera; the small round lock is set into the outer face of this front panel, centred "
+        "just below its top edge, with its keyway facing the camera.",
+        "The small flat key lies flat across the top edge of this drawer front, its head overhanging slightly toward the camera directly "
+        "above the lock; it does not stand upright, lean or balance on its edge.",
+    ],
+    # R07: Tür offen mit Blick in den Flur (F5c, A-103), Drücker über die Türkante.
+    "R07": [
+        "It is the apartment's entrance door: a solid white door leaf without glass, surrounded by its visible white door frame, fully "
+        "closed, with no name plate, number or lettering.",
+    ],
+    # L24: Drücker der Doppeltür nicht gespiegelt, rechter Drücker über den Mittelstoß.
+    "L24": [
+        "The two lever handles of the double door are mirror images of each other: each lever points away from the central joint "
+        "toward the hinge side of its own leaf; neither lever reaches across the joint.",
+    ],
+    # R10: Telefon nicht über dem Schlüssel, hochkant, Bild seitenverkehrt, Tastensymbol.
+    "R10": [
+        "The smartphone is held horizontally, parallel to the table, about a hand's width directly above the key, its screen facing up "
+        "toward the camera and its rear camera facing down at the key.",
+        "The screen shows the key from above exactly as it lies below the phone, the same way round and slightly enlarged.",
+        "The flip key lies with its plain back side up, so that no buttons are visible, and its folded-out blade shows clearly milled cuts.",
+        "Exactly one hand, cropped at the wrist, with five fingers, no rings and no tattoos.",
+    ],
+    # B03: Pfeilsymbole auf den Gerätetasten, Symbole auf den liegenden Schlüsseln.
+    "B03": [
+        "The device buttons are plain and blank, its screen is dark and empty, and all buttons on the keys are smooth and blank.",
+    ],
+    # L20: Schale angeschnitten, Schließkanäle ohne Schlüssel verdreht, Schlüssel neben dem Kanal.
+    "L20": [
+        "Every keyway stands in its normal upright position, because a cylinder core can only turn with a key inserted.",
+        "The whole tray and the plan sheet sit inside the frame with a margin; nothing is cut off at the image edges.",
+    ],
+    # L27: Haken als Rundstab oder Garderobenhaken, zeigt vom Schließblech weg.
+    "L27": [
+        "The hook bolt is a flat, solid stainless-steel hook plate about as thick as a finger that swings out of a slot in the faceplate; "
+        "its hook tip points toward the opening of the strike plate in the frame, ready to hook behind its edge. It is not a round bar, "
+        "not a coat hook and not a handle.",
+    ],
+}
+
+# Je Auftrag (Variante oder Fassung).
+R3_AUFTRAG: dict[str, list[str]] = {
+    "DE-H1": [
+        "The car is an invented, anonymous design that matches no real make or model; only the rear part of its side is visible (rear "
+        "wheel, part of the rear door and rear side window), mostly in deep shadow: no tail light, no badge, no lettering and no "
+        "characteristic design line can be seen.",
+    ],
+    "DE-H1-mobil": [
+        "The car is an invented, anonymous design that matches no real make or model; only its rear wheel and the lower edge of its side "
+        "are visible behind the pillar, and the rest of the car disappears into deep darkness: no tail light, no badge and no lettering.",
+    ],
+    "F01c": ["The thin horizontal light strip is a single plain line without any pattern, segments or emblem."],
+    "L29a": [
+        "The new cylinder is a real euro profile cylinder: a long body with a round upper part and a narrower lower web, the key inserted "
+        "in the keyway on its end face; the hand holds it by its body just in front of the escutcheon opening, ready to push it in.",
+        "The screwdriver tip sits in the head of the long fixing screw in the faceplate below the latch, and its shaft is straight and free; "
+        "nothing else crosses it.",
+    ],
+    "L29b": [
+        "There is exactly one cylinder in the picture: the old euro profile cylinder that one hand pulls out of the escutcheon opening by "
+        "its inserted key; the new cylinder named for the sharp focus is this same cylinder. No second cylinder, nothing stuck to the door surface.",
+    ],
+    "L36a": [
+        "The small green rescue sign hangs on the white wall above the door frame, completely inside the picture with space above it; "
+        "it is never on the door leaf.",
+    ],
+    "L52b": ["Camera exactly overhead, looking straight down: a true flat lay without perspective."],
+    "L20c": ["Each key sits in the keyway on the end face of its cylinder, in line with the cylinder axis."],
+}
+
+
+def r3_details(a: dict) -> list[str]:
+    """Vorgaben der Runde 3 für einen Auftrag (leer, wenn es keine gibt)."""
+    bid, fassung = a["bild_id"], a["fassung"]
+    out: list[str] = []
+    if fassung == "mobil" and bid in R3_MOBIL:
+        gruppe, oben = R3_MOBIL[bid]
+        out += [R3_MOBIL_LAGE.format(gruppe=gruppe, oben=oben), R3_MOBIL_KAMERA]
+    out += R3_AUFTRAG.get(a["auftrag_id"], [])
+    out += R3_ID.get(bid, [])
+    if "softbox" in a["prompt"].lower():
+        out.append(R3_LICHTTECHNIK)
+    return out
+
+
+# Korrekturkatalog (Runde 3): höchstens eine Korrektur je Versuch im selben Chat, nur bei genau einem Fehler aus dieser Liste.
+# Grundlage: In den Läufen am 6.12. beseitigten Korrekturrunden Tastensymbole, ungefräste Bärte und falsche Teile zuverlässig
+# (eingang/STAND.md, 16:10 und 17:23); wirkungslos blieben sie bei aufrecht stehenden Schlüsseln.
+KORREKTUREN: dict[str, str] = {
+    "KS-TASTEN": "Please edit this image: keep everything exactly as it is, but make every button completely smooth and blank. "
+                 "Remove all symbols, pictograms, arrows, dots, letters and embossed marks from all buttons.",
+    "KS-SCHRIFT": "Please edit this image: keep everything exactly as it is, but remove every letter, number, logo, emblem and stamped "
+                  "or engraved mark from all surfaces; the surfaces stay plain.",
+    "KS-BART": "Please edit this image: keep everything exactly as it is, but give the folded-out key blade clearly milled cuts: a "
+               "distinct wavy track along the blade like a real cut car key, not a smooth blank.",
+    "KS-SPUR": "Please edit this image: keep everything exactly as it is, but make the cut pattern on both key blades identical: the "
+               "same wavy track, the same length and the same number and position of waves, like an exact copy.",
+    "KS-RING": "Please edit this image: keep everything exactly as it is, but let the steel key ring lie flat on the paper in the same "
+               "plane as the keys, not standing upright.",
+    "KS-AUFLAGE": "Please edit this image: keep everything exactly as it is, but make sure nothing floats: every object rests on a "
+                  "surface or is mounted in a physically plausible way, with a matching contact shadow.",
+    "KS-WEISS": "Please edit this image: keep the subject exactly as it is, but make the whole background pure white (#FFFFFF) right "
+                "up to all four edges, with no grey floor, no vignette and no visible lighting equipment.",
+    "KS-LAGE": "Please edit this image: zoom out and move the whole scene down. Keep the scene exactly as it is, but make it smaller "
+               "so that its highest point sits at two thirds of the image height and its base rests just above the lower edge. Fill "
+               "the entire upper two thirds with more of the same very dark, plain, empty wall: no lamps, no windows, no sky, no "
+               "light spots, no objects.",
+    "KS-PERSON": "Please edit this image: keep everything exactly as it is, but remove every person and every face completely, also "
+                 "in reflections and in the background.",
+    "KS-DRUECKER": "Please edit this image: keep everything exactly as it is, but mirror the lever handle of the right door leaf so "
+                   "that it points to the right, away from the central joint; each lever points toward the hinge side of its own leaf "
+                   "and neither crosses the joint.",
+}
+
+R3_MIT_BART = {"K17", "L05", "L08", "L52", "R10", "DE-H1", "H03", "B03"}
+
+
+def korrekturen_fuer(a: dict, szene: str) -> list[str]:
+    """Erlaubte Korrektursätze je Auftrag (Reihenfolge wie im Katalog)."""
+    bid, t = a["bild_id"], szene.lower()
+    packshot = bool(re.fullmatch(r"[KF]\d\d", bid))
+    zeichnung = bool(re.fullmatch(r"A\d\d|DE-(?:0[1-9]|10)", bid))
+    erlaubt = {"KS-SCHRIFT", "KS-PERSON"}
+    if re.search(r"button|remote|smart key|key fob|flip", t):
+        erlaubt.add("KS-TASTEN")
+    if bid in R3_MIT_BART:
+        erlaubt.add("KS-BART")
+    if bid in ("L08", "L52"):
+        erlaubt.add("KS-SPUR")
+    if bid == "A04":
+        erlaubt.add("KS-RING")
+    if packshot or zeichnung:
+        erlaubt.add("KS-WEISS")
+    elif bid != "DE-T1":
+        erlaubt.add("KS-AUFLAGE")
+    if a["fassung"] == "mobil" and bid in R3_MOBIL:
+        erlaubt.add("KS-LAGE")
+    if bid == "L24":
+        erlaubt.add("KS-DRUECKER")
+    return [k for k in KORREKTUREN if k in erlaubt]
 
 
 def lehren_fuer(bid: str, fassung: str, szene_text: str, ohne_schatten: bool = False) -> list[str]:
@@ -478,6 +765,10 @@ def gemini_prompt(a: dict, anr: dict) -> tuple[dict, list[str]]:
     for feld in FELDER:
         if feld == "scene":
             obj["scene"] = szene + felder.get("scene_extra", [])
+        elif feld == "critical_details":
+            r3 = r3_details(a)
+            if r3:
+                obj["critical_details"] = r3
         elif feld == "avoid":
             if "avoid" in felder:
                 obj["avoid"] = [t for s in felder["avoid"] for t in avoid_liste(s)]
@@ -508,7 +799,7 @@ def treue(a: dict) -> list[str]:
     gp = a["gemini_prompt"]
     gesammelt: list[str] = []
     for feld, wert in gp.items():
-        if feld in ("must_show", "checkpoints", "extra_safeguards"):
+        if feld in ("must_show", "checkpoints", "extra_safeguards", "critical_details"):
             continue
         if feld == "avoid":
             gesammelt.append("Avoid: " + ", ".join(wert) + ".")
@@ -581,10 +872,13 @@ def auftrag_json(a: dict) -> dict:
             "quelle": a["quelle"],
             "quelle_sha256_12": sha(a["prompt"]),
             **({"nachbesserung": a["nachbesserung"]} if a.get("nachbesserung") else {}),
+            "korrektur_erlaubt": korrekturen_fuer(a, " ".join(a["gemini_prompt"]["scene"])),
         },
         "gemini_prompt": a["gemini_prompt"],
-        "prompt_text": a["prompt"] + (
-            " " + " ".join(a["gemini_prompt"].get("extra_safeguards", [])) if a["gemini_prompt"].get("extra_safeguards") else ""
+        "prompt_text": " ".join(
+            [a["prompt"]]
+            + a["gemini_prompt"].get("critical_details", [])
+            + a["gemini_prompt"].get("extra_safeguards", [])
         ),
     }
 

@@ -35,6 +35,16 @@ A03 bis A05 kamen nur als Render, H03 mobil hielt die Messung der Textzone nicht
 Die Lückenanalyse gegen sicher24 und die Bildmatrix (`LUECKENANALYSE.md`) hat keine weitere Lücke ohne Auftrag gefunden.
 Offen sind dort nur gelieferte Bilder ohne Bildstelle und Stellen, die echtes Material des Inhabers brauchen.
 
+**Nachtrag 7.12., 02:47 (Runde 3, BP-JSON-3, A-109):** Nach F5d sind noch **74 Aufträge für 40 Bildfassungen**
+offen; die Lose J-01 bis J-15 enthalten nur noch diese. Für den nächsten Lauf gilt das Paket **`runde3/`**:
+Startanleitung `runde3/00-START-CHROME.md` für den Chrome-Agenten mit fünf Konten (Rotation bis zur Limit-Meldung),
+Reihenfolge nach Stufen (A1 Lücken mit Bildstelle, B Mobil-Köpfe, A2 Auswahlvarianten, C ohne Bildstelle oder
+Nachbesserung, Z Rest), Einzeiler je Auftrag in `runde3/prompts/`, Protokollvorlage und das Laufwerkzeug
+`runde3/werkzeug/lauf.py`. Jeder Prompt hat jetzt das Feld `critical_details` gegen die Fehler aus dem Protokoll vom
+6./7.12. Abweichend von „Kein Nachbessern per Folgeanfrage“ (unten) erlaubt Runde 3 **eine Korrektur je Versuch** im
+selben Chat, nur mit einem festen Satz aus dem Katalog und nur bei genau einem Fehler. Die Lose J-xx bleiben als
+Nachschlagewerk; erzeugt wird nach `runde3/`.
+
 ## Was wo liegt
 
 | Pfad | Inhalt |
@@ -138,7 +148,9 @@ Volltext mit Prüfstellen: `../gemini/00-START.md`, Dokument 17, Abschnitt 1.1. 
 `gemini_prompt` gliedert die Sätze des Originalprompts nach Aufgabe: `image_type`, `scene`, `camera`, `composition`,
 `background`, `lighting`, `colour_palette`, `materials`, `people`, `hardware_rules`, `realism_and_quality`,
 `strictly_forbidden`, `avoid`, `output`. **Jeder Satz des Originals steht genau einmal im JSON**; das prüft das
-Werkzeug bei jedem Lauf. Dazu kommen drei Felder:
+Werkzeug bei jedem Lauf. Dazu kommen vier Felder:
+
+- `critical_details` (seit Runde 3, direkt nach `scene`): Vorgaben je Bild-ID gegen die Fehler, an denen frühere Versuche gescheitert sind, etwa Lage der Mobil-Köpfe in Prozent der Bildhöhe, glatte Tasten, gefräster Bart, gleiche Spur, flacher Ring, erfundenes Fahrzeug, Lage des Zylinders, keine Lichttechnik im Bild.
 
 - `must_show`: Pflichtelemente, nur aus den Sätzen des Auftrags abgeleitet, nichts Neues.
 - `checkpoints`: die Prüfpunkte des Auftrags als Vorgaben, ohne Gegenstände, die die Szene nicht enthält (keine Einladung an das Modell).
@@ -170,5 +182,11 @@ bisherigen `index.json`: Jeder Auftrag behält seinen Platz, neue Aufträge komm
 Lücken in einem Los bleiben frei. Nachbesserungen stehen im Generator in `NACHBESSERUNG`; nach dem Austausch eines
 Masters dort entfernen, sonst bleiben ihre Aufträge stehen. Ohne die Option werden alle Lose neu nach Priorität gebildet; das nur, solange
 noch niemand an den Losen arbeitet.
+
+Danach das Paket der Runde 3 neu bauen (liest `auftraege/`, schreibt `runde3/`; `--pruefen` schreibt nichts):
+
+```bash
+python3 _werkstatt/redesign-paket-2026-12/werkzeuge/runde3_paket.py
+```
 
 Quellen: `prompts/*.txt` (Dokumente 14 und 15, wortgleich), `fusion/GEMINI-DESIGNELEMENTE.md`, `auftraege.csv`.

@@ -16,7 +16,12 @@
     "alt_text": "Profilzylinder in Seitenansicht mit Maßlinien von der Mitte zu beiden Enden",
     "pruefpunkte": null,
     "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
-    "quelle_sha256_12": "b2f18f89ac4d"
+    "quelle_sha256_12": "b2f18f89ac4d",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-WEISS",
+      "KS-PERSON"
+    ]
   },
   "gemini_prompt": {
     "image_type": "Refined hand-drawn catalogue product illustration: fine dark-grey ink contour lines, delicate pencil hatching in the shadows, soft grey watercolour wash, metallic highlights suggested by leaving the white paper blank.",
