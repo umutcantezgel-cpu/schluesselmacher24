@@ -873,9 +873,9 @@ Stilbibel bleiben wörtlich, damit neue Bilder zu den Bildern passen, die schon 
 | `hands_detail` | nur bei Händen (L29, R10, B03): Hautstruktur, fünf Finger, ohne Ringe und Uhr |
 | `drawing_precision` | bei Zeichnungen statt `authenticity`: genaue Proportionen, klare Formen, die auch bei 88 px erkennbar bleiben |
 
-- **Zeichnungen bleiben Zeichnungen.** A04 steht in der Reihe der Aufgaben-Kacheln neben A01 bis A06, die alle
-  gezeichnet sind. DE-01 bis DE-10 gehören zur selben Zeichnungsfamilie wie das schon live gezeigte DE-09. Ein Foto
-  würde dort aus der Reihe fallen.
+- **Zeichnungen bleiben Zeichnungen.** A04 steht in der Reihe der Aufgaben-Kacheln neben A01, A02, A03, A05 und A06,
+  die alle gezeichnet sind. DE-01 bis DE-08 und DE-10 gehören zur selben Zeichnungsfamilie wie DE-09, das schon live
+  ist. Ein Foto würde dort aus der Reihe fallen.
 - **Keine Reizwörter.** Wörter wie „hyperrealistic“, „8K“ oder „masterpiece“ kommen nicht vor, weil sie Generatoren in
   den überzeichneten Render-Look treiben. Echt wirkt ein Bild durch Fotosprache (Objektiv, Blende, Licht, Material).
   Das Werkzeug lehnt diese Wörter und alle Lichttechnik-Wörter in den neuen Feldern ab.
