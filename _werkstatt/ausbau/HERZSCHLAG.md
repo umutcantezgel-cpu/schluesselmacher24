@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-07 10:34 MEZ
+Zeit: 2026-12-07 15:45 MEZ
 Sitzung: 5e517e4d (Branch claude/charming-heisenberg-q4ocfc); Stand ef3142b7 aus Sitzung 01WfGir8 übernommen, dort kein Push mehr auf main
-Zustand: Livegang 19 abgeschlossen (A-112). Auf Anweisung des Nutzers („Die vier Bilder bleiben drin, alles live stellen“, 10:12) Fast-Forward main 6925b1b..56a7954 um 10:18; Produktion seit 10:21 auf dem neuen Deployment. Inhalt wie LG18, die vier Bilder L03, L04, L50 und R04 an allen sieben Stellen live. Gegenprüfung ohne Widerlegung, Vercel ohne Laufzeitfehler.
-Stand Livegang: main = 56a7954 = Produktion; Rollback-Kandidat 6925b1b. Offen: Alt-Texte L03 und L50 genauer (Folgepaket), Freigaben des Inhabers (A-110, MA-68 Punkt 4, Wortlaut „Bestellung bald möglich“), MA-72, MA-73, MA-74, bindende Bildauswahl und Logo-Entscheidung, DE-H1 und A04 ohne Bild.
-Etappe und Welle: LG19 abgeschlossen; A-112 und STATUS in a80eb44 (nur Arbeitsbranch). Folgepaket aus A-111 nur auf Anweisung.
+Zustand: Neuer Auftrag des Nutzers (15:41): eine einfache, fotorealistisch geschärfte JSON-Prompt-Reihe, mit der Claude in Chrome über die Gemini-Konten alle fehlenden Bilder erzeugt, und sonst nichts. Arbeitspaket BP-JSON-4 (Nachfolger von Runde 3), nur im Werkstattordner, kein Code.
+Stand Livegang: main = 56a7954 = Produktion seit LG19 (A-112); Rollback-Kandidat 6925b1b. Offen: Alt-Texte L03 und L50 genauer (Folgepaket), Freigaben des Inhabers (A-110, MA-68 Punkt 4, Wortlaut „Bestellung bald möglich“), MA-72, MA-73, MA-74, bindende Bildauswahl und Logo-Entscheidung, DE-H1 und A04 ohne Bild.
+Etappe und Welle: BP-JSON-4 begonnen: Lücken gegen Produktion abgleichen, Generator um Fotoblock je Bildfamilie erweitern, einfaches Startblatt, Gegenprüfung per Workflow.
 Letzter grüner Commit: b963ecf (SHOP-2)
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
