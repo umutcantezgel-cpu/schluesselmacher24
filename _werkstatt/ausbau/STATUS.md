@@ -1,4 +1,4 @@
-STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · ÜBERGABE (A-114): Livegang 20 erledigt, Stand eingefroren, main = Arbeitsbranch · Anforderungen FA 298/352 (Stand 29.11.) · Kriterien 0/22 (ABNAHME nicht fortgeschrieben) · Bestand grün (b963ecf) · Herzschlag 18:21 · Stand 07.12. 18:42 MEZ · Nächster Schritt: neue Sitzung nach _werkstatt/ausbau/UEBERGABE.md
+STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe ÜBERGABE (A-114): Livegang 20 erledigt, Stand eingefroren, main = Arbeitsbranch · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.) · Kriterien 0/22 (ABNAHME seit 16.11. nicht fortgeschrieben) · Ausnahmen 0 · Bestand grün (b963ecf) · Herzschlag 19:20 · Fenster offen · Woche offen · Tempomat offen · Nächster Schritt: neue Sitzung nach _werkstatt/ausbau/UEBERGABE.md
 
 # STATUS
 
@@ -201,7 +201,7 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · ÜBERG
     - Livegang 20: main per Fast-Forward 56a7954..411b2a5, nur Werkstatt-Dateien (Runde 4); Build grün, seit 18:24 auf allen sechs Domains
     - Öffentliche Prüfung gegen Livegang 19: 161 Seiten und Fehlerseite ohne Abweichung der Messwerte, Suchindex bytegleich, 60 Beispiele mit 404, robots.txt gleich, Nebendomains mit 308; HTML auf 148 von 162 Seiten bytegleich, sonst nur RSC-Reihenfolge; keine Laufzeitfehler
     - Gegenprüfung durch zwei Prüfer: nichts widerlegt; eine Vermutung zu G13 am Inhalt widerlegt
-    - Eingefroren: Livegang-Werkzeuge, Workflow-Archiv, Berichte der Runde-4-Prüfungen und die Prüfung der Rohadressen gesichert; PRUEFPUNKT neu, HERZSCHLAG auf ÜBERGABE; keine Weckrufe, kein Wachhund
-    - Übergabe-Prompt UEBERGABE.md geschrieben; Gegenprüfung durch drei Prüfer und Jury läuft
+    - Eingefroren: Livegang-Werkzeuge, Workflow-Archiv, Berichte der Runde-4-Prüfungen und die Prüfung der Rohadressen gesichert; PRUEFPUNKT neu, HERZSCHLAG auf ÜBERGABE; keine Weckrufe, kein Wachhund, die abgeschaltete Selbstweckung dieser Sitzung gelöscht
+    - Übergabe-Prompt UEBERGABE.md geschrieben und gegengeprüft: drei Prüfer und Jury, 10 Befunde angepasst übernommen, 5 abgelehnt, 2 eigene der Jury; MA-74 und PRUEFPUNKT mit der genauen Zahl der Rohbilder
   - Offen: Runde-4-Lauf des Nutzers, MA-74, Entscheidungen von Nutzer und Inhaber (UEBERGABE.md Abschnitt 3)
   - Nächster Schritt: Die neue Sitzung startet mit UEBERGABE.md und wartet dann auf den Nutzer

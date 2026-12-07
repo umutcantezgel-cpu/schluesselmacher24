@@ -1150,7 +1150,7 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Öffentlich geprüft, nur lesend, höchstens ein Abruf je Sekunde, mit `werkzeuge/livegang/lauf.sh` gegen die Grundlinie von Livegang 19:
     - Messwerte ohne Abweichung: 161 Seiten (154 der Sitemap und 7 Zusatzseiten) und die Fehlerseite, Status, noindex in Kopf und Meta, Satz zu KI-Symbolbildern, Startskript, 93 Register-IDs und 858 Beträge auf 82 Seiten.
     - Der Suchindex ist bytegleich, alle 60 Beispiele antworten mit 404. robots.txt ist gleich, die fünf Nebendomains leiten mit 308 auf www.
-    - HTML gegen Livegang 19: 148 von 162 Seiten sind nach dem Ersetzen der Deployment-Kennung bytegleich. Bei 14 Seiten unterscheiden sich nur Reihenfolge und Nummerierung der RSC-Nutzlast aus dem Build. Markup ohne Skripte, sichtbarer Text, Skriptdateien und RSC-Zeilen sind auf allen 162 Seiten gleich.
+    - HTML gegen Livegang 19: 148 von 162 Seiten sind nach dem Ersetzen der Deployment-Kennung bytegleich. Bei 14 Seiten unterscheiden sich nur Reihenfolge und Nummerierung der RSC-Nutzlast aus dem Build. Markup ohne Skripte, sichtbarer Text, Skriptdateien und RSC-Zeilen (als Menge) sind auf allen 162 Seiten gleich.
     - Vercel meldet keine Laufzeitfehler.
   - Gegenprüfung durch zwei unabhängige Prüfer (Haiku) mit eigenen Methoden; keine Aussage ist widerlegt.
     - Gleichheit: Vorfahr und Pfade bestätigt, Build-Konfiguration gelesen. Zwölf frische Abrufe stimmen im sichtbaren Text und in den Skriptdateien mit Livegang 19 überein, noindex steht überall in Kopf und Meta.
@@ -1165,10 +1165,19 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - `redesign-paket-2026-12/werkzeuge/runde4_rohadressen.py`.
   - Nicht gesichert sind die Rohdaten im Scratchpad: HTML-Abzüge der Livegänge, Bildausschnitte und das Runde-4-ZIP. Sie lassen sich neu erzeugen oder gehören nach MA-74 nicht nach GitHub.
   - Lokale Zweige `fa-*` aus früheren Etappen: Alle ihre Commits sind per Patch im Repo enthalten.
-  - PRUEFPUNKT ist neu geschrieben, STATUS hat eine neue Kopfzeile und einen Eintrag, HERZSCHLAG steht auf ÜBERGABE. Weckrufe sind keine offen, einen Wachhund gibt es nicht.
+  - PRUEFPUNKT ist neu geschrieben, STATUS hat eine neue Kopfzeile und einen Eintrag, HERZSCHLAG steht auf ÜBERGABE. Weckrufe sind keine offen, einen Wachhund gibt es nicht. Die abgeschaltete geplante Aufgabe „SM24 Selbstweckung (täglich)“ dieser Sitzung (vom 05.12., Zeitpunkt verstrichen) ist gelöscht (AUFTRAG 8.8).
   - Letzter Schritt: Herzschlag ÜBERGABE, Push, dann der zweite Fast-Forward von main auf genau diesen Stand. Der Unterschied enthält nur Werkstatt-Dateien. Das Ergebnis steht in der Schlussantwort an den Nutzer; die neue Sitzung prüft beim Start, dass `origin/main` gleich dem Kopf des Arbeitsbranchs ist.
 - Übergabe:
   - `_werkstatt/ausbau/UEBERGABE.md` ist der Übergabe-Prompt für den neuen Chat. Er enthält den Start, die Webseite heute, die offenen Aufgaben, die Regeln, die Arbeitsweise des Nutzers, Werkzeuge, bekannte Fallen und die Statuszeile. Offene Aufgaben sind der Runde-4-Lauf, die Entscheidungen von Nutzer und Inhaber und Code nur auf Anweisung.
   - Der Nutzer bekommt ihn als Text im Chat und als Datei.
-  - Gegenprüfung durch drei Prüfer (Fakten, frischer Chat, Vollständigkeit und Sicherheit) und eine Jury: läuft bei diesem Zwischenstand; das Ergebnis trägt der nächste Commit nach.
+  - Gegenprüfung durch drei Prüfer (Haiku: Fakten, frischer Chat, Vollständigkeit und Sicherheit) und eine Jury (Opus). Sie meldeten 15 Befunde; die Jury hat 10 angepasst übernommen, 5 abgelehnt und 2 eigene ergänzt. Alle Belege sind nachgeprüft.
+    - Übernommen:
+      - die genaue Zahl der Rohbilder auf main: 316 Rohbilder, zusammen 326 Dateien mit rund 714 MB, auch in MA-74 und PRUEFPUNKT;
+      - Einlesen nur über die Datenweiche, nach der Einrichtung und mit eigenem Auswahlordner, nicht aus `bilder/eingang/`; das ZIP in einen neuen Ordner im Scratchpad;
+      - Hinweise zum Startritual: Der Herzschlag ÜBERGABE ist keine aktive Sitzung, E7-OPUS-01 in PLAN.json kein abgebrochenes Paket;
+      - kein Wachhund trotz AUFTRAG 8.8 (A-046, MA-35), `WACHHUND.md` und MA-01 sind überholt;
+      - der Zuschnitt von DE-H1 auf 8:3, die Statuszeile mit allen Feldern nach AUFTRAG 22, der Team-Kurzname in älteren Akten und MA-66 im Shop-Teil;
+      - von der Jury: der Vorrang des Briefings vom 28.11. (A-085) und A-104 für Sitzungen ohne Ultracode.
+    - Abgelehnt unter anderem: alte Akten von Modell- und Deployment-Kennungen zu bereinigen (sie liegen seit dem 16.11. im öffentlichen Verlauf, der nie umgeschrieben wird) und ein angeblicher Widerspruch der Push-Regeln.
+    - Vom Orchestrator: keine Weckrufe, solange nur gewartet wird (wie A-041). Im Prüfwerkzeug `livegang/lauf.sh` zeigt die Zeile zu `http.mjs` jetzt dessen eigenen Rückgabewert.
 - Offen: alles aus Abschnitt 3 von `UEBERGABE.md`, vor allem der Runde-4-Lauf (A-113) und MA-74.

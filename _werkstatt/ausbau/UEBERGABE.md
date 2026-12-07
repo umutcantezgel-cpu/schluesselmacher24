@@ -8,7 +8,8 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
 
 - Technik: Next.js 16 mit React 19 und Payload 3 auf Vercel.
 - `CLAUDE.md` lädt `AGENTS.md` und den Leitstand `_werkstatt/ausbau/LEITSTAND.md`. Leitstand und `_werkstatt/ausbau/AUFTRAG.md` gelten unverändert.
-- Führende Quelle ist die Finale Arbeitsanweisung des Inhabers vom 11.11.2026 (A-043). Ihr Volltext liegt nur lokal und nicht im Repo; fehlt er, bittest du den Nutzer um die PDF.
+- Führende Quelle ist die Finale Arbeitsanweisung des Inhabers vom 11.11.2026 (A-043). Wo das Briefing vom 28.11.2026 ihr widerspricht, geht das Briefing vor (A-085).
+- Beide Volltexte und die Preisliste BKS PZ 88 liegen nicht im Repo (G13) und fehlen in einem neuen Container. Brauchst du sie, bittest du den Nutzer, sie dir als Nachricht im Chat zu schicken.
 
 ## 1. Start, vor jeder Arbeit
 
@@ -24,18 +25,22 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
    - in `ENTSCHEIDUNGEN.md` A-110 bis A-114;
    - in `MENSCHEN.md` MA-64 bis MA-74;
    - `_werkstatt/redesign-paket-2026-12/gemini-json/runde4/README.md`.
-5. Erst wenn du Code prüfen oder bauen musst: die Umgebung nach `_werkstatt/ausbau/protokolle/einrichtung.md` einrichten. Dazu gehören `npm ci` über die Datenweiche, der Selbsttest `_werkstatt/ausbau/werkzeuge/sicher.test.sh` und die Werkzeuge unter /root.
-6. Herzschlag schreiben, committen und pushen: Zustand WARTET AUF FREIGABE, solange kein Auftrag vorliegt.
-7. Dem Nutzer in wenigen Sätzen bestätigen, was du übernommen hast und was als Nächstes ansteht. Danach auf seinen Auftrag warten: ohne Auftrag nichts bauen und nichts live stellen.
+5. Erst wenn du Code prüfen, bauen oder Bilder einlesen musst: die Umgebung nach `_werkstatt/ausbau/protokolle/einrichtung.md` einrichten. Dazu gehören `npm ci` über die Datenweiche, der Selbsttest `_werkstatt/ausbau/werkzeuge/sicher.test.sh` und die Werkzeuge unter /root.
+6. Zum Startritual des Leitstands (AUFTRAG 8.6):
+   - Herzschlag-Probe (8.7): Der Herzschlag von 5e517e4d mit Zustand ÜBERGABE zeigt keine aktive Sitzung. Du übernimmst, auch wenn er jünger als 150 Minuten ist. Trägt der Remote einen Herzschlag einer dritten Sitzung, der jünger als 150 Minuten ist, gilt AUFTRAG 8.7. Einen abgelehnten Push erzwingst du nie.
+   - `PLAN.json` ist der alte E-Plan. E7-OPUS-01 steht dort noch auf „läuft“; das ist kein abgebrochenes Paket. Nichts davon neu starten und nicht nach `plan.mjs naechste` arbeiten. Laufende Pakete gibt es keine (PRUEFPUNKT).
+   - Selbstweckung (8.8): Solange du nur auf den Nutzer wartest, spannst du keine Weckrufe; so hielt es schon A-041. Erst wenn du länger ohne den Nutzer arbeitest, gilt 8.8.
+7. Herzschlag schreiben, committen und pushen: Zustand WARTET AUF FREIGABE, solange kein Auftrag vorliegt.
+8. Dem Nutzer in wenigen Sätzen bestätigen, was du übernommen hast und was als Nächstes ansteht. Danach auf seinen Auftrag warten: ohne Auftrag nichts bauen und nichts live stellen.
 
 ## 2. Die Webseite heute
 
 - **Adresse und Hosting:** https://www.schluesselmacher24.de, Vercel-Projekt `schluesselmacher24`, Region fra1.
   - Die fünf Nebendomains leiten mit 308 auf www: schluesselmacher24.de, schluesselmacher-24.de, schluesselmacher24.com, www.schluesselmacher-24.de, www.schluesselmacher24.com.
-  - Team- und Projektkennung holst du bei Bedarf mit list_teams und list_projects; sie stehen bewusst nicht im Repo.
+  - Team- und Projektkennung holst du bei Bedarf mit list_teams und list_projects. Schreib sie nicht in neue Akten oder Skripte. Den Team-Kurznamen nennen `docs/LIVEGANG.md` und ältere Akten bereits.
 - **Stand:** main ist die Produktion.
   - Der Code wurde zuletzt mit b963ecf geändert (SHOP-2, Shop-Umbau, Livegang 18 am 07.12. früh). Bei diesem Stand liefen tsc, ESLint, 6982 Unit- und 234 DB-Tests und der Build grün.
-  - Livegang 19 und 20 brachten nur Werkstatt-Dateien. Die Prüfung von Livegang 20 steht in A-114: alle Seiten unverändert, keine Laufzeitfehler.
+  - Livegang 19 und 20 und das Nachziehen von main auf den eingefrorenen Stand brachten nur Werkstatt-Dateien. Die Prüfung von Livegang 20 steht in A-114: alle Seiten unverändert, keine Laufzeitfehler.
   - Zurückrollen nur auf Anweisung.
 - **Modus:** Schaufenster ohne Datenbank (`scripts/schaufenster.json`, A-087).
   - Jede Seite trägt noindex, als Kopfzeile und als Meta-Angabe.
@@ -66,16 +71,22 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
   - Chrome holt die Prompts über Rohadressen auf dem Branch `claude/charming-heisenberg-q4ocfc`. Diesen Branch nicht löschen, bis der Lauf durch ist. Dieselben Dateien liegen auch auf main.
 - **Lieferung:**
   - Der Nutzer bringt die Downloads (`Gemini_Generated_Image_*`) als ZIP in den Chat, dazu das Protokoll von Chrome.
-  - Nie über GitHub (MA-74, G13). Das ZIP entpackst du nur lokal in `_werkstatt/ausbau/bilder/eingang/`; dieser Ordner wird nicht committet.
+  - Nie über GitHub (MA-74, G13). Findest du das ZIP nicht als Datei im Container, frag den Nutzer, wie er es dir geben kann.
+  - Das ZIP entpackst du in einen neuen, leeren Ordner im Scratchpad, nicht ins Repo. Auch nicht nach `_werkstatt/ausbau/bilder/eingang/`: Dort liegen schon 316 alte Rohbilder (MA-74).
 - **Dein Ablauf danach:**
   1. Jede Datei einer Zeile aus `runde4/reihe.json` zuordnen, nach Reihenfolge, Uhrzeit und Sichtmerkmalen. Muster dafür sind `_werkstatt/ausbau/werkzeuge/workflows/f5d-zuordnung.js` und `f5c-jury.js`.
   2. Jedes Bild selbst prüfen:
      - die Spalte „Besonders prüfen“ der Zeile in `START-CHROME.md` bzw. das Feld `pruefen` in `reihe.json`;
      - keine Schrift, keine Marken, keine Lichttechnik im Bild;
      - Zeichnungen bleiben Zeichnungen.
+     - DE-H1: Das Werkzeug schneidet Kopfbilder auf 8:3 zu (2560 × 960). Bei 16:9 fallen oben und unten je ein Sechstel weg, bei 21:9 je ein Sechzehntel. Liegt das Motiv nicht ganz im verbleibenden Ausschnitt, nicht einlesen und dem Nutzer melden.
      Nur bestandene Bilder werden eingelesen.
   3. Jedes bestandene Bild umbenennen. Den Zielnamen nennt das Feld `lieferdatei` in `reihe.json`, zum Beispiel `DE-H1.png`. Statt umzubenennen geht auch eine `zuordnung.csv` im Eingangsordner mit den Spalten `datei`, `bild_id` und `fassung`.
-  4. Erst `node _werkstatt/ausbau/werkzeuge/bilder-einlesen.mjs --trocken`, dann ohne `--trocken`. Das Werkzeug ordnet über den Dateinamen zu, schneidet auf das Master-Maß zu, schreibt WebP und baut das Register neu. Die Alt-Texte liest es aus `auftraege.csv` und `GEMINI-DESIGNELEMENTE.md`.
+  4. Einlesen wie bei F5b und F5c:
+     - Vorher die Einrichtung nach `_werkstatt/ausbau/protokolle/einrichtung.md` (Selbsttest der Datenweiche, `npm ci`). Das Werkzeug braucht `sharp`.
+     - Die bestandenen Bilder legst du in den neuen Ordner `_werkstatt/ausbau/bilder/arbeit/runde4/eingang-auswahl/`: umbenannt, oder unter ihrem alten Namen mit einer `zuordnung.csv` daneben. Der Ordner wird nicht committet.
+     - Dann nur über die Datenweiche: `_werkstatt/ausbau/werkzeuge/sicher.sh --json -- node _werkstatt/ausbau/werkzeuge/bilder-einlesen.mjs --eingang _werkstatt/ausbau/bilder/arbeit/runde4/eingang-auswahl --trocken`, danach dasselbe ohne `--trocken`. Bei einem Rechtefehler mit `sicher.sh --json --als-root -- …` (so bei F5d).
+     - Das Werkzeug ordnet über den Dateinamen zu, schneidet auf das Master-Maß zu, schreibt WebP und baut das Register neu. Die Alt-Texte liest es aus `auftraege.csv` und `GEMINI-DESIGNELEMENTE.md`.
   5. Wie die Bilder sichtbar werden:
      - Teil 1 erscheint an seiner Stelle, sobald die ID im Register steht.
      - Teil 2 greift über das Feld `mobil` des Registers unter 768 px. Das Werkzeug erkennt `-mobil` im Dateinamen (etwa `H01a-mobil.png`, `DE-H1-mobil.png`). Ins Register kommt die Mobilfassung nur bei Kopfbildern (H01, DE-H1 bis DE-H5) und nur, wenn das Desktop-Bild derselben ID vorhanden ist. Im Trockenlauf nachsehen, dass alle sechs als `mobil` erkannt sind.
@@ -90,7 +101,7 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
 ### B. Entscheidungen des Nutzers
 
 - **MA-74:**
-  - Seit Commit 2390e9c liegen 273 Rohbilder (586 MB) auf main im öffentlichen Repo. Der Nutzer entscheidet: belassen oder mit `git rm --cached` aus dem Index nehmen. Die Historie wird nie umgeschrieben (G2).
+  - Im Ordner `_werkstatt/ausbau/bilder/eingang/` liegen auf main im öffentlichen Repo 316 Rohbilder: 273 seit Commit 2390e9c und 43 seit Commit 0ac3e1b (F5d). Dazu kommen sieben Bildprotokolle, `STAND.md` und zwei Logo-Pakete als ZIP, zusammen 326 Dateien mit rund 714 MB. Der Nutzer entscheidet: belassen oder mit `git rm -r --cached` aus dem Index nehmen. Die Historie wird nie umgeschrieben (G2).
   - Ebenso offen: den Remote-Branch `bilder/eingang` löschen oder behalten.
   - Beides nur mit Erlaubnis.
 - **Weitere Punkte (MENSCHEN.md):**
@@ -107,7 +118,8 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
 - **Shop:**
   - echte Angebote mit Preis, Lieferzeit und Fotos mit Nutzungsrecht;
   - Freigabe der Wortlaute „Bestellung bald möglich“ und „ab 19,90 €“ auf / und /shop (A-110, A-111, MA-68 Punkt 4);
-  - Magtec-Preise.
+  - Magtec-Preise;
+  - BKS PZ 88 (MA-66): Grenzen je Bestellweg, Abgleich der Serviceartikel, Produktfotos mit geklärten Rechten und der allgemeine Zylinder-Konfigurator unter `/gleichschliessende-zylinder`, der noch mit älteren Preisen rechnet (ersetzen, umbenennen oder daneben lassen).
 - **Bilder und Marke:**
   - echte Fotos E01, E03, E04, E07, E08 (MA-72). Diese werden nie erzeugt.
   - K20 und K21 neu erzeugen oder behalten (MA-73);
@@ -154,7 +166,7 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
 - **Agenten:**
   - Immer mit ausdrücklichem Modell: Haiku als Regel, Opus nur für Stufe 3, Jury und HALT-Bestätigung.
   - Agenten committen nie.
-  - Ist Ultracode eingeschaltet, laufen größere Aufgaben als Workflow mit Gegenprüfung.
+  - Ist Ultracode eingeschaltet, laufen größere Aufgaben als Workflow mit Gegenprüfung (A-109). Sonst gilt A-104: keine Prüfrunden, Jurys oder Gegenprüfungen durch Agenten, weil sie das Wochenkontingent verbrauchen. Die Skriptprüfungen vor einem Commit mit Code bleiben (G8).
 - **Takt und Akten:**
   - Herzschlag spätestens alle 45 Minuten, solange du arbeitest: nur `HERZSCHLAG.md`, Nachricht HERZSCHLAG, push.
   - Ein STATUS-Eintrag je Etappe.
@@ -186,10 +198,15 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
 - **Veraltete Quellen:**
   - `plan.mjs stand` zeigt den alten E-Plan, `ANFORDERUNGEN.md` die alte E-Zählung. Der FA-Stand vom 29.11. lautet: 298 von 352 Anforderungen erfüllt (`berichte/FA-BESTAND-NACHTRAG.md`). Alles Codierbare aus dem FA-Plan ist abgenommen, der Rest wartet auf den Inhaber.
   - `MENSCHEN.md` nennt im Kopf noch einen alten Upload-Branch, und `gemini-json/README.md` nennt im Abschnitt „Abgabe und Einlesen“ noch den Branch `bilder/eingang`. Seit A-113 gilt: ZIP in den Chat, nie über GitHub.
-- **Kein Wachhund und keine Weckrufe:** Es gibt keine geplante Aufgabe „SM24 Wachhund“ (geprüft am 07.12.). Die alte Sitzung hat keine Weckrufe offen.
+- **Kein Wachhund und keine Weckrufe:** Es gibt keine geplante Aufgabe „SM24 Wachhund“ (geprüft am 07.12.). Die alte Sitzung hat keine Weckrufe und keine geplanten Aufgaben mehr; ihre abgeschaltete „SM24 Selbstweckung (täglich)“ ist beim Einfrieren gelöscht (A-114).
+  - Lege keinen Wachhund an, auch wenn AUFTRAG 8.8 das vorsieht. Seit A-046 gibt es ihn nur auf Wunsch des Nutzers (MA-35, `ÄNDERN: Wachhund an`).
+  - `WACHHUND.md` ist die Anweisung für diese Aufgabe, die es nicht gibt. MA-01 in `MENSCHEN.md` („Läuft“) ist überholt.
+  - Andere geplante Aufgaben im Konto gehören zu anderen Projekten; fass sie nicht an.
 - **Arbeitskopien:** Worktrees, Prüfkopien und lokale Datenbanken der alten Umgebung gibt es in einem neuen Container nicht. Alle ihre Commits sind im Repo enthalten.
 - **Livegang bei Vercel:** Ein neues Deployment ist nach rund drei Minuten online. Die Prüfung startest du erst, wenn die Startseite die neue `dpl_`-Kennung trägt.
 
 ## 8. Statuszeile für deine Antworten
 
-STATUS · Sitzung [neue Kennung] · Branch [dein Branch] · Übernahme von 5e517e4d (A-114) · main = Produktion, Code b963ecf · Anforderungen FA 298/352 (Stand 29.11.) · Bestand grün (b963ecf) · Herzschlag [Uhrzeit] · Nächster Schritt: [konkret]
+Alle Felder nach AUFTRAG 22, in dieser Reihenfolge. Was du nicht belegen kannst, heißt „offen“; schätze nichts.
+
+STATUS · Sitzung [neue Kennung] · Branch [dein Branch] · Etappe Übernahme von 5e517e4d (A-114) · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.) · Kriterien 0/22 (ABNAHME seit 16.11. nicht fortgeschrieben) · Ausnahmen 0 · Bestand grün (b963ecf) · Herzschlag [Uhrzeit] · Fenster offen · Woche offen · Tempomat offen · Nächster Schritt: [konkret]
