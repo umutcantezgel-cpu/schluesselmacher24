@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-07 01:23 MEZ
+Zeit: 2026-12-07 01:40 MEZ
 Sitzung: 5e517e4d (Branch claude/charming-heisenberg-q4ocfc); Stand ef3142b7 aus Sitzung 01WfGir8 übernommen, dort kein Push mehr auf main
-Zustand: F5d Phase 1 fertig (30 Bild-IDs aus 43 Rohbildern gewählt, 30 WebP-Master, Register 105 Einträge, Bildstellen greifen, BILDRECHTE und BILDPROMPTS je ID). Phase 2 im Code fertig (Iris an den Themenwelt-Köpfen, Clip-Einblendung an kleinen Bildkarten). Nutzerwünsche im Lauf: Glas-Chip „Werkstatt in Wetzlar“ aus dem Hero, Kacheln höher; Kopf und Menü beim Hochscrollen auf allen Breiten; danach eigenständig live stellen. Gezielte Tests grün, noch nicht committet.
-Stand Livegang: main = 0ac3e1b (Bildeingang des Nutzers, Code wie f9c9327); Produktion = f9c9327 seit 06.12. 22:41; Rollback-Kandidat f9c9327. Offen: MA-72, MA-73, MA-74, bindende Bildauswahl des Inhabers, Logo-Entwurf beim Inhaber.
-Etappe und Welle: F5d/Livegang 17: Typprüfung, Lint, Unit, Build, Browser bei 1440 und 390 px, dann Fast-Forward auf main.
-Letzter grüner Commit: f9c9327 (Code); seither nur Bildeingang und Dokumente
+Zustand: F5d, Motion-Verzahnung und beide Nutzerwünsche (Hero ohne Glas-Chip, Kopf beim Hochscrollen) fertig und geprüft (A-107): Typprüfung, Lint, Unit 398 Dateien/6757 Tests, Build 207 Seiten, Browser lokal 19 Seiten bei 1440 und 390 px ohne Fehler. Livegang 17 auf Anweisung des Nutzers: Fast-Forward main 0ac3e1b..b231b0e um 01:39, Vercel baut die Produktion.
+Stand Livegang: main = b231b0e; Produktion = 0ac3e1b (Code wie f9c9327) bis der Build fertig ist; Rollback-Kandidat 0ac3e1b. Offen: MA-72, MA-73, MA-74, bindende Bildauswahl und Logo-Entscheidung des Inhabers, DE-H1 und A04 ohne Bild.
+Etappe und Welle: Livegang 17: öffentliche Prüfung (HTTP-Durchlauf der Sitemap, Browser bei 1440 und 390 px), danach A-108.
+Letzter grüner Commit: b231b0e (F5D/LG17)
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
