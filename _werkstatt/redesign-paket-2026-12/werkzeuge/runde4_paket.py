@@ -424,8 +424,8 @@ DATEN: dict[str, dict] = {
     "DE-H4-mobil": {
         "pruefen": LAGE + "; Leser ohne Bildschirm, Text oder Logo",
         "licht": ["Here the single warm light source is only the small status light on the reader: a tiny warm point "
-                  "that faintly lights just the face of the reader around it, while the glass door and the facade "
-                  "receive only the cool blue-hour light."],
+                  "of light on the otherwise dark, blank reader, while the glass door and the facade receive only the "
+                  "cool blue-hour light."],
         "foto": [FOTO_H, FOTO_H_MOBIL],
         "masse": ["The glass entrance door is about 2.1 m high; the wall reader is about 15 cm high and 8 cm wide, "
                   "mounted beside the door at about 1.05 m."],
@@ -817,7 +817,8 @@ Großansicht ohne Klick ins Bild (Tab zoomen ist erlaubt). Ein Bild besteht nur,
 3. **Mechanik stimmt:** Schlüssel mit Reide und gefrästem Bart (nur der Rohling in L06a und DE-02 darf glatt sein);
    nichts doppelt, verschmolzen oder schwebend (ein Freisteller ohne Schatten wie K17a schwebt nicht); die Anzahl
    stimmt.
-4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt.
+4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt. Beim Format gilt
+   die Spalte „Format“ oder das Seitenverhältnis am Ende des Prompts (DE-H1 also 16:9 oder 21:9, L05a 4:3 oder 3:2).
 5. **Wirkt echt:** Ein Foto sieht aus wie ein echtes Foto, nicht wie ein 3D-Render, ohne Wachs- oder Plastikglanz,
    ohne Studiolicht oder andere Lichttechnik im Bild (eine Leuchte, die die Zeile zeigen soll, wie in H01a-M und
    DE-H2-mobil, ist richtig). Eine Zeichnung sieht aus wie Tusche und Bleistift auf Papier. Bei **W** ist
@@ -832,6 +833,13 @@ Nur bei genau einem dieser Fehler, einmal je Versuch, wörtlich im selben Chat, 
 Spalte „Korrektur“ der Zeile steht (Abschnitt 6):
 
 <<KATALOG>>
+
+Bei F01a und F02a gehört ein weicher Schatten direkt unter dem Fahrzeug zum Bild; er ist kein Boden. Dort hängst
+du an den WEISS-Satz, ebenfalls wörtlich, diesen Satz an:
+`Keep the soft shadow directly under the vehicle; everything else around the vehicle is pure white.`
+
+Bei R10a, L29a und B03a gehören die Hände zum Motiv. Dort hängst du an den PERSON-Satz, ebenfalls wörtlich, diesen
+Satz an: `Keep the hand or hands exactly as they are.`
 
 Kein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falscher Blickwinkel, falsche Anzahl, Marke
 erkennbar, mehrere Fehler zugleich oder ein Fehler, dessen Kürzel nicht in der Spalte „Korrektur“ der Zeile steht.
@@ -937,6 +945,13 @@ Geändert:
 - **Abgelehnt** unter anderem: der Nocken am Zylinderende (beim Doppelzylinder sitzt er in der Mitte), ein
   Kontaktschatten bei K17 (Stilbibel: Freisteller ohne Schatten) und Dateinamen im Protokoll (Claude in Chrome sieht
   die Downloadliste nicht).
+- **Schlussprüfung von Fassung 2:**
+  - Drei Prüfer haben die geänderten Prompts, einen Trockenlauf des Startblatts und die Konsistenz geprüft und
+    16 Befunde gemeldet. Die Jury hat 3 übernommen und 13 abgelehnt.
+  - Übernommen sind die Formatregel für DE-H1 (16:9 oder 21:9) und L05 (4:3 oder 3:2) und zwei Zusatzsätze:
+    Bei WEISS bleibt der Schatten unter F01 und F02, bei PERSON bleiben die Hände in R10, L29 und B03.
+  - Bei DE-H4 mobil beleuchtet das Statuslicht den Leser nicht mehr. Der Satz widersprach „Reader faces … stay blank
+    and dark“.
 
 ## Nach dem Lauf (CODE)
 

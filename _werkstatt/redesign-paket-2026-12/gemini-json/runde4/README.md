@@ -78,6 +78,13 @@ Geändert:
 - **Abgelehnt** unter anderem: der Nocken am Zylinderende (beim Doppelzylinder sitzt er in der Mitte), ein
   Kontaktschatten bei K17 (Stilbibel: Freisteller ohne Schatten) und Dateinamen im Protokoll (Claude in Chrome sieht
   die Downloadliste nicht).
+- **Schlussprüfung von Fassung 2:**
+  - Drei Prüfer haben die geänderten Prompts, einen Trockenlauf des Startblatts und die Konsistenz geprüft und
+    16 Befunde gemeldet. Die Jury hat 3 übernommen und 13 abgelehnt.
+  - Übernommen sind die Formatregel für DE-H1 (16:9 oder 21:9) und L05 (4:3 oder 3:2) und zwei Zusatzsätze:
+    Bei WEISS bleibt der Schatten unter F01 und F02, bei PERSON bleiben die Hände in R10, L29 und B03.
+  - Bei DE-H4 mobil beleuchtet das Statuslicht den Leser nicht mehr. Der Satz widersprach „Reader faces … stay blank
+    and dark“.
 
 ## Nach dem Lauf (CODE)
 

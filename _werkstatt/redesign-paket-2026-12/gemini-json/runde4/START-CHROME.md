@@ -64,7 +64,8 @@ Großansicht ohne Klick ins Bild (Tab zoomen ist erlaubt). Ein Bild besteht nur,
 3. **Mechanik stimmt:** Schlüssel mit Reide und gefrästem Bart (nur der Rohling in L06a und DE-02 darf glatt sein);
    nichts doppelt, verschmolzen oder schwebend (ein Freisteller ohne Schatten wie K17a schwebt nicht); die Anzahl
    stimmt.
-4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt.
+4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt. Beim Format gilt
+   die Spalte „Format“ oder das Seitenverhältnis am Ende des Prompts (DE-H1 also 16:9 oder 21:9, L05a 4:3 oder 3:2).
 5. **Wirkt echt:** Ein Foto sieht aus wie ein echtes Foto, nicht wie ein 3D-Render, ohne Wachs- oder Plastikglanz,
    ohne Studiolicht oder andere Lichttechnik im Bild (eine Leuchte, die die Zeile zeigen soll, wie in H01a-M und
    DE-H2-mobil, ist richtig). Eine Zeichnung sieht aus wie Tusche und Bleistift auf Papier. Bei **W** ist
@@ -90,6 +91,13 @@ Spalte „Korrektur“ der Zeile steht (Abschnitt 6):
 | RING | Schlüsselring steht aufrecht (A04) | Please edit this image: keep everything exactly as it is, but let the steel key ring lie flat on the paper in the same plane as the keys, not standing upright. |
 | AUFLAGE | ein Teil schwebt oder liegt unmöglich | Please edit this image: keep everything exactly as it is, but make sure nothing floats: every object rests on a surface or is mounted in a physically plausible way, with a matching contact shadow. |
 | DRUECKER | ein Drücker zeigt zur Mittelfuge (L24) | Please edit this image: keep everything exactly as it is, but mirror the lever handle of the right door leaf so that it points to the right, away from the central joint; each lever points toward the hinge side of its own leaf and neither crosses the joint. |
+
+Bei F01a und F02a gehört ein weicher Schatten direkt unter dem Fahrzeug zum Bild; er ist kein Boden. Dort hängst
+du an den WEISS-Satz, ebenfalls wörtlich, diesen Satz an:
+`Keep the soft shadow directly under the vehicle; everything else around the vehicle is pure white.`
+
+Bei R10a, L29a und B03a gehören die Hände zum Motiv. Dort hängst du an den PERSON-Satz, ebenfalls wörtlich, diesen
+Satz an: `Keep the hand or hands exactly as they are.`
 
 Kein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falscher Blickwinkel, falsche Anzahl, Marke
 erkennbar, mehrere Fehler zugleich oder ein Fehler, dessen Kürzel nicht in der Spalte „Korrektur“ der Zeile steht.
