@@ -186,3 +186,13 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe
     - Gegenprüfung durch zwei Prüfer: nichts widerlegt; Vercel ohne Laufzeitfehler
   - Offen: Alt-Texte von L03 und L50 genauer (Folgepaket), Freigaben des Inhabers (A-110, MA-68 Punkt 4, Wortlaut „Bestellung bald möglich“), MA-72 bis MA-74
   - Nächster Schritt: Rückmeldung des Nutzers; Push auf main nur auf neue Anweisung
+- 2026-12-07 17:12 · Sitzung 5e517e4d · BP-JSON-4 Runde 4 (A-113)
+  - Fertig:
+    - Lückenliste gegen Code und Register: 17 Platzhalter (Teil 1), 6 Mobil-Köpfe (Teil 2), 13 geplante Bilder ohne Bildstelle (Teil 3); E01 bis E08, K20 und K21 sowie H02 und H03 mobil bewusst nicht
+    - Paket gemini-json/runde4, Fassung 2: ein Startblatt für Claude in Chrome, 36 Einzeiler unter p/, ALLE-PROMPTS, reihe.json, README; Generator runde4_paket.py
+    - Fotosprache statt Reizwörtern: neue Felder für Kamera, Maße, Lichtwirkung, Oberflächen, Hände und Echtheit; Runde-3-Felder und Familienblöcke wörtlich
+    - Gegenprüfung durch sechs Prüfer und Jury: 30 Befunde, 14 angepasst übernommen, 5 eigene der Jury
+    - Schlussprüfung durch drei Prüfer und Jury: 16 Befunde, 3 übernommen
+    - Paket konsistent; Rohadressen 36 von 36 mit 200 und inhaltsgleich
+  - Offen: Lauf des Nutzers mit Claude in Chrome und fünf Konten; danach Einlesen durch CODE; MA-72, MA-73, MA-74, bindende Bildwahl des Inhabers
+  - Nächster Schritt: Startblatt und ZIP beim Nutzer; nach dem Lauf das ZIP der Downloads an CODE (nie über GitHub)

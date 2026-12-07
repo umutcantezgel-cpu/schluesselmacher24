@@ -1073,3 +1073,66 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - L03: Der Alt-Text sagt „Wandregal“; das Bild zeigt eher ein Fächerregal auf einer Theke.
     - Beide Alt-Texte können im Folgepaket genauer werden.
   - Die Prüfregel „entfernte Bilder“ aus MA-71 entfällt mit dieser Entscheidung.
+
+## A-113 · Runde 4: einfache, fotorealistisch geschärfte Prompt-Reihe für alle fehlenden Bilder (2026-12-07 15:41, Nutzer)
+- Der Nutzer schrieb am 07.12. um 15:41: Er will eine Reihe von JSON-Prompts, die „hyperrealistisch“ sind und „sämtliche fehlenden Bilder“ erzeugen, „und weiter nichts“. Claude in Chrome soll damit durchgängig mit den Gemini-Konten arbeiten. Die Bilder kommen auf die Seite, die später online geht und zahlende Kunden gewinnen soll.
+- Paket `gemini-json/runde4/` (BP-JSON-4), gebaut von `werkzeuge/runde4_paket.py`, Fassung 2:
+  - `START-CHROME.md`: ein einziger Text für Claude in Chrome. Er enthält Konten, Ablauf je Zeile, Prüfen, Korrektursätze, Protokoll und die Liste mit 36 Zeilen.
+  - `p/<ID>.txt`: je Zeile ein Einzeiler. Chrome öffnet ihn über die Rohadresse des Arbeitsbranchs und fügt ihn über die Zwischenablage ein.
+  - Dazu `ALLE-PROMPTS.md`, `reihe.json` (Zieldatei, Alt-Text, Bildstelle, erlaubte Korrekturen) und `README.md`.
+  - Einfacher als Runde 3 (A-109): nur der Browser, kein Laufwerkzeug, keine CSV, je Bildstelle ein Auftrag. Zugeordnet wird über Reihenfolge, Uhrzeit und Sichtmerkmale der Downloads wie in Betriebsart B. Die Bilder kommen als ZIP über den Eingang zu CODE, nie über GitHub (MA-74, G13).
+- Auswahl, gegen Code und Register geprüft:
+  - Teil 1, 17 Pflichtzeilen: alle Bild-IDs, für die live ein Platzhalter steht und die erzeugt werden dürfen. Das sind DE-H1, A04, F01, F02, K17, L08, L06, L52, L05, R10, L29, L24, L32, L36, R03, R05 und R07.
+  - Teil 2, 6 Zeilen: Mobil-Köpfe 9:16 für H01 und DE-H1 bis DE-H5. Der Code zeigt sie unter 768 px (`HeroBild` mit `mobil`), und das Einlesewerkzeug kennt die Endung `-mobil`.
+  - Teil 3, 13 Zeilen: geplante Bilder ohne Bildstelle, nämlich B03, L20, L27, DE-01 bis DE-08, DE-10 und DE-T1.
+  - Nicht dabei sind:
+    - E01 bis E08: Das sind echte Fotos des Inhabers, auch für die Platzhalter E03 und E04 (MA-72).
+    - K20 und K21: live, Entscheidung bei MA-73.
+    - H02 und H03 mobil: ohne Bildstelle.
+    - Die Varianten b und c der Runde 3. Für Teil 1 gibt es stattdessen am Ende eine Zugabe: ein Zweitbild zur Auswahl.
+- Echt wirkende Bilder ohne Reizwörter:
+  - Grundlage sind die gehärteten Aufträge der Runde 3 (Fassung 2). Ihre Felder und die Familienblöcke der Stilbibel bleiben wörtlich.
+  - Neu sind diese Felder:
+    - `photography`: Kamera, Brennweite, Blende, ISO, Standpunkt, Fokus;
+    - `true_scale`: echte Maße;
+    - `light_behaviour`: wie das Licht der Familie wirkt;
+    - `surface_detail`: Materialien;
+    - `hands_detail`: nur bei L29, R10 und B03;
+    - `authenticity`: Echtheit je Familie;
+    - bei Zeichnungen `drawing_precision`.
+  - Wörter wie „hyperrealistic“, „8K“ oder „masterpiece“ fehlen bewusst, weil sie in einen überzeichneten Render-Look treiben. Lichttechnik wird nie benannt, weil sie sonst im Bild erscheint (Ausschussgrund KL-6 der Runde 3). Der Generator lehnt beides in den neuen Feldern ab.
+  - Zeichnungen bleiben Zeichnungen: A04 steht neben den gezeichneten Aufgaben-Kacheln, DE-01 bis DE-08 und DE-10 gehören zur Familie von DE-09.
+  - Abweichung von Dokument 13, Abschnitt 3.1: Bei L05 ersetzt eine Draufsicht-Zeile die Kamerazeile der Familie, weil deren weicher Hintergrund der Draufsicht widersprach.
+- Gegenprüfung wie in A-109 (Ultracode). Die Agenten laufen mit ausdrücklichem Modell: Haiku für die Prüfer, Opus für die Jury.
+  - Fassung 1 (0f757dc): Sechs Prüfer haben 30 Befunde gemeldet, zu Szenen, Köpfen, Freistellern und Zeichnungen, Startblatt und Vollständigkeit. Die Jury hat 14 angepasst übernommen, 16 abgelehnt und 5 eigene ergänzt.
+  - Daraus entstand Fassung 2 (36e2929). Geändert sind 13 Prompt-Dateien, und zwar nur in den neuen Feldern; die Runde-3-Felder sind laut Feldvergleich unverändert.
+    - Schärfe passend zur Optik bei L08, L52 und R10. Bei R10 steht die Kamera so, dass der Schlüssel unter dem Handy sichtbar bleibt.
+    - Köpfe: Der Lichtsatz verweist nicht mehr auf eine Lampe „in der Szene“. DE-H1 bekommt in beiden Fassungen eine Lichtquelle rechts außerhalb des Bildes, DE-H4 mobil nur das Statuslicht.
+    - Die Zeichnungen DE-06, DE-08 und A04 sind genauer beschrieben.
+    - Startblatt:
+      - Einfügen über die Zwischenablage, Prüfung der Kontonummer, „Lite“ wie ein Limit.
+      - Obergrenze für technische Fehler, Zugabe als eigener Durchgang.
+      - Ausnahmen für Rohlinge, Freisteller und gewollte Leuchten.
+    - Vom Orchestrator:
+      - Die Spalte „Korrektur“ je Zeile wie in Runde 3. So bekommt der Rohling in L06 nie den Fräs-Satz und K17 nie einen Schatten.
+      - In der Prüfspalte von R10 steht „Schlüssel auf dem Papier sichtbar“.
+  - Abgelehnt unter anderem:
+    - der Nocken am Zylinderende (beim Doppelzylinder sitzt er in der Mitte);
+    - ein Kontaktschatten bei K17 (Freisteller ohne Schatten);
+    - Dateinamen im Protokoll (Claude in Chrome sieht die Downloadliste nicht).
+
+    Widerlegt ist auch der Befund zum Alt-Text von DE-T1: Das Einlesewerkzeug setzt für „leer“ ein leeres `alt`.
+  - Schlussprüfung von Fassung 2 (6cf22bf):
+    - Drei Prüfer haben 16 Befunde gemeldet: zu den geänderten Prompts, zu einem Trockenlauf des Startblatts in 15 Fällen und zur Konsistenz. Die Jury hat 3 übernommen und 13 abgelehnt.
+    - Übernommen:
+      - eine Formatregel für DE-H1 (16:9 oder 21:9) und L05 (4:3 oder 3:2);
+      - zwei Zusatzsätze: Bei WEISS bleibt der Schatten unter F01 und F02, bei PERSON bleiben die Hände in R10, L29 und B03.
+    - Vom Orchestrator: Bei DE-H4 mobil beleuchtet das Statuslicht den Leser nicht mehr. Der Satz widersprach dem Runde-3-Satz „Reader faces … stay blank and dark“. Die Jury hatte den Befund als wirkungslos abgelehnt; die Änderung beseitigt den wörtlichen Widerspruch ohne neues Risiko.
+    - Nachgerechnet und abgelehnt unter anderem: f/11 bei L08 und L52 (der Hintergrund bleibt sichtbar weich, die Bärte bleiben scharf) und das Licht bei DE-H1 (die Quelle rechts außerhalb hält die linke Textfläche dunkel).
+  - Paketprüfung: Alle 36 Zeilen sind konsistent. Prompt-Dateien, `reihe.json` und `ALLE-PROMPTS.md` sind zeichengleich, die Tabelle entspricht `reihe.json`, die Prompts sind ASCII und gültiges JSON.
+  - Rohadressen: Alle 36 Prompt-Dateien antworten über raw.githubusercontent.com mit 200 und sind inhaltsgleich mit dem Paket (17:10, höchstens ein Abruf je Sekunde).
+- Unverändert: Code, Inhalte, Bilder, Register und Konfiguration. Kein Livegang (G3); main ist weiter die Produktion 56a7954.
+- Offen:
+  - Der Lauf selbst: Der Nutzer fügt `START-CHROME.md` in Claude in Chrome ein.
+  - Danach CODE: Zuordnung der Downloads, eigene Prüfung, Einlesen mit `bilder-einlesen.mjs`, Register und Bildstellen. Ein Bild geht erst nach dieser Prüfung live.
+  - MA-72, MA-73 und die bindende Bildwahl des Inhabers (A-094).
