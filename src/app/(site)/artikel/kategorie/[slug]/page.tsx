@@ -61,7 +61,12 @@ async function laden(slug: string) {
   const artikel = sortiereArtikel(artikelDerKategorie(kategorien, alle, kategorie.id, false));
   const unter = artikelUnterkategorien(kategorien, kategorie.id, alle);
   const kette = kategorieKette(kategorien, kategorie.id);
-  return { kategorie, artikel, unter, kette, ersteId: erste?.id };
+  // Zahl der Artikel der übergeordneten Liste, aus denselben Daten und mit derselben Regel wie dort (E2-07).
+  const eltern = kette.length > 1 ? kette[kette.length - 2] : undefined;
+  const elternAnzahl = eltern
+    ? artikelDerKategorie(kategorien, alle, eltern.id, eltern.id === erste?.id).length
+    : undefined;
+  return { kategorie, artikel, unter, kette, ersteId: erste?.id, elternAnzahl };
 }
 
 export async function generateMetadata(props: ArtikelKategorieProps): Promise<Metadata> {
@@ -83,7 +88,7 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
   const { slug } = await props.params;
   const [geladen, settings] = await Promise.all([laden(slug), getSettings()]);
   if (!geladen) notFound();
-  const { kategorie, artikel, unter, kette, ersteId } = geladen;
+  const { kategorie, artikel, unter, kette, ersteId, elternAnzahl } = geladen;
 
   const pfad = artikelListePfad(kategorie, ersteId);
   const crumbs = [
@@ -97,7 +102,7 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
   // Übergeordnete Liste für den Rückweg, wenn es eine gibt; sonst die Übersicht des Shops.
   const eltern = kette.length > 1 ? kette[kette.length - 2] : undefined;
   const weiter = [
-    ...(eltern ? [{ href: artikelListePfad(eltern, ersteId), label: `Zurück zu ${eltern.name}` }] : []),
+    ...(eltern ? [{ href: artikelListePfad(eltern, ersteId), label: `Zurück zu ${eltern.name}`, anzahl: elternAnzahl }] : []),
     { href: '/shop', label: 'Alle Shop-Kategorien' },
   ];
 

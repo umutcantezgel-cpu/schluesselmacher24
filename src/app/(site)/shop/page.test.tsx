@@ -23,6 +23,8 @@ vi.mock('@/lib/data', async () => {
     getCollection: async () => [],
     getRubrik: async (id: string) => defaults.rubriken().find((r) => r.id === id) ?? null,
     getSettings: async () => defaults.settings(),
+    getBksPz88: async () => defaults.bksPz88(),
+    getAbusMagtec: async () => defaults.abusMagtec(),
   };
 });
 

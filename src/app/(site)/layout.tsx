@@ -11,10 +11,10 @@ import { EinwilligungHinweis } from '@/components/statistik/einwilligung-hinweis
 import { GoogleAnalytics } from '@/components/statistik/google-analytics';
 import { JsonLd, localBusinessSchema } from '@/components/seo/json-ld';
 import { WarenkorbSchublade } from '@/components/warenkorb/warenkorb-schublade';
-import { getRubriken, getSettings } from '@/lib/data';
+import { getCodeLines, getCollection, getKategorien, getRubriken, getSettings, getShopKategorien } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
-import { navigationsGruppen } from '@/lib/navigation';
+import { navigationsGruppen, shopMenue, SHOP_HREF, type ShopMenue } from '@/lib/navigation';
 import { kontakt } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
 import { getSiteUrl } from '@/lib/site-url';
@@ -23,6 +23,7 @@ import { googleVerifizierung, indexierungErlaubt } from '@/lib/umgebung';
 import { FARBVARIANTE } from '@/lib/visual/area-theme';
 import { MotionProvider } from '@/components/visual/motion/motion-provider';
 import { ScrollHud } from '@/components/visual/motion/scroll-hud';
+import { anzahlJeKategorie, istTeileliste, kategorieWeg } from './shop/kategorie-weg';
 
 import './globals.css';
 
@@ -69,15 +70,55 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 };
 
+/**
+ * Block „Shop“ im Menü (A-110): dieselben sichtbaren Hauptkategorien und Zahlen wie /shop, je mit ihrem Weg.
+ * Ist die Datenbank kurz nicht erreichbar, entfällt der Block, statt die Seite zu brechen.
+ */
+async function ladeShopMenue(): Promise<ShopMenue | null> {
+  try {
+    const [sichtbar, alle, lines, artikel] = await Promise.all([
+      getShopKategorien(),
+      getKategorien(),
+      getCodeLines(),
+      getCollection('standardArticles'),
+    ]);
+    const haupt = sichtbar.filter((k) => !k.eltern);
+    const anzahlen = anzahlJeKategorie(alle, haupt, { codeprodukte: lines, artikel });
+    const ersteArtikelId = haupt.find((k) => k.art === 'artikel')?.id;
+    return shopMenue(
+      haupt.map((kategorie) => {
+        const anzahl = anzahlen.get(kategorie.id) ?? 0;
+        const weg = kategorieWeg(kategorie, anzahl, kategorie.id === ersteArtikelId);
+        // Eine Zahl gibt es nur, wo Produkte gezählt werden: Codeprodukte, Artikel und die Liste der Gehäuse
+        // und Ersatzteile. Konfigurator und übrige Anfragen zeigen keine „(0)“ (A-110, R4).
+        const zaehltProdukte =
+          kategorie.art === 'codeprodukte' ||
+          kategorie.art === 'artikel' ||
+          (kategorie.art === 'anfrage' && istTeileliste(kategorie.ziel));
+        return {
+          key: kategorie.id,
+          label: kategorie.name,
+          href: weg.href || `${SHOP_HREF}#${kategorie.slug}`,
+          anzahl: zaehltProdukte ? anzahl : null,
+        };
+      }),
+    );
+  } catch (error: unknown) {
+    console.error('[kopf] Shop-Menü nicht geladen, Block entfällt', error);
+    return null;
+  }
+}
+
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // Navigation aus den Rubriken (G-08, G-11). Ist die Datenbank kurz nicht erreichbar, gelten die
   // Standardwerte wie im Fuß, statt die Seite zu brechen.
-  const [rubriken, settings] = await Promise.all([
+  const [rubriken, settings, shop] = await Promise.all([
     getRubriken().catch((error: unknown) => {
       console.error('[kopf] Rubriken nicht geladen, Standardwerte verwendet', error);
       return defaults.rubriken();
     }),
     getSettings().catch(() => defaults.settings()),
+    ladeShopMenue(),
   ]);
   const gruppen = navigationsGruppen(rubriken);
   const nummer = kontakt(settings.company).telefon;
@@ -112,7 +153,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <MotionProvider>
           {/* Erreichbarkeit über dem Kopf (Dokument 07, Abschnitt 1); der Kopf steht im Fluss, `main` braucht keinen Abstand. */}
           <Topbar kernaussage={kernaussage} zeilen={zeilen} telefon={telefon} />
-          <SiteHeader gruppen={gruppen} telefon={telefon} erreichbarkeit={{ kernaussage, zeilen }} />
+          <SiteHeader gruppen={gruppen} telefon={telefon} erreichbarkeit={{ kernaussage, zeilen }} shop={shop} />
 
           <main id="inhalt" className="flex-1">
             {children}

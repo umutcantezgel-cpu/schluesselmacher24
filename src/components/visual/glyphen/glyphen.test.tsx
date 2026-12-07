@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import type { IconProps } from '../icons/icon-base';
+import { GlyphSortiment } from './sortiment';
 
 /**
  * Vertrag der UI-Glyphen (KERN K-008). Die Glyphen werden selbst gefunden:
@@ -129,5 +130,16 @@ describe.each(glyphen)('Glyph %s', (datei, Glyph) => {
         for (const zahl of punkte) expect(imRaster(zahl), `${befehl}${werte}`).toBe(true);
       }
     }
+  });
+});
+
+describe('UI-Glyph Sortiment (A-110, Shop im Kopf)', () => {
+  it('zeigt ein Regal mit vier Fächern: Rahmen und zwei Trennungen, ohne Füllung', () => {
+    const html = renderToStaticMarkup(<GlyphSortiment />);
+    expect(html.match(/<path /g)).toHaveLength(3);
+    expect(html).toContain('d="M7 7H41V41H7Z"');
+    expect(html).toContain('d="M24 7V41"');
+    expect(html).toContain('d="M7 24H41"');
+    expect(html).not.toMatch(/class="[^"]*fill-/);
   });
 });

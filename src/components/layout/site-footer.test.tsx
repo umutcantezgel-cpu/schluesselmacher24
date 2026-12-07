@@ -111,6 +111,14 @@ describe('SiteFooter', () => {
     }
   });
 
+  it('führt /shop in den Leistungen nur einmal, auch wenn eine Rubrik dorthin zeigt (A-110)', async () => {
+    zustand.fehler = false;
+    const html = renderToStaticMarkup(await SiteFooter());
+    const spalte = /<nav aria-label="Leistungen"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
+    expect(spalte).not.toBe('');
+    expect(spalte.match(/href="\/shop"/g) ?? []).toHaveLength(1);
+  });
+
   it('trägt Service und Termin, seit der Verweis unter „Mehr“ fehlt (FA-QA-04A)', async () => {
     zustand.fehler = false;
     const html = renderToStaticMarkup(await SiteFooter());

@@ -1,4 +1,5 @@
 import type { ShopKategorie, StandardArticle } from '@/lib/types';
+import { formatNumber } from '@/lib/format';
 import type { NavLink } from '@/lib/navigation';
 import { kategorieBildId } from '@/lib/shop/kategorie-bild';
 import { hatVarianten, variantenOhneBild } from '@/lib/varianten';
@@ -26,6 +27,8 @@ export function zuListenArtikel(a: StandardArticle): ListenArtikel {
     image: a.image,
     tags: a.tags,
     example: a.example,
+    shippingClass: a.shippingClass,
+    ...(a.fahrzeugteil ? { istFahrzeugteil: true } : {}),
     ...(a.availability ? { availability: a.availability } : {}),
     deliveryTime: a.deliveryTime,
     // Varianten (B28-SHOP-01) nur mit dem, was Preis und Verfügbarkeit der Karte brauchen.
@@ -111,14 +114,18 @@ export function ArtikelLeer({ anfrage, titelId }: { anfrage: string; titelId?: s
   );
 }
 
-/** Weiterführende Ziele am Seitenende als Textlinks mit Pfeil (Dokument 10, Abschnitt 4.1, Punkt 8); ohne Nummern und Icons. */
-export function WeiterLinks({ links }: { links: NavLink[] }) {
+/**
+ * Weiterführende Ziele am Seitenende als Textlinks mit Pfeil (Dokument 10, Abschnitt 4.1, Punkt 8); ohne Nummern und
+ * Icons. Ist die Zahl der Artikel des Ziels aus denselben Daten bekannt, steht sie in Klammern (A-110, Plan E2-07).
+ */
+export function WeiterLinks({ links }: { links: Array<NavLink & { anzahl?: number }> }) {
   return (
     <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">
       {links.map((link) => (
         <li key={link.href}>
           <PfeilLink href={link.href} variante="sektion" className="text-lead">
             {link.label}
+            {link.anzahl !== undefined ? <span className="tabular-nums"> ({formatNumber(link.anzahl)})</span> : null}
           </PfeilLink>
           {link.description && <p className="mt-1 max-w-measure text-body text-foreground-muted">{link.description}</p>}
         </li>

@@ -29,6 +29,7 @@ export function kiSatzNoetig(register: Readonly<Record<string, unknown>> = BILDR
  * gibt (noindex, Erg. Leitfaden §4).
  */
 const FOOTER_SHOP: NavLink[] = [{ href: '/shop', label: 'Alle Shop-Kategorien' }];
+// Führt schon eine Rubrik (etwa „Onlineshop“) auf /shop, entfällt der zweite Verweis: ein Ziel nur einmal (A-110).
 
 /** Für Fachbetriebe (Erg. Leitfaden §7) — im Anschluss an die Service-Links. */
 const FOOTER_PARTNER: NavLink[] = [
@@ -171,7 +172,7 @@ export async function SiteFooter() {
 
           <FussSpalte titel="Leistungen" nav="Leistungen">
             <ul>
-              {[...leistungen, ...FOOTER_SHOP].map((link) => (
+              {[...leistungen, ...FOOTER_SHOP.filter((shop) => !leistungen.some((l) => l.href === shop.href))].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkKlasse}>
                     {link.label}

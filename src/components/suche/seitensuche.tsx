@@ -1,15 +1,29 @@
 'use client';
 
-import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
+import Image from 'next/image';
+import { useEffect, useId, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 
+import { GlyphDokument } from '@/components/visual/glyphen/dokument';
+import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
+import { GlyphHilfe } from '@/components/visual/glyphen/hilfe';
+import { GlyphPaket } from '@/components/visual/glyphen/paket';
+import { GlyphSchluessel } from '@/components/visual/glyphen/schluessel';
+import { GlyphSortiment } from '@/components/visual/glyphen/sortiment';
 import { GlyphSuche } from '@/components/visual/glyphen/suche';
+import { GlyphUhr } from '@/components/visual/glyphen/uhr';
+import { GlyphVerbot } from '@/components/visual/glyphen/verbot';
+import { GlyphWerkzeug } from '@/components/visual/glyphen/werkzeug';
 import { motionStyle } from '@/components/visual/motion/motion-style';
+import { VERFUEGBARKEIT_LABEL } from '@/lib/data/shop';
 import { cn } from '@/lib/cn';
-import type { SucheEintrag, SucheGruppe } from '@/lib/suche';
+import type { SucheEintrag, SucheGruppe, SucheTyp } from '@/lib/suche';
+import type { Verfuegbarkeit } from '@/lib/types';
 
 /**
- * Seitensuche mit Vorschlägen (Paket S1, Fusionslauf F2). Ohne JavaScript ist es ein Formular an `/suche`.
- * Mit JavaScript: Vorschläge ab zwei Zeichen (120 ms Verzögerung), Combobox nach WAI-ARIA 1.2.
+ * Seitensuche mit Vorschlägen (Paket S1, Fusionslauf F2; Paket P8, A-110). Ohne JavaScript ist es ein Formular an
+ * `/suche`. Mit JavaScript: Vorschläge ab zwei Zeichen (120 ms Verzögerung), Combobox nach WAI-ARIA 1.2.
+ * Jeder Vorschlag hat eine Miniatur (echtes Foto oder Glyphe je Typ), den Titel mit markiertem Treffer, das Typ-Label
+ * und bei Artikeln das Verfügbarkeitswort. Preise stehen nie in den Vorschlägen (R9).
  * Varianten: `kopf` (Desktop im Kopf), `mobil` (Suchzeile unter dem mobilen Kopf), `menue` (oben im Menü).
  */
 export interface SeitensucheProps {
@@ -18,6 +32,24 @@ export interface SeitensucheProps {
 }
 
 type SucheModul = typeof import('@/lib/suche');
+
+type GlyphenBauteil = typeof GlyphSchluessel;
+
+/** Glyphe je Typ, wenn kein Foto vorliegt (A-110, P8). */
+const TYP_GLYPHE: Record<SucheTyp, GlyphenBauteil> = {
+  Artikel: GlyphPaket,
+  'Schlüssel nach Code': GlyphSchluessel,
+  Kategorie: GlyphSortiment,
+  Leistung: GlyphWerkzeug,
+  Ratgeber: GlyphDokument,
+};
+
+/** Glyphe je Verfügbarkeit: Das Wort steht immer dabei, Farbe trägt nie allein (A-110, P8). */
+const VERFUEGBAR_GLYPHE: Record<Verfuegbarkeit, GlyphenBauteil> = {
+  lieferbar: GlyphHakenKreis,
+  'auf-anfrage': GlyphUhr,
+  'nicht-lieferbar': GlyphVerbot,
+};
 
 /** Nächster markierter Vorschlag nach Pfeiltaste; `-1` ist keiner. Ohne Vorschläge bleibt es bei `-1`. */
 export function naechsterAktiv(aktiv: number, anzahl: number, taste: string): number {
@@ -40,6 +72,75 @@ export function statusMeldung(offen: boolean, bereit: boolean, anzahl: number, e
   if (anzahl === 1) return '1 Vorschlag';
   if (anzahl > 1) return `${anzahl} Vorschläge`;
   return `Keine Vorschläge für „${eingabe.trim()}“. Drücken Sie Enter für alle Ergebnisse oder rufen Sie uns an.`;
+}
+
+export interface VorschlagInhaltProps {
+  treffer: SucheEintrag;
+  /** Titel in Abschnitten; die Treffer der Eingabe sind markiert (`markiere`). */
+  teile: Array<{ text: string; treffer: boolean }>;
+}
+
+/**
+ * Inhalt einer Vorschlagszeile (A-110, P8): Miniatur 40 × 40 px, Titel mit fett markiertem Treffer, darunter klein
+ * Typ-Label, Hinweis und bei Artikeln das Verfügbarkeitswort mit Glyphe. Keine Preise.
+ */
+export function VorschlagInhalt({ treffer, teile }: VorschlagInhaltProps) {
+  const Glyphe = (treffer.typ && TYP_GLYPHE[treffer.typ]) || GlyphHilfe;
+  const VerfGlyphe = treffer.verfuegbarkeit ? VERFUEGBAR_GLYPHE[treffer.verfuegbarkeit] : undefined;
+
+  const angaben: ReactNode[] = [];
+  if (treffer.typ) angaben.push(<span key="typ">{treffer.typ}</span>);
+  if (treffer.hinweis) angaben.push(<span key="hinweis">{treffer.hinweis}</span>);
+  if (treffer.verfuegbarkeit && VerfGlyphe) {
+    angaben.push(
+      <span key="verfuegbarkeit" className="inline-flex items-center gap-1">
+        <VerfGlyphe size={14} aria-hidden="true" className="shrink-0" />
+        {VERFUEGBARKEIT_LABEL[treffer.verfuegbarkeit]}
+      </span>,
+    );
+  }
+
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-knopf bg-surface-muted text-foreground-muted"
+      >
+        {treffer.bildUrl ? (
+          <Image src={treffer.bildUrl} alt="" width={40} height={40} sizes="40px" className="size-10 object-cover" />
+        ) : (
+          <Glyphe size={24} />
+        )}
+      </span>
+      <span className="min-w-0">
+        <span className="block text-body text-foreground">
+          {teile.map((teil, k) =>
+            teil.treffer ? (
+              <strong key={k} className="font-bold">
+                {teil.text}
+              </strong>
+            ) : (
+              <span key={k}>{teil.text}</span>
+            ),
+          )}
+        </span>
+        {angaben.length > 0 && (
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-caption text-foreground-muted">
+            {angaben.map((angabe, k) => (
+              <span key={k} className="inline-flex items-center gap-2">
+                {k > 0 && (
+                  <span aria-hidden="true" className="text-foreground-subtle">
+                    ·
+                  </span>
+                )}
+                {angabe}
+              </span>
+            ))}
+          </span>
+        )}
+      </span>
+    </>
+  );
 }
 
 export function Seitensuche({ variante, className }: SeitensucheProps) {
@@ -150,7 +251,7 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        placeholder="Wonach suchen Sie? Zum Beispiel Autoschlüssel oder Zylinder"
+        placeholder="Produkt, Schlüsselcode oder Leistung suchen"
         className={cn(
           'w-full rounded-feld border border-input bg-surface text-foreground placeholder:text-foreground-subtle zeiger:hover:border-foreground-muted focus-visible:border-ring',
           'transition-[border-color,box-shadow] duration-quick ease-standard',
@@ -200,21 +301,11 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
                     href={treffer.href}
                     style={motionStyle(Math.min(i, 10) * 0.025, 0.24)}
                     className={cn(
-                      'sm24-option-ein mx-1 flex min-h-12 items-center rounded-knopf px-3 py-2 text-body text-foreground no-underline',
+                      'sm24-option-ein mx-1 flex min-h-12 items-center gap-3 rounded-knopf px-3 py-2 text-foreground no-underline',
                       istAktiv ? 'bg-surface-muted' : 'zeiger:hover:bg-surface-muted',
                     )}
                   >
-                    <span>
-                      {segmente(treffer.titel).map((teil, k) =>
-                        teil.treffer ? (
-                          <strong key={k} className="font-bold">
-                            {teil.text}
-                          </strong>
-                        ) : (
-                          <span key={k}>{teil.text}</span>
-                        ),
-                      )}
-                    </span>
+                    <VorschlagInhalt treffer={treffer} teile={segmente(treffer.titel)} />
                   </a>
                 );
               })}

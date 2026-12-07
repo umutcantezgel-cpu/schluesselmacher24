@@ -43,6 +43,8 @@ import { SchluesselGrafik } from '@/components/visual/generators/schluessel';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
+import { PositionsBild } from '@/components/warenkorb/positions-bild';
+import { eigeneBildUrl } from '@/components/shop/in-den-warenkorb';
 import { mitFoto, type Bildstellenfotos, fotoDerStelle } from '@/components/ui/bildstelle';
 
 export interface WarenkorbAnsichtProps {
@@ -284,7 +286,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
         <ul className="border-t border-border">
           {positionen.map((position) =>
             position.art === 'code' ? (
-              <li key={position.item.uid} className="border-b border-border py-6">
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <div className="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:gap-x-4">
                   <div className="flex gap-4 sm:contents">
                     {/* Schlüsselprofil des Codes auf Sunken-Fläche; mobil 64 px breit links vom Titel. */}
@@ -416,11 +418,11 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                 </div>
               </li>
             ) : position.art === 'system' ? (
-              <li key={position.item.uid} className="border-b border-border py-6">
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={() => entfernen(position.item.uid)} />
               </li>
             ) : position.art === 'standard' ? (
-              <li key={position.item.uid} className="border-b border-border py-6">
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <StandardPositionKarte
                   position={position}
                   onQty={(wert) => {
@@ -431,7 +433,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                 />
               </li>
             ) : (
-              <li key={position.item.uid} className="border-b border-border py-6">
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
                   <div className="hidden sm:col-span-2 sm:block">
                     {/* Ohne Echtfoto das Symbolbild K07 mit der Zeile „Symbolbild“: der Warenkorb ist ein Kaufweg (Dokument 10, F-10-2). */}
@@ -813,10 +815,17 @@ function StandardPositionKarte({
   const daten = article ? standardPreisdaten(article, item.variantId) : null;
   const bild = variante?.bild ? { motif: variante.bild.alt || article!.name, ratio: '1/1' as const, bild: variante.bild } : article?.image;
   const merkmale = article && variante ? varianteMerkmalText(article.merkmale, variante) : '';
+  // Gespeichertes Produktfoto der Position (A-110, Plan E1-08): gleich groß wie in der Schublade. Ein eigenes
+  // Foto der gewählten Ausführung bleibt bei seinem großen Rahmen.
+  const eigenesBild = eigeneBildUrl(item.bildUrl);
   return (
     <div className="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:gap-x-4">
       <div className="flex gap-4 sm:contents">
-        {bild && (
+        {eigenesBild && !variante?.bild ? (
+          <div className="shrink-0 self-start sm:col-span-2">
+            <PositionsBild item={item} />
+          </div>
+        ) : bild && (
           <div className="hidden sm:col-span-2 sm:block">
             <Bildrahmen foto={bild ? fotoDerStelle(bild) : undefined} ratio="1/1" einpassen="contain" sizes={VORSCHAU_GROESSE} className="bg-surface" />
           </div>

@@ -15,6 +15,7 @@ import {
 import { getBauformen, getCollection, getFahrzeugkatalog, getKategorien, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { formatCents } from '@/lib/format';
+import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import type { MediaImage, StandardArticle } from '@/lib/types';
 import { cn } from '@/lib/cn';
@@ -23,6 +24,8 @@ import { Badge } from '@/components/ui/badge';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
+import { EigenschaftenTabelle } from '@/components/shop/eigenschaften-tabelle';
+import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -171,6 +174,8 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
   // Verfügbarkeit und Lieferzeit direkt unter dem Kaufknopf; mit Varianten nennt die Kaufbox die gewählte Ausführung.
   const lieferzeit = bestellbar && article.deliveryTime.trim() ? article.deliveryTime : undefined;
   const hauptFoto = article.image.bild?.url ? article.image.bild : undefined;
+  // Zahlarten wie in Warenkorb und Kasse aus derselben Quelle; ohne Online-Zahlung bleibt die Zeile leer (A-110, E1-14).
+  const zahlarten = onlineZahlarten();
 
   return (
     <>
@@ -258,10 +263,32 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                         : {}),
                     }}
                     weiterePfad={uebersicht.href}
+                    bildUrl={hauptFoto?.url}
                     nachKnopf={
-                      mitVarianten ? undefined : (
-                        <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className="mt-3 justify-center" />
-                      )
+                      <>
+                        {!mitVarianten && <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} />}
+                        <ZahlartenZeile zahlarten={zahlarten} />
+                        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-small">
+                          <li>
+                            <Link
+                              href="/rechtliches/versand-und-zahlung"
+                              prefetch={false}
+                              className="inline-flex min-h-11 items-center font-semibold text-accent underline decoration-1 underline-offset-[3px] hover:decoration-2"
+                            >
+                              Versand und Zahlung
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/rechtliches/widerruf"
+                              prefetch={false}
+                              className="inline-flex min-h-11 items-center font-semibold text-accent underline decoration-1 underline-offset-[3px] hover:decoration-2"
+                            >
+                              Widerrufsrecht
+                            </Link>
+                          </li>
+                        </ul>
+                      </>
                     }
                   />
                 ) : (
@@ -310,22 +337,11 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
               <section aria-labelledby="eigenschaften-titel">
                 <SectionHeading id="eigenschaften-titel" title="Eigenschaften" className="mb-4" />
                 {/* Zwei Spalten: Begriff und Wert, Zahlen mit Tabellenziffern (Abschnitt 5.3). */}
-                <table className="w-full border-collapse">
-                  <caption className="sr-only">Eigenschaften von {article.name}</caption>
-                  <tbody>
-                    {eigenschaften.map((eintrag, index) => (
-                      <tr key={`${index}-${eintrag.name}`} className="border-b border-border first:border-t">
-                        <th
-                          scope="row"
-                          className="w-2/5 py-3 pr-4 text-left align-top text-small font-semibold text-foreground"
-                        >
-                          {eintrag.name}
-                        </th>
-                        <td className="py-3 align-top text-body tabular-nums text-foreground">{eintrag.value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <EigenschaftenTabelle
+                  titel={`Eigenschaften von ${article.name}`}
+                  titelVerborgen
+                  zeilen={eigenschaften.map((eintrag) => ({ name: eintrag.name, wert: eintrag.value }))}
+                />
               </section>
             )}
 

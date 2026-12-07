@@ -17,3 +17,11 @@ export const useWarenkorbSchublade = create<SchubladeState>((set) => ({
   oeffnen: () => set({ offen: true }),
   schliessen: () => set({ offen: false }),
 }));
+
+/**
+ * Positionen, die seit dem letzten Stand neu im Warenkorb liegen (A-110, Plan E1-08). Die Schublade merkt
+ * sich die bekannten Kennungen und zeigt nur die neuen mit „Neu“. Der Warenkorb selbst bleibt unverändert.
+ */
+export function neuePositionen(bekannt: ReadonlySet<string>, positionen: readonly { uid: string }[]): string[] {
+  return positionen.filter((position) => !bekannt.has(position.uid)).map((position) => position.uid);
+}

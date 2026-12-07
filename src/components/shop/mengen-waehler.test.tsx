@@ -108,3 +108,20 @@ describe('MengenWaehler (Bedienung)', () => {
     expect(aenderung).not.toHaveBeenCalled();
   });
 });
+
+describe('MengenWaehler (Beschriftung, A-110)', () => {
+  it('nennt das Zahlfeld „Menge“, wenn keine Bezeichnung gegeben ist', () => {
+    const html = renderToStaticMarkup(<MengenWaehler wert={1} beiAenderung={() => {}} />);
+    expect(html).toContain('aria-label="Menge"');
+  });
+
+  it('gibt dem Zahlfeld die übergebene Bezeichnung und verknüpft den Hinweis', () => {
+    const html = renderToStaticMarkup(
+      <MengenWaehler wert={1} beiAenderung={() => {}} bezeichnung="Stückzahl" beschreibtVon="hinweis-1" id="feld-1" />,
+    );
+    const feld = html.match(/<input[^>]*>/)?.[0] ?? '';
+    expect(feld).toContain('aria-label="Stückzahl"');
+    expect(feld).toContain('aria-describedby="hinweis-1"');
+    expect(feld).toContain('id="feld-1"');
+  });
+});

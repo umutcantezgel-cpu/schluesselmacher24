@@ -15,6 +15,8 @@ import {
   NAV_AREAS,
   navigationsGruppen,
   rubrikAbschnitte,
+  shopMenue,
+  SHOP_HREF,
   WEITERE_FAHRZEUGE,
 } from './navigation';
 
@@ -243,5 +245,40 @@ describe('Menü ohne Überladung (FA-26-02, FA-QA-04A)', () => {
     const auto = gruppen.find((g) => g.key === 'autoschluessel')!;
     expect(gruppeAktiv('/autoschluessel/nachmachen', auto)).toBe(true);
     expect(gruppeAktiv('/service-und-termin', auto)).toBe(false);
+  });
+});
+
+describe('Shop im Menü (A-110)', () => {
+  const punkte = [
+    { key: 'code', label: 'Schlüssel nach Code', href: '/schluessel-nach-code', anzahl: 12 },
+    { key: 'zylinder', label: 'Zylinder', href: '/gleichschliessende-zylinder/konfigurator', anzahl: 0 },
+  ];
+
+  it('verweist auf die Übersicht /shop', () => {
+    expect(SHOP_HREF).toBe('/shop');
+  });
+
+  it('gibt ohne Kategorien keinen Block (kein Ersatz, keine Beispiele)', () => {
+    expect(shopMenue([])).toBeNull();
+  });
+
+  it('trägt die Kategorien mit Ziel und Zahl, dazu „Alle Kategorien“ zu /shop', () => {
+    const block = shopMenue(punkte);
+    expect(block?.kategorien).toEqual(punkte);
+    expect(block?.alle).toEqual({ href: '/shop', label: 'Alle Kategorien' });
+  });
+
+  it('lässt die Zahl leer (null), wo keine Produktzahl gilt, und übernimmt sie sonst unverändert', () => {
+    const block = shopMenue([
+      { key: 'zylinder', label: 'Zylinder', href: '/gleichschliessende-zylinder/konfigurator', anzahl: null },
+      ...punkte,
+    ]);
+    expect(block?.kategorien.map((k) => k.anzahl)).toEqual([null, 12, 0]);
+  });
+
+  it('gibt die Kategorien als Kopie zurück, die Eingabe bleibt unverändert', () => {
+    const block = shopMenue(punkte);
+    expect(block?.kategorien).not.toBe(punkte);
+    expect(block?.kategorien[0]).not.toBe(punkte[0]);
   });
 });

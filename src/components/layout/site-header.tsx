@@ -8,11 +8,12 @@ import { Seitensuche } from '@/components/suche/seitensuche';
 import { GlyphKalender } from '@/components/visual/glyphen/kalender';
 import { GlyphKreuz } from '@/components/visual/glyphen/kreuz';
 import { GlyphMenue } from '@/components/visual/glyphen/menue';
+import { GlyphSortiment } from '@/components/visual/glyphen/sortiment';
 import { GlyphTelefon } from '@/components/visual/glyphen/telefon';
 import { GlyphWarenkorb } from '@/components/visual/glyphen/warenkorb';
 import { useHydrated } from '@/lib/client-state';
 import { cn } from '@/lib/cn';
-import type { NavGruppe } from '@/lib/navigation';
+import { SHOP_HREF, type NavGruppe, type ShopMenue } from '@/lib/navigation';
 import { useSpaetVorladen } from '@/lib/spaet-vorladen';
 import { useCartStore } from '@/lib/store/cart';
 import { useWarenkorbSchublade } from '@/lib/store/schublade';
@@ -22,8 +23,8 @@ import { Menue, MENUE_ID } from './menue';
 
 /* ==========================================================================
    Kopf (Fusionslauf F2; Dokument 07, Abschnitt 2; Dokument 11, Abschnitt 3)
-   Ab 768 px: Menüknopf, Wortmarke, großes Suchfeld, drei beschriftete Symbolknöpfe (Anrufen, Termin,
-   Warenkorb). Darunter: Wortmarke, Warenkorb und Menü in Zeile 1; die Suchzeile folgt außerhalb des
+   Ab 768 px: Menüknopf, Wortmarke, großes Suchfeld, vier beschriftete Symbolknöpfe (Anrufen, Termin,
+   Shop (A-110), Warenkorb). Darunter: Wortmarke, Warenkorb und Menü in Zeile 1; die Suchzeile folgt außerhalb des
    `<header>` im Fluss. Der Kopf klebt auf allen Breiten: weg beim Runterscrollen, kompakt zurück beim
    Hochscrollen, damit Menü und Suche ohne Weg nach oben bereitstehen (`kopf-verhalten.ts`, A-107).
    Das Menü fährt von rechts herein (`menue.tsx`).
@@ -36,13 +37,15 @@ export interface SiteHeaderProps {
   telefon?: { anzeige: string; href: string | null } | null;
   /** Erreichbarkeit im Wortlaut der Einstellungen, am Ende des schmalen Menüs. */
   erreichbarkeit?: { kernaussage: string; zeilen: readonly string[] } | null;
+  /** Block „Shop“ im Menü (A-110): die sichtbaren Hauptkategorien mit Zahl; ohne Daten entfällt er. */
+  shop?: ShopMenue | null;
 }
 
 /** Ziel von „Termin“ im Kopf. */
 export const TERMIN_HREF = '/autoschluessel/anfrage';
 
 /** Feste Ziele im Kopf: erst nach dem großen Moment vorladen (D-044). */
-const KOPF_ZIELE = ['/', '/warenkorb', TERMIN_HREF] as const;
+const KOPF_ZIELE = ['/', '/warenkorb', TERMIN_HREF, SHOP_HREF] as const;
 
 /**
  * Symbolknopf: mobil 44 × 44, von 768 bis 1023 px 48 × 48 ohne sichtbare Beschriftung (Name über
@@ -83,7 +86,7 @@ function MenueKnopf({
   );
 }
 
-export function SiteHeader({ gruppen, telefon, erreichbarkeit }: SiteHeaderProps) {
+export function SiteHeader({ gruppen, telefon, erreichbarkeit, shop }: SiteHeaderProps) {
   const pathname = usePathname();
   useSpaetVorladen(KOPF_ZIELE, pathname);
   const [menueOffen, setMenueOffen] = useState(false);
@@ -163,6 +166,17 @@ export function SiteHeader({ gruppen, telefon, erreichbarkeit }: SiteHeaderProps
               <span className={BESCHRIFTUNG}>Termin</span>
             </Link>
 
+            {/* Shop-Einstieg (A-110): ab 768 px nur die Glyphe, ab 1024 px mit Beschriftung; der Name nennt beides. */}
+            <Link
+              href={SHOP_HREF}
+              prefetch={false}
+              aria-label="Shop, alle Kategorien"
+              className={cn(SYMBOLKNOPF, 'hidden md:inline-flex')}
+            >
+              <GlyphSortiment size={24} aria-hidden="true" />
+              <span className={BESCHRIFTUNG}>Shop</span>
+            </Link>
+
             <Link
               href="/warenkorb"
               prefetch={false}
@@ -205,6 +219,7 @@ export function SiteHeader({ gruppen, telefon, erreichbarkeit }: SiteHeaderProps
         pathname={pathname}
         erreichbarkeit={erreichbarkeit}
         telefon={telefon}
+        shop={shop}
         rueckfokus={ausloeser}
       />
     </>

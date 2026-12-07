@@ -7,7 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
 import { ERREICHBARKEIT_STANDARD } from '@/lib/erreichbarkeit';
-import { navigationsGruppen } from '@/lib/navigation';
+import { formatNumber } from '@/lib/format';
+import { navigationsGruppen, shopMenue, type ShopMenue } from '@/lib/navigation';
 
 import { istSeite, Menue, MENUE_ID, menueBaum, RUBRIKEN_TITEL, startAuswahl, WEITERE_TITEL } from './menue';
 
@@ -108,7 +109,15 @@ let behaelter: HTMLDivElement;
 let wurzel: Root;
 let breit = true;
 
-function Probe({ pfad = '/', telefon = TELEFON }: { pfad?: string; telefon?: typeof TELEFON | null }) {
+function Probe({
+  pfad = '/',
+  telefon = TELEFON,
+  shop = null,
+}: {
+  pfad?: string;
+  telefon?: typeof TELEFON | null;
+  shop?: ShopMenue | null;
+}) {
   const [offen, setOffen] = useState(false);
   const knopf = useRef<HTMLButtonElement>(null);
   return (
@@ -123,6 +132,7 @@ function Probe({ pfad = '/', telefon = TELEFON }: { pfad?: string; telefon?: typ
         pathname={pfad}
         erreichbarkeit={ERREICHBARKEIT}
         telefon={telefon}
+        shop={shop}
         rueckfokus={knopf}
       />
     </>
@@ -459,5 +469,82 @@ describe('Menü unter 1024 px: Vollbild von rechts, Ebenen schieben nach', () =>
     klick(zurueck2);
     expect(document.activeElement).toBe(auto);
     expect(auto.getAttribute('aria-expanded')).toBe('false');
+  });
+});
+
+/* --------------------------------------------------------------------------
+   Block „Shop“ im schmalen Menü (A-110, Shop-Umbau)
+   -------------------------------------------------------------------------- */
+
+describe('Menü unter 1024 px: Block Shop am Anfang (A-110)', () => {
+  const SHOP = shopMenue([
+    { key: 'code', label: 'Schlüssel nach Code', href: '/schluessel-nach-code', anzahl: 12 },
+    { key: 'zylinder', label: 'Zylinder', href: '/gleichschliessende-zylinder/konfigurator', anzahl: 1234 },
+  ])!;
+
+  beforeEach(() => {
+    breit = false;
+  });
+
+  it('beginnt das Menü mit der Überschrift „Shop“, den Kategorien mit Zahl in Klammern und „Alle Kategorien“', () => {
+    zeichnen({ shop: SHOP });
+    oeffnen();
+    const ebene1 = panel().querySelector('nav[aria-label="Hauptnavigation"]')!.firstElementChild!;
+    const abschnitt = ebene1.firstElementChild!;
+    expect(abschnitt.tagName).toBe('SECTION');
+    expect(abschnitt.querySelector('h3')?.textContent).toBe('Shop');
+    const zeilen = Array.from(abschnitt.querySelectorAll('ul > li > a'));
+    expect(zeilen.map((a) => a.children[0].textContent)).toEqual(['Schlüssel nach Code', 'Zylinder']);
+    expect(zeilen.map((a) => a.children[1].textContent)).toEqual(['(12)', `(${formatNumber(1234)})`]);
+    expect(zeilen.map((a) => a.getAttribute('href'))).toEqual(['/schluessel-nach-code', '/gleichschliessende-zylinder/konfigurator']);
+    expect(link(abschnitt, 'Alle Kategorien')?.getAttribute('href')).toBe('/shop');
+    // Der Block steht vor der Suche und den Bereichen.
+    expect(abschnitt.nextElementSibling?.querySelector('form[role="search"]')).not.toBeNull();
+  });
+
+  it('die Zeilen sind Textlinks, keine Schalter; die Bereiche bleiben fünf Schalter', () => {
+    zeichnen({ shop: SHOP });
+    oeffnen();
+    const abschnitt = panel().querySelector('section[aria-labelledby]')!;
+    expect(abschnitt.querySelectorAll('button')).toHaveLength(0);
+    expect(panel().querySelectorAll('ul[aria-label="Bereiche"] > li > button')).toHaveLength(5);
+  });
+
+  it('markiert die aktuelle Seite mit aria-current, Anker auf der Übersicht nicht', () => {
+    zeichnen({ shop: SHOP, pfad: '/shop' });
+    oeffnen();
+    expect(link(panel(), 'Alle Kategorien')?.getAttribute('aria-current')).toBe('page');
+    expect(panel().querySelector('[aria-current="page"][href="/schluessel-nach-code"]')).toBeNull();
+  });
+
+  it('ein Klick auf eine Kategorie schließt das Menü', () => {
+    zeichnen({ shop: SHOP });
+    oeffnen();
+    expect(offen()).toBe(true);
+    klick(panel().querySelector('a[href="/gleichschliessende-zylinder/konfigurator"]'));
+    expect(offen()).toBe(false);
+  });
+
+  it('zeigt bei null Produkten keine Klammer: weder „(0)“ noch eine Zahl, wo keine gilt (A-110, Korrektur)', () => {
+    zeichnen({
+      shop: shopMenue([
+        { key: 'zylinder', label: 'Gleichschließende Zylinder', href: '/gleichschliessende-zylinder/konfigurator', anzahl: null },
+        { key: 'artikel', label: 'Ohne Produkte', href: '/artikel/anfrage', anzahl: 0 },
+        { key: 'code', label: 'Mit Produkten', href: '/schluessel-nach-code', anzahl: 3 },
+      ])!,
+    });
+    oeffnen();
+    const zeilen = Array.from(panel().querySelectorAll('section[aria-labelledby] ul > li > a'));
+    expect(zeilen.map((a) => a.textContent)).toEqual(['Gleichschließende Zylinder', 'Ohne Produkte', 'Mit Produkten(3)']);
+    expect(panel().querySelector('section[aria-labelledby]')?.textContent).not.toContain('(0)');
+  });
+
+  it('ohne Kategorien entfällt der Block vollständig (kein Ersatz, keine Beispiele)', () => {
+    expect(shopMenue([])).toBeNull();
+    zeichnen({ shop: null });
+    oeffnen();
+    expect(panel().querySelector('section[aria-labelledby]')).toBeNull();
+    expect(panel().querySelector('a[href="/shop"]')).toBeNull();
+    expect(panel().querySelectorAll('ul[aria-label="Bereiche"] > li > button')).toHaveLength(5);
   });
 });

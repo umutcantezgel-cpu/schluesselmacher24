@@ -71,3 +71,18 @@ describe('KategorieKachel', () => {
     expect(html).not.toContain('KI-generiert');
   });
 });
+
+describe('KategorieKachel mit Zusatz (A-110)', () => {
+  it('legt den Zusatz unter den Titel in einen Behälter über dem Kartenlink', () => {
+    const html = renderToStaticMarkup(
+      <KategorieKachel titel="BKS PZ 88" href="/bks-pz-88" zusatz={<span>Einzel</span>} />,
+    );
+    expect(html).toContain('<div class="relative z-10 mt-3"><span>Einzel</span></div>');
+    expect(html.indexOf('after:absolute')).toBeLessThan(html.indexOf('relative z-10 mt-3'));
+  });
+
+  it('ohne Zusatz gibt es keinen Behälter', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/x" />);
+    expect(html).not.toContain('z-10');
+  });
+});

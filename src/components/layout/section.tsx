@@ -2,11 +2,19 @@ import type { ReactNode } from 'react';
 import { InView } from '@/components/visual/motion/in-view';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/format';
 
 /** Sektionslink „Alle … →“ (Dokument 07, Abschnitt 17): 18 / 28 px, 500, unterstrichen. */
 export interface SektionsLink {
   href: string;
   label: string;
+  /** Zähler hinter dem Linktext, z. B. „Alle Artikel (8)“ (E2-07, A-110). Ohne Angabe bleibt der Text wie er ist. */
+  anzahl?: number;
+}
+
+/** Linktext mit Zähler, wenn `anzahl` gesetzt ist; Mobil und Desktop zeigen denselben Text. */
+export function sektionsLinkText(link: SektionsLink): string {
+  return link.anzahl === undefined ? link.label : `${link.label} (${formatNumber(link.anzahl)})`;
 }
 
 export interface SectionProps {
@@ -57,7 +65,7 @@ export function Section({ children, className, tone = 'default', tight, breite =
         {children}
         {link && (
           <div className="mt-8 md:hidden">
-            <PfeilLink href={link.href} variante="sektion">{link.label}</PfeilLink>
+            <PfeilLink href={link.href} variante="sektion">{sektionsLinkText(link)}</PfeilLink>
           </div>
         )}
       </InView>
@@ -124,7 +132,7 @@ export function SectionHeading({ title, lead, align = 'left', className, id, lin
       </div>
       {link && (
         <div className="hidden md:flex md:w-[387px] md:shrink-0 md:justify-end">
-          <PfeilLink href={link.href} variante="sektion">{link.label}</PfeilLink>
+          <PfeilLink href={link.href} variante="sektion">{sektionsLinkText(link)}</PfeilLink>
         </div>
       )}
     </div>

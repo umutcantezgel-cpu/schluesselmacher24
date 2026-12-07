@@ -95,3 +95,53 @@ describe('Kaufbox (Bedienung)', () => {
     expect(kauf).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Kaufbox (Aufbau, A-110)', () => {
+  it('setzt den Zusatz neben den Preis, ohne den Preis selbst zu verändern', () => {
+    const html = renderToStaticMarkup(<Kaufbox preis="69,90 €" preisZusatz="je Stück" knopf={knopf} />);
+    expect(html).toMatch(/<p[^>]*>69,90 €<\/p>/);
+    expect(html.indexOf('69,90 €')).toBeLessThan(html.indexOf('je Stück'));
+  });
+
+  it('setzt Ausführungen vor die Mengenzeile und den Inhalt unter den Knopf', () => {
+    const html = renderToStaticMarkup(
+      <Kaufbox
+        preis="1 €"
+        vorKnopf={<p>Ausführung wählen</p>}
+        knopf={knopf}
+        menge={{ wert: 1, beiAenderung: () => {} }}
+        nachKnopf={<p>Zwischensumme hier</p>}
+      />,
+    );
+    const vor = html.indexOf('Ausführung wählen');
+    const zeile = html.indexOf('aria-label="Mengenwähler"');
+    const nach = html.indexOf('Zwischensumme hier');
+    expect(vor).toBeGreaterThan(-1);
+    expect(vor).toBeLessThan(zeile);
+    expect(zeile).toBeLessThan(nach);
+    expect(html.indexOf('In den Warenkorb')).toBeLessThan(nach);
+  });
+
+  it('bricht Mengenzeile und Knopf um, wenn der Platz fehlt, statt den Knopf zu überlaufen (A-110, Gegenprüfung)', () => {
+    const html = renderToStaticMarkup(
+      <Kaufbox preis="1 €" knopf={knopf} menge={{ wert: 1, beiAenderung: () => {} }} />,
+    );
+    expect(html).toContain('class="flex flex-wrap items-center gap-3"');
+    expect(html).toContain('min-w-[11rem]');
+    expect(html).not.toContain('class="flex items-center gap-3"');
+  });
+
+  it('gibt die Kennung an die Box und das Zahlfeld seinen Namen und seine Kennung', () => {
+    const html = renderToStaticMarkup(
+      <Kaufbox
+        id="box-1"
+        preis="1 €"
+        knopf={knopf}
+        menge={{ wert: 1, id: 'feld-1', bezeichnung: 'Stückzahl', beiAenderung: () => {} }}
+      />,
+    );
+    expect(html).toMatch(/<div id="box-1" tabindex="-1"/);
+    expect(html).toContain('id="feld-1"');
+    expect(html).toContain('aria-label="Stückzahl"');
+  });
+});

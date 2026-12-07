@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getBildstellen, getCodeLines, getGuides, getHersteller, getPageContent, getRubriken, getSettings } from '@/lib/data';
+import { getAbusMagtec, getBksPz88, getBildstellen, getCodeLines, getCollection, getGuides, getHersteller, getPageContent, getRubriken, getSettings, getShopKategorien } from '@/lib/data';
+import { istBestellbar } from '@/lib/data/shop';
+import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { NAV_AREAS } from '@/lib/navigation';
@@ -23,6 +25,7 @@ import { WerkstattZeile, werkstattAngaben } from '@/components/vertrauen/werksta
 import { Section, SectionHeading } from '@/components/layout/section';
 import { BandDunkel } from '@/components/layout/band-dunkel';
 import { StartHero } from '@/components/start/start-hero';
+import { DirektBestellen } from '@/components/start/direkt-bestellen';
 import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Bildkarte } from '@/components/ui/bildkarte';
@@ -41,6 +44,8 @@ import { GlyphTelefon } from '@/components/visual/glyphen/telefon';
 import { MagneticSlot } from '@/components/visual/motion/magnetic-slot';
 
 import { startseitenFragen } from './start-fragen';
+import { sofortLieferbare, zeigtZylinderSysteme } from './shop/kategorie-weg';
+import { zuListenArtikel } from './artikel/artikel-ansicht';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent('');
@@ -100,7 +105,7 @@ function heroZiele(codeProdukte: boolean): string[] {
 }
 
 export default async function HomePage() {
-  const [page, settings, guides, rubriken, codeLines, hersteller, fotos] = await Promise.all([
+  const [page, settings, guides, rubriken, codeLines, hersteller, fotos, sichtbareKategorien, artikel, bks, abus] = await Promise.all([
     getPageContent(''),
     getSettings(),
     getGuides(),
@@ -108,6 +113,10 @@ export default async function HomePage() {
     getCodeLines(),
     getHersteller(),
     getBildstellen(),
+    getShopKategorien(),
+    getCollection('standardArticles'),
+    getBksPz88(),
+    getAbusMagtec(),
   ]);
   const fragen = await startseitenFragen(settings);
   // Werkstattfoto aus dem Global „Bildstellen“ (FA-INHALT-04): Ordnet der Betrieb eines zu, steht es im
@@ -124,6 +133,14 @@ export default async function HomePage() {
   // „Bestellen ohne Termin“: Solange es keine echten Codeprodukte gibt, verspricht die Seite keine Bestellung (A-046).
   const codeProdukte = codeLines.length > 0;
   const codeZiel = codeProdukte ? '/schluessel-nach-code' : CODE_ANFRAGE_PFAD;
+  // Zähler der Shop-Links (E2-07): Zahl der sichtbaren Hauptkategorien.
+  const hauptKategorien = sichtbareKategorien.filter((k) => !k.eltern);
+  const anzahlKategorien = hauptKategorien.length;
+  const shopLink = { href: '/shop', label: 'Alle Kategorien im Shop', anzahl: anzahlKategorien };
+  // Schlüssel nach Code im Abschnitt „Direkt bestellen“ nur mit öffentlichen, lieferbaren Codelinien (A-110).
+  const lieferbareCodes = oeffentlicheEintraege(codeLines).filter((l) => istBestellbar(l));
+  const codeAb = lieferbareCodes.length > 0 ? Math.min(...lieferbareCodes.map((l) => l.priceCents)) : undefined;
+  const sofortArtikel = sofortLieferbare(artikel).slice(0, 4).map(zuListenArtikel);
 
   const { telefon: nummer, email } = kontakt(settings.company);
   const telHref = telefonLink(nummer);
@@ -179,13 +196,25 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Direkt bestellen nach den Aufgaben-Kacheln (A-110, Plan E1-12): Kaufwege und Standardartikel aus den Daten */}
+      <DirektBestellen
+        anzahlKategorien={anzahlKategorien}
+        zylinder={zeigtZylinderSysteme(hauptKategorien)}
+        lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin bestellen oder anfragen'}
+        bks={bks}
+        abus={abus}
+        fotos={fotos}
+        codeAb={codeAb}
+        artikel={sofortArtikel}
+      />
+
       {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6) */}
-      <Section labelledBy="kategorien-titel" link={{ href: '/shop', label: 'Alle Kategorien im Shop' }}>
+      <Section labelledBy="kategorien-titel" link={shopLink}>
         <SectionHeading
           id="kategorien-titel"
           title="Leistungen und Produkte"
           lead="Auf jeder Seite sehen Sie, was Sie direkt bestellen und was Sie bei uns anfragen."
-          link={{ href: '/shop', label: 'Alle Kategorien im Shop' }}
+          link={shopLink}
         />
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-6">
           {START_KATEGORIEN.map((k, index) => (
@@ -325,29 +354,6 @@ export default async function HomePage() {
           glyphe={<GlyphLineal size={24} aria-hidden="true" />}
           aktion={{ href: '/tutorials/profilzylinder-messen', label: 'Zur Messanleitung' }}
         />
-      </Section>
-
-      {/* Direkt bestellen: eine Zylinder-Karte statt eines Karussells ohne Verkaufsbeleg (Dokument 08, Abschnitt 10; R4, R5) */}
-      <Section labelledBy="direkt-titel" link={{ href: '/shop', label: 'Alle Kategorien im Shop' }}>
-        <SectionHeading
-          id="direkt-titel"
-          title="Direkt bestellen"
-          lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin bestellen oder anfragen'}
-          link={{ href: '/shop', label: 'Alle Kategorien im Shop' }}
-        />
-        <article className="relative grid gap-2 rounded-karte border border-border p-2 md:grid-cols-[284px_minmax(0,1fr)] md:items-center">
-          <Bildrahmen bildId="K07" ratio="1/1" einpassen="contain" sizes="(min-width: 768px) 284px, calc(100vw - 64px)" className="bg-surface" />
-          <div className="p-5 md:px-10 md:py-8">
-            <p className="text-caption font-semibold text-accent">Direkt kaufen</p>
-            <h3 className="mt-2 text-title font-bold text-foreground">Gleichschließende Zylinder</h3>
-            <p className="mt-3 max-w-measure text-body text-foreground-muted">
-              Ein Schlüssel für mehrere Türen. Im Konfigurator wählen Sie Bauform, Maße und Zahl der Schlüssel und bestellen direkt.
-            </p>
-            <ButtonLink href="/gleichschliessende-zylinder/konfigurator" size="lg" pfeil className="mt-6 w-full sm:w-auto">
-              Zylinder zusammenstellen
-            </ButtonLink>
-          </div>
-        </article>
       </Section>
 
       {/* Hersteller früh sichtbar (FA-19): Namen als Schriftzug, Logos erst nach Freigabe (R12) */}

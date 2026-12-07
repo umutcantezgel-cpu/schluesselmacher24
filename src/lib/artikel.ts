@@ -1,11 +1,12 @@
 import type { Graph, Product } from 'schema-dts';
 
-import { istBestellbar } from '@/lib/data/shop';
+import { gepflegt } from '@/lib/codelinie';
+import { istBestellbar, VERFUEGBARKEIT_LABEL } from '@/lib/data/shop';
 import { formatCents, formatNumber } from '@/lib/format';
 import { unitPriceForCodeLine } from '@/lib/pricing';
 import { getSiteUrl } from '@/lib/site-url';
 import { titelPasst } from '@/lib/titelbreite';
-import { hatVarianten, lieferbareVarianten, variantePreisdaten } from '@/lib/varianten';
+import { artikelVerfuegbarkeit, hatVarianten, lieferbareVarianten, variantePreisdaten } from '@/lib/varianten';
 import {
   ELEKTRONIK_SATZ,
   SCHLUESSELTYP_LABEL,
@@ -13,7 +14,7 @@ import {
   TEILEART_LABEL,
   bauformNamen,
 } from '@/lib/data/fahrzeugteile';
-import type { FahrzeugReihe, FahrzeugTeil, GehaeuseBauform, ShippingOption, StandardArticle } from '@/lib/types';
+import type { FahrzeugReihe, FahrzeugTeil, GehaeuseBauform, ShippingOption, StandardArticle, Verfuegbarkeit } from '@/lib/types';
 
 /* ==========================================================================
    Standardartikel — reine Hilfsfunktionen für Übersicht, Detailseite,
@@ -388,4 +389,164 @@ export function fahrzeugteilHinweise(teil: Pick<FahrzeugTeil, 'kompatibilitaet' 
   anfrage: boolean;
 } {
   return { kompatibilitaet: teil.kompatibilitaet.trim(), elektronik: ELEKTRONIK_SATZ[teil.elektronik], anfrage: teil.elektronik === 'pruefung' };
+}
+
+/* ---------- Artikelliste: Sortierung, Filter, Adresse (A-110, Plan E1-03, E2-04) ---------- */
+
+/** Artikel je Seite der Artikellisten (A-110). */
+export const ARTIKEL_SEITENGROESSE = 24;
+
+/** Felder, die Sortierung, Filter und Zähler der Artikelliste brauchen. */
+export type ListenDaten = Pick<StandardArticle, 'name' | 'description' | 'manufacturer' | 'tags' | 'priceCents' | 'bulkPrices' | 'maxQty'> &
+  Partial<Pick<StandardArticle, 'availability' | 'merkmale' | 'varianten'>>;
+
+export type Sortierung = 'empfohlen' | 'preis-aufsteigend' | 'preis-absteigend' | 'name';
+
+/** Auswahl „Sortieren nach“; „Empfohlen“ ist die Reihenfolge der Daten. */
+export const SORTIERUNGEN: ReadonlyArray<{ wert: Sortierung; label: string }> = [
+  { wert: 'empfohlen', label: 'Empfohlen' },
+  { wert: 'preis-aufsteigend', label: 'Preis aufsteigend' },
+  { wert: 'preis-absteigend', label: 'Preis absteigend' },
+  { wert: 'name', label: 'Name A bis Z' },
+];
+
+/** Einzelpreis je Stück eines Artikels, wie ihn die Karte zeigt (`preisAb`); 0, wenn es keinen gibt. */
+function einzelpreis(artikel: ListenDaten): number {
+  return preisAb(artikel).einzelCents;
+}
+
+/** Hat der Artikel bei einer Preissortierung einen Platz vorn? Nur lieferbare Artikel mit Preis. */
+function sortierbarMitPreis(artikel: ListenDaten): boolean {
+  return artikelVerfuegbarkeit(artikel) === 'lieferbar' && einzelpreis(artikel) > 0;
+}
+
+/**
+ * Reihenfolge der Artikelliste (A-110). „Empfohlen“ bleibt die Reihenfolge der Daten. Preise sortieren nach dem
+ * Einzelpreis je Stück (`preisAb`); Artikel ohne Preis, auf Anfrage oder nicht lieferbar stehen dabei immer am
+ * Ende, in ihrer Reihenfolge. Namen nach `localeCompare(…, 'de')`. Die Sortierung ist stabil.
+ */
+export function sortiereListe<T extends ListenDaten>(artikel: T[], sortierung: Sortierung): T[] {
+  if (sortierung === 'name') return [...artikel].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  if (sortierung === 'preis-aufsteigend' || sortierung === 'preis-absteigend') {
+    const richtung = sortierung === 'preis-aufsteigend' ? 1 : -1;
+    const mitPreis = artikel.filter(sortierbarMitPreis).sort((a, b) => (einzelpreis(a) - einzelpreis(b)) * richtung);
+    const ohnePreis = artikel.filter((a) => !sortierbarMitPreis(a));
+    return [...mitPreis, ...ohnePreis];
+  }
+  return [...artikel];
+}
+
+/** Hersteller als Filterwert: nur gepflegte Namen zählen (`gepflegt`). */
+export function herstellerWert(artikel: Pick<StandardArticle, 'manufacturer'>): string | undefined {
+  return gepflegt(artikel.manufacturer);
+}
+
+/** Gruppen der Filter-Seitenleiste; die Kennung ist zugleich der Name des Adressparameters (`tag`, `hersteller`, `stand`). */
+export type ListenGruppe = 'tag' | 'hersteller' | 'stand';
+
+/**
+ * Auswahl der Filter. Innerhalb einer Gruppe genügt ein Treffer, zwischen den Gruppen müssen alle passen. Die
+ * Suche verlangt alle Wörter, wie bisher (`filterArtikel`). `nurLieferbar` zeigt nur `artikelVerfuegbarkeit` = lieferbar.
+ */
+export interface ListenFilter {
+  suche?: string;
+  schlagworte?: string[];
+  hersteller?: string[];
+  /** Werte aus `artikelVerfuegbarkeit`: lieferbar, auf-anfrage, nicht-lieferbar. */
+  stand?: string[];
+  nurLieferbar?: boolean;
+}
+
+/** Die Artikel, die zur Auswahl passen. Mit `ohne` bleibt die Auswahl einer Gruppe außen vor, z. B. für ihre Zählung. */
+export function trefferListe<T extends ListenDaten>(artikel: T[], filter: ListenFilter, ohne?: ListenGruppe): T[] {
+  const tags = ohne === 'tag' ? [] : (filter.schlagworte ?? []);
+  const hersteller = ohne === 'hersteller' ? [] : (filter.hersteller ?? []);
+  const stand = ohne === 'stand' ? [] : (filter.stand ?? []);
+  return filterArtikel(artikel, { suche: filter.suche, schlagworte: tags }).filter((a) => {
+    if (hersteller.length > 0 && !hersteller.includes(herstellerWert(a) ?? '')) return false;
+    if (stand.length > 0 && !stand.includes(artikelVerfuegbarkeit(a))) return false;
+    if (filter.nurLieferbar && artikelVerfuegbarkeit(a) !== 'lieferbar') return false;
+    return true;
+  });
+}
+
+/** Gehört der Artikel zu diesem Wert der Gruppe? */
+export function listenBesitzt(artikel: ListenDaten, gruppe: ListenGruppe, wert: string): boolean {
+  if (gruppe === 'tag') return artikel.tags.some((tag) => tag.trim() === wert);
+  if (gruppe === 'hersteller') return herstellerWert(artikel) === wert;
+  return artikelVerfuegbarkeit(artikel) === wert;
+}
+
+export interface ListenWert {
+  wert: string;
+  label: string;
+}
+
+/**
+ * Werte einer Gruppe, wie sie in den Daten vorkommen (nie erfunden): Schlagworte alphabetisch, Hersteller alphabetisch,
+ * Verfügbarkeit in der Reihenfolge von `VERFUEGBARKEIT_LABEL`.
+ */
+export function listenWerte(artikel: ListenDaten[], gruppe: ListenGruppe): ListenWert[] {
+  if (gruppe === 'tag') return schlagworte(artikel).map((tag) => ({ wert: tag, label: tag }));
+  if (gruppe === 'hersteller') {
+    const namen = [...new Set(artikel.map(herstellerWert).filter((n): n is string => Boolean(n)))];
+    return namen.sort((a, b) => a.localeCompare(b, 'de')).map((name) => ({ wert: name, label: name }));
+  }
+  const vorhanden = new Set(artikel.map((a) => artikelVerfuegbarkeit(a)));
+  return (Object.keys(VERFUEGBARKEIT_LABEL) as Verfuegbarkeit[])
+    .filter((v) => vorhanden.has(v))
+    .map((v) => ({ wert: v, label: VERFUEGBARKEIT_LABEL[v] }));
+}
+
+/** Zustand der Artikelliste, wie er in der Adresse steht (`sort`, `lieferbar`, `tag`, `hersteller`, `stand`, `q`, `seite`). */
+export interface ListenZustand {
+  suche: string;
+  sortierung: Sortierung;
+  nurLieferbar: boolean;
+  schlagworte: string[];
+  hersteller: string[];
+  stand: string[];
+  seite: number;
+}
+
+export const LISTEN_STANDARD: ListenZustand = {
+  suche: '',
+  sortierung: 'empfohlen',
+  nurLieferbar: false,
+  schlagworte: [],
+  hersteller: [],
+  stand: [],
+  seite: 1,
+};
+
+const STAND_WERTE = Object.keys(VERFUEGBARKEIT_LABEL);
+
+/** Liest den Zustand aus einer Adresse. Unbekanntes wird verworfen; so bleibt jede Adresse lesbar. */
+export function listenZustandAusAdresse(suchteil: string): ListenZustand {
+  const parameter = new URLSearchParams(suchteil);
+  const sortierung = SORTIERUNGEN.find((s) => s.wert === parameter.get('sort'))?.wert ?? LISTEN_STANDARD.sortierung;
+  const seite = Number.parseInt(parameter.get('seite') ?? '', 10);
+  return {
+    suche: parameter.get('q') ?? '',
+    sortierung,
+    nurLieferbar: parameter.get('lieferbar') === '1',
+    schlagworte: [...new Set(parameter.getAll('tag'))],
+    hersteller: [...new Set(parameter.getAll('hersteller'))],
+    stand: [...new Set(parameter.getAll('stand'))].filter((s) => STAND_WERTE.includes(s)),
+    seite: Number.isInteger(seite) && seite >= 1 ? seite : 1,
+  };
+}
+
+/** Adresse (Suchteil mit `?`) für einen Zustand; Standardwerte stehen nicht drin. Leer, wenn alles Standard ist. */
+export function listenAdresse(zustand: ListenZustand): string {
+  const parameter = new URLSearchParams();
+  if (zustand.suche.trim()) parameter.set('q', zustand.suche.trim());
+  if (zustand.sortierung !== LISTEN_STANDARD.sortierung) parameter.set('sort', zustand.sortierung);
+  if (zustand.nurLieferbar) parameter.set('lieferbar', '1');
+  zustand.schlagworte.forEach((tag) => parameter.append('tag', tag));
+  zustand.hersteller.forEach((name) => parameter.append('hersteller', name));
+  zustand.stand.forEach((wert) => parameter.append('stand', wert));
+  if (zustand.seite > 1) parameter.set('seite', String(zustand.seite));
+  const text = parameter.toString();
+  return text ? `?${text}` : '';
 }

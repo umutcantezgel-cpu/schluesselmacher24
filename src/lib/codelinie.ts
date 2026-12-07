@@ -207,8 +207,11 @@ export interface CodeKategorie {
   lines: CodeLine[];
 }
 
-/** Liegt die Kategorie unter einer Hauptkategorie mit Codeprodukten (Unterkategorie von „Schlüssel nach Code“)? */
-function istCodeUnterkategorie(kategorien: ShopKategorie[], kategorie: ShopKategorie): boolean {
+/**
+ * Liegt die Kategorie unter einer Hauptkategorie mit Codeprodukten (Unterkategorie von „Schlüssel nach Code“)?
+ * Nur sie hat eine Seite unter `/schluessel-nach-code/kategorie/…`; die Hauptkategorie selbst nicht.
+ */
+export function istCodeUnterkategorie(kategorien: ShopKategorie[], kategorie: ShopKategorie): boolean {
   const kette = kategorieKette(kategorien, kategorie.id);
   return kette.length > 1 && !kette[0].eltern && kette[0].art === 'codeprodukte';
 }

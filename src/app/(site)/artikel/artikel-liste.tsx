@@ -1,19 +1,42 @@
 'use client';
 
-import { useId, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 
-import { artikelPfad, filterArtikel, preisAb, preisAbText, schlagworte } from '@/lib/artikel';
+import {
+  ARTIKEL_SEITENGROESSE,
+  artikelAnfragePfad,
+  artikelPfad,
+  LISTEN_STANDARD,
+  listenAdresse,
+  listenBesitzt,
+  listenWerte,
+  listenZustandAusAdresse,
+  preisAb,
+  preisAbText,
+  SORTIERUNGEN,
+  sortiereListe,
+  trefferListe,
+  type ListenFilter,
+  type ListenGruppe,
+  type ListenWert,
+  type ListenZustand,
+} from '@/lib/artikel';
 import { formatCents, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import type { StandardArticle } from '@/lib/types';
 import { artikelVerfuegbarkeit } from '@/lib/varianten';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, ButtonLink } from '@/components/ui/button';
+import { PreisHinweis } from '@/components/recht/preis-hinweis';
+import { InDenWarenkorb } from '@/components/shop/in-den-warenkorb';
 import { ProduktKarte } from '@/components/shop/produkt-karte';
 import { gepflegt } from '@/lib/codelinie';
 import { Field } from '@/components/forms/field';
 import { TextInput } from '@/components/forms/controls';
-import { GlyphFilter } from '@/components/visual/glyphen/filter';
+import { FilterLeiste, type FilterGruppe } from '@/components/ui/filter-leiste';
+import { Leerzustand } from '@/components/ui/leerzustand';
+import { Seitenzahlen } from '@/components/ui/seitenzahlen';
+import { Werkzeugleiste } from '@/components/ui/werkzeugleiste';
+import { useHydrated } from '@/lib/client-state';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
 
 /** Was die Übersicht von einem Artikel braucht — der Rest bleibt auf dem Server. */
@@ -30,153 +53,253 @@ export type ListenArtikel = Pick<
   | 'image'
   | 'tags'
   | 'example'
+  | 'shippingClass'
 > &
-  Partial<Pick<StandardArticle, 'availability' | 'deliveryTime' | 'merkmale' | 'varianten'>>;
+  Partial<Pick<StandardArticle, 'availability' | 'deliveryTime' | 'merkmale' | 'varianten'>> & {
+    /** Fahrzeugteil (Autoschlüssel-Gehäuse, Ersatzteil): kein Schnellkauf, bis die Nachweisfrage geklärt ist (R13). */
+    istFahrzeugteil?: boolean;
+  };
 
 export interface ArtikelListeProps {
   articles: ListenArtikel[];
-  /** Beispielhinweis als Zeile mit Glyphe; steht nach dem Suchformular über der Liste. */
+  /** Beispielhinweis als Zeile mit Glyphe; steht nach der Werkzeugleiste über der Liste. */
   hinweis?: ReactNode;
   className?: string;
 }
 
+/** Der Zustand der Adresse ändert sich nur durch die Liste selbst; darum gibt es nichts zu abonnieren. */
+function keinAbo() {
+  return () => {};
+}
+
+/** Gruppen der Filter-Seitenleiste, in dieser Reihenfolge (A-110). Kennung = Adressparameter. */
+const GRUPPEN: ReadonlyArray<{ id: ListenGruppe; titel: string }> = [
+  { id: 'hersteller', titel: 'Hersteller' },
+  { id: 'stand', titel: 'Verfügbarkeit' },
+  { id: 'tag', titel: 'Schlagworte' },
+];
+
 /**
- * Liste aller Artikel mit Suche und Schlagwortfilter.
+ * Liste aller Artikel (A-110, Plan E1-03, E2-04): Werkzeugleiste mit Trefferzahl, Sortierung und „Nur sofort
+ * lieferbar“ über dem Raster, Filter-Seitenleiste ab 1024 px (darunter der Knopf „Filter“ mit demselben Inhalt),
+ * Seitenzahlen zu je 24 Artikeln und ein Leerzustand mit einer Aktion.
  *
- * Filter erscheinen erst, wenn es etwas zu filtern gibt. Am Smartphone sind
- * die Schlagworte eingeklappt, damit die Liste gleich unter der Suche beginnt.
- * Der Hinweis steht zwischen Zählerzeile und Liste, auch ohne Filterformular.
+ * Sortierung, Filter, Suche und Seite stehen nach jeder Änderung in der Adresse (`history.replaceState`). Nach dem
+ * Hydrieren übernimmt die Liste die Adresse einmal. Die Seite bleibt statisch: ohne JavaScript steht die vollständige
+ * Liste im Quelltext, mit JavaScript wird sie seitenweise gezeigt.
  */
 export function ArtikelListe({ articles, hinweis, className }: ArtikelListeProps) {
-  const [suche, setSuche] = useState('');
-  const [gewaehlt, setGewaehlt] = useState<string[]>([]);
-  const [filterOffen, setFilterOffen] = useState(false);
-  const panelId = useId();
+  const hydriert = useHydrated();
+  // Die Adresse gilt beim Laden: Vor dem Hydrieren (und im Quelltext) der Standard, danach die Adresse selbst.
+  // Sie wird nicht mehr gelesen, sobald der Zustand geändert wurde; dann schreibt die Liste die Adresse mit.
+  const adresseBeimLaden = useSyncExternalStore(keinAbo, () => window.location.search, () => '');
+  const adresseZustand = useMemo(() => listenZustandAusAdresse(adresseBeimLaden), [adresseBeimLaden]);
+  const [geaendert, setGeaendert] = useState<ListenZustand | null>(null);
+  const zustand = geaendert ?? adresseZustand;
+  const anfangRef = useRef<HTMLParagraphElement>(null);
+  const seitenwechsel = useRef(false);
 
-  const alleSchlagworte = useMemo(() => schlagworte(articles), [articles]);
-  const treffer = useMemo(
-    () => filterArtikel(articles, { suche, schlagworte: gewaehlt }),
-    [articles, suche, gewaehlt],
-  );
+  // Nach einem Seitenwechsel beginnt der Fokus am Listenanfang: auf der Trefferzeile (A-110), nicht auf der ganzen Leiste.
+  useEffect(() => {
+    if (!seitenwechsel.current) return;
+    seitenwechsel.current = false;
+    anfangRef.current?.focus();
+  }, [zustand.seite]);
 
   const zeigeFilter = articles.length > 1;
-  const aktiv = (suche.trim() ? 1 : 0) + gewaehlt.length;
 
-  function umschalten(tag: string) {
-    setGewaehlt((jetzt) => (jetzt.includes(tag) ? jetzt.filter((t) => t !== tag) : [...jetzt, tag]));
+  const werte: Record<ListenGruppe, ListenWert[]> = useMemo(
+    () => ({
+      hersteller: listenWerte(articles, 'hersteller'),
+      stand: listenWerte(articles, 'stand'),
+      tag: listenWerte(articles, 'tag'),
+    }),
+    [articles],
+  );
+
+  // Nur Werte, die es in den Daten gibt; eine veraltete Adresse fällt so still weg.
+  const auswahl: Record<ListenGruppe, string[]> = useMemo(
+    () => ({
+      hersteller: zustand.hersteller.filter((w) => werte.hersteller.some((o) => o.wert === w)),
+      stand: zustand.stand.filter((w) => werte.stand.some((o) => o.wert === w)),
+      tag: zustand.schlagworte.filter((w) => werte.tag.some((o) => o.wert === w)),
+    }),
+    [zustand, werte],
+  );
+
+  const filter: ListenFilter = useMemo(
+    () => ({
+      suche: zustand.suche,
+      schlagworte: auswahl.tag,
+      hersteller: auswahl.hersteller,
+      stand: auswahl.stand,
+      nurLieferbar: zustand.nurLieferbar,
+    }),
+    [zustand, auswahl],
+  );
+
+  const treffer = useMemo(
+    () => sortiereListe(trefferListe(articles, filter), zustand.sortierung),
+    [articles, filter, zustand.sortierung],
+  );
+
+  // Je Option die Trefferzahl: Artikel, die zur übrigen Auswahl passen und diesen Wert haben.
+  const gruppen: FilterGruppe[] = useMemo(
+    () =>
+      GRUPPEN.flatMap(({ id, titel }) => {
+        const optionen = werte[id];
+        if (optionen.length < 2) return [];
+        const ohneEigene = trefferListe(articles, filter, id);
+        return [
+          {
+            id,
+            titel,
+            optionen: optionen.map((option) => ({
+              wert: option.wert,
+              label: option.label,
+              anzahl: ohneEigene.filter((a) => listenBesitzt(a, id, option.wert)).length,
+              gewaehlt: auswahl[id].includes(option.wert),
+            })),
+          },
+        ];
+      }),
+    [articles, filter, werte, auswahl],
+  );
+
+  const aktiv =
+    (zustand.suche.trim() ? 1 : 0) +
+    (zustand.nurLieferbar ? 1 : 0) +
+    auswahl.tag.length +
+    auswahl.hersteller.length +
+    auswahl.stand.length;
+
+  // Seiten gibt es erst nach dem Hydrieren; davor steht die vollständige Liste im Quelltext.
+  const gesamtSeiten = hydriert ? Math.max(1, Math.ceil(treffer.length / ARTIKEL_SEITENGROESSE)) : 1;
+  const seite = Math.min(zustand.seite, gesamtSeiten);
+  const sichtbar = hydriert
+    ? treffer.slice((seite - 1) * ARTIKEL_SEITENGROESSE, seite * ARTIKEL_SEITENGROESSE)
+    : treffer;
+
+  /** Ändert den Zustand und schreibt ihn in die Adresse; Filter und Sortierung beginnen auf Seite 1. */
+  function aendern(teil: Partial<ListenZustand>, aufErsteSeite = true) {
+    const naechst: ListenZustand = { ...zustand, seite: aufErsteSeite ? 1 : zustand.seite, ...teil };
+    setGeaendert(naechst);
+    window.history.replaceState(null, '', `${window.location.pathname}${listenAdresse(naechst)}${window.location.hash}`);
+  }
+
+  function wahl(gruppe: string, wert: string, an: boolean) {
+    const neu = (liste: string[]) => (an ? [...new Set([...liste, wert])] : liste.filter((w) => w !== wert));
+    if (gruppe === 'tag') aendern({ schlagworte: neu(auswahl.tag) });
+    else if (gruppe === 'hersteller') aendern({ hersteller: neu(auswahl.hersteller) });
+    else aendern({ stand: neu(auswahl.stand) });
   }
 
   function zuruecksetzen() {
-    setSuche('');
-    setGewaehlt([]);
+    aendern({ suche: '', nurLieferbar: false, schlagworte: [], hersteller: [], stand: [] });
   }
+
+  function beiSortierung(wert: string) {
+    aendern({ sortierung: SORTIERUNGEN.find((s) => s.wert === wert)?.wert ?? LISTEN_STANDARD.sortierung });
+  }
+
+  function seiteWaehlen(ziel: number) {
+    seitenwechsel.current = true;
+    aendern({ seite: ziel }, false);
+  }
+
+  const suchfeld = (
+    <Field label="Suche" hint="Zum Beispiel Schlüsselkasten, Briefkasten oder Pflege.">
+      {({ id, describedBy }) => (
+        <TextInput
+          id={id}
+          aria-describedby={describedBy}
+          type="search"
+          inputMode="search"
+          autoComplete="off"
+          value={zustand.suche}
+          placeholder="Name, Einsatz oder Schlagwort"
+          onChange={(event) => aendern({ suche: event.currentTarget.value })}
+        />
+      )}
+    </Field>
+  );
+
+  const lieferbarSchalter = zeigeFilter ? (
+    <label className="inline-flex min-h-touch cursor-pointer items-center gap-3 text-body text-foreground">
+      <input
+        type="checkbox"
+        className="size-6 shrink-0 cursor-pointer accent-accent"
+        checked={zustand.nurLieferbar}
+        onChange={(event) => aendern({ nurLieferbar: event.currentTarget.checked })}
+      />
+      Nur sofort lieferbar
+    </label>
+  ) : undefined;
 
   return (
     <div className={cn('grid gap-6', className)}>
-      {zeigeFilter && (
-        <form
-          role="search"
-          aria-label="Artikel durchsuchen und filtern"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <Field label="Suche" hint="Zum Beispiel Schlüsselkasten, Briefkasten oder Pflege.">
-            {({ id, describedBy }) => (
-              <TextInput
-                id={id}
-                aria-describedby={describedBy}
-                type="search"
-                inputMode="search"
-                autoComplete="off"
-                value={suche}
-                placeholder="Name, Einsatz oder Schlagwort"
-                onChange={(event) => setSuche(event.target.value)}
-              />
-            )}
-          </Field>
+      {/* Mobil steht der Knopf „Filter“ mit Abstand über der Werkzeugleiste; ab 1024 px die Seitenleiste daneben. */}
+      <div className={zeigeFilter ? 'grid gap-4 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start lg:gap-8' : undefined}>
+        {zeigeFilter ? (
+          <FilterLeiste
+            className="lg:self-start"
+            kopf={suchfeld}
+            gruppen={gruppen}
+            aktiv={aktiv}
+            beiWahl={wahl}
+            beiZuruecksetzen={zuruecksetzen}
+          />
+        ) : null}
 
-          {alleSchlagworte.length > 0 && (
-            <>
-              {/* Am Smartphone einklappbar, ab Tablet immer sichtbar */}
-              <div className="mt-4 md:hidden">
-                <Button
-                  type="button"
-                  variant="outline"
-                  fullWidth
-                  aria-expanded={filterOffen}
-                  aria-controls={panelId}
-                  onClick={() => setFilterOffen((offen) => !offen)}
-                >
-                  <GlyphFilter size={17} />
-                  {filterOffen ? 'Schlagworte ausblenden' : 'Schlagworte anzeigen'}
-                  {gewaehlt.length > 0 && <Badge tone="accent">{gewaehlt.length} aktiv</Badge>}
+        <div className="grid min-w-0 content-start gap-6">
+          {/* Die Trefferzeile ist das Fokusziel nach einem Seitenwechsel (trefferRef). */}
+          <Werkzeugleiste
+            treffer={`${formatNumber(treffer.length)} Artikel`}
+            sortierung={zeigeFilter ? { aktuell: zustand.sortierung, optionen: [...SORTIERUNGEN] } : undefined}
+            beiSortierung={beiSortierung}
+            zusatz={lieferbarSchalter}
+            trefferRef={anfangRef}
+          />
+
+          {hinweis}
+
+          {sichtbar.length > 0 ? (
+            // Raster in der Shop-Breite: neben der Seitenleiste 3 Spalten ab 1024 px, 4 ab 1536 px; sonst 4 ab 1280 px.
+            <ul
+              className={cn(
+                'grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6',
+                zeigeFilter ? 'lg:grid-cols-3 2xl:grid-cols-4' : 'xl:grid-cols-4',
+              )}
+            >
+              {sichtbar.map((article) => (
+                <li key={article.id}>
+                  <ArtikelKachel article={article} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Leerzustand
+              titel="Keine Artikel mit diesen Filtern"
+              satz="Passen Sie die Auswahl an oder setzen Sie die Filter zurück."
+              aktion={
+                <Button type="button" variant="outline" onClick={zuruecksetzen}>
+                  <GlyphZuruecksetzen size={16} />
+                  Filter zurücksetzen
                 </Button>
-              </div>
-
-              <fieldset id={panelId} className={cn('mt-4 md:block', filterOffen ? 'block' : 'hidden')}>
-                <legend className="text-small font-semibold text-foreground">Schlagworte</legend>
-                <p className="mt-1 text-small leading-snug text-foreground-muted">
-                  Jedes weitere Schlagwort zeigt zusätzliche Artikel.
-                </p>
-                {/* Schlagwort-Kästchen: 24 px in 44 px Trefferfläche, gewählt in Markenblau (Dokument 10, Abschnitt 4.1) */}
-                <ul className="mt-3 flex flex-wrap gap-x-6">
-                  {alleSchlagworte.map((tag) => (
-                    <li key={tag}>
-                      <label className="flex min-h-touch cursor-pointer items-center gap-3 text-body text-foreground">
-                        <input
-                          type="checkbox"
-                          className="size-6 shrink-0 cursor-pointer rounded-[4px] border-border-strong accent-accent"
-                          checked={gewaehlt.includes(tag)}
-                          onChange={() => umschalten(tag)}
-                        />
-                        {tag}
-                      </label>
-                    </li>
-                  ))}
-                </ul>
-              </fieldset>
-            </>
+              }
+            />
           )}
 
-          <div className="mt-4 flex min-h-touch flex-wrap items-center justify-between gap-3">
-            <p className="text-small tabular-nums text-foreground-muted" aria-live="polite">
-              <strong className="font-bold text-foreground">{formatNumber(treffer.length)}</strong>
-              {'\u00a0'}Artikel von {formatNumber(articles.length)}
-            </p>
-
-            {/* „Filter zurücksetzen“ erscheint nur, wenn ein Filter aktiv ist */}
-            {aktiv > 0 && (
-              <Button type="button" variant="ghost" onClick={zuruecksetzen}>
-                <GlyphZuruecksetzen size={15} />
-                Filter zurücksetzen
-              </Button>
-            )}
-          </div>
-        </form>
-      )}
-
-      {hinweis}
-
-      {treffer.length > 0 ? (
-        // Raster in der Shop-Breite: 4 Spalten ab 1280 px, 2 ab 768 px, mobil eine (Dokument 10, Abschnitt 4.1).
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
-          {treffer.map((article) => (
-            <li key={article.id}>
-              <ArtikelKachel article={article} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="max-w-[797px] rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
-          <p className="text-title font-bold text-foreground">Zu Ihrer Auswahl passt kein Artikel.</p>
-          <p className="mt-2 text-body text-foreground-muted">
-            Setzen Sie die Filter zurück oder suchen Sie mit einem anderen Begriff.
-          </p>
-          <Button type="button" variant="outline" onClick={zuruecksetzen} className="mt-6">
-            <GlyphZuruecksetzen size={16} />
-            Filter zurücksetzen
-          </Button>
+          {gesamtSeiten > 1 ? (
+            <Seitenzahlen
+              aktuell={seite}
+              gesamt={gesamtSeiten}
+              hrefFuer={(ziel) => listenAdresse({ ...zustand, seite: ziel }) || '?'}
+              beiSeite={seiteWaehlen}
+            />
+          ) : null}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -191,9 +314,56 @@ function staffelZeile(preis: ReturnType<typeof preisAb>): string | null {
 }
 
 /**
+ * Handlung der Kaufkarte (A-110, Plan E1-02), allein aus den Daten: Schnellkauf mit einem Stück für lieferbare
+ * Artikel ohne Ausführungswahl (Beispiele mit gesperrtem Knopf und Grund), „Ausführung wählen“ bei Varianten,
+ * „Anfragen“ bei Artikeln auf Anfrage. Fahrzeugteile führen zur Artikelseite, bis die Nachweisfrage geklärt ist
+ * (R13); nicht Lieferbares zeigt nur die Verfügbarkeit.
+ */
+function kartenHandlung(article: ListenArtikel, verfuegbarkeit: ReturnType<typeof artikelVerfuegbarkeit>, bildUrl?: string) {
+  const zurSeite = artikelPfad(article.slug);
+  if (verfuegbarkeit === 'auf-anfrage') {
+    return (
+      <ButtonLink href={artikelAnfragePfad(article.name)} variant="outline" size="lg" fullWidth prefetch={false}>
+        Anfragen
+      </ButtonLink>
+    );
+  }
+  if (verfuegbarkeit !== 'lieferbar') return undefined;
+  if ((article.varianten?.length ?? 0) > 0) {
+    return (
+      <ButtonLink href={zurSeite} variant="outline" size="lg" fullWidth aria-label={`Ausführung wählen: ${article.name}`}>
+        Ausführung wählen
+      </ButtonLink>
+    );
+  }
+  if (article.istFahrzeugteil || article.shippingClass === 'code-schluessel') {
+    return (
+      <ButtonLink href={zurSeite} variant="outline" size="lg" fullWidth aria-label={`Zum Artikel: ${article.name}`}>
+        Zum Artikel
+      </ButtonLink>
+    );
+  }
+  return (
+    <InDenWarenkorb
+      artikel={{
+        id: article.id,
+        name: article.name,
+        priceCents: article.priceCents,
+        bulkPrices: article.bulkPrices,
+        maxQty: article.maxQty,
+        shippingClass: article.shippingClass,
+        example: article.example,
+      }}
+      bildUrl={bildUrl}
+    />
+  );
+}
+
+/**
  * Karte im Raster der Artikellisten (Dokument 10, Abschnitt 4.2): Foto oder ruhiger Platzhalter, Hersteller
- * nur gepflegt, Titel als Link, Preis mit „je Stück“ und Staffelzeile, Verfügbarkeit. Ohne Lieferbarkeit kein
- * Preis, nur die Verfügbarkeit (FA-22-10). Kein Warenkorbknopf.
+ * nur gepflegt, Titel als Link, Preis mit „je Stück“, Staffelzeile und Pflichtzusatz, Verfügbarkeit. Ohne
+ * Lieferbarkeit kein Preis, nur die Verfügbarkeit (FA-22-10). Darunter die Handlung (A-110). Der Pflichtzusatz
+ * steht in jeder Karte, weil die Karte auch außerhalb der Artikellisten steht (/shop, Startseite, Suche; R9).
  */
 export function ArtikelKachel({ article }: { article: ListenArtikel }) {
   const preis = preisAb(article);
@@ -214,10 +384,13 @@ export function ArtikelKachel({ article }: { article: ListenArtikel }) {
         <>
           <p className="text-small text-foreground-muted">je Stück</p>
           {staffel && <p className="mt-1 text-small text-foreground-muted">{staffel}</p>}
+          {/* Über dem Kartenlink (relative z-10), damit „Versandkosten“ klickbar bleibt (A-110). */}
+          <PreisHinweis className="relative z-10 mt-1" />
         </>
       }
       verfuegbarkeit={verfuegbarkeit}
       lieferzeit={lieferzeit}
+      handlung={kartenHandlung(article, verfuegbarkeit, foto?.url)}
     />
   );
 }

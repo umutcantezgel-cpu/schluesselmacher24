@@ -109,6 +109,29 @@ describe('Bestellknöpfe der Codesuche', () => {
     // Je Treffer mit Bestellweg ein Knopf: einer zum Warenkorb, einer zur Anfrage, keiner für „nicht lieferbar“.
     expect(html.match(/<span class="sr-only">: /g)).toHaveLength(2);
   });
+
+  it('der Zeilenlink eines bestellbaren Treffers trägt den Code, die übrigen Zeilen nicht (A-110)', () => {
+    const lines = [
+      linie('ms-01', { manufacturerId: 'testwerk', system: 'A' }),
+      linie('ms-02', { manufacturerId: 'testwerk', system: 'B', availability: 'nicht-lieferbar' }),
+      linie('ms-03', { manufacturerId: 'testwerk', system: 'C', availability: 'auf-anfrage' }),
+    ].map((l) => ({ ...l, codePattern: '^[0-9]{4}$' }));
+    const html = renderToStaticMarkup(<ShopListe lines={lines} hersteller={STAMM} startSuche="0812" />);
+    // Zeile und Knopf führen beide mit dem Code zur Produktseite.
+    expect(html.match(/href="\/schluessel-nach-code\/ms-01\?code=0812"/g)).toHaveLength(2);
+    // Ohne Warenkorbweg bleibt der Zeilenlink ohne Code.
+    expect(html).toContain('href="/schluessel-nach-code/ms-02"');
+    expect(html).toContain('href="/schluessel-nach-code/ms-03"');
+    expect(html).not.toContain('ms-02?code=');
+    expect(html).not.toContain('ms-03?code=');
+  });
+
+  it('ohne Codesuche tragen die Zeilenlinks keinen Code', () => {
+    const lines = [linie('ms-01', { manufacturerId: 'testwerk', system: 'A' })].map((l) => ({ ...l, codePattern: '^[0-9]{4}$' }));
+    const html = renderToStaticMarkup(<ShopListe lines={lines} hersteller={STAMM} />);
+    expect(html).toContain('href="/schluessel-nach-code/ms-01"');
+    expect(html).not.toContain('?code=');
+  });
 });
 
 describe('Kasten statt Kaufbereich (FA-INHALT-03I, L-01, L-05)', () => {
@@ -151,7 +174,8 @@ describe('Staffelhinweis in der Liste wie auf der Produktseite (FA-INHALT-03I, L
     const html = renderToStaticMarkup(
       <LinienListe lines={[{ ...basis, bulkPrices: [{ minQty: 5, priceCents: 600 }, { minQty: 3, priceCents: 700 }] }]} />,
     );
-    expect(html).toMatch(/Staffelpreis ab 3\s*Stück/);
+    // Zahl und „Stück“ bleiben mit einem geschützten Leerzeichen zusammen (kein Umbruch dazwischen).
+    expect(html).toContain('Staffelpreis ab 3\u00a0Stück');
   });
 
   it('ohne gültige Stufe kein Staffelhinweis', () => {

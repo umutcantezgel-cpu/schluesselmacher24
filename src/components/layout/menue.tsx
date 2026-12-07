@@ -25,7 +25,8 @@ import { GlyphUhr } from '@/components/visual/glyphen/uhr';
 import { GlyphWinkelRechts } from '@/components/visual/glyphen/winkel-rechts';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { SM24_CADENCE } from '@/components/visual/motion/springs';
-import { aktiverEintrag, rubrikAbschnitte, type NavGruppe } from '@/lib/navigation';
+import { aktiverEintrag, rubrikAbschnitte, type NavGruppe, type ShopMenue } from '@/lib/navigation';
+import { formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
 
 /* ==========================================================================
@@ -227,11 +228,13 @@ export interface MenueProps {
   erreichbarkeit?: { kernaussage: string; zeilen: readonly string[] } | null;
   /** Telefon aus den Einstellungen; ohne `href` entfällt „Anrufen“. */
   telefon?: { anzeige: string; href: string | null } | null;
+  /** Block „Shop“ (A-110) am Anfang des schmalen Menüs; ohne Kategorien entfällt er. */
+  shop?: ShopMenue | null;
   /** Bekommt beim Schließen den Fokus zurück: der Menüknopf, der das Menü geöffnet hat. */
   rueckfokus?: RefObject<HTMLElement | null>;
 }
 
-export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, telefon, rueckfokus }: MenueProps) {
+export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, telefon, shop, rueckfokus }: MenueProps) {
   const baum = useMemo(() => menueBaum(gruppen), [gruppen]);
   const breit = useSyncExternalStore(breitAbonnieren, breitJetzt, breitServer);
   const basis = useId();
@@ -355,7 +358,7 @@ export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, 
           (breit ? (
             <BreitesMenue key={durchlauf} {...teile} />
           ) : (
-            <SchmalesMenue key={durchlauf} {...teile} erreichbarkeit={erreichbarkeit} telefon={telefon} />
+            <SchmalesMenue key={durchlauf} {...teile} erreichbarkeit={erreichbarkeit} telefon={telefon} shop={shop} />
           ))}
       </div>
     </>
@@ -543,6 +546,47 @@ function BreitesMenue({ baum, auswahl, setAuswahl, pathname, basis, schliessenRe
 interface SchmalProps extends InhaltProps {
   erreichbarkeit?: MenueProps['erreichbarkeit'];
   telefon?: MenueProps['telefon'];
+  shop?: MenueProps['shop'];
+}
+
+/**
+ * Block „Shop“ (A-110): die sichtbaren Hauptkategorien, darunter „Alle Kategorien“ zu /shop. Die Zahl in Klammern
+ * steht nur bei Produkten (mehr als null, Feld `anzahl` nicht `null`), so wie auf /shop; „(0)“ gibt es nicht.
+ * Eigene Überschrift, damit der Block als Abschnitt angesagt wird; die Zeilen sind Textlinks, keine Schalter.
+ */
+function ShopBlock({ shop, basis, pathname }: { shop: ShopMenue; basis: string; pathname: string }) {
+  const titel = `${basis}-shop`;
+  return (
+    <section aria-labelledby={titel} className="border-b border-border pb-2 pt-4">
+      <h3 id={titel} className="px-6 text-small font-semibold text-foreground-muted">
+        Shop
+      </h3>
+      <ul className="mt-2 border-t border-border">
+        {shop.kategorien.map((punkt) => (
+          <li key={punkt.key} className="border-b border-border">
+            <Link
+              href={punkt.href}
+              aria-current={istSeite(pathname, punkt.href) ? 'page' : undefined}
+              className={cn(ZEILE_SCHMAL, 'justify-between text-foreground')}
+            >
+              <span className="min-w-0">{punkt.label}</span>
+              {punkt.anzahl !== null && punkt.anzahl > 0 && (
+                <span className="shrink-0 tabular-nums text-foreground-muted">({formatNumber(punkt.anzahl)})</span>
+              )}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={shop.alle.href}
+        aria-current={istSeite(pathname, shop.alle.href) ? 'page' : undefined}
+        className={cn(ZEILE_SCHMAL, 'gap-2', PFEIL_LINK)}
+      >
+        {shop.alle.label}
+        <GlyphPfeilRechts size={20} aria-hidden="true" />
+      </Link>
+    </section>
+  );
 }
 
 /** Kennung der Knöpfe, auf die der Fokus nach einem Ebenenwechsel springt. */
@@ -570,6 +614,7 @@ function SchmalesMenue({
   beiLinkKlick,
   erreichbarkeit,
   telefon,
+  shop,
 }: SchmalProps) {
   const { bereich, kategorie } = gewaehlt(baum, auswahl);
   const ebene2 = `${basis}-ebene-2`;
@@ -609,8 +654,9 @@ function SchmalesMenue({
       </div>
 
       <nav aria-label="Hauptnavigation" className="relative min-h-0 flex-1 overflow-hidden" onClick={beiLinkKlick}>
-        {/* Ebene 1: Suche, Bereiche, Erreichbarkeit und Anrufen */}
+        {/* Ebene 1: Shop (A-110), Suche, Bereiche, Erreichbarkeit und Anrufen */}
         <div inert={auswahl.ebene !== 1} className={cn(EBENE, ebeneKlassen(1, auswahl.ebene))}>
+          {shop && <ShopBlock shop={shop} basis={basis} pathname={pathname} />}
           <div className="px-6 pt-4">
             <Seitensuche variante="menue" />
           </div>

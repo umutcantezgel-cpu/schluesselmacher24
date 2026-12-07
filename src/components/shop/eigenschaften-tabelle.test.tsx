@@ -51,3 +51,33 @@ describe('EigenschaftenTabelle', () => {
     expect(html).toMatch(/<caption class="[^"]*text-left[^"]*"/);
   });
 });
+
+describe('EigenschaftenTabelle (Beschriftung, A-110)', () => {
+  it('zeigt die Beschriftung sichtbar, wenn nichts anderes gesagt ist', () => {
+    const html = renderToStaticMarkup(<EigenschaftenTabelle zeilen={zeilen} titel="Eigenschaften" />);
+    expect(html).toMatch(/<caption class="(?![^"]*sr-only)[^"]*">Eigenschaften<\/caption>/);
+  });
+
+  it('blendet die Beschriftung für Bildschirmleser ein, wenn die Überschrift schon auf der Seite steht', () => {
+    const html = renderToStaticMarkup(<EigenschaftenTabelle zeilen={zeilen} titel="Eigenschaften" titelVerborgen />);
+    expect(html).toMatch(/<caption class="[^"]*sr-only[^"]*">Eigenschaften<\/caption>/);
+  });
+
+  it('richtet die Werte mit Tabellenziffern aus', () => {
+    const html = renderToStaticMarkup(<EigenschaftenTabelle zeilen={zeilen} />);
+    expect(klassen(html.match(/<td[^>]*>/)?.[0] ?? '')).toContain('tabular-nums');
+  });
+});
+
+describe('EigenschaftenTabelle (Codeangaben, A-110)', () => {
+  it('setzt nur Werte mit mono in die Mono-Schrift', () => {
+    const html = renderToStaticMarkup(
+      <EigenschaftenTabelle zeilen={[{ name: 'Codebereich', wert: '1 bis 500', mono: true }, ...zeilen]} />,
+    );
+    const werte = [...html.matchAll(/<td class="([^"]*)">/g)].map((m) => m[1].split(' '));
+    expect(werte).toHaveLength(3);
+    expect(werte[0]).toContain('font-mono');
+    expect(werte[1]).not.toContain('font-mono');
+    expect(werte[2]).not.toContain('font-mono');
+  });
+});

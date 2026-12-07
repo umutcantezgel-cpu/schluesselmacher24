@@ -1,6 +1,9 @@
 import type { ShopKategorie } from '@/lib/types';
 import { LEISTUNGS_ANFRAGE_PFAD, artikelAnfragePfad } from '@/lib/artikel';
 import { HINWEIS_PRODUKTE_FOLGEN } from '@/lib/data/defaults/kategorien';
+import { oeffentlicheEintraege } from '@/lib/beispiele';
+import { abPreisCents, preiseBestaetigt } from '@/lib/zylindersystem/kern';
+import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { ARTIKEL_PFAD, artikelDerKategorie, artikelListePfad, istBestellbar, kategorieKette } from '@/lib/data/shop';
 import type { Verfuegbarkeit } from '@/lib/types';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
@@ -127,4 +130,45 @@ export function anzahlJeKategorie(
     ergebnis.set(kategorie.id, zahl);
   }
   return ergebnis;
+}
+
+/**
+ * Ist der Weg dieser Kategorie ein Kaufweg (Kachel „Direkt bestellen“, A-110) statt einer Anfrage? Derselbe
+ * Maßstab wie `kategorieWeg`: der Konfigurator immer, Codeprodukte und Artikel nur mit Produkten. Eine
+ * Anfrage-Kategorie mit der Liste der Gehäuse und Ersatzteile als Ziel führt mit bestellbaren Teilen zu
+ * Produkten („Ansehen“ ohne Hinweis); dann ist auch sie ein Kaufweg (Gegenprüfung P9).
+ */
+export function istKaufweg(kategorie: Pick<ShopKategorie, 'art'> & Partial<Pick<ShopKategorie, 'ziel'>>, anzahl: number): boolean {
+  if (kategorie.art === 'konfigurator') return true;
+  if (kategorie.art === 'anfrage') return Boolean(kategorie.ziel && istTeileliste(kategorie.ziel)) && anzahl > 0;
+  return (kategorie.art === 'codeprodukte' || kategorie.art === 'artikel') && anzahl > 0;
+}
+
+/**
+ * Zeigt der Shop die gleichschließenden Systeme BKS PZ 88 und ABUS Magtec? Nur mit einer sichtbaren
+ * Konfigurator-Kategorie für gleichschließende Zylinder, so wie früher die Einstiege unter dieser Kategorie
+ * standen (Gegenprüfung P9). Verbirgt die Inhaberin die Kategorie, entfallen die Systeme auf /shop und auf der
+ * Startseite.
+ */
+export function zeigtZylinderSysteme(haupt: ReadonlyArray<Pick<ShopKategorie, 'art' | 'ziel'>>): boolean {
+  return haupt.some((k) => k.art === 'konfigurator' && k.ziel.startsWith('/gleichschliessende-zylinder'));
+}
+
+/**
+ * Öffentliche, bestellbare Standardartikel ohne Fahrzeugteile in der Reihenfolge der Daten (A-110, Band
+ * „Sofort lieferbar“ im Shop und Abschnitt „Direkt bestellen“ der Startseite). Beispiele bleiben draußen.
+ */
+export function sofortLieferbare<T extends { availability?: Verfuegbarkeit | null; example?: boolean; fahrzeugteil?: unknown }>(
+  artikel: readonly T[],
+): T[] {
+  return oeffentlicheEintraege(artikel).filter((a) => !a.fahrzeugteil && istBestellbar(a));
+}
+
+/**
+ * Ab-Preis eines gleichschließenden Systems (A-110): der günstigste Stückpreis aller Ausführungen aus der
+ * Preisliste. Sind die Preise nicht freigegeben oder fehlen Ausführungen, `null`; dann steht kein Betrag da.
+ */
+export function abPreisJeSystem(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen' | 'regeln' | 'preiseBestaetigt'>): number | null {
+  if (!preiseBestaetigt(daten) || daten.ausfuehrungen.length === 0) return null;
+  return Math.min(...daten.ausfuehrungen.map((a) => abPreisCents(daten, a)));
 }

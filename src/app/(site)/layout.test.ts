@@ -85,3 +85,19 @@ describe('Root-Layout', () => {
     expect(css).toMatch(/@media \(min-width: 768px\) \{\s*:root \{\s*--header-height: 6rem;\s*--kopf-kompakt: 6rem;/);
   });
 });
+
+describe('Root-Layout: Shop im Menü (A-110)', () => {
+  /* Der Block „Shop“ liest dieselben Daten und Regeln wie /shop; fehlen sie, entfällt er. */
+  it('zählt die Kategorien wie /shop und reicht sie an den Kopf weiter', () => {
+    const layout = readFileSync(path.join(__dirname, 'layout.tsx'), 'utf8');
+    expect(layout).toMatch(/getShopKategorien\(\)/);
+    expect(layout).toMatch(/const haupt = sichtbar\.filter\(\(k\) => !k\.eltern\)/);
+    expect(layout).toMatch(/anzahlJeKategorie\(alle, haupt, \{ codeprodukte: lines, artikel \}\)/);
+    expect(layout).toMatch(/kategorieWeg\(kategorie, anzahl, /);
+    // Zahl nur bei Produkten: Codeprodukte, Artikel und die Liste der Gehäuse und Ersatzteile; sonst null (keine „(0)“).
+    expect(layout).toMatch(/istTeileliste\(kategorie\.ziel\)/);
+    expect(layout).toMatch(/anzahl: zaehltProdukte \? anzahl : null/);
+    expect(layout).toMatch(/console\.error\('\[kopf\] Shop-Menü nicht geladen, Block entfällt', error\);\s*return null;/);
+    expect(layout).toContain('shop={shop}');
+  });
+});

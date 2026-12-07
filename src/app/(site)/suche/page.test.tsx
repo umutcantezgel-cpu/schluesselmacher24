@@ -2,8 +2,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
+import { formatCents } from '@/lib/format';
 
-/* Ergebnisseite „/suche“ (Paket S1): Treffer gruppiert, Leerzustand mit Kontakt, noindex. Erfundene Musterdaten (G4). */
+/* Ergebnisseite „/suche“ (Paket S1; Paket P8, A-110): Treffer gruppiert, Produkte zuerst, Leerzustand mit Anruf und
+ * Kontakt, noindex. Erfundene Musterdaten (G4). */
+
+// Telefonnummer für den Leerzustand; leer heißt: Platzhalter aus den Standarddaten, also kein Anruf-Knopf.
+const steuer = vi.hoisted(() => ({ telefon: undefined as string | undefined, ohneBeispiele: false }));
 
 vi.mock('@/lib/data', async () => {
   const { defaults: d } = await import('@/lib/data/defaults');
@@ -12,6 +17,12 @@ vi.mock('@/lib/data', async () => {
     getKategorien: async () => d.kategorien(),
     getCodeLines: async () => d.codeLines(),
     getGuides: async () => d.guides(),
+    getCollection: async () =>
+      steuer.ohneBeispiele ? d.standardArticles().map((a) => ({ ...a, example: false })) : d.standardArticles(),
+    getSettings: async () => {
+      const einstellungen = d.settings();
+      return steuer.telefon ? { ...einstellungen, company: { ...einstellungen.company, phone: steuer.telefon } } : einstellungen;
+    },
   };
 });
 
@@ -61,5 +72,66 @@ describe('Ergebnisseite /suche', () => {
     const html = await seite();
     expect(html).toContain('role="search"');
     expect(html).toContain('action="/suche"');
+  });
+
+  it('zeigt Anrufen mit tel-Link, wenn eine Telefonnummer gepflegt ist', async () => {
+    steuer.telefon = '0641 000 0000';
+    try {
+      const html = await seite('Fahrradschloss');
+      expect(html).toContain('href="tel:+496410000000"');
+      expect(html).toContain('>Anrufen<');
+      expect(html).toContain('>Kontakt<');
+    } finally {
+      steuer.telefon = undefined;
+    }
+  });
+
+  it('lässt Anrufen weg, solange die Telefonnummer ein Platzhalter ist', async () => {
+    const html = await seite('Fahrradschloss');
+    expect(html).not.toContain('>Anrufen<');
+    expect(html).not.toContain('href="tel:');
+  });
+
+  it('zeigt Produkte mit Artikel als Kaufkarte, mit Typ-Label bei Leistungen', async () => {
+    steuer.ohneBeispiele = true;
+    try {
+      const artikel = defaults.standardArticles()[0];
+      const html = await seite(artikel.name);
+      expect(html).toContain('>Produkte<');
+      expect(html).toContain(`href="/artikel/${artikel.slug}"`);
+      // Kaufkarte im Raster, nicht als Listenzeile (Gegenprüfung P8): Karte mit Preis und Pflichtzusatz (R9).
+      const raster = /<ul class="[^"]*\bgrid\b[^"]*md:grid-cols-2[^"]*xl:grid-cols-4[^"]*">([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? '';
+      const karte = [...raster.matchAll(/<article[\s\S]*?<\/article>/g)]
+        .map((m) => m[0])
+        .find((k) => k.includes(`href="/artikel/${artikel.slug}"`));
+      expect(karte).toBeDefined();
+      const text = (karte ?? '').replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0|\u202f/g, ' ');
+      expect(text).toContain(formatCents(artikel.priceCents).replace(/\u00a0|\u202f/g, ' '));
+      expect(text).toContain('inkl. 19 % USt., zzgl.');
+      const listen = [...html.matchAll(/<ul class="divide-y[^"]*">([\s\S]*?)<\/ul>/g)].map((m) => m[1]).join('');
+      expect(listen).not.toContain(`href="/artikel/${artikel.slug}"`);
+      const rubrik = defaults.rubriken().find((r) => r.status === 'live')!;
+      expect(await seite(rubrik.name)).toContain('>Leistung</span>');
+    } finally {
+      steuer.ohneBeispiele = false;
+    }
+  });
+
+  it('nennt die Trefferzahl oben', async () => {
+    steuer.ohneBeispiele = true;
+    try {
+      const artikel = defaults.standardArticles()[0];
+      const html = await seite(artikel.name);
+      expect(html).toMatch(/\d+ Treffer für „/);
+    } finally {
+      steuer.ohneBeispiele = false;
+    }
+  });
+
+  it('zeigt Beispiel-Artikel nie als Treffer', async () => {
+    const artikel = defaults.standardArticles()[0];
+    const html = await seite(artikel.name);
+    expect(html).not.toContain(`href="/artikel/${artikel.slug}"`);
+    expect(html).toContain('haben wir keine Seite gefunden');
   });
 });

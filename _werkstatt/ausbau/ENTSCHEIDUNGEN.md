@@ -889,3 +889,75 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Eine zweite Gegenprüfung mit zwei Linsen hat die sinngemäß übertragenen Stellen bestätigt: K20 und K21, den Kamerasatz für H03 und DE-H1 mobil sowie die Reihenfolge der Sätze. Sie fand einen Grammatikfehler: Der Lage-Satz von DE-H5 mobil steht jetzt in der Mehrzahl.
 - Treueprüfung 0 Probleme. Lose und Nummern sind unverändert (`--lose-fest`). Das Laufwerkzeug ist an einer Kopie getestet. Das Paket trägt Fassung 2 in Startanleitung, Warteschlange und Protokoll. Das ZIP `SM24-Runde3-Gemini-Fassung2.zip` liegt beim Nutzer; ein laufender Lauf mit Fassung 1 kann weiterlaufen, neue Versuche nehmen Fassung 2.
 
+## A-110 · Shop-Umbau: Aufbau, Bausteine und Abläufe eines Referenzshops im eigenen Erscheinungsbild (2026-12-07 04:15, Nutzer und Orchestrator)
+- Auftrag des Nutzers vom 07.12. mit der Designanalyse eines Fachhandels-Onlineshops als Referenz. Name, Analyse und Wortlaut liegen nur lokal unter `daten/` (G11, G13). Kern des Auftrags: „Bitte vergesst nicht, dass es nicht nur eine Informationspage ist, sondern wir wollen ja verkaufen. Das ist ja 'n Onlineshop. Es sieht aber aktuell noch nicht so aus wie 'n Onlineshop.“ Dazu soll die Seite die Gestaltungsmuster des Referenzshops übernehmen.
+- Auslegung des Orchestrators (zur Bestätigung beim Nutzer): Übernommen werden Aufbau, Bausteine und Abläufe, also die Kaufkarte mit Bild, Preis, Verfügbarkeit und Handlung auf jeder Fläche, Zähler an Links, sortier- und filterbare Listen, die Warenkorb-Schublade, die Kaufleiste und die Produktsuche mit Bildern. Alles erscheint im eigenen Erscheinungsbild (D-FARBE, IBM Plex, eigene Glyphen).
+- Nicht übernommen werden Markenwerte und Muster, die gegen Grenzen verstoßen (R4, R5, R9, R11, R13, UWG § 4 Nr. 3, TDDDG):
+  - Farben, Schriften, Logo, Texte, Fotos, schwarze Knöpfe, Verläufe;
+  - Bannerkarussell, Topseller-Abzeichen, Lagerstückzahlen;
+  - Standortwahl, Konto- und B2B-Funktionen, Streich- und Nettopreise;
+  - Schnellerfassung nach Artikelnummer, Mengenwähler in der Karte, Schalter zwischen Raster und Liste;
+  - Chat, Newsletter, Herkunftsparameter in Adressen.
+- Damit für den Shop-Umbau geöffnet:
+  - A-092-04: Der Sollwert `/shop` im Preis-Schnappschuss ist jetzt `['19,90 €']`. Das ist der Ab-Preis von BKS PZ 88 aus der verbindlichen Preisliste, gerechnet mit derselben Formel wie auf `/bks-pz-88`. Alle anderen Sollwerte sind unverändert, keine Prüfung ist gelockert (G8).
+  - A-092-19: Der Kopf hat einen Knopf „Shop“, das Menü einen Shop-Block mit den sichtbaren Hauptkategorien. Eine Zahl steht dort nur über null.
+  - A-092-36 und A-092-37: Die Kaufleiste legt selbst in den Warenkorb, wenn nichts mehr zu wählen ist. Sonst springt sie zur Auswahl. Auf der Codeprodukt-Seite springt sie mit „Nachweis ergänzen“ zum Nachweis, wenn nur noch das Foto fehlt.
+  - Festlegung 10 aus Dokument 10: Schnellkauf mit Menge 1 aus Karte und Liste für Standardartikel ohne Ausführungswahl, dazu Sortierung und „Nur lieferbare“ in den Artikellisten.
+  - A-092-15 gilt mit zwei Änderungen: Ein Code-Vorschlag führt auf `/schluessel-nach-code?code=…#codelinien`, und die Liste übernimmt den Code. Öffentliche Standardartikel stehen im Suchindex; er wird über die statische, für Suchmaschinen gesperrte Route `/suche/index-daten` geladen.
+- Umsetzung in neun Paketen nach dem Umbauplan (Maßnahmen E1 und E2):
+  - P1 Kern (SHOP-1): Hinzufügen-Hook, Schnellkauf-Knopf, gemeinsame Kaufleiste `components/shop/kauf-leiste.tsx` (ersetzt `artikel/[slug]/kauf-leiste.tsx`), Kaufzone der Produktkarte (E1-02).
+  - P2 Artikellisten (E1-03, E2-04, E2-07): Werkzeugleiste mit Trefferzeile als Fokusziel, Sortierung, „Nur lieferbare“, Filterleiste, Seitenzahlen und Leerzustand. Der Zustand steht in der Adresse (`q`, `sort`, `lieferbar`, `tag`, `hersteller`, `stand`, `seite`). Jeder Kartenpreis trägt den Pflichtzusatz.
+  - P3 Artikelseite (E1-05, E1-13, E1-14, E2-05): Baustein Kaufbox, Verfügbarkeit mit Erklärung per Klick, Zahlarten am Knopf, Eigenschaften als Tabelle.
+  - P4 Codeprodukt (E1-06, E1-07, E2-05): Kaufbox, Kaufleiste mit Handlung, technische Angaben als Tabelle mit verborgener Beschriftung. Mono steht nur für Codeangaben.
+  - P5 Codeliste (E1-04): Kaufliste mit „Schlüssel wählen“. Ein Code aus der Adresse wird übernommen und an Zeile und Knopf weitergegeben. Kein Schnellkauf (R13).
+  - P6 Schublade (E1-08): Positionen mit Bild, Anzahl im Titel, „Neu“ für einige Sekunden. Entfernen und Mengen bleiben auf `/warenkorb` (A-092-14). Die Schublade öffnet sich nicht von selbst.
+  - P7 Kopf und Menü (E1-09).
+  - P8 Suche (E1-10): Artikel mit Miniatur, Typ und Verfügbarkeit, keine Preise im Vorschlag. Auf der Ergebnisseite stehen die Produkte zuerst als Kaufkarten. Der Leerzustand bietet Anrufen und Kontakt.
+  - P9 `/shop` und Startseite (E1-11, E1-12, E2-07):
+    - `/shop` zeigt „Direkt bestellen“ als Kacheln, darunter „Sofort lieferbar“ und dann „Auf Anfrage“.
+    - Auf der Startseite steht „Direkt bestellen“ direkt nach den Aufgaben-Kacheln. Der Abschnitt entfällt, wenn er keine Karte hat.
+    - Zähler stehen an den Abschnittslinks.
+- Gegenprüfung: Je Paket gab es einen Prüfer und eine Nachbesserung per Workflow. Die Restbefunde hat der Orchestrator behoben:
+  - Pflichtzusatz an jedem Kartenpreis, auch auf `/shop`, auf der Startseite und in der Suche (R9);
+  - der Zähler „Alle Artikel“ entspricht der Liste, auf die er führt;
+  - die Systeme BKS PZ 88 und ABUS Magtec erscheinen nur mit sichtbarer Konfigurator-Kategorie;
+  - die Liste der Gehäuse und Ersatzteile zählt mit bestellbaren Teilen als Kaufweg;
+  - `/shop` steht im Fuß nur einmal; die Warnung „doppelter Schlüssel“ kam aus dem Bestand.
+  - Gleichlautende Treffer der Suche tragen ihren Menübereich, zum Beispiel „Schlüssel nachbestellen · Sperrschließungen“ und „· Schließanlagen“.
+  - Toter Link aus dem Bestand (seit F2): Die Suche führte die Hauptkategorie „Schlüssel nach Code“ auf `/schluessel-nach-code/kategorie/schluessel-nach-code`. Eine solche Seite gibt es nur für Unterkategorien, daher eine 404. Ein Test hatte die falsche Adresse sogar festgeschrieben. Jetzt führen nur Unterkategorien der Codeprodukte auf ihre Kategorieseite, alle anderen Kategorien auf ihr gepflegtes Ziel. Der Test ist berichtigt und deckt die Unterkategorie ab. Gefunden hat den Fehler die Live-Sichtprüfung; danach wurden alle Ziele des Suchindex abgerufen.
+- Entscheidungen des Orchestrators:
+  - Der Shop-Knopf im Kopf behält das gemeinsame Knopfformat samt Vergrößerung beim Darüberfahren (Befund P7, niedrig). Ein Format für alle Kopfknöpfe geht vor.
+  - Bilder statt Platzhalter auf Systemkarten und Kacheln: BKS PZ 88 bekommt das Formbild K19 (Doppelzylinder), ABUS Magtec K20 (Knaufzylinder). Beide Bauformen führen die Systeme; die Bilder stehen mit „Symbolbild“. Die Konfigurator-Karte der Startseite trägt das Kategoriebild K07, weil sie für die Kategorie steht. Ein gepflegtes Produktfoto aus den Bildstellen geht vor.
+  - Die Einleitung von „Direkt bestellen“ auf `/shop` ist neutral gefasst, weil ABUS Magtec ohne freigegebene Preise in einer Anfrage endet (R4).
+  - Fahrzeugteile haben keinen Schnellkauf, bis die Nachweisfrage geklärt ist (R13). Codelinien und Zylindersysteme führen immer zur Seite mit Nachweis bzw. Konfigurator.
+- Neue Texte, Entwürfe zur Prüfung durch den Inhaber (R10):
+  - „Diese Kategorien und Systeme wählen Sie direkt im Shop aus.“ (ohne Systeme: „Diese Kategorien wählen Sie direkt im Shop aus.“)
+  - „Sofort lieferbar“ mit „Standardartikel, die lieferbar sind und sich direkt in den Warenkorb legen lassen.“
+  - „Auf Anfrage“ mit „Diese Kategorien fragen Sie bei uns an.“
+  - Knöpfe „Zusammenstellen“, „Schlüssel wählen“, „Ausführung wählen“, „Nachweis ergänzen“, „Code eingeben“
+  - Staffelzeile „Staffelpreis ab N Stück“ bzw. „ab N Stück je …“
+  - Leerzustand der Listen „Keine Artikel mit diesen Filtern“ mit „Passen Sie die Auswahl an oder setzen Sie die Filter zurück.“
+  - Sortierung „Empfohlen“ (Reihenfolge des Inhabers), „Preis aufsteigend“, „Preis absteigend“, „Name A bis Z“
+  - Suche: Platzhalter „Produkt, Schlüsselcode oder Leistung suchen“ und Code-Vorschlag „Passende Produkte anzeigen“
+  - Schublade „Ihr Warenkorb ist leer“
+- Prüfungen am 07.12.2026, 04:33:
+  - tsc und ESLint ohne Befund.
+  - Unit: 413 Dateien, 6982 grün, 2 übersprungen. DB: 40 Dateien, 234 grün.
+  - Build grün; `/shop` und `/suche/index-daten` sind statisch.
+  - Sichtprüfung mit Beispielen: 66 Aufrufe auf sechs Breiten ohne Befund, an jedem Tastaturhalt ein sichtbarer Fokus.
+  - Live ohne Beispiele: 48 Aufrufe; der einzige Befund war der tote Link, jetzt behoben.
+  - Nach neuem Build sind alle 49 Ziele des Suchindex und alle 72 Links der Prüfseiten erreichbar, ohne Fehlanfragen.
+- Live-Stand: Live gibt es heute nichts zu kaufen. Alle Codelinien und Standardartikel sind Beispiele und öffentlich ausgeblendet.
+  - `/shop` zeigt live den Konfigurator, BKS PZ 88 mit „ab 19,90 €“ und ABUS Magtec mit „Preise in Abstimmung“.
+  - Das Band „Sofort lieferbar“, die Code-Karte und die Artikelkarten erscheinen erst mit echten Angeboten.
+  - Nach einer Artikeländerung am Livegang `/suche/index-daten` abrufen und mit den Daten vergleichen. Ob `revalidatePath('/', 'layout')` die statische Route erneuert, ist nicht belegt.
+- Offen beim Inhaber (G9 und Daten):
+  - echte Angebote mit Preis, Staffel, Höchstmenge, Lieferzeit und GPSR-Angaben (E1-01), Produktfotos mit Nutzungsrecht;
+  - verbindliche Lieferzeiten und Erklärtexte zur Verfügbarkeit;
+  - Nachweis für Fahrzeugteile (R13); Belegung der mobilen Aktionsleiste (D-LEISTE, E2-08);
+  - ob die Schublade sich nach dem Hinzufügen öffnet und dort entfernt werden darf;
+  - „Zuletzt angesehen“ und Merkliste nur mit Absicherung nach TDDDG § 25 (E2-01, E2-03);
+  - Kennzeichen (F-04-4, E2-06), Zubehör (E2-02), Kaufberatung je Kategorie (E2-09);
+  - Start von Bestellung und Online-Zahlung; Autoschlüssel als Ware (FA-SHOP-06);
+  - Freigabe der Ab-Preise auf `/shop` und der Startseite und des neuen Platzes von „Direkt bestellen“;
+  - Bestätigung der Auslegung, welche Muster übernommen werden und welche nicht.

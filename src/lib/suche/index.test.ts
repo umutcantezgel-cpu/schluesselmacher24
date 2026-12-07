@@ -1,9 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { ArtikelVariante, StandardArticle } from '@/lib/types';
 import { defaults } from '@/lib/data/defaults';
 import {
   baueIndex,
   codeVorschlag,
+  eigeneBildAdresse,
+  INDEX_ADRESSE,
   istSchluesselCode,
   ladeIndex,
   markiere,
@@ -56,11 +59,34 @@ describe('baueIndex', () => {
     expect(gefunden?.bereich).toBe('Leistungen');
   });
 
-  it('enthält eine sichtbare Shop-Kategorie unter Produkte', () => {
+  it('enthält eine sichtbare Shop-Kategorie unter Produkte; die Hauptkategorie der Codeprodukte führt zu ihrem Ziel', () => {
     const kategorie = defaults.kategorien().find((k) => k.art === 'codeprodukte' && !k.eltern)!;
     const gefunden = eintraege.find((e) => e.titel === kategorie.name && e.bereich === 'Produkte');
     expect(gefunden).toBeDefined();
-    expect(gefunden?.href).toBe(`/schluessel-nach-code/kategorie/${kategorie.slug}`);
+    // Eine Seite unter /schluessel-nach-code/kategorie/… gibt es nur für Unterkategorien; für die Hauptkategorie
+    // wäre sie eine 404 (Live-Sichtprüfung A-110).
+    expect(gefunden?.href).toBe(kategorie.ziel);
+    expect(gefunden?.href).not.toContain('/kategorie/');
+  });
+
+  it('führt eine sichtbare Unterkategorie der Codeprodukte zu ihrer Kategorieseite', () => {
+    const haupt = defaults.kategorien().find((k) => k.art === 'codeprodukte' && !k.eltern)!;
+    const unter = {
+      id: 'test-unterkategorie',
+      slug: 'test-unterkategorie',
+      name: 'Testunterkategorie',
+      beschreibung: 'Erfundene Unterkategorie für den Test.',
+      eltern: haupt.id,
+      reihenfolge: 999,
+      art: 'codeprodukte' as const,
+      ziel: '',
+      sichtbar: true,
+      fruehereAdressen: [],
+    };
+    const gefunden = baueIndex({ ...quellen(), kategorien: [...defaults.kategorien(), unter] }).find(
+      (e) => e.titel === unter.name && e.bereich === 'Produkte',
+    );
+    expect(gefunden?.href).toBe(`/schluessel-nach-code/kategorie/${unter.slug}`);
   });
 
   it('nimmt eine Codelinie mit Hersteller und Ziel auf', () => {
@@ -85,6 +111,20 @@ describe('baueIndex', () => {
 
   it('ist eine reine Funktion: gleiche Eingabe, gleicher Index', () => {
     expect(index()).toEqual(index());
+  });
+
+  it('unterscheidet gleichlautende Titel im selben Bereich durch ihren Menübereich, sonst kein Hinweis (A-110)', () => {
+    const gleich = eintraege.filter((e) => e.bereich === 'Leistungen' && e.titel === 'Schlüssel nachbestellen');
+    expect(gleich.length).toBeGreaterThan(1);
+    const hinweise = gleich.map((e) => e.hinweis);
+    for (const hinweis of hinweise) expect(hinweis).toBeTruthy();
+    expect(new Set(hinweise).size).toBe(gleich.length);
+    // Ein eindeutiger Titel bleibt ohne Hinweis.
+    const zahl = new Map<string, number>();
+    for (const e of eintraege) zahl.set(`${e.bereich}|${e.titel}`, (zahl.get(`${e.bereich}|${e.titel}`) ?? 0) + 1);
+    const eindeutig = eintraege.filter((e) => zahl.get(`${e.bereich}|${e.titel}`) === 1);
+    expect(eindeutig.length).toBeGreaterThan(0);
+    expect(eindeutig.every((e) => e.hinweis === undefined)).toBe(true);
   });
 
   it('lädt die Standarddaten ohne Musterlinien', async () => {
@@ -112,7 +152,9 @@ describe('istSchluesselCode und codeVorschlag', () => {
     expect(codeVorschlag('HU 66')).toMatchObject({
       titel: 'Schlüssel nach Code: HU 66',
       bereich: 'Produkte',
-      href: '/schluessel-nach-code#codelinien',
+      href: '/schluessel-nach-code?code=HU%2066#codelinien',
+      typ: 'Schlüssel nach Code',
+      hinweis: 'Passende Produkte anzeigen',
     });
     expect(codeVorschlag('Zylinder')).toBeNull();
   });
@@ -182,3 +224,144 @@ describe('markiere', () => {
     expect(markiere('Kontakt', 'zylinder')).toEqual([{ text: 'Kontakt', treffer: false }]);
   });
 });
+
+/* A-110, Paket P8: Artikel, Typ-Label, Bild-Regel, Beispiel-Ausschluss und die beiden Ladewege des Index. */
+
+const leer = { rubriken: [], kategorien: [], codeLines: [], guides: [] };
+// Die Standardvorlagen sind alle Beispiele; für die Tests wird eine Kopie als öffentlicher Artikel genommen.
+const echterArtikel = (): StandardArticle => ({ ...defaults.standardArticles()[0], example: false });
+const artikelTreffer = (eintraege: SucheEintrag[]) => eintraege.filter((e) => e.typ === 'Artikel');
+
+describe('Artikel im Index (A-110, P8)', () => {
+  it('nimmt einen öffentlichen Artikel unter Produkte mit Typ, Ziel, ID und Verfügbarkeit auf', () => {
+    const artikel = echterArtikel();
+    const [eintrag] = artikelTreffer(baueIndex({ ...leer, artikel: [artikel] }));
+    expect(eintrag).toMatchObject({
+      titel: artikel.name,
+      bereich: 'Produkte',
+      href: `/artikel/${artikel.slug}`,
+      typ: 'Artikel',
+      id: artikel.id,
+      verfuegbarkeit: artikel.availability ?? 'lieferbar',
+    });
+  });
+
+  it('sucht in Name, Hersteller und Schlagworten', () => {
+    const [eintrag] = artikelTreffer(
+      baueIndex({
+        ...leer,
+        artikel: [{ ...echterArtikel(), manufacturer: 'Testhersteller Nord', tags: ['Schlagwortprobe'] }],
+      }),
+    );
+    expect(eintrag.suchtext).toContain('testhersteller nord');
+    expect(eintrag.suchtext).toContain('schlagwortprobe');
+  });
+
+  it('sucht Artikelnummern gepflegter Varianten mit, Platzhalter für den Hersteller nicht', () => {
+    const variante = { id: 'v1', werte: ['DIN links'], artikelnummer: 'TST-4711', priceCents: 1000 } as ArtikelVariante;
+    const [eintrag] = artikelTreffer(
+      baueIndex({
+        ...leer,
+        artikel: [{ ...echterArtikel(), manufacturer: '[Hersteller eintragen]', merkmale: [{ name: 'Ausführung', werte: ['DIN links'] }], varianten: [variante] }],
+      }),
+    );
+    expect(eintrag.suchtext).toContain('tst-4711');
+    expect(eintrag.suchtext).not.toContain('hersteller eintragen');
+  });
+
+  it('enthält keine Preise im Eintrag (R9)', () => {
+    const [eintrag] = artikelTreffer(baueIndex({ ...leer, artikel: [{ ...echterArtikel(), priceCents: 98765 }] }));
+    expect(JSON.stringify(eintrag)).not.toContain('98765');
+    expect(eintrag).not.toHaveProperty('priceCents');
+  });
+
+  it('lässt Beispiel-Artikel aus dem Index', () => {
+    const beispiel = { ...echterArtikel(), id: 'beispiel-probe', example: true };
+    expect(baueIndex({ ...leer, artikel: [beispiel] }).some((e) => e.id === 'beispiel-probe')).toBe(false);
+  });
+});
+
+describe('Typ-Label je Eintragsart (A-110, P8)', () => {
+  it('vergibt Leistung, Kategorie, Schlüssel nach Code und Ratgeber', () => {
+    const eintraege = baueIndex({
+      rubriken: defaults.rubriken(),
+      kategorien: defaults.kategorien(),
+      codeLines: defaults.codeLines(),
+      guides: defaults.guides(),
+    });
+    const typen = new Set(eintraege.map((e) => e.typ));
+    expect(typen.has('Leistung')).toBe(true);
+    expect(typen.has('Kategorie')).toBe(true);
+    expect(typen.has('Schlüssel nach Code')).toBe(true);
+    expect(typen.has('Ratgeber')).toBe(true);
+  });
+});
+
+describe('eigeneBildAdresse (A-110, P8)', () => {
+  it('lässt nur eigene Adressen zu, die mit „/“ beginnen', () => {
+    expect(eigeneBildAdresse('/media/schluessel.jpg')).toBe('/media/schluessel.jpg');
+  });
+
+  it('lässt fremde, protokoll-relative und leere Adressen weg', () => {
+    expect(eigeneBildAdresse('//fremd.example/bild.jpg')).toBeUndefined();
+    expect(eigeneBildAdresse('https://fremd.example/bild.jpg')).toBeUndefined();
+    expect(eigeneBildAdresse('')).toBeUndefined();
+    expect(eigeneBildAdresse(undefined)).toBeUndefined();
+  });
+
+  it('setzt bildUrl nur bei einem echten Foto mit eigener Adresse', () => {
+    const artikel = echterArtikel();
+    const mitFoto = baueIndex({ ...leer, artikel: [{ ...artikel, image: { ...artikel.image, bild: { url: '/media/test.jpg', alt: 'Testfoto' } } }] });
+    const fremd = baueIndex({ ...leer, artikel: [{ ...artikel, image: { ...artikel.image, bild: { url: 'https://fremd.example/t.jpg', alt: 'x' } } }] });
+    const ohneFoto = baueIndex({ ...leer, artikel: [{ ...artikel, image: { ...artikel.image, bild: undefined } }] });
+    expect(artikelTreffer(mitFoto)[0].bildUrl).toBe('/media/test.jpg');
+    expect(artikelTreffer(fremd)[0].bildUrl).toBeUndefined();
+    expect(artikelTreffer(ohneFoto)[0].bildUrl).toBeUndefined();
+  });
+});
+
+describe('ladeIndex: Server und Rückfall (A-110, P8)', () => {
+  beforeEach(() => {
+    // Der Index hält seinen Stand je Modul; jede Prüfung lädt ihr Modul frisch.
+    vi.resetModules();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it('lädt den Index einmal vom Server, ohne Suchbegriff in der Adresse', async () => {
+    const vomServer: SucheEintrag[] = [{ titel: 'Vom Server', bereich: 'Leistungen', href: '/x', suchtext: 'vom server' }];
+    const fetchMock = vi.fn((adresse: string) => {
+      expect(adresse).toBe(INDEX_ADRESSE);
+      return Promise.resolve(new Response(JSON.stringify(vomServer), { status: 200 }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const frisch = await import('./index');
+    await expect(frisch.ladeIndex()).resolves.toEqual(vomServer);
+    await frisch.ladeIndex();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe(INDEX_ADRESSE);
+    expect(INDEX_ADRESSE).toBe('/suche/index-daten');
+  });
+
+  it('fällt bei einem Fehler auf die Standarddaten ohne Musterlinien zurück', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Netzfehler'))));
+    const frisch = await import('./index');
+    const geladen = await frisch.ladeIndex();
+    expect(geladen.some((e) => e.bereich === 'Leistungen')).toBe(true);
+    // Die Standardvorlagen sind alle Beispiele und fallen beim Rückfall weg.
+    expect(geladen.some((e) => e.typ === 'Artikel')).toBe(false);
+    const musterIds = defaults.standardArticles().filter((a) => a.example).map((a) => a.id);
+    expect(geladen.some((e) => e.id !== undefined && musterIds.includes(e.id))).toBe(false);
+  });
+
+  it('fällt bei einer Antwort ohne Erfolg auf die Standarddaten zurück', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('Fehler', { status: 500 }))));
+    const frisch = await import('./index');
+    const geladen = await frisch.ladeIndex();
+    expect(geladen.some((e) => e.bereich === 'Leistungen')).toBe(true);
+  });
+});
+

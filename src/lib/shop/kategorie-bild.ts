@@ -19,6 +19,13 @@ export const KATEGORIE_BILD: Readonly<Record<string, string>> = {
   'weitere-sicherheitstechnik': 'K14',
 };
 
+/**
+ * Formbilder der gleichschließenden Systeme auf Kachel und Karte (A-110): Symbolbilder einer Bauform, die das
+ * System führt (K19 Doppelzylinder, K20 Knaufzylinder), keine Kategoriebilder. Ein Produktfoto aus den
+ * Bildstellen geht vor. Zwei verschiedene Bilder, damit die Systeme nebeneinander nicht gleich aussehen.
+ */
+export const SYSTEM_BILD = { 'bks-pz-88': 'K19', 'abus-magtec': 'K20' } as const;
+
 /** Bild-ID der Kategorie oder `undefined`. */
 export function kategorieBildId(slug: string): string | undefined {
   return Object.hasOwn(KATEGORIE_BILD, slug) ? KATEGORIE_BILD[slug] : undefined;

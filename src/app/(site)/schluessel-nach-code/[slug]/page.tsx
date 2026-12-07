@@ -12,12 +12,12 @@ import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
-import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { JsonLd, codelinieSchema } from '@/components/seo/json-ld';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { EigenschaftenTabelle } from '@/components/shop/eigenschaften-tabelle';
 import { GlyphOrt } from '@/components/visual/glyphen/ort';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { CodeFundstelleInteraktiv } from '@/components/visual/interaktiv/code-fundstelle-interaktiv';
@@ -44,6 +44,7 @@ import {
 } from '@/lib/codelinie';
 import { codelinienTexte, staffelStufen } from '@/lib/codelinie-texte';
 import { VERFUEGBARKEIT_LABEL, istBestellbar, verfuegbarkeitVon } from '@/lib/data/shop';
+import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import { VerfuegbarkeitHinweis } from '../verfuegbarkeit-hinweis';
 
@@ -188,6 +189,15 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
   const fotos: GalerieFoto[] = (line.gallery ?? []).map((bild, index) => ({ schluessel: `foto-${index + 1}`, bild, varianten: [] }));
   const verwandtTitel = system && hersteller ? `${hersteller} ${system}` : familie;
   const ratgeberVorhanden = Boolean(ratgeber);
+  // Daten der Bestellbox (A-110, Plan E1-06): Verfügbarkeit, Lieferzeit (nur gepflegt) und Zahlarten wie im Checkout.
+  const bestellDaten = {
+    line,
+    werkstatt: werkstattAngaben(settings.company),
+    fundstelle: fundstellenText,
+    verfuegbarkeit,
+    lieferzeit: bestellbar ? gepflegt(line.deliveryTime) || undefined : undefined,
+    zahlarten: onlineZahlarten(),
+  };
 
   return (
     <>
@@ -208,10 +218,67 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
       </div>
 
       <Section tight className="pt-4 lg:pt-6">
-        {/* Zwei Spalten ab 1024 px wie die Artikelseite (Dokument 10, Abschnitt 5.0): Fotos links, Kaufspalte rechts
-            und fest beim Scrollen. Die Zeichnung zum Code steht als Funktion direkt am Codefeld (LiveSchluessel). */}
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-10">
-          <div className="min-w-0">
+        {/* Raster wie die Artikelseite (A-092-37, A-110 Plan E1-06): ab 1024 px Erklärteil links, Bestellbox rechts und klebend.
+            Auf dem Smartphone folgt die Box direkt auf Titel und Preis; die Galerie kommt danach. */}
+        <div className="grid gap-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-10">
+          {/* Titel und Merkmale (A-110): links oben, am Smartphone zuerst */}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+            {hersteller && <p className="text-small font-medium text-foreground-muted">{hersteller}</p>}
+            <h1 className={cn('text-balance text-seitentitel font-bold text-foreground', hersteller && 'mt-1')}>{titel}</h1>
+            {texte.einleitung && <p className="mt-3 max-w-[38rem] text-body text-foreground-muted">{texte.einleitung}</p>}
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Merkmale">
+              <li>
+                <Badge tone="neutral">
+                  <GlyphHaken size={14} className="shrink-0" />
+                  Ohne Einsendung des Originalschlüssels
+                </Badge>
+              </li>
+              {gepflegt(line.keyType) && (
+                <li>
+                  <Badge tone="neutral">{line.keyType}</Badge>
+                </li>
+              )}
+              <li>
+                {/* Lange Codeformate brechen am Telefon um, statt die Seite zu verbreitern. */}
+                <Badge tone="neutral" className="h-auto min-h-7 whitespace-normal py-1">
+                  Aufbau des Codes: <span className="font-mono font-medium tabular-nums text-foreground">{line.codeFormatLabel}</span>
+                </Badge>
+              </li>
+            </ul>
+          </div>
+
+          {/* Bestellbox: ab 1024 px rechts neben Titel und Galerie und klebend unter dem Kopf; die Höhe bleibt im Bildschirm. */}
+          <div className="mt-6 min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:sticky lg:top-28 lg:max-h-[calc(100svh-8.5rem)] lg:self-start lg:overflow-y-auto">
+            {bestellbar ? (
+              /* Code aus der Adresse (?code=) liest eine Client-Komponente; die Grenze hält die Seite statisch. */
+              <>
+                <Suspense fallback={<BestellFormular {...bestellDaten} />}>
+                  <CodeAusAdresse {...bestellDaten} />
+                </Suspense>
+                {/* Code passt nicht eindeutig (FA-11-17): die Anfrage steht unter der Box. */}
+                <p className="mt-4 text-small text-foreground-muted">
+                  Passt Ihr Code nicht sicher zu diesem Schlüssel, prüfen wir ihn gern.{' '}
+                  <Link
+                    href={codeAnfragePfad({ schloss: line.name })}
+                    prefetch={false}
+                    className="font-semibold text-accent underline decoration-1 underline-offset-[3px] hover:decoration-2"
+                  >
+                    Code anfragen
+                  </Link>
+                </p>
+              </>
+            ) : (
+              <VerfuegbarkeitHinweis
+                verfuegbarkeit={verfuegbarkeit}
+                was="Diesen Schlüssel"
+                anfrage={{ href: codeAnfragePfad({ schloss: line.name }), label: 'Code anfragen' }}
+                uebersicht={{ href: '/schluessel-nach-code', label: 'Alle Schlüssel nach Code' }}
+              />
+            )}
+          </div>
+
+          {/* Galerie (A-110) links unter dem Titel */}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
             <ArtikelGalerie
               titel={titel}
               hauptbild={
@@ -235,65 +302,6 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
               hauptVorschau={line.productImage}
               fotos={fotos}
             />
-          </div>
-
-          <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-            {hersteller && <p className="text-small font-medium text-foreground-muted">{hersteller}</p>}
-            <h1 className={cn('text-balance text-seitentitel font-bold text-foreground', hersteller && 'mt-1')}>{titel}</h1>
-            {texte.einleitung && <p className="mt-3 max-w-[38rem] text-body text-foreground-muted">{texte.einleitung}</p>}
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Merkmale">
-              <li>
-                <Badge tone="neutral">
-                  <GlyphHaken size={14} className="shrink-0" />
-                  Ohne Einsendung des Originalschlüssels
-                </Badge>
-              </li>
-              {gepflegt(line.keyType) && (
-                <li>
-                  <Badge tone="neutral">{line.keyType}</Badge>
-                </li>
-              )}
-              <li>
-                {/* Lange Codeformate brechen am Telefon um, statt die Seite zu verbreitern. */}
-                <Badge tone="neutral" className="h-auto min-h-7 whitespace-normal py-1">
-                  Aufbau des Codes: <span className="font-mono font-medium tabular-nums text-foreground">{line.codeFormatLabel}</span>
-                </Badge>
-              </li>
-            </ul>
-
-            <div className="mt-6">
-              {bestellbar ? (
-                /* Code aus der Adresse (?code=) liest eine Client-Komponente; die Grenze hält die Seite statisch. */
-                <>
-                  <Suspense fallback={<BestellFormular line={line} werkstatt={werkstattAngaben(settings.company)} fundstelle={fundstellenText} />}>
-                    <CodeAusAdresse line={line} werkstatt={werkstattAngaben(settings.company)} fundstelle={fundstellenText} />
-                  </Suspense>
-                  <Verfuegbarkeit
-                    wert={verfuegbarkeit}
-                    lieferzeit={gepflegt(line.deliveryTime) || undefined}
-                    className="mt-4"
-                  />
-                  {/* Code passt nicht eindeutig (FA-11-17): die Anfrage steht neben dem Bestellformular. */}
-                  <p className="mt-4 text-small text-foreground-muted">
-                    Passt Ihr Code nicht sicher zu diesem Schlüssel, prüfen wir ihn gern.{' '}
-                    <Link
-                      href={codeAnfragePfad({ schloss: line.name })}
-                      prefetch={false}
-                      className="font-semibold text-accent underline decoration-1 underline-offset-[3px] hover:decoration-2"
-                    >
-                      Code anfragen
-                    </Link>
-                  </p>
-                </>
-              ) : (
-                <VerfuegbarkeitHinweis
-                  verfuegbarkeit={verfuegbarkeit}
-                  was="Diesen Schlüssel"
-                  anfrage={{ href: codeAnfragePfad({ schloss: line.name }), label: 'Code anfragen' }}
-                  uebersicht={{ href: '/schluessel-nach-code', label: 'Alle Schlüssel nach Code' }}
-                />
-              )}
-            </div>
           </div>
         </div>
 
@@ -329,25 +337,18 @@ export default async function CodeLinePage(props: CodeLinePageProps) {
             </p>
           </section>
 
-          {/* Zwei Spalten: Begriff und Wert; Mono nur für Codeangaben, Beträge in Plex (Dokument 10, Abschnitt 0, Punkt 6). */}
+          {/* Technische Angaben im Baustein der Artikelseite (A-110, E2-05): Begriff und Wert, Mono nur für Codeangaben. */}
           <section aria-labelledby="technik-titel">
             <SectionHeading id="technik-titel" title="Technische Angaben" className="mb-4" />
             <p className="prose-sm24">{texte.beschreibung}</p>
-            <table className="mt-6 w-full border-collapse">
-              <caption className="sr-only">Technische Angaben zu {titel}</caption>
-              <tbody>
-                {technik.map((fact) => (
-                  <tr key={fact.label} className="border-b border-border first:border-t">
-                    <th scope="row" className="w-2/5 py-3 pr-4 text-left align-top text-small font-semibold text-foreground">
-                      {fact.label}
-                    </th>
-                    <td className={cn('py-3 align-top text-body tabular-nums text-foreground', fact.mono && 'font-mono')}>
-                      {fact.value}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="mt-6">
+              {/* Beschriftung nur für Bildschirmleser; die sichtbare Überschrift steht darüber. Codeangaben in Mono. */}
+              <EigenschaftenTabelle
+                titel={`Technische Angaben zu ${titel}`}
+                titelVerborgen
+                zeilen={technik.map((fact) => ({ name: fact.label, wert: fact.value, mono: fact.mono }))}
+              />
+            </div>
           </section>
 
           <GpsrAngaben info={line.gpsr} />

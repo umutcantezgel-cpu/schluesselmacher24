@@ -116,9 +116,10 @@ describe('Preis-Schnappschuss der gerenderten Darstellung (8.2)', () => {
   it('/shop', async () => {
     const html = renderToStaticMarkup(await Shop());
     const liste = betraege(html);
-    // /shop zeigt heute keine Beträge (Kategorie-Kacheln ohne Preis): Die leere Menge ist der Sollstand,
-    // ein neuer Betrag auf /shop ist ein Haltepunkt wie jeder andere Unterschied (8.2).
-    expect(soll['/shop']).toEqual([]);
+    // A-110: /shop zeigt seit dem Shop-Umbau Beträge, bewusst geöffnet. Der ab-Preis von BKS PZ 88 kommt aus der
+    // verbindlichen Preisliste (A-085) und steht auf den Systemseiten schon sichtbar. ABUS Magtec ist ohne
+    // Freigabe und zeigt nur den Satz „Preise in Abstimmung“; das Band „Sofort lieferbar“ hat im Testdatensatz keine Artikel.
+    expect(soll['/shop']).toEqual(['19,90 €']);
     expect(sortiert(liste)).toEqual(soll['/shop']);
   });
 

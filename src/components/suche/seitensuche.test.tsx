@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { Seitensuche, escapeAktion, naechsterAktiv, statusMeldung } from './seitensuche';
+import { Seitensuche, VorschlagInhalt, escapeAktion, naechsterAktiv, statusMeldung } from './seitensuche';
 
 /* Seitensuche (Paket S1): Rolle, Name, Zielgrößen, Token-Klassen, Tastatur und Meldungen. Die Tastatur wird über
  * die reinen Funktionen geprüft, weil die Testumgebung keinen Browser hat. */
@@ -125,5 +125,76 @@ describe('Meldungen für Hilfstechnik', () => {
   it('meldet nichts unter zwei Zeichen oder bei geschlossener Liste', () => {
     expect(statusMeldung(true, true, 3, 'z')).toBe('');
     expect(statusMeldung(false, true, 3, 'zy')).toBe('');
+  });
+});
+
+/* A-110, Paket P8: Inhalt der Vorschläge (Miniatur, Typ, Verfügbarkeit, Hinweis), Platzhalter, keine Preise. */
+
+const basisEintrag = { bereich: 'Produkte' as const, suchtext: 'probe' };
+
+describe('Vorschlag mit Miniatur und Angaben (A-110, P8)', () => {
+  it('zeigt bei einem echten Foto eine Miniatur 40 × 40 px', () => {
+    const markup = renderToStaticMarkup(
+      <VorschlagInhalt
+        treffer={{ ...basisEintrag, titel: 'Probeartikel', href: '/artikel/probe', typ: 'Artikel', bildUrl: '/media/probe.jpg' }}
+        teile={[{ text: 'Probeartikel', treffer: false }]}
+      />,
+    );
+    expect(markup).toMatch(/<img[^>]*width="40"/);
+    expect(markup).toMatch(/<img[^>]*height="40"/);
+    expect(markup).toMatch(/<img[^>]*alt=""/);
+  });
+
+  it('zeigt ohne Foto eine Glyphe je Typ statt eines Bildes', () => {
+    const markup = renderToStaticMarkup(
+      <VorschlagInhalt
+        treffer={{ ...basisEintrag, titel: 'Schlüssel nach Code: HU 66', href: '/x', typ: 'Schlüssel nach Code', hinweis: 'Passende Produkte anzeigen' }}
+        teile={[{ text: 'Schlüssel nach Code: HU 66', treffer: false }]}
+      />,
+    );
+    expect(markup).not.toContain('<img');
+    expect(markup).toContain('<svg');
+    expect(markup).toContain('Schlüssel nach Code');
+    expect(markup).toContain('Passende Produkte anzeigen');
+  });
+
+  it('nennt das Verfügbarkeitswort mit Glyphe, nie Farbe allein', () => {
+    const markup = renderToStaticMarkup(
+      <VorschlagInhalt
+        treffer={{ ...basisEintrag, titel: 'Probeartikel', href: '/artikel/probe', typ: 'Artikel', verfuegbarkeit: 'nicht-lieferbar' }}
+        teile={[{ text: 'Probeartikel', treffer: false }]}
+      />,
+    );
+    expect(markup).toContain('Derzeit nicht lieferbar');
+    expect(markup).toContain('<svg');
+  });
+
+  it('zeigt keine Preise (R9)', () => {
+    const markup = renderToStaticMarkup(
+      <VorschlagInhalt
+        treffer={{ ...basisEintrag, titel: 'Probeartikel', href: '/artikel/probe', typ: 'Artikel', id: 'a1', verfuegbarkeit: 'lieferbar' }}
+        teile={[{ text: 'Probeartikel', treffer: false }]}
+      />,
+    );
+    expect(markup).not.toContain('€');
+    expect(markup).toContain('Lieferbar');
+  });
+
+  it('markiert den Treffer fett', () => {
+    const markup = renderToStaticMarkup(
+      <VorschlagInhalt
+        treffer={{ ...basisEintrag, titel: 'Zylinder', href: '/z' }}
+        teile={[{ text: 'Zylinder', treffer: true }]}
+      />,
+    );
+    expect(markup).toContain('<strong class="font-bold">Zylinder</strong>');
+  });
+});
+
+describe('Platzhalter des Feldes', () => {
+  it('trägt den Platzhalter aus dem Auftrag und behält das Label', () => {
+    const markup = html('kopf');
+    expect(markup).toContain('placeholder="Produkt, Schlüsselcode oder Leistung suchen"');
+    expect(markup).toContain('>Website durchsuchen</label>');
   });
 });

@@ -153,3 +153,16 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe
 - 2026-12-07 01:50 · Sitzung 5e517e4d · Livegang 17 (A-108) · fertig: auf Anweisung „direkt auf main“ und „eigenständig live stellen“ Fast-Forward main 0ac3e1b..b231b0e um 01:39, Produktion seit 01:43 auf allen sechs Domains; öffentlich geprüft: 154 von 154 Seiten mit 200, noindex in Kopf und Meta, Satz im Fuß, 89 Bildadressen als AVIF, Nebendomains 308; Browser 19 Seiten bei 1440 und 390 px ohne Konsolenfehler, Fehlanfragen und Überlauf, alle neuen Bilder geladen, Iris offen, Kacheln im ersten Bildschirm, Kopf kommt beim Hochscrollen auf allen Breiten zurück; Vercel ohne Laufzeitfehler · offen: DE-H1 und A04 ohne Bild, bindende Bildauswahl und Logo-Entscheidung des Inhabers, Lead-Satz mit Wetzlar (nur auf Wunsch), MA-72 bis MA-74 · nächster Schritt: Rückmeldung des Nutzers; jeder weitere Push auf main nur auf neue Anweisung.
 - 2026-12-07 02:47 · Sitzung 5e517e4d · BP-JSON-3 Runde 3 (A-109) · fertig Fassung 1: 74 Restaufträge für 40 Bildfassungen gehärtet (critical_details, Generatorprüfung 0 Probleme), Paket gemini-json/runde3 mit Startanleitung für fünf Konten, Warteschlange A1/B/A2/C/Z, Einzeilern, Korrekturkatalog, Protokollvorlage und getestetem Laufwerkzeug; ZIP an den Nutzer · offen: Gegenprüfung der Vorgaben (Workflow, Fassung 2 bei Befunden), Shop-Umbau nach P&M-Mustern (Analyse läuft)
 - 2026-12-07 03:46 · Sitzung 5e517e4d · BP-JSON-3 Runde 3 (A-109) · fertig Fassung 2: 28 bestätigte Befunde der Gegenprüfung wortgleich eingearbeitet (2 hoch: Shift-Objektiv für alle Mobil-Köpfe, Zollstock R03 nur auf dem Riegel), Lichtsatz positiv, Zusätze und Ersatz je Variante, zweite Gegenprüfung der übertragenen Stellen grün bis auf einen Grammatikfehler (behoben); Treueprüfung 0 Probleme, Lose unverändert, Laufwerkzeug getestet, ZIP Fassung 2 an den Nutzer · offen: Lauf des Nutzers mit fünf Konten · nächster Schritt: Shop-Umbau Welle 3
+- 2026-12-07 04:35 · Sitzung 5e517e4d · SHOP-2 Shop-Umbau Wellen 1 bis 3 (A-110)
+  - Fertig:
+    - Artikellisten mit Werkzeugleiste, Filtern und Seitenzahlen
+    - Artikelseite mit Kaufbox und Staffelpreisen
+    - Codeprodukt mit Nachweis (R13) und Codeliste mit Kaufzeilen
+    - Warenkorb-Schublade, Kopf mit Shop-Knopf, Menü mit Zählern
+    - Suche mit Kaufkarten, Code-Schnellsuche und statischem Index
+    - „Direkt bestellen“ auf /shop und der Startseite, auf /shop dazu das Band „Sofort lieferbar“
+  - Gegenprüfung je Paket, Restbefunde behoben, darunter der tote Suchlink auf die Hauptkategorie „Schlüssel nach Code“ (Bestand seit F2)
+  - Prüfungen grün: tsc, ESLint, Unit 6982, DB 234, Build
+  - Sichtprüfung: 66 Aufrufe mit Beispielen, 48 live; alle 49 Ziele des Suchindex erreichbar
+  - Offen: echte Angebote, Fotos, Lieferzeiten und Freigaben des Inhabers (A-110, „Offen beim Inhaber“); live gibt es nichts zu kaufen, bis echte Angebote gepflegt sind
+  - Nächster Schritt: Rückmeldung des Nutzers; Push auf main nur auf neue Anweisung

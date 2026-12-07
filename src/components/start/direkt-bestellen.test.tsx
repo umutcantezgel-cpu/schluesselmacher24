@@ -1,0 +1,110 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
+import { bildAusRegister } from '@/bilder/register';
+import { defaults } from '@/lib/data/defaults';
+import { formatCents } from '@/lib/format';
+import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
+
+import { DirektBestellen, type DirektBestellenProps } from './direkt-bestellen';
+
+/* Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12). Erfundene Testdaten (G4). */
+
+function artikel(i: number) {
+  return {
+    id: `a${i}`,
+    slug: `a${i}`,
+    name: `Testartikel ${i}`,
+    description: 'Erfundener Artikel für den Test.',
+    manufacturer: 'Testfirma',
+    priceCents: 1000,
+    bulkPrices: [],
+    maxQty: 5,
+    image: { motif: 'Testartikel', ratio: '1/1' },
+    tags: [],
+    example: false,
+    shippingClass: 'brief',
+    availability: 'lieferbar',
+  } as unknown as DirektBestellenProps['artikel'][number];
+}
+
+function props(felder: Partial<DirektBestellenProps> = {}): DirektBestellenProps {
+  return {
+    anzahlKategorien: 12,
+    zylinder: true,
+    lead: 'Ohne Termin bestellen oder anfragen',
+    bks: defaults.bksPz88(),
+    abus: defaults.abusMagtec(),
+    fotos: undefined,
+    codeAb: undefined,
+    artikel: [],
+    ...felder,
+  };
+}
+
+describe('DirektBestellen (A-110)', () => {
+  it('zeigt BKS PZ 88 mit Ab-Preis und den Satz zu ABUS Magtec ohne Freigabe, ohne Betrag', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
+    const bks = abPreisJeSystem(defaults.bksPz88());
+    expect(html).toContain(`ab ${formatCents(bks as number)}`);
+    expect(html).toContain(PREISE_IN_ABSTIMMUNG);
+    expect(html).toContain('href="/bks-pz-88"');
+    expect(html).toContain('href="/abus-magtec"');
+    expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
+  });
+
+  it('„Schlüssel nach Code“ erscheint nur mit einer lieferbaren Codelinie und führt in die Liste', () => {
+    expect(renderToStaticMarkup(<DirektBestellen {...props()} />)).not.toContain('Schlüssel nach Code');
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ codeAb: 490 })} />);
+    expect(html).toContain('Schlüssel nach Code');
+    expect(html).toContain(`ab ${formatCents(490)}`);
+    expect(html).toContain('href="/schluessel-nach-code"');
+  });
+
+  it('der Link „Alle Kategorien im Shop“ trägt die Zahl der Hauptkategorien', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ anzahlKategorien: 12 })} />);
+    expect(html).toContain('Alle Kategorien im Shop (12)');
+    expect(html).toContain('href="/shop"');
+  });
+
+  it('der Pflichtzusatz zu den Preisen steht im Abschnitt nach den Artikelkarten, nur wenn es Artikel gibt (R9, G9)', () => {
+    // Ohne Artikel: nur der Zusatz der Systemkarte BKS PZ 88 (ABUS Magtec ist nicht freigegeben, ohne Betrag).
+    const ohne = renderToStaticMarkup(<DirektBestellen {...props()} />);
+    expect(ohne.split('Alle Preise inkl.').length - 1).toBe(1);
+    // Mit Artikeln kommt ein Zusatz nach der Wischleiste dazu.
+    const mit = renderToStaticMarkup(<DirektBestellen {...props({ artikel: [artikel(1)] })} />);
+    expect(mit.split('Alle Preise inkl.').length - 1).toBe(2);
+    const nachDenArtikeln = mit.slice(mit.lastIndexOf('Testartikel 1'));
+    expect(nachDenArtikeln).toContain('Alle Preise inkl.');
+  });
+
+  it('zeigt höchstens vier Standardartikel als Artikelkarten', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ artikel: [1, 2, 3, 4, 5, 6].map(artikel) })} />);
+    expect(new Set(html.match(/Testartikel \d+/g))).toEqual(new Set(['Testartikel 1', 'Testartikel 2', 'Testartikel 3', 'Testartikel 4']));
+  });
+
+  it('zeigt die Systeme und den Konfigurator nur mit sichtbarer Kategorie; ohne Karte entfällt der Abschnitt (Gegenprüfung P9)', () => {
+    const ohne = renderToStaticMarkup(<DirektBestellen {...props({ zylinder: false, codeAb: 490 })} />);
+    expect(ohne).toContain('Schlüssel nach Code');
+    expect(ohne).not.toContain('href="/bks-pz-88"');
+    expect(ohne).not.toContain('href="/abus-magtec"');
+    expect(ohne).not.toContain('href="/gleichschliessende-zylinder/konfigurator"');
+    expect(renderToStaticMarkup(<DirektBestellen {...props({ zylinder: false })} />)).toBe('');
+  });
+
+  it('zeigt ohne Produktfoto je Karte ein eigenes Symbolbild: K19, K20 und das Kategoriebild K07', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
+    for (const id of ['K19', 'K20', 'K07']) {
+      const eintrag = bildAusRegister(id);
+      expect(eintrag, id).toBeDefined();
+      expect(html).toContain(`alt="${eintrag!.alt}"`);
+    }
+    expect(html).not.toContain('data-bild-id');
+  });
+
+  it('bringt keine Strukturdaten für Produkte mit', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ codeAb: 490, artikel: [artikel(1)] })} />);
+    expect(html).not.toContain('application/ld+json');
+  });
+});

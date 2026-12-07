@@ -1,0 +1,137 @@
+import { PreisHinweis } from '@/components/recht/preis-hinweis';
+import { ProduktKarte } from '@/components/shop/produkt-karte';
+import { Section, SectionHeading, type SektionsLink } from '@/components/layout/section';
+import { ButtonLink } from '@/components/ui/button';
+import { fotoDerStelle, mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { Wischleiste } from '@/components/ui/wischleiste';
+import { ArtikelKachel, type ListenArtikel } from '@/app/(site)/artikel/artikel-liste';
+import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
+import { formatCents } from '@/lib/format';
+import { SYSTEM_BILD, kategorieBildId } from '@/lib/shop/kategorie-bild';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
+import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+
+/*
+ * Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12): direkt nach den Aufgaben-Kacheln. Karten für
+ * die Kaufwege, dann bis zu vier Standardartikel. Alles aus den Daten: Preise mit Pflichtzusatz, Ab-Preise aus
+ * der Preisliste, keine Strukturdaten, keine Bestseller. Desktop vier Spalten, mobil eine Wischleiste.
+ * Schlüssel nach Code führen in die Liste (R13), nie direkt in den Warenkorb. Die gleichschließenden Systeme und
+ * der Konfigurator stehen nur da, wenn ihre Kategorie im Shop sichtbar ist (`zylinder`). Ohne Karte entfällt der
+ * Abschnitt ganz.
+ */
+
+const SYSTEM_MOTIV = {
+  bks: 'Produktfoto BKS PZ 88 Doppelzylinder, Messing vernickelt, Seitenansicht',
+  abus: 'Produktfoto ABUS Magtec.1500 Schließzylinder',
+} as const;
+
+export interface DirektBestellenProps {
+  /** Zahl der sichtbaren Hauptkategorien: Zähler des Links „Alle Kategorien im Shop“ (E2-07). */
+  anzahlKategorien: number;
+  /** Gleichschließende Systeme und Konfigurator zeigen: nur mit sichtbarer Kategorie (`zeigtZylinderSysteme`). */
+  zylinder: boolean;
+  /** Einleitung unter der Überschrift. */
+  lead: string;
+  bks: BksPz88Daten;
+  abus: AbusMagtecDaten;
+  /** Bildstellen-Fotos der Produktbilder; ohne Foto zeigt die Karte den ruhigen Platzhalter. */
+  fotos: Bildstellenfotos | undefined;
+  /** Günstigster Preis der öffentlichen, lieferbaren Codelinien; `undefined`, solange es keine gibt. */
+  codeAb?: number;
+  /** Höchstens vier öffentliche, bestellbare Standardartikel, schon in Kartenform. */
+  artikel: ListenArtikel[];
+}
+
+/** Karte eines gleichschließenden Systems: Ab-Preis mit Pflichtzusatz, sonst der Satz „Preise in Abstimmung“. */
+function SystemKarte({
+  titel,
+  href,
+  daten,
+  foto,
+  bildId,
+}: {
+  titel: string;
+  href: string;
+  daten: ZylinderSystemDaten;
+  foto: ReturnType<typeof fotoDerStelle>;
+  /** Formbild aus dem Register, solange kein Produktfoto gepflegt ist. */
+  bildId: string;
+}) {
+  const ab = abPreisJeSystem(daten);
+  return (
+    <ProduktKarte
+      titel={titel}
+      href={href}
+      foto={foto}
+      bildId={bildId}
+      preis={ab === null ? undefined : `ab ${formatCents(ab)}`}
+      preisHinweis={ab === null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}
+      handlung={
+        <>
+          {!preiseBestaetigt(daten) && <p className="mb-3 text-small font-semibold text-foreground">{PREISE_IN_ABSTIMMUNG}.</p>}
+          <ButtonLink href={href} fullWidth prefetch={false}>
+            Zusammenstellen
+          </ButtonLink>
+        </>
+      }
+    />
+  );
+}
+
+export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, abus, fotos, codeAb, artikel }: DirektBestellenProps) {
+  const link: SektionsLink = { href: '/shop', label: 'Alle Kategorien im Shop', anzahl: anzahlKategorien };
+  const bksFoto = fotoDerStelle(mitFoto({ stelle: 'bks-pz-88-produkt', motif: SYSTEM_MOTIV.bks, ratio: '4/3' }, fotos));
+  const abusFoto = fotoDerStelle(mitFoto({ stelle: 'abus-magtec-produkt', motif: SYSTEM_MOTIV.abus, ratio: '4/3' }, fotos));
+
+  const karten = [
+    ...(zylinder
+      ? [
+          <SystemKarte key="bks" titel="BKS PZ 88" href="/bks-pz-88" daten={bks} foto={bksFoto} bildId={SYSTEM_BILD['bks-pz-88']} />,
+          <SystemKarte key="abus" titel="ABUS Magtec.1500" href="/abus-magtec" daten={abus} foto={abusFoto} bildId={SYSTEM_BILD['abus-magtec']} />,
+          // Die Karte steht für die Kategorie (Konfigurator), nicht für ein Produkt: daher ihr Kategoriebild K07.
+          <ProduktKarte
+            key="konfigurator"
+            titel="Gleichschließende Zylinder"
+            href="/gleichschliessende-zylinder/konfigurator"
+            bildId={kategorieBildId('gleichschliessende-zylinder')}
+            handlung={
+              <ButtonLink href="/gleichschliessende-zylinder/konfigurator" fullWidth prefetch={false}>
+                Zusammenstellen
+              </ButtonLink>
+            }
+          />,
+        ]
+      : []),
+    ...(codeAb === undefined
+      ? []
+      : [
+          <ProduktKarte
+            key="code"
+            titel="Schlüssel nach Code"
+            href="/schluessel-nach-code"
+            preis={`ab ${formatCents(codeAb)}`}
+            preisHinweis={<div className="relative z-10"><PreisHinweis alle /></div>}
+            handlung={
+              <ButtonLink href="/schluessel-nach-code" fullWidth prefetch={false}>
+                Schlüssel wählen
+              </ButtonLink>
+            }
+          />,
+        ]),
+    ...artikel.slice(0, 4).map((a) => <ArtikelKachel key={a.id} article={a} />),
+  ];
+  if (karten.length === 0) return null;
+
+  return (
+    <Section labelledBy="direkt-titel" link={link}>
+      <SectionHeading id="direkt-titel" title="Direkt bestellen" lead={lead} link={link} />
+      <Wischleiste labelledBy="direkt-titel" spalten={4}>
+        {karten}
+      </Wischleiste>
+      {/* Pflichtzusatz zu den Artikelpreisen (R9, G9); ohne Standardartikel steht kein Artikelpreis da. */}
+      {artikel.length > 0 && <PreisHinweis alle className="mt-6" />}
+    </Section>
+  );
+}

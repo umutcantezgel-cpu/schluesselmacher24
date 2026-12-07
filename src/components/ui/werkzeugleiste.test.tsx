@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
+import { act, createRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -89,6 +89,23 @@ describe('Werkzeugleiste: Bedienung', () => {
 
   afterEach(() => {
     behaelter.remove();
+  });
+
+  it('macht die Trefferzeile mit trefferRef zum Fokusziel und lässt sie sonst aus der Fokusfolge (A-110)', async () => {
+    const ziel = createRef<HTMLParagraphElement>();
+    const wurzel = createRoot(behaelter);
+    await act(async () => {
+      wurzel.render(<Werkzeugleiste treffer="12 Artikel" sortierung={sortierung} beiSortierung={() => {}} trefferRef={ziel} />);
+    });
+    expect(ziel.current?.tagName).toBe('P');
+    expect(ziel.current?.getAttribute('role')).toBe('status');
+    expect(ziel.current?.getAttribute('tabindex')).toBe('-1');
+    ziel.current?.focus();
+    expect(document.activeElement).toBe(ziel.current);
+    await act(async () => wurzel.unmount());
+
+    const ohne = markup().querySelector('p[role="status"]');
+    expect(ohne?.hasAttribute('tabindex')).toBe(false);
   });
 
   it('blendet „Anwenden“ nach dem Aufbau im Browser aus und sendet die Auswahl selbst', async () => {

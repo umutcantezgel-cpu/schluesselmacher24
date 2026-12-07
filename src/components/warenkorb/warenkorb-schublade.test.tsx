@@ -129,7 +129,9 @@ describe('WarenkorbSchublade', () => {
     rendern();
     act(() => useWarenkorbSchublade.getState().oeffnen());
     const panel = dialog();
-    expect(panel.textContent).toContain('Ihr Warenkorb ist leer.');
+    // Überschrift ohne Schlusspunkt, wie auf der Warenkorbseite und in der Kasse (A-110).
+    const titel = Array.from(panel.querySelectorAll('h2')).find((h) => h.textContent?.startsWith('Ihr Warenkorb'));
+    expect(titel?.textContent).toBe('Ihr Warenkorb ist leer');
     const shop = Array.from(panel.querySelectorAll('a')).find((a) => a.textContent === 'Zum Shop');
     expect(shop?.getAttribute('href')).toBe('/shop');
     expect(panel.textContent).not.toContain('Zur Kasse');
@@ -170,5 +172,136 @@ describe('WarenkorbSchublade', () => {
     expect(document.body.style.overflow).toBe('hidden');
     act(() => useWarenkorbSchublade.getState().schliessen());
     expect(document.body.style.overflow).toBe('');
+  });
+});
+
+/*
+ * Kaufzentrale (A-110, Plan E1-08): Titel mit Stückzahl, Bild je Position, „Ändern“ zur Warenkorbseite,
+ * „Neu“ für etwa sechs Sekunden und ein Leerzustand mit Shop-Einstiegen. Entfernen und Mengen fehlen mit Absicht.
+ */
+describe('Warenkorb-Schublade als Kaufzentrale', () => {
+  const neuerArtikel: CartItem = {
+    kind: 'standard',
+    uid: 'st-neu-1',
+    productId: 'neuer-artikel',
+    label: 'Neuer Artikel',
+    shippingClass: 'zubehoer',
+    qty: 1,
+    unitPriceCents: 500,
+  };
+
+  const neueMarken = () => Array.from(dialog().querySelectorAll('li span, li p, li div')).filter((el) => el.textContent === 'Neu');
+
+  it('zählt die Stückzahl im Titel, Singular bei einem Stück', () => {
+    useCartStore.setState({ items: [{ ...neuerArtikel, qty: 1 }] });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    expect(dialog().querySelector('h2')?.textContent).toBe('Warenkorb (1 Artikel)');
+  });
+
+  it('zählt alle Stücke über die Positionen hinweg', () => {
+    useCartStore.setState({ items: testkorb });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    expect(dialog().querySelector('h2')?.textContent).toBe('Warenkorb (4 Artikel)');
+  });
+
+  it('führt jede Position mit „Ändern“ zu ihrem Anker auf der Warenkorbseite', () => {
+    useCartStore.setState({ items: testkorb });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    const aendern = Array.from(dialog().querySelectorAll('a')).filter((a) => a.textContent?.startsWith('Ändern'));
+    expect(aendern.map((a) => a.getAttribute('href'))).toEqual(['/warenkorb#ck-test-1', '/warenkorb#st-test-1', '/warenkorb#zs-test-1']);
+  });
+
+  it('bietet kein Entfernen und keine Mengenwahl in der Schublade', () => {
+    useCartStore.setState({ items: testkorb });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    const panel = dialog();
+    expect(panel.textContent).not.toContain('Position entfernen');
+    expect(panel.querySelector('input')).toBeNull();
+    // Der einzige Knopf ist „Warenkorb schließen“.
+    expect(panel.querySelectorAll('button')).toHaveLength(1);
+  });
+
+  it('lässt lange Titel umbrechen und hält den Betrag daneben (A-110, Prüfbefund P6)', () => {
+    // Erfundener Name mit einem langen Wort, bei 360 px Breite ohne Umbruch zu breit; Betrag vierstellig.
+    const langerTitel = 'Gleichschließendeszylindersystemfuersonderprofilmitlangemnamenszusatzxxxxxxxxxxxxxxxxxxx';
+    useCartStore.setState({ items: [{ ...neuerArtikel, label: langerTitel, qty: 1, unitPriceCents: 123456 }] });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    const absaetze = Array.from(dialog().querySelectorAll('ul[aria-label="Positionen"] li p'));
+
+    const titel = absaetze.find((p) => p.textContent === langerTitel);
+    expect(titel).toBeDefined();
+    expect(titel?.className).toContain('min-w-0');
+    expect(titel?.className).toContain('break-words');
+    expect(titel?.className).toContain('hyphens-auto');
+
+    const betrag = absaetze.find((p) => p.textContent === formatCents(123456));
+    expect(betrag).toBeDefined();
+    expect(betrag?.className).toContain('shrink-0');
+    expect(betrag?.className).toContain('tabular-nums');
+    expect(text(formatCents(123456))).toBe('1.234,56 €');
+  });
+
+  it('zeigt vor jeder Position ein Bild von 56 × 56 px', () => {
+    useCartStore.setState({ items: testkorb });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    expect(dialog().querySelectorAll('ul[aria-label="Positionen"] li > .h-14.w-14')).toHaveLength(3);
+  });
+
+  it('zeigt „Neu“ nicht für Positionen, die schon beim Laden im Warenkorb lagen', () => {
+    useCartStore.setState({ items: testkorb });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    expect(neueMarken()).toHaveLength(0);
+  });
+
+  it('zeigt „Neu“ bei einer frisch hinzugefügten Position und lässt es nach sechs Sekunden verschwinden', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      useCartStore.setState({ items: testkorb });
+      rendern();
+      act(() => useWarenkorbSchublade.getState().oeffnen());
+
+      act(() => useCartStore.setState({ items: [...testkorb, neuerArtikel] }));
+      expect(neueMarken()).toHaveLength(1);
+      expect(dialog().querySelector('li:last-child')?.textContent).toContain('Neu');
+
+      act(() => {
+        vi.advanceTimersByTime(5900);
+      });
+      expect(neueMarken()).toHaveLength(1);
+
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(neueMarken()).toHaveLength(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('zeigt im Leerzustand „Zum Shop“ und höchstens drei Shop-Einstiege', () => {
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    const panel = dialog();
+    const shop = Array.from(panel.querySelectorAll('a')).find((a) => a.textContent === 'Zum Shop');
+    expect(shop?.getAttribute('href')).toBe('/shop');
+    const einstiege = panel.querySelectorAll('nav[aria-label="Shop-Einstiege"] a');
+    expect(einstiege.length).toBeGreaterThan(0);
+    expect(einstiege.length).toBeLessThanOrEqual(3);
+  });
+
+  it('schließt die Schublade beim Klick auf „Ändern“', () => {
+    useCartStore.setState({ items: testkorb });
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    const aendern = Array.from(dialog().querySelectorAll('a')).find((a) => a.textContent?.startsWith('Ändern'));
+    act(() => aendern?.click());
+    expect(useWarenkorbSchublade.getState().offen).toBe(false);
   });
 });

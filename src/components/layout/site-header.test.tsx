@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
 import { ERREICHBARKEIT_STANDARD } from '@/lib/erreichbarkeit';
-import { navigationsGruppen } from '@/lib/navigation';
+import { navigationsGruppen, shopMenue } from '@/lib/navigation';
 import { useCartStore } from '@/lib/store/cart';
 import { useWarenkorbSchublade } from '@/lib/store/schublade';
 import type { CartItem } from '@/lib/types';
@@ -271,5 +271,72 @@ describe('Kopf: Menüknopf und Menü', () => {
     zeichnen();
     expect(kopf().contains(menue())).toBe(false);
     expect(document.querySelector('header')?.nextElementSibling?.hasAttribute('data-kopf-suche')).toBe(true);
+  });
+});
+
+describe('Kopf: Shop-Einstieg und Block im Menü (A-110)', () => {
+  const SHOP = shopMenue([
+    { key: 'code', label: 'Schlüssel nach Code', href: '/schluessel-nach-code', anzahl: 12 },
+    { key: 'zylinder', label: 'Zylinder', href: '/gleichschliessende-zylinder/konfigurator', anzahl: 3 },
+  ]);
+
+  it('steht zwischen „Termin“ und „Warenkorb“ und führt zu /shop', () => {
+    zeichnen();
+    const shop = benannt('Shop, alle Kategorien')!;
+    expect(shop.tagName).toBe('A');
+    expect(shop.getAttribute('href')).toBe('/shop');
+    expect(shop.hasAttribute('data-kopfknopf')).toBe(false);
+    const reihe = Array.from(kopf().querySelectorAll('a')).map((a) => a.getAttribute('aria-label'));
+    expect(reihe.indexOf('Termin anfragen')).toBeLessThan(reihe.indexOf('Shop, alle Kategorien'));
+    expect(reihe.indexOf('Shop, alle Kategorien')).toBeLessThan(reihe.indexOf('Warenkorb, leer'));
+  });
+
+  it('hat den Symbolknopf-Aufbau: ab 768 px sichtbar, Glyphe mit Formsystem, Beschriftung erst ab 1024 px', () => {
+    zeichnen();
+    const shop = benannt('Shop, alle Kategorien')!;
+    expect(klassen(shop)).toEqual(
+      expect.arrayContaining(['hidden', 'md:inline-flex', 'h-11', 'w-11', 'md:h-12', 'md:w-12', 'lg:h-16', 'lg:w-20', 'rounded-knopf']),
+    );
+    expect(shop.className).not.toMatch(/primary/);
+    const svg = shop.querySelector('svg')!;
+    expect(svg.getAttribute('width')).toBe('24');
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+    expect(svg.getAttribute('data-sm24-icon')).toBe('');
+    const text = Array.from(shop.querySelectorAll('span')).find((s) => s.className === 'hidden text-caption font-medium lg:block');
+    expect(text?.textContent).toBe('Shop');
+  });
+
+  it('der zugängliche Name enthält die sichtbare Beschriftung „Shop“', () => {
+    zeichnen();
+    const name = benannt('Shop, alle Kategorien')!.getAttribute('aria-label') ?? '';
+    expect(name).toContain('Shop');
+    expect(name).toBe('Shop, alle Kategorien');
+  });
+
+  it('Warenkorb bleibt bei leerem Korb ohne Zahl; mit Artikeln zählt er die Stücke', () => {
+    zeichnen();
+    expect(benannt('Warenkorb, leer')?.querySelector('span[aria-hidden="true"]')).toBeNull();
+    act(() => useCartStore.setState({ items: [artikel(3)], shippingOptionId: undefined }));
+    expect(benannt('Warenkorb, 3 Artikel')?.querySelector('span[aria-hidden="true"]')?.textContent).toBe('3');
+  });
+
+  it('zeigt im schmalen Menü den Block Shop mit den Kategorien, wenn Daten da sind', () => {
+    zeichnen({ shop: SHOP });
+    act(() => menueKnoepfe()[1].click());
+    const abschnitt = menue().querySelector('section[aria-labelledby]')!;
+    expect(abschnitt.querySelector('h3')?.textContent).toBe('Shop');
+    expect(abschnitt.querySelector('a[href="/shop"]')?.textContent).toBe('Alle Kategorien');
+    expect(abschnitt.querySelector('a[href="/schluessel-nach-code"]')?.textContent).toContain('(12)');
+  });
+
+  it('ohne Daten entfällt der Block im Menü', () => {
+    zeichnen({ shop: null });
+    act(() => menueKnoepfe()[1].click());
+    expect(menue().querySelector('section[aria-labelledby]')).toBeNull();
+  });
+
+  it('die Kopfzeile lädt /shop vor, ohne den Kopf zu verändern', () => {
+    expect(QUELLE).toContain('SHOP_HREF');
+    expect(QUELLE).toMatch(/const KOPF_ZIELE = \['\/', '\/warenkorb', TERMIN_HREF, SHOP_HREF\] as const;/);
   });
 });

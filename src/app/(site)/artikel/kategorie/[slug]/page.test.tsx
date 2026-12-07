@@ -117,4 +117,16 @@ describe('Artikelliste einer Kategorie', () => {
     // Kategorien anderer Art haben keine Artikelliste.
     await expect(seite.default(params('autoschluesselgehaeuse'))).rejects.toThrow('notFound');
   });
+  it('der Rückweg nennt die Zahl der Artikel der übergeordneten Liste, aus denselben Daten (E2-07)', async () => {
+    zustand.artikel = [
+      artikel('eigen', { categoryId: 'test-technik' }),
+      artikel('unter', { categoryId: 'test-unter' }),
+      artikel('zubehoer', { categoryId: 'schliesstechnik-und-zubehoer' }),
+    ];
+    const text = await html('test-unter');
+    // Die übergeordnete Liste umfasst ihre eigenen Artikel und die der Unterkategorie: zwei.
+    expect(text).toMatch(/Zurück zu Test Technik<span[^>]*> \(2\)<\/span>/);
+    // Der Weg zur Shop-Übersicht hat keine Artikelzahl.
+    expect(text).toContain('Alle Shop-Kategorien<svg');
+  });
 });

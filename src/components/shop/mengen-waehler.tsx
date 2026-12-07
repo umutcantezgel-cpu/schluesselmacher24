@@ -34,10 +34,24 @@ export interface MengenWaehlerProps {
   /** Feldname für Formulare. */
   name?: string;
   id?: string;
+  /** Zugänglicher Name des Zahlfelds, Standard „Menge“; in der Kaufbox „Stückzahl“ (A-110). */
+  bezeichnung?: string;
+  /** Kennung eines Hinweistexts, der das Zahlfeld beschreibt (A-110). */
+  beschreibtVon?: string;
   className?: string;
 }
 
-export function MengenWaehler({ wert, min = 1, max, beiAenderung, name, id, className }: MengenWaehlerProps) {
+export function MengenWaehler({
+  wert,
+  min = 1,
+  max,
+  beiAenderung,
+  name,
+  id,
+  bezeichnung = 'Menge',
+  beschreibtVon,
+  className,
+}: MengenWaehlerProps) {
   // Während der Eingabe zeigt das Feld, was der Mensch tippt; sonst die Menge aus den Daten.
   const [entwurf, setEntwurf] = useState<string | null>(null);
   const feldRef = useRef<HTMLInputElement>(null);
@@ -87,7 +101,8 @@ export function MengenWaehler({ wert, min = 1, max, beiAenderung, name, id, clas
         type="text"
         inputMode="numeric"
         autoComplete="off"
-        aria-label="Menge"
+        aria-label={bezeichnung}
+        aria-describedby={beschreibtVon}
         value={entwurf ?? String(wert)}
         onChange={eingabe}
         onBlur={() => setEntwurf(null)}

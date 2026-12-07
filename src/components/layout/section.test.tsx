@@ -62,3 +62,28 @@ describe('Section', () => {
     expect(renderToStaticMarkup(<Section><p>x</p></Section>)).toContain('bg-surface');
   });
 });
+
+describe('Sektionslink mit Zähler (E2-07, A-110)', () => {
+  it('hängt die Zahl in Klammern an den Linktext, mobil und am Desktop gleich', () => {
+    const mit = { href: '/shop', label: 'Alle Artikel', anzahl: 12 };
+    const kopf = renderToStaticMarkup(<SectionHeading title="Artikel" link={mit} />);
+    const fuss = renderToStaticMarkup(
+      <Section link={mit}>
+        <p>Inhalt</p>
+      </Section>,
+    );
+    expect(kopf).toContain('Alle Artikel (12)');
+    expect(fuss).toContain('Alle Artikel (12)');
+  });
+
+  it('zählt auch eine Null mit', () => {
+    const html = renderToStaticMarkup(<SectionHeading title="Artikel" link={{ href: '/x', label: 'Alle', anzahl: 0 }} />);
+    expect(html).toContain('Alle (0)');
+  });
+
+  it('ohne Zahl bleibt der Linktext wie bisher', () => {
+    const html = renderToStaticMarkup(<SectionHeading title="Artikel" link={{ href: '/x', label: 'Alle Artikel' }} />);
+    expect(html).toContain('Alle Artikel');
+    expect(html).not.toContain('(');
+  });
+});

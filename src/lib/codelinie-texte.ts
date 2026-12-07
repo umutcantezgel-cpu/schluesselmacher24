@@ -121,6 +121,25 @@ function staffelText(line: CodeLine): string | undefined {
   return stufen.map((s) => `ab ${formatNumber(s.minQty)} Stück ${formatCents(s.priceCents)} je Stück`).join(', ');
 }
 
+/**
+ * Staffelzeile der Kaufliste (A-110, L-20): nur die eine gültige, günstigere Stufe,
+ * mit dem Stückpreis dazu, etwa „ab 3 Stück je 4,40 €“.
+ */
+export function staffelZeile(stufe: { minQty: number; priceCents: number }): string {
+  // Zahl und „Stück“ mit geschütztem Leerzeichen, damit die schmale Kaufspalte nicht dazwischen umbricht.
+  return `ab ${formatNumber(stufe.minQty)}\u00a0Stück je ${formatCents(stufe.priceCents)}`;
+}
+
+/**
+ * Trefferzeile der Codelinien-Liste (A-110): „8 Codelinien“, bei genau einem Treffer
+ * „1 Codelinie“. Ist die Liste eingeengt, steht der Gesamtbestand dahinter: „2 von 12 Codelinien“.
+ */
+export function trefferZeile(anzahl: number, gesamt?: number): string {
+  const wort = (n: number) => (n === 1 ? 'Codelinie' : 'Codelinien');
+  if (gesamt === undefined || gesamt === anzahl) return `${formatNumber(anzahl)} ${wort(anzahl)}`;
+  return `${formatNumber(anzahl)} von ${formatNumber(gesamt)} ${wort(gesamt)}`;
+}
+
 /** Versandarten, die zur Versandklasse der Linie passen, günstigste zuerst. */
 export function versandFuerLinie(line: Pick<CodeLine, 'shippingClass'>, versand: ShippingOption[]): ShippingOption[] {
   return versand

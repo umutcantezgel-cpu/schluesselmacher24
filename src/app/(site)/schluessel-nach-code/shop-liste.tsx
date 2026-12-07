@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 
 import type { CodeLine, ShopHersteller } from '@/lib/types';
@@ -17,6 +17,8 @@ import {
   nachHerstellerUndSystem,
   verfuegbarkeitVon,
 } from '@/lib/codelinie';
+import type { HerstellerGruppe } from '@/lib/codelinie';
+import { trefferZeile } from '@/lib/codelinie-texte';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
@@ -28,8 +30,8 @@ import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { useAbsichtVorladen } from '@/lib/absicht-vorladen';
-import { nachCodeHref } from './[slug]/code-uebernahme';
-import { LINIEN_ZEILE_KLASSE, LinienZeileInhalt } from './linien-zeile';
+import { codeFuerAdresse, nachCodeHref } from './[slug]/code-uebernahme';
+import { LINIEN_ZEILE_KAUF_KLASSE, LinienKaufInhalt } from './linien-zeile';
 
 /** Sammelwert „keine Einschränkung“ in den Auswahlfeldern. */
 const ALL = 'alle';
@@ -52,6 +54,33 @@ function sortedUnique(values: Array<string | undefined>): string[] {
   return [...new Set(values.filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b, 'de'));
 }
 
+/**
+ * Code aus der Adresse (A-110, E1-10): der Wert von `?code=` für das Suchfeld. Fehlt er, ist er leer
+ * oder länger als 40 Zeichen, ergibt die Funktion `null`. Die Seite bleibt statisch, darum liest die Liste
+ * die Adresse selbst aus `window.location.search` (kein `useSearchParams`).
+ */
+export function codeAusSuchparametern(suche: string): string | null {
+  const wert = new URLSearchParams(suche).get('code');
+  return wert === null ? null : codeFuerAdresse(wert);
+}
+
+/**
+ * Passende Codelinien rücken nach oben (A-110): Herstellergruppen, Systeme und Zeilen mit einem Treffer der
+ * Codeform stehen vor den übrigen. Innerhalb jeder Stufe bleibt die bisherige Reihenfolge (stabiles Sortieren).
+ */
+export function codeTrefferZuerst(gruppen: HerstellerGruppe[], treffer: ReadonlySet<string>): HerstellerGruppe[] {
+  if (treffer.size === 0) return gruppen;
+  const rang = (linien: CodeLine[]) => (linien.some((line) => treffer.has(line.id)) ? 0 : 1);
+  return gruppen
+    .map((gruppe) => ({
+      ...gruppe,
+      systeme: gruppe.systeme
+        .map((system) => ({ ...system, lines: [...system.lines].sort((a, b) => rang([a]) - rang([b])) }))
+        .sort((a, b) => rang(a.lines) - rang(b.lines)),
+    }))
+    .sort((a, b) => rang(a.lines) - rang(b.lines));
+}
+
 export interface ShopListeProps {
   lines: CodeLine[];
   /** Hersteller-Stammliste: Reihenfolge und Adressen der Herstellerseiten. */
@@ -60,6 +89,9 @@ export interface ShopListeProps {
   startSuche?: string;
   className?: string;
 }
+
+/** Die Adresse ändert sich beim Besuch nicht; ohne Abo genügt die Abfrage beim Rendern (A-110). */
+const nichtsZuAbonnieren = () => () => {};
 
 /**
  * Suche und Filter über alle Codelinien.
@@ -75,11 +107,21 @@ export interface ShopListeProps {
  * eingeklappt und je System nur die ersten Zeilen sichtbar.
  */
 export function ShopListe({ lines, hersteller = [], startSuche = '', className }: ShopListeProps) {
-  const [query, setQuery] = useState(startSuche);
+  // Code aus der Adresse (A-110, E1-10): `?code=` liest die Liste im Browser, ohne useSearchParams, damit die
+  // Seite statisch bleibt. Auf dem Server gibt es noch keinen Code (leerer Stand); eine eigene Eingabe hat Vorrang.
+  const adresseCode = useSyncExternalStore(
+    nichtsZuAbonnieren,
+    () => codeAusSuchparametern(window.location.search) ?? '',
+    () => '',
+  );
+  const [eingabe, setQuery] = useState<string | null>(null);
+  const query = eingabe ?? (adresseCode || startSuche);
   const [manufacturer, setManufacturer] = useState(ALL);
   const [system, setSystem] = useState(ALL);
   const [keyType, setKeyType] = useState(ALL);
   const [family, setFamily] = useState(ALL);
+  // Nur lieferbare Linien anzeigen (A-110); ausgeschaltet zeigt die Liste alle Codelinien.
+  const [nurLieferbar, setNurLieferbar] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   // Zeilen laden erst bei erkennbarer Absicht vor, nicht alle beim Erscheinen (D-044)
   const vorladen = useAbsichtVorladen();
@@ -123,6 +165,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
     return lines.filter((line) => {
+      if (nurLieferbar && verfuegbarkeitVon(line) !== 'lieferbar') return false;
       if (manufacturer !== ALL && herstellerVon.get(line.id) !== manufacturer) return false;
       if (system !== ALL && gepflegt(line.system) !== system) return false;
       if (keyType !== ALL && line.keyType !== keyType) return false;
@@ -131,11 +174,15 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
       const haystack = haystackOf(line, herstellerVon.get(line.id));
       return terms.every((term) => haystack.includes(term));
     });
-  }, [lines, query, manufacturer, system, keyType, family, codeTreffer, herstellerVon]);
+  }, [lines, query, nurLieferbar, manufacturer, system, keyType, family, codeTreffer, herstellerVon]);
 
   const codeTrefferSichtbar = results.filter((line) => codeTreffer.has(line.id)).length;
 
-  const gruppen = useMemo(() => nachHerstellerUndSystem(results, hersteller), [results, hersteller]);
+  // Passende Codelinien stehen oben (A-110): Gruppen, Systeme und Zeilen mit Treffer zuerst.
+  const gruppen = useMemo(
+    () => codeTrefferZuerst(nachHerstellerUndSystem(results, hersteller), codeTreffer),
+    [results, hersteller, codeTreffer],
+  );
   // Überschriften nur, wenn es mehr als eine Gruppe oder einen Herstellernamen gibt.
   const mitKoepfen = gruppen.length > 1 || Boolean(gruppen[0]?.name);
 
@@ -144,7 +191,8 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
     + (manufacturer !== ALL ? 1 : 0)
     + (system !== ALL ? 1 : 0)
     + (keyType !== ALL ? 1 : 0)
-    + (family !== ALL ? 1 : 0);
+    + (family !== ALL ? 1 : 0)
+    + (nurLieferbar ? 1 : 0);
 
   function resetAll() {
     setQuery('');
@@ -152,6 +200,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
     setSystem(ALL);
     setKeyType(ALL);
     setFamily(ALL);
+    setNurLieferbar(false);
   }
 
   function alleZeigen(schluessel: string) {
@@ -190,16 +239,30 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
           )}
         </Field>
 
-        {/* Zähler und Filter-Knopf in einer Zeile; der Knopf nur am Smartphone (unter 360 px darf er umbrechen) */}
+        {/* Trefferzeile, Schalter „Nur lieferbare“ und Filter-Knopf; der Knopf nur am Smartphone (unter 360 px darf er umbrechen) */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="whitespace-nowrap text-small tabular-nums text-foreground-muted" aria-live="polite">
-            <strong className="font-bold text-foreground">{results.length}</strong> von {lines.length} {lines.length === 1 ? 'Produkt' : 'Produkten'}
-            {codeTrefferSichtbar > 0 && (
-              <span className="sr-only">
-                , davon {codeTrefferSichtbar} mit der richtigen Form für Ihren Code
-              </span>
-            )}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <p className="whitespace-nowrap text-small tabular-nums text-foreground-muted" aria-live="polite">
+              <strong className="font-bold text-foreground">
+                {trefferZeile(results.length, activeCount > 0 ? lines.length : undefined)}
+              </strong>
+              {codeTrefferSichtbar > 0 && (
+                <span className="sr-only">
+                  , davon {codeTrefferSichtbar} mit der richtigen Form für Ihren Code
+                </span>
+              )}
+            </p>
+            {/* Ankreuzfeld mit 44 px hoher Trefferfläche: blendet nicht lieferbare Linien aus (A-110) */}
+            <label className="inline-flex min-h-touch cursor-pointer items-center gap-3 text-small font-semibold text-foreground">
+              <input
+                type="checkbox"
+                checked={nurLieferbar}
+                onChange={(event) => setNurLieferbar(event.target.checked)}
+                className="h-6 w-6 shrink-0 accent-accent"
+              />
+              Nur lieferbare
+            </label>
+          </div>
 
           <Button
             type="button"
@@ -400,6 +463,9 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                             const weg = bestellWeg(line);
                             // Nur Treffer der Codesuche bekommen einen Knopf; die Adresse trägt den Code.
                             const treffer = codeTreffer.has(line.id);
+                            // Bei einem bestellbaren Treffer trägt auch der Zeilenlink den Code (A-110), damit er auf
+                            // der Produktseite schon im Feld steht, egal ob Zeile oder Knopf gewählt wird.
+                            const zeilenZiel = treffer && weg === 'warenkorb' ? (nachCodeHref(line.slug, query) ?? ziel) : ziel;
                             return (
                               <li
                                 key={line.id}
@@ -411,14 +477,14 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                                 style={aufgeklappteZeile ? motionStyle(0, 0.18) : undefined}
                               >
                                 <Link
-                                  href={ziel}
+                                  href={zeilenZiel}
                                   prefetch={false}
-                                  onPointerEnter={() => vorladen(ziel)}
-                                  onFocus={() => vorladen(ziel)}
-                                  onTouchStart={() => vorladen(ziel)}
-                                  className={LINIEN_ZEILE_KLASSE}
+                                  onPointerEnter={() => vorladen(zeilenZiel)}
+                                  onFocus={() => vorladen(zeilenZiel)}
+                                  onTouchStart={() => vorladen(zeilenZiel)}
+                                  className={LINIEN_ZEILE_KAUF_KLASSE}
                                 >
-                                  <LinienZeileInhalt
+                                  <LinienKaufInhalt
                                     line={line}
                                     zusatz={
                                       treffer && (
@@ -433,11 +499,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                                 {treffer && weg !== 'keiner' && (
                                   <div className="flex justify-end pb-4">
                                     <ButtonLink
-                                      href={
-                                        weg === 'warenkorb'
-                                          ? (nachCodeHref(line.slug, query) ?? ziel)
-                                          : codeAnfragePfad({ code: query, schloss: line.name })
-                                      }
+                                      href={weg === 'warenkorb' ? zeilenZiel : codeAnfragePfad({ code: query, schloss: line.name })}
                                       size="sm"
                                       variant={weg === 'warenkorb' ? 'primary' : 'outline'}
                                       prefetch={false}

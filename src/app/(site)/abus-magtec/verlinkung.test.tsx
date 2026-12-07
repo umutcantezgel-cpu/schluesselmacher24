@@ -5,6 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
  * Verlinkung ABUS Magtec.1500 (Paket B28-MAGTEC-01): auf der Rubrikseite der gleichschließenden Zylinder neben
  * BKS PZ 88, in der Shop-Kategorie „Gleichschließende Zylinder und Sperrschließungen“ als eigene Einstiege und
  * in der Sitemap. Die Abschnitte kommen ohne Daten und ohne Preise aus; Startseiten-Kacheln bleiben unberührt.
+ * Seit dem Shop-Umbau (A-110) stehen die Einstiege als eigene Kacheln direkt nach der Kategorie; die Shop-Seite
+ * liest dafür die Daten beider Systeme (Ab-Preis, Freigabe).
  */
 
 vi.mock('next/navigation', () => ({
@@ -36,6 +38,8 @@ vi.mock('@/lib/data', async () => {
     getGuides: async () => [],
     getCities: async () => [],
     getSettings: async () => defaults.settings(),
+    getBksPz88: async () => defaults.bksPz88(),
+    getAbusMagtec: async () => defaults.abusMagtec(),
   };
 });
 

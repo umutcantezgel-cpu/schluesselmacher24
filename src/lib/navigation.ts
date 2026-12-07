@@ -325,6 +325,38 @@ export const MEHR_LINKS: NavLink[] = [
   { href: '/service-und-termin/kontakt', label: 'Kontakt' },
 ];
 
+/* ==========================================================================
+   Shop im Menü (A-110, Shop-Umbau): die sichtbaren Hauptkategorien mit ihrer Zahl, so wie /shop sie zeigt.
+   Die Daten liest das Layout; hier stehen nur Form und Regel. Fehlen Kategorien, entfällt der Block.
+   ========================================================================== */
+
+/** Adresse der Shop-Übersicht; Ziel von „Shop“ im Kopf und von „Alle Kategorien“ im Menü. */
+export const SHOP_HREF = '/shop';
+
+/**
+ * Eine Hauptkategorie im Menü: Name, Ziel und Zahl der Produkte (wie auf /shop). `anzahl` ist `null`, wo
+ * keine Produktzahl gilt (Konfigurator, Anfragen ohne Liste der Gehäuse und Ersatzteile); dort steht keine Zahl.
+ * Die Zahl steht nur bei mehr als null Produkten, so wie /shop sie zeigt (A-110, Korrektur zu „(0)“).
+ */
+export interface ShopMenuePunkt {
+  key: string;
+  label: string;
+  href: string;
+  anzahl: number | null;
+}
+
+/** Der Block „Shop“ im Menü: die Kategorien und der Verweis auf die Übersicht. */
+export interface ShopMenue {
+  kategorien: ShopMenuePunkt[];
+  alle: NavLink;
+}
+
+/** Block „Shop“ aus den sichtbaren Kategorien; ohne Kategorien gibt es keinen Block (kein Ersatz). */
+export function shopMenue(punkte: readonly ShopMenuePunkt[]): ShopMenue | null {
+  if (punkte.length === 0) return null;
+  return { kategorien: punkte.map((punkt) => ({ ...punkt })), alle: { href: SHOP_HREF, label: 'Alle Kategorien' } };
+}
+
 /**
  * Obergrenze des Menüs je Gruppe der Kopfzeile (FA-26-02, „keine überladene Navigation“):
  * höchstens zwei Spalten mit je höchstens vier Verweisen, dazu der hervorgehobene nächste Schritt

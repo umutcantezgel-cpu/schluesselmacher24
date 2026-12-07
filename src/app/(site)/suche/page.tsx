@@ -1,15 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCodeLines, getGuides, getKategorien, getRubriken } from '@/lib/data';
+import { ArtikelKachel, type ListenArtikel } from '../artikel/artikel-liste';
+import { zuListenArtikel } from '../artikel/artikel-ansicht';
+import { getCodeLines, getCollection, getGuides, getKategorien, getRubriken, getSettings } from '@/lib/data';
 import { PageHeader } from '@/components/layout/page-header';
+import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
 import { Seitensuche } from '@/components/suche/seitensuche';
-import { baueIndex, sucheGruppen } from '@/lib/suche';
+import { baueIndex, sucheGruppen, type SucheEintrag, type SucheGruppe } from '@/lib/suche';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
+import { telefonLink } from '@/lib/telefon';
 
-/* Ergebnisseite der Seitensuche (Paket S1). Liest `q` aus der Adresse; ohne JavaScript läuft die Suche
- * über das Formular. Die Seite ist nicht für Suchmaschinen bestimmt. */
+/* Ergebnisseite der Seitensuche (Paket S1; Paket P8, A-110). Liest `q` aus der Adresse; ohne JavaScript läuft die Suche
+ * über das Formular. Die Seite ist nicht für Suchmaschinen bestimmt. Reihenfolge: Produkte (Artikel als Kaufkarten,
+ * Codelinien und Kategorien als Liste), dann Leistungen und Ratgeber. Ohne Treffer: Anruf oder Kontakt. */
 
 export const metadata: Metadata = {
   title: 'Suche',
@@ -20,24 +25,44 @@ interface SuchePageProps {
   searchParams: Promise<{ q?: string | string[] | undefined }>;
 }
 
+/** Reihenfolge der Abschnitte auf der Ergebnisseite (A-110, P8): Produkte zuerst. */
+const ABSCHNITTE = ['Produkte', 'Leistungen', 'Ratgeber', 'Fragen'] as const;
+
 export default async function SuchePage(props: SuchePageProps) {
   const { q } = await props.searchParams;
   const begriff = (Array.isArray(q) ? (q[0] ?? '') : (q ?? '')).trim();
 
-  const [rubriken, kategorien, codeLines, guides] = await Promise.all([
+  const [rubriken, kategorien, codeLines, guides, artikel, settings] = await Promise.all([
     getRubriken(),
     getKategorien(),
     getCodeLines(),
     getGuides(),
+    getCollection('standardArticles'),
+    getSettings(),
   ]);
+  const sichtbareArtikel = oeffentlicheEintraege(artikel);
   const index = baueIndex({
     rubriken,
     kategorien,
     codeLines: oeffentlicheEintraege(codeLines),
     guides,
+    artikel: sichtbareArtikel,
   });
   const gruppen = sucheGruppen(index, begriff, Number.POSITIVE_INFINITY, false);
   const anzahl = gruppen.reduce((summe, gruppe) => summe + gruppe.treffer.length, 0);
+  const telefon = telefonLink(settings.company.phone);
+
+  const artikelNachId = new Map(sichtbareArtikel.map((a) => [a.id, a] as const));
+  const nachBereich = new Map<string, SucheGruppe['treffer']>(gruppen.map((g) => [g.bereich, g.treffer]));
+  const produkte = nachBereich.get('Produkte') ?? [];
+  // Artikel-Treffer werden Kaufkarten; Codelinien und Kategorien bleiben eine Liste mit Typ-Label.
+  const kaufkarten: ListenArtikel[] = [];
+  const produktListe: SucheEintrag[] = [];
+  for (const treffer of produkte) {
+    const quelle = treffer.typ === 'Artikel' && treffer.id !== undefined ? artikelNachId.get(treffer.id) : undefined;
+    if (quelle) kaufkarten.push(zuListenArtikel(quelle));
+    else produktListe.push(treffer);
+  }
 
   return (
     <>
@@ -54,25 +79,62 @@ export default async function SuchePage(props: SuchePageProps) {
             <p className="mt-8 text-body text-foreground-muted">
               {anzahl} Treffer für „{begriff}“
             </p>
-            {gruppen.map((gruppe) => (
-              <section key={gruppe.bereich} aria-labelledby={`suche-${gruppe.bereich}`} className="mt-8">
-                <h2 id={`suche-${gruppe.bereich}`} className="text-title-sm font-semibold text-foreground">
-                  {gruppe.bereich}
-                </h2>
-                <ul className="mt-3 divide-y divide-border border-y border-border">
-                  {gruppe.treffer.map((treffer) => (
-                    <li key={`${treffer.href}-${treffer.titel}`}>
-                      <Link
-                        href={treffer.href}
-                        className="flex min-h-12 items-center py-3 text-body font-semibold text-accent hover:underline"
-                      >
-                        {treffer.titel}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {ABSCHNITTE.map((bereich) => {
+              if (bereich === 'Produkte') {
+                if (produkte.length === 0) return null;
+                return (
+                  <section key={bereich} aria-labelledby="suche-Produkte" className="mt-8">
+                    <h2 id="suche-Produkte" className="text-title-sm font-semibold text-foreground">
+                      Produkte
+                    </h2>
+                    {kaufkarten.length > 0 && (
+                      <ul className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+                        {kaufkarten.map((article) => (
+                          <li key={article.id}>
+                            <ArtikelKachel article={article} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {produktListe.length > 0 && (
+                      <ul className={cn('divide-y divide-border border-y border-border', kaufkarten.length > 0 ? 'mt-8' : 'mt-3')}>
+                        {produktListe.map((treffer) => (
+                          <li key={`${treffer.href}-${treffer.titel}`}>
+                            <Link href={treffer.href} className="flex min-h-12 flex-col justify-center py-3 no-underline">
+                              <span className="text-body font-semibold text-accent hover:underline">{treffer.titel}</span>
+                              {treffer.typ && (
+                                <span className="text-small text-foreground-muted">{[treffer.typ, treffer.hinweis].filter(Boolean).join(' · ')}</span>
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                );
+              }
+              const treffer = nachBereich.get(bereich);
+              if (!treffer || treffer.length === 0) return null;
+              return (
+                <section key={bereich} aria-labelledby={`suche-${bereich}`} className="mt-8">
+                  <h2 id={`suche-${bereich}`} className="text-title-sm font-semibold text-foreground">
+                    {bereich}
+                  </h2>
+                  <ul className="mt-3 divide-y divide-border border-y border-border">
+                    {treffer.map((eintrag) => (
+                      <li key={`${eintrag.href}-${eintrag.titel}`}>
+                        <Link href={eintrag.href} className="flex min-h-12 flex-col justify-center py-3 no-underline">
+                          <span className="text-body font-semibold text-accent hover:underline">{eintrag.titel}</span>
+                          {eintrag.typ && (
+                            <span className="text-small text-foreground-muted">{[eintrag.typ, eintrag.hinweis].filter(Boolean).join(' · ')}</span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
           </>
         )}
 
@@ -81,8 +143,13 @@ export default async function SuchePage(props: SuchePageProps) {
             <p className="text-body text-foreground">
               Zu „{begriff}“ haben wir keine Seite gefunden. Versuchen Sie einen anderen Begriff oder fragen Sie uns direkt.
             </p>
-            <div className="mt-6">
-              <ButtonLink href="/service-und-termin/kontakt" pfeil className="w-full sm:w-auto">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-6">
+              {telefon && (
+                <ButtonLink href={telefon} className="w-full sm:w-auto">
+                  Anrufen
+                </ButtonLink>
+              )}
+              <ButtonLink href="/service-und-termin/kontakt" variant="outline" className="w-full sm:w-auto">
                 Kontakt
               </ButtonLink>
             </div>

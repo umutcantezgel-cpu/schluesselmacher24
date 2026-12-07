@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import codeLinesJson from '../../../../../content/code-lines.json';
+import { codelinienTitel } from '@/lib/codelinie';
 import type { CodeLine, Verfuegbarkeit } from '@/lib/types';
 
 /* Produktseite samt Bestellformular (FA-INHALT-03I, L-10, Entscheidung 12): Dass der
@@ -71,5 +72,19 @@ describe('Produktseite: Original höchstens zweimal (L-10)', () => {
     for (const stand of ['lieferbar', 'auf-anfrage', 'nicht-lieferbar'] as const) {
       expect(await sichtbarerText(stand), stand).not.toContain('Erwartetes Format');
     }
+  });
+});
+
+describe('Produktseite: Technische Angaben (A-110, E2-05)', () => {
+  it('die Tabelle trägt eine verborgene Beschriftung mit dem Titel, und der Codebereich steht in Mono', async () => {
+    const line = { ...MUSTER, example: false, availability: 'lieferbar' as const, codeRange: '1 bis 500' };
+    zustand.lines = [line];
+    const html = renderToStaticMarkup(await Seite({ params: Promise.resolve({ slug: line.slug }) }));
+    const beschriftungen = [...html.replace(/&quot;/g, '"').replace(/&amp;/g, '&').matchAll(/<caption class="([^"]*)">([^<]*)<\/caption>/g)];
+    const beschriftung = beschriftungen.find((b) => b[2].startsWith('Technische Angaben'));
+    expect(beschriftung?.[1].split(' ')).toContain('sr-only');
+    expect(beschriftung?.[2]).toBe(`Technische Angaben zu ${codelinienTitel(line)}`);
+    const zeile = /<th scope="row"[^>]*>Codebereich<\/th><td class="([^"]*)">1 bis 500<\/td>/.exec(html);
+    expect(zeile?.[1].split(' ')).toContain('font-mono');
   });
 });

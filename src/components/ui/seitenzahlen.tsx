@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { MouseEvent } from 'react';
 import { GlyphPfeilLinks } from '@/components/visual/glyphen/pfeil-links';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { cn } from '@/lib/cn';
@@ -15,6 +16,8 @@ export interface SeitenzahlenProps {
   gesamt: number;
   /** Adresse einer Seite; der Aufrufer baut sie aus Pfad und Filtern. */
   hrefFuer: (seite: number) => string;
+  /** Gesteuerter Modus (A-110): die Wahl einer Seite geht an den Aufrufer, ohne Seitenwechsel der Adresse. */
+  beiSeite?: (seite: number) => void;
   className?: string;
 }
 
@@ -36,9 +39,17 @@ export function seitenEintraege(aktuell: number, gesamt: number): Eintrag[] {
 
 const KNOPF = 'inline-flex h-11 min-w-11 items-center justify-center rounded-knopf px-2 text-small font-semibold tabular-nums';
 
-export function Seitenzahlen({ aktuell, gesamt, hrefFuer, className }: SeitenzahlenProps) {
+export function Seitenzahlen({ aktuell, gesamt, hrefFuer, beiSeite, className }: SeitenzahlenProps) {
   if (gesamt < 2) return null;
   const seite = Math.min(Math.max(aktuell, 1), gesamt);
+  // Mit `beiSeite` bleibt die Adresse des Links als Ziel erhalten (Mitteltaste, Kopieren), die Wahl läuft im Aufrufer.
+  const klick = (ziel: number) =>
+    beiSeite
+      ? (event: MouseEvent<HTMLAnchorElement>) => {
+          event.preventDefault();
+          beiSeite(ziel);
+        }
+      : undefined;
 
   return (
     <nav aria-label="Seiten" className={cn('w-full', className)}>
@@ -47,6 +58,7 @@ export function Seitenzahlen({ aktuell, gesamt, hrefFuer, className }: Seitenzah
           <li>
             <Link
               href={hrefFuer(seite - 1)}
+              onClick={klick(seite - 1)}
               aria-label="Vorherige Seite"
               className={cn(KNOPF, 'w-11 px-0 text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
             >
@@ -69,6 +81,7 @@ export function Seitenzahlen({ aktuell, gesamt, hrefFuer, className }: Seitenzah
             <li key={eintrag}>
               <Link
                 href={hrefFuer(eintrag)}
+                onClick={klick(eintrag)}
                 className={cn(KNOPF, 'border-2 border-transparent text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
               >
                 {eintrag}
@@ -80,6 +93,7 @@ export function Seitenzahlen({ aktuell, gesamt, hrefFuer, className }: Seitenzah
           <li>
             <Link
               href={hrefFuer(seite + 1)}
+              onClick={klick(seite + 1)}
               aria-label="Nächste Seite"
               className={cn(KNOPF, 'w-11 px-0 text-foreground hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
             >
