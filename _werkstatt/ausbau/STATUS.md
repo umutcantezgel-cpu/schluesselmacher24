@@ -254,4 +254,5 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Artikelliste des Inhabers: Vorlage ARTIKEL-vorlage.csv, scripts/artikel-import.mjs (Entwurf, --oeffentlich nach Freigabe), Anleitung shop-pflegen Abschnitt 11
     - Prüfung: tsc, ESLint, Unit 7291, DB 234, Build; Browser 390 und 1440 px auf 9 Seiten ohne Befund
   - Offen: echter Verkauf erst mit Datenbank, Stripe, Resend (Nutzer); Artikelliste, Codelinien-Export, ABUS- und GZ-Preise (Inhaber)
-  - Nächster Schritt: Fast-Forward auf main (dauerhafte Anweisung „bitte immer alles live stellen“), danach öffentlich prüfen
+  - Livegang 25 (cf599b15) live und öffentlich geprüft: Kartenzahlen wie lokal, alle Kaufziele 200, keine Fehler
+  - Nächster Schritt: Artikelliste des Inhabers übernehmen, sobald sie kommt; ABUS-Preise nach Freigabe
