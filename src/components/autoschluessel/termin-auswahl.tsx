@@ -136,7 +136,7 @@ export function TerminAuswahl({
           <div
             role="group"
             aria-label="Tag wählen"
-            className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:scroll-px-0"
+            className="-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:scroll-px-0"
           >
             {tage.map((tag) => {
               const { wochentag, datum } = tagKurz(tag.date);

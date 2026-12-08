@@ -24,6 +24,8 @@ vi.mock('@/lib/data', async () => {
     getCollection: async () => zustand.katalog,
     getCodeLines: async () => defaults.codeLines(),
     getHersteller: async () => defaults.hersteller(),
+    // Ab-Preis an den BKS-Wegen (A-118) aus der Preisliste der Vorgaben.
+    getBksPz88: async () => defaults.bksPz88(),
     // Einstellungen für das Abschlussband der Seite (Fusionslauf T3).
     getSettings: async () => defaults.settings(),
     // Tutorial-Hinweis der Seite (FA-INHALT-01B): hier ohne zugeordnetes Tutorial.

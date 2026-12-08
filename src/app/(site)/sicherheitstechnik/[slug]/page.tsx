@@ -10,6 +10,8 @@ import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
@@ -19,6 +21,23 @@ import { HINWEIS_TON_UND_AUFZEICHNUNG } from '../rechtshinweis-ton';
 
 const AREA = 'sicherheitstechnik';
 const AREA_LABEL = 'Sicherheitstechnik';
+
+/**
+ * Kaufwege je Leistung (Plan „Direkt kaufen“ 12/2026): Zylinder, die direkt in den Warenkorb gehen, auf den
+ * Seiten, die genau diese Bauteile beschreiben. Die Zuordnung steht im Code, weil die Leistungsseiten live aus
+ * dem Backend kommen. Seiten ohne Eintrag bleiben ohne Kaufkarte (R3).
+ */
+const KAUFWEGE: Partial<Record<string, readonly Zylinderkaufweg[]>> = {
+  // Kein BKS PZ 88: Er kommt ohne Sicherungskarte und wird nicht als Sicherheitszylinder beworben (R4).
+  'mechanischer-schutz': ['gz'],
+  aussenhautsicherung: ['gz'],
+};
+
+/** Shop-Kategorie je Leistung: Ihre veröffentlichten Artikel erscheinen auf der Seite, sobald es welche gibt (R4). */
+const ARTIKEL_KATEGORIE: Partial<Record<string, string>> = {
+  'mechanischer-schutz': 'sicherheitsbeschlaege',
+  aussenhautsicherung: 'sicherheitsbeschlaege',
+};
 
 /** Bereiche, bei denen der rechtliche Hinweis unmittelbar zur Leistung gehört. */
 const LEGAL_RELEVANT = [
@@ -71,6 +90,13 @@ export default async function SecurityDetailPage(props: PageProps) {
   const [page, all, settings] = await Promise.all([getServicePage(AREA, slug), getServicePages(AREA), getSettings()]);
 
   if (!page) notFound();
+
+  const kaufwege = KAUFWEGE[page.slug];
+  const artikelKategorie = ARTIKEL_KATEGORIE[page.slug];
+  const [kaufDaten, artikelTreffer] = await Promise.all([
+    kaufwege ? ladeKaufdaten() : null,
+    artikelKategorie ? ladeKategorieArtikel(artikelKategorie) : null,
+  ]);
 
   const process = PROCESS_LABELS[page.process];
   const others = all.filter((item) => item.slug !== page.slug).slice(0, 4);
@@ -152,6 +178,20 @@ export default async function SecurityDetailPage(props: PageProps) {
           </div>
         </div>
       </Section>
+
+      {/* Direkt bestellen (Plan „Direkt kaufen“ 12/2026): passende Zylinder mit Ab-Preis, nur mit bestellbarem Weg */}
+      {kaufwege && kaufDaten && (
+        <ZylinderKaufAbschnitt
+          daten={kaufDaten}
+          id="kaufen"
+          wege={kaufwege}
+          lead="Neue Zylinder nach Maß kommen mit neuen Schlüsseln. Sie wählen Bauform und Maße und legen die Zylinder direkt in den Warenkorb."
+          ziehschutz
+        />
+      )}
+
+      {/* Artikel der passenden Shop-Kategorie, sobald veröffentlichte da sind */}
+      <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} />
 
       {/* Recht und Verantwortung, wenn die Leistung es berührt: Kasten mit Haarlinien */}
       {showLegal && (

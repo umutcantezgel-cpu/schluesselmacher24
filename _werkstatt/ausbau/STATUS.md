@@ -1,4 +1,4 @@
-STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe F5e (A-116): elf Bilder der Runde 4 live, main = Arbeitsbranch · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
+STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG23 (A-117, A-118): Scrollen ohne Rücksprung, Direktkauf, Payload 3.94.2 · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
 
 # STATUS
 
@@ -222,3 +222,11 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
   - Offen: übrige Runde-4-Aufträge, MA-74, Bildwahl des Inhabers
     - Livegang 22: main 043fc9a, seit 07:14:55 live; öffentliche Sichtprobe 32 Aufrufe ohne Befund
   - Nächster Schritt: auf den Nutzer warten
+- 2026-12-08 12:40 · Sitzung lucid-maxwell · Scrollen, Direktkauf, Payload 3.94.2, Livegang 23 (A-117, A-118)
+  - Fertig:
+    - Querleisten ohne Einrasten: Rücksprünge 0 von 150 Gesten (vorher 73); Kopfleiste ohne Flackern; Einblendungen weicher
+    - Baustein „Direkt bestellen“ auf Leistungs-, Ratgeber-, Tutorial-, Artikel- und Warenkorbseiten; Ab-Preis GZ auf Start und Shop
+    - Payload 3.94.2 aus 7cd62a2e, ohne Migration
+    - Prüfung: tsc, ESLint, Unit 7057, DB 234, Build; Browser 390 und 1440 px ohne Befund
+  - Offen: Inhaberfragen aus A-118, echter Verkauf (A-087, A-093), MA-74
+  - Nächster Schritt: Livegang 23 öffentlich prüfen, dann auf den Nutzer warten

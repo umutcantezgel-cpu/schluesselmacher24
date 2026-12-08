@@ -16,7 +16,15 @@ const zustand: { artikel: StandardArticle[] } = { artikel: [] };
 
 vi.mock('@/lib/data', () => ({
   getPageContent: async () => null,
-  getCollection: async () => zustand.artikel,
+  getCollection: async (name: string) =>
+    name === 'cylinderCatalog' ? (await import('@/lib/data/defaults')).defaults.cylinderCatalog() : zustand.artikel,
+  // Leerzustand mit „Sofort bestellbar“ (A-118): Kategorien, BKS PZ 88 und Bildstellen aus den Vorgaben.
+  getShopKategorien: async () => {
+    const { defaults } = await import('@/lib/data/defaults');
+    return (await import('@/lib/data/shop')).sichtbareKategorien(defaults.kategorien());
+  },
+  getBksPz88: async () => (await import('@/lib/data/defaults')).defaults.bksPz88(),
+  getBildstellen: async () => ({}),
   getKategorien: async () => (await import('@/lib/data/defaults')).defaults.kategorien(),
   // Kontaktkarte im Kopf (Dokument 10, Abschnitt 4.1): Erreichbarkeit und Nummer aus den Einstellungen.
   getSettings: async () => (await import('@/lib/data/defaults')).defaults.settings(),

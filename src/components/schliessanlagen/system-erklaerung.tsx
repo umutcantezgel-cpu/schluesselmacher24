@@ -253,7 +253,7 @@ export function SystemVergleich({ systeme }: { systeme: readonly LockSystemEntry
         role="region"
         aria-label="Die Systeme im Vergleich"
         tabIndex={0}
-        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 pt-1 scroll-px-5 focus-visible:ring-inset sm:-mx-6 sm:px-6 sm:scroll-px-6 md:hidden"
+        className="-mx-5 flex gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 pt-1 scroll-px-5 focus-visible:ring-inset sm:-mx-6 sm:px-6 sm:scroll-px-6 md:hidden"
       >
         {systeme.map((entry) => (
           <div key={entry.id} className="shrink-0 basis-3/4 snap-start rounded-karte border border-border bg-surface p-5">

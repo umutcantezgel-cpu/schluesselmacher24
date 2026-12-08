@@ -20,6 +20,7 @@ import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { ZylinderKaufAbschnitt, ladeKaufdaten } from '@/components/shop/zylinder-kauf-abschnitt';
 import {
   ErweiterbareAnlage,
   SystemVergleich,
@@ -432,6 +433,15 @@ export default async function SchliessanlagenPage() {
           />
         </div>
       </Section>
+
+      {/* Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026): Sperrschließung, Konfigurator und der
+          Schließplan, der eine Gleichschließung mit Preis in den Warenkorb legt. Anlagen mit Ebenen bleiben Anfrage (R9). */}
+      <ZylinderKaufAbschnitt
+        daten={await ladeKaufdaten()}
+        id="kaufen"
+        wege={['bks-sperr', 'gz', 'schliessplan']}
+        lead="Für wenige Türen, die alle mit demselben Schlüssel schließen. Eine Anlage mit Ebenen planen wir mit Ihnen über die Projektanfrage."
+      />
 
       {/* Nachbestellen mit Sicherungskarte */}
       <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} />

@@ -21,6 +21,8 @@ export interface ProduktKarteProps {
   /** Hersteller als Text, ohne Logo (R12). */
   hersteller?: string;
   artikelnummer?: string;
+  /** Ein kurzer Satz unter dem Titel, nur aus den Daten (R4), z. B. was eine Schließung bedeutet. */
+  text?: string;
   /** Fertig formatierter Preis, z. B. aus `preisAbText`; ohne Preis (nicht bestellbar) nur die Verfügbarkeit. */
   preis?: string;
   /** Neutrale Kennzeichnung aus den Daten, z. B. „Beispiel“ (R4); kein Werbeabzeichen. */
@@ -44,6 +46,7 @@ export function ProduktKarte({
   href,
   hersteller,
   artikelnummer,
+  text,
   preis,
   preisHinweis,
   kennzeichen,
@@ -95,6 +98,8 @@ export function ProduktKarte({
         {artikelnummer && (
           <p className="mt-2 font-mono text-caption leading-5 tabular-nums text-foreground-muted">{artikelnummer}</p>
         )}
+
+        {text && <p className="mt-2 text-small leading-relaxed text-foreground-muted">{text}</p>}
 
         {/* Kaufzone unter einer Haarlinie (A-110): Preis, Pflichtzusatz, Verfügbarkeit, dann die Handlung. */}
         <div className="mt-auto pt-4">

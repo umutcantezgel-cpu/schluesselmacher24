@@ -146,7 +146,7 @@ export function SchliessplanInteraktiv({
         <div
           role="tablist"
           aria-label="Art der Schließanlage"
-          className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 py-1 scroll-px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 sm:scroll-px-0"
+          className="-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 py-1 scroll-px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:py-0 sm:scroll-px-0"
         >
           {systeme.map((s, index) => (
             <button

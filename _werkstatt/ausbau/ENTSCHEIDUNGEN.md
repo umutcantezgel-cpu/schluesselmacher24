@@ -1233,3 +1233,31 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Prüfung vor dem Push: Typprüfung, Lint, Unit 414 Dateien mit 7042 Tests (einer bedingt übersprungen), Build mit 208 Seiten grün. Browser lokal am Produktionsbuild (Attrappen, G5) bei 1440 × 900 und 390 × 844 auf 16 Seiten, darunter `/`, `/autoschluessel`, `/schliessanlagen`, `/elektronische-zutrittsloesungen`, `/artikel`, `/gleichschliessende-zylinder/konfigurator` und die Fehlerseite: kein Überlauf, keine Laufzeitfehler, keine Einblendung bleibt hängen; einzige Konsolenmeldung ist der gewollte Status 404 der Fehlerseite. Alle elf neuen Bilder sind an ihren Stellen geladen; DE-05 und DE-10 in den Nachweis-Kästen sind unter 640 px gewollt ausgeblendet.
 - Livegang 22: Branch und main per Fast-Forward 2e78f6c..043fc9a; vorher main (Nachträge A-115 der Sitzung 5e517e4d, nur Werkstatt-Dateien) ohne Force zusammengeführt. Seit 07:14:55 liefert www.schluesselmacher24.de L52 aus. Öffentliche Sichtprobe mit demselben Skript wie lokal: 32 Aufrufe auf 16 Seiten bei 1440 und 390 px, kein Überlauf, keine Laufzeitfehler, alle neuen Bilder geladen (DE-05 und DE-10 unter 640 px gewollt ausgeblendet), einzige Konsolenmeldung der gewollte Status 404 der Fehlerseite.
 - Offen: DE-H1, H01 und die Mobil-Köpfe (nicht geliefert), DE-02, DE-04, DE-06, DE-08, DE-T1, B03, L20, L27 und die übrigen Teil-1-Aufträge der Runde 4; MA-74; bindende Bildwahl des Inhabers.
+
+## A-117 · Payload 3.92.1 → 3.94.2 übernommen (Sicherheit und Minor), Livegang 23 (2026-12-08 12:40, Nutzer und Orchestrator)
+- Anlass: Auftrag des Nutzers „Stell komplett alles live.“ Die Inventur aller offenen Branches ergab: Übernommen wird nur der Dependabot-Commit 7cd62a2e (Payload-Gruppe, acht Pakete auf 3.94.2, nur package.json und package-lock.json). Die übrigen Zweige bleiben draußen: Major-Sprünge ohne Kriterium (G7), überholte Arbeitsstände und Rettungszweige.
+- Grund: Die Versionshinweise des Herstellers zu 3.93.0 und 3.94.2 tragen „Contains vital security updates“; npm audit kennt diese Meldungen nicht (Produktionsbaum vorher und nachher gleich: dompurify, esbuild, happy-dom, ws über gepinnte Abhängigkeiten, siehe A-021). GHSA-Nummern stehen hier nicht, weil sie in dieser Sitzung nicht über die Datenbank nachprüfbar waren (GitHub-API auf das Repository begrenzt, R4).
+- Weg: `git cherry-pick -n 7cd62a2e`, eigener Commit mit Paketkennung (G2). payload, @payloadcms/translations und @payloadcms/ui bleiben in package.json bei ^3.92.1, der Lock löst alle acht auf 3.94.2 auf; keine weitere Lock-Änderung.
+- Prüfung: npm ci (852 Pakete), Build Schaufenster Exit 0, Typprüfung, ESLint, Unit 415 Dateien mit 7057 Tests (einer bedingt übersprungen), DB-Tests 40 Dateien mit 234 Tests grün.
+- Keine Migration (G6). Die in der Inventur gefundene Abweichung der Fremdschlüsselnamen (FK-Drift) zwischen Schema und Migrationen bleibt ein Vermerk für den nächsten Datenbanklauf; die Produktion läuft ohnehin als Schaufenster ohne Datenbank (A-087).
+- A-021 bleibt offen: Wiedervorlage bei jedem Payload-Patch, jetzt für 3.94.2 erledigt, nicht geschlossen.
+- Umkehrprobe: Rückbau ist ein Ein-Commit-Revert von package.json und Lockfile.
+
+## A-118 · Scrollen ohne Rücksprung und Direktkauf auf allen passenden Seiten (2026-12-08 12:40, Nutzer und Orchestrator)
+- Auftrag des Nutzers: „sehr buggy, vor allem auch die Scroll-Animation oder auch wenn man nach rechts scrollen will, dann springt das immer wieder zurück. Sorge dafür, dass alles flüssig und sanft und weich läuft.“ Dazu: alle kaufbaren Artikel auf den Seiten zeigen, wo sie hingehören, mit Direktkauf.
+- Befund Querleisten: Einrasten (`snap-mandatory`) zog jede Geste unter halbem Kartenabstand auf die alte Karte zurück. Messung 390 × 844 mit echter Touch-Eingabe auf 13 Seiten, 15 Leisten: vorher 73 von 150 Gesten mit Rücksprung (bis 142 px), nachher 0 von 150.
+- Umbau Scrollen:
+  - Querleisten ohne Einrasten, dafür `overscroll-x-contain` (Wischleiste und zehn weitere Leisten); Abweichung von Doc 07 §18 und 11-MOBIL §8 (Einrasten) bewusst, KERN.md nachgeführt.
+  - Karten in Querleisten mobil ohne Hub und Skalierung beim Einblenden.
+  - Kopfleiste: Schwelle nach oben 32 px, Bezugspunkt folgt dem Wendepunkt, Seitenende geklemmt; die Probe „Zögern und Nachkorrigieren“ auf `/` zeigt 0 statt 8 Wechsel.
+  - Einblenden ab dem ersten sichtbaren Pixel (Schwelle 0); Bildvorhang über `scaleY` statt Clip-Pfad; verschachtelte Einblendungen nicht doppelt; Iris wartet wie Titel.
+  - Dauerschleifen im Startbild und die Lesefortschrittslinie über CSS (Scroll-Timeline), wo der Browser es kann; sonst wie bisher.
+  - Sanfte Sprünge zu Ankern nur bei Bewegung „an“; Seitenwechsel bleiben sofort (`data-scroll-behavior="smooth"`).
+  - Bewegungsschalter „ruhig“, Design, Farben, Schriften unverändert.
+- Umbau Kauf:
+  - Neuer Baustein „Direkt bestellen“ mit Karten für BKS PZ 88 Einzel- und Sperrschließung, BKS mit Not- und Gefahrenfunktion, gleichschließende Zylinder und Schließplan. Preise nur aus dem Bestand („ab“ aus bestätigten Preisen, sonst keine Karte), immer mit Preishinweis (R9, G9).
+  - Eingebunden auf `/tuer-und-schliesstechnik` und fünf Unterseiten, zwei Seiten Sicherheitstechnik, `/schliessanlagen`, vier Ratgebern, drei Tutorials, `/artikel` und zwei Artikelkategorien (nur solange dort keine Artikel stehen), im Warenkorb als weitere Wege; Startseite und `/shop` zeigen den Ab-Preis der gleichschließenden Zylinder; die Suche findet die Konfiguratoren.
+  - Gepflegte Artikel einer passenden Kategorie (bis zu vier) erscheinen auf den Leistungsseiten.
+  - Die Schnappschussprüfung der Preise für `/shop` zeigt jetzt 19,90 € und 29,00 €: beides bestehende Ab-Preise, kein neuer Preis.
+- Prüfung: Typprüfung, ESLint, Unit 7057, DB 234, Build grün; Browser lokal bei 390 und 1440 px auf sechs Seiten: kein Überlauf, keine Laufzeitfehler, alle Kaufkarten führen in Konfiguratoren.
+- Offen für den Inhaber (G9): Hinweis von ABUS-Seiten auf BKS; Vorauswahl „Keine Vorgabe“ im GZ-Konfigurator; Versandklasse in der Artikelliste; BKS-Doppelzylinder 39,00 € im GZ-Katalog gegenüber 29,90 € bei PZ 88. Echter Verkauf bleibt bis Datenbank, Stripe und Freigabe aus (A-087, A-093).

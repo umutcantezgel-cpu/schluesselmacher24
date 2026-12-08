@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 /**
  * Ein Beobachter für alle Einblendungen der Seite (Motion-Paket M2): Elemente mit
- * `data-ein="wait"` wechseln beim Sichtbarwerden (15 %) einmalig auf `data-ein="play"`; das CSS
+ * `data-ein="wait"` wechseln beim ersten sichtbaren Pixel einmalig auf `data-ein="play"`; das CSS
  * in globals.css spielt dann ihre Einblendung. Neue Elemente nach einem Seitenwechsel findet ein
  * MutationObserver. Ohne Beobachter-API spielt alles sofort. Die Pause greift per CSS nur bei
  * `html[data-bewegung="an"]`; ohne JavaScript und bei „ruhig“ steht alles sofort da.
@@ -24,7 +24,9 @@ export function EinBeobachter() {
           beobachter.unobserve(eintrag.target);
         }
       },
-      { threshold: 0.15 },
+      // Ab dem ersten sichtbaren Pixel: Mit 15 % blieben angeschnittene Karten und Bilder am Bildrand bis zu 2 s leer
+      // und wischten dann mitten im Lesen herein.
+      { threshold: 0 },
     );
     const anmelden = () => wartende().forEach((element) => beobachter.observe(element));
     anmelden();

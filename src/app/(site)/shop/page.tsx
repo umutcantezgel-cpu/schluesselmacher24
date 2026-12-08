@@ -26,7 +26,7 @@ import { GlyphInfo } from '@/components/visual/glyphen/info';
 
 import { ArtikelKachel } from '../artikel/artikel-liste';
 import { zuListenArtikel } from '../artikel/artikel-ansicht';
-import { SHOP_SEO, abPreisJeSystem, anzahlJeKategorie, istKaufweg, kategorieWeg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
+import { SHOP_SEO, abPreisJeSystem, abPreisKatalog, anzahlJeKategorie, istKaufweg, kategorieWeg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
 
 export const metadata: Metadata = {
   title: SHOP_SEO.title,
@@ -80,7 +80,7 @@ function systemEinstiege(bks: BksPz88Daten, magtec: AbusMagtecDaten) {
  * nicht. Der Termin für Autoschlüssel bleibt ein eigener Weg.
  */
 export default async function ShopSeite() {
-  const [sichtbar, alle, lines, artikel, settings, bks, magtec] = await Promise.all([
+  const [sichtbar, alle, lines, artikel, settings, bks, magtec, zylinderKatalog] = await Promise.all([
     getShopKategorien(),
     getKategorien(),
     getCodeLines(),
@@ -88,7 +88,10 @@ export default async function ShopSeite() {
     getSettings(),
     getBksPz88(),
     getAbusMagtec(),
+    getCollection('cylinderCatalog'),
   ]);
+  // Ab-Preis des Konfigurators für gleichschließende Zylinder, wie bei den Systemen (Plan „Direkt kaufen“ 12/2026).
+  const gzAb = abPreisKatalog(zylinderKatalog);
   // Rubrik „Onlineshop“ (B28-SHOP-01): Ziel der Hub-Kachel; Übergang und Ablauf aus ihren Daten.
   const rubrik = await getRubrik('onlineshop');
   const haupt = sichtbar.filter((k) => !k.eltern);
@@ -131,6 +134,16 @@ export default async function ShopSeite() {
           ueberschrift="h3"
           className="min-w-0"
           index={index}
+          zusatz={
+            kategorie.art === 'konfigurator' && kategorie.ziel.startsWith('/gleichschliessende-zylinder') && gzAb !== null ? (
+              <>
+                <p className="text-body text-foreground-muted">
+                  ab <span className="font-bold tabular-nums text-foreground">{formatCents(gzAb)}</span>
+                </p>
+                <PreisHinweis alle className="mt-1" />
+              </>
+            ) : undefined
+          }
         />
       </li>
     )),

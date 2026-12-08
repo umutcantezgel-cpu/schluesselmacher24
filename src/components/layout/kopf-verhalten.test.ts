@@ -10,6 +10,7 @@ import {
   KOPF_GRENZE,
   KOPF_GRENZE_BREIT,
   KOPF_SCHWELLE,
+  KOPF_SCHWELLE_HOCH,
   naechsterKopfStand,
   useKopfVerhalten,
   type KopfStand,
@@ -34,11 +35,12 @@ describe('Kopfverhalten: Zustände nach Dokument 11, Abschnitt 3.2', () => {
     expect(KOPF_GRENZE).toBe(108);
     expect(KOPF_GRENZE_BREIT).toBe(140);
     expect(KOPF_SCHWELLE).toBe(8);
+    expect(KOPF_SCHWELLE_HOCH).toBe(32);
   });
 
   it('nimmt ab 768 px die Grenze der hohen Kopfzeile', () => {
     let stand: KopfStand = { zustand: 'voll', bezug: 0 };
-    const zustaende = [120, 140, 150, 300, 290].map((y) => {
+    const zustaende = [120, 140, 150, 300, 268].map((y) => {
       stand = naechsterKopfStand(stand, y, false, KOPF_GRENZE_BREIT);
       return stand.zustand;
     });
@@ -53,13 +55,25 @@ describe('Kopfverhalten: Zustände nach Dokument 11, Abschnitt 3.2', () => {
     expect(folge([300])).toEqual(['weg']);
   });
 
-  it('nach mindestens 8 px nach oben kompakt zurück, ganz oben wieder voll', () => {
-    expect(folge([400, 396, 392, 391], { zustand: 'weg', bezug: 400 })).toEqual(['weg', 'weg', 'kompakt', 'kompakt']);
+  it('nach mindestens 32 px nach oben kompakt zurück, ganz oben wieder voll', () => {
+    expect(folge([400, 380, 368, 367], { zustand: 'weg', bezug: 400 })).toEqual(['weg', 'weg', 'kompakt', 'kompakt']);
     expect(folge([380, 120, 108, 0], { zustand: 'kompakt', bezug: 391 })).toEqual(['kompakt', 'kompakt', 'voll', 'voll']);
   });
 
   it('flattert nicht: kleine Bewegungen unter der Schwelle ändern nichts', () => {
     expect(folge([500, 503, 498, 505, 501], { zustand: 'kompakt', bezug: 500 })).toEqual(Array(5).fill('kompakt'));
+  });
+
+  it('flattert nicht beim Zögern des Fingers: die Totzone nach oben zählt ab dem Wendepunkt', () => {
+    expect(folge([600, 590, 600, 586, 640, 620, 612], { zustand: 'weg', bezug: 600 })).toEqual(Array(7).fill('weg'));
+    expect(folge([700, 668], { zustand: 'weg', bezug: 600 })).toEqual(['weg', 'kompakt']);
+    expect(folge([660, 690, 698], { zustand: 'kompakt', bezug: 668 })).toEqual(['kompakt', 'weg', 'weg']);
+  });
+
+  it('klemmt den Stand am Seitenende (Gummiband): das Zurückfedern holt den Kopf nicht', () => {
+    let stand: KopfStand = { zustand: 'weg', bezug: 5000 };
+    for (const y of [5030, 5070, 5040, 5000]) stand = naechsterKopfStand(stand, y, false, KOPF_GRENZE, 5000);
+    expect(stand).toEqual({ zustand: 'weg', bezug: 5000 });
   });
 
   it('zählt einen negativen Stand (Gummiband am Seitenanfang) als 0', () => {
@@ -171,7 +185,7 @@ describe('useKopfVerhalten im Browser', () => {
     expect(kopf().dataset.kopf).toBe('voll');
     scrollen(300);
     expect(kopf().dataset.kopf).toBe('weg');
-    scrollen(280);
+    scrollen(260);
     expect(kopf().dataset.kopf).toBe('kompakt');
     scrollen(0);
     expect(kopf().dataset.kopf).toBe('voll');
@@ -202,7 +216,7 @@ describe('useKopfVerhalten im Browser', () => {
     scrollen(400);
     expect(document.activeElement).toBe(knopf);
     expect(kopf().dataset.kopf).toBe('weg');
-    scrollen(380);
+    scrollen(360);
     expect(kopf().dataset.kopf).toBe('kompakt');
   });
 

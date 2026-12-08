@@ -404,7 +404,7 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
               aria-label="Hersteller"
               className="sticky top-header z-sticky -mx-5 mb-8 border-b border-border bg-background sm:-mx-6 md:mx-0"
             >
-              <ul className="relative flex snap-x gap-1 overflow-x-auto px-5 py-1 scroll-px-5 sm:px-6 sm:scroll-px-6 md:flex-wrap md:overflow-visible md:px-0 md:scroll-px-0">
+              <ul className="relative flex gap-1 overflow-x-auto overscroll-x-contain px-5 py-1 scroll-px-5 sm:px-6 sm:scroll-px-6 md:flex-wrap md:overflow-visible md:px-0 md:scroll-px-0">
                 {gruppen.map((gruppe) => (
                   <li key={gruppe.adresse ?? 'ohne'} className="shrink-0 snap-start">
                     <a

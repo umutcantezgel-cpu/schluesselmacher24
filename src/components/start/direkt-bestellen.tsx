@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { ProduktKarte } from '@/components/shop/produkt-karte';
 import { Section, SectionHeading, type SektionsLink } from '@/components/layout/section';
@@ -12,6 +14,7 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 
 /*
  * Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12): direkt nach den Aufgaben-Kacheln. Karten für
@@ -42,6 +45,8 @@ export interface DirektBestellenProps {
   codeAb?: number;
   /** Höchstens vier öffentliche, bestellbare Standardartikel, schon in Kartenform. */
   artikel: ListenArtikel[];
+  /** Ab-Preis des Konfigurators für gleichschließende Zylinder (`abPreisKatalog`); ohne Wert kein Betrag. */
+  gzAb?: number | null;
 }
 
 /** Karte eines gleichschließenden Systems: Ab-Preis mit Pflichtzusatz, sonst der Satz „Preise in Abstimmung“. */
@@ -51,6 +56,7 @@ function SystemKarte({
   daten,
   foto,
   bildId,
+  wege,
 }: {
   titel: string;
   href: string;
@@ -58,8 +64,14 @@ function SystemKarte({
   foto: ReturnType<typeof fotoDerStelle>;
   /** Formbild aus dem Register, solange kein Produktfoto gepflegt ist. */
   bildId: string;
+  /**
+   * Direkte Wege mit freigegebenen Preisen (Plan „Direkt kaufen“ 12/2026): Der Knopf führt in den ersten Konfigurator,
+   * der zweite Weg steht als Textlink darunter. Ohne Freigabe führt „Zusammenstellen“ zur Systemseite.
+   */
+  wege?: readonly [{ href: string; label: string }, { href: string; label: string }];
 }) {
   const ab = abPreisJeSystem(daten);
+  const direkt = wege && preiseBestaetigt(daten) ? wege : undefined;
   return (
     <ProduktKarte
       titel={titel}
@@ -71,16 +83,31 @@ function SystemKarte({
       handlung={
         <>
           {!preiseBestaetigt(daten) && <p className="mb-3 text-small font-semibold text-foreground">{PREISE_IN_ABSTIMMUNG}.</p>}
-          <ButtonLink href={href} fullWidth prefetch={false}>
-            Zusammenstellen
+          <ButtonLink href={direkt ? direkt[0].href : href} fullWidth prefetch={false}>
+            {direkt ? direkt[0].label : 'Zusammenstellen'}
           </ButtonLink>
+          {direkt && (
+            <Link
+              href={direkt[1].href}
+              prefetch={false}
+              className="mt-2 flex min-h-touch items-center justify-center text-small font-semibold text-accent hover:underline"
+            >
+              {direkt[1].label}
+            </Link>
+          )}
         </>
       }
     />
   );
 }
 
-export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, abus, fotos, codeAb, artikel }: DirektBestellenProps) {
+/** Die beiden Wege von BKS PZ 88: Einzel- und Sperrschließung direkt im Konfigurator. */
+const BKS_WEGE = [
+  { href: PZ88_POSITION.einzel.konfigurator, label: 'Einzelschließung' },
+  { href: PZ88_POSITION.sperr.konfigurator, label: 'Sperrschließung' },
+] as const;
+
+export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, abus, fotos, codeAb, artikel, gzAb }: DirektBestellenProps) {
   const link: SektionsLink = { href: '/shop', label: 'Alle Kategorien im Shop', anzahl: anzahlKategorien };
   const bksFoto = fotoDerStelle(mitFoto({ stelle: 'bks-pz-88-produkt', motif: SYSTEM_MOTIV.bks, ratio: '4/3' }, fotos));
   const abusFoto = fotoDerStelle(mitFoto({ stelle: 'abus-magtec-produkt', motif: SYSTEM_MOTIV.abus, ratio: '4/3' }, fotos));
@@ -88,7 +115,7 @@ export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, abus, f
   const karten = [
     ...(zylinder
       ? [
-          <SystemKarte key="bks" titel="BKS PZ 88" href="/bks-pz-88" daten={bks} foto={bksFoto} bildId={SYSTEM_BILD['bks-pz-88']} />,
+          <SystemKarte key="bks" titel="BKS PZ 88" href="/bks-pz-88" daten={bks} foto={bksFoto} bildId={SYSTEM_BILD['bks-pz-88']} wege={BKS_WEGE} />,
           <SystemKarte key="abus" titel="ABUS Magtec.1500" href="/abus-magtec" daten={abus} foto={abusFoto} bildId={SYSTEM_BILD['abus-magtec']} />,
           // Die Karte steht für die Kategorie (Konfigurator), nicht für ein Produkt: daher ihr Kategoriebild K07.
           <ProduktKarte
@@ -96,6 +123,8 @@ export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, abus, f
             titel="Gleichschließende Zylinder"
             href="/gleichschliessende-zylinder/konfigurator"
             bildId={kategorieBildId('gleichschliessende-zylinder')}
+            preis={gzAb == null ? undefined : `ab ${formatCents(gzAb)}`}
+            preisHinweis={gzAb == null ? undefined : <div className="relative z-10"><PreisHinweis alle /></div>}
             handlung={
               <ButtonLink href="/gleichschliessende-zylinder/konfigurator" fullWidth prefetch={false}>
                 Zusammenstellen

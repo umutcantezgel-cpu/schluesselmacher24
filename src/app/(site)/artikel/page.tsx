@@ -14,6 +14,7 @@ import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { KontaktKarte } from '@/components/shop/kontakt-karte';
 
 import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, zuListenArtikel } from './artikel-ansicht';
+import { ZylinderKaufAbschnitt, ladeKaufdaten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { ArtikelListe, type ListenArtikel } from './artikel-liste';
 
 const ROUTE = 'artikel';
@@ -98,6 +99,8 @@ export default async function ArtikelPage() {
 
   // Nur die Felder, die die Karten brauchen, gehen an den Browser.
   const liste: ListenArtikel[] = articles.map(zuListenArtikel);
+  // Leerzustand ohne Sackgasse: sofort bestellbare Zylinder (Plan „Direkt kaufen“ 12/2026).
+  const kaufDaten = articles.length === 0 ? await ladeKaufdaten() : null;
   const anfragePfad = artikelAnfragePfad(erste?.name ?? 'Schließtechnik und Zubehör');
 
   const extraLinks: NavLink[] = (page?.seo.internalLinks ?? []).filter(
@@ -157,7 +160,22 @@ export default async function ArtikelPage() {
             <ArtikelListe articles={liste} hinweis={beispielHinweis} className="mt-6" />
           </>
         ) : (
-          <ArtikelLeer anfrage={anfragePfad} titelId="artikel-titel" />
+          <>
+            <ArtikelLeer anfrage={anfragePfad} titelId="artikel-titel" />
+            {/* Keine Sackgasse (Plan „Direkt kaufen“ 12/2026): Zylinder aus demselben Themenfeld sind sofort bestellbar.
+                Fällt mit echten Artikeln von selbst weg (R4). */}
+            {kaufDaten && (
+            <ZylinderKaufAbschnitt
+              daten={kaufDaten}
+              als="block"
+              id="sofort"
+              titel="Sofort bestellbar"
+              wege={['bks-einzel', 'bks-sperr', 'gz']}
+              lead="Zylinder nach Maß bestellen Sie direkt: Bauform und Maße wählen, dann in den Warenkorb."
+              className="max-w-[797px]"
+            />
+            )}
+          </>
         )}
       </Section>
 

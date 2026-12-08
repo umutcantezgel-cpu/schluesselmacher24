@@ -11,6 +11,8 @@ import { ohneBeispiele } from '@/lib/beispiele';
 import { gepflegt, istCodeUnterkategorie, kategoriePfad } from '@/lib/codelinie';
 import { artikelListePfad, ersteArtikelKategorie, sichtbareKategorien } from '@/lib/data/shop';
 import { navigationsGruppen } from '@/lib/navigation';
+import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
+import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import type { CodeLine, Guide, Rubrik, ShopKategorie, StandardArticle, Verfuegbarkeit } from '@/lib/types';
 import { artikelVerfuegbarkeit } from '@/lib/varianten';
 
@@ -155,6 +157,18 @@ export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
           ? kategoriePfad(kategorie.slug)
           : kategorie.ziel;
     eintraege.push(eintrag(kategorie.name, 'Produkte', href, [kategorie.beschreibung], { typ: 'Kategorie' }));
+  }
+
+  // Produkte: die Zylindersysteme und der Schließplan (Plan „Direkt kaufen“ 12/2026), nur solange der Shop die
+  // Zylinder zeigt (sichtbare Konfigurator-Kategorie, wie `zeigtZylinderSysteme`). Wer „bks“, „abus“ oder
+  // „profilzylinder“ sucht, landet so beim Kaufweg. Texte aus den Positionsdaten, keine Preise.
+  if (sichtbar.some((k) => !k.eltern && k.art === 'konfigurator' && k.ziel.startsWith('/gleichschliessende-zylinder'))) {
+    const zylinder = ['Profilzylinder', 'Schließzylinder', 'Doppelzylinder', 'Knaufzylinder', 'Halbzylinder'];
+    eintraege.push(eintrag('BKS PZ 88', 'Produkte', '/bks-pz-88', zylinder, { typ: 'Kategorie' }));
+    eintraege.push(eintrag(PZ88_POSITION.einzel.label, 'Produkte', PZ88_POSITION.einzel.konfigurator, [PZ88_POSITION.einzel.kurz, ...zylinder], { typ: 'Kategorie' }));
+    eintraege.push(eintrag(PZ88_POSITION.sperr.label, 'Produkte', PZ88_POSITION.sperr.konfigurator, [PZ88_POSITION.sperr.kurz, 'Gleichschließend'], { typ: 'Kategorie' }));
+    eintraege.push(eintrag('ABUS Magtec.1500', 'Produkte', '/abus-magtec', [MAGTEC_POSITION.einzel.label, MAGTEC_POSITION.sperr.label], { typ: 'Kategorie' }));
+    eintraege.push(eintrag('Schließplan selbst anlegen', 'Produkte', '/schliessanlagen/konfigurator/schliessplan', ['Schließplan', 'Gleichschließung', 'Sperrschließung'], { typ: 'Kategorie' }));
   }
 
   // Produkte: öffentliche Standardartikel (A-110, P8). Beispiel-Artikel erscheinen nie. Suchtext: Name,

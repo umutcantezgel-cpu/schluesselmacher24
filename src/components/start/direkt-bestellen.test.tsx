@@ -54,6 +54,24 @@ describe('DirektBestellen (A-110)', () => {
     expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
   });
 
+  it('BKS PZ 88 führt mit freigegebenen Preisen direkt in die Einzelschließung, die Sperrschließung steht darunter', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
+    expect(html).toContain('href="/bks-pz-88/einzelschliessung"');
+    expect(html).toContain('href="/bks-pz-88/sperrschliessung"');
+    // Ohne Freigabe führt „Zusammenstellen“ zur Systemseite, ohne Direktweg.
+    const ohne = renderToStaticMarkup(<DirektBestellen {...props({ bks: { ...defaults.bksPz88(), preiseBestaetigt: false } })} />);
+    expect(ohne).not.toContain('href="/bks-pz-88/einzelschliessung"');
+    expect(ohne).not.toContain('href="/bks-pz-88/sperrschliessung"');
+  });
+
+  it('der Konfigurator zeigt seinen Ab-Preis mit Pflichtzusatz nur, wenn einer übergeben wird (G9, R9)', () => {
+    const ohne = renderToStaticMarkup(<DirektBestellen {...props()} />);
+    expect(ohne).not.toContain(`ab ${formatCents(2900)}`);
+    const mit = renderToStaticMarkup(<DirektBestellen {...props({ gzAb: 2900 })} />);
+    expect(mit).toContain(`ab ${formatCents(2900)}`);
+    expect(mit.split('Alle Preise inkl.').length - 1).toBe(2);
+  });
+
   it('„Schlüssel nach Code“ erscheint nur mit einer lieferbaren Codelinie und führt in die Liste', () => {
     expect(renderToStaticMarkup(<DirektBestellen {...props()} />)).not.toContain('Schlüssel nach Code');
     const html = renderToStaticMarkup(<DirektBestellen {...props({ codeAb: 490 })} />);

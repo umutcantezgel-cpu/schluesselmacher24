@@ -1,9 +1,10 @@
-import type { ShopKategorie } from '@/lib/types';
+import type { CylinderCatalog, ShopKategorie } from '@/lib/types';
 import { LEISTUNGS_ANFRAGE_PFAD, artikelAnfragePfad } from '@/lib/artikel';
 import { HINWEIS_PRODUKTE_FOLGEN } from '@/lib/data/defaults/kategorien';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { abPreisCents, preiseBestaetigt } from '@/lib/zylindersystem/kern';
-import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import type { SystemAusfuehrung, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { aktiveHersteller } from '@/lib/cylinder-rules';
 import { ARTIKEL_PFAD, artikelDerKategorie, artikelListePfad, istBestellbar, kategorieKette } from '@/lib/data/shop';
 import type { Verfuegbarkeit } from '@/lib/types';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
@@ -168,7 +169,31 @@ export function sofortLieferbare<T extends { availability?: Verfuegbarkeit | nul
  * Ab-Preis eines gleichschließenden Systems (A-110): der günstigste Stückpreis aller Ausführungen aus der
  * Preisliste. Sind die Preise nicht freigegeben oder fehlen Ausführungen, `null`; dann steht kein Betrag da.
  */
-export function abPreisJeSystem(daten: Pick<ZylinderSystemDaten, 'ausfuehrungen' | 'regeln' | 'preiseBestaetigt'>): number | null {
-  if (!preiseBestaetigt(daten) || daten.ausfuehrungen.length === 0) return null;
-  return Math.min(...daten.ausfuehrungen.map((a) => abPreisCents(daten, a)));
+export function abPreisJeSystem<A extends SystemAusfuehrung>(
+  daten: Pick<ZylinderSystemDaten, 'regeln' | 'preiseBestaetigt'> & { ausfuehrungen: A[] },
+  /** Nur diese Ausführungen, z. B. die mit Gefahrenfunktion; ohne Angabe alle. */
+  auswahl?: (ausfuehrung: A) => boolean,
+): number | null {
+  const ausfuehrungen = auswahl ? daten.ausfuehrungen.filter(auswahl) : daten.ausfuehrungen;
+  if (!preiseBestaetigt(daten) || ausfuehrungen.length === 0) return null;
+  return Math.min(...ausfuehrungen.map((a) => abPreisCents(daten, a)));
+}
+
+/**
+ * Ab-Preis des Konfigurators für gleichschließende Zylinder (Kaufabschnitte, Plan „Direkt kaufen“ 12/2026): die
+ * günstigste aktive Bauform mit bestätigtem Grundpreis. Führt der Katalog Hersteller, ist deren Wahl Pflicht
+ * (`herstellerModus` „katalog“); dann kommt der kleinste bestätigte Aufpreis eines passenden Herstellers dazu, wie
+ * die Bauformwahl im Konfigurator rechnet. Ohne bestellbare Kombination `null`, dann steht kein Betrag da (G9).
+ */
+export function abPreisKatalog(catalog: Pick<CylinderCatalog, 'forms' | 'manufacturers'>): number | null {
+  const formen = catalog.forms.filter((f) => f.active && !f.priceUnconfirmed);
+  if (formen.length === 0) return null;
+  const hersteller = aktiveHersteller(catalog);
+  if (hersteller.length === 0) return Math.min(...formen.map((f) => f.basePriceCents));
+  const preise = formen.flatMap((f) =>
+    hersteller
+      .filter((h) => !h.priceUnconfirmed && (h.forms.length === 0 || h.forms.includes(f.id)))
+      .map((h) => f.basePriceCents + h.surchargeCentsPerCylinder),
+  );
+  return preise.length > 0 ? Math.min(...preise) : null;
 }

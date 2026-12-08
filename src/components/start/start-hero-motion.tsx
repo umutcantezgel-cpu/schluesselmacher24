@@ -80,9 +80,7 @@ export function StartHeroMotion() {
           alt=""
           loading="lazy"
           decoding="async"
-          className="h-auto w-full"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 50, ease: 'linear', repeat: Infinity }}
+          className="sm24-dreh-langsam h-auto w-full"
         />
       </m.div>
       <m.div
@@ -100,9 +98,7 @@ export function StartHeroMotion() {
               alt=""
               loading="lazy"
               decoding="async"
-              className="h-auto w-full mix-blend-lighten"
-              animate={{ y: [-4, 4] }}
-              transition={{ duration: 5.5, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
+              className="sm24-schweben h-auto w-full mix-blend-lighten"
             />
           </m.div>
         </m.div>

@@ -44,7 +44,7 @@ import { GlyphTelefon } from '@/components/visual/glyphen/telefon';
 import { MagneticSlot } from '@/components/visual/motion/magnetic-slot';
 
 import { startseitenFragen } from './start-fragen';
-import { sofortLieferbare, zeigtZylinderSysteme } from './shop/kategorie-weg';
+import { abPreisKatalog, sofortLieferbare, zeigtZylinderSysteme } from './shop/kategorie-weg';
 import { zuListenArtikel } from './artikel/artikel-ansicht';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -105,7 +105,7 @@ function heroZiele(codeProdukte: boolean): string[] {
 }
 
 export default async function HomePage() {
-  const [page, settings, guides, rubriken, codeLines, hersteller, fotos, sichtbareKategorien, artikel, bks, abus] = await Promise.all([
+  const [page, settings, guides, rubriken, codeLines, hersteller, fotos, sichtbareKategorien, artikel, bks, abus, zylinderKatalog] = await Promise.all([
     getPageContent(''),
     getSettings(),
     getGuides(),
@@ -117,6 +117,7 @@ export default async function HomePage() {
     getCollection('standardArticles'),
     getBksPz88(),
     getAbusMagtec(),
+    getCollection('cylinderCatalog'),
   ]);
   const fragen = await startseitenFragen(settings);
   // Werkstattfoto aus dem Global „Bildstellen“ (FA-INHALT-04): Ordnet der Betrieb eines zu, steht es im
@@ -206,6 +207,7 @@ export default async function HomePage() {
         fotos={fotos}
         codeAb={codeAb}
         artikel={sofortArtikel}
+        gzAb={abPreisKatalog(zylinderKatalog)}
       />
 
       {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6) */}

@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { SystemWege, type SystemWeg } from '@/components/zylindersystem/wege';
 
 /*
@@ -28,6 +30,6 @@ const WEGE: readonly SystemWeg[] = [
   },
 ];
 
-export function Pz88Wege({ mitSchema = false, className }: { mitSchema?: boolean; className?: string }) {
-  return <SystemWege wege={WEGE} mitSchema={mitSchema} className={className} />;
+export function Pz88Wege({ mitSchema = false, preis, className }: { mitSchema?: boolean; preis?: ReactNode; className?: string }) {
+  return <SystemWege wege={WEGE} mitSchema={mitSchema} preis={preis} className={className} />;
 }

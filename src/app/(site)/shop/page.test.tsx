@@ -20,7 +20,7 @@ vi.mock('@/lib/data', async () => {
     getShopKategorien: async () => sichtbareKategorien(defaults.kategorien()),
     getKategorien: async () => defaults.kategorien(),
     getCodeLines: async () => [],
-    getCollection: async () => [],
+    getCollection: async (name: string) => (name === 'cylinderCatalog' ? defaults.cylinderCatalog() : []),
     getRubrik: async (id: string) => defaults.rubriken().find((r) => r.id === id) ?? null,
     getSettings: async () => defaults.settings(),
     getBksPz88: async () => defaults.bksPz88(),

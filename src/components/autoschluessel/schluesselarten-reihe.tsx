@@ -51,7 +51,7 @@ export function SchluesselartenReihe({
         aria-label={kopf ? 'Schlüsselarten' : undefined}
         className={cn(
           kopf
-            ? '-mx-5 flex snap-x snap-mandatory overflow-x-auto border-y border-border px-5 scroll-px-5 contain-inline-size sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:border-b-0 md:px-0 md:scroll-px-0'
+            ? '-mx-5 flex overflow-x-auto overscroll-x-contain border-y border-border px-5 scroll-px-5 contain-inline-size sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:border-b-0 md:px-0 md:scroll-px-0'
             : 'grid grid-cols-2 gap-3 lg:grid-cols-4',
         )}
       >

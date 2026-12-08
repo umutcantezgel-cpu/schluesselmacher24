@@ -28,6 +28,10 @@ vi.mock('@/lib/data', async () => {
     getCodeLines: async () => [],
     getSystemerklaerungen: async () => zustand.texte ?? defaults.systemerklaerungen(),
     getSettings: async () => defaults.settings(),
+    // Kaufabschnitt „Direkt bestellen“ (A-118): Kategorien, BKS PZ 88 und Zylinderkatalog aus den Vorgaben.
+    getShopKategorien: async () => (await import('@/lib/data/shop')).sichtbareKategorien(defaults.kategorien()),
+    getBksPz88: async () => defaults.bksPz88(),
+    getCollection: async (name: string) => (name === 'cylinderCatalog' ? defaults.cylinderCatalog() : []),
   };
 });
 vi.mock('@/lib/tutorials/hinweise', () => ({ tutorialVerweiseFuer: async () => [] }));
@@ -93,7 +97,10 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     expect(html).toMatch(/<img alt="Erfundenes Testbild Kopf" fetchPriority="high" loading="eager"/);
     expect(html).toMatch(/<img alt="Erfundenes Testbild Reserve" loading="lazy"/);
     expect(html).toMatch(/<img alt="Erfundenes Testbild Gleichschließung" loading="lazy"/);
-    expect(html.match(/<img /g)).toHaveLength(3);
+    // Genau die drei Fotos; die Kaufkarten im Abschnitt „Direkt bestellen“ (A-118) tragen eigene Symbolbilder.
+    const ohneKaufabschnitt = html.replace(/<section[^>]*id="kaufen"[\s\S]*?<\/section>/, '');
+    expect(ohneKaufabschnitt).not.toBe(html);
+    expect(ohneKaufabschnitt.match(/<img /g)).toHaveLength(3);
     // Das Kopffoto liegt im dunklen Kopf der Themenwelt vor der H1.
     expect(html.indexOf('Erfundenes Testbild Kopf')).toBeLessThan(html.indexOf('<h1'));
     expect(html.slice(0, html.indexOf('Erfundenes Testbild Kopf'))).toContain('flaeche-dunkel');

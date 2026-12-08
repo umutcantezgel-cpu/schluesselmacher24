@@ -193,7 +193,7 @@ export default async function ServiceUndTerminPage() {
           lead="Je nach Anliegen ist ein anderer Weg der schnellste. Die Bedienung ist überall gleich."
         />
 
-        <ul className="mt-12 -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-0 md:overflow-visible md:scroll-px-0 md:border-t md:border-border md:px-0 md:pb-0 lg:grid-cols-4">
+        <ul className="mt-12 -mx-5 flex scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-0 md:overflow-visible md:scroll-px-0 md:border-t md:border-border md:px-0 md:pb-0 lg:grid-cols-4">
           {prozesse.map((key, index) => {
             const areas = NAV_AREAS.filter((a) => a.process === key);
             return (

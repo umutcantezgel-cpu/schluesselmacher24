@@ -25,7 +25,26 @@ import { KontaktKarte } from '@/components/shop/kontakt-karte';
 import { ButtonLink } from '@/components/ui/button';
 
 import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, zuListenArtikel } from '../../artikel-ansicht';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import { ArtikelListe } from '../../artikel-liste';
+
+
+/**
+ * Leere Kategorien mit einem passenden, sofort bestellbaren Zylinder (Plan „Direkt kaufen“ 12/2026). Panikschlösser,
+ * Türgarnituren und Zutritt bekommen keinen Ersatz: Dazu passt kein bestellbarer Artikel (R4; BKS PZ 88 hat keine
+ * Freilauf-Variante).
+ */
+const ERSATZ_KAUFWEGE: Partial<Record<string, { wege: readonly Zylinderkaufweg[]; lead: string; ziehschutz?: boolean }>> = {
+  'schliesstechnik-und-zubehoer': {
+    wege: ['bks-einzel', 'bks-sperr', 'gz'],
+    lead: 'Zylinder nach Maß bestellen Sie direkt: Bauform und Maße wählen, dann in den Warenkorb.',
+  },
+  sicherheitsbeschlaege: {
+    wege: ['gz'],
+    lead: 'Den passenden Zylinder zum Beschlag stellen Sie im Konfigurator zusammen.',
+    ziehschutz: true,
+  },
+};
 
 interface ArtikelKategorieProps {
   /** In Next.js 16 sind Routenparameter ein Promise. */
@@ -97,6 +116,8 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
   ];
   const direktkauf = artikel.some(istBestellbar);
   const beispiele = artikel.filter((a) => a.example).length;
+  const ersatz = artikel.length === 0 ? ERSATZ_KAUFWEGE[kategorie.id] : undefined;
+  const kaufDaten = ersatz ? await ladeKaufdaten() : null;
   const anfrage = artikelAnfragePfad(kategorie.name);
   const beschreibung = kategorie.seo?.description || artikelKategorieBeschreibung(kategorie.name, direktkauf);
   // Übergeordnete Liste für den Rückweg, wenn es eine gibt; sonst die Übersicht des Shops.
@@ -152,6 +173,18 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
               {kategorie.hinweis?.trim() || HINWEIS_PRODUKTE_FOLGEN}
             </p>
             <ArtikelLeer anfrage={anfrage} titelId="artikel-titel" />
+            {ersatz && kaufDaten && (
+              <ZylinderKaufAbschnitt
+                daten={kaufDaten}
+                als="block"
+                id="sofort"
+                titel="Sofort bestellbar"
+                wege={ersatz.wege}
+                lead={ersatz.lead}
+                ziehschutz={ersatz.ziehschutz}
+                className="max-w-[797px]"
+              />
+            )}
           </>
         )}
       </Section>

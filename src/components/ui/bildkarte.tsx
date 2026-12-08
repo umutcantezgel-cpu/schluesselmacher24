@@ -53,7 +53,8 @@ const STANDARD_SIZES: Record<BildkarteVariante, string> = {
 
 const FLAECHE = {
   surface: 'bg-surface',
-  muted: 'bg-surface-muted',
+  /* --vorhang: Farbe des Bild-Vorhangs (globals.css, .sm24-ein-blende::after) = Kartenfläche */
+  muted: 'bg-surface-muted [--vorhang:var(--surface-muted)]',
 } as const;
 
 /* Fokus auf einem Element der Karte zeichnet einen Ring um die ganze Karte. */

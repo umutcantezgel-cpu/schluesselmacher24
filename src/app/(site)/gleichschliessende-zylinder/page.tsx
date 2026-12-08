@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getBildstellen, getCodeLines, getCollection, getHersteller, getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { getBildstellen, getBksPz88, getCodeLines, getCollection, getHersteller, getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
+import { oeffentlicheEintraege } from '@/lib/beispiele';
+import { istBestellbar } from '@/lib/data/shop';
+import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
 import { mitFoto } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
@@ -81,13 +85,18 @@ export default async function CylinderOverviewPage() {
   const functions = catalog.functions.filter((fn) => fn.active);
   const extras = catalog.extras.filter((extra) => extra.active);
   const faq = page?.faq.length ? page.faq : GLEICHSCHLIESSUNG_FAQ;
+  // Ab-Preis an den BKS-Wegen aus der Preisliste (Plan „Direkt kaufen“ 12/2026); ohne Freigabe kein Betrag.
+  const bksAb = abPreisJeSystem(await getBksPz88());
 
   // Gepflegte Verweise zuerst, ergänzende danach — doppelte Ziele entfallen.
   const relatedLinks = [
     ...(page?.seo.internalLinks ?? []),
     { href: '/ratgeber/zylinder-richtig-ausmessen', label: 'Zylinder richtig ausmessen' },
     { href: '/schliessanlagen', label: 'Schließanlagen planen' },
-    { href: '/schluessel-nach-code', label: 'Schlüssel nach Code bestellen' },
+    // „Bestellen“ nur mit bestellbaren Codelinien, sonst „anfragen“ wie auf der Startseite (R4, A-046).
+    oeffentlicheEintraege(codeLines).some((l) => istBestellbar(l))
+      ? { href: '/schluessel-nach-code', label: 'Schlüssel nach Code bestellen' }
+      : { href: CODE_ANFRAGE_PFAD, label: 'Schlüssel nach Code anfragen' },
     { href: '/tuer-und-schliesstechnik', label: 'Tür- und Schließtechnik' },
     { href: '/service-und-termin/kontakt', label: 'Frage zur Zusammenstellung stellen' },
   ].filter(
@@ -174,7 +183,19 @@ export default async function CylinderOverviewPage() {
           title="BKS PZ 88: zwei eigene Bestellwege"
           lead="Schließzylinder BKS PZ 88 in Messing vernickelt, ohne Sicherungskarte, nach Ihren Maßen: als Einzelschließung mit eigenem Schlüssel je Zylinder oder als Sperrschließung mit einem Schlüssel je Gruppe."
         />
-        <Pz88Wege className="mt-8" />
+        <Pz88Wege
+          className="mt-8"
+          preis={
+            bksAb === null ? undefined : (
+              <>
+                <p className="text-body text-foreground-muted">
+                  ab <span className="font-bold tabular-nums text-foreground">{formatCents(bksAb)}</span>
+                </p>
+                <PreisHinweis alle className="mt-1" />
+              </>
+            )
+          }
+        />
         <Link
           href="/bks-pz-88"
           className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"

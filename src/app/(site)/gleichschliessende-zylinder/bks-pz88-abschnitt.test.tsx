@@ -23,6 +23,8 @@ vi.mock('@/lib/data', async () => {
     getCollection: async () => defaults.cylinderCatalog(),
     getCodeLines: async () => defaults.codeLines(),
     getHersteller: async () => defaults.hersteller(),
+    // Ab-Preis an den BKS-Wegen (A-118) aus der Preisliste der Vorgaben.
+    getBksPz88: async () => defaults.bksPz88(),
     getTutorialsFuer: async () => [],
     // Abschlussband am Seitenende (Fusionslauf, Dokument 09): Erreichbarkeit aus den Einstellungen.
     getSettings: async () => defaults.settings(),

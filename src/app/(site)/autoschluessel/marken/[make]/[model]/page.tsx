@@ -72,7 +72,7 @@ const SPALTEN: Record<number, string> = {
  * Mobil eine Leiste mit Anschnitt (KERN K-006), ab `md` ein Raster ohne Anschnitt.
  */
 const LEISTE =
-  '-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 ' +
+  '-mx-5 flex gap-3 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-2 ' +
   'sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:overflow-visible md:scroll-px-0 md:px-0 md:pb-0';
 
 /**

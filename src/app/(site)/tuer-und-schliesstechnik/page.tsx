@@ -15,6 +15,8 @@ import { Wischleiste } from '@/components/ui/wischleiste';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKaufdaten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { Accordion } from '@/components/ui/accordion';
 import { TuerAbsicherungRechner } from '@/components/calculator/tuer-absicherung-rechner';
 import { NachweiseListe } from '@/components/vertrauen/nachweise-liste';
@@ -293,6 +295,17 @@ export default async function TuerUndSchliesstechnikPage() {
         </Wischleiste>
       </Section>
 
+      {/* Direkt bestellen (Plan „Direkt kaufen“ 12/2026): Zylinder nach Maß mit Ab-Preis, nur mit bestellbarem Weg */}
+      <ZylinderKaufAbschnitt
+        daten={await ladeKaufdaten()}
+        id="kaufen"
+        wege={['bks-einzel', 'bks-sperr', 'gz']}
+        lead="Neue Zylinder nach Maß kommen mit neuen Schlüsseln. Sie wählen Bauform und Maße und legen die Zylinder direkt in den Warenkorb."
+      />
+
+      {/* Schließtechnik und Zubehör mit Preisen, sobald veröffentlichte Artikel da sind (R4) */}
+      <KategorieArtikelAbschnitt id="artikel" treffer={await ladeKategorieArtikel('schliesstechnik-und-zubehoer')} tone="muted" />
+
       {/* Normen und Brandschutz: Warnung auf Papier mit Leiste links (KERN K-006), nicht als dunkle Fläche */}
       <Section tight labelledBy="normen-titel">
         <div className="grid lg:grid-cols-12 lg:gap-gutter">
@@ -344,7 +357,7 @@ export default async function TuerUndSchliesstechnikPage() {
           />
 
           {/* Mobil eine Leiste mit Anschnitt; ab md eine Liste mit Haarlinien über die volle Breite; ab lg 5/7 neben der Überschrift. */}
-          <ol className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:block md:overflow-visible md:border-t md:border-border md:px-0 md:pb-0 md:scroll-px-0 lg:col-span-7">
+          <ol className="-mx-5 flex gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:block md:overflow-visible md:border-t md:border-border md:px-0 md:pb-0 md:scroll-px-0 lg:col-span-7">
             {RELATED_AREAS.map((item) => (
               <li
                 key={item.href}

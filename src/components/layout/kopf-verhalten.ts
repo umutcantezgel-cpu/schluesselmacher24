@@ -18,8 +18,15 @@ export const KOPF_GRENZE = 108;
 /** Ab 768 px: Topbar 44 px plus Kopfzeile 96 px. */
 export const KOPF_GRENZE_BREIT = 140;
 
-/** So weit muss die Seite in eine Richtung laufen, bevor der Kopf wechselt (kein Flattern). */
+/** So weit muss die Seite nach unten laufen, bevor der Kopf hinausgleitet (kein Flattern). */
 export const KOPF_SCHWELLE = 8;
+
+/**
+ * Totzone nach oben: Erst nach so vielen Pixeln Hochscrollen ab dem Wendepunkt kehrt der Kopf zurück. Ein zögernder
+ * Finger (±9 bis 20 px in einem Zug) oder das Gummiband am Seitenende lassen ihn so stehen, statt ihn hin- und
+ * hergleiten zu lassen.
+ */
+export const KOPF_SCHWELLE_HOCH = 32;
 
 /** Ab dieser Breite gilt die Grenze der hohen Kopfzeile (Umbruchpunkt `md`). */
 export const KOPF_BREIT_AB = '(min-width: 768px)';
@@ -31,17 +38,28 @@ export interface KopfStand {
 }
 
 /**
- * Nächster Zustand aus dem Scrollstand. Negativer Stand (Gummiband am Seitenanfang) zählt als 0.
+ * Nächster Zustand aus dem Scrollstand. Negativer Stand (Gummiband am Seitenanfang) zählt als 0, ein Stand über
+ * `ende` (Gummiband am Seitenende) als `ende`. Der Bezug folgt der Laufrichtung, die Schwellen zählen also ab dem
+ * Wendepunkt: nach unten `KOPF_SCHWELLE`, nach oben `KOPF_SCHWELLE_HOCH`.
  * Mit `halten` (Fokus im Kopf, offenes Menü) bleibt der Zustand, nur der Bezug wandert mit.
  */
-export function naechsterKopfStand(stand: KopfStand, scrollY: number, halten = false, grenze = KOPF_GRENZE): KopfStand {
-  const y = Math.max(0, scrollY);
+export function naechsterKopfStand(
+  stand: KopfStand,
+  scrollY: number,
+  halten = false,
+  grenze = KOPF_GRENZE,
+  ende = Number.POSITIVE_INFINITY,
+): KopfStand {
+  const y = Math.min(Math.max(0, scrollY), ende);
   if (halten) return { zustand: stand.zustand, bezug: y };
   if (y <= grenze) return { zustand: 'voll', bezug: y };
   const weg = y - stand.bezug;
-  if (weg >= KOPF_SCHWELLE) return { zustand: 'weg', bezug: y };
-  if (weg <= -KOPF_SCHWELLE) return { zustand: 'kompakt', bezug: y };
-  return stand;
+  if (stand.zustand === 'weg') {
+    if (weg > 0) return { zustand: 'weg', bezug: y };
+    return weg <= -KOPF_SCHWELLE_HOCH ? { zustand: 'kompakt', bezug: y } : stand;
+  }
+  if (weg < 0) return { zustand: stand.zustand, bezug: y };
+  return weg >= KOPF_SCHWELLE ? { zustand: 'weg', bezug: y } : stand;
 }
 
 /** Zustand beim Laden: Wer mitten auf der Seite einsteigt (Zurück, Sprungziel), sieht den kompakten Kopf. */
@@ -94,9 +112,15 @@ export function useKopfVerhalten(kopfRef: RefObject<HTMLElement | null>, festhal
       if (kopf.dataset.kopf !== zustand) kopf.dataset.kopf = zustand;
     };
 
+    /** Größter Scrollstand; was darüber hinausgeht (Gummiband am Seitenende), zählt nicht. Ohne Maß keine Klemme. */
+    const ende = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      return max > grenze() ? max : Number.POSITIVE_INFINITY;
+    };
+
     const messen = () => {
       bild = 0;
-      stand = naechsterKopfStand(stand, window.scrollY, festhaltenRef.current || fokusImKopf(kopf), grenze());
+      stand = naechsterKopfStand(stand, window.scrollY, festhaltenRef.current || fokusImKopf(kopf), grenze(), ende());
       schreiben(stand.zustand);
     };
 

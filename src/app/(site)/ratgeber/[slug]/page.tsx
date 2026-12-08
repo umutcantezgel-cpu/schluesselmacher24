@@ -12,6 +12,32 @@ import { JsonLd, articleSchema } from '@/components/seo/json-ld';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { Profillinie } from '@/components/visual/profillinie';
 import { RATGEBER_BILD } from '@/lib/ratgeber-bilder';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+
+/**
+ * Kaufwege je Ratgeber (Plan „Direkt kaufen“ 12/2026): Wer misst oder einen Zylinder tauschen will, bestellt direkt
+ * unter dem Text. Zuordnung im Code, weil die Ratgeber live aus dem Backend kommen; Einleitungen nur nach dem
+ * Ratgebertext (R4). Schließanlagen mit Ebenen bleiben Anfrage (R9).
+ */
+const KAUFWEGE_JE_RATGEBER: Partial<Record<string, { wege: readonly Zylinderkaufweg[]; lead: string; ziehschutz?: boolean }>> = {
+  'zylinder-richtig-ausmessen': {
+    wege: ['bks-einzel', 'bks-sperr', 'gz'],
+    lead: 'Mit Maß A und Maß B bestellen Sie direkt: Bauform und Maße wählen, dann in den Warenkorb.',
+  },
+  'schluessel-verloren-wohnung': {
+    wege: ['bks-einzel', 'bks-sperr', 'gz'],
+    lead: 'Ein neuer Zylinder kommt mit neuen Schlüsseln. Gehört der Schlüssel zu einer Schließanlage, sagen Sie zuerst Ihrem Vermieter oder der Hausverwaltung Bescheid.',
+  },
+  'welche-schliessanlage-passt': {
+    wege: ['bks-sperr', 'gz', 'schliessplan'],
+    lead: 'Für eine Gleichschließung, bei der alle Zylinder mit demselben Schlüssel öffnen. Eine Anlage mit Ebenen planen wir mit Ihnen.',
+  },
+  'einbruchschutz-wo-anfangen': {
+    wege: ['gz'],
+    lead: 'Geeignete Zylinder stellen Sie im Konfigurator zusammen.',
+    ziehschutz: true,
+  },
+};
 
 export async function generateStaticParams() {
   const guides = await getGuides();
@@ -54,6 +80,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   if (!guide) notFound();
 
   const area = areaByKey(guide.topic);
+  const kauf = KAUFWEGE_JE_RATGEBER[guide.slug];
+  const kaufDaten = kauf ? await ladeKaufdaten() : null;
   const related = allGuides.filter((g) => g.topic === guide.topic && g.id !== guide.id).slice(0, 3);
 
   const crumbs = [
@@ -129,7 +157,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                 <section key={block.heading} className="flow-root" data-abschnitt={zu}>
                   {/* Trenner zwischen zwei Abschnitten: die Profillinie (B-02), gleicher Abstand oben und unten. Sie gehört zum Abschnitt, damit die Lesezeitleiste (B-24) lückenlos läuft. */}
                   {index > 0 && <Profillinie text={block.heading} className="my-12 text-accent" />}
-                  <h2 id={ankerKennung(block.heading)} className="scroll-mt-28 text-title font-bold text-foreground">
+                  <h2 id={ankerKennung(block.heading)} className="text-title font-bold text-foreground">
                     {block.heading}
                   </h2>
                   <p>{block.text}</p>
@@ -149,6 +177,11 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
               {guide.nextStep.label}
             </ButtonLink>
           </div>
+
+          {/* Direkt bestellen (Plan „Direkt kaufen“ 12/2026): nur bei Ratgebern mit Kaufbezug und bestellbarem Weg */}
+          {kauf && kaufDaten && (
+            <ZylinderKaufAbschnitt daten={kaufDaten} als="block" id="kaufen" wege={kauf.wege} lead={kauf.lead} ziehschutz={kauf.ziehschutz} />
+          )}
         </article>
 
         <aside className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">

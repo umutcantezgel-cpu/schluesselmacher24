@@ -393,7 +393,7 @@ export function FlowShell<T extends object>({
       {/* Fortschritt: klebendes Band über die ganze Breite der Shell, auf allen Breiten gleich
           (eine Zeile „Schritt n von m · Name“, der Ablauftitel steht schon in der h1). Mit Etappen zählt
           das Band nur die Etappen; die Teilschritte zeigt die Liste daneben (E5-OPUS-05, ein Zähler). */}
-      <div className="sticky top-header z-sticky -mx-5 border-b border-border bg-background px-5 py-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-header z-sticky -mx-5 border-b border-border bg-background px-5 py-3 sm:-mx-6 sm:px-6">
         <div className="flex items-baseline justify-between gap-3">
           {/* Lesbar groß (FA-QA-02: Hilfetexte nicht unter 14 px). Vorleseprogramme hören den Wechsel mit der
               Überschrift des neuen Schritts, die auf diese Zeile verweist: eine Ansage mit Titel und Schrittzahl

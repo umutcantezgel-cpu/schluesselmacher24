@@ -10,8 +10,29 @@ import { PageHeader } from '@/components/layout/page-header';
 import { TUTORIAL_BILD } from '@/lib/ratgeber-bilder';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { TutorialInhalt } from '@/components/tutorial/tutorial-inhalt';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 
 /** Nur veröffentlichte Tutorials erzeugen eine Seite (FA-INHALT-01). */
+/**
+ * Kaufwege je Tutorial (Plan „Direkt kaufen“ 12/2026): nach Slug, nicht nach Thema. HS und GHS bleiben Anfrage
+ * und bekommen keine Karte (R9). Bei der Gefahrenfunktion steht deren eigener Ab-Preis, nicht der des
+ * Halbzylinders (R9).
+ */
+const KAUFWEGE_JE_TUTORIAL: Partial<Record<string, { wege: readonly Zylinderkaufweg[]; lead: string }>> = {
+  'profilzylinder-messen': {
+    wege: ['bks-einzel', 'bks-sperr', 'gz'],
+    lead: 'Mit Maß A und Maß B bestellen Sie direkt: Bauform und Maße wählen, dann in den Warenkorb.',
+  },
+  'not-und-gefahrenfunktion': {
+    wege: ['bks-gefahrenfunktion', 'gz'],
+    lead: 'Zylinder mit Gefahrenfunktion stellen Sie im Konfigurator zusammen und legen sie direkt in den Warenkorb.',
+  },
+  'was-bedeutet-gleichschliessend': {
+    wege: ['bks-sperr', 'gz'],
+    lead: 'Alle Zylinder einer Bestellung bekommen dieselbe Schließung. Bauform und Maße wählen Sie je Tür.',
+  },
+};
+
 export async function generateStaticParams() {
   const tutorials = await getTutorials();
   return tutorials.map((tutorial) => ({ slug: tutorial.slug }));
@@ -35,6 +56,8 @@ export default async function TutorialPage(props: { params: Promise<{ slug: stri
   const { slug } = await props.params;
   const [tutorial, guides] = await Promise.all([getTutorial(slug), getGuides()]);
   if (!tutorial) notFound();
+  const kauf = KAUFWEGE_JE_TUTORIAL[tutorial.slug];
+  const kaufDaten = kauf ? await ladeKaufdaten() : null;
 
   const area = areaByKey(tutorial.topic);
   const guide = tutorial.guideSlug ? guides.find((g) => g.slug === tutorial.guideSlug) : undefined;
@@ -65,6 +88,8 @@ export default async function TutorialPage(props: { params: Promise<{ slug: stri
         ratgeber={guide ? { href: `/ratgeber/${guide.slug}`, label: guide.title } : null}
         videosFrei={videosFrei}
       />
+      {/* Direkt bestellen (Plan „Direkt kaufen“ 12/2026): nur bei Tutorials zu einem bestellbaren Zylinder */}
+      {kauf && kaufDaten && <ZylinderKaufAbschnitt daten={kaufDaten} id="kaufen" wege={kauf.wege} lead={kauf.lead} />}
     </>
   );
 }

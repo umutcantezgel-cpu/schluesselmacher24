@@ -336,6 +336,13 @@ header a[aria-label$='Startseite'] > span {
     scroll-padding-top: calc(var(--kopf-kompakt) + 1rem);
   }
 
+  /* Sprünge im Inhalt (Inhaltsverzeichnis, „Zum Inhalt springen“, Anker) gleiten bei Bewegung „an“. Ruhig und ohne
+     JavaScript springt die Seite sofort (Regel „Ruhige Darstellung“ mit !important); Seitenwechsel bleiben sofort,
+     weil Next.js bei `data-scroll-behavior="smooth"` am <html> dafür kurz `auto` setzt (Next 16). */
+  :root[data-bewegung='an'] {
+    scroll-behavior: smooth;
+  }
+
   /*
    * Die Regeln mit `:has()` prüfen Klassen, keine Attribute: Mit einem Attribut im Argument
    * berechnet Chromium bei jeder Einfügung irgendwo im Dokument den Stil der ganzen Seite neu
@@ -757,6 +764,12 @@ header a[aria-label$='Startseite'] > span {
       var(--sm24-delay, 0s) both;
 }
 
+/* In SVG löst jede transform-Änderung je Bild ein SVG-Layout aus (beim Scrollen von framer erzwungen);
+   dort blenden Marker nur ein. HTML-Elemente mit .sm24-pop behalten den Pop. */
+:where(:root[data-bewegung='an']) svg .sm24-pop {
+  animation-name: sm24-fade;
+}
+
 :where(:root[data-bewegung='an']) .sm24-dash {
   stroke-dasharray: 6 6;
   animation: sm24-dash var(--sm24-duration, 1.6s) linear var(--sm24-delay, 0s) 1;
@@ -1137,6 +1150,31 @@ header a[aria-label$='Startseite'] > span {
   animation: sm24-puls 2.4s ease-in-out infinite;
 }
 
+/* Startbühne (M1): Ringdrehung und Schweben als CSS statt framer-Schleife. Läuft im Compositor,
+   ruht bei verborgenem Hero (display: none) und kostet beim Scrollen keinen Hauptthread. */
+@keyframes sm24-dreh-langsam {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sm24-schweben {
+  from {
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-dreh-langsam {
+  animation: sm24-dreh-langsam 50s linear infinite;
+}
+
+:where(:root[data-bewegung='an']) .sm24-schweben {
+  animation: sm24-schweben 5.5s ease-in-out infinite alternate;
+}
+
 /* Motion-Paket M2: Einblendungen über den EinBeobachter (data-ein="wait" → "play").
    Füllmodus backwards: Nach der Einblendung gelten wieder die normalen Regeln (Hover, Einrasten). */
 @keyframes sm24-ein {
@@ -1150,12 +1188,12 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
-@keyframes sm24-ein-blende {
+@keyframes sm24-vorhang {
   from {
-    clip-path: inset(0 0 100% 0 round 12px);
+    transform: scaleY(1);
   }
   to {
-    clip-path: inset(0 0 0% 0 round 12px);
+    transform: scaleY(0);
   }
 }
 
@@ -1168,12 +1206,32 @@ header a[aria-label$='Startseite'] > span {
   }
 }
 
-:where(:root[data-bewegung='an']) [data-ein]:not([data-ein-art]) {
+/* Spezifität (0,1,0) wie die Pause unten: Mit `:not([data-ein-art])` (0,2,0) setzte das Kürzel `animation` die Pause
+   außer Kraft, Karten spielten schon beim Laden außerhalb des Bildes. Verschachtelt (Wischleiste li > Karte) spielt
+   nur die äußere Einblendung, sonst addierten sich 36 px Weg und Skala 0,94. */
+:where(:root[data-bewegung='an']) [data-ein]:where(:not([data-ein-art])) {
   animation: sm24-ein var(--sm24-duration, 650ms) var(--kurve-enter) var(--sm24-delay, 0s) backwards;
 }
 
-:where(:root[data-bewegung='an']) .sm24-ein-blende {
-  animation: sm24-ein-blende 600ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+:where(:root[data-bewegung='an']) [data-ein] [data-ein]:where(:not([data-ein-art])) {
+  animation: none;
+}
+
+/* Bildwischer als Vorhang: ein ::after in Kartenfarbe schrumpft per transform zum unteren Rand (Compositor),
+   statt das Bild per clip-path in jedem Bild neu zu malen. Gleiche Richtung, Dauer und Kurve wie zuvor.
+   Die Kartenfarbe kommt aus --vorhang (Bildkarte setzt sie für „muted“), Standard ist --surface. */
+.sm24-ein-blende::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: oklch(var(--vorhang, var(--surface)));
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+
+:where(:root[data-bewegung='an']) .sm24-ein-blende::after {
+  animation: sm24-vorhang 600ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
 }
 
 :where(:root[data-bewegung='an']) .sm24-ein-blende img {
@@ -1185,7 +1243,8 @@ header a[aria-label$='Startseite'] > span {
 }
 
 :where(:root[data-bewegung='an']) [data-ein='wait'],
-:where(:root[data-bewegung='an']) [data-ein='wait'] :is(.sm24-ein-blende, .sm24-ein-blende img, .sm24-ein-teil) {
+:where(:root[data-bewegung='an']) [data-ein='wait'] :is(.sm24-ein-blende img, .sm24-ein-teil),
+:where(:root[data-bewegung='an']) [data-ein='wait'] .sm24-ein-blende::after {
   animation-play-state: paused;
 }
 
@@ -1456,12 +1515,10 @@ header a[aria-label$='Startseite'] > span {
   from {
     opacity: 0;
     transform: translate3d(0, 0.5em, 0);
-    clip-path: inset(0 0 0.5em 0);
   }
   to {
     opacity: 1;
     transform: none;
-    clip-path: inset(0);
   }
 }
 
@@ -1485,6 +1542,9 @@ header a[aria-label$='Startseite'] > span {
   animation: sm24-ein 600ms var(--kurve-enter) 180ms backwards;
 }
 
+/* Die Iris selbst wartet ebenfalls: Ihre Regel oben (0,1,0) steht nach der allgemeinen Pause und schlug sie,
+   die Blende lief deshalb schon beim Laden außerhalb des Bildes (Scroll-Befund 12/2026). */
+:where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='iris'],
 :where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='iris'] img,
 :where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='titel'] :is(h2, h2 ~ p, div ~ div) {
   animation-play-state: paused;
@@ -1504,6 +1564,25 @@ header a[aria-label$='Startseite'] > span {
 
 :where(:root[data-bewegung='an']) .sm24-leiste-ein {
   animation: sm24-leiste-ein 560ms cubic-bezier(0.34, 1.3, 0.64, 1) 250ms backwards;
+}
+
+/* Motion-Paket M7, Scroll-HUD: Fortschrittslinie an die Scroll-Timeline der Seite gebunden
+   (Compositor statt Feder je Bild; Rückfall ohne Unterstützung in scroll-hud.tsx). */
+@keyframes sm24-scrub-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  :where(:root[data-bewegung='an']) .sm24-scroll-hud {
+    transform-origin: left;
+    animation: sm24-scrub-x linear both;
+    animation-timeline: scroll(root block);
+  }
 }
 
 /* Ruhige Darstellung („ruhig“, Systemeinstellung ohne Wahl oder ohne JavaScript) — Layout darf dadurch nicht brechen */

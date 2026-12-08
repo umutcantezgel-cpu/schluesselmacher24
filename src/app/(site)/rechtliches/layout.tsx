@@ -16,7 +16,7 @@ export default function RechtlichesLayout({ children }: { children: ReactNode })
           <p className="mb-3 px-5 text-caption font-semibold text-foreground-muted sm:px-6 lg:px-0">
             Rechtliches
           </p>
-          <ul className="flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 scroll-px-5 sm:px-6 sm:scroll-px-6 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:scroll-px-0">
+          <ul className="flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5 sm:px-6 sm:scroll-px-6 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:scroll-px-0">
             {FOOTER_LEGAL.map((link) => (
               <li key={link.href} className="shrink-0 snap-start">
                 <Link

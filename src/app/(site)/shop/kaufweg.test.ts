@@ -4,7 +4,7 @@ import { defaults } from '@/lib/data/defaults';
 import type { Verfuegbarkeit } from '@/lib/types';
 import { abPreisCents } from '@/lib/zylindersystem/kern';
 
-import { TEILELISTE_PFAD, abPreisJeSystem, istKaufweg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
+import { TEILELISTE_PFAD, abPreisJeSystem, abPreisKatalog, istKaufweg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
 
 /* Kaufweg, Ab-Preis und Band „Sofort lieferbar“ (A-110, Plan E1-11, E1-12). Erfundene Testdaten (G4). */
 
@@ -55,6 +55,58 @@ describe('abPreisJeSystem (A-110)', () => {
 
   it('ist ohne Ausführungen kein Preis', () => {
     expect(abPreisJeSystem({ ...defaults.bksPz88(), ausfuehrungen: [] })).toBeNull();
+  });
+
+  it('nimmt mit Auswahl nur die gewählten Ausführungen, z. B. die mit Gefahrenfunktion', () => {
+    const daten = { ...defaults.bksPz88(), preiseBestaetigt: true };
+    const gf = (a: (typeof daten.ausfuehrungen)[number]) => a.funktion !== 'standard';
+    const erwartet = Math.min(...daten.ausfuehrungen.filter(gf).map((a) => abPreisCents(daten, a)));
+    expect(abPreisJeSystem(daten, gf)).toBe(erwartet);
+    expect(abPreisJeSystem(daten, gf)).toBeGreaterThanOrEqual(abPreisJeSystem(daten)!);
+    expect(abPreisJeSystem(daten, () => false)).toBeNull();
+  });
+});
+
+describe('abPreisKatalog (Kaufabschnitte 12/2026)', () => {
+  const katalog = defaults.cylinderCatalog();
+  const form = (id: 'doppelzylinder' | 'knaufzylinder' | 'halbzylinder', basePriceCents: number, extra = {}) => ({
+    ...katalog.forms[0],
+    id,
+    basePriceCents,
+    active: true,
+    ...extra,
+  });
+  const hersteller = (surchargeCentsPerCylinder: number, extra = {}) => ({
+    id: `h-${surchargeCentsPerCylinder}`,
+    name: 'Testhersteller',
+    active: true,
+    description: '',
+    surchargeCentsPerCylinder,
+    forms: [],
+    components: [],
+    ...extra,
+  });
+
+  it('ist der kleinste bestätigte Grundpreis aktiver Bauformen, solange es keine Hersteller gibt', () => {
+    expect(abPreisKatalog({ forms: [form('doppelzylinder', 3900), form('halbzylinder', 2900)], manufacturers: [] })).toBe(2900);
+  });
+
+  it('lässt inaktive und unbestätigte Bauformen weg, ohne bestellbare Bauform kein Preis', () => {
+    const forms = [form('halbzylinder', 1000, { active: false }), form('knaufzylinder', 1500, { priceUnconfirmed: true }), form('doppelzylinder', 3900)];
+    expect(abPreisKatalog({ forms, manufacturers: [] })).toBe(3900);
+    expect(abPreisKatalog({ forms: [form('halbzylinder', 1000, { active: false })], manufacturers: [] })).toBeNull();
+  });
+
+  it('rechnet mit Pflicht-Herstellern den kleinsten bestätigten, passenden Aufpreis dazu', () => {
+    const forms = [form('doppelzylinder', 3900), form('halbzylinder', 2900)];
+    expect(abPreisKatalog({ forms, manufacturers: [hersteller(500), hersteller(200, { forms: ['doppelzylinder'] })] })).toBe(3400);
+    expect(abPreisKatalog({ forms, manufacturers: [hersteller(100, { priceUnconfirmed: true }), hersteller(800)] })).toBe(3700);
+    expect(abPreisKatalog({ forms, manufacturers: [hersteller(100, { priceUnconfirmed: true })] })).toBeNull();
+    expect(abPreisKatalog({ forms, manufacturers: [hersteller(100, { active: false })] })).toBe(2900);
+  });
+
+  it('ergibt mit dem gepflegten Katalog einen Betrag', () => {
+    expect(abPreisKatalog(katalog)).toBe(Math.min(...katalog.forms.filter((f) => f.active && !f.priceUnconfirmed).map((f) => f.basePriceCents)));
   });
 });
 

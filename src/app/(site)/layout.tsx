@@ -130,6 +130,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html
       lang="de"
       className={`${schriftKlassen} h-full`}
+      // Next setzt bei Seitenwechseln kurz `scroll-behavior: auto`, damit nur Sprünge im Inhalt gleiten (Next 16,
+      // node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md, „Scroll Behavior Override“).
+      data-scroll-behavior="smooth"
       // D-FARBE (A-092): Variante A schaltet die Handlungsfarbe in globals.css auf Orange.
       data-farbe={FARBVARIANTE === 'A' ? 'a' : undefined}
       suppressHydrationWarning

@@ -39,7 +39,11 @@ export function Wischleiste({ labelledBy, spalten = 3, children, className }: Wi
     >
       <ul
         className={cn(
-          '-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-6 px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ruhig:scroll-auto',
+          // Kein Einrasten (Querscroll-Befund 12/2026): `snap-mandatory` zog jede gehaltene Wischbewegung unter einem halben
+          // Kartenabstand (158 px) zur vorigen Karte zurück. `overscroll-x-contain`: keine Zurück-Geste am Leistenende
+          // (Dokument 11, Abschnitt 8). In der Leiste blenden die Karten nur auf; Versatz und Skalierung bleiben dem Raster.
+          '-mx-6 flex gap-6 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ruhig:scroll-auto',
+          'max-md:[&>li]:[--ein-y:0px] max-md:[&>li]:[--ein-skala:1]',
           'md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0',
           RASTER[spalten],
         )}

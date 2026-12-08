@@ -52,7 +52,7 @@ export function CodeFundstelleInteraktiv({ texte, className }: CodeFundstelleInt
   return (
     <div className={cn('grid gap-5', className)}>
       {/* Leiste wie in K-006: mobil horizontal mit Anschnitt, ab md als feste Segmentleiste */}
-      <div className="-mx-5 snap-x snap-mandatory overflow-x-auto px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:overflow-visible md:px-0 md:pb-0 md:scroll-px-0">
+      <div className="-mx-5 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:overflow-visible md:px-0 md:pb-0 md:scroll-px-0">
         <div
           role="tablist"
           aria-label="Wo steht die Schlüsselnummer?"

@@ -28,7 +28,12 @@ describe('Wischleiste (Dokument 07, Abschnitt 18)', () => {
 
   it('wischt unter 768 px mit 293 px breiten Karten, Abstand 24 px und angeschnittenem Rand', () => {
     const k = klassen(renderToStaticMarkup(<Wischleiste labelledBy="x">{karten}</Wischleiste>), 1);
-    expect(k).toEqual(expect.arrayContaining(['flex', 'gap-6', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'scroll-px-6', 'px-6', '-mx-6']));
+    expect(k).toEqual(expect.arrayContaining(['flex', 'gap-6', 'overflow-x-auto', 'overscroll-x-contain', 'scroll-px-6', 'px-6', '-mx-6']));
+    // Kein Einrasten: gehaltene Wischbewegungen sprangen sonst zur vorigen Karte zurück (Querscroll-Befund).
+    expect(k).not.toContain('snap-mandatory');
+    expect(k).not.toContain('snap-x');
+    // Mobil nur Deckkraft: Versatz und Skalierung verschöben die Einrastfläche während der Einblendung.
+    expect(k).toEqual(expect.arrayContaining(['max-md:[&amp;&gt;li]:[--ein-y:0px]', 'max-md:[&amp;&gt;li]:[--ein-skala:1]']));
   });
 
   it('blendet die Bildlaufleiste aus und verzichtet auf weiches Scrollen im ruhigen Modus', () => {

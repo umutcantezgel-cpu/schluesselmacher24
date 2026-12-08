@@ -12,6 +12,17 @@ import { useBewegung } from './use-bewegung';
 export function ScrollHud() {
   const bewegung = useBewegung();
   if (bewegung !== 'an') return null;
+  // Mit Scroll-Timeline läuft die Linie ganz im Compositor (globals.css, .sm24-scroll-hud);
+  // die Feder bleibt Rückfall für Browser ohne `animation-timeline`.
+  if (typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()')) {
+    return (
+      <div
+        aria-hidden="true"
+        data-nicht-drucken=""
+        className="sm24-scroll-hud pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 bg-accent"
+      />
+    );
+  }
   return <Linie />;
 }
 
