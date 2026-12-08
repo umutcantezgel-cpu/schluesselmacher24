@@ -246,4 +246,4 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Bildpaket Runde 5: 28 Prompts in gemini-json/runde5 (24 offene aus Runde 4, neu L55a bis L58a)
     - Prüfung: tsc, ESLint, Unit 7226, DB 234, Build; Browser 390 und 1440 px auf 24 Seiten ohne Befund
   - Offen: Pflichtläufe P-02/P-06 mit Datenbank, Codepunkte der Runde-5-Bilder nach dem Einlesen, Inhaberfragen aus A-118/A-119
-  - Nächster Schritt: Livegang 24 öffentlich prüfen
+  - Nächster Schritt: Freigabe des Nutzers für den Fast-Forward auf main (Livegang 24), danach öffentlich prüfen
