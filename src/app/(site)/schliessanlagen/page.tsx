@@ -20,7 +20,7 @@ import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
-import { ZylinderKaufAbschnitt, kaufkarten, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, zeigtKaufabschnitt, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import {
   ErweiterbareAnlage,
   SystemVergleich,
@@ -148,8 +148,12 @@ const AUDIENCES: { title: string; body: string; href: string; linkLabel: string 
 ];
 
 /** Weiterführende Seiten: Stückliste mit Haarlinien, die ganze Zeile ist der Link. */
-/** Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026). */
-const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-sperr', 'gz', 'schliessplan'];
+/**
+ * Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026). Dazu die gleichschließende Gruppe von ABUS
+ * Magtec.1500 (A-120): ohne Freigabe der Preise nur unter „Bald bestellbar“ und ohne Betrag, mit Freigabe von selbst
+ * eine Kaufkarte. Die Einzelschließung passt nicht zu einer Anlage mit einem Schlüssel für mehrere Türen.
+ */
+const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-sperr', 'gz', 'schliessplan', 'magtec-gleich'];
 
 const WEITERFUEHREND = [
   {
@@ -195,11 +199,11 @@ export default async function SchliessanlagenPage() {
     getSystemerklaerungen(),
     getBildstellen(),
     getSettings(),
-    ladeKaufdaten(),
+    ladeKaufdaten({ magtec: true }),
   ]);
   // Flächen wechseln nach „Wenige Türen“ (grau): Kaufen, Nachbestellen, Fragen, Passend dazu, je nachdem, ob der
   // Kaufabschnitt erscheint (A-118).
-  const zeigtKauf = kaufDaten.zeigen && kaufkarten(KAUFWEGE, kaufDaten).length > 0;
+  const zeigtKauf = zeigtKaufabschnitt(KAUFWEGE, kaufDaten);
   const [toneKauf, toneNachbestellen, toneFragen, toneWeiter] = wechselndeFlaechen([zeigtKauf, true, true, true], 'muted');
   // Erklärtexte der Systeme aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
   // Eigene Fotos statt der Zeichnungen aus dem Global „Bildstellen“ (FA-INHALT-04).

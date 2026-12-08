@@ -25,6 +25,8 @@ vi.mock('@/lib/data', async () => {
     getSettings: async () => defaults.settings(),
     getBksPz88: async () => defaults.bksPz88(),
     getAbusMagtec: async () => defaults.abusMagtec(),
+    // Fotos der Zylinderkarten (A-120): ohne Eintrag die Symbolbilder.
+    getBildstellen: async () => ({}),
   };
 });
 

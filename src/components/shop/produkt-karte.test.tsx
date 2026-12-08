@@ -89,4 +89,16 @@ describe('ProduktKarte', () => {
     expect(html).toMatch(/<span[^>]*>Beispiel<\/span>/);
     expect(renderToStaticMarkup(<ProduktKarte {...basis} />)).not.toContain('Beispiel');
   });
+
+  it('zeigt ohne Preis den Satz statt des Betrags, mit Preis nie beides (A-120, R9)', () => {
+    const ohne = renderToStaticMarkup(
+      <ProduktKarte titel="Testzylinder" href="/test" preisErsatz="Preise in Abstimmung, Bestellung bald möglich." />,
+    );
+    expect(ohne).toContain('Preise in Abstimmung, Bestellung bald möglich.');
+    expect(ohne).not.toMatch(/\d,\d{2}/);
+    const mit = renderToStaticMarkup(<ProduktKarte {...basis} preisErsatz="Preise in Abstimmung, Bestellung bald möglich." />);
+    expect(mit).toContain('36,00 €');
+    expect(mit).not.toContain('Preise in Abstimmung');
+  });
 });
+

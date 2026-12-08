@@ -49,7 +49,8 @@ function zeile(felder: Partial<Record<(typeof SPALTEN)[number], string>> = {}): 
   return SPALTEN.map((spalte: string) => `"${(werte as Record<string, string>)[spalte]}"`).join(';');
 }
 const tabelle = (...zeilen: string[]) => [KOPF, ...zeilen].join('\r\n');
-const lauf = (text: string, bestand: CodeLine[] = []) => importiere({ text, bestand, hersteller: HERSTELLER, kategorien: KATEGORIEN });
+const lauf = (text: string, bestand: CodeLine[] = [], oeffentlich = false) =>
+  importiere({ text, bestand, hersteller: HERSTELLER, kategorien: KATEGORIEN, oeffentlich });
 
 describe('Sortiment einlesen und prüfen', () => {
   it('übernimmt eine vollständige Zeile mit Hersteller, System, Codebereich, Staffel und Kategorie, ohne example', () => {
@@ -108,6 +109,29 @@ describe('Sortiment einlesen und prüfen', () => {
     const [linie] = ergebnis.liste as CodeLine[];
     expect(linie.active).toBe(false);
     expect(codeLineZuPayload(linie)._status).toBe('draft');
+  });
+
+  it('veröffentlicht mit --oeffentlich (nur nach Freigabe des Inhabers): sichtbar ohne Datenbank, der Seed legt sie veröffentlicht an', () => {
+    const ergebnis = lauf(tabelle(zeile()), [], true);
+    expect(ergebnis.ok).toBe(true);
+    const [linie] = ergebnis.liste as CodeLine[];
+    expect(linie.active).toBe(true);
+    expect(linie).not.toHaveProperty('example');
+    expect(codeLineZuPayload(linie)._status).toBe('published');
+  });
+
+  it('ersetzt eine veröffentlichte Linie nur mit --oeffentlich, statt sie still zu verbergen', () => {
+    const [veroeffentlicht] = lauf(tabelle(zeile()), [], true).liste as CodeLine[];
+    const ohne = lauf(tabelle(zeile({ preis: '8,90', staffel: '' })), [veroeffentlicht]);
+    expect(ohne.ok).toBe(false);
+    expect(ohne.fehler).toEqual([`Linie „${veroeffentlicht.id}“ ist schon veröffentlicht. Änderungen daran nur mit --oeffentlich (nach Freigabe des Inhabers).`]);
+    expect(ohne.liste).toEqual([veroeffentlicht]);
+    const mit = lauf(tabelle(zeile({ preis: '8,90', staffel: '' })), [veroeffentlicht], true);
+    expect(mit.ok).toBe(true);
+    expect((mit.liste as CodeLine[]).map((l) => [l.id, l.priceCents, l.active])).toEqual([[veroeffentlicht.id, 890, true]]);
+    // Ein Entwurf (active: false) bleibt ohne Schalter ersetzbar.
+    const [entwurf] = lauf(tabelle(zeile())).liste as CodeLine[];
+    expect(lauf(tabelle(zeile({ preis: '8,90', staffel: '' })), [entwurf]).ok).toBe(true);
   });
 
   it('prüft den Beispielcode genau wie das Backend (Kleinbuchstaben nur, wenn das Muster sie erlaubt)', () => {
@@ -191,6 +215,9 @@ describe('Bestand und Regeln', () => {
     const alt = { ...neu, priceCents: 100 };
     expect(arbeiteEin([andere, alt], [neu])).toEqual({ liste: [andere, neu], fehler: [] });
     expect(arbeiteEin([{ ...alt, example: true }], [neu]).fehler[0]).toMatch(/Beispiel/);
+    // Schutz veröffentlichter Linien nur, wenn der Lauf ausdrücklich ohne --oeffentlich ist.
+    expect(arbeiteEin([{ ...alt, active: true }], [neu], { oeffentlich: false }).fehler[0]).toMatch(/schon veröffentlicht/);
+    expect(arbeiteEin([{ ...alt, active: true }], [neu], { oeffentlich: true })).toEqual({ liste: [neu], fehler: [] });
   });
 
   it('prüft Muster wie das Backend', () => {
@@ -229,5 +256,28 @@ describe('Lauf über die Datei', () => {
     expect(ergebnis.status, ergebnis.stderr).toBe(0);
     const liste = JSON.parse(readFileSync(ziel, 'utf8')) as CodeLine[];
     expect(liste.map((l) => [l.manufacturerId, l.system, l.example])).toEqual([['bks', 'TX 100', undefined]]);
+    expect(liste[0].active).toBe(false);
+  });
+
+  it('schreibt mit --oeffentlich sichtbare Linien', () => {
+    const ziel = path.join(ordner, 'oeffentlich.json');
+    const csv = path.join(ordner, 'oeffentlich.csv');
+    writeFileSync(ziel, '[]\n');
+    writeFileSync(csv, tabelle(zeile({ hersteller: 'BKS' })));
+    const ergebnis = spawnSync(process.execPath, [skript, csv, '--oeffentlich', `--ziel=${ziel}`], { encoding: 'utf8' });
+    expect(ergebnis.status, ergebnis.stderr).toBe(0);
+    const liste = JSON.parse(readFileSync(ziel, 'utf8')) as CodeLine[];
+    expect(liste.map((l) => [l.manufacturerId, l.active])).toEqual([['bks', true]]);
+  });
+
+  it('bricht bei einem unbekannten Schalter ab, ohne zu schreiben', () => {
+    const ziel = path.join(ordner, 'schalter.json');
+    const csv = path.join(ordner, 'schalter.csv');
+    writeFileSync(ziel, '[]\n');
+    writeFileSync(csv, tabelle(zeile({ hersteller: 'BKS' })));
+    const ergebnis = spawnSync(process.execPath, [skript, csv, '--trockn', `--ziel=${ziel}`], { encoding: 'utf8' });
+    expect(ergebnis.status).toBe(1);
+    expect(ergebnis.stderr).toContain('Unbekannte(r) Schalter: --trockn');
+    expect(readFileSync(ziel, 'utf8')).toBe('[]\n');
   });
 });

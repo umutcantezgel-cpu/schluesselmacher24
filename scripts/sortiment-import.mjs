@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Echte Angebote „Schlüssel nach Code“ aus einer Tabelle übernehmen (FA-SHOP-01B, FA-11-01 bis FA-11-19).
 //
-//   node scripts/sortiment-import.mjs [pfad-zur-csv] [--trocken] [--ziel=content/code-lines.json]
+//   node scripts/sortiment-import.mjs [pfad-zur-csv] [--trocken] [--oeffentlich] [--ziel=content/code-lines.json]
 //
 // Liest eine CSV (UTF-8, Trennzeichen Semikolon oder Komma) mit den Spalten
 //   hersteller, system, codebereich, beispielcode, codeformat, preis, staffel, max_stueck, hinweise,
@@ -24,6 +24,12 @@
 // die Linien mit dem Seed (`npm run seed`, Payload Local API): Er legt jede echte Linie, die dort noch
 // fehlt, als Entwurf an und lässt vorhandene unberührt. Veröffentlicht wird erst nach der Prüfung im Backend. Bilder (Spalte bild_datei) werden im
 // Backend hochgeladen; das Skript vermerkt den Dateinamen nur am Produktbild.
+//
+// Schalter --oeffentlich (A-120): NUR NACH FREIGABE DES INHABERS (Angebote, Preise und Codebereiche kommen nur von
+// ihm; G9, R4). Dann steht jede übernommene Linie auf `active: true`: Ohne Datenbank ist sie nach dem nächsten
+// Deploy im Shop, der Seed legt sie veröffentlicht an. Ohne den Schalter bleibt alles wie oben (Entwurf). Eine schon
+// veröffentlichte Linie (`active: true`) ersetzt der Import nur mit --oeffentlich; ohne ihn bricht er ab, statt sie
+// still zu verbergen oder eine nicht freigegebene Änderung zu zeigen. Unbekannte Schalter brechen ab.
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -287,10 +293,12 @@ function kategorieKette(kategorien, id) {
  * `vorschlaege` leer sind, sind sie verwendbar), `fehler` als Liste in Klartext je Zeile,
  * `vorschlaege` für neue Hersteller-Stammeinträge.
  *
+ * Mit `oeffentlich` (nur nach Freigabe des Inhabers) stehen die Linien auf `active: true`, sonst auf `false`.
+ *
  * @param {Array<Record<string, any>>} zeilen
- * @param {{ hersteller?: Array<Record<string, any>>, kategorien?: Array<Record<string, any>> }} [optionen]
+ * @param {{ hersteller?: Array<Record<string, any>>, kategorien?: Array<Record<string, any>>, oeffentlich?: boolean }} [optionen]
  */
-export function pruefeSortiment(zeilen, { hersteller = [], kategorien = [] } = {}) {
+export function pruefeSortiment(zeilen, { hersteller = [], kategorien = [], oeffentlich = false } = {}) {
   const fehler = [];
   const vorschlaege = new Map();
   const linien = [];
@@ -396,7 +404,8 @@ export function pruefeSortiment(zeilen, { hersteller = [], kategorien = [] } = {
       shippingClass: 'code-schluessel',
       // Erst ein Mensch gibt frei: Ohne Datenbank bleibt die Linie unsichtbar, der Seed legt sie als Entwurf
       // an. Veröffentlicht wird nach der Prüfung (Foto, Texte), siehe docs/betrieb/shop-pflegen.md, Abschnitt 8.
-      active: false,
+      // Nur mit --oeffentlich (Freigabe des Inhabers liegt vor) sofort sichtbar (A-120).
+      active: oeffentlich === true,
       availability: 'lieferbar',
       categoryId: kategorie.id,
       // Keine Schlagwort-Familie aus dem System bilden: Hersteller und System stehen schon in eigenen Feldern.
@@ -423,8 +432,10 @@ export function pruefeSortiment(zeilen, { hersteller = [], kategorien = [] } = {
 /**
  * Arbeitet geprüfte Linien in den Bestand ein: Einträge mit derselben Kennung werden ersetzt, neue angehängt,
  * alle anderen bleiben. Eine Kennung, die im Bestand ein Beispiel trägt, wird nicht überschrieben (Fehler).
+ * Mit `oeffentlich: false` (Lauf ohne --oeffentlich) wird auch keine veröffentlichte Linie ersetzt (Fehler): Sie
+ * verschwände sonst still von der Seite. Ohne Angabe gilt das bisherige Verhalten.
  */
-export function arbeiteEin(bestand, linien) {
+export function arbeiteEin(bestand, linien, { oeffentlich } = {}) {
   const fehler = [];
   const nachId = new Map(bestand.map((line, index) => [line.id, index]));
   const neu = [...bestand];
@@ -438,23 +449,38 @@ export function arbeiteEin(bestand, linien) {
       fehler.push(`Kennung „${line.id}“ gehört zu einem Beispiel im Bestand; bitte im Backend klären.`);
       continue;
     }
+    if (oeffentlich === false && bestand[index].active === true) {
+      fehler.push(`Linie „${line.id}“ ist schon veröffentlicht. Änderungen daran nur mit --oeffentlich (nach Freigabe des Inhabers).`);
+      continue;
+    }
     neu[index] = line;
   }
   return { liste: neu, fehler };
 }
 
-/** Der ganze Lauf ohne Dateizugriff: Text der Tabelle, Bestand, Stammliste und Kategorien → Ergebnis. */
-export function importiere({ text, bestand, hersteller, kategorien }) {
+/**
+ * Der ganze Lauf ohne Dateizugriff: Text der Tabelle, Bestand, Stammliste und Kategorien → Ergebnis.
+ * `oeffentlich` nur nach Freigabe des Inhabers (Schalter --oeffentlich).
+ */
+export function importiere({ text, bestand, hersteller, kategorien, oeffentlich = false }) {
   const zeilen = leseSortiment(text);
-  const geprueft = pruefeSortiment(zeilen, { hersteller, kategorien });
+  const geprueft = pruefeSortiment(zeilen, { hersteller, kategorien, oeffentlich });
   if (geprueft.fehler.length) return { ok: false, ...geprueft, liste: bestand };
-  const { liste, fehler } = arbeiteEin(bestand, geprueft.linien);
+  const { liste, fehler } = arbeiteEin(bestand, geprueft.linien, { oeffentlich: oeffentlich === true });
   if (fehler.length) return { ok: false, ...geprueft, fehler, liste: bestand };
   return { ok: true, ...geprueft, liste };
 }
 
+const SCHALTER = ['--trocken', '--oeffentlich'];
+
 function main(argumente) {
+  const unbekannt = argumente.filter((a) => a.startsWith('-') && !SCHALTER.includes(a) && !a.startsWith('--ziel='));
+  if (unbekannt.length) {
+    console.error(`Unbekannte(r) Schalter: ${unbekannt.join(', ')}. Erlaubt: ${[...SCHALTER, '--ziel=<datei>'].join(', ')}. Nichts geändert.`);
+    return 1;
+  }
   const trocken = argumente.includes('--trocken');
+  const oeffentlich = argumente.includes('--oeffentlich');
   const zielArg = argumente.find((a) => a.startsWith('--ziel='));
   const ziel = zielArg ? path.resolve(zielArg.slice('--ziel='.length)) : ZIEL_DATEI;
   const angegeben = argumente.find((a) => !a.startsWith('--'));
@@ -468,6 +494,7 @@ function main(argumente) {
     bestand: JSON.parse(readFileSync(ziel, 'utf8')),
     hersteller: JSON.parse(readFileSync(HERSTELLER_DATEI, 'utf8')),
     kategorien: JSON.parse(readFileSync(KATEGORIEN_DATEI, 'utf8')),
+    oeffentlich,
   });
   if (!ergebnis.ok) {
     console.error(`Abgebrochen, nichts geschrieben. ${ergebnis.fehler.length} Punkt(e) zu klären:`);
@@ -484,6 +511,11 @@ function main(argumente) {
   writeFileSync(tmp, `${JSON.stringify(ergebnis.liste, null, 2)}\n`, 'utf8');
   renameSync(tmp, ziel);
   console.log(`Geschrieben: ${ziel}`);
+  console.log(
+    oeffentlich
+      ? 'Veröffentlicht (active: true, nach Freigabe des Inhabers): ohne Datenbank nach dem nächsten Deploy im Shop.'
+      : 'Als Entwurf (active: false): Kunden sehen noch nichts.',
+  );
   return 0;
 }
 

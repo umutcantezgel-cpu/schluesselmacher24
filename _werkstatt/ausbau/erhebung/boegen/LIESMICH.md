@@ -15,3 +15,12 @@ Die fünf Bögen klären, welche Preise, Fahrzeuge, Codelinien, Produkte und Par
 - PARTNER: Keine Auftragsart wird über Partner vermittelt.
 
 **So lesen Sie einen Eintrag:** Jede Zeile hat eine feste Kennung wie P-001. Bitte ändern Sie die Kennungen nicht. „Bestand“ ist der Wert, der heute auf der Seite steht. „Vorschlag, bitte prüfen“ heißt: Die Recherche schlägt einen Wert vor. Er gilt erst, wenn Sie ihn bestätigen. Jeder Vorschlag nennt seine Quelle.
+
+## Zwei Vorlagen zum Übernehmen in den Shop
+
+Neben den fünf Bögen liegen hier zwei Tabellen, die direkt in den Shop übernommen werden, sobald Sie sie freigeben:
+
+- **SORTIMENT-vorlage.csv**: neue Codelinien (Schlüssel nach Code). Anleitung: `docs/betrieb/shop-pflegen.md`, Abschnitt 8.
+- **ARTIKEL-vorlage.csv**: Ihre Artikel mit Verkaufspreis, etwa Panikschlösser, Türgarnituren, Sicherheitsbeschläge, auch mit Ausführungen (DIN links und rechts) mit eigenem Preis. Anleitung: `docs/betrieb/shop-pflegen.md`, Abschnitt 11.
+
+In beiden Vorlagen stehen nur Endpreise für Kunden, nie Einkaufspreise oder Provisionen. Die ausgefüllte Liste kommt mit den Fotos in den Ordner `_werkstatt/ausbau/daten/`, der nie veröffentlicht wird. Auf die Seite kommt sie erst nach Ihrer Freigabe.

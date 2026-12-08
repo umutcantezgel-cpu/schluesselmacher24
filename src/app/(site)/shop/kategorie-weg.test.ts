@@ -16,7 +16,7 @@ import { titelPasst } from '@/lib/titelbreite';
 import { BESCHREIBUNG_MAX, BESCHREIBUNG_MIN } from '@/lib/codelinie-texte';
 import { vorbelegungAusAdresse } from '@/lib/wege/code-anfrage';
 
-import { AUTOSCHLUESSEL_FRAGE_PFAD, SHOP_SEO, anzahlJeKategorie, kategorieWeg } from './kategorie-weg';
+import { AUTOSCHLUESSEL_FRAGE_PFAD, HINWEIS_ZYLINDER, SHOP_SEO, anzahlJeKategorie, hinweisOhneArtikel, kategorieWeg } from './kategorie-weg';
 
 /* Shop-Einstieg nach Kategorien (FA-SHOP-01B, Punkt 1 und 4), mit dem Startbestand der Kategorien. */
 
@@ -50,6 +50,40 @@ describe('Weg einer Shop-Kategorie', () => {
       href: '/service-und-termin/anfrage?artikel=Schlie%C3%9Ftechnik%20und%20Zubeh%C3%B6r',
       label: 'Individuelle Anfrage',
     });
+  });
+
+  it('ohne Artikel, aber mit sofort bestellbaren Zylindern auf /artikel: dorthin statt in die Anfrage (A-120)', () => {
+    expect(kategorieWeg(kategorie('schliesstechnik-und-zubehoer'), 0, true, { zylinder: true })).toEqual({
+      href: '/artikel#sofort',
+      label: 'Zu den Zylindern',
+      hinweis: HINWEIS_ZYLINDER,
+    });
+    // Der Satz verspricht nichts über die Zylinder hinaus: Zubehör bleibt eine Anfrage.
+    expect(HINWEIS_ZYLINDER).toBe('Zylinder nach Maß bestellen Sie direkt, weiteres Zubehör fragen Sie bei uns an.');
+    // Ein eigener Hinweis der Inhaberin geht vor.
+    expect(kategorieWeg({ ...kategorie('schliesstechnik-und-zubehoer'), hinweis: 'Erfundener Hinweis.' }, 0, true, { zylinder: true }).hinweis).toBe(
+      'Erfundener Hinweis.',
+    );
+    // Steht im Backend der Standardsatz als Hinweis, gilt er nicht als eigener Hinweis (sonst widerspräche er den Karten).
+    expect(kategorieWeg({ ...kategorie('schliesstechnik-und-zubehoer'), hinweis: HINWEIS_PRODUKTE_FOLGEN }, 0, true, { zylinder: true }).hinweis).toBe(
+      HINWEIS_ZYLINDER,
+    );
+    expect(hinweisOhneArtikel(undefined)).toBe(HINWEIS_PRODUKTE_FOLGEN);
+    expect(hinweisOhneArtikel('  ', 'Z.')).toBe('Z.');
+    expect(hinweisOhneArtikel('Eigen.', 'Z.')).toBe('Eigen.');
+    // Mit Artikeln die Liste wie bisher; ohne bestellbare Zylinder die Anfrage wie bisher.
+    expect(kategorieWeg(kategorie('schliesstechnik-und-zubehoer'), 2, true, { zylinder: true })).toEqual({ href: '/artikel', label: 'Zu den Artikeln' });
+    expect(kategorieWeg(kategorie('schliesstechnik-und-zubehoer'), 0, true, { zylinder: false })).toMatchObject({
+      label: 'Individuelle Anfrage',
+      hinweis: HINWEIS_PRODUKTE_FOLGEN,
+    });
+    // Weitere Artikel-Kategorien (Zutritt) zeigen keine Zylinder: Anfrage wie bisher.
+    expect(kategorieWeg(kategorie('elektronische-zutrittsloesungen'), 0, false, { zylinder: true })).toMatchObject({
+      label: 'Individuelle Anfrage',
+      hinweis: HINWEIS_PRODUKTE_FOLGEN,
+    });
+    // Andere Arten berührt die Angabe nicht.
+    expect(kategorieWeg(kategorie('schluessel-nach-code'), 0, true, { zylinder: true }).label).toBe('Code anfragen');
   });
 
   it('mit Produkten: die Produktliste, ohne Hinweis', () => {

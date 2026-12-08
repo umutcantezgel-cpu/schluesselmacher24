@@ -16,7 +16,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
-import { ZylinderKaufAbschnitt, kaufkarten, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, zeigtKaufabschnitt, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import { Accordion } from '@/components/ui/accordion';
 import { TuerAbsicherungRechner } from '@/components/calculator/tuer-absicherung-rechner';
 import { NachweiseListe } from '@/components/vertrauen/nachweise-liste';
@@ -111,8 +111,11 @@ const EXPERT_FAQ = [
   },
 ];
 
-/** Direkt bestellen (Plan „Direkt kaufen“ 12/2026): Zylinder nach Maß mit Ab-Preis. */
-const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-einzel', 'bks-sperr', 'gz'];
+/**
+ * Direkt bestellen (Plan „Direkt kaufen“ 12/2026): Zylinder nach Maß mit Ab-Preis. Mit Not- und Gefahrenfunktion,
+ * weil die Seite sie selbst nennt (Frage zum elektronischen Zylinder, A-120).
+ */
+const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion'];
 
 export default async function TuerUndSchliesstechnikPage() {
   const [page, services, richtwerte, nachweise, rubrik, settings, fotos, kaufDaten, artikelTreffer] = await Promise.all([
@@ -128,7 +131,7 @@ export default async function TuerUndSchliesstechnikPage() {
   ]);
   // Flächen wechseln nach den Leistungen (grau): Kaufen, Artikel, Normen, Fachwissen, Angrenzend, je nachdem,
   // welche der neuen Abschnitte erscheinen (A-118).
-  const zeigtKauf = kaufDaten.zeigen && kaufkarten(KAUFWEGE, kaufDaten).length > 0;
+  const zeigtKauf = zeigtKaufabschnitt(KAUFWEGE, kaufDaten);
   const [toneKauf, toneArtikel, toneNormen, toneFachwissen, toneAngrenzend] = wechselndeFlaechen(
     [zeigtKauf, !!artikelTreffer, true, true, true],
     'muted',

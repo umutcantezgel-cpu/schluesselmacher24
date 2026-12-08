@@ -11,7 +11,7 @@ import { EinwilligungHinweis } from '@/components/statistik/einwilligung-hinweis
 import { GoogleAnalytics } from '@/components/statistik/google-analytics';
 import { JsonLd, localBusinessSchema } from '@/components/seo/json-ld';
 import { WarenkorbSchublade } from '@/components/warenkorb/warenkorb-schublade';
-import { ladeMenueKaufwege } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ladeKategorieKauf, ladeMenueKaufwege } from '@/components/shop/zylinder-kauf-abschnitt';
 import { getCodeLines, getCollection, getKategorien, getRubriken, getSettings, getShopKategorien } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
@@ -86,10 +86,13 @@ async function ladeShopMenue(): Promise<ShopMenue | null> {
     const haupt = sichtbar.filter((k) => !k.eltern);
     const anzahlen = anzahlJeKategorie(alle, haupt, { codeprodukte: lines, artikel });
     const ersteArtikelId = haupt.find((k) => k.art === 'artikel')?.id;
+    // Wie /shop und /artikel: Stehen dort sofort bestellbare Zylinder, führt die erste Artikel-Kategorie auch ohne
+    // Artikel auf ihre Liste statt zur Anfrage (A-120).
+    const zylinder = (await ladeKategorieKauf(ersteArtikelId))?.zeigt ?? false;
     return shopMenue(
       haupt.map((kategorie) => {
         const anzahl = anzahlen.get(kategorie.id) ?? 0;
-        const weg = kategorieWeg(kategorie, anzahl, kategorie.id === ersteArtikelId);
+        const weg = kategorieWeg(kategorie, anzahl, kategorie.id === ersteArtikelId, { zylinder });
         // Eine Zahl gibt es nur, wo Produkte gezählt werden: Codeprodukte, Artikel und die Liste der Gehäuse
         // und Ersatzteile. Konfigurator und übrige Anfragen zeigen keine „(0)“ (A-110, R4).
         const zaehltProdukte =

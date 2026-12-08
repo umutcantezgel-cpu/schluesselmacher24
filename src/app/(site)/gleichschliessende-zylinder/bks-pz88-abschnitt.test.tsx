@@ -25,6 +25,7 @@ vi.mock('@/lib/data', async () => {
     getHersteller: async () => defaults.hersteller(),
     // Ab-Preis an den BKS-Wegen (A-118) aus der Preisliste der Vorgaben.
     getBksPz88: async () => defaults.bksPz88(),
+    getAbusMagtec: async () => defaults.abusMagtec(),
     getTutorialsFuer: async () => [],
     // Abschlussband am Seitenende (Fusionslauf, Dokument 09): Erreichbarkeit aus den Einstellungen.
     getSettings: async () => defaults.settings(),
@@ -45,5 +46,14 @@ describe('Rubrikseite Gleichschließende Zylinder: Abschnitt BKS PZ 88', () => {
     expect(html).toContain('Die Bürotür öffnet nicht mit dem Kellerschlüssel.');
     // Der bestehende Konfigurator bleibt erreichbar.
     expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
+  });
+
+  it('nennt bei ABUS Magtec ohne bestätigte Preise den Hinweis wie im Shop (A-120, R9)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    const magtec = html.indexOf('id="abus-magtec"');
+    expect(magtec).toBeGreaterThan(-1);
+    const hinweis = html.indexOf('Preise in Abstimmung, Bestellung bald möglich.', magtec);
+    expect(hinweis).toBeGreaterThan(magtec);
+    expect(hinweis).toBeLessThan(html.indexOf('href="/abus-magtec/einzelschliessung"', magtec));
   });
 });

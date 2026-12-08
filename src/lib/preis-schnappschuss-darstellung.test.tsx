@@ -121,7 +121,10 @@ describe('Preis-Schnappschuss der gerenderten Darstellung (8.2)', () => {
     // Freigabe und zeigt nur den Satz „Preise in Abstimmung“; das Band „Sofort lieferbar“ hat im Testdatensatz keine Artikel.
     // A-118: Die Kachel des Konfigurators trägt den Ab-Preis aus dem Zylinderkatalog (kleinster bestätigter Grundpreis
     // einer aktiven Bauform, 29,00 € Halbzylinder), wie ihn der Konfigurator selbst an der Bauform nennt. Kein neuer Preis.
-    expect(soll['/shop']).toEqual(['19,90 €', '29,00 €']);
+    // A-120: Das Band „Sofort bestellbar“ zeigt die Zylinder als einzelne Karten mit eigenem Ab-Preis: BKS PZ 88 Einzel-
+    // und Sperrschließung (19,90 €), BKS PZ 88 mit Gefahrenfunktion (34,90 €, wie auf /bks-pz-88), gleichschließende
+    // Zylinder (29,00 €) und mit Not- und Gefahrenfunktion (51,00 €, wie im Tutorial seit A-118). Kein neuer Preis.
+    expect(soll['/shop']).toEqual(['19,90 €', '19,90 €', '19,90 €', '29,00 €', '29,00 €', '34,90 €', '51,00 €']);
     expect(sortiert(liste)).toEqual(soll['/shop']);
   });
 

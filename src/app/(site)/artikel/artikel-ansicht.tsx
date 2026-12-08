@@ -90,13 +90,14 @@ export function UnterkategorienListe({ eintraege }: { eintraege: Array<{ kategor
 
 /**
  * Leerzustand der Artikellisten (Dokument 10, Abschnitt 4.3): Kasten bis 797 px, linksbündig, ein Hauptknopf
- * „Individuelle Anfrage“, daneben der Textlink zur Beratung. Texte aus dem Bestand.
+ * „Individuelle Anfrage“, daneben der Textlink zur Beratung. Texte aus dem Bestand. Stehen darüber sofort bestellbare
+ * Zylinder, nennt `titel` die Lage richtig (A-120), sonst „Hier gibt es gerade keine Artikel.“
  */
-export function ArtikelLeer({ anfrage, titelId }: { anfrage: string; titelId?: string }) {
+export function ArtikelLeer({ anfrage, titelId, titel }: { anfrage: string; titelId?: string; titel?: string }) {
   return (
     <div className="max-w-[797px] rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
       <h2 id={titelId} className="text-title font-bold text-foreground">
-        Hier gibt es gerade keine Artikel.
+        {titel ?? 'Hier gibt es gerade keine Artikel.'}
       </h2>
       <p className="mt-3 text-body text-foreground-muted">
         Suchen Sie Zubehör oder ein Ersatzteil für Schlüssel, Schloss oder Tür, fragen Sie uns. Wir beraten Sie und

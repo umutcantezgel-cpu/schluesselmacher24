@@ -29,6 +29,11 @@ export interface ProduktKarteProps {
   kennzeichen?: string;
   /** Pflichtzusatz unter dem Preis, z. B. `<PreisHinweis alle />`. */
   preisHinweis?: ReactNode;
+  /**
+   * Satz in der Kaufzone, wo (noch) kein Preis steht, z. B. „Preise in Abstimmung, Bestellung bald möglich.“
+   * (A-120). Nur ohne `preis`: Ein Betrag und dieser Satz schließen sich aus (R9).
+   */
+  preisErsatz?: string;
   verfuegbarkeit?: VerfuegbarkeitWert;
   lieferzeit?: string;
   bildId?: BildrahmenProps['bildId'];
@@ -49,6 +54,7 @@ export function ProduktKarte({
   text,
   preis,
   preisHinweis,
+  preisErsatz,
   kennzeichen,
   verfuegbarkeit,
   lieferzeit,
@@ -106,8 +112,9 @@ export function ProduktKarte({
           <div className="border-t border-border pt-4">
             {preis && <p className="text-title font-bold tabular-nums text-foreground">{preis}</p>}
             {preis && preisHinweis && <div className="mt-1">{preisHinweis}</div>}
+            {!preis && preisErsatz && <p className="text-small font-semibold text-foreground">{preisErsatz}</p>}
             {verfuegbarkeit && (
-              <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className={preis ? 'mt-3' : undefined} />
+              <Verfuegbarkeit wert={verfuegbarkeit} lieferzeit={lieferzeit} className={preis || preisErsatz ? 'mt-3' : undefined} />
             )}
             {!verfuegbarkeit && lieferzeit && (
               <p className="mt-3 text-small text-foreground-muted">Lieferzeit {lieferzeit}</p>

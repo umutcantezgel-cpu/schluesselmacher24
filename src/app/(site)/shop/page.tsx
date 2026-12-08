@@ -1,7 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getAbusMagtec, getBksPz88, getCodeLines, getCollection, getKategorien, getRubrik, getSettings, getShopKategorien } from '@/lib/data';
+import {
+  getAbusMagtec,
+  getBildstellen,
+  getBksPz88,
+  getCodeLines,
+  getCollection,
+  getKategorien,
+  getRubrik,
+  getSettings,
+  getShopKategorien,
+} from '@/lib/data';
 import { ARTIKEL_PFAD, artikelDerKategorie } from '@/lib/data/shop';
 import { MAGTEC_PFAD, MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
@@ -13,7 +23,13 @@ import { formatCents, formatNumber } from '@/lib/format';
 import { SYSTEM_BILD, kategorieBildId } from '@/lib/shop/kategorie-bild';
 import type { ShopKategorie } from '@/lib/types';
 import { PageHeader } from '@/components/layout/page-header';
-import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
+import {
+  ZylinderKaufAbschnitt,
+  kaufkarten,
+  zeigtKategorieKauf,
+  type Kaufdaten,
+  type Zylinderkaufweg,
+} from '@/components/shop/zylinder-kauf-abschnitt';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
@@ -39,6 +55,12 @@ const CRUMBS = [{ href: '/shop', label: 'Shop' }];
 
 /** Wie viele Artikel das Band „Sofort lieferbar“ zeigt (A-110). */
 const BAND_MAX = 8;
+
+/**
+ * Zylinder als einzelne Produkte im Band „Sofort bestellbar“ (A-120). Ohne Schließplan und ABUS Magtec: Beide haben
+ * in „Direkt bestellen“ schon ihre Kachel, der Schließplan ohne Betrag, Magtec mit „Preise in Abstimmung“.
+ */
+const SHOP_KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion'];
 
 /** Zahl mit Wort hinter der Kachel („8 Produkte“, „1 Produkt“, „8 Artikel“); ohne Produkte keine Zeile. */
 function zahlText(kategorie: Pick<ShopKategorie, 'art'>, zahl: number): string | undefined {
@@ -86,7 +108,7 @@ function systemEinstiege(bks: BksPz88Daten, magtec: AbusMagtecDaten) {
  * nicht. Der Termin für Autoschlüssel bleibt ein eigener Weg.
  */
 export default async function ShopSeite() {
-  const [sichtbar, alle, lines, artikel, settings, bks, magtec, zylinderKatalog] = await Promise.all([
+  const [sichtbar, alle, lines, artikel, settings, bks, magtec, zylinderKatalog, fotos] = await Promise.all([
     getShopKategorien(),
     getKategorien(),
     getCodeLines(),
@@ -95,6 +117,7 @@ export default async function ShopSeite() {
     getBksPz88(),
     getAbusMagtec(),
     getCollection('cylinderCatalog'),
+    getBildstellen(),
   ]);
   // Ab-Preis des Konfigurators für gleichschließende Zylinder, wie bei den Systemen (Plan „Direkt kaufen“ 12/2026).
   const gzAb = abPreisKatalog(zylinderKatalog);
@@ -107,13 +130,20 @@ export default async function ShopSeite() {
   const anzahlen = anzahlJeKategorie(alle, haupt, { codeprodukte: lines, artikel });
   // Die erste Artikel-Kategorie hat ihre Liste unter /artikel, weitere ihre eigene (FA-10-11).
   const ersteArtikelId = haupt.find((k) => k.art === 'artikel')?.id;
+  // Die Systeme nur mit sichtbarer Konfigurator-Kategorie für gleichschließende Zylinder (wie früher ihre Einstiege).
+  const zeigtZylinder = zeigtZylinderSysteme(haupt);
+  // Daten der Zylinderkarten, wie `ladeKaufdaten()` sie liefert, aus den schon geladenen Daten (A-120).
+  const kaufDaten: Kaufdaten = { zeigen: zeigtZylinder, bks, katalog: zylinderKatalog, fotos };
+  // Zeigt /artikel sofort bestellbare Zylinder, führt die erste Artikel-Kategorie ohne Artikel dorthin (A-120); dieselbe
+  // Regel wie die Liste selbst und das Menü (KAUFWEGE_JE_KATEGORIE nach ihrer Kennung).
+  const artikelZylinder = zeigtKategorieKauf(ersteArtikelId, { ...kaufDaten, magtec });
 
   const wege = haupt.map((kategorie) => {
     const zahl = anzahlen.get(kategorie.id) ?? 0;
     return {
       kategorie,
       zahl,
-      weg: kategorieWeg(kategorie, zahl, kategorie.id === ersteArtikelId),
+      weg: kategorieWeg(kategorie, zahl, kategorie.id === ersteArtikelId, { zylinder: artikelZylinder }),
       kauf: istKaufweg(kategorie, zahl),
     };
   });
@@ -124,8 +154,6 @@ export default async function ShopSeite() {
   const artikelListe = artikelDerKategorie(alle, artikel, ersteArtikelId ?? '', true);
   const sofort = sofortLieferbare(artikelListe);
   const band = sofort.slice(0, BAND_MAX);
-  // Die Systeme nur mit sichtbarer Konfigurator-Kategorie für gleichschließende Zylinder (wie früher ihre Einstiege).
-  const zeigtZylinder = zeigtZylinderSysteme(haupt);
   const systeme = zeigtZylinder ? systemEinstiege(bks, magtec) : [];
   // Schließplan (A-119, L-05): unter denselben Bedingungen wie seine Kaufkarte und wie die Systeme, ohne Betrag, weil
   // der Preis erst im Plan entsteht. Er steht direkt hinter der Kachel des Zylinder-Konfigurators.
@@ -245,6 +273,16 @@ export default async function ShopSeite() {
           <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-6">{kacheln}</ul>
         </Section>
       )}
+
+      {/* Zylinder als einzelne Produkte mit Ab-Preis und Pflichtzusatz (A-120): jeder Weg, der heute in den Warenkorb
+          führt. Ohne bestellbaren Weg entfällt der Abschnitt; keine Strukturdaten (R8). */}
+      <ZylinderKaufAbschnitt
+        daten={kaufDaten}
+        id="zylinder"
+        titel="Sofort bestellbar"
+        wege={SHOP_KAUFWEGE}
+        lead="Zylinder nach Maß: Bauform und Maße wählen, dann in den Warenkorb."
+      />
 
       {band.length > 0 && (
         <Section

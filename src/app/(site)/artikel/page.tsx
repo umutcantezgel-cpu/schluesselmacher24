@@ -14,7 +14,8 @@ import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { KontaktKarte } from '@/components/shop/kontakt-karte';
 
 import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, zuListenArtikel } from './artikel-ansicht';
-import { ZylinderKaufAbschnitt, ladeKaufdaten } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKategorieKauf } from '@/components/shop/zylinder-kauf-abschnitt';
+import { HINWEIS_ZYLINDER } from '../shop/kategorie-weg';
 import { ArtikelListe, type ListenArtikel } from './artikel-liste';
 
 const ROUTE = 'artikel';
@@ -25,6 +26,12 @@ const LEAD = 'Artikel rund um Schlüssel, Schloss und Tür zum direkten Bestelle
  * Beispiele oder nur Artikel „auf Anfrage“ oder „nicht lieferbar“ (FA-INHALT-03I, L-17).
  */
 const LEAD_OHNE_ARTIKEL = 'Artikel rund um Schlüssel, Schloss und Tür. Zurzeit fragen Sie Artikel bei uns an.';
+/**
+ * Ohne bestellbaren Artikel, aber mit sofort bestellbaren Zylindern (A-120): Der Kopf sagt, was direkt geht und was
+ * eine Anfrage bleibt. Kein Versprechen über die Zylinder hinaus (R4).
+ */
+const LEAD_ZYLINDER = `Artikel rund um Schlüssel, Schloss und Tür. ${HINWEIS_ZYLINDER}`;
+/** Einleitung der Zylinderkarten; Bauform und Maße wählt der Kunde im Konfigurator. */
 const BESCHREIBUNG =
   'Standardartikel rund um Schlüssel, Schloss und Tür direkt bestellen: Eigenschaften, '
   + 'Lieferumfang und Staffelpreise auf einen Blick.';
@@ -32,6 +39,14 @@ const BESCHREIBUNG =
 const BESCHREIBUNG_ANFRAGE =
   'Artikel rund um Schlüssel, Schloss und Tür. Zurzeit fragen Sie Artikel bei uns an. '
   + 'Wir beraten Sie und sagen Ihnen, was zu Ihrem Schloss passt.';
+/** Suchbeschreibung mit sofort bestellbaren Zylindern ohne bestellbaren Artikel: wortgleich mit dem Kopf (R1), ohne Staffelpreise. */
+const BESCHREIBUNG_ZYLINDER = LEAD_ZYLINDER;
+
+/** Beschreibung für Suchmaschinen und Strukturdaten, nach demselben Maßstab wie der Kopf. */
+function beschreibungFuer(direktkauf: boolean, zylinderKauf: boolean, gepflegt: string | undefined): string {
+  if (direktkauf) return gepflegt || BESCHREIBUNG;
+  return zylinderKauf ? BESCHREIBUNG_ZYLINDER : BESCHREIBUNG_ANFRAGE;
+}
 
 /** Interne Verlinkung am Seitenende — feste Ziele plus gepflegte Ziele aus der Datenschicht. */
 const BASE_LINKS: NavLink[] = [
@@ -75,14 +90,16 @@ async function ladeArtikel() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { page, artikel: alle } = await ladeArtikel();
+  const { page, artikel: alle, erste } = await ladeArtikel();
+  // Dieselbe Entscheidung wie die Seite (Kopf, JSON-LD), samt ABUS Magtec (R1).
+  const zylinder = await ladeKategorieKauf(erste?.id);
   // Nur mit mindestens einem echten (indexierbaren) Artikel in Suchmaschinen — Beispielartikel
   // allein ergeben keine eigene Seite (Erg. Leitfaden §4, MENSCHEN M-25). Wie in der Sitemap.
   const indexierbar = !page?.seo.noindex && alle.some(istIndexierbar);
   const direktkauf = alle.some(istBestellbar);
   return {
     title: page?.seo.title || TITEL,
-    description: direktkauf ? page?.seo.description || BESCHREIBUNG : BESCHREIBUNG_ANFRAGE,
+    description: beschreibungFuer(direktkauf, zylinder?.zeigt ?? false, page?.seo.description),
     ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
     ...(indexierbar ? {} : { robots: { index: false, follow: true } }),
   };
@@ -99,8 +116,11 @@ export default async function ArtikelPage() {
 
   // Nur die Felder, die die Karten brauchen, gehen an den Browser.
   const liste: ListenArtikel[] = articles.map(zuListenArtikel);
-  // Leerzustand ohne Sackgasse: sofort bestellbare Zylinder (Plan „Direkt kaufen“ 12/2026).
-  const kaufDaten = articles.length === 0 ? await ladeKaufdaten() : null;
+  // Zylinder gehören zu Schließtechnik und Zubehör (A-120): Die bestellbaren Zylinderwege der ersten Artikel-Kategorie
+  // stehen hier, mit und ohne Artikel, gebunden an ihre Kennung (Zutritt bekommt keine); ABUS Magtec ohne Freigabe nur
+  // unter „Bald bestellbar“. Fällt ohne bestellbaren Weg oder bei einem Ladefehler von selbst weg (R4).
+  const zylinder = await ladeKategorieKauf(erste?.id);
+  const zylinderKauf = zylinder?.zeigt ?? false;
   const anfragePfad = artikelAnfragePfad(erste?.name ?? 'Schließtechnik und Zubehör');
 
   const extraLinks: NavLink[] = (page?.seo.internalLinks ?? []).filter(
@@ -120,18 +140,31 @@ export default async function ArtikelPage() {
         data={pageGraphSchema({
           path: `/${ROUTE}`,
           name: titel,
-          description: direktkauf ? page?.seo.description || BESCHREIBUNG : BESCHREIBUNG_ANFRAGE,
+          description: beschreibungFuer(direktkauf, zylinderKauf, page?.seo.description),
           crumbs,
         })}
       />
 
       <PageHeader
-        eyebrow={direktkauf ? PROCESS_LABELS.direktkauf.label : 'Auf Anfrage'}
+        eyebrow={direktkauf || zylinderKauf ? PROCESS_LABELS.direktkauf.label : 'Auf Anfrage'}
         title={titel}
-        lead={direktkauf ? page?.subline || LEAD : LEAD_OHNE_ARTIKEL}
+        lead={direktkauf ? page?.subline || LEAD : zylinderKauf ? LEAD_ZYLINDER : LEAD_OHNE_ARTIKEL}
         crumbs={crumbs}
         funktion={<KontaktKarte settings={settings} />}
       />
+
+      {/* Ohne Artikel stehen die sofort bestellbaren Zylinder vor dem Anfragekasten (A-120): erst, was geht. */}
+      {articles.length === 0 && zylinder && (
+        <ZylinderKaufAbschnitt
+          daten={zylinder.daten}
+          id="sofort"
+          titel="Sofort bestellbar"
+          wege={zylinder.kauf.wege}
+          lead={zylinder.kauf.lead}
+          ziehschutz={zylinder.kauf.ziehschutz}
+          breite="shop"
+        />
+      )}
 
       <Section tight breite="shop" labelledBy="artikel-titel">
         {articles.length > 0 ? (
@@ -160,24 +193,27 @@ export default async function ArtikelPage() {
             <ArtikelListe articles={liste} hinweis={beispielHinweis} className="mt-6" />
           </>
         ) : (
-          <>
-            <ArtikelLeer anfrage={anfragePfad} titelId="artikel-titel" />
-            {/* Keine Sackgasse (Plan „Direkt kaufen“ 12/2026): Zylinder aus demselben Themenfeld sind sofort bestellbar.
-                Fällt mit echten Artikeln von selbst weg (R4). */}
-            {kaufDaten && (
-            <ZylinderKaufAbschnitt
-              daten={kaufDaten}
-              als="block"
-              id="sofort"
-              titel="Sofort bestellbar"
-              wege={['bks-einzel', 'bks-sperr', 'gz']}
-              lead="Zylinder nach Maß bestellen Sie direkt: Bauform und Maße wählen, dann in den Warenkorb."
-              className="max-w-[797px]"
-            />
-            )}
-          </>
+          // Mit bestellbaren Zylindern darüber ist die Lage nicht „keine Artikel“, sondern „Weiteres fragen Sie an“ (A-120).
+          <ArtikelLeer
+            anfrage={anfragePfad}
+            titelId="artikel-titel"
+            titel={zylinderKauf && zylinder ? zylinder.kauf.leerTitel : undefined}
+          />
         )}
       </Section>
+
+      {/* Mit Artikeln stehen die Zylinder nach der Liste, unter demselben Sprungziel (A-120). */}
+      {articles.length > 0 && zylinder && (
+        <ZylinderKaufAbschnitt
+          daten={zylinder.daten}
+          id="sofort"
+          titel="Zylinder nach Maß"
+          wege={zylinder.kauf.wege}
+          lead={zylinder.kauf.lead}
+          ziehschutz={zylinder.kauf.ziehschutz}
+          breite="shop"
+        />
+      )}
 
       <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading

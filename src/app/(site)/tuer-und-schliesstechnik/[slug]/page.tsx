@@ -11,7 +11,7 @@ import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
-import { ZylinderKaufAbschnitt, kaufkarten, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, zeigtKaufabschnitt, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -25,7 +25,8 @@ const AREA_LABEL = 'Tür- und Schließtechnik';
  * dem Backend kommen. Seiten ohne Eintrag bleiben ohne Kaufkarte (R3).
  */
 const KAUFWEGE: Partial<Record<string, readonly Zylinderkaufweg[]>> = {
-  'profilzylinder-und-spezialzylinder': ['bks-einzel', 'bks-sperr', 'gz'],
+  // Spezialzylinder mit Not- und Gefahrenfunktion und die Schließanlage nach Plan sind Zylinder dieser Seite (A-120).
+  'profilzylinder-und-spezialzylinder': ['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion', 'schliessplan'],
   'reparatur-und-austausch': ['bks-einzel', 'gz'],
   schutzbeschlaege: ['gz'],
   einsteckschloesser: ['bks-einzel'],
@@ -112,7 +113,7 @@ export default async function ServiceDetailPage(props: PageProps) {
 
   // Flächen wechseln: Umfang weiß, danach abwechselnd in der Folge, in der die Abschnitte wirklich erscheinen
   // (Kaufen, Artikel, Weitere, Passende Seiten; A-118).
-  const zeigtKauf = !!(kaufwege && kaufDaten?.zeigen && kaufkarten(kaufwege, kaufDaten).length > 0);
+  const zeigtKauf = !!(kaufwege && kaufDaten && zeigtKaufabschnitt(kaufwege, kaufDaten, { ziehschutz: page.slug === 'schutzbeschlaege' }));
   const [toneKauf, toneArtikel, toneWeitere, toneLinks] = wechselndeFlaechen([zeigtKauf, !!artikelTreffer, others.length > 0, true]);
 
   return (

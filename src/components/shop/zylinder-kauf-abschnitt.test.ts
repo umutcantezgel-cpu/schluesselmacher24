@@ -2,13 +2,29 @@ import { describe, expect, it } from 'vitest';
 
 import { defaults } from '@/lib/data/defaults';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
+import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
+import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
+import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
 
-import { GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD, kaufkarten, menueKaufwege } from './zylinder-kauf-abschnitt';
+import {
+  ARTIKEL_KAUFWEGE,
+  GZ_KONFIGURATOR_PFAD,
+  KAUFWEGE_JE_KATEGORIE,
+  SCHLIESSPLAN_PFAD,
+  kaufkarten,
+  ladeKategorieKauf,
+  menueKaufwege,
+  zeigtKaufabschnitt,
+  zeigtKategorieKauf,
+} from './zylinder-kauf-abschnitt';
 
 /* Kaufabschnitt für Zylinder (Plan „Direkt kaufen“ 12/2026). Daten aus den Vorgaben, erfundene Abweichungen (G4). */
 
 const bks = defaults.bksPz88();
 const katalog = defaults.cylinderCatalog();
+const magtec = defaults.abusMagtec();
+/** Erfundene Freigabe, nur im Test: Die Daten bleiben `preiseBestaetigt: false` (G9). */
+const magtecFrei = { ...magtec, preiseBestaetigt: true };
 
 describe('kaufkarten', () => {
   it('liefert die gewünschten Wege in der übergebenen Reihenfolge mit Zielen aus den Daten', () => {
@@ -73,9 +89,92 @@ describe('kaufkarten', () => {
   it('doppelte Wege ergeben nur eine Karte', () => {
     expect(kaufkarten(['gz', 'gz'], { bks, katalog })).toHaveLength(1);
   });
+
+  it('BKS, Konfigurator und Schließplan sind bestellbar, ohne Satz statt Preis', () => {
+    const karten = kaufkarten(ARTIKEL_KAUFWEGE, { bks, katalog });
+    expect(karten.map((k) => k.weg)).toEqual(['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion', 'schliessplan']);
+    expect(karten.every((k) => k.bestellbar && k.hinweis === undefined)).toBe(true);
+  });
+});
+
+/* ABUS Magtec.1500 (A-120): ohne Freigabe ehrlich ohne Betrag, mit Freigabe eine Kaufkarte, ohne Codeänderung. */
+describe('kaufkarten: ABUS Magtec', () => {
+  it('ohne Daten keine Karte (Seite lädt Magtec nicht)', () => {
+    expect(kaufkarten(['magtec-einzel', 'magtec-gleich'], { bks, katalog })).toEqual([]);
+  });
+
+  it('ohne Freigabe: kein Betrag, nicht bestellbar, der Satz der Inhaberin und der Weg in den Konfigurator', () => {
+    expect(magtec.preiseBestaetigt).toBe(false);
+    const [einzel, gleich] = kaufkarten(['magtec-einzel', 'magtec-gleich'], { bks, katalog, magtec });
+    expect(einzel).toMatchObject({
+      weg: 'magtec-einzel',
+      titel: MAGTEC_POSITION.einzel.label,
+      href: MAGTEC_POSITION.einzel.konfigurator,
+      text: MAGTEC_POSITION.einzel.kurz,
+      ab: null,
+      bestellbar: false,
+      hinweis: `${PREISE_IN_ABSTIMMUNG}.`,
+      handlung: 'Zusammenstellen und anfragen',
+    });
+    expect(gleich).toMatchObject({ titel: MAGTEC_POSITION.sperr.label, href: MAGTEC_POSITION.sperr.konfigurator, ab: null, bestellbar: false });
+    for (const k of [einzel, gleich]) expect(k.href).not.toContain('warenkorb');
+  });
+
+  it('mit Freigabe: Ab-Preis aus den Regeln, bestellbar, ohne Satz', () => {
+    const [einzel, gleich] = kaufkarten(['magtec-einzel', 'magtec-gleich'], { bks, katalog, magtec: magtecFrei });
+    const ab = abPreisJeSystem(magtecFrei);
+    expect(ab).not.toBeNull();
+    for (const k of [einzel, gleich]) {
+      expect(k.ab).toBe(ab);
+      expect(k.bestellbar).toBe(true);
+      expect(k.hinweis).toBeUndefined();
+      expect(k.handlung).toBe('Zusammenstellen');
+    }
+  });
+
+  it('mit Freigabe, aber ohne Ausführungen: keine Karte statt eines Preises aus dem Nichts', () => {
+    expect(kaufkarten(['magtec-einzel'], { bks, katalog, magtec: { ...magtecFrei, ausfuehrungen: [] } })).toEqual([]);
+  });
+});
+
+describe('zeigtKaufabschnitt', () => {
+  it('nur mit sichtbarer Zylinder-Kategorie und mindestens einer bestellbaren Karte', () => {
+    expect(zeigtKaufabschnitt(ARTIKEL_KAUFWEGE, { zeigen: true, bks, katalog, magtec })).toBe(true);
+    expect(zeigtKaufabschnitt(ARTIKEL_KAUFWEGE, { zeigen: false, bks, katalog, magtec })).toBe(false);
+    // ABUS Magtec ohne Freigabe allein trägt keinen Abschnitt (R4).
+    expect(zeigtKaufabschnitt(['magtec-einzel', 'magtec-gleich'], { zeigen: true, bks, katalog, magtec })).toBe(false);
+    expect(zeigtKaufabschnitt(['magtec-einzel'], { zeigen: true, bks, katalog, magtec: magtecFrei })).toBe(true);
+    const ohneForm = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };
+    expect(zeigtKaufabschnitt(['gz', 'schliessplan'], { zeigen: true, bks, katalog: ohneForm })).toBe(false);
+  });
 });
 
 /* Kaufwege im Menü (A-119, V-01): dieselben Bedingungen wie die Kaufkarten, dazu die sichtbare Zylinder-Kategorie. */
+describe('Zylinder je Artikel-Kategorie (A-120)', () => {
+  const daten = { zeigen: true, bks, katalog, magtec };
+
+  it('eine Zuordnung nach Kennung für /artikel, /shop, Menü und Kategorieseiten', () => {
+    expect(Object.keys(KAUFWEGE_JE_KATEGORIE).sort()).toEqual(['schliesstechnik-und-zubehoer', 'sicherheitsbeschlaege']);
+    expect(KAUFWEGE_JE_KATEGORIE['schliesstechnik-und-zubehoer']?.wege).toBe(ARTIKEL_KAUFWEGE);
+    // Zum Beschlag nur der Konfigurator mit wählbarem Schutz: BKS PZ 88 und ABUS Magtec nennen keinen (R4).
+    expect(KAUFWEGE_JE_KATEGORIE.sicherheitsbeschlaege).toMatchObject({ wege: ['gz'], ziehschutz: true });
+  });
+
+  it('zeigt nur für zugeordnete Kategorien und nur mit bestellbarer Karte', () => {
+    expect(zeigtKategorieKauf('schliesstechnik-und-zubehoer', daten)).toBe(true);
+    expect(zeigtKategorieKauf('sicherheitsbeschlaege', daten)).toBe(true);
+    for (const id of [undefined, 'panikschloesser', 'tuergarnituren', 'elektronische-zutrittsloesungen']) {
+      expect(zeigtKategorieKauf(id, daten), String(id)).toBe(false);
+    }
+    expect(zeigtKategorieKauf('schliesstechnik-und-zubehoer', { ...daten, zeigen: false })).toBe(false);
+  });
+
+  it('lädt für Kategorien ohne Zuordnung nichts', async () => {
+    await expect(ladeKategorieKauf(undefined)).resolves.toBeNull();
+    await expect(ladeKategorieKauf('panikschloesser')).resolves.toBeNull();
+  });
+});
+
 describe('menueKaufwege', () => {
   it('zeigt BKS PZ 88 und den Schließplan, wenn ihre Karten erscheinen', () => {
     expect(menueKaufwege({ zeigen: true, bks, katalog })).toEqual({ bks: true, schliessplan: true });

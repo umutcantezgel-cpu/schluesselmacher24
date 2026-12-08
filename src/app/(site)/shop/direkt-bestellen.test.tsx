@@ -6,9 +6,10 @@ import { defaults } from '@/lib/data/defaults';
 import { formatCents } from '@/lib/format';
 import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
 
-import { SCHLIESSPLAN_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
+import { GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
+import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 
-import { TEILELISTE_PFAD, abPreisJeSystem } from './kategorie-weg';
+import { HINWEIS_ZYLINDER, TEILELISTE_PFAD, abPreisJeSystem } from './kategorie-weg';
 
 /*
  * Shop „Direkt bestellen“ (A-110, Plan E1-11): Kaufwege als Kacheln, Anfrage als Liste, Band „Sofort lieferbar“
@@ -55,6 +56,8 @@ vi.mock('@/lib/data', async () => {
     getSettings: async () => d.settings(),
     getBksPz88: async () => d.bksPz88(),
     getAbusMagtec: async () => d.abusMagtec(),
+    // Fotos der Zylinderkarten (A-120): ohne Eintrag die Symbolbilder.
+    getBildstellen: async () => ({}),
   };
 });
 
@@ -274,3 +277,47 @@ describe('Shop „Direkt bestellen“ (A-110)', () => {
     expect(html).toContain('Alle Artikel (10)');
   });
 });
+
+/* Zylinder als einzelne Produkte (A-120): Band „Sofort bestellbar“ und der ehrliche Weg von „Schließtechnik und Zubehör“. */
+describe('Shop: Zylinder sofort bestellbar (A-120)', () => {
+  it('das Band zeigt jeden bestellbaren Zylinderweg mit eigenem Ab-Preis, Pflichtzusatz und Weg in den Konfigurator', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    const band = abschnitt(html, '<section id="zylinder"', '</section>');
+    expect(band).toContain('Sofort bestellbar');
+    for (const ziel of [PZ88_POSITION.einzel.konfigurator, PZ88_POSITION.sperr.konfigurator, GZ_KONFIGURATOR_PFAD]) {
+      expect(band, ziel).toContain(`href="${ziel}"`);
+    }
+    const preise = [...band.replace(/\s+/g, ' ').matchAll(/ab (\d+,\d{2}) €/g)].map((m) => m[1]);
+    expect(preise).toEqual(['19,90', '19,90', '34,90', '29,00', '51,00']);
+    expect(band.split('Alle Preise inkl.').length - 1).toBe(preise.length);
+    // Schließplan und ABUS Magtec haben ihre Kachel in „Direkt bestellen“: nicht noch einmal im Band.
+    expect(band).not.toContain(SCHLIESSPLAN_PFAD);
+    expect(band).not.toContain('ABUS');
+    expect(band).not.toContain('Bald bestellbar');
+    // Das Band steht nach den Kacheln und vor der Anfrage.
+    expect(html.indexOf('id="direkt-titel"')).toBeLessThan(html.indexOf('<section id="zylinder"'));
+    expect(html.indexOf('<section id="zylinder"')).toBeLessThan(html.indexOf('id="anfrage-titel"'));
+  });
+
+  it('ohne sichtbare Konfigurator-Kategorie kein Band und der Anfrageweg wie bisher', async () => {
+    daten.ohneZylinder = true;
+    const html = renderToStaticMarkup(await Seite());
+    expect(html).not.toContain('id="zylinder"');
+    const zeile = abschnitt(html, 'id="schliesstechnik-und-zubehoer"', '</li>');
+    expect(zeile).toContain('Individuelle Anfrage');
+    expect(zeile).toContain('Direkt bestellen können Sie hier derzeit nicht.');
+  });
+
+  it('„Schließtechnik und Zubehör“ ohne Artikel führt zu den Zylindern auf /artikel und sagt, was eine Anfrage bleibt', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    const zeile = abschnitt(html, 'id="schliesstechnik-und-zubehoer"', '</li>');
+    expect(zeile).toContain('href="/artikel#sofort"');
+    expect(zeile).toContain('Zu den Zylindern');
+    expect(zeile).toContain(HINWEIS_ZYLINDER);
+    expect(zeile).not.toContain('Direkt bestellen können Sie hier derzeit nicht.');
+    // Elektronische Zutrittslösungen bleiben eine Anfrage (keine Zylinder, A-119 V-13).
+    const zutritt = abschnitt(html, 'id="elektronische-zutrittsloesungen"', '</li>');
+    expect(zutritt).toContain('Direkt bestellen können Sie hier derzeit nicht.');
+  });
+});
+

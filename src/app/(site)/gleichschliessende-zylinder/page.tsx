@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getBildstellen, getBksPz88, getCodeLines, getCollection, getHersteller, getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { getAbusMagtec, getBildstellen, getBksPz88, getCodeLines, getCollection, getHersteller, getPageContent, getRubrik, getSettings } from '@/lib/data';
 import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { istBestellbar } from '@/lib/data/shop';
@@ -30,6 +30,7 @@ import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Pz88Wege } from '@/components/bks-pz88/wege';
 import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { MagtecWege } from '@/components/abus-magtec/wege';
+import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
@@ -87,7 +88,7 @@ export default async function CylinderOverviewPage() {
   const extras = catalog.extras.filter((extra) => extra.active);
   const faq = page?.faq.length ? page.faq : GLEICHSCHLIESSUNG_FAQ;
   // Ab-Preis an den BKS-Wegen aus der Preisliste (Plan „Direkt kaufen“ 12/2026); ohne Freigabe kein Betrag.
-  const bks = await getBksPz88();
+  const [bks, magtec] = await Promise.all([getBksPz88(), getAbusMagtec()]);
   const bksAb = abPreisJeSystem(bks);
   // Schließplan in der Spalte „Gleichschließung“ (A-119, V-04): nur unter denselben Bedingungen wie seine Kaufkarte.
   const [plan] = kaufkarten(['schliessplan'], { bks, katalog: catalog });
@@ -215,6 +216,12 @@ export default async function CylinderOverviewPage() {
             title="ABUS Magtec.1500: eigener mechanischer Bereich"
             lead="Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel, nach Ihren Maßen: als Einzelschließung oder als gleichschließende Gruppe. Keine elektronische Schließanlage."
           />
+          {/* Wie auf /abus-magtec und im Shop: Solange der Inhaber die Preise nicht bestätigt hat, steht es hier (A-120, R9). */}
+          {!preiseBestaetigt(magtec) && (
+            <p role="note" className="mt-4 text-small font-semibold text-foreground">
+              {PREISE_IN_ABSTIMMUNG}.
+            </p>
+          )}
           <MagtecWege className="mt-8" />
           <Link
             href="/abus-magtec"

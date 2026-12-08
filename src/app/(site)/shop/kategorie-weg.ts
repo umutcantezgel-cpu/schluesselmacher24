@@ -37,6 +37,26 @@ export function istTeileliste(ziel: string): boolean {
   return ziel.split(/[?#]/)[0] === TEILELISTE_PFAD;
 }
 
+/**
+ * Hinweis der ersten Artikel-Kategorie ohne Artikel, solange ihre Liste sofort bestellbare Zylinder zeigt (A-120):
+ * statt „Direkt bestellen können Sie hier derzeit nicht“ der Satz, der stimmt. Kein Versprechen über die Zylinder hinaus.
+ */
+export const HINWEIS_ZYLINDER = 'Zylinder nach Maß bestellen Sie direkt, weiteres Zubehör fragen Sie bei uns an.';
+
+/**
+ * Satz über einer Kategorie ohne Artikel (A-120). Stehen dort sofort bestellbare Zylinder, gilt der Satz, der sie
+ * nennt (`zylinderHinweis`): Der Standardsatz „Direkt bestellen können Sie hier derzeit nicht“ würde den Karten
+ * widersprechen, auch wenn die Inhaberin ihn wörtlich übernommen hat. Ein davon abweichender eigener Satz geht vor.
+ */
+export function hinweisOhneArtikel(eigen: string | undefined, zylinderHinweis?: string): string {
+  const text = eigen?.trim();
+  if (zylinderHinweis && (!text || text === HINWEIS_PRODUKTE_FOLGEN)) return zylinderHinweis;
+  return text || HINWEIS_PRODUKTE_FOLGEN;
+}
+
+/** Sprungziel der Zylinderkarten auf der Artikelliste (`id="sofort"`, A-120). */
+export const ARTIKEL_ZYLINDER_PFAD = `${ARTIKEL_PFAD}#sofort`;
+
 export interface KategorieWeg {
   href: string;
   label: string;
@@ -54,7 +74,9 @@ function istLeistungsAnfrage(ziel: string): boolean {
  * - Codeprodukte: mit Produkten die Produktliste, sonst „Code anfragen“.
  * - Artikel: mit Produkten die Artikelliste, sonst „Individuelle Anfrage“ mit dem Kategorienamen (Begriff der Inhaberin, Briefing 28.11.2026). Eine weitere
  *   Artikel-Kategorie (nicht die erste, `ersteArtikel` falsch), deren Ziel leer ist oder auf `/artikel` zeigt,
- *   führt auf ihre eigene Liste unter `/artikel/kategorie/…` (FA-10-11).
+ *   führt auf ihre eigene Liste unter `/artikel/kategorie/…` (FA-10-11). Zeigt die Liste der ersten Artikel-Kategorie
+ *   sofort bestellbare Zylinder (`optionen.zylinder`, A-120), führt sie ohne Artikel dorthin statt in die Anfrage;
+ *   die Anfrage bleibt auf der Liste erreichbar. Das weicht bewusst von FA-SHOP-01B Punkt 1 ab (keine Sackgasse).
  * - Konfigurator: immer der Konfigurator.
  * - Anfrage: das gepflegte Ziel; führt es in die Anfrage zu einer Leistung, übernimmt sie den
  *   Kategorienamen.
@@ -63,6 +85,8 @@ export function kategorieWeg(
   kategorie: Pick<ShopKategorie, 'id' | 'name' | 'art' | 'ziel' | 'hinweis'> & Partial<Pick<ShopKategorie, 'slug'>>,
   anzahl: number,
   ersteArtikel = true,
+  /** `zylinder`: Die Liste der ersten Artikel-Kategorie zeigt sofort bestellbare Zylinder (`zeigtKaufabschnitt`). */
+  optionen: { zylinder?: boolean } = {},
 ): KategorieWeg {
   const hinweis = anzahl > 0 ? undefined : kategorie.hinweis?.trim() || HINWEIS_PRODUKTE_FOLGEN;
   switch (kategorie.art) {
@@ -71,9 +95,12 @@ export function kategorieWeg(
         ? { href: kategorie.ziel, label: 'Zu den Produkten' }
         : { href: CODE_ANFRAGE_PFAD, label: 'Code anfragen', hinweis };
     case 'artikel':
-      return anzahl > 0
-        ? { href: artikelZiel(kategorie, ersteArtikel), label: 'Zu den Artikeln' }
-        : { href: artikelAnfragePfad(kategorie.name), label: 'Individuelle Anfrage', hinweis };
+      if (anzahl > 0) return { href: artikelZiel(kategorie, ersteArtikel), label: 'Zu den Artikeln' };
+      // Ein eigener Hinweis der Inhaberin geht vor; sonst der Satz, der die Zylinder nennt.
+      if (ersteArtikel && optionen.zylinder) {
+        return { href: ARTIKEL_ZYLINDER_PFAD, label: 'Zu den Zylindern', hinweis: hinweisOhneArtikel(kategorie.hinweis, HINWEIS_ZYLINDER) };
+      }
+      return { href: artikelAnfragePfad(kategorie.name), label: 'Individuelle Anfrage', hinweis };
     case 'konfigurator':
       return { href: kategorie.ziel, label: 'Zum Konfigurator' };
     default: {

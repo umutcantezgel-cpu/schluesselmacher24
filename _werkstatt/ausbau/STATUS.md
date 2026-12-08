@@ -1,4 +1,4 @@
-STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG23 (A-117, A-118): Scrollen ohne Rücksprung, Direktkauf, Payload 3.94.2 · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
+STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG25 (A-120): Shop, alles Bestellbare kaufbar, Artikelliste in einem Schritt · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
 
 # STATUS
 
@@ -247,3 +247,11 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Prüfung: tsc, ESLint, Unit 7226, DB 234, Build; Browser 390 und 1440 px auf 24 Seiten ohne Befund
   - Offen: Pflichtläufe P-02/P-06 mit Datenbank, Codepunkte der Runde-5-Bilder nach dem Einlesen, Inhaberfragen aus A-118/A-119
   - Nächster Schritt: Freigabe des Nutzers für den Fast-Forward auf main (Livegang 24), danach öffentlich prüfen
+- 2026-12-08 20:40 · Sitzung lucid-maxwell · Livegang 24 öffentlich geprüft; Shop: alles Bestellbare kaufbar, Artikelliste in einem Schritt (A-120), Livegang 25
+  - Fertig:
+    - Livegang 24 (f39cb8f7) live und öffentlich geprüft: Finder, Kraftrad-Finder, Vorbelegung, Gehäuse, Menü „Direkt bestellen“, Seitensuche mit Fahrzeugen
+    - /artikel mit sechs bestellbaren Zylinderwegen und ABUS Magtec „Bald bestellbar“; /shop, Menü, Kategorieseiten, /schliessanlagen, Tür- und Schließtechnik nach einer Zuordnung
+    - Artikelliste des Inhabers: Vorlage ARTIKEL-vorlage.csv, scripts/artikel-import.mjs (Entwurf, --oeffentlich nach Freigabe), Anleitung shop-pflegen Abschnitt 11
+    - Prüfung: tsc, ESLint, Unit 7291, DB 234, Build; Browser 390 und 1440 px auf 9 Seiten ohne Befund
+  - Offen: echter Verkauf erst mit Datenbank, Stripe, Resend (Nutzer); Artikelliste, Codelinien-Export, ABUS- und GZ-Preise (Inhaber)
+  - Nächster Schritt: Fast-Forward auf main (dauerhafte Anweisung „bitte immer alles live stellen“), danach öffentlich prüfen

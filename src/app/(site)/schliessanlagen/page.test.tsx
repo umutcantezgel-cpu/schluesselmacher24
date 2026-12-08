@@ -16,7 +16,7 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { texte: Erklaertexte | null; fotos: Bildstellenfotos } = { texte: null, fotos: {} };
+const zustand: { texte: Erklaertexte | null; fotos: Bildstellenfotos; magtecFrei: boolean } = { texte: null, fotos: {}, magtecFrei: false };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
@@ -31,6 +31,8 @@ vi.mock('@/lib/data', async () => {
     // Kaufabschnitt „Direkt bestellen“ (A-118): Kategorien, BKS PZ 88 und Zylinderkatalog aus den Vorgaben.
     getShopKategorien: async () => (await import('@/lib/data/shop')).sichtbareKategorien(defaults.kategorien()),
     getBksPz88: async () => defaults.bksPz88(),
+    // Gleichschließende Gruppe von ABUS Magtec (A-120); die Freigabe der Preise schaltet nur der Test um (G9).
+    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), ...(zustand.magtecFrei ? { preiseBestaetigt: true } : {}) }),
     getCollection: async (name: string) => (name === 'cylinderCatalog' ? defaults.cylinderCatalog() : []),
   };
 });
@@ -46,6 +48,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, 
 beforeEach(() => {
   zustand.texte = null;
   zustand.fotos = {};
+  zustand.magtecFrei = false;
 });
 
 describe('/schliessanlagen: Erklärtexte aus der Datenschicht', () => {
@@ -104,5 +107,37 @@ describe('/schliessanlagen: Fotos aus dem Global „Bildstellen“ (FA-INHALT-04
     // Das Kopffoto liegt im dunklen Kopf der Themenwelt vor der H1.
     expect(html.indexOf('Erfundenes Testbild Kopf')).toBeLessThan(html.indexOf('<h1'));
     expect(html.slice(0, html.indexOf('Erfundenes Testbild Kopf'))).toContain('flaeche-dunkel');
+  });
+});
+
+describe('/schliessanlagen: Direkt bestellen mit ABUS Magtec (A-120)', () => {
+  const kaufen = (html: string) => {
+    const start = html.indexOf('<section id="kaufen"');
+    expect(start).toBeGreaterThan(-1);
+    return html.slice(start, html.indexOf('</section>', start));
+  };
+
+  it('die gleichschließende Gruppe von ABUS Magtec steht ohne Freigabe unter „Bald bestellbar“, ohne Betrag', async () => {
+    const teil = kaufen(renderToStaticMarkup(await Seite()));
+    const start = teil.indexOf('data-bald-bestellbar');
+    expect(start).toBeGreaterThan(-1);
+    const bald = teil.slice(start);
+    expect(bald).toContain('ABUS Magtec.1500 gleichschließend');
+    expect(bald).toContain('href="/abus-magtec/gleichschliessend"');
+    expect(bald).toContain('Preise in Abstimmung, Bestellung bald möglich.');
+    expect(bald).not.toMatch(/\d,\d{2}/);
+    // Die Einzelschließung passt nicht zur Anlage mit einem Schlüssel für mehrere Türen.
+    expect(teil).not.toContain('ABUS Magtec.1500 Einzelschließung');
+    // Die bestellbaren Wege stehen davor.
+    expect(teil.slice(0, start)).toContain('BKS PZ 88 Sperrschließung');
+  });
+
+  it('mit Freigabe der Inhaberin wird daraus eine Kaufkarte mit Ab-Preis und Pflichtzusatz', async () => {
+    zustand.magtecFrei = true;
+    const teil = kaufen(renderToStaticMarkup(await Seite()));
+    expect(teil).not.toContain('data-bald-bestellbar');
+    const karte = teil.slice(teil.indexOf('ABUS Magtec.1500 gleichschließend'));
+    expect(karte.slice(0, karte.indexOf('</article>'))).toMatch(/ab \d+,\d{2}/);
+    expect(karte.slice(0, karte.indexOf('</article>'))).toContain('Alle Preise inkl.');
   });
 });

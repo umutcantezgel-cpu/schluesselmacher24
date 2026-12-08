@@ -58,6 +58,16 @@ describe('/tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder: Artikel 
     expect(html.indexOf('id="kaufen"')).toBeLessThan(start);
   });
 
+  it('zeigt auch die Zylinder mit Gefahrenfunktion und den Schließplan zum Bestellen (A-120)', async () => {
+    const html = await seite();
+    const start = html.indexOf('id="kaufen"');
+    expect(start).toBeGreaterThan(-1);
+    const teil = html.slice(start, html.indexOf('</section>', start));
+    expect(teil).toContain('mit Gefahrenfunktion');
+    expect(teil).toContain('Gleichschließende Zylinder mit Gefahrenfunktion');
+    expect(teil).toContain('Schließplan selbst anlegen');
+  });
+
   it('ohne veröffentlichten Artikel kein Abschnitt', async () => {
     zustand.mitArtikel = false;
     const html = await seite();

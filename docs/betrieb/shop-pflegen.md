@@ -151,6 +151,8 @@ Viele Codeprodukte auf einmal, etwa die bestehenden Angebote, kommen über eine 
 5. `npm run seed` legt die neuen Angebote in der Datenbank als **Entwurf** an. Vorhandene Einträge bleiben unberührt.
 6. Danach jedes neue Produkt im Backend öffnen: Produktbild hochladen, Texte prüfen, **Veröffentlichen**. Erst dann steht es im Shop.
 
+Nur wenn der Inhaber die Angebote mit Preisen freigegeben hat: `node scripts/sortiment-import.mjs --oeffentlich`. Dann stehen die Angebote sichtbar in `content/code-lines.json` (`"active": true`). Ohne Datenbank sind sie nach dem nächsten Deploy im Shop, der Seed legt sie veröffentlicht an. Ein schon veröffentlichtes Angebot ändert das Skript nur mit diesem Schalter; ohne ihn bricht es ab, statt das Angebot still von der Seite zu nehmen.
+
 Nur eigene Angaben und Fotos verwenden. Keine Texte oder Bilder aus Angeboten anderer übernehmen.
 
 ## 9. Standardartikel mit Varianten anlegen
@@ -214,3 +216,47 @@ Für Entwickler: Ohne Datenbank liest die Seite Standardartikel aus `content/sta
 - Ohne veröffentlichte Artikel erscheinen die Unterkategorien in keiner Liste und nicht in der Sitemap. Die Hauptkategorie steht auf `/shop` mit dem Hinweis und **Individuelle Anfrage**, bis es Artikel gibt.
 - Sobald Artikel der Kategorie **Elektronische Zutrittslösungen** veröffentlicht sind, zeigt die Seite `/elektronische-zutrittsloesungen` den Abschnitt **Produkte mit Preisen** mit bis zu sechs Artikeln und dem Weg zur ganzen Liste. Ganze Projekte bleiben eine Anfrage über **Bedarf erfassen**, ohne Gesamtpreis.
 - Auf `/shop` stehen bei den gleichschließenden Zylindern die zwei Wege für BKS PZ 88 als eigene Einstiege. Laden Sie bei einer Hauptkategorie unter **Bild der Kategorie** ein Foto hoch, erscheint es dort über dem Namen.
+
+## 11. Artikelliste schicken
+
+Dieser Abschnitt ist für den Inhaber. So kommen Ihre Artikel mit Preis in den Shop, etwa Panikschlösser, Türgarnituren, Sicherheitsbeschläge oder Zutrittslösungen. Solange die Seite ohne Datenbank läuft, gibt es kein Backend. Dann kommen Artikel nur über diese Liste in den Shop.
+
+### Vorlage ausfüllen
+
+Öffnen Sie `_werkstatt/ausbau/erhebung/boegen/ARTIKEL-vorlage.csv` in Excel, Numbers oder LibreOffice. Die zwei Zeilen mit „Beispiel“ sind nur Muster und werden nie übernommen. Übergangen wird eine Zeile nur, wenn **name** und **hersteller** beide mit „Beispiel“ beginnen. Überschreiben Sie eine Musterzeile, ersetzen Sie bitte alle Beispielangaben (auch **quelle**, **gruppe** und den Satz „Beispielzeile, wird nicht übernommen“). Sonst hält die Prüfung an und nennt die Zeile, statt sie still wegzulassen. Tragen Sie je Artikel eine Zeile ein:
+
+- **name**: So heißt der Artikel im Shop, etwa „Panikschloss 2100“.
+- **preis**: Endpreis je Stück in Euro mit Komma, mit Umsatzsteuer, etwa `129,00`. Ohne Euro-Zeichen.
+- **kategorie**: „Schließtechnik und Zubehör“, „Panikschlösser“, „Türgarnituren“, „Sicherheitsbeschläge“ oder „Elektronische Zutrittslösungen“.
+- **hersteller**: genau wie in der Herstellerliste, heute BKS, ABUS oder BURG-WÄCHTER. Fehlt ein Hersteller dort, meldet die Prüfung ihn, und er wird zuerst angelegt.
+- **beschreibung**: zwei, drei Sätze in eigenen Worten: was der Artikel ist und wofür er passt. Keine Texte von anderen Seiten.
+- **versandklasse**: `zubehoer` für kleine Teile, die auch als verfolgbarer Brief gehen, oder `zylinder`, wenn der Artikel nur als Paket geht.
+- **bild_datei**: Dateiname des Fotos, etwa `panikschloss-2100.jpg`. Schicken Sie das Foto mit. Nur eigene Fotos oder Fotos, die Sie vom Hersteller verwenden dürfen.
+
+Freiwillig, sonst leer lassen:
+
+- **staffel**: Mengenpreise, etwa `3:119,00|5:115,00`. Das heißt: ab 3 Stück 119,00 Euro je Stück, ab 5 Stück 115,00 Euro.
+- **max_stueck**: höchstens so viele Stück je Bestellung, 1 bis 999. Leer heißt 20.
+- **eigenschaften**: je Angabe `Merkmal: Wert`, mehrere mit `|` getrennt, etwa `Material: Edelstahl|Dornmaß: 65 mm`.
+- **lieferumfang**, **lieferzeit** und **artikelnummer**.
+- **verfuegbarkeit**: leer heißt lieferbar. Mit `auf-anfrage` oder `nicht-lieferbar` steht der Artikel im Shop, kommt aber nicht in den Warenkorb.
+- **Ausführungen mit eigenem Preis**, etwa DIN links und DIN rechts: je Ausführung eine Zeile. In **gruppe** steht bei allen derselbe Name, in **variante** die Ausführung, etwa `Ausführung: DIN links|Oberfläche: Edelstahl matt`, dazu der eigene **preis**. Name, Beschreibung und die übrigen Angaben genügen in der ersten Zeile. Mengenpreise gehen bei Ausführungen nicht. Ist keine Ausführung lieferbar, steht auch der Artikel nicht als lieferbar im Shop.
+- **Produktsicherheit**: **gpsr_hersteller** (Firmenname des Herstellers), **gpsr_anschrift**, **gpsr_email**, **gpsr_website** und **sicherheitshinweise**. Diese Angaben stehen auf der Seite des Artikels unter „Produktsicherheit“.
+- **quelle**: woher die Angaben stammen, etwa „Preisliste vom 10.12.2026“.
+
+Keine Einkaufspreise und keine Kundendaten in die Liste. Eine Spalte, die die Vorlage nicht kennt (etwa „EK“), hält die Übernahme an.
+
+### Schicken
+
+Speichern Sie die Liste als CSV (UTF-8, Semikolon). Eine Excel-Datei geht auch, dann speichert die Betreuung sie als CSV. Schicken Sie Liste und Fotos an die Person, die Ihre Website betreut, per WhatsApp oder E-Mail. Sie legt beides unter `_werkstatt/ausbau/daten/` ab. Dieser Ordner wird nie veröffentlicht.
+
+### Was danach passiert
+
+1. **Prüfen:** `node scripts/artikel-import.mjs --trocken`. Das Skript prüft jede Zeile und rät nichts. Passt etwas nicht, etwa ein Preis ohne Komma, ein unbekannter Hersteller oder eine falsch geschriebene Kategorie, nennt es Zeile und Grund und ändert nichts. Offene Fragen gehen an Sie.
+2. **Entwurf:** `node scripts/artikel-import.mjs` schreibt die Artikel in einen Entwurf (`_werkstatt/ausbau/daten/artikel-entwurf.json`). Auf der Seite ändert sich nichts. Sie bekommen Namen, Preise und Kategorien zum Gegenlesen.
+3. **Freigabe:** Erst wenn Sie Artikel und Preise freigeben, folgt `node scripts/artikel-import.mjs --oeffentlich`. Das schreibt die Artikel in `content/standard-articles.json`. Nach dem nächsten Deploy stehen sie unter `/artikel` und in ihrer Kategorie und lassen sich in den Warenkorb legen. Bestellen kann man, sobald die Kasse eingerichtet ist.
+4. **Ändern:** Schicken Sie die geänderte Liste. Ein Artikel mit gleichem Hersteller und Namen wird ersetzt, etwa mit neuem Preis. Fehlt ein Artikel in der neuen Liste, bleibt er im Shop. Soll er weg, sagen Sie Bescheid oder setzen **verfuegbarkeit** auf `nicht-lieferbar`. Das gilt für den Stand ohne Datenbank (so läuft die Seite heute).
+
+Fotos: Ohne Datenbank zeigt die Karte des Artikels zunächst eine ruhige Fläche ohne Foto. Das Foto kommt mit der Datenbank dazu und wird dann im Backend hochgeladen (Anleitung [Bilder pflegen](bilder-pflegen.md)). Bis dahin liegt es mit der Liste unter `_werkstatt/ausbau/daten/`.
+
+Mit Datenbank: Dann pflegt das Team Artikel im Backend (Abschnitt 9). `npm run seed` übernimmt neue Artikel aus `content/standard-articles.json` einmal als veröffentlicht. Einen schon angelegten Artikel ändert der Seed nicht: Neue Preise oder eine andere Verfügbarkeit trägt das Team dann im Backend ein. Ersetzt das Skript Artikel, weist es darauf hin.

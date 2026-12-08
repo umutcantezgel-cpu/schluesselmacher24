@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { artikelAnfragePfad, artikelKategorieBeschreibung, artikelKategorieTitel, istIndexierbar, sortiereArtikel } from '@/lib/artikel';
 import { getCollection, getKategorien, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
-import { HINWEIS_PRODUKTE_FOLGEN } from '@/lib/data/defaults/kategorien';
+import { hinweisOhneArtikel } from '@/app/(site)/shop/kategorie-weg';
 import {
   ARTIKEL_PFAD,
   artikelDerKategorie,
@@ -25,26 +25,8 @@ import { KontaktKarte } from '@/components/shop/kontakt-karte';
 import { ButtonLink } from '@/components/ui/button';
 
 import { ArtikelLeer, BeispielHinweis, UnterkategorienListe, WeiterLinks, zuListenArtikel } from '../../artikel-ansicht';
-import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKategorieKauf } from '@/components/shop/zylinder-kauf-abschnitt';
 import { ArtikelListe } from '../../artikel-liste';
-
-
-/**
- * Leere Kategorien mit einem passenden, sofort bestellbaren Zylinder (Plan „Direkt kaufen“ 12/2026). Panikschlösser,
- * Türgarnituren und Zutritt bekommen keinen Ersatz: Dazu passt kein bestellbarer Artikel (R4; BKS PZ 88 hat keine
- * Freilauf-Variante).
- */
-const ERSATZ_KAUFWEGE: Partial<Record<string, { wege: readonly Zylinderkaufweg[]; lead: string; ziehschutz?: boolean }>> = {
-  'schliesstechnik-und-zubehoer': {
-    wege: ['bks-einzel', 'bks-sperr', 'gz'],
-    lead: 'Zylinder nach Maß bestellen Sie direkt: Bauform und Maße wählen, dann in den Warenkorb.',
-  },
-  sicherheitsbeschlaege: {
-    wege: ['gz'],
-    lead: 'Den passenden Zylinder zum Beschlag stellen Sie im Konfigurator zusammen.',
-    ziehschutz: true,
-  },
-};
 
 interface ArtikelKategorieProps {
   /** In Next.js 16 sind Routenparameter ein Promise. */
@@ -116,8 +98,10 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
   ];
   const direktkauf = artikel.some(istBestellbar);
   const beispiele = artikel.filter((a) => a.example).length;
-  const ersatz = artikel.length === 0 ? ERSATZ_KAUFWEGE[kategorie.id] : undefined;
-  const kaufDaten = ersatz ? await ladeKaufdaten() : null;
+  // Passende, sofort bestellbare Zylinder je Kategorie (KAUFWEGE_JE_KATEGORIE, A-120); ohne Zuordnung oder bei einem
+  // Ladefehler null, die Liste der Artikel bleibt dann unberührt.
+  const zylinder = await ladeKategorieKauf(kategorie.id);
+  const zylinderKauf = zylinder?.zeigt ?? false;
   const anfrage = artikelAnfragePfad(kategorie.name);
   const beschreibung = kategorie.seo?.description || artikelKategorieBeschreibung(kategorie.name, direktkauf);
   // Übergeordnete Liste für den Rückweg, wenn es eine gibt; sonst die Übersicht des Shops.
@@ -167,27 +151,46 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
             />
           </>
         ) : (
-          /* Noch keine Artikel: der Hinweis der Kategorie als Satz über dem Leerzustand (Dokument 10, Abschnitt 4.3). */
+          /* Noch keine Artikel: der Hinweis der Kategorie als Satz über dem Leerzustand (Dokument 10, Abschnitt 4.3).
+             Stehen passende Zylinder bereit, kommen ihre Karten zuerst; der Kasten darunter nennt dann nur noch den
+             Weg zur Anfrage für alles andere (A-120). */
           <>
             <p role="note" className="mb-6 max-w-[797px] text-lead text-foreground">
-              {kategorie.hinweis?.trim() || HINWEIS_PRODUKTE_FOLGEN}
+              {hinweisOhneArtikel(kategorie.hinweis, zylinderKauf && zylinder ? zylinder.kauf.hinweis : undefined)}
             </p>
-            <ArtikelLeer anfrage={anfrage} titelId="artikel-titel" />
-            {ersatz && kaufDaten && (
+            {zylinder && (
               <ZylinderKaufAbschnitt
-                daten={kaufDaten}
+                daten={zylinder.daten}
                 als="block"
                 id="sofort"
                 titel="Sofort bestellbar"
-                wege={ersatz.wege}
-                lead={ersatz.lead}
-                ziehschutz={ersatz.ziehschutz}
-                className="max-w-[797px]"
+                wege={zylinder.kauf.wege}
+                lead={zylinder.kauf.lead}
+                ziehschutz={zylinder.kauf.ziehschutz}
+                className="mt-0 mb-10 max-w-[797px]"
               />
             )}
+            <ArtikelLeer
+              anfrage={anfrage}
+              titelId="artikel-titel"
+              titel={zylinderKauf && zylinder ? zylinder.kauf.leerTitel : undefined}
+            />
           </>
         )}
       </Section>
+
+      {/* Mit Artikeln stehen die passenden Zylinder nach der Liste (A-120): Sie gehören fachlich dazu. */}
+      {artikel.length > 0 && zylinder && (
+        <ZylinderKaufAbschnitt
+          daten={zylinder.daten}
+          id="sofort"
+          titel="Passende Zylinder"
+          wege={zylinder.kauf.wege}
+          lead={zylinder.kauf.lead}
+          ziehschutz={zylinder.kauf.ziehschutz}
+          breite="shop"
+        />
+      )}
 
       <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading id="weiter-titel" title="Weiter im Shop" />
