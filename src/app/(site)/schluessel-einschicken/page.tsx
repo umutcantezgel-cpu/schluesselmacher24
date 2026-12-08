@@ -18,6 +18,8 @@ import { Card, CardBody } from '@/components/ui/card';
 import { PageHeader } from '@/components/layout/page-header';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
+import { Reveal } from '@/components/visual/motion/reveal';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
@@ -167,7 +169,7 @@ export default async function SchluesselEinschickenPage() {
       {/* Nachweiskasten direkt unter dem Kopf (R13): Sicherungskarte als Berechtigungsnachweis */}
       <div className="shell pt-8">
         <div data-nachweis="">
-          <Alert tone="nachweis" title="Sicherungskarte als Nachweis">
+          <Alert tone="nachweis" title="Sicherungskarte als Nachweis" bildId="DE-05">
             Solche Schlüssel fertigen wir nur gegen die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen. Bei der
             Anmeldung laden Sie deshalb ein Foto der Sicherungskarte hoch.
           </Alert>
@@ -203,7 +205,20 @@ export default async function SchluesselEinschickenPage() {
             <TutorialHinweisSeite verweise={tutorials} ort="schluessel-einschicken" className="mt-7" />
           </div>
 
-          {rubrik && <RubrikAblauf rubrik={rubrik} className="lg:col-span-7" />}
+          {rubrik && (
+            <div className="lg:col-span-7">
+              <RubrikAblauf rubrik={rubrik} />
+              {/* Hin- und Rückweg als Zeichnung (DE-01, DE-03; Runde 4); ohne Bild im Register steht nichts */}
+              <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6" data-einsendeweg="">
+                <Reveal>
+                  <KleineZeichnung bildId="DE-01" groesse={144} nurAbSm={false} />
+                </Reveal>
+                <Reveal delay={0.12}>
+                  <KleineZeichnung bildId="DE-03" groesse={144} nurAbSm={false} />
+                </Reveal>
+              </div>
+            </div>
+          )}
         </div>
       </Section>
 

@@ -228,6 +228,7 @@ export function WarenkorbSchublade() {
           {geladen && zeigen.length === 0 && (
             <div className="flex flex-col gap-6">
               <Leerzustand
+                bildId="DE-07"
                 titel="Ihr Warenkorb ist leer"
                 satz="Sobald Sie einen Artikel hinzufügen, erscheint er hier mit seinem Betrag."
                 aktion={

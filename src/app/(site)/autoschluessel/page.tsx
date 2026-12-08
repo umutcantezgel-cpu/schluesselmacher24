@@ -388,7 +388,7 @@ export default async function AutoschluesselHubPage() {
               können andere Werte gelten. Sie sehen sie im Ablauf, bevor Sie verbindlich buchen.
             </p>
             <div data-nachweis="">
-              <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface">
+              <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface" bildId="DE-10">
                 Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren
                 Namen, brauchen wir zusätzlich eine Vollmacht des Halters.
               </Alert>

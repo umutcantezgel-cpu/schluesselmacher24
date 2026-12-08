@@ -4,6 +4,7 @@ import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphWaage } from '@/components/visual/glyphen/waage';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 
 type Tone = 'info' | 'success' | 'warning' | 'danger' | 'legal' | 'nachweis';
 
@@ -32,9 +33,11 @@ export interface AlertProps {
    * Rückmeldungen wie „gespeichert“ (höflich angesagt).
    */
   role?: 'note' | 'alert' | 'status';
+  /** Nur `nachweis`: Zeichnung aus dem Bildregister am rechten Rand (DE-05, DE-10), ab 640 px. */
+  bildId?: string;
 }
 
-export function Alert({ tone = 'info', title, children, className, role = 'note' }: AlertProps) {
+export function Alert({ tone = 'info', title, children, className, role = 'note', bildId }: AlertProps) {
   const { box, icon: Icon, farbe } = tones[tone];
 
   if (tone === 'nachweis') {
@@ -48,6 +51,7 @@ export function Alert({ tone = 'info', title, children, className, role = 'note'
           {title && <p className="text-body font-bold leading-6">{title}</p>}
           <div className="text-body leading-[27px]">{children}</div>
         </div>
+        {bildId && <KleineZeichnung bildId={bildId} className="ml-auto self-center" />}
       </div>
     );
   }

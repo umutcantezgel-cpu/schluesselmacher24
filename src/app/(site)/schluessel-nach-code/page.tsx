@@ -15,6 +15,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
@@ -230,6 +231,7 @@ export default async function SchluesselNachCodePage() {
                 </ButtonLink>
               </div>
             </div>
+            <KleineZeichnung bildId="DE-05" groesse={120} className="ml-auto" />
           </div>
         </Section>
       ) : (

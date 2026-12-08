@@ -268,7 +268,7 @@ export default async function HomePage() {
               ))}
             </dl>
             <WerkstattZeile {...werkstattAngaben(settings.company)} className="mt-4" />
-            <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface">
+            <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface" bildId="DE-10">
               Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen,
               brauchen wir zusätzlich eine Vollmacht des Halters.
             </Alert>

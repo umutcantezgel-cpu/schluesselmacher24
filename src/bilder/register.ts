@@ -14,7 +14,12 @@ import bildC03 from './karten/sm24-c03-karte-zutritt.webp';
 import bildC04 from './karten/sm24-c04-karte-autoschluessel-anfrage.webp';
 import bildC05 from './karten/sm24-c05-karte-code.webp';
 import bildC06 from './karten/sm24-c06-karte-sicherheitscheck.webp';
+import bildDe01 from './illustrationen/sm24-de01-schluessel-einschicken.webp';
+import bildDe03 from './illustrationen/sm24-de03-versand.webp';
+import bildDe05 from './illustrationen/sm24-de05-schluessel-nach-code.webp';
+import bildDe07 from './illustrationen/sm24-de07-warenkorb-leer.webp';
 import bildDe09 from './illustrationen/sm24-de09-nicht-gefunden.webp';
+import bildDe10 from './illustrationen/sm24-de10-nachweis.webp';
 import bildDeH2 from './kopf/sm24-deh2-gleichschliessend.webp';
 import bildDeH3 from './kopf/sm24-deh3-schliessanlagen.webp';
 import bildDeH4 from './kopf/sm24-deh4-zutritt.webp';
@@ -50,7 +55,9 @@ import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
 import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
 import bildL04 from './leistungen/sm24-l04-autoschluessel-funkschluessel.webp';
+import bildL06 from './leistungen/sm24-l06-autoschluessel-kopieren.webp';
 import bildL07 from './leistungen/sm24-l07-autoschluessel-kopieren-vergleich.webp';
+import bildL08 from './leistungen/sm24-l08-autoschluessel-nachmachen.webp';
 import bildL09 from './leistungen/sm24-l09-autoschluessel-programmieren.webp';
 import bildL10 from './leistungen/sm24-l10-autoschluessel-bart-fraesen.webp';
 import bildL11 from './leistungen/sm24-l11-autoschluessel-schluesselverlust.webp';
@@ -65,9 +72,11 @@ import bildL19 from './leistungen/sm24-l19-kopf-gleichschliessende-zylinder.webp
 import bildL21 from './leistungen/sm24-l21-zutritt-zylinder-transponder.webp';
 import bildL22 from './leistungen/sm24-l22-zutritt-hotelflur.webp';
 import bildL23 from './leistungen/sm24-l23-zutritt-rezeption.webp';
+import bildL24 from './leistungen/sm24-l24-zutritt-klinik.webp';
 import bildL25 from './leistungen/sm24-l25-zutritt-verwaltung.webp';
 import bildL26 from './leistungen/sm24-l26-zutritt-gewerbe.webp';
 import bildL28 from './leistungen/sm24-l28-sicherheitstechnik-hauseingang.webp';
+import bildL29 from './leistungen/sm24-l29-vor-ort-zylindertausch.webp';
 import bildL30 from './leistungen/sm24-l30-tuer-profilzylinder.webp';
 import bildL31 from './leistungen/sm24-l31-tuer-einsteckschloss.webp';
 import bildL33 from './leistungen/sm24-l33-tuer-schutzbeschlag.webp';
@@ -88,12 +97,14 @@ import bildL48 from './leistungen/sm24-l48-kopf-roller.webp';
 import bildL49 from './leistungen/sm24-l49-kopf-e-scooter.webp';
 import bildL50 from './leistungen/sm24-l50-kopf-seniorenmobil.webp';
 import bildL51 from './leistungen/sm24-l51-kopf-fahrrad.webp';
+import bildL52 from './leistungen/sm24-l52-kopf-gehaeuse.webp';
 import bildL53 from './leistungen/sm24-l53-kopf-customizing.webp';
 import bildL54 from './leistungen/sm24-l54-kopf-marken.webp';
 import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
 import bildR02 from './ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp';
 import bildR04 from './ratgeber/sm24-r04-ratgeber-schliessanlage.webp';
 import bildR06 from './ratgeber/sm24-r06-ratgeber-einbruchschutz.webp';
+import bildR07 from './ratgeber/sm24-r07-ratgeber-wohnung-verloren.webp';
 import bildR08 from './ratgeber/sm24-r08-ratgeber-mechanisch-elektronisch.webp';
 import bildR09 from './ratgeber/sm24-r09-tutorial-schluessel-fotografieren.webp';
 import bildR11 from './ratgeber/sm24-r11-tutorial-fahrzeugschein.webp';
@@ -271,6 +282,42 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Notizblock mit abgehakter Liste auf einer Konsole vor der Haustür',
     symbolbild: false,
   },
+  'DE-01': {
+    id: 'DE-01',
+    datei: bildDe01,
+    pfad: 'src/bilder/illustrationen/sm24-de01-schluessel-einschicken.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Gepolsterter Versandumschlag, aus dem ein Hausschlüssel mit leerem Anhänger gleitet',
+    symbolbild: false,
+  },
+  'DE-03': {
+    id: 'DE-03',
+    datei: bildDe03,
+    pfad: 'src/bilder/illustrationen/sm24-de03-versand.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Geschlossener Versandkarton, davor ein neuer Hausschlüssel am Ring',
+    symbolbild: false,
+  },
+  'DE-05': {
+    id: 'DE-05',
+    datei: bildDe05,
+    pfad: 'src/bilder/illustrationen/sm24-de05-schluessel-nach-code.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Leere Sicherungskarte neben einem Hausschlüssel und dem passenden Profilzylinder',
+    symbolbild: false,
+  },
+  'DE-07': {
+    id: 'DE-07',
+    datei: bildDe07,
+    pfad: 'src/bilder/illustrationen/sm24-de07-warenkorb-leer.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Leerer Drahtkorb mit umgelegten Griffen',
+    symbolbild: false,
+  },
   'DE-09': {
     id: 'DE-09',
     datei: bildDe09,
@@ -278,6 +325,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 704,
     hoehe: 704,
     alt: 'Alter Bartschlüssel neben einem leeren Schlüsselschild',
+    symbolbild: false,
+  },
+  'DE-10': {
+    id: 'DE-10',
+    datei: bildDe10,
+    pfad: 'src/bilder/illustrationen/sm24-de10-nachweis.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Leere Ausweiskarte unter einem Autoschlüssel und einem Hausschlüssel',
     symbolbild: false,
   },
   'DE-H2': {
@@ -595,6 +651,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Geöffneter Funkschlüssel mit Platine und Knopfzelle auf einer Reparaturmatte',
     symbolbild: false,
   },
+  L06: {
+    id: 'L06',
+    datei: bildL06,
+    pfad: 'src/bilder/leistungen/sm24-l06-autoschluessel-kopieren.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Schlüsselkopierfräse mit eingespanntem Originalschlüssel und Rohling',
+    symbolbild: false,
+  },
   L07: {
     id: 'L07',
     datei: bildL07,
@@ -602,6 +667,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1280,
     alt: 'Mechanischer Autoschlüssel ohne Tasten neben einem vollständigen Funkschlüssel mit gleichem Bart',
+    symbolbild: false,
+  },
+  L08: {
+    id: 'L08',
+    datei: bildL08,
+    pfad: 'src/bilder/leistungen/sm24-l08-autoschluessel-nachmachen.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Fertig gefräster Autoschlüssel neben dem abgenutzten Original auf einer Werkbank',
     symbolbild: false,
   },
   L09: {
@@ -730,6 +804,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Leere Hotelrezeption mit Kartenkodiergerät und zwei Schlüsselkarten',
     symbolbild: false,
   },
+  L24: {
+    id: 'L24',
+    datei: bildL24,
+    pfad: 'src/bilder/leistungen/sm24-l24-zutritt-klinik.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Heller Klinikflur mit Stationstür und Wandleser, ohne Personen',
+    symbolbild: false,
+  },
   L25: {
     id: 'L25',
     datei: bildL25,
@@ -755,6 +838,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Moderner Hauseingang mit Außenkamera, Türkontakt und Schutzbeschlag, ohne Personen',
+    symbolbild: false,
+  },
+  L29: {
+    id: 'L29',
+    datei: bildL29,
+    pfad: 'src/bilder/leistungen/sm24-l29-vor-ort-zylindertausch.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Hände tauschen den Profilzylinder an einer geöffneten Wohnungstür',
     symbolbild: false,
   },
   L30: {
@@ -937,6 +1029,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Rahmenschloss mit steckendem Schlüssel am Hinterrad eines Fahrrads',
     symbolbild: false,
   },
+  L52: {
+    id: 'L52',
+    datei: bildL52,
+    pfad: 'src/bilder/leistungen/sm24-l52-kopf-gehaeuse.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Klapp-Funkschlüssel mit abgenutztem Gehäuse neben demselben Schlüssel in einem neuen Gehäuse',
+    symbolbild: false,
+  },
   L53: {
     id: 'L53',
     datei: bildL53,
@@ -989,6 +1090,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1600,
     hoehe: 1000,
     alt: 'Terrassentür mit abschließbarem Griff in einem hellen Wohnraum',
+    symbolbild: false,
+  },
+  R07: {
+    id: 'R07',
+    datei: bildR07,
+    pfad: 'src/bilder/ratgeber/sm24-r07-ratgeber-wohnung-verloren.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Weiße Wohnungstür von innen mit Türdrücker und Profilzylinder',
     symbolbild: false,
   },
   R08: {

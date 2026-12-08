@@ -4,6 +4,7 @@ import { useEffect, useMemo } from 'react';
 import Link from 'next/link';
 
 import { useHydrated } from '@/lib/client-state';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { useCartStore } from '@/lib/store/cart';
 import { availableShipping, cartTotals, priceCylinderOrder, type CylinderPriceBreakdown, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
@@ -39,7 +40,6 @@ import { QuantityInput } from '@/components/forms/controls';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
 import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
-import { SchluesselGrafik } from '@/components/visual/generators/schluessel';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
@@ -241,9 +241,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
     return (
       <Card className="sm24-leerzustand flex min-h-96 flex-col justify-center sm:min-h-64 lg:col-span-8" data-leerzustand>
         <CardBody className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-gutter">
-          <div aria-hidden="true" className="sm24-ruhig w-40 shrink-0">
-            <SchluesselGrafik params={{ typ: 'zylinder', rohling: true }} title="" />
-          </div>
+          {/* DE-07 „Warenkorb leer“ (Runde 4); ohne Bild im Register steht hier nur der Text */}
+          <KleineZeichnung bildId="DE-07" groesse={160} nurAbSm={false} />
           <div className="min-w-0 flex-1">
             <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
             <p className="mt-2 text-small text-foreground-muted">
