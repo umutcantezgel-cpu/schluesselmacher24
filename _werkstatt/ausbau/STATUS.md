@@ -235,5 +235,6 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Livegang 23 seit 12:39:46 live: Kaufabschnitte auf 5 Seiten bei 390 und 1440 px ohne Befund, Querleisten 0/150 Rücksprünge, /admin/login 200
     - Unabhängige Durchsicht: 7 kleine Mängel bestätigt und behoben (Preis Gefahrenfunktion GZ, Schließplan-Karte, Artikel ohne Kategorie, Lesezeitleiste, Flächenwechsel, Verzug in Querleisten, Doku sm24-pop)
     - Prüfung: tsc, ESLint, Unit 7062, Build
-  - Nächster Schritt: Livegang 23b öffentlich prüfen
+    - Livegang 23b (2578634) seit 13:22:32 live: Karte Gefahrenfunktion ab 51,00 €, keine gleichen Nachbarflächen, kein Überlauf, keine Laufzeitfehler, /admin/login 200
+  - Nächster Schritt: auf den Nutzer warten
 
