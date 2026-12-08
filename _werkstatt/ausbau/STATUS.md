@@ -1,4 +1,4 @@
-STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe ÜBERGABE (A-114): Livegang 20 erledigt, Stand eingefroren, main = Arbeitsbranch · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.) · Kriterien 0/22 (ABNAHME seit 16.11. nicht fortgeschrieben) · Ausnahmen 0 · Bestand grün (b963ecf) · Herzschlag 19:20 · Fenster offen · Woche offen · Tempomat offen · Nächster Schritt: neue Sitzung nach _werkstatt/ausbau/UEBERGABE.md
+STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe F5e (A-116): elf Bilder der Runde 4 live, main = Arbeitsbranch · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
 
 # STATUS
 
@@ -205,3 +205,10 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe
     - Übergabe-Prompt UEBERGABE.md geschrieben und gegengeprüft: drei Prüfer und Jury, 10 Befunde angepasst übernommen, 5 abgelehnt, 2 eigene der Jury; MA-74 und PRUEFPUNKT mit der genauen Zahl der Rohbilder
   - Offen: Runde-4-Lauf des Nutzers, MA-74, Entscheidungen von Nutzer und Inhaber (UEBERGABE.md Abschnitt 3)
   - Nächster Schritt: Die neue Sitzung startet mit UEBERGABE.md und wartet dann auf den Nutzer
+- 2026-12-08 07:10 · Sitzung lucid-maxwell · F5e und Livegang 22 (A-116)
+  - Fertig:
+    - F5e zugeordnet und eingelesen: DE-01, DE-03, DE-05, DE-07, DE-10, L06, L08, L24, L29, L52, R07; Register 116 Einträge
+    - Zeichnungen eingebunden: Warenkorb leer, Nachweis-Kästen, Einsende-Ablauf; Baustein KleineZeichnung mit Test
+    - Prüfung: tsc, ESLint, Unit 7042 Tests, Build 208 Seiten; Browser 16 Seiten bei 1440 und 390 px ohne Überlauf und Laufzeitfehler
+  - Offen: übrige Runde-4-Aufträge, MA-74, Bildwahl des Inhabers
+  - Nächster Schritt: Livegang 22 öffentlich prüfen; danach auf den Nutzer warten

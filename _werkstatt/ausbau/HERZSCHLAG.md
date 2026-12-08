@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-08 06:41 MEZ
-Sitzung: 5e517e4d (Branch claude/charming-heisenberg-q4ocfc), beendet mit A-114, Nachtrag A-115
-Zustand: ÜBERGABE. Der Nutzer macht in einem neuen Chat weiter (Anweisungen vom 07.12. um 18:18 und vom 08.12. um 06:31: „alles live stellen“, Übergabe-Prompt). Die neue Sitzung startet mit `_werkstatt/ausbau/UEBERGABE.md`; dieser Herzschlag zeigt keine aktive Sitzung.
-Stand Livegang: Nach diesem Herzschlag zieht ein Fast-Forward main auf diesen Commit (Livegang 21, nur Werkstatt-Dateien); die Prüfung danach steht in A-115. Rückfall bei Vercel sind die Deployments von 6874dfe (Bild-Commit F5e des Nutzers) und Livegang 20 (411b2a5).
-Etappe und Welle: Livegang 21 und Nachtrag F5e. Keine laufenden Pakete, keine Weckrufe, kein Wachhund.
-Letzter grüner Commit: b963ecf (SHOP-2, Code); main = Stand dieses Commits nach dem Fast-Forward
-ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc
+Zeit: 2026-12-08 07:12 MEZ
+Sitzung: lucid-maxwell (Branch claude/lucid-maxwell-yjlzn0), Nachfolge von 5e517e4d nach UEBERGABE.md
+Zustand: F5e eingelesen und eingebunden (A-116); Livegang 22 per Fast-Forward von main auf Anweisung des Nutzers („Committe und pushe den fertigen Stand direkt auf main“).
+Stand Livegang: Nach diesem Herzschlag zieht ein Fast-Forward main auf diesen Stand. Rückfall bei Vercel ist das Deployment von 3cf5c9f (Livegang 21).
+Etappe und Welle: F5e. Keine laufenden Pakete, keine Weckrufe, kein Wachhund.
+Letzter grüner Commit: F5E-Code-Commit dieser Sitzung (tsc, ESLint, 7042 Unit-Tests, Build 208 Seiten)
+ARBEITSBRANCH: claude/lucid-maxwell-yjlzn0 (die Prompts für Chrome liegen weiter auf claude/charming-heisenberg-q4ocfc; nicht löschen)

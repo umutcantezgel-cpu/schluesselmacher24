@@ -1,13 +1,11 @@
 # PRÜFPUNKT
-Stand: 2026-12-08 06:41 MEZ · Sitzung 5e517e4d, beendet (A-114, Nachtrag A-115) · ARBEITSBRANCH claude/charming-heisenberg-q4ocfc · Zustand ÜBERGABE.
+Stand: 2026-12-08 07:12 MEZ · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Zustand F5e erledigt, Livegang 22 (A-116).
 
-Auftrag des Nutzers (07.12. 18:18): alles live stellen, alles einfrieren, Übergabe-Prompt für einen neuen Chat. Erledigt: Livegang 20 (öffentlich geprüft und gegengeprüft), Einfrieren, Übergabe-Prompt `_werkstatt/ausbau/UEBERGABE.md`. Am 08.12. um 06:31 wiederholt („alles live stellen und den prompt für die neue session sofort ausgeben“): Bild-Commit F5e des Nutzers nachgetragen, Übergabe-Prompt nachgeführt, Livegang 21 (A-115). Wer weitermacht, liest zuerst `UEBERGABE.md` und hält sich an dessen Startablauf.
-main und Produktion: Nach dem Fast-Forward von Livegang 21 ist main gleich dem Kopf des Arbeitsbranchs, dem eingefrorenen Stand. Die Produktion läuft als Schaufenster ohne Datenbank (A-087): noindex in Kopf und Meta, nichts kaufbar, die 60 Beispielseiten antworten mit 404. Belege zu Livegang 20 in A-114, zu Livegang 21 in A-115.
-Letzter grüner Code-Commit: b963ecf (SHOP-2, A-110) mit tsc, ESLint, 6982 Unit- und 234 DB-Tests und Build. Seitdem nur Werkstatt-Dateien (Livegang 19 bis 21, Runde 4, Bild-Commit F5e).
-Laufende Pakete: keine. Arbeitskopien: keine. Worktrees und Prüfkopien früherer Etappen gibt es nur im alten Container; alle ihre Commits sind im Repo.
-Nächster exakter Schritt: Die neue Sitzung übernimmt nach `UEBERGABE.md`. Erste Aufgabe sind die zwölf Bilder F5e (Commit 6874dfe, in `bilder/eingang/`): zuordnen, prüfen, einlesen (`UEBERGABE.md` 3A). Vorher fragt sie den Nutzer, ob die Bilder nach bestandener Prüfung ohne weitere Rückfrage live gehen. Weitere Bilder aus dem Runde-4-Lauf (`_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md`) kommen als ZIP in den Chat.
-Wartet auf den Nutzer: MA-74 (328 Rohbilder auf main, Branch `bilder/eingang`), außerdem MA-10, MA-21, MA-31, MA-32, MA-34, MA-42 und MA-64.
-Wartet auf den Inhaber: Abschnitt 3C von `UEBERGABE.md`. Dazu gehören Shop-Angebote und Wortlaute, echte Fotos (MA-72), K20 und K21 (MA-73), die Bildwahl (A-094), Logo (MA-12), Farbe (MA-61, MA-65), Produktion (MA-23, MA-64), Anwalt und Preise.
-Veraltet, nicht als Stand lesen: KONTINGENT.md (28.11.), ABNAHME.md (alle 22 Kriterien offen, seit 16.11. unverändert), `plan.mjs stand` und ANFORDERUNGEN (alter E-Plan). Der FA-Stand vom 29.11. ist 298 von 352 (`berichte/FA-BESTAND-NACHTRAG.md`).
-Weckrufe und geplante Aufgaben dieser Sitzung: keine (die abgeschaltete Selbstweckung ist gelöscht). Wachhund: keiner, und keiner wird angelegt (A-046, MA-35). Nächste Nummern: A-116, MA-75.
+Auftrag des Nutzers (08.12.): „Neue Bilder integrieren & Seite mit Motion (M0–M7) lebendig live machen“, mit Push auf main. F5d und Motion waren seit A-107/A-108 live; neu eingelesen sind die elf F5e-Bilder (DE-01, DE-03, DE-05, DE-07, DE-10, L06, L08, L24, L29, L52, R07), die Zeichnungen sind über `KleineZeichnung` eingebunden. Register: 116 Einträge.
+main und Produktion: Nach dem Fast-Forward von Livegang 22 ist main gleich diesem Branch. Die Produktion läuft weiter als Schaufenster ohne Datenbank (A-087).
+Letzter grüner Code-Commit: F5E dieser Sitzung (tsc, ESLint, 7042 Unit-Tests, Build 208 Seiten, Browser 16 Seiten bei 1440 und 390 px).
+Laufende Pakete: keine. Arbeitskopie der Auswahl: `_werkstatt/ausbau/bilder/arbeit/runde4/eingang-auswahl` (ignoriert).
+Nächster exakter Schritt: Livegang 22 öffentlich prüfen; danach wartet die Sitzung auf den Nutzer. Weitere Bilder der Runde 4 (DE-H1, Mobil-Köpfe, DE-02/04/06/08, B03, L20, L27 und übrige Teil-1-Aufträge) kommen als ZIP oder per GitHub.
+Wartet auf den Nutzer: MA-74, MA-10, MA-21, MA-31, MA-32, MA-34, MA-42 und MA-64. Wartet auf den Inhaber: Abschnitt 3C von `UEBERGABE.md`.
+Weckrufe: keine. Wachhund: keiner. Nächste Nummern: A-117, MA-75.
 Frühere Stände: `git log -p -- _werkstatt/ausbau/PRUEFPUNKT.md`.
