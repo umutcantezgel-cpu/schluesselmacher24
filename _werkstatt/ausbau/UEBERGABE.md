@@ -85,7 +85,8 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
      - die Spalte „Besonders prüfen“ der Zeile in `START-CHROME.md` bzw. das Feld `pruefen` in `reihe.json`;
      - keine Schrift, keine Marken, keine Lichttechnik im Bild;
      - Zeichnungen bleiben Zeichnungen.
-     - DE-H1: Das Werkzeug schneidet Kopfbilder auf 8:3 zu (2560 × 960). Bei 16:9 fallen oben und unten je ein Sechstel weg, bei 21:9 je ein Sechzehntel. Liegt das Motiv nicht ganz im verbleibenden Ausschnitt, nicht einlesen und dem Nutzer melden.
+     - das Format: Jede Zeile in `reihe.json` nennt ihr `seitenverhaeltnis`. Weicht das Bild davon ab, schneidet das Werkzeug auf das Master-Maß zu, in der Regel mittig, und vergrößert nie. Ein quadratisches Bild verliert so in einem 4:3-Ziel oben und unten je ein Achtel, in einem 16:9-Ziel je gut ein Fünftel; ein Querformat verliert in einem 1:1-Ziel entsprechend an den Seiten. Ordne deshalb bevorzugt nach passendem Format zu und prüf bei abweichendem Format den Ausschnitt.
+     - DE-H1: Das Werkzeug schneidet Kopfbilder auf 8:3 zu (2560 × 960). Bei 21:9 fallen oben und unten je ein Sechzehntel weg, bei 16:9 je ein Sechstel, bei 4:3 je ein Viertel, bei 1:1 je fast ein Drittel. Unter 2560 px Breite wird das Master kleiner, und das Werkzeug warnt erst unter 1920 px; von F5e haben nur die drei 16:9-Bilder 2560 px oder mehr. Liegt das Motiv nicht ganz im verbleibenden Ausschnitt, nicht einlesen und dem Nutzer melden.
      Nur bestandene Bilder werden eingelesen.
   3. Jedes bestandene Bild umbenennen. Den Zielnamen nennt das Feld `lieferdatei` in `reihe.json`, zum Beispiel `DE-H1.png`. Statt umzubenennen geht auch eine `zuordnung.csv` im Eingangsordner mit den Spalten `datei`, `bild_id` und `fassung`.
   4. Einlesen wie bei F5b und F5c:
