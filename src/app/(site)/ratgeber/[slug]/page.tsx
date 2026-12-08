@@ -149,33 +149,36 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           {inhalt(false)}
         </nav>
 
-        <article className="sm24-lesen-artikel min-w-0 max-w-[797px] lg:col-span-8">
-          <div className="prose-sm24">
-            {guide.body.map((block, index) => {
-              const zu = index < 6 ? index + 1 : undefined;
-              return (
-                <section key={block.heading} className="flow-root" data-abschnitt={zu}>
-                  {/* Trenner zwischen zwei Abschnitten: die Profillinie (B-02), gleicher Abstand oben und unten. Sie gehört zum Abschnitt, damit die Lesezeitleiste (B-24) lückenlos läuft. */}
-                  {index > 0 && <Profillinie text={block.heading} className="my-12 text-accent" />}
-                  <h2 id={ankerKennung(block.heading)} className="text-title font-bold text-foreground">
-                    {block.heading}
-                  </h2>
-                  <p>{block.text}</p>
-                </section>
-              );
-            })}
-          </div>
+        <article className="min-w-0 max-w-[797px] lg:col-span-8">
+          {/* Die Lesezeitleiste (B-24) misst Text und nächsten Schritt, nicht den Kaufblock darunter (A-118). */}
+          <div className="sm24-lesen-artikel">
+            <div className="prose-sm24">
+              {guide.body.map((block, index) => {
+                const zu = index < 6 ? index + 1 : undefined;
+                return (
+                  <section key={block.heading} className="flow-root" data-abschnitt={zu}>
+                    {/* Trenner zwischen zwei Abschnitten: die Profillinie (B-02), gleicher Abstand oben und unten. Sie gehört zum Abschnitt, damit die Lesezeitleiste (B-24) lückenlos läuft. */}
+                    {index > 0 && <Profillinie text={block.heading} className="my-12 text-accent" />}
+                    <h2 id={ankerKennung(block.heading)} className="text-title font-bold text-foreground">
+                      {block.heading}
+                    </h2>
+                    <p>{block.text}</p>
+                  </section>
+                );
+              })}
+            </div>
 
-          <div>
-            <Profillinie text="Ihr nächster Schritt" className="my-12 text-accent" />
-            <p className="text-caption font-semibold text-foreground-muted">Ihr nächster Schritt</p>
-            <ButtonLink
-              href={guide.nextStep.href}
-              className="mt-4 w-full justify-between text-left sm:w-auto"
-              pfeil
-            >
-              {guide.nextStep.label}
-            </ButtonLink>
+            <div>
+              <Profillinie text="Ihr nächster Schritt" className="my-12 text-accent" />
+              <p className="text-caption font-semibold text-foreground-muted">Ihr nächster Schritt</p>
+              <ButtonLink
+                href={guide.nextStep.href}
+                className="mt-4 w-full justify-between text-left sm:w-auto"
+                pfeil
+              >
+                {guide.nextStep.label}
+              </ButtonLink>
+            </div>
           </div>
 
           {/* Direkt bestellen (Plan „Direkt kaufen“ 12/2026): nur bei Ratgebern mit Kaufbezug und bestellbarem Weg */}

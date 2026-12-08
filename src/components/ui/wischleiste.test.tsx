@@ -33,7 +33,9 @@ describe('Wischleiste (Dokument 07, Abschnitt 18)', () => {
     expect(k).not.toContain('snap-mandatory');
     expect(k).not.toContain('snap-x');
     // Mobil nur Deckkraft: Versatz und Skalierung verschöben die Einrastfläche während der Einblendung.
-    expect(k).toEqual(expect.arrayContaining(['max-md:[&amp;&gt;li]:[--ein-y:0px]', 'max-md:[&amp;&gt;li]:[--ein-skala:1]']));
+    expect(k).toEqual(
+      expect.arrayContaining(['max-md:[&amp;&gt;li]:[--ein-y:0px]', 'max-md:[&amp;&gt;li]:[--ein-skala:1]', 'max-md:[&amp;&gt;li]:![--sm24-delay:0s]']),
+    );
   });
 
   it('blendet die Bildlaufleiste aus und verzichtet auf weiches Scrollen im ruhigen Modus', () => {

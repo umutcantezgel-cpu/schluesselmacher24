@@ -5,7 +5,7 @@ Auftrag des Nutzers (08.12.): „Neue Bilder integrieren & Seite mit Motion (M0�
 main und Produktion: Nach dem Fast-Forward von Livegang 22 ist main gleich diesem Branch. Die Produktion läuft weiter als Schaufenster ohne Datenbank (A-087).
 Letzter grüner Code-Commit: A-118 und A-117 dieser Sitzung (tsc, ESLint, Unit 7057, DB 234, Build; Querleisten 0/150 Rücksprünge).
 Laufende Pakete: keine. Arbeitskopie der Auswahl: `_werkstatt/ausbau/bilder/arbeit/runde4/eingang-auswahl` (ignoriert).
-Nächster exakter Schritt: Livegang 23 öffentlich prüfen (Kaufabschnitte, Querleisten, /admin/login); danach auf den Nutzer warten. Inhaberfragen stehen in A-118.
+Nächster exakter Schritt: Livegang 23b öffentlich prüfen (Karte Gefahrenfunktion ab 51,00 €, Flächenwechsel, Querleisten); danach auf den Nutzer warten. Inhaberfragen stehen in A-118.
 Wartet auf den Nutzer: MA-74, MA-10, MA-21, MA-31, MA-32, MA-34, MA-42 und MA-64. Wartet auf den Inhaber: Abschnitt 3C von `UEBERGABE.md`.
 Weckrufe: keine. Wachhund: keiner. Nächste Nummern: A-119, MA-75.
 Frühere Stände: `git log -p -- _werkstatt/ausbau/PRUEFPUNKT.md`.

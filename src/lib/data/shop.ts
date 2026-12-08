@@ -260,7 +260,9 @@ export function kategorieAbschnitt<T extends { categoryId?: string; fahrzeugteil
 ): { kategorie: ShopKategorie; artikel: T[]; pfad: string } | null {
   const kategorie = kategorien.find((k) => k.id === kategorieId);
   if (!kategorie || !kategorieSichtbar(kategorien, kategorie)) return null;
-  const treffer = artikelDerKategorie(kategorien, artikel, kategorie.id, false).filter((a) => !a.example);
+  // Artikel ohne Kategorie gehören zur ersten Artikel-Kategorie, wie in ihrer Liste unter /artikel (A-118).
+  const ersteId = ersteArtikelKategorie(kategorien)?.id;
+  const treffer = artikelDerKategorie(kategorien, artikel, kategorie.id, kategorie.id === ersteId).filter((a) => !a.example);
   if (treffer.length === 0) return null;
-  return { kategorie, artikel: treffer, pfad: artikelListePfad(kategorie, ersteArtikelKategorie(kategorien)?.id) };
+  return { kategorie, artikel: treffer, pfad: artikelListePfad(kategorie, ersteId) };
 }

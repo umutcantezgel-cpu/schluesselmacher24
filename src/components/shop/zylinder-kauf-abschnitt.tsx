@@ -5,6 +5,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { fotoDerStelle, mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { abPreisJeSystem, abPreisKatalog, zeigtZylinderSysteme } from '@/app/(site)/shop/kategorie-weg';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
+import { aktiveHersteller } from '@/lib/cylinder-rules';
 import { getBildstellen, getBksPz88, getCollection, getShopKategorien } from '@/lib/data';
 import { cn } from '@/lib/cn';
 import { formatCents } from '@/lib/format';
@@ -31,7 +32,13 @@ import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
  * Leistungsseiten und Ratgeber live aus dem Backend kommen und eine Änderung der Inhaltsdateien dort nicht ankäme.
  */
 
-export type Zylinderkaufweg = 'bks-einzel' | 'bks-sperr' | 'bks-gefahrenfunktion' | 'gz' | 'schliessplan';
+export type Zylinderkaufweg =
+  | 'bks-einzel'
+  | 'bks-sperr'
+  | 'bks-gefahrenfunktion'
+  | 'gz'
+  | 'gz-gefahrenfunktion'
+  | 'schliessplan';
 
 /** Ziel des Schließplan-Planers: Eine Sperrschließung geht dort mit Preis in den Warenkorb. */
 export const SCHLIESSPLAN_PFAD = '/schliessanlagen/konfigurator/schliessplan';
@@ -62,7 +69,7 @@ export interface Kaufkarte {
  */
 export function kaufkarten(
   wege: readonly Zylinderkaufweg[],
-  daten: { bks: BksPz88Daten; katalog: Pick<CylinderCatalog, 'forms' | 'manufacturers' | 'extras'> },
+  daten: { bks: BksPz88Daten; katalog: Pick<CylinderCatalog, 'forms' | 'manufacturers' | 'extras' | 'functions'> },
   optionen: { ziehschutz?: boolean } = {},
 ): Kaufkarte[] {
   const { bks, katalog } = daten;
@@ -117,9 +124,33 @@ export function kaufkarten(
           },
         ];
       }
+      case 'gz-gefahrenfunktion': {
+        // Eigener Ab-Preis wie bei BKS: Bauform mit Not- und Gefahrenfunktion samt Aufpreis (R9).
+        const ab = abPreisKatalog(katalog, { sonderfunktion: true });
+        if (ab === null) return [];
+        const formen = katalog.functions
+          .filter((fn) => fn.id !== 'standard' && fn.active && !fn.priceUnconfirmed)
+          .flatMap((fn) => fn.forms);
+        const bauformen = katalog.forms
+          .filter((f) => f.active && !f.priceUnconfirmed && formen.includes(f.id))
+          .map((f) => f.label)
+          .join(' oder ');
+        return [
+          {
+            weg,
+            titel: 'Gleichschließende Zylinder mit Gefahrenfunktion',
+            href: GZ_KONFIGURATOR_PFAD,
+            text: `${bauformen}, alle mit demselben Schlüssel. Die Funktion wählen Sie im Konfigurator.`,
+            ab,
+            bildId: kategorieBildId('gleichschliessende-zylinder'),
+            handlung: 'Zusammenstellen',
+          },
+        ];
+      }
       case 'schliessplan':
         // Der Preis entsteht erst im Plan; ohne bestellbare Bauform gäbe es nur eine Anfrage, also keine Karte.
-        if (gzAb === null) return [];
+        // Führt der Katalog Hersteller, macht der Planer aus jedem Plan ein Angebot (preisFuerPlan): keine Karte.
+        if (gzAb === null || aktiveHersteller(katalog).length > 0) return [];
         return [
           {
             weg,
@@ -140,7 +171,7 @@ export interface Kaufdaten {
   /** Zeigt der Shop die Zylinder (sichtbare Konfigurator-Kategorie)? Sonst kein Abschnitt. */
   zeigen: boolean;
   bks: BksPz88Daten;
-  katalog: Pick<CylinderCatalog, 'forms' | 'manufacturers' | 'extras'>;
+  katalog: Pick<CylinderCatalog, 'forms' | 'manufacturers' | 'extras' | 'functions'>;
   fotos: Bildstellenfotos | undefined;
 }
 

@@ -16,7 +16,7 @@ import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/co
 /**
  * Kaufwege je Tutorial (Plan „Direkt kaufen“ 12/2026): nach Slug, nicht nach Thema. HS und GHS bleiben Anfrage
  * und bekommen keine Karte (R9). Bei der Gefahrenfunktion steht deren eigener Ab-Preis, nicht der des
- * Halbzylinders (R9).
+ * Halbzylinders (R9), für BKS wie für gleichschließende Zylinder.
  */
 const KAUFWEGE_JE_TUTORIAL: Partial<Record<string, { wege: readonly Zylinderkaufweg[]; lead: string }>> = {
   'profilzylinder-messen': {
@@ -24,7 +24,7 @@ const KAUFWEGE_JE_TUTORIAL: Partial<Record<string, { wege: readonly Zylinderkauf
     lead: 'Mit Maß A und Maß B bestellen Sie direkt: Bauform und Maße wählen, dann in den Warenkorb.',
   },
   'not-und-gefahrenfunktion': {
-    wege: ['bks-gefahrenfunktion', 'gz'],
+    wege: ['bks-gefahrenfunktion', 'gz-gefahrenfunktion'],
     lead: 'Zylinder mit Gefahrenfunktion stellen Sie im Konfigurator zusammen und legen sie direkt in den Warenkorb.',
   },
   'was-bedeutet-gleichschliessend': {

@@ -37,6 +37,26 @@ describe('kaufkarten', () => {
     expect(gf.text).toContain('Doppelzylinder oder Knaufzylinder');
   });
 
+  it('gleichschließend mit Gefahrenfunktion: eigener Ab-Preis aus Bauform und Funktionsaufpreis (R9)', () => {
+    const [gf] = kaufkarten(['gz-gefahrenfunktion'], { bks, katalog });
+    const fn = katalog.functions.find((f) => f.id !== 'standard' && f.active && !f.priceUnconfirmed)!;
+    const grund = Math.min(...katalog.forms.filter((f) => f.active && !f.priceUnconfirmed && fn.forms.includes(f.id)).map((f) => f.basePriceCents));
+    expect(gf.ab).toBe(grund + fn.surchargeCents);
+    expect(gf.ab).toBeGreaterThan(kaufkarten(['gz'], { bks, katalog })[0].ab!);
+    expect(gf.href).toBe(GZ_KONFIGURATOR_PFAD);
+    expect(gf.text).toContain('Doppelzylinder');
+    const ohneFunktion = { ...katalog, functions: katalog.functions.filter((f) => f.id === 'standard') };
+    expect(kaufkarten(['gz-gefahrenfunktion'], { bks, katalog: ohneFunktion })).toEqual([]);
+  });
+
+  it('keine Schließplan-Karte, wenn der Katalog Hersteller führt: der Planer macht daraus ein Angebot', () => {
+    const mitHersteller = {
+      ...katalog,
+      manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }],
+    };
+    expect(kaufkarten(['gz', 'schliessplan'], { bks, katalog: mitHersteller }).map((k) => k.weg)).toEqual(['gz']);
+  });
+
   it('lässt BKS ohne freigegebene Preise weg, ebenso den Konfigurator ohne bestellbare Bauform', () => {
     expect(kaufkarten(['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion'], { bks: { ...bks, preiseBestaetigt: false }, katalog })).toEqual([]);
     const ohneForm = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };

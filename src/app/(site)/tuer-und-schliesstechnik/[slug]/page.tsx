@@ -9,9 +9,9 @@ import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
-import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ZylinderKaufAbschnitt, kaufkarten, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -108,6 +108,11 @@ export default async function ServiceDetailPage(props: PageProps) {
 
   const foto = page.image.bild?.url ? page.image.bild : undefined;
 
+  // Flächen wechseln: Umfang weiß, danach abwechselnd in der Folge, in der die Abschnitte wirklich erscheinen
+  // (Kaufen, Artikel, Weitere, Passende Seiten; A-118).
+  const zeigtKauf = !!(kaufwege && kaufDaten?.zeigen && kaufkarten(kaufwege, kaufDaten).length > 0);
+  const [toneKauf, toneArtikel, toneWeitere, toneLinks] = wechselndeFlaechen([zeigtKauf, !!artikelTreffer, others.length > 0, true]);
+
   return (
     <>
       <JsonLd
@@ -170,15 +175,16 @@ export default async function ServiceDetailPage(props: PageProps) {
           wege={kaufwege}
           lead="Neue Zylinder nach Maß kommen mit neuen Schlüsseln. Sie wählen Bauform und Maße und legen die Zylinder direkt in den Warenkorb."
           ziehschutz={page.slug === 'schutzbeschlaege'}
+          tone={toneKauf}
         />
       )}
 
       {/* Artikel der passenden Shop-Kategorie, sobald veröffentlichte da sind */}
-      <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} />
+      <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} tone={toneArtikel} />
 
       {/* Weitere Leistungen des Bereichs: Haarlinienliste, ganze Zeile ist der Link */}
       {others.length > 0 && (
-        <Section tone="muted" tight labelledBy="weitere-titel">
+        <Section tone={toneWeitere} tight labelledBy="weitere-titel">
           <SectionHeading id="weitere-titel" title={`Weitere Leistungen der ${AREA_LABEL}`} />
 
           <ul className="mt-8 border-t border-border">
@@ -211,7 +217,7 @@ export default async function ServiceDetailPage(props: PageProps) {
       )}
 
       {/* Interne Verlinkung */}
-      <Section tight labelledBy="passend-titel">
+      <Section tone={toneLinks} tight labelledBy="passend-titel">
         <SectionHeading id="passend-titel" title="Passende Seiten" />
         <ul className="mt-6 flex flex-wrap gap-3">
           {links.map((link) => (

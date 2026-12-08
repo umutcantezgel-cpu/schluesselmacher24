@@ -19,8 +19,8 @@ import { PageHeader } from '@/components/layout/page-header';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
-import { Section, SectionHeading } from '@/components/layout/section';
-import { ZylinderKaufAbschnitt, ladeKaufdaten } from '@/components/shop/zylinder-kauf-abschnitt';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
+import { ZylinderKaufAbschnitt, kaufkarten, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import {
   ErweiterbareAnlage,
   SystemVergleich,
@@ -148,6 +148,9 @@ const AUDIENCES: { title: string; body: string; href: string; linkLabel: string 
 ];
 
 /** Weiterführende Seiten: Stückliste mit Haarlinien, die ganze Zeile ist der Link. */
+/** Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026). */
+const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-sperr', 'gz', 'schliessplan'];
+
 const WEITERFUEHREND = [
   {
     href: '/schliessanlagen/konfigurator',
@@ -185,14 +188,19 @@ const WEITERFUEHREND = [
 export default async function SchliessanlagenPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('schliessanlage');
-  const [page, codeLines, tutorials, erklaertexte, fotos, settings] = await Promise.all([
+  const [page, codeLines, tutorials, erklaertexte, fotos, settings, kaufDaten] = await Promise.all([
     getPageContent(ROUTE),
     getCodeLines(),
     tutorialVerweiseFuer('schliessanlagen'),
     getSystemerklaerungen(),
     getBildstellen(),
     getSettings(),
+    ladeKaufdaten(),
   ]);
+  // Flächen wechseln nach „Wenige Türen“ (grau): Kaufen, Nachbestellen, Fragen, Passend dazu, je nachdem, ob der
+  // Kaufabschnitt erscheint (A-118).
+  const zeigtKauf = kaufDaten.zeigen && kaufkarten(KAUFWEGE, kaufDaten).length > 0;
+  const [toneKauf, toneNachbestellen, toneFragen, toneWeiter] = wechselndeFlaechen([zeigtKauf, true, true, true], 'muted');
   // Erklärtexte der Systeme aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
   // Eigene Fotos statt der Zeichnungen aus dem Global „Bildstellen“ (FA-INHALT-04).
   const systeme = schliesssystemeMit(erklaertexte.schliesssysteme, fotos);
@@ -437,17 +445,18 @@ export default async function SchliessanlagenPage() {
       {/* Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026): Sperrschließung, Konfigurator und der
           Schließplan, der eine Gleichschließung mit Preis in den Warenkorb legt. Anlagen mit Ebenen bleiben Anfrage (R9). */}
       <ZylinderKaufAbschnitt
-        daten={await ladeKaufdaten()}
+        daten={kaufDaten}
         id="kaufen"
-        wege={['bks-sperr', 'gz', 'schliessplan']}
+        wege={KAUFWEGE}
         lead="Für wenige Türen, die alle mit demselben Schlüssel schließen. Eine Anlage mit Ebenen planen wir mit Ihnen über die Projektanfrage."
+        tone={toneKauf}
       />
 
       {/* Nachbestellen mit Sicherungskarte */}
-      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} />
+      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} tone={toneNachbestellen} />
 
       {/* Fragen */}
-      <Section tone="muted" labelledBy="fragen-titel">
+      <Section tone={toneFragen} labelledBy="fragen-titel">
         <SectionHeading id="fragen-titel" title="Häufige Fragen zu Schließanlagen" />
         <div className="mt-8">
           <Accordion items={faq} />
@@ -455,7 +464,7 @@ export default async function SchliessanlagenPage() {
       </Section>
 
       {/* Weiterführend: Stückliste mit Haarlinien */}
-      <Section tight labelledBy="weiter-titel">
+      <Section tone={toneWeiter} tight labelledBy="weiter-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading id="weiter-titel" title="Passend dazu" className="lg:col-span-4" />
 

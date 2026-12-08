@@ -184,16 +184,31 @@ export function abPreisJeSystem<A extends SystemAusfuehrung>(
  * günstigste aktive Bauform mit bestätigtem Grundpreis. Führt der Katalog Hersteller, ist deren Wahl Pflicht
  * (`herstellerModus` „katalog“); dann kommt der kleinste bestätigte Aufpreis eines passenden Herstellers dazu, wie
  * die Bauformwahl im Konfigurator rechnet. Ohne bestellbare Kombination `null`, dann steht kein Betrag da (G9).
+ *
+ * Mit `sonderfunktion` zählen nur Bauformen, für die es eine aktive Funktion außer „standard“ mit bestätigtem
+ * Aufpreis gibt (Not- und Gefahrenfunktion); deren kleinster Aufpreis kommt dazu, wie `priceCylinderOrder` rechnet.
+ * Sonst stünde auf einer Seite zur Gefahrenfunktion der Preis des Halbzylinders ohne sie (R9, A-118).
  */
-export function abPreisKatalog(catalog: Pick<CylinderCatalog, 'forms' | 'manufacturers'>): number | null {
-  const formen = catalog.forms.filter((f) => f.active && !f.priceUnconfirmed);
-  if (formen.length === 0) return null;
+export function abPreisKatalog(
+  catalog: Pick<CylinderCatalog, 'forms' | 'manufacturers'> & Partial<Pick<CylinderCatalog, 'functions'>>,
+  optionen: { sonderfunktion?: boolean } = {},
+): number | null {
+  const grundpreise = catalog.forms
+    .filter((f) => f.active && !f.priceUnconfirmed)
+    .flatMap((f) => {
+      if (!optionen.sonderfunktion) return [{ form: f.id, cents: f.basePriceCents }];
+      const aufpreise = (catalog.functions ?? [])
+        .filter((fn) => fn.id !== 'standard' && fn.active && !fn.priceUnconfirmed && fn.forms.includes(f.id))
+        .map((fn) => fn.surchargeCents);
+      return aufpreise.length > 0 ? [{ form: f.id, cents: f.basePriceCents + Math.min(...aufpreise) }] : [];
+    });
+  if (grundpreise.length === 0) return null;
   const hersteller = aktiveHersteller(catalog);
-  if (hersteller.length === 0) return Math.min(...formen.map((f) => f.basePriceCents));
-  const preise = formen.flatMap((f) =>
+  if (hersteller.length === 0) return Math.min(...grundpreise.map((g) => g.cents));
+  const preise = grundpreise.flatMap((g) =>
     hersteller
-      .filter((h) => !h.priceUnconfirmed && (h.forms.length === 0 || h.forms.includes(f.id)))
-      .map((h) => f.basePriceCents + h.surchargeCentsPerCylinder),
+      .filter((h) => !h.priceUnconfirmed && (h.forms.length === 0 || h.forms.includes(g.form)))
+      .map((h) => g.cents + h.surchargeCentsPerCylinder),
   );
   return preise.length > 0 ? Math.min(...preise) : null;
 }

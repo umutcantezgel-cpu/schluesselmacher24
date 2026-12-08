@@ -9,9 +9,9 @@ import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
-import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import { ZylinderKaufAbschnitt, kaufkarten, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
@@ -120,9 +120,16 @@ export default async function SecurityDetailPage(props: PageProps) {
     return true;
   });
 
-  // Flächen wechseln: Umfang weiß, dann Recht (Grau) oder Weitere (Grau), danach der jeweils andere Ton.
-  const toneWeitere = showLegal ? 'default' : 'muted';
-  const toneLinks = showLegal ? 'muted' : 'default';
+  // Flächen wechseln: Umfang weiß, danach abwechselnd in der Folge, in der die Abschnitte wirklich erscheinen
+  // (Kaufen, Artikel, Recht, Weitere, Passende Seiten; A-118).
+  const zeigtKauf = !!(kaufwege && kaufDaten?.zeigen && kaufkarten(kaufwege, kaufDaten).length > 0);
+  const [toneKauf, toneArtikel, toneRecht, toneWeitere, toneLinks] = wechselndeFlaechen([
+    zeigtKauf,
+    !!artikelTreffer,
+    showLegal,
+    others.length > 0,
+    true,
+  ]);
   const foto = page.image.bild?.url ? page.image.bild : undefined;
 
   return (
@@ -187,15 +194,16 @@ export default async function SecurityDetailPage(props: PageProps) {
           wege={kaufwege}
           lead="Neue Zylinder nach Maß kommen mit neuen Schlüsseln. Sie wählen Bauform und Maße und legen die Zylinder direkt in den Warenkorb."
           ziehschutz
+          tone={toneKauf}
         />
       )}
 
       {/* Artikel der passenden Shop-Kategorie, sobald veröffentlichte da sind */}
-      <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} />
+      <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} tone={toneArtikel} />
 
       {/* Recht und Verantwortung, wenn die Leistung es berührt: Kasten mit Haarlinien */}
       {showLegal && (
-        <Section tone="muted" tight labelledBy="recht-titel">
+        <Section tone={toneRecht} tight labelledBy="recht-titel">
           <div role="note" className="flex gap-4 rounded-karte border border-border bg-surface p-5 sm:p-6">
             <GlyphInfo size={22} className="mt-1 shrink-0 text-accent" />
             <div className="min-w-0">

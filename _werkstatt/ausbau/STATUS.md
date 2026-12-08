@@ -230,3 +230,10 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Prüfung: tsc, ESLint, Unit 7057, DB 234, Build; Browser 390 und 1440 px ohne Befund
   - Offen: Inhaberfragen aus A-118, echter Verkauf (A-087, A-093), MA-74
   - Nächster Schritt: Livegang 23 öffentlich prüfen, dann auf den Nutzer warten
+- 2026-12-08 13:19 · Sitzung lucid-maxwell · Livegang 23 öffentlich geprüft, Nachbesserung 23b (A-118)
+  - Fertig:
+    - Livegang 23 seit 12:39:46 live: Kaufabschnitte auf 5 Seiten bei 390 und 1440 px ohne Befund, Querleisten 0/150 Rücksprünge, /admin/login 200
+    - Unabhängige Durchsicht: 7 kleine Mängel bestätigt und behoben (Preis Gefahrenfunktion GZ, Schließplan-Karte, Artikel ohne Kategorie, Lesezeitleiste, Flächenwechsel, Verzug in Querleisten, Doku sm24-pop)
+    - Prüfung: tsc, ESLint, Unit 7062, Build
+  - Nächster Schritt: Livegang 23b öffentlich prüfen
+

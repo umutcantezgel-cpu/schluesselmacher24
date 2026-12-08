@@ -384,7 +384,7 @@ CSS zuerst, kein SMIL, keine Dauerbewegung ohne Grund. Klassen aus `globals.css`
 | `sm24-draw` | Linie zeichnet sich | Element braucht `pathLength={1}` |
 | `sm24-reveal` | blendet von unten ein | |
 | `sm24-fade` | blendet ein, ohne sich zu bewegen | z. B. Material und Fräser im `profilschnitt` |
-| `sm24-pop` | wächst aus der Mitte | Punkte, Haken, Marker |
+| `sm24-pop` | wächst aus der Mitte (HTML); in SVG nur Einblenden (A-118) | Punkte, Haken, Marker |
 | `sm24-dash` | laufende Strichlinie | Funk, Signal, Datenfluss; höchstens 3 Durchgänge |
 | `sm24-schritt-vor` · `-zurueck` | Schrittwechsel im Ablauf (B-11) | `flow-shell` |
 | `sm24-scrub-y` · `-x` · `-marke` | an das Scrollen gebunden (B-03) | nur mit `view()`-Timeline; Startseite |

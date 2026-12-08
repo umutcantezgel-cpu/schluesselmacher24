@@ -1255,9 +1255,19 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Sanfte Sprünge zu Ankern nur bei Bewegung „an“; Seitenwechsel bleiben sofort (`data-scroll-behavior="smooth"`).
   - Bewegungsschalter „ruhig“, Design, Farben, Schriften unverändert.
 - Umbau Kauf:
-  - Neuer Baustein „Direkt bestellen“ mit Karten für BKS PZ 88 Einzel- und Sperrschließung, BKS mit Not- und Gefahrenfunktion, gleichschließende Zylinder und Schließplan. Preise nur aus dem Bestand („ab“ aus bestätigten Preisen, sonst keine Karte), immer mit Preishinweis (R9, G9).
+  - Neuer Baustein „Direkt bestellen“ mit Karten für BKS PZ 88 Einzel- und Sperrschließung, BKS mit Not- und Gefahrenfunktion, gleichschließende Zylinder und Schließplan. Preise nur aus dem Bestand („ab“ nur aus Preisen ohne den Haken „Preis nicht bestätigt“, MA-49 bleibt offen; sonst keine Karte), immer mit Preishinweis (R9, G9).
   - Eingebunden auf `/tuer-und-schliesstechnik` und fünf Unterseiten, zwei Seiten Sicherheitstechnik, `/schliessanlagen`, vier Ratgebern, drei Tutorials, `/artikel` und zwei Artikelkategorien (nur solange dort keine Artikel stehen), im Warenkorb als weitere Wege; Startseite und `/shop` zeigen den Ab-Preis der gleichschließenden Zylinder; die Suche findet die Konfiguratoren.
   - Gepflegte Artikel einer passenden Kategorie (bis zu vier) erscheinen auf den Leistungsseiten.
   - Die Schnappschussprüfung der Preise für `/shop` zeigt jetzt 19,90 € und 29,00 €: beides bestehende Ab-Preise, kein neuer Preis.
 - Prüfung: Typprüfung, ESLint, Unit 7057, DB 234, Build grün; Browser lokal bei 390 und 1440 px auf sechs Seiten: kein Überlauf, keine Laufzeitfehler, alle Kaufkarten führen in Konfiguratoren.
+- Nachbesserung nach unabhängiger Durchsicht (fünf Blickwinkel, jeder Befund von einem Skeptiker gegengeprüft; 16 gemeldet, 7 bestätigt, 9 widerlegt), Livegang 23b:
+  - Tutorial „Not- und Gefahrenfunktion“: Die GZ-Karte zeigte den Halbzylinder-Preis (29,00 €); jetzt eigene Karte „Gleichschließende Zylinder mit Gefahrenfunktion“ mit Bauform und Funktionsaufpreis (ab 51,00 €, R9).
+  - Karte „Schließplan selbst anlegen“ entfällt, sobald der Katalog Hersteller führt, weil der Planer dann nur ein Angebot macht.
+  - Artikel ohne Kategorie zählen im Abschnitt der ersten Artikel-Kategorie mit, wie in deren Liste unter /artikel.
+  - Ratgeber: Die Lesezeitleiste misst wieder nur Text und nächsten Schritt, nicht den Kaufblock.
+  - Flächen wechseln wieder lückenlos (Dokument 09, Abschnitt 2.2) auf `/tuer-und-schliesstechnik`, deren Unterseiten, `/sicherheitstechnik/[slug]` und `/schliessanlagen`, je nachdem, welche neuen Abschnitte erscheinen (`wechselndeFlaechen`).
+  - Querleisten mobil ohne gestaffelten Verzug: Karten erscheinen beim Wischen sofort.
+  - `sm24-pop` in SVG blendet nur ein (Grund: SVG-Layout je Bild beim Scrollen); in globals.css, README und KERN vermerkt.
+  - Widerlegt unter anderem: Ab-Preis 29,00 € sei unbestätigt (er steht ohne Haken seit jeher auf der GZ-Seite und im Konfigurator, MA-49 unverändert); Inhalte blieben bis zum Hydrieren unsichtbar (Bauweise seit M2, nicht neu).
+  - Prüfung: Typprüfung, ESLint, Unit 7062, Build grün; Browser lokal bei 390 und 1440 px auf sieben Seiten ohne Überlauf, Laufzeitfehler oder gleiche Nachbarflächen.
 - Offen für den Inhaber (G9): Hinweis von ABUS-Seiten auf BKS; Vorauswahl „Keine Vorgabe“ im GZ-Konfigurator; Versandklasse in der Artikelliste; BKS-Doppelzylinder 39,00 € im GZ-Katalog gegenüber 29,90 € bei PZ 88. Echter Verkauf bleibt bis Datenbank, Stripe und Freigabe aus (A-087, A-093).

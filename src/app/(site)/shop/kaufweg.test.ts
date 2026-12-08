@@ -108,6 +108,25 @@ describe('abPreisKatalog (Kaufabschnitte 12/2026)', () => {
   it('ergibt mit dem gepflegten Katalog einen Betrag', () => {
     expect(abPreisKatalog(katalog)).toBe(Math.min(...katalog.forms.filter((f) => f.active && !f.priceUnconfirmed).map((f) => f.basePriceCents)));
   });
+
+  it('mit Sonderfunktion: nur Bauformen mit aktiver, bestätigter Funktion außer „standard“, samt deren Aufpreis (R9)', () => {
+    const funktion = (id: string, surchargeCents: number, forms: ('doppelzylinder' | 'knaufzylinder' | 'halbzylinder')[], extra = {}) => ({
+      ...katalog.functions[0],
+      id,
+      surchargeCents,
+      forms,
+      active: true,
+      ...extra,
+    });
+    const forms = [form('halbzylinder', 2900), form('doppelzylinder', 3900), form('knaufzylinder', 4900)];
+    const standard = funktion('standard', 0, ['halbzylinder', 'doppelzylinder', 'knaufzylinder']);
+    expect(abPreisKatalog({ forms, manufacturers: [], functions: [standard, funktion('gf', 1200, ['doppelzylinder'])] }, { sonderfunktion: true })).toBe(5100);
+    expect(abPreisKatalog({ forms, manufacturers: [], functions: [standard, funktion('gf', 1200, ['doppelzylinder'], { priceUnconfirmed: true })] }, { sonderfunktion: true })).toBeNull();
+    expect(abPreisKatalog({ forms, manufacturers: [], functions: [standard] }, { sonderfunktion: true })).toBeNull();
+    expect(abPreisKatalog({ forms, manufacturers: [hersteller(300)], functions: [standard, funktion('gf', 1200, ['doppelzylinder'])] }, { sonderfunktion: true })).toBe(5400);
+    // Ohne die Option zählt die Funktion nicht.
+    expect(abPreisKatalog({ forms, manufacturers: [], functions: [standard, funktion('gf', 1200, ['doppelzylinder'])] })).toBe(2900);
+  });
 });
 
 type Testartikel = {

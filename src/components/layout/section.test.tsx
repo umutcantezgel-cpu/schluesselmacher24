@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Section, SectionHeading } from './section';
+import { Section, SectionHeading, wechselndeFlaechen } from './section';
 
 const link = { href: '/autoschluessel', label: 'Alle Autoschlüssel' };
 
@@ -85,5 +85,14 @@ describe('Sektionslink mit Zähler (E2-07, A-110)', () => {
     const html = renderToStaticMarkup(<SectionHeading title="Artikel" link={{ href: '/x', label: 'Alle Artikel' }} />);
     expect(html).toContain('Alle Artikel');
     expect(html).not.toContain('(');
+  });
+});
+
+describe('wechselndeFlaechen (A-118)', () => {
+  it('wechselt nur bei sichtbaren Abschnitten, ab dem Ton davor', () => {
+    expect(wechselndeFlaechen([true, true, true])).toEqual(['muted', 'default', 'muted']);
+    const t = wechselndeFlaechen([false, true, false, true]);
+    expect([t[1], t[3]]).toEqual(['muted', 'default']);
+    expect(wechselndeFlaechen([true, true], 'muted')).toEqual(['default', 'muted']);
   });
 });

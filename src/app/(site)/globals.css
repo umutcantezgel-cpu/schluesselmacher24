@@ -611,7 +611,7 @@ header a[aria-label$='Startseite'] > span {
    - `.sm24-draw`   Linie zeichnet sich (Element braucht pathLength="1")
    - `.sm24-reveal` Element blendet von unten ein
    - `.sm24-fade`   Element blendet ein, ohne sich zu bewegen
-   - `.sm24-pop`    Element wächst aus seiner Mitte (Punkte, Haken, Marker)
+   - `.sm24-pop`    Element wächst aus seiner Mitte (Punkte, Haken, Marker); in SVG nur Einblenden (A-118)
    - `.sm24-dash`   laufende Strichlinie (Signal, Funk) — ein Durchgang: das Signal
                     geht einmal hinaus (Sichtabnahme E4-L-23, WCAG 2.2.2)
    - `.sm24-scrub-*` an das Scrollen gebundene Szenen (B-03)

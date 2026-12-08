@@ -228,6 +228,13 @@ describe('Produkte einer Kategorie auf einer Bereichsseite (B28-SHOP-01)', () =>
     expect(abschnitt?.kategorie.name).toBe('Elektronische Zutrittslösungen');
   });
 
+  it('in der ersten Artikel-Kategorie zählen Artikel ohne Kategorie mit, wie in ihrer Liste unter /artikel (A-118)', () => {
+    const erste = ersteArtikelKategorie(k)!;
+    const abschnitt = kategorieAbschnitt(k, [{ id: 'd' }, { id: 'e', example: true }], erste.id);
+    expect(abschnitt?.artikel.map((a) => a.id)).toEqual(['d']);
+    expect(abschnitt?.pfad).toBe('/artikel');
+  });
+
   it('eine verborgene Kategorie zeigt nichts', () => {
     const verborgen = k.map((x) => (x.id === ZUTRITT_KATEGORIE ? { ...x, sichtbar: false } : x));
     expect(kategorieAbschnitt(verborgen, [{ id: 'a', categoryId: ZUTRITT_KATEGORIE }], ZUTRITT_KATEGORIE)).toBeNull();

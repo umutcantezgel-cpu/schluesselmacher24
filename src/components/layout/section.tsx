@@ -40,6 +40,23 @@ export interface SectionProps {
 }
 
 /**
+ * Wechselnde Flächen (Leistungsseiten, Dokument 09, Abschnitt 2.2: zwei gleiche Flächen stehen nie nebeneinander):
+ * Töne für eine Folge von Abschnitten, von denen manche fehlen können. Nur sichtbare Abschnitte wechseln den Ton;
+ * `vorher` ist der Ton des Abschnitts davor. Der Ton eines fehlenden Abschnitts ist ohne Bedeutung (A-118).
+ */
+export function wechselndeFlaechen(
+  sichtbar: readonly boolean[],
+  vorher: 'default' | 'muted' = 'default',
+): ('default' | 'muted')[] {
+  let ton = vorher;
+  return sichtbar.map((da) => {
+    const naechster = ton === 'default' ? 'muted' : 'default';
+    if (da) ton = naechster;
+    return naechster;
+  });
+}
+
+/**
  * Abschnitt mit fließendem Rhythmus (`py-section`). Der Inhalt liegt in einem
  * `InView`: Einstiegsbewegungen darin (`sm24-*`) starten erst, wenn der Abschnitt
  * ins Bild kommt (KERN K-007).
