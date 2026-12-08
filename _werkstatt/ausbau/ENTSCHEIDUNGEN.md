@@ -1181,3 +1181,25 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - Abgelehnt unter anderem: alte Akten von Modell- und Deployment-Kennungen zu bereinigen (sie liegen seit dem 16.11. im öffentlichen Verlauf, der nie umgeschrieben wird) und ein angeblicher Widerspruch der Push-Regeln.
     - Vom Orchestrator: keine Weckrufe, solange nur gewartet wird (wie A-041). Im Prüfwerkzeug `livegang/lauf.sh` zeigt die Zeile zu `http.mjs` jetzt dessen eigenen Rückgabewert.
 - Offen: alles aus Abschnitt 3 von `UEBERGABE.md`, vor allem der Runde-4-Lauf (A-113) und MA-74.
+
+## A-115 · Livegang 21: Bild-Commit F5e des Nutzers nachgetragen, Übergabe-Prompt nachgeführt (2026-12-08 06:31, Nutzer)
+- Der Nutzer schrieb am 08.12. um 06:31: „alles live stellen und den prompt für die neue session sofort ausgeben“. Wie in A-114 hebt das G2 und G3 für genau diesen Schritt auf: Fast-Forward von main auf den nachgeführten Stand. Danach bleibt die Sitzung 5e517e4d beendet.
+- Vorgefunden um 06:31:
+  - main stand nicht mehr auf dem eingefrorenen Stand 678d202, sondern auf 6874dfe. Das ist ein Commit des Nutzers von 05:11, per GitHub direkt auf main: „F5e: 12 weitere generierte Bilder in _werkstatt/ausbau/bilder/eingang (gesamt 338)“. Er baut auf 678d202 auf und enthält nur zwölf Rohbilder `Gemini_Generated_Image_*.jpeg`, zusammen rund 23 MB.
+  - Formate: fünf mit 2048 × 2048, drei mit 16:9 (2752 × 1536, 2720 × 1530), vier mit 4:3 (2336 × 1752, 2400 × 1792); kein Hochformat. Zu welchen Bildaufträgen sie gehören, ist offen; ein Chrome-Protokoll liegt nicht bei.
+  - Vercel hat aus 6874dfe ein Produktions-Deployment gebaut: READY, alle sechs Domains, keine Laufzeitfehler seit dem 07.12. um 19:20.
+  - Im Ordner `bilder/eingang/` liegen jetzt 328 Rohbilder, zusammen 338 Dateien mit rund 737 MB (MA-74 nachgeführt).
+- Umgesetzt:
+  - den Prompt zuerst ausgegeben, wie verlangt;
+  - Grundlinie der Produktion gezogen (06:34 bis 06:38): 93 Bild-IDs, 858 Beträge auf 82 Seiten, 60 Beispiele mit 404, Fehlerseite 404 mit dem Satz zu KI-Symbolbildern, Suchindex mit noindex;
+  - Arbeitsbranch per Fast-Forward auf 6874dfe;
+  - `UEBERGABE.md` nachgeführt:
+    - F5e als erste Lieferung in Abschnitt 3A, samt der Frage an den Nutzer, ob die Bilder nach bestandener Prüfung ohne weitere Rückfrage live gehen;
+    - ein Startschritt für den Fall, dass main weiter ist als der Branch;
+    - die Warnung, das Einlesewerkzeug nie ohne `--eingang` aufzurufen, weil sein Standardordner `bilder/eingang/` ist;
+    - die neuen Zahlen zu MA-74 und die nächste Nummer A-116;
+  - PRUEFPUNKT, MA-74 und Herzschlag nachgeführt;
+  - Fast-Forward von main auf diesen Stand (Livegang 21, nur Werkstatt-Dateien).
+- Die Bilder F5e sind damit nicht auf der Webseite. Zuordnung, Prüfung und Einlesen macht die neue Sitzung (`UEBERGABE.md` 3A).
+- Prüfung nach dem Push: folgt in diesem Eintrag.
+- Offen: alles aus Abschnitt 3 von `UEBERGABE.md`, zuerst F5e.
