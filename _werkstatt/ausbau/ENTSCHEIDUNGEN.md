@@ -1201,7 +1201,22 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - PRUEFPUNKT, MA-74 und Herzschlag nachgeführt;
   - Fast-Forward von main auf diesen Stand (Livegang 21, nur Werkstatt-Dateien).
 - Die Bilder F5e sind damit nicht auf der Webseite. Zuordnung, Prüfung und Einlesen macht die neue Sitzung (`UEBERGABE.md` 3A).
-- Prüfung nach dem Push: folgt in diesem Eintrag.
+- Fast-Forward main 6874dfe..3cf5c9f um 06:41:07. Vercel baute daraus ein Produktions-Deployment: READY um 06:44:24, alle sechs Domains, kein Alias-Fehler. Die Startseite liefert es seit 06:44:43 aus.
+- Öffentlich geprüft, nur lesend, höchstens ein Abruf je Sekunde, mit `werkzeuge/livegang/lauf.sh` gegen die Grundlinie von 06:34:
+  - 161 Seiten und Fehlerseite: keine Abweichung der Messwerte (noindex in Kopf und Meta, Satz zu KI-Symbolbildern, 93 Bild-IDs, 858 Beträge auf 82 Seiten, 60 Beispiele mit 404);
+  - HTML nach dem Ersetzen der Deployment-Kennung auf 148 von 162 Seiten bytegleich. Auf allen 162 sind Markup ohne Skripte, sichtbarer Text, Skriptdateien und RSC-Zeilen gleich; es unterscheidet sich nur die Reihenfolge der RSC-Nutzlast;
+  - Suchindex mit noindex und gleicher Größe, robots.txt gleich, die fünf Nebendomains leiten mit 308 auf www;
+  - keine Laufzeitfehler seit 05:00.
+- Gegenprüfung (Ultracode, A-109), je zwei Prüfer mit Haiku:
+  - Übergabe-Prompt und Akten: alle sechs Behauptungen zu F5e, den Zahlen, dem Einlesewerkzeug und den Nummern bestätigt.
+    - Übernommen: Das Einlesewerkzeug schneidet auf das Master-Maß zu und vergrößert nie; beim Kopfbild warnt es erst unter 1920 px. `UEBERGABE.md` 3A Schritt 2 und PRUEFPUNKT nennen jetzt die Verluste je Format. Von F5e haben nur die drei 16:9-Bilder die volle Kopfbildbreite von 2560 px.
+    - Die übrigen Befunde (Prüfergebnis hier, STATUS, Wortlaut des Herzschlags) sind mit diesem Nachtrag erledigt.
+  - Produktion und Vercel: alle prüfbaren Behauptungen bestätigt.
+    - Bestätigt: Deployment READY mit Ziel production und Commit 3cf5c9f, alle sechs Domains ohne Alias-Fehler; das Deployment von 6874dfe ist Rückfallkandidat; keine Laufzeitfehler; zwölf eigene Stichproben mit gleichem sichtbarem Text (acht davon bytegleich), überall noindex und der Satz zu KI-Symbolbildern; sitemap.xml mit 154 Einträgen; die fünf Nebendomains mit 308.
+    - Widerlegt: der als „hoch“ gemeldete Befund, noindex auf der Produktion sei im Code nicht vorgesehen. `src/lib/umgebung.ts` sperrt die Indexierung im Schaufenster mit Absicht: Eine Seite, die keine Bestellung annimmt, zählt wie eine Vorschau (`istSichtpruefung`, A-042, A-087). Aufheben nur mit dem Inhaber (MA-23, MA-64).
+    - Ohne Folgen: Die Behauptung nannte den Zwischencommit 11427a6 nicht (er ändert nur dieselben Akten); das lokale main im Container ist veraltet, maßgeblich ist origin/main. Die zwölf Rohbilder im öffentlichen Repo sind MA-74.
+  - Die Skripte beider Gegenprüfungen liegen in `werkzeuge/workflows/` (`lg21-uebergabe-gegenpruefung.js`, `lg21-gegenpruefung.js`).
+- Danach zieht ein zweiter Fast-Forward main auf den Stand mit diesen Akten (nur Werkstatt-Dateien), wie in A-114.
 - Offen: alles aus Abschnitt 3 von `UEBERGABE.md`, zuerst F5e.
 
 ## A-116 · F5e: elf Bilder der Runde 4 an ihren Stellen, fünf Zeichnungen eingebunden, Livegang 22 (2026-12-08 07:10, Nutzer und Orchestrator)

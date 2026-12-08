@@ -205,6 +205,15 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Übergabe-Prompt UEBERGABE.md geschrieben und gegengeprüft: drei Prüfer und Jury, 10 Befunde angepasst übernommen, 5 abgelehnt, 2 eigene der Jury; MA-74 und PRUEFPUNKT mit der genauen Zahl der Rohbilder
   - Offen: Runde-4-Lauf des Nutzers, MA-74, Entscheidungen von Nutzer und Inhaber (UEBERGABE.md Abschnitt 3)
   - Nächster Schritt: Die neue Sitzung startet mit UEBERGABE.md und wartet dann auf den Nutzer
+- 2026-12-08 06:31 · Sitzung 5e517e4d · Livegang 21 und Nachtrag F5e (A-115)
+  - Fertig:
+    - Vorgefunden: Bild-Commit F5e des Nutzers (6874dfe, 05:11, zwölf Rohbilder per GitHub auf main); die Produktion lief damit ohne Fehler
+    - Übergabe-Prompt nachgeführt und sofort ausgegeben; PRUEFPUNKT, MA-74 und Herzschlag nachgeführt
+    - Livegang 21: main per Fast-Forward 6874dfe..3cf5c9f, nur Werkstatt-Dateien; seit 06:44:43 auf allen sechs Domains
+    - Öffentliche Prüfung gegen die Grundlinie von 06:34: Messwerte ohne Abweichung, sichtbarer Text auf allen 162 Seiten gleich, HTML auf 148 bytegleich, robots.txt gleich, Nebendomains mit 308, keine Laufzeitfehler
+    - Gegenprüfung: Übergabe-Prompt und Akten bestätigt, Hinweis zu Format und Zuschnitt ergänzt; Produktion und Vercel bestätigt, ein Befund zu noindex widerlegt (Schaufenster, A-087)
+  - Offen: F5e zuordnen, prüfen und einlesen (neue Sitzung), weitere Bilder aus Runde 4, MA-74, Entscheidungen von Nutzer und Inhaber (UEBERGABE.md Abschnitt 3)
+  - Nächster Schritt: Die neue Sitzung startet mit UEBERGABE.md
 - 2026-12-08 07:10 · Sitzung lucid-maxwell · F5e und Livegang 22 (A-116)
   - Fertig:
     - F5e zugeordnet und eingelesen: DE-01, DE-03, DE-05, DE-07, DE-10, L06, L08, L24, L29, L52, R07; Register 116 Einträge
