@@ -1211,7 +1211,10 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Übergabe-Prompt und Akten: alle sechs Behauptungen zu F5e, den Zahlen, dem Einlesewerkzeug und den Nummern bestätigt.
     - Übernommen: Das Einlesewerkzeug schneidet auf das Master-Maß zu und vergrößert nie; beim Kopfbild warnt es erst unter 1920 px. `UEBERGABE.md` 3A Schritt 2 und PRUEFPUNKT nennen jetzt die Verluste je Format. Von F5e haben nur die drei 16:9-Bilder die volle Kopfbildbreite von 2560 px.
     - Die übrigen Befunde (Prüfergebnis hier, STATUS, Wortlaut des Herzschlags) sind mit diesem Nachtrag erledigt.
-  - Produktion und Vercel: Die Gegenprüfung läuft; ihr Ergebnis folgt in diesem Eintrag.
+  - Produktion und Vercel: alle prüfbaren Behauptungen bestätigt.
+    - Bestätigt: Deployment READY mit Ziel production und Commit 3cf5c9f, alle sechs Domains ohne Alias-Fehler; das Deployment von 6874dfe ist Rückfallkandidat; keine Laufzeitfehler; zwölf eigene Stichproben mit gleichem sichtbarem Text (acht davon bytegleich), überall noindex und der Satz zu KI-Symbolbildern; sitemap.xml mit 154 Einträgen; die fünf Nebendomains mit 308.
+    - Widerlegt: der als „hoch“ gemeldete Befund, noindex auf der Produktion sei im Code nicht vorgesehen. `src/lib/umgebung.ts` sperrt die Indexierung im Schaufenster mit Absicht: Eine Seite, die keine Bestellung annimmt, zählt wie eine Vorschau (`istSichtpruefung`, A-042, A-087). Aufheben nur mit dem Inhaber (MA-23, MA-64).
+    - Ohne Folgen: Die Behauptung nannte den Zwischencommit 11427a6 nicht (er ändert nur dieselben Akten); das lokale main im Container ist veraltet, maßgeblich ist origin/main. Die zwölf Rohbilder im öffentlichen Repo sind MA-74.
   - Die Skripte beider Gegenprüfungen liegen in `werkzeuge/workflows/` (`lg21-uebergabe-gegenpruefung.js`, `lg21-gegenpruefung.js`).
 - Danach zieht ein zweiter Fast-Forward main auf den Stand mit diesen Akten (nur Werkstatt-Dateien), wie in A-114.
 - Offen: alles aus Abschnitt 3 von `UEBERGABE.md`, zuerst F5e.

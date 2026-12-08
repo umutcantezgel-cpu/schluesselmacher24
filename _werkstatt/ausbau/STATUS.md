@@ -1,4 +1,4 @@
-STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe ÜBERGABE (A-114, A-115): Livegang 21 erledigt, Bild-Commit F5e nachgetragen, main = Arbeitsbranch · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.) · Kriterien 0/22 (ABNAHME seit 16.11. nicht fortgeschrieben) · Ausnahmen 0 · Bestand grün (b963ecf) · Herzschlag 06:41 · Fenster offen · Woche offen · Tempomat offen · Nächster Schritt: neue Sitzung nach _werkstatt/ausbau/UEBERGABE.md
+STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe ÜBERGABE (A-114, A-115): Livegang 21 erledigt, Bild-Commit F5e nachgetragen, main = Arbeitsbranch · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.) · Kriterien 0/22 (ABNAHME seit 16.11. nicht fortgeschrieben) · Ausnahmen 0 · Bestand grün (b963ecf) · Herzschlag 06:52 · Fenster offen · Woche offen · Tempomat offen · Nächster Schritt: neue Sitzung nach _werkstatt/ausbau/UEBERGABE.md
 
 # STATUS
 
@@ -211,6 +211,6 @@ STATUS · Sitzung 5e517e4d · Branch claude/charming-heisenberg-q4ocfc · Etappe
     - Übergabe-Prompt nachgeführt und sofort ausgegeben; PRUEFPUNKT, MA-74 und Herzschlag nachgeführt
     - Livegang 21: main per Fast-Forward 6874dfe..3cf5c9f, nur Werkstatt-Dateien; seit 06:44:43 auf allen sechs Domains
     - Öffentliche Prüfung gegen die Grundlinie von 06:34: Messwerte ohne Abweichung, sichtbarer Text auf allen 162 Seiten gleich, HTML auf 148 bytegleich, robots.txt gleich, Nebendomains mit 308, keine Laufzeitfehler
-    - Gegenprüfung: Übergabe-Prompt und Akten bestätigt, Hinweis zu Format und Zuschnitt ergänzt; Gegenprüfung von Produktion und Vercel läuft
+    - Gegenprüfung: Übergabe-Prompt und Akten bestätigt, Hinweis zu Format und Zuschnitt ergänzt; Produktion und Vercel bestätigt, ein Befund zu noindex widerlegt (Schaufenster, A-087)
   - Offen: F5e zuordnen, prüfen und einlesen (neue Sitzung), weitere Bilder aus Runde 4, MA-74, Entscheidungen von Nutzer und Inhaber (UEBERGABE.md Abschnitt 3)
   - Nächster Schritt: Die neue Sitzung startet mit UEBERGABE.md
