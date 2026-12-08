@@ -220,4 +220,5 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Zeichnungen eingebunden: Warenkorb leer, Nachweis-Kästen, Einsende-Ablauf; Baustein KleineZeichnung mit Test
     - Prüfung: tsc, ESLint, Unit 7042 Tests, Build 208 Seiten; Browser 16 Seiten bei 1440 und 390 px ohne Überlauf und Laufzeitfehler
   - Offen: übrige Runde-4-Aufträge, MA-74, Bildwahl des Inhabers
-  - Nächster Schritt: Livegang 22 öffentlich prüfen; danach auf den Nutzer warten
+    - Livegang 22: main 043fc9a, seit 07:14:55 live; öffentliche Sichtprobe 32 Aufrufe ohne Befund
+  - Nächster Schritt: auf den Nutzer warten
