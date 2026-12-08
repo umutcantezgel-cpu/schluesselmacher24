@@ -1,10 +1,10 @@
 # Workflow-Skripte der Sitzung 5e517e4d (Archiv)
 
-Die Skripte für das Workflow-Werkzeug von Claude Code, mit denen diese Sitzung vom 5. bis 7.12.2026 gearbeitet hat: Bildzuordnung (F5b bis F5d), Prompt-Prüfungen (Runde 3 und 4), Livegang-Prüfungen (LG13 bis LG20), Shop-Wellen und Fusionslauf. Sie liegen hier nur als Muster und Beleg, sie laufen nicht von selbst.
+Die Skripte für das Workflow-Werkzeug von Claude Code, mit denen diese Sitzung vom 5. bis 8.12.2026 gearbeitet hat: Bildzuordnung (F5b bis F5d), Prompt-Prüfungen (Runde 3 und 4), Livegang-Prüfungen (LG13 bis LG21), Shop-Wellen und Fusionslauf. Sie liegen hier nur als Muster und Beleg, sie laufen nicht von selbst.
 
 - Wiederverwenden: Skript lesen, Pfade anpassen (sie zeigen auf den Scratchpad der alten Sitzung, der mit dem Container verloren ist) und als `script` an das Workflow-Werkzeug geben.
 - Modelle stehen in jedem `agent()`-Aufruf ausdrücklich (Leitstand: Haiku als Regel, Opus nur für Stufe 3, Jury und HALT-Bestätigung). Agenten committen nie.
-- Besonders nützlich für die nächsten Schritte: `f5d-zuordnung.js`, `f5c-zuordnung.js`, `f5c-jury.js`, `f5b-bilder-zuordnen.js` (gelieferte Bilder zuordnen und auswählen), `lg20-gegenpruefung.js`, `lg19-gegenpruefung.js` und `lg18-oeffentliche-pruefung.js` (Livegang prüfen), `bp-json-4-gegenpruefung.js` und `bp-json-4-schlusspruefung.js` (Prompts prüfen).
+- Besonders nützlich für die nächsten Schritte: `f5d-zuordnung.js`, `f5c-zuordnung.js`, `f5c-jury.js`, `f5b-bilder-zuordnen.js` (gelieferte Bilder zuordnen und auswählen), `lg21-gegenpruefung.js`, `lg20-gegenpruefung.js`, `lg19-gegenpruefung.js` und `lg18-oeffentliche-pruefung.js` (Livegang prüfen), `bp-json-4-gegenpruefung.js` und `bp-json-4-schlusspruefung.js` (Prompts prüfen).
 
 | Datei | Stand (MEZ) | Zweck laut Skript |
 |---|---|---|
@@ -52,3 +52,5 @@ Die Skripte für das Workflow-Werkzeug von Claude Code, mit denen diese Sitzung 
 | `sm24-uebergabe-erheben.js` | 07.12. 18:22 | Stand von Webseite, offenen Aufgaben, Bildern und Prozess für den Übergabe-Prompt erheben (nur lesend) |
 | `lg20-gegenpruefung.js` | 07.12. 18:30 | Livegang 20: zwei unabhängige Prüfer prüfen Gleichheit der Produktion mit LG19 und die Auslieferung bei Vercel (nur lesend) |
 | `sm24-uebergabe-gegenpruefung.js` | 07.12. 18:40 | Übergabe-Prompt und Akten der Übergabe (A-114, PRUEFPUNKT, STATUS) gegen das Repository prüfen: drei Prüfer, Jury |
+| `lg21-uebergabe-gegenpruefung.js` | 08.12. 06:42 | Nachtrag F5e im Übergabe-Prompt und in den Akten (A-115, PRUEFPUNKT, MA-74) gegen das Repository widerlegen (nur lesend) |
+| `lg21-gegenpruefung.js` | 08.12. 06:50 | Livegang 21: zwei unabhängige Prüfer prüfen Gleichheit der Produktion und die Auslieferung bei Vercel (nur lesend) |
