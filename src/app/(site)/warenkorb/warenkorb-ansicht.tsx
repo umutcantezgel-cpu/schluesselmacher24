@@ -17,7 +17,8 @@ import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
-import { aufstellungZeilen, bestellungProblem, preisAufstellung, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
+import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
+import { aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import { standardPositionPruefen, standardPreisdaten, varianteBezeichnung, varianteMerkmalText, varianteNachId } from '@/lib/varianten';
@@ -82,6 +83,27 @@ type Position =
 /** Profil je Art der Warenkorbposition, auch wenn die Daten des Systems fehlen. */
 const SYSTEM_PROFIL: Record<SystemPosition['kind'], SystemProfil> = { 'bks-pz88': PZ88_PROFIL, 'abus-magtec': MAGTEC_PROFIL };
 
+/**
+ * Formbild je System ohne Produktfoto (A-119): dasselbe Symbolbild wie auf Shop-Kachel und Startseite (K19, K20), mit
+ * der Zeile „Symbolbild“ darunter, wie bei der Position „Gleichschließende Zylinder“ (K07). Das Foto der Bildstelle
+ * geht vor.
+ */
+const SYSTEM_POSITION_BILD: Record<SystemPosition['kind'], string> = {
+  'bks-pz88': SYSTEM_BILD['bks-pz-88'],
+  'abus-magtec': SYSTEM_BILD['abus-magtec'],
+};
+
+/** Systemseite BKS PZ 88 mit beiden Wegen (Einzel- und Sperrschließung) und ihren Ab-Preisen. */
+const BKS_SEITE = '/bks-pz-88';
+
+/**
+ * Weiterer Weg im Warenkorb (A-119, V-02): BKS PZ 88 nur mit freigegebenen Preisen, sonst keiner. Ziel ist die
+ * Systemseite wie bei Shop-Kachel und Startseite: Dort stehen Einzel- und Sperrschließung nebeneinander.
+ */
+export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: string; label: string } | null {
+  return preiseBestaetigt(pz88) ? { href: BKS_SEITE, label: 'BKS PZ 88' } : null;
+}
+
 /** Position eines Zylindersystems ohne Daten (etwa ohne Preisraster): nicht bestellbar. */
 const SYSTEM_FEHLT = 'Die Angaben zu diesem System sind gerade nicht verfügbar.';
 
@@ -143,6 +165,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
   // Der Warenkorb liegt im Browser. Vor dem Hydrieren wird bewusst nichts
   // angezeigt, damit Server- und Browserausgabe übereinstimmen.
   const geladen = useHydrated();
+  const bks = bksWeg(pz88);
 
   const positionen = useMemo<Position[]>(
     () =>
@@ -246,15 +269,21 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           <div className="min-w-0 flex-1">
             <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
             <p className="mt-2 text-small text-foreground-muted">
-              Hier sammeln Sie, was Sie direkt bestellen möchten. Gleichschließende Zylinder stellen
-              Sie selbst zusammen. Bei Schlüsseln nach Code sehen Sie auf der Seite, was Sie direkt
-              bestellen und was Sie anfragen können.
+              Hier sammeln Sie, was Sie direkt bestellen möchten. Gleichschließende Zylinder
+              {bks ? ' und BKS PZ 88' : ''} stellen Sie selbst zusammen. Bei Schlüsseln nach Code sehen
+              Sie auf der Seite, was Sie direkt bestellen und was Sie anfragen können.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/schluessel-nach-code">Schlüssel nach Code</ButtonLink>
               <ButtonLink href="/gleichschliessende-zylinder" variant="outline">
                 Gleichschließende Zylinder
               </ButtonLink>
+              {/* A-119 (V-02): der Weg mit freigegebenen Preisen, nur solange sie freigegeben sind */}
+              {bks && (
+                <ButtonLink href={bks.href} variant="outline" prefetch={false}>
+                  {bks.label}
+                </ButtonLink>
+              )}
             </div>
           </div>
         </CardBody>
@@ -579,14 +608,22 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
             className="font-semibold text-accent hover:underline"
           >
             Schlüssel nach Code
-          </Link>{' '}
-          oder{' '}
+          </Link>
+          {bks ? ', ' : ' oder '}
           <Link
             href="/gleichschliessende-zylinder/konfigurator"
             className="font-semibold text-accent hover:underline"
           >
             Zylinder-Konfigurator
           </Link>
+          {bks && (
+            <>
+              {' oder '}
+              <Link href={bks.href} prefetch={false} className="font-semibold text-accent hover:underline">
+                {bks.label}
+              </Link>
+            </>
+          )}
           .
         </p>
       </div>
@@ -716,7 +753,7 @@ function SystemPositionKarte({
   return (
     <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
       <div className="hidden sm:col-span-2 sm:block">
-        {/* Bildplatz mit Motivbeschreibung (R7): nur das Produktfoto der Bildstelle, kein Foto, das ein echtes Produkt vortäuscht. */}
+        {/* Produktfoto der Bildstelle; ohne Foto das Formbild des Systems mit der Zeile „Symbolbild“ (R7, A-119). */}
         <Bildrahmen
           foto={fotoDerStelle(mitFoto(
             {
@@ -727,6 +764,8 @@ function SystemPositionKarte({
             },
             bildstellen,
           ))}
+          bildId={SYSTEM_POSITION_BILD[item.kind]}
+          kaufweg
           ratio="1/1"
           einpassen="contain"
           sizes={VORSCHAU_GROESSE}

@@ -17,6 +17,7 @@ import {
   uploadGescheitertBei,
   vorbelegungAbweichung,
   type AnfrageSchritt,
+  type AnfrageVorbelegung,
   type FahrzeugAnfrageDaten,
   type FehlendeUnterlage,
   type FotoPlatz,
@@ -84,7 +85,7 @@ export function useFahrzeugAnfrage({
 }: {
   klasse: FormularKlasse;
   pflichtTabelle: PflichtTabelle;
-  vorbelegung?: Partial<Pick<FahrzeugAnfrageDaten, 'hersteller' | 'modell'>>;
+  vorbelegung?: Partial<AnfrageVorbelegung>;
   jahr: number;
 }): FahrzeugAnfrageZustand {
   const [dateien, setDateienZustand] = useState<UnterlagenDateien<PickedFile>>(leereUnterlagen<PickedFile>);
@@ -92,7 +93,9 @@ export function useFahrzeugAnfrage({
   const steps = useMemo(() => schritteFuer(klasse), [klasse]);
   const hersteller = vorbelegung?.hersteller ?? '';
   const modell = vorbelegung?.modell ?? '';
-  const initial = useMemo<FahrzeugAnfrageDaten>(() => ({ ...INITIAL, hersteller, modell }), [hersteller, modell]);
+  // Kennung der Reihe aus `?reihe=` (A-119): geht mit, damit Liste, Generation und Vorgang sie kennen.
+  const fahrzeugreihe = vorbelegung?.fahrzeugreihe ?? '';
+  const initial = useMemo<FahrzeugAnfrageDaten>(() => ({ ...INITIAL, hersteller, modell, fahrzeugreihe }), [hersteller, modell, fahrzeugreihe]);
   const validate = useCallback((daten: FahrzeugAnfrageDaten, schritt: string) => schrittGueltig(klasse, daten, schritt as AnfrageSchritt, jahr), [klasse, jahr]);
   const onReset = useCallback(() => setDateienZustand(leereUnterlagen<PickedFile>()), []);
 
@@ -104,10 +107,10 @@ export function useFahrzeugAnfrage({
   const vorbelegungEntscheiden = useCallback(
     (uebernehmen: boolean) => {
       // Anderes Fahrzeug: Generation und Motorisierung des vorigen gelten nicht mehr.
-      if (uebernehmen) update({ hersteller, modell, generation: '', motor: '', typschluessel: '', motorisierung: '' });
+      if (uebernehmen) update({ hersteller, modell, fahrzeugreihe, fahrzeugFrei: false, generation: '', motor: '', typschluessel: '', motorisierung: '' });
       setVorbelegungErledigt(true);
     },
-    [update, hersteller, modell],
+    [update, hersteller, modell, fahrzeugreihe],
   );
 
   const pflicht = pflichtFuer(pflichtTabelle, flow.data);

@@ -37,6 +37,12 @@ const KAUFWEGE_JE_RATGEBER: Partial<Record<string, { wege: readonly Zylinderkauf
     lead: 'Geeignete Zylinder stellen Sie im Konfigurator zusammen.',
     ziehschutz: true,
   },
+  // A-119 (L-02): Der Ratgeber empfiehlt bei festen Nutzern die Mechanik („robust und wartungsarm“). Keine Karte auf
+  // /elektronische-zutrittsloesungen trotz gleichem Satz: Das Briefing verlangt dort die Trennung (V-13).
+  'mechanisch-oder-elektronisch': {
+    wege: ['bks-sperr', 'gz'],
+    lead: 'Bleiben die Nutzer gleich, ist eine mechanische Lösung robust und wartungsarm. Zylinder, die alle mit demselben Schlüssel schließen, stellen Sie im Konfigurator zusammen.',
+  },
 };
 
 export async function generateStaticParams() {

@@ -38,6 +38,8 @@ const ARTIKEL_KATEGORIE: Partial<Record<string, string>> = {
   schutzbeschlaege: 'sicherheitsbeschlaege',
   einsteckschloesser: 'tuergarnituren',
   'reparatur-und-austausch': 'schliesstechnik-und-zubehoer',
+  // Zylinderzubehör aus derselben Kategorie (A-119, V-09); ohne veröffentlichten Artikel bleibt die Liste weg.
+  'profilzylinder-und-spezialzylinder': 'schliesstechnik-und-zubehoer',
 };
 
 /** Kopfbild je Leistung (Bildregister). */

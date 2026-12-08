@@ -28,6 +28,7 @@ import {
   type FilterFeld,
   type TeilKarte,
 } from './ansicht';
+import { anfrageMitFahrzeug } from '../anfrage/leistung';
 import { MeinFahrzeug } from './mein-fahrzeug';
 
 const ROUTE = 'autoschluessel/gehaeuse/teile';
@@ -118,10 +119,13 @@ export default async function GehaeuseTeilePage(props: SeiteProps) {
   );
 }
 
-/** Ehrlicher Zustand ohne Teile und der Weg in die Gehäuse-Anfrage (Muster `/shop`). */
+/** Ehrlicher Zustand ohne Teile und der Weg in die Gehäuse-Anfrage (Muster `/shop`), mit Fahrzeugwahl (A-119). */
 function OhneTeile() {
   return (
     <Section tight labelledBy="teile-leer">
+      <div className="mb-8 max-w-xl">
+        <MeinFahrzeug markenMitTeilen={[]} rueckfall={{ art: 'verweis', href: GEHAEUSE_ANFRAGE_PFAD, label: 'Gehäuse ohne Fahrzeugwahl anfragen' }} />
+      </div>
       <Card variant="muted">
         <CardBody className="flex flex-col items-start gap-4 py-8">
           <div>
@@ -186,9 +190,12 @@ function MitTeilen({ filter, teile, quellen }: { filter: FahrzeugteilFilter; tei
           />
         </div>
         <div className="mt-6 grid gap-8 lg:grid-cols-2">
-          {auswahl.marken.length > 0 && (
-            <MeinFahrzeug filter={filter} rueckfall={{ art: 'filter', feld: formular.modellFeld ? 'modell' : 'marke' }} />
-          )}
+          {/* Immer (A-119): Fahrzeuge ohne Teile ihrer Marke gehen mit Vorbelegung in die Gehäuse-Anfrage. */}
+          <MeinFahrzeug
+            filter={filter}
+            markenMitTeilen={auswahl.marken}
+            rueckfall={auswahl.marken.length > 0 ? { art: 'filter', feld: formular.modellFeld ? 'modell' : 'marke' } : { art: 'verweis', href: GEHAEUSE_ANFRAGE_PFAD, label: 'Gehäuse anfragen' }}
+          />
           {/* Ohne JavaScript: Formular mit Adresse (GET); die gefilterte Ansicht steht auf noindex. Der Schlüssel aus
               dem Filter baut das Formular nach einem Wechsel ohne Neuladen neu auf (Treffer aus „Mein Fahrzeug“,
               „entfernen“): Sonst blieben die Auswahlfelder auf dem alten Stand und „Filter anwenden“ verlöre das Fahrzeug. */}
@@ -248,7 +255,8 @@ function MitTeilen({ filter, teile, quellen }: { filter: FahrzeugteilFilter; tei
           <div className="mt-6 max-w-measure space-y-4 text-body text-foreground-muted">
             <p>Zu dieser Auswahl haben wir kein Teil. Fragen Sie uns: Wir prüfen anhand Ihrer Fotos, was zu Ihrem Schlüssel passt.</p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={GEHAEUSE_ANFRAGE_PFAD} pfeil>
+              {/* Mit gewähltem Fahrzeug geht es vorbelegt in die Anfrage (A-119). */}
+              <ButtonLink href={anfrageMitFahrzeug(filter.reihe)} pfeil>
                 Gehäuse anfragen
               </ButtonLink>
               <ButtonLink href={TEILE_PFAD} variant="outline">
@@ -263,7 +271,7 @@ function MitTeilen({ filter, teile, quellen }: { filter: FahrzeugteilFilter; tei
             ) : (
               <p className="mt-6 max-w-measure text-body text-foreground-muted">
                 Für Ihr Fahrzeug haben wir kein eigenes Teil. Fragen Sie uns gern über die{' '}
-                <Link href={GEHAEUSE_ANFRAGE_PFAD} className="font-semibold text-accent hover:underline">Gehäuse-Anfrage</Link>.
+                <Link href={anfrageMitFahrzeug(filter.reihe)} className="font-semibold text-accent hover:underline">Gehäuse-Anfrage</Link>.
               </p>
             )}
             {gruppen.allgemein.length > 0 && (

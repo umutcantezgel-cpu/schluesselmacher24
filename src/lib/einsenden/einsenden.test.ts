@@ -142,6 +142,39 @@ describe('Einsendung prüfen (G-24, E6-OPUS-02)', () => {
     expect(einsendeVorgang(ROH, KONTAKT, STANDARD_VARIANTEN, { uploads: [], ablageEingerichtet: true }).ok).toBe(true);
   });
 
+  it('übernimmt das Fahrzeug aus dem Wähler nur beim mechanischen Autoschlüssel, geprüft, und ersetzt keinen Fahrzeugschein (FZ-08, A-119)', () => {
+    const fahrzeug = { fahrzeugreihe: 'testmarke-testwagen', marke: 'Testmarke', reihe: 'Testwagen', baujahr: 2001 };
+    const auto = { ...ROH, schluesselart: 'auto-mechanisch', sicherungskarte: 'nein', versand: 'dhl-paket', fahrzeug };
+    const nachweis = { uploads: [{ category: 'fahrzeugschein' as const, storageKey: 'k', uploadToken: 't' }], ablageEingerichtet: true };
+    const mit = einsendeVorgang(auto, KONTAKT, STANDARD_VARIANTEN, nachweis);
+    if (!mit.ok) throw new Error('Testdaten ungültig');
+    expect(mit.payload.fahrzeug).toEqual(fahrzeug);
+    const zeilen = mit.summary.flatMap((s) => s.rows);
+    expect(zeilen).toContainEqual({ label: 'Marke', value: 'Testmarke' });
+    expect(zeilen).toContainEqual({ label: 'Modell', value: 'Testwagen' });
+    expect(zeilen).toContainEqual({ label: 'Baujahr', value: '2001' });
+    expect(zeilen).toContainEqual({ label: 'Fahrzeugliste', value: 'gewählt, Kennung testmarke-testwagen' });
+    // Ohne Fahrzeugschein bleibt es abgelehnt, auch mit Fahrzeug (R13).
+    expect(einsendeVorgang(auto, KONTAKT, STANDARD_VARIANTEN, { uploads: [], ablageEingerichtet: true }).ok).toBe(false);
+    // Hausschlüssel: Die Angabe fällt weg, die Anmeldung bleibt gültig.
+    const haus = einsendeVorgang({ ...ROH, fahrzeug }, KONTAKT);
+    expect(haus.ok && 'fahrzeug' in haus.payload).toBe(false);
+    expect(haus.ok && JSON.stringify(haus.summary)).not.toContain('Testwagen');
+    // Ohne Angabe keine Zeilen; nur Unbekanntes ergibt keine Angabe.
+    const ohne = einsendeVorgang({ ...auto, fahrzeug: undefined }, KONTAKT, STANDARD_VARIANTEN, nachweis);
+    expect(ohne.ok && 'fahrzeug' in ohne.payload).toBe(false);
+    const fremd = einsendeVorgang({ ...auto, fahrzeug: { fremd: 'x' } }, KONTAKT, STANDARD_VARIANTEN, nachweis);
+    expect(fremd.ok && 'fahrzeug' in fremd.payload).toBe(false);
+  });
+
+  it('lehnt eine falsch geformte Fahrzeugangabe ab', () => {
+    const auto = { ...ROH, schluesselart: 'auto-mechanisch', sicherungskarte: 'nein', versand: 'dhl-paket' };
+    const nachweis = { uploads: [{ category: 'fahrzeugschein' as const, storageKey: 'k', uploadToken: 't' }], ablageEingerichtet: true };
+    for (const fahrzeug of ['Testmarke', [], { marke: 1 }, { marke: 'M'.repeat(61) }, { fahrzeugreihe: 'Falsche Form' }, { baujahr: '2001' }, { typschluessel: 'abc' }]) {
+      expect(einsendeVorgang({ ...auto, fahrzeug }, KONTAKT, STANDARD_VARIANTEN, nachweis).ok, JSON.stringify(fahrzeug)).toBe(false);
+    }
+  });
+
   it('nennt in der Zusammenfassung den Variantennamen aus den Einstellungen', () => {
     const umbenannt = STANDARD_VARIANTEN.map((v) => (v.kennung === 'einschreiben-einwurf' ? { ...v, bezeichnung: 'Einwurf-Einschreiben' } : v));
     const geprueft = einsendeVorgang(ROH, KONTAKT, umbenannt);

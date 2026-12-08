@@ -19,6 +19,22 @@ vi.mock('@/lib/data', async () => {
     getGuides: async () => d.guides(),
     getCollection: async () =>
       steuer.ohneBeispiele ? d.standardArticles().map((a) => ({ ...a, example: false })) : d.standardArticles(),
+    getVehicleMakes: async () => d.vehicleMakes(),
+    // Bestand aus den Standarddaten und ein erfundenes Kraftrad (G4).
+    getFahrzeugkatalog: async () => [
+      ...d.fahrzeugkatalog(),
+      {
+        id: 'kraftrad-musterrad-mr-500',
+        klasse: 'kraftrad',
+        marke: 'Musterrad',
+        reihe: 'MR 500',
+        quelle: 'Test',
+        klonbar: 'unbekannt',
+        gehaeuse: 'unbekannt',
+        leistungen: [],
+        sichtbar: true,
+      },
+    ],
     getSettings: async () => {
       const einstellungen = d.settings();
       return steuer.telefon ? { ...einstellungen, company: { ...einstellungen.company, phone: steuer.telefon } } : einstellungen;
@@ -66,6 +82,18 @@ describe('Ergebnisseite /suche', () => {
     expect(html).toContain('href="/service-und-termin/kontakt"');
     expect(html).toContain('>Kontakt<');
     expect(html).not.toMatch(/\d{3,}[\s/-]\d{3,}/);
+  });
+
+  it('zeigt Fahrzeuge: Modellseite und Reihen aus dem Katalog mit ihrem Ziel (FZ-28)', async () => {
+    const golf = await seite('Golf');
+    expect(golf).toContain('>Fahrzeuge<');
+    expect(golf).toContain('href="/autoschluessel/marken/volkswagen/golf"');
+    // Seite und Katalogreihe führen zum selben Ziel; es steht nur einmal da.
+    expect(golf.split('href="/autoschluessel/marken/volkswagen/golf"')).toHaveLength(2);
+
+    const rad = await seite('Musterrad MR 500');
+    expect(rad).toContain('href="/motorradschluessel/anfrage?reihe=kraftrad-musterrad-mr-500"');
+    expect(rad).toContain('Motorrad oder Roller, Anfrage');
   });
 
   it('bietet das Suchformular oben an', async () => {

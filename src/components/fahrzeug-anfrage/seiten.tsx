@@ -1,12 +1,13 @@
 import { PageHeader } from '@/components/layout/page-header';
 import { jahrInBerlin } from '@/lib/berliner-zeit';
+import { getFahrzeugkatalog } from '@/lib/data';
 import { ANFRAGE_FORMULAR, KLASSEN_SEITEN, type FormularKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
 import { PROCESS_LABELS } from '@/lib/navigation';
 
 import { RubrikPausiertInhalt, hilfeAngaben, kopfMit } from './einstieg';
 import { FahrzeugAnfrageFormular } from './formular';
 import { KLASSE_RUBRIK, RUBRIK_PAUSIERT_LEAD, bereichsKrume, rubrikLive } from './rubrik';
-import { vorbelegungAus } from './kern';
+import { vorbelegungAus, vorbelegungAusReihe, waehlerKlasse } from './kern';
 import { pflichtTabelle } from './pflicht';
 
 /* Rubrik-Stand und Brotkrume liegen in ./rubrik (ohne Client-Baustein), damit Serverbausteine wie
@@ -33,13 +34,17 @@ type Suchparameter = { [key: string]: string | string[] | undefined };
 
 /**
  * Das Formular einer Klasse mit allem, was es vom Server braucht: Pflichtliste der Regel, Telefon,
- * Erreichbarkeit, Jahr und, bei „nicht gefunden“, die Vorbelegung aus der Adresse.
+ * Erreichbarkeit, Jahr und die Vorbelegung aus der Adresse: `?reihe=<Kennung>` bei Klassen mit Fahrzeugwähler
+ * (Motorrad, Roller, „nicht gefunden“; FZ-30, A-119), dazu bei „nicht gefunden“ Marke und Modell aus der Suche.
+ * Eine unbekannte Kennung wird übergangen; den Katalog liest die Seite nur, wenn eine dasteht.
  */
 export async function FahrzeugAnfrageInhalt({ klasse, suchparameter }: { klasse: FormularKlasse; suchparameter?: Suchparameter }) {
   // Rubrik nicht live (FA-KERN-05): Hinweis mit Telefon statt eines Formulars, das der Server ablehnen würde.
   const [live, { telefon, erreichbarkeit: angabe }] = await Promise.all([rubrikLive(klasse), hilfeAngaben()]);
   if (!live) return <RubrikPausiertInhalt telefon={telefon} angabe={angabe} />;
-  const vorbelegung = klasse === 'nicht-gefunden' && suchparameter ? vorbelegungAus(suchparameter) : undefined;
+  const katalogKlasse = waehlerKlasse(klasse);
+  const ausReihe = katalogKlasse && suchparameter ? await vorbelegungAusReihe(suchparameter.reihe, katalogKlasse, getFahrzeugkatalog) : null;
+  const vorbelegung = ausReihe ?? (klasse === 'nicht-gefunden' && suchparameter ? vorbelegungAus(suchparameter) : undefined);
   return (
     <FahrzeugAnfrageFormular
       klasse={klasse}

@@ -13,6 +13,7 @@ vi.mock('@/lib/data', async () => {
     getCodeLines: async () => d.codeLines(),
     getGuides: async () => d.guides(),
     getCollection: async () => d.standardArticles(),
+    getVehicleMakes: async () => d.vehicleMakes(),
   };
 });
 
@@ -40,6 +41,14 @@ describe('Suchindex /suche/index-daten', () => {
       for (const feld of Object.keys(eintrag)) expect(erlaubteFelder.has(feld)).toBe(true);
     }
     expect(JSON.stringify(daten)).not.toContain('priceCents');
+  });
+
+  it('enthält die gepflegten Automarken und -modelle, nicht den Fahrzeugkatalog (FZ-28)', async () => {
+    const daten = (await (await route.GET()).json()) as Array<{ bereich: string; href: string }>;
+    const fahrzeuge = daten.filter((e) => e.bereich === 'Fahrzeuge');
+    const makes = defaults.vehicleMakes();
+    expect(fahrzeuge).toHaveLength(makes.length + makes.reduce((n, m) => n + m.models.length, 0));
+    expect(fahrzeuge.every((e) => e.href.startsWith('/autoschluessel/marken/'))).toBe(true);
   });
 
   it('enthält keine Beispiel-Artikel oder -Codelinien', async () => {

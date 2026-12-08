@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getBildstellen, getCollection, getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
+import { getBildstellen, getCollection, getFahrzeugkatalog, getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
@@ -11,7 +11,10 @@ import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { WeiterLinks } from '@/app/(site)/artikel/artikel-ansicht';
-import { KATALOG_ADRESSE } from '@/components/autoschluessel/fahrzeug-ziel';
+import { KATALOG_ADRESSE, fahrzeugZiel, katalogIndex, markenZuordnung } from '@/components/autoschluessel/fahrzeug-ziel';
+import type { FahrzeugWahl } from '@/components/autoschluessel/fahrzeug-suche';
+import { reiheAusAdresse, reiheImKatalog } from '@/lib/fahrzeuge/angabe';
+import type { VehicleMake } from '@/lib/types';
 import { Assistent } from './assistent';
 import { vorherAusAdresse } from '@/lib/zahlung/neu-buchen';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
@@ -39,6 +42,21 @@ export async function generateMetadata(): Promise<Metadata> {
 function first(value: string | string[] | undefined): string {
   if (Array.isArray(value)) return value[0] ?? '';
   return value ?? '';
+}
+
+/**
+ * Fahrzeug aus `?reihe=<Kennung>` (FZ-30, A-119): nur eine sichtbare Pkw-Reihe des Katalogs, deren Marke gepflegt
+ * ist (gepflegtes Modell oder „Modell nicht aufgeführt“). Alles andere bleibt ohne Vorbelegung; den Katalog lädt
+ * die Seite nur, wenn eine Kennung in gültiger Form da ist.
+ */
+async function fahrzeugAusAdresse(wert: string, makes: VehicleMake[]): Promise<FahrzeugWahl | null> {
+  const kennung = reiheAusAdresse(wert);
+  if (!kennung) return null;
+  const index = katalogIndex(await getFahrzeugkatalog(), 'pkw');
+  const eintrag = reiheImKatalog(index, kennung, 'pkw');
+  if (!eintrag) return null;
+  const ziel = fahrzeugZiel(eintrag, makes, markenZuordnung(index, makes));
+  return ziel.art === 'anfrage' ? null : { ziel, eintrag };
 }
 
 /** Verwandte Seiten – ein Ablauf soll nie in einer Sackgasse enden. */
@@ -84,8 +102,9 @@ export default async function AutoschluesselAnfragePage(props: {
     getBildstellen(),
   ]);
 
-  // Vorbelegung aus ?marke= und ?modell= nur übernehmen, wenn sie zu den
-  // gepflegten Fahrzeugdaten passt.
+  // Vorbelegung aus ?reihe= (geht vor) oder ?marke= und ?modell=, nur wenn sie zu Katalog und gepflegten
+  // Fahrzeugdaten passt.
+  const fahrzeug = await fahrzeugAusAdresse(first(searchParams.reihe), makes);
   const wantedMake = first(searchParams.marke);
   const wantedModel = first(searchParams.modell);
   const make = makes.find((entry) => entry.slug === wantedMake) ?? null;
@@ -135,7 +154,13 @@ export default async function AutoschluesselAnfragePage(props: {
             keyPhotos: settings.retentionDays.keyPhotos,
           }}
           currentYear={jahrInBerlin()}
-          preselect={{ makeSlug: make?.slug ?? '', modelSlug: model?.slug ?? '', workingKeys, serviceId }}
+          preselect={{
+            makeSlug: make?.slug ?? '',
+            modelSlug: model?.slug ?? '',
+            workingKeys,
+            serviceId,
+            ...(fahrzeug ? { fahrzeug } : {}),
+          }}
           werkstatt={werkstattAngaben(settings.company)}
           erreichbarkeit={erreichbarkeit(settings)}
           eigenbereich={settings.booking.ownArea}

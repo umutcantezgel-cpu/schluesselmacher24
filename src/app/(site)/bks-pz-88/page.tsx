@@ -30,6 +30,7 @@ import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
@@ -299,8 +300,10 @@ export default async function BksPz88Seite() {
             </dl>
           </div>
           <div className="lg:col-span-7">
+            {/* Ohne Foto des Betriebs das Symbolbild der Bauform mit der Zeile „Symbolbild“ (A-119); ein Foto hat Vorrang. */}
             <Bildrahmen
-              bildId="E03"
+              bildId={SYSTEM_BILD['bks-pz-88']}
+              kaufweg
               foto={fotoDerStelle(produktFoto)}
               ratio="4/3"
               sizes="(min-width: 1024px) 609px, 100vw"

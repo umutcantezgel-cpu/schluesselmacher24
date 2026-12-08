@@ -13,7 +13,8 @@ import { Wischleiste } from '@/components/ui/wischleiste';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
+import { ZylinderKaufAbschnitt, kaufkarten, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { gegenrichtung } from '@/components/seo/verweise';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
@@ -66,6 +67,14 @@ const CHECK = {
   link: 'Sicherheitscheck starten',
 } as const;
 
+/**
+ * Kaufweg der Übersicht (A-119, L-01): Der Grundsatz „Mechanik hält auf“ nennt Zylinder als Grundschutz. Darum die
+ * gleichschließenden Zylinder mit dem wählbaren Aufbohr- und Ziehschutz, wie auf den Unterseiten Mechanischer Schutz
+ * und Außenhautsicherung. Kein BKS PZ 88: Er kommt ohne Sicherungskarte und wird nicht als Sicherheitszylinder
+ * beworben (R4, wie in [slug]/page.tsx).
+ */
+const KAUFWEGE: readonly Zylinderkaufweg[] = ['gz'];
+
 /** Der Grundsatz, nach dem wir die Bereiche zusammenstellen. */
 const PRINCIPLE = [
   {
@@ -97,11 +106,12 @@ const PRINCIPLE = [
 export default async function SicherheitstechnikPage() {
   // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
   const rubrik = await getRubrik('sicherheitstechnik');
-  const [page, services, fotos, settings] = await Promise.all([
+  const [page, services, fotos, settings, kaufDaten] = await Promise.all([
     getPageContent(ROUTE),
     getServicePages(ROUTE),
     getBildstellen(),
     getSettings(),
+    ladeKaufdaten(),
   ]);
 
   const process = PROCESS_LABELS['gefuehrte-anfrage'];
@@ -115,6 +125,11 @@ export default async function SicherheitstechnikPage() {
     ...redaktion,
     ...(await gegenrichtung(`/${ROUTE}`, { ausser: [...gezeigt, ...redaktion].map((link) => link.href) })),
   ];
+
+  // Flächen wechseln (Dokument 09, Abschnitt 2.2): Einordnung weiß, Bereiche grau, Recht weiß; danach abwechselnd in
+  // der Folge, in der Kaufen und Passende Seiten wirklich erscheinen (A-118, A-119).
+  const zeigtKauf = kaufDaten.zeigen && kaufkarten(KAUFWEGE, kaufDaten).length > 0;
+  const [toneKauf, toneWeiter] = wechselndeFlaechen([zeigtKauf, true], 'default');
 
   return (
     <>
@@ -318,9 +333,19 @@ export default async function SicherheitstechnikPage() {
         </div>
       </Section>
 
+      {/* Direkt bestellen (A-119, L-01): gleichschließende Zylinder mit wählbarem Ziehschutz, nur mit bestellbarem Weg */}
+      <ZylinderKaufAbschnitt
+        daten={kaufDaten}
+        id="kaufen"
+        wege={KAUFWEGE}
+        lead="Neue Zylinder nach Maß kommen mit neuen Schlüsseln. Sie wählen Bauform und Maße und legen die Zylinder direkt in den Warenkorb."
+        ziehschutz
+        tone={toneKauf}
+      />
+
       {/* Weiterlesen: der Grundschutz als Eintrag (die Bestandsaufnahme steht als große Bildkarte C06
           unter den Bereichen), darunter die Seitenverweise aus der Redaktion als Haarlinienzeilen */}
-      <Section tone="muted" tight labelledBy="weiter-titel">
+      <Section tone={toneWeiter} tight labelledBy="weiter-titel">
         <SectionHeading id="weiter-titel" title="Passende Seiten" />
 
         <ul className="mt-8 border-t border-border">

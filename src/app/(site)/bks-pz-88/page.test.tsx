@@ -15,13 +15,14 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { daten: BksPz88Daten | null } = { daten: null };
+const zustand: { daten: BksPz88Daten | null; fotos: Record<string, unknown> } = { daten: null, fotos: {} };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   return {
     // Bildstellen (FA-INHALT-04): ohne Datenbank keine Fotos, jede Stelle zeigt ihre Zeichnung.
-    getBildstellen: async () => ({}),
+    // Für die Bildprüfung (A-119) lässt sich ein erfundenes Foto zuordnen.
+    getBildstellen: async () => zustand.fotos,
     getPageContent: async () => null,
     getBksPz88: async () => zustand.daten,
     getCollection: async (name: keyof typeof defaults) => defaults[name](),
@@ -47,6 +48,7 @@ const euro = (cents: number) => formatCents(cents).replace(/\s/g, ' ');
 
 beforeEach(() => {
   zustand.daten = defaults.bksPz88();
+  zustand.fotos = {};
 });
 
 describe('Übersicht /bks-pz-88', () => {
@@ -133,5 +135,30 @@ describe('Bestellwege', () => {
     for (const f of ['Standard', 'Einseitige Gefahrenfunktion außen', 'Beidseitige Gefahrenfunktion']) expect(t).toContain(f);
     expect(t).not.toContain('Einseitige Gefahrenfunktion inklusive');
     expect(t).not.toMatch(/Freilauf/);
+  });
+});
+
+/* Produktbild der Übersicht (A-119): Ohne Foto des Betriebs steht das Symbolbild der Bauform (bks-pz-88 → SYSTEM_BILD)
+ * mit der Zeile „Symbolbild“, statt einer leeren Bildstelle; ein Foto der Bildstelle „bks-pz-88-produkt“ geht vor. */
+describe('Übersicht /bks-pz-88: Produktbild', () => {
+  it('zeigt ohne Foto das Symbolbild mit der Zeile „Symbolbild“', async () => {
+    const { SYSTEM_BILD } = await import('@/lib/shop/kategorie-bild');
+    const { bildAusRegister } = await import('@/bilder/register');
+    const eintrag = bildAusRegister(SYSTEM_BILD['bks-pz-88']);
+    expect(eintrag?.symbolbild).toBe(true);
+    const h = await html(() => Uebersicht());
+    const figur = (h.match(/<figure\b[\s\S]*?<\/figure>/g) ?? []).find((f) => f.includes(`alt="${eintrag!.alt}"`));
+    expect(figur).toBeDefined();
+    expect(figur).toMatch(/<figcaption[^>]*>Symbolbild<\/figcaption>/);
+    expect(h).not.toMatch(/data-bild-id="E0[34]"/);
+  });
+
+  it('ein Foto der Bildstelle hat Vorrang, dann ohne Zeile „Symbolbild“', async () => {
+    const { SYSTEM_BILD } = await import('@/lib/shop/kategorie-bild');
+    const { bildAusRegister } = await import('@/bilder/register');
+    zustand.fotos = { 'bks-pz-88-produkt': { url: '/api/medien/file/test-produkt.png', alt: 'Erfundenes Testfoto BKS PZ 88', width: 800, height: 600 } };
+    const h = await html(() => Uebersicht());
+    expect(h).toContain('alt="Erfundenes Testfoto BKS PZ 88"');
+    expect(h).not.toContain(`alt="${bildAusRegister(SYSTEM_BILD['bks-pz-88'])!.alt}"`);
   });
 });

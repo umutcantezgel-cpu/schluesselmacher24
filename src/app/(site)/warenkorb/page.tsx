@@ -4,12 +4,15 @@ import Link from 'next/link';
 import { getAbusMagtec, getBildstellen, getBksPz88, getCodeLines, getCollection, getSettings } from '@/lib/data';
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { PageHeader } from '@/components/layout/page-header';
+import { OhneAnnahmeHinweis } from '@/components/shop/ohne-annahme-hinweis';
+import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { WarenkorbAnsicht } from './warenkorb-ansicht';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 import { istBestellbar } from '@/lib/data/shop';
+import { kundenvorgaengeAnnehmen } from '@/lib/umgebung';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
 import { preiseBestaetigt } from '@/lib/zylindersystem/kern';
 
@@ -25,9 +28,18 @@ export const metadata: Metadata = {
 /**
  * „Passend dazu“ (Plan „Direkt kaufen“ 12/2026): zuerst die Wege, die sofort in den Warenkorb führen, dann Recht und
  * Kontakt. „Bestellen“ steht nur, wenn es bestellbare Codelinien gibt, sonst „anfragen“ wie auf der Startseite (R4,
- * A-046); BKS PZ 88 nur mit freigegebenen Preisen.
+ * A-046); BKS PZ 88 nur mit freigegebenen Preisen. Der Schließplan (A-119, L-05) nur, wenn er eine Kaufkarte ergibt:
+ * mit bestellbarer Bauform und ohne Hersteller im Katalog, sonst macht der Planer ein Angebot.
  */
-function weitereSeiten({ codeBestellbar, bksFrei }: { codeBestellbar: boolean; bksFrei: boolean }) {
+function weitereSeiten({
+  codeBestellbar,
+  bksFrei,
+  schliessplan,
+}: {
+  codeBestellbar: boolean;
+  bksFrei: boolean;
+  schliessplan: { href: string; label: string } | null;
+}) {
   return [
     ...(bksFrei
       ? [
@@ -36,6 +48,7 @@ function weitereSeiten({ codeBestellbar, bksFrei }: { codeBestellbar: boolean; b
         ]
       : []),
     { href: '/gleichschliessende-zylinder/konfigurator', label: 'Gleichschließende Zylinder zusammenstellen' },
+    ...(schliessplan ? [schliessplan] : []),
     codeBestellbar
       ? { href: '/schluessel-nach-code', label: 'Schlüssel nach Code bestellen' }
       : { href: CODE_ANFRAGE_PFAD, label: 'Schlüssel nach Code anfragen' },
@@ -59,10 +72,14 @@ export default async function WarenkorbPage() {
   ]);
   // Nur die Fotos der Positionen ohne eigenes Produktbild (FA-INHALT-04), nicht alle Bildstellen.
   const fotos = fotosFuer(bildstellen, ['warenkorb-gleichschliessend', 'bks-pz-88-produkt', 'abus-magtec-produkt']);
+  const [plan] = kaufkarten(['schliessplan'], { bks: pz88, katalog: catalog });
   const links = weitereSeiten({
     codeBestellbar: oeffentlicheEintraege(codeLines).some((l) => l.active && istBestellbar(l)),
     bksFrei: preiseBestaetigt(pz88),
+    schliessplan: plan ? { href: plan.href, label: plan.titel } : null,
   });
+  // Schaufenster und Vorschau mit Verwaltung lehnen jede Bestellung beim Absenden ab: das vorher sagen (A-119, V-10).
+  const ohneAnnahme = !kundenvorgaengeAnnehmen();
 
   return (
     <>
@@ -75,6 +92,8 @@ export default async function WarenkorbPage() {
       />
 
       <div className="shell py-8 md:py-12">
+        {ohneAnnahme && <OhneAnnahmeHinweis company={settings.company} className="mb-8 md:mb-10" />}
+
         {/* Ab lg ein Zwölfer-Raster: Im Leerzustand steht „Passend dazu“ rechts neben der Leerkarte (Komposition 3). */}
         <div className="group/warenkorb lg:grid lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <WarenkorbAnsicht

@@ -2,7 +2,20 @@ import { describe, expect, it } from 'vitest';
 
 import { LIEFERLAND } from '@/lib/kasse';
 
-import { INITIAL, baujahrGueltig, gehaeuseZusammenfassung, kontaktAus, mitVorbelegung, payloadAus, schrittGueltig, type GehaeuseDaten } from './kern';
+import { leereAngabe } from '@/lib/fahrzeuge/angabe';
+
+import {
+  INITIAL,
+  baujahrGueltig,
+  gehaeuseAngabe,
+  gehaeuseDatenAus,
+  gehaeuseZusammenfassung,
+  kontaktAus,
+  mitVorbelegung,
+  payloadAus,
+  schrittGueltig,
+  type GehaeuseDaten,
+} from './kern';
 
 /* Jahr fest vorgegeben, damit die Grenze 2027 unabhängig vom Testdatum gilt. */
 const JAHR = 2026;
@@ -151,6 +164,47 @@ describe('Nutzlast des Vorgangs', () => {
     expect(payloadAus({ ...GUELTIG, leistung: 'unklar' }).leistung).toBe('unklar');
     expect(kontaktAus(GUELTIG).country).toBe(LIEFERLAND);
     expect(kontaktAus(GUELTIG).firstName).toBe('Anna');
+  });
+});
+
+describe('Fahrzeugwähler (A-119)', () => {
+  const AUS_LISTE: GehaeuseDaten = { ...GUELTIG, fahrzeugreihe: 'testmarke-testwagen', generation: 'Testwagen II' };
+
+  it('Angabe und Daten passen hin und zurück; Marke und Modell werden auf die Grenzen gekürzt', () => {
+    const angabe = gehaeuseAngabe(AUS_LISTE);
+    expect(angabe).toMatchObject({ klasse: 'pkw', reiheId: 'testmarke-testwagen', marke: 'Volkswagen', reihe: 'Golf VII', generation: 'Testwagen II', baujahr: '2019', frei: false });
+    expect(gehaeuseDatenAus(angabe)).toEqual({ marke: 'Volkswagen', modell: 'Golf VII', fahrzeugreihe: 'testmarke-testwagen', fahrzeugFrei: false, generation: 'Testwagen II' });
+    const lang = gehaeuseDatenAus({ ...leereAngabe('pkw'), marke: 'M'.repeat(90), reihe: 'R'.repeat(120) });
+    expect(lang.marke).toHaveLength(60);
+    expect(lang.modell).toHaveLength(80);
+  });
+
+  it('Kennung, Generation und „nicht in der Liste“ gehen nur mit, wenn es sie gibt', () => {
+    expect(payloadAus(AUS_LISTE)).toMatchObject({ fahrzeugreihe: 'testmarke-testwagen', generation: 'Testwagen II' });
+    expect(payloadAus(AUS_LISTE)).not.toHaveProperty('nichtInDerListe');
+    expect(payloadAus({ ...GUELTIG, fahrzeugFrei: true })).toMatchObject({ nichtInDerListe: true });
+    expect(payloadAus({ ...GUELTIG, fahrzeugFrei: true })).not.toHaveProperty('fahrzeugreihe');
+    // Ein alter Zwischenstand ohne die neuen Felder bleibt gültig.
+    const alt = { ...GUELTIG } as Partial<GehaeuseDaten>;
+    delete alt.fahrzeugreihe;
+    delete alt.generation;
+    delete alt.fahrzeugFrei;
+    expect(payloadAus(alt as GehaeuseDaten)).not.toHaveProperty('fahrzeugreihe');
+  });
+
+  it('die Zusammenfassung nennt Generation und Fahrzeugliste nach dem Baujahr, Marke und Modell nur einmal', () => {
+    const labels = gehaeuseZusammenfassung(AUS_LISTE)[0].rows.map((z) => z.label);
+    expect(labels.slice(0, 5)).toEqual(['Marke', 'Modell', 'Baujahr', 'Generation', 'Fahrzeugliste']);
+    expect(labels.filter((l) => l === 'Marke')).toHaveLength(1);
+    const frei = gehaeuseZusammenfassung({ ...GUELTIG, fahrzeugFrei: true })[0].rows;
+    expect(frei.find((z) => z.label === 'Fahrzeugliste')?.value).toBe('nicht in der Liste, selbst eingetragen');
+    // Ohne Wähler wie bisher: keine zusätzlichen Zeilen.
+    expect(gehaeuseZusammenfassung(GUELTIG)[0].rows.map((z) => z.label)).not.toContain('Fahrzeugliste');
+  });
+
+  it('die Fahrzeugwahl ersetzt keinen Pflichtwert: Marke, Modell und Baujahr bleiben Pflicht (R13)', () => {
+    expect(schrittGueltig({ ...AUS_LISTE, baujahr: '' }, 'fahrzeug', JAHR)).toBe(false);
+    expect(schrittGueltig({ ...AUS_LISTE, modell: '' }, 'fahrzeug', JAHR)).toBe(false);
   });
 });
 

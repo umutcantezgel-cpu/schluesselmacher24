@@ -411,11 +411,51 @@ const GRUPPEN_AUFBAU: ReadonlyArray<{
   { key: 'mehr', label: 'Mehr', kurz: 'Mehr', bereich: 'service-und-termin' },
 ];
 
+/* ==========================================================================
+   Kaufwege im Menü (A-119, V-01): BKS PZ 88 und der Schließplan stehen in der Gruppe „Sperrschließungen“
+   nur, wenn sie gerade als Kaufkarte erscheinen. Die Bedingungen prüft `menueKaufwege()` im Kaufabschnitt
+   (src/components/shop/zylinder-kauf-abschnitt.tsx); das Layout reicht das Ergebnis hierher. Ohne Angabe
+   bleibt das Menü wie bisher (kein Versprechen ohne Kaufkarte, R4).
+   ========================================================================== */
+
+/** Welche Kaufwege das Menü zeigen darf; beide aus denselben Bedingungen wie ihre Kaufkarten. */
+export interface MenueKaufwege {
+  /** BKS PZ 88 mit freigegebenen Preisen bei sichtbarer Zylinder-Kategorie. */
+  bks: boolean;
+  /** Schließplan mit Preis in den Warenkorb (bestellbare Bauform, keine Hersteller im Katalog). */
+  schliessplan: boolean;
+}
+
+/** Systemseite BKS PZ 88 mit Einzel- und Sperrschließung. */
+export const BKS_PZ88_HREF = '/bks-pz-88';
+/** Planer „Schließplan selbst anlegen“; der Kaufabschnitt übernimmt die Adresse als `SCHLIESSPLAN_PFAD`. */
+export const SCHLIESSPLAN_HREF = '/schliessanlagen/konfigurator/schliessplan';
+
+/** Spalte „Direkt bestellen“ der Gruppe „Sperrschließungen“; ohne freien Kaufweg keine Spalte. */
+export function kaufSpalte(kauf: MenueKaufwege | undefined): NavColumn | null {
+  if (!kauf) return null;
+  const links: NavLink[] = [
+    ...(kauf.bks ? [{ href: BKS_PZ88_HREF, label: 'BKS PZ 88', description: 'Einzel- oder Sperrschließung' }] : []),
+    ...(kauf.schliessplan ? [{ href: SCHLIESSPLAN_HREF, label: 'Schließplan selbst anlegen', description: 'Türen und Schlüssel anlegen' }] : []),
+  ];
+  return links.length > 0 ? { title: 'Direkt bestellen', links } : null;
+}
+
+/**
+ * Spalten einer Gruppe: die des Bereichs (dieselbe Liste wie in NAV_AREAS), bei „Sperrschließungen“ dazu die
+ * Kaufwege als neue Liste, solange MENUE_GRENZE Platz lässt. NAV_AREAS bleibt unverändert.
+ */
+function gruppenSpalten(key: RubrikNavigation, spalten: NavColumn[], kauf: MenueKaufwege | undefined): NavColumn[] {
+  const zusatz = key === 'sperrschliessung' ? kaufSpalte(kauf) : null;
+  return zusatz && spalten.length < MENUE_GRENZE.spalten ? [...spalten, zusatz] : spalten;
+}
+
 /**
  * Die fünf Gruppen der Hauptnavigation mit ihren Rubriken (nur „live“, in der Reihenfolge der
- * Daten). Rubriken mit Status „später“ oder „aus“ erscheinen nicht: keine Sackgasse.
+ * Daten). Rubriken mit Status „später“ oder „aus“ erscheinen nicht: keine Sackgasse. `kauf` nennt die
+ * Kaufwege, die gerade bestellbar sind (A-119); ohne Angabe stehen keine im Menü.
  */
-export function navigationsGruppen(rubriken: readonly Rubrik[]): NavGruppe[] {
+export function navigationsGruppen(rubriken: readonly Rubrik[], kauf?: MenueKaufwege): NavGruppe[] {
   const live = rubriken.filter((r) => r.status === 'live').sort((a, b) => a.reihenfolge - b.reihenfolge);
   return GRUPPEN_AUFBAU.map((aufbau) => {
     const eigene = live.filter((r) => r.navigation === aufbau.key);
@@ -433,7 +473,7 @@ export function navigationsGruppen(rubriken: readonly Rubrik[]): NavGruppe[] {
         bereich: r.bereich,
         ...(RUBRIK_ABSCHNITT[r.id] ? { abschnitt: RUBRIK_ABSCHNITT[r.id] } : {}),
       })),
-      spalten: bereich?.columns ?? [],
+      spalten: gruppenSpalten(aufbau.key, bereich?.columns ?? [], kauf),
       hinweis: bereich?.highlight,
       // Steht eine Seite schon als Rubrik in der Gruppe (seit B28-SHOP-01 der Onlineshop), nicht ein zweites Mal.
       weitere: aufbau.key === 'mehr' ? MEHR_LINKS.filter((link) => !eigene.some((r) => r.ziel === link.href)) : [],

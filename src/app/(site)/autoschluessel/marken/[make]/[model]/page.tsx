@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getBildstellen, getCities, getCollection, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
+import { getBildstellen, getCities, getCollection, getFahrzeugkatalog, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
 import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import type { ImageSlot, KeyKind } from '@/lib/types';
@@ -42,6 +42,7 @@ import {
   keyKindShortLabel,
 } from '@/components/autoschluessel/key-kinds';
 import { formatModelYears, hatBaujahre } from '@/components/autoschluessel/vehicle-facts';
+import { generationenTexte, GENERATIONEN_QUELLE, verknuepfteReihe } from '@/lib/fahrzeuge/uebersicht';
 
 interface PageProps {
   params: Promise<{ make: string; model: string }>;
@@ -143,7 +144,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
 export default async function ModelPage(props: PageProps) {
   const { make: makeSlug, model: modelSlug } = await props.params;
-  const [geladen, fotos] = await Promise.all([laden(makeSlug, modelSlug), getBildstellen()]);
+  const [geladen, fotos, katalog] = await Promise.all([laden(makeSlug, modelSlug), getBildstellen(), getFahrzeugkatalog()]);
 
   if (!geladen) notFound();
 
@@ -175,6 +176,8 @@ export default async function ModelPage(props: PageProps) {
 
   // Vorbelegung des Assistenten über Suchparameter.
   const assistantHref = `/autoschluessel/anfrage?marke=${make.slug}&modell=${model.slug}`;
+  // Generationen der verknüpften Katalogreihe mit Bauzeitraum laut Wikidata (FZ-13), nur wenn vorhanden (R4).
+  const generationen = generationenTexte(verknuepfteReihe(katalog, make.slug, model.slug) ?? {});
 
   // Nur Angaben, die tatsächlich im Datensatz stehen. `prosa`: freier Redaktionstext bleibt in Fließschrift.
   const angaben: { label: string; value: string | string[]; prosa?: boolean }[] = [
@@ -194,16 +197,19 @@ export default async function ModelPage(props: PageProps) {
     },
     ...(ab !== undefined ? [{ label: 'Leistungen ab', value: formatCents(ab) }] : []),
     ...(daten.vorlauf ? [{ label: 'Vorlauf bis zum Termin', value: daten.vorlauf }] : []),
+    ...(generationen.length > 0 ? [{ label: 'Generationen der Modellreihe', value: generationen }] : []),
     ...(model.notes ? [{ label: 'Hinweis', value: model.notes, prosa: true }] : []),
   ];
 
-  // Foto am Modell im Admin (Fahrzeugmarken › Modelle › Foto, FA-INHALT-04); ohne Foto der Platzhalter.
+  // Foto am Modell im Admin (Fahrzeugmarken › Modelle › Foto, FA-INHALT-04). Fotos liefert nur der Inhaber (E08):
+  // Ohne Foto steht der Kopf ohne Bild, statt einen leeren Rahmen zu zeigen (R7, R12).
   const bildstelle: ImageSlot = {
     motif: `Produktfoto: typische Schlüsselbauformen für ${make.name} ${model.name} nebeneinander`,
     ratio: '4/3',
     note: 'Eigene Aufnahme. Kein Herstellerlogo im Bild.',
     ...(model.bild ? { bild: model.bild } : {}),
   };
+  const kopfFoto = fotoDerStelle(bildstelle);
 
   const baujahrSatz = erfasst
     ? `Für ${make.name} ${model.name} sind die Baujahre ${years} erfasst.`
@@ -271,7 +277,7 @@ export default async function ModelPage(props: PageProps) {
             Termin anfragen
           </ButtonLink>
         }
-        bild={{ foto: fotoDerStelle(bildstelle), ratio: '4/3' }}
+        bild={kopfFoto ? { foto: kopfFoto, ratio: '4/3' } : undefined}
       >
         {/* Schriftfeld wie auf der Themenseite Autoschlüssel: Kennzahlen als Felder, Zahlen mit Ziffernbreite. */}
         <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
@@ -363,6 +369,7 @@ export default async function ModelPage(props: PageProps) {
                 </div>
               ))}
             </dl>
+            {generationen.length > 0 && <p className="mt-3 text-caption text-foreground-muted">{GENERATIONEN_QUELLE}</p>}
           </div>
         </div>
       </Section>

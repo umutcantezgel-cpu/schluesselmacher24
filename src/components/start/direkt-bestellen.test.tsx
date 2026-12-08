@@ -7,6 +7,8 @@ import { defaults } from '@/lib/data/defaults';
 import { formatCents } from '@/lib/format';
 import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
 
+import { SCHLIESSPLAN_PFAD, kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
+
 import { DirektBestellen, type DirektBestellenProps } from './direkt-bestellen';
 
 /* Abschnitt „Direkt bestellen“ der Startseite (A-110, Plan E1-12). Erfundene Testdaten (G4). */
@@ -119,6 +121,34 @@ describe('DirektBestellen (A-110)', () => {
       expect(html).toContain(`alt="${eintrag!.alt}"`);
     }
     expect(html).not.toContain('data-bild-id');
+  });
+
+  it('die Code-Karte zeigt ihr Kategoriebild K01 als Symbolbild (A-119)', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ codeAb: 490 })} />);
+    const k01 = bildAusRegister('K01');
+    expect(k01).toBeDefined();
+    expect(html).toContain(`alt="${k01!.alt}"`);
+    expect(html).not.toContain('data-bild-id');
+  });
+
+  it('zeigt „Schließplan selbst anlegen“ als Karte ohne Betrag nach dem Konfigurator, nur mit Karte und sichtbarer Kategorie (A-119, V-03)', () => {
+    const [karte] = kaufkarten(['schliessplan'], { bks: defaults.bksPz88(), katalog: defaults.cylinderCatalog() });
+    expect(karte).toBeDefined();
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ gzAb: 2900, schliessplan: karte })} />);
+    expect(html).toContain('Schließplan selbst anlegen');
+    expect(html).toContain(`href="${SCHLIESSPLAN_PFAD}"`);
+    expect(html).toContain(karte.handlung);
+    expect(html.indexOf(`href="${SCHLIESSPLAN_PFAD}"`)).toBeGreaterThan(html.indexOf('href="/gleichschliessende-zylinder/konfigurator"'));
+    // Kein Betrag: Der Pflichtzusatz bleibt bei BKS PZ 88 und dem Konfigurator.
+    expect(html.split('Alle Preise inkl.').length - 1).toBe(2);
+    const k08 = bildAusRegister('K08');
+    expect(k08).toBeDefined();
+    expect(html).toContain(`alt="${k08!.alt}"`);
+    // Ohne Karte oder ohne sichtbare Kategorie entfällt sie.
+    expect(renderToStaticMarkup(<DirektBestellen {...props({ gzAb: 2900 })} />)).not.toContain(SCHLIESSPLAN_PFAD);
+    expect(renderToStaticMarkup(<DirektBestellen {...props({ zylinder: false, codeAb: 490, schliessplan: karte })} />)).not.toContain(
+      SCHLIESSPLAN_PFAD,
+    );
   });
 
   it('bringt keine Strukturdaten für Produkte mit', () => {

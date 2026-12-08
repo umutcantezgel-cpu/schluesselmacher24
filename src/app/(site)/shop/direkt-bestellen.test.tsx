@@ -6,6 +6,8 @@ import { defaults } from '@/lib/data/defaults';
 import { formatCents } from '@/lib/format';
 import { PREISE_IN_ABSTIMMUNG } from '@/lib/zylindersystem/kern';
 
+import { SCHLIESSPLAN_PFAD } from '@/components/shop/zylinder-kauf-abschnitt';
+
 import { TEILELISTE_PFAD, abPreisJeSystem } from './kategorie-weg';
 
 /*
@@ -18,6 +20,8 @@ const daten = vi.hoisted(() => ({
   codes: [] as unknown[],
   // Verbirgt die Konfigurator-Kategorie „Gleichschließende Zylinder“ (wie die Inhaberin es im Shop kann).
   ohneZylinder: false,
+  // Ein erfundener Hersteller im Zylinderkatalog: Der Schließplan wird dann ein Angebot (A-119).
+  mitHersteller: false,
 }));
 
 vi.mock('next/navigation', () => ({
@@ -37,7 +41,16 @@ vi.mock('@/lib/data', async () => {
     getKategorien: async () => d.kategorien(),
     getCodeLines: async () => daten.codes,
     getCollection: async (name: string) =>
-      name === 'standardArticles' ? daten.artikel : name === 'cylinderCatalog' ? d.cylinderCatalog() : [],
+      name === 'standardArticles'
+        ? daten.artikel
+        : name === 'cylinderCatalog'
+          ? {
+              ...d.cylinderCatalog(),
+              ...(daten.mitHersteller
+                ? { manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }] }
+                : {}),
+            }
+          : [],
     getRubrik: async (id: string) => d.rubriken().find((r) => r.id === id) ?? null,
     getSettings: async () => d.settings(),
     getBksPz88: async () => d.bksPz88(),
@@ -78,6 +91,7 @@ beforeEach(() => {
   daten.artikel = [];
   daten.codes = [];
   daten.ohneZylinder = false;
+  daten.mitHersteller = false;
 });
 
 describe('Shop „Direkt bestellen“ (A-110)', () => {
@@ -126,6 +140,28 @@ describe('Shop „Direkt bestellen“ (A-110)', () => {
     expect(html).not.toContain('href="/abus-magtec"');
     expect(html).not.toContain('href="/gleichschliessende-zylinder/konfigurator"');
     expect(direkt).toContain('Diese Kategorien wählen Sie direkt im Shop aus.');
+  });
+
+  it('der Schließplan steht ohne Betrag direkt hinter dem Zylinder-Konfigurator (A-119, L-05)', async () => {
+    const html = renderToStaticMarkup(await Seite());
+    const direkt = abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"');
+    const kachel = abschnitt(direkt, 'id="schliessplan"', '</li>');
+    expect(kachel).toContain(`href="${SCHLIESSPLAN_PFAD}"`);
+    expect(kachel).toContain('Schließplan selbst anlegen');
+    expect(kachel).toContain('Symbolbild');
+    // Kein Betrag und kein Pflichtzusatz: Der Preis entsteht erst im Plan (R9).
+    expect(kachel).not.toMatch(/\d,\d{2}/);
+    expect(kachel).not.toContain('Alle Preise inkl.');
+    const ziele = [...direkt.matchAll(/<li[^>]*>[\s\S]*?href="([^"]+)"/g)].map((m) => m[1]);
+    expect(ziele.indexOf(SCHLIESSPLAN_PFAD)).toBe(ziele.indexOf('/gleichschliessende-zylinder/konfigurator') + 1);
+  });
+
+  it('ohne Kaufkarte kein Schließplan: mit Herstellern im Katalog oder ohne sichtbare Konfigurator-Kategorie (A-119)', async () => {
+    daten.mitHersteller = true;
+    expect(renderToStaticMarkup(await Seite())).not.toContain(`href="${SCHLIESSPLAN_PFAD}"`);
+    daten.mitHersteller = false;
+    daten.ohneZylinder = true;
+    expect(renderToStaticMarkup(await Seite())).not.toContain(`href="${SCHLIESSPLAN_PFAD}"`);
   });
 
   it('die Liste der Gehäuse und Ersatzteile steht mit bestellbaren Teilen bei den Kaufwegen (Gegenprüfung P9)', async () => {

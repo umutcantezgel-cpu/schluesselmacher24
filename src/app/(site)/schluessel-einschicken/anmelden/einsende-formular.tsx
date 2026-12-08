@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
+import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
@@ -33,6 +34,7 @@ import {
   einsendeZusammenfassung,
   type EinsendePayload,
 } from '@/lib/einsenden/vorgang';
+import { angabeVorhanden, fahrzeugPayload, leereAngabe, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { LIEFERLAND } from '@/lib/kasse';
 import type { ContactDetails, EinsendeEinstellungen, EinsendeVarianteKennung, ImageSlot } from '@/lib/types';
@@ -76,6 +78,8 @@ interface EinsendeDaten {
   versand: EinsendeVarianteKennung | '';
   /** Sonderfall gewählt und Hinweis bestätigt. */
   sonderfallBestaetigt: boolean;
+  /** Fahrzeug zum mechanischen Autoschlüssel, freiwillig (FZ-08, A-119); ersetzt nicht den Fahrzeugschein (R13). */
+  fahrzeug: FahrzeugAngabe;
   anrede: string;
   vorname: string;
   nachname: string;
@@ -97,6 +101,7 @@ const INITIAL: EinsendeDaten = {
   sicherungskarte: '',
   versand: '',
   sonderfallBestaetigt: false,
+  fahrzeug: leereAngabe('pkw'),
   anrede: '',
   vorname: '',
   nachname: '',
@@ -148,6 +153,8 @@ function payloadAus(d: EinsendeDaten & { versand: EinsendeVarianteKennung; schlu
     wertvoll: d.wertvoll,
     versand: d.versand,
     ...(sonderfall && d.sonderfallBestaetigt ? { sonderfallBestaetigt: true } : {}),
+    // Fahrzeug nur zum mechanischen Autoschlüssel und nur, wenn eines genannt ist; der Server prüft es (FZ-08).
+    ...(brauchtFahrzeugschein(d.schluesselart) && d.fahrzeug && angabeVorhanden(d.fahrzeug) ? { fahrzeug: fahrzeugPayload(d.fahrzeug) } : {}),
     originalEingesendet: true,
   };
 }
@@ -484,6 +491,20 @@ export function EinsendeFormular({ einstellungen, hilfe }: { einstellungen: Eins
             maxFiles={2}
             multiple
           />
+          {/* Freiwillig (FZ-08, A-119); der Fahrzeugschein oben bleibt Pflicht (R13). */}
+          <div className="space-y-3 pt-6">
+            <p className="text-body font-semibold text-foreground">Ihr Fahrzeug (freiwillig)</p>
+            <p className="text-small text-foreground-muted">Wählen Sie Ihr Fahrzeug aus, wenn Sie möchten. Den Fahrzeugschein brauchen wir trotzdem.</p>
+            <FahrzeugWaehler
+              klasse="pkw"
+              wert={data.fahrzeug ?? leereAngabe('pkw')}
+              onAenderung={(angabe) => flow.set('fahrzeug', angabe)}
+              mitMotorisierung={false}
+              kraftradVerweis={false}
+              freieFelder={{ marke: 'Marke (freiwillig)', modell: 'Modell (freiwillig)', baujahr: 'Baujahr (freiwillig)' }}
+              freiHinweis="Nicht in der Liste? Tragen Sie Marke und Modell unten selbst ein."
+            />
+          </div>
           <div className="pt-5">
             <HilfeBlock hilfe={hilfe} stelle="nachweis" satz="Fragen zum Nachweis? Rufen Sie uns an." spaeter mitDateien />
           </div>

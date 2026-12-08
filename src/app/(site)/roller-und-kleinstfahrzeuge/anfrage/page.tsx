@@ -11,12 +11,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return { ...(await seitenMetadata('roller', 'anfrage')), ...seoAdresse(await seoDerSeite(ANFRAGE_FORMULAR['roller'].anfrage), { canonical: ANFRAGE_FORMULAR['roller'].anfrage }) };
 }
 
-/** Anfrage der Klasse „roller“ im gemeinsamen Ablauf (FA-KERN-02B). */
-export default async function AnfragePage() {
+/** Anfrage der Klasse „roller“ im gemeinsamen Ablauf (FA-KERN-02B); `?reihe=<Kennung>` belegt das Fahrzeug vor (FZ-30). */
+export default async function AnfragePage(props: { searchParams?: Promise<{ [key: string]: string | string[] | undefined }> } = {}) {
+  const suchparameter = await props.searchParams;
   return (
     <>
       <KlassenSeitenDaten klasse="roller" art="anfrage" />
-      <FahrzeugAnfrageSeite klasse="roller" />
+      <FahrzeugAnfrageSeite klasse="roller" suchparameter={suchparameter} />
     </>
   );
 }

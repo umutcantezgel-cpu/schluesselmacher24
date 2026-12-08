@@ -9,6 +9,7 @@ import { aktiveHersteller } from '@/lib/cylinder-rules';
 import { getBildstellen, getBksPz88, getCollection, getShopKategorien } from '@/lib/data';
 import { cn } from '@/lib/cn';
 import { formatCents } from '@/lib/format';
+import { SCHLIESSPLAN_HREF, type MenueKaufwege } from '@/lib/navigation';
 import { kategorieBildId } from '@/lib/shop/kategorie-bild';
 import { preiseBestaetigt } from '@/lib/zylindersystem/kern';
 import type { CylinderCatalog } from '@/lib/types';
@@ -41,7 +42,7 @@ export type Zylinderkaufweg =
   | 'schliessplan';
 
 /** Ziel des Schließplan-Planers: Eine Sperrschließung geht dort mit Preis in den Warenkorb. */
-export const SCHLIESSPLAN_PFAD = '/schliessanlagen/konfigurator/schliessplan';
+export const SCHLIESSPLAN_PFAD = SCHLIESSPLAN_HREF;
 /** Ziel des Konfigurators für gleichschließende Zylinder. */
 export const GZ_KONFIGURATOR_PFAD = '/gleichschliessende-zylinder/konfigurator';
 
@@ -173,6 +174,32 @@ export interface Kaufdaten {
   bks: BksPz88Daten;
   katalog: Pick<CylinderCatalog, 'forms' | 'manufacturers' | 'extras' | 'functions'>;
   fotos: Bildstellenfotos | undefined;
+}
+
+/**
+ * Kaufwege für das Menü (A-119, V-01): BKS PZ 88 und der Schließplan stehen dort nur, wenn ihre Kaufkarten
+ * erscheinen würden, also bei sichtbarer Zylinder-Kategorie und unter den Regeln von `kaufkarten()`. Rein.
+ */
+export function menueKaufwege(daten: Pick<Kaufdaten, 'zeigen' | 'bks' | 'katalog'>): MenueKaufwege {
+  if (!daten.zeigen) return { bks: false, schliessplan: false };
+  return {
+    bks: kaufkarten(['bks-einzel', 'bks-sperr'], daten).length > 0,
+    schliessplan: kaufkarten(['schliessplan'], daten).length > 0,
+  };
+}
+
+/**
+ * Lädt die Kaufwege des Menüs für das Layout. Sind die Daten kurz nicht erreichbar, bleibt das Menü ohne
+ * Kaufwege (`undefined`), statt die Seite zu brechen oder etwas Unbestellbares anzubieten.
+ */
+export async function ladeMenueKaufwege(): Promise<MenueKaufwege | undefined> {
+  try {
+    const [kategorien, bks, katalog] = await Promise.all([getShopKategorien(), getBksPz88(), getCollection('cylinderCatalog')]);
+    return menueKaufwege({ zeigen: zeigtZylinderSysteme(kategorien.filter((k) => !k.eltern)), bks, katalog });
+  } catch (error: unknown) {
+    console.error('[kopf] Kaufwege des Menüs nicht geladen, Menü ohne Kaufwege', error);
+    return undefined;
+  }
 }
 
 export async function ladeKaufdaten(): Promise<Kaufdaten> {

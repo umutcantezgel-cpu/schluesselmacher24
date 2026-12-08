@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { defaults } from '@/lib/data/defaults';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 
-import { GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD, kaufkarten } from './zylinder-kauf-abschnitt';
+import { GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD, kaufkarten, menueKaufwege } from './zylinder-kauf-abschnitt';
 
 /* Kaufabschnitt für Zylinder (Plan „Direkt kaufen“ 12/2026). Daten aus den Vorgaben, erfundene Abweichungen (G4). */
 
@@ -72,5 +72,27 @@ describe('kaufkarten', () => {
 
   it('doppelte Wege ergeben nur eine Karte', () => {
     expect(kaufkarten(['gz', 'gz'], { bks, katalog })).toHaveLength(1);
+  });
+});
+
+/* Kaufwege im Menü (A-119, V-01): dieselben Bedingungen wie die Kaufkarten, dazu die sichtbare Zylinder-Kategorie. */
+describe('menueKaufwege', () => {
+  it('zeigt BKS PZ 88 und den Schließplan, wenn ihre Karten erscheinen', () => {
+    expect(menueKaufwege({ zeigen: true, bks, katalog })).toEqual({ bks: true, schliessplan: true });
+  });
+
+  it('ohne sichtbare Zylinder-Kategorie keine Kaufwege im Menü', () => {
+    expect(menueKaufwege({ zeigen: false, bks, katalog })).toEqual({ bks: false, schliessplan: false });
+  });
+
+  it('BKS PZ 88 nur mit freigegebenen Preisen, der Schließplan nur ohne Hersteller und mit bestellbarer Bauform', () => {
+    expect(menueKaufwege({ zeigen: true, bks: { ...bks, preiseBestaetigt: false }, katalog })).toEqual({ bks: false, schliessplan: true });
+    const mitHersteller = {
+      ...katalog,
+      manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }],
+    };
+    expect(menueKaufwege({ zeigen: true, bks, katalog: mitHersteller })).toEqual({ bks: true, schliessplan: false });
+    const ohneForm = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };
+    expect(menueKaufwege({ zeigen: true, bks, katalog: ohneForm }).schliessplan).toBe(false);
   });
 });

@@ -11,6 +11,7 @@ import { EinwilligungHinweis } from '@/components/statistik/einwilligung-hinweis
 import { GoogleAnalytics } from '@/components/statistik/google-analytics';
 import { JsonLd, localBusinessSchema } from '@/components/seo/json-ld';
 import { WarenkorbSchublade } from '@/components/warenkorb/warenkorb-schublade';
+import { ladeMenueKaufwege } from '@/components/shop/zylinder-kauf-abschnitt';
 import { getCodeLines, getCollection, getKategorien, getRubriken, getSettings, getShopKategorien } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
@@ -112,15 +113,17 @@ async function ladeShopMenue(): Promise<ShopMenue | null> {
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // Navigation aus den Rubriken (G-08, G-11). Ist die Datenbank kurz nicht erreichbar, gelten die
   // Standardwerte wie im Fuß, statt die Seite zu brechen.
-  const [rubriken, settings, shop] = await Promise.all([
+  const [rubriken, settings, shop, kauf] = await Promise.all([
     getRubriken().catch((error: unknown) => {
       console.error('[kopf] Rubriken nicht geladen, Standardwerte verwendet', error);
       return defaults.rubriken();
     }),
     getSettings().catch(() => defaults.settings()),
     ladeShopMenue(),
+    // Direkt bestellbare Zylinderwege im Menü (A-119, V-01); ohne Daten bleibt das Menü wie bisher.
+    ladeMenueKaufwege(),
   ]);
-  const gruppen = navigationsGruppen(rubriken);
+  const gruppen = navigationsGruppen(rubriken, kauf);
   const nummer = kontakt(settings.company).telefon;
   const telefon = nummer ? { anzeige: nummer, href: telefonLink(nummer) } : null;
   // Erreichbarkeit im Wortlaut der Einstellungen (R9, FA-23): Topbar oben, Menü am Ende.

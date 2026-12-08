@@ -257,6 +257,29 @@ export async function p02({ lauf, browser, geraet, voll, h }) {
   });
   await lauf.bild(page, 'motorrad-bestaetigt');
 
+  // Fahrzeugwähler (A-119): Vorbelegung aus ?reihe=, eine unbekannte Kennung bleibt ohne Wirkung; Listen mit Ausweg.
+  const zwischenstandLeeren = () => page.evaluate(() => {
+    for (const speicher of [sessionStorage, localStorage]) for (const k of Object.keys(speicher)) if (k.startsWith('sm24:flow:')) speicher.removeItem(k);
+  });
+  await lauf.schritt('Motorrad: Vorbelegung aus ?reihe= und Liste mit Ausweg', 'Hersteller und Modell der Reihe gefüllt; unbekannte Kennung ohne Vorbelegung; Liste bietet „Nicht in der Liste“', async () => {
+    const index = await page.request.get(`${BASIS_URL}/motorradschluessel/anfrage/fahrzeuge`).then((r) => r.json()).catch(() => []);
+    const honda = Array.isArray(index) ? index.find((e) => e.marke === 'Honda') : null;
+    if (!honda) return ja(false, 'kein Honda im Kraftrad-Katalog');
+    await zwischenstandLeeren();
+    await laden(page, `/motorradschluessel/anfrage?reihe=${encodeURIComponent(honda.id)}`);
+    await warteBis(async () => (await felder(page)).some((f) => /^Hersteller/.test(f.label) && f.wert), 5000);
+    const fs = await felder(page);
+    const hersteller = fs.find((f) => /^Hersteller/.test(f.label))?.wert;
+    const modell = fs.find((f) => /^Modell/.test(f.label))?.wert;
+    const liste = fs.find((f) => /^Liste der Hersteller/.test(f.label));
+    const ausweg = (liste?.optionen ?? []).some((o) => /Nicht in der Liste/.test(o.text));
+    await zwischenstandLeeren();
+    await laden(page, '/motorradschluessel/anfrage?reihe=gibt-es-nicht');
+    const leer = (await felder(page)).find((f) => /^Hersteller/.test(f.label))?.wert ?? '';
+    await zwischenstandLeeren();
+    return ja(hersteller === 'Honda' && modell === honda.reihe && !leer && ausweg, `${honda.id} → ${hersteller} / ${modell}; unbekannt → „${leer}“; Ausweg ${ausweg ? 'da' : 'fehlt'}`);
+  });
+
   await lauf.schritt('Kleinstfahrzeug: Seite /roller-und-kleinstfahrzeuge/anfrage', 'Schritt „Welcher Roller ist es?“', async () => {
     const r = await laden(page, '/roller-und-kleinstfahrzeuge/anfrage');
     return ja(r.status() === 200, `HTTP ${r.status()}`);
@@ -283,6 +306,7 @@ export async function p02({ lauf, browser, geraet, voll, h }) {
     await h.imAdminPruefen(lauf, admin, nr, art === 'motorrad'
       ? [
         ['Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos', (d) => ja(inhalt(d).includes(lauf.motorrad?.modell ?? '§') && ['fahrzeugschein', 'vorderseite', 'rueckseite', 'spitze'].every((s) => dateienVon(d).some((x) => x.includes(s))), dateienVon(d).join(', '))],
+        ['Motorrad: Reihe aus der Fahrzeugliste im Vorgang (A-119)', (d) => ja(/Fahrzeugliste.{0,40}gewählt, Kennung kraftrad-/.test(inhalt(d)), 'Zeile „Fahrzeugliste“')],
         ['Motorrad: Status „Neu“', (d) => ja(d.status === 'neu', d.status)],
       ]
       : [
@@ -591,6 +615,8 @@ export async function p06({ lauf, browser, geraet, voll, h }) {
   if (!admin) return;
   const doc = await h.imAdminPruefen(lauf, admin, nummer, [
     ['Leistung Customizing, Fahrzeug, Unterlagen', (d) => ja(/Umbau|Customizing/i.test(inhalt(d)) && /Golf/.test(inhalt(d)) && dateienVon(d).length >= 4, dateienVon(d).join(', '))],
+    // Fahrzeugwähler (A-119): „Volkswagen“ und „Golf“ von Hand eingetragen, der Wähler erkennt die Reihe des Katalogs.
+    ['Fahrzeug im Katalog erkannt (Zeile „Fahrzeugliste“)', (d) => ja(/Fahrzeugliste.{0,40}gewählt, Kennung volkswagen-golf/.test(inhalt(d)), 'Kennung volkswagen-golf')],
   ]);
   if (!doc || !voll) return;
   await lauf.schritt('Admin: Reiter am Gehäuse-Vorgang', 'Übersicht, Kontakt, Zahlung, E-Mails (eine Freigabe mit Preis gibt es nur für Foto-Anfragen)', async () => {

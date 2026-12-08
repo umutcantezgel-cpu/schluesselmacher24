@@ -12,6 +12,7 @@
  */
 
 // Nur relative Importe: Mails und Datenabbildung laden dieses Modul auch in Backend-Hooks.
+import { angabeAusNutzlast, fahrzeugNutzlastPruefen, fahrzeugZeilen, type FahrzeugNutzlast } from '../fahrzeuge/angabe';
 import { istFotoanfrage } from '../foto-freigabe';
 import type { BusinessRecord, ContactDetails, EinsendeVariante, RecordStatus, SummarySection, UploadRef } from '../types';
 import type { VersandArt } from '../versand/typen';
@@ -61,6 +62,11 @@ export interface EinsendePayload {
   versand: VersandArt;
   /** Sonderfall (Einschreiben Wert) ausdrücklich gewählt und den Hinweis bestätigt. */
   sonderfallBestaetigt?: boolean;
+  /**
+   * Fahrzeug zum mechanischen Autoschlüssel aus dem Fahrzeugwähler (FZ-08, A-119), freiwillig und nur bei dieser
+   * Schlüsselart; geprüft wie jede andere Angabe. Ersetzt nie den Fahrzeugschein (R13).
+   */
+  fahrzeug?: FahrzeugNutzlast;
   /** Das Original liegt der Werkstatt vor, sobald die Sendung eingeht. */
   originalEingesendet: true;
 }
@@ -106,6 +112,8 @@ export function einsendeZusammenfassung(p: EinsendePayload, contact: ContactDeta
         { label: 'Gewünschte Kopien', value: String(p.stueckzahl) },
         { label: 'Beschriftung', value: p.beschriftung ?? 'keine Angabe' },
         ...(p.schluesselart ? [{ label: 'Schlüsselart', value: ARTEN_TITEL[p.schluesselart] }] : []),
+        // Fahrzeug aus dem Wähler, nur die angegebenen Felder (A-119).
+        ...(p.fahrzeug ? fahrzeugZeilen(angabeAusNutzlast(p.fahrzeug), {}, null) : []),
         ...(p.wertvoll ? [{ label: 'Wertvoll', value: 'ja, laut Kunde' }] : []),
         { label: brauchtFahrzeugschein(p.schluesselart) ? 'Nachweis' : 'Sicherungskarte', value: brauchtFahrzeugschein(p.schluesselart) ? 'Fahrzeugschein (Pflicht)' : KARTEN_LABEL[p.sicherungskarte] },
         // Name der Variante aus den Einstellungen, wenn übergeben (wie Formular und Begleitschein).
@@ -156,6 +164,9 @@ export function einsendeVorgang(
   if (roh.wertvoll !== undefined && typeof roh.wertvoll !== 'boolean') return { ok: false };
   const wertvoll = roh.wertvoll === true;
   const sonderfallBestaetigt = roh.sonderfallBestaetigt === true;
+  // Fahrzeugangabe (FZ-08): geprüft, falsch geformt heißt abgelehnt; übernommen nur beim mechanischen Autoschlüssel.
+  const fahrzeug = fahrzeugNutzlastPruefen(roh.fahrzeug);
+  if (fahrzeug === false) return { ok: false };
   if (originale === null || stueckzahl === null || beschriftung === false || hinweis === false || !sicherungskarte || !variante || !schluesselart) {
     return { ok: false };
   }
@@ -178,6 +189,7 @@ export function einsendeVorgang(
     wertvoll,
     versand: variante.kennung,
     ...(variante.nurSonderfall ? { sonderfallBestaetigt: true } : {}),
+    ...(fahrzeug && brauchtFahrzeugschein(schluesselart) ? { fahrzeug } : {}),
     originalEingesendet: true,
   };
   return { ok: true, payload, summary: einsendeZusammenfassung(payload, contact, varianten) };

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getBildstellen, getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { getBildstellen, getCollection, getFahrzeugkatalog, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
 import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -13,9 +13,10 @@ import { cn } from '@/lib/cn';
 import { aufzaehlung, eckdaten, leistungsPreise, markeIndexierbar, markenTexte, preisAb } from '@/lib/fahrzeug-texte';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { PageHeader } from '@/components/layout/page-header';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
 import { anfrageHref } from '@/components/autoschluessel/fahrzeug-ziel';
+import { ModellreihenListe, modellreihenDerMarke } from '../modellreihen';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { kontakt } from '@/lib/rechtliches/firma';
 import { ButtonLink } from '@/components/ui/button';
@@ -73,15 +74,22 @@ function keyKindsOfMake(make: VehicleMake): KeyKind[] {
 
 export default async function MakePage(props: PageProps) {
   const { make: makeSlug } = await props.params;
-  const [make, settings, services, rules, fotos] = await Promise.all([
+  const [make, settings, services, rules, fotos, katalog] = await Promise.all([
     getVehicleMake(makeSlug),
     getSettings(),
     getCollection('carKeyServices'),
     getCollection('pricingRules'),
     getBildstellen(),
+    getFahrzeugkatalog(),
   ]);
 
   if (!make) notFound();
+  // Alle Modellreihen der Marke aus dem Katalog (FZ-12): gepflegte zuerst, mit Bestand, Generationen und Ziel.
+  // Keine Seite je Reihe (R2, R3), keine Preise für Katalogreihen (R9).
+  const modellreihen = modellreihenDerMarke(katalog, make);
+  // Foto nur vom Inhaber (E08): Ohne Foto bleibt der Bildrahmen weg, statt einen leeren Platzhalter zu zeigen (R7, R12).
+  const markenFoto = make.image ? fotoDerStelle(make.image) : undefined;
+  const [toneEinordnung, toneModelle, toneReihen, toneWeiter] = wechselndeFlaechen([true, true, modellreihen.length > 0, true], 'muted');
   // Infokasten Schlüsselarten mit dem Foto aus dem Global „Bildstellen“ (FA-INHALT-04).
   const schluesselartenHinweis = hinweisMitRegisterbild(hinweisMitFoto(KEY_KIND_HINT, fotos));
 
@@ -161,7 +169,7 @@ export default async function MakePage(props: PageProps) {
       </PageHeader>
 
       {/* Einordnung der Marke */}
-      <Section labelledBy="make-einordnung">
+      <Section tone={toneEinordnung} labelledBy="make-einordnung">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading id="make-einordnung" title={`Diese Schlüssel gibt es für ${make.name}`} />
@@ -198,14 +206,16 @@ export default async function MakePage(props: PageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <Bildrahmen foto={make.image ? fotoDerStelle(make.image) : undefined} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
-          </div>
+          {markenFoto && (
+            <div className="lg:col-span-5">
+              <Bildrahmen foto={markenFoto} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
+            </div>
+          )}
         </div>
       </Section>
 
       {/* Modelltabelle: ab md Tabelle, darunter dieselben Daten als Stückliste */}
-      <Section tone="muted" id="modelle" labelledBy="make-modelle">
+      <Section tone={toneModelle} id="modelle" labelledBy="make-modelle">
         <SectionHeading
           id="make-modelle"
           title={`Alle erfassten ${make.name}-Modelle`}
@@ -349,8 +359,20 @@ export default async function MakePage(props: PageProps) {
         />
       </Section>
 
+      {/* Alle Modellreihen der Marke aus dem Fahrzeugkatalog (FZ-12), auf dem Server gezeichnet */}
+      {modellreihen.length > 0 && (
+        <Section tone={toneReihen} id="modellreihen" labelledBy="make-reihen">
+          <SectionHeading
+            id="make-reihen"
+            title={`Alle Modellreihen von ${make.name}`}
+            lead={`${formatNumber(modellreihen.length)} ${nomen(modellreihen.length, 'Modellreihe', 'Modellreihen')} aus der Statistik des Kraftfahrt-Bundesamts. Modelle mit eigener Seite stehen oben. Für alle anderen nennen wir den Preis nach Prüfung Ihrer Angaben.`}
+          />
+          <ModellreihenListe reihen={modellreihen} marke={make.name} />
+        </Section>
+      )}
+
       {/* Nächster Schritt */}
-      <Section tight labelledBy="make-weiter">
+      <Section tone={toneWeiter} tight labelledBy="make-weiter">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading

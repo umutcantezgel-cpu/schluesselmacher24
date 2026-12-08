@@ -162,4 +162,20 @@ describe('Fahrzeugklassen im Katalog (A-047)', () => {
     expect(KRAFTRAD_QUELLE).toContain('FZ 2, Stand 1.1.2026');
     expect(KRAFTRAD_QUELLE).not.toContain('FZ 12');
   });
+
+  it('nennt FZ 10 für die neuen Modellreihen (FZ-26, A-119); Krafträder kommen nicht aus FZ 10', () => {
+    expect(KATALOG_QUELLE).toContain('Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg');
+    expect(KATALOG_QUELLE).toContain('FZ 12, Stand 1.1.2026');
+    expect(KRAFTRAD_QUELLE).not.toContain('FZ 10');
+  });
+
+  it('Handelsnamen gehen nur als neue Suchwörter in den Index, Reihen ohne Handelsnamen bleiben wie bisher (A-119)', () => {
+    const golf = reihen.find((r) => r.id === 'volkswagen-golf');
+    if (!golf) throw new Error('Golf fehlt im Katalog');
+    const mit = katalogIndex([golf], 'pkw', new Map([['volkswagen-golf', ['Golf Variant', 'Golf, Golf Plus']]]));
+    expect(mit[0].suchwoerter).toBe('variant plus');
+    expect(katalogIndex([golf], 'pkw', new Map([['volkswagen-golf', ['Golf']]]))[0]).not.toHaveProperty('suchwoerter');
+    expect(katalogIndex([golf], 'pkw')[0]).toEqual(katalogIndex([golf])[0]);
+    expect(sucheFahrzeuge('Golf Variant', mit, { klasse: 'pkw' })[0]?.reihe.id).toBe('volkswagen-golf');
+  });
 });

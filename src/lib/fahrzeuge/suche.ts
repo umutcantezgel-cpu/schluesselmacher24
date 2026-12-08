@@ -84,6 +84,11 @@ const NAMENS_BONUS = 0.75;
 export type SuchReihe = Pick<FahrzeugReihe, 'marke' | 'reihe' | 'alias' | 'bestand' | 'sichtbar' | 'klasse'> & {
   /** Bezeichnungen der Generationen („Golf 7“, „W205“) als weitere Treffertexte. */
   generationen?: ReadonlyArray<{ bezeichnung: string }>;
+  /**
+   * Weitere Suchwörter aus den Handelsnamen des KBA (FZ 2.2, „Golf Variant“, „Octavia Combi“, „A4 Avant“), schon
+   * normalisiert und durch Leerzeichen getrennt (A-119). Zählen wie ein Alias, nicht wie der Name der Reihe.
+   */
+  suchwoerter?: string;
 };
 
 export interface Treffer<T extends SuchReihe = FahrzeugReihe> {
@@ -116,7 +121,9 @@ export function sucheFahrzeuge<T extends SuchReihe = FahrzeugReihe>(
     if (klasse && (reihe.klasse ?? 'pkw') !== klasse) continue;
     const name = normalisiere([reihe.marke, reihe.reihe].join(' '));
     const namensWoerter = name.split(' ').concat(name.replace(/ /g, ''));
-    const text = normalisiere([reihe.marke, reihe.reihe, ...(reihe.alias ?? []), ...(reihe.generationen ?? []).map((g) => g.bezeichnung)].join(' '));
+    const text = normalisiere(
+      [reihe.marke, reihe.reihe, ...(reihe.alias ?? []), ...(reihe.generationen ?? []).map((g) => g.bezeichnung), reihe.suchwoerter ?? ''].join(' '),
+    );
     const eigene = text.split(' ').concat(text.replace(/ /g, ''));
     let summe = 0;
     let alle = true;
@@ -138,4 +145,48 @@ export function sucheFahrzeuge<T extends SuchReihe = FahrzeugReihe>(
     treffer.push({ reihe, punkte: summe + gewicht });
   }
   return treffer.sort((a, b) => b.punkte - a.punkte || a.reihe.marke.localeCompare(b.reihe.marke, 'de') || a.reihe.reihe.localeCompare(b.reihe.reihe, 'de')).slice(0, hoechstens);
+}
+
+/** Höchstzahl weiterer Suchwörter je Reihe: hält den Index im Browser schlank (A-119). */
+const SUCHWOERTER_HOECHSTENS = 40;
+
+/**
+ * Weitere Suchwörter einer Reihe aus ihren Handelsnamen (A-119): nur Wörter, die nicht schon in Marke, Reihe,
+ * Alias oder Generation stehen, ohne Wörter aus einem Zeichen (sie träfen sonst jeden Wortanfang), ohne
+ * Dubletten, in der Folge des ersten Auftretens. Ergebnis: normalisiert, durch Leerzeichen getrennt, oder leer.
+ */
+export function suchwoerterAus(
+  reihe: Pick<SuchReihe, 'marke' | 'reihe' | 'alias' | 'generationen'>,
+  namen: readonly string[],
+): string {
+  const vorhanden = new Set(
+    normalisiere([reihe.marke, reihe.reihe, ...(reihe.alias ?? []), ...(reihe.generationen ?? []).map((g) => g.bezeichnung)].join(' ')).split(' '),
+  );
+  const neu: string[] = [];
+  for (const name of namen) {
+    for (const wort of normalisiere(name).split(' ')) {
+      if (wort.length < 2 || vorhanden.has(wort)) continue;
+      vorhanden.add(wort);
+      neu.push(wort);
+      if (neu.length >= SUCHWOERTER_HOECHSTENS) return neu.join(' ');
+    }
+  }
+  return neu.join(' ');
+}
+
+/**
+ * Ist der beste Treffer schwach (FZ-25, A-119)? Ja ohne Treffer und wenn die Suchwörter im Mittel nur über
+ * Tippfehler treffen (unter 2,5 Punkten je Wort; Wortanfang mit Namensbonus ergibt 2,75). Generationsangaben wie
+ * „7“ zählen nicht mit, weil sie meist nicht treffen. Dann lohnt ein Blick in den Katalog der anderen Klasse:
+ * „Vespa“ trifft bei den Pkw nur „Lada Vesta“.
+ */
+export function trefferSchwach(anfrage: string, treffer: readonly Treffer<SuchReihe>[]): boolean {
+  const woerter = normalisiere(anfrage)
+    .split(' ')
+    .filter(Boolean)
+    .flatMap((w) => normalisiere(MARKEN_ALIAS[w] ?? w).split(' '));
+  if (!woerter.length) return false;
+  const zahl = woerter.filter((w) => !GENERATION.test(w)).length || woerter.length;
+  const beste = treffer[0];
+  return !beste || beste.punkte < 2.5 * zahl;
 }

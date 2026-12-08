@@ -9,10 +9,10 @@ import { Field } from '@/components/forms/field';
 import { TextInput } from '@/components/forms/controls';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { sucheFahrzeuge } from '@/lib/fahrzeuge/suche';
+import { sucheFahrzeuge, trefferSchwach } from '@/lib/fahrzeuge/suche';
 import type { VehicleMake } from '@/lib/types';
 
-import { anfrageHref, fahrzeugZiel, KATALOG_QUELLE, markenZuordnung, type FahrzeugZiel, type KatalogEintrag } from './fahrzeug-ziel';
+import { anfrageHref, fahrzeugZiel, KATALOG_ADRESSE, KATALOG_QUELLE, markenZuordnung, type FahrzeugZiel, type KatalogEintrag } from './fahrzeug-ziel';
 
 /** Geladene Kataloge je Adresse: Ein Schrittwechsel lädt nicht neu. */
 const geladen = new Map<string, Promise<KatalogEintrag[]>>();
@@ -56,6 +56,52 @@ export function useKatalog(adresse: string): { status: KatalogStatus; katalog: K
   return { ...zustand, laden };
 }
 
+/** So viele Treffer zeigt eine Suche zuerst; „Alle Treffer zeigen“ blendet den Rest ein (A-119). */
+export const TREFFER_ZUERST = 6;
+/** Obergrenze der Treffer insgesamt: „vo“ trifft sonst jede Reihe von Volkswagen und Volvo. */
+export const TREFFER_HOECHSTENS = 200;
+
+/** Adresse der Motorradanfrage mit vorgewählter Reihe (FZ-25, FZ-30). */
+export function kraftradAnfrageHref(reiheId: string): string {
+  return `/motorradschluessel/anfrage?reihe=${encodeURIComponent(reiheId)}`;
+}
+
+/**
+ * Verweis in die Motorradanfrage, wenn die Pkw-Suche nichts Rechtes findet (FZ-25, A-119): Mit `aktiv` lädt er
+ * die Krafträder nach (erst dann, nicht mit der Seite) und zeigt bis zu drei gute Treffer mit Verweis auf
+ * /motorradschluessel/anfrage. Ohne guten Treffer zeigt er nichts.
+ */
+export function KraftradVerweis({ suche, aktiv }: { suche: string; aktiv: boolean }) {
+  const { status, katalog, laden } = useKatalog(KATALOG_ADRESSE.kraftrad);
+  useEffect(() => {
+    if (aktiv) laden();
+  }, [aktiv, laden]);
+  const treffer = useMemo(
+    () =>
+      aktiv && status === 'bereit' && suche.length >= 2
+        ? sucheFahrzeuge(suche, katalog, { hoechstens: 3, klasse: 'kraftrad' }).filter((t) => !trefferSchwach(suche, [t]))
+        : [],
+    [aktiv, status, suche, katalog],
+  );
+  if (treffer.length === 0) return null;
+  return (
+    <div data-block="kraftrad-verweis" className="rounded-karte border border-border bg-surface p-4">
+      <p className="text-body font-semibold text-foreground">Motorrad oder Roller?</p>
+      <p className="mt-1 text-small text-foreground-muted">Dafür gibt es eine eigene Anfrage. Diese Krafträder passen zu Ihrer Suche:</p>
+      <ul className="mt-2 space-y-1">
+        {treffer.map((t) => (
+          <li key={t.reihe.id}>
+            <Link href={kraftradAnfrageHref(t.reihe.id)} className="inline-flex min-h-touch items-center gap-2 font-semibold text-accent hover:underline">
+              {t.reihe.marke} {t.reihe.reihe}
+              <GlyphPfeilRechts size={16} className="shrink-0" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Gewählter Treffer: Ziel im Ablauf und der Katalogeintrag (etwa für Generationen). */
 export interface FahrzeugWahl {
   ziel: Exclude<FahrzeugZiel, { art: 'anfrage' }>;
@@ -86,6 +132,7 @@ export function FahrzeugSuche({
   mitQuelle = true,
   nichtGefunden = true,
   telefon,
+  kraftradVerweis = true,
 }: {
   katalogAdresse: string;
   makes: VehicleMake[];
@@ -96,19 +143,22 @@ export function FahrzeugSuche({
   nichtGefunden?: boolean;
   /** Telefonnummer aus den Einstellungen für den Block. */
   telefon?: string;
+  /** Ohne guten Pkw-Treffer auch unter den Krafträdern suchen und in die Motorradanfrage verweisen (Standard: an). */
+  kraftradVerweis?: boolean;
 }) {
   const [text, setText] = useState('');
+  const [alle, setAlle] = useState(false);
   const liste = useRef<HTMLUListElement>(null);
   const { status, katalog, laden } = useKatalog(katalogAdresse);
   const marken = useMemo(() => markenZuordnung(katalog, makes), [katalog, makes]);
   const suche = text.trim();
+  const roh = useMemo(() => (suche.length >= 2 ? sucheFahrzeuge(suche, katalog, { hoechstens: TREFFER_HOECHSTENS, klasse: 'pkw' }) : []), [suche, katalog]);
+  // Erst sechs Treffer, auf Wunsch alle (A-119): Wer „Golf“ sucht, sieht auch die seltenen Reihen.
   const treffer = useMemo(
-    () =>
-      suche.length >= 2
-        ? sucheFahrzeuge(suche, katalog, { hoechstens: 6, klasse: 'pkw' }).map((t) => ({ ziel: fahrzeugZiel(t.reihe, makes, marken), eintrag: t.reihe }))
-        : [],
-    [suche, katalog, makes, marken],
+    () => (alle ? roh : roh.slice(0, TREFFER_ZUERST)).map((t) => ({ ziel: fahrzeugZiel(t.reihe, makes, marken), eintrag: t.reihe })),
+    [alle, roh, makes, marken],
   );
+  const schwach = status === 'bereit' && suche.length >= 2 && trefferSchwach(suche, roh);
 
   // Erster wählbarer Treffer als Vorschlag für „Weiter“ (A-025)
   const erster = treffer[0];
@@ -138,6 +188,7 @@ export function FahrzeugSuche({
             onFocus={laden}
             onChange={(event) => {
               setText(event.target.value);
+              setAlle(false);
               laden();
             }}
             autoComplete="off"
@@ -147,7 +198,7 @@ export function FahrzeugSuche({
       </Field>
 
       <p aria-live="polite" className="sr-only">
-        {suche.length >= 2 && status === 'bereit' ? `${treffer.length} Treffer` : ''}
+        {suche.length >= 2 && status === 'bereit' ? `${roh.length} Treffer` : ''}
       </p>
 
       {suche.length >= 2 && status === 'laedt' && <p className="text-small text-foreground-muted">Fahrzeugliste wird geladen.</p>}
@@ -200,6 +251,13 @@ export function FahrzeugSuche({
           })}
         </ul>
       )}
+      {!alle && roh.length > TREFFER_ZUERST && (
+        <button type="button" onClick={() => setAlle(true)} className="min-h-touch font-semibold text-accent hover:underline">
+          Alle {roh.length} Treffer zeigen
+        </button>
+      )}
+
+      {kraftradVerweis && <KraftradVerweis suche={suche} aktiv={schwach} />}
 
       {suche.length >= 2 && status === 'bereit' && treffer.length === 0 && (
         <p className="scroll-mb-28 text-small text-foreground-muted">

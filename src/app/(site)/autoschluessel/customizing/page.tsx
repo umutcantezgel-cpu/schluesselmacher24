@@ -145,9 +145,13 @@ export default async function CustomizingPage() {
         />
         {gehaeuse.length > 0 ? (
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
-            {auswahl.marken.length > 0 && (
-              <MeinFahrzeug filter={{ teileart: 'gehaeuse' }} rueckfall={{ art: 'verweis', href: alleGehaeuse, label: 'Zur Liste der Gehäuse' }} />
-            )}
+            {/* Immer (A-119): Fahrzeuge einer Marke mit Gehäusen führen in die Liste, alle anderen in die Anfrage. */}
+            <MeinFahrzeug
+              filter={{ teileart: 'gehaeuse' }}
+              markenMitTeilen={auswahl.marken}
+              anfrageLeistung="umbau"
+              rueckfall={{ art: 'verweis', href: alleGehaeuse, label: 'Zur Liste der Gehäuse' }}
+            />
             {auswahl.schluesselarten.length > 0 && (
               <div>
                 <h3 className="text-small font-semibold text-foreground">Schlüsseltyp</h3>
@@ -173,13 +177,17 @@ export default async function CustomizingPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={UMBAU_ANFRAGE} pfeil>
-              Umbau anfragen
-            </ButtonLink>
-            <PfeilLink href={GEHAEUSE_PFAD} variante="sektion">
-              Gehäusetausch und Reparatur
-            </PfeilLink>
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            {/* Ohne Gehäuse in der Liste (A-119): das Fahrzeug geht mit in die Umbau-Anfrage. */}
+            <MeinFahrzeug markenMitTeilen={[]} anfrageLeistung="umbau" rueckfall={{ art: 'verweis', href: UMBAU_ANFRAGE, label: 'Umbau ohne Fahrzeugwahl anfragen' }} />
+            <div className="flex flex-wrap content-start gap-3">
+              <ButtonLink href={UMBAU_ANFRAGE} pfeil>
+                Umbau anfragen
+              </ButtonLink>
+              <PfeilLink href={GEHAEUSE_PFAD} variante="sektion">
+                Gehäusetausch und Reparatur
+              </PfeilLink>
+            </div>
           </div>
         )}
       </Section>

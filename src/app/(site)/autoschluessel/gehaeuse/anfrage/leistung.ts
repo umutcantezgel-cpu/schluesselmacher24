@@ -77,6 +77,16 @@ export function anfrageAdresse(leistung?: GehaeuseLeistungKennung): string {
   return leistung ? `${ANFRAGE_PFAD}?${LEISTUNG_PARAMETER}=${leistung}` : ANFRAGE_PFAD;
 }
 
+/**
+ * Verweis in die Gehäuse-Anfrage mit vorgewähltem Fahrzeug (`?reihe=<Kennung>`, FZ-30, A-119), auf Wunsch mit
+ * Leistung. Ohne gültige Kennung wie `anfrageAdresse`. Das Formular prüft die Kennung erst gegen den Katalog.
+ */
+export function anfrageMitFahrzeug(reiheId: string | undefined, leistung?: GehaeuseLeistungKennung): string {
+  if (!reiheId || !/^[a-z0-9-]{1,120}$/.test(reiheId)) return anfrageAdresse(leistung);
+  const teile = [leistung && `${LEISTUNG_PARAMETER}=${leistung}`, `reihe=${encodeURIComponent(reiheId)}`].filter(Boolean);
+  return `${ANFRAGE_PFAD}?${teile.join('&')}`;
+}
+
 /** Zeile vor „Ihr Anliegen“ einfügen, sonst ans Ende des Abschnitts. */
 const ANLIEGEN_LABEL = 'Ihr Anliegen';
 

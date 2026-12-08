@@ -55,6 +55,12 @@ export interface KasseFormularProps {
   zahlarten: string[] | null;
   /** Werkstatt am Bestellknopf — ohne gepflegten Standort entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
+  /**
+   * Nimmt die Seite Bestellungen an (`kundenvorgaengeAnnehmen()`)? Ohne Annahme steht über der Kasse der Hinweis mit
+   * dem Wortlaut der Ablehnung (A-119, V-10); der Satz „Sie können trotzdem bestellen“ entfällt dann, weil er nicht
+   * stimmt. Absenden und Prüfungen bleiben unverändert.
+   */
+  nimmtAn?: boolean;
 }
 
 interface Eingaben {
@@ -113,6 +119,7 @@ export function KasseFormular({
   paymentConfigured,
   zahlarten,
   werkstatt,
+  nimmtAn = true,
 }: KasseFormularProps) {
   const router = useRouter();
   const schutz = useFormularSchutz();
@@ -426,7 +433,7 @@ export function KasseFormular({
     <form onSubmit={absenden} noValidate className="relative grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-gutter lg:col-span-12">
       <SchutzFelder schutz={schutz} />
       <div className="space-y-10 lg:col-span-7">
-        {!paymentConfigured && (
+        {nimmtAn && !paymentConfigured && (
           <Alert tone="warning" title="Online bezahlen geht zurzeit nicht">
             Sie können trotzdem bestellen. Die Zahlung steht dann auf „offen“. Wir melden uns
             bei Ihnen mit den Angaben zur Zahlung.

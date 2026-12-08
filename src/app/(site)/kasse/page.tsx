@@ -6,6 +6,8 @@ import { paymentStatus } from '@/lib/integrations';
 import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/layout/page-header';
+import { OhneAnnahmeHinweis } from '@/components/shop/ohne-annahme-hinweis';
+import { kundenvorgaengeAnnehmen } from '@/lib/umgebung';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { Section } from '@/components/layout/section';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -71,6 +73,9 @@ export default async function KassePage() {
   // Ohne angebundenen Zahlungsdienstleister wird die Bestellung mit dem
   // Zahlungsstatus „offen“ angelegt. Das gehört auf die Seite.
   const zahlung = paymentStatus();
+  // Schaufenster und Vorschau mit Verwaltung lehnen die Bestellung beim Absenden ab (OHNE_SPEICHER): das steht jetzt
+  // vor dem Ausfüllen da, mit Anruf und E-Mail als Weg (A-119, V-10). Am Absenden selbst ändert sich nichts (G9).
+  const nimmtAn = kundenvorgaengeAnnehmen();
 
   // Ein Wrapper für die ganze Seite. Der Gruppenname gilt für `korb-leer:`: Im leeren Zustand (`.sm24-leerzustand`) stehen die
   // Rechtlichen Hinweise in der Seitenspalte, sonst als Band unten.
@@ -88,6 +93,8 @@ export default async function KassePage() {
       />
 
       <div className="shell py-8 md:py-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-gutter">
+        {!nimmtAn && <OhneAnnahmeHinweis company={settings.company} className="mb-8 lg:col-span-12 lg:mb-0" />}
+
         <KasseFormular
           shipping={settings.shipping}
           codeLines={codeLines}
@@ -98,6 +105,7 @@ export default async function KassePage() {
           paymentConfigured={zahlung.configured}
           zahlarten={onlineZahlarten()}
           werkstatt={werkstattAngaben(settings.company)}
+          nimmtAn={nimmtAn}
         />
 
         <section aria-labelledby="kasse-rechtliches-leer" className="hidden lg:col-span-4 korb-leer:lg:block">

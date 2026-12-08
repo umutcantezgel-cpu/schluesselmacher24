@@ -25,10 +25,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Anfrage Motorradschlüssel (G-19, E6-BAUMEISTER-01): seit FA-KERN-02B die gemeinsame Fahrzeugschlüssel-Anfrage
- * mit der Klasse „motorrad“, Katalogsuche der Krafträder und Pflichtfrage Transponder.
+ * mit der Klasse „motorrad“, Fahrzeugwähler der Krafträder und Pflichtfrage Transponder. `?reihe=<Kennung>`
+ * belegt das Fahrzeug vor (FZ-30, A-119).
  */
-export default async function MotorradAnfragePage() {
-  const [page, live] = await Promise.all([getPageContent(ROUTE), rubrikLive('motorrad')]);
+export default async function MotorradAnfragePage(props: { searchParams?: Promise<{ [key: string]: string | string[] | undefined }> } = {}) {
+  const [page, live, suchparameter] = await Promise.all([getPageContent(ROUTE), rubrikLive('motorrad'), props.searchParams]);
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
@@ -55,7 +56,7 @@ export default async function MotorradAnfragePage() {
       />
 
       <div className="shell py-8 md:py-12">
-        <FahrzeugAnfrageInhalt klasse="motorrad" />
+        <FahrzeugAnfrageInhalt klasse="motorrad" suchparameter={suchparameter} />
       </div>
     </>
   );

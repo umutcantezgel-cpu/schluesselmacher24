@@ -1,7 +1,7 @@
 import type { FahrzeugKlasse, FahrzeugReihe, VehicleMake } from '@/lib/types';
 import { NICHT_GEFUNDEN_ADRESSE } from '@/lib/fahrzeuge/anfrage-klassen';
 import { reihenDerMarke } from '@/lib/fahrzeuge/auswahl';
-import type { SuchReihe } from '@/lib/fahrzeuge/suche';
+import { suchwoerterAus, type SuchReihe } from '@/lib/fahrzeuge/suche';
 
 /** Schlanker Eintrag des Fahrzeugkatalogs für die Suche im Browser (G-14). */
 export interface KatalogEintrag extends SuchReihe {
@@ -16,9 +16,15 @@ export interface KatalogEintrag extends SuchReihe {
 const FZ12_VERMERK = 'Kraftfahrt-Bundesamt (KBA), FZ 12, Stand 1.1.2026, Datenlizenz Deutschland, Namensnennung, Version 2.0';
 /** Quellenvermerk der Daten aus FZ 2, im Wortlaut des Blatts „Impressum“ der Datei (QUELLEN.md). */
 const FZ2_VERMERK = 'Kraftfahrt-Bundesamt (KBA), FZ 2, Stand 1.1.2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0';
+/** Quellenvermerk der neuen Reihen aus FZ 10 (QUELLEN.md, FZ-26), im Wortlaut des Blatts „Impressum“. */
+const FZ10_VERMERK =
+  'Kraftfahrt-Bundesamt (KBA), FZ 10, Neuzulassungen Januar bis Oktober 2026, © Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland - Namensnennung - Version 2.0';
 
-/** Quellenvermerk des Pkw-Katalogs, sichtbar überall, wo der Katalog genutzt wird (Fahrzeugsuche, Markenübersicht). */
-export const KATALOG_QUELLE = `Quelle der Marken und Modellreihen: ${FZ12_VERMERK}; seltene Marken und weitere Handelsnamen: ${FZ2_VERMERK}`;
+/**
+ * Quellenvermerk des Pkw-Katalogs, sichtbar überall, wo der Katalog genutzt wird (Fahrzeugsuche, Fahrzeugwähler,
+ * Markenübersicht). Seit A-119 mit FZ 10, aus dem 73 Reihen und 15 Marken stammen.
+ */
+export const KATALOG_QUELLE = `Quelle der Marken und Modellreihen: ${FZ12_VERMERK}; seltene Marken und weitere Handelsnamen: ${FZ2_VERMERK}; neue Modellreihen: ${FZ10_VERMERK}`;
 
 /** Quellenvermerk der Krafträder im Motorradweg. */
 export const KRAFTRAD_QUELLE = `Quelle der Hersteller und Handelsnamen: ${FZ2_VERMERK}`;
@@ -32,29 +38,46 @@ export const KATALOG_ADRESSE: Readonly<Record<FahrzeugKlasse, string>> = {
   kraftrad: '/motorradschluessel/anfrage/fahrzeuge',
 };
 
-/** Nur sichtbare Reihen, nur die Felder der Suche; mit `klasse` nur Reihen dieser Klasse (ohne Klasse: Pkw). */
-export function katalogIndex(reihen: readonly FahrzeugReihe[], klasse?: FahrzeugKlasse): KatalogEintrag[] {
+/**
+ * Nur sichtbare Reihen, nur die Felder der Suche; mit `klasse` nur Reihen dieser Klasse (ohne Klasse: Pkw).
+ * `handelsnamen` (Kennung → Handelsnamen aus KBA FZ 2.2, content/fahrzeugvarianten.json) ergänzt die Wörter, die
+ * nicht schon im Namen stehen, als `suchwoerter` („Golf Variant“, „Octavia Combi“, „A4 Avant“; FZ-20, A-119).
+ */
+export function katalogIndex(
+  reihen: readonly FahrzeugReihe[],
+  klasse?: FahrzeugKlasse,
+  handelsnamen?: ReadonlyMap<string, readonly string[]>,
+): KatalogEintrag[] {
   return reihen
     .filter((r) => r.sichtbar && (!klasse || (r.klasse ?? 'pkw') === klasse))
-    .map((r) => ({
-      id: r.id,
-      marke: r.marke,
-      reihe: r.reihe,
-      sichtbar: true,
-      ...(r.klasse && r.klasse !== 'pkw' ? { klasse: r.klasse } : {}),
-      ...(r.alias?.length ? { alias: r.alias } : {}),
-      ...(r.bestand ? { bestand: r.bestand } : {}),
-      ...(r.bestandsModell ? { bestandsModell: r.bestandsModell } : {}),
-      ...(r.generationen?.length
-        ? {
-            generationen: r.generationen.map((g) => ({
-              bezeichnung: g.bezeichnung,
-              ...(g.baujahrVon ? { baujahrVon: g.baujahrVon } : {}),
-              ...(g.baujahrBis ? { baujahrBis: g.baujahrBis } : {}),
-            })),
-          }
-        : {}),
-    }));
+    .map((r) => {
+      const namen = handelsnamen?.get(r.id);
+      const suchwoerter = namen?.length ? suchwoerterAus(r, namen) : '';
+      return { ...indexEintrag(r), ...(suchwoerter ? { suchwoerter } : {}) };
+    });
+}
+
+/** Felder einer Reihe im Index. */
+function indexEintrag(r: FahrzeugReihe): KatalogEintrag {
+  return {
+    id: r.id,
+    marke: r.marke,
+    reihe: r.reihe,
+    sichtbar: true,
+    ...(r.klasse && r.klasse !== 'pkw' ? { klasse: r.klasse } : {}),
+    ...(r.alias?.length ? { alias: r.alias } : {}),
+    ...(r.bestand ? { bestand: r.bestand } : {}),
+    ...(r.bestandsModell ? { bestandsModell: r.bestandsModell } : {}),
+    ...(r.generationen?.length
+      ? {
+          generationen: r.generationen.map((g) => ({
+            bezeichnung: g.bezeichnung,
+            ...(g.baujahrVon ? { baujahrVon: g.baujahrVon } : {}),
+            ...(g.baujahrBis ? { baujahrBis: g.baujahrBis } : {}),
+          })),
+        }
+      : {}),
+  };
 }
 
 /** Alle Marken einer Klasse von A bis Z, mit Zahl der Reihen (Markenübersicht). */

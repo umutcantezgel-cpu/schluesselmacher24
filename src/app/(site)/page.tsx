@@ -26,6 +26,7 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { BandDunkel } from '@/components/layout/band-dunkel';
 import { StartHero } from '@/components/start/start-hero';
 import { DirektBestellen } from '@/components/start/direkt-bestellen';
+import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Bildkarte } from '@/components/ui/bildkarte';
@@ -208,6 +209,7 @@ export default async function HomePage() {
         codeAb={codeAb}
         artikel={sofortArtikel}
         gzAb={abPreisKatalog(zylinderKatalog)}
+        schliessplan={kaufkarten(['schliessplan'], { bks, katalog: zylinderKatalog })[0]}
       />
 
       {/* Kategorieraster: zwölf Wege, Bilder der Familie K (Dokument 08, Abschnitt 6) */}

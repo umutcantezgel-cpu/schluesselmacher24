@@ -119,3 +119,42 @@ describe('Rubrikseite Gleichschließende Zylinder: Kennzeichnung der Bauform-Bil
     }
   });
 });
+
+/* Schließplan in der Spalte „Gleichschließung“ (A-119, V-04): nur, wenn kaufkarten(['schliessplan']) eine Karte
+ * liefert; mit einem Hersteller im Katalog macht der Planer ein Angebot, ohne bestellbare Bauform gibt es nur
+ * eine Anfrage. Erfundene Testdaten (G4). */
+describe('Rubrikseite Gleichschließende Zylinder: Schließplan in der Abgrenzung', () => {
+  beforeEach(() => {
+    zustand.katalog = cylinderCatalog();
+  });
+
+  async function abgrenzung(): Promise<string> {
+    const html = renderToStaticMarkup(await Seite());
+    const start = html.indexOf('id="abgrenzung"');
+    expect(start).toBeGreaterThan(-1);
+    return html.slice(start, html.indexOf('</section>', start));
+  }
+
+  it('führt neben „Zum Konfigurator“ in den Schließplan-Planer, vor der Spalte „Schließanlage“', async () => {
+    const { SCHLIESSPLAN_PFAD } = await import('@/components/shop/zylinder-kauf-abschnitt');
+    const teil = await abgrenzung();
+    const plan = teil.indexOf(`href="${SCHLIESSPLAN_PFAD}"`);
+    expect(plan).toBeGreaterThan(teil.indexOf('href="/gleichschliessende-zylinder/konfigurator"'));
+    expect(plan).toBeLessThan(teil.indexOf('Schließanlage</h3>'));
+    expect(teil).toContain('Schließplan selbst anlegen');
+  });
+
+  it('ohne Kaufkarte kein Verweis: mit Hersteller im Katalog oder ohne bestellbare Bauform', async () => {
+    const { SCHLIESSPLAN_PFAD } = await import('@/components/shop/zylinder-kauf-abschnitt');
+    zustand.katalog = {
+      ...cylinderCatalog(),
+      manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }],
+    } as CylinderCatalog;
+    expect(await abgrenzung()).not.toContain(SCHLIESSPLAN_PFAD);
+    zustand.katalog = cylinderCatalog();
+    for (const form of zustand.katalog.forms) form.priceUnconfirmed = true;
+    const teil = await abgrenzung();
+    expect(teil).not.toContain(SCHLIESSPLAN_PFAD);
+    expect(teil).toContain('Zum Konfigurator');
+  });
+});

@@ -238,3 +238,12 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Livegang 23b (2578634) seit 13:22:32 live: Karte Gefahrenfunktion ab 51,00 €, keine gleichen Nachbarflächen, kein Überlauf, keine Laufzeitfehler, /admin/login 200
   - Nächster Schritt: auf den Nutzer warten
 
+- 2026-12-08 18:55 · Sitzung lucid-maxwell · Fahrzeugkatalog überall, Direktkauf-Lücken, Bildpaket Runde 5 (A-119), Livegang 24
+  - Fertig:
+    - Fahrzeugwähler mit Suche und Listen in Motorrad-, Roller-, Gehäuse-, „nicht gefunden“-Anfrage, Einsenden, Teile und Customizing; Vorbelegung ?reihe=; Fahrzeugliste in Vorgang, PDF, Mail, Admin
+    - Autoschlüssel-Finder (1.077 Reihen, 87 Marken) und Kraftrad-Finder (1.910 Reihen, 57 Hersteller); alle Reihen auf den 12 Markenseiten; Fahrzeuge in der Seitensuche
+    - Direktkauf auf /sicherheitstechnik, Ratgeber, Warenkorb, Shop, Start, Menü; ehrlicher Schaufenster-Hinweis in Warenkorb und Kasse
+    - Bildpaket Runde 5: 28 Prompts in gemini-json/runde5 (24 offene aus Runde 4, neu L55a bis L58a)
+    - Prüfung: tsc, ESLint, Unit 7226, DB 234, Build; Browser 390 und 1440 px auf 24 Seiten ohne Befund
+  - Offen: Pflichtläufe P-02/P-06 mit Datenbank, Codepunkte der Runde-5-Bilder nach dem Einlesen, Inhaberfragen aus A-118/A-119
+  - Nächster Schritt: Livegang 24 öffentlich prüfen

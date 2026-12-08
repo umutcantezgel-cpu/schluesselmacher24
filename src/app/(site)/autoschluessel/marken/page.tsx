@@ -11,13 +11,15 @@ import type { KeyKind, VehicleMake } from '@/lib/types';
 import { formatNumber } from '@/lib/format';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { ButtonLink } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { KeyKindBadges, KEY_KIND_HINT } from '@/components/autoschluessel/key-kinds';
-import { anfrageHref, KATALOG_QUELLE, katalogIndex, markenAZ, markenZuordnung } from '@/components/autoschluessel/fahrzeug-ziel';
+import { anfrageHref, katalogIndex, markenAZ, markenZuordnung } from '@/components/autoschluessel/fahrzeug-ziel';
+import { FahrzeugUebersicht } from '@/components/fahrzeug-auswahl/fahrzeug-uebersicht';
+import { katalogVermerke, UEBERSICHT_ANKER, zielMarken } from '@/lib/fahrzeuge/uebersicht';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 
@@ -67,6 +69,10 @@ export default async function MarkenPage() {
 
   const sorted = [...makes].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const modelCount = makes.reduce((sum, make) => sum + make.models.length, 0);
+  const katalogReihen = azMarken.reduce((summe, m) => summe + m.reihen, 0);
+  // Flächen wechseln ab, auch wenn ein Abschnitt fehlt (A-118): Finder, Was Sie hier finden, Hersteller, A bis Z, Weiter.
+  const zeigtKatalog = azMarken.length > 0;
+  const [toneFinder, toneWas, toneHersteller, toneAz, toneWeiter] = wechselndeFlaechen([zeigtKatalog, true, true, zeigtKatalog, true]);
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [
@@ -96,7 +102,20 @@ export default async function MarkenPage() {
         }
       />
 
-      <Section labelledBy="marken-was">
+      {/* Autoschlüssel-Finder (FZ-27, G-17): Fahrzeugwahl über den ganzen Katalog, nachgeladen erst bei Eingabe oder
+          Markenwahl (A-047). Keine eigene Seite je Reihe, kein Filter in der Adresse (R2, R3). */}
+      {zeigtKatalog && (
+        <Section tone={toneFinder} id={UEBERSICHT_ANKER} labelledBy="marken-finder">
+          <SectionHeading
+            id="marken-finder"
+            title="Autoschlüssel-Finder"
+            lead={`Suchen Sie Ihr Fahrzeug unter ${formatNumber(katalogReihen)} Modellreihen aus der Statistik des Kraftfahrt-Bundesamts. Oder wählen Sie zuerst die Marke.`}
+          />
+          <FahrzeugUebersicht klasse="pkw" marken={azMarken} bestand={zielMarken(makes)} />
+        </Section>
+      )}
+
+      <Section tone={toneWas} labelledBy="marken-was">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading id="marken-was" title="Was Sie hier finden" />
@@ -149,7 +168,7 @@ export default async function MarkenPage() {
         </div>
       </Section>
 
-      <Section tone="muted" labelledBy="marken-hersteller">
+      <Section tone={toneHersteller} labelledBy="marken-hersteller">
         <SectionHeading
           id="marken-hersteller"
           title="Alle erfassten Hersteller"
@@ -191,8 +210,8 @@ export default async function MarkenPage() {
         <FahrzeugNichtGefunden telefon={kontakt(settings.company).telefon} erreichbarkeit={erreichbarkeit(settings)} className="mt-8" />
       </Section>
 
-      {azMarken.length > 0 && (
-        <Section labelledBy="marken-az">
+      {zeigtKatalog && (
+        <Section tone={toneAz} labelledBy="marken-az">
           <SectionHeading
             id="marken-az"
             title="Alle Automarken im Fahrzeugkatalog"
@@ -220,12 +239,18 @@ export default async function MarkenPage() {
               );
             })}
           </ul>
-          {/* Quellenvermerk am Ende des Abschnitts (Datenlizenz, MA-17); der Ausweg steht im Block oben. */}
-          <p className="mt-6 text-caption text-foreground-muted">{KATALOG_QUELLE}</p>
+          {/* Quellenvermerke am Ende des Abschnitts (Datenlizenz, MA-17, FZ-26); der Ausweg steht im Block oben. */}
+          <div className="mt-6 space-y-1">
+            {katalogVermerke('pkw').map((vermerk) => (
+              <p key={vermerk} className="text-caption text-foreground-muted">
+                {vermerk}
+              </p>
+            ))}
+          </div>
         </Section>
       )}
 
-      <Section tight labelledBy="marken-weiter">
+      <Section tone={toneWeiter} tight labelledBy="marken-weiter">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading

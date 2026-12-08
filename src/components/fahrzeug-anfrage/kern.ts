@@ -17,9 +17,10 @@ import {
   type RollerNachweis,
 } from '@/lib/fahrzeuge/anfrage-klassen';
 import { hatNutzbareDatei, uploadGescheitert, type DateiStand } from '@/components/forms/upload-stand';
+import { fahrzeuglisteZeile, fahrzeugPayload, reiheAusAdresse, reiheImKatalog, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { LIEFERLAND } from '@/lib/kasse';
 import { beschreibungGueltig, BESCHREIBUNG_MAX, BESCHREIBUNG_MIN, SCHLUESSEL_STECKPLAETZE } from '@/lib/wege/nachweis';
-import type { ContactDetails, ImageSlot, SummarySection, UploadRef } from '@/lib/types';
+import type { ContactDetails, FahrzeugKlasse, ImageSlot, SummarySection, UploadRef } from '@/lib/types';
 // Nur der Typ: Zur Laufzeit lädt das Formular nichts aus lib/server.
 import type { FehlendeUnterlage } from '@/lib/server/unterlagen-pflicht';
 
@@ -44,6 +45,10 @@ export interface FahrzeugAnfrageDaten {
   typschluessel: string;
   /** Motorisierung als Text (aus der Liste oder frei eingetragen), freiwillig. */
   motorisierung: string;
+  /** Kennung der Reihe im Fahrzeugkatalog aus Suche oder Liste (A-119); leer, wenn nicht gewählt. */
+  fahrzeugreihe: string;
+  /** „Nicht in der Liste, selbst eintragen“ gewählt (G-15). */
+  fahrzeugFrei: boolean;
   /** Roller: zugelassen (Fahrzeugschein) oder mit Versicherungskennzeichen. */
   roller: RollerNachweis | '';
   /** Fahrrad: Hersteller und Schlüsselnummer des Schlosses. */
@@ -76,6 +81,8 @@ export const INITIAL: FahrzeugAnfrageDaten = {
   motor: '',
   typschluessel: '',
   motorisierung: '',
+  fahrzeugreihe: '',
+  fahrzeugFrei: false,
   roller: '',
   schlossHersteller: '',
   schluesselnummer: '',
@@ -378,6 +385,46 @@ function nachweisweg(klasse: FormularKlasse, daten: Pick<FahrzeugAnfrageDaten, '
   return nachweis === 'ersatz' ? 'ersatz' : 'zulassung';
 }
 
+/* ---------- Fahrzeugwähler (A-119) ---------------------------------------- */
+
+/** Katalog des Fahrzeugwählers einer Klasse: Krafträder bei Motorrad und Roller, Pkw bei „nicht gefunden“, sonst keiner. */
+export function waehlerKlasse(klasse: FormularKlasse): FahrzeugKlasse | null {
+  const formular = ANFRAGE_FORMULAR[klasse];
+  if (formular.katalog === 'kraftrad') return 'kraftrad';
+  return formular.fahrzeugListe ? 'pkw' : null;
+}
+
+/** Angabe des Wählers aus den Daten des Formulars (Hersteller heißt dort Marke, Modell heißt Reihe). */
+export function angabeAusDaten(klasse: FormularKlasse, daten: FahrzeugAnfrageDaten): FahrzeugAngabe {
+  return {
+    klasse: waehlerKlasse(klasse) ?? 'pkw',
+    reiheId: daten.fahrzeugreihe,
+    marke: daten.hersteller,
+    reihe: daten.modell,
+    generation: daten.generation,
+    baujahr: daten.baujahr,
+    motor: daten.motor,
+    typschluessel: daten.typschluessel,
+    motorisierung: daten.motorisierung,
+    frei: daten.fahrzeugFrei,
+  };
+}
+
+/** Daten des Formulars aus einer Angabe des Wählers; das Baujahr bleibt beim eigenen Feld des Formulars. */
+export function datenAusAngabe(klasse: FormularKlasse, angabe: FahrzeugAngabe): Partial<FahrzeugAnfrageDaten> {
+  const formular = ANFRAGE_FORMULAR[klasse];
+  return {
+    fahrzeugreihe: angabe.reiheId,
+    fahrzeugFrei: angabe.frei,
+    hersteller: angabe.marke.slice(0, formular.hersteller?.max ?? 60),
+    modell: angabe.reihe.slice(0, formular.modell?.max ?? 80),
+    generation: angabe.generation,
+    motor: angabe.motor,
+    typschluessel: angabe.typschluessel,
+    motorisierung: angabe.motorisierung,
+  };
+}
+
 /** Zusammenfassung für Vorschau, Bestätigung, Vorgangsblatt und Mail an das Team. */
 export function zusammenfassung(klasse: FormularKlasse, daten: FahrzeugAnfrageDaten): SummarySection[] {
   const formular = ANFRAGE_FORMULAR[klasse];
@@ -392,9 +439,14 @@ export function zusammenfassung(klasse: FormularKlasse, daten: FahrzeugAnfrageDa
   }
   if (formular.modell) zeilen.push({ label: formular.modell.label.replace(' (freiwillig)', ''), value: daten.modell.trim() || 'keine Angabe' });
   if (formular.baujahr) zeilen.push({ label: 'Baujahr', value: daten.baujahr.trim() || 'keine Angabe' });
-  if (formular.fahrzeugListe) {
-    if (daten.generation.trim()) zeilen.push({ label: 'Generation', value: daten.generation.trim() });
-    if (daten.motorisierung.trim()) zeilen.push({ label: 'Motorisierung', value: daten.motorisierung.trim() });
+  const waehler = waehlerKlasse(klasse);
+  if (waehler) {
+    // Generation und Motorisierung gibt es nur im Pkw-Katalog; Krafträder tragen keine (A-119).
+    if (waehler === 'pkw' && daten.generation.trim()) zeilen.push({ label: 'Generation', value: daten.generation.trim() });
+    if (waehler === 'pkw' && daten.motorisierung.trim()) zeilen.push({ label: 'Motorisierung', value: daten.motorisierung.trim() });
+    // Aus der Liste gewählt oder ausdrücklich nicht in der Liste (A-119).
+    const liste = fahrzeuglisteZeile({ reiheId: daten.fahrzeugreihe, frei: daten.fahrzeugFrei });
+    if (liste) zeilen.push(liste);
   }
   if (klasse === 'roller') {
     zeilen.push({ label: 'Nachweis', value: daten.roller === 'versicherungskennzeichen' ? 'Versicherungskennzeichen' : daten.roller === 'zulassung' ? 'Fahrzeugschein' : 'noch offen' });
@@ -454,15 +506,21 @@ export function payloadAus(klasse: FormularKlasse, daten: FahrzeugAnfrageDaten):
   const ersatz = nachweisweg(klasse, daten) === 'ersatz';
   const baujahr = daten.baujahr.trim();
   const fin = daten.fin.trim().toUpperCase();
+  const liste = waehlerKlasse(klasse);
+  // Kennung der Reihe und Vermerk „nicht in der Liste“ wie beim Assistenten (fahrzeugreihe, A-119).
+  const ausWaehler = liste ? fahrzeugPayload(angabeAusDaten(klasse, daten)) : {};
   return {
     quelle: FAHRZEUG_ANFRAGE_QUELLE,
     klasse,
     ...(formular.hersteller ? { hersteller: daten.hersteller.trim() } : {}),
     ...(formular.modell ? { modell: daten.modell.trim() } : {}),
     ...(formular.baujahr && /^\d{4}$/.test(baujahr) ? { baujahr: Number(baujahr) } : {}),
-    ...(formular.fahrzeugListe && daten.generation.trim() ? { generation: daten.generation.trim() } : {}),
-    ...(formular.fahrzeugListe && daten.motorisierung.trim() ? { motorisierung: daten.motorisierung.trim().slice(0, 200) } : {}),
-    ...(formular.fahrzeugListe && /^[A-Z0-9]{3}$/.test(daten.typschluessel) ? { typschluessel: daten.typschluessel } : {}),
+    // Generation, Motorisierung und Typschlüssel nur aus dem Pkw-Katalog (FA-FAHRZEUGDB).
+    ...(liste === 'pkw' && daten.generation.trim() ? { generation: daten.generation.trim() } : {}),
+    ...(liste === 'pkw' && daten.motorisierung.trim() ? { motorisierung: daten.motorisierung.trim().slice(0, 200) } : {}),
+    ...(liste === 'pkw' && /^[A-Z0-9]{3}$/.test(daten.typschluessel) ? { typschluessel: daten.typschluessel } : {}),
+    ...(ausWaehler.fahrzeugreihe ? { fahrzeugreihe: ausWaehler.fahrzeugreihe } : {}),
+    ...(ausWaehler.nichtInDerListe ? { nichtInDerListe: true } : {}),
     ...(klasse === 'roller' && daten.roller ? { roller: daten.roller } : {}),
     ...(klassenDaten.schloss ? { schlossHersteller: daten.schlossHersteller.trim(), schluesselnummer: daten.schluesselnummer.trim() } : {}),
     ...(formular.chip ? { transponder: daten.transponder || 'unklar' } : {}),
@@ -514,6 +572,24 @@ export function vorbelegungAus(params: { marke?: unknown; modell?: unknown; fahr
   if (!frei) return { hersteller: '', modell: '' };
   const [erstes, ...rest] = frei.split(' ');
   return { hersteller: erstes.slice(0, 60), modell: rest.join(' ').slice(0, 80) };
+}
+
+/** Vorbelegung des Formulars: Marke und Modell, aus `?reihe=` auch die Kennung der Reihe (A-119). */
+export type AnfrageVorbelegung = Pick<FahrzeugAnfrageDaten, 'hersteller' | 'modell'> & { fahrzeugreihe?: string };
+
+/**
+ * Vorbelegung aus `?reihe=<Kennung>` (FZ-30): nur eine Kennung in der Form des Katalogs, die es in der Klasse
+ * gibt; sonst `null` (die Adresse wird übergangen). Der Katalog wird nur gelesen, wenn eine Kennung dasteht.
+ */
+export async function vorbelegungAusReihe(
+  wert: unknown,
+  klasse: FahrzeugKlasse,
+  katalogLaden: () => Promise<ReadonlyArray<{ id: string; marke: string; reihe: string; klasse?: FahrzeugKlasse; sichtbar?: boolean }>>,
+): Promise<AnfrageVorbelegung | null> {
+  const kennung = reiheAusAdresse(wert);
+  if (!kennung) return null;
+  const eintrag = reiheImKatalog(await katalogLaden(), kennung, klasse);
+  return eintrag ? { hersteller: eintrag.marke.slice(0, 60), modell: eintrag.reihe.slice(0, 80), fahrzeugreihe: eintrag.id } : null;
 }
 
 /** Kennung des Zwischenstands je Klasse; Dateien liegen nie im Browserspeicher. */

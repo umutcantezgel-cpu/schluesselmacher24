@@ -3,10 +3,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ArtikelVariante, StandardArticle } from '@/lib/types';
 import { defaults } from '@/lib/data/defaults';
 import {
+  BEREICHE,
   baueIndex,
   codeVorschlag,
   eigeneBildAdresse,
+  FAHRZEUG_GRENZE,
+  FAHRZEUG_HINWEIS,
   INDEX_ADRESSE,
+  kurzformen,
+  mitFahrzeugen,
   istSchluesselCode,
   ladeIndex,
   markiere,
@@ -365,3 +370,70 @@ describe('ladeIndex: Server und Rückfall (A-110, P8)', () => {
   });
 });
 
+
+describe('Fahrzeuge im Index (FZ-28, A-119)', () => {
+  const makes = defaults.vehicleMakes();
+  const mitMarken = (): SucheEintrag[] => baueIndex({ ...quellen(), makes });
+  const fahrzeug = (titel: string, href: string): SucheEintrag => ({ titel, bereich: 'Fahrzeuge', href, suchtext: normalisiere(titel), typ: 'Fahrzeug' });
+
+  it('steht als eigener Bereich nach den Leistungen', () => {
+    expect(BEREICHE).toEqual(['Leistungen', 'Fahrzeuge', 'Produkte', 'Ratgeber', 'Fragen']);
+  });
+
+  it('führt jede gepflegte Marke und jedes Modell mit eigener Seite, ohne Preise', () => {
+    const eintraege = mitMarken().filter((e) => e.bereich === 'Fahrzeuge');
+    const modelle = makes.reduce((n, m) => n + m.models.length, 0);
+    expect(eintraege).toHaveLength(makes.length + modelle);
+    const vw = eintraege.find((e) => e.href === '/autoschluessel/marken/volkswagen')!;
+    expect(vw).toMatchObject({ titel: 'Volkswagen', typ: 'Fahrzeug', hinweis: FAHRZEUG_HINWEIS.marke });
+    expect(eintraege.find((e) => e.href === '/autoschluessel/marken/volkswagen/golf')).toMatchObject({
+      titel: 'Volkswagen Golf',
+      hinweis: FAHRZEUG_HINWEIS.modell,
+    });
+    expect(JSON.stringify(eintraege)).not.toMatch(/€|priceCents/);
+  });
+
+  it('ändert ohne Marken nichts am bisherigen Index', () => {
+    expect(baueIndex({ ...quellen(), makes: [] })).toEqual(index());
+  });
+
+  it('findet Marken über ihre Kurzform, aber nicht über das Wort „Autoschlüssel“', () => {
+    const treffer = sucheGruppen(mitMarken(), 'vw golf', Number.POSITIVE_INFINITY).flatMap((g) => g.treffer);
+    expect(treffer.map((e) => e.href)).toContain('/autoschluessel/marken/volkswagen/golf');
+    const allgemein = sucheGruppen(mitMarken(), 'Autoschlüssel', Number.POSITIVE_INFINITY).flatMap((g) => g.treffer);
+    expect(allgemein.some((e) => e.bereich === 'Fahrzeuge')).toBe(false);
+  });
+
+  it('nennt die Kurzformen einer Marke aus der Fahrzeugsuche, ohne Wörter des Namens', () => {
+    expect(kurzformen('Volkswagen')).toEqual(['vw']);
+    expect(kurzformen('Mercedes-Benz')).toEqual(expect.arrayContaining(['mb', 'merc']));
+    expect(kurzformen('Mercedes-Benz')).not.toContain('benz');
+    expect(kurzformen('Musterwerk')).toEqual([]);
+  });
+
+  it('zeigt im Feld höchstens vier Fahrzeuge, Seiten vor Katalogreihen, jede Adresse einmal', () => {
+    const gruppen = sucheGruppen(mitMarken(), 'Volkswagen', VORSCHLAG_GRENZE, true, [
+      fahrzeug('Volkswagen Golf', '/autoschluessel/marken/volkswagen/golf'),
+      fahrzeug('Volkswagen Muster', '/autoschluessel/anfrage?marke=volkswagen&reihe=muster'),
+    ]);
+    const fahrzeuge = gruppen.find((g) => g.bereich === 'Fahrzeuge')!.treffer;
+    expect(fahrzeuge).toHaveLength(FAHRZEUG_GRENZE);
+    expect(fahrzeuge[0].href).toBe('/autoschluessel/marken/volkswagen');
+    expect(new Set(fahrzeuge.map((e) => e.href)).size).toBe(fahrzeuge.length);
+  });
+
+  it('zeigt auf der Ergebnisseite alle Fahrzeuge und hängt Katalogreihen an', () => {
+    const katalog = fahrzeug('Volkswagen Muster', '/autoschluessel/anfrage?marke=volkswagen&reihe=muster');
+    const gruppen = sucheGruppen(mitMarken(), 'Volkswagen', Number.POSITIVE_INFINITY, false, [katalog]);
+    const fahrzeuge = gruppen.find((g) => g.bereich === 'Fahrzeuge')!.treffer;
+    const vw = makes.find((m) => m.slug === 'volkswagen')!;
+    expect(fahrzeuge).toHaveLength(1 + vw.models.length + 1);
+    expect(fahrzeuge.at(-1)).toBe(katalog);
+  });
+
+  it('lässt andere Bereiche beim Zusammenführen unberührt', () => {
+    const leistung: SucheEintrag = { titel: 'Leistung', bereich: 'Leistungen', href: '/x', suchtext: 'leistung' };
+    const a = fahrzeug('A', '/a');
+    expect(mitFahrzeugen([leistung, a], [a, fahrzeug('B', '/b'), fahrzeug('C', '/c')], 2)).toEqual([leistung, a, expect.objectContaining({ href: '/b' })]);
+  });
+});

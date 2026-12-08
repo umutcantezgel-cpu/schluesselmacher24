@@ -66,8 +66,8 @@ describe('Block „Fahrzeug nicht gefunden?“', () => {
       expect(text.match(/<FahrzeugNichtGefunden\b/g) ?? [], datei).toHaveLength(1);
       expect(text, datei).not.toMatch(/title="(Modell|Marke) nicht dabei\?"|Fahrzeug nicht gefunden\?\{' '\}/);
     }
-    // Die Motorradanfrage nutzt das gemeinsame Formular mit der Kraftradsuche.
-    expect(quelle('motorradschluessel/anfrage/page.tsx')).toContain('<FahrzeugAnfrageInhalt klasse="motorrad" />');
+    // Die Motorradanfrage nutzt das gemeinsame Formular mit der Kraftradsuche, mit ?reihe= aus der Adresse (A-119).
+    expect(quelle('motorradschluessel/anfrage/page.tsx')).toContain('<FahrzeugAnfrageInhalt klasse="motorrad" suchparameter={suchparameter} />');
   });
 
   it('kein Verweis führt mehr mit einer Fahrzeug-Schlüsselanfrage in die allgemeine Anfrage', () => {

@@ -21,7 +21,18 @@ vi.mock('next/navigation', () => ({
 
 // Rubriken der Klassen (FA-KERN-05): live, außer ein Test schaltet eine ab.
 const nichtLive = new Set<string>();
+// Erfundener Katalog für ?reihe= (A-119); gezählt wird, wie oft die Seite ihn liest.
+const katalogAbrufe = { zahl: 0 };
+const TESTKATALOG = [
+  { id: 'testmarke-testrad', klasse: 'kraftrad', marke: 'Testmarke', reihe: 'Testrad', sichtbar: true },
+  { id: 'testmarke-testwagen', klasse: 'pkw', marke: 'Testmarke', reihe: 'Testwagen', sichtbar: true },
+  { id: 'testmarke-versteckt', klasse: 'kraftrad', marke: 'Testmarke', reihe: 'Versteckt', sichtbar: false },
+];
 vi.mock('@/lib/data', () => ({
+  getFahrzeugkatalog: async () => {
+    katalogAbrufe.zahl += 1;
+    return TESTKATALOG;
+  },
   getPageContent: async () => null,
   getSettings: async () => defaults.settings(),
   getRubrik: async (id: string) => {
@@ -54,6 +65,43 @@ describe('Formular je Klasse', () => {
     if (klasse === 'fahrrad') expect(html).toContain('Sie finden die Nummer nicht? Rufen Sie uns an, wir helfen beim Suchen.');
     // Roller: Die Anfrage „nicht gefunden“ verlangt immer einen Fahrzeugschein, darum dort kein Verweis.
     expect(html.includes('href="/autoschluessel/fahrzeug-nicht-gefunden"'), klasse).toBe(klasse === 'motorrad');
+  });
+});
+
+describe('Vorbelegung aus ?reihe= (FZ-30, A-119)', () => {
+  it('übernimmt eine Reihe der eigenen Klasse in Hersteller und Modell', async () => {
+    const motorrad = renderToStaticMarkup(await FahrzeugAnfrageInhalt({ klasse: 'motorrad', suchparameter: { reihe: 'testmarke-testrad' } }));
+    expect(motorrad).toContain('value="Testmarke"');
+    expect(motorrad).toContain('value="Testrad"');
+    const roller = renderToStaticMarkup(await FahrzeugAnfrageInhalt({ klasse: 'roller', suchparameter: { reihe: 'testmarke-testrad' } }));
+    expect(roller).toContain('value="Testrad"');
+    const auto = renderToStaticMarkup(await FahrzeugAnfrageInhalt({ klasse: 'nicht-gefunden', suchparameter: { reihe: 'testmarke-testwagen' } }));
+    expect(auto).toContain('value="Testwagen"');
+  });
+
+  it('übergeht eine Reihe einer anderen Klasse, eine verborgene und eine unbekannte Kennung', async () => {
+    for (const reihe of ['testmarke-testwagen', 'testmarke-versteckt', 'gibt-es-nicht']) {
+      const html = renderToStaticMarkup(await FahrzeugAnfrageInhalt({ klasse: 'motorrad', suchparameter: { reihe } }));
+      expect(html, reihe).not.toContain('value="Testmarke"');
+    }
+  });
+
+  it('liest den Katalog nur bei einer Kennung in gültiger Form und nur in Klassen mit Wähler', async () => {
+    katalogAbrufe.zahl = 0;
+    await FahrzeugAnfrageInhalt({ klasse: 'motorrad', suchparameter: { reihe: '../../etc' } });
+    await FahrzeugAnfrageInhalt({ klasse: 'motorrad', suchparameter: { reihe: 'A'.repeat(300) } });
+    await FahrzeugAnfrageInhalt({ klasse: 'fahrrad', suchparameter: { reihe: 'testmarke-testrad' } });
+    expect(katalogAbrufe.zahl).toBe(0);
+    await FahrzeugAnfrageInhalt({ klasse: 'motorrad', suchparameter: { reihe: 'testmarke-testrad' } });
+    expect(katalogAbrufe.zahl).toBe(1);
+  });
+
+  it('?reihe= geht im Formular „nicht gefunden“ vor Marke und Modell der Suche', async () => {
+    const html = renderToStaticMarkup(
+      await FahrzeugAnfrageInhalt({ klasse: 'nicht-gefunden', suchparameter: { reihe: 'testmarke-testwagen', marke: 'Andere', modell: 'Anders' } }),
+    );
+    expect(html).toContain('value="Testwagen"');
+    expect(html).not.toContain('value="Anders"');
   });
 });
 

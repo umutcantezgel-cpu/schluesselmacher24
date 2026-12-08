@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import { GlyphFahrzeug } from '@/components/visual/glyphen/fahrzeug';
+
 import { Seitensuche, VorschlagInhalt, escapeAktion, naechsterAktiv, statusMeldung } from './seitensuche';
 
 /* Seitensuche (Paket S1): Rolle, Name, Zielgrößen, Token-Klassen, Tastatur und Meldungen. Die Tastatur wird über
@@ -178,6 +180,20 @@ describe('Vorschlag mit Miniatur und Angaben (A-110, P8)', () => {
     );
     expect(markup).not.toContain('€');
     expect(markup).toContain('Lieferbar');
+  });
+
+  it('zeigt bei Fahrzeugen die Glyphe Fahrzeug mit Typ und Hinweis (FZ-28)', () => {
+    const markup = renderToStaticMarkup(
+      <VorschlagInhalt
+        treffer={{ bereich: 'Fahrzeuge', suchtext: 'volkswagen golf', titel: 'Volkswagen Golf', href: '/autoschluessel/marken/volkswagen/golf', typ: 'Fahrzeug', hinweis: 'Auto, Modellseite' }}
+        teile={[{ text: 'Volkswagen Golf', treffer: false }]}
+      />,
+    );
+    const fahrzeug = renderToStaticMarkup(<GlyphFahrzeug size={24} />);
+    expect(markup).toContain(fahrzeug);
+    expect(markup).toContain('>Fahrzeug<');
+    expect(markup).toContain('Auto, Modellseite');
+    expect(markup).not.toContain('€');
   });
 
   it('markiert den Treffer fett', () => {

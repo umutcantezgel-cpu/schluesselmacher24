@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { ANFRAGE_FORMULAR } from '@/lib/fahrzeuge/anfrage-klassen';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { seoDerSeite } from '@/lib/seo/seiten-seo';
 import { EinstiegSeite, seitenMetadata, type EinstiegAbschnitt } from '@/components/fahrzeug-anfrage/einstieg';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
+import { Section, SectionHeading } from '@/components/layout/section';
+import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { KRAFTRAD_UEBERSICHT_ADRESSE } from '@/lib/fahrzeuge/uebersicht';
 import { getPageContent, getRubrik } from '@/lib/data';
 import { KlassenSeitenDaten } from '@/components/seo/seiten-daten';
 import { PasstDazu } from '@/components/seo/passt-dazu';
@@ -40,20 +44,54 @@ export async function generateMetadata(): Promise<Metadata> {
   return { ...(await seitenMetadata('roller', 'einstieg')), ...seoAdresse(await seoDerSeite(ANFRAGE_FORMULAR['roller'].einstieg), { canonical: ANFRAGE_FORMULAR['roller'].einstieg }) };
 }
 
+/**
+ * Verweis auf die Kraftrad-Übersicht der Seite Motorradschlüssel (FZ-27): Zugelassene Roller führt das KBA in FZ 2 bei den
+ * Krafträdern. Ein Anker statt einer eigenen Liste oder Seite (R2, R3); Fahrzeuge mit Versicherungskennzeichen stehen
+ * dort nicht, das sagt der Satz (R4).
+ */
+function KraftradVerweis() {
+  return (
+    <div className="max-w-measure">
+      <p className="text-body leading-relaxed text-foreground-muted">
+        Hat Ihr Roller einen Fahrzeugschein, können Sie Hersteller und Modell in unserer Übersicht nachschlagen. Sie enthält die
+        Krafträder aus der Statistik des Kraftfahrt-Bundesamts. Roller mit Versicherungskennzeichen stehen dort nicht. Diese tragen
+        Sie in der Anfrage selbst ein.
+      </p>
+      <Link
+        href={KRAFTRAD_UEBERSICHT_ADRESSE}
+        className="mt-3 inline-flex min-h-touch items-center gap-1.5 text-body font-semibold text-accent hover:underline"
+      >
+        Motorrad oder Roller nachschlagen
+        <GlyphPfeilRechts size={16} aria-hidden="true" />
+      </Link>
+    </div>
+  );
+}
+
 /** Einstiegsseite Roller und Kleinstfahrzeuge (FA-KERN-02B). */
 export default async function RollerPage() {
-  const ablauf = (
-    <RubrikAblaufAbschnitt
-      rubrik={await getRubrik('roller-und-kleinstfahrzeuge')}
-      titel="So läuft Ihre Anfrage ab"
-    />
-  );
+  const [rubrik, motorrad, seite] = await Promise.all([
+    getRubrik('roller-und-kleinstfahrzeuge'),
+    getRubrik('motorradschluessel'),
+    getPageContent('roller-und-kleinstfahrzeuge'),
+  ]);
+  // Die Übersicht steht nur bei laufender Motorrad-Rubrik (sonst fehlt sie dort ebenfalls).
+  const verweis = motorrad?.status === 'live' ? <KraftradVerweis /> : null;
+  const ablauf =
+    rubrik?.ablauf.length || !verweis ? (
+      <RubrikAblaufAbschnitt rubrik={rubrik} titel="So läuft Ihre Anfrage ab" aktion={verweis} />
+    ) : (
+      <Section labelledBy="roller-nachschlagen-titel">
+        <SectionHeading id="roller-nachschlagen-titel" title="Motorrad oder Roller nachschlagen" />
+        {verweis}
+      </Section>
+    );
   return (
     <>
       <KlassenSeitenDaten klasse="roller" art="einstieg" />
       <EinstiegSeite klasse="roller" abschnitte={ABSCHNITTE} ablauf={ablauf} />
       {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
-      <PasstDazu pfad="/roller-und-kleinstfahrzeuge" eigene={(await getPageContent('roller-und-kleinstfahrzeuge'))?.seo.internalLinks} />
+      <PasstDazu pfad="/roller-und-kleinstfahrzeuge" eigene={seite?.seo.internalLinks} />
     </>
   );
 }

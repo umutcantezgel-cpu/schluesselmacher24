@@ -6,7 +6,8 @@ import { Select, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
 import type { KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
 import type { KatalogStatus } from '@/components/autoschluessel/fahrzeug-suche';
-import { markenListe, reihenDerMarke } from '@/lib/fahrzeuge/auswahl';
+import { markenListe, reihenFuerListe } from '@/lib/fahrzeuge/auswahl';
+import type { FahrzeugKlasse } from '@/lib/types';
 import {
   filtereMotorisierungen,
   motorAngabe,
@@ -22,8 +23,9 @@ import {
 } from '@/lib/fahrzeuge/varianten';
 
 /* ==========================================================================
-   Fahrzeugauswahl über Listen (FA-FAHRZEUGDB, A-089): Marke → Modell aus dem
-   ganzen Pkw-Katalog, dazu die Motorisierung je Reihe aus KBA FZ 2.2 mit
+   Fahrzeugauswahl über Listen (FA-FAHRZEUGDB, A-089, A-119): Marke → Modell
+   aus dem ganzen Katalog der Klasse (Pkw oder Krafträder), dazu bei Pkw die
+   Motorisierung je Reihe aus KBA FZ 2.2 mit
    Typschlüssel. Native Auswahllisten: mit Tastatur und Bildschirmleser
    bedienbar, auf dem Telefon mit der Auswahl des Systems.
    ========================================================================== */
@@ -72,6 +74,11 @@ export function useMotorisierungen(reiheId: string | null): { status: KatalogSta
 
 /* ---------- Marke und Modell -------------------------------------------- */
 
+/** Wert der Listen für „Nicht in der Liste, selbst eintragen“ (G-15). */
+export const LISTE_FREI = 'nicht-in-der-liste';
+/** Text des festen Auswegs in den Listen (G-15). */
+export const NICHT_IN_DER_LISTE_TEXT = 'Nicht in der Liste, selbst eintragen';
+
 export interface MarkeModellAuswahlProps {
   katalog: KatalogEintrag[];
   status: KatalogStatus;
@@ -84,32 +91,81 @@ export interface MarkeModellAuswahlProps {
   /** Beschriftungen (Formulare mit eigener Sprache, etwa „Hersteller“). */
   markeLabel?: string;
   modellLabel?: string;
+  /** Klasse des Katalogs (Standard: Pkw); Krafträder für Motorrad und Roller (A-119). */
+  klasse?: FahrzeugKlasse;
+  /**
+   * Fester Ausweg „Nicht in der Liste, selbst eintragen“ in beiden Listen (G-15). Mit `onFrei` steht er da;
+   * `frei` zeigt ihn als gewählt, solange keine Reihe gewählt ist.
+   */
+  onFrei?: () => void;
+  frei?: boolean;
+  /**
+   * Nach einer neuen Marke `onReihe(null)` melden (Standard: ja). Wer beides in einem Schritt setzt, schaltet es
+   * ab, damit kein zweiter Aufruf mit altem Stand die neue Marke überschreibt.
+   */
+  modellMitMarkeLeeren?: boolean;
 }
 
 /**
- * Zwei Auswahllisten: alle Marken des Pkw-Katalogs von A bis Z, dann die Modellreihen der Marke. Der Katalog
- * kommt beim Einblenden nach (A-047: nicht im ersten Seitenaufruf).
+ * Zwei Auswahllisten: alle Marken der Klasse von A bis Z, dann die Modellreihen der Marke. Bei einer Untermarke
+ * (Cupra, Abarth, Alpina, Genesis) folgen die Reihen der Stammmarke in einer eigenen Gruppe mit Hinweis (FZ-23).
+ * Der Katalog kommt beim Einblenden nach (A-047: nicht im ersten Seitenaufruf).
  */
-export function MarkeModellAuswahl({ katalog, status, laden, marke, reiheId, onMarke, onReihe, markeLabel = 'Marke', modellLabel = 'Modell' }: MarkeModellAuswahlProps) {
+export function MarkeModellAuswahl({
+  katalog,
+  status,
+  laden,
+  marke,
+  reiheId,
+  onMarke,
+  onReihe,
+  markeLabel = 'Marke',
+  modellLabel = 'Modell',
+  klasse = 'pkw',
+  onFrei,
+  frei = false,
+  modellMitMarkeLeeren = true,
+}: MarkeModellAuswahlProps) {
   useEffect(() => {
     laden();
   }, [laden]);
-  const marken = useMemo(() => markenListe(katalog), [katalog]);
-  const reihen = useMemo(() => (marke ? reihenDerMarke(katalog, marke) : []), [katalog, marke]);
+  const marken = useMemo(() => markenListe(katalog, klasse), [katalog, klasse]);
+  const { eigene, stamm } = useMemo(() => (marke ? reihenFuerListe(katalog, marke, klasse) : { eigene: [], stamm: null }), [katalog, marke, klasse]);
+  const alleReihen = useMemo(() => [...eigene, ...(stamm?.reihen ?? [])], [eigene, stamm]);
   const bereit = status === 'bereit';
+  const mitFrei = Boolean(onFrei);
+  const markeWert = bereit ? marke || (mitFrei && frei ? LISTE_FREI : '') : '';
+  const modellWert = mitFrei && frei && !reiheId ? LISTE_FREI : reiheId;
+  const zahl = (n: number) => `${n} ${n === 1 ? 'Modellreihe' : 'Modellreihen'}`;
+  const modellHinweis =
+    marke && bereit
+      ? stamm
+        ? `${zahl(eigene.length)} unter ${marke}. Weitere ${marke}-Modelle führt das Kraftfahrt-Bundesamt unter ${stamm.marke}: Sie stehen darunter in der Liste.`
+        : zahl(eigene.length)
+      : undefined;
+  const option = (r: KatalogEintrag) => (
+    <option key={r.id} value={r.id}>
+      {r.reihe}
+    </option>
+  );
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <Field label={markeLabel} hint={bereit ? `${marken.length} Marken von A bis Z` : undefined}>
+      <Field label={markeLabel} hint={bereit ? `${marken.length} ${klasse === 'kraftrad' ? 'Hersteller' : 'Marken'} von A bis Z` : undefined}>
         {({ id, describedBy }) => (
           <Select
             id={id}
             aria-describedby={describedBy}
-            value={bereit ? marke : ''}
+            value={markeWert}
             disabled={!bereit}
             onChange={(event) => {
-              onMarke(event.target.value);
-              onReihe(null);
+              const wert = event.target.value;
+              if (wert === LISTE_FREI) {
+                onFrei?.();
+                return;
+              }
+              onMarke(wert);
+              if (modellMitMarkeLeeren) onReihe(null);
             }}
           >
             <option value="">{status === 'fehler' ? 'Liste nicht erreichbar' : bereit ? 'Bitte wählen' : 'Liste wird geladen …'}</option>
@@ -118,24 +174,36 @@ export function MarkeModellAuswahl({ katalog, status, laden, marke, reiheId, onM
                 {m}
               </option>
             ))}
+            {mitFrei && bereit && <option value={LISTE_FREI}>{NICHT_IN_DER_LISTE_TEXT}</option>}
           </Select>
         )}
       </Field>
-      <Field label={modellLabel} hint={marke && bereit ? `${reihen.length} ${reihen.length === 1 ? 'Modellreihe' : 'Modellreihen'}` : undefined}>
+      <Field label={modellLabel} hint={modellHinweis}>
         {({ id, describedBy }) => (
           <Select
             id={id}
             aria-describedby={describedBy}
-            value={reiheId}
-            disabled={!bereit || !marke}
-            onChange={(event) => onReihe(reihen.find((r) => r.id === event.target.value) ?? null)}
+            value={modellWert}
+            disabled={!bereit || (!marke && !(mitFrei && frei))}
+            onChange={(event) => {
+              const wert = event.target.value;
+              if (wert === LISTE_FREI) {
+                onFrei?.();
+                return;
+              }
+              onReihe(alleReihen.find((r) => r.id === wert) ?? null);
+            }}
           >
             <option value="">{marke ? 'Bitte wählen' : 'Erst die Marke wählen'}</option>
-            {reihen.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.reihe}
-              </option>
-            ))}
+            {stamm ? (
+              <>
+                <optgroup label={marke}>{eigene.map(option)}</optgroup>
+                <optgroup label={`Weitere unter ${stamm.marke} (laut Kraftfahrt-Bundesamt)`}>{stamm.reihen.map(option)}</optgroup>
+              </>
+            ) : (
+              eigene.map(option)
+            )}
+            {mitFrei && <option value={LISTE_FREI}>{NICHT_IN_DER_LISTE_TEXT}</option>}
           </Select>
         )}
       </Field>

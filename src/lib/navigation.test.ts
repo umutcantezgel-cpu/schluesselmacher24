@@ -7,14 +7,17 @@ import path from 'node:path';
 
 import {
   aktiverEintrag,
+  BKS_PZ88_HREF,
   FOOTER_CONTENT,
   gruppeAktiv,
   istAktiv,
+  kaufSpalte,
   MEHR_LINKS,
   MENUE_GRENZE,
   NAV_AREAS,
   navigationsGruppen,
   rubrikAbschnitte,
+  SCHLIESSPLAN_HREF,
   shopMenue,
   SHOP_HREF,
   WEITERE_FAHRZEUGE,
@@ -280,5 +283,56 @@ describe('Shop im Menü (A-110)', () => {
     const block = shopMenue(punkte);
     expect(block?.kategorien).not.toBe(punkte);
     expect(block?.kategorien[0]).not.toBe(punkte[0]);
+  });
+});
+
+/* Kaufwege im Menü (A-119, V-01): BKS PZ 88 und der Schließplan in der Gruppe „Sperrschließungen“, nur wenn das
+ * Layout sie als bestellbar meldet; die Grenze von zwei Spalten mit je vier Verweisen bleibt. */
+describe('Kaufwege im Menü (A-119)', () => {
+  const rubriken = defaults.rubriken();
+  const sperr = (kauf?: Parameters<typeof navigationsGruppen>[1]) => navigationsGruppen(rubriken, kauf).find((g) => g.key === 'sperrschliessung')!;
+
+  it('kaufSpalte: nur freie Kaufwege, ohne Angabe oder ohne freien Weg keine Spalte', () => {
+    expect(kaufSpalte(undefined)).toBeNull();
+    expect(kaufSpalte({ bks: false, schliessplan: false })).toBeNull();
+    expect(kaufSpalte({ bks: true, schliessplan: true })?.links.map((l) => l.href)).toEqual([BKS_PZ88_HREF, SCHLIESSPLAN_HREF]);
+    expect(kaufSpalte({ bks: false, schliessplan: true })?.links.map((l) => l.label)).toEqual(['Schließplan selbst anlegen']);
+    expect(kaufSpalte({ bks: true, schliessplan: false })?.links.map((l) => l.label)).toEqual(['BKS PZ 88']);
+  });
+
+  it('ohne Angabe bleibt das Menü wie bisher', () => {
+    const ohne = navigationsGruppen(rubriken);
+    expect(ohne.find((g) => g.key === 'sperrschliessung')!.spalten.map((s) => s.title)).toEqual(['Konfiguration']);
+    const alleHrefs = ohne.flatMap((g) => g.spalten.flatMap((s) => s.links.map((l) => l.href)));
+    expect(alleHrefs).not.toContain(BKS_PZ88_HREF);
+    expect(alleHrefs).not.toContain(SCHLIESSPLAN_HREF);
+  });
+
+  it('mit beiden Kaufwegen steht die Spalte „Direkt bestellen“ als zweite Spalte der Gruppe „Sperrschließungen“', () => {
+    const gruppe = sperr({ bks: true, schliessplan: true });
+    expect(gruppe.spalten.map((s) => s.title)).toEqual(['Konfiguration', 'Direkt bestellen']);
+    expect(gruppe.spalten[1].links.map((l) => l.label)).toEqual(['BKS PZ 88', 'Schließplan selbst anlegen']);
+    // Andere Gruppen bekommen keine Kaufwege.
+    const andere = navigationsGruppen(rubriken, { bks: true, schliessplan: true }).filter((g) => g.key !== 'sperrschliessung');
+    expect(andere.flatMap((g) => g.spalten.map((s) => s.title))).not.toContain('Direkt bestellen');
+  });
+
+  it('hält mit Kaufwegen die Grenze von zwei Spalten mit je vier Verweisen und doppelt keinen Verweis der Gruppe', () => {
+    for (const gruppe of navigationsGruppen(rubriken, { bks: true, schliessplan: true })) {
+      expect(gruppe.spalten.length, gruppe.label).toBeLessThanOrEqual(MENUE_GRENZE.spalten);
+      for (const spalte of gruppe.spalten) expect(spalte.links.length, gruppe.label).toBeLessThanOrEqual(MENUE_GRENZE.verweiseJeSpalte);
+      const hrefs = gruppe.spalten.flatMap((s) => s.links.map((l) => l.href));
+      expect(new Set(hrefs).size, gruppe.label).toBe(hrefs.length);
+    }
+  });
+
+  it('ändert die Spalten in NAV_AREAS nicht', () => {
+    navigationsGruppen(rubriken, { bks: true, schliessplan: true });
+    expect(NAV_AREAS.find((a) => a.key === 'gleichschliessende-zylinder')!.columns.map((c) => c.title)).toEqual(['Konfiguration']);
+  });
+
+  it('schreibt die Texte der Kaufwege ohne Gedankenstriche (G-48)', () => {
+    const texte = kaufSpalte({ bks: true, schliessplan: true })!.links.map((l) => `${l.label} ${l.description ?? ''}`);
+    expect(texte.filter((t) => /[–—]/.test(t))).toEqual([]);
   });
 });

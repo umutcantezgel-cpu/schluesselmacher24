@@ -1,9 +1,11 @@
 /*
  * Autoschlüssel-Gehäuse-Anfrage (G-20, E6-BAUMEISTER-02): reine Funktionen ohne React. Marke und Modell sind
- * freie Eingaben. Es gibt keine Fahrzeugdatenbank und keine Modellliste. Fahrzeugschein, die drei Schlüsselfotos und
- * die Beschreibung prüft das Formular selbst und der Server nach der Pflichtregel (R13, FA-KERN-02).
+ * freie Eingaben; der Fahrzeugwähler (A-119) füllt sie aus Suche oder Liste vor und gibt Kennung der Reihe und
+ * Generation dazu. Fahrzeugschein, die drei Schlüsselfotos und die Beschreibung prüft das Formular selbst und der
+ * Server nach der Pflichtregel (R13, FA-KERN-02); die Fahrzeugwahl ersetzt keinen Nachweis.
  */
 
+import { fahrzeugPayload, fahrzeugZeilen, leereAngabe, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { LIEFERLAND } from '@/lib/kasse';
 import { beschreibungGueltig, BESCHREIBUNG_MAX, BESCHREIBUNG_MIN } from '@/lib/wege/nachweis';
 import type { ContactDetails, SummarySection } from '@/lib/types';
@@ -21,6 +23,12 @@ export interface GehaeuseDaten {
   marke: string;
   modell: string;
   baujahr: string;
+  /** Kennung der Reihe im Fahrzeugkatalog aus Suche oder Liste (A-119); leer, wenn nicht gewählt. */
+  fahrzeugreihe: string;
+  /** „Nicht in der Liste, selbst eintragen“ gewählt (G-15). */
+  fahrzeugFrei: boolean;
+  /** Generation aus der Liste der Reihe, freiwillig. */
+  generation: string;
   tasten: TastenAntwort | '';
   /** Kurze Beschreibung des Anliegens, Pflicht (FA-KERN-02). */
   beschreibung: string;
@@ -38,6 +46,9 @@ export const INITIAL: GehaeuseDaten = {
   marke: '',
   modell: '',
   baujahr: '',
+  fahrzeugreihe: '',
+  fahrzeugFrei: false,
+  generation: '',
   tasten: '',
   beschreibung: '',
   anrede: '',
@@ -112,6 +123,30 @@ export function schrittGueltig(daten: GehaeuseDaten, schritt: GehaeuseSchritt, j
   }
 }
 
+/** Angabe des Fahrzeugwählers aus den Daten des Formulars (A-119); ohne Motorisierung. */
+export function gehaeuseAngabe(daten: GehaeuseDaten): FahrzeugAngabe {
+  return {
+    ...leereAngabe('pkw'),
+    reiheId: daten.fahrzeugreihe ?? '',
+    marke: daten.marke,
+    reihe: daten.modell,
+    generation: daten.generation ?? '',
+    baujahr: daten.baujahr,
+    frei: daten.fahrzeugFrei === true,
+  };
+}
+
+/** Daten des Formulars aus einer Angabe des Wählers; das Baujahr bleibt beim eigenen Feld des Formulars. */
+export function gehaeuseDatenAus(angabe: FahrzeugAngabe): Pick<GehaeuseDaten, 'marke' | 'modell' | 'fahrzeugreihe' | 'fahrzeugFrei' | 'generation'> {
+  return {
+    marke: angabe.marke.slice(0, MAX_MARKE),
+    modell: angabe.reihe.slice(0, MAX_MODELL),
+    fahrzeugreihe: angabe.reiheId,
+    fahrzeugFrei: angabe.frei,
+    generation: angabe.generation,
+  };
+}
+
 /** Zusammenfassung für Vorschau, Bestätigung und Vorgangsblatt. */
 export function gehaeuseZusammenfassung(daten: GehaeuseDaten): SummarySection[] {
   const anschrift = [daten.plz.trim(), daten.ort.trim()].filter(Boolean).join(' ');
@@ -122,6 +157,8 @@ export function gehaeuseZusammenfassung(daten: GehaeuseDaten): SummarySection[] 
         { label: 'Marke', value: daten.marke.trim() || 'fehlt noch' },
         { label: 'Modell', value: daten.modell.trim() || 'fehlt noch' },
         { label: 'Baujahr', value: daten.baujahr.trim() || 'fehlt noch' },
+        // Generation und Fahrzeugliste nur, wenn es sie gibt (A-119).
+        ...fahrzeugZeilen(gehaeuseAngabe(daten), { marke: null, modell: null, baujahr: null }, null),
         { label: 'Tasten am Schlüssel', value: daten.tasten ? TASTEN_TEXT[daten.tasten] : 'noch offen' },
         { label: LEISTUNG_LABEL, value: istLeistungWunsch(daten.leistung) ? LEISTUNG_TEXT[daten.leistung] : 'noch offen' },
         { label: 'Ihr Anliegen', value: daten.beschreibung.trim() || 'fehlt noch' },
@@ -171,11 +208,16 @@ export function kontaktAus(daten: GehaeuseDaten): ContactDetails {
  * gestellten Frage keine Antwort.
  */
 export function payloadAus(daten: GehaeuseDaten) {
+  // Kennung der Reihe, Generation und Vermerk „nicht in der Liste“ nur, wenn es sie gibt (A-119).
+  const { fahrzeugreihe, generation, nichtInDerListe } = fahrzeugPayload(gehaeuseAngabe(daten));
   return {
     quelle: 'gehaeuse',
     marke: daten.marke.trim(),
     modell: daten.modell.trim(),
     baujahr: Number(daten.baujahr.trim()),
+    ...(fahrzeugreihe ? { fahrzeugreihe } : {}),
+    ...(generation ? { generation } : {}),
+    ...(nichtInDerListe ? { nichtInDerListe } : {}),
     tasten: daten.tasten || 'unklar',
     leistung: istLeistungWunsch(daten.leistung) ? daten.leistung : '',
     beschreibung: daten.beschreibung.trim(),

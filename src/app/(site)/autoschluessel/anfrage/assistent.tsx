@@ -57,7 +57,7 @@ import {
 import { FahrzeugSuche, useKatalog, type FahrzeugWahl } from '@/components/autoschluessel/fahrzeug-suche';
 import { anfrageHref, fahrzeugZiel, KATALOG_QUELLE, markenZuordnung, reihenJeBestandsmarke, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
 import { MarkeModellAuswahl, MotorisierungAuswahl, type MotorWahl } from '@/components/fahrzeug-auswahl/auswahl';
-import { generationText, jahreZurAuswahl } from '@/lib/fahrzeuge/auswahl';
+import { generationText, jahreFuerReihe, jahreZurAuswahl } from '@/lib/fahrzeuge/auswahl';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
 import { ETAPPEN } from '@/components/autoschluessel/etappen';
 import { AnfrageBestaetigung } from '@/components/autoschluessel/anfrage-bestaetigung';
@@ -306,7 +306,17 @@ export interface AssistentProps {
    * Vorbelegung aus ?marke=, ?modell=, ?vorhanden= und ?leistung=. Die Leistung (geprüfte Kennung oder leer)
    * wird gewählt, sobald die Schlüsselart dazu passt (FA-05-09).
    */
-  preselect: { makeSlug: string; modelSlug: string; workingKeys: number | null; serviceId?: string };
+  preselect: {
+    makeSlug: string;
+    modelSlug: string;
+    workingKeys: number | null;
+    serviceId?: string;
+    /**
+     * Fahrzeug aus `?reihe=<Kennung>` (FZ-30, A-119), auf dem Server gegen Katalog und gepflegte Marken geprüft:
+     * gepflegtes Modell oder „Modell nicht aufgeführt“ einer gepflegten Marke. Geht vor `?marke=` und `?modell=`.
+     */
+    fahrzeug?: FahrzeugWahl;
+  };
   /** Nummer eines stornierten Termins, dessen Anzahlung nicht einging (E-120); der Server prüft sie. */
   vorherigerVorgang?: string;
   /** Werkstatt und Telefon über dem Absendeknopf – fehlt der Standort, entfällt die Zeile. */
@@ -356,14 +366,16 @@ export function Assistent({
   tutorialHinweise,
   bildstellen,
 }: AssistentProps) {
+  const vorwahl = preselect.fahrzeug;
   const initial = useMemo<AssistentData>(
     () => ({
-      makeSlug: preselect.makeSlug,
-      modelSlug: preselect.modelSlug,
-      modelOther: '',
-      generationen: [],
+      // Ein Fahrzeug aus `?reihe=` belegt wie ein Treffer der Suche vor (fahrzeugGewaehlt).
+      makeSlug: vorwahl ? vorwahl.ziel.makeSlug : preselect.makeSlug,
+      modelSlug: vorwahl ? (vorwahl.ziel.art === 'gepflegt' ? vorwahl.ziel.modelSlug : OTHER_MODEL) : preselect.modelSlug,
+      modelOther: vorwahl?.ziel.art === 'marke' ? vorwahl.ziel.modelOther : '',
+      generationen: vorwahl?.eintrag.generationen ?? [],
       generation: '',
-      reiheId: '',
+      reiheId: vorwahl?.eintrag.id ?? '',
       motor: '',
       typschluessel: '',
       year: '',
@@ -387,7 +399,7 @@ export function Assistent({
       country: COUNTRIES[0],
       note: '',
     }),
-    [preselect.makeSlug, preselect.modelSlug, preselect.workingKeys, preselect.serviceId],
+    [preselect.makeSlug, preselect.modelSlug, preselect.workingKeys, preselect.serviceId, vorwahl],
   );
 
   /* Dateien bleiben bewusst außerhalb des Zwischenspeichers – sie lassen
@@ -534,15 +546,15 @@ export function Assistent({
   const listenZiel = listenReihe ? fahrzeugZiel(listenReihe, makes, katalogMarken) : null;
 
   const years = useMemo(() => {
-    const from = model
-      ? model.yearFrom
-      : make
-        ? Math.min(...make.models.map((m) => m.yearFrom))
-        : currentYear;
-    const to = model?.yearTo ?? currentYear;
+    // Gepflegtes Modell: seine Jahre (dafür gelten Preise und Schlüsselarten). Jede andere Reihe: die Jahre aus
+    // Katalog und Generationen, ohne Bauzeitraum ab 1950 (FZ-24, A-119); früher begann die Liste beim
+    // frühesten gepflegten Modell der Marke, ein VW Käfer hatte so kein passendes Jahr.
+    const { von, bis } = model
+      ? { von: model.yearFrom, bis: model.yearTo ?? currentYear }
+      : jahreFuerReihe(reihe ?? { generationen: data.generationen }, currentYear);
     // Gewählte Generation mit Bauzeitraum (A-047): nur ihre Jahre, sonst die Jahre wie bisher.
-    return jahreZurAuswahl(from, to, generationen.find((g) => g.bezeichnung === data.generation));
-  }, [make, model, currentYear, generationen, data.generation]);
+    return jahreZurAuswahl(von, bis, generationen.find((g) => g.bezeichnung === data.generation));
+  }, [model, reihe, currentYear, generationen, data.generation, data.generationen]);
 
   const months = useMemo(() => {
     const formatter = new Intl.DateTimeFormat('de-DE', { month: 'long' });
@@ -1045,6 +1057,21 @@ export function Assistent({
       {/* 1 – Marke */}
       {flow.step.id === 'marke' && (
         <div className="space-y-4">
+          {/* Fahrzeug aus dem Link (?reihe=, A-119): sichtbar übernommen, ein Klick führt weiter wie ein Treffer. */}
+          {vorwahl && data.reiheId === vorwahl.eintrag.id && (
+            <div data-block="fahrzeug-aus-link" className="rounded-karte border border-accent/40 bg-surface p-4 text-small">
+              <p className="text-foreground">
+                Aus dem Link übernommen: <strong>{vorwahl.ziel.name}</strong>
+              </p>
+              <button
+                type="button"
+                onClick={() => fahrzeugGewaehlt(vorwahl)}
+                className="mt-1 inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
+              >
+                {vorwahl.ziel.art === 'gepflegt' ? 'Weiter zum Baujahr' : 'Weiter zum Modell'}
+              </button>
+            </div>
+          )}
           {katalogAdresse && (
             <>
               <FahrzeugSuche katalogAdresse={katalogAdresse} makes={makes} onWahl={fahrzeugGewaehlt} onVorschlag={setVorschlag} mitQuelle={false} nichtGefunden={false} />
@@ -1290,6 +1317,19 @@ export function Assistent({
               </Select>
             )}
           </Field>
+
+          {/* Älter als das gepflegte Modell (FZ-24): kein Online-Preis, darum die Anfrage ohne Preis; Preise bleiben unberührt (G9). */}
+          {model && make && (
+            <p className="text-small text-foreground-muted sm:col-span-2">
+              Ihr Fahrzeug ist älter als Baujahr {model.yearFrom}? Dafür nennen wir online keinen Preis.{' '}
+              <Link
+                href={anfrageHref({ marke: reihe?.marke ?? make.name, reihe: reihe?.reihe ?? model.name })}
+                className="font-semibold text-accent hover:underline"
+              >
+                Fahrzeug ohne Online-Preis anfragen
+              </Link>
+            </p>
+          )}
 
           {model?.notes && (
             <Alert tone="info" title="Hinweis zu diesem Modell" className="sm:col-span-2">

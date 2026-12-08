@@ -1,8 +1,9 @@
 'use client';
 
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
+import { FahrzeugWaehler } from '@/components/fahrzeug-auswahl/fahrzeug-waehler';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { TextArea, TextInput } from '@/components/forms/controls';
 import { Field } from '@/components/forms/field';
@@ -24,6 +25,7 @@ import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { Alert } from '@/components/ui/alert';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
+import { reiheAusAdresse, type FahrzeugAngabe } from '@/lib/fahrzeuge/angabe';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import type { ImageSlot } from '@/lib/types';
 import { naechsteSchritte } from '@/lib/wege/naechste-schritte';
@@ -41,6 +43,8 @@ import {
   MAX_MARKE,
   MAX_MODELL,
   TASTEN_OPTIONEN,
+  gehaeuseAngabe,
+  gehaeuseDatenAus,
   gehaeuseZusammenfassung,
   kontaktAus,
   mitVorbelegung,
@@ -54,7 +58,7 @@ import { LEISTUNG_OPTIONEN, LEISTUNG_PARAMETER, istLeistungWunsch, leistungAusAd
 const FLOW_ID = 'autoschluessel-gehaeuse-anfrage';
 
 const STEPS: FlowStep[] = [
-  { id: 'fahrzeug', title: 'Ihr Wunsch und Ihr Fahrzeug', hint: 'Wählen Sie zuerst, was wir für Sie tun sollen. Marke und Modell tragen Sie frei ein, so wie sie im Fahrzeugschein stehen.', short: 'Fahrzeug' },
+  { id: 'fahrzeug', title: 'Ihr Wunsch und Ihr Fahrzeug', hint: 'Wählen Sie zuerst, was wir für Sie tun sollen. Ihr Fahrzeug finden Sie über die Suche oder die Liste, oder Sie tragen Marke und Modell selbst ein, so wie sie im Fahrzeugschein stehen.', short: 'Fahrzeug' },
   { id: 'tasten', title: 'Wie viele Tasten hat der Schlüssel?', hint: 'Die Anzahl hilft uns bei der Prüfung. Wenn Sie es nicht wissen, wählen Sie „Weiß ich nicht“.', short: 'Tasten' },
   { id: 'unterlagen', title: 'Fotos von Schlüssel und Fahrzeugschein', hint: 'Wir brauchen drei Fotos Ihres Schlüssels und den Fahrzeugschein. Den Fahrzeugschein können Sie auch als PDF hochladen.', short: 'Fotos' },
   { id: 'kontakt', title: 'Kontakt', hint: 'Hierhin schicken wir Ihre Rückmeldung.', short: 'Kontakt' },
@@ -77,15 +81,19 @@ const SCHRITTE = naechsteSchritte({
   payload: { quelle: 'gehaeuse' },
 });
 
+/** Name des Suchparameters mit der Kennung einer Reihe im Fahrzeugkatalog (FZ-30, A-119). */
+export const REIHE_PARAMETER = 'reihe';
+
 /**
  * Rahmen mit Vorbelegung aus der Adresse (FA-SHOP-02C): `?leistung=gehaeusetausch|reparatur|umbau` wählt die
- * Leistung vor. Gelesen wird mit `useSearchParams` unter einer Suspense-Grenze, damit die Seite statisch bleibt;
- * beim Vorrendern steht dasselbe Formular ohne Vorbelegung im HTML (Rückfall), im Browser übernimmt das Formular
- * mit dem Wert aus der Adresse. Ein unbekannter Wert wird übergangen.
+ * Leistung vor, `?reihe=<Kennung>` das Fahrzeug (FZ-30, A-119). Gelesen wird mit `useSearchParams` unter einer
+ * Suspense-Grenze, damit die Seite statisch bleibt; beim Vorrendern steht dasselbe Formular ohne Vorbelegung im
+ * HTML (Rückfall), im Browser übernimmt das Formular mit den Werten aus der Adresse. Ein unbekannter Wert wird
+ * übergangen; die Reihe prüft der Fahrzeugwähler erst nach dem Laden des Katalogs.
  */
 export function AnfrageFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
   return (
-    <Suspense fallback={<GehaeuseFormular hilfe={hilfe} vorbelegung="" />}>
+    <Suspense fallback={<GehaeuseFormular hilfe={hilfe} vorbelegung="" reihe="" />}>
       <FormularMitAdresse hilfe={hilfe} />
     </Suspense>
   );
@@ -93,7 +101,8 @@ export function AnfrageFormular({ hilfe }: { hilfe?: HilfeKontakt }) {
 
 function FormularMitAdresse({ hilfe }: { hilfe?: HilfeKontakt }) {
   const vorbelegung = leistungAusAdresse(useSearchParams().get(LEISTUNG_PARAMETER));
-  return <GehaeuseFormular hilfe={hilfe} vorbelegung={vorbelegung} />;
+  const reihe = reiheAusAdresse(useSearchParams().get(REIHE_PARAMETER));
+  return <GehaeuseFormular hilfe={hilfe} vorbelegung={vorbelegung} reihe={reihe} />;
 }
 
 /**
@@ -101,7 +110,7 @@ function FormularMitAdresse({ hilfe }: { hilfe?: HilfeKontakt }) {
  * und eine kurze Beschreibung sind Pflicht (R13, FA-KERN-02); der Server prüft sie nach der Pflichtregel und
  * die Tastenzahl noch einmal. Die Zusammenfassung baut hier dieselbe Funktion wie die Vorschau.
  */
-function GehaeuseFormular({ hilfe, vorbelegung }: { hilfe?: HilfeKontakt; vorbelegung: GehaeuseLeistungKennung | '' }) {
+function GehaeuseFormular({ hilfe, vorbelegung, reihe }: { hilfe?: HilfeKontakt; vorbelegung: GehaeuseLeistungKennung | ''; reihe: string }) {
   const [fotos, setFotos] = useState<SchluesselFotos>(LEERE_SCHLUESSELFOTOS);
   const [fotoSchein, setFotoSchein] = useState<PickedFile[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -131,6 +140,13 @@ function GehaeuseFormular({ hilfe, vorbelegung }: { hilfe?: HilfeKontakt; vorbel
   const dateienGewaehlt = fotoSchein.length > 0 || Object.values(fotos).some((liste) => liste.length > 0);
 
   const summary = useMemo(() => gehaeuseZusammenfassung(data), [data]);
+
+  /* Fahrzeugwähler (A-119): füllt Marke und Modell; eigene Änderungen dort lösen die gewählte Reihe. */
+  const { update } = flow;
+  const angabe = useMemo(() => gehaeuseAngabe(data), [data]);
+  const angabeAendern = useCallback((neu: FahrzeugAngabe) => update(gehaeuseDatenAus(neu)), [update]);
+  const freiesFeld = (feld: 'marke' | 'modell', text: string) =>
+    flow.update({ ...(feld === 'marke' ? { marke: text } : { modell: text }), fahrzeugreihe: '', generation: '' });
 
   async function absenden() {
     setSubmitting(true);
@@ -234,50 +250,61 @@ function GehaeuseFormular({ hilfe, vorbelegung }: { hilfe?: HilfeKontakt; vorbel
               />
             ))}
           </fieldset>
-          <div className="sm:col-span-2">
-            <Field label="Marke" required hint={`Höchstens ${MAX_MARKE} Zeichen.`}>
+          {/* Fahrzeug aus Suche oder Liste (A-119); die freien Felder bleiben Pflicht und änderbar. */}
+          <FahrzeugWaehler
+            className="sm:col-span-2"
+            klasse="pkw"
+            wert={angabe}
+            onAenderung={angabeAendern}
+            mitMotorisierung={false}
+            vorbelegungReihe={reihe || undefined}
+            freiHinweis="Nicht in der Liste? Tragen Sie Marke und Modell unten selbst ein."
+          >
+            <div className="sm:col-span-2">
+              <Field label="Marke" required hint={`Höchstens ${MAX_MARKE} Zeichen.`}>
+                {({ id, describedBy, invalid }) => (
+                  <TextInput
+                    id={id}
+                    aria-describedby={describedBy}
+                    invalid={invalid}
+                    autoComplete="off"
+                    maxLength={MAX_MARKE}
+                    value={data.marke}
+                    onChange={(e) => freiesFeld('marke', e.target.value)}
+                  />
+                )}
+              </Field>
+            </div>
+            <div className="sm:col-span-2">
+              <Field label="Modell" required hint={`Höchstens ${MAX_MODELL} Zeichen.`}>
+                {({ id, describedBy, invalid }) => (
+                  <TextInput
+                    id={id}
+                    aria-describedby={describedBy}
+                    invalid={invalid}
+                    autoComplete="off"
+                    maxLength={MAX_MODELL}
+                    value={data.modell}
+                    onChange={(e) => freiesFeld('modell', e.target.value)}
+                  />
+                )}
+              </Field>
+            </div>
+            <Field label="Baujahr" required hint="Vier Ziffern, zum Beispiel 2019.">
               {({ id, describedBy, invalid }) => (
                 <TextInput
                   id={id}
                   aria-describedby={describedBy}
                   invalid={invalid}
+                  inputMode="numeric"
                   autoComplete="off"
-                  maxLength={MAX_MARKE}
-                  value={data.marke}
-                  onChange={(e) => flow.set('marke', e.target.value)}
+                  maxLength={4}
+                  value={data.baujahr}
+                  onChange={(e) => flow.set('baujahr', e.target.value)}
                 />
               )}
             </Field>
-          </div>
-          <div className="sm:col-span-2">
-            <Field label="Modell" required hint={`Höchstens ${MAX_MODELL} Zeichen.`}>
-              {({ id, describedBy, invalid }) => (
-                <TextInput
-                  id={id}
-                  aria-describedby={describedBy}
-                  invalid={invalid}
-                  autoComplete="off"
-                  maxLength={MAX_MODELL}
-                  value={data.modell}
-                  onChange={(e) => flow.set('modell', e.target.value)}
-                />
-              )}
-            </Field>
-          </div>
-          <Field label="Baujahr" required hint="Vier Ziffern, zum Beispiel 2019.">
-            {({ id, describedBy, invalid }) => (
-              <TextInput
-                id={id}
-                aria-describedby={describedBy}
-                invalid={invalid}
-                inputMode="numeric"
-                autoComplete="off"
-                maxLength={4}
-                value={data.baujahr}
-                onChange={(e) => flow.set('baujahr', e.target.value)}
-              />
-            )}
-          </Field>
+          </FahrzeugWaehler>
           <div className="sm:col-span-2">
             <HilfeBlock hilfe={hilfe} stelle="fahrzeug" satz="Marke und Modell stehen im Fahrzeugschein. Als Baujahr reicht das Jahr der Erstzulassung (Feld B). Wir helfen Ihnen beim Suchen." />
           </div>

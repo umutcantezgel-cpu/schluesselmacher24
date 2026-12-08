@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
 
 import { PageHeader } from '@/components/layout/page-header';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { RubrikPausiertHinweis, UnterlagenAusRegel, robotsNachStand } from '@/components/fahrzeug-anfrage/einstieg';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { ButtonLink } from '@/components/ui/button';
-import { getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { markenAZ } from '@/components/autoschluessel/fahrzeug-ziel';
+import { FahrzeugUebersicht } from '@/components/fahrzeug-auswahl/fahrzeug-uebersicht';
+import { UEBERSICHT_ANKER } from '@/lib/fahrzeuge/uebersicht';
+import { getFahrzeugkatalog, getPageContent, getRubrik, getSettings } from '@/lib/data';
+import { formatNumber } from '@/lib/format';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PasstDazu } from '@/components/seo/passt-dazu';
 
@@ -33,13 +37,23 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Rubrikseite Motorradschlüssel (G-19, E6-BAUMEISTER-01): Ablauf, Chip-Frage, Weg in die Anfrage. */
 export default async function MotorradschluesselPage() {
-  const [rubrik, page, settings] = await Promise.all([
+  const [rubrik, page, settings, katalog] = await Promise.all([
     getRubrik('motorradschluessel'),
     getPageContent(ROUTE),
     getSettings(),
+    getFahrzeugkatalog(),
   ]);
   // Rubrik nicht live (FA-KERN-05): Hinweis mit Telefon statt der Knöpfe zur Anfrage.
   const live = rubrik?.status === 'live';
+  // Kraftrad-Übersicht (FZ-14): alle Hersteller und Reihen aus KBA FZ 2, nachgeladen erst beim Gebrauch (A-047). Jede Reihe
+  // führt in die Anfrage; ist die Rubrik pausiert, entfällt sie wie die Knöpfe zur Anfrage.
+  const hersteller = markenAZ(katalog, 'kraftrad');
+  const reihenZahl = hersteller.reduce((summe, h) => summe + h.reihen, 0);
+  const zeigtUebersicht = live && hersteller.length > 0;
+  const [toneAblauf, toneChip, toneUnterlagen, toneUebersicht, tonePasst] = wechselndeFlaechen(
+    [Boolean(rubrik?.ablauf.length), true, true, zeigtUebersicht, true],
+    'muted',
+  );
 
   // Sichtbarer Kurztext im Seitenkopf, zugleich Beschreibung der Leistung in den Strukturdaten (FA-25-10).
   const kurztext =
@@ -78,6 +92,7 @@ export default async function MotorradschluesselPage() {
       {/* Ablauf aus den Rubrikdaten (G-10) */}
       <RubrikAblaufAbschnitt
         rubrik={rubrik}
+        tone={toneAblauf}
         titel="Vom Fahrzeugschein bis zum Preis"
         aktion={
           live ? (
@@ -89,7 +104,7 @@ export default async function MotorradschluesselPage() {
       />
 
       {/* Die Pflichtfrage nach dem Chip (G-19, R9) */}
-      <Section tone="muted" labelledBy="chip-titel">
+      <Section tone={toneChip} labelledBy="chip-titel">
         <SectionHeading id="chip-titel" title="Chip im Schlüssel" />
         <p className="mt-6 max-w-measure text-body leading-relaxed text-foreground-muted">
           Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Deshalb fragen wir, ob Ihr
@@ -98,7 +113,7 @@ export default async function MotorradschluesselPage() {
       </Section>
 
       {/* Unterlagen aus der Pflichtregel, nicht von Hand abgeschrieben (FA-KERN-02B) */}
-      <Section labelledBy="unterlagen-titel">
+      <Section tone={toneUnterlagen} labelledBy="unterlagen-titel">
         <SectionHeading id="unterlagen-titel" title="Das brauchen wir von Ihnen" />
         <div className="mt-6 max-w-3xl">
           <UnterlagenAusRegel klasse="motorrad" />
@@ -113,8 +128,21 @@ export default async function MotorradschluesselPage() {
           <RubrikPausiertHinweis className="mt-8" />
         )}
       </Section>
+
+      {/* Motorrad oder Roller nachschlagen (FZ-14, FZ-27): Abschnitt statt eigener Seiten je Reihe (R2, R3) */}
+      {zeigtUebersicht && (
+        <Section tone={toneUebersicht} id={UEBERSICHT_ANKER} labelledBy="uebersicht-titel">
+          <SectionHeading
+            id="uebersicht-titel"
+            title="Motorrad oder Roller nachschlagen"
+            lead={`${formatNumber(reihenZahl)} Modellreihen von ${formatNumber(hersteller.length)} Herstellern aus der Statistik des Kraftfahrt-Bundesamts. Von jeder Reihe kommen Sie direkt in die Anfrage.`}
+          />
+          <FahrzeugUebersicht klasse="kraftrad" marken={hersteller} />
+        </Section>
+      )}
+
       {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
-      <PasstDazu pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} />
+      <PasstDazu pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} tone={tonePasst === 'muted' ? 'muted' : undefined} />
 
       <AbschlussBand
         settings={settings}

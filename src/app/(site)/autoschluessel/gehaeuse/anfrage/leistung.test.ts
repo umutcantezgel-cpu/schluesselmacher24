@@ -12,6 +12,7 @@ import {
   LEISTUNG_TEXT,
   LEISTUNG_WERTE,
   anfrageAdresse,
+  anfrageMitFahrzeug,
   gehaeuseLeistungSichern,
   leistungAusAdresse,
   leistungPruefen,
@@ -70,6 +71,23 @@ describe('Vorbelegung aus der Adresse', () => {
   });
 });
 
+describe('Verweis mit Fahrzeug (?reihe=, A-119)', () => {
+  it('hängt eine Kennung in der Form des Katalogs an, auf Wunsch mit Leistung', () => {
+    expect(anfrageMitFahrzeug('testmarke-testwagen')).toBe('/autoschluessel/gehaeuse/anfrage?reihe=testmarke-testwagen');
+    expect(anfrageMitFahrzeug('testmarke-testwagen', 'umbau')).toBe('/autoschluessel/gehaeuse/anfrage?leistung=umbau&reihe=testmarke-testwagen');
+    const adresse = new URL(anfrageMitFahrzeug('testmarke-testwagen', 'reparatur'), 'https://beispiel.test');
+    expect(leistungAusAdresse(adresse.searchParams.get('leistung'))).toBe('reparatur');
+    expect(adresse.searchParams.get('reihe')).toBe('testmarke-testwagen');
+  });
+
+  it('ohne gültige Kennung die Adresse wie anfrageAdresse', () => {
+    for (const kennung of [undefined, '', 'Test Wagen', '../x', 'a'.repeat(121)]) {
+      expect(anfrageMitFahrzeug(kennung), String(kennung)).toBe(anfrageAdresse());
+      expect(anfrageMitFahrzeug(kennung, 'umbau'), String(kennung)).toBe(anfrageAdresse('umbau'));
+    }
+  });
+});
+
 describe('Prüfung auf dem Server', () => {
   it('nimmt nur die vier Werte an; alles andere wird „unklar“', () => {
     for (const wert of LEISTUNG_WERTE) expect(leistungPruefen(wert)).toBe(wert);
@@ -121,8 +139,11 @@ describe('Formular', () => {
   const seite = readFileSync(path.join(__dirname, 'page.tsx'), 'utf8');
 
   it('liest die Adresse unter einer Suspense-Grenze, die Seite bleibt ohne searchParams (statisch)', () => {
-    expect(formular).toMatch(/<Suspense fallback=\{<GehaeuseFormular[^>]*vorbelegung=""/);
+    expect(formular).toMatch(/<Suspense fallback=\{<GehaeuseFormular[^>]*vorbelegung="" reihe=""/);
     expect(formular).toContain('useSearchParams().get(LEISTUNG_PARAMETER)');
+    // Fahrzeug aus ?reihe= (A-119): nur eine Kennung in der Form des Katalogs, geprüft nach dem Katalogabruf.
+    expect(formular).toContain('reiheAusAdresse(useSearchParams().get(REIHE_PARAMETER))');
+    expect(formular).toContain('vorbelegungReihe={reihe || undefined}');
     expect(seite).not.toMatch(/searchParams/);
     expect(seite).toContain('canonical: `/${ROUTE}`');
   });

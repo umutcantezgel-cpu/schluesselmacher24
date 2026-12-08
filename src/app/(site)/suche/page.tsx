@@ -3,18 +3,23 @@ import Link from 'next/link';
 
 import { ArtikelKachel, type ListenArtikel } from '../artikel/artikel-liste';
 import { zuListenArtikel } from '../artikel/artikel-ansicht';
-import { getCodeLines, getCollection, getGuides, getKategorien, getRubriken, getSettings } from '@/lib/data';
+import { getCodeLines, getCollection, getFahrzeugkatalog, getGuides, getKategorien, getRubriken, getSettings, getVehicleMakes } from '@/lib/data';
 import { PageHeader } from '@/components/layout/page-header';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
 import { Seitensuche } from '@/components/suche/seitensuche';
 import { baueIndex, sucheGruppen, type SucheEintrag, type SucheGruppe } from '@/lib/suche';
+import { fahrzeugQuelle, fahrzeugTreffer } from '@/lib/suche/fahrzeuge';
+import { katalogIndex } from '@/components/autoschluessel/fahrzeug-ziel';
+import { zielMarken } from '@/lib/fahrzeuge/uebersicht';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { telefonLink } from '@/lib/telefon';
 
 /* Ergebnisseite der Seitensuche (Paket S1; Paket P8, A-110). Liest `q` aus der Adresse; ohne JavaScript läuft die Suche
  * über das Formular. Die Seite ist nicht für Suchmaschinen bestimmt. Reihenfolge: Produkte (Artikel als Kaufkarten,
- * Codelinien und Kategorien als Liste), dann Leistungen und Ratgeber. Ohne Treffer: Anruf oder Kontakt. */
+ * Codelinien und Kategorien als Liste), dann Leistungen, Fahrzeuge und Ratgeber. Ohne Treffer: Anruf oder Kontakt.
+ * Fahrzeuge (FZ-28, A-119): Marken- und Modellseiten, dazu alle passenden Reihen aus dem Katalog beider Klassen mit
+ * demselben Ziel wie in der Fahrzeugübersicht. */
 
 export const metadata: Metadata = {
   title: 'Suche',
@@ -26,19 +31,21 @@ interface SuchePageProps {
 }
 
 /** Reihenfolge der Abschnitte auf der Ergebnisseite (A-110, P8): Produkte zuerst. */
-const ABSCHNITTE = ['Produkte', 'Leistungen', 'Ratgeber', 'Fragen'] as const;
+const ABSCHNITTE = ['Produkte', 'Leistungen', 'Fahrzeuge', 'Ratgeber', 'Fragen'] as const;
 
 export default async function SuchePage(props: SuchePageProps) {
   const { q } = await props.searchParams;
   const begriff = (Array.isArray(q) ? (q[0] ?? '') : (q ?? '')).trim();
 
-  const [rubriken, kategorien, codeLines, guides, artikel, settings] = await Promise.all([
+  const [rubriken, kategorien, codeLines, guides, artikel, settings, makes, katalog] = await Promise.all([
     getRubriken(),
     getKategorien(),
     getCodeLines(),
     getGuides(),
     getCollection('standardArticles'),
     getSettings(),
+    getVehicleMakes(),
+    getFahrzeugkatalog(),
   ]);
   const sichtbareArtikel = oeffentlicheEintraege(artikel);
   const index = baueIndex({
@@ -47,8 +54,15 @@ export default async function SuchePage(props: SuchePageProps) {
     codeLines: oeffentlicheEintraege(codeLines),
     guides,
     artikel: sichtbareArtikel,
+    makes,
   });
-  const gruppen = sucheGruppen(index, begriff, Number.POSITIVE_INFINITY, false);
+  // Krafträder nur bei laufender Rubrik Motorradschlüssel (wie die Übersicht auf ihrer Seite).
+  const kraftrad = rubriken.some((r) => r.id === 'motorradschluessel' && r.status === 'live');
+  const fahrzeuge =
+    begriff.length >= 2
+      ? fahrzeugTreffer(begriff, fahrzeugQuelle([...katalogIndex(katalog, 'pkw'), ...katalogIndex(katalog, 'kraftrad')], zielMarken(makes), { kraftrad }))
+      : [];
+  const gruppen = sucheGruppen(index, begriff, Number.POSITIVE_INFINITY, false, fahrzeuge);
   const anzahl = gruppen.reduce((summe, gruppe) => summe + gruppe.treffer.length, 0);
   const telefon = telefonLink(settings.company.phone);
 

@@ -3,7 +3,9 @@
  * Normalisierung und Gruppierung der Vorschläge. Reine Funktionen über die Quelldaten. `ladeIndex` holt den Index
  * einmal je Seite vom Server (`/suche/index-daten`, ohne Suchbegriff) und fällt bei Fehlern auf die Standarddaten
  * zurück (dynamischer Import, damit der LCP nicht belastet wird). Suchbegriffe gehen nie hinaus.
- * Nur sichtbare Einträge: Rubriken „live“, sichtbare Shop-Kategorien, aktive Codelinien, öffentliche Artikel, Ratgeber.
+ * Nur sichtbare Einträge: Rubriken „live“, sichtbare Shop-Kategorien, aktive Codelinien, öffentliche Artikel, Ratgeber,
+ * gepflegte Automarken und -modelle mit eigener Seite (FZ-28). Treffer aus dem Fahrzeugkatalog kommen nicht in den
+ * Index; die Seitensuche lädt sie erst beim Tippen nach (`@/lib/suche/fahrzeuge`, A-119).
  */
 
 import { artikelPfad } from '@/lib/artikel';
@@ -13,22 +15,36 @@ import { artikelListePfad, ersteArtikelKategorie, sichtbareKategorien } from '@/
 import { navigationsGruppen } from '@/lib/navigation';
 import { PZ88_POSITION } from '@/lib/bks-pz88/kern';
 import { MAGTEC_POSITION } from '@/lib/abus-magtec/kern';
-import type { CodeLine, Guide, Rubrik, ShopKategorie, StandardArticle, Verfuegbarkeit } from '@/lib/types';
+import { MARKEN_ALIAS, normalisiere as fahrzeugNormal } from '@/lib/fahrzeuge/suche';
+import { markenSeite, modellSeite } from '@/lib/fahrzeuge/uebersicht';
+import type { CodeLine, Guide, Rubrik, ShopKategorie, StandardArticle, VehicleMake, Verfuegbarkeit } from '@/lib/types';
 import { artikelVerfuegbarkeit } from '@/lib/varianten';
 
-export type SucheBereich = 'Leistungen' | 'Produkte' | 'Ratgeber' | 'Fragen';
+export type SucheBereich = 'Leistungen' | 'Fahrzeuge' | 'Produkte' | 'Ratgeber' | 'Fragen';
 
 /** Sichtbares Typ-Label eines Vorschlags (A-110, P8). */
-export type SucheTyp = 'Artikel' | 'Schlüssel nach Code' | 'Kategorie' | 'Leistung' | 'Ratgeber';
+export type SucheTyp = 'Artikel' | 'Schlüssel nach Code' | 'Kategorie' | 'Leistung' | 'Ratgeber' | 'Fahrzeug';
 
 /** Reihenfolge der Bereiche in den Vorschlägen. */
-export const BEREICHE: readonly SucheBereich[] = ['Leistungen', 'Produkte', 'Ratgeber', 'Fragen'];
+export const BEREICHE: readonly SucheBereich[] = ['Leistungen', 'Fahrzeuge', 'Produkte', 'Ratgeber', 'Fragen'];
 
 /** Adresse des Suchindex auf dem Server (Route `suche/index-daten`). */
 export const INDEX_ADRESSE = '/suche/index-daten';
 
 /** Höchstzahl der Vorschläge im Feld. */
 export const VORSCHLAG_GRENZE = 8;
+
+/**
+ * Höchstzahl der Fahrzeug-Vorschläge im Feld (FZ-28, A-119): Marken- und Modellseiten zuerst, dann Reihen aus dem
+ * Katalog. So verdrängen Fahrzeuge nie die Leistungen und Produkte; auf /suche stehen alle Treffer.
+ */
+export const FAHRZEUG_GRENZE = 4;
+
+/** Hinweise der Fahrzeug-Einträge: Art des Fahrzeugs und wohin der Eintrag führt. Keine Preise (R9). */
+export const FAHRZEUG_HINWEIS = {
+  marke: 'Automarke',
+  modell: 'Auto, Modellseite',
+} as const;
 
 export interface SucheEintrag {
   titel: string;
@@ -63,6 +79,8 @@ export interface SucheQuellen {
   guides: Guide[];
   /** Standardartikel (A-110, P8); Beispiel-Artikel bleiben draußen. */
   artikel?: StandardArticle[];
+  /** Gepflegte Automarken mit ihren Modellen (FZ-28): je eine Markenseite und eine Seite je Modell. */
+  makes?: VehicleMake[];
 }
 
 /**
@@ -204,7 +222,32 @@ export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
     eintraege.push(eintrag(guide.title, 'Ratgeber', `/ratgeber/${guide.slug}`, [guide.excerpt], { typ: 'Ratgeber' }));
   }
 
+  // Fahrzeuge (FZ-28): gepflegte Automarken und ihre Modelle mit eigener Seite, Marke vor ihren Modellen. Suchtext:
+  // Name und gängige Kurzformen der Marke („vw“, „benz“), nicht das Wort „Autoschlüssel“, damit allgemeine Begriffe
+  // keine Fahrzeugliste ergeben.
+  for (const make of quellen.makes ?? []) {
+    const kurz = kurzformen(make.name);
+    eintraege.push(eintrag(make.name, 'Fahrzeuge', markenSeite(make.slug), kurz, { typ: 'Fahrzeug', hinweis: FAHRZEUG_HINWEIS.marke }));
+    for (const model of make.models) {
+      eintraege.push(
+        eintrag(`${make.name} ${model.name}`, 'Fahrzeuge', modellSeite(make.slug, model.slug), kurz, {
+          typ: 'Fahrzeug',
+          hinweis: FAHRZEUG_HINWEIS.modell,
+        }),
+      );
+    }
+  }
+
   return mitHerkunft(eintraege, herkunft);
+}
+
+/** Kurzformen einer Marke aus der Fahrzeugsuche („vw“ für Volkswagen), ohne die, die schon im Namen stehen. */
+export function kurzformen(markenName: string): string[] {
+  const name = fahrzeugNormal(markenName);
+  const woerter = new Set(name.split(' '));
+  return Object.entries(MARKEN_ALIAS)
+    .filter(([kurz, lang]) => !woerter.has(kurz) && ` ${name} `.includes(` ${lang} `))
+    .map(([kurz]) => kurz);
 }
 
 /** Index aus den Standarddaten ohne Musterlinien und Musterartikel (Rückfall, wenn der Server nicht antwortet). */
@@ -216,6 +259,7 @@ async function ladeStandardIndex(): Promise<SucheEintrag[]> {
     codeLines: ohneBeispiele(defaults.codeLines()),
     guides: defaults.guides(),
     artikel: ohneBeispiele(defaults.standardArticles()),
+    makes: defaults.vehicleMakes(),
   });
 }
 
@@ -264,12 +308,15 @@ export function codeVorschlag(eingabe: string): SucheEintrag | null {
 /**
  * Vorschläge zur Eingabe, nach Bereichen gruppiert. Ab zwei Zeichen; höchstens `grenze` Einträge insgesamt.
  * Treffer müssen alle Wörter der Eingabe enthalten. Treffer am Anfang des Titels stehen zuerst.
+ * `fahrzeuge`: schon gefundene Reihen aus dem Fahrzeugkatalog (`@/lib/suche/fahrzeuge`); sie folgen den Marken- und
+ * Modellseiten, ohne doppelte Adressen. Bei begrenzter Liste (Feld) stehen höchstens `FAHRZEUG_GRENZE` Fahrzeuge darin.
  */
 export function sucheGruppen(
   index: readonly SucheEintrag[],
   eingabe: string,
   grenze: number = VORSCHLAG_GRENZE,
   mitCodeVorschlag = true,
+  fahrzeuge: readonly SucheEintrag[] = [],
 ): SucheGruppe[] {
   const q = normalisiere(eingabe);
   if (q.length < 2) return [];
@@ -286,12 +333,32 @@ export function sucheGruppen(
     .map((x) => x.e);
 
   const code = mitCodeVorschlag ? codeVorschlag(eingabe) : null;
-  const alle = [...(code ? [code] : []), ...treffer].slice(0, grenze);
+  const fahrzeugGrenze = Number.isFinite(grenze) ? FAHRZEUG_GRENZE : Number.POSITIVE_INFINITY;
+  const alle = [...(code ? [code] : []), ...mitFahrzeugen(treffer, fahrzeuge, fahrzeugGrenze)].slice(0, grenze);
   const reihenfolge = code ? ['Produkte' as const, ...BEREICHE.filter((b) => b !== 'Produkte')] : BEREICHE;
 
   return reihenfolge
     .map((bereich) => ({ bereich, treffer: alle.filter((e) => e.bereich === bereich) }))
     .filter((gruppe) => gruppe.treffer.length > 0);
+}
+
+/**
+ * Treffer des Index und Reihen aus dem Katalog zusammen: Fahrzeug-Einträge des Index (Marken- und Modellseiten) in
+ * ihrer Folge, danach die Katalogreihen; jede Adresse nur einmal, höchstens `grenze` Fahrzeuge. Andere Bereiche
+ * bleiben unverändert.
+ */
+export function mitFahrzeugen(
+  treffer: readonly SucheEintrag[],
+  fahrzeuge: readonly SucheEintrag[],
+  grenze: number = FAHRZEUG_GRENZE,
+): SucheEintrag[] {
+  const gesehen = new Set<string>();
+  return [...treffer, ...fahrzeuge].filter((e) => {
+    if (e.bereich !== 'Fahrzeuge') return true;
+    if (gesehen.size >= grenze || gesehen.has(e.href)) return false;
+    gesehen.add(e.href);
+    return true;
+  });
 }
 
 /**

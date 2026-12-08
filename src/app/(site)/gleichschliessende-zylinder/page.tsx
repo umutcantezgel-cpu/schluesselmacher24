@@ -28,6 +28,7 @@ import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schl
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Pz88Wege } from '@/components/bks-pz88/wege';
+import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { MagtecWege } from '@/components/abus-magtec/wege';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
@@ -86,7 +87,10 @@ export default async function CylinderOverviewPage() {
   const extras = catalog.extras.filter((extra) => extra.active);
   const faq = page?.faq.length ? page.faq : GLEICHSCHLIESSUNG_FAQ;
   // Ab-Preis an den BKS-Wegen aus der Preisliste (Plan „Direkt kaufen“ 12/2026); ohne Freigabe kein Betrag.
-  const bksAb = abPreisJeSystem(await getBksPz88());
+  const bks = await getBksPz88();
+  const bksAb = abPreisJeSystem(bks);
+  // Schließplan in der Spalte „Gleichschließung“ (A-119, V-04): nur unter denselben Bedingungen wie seine Kaufkarte.
+  const [plan] = kaufkarten(['schliessplan'], { bks, katalog: catalog });
 
   // Gepflegte Verweise zuerst, ergänzende danach — doppelte Ziele entfallen.
   const relatedLinks = [
@@ -682,16 +686,30 @@ export default async function CylinderOverviewPage() {
               <li>Direkt im Konfigurator bestellbar</li>
               <li>Erweiterbar nur, wenn die Schließung hinterlegt wird</li>
             </ul>
-            <Link
-              href={`/${ROUTE}/konfigurator`}
-              className="group mt-5 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
-            >
-              Zum Konfigurator
-              <GlyphPfeilRechts
-                size={16}
-                className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
-              />
-            </Link>
+            <div className="mt-5 flex flex-wrap gap-x-6">
+              <Link
+                href={`/${ROUTE}/konfigurator`}
+                className="group inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
+              >
+                Zum Konfigurator
+                <GlyphPfeilRechts
+                  size={16}
+                  className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
+                />
+              </Link>
+              {plan && (
+                <Link
+                  href={plan.href}
+                  className="group inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
+                >
+                  {plan.titel}
+                  <GlyphPfeilRechts
+                    size={16}
+                    className="transition-transform duration-quick zeiger:group-hover:translate-x-1"
+                  />
+                </Link>
+              )}
+            </div>
           </div>
 
           <div className="py-8 md:border-l md:border-border md:pl-gutter">

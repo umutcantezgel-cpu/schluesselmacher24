@@ -4,8 +4,12 @@ import { ANFRAGE_FORMULAR, ANFRAGE_KLASSEN_DATEN, FORMULAR_KLASSEN, fahrzeugklas
 import { LIEFERLAND } from '@/lib/kasse';
 import { fehlendeFahrzeugUnterlagen } from '@/lib/server/unterlagen-pflicht';
 
+import { leereAngabe } from '@/lib/fahrzeuge/angabe';
+
 import {
   INITIAL,
+  angabeAusDaten,
+  datenAusAngabe,
   ersterOffenerSchritt,
   fehltImUnterlagenschritt,
   fehltSatz,
@@ -18,6 +22,8 @@ import {
   uploadGescheitertBei,
   uploadsAus,
   vorbelegungAus,
+  vorbelegungAusReihe,
+  waehlerKlasse,
   zusammenfassung,
   type FahrzeugAnfrageDaten,
 } from './kern';
@@ -298,5 +304,79 @@ describe('Auswahl aus der Fahrzeugliste (FA-FAHRZEUGDB)', () => {
   it('nimmt nur einen Typschlüssel in der Form des KBA', () => {
     expect(payloadAus('nicht-gefunden', { ...daten, typschluessel: 'zz1<' })).not.toHaveProperty('typschluessel');
     expect(String(payloadAus('nicht-gefunden', { ...daten, motorisierung: 'x'.repeat(300) }).motorisierung)).toHaveLength(200);
+  });
+});
+
+describe('Fahrzeugwähler in den Anfragen (A-119)', () => {
+  /* Erfundener Katalog (G4). */
+  const KATALOG = [
+    { id: 'testwerk-tx-700', klasse: 'kraftrad' as const, marke: 'Testwerk', reihe: 'TX 700', sichtbar: true },
+    { id: 'testmarke-testwagen', klasse: 'pkw' as const, marke: 'Testmarke', reihe: 'Testwagen', sichtbar: true },
+    { id: 'testmarke-alt', marke: 'Testmarke', reihe: 'Alt', sichtbar: false },
+  ];
+
+  it('Krafträder für Motorrad und Roller, Pkw für „nicht gefunden“, sonst kein Wähler', () => {
+    expect(waehlerKlasse('motorrad')).toBe('kraftrad');
+    expect(waehlerKlasse('roller')).toBe('kraftrad');
+    expect(waehlerKlasse('nicht-gefunden')).toBe('pkw');
+    for (const klasse of ['fahrrad', 'e-scooter', 'seniorenmobil'] as const) expect(waehlerKlasse(klasse), klasse).toBeNull();
+  });
+
+  it('Angabe und Daten passen hin und zurück; Hersteller und Modell werden auf die Grenzen der Klasse gekürzt', () => {
+    const daten = { ...MOTORRAD, fahrzeugreihe: 'testwerk-tx-700' };
+    const angabe = angabeAusDaten('motorrad', daten);
+    expect(angabe).toMatchObject({ klasse: 'kraftrad', reiheId: 'testwerk-tx-700', marke: 'Testwerk', reihe: 'TX 700', baujahr: '2019', frei: false });
+    expect(datenAusAngabe('motorrad', angabe)).toMatchObject({ fahrzeugreihe: 'testwerk-tx-700', fahrzeugFrei: false, hersteller: 'Testwerk', modell: 'TX 700' });
+    // Das Baujahr bleibt beim eigenen Feld des Formulars.
+    expect(datenAusAngabe('motorrad', angabe)).not.toHaveProperty('baujahr');
+    const lang = datenAusAngabe('nicht-gefunden', { ...leereAngabe('pkw'), marke: 'M'.repeat(90), reihe: 'R'.repeat(120) });
+    expect(lang.hersteller).toHaveLength(ANFRAGE_FORMULAR['nicht-gefunden'].hersteller?.max ?? 0);
+    expect(lang.modell).toHaveLength(ANFRAGE_FORMULAR['nicht-gefunden'].modell?.max ?? 0);
+  });
+
+  it('Kennung der Reihe und „nicht in der Liste“ gehen in die Nutzlast, nur in Klassen mit Wähler', () => {
+    expect(payloadAus('motorrad', { ...MOTORRAD, fahrzeugreihe: 'testwerk-tx-700' })).toMatchObject({ fahrzeugreihe: 'testwerk-tx-700' });
+    expect(payloadAus('motorrad', { ...MOTORRAD, fahrzeugFrei: true })).toMatchObject({ nichtInDerListe: true });
+    expect(payloadAus('motorrad', { ...MOTORRAD, fahrzeugFrei: true })).not.toHaveProperty('fahrzeugreihe');
+    expect(payloadAus('motorrad', MOTORRAD)).not.toHaveProperty('fahrzeugreihe');
+    expect(payloadAus('motorrad', MOTORRAD)).not.toHaveProperty('nichtInDerListe');
+    expect(payloadAus('fahrrad', { ...MOTORRAD, fahrzeugreihe: 'testwerk-tx-700', fahrzeugFrei: true })).not.toHaveProperty('fahrzeugreihe');
+    expect(payloadAus('fahrrad', { ...MOTORRAD, fahrzeugFrei: true })).not.toHaveProperty('nichtInDerListe');
+  });
+
+  it('die Zusammenfassung nennt die Fahrzeugliste; Krafträder ohne Generation und Motorisierung', () => {
+    const zeilen = zusammenfassung('motorrad', { ...MOTORRAD, fahrzeugreihe: 'testwerk-tx-700', generation: 'alt', motorisierung: 'alt' }).flatMap((a) => a.rows);
+    expect(zeilen).toContainEqual({ label: 'Fahrzeugliste', value: 'gewählt, Kennung testwerk-tx-700' });
+    expect(zeilen.map((z) => z.label)).not.toContain('Generation');
+    expect(zeilen.map((z) => z.label)).not.toContain('Motorisierung');
+    const frei = zusammenfassung('nicht-gefunden', { ...MOTORRAD, fahrzeugFrei: true }).flatMap((a) => a.rows);
+    expect(frei).toContainEqual({ label: 'Fahrzeugliste', value: 'nicht in der Liste, selbst eingetragen' });
+  });
+
+  it('belegt aus ?reihe= nur mit einer sichtbaren Reihe der eigenen Klasse vor; der Katalog wird nur bei gültiger Form gelesen', async () => {
+    let abrufe = 0;
+    const laden = async () => {
+      abrufe += 1;
+      return KATALOG;
+    };
+    expect(await vorbelegungAusReihe('testwerk-tx-700', 'kraftrad', laden)).toEqual({ hersteller: 'Testwerk', modell: 'TX 700', fahrzeugreihe: 'testwerk-tx-700' });
+    expect(await vorbelegungAusReihe(['testmarke-testwagen', 'x'], 'pkw', laden)).toEqual({ hersteller: 'Testmarke', modell: 'Testwagen', fahrzeugreihe: 'testmarke-testwagen' });
+    expect(await vorbelegungAusReihe('testmarke-testwagen', 'kraftrad', laden)).toBeNull();
+    expect(await vorbelegungAusReihe('testmarke-alt', 'pkw', laden)).toBeNull();
+    expect(await vorbelegungAusReihe('unbekannt', 'pkw', laden)).toBeNull();
+    expect(abrufe).toBe(5);
+    for (const wert of [undefined, '', 'Test Wagen', '../x', '<b>', 'a'.repeat(121), 7]) {
+      expect(await vorbelegungAusReihe(wert, 'pkw', laden), String(wert)).toBeNull();
+    }
+    expect(abrufe).toBe(5);
+  });
+
+  it('die Pflicht der Unterlagen hängt nicht an der Fahrzeugwahl (R13)', () => {
+    const tabelle = pflichtTabelle('motorrad');
+    const gewaehlt: FahrzeugAnfrageDaten = { ...MOTORRAD, fahrzeugreihe: 'testwerk-tx-700' };
+    const frei: FahrzeugAnfrageDaten = { ...MOTORRAD, fahrzeugFrei: true };
+    expect(pflichtFuer(tabelle, gewaehlt)).toEqual(pflichtFuer(tabelle, MOTORRAD));
+    expect(pflichtFuer(tabelle, frei)).toEqual(pflichtFuer(tabelle, MOTORRAD));
+    expect(pflichtFuer(tabelle, gewaehlt)).toContain('fahrzeugschein');
   });
 });

@@ -20,13 +20,14 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/lib/actions/records', () => ({ submitRecord: vi.fn() }));
 vi.mock('@/lib/actions/formular', () => ({ formularStarten: async () => ({ start: 'test' }) }));
 
-const zustand: { daten: AbusMagtecDaten | null } = { daten: null };
+const zustand: { daten: AbusMagtecDaten | null; fotos: Record<string, unknown> } = { daten: null, fotos: {} };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   return {
     // Bildstellen (FA-INHALT-04): ohne Datenbank keine Fotos, jede Stelle zeigt ihre Zeichnung.
-    getBildstellen: async () => ({}),
+    // Für die Bildprüfung (A-119) lässt sich ein erfundenes Foto zuordnen.
+    getBildstellen: async () => zustand.fotos,
     getPageContent: async () => null,
     getAbusMagtec: async () => zustand.daten,
     getCollection: async (name: keyof typeof defaults) => defaults[name](),
@@ -54,6 +55,7 @@ const zelle = (cents: number) => euro(cents).replace(' €', '');
 
 beforeEach(() => {
   zustand.daten = defaults.abusMagtec();
+  zustand.fotos = {};
 });
 
 describe('Übersicht /abus-magtec', () => {
@@ -161,5 +163,30 @@ describe('Wege', () => {
       expect(t).toContain('Die Versandart wählen Sie im Warenkorb.');
       expect(t).not.toContain(PREISE_IN_ABSTIMMUNG);
     }
+  });
+});
+
+/* Produktbild der Übersicht (A-119): Ohne Foto des Betriebs steht das Symbolbild der Bauform (abus-magtec → SYSTEM_BILD)
+ * mit der Zeile „Symbolbild“, statt einer leeren Bildstelle; ein Foto der Bildstelle „abus-magtec-produkt“ geht vor. */
+describe('Übersicht /abus-magtec: Produktbild', () => {
+  it('zeigt ohne Foto das Symbolbild mit der Zeile „Symbolbild“', async () => {
+    const { SYSTEM_BILD } = await import('@/lib/shop/kategorie-bild');
+    const { bildAusRegister } = await import('@/bilder/register');
+    const eintrag = bildAusRegister(SYSTEM_BILD['abus-magtec']);
+    expect(eintrag?.symbolbild).toBe(true);
+    const h = await html(() => Uebersicht());
+    const figur = (h.match(/<figure\b[\s\S]*?<\/figure>/g) ?? []).find((f) => f.includes(`alt="${eintrag!.alt}"`));
+    expect(figur).toBeDefined();
+    expect(figur).toMatch(/<figcaption[^>]*>Symbolbild<\/figcaption>/);
+    expect(h).not.toMatch(/data-bild-id="E0[34]"/);
+  });
+
+  it('ein Foto der Bildstelle hat Vorrang, dann ohne Zeile „Symbolbild“', async () => {
+    const { SYSTEM_BILD } = await import('@/lib/shop/kategorie-bild');
+    const { bildAusRegister } = await import('@/bilder/register');
+    zustand.fotos = { 'abus-magtec-produkt': { url: '/api/medien/file/test-produkt.png', alt: 'Erfundenes Testfoto ABUS Magtec', width: 800, height: 600 } };
+    const h = await html(() => Uebersicht());
+    expect(h).toContain('alt="Erfundenes Testfoto ABUS Magtec"');
+    expect(h).not.toContain(`alt="${bildAusRegister(SYSTEM_BILD['abus-magtec'])!.alt}"`);
   });
 });

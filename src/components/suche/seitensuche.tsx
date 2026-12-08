@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useId, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 import { GlyphDokument } from '@/components/visual/glyphen/dokument';
+import { GlyphFahrzeug } from '@/components/visual/glyphen/fahrzeug';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { GlyphHilfe } from '@/components/visual/glyphen/hilfe';
 import { GlyphPaket } from '@/components/visual/glyphen/paket';
@@ -17,6 +18,7 @@ import { motionStyle } from '@/components/visual/motion/motion-style';
 import { VERFUEGBARKEIT_LABEL } from '@/lib/data/shop';
 import { cn } from '@/lib/cn';
 import type { SucheEintrag, SucheGruppe, SucheTyp } from '@/lib/suche';
+import type { KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
 import type { Verfuegbarkeit } from '@/lib/types';
 
 /**
@@ -24,6 +26,8 @@ import type { Verfuegbarkeit } from '@/lib/types';
  * `/suche`. Mit JavaScript: Vorschläge ab zwei Zeichen (120 ms Verzögerung), Combobox nach WAI-ARIA 1.2.
  * Jeder Vorschlag hat eine Miniatur (echtes Foto oder Glyphe je Typ), den Titel mit markiertem Treffer, das Typ-Label
  * und bei Artikeln das Verfügbarkeitswort. Preise stehen nie in den Vorschlägen (R9).
+ * Fahrzeuge (FZ-28, A-119): Marken- und Modellseiten stehen im Index; Reihen aus dem Fahrzeugkatalog (Pkw und Kraftrad)
+ * lädt das Feld erst ab zwei getippten Zeichen nach und zeigt höchstens vier Fahrzeuge.
  * Varianten: `kopf` (Desktop im Kopf), `mobil` (Suchzeile unter dem mobilen Kopf), `menue` (oben im Menü).
  */
 export interface SeitensucheProps {
@@ -32,6 +36,7 @@ export interface SeitensucheProps {
 }
 
 type SucheModul = typeof import('@/lib/suche');
+type FahrzeugModul = typeof import('@/lib/suche/fahrzeuge');
 
 type GlyphenBauteil = typeof GlyphSchluessel;
 
@@ -42,6 +47,7 @@ const TYP_GLYPHE: Record<SucheTyp, GlyphenBauteil> = {
   Kategorie: GlyphSortiment,
   Leistung: GlyphWerkzeug,
   Ratgeber: GlyphDokument,
+  Fahrzeug: GlyphFahrzeug,
 };
 
 /** Glyphe je Verfügbarkeit: Das Wort steht immer dabei, Farbe trägt nie allein (A-110, P8). */
@@ -156,6 +162,9 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
   const [modul, setModul] = useState<SucheModul | null>(null);
   const [index, setIndex] = useState<SucheEintrag[] | null>(null);
   const [angefragt, setAngefragt] = useState(false);
+  const [fahrzeugModul, setFahrzeugModul] = useState<FahrzeugModul | null>(null);
+  const [kataloge, setKataloge] = useState<KatalogEintrag[] | null>(null);
+  const [fahrzeugeAngefragt, setFahrzeugeAngefragt] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setVerzoegert(eingabe), 120);
@@ -175,11 +184,36 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
       .catch(() => setAngefragt(false));
   }
 
+  /** Der Fahrzeugkatalog lädt erst ab zwei getippten Zeichen nach (FZ-28); ohne ihn bleiben die übrigen Vorschläge. */
+  function ladeFahrzeuge() {
+    if (fahrzeugeAngefragt) return;
+    setFahrzeugeAngefragt(true);
+    import('@/lib/suche/fahrzeuge')
+      .then(async (m) => {
+        const daten = await m.ladeFahrzeugKataloge();
+        setKataloge(daten);
+        setFahrzeugModul(m);
+      })
+      .catch(() => setFahrzeugeAngefragt(false));
+  }
+
+  // Zuordnung der Katalogmarken zum Bestand einmal je Laden, nicht je Tastendruck.
+  const fahrzeugQuelle = useMemo(
+    () =>
+      fahrzeugModul && kataloge && index
+        ? fahrzeugModul.fahrzeugQuelle(kataloge, fahrzeugModul.zielMarkenAusIndex(index), {
+            kraftrad: fahrzeugModul.kraftradImIndex(index),
+          })
+        : null,
+    [fahrzeugModul, kataloge, index],
+  );
+
   const { gruppen, alle }: { gruppen: SucheGruppe[]; alle: SucheEintrag[] } = useMemo(() => {
     if (!modul || !index) return { gruppen: [], alle: [] };
-    const ergebnis = modul.sucheGruppen(index, verzoegert);
+    const fahrzeuge = fahrzeugModul && fahrzeugQuelle ? fahrzeugModul.fahrzeugTreffer(verzoegert, fahrzeugQuelle, modul.FAHRZEUG_GRENZE) : [];
+    const ergebnis = modul.sucheGruppen(index, verzoegert, modul.VORSCHLAG_GRENZE, true, fahrzeuge);
     return { gruppen: ergebnis, alle: ergebnis.flatMap((g) => g.treffer) };
-  }, [modul, index, verzoegert]);
+  }, [modul, index, verzoegert, fahrzeugModul, fahrzeugQuelle]);
 
   const listeOffen = offen && eingabe.trim().length >= 2;
   const markierterEintrag = listeOffen && aktiv >= 0 ? alle[aktiv] : undefined;
@@ -241,6 +275,7 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
           setOffen(true);
           setAktiv(-1);
           ladeVorschlaege();
+          if (e.target.value.trim().length >= 2) ladeFahrzeuge();
         }}
         onFocus={ladeVorschlaege}
         onKeyDown={taste}
