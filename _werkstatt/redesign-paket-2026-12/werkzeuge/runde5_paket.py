@@ -51,11 +51,15 @@ KATALOG = PAKET / "auftraege.csv"
 DESIGNELEMENTE = PAKET / "fusion" / "GEMINI-DESIGNELEMENTE.md"
 REGISTER = REPO / "src" / "bilder" / "register.ts"
 
-BRANCH = "claude/charming-heisenberg-q4ocfc"
-ROH_BASIS = ("https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/" + BRANCH +
-             "/_werkstatt/redesign-paket-2026-12/gemini-json/")
+# Runde 5 liegt auf main (Livegang 24, A-119); das Startblatt der Runde 4 mit der Kontentabelle nur auf dem alten
+# Arbeitsbranch. Ein Branch ohne runde5/ ergäbe tote Prompt-Adressen (404).
+BRANCH = "main"
+BRANCH4 = "claude/charming-heisenberg-q4ocfc"
+ROH_GITHUB = "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/"
+ROH_PFAD = "/_werkstatt/redesign-paket-2026-12/gemini-json/"
+ROH_BASIS = ROH_GITHUB + BRANCH + ROH_PFAD
 ROH = ROH_BASIS + "runde5/"
-ROH4 = ROH_BASIS + "runde4/"
+ROH4 = ROH_GITHUB + BRANCH4 + ROH_PFAD + "runde4/"
 PRAEFIX = "Generate exactly one image that follows this JSON specification precisely: "
 KENNUNG = "BP-JSON-4"
 RUNDE = 5

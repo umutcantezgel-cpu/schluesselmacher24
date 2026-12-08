@@ -131,8 +131,8 @@ erkennbar, mehrere Fehler zugleich oder ein Fehler, dessen Kürzel nicht in der 
 
 ## 6 · Liste
 
-Von oben nach unten abarbeiten. **Prompt-Adresse** einer Zeile: `https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/` + ID + `.txt`, für Zeile 1 also
-`https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/claude/charming-heisenberg-q4ocfc/_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/DE-H1.txt`.
+Von oben nach unten abarbeiten. **Prompt-Adresse** einer Zeile: `https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/` + ID + `.txt`, für Zeile 1 also
+`https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/DE-H1.txt`.
 
 | Nr | ID | Format | W | Motiv | Besonders prüfen | Korrektur |
 |---|---|---|---|---|---|---|
