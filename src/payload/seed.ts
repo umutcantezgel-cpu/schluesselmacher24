@@ -39,7 +39,7 @@ import type { CollectionName, Collections } from '../lib/data/adapter';
 import { ohneBeispiele } from '../lib/beispiele';
 import { JsonFileAdapter } from '../lib/data/json-adapter';
 import * as m from '../lib/data/payload-mapping';
-import { ZYLINDERSYSTEME, blockGefuellt, zylindersystemeZuPayload } from '../lib/data/zylindersysteme';
+import { ZYLINDERSYSTEME, blockGefuellt, zylindersystemeZuPayload, type ZylinderSystemName } from '../lib/data/zylindersysteme';
 import {
   SCHLIESSSYSTEM_FELDER,
   ZUTRITTSBAUSTEIN_FELDER,
@@ -48,7 +48,7 @@ import {
 } from '../lib/data/systemerklaerungen';
 import { ladeAbusMagtec } from '../lib/abus-magtec/laden';
 import { ladeBksPz88 } from '../lib/bks-pz88/laden';
-import type { SystemPflege } from '../lib/zylindersystem/pflege';
+import { systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
 import { ortsstammUebernehmen, umfangAusUmgebung, type OrtsstammUmfang } from '../lib/orte/uebernahme';
 import { altAufpreis, istVariantenKennung } from '../lib/versand/varianten';
 
@@ -543,6 +543,56 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
 
   const kennung = (doc: Daten) => (typeof doc.kennung === 'string' && doc.kennung ? doc.kennung : undefined);
 
+  /**
+   * Startwert-Abgleich des Schalters „Preise bestätigt (bestellbar)“ je Zylindersystem (A-121). Der Seed legt das
+   * Global nur einmal an, danach gilt der Admin. Ein neuer Startwert des Schalters aus `content/*.json` kommt nur dort
+   * an, wo niemand den Block gepflegt hat:
+   * - Beim ersten Abgleich (noch kein Stand im Vermerk) muss der Schalter auf einem früheren Startwert stehen
+   *   (`FRUEHERE_FREIGABEN`) und der ganze übrige Block (Beträge, Anzahlen, Preisstand, Ausführungen) genau dem
+   *   Bestand gleichen. Wer im Admin auch nur einen Betrag geändert hat, behält seinen Schalter.
+   * - Danach folgt der Schalter nur, solange er noch den Wert trägt, den der Seed zuletzt geschrieben hat. Nimmt der
+   *   Betrieb den Haken später heraus, bleibt er draußen.
+   * Systeme ohne Schalter (BKS PZ 88) bleiben unberührt. Ein Fehler bricht den Produktions-Build nicht ab.
+   */
+  async function freigabeAbgleichen() {
+    const slug = 'zylindersysteme';
+    const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Daten;
+    const stand = (await payload.kv.get<Partial<Record<ZylinderSystemName, boolean>>>(standVermerk(slug))) ?? {};
+    const bestand: Record<ZylinderSystemName, SystemPflege> = {
+      bksPz88: systemZuPflege(ladeBksPz88(await quelle.read('bksPz88'))),
+      abusMagtec: systemZuPflege(ladeAbusMagtec(await quelle.read('abusMagtec'))),
+    };
+    const aenderung: Daten = {};
+    for (const name of Object.keys(ZYLINDERSYSTEME) as ZylinderSystemName[]) {
+      const block = doc[name] as SystemPflege | undefined;
+      const neu = bestand[name].preiseBestaetigt;
+      if (typeof neu !== 'boolean' || !blockGefuellt(block)) continue;
+      const db = block.preiseBestaetigt === true;
+      if (db === neu) {
+        stand[name] = neu;
+        continue;
+      }
+      const unberuehrt =
+        stand[name] !== undefined
+          ? stand[name] === db
+          : (FRUEHERE_FREIGABEN[name] ?? []).includes(db) && gleichBisAufFreigabe(block, bestand[name]);
+      if (!unberuehrt) continue; // vom Betrieb gepflegt — bleibt
+      aenderung[name] = { preiseBestaetigt: neu };
+      stand[name] = neu;
+    }
+    if (Object.keys(aenderung).length) {
+      try {
+        await payload.updateGlobal({ slug, data: aenderung as never, context });
+      } catch (fehler) {
+        // Stand nicht fortschreiben, damit der nächste Lauf es erneut versucht.
+        console.warn(`  ${slug}: Freigabe nicht abgeglichen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
+        return;
+      }
+      console.log(`  ${slug}: Freigabe abgeglichen (${Object.keys(aenderung).join(', ')})`);
+    }
+    await payload.kv.set(standVermerk(slug), stand);
+  }
+
   async function seed() {
     console.log('Inhalte übernehmen …');
 
@@ -567,6 +617,8 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
           abusMagtec: ladeAbusMagtec(await quelle.read('abusMagtec')),
         }) as unknown as Record<string, unknown>,
     );
+    // Schalter „Preise bestätigt (bestellbar)“: neuer Startwert nur bei unberührtem Block (A-121).
+    await freigabeAbgleichen();
 
     await eintraegeUebernehmen({
       name: 'preisgruppen',
@@ -895,6 +947,29 @@ const GLOBAL_ERGAENZUNGEN = {
   zylindersysteme: [] as string[],
   richtwerte: [] as string[],
 } satisfies Record<'einstellungen' | 'zylinderkatalog' | 'zylindersysteme' | 'richtwerte', string[]>;
+
+/**
+ * Frühere Startwerte des Schalters „Preise bestätigt (bestellbar)“ (A-121): ABUS Magtec.1500 stand vom ersten Bestand
+ * (28.11.2026, B28-MAGTEC-01) bis A-121 auf `false`. Nur wer noch einen davon trägt, folgt beim ersten Abgleich.
+ */
+const FRUEHERE_FREIGABEN: Partial<Record<ZylinderSystemName, boolean[]>> = { abusMagtec: [false] };
+
+/** Werte ohne Reihenfolge der Schlüssel, ohne leere Felder und ohne Zeilenkennungen der Datenbank. */
+function blockVergleichswert(wert: unknown): unknown {
+  if (Array.isArray(wert)) return wert.map(blockVergleichswert);
+  if (!wert || typeof wert !== 'object') return wert;
+  const eintraege = Object.entries(wert as Daten)
+    .filter(([schluessel, inhalt]) => schluessel !== 'id' && inhalt !== null && inhalt !== undefined)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([schluessel, inhalt]) => [schluessel, blockVergleichswert(inhalt)]);
+  return Object.fromEntries(eintraege);
+}
+
+/** Gleicht ein Block des Globals bis auf den Schalter „Preise bestätigt“ dem Bestand? */
+export function gleichBisAufFreigabe(block: SystemPflege, bestand: SystemPflege): boolean {
+  const ohneSchalter = (b: SystemPflege) => blockVergleichswert({ ...b, preiseBestaetigt: undefined });
+  return pruefsumme(ohneSchalter(block)) === pruefsumme(ohneSchalter(bestand));
+}
 
 /**
  * Nachweise, auf die sich Aussagen der Seite stützen. Der Betreiber hat die
