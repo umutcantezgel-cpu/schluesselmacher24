@@ -15,9 +15,13 @@ import bildC04 from './karten/sm24-c04-karte-autoschluessel-anfrage.webp';
 import bildC05 from './karten/sm24-c05-karte-code.webp';
 import bildC06 from './karten/sm24-c06-karte-sicherheitscheck.webp';
 import bildDe01 from './illustrationen/sm24-de01-schluessel-einschicken.webp';
+import bildDe02 from './illustrationen/sm24-de02-schluessel-fertigen.webp';
 import bildDe03 from './illustrationen/sm24-de03-versand.webp';
+import bildDe04 from './illustrationen/sm24-de04-beratung.webp';
 import bildDe05 from './illustrationen/sm24-de05-schluessel-nach-code.webp';
+import bildDe06 from './illustrationen/sm24-de06-zylinder-messen.webp';
 import bildDe07 from './illustrationen/sm24-de07-warenkorb-leer.webp';
+import bildDe08 from './illustrationen/sm24-de08-keine-treffer.webp';
 import bildDe09 from './illustrationen/sm24-de09-nicht-gefunden.webp';
 import bildDe10 from './illustrationen/sm24-de10-nachweis.webp';
 import bildDeH2 from './kopf/sm24-deh2-gleichschliessend.webp';
@@ -291,6 +295,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Gepolsterter Versandumschlag, aus dem ein Hausschlüssel mit leerem Anhänger gleitet',
     symbolbild: false,
   },
+  'DE-02': {
+    id: 'DE-02',
+    datei: bildDe02,
+    pfad: 'src/bilder/illustrationen/sm24-de02-schluessel-fertigen.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Schlüsselrohling in der Spannbacke einer Kopierfräse mit feinen Metallspänen',
+    symbolbild: false,
+  },
   'DE-03': {
     id: 'DE-03',
     datei: bildDe03,
@@ -298,6 +311,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 704,
     hoehe: 704,
     alt: 'Geschlossener Versandkarton, davor ein neuer Hausschlüssel am Ring',
+    symbolbild: false,
+  },
+  'DE-04': {
+    id: 'DE-04',
+    datei: bildDe04,
+    pfad: 'src/bilder/illustrationen/sm24-de04-beratung.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Notizblock mit Bleistift, darauf Hausschlüssel, Klapp-Funkschlüssel und Profilzylinder',
     symbolbild: false,
   },
   'DE-05': {
@@ -309,6 +331,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Leere Sicherungskarte neben einem Hausschlüssel und dem passenden Profilzylinder',
     symbolbild: false,
   },
+  'DE-06': {
+    id: 'DE-06',
+    datei: bildDe06,
+    pfad: 'src/bilder/illustrationen/sm24-de06-zylinder-messen.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Profilzylinder in Seitenansicht mit Maßlinien von der Mitte zu beiden Enden',
+    symbolbild: false,
+  },
   'DE-07': {
     id: 'DE-07',
     datei: bildDe07,
@@ -316,6 +347,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 704,
     hoehe: 704,
     alt: 'Leerer Drahtkorb mit umgelegten Griffen',
+    symbolbild: false,
+  },
+  'DE-08': {
+    id: 'DE-08',
+    datei: bildDe08,
+    pfad: 'src/bilder/illustrationen/sm24-de08-keine-treffer.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Lupe über einem einzelnen Hausschlüssel',
     symbolbild: false,
   },
   'DE-09': {
