@@ -133,6 +133,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-01.txt` (Runde 4, BP-JSON-4 Fassung 2; Lieferung F5e, Commit 6874dfe)
 - Variante: eine Fassung (Runde 4)
 
+## DE-02 · Schlüssel fertigen
+
+- Motiv: Schlüssel fertigen
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/illustrationen/sm24-de02-schluessel-fertigen.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/DE-02.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: eine Fassung (Runde 5)
+- Eingelesen: F5f (A-123)
+
 ## DE-03 · Versand
 
 - Motiv: Versand
@@ -140,6 +149,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
 - Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-03.txt` (Runde 4, BP-JSON-4 Fassung 2; Lieferung F5e, Commit 6874dfe)
 - Variante: eine Fassung (Runde 4)
+
+## DE-04 · Beratung
+
+- Motiv: Beratung
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/illustrationen/sm24-de04-beratung.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/DE-04.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: eine Fassung (Runde 5)
+- Eingelesen: F5f (A-123)
 
 ## DE-05 · Schlüssel nach Code
 
@@ -149,6 +167,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-05.txt` (Runde 4, BP-JSON-4 Fassung 2; Lieferung F5e, Commit 6874dfe)
 - Variante: eine Fassung (Runde 4)
 
+## DE-06 · Zylinder messen
+
+- Motiv: Zylinder messen
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/illustrationen/sm24-de06-zylinder-messen.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/DE-06.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: eine Fassung (Runde 5)
+- Eingelesen: F5f (A-123)
+
 ## DE-07 · Warenkorb leer
 
 - Motiv: Warenkorb leer
@@ -156,6 +183,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
 - Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-07.txt` (Runde 4, BP-JSON-4 Fassung 2; Lieferung F5e, Commit 6874dfe)
 - Variante: eine Fassung (Runde 4)
+
+## DE-08 · Keine Treffer
+
+- Motiv: Keine Treffer
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/illustrationen/sm24-de08-keine-treffer.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus fusion/GEMINI-DESIGNELEMENTE.md)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/DE-08.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: eine Fassung (Runde 5)
+- Eingelesen: F5f (A-123)
 
 ## DE-09 · Seite nicht gefunden
 
@@ -398,6 +434,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `14:K16:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K16-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: a (nach Bildinhalt, nicht protokolliert)
 
+## K17 · Klappschlüssel zu und auf
+
+- Motiv: Klappschlüssel zu und auf
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k17-schluesselart-klapp.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/K17a.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: a (Runde 5, K17a)
+- Eingelesen: F5f (A-123)
+
 ## K18 · Türgriff mit Sensorfläche
 
 - Motiv: Türgriff mit Sensorfläche
@@ -465,6 +510,15 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L04:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L04-S-a.txt` oder `15:L04:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-L04-S-b.txt` (Familienblock und Ausschlüsse stehen dort); laut Bildprotokoll mit Zusatzsätzen des Erzeugers (Tastensatz, Realsatz, Variationssatz)
 - Variante: a oder b (Protokoll L04a-v1 oder L04b-v2, nach Bildinhalt nicht eindeutig)
 - Eingelesen: F5c (A-103)
+
+## L05 · Funkschlüssel in Einzelteilen
+
+- Motiv: Funkschlüssel in Einzelteilen
+- Format: erzeugt 4:3 (2336x1752 px), Soll 3:2, Master `src/bilder/leistungen/sm24-l05-autoschluessel-funkschluessel-aufbau.webp` (1920x1280 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/L05a.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: a (Runde 5, L05a)
+- Eingelesen: F5f (A-123)
 
 ## L06 · Kopierfräse mit Original und Rohling
 
@@ -850,6 +904,42 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
 - Prompt: `15:L54:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L54-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
+
+## L55 · Hoteltür zum Wellnessbereich mit Wandleser
+
+- Motiv: Hoteltür zum Wellnessbereich mit Wandleser
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l55-zutritt-hotel-wellness.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/L55a.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: a (Runde 5, L55a)
+- Eingelesen: F5f (A-123)
+
+## L56 · Pflegeflur mit elektronischem Türbeschlag
+
+- Motiv: Pflegeflur mit elektronischem Türbeschlag
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l56-zutritt-pflege-tuer.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/L56a.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: a (Runde 5, L56a)
+- Eingelesen: F5f (A-123)
+
+## L57 · Stahltür zum Technikraum mit Wandleser
+
+- Motiv: Stahltür zum Technikraum mit Wandleser
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l57-zutritt-verwaltung-technikraum.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/L57a.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: a (Runde 5, L57a)
+- Eingelesen: F5f (A-123)
+
+## L58 · Hallentür und Rolltor mit Wandleser
+
+- Motiv: Hallentür und Rolltor mit Wandleser
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l58-zutritt-gewerbe-halle.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde5/p/L58a.txt` (Runde 5, BP-JSON-4 Fassung 1, Commit 2c195826; Lieferung F5f, Commit ccca646e)
+- Variante: a (Runde 5, L58a)
+- Eingelesen: F5f (A-123)
 
 ## R01 · Leere Schlüsselschale im Flur
 

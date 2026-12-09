@@ -51,6 +51,7 @@ import bildK13 from './kategorien/sm24-k13-kategorie-schliesstechnik.webp';
 import bildK14 from './kategorien/sm24-k14-kategorie-sicherheitstechnik.webp';
 import bildK15 from './kategorien/sm24-k15-schluesselart-mechanisch.webp';
 import bildK16 from './kategorien/sm24-k16-schluesselart-funk.webp';
+import bildK17 from './kategorien/sm24-k17-schluesselart-klapp.webp';
 import bildK18 from './kategorien/sm24-k18-schluesselart-keyless.webp';
 import bildK19 from './kategorien/sm24-k19-zylinder-doppel.webp';
 import bildK20 from './kategorien/sm24-k20-zylinder-knauf.webp';
@@ -59,6 +60,7 @@ import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
 import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
 import bildL04 from './leistungen/sm24-l04-autoschluessel-funkschluessel.webp';
+import bildL05 from './leistungen/sm24-l05-autoschluessel-funkschluessel-aufbau.webp';
 import bildL06 from './leistungen/sm24-l06-autoschluessel-kopieren.webp';
 import bildL07 from './leistungen/sm24-l07-autoschluessel-kopieren-vergleich.webp';
 import bildL08 from './leistungen/sm24-l08-autoschluessel-nachmachen.webp';
@@ -623,6 +625,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Funkschlüssel mit festem Bart und Tastenfeld',
     symbolbild: true,
   },
+  K17: {
+    id: 'K17',
+    datei: bildK17,
+    pfad: 'src/bilder/kategorien/sm24-k17-schluesselart-klapp.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Klappschlüssel zweimal, links zugeklappt und rechts ausgeklappt',
+    symbolbild: true,
+  },
   K18: {
     id: 'K18',
     datei: bildK18,
@@ -693,6 +704,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Geöffneter Funkschlüssel mit Platine und Knopfzelle auf einer Reparaturmatte',
+    symbolbild: false,
+  },
+  L05: {
+    id: 'L05',
+    datei: bildL05,
+    pfad: 'src/bilder/leistungen/sm24-l05-autoschluessel-funkschluessel-aufbau.webp',
+    breite: 1920,
+    hoehe: 1280,
+    alt: 'Einzelteile eines Klapp-Funkschlüssels nebeneinander: Gehäusehälften, Platine, Knopfzelle, Tastengummi und Schlüsselbart',
     symbolbild: false,
   },
   L06: {
