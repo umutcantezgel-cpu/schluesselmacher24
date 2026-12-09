@@ -7,6 +7,7 @@ import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { istBestellbar } from '@/lib/data/shop';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
 import { mitFoto } from '@/components/ui/bildstelle';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
@@ -476,11 +477,16 @@ export default async function CylinderOverviewPage() {
       <Section id="messen" tone="muted" labelledBy="messen-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
-            <SectionHeading
-              id="messen-titel"
-              title={catalog.measuringInfo.title}
-              lead={catalog.measuringInfo.body}
-            />
+            {/* Kleine Zeichnung neben dem Messhilfe-Text (DE-06, Runde 5); die Messfigur mit Maß A und B bleibt
+                (A-092-41). Ohne Bild im Register steht nur die Überschrift. */}
+            <div className="flex items-start gap-6">
+              <SectionHeading
+                id="messen-titel"
+                title={catalog.measuringInfo.title}
+                lead={catalog.measuringInfo.body}
+              />
+              <KleineZeichnung bildId="DE-06" groesse={112} className="ml-auto" />
+            </div>
 
             <ol className="mt-7 list-decimal border-t border-border pl-6 marker:font-semibold marker:text-foreground-muted">
               {[

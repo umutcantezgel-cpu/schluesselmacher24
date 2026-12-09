@@ -7,6 +7,7 @@ import { getCodeLines, getCollection, getFahrzeugkatalog, getGuides, getKategori
 import { PageHeader } from '@/components/layout/page-header';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { Seitensuche } from '@/components/suche/seitensuche';
 import { baueIndex, sucheGruppen, type SucheEintrag, type SucheGruppe } from '@/lib/suche';
 import { fahrzeugQuelle, fahrzeugTreffer } from '@/lib/suche/fahrzeuge';
@@ -153,20 +154,24 @@ export default async function SuchePage(props: SuchePageProps) {
         )}
 
         {begriff !== '' && anzahl === 0 && (
-          <div className="mt-8 max-w-[797px] rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
-            <p className="text-body text-foreground">
-              Zu „{begriff}“ haben wir keine Seite gefunden. Versuchen Sie einen anderen Begriff oder fragen Sie uns direkt.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-6">
-              {telefon && (
-                <ButtonLink href={telefon} className="w-full sm:w-auto">
-                  Anrufen
+          <div className="mt-8 flex max-w-[797px] items-start gap-8 rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
+            <div className="min-w-0">
+              <p className="text-body text-foreground">
+                Zu „{begriff}“ haben wir keine Seite gefunden. Versuchen Sie einen anderen Begriff oder fragen Sie uns direkt.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-6">
+                {telefon && (
+                  <ButtonLink href={telefon} className="w-full sm:w-auto">
+                    Anrufen
+                  </ButtonLink>
+                )}
+                <ButtonLink href="/service-und-termin/kontakt" variant="outline" className="w-full sm:w-auto">
+                  Kontakt
                 </ButtonLink>
-              )}
-              <ButtonLink href="/service-und-termin/kontakt" variant="outline" className="w-full sm:w-auto">
-                Kontakt
-              </ButtonLink>
+              </div>
             </div>
+            {/* Leerzustand als kleine Zeichnung (DE-08, Runde 5), ab 640 px; ohne Bild im Register steht nichts */}
+            <KleineZeichnung bildId="DE-08" groesse={120} className="ml-auto self-center" />
           </div>
         )}
       </div>

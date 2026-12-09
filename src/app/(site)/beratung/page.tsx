@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { ButtonLink } from '@/components/ui/button';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { getRubrik, getSettings } from '@/lib/data';
 
 import { BeratungFormular } from './beratung-formular';
@@ -91,11 +92,16 @@ export default async function BeratungPage() {
 
       {/* Rückruf-Anfrage in drei Schritten, Antwortweg Telefon */}
       <Section id="rueckruf" labelledBy="rueckruf-titel">
-        <SectionHeading
-          id="rueckruf-titel"
-          title="Rückruf anfragen"
-          lead="Sie nennen Ihr Anliegen und einen Zeitraum. Wir rufen Sie unter Ihrer Telefonnummer an."
-        />
+        {/* Kleine Zeichnung neben der Überschrift (DE-04, Runde 5), ab 640 px, auf heller Fläche; der Arbeitskopf
+            oben bleibt ohne Bild. Ohne Bild im Register steht nur die Überschrift. */}
+        <div className="flex max-w-3xl items-start gap-8">
+          <SectionHeading
+            id="rueckruf-titel"
+            title="Rückruf anfragen"
+            lead="Sie nennen Ihr Anliegen und einen Zeitraum. Wir rufen Sie unter Ihrer Telefonnummer an."
+          />
+          <KleineZeichnung bildId="DE-04" groesse={128} className="ml-auto" />
+        </div>
         <div className="mt-8 max-w-3xl">
           <BeratungFormular hilfe={hilfeAus(await getSettings())} />
         </div>

@@ -208,12 +208,16 @@ export default async function SchluesselEinschickenPage() {
           {rubrik && (
             <div className="lg:col-span-7">
               <RubrikAblauf rubrik={rubrik} />
-              {/* Hin- und Rückweg als Zeichnung (DE-01, DE-03; Runde 4); ohne Bild im Register steht nichts */}
+              {/* Hinweg, Fertigung und Rückweg als Zeichnung (DE-01, DE-02, DE-03; Runden 4 und 5);
+                  ohne Bild im Register steht an der Stelle nichts */}
               <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6" data-einsendeweg="">
                 <Reveal>
                   <KleineZeichnung bildId="DE-01" groesse={144} nurAbSm={false} />
                 </Reveal>
                 <Reveal delay={0.12}>
+                  <KleineZeichnung bildId="DE-02" groesse={144} nurAbSm={false} />
+                </Reveal>
+                <Reveal delay={0.24}>
                   <KleineZeichnung bildId="DE-03" groesse={144} nurAbSm={false} />
                 </Reveal>
               </div>

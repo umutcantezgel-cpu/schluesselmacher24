@@ -21,6 +21,7 @@ import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -318,6 +319,8 @@ export default async function SchluesselNachVorlagePage() {
                 Schlüssel prüfen lassen
               </PfeilLink>
             </div>
+            {/* Fertigung als kleine Zeichnung (DE-02, Runde 5); ohne Bild im Register steht nichts */}
+            <KleineZeichnung bildId="DE-02" groesse={144} className="mt-8" />
           </div>
 
           {/* Ablauf aus den Rubrikdaten (G-10, G-11): dieselben Schritte wie überall, wo die Rubrik erscheint */}

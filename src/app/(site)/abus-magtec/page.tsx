@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { getAbusMagtec, getBildstellen, getCollection, getPageContent, getSettings } from '@/lib/data';
 import { mitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { MAGTEC_SONDERANFRAGE } from '@/lib/abus-magtec/kern';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
@@ -378,7 +379,12 @@ export default async function AbusMagtecSeite() {
       <Section id="messen" labelledBy="messen-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-5">
-            <SectionHeading id="messen-titel" title={katalog.measuringInfo.title} lead={katalog.measuringInfo.body} />
+            {/* Kleine Zeichnung neben dem Messhilfe-Text (DE-06, Runde 5); die Messfigur mit Maß A und B bleibt
+                (A-092-41). Ohne Bild im Register steht nur die Überschrift. */}
+            <div className="flex items-start gap-6">
+              <SectionHeading id="messen-titel" title={katalog.measuringInfo.title} lead={katalog.measuringInfo.body} />
+              <KleineZeichnung bildId="DE-06" groesse={112} className="ml-auto" />
+            </div>
             <ol className="mt-7 border-t border-border">
               {SCHRITTE.map((schritt) => (
                 <li key={schritt.title} className="border-b border-border py-5">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { getBildstellen, getPageContent, getSettings } from '@/lib/data';
 import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { InfoHint } from '@/lib/types';
 import { formatCents } from '@/lib/format';
@@ -29,6 +30,8 @@ const AUFBAU_HINT: InfoHint = {
     + 'einzeln ausfallen. Deshalb suchen wir erst die Ursache und tauschen dann.',
   figure: {
     stelle: 'autoschluessel-funkschluessel-aufbau',
+    // Registerbild L05 hinter dem Foto der Stelle (Runde 5), dasselbe Bild wie im Aufbau-Rahmen auf /autoschluessel.
+    bildId: 'L05',
     motif: 'Explosionsdarstellung: geöffneter Funkschlüssel mit Gehäuse, Platine, Batterie und Bart',
     ratio: '3/2',
     note: 'Eigene Aufnahme aller Bauteile nebeneinander auf neutralem Grund.',
@@ -89,7 +92,7 @@ export default async function FunkschluesselPage() {
               'Oft ist die Batterie schwach oder eine Taste ausgeschlagen. Lässt nur die Reichweite '
               + 'nach, kann auch eine gelöste Lötstelle die Ursache sein. Das lässt sich in vielen '
               + 'Fällen ohne neuen Schlüssel beheben.',
-            hint: hinweisMitFoto(AUFBAU_HINT, fotos),
+            hint: hinweisMitRegisterbild(hinweisMitFoto(AUFBAU_HINT, fotos)),
           },
           {
             title: 'Das Gehäuse ist gebrochen',

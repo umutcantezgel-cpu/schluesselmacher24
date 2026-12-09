@@ -5,6 +5,7 @@ import { kategorieBildId } from '@/lib/shop/kategorie-bild';
 import { hatVarianten, variantenOhneBild } from '@/lib/varianten';
 import { ButtonLink } from '@/components/ui/button';
 import { KategorieKachel } from '@/components/ui/kategorie-kachel';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 
@@ -95,22 +96,26 @@ export function UnterkategorienListe({ eintraege }: { eintraege: Array<{ kategor
  */
 export function ArtikelLeer({ anfrage, titelId, titel }: { anfrage: string; titelId?: string; titel?: string }) {
   return (
-    <div className="max-w-[797px] rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
-      <h2 id={titelId} className="text-title font-bold text-foreground">
-        {titel ?? 'Hier gibt es gerade keine Artikel.'}
-      </h2>
-      <p className="mt-3 text-body text-foreground-muted">
-        Suchen Sie Zubehör oder ein Ersatzteil für Schlüssel, Schloss oder Tür, fragen Sie uns. Wir beraten Sie und
-        sagen Ihnen, was passt.
-      </p>
-      <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-x-6">
-        <ButtonLink href={anfrage} pfeil className="w-full sm:w-auto">
-          Individuelle Anfrage
-        </ButtonLink>
-        <PfeilLink href="/beratung" variante="sektion">
-          Zur Beratung
-        </PfeilLink>
+    <div className="flex max-w-[797px] items-start gap-8 rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
+      <div className="min-w-0">
+        <h2 id={titelId} className="text-title font-bold text-foreground">
+          {titel ?? 'Hier gibt es gerade keine Artikel.'}
+        </h2>
+        <p className="mt-3 text-body text-foreground-muted">
+          Suchen Sie Zubehör oder ein Ersatzteil für Schlüssel, Schloss oder Tür, fragen Sie uns. Wir beraten Sie und
+          sagen Ihnen, was passt.
+        </p>
+        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-x-6">
+          <ButtonLink href={anfrage} pfeil className="w-full sm:w-auto">
+            Individuelle Anfrage
+          </ButtonLink>
+          <PfeilLink href="/beratung" variante="sektion">
+            Zur Beratung
+          </PfeilLink>
+        </div>
       </div>
+      {/* Leerzustand als kleine Zeichnung (DE-08, Runde 5), ab 640 px; ohne Bild im Register steht nichts */}
+      <KleineZeichnung bildId="DE-08" groesse={120} className="ml-auto self-center" />
     </div>
   );
 }

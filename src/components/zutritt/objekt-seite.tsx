@@ -111,7 +111,7 @@ export function ObjektSeite({
             )}
           </div>
           <div className="lg:col-span-5">
-            <ImagePlaceholder slot={mitFoto(objekt.bild, fotos)} />
+            <ImagePlaceholder slot={mitRegisterbild(mitFoto(objekt.bild, fotos))} />
           </div>
         </div>
       </Section>
