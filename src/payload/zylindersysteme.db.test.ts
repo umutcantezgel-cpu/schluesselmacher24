@@ -189,15 +189,22 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
 });
 
 /*
- * Startwert-Abgleich des Schalters „Preise bestätigt (bestellbar)“ (A-121): Eine Datenbank aus der Zeit vor A-121
- * trägt bei ABUS Magtec noch den Startwert `false`. Der Seed zieht den neuen Bestand (`true`) nur nach, wenn der
- * Block sonst unberührt ist; gepflegte Werte und ein später herausgenommener Haken bleiben.
+ * Startwert-Abgleich des Schalters „Preise bestätigt (bestellbar)“ (A-121, A-122): Eine Datenbank aus der Zeit vor
+ * A-121 trägt bei ABUS Magtec noch den Startwert `false`. Der Seed zieht den neuen Bestand (`true`) nur nach, wenn
+ * der Block sonst dem Bestand gleicht und das Global seit seiner Anlage nie gespeichert wurde; gepflegte Werte, ein
+ * gesetzter und wieder herausgenommener Haken und ein später herausgenommener Haken bleiben.
  */
-describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121)', () => {
+describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121, A-122)', () => {
   const STAND = 'sm24:seed-stand:zylindersysteme';
   const seed = () => inhalteUebernehmen(payload, { ortsstamm: 'aus' });
+  let vermerkVorher: unknown;
 
-  /** Stand einer Live-Datenbank vor A-121: Bestand mit Schalter „aus“, kein Vermerk des Abgleichs. */
+  /** Wie vom Seed angelegt und nie gespeichert: `updatedAt` gleich `createdAt`. */
+  async function nieGespeichert() {
+    await payload.db.drizzle.execute(sql`UPDATE "zylindersysteme" SET "updated_at" = "created_at";`);
+  }
+
+  /** Stand einer Live-Datenbank vor A-121: Bestand mit Schalter „aus“, nie gespeichert, kein Vermerk des Abgleichs. */
   async function standVorA121(magtec: Record<string, unknown> = {}) {
     const alt = ohneVerwaltung(original);
     await payload.updateGlobal({
@@ -206,25 +213,34 @@ describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121)', () => {
       depth: 0,
       context,
     });
+    await nieGespeichert();
     await payload.kv.delete(STAND);
   }
 
-  afterAll(async () => {
-    await payload.updateGlobal({ slug: 'zylindersysteme', data: ohneVerwaltung(original) as never, depth: 0, context });
-    await payload.kv.set(STAND, { abusMagtec: true });
+  beforeAll(async () => {
+    vermerkVorher = await payload.kv.get(STAND);
   });
 
-  it('unberührter Block mit dem früheren Startwert: der Seed setzt den Haken wie im Bestand und merkt ihn sich', async () => {
+  afterAll(async () => {
+    await payload.updateGlobal({ slug: 'zylindersysteme', data: ohneVerwaltung(original) as never, depth: 0, context });
+    if (vermerkVorher === null || vermerkVorher === undefined) await payload.kv.delete(STAND);
+    else await payload.kv.set(STAND, vermerkVorher);
+  });
+
+  it('unberührter, nie gespeicherter Block mit dem früheren Startwert: der Seed setzt den Haken wie im Bestand und merkt ihn sich', async () => {
     expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
     await standVorA121();
+    const vorher = await lesen();
+    expect(vorher.updatedAt).toBe(vorher.createdAt);
     expect((await getAbusMagtec()).preiseBestaetigt).toBe(false);
     await seed();
     const nachher = await lesen();
     expect(nachher.abusMagtec.preiseBestaetigt).toBe(true);
-    // Sonst ändert der Abgleich nichts: Block gleich dem Bestand, BKS unverändert.
+    // Sonst ändert der Abgleich nichts: Block gleich dem Bestand (auch der Preisstand), BKS unverändert.
     expect(ohneVerwaltung(nachher)).toEqual(JSON.parse(JSON.stringify(START)));
+    expect(nachher.abusMagtec.preisstand).toBe(vorher.abusMagtec.preisstand);
     expect((await getAbusMagtec()).preiseBestaetigt).toBe(true);
-    expect(await payload.kv.get(STAND)).toEqual({ abusMagtec: true });
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: { abusMagtec: true }, geschrieben: nachher.updatedAt });
   }, 120_000);
 
   it('ein im Admin geänderter Betrag zählt als gepflegt: der Schalter bleibt aus', async () => {
@@ -233,26 +249,70 @@ describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121)', () => {
     const nachher = await lesen();
     expect(nachher.abusMagtec.preiseBestaetigt).toBe(false);
     expect(nachher.abusMagtec.halbzylinder).toBe(41.9);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
   }, 120_000);
 
-  it('nimmt der Betrieb den Haken nach dem Abgleich heraus, bleibt er draußen; ein weiterer Lauf ändert nichts', async () => {
-    await standVorA121();
+  it('eine abgewählte Ausführung zählt als gepflegt, auch bei unverändertem Preisstand: der Schalter bleibt aus', async () => {
+    const zeilen = (START.abusMagtec.ausfuehrungen ?? []).map((zeile, i) => ({ ...zeile, angeboten: i !== 0 }));
+    await standVorA121({ ausfuehrungen: zeilen });
+    const vorher = await lesen();
+    expect(vorher.abusMagtec.preisstand).toBe(START.abusMagtec.preisstand);
+    expect(vorher.updatedAt).toBe(vorher.createdAt);
     await seed();
-    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
-    await speichern({ abusMagtec: { preiseBestaetigt: false } });
-    await seed();
-    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(false);
-    await seed();
-    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(false);
-    expect(await payload.kv.get(STAND)).toEqual({ abusMagtec: true });
-  }, 180_000);
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(nachher.abusMagtec.ausfuehrungen?.[0]?.angeboten).toBe(false);
+    expect(nachher.updatedAt).toBe(vorher.updatedAt);
+  }, 120_000);
 
-  it('wiederholbar: steht der Haken schon wie im Bestand, schreibt der Seed nichts', async () => {
-    await payload.updateGlobal({ slug: 'zylindersysteme', data: ohneVerwaltung(original) as never, depth: 0, context });
+  it('Haken gesetzt und wieder herausgenommen, Vermerk fehlt: das Global wurde gespeichert, der Schalter bleibt aus', async () => {
+    await standVorA121();
+    await speichern({ abusMagtec: { preiseBestaetigt: true } });
+    await speichern({ abusMagtec: { preiseBestaetigt: false } });
+    const vorher = await lesen();
+    // Der Block gleicht wieder dem Stand vor A-121 — nur der Zeitstempel verrät das Speichern.
+    expect(vorher.abusMagtec.preisstand).toBe(START.abusMagtec.preisstand);
+    expect(vorher.updatedAt).not.toBe(vorher.createdAt);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(nachher.updatedAt).toBe(vorher.updatedAt);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
+  }, 120_000);
+
+  it('Haken im Admin selbst gesetzt: der Seed schreibt nichts und übernimmt den Schalter nicht in seinen Stand', async () => {
+    await standVorA121();
+    await speichern({ abusMagtec: { preiseBestaetigt: true } });
     const vorher = await lesen();
     await seed();
     const nachher = await lesen();
     expect(nachher.abusMagtec.preiseBestaetigt).toBe(true);
     expect(nachher.updatedAt).toBe(vorher.updatedAt);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
   }, 120_000);
+
+  it('nimmt der Betrieb den Haken nach dem Abgleich heraus, bleibt er draußen; weitere Läufe ändern nichts', async () => {
+    await standVorA121();
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+    const nachAbgleich = await payload.kv.get(STAND);
+    await speichern({ abusMagtec: { preiseBestaetigt: false } });
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(false);
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(false);
+    expect(await payload.kv.get(STAND)).toEqual(nachAbgleich);
+  }, 180_000);
+
+  it('wiederholbar: steht der Haken im nie gespeicherten Block schon wie im Bestand, merkt der Seed ihn sich und schreibt nichts', async () => {
+    await standVorA121({ preiseBestaetigt: true });
+    const vorher = await lesen();
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(true);
+    expect(nachher.updatedAt).toBe(vorher.updatedAt);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: { abusMagtec: true } });
+    await seed();
+    expect((await lesen()).updatedAt).toBe(vorher.updatedAt);
+  }, 180_000);
 });

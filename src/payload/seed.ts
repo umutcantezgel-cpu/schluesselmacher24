@@ -25,9 +25,11 @@
  * selbst. Einträge mit offenem Entwurf oder im Papierkorb bleiben unberührt.
  *
  * Globals werden einmal übernommen; danach füllt der Seed nur neue Felder,
- * die noch leer sind (`GLOBAL_ERGAENZUNGEN`). Ausnahme sind die Erklärtexte
+ * die noch leer sind (`GLOBAL_ERGAENZUNGEN`). Ausnahmen: die Erklärtexte
  * (FA-INHALT-06): je System und Baustein eine Zeile mit Startwert-Abgleich je
- * Textfeld, siehe `erklaertexteUebernehmen`.
+ * Textfeld, siehe `erklaertexteUebernehmen`; und der Schalter „Preise bestätigt
+ * (bestellbar)“ der Zylindersysteme, der einem neuen Startwert nur bei nie
+ * gespeichertem, unberührtem Block folgt (A-122), siehe `freigabeAbgleichen`.
  */
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -544,45 +546,65 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
   const kennung = (doc: Daten) => (typeof doc.kennung === 'string' && doc.kennung ? doc.kennung : undefined);
 
   /**
-   * Startwert-Abgleich des Schalters „Preise bestätigt (bestellbar)“ je Zylindersystem (A-121). Der Seed legt das
-   * Global nur einmal an, danach gilt der Admin. Ein neuer Startwert des Schalters aus `content/*.json` kommt nur dort
-   * an, wo niemand den Block gepflegt hat:
-   * - Beim ersten Abgleich (noch kein Stand im Vermerk) muss der Schalter auf einem früheren Startwert stehen
-   *   (`FRUEHERE_FREIGABEN`) und der ganze übrige Block (Beträge, Anzahlen, Preisstand, Ausführungen) genau dem
-   *   Bestand gleichen. Wer im Admin auch nur einen Betrag geändert hat, behält seinen Schalter.
+   * Startwert-Abgleich des Schalters „Preise bestätigt (bestellbar)“ je Zylindersystem (A-121, A-122). Der Seed legt
+   * das Global nur einmal an, danach gilt der Admin. Ein neuer Startwert des Schalters aus `content/*.json` kommt nur
+   * dort an, wo niemand den Block gepflegt hat:
+   * - Beim ersten Abgleich eines Systems (noch kein Stand im Vermerk) muss der Schalter auf einem früheren Startwert
+   *   stehen (`FRUEHERE_FREIGABEN`), der übrige Block (Beträge, Anzahlen, Preisstand, Ausführungen) genau dem Bestand
+   *   gleichen und das Global seit dem letzten Schreiben des Seeds nie gespeichert worden sein (`updatedAt` gleich
+   *   `createdAt` bzw. dem vermerkten Zeitpunkt). Wer den Haken im Admin gesetzt und wieder herausgenommen hat, hat
+   *   gespeichert — sein Schalter bleibt.
    * - Danach folgt der Schalter nur, solange er noch den Wert trägt, den der Seed zuletzt geschrieben hat. Nimmt der
    *   Betrieb den Haken später heraus, bleibt er draußen.
-   * Systeme ohne Schalter (BKS PZ 88) bleiben unberührt. Ein Fehler bricht den Produktions-Build nicht ab.
+   * Systeme ohne Schalter (BKS PZ 88) bleiben unberührt. Ist das Global im Admin geöffnet (Sperre), schreibt der Seed
+   * nicht. Ein Fehler bricht den Produktions-Build nicht ab; der nächste Lauf versucht es erneut.
    */
   async function freigabeAbgleichen() {
     const slug = 'zylindersysteme';
     const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Daten;
-    const stand = (await payload.kv.get<Partial<Record<ZylinderSystemName, boolean>>>(standVermerk(slug))) ?? {};
+    const vermerkt = await payload.kv.get<FreigabeStand>(standVermerk(slug));
+    const stand: FreigabeStand = { systeme: { ...vermerkt?.systeme }, ...(vermerkt?.geschrieben ? { geschrieben: vermerkt.geschrieben } : {}) };
     const bestand: Record<ZylinderSystemName, SystemPflege> = {
       bksPz88: systemZuPflege(ladeBksPz88(await quelle.read('bksPz88'))),
       abusMagtec: systemZuPflege(ladeAbusMagtec(await quelle.read('abusMagtec'))),
     };
+    // Nie gespeichert, seit der Seed das Global zuletzt geschrieben hat (Anlage oder letzter Abgleich)?
+    const zuletztVomSeed = stand.geschrieben ?? doc.createdAt;
+    const nieGespeichert = typeof doc.updatedAt === 'string' && typeof zuletztVomSeed === 'string' && doc.updatedAt === zuletztVomSeed;
     const aenderung: Daten = {};
     for (const name of Object.keys(ZYLINDERSYSTEME) as ZylinderSystemName[]) {
       const block = doc[name] as SystemPflege | undefined;
       const neu = bestand[name].preiseBestaetigt;
       if (typeof neu !== 'boolean' || !blockGefuellt(block)) continue;
       const db = block.preiseBestaetigt === true;
+      const bisher = stand.systeme[name];
+      const ersterAbgleichErlaubt =
+        bisher === undefined && nieGespeichert && gleichBisAufFreigabe(block, bestand[name]);
       if (db === neu) {
-        stand[name] = neu;
+        // Nur einen unberührten Block übernimmt der Seed in seinen Stand; einen selbst gesetzten Haken nicht.
+        if (ersterAbgleichErlaubt) stand.systeme[name] = neu;
         continue;
       }
       const unberuehrt =
-        stand[name] !== undefined
-          ? stand[name] === db
-          : (FRUEHERE_FREIGABEN[name] ?? []).includes(db) && gleichBisAufFreigabe(block, bestand[name]);
-      if (!unberuehrt) continue; // vom Betrieb gepflegt — bleibt
+        bisher !== undefined ? bisher === db : ersterAbgleichErlaubt && (FRUEHERE_FREIGABEN[name] ?? []).includes(db);
+      if (!unberuehrt) {
+        console.log(`  ${slug}: Schalter ${name} bleibt (im Admin gepflegt)`);
+        continue;
+      }
       aenderung[name] = { preiseBestaetigt: neu };
-      stand[name] = neu;
+      stand.systeme[name] = neu;
     }
     if (Object.keys(aenderung).length) {
       try {
-        await payload.updateGlobal({ slug, data: aenderung as never, context });
+        // overrideLock: false — ist das Global gerade im Admin geöffnet, schreibt der Seed nicht dazwischen.
+        const ergebnis = (await payload.updateGlobal({
+          slug,
+          data: aenderung as never,
+          depth: 0,
+          overrideLock: false,
+          context,
+        })) as unknown as Daten;
+        if (typeof ergebnis.updatedAt === 'string') stand.geschrieben = ergebnis.updatedAt;
       } catch (fehler) {
         // Stand nicht fortschreiben, damit der nächste Lauf es erneut versucht.
         console.warn(`  ${slug}: Freigabe nicht abgeglichen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
@@ -953,6 +975,12 @@ const GLOBAL_ERGAENZUNGEN = {
  * (28.11.2026, B28-MAGTEC-01) bis A-121 auf `false`. Nur wer noch einen davon trägt, folgt beim ersten Abgleich.
  */
 const FRUEHERE_FREIGABEN: Partial<Record<ZylinderSystemName, boolean[]>> = { abusMagtec: [false] };
+
+/**
+ * Vermerk `sm24:seed-stand:zylindersysteme`: je System der Schalterwert, den der Seed zuletzt geschrieben oder als
+ * unberührt übernommen hat, und `geschrieben` — `updatedAt` nach dem letzten Schreiben des Seeds.
+ */
+export type FreigabeStand = { systeme: Partial<Record<ZylinderSystemName, boolean>>; geschrieben?: string };
 
 /** Werte ohne Reihenfolge der Schlüssel, ohne leere Felder und ohne Zeilenkennungen der Datenbank. */
 function blockVergleichswert(wert: unknown): unknown {

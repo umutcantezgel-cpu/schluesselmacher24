@@ -177,7 +177,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
    - **Versand**: Lieferzeiten je Versandart eintragen.
    - **Anbindungen**: Zahlung, E-Mail und Dateiablage müssen „eingerichtet“ zeigen. **Testmail an mich** senden.
    - **Termine › Anzahlung**: 49,90 € (Vorgabe des Inhabers vom 28.11.2026). Der Seed übernimmt sie nur in eine leere Datenbank; steht hier ein anderer Wert, von Hand setzen.
-   - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste des Inhabers vergleichen. Der Haken „Preise bestätigt (bestellbar)“ bei Magtec steht seit A-121 im Bestand (Anweisung des Nutzers vom 09.12.2026); in einer schon befüllten Datenbank einmal im Admin setzen (MA-76); stimmt der Abgleich des Inhabers nicht (MA-75), den Haken entfernen, dann endet Magtec wieder als kostenlose Anfrage.
+   - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste des Inhabers vergleichen. Der Haken „Preise bestätigt (bestellbar)“ bei Magtec steht seit A-121 im Bestand (Anweisung des Nutzers vom 09.12.2026); eine schon befüllte Datenbank, deren Zylindersysteme nie gespeichert wurden, zieht ihn beim Build einmal nach (A-122), sonst einmal im Admin setzen (MA-76); stimmt der Abgleich des Inhabers nicht (MA-75), den Haken entfernen, dann endet Magtec wieder als kostenlose Anfrage.
 
    Wichtig: Änderungen an `content/settings.json` wirken nach dem ersten Build nicht mehr, ab dann nur noch im Backend pflegen.
 4. Durchklicken mit der Stripe-Testkarte `4242 4242 4242 4242` (beliebiges Datum in der Zukunft, beliebige Prüfziffer):
