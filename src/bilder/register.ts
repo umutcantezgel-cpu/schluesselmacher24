@@ -104,6 +104,10 @@ import bildL51 from './leistungen/sm24-l51-kopf-fahrrad.webp';
 import bildL52 from './leistungen/sm24-l52-kopf-gehaeuse.webp';
 import bildL53 from './leistungen/sm24-l53-kopf-customizing.webp';
 import bildL54 from './leistungen/sm24-l54-kopf-marken.webp';
+import bildL55 from './leistungen/sm24-l55-zutritt-hotel-wellness.webp';
+import bildL56 from './leistungen/sm24-l56-zutritt-pflege-tuer.webp';
+import bildL57 from './leistungen/sm24-l57-zutritt-verwaltung-technikraum.webp';
+import bildL58 from './leistungen/sm24-l58-zutritt-gewerbe-halle.webp';
 import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
 import bildR02 from './ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp';
 import bildR04 from './ratgeber/sm24-r04-ratgeber-schliessanlage.webp';
@@ -1094,6 +1098,42 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1080,
     alt: 'Hand hält einen Autoschlüssel vor einer unscharfen Wand mit Schlüsselrohlingen',
+    symbolbild: false,
+  },
+  L55: {
+    id: 'L55',
+    datei: bildL55,
+    pfad: 'src/bilder/leistungen/sm24-l55-zutritt-hotel-wellness.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Holztür mit Milchglasstreifen im Wellnessbereich eines Hotels, daneben ein Wandleser und eine Bank mit Handtüchern, ohne Personen',
+    symbolbild: false,
+  },
+  L56: {
+    id: 'L56',
+    datei: bildL56,
+    pfad: 'src/bilder/leistungen/sm24-l56-zutritt-pflege-tuer.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Weiße Zimmertür mit elektronischem Türbeschlag in einem hellen Pflegeflur mit Handlauf, ohne Personen',
+    symbolbild: false,
+  },
+  L57: {
+    id: 'L57',
+    datei: bildL57,
+    pfad: 'src/bilder/leistungen/sm24-l57-zutritt-verwaltung-technikraum.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Hellgraue Stahltür zu einem Technikraum mit Wandleser daneben in einem ruhigen Verwaltungsflur, ohne Personen',
+    symbolbild: false,
+  },
+  L58: {
+    id: 'L58',
+    datei: bildL58,
+    pfad: 'src/bilder/leistungen/sm24-l58-zutritt-gewerbe-halle.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Stahltür und geschlossenes Rolltor in einer hellen Halle, dazwischen ein Wandleser, ohne Personen',
     symbolbild: false,
   },
   R01: {
