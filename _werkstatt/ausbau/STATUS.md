@@ -1,4 +1,4 @@
-STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG27 (A-122): ABUS Magtec live bestellbar über den Seed-Abgleich des Schalters, öffentlich geprüft · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
+STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG28 (A-123): zehn Bilder der Runde 5 an ihren Stellen (F5f) · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
 
 # STATUS
 
