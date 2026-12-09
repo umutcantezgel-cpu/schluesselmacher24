@@ -263,4 +263,5 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
     - Bilder H02, H03, B02, L19 eingebaut; zweite Sichtung der 209 Rohbilder ohne geeignetes Bild
     - Prüfung: tsc, ESLint, Unit 7299, DB 234, Build; Browser 390 und 1440 px auf 15 Seiten ohne Befund; Magtec bis in den Warenkorb
   - Offen: Gegenprüfung Magtec durch die Inhaberin (MA-75); Testzahlungen mit Vorschau-Datenbank und Stripe-Testmodus (Nutzer); Runde-5-Bilder erzeugen
-  - Nächster Schritt: Fast-Forward auf main (Livegang 26), öffentlich prüfen
+  - Livegang 26 (58b54c3c) live und öffentlich geprüft: Bilder live, keine Fehler; Magtec live erst nach dem Haken im Admin (MA-76)
+  - Nächster Schritt: Haken Magtec im Live-Admin (Nutzer, MA-76); danach Testzahlungen nach docs/LIVEGANG.md

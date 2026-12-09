@@ -139,7 +139,7 @@ Speichern darf nur der Inhaber; das Team kann die Werte ansehen.
 | **Schlüssel enthalten** | Im Preis enthaltene Schlüssel. BKS PZ 88: je Schließung (bei der Sperrschließung einmal je Gruppe). ABUS Magtec: je bestelltem Zylinder. |
 | **Preis je weiterem Schlüssel** | Für jeden Schlüssel über die enthaltenen hinaus. |
 | **Schlüssel mindestens**, **Schlüssel höchstens** | Wählbarer Bereich, mit demselben Bezug wie „Schlüssel enthalten“. |
-| **Preise bestätigt (bestellbar)** (nur Magtec) | Ohne Haken steht auf der Seite „Preise in Abstimmung, Bestellung bald möglich“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist Magtec über Warenkorb und Kasse bestellbar. Im Bestand ist der Haken seit dem 09.12.2026 gesetzt (A-121); wer ihn entfernt, stellt Magtec wieder auf Anfrage. |
+| **Preise bestätigt (bestellbar)** (nur Magtec) | Ohne Haken steht auf der Seite „Preise in Abstimmung, Bestellung bald möglich“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist Magtec über Warenkorb und Kasse bestellbar. Im Bestand (`content/abus-magtec.json`) ist der Haken seit dem 09.12.2026 gesetzt (A-121). Eine schon befüllte Datenbank behält ihren Wert, denn der Seed überschreibt Admin-Werte nicht: Dort setzen Sie den Haken einmal im Admin. Wer ihn entfernt, stellt Magtec wieder auf Anfrage. |
 | **Einzelschlüssel bei Nachbestellung** (nur Magtec) | Steht auf der Seite. Nachbestellungen laufen immer als Anfrage, nach Prüfung der Berechtigung. |
 | **Ausführungen** | Je Ausführung **Angeboten** (ja oder nein), **Außenmaße** und **Innenmaße**. |
 
