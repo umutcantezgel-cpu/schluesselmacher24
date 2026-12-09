@@ -252,8 +252,11 @@ export default async function ShopSeite() {
     <>
       <SeitenDaten pfad="/shop" name="Shop" beschreibung={SHOP_SEO.description} crumbs={CRUMBS} />
 
+      {/* Kopfbild H03 aus der Hero-Familie (A-121): Autoschlüssel, Hausschlüssel und Transponder, das Sortiment des Shops. */}
       <PageHeader
         art="themenwelt"
+        bild={{ bildId: 'H03' }}
+        bildAuftritt="iris"
         eyebrow="Shop"
         title="Was möchten Sie bestellen?"
         lead="Hier sehen Sie alle Kategorien. Manches bestellen Sie direkt, anderes fragen Sie bei uns an."

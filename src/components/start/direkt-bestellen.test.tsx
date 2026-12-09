@@ -46,14 +46,29 @@ function props(felder: Partial<DirektBestellenProps> = {}): DirektBestellenProps
 }
 
 describe('DirektBestellen (A-110)', () => {
-  it('zeigt BKS PZ 88 mit Ab-Preis und den Satz zu ABUS Magtec ohne Freigabe, ohne Betrag', () => {
+  it('zeigt BKS PZ 88 und ABUS Magtec (A-121) mit Ab-Preis; ohne Freigabe steht bei Magtec der Satz, ohne Betrag', () => {
     const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
     const bks = abPreisJeSystem(defaults.bksPz88());
+    const abus = abPreisJeSystem(defaults.abusMagtec());
+    expect(abus).not.toBeNull();
     expect(html).toContain(`ab ${formatCents(bks as number)}`);
-    expect(html).toContain(PREISE_IN_ABSTIMMUNG);
+    expect(html).toContain(`ab ${formatCents(abus as number)}`);
+    expect(html).not.toContain(PREISE_IN_ABSTIMMUNG);
     expect(html).toContain('href="/bks-pz-88"');
     expect(html).toContain('href="/abus-magtec"');
     expect(html).toContain('href="/gleichschliessende-zylinder/konfigurator"');
+    // Gesperrt (Schalter aus, nur im Test): Satz statt Betrag, kein Direktweg.
+    const gesperrt = renderToStaticMarkup(<DirektBestellen {...props({ abus: { ...defaults.abusMagtec(), preiseBestaetigt: false } })} />);
+    expect(gesperrt).toContain(PREISE_IN_ABSTIMMUNG);
+    expect(gesperrt).not.toContain(`ab ${formatCents(abus as number)}`);
+    expect(gesperrt).not.toContain('href="/abus-magtec/einzelschliessung"');
+  });
+
+  it('ABUS Magtec führt mit freigegebenen Preisen direkt in die Einzelschließung, gleichschließend steht darunter (A-121)', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
+    const einzel = html.indexOf('href="/abus-magtec/einzelschliessung"');
+    expect(einzel).toBeGreaterThan(-1);
+    expect(html.indexOf('href="/abus-magtec/gleichschliessend"')).toBeGreaterThan(einzel);
   });
 
   it('BKS PZ 88 führt mit freigegebenen Preisen direkt in die Einzelschließung, die Sperrschließung steht darunter', () => {
@@ -71,7 +86,7 @@ describe('DirektBestellen (A-110)', () => {
     expect(ohne).not.toContain(`ab ${formatCents(2900)}`);
     const mit = renderToStaticMarkup(<DirektBestellen {...props({ gzAb: 2900 })} />);
     expect(mit).toContain(`ab ${formatCents(2900)}`);
-    expect(mit.split('Alle Preise inkl.').length - 1).toBe(2);
+    expect(mit.split('Alle Preise inkl.').length - 1).toBe(3);
   });
 
   it('„Schlüssel nach Code“ erscheint nur mit einer lieferbaren Codelinie und führt in die Liste', () => {
@@ -89,12 +104,15 @@ describe('DirektBestellen (A-110)', () => {
   });
 
   it('der Pflichtzusatz zu den Preisen steht im Abschnitt nach den Artikelkarten, nur wenn es Artikel gibt (R9, G9)', () => {
-    // Ohne Artikel: nur der Zusatz der Systemkarte BKS PZ 88 (ABUS Magtec ist nicht freigegeben, ohne Betrag).
+    // Ohne Artikel: nur die Zusätze der Systemkarten BKS PZ 88 und ABUS Magtec (freigegeben seit A-121).
     const ohne = renderToStaticMarkup(<DirektBestellen {...props()} />);
-    expect(ohne.split('Alle Preise inkl.').length - 1).toBe(1);
+    expect(ohne.split('Alle Preise inkl.').length - 1).toBe(2);
+    // Gesperrtes Magtec (nur im Test) trägt keinen Betrag und damit keinen Zusatz.
+    const gesperrt = renderToStaticMarkup(<DirektBestellen {...props({ abus: { ...defaults.abusMagtec(), preiseBestaetigt: false } })} />);
+    expect(gesperrt.split('Alle Preise inkl.').length - 1).toBe(1);
     // Mit Artikeln kommt ein Zusatz nach der Wischleiste dazu.
     const mit = renderToStaticMarkup(<DirektBestellen {...props({ artikel: [artikel(1)] })} />);
-    expect(mit.split('Alle Preise inkl.').length - 1).toBe(2);
+    expect(mit.split('Alle Preise inkl.').length - 1).toBe(3);
     const nachDenArtikeln = mit.slice(mit.lastIndexOf('Testartikel 1'));
     expect(nachDenArtikeln).toContain('Alle Preise inkl.');
   });
@@ -139,8 +157,8 @@ describe('DirektBestellen (A-110)', () => {
     expect(html).toContain(`href="${SCHLIESSPLAN_PFAD}"`);
     expect(html).toContain(karte.handlung);
     expect(html.indexOf(`href="${SCHLIESSPLAN_PFAD}"`)).toBeGreaterThan(html.indexOf('href="/gleichschliessende-zylinder/konfigurator"'));
-    // Kein Betrag: Der Pflichtzusatz bleibt bei BKS PZ 88 und dem Konfigurator.
-    expect(html.split('Alle Preise inkl.').length - 1).toBe(2);
+    // Kein Betrag: Der Pflichtzusatz bleibt bei BKS PZ 88, ABUS Magtec und dem Konfigurator.
+    expect(html.split('Alle Preise inkl.').length - 1).toBe(3);
     const k08 = bildAusRegister('K08');
     expect(k08).toBeDefined();
     expect(html).toContain(`alt="${k08!.alt}"`);

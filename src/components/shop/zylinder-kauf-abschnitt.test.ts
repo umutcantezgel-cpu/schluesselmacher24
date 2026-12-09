@@ -22,9 +22,10 @@ import {
 
 const bks = defaults.bksPz88();
 const katalog = defaults.cylinderCatalog();
-const magtec = defaults.abusMagtec();
-/** Erfundene Freigabe, nur im Test: Die Daten bleiben `preiseBestaetigt: false` (G9). */
-const magtecFrei = { ...magtec, preiseBestaetigt: true };
+/** Seit A-121 sind die Magtec-Preise in den Daten freigegeben. */
+const magtecFrei = defaults.abusMagtec();
+/** Gesperrter Zustand (Schalter „Preise bestätigt“ aus), nur im Test erzeugt: Der Weg „Bald bestellbar“ bleibt geprüft. */
+const magtec = { ...magtecFrei, preiseBestaetigt: false };
 
 describe('kaufkarten', () => {
   it('liefert die gewünschten Wege in der übergebenen Reihenfolge mit Zielen aus den Daten', () => {
@@ -104,6 +105,7 @@ describe('kaufkarten: ABUS Magtec', () => {
   });
 
   it('ohne Freigabe: kein Betrag, nicht bestellbar, der Satz der Inhaberin und der Weg in den Konfigurator', () => {
+    expect(magtecFrei.preiseBestaetigt).toBe(true);
     expect(magtec.preiseBestaetigt).toBe(false);
     const [einzel, gleich] = kaufkarten(['magtec-einzel', 'magtec-gleich'], { bks, katalog, magtec });
     expect(einzel).toMatchObject({
@@ -177,21 +179,27 @@ describe('Zylinder je Artikel-Kategorie (A-120)', () => {
 
 describe('menueKaufwege', () => {
   it('zeigt BKS PZ 88 und den Schließplan, wenn ihre Karten erscheinen', () => {
-    expect(menueKaufwege({ zeigen: true, bks, katalog })).toEqual({ bks: true, schliessplan: true });
+    expect(menueKaufwege({ zeigen: true, bks, katalog })).toEqual({ bks: true, schliessplan: true, magtec: false });
   });
 
   it('ohne sichtbare Zylinder-Kategorie keine Kaufwege im Menü', () => {
-    expect(menueKaufwege({ zeigen: false, bks, katalog })).toEqual({ bks: false, schliessplan: false });
+    expect(menueKaufwege({ zeigen: false, bks, katalog, magtec: magtecFrei })).toEqual({ bks: false, schliessplan: false, magtec: false });
   });
 
   it('BKS PZ 88 nur mit freigegebenen Preisen, der Schließplan nur ohne Hersteller und mit bestellbarer Bauform', () => {
-    expect(menueKaufwege({ zeigen: true, bks: { ...bks, preiseBestaetigt: false }, katalog })).toEqual({ bks: false, schliessplan: true });
+    expect(menueKaufwege({ zeigen: true, bks: { ...bks, preiseBestaetigt: false }, katalog })).toEqual({ bks: false, schliessplan: true, magtec: false });
     const mitHersteller = {
       ...katalog,
       manufacturers: [{ id: 'h-test', name: 'Testhersteller', active: true, description: '', surchargeCentsPerCylinder: 500, forms: [], components: [] }],
     };
-    expect(menueKaufwege({ zeigen: true, bks, katalog: mitHersteller })).toEqual({ bks: true, schliessplan: false });
+    expect(menueKaufwege({ zeigen: true, bks, katalog: mitHersteller })).toEqual({ bks: true, schliessplan: false, magtec: false });
     const ohneForm = { ...katalog, forms: katalog.forms.map((f) => ({ ...f, priceUnconfirmed: true })) };
     expect(menueKaufwege({ zeigen: true, bks, katalog: ohneForm }).schliessplan).toBe(false);
+  });
+
+  it('ABUS Magtec.1500 nur mit freigegebenen Preisen, nie als „Bald bestellbar“ im Menü (A-121)', () => {
+    expect(menueKaufwege({ zeigen: true, bks, katalog, magtec: magtecFrei }).magtec).toBe(true);
+    expect(menueKaufwege({ zeigen: true, bks, katalog, magtec }).magtec).toBe(false);
+    expect(menueKaufwege({ zeigen: true, bks, katalog }).magtec).toBe(false);
   });
 });

@@ -254,11 +254,13 @@ export interface Kaufdaten {
  * Kaufwege für das Menü (A-119, V-01): BKS PZ 88 und der Schließplan stehen dort nur, wenn ihre Kaufkarten
  * erscheinen würden, also bei sichtbarer Zylinder-Kategorie und unter den Regeln von `kaufkarten()`. Rein.
  */
-export function menueKaufwege(daten: Pick<Kaufdaten, 'zeigen' | 'bks' | 'katalog'>): MenueKaufwege {
-  if (!daten.zeigen) return { bks: false, schliessplan: false };
+export function menueKaufwege(daten: Pick<Kaufdaten, 'zeigen' | 'bks' | 'katalog' | 'magtec'>): MenueKaufwege {
+  if (!daten.zeigen) return { bks: false, schliessplan: false, magtec: false };
   return {
     bks: kaufkarten(['bks-einzel', 'bks-sperr'], daten).length > 0,
     schliessplan: kaufkarten(['schliessplan'], daten).length > 0,
+    // A-121: ABUS Magtec.1500 nur bestellbar, nie als Karte „Bald bestellbar“ im Menü.
+    magtec: kaufkarten(['magtec-einzel', 'magtec-gleich'], daten).some((karte) => karte.bestellbar),
   };
 }
 
@@ -268,8 +270,13 @@ export function menueKaufwege(daten: Pick<Kaufdaten, 'zeigen' | 'bks' | 'katalog
  */
 export async function ladeMenueKaufwege(): Promise<MenueKaufwege | undefined> {
   try {
-    const [kategorien, bks, katalog] = await Promise.all([getShopKategorien(), getBksPz88(), getCollection('cylinderCatalog')]);
-    return menueKaufwege({ zeigen: zeigtZylinderSysteme(kategorien.filter((k) => !k.eltern)), bks, katalog });
+    const [kategorien, bks, katalog, magtec] = await Promise.all([
+      getShopKategorien(),
+      getBksPz88(),
+      getCollection('cylinderCatalog'),
+      ladeMagtec(),
+    ]);
+    return menueKaufwege({ zeigen: zeigtZylinderSysteme(kategorien.filter((k) => !k.eltern)), bks, katalog, magtec });
   } catch (error: unknown) {
     console.error('[kopf] Kaufwege des Menüs nicht geladen, Menü ohne Kaufwege', error);
     return undefined;

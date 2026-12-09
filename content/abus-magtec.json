@@ -1,5 +1,5 @@
 {
-  "_quelle": "Briefing der Inhaberin vom 28.11.2026, Abschnitte 7 bis 9 (Seiten 8 bis 10): Preisraster Magtec.1500, Maße, Schlüsselregel, Lieferumfang. Preise sind Werte der Inhaberin (G9) und nicht ohne Rückfrage zu ändern. Vor dem Verkauf will sie Varianten, Machbarkeit und Schlüsselanzahl noch einmal abgleichen; bis dahin steht preiseBestaetigt auf false (nur Anfrage). schluesselMin 3 entspricht den drei vorgesehenen Schlüsseln je Zylinder; schluesselMax 50 je Zylinder ist eine Schutzgrenze wie bei BKS PZ 88, kein Preis (Rückfrage an die Inhaberin). Die Prüfwerte aller Tabellenzellen stehen in src/lib/abus-magtec/preisraster-2026-11-28.fixture.json.",
+  "_quelle": "Briefing der Inhaberin vom 28.11.2026, Abschnitte 7 bis 9 (Seiten 8 bis 10): Preisraster Magtec.1500, Maße, Schlüsselregel, Lieferumfang. Preise sind Werte der Inhaberin (G9) und nicht ohne Rückfrage zu ändern. Vor dem Verkauf wollte sie Varianten, Machbarkeit und Schlüsselanzahl noch einmal abgleichen; am 09.12.2026 hat der Betreiber angewiesen, alle Artikel direkt kaufbar zu stellen (A-121), daher steht preiseBestaetigt auf true. Der Abgleich der Inhaberin bleibt offen (MA-75); bis zur Freigabe des Livebetriebs läuft der Shop als Schaufenster ohne echte Bestellung. schluesselMin 3 entspricht den drei vorgesehenen Schlüsseln je Zylinder; schluesselMax 50 je Zylinder ist eine Schutzgrenze wie bei BKS PZ 88, kein Preis (Rückfrage an die Inhaberin). Die Prüfwerte aller Tabellenzellen stehen in src/lib/abus-magtec/preisraster-2026-11-28.fixture.json.",
   "id": "abus-magtec",
   "name": "ABUS Magtec.1500",
   "angebot": "Mechanisches Profilschließsystem von ABUS mit Magnettechnologie im Schlüssel und modular aufgebauten Profilzylindern",
@@ -7,7 +7,7 @@
   "abgrenzung": "Das ist keine elektronische Schließanlage. Dieser Bereich ist vollständig getrennt von BKS ixalo, RFID und den BKS-Hotelanwendungen.",
   "laenge": "Die Länge der modularen Zylinder kann unter den vorgesehenen Voraussetzungen angepasst werden.",
   "preisstand": "2026-11-28",
-  "preiseBestaetigt": false,
+  "preiseBestaetigt": true,
   "nachbestellungSchluesselCents": 2990,
   "regeln": {
     "doppelzylinderCents": 4990,

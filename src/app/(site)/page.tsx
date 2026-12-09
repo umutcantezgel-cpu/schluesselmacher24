@@ -122,7 +122,7 @@ export default async function HomePage() {
   ]);
   const fragen = await startseitenFragen(settings);
   // Werkstattfoto aus dem Global „Bildstellen“ (FA-INHALT-04): Ordnet der Betrieb eines zu, steht es im
-  // Beratungsband neben der Vertrauensbasis; ohne Foto bleibt das Band ohne Bild (Dokument 08, Abschnitt 12).
+  // Beratungsband neben der Vertrauensbasis; ohne Foto steht dort das Bandbild B02 (A-121).
   const werkstattFoto = mitFoto(
     {
       stelle: 'startseite-kopf',
@@ -363,12 +363,14 @@ export default async function HomePage() {
       {/* Hersteller früh sichtbar (FA-19): Namen als Schriftzug, Logos erst nach Freigabe (R12) */}
       <HerstellerBereich hersteller={hersteller} />
 
-      {/* Beratung und Kontakt: dunkles Band, ohne Bild bis zur Freigabe (Dokument 08, Abschnitt 12) */}
+      {/* Beratung und Kontakt: dunkles Band (Dokument 08, Abschnitt 12). Ein Werkstattfoto des Betriebs geht vor;
+          ohne Foto steht das Bandbild B02 (Beratungstisch ohne Personen), freigegeben mit A-121 (F-15-7). */}
       <BandDunkel
         id="beratung"
         titel="Beratung und Kontakt"
         lead={VERTRAUENSBASIS}
         foto={werkstattFoto}
+        bildId="B02"
         zeilen={[erreichbar.kernaussage, ...erreichbar.zeilen]}
         aktionen={
           <>

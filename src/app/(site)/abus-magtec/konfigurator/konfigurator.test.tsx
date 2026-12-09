@@ -105,7 +105,8 @@ function tippen(auswahl: string, wert: string) {
 
 describe('Preise in Abstimmung: gleichschließend bis zur kostenlosen Anfrage', () => {
   it('zwei Zylinder bringen sechs Schlüssel mit, zwei weitere kosten je 9,90 €; am Ende die Anfrage statt des Warenkorbs', async () => {
-    rendern(<MagtecGleichKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
+    // Gesperrter Zustand nur im Test: Seit A-121 sind die Preise in den Daten freigegeben.
+    rendern(<MagtecGleichKonfigurator daten={{ ...defaults.abusMagtec(), preiseBestaetigt: false }} messhilfe={messhilfe} />);
     expect(text()).toContain(PREISE_IN_ABSTIMMUNG);
     expect(text()).toContain('Schließgruppe 1');
     expect(text()).toContain(euro(4990));
@@ -162,7 +163,8 @@ describe('Preise in Abstimmung: gleichschließend bis zur kostenlosen Anfrage', 
 
 describe('Preise freigegeben: derselbe Weg wie BKS PZ 88', () => {
   it('Einzelschließung mit Halbzylinder 30/10 bis in den Warenkorb', () => {
-    rendern(<MagtecEinzelKonfigurator daten={{ ...defaults.abusMagtec(), preiseBestaetigt: true }} messhilfe={messhilfe} />);
+    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
+    rendern(<MagtecEinzelKonfigurator daten={defaults.abusMagtec()} messhilfe={messhilfe} />);
     expect(text()).not.toContain(PREISE_IN_ABSTIMMUNG);
     expect(text()).toContain('Die Versandart wählen Sie im Warenkorb.');
 

@@ -280,6 +280,9 @@ export default async function CylinderOverviewPage() {
 
             {/* Tutorial-Hinweis (FA-INHALT-01B): Der Abschnitt erklärt das Prinzip schon, darum nur die Verweise. */}
             <TutorialHinweisSeite verweise={hinweiseGrundprinzip} variante="verweis" ort="gleichschliessende-zylinder" className="mt-6" />
+
+            {/* L19 (A-121): Satz gleichschließender Zylinder als Bild zum Grundprinzip; im dunklen Kopf passte es nicht (A-097). */}
+            <Bildrahmen bildId="L19" ratio="16/9" radius="bild" sizes="(min-width: 1024px) 40vw, 100vw" className="mt-8" />
           </div>
 
           <div className="lg:col-span-7">

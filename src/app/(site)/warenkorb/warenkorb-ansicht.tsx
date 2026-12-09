@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { Fragment, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 
 import { useHydrated } from '@/lib/client-state';
@@ -13,6 +13,7 @@ import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import { VERFUEGBARKEIT_LABEL, verfuegbarkeitVon } from '@/lib/data/shop';
 import { artikelAnfragePfad } from '@/lib/artikel';
+import { MAGTEC_PFAD } from '@/lib/abus-magtec/kern';
 import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
@@ -104,6 +105,19 @@ export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: st
   return preiseBestaetigt(pz88) ? { href: BKS_SEITE, label: 'BKS PZ 88' } : null;
 }
 
+/**
+ * Weiterer Weg ABUS Magtec.1500 (A-121): wie BKS PZ 88 nur mit freigegebenen Preisen; ohne Daten keiner. Ziel ist die
+ * Systemseite mit Einzelschließung und gleichschließender Gruppe.
+ */
+export function magtecWeg(magtec?: Pick<AbusMagtecDaten, 'preiseBestaetigt'>): { href: string; label: string } | null {
+  return magtec && preiseBestaetigt(magtec) ? { href: MAGTEC_PFAD, label: 'ABUS Magtec.1500' } : null;
+}
+
+/** Aufzählung im Satz: „a, b und c“ bzw. „a, b oder c“. */
+function aufzaehlung(teile: string[], wort: 'und' | 'oder'): string {
+  return teile.length < 2 ? (teile[0] ?? '') : `${teile.slice(0, -1).join(', ')} ${wort} ${teile[teile.length - 1]}`;
+}
+
 /** Position eines Zylindersystems ohne Daten (etwa ohne Preisraster): nicht bestellbar. */
 const SYSTEM_FEHLT = 'Die Angaben zu diesem System sind gerade nicht verfügbar.';
 
@@ -165,7 +179,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
   // Der Warenkorb liegt im Browser. Vor dem Hydrieren wird bewusst nichts
   // angezeigt, damit Server- und Browserausgabe übereinstimmen.
   const geladen = useHydrated();
-  const bks = bksWeg(pz88);
+  // Weitere Wege mit freigegebenen Preisen (A-119, A-121): BKS PZ 88 und ABUS Magtec.1500.
+  const systemWege = [bksWeg(pz88), magtecWeg(magtec)].filter((weg): weg is { href: string; label: string } => weg !== null);
 
   const positionen = useMemo<Position[]>(
     () =>
@@ -269,21 +284,22 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           <div className="min-w-0 flex-1">
             <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
             <p className="mt-2 text-small text-foreground-muted">
-              Hier sammeln Sie, was Sie direkt bestellen möchten. Gleichschließende Zylinder
-              {bks ? ' und BKS PZ 88' : ''} stellen Sie selbst zusammen. Bei Schlüsseln nach Code sehen
-              Sie auf der Seite, was Sie direkt bestellen und was Sie anfragen können.
+              Hier sammeln Sie, was Sie direkt bestellen möchten.{' '}
+              {aufzaehlung(['Gleichschließende Zylinder', ...systemWege.map((weg) => weg.label)], 'und')} stellen Sie
+              selbst zusammen. Bei Schlüsseln nach Code sehen Sie auf der Seite, was Sie direkt bestellen und was Sie
+              anfragen können.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/schluessel-nach-code">Schlüssel nach Code</ButtonLink>
               <ButtonLink href="/gleichschliessende-zylinder" variant="outline">
                 Gleichschließende Zylinder
               </ButtonLink>
-              {/* A-119 (V-02): der Weg mit freigegebenen Preisen, nur solange sie freigegeben sind */}
-              {bks && (
-                <ButtonLink href={bks.href} variant="outline" prefetch={false}>
-                  {bks.label}
+              {/* A-119 (V-02), A-121: Wege mit freigegebenen Preisen, nur solange sie freigegeben sind */}
+              {systemWege.map((weg) => (
+                <ButtonLink key={weg.href} href={weg.href} variant="outline" prefetch={false}>
+                  {weg.label}
                 </ButtonLink>
-              )}
+              ))}
             </div>
           </div>
         </CardBody>
@@ -609,21 +625,21 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           >
             Schlüssel nach Code
           </Link>
-          {bks ? ', ' : ' oder '}
+          {systemWege.length > 0 ? ', ' : ' oder '}
           <Link
             href="/gleichschliessende-zylinder/konfigurator"
             className="font-semibold text-accent hover:underline"
           >
             Zylinder-Konfigurator
           </Link>
-          {bks && (
-            <>
-              {' oder '}
-              <Link href={bks.href} prefetch={false} className="font-semibold text-accent hover:underline">
-                {bks.label}
+          {systemWege.map((weg, index) => (
+            <Fragment key={weg.href}>
+              {index === systemWege.length - 1 ? ' oder ' : ', '}
+              <Link href={weg.href} prefetch={false} className="font-semibold text-accent hover:underline">
+                {weg.label}
               </Link>
-            </>
-          )}
+            </Fragment>
+          ))}
           .
         </p>
       </div>

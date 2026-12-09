@@ -13,6 +13,9 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
+/** Seit A-121 sind die Magtec-Preise in den Daten freigegeben; der gesperrte Zustand nur im Test. */
+const zustand = vi.hoisted(() => ({ magtecGesperrt: false }));
+
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
   return {
@@ -25,7 +28,7 @@ vi.mock('@/lib/data', async () => {
     getHersteller: async () => defaults.hersteller(),
     // Ab-Preis an den BKS-Wegen (A-118) aus der Preisliste der Vorgaben.
     getBksPz88: async () => defaults.bksPz88(),
-    getAbusMagtec: async () => defaults.abusMagtec(),
+    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), ...(zustand.magtecGesperrt ? { preiseBestaetigt: false } : {}) }),
     getTutorialsFuer: async () => [],
     // Abschlussband am Seitenende (Fusionslauf, Dokument 09): Erreichbarkeit aus den Einstellungen.
     getSettings: async () => defaults.settings(),
@@ -49,11 +52,24 @@ describe('Rubrikseite Gleichschließende Zylinder: Abschnitt BKS PZ 88', () => {
   });
 
   it('nennt bei ABUS Magtec ohne bestätigte Preise den Hinweis wie im Shop (A-120, R9)', async () => {
+    zustand.magtecGesperrt = true;
+    try {
+      const html = renderToStaticMarkup(await Seite());
+      const magtec = html.indexOf('id="abus-magtec"');
+      expect(magtec).toBeGreaterThan(-1);
+      const hinweis = html.indexOf('Preise in Abstimmung, Bestellung bald möglich.', magtec);
+      expect(hinweis).toBeGreaterThan(magtec);
+      expect(hinweis).toBeLessThan(html.indexOf('href="/abus-magtec/einzelschliessung"', magtec));
+    } finally {
+      zustand.magtecGesperrt = false;
+    }
+  });
+
+  it('mit freigegebenen Magtec-Preisen (A-121) entfällt der Hinweis, die Wege bleiben', async () => {
     const html = renderToStaticMarkup(await Seite());
     const magtec = html.indexOf('id="abus-magtec"');
     expect(magtec).toBeGreaterThan(-1);
-    const hinweis = html.indexOf('Preise in Abstimmung, Bestellung bald möglich.', magtec);
-    expect(hinweis).toBeGreaterThan(magtec);
-    expect(hinweis).toBeLessThan(html.indexOf('href="/abus-magtec/einzelschliessung"', magtec));
+    expect(html.indexOf('Preise in Abstimmung', magtec)).toBe(-1);
+    expect(html.indexOf('href="/abus-magtec/einzelschliessung"', magtec)).toBeGreaterThan(magtec);
   });
 });

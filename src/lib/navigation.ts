@@ -424,7 +424,12 @@ export interface MenueKaufwege {
   bks: boolean;
   /** Schließplan mit Preis in den Warenkorb (bestellbare Bauform, keine Hersteller im Katalog). */
   schliessplan: boolean;
+  /** ABUS Magtec.1500 mit freigegebenen Preisen (A-121); fehlt die Angabe, steht es nicht im Menü. */
+  magtec?: boolean;
 }
+
+/** Systemseite ABUS Magtec.1500 mit Einzelschließung und gleichschließender Gruppe. */
+export const ABUS_MAGTEC_HREF = '/abus-magtec';
 
 /** Systemseite BKS PZ 88 mit Einzel- und Sperrschließung. */
 export const BKS_PZ88_HREF = '/bks-pz-88';
@@ -436,6 +441,7 @@ export function kaufSpalte(kauf: MenueKaufwege | undefined): NavColumn | null {
   if (!kauf) return null;
   const links: NavLink[] = [
     ...(kauf.bks ? [{ href: BKS_PZ88_HREF, label: 'BKS PZ 88', description: 'Einzel- oder Sperrschließung' }] : []),
+    ...(kauf.magtec ? [{ href: ABUS_MAGTEC_HREF, label: 'ABUS Magtec.1500', description: 'Einzeln oder gleichschließend' }] : []),
     ...(kauf.schliessplan ? [{ href: SCHLIESSPLAN_HREF, label: 'Schließplan selbst anlegen', description: 'Türen und Schlüssel anlegen' }] : []),
   ];
   return links.length > 0 ? { title: 'Direkt bestellen', links } : null;

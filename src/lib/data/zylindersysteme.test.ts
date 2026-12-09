@@ -62,9 +62,9 @@ describe('Startwert des Globals = Inhalt der JSON-Dateien', () => {
     expect(start.bksPz88).not.toHaveProperty('nachbestellungSchluessel');
   });
 
-  it('ABUS Magtec.1500: mit Schalter „Preise bestätigt“ (aus) und Einzelschlüssel bei Nachbestellung', () => {
+  it('ABUS Magtec.1500: mit Schalter „Preise bestätigt“ (an, A-121) und Einzelschlüssel bei Nachbestellung', () => {
     expect(start.abusMagtec).toMatchObject({
-      preiseBestaetigt: false,
+      preiseBestaetigt: true,
       preisstand: '2026-11-28',
       doppelzylinder: 49.9,
       knaufzylinder: 54.9,
@@ -149,8 +149,8 @@ describe('Änderungen im Global', () => {
   });
 
   it('Magtec: der Schalter „Preise bestätigt“ und der Nachbestellpreis kommen aus dem Global', () => {
-    const neu = abusMagtecAusGlobal({ abusMagtec: geaendert(start.abusMagtec, { preiseBestaetigt: true, nachbestellungSchluessel: 31.5 }) });
-    expect(neu.preiseBestaetigt).toBe(true);
+    const neu = abusMagtecAusGlobal({ abusMagtec: geaendert(start.abusMagtec, { preiseBestaetigt: false, nachbestellungSchluessel: 31.5 }) });
+    expect(neu.preiseBestaetigt).toBe(false);
     expect(neu.nachbestellungSchluesselCents).toBe(3150);
     expect(neu.regeln).toEqual(magtec.regeln);
   });

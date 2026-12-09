@@ -23,6 +23,8 @@ const daten = vi.hoisted(() => ({
   ohneZylinder: false,
   // Ein erfundener Hersteller im Zylinderkatalog: Der Schließplan wird dann ein Angebot (A-119).
   mitHersteller: false,
+  // Seit A-121 sind die Magtec-Preise in den Daten freigegeben; der gesperrte Zustand nur im Test.
+  magtecGesperrt: false,
 }));
 
 vi.mock('next/navigation', () => ({
@@ -55,7 +57,7 @@ vi.mock('@/lib/data', async () => {
     getRubrik: async (id: string) => d.rubriken().find((r) => r.id === id) ?? null,
     getSettings: async () => d.settings(),
     getBksPz88: async () => d.bksPz88(),
-    getAbusMagtec: async () => d.abusMagtec(),
+    getAbusMagtec: async () => ({ ...d.abusMagtec(), ...(daten.magtecGesperrt ? { preiseBestaetigt: false } : {}) }),
     // Fotos der Zylinderkarten (A-120): ohne Eintrag die Symbolbilder.
     getBildstellen: async () => ({}),
   };
@@ -95,6 +97,7 @@ beforeEach(() => {
   daten.codes = [];
   daten.ohneZylinder = false;
   daten.mitHersteller = false;
+  daten.magtecGesperrt = false;
 });
 
 describe('Shop „Direkt bestellen“ (A-110)', () => {
@@ -182,8 +185,19 @@ describe('Shop „Direkt bestellen“ (A-110)', () => {
     expect(abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"')).toContain('grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-6');
   });
 
+  it('BKS PZ 88 und ABUS Magtec (A-121) zeigen den Ab-Preis mit Pflichtzusatz, ohne Satz zur Abstimmung', async () => {
+    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
+    const html = renderToStaticMarkup(await Seite());
+    const direkt = abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"');
+    for (const ab of [abPreisJeSystem(defaults.bksPz88()), abPreisJeSystem(defaults.abusMagtec())]) {
+      expect(ab).not.toBeNull();
+      expect(direkt).toContain(formatCents(ab as number));
+    }
+    expect(direkt).not.toContain(PREISE_IN_ABSTIMMUNG);
+  });
+
   it('BKS PZ 88 zeigt den Ab-Preis aus der Preisliste mit Pflichtzusatz; ABUS Magtec ohne Freigabe nur den Satz', async () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(false);
+    daten.magtecGesperrt = true;
     const html = renderToStaticMarkup(await Seite());
     const direkt = abschnitt(html, 'id="direkt-titel"', 'id="anfrage-titel"');
     const bks = abPreisJeSystem(defaults.bksPz88());

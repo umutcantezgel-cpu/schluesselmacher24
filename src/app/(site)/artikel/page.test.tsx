@@ -21,12 +21,12 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { artikel: StandardArticle[]; ohneZylinder: boolean; magtecFrei: boolean } = {
+const zustand: { artikel: StandardArticle[]; ohneZylinder: boolean; magtecGesperrt: boolean } = {
   artikel: [],
   // Verbirgt die Konfigurator-Kategorie „Gleichschließende Zylinder“: dann keine Zylinderkarten (wie im Shop).
   ohneZylinder: false,
   // Erfundene Freigabe der Magtec-Preise, nur im Test (G9: die Daten bleiben unverändert).
-  magtecFrei: false,
+  magtecGesperrt: false,
 };
 
 vi.mock('@/lib/data', () => ({
@@ -43,7 +43,8 @@ vi.mock('@/lib/data', () => ({
   getBksPz88: async () => (await import('@/lib/data/defaults')).defaults.bksPz88(),
   getAbusMagtec: async () => {
     const magtec = (await import('@/lib/data/defaults')).defaults.abusMagtec();
-    return zustand.magtecFrei ? { ...magtec, preiseBestaetigt: true } : magtec;
+    // Seit A-121 sind die Magtec-Preise in den Daten freigegeben; der gesperrte Zustand nur im Test.
+    return zustand.magtecGesperrt ? { ...magtec, preiseBestaetigt: false } : magtec;
   },
   getBildstellen: async () => ({}),
   getKategorien: async () => (await import('@/lib/data/defaults')).defaults.kategorien(),
@@ -97,7 +98,7 @@ describe('Artikelübersicht', () => {
   beforeEach(() => {
     zustand.artikel = [];
     zustand.ohneZylinder = false;
-    zustand.magtecFrei = false;
+    zustand.magtecGesperrt = false;
   });
 
   it('mit einem bestellbaren Artikel: Direktkauf', async () => {
@@ -201,9 +202,10 @@ describe('Artikelübersicht', () => {
     expect(html).toMatch(/href="[^"]*artikel=Schlie%C3%9Ftechnik/);
   });
 
-  it('„Sofort bestellbar“ zeigt jeden bestellbaren Zylinderweg mit Ziel, eigenem Ab-Preis und Pflichtzusatz (A-120)', async () => {
+  it('„Sofort bestellbar“ zeigt jeden bestellbaren Zylinderweg mit Ziel, eigenem Ab-Preis und Pflichtzusatz (A-120, A-121)', async () => {
     const teil = abschnitt(await seite(), 'sofort');
-    const kauf = teil.slice(0, teil.indexOf('data-bald-bestellbar'));
+    expect(teil).not.toContain('data-bald-bestellbar');
+    const kauf = teil;
     for (const titel of [
       PZ88_POSITION.einzel.label,
       PZ88_POSITION.sperr.label,
@@ -211,22 +213,32 @@ describe('Artikelübersicht', () => {
       'Gleichschließende Zylinder',
       'Gleichschließende Zylinder mit Gefahrenfunktion',
       'Schließplan selbst anlegen',
+      MAGTEC_POSITION.einzel.label,
+      MAGTEC_POSITION.sperr.label,
     ]) {
       expect(kauf, titel).toContain(`>${titel}</a>`);
     }
-    for (const ziel of [PZ88_POSITION.einzel.konfigurator, PZ88_POSITION.sperr.konfigurator, GZ_KONFIGURATOR_PFAD, SCHLIESSPLAN_PFAD]) {
+    for (const ziel of [
+      PZ88_POSITION.einzel.konfigurator,
+      PZ88_POSITION.sperr.konfigurator,
+      GZ_KONFIGURATOR_PFAD,
+      SCHLIESSPLAN_PFAD,
+      MAGTEC_POSITION.einzel.konfigurator,
+      MAGTEC_POSITION.sperr.konfigurator,
+    ]) {
       expect(kauf, ziel).toContain(`href="${ziel}"`);
     }
     // Ab-Preise aus der Preisliste und dem Katalog; mit Gefahrenfunktion je ein eigener (R9).
     const preise = [...kauf.matchAll(/ab (\d+,\d{2}) €/g)].map((m) => m[1]);
-    expect(preise).toEqual(['19,90', '19,90', '34,90', '29,00', '51,00']);
+    // ABUS Magtec.1500: Ab-Preis aus den Regeln der Inhaberin (Halbzylinder 39,90 €), je Weg einmal.
+    expect(preise).toEqual(['19,90', '19,90', '34,90', '29,00', '51,00', '39,90', '39,90']);
     expect(kauf.split('Alle Preise inkl.').length - 1).toBe(preise.length);
     // Keine Strukturdaten für die Karten (R8).
     expect(teil).not.toContain('application/ld+json');
   });
 
   it('ABUS Magtec ohne Freigabe: getrennt unter „Bald bestellbar“, ohne Betrag, Weg in den Konfigurator (A-120, G9)', async () => {
-    expect(defaults.abusMagtec().preiseBestaetigt).toBe(false);
+    zustand.magtecGesperrt = true;
     const teil = abschnitt(await seite(), 'sofort');
     const start = teil.indexOf('data-bald-bestellbar');
     expect(start).toBeGreaterThan(-1);
@@ -245,12 +257,12 @@ describe('Artikelübersicht', () => {
     expect(bald).not.toContain('/warenkorb');
   });
 
-  it('ABUS Magtec mit Freigabe: ohne Codeänderung eine Kaufkarte mit Ab-Preis aus den Regeln', async () => {
-    zustand.magtecFrei = true;
+  it('ABUS Magtec mit Freigabe (Daten seit A-121): ohne Codeänderung eine Kaufkarte mit Ab-Preis aus den Regeln', async () => {
+    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
     const teil = abschnitt(await seite(), 'sofort');
     expect(teil).not.toContain('data-bald-bestellbar');
     expect(teil).not.toContain(PREISE_IN_ABSTIMMUNG);
-    const ab = abPreisJeSystem({ ...defaults.abusMagtec(), preiseBestaetigt: true });
+    const ab = abPreisJeSystem(defaults.abusMagtec());
     expect(ab).not.toBeNull();
     const karte = teil.slice(teil.indexOf(`>${MAGTEC_POSITION.einzel.label}</a>`));
     expect(karte.slice(0, karte.indexOf('</article>'))).toContain(`ab ${formatCents(ab!)}`.replace(/\s+/g, ' '));

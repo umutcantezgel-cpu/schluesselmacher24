@@ -30,6 +30,8 @@ import { ladeAbusMagtec } from './laden';
 /* Fachkern ABUS Magtec.1500 (Paket B28-MAGTEC-01): Maße, Schlüsselregel je Zylinder, Prüfung, Angaben, Anfrage. */
 
 const daten = ladeAbusMagtec(roh);
+/** Der gesperrte Zustand vor der Freigabe (A-121 hat den Schalter in den Daten auf true gestellt); der Weg bleibt geprüft. */
+const gesperrt = { ...daten, preiseBestaetigt: false };
 const r = daten.regeln;
 
 const doppel = (teil: Partial<SystemZylinder> = {}): SystemZylinder => ({ uid: 'z1', ausfuehrung: 'doppel-standard', aussenMm: 30, innenMm: 30, menge: 1, ...teil });
@@ -37,10 +39,11 @@ const gruppe = (teil: Partial<SystemGruppe> = {}): SystemGruppe => ({ uid: 'g1',
 const gleich = (...gruppen: SystemGruppe[]): SystemBestellung => ({ weg: 'sperr', gruppen });
 
 describe('Daten', () => {
-  it('Werte des Briefings unverändert, Preise noch nicht freigegeben', () => {
+  it('Werte des Briefings unverändert, Preise freigegeben (A-121)', () => {
     expect(ladeAbusMagtec(roh).regeln).toEqual(roh.regeln);
-    expect(daten.preiseBestaetigt).toBe(false);
-    expect(preiseBestaetigt(daten)).toBe(false);
+    expect(daten.preiseBestaetigt).toBe(true);
+    expect(preiseBestaetigt(daten)).toBe(true);
+    expect(preiseBestaetigt(gesperrt)).toBe(false);
     expect(daten.nachbestellungSchluesselCents).toBe(2990);
     expect(r).toMatchObject({ doppelzylinderCents: 4990, gefahrenfunktionAufpreisCents: 500, knaufzylinderCents: 5490, halbzylinderCents: 3990 });
     expect(r).toMatchObject({ verlaengerungJeStufeUndSeiteCents: 400, schluesselInklusive: 3, schluesselCents: 990, schluesselJe: 'zylinder' });
@@ -173,8 +176,8 @@ describe('Angaben der Position und Wortlaut', () => {
 
   it('Sperre und Hinweis, solange die Preise nicht freigegeben sind', () => {
     expect(PREISE_IN_ABSTIMMUNG).toBe('Preise in Abstimmung, Bestellung bald möglich');
-    expect(preisSperre(daten)).toContain('Die Preise für ABUS Magtec.1500 sind noch in Abstimmung');
-    expect(preisSperre({ ...daten, preiseBestaetigt: true })).toBeNull();
+    expect(preisSperre(gesperrt)).toContain('Die Preise für ABUS Magtec.1500 sind noch in Abstimmung');
+    expect(preisSperre(daten)).toBeNull();
     expect(preisSperre(ladeBksPz88(pz88Roh))).toBeNull();
   });
 
@@ -191,7 +194,7 @@ describe('Anfrage mit der vollständigen Zusammenstellung', () => {
   const bestellung = gleich(gruppe({ name: ' Haus ', schluessel: 8, zylinder: [doppel({ menge: 2, tuer: ' Haustür ' })] }));
 
   it('der Server baut Daten und Zusammenfassung neu, mit Summe laut Preisraster und Hinweis auf die Abstimmung', () => {
-    const vorgang = systemAnfrageVorgang({ bestellung, notiz: '  Bitte bis Ende Januar.  ', consent: true, summeCents: 1, fremd: 'weg' }, daten, MAGTEC_GRUPPEN_SCHLUESSEL_MAX);
+    const vorgang = systemAnfrageVorgang({ bestellung, notiz: '  Bitte bis Ende Januar.  ', consent: true, summeCents: 1, fremd: 'weg' }, gesperrt, MAGTEC_GRUPPEN_SCHLUESSEL_MAX);
     if (!vorgang.ok) throw new Error('Anfrage erwartet');
     expect(vorgang.payload).toMatchObject({
       quelle: SYSTEM_ANFRAGE_QUELLE,

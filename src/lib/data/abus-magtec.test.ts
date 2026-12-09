@@ -30,7 +30,7 @@ describe('Datenschicht ABUS Magtec.1500', () => {
     const { getAbusMagtec } = await import('@/lib/data');
     const daten = await getAbusMagtec();
     expect(daten.regeln).toEqual(roh.regeln);
-    expect(daten.preiseBestaetigt).toBe(false);
+    expect(daten.preiseBestaetigt).toBe(true);
     expect(daten.ausfuehrungen).toHaveLength(4);
     expect(daten.profil.kennungPraefix).toBe('MAGTEC');
     expect(daten).not.toHaveProperty('_quelle');

@@ -1,4 +1,4 @@
-STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG25 (A-120): Shop, alles Bestellbare kaufbar, Artikelliste in einem Schritt · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
+STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG26 (A-121): alle Artikel kaufbar, ABUS Magtec frei, vorhandene Bilder eingebaut · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
 
 # STATUS
 
@@ -256,3 +256,11 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
   - Offen: echter Verkauf erst mit Datenbank, Stripe, Resend (Nutzer); Artikelliste, Codelinien-Export, ABUS- und GZ-Preise (Inhaber)
   - Livegang 25 (cf599b15) live und öffentlich geprüft: Kartenzahlen wie lokal, alle Kaufziele 200, keine Fehler
   - Nächster Schritt: Artikelliste des Inhabers übernehmen, sobald sie kommt; ABUS-Preise nach Freigabe
+- 2026-12-09 08:20 · Sitzung lucid-maxwell · Alle Artikel kaufbar: ABUS Magtec.1500 freigegeben, Vorführartikel bleiben weg, vorhandene Bilder eingebaut (A-121), Livegang 26
+  - Fertig:
+    - Erhebung aller früheren Artikel: Vorführdaten (52 Codelinien, 8 Beispielartikel) bleiben weg (FA-SOFORT-04, R4); echte Preise nur für Zylinderwege und Magtec
+    - ABUS Magtec.1500 Einzelschließung und gleichschließend über Warenkorb und Kasse; /artikel, /shop, Start, Menü, Warenkorb, Systemseiten
+    - Bilder H02, H03, B02, L19 eingebaut; zweite Sichtung der 209 Rohbilder ohne geeignetes Bild
+    - Prüfung: tsc, ESLint, Unit 7299, DB 234, Build; Browser 390 und 1440 px auf 15 Seiten ohne Befund; Magtec bis in den Warenkorb
+  - Offen: Gegenprüfung Magtec durch die Inhaberin (MA-75); Testzahlungen mit Vorschau-Datenbank und Stripe-Testmodus (Nutzer); Runde-5-Bilder erzeugen
+  - Nächster Schritt: Fast-Forward auf main (Livegang 26), öffentlich prüfen

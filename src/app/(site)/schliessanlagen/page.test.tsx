@@ -16,7 +16,7 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { texte: Erklaertexte | null; fotos: Bildstellenfotos; magtecFrei: boolean } = { texte: null, fotos: {}, magtecFrei: false };
+const zustand: { texte: Erklaertexte | null; fotos: Bildstellenfotos; magtecGesperrt: boolean } = { texte: null, fotos: {}, magtecGesperrt: false };
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
@@ -32,7 +32,8 @@ vi.mock('@/lib/data', async () => {
     getShopKategorien: async () => (await import('@/lib/data/shop')).sichtbareKategorien(defaults.kategorien()),
     getBksPz88: async () => defaults.bksPz88(),
     // Gleichschließende Gruppe von ABUS Magtec (A-120); die Freigabe der Preise schaltet nur der Test um (G9).
-    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), ...(zustand.magtecFrei ? { preiseBestaetigt: true } : {}) }),
+    // Seit A-121 sind die Magtec-Preise in den Daten freigegeben; der gesperrte Zustand nur im Test.
+    getAbusMagtec: async () => ({ ...defaults.abusMagtec(), ...(zustand.magtecGesperrt ? { preiseBestaetigt: false } : {}) }),
     getCollection: async (name: string) => (name === 'cylinderCatalog' ? defaults.cylinderCatalog() : []),
   };
 });
@@ -48,7 +49,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, 
 beforeEach(() => {
   zustand.texte = null;
   zustand.fotos = {};
-  zustand.magtecFrei = false;
+  zustand.magtecGesperrt = false;
 });
 
 describe('/schliessanlagen: Erklärtexte aus der Datenschicht', () => {
@@ -118,6 +119,7 @@ describe('/schliessanlagen: Direkt bestellen mit ABUS Magtec (A-120)', () => {
   };
 
   it('die gleichschließende Gruppe von ABUS Magtec steht ohne Freigabe unter „Bald bestellbar“, ohne Betrag', async () => {
+    zustand.magtecGesperrt = true;
     const teil = kaufen(renderToStaticMarkup(await Seite()));
     const start = teil.indexOf('data-bald-bestellbar');
     expect(start).toBeGreaterThan(-1);
@@ -132,8 +134,8 @@ describe('/schliessanlagen: Direkt bestellen mit ABUS Magtec (A-120)', () => {
     expect(teil.slice(0, start)).toContain('BKS PZ 88 Sperrschließung');
   });
 
-  it('mit Freigabe der Inhaberin wird daraus eine Kaufkarte mit Ab-Preis und Pflichtzusatz', async () => {
-    zustand.magtecFrei = true;
+  it('mit Freigabe (Daten seit A-121) wird daraus eine Kaufkarte mit Ab-Preis und Pflichtzusatz', async () => {
+    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
     const teil = kaufen(renderToStaticMarkup(await Seite()));
     expect(teil).not.toContain('data-bald-bestellbar');
     const karte = teil.slice(teil.indexOf('ABUS Magtec.1500 gleichschließend'));

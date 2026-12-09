@@ -177,7 +177,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
    - **Versand**: Lieferzeiten je Versandart eintragen.
    - **Anbindungen**: Zahlung, E-Mail und Dateiablage müssen „eingerichtet“ zeigen. **Testmail an mich** senden.
    - **Termine › Anzahlung**: 49,90 € (Vorgabe des Inhabers vom 28.11.2026). Der Seed übernimmt sie nur in eine leere Datenbank; steht hier ein anderer Wert, von Hand setzen.
-   - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste des Inhabers vergleichen; den Haken „Preise bestätigt (bestellbar)“ bei Magtec erst nach seiner Freigabe setzen.
+   - **Shop → Zylindersysteme (PZ 88, Magtec)**: Preise mit der Preisliste des Inhabers vergleichen. Der Haken „Preise bestätigt (bestellbar)“ bei Magtec steht seit A-121 (Anweisung des Nutzers vom 09.12.2026); stimmt der Abgleich des Inhabers nicht (MA-75), den Haken entfernen, dann endet Magtec wieder als kostenlose Anfrage.
 
    Wichtig: Änderungen an `content/settings.json` wirken nach dem ersten Build nicht mehr, ab dann nur noch im Backend pflegen.
 4. Durchklicken mit der Stripe-Testkarte `4242 4242 4242 4242` (beliebiges Datum in der Zukunft, beliebige Prüfziffer):
@@ -188,7 +188,7 @@ Das Projekt `schluesselmacher24` ist bereits mit dem GitHub-Repo verbunden (Team
      4. Denselben Link noch einmal öffnen: Er zeigt „Ihr Termin ist gebucht“, eine zweite Buchung ist nicht möglich.
    - **Termin abbrechen**: Auf der Stripe-Seite zurück. Die Bestellseite zeigt „abgebrochen“ mit „Erneut bezahlen“. Nach 30 Minuten ist der Termin wieder frei; „Neu buchen“ führt zurück auf den Link der Freigabe.
    - **Shop mit Varianten**: Unter Shop → Artikel einen Testartikel mit zwei Merkmalen und Varianten anlegen und veröffentlichen, auf der Artikelseite eine Variante wählen, bestellen, bezahlen. Der Vorgang nennt die Variante (z. B. „DIN rechts, 55 mm“). Danach den Testartikel in den Papierkorb.
-   - **BKS PZ 88**: Einzel- und Sperrschließung je einmal bis zur Zahlung. **ABUS Magtec**: endet als kostenlose Anfrage, solange unter Shop → Zylindersysteme der Haken „Preise bestätigt (bestellbar)“ fehlt.
+   - **BKS PZ 88**: Einzel- und Sperrschließung je einmal bis zur Zahlung. **ABUS Magtec**: Einzelschließung und gleichschließende Gruppe je einmal bis zur Zahlung (bestellbar seit A-121); ohne den Haken „Preise bestätigt (bestellbar)“ unter Shop → Zylindersysteme endet Magtec als kostenlose Anfrage.
    - **Projektanfragen**: `/schliessanlagen/konfigurator` und `/elektronische-zutrittsloesungen/konfigurator` je einmal mit Testdaten absenden; Vorgang, PDF und Mails enthalten alle Angaben.
    - **Schlüssel nach Code bestellen**: Warenkorb → Kasse → Stripe → bezahlt.
    - **Foto hochladen** (Schlüssel nach Vorlage): Die Datei liegt danach in Supabase unter `sm24-dateien/kundendateien/`.

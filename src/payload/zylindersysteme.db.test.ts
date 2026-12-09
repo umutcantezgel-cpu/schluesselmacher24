@@ -101,7 +101,8 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
     expect(ohneVerwaltung(original)).toEqual(JSON.parse(JSON.stringify(START)));
     expect(await adapter.read('bksPz88')).toEqual(defaults.bksPz88());
     expect(await adapter.read('abusMagtec')).toEqual(defaults.abusMagtec());
-    expect((await getAbusMagtec()).preiseBestaetigt).toBe(false);
+    // Seit A-121 steht der Haken im Bestand (content/abus-magtec.json); der Seed übernimmt ihn unverändert.
+    expect((await getAbusMagtec()).preiseBestaetigt).toBe(true);
   });
 
   it('ohne Anmeldung nicht lesbar, die Seite liest trotzdem; speichern darf nur die Inhaberin', async () => {
@@ -176,10 +177,11 @@ describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
   });
 
   it('ein erneuter Seed überschreibt die im Admin gepflegten Werte nicht', async () => {
-    await speichern({ abusMagtec: { preiseBestaetigt: true, halbzylinder: 41.9 } });
+    // Gegen den Bestand gesetzt (dort seit A-121 true): Der Seed darf den Admin-Wert nicht zurückdrehen.
+    await speichern({ abusMagtec: { preiseBestaetigt: false, halbzylinder: 41.9 } });
     await inhalteUebernehmen(payload, { ortsstamm: 'aus' });
     const nachSeed = await lesen();
-    expect(nachSeed.abusMagtec.preiseBestaetigt).toBe(true);
+    expect(nachSeed.abusMagtec.preiseBestaetigt).toBe(false);
     expect(nachSeed.abusMagtec.halbzylinder).toBe(41.9);
     expect(nachSeed.bksPz88.knaufzylinder).toBe(46.9);
     expect((await getAbusMagtec()).regeln.halbzylinderCents).toBe(4190);

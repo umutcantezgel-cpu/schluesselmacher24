@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-08 20:44 MEZ
+Zeit: 2026-12-09 08:22 MEZ
 Sitzung: lucid-maxwell (Branch claude/lucid-maxwell-yjlzn0), Nachfolge von 5e517e4d nach UEBERGABE.md
-Zustand: Shop: alles Bestellbare sichtbar und kaufbar, Artikelliste des Inhabers in einem Schritt (A-120); Livegang 25 per Fast-Forward nach der dauerhaften Anweisung des Nutzers („bitte immer alles live stellen“).
-Stand Livegang: Livegang 25 (cf599b15) live und öffentlich geprüft.
-Etappe und Welle: LG25. Keine laufenden Pakete, keine Weckrufe, kein Wachhund.
-Letzter grüner Commit: A-120 dieser Sitzung (tsc, ESLint, Unit 7291, DB 234, Build)
+Zustand: Alle Artikel kaufbar: ABUS Magtec.1500 freigegeben, Vorführartikel bleiben weg, vorhandene Bilder eingebaut (A-121); Livegang 26 per Fast-Forward nach der dauerhaften Anweisung des Nutzers („bitte immer alles live stellen“).
+Stand Livegang: Livegang 26 wird gerade per Fast-Forward auf main gestellt.
+Etappe und Welle: LG26. Keine laufenden Pakete, keine Weckrufe, kein Wachhund.
+Letzter grüner Commit: A-121 dieser Sitzung (tsc, ESLint, Unit 7299, DB 234, Build)
 ARBEITSBRANCH: claude/lucid-maxwell-yjlzn0 (die Prompts der Runde 4 liegen weiter auf claude/charming-heisenberg-q4ocfc; nicht löschen)

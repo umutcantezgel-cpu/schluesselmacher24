@@ -7,7 +7,8 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
  * Seiten ABUS Magtec.1500 (Paket B28-MAGTEC-01): Übersicht und beide Wege, gerendert wie auf dem Server. Preise
  * stehen nur so, wie die Formel sie aus den Daten rechnet; Abgrenzung zu elektronischen Systemen, Messhilfe,
  * Preistabellen und Beispiele. Solange `preiseBestaetigt` false ist, steht überall „Preise in Abstimmung,
- * Bestellung bald möglich“; mit true verschwindet der Hinweis (Freigabe als Datenwechsel).
+ * Bestellung bald möglich“; mit true verschwindet der Hinweis (Freigabe als Datenwechsel). Seit A-121 stehen die
+ * Daten auf true; der gesperrte Zustand wird in den Tests ausdrücklich erzeugt.
  */
 
 vi.mock('next/navigation', () => ({
@@ -99,6 +100,7 @@ describe('Übersicht /abus-magtec', () => {
   });
 
   it('Preise in Abstimmung: Hinweis sichtbar, Wege führen in die kostenlose Anfrage', async () => {
+    zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: false };
     const t = await text(Uebersicht);
     expect(t).toContain(PREISE_IN_ABSTIMMUNG);
     expect(t).toContain('als kostenlose Anfrage');
@@ -106,8 +108,8 @@ describe('Übersicht /abus-magtec', () => {
     expect(t).toContain('Geführte Anfrage');
   });
 
-  it('mit freigegebenen Preisen verschwindet der Hinweis', async () => {
-    zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: true };
+  it('mit freigegebenen Preisen (Daten seit A-121) verschwindet der Hinweis', async () => {
+    expect(zustand.daten?.preiseBestaetigt).toBe(true);
     const t = await text(Uebersicht);
     expect(t).not.toContain(PREISE_IN_ABSTIMMUNG);
     expect(t).not.toContain('Warum kann ich noch nicht direkt bestellen?');
@@ -129,6 +131,7 @@ describe('Übersicht /abus-magtec', () => {
 
 describe('Wege', () => {
   it('Einzelschließung: Bauformen, Funktionen, Maße 30 bis 70 mm, drei Schlüssel je Zylinder, Preis mit Hinweis', async () => {
+    zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: false };
     const t = await text(Einzel);
     for (const teil of ['Bauform', 'Doppelzylinder', 'Knaufzylinder', 'Halbzylinder', 'Funktion', 'Not- und Gefahrenfunktion heißt', 'Außenmaß A', 'Innenmaß B']) {
       expect(t).toContain(teil);
@@ -144,6 +147,7 @@ describe('Wege', () => {
   });
 
   it('gleichschließend: Gruppe mit Name, Schlüssel je Zylinder der Gruppe, Live-Preis', async () => {
+    zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: false };
     const t = await text(Gleich);
     expect(t).toContain('Schließgruppe 1');
     expect(t).toContain('Name der Gruppe (freiwillig)');
@@ -156,8 +160,8 @@ describe('Wege', () => {
     expect((await gleichMetadaten()).alternates?.canonical).toBe('/abus-magtec/gleichschliessend');
   });
 
-  it('mit freigegebenen Preisen wie BKS PZ 88: Versand im Warenkorb, kein Hinweis auf die Abstimmung', async () => {
-    zustand.daten = { ...defaults.abusMagtec(), preiseBestaetigt: true };
+  it('mit freigegebenen Preisen (Daten seit A-121) wie BKS PZ 88: Versand im Warenkorb, kein Hinweis auf die Abstimmung', async () => {
+    expect(zustand.daten?.preiseBestaetigt).toBe(true);
     for (const seite of [Einzel, Gleich]) {
       const t = await text(seite);
       expect(t).toContain('Die Versandart wählen Sie im Warenkorb.');

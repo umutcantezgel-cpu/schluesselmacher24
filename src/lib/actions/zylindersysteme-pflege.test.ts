@@ -160,6 +160,9 @@ describe('Kasse nach einer Änderung im Global Zylindersysteme', () => {
   });
 
   it('ABUS Magtec: erst mit dem Schalter „Preise bestätigt“ bestellbar, dann mit den Preisen aus dem Global', async () => {
+    // Startwert seit A-121: freigegeben. Der Schalter in der Pflege sperrt und gibt wieder frei.
+    expect((stand.doc.abusMagtec as SystemPflege).preiseBestaetigt).toBe(true);
+    aendern('abusMagtec', { preiseBestaetigt: false });
     const summe = preisAufstellung(abusMagtecAusGlobal(stand.doc), GLEICH).summeCents;
     expect(summe).toBe(2 * 4990);
     const gesperrt = await bestellen(magtec(GLEICH), summe + versand.priceCents);

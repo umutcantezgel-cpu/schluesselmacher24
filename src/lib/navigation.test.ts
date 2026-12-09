@@ -7,6 +7,7 @@ import path from 'node:path';
 
 import {
   aktiverEintrag,
+  ABUS_MAGTEC_HREF,
   BKS_PZ88_HREF,
   FOOTER_CONTENT,
   gruppeAktiv,
@@ -298,6 +299,10 @@ describe('Kaufwege im Menü (A-119)', () => {
     expect(kaufSpalte({ bks: true, schliessplan: true })?.links.map((l) => l.href)).toEqual([BKS_PZ88_HREF, SCHLIESSPLAN_HREF]);
     expect(kaufSpalte({ bks: false, schliessplan: true })?.links.map((l) => l.label)).toEqual(['Schließplan selbst anlegen']);
     expect(kaufSpalte({ bks: true, schliessplan: false })?.links.map((l) => l.label)).toEqual(['BKS PZ 88']);
+    // A-121: ABUS Magtec.1500 nach BKS PZ 88, nur wenn gemeldet.
+    expect(kaufSpalte({ bks: true, schliessplan: true, magtec: true })?.links.map((l) => l.href)).toEqual([BKS_PZ88_HREF, ABUS_MAGTEC_HREF, SCHLIESSPLAN_HREF]);
+    expect(kaufSpalte({ bks: false, schliessplan: false, magtec: true })?.links.map((l) => l.label)).toEqual(['ABUS Magtec.1500']);
+    expect(kaufSpalte({ bks: false, schliessplan: false, magtec: false })).toBeNull();
   });
 
   it('ohne Angabe bleibt das Menü wie bisher', () => {
@@ -318,7 +323,7 @@ describe('Kaufwege im Menü (A-119)', () => {
   });
 
   it('hält mit Kaufwegen die Grenze von zwei Spalten mit je vier Verweisen und doppelt keinen Verweis der Gruppe', () => {
-    for (const gruppe of navigationsGruppen(rubriken, { bks: true, schliessplan: true })) {
+    for (const gruppe of navigationsGruppen(rubriken, { bks: true, schliessplan: true, magtec: true })) {
       expect(gruppe.spalten.length, gruppe.label).toBeLessThanOrEqual(MENUE_GRENZE.spalten);
       for (const spalte of gruppe.spalten) expect(spalte.links.length, gruppe.label).toBeLessThanOrEqual(MENUE_GRENZE.verweiseJeSpalte);
       const hrefs = gruppe.spalten.flatMap((s) => s.links.map((l) => l.href));
@@ -332,7 +337,7 @@ describe('Kaufwege im Menü (A-119)', () => {
   });
 
   it('schreibt die Texte der Kaufwege ohne Gedankenstriche (G-48)', () => {
-    const texte = kaufSpalte({ bks: true, schliessplan: true })!.links.map((l) => `${l.label} ${l.description ?? ''}`);
+    const texte = kaufSpalte({ bks: true, schliessplan: true, magtec: true })!.links.map((l) => `${l.label} ${l.description ?? ''}`);
     expect(texte.filter((t) => /[–—]/.test(t))).toEqual([]);
   });
 });

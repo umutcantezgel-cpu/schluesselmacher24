@@ -31,7 +31,14 @@ import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-aufb
 import { standort } from '@/lib/rechtliches/firma';
 import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { PasstDazu } from '@/components/seo/passt-dazu';
+import { bildAusRegister } from '@/bilder/register';
 import { AUTOSCHLUESSEL_FAQ } from './faq';
+
+/**
+ * Kopfbild der Themenwelt: DE-H1, sobald es eingelesen ist. Bis dahin das freigegebene Kopfbild H02 aus der
+ * Hero-Familie (Schlüsselfräse mit Autoschlüssel, Negativraum links), statt der leeren dunklen Fläche (A-121).
+ */
+const KOPF_BILD = bildAusRegister('DE-H1') ? 'DE-H1' : 'H02';
 
 /*
  * Themenwelt Autoschlüssel (Fusionslauf T2, Musterseite; Dokument 09, Abschnitt 3.1): dunkler Kopf mit
@@ -320,7 +327,7 @@ export default async function AutoschluesselHubPage() {
       {/* Dunkler Kopf mit Negativraum wie der Hero der Startseite (Fusionslauf T2) */}
       <PageHeader
         art="themenwelt"
-        bild={{ bildId: 'DE-H1' }}
+        bild={{ bildId: KOPF_BILD }}
         bildAuftritt="iris"
         rubrik={rubrik}
         eyebrow="Themenwelt Autoschlüssel"
