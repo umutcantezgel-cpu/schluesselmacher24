@@ -14,7 +14,11 @@ const FUELLWOERTER = new Set(
     'mein meine mir mich sie ihnen ihr ihre ist sind war bin bist hat haben habe kann koennen muss muessen soll wird werden ' +
     'wie was wer wo wann warum welche welcher welches wieviel viel viele gibt geht mit von vom zu zum zur fuer im in an am auf ' +
     'aus bei nach ueber unter um so noch nur schon mal bitte danke hallo gern gerne man sich dass ob wenn dann denn da hier ' +
-    'diese dieser dieses jetzt etwas alles'
+    'diese dieser dieses jetzt etwas alles ' +
+    // Fragegerüst: „Was bedeutet …“, „Was heißt …“, „beim Zylinder“ sagen nichts über das Thema, wären aber
+    // seltene Wörter mit hohem Gewicht und würden den Fachbegriff der Frage überstimmen.
+    'beim bedeutet bedeuten bedeutung heisst heissen meint meinen gemeint versteht verstehen verstehe ' +
+    'erklaer erklaere erklaeren erklaert eigentlich genau'
   ).split(' '),
 );
 

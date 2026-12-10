@@ -40,6 +40,7 @@ describe('Suche im Gedächtnis (A-125)', () => {
   it('liefert ohne passendes Wort nichts und höchstens die gewünschte Anzahl', () => {
     const index = indexBauen(KARTEN);
     expect(suchen(index, 'und oder aber')).toEqual([]);
+    expect(suchen(index, 'Was bedeutet das genau?')).toEqual([]);
     expect(suchen(index, 'Quantenphysik')).toEqual([]);
     expect(suchen(index, 'Zylinder Gefahrenfunktion Preise', 2)).toHaveLength(2);
   });

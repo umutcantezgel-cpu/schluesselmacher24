@@ -79,4 +79,14 @@ describe('Gedächtnis des Beraters (A-125)', () => {
     expect(drei.some((id) => /schluessel-nach-code|berechtigungsnachweis/.test(id)), drei.join(', ')).toBe(true);
     expect(erstes('Was kostet der Versand?')).toMatch(/versand/);
   });
+
+  it('Fragewörter überstimmen den Fachbegriff nicht (Livegang 30: „bedeutet“ und „beim“ zogen fremde Karten nach oben)', () => {
+    const index = indexBauen(KARTEN);
+    const erstes = (frage: string) => suchen(index, frage)[0]?.karte.id ?? '';
+    expect(erstes('Was bedeutet Gefahrenfunktion beim Zylinder?')).toMatch(/schliessart-und-gefahrenfunktion/);
+    expect(erstes('Was heißt gleichschließend?')).toMatch(/gleichschliessende-zylinder|schliessart-und-gefahrenfunktion/);
+    expect(erstes('Was bedeutet eigentlich „auf Anfrage“?')).toMatch(/herstellerartikel-auf-anfrage/);
+    expect(erstes('Was bedeutet 31/40?')).toMatch(/pz88-31-40|zylinder-messen/);
+    expect(erstes('Können Sie mir erklären, was eine Schließanlage ist?')).toMatch(/schliessanlagen/);
+  });
 });
