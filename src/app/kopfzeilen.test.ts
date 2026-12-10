@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { pathToRegexp } from 'next/dist/compiled/path-to-regexp';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /*
@@ -120,13 +121,23 @@ describe('Kopfzeilen aus next.config.ts', () => {
     expect(b).not.toMatch(/connect-src [^;]*(https:(;| )|\*(;| ))/);
     for (const teil of ["object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'", 'form-action']) expect(b).toContain(teil);
 
-    // Der Worker bekommt seine Richtlinie aus der Antwort auf sein Einstiegsskript: genau diese Regel, nur dafür.
+    // Der Worker bekommt seine Richtlinie aus der Antwort auf sein Einstiegsskript: genau diese Regeln, nur dafür.
+    // Geprüft mit dem Pfad-Matcher von Next selbst, an den echten Pfaden lokal und auf Vercel (Livegang 29).
     const worker = liste.filter((r) => r.source.includes('turbopack-worker'));
-    expect(worker).toHaveLength(1);
-    expect(csp(worker[0])).toBe(b);
-    const muster = new RegExp(`^${worker[0].source.replace(/^.*:datei\((.*)\)$/, '$1')}$`);
-    expect(muster.test('turbopack-worker-1hrsqshz0gfey.js')).toBe(true);
-    for (const anderes of ['0kf38fa0bn0tb.js', 'turbopack-worker-x.js.map', 'turbopack-worker-../x.js']) expect(muster.test(anderes)).toBe(false);
+    expect(worker).toHaveLength(2);
+    for (const r of worker) expect(csp(r)).toBe(b);
+    const trifft = (pfad: string) => worker.some((r) => pathToRegexp(r.source, [], { strict: true, sensitive: false, delimiter: '/' }).test(pfad));
+    expect(trifft('/_next/static/chunks/turbopack-worker-1hrsqshz0gfey.js')).toBe(true);
+    expect(trifft('/_next/static/immutable/chunks/turbopack-worker-17xj571juv_5b.js')).toBe(true);
+    for (const anderes of [
+      '/_next/static/chunks/0kf38fa0bn0tb.js',
+      '/_next/static/immutable/chunks/38quev3nqrvmd.js',
+      '/_next/static/chunks/turbopack-worker-x.js.map',
+      '/_next/static/chunks/unter/turbopack-worker-x.js',
+      '/ki-berater/turbopack-worker-x.js',
+    ]) {
+      expect(trifft(anderes), anderes).toBe(false);
+    }
   });
 
   /*

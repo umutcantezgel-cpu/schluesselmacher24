@@ -182,7 +182,9 @@ const nextConfig: NextConfig = {
        * startet jeden Worker über diesen Einstieg (einziger Worker der Website: der KI-Berater); er lädt die
        * Modelldateien und übersetzt die WebAssembly-Bibliothek, braucht also dieselbe Richtlinie wie /ki-berater.
        */
+      // Lokal liegen die Skripte unter /_next/static/chunks, auf Vercel unter /_next/static/immutable/chunks.
       { source: '/_next/static/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
+      { source: '/_next/static/immutable/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
       ...suchmaschinenKopfzeilen(),
     ];
   },
