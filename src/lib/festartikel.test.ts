@@ -114,3 +114,26 @@ describe('Festartikel: Prüfung beim Laden', () => {
     expect(zusammen).toHaveLength(FESTARTIKEL.length);
   });
 });
+
+describe('Herstellerartikel auf Anfrage (A-124)', () => {
+  const anfrage = () => FESTARTIKEL.filter((a) => a.availability === 'auf-anfrage');
+  const hersteller = new Set(['bks', 'abus', 'burg-waechter']);
+
+  it('führt Artikel von BKS, ABUS und BURG-WÄCHTER ohne Preis und ohne Varianten', () => {
+    expect(anfrage().length).toBeGreaterThanOrEqual(15);
+    for (const id of hersteller) expect(anfrage().some((a) => a.manufacturerId === id)).toBe(true);
+    for (const a of anfrage()) {
+      expect(hersteller.has(a.manufacturerId ?? '')).toBe(true);
+      expect(a.priceCents).toBe(0);
+      expect(a.varianten ?? []).toEqual([]);
+      expect(a.description).toContain('auf Anfrage');
+    }
+  });
+
+  it('zeigt keine Herstellerbilder und keinen Partner- oder Händleranschein', () => {
+    for (const a of anfrage()) {
+      expect(a.gallery).toEqual([]);
+      expect(JSON.stringify(a)).not.toMatch(/partner|vertragshändler|autorisiert|offizieller händler|https?:\/\//i);
+    }
+  });
+});

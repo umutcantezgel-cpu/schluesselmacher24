@@ -1,5 +1,5 @@
 {
-  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe und Preisliste „Schluesselmacher24_BKS_PZ88_Preise.xlsx“ der Inhaberin, Vorschlag vom 10.12.2026 (Reiter Varianten und Produkttexte). Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts.",
+  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe und Preisliste „Schluesselmacher24_BKS_PZ88_Preise.xlsx“ der Inhaberin, Vorschlag vom 10.12.2026 (Reiter Varianten und Produkttexte). Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts. Herstellerartikel auf Anfrage (BKS, ABUS, BURG-WÄCHTER): Produktart und Merkmale nach Herstellerangaben, Recherche 10.12.2026; ohne Preis, ohne Herstellerbilder.",
   "artikel": [
     {
       "id": "bks-pz88-profilzylinder",
@@ -1150,6 +1150,611 @@
           "priceCents": 5090
         }
       ]
+    },
+    {
+      "id": "bks-janus8000",
+      "slug": "bks-janus8000",
+      "name": "BKS janus8000 Schließzylinder",
+      "description": "Mechanisches Schließsystem von BKS mit Wendeschlüssel und gehärteten Bauteilen, für einzelne Türen und für Schließanlagen. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Wendeschlüssel-Schließsystem"
+        },
+        {
+          "name": "Schlüssel",
+          "value": "Wendeschlüssel"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder mit Wendeschlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Schließzylinder",
+        "Wendeschlüssel"
+      ],
+      "seo": {
+        "title": "BKS janus8000 Schließzylinder",
+        "description": "BKS janus8000: mechanisches Schließsystem mit Wendeschlüssel für Einzeltüren und Schließanlagen. Ausführung und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "bks-helius4000",
+      "slug": "bks-helius4000",
+      "name": "BKS helius4000 Schließzylinder",
+      "description": "Mechanisches Schließsystem von BKS mit Wendeschlüssel und Schutz gegen Schlagpicking. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Wendeschlüssel-Schließsystem"
+        },
+        {
+          "name": "Schlüssel",
+          "value": "Wendeschlüssel"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder mit Wendeschlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Schließzylinder",
+        "Wendeschlüssel"
+      ],
+      "seo": {
+        "title": "BKS helius4000 Schließzylinder",
+        "description": "BKS helius4000: mechanisches Schließsystem mit Wendeschlüssel und Schutz gegen Schlagpicking. Ausführung und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "bks-detect3000",
+      "slug": "bks-detect3000",
+      "name": "BKS detect3000 Schließzylinder",
+      "description": "Mechanisches Schließsystem von BKS, ausgelegt für Schließanlagen mit abgestuften Berechtigungen. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Mechanisches Schließsystem"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder mit Schlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Schließzylinder",
+        "Schließanlage"
+      ],
+      "seo": {
+        "title": "BKS detect3000 Schließzylinder",
+        "description": "BKS detect3000: mechanisches Schließsystem für Schließanlagen mit abgestuften Berechtigungen. Ausführung und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "bks-nuvius",
+      "slug": "bks-nuvius",
+      "name": "BKS nuvius Schließzylinder",
+      "description": "Schließzylinder-Serie von BKS als Doppel-, Halb- oder Knaufzylinder, mit gehärteten Stiften; Bohrschutz ist als Ausführung erhältlich. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Schließzylinder-Serie"
+        },
+        {
+          "name": "Bauformen",
+          "value": "Doppel-, Halb- und Knaufzylinder"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder mit Schlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Schließzylinder"
+      ],
+      "seo": {
+        "title": "BKS nuvius Schließzylinder",
+        "description": "BKS nuvius: Schließzylinder als Doppel-, Halb- oder Knaufzylinder mit gehärteten Stiften, Bohrschutz wählbar. Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "bks-pz66",
+      "slug": "bks-pz66",
+      "name": "BKS PZ 66 Profilzylinder",
+      "description": "Standardzylinder von BKS als Doppel-, Halb- oder Knaufzylinder, mit sechs Stiftzuhaltungen und beidseitigem Bohrschutz. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Profilzylinder"
+        },
+        {
+          "name": "Zuhaltungen",
+          "value": "6 Stiftzuhaltungen"
+        },
+        {
+          "name": "Bauformen",
+          "value": "Doppel-, Halb- und Knaufzylinder"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder mit Schlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Profilzylinder"
+      ],
+      "seo": {
+        "title": "BKS PZ 66 Profilzylinder",
+        "description": "BKS PZ 66: Profilzylinder als Doppel-, Halb- oder Knaufzylinder mit sechs Stiftzuhaltungen und beidseitigem Bohrschutz. Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "abus-ec550",
+      "slug": "abus-ec550",
+      "name": "ABUS EC550 Schließzylinder",
+      "description": "Mechanischer Schließzylinder von ABUS mit Wendeschlüssel, als Ersatz für vorhandene Profilzylinder. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "ABUS",
+      "manufacturerId": "abus",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Mechanischer Schließzylinder"
+        },
+        {
+          "name": "Schlüssel",
+          "value": "Wendeschlüssel"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder mit Wendeschlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "ABUS",
+        "Schließzylinder",
+        "Wendeschlüssel"
+      ],
+      "seo": {
+        "title": "ABUS EC550 Schließzylinder",
+        "description": "ABUS EC550: mechanischer Schließzylinder mit Wendeschlüssel für Haus- und Wohnungstüren. Bauform, Maße und Preis nennen wir auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "abus-ec660",
+      "slug": "abus-ec660",
+      "name": "ABUS EC660 Profilzylinder",
+      "description": "Mechanischer Profil-Doppelzylinder von ABUS mit Sicherungskarte und Anbohrschutz. Nachschlüssel gibt es nur gegen Vorlage der Karte. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "ABUS",
+      "manufacturerId": "abus",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Profil-Doppelzylinder"
+        },
+        {
+          "name": "Sicherungskarte",
+          "value": "ja"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder mit Schlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "ABUS",
+        "Profilzylinder",
+        "Sicherungskarte"
+      ],
+      "seo": {
+        "title": "ABUS EC660 Profilzylinder",
+        "description": "ABUS EC660: Profil-Doppelzylinder mit Sicherungskarte und Anbohrschutz für Haus- und Wohnungstüren. Maße und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "abus-fts96",
+      "slug": "abus-fts96",
+      "name": "ABUS FTS96 Fenster-Zusatzschloss",
+      "description": "Zusatzschloss von ABUS für die Griffseite von Fenstern und Fenstertüren, mit Drehknauf und Schlüssel. Wir beraten, ob es zu Ihrem Fensterprofil passt, und montieren es auf Wunsch. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "ABUS",
+      "manufacturerId": "abus",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Fenster-Zusatzschloss"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zubehoer",
+      "image": {
+        "motif": "Fenster-Zusatzschloss an einem weißen Fensterflügel",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "ABUS",
+        "Fenstersicherung"
+      ],
+      "seo": {
+        "title": "ABUS FTS96 Fenster-Zusatzschloss",
+        "description": "ABUS FTS96: Zusatzschloss für die Griffseite von Fenstern und Fenstertüren, mit Drehknauf und Schlüssel. Montage und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "abus-fts88",
+      "slug": "abus-fts88",
+      "name": "ABUS FTS88 Fenster-Zusatzsicherung",
+      "description": "VdS-anerkannte Zusatzsicherung von ABUS für Fenster und Fenstertüren, abschließbar mit Schlüssel. Wir beraten, ob sie zu Ihrem Fenster passt, und montieren sie auf Wunsch. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "ABUS",
+      "manufacturerId": "abus",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Fenster-Zusatzsicherung"
+        },
+        {
+          "name": "Prüfung",
+          "value": "VdS-anerkannt"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zubehoer",
+      "image": {
+        "motif": "Fenster-Zusatzsicherung an einem weißen Fensterflügel",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "ABUS",
+        "Fenstersicherung",
+        "VdS"
+      ],
+      "seo": {
+        "title": "ABUS FTS88 Fenster-Zusatzsicherung",
+        "description": "ABUS FTS88: VdS-anerkannte, abschließbare Zusatzsicherung für Fenster und Fenstertüren. Beratung, Montage und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "abus-65-vorhangschloss",
+      "slug": "abus-65-vorhangschloss",
+      "name": "ABUS 65 Vorhangschloss aus Messing",
+      "description": "Vorhangschloss von ABUS mit Gehäuse aus Messing und gehärtetem Bügel, in mehreren Breiten. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "ABUS",
+      "manufacturerId": "abus",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Vorhangschloss"
+        },
+        {
+          "name": "Gehäuse",
+          "value": "Messing"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zubehoer",
+      "image": {
+        "motif": "Vorhangschloss aus Messing mit Stahlbügel und zwei Schlüsseln",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "ABUS",
+        "Vorhangschloss",
+        "Messing"
+      ],
+      "seo": {
+        "title": "ABUS 65 Vorhangschloss Messing",
+        "description": "ABUS 65: Vorhangschloss mit Messinggehäuse und gehärtetem Bügel, in mehreren Breiten erhältlich. Ausführung und Preis nennen wir auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "abus-hometec-pro-cfa3100",
+      "slug": "abus-hometec-pro-cfa3100",
+      "name": "ABUS HomeTec Pro CFA3100 Türschlossantrieb",
+      "description": "Elektronischer Antrieb von ABUS, der innen auf einen Profilzylinder gesetzt wird und die Tür per Bluetooth über App oder Code auf- und zuschließt. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "ABUS",
+      "manufacturerId": "abus",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Bluetooth-Türschlossantrieb"
+        },
+        {
+          "name": "Bedienung",
+          "value": "Bluetooth, App oder Code"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zubehoer",
+      "image": {
+        "motif": "Elektronischer Türschlossantrieb innen an einer Wohnungstür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "ABUS",
+        "Smart Home",
+        "Türschlossantrieb"
+      ],
+      "seo": {
+        "title": "ABUS HomeTec Pro Türschlossantrieb",
+        "description": "ABUS HomeTec Pro CFA3100: Türschlossantrieb für Profilzylinder, gesteuert per Bluetooth über App oder Code. Passung und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "abus-keygarage-787",
+      "slug": "abus-keygarage-787",
+      "name": "ABUS KeyGarage 787 Schlüsseltresor",
+      "description": "Schlüsseltresor von ABUS zur Wandmontage mit vierstelligem Zahlencode, etwa für Ersatzschlüssel, Pflegedienste oder Ferienwohnungen. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "ABUS",
+      "manufacturerId": "abus",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Schlüsseltresor zur Wandmontage"
+        },
+        {
+          "name": "Verschluss",
+          "value": "4-stelliger Zahlencode"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zubehoer",
+      "image": {
+        "motif": "Schlüsseltresor mit Zahlenschloss an einer Hauswand",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "ABUS",
+        "Schlüsseltresor"
+      ],
+      "seo": {
+        "title": "ABUS KeyGarage 787 Schlüsseltresor",
+        "description": "ABUS KeyGarage 787: Schlüsseltresor zur Wandmontage mit vierstelligem Zahlencode für Ersatzschlüssel. Ausführung und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "burg-waechter-key-safe-30-sb",
+      "slug": "burg-waechter-key-safe-30-sb",
+      "name": "BURG-WÄCHTER Key Safe 30 SB Schlüsseltresor",
+      "description": "Schlüsseltresor von BURG-WÄCHTER zur Wandmontage mit mechanischem Zahlenschloss, für Ersatzschlüssel an Haus oder Betrieb. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BURG-WÄCHTER",
+      "manufacturerId": "burg-waechter",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Schlüsseltresor zur Wandmontage"
+        },
+        {
+          "name": "Verschluss",
+          "value": "mechanisches Zahlenschloss"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zubehoer",
+      "image": {
+        "motif": "Schlüsseltresor mit Zahlenschloss an einer Hauswand",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BURG-WÄCHTER",
+        "Schlüsseltresor"
+      ],
+      "seo": {
+        "title": "BURG-WÄCHTER Key Safe 30 SB",
+        "description": "BURG-WÄCHTER Key Safe 30 SB: Schlüsseltresor zur Wandmontage mit mechanischem Zahlenschloss für Ersatzschlüssel. Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "burg-waechter-secuentry-home-5000-cyl",
+      "slug": "burg-waechter-secuentry-home-5000-cyl",
+      "name": "BURG-WÄCHTER secuENTRY home 5000 CYL",
+      "description": "Elektronischer Schließzylinder von BURG-WÄCHTER, bedient per Smartphone-App über Bluetooth. Er ersetzt einen vorhandenen Profilzylinder. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BURG-WÄCHTER",
+      "manufacturerId": "burg-waechter",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Elektronischer Schließzylinder"
+        },
+        {
+          "name": "Bedienung",
+          "value": "Smartphone-App über Bluetooth"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Elektronischer Schließzylinder an einer Wohnungstür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BURG-WÄCHTER",
+        "Elektronischer Zylinder",
+        "Smart Home"
+      ],
+      "seo": {
+        "title": "BURG-WÄCHTER secuENTRY 5000 CYL",
+        "description": "BURG-WÄCHTER secuENTRY home 5000 CYL: elektronischer Schließzylinder, bedient per Smartphone-App über Bluetooth. Maße und Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
+    },
+    {
+      "id": "burg-waechter-winsafe-ws-22",
+      "slug": "burg-waechter-winsafe-ws-22",
+      "name": "BURG-WÄCHTER WinSafe WS 22 Fenstersicherung",
+      "description": "Zusatzsicherung von BURG-WÄCHTER für Fenster und Fenstertüren mit Doppelriegel aus Zink-Druckguss. Wir beraten, ob sie zu Ihrem Fenster passt, und montieren sie auf Wunsch. Ausführung, Maße, Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BURG-WÄCHTER",
+      "manufacturerId": "burg-waechter",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Fenster-Zusatzsicherung"
+        },
+        {
+          "name": "Material",
+          "value": "Zink-Druckguss"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zubehoer",
+      "image": {
+        "motif": "Fenster-Zusatzsicherung an einem weißen Fensterflügel",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "BURG-WÄCHTER",
+        "Fenstersicherung"
+      ],
+      "seo": {
+        "title": "BURG-WÄCHTER WinSafe WS 22",
+        "description": "BURG-WÄCHTER WinSafe WS 22: Fenster-Zusatzsicherung mit Doppelriegel aus Zink-Druckguss für Fenster und Fenstertüren. Preis auf Anfrage.",
+        "internalLinks": []
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "schliesstechnik-und-zubehoer"
     }
   ]
 }

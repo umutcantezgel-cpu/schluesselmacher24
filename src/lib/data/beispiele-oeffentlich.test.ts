@@ -106,7 +106,10 @@ describe('Beispiel-Einträge ohne SM24_BEISPIELE', () => {
 
     expect(await codeSeite.generateStaticParams()).toEqual([]);
     expect(await kategorieSeite.generateStaticParams()).toEqual([]);
-    expect(await artikelSeite.generateStaticParams()).toEqual([]);
+    // Vorab erzeugt werden nur Festartikel ohne eigene Seite (A-124), kein Beispielartikel.
+    const festParams = FESTARTIKEL.filter((a) => !Object.hasOwn(EIGENE_ARTIKELSEITEN, a.slug)).map((a) => ({ slug: a.slug }));
+    expect(await artikelSeite.generateStaticParams()).toEqual(festParams);
+    expect(festParams.some((p) => p.slug === artikel.slug)).toBe(false);
 
     const nichtGefunden = { digest: expect.stringContaining('404') };
     await expect(codeSeite.default({ params: Promise.resolve({ slug: 'ms-01' }) })).rejects.toMatchObject(nichtGefunden);
