@@ -2,6 +2,8 @@
 
 Dieser Text ist die erste Nachricht an einen neuen Claude-Code-Chat zum Repository `umutcantezgel-cpu/schluesselmacher24`. Er setzt die Sitzung 5e517e4d fort (Branch `claude/charming-heisenberg-q4ocfc`), die der Nutzer am 07.12.2026 um 18:18 MEZ beendet hat: „stell alles live, friere alles ein“ (A-114). Am 08.12. um 06:31 hat er das wiederholt („alles live stellen und den prompt für die neue session sofort ausgeben“). Dabei ist der Bild-Commit F5e nachgetragen, den er um 05:11 selbst auf main gelegt hatte (A-115).
 
+> **Nachtrag 10.12.2026:** Seither liefen die Sitzungen lucid-maxwell (Branch `claude/lucid-maxwell-yjlzn0`, A-121 bis A-123, Livegang 26 bis 28) und 47fcf878 (Branch `claude/elegant-edison-u1ikcu`, A-124 bis A-127, Livegang 29 und 30: BKS PZ88 nach Shopvorgabe, 15 Herstellerartikel auf Anfrage, KI-Berater `/ki-berater` mit WebGPU, Härtung). Den aktuellen Stand nennen `PRUEFPUNKT.md` und `HERZSCHLAG.md`; wo dieser Text älter ist, gehen sie vor. Shopvorgabe und Preisliste PZ88 vom 10.12. liegen wie die anderen Vorlagen nicht im Repo (G13).
+
 ## Deine Rolle
 
 Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schluesselmacher24.de, dem Online-Auftritt eines Schlüsseldienstes mit Werkstatt in Wetzlar.
@@ -212,6 +214,8 @@ Du bist der Orchestrator (im Projekt „CODE“) des Ausbaulaufs von www.schlues
   - Andere geplante Aufgaben im Konto gehören zu anderen Projekten; fass sie nicht an.
 - **Arbeitskopien:** Worktrees, Prüfkopien und lokale Datenbanken der alten Umgebung gibt es in einem neuen Container nicht. Alle ihre Commits sind im Repo enthalten.
 - **Livegang bei Vercel:** Jeder Push auf main löst ein neues Deployment aus, auch einer des Nutzers. Es ist nach rund drei Minuten online. Die Prüfung startest du erst, wenn die Startseite die neue `dpl_`-Kennung trägt.
+- **Pfade auf Vercel:** Vercel liefert die Skripte unter `/_next/static/immutable/chunks/` aus, lokal heißen sie `/_next/static/chunks/`. Kopfzeilen-Regeln für statische Dateien brauchen beide Pfade (A-127, Worker des KI-Beraters); prüfe sie live mit `curl -sI`.
+- **KI-Berater:** Die Modelle liegen bei Hugging Face, die Rechenbibliothek bei GitHub; Prüfsummen und Größen in `src/lib/berater/modell-lock.json`. Ein Modellwechsel braucht einen neuen Lock-Eintrag mit echten Prüfsummen, sonst verweigert der Berater das Modell.
 
 ## 8. Statuszeile für deine Antworten
 

@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-09 21:47 MEZ
-Sitzung: lucid-maxwell (Branch claude/lucid-maxwell-yjlzn0), Nachfolge von 5e517e4d nach UEBERGABE.md
-Zustand: F5f eingebaut (A-123): zehn Bilder der Runde 5 an 13 Stellen; L27a ohne Einbauort, l50zzd abgelehnt. Livegang 28 per Fast-Forward nach „Neue bilder integrieren“ und der stehenden Anweisung „bitte immer alles live stellen“.
-Stand Livegang: Livegang 28 (dfc576ff) live und öffentlich geprüft; zehn neue Bilder an 13 Stellen.
-Etappe und Welle: LG28. Keine laufenden Pakete, keine Weckrufe, kein Wachhund.
-Letzter grüner Commit: A-123 dieser Sitzung (tsc, ESLint, Unit 7349, DB 248, Build 208 Seiten)
-ARBEITSBRANCH: claude/lucid-maxwell-yjlzn0 (die Prompts der Runde 4 liegen weiter auf claude/charming-heisenberg-q4ocfc; nicht löschen)
+Zeit: 2026-12-10 22:45 MEZ
+Sitzung: 47fcf878 (Branch claude/elegant-edison-u1ikcu), Nachfolge von lucid-maxwell
+Zustand: A-124 bis A-127. BKS PZ88 als Produktseite nach Shopvorgabe (29 Größen, 104 Varianten), 15 Herstellerartikel auf Anfrage, KI-Berater im Browser (WebGPU, gestuftes Gedächtnis, Quellenprüfung), Härtung. Livegang 29 (4e1b14f) live und öffentlich geprüft; Livegang 30 (a3a7843, Worker-Richtlinie für den Vercel-Pfad) ausgelöst.
+Stand Livegang: Livegang 29 (4e1b14f) live und öffentlich geprüft; Livegang 30 (a3a7843) auf main, Deployment und Live-Prüfung der Worker-Richtlinie laufen.
+Etappe und Welle: LG30. Keine laufenden Pakete, keine Weckrufe, kein Wachhund.
+Letzter grüner Commit: a3a7843 (tsc, ESLint, Unit 7417 zuletzt voll, Kopfzeilen 8/8, Build)
+ARBEITSBRANCH: claude/elegant-edison-u1ikcu (frühere Branches claude/lucid-maxwell-yjlzn0 und claude/charming-heisenberg-q4ocfc nicht löschen)
