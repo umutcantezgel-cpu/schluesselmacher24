@@ -1,4 +1,4 @@
-import { modellDateien } from './modelle';
+import { modellBasis, modellDateien } from './modelle';
 
 /* ==========================================================================
    Berater (A-125): Prüfung der geladenen Modelldateien im Browser.
@@ -6,12 +6,11 @@ import { modellDateien } from './modelle';
    WebLLM legt Gewichte, Konfiguration und Programmbibliothek in der Cache Storage ab („webllm/model“,
    „webllm/config“, „webllm/wasm“). Nach dem Laden und bevor das Modell antwortet, wird jede Datei dieses
    Modells gegen `modell-lock.json` geprüft: Größe und sha256. Eine abweichende oder unbekannte Datei wird
-   gelöscht und das Modell verweigert. Geprüfte Dateien merkt sich der Browser mit Adresse und Größe, damit
-   spätere Starts nur die Größe vergleichen. Nichts davon verlässt das Gerät.
+   gelöscht und das Modell verweigert. Die Prüfung läuft bei jedem Start vollständig, damit auch eine später
+   im Speicher ausgetauschte Datei gleicher Größe auffällt. Nichts davon verlässt das Gerät.
    ========================================================================== */
 
 export const WEBLLM_CACHES = ['webllm/model', 'webllm/config', 'webllm/wasm'] as const;
-const MERKER = 'sm24-berater-geprueft';
 
 export class IntegritaetsFehler extends Error {
   constructor(
@@ -32,36 +31,35 @@ export interface CacheSpeicher {
   }>;
 }
 
-export interface MerkSpeicher {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-  removeItem(key: string): void;
-}
-
 export async function sha256Hex(daten: ArrayBuffer): Promise<string> {
   const hash = await crypto.subtle.digest('SHA-256', daten);
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function gemerkt(speicher: MerkSpeicher | undefined): Record<string, number> {
+/**
+ * Liegen alle Gewichte eines Modells schon auf dem Gerät? Nur dann entfällt der Hinweis vor dem Download;
+ * nach einem abgebrochenen Download fehlt mindestens ein Teil, und der Hinweis erscheint wieder.
+ */
+export async function modellVollstaendig(modellId: string, caches: CacheSpeicher = globalThis.caches as unknown as CacheSpeicher): Promise<boolean> {
   try {
-    const roh = speicher?.getItem(MERKER);
-    const wert = roh ? (JSON.parse(roh) as unknown) : {};
-    return wert && typeof wert === 'object' ? (wert as Record<string, number>) : {};
+    if (!(await caches.has(WEBLLM_CACHES[0]))) return false;
+    const cache = await caches.open(WEBLLM_CACHES[0]);
+    const pflicht = modellDateien(modellId).filter((d) => d.url.includes('params_shard_') || d.url.endsWith('tensor-cache.json'));
+    for (const { url } of pflicht) if (!(await cache.match(url))) return false;
+    return pflicht.length > 0;
   } catch {
-    return {};
+    return false;
   }
 }
 
 /**
- * Prüft alle Dateien eines Modells in der Cache Storage. Wirft `IntegritaetsFehler`, wenn eine Datei fehlt
- * im Lock, abweicht oder eine erwartete Datei fehlt; abweichende Dateien werden vorher gelöscht.
+ * Prüft alle Dateien eines Modells in der Cache Storage. Wirft `IntegritaetsFehler`, wenn eine Datei nicht
+ * im Lock steht, abweicht oder ein Gewicht fehlt; abweichende Dateien werden vorher gelöscht.
  */
 export async function modellPruefen(
   modellId: string,
   optionen: {
     caches?: CacheSpeicher;
-    merker?: MerkSpeicher;
     fortschritt?: (fertig: number, gesamt: number) => void;
     hash?: (daten: ArrayBuffer) => Promise<string>;
   } = {},
@@ -69,8 +67,8 @@ export async function modellPruefen(
   const caches = optionen.caches ?? (globalThis.caches as unknown as CacheSpeicher);
   const hash = optionen.hash ?? sha256Hex;
   const erwartet = new Map(modellDateien(modellId).map((d) => [d.url, d]));
-  const geprueft = gemerkt(optionen.merker);
-  const basis = `https://huggingface.co/mlc-ai/${modellId}/`;
+  // Alles unter der Adresse dieses Modells, auch unter einem anderen Stand als „resolve/main“.
+  const basis = modellBasis(modellId).replace(/resolve\/main\/$/, '');
   const gefunden = new Set<string>();
   const offen: Array<{ cache: string; url: string }> = [];
   for (const name of WEBLLM_CACHES) {
@@ -97,33 +95,16 @@ export async function modellPruefen(
       await cache.delete(url);
       throw new IntegritaetsFehler('Modelldatei hat die falsche Größe', url);
     }
-    if (geprueft[url] !== soll.size) {
-      if ((await hash(daten)) !== soll.sha256) {
-        await cache.delete(url);
-        throw new IntegritaetsFehler('Prüfsumme der Modelldatei stimmt nicht', url);
-      }
-      geprueft[url] = soll.size;
+    if ((await hash(daten)) !== soll.sha256) {
+      await cache.delete(url);
+      throw new IntegritaetsFehler('Prüfsumme der Modelldatei stimmt nicht', url);
     }
     gefunden.add(url);
     fertig += 1;
     optionen.fortschritt?.(fertig, offen.length);
   }
-  // Gewichte müssen vollständig da sein; Konfiguration und Tokenizer legt WebLLM teils nicht im Cache ab.
+  // Gewichte und ihr Manifest müssen vollständig da sein; Konfiguration und Tokenizer prüft WebLLM per SRI.
   for (const url of erwartet.keys()) {
-    if (url.includes('params_shard_') && !gefunden.has(url)) throw new IntegritaetsFehler('Modelldatei fehlt', url);
-  }
-  try {
-    optionen.merker?.setItem(MERKER, JSON.stringify(geprueft));
-  } catch {
-    // Ohne Merker wird beim nächsten Start erneut gerechnet; die Prüfung selbst ist bestanden.
-  }
-}
-
-/** Vergisst die geprüften Dateien (nach „Modell vom Gerät löschen“). */
-export function pruefungVergessen(merker?: MerkSpeicher): void {
-  try {
-    merker?.removeItem(MERKER);
-  } catch {
-    // nichts zu tun
+    if ((url.includes('params_shard_') || url.endsWith('tensor-cache.json')) && !gefunden.has(url)) throw new IntegritaetsFehler('Modelldatei fehlt', url);
   }
 }

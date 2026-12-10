@@ -8,9 +8,9 @@ import { TextArea } from '@/components/forms/controls';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { istInterneAdresse, type Karte } from '@/lib/berater/karten';
-import { modellPruefen, pruefungVergessen, WEBLLM_CACHES } from '@/lib/berater/integritaet';
-import { MODELLE, modellBasis, modellFuerGeraet, webLlmEintrag, type ModellGroesse } from '@/lib/berater/modelle';
-import { FRAGE_MAX, frageSaeubern, nachrichtenBauen, quellenText } from '@/lib/berater/prompt';
+import { modellPruefen, modellVollstaendig, WEBLLM_CACHES } from '@/lib/berater/integritaet';
+import { MODELLE, modellFuerGeraet, webLlmEintrag, type ModellGroesse } from '@/lib/berater/modelle';
+import { FRAGE_MAX, frageSaeubern, nachrichtenBauen } from '@/lib/berater/prompt';
 import { pruefen } from '@/lib/berater/pruefung';
 import { indexBauen, suchen } from '@/lib/berater/suche';
 
@@ -63,21 +63,11 @@ const BEISPIELE = [
   'Wie bekomme ich einen Schlüssel nach Code?',
 ];
 
-async function liegtAufGeraet(modellId: string): Promise<boolean> {
-  try {
-    if (!('caches' in globalThis) || !(await caches.has(WEBLLM_CACHES[0]))) return false;
-    const cache = await caches.open(WEBLLM_CACHES[0]);
-    return Boolean(await cache.match(`${modellBasis(modellId)}params_shard_0.bin`));
-  } catch {
-    return false;
-  }
-}
-
 function mbText(mb: number): string {
   return mb >= 1000 ? `${(mb / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} GB` : `${mb} MB`;
 }
 
-export function Berater({ karten }: { karten: Karte[] }) {
+export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: string[] }) {
   const index = useMemo(() => indexBauen(karten), [karten]);
   const kern = useMemo(() => karten.filter((k) => k.stufe === 1), [karten]);
   const [frage, setFrage] = useState('');
@@ -99,7 +89,7 @@ export function Berater({ karten }: { karten: Karte[] }) {
 
   useEffect(() => {
     let aktiv = true;
-    void liegtAufGeraet(modellId).then((ja) => {
+    void modellVollstaendig(modellId).then((ja) => {
       if (aktiv) setAufGeraet(ja);
     });
     return () => {
@@ -136,7 +126,8 @@ export function Berater({ karten }: { karten: Karte[] }) {
           const zeichen = roh.length;
           setVerlauf((v) => v.map((w) => (w.id === id && w.ki ? { ...w, ki: { ...w.ki, zeichen } } : w)));
         }
-        const geprueft = pruefen(roh, [kern.map((k) => k.text).join('\n'), quellenText(quellen)]);
+        // Je Karte ein Beleg: Zahlen eines Satzes müssen in derselben Karte stehen.
+        const geprueft = pruefen(roh, [...kern.map((k) => k.text), ...quellen.map((k) => `${k.titel}\n${k.text}`)], { wortlaut });
         setzeKi({
           status: geprueft.text ? 'fertig' : 'leer',
           text: geprueft.text,
@@ -150,7 +141,7 @@ export function Berater({ karten }: { karten: Karte[] }) {
         laufend.current = false;
       }
     },
-    [kern],
+    [kern, wortlaut],
   );
 
   function absenden(e?: FormEvent, vorgabe?: string) {
@@ -197,7 +188,6 @@ export function Berater({ karten }: { karten: Karte[] }) {
       })) as unknown as Motor;
       setPhase('prueft');
       await modellPruefen(modellId, {
-        merker: window.localStorage,
         fortschritt: (fertig, gesamt) => setFortschritt({ anteil: gesamt ? fertig / gesamt : 1, text: `Datei ${fertig} von ${gesamt} geprüft` }),
       });
       motor.current = m;
@@ -236,7 +226,6 @@ export function Berater({ karten }: { karten: Karte[] }) {
       // Notfalls die Caches von WebLLM ganz leeren.
       for (const name of WEBLLM_CACHES) await caches.delete(name).catch(() => false);
     }
-    pruefungVergessen(window.localStorage);
     setAufGeraet(false);
     setPhase('aus');
   }
@@ -244,8 +233,9 @@ export function Berater({ karten }: { karten: Karte[] }) {
   const anteil = Math.round(fortschritt.anteil * 100);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
-      <div className="min-w-0 lg:col-span-8">
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-gutter">
+      {/* Reihenfolge am Telefon: Frage, KI-Feld, Antworten. Am Desktop steht das KI-Feld rechts über beide Zeilen. */}
+      <div className="min-w-0 lg:col-span-8 lg:row-start-1">
         <form onSubmit={absenden} className="rounded-karte border border-border bg-surface p-4 sm:p-6" aria-label="Frage an den Berater">
           <Field label="Ihre Frage" hint={`Höchstens ${FRAGE_MAX} Zeichen. Bitte keine persönlichen Daten eingeben.`}>
             {({ id, describedBy }) => (
@@ -293,81 +283,9 @@ export function Berater({ karten }: { karten: Karte[] }) {
             </div>
           )}
         </form>
-
-        {verlauf.length > 0 && <h2 className="sr-only">Antworten</h2>}
-        <ol className="mt-8 grid gap-8" aria-live="polite">
-          {verlauf.map((w) => (
-            <li key={w.id} className="grid gap-4">
-              <p className="justify-self-end rounded-karte bg-muted px-4 py-3 text-body text-foreground">
-                <span className="sr-only">Ihre Frage: </span>
-                {w.frage}
-              </p>
-
-              {w.ki && (
-                <section aria-label="KI-Antwort" className="rounded-karte border border-border bg-surface p-4 sm:p-6">
-                  <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">KI-Antwort, auf Ihrem Gerät berechnet</h3>
-                  {w.ki.status === 'laeuft' && (
-                    <p className="mt-2 text-body text-foreground-muted" role="status">
-                      Die Antwort entsteht und wird vor der Anzeige mit unseren Angaben abgeglichen … ({w.ki.zeichen} Zeichen)
-                    </p>
-                  )}
-                  {w.ki.status === 'fertig' && <p className="mt-2 whitespace-pre-line text-body leading-relaxed text-foreground">{w.ki.text}</p>}
-                  {w.ki.status === 'leer' && (
-                    <p className="mt-2 text-body text-foreground">
-                      Die KI-Antwort enthielt Angaben, die nicht durch unsere Seiten gedeckt sind, und wird deshalb nicht angezeigt. Bitte
-                      nutzen Sie die Angaben unten oder fragen Sie uns direkt.
-                    </p>
-                  )}
-                  {w.ki.status === 'fehler' && <p className="mt-2 text-body text-foreground">Die KI-Antwort ist fehlgeschlagen. Die Angaben unten gelten weiter.</p>}
-                  {w.ki.status === 'fertig' && w.ki.entfernt > 0 && (
-                    <p className="mt-3 text-small text-foreground-muted">
-                      {w.ki.entfernt === 1 ? 'Ein Satz wurde' : `${w.ki.entfernt} Sätze wurden`} entfernt, weil {w.ki.entfernt === 1 ? 'er' : 'sie'} nicht durch
-                      unsere Angaben gedeckt {w.ki.entfernt === 1 ? 'war' : 'waren'}.
-                    </p>
-                  )}
-                  {w.ki.status === 'fertig' && (
-                    <p className="mt-3 text-small text-foreground-muted">
-                      KI-Antworten können Fehler enthalten. Verbindlich sind die Angaben auf den Produktseiten und unsere Antwort auf Ihre Anfrage.
-                    </p>
-                  )}
-                </section>
-              )}
-
-              <section aria-label="Aus unserem Wissen" className="grid gap-3">
-                <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">
-                  {w.karten.length ? 'Aus unserem Wissen' : 'Dazu haben wir keine passende Angabe'}
-                </h3>
-                {w.karten.length === 0 && (
-                  <p className="text-body text-foreground">
-                    Fragen Sie uns gern direkt über die{' '}
-                    <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
-                      Kontaktseite
-                    </Link>
-                    .
-                  </p>
-                )}
-                {w.karten.map((k, i) => (
-                  <article key={k.id} className="rounded-karte border border-border bg-surface p-4">
-                    <h4 className="text-body font-semibold text-foreground">
-                      {w.ki ? `[${i + 1}] ` : ''}
-                      {k.titel}
-                    </h4>
-                    <p className="mt-1 whitespace-pre-line text-small leading-relaxed text-foreground-muted">{k.text}</p>
-                    {istInterneAdresse(k.link) && (
-                      <Link href={k.link} prefetch={false} className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
-                        Zur Seite
-                      </Link>
-                    )}
-                  </article>
-                ))}
-              </section>
-            </li>
-          ))}
-        </ol>
-        <div ref={ende} />
       </div>
 
-      <aside className="min-w-0 lg:col-span-4" aria-labelledby="ki-titel">
+      <aside className="min-w-0 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1" aria-labelledby="ki-titel">
         <div className="rounded-karte border border-border bg-surface p-4 sm:p-6 lg:sticky lg:top-28">
           <h2 id="ki-titel" className="text-title-sm font-semibold text-foreground">
             KI auf Ihrem Gerät
@@ -459,6 +377,80 @@ export function Berater({ karten }: { karten: Karte[] }) {
           )}
         </div>
       </aside>
+
+      <div className="min-w-0 lg:col-span-8 lg:row-start-2">
+        {verlauf.length > 0 && <h2 className="sr-only">Antworten</h2>}
+        <ol className="grid gap-8" aria-live="polite">
+          {verlauf.map((w) => (
+            <li key={w.id} className="grid gap-4">
+              <p className="justify-self-end rounded-karte bg-muted px-4 py-3 text-body text-foreground">
+                <span className="sr-only">Ihre Frage: </span>
+                {w.frage}
+              </p>
+
+              {w.ki && (
+                <section aria-label="KI-Antwort" className="rounded-karte border border-border bg-surface p-4 sm:p-6">
+                  <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">KI-Antwort, auf Ihrem Gerät berechnet</h3>
+                  {w.ki.status === 'laeuft' && (
+                    <p className="mt-2 text-body text-foreground-muted" role="status">
+                      Die Antwort entsteht und wird vor der Anzeige mit unseren Angaben abgeglichen … ({w.ki.zeichen} Zeichen)
+                    </p>
+                  )}
+                  {w.ki.status === 'fertig' && <p className="mt-2 whitespace-pre-line text-body leading-relaxed text-foreground">{w.ki.text}</p>}
+                  {w.ki.status === 'leer' && (
+                    <p className="mt-2 text-body text-foreground">
+                      Die KI-Antwort enthielt Angaben, die nicht durch unsere Seiten gedeckt sind, und wird deshalb nicht angezeigt. Bitte
+                      nutzen Sie die Angaben unten oder fragen Sie uns direkt.
+                    </p>
+                  )}
+                  {w.ki.status === 'fehler' && <p className="mt-2 text-body text-foreground">Die KI-Antwort ist fehlgeschlagen. Die Angaben unten gelten weiter.</p>}
+                  {w.ki.status === 'fertig' && w.ki.entfernt > 0 && (
+                    <p className="mt-3 text-small text-foreground-muted">
+                      {w.ki.entfernt === 1 ? 'Ein Satz wurde' : `${w.ki.entfernt} Sätze wurden`} entfernt, weil {w.ki.entfernt === 1 ? 'er' : 'sie'} nicht durch
+                      unsere Angaben gedeckt {w.ki.entfernt === 1 ? 'war' : 'waren'}.
+                    </p>
+                  )}
+                  {w.ki.status === 'fertig' && (
+                    <p className="mt-3 text-small text-foreground-muted">
+                      KI-Antworten können Fehler enthalten. Verbindlich sind die Angaben auf den Produktseiten und unsere Antwort auf Ihre Anfrage.
+                    </p>
+                  )}
+                </section>
+              )}
+
+              <section aria-label="Aus unserem Wissen" className="grid gap-3">
+                <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">
+                  {w.karten.length ? 'Aus unserem Wissen' : 'Dazu haben wir keine passende Angabe'}
+                </h3>
+                {w.karten.length === 0 && (
+                  <p className="text-body text-foreground">
+                    Fragen Sie uns gern direkt über die{' '}
+                    <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
+                      Kontaktseite
+                    </Link>
+                    .
+                  </p>
+                )}
+                {w.karten.map((k, i) => (
+                  <article key={k.id} className="rounded-karte border border-border bg-surface p-4">
+                    <h4 className="text-body font-semibold text-foreground">
+                      {w.ki ? `[${i + 1}] ` : ''}
+                      {k.titel}
+                    </h4>
+                    <p className="mt-1 whitespace-pre-line text-small leading-relaxed text-foreground-muted">{k.text}</p>
+                    {istInterneAdresse(k.link) && (
+                      <Link href={k.link} prefetch={false} className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
+                        Zur Seite
+                      </Link>
+                    )}
+                  </article>
+                ))}
+              </section>
+            </li>
+          ))}
+        </ol>
+        <div ref={ende} />
+      </div>
     </div>
   );
 }

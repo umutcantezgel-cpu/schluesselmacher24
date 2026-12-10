@@ -1,6 +1,6 @@
 {
- "_quelle": "Pr\u00fcfsummen (sha256, Gr\u00f6\u00dfe) der Modelldateien, \u00fcbernommen aus der model-lock.json von KernOS (MIT, eigenes Projekt), Stand WebLLM 0.2.86. \u00c4ndert sich eine Datei beim Anbieter, verweigert der Berater das Modell (A-125).",
- "format": "starpi.model-lock/v1",
+ "_quelle": "Prüfsummen (sha256, Größe) der Modelldateien für WebLLM 0.2.86, aus einem eigenen Projekt übernommen und am 10.12.2026 stichprobenhaft gegen die Originaldateien geprüft (Konfiguration, Tokenizer, Manifest, Bibliothek, Größen der Gewichte). Ändert sich eine Datei beim Anbieter, verweigert der Berater das Modell (A-125).",
+ "format": "sm24.model-lock/v1",
  "files": {
   "https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC/resolve/main/mlc-chat-config.json": {
    "sha256": "5439c03bdf4ee7cfe0f8a97a6588018b0144dc1280c71bbaea2853cdbab874b9",

@@ -7,6 +7,7 @@ import { Section } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { gedaechtnis } from '@/lib/berater/gedaechtnis';
 import { getCollection, getSettings } from '@/lib/data';
+import { erreichbarkeit } from '@/lib/erreichbarkeit';
 
 /*
  * KI-Berater (A-125). Der Server liefert nur das Gedächtnis (Karten aus content/berater und den Artikeldaten);
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default async function KiBeraterPage() {
   const [settings, artikel] = await Promise.all([getSettings(), getCollection('standardArticles')]);
   const karten = gedaechtnis(settings, artikel);
+  const angabe = erreichbarkeit(settings);
   const crumbs = [{ href: '/ki-berater', label: 'KI-Berater' }];
 
   return (
@@ -35,7 +37,7 @@ export default async function KiBeraterPage() {
         crumbs={crumbs}
       />
       <Section>
-        <Berater karten={karten} />
+        <Berater karten={karten} wortlaut={[angabe.kernaussage, ...angabe.zeilen]} />
         <div className="mt-12 max-w-prose text-small leading-relaxed text-foreground-muted">
           <h2 className="text-body font-semibold text-foreground">So arbeitet der Berater</h2>
           <p className="mt-2">

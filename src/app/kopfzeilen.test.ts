@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -127,5 +127,16 @@ describe('Kopfzeilen aus next.config.ts', () => {
     const muster = new RegExp(`^${worker[0].source.replace(/^.*:datei\((.*)\)$/, '$1')}$`);
     expect(muster.test('turbopack-worker-1hrsqshz0gfey.js')).toBe(true);
     for (const anderes of ['0kf38fa0bn0tb.js', 'turbopack-worker-x.js.map', 'turbopack-worker-../x.js']) expect(muster.test(anderes)).toBe(false);
+  });
+
+  /*
+   * Turbopack startet jeden Worker über denselben Einstieg; die Regel oben gilt damit für jeden Worker. Kommt ein
+   * zweiter hinzu, muss diese Entscheidung neu getroffen werden (eigene Richtlinie statt der des Beraters).
+   */
+  it('kennt genau einen Worker in der Website: den des KI-Beraters', () => {
+    const quellen = readdirSync(path.join(process.cwd(), 'src'), { recursive: true, encoding: 'utf8' })
+      .filter((datei) => /\.(ts|tsx)$/.test(datei) && !/\.test\.tsx?$/.test(datei))
+      .filter((datei) => /new (Shared)?Worker\(/.test(readFileSync(path.join(process.cwd(), 'src', datei), 'utf8')));
+    expect(quellen.map((datei) => datei.split(path.sep).join('/'))).toEqual(['components/berater/berater.tsx']);
   });
 });

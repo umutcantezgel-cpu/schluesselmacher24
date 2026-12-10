@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 import { describe, expect, it } from 'vitest';
 
-import { IntegritaetsFehler, modellPruefen, pruefungVergessen, sha256Hex, type CacheSpeicher, type MerkSpeicher } from './integritaet';
+import { IntegritaetsFehler, modellPruefen, modellVollstaendig, sha256Hex, type CacheSpeicher } from './integritaet';
 import { MODELLE, modellBasis, modellDateien } from './modelle';
 
 /*
@@ -66,31 +66,31 @@ function hashNachGroesse() {
   return { hash, aufrufe: () => aufrufe };
 }
 
-function merker(): MerkSpeicher & { daten: Map<string, string> } {
-  const daten = new Map<string, string>();
-  return { daten, getItem: (k) => daten.get(k) ?? null, setItem: (k, v) => void daten.set(k, v), removeItem: (k) => void daten.delete(k) };
-}
-
 describe('Prüfung der Modelldateien (A-125)', () => {
   it('rechnet sha256 wie Node', async () => {
     const daten = new TextEncoder().encode('SCHLÜSSELMACHER24');
     expect(await sha256Hex(daten.buffer)).toBe(createHash('sha256').update(daten).digest('hex'));
   });
 
-  it('lässt ein vollständiges, unverändertes Modell durch und merkt sich die Prüfung', async () => {
+  it('lässt ein vollständiges, unverändertes Modell durch und rechnet bei jedem Start neu', async () => {
     const { speicher } = fakeCaches(vollstaendig());
     const { hash, aufrufe } = hashNachGroesse();
-    const m = merker();
     const fortschritt: number[] = [];
-    await modellPruefen(ID, { caches: speicher, merker: m, hash, fortschritt: (f) => fortschritt.push(f) });
+    await modellPruefen(ID, { caches: speicher, hash, fortschritt: (f) => fortschritt.push(f) });
     const anzahl = modellDateien(ID).length;
     expect(aufrufe()).toBe(anzahl);
     expect(fortschritt.at(-1)).toBe(anzahl);
-    // Zweiter Start: nur Größen vergleichen, kein erneutes Hashen.
-    await modellPruefen(ID, { caches: speicher, merker: m, hash });
-    expect(aufrufe()).toBe(anzahl);
-    pruefungVergessen(m);
-    expect(m.daten.size).toBe(0);
+    // Zweiter Start: wieder jede Datei, damit eine gleich große, ausgetauschte Datei auffällt.
+    await modellPruefen(ID, { caches: speicher, hash });
+    expect(aufrufe()).toBe(2 * anzahl);
+  });
+
+  it('erkennt ein vollständig geladenes Modell erst, wenn alle Gewichte da sind', async () => {
+    const dateien = vollstaendig();
+    expect(await modellVollstaendig(ID, fakeCaches(dateien).speicher)).toBe(true);
+    dateien.get('webllm/model')!.delete(`${modellBasis(ID)}params_shard_3.bin`);
+    expect(await modellVollstaendig(ID, fakeCaches(dateien).speicher)).toBe(false);
+    expect(await modellVollstaendig(ID, fakeCaches(new Map()).speicher)).toBe(false);
   });
 
   it('löscht eine manipulierte Datei und verweigert das Modell', async () => {
