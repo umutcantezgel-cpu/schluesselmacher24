@@ -1,186 +1,108 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
-import { getBksPz88, getBildstellen, getCollection, getPageContent, getSettings } from '@/lib/data';
-import { mitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
-import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
-import { seoAdresse } from '@/lib/seo/kanonisch';
-import {
-  PZ88_AUSFUEHRUNG,
-  PZ88_GRENZEN,
-  PZ88_NACHBESTELLUNG,
-  abPreisCents,
-  ausfuehrungVon,
-  ausfuehrungsName,
-  hatInnenmass,
-  masseBereich,
-  masseText,
-  preisAufstellung,
-  stueckpreisCents,
-} from '@/lib/bks-pz88/kern';
-import type { BksPz88Daten, Pz88Zylinder } from '@/lib/bks-pz88/typen';
-import { formatCents } from '@/lib/format';
-import { PROCESS_LABELS } from '@/lib/navigation';
-import { cn } from '@/lib/cn';
-import { PageHeader } from '@/components/layout/page-header';
+import { GrafikGleichschliessend, GrafikMessen, GrafikVerschiedenschliessend } from '@/components/bks-pz88/erklaer-grafiken';
+import { Pz88Kauf } from '@/components/bks-pz88/pz88-kauf';
+import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { Section, SectionHeading } from '@/components/layout/section';
-import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
-import { ButtonLink } from '@/components/ui/button';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { fotoDerStelle, mitFoto } from '@/components/ui/bildstelle';
+import { ButtonLink } from '@/components/ui/button';
+import { artikelAnfragePfad, produktJsonLd, versandartenFuer } from '@/lib/artikel';
+import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
+import { PZ88_NACHBESTELLUNG } from '@/lib/bks-pz88/kern';
+import {
+  abPreisCents,
+  gefahrenfunktionen,
+  kurzmass,
+  preisSchluessel,
+  preisTabelle,
+  schliessarten,
+} from '@/lib/bks-pz88/produkt';
+import { getBildstellen, getCollection, getPageContent, getSettings } from '@/lib/data';
+import { formatCents } from '@/lib/format';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
-import { PfeilLink } from '@/components/ui/pfeil-link';
-import { GlyphLineal } from '@/components/visual/glyphen/lineal';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
 /*
- * Übersicht BKS PZ 88 (Paket B28-PZ88-01, Umsetzung P5 nach T2): was PZ 88 ist, der Unterschied zwischen
- * Einzel- und Sperrschließung als zwei gleich große Karten, Messhilfe, Preisbeispiele aus der Formel und
- * Fragen. Jede Zahl kommt aus der Preisliste der Inhaberin (`getBksPz88`), die Messhilfe aus dem Zylinderkatalog.
+ * BKS PZ88 Produktseite (Shopvorgabe der Inhaberin vom 10.12.2026, A-124). Aufbau nach Seite 1 der Vorgabe: Bild
+ * links, rechts Titel, Preis und drei Auswahlfelder (Größe, Schließart, Gefahrenfunktion), Stückzahl und Knopf;
+ * darunter „Beschreibung“, „Größen richtig messen“ und „Häufige Fragen“. Texte nach Seite 2 der Vorgabe und dem
+ * Reiter „Produkttexte“ der Preisliste. Daten nur aus dem Artikel (`content/festartikel.json` oder Backend).
+ * Die bisherigen Konfiguratoren für Servicezylinder (Einzel- und Sperrschließung, auch Knauf- und Halbzylinder)
+ * bleiben unter ihren Adressen und stehen unten als weiterer Weg.
  */
 
+const PFAD = '/bks-pz-88';
 const ROUTE = 'bks-pz-88';
-const NAME = 'BKS PZ 88';
-
-/** Die zwei Bestellwege mit Wortlaut und Zielen der Bestellwege (bisher `components/bks-pz88/wege.tsx`). */
-const WEGE = [
-  {
-    titel: 'Einzelschließung',
-    satz: 'Jeder Zylinder hat seine eigene Schließung. Zusatzschlüssel gehören zum jeweiligen Zylinder.',
-    beispiel: 'Beispiel: Die Bürotür öffnet nicht mit dem Kellerschlüssel.',
-    knopf: 'Einzelschließung zusammenstellen',
-    href: '/bks-pz-88/einzelschliessung',
-  },
-  {
-    titel: 'Sperrschließung',
-    satz:
-      'Mehrere Zylinder einer Gruppe schließen mit demselben Schlüssel. Zusatzschlüssel gehören zur Gruppe; mehrere getrennte Gruppen sind möglich.',
-    beispiel: 'Beispiel: Haustür, Garage und Nebentür mit einem Schlüssel.',
-    knopf: 'Sperrschließung zusammenstellen',
-    href: '/bks-pz-88/sperrschliessung',
-  },
+const ANKER = [
+  { href: '#beschreibung', label: 'Beschreibung' },
+  { href: '#messen', label: 'Größen richtig messen' },
+  { href: '#preise', label: 'Preise aller Größen' },
+  { href: '#fragen', label: 'Häufige Fragen' },
 ];
 
+/** Texte aus dem Reiter „Produkttexte“ der Preisliste (Wortlaut der Inhaberin). */
+const TEXT = {
+  kurz:
+    'Original BKS PZ88 Profilzylinder für passende Haus-, Wohnungs-, Keller- oder Bürotüren. Matt vernickelt, ohne Sicherungskarte. Wählen Sie Größe, Schließart und Gefahrenfunktion passend zu Ihrer Tür.',
+  verschieden:
+    'Jeder Zylinder besitzt seine eigene Schließung. Die Schlüssel eines Zylinders passen normalerweise nicht zu einem anderen Zylinder.',
+  gleich:
+    'Mehrere gemeinsam bestellte Zylinder werden so ausgewählt oder angefertigt, dass ein Schlüssel alle diese Zylinder bedient. Bei einer späteren Nachbestellung muss die passende Schließung vorab abgestimmt werden.',
+  ohne: 'Steckt auf der gegenüberliegenden Seite ein Schlüssel, kann der Zylinder je nach Stellung blockiert sein.',
+  mit: 'Bei beidseitiger Not- und Gefahrenfunktion lässt sich der Zylinder mit einem passenden Schlüssel auch dann betätigen, wenn auf der anderen Seite ein Schlüssel steckt. In diesem Angebot nur ab 31/31 mm.',
+  mass27:
+    'Bei allen angebotenen Größen mit 27 mm Seitenlänge ist nur die Ausführung ohne Gefahrenfunktion auswählbar. BKS bietet einige 27er Maße mit einseitiger Funktion an; diese sind hier nicht enthalten.',
+  messen:
+    'Bei geöffneter Tür von der Mitte der Zylinderbefestigungsschraube bis zur Außenkante des Türbeschlags messen (Außenmaß A). Dann von derselben Mitte bis zur Innenkante des Türbeschlags messen (Innenmaß B). Beide Maße getrennt in mm notieren. Nicht nur die Gesamtlänge messen.',
+  beispiel:
+    '31/40 mm bedeutet 31 mm auf einer Seite und 40 mm auf der anderen Seite, insgesamt 71 mm. Der Zylinder sollte außen möglichst bündig mit dem Schutzbeschlag abschließen und möglichst nicht mehr als 3 mm überstehen.',
+};
+
+const MESS_SCHRITTE = [
+  { titel: 'Tür öffnen', text: 'Messen Sie bei geöffneter Tür. Die Befestigungsschraube sitzt in der Türkante auf Höhe des Zylinders.' },
+  { titel: 'Außenmaß A', text: 'Von der Mitte der Befestigungsschraube bis zur Außenkante des Türbeschlags.' },
+  { titel: 'Innenmaß B', text: 'Von derselben Mitte bis zur Innenkante des Türbeschlags.' },
+  { titel: 'Getrennt notieren', text: 'Beide Maße einzeln in mm notieren, nicht nur die Gesamtlänge. Dann die Größe A/B wählen.' },
+];
+
+async function artikelLaden() {
+  const artikel = await getCollection('standardArticles');
+  return artikel.find((a) => a.id === BKS_PZ88_ARTIKEL_ID) ?? null;
+}
+
 export async function generateMetadata(): Promise<Metadata> {
+  // Feste Rückfälle (FA-SEO-01A, geprüft in seo-laengen.test.ts); gepflegte Seitentexte gehen vor.
   const page = await getPageContent(ROUTE);
   return {
-    title: page?.seo.title ?? 'BKS PZ 88: Einzel- oder Sperrschließung',
+    title: page?.seo.title ?? 'BKS PZ88 Profilzylinder nach Größe',
     description:
-      page?.seo.description
-      ?? 'BKS PZ 88 Schließzylinder in Messing vernickelt nach Ihren Maßen: jeder Zylinder mit eigener Schließung '
-        + 'oder mehrere Türen mit einem gemeinsamen Schlüssel.',
-    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
+      page?.seo.description ??
+      'Original BKS PZ88 Doppelzylinder in 29 Größen von 27/27 bis 50/50 mm, verschieden- oder gleichschließend, mit oder ohne Gefahrenfunktion.',
+    ...seoAdresse(page?.seo, { canonical: PFAD }),
   };
 }
 
-/** Maßwahl der Preisbeispiele (Briefing); die Preise rechnet die Formel aus der Preisliste. */
-const BEISPIELE: Array<Pick<Pz88Zylinder, 'ausfuehrung' | 'aussenMm' | 'innenMm'>> = [
-  { ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31 },
-  { ausfuehrung: 'doppel-standard', aussenMm: 45, innenMm: 45 },
-  { ausfuehrung: 'doppel-gf-beidseitig', aussenMm: 45, innenMm: 45 },
-  { ausfuehrung: 'knauf', aussenMm: 45, innenMm: 45 },
-  { ausfuehrung: 'halb', aussenMm: 31 },
-];
-
-/** Schlüsselbeispiel des Briefings: eine Gruppe mit zwei Doppelzylindern im 30er-Bereich und fünf Schlüsseln. */
-function schluesselBeispiel(daten: BksPz88Daten) {
-  const aufstellung = preisAufstellung(daten, {
-    weg: 'sperr',
-    gruppen: [
-      {
-        uid: 'beispiel',
-        name: 'Beispiel',
-        schluessel: 5,
-        zylinder: [{ uid: 'z1', ausfuehrung: 'doppel-standard', aussenMm: 31, innenMm: 31, menge: 2 }],
-      },
-    ],
-  });
-  const posten = aufstellung.bloecke[0]?.posten[0];
-  return posten?.angeboten ? { aufstellung, posten } : null;
-}
-
-/** Fragen nur mit Aussagen aus der Preisliste und dem Briefing. */
-function fragen(daten: BksPz88Daten) {
-  const r = daten.regeln;
-  return [
-    {
-      question: 'Was unterscheidet Einzelschließung und Sperrschließung?',
-      answer:
-        'Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung: Die Bürotür öffnet nicht mit dem '
-        + 'Kellerschlüssel. Bei der Sperrschließung schließen alle Zylinder einer Gruppe mit demselben Schlüssel, '
-        + 'etwa Haustür, Garage und Nebentür. Mehrere voneinander getrennte Gruppen sind in einer Bestellung möglich.',
-    },
-    {
-      question: 'Wie viele Schlüssel sind dabei?',
-      answer:
-        `${daten.hinweise.schluessel} Jeder weitere Schlüssel kostet ${formatCents(r.schluesselCents)}. Je Schließung `
-        + `wählen Sie ${r.schluesselMin} bis ${r.schluesselMax} Schlüssel. Bei der Einzelschließung ist jeder Zylinder `
-        + 'eine eigene Schließung, bei der Sperrschließung jede Gruppe.',
-    },
-    {
-      question: 'Ab welcher Länge kostet ein Zylinder mehr?',
-      answer: `${daten.hinweise.verlaengerung} Jede Stufe kostet ${formatCents(r.verlaengerungJeStufeUndSeiteCents)} je Seite.`,
-    },
-    { question: 'Welches Maß gilt beim Knaufzylinder?', answer: daten.hinweise.knauf },
-    { question: 'Welches Maß gilt beim Halbzylinder?', answer: daten.hinweise.halb },
-    {
-      question: 'Was bedeutet einseitige Gefahrenfunktion außen?',
-      answer:
-        'Mit Gefahrenfunktion lässt sich der Zylinder mit dem Schlüssel bedienen, auch wenn auf der anderen Seite '
-        + `ein Schlüssel steckt. ${daten.hinweise.gfEinseitig}`,
-    },
-    { question: 'Gibt es eine Ausführung mit Freilauf?', answer: daten.hinweise.freilauf },
-    { question: 'Bekomme ich eine Sicherungskarte?', answer: PZ88_NACHBESTELLUNG },
-    { question: 'Was bedeutet die Typnummer, etwa 8890?', answer: daten.lieferumfang },
-  ];
-}
-
-const SCHRITTE = [
-  {
-    title: 'Stulpschraube suchen',
-    body: 'Das ist die lange Schraube in der Türkante, die den Zylinder hält. Von ihrer Mitte aus messen Sie.',
-  },
-  {
-    title: 'Außenmaß A messen',
-    body: 'Von der Mitte der Stulpschraube bis zum Ende des Zylinders auf der Außenseite der Tür.',
-  },
-  {
-    title: 'Innenmaß B messen',
-    body: 'Von der Mitte der Stulpschraube bis zum Ende auf der Innenseite. Beim Knaufzylinder ist das die Knaufseite. Ein Halbzylinder hat dieses Maß nicht.',
-  },
-  {
-    title: 'Jede Tür einzeln notieren',
-    body: 'Türen im selben Haus haben oft verschiedene Maße. Notieren Sie sie getrennt, mit der Bezeichnung der Tür.',
-  },
-];
-
 export default async function BksPz88Seite() {
-  const [page, daten, katalog, fotos, settings] = await Promise.all([
-    getPageContent(ROUTE),
-    getBksPz88(),
-    getCollection('cylinderCatalog'),
-    getBildstellen(),
-    getSettings(),
-  ]);
-  const r = daten.regeln;
-  const faq = page?.faq.length ? page.faq : fragen(daten);
-  const alleMasse = daten.ausfuehrungen.flatMap((a) => [...a.aussenMm, ...(a.innenMm ?? [])]);
-  const abPreis = Math.min(...daten.ausfuehrungen.map((a) => abPreisCents(daten, a)));
-  const beispiele = BEISPIELE.flatMap((b) => {
-    const a = ausfuehrungVon(daten, b.ausfuehrung);
-    const preis = stueckpreisCents(daten, b);
-    return a && preis !== null ? [{ name: ausfuehrungsName(a), masse: masseText(a, b.aussenMm, b.innenMm), preis }] : [];
-  });
-  const mitSchluesseln = schluesselBeispiel(daten);
-  const kurztext =
-    page?.subline
-    ?? `${NAME} in ${PZ88_AUSFUEHRUNG}, gefertigt nach Ihren Maßen. Sie wählen, ob jeder Zylinder seine eigene Schließung bekommt oder mehrere Türen mit einem Schlüssel schließen.`;
-  const crumbs = [{ href: `/${ROUTE}`, label: NAME }];
+  const [artikel, settings, fotos] = await Promise.all([artikelLaden(), getSettings(), getBildstellen()]);
+  if (!artikel) notFound();
 
+  const ab = abPreisCents(artikel);
+  const tabelle = preisTabelle(artikel);
+  const spalten = schliessarten(artikel).flatMap((s) => gefahrenfunktionen(artikel).map((g) => ({ s, g })));
+  const versand = versandartenFuer(artikel, settings.shipping);
+  const produkt = produktJsonLd(artikel);
+  const crumbs = [
+    { href: '/shop', label: 'Shop' },
+    { href: PFAD, label: 'BKS PZ88' },
+  ];
+  // Ein vom Betrieb hochgeladenes Produktfoto (Bildstelle) geht vor dem Symbolbild der Bauform (A-119).
   const produktFoto = mitFoto(
     {
       stelle: 'bks-pz-88-produkt',
@@ -190,108 +112,70 @@ export default async function BksPz88Seite() {
     },
     fotos,
   );
+  // Messzeichnung (Bildstelle „bks-pz-88-kopf“): Ein Foto des Betriebs ersetzt die Zeichnung, sonst steht die Grafik.
+  const messFoto = fotoDerStelle(
+    mitFoto({ stelle: 'bks-pz-88-kopf', motif: 'Messzeichnung Profilzylinder mit Außenmaß A und Innenmaß B', ratio: '16/9' }, fotos),
+  );
 
-  const fakten = [
-    { label: 'Ausführungen', value: `${daten.ausfuehrungen.length} Servicetypen` },
-    { label: 'Maße je Seite', value: masseBereich(alleMasse) },
-    { label: 'Schlüssel', value: `${r.schluesselInklusive} je Schließung enthalten` },
-    { label: 'Zylinder', value: `ab ${formatCents(abPreis)}` },
+  const versandSatz = versand.length
+    ? versand.map((v) => `${v.label}: ${v.priceCents > 0 ? formatCents(v.priceCents) : 'kostenlos'}`).join(' · ')
+    : null;
+
+  const fragen = [
+    { question: 'Was bedeutet verschiedenschließend?', answer: TEXT.verschieden },
+    {
+      question: 'Was bedeutet gleichschließend, und wie bestelle ich mehrere Zylinder mit einem Schlüssel?',
+      answer: `${TEXT.gleich} Wählen Sie bei jeder Größe „Gleichschließend“ und legen Sie alle Zylinder in eine Bestellung, auch wenn die Türen verschiedene Größen brauchen.`,
+    },
+    { question: 'Wozu dient die Not- und Gefahrenfunktion?', answer: `${TEXT.mit} Ohne Gefahrenfunktion gilt: ${TEXT.ohne}` },
+    { question: 'Warum gibt es 27-mm-Größen nur ohne Gefahrenfunktion?', answer: TEXT.mass27 },
+    { question: 'Wie messe ich die richtige Größe?', answer: `${TEXT.messen} ${TEXT.beispiel}` },
+    { question: 'Was ist im Lieferumfang enthalten?', answer: `${artikel.scope}.` },
+    {
+      question: 'Bekomme ich eine Sicherungskarte, und kann ich Schlüssel nachbestellen?',
+      answer: `${PZ88_NACHBESTELLUNG} Zusätzliche Schlüssel fragen Sie bitte bei uns an.`,
+    },
+    ...(versandSatz
+      ? [{ question: 'Was kostet der Versand?', answer: `${versandSatz}. Die Versandart wählen Sie im Warenkorb.` }]
+      : []),
   ];
-
-  // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
-  const kopfFoto = mitFoto({ stelle: 'bks-pz-88-kopf', motif: 'Messzeichnung Profilzylinder mit Außenmaß A und Innenmaß B', ratio: '16/9' }, fotos).bild;
 
   return (
     <>
       <JsonLd
         data={pageGraphSchema({
-          path: `/${ROUTE}`,
-          name: page?.headline ?? `${NAME}: Einzel- oder Sperrschließung`,
-          service: { name: `${NAME} Schließzylinder nach Maß`, description: kurztext },
-          description: page?.seo.description,
+          path: PFAD,
+          name: artikel.name,
+          description: artikel.seo.description,
           crumbs,
-          faq,
+          faq: fragen,
         })}
       />
+      {produkt && <JsonLd data={produkt} />}
 
-      <PageHeader
-        art="themenwelt"
-        bild={{ foto: kopfFoto }}
-        eyebrow={PROCESS_LABELS.direktkauf.label}
-        title={page?.headline ?? `${NAME}: Einzel- oder Sperrschließung`}
-        lead={kurztext}
-        crumbs={crumbs}
-        actions={
-          <>
-            <ButtonLink href="/bks-pz-88/einzelschliessung" size="lg" pfeil className="w-full sm:w-auto">
-              Einzelschließung
-            </ButtonLink>
-            <PfeilLink href="/bks-pz-88/sperrschliessung" variante="sektion">
-              Sperrschließung
-            </PfeilLink>
-          </>
-        }
-      >
-        <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
-          {fakten.map((fakt, index) => (
-            <div
-              key={fakt.label}
-              className={cn(
-                'py-4 pr-3 sm:pr-4',
-                index % 2 === 1 && 'border-l border-border pl-3 sm:pl-4',
-                index >= 2 && 'border-t border-border sm:border-t-0',
-                index === 2 && 'sm:border-l sm:border-border sm:pl-4',
-              )}
-            >
-              <dt className="text-caption font-semibold text-foreground-muted">{fakt.label}</dt>
-              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">{fakt.value}</dd>
+      <div className="shell pt-2">
+        <Breadcrumbs crumbs={crumbs} className="mb-2 lg:mb-4" />
+      </div>
+
+      <Section tight className="pt-4 lg:pt-6">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-10">
+          <div className="min-w-0">
+            <div className="rounded-karte border border-border bg-surface p-4 sm:p-6">
+              {/* Ohne Foto des Betriebs das Symbolbild der Bauform mit der Zeile „Symbolbild“; ein Foto hat Vorrang. */}
+              <Bildrahmen
+                bildId={SYSTEM_BILD['bks-pz-88']}
+                kaufweg
+                foto={fotoDerStelle(produktFoto)}
+                ratio="4/3"
+                sizes="(min-width: 1024px) 560px, 100vw"
+                lcp
+              />
+              <p className="mt-3 text-small font-semibold text-foreground">Original BKS PZ88</p>
             </div>
-          ))}
-        </dl>
-        <PreisHinweis alle className="mt-2" />
-      </PageHeader>
-
-      <Section id="wege" labelledBy="wege-titel" tight>
-        <SectionHeading
-          id="wege-titel"
-          title="Einzelschließung oder Sperrschließung?"
-          lead="Die Frage ist, welche Türen mit demselben Schlüssel schließen sollen. Beide Wege enden mit einer vollständigen Übersicht und erst dann im Warenkorb."
-        />
-        <ul className="mt-8 grid gap-6 md:grid-cols-2 md:gap-gutter">
-          {WEGE.map((weg) => (
-            <li key={weg.href} className="flex flex-col rounded-karte border border-border bg-surface p-6 lg:p-8">
-              <h3 className="text-title-sm font-semibold text-foreground">{weg.titel}</h3>
-              <p className="mt-2 text-small leading-relaxed text-foreground-muted">{weg.satz}</p>
-              <p className="mt-2 text-small leading-relaxed text-foreground">{weg.beispiel}</p>
-              <div className="mt-auto pt-6">
-                <ButtonLink href={weg.href} size="lg" pfeil className="w-full">
-                  {weg.knopf}
-                </ButtonLink>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 max-w-[797px] text-small leading-relaxed text-foreground-muted">
-          Über diese Wege bestellen Sie bis zu {PZ88_GRENZEN.einzelZylinder} Zylinder mit eigener Schließung oder bis zu{' '}
-          {PZ88_GRENZEN.gruppen} Schließgruppen mit je bis zu {PZ88_GRENZEN.zylinderJeGruppe} Zylindern. Für größere
-          Vorhaben oder unterschiedliche Rechte je Schlüssel stellen Sie eine{' '}
-          <Link href="/schliessanlagen" className="font-semibold text-accent hover:underline">
-            kostenlose Anfrage für Schließanlagen
-          </Link>
-          .
-        </p>
-      </Section>
-
-      <Section id="ausfuehrungen" tone="muted" labelledBy="produkt-titel">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
-          <div className="lg:col-span-5">
-            <SectionHeading id="produkt-titel" title={`Was ist ${NAME}?`} />
             <dl className="mt-6 border-t border-border text-small">
               {[
-                { label: 'Bauart', value: daten.lieferumfang },
-                { label: 'Ausführung', value: PZ88_AUSFUEHRUNG },
-                { label: 'Technische Grundlage', value: daten.technischeGrundlage },
-                { label: 'Freilauf', value: daten.hinweise.freilauf },
+                { label: 'Lieferumfang', value: artikel.scope },
+                ...artikel.properties.map((p) => ({ label: p.name, value: p.value })),
               ].map((zeile) => (
                 <div key={zeile.label} className="grid gap-1 border-b border-border py-3 sm:grid-cols-3 sm:gap-4">
                   <dt className="font-semibold text-foreground-muted">{zeile.label}</dt>
@@ -300,184 +184,217 @@ export default async function BksPz88Seite() {
               ))}
             </dl>
           </div>
-          <div className="lg:col-span-7">
-            {/* Ohne Foto des Betriebs das Symbolbild der Bauform mit der Zeile „Symbolbild“ (A-119); ein Foto hat Vorrang. */}
-            <Bildrahmen
-              bildId={SYSTEM_BILD['bks-pz-88']}
-              kaufweg
-              foto={fotoDerStelle(produktFoto)}
-              ratio="4/3"
-              sizes="(min-width: 1024px) 609px, 100vw"
-            />
-          </div>
-        </div>
 
-        <h3 className="mt-12 text-title-sm font-semibold text-foreground">Ausführungen und Maße</h3>
-        <ul className="mt-4 border-t border-border">
-          {daten.ausfuehrungen.map((a) => (
-            <li key={a.id} className="grid gap-2 border-b border-border py-4 md:grid-cols-12 md:gap-gutter">
-              <div className="md:col-span-5">
-                <p className="text-body font-semibold text-foreground">{ausfuehrungsName(a)}</p>
-                <p className="font-mono text-small tabular-nums text-foreground-muted">BKS-Servicetyp {a.servicetyp}</p>
-              </div>
-              <p className="text-small text-foreground-muted md:col-span-4">
-                {hatInnenmass(a) ? (
-                  <>
-                    außen <span className="font-mono tabular-nums text-foreground">{masseBereich(a.aussenMm)}</span>, innen{' '}
-                    <span className="font-mono tabular-nums text-foreground">{masseBereich(a.innenMm ?? [])}</span>
-                  </>
-                ) : (
-                  <>
-                    ein Maß <span className="font-mono tabular-nums text-foreground">{masseBereich(a.aussenMm)}</span>
-                  </>
-                )}
-              </p>
-              <p className="text-small text-foreground-muted md:col-span-3 md:text-right">
-                ab <span className="font-semibold tabular-nums text-foreground">{formatCents(abPreisCents(daten, a))}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
-        <PreisHinweis alle className="mt-3" />
-      </Section>
-
-      <Section id="messen" labelledBy="messen-titel">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
-          <div className="lg:col-span-5">
-            {/* Kleine Zeichnung neben dem Messhilfe-Text (DE-06, Runde 5); die Messfigur mit Maß A und B bleibt
-                (A-092-41). Ohne Bild im Register steht nur die Überschrift. */}
-            <div className="flex items-start gap-6">
-              <SectionHeading id="messen-titel" title={katalog.measuringInfo.title} lead={katalog.measuringInfo.body} />
-              <KleineZeichnung bildId="DE-06" groesse={112} className="ml-auto" />
+          <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+            <p className="text-small font-medium text-foreground-muted">BKS</p>
+            <h1 className="mt-1 text-balance text-seitentitel font-bold text-foreground">{artikel.name}</h1>
+            <p className="mt-2 text-body text-foreground-muted">
+              Doppelzylinder · Original BKS{ab !== null ? ` · 29 Größen ab ${formatCents(ab)}` : ''}
+            </p>
+            <div className="mt-6">
+              <Pz88Kauf
+                artikel={{
+                  id: artikel.id,
+                  name: artikel.name,
+                  merkmale: artikel.merkmale,
+                  varianten: artikel.varianten,
+                  maxQty: artikel.maxQty,
+                  shippingClass: artikel.shippingClass,
+                }}
+              />
             </div>
-            <ol className="mt-7 border-t border-border">
-              {SCHRITTE.map((schritt) => (
-                <li key={schritt.title} className="border-b border-border py-5">
-                  <p className="text-title-sm font-semibold text-foreground">{schritt.title}</p>
-                  <p className="mt-1 text-small text-foreground-muted">{schritt.body}</p>
-                </li>
-              ))}
-            </ol>
-            <ul className="mt-6 space-y-2 text-small text-foreground-muted">
-              <li><span className="font-semibold text-foreground">Knaufzylinder:</span> {daten.hinweise.knauf}</li>
-              <li><span className="font-semibold text-foreground">Halbzylinder:</span> {daten.hinweise.halb}</li>
-              <li><span className="font-semibold text-foreground">Einseitige Gefahrenfunktion außen:</span> {daten.hinweise.gfEinseitig}</li>
-            </ul>
-            <Alert tone="warning" title="Maße vor der Bestellung prüfen" className="mt-7">
-              Die Zylinder werden nach Ihren Angaben gefertigt. Ein zu kurzer Zylinder lässt sich nicht sicher schließen, ein
-              zu langer steht vor.
+            {/* Berechtigung bei Nachbestellungen (R13), wie in den bisherigen PZ-88-Wegen. */}
+            <Alert tone="nachweis" title="Ohne Sicherungskarte" className="mt-6">
+              <p>{PZ88_NACHBESTELLUNG}</p>
             </Alert>
-            <Link
-              href="/ratgeber/zylinder-richtig-ausmessen"
-              className="mt-4 inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
-            >
-              <GlyphLineal size={16} />
-              Ausführliche Anleitung zum Ausmessen
-            </Link>
-          </div>
-          <div className="lg:col-span-7">
-            <ImagePlaceholder slot={katalog.measuringFigure} />
           </div>
         </div>
+
+        <nav aria-label="Abschnitte" className="mt-10 border-y border-border">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 py-2">
+            {ANKER.map((a) => (
+              <li key={a.href}>
+                <a href={a.href} className="inline-flex min-h-11 items-center text-small font-semibold text-accent hover:underline">
+                  {a.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Section>
 
-      <Section id="preise" tone="muted" labelledBy="preise-titel">
+      <Section id="beschreibung" labelledBy="beschreibung-titel" tight>
+        <SectionHeading id="beschreibung-titel" title="Beschreibung" lead={artikel.description} />
+        <p className="mt-4 max-w-[797px] text-body leading-relaxed text-foreground">{TEXT.kurz}</p>
+
+        <h3 className="mt-10 text-title-sm font-semibold text-foreground">Verschiedenschließend oder gleichschließend?</h3>
+        <ul className="mt-4 grid gap-6 md:grid-cols-2 md:gap-gutter">
+          <li className="flex flex-col rounded-karte border border-border bg-surface p-6">
+            <h4 className="text-body font-semibold text-foreground">Verschiedenschließend</h4>
+            <div className="mt-4 flex justify-center">
+              <GrafikVerschiedenschliessend />
+            </div>
+            <p className="mt-4 text-small leading-relaxed text-foreground-muted">{TEXT.verschieden}</p>
+          </li>
+          <li className="flex flex-col rounded-karte border border-border bg-surface p-6">
+            <h4 className="text-body font-semibold text-foreground">Gleichschließend</h4>
+            <div className="mt-4 flex justify-center">
+              <GrafikGleichschliessend />
+            </div>
+            <p className="mt-4 text-small leading-relaxed text-foreground-muted">{TEXT.gleich}</p>
+          </li>
+        </ul>
+
+        <h3 className="mt-10 text-title-sm font-semibold text-foreground">Not- und Gefahrenfunktion</h3>
+        <ul className="mt-4 grid gap-6 md:grid-cols-2 md:gap-gutter">
+          <li className="rounded-karte bg-surface-muted p-6">
+            <h4 className="text-body font-semibold text-foreground">Ohne</h4>
+            <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+              Ein innen steckender Schlüssel kann das Aufschließen von außen verhindern.
+            </p>
+          </li>
+          <li className="rounded-karte bg-surface-muted p-6">
+            <h4 className="text-body font-semibold text-foreground">Mit</h4>
+            <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+              Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.
+            </p>
+          </li>
+        </ul>
+        <p className="mt-4 max-w-[797px] text-small leading-relaxed text-foreground-muted">{TEXT.mass27}</p>
+
+        {artikel.gpsr?.manufacturerName && (
+          <>
+            <h3 className="mt-10 text-title-sm font-semibold text-foreground">Hersteller</h3>
+            <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+              {artikel.gpsr.manufacturerName}
+              {artikel.gpsr.manufacturerAddress ? `, ${artikel.gpsr.manufacturerAddress}` : ''}
+              {artikel.gpsr.manufacturerWebsite && (
+                <>
+                  {' · '}
+                  <a
+                    href={artikel.gpsr.manufacturerWebsite}
+                    rel="noopener noreferrer"
+                    className="font-semibold text-accent hover:underline"
+                  >
+                    Herstellerinformation
+                  </a>
+                </>
+              )}
+            </p>
+          </>
+        )}
+      </Section>
+
+      <Section id="messen" tone="muted" labelledBy="messen-titel" tight>
+        <SectionHeading id="messen-titel" title="Zylindergröße richtig messen" lead={TEXT.messen} />
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
+          <figure className="rounded-karte border border-border bg-surface p-4 sm:p-6 lg:col-span-7">
+            {messFoto ? (
+              <Bildrahmen foto={messFoto} ratio="16/9" sizes="(min-width: 1024px) 640px, 100vw" />
+            ) : (
+              <GrafikMessen aussen={31} innen={40} />
+            )}
+            <figcaption className="mt-3 text-small leading-relaxed text-foreground-muted">
+              Beispiel 31/40 mm: Gesamtlänge 71 mm. Von der Mitte der Befestigungsschraube bis zur Außenkante des jeweiligen
+              Türbeschlags messen.
+            </figcaption>
+          </figure>
+          <ol className="grid gap-4 lg:col-span-5">
+            {MESS_SCHRITTE.map((schritt, index) => (
+              <li key={schritt.titel} className="flex gap-4">
+                <span
+                  aria-hidden="true"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface font-semibold tabular-nums text-accent"
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <p className="text-body font-semibold text-foreground">{schritt.titel}</p>
+                  <p className="mt-1 text-small leading-relaxed text-foreground-muted">{schritt.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="mt-8 max-w-[797px] text-small leading-relaxed text-foreground">{TEXT.beispiel}</p>
+      </Section>
+
+      <Section id="preise" labelledBy="preise-titel" tight>
         <SectionHeading
           id="preise-titel"
-          title="So setzt sich der Preis zusammen"
-          lead={`Der Grundpreis hängt von der Bauform ab. ${daten.hinweise.verlaengerung} Jede Stufe kostet ${formatCents(r.verlaengerungJeStufeUndSeiteCents)} je Seite.`}
+          title="Preise aller Größen"
+          lead="Preis je Stück. Ein Strich heißt: in dieser Größe nicht angeboten."
         />
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-gutter">
-          <dl className="border-t border-border text-small">
-            {[
-              { label: 'Doppelzylinder', value: formatCents(r.doppelzylinderCents) },
-              { label: 'Aufpreis Gefahrenfunktion (Doppelzylinder)', value: `+ ${formatCents(r.gefahrenfunktionAufpreisCents)}` },
-              { label: 'Knaufzylinder, einseitige Gefahrenfunktion inklusive', value: formatCents(r.knaufzylinderCents) },
-              { label: 'Halbzylinder', value: formatCents(r.halbzylinderCents) },
-              { label: 'Je Verlängerungsstufe und Seite', value: `+ ${formatCents(r.verlaengerungJeStufeUndSeiteCents)}` },
-              { label: `Schlüssel je Schließung`, value: `${r.schluesselInklusive} enthalten` },
-              { label: 'Jeder weitere Schlüssel', value: formatCents(r.schluesselCents) },
-            ].map((zeile) => (
-              <div key={zeile.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border py-3">
-                <dt className="text-foreground-muted">{zeile.label}</dt>
-                <dd className="whitespace-nowrap font-semibold tabular-nums text-foreground">{zeile.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div>
-            <h3 className="text-caption font-semibold text-foreground-muted">Preisbeispiele je Zylinder</h3>
-            <ul className="mt-2 border-t border-border">
-              {beispiele.map((b) => (
-                <li key={`${b.name}-${b.masse}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border py-3">
-                  <span className="text-small text-foreground">
-                    {b.name}
-                    <span className="block text-foreground-muted">{b.masse}</span>
-                  </span>
-                  <span className="whitespace-nowrap text-body font-semibold tabular-nums text-foreground">{formatCents(b.preis)}</span>
-                </li>
+        <div className="table-scroll mt-6">
+          <table className="w-full min-w-[640px] border-collapse text-small">
+            <caption className="sr-only">Preise des BKS PZ88 je Größe, Schließart und Gefahrenfunktion, je Stück in Euro.</caption>
+            <thead>
+              <tr className="border-b border-border-strong text-left align-bottom">
+                <th scope="col" className="py-2 pr-4 font-semibold text-foreground-muted">
+                  Größe (mm)
+                </th>
+                {spalten.map(({ s, g }) => (
+                  <th key={preisSchluessel(s, g)} scope="col" className="py-2 pr-4 text-right font-semibold text-foreground-muted">
+                    {s}
+                    <br />
+                    <span className="font-normal">{g}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {tabelle.map((zeile) => (
+                <tr key={zeile.groesse} className="border-b border-border">
+                  <th scope="row" className="py-2 pr-4 text-left font-semibold tabular-nums text-foreground">
+                    {kurzmass(zeile.groesse)}
+                  </th>
+                  {spalten.map(({ s, g }) => {
+                    const preis = zeile.preise[preisSchluessel(s, g)];
+                    return (
+                      <td key={preisSchluessel(s, g)} className="py-2 pr-4 text-right tabular-nums text-foreground">
+                        {preis ? formatCents(preis) : <span aria-label="nicht angeboten">–</span>}
+                      </td>
+                    );
+                  })}
+                </tr>
               ))}
-            </ul>
-            {mitSchluesseln && (
-              <p className="mt-4 text-small leading-relaxed text-foreground-muted">
-                Beispiel Sperrschließung: eine Gruppe mit {mitSchluesseln.posten.menge} Doppelzylindern{' '}
-                {masseText(mitSchluesseln.posten.ausfuehrung, mitSchluesseln.posten.aussenMm, mitSchluesseln.posten.innenMm)} und{' '}
-                {mitSchluesseln.aufstellung.schluesselGesamt} Schlüsseln kostet{' '}
-                <span className="whitespace-nowrap tabular-nums text-foreground">
-                  {mitSchluesseln.posten.menge} × {formatCents(mitSchluesseln.posten.stueckCents)}
-                </span>{' '}
-                plus{' '}
-                <span className="whitespace-nowrap tabular-nums text-foreground">
-                  {mitSchluesseln.aufstellung.schluesselZusaetzlich} × {formatCents(r.schluesselCents)}
-                </span>{' '}
-                für die zusätzlichen Schlüssel, zusammen{' '}
-                <span className="whitespace-nowrap font-semibold tabular-nums text-foreground">
-                  {formatCents(mitSchluesseln.aufstellung.summeCents)}
-                </span>
-                . Die Schlüssel zählen einmal für die ganze Gruppe.
-              </p>
-            )}
-          </div>
+            </tbody>
+          </table>
         </div>
-        <PreisHinweis alle className="mt-6" />
-        <p className="mt-1 text-caption text-foreground-muted">Preisstand der Preisliste: {daten.preisstand}.</p>
+        <PreisHinweis className="mt-3" />
       </Section>
 
-      <Section tight labelledBy="lieferung-titel">
-        <SectionHeading id="lieferung-titel" title="Lieferung und Nachbestellung" />
-        <Alert tone="info" title="Ohne Sicherungskarte" className="mt-6 max-w-3xl">
-          {PZ88_NACHBESTELLUNG}
-        </Alert>
+      <Section id="fragen" tone="muted" labelledBy="fragen-titel" tight>
+        <SectionHeading id="fragen-titel" title="Häufige Fragen" />
+        <Accordion items={fragen} className="mt-6" />
       </Section>
 
-      <Section tone="muted" tight labelledBy="fragen-titel">
-        <SectionHeading id="fragen-titel" title={`Häufige Fragen zu ${NAME}`} />
-        <Accordion items={faq} className="mt-8" />
+      <Section id="weitere" labelledBy="weitere-titel" tight>
+        <SectionHeading
+          id="weitere-titel"
+          title="Knauf-, Halbzylinder oder mehrere Schließgruppen?"
+          lead="Für andere Bauformen, Längen über 60 mm und getrennte Schließgruppen stellen Sie BKS-PZ-88-Servicezylinder nach Maß zusammen. Dort gilt die eigene Preisliste dieser Ausführungen."
+        />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <ButtonLink href="/bks-pz-88/einzelschliessung" variant="outline">
+            Einzelschließung zusammenstellen
+          </ButtonLink>
+          <ButtonLink href="/bks-pz-88/sperrschliessung" variant="outline">
+            Sperrschließung zusammenstellen
+          </ButtonLink>
+        </div>
+        <p className="mt-6 max-w-[797px] text-small leading-relaxed text-foreground-muted">
+          Zusätzliche Schlüssel oder eine Größe, die hier fehlt?{' '}
+          <Link href={artikelAnfragePfad(artikel.name)} prefetch={false} className="font-semibold text-accent hover:underline">
+            Fragen Sie uns an
+          </Link>
+          . Für größere Vorhaben gibt es die{' '}
+          <Link href="/schliessanlagen" className="font-semibold text-accent hover:underline">
+            kostenlose Anfrage für Schließanlagen
+          </Link>
+          .
+        </p>
       </Section>
-
-      <Section tight labelledBy="weiter-titel">
-        <SectionHeading id="weiter-titel" title="Passende Bereiche" />
-        <ul className="mt-8 border-t border-border">
-          {[
-            { href: '/gleichschliessende-zylinder', label: 'Gleichschließende Zylinder mit Optionen zusammenstellen' },
-            { href: '/schliessanlagen', label: 'Schließanlage planen' },
-            { href: '/ratgeber/zylinder-richtig-ausmessen', label: 'Zylinder richtig ausmessen' },
-            { href: '/service-und-termin/kontakt', label: 'Frage zu BKS PZ 88 stellen' },
-          ].map((link) => (
-            <li key={link.href} className="border-b border-border">
-              <Link href={link.href} className="group flex min-h-touch-lg items-center justify-between gap-4 py-5">
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">{link.label}</span>
-                <GlyphPfeilRechts
-                  size={18}
-                  className="shrink-0 text-foreground-muted transition-transform duration-quick zeiger:group-hover:translate-x-1"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <AbschlussBand settings={settings} anfrage={{ href: '/bks-pz-88/einzelschliessung', label: 'Einzelschließung' }} />
     </>
   );
 }

@@ -14,6 +14,7 @@ import {
   type VorgangsAenderung,
 } from './payload-mapping';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
+import { FESTARTIKEL, mitFestartikeln } from '@/lib/festartikel';
 import { buildRecordId, buildReference, counterKey, nextSequenceFromExisting } from '@/lib/reference';
 import { bauformenSortiert, fahrzeugteile, umbauBeispieleFuer, type Fahrzeugartikel } from './fahrzeugteile';
 import { herstellerSortiert, kategorieAufloesen, kategorienSortiert, sichtbareKategorien, type KategorieTreffer } from './shop';
@@ -55,13 +56,18 @@ const readCached = cache((name: CollectionName) => adapter.read(name));
 
 /**
  * Sammlung, wie die öffentliche Seite sie sieht. Codelinien und Standardartikel
- * kommen ohne Beispiel-Einträge (A-046, src/lib/beispiele.ts): Listen, Detailseiten,
+ * kommen ohne Beispiel-Einträge, Standardartikel zusätzlich mit den Festartikeln (A-124) (A-046, src/lib/beispiele.ts): Listen, Detailseiten,
  * Sitemap, Strukturdaten, Warenkorb und Bestellung lesen alle hierüber und kennen
  * Beispiele deshalb nicht. Nur mit `SM24_BEISPIELE=1` (Tests) bleiben sie drin.
  */
 export async function getCollection<K extends CollectionName>(name: K): Promise<Collections[K]> {
   const inhalt = await readCached(name);
-  if (name === 'codeLines' || name === 'standardArticles') {
+  if (name === 'standardArticles') {
+    // Festartikel (A-124) gelten auch ohne Datenbank; ein gepflegter Artikel gleicher Kennung geht vor.
+    const gepflegt = oeffentlicheEintraege(inhalt as Collections['standardArticles']);
+    return mitFestartikeln(gepflegt, FESTARTIKEL) as Collections[K];
+  }
+  if (name === 'codeLines') {
     return oeffentlicheEintraege(inhalt as Array<{ example?: boolean }>) as Collections[K];
   }
   return inhalt as Collections[K];

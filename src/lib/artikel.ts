@@ -1,5 +1,6 @@
 import type { Graph, Product } from 'schema-dts';
 
+import { EIGENE_ARTIKELSEITEN } from '@/lib/artikel-seiten';
 import { gepflegt } from '@/lib/codelinie';
 import { istBestellbar, VERFUEGBARKEIT_LABEL } from '@/lib/data/shop';
 import { formatCents, formatNumber } from '@/lib/format';
@@ -32,8 +33,9 @@ export interface Preisstufe {
   priceCents: number;
 }
 
+/** Adresse eines Artikels; Artikel mit eigener Produktseite (A-124) zeigen dorthin. */
 export function artikelPfad(slug: string): string {
-  return `/artikel/${slug}`;
+  return Object.hasOwn(EIGENE_ARTIKELSEITEN, slug) ? EIGENE_ARTIKELSEITEN[slug] : `/artikel/${slug}`;
 }
 
 /**

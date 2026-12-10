@@ -26,6 +26,7 @@ const { startSignieren } = await import('@/lib/server/formular-schutz');
 const { resetRateLimits } = await import('@/lib/server/rate-limit');
 
 const MUSTER = codeLinesJson as CodeLine[];
+const { EIGENE_ARTIKELSEITEN, FESTARTIKEL } = await import('@/lib/festartikel');
 
 beforeEach(() => {
   vi.stubEnv('SM24_BEISPIELE', '');
@@ -45,7 +46,10 @@ describe('Beispiel-Einträge ohne SM24_BEISPIELE', () => {
     expect(await daten.getCodeLines()).toEqual([]);
     expect(await daten.getCodeLines(false)).toEqual([]);
     expect(await daten.getCollection('codeLines')).toEqual([]);
-    expect(await daten.getCollection('standardArticles')).toEqual([]);
+    // Ohne Beispiele bleiben nur die Festartikel (A-124); keiner davon ist ein Beispiel.
+    const artikel = await daten.getCollection('standardArticles');
+    expect(artikel).toEqual([...FESTARTIKEL]);
+    expect(artikel.every((a) => a.example === false)).toBe(true);
     expect(await daten.getCodeLine('ms-01')).toBeNull();
   });
 
@@ -62,7 +66,11 @@ describe('Beispiel-Einträge ohne SM24_BEISPIELE', () => {
     const pfade = (await sitemap()).map((eintrag) => new URL(eintrag.url).pathname);
     expect(pfade).toContain('/schluessel-nach-code');
     expect(pfade.filter((pfad) => pfad.startsWith('/schluessel-nach-code/'))).toEqual([]);
-    expect(pfade.filter((pfad) => pfad === '/artikel' || pfad.startsWith('/artikel/'))).toEqual([]);
+    // Artikeladressen nur für Festartikel (A-124) ohne eigene Seite; kein Beispielartikel.
+    const fest = FESTARTIKEL.filter((a) => !Object.hasOwn(EIGENE_ARTIKELSEITEN, a.slug)).map((a) => `/artikel/${a.slug}`);
+    expect(pfade.filter((pfad) => pfad.startsWith('/artikel/')).sort()).toEqual(fest.sort());
+    expect(pfade.includes('/artikel')).toBe(FESTARTIKEL.length > 0);
+    expect(pfade.filter((pfad) => pfad === '/bks-pz-88')).toHaveLength(1);
   });
 
   it('sind nicht bestellbar, auch wenn der Browser sie in den Warenkorb legt', async () => {

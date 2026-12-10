@@ -71,14 +71,19 @@ describe('DirektBestellen (A-110)', () => {
     expect(html.indexOf('href="/abus-magtec/gleichschliessend"')).toBeGreaterThan(einzel);
   });
 
-  it('BKS PZ 88 führt mit freigegebenen Preisen direkt in die Einzelschließung, die Sperrschließung steht darunter', () => {
-    const html = renderToStaticMarkup(<DirektBestellen {...props()} />);
-    expect(html).toContain('href="/bks-pz-88/einzelschliessung"');
-    expect(html).toContain('href="/bks-pz-88/sperrschliessung"');
-    // Ohne Freigabe führt „Zusammenstellen“ zur Systemseite, ohne Direktweg.
-    const ohne = renderToStaticMarkup(<DirektBestellen {...props({ bks: { ...defaults.bksPz88(), preiseBestaetigt: false } })} />);
-    expect(ohne).not.toContain('href="/bks-pz-88/einzelschliessung"');
-    expect(ohne).not.toContain('href="/bks-pz-88/sperrschliessung"');
+  it('BKS PZ88 führt zuerst zur Größenwahl, Einzel- und Sperrschließung stehen darunter (A-124)', () => {
+    const html = renderToStaticMarkup(<DirektBestellen {...props({ bksAb: 1690 })} />);
+    expect(html).toContain('BKS PZ88 Profilzylinder');
+    expect(html).toMatch(/href="\/bks-pz-88"[^>]*>Größe wählen</);
+    expect(html).toContain('href="/bks-pz-88#weitere"');
+    expect(html).toContain(`ab ${formatCents(1690)}`);
+    // Ohne Ab-Preis der Seite und ohne Freigabe der Preisliste führt „Zusammenstellen“ zur Seite, ohne Direktweg und Betrag.
+    const ohne = renderToStaticMarkup(
+      <DirektBestellen {...props({ bks: { ...defaults.bksPz88(), preiseBestaetigt: false }, bksAb: null })} />,
+    );
+    expect(ohne).not.toContain('Größe wählen');
+    expect(ohne).not.toContain('href="/bks-pz-88#weitere"');
+    expect(ohne).not.toContain(`ab ${formatCents(1690)}`);
   });
 
   it('der Konfigurator zeigt seinen Ab-Preis mit Pflichtzusatz nur, wenn einer übergeben wird (G9, R9)', () => {

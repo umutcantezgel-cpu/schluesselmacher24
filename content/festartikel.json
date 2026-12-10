@@ -1,0 +1,1155 @@
+{
+  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe und Preisliste „Schluesselmacher24_BKS_PZ88_Preise.xlsx“ der Inhaberin, Vorschlag vom 10.12.2026 (Reiter Varianten und Produkttexte). Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts.",
+  "artikel": [
+    {
+      "id": "bks-pz88-profilzylinder",
+      "slug": "bks-pz88-profilzylinder",
+      "name": "BKS PZ88 Profilzylinder",
+      "description": "Original BKS PZ88 Doppelzylinder aus Messing, matt vernickelt, mit fünf Stiftzuhaltungen. Für passende Türen mit Europrofilzylinder, etwa Haus-, Wohnungs-, Keller- oder Nebentüren. Das Schließsystem ist ohne Sicherungskarte.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "1 Profilzylinder, 3 passende Schlüssel je Zylinder und 1 Befestigungsschraube",
+      "properties": [
+        {
+          "name": "Bauform",
+          "value": "Doppelzylinder (Europrofil)"
+        },
+        {
+          "name": "Material",
+          "value": "Messing, matt vernickelt"
+        },
+        {
+          "name": "Zuhaltungen",
+          "value": "5 Stiftzuhaltungen"
+        },
+        {
+          "name": "Sicherungskarte",
+          "value": "ohne"
+        },
+        {
+          "name": "Modell",
+          "value": "BKS 8800, mit Gefahrenfunktion BKS 8812"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 1690,
+      "maxQty": 20,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Profilzylinder (Doppelzylinder) mit Schlüssel, freigestellt",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Profilzylinder",
+        "Doppelzylinder",
+        "Gleichschließend",
+        "Gefahrenfunktion"
+      ],
+      "seo": {
+        "title": "BKS PZ88 Profilzylinder nach Größe",
+        "description": "Original BKS PZ88 Doppelzylinder in 29 Größen von 27/27 bis 50/50 mm, verschieden- oder gleichschließend, mit oder ohne Gefahrenfunktion.",
+        "internalLinks": []
+      },
+      "example": false,
+      "gpsr": {
+        "manufacturerName": "BKS GmbH",
+        "manufacturerAddress": "Heidestraße 71, 42549 Velbert, Deutschland",
+        "manufacturerWebsite": "https://www.g-u.com/at-de/produkte/tuertechnik/schliess-und-zutrittskontrollsysteme/mechanische-schliesssysteme/pz-88"
+      },
+      "categoryId": "schliesstechnik-und-zubehoer",
+      "merkmale": [
+        {
+          "name": "Zylindergröße",
+          "werte": [
+            "27/27 mm (54 mm gesamt)",
+            "27/31 mm (58 mm gesamt)",
+            "27/35 mm (62 mm gesamt)",
+            "27/40 mm (67 mm gesamt)",
+            "27/45 mm (72 mm gesamt)",
+            "27/50 mm (77 mm gesamt)",
+            "31/31 mm (62 mm gesamt)",
+            "31/35 mm (66 mm gesamt)",
+            "31/40 mm (71 mm gesamt)",
+            "31/45 mm (76 mm gesamt)",
+            "31/50 mm (81 mm gesamt)",
+            "31/55 mm (86 mm gesamt)",
+            "31/60 mm (91 mm gesamt)",
+            "35/35 mm (70 mm gesamt)",
+            "35/40 mm (75 mm gesamt)",
+            "35/45 mm (80 mm gesamt)",
+            "35/50 mm (85 mm gesamt)",
+            "35/55 mm (90 mm gesamt)",
+            "35/60 mm (95 mm gesamt)",
+            "40/40 mm (80 mm gesamt)",
+            "40/45 mm (85 mm gesamt)",
+            "40/50 mm (90 mm gesamt)",
+            "40/55 mm (95 mm gesamt)",
+            "40/60 mm (100 mm gesamt)",
+            "45/45 mm (90 mm gesamt)",
+            "45/50 mm (95 mm gesamt)",
+            "45/55 mm (100 mm gesamt)",
+            "45/60 mm (105 mm gesamt)",
+            "50/50 mm (100 mm gesamt)"
+          ]
+        },
+        {
+          "name": "Schließart",
+          "werte": [
+            "Verschiedenschließend",
+            "Gleichschließend"
+          ]
+        },
+        {
+          "name": "Gefahrenfunktion",
+          "werte": [
+            "Ohne Gefahrenfunktion",
+            "Mit beidseitiger Gefahrenfunktion"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "pz88-27-27-vs-ohne",
+          "werte": [
+            "27/27 mm (54 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 1690
+        },
+        {
+          "id": "pz88-27-27-gs-ohne",
+          "werte": [
+            "27/27 mm (54 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2090
+        },
+        {
+          "id": "pz88-27-31-vs-ohne",
+          "werte": [
+            "27/31 mm (58 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 1690
+        },
+        {
+          "id": "pz88-27-31-gs-ohne",
+          "werte": [
+            "27/31 mm (58 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2090
+        },
+        {
+          "id": "pz88-27-35-vs-ohne",
+          "werte": [
+            "27/35 mm (62 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 1690
+        },
+        {
+          "id": "pz88-27-35-gs-ohne",
+          "werte": [
+            "27/35 mm (62 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2090
+        },
+        {
+          "id": "pz88-27-40-vs-ohne",
+          "werte": [
+            "27/40 mm (67 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2140
+        },
+        {
+          "id": "pz88-27-40-gs-ohne",
+          "werte": [
+            "27/40 mm (67 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2540
+        },
+        {
+          "id": "pz88-27-45-vs-ohne",
+          "werte": [
+            "27/45 mm (72 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2390
+        },
+        {
+          "id": "pz88-27-45-gs-ohne",
+          "werte": [
+            "27/45 mm (72 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2790
+        },
+        {
+          "id": "pz88-27-50-vs-ohne",
+          "werte": [
+            "27/50 mm (77 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2740
+        },
+        {
+          "id": "pz88-27-50-gs-ohne",
+          "werte": [
+            "27/50 mm (77 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3140
+        },
+        {
+          "id": "pz88-31-31-vs-ohne",
+          "werte": [
+            "31/31 mm (62 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 1690
+        },
+        {
+          "id": "pz88-31-31-gs-ohne",
+          "werte": [
+            "31/31 mm (62 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2090
+        },
+        {
+          "id": "pz88-31-31-vs-ngf",
+          "werte": [
+            "31/31 mm (62 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 1890
+        },
+        {
+          "id": "pz88-31-31-gs-ngf",
+          "werte": [
+            "31/31 mm (62 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2290
+        },
+        {
+          "id": "pz88-31-35-vs-ohne",
+          "werte": [
+            "31/35 mm (66 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2040
+        },
+        {
+          "id": "pz88-31-35-gs-ohne",
+          "werte": [
+            "31/35 mm (66 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2440
+        },
+        {
+          "id": "pz88-31-35-vs-ngf",
+          "werte": [
+            "31/35 mm (66 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2240
+        },
+        {
+          "id": "pz88-31-35-gs-ngf",
+          "werte": [
+            "31/35 mm (66 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2640
+        },
+        {
+          "id": "pz88-31-40-vs-ohne",
+          "werte": [
+            "31/40 mm (71 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2390
+        },
+        {
+          "id": "pz88-31-40-gs-ohne",
+          "werte": [
+            "31/40 mm (71 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2790
+        },
+        {
+          "id": "pz88-31-40-vs-ngf",
+          "werte": [
+            "31/40 mm (71 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2590
+        },
+        {
+          "id": "pz88-31-40-gs-ngf",
+          "werte": [
+            "31/40 mm (71 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2990
+        },
+        {
+          "id": "pz88-31-45-vs-ohne",
+          "werte": [
+            "31/45 mm (76 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2740
+        },
+        {
+          "id": "pz88-31-45-gs-ohne",
+          "werte": [
+            "31/45 mm (76 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3140
+        },
+        {
+          "id": "pz88-31-45-vs-ngf",
+          "werte": [
+            "31/45 mm (76 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2940
+        },
+        {
+          "id": "pz88-31-45-gs-ngf",
+          "werte": [
+            "31/45 mm (76 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3340
+        },
+        {
+          "id": "pz88-31-50-vs-ohne",
+          "werte": [
+            "31/50 mm (81 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3090
+        },
+        {
+          "id": "pz88-31-50-gs-ohne",
+          "werte": [
+            "31/50 mm (81 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3490
+        },
+        {
+          "id": "pz88-31-50-vs-ngf",
+          "werte": [
+            "31/50 mm (81 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3290
+        },
+        {
+          "id": "pz88-31-50-gs-ngf",
+          "werte": [
+            "31/50 mm (81 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3690
+        },
+        {
+          "id": "pz88-31-55-vs-ohne",
+          "werte": [
+            "31/55 mm (86 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3440
+        },
+        {
+          "id": "pz88-31-55-gs-ohne",
+          "werte": [
+            "31/55 mm (86 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3840
+        },
+        {
+          "id": "pz88-31-55-vs-ngf",
+          "werte": [
+            "31/55 mm (86 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3640
+        },
+        {
+          "id": "pz88-31-55-gs-ngf",
+          "werte": [
+            "31/55 mm (86 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4040
+        },
+        {
+          "id": "pz88-31-60-vs-ohne",
+          "werte": [
+            "31/60 mm (91 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3790
+        },
+        {
+          "id": "pz88-31-60-gs-ohne",
+          "werte": [
+            "31/60 mm (91 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4190
+        },
+        {
+          "id": "pz88-31-60-vs-ngf",
+          "werte": [
+            "31/60 mm (91 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3990
+        },
+        {
+          "id": "pz88-31-60-gs-ngf",
+          "werte": [
+            "31/60 mm (91 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4390
+        },
+        {
+          "id": "pz88-35-35-vs-ohne",
+          "werte": [
+            "35/35 mm (70 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2390
+        },
+        {
+          "id": "pz88-35-35-gs-ohne",
+          "werte": [
+            "35/35 mm (70 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2890
+        },
+        {
+          "id": "pz88-35-35-vs-ngf",
+          "werte": [
+            "35/35 mm (70 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2590
+        },
+        {
+          "id": "pz88-35-35-gs-ngf",
+          "werte": [
+            "35/35 mm (70 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3090
+        },
+        {
+          "id": "pz88-35-40-vs-ohne",
+          "werte": [
+            "35/40 mm (75 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 2740
+        },
+        {
+          "id": "pz88-35-40-gs-ohne",
+          "werte": [
+            "35/40 mm (75 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3140
+        },
+        {
+          "id": "pz88-35-40-vs-ngf",
+          "werte": [
+            "35/40 mm (75 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 2940
+        },
+        {
+          "id": "pz88-35-40-gs-ngf",
+          "werte": [
+            "35/40 mm (75 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3340
+        },
+        {
+          "id": "pz88-35-45-vs-ohne",
+          "werte": [
+            "35/45 mm (80 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3090
+        },
+        {
+          "id": "pz88-35-45-gs-ohne",
+          "werte": [
+            "35/45 mm (80 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3490
+        },
+        {
+          "id": "pz88-35-45-vs-ngf",
+          "werte": [
+            "35/45 mm (80 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3290
+        },
+        {
+          "id": "pz88-35-45-gs-ngf",
+          "werte": [
+            "35/45 mm (80 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3690
+        },
+        {
+          "id": "pz88-35-50-vs-ohne",
+          "werte": [
+            "35/50 mm (85 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3440
+        },
+        {
+          "id": "pz88-35-50-gs-ohne",
+          "werte": [
+            "35/50 mm (85 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3840
+        },
+        {
+          "id": "pz88-35-50-vs-ngf",
+          "werte": [
+            "35/50 mm (85 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3640
+        },
+        {
+          "id": "pz88-35-50-gs-ngf",
+          "werte": [
+            "35/50 mm (85 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4040
+        },
+        {
+          "id": "pz88-35-55-vs-ohne",
+          "werte": [
+            "35/55 mm (90 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3790
+        },
+        {
+          "id": "pz88-35-55-gs-ohne",
+          "werte": [
+            "35/55 mm (90 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4190
+        },
+        {
+          "id": "pz88-35-55-vs-ngf",
+          "werte": [
+            "35/55 mm (90 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3990
+        },
+        {
+          "id": "pz88-35-55-gs-ngf",
+          "werte": [
+            "35/55 mm (90 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4390
+        },
+        {
+          "id": "pz88-35-60-vs-ohne",
+          "werte": [
+            "35/60 mm (95 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4140
+        },
+        {
+          "id": "pz88-35-60-gs-ohne",
+          "werte": [
+            "35/60 mm (95 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4540
+        },
+        {
+          "id": "pz88-35-60-vs-ngf",
+          "werte": [
+            "35/60 mm (95 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4340
+        },
+        {
+          "id": "pz88-35-60-gs-ngf",
+          "werte": [
+            "35/60 mm (95 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4740
+        },
+        {
+          "id": "pz88-40-40-vs-ohne",
+          "werte": [
+            "40/40 mm (80 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3090
+        },
+        {
+          "id": "pz88-40-40-gs-ohne",
+          "werte": [
+            "40/40 mm (80 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3490
+        },
+        {
+          "id": "pz88-40-40-vs-ngf",
+          "werte": [
+            "40/40 mm (80 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3290
+        },
+        {
+          "id": "pz88-40-40-gs-ngf",
+          "werte": [
+            "40/40 mm (80 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3690
+        },
+        {
+          "id": "pz88-40-45-vs-ohne",
+          "werte": [
+            "40/45 mm (85 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3440
+        },
+        {
+          "id": "pz88-40-45-gs-ohne",
+          "werte": [
+            "40/45 mm (85 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3840
+        },
+        {
+          "id": "pz88-40-45-vs-ngf",
+          "werte": [
+            "40/45 mm (85 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3640
+        },
+        {
+          "id": "pz88-40-45-gs-ngf",
+          "werte": [
+            "40/45 mm (85 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4040
+        },
+        {
+          "id": "pz88-40-50-vs-ohne",
+          "werte": [
+            "40/50 mm (90 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3790
+        },
+        {
+          "id": "pz88-40-50-gs-ohne",
+          "werte": [
+            "40/50 mm (90 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4190
+        },
+        {
+          "id": "pz88-40-50-vs-ngf",
+          "werte": [
+            "40/50 mm (90 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3990
+        },
+        {
+          "id": "pz88-40-50-gs-ngf",
+          "werte": [
+            "40/50 mm (90 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4390
+        },
+        {
+          "id": "pz88-40-55-vs-ohne",
+          "werte": [
+            "40/55 mm (95 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4140
+        },
+        {
+          "id": "pz88-40-55-gs-ohne",
+          "werte": [
+            "40/55 mm (95 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4540
+        },
+        {
+          "id": "pz88-40-55-vs-ngf",
+          "werte": [
+            "40/55 mm (95 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4340
+        },
+        {
+          "id": "pz88-40-55-gs-ngf",
+          "werte": [
+            "40/55 mm (95 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4740
+        },
+        {
+          "id": "pz88-40-60-vs-ohne",
+          "werte": [
+            "40/60 mm (100 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4490
+        },
+        {
+          "id": "pz88-40-60-gs-ohne",
+          "werte": [
+            "40/60 mm (100 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4890
+        },
+        {
+          "id": "pz88-40-60-vs-ngf",
+          "werte": [
+            "40/60 mm (100 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4690
+        },
+        {
+          "id": "pz88-40-60-gs-ngf",
+          "werte": [
+            "40/60 mm (100 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 5090
+        },
+        {
+          "id": "pz88-45-45-vs-ohne",
+          "werte": [
+            "45/45 mm (90 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 3790
+        },
+        {
+          "id": "pz88-45-45-gs-ohne",
+          "werte": [
+            "45/45 mm (90 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4190
+        },
+        {
+          "id": "pz88-45-45-vs-ngf",
+          "werte": [
+            "45/45 mm (90 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 3990
+        },
+        {
+          "id": "pz88-45-45-gs-ngf",
+          "werte": [
+            "45/45 mm (90 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4390
+        },
+        {
+          "id": "pz88-45-50-vs-ohne",
+          "werte": [
+            "45/50 mm (95 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4140
+        },
+        {
+          "id": "pz88-45-50-gs-ohne",
+          "werte": [
+            "45/50 mm (95 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4540
+        },
+        {
+          "id": "pz88-45-50-vs-ngf",
+          "werte": [
+            "45/50 mm (95 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4340
+        },
+        {
+          "id": "pz88-45-50-gs-ngf",
+          "werte": [
+            "45/50 mm (95 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4740
+        },
+        {
+          "id": "pz88-45-55-vs-ohne",
+          "werte": [
+            "45/55 mm (100 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4490
+        },
+        {
+          "id": "pz88-45-55-gs-ohne",
+          "werte": [
+            "45/55 mm (100 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4890
+        },
+        {
+          "id": "pz88-45-55-vs-ngf",
+          "werte": [
+            "45/55 mm (100 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4690
+        },
+        {
+          "id": "pz88-45-55-gs-ngf",
+          "werte": [
+            "45/55 mm (100 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 5090
+        },
+        {
+          "id": "pz88-45-60-vs-ohne",
+          "werte": [
+            "45/60 mm (105 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4840
+        },
+        {
+          "id": "pz88-45-60-gs-ohne",
+          "werte": [
+            "45/60 mm (105 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 5240
+        },
+        {
+          "id": "pz88-45-60-vs-ngf",
+          "werte": [
+            "45/60 mm (105 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 5040
+        },
+        {
+          "id": "pz88-45-60-gs-ngf",
+          "werte": [
+            "45/60 mm (105 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 5440
+        },
+        {
+          "id": "pz88-50-50-vs-ohne",
+          "werte": [
+            "50/50 mm (100 mm gesamt)",
+            "Verschiedenschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4490
+        },
+        {
+          "id": "pz88-50-50-gs-ohne",
+          "werte": [
+            "50/50 mm (100 mm gesamt)",
+            "Gleichschließend",
+            "Ohne Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8800",
+          "priceCents": 4890
+        },
+        {
+          "id": "pz88-50-50-vs-ngf",
+          "werte": [
+            "50/50 mm (100 mm gesamt)",
+            "Verschiedenschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 4690
+        },
+        {
+          "id": "pz88-50-50-gs-ngf",
+          "werte": [
+            "50/50 mm (100 mm gesamt)",
+            "Gleichschließend",
+            "Mit beidseitiger Gefahrenfunktion"
+          ],
+          "artikelnummer": "BKS 8812",
+          "priceCents": 5090
+        }
+      ]
+    }
+  ]
+}

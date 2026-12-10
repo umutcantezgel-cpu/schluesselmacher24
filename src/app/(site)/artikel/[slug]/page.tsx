@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+
+import { EIGENE_ARTIKELSEITEN } from '@/lib/artikel-seiten';
 
 import {
   artikelAnfragePfad,
@@ -69,7 +71,8 @@ function herstellerVon(manufacturer: string): string | null {
 
 export async function generateStaticParams() {
   const articles = await getCollection('standardArticles');
-  return articles.map((a) => ({ slug: a.slug }));
+  // Artikel mit eigener Produktseite (A-124) bekommen hier keine zweite Adresse.
+  return articles.filter((a) => !Object.hasOwn(EIGENE_ARTIKELSEITEN, a.slug)).map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata(props: ArtikelSeiteProps): Promise<Metadata> {
@@ -91,6 +94,8 @@ export async function generateMetadata(props: ArtikelSeiteProps): Promise<Metada
 
 export default async function ArtikelSeite(props: ArtikelSeiteProps) {
   const { slug } = await props.params;
+  // Eine Adresse je Produkt (A-124): Artikel mit eigener Seite leiten dauerhaft dorthin um.
+  if (Object.hasOwn(EIGENE_ARTIKELSEITEN, slug)) permanentRedirect(EIGENE_ARTIKELSEITEN[slug]);
   const [article, settings, kategorien] = await Promise.all([artikelNachSlug(slug), getSettings(), getKategorien()]);
 
   if (!article) notFound();

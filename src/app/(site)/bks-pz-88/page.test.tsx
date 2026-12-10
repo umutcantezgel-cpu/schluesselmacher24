@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import type { StandardArticle } from '@/lib/types';
 
 /*
  * Seiten BKS PZ 88 (Paket B28-PZ88-01): Übersicht und beide Bestellwege, gerendert wie auf dem Server.
@@ -15,7 +16,11 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const zustand: { daten: BksPz88Daten | null; fotos: Record<string, unknown> } = { daten: null, fotos: {} };
+const zustand: { daten: BksPz88Daten | null; fotos: Record<string, unknown>; artikel: StandardArticle[] } = {
+  daten: null,
+  fotos: {},
+  artikel: [],
+};
 
 vi.mock('@/lib/data', async () => {
   const { defaults } = await import('@/lib/data/defaults');
@@ -25,7 +30,9 @@ vi.mock('@/lib/data', async () => {
     getBildstellen: async () => zustand.fotos,
     getPageContent: async () => null,
     getBksPz88: async () => zustand.daten,
-    getCollection: async (name: keyof typeof defaults) => defaults[name](),
+    // Festartikel (A-124): die BKS-PZ88-Produktseite liest ihren Artikel aus der Sammlung „standardArticles“.
+    getCollection: async (name: keyof typeof defaults) =>
+      name === 'standardArticles' ? zustand.artikel : defaults[name](),
     getSettings: async () => defaults.settings(),
   };
 });
@@ -33,6 +40,7 @@ vi.mock('@/lib/data', async () => {
 const { defaults } = await import('@/lib/data/defaults');
 const { formatCents } = await import('@/lib/format');
 const { PZ88_NACHBESTELLUNG } = await import('@/lib/bks-pz88/kern');
+const { FESTARTIKEL } = await import('@/lib/festartikel');
 const { default: Uebersicht, generateMetadata } = await import('./page');
 const { default: Einzel, generateMetadata: einzelMetadaten } = await import('./einzelschliessung/page');
 const { default: Sperr, generateMetadata: sperrMetadaten } = await import('./sperrschliessung/page');
@@ -49,57 +57,75 @@ const euro = (cents: number) => formatCents(cents).replace(/\s/g, ' ');
 beforeEach(() => {
   zustand.daten = defaults.bksPz88();
   zustand.fotos = {};
+  zustand.artikel = [...FESTARTIKEL];
 });
 
-describe('Übersicht /bks-pz-88', () => {
-  it('nennt die Preisbeispiele aus der Formel', async () => {
+describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
+  const artikel = () => FESTARTIKEL.find((a) => a.id === 'bks-pz88-profilzylinder')!;
+
+  it('zeigt Titel, Untertitel, Preis ab dem kleinsten Variantenpreis und die drei Auswahlfelder in Reihenfolge', async () => {
     const t = await text(Uebersicht);
-    for (const cents of [2990, 4790, 5290, 6290, 1990]) expect(t).toContain(euro(cents));
-    // Gruppe mit 2 × Doppel 31/31 und 5 Schlüsseln: 2 × 29,90 € + 2 × 14,90 €.
-    expect(t).toContain(euro(2 * 2990 + 2 * 1490));
-    expect(t).toContain('Die Schlüssel zählen einmal für die ganze Gruppe.');
+    expect(t).toContain('BKS PZ88 Profilzylinder');
+    expect(t).toContain('Doppelzylinder · Original BKS');
+    expect(t).toContain(`ab ${euro(1690)}`);
+    const i1 = t.indexOf('1. Zylindergröße');
+    const i2 = t.indexOf('2. Schließart');
+    const i3 = t.indexOf('3. Gefahrenfunktion');
+    expect(i1).toBeGreaterThan(-1);
+    expect(i2).toBeGreaterThan(i1);
+    expect(i3).toBeGreaterThan(i2);
+    expect(t).toContain('In den Warenkorb');
   });
 
-  it('rechnet mit der Preisliste, nicht mit festen Zahlen', async () => {
-    zustand.daten = { ...defaults.bksPz88(), regeln: { ...defaults.bksPz88().regeln, doppelzylinderCents: 98_765 } };
-    const t = await text(Uebersicht);
-    expect(t).toContain(euro(98_765));
-    expect(t).not.toContain(euro(2990));
+  it('bietet alle 29 Größen zur Wahl und erst nach der Größe einen Stückpreis', async () => {
+    const h = await html(Uebersicht);
+    for (const g of artikel().merkmale![0].werte) expect(h).toContain(`<option value="${g}">${g}</option>`);
+    expect(artikel().merkmale![0].werte).toHaveLength(29);
+    expect(h).toContain('Bitte Größe wählen');
   });
 
-  it('erklärt PZ 88 nur mit Angaben aus den Daten', async () => {
-    const daten = defaults.bksPz88();
+  it('zeigt alle Preise der Preisliste in der Tabelle, 27er nur ohne Gefahrenfunktion', async () => {
     const t = await text(Uebersicht);
-    expect(t).toContain('Messing vernickelt, ohne Sicherungskarte');
-    expect(t).toContain(daten.lieferumfang);
-    expect(t).toContain(daten.technischeGrundlage);
-    for (const hinweis of Object.values(daten.hinweise)) expect(t).toContain(hinweis);
-    for (const a of daten.ausfuehrungen) expect(t).toContain(`BKS-Servicetyp ${a.servicetyp}`);
+    for (const v of artikel().varianten!) expect(t).toContain(euro(v.priceCents));
+    const h = await html(Uebersicht);
+    const zeile27 = h.match(/<tr[^>]*><th scope="row"[^>]*>27\/27<\/th>[\s\S]*?<\/tr>/)?.[0] ?? '';
+    expect(zeile27).toContain(euro(1690).replace(' ', '\u00a0'));
+    expect((zeile27.match(/nicht angeboten/g) ?? []).length).toBe(2);
+  });
+
+  it('erklärt Schließart, Gefahrenfunktion und Messen mit dem Wortlaut der Vorgabe', async () => {
+    const t = await text(Uebersicht);
+    expect(t).toContain('Jeder Zylinder hat eigene Schlüssel. Andere Zylinder lassen sich damit normalerweise nicht öffnen.');
+    expect(t).toContain('Ein innen steckender Schlüssel kann das Aufschließen von außen verhindern.');
+    expect(t).toContain('Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.');
+    expect(t).toContain('Beispiel 31/40 mm: Gesamtlänge 71 mm.');
+    expect(t).toContain('Matt vernickelt, ohne Sicherungskarte.');
     expect(t).toContain(PZ88_NACHBESTELLUNG);
   });
 
-  it('zeigt den Unterschied mit beiden Beispielen und zwei gleich großen Wegkarten', async () => {
+  it('hat Abschnittsanker, Fragen und Produkt in den Strukturdaten und eine eigene canonical', async () => {
     const h = await html(Uebersicht);
-    const t = await text(Uebersicht);
-    expect(t).toContain('Die Bürotür öffnet nicht mit dem Kellerschlüssel.');
-    expect(t).toContain('Haustür, Garage und Nebentür mit einem Schlüssel.');
-    expect(h).toMatch(/<h3[^>]*>Einzelschließung<\/h3>/);
-    expect(h).toMatch(/<h3[^>]*>Sperrschließung<\/h3>/);
+    for (const id of ['beschreibung', 'messen', 'preise', 'fragen']) {
+      expect(h).toContain(`id="${id}"`);
+      expect(h).toContain(`href="#${id}"`);
+    }
+    expect(h).toContain('"@type":"FAQPage"');
+    expect(h).toContain('"@type":"AggregateOffer"');
+    expect(h).toContain('"lowPrice":"16.90"');
+    const meta = await generateMetadata();
+    expect(meta.alternates?.canonical).toBe('/bks-pz-88');
+  });
+
+  it('führt für Knauf-, Halbzylinder und Gruppen weiter zu den Servicezylinder-Wegen', async () => {
+    const h = await html(Uebersicht);
     expect(h).toContain('href="/bks-pz-88/einzelschliessung"');
     expect(h).toContain('href="/bks-pz-88/sperrschliessung"');
-    expect(t).toContain('Einzelschließung zusammenstellen');
-    expect(t).toContain('Sperrschließung zusammenstellen');
-    // Über den Grenzen: die kostenlose Anfrage für Schließanlagen.
     expect(h).toContain('href="/schliessanlagen"');
   });
 
-  it('hat Messhilfe, Fragen in den Strukturdaten und eine eigene canonical', async () => {
-    const h = await html(Uebersicht);
-    expect(h).toContain('id="messen"');
-    expect(h).toContain('"@type":"FAQPage"');
-    expect(h).toContain('Wie viele Schlüssel sind dabei?');
-    const meta = await generateMetadata();
-    expect(meta.alternates?.canonical).toBe('/bks-pz-88');
+  it('liefert 404, wenn der Artikel fehlt', async () => {
+    zustand.artikel = [];
+    await expect(Uebersicht()).rejects.toThrow();
   });
 });
 

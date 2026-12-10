@@ -21,7 +21,7 @@ import { PREISE_IN_ABSTIMMUNG, preiseBestaetigt } from '@/lib/zylindersystem/ker
 import { codeKategorien, kategoriePfad } from '@/lib/codelinie';
 import { formatCents, formatNumber } from '@/lib/format';
 import { SYSTEM_BILD, kategorieBildId } from '@/lib/shop/kategorie-bild';
-import type { ShopKategorie } from '@/lib/types';
+import type { ShopKategorie, StandardArticle } from '@/lib/types';
 import { PageHeader } from '@/components/layout/page-header';
 import {
   ZylinderKaufAbschnitt,
@@ -43,7 +43,7 @@ import { GlyphInfo } from '@/components/visual/glyphen/info';
 
 import { ArtikelKachel } from '../artikel/artikel-liste';
 import { zuListenArtikel } from '../artikel/artikel-ansicht';
-import { SHOP_SEO, abPreisJeSystem, abPreisKatalog, anzahlJeKategorie, istKaufweg, kategorieWeg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
+import { SHOP_SEO, abPreisJeSystem, abPreisKatalog, pz88SeitenAb, anzahlJeKategorie, istKaufweg, kategorieWeg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
 
 export const metadata: Metadata = {
   title: SHOP_SEO.title,
@@ -78,15 +78,16 @@ function istZylinderKonfigurator(kategorie: Pick<ShopKategorie, 'art' | 'ziel'>)
  * Einstiege für die gleichschließenden Systeme (A-110): BKS PZ 88 und ABUS Magtec mit ihrer Übersicht als Ziel
  * und den Wegen Einzel- und Sperrschließung als Links. Preise und Freigabe kommen aus den Daten.
  */
-function systemEinstiege(bks: BksPz88Daten, magtec: AbusMagtecDaten) {
+function systemEinstiege(bks: BksPz88Daten, magtec: AbusMagtecDaten, artikel: readonly StandardArticle[]) {
   return [
     {
       id: 'bks-pz-88',
       titel: 'BKS PZ 88',
       href: '/bks-pz-88',
       bildId: SYSTEM_BILD['bks-pz-88'],
-      ab: abPreisJeSystem(bks),
-      bestaetigt: preiseBestaetigt(bks),
+      // Seite /bks-pz-88 mit Artikel nach Größe (A-124): kleinster Preis der Seite.
+      ab: pz88SeitenAb(bks, artikel),
+      bestaetigt: preiseBestaetigt(bks) || pz88SeitenAb(bks, artikel) !== null,
       wege: Object.values(PZ88_POSITION).map((w) => ({ href: w.konfigurator, label: w.label })),
     },
     {
@@ -154,7 +155,7 @@ export default async function ShopSeite() {
   const artikelListe = artikelDerKategorie(alle, artikel, ersteArtikelId ?? '', true);
   const sofort = sofortLieferbare(artikelListe);
   const band = sofort.slice(0, BAND_MAX);
-  const systeme = zeigtZylinder ? systemEinstiege(bks, magtec) : [];
+  const systeme = zeigtZylinder ? systemEinstiege(bks, magtec, artikel) : [];
   // Schließplan (A-119, L-05): unter denselben Bedingungen wie seine Kaufkarte und wie die Systeme, ohne Betrag, weil
   // der Preis erst im Plan entsteht. Er steht direkt hinter der Kachel des Zylinder-Konfigurators.
   const [plan] = zeigtZylinder ? kaufkarten(['schliessplan'], { bks, katalog: zylinderKatalog }) : [];

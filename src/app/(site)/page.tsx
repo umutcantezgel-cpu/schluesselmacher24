@@ -45,7 +45,8 @@ import { GlyphTelefon } from '@/components/visual/glyphen/telefon';
 import { MagneticSlot } from '@/components/visual/motion/magnetic-slot';
 
 import { startseitenFragen } from './start-fragen';
-import { abPreisKatalog, sofortLieferbare, zeigtZylinderSysteme } from './shop/kategorie-weg';
+import { EIGENE_ARTIKELSEITEN } from '@/lib/artikel-seiten';
+import { abPreisKatalog, pz88SeitenAb, sofortLieferbare, zeigtZylinderSysteme } from './shop/kategorie-weg';
 import { zuListenArtikel } from './artikel/artikel-ansicht';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -142,7 +143,12 @@ export default async function HomePage() {
   // Schlüssel nach Code im Abschnitt „Direkt bestellen“ nur mit öffentlichen, lieferbaren Codelinien (A-110).
   const lieferbareCodes = oeffentlicheEintraege(codeLines).filter((l) => istBestellbar(l));
   const codeAb = lieferbareCodes.length > 0 ? Math.min(...lieferbareCodes.map((l) => l.priceCents)) : undefined;
-  const sofortArtikel = sofortLieferbare(artikel).slice(0, 4).map(zuListenArtikel);
+  // Artikel mit eigener Seite (BKS PZ88, A-124) stehen als Systemkarte da, nicht zweimal.
+  const zylinderKarten = zeigtZylinderSysteme(hauptKategorien);
+  const sofortArtikel = sofortLieferbare(artikel)
+    .filter((a) => !(zylinderKarten && Object.hasOwn(EIGENE_ARTIKELSEITEN, a.slug)))
+    .slice(0, 4)
+    .map(zuListenArtikel);
 
   const { telefon: nummer, email } = kontakt(settings.company);
   const telHref = telefonLink(nummer);
@@ -204,6 +210,7 @@ export default async function HomePage() {
         zylinder={zeigtZylinderSysteme(hauptKategorien)}
         lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin bestellen oder anfragen'}
         bks={bks}
+        bksAb={pz88SeitenAb(bks, artikel)}
         abus={abus}
         fotos={fotos}
         codeAb={codeAb}

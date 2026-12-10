@@ -1,4 +1,6 @@
-import type { CylinderCatalog, ShopKategorie } from '@/lib/types';
+import type { CylinderCatalog, ShopKategorie, StandardArticle } from '@/lib/types';
+import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
+import { abPreisCents as pz88AbPreisCents } from '@/lib/bks-pz88/produkt';
 import { LEISTUNGS_ANFRAGE_PFAD, artikelAnfragePfad } from '@/lib/artikel';
 import { HINWEIS_PRODUKTE_FOLGEN } from '@/lib/data/defaults/kategorien';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
@@ -204,6 +206,20 @@ export function abPreisJeSystem<A extends SystemAusfuehrung>(
   const ausfuehrungen = auswahl ? daten.ausfuehrungen.filter(auswahl) : daten.ausfuehrungen;
   if (!preiseBestaetigt(daten) || ausfuehrungen.length === 0) return null;
   return Math.min(...ausfuehrungen.map((a) => abPreisCents(daten, a)));
+}
+
+/**
+ * Ab-Preis der Seite /bks-pz-88 (A-124): Dort stehen der Artikel „BKS PZ88 Profilzylinder“ nach Größe und, weiter
+ * unten, die Servicezylinder-Wege. Eine Karte, die zur Seite führt, nennt den kleinsten Preis von beiden, damit „ab“
+ * auf Karte und Seite derselbe Betrag ist (R9). Ohne Artikel und ohne freigegebene Preisliste `null`.
+ */
+export function pz88SeitenAb(
+  bks: Parameters<typeof abPreisJeSystem>[0],
+  artikel: readonly Pick<StandardArticle, 'id' | 'name' | 'merkmale' | 'varianten' | 'maxQty' | 'shippingClass' | 'availability'>[],
+): number | null {
+  const pz88 = artikel.find((a) => a.id === BKS_PZ88_ARTIKEL_ID && (a.availability ?? 'lieferbar') === 'lieferbar');
+  const preise = [abPreisJeSystem(bks), pz88 ? pz88AbPreisCents(pz88) : null].filter((p): p is number => p !== null);
+  return preise.length ? Math.min(...preise) : null;
 }
 
 /**

@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { eigeneSeiteAdresse } from '@/payload/hooks/seiten-adresse-pruefung';
 
 import { artikelPfad, istIndexierbar } from '@/lib/artikel';
+import { EIGENE_ARTIKELSEITEN } from '@/lib/artikel-seiten';
 import {
   getCities,
   getCodeLines,
@@ -261,7 +262,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (fahrzeugteile(echteArtikel).length > 0 && eigeneHauptadresse(teileSeite?.seo, '/autoschluessel/gehaeuse/teile')) {
     entries.push({ url: `${siteUrl}/autoschluessel/gehaeuse/teile`, changeFrequency: 'weekly', priority: 0.6 });
   }
-  for (const article of echteArtikel.filter((a) => !istZweitfassung(a.seo, artikelPfad(a.slug)))) {
+  // Artikel mit eigener Seite (A-124, etwa BKS PZ88 → /bks-pz-88) stehen schon mit ihrer Seite oben, nicht doppelt.
+  for (const article of echteArtikel.filter((a) => !Object.hasOwn(EIGENE_ARTIKELSEITEN, a.slug) && !istZweitfassung(a.seo, artikelPfad(a.slug)))) {
     entries.push({
       url: `${siteUrl}${artikelPfad(article.slug)}`,
       changeFrequency: 'monthly',

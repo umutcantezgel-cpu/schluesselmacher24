@@ -8,8 +8,8 @@ export const contentType = 'image/png';
 export default function Image() {
   return vorschaubild({
     augenbraue: 'SCHLÜSSELMACHER24',
-    titel: 'BKS PZ 88',
-    text: 'Einzelschließung oder Sperrschließung, nach Ihren Maßen.',
+    titel: 'BKS PZ88 Profilzylinder',
+    text: 'Doppelzylinder, Original BKS: Größe, Schließart und Gefahrenfunktion wählen.',
     bereich: 'gleichschliessende-zylinder',
   });
 }
