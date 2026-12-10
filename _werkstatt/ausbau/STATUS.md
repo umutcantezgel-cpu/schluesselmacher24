@@ -265,12 +265,12 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
   - Offen: Gegenprüfung Magtec durch die Inhaberin (MA-75); Testzahlungen mit Vorschau-Datenbank und Stripe-Testmodus (Nutzer); Runde-5-Bilder erzeugen
   - Livegang 26 (58b54c3c) live und öffentlich geprüft: Bilder live, keine Fehler; Magtec live erst nach dem Haken im Admin (MA-76)
   - Nächster Schritt: Haken Magtec im Live-Admin (Nutzer, MA-76); danach Testzahlungen nach docs/LIVEGANG.md
-- 2026-12-10 22:45 · Sitzung 47fcf878 · BKS PZ88 nach Shopvorgabe, Herstellerartikel auf Anfrage, KI-Berater im Browser, Härtung (A-124 bis A-127), Livegang 29 und 30
+- 2026-12-10 22:45 · Sitzung 47fcf878 · BKS PZ88 nach Shopvorgabe, Herstellerartikel auf Anfrage, KI-Berater im Browser, Härtung (A-124 bis A-127), Livegang 29 bis 31
   - Fertig:
     - /bks-pz-88 mit 29 Größen und 104 Varianten, Preis je Auswahl, 27 mm nur ohne Gefahrenfunktion; 15 Herstellerartikel auf Anfrage
     - /ki-berater: Modell auf dem Gerät (WebGPU), Gedächtnis in drei Stufen plus Sofortantwort, Quellenprüfung ohne zweites Modell, Prüfsummen der Gewichte, eigene Richtlinie nur für Seite und Worker
     - Härtung: dompurify 3.5.1, ws 8.23.2, COOP, Permissions-Policy erweitert; unabhängige Sicherheitsprüfung, Befunde behoben
     - Prüfung: tsc, ESLint, Unit 7417, Build; Browser 390 und 1440 px auf 8 Seiten ohne Befund; KI mit WebGPU lokal geladen und geprüft
-  - Offen: MA-77 bis MA-81 (Inhaber); Herstellerbilder nur mit Freigabe oder aus der Bildgenerierung
-  - Livegang 29 (4e1b14f) öffentlich geprüft: 178 Seiten 200, Nebendomains 308; Livegang 30 (a3a7843) auf main, Live-Prüfung läuft
-  - Nächster Schritt: Antworten des Inhabers zu MA-77 bis MA-81 einarbeiten
+  - Offen: MA-77 bis MA-82 (Inhaber); Herstellerbilder nur mit Freigabe oder aus der Bildgenerierung
+  - Livegang 29 (4e1b14f) öffentlich geprüft: 178 Seiten 200, Nebendomains 308; Livegang 30 (a3a7843) Worker-Richtlinie live bestätigt, KI in Produktion mit WebGPU geladen; Livegang 31 (f8f3fe5) Treffer der Sofortantwort
+  - Nächster Schritt: Antworten des Inhabers zu MA-77 bis MA-82 einarbeiten
