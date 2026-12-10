@@ -23,6 +23,7 @@ export const VORHANDENE_ROUTEN: readonly string[] = [
   'fahrradschluessel',
   'gleichschliessende-zylinder',
   'kasse',
+  'ki-berater',
   'motorradschluessel',
   'partner-werden',
   'ratgeber',

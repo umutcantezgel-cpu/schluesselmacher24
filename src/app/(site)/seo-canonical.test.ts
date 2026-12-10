@@ -220,6 +220,8 @@ function seiten(ordner: string): string[] {
 const OHNE_SAMMLUNGS_SEO = [
   'autoschluessel/marken/[make]/[model]/page.tsx',
   'beratung/page.tsx',
+  // KI-Berater (A-125): feste Metadaten wie die allgemeine Anfrage, keine Seitentexte aus der Sammlung.
+  'ki-berater/page.tsx',
   'ratgeber/page.tsx',
   'rechtliches/versand-und-zahlung/page.tsx',
   'schliessanlagen/konfigurator/schliessplan/page.tsx',
@@ -252,7 +254,7 @@ describe('Eine Stelle für die Entscheidung', () => {
     // Keine Seite setzt canonical daneben noch einmal von Hand.
     const doppelt = mitCanonical.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle) && /alternates:\s*\{\s*canonical/.test(quelle));
     expect(doppelt.map(({ datei }) => datei)).toEqual([]);
-    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 13 bleiben.
+    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 14 bleiben (seit A-125 mit dem KI-Berater).
     expect(alle.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle))).toHaveLength(69);
   });
 

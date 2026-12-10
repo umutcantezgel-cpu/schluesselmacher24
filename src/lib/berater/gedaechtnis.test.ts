@@ -1,0 +1,82 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import settingsJson from '../../../content/settings.json';
+import { FESTARTIKEL } from '@/lib/festartikel';
+import { erreichbarkeit } from '@/lib/erreichbarkeit';
+import type { Settings } from '@/lib/types';
+
+import { anfrageKarten, gedaechtnis, kontaktKarten, markdownKarten, pz88Karten, versandKarten } from './gedaechtnis';
+import { istInterneAdresse } from './karten';
+import { pruefen } from './pruefung';
+import { indexBauen, suchen } from './suche';
+
+const SETTINGS = settingsJson as unknown as Settings;
+const ORDNER = path.join(process.cwd(), 'content', 'berater');
+const KARTEN = gedaechtnis(SETTINGS, FESTARTIKEL);
+
+describe('Gedächtnis des Beraters (A-125)', () => {
+  it('hat drei Stufen: Kern, Themen, Daten', () => {
+    const stufen = new Set(KARTEN.map((k) => k.stufe));
+    expect([...stufen].sort()).toEqual([1, 2, 3]);
+    expect(KARTEN.filter((k) => k.stufe === 1).map((k) => k.id)).toEqual(['kern#0', 'daten/kontakt']);
+    expect(markdownKarten().filter((k) => k.stufe === 2).length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('jede Karte hat eine eindeutige Kennung und eine interne Adresse', () => {
+    const ids = KARTEN.map((k) => k.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const k of KARTEN) expect(istInterneAdresse(k.link), k.id).toBe(true);
+  });
+
+  it('Markdown nennt keine Beträge, keine Öffnungszeiten, keinen Partner-Anschein und keine fremden Adressen', () => {
+    const dateien = ['kern.md', ...readdirSync(path.join(ORDNER, 'themen')).map((d) => `themen/${d}`)];
+    for (const datei of dateien) {
+      const text = readFileSync(path.join(ORDNER, datei), 'utf8');
+      expect(text, datei).not.toMatch(/\d+,\d{2}\s?€|€\s?\d|\beuro\b/i);
+      expect(text, datei).not.toMatch(/öffnungszeit|ladenlokal|\bpartner|vertragshändler|24\s?\/\s?7/i);
+      expect(text, datei).not.toMatch(/https?:\/\/|www\.|@/);
+    }
+  });
+
+  it('Kontakt und Erreichbarkeit stehen im Wortlaut der Einstellungen (FA-23)', () => {
+    const [kontakt] = kontaktKarten(SETTINGS);
+    expect(kontakt.text).toContain(SETTINGS.company.phone);
+    expect(kontakt.text).toContain(SETTINGS.company.email);
+    const r = erreichbarkeit(SETTINGS);
+    for (const zeile of [r.kernaussage, ...r.zeilen]) expect(kontakt.text).toContain(zeile);
+  });
+
+  it('Versand und PZ88-Preise kommen aus den Daten', () => {
+    expect(versandKarten(SETTINGS)[0].text.split('\n').length).toBe(SETTINGS.shipping.length + 1);
+    const pz = pz88Karten(FESTARTIKEL);
+    // Übersicht und 29 Größen
+    expect(pz).toHaveLength(30);
+    expect(pz.find((k) => k.id === 'daten/pz88-31-40')?.link).toBe('/bks-pz-88?groesse=31-40');
+    expect(anfrageKarten(FESTARTIKEL).length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('die Suche findet zur Frage die richtige Größe, die Prüfung hält den echten Preis und streicht einen falschen', () => {
+    const index = indexBauen(KARTEN);
+    const [treffer] = suchen(index, 'Was kostet der BKS PZ88 in 31/40?');
+    expect(treffer.karte.id).toBe('daten/pz88-31-40');
+    const preis = /: (\d+,\d{2}) €/.exec(treffer.karte.text)?.[1];
+    expect(preis).toBeTruthy();
+    const belege = [KARTEN.filter((k) => k.stufe === 1).map((k) => k.text).join('\n'), treffer.karte.text];
+    expect(pruefen(`Der PZ88 in 31/40 kostet ${preis} € [1].`, belege).entfernt).toEqual([]);
+    expect(pruefen('Der PZ88 in 31/40 kostet 99,99 € [1].', belege).text).toBe('');
+  });
+
+  it('typische Fragen landen beim passenden Thema', () => {
+    const index = indexBauen(KARTEN);
+    const erstes = (frage: string) => suchen(index, frage)[0]?.karte.id ?? '';
+    expect(erstes('Wie messe ich meinen Zylinder richtig?')).toMatch(/zylinder-messen|bks-pz88/);
+    expect(erstes('Was ist eine Gefahrenfunktion?')).toMatch(/schliessart-und-gefahrenfunktion|bks-pz88/);
+    // Der Berater zeigt drei Karten; die Seite zum Code oder zum Nachweis ist darunter.
+    const drei = suchen(index, 'Schlüssel nach Code bestellen, welchen Nachweis brauche ich?').map((t) => t.karte.id);
+    expect(drei.some((id) => /schluessel-nach-code|berechtigungsnachweis/.test(id)), drei.join(', ')).toBe(true);
+    expect(erstes('Was kostet der Versand?')).toMatch(/versand/);
+  });
+});

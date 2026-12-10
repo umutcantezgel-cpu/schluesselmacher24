@@ -91,5 +91,41 @@ describe('Kopfzeilen aus next.config.ts', () => {
     const liste = await regeln();
     expect(liste.some((r) => r.headers.some((h) => h.key === 'Content-Security-Policy'))).toBe(true);
     expect(liste.some((r) => r.headers.some((h) => h.key === 'Strict-Transport-Security'))).toBe(true);
+    const allgemein = liste.find((r) => r.source === '/(.*)')!.headers;
+    const wert = (key: string) => allgemein.find((h) => h.key === key)?.value;
+    expect(wert('Cross-Origin-Opener-Policy')).toBe('same-origin');
+    expect(wert('X-Content-Type-Options')).toBe('nosniff');
+    expect(wert('Permissions-Policy')).toMatch(/camera=\(\).*payment=\(\)/);
+  });
+
+  /*
+   * KI-Berater (A-125): Nur /ki-berater darf WebAssembly übersetzen und die Modelldateien laden. Die Regel steht
+   * hinter der allgemeinen, damit sie deren Richtlinie überschreibt; alle anderen Seiten bleiben ohne beides.
+   */
+  it('erweitert die Richtlinie nur für den KI-Berater', async () => {
+    const liste = await regeln();
+    const csp = (r: Regel) => r.headers.find((h) => h.key === 'Content-Security-Policy')?.value ?? '';
+    const allgemein = liste.findIndex((r) => r.source === '/(.*)');
+    const berater = liste.findIndex((r) => r.source === '/ki-berater');
+    expect(allgemein).toBeGreaterThanOrEqual(0);
+    expect(berater).toBeGreaterThan(allgemein);
+    const a = csp(liste[allgemein]);
+    const b = csp(liste[berater]);
+    expect(a).not.toContain('wasm-unsafe-eval');
+    expect(a).not.toContain('huggingface');
+    expect(b).toMatch(/script-src [^;]*'wasm-unsafe-eval'/);
+    expect(b).not.toMatch(/script-src [^;]*'unsafe-eval'/);
+    expect(b).toMatch(/connect-src 'self'[^;]* https:\/\/huggingface\.co [^;]*https:\/\/raw\.githubusercontent\.com/);
+    // Keine Freigabe für beliebige Hosts.
+    expect(b).not.toMatch(/connect-src [^;]*(https:(;| )|\*(;| ))/);
+    for (const teil of ["object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'", 'form-action']) expect(b).toContain(teil);
+
+    // Der Worker bekommt seine Richtlinie aus der Antwort auf sein Einstiegsskript: genau diese Regel, nur dafür.
+    const worker = liste.filter((r) => r.source.includes('turbopack-worker'));
+    expect(worker).toHaveLength(1);
+    expect(csp(worker[0])).toBe(b);
+    const muster = new RegExp(`^${worker[0].source.replace(/^.*:datei\((.*)\)$/, '$1')}$`);
+    expect(muster.test('turbopack-worker-1hrsqshz0gfey.js')).toBe(true);
+    for (const anderes of ['0kf38fa0bn0tb.js', 'turbopack-worker-x.js.map', 'turbopack-worker-../x.js']) expect(muster.test(anderes)).toBe(false);
   });
 });

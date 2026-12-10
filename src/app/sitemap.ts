@@ -78,6 +78,8 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   // Rubrik Customizing (FA-SHOP-02B); die Liste der Gehäuse und Ersatzteile nur mit echten Teilen, siehe unten.
   { path: '/autoschluessel/customizing', priority: 0.6 },
   { path: '/beratung', priority: 0.6 },
+  // KI-Berater (A-125): Antworten aus den eigenen Seiten, Modell nur im Browser.
+  { path: '/ki-berater', priority: 0.5 },
   { path: '/schluessel-einschicken', priority: 0.7 },
   { path: '/schluessel-nach-code', priority: 0.8 },
   { path: '/gleichschliessende-zylinder', priority: 0.8 },

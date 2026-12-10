@@ -78,6 +78,29 @@ function csp(): string {
   ].join('; ');
 }
 
+/**
+ * KI-Berater (A-125): Richtlinie nur für /ki-berater und den Rechen-Worker des Modells.
+ * - `'wasm-unsafe-eval'`: WebLLM übersetzt die Modellbibliothek (WebAssembly) im Browser; kein `eval` für JavaScript.
+ * - connect-src: einmaliger Download der Modelldateien von Hugging Face (Weiterleitung auf deren CDN unter
+ *   hf.co) und der Modellbibliothek von raw.githubusercontent.com, erst nach Einwilligung auf der Seite.
+ *   Jede Datei steht mit Größe und SHA-256 in src/lib/berater/modell-lock.json und wird vor der ersten
+ *   Antwort geprüft. Keine Frage und keine Antwort geht über diese Verbindungen.
+ * - `worker-src 'self' blob:`: der Worker kommt aus dem eigenen Build.
+ */
+const BERATER_VERBINDUNG = ' https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com';
+
+function cspBerater(): string {
+  return csp()
+    .split('; ')
+    .map((teil) => {
+      if (teil.startsWith('script-src ')) return `${teil} 'wasm-unsafe-eval'`;
+      if (teil.startsWith('connect-src ')) return `${teil}${BERATER_VERBINDUNG}`;
+      return teil;
+    })
+    .concat("worker-src 'self' blob:")
+    .join('; ');
+}
+
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: csp() },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -85,7 +108,11 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   // camera=() blockiert nur getUserMedia; die Kameraaufnahme über
   // <input capture> bleibt davon unberührt.
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()' },
+  // Fremde Fenster bekommen keinen Zugriff auf diese Seite (Schutz gegen Tabnabbing und seitenübergreifende Lecks);
+  // der Checkout ist eine Weiterleitung, kein Popup, und bleibt davon unberührt (A-125).
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
 ];
 
@@ -146,7 +173,18 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // Suchmaschinen: noindex als Kopfzeile für jede Adresse außer der Produktionsdomain (FA-25-20, FA-SEO-01C).
-    return [{ source: '/(.*)', headers: securityHeaders }, ...suchmaschinenKopfzeilen()];
+    return [
+      { source: '/(.*)', headers: securityHeaders },
+      // Spätere Einträge überschreiben gleiche Kopfzeilen (Next-Doku „Header Overriding Behavior“).
+      { source: '/ki-berater', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
+      /*
+       * Ein Worker bekommt die Richtlinie aus der Antwort auf sein eigenes Skript, nicht von der Seite. Turbopack
+       * startet jeden Worker über diesen Einstieg (einziger Worker der Website: der KI-Berater); er lädt die
+       * Modelldateien und übersetzt die WebAssembly-Bibliothek, braucht also dieselbe Richtlinie wie /ki-berater.
+       */
+      { source: '/_next/static/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
+      ...suchmaschinenKopfzeilen(),
+    ];
   },
   async redirects() {
     return [
