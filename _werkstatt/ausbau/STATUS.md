@@ -274,3 +274,11 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
   - Offen: MA-77 bis MA-82 (Inhaber); Herstellerbilder nur mit Freigabe oder aus der Bildgenerierung
   - Livegang 29 (4e1b14f) öffentlich geprüft: 178 Seiten 200, Nebendomains 308; Livegang 30 (a3a7843) Worker-Richtlinie live bestätigt, KI in Produktion mit WebGPU geladen; Livegang 31 (f8f3fe5) Treffer der Sofortantwort
   - Nächster Schritt: Antworten des Inhabers zu MA-77 bis MA-82 einarbeiten
+- 2026-12-11 07:50 · Sitzung 47fcf878 · Dependabot-Sammel-PR „entwicklung“ (Vorschau gescheitert) geprüft, Minor-Updates übernommen (A-128), Livegang 32
+  - Fertig:
+    - Ursache nachgestellt: Tailwind 4 nicht mehr direkt als PostCSS-Plugin; dazu TypeScript 7, ESLint 10, Vitest 5, @types/node 26, embedded-postgres 18
+    - Übernommen: autoprefixer 10.7.1, postcss 8.5.34, tailwind-merge 3.7.3; Hauptversionen der Werkzeuge in dependabot.yml ausgeschlossen
+    - Prüfung: tsc, ESLint, Unit 7418, Build, CSS unverändert; Browser lokal und öffentlich 390 und 1440 px auf 8 Seiten ohne Befund
+  - Offen: Dependabot-PR schließen (Nutzer); MA-77 bis MA-82 (Inhaber, Nachricht liegt beim Nutzer)
+  - Livegang 32 (6b4855e) öffentlich geprüft: 178 Seiten 200, Text gleich, Markup nur sr-only-Überschrift ohne pb-3
+  - Nächster Schritt: Antworten des Inhabers zu MA-77 bis MA-82 einarbeiten
