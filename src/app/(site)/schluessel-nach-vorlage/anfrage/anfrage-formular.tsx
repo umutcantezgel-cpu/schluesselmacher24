@@ -1,28 +1,45 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import { scrollVerhalten } from '@/lib/bewegung';
 import { LIEFERLAND } from '@/lib/kasse';
 import { submitRecord, type SubmitResult } from '@/lib/actions/records';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
-import type { ImageSlot, InfoHint, SummarySection } from '@/lib/types';
+import type { ImageSlot, InfoHint, SummarySection, UploadSteckplatz } from '@/lib/types';
 import { Alert } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
-import { Button, ButtonLink } from '@/components/ui/button';
-import { Card, CardBody } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
 import { Field } from '@/components/forms/field';
+import { AbsendeFehler, HilfeBlock, OffenerSchritt } from '@/components/forms/hilfe';
+import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import {
+  HINWEIS_UPLOAD_GESCHEITERT,
+  aktuellerStand,
+  hatNutzbareDatei,
+  mitUploadHinweis,
+  uploadGescheitert,
+} from '@/components/forms/upload-stand';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
-import { CheckDraw } from '@/components/visual/motion/check-draw';
+import { WegBestaetigung } from '@/components/weg/bestaetigung';
+import { SCHRITTE_FOTOANFRAGE } from '@/lib/wege/naechste-schritte-listen';
+import {
+  BESCHREIBUNG_MIN,
+  FOTO_ANFRAGE_QUELLE,
+  KARTEN_ANTWORTEN,
+  KARTEN_LABEL,
+  beschreibungGueltig,
+  kartenAntwort,
+  type KartenAntwort,
+} from '@/lib/wege/nachweis';
 
 const FLOW_ID = 'schluessel-nach-vorlage-anfrage';
 const MAX_STUECK = 20;
@@ -43,20 +60,20 @@ const STEPS: FlowStep[] = [
   },
   {
     id: 'foto-spitze',
-    title: 'Foto von vorne auf Spitze und Profil',
-    hint: 'Aus dieser Ansicht bestimmen wir den Profilquerschnitt und damit den passenden Rohling.',
+    title: 'Foto der Spitze beziehungsweise des Profils von vorne',
+    hint: 'Daran erkennen wir das Profil und damit den passenden Rohling, also den ungefrästen Schlüssel.',
     short: 'Spitze',
   },
   {
     id: 'hersteller',
     title: 'Hersteller oder Marke',
-    hint: 'Falls bekannt. Ist nichts lesbar, wählen Sie einfach „nicht bekannt“.',
+    hint: 'Falls bekannt. Ist nichts lesbar, wählen Sie „Hersteller ist nicht bekannt oder nicht lesbar“.',
     short: 'Hersteller',
   },
   {
     id: 'nummern',
     title: 'Nummern und Beschriftungen',
-    hint: 'Alles, was auf dem Schlüssel steht — Zahlen, Buchstaben, Punkte, Striche.',
+    hint: 'Alles, was auf dem Schlüssel steht: Zahlen, Buchstaben, Punkte oder Striche.',
     short: 'Nummern',
   },
   {
@@ -84,7 +101,10 @@ interface AnfrageData {
   herstellerUnbekannt: boolean;
   nummern: string;
   keineBeschriftung: boolean;
+  /** Berechtigungsnachweis (R13): Gibt es eine Sicherungskarte? */
+  sicherungskarte: KartenAntwort;
   stueckzahl: number;
+  /** Kurze Beschreibung des Anliegens, Pflicht (FA-12-03, FA-KERN-02). Der Name bleibt für gespeicherte Zwischenstände. */
   anmerkung: string;
   anrede: string;
   vorname: string;
@@ -104,6 +124,7 @@ const INITIAL: AnfrageData = {
   herstellerUnbekannt: false,
   nummern: '',
   keineBeschriftung: false,
+  sicherungskarte: '',
   stueckzahl: 1,
   anmerkung: '',
   anrede: '',
@@ -125,8 +146,8 @@ const HINT_FOTO: InfoHint = {
   title: 'Warum drei Aufnahmen?',
   body:
     'Vorderseite und Rückseite zeigen die Form des Barts und die Beschriftung. Die Aufnahme '
-    + 'von vorne zeigt den Profilquerschnitt. Erst alle drei zusammen ergeben eine sichere '
-    + 'Bestimmung des Rohlings.',
+    + 'von vorne zeigt das Profil im Querschnitt. Erst mit allen drei Fotos bestimmen wir den '
+    + 'passenden Rohling sicher.',
 };
 
 const HINT_HERSTELLER: InfoHint = {
@@ -134,7 +155,7 @@ const HINT_HERSTELLER: InfoHint = {
   body:
     'Meist auf dem Schlüsselkopf, seltener auf dem Bart oder auf dem Schloss selbst. Häufig '
     + 'ist es ein kurzer Schriftzug oder ein Symbol. Wenn Sie nichts finden, ist das kein '
-    + 'Hindernis — wir bestimmen den Schlüssel dann über Profil und Form.',
+    + 'Hindernis. Wir bestimmen den Schlüssel dann über Profil und Form.',
 };
 
 const HINT_NUMMERN: InfoHint = {
@@ -172,19 +193,26 @@ const EXAMPLE_FRONT: ImageSlot = {
   motif: 'Beispielfoto: Schlüssel flach von oben, Kopf und Bart vollständig im Bild',
   ratio: '4/3',
   note: 'Heller, neutraler Untergrund. Kein direkter Blitz.',
+  visual: { generator: 'schluessel', params: { typ: 'zylinder' } },
 };
 
 const EXAMPLE_BACK: ImageSlot = {
   motif: 'Beispielfoto: gewendeter Schlüssel, Prägung auf der Rückseite lesbar',
   ratio: '4/3',
   note: 'Gleicher Abstand und Untergrund wie bei der Vorderseite.',
+  visual: { generator: 'schluessel', params: { typ: 'zylinder', code: 'rueckseite' } },
 };
 
 const EXAMPLE_TIP: ImageSlot = {
   motif: 'Beispielfoto: Blick von vorne auf die Schlüsselspitze, Profilquerschnitt erkennbar',
   ratio: '1/1',
   note: 'Schlüssel aufstellen oder anlehnen, damit die Spitze zur Kamera zeigt.',
+  visual: { generator: 'profilschnitt', params: { beschriftung: false } },
 };
+
+/* Hinweis zur Ablesbarkeit (G-23), steht über dem ersten Foto. */
+const HINWEIS_ABLESBARKEIT =
+  'Nicht jedes Foto ist ablesbar. Reichen die Bilder für eine sichere Bestimmung nicht, bitten wir Sie, den Schlüssel einzuschicken.';
 
 const EXAMPLE_MARKS: ImageSlot = {
   motif: 'Beispielfoto: Nahaufnahme der Prägung auf dem Schlüsselkopf',
@@ -192,10 +220,17 @@ const EXAMPLE_MARKS: ImageSlot = {
   note: 'Nah genug, dass jede Ziffer einzeln lesbar ist.',
 };
 
+/** Beispiel für das Foto der Sicherungskarte (R13): ganze Karte, Nummer lesbar. */
+const EXAMPLE_KARTE: ImageSlot = {
+  motif: 'Beispielfoto: Sicherungskarte von vorn, ganze Karte im Bild, Kartennummer lesbar',
+  ratio: '3/2',
+  note: 'Die ganze Karte, scharf und ohne Spiegelung.',
+};
+
 const AUFNAHME_HINWEISE = [
   'Scharf stellen und erst danach auslösen.',
-  'Helles, gleichmäßiges Licht — kein direkter Blitz, keine Spiegelungen.',
-  'Prägungen und Beschriftungen müssen lesbar sein.',
+  'Helles, gleichmäßiges Licht, ohne direkten Blitz und ohne Spiegelungen.',
+  'Beschriftungen und Prägungen müssen lesbar sein.',
   'Schlüssel formatfüllend aufnehmen, Rand nur knapp mitnehmen.',
 ];
 
@@ -204,15 +239,20 @@ const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export interface AnfrageFormularProps {
   /** Aufbewahrungsfrist für Schlüsselfotos in Tagen — aus den Einstellungen. */
   photoRetentionDays: number;
+  /** Telefon und Erreichbarkeit aus den Einstellungen, für die Hilfe an kritischen Stellen (FA-QA-02). */
+  hilfe?: HilfeKontakt;
+  /** Fertig gerenderter Tutorial-Hinweis der Seite beim Hilfeblock der Fotoschritte (FA-INHALT-01B, A-071). */
+  tutorialHinweis?: ReactNode;
 }
 
-export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
+export function AnfrageFormular({ photoRetentionDays, hilfe, tutorialHinweis }: AnfrageFormularProps) {
   // Dateien bewusst außerhalb des Ablaufzustands: der Zwischenstand wird im
   // Browser gespeichert, Fotos werden dort nicht abgelegt.
   const [fotoVorderseite, setFotoVorderseite] = useState<PickedFile[]>([]);
   const [fotoRueckseite, setFotoRueckseite] = useState<PickedFile[]>([]);
   const [fotoSpitze, setFotoSpitze] = useState<PickedFile[]>([]);
   const [fotoBeschriftung, setFotoBeschriftung] = useState<PickedFile[]>([]);
+  const [fotoKarte, setFotoKarte] = useState<PickedFile[]>([]);
 
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -231,9 +271,9 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
         case 'hersteller':
           return data.herstellerUnbekannt || data.hersteller.trim().length > 0;
         case 'nummern':
-          return data.keineBeschriftung || data.nummern.trim().length > 0;
+          return (data.keineBeschriftung || data.nummern.trim().length > 0) && kartenAntwort(data.sicherungskarte) !== '';
         case 'stueckzahl':
-          return data.stueckzahl >= 1 && data.stueckzahl <= MAX_STUECK;
+          return data.stueckzahl >= 1 && data.stueckzahl <= MAX_STUECK && beschreibungGueltig(data.anmerkung);
         case 'kontakt':
           return (
             data.vorname.trim().length > 1
@@ -257,11 +297,21 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
     'foto-spitze': fotoSpitze,
   };
 
-  const aktuelleFotosOk = (fotoStatus[flow.step?.id ?? '']?.length ?? 1) > 0;
+  // Bei „Sicherungskarte ja“ gehört ein Foto der Karte dazu (R13); der Server prüft es noch einmal.
+  // Ein gescheiterter Upload zählt nicht als Foto (FA-QA-01-UPLOAD).
+  const karteFehlt = data.sicherungskarte === 'ja' && !hatNutzbareDatei(fotoKarte);
+  // Beim Absenden müssen alle drei Steckplätze wirklich belegt sein, auch nach einem Neuladen (FA-12-01).
+  const dreiFotos = hatNutzbareDatei(fotoVorderseite) && hatNutzbareDatei(fotoRueckseite) && hatNutzbareDatei(fotoSpitze);
+  const fotosDesSchritts = fotoStatus[flow.step?.id ?? ''];
+  const aktuelleFotosOk =
+    (fotosDesSchritts ? hatNutzbareDatei(fotosDesSchritts) : true)
+    && !(flow.step?.id === 'nummern' && karteFehlt)
+    && !(flow.step?.id === 'absenden' && (!dreiFotos || karteFehlt));
 
   // Fotos zählen nicht zum gespeicherten Zustand, deshalb wird die
   // Weiter-Sperre hier ergänzt.
   const shellFlow = { ...flow, canContinue: flow.canContinue && aktuelleFotosOk };
+  const dateienGewaehlt = [fotoVorderseite, fotoRueckseite, fotoSpitze, fotoBeschriftung, fotoKarte].some((liste) => liste.length > 0);
 
   // Lieferung nur innerhalb Deutschlands, wie Kasse und AGB (LIEFERLAND).
   const landLabel = LIEFERLAND;
@@ -280,6 +330,7 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
           { label: 'Rückseite', value: dateiAngabe(fotoRueckseite, true) },
           { label: 'Spitze und Profil', value: dateiAngabe(fotoSpitze, true) },
           { label: 'Nahaufnahmen der Beschriftung', value: dateiAngabe(fotoBeschriftung, false) },
+          ...(data.sicherungskarte ? [{ label: 'Sicherungskarte', value: KARTEN_LABEL[data.sicherungskarte] }] : []),
         ],
       },
       {
@@ -294,7 +345,7 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
             value: data.keineBeschriftung ? 'keine erkennbar' : data.nummern.trim(),
           },
           { label: 'Gewünschte Stückzahl', value: `${data.stueckzahl}` },
-          { label: 'Anmerkung', value: data.anmerkung.trim() || 'keine' },
+          { label: 'Ihr Anliegen', value: data.anmerkung.trim() || 'fehlt noch' },
         ],
       },
       {
@@ -314,7 +365,7 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
             value:
               [data.strasse.trim(), [data.plz.trim(), data.ort.trim()].filter(Boolean).join(' ')]
                 .filter(Boolean)
-                .join(', ') || 'folgt bei Auftragserteilung',
+                .join(', ') || 'erst bei Auftragserteilung nötig',
           },
           { label: 'Versandland', value: landLabel || 'keine Angabe' },
         ],
@@ -327,6 +378,12 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
     setFehler(null);
     // Laufende Uploads abschließen, damit ihre Kennungen mitgehen.
     await uploadsAbwarten();
+    // Scheiterte währenddessen ein Pflicht-Upload, nicht absenden: Der Schritt zeigt den Hinweis (FA-QA-01-UPLOAD).
+    const pflichtJetzt = [fotoVorderseite, fotoRueckseite, fotoSpitze, ...(data.sicherungskarte === 'ja' ? [fotoKarte] : [])];
+    if (pflichtJetzt.some((liste) => !hatNutzbareDatei(aktuellerStand(liste, uploadErgebnisVon)))) {
+      setSubmitting(false);
+      return;
+    }
 
     const alleFotos = [
       ...fotoVorderseite,
@@ -334,6 +391,9 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
       ...fotoSpitze,
       ...fotoBeschriftung,
     ];
+    // Jede Datei mit ihrem Steckplatz (FA-KERN-02); der Server prüft die drei Pflichtaufnahmen daran.
+    const mitSteckplatz = (dateien: PickedFile[], steckplatz: UploadSteckplatz) =>
+      dateien.map((file) => alsUpload(file, 'schluesselfoto', steckplatz));
 
     try {
       const antwort = await submitRecord({
@@ -354,17 +414,25 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
           country: landLabel,
         },
         payload: {
+          quelle: FOTO_ANFRAGE_QUELLE,
           hersteller: data.herstellerUnbekannt ? null : data.hersteller.trim(),
           herstellerUnbekannt: data.herstellerUnbekannt,
           beschriftungen: data.keineBeschriftung ? null : data.nummern.trim(),
           keineBeschriftung: data.keineBeschriftung,
           stueckzahl: data.stueckzahl,
-          anmerkung: data.anmerkung.trim() || null,
+          beschreibung: data.anmerkung.trim(),
           fotoAnzahl: alleFotos.length,
+          sicherungskarte: kartenAntwort(data.sicherungskarte) || null,
           originalEingesendet: false,
         },
         summary,
-        uploads: alleFotos.map((file) => alsUpload(file, 'schluesselfoto')),
+        uploads: [
+          ...mitSteckplatz(fotoVorderseite, 'schluessel-vorderseite'),
+          ...mitSteckplatz(fotoRueckseite, 'schluessel-rueckseite'),
+          ...mitSteckplatz(fotoSpitze, 'schluessel-spitze'),
+          ...mitSteckplatz(fotoBeschriftung, 'sonstiges'),
+          ...(data.sicherungskarte === 'ja' ? fotoKarte.map((file) => alsUpload(file, 'sicherungskarte', 'sicherungskarte')) : []),
+        ],
       });
       schutz.antwortBeachten(antwort);
 
@@ -388,121 +456,51 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
 
   if (result?.ok) {
     return (
-      <div className="max-w-3xl">
-        <div className="flex items-center gap-4">
-          <CheckDraw title="Anfrage eingegangen" size={56} />
-          <Badge tone="success">Anfrage eingegangen</Badge>
-        </div>
-
-        <h2 className="mt-5 text-headline text-foreground">
-          Ihre Anfrage liegt uns vor
-        </h2>
-        <p className="mt-3 text-body leading-relaxed text-foreground-muted">
-          Wir prüfen Ihre Fotos und melden uns mit dem Ergebnis: ob eine Anfertigung möglich ist
-          und was sie kostet. Ein Vertrag ist damit noch nicht geschlossen — und die Prüfung ist
-          noch keine Fertigungszusage.
-        </p>
-
-        <Card className="mt-6">
-          <CardBody>
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-              Ihre Vorgangsnummer
-            </p>
-            <p className="mt-1.5 break-words font-mono text-headline tabular-nums text-foreground">
-              {result.reference}
-            </p>
-            <p className="mt-3 text-small leading-relaxed text-foreground-muted">
-              Bitte notieren Sie diese Nummer. Sie brauchen sie für jede Rückfrage und für den
-              Abruf des Bearbeitungsstands.
-            </p>
-          </CardBody>
-        </Card>
-
-        {result.notices.length > 0 && (
-          <div className="mt-5 space-y-3">
-            {result.notices.map((notice) => (
-              <Alert key={notice} tone="warning" title="Hinweis">
-                {notice}
-              </Alert>
-            ))}
-          </div>
-        )}
-
-        <h3 className="mt-8 text-title-sm font-semibold text-foreground">Wie es weitergeht</h3>
-        <ol className="mt-4 border-t border-border">
-          {[
-            {
-              title: 'Wir prüfen Ihre Fotos',
-              body: 'Profil, Rohling und Beschriftung werden bestimmt.',
-            },
-            {
-              title: 'Sie erhalten das Ergebnis',
-              body:
-                'Per E-Mail an die angegebene Adresse: die Freigabe mit Preis, eine Rückfrage '
-                + 'oder — wenn es nicht geht — eine Absage.',
-            },
-            {
-              title: 'Sie entscheiden',
-              body:
-                'Mit der Freigabe erhalten Sie einen persönlichen Zahlungslink. Erst mit Ihrer '
-                + 'Zahlung erteilen Sie den Auftrag; bis dahin entstehen Ihnen keine Verpflichtungen.',
-            },
-            {
-              title: 'Nur falls nötig: Einsendung',
-              body:
-                'Brauchen wir das Original, steht die Einsendeanweisung mit Anschrift und '
-                + 'Vorgangsnummer in der Freigabe. Senden Sie bitte nichts unaufgefordert ein.',
-            },
-          ].map((step, index) => (
-            <li key={step.title} className="flex items-baseline gap-4 border-b border-border py-4">
-              <span aria-hidden className="w-6 shrink-0 font-mono text-small font-semibold tabular-nums text-primary">
-                {index + 1}
-              </span>
-              <div className="min-w-0">
-                <p className="text-body font-semibold text-foreground">{step.title}</p>
-                <p className="mt-1 text-small leading-relaxed text-foreground-muted">{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="mt-8 text-title-sm font-semibold text-foreground">Ihre Angaben</h3>
-        <SummaryList sections={summary} variante="schriftfeld" className="mt-4" />
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/service-und-termin/terminstatus" pfeil className="w-full justify-between sm:w-auto">
-            Bearbeitungsstand abrufen
-          </ButtonLink>
-          <ButtonLink href="/schluessel-nach-vorlage" variant="outline">
-            Zurück zur Übersicht
-          </ButtonLink>
-        </div>
-
-        <p className="mt-8 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-6 text-small">
-          <span className="font-semibold text-foreground-muted">Ebenfalls passend:</span>
-          <Link href="/schluessel-nach-code" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
-            Schlüssel nach Code
-          </Link>
-          <Link href="/autoschluessel/kopieren" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
-            Autoschlüssel kopieren
-          </Link>
-          <Link href="/autoschluessel/programmieren" className="flex min-h-touch items-center font-semibold text-primary hover:underline">
-            Programmieren und anlernen
-          </Link>
-        </p>
-      </div>
+      <WegBestaetigung
+        marke="Anfrage eingegangen"
+        titel="Ihre Anfrage liegt uns vor"
+        text={
+          'Wir prüfen Ihre Fotos. Dann sagen wir Ihnen, ob wir den Schlüssel anfertigen können und was er kostet. '
+          + 'Ein Vertrag ist damit noch nicht geschlossen, und die Prüfung ist noch keine Fertigungszusage.'
+        }
+        reference={result.reference ?? ''}
+        nummerHinweis="Bitte notieren Sie diese Nummer. Sie brauchen sie für jede Rückfrage und für den Abruf des Bearbeitungsstands."
+        notices={result.notices}
+        schritte={SCHRITTE_FOTOANFRAGE}
+        summary={summary}
+        zurueck={{ href: '/schluessel-nach-vorlage', label: 'Zurück zur Übersicht' }}
+        weitere={[
+          { href: '/schluessel-nach-code', label: 'Schlüssel nach Code' },
+          { href: '/autoschluessel/kopieren', label: 'Autoschlüssel kopieren' },
+          { href: '/autoschluessel/programmieren', label: 'Programmieren und anlernen' },
+        ]}
+      />
     );
   }
 
   /* ---------- Ablauf ----------------------------------------------------- */
 
+  // Fehlt ein Foto nur, weil sein Upload gescheitert ist, sagt der Hinweis es dazu (FA-QA-01-UPLOAD).
+  const grundFotos = uploadGescheitert(fotoVorderseite, fotoRueckseite, fotoSpitze)
+    ? HINWEIS_UPLOAD_GESCHEITERT
+    : 'Das passiert, wenn die Seite neu geladen wurde.';
+  const grundKarte = uploadGescheitert(fotoKarte) ? HINWEIS_UPLOAD_GESCHEITERT : 'Das passiert, wenn die Seite neu geladen wurde.';
   const blockedHints: Record<string, string> = {
-    'foto-vorderseite': 'Bitte fügen Sie ein Foto der Vorderseite hinzu.',
-    'foto-rueckseite': 'Bitte fügen Sie ein Foto der Rückseite hinzu.',
-    'foto-spitze': 'Bitte fügen Sie ein Foto von vorne auf die Spitze hinzu.',
-    hersteller: 'Bitte tragen Sie den Hersteller ein oder wählen Sie „nicht bekannt“.',
-    nummern: 'Bitte übertragen Sie die Beschriftung oder wählen Sie „keine erkennbar“.',
-    kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail, Telefon und Versandland aus.',
+    'foto-vorderseite': mitUploadHinweis('Bitte fügen Sie ein Foto der Vorderseite hinzu.', uploadGescheitert(fotoVorderseite)),
+    'foto-rueckseite': mitUploadHinweis('Bitte fügen Sie ein Foto der Rückseite hinzu.', uploadGescheitert(fotoRueckseite)),
+    'foto-spitze': mitUploadHinweis(
+      'Bitte fügen Sie ein Foto der Spitze beziehungsweise des Profils von vorne hinzu.',
+      uploadGescheitert(fotoSpitze),
+    ),
+    hersteller: 'Bitte tragen Sie den Hersteller ein oder wählen Sie „Hersteller ist nicht bekannt oder nicht lesbar“.',
+    nummern: karteFehlt
+      ? mitUploadHinweis('Bitte laden Sie ein Foto Ihrer Sicherungskarte hoch.', uploadGescheitert(fotoKarte))
+      : 'Bitte übertragen Sie die Beschriftung oder wählen Sie „Auf dem Schlüssel ist nichts erkennbar“. Beantworten Sie außerdem die Frage nach der Sicherungskarte.',
+    stueckzahl: `Bitte wählen Sie eine Stückzahl von 1 bis ${MAX_STUECK} und beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen).`,
+    kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail und Telefon aus. Wenn Sie eine Postleitzahl angeben, muss sie fünfstellig sein.',
+    absenden: dreiFotos && karteFehlt
+      ? `Es fehlt das Foto Ihrer Sicherungskarte. ${grundKarte} Bitte gehen Sie zum Schritt Nummern zurück.`
+      : `Es fehlen Fotos. ${grundFotos} Bitte gehen Sie zu den Fotoschritten zurück.`,
   };
 
   return (
@@ -510,17 +508,15 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
       schutz={schutz}
       abschlussHinweis={<AnfrageHinweis />}
       flow={shellFlow}
-      title="Schlüssel nach Vorlage — Anfrage"
+      title="Schlüssel nach Vorlage anfragen"
       submitLabel="Anfrage absenden"
       onSubmit={handleSubmit}
       submitting={submitting}
       blockedHint={blockedHints[flow.step?.id ?? '']}
+      ungesichert={dateienGewaehlt}
+      mitDateien
     >
-      {fehler && (
-        <Alert tone="warning" title="Absenden nicht möglich" className="mb-6" role="alert">
-          {fehler}
-        </Alert>
-      )}
+      {fehler && <AbsendeFehler fehler={fehler} hilfe={hilfe} />}
 
       {flow.step?.id === 'foto-vorderseite' && (
         <FotoSchritt
@@ -528,10 +524,12 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
           label="Vorderseite des Schlüssels"
           description="Legen Sie den Schlüssel flach auf einen hellen, einfarbigen Untergrund und fotografieren Sie von oben."
           example={EXAMPLE_FRONT}
+          steckplatz="schluessel-vorderseite"
           files={fotoVorderseite}
           onChange={setFotoVorderseite}
           hint={HINT_FOTO}
           retentionDays={photoRetentionDays}
+          vorab={HINWEIS_ABLESBARKEIT}
         />
       )}
 
@@ -539,8 +537,9 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
         <FotoSchritt
           id="foto-rueckseite"
           label="Rückseite des Schlüssels"
-          description="Wenden Sie den Schlüssel und fotografieren Sie erneut von oben — gleicher Abstand, gleicher Untergrund."
+          description="Wenden Sie den Schlüssel und fotografieren Sie ihn erneut von oben, mit gleichem Abstand und gleichem Untergrund."
           example={EXAMPLE_BACK}
+          steckplatz="schluessel-rueckseite"
           files={fotoRueckseite}
           onChange={setFotoRueckseite}
           hint={HINT_FOTO}
@@ -551,14 +550,23 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
       {flow.step?.id === 'foto-spitze' && (
         <FotoSchritt
           id="foto-spitze"
-          label="Blick von vorne auf Spitze und Profil"
+          label="Spitze beziehungsweise Profil von vorne"
           description="Stellen Sie den Schlüssel auf oder lehnen Sie ihn an, sodass die Spitze zur Kamera zeigt. Der Querschnitt muss erkennbar sein."
           example={EXAMPLE_TIP}
+          steckplatz="schluessel-spitze"
           files={fotoSpitze}
           onChange={setFotoSpitze}
           hint={HINT_FOTO}
           retentionDays={photoRetentionDays}
         />
+      )}
+
+      {/* Hilfe bei den Fotos: Telefon, Rückruf, später weitermachen (FA-QA-02). */}
+      {(flow.step?.id === 'foto-vorderseite' || flow.step?.id === 'foto-rueckseite' || flow.step?.id === 'foto-spitze') && (
+        <>
+          <HilfeBlock hilfe={hilfe} stelle="fotos" titel="Unsicher bei den Fotos?" className="mt-8 max-w-3xl" spaeter mitDateien />
+          {tutorialHinweis}
+        </>
       )}
 
       {flow.step?.id === 'hersteller' && (
@@ -594,6 +602,7 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
             title="Hersteller ist nicht bekannt oder nicht lesbar"
             description="Kein Hindernis. Wir bestimmen den Schlüssel dann über Profil, Form und Beschriftung."
           />
+          <HilfeBlock hilfe={hilfe} stelle="hersteller" />
         </div>
       )}
 
@@ -601,13 +610,13 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
         <div className="max-w-3xl space-y-5">
           <Alert tone="info" title="Bitte zusätzlich fotografieren">
             Übertragen Sie die Zeichen hier als Text <strong>und</strong> fotografieren Sie sie
-            deutlich. Bei kleinen Prägungen hilft eine Nahaufnahme, auf der jede Ziffer einzeln
-            lesbar ist — so lassen sich Verwechslungen wie 0 und O oder 1 und 7 ausschließen.
+            deutlich. Bei kleinen Prägungen hilft eine Nahaufnahme, auf der jede Ziffer lesbar
+            ist. So vermeiden wir Verwechslungen wie 0 und O oder 1 und 7.
           </Alert>
 
           <Field
             label="Nummern und Beschriftungen"
-            hint="Jede Zeile eine Fundstelle, zum Beispiel: Kopf: AB 1234 — Bart: 7."
+            hint="Jede Stelle in eine eigene Zeile, zum Beispiel „Kopf: AB 1234“ und darunter „Bart: 7“."
             info={HINT_NUMMERN}
           >
             {({ id, describedBy }) => (
@@ -635,12 +644,13 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
               })
             }
             title="Auf dem Schlüssel ist nichts erkennbar"
-            description="Auch dann ist eine Bestimmung häufig möglich — sie dauert nur etwas länger."
+            description="Auch dann können wir den Schlüssel oft bestimmen. Es dauert nur etwas länger."
           />
 
           <div className="border-t border-border pt-5">
             <PhotoUpload
               category="schluesselfoto"
+              steckplatz="sonstiges"
               id="foto-beschriftung"
               label="Nahaufnahmen der Beschriftung (freiwillig)"
               description="Bis zu drei Nahaufnahmen der Stellen mit Zahlen oder Buchstaben. Scharf, gut ausgeleuchtet, formatfüllend."
@@ -651,6 +661,41 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
               maxFiles={3}
             />
           </div>
+
+          {/* Berechtigungsnachweis (R13, E6-OPUS-01): Schlüssel mit geschütztem Profil nur gegen die Karte */}
+          <fieldset className="space-y-3 border-t border-border pt-5">
+            <legend className="text-body font-semibold text-foreground">Gibt es zu Ihrem Schlüssel eine Sicherungskarte?</legend>
+            <p className="text-small text-foreground-muted">
+              Die Sicherungskarte gehört zu Schlüsseln mit geschütztem Profil, etwa in Schließanlagen. Solche Schlüssel
+              fertigen wir nur gegen die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen.
+            </p>
+            {KARTEN_ANTWORTEN.map((antwort) => (
+              <OptionCard
+                key={antwort.wert}
+                name="sicherungskarte"
+                value={antwort.wert}
+                checked={data.sicherungskarte === antwort.wert}
+                onSelect={() => flow.set('sicherungskarte', antwort.wert)}
+                title={antwort.titel}
+                description={antwort.satz}
+              />
+            ))}
+            {data.sicherungskarte === 'ja' && (
+              <PhotoUpload
+                category="sicherungskarte"
+                steckplatz="sicherungskarte"
+                id="foto-sicherungskarte"
+                label="Foto Ihrer Sicherungskarte"
+                description="Die ganze Karte, scharf und gut lesbar. Wir nutzen das Foto nur für diesen Auftrag."
+                example={EXAMPLE_KARTE}
+                files={fotoKarte}
+                onChange={setFotoKarte}
+                maxFiles={2}
+                multiple
+              />
+            )}
+          </fieldset>
+          <HilfeBlock hilfe={hilfe} stelle="nummern" satz="Wir helfen beim Ablesen der Nummer und bei der Frage nach der Sicherungskarte." spaeter mitDateien />
         </div>
       )}
 
@@ -658,7 +703,7 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
         <div className="max-w-3xl space-y-6">
           <div>
             <div className="flex items-center gap-2">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Gewünschte Stückzahl</p>
+              <p className="text-caption font-semibold text-foreground-muted">Gewünschte Stückzahl</p>
               <InfoTip hint={HINT_STUECKZAHL} />
             </div>
             <div className="mt-2">
@@ -671,20 +716,22 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
               />
             </div>
             <p className="mt-2 text-small leading-snug text-foreground-subtle">
-              Größere Stückzahlen tragen Sie bitte unten als Anmerkung ein. Die Angabe ist
+              Größere Stückzahlen tragen Sie bitte unten in der Beschreibung ein. Die Angabe ist
               unverbindlich und lässt sich nach unserer Rückmeldung noch ändern.
             </p>
           </div>
 
           <div className="border-t border-border pt-6">
             <Field
-              label="Anmerkung (freiwillig)"
-              hint="Zum Beispiel, wofür der Schlüssel gebraucht wird oder ob das Schloss schwergängig ist."
+              label="Kurze Beschreibung Ihres Anliegens"
+              required
+              hint={`Ein Satz genügt, zum Beispiel wofür der Schlüssel gebraucht wird oder ob das Schloss schwergängig ist. Mindestens ${BESCHREIBUNG_MIN} Zeichen.`}
             >
-              {({ id, describedBy }) => (
+              {({ id, describedBy, invalid }) => (
                 <TextArea
                   id={id}
                   aria-describedby={describedBy}
+                  invalid={invalid}
                   rows={4}
                   value={flow.data.anmerkung}
                   onChange={(e) => flow.set('anmerkung', e.target.value)}
@@ -800,7 +847,7 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
 
           <div className="border-t border-border pt-5">
             <div className="flex items-center gap-2">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Anschrift (freiwillig)</p>
+              <p className="text-caption font-semibold text-foreground-muted">Anschrift (freiwillig)</p>
               <InfoTip hint={HINT_ANSCHRIFT} />
             </div>
 
@@ -847,7 +894,7 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
           <p className="text-small leading-relaxed text-foreground-subtle">
             Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung dieser Anfrage. Die Fotos
             werden nach {photoRetentionDays} Tagen gelöscht. Einzelheiten stehen in der{' '}
-            <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+            <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
               Datenschutzerklärung
             </Link>
             .
@@ -865,19 +912,20 @@ export function AnfrageFormular({ photoRetentionDays }: AnfrageFormularProps) {
 
           <SummaryList sections={summary} variante="schriftfeld" />
 
-          {(fotoVorderseite.length === 0
-            || fotoRueckseite.length === 0
-            || fotoSpitze.length === 0) && (
+          {!dreiFotos && (
             <Alert tone="warning" title="Fotos fehlen">
-              Mindestens eine der drei Pflichtaufnahmen fehlt — das passiert zum Beispiel, wenn
+              Mindestens eine der drei Pflichtaufnahmen fehlt. Das passiert zum Beispiel, wenn
               die Seite zwischendurch neu geladen wurde. Fotos werden aus Datenschutzgründen
               nicht zwischengespeichert.
               <span className="mt-3 block">
-                <Button variant="outline" size="sm" onClick={() => flow.goTo('foto-vorderseite')}>
+                <Button variant="outline" size="md" onClick={() => flow.goTo('foto-vorderseite')}>
                   Zu den Fotoschritten
                 </Button>
               </span>
             </Alert>
+          )}
+          {dreiFotos && karteFehlt && (
+            <OffenerSchritt text={blockedHints.absenden} schritt="Nummern" onGehe={() => flow.goTo('nummern')} />
           )}
 
           <p className="text-small leading-relaxed text-foreground-subtle">
@@ -901,8 +949,11 @@ function FotoSchritt({
   onChange,
   hint,
   retentionDays,
+  vorab,
+  steckplatz,
 }: {
   id: string;
+  steckplatz: UploadSteckplatz;
   label: string;
   description: string;
   example: ImageSlot;
@@ -910,18 +961,20 @@ function FotoSchritt({
   onChange: (files: PickedFile[]) => void;
   hint: InfoHint;
   retentionDays: number;
+  vorab?: string;
 }) {
   return (
     <div className="max-w-3xl space-y-5">
+      {vorab && <p className="text-small leading-relaxed text-foreground-muted">{vorab}</p>}
       <div className="flex items-center gap-2">
-        <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Worauf es bei der Aufnahme ankommt</p>
+        <p className="text-caption font-semibold text-foreground-muted">Worauf es bei der Aufnahme ankommt</p>
         <InfoTip hint={hint} />
       </div>
 
       <ul className="space-y-2">
         {AUFNAHME_HINWEISE.map((tipp) => (
           <li key={tipp} className="flex gap-2.5">
-            <GlyphHakenKreis size={15} className="mt-0.5 shrink-0 text-primary" />
+            <GlyphHakenKreis size={15} className="mt-0.5 shrink-0 text-accent" />
             <span className="text-small leading-relaxed text-foreground-muted">{tipp}</span>
           </li>
         ))}
@@ -930,6 +983,7 @@ function FotoSchritt({
       <div className="border-t border-border pt-5">
         <PhotoUpload
           category="schluesselfoto"
+          steckplatz={steckplatz}
           id={id}
           label={label}
           description={description}

@@ -30,12 +30,12 @@ describe('Bestaetigung', () => {
     expect(html).toContain('Ihre Vorgangsnummer');
   });
 
-  it('zeigt den Bestätigungshaken CheckDraw mit Titel „Vorgang angelegt“ in 56 px', () => {
-    expect(html).toMatch(/^<div class="space-y-6"><div class="rounded-lg border border-border bg-surface p-6"><svg[^>]*\brole="img"/);
-    expect(html).toContain('<title>Vorgang angelegt</title>');
-    expect(html).toContain('aria-label="Vorgang angelegt"');
+  it('zeigt den Bestätigungshaken CheckDraw mit Titel „Eingegangen“ in 56 px', () => {
+    expect(html).toMatch(/^<div class="space-y-6"><div class="rounded-karte bg-surface-muted p-5 sm:p-6"><svg[^>]*\brole="img"/);
+    expect(html).toContain('<title>Eingegangen</title>');
+    expect(html).toContain('aria-label="Eingegangen"');
     expect(html).toMatch(/<svg[^>]*width="56"[^>]*height="56"/);
-    expect(html).toContain('>Vorgang angelegt</p>');
+    expect(html).toContain('>Eingegangen</p>');
   });
 
   it('nennen Termin und Anzahlung mit ihren Werten', () => {
@@ -43,16 +43,16 @@ describe('Bestaetigung', () => {
     expect(html).toContain('2. Oktober 2026, 09:00 Uhr');
     expect(html).toContain('Anzahlung');
     expect(html).toContain('50,00');
-    expect(html).toMatch(/Eingeplant sind <span class="font-mono tabular-nums text-foreground">1 Std\.<\/span>\./);
+    expect(html).toMatch(/Eingeplant sind <span class="tabular-nums text-foreground">1 Std\.<\/span>\./);
   });
 
   it('nennt die Werkstatt als Ort und bittet bei Fahrzeugleistungen um das Fahrzeug', () => {
-    const werkstatt = { label: 'Werkstatt und Abholung', street: 'Langgasse 70', postalCode: '35576', city: 'Wetzlar' };
+    const werkstatt = { label: 'Werkstatt und Abholung', street: 'Werkstattweg 7', postalCode: '35576', city: 'Wetzlar' };
     expect(html).toContain('In unserer Werkstatt.');
     const mitFahrzeug = renderToStaticMarkup(
       <Bestaetigung {...beispiel} werkstatt={werkstatt} quote={{ ...beispiel.quote, requiresVehicleOnSite: true }} />,
     );
-    expect(mitFahrzeug).toContain('In unserer Werkstatt, mit Fahrzeug (Langgasse 70, 35576 Wetzlar).');
+    expect(mitFahrzeug).toContain('In unserer Werkstatt, mit Fahrzeug (Werkstattweg 7, 35576 Wetzlar).');
     expect(mitFahrzeug).toContain('Bitte bringen Sie Ihr Fahrzeug zum Termin mit.');
     expect(mitFahrzeug).not.toContain('stimmen wir');
   });

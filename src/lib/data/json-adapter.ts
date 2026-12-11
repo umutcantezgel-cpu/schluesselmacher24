@@ -22,6 +22,23 @@ const FILE_NAMES: Record<CollectionName, string> = {
   cities: 'cities.json',
   blockedDays: 'blocked-days.json',
   records: 'records.json',
+  rubriken: 'rubriken.json',
+  fahrzeugkatalog: 'fahrzeugkatalog.json',
+  kategorien: 'kategorien.json',
+  hersteller: 'hersteller.json',
+  // FA-SHOP-02: ohne Datei unter content/ gilt der Startbestand aus den Defaults.
+  bauformen: 'bauformen.json',
+  umbauBeispiele: 'umbau-beispiele.json',
+  // FA-INHALT-01: Tutorials, Rückfall in den Defaults.
+  tutorials: 'tutorials.json',
+  // BKS PZ 88 (B28-PZ88-01): Preisliste der Inhaberin, Rückfall in den Defaults.
+  bksPz88: 'bks-pz88.json',
+  // ABUS Magtec.1500 (B28-MAGTEC-01): Preisraster aus dem Briefing der Inhaberin, Rückfall in den Defaults.
+  abusMagtec: 'abus-magtec.json',
+  // Erklärtexte (FA-INHALT-06): Rückfall in den Defaults; leere Felder ergänzt getSystemerklaerungen.
+  systemerklaerungen: 'systemerklaerungen.json',
+  // Bildstellen (FA-INHALT-04): Fotos gibt es nur mit Datenbank; ohne Datei ist die Zuordnung leer.
+  bildstellen: 'bildstellen.json',
 };
 
 /**

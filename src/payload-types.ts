@@ -68,18 +68,27 @@ export interface Config {
   blocks: {};
   collections: {
     vorgaenge: Vorgaenge;
+    partnerbetriebe: Partnerbetriebe;
     kundendateien: Kundendateien;
     widerrufe: Widerrufe;
     produkte: Produkte;
+    kategorien: Kategorien;
+    hersteller: Hersteller;
+    bauformen: Bauformen;
     fahrzeugmarken: Fahrzeugmarken;
+    fahrzeugreihen: Fahrzeugreihen;
+    'umbau-beispiele': UmbauBeispiele;
     'autoschluessel-leistungen': AutoschluesselLeistungen;
     preisregeln: Preisregeln;
     preisgruppen: Preisgruppen;
     sperrtage: Sperrtage;
+    rubriken: Rubriken;
     seiten: Seiten;
     leistungsseiten: Leistungsseiten;
     ratgeber: Ratgeber;
+    tutorials: Tutorials;
     einsatzgebiete: Einsatzgebiete;
+    orte: Orte;
     nachweise: Nachweise;
     medien: Medien;
     benutzer: Benutzer;
@@ -91,21 +100,35 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    partnerbetriebe: {
+      offeneAuszahlungen: 'vorgaenge';
+      leads: 'vorgaenge';
+    };
+  };
   collectionsSelect: {
     vorgaenge: VorgaengeSelect<false> | VorgaengeSelect<true>;
+    partnerbetriebe: PartnerbetriebeSelect<false> | PartnerbetriebeSelect<true>;
     kundendateien: KundendateienSelect<false> | KundendateienSelect<true>;
     widerrufe: WiderrufeSelect<false> | WiderrufeSelect<true>;
     produkte: ProdukteSelect<false> | ProdukteSelect<true>;
+    kategorien: KategorienSelect<false> | KategorienSelect<true>;
+    hersteller: HerstellerSelect<false> | HerstellerSelect<true>;
+    bauformen: BauformenSelect<false> | BauformenSelect<true>;
     fahrzeugmarken: FahrzeugmarkenSelect<false> | FahrzeugmarkenSelect<true>;
+    fahrzeugreihen: FahrzeugreihenSelect<false> | FahrzeugreihenSelect<true>;
+    'umbau-beispiele': UmbauBeispieleSelect<false> | UmbauBeispieleSelect<true>;
     'autoschluessel-leistungen': AutoschluesselLeistungenSelect<false> | AutoschluesselLeistungenSelect<true>;
     preisregeln: PreisregelnSelect<false> | PreisregelnSelect<true>;
     preisgruppen: PreisgruppenSelect<false> | PreisgruppenSelect<true>;
     sperrtage: SperrtageSelect<false> | SperrtageSelect<true>;
+    rubriken: RubrikenSelect<false> | RubrikenSelect<true>;
     seiten: SeitenSelect<false> | SeitenSelect<true>;
     leistungsseiten: LeistungsseitenSelect<false> | LeistungsseitenSelect<true>;
     ratgeber: RatgeberSelect<false> | RatgeberSelect<true>;
+    tutorials: TutorialsSelect<false> | TutorialsSelect<true>;
     einsatzgebiete: EinsatzgebieteSelect<false> | EinsatzgebieteSelect<true>;
+    orte: OrteSelect<false> | OrteSelect<true>;
     nachweise: NachweiseSelect<false> | NachweiseSelect<true>;
     medien: MedienSelect<false> | MedienSelect<true>;
     benutzer: BenutzerSelect<false> | BenutzerSelect<true>;
@@ -123,12 +146,18 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     zylinderkatalog: Zylinderkatalog;
+    zylindersysteme: Zylindersysteme;
     richtwerte: Richtwerte;
+    systemerklaerungen: Systemerklaerungen;
+    bildstellen: Bildstellen;
     einstellungen: Einstellungen;
   };
   globalsSelect: {
     zylinderkatalog: ZylinderkatalogSelect<false> | ZylinderkatalogSelect<true>;
+    zylindersysteme: ZylindersystemeSelect<false> | ZylindersystemeSelect<true>;
     richtwerte: RichtwerteSelect<false> | RichtwerteSelect<true>;
+    systemerklaerungen: SystemerklaerungenSelect<false> | SystemerklaerungenSelect<true>;
+    bildstellen: BildstellenSelect<false> | BildstellenSelect<true>;
     einstellungen: EinstellungenSelect<false> | EinstellungenSelect<true>;
   };
   locale: null;
@@ -166,7 +195,7 @@ export interface BenutzerAuthOperations {
   };
 }
 /**
- * Alle Bestellungen, Anfragen, Termine, Projekte und Partner-Bewerbungen. Neueste oben. Partner-Bewerbungen haben die Art „Partner-Bewerbung“ und Nummern mit „N“ (z. B. SM24-N-2026-0001); die Firma steht unter „Kontakt“. Vermittelte Aufträge: Spalte „Stand der Vermittlung“ oder Filter.
+ * Alle Bestellungen, Anfragen, Termine, Projekte und Partner-Bewerbungen. Neueste oben. Partner-Bewerbungen haben die Art „Partner-Bewerbung“ und Nummern mit „N“ (z. B. SM24-N-2026-0001); die Firma steht unter „Kontakt“. Vermittelte Aufträge: Spalte „Stand der Vermittlung“ oder Filter. Fahrzeugschlüssel-Anfragen einer Klasse: oben „Anfragen nach Fahrzeugklasse“.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "vorgaenge".
@@ -186,6 +215,8 @@ export interface Vorgaenge {
     | 'sicherheitstechnik'
     | 'service-und-termin';
   prozess: 'direktkauf' | 'gefuehrte-anfrage' | 'projektkonfigurator' | 'termin-mit-anzahlung';
+  telefonterminHinweis?: string | null;
+  fahrzeugklasse?: string | null;
   status:
     | 'neu'
     | 'in-pruefung'
@@ -199,13 +230,30 @@ export interface Vorgaenge {
     | 'abgeschlossen'
     | 'storniert';
   /**
-   * Mail geht bei „Freigegeben“, „Nicht möglich“, „Wartet auf Kunde“, „Terminiert“, „Versendet“ und „Storniert“. Bei Schlüsseln nach Vorlage enthält die Freigabe Preis, Zahlungslink und ggf. die Einsendeanweisung. Haken entfernen, um diesen einen Wechsel still zu speichern.
+   * Hauptzentrale und Eigenbereich: Anzahlung, Rest beim Termin. Partnernetzwerk: Gesamtbetrag vor der Vermittlung. Ändern nur mit Begründung (steht danach in den Notizen).
+   */
+  auftragsweg?: ('hauptzentrale' | 'eigenbereich' | 'partner') | null;
+  /**
+   * Pflicht, wenn Sie den Auftragsweg ändern. Wird in die Notizen übernommen und danach geleert.
+   */
+  auftragswegGrund?: string | null;
+  /**
+   * Mail geht bei „Freigegeben“, „Nicht möglich“, „Wartet auf Kunde“, „Terminiert“, „Versendet“ und „Storniert“. Bei Schlüsseln nach Vorlage enthält die Freigabe Preis, Zahlungslink und ggf. die Einsendeanweisung. Bei der kostenlosen Autoschlüssel-Anfrage enthält sie den verbindlichen Preis und den persönlichen Link zur Terminbuchung. Haken entfernen, um diesen einen Wechsel still zu speichern.
    */
   kundeInformieren?: boolean | null;
   /**
-   * Optional. Wird in die E-Mail zur nächsten Statusänderung übernommen und danach geleert.
+   * Optional. Wird in die E-Mail zur nächsten Statusänderung übernommen und danach geleert. Der Text steht danach mit der ganzen Mail im Reiter „E-Mails“.
    */
   nachrichtAnKunde?: string | null;
+  /**
+   * Vor dem Stornieren einer bezahlten Zahlung wählen. Bei „ganz“ oder „teilweise“ die Erstattung im Reiter „Zahlung“ eintragen, bei „keine“ den Grund. Nach dem Storno sind Entscheidung und Grund fest.
+   */
+  storno?: {
+    entscheidung?: ('ganz' | 'teilweise' | 'keine') | null;
+    grund?: string | null;
+    entschiedenAm?: string | null;
+    entschiedenVon?: string | null;
+  };
   zusammenfassung?:
     | {
         titel?: string | null;
@@ -220,6 +268,7 @@ export interface Vorgaenge {
       }[]
     | null;
   dateien?: (number | Kundendateien)[] | null;
+  unterlagenSteckplaetze?: string | null;
   termin?: {
     datum?: string | null;
     uhrzeit?: string | null;
@@ -247,23 +296,148 @@ export interface Vorgaenge {
     einsendenNoetig?: boolean | null;
     freigegebenAm?: string | null;
     /**
+     * Nur für geeignete Sonderfälle. Einlieferung nur in der Filiale; ob ein Schlüssel als Wertgegenstand gilt, ist mit der Post zu klären.
+     */
+    sonderfallVersand?: boolean | null;
+    /**
      * Erscheint in der Mail zur Freigabe bzw. als Begründung bei „Nicht möglich“.
      */
     hinweis?: string | null;
   };
+  terminfreigabe?: {
+    /**
+     * Pflicht zum Freigeben. Inklusive Umsatzsteuer, in Cent (249,00 € = 24900). Der Preis zur Orientierung steht unter „Übersicht“.
+     */
+    gesamtpreisCent?: number | null;
+    /**
+     * Leer lassen = Vorschlag aus den Einstellungen (Reiter Termine), höchstens der Gesamtpreis. Wird beim Freigeben eingetragen.
+     */
+    anzahlungCent?: number | null;
+    /**
+     * Etwa, wenn der Rohling erst bestellt werden muss. Leer = ab dem üblichen Vorlauf.
+     */
+    fruehestensAb?: string | null;
+    /**
+     * Optional. Erscheint in Mail, Buchungsseite und Bestätigung, etwa „bar oder mit Karte“.
+     */
+    restZahlarten?: ('bar' | 'karte' | 'ueberweisung')[] | null;
+    /**
+     * Erscheint in der Mail zur Freigabe und auf der Buchungsseite bzw. als Begründung bei „Nicht möglich“.
+     */
+    hinweis?: string | null;
+    freigegebenAm?: string | null;
+    /**
+     * Setzt die Buchung. Den Termin finden Sie über die Suche nach dieser Nummer.
+     */
+    terminNummer?: string | null;
+    gebuchtAm?: string | null;
+  };
+  partnerWarnung?: string | null;
+  betriebHinweis?: string | null;
   vermittlung?: {
     /**
      * Leer = keine Vermittlung.
      */
-    status?: ('neu' | 'geprueft' | 'partner-angefragt' | 'angenommen' | 'erledigt' | 'provision-abgerechnet') | null;
+    status?:
+      | (
+          | 'neu'
+          | 'geprueft'
+          | 'partner-angefragt'
+          | 'angenommen'
+          | 'termin-bestaetigt'
+          | 'erledigt'
+          | 'kunde-bestaetigt'
+          | 'auszahlung-freigegeben'
+          | 'ausgezahlt'
+          | 'provision-abgerechnet'
+        )
+      | null;
     /**
-     * Bewerbung des Partners (Vorgang der Art „Partner-Bewerbung“).
+     * Früherer Verweis auf die Bewerbung des Partners. Bitte den Partnerbetrieb darunter wählen.
      */
     partner?: (number | null) | Vorgaenge;
     provisionCent?: number | null;
     /**
+     * Wählbar sind nur freigeschaltete Partnerbetriebe. Bei mehreren passenden entscheidet das Team. Ein inzwischen pausierter oder gesperrter Betrieb bleibt nur stehen, damit der laufende Auftrag geklärt und abgerechnet werden kann.
+     */
+    partnerbetrieb?: (number | null) | Partnerbetriebe;
+    partnerVorschlaege?: string | null;
+    /**
+     * Nur Partnerbetriebe mit dieser Auftragsart können den Auftrag bekommen.
+     */
+    auftragsart?:
+      | (
+          | 'schluessel-nachmachen'
+          | 'programmierung-anlernen'
+          | 'schluesselverlust'
+          | 'keyless-smart-key'
+          | 'transponder'
+          | 'funk'
+          | 'fahrzeugoeffnung'
+          | 'reparatur-gehaeuse'
+          | 'motorrad-weitere'
+          | 'autoschluessel-vor-ort'
+          | 'schluesseldienst-vor-ort'
+          | 'montage-zylinder'
+          | 'montage-schliessanlage'
+          | 'beratung-vor-ort'
+          | 'einbau-elektronik'
+        )
+      | null;
+    /**
+     * Vorschlag aus der Zahlung. Mit „ausgeführt“ festgeschrieben.
+     */
+    gesamtCent?: number | null;
+    /**
+     * Vorschlag aus der Provision des Partnerbetriebs, von Hand änderbar. Mit „ausgeführt“ festgeschrieben.
+     */
+    plattformanteilCent?: number | null;
+    partnerbetragCent?: number | null;
+    anteilHinweis?: string | null;
+    festgeschriebenAm?: string | null;
+    bestaetigungGesendetAm?: string | null;
+    kundeBestaetigtAm?: string | null;
+    /**
+     * Nur ausfüllen, wenn der Kunde nicht bestätigt und das Team die Ausführung anders belegt hat (etwa Anruf, Foto). Pflicht, um ohne Kundenbestätigung zur Auszahlung freizugeben.
+     */
+    teamBestaetigungGrund?: string | null;
+    /**
      * Nur für das Team sichtbar.
      */
+    notiz?: string | null;
+    bestaetigungHash?: string | null;
+  };
+  /**
+   * Nur beim Schritt zurück oder beim Wechsel des Partnerbetriebs ausfüllen. Ohne Angabe gilt „zurückgezogen“.
+   */
+  zuordnung?: {
+    rueckgabe?: ('abgelehnt' | 'zurueckgezogen') | null;
+    notiz?: string | null;
+  };
+  /**
+   * Jeder Wechsel der Zuordnung mit Partner, Zeitpunkt, wer, Ergebnis und Notiz.
+   */
+  leadVerlauf?:
+    | {
+        partnerbetrieb?: (number | null) | Partnerbetriebe;
+        am: string;
+        von?: string | null;
+        ergebnis: 'zugeteilt' | 'angeboten' | 'angenommen' | 'abgelehnt' | 'zurueckgezogen' | 'zur-klaerung';
+        notiz?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  auszahlung?: {
+    aktiverWeg?: string | null;
+    stand?: ('offen' | 'freigegeben' | 'ausgezahlt' | 'gesperrt') | null;
+    freigegebenAm?: string | null;
+    freigegebenVon?: string | null;
+    ausgezahltAm?: string | null;
+    weg?: ('ueberweisung' | 'zahlungsdienst') | null;
+    /**
+     * Bei Überweisung Pflicht für „ausgezahlt“ (etwa Buchungstext oder Belegnummer).
+     */
+    referenz?: string | null;
     notiz?: string | null;
   };
   positionen?:
@@ -287,11 +461,38 @@ export interface Vorgaenge {
     versandart?: string | null;
   };
   /**
+   * Für eine Änderung nach der Bestellung, etwa Nachlass oder Zusatzleistung. Betrag in Cent, plus oder minus (5,00 € Nachlass = -500). Eine gespeicherte Korrektur bleibt stehen; berichtigt wird mit einer weiteren Korrektur.
+   */
+  korrekturen?:
+    | {
+        betragCent: number;
+        grund: string;
+        am?: string | null;
+        von?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  summeNachKorrektur?: string | null;
+  /**
    * Nach dem Versand eintragen — die Sendungsnummer erscheint in der Mail an den Kunden.
    */
   versand?: {
     dienstleister?: ('dhl' | 'dpd' | 'deutsche-post' | 'hermes' | 'gls' | 'ups' | 'sonstige') | null;
     sendungsnummer?: string | null;
+  };
+  /**
+   * Die Nummer trägt der Kunde auf seiner Vorgangsseite ein; das Team kann sie hier nachtragen oder berichtigen. Sie erscheint auf der Vorgangsseite, im Vorgangsblatt und in den Statusmails zu Termin, Versand und Storno. Die Rücksendung an den Kunden steht oben unter „Sendung“.
+   */
+  einsendeSendung?: {
+    sendungsnummer?: string | null;
+    dienstleister?: ('dhl' | 'dpd' | 'deutsche-post' | 'hermes' | 'gls' | 'ups' | 'sonstige') | null;
+    variante?: ('dhl-paket' | 'einschreiben-einwurf' | 'einschreiben-wert') | null;
+    eingetragenAm?: string | null;
+    eingetragenVon?: ('kunde' | 'team') | null;
+    /**
+     * Versandlabel oder Einlieferungsbeleg als Datei (nur für das Team).
+     */
+    labelDatei?: (number | null) | InterneDateien;
   };
   kontakt: {
     anrede?: string | null;
@@ -311,8 +512,9 @@ export interface Vorgaenge {
     /**
      * Von Hand auf „Bezahlt“: Datum und Notiz setzen sich, der Kunde erhält eine Mail.
      */
-    status?: ('offen' | 'bezahlt' | 'fehlgeschlagen' | 'erstattet') | null;
+    status?: ('offen' | 'bezahlt' | 'fehlgeschlagen' | 'erstattet' | 'teilweise-erstattet') | null;
     bezahltAm?: string | null;
+    standText?: string | null;
     /**
      * Kennung der Zahlung (pi_…), gesetzt beim Zahlungseingang.
      */
@@ -322,7 +524,34 @@ export interface Vorgaenge {
     ablaufAm?: string | null;
   };
   /**
-   * Automatisch versendete E-Mails zu diesem Vorgang.
+   * Für bezahlte Vorgänge: Art, Betrag (Summe aller Erstattungen), Datum, Grund, Weg und Beleg eintragen. Der Zahlungsstand wird „erstattet“ oder „teilweise erstattet“, bei Partneraufträgen ist die Auszahlung danach gesperrt. Das Geld selbst erstatten Sie im Stripe-Dashboard, per Überweisung oder bar.
+   */
+  erstattung?: {
+    art?: ('ganz' | 'teilweise') | null;
+    betragCent?: number | null;
+    am?: string | null;
+    grund?: string | null;
+    weg?: ('zahlungsdienst' | 'ueberweisung' | 'bar' | 'sonstige') | null;
+    /**
+     * Bei Überweisung, bar oder sonstigem Weg Pflicht (Buchungstext, Quittungsnummer).
+     */
+    beleg?: string | null;
+    /**
+     * Nur bei einem Irrtum: Grund eintragen und Betrag kleiner setzen (oder Art leeren). Geht nur bei Erstattungen außerhalb des Zahlungsdienstes und ohne Vermittlung. Steht danach in den Notizen und wird geleert.
+     */
+    berichtigungGrund?: string | null;
+  };
+  /**
+   * Gesamtpreis eintragen, sobald er feststeht; der Rest ist Gesamtpreis minus Online-Zahlung. Bei einer Partner-Anfrage ohne Festpreis: Gesamtpreis eintragen und Status „Freigegeben“ setzen, dann erhält der Kunde den persönlichen Zahlungslink über den Gesamtbetrag.
+   */
+  restzahlung?: {
+    gesamtpreisCent?: number | null;
+    restCent?: number | null;
+    restBezahltAm?: string | null;
+    restZahlart?: ('bar' | 'karte' | 'ueberweisung') | null;
+  };
+  /**
+   * Alle E-Mails zu diesem Vorgang, automatisch oder von Hand, mit Betreff und vollständigem Text. Antworten des Kunden kommen in Ihr Postfach, nicht hierher.
    */
   mails?:
     | {
@@ -338,12 +567,16 @@ export interface Vorgaenge {
           | 'erinnerung'
           | 'freigabe'
           | 'team-hinweis'
+          | 'ausfuehrung'
+          | 'nachricht'
           | 'sonstige';
         an: string;
         am: string;
         ergebnis: 'gesendet' | 'fehlgeschlagen' | 'nicht-eingerichtet';
         anbieterId?: string | null;
         fehler?: string | null;
+        betreff?: string | null;
+        text?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -408,10 +641,311 @@ export interface Vorgaenge {
  */
 export interface Kundendateien {
   id: number;
-  kategorie: 'schluesselfoto' | 'fahrzeugschein' | 'grundriss' | 'dokument' | 'objektfoto';
+  kategorie:
+    'schluesselfoto' | 'fahrzeugschein' | 'grundriss' | 'dokument' | 'objektfoto' | 'sicherungskarte' | 'vollmacht';
+  steckplatz?:
+    | (
+        | 'fahrzeugschein'
+        | 'schluessel-vorderseite'
+        | 'schluessel-rueckseite'
+        | 'schluessel-spitze'
+        | 'ersatznachweis'
+        | 'typenschild'
+        | 'sicherungskarte'
+        | 'sonstiges'
+      )
+    | null;
   vorgang?: (number | null) | Vorgaenge;
   aufbewahrenBis?: string | null;
   uploadSchluesselHash?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Freischalten erst nach Prüfung von Gewerbe, Identität und Eignung, mit unterschriebenem Vertrag und vollständiger Prüfliste samt Besuch vor Ort. Pausieren und Sperren nur mit Grund. Die Schritt-für-Schritt-Anleitung hat der Inhaber.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partnerbetriebe".
+ */
+export interface Partnerbetriebe {
+  id: number;
+  firma: string;
+  ansprechpartner?: string | null;
+  email?: string | null;
+  telefon?: string | null;
+  plz?: string | null;
+  ort: string;
+  /**
+   * Pausiert und gesperrt: keine neue Zuordnung, laufende Leads werden zur Klärung markiert. Grund unten eintragen.
+   */
+  status:
+    | 'eingegangen'
+    | 'in-pruefung'
+    | 'nachweise-fehlen'
+    | 'vertrag-versendet'
+    | 'vertrag-unterschrieben'
+    | 'freigeschaltet'
+    | 'pausiert'
+    | 'gesperrt'
+    | 'abgelehnt'
+    | 'beendet';
+  /**
+   * B ist erst wählbar, wenn der Schalter PARTNERMODELL_B nach rechtlicher Klärung eingeschaltet ist.
+   */
+  abrechnungsmodell: 'A' | 'B';
+  einsatzgebiet?: {
+    /**
+     * Kommagetrennt, auch Bereiche wie 355*. Zugeordnet wird über diese Postleitzahlen, den Umkreis und die Orte und Landkreise unten; es reicht, wenn eines passt. Der Umkreis wirkt nur mit der Postleitzahl des Betriebs oben und nur, wenn sie im Ortsstamm steht (Postleitzahlen von Großempfängern und Postfächern fehlen dort). Ohne Postleitzahl des Betriebs zählen nur diese Postleitzahlen und die Orte und Landkreise. Umkreis und Orte und Landkreise wirken erst, wenn in der Prüfliste „Region und Radius“ abgehakt ist (mit Datum und Prüfer); diese Postleitzahlen wirken immer.
+     */
+    postleitzahlen?: string | null;
+    /**
+     * Luftlinie um die Postleitzahl des Betriebs (oben). Fehlt diese Postleitzahl oder steht sie nicht im Ortsstamm (etwa eine Großempfänger- oder Postfach-Postleitzahl), wirkt der Umkreis nicht. 0 oder leer: kein Umkreis. Der Umkreis kommt aus der Bewerbung. Er wirkt erst, wenn in der Prüfliste „Region und Radius“ abgehakt ist (mit Datum und Prüfer). Prüfen Sie ihn vorher.
+     */
+    radiusKm?: number | null;
+    /**
+     * Freiwillig. Zählt nur mit amtlichem Schlüssel: Ort mit Gemeindeschlüssel (8 Ziffern), Landkreis mit Kreisschlüssel (5 Ziffern). Ohne Schlüssel oder mit einem Schlüssel der anderen Länge ist der Eintrag nur Dokumentation; der Name wird nicht verglichen. Wirkt erst, wenn in der Prüfliste „Region und Radius“ abgehakt ist (mit Datum und Prüfer).
+     */
+    regionen?:
+      | {
+          art: 'ort' | 'landkreis';
+          name: string;
+          /**
+           * Ort: Gemeindeschlüssel (8 Ziffern). Landkreis: Kreisschlüssel (5 Ziffern). Ohne Schlüssel keine Zuordnung.
+           */
+          schluessel?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Nur Autoschlüssel und Fahrzeugschlüssel. Wählbar sind die neun Leistungen; Werte mit „früher“ bleiben lesbar, lassen sich aber nicht neu setzen.
+   */
+  auftragsarten?:
+    | (
+        | 'schluessel-nachmachen'
+        | 'programmierung-anlernen'
+        | 'schluesselverlust'
+        | 'keyless-smart-key'
+        | 'transponder'
+        | 'funk'
+        | 'fahrzeugoeffnung'
+        | 'reparatur-gehaeuse'
+        | 'motorrad-weitere'
+        | 'autoschluessel-vor-ort'
+        | 'schluesseldienst-vor-ort'
+        | 'montage-zylinder'
+        | 'montage-schliessanlage'
+        | 'beratung-vor-ort'
+        | 'einbau-elektronik'
+      )[]
+    | null;
+  werkstatt?: {
+    vorhanden?: ('ja' | 'nein') | null;
+    mobil?: boolean | null;
+    anschrift?: string | null;
+  };
+  geraete?:
+    | {
+        art: 'fraesmaschine' | 'programmiergeraet' | 'diagnose';
+        hersteller?: string | null;
+        typ?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  erfahrung?: {
+    jahre?: number | null;
+    schwerpunkte?: string | null;
+    /**
+     * Marken und Baujahre laut Betrieb, freie Angabe.
+     */
+    fahrzeugabdeckung?: string | null;
+  };
+  pruefung?: {
+    gewerbeGeprueft?: boolean | null;
+    identitaetGeprueft?: boolean | null;
+    eignungGeprueft?: boolean | null;
+    notiz?: string | null;
+  };
+  /**
+   * Freischalten geht erst, wenn alle Punkte erledigt sind. Der Besuch vor Ort ist Pflicht, außer „Besuch nicht möglich“ mit Grund.
+   */
+  pruefliste?: {
+    stand?: string | null;
+    /**
+     * Setzt nur die Migration. Der Betrieb bleibt freigeschaltet; nach einer Sperre gilt die volle Prüfliste.
+     */
+    vorEinfuehrung?: boolean | null;
+    identitaet?: {
+      erledigt?: boolean | null;
+      /**
+       * Beim Abhaken heute, wenn leer.
+       */
+      am?: string | null;
+      /**
+       * Beim Abhaken Ihr Name, wenn leer.
+       */
+      pruefer?: string | null;
+      notiz?: string | null;
+    };
+    leistungsumfang?: {
+      erledigt?: boolean | null;
+      /**
+       * Beim Abhaken heute, wenn leer.
+       */
+      am?: string | null;
+      /**
+       * Beim Abhaken Ihr Name, wenn leer.
+       */
+      pruefer?: string | null;
+      notiz?: string | null;
+    };
+    ausstattung?: {
+      erledigt?: boolean | null;
+      /**
+       * Beim Abhaken heute, wenn leer.
+       */
+      am?: string | null;
+      /**
+       * Beim Abhaken Ihr Name, wenn leer.
+       */
+      pruefer?: string | null;
+      notiz?: string | null;
+    };
+    region?: {
+      erledigt?: boolean | null;
+      /**
+       * Beim Abhaken heute, wenn leer.
+       */
+      am?: string | null;
+      /**
+       * Beim Abhaken Ihr Name, wenn leer.
+       */
+      pruefer?: string | null;
+      notiz?: string | null;
+    };
+    /**
+     * Vor der endgültigen Freischaltung nach Möglichkeit persönlich besuchen und vor Ort ansehen.
+     */
+    besuch?: {
+      am?: string | null;
+      pruefer?: string | null;
+      ergebnis?: ('geeignet' | 'auflagen' | 'nicht-geeignet') | null;
+      notiz?: string | null;
+      /**
+       * Als interne Dateien, nur für das Team sichtbar.
+       */
+      fotos?: (number | InterneDateien)[] | null;
+      nichtMoeglich?: boolean | null;
+      nichtMoeglichGrund?: string | null;
+    };
+    standard?: {
+      erledigt?: boolean | null;
+      /**
+       * Beim Abhaken heute, wenn leer.
+       */
+      am?: string | null;
+      /**
+       * Beim Abhaken Ihr Name, wenn leer.
+       */
+      pruefer?: string | null;
+      notiz?: string | null;
+      datei?: (number | null) | InterneDateien;
+      /**
+       * Etwa „Partnervertrag, Anlage Qualität“.
+       */
+      vertragsverweis?: string | null;
+    };
+  };
+  /**
+   * Grund eintragen und zugleich den Stand auf „Pausiert“ oder „Gesperrt“ setzen. Beim Aufheben kommt der Eintrag in die interne Notiz.
+   */
+  sperre?: {
+    grund?: string | null;
+    seit?: string | null;
+    von?: string | null;
+  };
+  vertrag?: {
+    versendetAm?: string | null;
+    unterschriebenAm?: string | null;
+    datei?: (number | null) | InterneDateien;
+  };
+  /**
+   * Nur für den Inhaber sichtbar.
+   */
+  provisionen?:
+    | {
+        auftragsart:
+          | 'schluessel-nachmachen'
+          | 'programmierung-anlernen'
+          | 'schluesselverlust'
+          | 'keyless-smart-key'
+          | 'transponder'
+          | 'funk'
+          | 'fahrzeugoeffnung'
+          | 'reparatur-gehaeuse'
+          | 'motorrad-weitere'
+          | 'autoschluessel-vor-ort'
+          | 'schluesseldienst-vor-ort'
+          | 'montage-zylinder'
+          | 'montage-schliessanlage'
+          | 'beratung-vor-ort'
+          | 'einbau-elektronik';
+        prozent?: number | null;
+        festbetrag?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Freiwillig. Kennung des verbundenen Kontos bei Stripe Connect (acct_…). Ohne sie zahlt das Team von Hand aus.
+   */
+  kontoKennung?: string | null;
+  offeneAuszahlungen?: {
+    docs?: (number | Vorgaenge)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Vorgangsnummer, Stand der Vermittlung und letzter Eintrag im Lead-Verlauf.
+   */
+  leadUebersicht?: string | null;
+  leads?: {
+    docs?: (number | Vorgaenge)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Beim Verknüpfen füllt der Server leere Felder aus der Bewerbung.
+   */
+  bewerbung?: (number | null) | Vorgaenge;
+  notiz?: string | null;
+  /**
+   * Wird automatisch vergeben und bleibt fest, damit Bestellungen und Warenkörbe gültig bleiben.
+   */
+  kennung?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Nur für das Team sichtbar, z. B. Fotos von Zertifikaten und Versicherungsnachweisen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "interne-dateien".
+ */
+export interface InterneDateien {
+  id: number;
+  beschreibung?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -473,13 +1007,40 @@ export interface Produkte {
    */
   kennung?: string | null;
   /**
-   * Beispielartikel sind sichtbar und als „Beispiel“ gekennzeichnet, aber nicht bestellbar und nicht in Suchmaschinen.
+   * Beispiel: erscheint nicht auf der Seite. Nicht in Listen, Suche und Sitemap, nicht bestellbar. Für echte Artikel den Haken entfernen.
    */
   beispiel?: boolean | null;
+  /**
+   * Lieferbar: in den Warenkorb. Auf Anfrage: Kunden fragen an, kein Warenkorb. Derzeit nicht lieferbar: kein Warenkorb, keine Bestellung, die Seite sagt es.
+   */
+  verfuegbarkeit?: ('lieferbar' | 'auf-anfrage' | 'nicht-lieferbar') | null;
+  /**
+   * In welcher Shop-Kategorie der Artikel steht.
+   */
+  kategorie?: (number | null) | Kategorien;
+  /**
+   * Zahl der Varianten und niedrigster Preis, aus dem Reiter „Varianten“.
+   */
+  variantenAngabe?: string | null;
   name: string;
   beschreibung: string;
-  hersteller?: string | null;
+  /**
+   * Aus der Liste wählen. Fehlt er, zuerst unter Shop › Hersteller anlegen. Pflicht beim Veröffentlichen eines Codeprodukts.
+   */
+  herstellerAuswahl?: (number | null) | Hersteller;
   schluesseltyp?: string | null;
+  /**
+   * Nur noch zum Lesen. Gilt, solange oben kein Hersteller gewählt ist.
+   */
+  hersteller?: string | null;
+  /**
+   * So, wie der Hersteller das Schließsystem nennt. Pflicht bei neuen Codeprodukten. Erscheint in der Liste und auf der Seite des Produkts.
+   */
+  system?: string | null;
+  /**
+   * Von bis oder Muster, wie der Hersteller es angibt, etwa „1 bis 999“. Pflicht beim Veröffentlichen eines Codeprodukts. Erscheint in der Liste und auf der Seite des Produkts.
+   */
+  codebereich?: string | null;
   /**
    * Schlüsselprofil laut Hersteller.
    */
@@ -500,6 +1061,9 @@ export interface Produkte {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Etwa „2 bis 4 Werktage“. Leer lassen, wenn die Lieferzeit der Versandart gilt. Erscheint in der Liste und auf der Seite des Produkts.
+   */
   lieferzeit?: string | null;
   schlagworte?: string[] | null;
   /**
@@ -518,6 +1082,59 @@ export interface Produkte {
     | null;
   maxMenge: number;
   versandklasse: 'code-schluessel' | 'zylinder' | 'zubehoer';
+  /**
+   * Höchstens 3. Zum Beispiel „Ausführung“ mit „DIN links“ und „DIN rechts“ oder „Dornmaß“ mit „55 mm“ und „65 mm“. In dieser Reihenfolge erscheinen die Werte auf der Seite.
+   */
+  variantenMerkmale?:
+    | {
+        name: string;
+        /**
+         * Wert eintippen und mit der Eingabetaste bestätigen, dann den nächsten.
+         */
+        werte: string[];
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Je Variante eine Zeile mit eigenem Preis. Jede Kombination nur einmal. Lieferbare Varianten brauchen einen Preis über 0 €. Rabatte aus „Preis und Versand“ gelten auch für Varianten.
+   */
+  varianten?:
+    | {
+        /**
+         * Genau wie oben beim 1. Merkmal geschrieben.
+         */
+        wert1?: string | null;
+        /**
+         * Genau wie oben beim 2. Merkmal geschrieben.
+         */
+        wert2?: string | null;
+        /**
+         * Genau wie oben beim 3. Merkmal geschrieben.
+         */
+        wert3?: string | null;
+        /**
+         * In Euro inklusive Umsatzsteuer.
+         */
+        preis?: number | null;
+        /**
+         * Auf Anfrage oder nicht lieferbar: sichtbar, aber nicht bestellbar.
+         */
+        verfuegbarkeit?: ('lieferbar' | 'auf-anfrage' | 'nicht-lieferbar') | null;
+        /**
+         * Freiwillig.
+         */
+        artikelnummer?: string | null;
+        /**
+         * Freiwillig. Erscheint, wenn Kunden diese Variante wählen.
+         */
+        bild?: (number | null) | Medien;
+        /**
+         * Leer: Es gilt die Höchstmenge des Artikels.
+         */
+        maxMenge?: number | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * z. B. „3 bis 4 Ziffern“.
    */
@@ -556,6 +1173,44 @@ export interface Produkte {
   };
   weitereBilder?: (number | Medien)[] | null;
   /**
+   * Nur für Gehäuse und Ersatzteile. Nach diesen Angaben filtern Kunden später nach Fahrzeug, Bauform und Tastenzahl. Bitte nur eintragen, was Sie geprüft haben.
+   */
+  fahrzeugteil?: {
+    aktiv?: boolean | null;
+    teileart?:
+      ('gehaeuse' | 'tasten' | 'gummimatte' | 'batterie' | 'klappmechanismus' | 'schluesselbart' | 'weitere') | null;
+    /**
+     * „Nur nach Prüfung“, wenn es vom einzelnen Schlüssel abhängt.
+     */
+    elektronik?: ('ja' | 'nein' | 'pruefung') | null;
+    /**
+     * Pflicht. Was vom alten Schlüssel übernommen wird (Elektronik, Transponder, Tasten, Bart) und was nicht passt. Erscheint auf der Seite des Artikels.
+     */
+    kompatibilitaet?: string | null;
+    /**
+     * Aus der Liste unter Shop › Bauformen. Bei Gehäusen Pflicht. Fehlt eine Bauform, dort zuerst anlegen.
+     */
+    bauformen?: (number | Bauformen)[] | null;
+    /**
+     * Genau wie im Fahrzeugkatalog (Autoschlüssel › Fahrzeugkatalog). Bei Gehäuse, Tasten, Gummimatte, Klappmechanismus und Schlüsselbart Pflicht. Leer nur bei Teilen, die zu jeder Marke passen, etwa Batterien.
+     */
+    marke?: string | null;
+    /**
+     * Leer: passt zu allen Reihen der Marke.
+     */
+    reihen?: (number | Fahrzeugreihen)[] | null;
+    baujahrVon?: number | null;
+    baujahrBis?: number | null;
+    /**
+     * Bei Gehäuse, Tasten und Gummimatte Pflicht.
+     */
+    tastenzahl?: number | null;
+    /**
+     * Zu welchen Schlüsseltypen das Teil passt.
+     */
+    schluesselarten?: ('mechanisch' | 'funk' | 'klappschluessel' | 'smart-key' | 'keyless')[] | null;
+  };
+  /**
    * Pflichtangaben im Online-Handel: Hersteller (Name, Postanschrift, E-Mail oder Website) und eine Kennung (Typ, Charge oder Artikelnummer). Sicherheitshinweise nur, wenn nötig.
    */
   gpsr?: {
@@ -573,7 +1228,13 @@ export interface Produkte {
    * Titel und Beschreibung, wie sie bei Google erscheinen.
    */
   seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
     titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
     beschreibung?: string | null;
     interneLinks?:
       | {
@@ -582,7 +1243,14 @@ export interface Produkte {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -602,7 +1270,117 @@ export interface Produkte {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Fotos höchstens 4 MB groß hochladen (JPEG, PNG, WebP oder AVIF), am besten mit 1600–2560 Pixel Breite.
+ * Kategorien und Unterkategorien des Shops. Reihenfolge: kleinere Zahl zuerst. Eine Unterkategorie entsteht, wenn Sie oben eine übergeordnete Kategorie wählen. Hauptkategorien mit Haken „Im Shop zeigen“ stehen in dieser Reihenfolge auf der Seite /shop. Jede sichtbare Unterkategorie von „Schlüssel nach Code“ hat eine eigene Seite. Ohne Artikel zeigt sie den Hinweis und „Code anfragen“ und erscheint nicht in Suchmaschinen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kategorien".
+ */
+export interface Kategorien {
+  id: number;
+  /**
+   * So steht die Kategorie im Shop.
+   */
+  name: string;
+  /**
+   * Leer lassen für eine Hauptkategorie. Für eine Unterkategorie hier die Hauptkategorie wählen.
+   */
+  eltern?: (number | null) | Kategorien;
+  /**
+   * Ein bis zwei kurze Sätze für Kunden.
+   */
+  beschreibung: string;
+  art: 'codeprodukte' | 'artikel' | 'konfigurator' | 'anfrage';
+  /**
+   * Beginnt mit „/“, etwa /schluessel-nach-code.
+   */
+  ziel: string;
+  /**
+   * Etwa „Direkt bestellen können Sie hier derzeit nicht. Bitte fragen Sie bei uns an.“ Leer lassen, wenn es Produkte gibt.
+   */
+  hinweis?: string | null;
+  bild?: {
+    /**
+     * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
+     */
+    motiv?: string | null;
+    format?: ('16/9' | '4/3' | '1/1' | '3/2' | '21/9') | null;
+    /**
+     * Nur echte eigene Fotos. Ohne Foto erscheint eine passende Grafik.
+     */
+    bild?: (number | null) | Medien;
+    hinweis?: string | null;
+  };
+  /**
+   * Wird automatisch ergänzt, wenn Sie die Adresse ändern. Bei Unterkategorien von „Schlüssel nach Code“ leiten frühere Adressen dauerhaft auf die aktuelle weiter.
+   */
+  fruehereAdressen?:
+    | {
+        adresse: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Titel und Beschreibung, wie sie bei Google erscheinen.
+   */
+  seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
+    titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
+    beschreibung?: string | null;
+    interneLinks?:
+      | {
+          href: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
+    noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
+    socialBild?: {
+      /**
+       * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
+       */
+      motiv?: string | null;
+      format?: ('16/9' | '4/3' | '1/1' | '3/2' | '21/9') | null;
+      /**
+       * Nur echte eigene Fotos. Ohne Foto erscheint eine passende Grafik.
+       */
+      bild?: (number | null) | Medien;
+      hinweis?: string | null;
+    };
+  };
+  /**
+   * Nur Kleinbuchstaben, Ziffern und Bindestriche. Leer lassen: wird aus dem Namen gebildet. Ändern Sie sie, merkt sich die Kategorie die alte.
+   */
+  slug?: string | null;
+  /**
+   * Wird automatisch vergeben und bleibt fest, damit Bestellungen und Warenkörbe gültig bleiben.
+   */
+  kennung?: string | null;
+  /**
+   * Kleinere Zahl steht weiter vorn.
+   */
+  reihenfolge: number;
+  /**
+   * Ohne Haken bleibt die Kategorie samt Unterkategorien verborgen.
+   */
+  imShop?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Fotos höchstens 4 MB groß hochladen (JPEG, PNG, WebP oder AVIF), am besten im Querformat mit 1600 bis 2560 Pixel Breite. Schritt für Schritt: docs/betrieb/bilder-pflegen.md.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "medien".
@@ -610,9 +1388,25 @@ export interface Produkte {
 export interface Medien {
   id: number;
   /**
-   * Was ist auf dem Bild zu sehen? Wichtig für Barrierefreiheit und Suchmaschinen.
+   * Was ist auf dem Bild zu sehen? Ein kurzer Satz, etwa: „Schlüsselfräse fräst einen Autoschlüssel nach Code.“ Wichtig für Barrierefreiheit und Suchmaschinen. Ohne Beschreibung erscheint das Foto nicht auf der Seite.
    */
   alt: string;
+  /**
+   * Kennzeichen und erkennbare Personen sind persönliche Daten. Ein solches Foto erscheint erst auf der Seite, wenn Sie darunter bestätigen. Im Zweifel ein anderes Foto wählen. Keine Rechtsberatung.
+   */
+  aufDemBild: ('nichts' | 'kennzeichen' | 'personen')[];
+  /**
+   * Ohne diesen Haken erscheint das Foto nicht auf der Seite.
+   */
+  kennzeichenUnkenntlich?: boolean | null;
+  /**
+   * Ohne diesen Haken erscheint das Foto nicht auf der Seite.
+   */
+  einwilligungLiegtVor?: boolean | null;
+  /**
+   * Die Seite zeigt dann die Fassung mit der Wortmarke SCHLÜSSELMACHER24 unten rechts. Nur für eigene Fotos und nur, wenn das Bild dadurch nicht unruhig wirkt. Vorher ansehen: oben „Bildgrößen anzeigen“, dort „wortmarke“. Das Original bleibt unverändert. Fehlt die Fassung (ältere Fotos), die Datei einmal neu hochladen.
+   */
+  mitWortmarke?: boolean | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -651,7 +1445,176 @@ export interface Medien {
       filesize?: number | null;
       filename?: string | null;
     };
+    wortmarke?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
   };
+}
+/**
+ * Liste der Hersteller. Bitte jeden Hersteller nur einmal anlegen, in seiner eigenen Schreibweise. Artikel wählen ihren Hersteller aus dieser Liste. Mit dem Haken „angeboten“ erscheint der Hersteller sofort auf der Startseite und auf den Seiten der Bereiche, die Sie ihm unter „Bereiche“ zuordnen (Sperrschließungen, elektronischer Zutritt). Ein Logo erscheint nur mit Datei und Haken „Freigabe liegt vor“. Bei Schlüssel nach Code bekommt ein Hersteller eine eigene Seite, sobald ihm mindestens ein veröffentlichter Artikel zugeordnet ist.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hersteller".
+ */
+export interface Hersteller {
+  id: number;
+  /**
+   * Genau so geschrieben wie vom Hersteller selbst, etwa mit Großbuchstaben.
+   */
+  name: string;
+  /**
+   * Ein kurzer Satz, etwa an welchen Schlössern die Systeme sitzen. Nur, was Sie belegen können. Erscheint auf der Herstellerseite bei Schlüssel nach Code und auf der Startseite bei Herstellern ohne Bereich; mit Bereich zeigt die Startseite den Text des Bereichs.
+   */
+  einsatz?: string | null;
+  /**
+   * In welchen Bereichen der Hersteller erscheint, mit einem Satz je Bereich, wofür seine Systeme dort eingesetzt werden. Ohne Bereich erscheint er auf keiner dieser beiden Seiten. Jeden Bereich nur einmal anlegen. Nur, was Sie belegen können, ohne Preise.
+   */
+  bereiche?:
+    | {
+        art: 'sperrschliessung' | 'zutritt';
+        /**
+         * Ein sachlicher Satz, ohne Preise und ohne Produktreihen, die wir nicht verbauen.
+         */
+        einsatz: string;
+        id?: string | null;
+      }[]
+    | null;
+  angeboten?: boolean | null;
+  /**
+   * Nur hochladen, wenn der Hersteller die Nutzung erlaubt hat.
+   */
+  logo?: {
+    bild?: (number | null) | Medien;
+    /**
+     * Ohne diesen Haken zeigt die Seite kein Logo.
+     */
+    freigabe?: boolean | null;
+    /**
+     * Nur intern.
+     */
+    freigabeNotiz?: string | null;
+  };
+  /**
+   * Nur Kleinbuchstaben, Ziffern und Bindestriche. Leer lassen: wird aus dem Namen gebildet.
+   */
+  slug?: string | null;
+  /**
+   * Wird automatisch vergeben und bleibt fest, damit Bestellungen und Warenkörbe gültig bleiben.
+   */
+  kennung?: string | null;
+  /**
+   * Kleinere Zahl steht weiter vorn.
+   */
+  reihenfolge: number;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Bauformen der Autoschlüssel-Gehäuse, etwa Klappschlüssel, Smart Key oder Karte. Gehäuse und Ersatzteile unter Shop › Artikel wählen ihre Bauform aus dieser Liste. Jede Bauform nur einmal anlegen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bauformen".
+ */
+export interface Bauformen {
+  id: number;
+  /**
+   * So, wie Kunden die Bauform kennen, etwa „Klappschlüssel“.
+   */
+  name: string;
+  /**
+   * Optional. Ein Satz, woran man die Bauform erkennt. Nur, was Sie belegen können.
+   */
+  beschreibung?: string | null;
+  /**
+   * Nur Kleinbuchstaben, Ziffern und Bindestriche. Leer lassen: wird aus dem Namen gebildet.
+   */
+  slug?: string | null;
+  /**
+   * Wird automatisch vergeben und bleibt fest, damit Bestellungen und Warenkörbe gültig bleiben.
+   */
+  kennung?: string | null;
+  /**
+   * Kleinere Zahl steht weiter vorn.
+   */
+  reihenfolge: number;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * Modellreihen für die Fahrzeugsuche. Preise und Schlüsselarten kommen aus den gepflegten Marken und Modellen (Spalte „Gepflegtes Modell“).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fahrzeugreihen".
+ */
+export interface Fahrzeugreihen {
+  id: number;
+  /**
+   * Pkw für den Autoschlüssel-Weg, Kraftrad für den Motorradweg.
+   */
+  klasse: 'pkw' | 'kraftrad';
+  marke: string;
+  reihe: string;
+  kbaName?: string | null;
+  bestand?: number | null;
+  rang?: number | null;
+  segment?: string | null;
+  sichtbar?: boolean | null;
+  /**
+   * Etwa „KBA FZ 12, Stand 1.1.2026“.
+   */
+  quelle: string;
+  /**
+   * Marke/Modell aus „Fahrzeugmarken“, etwa volkswagen/golf. Nur dann zeigt die Seite Preise und Schlüsselarten.
+   */
+  bestandsModell?: string | null;
+  baujahrVon?: number | null;
+  baujahrBis?: number | null;
+  baujahrQuelle?: string | null;
+  /**
+   * Nur mit Quelle; ohne Quelle leer lassen.
+   */
+  transponder?: {
+    typ?: string | null;
+    quelle?: string | null;
+  };
+  /**
+   * „Bestätigt“ nur nach dem Bogen KLONBAR.
+   */
+  klonbar: 'unbekannt' | 'bestaetigt' | 'nein';
+  gehaeuse: 'unbekannt' | 'verfuegbar' | 'nicht-verfuegbar';
+  leistungen?: ('nachmachen' | 'programmieren' | 'gehaeuse-tausch' | 'transponder-kopie')[] | null;
+  /**
+   * Nur mit Quelle. Mit Generationen bietet der Assistent die Auswahl an, sonst das Baujahr. Die Bezeichnung findet auch die Suche („Golf 7“).
+   */
+  generationen?:
+    | {
+        bezeichnung: string;
+        baujahrVon?: number | null;
+        baujahrBis?: number | null;
+        quelle: string;
+        id?: string | null;
+      }[]
+    | null;
+  alias?:
+    | {
+        begriff: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Wird automatisch vergeben und bleibt fest, damit Bestellungen und Warenkörbe gültig bleiben.
+   */
+  kennung?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -699,6 +1662,10 @@ export interface Fahrzeugmarken {
          */
         einleitung?: string | null;
         /**
+         * Eigenes Foto der typischen Schlüssel für dieses Modell, ohne Herstellerlogo. Es erscheint oben auf der Modellseite, zugeschnitten auf das Format 16:9. Ohne Foto zeigt die Seite eine Zeichnung.
+         */
+        bild?: (number | null) | Medien;
+        /**
          * Eigener Titel und eigene Beschreibung der Modellseite. Leer = automatisch.
          */
         seo?: {
@@ -713,7 +1680,13 @@ export interface Fahrzeugmarken {
    * Titel und Beschreibung, wie sie bei Google erscheinen.
    */
   seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
     titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
     beschreibung?: string | null;
     interneLinks?:
       | {
@@ -722,7 +1695,14 @@ export interface Fahrzeugmarken {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -767,6 +1747,66 @@ export interface Preisgruppen {
   kennung?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Echte Umbauten mit Foto vorher und nachher. Fotos vor dem Hochladen bearbeiten: Kennzeichen, Fahrzeugschein und Schlüsselnummern unkenntlich machen. Jedes hochgeladene Foto ist sofort öffentlich abrufbar. Ein Beispiel erscheint auf der Seite erst veröffentlicht und mit dem Haken „Fotos freigegeben“.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "umbau-beispiele".
+ */
+export interface UmbauBeispiele {
+  id: number;
+  /**
+   * Kurz und sachlich, etwa was umgebaut wurde.
+   */
+  titel: string;
+  vorher: {
+    /**
+     * Nur echte Fotos dieses Umbaus. Vor dem Hochladen Kennzeichen, Fahrzeugschein und Schlüsselnummern unkenntlich machen: Jedes hochgeladene Foto ist sofort öffentlich abrufbar.
+     */
+    bild: number | Medien;
+    /**
+     * Erscheint unter dem Bild und beschreibt es für Screenreader.
+     */
+    beschriftung: string;
+  };
+  nachher: {
+    /**
+     * Nur echte Fotos dieses Umbaus. Vor dem Hochladen Kennzeichen, Fahrzeugschein und Schlüsselnummern unkenntlich machen: Jedes hochgeladene Foto ist sofort öffentlich abrufbar.
+     */
+    bild: number | Medien;
+    /**
+     * Erscheint unter dem Bild und beschreibt es für Screenreader.
+     */
+    beschriftung: string;
+  };
+  /**
+   * Genau wie im Fahrzeugkatalog. Optional.
+   */
+  marke?: string | null;
+  /**
+   * Optional, nur zusammen mit der Marke.
+   */
+  reihe?: (number | null) | Fahrzeugreihen;
+  schluesselart?: ('mechanisch' | 'funk' | 'klappschluessel' | 'smart-key' | 'keyless') | null;
+  uebernommen?: ('elektronik' | 'transponder' | 'tasten' | 'schluesselbart' | 'weitere')[] | null;
+  /**
+   * Unter welchen Bedingungen sich der Umbau auf andere Schlüssel übertragen lässt und was nicht geht.
+   */
+  hinweis: string;
+  einsatz: ('customizing' | 'gehaeuse' | 'reparatur')[];
+  /**
+   * Nur setzen, wenn die Fotos gezeigt werden dürfen und nichts Persönliches erkennbar ist.
+   */
+  freigabe?: boolean | null;
+  /**
+   * Kleinere Zahl steht weiter vorn.
+   */
+  reihenfolge: number;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -845,13 +1885,208 @@ export interface Sperrtage {
   createdAt: string;
 }
 /**
+ * Kacheln auf der Startseite („Wobei können wir Ihnen helfen?“) und Einträge in der Navigation. Reihenfolge: kleinere Zahl zuerst.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rubriken".
+ */
+export interface Rubriken {
+  id: number;
+  /**
+   * Voller Name: in Navigation und Fuß, ab Tablet auf der Kachel.
+   */
+  name: string;
+  /**
+   * Kurz, höchstens zwei Wörter je Zeile, etwa „Roller“ oder „Nach Code“. Der volle Name wird dazu vorgelesen.
+   */
+  laienname: string;
+  /**
+   * Etwa „ein Schlüssel für alle Türen“. Auf der Kachel ab Tablet, bei der Sperrschließung immer. Leer lassen, wenn der Name genügt.
+   */
+  zusatz?: string | null;
+  erklaerung: string;
+  icon:
+    | 'alarmtechnik'
+    | 'anzahlung'
+    | 'aussenhautsicherung'
+    | 'autoschluessel'
+    | 'beratung-telefon'
+    | 'datenschutz'
+    | 'einsteckschloss'
+    | 'elektronische-zutrittsloesungen'
+    | 'fahrzeugmarke'
+    | 'fahrzeugoeffnung'
+    | 'foto-hochladen'
+    | 'funkschluessel'
+    | 'gleichschliessende-zylinder'
+    | 'halbzylinder'
+    | 'klappschluessel'
+    | 'knaufzylinder'
+    | 'kombinierte-konzepte'
+    | 'lieferung'
+    | 'mechanischer-schutz'
+    | 'mehrfachverriegelung'
+    | 'montage'
+    | 'nachweis'
+    | 'panik-alarmtaster'
+    | 'panik-fluchttuer'
+    | 'profilzylinder'
+    | 'pruefung'
+    | 'reparatur-austausch'
+    | 'rueckgabe'
+    | 'schliessanlagen'
+    | 'schluessel-kopieren'
+    | 'schluessel-nach-code'
+    | 'schluessel-nach-vorlage'
+    | 'schluessel-programmieren'
+    | 'schluesselbart-fraesen'
+    | 'schutzbeschlag'
+    | 'service-und-termin'
+    | 'sicherheitscheck'
+    | 'sicherheitstechnik'
+    | 'sicherungskarte'
+    | 'smart-key'
+    | 'smarte-funktionen'
+    | 'standort'
+    | 'technische-beratung'
+    | 'termin'
+    | 'transponder'
+    | 'tuer-und-schliesstechnik'
+    | 'tuerschliesser'
+    | 'tuerzusatzschloss'
+    | 'versand-paket'
+    | 'videoueberwachung'
+    | 'warenkorb'
+    | 'werkstatt'
+    | 'zahlung'
+    | 'zylinder-mass'
+    | 'motorradschluessel'
+    | 'schluesselgehaeuse'
+    | 'transponder-kopie'
+    | 'schluesselfinder'
+    | 'vor-ort'
+    | 'karte'
+    | 'video'
+    | 'roller'
+    | 'e-scooter'
+    | 'seniorenmobil'
+    | 'fahrradschluessel'
+    | 'dokument';
+  /**
+   * Beginnt mit „/“, etwa /autoschluessel.
+   */
+  ziel: string;
+  bereich:
+    | 'autoschluessel'
+    | 'schluessel-nach-vorlage'
+    | 'schluessel-nach-code'
+    | 'gleichschliessende-zylinder'
+    | 'schliessanlagen'
+    | 'elektronische-zutrittsloesungen'
+    | 'tuer-und-schliesstechnik'
+    | 'sicherheitstechnik'
+    | 'service-und-termin';
+  ablauf?:
+    | {
+        titel: string;
+        text: string;
+        icon:
+          | 'alarmtechnik'
+          | 'anzahlung'
+          | 'aussenhautsicherung'
+          | 'autoschluessel'
+          | 'beratung-telefon'
+          | 'datenschutz'
+          | 'einsteckschloss'
+          | 'elektronische-zutrittsloesungen'
+          | 'fahrzeugmarke'
+          | 'fahrzeugoeffnung'
+          | 'foto-hochladen'
+          | 'funkschluessel'
+          | 'gleichschliessende-zylinder'
+          | 'halbzylinder'
+          | 'klappschluessel'
+          | 'knaufzylinder'
+          | 'kombinierte-konzepte'
+          | 'lieferung'
+          | 'mechanischer-schutz'
+          | 'mehrfachverriegelung'
+          | 'montage'
+          | 'nachweis'
+          | 'panik-alarmtaster'
+          | 'panik-fluchttuer'
+          | 'profilzylinder'
+          | 'pruefung'
+          | 'reparatur-austausch'
+          | 'rueckgabe'
+          | 'schliessanlagen'
+          | 'schluessel-kopieren'
+          | 'schluessel-nach-code'
+          | 'schluessel-nach-vorlage'
+          | 'schluessel-programmieren'
+          | 'schluesselbart-fraesen'
+          | 'schutzbeschlag'
+          | 'service-und-termin'
+          | 'sicherheitscheck'
+          | 'sicherheitstechnik'
+          | 'sicherungskarte'
+          | 'smart-key'
+          | 'smarte-funktionen'
+          | 'standort'
+          | 'technische-beratung'
+          | 'termin'
+          | 'transponder'
+          | 'tuer-und-schliesstechnik'
+          | 'tuerschliesser'
+          | 'tuerzusatzschloss'
+          | 'versand-paket'
+          | 'videoueberwachung'
+          | 'warenkorb'
+          | 'werkstatt'
+          | 'zahlung'
+          | 'zylinder-mass'
+          | 'motorradschluessel'
+          | 'schluesselgehaeuse'
+          | 'transponder-kopie'
+          | 'schluesselfinder'
+          | 'vor-ort'
+          | 'karte'
+          | 'video'
+          | 'roller'
+          | 'e-scooter'
+          | 'seniorenmobil'
+          | 'fahrradschluessel'
+          | 'dokument';
+        id?: string | null;
+      }[]
+    | null;
+  abschluss: 'kasse' | 'anfrage' | 'termin-anzahlung' | 'angebot-zahlungslink' | 'beratung';
+  nachweis: 'keiner' | 'fahrzeugschein' | 'sicherungskarte' | 'ersatznachweis';
+  pflichtUploads?:
+    | (
+        'schluesselfoto' | 'fahrzeugschein' | 'grundriss' | 'dokument' | 'objektfoto' | 'sicherungskarte' | 'vollmacht'
+      )[]
+    | null;
+  status: 'live' | 'spaeter' | 'aus';
+  reihenfolge: number;
+  navigation: 'autoschluessel' | 'code' | 'sperrschliessung' | 'schliessanlagen' | 'mehr';
+  imHub?: boolean | null;
+  /**
+   * Wird automatisch vergeben und bleibt fest, damit Bestellungen und Warenkörbe gültig bleiben.
+   */
+  kennung?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "seiten".
  */
 export interface Seiten {
   id: number;
   /**
-   * Adresse ohne führenden Schrägstrich; leer = Startseite.
+   * Adresse ohne führenden Schrägstrich; leer = Startseite. Neue Seite: ein freier Name aus Kleinbuchstaben, Ziffern und Bindestrichen, etwa „schluessel-fuer-vereine“. Danach nicht mehr änderbar. Neue Seiten stehen zunächst auf „Nicht in Suchmaschinen aufnehmen“.
    */
   route?: string | null;
   headline: string;
@@ -877,7 +2112,7 @@ export interface Seiten {
       }[]
     | null;
   /**
-   * Leer lassen = die Seite zeigt ihre eingebauten Fragen.
+   * Leer lassen = eine eingebaute Seite zeigt ihre eingebauten Fragen. Eine neu angelegte Seite zeigt dann keine Fragen.
    */
   faq?:
     | {
@@ -890,7 +2125,13 @@ export interface Seiten {
    * Titel und Beschreibung, wie sie bei Google erscheinen.
    */
   seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
     titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
     beschreibung?: string | null;
     interneLinks?:
       | {
@@ -899,7 +2140,14 @@ export interface Seiten {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -960,7 +2208,13 @@ export interface Leistungsseiten {
    * Titel und Beschreibung, wie sie bei Google erscheinen.
    */
   seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
     titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
     beschreibung?: string | null;
     interneLinks?:
       | {
@@ -969,7 +2223,14 @@ export interface Leistungsseiten {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -1041,7 +2302,13 @@ export interface Ratgeber {
    * Titel und Beschreibung, wie sie bei Google erscheinen.
    */
   seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
     titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
     beschreibung?: string | null;
     interneLinks?:
       | {
@@ -1050,7 +2317,164 @@ export interface Ratgeber {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
+    socialBild?: {
+      /**
+       * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
+       */
+      motiv?: string | null;
+      format?: ('16/9' | '4/3' | '1/1' | '3/2' | '21/9') | null;
+      /**
+       * Nur echte eigene Fotos. Ohne Foto erscheint eine passende Grafik.
+       */
+      bild?: (number | null) | Medien;
+      hinweis?: string | null;
+    };
+  };
+  /**
+   * Nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. „ms-01“. Ändert die Adresse der Seite.
+   */
+  slug: string;
+  /**
+   * Wird automatisch vergeben und bleibt fest, damit Bestellungen und Warenkörbe gültig bleiben.
+   */
+  kennung?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Kurze Anleitungen unter /tutorials. Ein Video ergänzen Sie so: YouTube-Link einfügen, speichern, fertig. Ein Tutorial erscheint erst, wenn es veröffentlicht ist. Videos erscheinen, sobald die Einbettung freigeschaltet ist.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tutorials".
+ */
+export interface Tutorials {
+  id: number;
+  /**
+   * So, wie Kunden fragen, etwa „Wie messe ich einen Profilzylinder?“.
+   */
+  titel: string;
+  /**
+   * Zwei bis drei Sätze, die die Frage gleich beantworten. Steht oben auf der Seite.
+   */
+  kurzantwort: string;
+  thema:
+    | 'autoschluessel'
+    | 'schluessel-nach-vorlage'
+    | 'schluessel-nach-code'
+    | 'gleichschliessende-zylinder'
+    | 'schliessanlagen'
+    | 'elektronische-zutrittsloesungen'
+    | 'tuer-und-schliesstechnik'
+    | 'sicherheitstechnik'
+    | 'service-und-termin';
+  /**
+   * Die Schritte werden in dieser Reihenfolge nummeriert. Die Seite muss auch ohne Video verständlich sein.
+   */
+  schritte?:
+    | {
+        ueberschrift: string;
+        text: string;
+        bild?: {
+          /**
+           * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
+           */
+          motiv?: string | null;
+          format?: ('16/9' | '4/3' | '1/1' | '3/2' | '21/9') | null;
+          /**
+           * Nur echte eigene Fotos. Ohne Foto erscheint eine passende Grafik.
+           */
+          bild?: (number | null) | Medien;
+          hinweis?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * YouTube-Link einfügen, speichern, fertig. Zum Austauschen einfach einen anderen Link einfügen. Erlaubt sind nur Links von YouTube. Das Video erscheint auf der Seite, sobald die Einbettung freigeschaltet ist; bis dahin steht dort nur ein kurzer Hinweis. Von YouTube wird erst etwas geladen, wenn der Kunde zustimmt.
+   */
+  video?: {
+    /**
+     * Zum Beispiel aus „Teilen“ bei YouTube. Beim Speichern bleibt nur die Kennung des Videos stehen.
+     */
+    youtube?: string | null;
+    titel?: string | null;
+    /**
+     * Etwa 4:32
+     */
+    dauer?: string | null;
+    datum?: string | null;
+    /**
+     * Ein eigenes Foto aus der Medienablage, das vor dem Laden des Videos erscheint. Bitte kein Bild von YouTube hochladen.
+     */
+    vorschaubild?: (number | null) | Medien;
+    /**
+     * Was im Video gesagt und gezeigt wird, als Text. Erscheint auf der Seite unter dem Video zum Aufklappen und hilft allen, die das Video nicht ansehen.
+     */
+    transkript?: string | null;
+  };
+  /**
+   * Hier wählen Sie, wo das Tutorial als Hilfe erscheint: auf Leistungsseiten und in Anfrageformularen. Es erscheint dort, sobald es veröffentlicht ist. Ist die Einbettung freigeschaltet, steht ein Video auf Leistungsseiten direkt im Hinweis; in Formularen bleibt es beim Verweis.
+   */
+  erscheintAuf?:
+    | (
+        | 'schluessel-nach-vorlage'
+        | 'schluessel-nach-vorlage-fotos'
+        | 'autoschluessel-fotos'
+        | 'autoschluessel-fahrzeugschein'
+        | 'schluessel-nach-code'
+        | 'schluessel-einschicken'
+        | 'gleichschliessende-zylinder'
+        | 'gleichschliessende-zylinder-messen'
+        | 'gleichschliessende-zylinder-funktion'
+        | 'schliessanlagen'
+        | 'autoschluessel-gehaeuse'
+      )[]
+    | null;
+  /**
+   * Nur wählen, wenn ein Ratgeber das Thema schon vollständig erklärt. Solange kein Video auf der Seite zu sehen ist, verweist das Tutorial dorthin und erscheint nicht bei Google. Ein Video ist erst zu sehen, wenn die Einbettung freigeschaltet ist.
+   */
+  ratgeber?: (number | null) | Ratgeber;
+  /**
+   * Kleinere Zahl steht weiter vorn.
+   */
+  reihenfolge: number;
+  /**
+   * Titel und Beschreibung, wie sie bei Google erscheinen.
+   */
+  seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
+    titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
+    beschreibung?: string | null;
+    interneLinks?:
+      | {
+          href: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
+    noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -1108,10 +2532,44 @@ export interface Einsatzgebiete {
     | null;
   radiusKm?: number | null;
   /**
+   * Amtlicher Gemeindeschlüssel, acht Ziffern, siehe Sammlung „Orte (Stamm)“. Daraus kommen Landkreis und Postleitzahlen.
+   */
+  gemeindeschluessel?: string | null;
+  /**
+   * Kleiner zuerst. Leer: Platz in Anhang A, sonst hinten.
+   */
+  prioritaet?: number | null;
+  /**
+   * Wird aus der Prioritätsliste gesetzt.
+   */
+  stufeAnhangA?: boolean | null;
+  /**
+   * Leer lassen, bis eine belegte Zahl mit Quelle vorliegt.
+   */
+  suchvolumen?: number | null;
+  /**
+   * Leer lassen, bis sie gemessen ist.
+   */
+  fahrzeitMinuten?: number | null;
+  /**
+   * Partnerbetriebe für diesen Ort. Darf leer sein. Auf der Seite steht nie ein Name.
+   */
+  partnerregion?: (number | Partnerbetriebe)[] | null;
+  /**
+   * Eigener Text, etwa feste Tage vor Ort. Zählt als Leistungsweg. Nur Belegtes eintragen.
+   */
+  verfuegbarkeit?: string | null;
+  /**
    * Titel und Beschreibung, wie sie bei Google erscheinen.
    */
   seo?: {
+    /**
+     * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+     */
     titel?: string | null;
+    /**
+     * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+     */
     beschreibung?: string | null;
     interneLinks?:
       | {
@@ -1120,7 +2578,14 @@ export interface Einsatzgebiete {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Die Seite bleibt erreichbar, erscheint aber nicht bei Google und nicht in der Sitemap. Der Haken gilt vor dem Feld Canonical.
+     */
     noindex?: boolean | null;
+    /**
+     * Meist leer lassen. Nur nötig, wenn zwei Seiten fast den gleichen Inhalt haben: Dann tragen Sie bei der Nebenseite die Adresse der Hauptseite ein, etwa /autoschluessel/nachmachen. Suchmaschinen zeigen dann die Hauptseite, und die Nebenseite fehlt in der Sitemap. Erlaubt sind nur Adressen dieser Website; eine volle Adresse wird beim Speichern auf den Pfad gekürzt. Ist „Nicht in Suchmaschinen aufnehmen“ angehakt, gilt nur der Haken.
+     */
+    canonical?: string | null;
     socialBild?: {
       /**
        * Was hier zu sehen sein soll. Dient auch als Bildbeschreibung.
@@ -1146,6 +2611,43 @@ export interface Einsatzgebiete {
   createdAt: string;
   deletedAt?: string | null;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Alle Gemeinden laut Gemeindeverzeichnis (Statistisches Bundesamt) mit Postleitzahlen von GeoNames. Nur lesbar; aktualisiert wird über den Import (content/orte/LIZENZ.md, Abschnitt Aktualisierung). Aus einem Eintrag entsteht keine Seite.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orte".
+ */
+export interface Orte {
+  id: number;
+  name: string;
+  /**
+   * Wie im Gemeindeverzeichnis, etwa „Stadt“.
+   */
+  bezeichnung?: string | null;
+  art: 'markt' | 'kreisfreie-stadt' | 'stadtkreis' | 'stadt' | 'gemeinde' | 'grosse-kreisstadt';
+  gemeindeschluessel: string;
+  regionalschluessel?: string | null;
+  /**
+   * Eindeutig; bei gleichnamigen Gemeinden mit Kreis oder Land als Zusatz.
+   */
+  slug?: string | null;
+  kreisSchluessel?: string | null;
+  kreisName?: string | null;
+  landSchluessel?: string | null;
+  land?: string | null;
+  plzVerwaltungssitz?: string | null;
+  einwohner?: number | null;
+  aktiv?: boolean | null;
+  /**
+   * Postleitzahlen mit eindeutiger Zuordnung zu dieser Gemeinde (GeoNames). Ortsteile führt das Gemeindeverzeichnis nicht.
+   */
+  postleitzahlen?: string | null;
+  breite?: number | null;
+  laenge?: number | null;
+  stand?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Jede Aussage wie „zertifiziert“ auf der Seite braucht hier einen Nachweis.
@@ -1180,29 +2682,6 @@ export interface Nachweise {
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
-}
-/**
- * Nur für das Team sichtbar, z. B. Fotos von Zertifikaten und Versicherungsnachweisen.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "interne-dateien".
- */
-export interface InterneDateien {
-  id: number;
-  beschreibung?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1367,6 +2846,10 @@ export interface PayloadLockedDocument {
         value: number | Vorgaenge;
       } | null)
     | ({
+        relationTo: 'partnerbetriebe';
+        value: number | Partnerbetriebe;
+      } | null)
+    | ({
         relationTo: 'kundendateien';
         value: number | Kundendateien;
       } | null)
@@ -1379,8 +2862,28 @@ export interface PayloadLockedDocument {
         value: number | Produkte;
       } | null)
     | ({
+        relationTo: 'kategorien';
+        value: number | Kategorien;
+      } | null)
+    | ({
+        relationTo: 'hersteller';
+        value: number | Hersteller;
+      } | null)
+    | ({
+        relationTo: 'bauformen';
+        value: number | Bauformen;
+      } | null)
+    | ({
         relationTo: 'fahrzeugmarken';
         value: number | Fahrzeugmarken;
+      } | null)
+    | ({
+        relationTo: 'fahrzeugreihen';
+        value: number | Fahrzeugreihen;
+      } | null)
+    | ({
+        relationTo: 'umbau-beispiele';
+        value: number | UmbauBeispiele;
       } | null)
     | ({
         relationTo: 'autoschluessel-leistungen';
@@ -1399,6 +2902,10 @@ export interface PayloadLockedDocument {
         value: number | Sperrtage;
       } | null)
     | ({
+        relationTo: 'rubriken';
+        value: number | Rubriken;
+      } | null)
+    | ({
         relationTo: 'seiten';
         value: number | Seiten;
       } | null)
@@ -1411,8 +2918,16 @@ export interface PayloadLockedDocument {
         value: number | Ratgeber;
       } | null)
     | ({
+        relationTo: 'tutorials';
+        value: number | Tutorials;
+      } | null)
+    | ({
         relationTo: 'einsatzgebiete';
         value: number | Einsatzgebiete;
+      } | null)
+    | ({
+        relationTo: 'orte';
+        value: number | Orte;
       } | null)
     | ({
         relationTo: 'nachweise';
@@ -1485,9 +3000,21 @@ export interface VorgaengeSelect<T extends boolean = true> {
   art?: T;
   bereich?: T;
   prozess?: T;
+  telefonterminHinweis?: T;
+  fahrzeugklasse?: T;
   status?: T;
+  auftragsweg?: T;
+  auftragswegGrund?: T;
   kundeInformieren?: T;
   nachrichtAnKunde?: T;
+  storno?:
+    | T
+    | {
+        entscheidung?: T;
+        grund?: T;
+        entschiedenAm?: T;
+        entschiedenVon?: T;
+      };
   zusammenfassung?:
     | T
     | {
@@ -1502,6 +3029,7 @@ export interface VorgaengeSelect<T extends boolean = true> {
         id?: T;
       };
   dateien?: T;
+  unterlagenSteckplaetze?: T;
   termin?:
     | T
     | {
@@ -1528,14 +3056,69 @@ export interface VorgaengeSelect<T extends boolean = true> {
         preisCent?: T;
         einsendenNoetig?: T;
         freigegebenAm?: T;
+        sonderfallVersand?: T;
         hinweis?: T;
       };
+  terminfreigabe?:
+    | T
+    | {
+        gesamtpreisCent?: T;
+        anzahlungCent?: T;
+        fruehestensAb?: T;
+        restZahlarten?: T;
+        hinweis?: T;
+        freigegebenAm?: T;
+        terminNummer?: T;
+        gebuchtAm?: T;
+      };
+  partnerWarnung?: T;
+  betriebHinweis?: T;
   vermittlung?:
     | T
     | {
         status?: T;
         partner?: T;
         provisionCent?: T;
+        partnerbetrieb?: T;
+        partnerVorschlaege?: T;
+        auftragsart?: T;
+        gesamtCent?: T;
+        plattformanteilCent?: T;
+        partnerbetragCent?: T;
+        anteilHinweis?: T;
+        festgeschriebenAm?: T;
+        bestaetigungGesendetAm?: T;
+        kundeBestaetigtAm?: T;
+        teamBestaetigungGrund?: T;
+        notiz?: T;
+        bestaetigungHash?: T;
+      };
+  zuordnung?:
+    | T
+    | {
+        rueckgabe?: T;
+        notiz?: T;
+      };
+  leadVerlauf?:
+    | T
+    | {
+        partnerbetrieb?: T;
+        am?: T;
+        von?: T;
+        ergebnis?: T;
+        notiz?: T;
+        id?: T;
+      };
+  auszahlung?:
+    | T
+    | {
+        aktiverWeg?: T;
+        stand?: T;
+        freigegebenAm?: T;
+        freigegebenVon?: T;
+        ausgezahltAm?: T;
+        weg?: T;
+        referenz?: T;
         notiz?: T;
       };
   positionen?:
@@ -1560,11 +3143,31 @@ export interface VorgaengeSelect<T extends boolean = true> {
         steuerCent?: T;
         versandart?: T;
       };
+  korrekturen?:
+    | T
+    | {
+        betragCent?: T;
+        grund?: T;
+        am?: T;
+        von?: T;
+        id?: T;
+      };
+  summeNachKorrektur?: T;
   versand?:
     | T
     | {
         dienstleister?: T;
         sendungsnummer?: T;
+      };
+  einsendeSendung?:
+    | T
+    | {
+        sendungsnummer?: T;
+        dienstleister?: T;
+        variante?: T;
+        eingetragenAm?: T;
+        eingetragenVon?: T;
+        labelDatei?: T;
       };
   kontakt?:
     | T
@@ -1587,10 +3190,30 @@ export interface VorgaengeSelect<T extends boolean = true> {
         betragCent?: T;
         status?: T;
         bezahltAm?: T;
+        standText?: T;
         anbieterRef?: T;
         checkoutSitzung?: T;
         erstattetCent?: T;
         ablaufAm?: T;
+      };
+  erstattung?:
+    | T
+    | {
+        art?: T;
+        betragCent?: T;
+        am?: T;
+        grund?: T;
+        weg?: T;
+        beleg?: T;
+        berichtigungGrund?: T;
+      };
+  restzahlung?:
+    | T
+    | {
+        gesamtpreisCent?: T;
+        restCent?: T;
+        restBezahltAm?: T;
+        restZahlart?: T;
       };
   mails?:
     | T
@@ -1601,6 +3224,8 @@ export interface VorgaengeSelect<T extends boolean = true> {
         ergebnis?: T;
         anbieterId?: T;
         fehler?: T;
+        betreff?: T;
+        text?: T;
         id?: T;
       };
   notizen?:
@@ -1628,10 +3253,161 @@ export interface VorgaengeSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partnerbetriebe_select".
+ */
+export interface PartnerbetriebeSelect<T extends boolean = true> {
+  firma?: T;
+  ansprechpartner?: T;
+  email?: T;
+  telefon?: T;
+  plz?: T;
+  ort?: T;
+  status?: T;
+  abrechnungsmodell?: T;
+  einsatzgebiet?:
+    | T
+    | {
+        postleitzahlen?: T;
+        radiusKm?: T;
+        regionen?:
+          | T
+          | {
+              art?: T;
+              name?: T;
+              schluessel?: T;
+              id?: T;
+            };
+      };
+  auftragsarten?: T;
+  werkstatt?:
+    | T
+    | {
+        vorhanden?: T;
+        mobil?: T;
+        anschrift?: T;
+      };
+  geraete?:
+    | T
+    | {
+        art?: T;
+        hersteller?: T;
+        typ?: T;
+        id?: T;
+      };
+  erfahrung?:
+    | T
+    | {
+        jahre?: T;
+        schwerpunkte?: T;
+        fahrzeugabdeckung?: T;
+      };
+  pruefung?:
+    | T
+    | {
+        gewerbeGeprueft?: T;
+        identitaetGeprueft?: T;
+        eignungGeprueft?: T;
+        notiz?: T;
+      };
+  pruefliste?:
+    | T
+    | {
+        stand?: T;
+        vorEinfuehrung?: T;
+        identitaet?:
+          | T
+          | {
+              erledigt?: T;
+              am?: T;
+              pruefer?: T;
+              notiz?: T;
+            };
+        leistungsumfang?:
+          | T
+          | {
+              erledigt?: T;
+              am?: T;
+              pruefer?: T;
+              notiz?: T;
+            };
+        ausstattung?:
+          | T
+          | {
+              erledigt?: T;
+              am?: T;
+              pruefer?: T;
+              notiz?: T;
+            };
+        region?:
+          | T
+          | {
+              erledigt?: T;
+              am?: T;
+              pruefer?: T;
+              notiz?: T;
+            };
+        besuch?:
+          | T
+          | {
+              am?: T;
+              pruefer?: T;
+              ergebnis?: T;
+              notiz?: T;
+              fotos?: T;
+              nichtMoeglich?: T;
+              nichtMoeglichGrund?: T;
+            };
+        standard?:
+          | T
+          | {
+              erledigt?: T;
+              am?: T;
+              pruefer?: T;
+              notiz?: T;
+              datei?: T;
+              vertragsverweis?: T;
+            };
+      };
+  sperre?:
+    | T
+    | {
+        grund?: T;
+        seit?: T;
+        von?: T;
+      };
+  vertrag?:
+    | T
+    | {
+        versendetAm?: T;
+        unterschriebenAm?: T;
+        datei?: T;
+      };
+  provisionen?:
+    | T
+    | {
+        auftragsart?: T;
+        prozent?: T;
+        festbetrag?: T;
+        id?: T;
+      };
+  kontoKennung?: T;
+  offeneAuszahlungen?: T;
+  leadUebersicht?: T;
+  leads?: T;
+  bewerbung?: T;
+  notiz?: T;
+  kennung?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "kundendateien_select".
  */
 export interface KundendateienSelect<T extends boolean = true> {
   kategorie?: T;
+  steckplatz?: T;
   vorgang?: T;
   aufbewahrenBis?: T;
   uploadSchluesselHash?: T;
@@ -1683,10 +3459,16 @@ export interface ProdukteSelect<T extends boolean = true> {
   slug?: T;
   kennung?: T;
   beispiel?: T;
+  verfuegbarkeit?: T;
+  kategorie?: T;
+  variantenAngabe?: T;
   name?: T;
   beschreibung?: T;
-  hersteller?: T;
+  herstellerAuswahl?: T;
   schluesseltyp?: T;
+  hersteller?: T;
+  system?: T;
+  codebereich?: T;
   profil?: T;
   codeserie?: T;
   einsatz?: T;
@@ -1710,6 +3492,26 @@ export interface ProdukteSelect<T extends boolean = true> {
       };
   maxMenge?: T;
   versandklasse?: T;
+  variantenMerkmale?:
+    | T
+    | {
+        name?: T;
+        werte?: T;
+        id?: T;
+      };
+  varianten?:
+    | T
+    | {
+        wert1?: T;
+        wert2?: T;
+        wert3?: T;
+        preis?: T;
+        verfuegbarkeit?: T;
+        artikelnummer?: T;
+        bild?: T;
+        maxMenge?: T;
+        id?: T;
+      };
   codeFormat?: T;
   codeMuster?: T;
   codeBeispiel?: T;
@@ -1733,6 +3535,21 @@ export interface ProdukteSelect<T extends boolean = true> {
         hinweis?: T;
       };
   weitereBilder?: T;
+  fahrzeugteil?:
+    | T
+    | {
+        aktiv?: T;
+        teileart?: T;
+        elektronik?: T;
+        kompatibilitaet?: T;
+        bauformen?: T;
+        marke?: T;
+        reihen?: T;
+        baujahrVon?: T;
+        baujahrBis?: T;
+        tastenzahl?: T;
+        schluesselarten?: T;
+      };
   gpsr?:
     | T
     | {
@@ -1756,6 +3573,7 @@ export interface ProdukteSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -1769,6 +3587,105 @@ export interface ProdukteSelect<T extends boolean = true> {
   createdAt?: T;
   deletedAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kategorien_select".
+ */
+export interface KategorienSelect<T extends boolean = true> {
+  name?: T;
+  eltern?: T;
+  beschreibung?: T;
+  art?: T;
+  ziel?: T;
+  hinweis?: T;
+  bild?:
+    | T
+    | {
+        motiv?: T;
+        format?: T;
+        bild?: T;
+        hinweis?: T;
+      };
+  fruehereAdressen?:
+    | T
+    | {
+        adresse?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        titel?: T;
+        beschreibung?: T;
+        interneLinks?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+              id?: T;
+            };
+        noindex?: T;
+        canonical?: T;
+        socialBild?:
+          | T
+          | {
+              motiv?: T;
+              format?: T;
+              bild?: T;
+              hinweis?: T;
+            };
+      };
+  slug?: T;
+  kennung?: T;
+  reihenfolge?: T;
+  imShop?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hersteller_select".
+ */
+export interface HerstellerSelect<T extends boolean = true> {
+  name?: T;
+  einsatz?: T;
+  bereiche?:
+    | T
+    | {
+        art?: T;
+        einsatz?: T;
+        id?: T;
+      };
+  angeboten?: T;
+  logo?:
+    | T
+    | {
+        bild?: T;
+        freigabe?: T;
+        freigabeNotiz?: T;
+      };
+  slug?: T;
+  kennung?: T;
+  reihenfolge?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bauformen_select".
+ */
+export interface BauformenSelect<T extends boolean = true> {
+  name?: T;
+  beschreibung?: T;
+  slug?: T;
+  kennung?: T;
+  reihenfolge?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1799,6 +3716,7 @@ export interface FahrzeugmarkenSelect<T extends boolean = true> {
         preisgruppe?: T;
         hinweise?: T;
         einleitung?: T;
+        bild?: T;
         seo?:
           | T
           | {
@@ -1821,6 +3739,7 @@ export interface FahrzeugmarkenSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -1832,6 +3751,84 @@ export interface FahrzeugmarkenSelect<T extends boolean = true> {
       };
   slug?: T;
   kennung?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fahrzeugreihen_select".
+ */
+export interface FahrzeugreihenSelect<T extends boolean = true> {
+  klasse?: T;
+  marke?: T;
+  reihe?: T;
+  kbaName?: T;
+  bestand?: T;
+  rang?: T;
+  segment?: T;
+  sichtbar?: T;
+  quelle?: T;
+  bestandsModell?: T;
+  baujahrVon?: T;
+  baujahrBis?: T;
+  baujahrQuelle?: T;
+  transponder?:
+    | T
+    | {
+        typ?: T;
+        quelle?: T;
+      };
+  klonbar?: T;
+  gehaeuse?: T;
+  leistungen?: T;
+  generationen?:
+    | T
+    | {
+        bezeichnung?: T;
+        baujahrVon?: T;
+        baujahrBis?: T;
+        quelle?: T;
+        id?: T;
+      };
+  alias?:
+    | T
+    | {
+        begriff?: T;
+        id?: T;
+      };
+  kennung?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "umbau-beispiele_select".
+ */
+export interface UmbauBeispieleSelect<T extends boolean = true> {
+  titel?: T;
+  vorher?:
+    | T
+    | {
+        bild?: T;
+        beschriftung?: T;
+      };
+  nachher?:
+    | T
+    | {
+        bild?: T;
+        beschriftung?: T;
+      };
+  marke?: T;
+  reihe?: T;
+  schluesselart?: T;
+  uebernommen?: T;
+  hinweis?: T;
+  einsatz?: T;
+  freigabe?: T;
+  reihenfolge?: T;
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -1904,6 +3901,38 @@ export interface SperrtageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rubriken_select".
+ */
+export interface RubrikenSelect<T extends boolean = true> {
+  name?: T;
+  laienname?: T;
+  zusatz?: T;
+  erklaerung?: T;
+  icon?: T;
+  ziel?: T;
+  bereich?: T;
+  ablauf?:
+    | T
+    | {
+        titel?: T;
+        text?: T;
+        icon?: T;
+        id?: T;
+      };
+  abschluss?: T;
+  nachweis?: T;
+  pflichtUploads?: T;
+  status?: T;
+  reihenfolge?: T;
+  navigation?: T;
+  imHub?: T;
+  kennung?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "seiten_select".
  */
 export interface SeitenSelect<T extends boolean = true> {
@@ -1946,6 +3975,7 @@ export interface SeitenSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -1997,6 +4027,7 @@ export interface LeistungsseitenSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -2055,6 +4086,73 @@ export interface RatgeberSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
+        socialBild?:
+          | T
+          | {
+              motiv?: T;
+              format?: T;
+              bild?: T;
+              hinweis?: T;
+            };
+      };
+  slug?: T;
+  kennung?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tutorials_select".
+ */
+export interface TutorialsSelect<T extends boolean = true> {
+  titel?: T;
+  kurzantwort?: T;
+  thema?: T;
+  schritte?:
+    | T
+    | {
+        ueberschrift?: T;
+        text?: T;
+        bild?:
+          | T
+          | {
+              motiv?: T;
+              format?: T;
+              bild?: T;
+              hinweis?: T;
+            };
+        id?: T;
+      };
+  video?:
+    | T
+    | {
+        youtube?: T;
+        titel?: T;
+        dauer?: T;
+        datum?: T;
+        vorschaubild?: T;
+        transkript?: T;
+      };
+  erscheintAuf?: T;
+  ratgeber?: T;
+  reihenfolge?: T;
+  seo?:
+    | T
+    | {
+        titel?: T;
+        beschreibung?: T;
+        interneLinks?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+              id?: T;
+            };
+        noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -2088,6 +4186,13 @@ export interface EinsatzgebieteSelect<T extends boolean = true> {
       };
   leistungen?: T;
   radiusKm?: T;
+  gemeindeschluessel?: T;
+  prioritaet?: T;
+  stufeAnhangA?: T;
+  suchvolumen?: T;
+  fahrzeitMinuten?: T;
+  partnerregion?: T;
+  verfuegbarkeit?: T;
   seo?:
     | T
     | {
@@ -2101,6 +4206,7 @@ export interface EinsatzgebieteSelect<T extends boolean = true> {
               id?: T;
             };
         noindex?: T;
+        canonical?: T;
         socialBild?:
           | T
           | {
@@ -2116,6 +4222,31 @@ export interface EinsatzgebieteSelect<T extends boolean = true> {
   createdAt?: T;
   deletedAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orte_select".
+ */
+export interface OrteSelect<T extends boolean = true> {
+  name?: T;
+  bezeichnung?: T;
+  art?: T;
+  gemeindeschluessel?: T;
+  regionalschluessel?: T;
+  slug?: T;
+  kreisSchluessel?: T;
+  kreisName?: T;
+  landSchluessel?: T;
+  land?: T;
+  plzVerwaltungssitz?: T;
+  einwohner?: T;
+  aktiv?: T;
+  postleitzahlen?: T;
+  breite?: T;
+  laenge?: T;
+  stand?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2147,6 +4278,10 @@ export interface NachweiseSelect<T extends boolean = true> {
  */
 export interface MedienSelect<T extends boolean = true> {
   alt?: T;
+  aufDemBild?: T;
+  kennzeichenUnkenntlich?: T;
+  einwilligungLiegtVor?: T;
+  mitWortmarke?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -2184,6 +4319,16 @@ export interface MedienSelect<T extends boolean = true> {
               filename?: T;
             };
         gross?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        wortmarke?:
           | T
           | {
               url?: T;
@@ -2334,6 +4479,10 @@ export interface Zylinderkatalog {
   inklusiveSchluessel: number;
   maxSchluessel: number;
   maxZylinder: number;
+  /**
+   * Setzen Sie den Haken, solange der Preis noch nicht geprüft ist. Dann lässt sich mit mehr als den inklusiven Schlüsseln nichts bestellen; Kunden schicken stattdessen eine Anfrage und bekommen ein Angebot.
+   */
+  schluesselPreisNichtBestaetigt?: boolean | null;
   messInfo: {
     titel: string;
     text: string;
@@ -2377,6 +4526,10 @@ export interface Zylinderkatalog {
         grundlaengeMm: number;
         grundpreis: number;
         laengenAufpreis: number;
+        /**
+         * Setzen Sie den Haken, solange der Preis noch nicht geprüft ist. Dann lässt sich mit dieser Bauform nichts bestellen; Kunden schicken stattdessen eine Anfrage und bekommen ein Angebot.
+         */
+        preisNichtBestaetigt?: boolean | null;
         info: {
           titel: string;
           text: string;
@@ -2416,6 +4569,10 @@ export interface Zylinderkatalog {
         beschreibung: string;
         aufpreis: number;
         bauformen: ('doppelzylinder' | 'knaufzylinder' | 'halbzylinder')[];
+        /**
+         * Setzen Sie den Haken, solange der Preis noch nicht geprüft ist. Dann lässt sich mit dieser Funktion nichts bestellen; Kunden schicken stattdessen eine Anfrage und bekommen ein Angebot.
+         */
+        preisNichtBestaetigt?: boolean | null;
         info: {
           titel: string;
           text: string;
@@ -2443,6 +4600,10 @@ export interface Zylinderkatalog {
         beschreibung: string;
         preis: number;
         einheit: 'einmal' | 'stueck';
+        /**
+         * Setzen Sie den Haken, solange der Preis noch nicht geprüft ist. Dann lässt sich mit diesem Extra nichts bestellen; Kunden schicken stattdessen eine Anfrage und bekommen ein Angebot.
+         */
+        preisNichtBestaetigt?: boolean | null;
         info: {
           titel: string;
           text: string;
@@ -2464,18 +4625,29 @@ export interface Zylinderkatalog {
     | null;
   hersteller?:
     | {
+        /**
+         * Name und Kennung übernimmt der Eintrag beim Speichern aus der Hersteller-Liste.
+         */
+        stamm?: (number | null) | Hersteller;
+        aktiv?: boolean | null;
+        /**
+         * Kommt beim Speichern aus dem gewählten Hersteller. Bei älteren Einträgen der bisherige Name.
+         */
         name: string;
         /**
-         * z. B. „abus“.
+         * Kommt beim Speichern aus dem gewählten Hersteller, z. B. „abus“.
          */
         kennung: string;
-        aktiv?: boolean | null;
         beschreibung?: string | null;
         aufpreisJeZylinder?: number | null;
         /**
          * Leer = für alle Bauformen.
          */
         bauformen?: ('doppelzylinder' | 'knaufzylinder' | 'halbzylinder')[] | null;
+        /**
+         * Setzen Sie den Haken, solange der Preis noch nicht geprüft ist. Dann lässt sich mit diesem Hersteller (Aufpreis und Zusatzkomponenten) nichts bestellen; Kunden schicken stattdessen eine Anfrage und bekommen ein Angebot.
+         */
+        preisNichtBestaetigt?: boolean | null;
         zusatzkomponenten?:
           | {
               name: string;
@@ -2503,6 +4675,165 @@ export interface Zylinderkatalog {
      */
     produktkennung?: string | null;
     sicherheitshinweise?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Preise, Schlüsselregeln, angebotene Ausführungen und Maße der Zylindersysteme BKS PZ 88 und ABUS Magtec.1500. Schritt für Schritt: Anleitung „Zylinder pflegen“, Abschnitt 9.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zylindersysteme".
+ */
+export interface Zylindersysteme {
+  id: number;
+  /**
+   * Preise in Euro inklusive Umsatzsteuer. Sie gelten für neue Bestellungen; bestehende Bestellungen behalten ihre Preise. Seite, Warenkorb und Kasse rechnen nach dem Speichern sofort mit diesen Werten.
+   */
+  bksPz88: {
+    /**
+     * Datum der Preise (JJJJ-MM-TT); steht auf der Seite und in Anfragen. Ändern Sie Preise und lassen dieses Datum stehen, setzt es sich beim Speichern auf heute.
+     */
+    preisstand: string;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag, ohne Gefahrenfunktion.
+     */
+    doppelzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    knaufzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    halbzylinder: number;
+    /**
+     * Kommt beim Doppelzylinder mit Gefahrenfunktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es dafür keinen Aufpreis.
+     */
+    gefahrenfunktionAufpreis: number;
+    /**
+     * Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite.
+     */
+    verlaengerungJeStufeUndSeite: number;
+    /**
+     * Im Preis enthaltene Schlüssel je Schließung (bei der Sperrschließung einmal je Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     */
+    schluesselInklusive: number;
+    /**
+     * Für jeden Schlüssel über die enthaltenen hinaus.
+     */
+    schluesselPreis: number;
+    /**
+     * Kleinste wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     */
+    schluesselMin: number;
+    /**
+     * Größte wählbare Zahl je Schließung (bei der Sperrschließung einmal je Gruppe).
+     */
+    schluesselMax: number;
+    /**
+     * Je Ausführung: angeboten ja oder nein und die wählbaren Maße. Bitte keine Ausführung hinzufügen oder löschen; zum Abschalten den Haken „Angeboten“ entfernen. Eine neue Ausführung legt der Entwickler an.
+     */
+    ausfuehrungen?:
+      | {
+          kennung: string;
+          /**
+           * Kommt beim Speichern aus dem Startbestand.
+           */
+          bezeichnung?: string | null;
+          /**
+           * Ohne Haken ist diese Ausführung nicht wählbar.
+           */
+          angeboten?: boolean | null;
+          /**
+           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite. Nennen die Hinweise der Seite einen Maßbereich, sagen Sie bei einer Änderung bitte dem Entwickler Bescheid.
+           */
+          aussenMm: string;
+          /**
+           * Wie die Außenmaße; beim Knaufzylinder die Knaufseite. Beim Halbzylinder leer lassen.
+           */
+          innenMm?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Preise in Euro inklusive Umsatzsteuer. Sie gelten für neue Bestellungen; bestehende Bestellungen behalten ihre Preise. Seite, Warenkorb und Kasse rechnen nach dem Speichern sofort mit diesen Werten.
+   */
+  abusMagtec: {
+    /**
+     * Ohne Haken steht auf der Seite „Preise in Abstimmung“, und Kunden schicken ihre Zusammenstellung als kostenlose Anfrage. Mit Haken ist ABUS Magtec.1500 über Warenkorb und Kasse bestellbar.
+     */
+    preiseBestaetigt?: boolean | null;
+    /**
+     * Datum der Preise (JJJJ-MM-TT); steht auf der Seite und in Anfragen. Ändern Sie Preise und lassen dieses Datum stehen, setzt es sich beim Speichern auf heute.
+     */
+    preisstand: string;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag, ohne Not- und Gefahrenfunktion.
+     */
+    doppelzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    knaufzylinder: number;
+    /**
+     * Je Zylinder bei Maßen ohne Zuschlag.
+     */
+    halbzylinder: number;
+    /**
+     * Kommt beim Doppelzylinder mit Not- und Gefahrenfunktion zum Grundpreis hinzu. Beim Knaufzylinder gibt es dafür keinen Aufpreis.
+     */
+    gefahrenfunktionAufpreis: number;
+    /**
+     * Ab 35 mm kommt je 5 mm über 30 mm eine Stufe hinzu, je verlängerter Seite; beim Halbzylinder nur auf der Schlüsselseite.
+     */
+    verlaengerungJeStufeUndSeite: number;
+    /**
+     * Im Preis enthaltene Schlüssel je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe). Die Texte der Seite nennen 3; ändern Sie die Zahl, sagen Sie bitte dem Entwickler Bescheid, damit Hinweise und Fragen passen.
+     */
+    schluesselInklusive: number;
+    /**
+     * Für jeden Schlüssel über die enthaltenen hinaus.
+     */
+    schluesselPreis: number;
+    /**
+     * Kleinste wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     */
+    schluesselMin: number;
+    /**
+     * Größte wählbare Zahl je bestelltem Zylinder (in einer gleichschließenden Gruppe für jeden Zylinder der Gruppe).
+     */
+    schluesselMax: number;
+    /**
+     * Steht auf der Seite. Nachbestellungen laufen immer als Anfrage, nach Prüfung der Berechtigung.
+     */
+    nachbestellungSchluessel: number;
+    /**
+     * Je Ausführung: angeboten ja oder nein und die wählbaren Maße. Bitte keine Ausführung hinzufügen oder löschen; zum Abschalten den Haken „Angeboten“ entfernen. Eine neue Ausführung legt der Entwickler an.
+     */
+    ausfuehrungen?:
+      | {
+          kennung: string;
+          /**
+           * Kommt beim Speichern aus dem Startbestand.
+           */
+          bezeichnung?: string | null;
+          /**
+           * Ohne Haken ist diese Ausführung nicht wählbar.
+           */
+          angeboten?: boolean | null;
+          /**
+           * Wählbare Maße, aufsteigend und mit Komma getrennt, z. B. „30, 35, 40“. Beim Halbzylinder die Schlüsselseite. Nennen die Hinweise der Seite einen Maßbereich, sagen Sie bei einer Änderung bitte dem Entwickler Bescheid.
+           */
+          aussenMm: string;
+          /**
+           * Wie die Außenmaße; beim Knaufzylinder die Knaufseite. Beim Halbzylinder leer lassen.
+           */
+          innenMm?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2559,6 +4890,194 @@ export interface Richtwerte {
   createdAt?: string | null;
 }
 /**
+ * Texte der Seiten „Schließanlagen“ und „Elektronische Zutrittslösungen“. Jedes Feld, das Sie leer lassen, zeigt auf der Seite den Standardtext. Bitte keine Preise, keine Zusagen zu Normen und keine Herstellerversprechen eintragen. Schritt für Schritt: Anleitung „Erklärtexte pflegen“.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "systemerklaerungen".
+ */
+export interface Systemerklaerungen {
+  id: number;
+  /**
+   * Ein Eintrag je System. Die Reihenfolge, die Abkürzungen (Z, HS, GHS) und die Zeichnungen stehen fest auf der Seite. Bitte kein System doppelt anlegen; ein neues System legt der Entwickler an.
+   */
+  schliesssysteme?:
+    | {
+        /**
+         * Welches System dieser Eintrag erklärt.
+         */
+        kennung: 'gleichschliessung' | 'z' | 'hs' | 'ghs' | 'erweiterbar';
+        /**
+         * Volle Bezeichnung, etwa „Hauptschlüsselanlage“. Die Abkürzung in Klammern ergänzt die Seite selbst. Leer lassen heißt: der Standardtext gilt.
+         */
+        name?: string | null;
+        /**
+         * Der Text unter dem Namen. Leer lassen heißt: der Standardtext gilt.
+         */
+        erklaerung?: string | null;
+        /**
+         * Leer lassen heißt: der Standardtext gilt.
+         */
+        geeignetFuer?: string | null;
+        /**
+         * Spalte der Vergleichstabelle. Leer lassen heißt: der Standardtext gilt.
+         */
+        wasOeffnetWas?: string | null;
+        /**
+         * Spalte der Vergleichstabelle. Leer lassen heißt: der Standardtext gilt.
+         */
+        typischFuer?: string | null;
+        /**
+         * Spalte der Vergleichstabelle. Beginnt der Text mit „Ja“ oder „Begrenzt“, hebt die Seite dieses Wort hervor. Leer lassen heißt: der Standardtext gilt.
+         */
+        erweiterbar?: string | null;
+        /**
+         * Überschrift hinter dem Info-Symbol (i). Leer lassen heißt: der Standardtext gilt.
+         */
+        infoTitel?: string | null;
+        /**
+         * Text hinter dem Info-Symbol (i). Leer lassen heißt: der Standardtext gilt.
+         */
+        infoText?: string | null;
+        /**
+         * Kurze Merkpunkte mit Haken, je Zeile einer. Leere Zeilen fallen weg. Ohne Stichpunkte gelten die Standardpunkte.
+         */
+        stichpunkte?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Ein Eintrag je Baustein. Reihenfolge, Nummer und Symbol stehen fest auf der Seite. Bitte keinen Baustein doppelt anlegen; einen neuen Baustein legt der Entwickler an.
+   */
+  zutrittsbausteine?:
+    | {
+        /**
+         * Welchen Baustein dieser Eintrag erklärt.
+         */
+        kennung:
+          | 'rfid'
+          | 'smartphone'
+          | 'pin'
+          | 'digitale-zylinder'
+          | 'beschlaege'
+          | 'zeitlich-begrenzt'
+          | 'benutzerverwaltung'
+          | 'zeitprofile'
+          | 'sperren'
+          | 'protokoll'
+          | 'kombination';
+        /**
+         * Leer lassen heißt: der Standardtext gilt.
+         */
+        titel?: string | null;
+        /**
+         * Der Text unter dem Titel. Leer lassen heißt: der Standardtext gilt.
+         */
+        text?: string | null;
+        /**
+         * Kurze Merkpunkte mit Haken, je Zeile einer. Leere Zeilen fallen weg. Ohne Stichpunkte gelten die Standardpunkte.
+         */
+        stichpunkte?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Eigene Fotos für Stellen, an denen die Seite heute eine Zeichnung zeigt. Fotos zu Produkten, Ratgebern, Leistungsseiten, Tutorials, Marken und Modellen pflegen Sie direkt dort.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bildstellen".
+ */
+export interface Bildstellen {
+  id: number;
+  /**
+   * Eine Zeile je Bildstelle: Stelle wählen, Foto aus den Medien wählen oder neu hochladen. Die Seite zeigt das Foto, zugeschnitten auf das Format der Stelle. Ohne Zeile zeigt die Stelle ihre Zeichnung. Ein Foto erscheint nur mit Bildbeschreibung (Alternativtext) aus den Medien.
+   */
+  fotos?:
+    | {
+        /**
+         * Seite, Lage auf der Seite, gewünschtes Motiv und Format.
+         */
+        stelle:
+          | 'startseite-kopf'
+          | 'autoschluessel-bart-zeichnung'
+          | 'autoschluessel-transponder'
+          | 'autoschluessel-marken'
+          | 'autoschluessel-schluesselarten'
+          | 'autoschluessel-funkschluessel'
+          | 'autoschluessel-funkschluessel-aufbau'
+          | 'autoschluessel-kopieren'
+          | 'autoschluessel-kopieren-vergleich'
+          | 'autoschluessel-nachmachen'
+          | 'autoschluessel-programmieren'
+          | 'autoschluessel-bart-fraesen'
+          | 'autoschluessel-schluesselverlust'
+          | 'autoschluessel-smart-key'
+          | 'autoschluessel-smart-key-notschluessel'
+          | 'autoschluessel-fahrzeugoeffnung'
+          | 'autoschluessel-art-mechanisch'
+          | 'autoschluessel-art-funk'
+          | 'autoschluessel-art-klapp'
+          | 'autoschluessel-art-keyless'
+          | 'vorlage-transponder'
+          | 'gleichschliessend-kopf'
+          | 'gleichschliessend-schema'
+          | 'gleichschliessend-stifte'
+          | 'bks-pz-88-kopf'
+          | 'bks-pz-88-produkt'
+          | 'abus-magtec-kopf'
+          | 'abus-magtec-produkt'
+          | 'warenkorb-gleichschliessend'
+          | 'schliessanlagen-kopf'
+          | 'schliessanlagen-schliessstellen'
+          | 'schliessanlagen-schliessplan'
+          | 'schliessanlagen-sicherungskarte'
+          | 'schliessanlagen-info-gleichschliessung'
+          | 'schliessanlagen-info-z'
+          | 'schliessanlagen-info-hs'
+          | 'schliessanlagen-info-ghs'
+          | 'schliessanlagen-info-erweiterbar'
+          | 'schliessanlagen-erweiterbar'
+          | 'schliessanlagen-gleichschliessung'
+          | 'schliessanlagen-konfigurator-rechte'
+          | 'schliessanlagen-konfigurator-hauptschluessel'
+          | 'zutritt-werkstatt'
+          | 'zutritt-transponderverlust'
+          | 'zutritt-tuerenuebersicht'
+          | 'zutritt-hotels'
+          | 'zutritt-hotels-rezeption'
+          | 'zutritt-klinik'
+          | 'zutritt-behoerden'
+          | 'zutritt-gewerbe'
+          | 'tuer-schliesstechnik-kopf'
+          | 'sicherheitstechnik-hauseingang'
+          | 'sicherheitscheck-oeffnungen'
+          | 'standorte-kopf'
+          | 'kontakt-eingang'
+          | 'kontakt-anfahrt'
+          | 'vor-ort-montage';
+        /**
+         * Nur eigene Fotos oder Fotos mit Nutzungsrecht. Querformat, ruhiger Hintergrund.
+         */
+        bild: number | Medien;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "einstellungen".
  */
@@ -2581,6 +5100,9 @@ export interface Einstellungen {
     ort: string;
     land: string;
     telefon: string;
+    /**
+     * Die Adresse für Kunden. Sie muss auf schluesselmacher24.de liegen, sonst hält die Livegang-Prüfung die Veröffentlichung an.
+     */
     email: string;
     ustId?: string | null;
     /**
@@ -2612,11 +5134,28 @@ export interface Einstellungen {
       ort?: string | null;
     };
   };
+  /**
+   * Steht in der Fußzeile, auf der Kontaktseite, auf den Standortseiten und in den strukturierten Daten. Feste Öffnungszeiten zeigt die Seite nicht: Die Werkstatt arbeitet nach Termin.
+   */
+  erreichbarkeit?: {
+    kernaussage?: string | null;
+    /**
+     * Eine Aussage je Zeile.
+     */
+    zeilen?: string | null;
+    /**
+     * Mit Haken steht das auch in den Angaben für Suchmaschinen (Kontakt, nicht Ladenöffnung).
+     */
+    rundUmDieUhr?: boolean | null;
+  };
+  /**
+   * Nur für die Terminvergabe: In diesen Zeiten dürfen buchbare Zeitfenster liegen. Auf der Seite erscheinen sie nicht als Öffnungszeiten.
+   */
   oeffnungszeiten?:
     | {
         tag: '1' | '2' | '3' | '4' | '5' | '6' | '7';
         /**
-         * Leer lassen = geschlossen.
+         * Leer lassen = an diesem Tag keine Termine.
          */
         zeiten?:
           | {
@@ -2632,6 +5171,9 @@ export interface Einstellungen {
     vorlaufTage: number;
     horizontTage: number;
     terminMinuten: number;
+    /**
+     * Betrag in Euro inklusive Umsatzsteuer. Vorschlag beim Freigeben einer Autoschlüssel-Anfrage zur Terminbuchung (Standard 49,90 €).
+     */
     anzahlung: number;
     anzahlungMin: number;
     anzahlungMax: number;
@@ -2653,6 +5195,16 @@ export interface Einstellungen {
      * Wie viele Tage vor dem Termin der Kunde eine Erinnerung erhält. 0 = keine Erinnerung.
      */
     erinnerungTageVorher?: number | null;
+    /**
+     * Postleitzahlen, für die ein Termin als regionaler Direkttermin gilt (Anzahlung, Rest beim Termin). Außerhalb läuft er über die Hauptzentrale oder, wenn eingeschaltet, über einen Partnerbetrieb.
+     */
+    eigenbereich?: {
+      bezeichnung?: string | null;
+      /**
+       * Kommagetrennt, auch Bereiche wie 35* oder 355*. Leer = 35*.
+       */
+      postleitzahlen?: string | null;
+    };
   };
   versand?:
     | {
@@ -2670,7 +5222,55 @@ export interface Einstellungen {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Ohne Versandlabel bekommt der Kunde einen Begleitschein und frankiert selbst; die Seite nennt das Porto unten als Empfehlung und schreibt nie „kostenlos“. Das Versandlabel braucht einen Vertrag mit dem Versanddienstleister und dessen Zugangsdaten (Variablen in Vercel).
+   */
+  einsenden?: {
+    /**
+     * Die Kosten für das Label werden mit dem Auftrag berechnet. Was noch fehlt, steht im Feld darunter.
+     */
+    labelAktiv?: boolean | null;
+    labelWeg?: string | null;
+    aufpreisVersichert?: number | null;
+    aufpreisUnversichert?: number | null;
+    portoVersichert?: number | null;
+    portoUnversichert?: number | null;
+    haftungVersichert?: number | null;
+    portoStand?: string | null;
+    /**
+     * Was der Kunde beim Einschicken wählt. Haftung und Porto nur mit Beleg eintragen; ohne Porto steht „Porto laut Post, bitte dort prüfen“. Die Felder „versichert“ und „unversichert“ oben gelten nur noch für ältere Vorgänge. Leer: Es gelten die Startwerte.
+     */
+    varianten?:
+      | {
+          kennung: 'dhl-paket' | 'einschreiben-einwurf' | 'einschreiben-wert';
+          bezeichnung: string;
+          aktiv?: boolean | null;
+          einsatz: string;
+          /**
+           * Leer: nicht belegt.
+           */
+          haftung?: number | null;
+          sendungsverfolgung?: boolean | null;
+          einlieferung?: ('briefkasten' | 'filiale' | 'paketshop')[] | null;
+          /**
+           * Leer: nicht belegt.
+           */
+          porto?: number | null;
+          aufpreis?: number | null;
+          /**
+           * Nur mit Freigabe am Vorgang oder bestätigtem Hinweis.
+           */
+          nurSonderfall?: boolean | null;
+          portoStand?: string | null;
+          empfohlenFuer?: ('originalschluessel' | 'autoschluessel')[] | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   aufbewahrung: {
+    /**
+     * Auch Sicherungskarte und Vollmacht.
+     */
     fahrzeugschein: number;
     schluesselfotos: number;
     grundrisse: number;
@@ -2762,6 +5362,7 @@ export interface ZylinderkatalogSelect<T extends boolean = true> {
   inklusiveSchluessel?: T;
   maxSchluessel?: T;
   maxZylinder?: T;
+  schluesselPreisNichtBestaetigt?: T;
   messInfo?:
     | T
     | {
@@ -2800,6 +5401,7 @@ export interface ZylinderkatalogSelect<T extends boolean = true> {
         grundlaengeMm?: T;
         grundpreis?: T;
         laengenAufpreis?: T;
+        preisNichtBestaetigt?: T;
         info?:
           | T
           | {
@@ -2833,6 +5435,7 @@ export interface ZylinderkatalogSelect<T extends boolean = true> {
         beschreibung?: T;
         aufpreis?: T;
         bauformen?: T;
+        preisNichtBestaetigt?: T;
         info?:
           | T
           | {
@@ -2858,6 +5461,7 @@ export interface ZylinderkatalogSelect<T extends boolean = true> {
         beschreibung?: T;
         preis?: T;
         einheit?: T;
+        preisNichtBestaetigt?: T;
         info?:
           | T
           | {
@@ -2877,12 +5481,14 @@ export interface ZylinderkatalogSelect<T extends boolean = true> {
   hersteller?:
     | T
     | {
+        stamm?: T;
+        aktiv?: T;
         name?: T;
         kennung?: T;
-        aktiv?: T;
         beschreibung?: T;
         aufpreisJeZylinder?: T;
         bauformen?: T;
+        preisNichtBestaetigt?: T;
         zusatzkomponenten?:
           | T
           | {
@@ -2902,6 +5508,65 @@ export interface ZylinderkatalogSelect<T extends boolean = true> {
         herstellerWebsite?: T;
         produktkennung?: T;
         sicherheitshinweise?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zylindersysteme_select".
+ */
+export interface ZylindersystemeSelect<T extends boolean = true> {
+  bksPz88?:
+    | T
+    | {
+        preisstand?: T;
+        doppelzylinder?: T;
+        knaufzylinder?: T;
+        halbzylinder?: T;
+        gefahrenfunktionAufpreis?: T;
+        verlaengerungJeStufeUndSeite?: T;
+        schluesselInklusive?: T;
+        schluesselPreis?: T;
+        schluesselMin?: T;
+        schluesselMax?: T;
+        ausfuehrungen?:
+          | T
+          | {
+              kennung?: T;
+              bezeichnung?: T;
+              angeboten?: T;
+              aussenMm?: T;
+              innenMm?: T;
+              id?: T;
+            };
+      };
+  abusMagtec?:
+    | T
+    | {
+        preiseBestaetigt?: T;
+        preisstand?: T;
+        doppelzylinder?: T;
+        knaufzylinder?: T;
+        halbzylinder?: T;
+        gefahrenfunktionAufpreis?: T;
+        verlaengerungJeStufeUndSeite?: T;
+        schluesselInklusive?: T;
+        schluesselPreis?: T;
+        schluesselMin?: T;
+        schluesselMax?: T;
+        nachbestellungSchluessel?: T;
+        ausfuehrungen?:
+          | T
+          | {
+              kennung?: T;
+              bezeichnung?: T;
+              angeboten?: T;
+              aussenMm?: T;
+              innenMm?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -2961,6 +5626,65 @@ export interface RichtwerteSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "systemerklaerungen_select".
+ */
+export interface SystemerklaerungenSelect<T extends boolean = true> {
+  schliesssysteme?:
+    | T
+    | {
+        kennung?: T;
+        name?: T;
+        erklaerung?: T;
+        geeignetFuer?: T;
+        wasOeffnetWas?: T;
+        typischFuer?: T;
+        erweiterbar?: T;
+        infoTitel?: T;
+        infoText?: T;
+        stichpunkte?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  zutrittsbausteine?:
+    | T
+    | {
+        kennung?: T;
+        titel?: T;
+        text?: T;
+        stichpunkte?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bildstellen_select".
+ */
+export interface BildstellenSelect<T extends boolean = true> {
+  fotos?:
+    | T
+    | {
+        stelle?: T;
+        bild?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "einstellungen_select".
  */
 export interface EinstellungenSelect<T extends boolean = true> {
@@ -2995,6 +5719,13 @@ export interface EinstellungenSelect<T extends boolean = true> {
               ort?: T;
             };
       };
+  erreichbarkeit?:
+    | T
+    | {
+        kernaussage?: T;
+        zeilen?: T;
+        rundUmDieUhr?: T;
+      };
   oeffnungszeiten?:
     | T
     | {
@@ -3027,6 +5758,12 @@ export interface EinstellungenSelect<T extends boolean = true> {
               id?: T;
             };
         erinnerungTageVorher?: T;
+        eigenbereich?:
+          | T
+          | {
+              bezeichnung?: T;
+              postleitzahlen?: T;
+            };
       };
   versand?:
     | T
@@ -3040,6 +5777,35 @@ export interface EinstellungenSelect<T extends boolean = true> {
         lieferzeit?: T;
         produktklassen?: T;
         id?: T;
+      };
+  einsenden?:
+    | T
+    | {
+        labelAktiv?: T;
+        labelWeg?: T;
+        aufpreisVersichert?: T;
+        aufpreisUnversichert?: T;
+        portoVersichert?: T;
+        portoUnversichert?: T;
+        haftungVersichert?: T;
+        portoStand?: T;
+        varianten?:
+          | T
+          | {
+              kennung?: T;
+              bezeichnung?: T;
+              aktiv?: T;
+              einsatz?: T;
+              haftung?: T;
+              sendungsverfolgung?: T;
+              einlieferung?: T;
+              porto?: T;
+              aufpreis?: T;
+              nurSonderfall?: T;
+              portoStand?: T;
+              empfohlenFuer?: T;
+              id?: T;
+            };
       };
   aufbewahrung?:
     | T

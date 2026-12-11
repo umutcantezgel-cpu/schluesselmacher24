@@ -12,6 +12,8 @@ export interface InfoTipProps {
   className?: string;
   /** Beschriftung für Bildschirmleser, falls abweichend. */
   label?: string;
+  /** `gross`: Trefferfläche 44 × 44 px (A-110, Touch); Standard 24 px. */
+  groesse?: 'standard' | 'gross';
 }
 
 /**
@@ -20,7 +22,8 @@ export interface InfoTipProps {
  * Bewusst als Aufklappen statt als Mouseover umgesetzt, damit die
  * Erklärung auch am Smartphone durch Antippen erreichbar ist.
  */
-export function InfoTip({ hint, className, label }: InfoTipProps) {
+export function InfoTip({ hint, className, label, groesse = 'standard' }: InfoTipProps) {
+  const gross = groesse === 'gross';
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const panel = useRef<HTMLSpanElement>(null);
@@ -45,8 +48,9 @@ export function InfoTip({ hint, className, label }: InfoTipProps) {
         aria-expanded={open}
         aria-controls={panelId}
         className={cn(
-          'inline-flex min-h-6 min-w-6 items-center justify-center rounded-full border border-border',
-          'bg-surface text-foreground-muted transition-colors duration-quick hover:bg-surface-muted hover:text-primary',
+          'inline-flex items-center justify-center rounded-full border border-border',
+          gross ? 'min-h-11 min-w-11' : 'min-h-6 min-w-6',
+          'bg-surface text-foreground-muted transition-colors duration-quick hover:bg-surface-muted hover:text-accent',
         )}
       >
         <GlyphInfo size={15} />
@@ -59,8 +63,9 @@ export function InfoTip({ hint, className, label }: InfoTipProps) {
           id={panelId}
           role="note"
           className={cn(
-            'absolute left-0 top-9 z-header block w-tipp',
-            'rounded-lg border border-border bg-surface p-4 shadow-overlay',
+            'absolute left-0 z-header block w-tipp',
+            gross ? 'top-11' : 'top-9',
+            'rounded-karte border border-border bg-surface p-4',
           )}
         >
           <span className="mb-2 flex items-start justify-between gap-3">

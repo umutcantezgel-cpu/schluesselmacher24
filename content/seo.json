@@ -2,13 +2,13 @@
   {
     "route": "",
     "headline": "Autoschlüssel nachmachen und programmieren",
-    "subline": "Werkstatt in Wetzlar, für Mittelhessen und alle, die anreisen. Dazu Schließanlagen, Zutritt und Sicherheitstechnik; Code-Schlüssel bundesweit per Versand.",
+    "subline": "Wir fertigen Ihre Schlüssel in unserer Werkstatt in Wetzlar und liefern Schlüssel nach Code in ganz Deutschland.",
     "intro": "Wir sind ein Fachbetrieb für Schlüssel- und Schließtechnik. Der Schwerpunkt liegt auf Autoschlüsseln: nachmachen, programmieren, reparieren. Daneben bearbeiten wir Schlüssel nach Vorlage und nach Code, planen Schließanlagen, richten elektronische Zutrittslösungen ein und sichern Gebäude ab.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel, Schließ- und Sicherheitstechnik in Wetzlar | SCHLÜSSELMACHER24",
-      "description": "Werkstatt in Wetzlar (Mittelhessen): Autoschlüssel nachmachen und programmieren, Schließanlagen und Sicherheitstechnik. Code-Schlüssel bundesweit per Versand.",
+      "title": "Schlüsselwerkstatt in Wetzlar | SCHLÜSSELMACHER24",
+      "description": "Wir fertigen Autoschlüssel in unserer Werkstatt in Wetzlar und liefern Schlüssel nach Code in ganz Deutschland. Wir planen auch Schließanlagen.",
       "internalLinks": [
         {
           "href": "/autoschluessel",
@@ -33,17 +33,17 @@
   {
     "route": "autoschluessel",
     "headline": "Autoschlüssel",
-    "subline": "Nachmachen, programmieren, reparieren — mit klarem Ablauf und festem Termin. Werkstatt in Wetzlar, für Mittelhessen und alle, die anreisen.",
-    "intro": "Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, was Ihr Fahrzeug braucht, und nennen Ihnen danach Preis oder Preisrahmen. Erst dann buchen Sie einen Termin.",
+    "subline": "Wir machen Autoschlüssel nach, programmieren und reparieren sie. Sie kommen mit festem Termin in unsere Werkstatt in Wetzlar, gern auch von weiter her.",
+    "intro": "Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst danach buchen Sie einen Termin.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel nachmachen und programmieren in Wetzlar",
-      "description": "Autoschlüssel nachmachen, kopieren, programmieren und reparieren — Werkstatt in Wetzlar (Mittelhessen). Mit Schlüsselfotos, Preisangabe und festem Termin.",
+      "title": "Autoschlüssel-Werkstatt in Wetzlar",
+      "description": "Autoschlüssel nachmachen, programmieren und reparieren in Wetzlar. Wir klären zuerst, was Ihr Fahrzeug braucht. Danach buchen Sie einen festen Termin.",
       "internalLinks": [
         {
           "href": "/autoschluessel/anfrage",
-          "label": "Fahrzeug auswählen und Termin starten"
+          "label": "Termin anfragen"
         },
         {
           "href": "/autoschluessel/programmieren",
@@ -64,17 +64,17 @@
   {
     "route": "autoschluessel/nachmachen",
     "headline": "Autoschlüssel nachmachen",
-    "subline": "Zweitschlüssel und Ersatzschlüssel für Ihr Fahrzeug.",
-    "intro": "Ein zweiter Schlüssel ist dann am günstigsten, wenn noch ein funktionierender vorhanden ist. Ist kein Schlüssel mehr da, prüfen wir den Einzelfall gesondert — Umfang und Aufwand unterscheiden sich deutlich.",
+    "subline": "Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug.",
+    "intro": "Am günstigsten ist ein neuer Schlüssel, solange noch einer funktioniert. Ist keiner mehr da, prüfen wir Ihren Fall zuerst einzeln. Der Aufwand ist dann deutlich höher.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel nachmachen in Wetzlar",
-      "description": "Zweit- und Ersatzschlüssel für Ihr Fahrzeug anfertigen lassen — Werkstatt in Wetzlar (Mittelhessen). Mit Schlüsselfotos, Preisangabe und fester Terminbuchung.",
+      "title": "Zweitschlüssel fürs Auto in Wetzlar",
+      "description": "Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug in Wetzlar. Ist kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln.",
       "internalLinks": [
         {
           "href": "/autoschluessel/anfrage",
-          "label": "Anfrage starten"
+          "label": "Termin anfragen"
         },
         {
           "href": "/autoschluessel/programmieren",
@@ -91,17 +91,17 @@
   {
     "route": "autoschluessel/programmieren",
     "headline": "Autoschlüssel programmieren und anlernen",
-    "subline": "Transponder, Funk und Smart Key elektronisch am Fahrzeug anlernen.",
-    "intro": "Ein neuer oder vorhandener Schlüssel muss dem Fahrzeug bekannt gemacht werden. Dafür ist in aller Regel Zugriff auf das Fahrzeug nötig — das lässt sich nicht per Versand lösen.",
+    "subline": "Wir machen einen neuen oder vorhandenen Schlüssel Ihrem Fahrzeug bekannt.",
+    "intro": "Zum Anlernen brauchen wir in aller Regel Ihr Fahrzeug. Per Versand lässt sich das nicht lösen.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel programmieren und anlernen in Wetzlar",
-      "description": "Transponder, Wegfahrsperre, Funkfernbedienung und Smart Key anlernen lassen. Termin mit Fahrzeug in der Werkstatt in Wetzlar (Mittelhessen).",
+      "title": "Autoschlüssel anlernen in Wetzlar",
+      "description": "Wir machen einen neuen oder vorhandenen Schlüssel Ihrem Fahrzeug bekannt. Zum Anlernen in Wetzlar brauchen wir in aller Regel Ihr Fahrzeug.",
       "internalLinks": [
         {
           "href": "/autoschluessel/anfrage",
-          "label": "Termin mit Fahrzeug buchen"
+          "label": "Termin anfragen"
         },
         {
           "href": "/autoschluessel/smart-key",
@@ -118,13 +118,13 @@
   {
     "route": "autoschluessel/kopieren",
     "headline": "Autoschlüssel kopieren",
-    "subline": "Mechanische Kopie nach Vorlage — und was sie leistet.",
-    "intro": "Eine mechanische Kopie bildet den Bart des Originals ab. Bei vielen Fahrzeugen öffnet sie die Tür, startet den Motor aber nicht, weil Transponder und Wegfahrsperre fehlen. Was in Ihrem Fall möglich ist, klären wir vorab.",
+    "subline": "Wir kopieren den mechanischen Teil Ihres Autoschlüssels nach Vorlage.",
+    "intro": "Die Kopie passt ins Schloss und öffnet bei vielen Fahrzeugen die Tür. Den Motor startet sie dort aber nicht. Der Kopie fehlt der Transponder, ein kleiner Chip im Schlüssel. Ohne ihn gibt die Wegfahrsperre den Motor nicht frei. Was in Ihrem Fall reicht, klären wir vorab.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel kopieren in Wetzlar — was mechanisch geht",
-      "description": "Mechanische Kopie von Autoschlüsseln nach Vorlage in Wetzlar (Mittelhessen). Wir erklären, wann eine Kopie reicht und wann zusätzlich programmiert werden muss.",
+      "title": "Autoschlüssel kopieren in Wetzlar",
+      "description": "Wir kopieren den mechanischen Teil Ihres Autoschlüssels nach Vorlage. Der Kopie fehlt der Transponder, darum klären wir vorab, was in Ihrem Fall reicht.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-vorlage",
@@ -145,17 +145,17 @@
   {
     "route": "autoschluessel/funkschluessel",
     "headline": "Funkschlüssel und Funkfernbedienung",
-    "subline": "Tasten, Funkfunktion, Gehäuse und Ersatz.",
-    "intro": "Wenn das Fahrzeug auf Knopfdruck nicht mehr reagiert, liegt das nicht immer am Schlüssel. Wir grenzen ein, ob Batterie, Taster, Platine oder das Anlernen die Ursache ist.",
+    "subline": "Wir reparieren Tasten, Gehäuse und Funk oder fertigen einen neuen Schlüssel.",
+    "intro": "Reagiert das Fahrzeug nicht mehr auf Knopfdruck, liegt das nicht immer am Schlüssel. Wir prüfen, ob Batterie, Tasten, Elektronik oder das Anlernen am Fahrzeug die Ursache ist.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Funkschlüssel und Funkfernbedienung in Wetzlar",
-      "description": "Funkschlüssel reparieren, Gehäuse und Tasten tauschen, Funkfunktion prüfen und Ersatz anfertigen lassen — Werkstatt in Wetzlar (Mittelhessen).",
+      "title": "Funkschlüssel reparieren in Wetzlar",
+      "description": "Reagiert das Fahrzeug nicht mehr auf Knopfdruck? Wir prüfen Batterie, Tasten und Elektronik, reparieren Gehäuse und Funk oder fertigen einen neuen Schlüssel.",
       "internalLinks": [
         {
           "href": "/autoschluessel/anfrage",
-          "label": "Anfrage starten"
+          "label": "Termin anfragen"
         },
         {
           "href": "/autoschluessel/nachmachen",
@@ -172,17 +172,17 @@
   {
     "route": "autoschluessel/smart-key",
     "headline": "Smart Key und Keyless",
-    "subline": "Schlüsselloser Zugang und Start — je nach Fahrzeug.",
-    "intro": "Smart-Key-Systeme erkennen den Schlüssel in der Nähe des Fahrzeugs. Beschaffung und Anlernen sind aufwendiger als bei einfachen Funkschlüsseln. Planen Sie dafür mehr Vorlauf und mehr Zeit am Fahrzeug ein.",
+    "subline": "Wir beschaffen Ersatz für Ihren Smart Key und lernen ihn an Ihrem Fahrzeug an.",
+    "intro": "Ein Smart Key ist ein Schlüssel, den das Fahrzeug in der Nähe erkennt. Keyless heißt, Sie öffnen und starten, ohne ihn in die Hand zu nehmen. Beschaffung und Anlernen sind aufwendiger als bei einem einfachen Funkschlüssel.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Smart Key und Keyless in Wetzlar — Ersatz und Programmierung",
-      "description": "Smart Key und schlüssellose Systeme: Ersatz, Programmierung und Prüfung. Mit Vorlaufzeit und festem Termin in der Werkstatt in Wetzlar (Mittelhessen).",
+      "title": "Smart Key und Keyless in Wetzlar",
+      "description": "Ein Smart Key ist ein Schlüssel, den das Fahrzeug in der Nähe erkennt. Wir beschaffen Ersatz für Ihren Smart Key und lernen ihn an Ihrem Fahrzeug an.",
       "internalLinks": [
         {
           "href": "/autoschluessel/anfrage",
-          "label": "Anfrage starten"
+          "label": "Termin anfragen"
         },
         {
           "href": "/autoschluessel/programmieren",
@@ -199,13 +199,13 @@
   {
     "route": "autoschluessel/schluesselbart-fraesen",
     "headline": "Schlüsselbart fräsen",
-    "subline": "Mechanische Fertigung nach Vorlage oder geeigneten Fahrzeugdaten.",
-    "intro": "Der Bart ist der mechanische Teil des Schlüssels. Wir fräsen ihn nach einem vorhandenen Schlüssel oder anhand geeigneter Fahrzeugdaten. Die Elektronik ist davon unabhängig.",
+    "subline": "Wir fräsen den Bart Ihres Autoschlüssels nach Vorlage oder nach Fahrzeugdaten.",
+    "intro": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Als Vorlage dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten. Die Elektronik ist davon unabhängig.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Schlüsselbart fräsen in Wetzlar — Vorlage oder Fahrzeugdaten",
-      "description": "Schlüsselbart für Autoschlüssel fräsen lassen — nach Original oder geeigneten Fahrzeugdaten. Werkstatt in Wetzlar (Mittelhessen).",
+      "title": "Schlüsselbart fräsen in Wetzlar",
+      "description": "Wir fräsen den Bart Ihres Autoschlüssels nach Vorlage oder nach Fahrzeugdaten. Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-vorlage",
@@ -226,17 +226,17 @@
   {
     "route": "autoschluessel/fahrzeugoeffnung",
     "headline": "Fahrzeugöffnung",
-    "subline": "Wenn der Schlüssel im Fahrzeug liegt.",
-    "intro": "Wir öffnen Fahrzeuge zerstörungsfrei. Vor Ort weisen Sie bitte nach, dass Sie über das Fahrzeug verfügen dürfen. Die Öffnung ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel.",
+    "subline": "Wir öffnen Ihr Fahrzeug, wenn Sie ausgesperrt sind.",
+    "intro": "Wir arbeiten zerstörungsfrei. Vor Ort weisen Sie bitte nach, dass Sie über das Fahrzeug verfügen dürfen. Die Öffnung ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Fahrzeugöffnung — zerstörungsfrei",
-      "description": "Zerstörungsfreie Fahrzeugöffnung als eigene Serviceleistung. Nachweis der Verfügungsberechtigung erforderlich.",
+      "title": "Zerstörungsfreie Fahrzeugöffnung",
+      "description": "Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Vor Ort weisen Sie bitte nach, dass Sie über das Fahrzeug verfügen dürfen.",
       "internalLinks": [
         {
-          "href": "/service-und-termin/anfrage?thema=fahrzeugoeffnung",
-          "label": "Fahrzeugöffnung anfragen"
+          "href": "/autoschluessel/anfrage?leistung=fahrzeugoeffnung",
+          "label": "Termin anfragen"
         },
         {
           "href": "/autoschluessel/nachmachen",
@@ -252,18 +252,18 @@
   },
   {
     "route": "schluessel-nach-vorlage",
-    "headline": "Schlüssel nach Foto oder Vorlage",
-    "subline": "Sie haben den Schlüssel — wir prüfen anhand Ihrer Fotos, ob wir ihn nachfertigen können.",
+    "headline": "Schlüssel nach Vorlage",
+    "subline": "Sie haben einen Schlüssel und brauchen einen weiteren. Anhand Ihrer Fotos prüfen wir, ob wir ihn nachfertigen können.",
     "intro": "Sie fotografieren Ihren Schlüssel aus drei Richtungen und schicken uns die Bilder. Wir sagen Ihnen, ob eine Anfertigung möglich ist und was sie kostet. Einsenden müssen Sie Ihren Schlüssel zunächst nicht.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Schlüssel nach Foto oder Vorlage nachmachen lassen",
-      "description": "Schlüssel nach Foto: drei Fotos hochladen, Machbarkeit und Preis erhalten. Einsendung des Originals nur, wenn es nötig ist.",
+      "title": "Schlüssel nach Vorlage nachmachen",
+      "description": "Sie schicken uns drei Fotos Ihres Schlüssels. Wir sagen Ihnen, ob eine Anfertigung möglich ist und was sie kostet. Einsenden müssen Sie ihn zunächst nicht.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-code",
-          "label": "Code vorhanden? Direkt bestellen"
+          "label": "Code vorhanden? Schlüssel nach Code"
         },
         {
           "href": "/autoschluessel/kopieren",
@@ -271,11 +271,11 @@
         },
         {
           "href": "/schluessel-einschicken",
-          "label": "Schlüssel einschicken – nur nach Freigabe"
+          "label": "Original einschicken"
         }
       ],
       "socialImage": {
-        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel nach Foto oder Vorlage",
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel nach Vorlage",
         "ratio": "16/9"
       }
     },
@@ -284,21 +284,21 @@
   {
     "route": "schluessel-einschicken",
     "headline": "Schlüssel einschicken",
-    "subline": "Nur nach Freigabe Ihrer Fotoanfrage oder auf unsere Bitte — so kommt Ihr Schlüssel sicher an und zurück.",
-    "intro": "Meist genügen uns Fotos Ihres Schlüssels. Brauchen wir doch das Original, sagen wir es Ihnen mit dem Ergebnis der Prüfung. Hier steht, wie die Einsendung dann abläuft: wohin, was beiliegen soll und wie Sie sicher versenden.",
+    "subline": "Schlüsseldienst online, ohne Anfahrt. Sie melden die Einsendung an und schicken den Schlüssel mit Begleitschein. Original und Kopien kommen zu Ihnen zurück.",
+    "intro": "Kein Schlüsseldienst in der Nähe oder keine Zeit für den Weg? Dann schicken Sie Ihren Schlüssel aus ganz Deutschland an unsere Werkstatt. Sie können ihn auch zuerst anhand von drei Fotos prüfen lassen. Dann bleibt er vorerst bei Ihnen.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Schlüssel einschicken: Ablauf, Anschrift und Versand",
-      "description": "Schlüssel einschicken nur nach Freigabe Ihrer Fotoanfrage oder auf unsere Bitte: wohin, was beiliegen soll und wie Sie mit Sendungsverfolgung versenden.",
+      "title": "Schlüssel einschicken",
+      "description": "Schicken Sie Ihren Schlüssel aus ganz Deutschland an unsere Werkstatt: Einsendung anmelden, Begleitschein beilegen. Original und Kopien kommen zu Ihnen zurück.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-vorlage",
-          "label": "Schlüssel nach Foto oder Vorlage"
+          "label": "Schlüssel nach Vorlage"
         },
         {
           "href": "/schluessel-nach-code",
-          "label": "Code vorhanden? Direkt bestellen"
+          "label": "Code vorhanden? Schlüssel nach Code"
         }
       ],
       "socialImage": {
@@ -311,13 +311,13 @@
   {
     "route": "schluessel-nach-code",
     "headline": "Schlüssel nach Code",
-    "subline": "Code eingeben, bestellen, fertig. Ohne Einsendung des Originals.",
-    "intro": "Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Mit diesem Code fertigen wir den passenden Schlüssel an — Sie behalten Ihren Originalschlüssel.",
+    "subline": "Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.",
+    "intro": "Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Schlüssel nach Code bestellen",
-      "description": "Nachschlüssel nach Code für Möbel, Briefkasten, Spind, Technikschrank und mehr. Ohne Einsendung des Originalschlüssels.",
+      "description": "Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-vorlage",
@@ -338,13 +338,13 @@
   {
     "route": "gleichschliessende-zylinder",
     "headline": "Gleichschließende Zylinder (Sperrschließung)",
-    "subline": "Mehrere Türen, ein Schlüssel. Als Sperrschließung direkt konfigurierbar.",
-    "intro": "Sie stellen sich Ihre Zylinder mit den passenden Maßen zusammen. Alle erhalten dieselbe Schließung und werden mit derselben Anzahl gemeinsamer Schlüssel geliefert.",
+    "subline": "Ein Schlüssel für mehrere Türen. Sie stellen die Zylinder selbst zusammen und bestellen direkt.",
+    "intro": "Sie wählen für jede Tür den passenden Zylinder und seine Maße. Alle Zylinder bekommen dieselbe Schließung. Jeder gemeinsame Schlüssel sperrt dann jede dieser Türen.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Sperrschließung: gleichschließende Zylinder bestellen",
-      "description": "Sperrschließung mit gleichschließenden Zylindern online zusammenstellen: Bauform, Maße, Funktion, Stückzahl und Anzahl gemeinsamer Schlüssel.",
+      "title": "Gleichschließende Zylinder bestellen",
+      "description": "Ein Schlüssel für mehrere Türen: Sie wählen für jede Tür den passenden Zylinder und seine Maße. Alle Zylinder bekommen dieselbe Schließung.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -365,13 +365,13 @@
   {
     "route": "schliessanlagen",
     "headline": "Mechanische Schließanlagen",
-    "subline": "Von der Gleichschließung bis zur Generalhauptschlüsselanlage.",
-    "intro": "Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Systeme in einfacher Sprache und planen Ihre Anlage so, dass sie später erweitert werden kann.",
+    "subline": "Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage.",
+    "intro": "Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Arten in einfacher Sprache. Ihre Anlage planen wir so, dass sie später erweitert werden kann.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Schließanlagen planen — Z, HS und GHS",
-      "description": "Mechanische Schließanlagen für Privat, Unternehmen und Hausverwaltungen. Gleichschließung, Zentralschloss, Hauptschlüssel und Generalhauptschlüssel.",
+      "title": "Mechanische Schließanlagen planen",
+      "description": "Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.",
       "internalLinks": [
         {
           "href": "/schliessanlagen/konfigurator",
@@ -392,13 +392,13 @@
   {
     "route": "elektronische-zutrittsloesungen",
     "headline": "Elektronische Zutrittslösungen",
-    "subline": "Karte, Transponder, PIN, App und digitale Zylinder.",
-    "intro": "Elektronische Zutrittslösungen ersetzen den mechanischen Schlüssel oder ergänzen ihn. Verlorene Medien sperren Sie selbst — ohne die Zylinder zu tauschen.",
+    "subline": "Zutritt mit Karte, Transponder, PIN, App oder digitalem Zylinder. Wir planen die Lösung für Ihr Objekt und richten sie ein.",
+    "intro": "Eine elektronische Zutrittslösung ersetzt den mechanischen Schlüssel oder ergänzt ihn. Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Die Zylinder müssen Sie dafür nicht tauschen.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Elektronische Zutrittslösungen — RFID, PIN, App",
-      "description": "Elektronische Zutrittskontrolle mit Karte, Transponder, PIN, Smartphone und digitalen Zylindern. Benutzerverwaltung und zeitliche Berechtigungen.",
+      "title": "Elektronische Zutrittslösungen",
+      "description": "Zutritt mit Karte, Transponder, PIN, App oder digitalem Zylinder. Geht ein Medium verloren, sperren Sie es selbst. Wir planen die Lösung für Ihr Objekt.",
       "internalLinks": [
         {
           "href": "/elektronische-zutrittsloesungen/konfigurator",
@@ -424,8 +424,8 @@
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Tür- und Schließtechnik — Zylinder, Schlösser, Beschläge",
-      "description": "Profilzylinder, Einsteckschlösser, Mehrfachverriegelungen, Schutzbeschläge, Türzusatzschlösser und Türschließer — Beratung, Montage und Reparatur.",
+      "title": "Tür- und Schließtechnik",
+      "description": "Zylinder, Einsteckschlösser, Mehrfachverriegelungen, Beschläge und Türschließer: Wir kümmern uns um die Technik, die dafür sorgt, dass Ihre Tür sauber schließt.",
       "internalLinks": [
         {
           "href": "/gleichschliessende-zylinder",
@@ -451,8 +451,8 @@
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Sicherheitstechnik — Kamera, Alarm, Einbruchschutz",
-      "description": "Videoüberwachung, Alarmanlagen, Glasbruch- und Bewegungsmelder, Tür- und Fenstersicherung sowie kombinierte Einbruchschutzkonzepte.",
+      "title": "Sicherheitstechnik gegen Einbruch",
+      "description": "Einbruchschutz, Überwachung und Alarmierung: Mechanik hält auf, Meldetechnik erkennt, Alarmierung informiert. Wir planen die Bereiche gemeinsam statt einzeln.",
       "internalLinks": [
         {
           "href": "/sicherheitstechnik/sicherheitscheck",
@@ -473,17 +473,17 @@
   {
     "route": "autoschluessel/marken",
     "headline": "Fahrzeugmarken und Modelle",
-    "subline": "Was bei Ihrem Fahrzeug technisch möglich ist.",
-    "intro": "Welche Schlüsselart Ihr Fahrzeug hat und ob es zum Anlernen vor Ort sein muss, hängt von Marke, Modell und Baujahr ab. Hier finden Sie, was wir zu den gängigen Fahrzeugen hinterlegt haben.",
+    "subline": "Sehen Sie nach, welche Schlüsselarten es für Ihr Fahrzeug gibt und ob es zum Anlernen zu uns muss.",
+    "intro": "Welche Schlüsselart Ihr Fahrzeug hat, hängt von Marke, Modell und Baujahr ab. Davon hängt auch ab, ob Ihr Fahrzeug zum Anlernen bei uns sein muss. Beim Anlernen tragen wir den neuen Schlüssel im Fahrzeug ein. Hier sehen Sie, was wir zu gängigen Fahrzeugen hinterlegt haben.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel nach Fahrzeugmarke und Modell",
-      "description": "Übersicht der Fahrzeugmarken und Modelle: mögliche Schlüsselarten, Baujahre und ob das Fahrzeug zum Anlernen vor Ort sein muss.",
+      "title": "Autoschlüssel je Marke und Modell",
+      "description": "Welche Schlüsselart hat Ihr Fahrzeug, und muss es zum Anlernen vor Ort sein? Das hängt von Marke, Modell und Baujahr ab. Hier finden Sie die gängigen Fahrzeuge.",
       "internalLinks": [
         {
           "href": "/autoschluessel/anfrage",
-          "label": "Anfrage für Ihr Fahrzeug starten"
+          "label": "Termin anfragen"
         },
         {
           "href": "/autoschluessel",
@@ -499,14 +499,14 @@
   },
   {
     "route": "autoschluessel/anfrage",
-    "headline": "Autoschlüssel-Anfrage mit Termin und Anzahlung",
-    "subline": "Fahrzeug angeben, Fotos hochladen, Preis sehen, Termin buchen.",
-    "intro": "Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Am Ende sehen Sie den Preis oder den Preisrahmen, leisten eine Anzahlung und buchen einen festen Termin. Ihre Eingaben werden im Browser zwischengespeichert.",
+    "headline": "Autoschlüssel anfragen",
+    "subline": "Fahrzeug angeben, Fotos hochladen, kostenlos anfragen. Termin erst nach der Prüfung.",
+    "intro": "Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Die Anfrage ist kostenlos und unverbindlich. Nach der Prüfung schicken wir Ihnen den verbindlichen Preis und einen Link, über den Sie Ihren Termin mit Anzahlung buchen. Ihre Eingaben werden im Browser zwischengespeichert.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Autoschlüssel-Anfrage mit Termin und Anzahlung",
-      "description": "Geführte Autoschlüssel-Anfrage: Fahrzeugdaten, Schlüsselfotos, Fahrzeugschein, Preisangabe, Anzahlung und feste Terminbuchung.",
+      "title": "Autoschlüssel kostenlos anfragen",
+      "description": "Sie geben Fahrzeug und Schlüssel an und laden Fotos hoch. Die Anfrage ist kostenlos und unverbindlich. Nach der Prüfung buchen Sie Ihren Termin mit Anzahlung.",
       "internalLinks": [
         {
           "href": "/autoschluessel",
@@ -518,7 +518,7 @@
         }
       ],
       "socialImage": {
-        "motif": "Vorschaubild für soziale Netzwerke: Autoschlüssel-Anfrage mit Termin und Anzahlung",
+        "motif": "Vorschaubild für soziale Netzwerke: kostenlose Autoschlüssel-Anfrage",
         "ratio": "16/9"
       }
     },
@@ -526,14 +526,14 @@
   },
   {
     "route": "schluessel-nach-vorlage/anfrage",
-    "headline": "Anfrage: Schlüssel nach Vorlage",
-    "subline": "Drei Fotos genügen für die Prüfung.",
-    "intro": "Fotografieren Sie Ihren Schlüssel aus drei Richtungen und ergänzen Sie, was Sie über ihn wissen. Wir melden uns mit Machbarkeit und Preis. Einsenden müssen Sie Ihren Schlüssel zunächst nicht.",
+    "headline": "Schlüssel nach Vorlage anfragen",
+    "subline": "Für die Prüfung genügen drei Fotos. Ihren Schlüssel behalten Sie zunächst.",
+    "intro": "Fotografieren Sie Ihren Schlüssel aus drei Richtungen und ergänzen Sie, was Sie über ihn wissen. Wir sagen Ihnen dann, ob wir ihn nachfertigen können und was es kostet. Einsenden müssen Sie Ihren Schlüssel zunächst nicht.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Schlüssel nach Vorlage anfragen",
-      "description": "Anfrage für einen Schlüssel nach Vorlage: drei Fotos, Nummern und Beschriftungen, Stückzahl und Kontaktdaten.",
+      "description": "Für die Prüfung genügen drei Fotos Ihres Schlüssels und Ihre Angaben dazu. Wir sagen Ihnen, ob wir ihn nachfertigen können. Den Schlüssel behalten Sie zunächst.",
       "internalLinks": [
         {
           "href": "/schluessel-nach-vorlage",
@@ -541,7 +541,7 @@
         },
         {
           "href": "/schluessel-nach-code",
-          "label": "Code vorhanden? Direkt bestellen"
+          "label": "Code vorhanden? Schlüssel nach Code"
         }
       ],
       "socialImage": {
@@ -559,8 +559,8 @@
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Gleichschließende Zylinder konfigurieren",
-      "description": "Zylinder zusammenstellen: Bauform, Maß A und Maß B, Funktion, Stückzahl, Anzahl gemeinsamer Schlüssel und Zusatzoptionen.",
+      "title": "Gleichschließung zusammenstellen",
+      "description": "Legen Sie für jede Tür eine Position an: Bauform, Maße, Funktion und Anzahl gemeinsamer Schlüssel. Am Ende legen Sie die Zusammenstellung in den Warenkorb.",
       "internalLinks": [
         {
           "href": "/gleichschliessende-zylinder",
@@ -586,8 +586,8 @@
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Schließanlage planen — Projektkonfigurator",
-      "description": "Projektkonfigurator für mechanische Schließanlagen: Kundentyp, Objekt, Nutzer, bestehende Anlage, Türen, Berechtigungen, Schlüssel, Unterlagen und Service.",
+      "title": "Schließanlage: Projekt erfassen",
+      "description": "Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -608,13 +608,13 @@
   {
     "route": "elektronische-zutrittsloesungen/konfigurator",
     "headline": "Elektronische Zutrittslösung: Bedarf erfassen",
-    "subline": "Acht Fragen zu Objekt, Umfang, Medien und Berechtigungen.",
+    "subline": "Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen.",
     "intro": "Wir klären, wie viele Türen und Nutzer es gibt, womit geöffnet werden soll und wie die Berechtigungen aussehen. Daraus entsteht ein passender Vorschlag.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Elektronische Zutrittslösung konfigurieren",
-      "description": "Bedarf für eine elektronische Zutrittslösung erfassen: Objekt, Türen, Nutzer, Identmedium, Verwaltung, Berechtigungen, Standorte und Service.",
+      "title": "Zutrittslösung: Bedarf erfassen",
+      "description": "Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen: Wir klären, wie viele Türen und Nutzer es gibt und womit geöffnet werden soll.",
       "internalLinks": [
         {
           "href": "/elektronische-zutrittsloesungen",
@@ -641,7 +641,7 @@
     "faq": [],
     "seo": {
       "title": "Sicherheitscheck für Ihr Objekt",
-      "description": "Geführter Sicherheitscheck: Objektart, Zugänge, erreichbare Fenster, vorhandene Technik, Schwerpunkte und Vor-Ort-Termin.",
+      "description": "Bestandsaufnahme Ihres Objekts in wenigen Schritten: Zugänge, erreichbare Fenster, Nebengebäude und vorhandene Technik. Daraus entsteht ein passender Vorschlag.",
       "internalLinks": [
         {
           "href": "/sicherheitstechnik",
@@ -662,17 +662,17 @@
   {
     "route": "service-und-termin",
     "headline": "Service und Termin",
-    "subline": "Anfrage stellen, Terminstatus prüfen, Kontakt aufnehmen.",
-    "intro": "Hier finden Sie alles, was nicht in einen der Fachbereiche gehört: die allgemeine Anfrage, den Stand Ihres Vorgangs, unsere Erreichbarkeit und unsere Vor-Ort-Leistungen.",
+    "subline": "Hier stellen Sie eine Anfrage, sehen den Stand Ihres Auftrags oder nehmen Kontakt mit uns auf.",
+    "intro": "Wählen Sie den Weg, der zu Ihrem Anliegen passt. Gehört es in keinen der Fachbereiche, stellen Sie eine allgemeine Anfrage.",
     "sections": [],
     "faq": [],
     "seo": {
       "title": "Service und Termin",
-      "description": "Allgemeine Anfrage stellen, Terminstatus abrufen, Kontakt aufnehmen und Vor-Ort-Leistungen ansehen.",
+      "description": "Hier stellen Sie eine allgemeine Anfrage, sehen den Stand Ihres Auftrags oder nehmen Kontakt mit uns auf. Wählen Sie den Weg, der zu Ihrem Anliegen passt.",
       "internalLinks": [
         {
           "href": "/service-und-termin/anfrage",
-          "label": "Allgemeine Anfrage"
+          "label": "Anfrage zu einer Leistung"
         },
         {
           "href": "/service-und-termin/terminstatus",
@@ -689,14 +689,18 @@
   {
     "route": "partner-werden",
     "headline": "Partner werden",
-    "subline": "Wir vermitteln Kundenanfragen aus ganz Deutschland an geprüfte, unabhängige Fachbetriebe vor Ort — vor allem für Autoschlüssel.",
-    "intro": "Bei uns gehen auch Anfragen aus Regionen ein, in denen wir selbst nicht tätig sind. Diese Aufträge vermitteln wir an zuverlässige Fachbetriebe vor Ort. Sie bewerben sich mit wenigen Angaben; wir prüfen Ihre Bewerbung und melden uns bei Ihnen.",
+    "subline": "Wir geben geprüfte Anfragen zu Autoschlüsseln und Fahrzeugschlüsseln an Fachbetriebe vor Ort weiter.",
+    "intro": "Bei uns gehen auch Anfragen aus Regionen ein, in denen wir selbst nicht tätig sind. Diese Aufträge vermitteln wir an zuverlässige Fachbetriebe vor Ort. Sie bewerben sich online mit Angaben zu Betrieb, Leistungen und Ausstattung; wir prüfen Ihre Bewerbung und melden uns bei Ihnen.",
     "sections": [],
     "faq": [],
     "seo": {
-      "title": "Partner werden – Auftragsvermittlung für Fachbetriebe",
-      "description": "Für Schlüsseldienste und Fachbetriebe: Als Partner von SCHLÜSSELMACHER24 übernehmen Sie geprüfte Kundenanfragen aus Ihrer Region und rechnen direkt mit dem Kunden ab.",
+      "title": "Autoschlüssel-Partner werden",
+      "description": "Wir geben geprüfte Anfragen zu Autoschlüsseln und Fahrzeugschlüsseln an Fachbetriebe vor Ort weiter. Bewerben Sie sich online als Partner.",
       "internalLinks": [
+        {
+          "href": "/partner-werden/netzwerk-deutschland",
+          "label": "Das Partnernetz für Fahrzeugschlüssel"
+        },
         {
           "href": "/autoschluessel",
           "label": "Autoschlüssel"
@@ -712,5 +716,284 @@
       }
     },
     "updatedAt": "2026-10-25T00:00:00.000Z"
+  },
+  {
+    "route": "partner-werden/auftraege-erhalten",
+    "headline": "So erhalten Sie Autoschlüssel-Aufträge",
+    "subline": "Von der geprüften Anfrage bis zur Abrechnung: der Weg eines Auftrags.",
+    "intro": "Kundinnen und Kunden kommen über SCHLÜSSELMACHER24. Wir prüfen jede Anfrage und geben passende Aufträge an Partnerbetriebe in der Region weiter.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Autoschlüssel-Aufträge erhalten",
+      "description": "So kommen Autoschlüssel-Aufträge zu Ihrem Betrieb: geprüfte Anfrage, Zuordnung nach Region und Leistung, Annahme, Einsatz und Abrechnung mit dem Kunden.",
+      "internalLinks": [],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: So erhalten Sie Autoschlüssel-Aufträge",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "route": "partner-werden/netzwerk-deutschland",
+    "headline": "Ein Netzwerk für Fahrzeugschlüssel in ganz Deutschland",
+    "subline": "Leistungen, Qualitätsstandard und die Länder, in denen wir Partner suchen.",
+    "intro": "Das Netzwerk verbindet Kundenanfragen mit geprüften Fachbetrieben vor Ort. Es betrifft ausschließlich Autoschlüssel und Fahrzeugschlüssel.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Netzwerk für Fahrzeugschlüssel",
+      "description": "Das Partnernetz von SCHLÜSSELMACHER24 für Autoschlüssel und Fahrzeugschlüssel: Leistungen, Qualitätsstandard und die Bundesländer, in denen wir Partner suchen.",
+      "internalLinks": [],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Ein Netzwerk für Fahrzeugschlüssel in ganz Deutschland",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "route": "partner-werden/kfz-betriebe",
+    "headline": "Kfz-Schlüssel-Partner werden: für Werkstätten und Autohäuser",
+    "subline": "Für Werkstätten und Autohäuser, die Schlüsselarbeiten anbieten oder ausbauen.",
+    "intro": "Sie bieten Schlüsselarbeiten schon an oder wollen sie ausbauen? Als Partner erhalten Sie geprüfte Anfragen zu Autoschlüsseln aus Ihrer Region.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Kfz-Schlüssel-Partner für Werkstätten",
+      "description": "Für Kfz-Werkstätten und Autohäuser mit Schlüsselarbeiten: welche Ausstattung zählt, welche Fälle Sie lösen und wie Anfragen aus Ihrer Region kommen.",
+      "internalLinks": [],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Kfz-Schlüssel-Partner werden: für Werkstätten und Autohäuser",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "route": "partner-werden/kooperation",
+    "headline": "Kooperation: Autoschlüssel-Fälle weitergeben",
+    "subline": "Für Betriebe, die selbst keine Schlüssel fertigen und Fälle weitergeben wollen.",
+    "intro": "Sie fertigen selbst keine Schlüssel, haben aber Kunden oder Fahrzeuge mit Schlüsselproblemen? Dann passt eine Kooperation besser als eine Partnerschaft.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Kooperation für Autoschlüssel-Fälle",
+      "description": "Für Autohäuser, Fuhrparks, Pannenhilfe und Verwaltungen mit Fahrzeugen: Autoschlüssel-Fälle an SCHLÜSSELMACHER24 weitergeben, ohne selbst zu fertigen.",
+      "internalLinks": [],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Kooperation: Autoschlüssel-Fälle weitergeben",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "route": "roller-und-kleinstfahrzeuge",
+    "headline": "Schlüssel für Roller, Mofa und Moped",
+    "subline": "Anfrage mit Fahrzeugschein oder einem anderen Nachweis und drei Fotos Ihres Schlüssels. Wir prüfen Ihre Angaben und melden uns.",
+    "intro": "Ob mit Fahrzeugschein oder mit Versicherungskennzeichen: Sie senden uns Ihre Angaben, Fotos und einen Nachweis. Wir prüfen, was möglich ist.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Rollerschlüssel und Mopedschlüssel",
+      "description": "Schlüssel für Roller, Mofa oder Moped anfragen: mit Fahrzeugschein oder Versicherungskennzeichen, drei Fotos des Schlüssels und kurzer Beschreibung.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel für Roller, Mofa und Moped",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "roller-und-kleinstfahrzeuge/anfrage",
+    "headline": "Schlüssel für Roller, Mofa oder Moped anfragen",
+    "subline": "Sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden. Mit der Anfrage entsteht noch kein Vertrag.",
+    "intro": "",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Roller, Mofa oder Moped: Anfrage",
+      "description": "Anfrage für einen Rollerschlüssel: Hersteller und Typ, Fahrzeugschein oder Nachweis zum Versicherungskennzeichen, drei Fotos des Schlüssels.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel für Roller, Mofa oder Moped anfragen",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "e-scooter",
+    "headline": "Schlüssel für E-Scooter und ähnliche Elektrofahrzeuge",
+    "subline": "Anfrage mit einem Nachweis zum Fahrzeug und drei Fotos Ihres Schlüssels. Wir prüfen Ihre Angaben und melden uns.",
+    "intro": "E-Scooter haben keinen Fahrzeugschein. Sie senden uns deshalb einen anderen Nachweis, dazu Typenschild oder Fahrzeug-Identifizierungsnummer.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Schlüssel für E-Scooter anfragen",
+      "description": "Schlüssel für E-Scooter und ähnliche Elektrofahrzeuge anfragen: Nachweis statt Fahrzeugschein, Typenschild, drei Fotos des Schlüssels.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel für E-Scooter und ähnliche Elektrofahrzeuge",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "e-scooter/anfrage",
+    "headline": "Schlüssel für E-Scooter anfragen",
+    "subline": "Sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden. Mit der Anfrage entsteht noch kein Vertrag.",
+    "intro": "",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "E-Scooter: Anfrage mit Nachweis",
+      "description": "Anfrage für den Schlüssel eines E-Scooters: Hersteller und Typ, ein Nachweis wie Kaufbeleg oder Datenbestätigung, Typenschild und drei Fotos.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel für E-Scooter anfragen",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "seniorenmobile",
+    "headline": "Schlüssel für Seniorenmobile und vergleichbare Fahrzeuge",
+    "subline": "Anfrage mit einem Nachweis zum Fahrzeug und drei Fotos Ihres Schlüssels. Wir prüfen Ihre Angaben und melden uns.",
+    "intro": "Seniorenmobile haben meist keinen Fahrzeugschein. Sie senden uns deshalb einen anderen Nachweis, dazu Typenschild oder Fahrzeug-Identifizierungsnummer.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Schlüssel für Seniorenmobile",
+      "description": "Schlüssel für Seniorenmobil, Elektromobil oder Krankenfahrstuhl anfragen: Nachweis zum Fahrzeug, Typenschild und drei Fotos des Schlüssels.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel für Seniorenmobile und vergleichbare Fahrzeuge",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "seniorenmobile/anfrage",
+    "headline": "Schlüssel für ein Seniorenmobil anfragen",
+    "subline": "Sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden. Mit der Anfrage entsteht noch kein Vertrag.",
+    "intro": "",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Seniorenmobil: Anfrage mit Nachweis",
+      "description": "Anfrage für den Schlüssel eines Seniorenmobils: Hersteller und Typ, Betriebserlaubnis, Versicherungsbescheinigung oder Kaufbeleg und drei Fotos.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel für ein Seniorenmobil anfragen",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "fahrradschluessel",
+    "headline": "Schlüssel für Fahrradschlösser",
+    "subline": "Anfrage mit Hersteller und Schlüsselnummer des Schlosses, einem Nachweis und drei Fotos Ihres Schlüssels.",
+    "intro": "Beim Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Hersteller und Schlüsselnummer helfen uns, den passenden Schlüssel zu finden.",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Fahrradschlüssel nachmachen lassen",
+      "description": "Schlüssel für Ihr Fahrradschloss anfragen: Hersteller und Schlüsselnummer, Kaufbeleg oder Codekarte und drei Fotos des Schlüssels genügen uns.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Schlüssel für Fahrradschlösser",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "fahrradschluessel/anfrage",
+    "headline": "Fahrradschlüssel anfragen",
+    "subline": "Sechs Schritte: Schloss, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden. Mit der Anfrage entsteht noch kein Vertrag.",
+    "intro": "",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Fahrradschlüssel: Anfrage",
+      "description": "Anfrage für einen Fahrradschlüssel: Hersteller und Schlüsselnummer des Schlosses, Kaufbeleg oder Codekarte und drei Fotos Ihres Schlüssels.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Fahrradschlüssel anfragen",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "route": "autoschluessel/fahrzeug-nicht-gefunden",
+    "headline": "Fahrzeug nicht gefunden? Anfrage stellen",
+    "subline": "Ihr Fahrzeug ist in unserer Suche nicht dabei? Senden Sie uns Fahrzeugdaten, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.",
+    "intro": "",
+    "sections": [],
+    "faq": [],
+    "seo": {
+      "title": "Fahrzeug nicht gefunden: Anfrage",
+      "description": "Ihr Fahrzeug ist nicht in unserer Suche? Senden Sie Marke, Modell, Baujahr, Fahrzeugschein, drei Fotos des Schlüssels und eine kurze Beschreibung.",
+      "internalLinks": [
+        {
+          "href": "/autoschluessel",
+          "label": "Autoschlüssel"
+        }
+      ],
+      "socialImage": {
+        "motif": "Vorschaubild für soziale Netzwerke: Fahrzeug nicht gefunden? Anfrage stellen",
+        "ratio": "16/9"
+      }
+    },
+    "updatedAt": "2026-11-15T00:00:00.000Z"
   }
 ]

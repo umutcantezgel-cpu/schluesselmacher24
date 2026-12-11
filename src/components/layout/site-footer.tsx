@@ -1,33 +1,75 @@
 import Link from 'next/link';
-import { Profillinie } from '@/components/visual/profillinie';
-import { getSettings } from '@/lib/data';
+import type { ReactNode } from 'react';
+import { BewegungSchalter } from '@/components/layout/bewegung-schalter';
+import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
+import { getRubriken, getSettings } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
 import { FOOTER_CONTENT, FOOTER_LEGAL, NAV_AREAS, WIDERRUF_BUTTON, type NavLink } from '@/lib/navigation';
-import { formatWeekday } from '@/lib/format';
 import { jahrInBerlin } from '@/lib/berliner-zeit';
 import { anbieterZeilen, kontakt, standort } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
+import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
+import { erreichbarkeit } from '@/lib/erreichbarkeit';
+import { BILDREGISTER } from '@/bilder/register';
 
 /**
- * Shop-Seiten ohne eigenen Leistungsbereich — stehen im Anschluss an die Bereiche.
- * „Artikel“ fehlt, solange es dort nur Beispielartikel gibt (noindex, Erg. Leitfaden §4).
+ * Kennzeichnung generierter Bilder (Fusionslauf, R7): kein Etikett im Bild, sondern ein Satz im
+ * Fuß, sobald das Bildregister Bilder enthält. Der Wortlaut ist ein Entwurf zur Prüfung (R10).
  */
-const FOOTER_SHOP: NavLink[] = [];
+export const KI_SATZ = 'Abbildungen auf dieser Website sind teilweise mit KI erstellte Symbolbilder.';
 
-/** Für Fachbetriebe (Erg. Leitfaden §7) — im Anschluss an die Service-Links. */
-const FOOTER_PARTNER: NavLink[] = [{ href: '/partner-werden', label: 'Partner werden' }];
-
-/** Feldbeschriftung im Schriftfeld (Mono, Großbuchstaben). */
-function Feldtitel({ children }: { children: string }) {
-  return <p className="mb-3 font-mono text-caption uppercase tracking-label text-foreground-muted">{children}</p>;
+/** Der Satz steht im Fuß, sobald mindestens ein generiertes Bild eingelesen ist. */
+export function kiSatzNoetig(register: Readonly<Record<string, unknown>> = BILDREGISTER): boolean {
+  return Object.keys(register).length > 0;
 }
 
+/**
+ * Shop-Seiten ohne eigenen Leistungsbereich: stehen im Anschluss an die Bereiche. Die Übersicht
+ * `/shop` zeigt alle Kategorien (FA-10). „Artikel“ fehlt, solange es dort nur Beispielartikel
+ * gibt (noindex, Erg. Leitfaden §4).
+ */
+const FOOTER_SHOP: NavLink[] = [{ href: '/shop', label: 'Alle Shop-Kategorien' }];
+// Führt schon eine Rubrik (etwa „Onlineshop“) auf /shop, entfällt der zweite Verweis: ein Ziel nur einmal (A-110).
+
+/** KI-Berater (A-125): Fragen ohne Datenweitergabe, im Anschluss an die Service-Links. */
+const FOOTER_BERATER: NavLink[] = [{ href: '/ki-berater', label: 'KI-Berater' }];
+
+/** Für Fachbetriebe (Erg. Leitfaden §7) — im Anschluss an die Service-Links. */
+const FOOTER_PARTNER: NavLink[] = [
+  { href: '/partner-werden', label: 'Partner werden' },
+  { href: '/partner-werden/auftraege-erhalten', label: 'Aufträge für Partner' },
+  { href: '/partner-werden/kooperation', label: 'Kooperation für Betriebe' },
+];
+
+/** Spaltentitel: 15 / 22 px, 700, normale Schreibung (Dokument 07, Abschnitt 24). */
+const titelKlasse = 'mb-3 text-small font-bold text-foreground';
+
+/** Link im Fuß: 15 / 22 px, Zeile 32 px am Desktop, 44 px am Telefon; Hover unterstrichen. */
 const linkKlasse =
-  'inline-flex min-h-touch items-center text-small text-foreground-muted transition-colors duration-quick hover:text-primary md:min-h-0 md:py-1';
+  'inline-flex min-h-touch items-center text-small text-foreground-muted underline-offset-[3px] transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8';
 
 /**
- * Fußbereich als Schriftfeld einer Werkstattzeichnung (KERN K-001): Felder mit
- * Haarlinien, Beschriftung in Mono, darüber die Profillinie als Abschluss.
+ * Spalte des Fußes. Ab 768 px stehen alle Spalten offen; am Telefon sind die Spalten als
+ * Akkordeon (`details`/`summary`) bedienbar, ohne JavaScript.
+ */
+function FussSpalte({ titel, nav, children }: { titel: string; nav: string; children: ReactNode }) {
+  return (
+    <nav aria-label={nav} className="border-b border-border pb-6 md:border-0 md:pb-0">
+      <details open className="group">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-small font-bold text-foreground marker:content-none [&::-webkit-details-marker]:hidden md:min-h-0 md:cursor-default">
+          <span>{titel}</span>
+          <GlyphWinkelUnten size={20} className="shrink-0 md:hidden" />
+        </summary>
+        <div className="mt-2 md:mt-3">{children}</div>
+      </details>
+    </nav>
+  );
+}
+
+/**
+ * Fußbereich: helle Fläche ohne Profillinie. Vier Spalten (Werkstatt und Kontakt, Leistungen,
+ * Service, Rechtliches) mit 24 px Abstand, darunter eine Zeile mit ©, Bewegungsschalter und dem
+ * Hinweis zu Umsatzsteuer und Versandkosten.
  */
 export async function SiteFooter() {
   // Der Fuß steht im Root-Layout jeder Seite: Ist die Datenbank kurz nicht
@@ -36,6 +78,19 @@ export async function SiteFooter() {
     console.error('[fuss] Einstellungen nicht geladen, Standardwerte verwendet', error);
     return defaults.settings();
   });
+  const rubriken = await getRubriken().catch((error: unknown) => {
+    console.error('[fuss] Rubriken nicht geladen, Standardwerte verwendet', error);
+    return defaults.rubriken();
+  });
+  // Leistungen aus den Rubriken (G-11): alle mit Status „live“, ein Ziel nur einmal; dazu jede
+  // Bereichsseite, die keine Rubrik trägt (etwa Service und Termin), damit kein Bestand verloren geht.
+  const leistungen: NavLink[] = [];
+  for (const r of rubriken.filter((x) => x.status === 'live').sort((a, b) => a.reihenfolge - b.reihenfolge)) {
+    if (!leistungen.some((l) => l.href === r.ziel)) leistungen.push({ href: r.ziel, label: r.name });
+  }
+  for (const area of NAV_AREAS) {
+    if (!leistungen.some((l) => l.href === area.href)) leistungen.push({ href: area.href, label: area.label });
+  }
   const { company } = settings;
   // Firmenname, Inhaber und Sitz ohne Land — das Land steht im Fuß nicht.
   const anbieter = anbieterZeilen(company).filter((zeile) => zeile !== company.country);
@@ -45,17 +100,13 @@ export async function SiteFooter() {
 
   return (
     <footer className="bg-surface-sunken pb-safe-nav">
-      <div className="shell pt-section-tight">
-        <Profillinie text="SCHLÜSSELMACHER24" groesse="gross" voll ruhig className="text-border-strong" />
-      </div>
-
-      <div className="shell pb-section-tight">
-        <div className="grid border-b border-border md:grid-cols-2 lg:grid-cols-12">
-          {/* Marke und Anschrift */}
-          <div className="border-b border-border py-8 md:border-r md:pr-8 lg:col-span-4 lg:border-b-0">
+      <div className="shell pb-8 pt-14">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {/* Werkstatt und Kontakt: Marke, Anschrift, Telefon, Erreichbarkeit im Wortlaut */}
+          <div className="border-b border-border pb-6 md:border-0 md:pb-0">
             <p className="flex items-baseline gap-1.5">
-              <span className="font-display text-title font-bold tracking-tight text-foreground">SCHLÜSSELMACHER</span>
-              <span className="font-display text-title font-bold tracking-tight text-primary">24</span>
+              <span className="font-display text-wortmarke font-bold tracking-tight text-foreground">SCHLÜSSELMACHER</span>
+              <span className="font-display text-wortmarke font-bold tracking-tight text-accent">24</span>
             </p>
             <p className="mt-3 max-w-xs text-small text-foreground-muted">
               Fachbetrieb für Autoschlüssel, Schlüssel- und Schließtechnik, elektronische
@@ -85,19 +136,19 @@ export async function SiteFooter() {
                       {telefonHref ? (
                         <a
                           href={telefonHref}
-                          className="font-mono tabular-nums transition-colors duration-quick hover:text-primary"
+                          className="inline-flex min-h-touch items-center tabular-nums transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8"
                         >
                           {kontaktDaten.telefon}
                         </a>
                       ) : (
-                        <span className="font-mono tabular-nums">{kontaktDaten.telefon}</span>
+                        <span className="tabular-nums">{kontaktDaten.telefon}</span>
                       )}
                     </span>
                   )}
                   {kontaktDaten.email && (
                     <a
                       href={`mailto:${kontaktDaten.email}`}
-                      className="block transition-colors duration-quick hover:text-primary"
+                      className="inline-flex min-h-touch items-center transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8"
                     >
                       {kontaktDaten.email}
                     </a>
@@ -105,7 +156,7 @@ export async function SiteFooter() {
                 </address>
                 {werkstatt && (
                   <div className="mt-6">
-                    <Feldtitel>{werkstatt.label}</Feldtitel>
+                    <p className={titelKlasse}>{werkstatt.label}</p>
                     <address className="text-small not-italic text-foreground-muted">
                       {werkstatt.street}
                       <br />
@@ -115,13 +166,16 @@ export async function SiteFooter() {
                 )}
               </>
             )}
+
+            <div className="mt-6">
+              <p className={titelKlasse}>Erreichbarkeit</p>
+              <Erreichbarkeit angabe={erreichbarkeit(settings)} className="max-w-md" />
+            </div>
           </div>
 
-          {/* Bereiche und Öffnungszeiten */}
-          <div className="border-b border-border py-8 md:pl-8 lg:col-span-5 lg:border-b-0 lg:border-r lg:pr-8">
-            <Feldtitel>Bereiche</Feldtitel>
-            <ul className="grid grid-cols-2 gap-x-6">
-              {[...NAV_AREAS.map((area) => ({ href: area.href, label: area.label })), ...FOOTER_SHOP].map((link) => (
+          <FussSpalte titel="Leistungen" nav="Leistungen">
+            <ul>
+              {[...leistungen, ...FOOTER_SHOP.filter((shop) => !leistungen.some((l) => l.href === shop.href))].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkKlasse}>
                     {link.label}
@@ -129,66 +183,47 @@ export async function SiteFooter() {
                 </li>
               ))}
             </ul>
+          </FussSpalte>
 
-            <div className="mt-8">
-              <Feldtitel>Öffnungszeiten</Feldtitel>
-              <dl className="grid max-w-md grid-cols-3 gap-y-1 text-small">
-                {settings.openingHours.map((entry) => (
-                  <div key={entry.day} className="contents">
-                    <dt className="text-foreground-muted">{formatWeekday(entry.day)}</dt>
-                    <dd className="col-span-2 font-mono tabular-nums text-foreground">
-                      {entry.spans.length === 0
-                        ? 'geschlossen'
-                        : entry.spans.map((s) => `${s.from}–${s.to}`).join(' · ')}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
+          <FussSpalte titel="Service" nav="Service">
+            <ul>
+              {[...FOOTER_CONTENT, ...FOOTER_BERATER, ...FOOTER_PARTNER].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkKlasse}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FussSpalte>
 
-          {/* Service und Rechtliches */}
-          <div className="grid grid-cols-2 gap-6 py-8 md:col-span-2 lg:col-span-3 lg:grid-cols-1 lg:pl-8">
-            <div>
-              <Feldtitel>Service</Feldtitel>
-              <ul>
-                {[...FOOTER_CONTENT, ...FOOTER_PARTNER].map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={linkKlasse}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <Feldtitel>Rechtliches</Feldtitel>
-              <ul>
-                {FOOTER_LEGAL.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={
-                        // Widerrufsbutton gut sichtbar hervorgehoben (Pflicht seit 19.06.2026)
-                        link.href === WIDERRUF_BUTTON.href
-                          ? `${linkKlasse} font-semibold text-foreground underline decoration-border-strong underline-offset-2`
-                          : linkKlasse
-                      }
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <FussSpalte titel="Rechtliches" nav="Rechtliches">
+            <ul>
+              {FOOTER_LEGAL.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={
+                      // Widerrufsbutton gut sichtbar hervorgehoben (Pflicht seit 19.06.2026)
+                      link.href === WIDERRUF_BUTTON.href
+                        ? `${linkKlasse} font-semibold text-foreground underline decoration-border-strong underline-offset-2`
+                        : linkKlasse
+                    }
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FussSpalte>
         </div>
 
-        <div className="flex flex-col gap-2 pt-6 font-mono text-caption text-foreground-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-small text-foreground-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {jahrInBerlin()} SCHLÜSSELMACHER24</p>
+          <BewegungSchalter className="-ml-2 self-start sm:order-last sm:ml-0 sm:self-auto" />
           <p>Preise inklusive gesetzlicher Umsatzsteuer, zuzüglich Versandkosten.</p>
         </div>
+        {kiSatzNoetig() && <p className="mt-4 text-small text-foreground-muted">{KI_SATZ}</p>}
       </div>
     </footer>
   );

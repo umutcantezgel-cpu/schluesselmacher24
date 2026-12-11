@@ -1,0 +1,37 @@
+Prüflauf P-05 (erfundene Testdaten)
+Einsendeservice: Label, Kosten, Tracking, Admin, Rückversand
+Zeit: 2026-11-28T21:37:17.299Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Seite /schluessel-einschicken zeigt Kosten | bestanden | Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 2
+ 2. Anmeldung /schluessel-einschicken/anmelden | bestanden | HTTP 200
+ 3. Fehlerfall: Weiter ohne Schlüsselart | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 4. „Zurück“ ohne Datenverlust („Wie schicken Sie den Schlüssel?“) | bestanden | 3 Eingaben unverändert (über „Kontakt und Rücksendeanschrift“ und zurück)
+ 5. Fehlerfall: Postleitzahl der Rücksendeanschrift ungültig („123“) | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 6. Versandoptionen mit Kosten | bestanden | Haftung bis 500 € je Sendung, mit Sendungsverfolgung. Abgabe: Filiale oder Paketshop. | 7,69 € Porto laut Post · kein Aufpreis · zusammen 7,69 € | Haftung bis 2
+ 7. Zusammenfassung „Begleitschein erstellen“ | bestanden | Was schicken Sie ein? dann Ihr Nachweis dann Wie schicken Sie den Schlüssel? dann Kontakt und Rücksendeanschrift dann Angaben prüfen und Begleitschein erstellen
+ 8. Begleitschein erstellen (Absenden) | bestanden | Vorgangsnummer SM24-A-2026-0017
+ 9. Label: Begleitschein als PDF herunterladen | bestanden | Begleitschein-SM24-A-2026-0017.pdf, 14758 Byte, Kopf %PDF-
+10. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+11. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 22, Status neu, Art anfrage, Bereich schluessel-nach-vorlage
+12. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-A-2026-0017
+13. Admin: Einsendung: Versandvariante und Kopien im Vorgang | bestanden | anfrage/schluessel-nach-vorlage
+14. Admin: Tracking der Einsendung eintragen und Status „In Fertigung“ | bestanden | Sendungsnummer zur Werkstatt eingetragen; Erfolgreich aktualisiert.
+15. Admin: Rückversand mit Dienstleister und Sendungsnummer, Status „Versendet“ | bestanden | Erfolgreich aktualisiert.
+16. Kunde sieht Rückversand mit Sendungsverfolgung (Terminstatus) | bestanden | Admin versendet 00340434161094099999; Kunde zeigt Versendet, Sendungsverfolgung sichtbar
+
+Gerät iPhone 13 (Profil, Chromium): 10 Schritte, 10 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 10 Schritte, 10 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 10 Schritte, 10 bestanden.
+
+Hinweise der Testumgebung:
+- Versandlabel des Versanddienstleisters ist zurückgestellt (FA-SHOP-07); geprüft wird der Begleitschein der Seite. Ein echtes Label prüft ein Mensch mit Versandkonto.
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

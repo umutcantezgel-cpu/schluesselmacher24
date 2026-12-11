@@ -1,0 +1,15 @@
+Prüflauf P-18 (erfundene Testdaten)
+Admin: Preise unter Shop › Zylindersysteme ändern, auf der Seite wiederfinden, zurücksetzen
+Zeit: 2026-11-28T21:47:00.075Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 2. Shop › Zylindersysteme öffnen, Reiter BKS PZ 88 | bestanden | Startwert 29.9; Seite zeigt ab 29,90 €
+ 3. Preis ändern auf 31,90 € und speichern | bestanden | Erfolgreich aktualisiert.
+ 4. Neuer Preis auf der Seite | bestanden | Seite: ab 31,90 €
+ 5. Fehlerfall: negativer Preis wird abgelehnt | bestanden | Das folgende Feld ist nicht korrekt: bksPz88.doppelzylinder
+ 6. Zurücksetzen auf 29.9 € und speichern | bestanden | Erfolgreich aktualisiert.; Seite: ab 29,90 €
+ 7. Admin-Anmeldung (Testzugang Mitarbeiter) | bestanden
+ 8. Mitarbeiter: Zylindersysteme nur lesen | bestanden | schreibgeschützt

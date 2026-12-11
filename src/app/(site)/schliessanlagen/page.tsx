@@ -1,29 +1,38 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ComponentType } from 'react';
 
-import { getCodeLines, getPageContent } from '@/lib/data';
+import { getBildstellen, getCodeLines, getPageContent, getRubrik, getSettings, getSystemerklaerungen } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { seoAdresse } from '@/lib/seo/kanonisch';
+import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
+import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import type { InfoHint } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Alert } from '@/components/ui/alert';
 import { Accordion } from '@/components/ui/accordion';
 import { InfoTip } from '@/components/ui/info-tip';
 import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { PageHeader } from '@/components/layout/page-header';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { NachbestellenAbschnitt, sicherungskartenLinie } from '@/components/schliessung/nachbestellen';
-import { Section, SectionHeading } from '@/components/layout/section';
-import { ErweiterbareAnlage, SystemVergleich, systemReiter } from '@/components/schliessanlagen/system-erklaerung';
-import { BereichIcon } from '@/components/visual/bereich-icon';
-import { IconEinsteckschloss } from '@/components/visual/icons/einsteckschloss';
-import type { IconProps } from '@/components/visual/icons/icon-base';
-import { IconPruefung } from '@/components/visual/icons/pruefung';
-import { GlyphGebaeude } from '@/components/visual/glyphen/gebaeude';
-import { GlyphPersonen } from '@/components/visual/glyphen/personen';
+import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, zeigtKaufabschnitt, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import {
+  ErweiterbareAnlage,
+  SystemVergleich,
+  schliesssystemeMit,
+  systemReiter,
+} from '@/components/schliessanlagen/system-erklaerung';
+import { AnlageBeispiele } from '@/components/schliessanlagen/anlage-beispiele';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SchliessplanInteraktiv } from '@/components/visual/interaktiv/schliessplan-interaktiv';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
+import { gegenrichtung } from '@/components/seo/verweise';
+import { SCHLIESSANLAGEN_FAQ } from './faq';
 
 const ROUTE = 'schliessanlagen';
 
@@ -33,9 +42,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo.title ?? 'Mechanische Schließanlagen planen',
     description:
       page?.seo.description
-      ?? 'Gleichschließung, Zentralschlossanlage, Hauptschlüsselanlage und '
-        + 'Generalhauptschlüsselanlage — in einfacher Sprache erklärt und im Konfigurator erfassbar.',
-    alternates: { canonical: '/schliessanlagen' },
+      ?? 'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+        + 'Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.',
+    ...seoAdresse(page?.seo, { canonical: '/schliessanlagen' }),
   };
 }
 
@@ -43,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
   {
     term: 'Schließstelle',
-    summary: 'Jede Stelle, an der geschlossen wird — meist ein Zylinder in einer Tür.',
+    summary: 'Jede Stelle, an der geschlossen wird. Meist ist das ein Zylinder in einer Tür.',
     hint: {
       title: 'Schließstelle',
       body:
@@ -52,6 +61,7 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
         + 'sind zwei. Auch Briefkästen, Schränke, Schranken oder Vorhangschlösser zählen mit, '
         + 'wenn sie in die Anlage aufgenommen werden sollen.',
       figure: {
+        stelle: 'schliessanlagen-schliessstellen',
         motif: 'Schemazeichnung Grundriss mit markierten Schließstellen an Türen und Nebenstellen',
         ratio: '4/3',
       },
@@ -63,10 +73,11 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
     hint: {
       title: 'Schließplan',
       body:
-        'Der Schließplan ist eine Tabelle: In den Zeilen stehen die Türen, in den Spalten die '
-        + 'Schlüssel. Ein Kreuz bedeutet, dass dieser Schlüssel diese Tür öffnet. Der Plan wird '
-        + 'vor der Fertigung gemeinsam abgestimmt und danach zur Grundlage der Anlage.',
+        'Der Schließplan ist eine Tabelle. In den Zeilen stehen die Türen, in den Spalten die '
+        + 'Schlüssel. Ein Kreuz heißt, dass dieser Schlüssel diese Tür öffnet. Wir stimmen den Plan '
+        + 'vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage der Anlage.',
       figure: {
+        stelle: 'schliessanlagen-schliessplan',
         motif: 'Schemazeichnung Schließplan: Raster aus Türen, Schlüsseln und Kreuzen',
         ratio: '16/9',
       },
@@ -74,14 +85,15 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
   },
   {
     term: 'Sicherungskarte',
-    summary: 'Der Nachweis, mit dem Schlüssel zu einer bestehenden Anlage nachbestellt werden.',
+    summary: 'Ein Nachweis, meist eine Karte. Nur damit lassen sich Schlüssel für eine bestehende Anlage nachbestellen.',
     hint: {
       title: 'Sicherungskarte',
       body:
-        'Bei vielen Anlagen gehört eine Karte oder ein Nachweisdokument dazu. Nur wer diesen '
-        + 'Nachweis vorlegt, kann weitere Schlüssel für die Anlage bestellen. Wenn Sie die Karte '
-        + 'nicht finden, sagen Sie uns das im Konfigurator — wir prüfen dann, welche Wege es gibt.',
+        'Zu vielen Anlagen gehört eine Karte oder ein anderes Dokument als Nachweis. Nur wer diesen '
+        + 'Nachweis vorlegt, kann weitere Schlüssel für die Anlage bestellen. Finden Sie die Karte '
+        + 'nicht, sagen Sie uns das im Konfigurator. Wir prüfen dann, welche Wege es gibt.',
       figure: {
+        stelle: 'schliessanlagen-sicherungskarte',
         motif: 'Schemazeichnung Sicherungskarte mit Anlagennummer, neutral ohne Herstellerbezug',
         ratio: '3/2',
       },
@@ -89,60 +101,60 @@ const GLOSSARY: { term: string; summary: string; hint: InfoHint }[] = [
   },
 ];
 
-/** Zeichen des Bereichs Schließanlagen für die Zeile „Mehrere Gebäude“. */
-function BereichsZeichen(props: IconProps) {
-  return <BereichIcon area="schliessanlagen" {...props} />;
-}
-
-const AUDIENCES: { icon: ComponentType<IconProps>; title: string; body: string; href: string; linkLabel: string }[] = [
+const AUDIENCES: { title: string; body: string; href: string; linkLabel: string }[] = [
   {
-    icon: IconEinsteckschloss,
     title: 'Privat',
     body:
-      'Haus oder Wohnung mit Nebentüren: Keller, Garage, Gartentor, Briefkasten. Meist genügt '
-      + 'eine Gleichschließung — ein Schlüssel für alles.',
+      'Haus oder Wohnung mit Nebentüren wie Keller, Garage, Gartentor oder Briefkasten. Meist '
+      + 'genügt eine Gleichschließung mit einem Schlüssel für alles.',
     href: '/gleichschliessende-zylinder',
-    linkLabel: 'Kleine Vorhaben direkt konfigurieren',
+    linkLabel: 'Zu den gleichschließenden Zylindern',
   },
   {
-    icon: GlyphGebaeude,
-    title: 'Unternehmen',
+    title: 'Gewerbe',
     body:
-      'Büro, Werkstatt, Lager, Serverraum: Nicht jede Person braucht jede Tür. Eine '
-      + 'Hauptschlüsselanlage (HS) bildet Zuständigkeiten ab, ohne den Alltag zu erschweren.',
+      'Büro, Werkstatt, Lager oder Serverraum. Nicht jede Person braucht jede Tür. Bei einer '
+      + 'Hauptschlüsselanlage (HS) öffnet jeder Schlüssel nur die Türen, die sein Besitzer braucht. '
+      + 'Der Hauptschlüssel öffnet alle Türen.',
     href: '/schliessanlagen/konfigurator',
     linkLabel: 'Schließanlage konfigurieren',
   },
   {
-    icon: GlyphPersonen,
     title: 'Hausverwaltung',
     body:
-      'Mehrere Parteien, gemeinsame Türen, wechselnde Mieter. Eine Zentralschlossanlage (Z) '
-      + 'trennt die Wohnungen und öffnet die gemeinsamen Zugänge für alle.',
+      'Mehrere Parteien teilen sich Türen wie Hauseingang und Keller, und Mieter wechseln. Bei '
+      + 'einer Zentralschlossanlage (Z) öffnet jeder Schlüssel die eigene Wohnung und die '
+      + 'gemeinsamen Türen.',
     href: '/schliessanlagen/konfigurator',
     linkLabel: 'Schließanlage konfigurieren',
   },
   {
-    icon: IconPruefung,
     title: 'Öffentliche Einrichtung',
     body:
-      'Schule, Verwaltung, Einrichtung mit Publikumsverkehr: viele Bereiche, klar getrennte '
-      + 'Zuständigkeiten und ein nachvollziehbarer Schließplan.',
+      'Schule, Verwaltung oder Einrichtung mit Publikumsverkehr. Hier gibt es viele Bereiche mit '
+      + 'klar getrennten Zuständigkeiten. Ein Schließplan hält nachvollziehbar fest, wer wohin darf.',
     href: '/schliessanlagen/konfigurator',
     linkLabel: 'Schließanlage konfigurieren',
   },
   {
-    icon: BereichsZeichen,
-    title: 'Mehrere Gebäude',
+    title: 'Mehrere Liegenschaften',
     body:
-      'Verteilte Standorte oder eine größere Liegenschaft: Eine Generalhauptschlüsselanlage '
-      + '(GHS) fasst mehrere Gebäude unter einer gemeinsamen Ebene zusammen.',
+      'Mehrere Standorte oder eine größere Liegenschaft. Bei einer Generalhauptschlüsselanlage '
+      + '(GHS) hat jedes Gebäude einen eigenen Hauptschlüssel. Der Generalhauptschlüssel öffnet '
+      + 'alle Türen.',
     href: '/schliessanlagen/konfigurator',
     linkLabel: 'Schließanlage konfigurieren',
   },
 ];
 
 /** Weiterführende Seiten: Stückliste mit Haarlinien, die ganze Zeile ist der Link. */
+/**
+ * Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026). Dazu die gleichschließende Gruppe von ABUS
+ * Magtec.1500 (A-120): ohne Freigabe der Preise nur unter „Bald bestellbar“ und ohne Betrag, mit Freigabe von selbst
+ * eine Kaufkarte. Die Einzelschließung passt nicht zu einer Anlage mit einem Schlüssel für mehrere Türen.
+ */
+const KAUFWEGE: readonly Zylinderkaufweg[] = ['bks-sperr', 'gz', 'schliessplan', 'magtec-gleich'];
+
 const WEITERFUEHREND = [
   {
     href: '/schliessanlagen/konfigurator',
@@ -176,84 +188,40 @@ const WEITERFUEHREND = [
   },
 ];
 
-/** Fällt nur ein, solange in der Datenschicht keine Fragen gepflegt sind. */
-const FALLBACK_FAQ = [
-  {
-    question: 'Muss ich die Abkürzungen Z, HS und GHS kennen, bevor ich anfrage?',
-    answer:
-      'Nein. Im Konfigurator beschreiben Sie Ihr Objekt und wer welche Tür öffnen soll. Daraus '
-      + 'leiten wir einen Vorschlag für das passende System ab und besprechen ihn mit Ihnen.',
-  },
-  {
-    question: 'Was ist der Unterschied zwischen einer Gleichschließung und einer Schließanlage?',
-    answer:
-      'Bei einer Gleichschließung öffnet jeder Schlüssel jede Tür. Eine Schließanlage unterscheidet '
-      + 'dagegen, wer welche Tür öffnen darf, und bildet dafür Ebenen ab — vom Nutzerschlüssel bis '
-      + 'zum Hauptschlüssel.',
-  },
-  {
-    question: 'Kann ich eine Anlage später erweitern?',
-    answer:
-      'Das entscheidet sich bei der Planung. Wenn im Schließplan Reserven für weitere Türen und '
-      + 'Nutzer vorgesehen sind, lassen sich später Schließstellen ergänzen. Sagen Sie uns deshalb '
-      + 'im Konfigurator, was Sie in den nächsten Jahren vorhaben.',
-  },
-  {
-    question: 'Ich habe schon eine Anlage. Können Sie sie ergänzen?',
-    answer:
-      'Das hängt vom vorhandenen System und vom Nachweis ab. Geben Sie im Konfigurator Hersteller, '
-      + 'System und die Sicherungskarte an, soweit Ihnen das bekannt ist, und laden Sie vorhandene '
-      + 'Pläne oder Fotos hoch. Wir prüfen danach, was möglich ist.',
-  },
-  {
-    question: 'Wie kommt der Preis zustande?',
-    answer:
-      'Eine Schließanlage wird nach Ihrem Schließplan gefertigt. Preis und Aufwand hängen von der '
-      + 'Anzahl der Schließstellen, der Schlüssel und der Ebenen ab. Deshalb nennen wir erst nach '
-      + 'der Erfassung einen Betrag — und nicht vorab auf der Seite.',
-  },
-  {
-    question: 'Brauchen alle Türen denselben Zylinder?',
-    answer:
-      'Nein. Innerhalb einer Anlage können Zylinder unterschiedlich ausgestattet sein — etwa '
-      + 'Außentüren mit höherem Schutz gegen Aufbohren und Ziehen, Innentüren in einfacherer '
-      + 'Ausführung. Welche Tür welche Ausstattung braucht, halten wir im Schließplan fest.',
-  },
-  {
-    question: 'Was passiert, wenn ein Hauptschlüssel verloren geht?',
-    answer:
-      'Ein übergeordneter Schlüssel öffnet viele Türen. Bei einer rein mechanischen Anlage müssen '
-      + 'deshalb meist die betroffenen Zylinder getauscht oder umgestellt werden. Für Türen mit '
-      + 'hohem Verlustrisiko kann eine elektronische Lösung sinnvoll sein, weil sich ein verlorenes '
-      + 'Medium dort sperren lässt.',
-  },
-  {
-    question: 'Wer darf Nachschlüssel bestellen?',
-    answer:
-      'Bei Anlagen mit Sicherungskarte nur, wer die Karte vorlegt. Ob ein Profil zusätzlich '
-      + 'geschützt ist und wie lange, hängt vom Hersteller und vom System ab. Bewahren Sie die '
-      + 'Karte getrennt von den Schlüsseln auf.',
-  },
-  {
-    question: 'Was gilt an Flucht- und Rettungswegen?',
-    answer:
-      'Türen in Flucht- und Rettungswegen müssen sich in Fluchtrichtung jederzeit ohne Schlüssel '
-      + 'öffnen lassen. Dafür gibt es Notausgangs- und Paniktürverschlüsse nach DIN EN 179 und '
-      + 'DIN EN 1125 sowie passende Zylinder. Kennzeichnen Sie solche Türen im Konfigurator, damit '
-      + 'wir sie im Schließplan berücksichtigen.',
-  },
-  {
-    question: 'Wie pflege ich die Zylinder?',
-    answer:
-      'Verwenden Sie kein Öl und kein Kriechöl — beides verharzt und zieht Schmutz an. Geeignet ist '
-      + 'ein Pflegespray für Schließzylinder nach Angabe des Herstellers.',
-  },
-];
 
 export default async function SchliessanlagenPage() {
-  const [page, codeLines] = await Promise.all([getPageContent(ROUTE), getCodeLines()]);
-  const faq = page?.faq?.length ? page.faq : FALLBACK_FAQ;
+  // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
+  const rubrik = await getRubrik('schliessanlage');
+  const [page, codeLines, tutorials, erklaertexte, fotos, settings, kaufDaten] = await Promise.all([
+    getPageContent(ROUTE),
+    getCodeLines(),
+    tutorialVerweiseFuer('schliessanlagen'),
+    getSystemerklaerungen(),
+    getBildstellen(),
+    getSettings(),
+    ladeKaufdaten({ magtec: true }),
+  ]);
+  // Flächen wechseln nach „Wenige Türen“ (grau): Kaufen, Nachbestellen, Fragen, Passend dazu, je nachdem, ob der
+  // Kaufabschnitt erscheint (A-118).
+  const zeigtKauf = zeigtKaufabschnitt(KAUFWEGE, kaufDaten);
+  const [toneKauf, toneNachbestellen, toneFragen, toneWeiter] = wechselndeFlaechen([zeigtKauf, true, true, true], 'muted');
+  // Erklärtexte der Systeme aus dem Admin (FA-INHALT-06); leere Felder zeigen den Standardtext.
+  // Eigene Fotos statt der Zeichnungen aus dem Global „Bildstellen“ (FA-INHALT-04).
+  const systeme = schliesssystemeMit(erklaertexte.schliesssysteme, fotos);
+  // Gegenrichtung der Verweisliste (FA-SEO-01C): Ratgeber und veröffentlichte Ortsseiten, die hierher verweisen.
+  const weiterfuehrend: Array<{ href: string; label: string; body?: string }> = [
+    ...WEITERFUEHREND,
+    ...(await gegenrichtung(`/${ROUTE}`, { ausser: WEITERFUEHREND.map((link) => link.href) })),
+  ];
+  const faq = page?.faq?.length ? page.faq : SCHLIESSANLAGEN_FAQ;
   const process = PROCESS_LABELS.projektkonfigurator;
+
+  // Sichtbarer Kurztext im Seitenkopf, zugleich Beschreibung der Leistung in den Strukturdaten (FA-25-10).
+  const kurztext =
+    page?.subline ?? 'Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur Generalhauptschlüsselanlage.';
+
+  // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
+  const kopfFoto = mitFoto({ stelle: 'schliessanlagen-kopf', motif: 'Schließanlage: Schlüssel und Zylinder eines Objekts', ratio: '16/9' }, fotos).bild;
 
   return (
     <>
@@ -261,71 +229,89 @@ export default async function SchliessanlagenPage() {
         data={pageGraphSchema({
           path: '/schliessanlagen',
           name: page?.headline ?? 'Schließanlagen',
+          service: { name: page?.headline ?? 'Schließanlagen', description: kurztext },
           description: page?.seo.description,
           crumbs: [{ href: '/schliessanlagen', label: 'Schließanlagen' }],
           faq: faq,
         })}
       />
 
+      {/* Themenwelt mit dunklem Kopf: das Bild der Hero-Familie liegt als Fläche dahinter (Paket P6) */}
       <PageHeader
+        art="themenwelt"
+        bild={{ bildId: 'DE-H3', foto: kopfFoto }}
+        bildAuftritt="iris"
+        rubrik={rubrik}
         eyebrow="Leistungsbereich"
         bereich={ROUTE}
         title={page?.headline ?? 'Mechanische Schließanlagen'}
-        lead={page?.subline ?? 'Von der Gleichschließung bis zur Generalhauptschlüsselanlage.'}
+        lead={kurztext}
         crumbs={[{ href: '/schliessanlagen', label: 'Schließanlagen' }]}
-        /* Blickfang im Kopf: der Schließplan in Stufe HS, ohne Auswahlknöpfe. */
-        visual={
-          <ImagePlaceholder
-            slot={{
-              motif: 'Werkstattfoto: Schließplan auf dem Tisch neben sortierten Profilzylindern',
-              ratio: '16/9',
-              note: 'Echtes Foto aus dem eigenen Betrieb. Kein Stockfoto.',
-              visual: { generator: 'schliessplan', params: { system: 'haupt', tueren: 4 } },
-            }}
-            /* Mobil 16/9 aus ratio (Paketvorgabe), ab sm 3/2. Die schmale Fassung 360 × 162 steht mittig; oben und unten bleibt ein freier Rand. */
-            className="sm:aspect-3/2"
-            frei
-          />
-        }
         actions={
           <>
-            <ButtonLink href="/schliessanlagen/konfigurator" prefetch={false} size="lg" pfeil>
+            <ButtonLink href="/schliessanlagen/konfigurator" prefetch={false} size="lg" pfeil className="w-full sm:w-auto">
               Schließanlage konfigurieren
             </ButtonLink>
             {/* Ziel des Kopfknopfs erst nach der Fräsbahn vorladen (D-044) */}
             <SpaetVorladen ziele={['/schliessanlagen/konfigurator']} />
-            <ButtonLink href="#systeme" size="lg" variant="outline">
-              Zu den Systemen
-            </ButtonLink>
+            {/* Schließplan-Planer (E5-OPUS-01): Türen, Schlüssel und Matrix selbst anlegen */}
+            <PfeilLink href="/schliessanlagen/konfigurator/schliessplan" variante="sektion">
+              Schließplan selbst anlegen
+            </PfeilLink>
           </>
         }
       />
 
       {/* Einstieg: Text und Ablauf links, Begriffe als Haarlinienliste rechts */}
-      <Section tight>
+      <Section tight labelledBy="einstieg-titel">
+        <SectionHeading id="einstieg-titel" title="So läuft die Planung ab" />
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
             <p className="text-body leading-relaxed text-foreground-muted">
               {page?.intro
-                ?? 'Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Systeme '
-                  + 'in einfacher Sprache und planen Ihre Anlage so, dass sie später erweitert '
-                  + 'werden kann.'}
+                ?? 'Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Arten in '
+                  + 'einfacher Sprache. Ihre Anlage planen wir so, dass sie später erweitert werden kann.'}
             </p>
 
             <p className="mt-4 text-body leading-relaxed text-foreground-muted">
-              Der Weg dorthin ist immer derselbe: Sie erfassen Ihr Objekt, Ihre Nutzer und Ihre
-              Türen. Daraus entsteht ein Schließplan, den wir gemeinsam mit Ihnen abstimmen. Erst
-              danach wird gefertigt.
+              Der Weg ist immer gleich. Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen.
+              Daraus entsteht ein Schließplan, den wir mit Ihnen abstimmen. Erst danach wird
+              gefertigt.
             </p>
 
+            {/* Preisweg (B28-OBJEKT-01, Briefing S. 7): Zylinder mit Festpreis im Shop, ganze Anlage nur über die Projektanfrage */}
+            <Alert tone="info" title="Einzelner Zylinder oder ganze Anlage?" className="mt-6">
+              Einen einzelnen Zylinder, den Sie selbst konfigurieren, kaufen Sie zum Festpreis im Shop, zum
+              Beispiel den{' '}
+              <Link href="/bks-pz-88" className="font-semibold text-accent hover:underline">
+                BKS PZ 88
+              </Link>
+              . Eine vollständige Schließanlage planen wir über eine kostenlose Projektanfrage. Dafür gibt es
+              keinen Pauschalpreis: Sie bekommen ein Angebot zu Ihrem Schließplan.
+            </Alert>
+
+            <div className="mt-6">
+              <PfeilLink href="#systeme" variante="sektion">
+                Zu den Systemen
+              </PfeilLink>
+            </div>
+
             <dl className="mt-6">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 {process.label}
               </dt>
               <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
                 {process.hint}
               </dd>
             </dl>
+
+            {/* Schritte aus den Rubrikdaten (G-10, G-11) */}
+            {rubrik && (
+              <>
+                <p className="mt-8 text-caption font-semibold text-foreground-muted">So läuft Ihr Auftrag ab</p>
+                <RubrikAblauf rubrik={rubrik} className="mt-5" />
+              </>
+            )}
           </div>
 
           <dl className="border-t border-border lg:col-span-5">
@@ -333,7 +319,7 @@ export default async function SchliessanlagenPage() {
               <div key={item.term} className="border-b border-border py-5">
                 <dt className="flex items-start justify-between gap-3">
                   <span className="text-title-sm font-semibold text-foreground">{item.term}</span>
-                  <InfoTip hint={item.hint} />
+                  <InfoTip hint={hinweisMitFoto(item.hint, fotos)} />
                 </dt>
                 <dd className="mt-1.5 max-w-measure text-small leading-relaxed text-foreground-muted">
                   {item.summary}
@@ -350,154 +336,162 @@ export default async function SchliessanlagenPage() {
           <SectionHeading
             id="systeme-titel"
             className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
-            nummer="01"
-            eyebrow="Systeme"
             title="Die fünf Systeme in einfacher Sprache"
-            lead="Die vollständige Bezeichnung steht immer zuerst, die übliche Abkürzung folgt in Klammern. Vorwissen brauchen Sie nicht."
+            lead="Vorwissen brauchen Sie nicht. Zuerst steht immer der volle Name, die übliche Abkürzung folgt in Klammern."
           />
           <div className="lg:col-span-7">
-            <SchliessplanInteraktiv anfang="gleichschliessung" tueren={4} gruppen={2} details={systemReiter()} />
+            <SchliessplanInteraktiv anfang="gleichschliessung" tueren={4} gruppen={2} details={systemReiter(systeme)} />
           </div>
         </div>
 
         <div className="mt-16">
-          <ErweiterbareAnlage />
+          <ErweiterbareAnlage systeme={systeme} />
         </div>
 
         <div className="mt-16">
           <h3 className="text-title font-bold text-foreground">Die Systeme im Vergleich</h3>
           <p className="mt-2 max-w-2xl text-body leading-relaxed text-foreground-muted">
-            Wenn Sie unsicher sind, welches System zu Ihnen passt: Die Tabelle zeigt die
-            Unterschiede nebeneinander. Im Konfigurator leiten wir daraus einen Vorschlag ab.
+            Die Tabelle zeigt die Unterschiede nebeneinander. Wenn Sie unsicher sind, beschreiben
+            Sie Ihr Objekt im Konfigurator. Daraus machen wir Ihnen einen Vorschlag.
           </p>
           <div className="mt-6">
-            <SystemVergleich />
+            <SystemVergleich systeme={systeme} />
           </div>
         </div>
+
+        {/* Tutorial-Hinweis (FA-INHALT-01B) */}
+        <TutorialHinweisSeite verweise={tutorials} ort="schliessanlagen" className="mt-10 max-w-3xl" />
       </Section>
 
-      {/* Für wen: Stückliste, ganze Zeile ist der Link */}
+      {/* Für wen: Liste, ganze Zeile ist der Link */}
       <Section labelledBy="fuer-wen-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading
             id="fuer-wen-titel"
             className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start"
-            nummer="02"
-            eyebrow="Für wen"
-            title="Wer plant welche Anlage?"
+            title="Welche Anlage zu wem passt"
             lead="Die Zuordnung ist ein Anhaltspunkt, keine Festlegung. Entscheidend sind Ihre Türen und Ihre Zuständigkeiten."
           />
 
           <ol className="border-t border-border lg:col-span-8">
-            {AUDIENCES.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.title} className="border-b border-border">
-                  <Link href={item.href} className="group flex min-h-touch gap-4 py-6 sm:gap-6">
-                    <span className="w-6 shrink-0 pt-1 font-mono text-caption tabular-nums text-foreground-muted">
-                      {String(index + 1).padStart(2, '0')}
+            {AUDIENCES.map((item) => (
+              <li key={item.title} className="border-b border-border">
+                <Link href={item.href} className="group flex min-h-touch py-6">
+                  <span className="min-w-0 flex-1">
+                    <h3 className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
+                      {item.title}
+                    </h3>
+                    <span className="mt-1.5 block max-w-measure text-small leading-relaxed text-foreground-muted">
+                      {item.body}
                     </span>
-                    <Icon size={24} className="mt-0.5 shrink-0 text-area-strong" />
-                    <span className="min-w-0 flex-1">
-                      <h3 className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
-                        {item.title}
-                      </h3>
-                      <span className="mt-1.5 block max-w-measure text-small leading-relaxed text-foreground-muted">
-                        {item.body}
-                      </span>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-primary">
-                        {item.linkLabel}
-                        <GlyphPfeilRechts
-                          size={16}
-                          className="transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
-                        />
-                      </span>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-accent">
+                      {item.linkLabel}
+                      <GlyphPfeilRechts
+                        size={16}
+                        className="transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1"
+                      />
                     </span>
-                  </Link>
-                </li>
-              );
-            })}
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ol>
         </div>
+
+        {/* Drei Beispiele als Schema (B28-OBJEKT-01, Briefing S. 7) */}
+        <AnlageBeispiele className="mt-16" />
       </Section>
 
       {/* Kleine Vorhaben */}
-      <Section tone="muted" tight>
+      <Section tone="muted" tight labelledBy="gleich-titel">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading nummer="03" eyebrow="Gleichschließung" title="Wenige Türen, ein Schlüssel für alles?" />
+            <SectionHeading id="gleich-titel" title="Wenige Türen, ein Schlüssel für alles" />
             <p className="mt-3 text-body leading-relaxed text-foreground-muted">
-              Dann brauchen Sie keinen Schließplan. Gleichschließende Zylinder stellen Sie selbst
-              zusammen — Bauform, Maße und Anzahl der gemeinsamen Schlüssel — und bestellen direkt.
-              Der Projektkonfigurator lohnt sich erst, wenn unterschiedliche Personen
-              unterschiedliche Türen öffnen sollen.
+              Dafür brauchen Sie keinen Schließplan. Gleichschließende Zylinder stellen Sie selbst
+              zusammen und bestellen sie direkt. Sie wählen Bauform, Maße und die Zahl der
+              gemeinsamen Schlüssel. Der Projektkonfigurator lohnt sich erst, wenn verschiedene
+              Personen verschiedene Türen öffnen sollen.
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/gleichschliessende-zylinder">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-6">
+              <ButtonLink href="/gleichschliessende-zylinder" className="w-full sm:w-auto">
                 Zu den gleichschließenden Zylindern
               </ButtonLink>
-              <ButtonLink href="/schliessanlagen/konfigurator" variant="outline">
+              <PfeilLink href="/schliessanlagen/konfigurator" variante="sektion">
                 Trotzdem Schließanlage konfigurieren
-              </ButtonLink>
+              </PfeilLink>
             </div>
 
             <Alert tone="info" title="Woran Sie den Unterschied erkennen" className="mt-8">
-              Sobald jemand eine Tür nicht öffnen können soll — etwa ein Mieter die Wohnung nebenan
-              oder eine Aushilfe das Büro der Leitung — reicht eine Gleichschließung nicht mehr aus.
-              Dann planen wir eine Anlage mit Ebenen.
+              Soll jemand eine Tür nicht öffnen können, reicht eine Gleichschließung nicht mehr aus.
+              Das gilt etwa für einen Mieter und die Wohnung nebenan oder für eine Aushilfe und das
+              Büro der Leitung. Dann planen wir eine Anlage mit Ebenen.
             </Alert>
           </div>
 
           {/* Schemazeichnung der Gleichschließung: drei Schlüssel mit derselben Schließung. */}
           <ImagePlaceholder
             className="lg:col-span-5"
-            slot={{
-              motif: 'Schemazeichnung Gleichschließung: drei Schlüssel mit derselben Schließung',
-              ratio: '16/9',
-              visual: { generator: 'schluessel', params: { typ: 'zylinder', anzahl: 3 } },
-            }}
+            slot={mitFoto(
+              {
+                stelle: 'schliessanlagen-gleichschliessung',
+                motif: 'Schemazeichnung Gleichschließung: drei Schlüssel mit derselben Schließung',
+                ratio: '16/9',
+                visual: { generator: 'schluessel', params: { typ: 'zylinder', anzahl: 3 } },
+              },
+              fotos,
+            )}
             frei
           />
         </div>
       </Section>
 
+      {/* Direkt bestellen für kleine Vorhaben (Plan „Direkt kaufen“ 12/2026): Sperrschließung, Konfigurator und der
+          Schließplan, der eine Gleichschließung mit Preis in den Warenkorb legt. Anlagen mit Ebenen bleiben Anfrage (R9). */}
+      <ZylinderKaufAbschnitt
+        daten={kaufDaten}
+        id="kaufen"
+        wege={KAUFWEGE}
+        lead="Für wenige Türen, die alle mit demselben Schlüssel schließen. Eine Anlage mit Ebenen planen wir mit Ihnen über die Projektanfrage."
+        tone={toneKauf}
+      />
+
       {/* Nachbestellen mit Sicherungskarte */}
-      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} nummer="04" />
+      <NachbestellenAbschnitt linie={sicherungskartenLinie(codeLines)} tone={toneNachbestellen} />
 
       {/* Fragen */}
-      <Section tone="muted">
-        <SectionHeading nummer="05" eyebrow="Fragen" title="Häufige Fragen zu Schließanlagen" />
+      <Section tone={toneFragen} labelledBy="fragen-titel">
+        <SectionHeading id="fragen-titel" title="Häufige Fragen zu Schließanlagen" />
         <div className="mt-8">
           <Accordion items={faq} />
         </div>
       </Section>
 
-      {/* Weiterführend: nummerierte Stückliste mit Haarlinien */}
-      <Section tight>
+      {/* Weiterführend: Stückliste mit Haarlinien */}
+      <Section tone={toneWeiter} tight labelledBy="weiter-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
-          <SectionHeading nummer="06" eyebrow="Weiterlesen" title="Passend dazu" className="lg:col-span-4" />
+          <SectionHeading id="weiter-titel" title="Passend dazu" className="lg:col-span-4" />
 
           <ol className="border-t border-border lg:col-span-8">
-            {WEITERFUEHREND.map((link, index) => (
+            {weiterfuehrend.map((link) => (
               <li key={link.href} className="border-b border-border">
                 <Link
                   href={link.href}
                   className="group flex min-h-touch items-center gap-4 py-5 transition-colors duration-quick ease-standard sm:gap-6"
                 >
-                  <span className="w-6 shrink-0 self-start pt-1 font-mono text-caption tabular-nums text-foreground-muted sm:w-8">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-primary">
+                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                       {link.label}
                     </span>
-                    <span className="mt-1 block max-w-measure text-small leading-relaxed text-foreground-muted">
-                      {link.body}
-                    </span>
+                    {link.body && (
+                      <span className="mt-1 block max-w-measure text-small leading-relaxed text-foreground-muted">
+                        {link.body}
+                      </span>
+                    )}
                   </span>
                   <GlyphPfeilRechts
                     size={18}
-                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                    className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                   />
                 </Link>
               </li>
@@ -505,6 +499,11 @@ export default async function SchliessanlagenPage() {
           </ol>
         </div>
       </Section>
+
+      <AbschlussBand
+        settings={settings}
+        anfrage={{ href: '/schliessanlagen/konfigurator', label: 'Schließanlage konfigurieren' }}
+      />
     </>
   );
 }

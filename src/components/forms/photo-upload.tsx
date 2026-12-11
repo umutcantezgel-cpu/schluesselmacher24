@@ -8,11 +8,13 @@ import { GlyphLaden } from '@/components/visual/glyphen/laden';
 import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
-import type { ImageSlot, UploadRef } from '@/lib/types';
+import type { ImageSlot, UploadRef, UploadSteckplatz } from '@/lib/types';
 import { cn } from '@/lib/cn';
 import Image from 'next/image';
 import { formatFileSize } from '@/lib/format';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { UploadBeispiel, type BeispielFlaeche } from './upload-beispiel';
+import { visualFuerMotiv, visualFuerSteckplatz } from '@/lib/visual/motiv';
+import type { UploadErgebnis } from './upload-stand';
 
 export interface PickedFile {
   id: string;
@@ -28,6 +30,11 @@ export interface PickedFile {
   /** Einmal-Schlüssel, mit dem der Server die Datei dem Vorgang zuordnet. */
   uploadToken?: string;
   fehler?: string;
+  /**
+   * Der Upload scheiterte, weil der Server gerade keine Dateien annimmt (503). Dann zählt die Auswahl in
+   * den Pflichtprüfungen weiter (upload-stand.ts); der Server entscheidet beim Absenden.
+   */
+  ohneAblage?: boolean;
 }
 
 type UploadKategorie = UploadRef['category'];
@@ -41,6 +48,8 @@ type UploadMeta = Omit<UploadRef, 'id' | 'uploadedAt'>;
  * die Ergebnisse lesen kann — auch wenn sein eigener Zustand älter ist.
  */
 const ergebnisse = new Map<string, { storageKey: string; uploadToken: string }>();
+/** Gescheiterte Uploads je Datei, aus demselben Grund: Nach dem Warten sieht das Formular auch sie (FA-QA-01-UPLOAD). */
+const fehlschlaege = new Map<string, { fehler: string; ohneAblage?: true }>();
 const laufend = new Map<string, Promise<void>>();
 /** Originaldateien für „Erneut versuchen“. */
 const originale = new Map<string, File>();
@@ -56,11 +65,32 @@ export async function uploadsAbwarten(): Promise<void> {
   await Promise.allSettled([...laufend.values()]);
 }
 
+/** Hält das Ergebnis eines Uploads fest; `alsUpload` und `uploadErgebnisVon` lesen es. */
+export function uploadErgebnisMerken(fileId: string, ergebnis: UploadErgebnis): void {
+  if (ergebnis.ok) {
+    ergebnisse.set(fileId, { storageKey: ergebnis.storageKey, uploadToken: ergebnis.uploadToken });
+    fehlschlaege.delete(fileId);
+  } else {
+    fehlschlaege.set(fileId, { fehler: ergebnis.fehler, ...(ergebnis.ohneAblage ? { ohneAblage: true as const } : {}) });
+  }
+}
+
+/**
+ * Festgehaltenes Ergebnis eines Uploads, auch wenn der Zustand des Formulars es noch nicht kennt. Nach
+ * `uploadsAbwarten()` mit `aktuellerStand(liste, uploadErgebnisVon)` aus upload-stand.ts lesen (FA-QA-01-UPLOAD).
+ */
+export function uploadErgebnisVon(fileId: string): UploadErgebnis | undefined {
+  const ergebnis = ergebnisse.get(fileId);
+  if (ergebnis) return { ok: true, ...ergebnis };
+  const fehlschlag = fehlschlaege.get(fileId);
+  return fehlschlag ? { ok: false, ...fehlschlag } : undefined;
+}
+
 /**
  * Angaben einer ausgewählten Datei für das Absenden. Hochgeladene Dateien
  * tragen Kennung und Einmal-Schlüssel; andere sind nur als Absicht vermerkt.
  */
-export function alsUpload(file: PickedFile, category: UploadKategorie): UploadMeta {
+export function alsUpload(file: PickedFile, category: UploadKategorie, steckplatz?: UploadSteckplatz): UploadMeta {
   const ergebnis = ergebnisse.get(file.id)
     ?? (file.storageKey && file.uploadToken ? { storageKey: file.storageKey, uploadToken: file.uploadToken } : undefined);
   return {
@@ -68,6 +98,8 @@ export function alsUpload(file: PickedFile, category: UploadKategorie): UploadMe
     sizeBytes: file.sizeBytes,
     mimeType: file.mimeType,
     category,
+    // Steckplatz (FA-KERN-02): Der Server übernimmt ihn nur aus der gespeicherten Kundendatei.
+    ...(steckplatz ? { steckplatz } : {}),
     ...(ergebnis ?? {}),
   };
 }
@@ -174,21 +206,36 @@ export function uploadFehler(status: number, daten: { error?: unknown }): string
   return 'Die Datei konnte nicht hochgeladen werden.';
 }
 
+/**
+ * Lehnte der Server ab, weil er gerade keine Dateien annimmt (503: keine Dateiablage eingerichtet oder
+ * Umgebung ohne Speicher, api/kunden-upload/route.ts)? Dann zählt die Auswahl in den Pflichtprüfungen
+ * weiter (upload-stand.ts); der Server entscheidet beim Absenden.
+ */
+export function uploadOhneAblage(status: number): boolean {
+  return status === 503;
+}
+
 async function hochladen(
   file: File,
   category: UploadKategorie,
-): Promise<{ ok: true; storageKey: string; uploadToken: string } | { ok: false; fehler: string }> {
+  steckplatz?: UploadSteckplatz,
+): Promise<UploadErgebnis> {
   const { blob, name } = await verkleinern(file);
   // Prüfung nach dem Verkleinern: maßgeblich ist, was tatsächlich gesendet wird.
   if (blob.size > MAX_UPLOAD_BYTES) return { ok: false, fehler: MELDUNG_UPLOAD_ZU_GROSS };
   const body = new FormData();
   body.append('kategorie', category);
+  if (steckplatz) body.append('steckplatz', steckplatz);
   body.append('datei', blob, name);
   try {
     const response = await fetch('/api/kunden-upload', { method: 'POST', body });
     const daten = (await response.json().catch(() => ({}))) as { id?: unknown; uploadToken?: unknown; error?: unknown };
     if (!response.ok || typeof daten.uploadToken !== 'string' || daten.id === undefined) {
-      return { ok: false, fehler: uploadFehler(response.status, daten) };
+      return {
+        ok: false,
+        fehler: uploadFehler(response.status, daten),
+        ...(uploadOhneAblage(response.status) ? { ohneAblage: true as const } : {}),
+      };
     }
     return { ok: true, storageKey: String(daten.id), uploadToken: daten.uploadToken };
   } catch {
@@ -214,11 +261,56 @@ export interface PhotoUploadProps {
    * sicher hochgeladen (Aufbewahrungsfrist je Art).
    */
   category?: UploadKategorie;
+  /** Steckplatz der Datei (FA-KERN-02), etwa „schluessel-vorderseite“; der Server prüft und speichert ihn. */
+  steckplatz?: UploadSteckplatz;
   error?: string;
   /**
    * Gewicht des Knopfs „Foto aufnehmen“: `betont` (Standard) gefüllt; `ruhig` als Rahmenknopf, wenn eine andere Handlung die Hauptaktion ist.
    */
   kamera?: 'betont' | 'ruhig';
+  /**
+   * Zeichnet das Beispiel. Standard ist `UploadBeispiel` mit den Generatoren, die an Upload-Feldern
+   * vorkommen; `photo-upload-voll.tsx` setzt `ImagePlaceholder` mit allen Generatoren (FA-SEO-03D).
+   */
+  beispielFlaeche?: BeispielFlaeche;
+}
+
+/**
+ * Zeigt das Beispiel ein echtes Bild oder eine Zeichnung? Sonst steht dort nur ein Fach-Symbol, und die
+ * Zeile darüber sagt, was auf dem Foto zu sehen sein muss, statt „So sollte das Foto aussehen“ (FA-QA-02).
+ */
+export function beispielZeigtBild(slot: ImageSlot): boolean {
+  return Boolean(slot.bild?.url || slot.visual || visualFuerMotiv(slot.motif));
+}
+
+/**
+ * Beispiel am Feld (FA-26-06): Ein echtes Foto bleibt; sonst zeigt der Steckplatz seine Beispielzeichnung
+ * (Fahrzeugschein, Typenschild, Ersatznachweis, Profil von vorne), vor einer allgemeinen Zeichnung am Beispiel.
+ */
+export function beispielFuerFeld(example: ImageSlot, steckplatz?: UploadSteckplatz): ImageSlot {
+  if (example.bild?.url) return example;
+  const zeichnung = visualFuerSteckplatz(steckplatz);
+  return zeichnung ? { ...example, visual: zeichnung } : example;
+}
+
+/**
+ * Bleibt der Satz der Seite unter dem Beispiel stehen? Ohne Bild immer. Bei einer Beispielzeichnung
+ * `foto-beispiel` ebenfalls: Die Zeichnung zeigt nur Form und markierte Stellen, der Wortlaut der Seite
+ * (etwa „Halter und Fahrzeugdaten lesbar“, „scharf und ohne Spiegelung“, „oder Zertifikat“) bleibt lesbar.
+ */
+export function beispielSatzSichtbar(slot: ImageSlot): boolean {
+  if (!beispielZeigtBild(slot)) return true;
+  if (slot.bild?.url) return false;
+  return (slot.visual ?? visualFuerMotiv(slot.motif))?.generator === 'foto-beispiel';
+}
+
+/** Satz zum Beispiel ohne Bild: das Motiv ohne Vorsilbe „Beispielfoto:“, sonst der Hinweis. */
+export function beispielSatz(slot: ImageSlot): string {
+  const motiv = slot.motif.replace(/^\s*Beispiel(?:foto|bild)?\s*:\s*/i, '').trim();
+  const satz = motiv || slot.note || '';
+  if (!satz) return '';
+  const gross = satz.charAt(0).toUpperCase() + satz.slice(1);
+  return /[.!?]$/.test(gross) ? gross : `${gross}.`;
 }
 
 /**
@@ -237,8 +329,10 @@ export function PhotoUpload({
   maxFiles = 4,
   allowDocuments = false,
   category,
+  steckplatz,
   error,
   kamera = 'betont',
+  beispielFlaeche: Beispiel = UploadBeispiel,
 }: PhotoUploadProps) {
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
@@ -264,19 +358,20 @@ export function PhotoUpload({
 
   function starten(fileId: string, file: File, name: string) {
     if (!category) return;
-    const auftrag = hochladen(file, category).then((ergebnis) => {
+    const auftrag = hochladen(file, category, steckplatz).then((ergebnis) => {
       laufend.delete(fileId);
+      uploadErgebnisMerken(fileId, ergebnis);
       if (ergebnis.ok) {
-        ergebnisse.set(fileId, { storageKey: ergebnis.storageKey, uploadToken: ergebnis.uploadToken });
         aktualisieren(fileId, {
           status: 'fertig',
           storageKey: ergebnis.storageKey,
           uploadToken: ergebnis.uploadToken,
           fehler: undefined,
+          ohneAblage: undefined,
         });
         setMeldung(`${name} ist hochgeladen.`);
       } else {
-        aktualisieren(fileId, { status: 'fehler', fehler: ergebnis.fehler });
+        aktualisieren(fileId, { status: 'fehler', fehler: ergebnis.fehler, ohneAblage: ergebnis.ohneAblage });
         setMeldung(`${name}: ${ergebnis.fehler}`);
       }
     });
@@ -341,18 +436,25 @@ export function PhotoUpload({
     if (target) URL.revokeObjectURL(target.previewUrl);
     originale.delete(fileId);
     ergebnisse.delete(fileId);
+    fehlschlaege.delete(fileId);
     setzen(stand.current.filter((f) => f.id !== fileId));
+    // Vorleseprogramme hören das Entfernen; die Ansage „ist hochgeladen“ bliebe sonst stehen (FA-QA-02).
+    if (target) setMeldung(`${target.name} wurde entfernt.`);
   }
 
   function erneut(fileId: string) {
     const file = originale.get(fileId);
     const eintrag = stand.current.find((f) => f.id === fileId);
     if (!file || !eintrag) return;
-    aktualisieren(fileId, { status: 'laedt', fehler: undefined });
+    fehlschlaege.delete(fileId);
+    aktualisieren(fileId, { status: 'laedt', fehler: undefined, ohneAblage: undefined });
     starten(fileId, file, eintrag.name);
   }
 
   const shownError = error ?? localError;
+  const beispiel = beispielFuerFeld(example, steckplatz);
+  const zeigtBild = beispielZeigtBild(beispiel);
+  const satz = beispielSatzSichtbar(beispiel) ? beispielSatz(beispiel) : '';
 
   return (
     <div className="flex flex-col gap-3">
@@ -372,23 +474,30 @@ export function PhotoUpload({
       <div className="grid grid-cols-kacheln gap-3">
         {/* Beispielbild direkt am Uploadfeld */}
         <div>
-          <p className="mb-1.5 font-mono text-caption font-semibold uppercase tracking-label text-foreground-muted">
-            So sollte das Foto aussehen
+          {/* Lesbar groß (FA-QA-02). Ohne Bild oder Zeichnung sagt die Zeile, was zu sehen sein muss. */}
+          <p className="mb-1.5 text-small font-semibold text-foreground-muted">
+            {zeigtBild ? 'So sollte das Foto aussehen' : 'Darauf muss zu sehen sein'}
           </p>
           {/* Fachgrafik zum Beispiel statt eines kleinen Symbols in leerer Fläche (Sichtabnahme E4-L-23) */}
-          <ImagePlaceholder slot={example} />
+          <Beispiel slot={beispiel} />
+          {satz && (
+            <p data-beispiel-satz className="mt-1.5 text-small leading-snug text-foreground">
+              {satz}
+            </p>
+          )}
         </div>
 
         <div
           className={cn(
-            'flex flex-col justify-center gap-2 rounded-lg border border-dashed p-4',
+            // Nur so hoch wie die Knöpfe, nicht wie das Beispielbild daneben (E4-JURY-02: „Ablage halb so hoch“)
+            'flex flex-col justify-center gap-2 self-start rounded-karte border border-dashed p-4',
             shownError ? 'border-danger bg-danger-soft' : 'border-border-strong bg-surface-muted',
           )}
         >
           <button
             type="button"
             onClick={() => cameraRef.current?.click()}
-            className={kamera === 'ruhig' ? 'inline-flex min-h-touch items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted' : 'inline-flex min-h-touch items-center justify-center gap-2 rounded-lg bg-primary px-4 text-body font-semibold text-primary-foreground hover:bg-primary-hover'}
+            className={kamera === 'ruhig' ? 'inline-flex min-h-touch items-center justify-center gap-2 rounded-feld border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted' : 'inline-flex min-h-touch items-center justify-center gap-2 rounded-feld bg-primary px-4 text-body font-semibold text-primary-foreground hover:bg-primary-hover'}
           >
             <GlyphKamera size={18} aria-hidden />
             Foto aufnehmen
@@ -396,12 +505,12 @@ export function PhotoUpload({
           <button
             type="button"
             onClick={() => galleryRef.current?.click()}
-            className="inline-flex min-h-touch items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted"
+            className="inline-flex min-h-touch items-center justify-center gap-2 rounded-feld border border-border-strong bg-surface px-4 text-body font-semibold text-foreground hover:bg-surface-muted"
           >
             <GlyphBildHochladen size={18} aria-hidden />
             {allowDocuments ? 'Datei auswählen' : 'Aus Galerie wählen'}
           </button>
-          <p className="text-center font-mono tabular-nums text-caption text-foreground-muted">
+          <p className="text-center tabular-nums text-small text-foreground-muted">
             Fotos bis {formatFileSize(MAX_AUSWAHL_FOTO_BYTES)}
             {allowDocuments ? ` · PDF bis ${formatFileSize(MAX_UPLOAD_BYTES)}` : ''}
             {multiple ? ` · bis zu ${maxFiles} Dateien` : ''}
@@ -437,13 +546,13 @@ export function PhotoUpload({
       {files.length > 0 && (
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {files.map((file) => (
-            <li key={file.id} className="relative overflow-hidden rounded-lg border border-border bg-surface">
+            <li key={file.id} className="relative overflow-hidden rounded-karte border border-border bg-surface">
               {file.mimeType.startsWith('image/') ? (
                 <div className="relative aspect-square w-full">
                   <Image src={file.previewUrl} alt="" fill className="object-cover" unoptimized />
                 </div>
               ) : (
-                <div className="flex aspect-square w-full items-center justify-center bg-surface-muted font-mono text-caption font-semibold uppercase tracking-label text-foreground-muted">
+                <div className="flex aspect-square w-full items-center justify-center bg-surface-muted text-caption font-semibold text-foreground-muted">
                   PDF
                 </div>
               )}
@@ -461,7 +570,7 @@ export function PhotoUpload({
               {file.status && (
                 <div
                   className={cn(
-                    'flex items-center gap-1.5 border-t border-border px-2 py-1.5 text-caption font-semibold',
+                    'flex items-center gap-1.5 border-t border-border px-2 py-1.5 text-small font-semibold',
                     file.status === 'fertig' && 'text-success',
                     file.status === 'laedt' && 'text-foreground-muted',
                     file.status === 'fehler' && 'text-danger',
@@ -469,7 +578,7 @@ export function PhotoUpload({
                 >
                   {file.status === 'laedt' && (
                     <>
-                      <GlyphLaden size={14} className="animate-spin motion-reduce:animate-none" aria-hidden />
+                      <GlyphLaden size={14} className="animate-spin ruhig:animate-none" aria-hidden />
                       Wird hochgeladen …
                     </>
                   )}
@@ -489,7 +598,7 @@ export function PhotoUpload({
                         <button
                           type="button"
                           onClick={() => erneut(file.id)}
-                          className="inline-flex min-h-touch items-center gap-1 text-primary hover:underline"
+                          className="inline-flex min-h-touch items-center gap-1 text-accent hover:underline"
                         >
                           <GlyphZuruecksetzen size={14} aria-hidden />
                           Erneut versuchen

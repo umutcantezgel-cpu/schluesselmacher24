@@ -1,8 +1,9 @@
 /* Gemeinsame Bausteine der Mailvorlagen. Reine Funktionen, relative Importe. */
 
+import { auftragswegVon, faelligZeilen, istPartnerAnfrage, terminortZeile } from '../../auftragsweg';
 import { formatCents, formatDate, formatDateTime, formatDuration } from '../../format';
-import { vorgangOrtText } from '../../terminort';
-import type { AreaKey, BusinessRecord, CompanyProfile, PaymentInfo, RecordKind } from '../../types';
+import { vorgangOrtText, werkstattAnschrift } from '../../terminort';
+import type { AreaKey, BusinessRecord, CompanyProfile, EinsendeEinstellungen, PaymentInfo, RecordKind } from '../../types';
 import type { Baustein } from '../html';
 
 /** Was jede Vorlage über die Umgebung wissen muss. */
@@ -11,6 +12,11 @@ export interface VorlagenKontext {
   site: string;
   /** Für den Fuß — nur echte Firmendaten erscheinen. */
   firma?: CompanyProfile;
+  /**
+   * Einsende-Varianten aus den Einstellungen (FA-SHOP-03). Fehlen sie, nennen die Mails keine Haftungsbeträge
+   * und die Varianten mit ihrem Standardnamen.
+   */
+  sendIn?: Pick<EinsendeEinstellungen, 'varianten'>;
 }
 
 export const ART_LABEL: Record<RecordKind, string> = {
@@ -38,6 +44,7 @@ export const ZAHLUNG_LABEL: Record<PaymentInfo['status'], string> = {
   bezahlt: 'bezahlt',
   fehlgeschlagen: 'nicht abgeschlossen',
   erstattet: 'erstattet',
+  'teilweise-erstattet': 'teilweise erstattet',
 };
 
 export const UMFANG_LABEL: Record<PaymentInfo['scope'], string> = {
@@ -72,6 +79,26 @@ export function terminZeilen(vorgang: BusinessRecord, firma?: CompanyProfile): A
     ['Dauer', formatDuration(termin.durationMinutes)],
     ['Ort', vorgangOrtText(vorgang, firma) ?? ''],
   ];
+}
+
+/**
+ * Terminort vor der Zahlung (FA-KERN-03): „Ihr Termin: in unserer Werkstatt in Wetzlar“ oder der
+ * vermittelte Partnertermin, dazu Gesamtpreis oder Preisrahmen und im Direktweg der Rest beim Termin.
+ * Nur bei Autoschlüssel-Terminen und Partner-Anfragen, sonst `null`.
+ */
+export function terminortAngaben(
+  vorgang: BusinessRecord,
+  firma?: CompanyProfile,
+): { zeile: string; felder: Array<[string, string]> } | null {
+  if (vorgang.kind !== 'termin' && !istPartnerAnfrage(vorgang)) return null;
+  const weg = auftragswegVon(vorgang) ?? 'partner';
+  const zeile = `${terminortZeile(weg, werkstattAnschrift(firma)?.city, vorgang.appointment?.location)}.`;
+  if (!vorgang.quote) return { zeile, felder: [] };
+  // „Jetzt fällig“ steht schon in den Zahlungszeilen (Anzahlung oder Gesamtbetrag).
+  const felder = faelligZeilen(weg, vorgang.quote)
+    .filter((z) => !z.label.startsWith('Jetzt fällig'))
+    .map((z): [string, string] => [z.label, z.value]);
+  return { zeile, felder };
 }
 
 export function zahlungsZeilen(vorgang: BusinessRecord): Array<[string, string]> {

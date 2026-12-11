@@ -1,0 +1,424 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-12",
+  "titel": "Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte, Einstellungen, Benutzer, Auszahlungsfreigabe (zwei Rollen, FA-22-00, FA-27-13)",
+  "zeit": "2026-11-29T01:22:07.866Z",
+  "server": "http://localhost:3000",
+  "stand": "Befund",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "Befund",
+      "dauer_ms": 58673
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-12-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-12",
+      "titel": "Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte, Einstellungen, Benutzer, Auszahlungsfreigabe (zwei Rollen, FA-22-00, FA-27-13)",
+      "geraet": "desktop",
+      "stand": "Befund",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1664
+        },
+        {
+          "nr": 2,
+          "name": "Inhaber: Produkte öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 1066
+        },
+        {
+          "nr": 3,
+          "name": "Inhaber: Kategorien öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 13 Einträge",
+          "dauer_ms": 1066
+        },
+        {
+          "nr": 4,
+          "name": "Inhaber: Bestellungen und Vorgänge öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 62 Einträge",
+          "dauer_ms": 1244
+        },
+        {
+          "nr": 5,
+          "name": "Inhaber: Partnerbetriebe öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 957
+        },
+        {
+          "nr": 6,
+          "name": "Inhaber: Inhalte (Seiten) öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 39 Einträge",
+          "dauer_ms": 894
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Mitarbeiter)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1693
+        },
+        {
+          "nr": 8,
+          "name": "Mitarbeiter: Produkte öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 1030
+        },
+        {
+          "nr": 9,
+          "name": "Mitarbeiter: Kategorien öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 13 Einträge",
+          "dauer_ms": 1062
+        },
+        {
+          "nr": 10,
+          "name": "Mitarbeiter: Bestellungen und Vorgänge öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 62 Einträge",
+          "dauer_ms": 1133
+        },
+        {
+          "nr": 11,
+          "name": "Mitarbeiter: Partnerbetriebe öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 1 Einträge",
+          "dauer_ms": 903
+        },
+        {
+          "nr": 12,
+          "name": "Mitarbeiter: Inhalte (Seiten) öffnen",
+          "erwartung": "Liste lädt",
+          "ergebnis": "ok",
+          "detail": "REST 200, 39 Einträge",
+          "dauer_ms": 852
+        },
+        {
+          "nr": 13,
+          "name": "Kategorie ändern und zurücksetzen (Inhaber, Browser)",
+          "erwartung": "Name gespeichert, beim Kunden sichtbar, danach wieder hergestellt",
+          "ergebnis": "ok",
+          "detail": "„Türgarnituren (Prüfung)“ (auf der Kategorieseite sichtbar) → „Türgarnituren“",
+          "dauer_ms": 2882
+        },
+        {
+          "nr": 14,
+          "name": "Mitarbeiter: Artikel endgültig löschen gesperrt",
+          "erwartung": "HTTP 403 (nur Inhaber)",
+          "ergebnis": "ok",
+          "detail": "HTTP 403",
+          "dauer_ms": 13
+        },
+        {
+          "nr": 15,
+          "name": "Mitarbeiter: Artikel in den Papierkorb legen erlaubt",
+          "erwartung": "HTTP 200",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 43
+        },
+        {
+          "nr": 16,
+          "name": "Inhaber: Artikel endgültig löschen erlaubt",
+          "erwartung": "HTTP 200",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 40
+        },
+        {
+          "nr": 17,
+          "name": "Mitarbeiter: Zylindersysteme speichern gesperrt, Inhaber erlaubt",
+          "erwartung": "Mitarbeiter 403, Inhaber 200",
+          "ergebnis": "ok",
+          "detail": "Mitarbeiter 403, Inhaber 200",
+          "dauer_ms": 59
+        },
+        {
+          "nr": 18,
+          "name": "Mitarbeiter: Benutzer anlegen gesperrt",
+          "erwartung": "HTTP 403",
+          "ergebnis": "ok",
+          "detail": "HTTP 403",
+          "dauer_ms": 11
+        },
+        {
+          "nr": 19,
+          "name": "Pflegeprobe: Rechte des Mitarbeiterzugangs je Pflegeaufgabe (dokumentiert)",
+          "erwartung": "Ergebnis je Aufgabe festgehalten",
+          "ergebnis": "ok",
+          "detail": "Artikel als Entwurf anlegen: 201; Kategorie ändern: 200; Inhaltsseite ändern: 200; Ortsseite pflegen (Einsatzgebiet): 200; Partnerbetrieb prüfen (Notiz): 200; Einstellungen ändern: 403",
+          "dauer_ms": 381
+        },
+        {
+          "nr": 20,
+          "name": "Kunde: Knopf „Nachricht an den Kunden“ am Vorgang",
+          "erwartung": "Bedienelement vorhanden (Mitarbeiter)",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0008",
+          "dauer_ms": 1579
+        },
+        {
+          "nr": 21,
+          "name": "Storno einer Bestellung (Mitarbeiter, Browser)",
+          "erwartung": "Status „Storniert“ gespeichert, Erstattungsentscheidung vermerkt",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0008: storniert; Erfolgreich aktualisiert.",
+          "dauer_ms": 3323
+        },
+        {
+          "nr": 22,
+          "name": "Vermittlung und Auszahlung: Reiter am Vorgang für beide Rollen sichtbar",
+          "erwartung": "Reiter „Vermittlung“",
+          "ergebnis": "ok",
+          "detail": "Inhaber: ja, Mitarbeiter: ja",
+          "dauer_ms": 3123
+        },
+        {
+          "nr": 23,
+          "name": "Mitarbeiter: Einstellungen im Browser nur lesen (Reiter Termine)",
+          "erwartung": "Felder schreibgeschützt, kein Knopf „Speichern“",
+          "ergebnis": "ok",
+          "detail": "Feld „Bezeichnung“ des Eigenbereichs schreibgeschützt; Knöpfe „Speichern“: 0; bedienbare Felder: keine",
+          "dauer_ms": 2246
+        },
+        {
+          "nr": 24,
+          "name": "Inhaber: Einstellung im Browser ändern, speichern und zurücksetzen (Termine › Regionaler Eigenbereich › Bezeichnung)",
+          "erwartung": "Speichern erfolgreich, neuer Wert gespeichert; danach Startwert gespeichert und alle Einstellungen wie vor dem Schritt",
+          "ergebnis": "ok",
+          "detail": "„Wetzlar und Umgebung (Prüfung)“ (Erfolgreich aktualisiert.; im Quelltext von /autoschluessel/anfrage enthalten) → „Wetzlar und Umgebung“ (Erfolgreich aktualisiert.); alle Einstellungen wie vorher: ja",
+          "dauer_ms": 6938
+        },
+        {
+          "nr": 25,
+          "name": "Mitarbeiter: Benutzer im Browser nicht anlegbar",
+          "erwartung": "kein Knopf „Neu erstellen“ in der Liste; die Anlegemaske zeigt keine Eingabefelder, sondern einen Hinweis",
+          "ergebnis": "ok",
+          "detail": "Knöpfe „Neu erstellen“: 0; Eingabefelder der Maske: 0; Hinweis: „Nicht autorisiert - du musst angemeldet sein, um diese Anfrage zu stellen. Du hast keine Berechtigung, auf diese Seite zuzugreifen.“",
+          "dauer_ms": 2625
+        },
+        {
+          "nr": 26,
+          "name": "Inhaber: Benutzer im Browser anlegen (Rolle Mitarbeiter) und danach endgültig löschen",
+          "erwartung": "Knopf „Neu erstellen“ vorhanden; Speichern erfolgreich, Zugang mit Rolle Mitarbeiter gespeichert; Löschen erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Benutzer erfolgreich erstellt.; Rolle vorbelegt „Rollen * Mitarbeiter“, gespeichert [\"mitarbeiter\"]; Prüfzugang gelöscht (200)",
+          "dauer_ms": 1991
+        },
+        {
+          "nr": 27,
+          "name": "Vorbereitung: Prüfbestellung mit Partnerbetrieb bis „ausgeführt“ (Sitzung des Inhabers, dieselben Prüfregeln wie im Admin)",
+          "erwartung": "jeder Wechsel gespeichert: bezahlt, neu, geprüft, an Partner vermittelt, angenommen, Termin bestätigt, ausgeführt; Auszahlungsstand „offen“",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0001: Stand „erledigt“, Auszahlungsstand „offen“; Partner „Prüfschlüsseldienst desktop (erfunden)“, Auftragsart schluessel-nachmachen; Gesamtbetrag 21,95 €, Plattformanteil 5,00 €, Partnerbetrag 16,95 €",
+          "dauer_ms": 673
+        },
+        {
+          "nr": 28,
+          "name": "Mitarbeiter: Partnerauszahlung freigeben (Reiter Vermittlung, Browser)",
+          "erwartung": "gesperrt: Stand „zur Auszahlung freigegeben“ nicht wählbar oder Speichern abgelehnt mit verständlicher Meldung; Stand bleibt „ausgeführt“",
+          "ergebnis": "Befund",
+          "detail": "SM24-B-2026-0001: Meldung „Erfolgreich aktualisiert.“; danach Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Mitarbeiter (erfunden)“",
+          "dauer_ms": 3951
+        },
+        {
+          "nr": 29,
+          "name": "Inhaber: Partnerauszahlung freigeben (Reiter Vermittlung, Browser)",
+          "erwartung": "Speichern erfolgreich; Stand „zur Auszahlung freigegeben“, Auszahlungsstand „freigegeben“, „Freigegeben von“ nennt den Inhaberzugang, Notiz am Vorgang",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0002 (neu vorbereitet, weil der erste Vorgang schon freigegeben ist): Erfolgreich aktualisiert.; Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Inhaber (erfunden)“ am 2026-11-29T01:21:56.778Z; Notiz vorhanden",
+          "dauer_ms": 4705
+        },
+        {
+          "nr": 30,
+          "name": "Mitarbeiter: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser)",
+          "erwartung": "gesperrt: Stand „ausgezahlt“ nicht wählbar oder Speichern abgelehnt mit verständlicher Meldung; Stand bleibt „zur Auszahlung freigegeben“",
+          "ergebnis": "Befund",
+          "detail": "SM24-B-2026-0002: Meldung „Erfolgreich aktualisiert.“; danach Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T01:22:01.504Z",
+          "dauer_ms": 4733
+        },
+        {
+          "nr": 31,
+          "name": "Inhaber: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser)",
+          "erwartung": "Speichern erfolgreich; Stand „ausgezahlt“ mit Datum, Weg „Überweisung“, Beleg; Notiz mit Partnerbetrag und Inhaberzugang (die Seite bewegt kein Geld)",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0001: Erfolgreich aktualisiert.; Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T01:22:06.269Z, Weg ueberweisung, Beleg „PRÜF-BELEG Inhaber (erfunden)“; Notiz: „Partnerbetrag 16,95 € ausgezahlt am 29.11.2026, 02:22, per Überweisung, Beleg „PRÜF-BELEG Inhaber (erfunden)“ (Prüfzugang Inhaber (erfunden)). Auszahlungsstand:“",
+          "dauer_ms": 4758
+        }
+      ],
+      "befunde": [
+        "28. Mitarbeiter: Partnerauszahlung freigeben (Reiter Vermittlung, Browser): SM24-B-2026-0001: Meldung „Erfolgreich aktualisiert.“; danach Stand „auszahlung-freigegeben“, Auszahlungsstand „freigegeben“, freigegeben von „Prüfzugang Mitarbeiter (erfunden)“",
+        "30. Mitarbeiter: Auszahlung als „ausgezahlt“ vermerken (Weg Überweisung, Beleg, Browser): SM24-B-2026-0002: Meldung „Erfolgreich aktualisiert.“; danach Stand „ausgezahlt“, Auszahlungsstand „ausgezahlt“, ausgezahlt am 2026-11-29T01:22:01.504Z"
+      ],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0001",
+          "id": 52,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "Vermittlung bis „ausgeführt“ für die Auszahlungsprobe"
+        },
+        {
+          "nummer": "SM24-B-2026-0002",
+          "id": 53,
+          "art": "bestellung",
+          "bereich": "schluessel-nach-code",
+          "status": "Vermittlung bis „ausgeführt“ für die Auszahlungsprobe"
+        }
+      ],
+      "hinweise": [
+        "Anlegemaske für den Mitarbeiterzugang: Payload zeigt seinen Standardtext „Nicht autorisiert - du musst angemeldet sein, um diese Anfrage zu stellen. Du hast keine Berechtigung, auf diese Seite zuzugreifen.“, obwohl der Zugang angemeldet ist (Du-Form, keine Begründung). Kein Befund: Der Knopf fehlt, die Maske hat keine Felder.",
+        "Auszahlungsprobe an 2 Prüfbestellung(en) dieses Laufs (Partnerbetrieb „Prüfschlüsseldienst desktop (erfunden)“). Mitarbeiterzugang: „Prüfzugang Mitarbeiter (erfunden)“, Inhaberzugang: „Prüfzugang Inhaber (erfunden)“. Auszahlung nur als Stand im Admin: aktiver Weg „Überweisung von Hand“, kein Zahlungsdienst (G5)."
+      ],
+      "rechte": [
+        [
+          "Artikel endgültig löschen",
+          "Mitarbeiter",
+          403
+        ],
+        [
+          "Artikel in den Papierkorb",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Artikel endgültig löschen",
+          "Inhaber",
+          200
+        ],
+        [
+          "Zylindersysteme speichern",
+          "Mitarbeiter",
+          403
+        ],
+        [
+          "Zylindersysteme speichern",
+          "Inhaber",
+          200
+        ],
+        [
+          "Benutzer anlegen",
+          "Mitarbeiter",
+          403
+        ],
+        [
+          "Einstellungen ändern",
+          "Mitarbeiter",
+          "schreibgeschützt, kein „Speichern“ (Browser)"
+        ],
+        [
+          "Einstellungen ändern",
+          "Inhaber",
+          "erlaubt (Browser, danach zurückgesetzt)"
+        ],
+        [
+          "Benutzer anlegen",
+          "Mitarbeiter",
+          "kein „Neu erstellen“, Maske gesperrt (Browser)"
+        ],
+        [
+          "Benutzer anlegen",
+          "Inhaber",
+          "erlaubt (Browser)"
+        ],
+        [
+          "Benutzer löschen",
+          "Inhaber",
+          "gelöscht (200)"
+        ],
+        [
+          "Auszahlung freigeben",
+          "Mitarbeiter",
+          "erlaubt (Browser, freigegeben von „Prüfzugang Mitarbeiter (erfunden)“)"
+        ],
+        [
+          "Auszahlung freigeben",
+          "Inhaber",
+          "erlaubt (Browser)"
+        ],
+        [
+          "Auszahlung als „ausgezahlt“ vermerken",
+          "Mitarbeiter",
+          "erlaubt (Browser)"
+        ],
+        [
+          "Auszahlung als „ausgezahlt“ vermerken",
+          "Inhaber",
+          "erlaubt (Browser)"
+        ]
+      ],
+      "pflegeprobe": [
+        [
+          "Artikel als Entwurf anlegen",
+          "Mitarbeiter",
+          201
+        ],
+        [
+          "Kategorie ändern",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Inhaltsseite ändern",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Ortsseite pflegen (Einsatzgebiet)",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Partnerbetrieb prüfen (Notiz)",
+          "Mitarbeiter",
+          200
+        ],
+        [
+          "Einstellungen ändern",
+          "Mitarbeiter",
+          403
+        ]
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-01-admin-inhaber-liste.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-02-admin-team-liste.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-03-admin-storno.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-04-admin-einstellungen-mitarbeiter.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-05-admin-einstellungen-inhaber.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-06-admin-benutzer-mitarbeiter.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-07-admin-benutzer-angelegt.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-08-admin-auszahlung-mitarbeiter-freigabe.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-09-admin-auszahlung-inhaber-freigabe.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-10-admin-auszahlung-mitarbeiter-ausgezahlt.jpg",
+        "bilder/arbeit/FA-QA-01/P-12/P-12-desktop-11-admin-auszahlung-inhaber-ausgezahlt.jpg"
+      ],
+      "dauer_ms": 58673,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    }
+  ]
+}

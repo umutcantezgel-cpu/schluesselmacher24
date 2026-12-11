@@ -104,6 +104,7 @@ describe('abhebenSchluesselbilder', () => {
 describe('FraesbahnBewegung', () => {
   it('wartet auf dem Server, bis die Grafik sichtbar ist', () => {
     const html = renderToStaticMarkup(<FraesbahnBewegung className="grafik">Inhalt</FraesbahnBewegung>);
-    expect(html).toBe('<div data-motion="wait" class="grafik">Inhalt</div>');
+    // Motion-Paket M3: „relative“ verankert die Frässpäne-Zeichenfläche; auf dem Server entsteht keine.
+    expect(html).toBe('<div data-motion="B-01" data-zustand="wait" class="relative grafik">Inhalt</div>');
   });
 });

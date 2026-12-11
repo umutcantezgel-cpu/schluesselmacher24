@@ -17,7 +17,8 @@ describe('CodeFundstelleInteraktiv', () => {
 
   it('setzt die Zeichenfläche ohne Kartenrahmen auf den Bereichston', () => {
     const html = renderToStaticMarkup(<CodeFundstelleInteraktiv />);
-    expect(html).toContain(`class="${FLAECHE}"`);
+    // Motion-Paket M3: „relative overflow-hidden“ hält die Scannerlinie in der Fläche.
+    expect(html).toContain(`class="${FLAECHE} relative overflow-hidden"`);
     expect(html).not.toContain('border border-border bg-surface p-4');
   });
 });

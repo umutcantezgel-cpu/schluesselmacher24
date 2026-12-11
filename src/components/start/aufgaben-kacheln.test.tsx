@@ -1,0 +1,83 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import { AUFGABEN } from '@/lib/start/aufgaben';
+
+import { AufgabenKacheln } from './aufgaben-kacheln';
+
+describe('AufgabenKacheln', () => {
+  it('rendert eine Liste mit sechs Einträgen', () => {
+    const html = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} />);
+    expect(html).toMatch(/^<ul/);
+    expect(html.match(/<li/g)).toHaveLength(6);
+    expect(html.match(/<article/g)).toHaveLength(6);
+  });
+
+  it('verlinkt jede Kachel über den Titel als h2 mit Ziel', () => {
+    const html = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} />);
+    for (const aufgabe of AUFGABEN) {
+      expect(html).toContain(`<h2`);
+      expect(html).toContain(`href="${aufgabe.href}"`);
+      expect(html).toContain(aufgabe.titel);
+      expect(html).toContain(aufgabe.satz);
+    }
+    expect(html.match(/<h2/g)).toHaveLength(6);
+  });
+
+  it('macht die ganze Kachel klickbar und trägt Hover- und Fokusklassen', () => {
+    const html = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN.slice(0, 1)} />);
+    expect(html).toContain('after:absolute');
+    expect(html).toContain('after:inset-0');
+    expect(html).toContain('has-[:focus-visible]:ring-2');
+    expect(html).toContain('has-[:focus-visible]:ring-ring');
+    expect(html).toContain('zeiger:hover:border-accent');
+    expect(html).toContain('bg-surface');
+    expect(html).toContain('border-border');
+    expect(html).toContain('rounded-karte');
+    expect(html).toContain('shadow-karte');
+  });
+
+  it('hat die Rasterklassen mobil zwei, ab md drei und ab lg sechs Spalten', () => {
+    const html = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} />);
+    expect(html).toContain('grid-cols-2');
+    expect(html).toContain('md:grid-cols-3');
+    expect(html).toContain('lg:grid-cols-6');
+    expect(html).toContain('gap-3');
+    expect(html).toContain('lg:gap-6');
+  });
+
+  it('überlappt den Hero standardmäßig und ohne Überlappung ohne negative Margin', () => {
+    const mit = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} />);
+    expect(mit).toContain('-mt-14');
+    expect(mit).toContain('lg:-mt-28');
+    const ohne = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} ueberlappend={false} />);
+    expect(ohne).not.toContain('-mt-14');
+    expect(ohne).not.toContain('-mt-28');
+  });
+
+  it('zeigt den Kachelpfeil oben rechts in der Handlungsfarbe mit Bewegung', () => {
+    const html = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN.slice(0, 1)} />);
+    expect(html).toContain('top-[22px]');
+    expect(html).toContain('right-5');
+    expect(html).toContain('text-primary');
+    expect(html).toContain('bewegt:zeiger:group-hover:translate-x-1');
+    expect(html).toContain('duration-quick');
+    expect(html).toContain('ease-standard');
+  });
+
+  it('gibt das Bild als Bildrahmen mit 1:1, Einpassen und Anzeigebreiten aus', () => {
+    const html = renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN.slice(0, 1)} />);
+    expect(html).toContain('aspect-square');
+    expect(html).toContain('w-[88px]');
+    expect(html).toContain('lg:w-[112px]');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).not.toContain('KI-generiert');
+    expect(html).not.toMatch(/\d+ (Artikel|Produkte)/);
+  });
+
+  it('rendert eine leere Liste ohne Kacheln', () => {
+    const html = renderToStaticMarkup(<AufgabenKacheln kacheln={[]} />);
+    expect(html).toMatch(/^<ul/);
+    expect(html).not.toContain('<li');
+  });
+});

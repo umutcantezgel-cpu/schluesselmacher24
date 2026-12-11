@@ -6,6 +6,7 @@
    ========================================================================== */
 
 import { formatDateTime, formatTime } from '@/lib/format';
+import { PARTNER_NICHT_ZUSTANDE, istPartnerAnfrage } from '@/lib/auftragsweg';
 import { istFotoanfrage } from '@/lib/foto-freigabe';
 import type { BusinessRecord } from '@/lib/types';
 
@@ -45,47 +46,67 @@ export function zahlungsAnsicht(vorgang: BusinessRecord, umfeld: AnsichtsUmfeld)
   if (!zahlung) return null;
   const termin = vorgang.kind === 'termin';
   const foto = istFotoanfrage(vorgang);
+  // Partnerweg (FA-KERN-03): Termin mit Gesamtbetrag oder freigegebene Partner-Anfrage.
+  const partnerAnfrage = istPartnerAnfrage(vorgang);
+  const gesamtTermin = termin && zahlung.scope === 'gesamt';
   // „Nicht möglich“ beendet den Vorgang wie eine Stornierung: keine offene Zahlung mehr anzeigen.
-  if (vorgang.status === 'nicht-moeglich' && zahlung.status !== 'bezahlt' && zahlung.status !== 'erstattet') return null;
+  if (vorgang.status === 'nicht-moeglich' && zahlung.status !== 'bezahlt' && zahlung.status !== 'erstattet' && zahlung.status !== 'teilweise-erstattet') return null;
   const storniert = vorgang.status === 'storniert';
 
   if (zahlung.status === 'bezahlt') {
     if (!umfeld.rueckkehr) return null;
-    const text = termin
-      ? 'Ihre Anzahlung ist eingegangen.'
-      : foto
+    const text = gesamtTermin || partnerAnfrage
+      ? 'Ihre Zahlung ist eingegangen. Damit ist Ihr Auftrag verbindlich.'
+      : termin
+        ? 'Ihre Anzahlung ist eingegangen.'
+        : foto
         ? 'Ihre Zahlung ist eingegangen. Damit ist Ihr Auftrag erteilt.'
         : 'Ihre Zahlung ist eingegangen.';
     return { ton: 'success', titel: 'Vielen Dank', text };
   }
-  if (zahlung.status === 'erstattet') return null;
+  // Erstattet, ganz oder teilweise (FA-KERN-04): Den Stand nennt die Vorgangsseite in einem eigenen Satz.
+  if (zahlung.status === 'erstattet' || zahlung.status === 'teilweise-erstattet') return null;
 
   if (!umfeld.online) {
     if (zahlung.status !== 'offen') return null;
     return {
       ton: 'info',
       titel: 'Zahlung noch offen',
-      text: 'Ihr Vorgang ist gespeichert. Wir melden uns mit den Zahlungsinformationen zu dieser Vorgangsnummer.',
+      text: 'Ihre Angaben sind gespeichert. Sie müssen jetzt nichts tun. Wir melden uns bei Ihnen mit den Angaben zur Zahlung.',
     };
   }
 
   // Fotoanfrage: Bezahlt wird nur, solange sie freigegeben ist (nicht bei Rückfrage oder Absage).
-  if (foto && !storniert && vorgang.status !== 'freigegeben') {
+  if ((foto || partnerAnfrage) && !storniert && vorgang.status !== 'freigegeben') {
     return zahlung.status === 'offen'
       ? { ton: 'info', titel: 'Zahlung derzeit nicht möglich', text: 'Wir prüfen Ihre Anfrage noch einmal und melden uns bei Ihnen.' }
       : null;
   }
 
   if (storniert) {
+    // Partnerweg (FA-KERN-03): Gesamtbetrag statt Anzahlung, kein reserviertes Zeitfenster.
+    if (gesamtTermin) {
+      return { ton: 'danger', titel: 'Auftrag storniert', text: 'Dieser Auftrag ist storniert. Gern können Sie ihn neu buchen.', neuBuchen: true };
+    }
     return termin
       ? { ton: 'danger', titel: 'Termin nicht mehr reserviert', text: 'Dieser Termin ist storniert. Gern können Sie einen neuen Termin buchen.', neuBuchen: true }
-      : { ton: 'danger', titel: 'Vorgang storniert', text: 'Dieser Vorgang ist storniert. Eine Zahlung ist nicht mehr nötig.' };
+      : { ton: 'danger', titel: 'Storniert', text: 'Eine Zahlung ist nicht mehr nötig. Sie müssen nichts mehr tun.' };
   }
 
   if (zahlung.status === 'fehlgeschlagen') {
+    // Ein Termin, den das Team schon bearbeitet, bleibt bestehen (Übergang ohne Storno): kein Aufruf zum
+    // Neubuchen, sondern derselbe Satz wie in der Mail (E6-OPUS-04).
+    if (gesamtTermin) {
+      return vorgang.status !== 'neu'
+        ? { ton: 'warning', titel: 'Zahlung nicht eingegangen', text: 'Ihre Zahlung ist nicht eingegangen. Wir melden uns bei Ihnen zum weiteren Vorgehen.' }
+        : { ton: 'danger', titel: 'Zahlung nicht eingegangen', text: PARTNER_NICHT_ZUSTANDE, neuBuchen: true };
+    }
+    if (termin && vorgang.status !== 'neu') {
+      return { ton: 'warning', titel: 'Anzahlung nicht eingegangen', text: 'Die Anzahlung ist nicht eingegangen. Wir melden uns bei Ihnen zum weiteren Vorgehen.' };
+    }
     return termin
       ? { ton: 'danger', titel: 'Anzahlung nicht abgeschlossen', text: 'Die Anzahlung ist nicht eingegangen. Bitte buchen Sie den Termin neu.', neuBuchen: true }
-      : { ton: 'danger', titel: 'Zahlung nicht abgeschlossen', text: 'Die Zahlung wurde nicht abgeschlossen. Sie können sie erneut starten.', knopf: 'erneut' };
+      : { ton: 'danger', titel: 'Zahlung nicht abgeschlossen', text: 'Die Zahlung ist nicht abgeschlossen. Sie können es mit dem Knopf unten noch einmal versuchen.', knopf: 'erneut' };
   }
 
   // Zahlung offen.
@@ -94,13 +115,21 @@ export function zahlungsAnsicht(vorgang: BusinessRecord, umfeld: AnsichtsUmfeld)
       ton: 'info',
       titel: 'Zahlung wird bestätigt',
       text:
-        'Sie kommen von der Zahlungsseite zurück. Die Bestätigung kann einige Augenblicke dauern — bei Lastschrift '
-        + 'auch einige Tage. Laden Sie die Seite später neu; wir informieren Sie zusätzlich per E-Mail.',
+        'Sie kommen von der Zahlungsseite zurück. Die Bestätigung kann einige Augenblicke dauern, bei Lastschrift '
+        + 'auch einige Tage. Laden Sie die Seite später neu. Wir schreiben Ihnen außerdem eine E-Mail.',
     };
   }
 
   if (termin) {
+    // Ein Termin, den das Team schon bearbeitet, wird nicht neu gebucht (E6-OPUS-04, wie bei „fehlgeschlagen“).
+    if (vorgang.status !== 'neu') {
+      if (gesamtTermin) {
+        return { ton: 'info', titel: 'Zahlung offen', text: 'Ihr Auftrag wird bereits bearbeitet. Zur Zahlung melden wir uns bei Ihnen.' };
+      }
+      return { ton: 'info', titel: 'Anzahlung offen', text: 'Ihr Termin wird bereits bearbeitet. Zur Anzahlung melden wir uns bei Ihnen.' };
+    }
     if (!terminNochBezahlbar(vorgang, umfeld.jetzt)) {
+      if (gesamtTermin) return { ton: 'danger', titel: 'Zahlung nicht eingegangen', text: PARTNER_NICHT_ZUSTANDE, neuBuchen: true };
       return {
         ton: 'danger',
         titel: 'Reservierung abgelaufen',
@@ -109,6 +138,14 @@ export function zahlungsAnsicht(vorgang: BusinessRecord, umfeld: AnsichtsUmfeld)
       };
     }
     const bis = zahlung.expiresAt ? ` bis ${formatTime(zahlung.expiresAt)} Uhr` : '';
+    if (gesamtTermin) {
+      return {
+        ton: umfeld.abbruch ? 'warning' : 'info',
+        titel: umfeld.abbruch ? 'Zahlung abgebrochen' : 'Gesamtbetrag noch offen',
+        text: `Ihr Auftrag ist${bis} vorgemerkt. Verbindlich wird er erst mit Ihrer Zahlung des Gesamtbetrags.`,
+        knopf: 'jetzt',
+      };
+    }
     return {
       ton: umfeld.abbruch ? 'warning' : 'info',
       titel: umfeld.abbruch ? 'Zahlung abgebrochen' : 'Anzahlung noch offen',
@@ -124,26 +161,34 @@ export function zahlungsAnsicht(vorgang: BusinessRecord, umfeld: AnsichtsUmfeld)
     return { ton: 'warning', titel: 'Zahlung abgebrochen', text: `${gespeichert} Sie können die Zahlung jederzeit fortsetzen.`, knopf: 'jetzt' };
   }
   if (abgelaufen) {
-    return { ton: 'warning', titel: 'Zahlungslink abgelaufen', text: `${gespeichert} Starten Sie die Zahlung bitte erneut.`, knopf: 'erneut' };
+    return { ton: 'warning', titel: 'Zahlungslink abgelaufen', text: `${gespeichert} Bitte starten Sie die Zahlung noch einmal.`, knopf: 'erneut' };
+  }
+  if (!zahlung.checkoutSessionId && partnerAnfrage) {
+    return {
+      ton: 'info',
+      titel: 'Freigegeben, Zahlung offen',
+      text: 'Wir können Ihren Auftrag über einen Partnerbetrieb ausführen. Verbindlich wird er mit Ihrer Zahlung des Gesamtbetrags.',
+      knopf: 'jetzt',
+    };
   }
   if (!zahlung.checkoutSessionId) {
     return foto
       ? {
           ton: 'info',
-          titel: 'Freigegeben – Zahlung offen',
+          titel: 'Freigegeben, Zahlung offen',
           text:
-            'Wir können Ihren Schlüssel anfertigen. Mit der Zahlung erteilen Sie den Auftrag; erst danach fertigen wir.',
+            'Wir können Ihren Schlüssel anfertigen. Mit der Zahlung erteilen Sie den Auftrag. Erst danach fertigen wir.',
           knopf: 'jetzt',
         }
-      : { ton: 'warning', titel: 'Zahlung noch offen', text: 'Die Online-Zahlung wurde noch nicht gestartet.', knopf: 'jetzt' };
+      : { ton: 'warning', titel: 'Zahlung noch offen', text: 'Sie haben noch nicht bezahlt. Bitte starten Sie die Zahlung mit dem Knopf unten.', knopf: 'jetzt' };
   }
   const bis = zahlung.expiresAt ? ` Der Zahlungslink gilt bis ${formatDateTime(zahlung.expiresAt)} Uhr.` : '';
   return {
     ton: 'info',
     titel: 'Zahlung noch offen',
     text: foto
-      ? `Mit der Zahlung erteilen Sie den Auftrag; gefertigt wird erst nach Zahlungseingang.${bis}`
-      : `Gefertigt wird erst nach Zahlungseingang.${bis}`,
+      ? `Mit der Zahlung erteilen Sie den Auftrag. Wir fertigen erst, wenn Ihre Zahlung da ist.${bis}`
+      : `Wir fertigen erst, wenn Ihre Zahlung da ist.${bis}`,
     knopf: 'jetzt',
   };
 }

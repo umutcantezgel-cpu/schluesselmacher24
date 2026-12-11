@@ -1,0 +1,303 @@
+{
+ "befunde": [
+  {
+   "pruefer": "prompts",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-H1.txt",
+   "feld": "light_behaviour (2. Satz, neu in Fassung 2) gegen extra_safeguards und composition",
+   "schwere": "hoch",
+   "problem": "Die neue Lichtquelle liegt laut Prompt außerhalb des rechten Bildrands und beleuchtet von dort aus Richtung links. Der Pfeiler und das Auto liegen in der rechten Bildhälfte, nichts in der linken Zone blockiert diese Strahlen danach. Die linke Zone wird dadurch beleuchtet, obwohl der unveränderte Satz des gleichen Feldes und extra_safeguards das ausschließen. Zusätzlich widerspricht die Quellenangabe \"all light sources and highlights stay inside the subject group on the right\", weil die Quelle außerhalb des Rahmens liegt.",
+   "beleg": "light_behaviour (neu): \"The single warm light comes from outside the right edge of the frame, low, at about the height of the pillar top, and its source is never visible; it grazes the top of the pillar and the two keys and reaches the rear wheel, while the window line, the roof and the rear end of the car stay in deep shadow.\" | unverändert in light_behaviour: \"no light or highlight reaches the empty area reserved for text\" | unverändert in extra_safeguards: \"no light cone may fall into this zone; all light sources and highlights stay inside the subject group on the right.\" | composition: \"the left 55 to 60 percent is an empty, very dark blue-anthracite surface\"",
+   "vorschlag": "Quelle so beschreiben, dass ihr Licht auf dem Motiv endet (z. B. von rechts oben hinter dem Pfeiler, Strahlen gehen nicht über die Pfeileroberkante nach links hinaus), oder den neuen Satz streichen und den Fassung-1-Satz wieder einsetzen. Prüfspalte \"linke 55–60 % leer und dunkel\" bleibt dann gedeckt."
+  },
+  {
+   "pruefer": "prompts",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-H1-mobil.txt",
+   "feld": "light_behaviour (2. Satz, neu in Fassung 2) gegen critical_details und extra_safeguards",
+   "schwere": "mittel",
+   "problem": "Ein Streiflicht auf die Pfeileroberkante ist nur möglich, wenn die Quelle oberhalb dieser Kante liegt. Eine horizontale Quelle genau auf Höhe der Oberkante beleuchtet die waagerechte Fläche gar nicht. Liegt die Quelle aber darüber, fallen die Strahlen nach links auf die Rückwand und in die obere 65 % der Bildhöhe, die laut extra_safeguards dunkel bleiben muss (\"no light cone may reach into this zone\"). Der Satz verlangt also Licht von oben und zugleich dunkle Rückwand über der Oberkante. Das ist physikalisch nicht gleichzeitig herzustellen; \"at about the height\" lässt die Lage offen.",
+   "beleg": "light_behaviour (neu): \"The single warm light comes from outside the right edge of the frame, low, at about the height of the pillar top, ... it grazes the top of the pillar and the two keys and reaches the rear wheel, while the back wall and the roof of the carport above stay dark and unlit.\" | extra_safeguards unverändert: \"no light cone may reach into this zone\"",
+   "vorschlag": "\"grazes the top of the pillar\" streichen und die Quelle seitlich unterhalb der Pfeileroberkante ansetzen; Streiflicht nur an den Seitenflächen des Pfeilers und an den Schlüsselkanten formulieren. So bleibt die obere Zone dunkel und die Zeile widerspruchsfrei."
+  },
+  {
+   "pruefer": "prompts",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-H4-mobil.txt",
+   "feld": "light_behaviour (2. Satz, neu in Fassung 2) gegen extra_safeguards",
+   "schwere": "mittel",
+   "problem": "Der neue Satz lässt das Gesicht des Lesers warm aufleuchten. Der unveränderte Satz in extra_safeguards verlangt aber, dass die Gesichter des Lesers dunkel bleiben. Gemini bekommt zwei widersprüchliche Vorgaben. Die Prüfspalte für diese Zeile prüft nur \"Leser ohne Bildschirm, Text oder Logo\" und nicht die Beleuchtung des Lesergesichts, sodass der Widerspruch im Lauf nicht auffällt.",
+   "beleg": "light_behaviour (neu): \"a tiny warm point that faintly lights just the face of the reader around it\" | extra_safeguards unverändert: \"Reader faces, keypads and displays stay blank and dark\"",
+   "vorschlag": "\"faintly lights just the face of the reader around it\" streichen; den Satz auf \"the status light itself is the only warm point; the glass door and the facade receive only cool blue-hour light\" begrenzen. Das Gesicht des Lesers bleibt dunkel, die Statusleuchte bleibt der einzige warme Punkt."
+  },
+  {
+   "pruefer": "prompts",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/L08a.txt",
+   "feld": "photography (neu: 85 mm, f/11, ca. 1 m) gegen camera und authenticity",
+   "schwere": "mittel",
+   "problem": "Die Blende f/11 bei 1 m ergibt ca. 91 mm Schärfentiefe und einen Unschärfekreis von ca. 0,24 mm für einen Hintergrund bei 1,5 m (Fassung 1: f/5.6 bei 50 cm mit ca. 1,55 mm). Der Hintergrund wird damit kaum weich, obwohl das unveränderte Feld camera \"shallow depth of field, background softly blurred\" verlangt und authenticity einen \"smooth, gradual focus falloff\" vorschreibt. Derselbe Absatz verspricht außerdem, dass Werkbank und Raum \"gradually out of focus\" fallen. Beides kann mit f/11 nicht zugleich gelten.",
+   "beleg": "photography (neu): \"Close-up photograph: full-frame camera, 85 mm lens at f/11, ISO 200, about 1 m from the keys\" | photography unverändert: \"the workbench and the room behind them fall gradually out of focus\" | camera unverändert: \"50 to 85 mm lens, shallow depth of field, background softly blurred\"",
+   "vorschlag": "Blende und Abstand so wählen, dass der Hintergrund merklich unscharf bleibt, z. B. f/5.6 bei etwa 70 cm: dann ca. 2,3 cm Schärfentiefe (beide Klingen liegen in einer Ebene und bleiben scharf) und ca. 1,1 mm Unschärfekreis bei 1,5 m Hintergrund. Alternativ die unveränderten Wörter \"shallow depth of field\" und \"softly blurred\" nicht stehen lassen, was aber eine Änderung an einem Feld wäre, das nicht zur Änderungsliste gehört."
+  },
+  {
+   "pruefer": "prompts",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/L52a.txt",
+   "feld": "photography (neu: 85 mm, f/11, ca. 1 m) gegen camera und Prüfung der Hintergrundunschärfe",
+   "schwere": "mittel",
+   "problem": "Gleicher Widerspruch wie bei L08a: f/11 bei 1 m liefert ca. 91 mm Schärfentiefe und kaum Hintergrundunschärfe. Das unveränderte Feld camera verlangt aber \"shallow depth of field, background softly blurred\", und der Satz zur Hintergrundunschärfe bleibt bestehen.",
+   "beleg": "photography (neu): \"Close-up photograph: full-frame camera, 85 mm lens at f/11, ISO 200, about 1 m from the keys, seen from above at about forty degrees as described.\" | camera unverändert: \"50 to 85 mm lens, shallow depth of field, background softly blurred\" | photography unverändert: \"the workbench edge and the plant behind fall gradually out of focus.\"",
+   "vorschlag": "Wie bei L08a: Blende f/5.6 bei etwa 70 cm wählen, damit Schlüssel in einer Ebene scharf bleiben und der Hintergrund weich wird."
+  },
+  {
+   "pruefer": "prompts",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/R10a.txt",
+   "feld": "photography (neu: 45 Grad von hinten oben) gegen scene und must_show",
+   "schwere": "niedrig",
+   "problem": "Der neue Wortlaut \"looking down at about 45 degrees\" widerspricht dem unveränderten \"slightly behind and above\" in scene und must_show. Die Geometrie selbst geht auf: Bei 45 Grad und ca. 10 cm Handyabstand liegt der Schlüssel knapp unter der Handykante und wird nicht verdeckt, und bei f/8 und 70 cm reicht die Schärfentiefe von ca. 94 mm für Bildschirm und Schlüssel. Beanstandet wird nur der Widerspruch im Wortlaut.",
+   "beleg": "photography (neu): \"seen from behind and above it, looking down at about 45 degrees\" | scene unverändert: \"Seen from slightly behind and above the phone\" | must_show unverändert: \"seen from slightly behind and above the phone, with the screen and key centred in the frame\"",
+   "vorschlag": "In scene und must_show \"slightly\" durch \"at about 45 degrees\" ersetzen, oder in photography \"slightly\" beibehalten und den Winkel nicht beziffern. Die Physik muss dafür nicht geändert werden."
+  },
+  {
+   "pruefer": "trockenlauf",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md",
+   "feld": "Abschnitt 6, Zeile 1 (DE-H1, Format 16:9) und Zeile 9 (L05a, Format 4:3) gegen p/DE-H1.txt und p/L05a.txt",
+   "schwere": "hoch",
+   "problem": "Die Tabelle nennt für DE-H1 16:9 und für L05a 4:3. Die Prompts selbst verlangen aber DE-H1 mit \"aspect_ratio\": \"21:9\" (Satz: \"Wide panoramic landscape image, aspect ratio 21:9.\") und L05a mit \"aspect_ratio\": \"3:2\". Abschnitt 2 Schritt 3 sagt, das Format werde nur eingestellt, falls Gemini eine Auswahl anbietet; sonst bleibt das Format allein im Prompt. Dann setzt Gemini ein anderes Format als die Tabelle, und Prüfpunkt 4 (Format wie bestellt) lässt sich nicht erfüllen, ohne dass der Text eine Regel vorgibt. Zeile 1 ist eine Pflichtzeile, also kostet das einen Versuch oder ein falsches Format wird durchgelassen.",
+   "beleg": "Tabelle: \"| 1 | DE-H1 | 16:9 |\" und \"| 9 | L05a | 4:3 |\". Prompt DE-H1: \"output\": {\"aspect_ratio\": \"21:9\", ... \"sentence\": \"Wide panoramic landscape image, aspect ratio 21:9.\"}. Prompt L05a: \"output\" mit \"aspect_ratio\": \"3:2\". START-CHROME.md Schritt 3: \"Gibt es eine Auswahl für das Seitenverhältnis, stellst du das **Format** der Zeile ein.\"",
+   "vorschlag": "Tabelle und Prompt-Feld output angleichen, bevor Chrome losläuft (Generator runde4_paket.py, nicht von dieser Prüfung geändert). Zusätzlich im Startblatt festlegen, welche Quelle gilt, wenn Gemini keine Auswahl anbietet."
+  },
+  {
+   "pruefer": "trockenlauf",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md",
+   "feld": "Abschnitt 1, Absatz nach der Kontentabelle (Fehlrouting) und Abschnitt 0 Auftrag (Stoppbedingung)",
+   "schwere": "mittel",
+   "problem": "Bei einer falschen /u/-Nummer heißt es nur \"nutzt du dieses Konto nicht und notierst das\". Das ist weder ein Ruhezustand noch ein Protokollformat, und die Rotation sagt nicht, ob das Konto übersprungen wird. Die Stoppbedingung lautet \"Ruhen alle fünf\" bzw. \"alle fünf Konten ihr Limit erreicht haben\". Ein fehlgeroutetes Konto ruht aber nicht im Sinne der Regel, also ist unklar, ob die Schleife mit vier Konten weiterläuft oder hält. Ähnlich unklar ist die Rotation bei W-Zeilen: \"dann das nächste Konto\" lässt offen, ob K3 dabei seinen Platz in der Reihe verliert.",
+   "beleg": "\"Steht in der Adresse eines Konto-Tabs nach dem Laden nicht mehr dieselbe Nummer wie in der Tabelle (bei K3 etwa /u/9/), nutzt du dieses Konto nicht und notierst das.\" Und: \"Ruhen alle fünf, schreibst du die Übergabe (Abschnitt 5) und hältst an.\" Und Auftrag: \"bis die Liste fertig ist oder alle fünf Konten ihr Limit erreicht haben.\"",
+   "vorschlag": "Ein fehlgeroutetes Konto wie ein ruhendes Konto behandeln (bis zur Klärung nicht mehr verwenden), in die Stoppbedingung aufnehmen und ein Protokollformat festlegen, z. B. \"Konto · Fehlrouting · /u/-Nummer\"."
+  },
+  {
+   "pruefer": "trockenlauf",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md",
+   "feld": "Abschnitt 1, Satz zum Lite-Modell, und Abschnitt 2 Limits",
+   "schwere": "mittel",
+   "problem": "Das Modell wird nur \"vor dem ersten Bild in einem Konto\" geprüft. Jede Zeile läuft aber in einem neuen Chat. Unklar ist, ob die Prüfung je Chat oder nur einmal je Konto gilt. Wechselt ein Konto später auf Lite, greift die Regel nur, wenn die Anzeige im Limit-Absatz genannt wird. Dann können Bilder von Lite entstehen, ohne dass Chrome das bemerkt, und die Zeile gilt als bestanden.",
+   "beleg": "\"Vor dem ersten Bild in einem Konto liest du das angezeigte Modell. Steht dort „Lite“ oder „Flash-Lite“, ruht das Konto wie bei einer Limit-Meldung\" sowie \"Bei einer Limit-Meldung oder wenn die Anzeige auf „Lite“ wechselt, ruht das Konto\".",
+   "vorschlag": "Modellanzeige vor jedem Bild lesen (also je neuem Chat) und den Satz so fassen, dass ein Wechsel auf Lite auch mitten im Lauf gilt."
+  },
+  {
+   "pruefer": "trockenlauf",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md",
+   "feld": "Abschnitt 2, Schritt 6 (Korrektursatz und zweiter Versuch)",
+   "schwere": "mittel",
+   "problem": "Der Ausgang eines fehlgeschlagenen Korrekturversuchs ist nicht festgelegt. Es heißt \"einmal je Versuch\" und \"das neue Bild wie ein erstes prüfen\", aber nicht, ob ein Fehlschlag nach der Korrektur als erster Versuch zählt und ob derselben Zeile dann ein zweiter Korrektursatz zusteht. Ohne diese Regel kann eine Zeile unbegrenzt in derselben Kette laufen, oder sie wird zu früh zurückgestellt.",
+   "beleg": "\"**Genau ein Fehler aus Abschnitt 4,** ... den passenden Satz einmal im selben Chat senden und das neue Bild wie ein erstes prüfen.\" und \"**Sonst:** zweiter Versuch in einem neuen Chat im nächsten Konto. Fällt auch er durch, ist die Zeile zurückgestellt.\"",
+   "vorschlag": "Festlegen: Die Korrektur gehört zum ersten Versuch; fällt sie durch, folgt direkt der zweite Versuch im nächsten Konto, ohne weitere Korrektur."
+  },
+  {
+   "pruefer": "trockenlauf",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md",
+   "feld": "Abschnitt 2, Absatz Technischer Fehler / Ablehnung, und Abschnitt 5 Protokoll (Download-Größe)",
+   "schwere": "mittel",
+   "problem": "Zwei Regeln widersprechen sich: Rückfragen von Gemini werden nicht beantwortet, aber der Download verlangt eine Antwort auf Gemini's Größenfrage. Außerdem ist die Ablehnung ohne Konto beschrieben (\"einmal neu in einem neuen Chat\"), während der technische Fehler ausdrücklich \"im nächsten Konto\" heißt. Chrome kann dadurch nicht sicher sagen, ob die Ablehnung im selben Konto zu wiederholen ist.",
+   "beleg": "\"Auf Rückfragen von Gemini antwortest du nicht.\" gegen \"fragt Gemini nach der Größe, die Originalgröße wählen.\" Und: \"**Ablehnung** wegen Richtlinien: einmal neu in einem neuen Chat\" gegen \"neuer Chat im nächsten Konto, gleiche Zeile\".",
+   "vorschlag": "Eine Ausnahme ausdrücklich nennen: Die Größenfrage beim Download wird beantwortet, Rückfragen im Chat nicht. Bei Ablehnung das Konto festlegen (dasselbe oder das nächste)."
+  },
+  {
+   "pruefer": "trockenlauf",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md",
+   "feld": "Abschnitt 2, Schritt 4 (Prompt einfügen, Kopier-Fallback)",
+   "schwere": "mittel",
+   "problem": "Der Fallback verlangt, den ganzen Prompt \"in einem Stück unverändert\" einzugeben. Das heißt, Chrome muss einen mehrere tausend Zeichen langen JSON-Text aus dem Gedächtnis oder aus dem Kontext neu schreiben. Die einzige Prüfung sind Anfang und Ende. Ein still verändertes Feld erzeugt dann ein anderes Bild, das Abschnitt 3 nicht als falsch erkennt, und der Versuch wird verbraucht.",
+   "beleg": "\"Nur wenn Kopieren nicht geht, gibst du den ganzen Text in einem Stück unverändert ein. Anfang und Ende im Eingabefeld prüfen, senden.\"",
+   "vorschlag": "Den Fallback streichen: Kann Chrome nicht kopieren, wird die Zeile zurückgestellt (Grund: Kopieren). Oder eine feste Prüfung einführen, etwa die Zeichenzahl vergleichen."
+  },
+  {
+   "pruefer": "trockenlauf",
+   "datei": "/home/user/schluesselmacher24/_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md",
+   "feld": "Abschnitt 2, Schritt 5 (Warten), und Abschnitt 5 (Zugabe, Fortsetzen)",
+   "schwere": "niedrig",
+   "problem": "\"Nur das erste Bild zählt\" lässt offen, was passiert, wenn Gemini nach dem ersten Bild ein zweites zeigt oder der Nutzer neu erzeugt. Bei Zugabe und \"weiter ab Nr. N\" ist außerdem nicht geklärt, ob zurückgestellte Zeilen als erledigt gelten und ob offene Zeilen vor N nachgeholt werden. Dadurch können Bilder doppelt oder gar nicht entstehen.",
+   "beleg": "\"Warten, bis das Bild ganz geladen ist, höchstens 3 Minuten. Nur das erste Bild zählt.\" und \"Sind alle Zeilen erledigt und noch Konten frei\" und \"Schreibe ich „weiter ab Nr. N“, beginnst du bei Zeile N.\"",
+   "vorschlag": "Festlegen, dass ein Bild je Versuch genau dann zählt, wenn es nach dem Senden als Erstes erscheint, und dass \"erledigt\" bestanden, zurückgestellt oder ID-2 bedeutet, wobei offene Zeilen vor N nicht übersprungen werden."
+  },
+  {
+   "pruefer": "konsistenz",
+   "datei": "_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md (Abschnitt 4, Korrektur WEISS) mit reihe.json auftraege F01a und F02a",
+   "feld": "korrektur_erlaubt WEISS (Zeilen F01a, F02a) gegen Besonders prüfen und prompt",
+   "schwere": "mittel",
+   "problem": "Der WEISS-Korrektursatz verlangt 'with no grey floor'. Die Zeile F01a verlangt aber 'weicher Bodenschatten'; das F01a-Prompt sagt 'a soft floor shadow lies directly under the vehicle'. Bei F02a steht das Motorrad 'auf dem Seitenständer' und 'lehnt leicht nach links'; das F02a-Prompt verlangt 'the soft floor shadow lies directly under the vehicle'. Die Korrektur entfernt damit den Boden, den die Zeile braucht. Bei F02a ist AUFLAGE nicht erlaubt (korrektur_erlaubt: SCHRIFT, WEISS, PERSON), also gibt es kein Kürzel, mit dem ein schwebendes Motorrad korrigiert werden könnte.",
+   "beleg": "START-CHROME.md Abschnitt 4: 'make the whole background pure white (#FFFFFF) right up to all four edges, with no grey floor, no vignette and no visible lighting equipment.' Abschnitt 6, Zeile 3 (F01a): 'weicher Bodenschatten'. Zeile 4 (F02a): 'Motorrad lehnt leicht nach links auf dem Seitenständer', Korrektur 'SCHRIFT, WEISS, PERSON'. p/F02a.txt: 'the soft floor shadow lies directly under the vehicle'. Abschnitt 4, WEISS-Fehler: 'Hintergrund grau, mit Boden, Verlauf oder Lichttechnik' (ein Boden gilt dort als Fehler, ein Bodenschatten ist aber gefordert).",
+   "vorschlag": "Für F01a und F02a den WEISS-Satz präzisieren, z. B. 'no grey floor; keep only the soft contact shadow directly under the product', oder WEISS bei diesen Zeilen streichen. Bei F02a zusätzlich AUFLAGE in die Korrektur-Spalte aufnehmen, damit ein schwebendes Motorrad korrigierbar ist."
+  },
+  {
+   "pruefer": "konsistenz",
+   "datei": "_werkstatt/redesign-paket-2026-12/gemini-json/runde4/START-CHROME.md (Abschnitt 4, Korrektur PERSON) mit Zeilen L29a, R10a, B03a",
+   "feld": "korrektur_erlaubt PERSON gegen Motiv und Besonders prüfen (Hände)",
+   "schwere": "niedrig",
+   "problem": "Der PERSON-Korrektursatz verlangt, 'every person and every face' vollständig zu entfernen. In den Zeilen L29a, R10a und B03a sind Hände aber Pflicht ('zwei Hände', 'eine Hand', 'nur Hände'). Das B03a-Prompt beginnt mit 'Two hands, cropped at the wrists'. Wer die Korrektur anwendet, kann die verlangten Hände mit entfernen und das Bild verliert seinen must_show-Inhalt. Das kostet einen Versuch.",
+   "beleg": "START-CHROME.md Abschnitt 4: 'remove every person and every face completely, also in reflections and in the background.' Abschnitt 6: R10a 'eine Hand'; L29a 'zwei Hände'; B03a 'nur Hände, je fünf Finger'; Abschnitt 3, Punkt 2: 'Hände nur, wo die Zeile sie nennt'. Die Korrektur steht in der Spalte bei R10a, L29a und B03a.",
+   "vorschlag": "Den PERSON-Satz auf Gesichter und ganze Personen begrenzen, z. B. 'remove every face and every whole person; keep the hands exactly as they are', oder PERSON bei den Handzeilen streichen."
+  },
+  {
+   "pruefer": "konsistenz",
+   "datei": "_werkstatt/redesign-paket-2026-12/gemini-json/runde4/p/DE-H1.txt und p/L05a.txt (mit reihe.json seitenverhaeltnis) gegen START-CHROME.md Abschnitt 6 Spalte Format",
+   "feld": "Formatangabe im Prompt (aspect ratio) gegen Format-Spalte",
+   "schwere": "niedrig",
+   "problem": "Die Prompts nennen ein Seitenverhältnis, das die Chrome-Anleitung nicht einstellt. DE-H1 sagt im Prompt 'aspect ratio 21:9', die Zeile sagt Format 16:9. L05a sagt 'aspect ratio 3:2', die Zeile sagt Format 4:3. Die Zuordnung über regler in reihe.json ist eingebaut, aber Gemini sieht im Prompt den anderen Wert. Das kann ein Bild im falschen Format liefern und die Prüfung 'Format wie bestellt' scheitern lassen.",
+   "beleg": "p/DE-H1.txt endet mit 'c landscape image, aspect ratio 21:9.' und START-CHROME.md Zeile 1: '| 1 | DE-H1 | 16:9 |'. p/L05a.txt enthält 'aspect ratio 3:2'; START-CHROME.md Zeile 9: '| 9 | L05a | 4:3 |'. reihe.json: DE-H1 seitenverhaeltnis '21:9', regler '16:9'; L05a seitenverhaeltnis '3:2', regler '4:3'.",
+   "vorschlag": "Im Prompt das Format angleichen, das die Chrome-Anleitung einstellt (16:9 bzw. 4:3), oder in der Prüfung vermerken, dass die Prompt-Angabe nur das Seitenverhältnis der Auswahl beschreibt, die Gemini tatsächlich liefert."
+  }
+ ],
+ "geprueft": [
+  {
+   "pruefer": "prompts",
+   "geprueft": [
+    "Alle 13 Fassung-2-Prompts (A04a, DE-06, DE-08, DE-H1, DE-H1-mobil, DE-H2-mobil, DE-H3-mobil, DE-H4-mobil, DE-H5-mobil, H01a-M, L08a, L52a, R10a) als JSON geparst und feldweise gegen Fassung 1 verglichen; geänderte Felder: true_scale, authenticity, light_behaviour, photography.",
+    "Schärfentiefe und Unschärfekreis nachgerechnet (c = 0,03 mm): L08a/L52a bei 85 mm, f/11, 1 m ca. 91 mm DOF, Hintergrund bei 1,5 m ca. 0,24 mm Unschärfekreis (Fassung 1, f/5.6, 50 cm, Hintergrund 1 m: ca. 1,55 mm). R10a bei 50 mm, f/8, 70 cm ca. 94 mm DOF, Handy und Schlüssel beide scharf.",
+    "Sichtgeometrie R10a nachgerechnet: bei 45 Grad und 10 cm Abstand Handy-Schlüssel wird der Schlüssel nicht verdeckt, er liegt knapp unterhalb der Handykante. Physik ist dort in Ordnung; beanstandet wird nur der Wortlaut.",
+    "Lichtgeometrie DE-H1/DE-H1-mobil geprüft: Quelle außerhalb des rechten Bildrands auf Höhe der Pfeileroberkante; horizontales Licht beleuchtet keine waagerechte Fläche.",
+    "A04a (true_scale), DE-06 und DE-08 (true_scale): kein Widerspruch zu unveränderten Feldern gefunden; DE-08-Lupenphysik (nur Ausschnitt unter der Linse vergrößert) stimmig.",
+    "DE-H2-mobil, DE-H3-mobil, DE-H5-mobil, H01a-M: nur Wortlaut in authenticity und light_behaviour geändert, keine Widersprüche zu unveränderten Feldern oder zur Prüfspalte.",
+    "Prüfspalte (START-CHROME.md, Abschnitt 6) gegen die geänderten Sätze abgeglichen; verbotene Reizwörter und Lichttechnik-Wörter in den 13 Dateien per grep geprüft: keine Treffer.",
+    "Bereits entschiedene Punkte (Nocken mittig, K17 ohne Schatten, DE-02 ohne Maschinenkörper, Zollstock R03, Blickrichtung L27, Alt-Texte) nicht erneut gemeldet."
+   ]
+  },
+  {
+   "pruefer": "trockenlauf",
+   "geprueft": [
+    "START-CHROME.md (Fassung 2, 155 Zeilen) vollständig gelesen und mit Fassung 1 unter /tmp/claude-0/-home-user-schluesselmacher24/8c04a1e9-f760-5d39-bc57-502ed2caee90/scratchpad/runde4-fassung1/START-CHROME.md verglichen (diff)",
+    "Alle 36 Prompt-Dateien p/<ID>.txt existieren; die Prompt-Adressen im Repo-Stand 36e2929 sind committet und auf origin/claude/charming-heisenberg-q4ocfc vorhanden",
+    "Tabelle Abschnitt 6 (Format-Spalte) gegen das Feld output.aspect_ratio jedes Prompts abgeglichen: 34 von 36 stimmen überein, zwei nicht (DE-H1, L05a)",
+    "Feld output der Prompts DE-H2-mobil und H01a-M geprüft: die Leuchte zwischen den Türen bzw. unter dem Vordach ist im Prompt belegt, der Verweis in Abschnitt 3.5 ist also richtig",
+    "Schritte 1 bis 15 der Szenarienliste gegen Abschnitte 1 bis 5 durchgespielt: Konten, W-Regel, Korrektursätze, Kürzelprüfung, technische Fehler, Lite, Fehlrouting, Ablehnung, Limits, Fortsetzen, Zugabe, Mobil-Kopf LAGE",
+    "Korrektur-Kürzel gegen die Spalte Korrektur aller 36 Zeilen geprüft (Abweichungen nur in den unten genannten Punkten); K17a ohne AUFLAGE und L06a/DE-02 ohne BART konsistent mit den festen Entscheidungen",
+    "Fixe Entscheidungen (K17 ohne Schatten, Nocken, Dateinamen im Protokoll, Captcha, Großansicht, K3-Reihenfolge, Alt-Texte, Zollstock, Blickrichtung L27, DE-02 ohne Maschine) nicht gemeldet"
+   ]
+  },
+  {
+   "pruefer": "konsistenz",
+   "geprueft": [
+    "(1) START-CHROME.md Abschnitt 6, reihe.json (auftraege), ALLE-PROMPTS.md und p/*.txt: 36 IDs in gleicher Reihenfolge, Nummern 1-36, Teile 17/6/13 in allen drei Quellen identisch; Teil-Zuordnung je Nr. stimmt.",
+    "(2) Korrektur-Spalte je Zeile gegen korrektur_erlaubt in reihe.json: alle 36 Zeilen stimmen überein; alle Kürzel stehen im Katalog (Abschnitt 4 und korrekturen, 10 Kürzel, Wortlaut identisch). Keine WEISS-Korrektur ohne W, keine AUFLAGE-Korrektur bei K17a, DRUECKER nur bei L24a, RING nur bei A04a, SPUR nur bei L08a/L52a.",
+    "(3) ALLE-PROMPTS.md-Blöcke und reihe.json prompt sind je ID zeichengleich mit p/<ID>.txt; alle 36 Prompts reines ASCII, einzeilig, mit Präfix, endend auf }, JSON gültig; Zeichenzahlen stimmen mit reihe.json zeichen überein.",
+    "(4) Fassung 2 in START-CHROME.md, README.md und reihe.json: Zeilenzahlen je Teil (17/6/13) und Zeichenbereich (1668 bis 7275) stimmen; Format- und W-Angaben von START-CHROME.md stimmen mit reihe.json und ALLE-PROMPTS.md überein; Besonders-prüfen-Spalte stimmt überall.",
+    "(5) Gegenprüfung (Fassung 2) in README.md gegen runde4-fassung1 per Feld-Diff: geänderte Prompts (13 Dateien) und START-CHROME-Änderungen entsprechen der Beschreibung (L08/L52 f/11 ca. 1 m; R10 ca. 70 cm 45 Grad; DE-H1/DE-H1-mobil Lichtquelle rechts außerhalb; DE-H4-mobil Statuslicht; DE-06 Längsseite quer; DE-08 Lupe; A04 flach). Jury-Zahlen: 30 Entscheidungen (14 abwandeln, 16 ablehnen) und 5 eigene stimmen. Die Stellen mit Abweichungsfragen (L05-Hinweis) sind Runde-3-Bezug, kein Widerspruch.",
+    "(6) Prompt-URLs aus reihe.json und die Basisadresse in START-CHROME.md Abschnitt 6 ergeben für jede ID den Pfad einer vorhandenen Datei p/<ID>.txt (lokal geprüft, ohne Netz). git ls-files zeigt 40 Dateien im Ordner, git status sauber.",
+    "Zusatzprüfung: Reizwörter (hyperrealistic, 8K, masterpiece, softbox, light panel, reflector u. a.) kommen in den neuen Feldern photography, true_scale, light_behaviour, surface_detail, hands_detail, authenticity, drawing_precision nicht vor; softbox nur in Runde-3-Feldern (realism_and_quality), also nicht zu melden."
+   ]
+  }
+ ],
+ "jury": {
+  "entscheidungen": [
+   {
+    "nr": 1,
+    "urteil": "ablehnen",
+    "begruendung": "Widerlegt. Die Quelle sitzt rechts außerhalb des Bildes. So liegt die linke Textfläche am weitesten von ihr weg. Derselbe Absatz sagt 'falls off quickly with distance from its source' und 'no light or highlight reaches the empty area reserved for text'. Streiflicht von rechts auf Pfeilerhöhe trifft die Wagenflanke streifend, und die Spiegelung läuft nach links weg, nicht zur Kamera. 'all light sources and highlights stay inside the subject group on the right' schützt die linke Zone, und eine nie sichtbare Quelle jenseits des rechten Rands verletzt das nicht. Beide Vorschläge machen es schlechter. Wird der Satz gestrichen, bleibt nur 'one warm practical light source' (lighting) übrig. Gemini setzt dann eher eine sichtbare Leuchte, und die fällt bei DE-H1 nach Abschnitt 3 Punkt 5 durch. Licht von rechts oben hinter dem Pfeiler träfe Fensterlinie und Dach, die laut critical_details dunkel bleiben, und leuchtete die Schlüssel von hinten an. Kein Versuch gespart.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 2,
+    "urteil": "ablehnen",
+    "begruendung": "Widerlegt. 'at about the height of the pillar top' erlaubt flaches Streiflicht knapp über der Kante. Eine flach und abgeschirmt strahlende Quelle lässt die Wand darüber dunkel, und der Satz sagt das ausdrücklich ('the back wall and the roof of the carport above stay dark and unlit'), dazu 'falls off quickly with distance'. Alle Angaben zeigen in dieselbe Richtung, und Gemini rechnet keine Strahlen. Der Vorschlag setzt die Quelle unter die Oberkante, dann fällt kein Licht mehr auf die Oberkante. Die beiden Schlüssel oben auf dem Pfeiler blieben dunkel, obwohl die Zeile gerade sie prüft ('Schlüssel mit glatter Rückseite oben', gefräster Bart). Das kostet Versuche, statt welche zu sparen.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 3,
+    "urteil": "ablehnen",
+    "begruendung": "Widerlegt. Was 'Reader faces, keypads and displays stay blank and dark' meint, steht nach dem Doppelpunkt: 'no ring symbols, no icons, no characters, no status pictograms'. Gemeint ist ein leeres Lesefeld ohne Anzeige. scene und must_show (Runde 3) verlangen 'a small warm status light glowing on the reader', und ein schwacher Schein direkt um diesen Punkt ist physikalisch richtig. Der gemeinsame Baustein ('grazes the surfaces close to it') bliebe nach der Streichung stehen und sagt dasselbe, am Bild änderte sich also nichts. Bildschirm, Text oder Logo fängt die Prüfspalte ab. Kein gesparter Versuch, kein falsches Bild.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 4,
+    "urteil": "ablehnen",
+    "begruendung": "Nachgerechnet und widerlegt. 85 mm bei f/11 aus 1 m ergeben rund 8 bis 9 cm Schärfentiefe. Der Unschärfekreis für 1,5 m beträgt nach der eigenen Rechnung des Befunds 0,24 mm, etwa das Achtfache der zulässigen 0,03 mm, und für Wand und Fenster weiter hinten mehr. Der Hintergrund wird sichtbar weich, 'background softly blurred' und 'gradual focus falloff' gelten also. f/11 hat die erste Jury bewusst gewählt (Nr. 3). Die Szene ist eine 'Three-quarter view from the front, slightly from above', und die Klingen liegen schräg zur Schärfeebene, nicht in ihr. Mit f/5.6 aus 70 cm (rund 2 cm Schärfentiefe) würden die 10 cm langen Schlüssel teilweise unscharf, und 'beide Bärte mit gleicher Spur' bräuchte Zweitversuche. Hintergrundschärfe prüft keine Zeile.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 5,
+    "urteil": "ablehnen",
+    "begruendung": "Wie 4, hier noch deutlicher. Die Aufsicht kommt 'at an angle of about forty degrees', und die Schlüssel reichen mehrere Zentimeter in die Tiefe. Rund 2 cm Schärfentiefe bei f/5.6 reichen nicht für 'both shells and blades are equally sharp' und die Prüfung 'gleiche Spur'. Mit f/11 aus 1 m bleibt der Hintergrund messbar weich (siehe 4). Die Änderung würde Versuche kosten.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 6,
+    "urteil": "ablehnen",
+    "begruendung": "Der Befund bestätigt selbst, dass Geometrie und Schärfe aufgehen. 'slightly behind and above' beschreibt den Standort, 'looking down at about 45 degrees' den Blickwinkel, und beides führt zum selben Bild: hinter und über dem Handy, Schlüssel sichtbar. scene und must_show sind Runde-3-Felder und bleiben. Den Winkel zu streichen hebt die Entscheidung der ersten Jury (Nr. 1) auf, die den Schlüssel unter dem Handy sichtbar hält. Reine Wortlautfrage, kein Versuch gespart.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 7,
+    "urteil": "abwandeln",
+    "begruendung": "Belegt. Die Tabelle zeigt '| 1 | DE-H1 | 16:9 |', der Prompt 'aspect_ratio: 21:9' und 'aspect ratio 21:9.'. Bei L05a steht 4:3 gegen 3:2 (reihe.json regler 16:9 bzw. 4:3). Runde 3 hat das erklärt ('Der Regler kennt kein 21:9 und kein 3:2: dann 16:9 bzw. 4:3, der Formatsatz im Prompt bleibt'), in Runde 4 fehlt diese Erklärung. Ohne Auswahlfeld liefert Gemini das Format des Prompts, mit Auswahlfeld das der Zeile. In beiden Fällen kann Chrome nach Abschnitt 3 Punkt 4 ('Format wie bestellt') und 'Im Zweifel nicht bestanden' ein richtiges Bild verwerfen, bei Pflichtzeile 1 bis zur Zurückstellung. Beide Formate passen zur Bildstelle (Zielformat 21:9 bzw. 3:2). output ist ein Runde-3-Feld und bleibt. Darum ändert sich nur die Prüfregel: eine allgemeine Regel und die zwei betroffenen Zeilen. Probelauf in einer Kopie: Der Generator läuft, alle 36 Prompts und reihe.json sind bytegleich, nur START-CHROME.md ändert sich.",
+    "alt": "4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt.",
+    "neu": "4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt. Beim Format gilt\n   die Spalte „Format“ oder das Seitenverhältnis am Ende des Prompts (DE-H1 also 16:9 oder 21:9, L05a 4:3 oder 3:2)."
+   },
+   {
+    "nr": 8,
+    "urteil": "ablehnen",
+    "begruendung": "'nutzt du dieses Konto nicht' ist eindeutig: Das Konto fällt aus der Reihe, und der Lauf geht mit den übrigen weiter. Offen ist nur, wann am Ende die Übergabe kommt. Das kostet keinen Gemini-Versuch und lässt kein falsches Bild durch. Die Platzfrage bei W-Zeilen betrifft die K3-Reihenfolge, und die bleibt unverändert.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 9,
+    "urteil": "ablehnen",
+    "begruendung": "Der Wechsel mitten im Lauf ist schon geregelt: 'Bei einer Limit-Meldung oder wenn die Anzeige auf „Lite“ wechselt, ruht das Konto'. Jedes Bild wird nach Abschnitt 3 geprüft, und ein Bild, das besteht, ist kein falsches Bild. Dass Gemini ohne Meldung und ohne sichtbare Anzeige auf Lite wechselt, ist nicht belegt. Ein gesparter Versuch lässt sich nicht nachweisen.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 10,
+    "urteil": "ablehnen",
+    "begruendung": "Der Wortlaut deckt das ab. Abschnitt 4 erlaubt 'einmal je Versuch' genau eine Korrektur. Der zweite Versuch läuft ausdrücklich 'in einem neuen Chat im nächsten Konto'. Ein durchgefallenes Korrekturbild im selben Chat kann ihn also weder ersetzen noch neu starten. Aus dem Text folgt weder eine Endlosschleife noch eine vorzeitige Zurückstellung.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 11,
+    "urteil": "ablehnen",
+    "begruendung": "Kein Widerspruch. 'Auf Rückfragen von Gemini antwortest du nicht' steht im Absatz 'Technischer Fehler' und meint eine Antwort im Chat statt eines Bildes. Die Größenfrage beim Download ist ein Bedienschritt mit eigener, ausdrücklicher Anweisung im Punkt 'Bestanden'. Die Ablehnungsregel bleibt laut fester Regel unverändert (erste Jury Nr. 22).",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 12,
+    "urteil": "ablehnen",
+    "begruendung": "Den Ausweg hat die erste Jury bewusst eingeführt (Nr. 17). Funktioniert die Zwischenablage in der Erweiterung nicht, stünde ohne ihn der ganze Lauf. Jede Zeile zurückzustellen kostet sicher alle Bilder, ein Abschreibfehler ist dagegen nur möglich. Eine Zeichenzahl im Eingabefeld kann Chrome nicht verlässlich zählen, und das Startblatt nennt keine. Kein belegter Gewinn.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 13,
+    "urteil": "ablehnen",
+    "begruendung": "'Nur das erste Bild zählt' regelt ein zweites Bild im selben Chat eindeutig, und 'weiter ab Nr. N' bestimmt der Nutzer selbst. Ob zurückgestellte Zeilen als erledigt gelten, entscheidet nur, ob die freiwillige Zugabe startet, und jedes Zugabe-Bild wird nach Abschnitt 3 geprüft. Kein verlorener Versuch, kein falsches Bild. Das Fertig-Zeichen bleibt laut fester Regel.",
+    "alt": "",
+    "neu": ""
+   },
+   {
+    "nr": 14,
+    "urteil": "abwandeln",
+    "begruendung": "Belegt. Der WEISS-Satz sagt 'with no grey floor' ohne Ausnahme, der WEISS-Fehler nennt 'mit Boden'. F01a verlangt 'weicher Bodenschatten', beide F-Prompts verlangen 'the soft floor shadow lies directly under the vehicle' und 'only a soft contact shadow directly beneath the product'. Das führt auf zwei Wegen zum Fehlversuch. Entweder hält Chrome den geforderten Schatten für Boden und schickt WEISS auf ein gutes Bild. Oder die Korrektur eines echten grauen Bodens entfernt den Schatten mit. Dann fällt F01a an 'weicher Bodenschatten' durch, und F02a verliert den geforderten 'motorcycle's soft floor shadow'. Den WEISS-Satz für alle W-Zeilen zu ändern geht nicht (K17a ohne Schatten, Zeichnungen). Darum gibt es einen Zusatz nur für F01a und F02a, im Wortlaut der Prompts, ASCII, ohne Lichttechnik-Wörter. AUFLAGE für F02a ist nicht ergänzt: Die Korrekturliste je Zeile stammt aus Runde 3 (Fahrzeuge bewusst mit WEISS statt AUFLAGE), und mit dem Zusatz macht die Korrektur das Motorrad nicht mehr schwebend. Laut Probelauf in jeder Reihenfolge mit 7 und 15 einsetzbar.",
+    "alt": "Spalte „Korrektur“ der Zeile steht (Abschnitt 6):\n\n<<KATALOG>>\n",
+    "neu": "Spalte „Korrektur“ der Zeile steht (Abschnitt 6):\n\n<<KATALOG>>\n\nBei F01a und F02a gehört ein weicher Schatten direkt unter dem Fahrzeug zum Bild; er ist kein Boden. Dort hängst\ndu an den WEISS-Satz, ebenfalls wörtlich, diesen Satz an:\n`Keep the soft shadow directly under the vehicle; everything else around the vehicle is pure white.`\n"
+   },
+   {
+    "nr": 15,
+    "urteil": "abwandeln",
+    "begruendung": "Belegt. Der PERSON-Satz verlangt 'remove every person and every face completely, also in reflections', aber R10a, L29a und B03a verlangen Hände (Prompt B03a: 'Two hands, cropped at the wrists'). Gerade dort ist ein Gesicht im Spiegelbild typisch: Bei R10a zeigt der Handybildschirm 'facing up toward the camera', bei B03a gibt es 'a dark blank screen'. Entfernt die Korrektur die Hände als Teil der Person, fällt das Bild an 'eine Hand' oder 'zwei Hände' durch, und ein zweiter Versuch wird nötig. Den PERSON-Satz für alle Zeilen zu ändern wäre falsch, denn bei R03a ('keine Hände') sollen Hände verschwinden. Darum gibt es einen Zusatz nur für die drei Handzeilen. 'hand or hands' steht dort, weil R10a genau eine Hand zeigt. Der Zusatz ist ASCII und laut Probelauf in jeder Reihenfolge mit 7 und 14 einsetzbar.",
+    "alt": "Kein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falscher Blickwinkel, falsche Anzahl, Marke",
+    "neu": "Bei R10a, L29a und B03a gehören die Hände zum Motiv. Dort hängst du an den PERSON-Satz, ebenfalls wörtlich, diesen\nSatz an: `Keep the hand or hands exactly as they are.`\n\nKein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falscher Blickwinkel, falsche Anzahl, Marke"
+   },
+   {
+    "nr": 16,
+    "urteil": "ablehnen",
+    "begruendung": "Gleicher Sachverhalt wie 7. Die Änderung steht dort (Prüfregel in Abschnitt 3 Punkt 4), sonst würde dieselbe Stelle doppelt ersetzt. Den Prompt an die Spalte anzugleichen ist nicht erlaubt, weil output ein Runde-3-Feld ist. Die Spalte Format muss für das Auswahlfeld bleiben, das kein 21:9 und kein 3:2 kennt.",
+    "alt": "",
+    "neu": ""
+   }
+  ]
+ }
+}

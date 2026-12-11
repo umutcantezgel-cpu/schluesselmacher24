@@ -7,7 +7,7 @@ const klassen = (wert: string) => new Set(wert.split(/\s+/).filter(Boolean));
 
 describe('cn – eigene Skalen des Designsystems', () => {
   it('behält Schriftgröße und Textfarbe nebeneinander', () => {
-    for (const groesse of ['caption', 'small', 'body', 'eingabe', 'lead', 'title-sm', 'title', 'headline', 'display']) {
+    for (const groesse of ['caption', 'small', 'body', 'eingabe', 'lead', 'title-sm', 'title', 'headline', 'seitentitel', 'display', 'wortmarke']) {
       const ergebnis = klassen(cn(`text-${groesse}`, 'text-foreground-muted'));
       expect(ergebnis, groesse).toEqual(new Set([`text-${groesse}`, 'text-foreground-muted']));
     }
@@ -17,6 +17,7 @@ describe('cn – eigene Skalen des Designsystems', () => {
     expect(cn('text-small', 'text-title')).toBe('text-title');
     expect(cn('text-sm', 'text-body')).toBe('text-body');
     expect(cn('text-display', 'md:text-headline')).toBe('text-display md:text-headline');
+    expect(cn('text-headline', 'text-seitentitel')).toBe('text-seitentitel');
   });
 
   it('löst Konflikte bei Schatten, Ebenen, Dauern, Kurven und Mindesthöhen', () => {
@@ -35,6 +36,18 @@ describe('cn – eigene Skalen des Designsystems', () => {
     expect(cn('tracking-wider', 'tracking-label')).toBe('tracking-label');
     expect(cn('border-2', 'border-strich')).toBe('border-strich');
     expect(klassen(cn('border-strich', 'border-border'))).toEqual(new Set(['border-strich', 'border-border']));
+    expect(cn('pb-8', 'pb-section-unten')).toBe('pb-section-unten');
+    expect(cn('pt-4', 'pt-kopf-kompakt')).toBe('pt-kopf-kompakt');
+  });
+
+  it('kennt die Radien des Fusionslaufs (Karte, Bild, Knopf, Feld)', () => {
+    expect(cn('rounded-lg', 'rounded-karte')).toBe('rounded-karte');
+    expect(cn('rounded-karte', 'rounded-bild')).toBe('rounded-bild');
+    expect(cn('rounded-md', 'rounded-knopf')).toBe('rounded-knopf');
+    expect(cn('rounded-feld', 'rounded-none')).toBe('rounded-none');
+    expect(klassen(cn('rounded-karte', 'text-seitentitel', 'text-foreground'))).toEqual(
+      new Set(['rounded-karte', 'text-seitentitel', 'text-foreground']),
+    );
   });
 
   it('lässt Farbe und Schatten, Größe und Gewicht unabhängig', () => {

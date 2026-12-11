@@ -1,39 +1,94 @@
 import type { ReactNode } from 'react';
-import { BereichIcon } from '@/components/visual/bereich-icon';
-import { Seitenwechsel, bereichsName } from '@/components/visual/motion/seitenwechsel';
-import { Profillinie } from '@/components/visual/profillinie';
-import { InView } from '@/components/visual/motion/in-view';
-import type { AreaKey } from '@/lib/types';
+import Image from 'next/image';
+import { bildAusRegister } from '@/bilder/register';
+import { RubrikAnkunft } from '@/components/rubrik/rubrik-ankunft';
+import { HeroBild } from '@/components/start/start-hero';
+import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
+import { IrisReveal } from '@/components/visual/motion/iris-reveal';
+import { GlyphHaken } from '@/components/visual/glyphen/haken';
+import type { AreaKey, Rubrik } from '@/lib/types';
 import { cn } from '@/lib/cn';
 import { Breadcrumbs, type Crumb } from './breadcrumbs';
 
+/*
+ * Seitenkopf des Fusionslaufs (Dokument 09, Abschnitt 2.3; Fusionsauftrag T2 und T3).
+ * - `erzaehl` (Leistungsseite): links Themenzeile, H1, Lead, bis drei Haken, ein Hauptknopf und ein
+ *   Textlink; rechts das Kopfbild (609 / 503 px). Mobil: Brotkrumen, Bild, Text. Ohne Bild bis 797 px.
+ * - `themenwelt`: dunkler Kopf mit Negativraum wie der Hero der Startseite; das Bild der Hero-Familie
+ *   (DE-H1 bis DE-H5) liegt als Fläche dahinter. Ohne freigegebenes Bild bleibt die dunkle Fläche.
+ * - `arbeit`: ruhig und kompakt für Abläufe, Warenkorb, Kasse und Rechtstexte, ohne Bild.
+ * Kein Fach-Icon, keine Profillinie, keine Mono-Augenbraue, keine Einblendung, kein Rand.
+ */
+
+/** Kopfbild: Echtfoto (Bildstelle, Medien) vor Bild-ID aus dem Register; fehlt beides, zeigt der Rahmen den Platzhalter. */
+export interface KopfBild {
+  bildId?: string;
+  foto?: BildrahmenProps['foto'];
+  /** Format der Bildstelle (Dokument 09, Abschnitt 2.3). */
+  ratio?: '4/3' | '3/2' | '16/9';
+}
+
 export interface PageHeaderProps {
+  /**
+   * Themenzeile über der H1: Prozess („Direkt kaufen“, „Geführte Anfrage“) oder Kennung, in normaler
+   * Schreibung, ohne Mono und Versalien (A-092-27).
+   */
   eyebrow?: string;
   title: string;
   lead?: string;
   /** Zusatzklassen der Einleitung, etwa `korb-leer:hidden` im Leerzustand von Warenkorb und Kasse. */
   leadClassName?: string;
   crumbs?: Crumb[];
-  /** Aktionen, z. B. Schaltflächen. */
+  /** Aktionen: ein Hauptknopf, daneben höchstens ein Textlink (Dokument 09, Abschnitt 2.3). */
   actions?: ReactNode;
-  /** Zusatzinhalt unter dem Text, z. B. Kennzahlen. */
+  /** Zusatzinhalt unter dem Text, z. B. Eckdaten. */
   children?: ReactNode;
-  /** Leistungsbereich: zeigt sein Fach-Icon groß als Anker des Kopfes (Bereichsfarbe aus `data-area`). */
+  /** @deprecated Kein Fach-Icon mehr im Kopf (Dokument 09, Abschnitt 4); die Angabe ändert nichts. */
   bereich?: AreaKey;
   /**
-   * Ansichtsart (KERN K-009): `erzaehl` (Standard) mit großer Überschrift und
-   * sich zeichnender Profillinie; `arbeit` ruhig und kompakt für Abläufe,
-   * Warenkorb, Kasse und Rechtstexte.
+   * Rubrik dieser Seite (Ziel einer Hub-Kachel, B-35): Nach dem Tipp im Hub liegt der Fokus auf der h1.
+   * Nur für Rubriken mit Status „live“. Ein Fach-Icon zeichnet der Kopf nicht mehr.
    */
-  art?: 'erzaehl' | 'arbeit';
+  rubrik?: Pick<Rubrik, 'id' | 'icon' | 'status'> | null;
+  /** `erzaehl` (Standard): Leistungskopf; `themenwelt`: dunkler Kopf; `arbeit`: kompakt ohne Bild. */
+  art?: 'erzaehl' | 'arbeit' | 'themenwelt';
+  /** Kopfbild (Leistungsseite) bzw. Bild der Hero-Familie (Themenwelt). */
+  bild?: KopfBild;
+  /** Bis drei Haken aus belegten Seitendaten, keine Werbesätze (R4). */
+  haken?: string[];
+  /** Funktionszeichnung, die als Funktion bleibt (Dokument 09, Abschnitt 4); steht, wenn kein Bild gesetzt ist. */
+  funktion?: ReactNode;
   /**
-   * Fachgrafik des Kopfes: 7/5 neben dem Text, über Text und Aktionen. Das Fach-Icon des
-   * Bereichs steht dann klein neben der Augenbraue (bleibt Ziel des Seitenwechsels B-13).
+   * Auftritt des Kopfbildes (Motion-Paket M6): `iris` öffnet es beim ersten Bild als Blende (DE-MOTION-04), in der
+   * Bildspalte wie im dunklen Themenwelt-Kopf (Bild der Hero-Familie, etwa DE-H1 bis DE-H5).
+   */
+  bildAuftritt?: 'iris';
+  /**
+   * @deprecated Kopfzeichnung des alten Kopfes. Steht nur noch, bis die Route auf `bild` oder `funktion`
+   * umgestellt ist (Dokument 09, Abschnitt 6: jeder Zwischenstand bleibt lauffähig).
    */
   visual?: ReactNode;
+  /** @deprecated Ohne Wirkung; mobil steht ein Bild immer vor dem Text, eine Zeichnung danach. */
+  handlungZuerst?: boolean;
 }
 
-/** Einheitlicher Seitenkopf für alle Bereiche – als Kopf einer Werkstattzeichnung. */
+/** Anzeigebreiten des Kopfbilds (Dokument 09, Abschnitt 2.3). */
+const KOPFBILD_SIZES = '(min-width: 1024px) 503px, 100vw';
+
+function Haken({ punkte }: { punkte: string[] }) {
+  return (
+    <ul className="mt-6 space-y-2">
+      {punkte.slice(0, 3).map((punkt) => (
+        <li key={punkt} className="flex items-start gap-2.5 text-body text-foreground">
+          <GlyphHaken size={20} aria-hidden="true" className="mt-[3px] shrink-0 text-accent" />
+          <span>{punkt}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Einheitlicher Seitenkopf für alle Bereiche. */
 export function PageHeader({
   eyebrow,
   title,
@@ -42,84 +97,118 @@ export function PageHeader({
   crumbs,
   actions,
   children,
-  bereich,
+  rubrik,
   art = 'erzaehl',
+  bild,
+  haken,
+  funktion,
   visual,
+  bildAuftritt,
 }: PageHeaderProps) {
-  const erzaehl = art === 'erzaehl';
-  const mitGrafik = Boolean(visual);
-  // Das Fach-Icon ist Ziel des Seitenwechsels aus dem Schnelleinstieg der Startseite (B-13):
-  // groß rechts, oder – wenn der Kopf eine Fachgrafik trägt – klein neben der Augenbraue.
-  const icon =
-    bereich && erzaehl ? (
-      <Seitenwechsel name={bereichsName(bereich)}>
-        <BereichIcon area={bereich} size={mitGrafik ? 40 : 112} className="text-area-strong" />
-      </Seitenwechsel>
-    ) : null;
-  const anker = mitGrafik ? null : icon;
+  const ankunft = rubrik && rubrik.status === 'live' && art !== 'arbeit' ? rubrik : null;
+  const titelGroesse = art === 'themenwelt' ? 'text-display' : art === 'arbeit' ? 'text-headline' : 'text-seitentitel';
 
-  const kopf = (
+  const text = (
     <>
-      {mitGrafik && icon ? (
-        <div className="flex items-center gap-3">
-          {icon}
-          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        </div>
-      ) : (
-        eyebrow && <p className="eyebrow">{eyebrow}</p>
-      )}
-      {erzaehl && <Profillinie text={title} className="mt-3 text-area" />}
-
+      {eyebrow && <p className="mb-3 text-caption font-semibold text-accent">{eyebrow}</p>}
       <h1
-        className={cn(
-          'text-balance font-bold text-foreground',
-          erzaehl ? 'mt-4 text-display' : 'mt-3 text-headline',
-          !eyebrow && !icon && 'mt-0',
-        )}
+        id={ankunft ? 'seiten-titel' : undefined}
+        tabIndex={ankunft ? -1 : undefined}
+        className={cn('text-balance font-bold text-foreground focus:outline-none', titelGroesse)}
       >
         {title}
       </h1>
+      {ankunft && <RubrikAnkunft rubrikId={ankunft.id} titelId="seiten-titel" />}
       {lead && (
-        <p className={cn('mt-4 max-w-measure text-foreground-muted', erzaehl ? 'text-lead' : 'text-body', leadClassName)}>
+        <p
+          className={cn(
+            'mt-4 max-w-[38rem] text-pretty text-foreground-muted',
+            art === 'arbeit' ? 'text-body' : 'text-lead',
+            leadClassName,
+          )}
+        >
           {lead}
         </p>
       )}
+      {haken && haken.length > 0 && <Haken punkte={haken} />}
+      {actions && (
+        <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+          {actions}
+        </div>
+      )}
+      {children && <div className="mt-8">{children}</div>}
     </>
   );
 
-  return (
-    <header className="border-b border-border bg-surface">
-      <div className={cn('shell', erzaehl ? 'py-section-tight' : 'py-8 md:py-10')}>
-        {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-6" />}
-
-        {mitGrafik ? (
-          /* Kopf mit Fachgrafik (Muster Startseite): 7/5, die Grafik rechts über beide Zeilen.
-             Mobil: Kopf → Grafik → Aktionen und Schriftfeld (Bild vor Handlung, Handlung vor Erklärung). */
-          <div className="grid gap-8 lg:grid-cols-12 lg:grid-rows-kopf lg:gap-x-gutter lg:gap-y-0">
-            <div className="lg:col-span-7 lg:self-end">{kopf}</div>
-            {/* Die Zeichnung startet nach dem Hydrieren, sobald sie im Bild ist – wie der Hero der
-                Startseite (B-27); vorher läuft im Ladefenster keine Malarbeit (E7-L-38). */}
-            <InView className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">{visual}</InView>
-            {(actions || children) && (
-              <div className="lg:col-span-7 lg:self-start lg:pt-7">
-                {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
-                {children && <div className={cn(actions && 'mt-8')}>{children}</div>}
-              </div>
+  if (art === 'themenwelt') {
+    return (
+      <header className="flaeche-dunkel relative isolate overflow-hidden">
+        {/* Ein Foto der Bildstelle (vom Betrieb hochgeladen) geht dem Bild der Hero-Familie vor, wie beim Kopfbild
+            der Leistungsseite. Es trägt keinen geplanten Negativraum, darum dunkelt ein Verlauf die Textseite ab. */}
+        {bild?.foto ? (
+          <div className="absolute inset-0 -z-10">
+            <Image
+              src={bild.foto.url}
+              alt={bild.foto.alt}
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover object-[right_center]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/20" />
+          </div>
+        ) : bild?.bildId ? (
+          <div className="absolute inset-0 -z-10">
+            {bildAuftritt === 'iris' && bildAusRegister(bild.bildId) ? (
+              <IrisReveal sofort className="absolute inset-0">
+                <HeroBild bildId={bild.bildId} />
+              </IrisReveal>
+            ) : (
+              <HeroBild bildId={bild.bildId} />
             )}
           </div>
+        ) : null}
+        <div className="shell pb-12 pt-2 lg:min-h-[520px] lg:pb-20">
+          {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-6 lg:mb-12" />}
+          <div className="max-w-[695px]">{text}</div>
+        </div>
+      </header>
+    );
+  }
+
+  const mitBild = art === 'erzaehl' && Boolean(bild);
+  const zeichnung = art === 'erzaehl' && !mitBild ? (funktion ?? visual) : null;
+  const mitSpalte = mitBild || Boolean(zeichnung);
+
+  return (
+    <header className="bg-surface">
+      <div className={cn('shell pt-2', art === 'arbeit' ? 'pb-6 lg:pb-10' : 'pb-6 lg:pb-14')}>
+        {crumbs && crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} className="mb-2 lg:mb-4" />}
+        {mitSpalte ? (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,609px)_minmax(0,503px)] lg:items-center lg:justify-between lg:gap-x-16">
+            {mitBild && bild ? (
+              bildAuftritt === 'iris' ? (
+                <IrisReveal sofort className="lg:order-2">
+                  <Bildrahmen bildId={bild.bildId} foto={bild.foto} ratio={bild.ratio ?? '4/3'} sizes={KOPFBILD_SIZES} lcp />
+                </IrisReveal>
+              ) : (
+                <div className="lg:order-2">
+                  <Bildrahmen
+                    bildId={bild.bildId}
+                    foto={bild.foto}
+                    ratio={bild.ratio ?? '4/3'}
+                    sizes={KOPFBILD_SIZES}
+                    lcp
+                  />
+                </div>
+              )
+            ) : null}
+            <div className="min-w-0 lg:order-1">{text}</div>
+            {zeichnung ? <div className="min-w-0 lg:order-2">{zeichnung}</div> : null}
+          </div>
         ) : (
-          <>
-            <div className={cn('grid gap-8', anker && 'lg:grid-cols-12 lg:items-center lg:gap-gutter')}>
-              <div className={cn(anker && 'lg:col-span-8')}>
-                {kopf}
-                {actions && <div className="mt-7 flex flex-wrap items-center gap-3">{actions}</div>}
-              </div>
-
-              {anker && <div className="hidden justify-self-end lg:col-span-4 lg:block">{anker}</div>}
-            </div>
-
-            {children && <div className="mt-8">{children}</div>}
-          </>
+          <div className="max-w-[797px]">{text}</div>
         )}
       </div>
     </header>

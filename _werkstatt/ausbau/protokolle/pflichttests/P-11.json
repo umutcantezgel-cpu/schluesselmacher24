@@ -1,0 +1,361 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-11",
+  "titel": "Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung",
+  "zeit": "2026-11-29T01:21:08.370Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 61936
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 7443
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 7402
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 7390
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-11-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-11",
+      "titel": "Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Bewerbung /partner-werden",
+          "erwartung": "Schritt „Ihr Betrieb“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 806
+        },
+        {
+          "nr": 2,
+          "name": "Fehlerfall: Weiter ohne Firmenname",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 641
+        },
+        {
+          "nr": 3,
+          "name": "Fehlerfall: Postleitzahl des Betriebs ungültig („3557“)",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 644
+        },
+        {
+          "nr": 4,
+          "name": "„Zurück“ ohne Datenverlust („Region und Einsatzgebiet“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "6 Eingaben unverändert (über „Leistungen“ und zurück)",
+          "dauer_ms": 358
+        },
+        {
+          "nr": 5,
+          "name": "Bewerbung absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer (N)",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0001",
+          "dauer_ms": 291
+        },
+        {
+          "nr": 6,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1760
+        },
+        {
+          "nr": 7,
+          "name": "Prüfung: Bewerbung im Admin",
+          "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0001 (partner, neu)",
+          "dauer_ms": 37
+        },
+        {
+          "nr": 8,
+          "name": "Partnerbetrieb im Admin anlegen und mit der Bewerbung verknüpfen",
+          "erwartung": "Speichern erfolgreich; Postleitzahl, Ort und Umkreis aus der Bewerbung übernommen",
+          "ergebnis": "ok",
+          "detail": "Partnerbetrieb erfolgreich erstellt.; PLZ 35578, Umkreis 30, Stand eingegangen",
+          "dauer_ms": 2244
+        },
+        {
+          "nr": 9,
+          "name": "Direkte Freischaltung aus „Eingegangen“ wird abgelehnt, mit verständlicher Meldung",
+          "erwartung": "Stand bleibt; Meldung nennt den Grund (Reihenfolge der Prüfung)",
+          "ergebnis": "ok",
+          "detail": "Stand eingegangen; Meldung im Admin: „Von „eingegangen“ nach „freigeschaltet“ geht es nicht direkt.“",
+          "dauer_ms": 5854
+        },
+        {
+          "nr": 10,
+          "name": "Prüfung: Stand „In Prüfung“",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.; Stand in-pruefung",
+          "dauer_ms": 5325
+        },
+        {
+          "nr": 11,
+          "name": "Prüfung: Stand „Vertrag versendet“",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.; Stand vertrag-versendet",
+          "dauer_ms": 5284
+        },
+        {
+          "nr": 12,
+          "name": "Prüfung: Stand „Vertrag unterschrieben“",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.; Stand vertrag-unterschrieben",
+          "dauer_ms": 5459
+        },
+        {
+          "nr": 13,
+          "name": "Freischaltung ohne Prüfliste wird abgelehnt, mit verständlicher Meldung",
+          "erwartung": "Stand bleibt „Vertrag unterschrieben“; Meldung nennt die fehlenden Punkte",
+          "ergebnis": "ok",
+          "detail": "Stand vertrag-unterschrieben; Meldung im Admin: „Vor der Freischaltung fehlt (12): Gewerbenachweis prüfen Identität prüfen fachliche Eignung prüfen unterschriebenen Vert“",
+          "dauer_ms": 5031
+        },
+        {
+          "nr": 14,
+          "name": "Prüfliste abhaken (Identität, Leistungsumfang, Ausstattung, Region), Besuch „nicht möglich“ mit Grund, Qualitätsstandard mit Vertragsverweis, Datum der Vertragsunterschrift",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.",
+          "dauer_ms": 8942
+        },
+        {
+          "nr": 15,
+          "name": "Freischaltung nach vollständiger Prüfliste",
+          "erwartung": "Stand „freigeschaltet“ gespeichert",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.; Stand freigeschaltet",
+          "dauer_ms": 5574
+        },
+        {
+          "nr": 16,
+          "name": "Region: Einsatzgebiet mit Umkreis wirksam",
+          "erwartung": "Partnerbetrieb deckt 35578 Wetzlar ab",
+          "ergebnis": "ok",
+          "detail": "Umkreis 30 km, Punkt Region erledigt",
+          "dauer_ms": 23
+        },
+        {
+          "nr": 17,
+          "name": "Leadzuordnung: Anfrage aus 35578 schlägt den Partnerbetrieb vor (Vermittlung „geprüft“)",
+          "erwartung": "Feld „Passende Partnerbetriebe (Vorschlag)“ nennt die Firma",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0016: Prüfschlüsseldienst desktop (erfunden) (Wetzlar): Postleitzahl 35578; Umkreis: 0 km von 35578 (bis 30 km)",
+          "dauer_ms": 8938
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-01-partner-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-02-partner-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-03-admin-partner-meldung.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-04-admin-partner-pruefliste.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-05-admin-partner-freigeschaltet.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-desktop-06-admin-lead-vorschlag.jpg"
+      ],
+      "dauer_ms": 61936,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-11",
+      "titel": "Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Bewerbung /partner-werden",
+          "erwartung": "Schritt „Ihr Betrieb“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 823
+        },
+        {
+          "nr": 2,
+          "name": "Bewerbung absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer (N)",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0002",
+          "dauer_ms": 2097
+        },
+        {
+          "nr": 3,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1679
+        },
+        {
+          "nr": 4,
+          "name": "Prüfung: Bewerbung im Admin",
+          "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0002 (partner, neu)",
+          "dauer_ms": 36
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-11/P-11-iphone-01-partner-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-iphone-02-partner-bestaetigt.jpg"
+      ],
+      "dauer_ms": 7443,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-11",
+      "titel": "Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Bewerbung /partner-werden",
+          "erwartung": "Schritt „Ihr Betrieb“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 801
+        },
+        {
+          "nr": 2,
+          "name": "Bewerbung absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer (N)",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0003",
+          "dauer_ms": 1887
+        },
+        {
+          "nr": 3,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1672
+        },
+        {
+          "nr": 4,
+          "name": "Prüfung: Bewerbung im Admin",
+          "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0003 (partner, neu)",
+          "dauer_ms": 29
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-11/P-11-ipad-01-partner-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-ipad-02-partner-bestaetigt.jpg"
+      ],
+      "dauer_ms": 7402,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-11",
+      "titel": "Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Bewerbung /partner-werden",
+          "erwartung": "Schritt „Ihr Betrieb“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 769
+        },
+        {
+          "nr": 2,
+          "name": "Bewerbung absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer (N)",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0004",
+          "dauer_ms": 2099
+        },
+        {
+          "nr": 3,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1652
+        },
+        {
+          "nr": 4,
+          "name": "Prüfung: Bewerbung im Admin",
+          "erwartung": "Vorgang Art „Partner-Bewerbung“ mit Firma und Postleitzahl",
+          "ergebnis": "ok",
+          "detail": "SM24-N-2026-0004 (partner, neu)",
+          "dauer_ms": 28
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-11/P-11-android-01-partner-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-11/P-11-android-02-partner-bestaetigt.jpg"
+      ],
+      "dauer_ms": 7390,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-11",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

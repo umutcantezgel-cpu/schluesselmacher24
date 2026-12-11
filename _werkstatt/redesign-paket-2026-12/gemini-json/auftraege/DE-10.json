@@ -1,0 +1,80 @@
+{
+  "auftrag": {
+    "auftrag_id": "DE-10",
+    "bild_id": "DE-10",
+    "variante": null,
+    "fassung": "desktop",
+    "titel": "Berechtigungsnachweis",
+    "prioritaet": "P2",
+    "los": "J-07",
+    "nr_im_los": 2,
+    "ziel": "Hinweiskasten Rote Linie R13 (optional)",
+    "seitenverhaeltnis_erzeugen": "1:1",
+    "endformat": null,
+    "datei_final": "src/bilder/illustrationen/sm24-de10-nachweis.webp",
+    "lieferdatei": "DE-10.png",
+    "alt_text": "Leere Ausweiskarte unter einem Autoschlüssel und einem Hausschlüssel",
+    "pruefpunkte": null,
+    "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
+    "quelle_sha256_12": "19a26d275a7e",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-WEISS",
+      "KS-PERSON"
+    ]
+  },
+  "gemini_prompt": {
+    "image_type": "Refined hand-drawn catalogue product illustration: fine dark-grey ink contour lines, delicate pencil hatching in the shadows, soft grey watercolour wash, metallic highlights suggested by leaving the white paper blank.",
+    "scene": [
+      "A blank identity-style card without any face, text or symbols lies under a modern car key and a house key, one corner of the card slightly lifted."
+    ],
+    "camera": [
+      "Three-quarter view from the upper left at about 30 degrees, object turned slightly to the right, filling about 90 percent of the square frame with a small even margin."
+    ],
+    "composition": [
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "background": "Pure white paper background, soft grey contact shadow directly beneath, no cast shadow, no background props.",
+    "colour_palette": "Almost monochrome grey and silver.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections."
+    ],
+    "must_show": [
+      "one blank identity-style card lies beneath the keys",
+      "a modern car key lies over the card",
+      "a house key lies over the card",
+      "one corner of the card is slightly lifted"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "This must be a hand-drawn ink and watercolour illustration on white paper, not a photograph and not a 3D render: visible ink contour lines, pencil hatching and a soft grey wash.",
+      "Keep the paper pure white right up to all four image edges (no grey paper tone, no vignette, no frame, no border) and keep the drawing almost colourless in grey and silver.",
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "1:1",
+      "orientation": "square",
+      "number_of_images": 1,
+      "sentence": "Square image, aspect ratio 1:1."
+    }
+  },
+  "prompt_text": "A blank identity-style card without any face, text or symbols lies under a modern car key and a house key, one corner of the card slightly lifted. Refined hand-drawn catalogue product illustration: fine dark-grey ink contour lines, delicate pencil hatching in the shadows, soft grey watercolour wash, metallic highlights suggested by leaving the white paper blank. Almost monochrome grey and silver. Three-quarter view from the upper left at about 30 degrees, object turned slightly to the right, filling about 90 percent of the square frame with a small even margin. Pure white paper background, soft grey contact shadow directly beneath, no cast shadow, no background props. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Square image, aspect ratio 1:1. This must be a hand-drawn ink and watercolour illustration on white paper, not a photograph and not a 3D render: visible ink contour lines, pencil hatching and a soft grey wash. Keep the paper pure white right up to all four image edges (no grey paper tone, no vignette, no frame, no border) and keep the drawing almost colourless in grey and silver. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

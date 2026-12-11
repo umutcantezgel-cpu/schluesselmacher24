@@ -1,9 +1,12 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
+import { mitFoto } from '@/components/ui/bildstelle';
 import type { ImageSlot } from '@/lib/types';
 
+import { KompaktBild } from './bild-flaeche';
 import { ImagePlaceholder } from './image-placeholder';
+import { KopfBildstelle } from './kopf-bildstelle';
 
 const zeichne = (slot: ImageSlot, compact = false) => renderToStaticMarkup(<ImagePlaceholder slot={slot} compact={compact} />);
 
@@ -97,5 +100,58 @@ describe('ImagePlaceholder – Ausschnitt für kleine Breiten', () => {
     expect(html).not.toContain('sm24-ausschnitt');
     expect(html).not.toContain('--aus-x');
     expect(html).toMatch(/^<div class="[^"]*"><svg/);
+  });
+});
+
+describe('ImagePlaceholder – Foto aus dem Admin (FA-INHALT-04)', () => {
+  const foto = { url: '/api/medien/file/testbild-einfarbig.png', alt: 'Erfundenes Testbild, einfarbig grau', width: 960, height: 720 };
+  const zeichnung: ImageSlot = {
+    stelle: 'startseite-kopf',
+    motif: 'Werkstattfoto: Schlüsselfräse',
+    ratio: '4/3',
+    visual: { generator: 'profilschnitt', params: {} },
+  };
+
+  it('ohne Foto die Zeichnung, mit Foto aus dem Global „Bildstellen“ das Foto mit seinem Alternativtext', () => {
+    expect(zeichne(mitFoto(zeichnung, {}))).toContain('<svg');
+    const html = zeichne(mitFoto(zeichnung, { 'startseite-kopf': foto }));
+    expect(html).not.toContain('<svg');
+    expect(html).toContain('alt="Erfundenes Testbild, einfarbig grau"');
+    expect(html).toContain('aspect-4/3');
+    // next/image: Größen über srcSet, Auslieferung über die Bildoptimierung (WebP), nur der eigene Pfad.
+    expect(html).toContain('/_next/image?url=%2Fapi%2Fmedien%2Ffile%2Ftestbild-einfarbig.png');
+    expect(html).toContain('srcSet=');
+    expect(html).toContain('sizes="(min-width: 1024px) 50vw, 100vw"');
+  });
+
+  it('unterhalb des ersten Bildschirms lädt der Browser erst beim Scrollen', () => {
+    const html = zeichne({ ...zeichnung, bild: foto });
+    expect(html).toContain('loading="lazy"');
+    expect(html).not.toMatch(/fetchPriority/i);
+  });
+
+  it('im Kopf der Seite (KopfBildstelle) lädt das Foto sofort und mit hoher Priorität', () => {
+    const html = renderToStaticMarkup(<KopfBildstelle slot={{ ...zeichnung, bild: foto }} sizes="(min-width: 1024px) 40vw, 100vw" />);
+    expect(html).toMatch(/<img[^>]*fetchPriority="high"/);
+    expect(html).toMatch(/<img[^>]*loading="eager"/);
+    expect(html).not.toContain('loading="lazy"');
+    expect(html).toContain('alt="Erfundenes Testbild, einfarbig grau"');
+    expect(html).toContain('sizes="(min-width: 1024px) 40vw, 100vw"');
+    // Dieselbe Fläche wie jedes andere Foto: festes Seitenverhältnis, gleiche Rahmung.
+    const flaeche = (h: string) => h.match(/<div class="([^"]*)"/)?.[1];
+    expect(flaeche(html)).toBe(flaeche(zeichne({ ...zeichnung, bild: foto })));
+  });
+
+  it('KopfBildstelle ohne Foto zeigt genau dasselbe wie ImagePlaceholder', () => {
+    const ausschnitt = { x: 140, y: 98, breite: 320, hoehe: 140, vollBreite: 480, vollHoehe: 360 };
+    expect(renderToStaticMarkup(<KopfBildstelle slot={zeichnung} frei ausschnitt={ausschnitt} className="x" />)).toBe(
+      renderToStaticMarkup(<ImagePlaceholder slot={zeichnung} frei ausschnitt={ausschnitt} className="x" />),
+    );
+  });
+
+  it('die kompakte Fläche (Infokasten, Warenkorb) zeigt das Foto in der gewünschten Größe', () => {
+    const html = renderToStaticMarkup(<KompaktBild slot={{ ...zeichnung, bild: foto }} sizes="9rem" />);
+    expect(html).toContain('sizes="9rem"');
+    expect(html).toContain('loading="lazy"');
   });
 });

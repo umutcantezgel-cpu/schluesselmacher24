@@ -1,0 +1,504 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-06",
+  "titel": "Gehäuse und Customizing: Produkt, Kompatibilität, Einsendung, Zahlung, Status",
+  "zeit": "2026-11-29T02:18:39.003Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 18556
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10826
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10974
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 10607
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-06-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-06",
+      "titel": "Gehäuse und Customizing: Produkt, Kompatibilität, Einsendung, Zahlung, Status",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Produkt: /autoschluessel/gehaeuse/teile",
+          "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "keine Artikel, Weg „Gehäuse anfragen“",
+          "dauer_ms": 1203
+        },
+        {
+          "nr": 2,
+          "name": "Customizing: /autoschluessel/customizing",
+          "erwartung": "Seite erreichbar, Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 723
+        },
+        {
+          "nr": 3,
+          "name": "Gehäuse-Anfrage öffnen",
+          "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 673
+        },
+        {
+          "nr": 4,
+          "name": "Fehlerfall: Weiter ohne Fahrzeug",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 629
+        },
+        {
+          "nr": 5,
+          "name": "„Zurück“ ohne Datenverlust („Wie viele Tasten hat der Schlüssel?“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "3 Eingaben unverändert (über „Fotos von Schlüssel und Fahrzeugschein“ und zurück)",
+          "dauer_ms": 1388
+        },
+        {
+          "nr": 6,
+          "name": "Fehlerfall: falsche Datei als Fahrzeugschein",
+          "erwartung": "Server lehnt ab",
+          "ergebnis": "ok",
+          "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
+          "dauer_ms": 667
+        },
+        {
+          "nr": 7,
+          "name": "Einsendung vorbereiten: drei Schlüsselfotos und Fahrzeugschein",
+          "erwartung": "vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 5",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 8,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0065",
+          "dauer_ms": 457
+        },
+        {
+          "nr": 9,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1660
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0065 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 126, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 31
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0065",
+          "dauer_ms": 1725
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Leistung Customizing, Fahrzeug, Unterlagen",
+          "erwartung": "Leistung Customizing, Fahrzeug, Unterlagen",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein, fahrzeugschein/fahrzeugschein",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Reiter am Gehäuse-Vorgang",
+          "erwartung": "Übersicht, Kontakt, Zahlung, E-Mails (eine Freigabe mit Preis gibt es nur für Foto-Anfragen)",
+          "ergebnis": "ok",
+          "detail": "Übersicht, Vermittlung, Kontakt, Zahlung, E-Mails, Notizen und Verlauf",
+          "dauer_ms": 1621
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Kompatibilität geprüft, Status „In Prüfung“",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.",
+          "dauer_ms": 2494
+        },
+        {
+          "nr": 15,
+          "name": "Status beim Kunden (Terminstatus mit Nummer und E-Mail)",
+          "erwartung": "Status „In Prüfung“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "Admin in-pruefung; Kunde „In Prüfung“",
+          "dauer_ms": 1205
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0065",
+          "id": 126,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "In der frischen Datenbank gibt es keine Gehäuseartikel (Artikel liefert die Inhaberin, MA-67); Produkt und Kompatibilität sind darum nur als Anfrage prüfbar.",
+        "Gehäuse-Anfrage im Admin ohne Reiter „Freigabe“ (Reiter: Übersicht, Vermittlung, Kontakt, Zahlung, E-Mails, Notizen und Verlauf); Preis und Zahlung laufen nach der Prüfung außerhalb dieses Vorgangs (Mail, Rückruf oder Shop-Artikel). Bitte mit der Inhaberin klären (OFFENE FRAGE).",
+        "Zahlung der Gehäuse-Freigabe: Der Zahlungslink entsteht nur mit Online-Zahlung (Stripe); in der Testumgebung nicht prüfbar."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-06/P-06-desktop-01-gehaeuse-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-06/P-06-desktop-02-admin-sm24-a-2026-0065.jpg",
+        "bilder/arbeit/FA-QA-01/P-06/P-06-desktop-03-gehaeuse-status.jpg"
+      ],
+      "dauer_ms": 18556,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-06",
+      "titel": "Gehäuse und Customizing: Produkt, Kompatibilität, Einsendung, Zahlung, Status",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Produkt: /autoschluessel/gehaeuse/teile",
+          "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "keine Artikel, Weg „Gehäuse anfragen“",
+          "dauer_ms": 1010
+        },
+        {
+          "nr": 2,
+          "name": "Customizing: /autoschluessel/customizing",
+          "erwartung": "Seite erreichbar, Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 700
+        },
+        {
+          "nr": 3,
+          "name": "Gehäuse-Anfrage öffnen",
+          "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 681
+        },
+        {
+          "nr": 4,
+          "name": "Einsendung vorbereiten: drei Schlüsselfotos und Fahrzeugschein",
+          "erwartung": "vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 4",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 5,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0066",
+          "dauer_ms": 2075
+        },
+        {
+          "nr": 6,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1703
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0066 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 127, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 33
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0066",
+          "dauer_ms": 1688
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Leistung Customizing, Fahrzeug, Unterlagen",
+          "erwartung": "Leistung Customizing, Fahrzeug, Unterlagen",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0066",
+          "id": 127,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "In der frischen Datenbank gibt es keine Gehäuseartikel (Artikel liefert die Inhaberin, MA-67); Produkt und Kompatibilität sind darum nur als Anfrage prüfbar."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-06/P-06-iphone-01-gehaeuse-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-06/P-06-iphone-02-admin-sm24-a-2026-0066.jpg"
+      ],
+      "dauer_ms": 10826,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-06",
+      "titel": "Gehäuse und Customizing: Produkt, Kompatibilität, Einsendung, Zahlung, Status",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Produkt: /autoschluessel/gehaeuse/teile",
+          "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "keine Artikel, Weg „Gehäuse anfragen“",
+          "dauer_ms": 1054
+        },
+        {
+          "nr": 2,
+          "name": "Customizing: /autoschluessel/customizing",
+          "erwartung": "Seite erreichbar, Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 711
+        },
+        {
+          "nr": 3,
+          "name": "Gehäuse-Anfrage öffnen",
+          "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 692
+        },
+        {
+          "nr": 4,
+          "name": "Einsendung vorbereiten: drei Schlüsselfotos und Fahrzeugschein",
+          "erwartung": "vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 4",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 5,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0067",
+          "dauer_ms": 1668
+        },
+        {
+          "nr": 6,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1678
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0067 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 128, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 33
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0067",
+          "dauer_ms": 1681
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Leistung Customizing, Fahrzeug, Unterlagen",
+          "erwartung": "Leistung Customizing, Fahrzeug, Unterlagen",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0067",
+          "id": 128,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "In der frischen Datenbank gibt es keine Gehäuseartikel (Artikel liefert die Inhaberin, MA-67); Produkt und Kompatibilität sind darum nur als Anfrage prüfbar."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-06/P-06-ipad-01-gehaeuse-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-06/P-06-ipad-02-admin-sm24-a-2026-0067.jpg"
+      ],
+      "dauer_ms": 10974,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-06",
+      "titel": "Gehäuse und Customizing: Produkt, Kompatibilität, Einsendung, Zahlung, Status",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Produkt: /autoschluessel/gehaeuse/teile",
+          "erwartung": "Seite erreichbar; Artikel oder klarer Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "keine Artikel, Weg „Gehäuse anfragen“",
+          "dauer_ms": 1031
+        },
+        {
+          "nr": 2,
+          "name": "Customizing: /autoschluessel/customizing",
+          "erwartung": "Seite erreichbar, Weg in die Anfrage",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 682
+        },
+        {
+          "nr": 3,
+          "name": "Gehäuse-Anfrage öffnen",
+          "erwartung": "Schritt „Ihr Wunsch und Ihr Fahrzeug“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 657
+        },
+        {
+          "nr": 4,
+          "name": "Einsendung vorbereiten: drei Schlüsselfotos und Fahrzeugschein",
+          "erwartung": "vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 4",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 5,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0068",
+          "dauer_ms": 2063
+        },
+        {
+          "nr": 6,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1649
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0068 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 129, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 32
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0068",
+          "dauer_ms": 1638
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Leistung Customizing, Fahrzeug, Unterlagen",
+          "erwartung": "Leistung Customizing, Fahrzeug, Unterlagen",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0068",
+          "id": 129,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "In der frischen Datenbank gibt es keine Gehäuseartikel (Artikel liefert die Inhaberin, MA-67); Produkt und Kompatibilität sind darum nur als Anfrage prüfbar."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-06/P-06-android-01-gehaeuse-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-06/P-06-android-02-admin-sm24-a-2026-0068.jpg"
+      ],
+      "dauer_ms": 10607,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-06",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

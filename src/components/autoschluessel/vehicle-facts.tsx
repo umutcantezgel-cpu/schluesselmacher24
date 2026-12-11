@@ -23,7 +23,7 @@ export function formatModelYears(model: Pick<VehicleModel, 'yearFrom' | 'yearTo'
 /** Kennzeichnung, ob das Fahrzeug zum Anlernen mitkommen muss; die Erklärung sitzt im Chip. */
 export function OnSiteBadge({ required }: { required: boolean }) {
   return required ? (
-    <Badge tone="primary">
+    <Badge tone="accent">
       Fahrzeug zum Anlernen nötig
       <InfoTip hint={ON_SITE_HINT} className="-my-1 -mr-1" />
     </Badge>
@@ -35,7 +35,7 @@ export function OnSiteBadge({ required }: { required: boolean }) {
 /** Baujahre als Mono-Feld in der Chipzeile des Kopfes. */
 export function BaujahrFeld({ years }: { years: string }) {
   return (
-    <span className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+    <span className="text-caption font-semibold text-foreground-muted">
       Baujahre · <span className="normal-case tabular-nums text-foreground">{years}</span>
     </span>
   );

@@ -3,25 +3,50 @@
 import { getRecord, vorgangAendern } from '@/lib/data';
 import { createPayment, paymentStatus } from '@/lib/integrations';
 import { checkoutAbrufen } from '@/lib/integrations/stripe';
+import { PARTNER_ZAHLUNG, istPartnerAnfrage } from '@/lib/auftragsweg';
 import { FOTOANFRAGE_ZAHLUNG, istFotoanfrage } from '@/lib/foto-freigabe';
 import { verifyAccessToken } from '@/lib/server/access-token';
+import { neuBuchenWeg } from '@/lib/server/autoschluessel-buchung';
+import { OHNE_SPEICHER } from '@/lib/server/ohne-speicher';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
 import { terminNochBezahlbar } from '@/lib/zahlung/ansicht';
 import { sitzungVerbuchen } from '@/lib/zahlung/verbuchen';
+import type { BusinessRecord } from '@/lib/types';
+import { istVorschauMitVerwaltung } from '@/lib/umgebung';
 
 export interface ZahlungFortsetzenErgebnis {
   ok: boolean;
   /** Zahlungsseite, auf die der Browser weitergeleitet wird. */
   url?: string;
   meldung?: string;
-  /** Termin verfallen: Adresse für eine neue Buchung. */
+  /**
+   * Termin verfallen: Adresse für eine neue Buchung — beim Termin aus einer Freigabe deren Buchungsseite
+   * (persönlicher Link der Anfrage), sonst der Assistent (B28-AUTO-01B).
+   */
   neuBuchen?: string;
+  /** Termin aus einer Freigabe, deren Link nicht mehr gilt: Weg zum Kontakt statt einer neuen Buchung. */
+  kontakt?: string;
 }
 
-const NEU_BUCHEN = '/autoschluessel/anfrage';
 const UNGUELTIG = 'Dieser Link ist ungültig. Bitte nutzen Sie den Link aus Ihrer Bestätigung.';
 const FEHLER = 'Die Zahlung konnte gerade nicht gestartet werden. Bitte versuchen Sie es in einigen Minuten erneut.';
 const ABGELAUFEN = 'Die Reservierung ist abgelaufen – bitte buchen Sie den Termin neu.';
+
+/**
+ * Antwort, wenn ein Termin neu gebucht werden muss: mit Weg zur Buchung, beim Termin aus einer Freigabe, deren
+ * Link nicht mehr gilt, mit Hinweis und Weg zum Kontakt (B28-AUTO-01B).
+ */
+async function neuBuchenAntwort(
+  vorgang: BusinessRecord,
+  token: string,
+  meldung: string,
+  ohneLink: string,
+): Promise<ZahlungFortsetzenErgebnis> {
+  const weg = await neuBuchenWeg(vorgang, token);
+  return weg.art === 'link'
+    ? { ok: false, meldung, neuBuchen: weg.href }
+    : { ok: false, meldung: `${ohneLink} ${weg.text}`, kontakt: weg.href };
+}
 
 /**
  * „Jetzt bezahlen“ / „Erneut bezahlen“ auf der Bestellseite.
@@ -33,6 +58,9 @@ const ABGELAUFEN = 'Die Reservierung ist abgelaufen – bitte buchen Sie den Ter
  * Zahlung erteilt der Kunde den Auftrag.
  */
 export async function zahlungFortsetzen(eingabe: { recordId: string; token: string }): Promise<ZahlungFortsetzenErgebnis> {
+  // Vorschau mit Verwaltung: keine Zahlung starten, nichts am Vorgang ändern (wie createRecord). Im Schaufenster
+  // gibt es ohnehin keinen Vorgang zum Link.
+  if (istVorschauMitVerwaltung()) return { ok: false, meldung: OHNE_SPEICHER };
   if (!(await allowRequest(LIMITS.zahlung))) return { ok: false, meldung: RATE_LIMIT_MESSAGE };
   const { recordId, token } = eingabe ?? {};
   if (typeof recordId !== 'string' || typeof token !== 'string' || recordId.length > 40) {
@@ -43,21 +71,24 @@ export async function zahlungFortsetzen(eingabe: { recordId: string; token: stri
   if (!vorgang || !verifyAccessToken(token, vorgang.accessTokenHash)) return { ok: false, meldung: UNGUELTIG };
 
   const zahlung = vorgang.payment;
-  if (!zahlung) return { ok: false, meldung: 'Für diesen Vorgang ist keine Online-Zahlung vorgesehen.' };
-  if (zahlung.status === 'bezahlt' || zahlung.status === 'erstattet') {
-    return { ok: false, meldung: 'Dieser Vorgang ist bereits bezahlt.' };
+  if (!zahlung) return { ok: false, meldung: 'Hierfür ist keine Online-Zahlung vorgesehen.' };
+  // „Teilweise erstattet“ (FA-KERN-04) ist ebenfalls schon bezahlt.
+  if (zahlung.status === 'bezahlt' || zahlung.status === 'erstattet' || zahlung.status === 'teilweise-erstattet') {
+    return { ok: false, meldung: 'Das ist bereits bezahlt. Sie müssen nichts mehr tun.' };
   }
   const termin = vorgang.kind === 'termin';
   if (vorgang.status === 'storniert') {
     return termin
-      ? { ok: false, meldung: 'Dieser Termin ist storniert.', neuBuchen: NEU_BUCHEN }
-      : { ok: false, meldung: 'Dieser Vorgang ist storniert.' };
+      ? neuBuchenAntwort(vorgang, token, 'Dieser Termin ist storniert.', 'Dieser Termin ist storniert.')
+      : { ok: false, meldung: 'Das ist storniert. Eine Zahlung ist nicht mehr möglich.' };
   }
   if (vorgang.status === 'nicht-moeglich') {
-    return { ok: false, meldung: 'Für diesen Vorgang ist keine Zahlung möglich.' };
+    return { ok: false, meldung: 'Hierfür ist gerade keine Zahlung möglich. Bitte rufen Sie uns an, wenn Sie etwas anderes erwartet haben.' };
   }
   const foto = istFotoanfrage(vorgang);
-  if (foto && vorgang.status !== 'freigegeben') {
+  // Partner-Anfrage ohne Festpreis (FA-KERN-03): bezahlt wird erst nach der Freigabe mit Gesamtpreis.
+  const partnerAnfrage = istPartnerAnfrage(vorgang);
+  if ((foto || partnerAnfrage) && vorgang.status !== 'freigegeben') {
     return { ok: false, meldung: 'Für diese Anfrage ist derzeit keine Zahlung möglich. Wir melden uns bei Ihnen.' };
   }
   if (!paymentStatus().configured) {
@@ -85,9 +116,13 @@ export async function zahlungFortsetzen(eingabe: { recordId: string; token: stri
       }
     }
 
+    // Ein Termin, den das Team schon bearbeitet, wird nicht neu gebucht (E6-OPUS-04, wie auf der Vorgangsseite).
+    if (termin && vorgang.status !== 'neu') {
+      return { ok: false, meldung: 'Ihr Termin wird bereits bearbeitet. Zur Anzahlung melden wir uns bei Ihnen.' };
+    }
     // Neue Zahlungsseite — beim Termin nur, solange er reserviert ist.
     if (termin && (zahlung.status !== 'offen' || !terminNochBezahlbar(vorgang, new Date()) || zahlung.checkoutSessionId)) {
-      return { ok: false, meldung: ABGELAUFEN, neuBuchen: NEU_BUCHEN };
+      return await neuBuchenAntwort(vorgang, token, ABGELAUFEN, 'Die Reservierung ist abgelaufen.');
     }
 
     const ergebnis = await createPayment({
@@ -96,7 +131,15 @@ export async function zahlungFortsetzen(eingabe: { recordId: string; token: stri
       recordKind: vorgang.kind,
       amountCents: zahlung.amountCents,
       scope: zahlung.scope,
-      description: termin ? 'Anzahlung Autoschlüssel-Termin' : foto ? FOTOANFRAGE_ZAHLUNG : 'Bestellung',
+      // Partnerweg (FA-KERN-03): Gesamtbetrag, nie nur die Anzahlung.
+      description:
+        zahlung.scope === 'gesamt' && (termin || partnerAnfrage)
+          ? PARTNER_ZAHLUNG
+          : termin
+            ? 'Anzahlung Autoschlüssel-Termin'
+            : foto
+              ? FOTOANFRAGE_ZAHLUNG
+              : 'Bestellung',
       accessToken: token,
       customerEmail: vorgang.contact.email,
       lines: vorgang.lines,
@@ -107,7 +150,7 @@ export async function zahlungFortsetzen(eingabe: { recordId: string; token: stri
 
     const at = new Date().toISOString();
     await vorgangAendern(vorgang.id, (v) => {
-      if (!v.payment || v.payment.status === 'bezahlt' || v.payment.status === 'erstattet') return null;
+      if (!v.payment || v.payment.status === 'bezahlt' || v.payment.status === 'erstattet' || v.payment.status === 'teilweise-erstattet') return null;
       return {
         payment: {
           ...v.payment,

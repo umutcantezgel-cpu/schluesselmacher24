@@ -5,10 +5,29 @@ import { antwortAdresse, idempotenzSchluessel, sendeVorlage, vorlagenKontext } f
 import { testmail } from '../../lib/mail/vorlagen/testmail';
 import { enthaeltPlatzhalter, istPlatzhalter } from '../../lib/platzhalter';
 import { mailKonfiguration } from '../../lib/umgebung';
+import { labelWegStand } from '../../lib/versand/label-weg';
 import type { Einstellungen as EinstellungenDoc } from '../../payload-types';
 import { hatRolle, istInhaber, istTeam } from '../access/rollen';
 import { VERSANDKLASSEN, euroFeld, zeitfensterFeld } from '../fields/gemeinsam';
 import { nachGlobalAenderung } from '../hooks/revalidate';
+
+/** Einsende-Varianten (A-050): feste Kennungen, damit Server und Begleitschein sie sicher erkennen. */
+const EINSENDE_VARIANTEN = [
+  { label: 'DHL Paket', value: 'dhl-paket' },
+  { label: 'Einschreiben Einwurf', value: 'einschreiben-einwurf' },
+  { label: 'Einschreiben Wert', value: 'einschreiben-wert' },
+] as const;
+
+const EINLIEFERUNG = [
+  { label: 'Briefkasten', value: 'briefkasten' },
+  { label: 'Filiale', value: 'filiale' },
+  { label: 'Paketshop', value: 'paketshop' },
+] as const;
+
+const EINSENDE_EMPFEHLUNGEN = [
+  { label: 'Originalschlüssel (wertvoll, mit Elektronik)', value: 'originalschluessel' },
+  { label: 'Autoschlüssel', value: 'autoschluessel' },
+] as const;
 
 const WOCHENTAGE = [
   { label: 'Montag', value: '1' },
@@ -200,7 +219,10 @@ export const Einstellungen: GlobalConfig = {
                 type: 'text',
                 label: 'E-Mail',
                 required: true,
-                admin: { width: '50%' },
+                admin: {
+                  width: '50%',
+                  description: 'Die Adresse für Kunden. Sie muss auf schluesselmacher24.de liegen, sonst hält die Livegang-Prüfung die Veröffentlichung an.',
+                },
                 // Solange Platzhalter hinterlegt sind, darf hier noch Platzhaltertext stehen.
                 validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) =>
                   siblingData?.platzhalter || (typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
@@ -249,16 +271,48 @@ export const Einstellungen: GlobalConfig = {
           ],
         },
         {
-          label: 'Öffnungszeiten',
+          label: 'Erreichbarkeit',
           fields: [
+            {
+              name: 'erreichbarkeit',
+              type: 'group',
+              label: 'Erreichbarkeit für Kunden',
+              admin: {
+                description:
+                  'Steht in der Fußzeile, auf der Kontaktseite, auf den Standortseiten und in den strukturierten Daten. '
+                  + 'Feste Öffnungszeiten zeigt die Seite nicht: Die Werkstatt arbeitet nach Termin.',
+              },
+              fields: [
+                { name: 'kernaussage', type: 'text', label: 'Kernaussage', defaultValue: '24 Stunden erreichbar' },
+                {
+                  name: 'zeilen',
+                  type: 'textarea',
+                  label: 'Weitere Zeilen',
+                  defaultValue: 'Notdienst rund um die Uhr\nWerkstatt und persönliche Beratung nach Terminvereinbarung',
+                  admin: { description: 'Eine Aussage je Zeile.' },
+                },
+                {
+                  name: 'rundUmDieUhr',
+                  type: 'checkbox',
+                  label: 'Am Telefon an allen Tagen rund um die Uhr erreichbar',
+                  defaultValue: true,
+                  admin: { description: 'Mit Haken steht das auch in den Angaben für Suchmaschinen (Kontakt, nicht Ladenöffnung).' },
+                },
+              ],
+            },
             {
               name: 'oeffnungszeiten',
               type: 'array',
-              label: 'Öffnungszeiten',
+              label: 'Terminzeiten der Werkstatt',
               labels: { singular: 'Tag', plural: 'Tage' },
+              admin: {
+                description:
+                  'Nur für die Terminvergabe: In diesen Zeiten dürfen buchbare Zeitfenster liegen. '
+                  + 'Auf der Seite erscheinen sie nicht als Öffnungszeiten.',
+              },
               fields: [
                 { name: 'tag', type: 'select', label: 'Wochentag', required: true, options: WOCHENTAGE },
-                { ...zeitfensterFeld('zeiten', 'Geöffnet'), admin: { description: 'Leer lassen = geschlossen.' } },
+                { ...zeitfensterFeld('zeiten', 'Termine möglich'), admin: { description: 'Leer lassen = an diesem Tag keine Termine.' } },
               ],
             },
           ],
@@ -274,7 +328,15 @@ export const Einstellungen: GlobalConfig = {
               { name: 'terminMinuten', type: 'number', label: 'Terminlänge (Minuten)', required: true, min: 15, max: 480, admin: { width: '34%', step: 15 } },
             ] },
             { type: 'row', fields: [
-              euroFeld('anzahlung', 'Anzahlung', { required: true, admin: { width: '34%', step: 0.01 } }),
+              euroFeld('anzahlung', 'Anzahlung', {
+                required: true,
+                admin: {
+                  width: '34%',
+                  step: 0.01,
+                  // B28-AUTO-01: Vorschlag für die Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (Standard 49,90 €).
+                  description: 'Betrag in Euro inklusive Umsatzsteuer. Vorschlag beim Freigeben einer Autoschlüssel-Anfrage zur Terminbuchung (Standard 49,90 €).',
+                },
+              }),
               euroFeld('anzahlungMin', 'Anzahlung mindestens', { required: true, admin: { width: '33%', step: 0.01 } }),
               euroFeld('anzahlungMax', 'Anzahlung höchstens', { required: true, admin: { width: '33%', step: 0.01 } }),
             ] },
@@ -298,6 +360,30 @@ export const Einstellungen: GlobalConfig = {
               min: 0,
               max: 14,
               admin: { step: 1, description: 'Wie viele Tage vor dem Termin der Kunde eine Erinnerung erhält. 0 = keine Erinnerung.' },
+            },
+            {
+              // Regionaler Eigenbereich (FA-KERN-03, A-049): Aufträge aus diesen Postleitzahlen laufen als
+              // regionaler Direkttermin mit Anzahlung. Ohne Angabe gilt 35*.
+              name: 'eigenbereich',
+              type: 'group',
+              label: 'Regionaler Eigenbereich',
+              admin: {
+                description:
+                  'Postleitzahlen, für die ein Termin als regionaler Direkttermin gilt (Anzahlung, Rest beim Termin). '
+                  + 'Außerhalb läuft er über die Hauptzentrale oder, wenn eingeschaltet, über einen Partnerbetrieb.',
+              },
+              fields: [
+                { type: 'row', fields: [
+                  { name: 'bezeichnung', type: 'text', label: 'Bezeichnung', defaultValue: 'Wetzlar und Umgebung', admin: { width: '40%' } },
+                  {
+                    name: 'postleitzahlen',
+                    type: 'text',
+                    label: 'Postleitzahlen',
+                    defaultValue: '35*',
+                    admin: { width: '60%', description: 'Kommagetrennt, auch Bereiche wie 35* oder 355*. Leer = 35*.' },
+                  },
+                ] },
+              ],
             },
           ],
         },
@@ -324,6 +410,75 @@ export const Einstellungen: GlobalConfig = {
                 { name: 'produktklassen', type: 'select', label: 'Passend für', hasMany: true, required: true, options: VERSANDKLASSEN },
               ],
             },
+            {
+              name: 'einsenden',
+              type: 'group',
+              label: 'Schlüssel einschicken',
+              admin: {
+                description:
+                  'Ohne Versandlabel bekommt der Kunde einen Begleitschein und frankiert selbst; die Seite nennt das Porto unten als Empfehlung und schreibt nie „kostenlos“. Das Versandlabel braucht einen Vertrag mit dem Versanddienstleister und dessen Zugangsdaten (Variablen in Vercel).',
+              },
+              fields: [
+                {
+                  name: 'labelAktiv',
+                  type: 'checkbox',
+                  label: 'Versandlabel aktiv (nur mit Vertrag und Zugang)',
+                  defaultValue: false,
+                  admin: { description: 'Die Kosten für das Label werden mit dem Auftrag berechnet. Was noch fehlt, steht im Feld darunter.' },
+                },
+                {
+                  // Welcher Weg aktiv ist und was für das DHL-Paket-Label fehlt (FA-SHOP-03B). Nur Anzeige, nicht gespeichert.
+                  name: 'labelWeg',
+                  type: 'textarea',
+                  label: 'Aktiver Versandweg',
+                  virtual: true,
+                  admin: { readOnly: true },
+                  hooks: { afterRead: [({ siblingData }) => labelWegStand({ einstellungen: { labelAktiv: siblingData?.labelAktiv === true } }).zeilen.join('\n')] },
+                },
+                { type: 'row', fields: [
+                  euroFeld('aufpreisVersichert', 'Aufpreis versichert', { defaultValue: 0, admin: { width: '50%', step: 0.01 } }),
+                  euroFeld('aufpreisUnversichert', 'Aufpreis unversichert', { defaultValue: 0, admin: { width: '50%', step: 0.01 } }),
+                ] },
+                { type: 'row', fields: [
+                  euroFeld('portoVersichert', 'Porto versichert (Empfehlung)', { defaultValue: 4.45, admin: { width: '34%', step: 0.01 } }),
+                  euroFeld('portoUnversichert', 'Porto unversichert (Empfehlung)', { defaultValue: 1.8, admin: { width: '33%', step: 0.01 } }),
+                  { name: 'haftungVersichert', type: 'number', label: 'Haftung versichert (Euro)', defaultValue: 25, min: 0, admin: { width: '33%', step: 1 } },
+                ] },
+                { name: 'portoStand', type: 'text', label: 'Stand der Portopreise', defaultValue: 'Deutsche Post, Preise ab 1.1.2026: Einschreiben 4,45 €, Großbrief 1,80 €' },
+                {
+                  // Varianten des Inhabers (FA-13, A-050). Die Felder darüber gelten nur noch für ältere Vorgänge.
+                  name: 'varianten',
+                  type: 'array',
+                  label: 'Versandvarianten für die Einsendung',
+                  labels: { singular: 'Variante', plural: 'Varianten' },
+                  admin: {
+                    description:
+                      'Was der Kunde beim Einschicken wählt. Haftung und Porto nur mit Beleg eintragen; ohne Porto steht „Porto laut Post, bitte dort prüfen“. '
+                      + 'Die Felder „versichert“ und „unversichert“ oben gelten nur noch für ältere Vorgänge. Leer: Es gelten die Startwerte.',
+                  },
+                  fields: [
+                    { type: 'row', fields: [
+                      { name: 'kennung', type: 'select', label: 'Kennung', required: true, options: [...EINSENDE_VARIANTEN], admin: { width: '34%' } },
+                      { name: 'bezeichnung', type: 'text', label: 'Bezeichnung', required: true, admin: { width: '33%' } },
+                      { name: 'aktiv', type: 'checkbox', label: 'Aktiv', defaultValue: true, admin: { width: '33%' } },
+                    ] },
+                    { name: 'einsatz', type: 'text', label: 'Einsatz in einem Satz', required: true },
+                    { type: 'row', fields: [
+                      { name: 'haftung', type: 'number', label: 'Haftung (Euro)', min: 0, admin: { width: '34%', step: 1, description: 'Leer: nicht belegt.' } },
+                      { name: 'sendungsverfolgung', type: 'checkbox', label: 'Sendungsverfolgung', admin: { width: '33%' } },
+                      { name: 'einlieferung', type: 'select', label: 'Einlieferung', hasMany: true, options: [...EINLIEFERUNG], admin: { width: '33%' } },
+                    ] },
+                    { type: 'row', fields: [
+                      euroFeld('porto', 'Porto laut Post oder DHL', { admin: { width: '34%', step: 0.01, description: 'Leer: nicht belegt.' } }),
+                      euroFeld('aufpreis', 'Aufpreis des Betriebs', { defaultValue: 0, admin: { width: '33%', step: 0.01 } }),
+                      { name: 'nurSonderfall', type: 'checkbox', label: 'Nur Sonderfall', admin: { width: '33%', description: 'Nur mit Freigabe am Vorgang oder bestätigtem Hinweis.' } },
+                    ] },
+                    { name: 'portoStand', type: 'text', label: 'Stand und Quelle des Portos' },
+                    { name: 'empfohlenFuer', type: 'select', label: 'Empfohlen für', hasMany: true, options: [...EINSENDE_EMPFEHLUNGEN] },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {
@@ -332,7 +487,7 @@ export const Einstellungen: GlobalConfig = {
           description: 'Wie lange hochgeladene Unterlagen aufbewahrt werden (Tage).',
           fields: [
             { type: 'row', fields: [
-              { name: 'fahrzeugschein', type: 'number', label: 'Fahrzeugschein', required: true, min: 1, admin: { width: '25%' } },
+              { name: 'fahrzeugschein', type: 'number', label: 'Fahrzeugschein und Nachweise', required: true, min: 1, admin: { width: '25%', description: 'Auch Sicherungskarte und Vollmacht.' } },
               { name: 'schluesselfotos', type: 'number', label: 'Schlüsselfotos', required: true, min: 1, admin: { width: '25%' } },
               { name: 'grundrisse', type: 'number', label: 'Grundrisse', required: true, min: 1, admin: { width: '25%' } },
               { name: 'projektunterlagen', type: 'number', label: 'Projektunterlagen', required: true, min: 1, admin: { width: '25%' } },

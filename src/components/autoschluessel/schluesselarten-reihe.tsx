@@ -51,8 +51,8 @@ export function SchluesselartenReihe({
         aria-label={kopf ? 'Schlüsselarten' : undefined}
         className={cn(
           kopf
-            ? '-mx-5 flex snap-x snap-mandatory overflow-x-auto border-y border-border px-5 scroll-px-5 contain-inline-size sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:border-b-0 md:px-0 md:scroll-px-0'
-            : 'grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-4',
+            ? '-mx-5 flex overflow-x-auto overscroll-x-contain border-y border-border px-5 scroll-px-5 contain-inline-size sm:-mx-6 sm:px-6 sm:scroll-px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:border-b-0 md:px-0 md:scroll-px-0'
+            : 'grid grid-cols-2 gap-3 lg:grid-cols-4',
         )}
       >
         {SCHLUESSELARTEN_REIHE.map(({ art, typ }, index) => {
@@ -60,11 +60,11 @@ export function SchluesselartenReihe({
             'flex flex-col',
             kopf
               ? `shrink-0 basis-3/4 snap-start border-r border-border p-4 first:pl-0 md:basis-auto md:border-b md:py-5 ${index % 2 === 0 ? 'md:pl-0 md:pr-5' : 'md:border-r-0 md:pl-5 md:pr-0'}`
-              : 'bg-surface p-4 sm:p-5',
+              : 'rounded-karte bg-surface-muted p-5 sm:p-6',
           );
           const inhalt = (
             <>
-              <p className="font-mono text-caption tabular-nums text-foreground-subtle">
+              <p className="text-caption font-semibold tabular-nums text-foreground-muted">
                 {String(index + 1).padStart(2, '0')}
               </p>
               <div className="sm24-reveal" style={motionStyle(index * 0.12)}>
@@ -86,7 +86,7 @@ export function SchluesselartenReihe({
           );
           // Kopf: jede Karte wartet auf ihr Sichtbarwerden (mobil rechts außerhalb der Leiste, E7 Bildrate).
           return kopf ? (
-            <InView key={art} as="li" threshold={0.25} className={klasse}>
+            <InView key={art} as="li" threshold={0.25} kennung="B-21" className={klasse}>
               {inhalt}
             </InView>
           ) : (
@@ -96,7 +96,7 @@ export function SchluesselartenReihe({
           );
         })}
       </ol>
-      <figcaption className="mt-3 font-mono text-caption text-foreground-subtle">
+      <figcaption className="mt-3 text-caption text-foreground-muted">
         Schematische Darstellung, nicht maßstäblich.
       </figcaption>
     </figure>

@@ -2,7 +2,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getCollection, getPageContent } from '@/lib/data';
+import { getCollection, getHersteller, getPageContent, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
+import { TutorialHinweis } from '@/components/tutorial/tutorial-hinweis';
+import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
+import { systemeFuerSperrschliessung } from '@/lib/konfigurator/hersteller-angabe';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -10,20 +14,23 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GpsrAngaben } from '@/components/recht/gpsr-angaben';
 
 import { Konfigurator } from './konfigurator';
+import { SeitenDaten } from '@/components/seo/seiten-daten';
+import { hilfeAus } from '@/components/forms/hilfe-daten';
+import { formBilder } from './form-bilder';
 
 const ROUTE = 'gleichschliessende-zylinder/konfigurator';
 
-const FALLBACK_TITLE = 'Gleichschließende Zylinder konfigurieren';
+const FALLBACK_TITLE = 'Gleichschließung zusammenstellen';
 const FALLBACK_DESCRIPTION =
-  'Zylinder für mehrere Türen mit einer gemeinsamen Schließung zusammenstellen: Bauform, '
-  + 'Maß A und Maß B, Funktion, Stückzahl und Anzahl der gemeinsamen Schlüssel.';
+  'Legen Sie für jede Tür eine Position an: Bauform, Maße, Funktion und Anzahl gemeinsamer Schlüssel. Am '
+  + 'Ende legen Sie die Zusammenstellung in den Warenkorb.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
   return {
     title: page?.seo.title ?? FALLBACK_TITLE,
     description: page?.seo.description ?? FALLBACK_DESCRIPTION,
-    alternates: { canonical: `/${ROUTE}` },
+    ...seoAdresse(page?.seo, { canonical: `/${ROUTE}` }),
   };
 }
 
@@ -36,13 +43,25 @@ const RELATED_LINKS = [
 ];
 
 export default async function CylinderConfiguratorPage() {
-  const [page, catalog] = await Promise.all([
+  const [page, catalog, hersteller, tutorialsSchritt] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
+    getHersteller(),
+    // Maße und Funktion wählt man im selben Schritt: ein Block mit einer Überschrift, jedes Tutorial nur einmal.
+    tutorialVerweiseFuer('gleichschliessende-zylinder-messen', 'gleichschliessende-zylinder-funktion'),
   ]);
+  // BKS, ABUS und weitere Systeme mit dem Bereich „Sperrschließungen“ (FA-SHOP-04B); Logos nur mit Freigabe (R12).
+  const systeme = systemeFuerSperrschliessung(hersteller);
+
+  // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
+  const crumbs = [
+    { href: '/gleichschliessende-zylinder', label: 'Gleichschließende Zylinder' },
+    { href: `/${ROUTE}`, label: 'Konfigurator' },
+  ];
 
   return (
     <>
+      <SeitenDaten pfad={`/${ROUTE}`} name={page?.headline ?? 'Gleichschließende Zylinder zusammenstellen'} crumbs={crumbs} />
       <PageHeader
         art="arbeit"
         eyebrow={PROCESS_LABELS.direktkauf.label}
@@ -52,38 +71,46 @@ export default async function CylinderConfiguratorPage() {
           ?? 'Legen Sie für jede Tür eine Position an. Am Ende sehen Sie die vollständige '
             + 'Preisaufstellung und legen die Zusammenstellung in den Warenkorb.'
         }
-        crumbs={[
-          { href: '/gleichschliessende-zylinder', label: 'Gleichschließende Zylinder' },
-          { href: `/${ROUTE}`, label: 'Konfigurator' },
-        ]}
+        crumbs={crumbs}
       />
 
       <Section tight>
-        <Konfigurator catalog={catalog} />
+        <Konfigurator
+          hilfe={hilfeAus(await getSettings())}
+          catalog={catalog}
+          formBilder={formBilder()}
+          systeme={systeme}
+          tutorialHinweise={{
+            messen:
+              tutorialsSchritt.length > 0 ? (
+                <TutorialHinweis
+                  verweise={tutorialsSchritt}
+                  variante="verweis"
+                  neuesFenster
+                  ort="gleichschliessende-zylinder-messen gleichschliessende-zylinder-funktion"
+                />
+              ) : undefined,
+          }}
+        />
         <GpsrAngaben info={catalog.gpsr} className="mt-12 max-w-3xl" />
       </Section>
 
       {/* Zusatzabstand, damit die feste Ablauf-Navigation nichts verdeckt. */}
-      <Section id="weiterfuehrend" tone="muted" tight className="pb-28 md:pb-14">
-        <SectionHeading
-          nummer="01"
-          eyebrow="Weiterführend"
-          title="Wenn Sie vorher etwas nachlesen möchten"
-          className="[&_h2]:text-title [&_h2]:tracking-normal"
-        />
+      <Section id="weiterfuehrend" labelledBy="weiterfuehrend-titel" tone="muted" tight className="pb-28 md:pb-14">
+        <SectionHeading id="weiterfuehrend-titel" title="Wenn Sie vorher etwas nachlesen möchten" />
         <ul className="mt-8 border-t border-border">
           {RELATED_LINKS.map((link) => (
             <li key={link.href} className="border-b border-border">
               <Link
                 href={link.href}
-                className="group flex min-h-touch-lg items-center justify-between gap-4 py-5 transition-colors duration-quick hover:text-primary"
+                className="group flex min-h-touch-lg items-center justify-between gap-4 py-5 transition-colors duration-quick hover:text-accent"
               >
-                <span className="text-title-sm font-semibold text-foreground group-hover:text-primary">
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">
                   {link.label}
                 </span>
                 <GlyphPfeilRechts
                   size={18}
-                  className="shrink-0 text-foreground-muted transition duration-quick ease-standard motion-reduce:transition-none group-hover:text-primary group-focus-visible:text-primary zeiger:group-hover:translate-x-1"
+                  className="shrink-0 text-foreground-muted transition duration-quick ease-standard ruhig:transition-none group-hover:text-accent group-focus-visible:text-accent zeiger:group-hover:translate-x-1"
                 />
               </Link>
             </li>

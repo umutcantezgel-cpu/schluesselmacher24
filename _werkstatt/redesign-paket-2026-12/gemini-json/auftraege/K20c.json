@@ -1,0 +1,96 @@
+{
+  "auftrag": {
+    "auftrag_id": "K20c",
+    "bild_id": "K20",
+    "variante": "c",
+    "fassung": "desktop",
+    "titel": "Knaufzylinder, Seitenansicht",
+    "prioritaet": "P1",
+    "los": "J-15",
+    "nr_im_los": 3,
+    "ziel": "`forms[knauf].figure` (Zylinder-Konfigurator, Form „Knaufzylinder“); Symbolbild",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3, mit Alpha (weißer Grund entfernt nach Dokument 17)",
+    "datei_final": "src/bilder/kategorien/sm24-k20-zylinder-knauf.webp",
+    "lieferdatei": "K20c.png",
+    "alt_text": "Symbolbild: Knaufzylinder in exakter Seitenansicht, vernickelt, ohne Prägung (KI-generiert)",
+    "pruefpunkte": "(1) exakte Seitenansicht; Knauf sitzt koaxial auf der Achse und schwebt nicht; (2) Schließbart mittig, Befestigungsgewinde im Steg; (3) vernickelt, keine Prägung, kein Logo; Kennzeichnung später „KI-generiert · Symbolbild“",
+    "quelle": "prompts/14-K20-S-c.txt",
+    "quelle_sha256_12": "2b4f468b4160",
+    "nachbesserung": "Ersetzt den Master von Livegang 14 (F5 Nr. 087): Er zeigt den Knaufzylinder leicht schräg statt in exakter Seitenansicht (Sichtprüfung Livegang 15, A-101; Rückfrage MA-73).",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-WEISS",
+      "KS-PERSON"
+    ]
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging.",
+    "scene": [
+      "A single euro-profile knob cylinder in nickel-plated brass with a satin finish, shown without any key and with plain surfaces without any stamped or engraved marks.",
+      "Exact side view perpendicular to the cylinder axis, the long side facing the camera, the cylinder lying horizontally with the round upper body at the top and the narrower lower web at the bottom.",
+      "The left half ends in a flat end face, an oval turning knob with a flat grip is fixed on the axis of the right half, the cam sits in the middle and points down, and the threaded fixing hole is visible in the web below the cam."
+    ],
+    "critical_details": [
+      "The light shows only as soft, even highlights on the satin metal of the cylinder and its knob, while the pure white background around it stays completely empty."
+    ],
+    "composition": [
+      "The product group is centred and its longest side fills about 80 percent of the frame.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours."
+    ],
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one single euro-profile knob cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+      "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+      "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+      "the left half ends in a flat end face",
+      "an oval turning knob with a flat grip fixed on the axis of the right half",
+      "the cam in the middle, pointing down",
+      "the threaded fixing hole visible in the web below the cam"
+    ],
+    "checkpoints": [
+      "Exact side view without perspective: no end face and no keyway visible.",
+      "The knob sits coaxially on the cylinder axis and does not float.",
+      "The cam sits in the middle; the threaded fixing hole is in the web below it.",
+      "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border, and no shadow at all, not even a contact shadow beneath the product.",
+      "Camera exactly level with the cylinder axis and square to its long side, like a technical side elevation shot from a distance with a long telephoto lens: no perspective, no three-quarter view, no view from above or below.",
+      "Neither end face is visible: both ends of the body, and the knob if there is one, show only their straight side outline, never an ellipse or a circle; the top and bottom outlines of the body run perfectly horizontal and parallel over the full length.",
+      "In this exact side view the keyway on the end face cannot be seen; the general rule about a visible keyway on the face gives way to the exact side view, and the cylinder must never be turned to show the keyway."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "A single euro-profile knob cylinder in nickel-plated brass with a satin finish, shown without any key and with plain surfaces without any stamped or engraved marks. Exact side view perpendicular to the cylinder axis, the long side facing the camera, the cylinder lying horizontally with the round upper body at the top and the narrower lower web at the bottom. The left half ends in a flat end face, an oval turning knob with a flat grip is fixed on the axis of the right half, the cam sits in the middle and points down, and the threaded fixing hole is visible in the web below the cam. Photorealistic e-commerce packshot, isolated on a pure white background for a clean cut-out, no shadow, no reflection, no props, no packaging. The product group is centred and its longest side fills about 80 percent of the frame. Even soft studio lighting from above and both sides, neutral 5000 K, crisp edges, realistic brushed and polished metal, true neutral colours. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine studio photograph from a professional camera: fine machining marks and natural grain in the metal, crisp but natural edges, faint real softbox reflections, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. The light shows only as soft, even highlights on the satin metal of the cylinder and its knob, while the pure white background around it stays completely empty. The white background must stay pure white (#FFFFFF) right up to all four image edges: no grey floor, no vignette, no gradient at the border, and no shadow at all, not even a contact shadow beneath the product. Camera exactly level with the cylinder axis and square to its long side, like a technical side elevation shot from a distance with a long telephoto lens: no perspective, no three-quarter view, no view from above or below. Neither end face is visible: both ends of the body, and the knob if there is one, show only their straight side outline, never an ellipse or a circle; the top and bottom outlines of the body run perfectly horizontal and parallel over the full length. In this exact side view the keyway on the end face cannot be seen; the general rule about a visible keyway on the face gives way to the exact side view, and the cylinder must never be turned to show the keyway."
+}

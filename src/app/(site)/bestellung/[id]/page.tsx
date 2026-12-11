@@ -11,17 +11,29 @@ import { mailStatus, paymentStatus, storageStatus } from '@/lib/integrations';
 import { widerrufErklaerenHref } from '@/lib/navigation';
 import { formatCents, formatDate, formatDateTime, formatDuration } from '@/lib/format';
 import { mailHinweis } from '@/lib/mail/hinweise';
-import { vorgangOrtText } from '@/lib/terminort';
-import type { OrderLine, OrderTotals, PaymentInfo, RecordKind, RecordStatus, SummarySection } from '@/lib/types';
+import { vorgangOrtText, werkstattAnschrift } from '@/lib/terminort';
+import { auftragswegVon, auftragswegZeilen, istPartnerAnfrage, terminortZeile } from '@/lib/auftragsweg';
+import { ERST_MIT_BUCHUNG, freigabeZeilen, restZahlartenText, terminBuchenPfad, terminFreigabeOffen } from '@/lib/autoschluessel-anfrage';
+import type { OrderLine, OrderTotals, PaymentInfo, RecordStatus, SummarySection } from '@/lib/types';
+import { naechsteSchritte } from '@/lib/wege/naechste-schritte';
+import { begleitscheinAnzeigen, einsendeAngebotFuerVorgang } from '@/lib/einsenden/schein';
+import { einsendeKundenStatus, einsendeStand, kundenEinsendeSendung, nummerEintragWeg } from '@/lib/einsenden/sendung';
+import { istEinsendung, type EinsendePayload } from '@/lib/einsenden/vorgang';
+import { defaults } from '@/lib/data/defaults';
+import { VERPACKUNG_HINWEIS } from '@/lib/versand/varianten';
+import { ART_FUER_KUNDEN, kundenErstattung, kundenSendung } from '@/lib/kundenstatus';
 import { zahlungsAnsicht } from '@/lib/zahlung/ansicht';
+import { neuBuchenWeg, type NeuBuchenWeg } from '@/lib/server/autoschluessel-buchung';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { PageHeader } from '@/components/layout/page-header';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
+import { VarianteBeschreibung } from '../../schluessel-einschicken/versand-variante';
 import { FotoErgebnis } from './foto-ergebnis';
 import { JetztBezahlen } from './jetzt-bezahlen';
+import { SendungsnummerFormular } from './sendungsnummer-formular';
 
 interface BestellungSeiteProps {
   params: Promise<{ id: string }>;
@@ -32,33 +44,11 @@ interface BestellungSeiteProps {
   searchParams: Promise<{ t?: string | string[]; abbruch?: string | string[]; rueckkehr?: string | string[] }>;
 }
 
-type Tonfall = 'neutral' | 'primary' | 'accent' | 'success' | 'warning' | 'danger' | 'outline';
-
-const KIND_LABELS: Record<RecordKind, string> = {
-  bestellung: 'Bestellung',
-  anfrage: 'Anfrage',
-  termin: 'Termin',
-  projekt: 'Projekt',
-  partner: 'Partner-Bewerbung',
-};
-
-const STATUS_LABELS: Record<RecordStatus, string> = {
-  neu: 'Eingegangen',
-  'in-pruefung': 'In Prüfung',
-  geprueft: 'Geprüft',
-  freigegeben: 'Freigegeben',
-  'nicht-moeglich': 'Nicht möglich',
-  'wartet-auf-kunde': 'Wartet auf Ihre Rückmeldung',
-  'in-fertigung': 'In Fertigung',
-  terminiert: 'Termin vereinbart',
-  versendet: 'Versendet',
-  abgeschlossen: 'Abgeschlossen',
-  storniert: 'Storniert',
-};
+type Tonfall = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'outline';
 
 const STATUS_TONE: Record<RecordStatus, Tonfall> = {
-  neu: 'primary',
-  'in-pruefung': 'primary',
+  neu: 'accent',
+  'in-pruefung': 'accent',
   geprueft: 'accent',
   freigegeben: 'success',
   'nicht-moeglich': 'danger',
@@ -73,8 +63,9 @@ const STATUS_TONE: Record<RecordStatus, Tonfall> = {
 const PAYMENT_LABELS: Record<PaymentInfo['status'], string> = {
   offen: 'Offen',
   bezahlt: 'Bezahlt',
-  fehlgeschlagen: 'Fehlgeschlagen',
+  fehlgeschlagen: 'Nicht abgeschlossen',
   erstattet: 'Erstattet',
+  'teilweise-erstattet': 'Teilweise erstattet',
 };
 
 const PAYMENT_TONE: Record<PaymentInfo['status'], Tonfall> = {
@@ -82,6 +73,7 @@ const PAYMENT_TONE: Record<PaymentInfo['status'], Tonfall> = {
   bezahlt: 'success',
   fehlgeschlagen: 'danger',
   erstattet: 'neutral',
+  'teilweise-erstattet': 'neutral',
 };
 
 const PAYMENT_SCOPE_LABELS: Record<PaymentInfo['scope'], string> = {
@@ -104,7 +96,7 @@ export const metadata: Metadata = {
 function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: OrderTotals }) {
   return (
     <section className="border-t border-border pt-8">
-      <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Positionen</p>
+      <p className="text-caption font-semibold text-foreground-muted">Positionen</p>
       <h2 className="mt-1 text-title font-semibold text-foreground">Bestellte Artikel</h2>
 
       <ul className="mt-6 divide-y divide-border border-y border-border">
@@ -112,14 +104,14 @@ function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: O
           <li key={`${line.productId}-${index}`} className="py-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <p className="text-body font-semibold text-foreground">{line.label}</p>
-              <p className="font-mono text-body font-semibold tabular-nums text-foreground">{formatCents(line.totalCents)}</p>
+              <p className="text-body font-semibold tabular-nums text-foreground">{formatCents(line.totalCents)}</p>
             </div>
             {line.details && (
               <p className="mt-1 whitespace-pre-line text-small leading-relaxed text-foreground-muted">
                 {line.details}
               </p>
             )}
-            <p className="mt-1 text-small text-foreground-muted"><span className="font-mono tabular-nums">{line.qty}</span> Stück zu je <span className="font-mono tabular-nums">{formatCents(line.unitPriceCents)}</span> · inkl. <span className="font-mono tabular-nums">{line.vatPercent}</span> % USt.</p>
+            <p className="mt-1 text-small text-foreground-muted"><span className="tabular-nums">{line.qty}</span> Stück zu je <span className="tabular-nums">{formatCents(line.unitPriceCents)}</span> · inkl. <span className="tabular-nums">{line.vatPercent}</span> % USt.</p>
           </li>
         ))}
       </ul>
@@ -128,21 +120,21 @@ function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: O
         <dl className="mt-6 space-y-3 text-small">
           <div className="flex flex-wrap justify-between gap-4">
             <dt className="text-foreground-muted">Artikel</dt>
-            <dd className="font-mono tabular-nums text-foreground">{formatCents(totals.itemsCents)}</dd>
+            <dd className="font-semibold tabular-nums text-foreground">{formatCents(totals.itemsCents)}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-4">
             <dt className="text-foreground-muted">
               Versand{totals.shippingLabel ? ` · ${totals.shippingLabel}` : ''}
             </dt>
-            <dd className="font-mono tabular-nums text-foreground">{formatCents(totals.shippingCents)}</dd>
+            <dd className="font-semibold tabular-nums text-foreground">{formatCents(totals.shippingCents)}</dd>
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-border pt-4">
             <dt className="text-body font-semibold text-foreground">Gesamtbetrag</dt>
-            <dd className="font-mono text-title-sm font-semibold tabular-nums text-foreground">{formatCents(totals.totalCents)}</dd>
+            <dd className="text-title font-bold tabular-nums text-foreground">{formatCents(totals.totalCents)}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-4">
             <dt className="text-foreground-muted">Enthaltene Umsatzsteuer</dt>
-            <dd className="font-mono tabular-nums text-foreground">{formatCents(totals.vatCents)}</dd>
+            <dd className="font-semibold tabular-nums text-foreground">{formatCents(totals.vatCents)}</dd>
           </div>
         </dl>
       )}
@@ -151,6 +143,25 @@ function BestelltePositionen({ lines, totals }: { lines: OrderLine[]; totals?: O
 }
 
 const erster = (wert: string | string[] | undefined) => (Array.isArray(wert) ? wert[0] : wert);
+
+/**
+ * „Termin neu buchen“ (B28-AUTO-01B): ein Link zur Buchung (Assistent bzw. Buchungsseite der Freigabe) oder,
+ * wenn der persönliche Link der Freigabe nicht mehr gilt, der Hinweis mit dem Weg zum Kontakt.
+ */
+function NeuBuchenVerweis({ weg }: { weg: NeuBuchenWeg }) {
+  return weg.art === 'link' ? (
+    <Link href={weg.href} className="font-semibold text-accent hover:underline">
+      Termin neu buchen
+    </Link>
+  ) : (
+    <>
+      {weg.text}{' '}
+      <Link href={weg.href} className="font-semibold text-accent hover:underline">
+        Kontakt aufnehmen
+      </Link>
+    </>
+  );
+}
 
 async function loadAuthorisedRecord(props: BestellungSeiteProps) {
   const [{ id }, suche] = await Promise.all([props.params, props.searchParams]);
@@ -161,52 +172,6 @@ async function loadAuthorisedRecord(props: BestellungSeiteProps) {
   if (!record || !token || !verifyAccessToken(token, record.accessTokenHash)) return null;
   return { record, token, abbruch: erster(suche.abbruch) === '1', rueckkehr: erster(suche.rueckkehr) === '1' };
 }
-
-/** Nächste Schritte je Art des Vorgangs. */
-const SCHRITTE: Record<RecordKind, Array<{ titel: string; text: string }>> = {
-  bestellung: [
-    { titel: 'Prüfung Ihrer Angaben', text: 'Wir prüfen Code, Maße und Zusammenstellung, bevor etwas gefertigt wird.' },
-    { titel: 'Zahlung', text: 'Gefertigt wird nach Zahlungseingang. Solange die Zahlung offen ist, können Sie sie hier fortsetzen.' },
-    {
-      titel: 'Fertigung und Versand',
-      text: 'Danach fertigen wir Ihre Bestellung und versenden sie auf dem von Ihnen gewählten Weg. Sie werden über jeden Schritt informiert.',
-    },
-  ],
-  termin: [
-    { titel: 'Anzahlung', text: 'Mit der Anzahlung ist Ihr Zeitfenster fest für Sie reserviert. Sie wird auf den Gesamtpreis angerechnet.' },
-    { titel: 'Prüfung Ihrer Angaben', text: 'Wir prüfen Fahrzeug, Unterlagen und Leistung und melden uns, falls etwas fehlt.' },
-    { titel: 'Termin', text: 'Wir sind zum vereinbarten Termin für Sie da. Über Änderungen informieren wir Sie per E-Mail.' },
-  ],
-  anfrage: [
-    { titel: 'Sichtung', text: 'Wir sichten Ihre Angaben und Unterlagen.' },
-    { titel: 'Rückmeldung', text: 'Wir melden uns mit einem Angebot oder dem nächsten Schritt.' },
-  ],
-  projekt: [
-    { titel: 'Sichtung', text: 'Wir sichten Ihre Angaben und Unterlagen.' },
-    { titel: 'Rückmeldung', text: 'Wir melden uns mit einem Angebot oder einem Vorschlag für einen Termin vor Ort.' },
-  ],
-  partner: [
-    { titel: 'Prüfung', text: 'Wir prüfen Ihre Angaben zu Betrieb, Leistungen und Qualifikation.' },
-    { titel: 'Rückmeldung', text: 'Wir melden uns mit dem nächsten Schritt.' },
-  ],
-};
-
-/** Schlüssel nach Vorlage: Prüfung → Freigabe, Rückfrage oder Absage → Auftrag per Zahlung (Erg. Leitfaden §2). */
-const SCHRITTE_FOTOANFRAGE: Array<{ titel: string; text: string }> = [
-  { titel: 'Prüfung Ihrer Fotos', text: 'Wir bestimmen Profil und Rohling und prüfen, ob eine Anfertigung nach Ihrer Vorlage möglich ist.' },
-  {
-    titel: 'Ergebnis',
-    text: 'Sie erhalten die Freigabe mit Preis, eine Rückfrage oder — wenn es nicht geht — eine Absage. Die Prüfung ist noch keine Fertigungszusage.',
-  },
-  {
-    titel: 'Auftrag mit der Zahlung',
-    text: 'Nach der Freigabe erteilen Sie den Auftrag, indem Sie über Ihren persönlichen Link bezahlen. Erst danach fertigen wir.',
-  },
-  {
-    titel: 'Anfertigung',
-    text: 'Brauchen wir das Original, senden Sie es nach der Anleitung aus der Freigabe ein. Über jeden Schritt informieren wir Sie per E-Mail.',
-  },
-];
 
 export default async function BestellungSeite(props: BestellungSeiteProps) {
   // Persönliche Daten: immer zur Anfragezeit rendern, nie aus einem Seiten-Cache.
@@ -221,9 +186,33 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
     ? einsendeAnschrift((await getSettings().catch(() => null))?.company)
     : [];
 
-  const kindLabel = KIND_LABELS[record.kind];
-  const schritte = fotoanfrage ? SCHRITTE_FOTOANFRAGE : SCHRITTE[record.kind];
+  const kindLabel = ART_FUER_KUNDEN[record.kind];
+  // Kundenstatus aus einer Quelle (E6-OPUS-04): dieselben Wörter wie im Terminstatus; bei der Einsendung
+  // mit Sendungsnummer zusätzlich der Stand „unterwegs zu uns“ (FA-SHOP-03B).
+  const stand = einsendeKundenStatus(record);
+  const sendung = kundenSendung(record);
+  // Dieselben Schritte wie in der Bestätigung am Ende des Weges (G-38, R4).
+  const schritte = naechsteSchritte(record);
   const freigegeben = fotoanfrage && record.status === 'freigegeben';
+  // Einsendung (E6-OPUS-02): eigene Namen für die ersten Status, Begleitschein bis zum Eingang.
+  const begleitscheinHref = begleitscheinAnzeigen(record)
+    ? `/bestellung/${encodeURIComponent(record.id)}/begleitschein?t=${encodeURIComponent(token)}`
+    : null;
+  // Versandvarianten mit Kosten vor dem Begleitschein (A-050, Punkt 4): bei der Einsendung die gewählte,
+  // bei der Freigabe mit Einsendung die Wahl zwischen den Varianten, je mit eigenem Begleitschein.
+  const sendIn = (await getSettings().catch(() => null))?.sendIn ?? defaults.settings().sendIn!;
+  const versandAngebot = begleitscheinHref ? einsendeAngebotFuerVorgang(record, sendIn) : null;
+  // Sendung des Kunden zu uns (FA-SHOP-03B): Nummer nachtragen, solange wir die Sendung erwarten.
+  const zuUns = kundenEinsendeSendung(record, sendIn);
+  const einsendeSchritte = einsendeStand(record);
+  const einsendung = istEinsendung(record);
+  // Freigabe mit Einsendung ohne angebotene Variante: nichts zu wählen, also kein Formular, sondern der Weg zur Kontaktseite.
+  const eintragWeg = nummerEintragWeg(record, versandAngebot?.optionen ?? []);
+  const nummerEintragbar = eintragWeg !== null;
+  const ohneVariante = eintragWeg === 'kontakt';
+  const gewaehlteVariante = einsendung && versandAngebot
+    ? [...versandAngebot.optionen, ...versandAngebot.sonderfaelle].find((o) => o.art === (record.payload as unknown as EinsendePayload).versand)
+    : undefined;
   const zahlung = zahlungsAnsicht(record, {
     online: paymentStatus().configured,
     abbruch: geladen.abbruch,
@@ -240,8 +229,8 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
   if (mail) hinweise.push(mail);
   if (record.uploads.length > 0 && !storageStatus().configured) {
     hinweise.push(
-      'Ihre Dateien konnten noch nicht dauerhaft gespeichert werden. Wir melden uns, '
-      + 'falls wir sie erneut benötigen.',
+      'Ihre Dateien sind noch nicht dauerhaft gespeichert. '
+      + 'Brauchen wir sie noch einmal, melden wir uns bei Ihnen.',
     );
   }
 
@@ -292,39 +281,60 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
     });
   }
 
+  // Terminort und Beträge (FA-KERN-03): bei Autoschlüssel-Terminen und Partner-Anfragen.
+  const weg = record.kind === 'termin' || istPartnerAnfrage(record) ? auftragswegVon(record) : undefined;
+  const terminort = weg ? terminortZeile(weg, werkstattAnschrift((await getSettings().catch(() => null))?.company)?.city, record.appointment?.location) : null;
+  if (weg) {
+    // Den Rest erst nach dem Zahlungseingang zeigen: Vorher ist nichts angerechnet, und ein Rest neben dem
+    // offenen Betrag wäre missverständlich.
+    const zahlungOffen = Boolean(record.payment && record.payment.status !== 'bezahlt' && record.payment.status !== 'teilweise-erstattet');
+    const betraege = auftragswegZeilen(record).filter(([name]) => name !== 'Auftragsweg' && !(zahlungOffen && name.startsWith('Rest')));
+    // Zahlart des Rests, wie das Team sie bei der Freigabe genannt hat (B28-AUTO-01).
+    const restZahlart = weg !== 'partner' ? restZahlartenText(record.payload?.restZahlarten as unknown[] | undefined) : null;
+    if (restZahlart && !betraege.some(([name]) => name === 'Zahlart beim Termin')) betraege.push(['Zahlart des Rests', restZahlart]);
+    if (betraege.length) abschnitte.push({ title: 'Beträge', rows: betraege.map(([label, value]) => ({ label, value })) });
+  }
+  // Freigegebene kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): verbindlicher Preis und der Weg zur Terminbuchung.
+  const terminBuchbar = terminFreigabeOffen(record);
+  // Termin verfallen oder storniert (B28-AUTO-01B): Ein Termin aus einer Freigabe führt zurück auf deren
+  // Buchungsseite, solange ihr persönlicher Link gilt, sonst Hinweis mit Kontakt; ältere Termine in den Assistenten.
+  const neuBuchen = zahlung?.neuBuchen ? await neuBuchenWeg(record, token) : null;
+  if (terminBuchbar) {
+    abschnitte.push({ title: 'Verbindlicher Preis', rows: freigabeZeilen(record.terminFreigabe).map(([label, value]) => ({ label, value })) });
+  }
+
   return (
     <>
       <PageHeader
         art="arbeit"
         eyebrow={record.kind === 'bestellung' ? 'Direkt kaufen' : kindLabel}
-        title={freigegeben ? 'Anfrage freigegeben' : `${kindLabel} eingegangen`}
+        title={stand.titel}
         lead={
           freigegeben
             ? 'Wir können Ihren Schlüssel nach Ihrer Vorlage anfertigen. Mit der Zahlung erteilen Sie den Auftrag.'
-            : 'Wir haben Ihren Vorgang aufgenommen. Bitte bewahren Sie die Vorgangsnummer auf — damit finden Sie den Stand jederzeit wieder.'
+            : 'Bitte heben Sie die Vorgangsnummer auf. Mit ihr und Ihrer E-Mail-Adresse sehen Sie den Stand jederzeit nach.'
         }
         crumbs={[{ href: `/bestellung/${record.id}`, label: `${kindLabel} ${record.reference}` }]}
       />
 
       <div className="shell py-8 md:py-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-gutter">
-          {/* Abschnittsnummern zählt CSS (.sm24-zaehlung): Artikel und Zahlung erscheinen nur mit Daten */}
-          <div className="sm24-zaehlung space-y-12 lg:col-span-7">
+          <div className="space-y-12 lg:col-span-7">
             {/* Vorgangsnummer und Stand */}
             <section className="border-t border-border pt-8">
-              <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Bestätigung</p>
+              <p className="text-caption font-semibold text-foreground-muted">Bestätigung</p>
               <h2 className="mt-1 text-title font-semibold text-foreground">Ihre Vorgangsnummer</h2>
               <p className="mt-4 select-all break-all font-mono text-headline font-bold tabular-nums text-foreground">
                 {record.reference}
               </p>
               <p className="mt-3 text-small leading-relaxed text-foreground-muted">
-                Ein Klick auf die Nummer markiert sie vollständig — danach können Sie sie
-                kopieren. Eingegangen am {formatDateTime(record.createdAt)}.
+                Ein Klick auf die Nummer markiert sie ganz. Dann können Sie sie kopieren.
+                Eingegangen am {formatDateTime(record.createdAt)}.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 <Badge tone={STATUS_TONE[record.status]}>
-                  Status: {STATUS_LABELS[record.status]}
+                  Status: {stand.label}
                 </Badge>
                 {record.payment && (
                   <Badge tone={PAYMENT_TONE[record.payment.status]}>
@@ -344,6 +354,175 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
               </Alert>
             )}
 
+            {/* Was gerade geschieht, in einfacher Sprache; nach dem Versand mit Sendungsnummer (G-25). */}
+            <div className="space-y-3">
+              <p className="max-w-measure text-body text-foreground-muted">{stand.text}</p>
+              {terminort && <p className="max-w-measure text-body font-semibold text-foreground">{terminort}</p>}
+              {sendung && (
+                <p className="text-small text-foreground">
+                  {[sendung.dienstleister, sendung.nummer && `Sendungsnummer ${sendung.nummer}`].filter(Boolean).join(', ')}
+                  {sendung.link && (
+                    <a
+                      href={sendung.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-accent hover:underline"
+                    >
+                      Sendung verfolgen
+                      <GlyphPfeilRechts size={18} />
+                    </a>
+                  )}
+                </p>
+              )}
+            </div>
+
+            {terminBuchbar && (
+              <section className="border-t border-border pt-8">
+                <h2 className="text-title-sm font-semibold text-foreground">Termin buchen</h2>
+                <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
+                  {record.terminFreigabe?.bookedReference
+                    ? `Zu dieser Anfrage haben Sie den Termin ${record.terminFreigabe.bookedReference} gebucht. Ist er storniert, weil die Anzahlung nicht eingegangen ist, können Sie hier neu buchen.`
+                    : `Wir haben Ihre Anfrage geprüft. Wählen Sie jetzt Ihren Termin. ${ERST_MIT_BUCHUNG}`}
+                </p>
+                <Link
+                  href={terminBuchenPfad(record.id, token)}
+                  className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
+                >
+                  Termin wählen und verbindlich buchen
+                  <GlyphPfeilRechts size={18} />
+                </Link>
+              </section>
+            )}
+
+            {begleitscheinHref && (
+              <section className="border-t border-border pt-8">
+                <h2 className="text-title-sm font-semibold text-foreground">Begleitschein</h2>
+                <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
+                  Drucken Sie den Begleitschein aus und legen Sie ihn dem Schlüssel bei. {VERPACKUNG_HINWEIS} Die Anschrift steht auf dem Begleitschein.
+                </p>
+                {einsendung || !versandAngebot ? (
+                  <>
+                    {gewaehlteVariante && (
+                      <div className="mt-4 max-w-measure rounded-karte bg-surface-muted p-5 text-small text-foreground-muted sm:p-6">
+                        <p className="font-semibold text-foreground">Ihr Versand: {gewaehlteVariante.titel}</p>
+                        <p className="mt-1">
+                          <VarianteBeschreibung option={gewaehlteVariante} mitStand />
+                        </p>
+                      </div>
+                    )}
+                    <a
+                      href={begleitscheinHref}
+                      className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
+                    >
+                      Begleitschein herunterladen (PDF)
+                      <GlyphPfeilRechts size={18} />
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
+                      Wählen Sie, wie Sie den Schlüssel schicken. Ihre Wahl steht auf dem Begleitschein; die Kosten sehen Sie vorher.
+                    </p>
+                    <ul className="mt-4 grid max-w-measure gap-4">
+                      {versandAngebot.optionen.map((option) => (
+                        <li key={option.art} className="rounded-karte bg-surface-muted p-5 text-small text-foreground-muted sm:p-6">
+                          <p className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
+                            {option.titel}
+                            {option.empfohlen && <Badge tone="success">Empfehlung</Badge>}
+                            {option.nurSonderfall && <Badge tone="outline">Sonderfall, von uns freigegeben</Badge>}
+                          </p>
+                          <p className="mt-1">
+                            <VarianteBeschreibung option={option} mitStand />
+                          </p>
+                          <a
+                            href={`${begleitscheinHref}&v=${encodeURIComponent(option.art)}`}
+                            className="mt-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-accent hover:underline"
+                          >
+                            Begleitschein für {option.titel} (PDF)
+                            <GlyphPfeilRechts size={18} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+            )}
+
+            {(zuUns || nummerEintragbar) && (
+              <section className="border-t border-border pt-8">
+                <h2 className="text-title-sm font-semibold text-foreground">Ihre Sendung an uns</h2>
+                {zuUns ? (
+                  <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground">
+                    {[zuUns.variante, zuUns.dienstleister].filter(Boolean).join(', ')}
+                    {(zuUns.variante || zuUns.dienstleister) && ': '}
+                    Sendungsnummer <span className="select-all break-all font-mono tabular-nums">{zuUns.nummer}</span>
+                    {zuUns.link && (
+                      <a
+                        href={zuUns.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-2 inline-flex min-h-touch items-center gap-1.5 font-semibold text-accent hover:underline"
+                      >
+                        Sendung verfolgen
+                        <GlyphPfeilRechts size={18} />
+                      </a>
+                    )}
+                  </p>
+                ) : ohneVariante ? null : (
+                  <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
+                    Haben Sie den Schlüssel abgeschickt? Tragen Sie die Sendungsnummer vom Einlieferungsbeleg ein. Dann sehen Sie und wir, wo die Sendung ist.
+                  </p>
+                )}
+                {nummerEintragbar && ohneVariante && (
+                  <p className="mt-2 max-w-measure text-small leading-relaxed text-foreground-muted">
+                    Haben Sie den Schlüssel abgeschickt? Nennen Sie uns die Sendungsnummer bitte über die{' '}
+                    <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
+                      Kontaktseite
+                    </Link>
+                    .
+                  </p>
+                )}
+                {nummerEintragbar && !ohneVariante && (
+                  <SendungsnummerFormular
+                    recordId={record.id}
+                    token={token}
+                    gespeichert={zuUns?.nummer}
+                    {...(!einsendung && versandAngebot
+                      ? {
+                          varianten: versandAngebot.optionen.map((o) => ({ art: o.art, titel: o.titel })),
+                          // Ohne gespeicherte Wahl keine Vorauswahl: Der Kunde wählt die Art von seinem Begleitschein.
+                          vorauswahl: record.einsendeSendung?.variant,
+                        }
+                      : {})}
+                  />
+                )}
+              </section>
+            )}
+
+            {einsendeSchritte && (
+              <section className="border-t border-border pt-8">
+                <h2 className="text-title-sm font-semibold text-foreground">Stand Ihrer Einsendung</h2>
+                <ol className="mt-4 max-w-measure divide-y divide-border border-y border-border">
+                  {einsendeSchritte.map((schritt) => (
+                    <li
+                      key={schritt.kennung}
+                      className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-small"
+                      aria-current={schritt.stand === 'aktuell' ? 'step' : undefined}
+                    >
+                      <span className={schritt.stand === 'offen' ? 'text-foreground-muted' : 'font-semibold text-foreground'}>
+                        {schritt.titel}
+                        {schritt.zusatz && <span className="ml-2 break-all font-mono font-normal tabular-nums">{schritt.zusatz}</span>}
+                      </span>
+                      <span className="text-foreground-muted">
+                        {schritt.stand === 'erledigt' ? 'erledigt' : schritt.stand === 'aktuell' ? 'jetzt' : 'folgt'}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
             {fotoanfrage && <FotoErgebnis record={record} einsendeAnschrift={einsendeZeilen} />}
 
             {positionen && <BestelltePositionen lines={positionen} totals={record.totals} />}
@@ -351,7 +530,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
             {/* Zahlung */}
             {record.payment && (
               <section className="border-t border-border pt-8">
-                <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Abrechnung</p>
+                <p className="text-caption font-semibold text-foreground-muted">Abrechnung</p>
                 <h2 className="mt-1 text-title font-semibold text-foreground">Zahlung</h2>
 
                 <dl className="mt-6 divide-y divide-border border-y border-border text-small">
@@ -359,7 +538,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                     <dt className="text-foreground-muted">
                       {PAYMENT_SCOPE_LABELS[record.payment.scope]}
                     </dt>
-                    <dd className="font-mono text-body font-semibold tabular-nums text-foreground">
+                    <dd className="text-body font-semibold tabular-nums text-foreground">
                       {formatCents(record.payment.amountCents)}
                     </dd>
                   </div>
@@ -379,16 +558,18 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                   )}
                 </dl>
 
+                {kundenErstattung(record) && (
+                  <p className="mt-6 text-body leading-relaxed text-foreground">{kundenErstattung(record)}</p>
+                )}
+
                 {zahlung && (
                   <div className="mt-6 space-y-4">
                     <Alert tone={zahlung.ton} title={zahlung.titel} role={zahlung.ton === 'info' ? 'status' : 'note'}>
                       {zahlung.text}
-                      {zahlung.neuBuchen && (
+                      {neuBuchen && (
                         <>
                           {' '}
-                          <Link href="/autoschluessel/anfrage" className="font-semibold text-primary hover:underline">
-                            Termin neu buchen
-                          </Link>
+                          <NeuBuchenVerweis weg={neuBuchen} />
                         </>
                       )}
                     </Alert>
@@ -406,7 +587,7 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
 
             {/* Angaben */}
             <section className="border-t border-border pt-8">
-              <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" />Übersicht</p>
+              <p className="text-caption font-semibold text-foreground-muted">Übersicht</p>
               <h2 className="mt-1 text-title font-semibold text-foreground">Ihre Angaben</h2>
               <div className="mt-6">
                 <SummaryList sections={abschnitte} variante="schriftfeld" hervorheben="Gesamtbetrag" />
@@ -419,31 +600,43 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
             <section className="border-t border-border pt-8">
               <h2 className="text-title-sm font-semibold text-foreground">Wie es weitergeht</h2>
 
-              <ol className="mt-6 divide-y divide-border border-y border-border">
-                {schritte.map((schritt, index) => (
-                  <li key={schritt.titel} className="py-4">
-                    <p className="text-body font-semibold text-foreground">{index + 1}. {schritt.titel}</p>
-                    <p className="mt-1 text-small leading-relaxed text-foreground-muted">{schritt.text}</p>
-                  </li>
-                ))}
-              </ol>
+              {/* Erledigte Vorgänge versprechen keine weiteren Schritte (E6-OPUS-04). */}
+              {stand.erledigt && neuBuchen ? (
+                <p className="mt-4 text-small leading-relaxed text-foreground-muted">
+                  Dieser Termin ist storniert.{neuBuchen.art === 'link' ? ' Einen neuen Termin können Sie jederzeit buchen.' : ''}{' '}
+                  <NeuBuchenVerweis weg={neuBuchen} />
+                </p>
+              ) : stand.erledigt ? (
+                <p className="mt-4 text-small leading-relaxed text-foreground-muted">
+                  Sie müssen nichts mehr tun. Bei Fragen erreichen Sie uns über die Kontaktseite.
+                </p>
+              ) : (
+                <ol className="mt-6 divide-y divide-border border-y border-border">
+                  {schritte.map((schritt, index) => (
+                    <li key={schritt.titel} className="py-4">
+                      <p className="text-body font-semibold text-foreground">{index + 1}. {schritt.titel}</p>
+                      <p className="mt-1 text-small leading-relaxed text-foreground-muted">{schritt.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
 
               <div className="mt-6">
                 <p className="text-small leading-relaxed text-foreground-muted">
-                  Den aktuellen Stand rufen Sie jederzeit mit Ihrer Vorgangsnummer ab.
+                  Den Stand sehen Sie jederzeit mit Ihrer Vorgangsnummer und Ihrer E-Mail-Adresse nach.
                 </p>
                 <Link
                   href="/service-und-termin/terminstatus"
-                  className="mt-3 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                  className="mt-3 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                 >
-                  Stand des Vorgangs abrufen
+                  Stand abrufen
                   <GlyphPfeilRechts size={18} />
                 </Link>
               </div>
             </section>
 
             <section className="border-t border-border pt-8">
-              <h2 className="text-title-sm font-semibold text-foreground">Fragen zu Ihrem Vorgang?</h2>
+              <h2 className="text-title-sm font-semibold text-foreground">Fragen und Hilfe</h2>
               <ul className="mt-4 divide-y divide-border border-y border-border">
                 {[
                   { href: '/service-und-termin/kontakt', label: 'Kontakt aufnehmen' },
@@ -457,12 +650,12 @@ export default async function BestellungSeite(props: BestellungSeiteProps) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="group flex min-h-touch items-center justify-between gap-4 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-primary"
+                      className="group flex min-h-touch items-center justify-between gap-4 py-3 text-small font-semibold text-foreground transition-colors duration-quick hover:text-accent"
                     >
                       {link.label}
                       <GlyphPfeilRechts
                         size={18}
-                        className="shrink-0 text-primary transition-transform duration-quick group-hover:translate-x-1"
+                        className="shrink-0 text-accent transition-transform duration-quick group-hover:translate-x-1"
                       />
                     </Link>
                   </li>

@@ -1,0 +1,572 @@
+{
+ "/admin/[[...segments]]": {
+  "chunks": 16,
+  "roh": 2813724,
+  "gz": 842672,
+  "angegeben": 2813724
+ },
+ "/schliessanlagen/konfigurator": {
+  "chunks": 19,
+  "roh": 890184,
+  "gz": 270930,
+  "angegeben": 890184
+ },
+ "/elektronische-zutrittsloesungen/konfigurator": {
+  "chunks": 19,
+  "roh": 878350,
+  "gz": 268632,
+  "angegeben": 878350
+ },
+ "/abus-magtec/gleichschliessend": {
+  "chunks": 17,
+  "roh": 827540,
+  "gz": 251271,
+  "angegeben": 827540
+ },
+ "/bks-pz-88/sperrschliessung": {
+  "chunks": 17,
+  "roh": 827127,
+  "gz": 250874,
+  "angegeben": 827127
+ },
+ "/abus-magtec/einzelschliessung": {
+  "chunks": 17,
+  "roh": 823816,
+  "gz": 250580,
+  "angegeben": 823816
+ },
+ "/bks-pz-88/einzelschliessung": {
+  "chunks": 17,
+  "roh": 823386,
+  "gz": 250052,
+  "angegeben": 823386
+ },
+ "/autoschluessel/anfrage": {
+  "chunks": 18,
+  "roh": 773731,
+  "gz": 239304,
+  "angegeben": 773731
+ },
+ "/autoschluessel/fahrzeug-nicht-gefunden": {
+  "chunks": 17,
+  "roh": 771727,
+  "gz": 237167,
+  "angegeben": 771727
+ },
+ "/e-scooter/anfrage": {
+  "chunks": 17,
+  "roh": 771727,
+  "gz": 237167,
+  "angegeben": 771727
+ },
+ "/fahrradschluessel/anfrage": {
+  "chunks": 17,
+  "roh": 771727,
+  "gz": 237167,
+  "angegeben": 771727
+ },
+ "/motorradschluessel/anfrage": {
+  "chunks": 17,
+  "roh": 771727,
+  "gz": 237167,
+  "angegeben": 771727
+ },
+ "/roller-und-kleinstfahrzeuge/anfrage": {
+  "chunks": 17,
+  "roh": 771727,
+  "gz": 237167,
+  "angegeben": 771727
+ },
+ "/seniorenmobile/anfrage": {
+  "chunks": 17,
+  "roh": 771727,
+  "gz": 237167,
+  "angegeben": 771727
+ },
+ "/autoschluessel/gehaeuse/anfrage": {
+  "chunks": 17,
+  "roh": 741456,
+  "gz": 229118,
+  "angegeben": 741456
+ },
+ "/schluessel-einschicken/anmelden": {
+  "chunks": 17,
+  "roh": 738455,
+  "gz": 227830,
+  "angegeben": 738455
+ },
+ "/sicherheitstechnik/sicherheitscheck": {
+  "chunks": 17,
+  "roh": 737401,
+  "gz": 226941,
+  "angegeben": 737401
+ },
+ "/schluessel-nach-code/[slug]": {
+  "chunks": 17,
+  "roh": 736799,
+  "gz": 228138,
+  "angegeben": 736799
+ },
+ "/service-und-termin/anfrage": {
+  "chunks": 17,
+  "roh": 736091,
+  "gz": 227560,
+  "angegeben": 736091
+ },
+ "/schluessel-nach-vorlage/anfrage": {
+  "chunks": 17,
+  "roh": 735847,
+  "gz": 226962,
+  "angegeben": 735847
+ },
+ "/partner-werden": {
+  "chunks": 17,
+  "roh": 733771,
+  "gz": 225788,
+  "angegeben": 733771
+ },
+ "/service-und-termin/vor-ort": {
+  "chunks": 17,
+  "roh": 720470,
+  "gz": 222223,
+  "angegeben": 720470
+ },
+ "/service-und-termin/kontakt": {
+  "chunks": 17,
+  "roh": 719775,
+  "gz": 221950,
+  "angegeben": 719775
+ },
+ "/beratung": {
+  "chunks": 17,
+  "roh": 719068,
+  "gz": 221831,
+  "angegeben": 719068
+ },
+ "/gleichschliessende-zylinder/konfigurator": {
+  "chunks": 16,
+  "roh": 717865,
+  "gz": 219981,
+  "angegeben": 717865
+ },
+ "/schliessanlagen/konfigurator/schliessplan": {
+  "chunks": 15,
+  "roh": 716428,
+  "gz": 219250,
+  "angegeben": 716428
+ },
+ "/warenkorb": {
+  "chunks": 15,
+  "roh": 694429,
+  "gz": 211898,
+  "angegeben": 694429
+ },
+ "/kasse": {
+  "chunks": 16,
+  "roh": 687479,
+  "gz": 212088,
+  "angegeben": 687479
+ },
+ "/autoschluessel/termin-buchen/[id]": {
+  "chunks": 15,
+  "roh": 654431,
+  "gz": 200216,
+  "angegeben": 654431
+ },
+ "/autoschluessel/customizing": {
+  "chunks": 15,
+  "roh": 650502,
+  "gz": 199659,
+  "angegeben": 650502
+ },
+ "/autoschluessel/gehaeuse/teile": {
+  "chunks": 14,
+  "roh": 647448,
+  "gz": 198507,
+  "angegeben": 647448
+ },
+ "/schluessel-nach-code": {
+  "chunks": 15,
+  "roh": 647419,
+  "gz": 199812,
+  "angegeben": 647419
+ },
+ "/artikel/[slug]": {
+  "chunks": 14,
+  "roh": 641567,
+  "gz": 196349,
+  "angegeben": 641567
+ },
+ "/elektronische-zutrittsloesungen": {
+  "chunks": 14,
+  "roh": 635060,
+  "gz": 194409,
+  "angegeben": 635060
+ },
+ "/artikel": {
+  "chunks": 14,
+  "roh": 633859,
+  "gz": 194132,
+  "angegeben": 633859
+ },
+ "/artikel/kategorie/[slug]": {
+  "chunks": 14,
+  "roh": 633859,
+  "gz": 194132,
+  "angegeben": 633859
+ },
+ "/schliessanlagen": {
+  "chunks": 14,
+  "roh": 630922,
+  "gz": 193345,
+  "angegeben": 630922
+ },
+ "/service-und-termin/terminstatus": {
+  "chunks": 14,
+  "roh": 628657,
+  "gz": 191504,
+  "angegeben": 628657
+ },
+ "/service-und-termin": {
+  "chunks": 14,
+  "roh": 623536,
+  "gz": 190633,
+  "angegeben": 623536
+ },
+ "/rechtliches/widerruf/erklaeren": {
+  "chunks": 14,
+  "roh": 619853,
+  "gz": 189834,
+  "angegeben": 619853
+ },
+ "/tuer-und-schliesstechnik": {
+  "chunks": 14,
+  "roh": 619368,
+  "gz": 189594,
+  "angegeben": 619368
+ },
+ "/bestellung/[id]": {
+  "chunks": 14,
+  "roh": 618183,
+  "gz": 189175,
+  "angegeben": 618183
+ },
+ "/autoschluessel": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/fahrzeugoeffnung": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/funkschluessel": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/kopieren": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/marken": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/marken/[make]/[model]": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/nachmachen": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/programmieren": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/schluesselbart-fraesen": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/schluesselverlust": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/smart-key": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/e-scooter": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/fahrradschluessel": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/gleichschliessende-zylinder": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/ratgeber": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/roller-und-kleinstfahrzeuge": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/seniorenmobile": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/shop": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/standorte": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/tutorials": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/tutorials/[slug]": {
+  "chunks": 14,
+  "roh": 610020,
+  "gz": 186609,
+  "angegeben": 610020
+ },
+ "/autoschluessel/marken/[make]": {
+  "chunks": 13,
+  "roh": 608705,
+  "gz": 185878,
+  "angegeben": 608705
+ },
+ "/": {
+  "chunks": 13,
+  "roh": 601083,
+  "gz": 183942,
+  "angegeben": 601083
+ },
+ "/autoschluessel/gehaeuse": {
+  "chunks": 13,
+  "roh": 599913,
+  "gz": 183364,
+  "angegeben": 599913
+ },
+ "/abus-magtec": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/bks-pz-88": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/elektronische-zutrittsloesungen/behoerden-und-verwaltung": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/elektronische-zutrittsloesungen/gewerbe-und-betriebe": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/elektronische-zutrittsloesungen/hotels": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/elektronische-zutrittsloesungen/klinik-und-pflege": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/schluessel-einschicken": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/schluessel-nach-vorlage": {
+  "chunks": 13,
+  "roh": 597586,
+  "gz": 182778,
+  "angegeben": 597586
+ },
+ "/[...unbekannt]": {
+  "chunks": 13,
+  "roh": 596385,
+  "gz": 182265,
+  "angegeben": 596385
+ },
+ "/ratgeber/[slug]": {
+  "chunks": 13,
+  "roh": 596385,
+  "gz": 182265,
+  "angegeben": 596385
+ },
+ "/schluessel-nach-code/hersteller/[hersteller]": {
+  "chunks": 13,
+  "roh": 596385,
+  "gz": 182265,
+  "angegeben": 596385
+ },
+ "/schluessel-nach-code/kategorie/[kategorie]": {
+  "chunks": 13,
+  "roh": 596385,
+  "gz": 182265,
+  "angegeben": 596385
+ },
+ "/sicherheitstechnik": {
+  "chunks": 13,
+  "roh": 596385,
+  "gz": 182265,
+  "angegeben": 596385
+ },
+ "/sicherheitstechnik/[slug]": {
+  "chunks": 13,
+  "roh": 596385,
+  "gz": 182265,
+  "angegeben": 596385
+ },
+ "/tuer-und-schliesstechnik/[slug]": {
+  "chunks": 13,
+  "roh": 596385,
+  "gz": 182265,
+  "angegeben": 596385
+ },
+ "/rechtliches/cookie-einstellungen": {
+  "chunks": 13,
+  "roh": 586616,
+  "gz": 178569,
+  "angegeben": 586616
+ },
+ "/auftrag-bestaetigen/[id]": {
+  "chunks": 13,
+  "roh": 584747,
+  "gz": 178042,
+  "angegeben": 584747
+ },
+ "/motorradschluessel": {
+  "chunks": 13,
+  "roh": 581495,
+  "gz": 176867,
+  "angegeben": 581495
+ },
+ "/partner-werden/auftraege-erhalten": {
+  "chunks": 13,
+  "roh": 581495,
+  "gz": 176867,
+  "angegeben": 581495
+ },
+ "/partner-werden/kfz-betriebe": {
+  "chunks": 13,
+  "roh": 581495,
+  "gz": 176867,
+  "angegeben": 581495
+ },
+ "/partner-werden/kooperation": {
+  "chunks": 13,
+  "roh": 581495,
+  "gz": 176867,
+  "angegeben": 581495
+ },
+ "/partner-werden/netzwerk-deutschland": {
+  "chunks": 13,
+  "roh": 581495,
+  "gz": 176867,
+  "angegeben": 581495
+ },
+ "/standorte/[city]": {
+  "chunks": 13,
+  "roh": 581495,
+  "gz": 176867,
+  "angegeben": 581495
+ },
+ "/rechtliches/agb": {
+  "chunks": 12,
+  "roh": 579547,
+  "gz": 175907,
+  "angegeben": 579547
+ },
+ "/rechtliches/datenschutz": {
+  "chunks": 12,
+  "roh": 579547,
+  "gz": 175907,
+  "angegeben": 579547
+ },
+ "/rechtliches/impressum": {
+  "chunks": 12,
+  "roh": 579547,
+  "gz": 175907,
+  "angegeben": 579547
+ },
+ "/rechtliches/versand-und-zahlung": {
+  "chunks": 12,
+  "roh": 579547,
+  "gz": 175907,
+  "angegeben": 579547
+ },
+ "/rechtliches/widerruf": {
+  "chunks": 12,
+  "roh": 579547,
+  "gz": 175907,
+  "angegeben": 579547
+ },
+ "/_not-found": {
+  "chunks": 7,
+  "roh": 461015,
+  "gz": 136791,
+  "angegeben": 461015
+ }
+}

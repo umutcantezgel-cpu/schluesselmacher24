@@ -2,17 +2,60 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getServicePage, getServicePages } from '@/lib/data';
+import { getServicePage, getServicePages, getSettings } from '@/lib/data';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { ButtonLink } from '@/components/ui/button';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
+import { KategorieArtikelAbschnitt, ladeKategorieArtikel } from '@/components/shop/kategorie-artikel-abschnitt';
+import { ZylinderKaufAbschnitt, ladeKaufdaten, zeigtKaufabschnitt, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
+import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
 const AREA = 'tuer-und-schliesstechnik';
 const AREA_LABEL = 'Tür- und Schließtechnik';
+
+/**
+ * Kaufwege je Leistung (Plan „Direkt kaufen“ 12/2026): Zylinder, die direkt in den Warenkorb gehen, auf den
+ * Seiten, die genau diese Bauteile beschreiben. Die Zuordnung steht im Code, weil die Leistungsseiten live aus
+ * dem Backend kommen. Seiten ohne Eintrag bleiben ohne Kaufkarte (R3).
+ */
+const KAUFWEGE: Partial<Record<string, readonly Zylinderkaufweg[]>> = {
+  // Spezialzylinder mit Not- und Gefahrenfunktion und die Schließanlage nach Plan sind Zylinder dieser Seite (A-120).
+  'profilzylinder-und-spezialzylinder': ['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion', 'schliessplan'],
+  'reparatur-und-austausch': ['bks-einzel', 'gz'],
+  schutzbeschlaege: ['gz'],
+  einsteckschloesser: ['bks-einzel'],
+  mehrfachverriegelungen: ['bks-einzel'],
+};
+
+/** Shop-Kategorie je Leistung: Ihre veröffentlichten Artikel erscheinen auf der Seite, sobald es welche gibt (R4). */
+const ARTIKEL_KATEGORIE: Partial<Record<string, string>> = {
+  'panik-und-fluchttuertechnik': 'panikschloesser',
+  schutzbeschlaege: 'sicherheitsbeschlaege',
+  einsteckschloesser: 'tuergarnituren',
+  'reparatur-und-austausch': 'schliesstechnik-und-zubehoer',
+  // Zylinderzubehör aus derselben Kategorie (A-119, V-09); ohne veröffentlichten Artikel bleibt die Liste weg.
+  'profilzylinder-und-spezialzylinder': 'schliesstechnik-und-zubehoer',
+};
+
+/** Kopfbild je Leistung (Bildregister). */
+const KOPFBILD: Record<string, string> = {
+  'profilzylinder-und-spezialzylinder': 'L30',
+  einsteckschloesser: 'L31',
+  mehrfachverriegelungen: 'L32',
+  schutzbeschlaege: 'L33',
+  tuerzusatzschloesser: 'L34',
+  tuerschliesser: 'L35',
+  'panik-und-fluchttuertechnik': 'L36',
+  'reparatur-und-austausch': 'L37',
+  'technische-beratung': 'L38',
+  'montage-und-anpassung': 'L39',
+};
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -34,7 +77,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   return {
     title: page.seo.title,
     description: page.seo.description,
-    alternates: { canonical: `/${AREA}/${page.slug}` },
+    ...seoAdresse(page.seo, { canonical: `/${AREA}/${page.slug}` }),
     // Ohne eigene Angabe den Schlüssel weglassen, damit das Layout (Vorschau: noindex) gilt.
     ...(page.seo.noindex ? { robots: { index: false, follow: false } } : {}),
   };
@@ -42,12 +85,23 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
 export default async function ServiceDetailPage(props: PageProps) {
   const { slug } = await props.params;
-  const [page, all] = await Promise.all([getServicePage(AREA, slug), getServicePages(AREA)]);
+  const [page, all, settings] = await Promise.all([getServicePage(AREA, slug), getServicePages(AREA), getSettings()]);
 
   if (!page) notFound();
 
+  const kaufwege = KAUFWEGE[page.slug];
+  const artikelKategorie = ARTIKEL_KATEGORIE[page.slug];
+  const [kaufDaten, artikelTreffer] = await Promise.all([
+    kaufwege ? ladeKaufdaten() : null,
+    artikelKategorie ? ladeKategorieArtikel(artikelKategorie) : null,
+  ]);
+
   const process = PROCESS_LABELS[page.process];
   const others = all.filter((item) => item.slug !== page.slug).slice(0, 4);
+  const crumbs = [
+    { href: `/${AREA}`, label: AREA_LABEL },
+    { href: `/${AREA}/${page.slug}`, label: page.title },
+  ];
 
   // Interne Links aus der Datenschicht, ergänzt um die Bereichsübersicht — ohne Dopplung.
   const links = [
@@ -55,91 +109,104 @@ export default async function ServiceDetailPage(props: PageProps) {
     { href: `/${AREA}`, label: `Übersicht ${AREA_LABEL}` },
   ].filter((link, index, list) => list.findIndex((l) => l.href === link.href) === index);
 
+  const foto = page.image.bild?.url ? page.image.bild : undefined;
+
+  // Flächen wechseln: Umfang weiß, danach abwechselnd in der Folge, in der die Abschnitte wirklich erscheinen
+  // (Kaufen, Artikel, Weitere, Passende Seiten; A-118).
+  const zeigtKauf = !!(kaufwege && kaufDaten && zeigtKaufabschnitt(kaufwege, kaufDaten, { ziehschutz: page.slug === 'schutzbeschlaege' }));
+  const [toneKauf, toneArtikel, toneWeitere, toneLinks] = wechselndeFlaechen([zeigtKauf, !!artikelTreffer, others.length > 0, true]);
+
   return (
     <>
+      <JsonLd
+        data={pageGraphSchema({
+          path: `/${AREA}/${page.slug}`,
+          name: page.title,
+          service: { name: page.title, description: page.summary },
+          // Strukturdaten beschreiben, was sichtbar auf der Seite steht (R8): den Kurztext im Kopf.
+          description: page.summary,
+          crumbs,
+        })}
+      />
+
       <PageHeader
         eyebrow={AREA_LABEL}
         title={page.title}
         lead={page.summary}
-        crumbs={[
-          { href: `/${AREA}`, label: AREA_LABEL },
-          { href: `/${AREA}/${page.slug}`, label: page.title },
-        ]}
+        crumbs={crumbs}
+        bild={{ bildId: KOPFBILD[page.slug], foto, ratio: '4/3' }}
         actions={
-          <ButtonLink href={page.ctaHref} size="lg" pfeil>
+          <ButtonLink href={page.ctaHref} size="lg" pfeil className="w-full sm:w-auto">
             {page.ctaLabel}
           </ButtonLink>
         }
       />
 
       {/* Leistungsumfang */}
-      <Section tight>
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-gutter">
-          <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Leistungsumfang" title="Das gehört dazu" />
+      <Section tight labelledBy="umfang-titel">
+        <div className="max-w-[797px]">
+          <SectionHeading id="umfang-titel" title="Das gehört dazu" />
 
-            <ul className="mt-6 space-y-3">
-              {page.bullets.map((bullet) => (
-                <li key={bullet} className="flex gap-3">
-                  <span
-                    aria-hidden
-                    className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-area-soft text-area-strong"
-                  >
-                    <GlyphHaken size={14} />
-                  </span>
-                  <span className="text-body leading-relaxed text-foreground-muted">{bullet}</span>
-                </li>
-              ))}
-            </ul>
+          <ul className="mt-6 space-y-3">
+            {page.bullets.map((bullet) => (
+              <li key={bullet} className="flex gap-3">
+                <GlyphHaken size={18} aria-hidden="true" className="mt-1 shrink-0 text-accent" />
+                <span className="text-body leading-relaxed text-foreground-muted">{bullet}</span>
+              </li>
+            ))}
+          </ul>
 
-            {/* Kasten im Etikett-Stil: Ablauf wie ein Schriftfeld */}
-            <div className="mt-8 rounded-lg border border-border bg-surface-muted p-5">
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-                So läuft es ab
-              </p>
-              <p className="mt-2 text-body font-bold text-foreground">{process.label}</p>
-              <p className="mt-1 text-small leading-relaxed text-foreground-muted">
-                {process.hint}
-              </p>
-              <div className="mt-5">
-                <ButtonLink href={page.ctaHref} variant="outline">
-                  {page.ctaLabel}
-                </ButtonLink>
-              </div>
+          {/* Ablauf als Kasten: Schrittname, Erklärung und ein Textlink zur Anfrage */}
+          <div className="mt-8 rounded-karte border border-border bg-surface-muted p-5">
+            <p className="text-caption font-semibold text-foreground-muted">So läuft es ab</p>
+            <p className="mt-2 text-body font-bold text-foreground">{process.label}</p>
+            <p className="mt-1 text-small leading-relaxed text-foreground-muted">{process.hint}</p>
+            <div className="mt-5">
+              <PfeilLink href={page.ctaHref} variante="sektion">
+                {page.ctaLabel}
+              </PfeilLink>
             </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <ImagePlaceholder slot={page.image} />
           </div>
         </div>
       </Section>
 
+      {/* Direkt bestellen (Plan „Direkt kaufen“ 12/2026): passende Zylinder mit Ab-Preis, nur mit bestellbarem Weg */}
+      {kaufwege && kaufDaten && (
+        <ZylinderKaufAbschnitt
+          daten={kaufDaten}
+          id="kaufen"
+          wege={kaufwege}
+          lead="Neue Zylinder nach Maß kommen mit neuen Schlüsseln. Sie wählen Bauform und Maße und legen die Zylinder direkt in den Warenkorb."
+          ziehschutz={page.slug === 'schutzbeschlaege'}
+          tone={toneKauf}
+        />
+      )}
+
+      {/* Artikel der passenden Shop-Kategorie, sobald veröffentlichte da sind */}
+      <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} tone={toneArtikel} />
+
       {/* Weitere Leistungen des Bereichs: Haarlinienliste, ganze Zeile ist der Link */}
       {others.length > 0 && (
-        <Section tone="muted" tight>
-          <SectionHeading
-            eyebrow="Ebenfalls im Bereich"
-            title={`Weitere Leistungen der ${AREA_LABEL}`}
-          />
+        <Section tone={toneWeitere} tight labelledBy="weitere-titel">
+          <SectionHeading id="weitere-titel" title={`Weitere Leistungen der ${AREA_LABEL}`} />
 
           <ul className="mt-8 border-t border-border">
             {others.map((item) => (
               <li key={item.id} className="border-b border-border">
                 <Link
                   href={`/${AREA}/${item.slug}`}
-                  className="group flex min-h-touch flex-col gap-3 py-6 transition-colors duration-quick hover:text-area-strong sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+                  className="group flex min-h-touch flex-col gap-3 py-6 transition-colors duration-quick hover:text-accent sm:flex-row sm:items-start sm:justify-between sm:gap-8"
                 >
                   <span className="min-w-0">
-                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-area-strong">
+                    <span className="block text-title-sm font-semibold text-foreground group-hover:text-accent">
                       {item.title}
                     </span>
                     <span className="mt-2 block max-w-measure text-small leading-relaxed text-foreground-muted">
                       {item.summary}
                     </span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-primary">
-                    Leistungsdetails
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-accent">
+                    Ansehen
                     <GlyphPfeilRechts
                       size={16}
                       className="transition-transform duration-quick group-hover:translate-x-1"
@@ -153,14 +220,14 @@ export default async function ServiceDetailPage(props: PageProps) {
       )}
 
       {/* Interne Verlinkung */}
-      <Section tight>
-        <SectionHeading eyebrow="Weiterlesen" title="Passende Seiten" />
+      <Section tone={toneLinks} tight labelledBy="passend-titel">
+        <SectionHeading id="passend-titel" title="Passende Seiten" />
         <ul className="mt-6 flex flex-wrap gap-3">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex min-h-touch items-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-primary hover:text-primary"
+                className="inline-flex min-h-touch items-center gap-2 rounded-knopf border border-border bg-surface px-4 text-small font-semibold text-foreground transition-colors duration-quick ease-standard hover:border-accent hover:text-accent"
               >
                 {link.label}
                 <GlyphPfeilRechts size={16} />
@@ -169,6 +236,8 @@ export default async function ServiceDetailPage(props: PageProps) {
           ))}
         </ul>
       </Section>
+
+      <AbschlussBand settings={settings} anfrage={{ href: page.ctaHref, label: page.ctaLabel }} />
     </>
   );
 }

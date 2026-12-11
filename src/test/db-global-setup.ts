@@ -30,12 +30,14 @@ export default function setup() {
     NEXT_PUBLIC_SERVER_URL: 'http://localhost:3000',
     // Dateien immer lokal — auch wenn in der Shell Zugangsdaten für den Bucket stehen.
     SM24_STORAGE: 'lokal',
+    // Ortsstamm nur als Stichprobe (Lahn-Dill-Kreis und Prioritätsliste), damit der Seed die Tests nicht bremst.
+    SM24_ORTSSTAMM: 'stichprobe',
   };
   run(['node', 'scripts/db.mjs', 'start'], env);
   run(['npx', 'payload', 'migrate'], env);
   run(['npx', 'payload', 'run', 'src/scripts/seed.ts'], env);
 
-  for (const key of ['DATABASE_URL', 'PAYLOAD_SECRET', 'NEXT_PUBLIC_SERVER_URL', 'SM24_STORAGE'] as const) {
+  for (const key of ['DATABASE_URL', 'PAYLOAD_SECRET', 'NEXT_PUBLIC_SERVER_URL', 'SM24_STORAGE', 'SM24_ORTSSTAMM'] as const) {
     process.env[key] = env[key];
   }
 

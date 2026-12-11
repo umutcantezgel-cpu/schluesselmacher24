@@ -20,96 +20,110 @@ const config = {
   theme: {
     extend: {
       fontFamily: {
-        /* Plex Sans und Mono: hinter dem Ersatz von next/font der eigene für Systeme ohne Arial (globals.css, E7-L-43) */
-        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', "'SM24 Ersatz Plex Sans'", 'system-ui', 'sans-serif'],
+        /* IBM Plex Sans für Text und Überschriften, IBM Plex Mono für Zahlen und Kennungen, beide aus
+           src/fonts (A-003, KERN 2.0); dahinter der maßgleiche Ersatz aus globals.css (E7-L-43). */
+        sans: ['var(--font-sans)', "'SM24 Ersatz Plex Sans'", 'system-ui', 'sans-serif'],
+        display: ['var(--font-sans)', "'SM24 Ersatz Plex Sans'", 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', "'SM24 Ersatz Plex Mono'", 'ui-monospace', 'monospace'],
       },
       colors: {
-        background: 'hsl(var(--background))',
+        background: 'oklch(var(--background) / <alpha-value>)',
         surface: {
-          DEFAULT: 'hsl(var(--surface))',
-          muted: 'hsl(var(--surface-muted))',
-          sunken: 'hsl(var(--surface-sunken))',
-          ink: 'hsl(var(--surface-ink))',
+          DEFAULT: 'oklch(var(--surface) / <alpha-value>)',
+          muted: 'oklch(var(--surface-muted) / <alpha-value>)',
+          sunken: 'oklch(var(--surface-sunken) / <alpha-value>)',
+          ink: 'oklch(var(--surface-ink) / <alpha-value>)',
         },
+        /* helle Fläche unter Herstellerlogos, auch auf der Bühne hell (FA-FARBE-01) */
+        plakette: 'oklch(var(--plakette) / <alpha-value>)',
         foreground: {
-          DEFAULT: 'hsl(var(--foreground))',
-          muted: 'hsl(var(--foreground-muted))',
-          subtle: 'hsl(var(--foreground-subtle))',
-          inverse: 'hsl(var(--foreground-inverse))',
+          DEFAULT: 'oklch(var(--foreground) / <alpha-value>)',
+          muted: 'oklch(var(--foreground-muted) / <alpha-value>)',
+          subtle: 'oklch(var(--foreground-subtle) / <alpha-value>)',
+          inverse: 'oklch(var(--foreground-inverse) / <alpha-value>)',
         },
         border: {
-          DEFAULT: 'hsl(var(--border))',
-          strong: 'hsl(var(--border-strong))',
+          DEFAULT: 'oklch(var(--border) / <alpha-value>)',
+          strong: 'oklch(var(--border-strong) / <alpha-value>)',
         },
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
+        input: 'oklch(var(--input) / <alpha-value>)',
+        ring: 'oklch(var(--ring) / <alpha-value>)',
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          hover: 'hsl(var(--primary-hover))',
-          soft: 'hsl(var(--primary-soft))',
-          foreground: 'hsl(var(--primary-foreground))',
+          DEFAULT: 'oklch(var(--primary) / <alpha-value>)',
+          hover: 'oklch(var(--primary-hover) / <alpha-value>)',
+          soft: 'oklch(var(--primary-soft) / <alpha-value>)',
+          foreground: 'oklch(var(--primary-foreground) / <alpha-value>)',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+          DEFAULT: 'oklch(var(--secondary) / <alpha-value>)',
+          foreground: 'oklch(var(--secondary-foreground) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          soft: 'hsl(var(--accent-soft))',
-          foreground: 'hsl(var(--accent-foreground))',
+          DEFAULT: 'oklch(var(--accent) / <alpha-value>)',
+          soft: 'oklch(var(--accent-soft) / <alpha-value>)',
+          foreground: 'oklch(var(--accent-foreground) / <alpha-value>)',
         },
         success: {
-          DEFAULT: 'hsl(var(--success))',
-          soft: 'hsl(var(--success-soft))',
+          DEFAULT: 'oklch(var(--success) / <alpha-value>)',
+          soft: 'oklch(var(--success-soft) / <alpha-value>)',
         },
         warning: {
-          DEFAULT: 'hsl(var(--warning))',
-          soft: 'hsl(var(--warning-soft))',
+          DEFAULT: 'oklch(var(--warning) / <alpha-value>)',
+          soft: 'oklch(var(--warning-soft) / <alpha-value>)',
         },
         danger: {
-          DEFAULT: 'hsl(var(--danger))',
-          soft: 'hsl(var(--danger-soft))',
+          DEFAULT: 'oklch(var(--danger) / <alpha-value>)',
+          soft: 'oklch(var(--danger-soft) / <alpha-value>)',
         },
         info: {
-          DEFAULT: 'hsl(var(--info))',
-          soft: 'hsl(var(--info-soft))',
+          DEFAULT: 'oklch(var(--info) / <alpha-value>)',
+          soft: 'oklch(var(--info-soft) / <alpha-value>)',
         },
         card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
+          DEFAULT: 'oklch(var(--card) / <alpha-value>)',
+          foreground: 'oklch(var(--card-foreground) / <alpha-value>)',
         },
         popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
+          DEFAULT: 'oklch(var(--popover) / <alpha-value>)',
+          foreground: 'oklch(var(--popover-foreground) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+          DEFAULT: 'oklch(var(--muted) / <alpha-value>)',
+          foreground: 'oklch(var(--muted-foreground) / <alpha-value>)',
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+          DEFAULT: 'oklch(var(--destructive) / <alpha-value>)',
+          foreground: 'oklch(var(--destructive-foreground) / <alpha-value>)',
         },
+        /* Farbe der „24“ der Wortmarke (Dokument 06, 12.2) */
+        'wortmarke-24': 'oklch(var(--wortmarke-24) / <alpha-value>)',
         area: {
-          DEFAULT: 'hsl(var(--area) / <alpha-value>)',
-          strong: 'hsl(var(--area-strong) / <alpha-value>)',
-          soft: 'hsl(var(--area-soft) / <alpha-value>)',
-          muted: 'hsl(var(--area-muted) / <alpha-value>)',
-          foreground: 'hsl(var(--area-foreground) / <alpha-value>)',
+          DEFAULT: 'oklch(var(--area) / <alpha-value>)',
+          strong: 'oklch(var(--area-strong) / <alpha-value>)',
+          soft: 'oklch(var(--area-soft) / <alpha-value>)',
+          muted: 'oklch(var(--area-muted) / <alpha-value>)',
+          foreground: 'oklch(var(--area-foreground) / <alpha-value>)',
         },
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 4px)',
         sm: 'calc(var(--radius) - 6px)',
+        /* Fusionslauf (Dokument 06, Abschnitt 5): Karte 16, Bild 12, Knopf 10, Feld 8 */
+        karte: 'var(--radius-karte)',
+        bild: 'var(--radius-bild)',
+        knopf: 'var(--radius-knopf)',
+        feld: 'var(--radius-feld)',
       },
       /* Seitenverhältnisse der Bildstellen (ImageSlot.ratio) */
       aspectRatio: {
         '4/3': '4 / 3',
         '3/2': '3 / 2',
         '21/9': '21 / 9',
+        /* Hero Desktop, Karten, Hero mobil (Dokument 06, Abschnitt 9) */
+        '8/3': '8 / 3',
+        '16/10': '16 / 10',
+        '15/26': '15 / 26',
       },
       /* Typoskala (KERN K-005): fließend zwischen 390 und 1440 px. */
       fontSize: {
@@ -117,11 +131,15 @@ const config = {
         small: ['var(--text-small)', { lineHeight: '1.5' }],
         body: ['var(--text-body)', { lineHeight: '1.6' }],
         eingabe: ['var(--text-eingabe)', { lineHeight: '1.5' }],
-        lead: ['var(--text-lead)', { lineHeight: '1.55' }],
+        lead: ['var(--text-lead)', { lineHeight: '1.6' }],
         'title-sm': ['var(--text-title-sm)', { lineHeight: '1.35' }],
-        title: ['var(--text-title)', { lineHeight: '1.3' }],
-        headline: ['var(--text-headline)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
+        /* Fusionslauf (Dokument 06, Abschnitt 3): große Überschriften, 700, eng */
+        title: ['var(--text-title)', { lineHeight: '1.3', letterSpacing: '-0.01em' }],
+        headline: ['var(--text-headline)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+        seitentitel: ['var(--text-seitentitel)', { lineHeight: '1.17', letterSpacing: '-0.02em' }],
         display: ['var(--text-display)', { lineHeight: '1.04', letterSpacing: '-0.025em' }],
+        /* Wortmarke: Größe unverändert (G9) */
+        wortmarke: ['var(--text-wortmarke)', { lineHeight: '1.3' }],
       },
       borderWidth: {
         /* Haarlinie der Bemaßung */
@@ -134,7 +152,9 @@ const config = {
       },
       spacing: {
         section: 'var(--space-section)',
+        'section-unten': 'var(--space-section-unten)',
         'section-tight': 'var(--space-section-tight)',
+        'kopf-kompakt': 'var(--kopf-kompakt)',
         gutter: 'var(--space-gutter)',
         header: 'var(--header-height)',
       },
@@ -163,12 +183,19 @@ const config = {
       },
       maxWidth: {
         shell: 'var(--shell-max)',
+        'shell-shop': 'var(--shell-max-shop)',
         /* Messbreite für Fließtext: 60–75 Zeichen je Zeile */
         measure: '68ch',
       },
       boxShadow: {
-        raised: '0 1px 2px hsl(var(--shadow-color) / 0.06), 0 10px 24px -12px hsl(var(--shadow-color) / 0.22)',
-        overlay: '0 2px 6px hsl(var(--shadow-color) / 0.08), 0 20px 44px -14px hsl(var(--shadow-color) / 0.3)',
+        /* nur Aufgaben-Kachel (Dokument 06, Abschnitt 6) */
+        karte: 'var(--schatten-karte)',
+        raised: '0 1px 2px oklch(var(--shadow-color) / 0.06), 0 10px 24px -12px oklch(var(--shadow-color) / 0.22)',
+        overlay: '0 2px 6px oklch(var(--shadow-color) / 0.08), 0 20px 44px -14px oklch(var(--shadow-color) / 0.3)',
+        /* Leuchten der Kacheln und Hauptaktionen bei Hover und Fokus (B-30, Token --leuchten) */
+        leuchten: 'var(--leuchten)',
+        /* Druck auf eine Kachel (B-34, Token --leuchten-druck) */
+        'leuchten-druck': 'var(--leuchten-druck)',
       },
       zIndex: {
         raised: '10',
@@ -190,6 +217,8 @@ const config = {
       scale: {
         /* Knopfdruck (B-05) */
         druck: '0.98',
+        /* Druck auf eine Hub-Kachel (B-34) */
+        kachel: '0.97',
       },
       keyframes: {
         /* Zustandswechsel des Megamenüs (B-08) und des Drawers (B-07) */
@@ -224,6 +253,12 @@ const config = {
   plugins: [
     /* Zeiger-Details nur bei feinen Zeigegeräten (KERN K-007, B-06): `zeiger:group-hover:…` */
     plugin(({ addVariant }) => {
+      /* Bewegungsschalter (A-007, E3-OPUS-03): `bewegt:` und `ruhig:` folgen html[data-bewegung]
+         (Startskript und Schalter) statt nur der Systemeinstellung; ohne JavaScript fehlt das
+         Attribut, dann gilt die ruhige Fassung. Tailwinds `motion-safe:`/`motion-reduce:` lassen
+         sich nicht umlenken und sind im Projekt gesperrt (bewegung-schalter.test.tsx). */
+      addVariant('bewegt', ":where(:root[data-bewegung='an']) &");
+      addVariant('ruhig', ":where(:root:not([data-bewegung='an'])) &");
       addVariant('zeiger', '@media (hover: hover) and (pointer: fine)');
       /* Sichtbarer Tastaturfokus für Karten mit verstecktem Eingabefeld (KERN K-009) */
       addVariant('fokus-innen', '&:has(:focus-visible)');
@@ -239,6 +274,8 @@ const config = {
             areaCssVariables(theme),
           ]),
         ),
+        /* Tinte der Seite für Zeichnungen in fremden Bereichen, etwa die Hub-Icons (A-025) */
+        '[data-area="allgemein"]': areaCssVariables(DEFAULT_AREA_THEME),
       });
     }),
   ],

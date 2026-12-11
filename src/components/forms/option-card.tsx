@@ -61,12 +61,15 @@ export function OptionCard({
     ? [
         'relative transition-colors duration-quick',
         'fokus-innen:ring-2 fokus-innen:ring-inset fokus-innen:ring-ring',
-        checked ? 'bg-primary-soft ring-1 ring-inset ring-primary' : 'bg-surface hover:bg-surface-muted',
+        checked ? 'bg-accent-soft ring-1 ring-inset ring-accent' : 'bg-surface hover:bg-surface-muted',
       ]
     : [
-        'relative rounded-lg border transition-colors duration-quick',
+        'relative rounded-feld min-h-14 transition-[color,background-color,border-color,transform] duration-quick',
+        // Motion-Paket M4: taktiles Einrasten beim Drücken, nur mit Bewegung „an“.
+        'bewegt:active:scale-[0.985]',
         'fokus-innen:ring-2 fokus-innen:ring-ring fokus-innen:ring-offset-2 fokus-innen:ring-offset-background',
-        checked ? 'border-primary bg-primary-soft' : 'border-border bg-surface hover:border-border-strong',
+        // Gewählt 2 px Akzent, ungewählt 1 px; der Innenabstand gleicht den Unterschied aus (kein Springen).
+        checked ? 'border-2 border-accent bg-accent-soft' : 'border border-input bg-surface zeiger:hover:border-foreground-muted',
       ];
   const bildOben = bild && bildLage === 'oben';
 
@@ -75,7 +78,7 @@ export function OptionCard({
       <label
         className={cn(
           'flex min-h-touch cursor-pointer items-start gap-3',
-          zeile ? 'px-4 py-3' : 'p-4',
+          zeile ? 'px-4 py-3' : checked ? 'px-[15px] py-[11px]' : 'px-4 py-3',
           // Zeichnung oben: eigene Reihe über Auswahlpunkt und Titel
           bildOben && 'flex-wrap',
           // Das Info-Symbol steht oben rechts über der Karte; Titel und Preis halten Abstand (Befund E4-B-13)
@@ -100,12 +103,12 @@ export function OptionCard({
         <span
           aria-hidden
           className={cn(
-            'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border transition-colors duration-quick',
+            'flex h-6 w-6 shrink-0 items-center justify-center border-2 transition-colors duration-quick',
             multiple ? 'rounded' : 'rounded-full',
-            checked ? 'border-primary bg-primary text-primary-foreground' : 'border-border-strong bg-surface',
+            checked ? 'border-accent bg-accent text-accent-foreground' : 'border-border-strong bg-surface',
           )}
         >
-          {checked && <GlyphHaken size={14} />}
+          {checked && <GlyphHaken size={16} aria-hidden="true" className="sm24-haken-pop" />}
         </span>
 
         <span className="min-w-0 flex-1">
@@ -120,7 +123,7 @@ export function OptionCard({
             {meta && (
               <span
                 className={cn(
-                  'font-mono text-small font-semibold tabular-nums text-foreground-muted',
+                  'text-small font-semibold tabular-nums text-foreground-muted',
                   metaSpalte && 'shrink-0 whitespace-nowrap',
                 )}
               >
@@ -144,7 +147,7 @@ export function OptionCard({
         </span>
       )}
 
-      {checked && children && <div className="border-t border-primary/20 p-4">{children}</div>}
+      {checked && children && <div className="border-t border-accent/20 p-4">{children}</div>}
     </div>
   );
 }

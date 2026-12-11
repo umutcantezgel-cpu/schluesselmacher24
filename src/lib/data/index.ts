@@ -13,10 +13,33 @@ import {
   vorgangZuSeite,
   type VorgangsAenderung,
 } from './payload-mapping';
+import { oeffentlicheEintraege } from '@/lib/beispiele';
+import { FESTARTIKEL, mitFestartikeln } from '@/lib/festartikel';
 import { buildRecordId, buildReference, counterKey, nextSequenceFromExisting } from '@/lib/reference';
-import type { AppointmentInfo, RecordKind } from '@/lib/types';
+import { bauformenSortiert, fahrzeugteile, umbauBeispieleFuer, type Fahrzeugartikel } from './fahrzeugteile';
+import { herstellerSortiert, kategorieAufloesen, kategorienSortiert, sichtbareKategorien, type KategorieTreffer } from './shop';
+import { tutorialsFuer, veroeffentlichteTutorials } from '@/lib/tutorials/tutorials';
+import type {
+  AppointmentInfo,
+  FahrzeugReihe,
+  GehaeuseBauform,
+  RecordKind,
+  Rubrik,
+  ShopHersteller,
+  ShopKategorie,
+  Tutorial,
+  TutorialOrt,
+  UmbauBeispiel,
+  UmbauEinsatz,
+} from '@/lib/types';
 import { mitDatenbank } from '@/lib/umgebung';
+import { ladeBksPz88 } from '@/lib/bks-pz88/laden';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { ladeAbusMagtec } from '@/lib/abus-magtec/laden';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { Vorgaenge } from '@/payload-types';
+import { erklaertexteMitStandard, type Erklaertexte } from './systemerklaerungen';
+import { bildstellenGeprueft, type Bildstellenfotos } from './bildstellen';
 
 export type { CollectionName, Collections, DataAdapter, VorgangsAenderung };
 
@@ -31,14 +54,82 @@ const adapter: DataAdapter = useJson ? new JsonFileAdapter() : new PayloadAdapte
 /** Je Anfrage wird jede Sammlung höchstens einmal gelesen. */
 const readCached = cache((name: CollectionName) => adapter.read(name));
 
-export function getCollection<K extends CollectionName>(name: K): Promise<Collections[K]> {
-  return readCached(name) as Promise<Collections[K]>;
+/**
+ * Sammlung, wie die öffentliche Seite sie sieht. Codelinien und Standardartikel
+ * kommen ohne Beispiel-Einträge, Standardartikel zusätzlich mit den Festartikeln (A-124) (A-046, src/lib/beispiele.ts): Listen, Detailseiten,
+ * Sitemap, Strukturdaten, Warenkorb und Bestellung lesen alle hierüber und kennen
+ * Beispiele deshalb nicht. Nur mit `SM24_BEISPIELE=1` (Tests) bleiben sie drin.
+ */
+export async function getCollection<K extends CollectionName>(name: K): Promise<Collections[K]> {
+  const inhalt = await readCached(name);
+  if (name === 'standardArticles') {
+    // Festartikel (A-124) gelten auch ohne Datenbank; ein gepflegter Artikel gleicher Kennung geht vor.
+    const gepflegt = oeffentlicheEintraege(inhalt as Collections['standardArticles']);
+    return mitFestartikeln(gepflegt, FESTARTIKEL) as Collections[K];
+  }
+  if (name === 'codeLines') {
+    return oeffentlicheEintraege(inhalt as Array<{ example?: boolean }>) as Collections[K];
+  }
+  return inhalt as Collections[K];
 }
 
 /* ---------- Häufige Abfragen ------------------------------------------- */
 
 export async function getSettings() {
   return getCollection('settings');
+}
+
+/**
+ * BKS PZ 88 (Paket B28-PZ88-01): Preisregeln, Ausführungen und Hinweise der Preisliste, geprüft und
+ * typisiert. Seiten, Warenkorb, Kasse und Bestellprüfung lesen nur hierüber.
+ */
+export async function getBksPz88(): Promise<BksPz88Daten> {
+  return ladeBksPz88(await getCollection('bksPz88'));
+}
+
+/**
+ * ABUS Magtec.1500 (Paket B28-MAGTEC-01): Preisraster, Ausführungen, Hinweise und der Schalter
+ * „Preise bestätigt“ aus dem Briefing, geprüft und typisiert. Seiten, Warenkorb, Kasse, Anfrage und
+ * Bestellprüfung lesen nur hierüber; die Freigabe der Preise ist so nur ein Datenwechsel.
+ */
+export async function getAbusMagtec(): Promise<AbusMagtecDaten> {
+  return ladeAbusMagtec(await getCollection('abusMagtec'));
+}
+
+/**
+ * Erklärtexte der Schließsysteme (/schliessanlagen) und der Zutrittsbausteine (/elektronische-zutrittsloesungen),
+ * Paket FA-INHALT-06. Je Feld gilt der gepflegte Text, leer heißt Standardtext. Ohne Datenbank liest die Seite
+ * content/systemerklaerungen.json; scheitert das Lesen, gelten die Standardtexte: Die Seite bricht nie.
+ * Im `try` steht nur das Lesen der Daten, keine Anfrage-Funktion von Next.js (headers, cookies, notFound).
+ */
+export async function getSystemerklaerungen(): Promise<Erklaertexte> {
+  try {
+    return erklaertexteMitStandard(await getCollection('systemerklaerungen'));
+  } catch (fehler) {
+    console.warn(
+      'Erklärtexte nicht lesbar, es gelten die Standardtexte:',
+      fehler instanceof Error ? fehler.message : String(fehler),
+    );
+    return erklaertexteMitStandard(null);
+  }
+}
+
+/**
+ * Fotos der fest gezeichneten Bildstellen (Paket FA-INHALT-04) aus dem Global „Bildstellen“: Schlüssel → Foto.
+ * Die Seiten reichen das Foto mit `mitFoto` an ihre Bildstelle. Ohne Datenbank, ohne Eintrag oder bei einem
+ * Lesefehler ist die Zuordnung leer, und jede Stelle zeigt ihre Zeichnung: Die Seite bricht nie.
+ * Im `try` steht nur das Lesen der Daten, keine Anfrage-Funktion von Next.js.
+ */
+export async function getBildstellen(): Promise<Bildstellenfotos> {
+  try {
+    return bildstellenGeprueft(await getCollection('bildstellen'));
+  } catch (fehler) {
+    console.warn(
+      'Bildstellen nicht lesbar, es gelten die Zeichnungen:',
+      fehler instanceof Error ? fehler.message : String(fehler),
+    );
+    return {};
+  }
 }
 
 export async function getVehicleMakes() {
@@ -78,8 +169,94 @@ export async function getServicePage(area: string, slug: string) {
   return items.find((s) => s.area === area && s.slug === slug && s.active) ?? null;
 }
 
+/** Rubriken, die nicht aus sind, nach Reihenfolge (Navigation, Sitemap, Rubrikseiten). */
+export async function getRubriken(): Promise<Rubrik[]> {
+  const items = await getCollection('rubriken');
+  return items.filter((r) => r.status !== 'aus').sort((a, b) => a.reihenfolge - b.reihenfolge);
+}
+
+/** Kacheln des Intent-Hubs: live geschaltet und für den Hub vorgesehen, Reihenfolge nach G-03. */
+export async function getHubRubriken(): Promise<Rubrik[]> {
+  return (await getRubriken()).filter((r) => r.status === 'live' && r.imHub);
+}
+
+/** Sichtbare Reihen des Fahrzeugkatalogs, nach Marke und Reihe (A-009). */
+export async function getFahrzeugkatalog(): Promise<FahrzeugReihe[]> {
+  const reihen = await getCollection('fahrzeugkatalog');
+  return reihen.filter((r) => r.sichtbar).sort((a, b) => a.marke.localeCompare(b.marke, 'de') || a.reihe.localeCompare(b.reihe, 'de'));
+}
+
+export async function getRubrik(id: string): Promise<Rubrik | null> {
+  return (await getRubriken()).find((r) => r.id === id) ?? null;
+}
+
+/* ---------- Shop-Kategorien und Hersteller (FA-SHOP-01) ------------------ */
+
+/** Alle Shop-Kategorien nach Reihenfolge, auch verborgene (Backend, Import). */
+export async function getKategorien(): Promise<ShopKategorie[]> {
+  return kategorienSortiert(await getCollection('kategorien'));
+}
+
+/** Kategorien, die im Shop erscheinen (Haken gesetzt, auch bei allen übergeordneten). */
+export async function getShopKategorien(): Promise<ShopKategorie[]> {
+  return sichtbareKategorien(await getCollection('kategorien'));
+}
+
+/** Sichtbare Kategorie zu einer Adresse; eine frühere Adresse kommt als Weiterleitung zurück. */
+export async function getKategorie(slug: string): Promise<KategorieTreffer | null> {
+  return kategorieAufloesen(await getCollection('kategorien'), slug);
+}
+
+/** Hersteller-Stammliste nach Reihenfolge. */
+export async function getHersteller(): Promise<ShopHersteller[]> {
+  return herstellerSortiert(await getCollection('hersteller'));
+}
+
+/* ---------- Gehäuse, Ersatzteile und Umbau-Beispiele (FA-SHOP-02) -------- */
+
+/** Bauformen der pflegbaren Liste nach Reihenfolge. */
+export async function getBauformen(): Promise<GehaeuseBauform[]> {
+  return bauformenSortiert(await getCollection('bauformen'));
+}
+
+/** Veröffentlichte Gehäuse und Ersatzteile mit Fahrzeugbezug (ohne Beispielartikel). */
+export async function getFahrzeugteile(): Promise<Fahrzeugartikel[]> {
+  return fahrzeugteile(await getCollection('standardArticles'));
+}
+
+/** Zeigbare Umbau-Beispiele für einen Bereich; ohne Beispiele eine leere Liste (kein Baustein). */
+export async function getUmbauBeispiele(einsatz: UmbauEinsatz): Promise<UmbauBeispiel[]> {
+  return umbauBeispieleFuer(await getCollection('umbauBeispiele'), einsatz);
+}
+
 export async function getGuides() {
   return getCollection('guides');
+}
+
+/* ---------- Tutorials (FA-INHALT-01) ------------------------------------ */
+
+/**
+ * Veröffentlichte Tutorials nach Reihenfolge. Ein Verweis auf einen Ratgeber, den es öffentlich nicht gibt,
+ * entfällt; dann zählt das Tutorial als eigenständig.
+ */
+export const getTutorials = cache(async (): Promise<Tutorial[]> => {
+  const [alle, ratgeber] = await Promise.all([getCollection('tutorials'), getGuides()]);
+  const vorhanden = new Set(ratgeber.map((guide) => guide.slug));
+  return veroeffentlichteTutorials(alle).map((tutorial) => {
+    if (!tutorial.guideSlug || vorhanden.has(tutorial.guideSlug)) return tutorial;
+    const ohne: Tutorial = { ...tutorial };
+    delete ohne.guideSlug;
+    return ohne;
+  });
+});
+
+export async function getTutorial(slug: string): Promise<Tutorial | null> {
+  return (await getTutorials()).find((tutorial) => tutorial.slug === slug) ?? null;
+}
+
+/** Veröffentlichte Tutorials für einen Ort (Leistungsseite oder Schritt eines Anfragewegs). */
+export async function getTutorialsFuer(ort: TutorialOrt): Promise<Tutorial[]> {
+  return tutorialsFuer(await getTutorials(), ort);
 }
 
 export async function getGuide(slug: string) {
@@ -87,8 +264,18 @@ export async function getGuide(slug: string) {
   return items.find((g) => g.slug === slug) ?? null;
 }
 
+/**
+ * Veröffentlichte Ortsseiten mit Lage am Ortsstamm, geordnet nach der Priorität des Inhabers (FA-PLATTFORM-03B,
+ * FA-09-04). Die Lage entscheidet über Indexierung und Sitemap (`stadtIndexierbar`). Der Stamm wird erst hier
+ * geladen (dynamischer Import: stamm.ts liest selbst aus dieser Datenschicht).
+ */
+const ortsseitenCached = cache(async () => {
+  const { ortsseitenAnreichern } = await import('@/lib/orte/stamm');
+  return ortsseitenAnreichern(await getCollection('cities'));
+});
+
 export async function getCities() {
-  return getCollection('cities');
+  return ortsseitenCached();
 }
 
 export async function getCity(slug: string) {
@@ -124,10 +311,24 @@ export interface TerminSperre {
    * Höchstzahl offener, unbezahlter Termine je E-Mail-Adresse (Schutz gegen
    * Kalenderblockaden). Gezählt werden nicht stornierte, nicht
    * abgeschlossene Termine ab `abDatum`, deren Zahlung offen oder
-   * fehlgeschlagen ist.
+   * fehlgeschlagen ist, dazu Termine ohne Zeitfenster aus den letzten
+   * `OHNE_ZEITFENSTER_STUNDEN` (Partnertermin, FA-KERN-05).
    */
-  kunde?: { email: string; hoechstensOffen: number; abDatum: string };
+  kunde?: KundenSperre;
 }
+
+/** Begrenzung offener, unbezahlter Termine je E-Mail-Adresse. */
+export interface KundenSperre {
+  email: string;
+  hoechstensOffen: number;
+  abDatum: string;
+}
+
+/**
+ * Termine ohne Zeitfenster (Partnertermin, FA-KERN-05) zählen so lange als offen, wie ihre Zahlung noch
+ * angefangen werden kann; danach verfallen sie wie ein Termin in der Vergangenheit.
+ */
+export const OHNE_ZEITFENSTER_STUNDEN = 24;
 
 export interface VorgangsAnlage {
   art: RecordKind;
@@ -136,6 +337,37 @@ export interface VorgangsAnlage {
   /** Baut den Vorgang, sobald seine Nummer feststeht. */
   aufbauen: (nummer: string) => NeuerVorgang;
   termin?: TerminSperre;
+  /**
+   * Begrenzung offener, unbezahlter Termine je E-Mail-Adresse für einen Termin ohne Zeitfenster (Partnertermin
+   * mit Zahlung, FA-KERN-05). Mit Zeitfenster gilt `termin.kunde`.
+   */
+  kunde?: KundenSperre;
+  /** Bindung an einen bestehenden Vorgang, geprüft und verknüpft in derselben Transaktion (B28-AUTO-01B). */
+  ausgang?: AusgangsBindung;
+}
+
+/**
+ * Bindet eine Anlage an einen bestehenden Vorgang (B28-AUTO-01B: der Termin aus der Freigabe einer kostenlosen
+ * Autoschlüssel-Anfrage). In derselben Transaktion wie Nummer und Vorgang wird
+ * 1. der Ausgangsvorgang zuerst gesperrt (`FOR UPDATE`) und danach frisch gelesen,
+ * 2. `pruefen` aufgerufen; wirft es (`AnlageAbgelehntFehler`), wird alles zurückgerollt und keine Nummer verbraucht,
+ * 3. nach dem Anlegen die Änderung aus `verknuepfen` an den Ausgangsvorgang geschrieben (etwa der Verweis auf den
+ *    neuen Termin).
+ * Zwei gleichzeitige Anlagen zum selben Ausgangsvorgang laufen so nacheinander; die zweite sieht in `pruefen` den
+ * Verweis der ersten. Ohne Datenbank gilt dasselbe über die Warteschlange des Dateimodus (`jsonNacheinander`).
+ */
+export interface AusgangsBindung {
+  /** Kennung des Ausgangsvorgangs. */
+  vorgangId: string;
+  /**
+   * Prüft den frisch gelesenen, gesperrten Ausgangsvorgang (`null`, wenn es ihn nicht gibt) und wirft, wenn die
+   * Anlage nicht zulässig ist. `nachNummer` liest einen weiteren Vorgang in derselben Transaktion. Andere
+   * Funktionen der Datenschicht ruft `pruefen` nicht auf: Sie liefen außerhalb der Transaktion, im Dateimodus
+   * warteten sie auf die eigene Warteschlange.
+   */
+  pruefen: (ausgang: Vorgang | null, nachNummer: (nummer: string) => Promise<Vorgang | null>) => void | Promise<void>;
+  /** Änderung am Ausgangsvorgang, sobald der neue Vorgang mit Nummer feststeht; `null`: nichts zu ändern. */
+  verknuepfen: (ausgang: Vorgang, neu: Vorgang) => VorgangsAenderung | null;
 }
 
 /** Zu dieser E-Mail-Adresse sind schon zu viele Termine ohne Zahlung offen. */
@@ -208,26 +440,43 @@ export async function getAppointments(von: string, bis: string): Promise<Vorgang
  * dessen Termin.
  */
 export async function vorgangAnlegen(anlage: VorgangsAnlage): Promise<Vorgang> {
-  if (useJson) return vorgangAnlegenOhneDatenbank(anlage);
+  if (useJson) return jsonNacheinander(() => vorgangAnlegenOhneDatenbank(anlage));
 
   const payload = await payloadInstanz();
-  return inTransaktion(payload, async ({ execute, req }) => {
+  return inTransaktion(payload, async (t) => {
+    const { execute, req } = t;
+    // Reihenfolge der Sperren: erst Ausgangsvorgang, dann Kunde, dann Tag — überall gleich, sonst droht eine
+    // Verklemmung. Der Ausgangsvorgang (B28-AUTO-01B) bleibt bis zum Ende gesperrt: Eine zweite Anlage zu ihm
+    // wartet hier und sieht danach den Verweis der ersten.
+    let ausgang: Vorgang | null = null;
+    if (anlage.ausgang) {
+      ausgang = await vorgangSperren(payload, t, { vorgangId: anlage.ausgang.vorgangId });
+      await anlage.ausgang.pruefen(ausgang, async (nummer) => {
+        const [treffer] = await vorgaengeFinden(payload, { nummer: { equals: nummer.trim().toUpperCase() } }, req());
+        return treffer ?? null;
+      });
+    }
+    const kunde = anlage.termin?.kunde ?? (anlage.art === 'termin' ? anlage.kunde : undefined);
+    if (kunde) {
+      const email = kunde.email.trim().toLowerCase();
+      const seit = new Date(Date.now() - OHNE_ZEITFENSTER_STUNDEN * 60 * 60 * 1000).toISOString();
+      await execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`sm24:termin-kunde:${email}`}))`);
+      // Mit Zeitfenster ab heute; ohne Zeitfenster (Partnertermin) aus den letzten 24 Stunden.
+      const { rows } = await execute(sql`
+        SELECT count(*)::int AS anzahl FROM vorgaenge
+        WHERE art = 'termin'
+          AND lower(kontakt_email) = ${email}
+          AND status NOT IN ('storniert', 'abgeschlossen')
+          AND zahlung_status IN ('offen', 'fehlgeschlagen')
+          AND (
+            termin_datum >= ${kunde.abDatum}
+            OR ((termin_datum IS NULL OR termin_datum = '') AND created_at > ${seit})
+          )
+      `);
+      if (Number(rows[0]?.anzahl ?? 0) >= kunde.hoechstensOffen) throw new ZuVieleOffeneTermineFehler();
+    }
     if (anlage.termin) {
-      const { datum, istFrei, kunde } = anlage.termin;
-      if (kunde) {
-        // Reihenfolge der Sperren: erst Kunde, dann Tag — überall gleich, sonst droht eine Verklemmung.
-        const email = kunde.email.trim().toLowerCase();
-        await execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`sm24:termin-kunde:${email}`}))`);
-        const { rows } = await execute(sql`
-          SELECT count(*)::int AS anzahl FROM vorgaenge
-          WHERE art = 'termin'
-            AND lower(kontakt_email) = ${email}
-            AND status NOT IN ('storniert', 'abgeschlossen')
-            AND zahlung_status IN ('offen', 'fehlgeschlagen')
-            AND termin_datum >= ${kunde.abDatum}
-        `);
-        if (Number(rows[0]?.anzahl ?? 0) >= kunde.hoechstensOffen) throw new ZuVieleOffeneTermineFehler();
-      }
+      const { datum, istFrei } = anlage.termin;
       await execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`sm24:termin:${datum}`}))`);
       const tag = await vorgaengeFinden(payload, terminImZeitraum(datum, datum), req());
       if (!istFrei(tag)) throw new TerminVergebenFehler(datum);
@@ -254,7 +503,11 @@ export async function vorgangAnlegen(anlage: VorgangsAnlage): Promise<Vorgang> {
       depth: 0,
       req: req(),
     })) as Vorgaenge;
-    return vorgangZuSeite(doc);
+    const neu = vorgangZuSeite(doc);
+    // Verweis am Ausgangsvorgang noch in derselben Transaktion: Termin und Verweis entstehen nur zusammen.
+    const verknuepfung = anlage.ausgang && ausgang ? anlage.ausgang.verknuepfen(ausgang, neu) : null;
+    if (ausgang && verknuepfung) await aenderungSchreiben(payload, t, ausgang, verknuepfung);
+    return neu;
   });
 }
 
@@ -264,9 +517,11 @@ export async function vorgangAnlegen(anlage: VorgangsAnlage): Promise<Vorgang> {
  */
 export async function appendRecord(record: Vorgang) {
   if (useJson) {
-    const items = await readRecordsFresh();
-    await adapter.write('records', [record, ...items]);
-    return record;
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      await adapter.write('records', [record, ...items]);
+      return record;
+    });
   }
   const payload = await payloadInstanz();
   const doc = (await payload.create({
@@ -285,12 +540,14 @@ export async function appendRecord(record: Vorgang) {
  */
 export async function updateRecord(id: string, patch: Partial<Vorgang>) {
   if (useJson) {
-    const items = await readRecordsFresh();
-    const current = items.find((r) => r.id === id);
-    if (!current) return null;
-    const next = { ...current, ...patch, updatedAt: new Date().toISOString() };
-    await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
-    return next;
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      const current = items.find((r) => r.id === id);
+      if (!current) return null;
+      const next = { ...current, ...patch, updatedAt: new Date().toISOString() };
+      await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
+      return next;
+    });
   }
   const current = await getRecord(id);
   if (!current) return null;
@@ -347,15 +604,17 @@ export async function vorgangAendern(
   aendern: (vorgang: Vorgang) => VorgangsAenderung | null,
 ): Promise<Vorgang | null> {
   if (useJson) {
-    // Dateimodus: ohne Datenbank gibt es keine Sperre — nur für Notfälle und Werkzeuge.
-    const items = await readRecordsFresh();
-    const current = items.find((r) => r.id === id);
-    if (!current) return null;
-    const aenderung = aendern(current);
-    if (!aenderung) return current;
-    const next: Vorgang = { ...current, ...aenderung, updatedAt: new Date().toISOString() };
-    await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
-    return next;
+    // Dateimodus: ohne Datenbank keine Zeilensperre, dafür nacheinander (`jsonNacheinander`) — nur für Notfälle und Werkzeuge.
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      const current = items.find((r) => r.id === id);
+      if (!current) return null;
+      const aenderung = aendern(current);
+      if (!aenderung) return current;
+      const next: Vorgang = { ...current, ...aenderung, updatedAt: new Date().toISOString() };
+      await adapter.write('records', items.map((r) => (r.id === id ? next : r)));
+      return next;
+    });
   }
   if (!/^\d{1,15}$/.test(id)) return null;
   const payload = await payloadInstanz();
@@ -393,15 +652,17 @@ export interface TerminVerschiebung {
 export async function terminVerschieben(verschiebung: TerminVerschiebung): Promise<Vorgang | null> {
   const { vorgangId, neu, istFrei, aendern } = verschiebung;
   if (useJson) {
-    const items = await readRecordsFresh();
-    const current = items.find((r) => r.id === vorgangId);
-    if (!current) return null;
-    if (!istFrei(items.filter((r) => hatTerminImZeitraum(r, neu.date, neu.date)), current)) {
-      throw new TerminVergebenFehler(neu.date);
-    }
-    const next: Vorgang = { ...current, ...aendern(current), appointment: neu, updatedAt: new Date().toISOString() };
-    await adapter.write('records', items.map((r) => (r.id === vorgangId ? next : r)));
-    return next;
+    return jsonNacheinander(async () => {
+      const items = await readRecordsFresh();
+      const current = items.find((r) => r.id === vorgangId);
+      if (!current) return null;
+      if (!istFrei(items.filter((r) => hatTerminImZeitraum(r, neu.date, neu.date)), current)) {
+        throw new TerminVergebenFehler(neu.date);
+      }
+      const next: Vorgang = { ...current, ...aendern(current), appointment: neu, updatedAt: new Date().toISOString() };
+      await adapter.write('records', items.map((r) => (r.id === vorgangId ? next : r)));
+      return next;
+    });
   }
   if (!/^\d{1,15}$/.test(vorgangId)) return null;
   const payload = await payloadInstanz();
@@ -606,7 +867,9 @@ function offeneTermine(items: Vorgang[], email: string, abDatum: string): number
       && r.status !== 'storniert'
       && r.status !== 'abgeschlossen'
       && (r.payment?.status === 'offen' || r.payment?.status === 'fehlgeschlagen')
-      && (r.appointment?.date ?? '') >= abDatum,
+      && (r.appointment?.date
+        ? r.appointment.date >= abDatum
+        : Date.parse(r.createdAt) > Date.now() - OHNE_ZEITFENSTER_STUNDEN * 60 * 60 * 1000),
   ).length;
 }
 
@@ -632,14 +895,40 @@ async function vorgaengeFinden(
   return (result.docs as Vorgaenge[]).map(vorgangZuSeite);
 }
 
-/** Dateimodus: ohne Datenbank gibt es keine Transaktion — nur für Notfälle und Werkzeuge. */
+/**
+ * Dateimodus: Schreibende Zugriffe auf die Vorgänge laufen nacheinander (B28-AUTO-01B). Lesen, Prüfen und
+ * Schreiben einer Änderung bilden so einen Zug, den keine zweite Änderung desselben Serverprozesses unterbricht —
+ * wie die Sperren der Datenbank, nur innerhalb eines Prozesses. Mehrere Prozesse auf denselben Dateien sind im
+ * Dateimodus nicht vorgesehen (nur Notfälle und Werkzeuge; auf Vercel ist er ohnehin schreibgeschützt).
+ * Ein Fehler beendet nur den eigenen Zug, nie die Warteschlange.
+ */
+let jsonWarteschlange: Promise<unknown> = Promise.resolve();
+
+function jsonNacheinander<T>(arbeit: () => Promise<T>): Promise<T> {
+  const zug = jsonWarteschlange.then(arbeit);
+  jsonWarteschlange = zug.catch(() => undefined);
+  return zug;
+}
+
+/**
+ * Dateimodus: ohne Datenbank gibt es keine Transaktion — nur für Notfälle und Werkzeuge. Läuft in
+ * `jsonNacheinander`: Prüfungen, neuer Vorgang und Verweis am Ausgangsvorgang gehen in einem Schreibvorgang.
+ */
 async function vorgangAnlegenOhneDatenbank(anlage: VorgangsAnlage): Promise<Vorgang> {
   const items = await readRecordsFresh();
+  const ausgang = anlage.ausgang ? (items.find((r) => r.id === anlage.ausgang!.vorgangId) ?? null) : null;
+  if (anlage.ausgang) {
+    await anlage.ausgang.pruefen(ausgang, async (nummer) => {
+      const gesucht = nummer.trim().toUpperCase();
+      return items.find((r) => r.reference.toUpperCase() === gesucht) ?? null;
+    });
+  }
+  const kunde = anlage.termin?.kunde ?? (anlage.art === 'termin' ? anlage.kunde : undefined);
+  if (kunde && offeneTermine(items, kunde.email, kunde.abDatum) >= kunde.hoechstensOffen) {
+    throw new ZuVieleOffeneTermineFehler();
+  }
   if (anlage.termin) {
-    const { datum, istFrei, kunde } = anlage.termin;
-    if (kunde && offeneTermine(items, kunde.email, kunde.abDatum) >= kunde.hoechstensOffen) {
-      throw new ZuVieleOffeneTermineFehler();
-    }
+    const { datum, istFrei } = anlage.termin;
     if (!istFrei(items.filter((r) => hatTerminImZeitraum(r, datum, datum)))) {
       throw new TerminVergebenFehler(datum);
     }
@@ -656,7 +945,12 @@ async function vorgangAnlegenOhneDatenbank(anlage: VorgangsAnlage): Promise<Vorg
     reference: nummer,
     kind: anlage.art,
   };
-  await adapter.write('records', [record, ...items]);
+  const verknuepfung = anlage.ausgang && ausgang ? anlage.ausgang.verknuepfen(ausgang, record) : null;
+  const jetzt = new Date().toISOString();
+  const uebrige = verknuepfung && ausgang
+    ? items.map((r) => (r.id === ausgang.id ? { ...r, ...verknuepfung, updatedAt: jetzt } : r))
+    : items;
+  await adapter.write('records', [record, ...uebrige]);
   return record;
 }
 

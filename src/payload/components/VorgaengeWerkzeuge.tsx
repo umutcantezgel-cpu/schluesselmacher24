@@ -3,6 +3,8 @@
 import { Button, toast, useAuth, useConfig } from '@payloadcms/ui';
 import { useState, type FormEvent } from 'react';
 
+import { ANFRAGE_KLASSEN_DATEN, FORMULAR_KLASSEN, klassenFilter } from '../../lib/fahrzeuge/anfrage-klassen';
+
 /* Über der Liste der Vorgänge: Telefontermin eintragen und Produktionsliste
    (Team), CSV-Export für die Buchhaltung (nur Inhaber). */
 
@@ -86,7 +88,7 @@ function Telefontermin({ api }: { api: string }) {
         {laeuft ? 'Wird geprüft …' : 'Termin eintragen'}
       </Button>
       <p className="field-description">
-        Gleiche Prüfung wie die Online-Buchung (Öffnungszeiten, Sperrtage, Feiertage, Belegung), ohne Vorlauf. Ohne
+        Gleiche Prüfung wie die Online-Buchung (Terminzeiten der Werkstatt, Sperrtage, Feiertage, Belegung), ohne Vorlauf. Ohne
         Online-Zahlung; die Vertragsbestätigung geht einmalig an den Kunden.
       </p>
     </form>
@@ -119,6 +121,100 @@ function CsvExport({ api }: { api: string }) {
   );
 }
 
+/** Fertige Filter je Fahrzeugklasse der gemeinsamen Anfrage (FA-KERN-02B): die Liste zeigt nur diese Klasse. */
+function NachFahrzeugklasse() {
+  return (
+    <div className="sm24-werkzeug__formular">
+      <div className="sm24-aktion__zeile">
+        {FORMULAR_KLASSEN.map((klasse) => (
+          <a key={klasse} className="btn btn--style-secondary btn--size-small" href={klassenFilter(klasse).suche}>
+            {ANFRAGE_KLASSEN_DATEN[klasse].bezeichnung}
+          </a>
+        ))}
+        <a className="btn btn--style-secondary btn--size-small" href="?">
+          Alle Vorgänge
+        </a>
+      </div>
+      <p className="field-description">
+        Zeigt nur die Fahrzeugschlüssel-Anfragen dieser Klasse (Feld „Fahrzeugklasse“ im Vorgang). Ältere
+        Motorradanfragen vor dem 15.11.2026 tragen keine Klasse und erscheinen hier nicht.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Fertige Filter für Auftragsweg, Zahlungsstand und Rest offen (FA-KERN-03). Dieselben Filter gehen auch
+ * über „Filter“ in der Liste; die Spalten Auftragsweg, Zahlungsstand und Rest stehen in der Übersicht.
+ */
+export const AUFTRAGSWEG_FILTER: ReadonlyArray<{ label: string; suche: string }> = [
+  { label: 'Hauptzentrale', suche: '?where[auftragsweg][equals]=hauptzentrale' },
+  { label: 'Eigenbereich', suche: '?where[auftragsweg][equals]=eigenbereich' },
+  { label: 'Partnernetzwerk', suche: '?where[auftragsweg][equals]=partner' },
+  { label: 'Zahlung offen', suche: '?where[zahlung.status][equals]=offen' },
+  {
+    label: 'Rest offen',
+    suche:
+      '?where[and][0][restzahlung.restCent][greater_than]=0&where[and][1][restzahlung.restBezahltAm][exists]=false'
+      + '&where[and][2][status][not_in][0]=storniert&where[and][2][status][not_in][1]=nicht-moeglich',
+  },
+];
+
+function NachAuftragsweg() {
+  return (
+    <div className="sm24-werkzeug__formular">
+      <div className="sm24-aktion__zeile">
+        {AUFTRAGSWEG_FILTER.map((filter) => (
+          <a key={filter.label} className="btn btn--style-secondary btn--size-small" href={filter.suche}>
+            {filter.label}
+          </a>
+        ))}
+        <a className="btn btn--style-secondary btn--size-small" href="?">
+          Alle Vorgänge
+        </a>
+      </div>
+      <p className="field-description">
+        Auftragsweg setzt der Server bei der Buchung; ältere Vorgänge tragen keinen. Rest offen: Gesamtpreis
+        eingetragen, Rest größer null, noch nicht als bezahlt vermerkt, nicht storniert oder abgelehnt. Angerechnet
+        ist nur eine eingegangene Online-Zahlung; vor dem Zahlungseingang ist der Rest der Gesamtpreis.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Fertige Filter für Vermittlung und Partnerauszahlung (FA-KERN-04). Die Spalten „Stand der Vermittlung“ und
+ * „Auszahlungsstand“ stehen in der Übersicht; dieselben Filter gehen auch über „Filter“ in der Liste.
+ */
+export const AUSZAHLUNG_FILTER: ReadonlyArray<{ label: string; suche: string }> = [
+  { label: 'An Partner vermittelt', suche: '?where[vermittlung.status][equals]=partner-angefragt' },
+  { label: 'Ausgeführt, Bestätigung offen', suche: '?where[vermittlung.status][equals]=erledigt' },
+  { label: 'Kunde bestätigt', suche: '?where[vermittlung.status][equals]=kunde-bestaetigt' },
+  { label: 'Auszahlung freigegeben', suche: '?where[auszahlung.stand][equals]=freigegeben' },
+  { label: 'Auszahlung gesperrt', suche: '?where[auszahlung.stand][equals]=gesperrt' },
+  { label: 'Ausgezahlt', suche: '?where[auszahlung.stand][equals]=ausgezahlt' },
+];
+
+function NachAuszahlung() {
+  return (
+    <div className="sm24-werkzeug__formular">
+      <div className="sm24-aktion__zeile">
+        {AUSZAHLUNG_FILTER.map((filter) => (
+          <a key={filter.label} className="btn btn--style-secondary btn--size-small" href={filter.suche}>
+            {filter.label}
+          </a>
+        ))}
+        <a className="btn btn--style-secondary btn--size-small" href="?">
+          Alle Vorgänge
+        </a>
+      </div>
+      <p className="field-description">
+        Auszahlung gesperrt: Zum Auftrag ist eine Erstattung erfasst. Schritt für Schritt: docs/betrieb/partnerauftrag-abrechnen.md.
+      </p>
+    </div>
+  );
+}
+
 export function VorgaengeWerkzeuge() {
   const { config } = useConfig();
   const { user } = useAuth();
@@ -141,6 +237,18 @@ export function VorgaengeWerkzeuge() {
             Hinweisen — zum Drucken oder als PDF speichern.
           </p>
         </div>
+      </details>
+      <details>
+        <summary>Nach Auftragsweg, Zahlung und Rest</summary>
+        <NachAuftragsweg />
+      </details>
+      <details>
+        <summary>Vermittlung und Partnerauszahlung</summary>
+        <NachAuszahlung />
+      </details>
+      <details>
+        <summary>Anfragen nach Fahrzeugklasse</summary>
+        <NachFahrzeugklasse />
       </details>
       {rollen.includes('inhaber') && (
         <details>

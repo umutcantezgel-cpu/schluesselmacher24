@@ -17,7 +17,7 @@ interface JetztBezahlenProps {
 /** Öffnet die Zahlungsseite (vorhandene oder neue Checkout-Sitzung). */
 export function JetztBezahlen({ recordId, token, label }: JetztBezahlenProps) {
   const [laeuft, setLaeuft] = useState(false);
-  const [meldung, setMeldung] = useState<{ text: string; neuBuchen?: string } | null>(null);
+  const [meldung, setMeldung] = useState<{ text: string; neuBuchen?: string; kontakt?: string } | null>(null);
 
   async function bezahlen() {
     setLaeuft(true);
@@ -28,9 +28,13 @@ export function JetztBezahlen({ recordId, token, label }: JetztBezahlenProps) {
         window.location.assign(ergebnis.url);
         return;
       }
-      setMeldung({ text: ergebnis.meldung ?? 'Die Zahlung konnte gerade nicht gestartet werden.', neuBuchen: ergebnis.neuBuchen });
+      setMeldung({
+        text: ergebnis.meldung ?? 'Die Zahlungsseite lässt sich gerade nicht öffnen. Bitte versuchen Sie es gleich noch einmal.',
+        neuBuchen: ergebnis.neuBuchen,
+        kontakt: ergebnis.kontakt,
+      });
     } catch {
-      setMeldung({ text: 'Die Zahlung konnte gerade nicht gestartet werden. Bitte versuchen Sie es erneut.' });
+      setMeldung({ text: 'Die Zahlungsseite lässt sich gerade nicht öffnen. Bitte versuchen Sie es gleich noch einmal.' });
     }
     setLaeuft(false);
   }
@@ -46,8 +50,17 @@ export function JetztBezahlen({ recordId, token, label }: JetztBezahlenProps) {
           {meldung.neuBuchen && (
             <>
               {' '}
-              <Link href={meldung.neuBuchen} className="font-semibold text-primary hover:underline">
+              <Link href={meldung.neuBuchen} className="font-semibold text-accent hover:underline">
                 Termin neu buchen
+              </Link>
+            </>
+          )}
+          {/* Termin aus einer Freigabe, deren Link nicht mehr gilt (B28-AUTO-01B): Kontakt statt Assistent. */}
+          {meldung.kontakt && (
+            <>
+              {' '}
+              <Link href={meldung.kontakt} className="font-semibold text-accent hover:underline">
+                Kontakt aufnehmen
               </Link>
             </>
           )}

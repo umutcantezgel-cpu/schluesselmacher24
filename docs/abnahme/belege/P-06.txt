@@ -1,0 +1,38 @@
+Prüflauf P-06 (erfundene Testdaten)
+Gehäuse und Customizing: Produkt, Kompatibilität, Einsendung, Zahlung, Status
+Zeit: 2026-11-28T21:38:07.663Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Produkt: /autoschluessel/gehaeuse/teile | bestanden | keine Artikel, Weg „Gehäuse anfragen“
+ 2. Customizing: /autoschluessel/customizing | bestanden | HTTP 200
+ 3. Gehäuse-Anfrage öffnen | bestanden | HTTP 200
+ 4. Fehlerfall: Weiter ohne Fahrzeug | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 5. „Zurück“ ohne Datenverlust („Wie viele Tasten hat der Schlüssel?“) | bestanden | 3 Eingaben unverändert (über „Fotos von Schlüssel und Fahrzeugschein“ und zurück)
+ 6. Fehlerfall: falsche Datei als Fahrzeugschein | bestanden | Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie, bei Unterlagen, PDF-Dokumente.
+ 7. Einsendung vorbereiten: drei Schlüsselfotos und Fahrzeugschein | bestanden | gespeichert 5
+ 8. Anfrage absenden | bestanden | Vorgangsnummer SM24-A-2026-0021
+ 9. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+10. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 26, Status neu, Art anfrage, Bereich autoschluessel
+11. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-A-2026-0021
+12. Admin: Leistung Customizing, Fahrzeug, Unterlagen | bestanden | schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, fahrzeugschein/fahrzeugschein, fahrzeugschein/fah
+13. Admin: Reiter am Gehäuse-Vorgang | bestanden | Übersicht, Vermittlung, Kontakt, Zahlung, E-Mails, Notizen und Verlauf
+14. Admin: Kompatibilität geprüft, Status „In Prüfung“ | bestanden | Erfolgreich aktualisiert.
+15. Status beim Kunden (Terminstatus mit Nummer und E-Mail) | bestanden | Admin in-pruefung; Kunde „In Prüfung“
+
+Gerät iPhone 13 (Profil, Chromium): 9 Schritte, 9 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 9 Schritte, 9 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 9 Schritte, 9 bestanden.
+
+Hinweise der Testumgebung:
+- In der frischen Datenbank gibt es keine Gehäuseartikel (Artikel liefert die Inhaberin, MA-67); Produkt und Kompatibilität sind darum nur als Anfrage prüfbar.
+- Gehäuse-Anfrage im Admin ohne Reiter „Freigabe“ (Reiter: Übersicht, Vermittlung, Kontakt, Zahlung, E-Mails, Notizen und Verlauf); Preis und Zahlung laufen nach der Prüfung außerhalb dieses Vorgangs (Mail, Rückruf oder Shop-Artikel). Bitte mit der Inhaberin klären (OFFENE FRAGE).
+- Zahlung der Gehäuse-Freigabe: Der Zahlungslink entsteht nur mit Online-Zahlung (Stripe); in der Testumgebung nicht prüfbar.
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

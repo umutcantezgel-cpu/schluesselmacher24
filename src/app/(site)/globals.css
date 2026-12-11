@@ -12,7 +12,8 @@
  * Schnitt: Liberation Sans fett ist ohne Ausgleich 2–2,5 % breiter als Plex Sans fett
  * (Überschriften gemessen), daher 97,7 %; die Wortmarke in engen Großbuchstaben braucht 92,55 %
  * (149,1 gegen 161,1 px). Vertikale Maße wie Plex Sans (Oberlänge 1,025, Unterlänge 0,275 em,
- * geteilt durch den Ausgleich). Inter bleibt beim Ersatz von next/font. Mono: Liberation Mono,
+ * geteilt durch den Ausgleich). Seit KERN 2.0 ist das der einzige Ersatz: Die Schriften liegen in
+ * src/fonts (next/font/local ohne eigenen Ersatz), Plex Sans auch für den Fließtext. Mono: Liberation Mono,
  * Cousine und Courier New haben denselben Vorschub von 0,6 em wie IBM Plex Mono.
  */
 @font-face {
@@ -58,76 +59,99 @@
    beim Schrifttausch nicht springt. Die Wortmarke selbst bleibt unverändert (Logo, G8); ist
    Plex Sans geladen, gilt sie wie bisher. */
 header a[aria-label$='Startseite'] > span {
-  font-family: var(--font-display), 'SM24 Ersatz Wortmarke', system-ui, sans-serif;
+  font-family: var(--font-sans), 'SM24 Ersatz Wortmarke', system-ui, sans-serif;
 }
 
 /* ==========================================================================
-   SCHLÜSSELMACHER24 — Designsystem
-   Hell, freundlich, farbig — und trotzdem fachlich. Klares Blau auf hellem
-   Grund, dazu je Leistungsbereich eine eigene Akzentfarbe (`--area*`, aus
-   `src/lib/visual/area-theme.ts`, gesetzt über `[data-area]`).
+   SCHLÜSSELMACHER24 — Designsystem (KERN 2.0)
+   Ruhig und fachlich, mit einem filmischen Auftritt. Eine einzige Akzentfarbe,
+   das Markenblau: ein tiefes Dunkelblau aus der Tinte der Seite (Farbton 262°,
+   kräftiger gemacht; Auftrag vom 17.11.2026, A-074, ersetzt das Orange aus FA-04).
+   Schaltflächen, aktive Zustände, Icons und Handlungsaufrufe. Die Bereiche
+   (`--area*`, aus `src/lib/visual/area-theme.ts`, gesetzt über `[data-area]`)
+   tragen dasselbe Blau. Farben als OKLCH-Tripel „L C H“ (Tailwind:
+   `oklch(var(--x) / <alpha-value>)`).
+   Abstufungsregel auf hellem Grund: Text- und Aktionsfarbe L 0,36, Grafikfarbe
+   L 0,52, Fokusring L 0,58, helle Flächen L 0,96; ein Farbton (262°). Neutrale
+   Stufen im Stahlblau (H 255 bis 266, Buntheit unter 0,05).
+   Fusionslauf (A-092, Dokument 06): Flächen Weiß, Hellgrau und Fast-Schwarz im Wechsel.
+   Rollen: `--accent` (Markenblau #123780) für Links, Navigation, Auswahl; `--primary` ist die
+   Handlungsfarbe (Variante A: #C04606) nur für Hauptknopf, Kachelpfeil, Zahlkreis, Sprunglink;
+   die „24“ trägt `--wortmarke-24`. Die Variante schaltet `FARBVARIANTE` in `area-theme.ts`
+   über `data-farbe` am `<html>`. Die dunkle Fläche (`.flaeche-dunkel`, weiter unten) belegt
+   denselben Satz Tokens neu, ohne Verlauf und Licht.
    Bewusst KEINE Notdienst-Optik (kein Gelb/Schwarz, keine Signalfarben
-   als Flächen). Kontraste prüft `src/lib/visual/area-theme.test.ts`.
+   als Flächen), kein Lila, kein Indigo, kein Neon, kein Verlauf. Kontraste, Farbraum und
+   Regel prüft `src/lib/visual/area-theme.test.ts` (auch für die dunkle Fläche).
    ========================================================================== */
 
 @layer base {
   :root {
     /* Flächen */
-    --background: 214 45% 98.6%;
-    --surface: 0 0% 100%;
-    --surface-muted: 214 50% 96.6%;
-    --surface-sunken: 214 36% 92.5%;
-    --surface-ink: 222 36% 16%;
+    --background: 1 0 0;
+    --surface: 1 0 0;
+    --surface-muted: 0.972 0.003 255;
+    --surface-sunken: 0.945 0.005 255;
+    --surface-ink: 0.2581 0.041 265.9;
+    /* Plakette: helle Fläche unter freigegebenen Herstellerlogos, auch auf der Bühne hell */
+    --plakette: 1 0 0;
 
     /* Text */
-    --foreground: 222 34% 15%;
-    --foreground-muted: 219 16% 37%;
-    --foreground-subtle: 217 12% 45%;
-    --foreground-inverse: 214 45% 98.6%;
+    --foreground: 0.2497 0.0366 266;
+    --foreground-muted: 0.4654 0.0347 262.8;
+    --foreground-subtle: 0.515 0.03 260;
+    --foreground-inverse: 1 0 0;
 
     /* Linien */
-    --border: 214 32% 89%;
-    --border-strong: 214 22% 77%;
-    --input: 214 28% 84%;
-    --ring: 214 86% 50%;
+    --border: 0.922 0.006 255;
+    --border-strong: 0.62 0.02 258;
+    --input: 0.62 0.02 258;
+    --ring: 0.58 0.19 262;
 
-    /* Primär — klares Blau */
-    --primary: 214 80% 40%;
-    --primary-hover: 214 82% 33%;
-    --primary-soft: 214 100% 96.5%;
-    --primary-foreground: 0 0% 100%;
+    /* Primär — Handlungsfarbe: Hauptknopf, Kachelpfeil, Zahlkreis, Sprunglink (Variante B hier, A im Block :root[data-farbe='a']) */
+    --primary: 0.36 0.13 262;
+    --primary-hover: 0.29 0.11 262;
+    --primary-soft: 0.96 0.018 262;
+    --primary-foreground: 1 0 0;
+    /* Farbe der „24“ der Wortmarke; Form und Größe bleiben (G9) */
+    --wortmarke-24: 0.52 0.17 262;
 
     /* Sekundär */
-    --secondary: 214 50% 94%;
-    --secondary-foreground: 222 34% 15%;
+    --secondary: 0.955 0.006 255;
+    --secondary-foreground: 0.2497 0.0366 266;
 
-    /* Akzent — Technisch-Teal, sparsam für Bestätigungen */
-    --accent: 188 52% 30%;
-    --accent-soft: 188 44% 94%;
-    --accent-foreground: 0 0% 100%;
+    /* Akzent — Markenblau (#123780): Links, Navigation, Auswahl, Haken, Balken (Dokument 06, 2.1) */
+    --accent: 0.36 0.13 262;
+    --accent-soft: 0.96 0.018 262;
+    --accent-foreground: 1 0 0;
 
     /* Funktionsfarben — nur für Status, nie als Markenfläche */
-    --success: 152 48% 30%;
-    --success-soft: 152 44% 94%;
-    --warning: 32 80% 33%;
-    --warning-soft: 38 70% 95%;
-    --danger: 0 58% 42%;
-    --danger-soft: 0 60% 96%;
-    --info: 214 80% 40%;
-    --info-soft: 214 100% 96.5%;
+    --success: 0.485 0.092 159.8;
+    --success-soft: 0.96 0.016 159.8;
+    --warning: 0.485 0.108 62.2;
+    --warning-soft: 0.96 0.017 62.2;
+    --danger: 0.485 0.161 25.4;
+    --danger-soft: 0.96 0.013 25.4;
+    /* Hinweis: neutral in der Tinte der Seite, kein zweiter Farbakzent */
+    --info: 0.4654 0.0347 262.8;
+    --info-soft: 0.972 0.003 255;
 
     /* Karten / Popover */
-    --card: 0 0% 100%;
-    --card-foreground: 222 34% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 34% 15%;
-    --muted: 214 50% 94%;
-    --muted-foreground: 219 16% 37%;
-    --destructive: 0 58% 42%;
-    --destructive-foreground: 0 0% 100%;
+    --card: 1 0 0;
+    --card-foreground: 0.2497 0.0366 266;
+    --popover: 1 0 0;
+    --popover-foreground: 0.2497 0.0366 266;
+    --muted: 0.955 0.006 255;
+    --muted-foreground: 0.4654 0.0347 262.8;
+    --destructive: 0.485 0.161 25.4;
+    --destructive-foreground: 1 0 0;
 
-    /* Kanten: kleine Radien wie an einem Werkstück */
+    /* Kanten (Dokument 06, Abschnitt 5): Karte 16, Bild 12, Knopf 10, Feld 8; --radius bleibt für den Bestand */
     --radius: 0.625rem;
+    --radius-karte: 1rem;
+    --radius-bild: 0.75rem;
+    --radius-knopf: 0.625rem;
+    --radius-feld: 0.5rem;
 
     /* Haarlinie der Bemaßung (Augenbraue, Profillinie, Trenner) */
     --strich: 1.5px;
@@ -135,33 +159,52 @@ header a[aria-label$='Startseite'] > span {
     --icon-strich: 1.75px;
 
     /* Schattenfarbe für `shadow-raised` und `shadow-overlay` */
-    --shadow-color: 222 40% 18%;
+    --shadow-color: 0.2744 0.0504 265.6;
+    /* Schatten nur an der Aufgaben-Kachel (Dokument 06, Abschnitt 6) */
+    --schatten-karte: 0 12px 32px -16px oklch(var(--shadow-color) / 0.3);
 
-    /* Layout */
+    /* Leuchten (B-30): Lichthof in der Bereichsfarbe bei Hover und Fokus, nur als Rückmeldung */
+    --leuchten: 0 0 24px 0 oklch(var(--area) / 0.28);
+    /* Druck auf eine Kachel (B-34): derselbe Lichthof, kurz kräftiger */
+    --leuchten-druck: 0 0 24px 2px oklch(var(--area) / 0.42);
+
+    /* Layout. `--header-height` ist die Höhe des klebenden Kopfs: am Telefon Zeile 1 (64 px), ab 768 px die
+       Kopfzeile (96 px); er klebt auf allen Breiten und kehrt beim Hochscrollen zurück (Dokument 07, Abschnitt 2;
+       Dokument 06, 12.4; A-107). */
     --header-height: 4rem;
-    --header-height-md: 5rem;
-    --shell-max: 1240px;
+    --shell-max: 1280px;
+    --shell-max-shop: 1440px;
+    /* Höhe des kompakten Kopfs beim Hochscrollen (am Telefon 64 px, ab 768 px 96 px) */
+    --kopf-kompakt: 4rem;
 
-    /* Typoskala — fließend zwischen 390 und 1440 px Breite (KERN K-005) */
-    --text-caption: 0.75rem;
-    --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-    --text-body: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
-    --text-eingabe: 1rem;
-    --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-    --text-title-sm: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-    --text-title: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
-    --text-headline: clamp(1.625rem, 1.39rem + 0.95vw, 2.25rem);
-    --text-display: clamp(2.125rem, 1.5rem + 2.5vw, 3.75rem);
+    /* Typoskala — fließend zwischen 390 und 1440 px Breite (KERN K-005, 2.0 für Laien:
+       Fließtext mobil 17 px, Eingaben 17 px, Hilfstexte 15 px; Einleitung und Kartentitel
+       bleiben darüber). Beschriftungen nie unter 14 px (FA-26-01, FA-QA-04A); die Untergrenze
+       hält src/app/(site)/schriftstufen.test.ts fest. */
+    --text-caption: 0.875rem;
+    --text-small: 0.9375rem;
+    --text-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);
+    --text-eingabe: 1.0625rem;
+    --text-lead: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+    --text-title-sm: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+    --text-title: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+    /* Wortmarke: der frühere Wert von --text-title, Größe unverändert (G9) */
+    --text-wortmarke: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+    --text-headline: clamp(1.75rem, 1.518rem + 0.952vw, 2.375rem);
+    --text-seitentitel: clamp(2rem, 1.629rem + 1.524vw, 3rem);
+    --text-display: clamp(2.375rem, 1.771rem + 2.476vw, 4rem);
 
-    /* Abstände der Abschnitte und Spalten */
-    --space-section: clamp(3.5rem, 2.6rem + 3.7vw, 6.5rem);
+    /* Abstände der Abschnitte und Spalten: oben 80/48 px (Dokument 03, 2.2) */
+    --space-section: clamp(3rem, 2.257rem + 3.048vw, 5rem);
+    /* Sektion unten: 56 px Desktop, 24 px mobil (Dokument 03, 2.2; A-092-06) */
+    --space-section-unten: clamp(1.5rem, 0.757rem + 3.048vw, 3.5rem);
     --space-section-tight: clamp(2.5rem, 2rem + 2vw, 4rem);
     --space-gutter: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
 
     /* Bewegung — Dauern und Kurven (KERN K-007) */
     --dauer-instant: 120ms;
-    --dauer-quick: 180ms;
-    --dauer-base: 280ms;
+    --dauer-quick: 200ms;
+    --dauer-base: 300ms;
     --dauer-slow: 400ms;
     --dauer-enter: 600ms;
     --dauer-scene: 900ms;
@@ -171,9 +214,112 @@ header a[aria-label$='Startseite'] > span {
     --kurve-draw: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
+  /* D-FARBE Variante A „Blau + Orange“ (A-092; Dokument 06, 2.4): genau diese drei Zeilen. Orange nur auf
+     Hauptknopf, Kachelpfeil, Zahlkreis, Sprunglink; nie auf Links, Text, Fokus, Status, Feldrändern.
+     Die „24“ bleibt wie heute: Logo unverändert (Fusionslauf, G9; A-092-08). */
+  :root[data-farbe='a'] {
+    --primary: 0.555 0.168 41;
+    --primary-hover: 0.49 0.15 41;
+    --primary-soft: 0.965 0.017 52;
+  }
+
   @media (min-width: 768px) {
     :root {
-      --header-height: var(--header-height-md);
+      --header-height: 6rem;
+      --kopf-kompakt: 6rem;
+    }
+  }
+}
+
+/* ==========================================================================
+   Dunkle Fläche `.flaeche-dunkel` (Dokument 06, 2.5; ersetzt die Bühne mit Lichtverlauf).
+   Belegt jedes helle Token neu, ohne Verlauf und Licht (S3): Topbar, Hero-Grund, Beratungsband,
+   Menüspalte 1, dunkle Bänder und Karten (`Section tone="ink"`, `Card variant="ink"`). Bausteine
+   darin nutzen weiter `bg-surface`, `text-foreground`, `text-accent`, `ring-ring` usw.
+   Variante A: Die Handlungsfarbe wird auf Dunkel hellorange mit dunkler Schrift (F-06-5).
+   `--area*` kommen sonst aus `[data-area]` (Tailwind-Plugin): `.flaeche-dunkel[data-area]` und
+   `.flaeche-dunkel [data-area]` schlagen sie über die Spezifität. Nur am Bildschirm: Gedruckt gilt
+   der helle Satz (`@media screen`). Kontraste prüft `src/lib/visual/area-theme.test.ts`.
+   ========================================================================== */
+@layer components {
+  @media screen {
+    .flaeche-dunkel {
+      /* Flächen */
+      --background: 0.2581 0.041 265.9;
+      --surface: 0.29 0.045 265;
+      --card: 0.29 0.045 265;
+      --popover: 0.29 0.045 265;
+      --surface-muted: 0.31 0.045 265;
+      --muted: 0.31 0.045 265;
+      --info-soft: 0.31 0.045 265;
+      --secondary: 0.32 0.045 265;
+      --surface-sunken: 0.22 0.035 265;
+      --surface-ink: 0.22 0.035 265;
+      /* bleibt hell: dunkle oder durchsichtige Herstellerlogos brauchen ihre helle Fläche */
+      --plakette: 1 0 0;
+
+      /* Text */
+      --foreground: 0.985 0.004 255;
+      --secondary-foreground: 0.985 0.004 255;
+      --card-foreground: 0.985 0.004 255;
+      --popover-foreground: 0.985 0.004 255;
+      --foreground-muted: 0.85 0.02 255;
+      --muted-foreground: 0.85 0.02 255;
+      --info: 0.85 0.02 255;
+      --foreground-subtle: 0.79 0.025 255;
+      --foreground-inverse: 0.2581 0.041 265.9;
+      --primary-foreground: 0.2581 0.041 265.9;
+      --accent-foreground: 0.2581 0.041 265.9;
+      --destructive-foreground: 0.2581 0.041 265.9;
+
+      /* Linien: `--border` trennt ruhig, `--border-strong` und `--input` rahmen Bedienelemente (≥ 3:1) */
+      --border: 0.38 0.04 264;
+      --border-strong: 0.7 0.04 258;
+      --input: 0.7 0.04 258;
+      --ring: 0.8 0.1 245;
+
+      /* Marke und Auswahl hell; Handlung in Variante B hellblau (A siehe unten) */
+      --accent: 0.84 0.07 250;
+      --accent-soft: 0.34 0.06 262;
+      --wortmarke-24: 0.84 0.07 250;
+      --primary: 0.86 0.07 250;
+      /* 0.94 statt 0.93: Hover mindestens 0.08 heller als die Fläche (A-092-07) */
+      --primary-hover: 0.94 0.025 250;
+      --primary-soft: 0.34 0.06 262;
+
+      /* Status in einer hellen Stufe */
+      --success: 0.82 0.12 159.8;
+      --success-soft: 0.3 0.05 159.8;
+      --warning: 0.84 0.1 62.2;
+      --warning-soft: 0.3 0.05 62.2;
+      --danger: 0.8 0.11 25.4;
+      --destructive: 0.8 0.11 25.4;
+      --danger-soft: 0.3 0.06 25.4;
+
+      --shadow-color: 0.1 0.03 264;
+
+      background-color: oklch(var(--background));
+      color: oklch(var(--foreground));
+    }
+
+    /* Grafik und Kennzeichnung der dunklen Fläche, auch gegen `[data-area]` darin */
+    .flaeche-dunkel,
+    .flaeche-dunkel[data-area],
+    .flaeche-dunkel [data-area] {
+      --area: 0.8 0.09 245;
+      --area-strong: 0.86 0.07 250;
+      --area-soft: 0.34 0.06 262;
+      --area-muted: 0.38 0.06 262;
+      --area-foreground: 0.2581 0.041 265.9;
+      --leuchten: 0 0 24px 0 oklch(var(--area) / 0.28);
+      --leuchten-druck: 0 0 24px 2px oklch(var(--area) / 0.42);
+    }
+
+    /* Variante A auf Dunkel: helles Orange mit dunkler Schrift (Dokument 06, 2.5); die „24“ bleibt (A-092-08) */
+    :root[data-farbe='a'] .flaeche-dunkel {
+      --primary: 0.72 0.15 50;
+      --primary-hover: 0.8 0.11 55;
+      --primary-soft: 0.34 0.06 41;
     }
   }
 }
@@ -185,8 +331,16 @@ header a[aria-label$='Startseite'] > span {
 
   html {
     -webkit-text-size-adjust: 100%;
-    /* Fokus und Sprungziele nie unter dem festen Kopf (WCAG 2.4.11). */
-    scroll-padding-top: calc(var(--header-height) + 1rem);
+    /* Fokus und Sprungziele nie unter dem zurückkehrenden Kopf (WCAG 2.4.11; Dokument 06, 12.1): am Telefon
+       4rem, ab 768 px 6rem (`--kopf-kompakt`), dazu 1rem Luft. */
+    scroll-padding-top: calc(var(--kopf-kompakt) + 1rem);
+  }
+
+  /* Sprünge im Inhalt (Inhaltsverzeichnis, „Zum Inhalt springen“, Anker) gleiten bei Bewegung „an“. Ruhig und ohne
+     JavaScript springt die Seite sofort (Regel „Ruhige Darstellung“ mit !important); Seitenwechsel bleiben sofort,
+     weil Next.js bei `data-scroll-behavior="smooth"` am <html> dafür kurz `auto` setzt (Next 16). */
+  :root[data-bewegung='an'] {
+    scroll-behavior: smooth;
   }
 
   /*
@@ -205,14 +359,26 @@ header a[aria-label$='Startseite'] > span {
 
   /* Seiten mit eigener Aktionsleiste unten (FlowShell, gefüllter Warenkorb: `.sm24-eigene-leiste`)
      blenden die globale Leiste aus – zwei feste Leisten übereinander verdecken Inhalt. */
-  body:has(.sm24-ablauf, .sm24-eigene-leiste) [data-aktionsleiste] {
+  body:has(.sm24-ablauf:not([data-eingebettet]), .sm24-eigene-leiste) [data-aktionsleiste] {
     display: none;
   }
 
   /* Im laufenden Ablauf bleibt „Weiter“ die einzige Hauptaktion; der Kopfknopf kehrt auf der
-     Bestätigung zurück (dort fehlt `.sm24-ablauf`). Spezifität schlägt `sm:inline-flex`. */
-  body:has(.sm24-ablauf) [data-kopfknopf] {
+     Bestätigung zurück (dort fehlt `.sm24-ablauf`). Spezifität schlägt `md:inline-flex`. */
+  body:has(.sm24-ablauf:not([data-eingebettet])) [data-kopfknopf] {
     display: none;
+  }
+
+  /* Im laufenden Ablauf klebt der Kopf auch am Telefon nicht; dort klebt das Fortschrittsband oben
+     (Dokument 11, Abschnitte 3.2 und 15). Ohne klebenden Kopf ist `--header-height` 0: Das Band
+     (`top-header`) sitzt ganz oben, die Sprungabstände betragen 4.5rem. */
+  html:has(.sm24-ablauf:not([data-eingebettet])) {
+    --header-height: 0px;
+  }
+
+  body:has(.sm24-ablauf:not([data-eingebettet])) [data-kopf] {
+    position: relative;
+    transform: none;
   }
 
   @media (min-width: 768px) {
@@ -230,6 +396,17 @@ header a[aria-label$='Startseite'] > span {
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight text-foreground;
     text-wrap: balance;
+    /* Ein Wort, das allein nicht in die Zeile passt, bricht um, statt die Seite zu verbreitern. */
+    overflow-wrap: break-word;
+  }
+
+  /* Lange Komposita in Überschriften („Mehrfachverriegelungen“, „Versicherungskennzeichen“) sind bei 360 px
+     breiter als die Spalte: Am Telefon trennen (nur Wörter ab 12 Zeichen, je Teil mindestens 5), am Desktop nicht. */
+  @media (max-width: 47.99rem) {
+    h1, h2, h3 {
+      hyphens: auto;
+      hyphenate-limit-chars: 12 5 5;
+    }
   }
 
   p {
@@ -239,6 +416,12 @@ header a[aria-label$='Startseite'] > span {
   /* Sichtbarer Fokus — Pflicht für Tastaturbedienung */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Überschrift eines Ablaufschritts als Fokusziel nach dem Schrittwechsel (FA-QA-04E): Ring nur bei
+     Tastatur (Regel oben); nach Maus oder Finger auch in Browsern ohne `:focus-visible`-Vorgabe keiner. */
+  [data-schritt-titel]:focus:not(:focus-visible) {
+    outline: none;
   }
 
   /* Eingabefelder auf iOS nicht zoomen lassen (min. 16px) */
@@ -258,20 +441,23 @@ header a[aria-label$='Startseite'] > span {
 }
 
 @layer components {
-  /* Seitenbreite — einheitlich für alle Bereiche */
+  /* Seitenbreite — 1280 px mit 24 px Rand auf allen Breiten (Grundregel des Fusionslaufs, A-092-05) */
   .shell {
-    @apply w-full mx-auto px-5 sm:px-6 lg:px-8;
+    @apply w-full mx-auto px-6;
     max-width: var(--shell-max);
   }
 
+  /* Shop-Listen 1440 px, gleicher Rand; `.shell-wide` bleibt als Alias für den Bestand */
+  .shell-shop,
   .shell-wide {
-    @apply w-full mx-auto px-5 sm:px-6 lg:px-8;
-    max-width: 1440px;
+    @apply w-full mx-auto px-6;
+    max-width: var(--shell-max-shop);
   }
 
-  /* Vertikaler Rhythmus — fließend über `--space-section` */
+  /* Vertikaler Rhythmus — oben 80/48 px, unten 56/24 px (Dokument 03, 2.2; A-092-06) */
   .section {
-    @apply py-section;
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section-unten);
   }
 
   .section-tight {
@@ -279,34 +465,22 @@ header a[aria-label$='Startseite'] > span {
   }
 
   /*
-   * Augenbrauen-Zeile über einer Überschrift: Mono, Großbuchstaben, davor eine
-   * Bemaßungsmarke (|—|) wie auf einer Werkstattzeichnung (KERN K-006).
+   * Kicker (Themenzeile): Plex Sans 14/20 px, 600, normale Schreibung, ohne Laufweite, Farbe `--accent`
+   * (Dokument 06, Abschnitt 3; Klärung K-11). Nur, wo er Information trägt; Sektionsköpfe stehen ohne.
+   * `.eyebrow` bleibt als Alias stehen (schriftstufen.test prüft die gemeinsame Regel).
    */
+  .kicker,
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-mono text-caption font-medium uppercase tracking-label text-area-strong max-sm:tracking-label-eng;
-  }
-
-  .eyebrow::before {
-    content: '';
-    @apply h-2 w-3.5 shrink-0 border-x-strich border-current;
-    background: linear-gradient(currentColor, currentColor) center / 100% var(--strich) no-repeat;
-  }
-
-  /* Laufende Abschnittsnummer („01“), die nur gerenderte Abschnitte zählt – für Seiten, deren
-     Abschnitte je nach Daten fehlen (Bestellseite). Zähler am Behälter, Nummer in der Augenbraue. */
-  .sm24-zaehlung {
-    counter-reset: sm24-abschnitt;
-  }
-
-  .sm24-zaehlung .sm24-nummer::before {
-    counter-increment: sm24-abschnitt;
-    content: counter(sm24-abschnitt, decimal-leading-zero);
+    @apply font-sans text-caption font-semibold leading-5 text-accent;
   }
 
   /* Fließtext in redaktionellen Bereichen */
   .prose-sm24 {
     @apply max-w-measure text-body text-foreground-muted;
     hyphens: auto;
+    /* Lange Adressen in Rechtstexten (etwa der Link zur Widerrufsbelehrung) brechen am Telefon um,
+       statt die Seite zu verbreitern; normale Wörter trennt weiter `hyphens`. */
+    overflow-wrap: anywhere;
   }
 
   .prose-sm24 p + p {
@@ -347,7 +521,7 @@ header a[aria-label$='Startseite'] > span {
   }
 
   .prose-sm24 a {
-    @apply font-semibold text-primary underline decoration-primary/40 underline-offset-2 transition-colors duration-quick hover:decoration-primary;
+    @apply font-semibold text-accent underline decoration-accent/40 underline-offset-2 transition-colors duration-quick hover:decoration-accent;
   }
 
   .prose-sm24 strong {
@@ -378,6 +552,22 @@ header a[aria-label$='Startseite'] > span {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Trennung in schmalen Kacheln (K-013): nur an Stellen mit mindestens 4 Zeichen davor und 5 danach,
+     also „Auto-schlüssel“ und „Schließ-anlage“ statt „Autoschlüs-sel“ (lang="de" ist gesetzt) */
+  .trennung-kachel {
+    hyphens: auto;
+    hyphenate-limit-chars: auto 4 5;
+  }
+
+  /* Hub-Icons in der Tinte der Seite (A-025): `data-area="allgemein"` setzt die Grundfarben,
+     Hover und Fokus der Kachel geben die Bereichsfarbe der Rubrik (aus dem umgebenden Bereich) frei */
+  .group:is(:hover, :focus-visible) .hub-tinte[data-area='allgemein'] {
+    --area: inherit;
+    --area-strong: inherit;
+    --area-soft: inherit;
+    --area-muted: inherit;
   }
 
   /* Sicherer Abstand über der mobilen Aktionsleiste */
@@ -421,14 +611,17 @@ header a[aria-label$='Startseite'] > span {
    - `.sm24-draw`   Linie zeichnet sich (Element braucht pathLength="1")
    - `.sm24-reveal` Element blendet von unten ein
    - `.sm24-fade`   Element blendet ein, ohne sich zu bewegen
-   - `.sm24-pop`    Element wächst aus seiner Mitte (Punkte, Haken, Marker)
+   - `.sm24-pop`    Element wächst aus seiner Mitte (Punkte, Haken, Marker); in SVG nur Einblenden (A-118)
    - `.sm24-dash`   laufende Strichlinie (Signal, Funk) — ein Durchgang: das Signal
                     geht einmal hinaus (Sichtabnahme E4-L-23, WCAG 2.2.2)
    - `.sm24-scrub-*` an das Scrollen gebundene Szenen (B-03)
    Verzögerung/Dauer einzeln über `--sm24-delay` / `--sm24-duration`.
-   `[data-motion="wait"]` hält die Einstiegs-Animationen an, bis `InView`
-   den Bereich sichtbar meldet (`data-motion="play"`). Ohne JavaScript oder
-   bei „Bewegung reduzieren“ sind alle Inhalte sofort vollständig sichtbar.
+   `[data-zustand="wait"]` hält die Einstiegs-Animationen an, bis `InView`
+   den Bereich sichtbar meldet (`data-zustand="play"`); `data-motion` trägt die
+   Kennung im Bewegungsregister (B-xx). Alles bewegt sich nur bei
+   `html[data-bewegung="an"]` (Startskript aus src/lib/bewegung.ts, Schalter im
+   Fuß). Ohne JavaScript oder bei „ruhig“ sind alle Inhalte sofort vollständig
+   sichtbar.
    ========================================================================== */
 
 @keyframes sm24-draw {
@@ -438,6 +631,12 @@ header a[aria-label$='Startseite'] > span {
 
 @keyframes sm24-reveal {
   from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Code-Motiv (B-33): Ziffern ordnen sich ein, höchstens 4 px Weg */
+@keyframes sm24-ordnen {
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -505,46 +704,87 @@ header a[aria-label$='Startseite'] > span {
   to { clip-path: inset(0 0 0 0); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .sm24-draw {
-    stroke-dasharray: 1;
-    animation: sm24-draw var(--sm24-duration, var(--dauer-scene)) var(--kurve-draw)
+:where(:root[data-bewegung='an']) .sm24-draw {
+  stroke-dasharray: 1;
+  animation: sm24-draw var(--sm24-duration, var(--dauer-scene)) var(--kurve-draw)
       var(--sm24-delay, 0s) both;
-  }
+}
 
-  .sm24-reveal {
-    animation: sm24-reveal var(--sm24-duration, var(--dauer-enter)) var(--kurve-enter)
+:where(:root[data-bewegung='an']) .sm24-reveal {
+  animation: sm24-reveal var(--sm24-duration, var(--dauer-enter)) var(--kurve-enter)
       var(--sm24-delay, 0s) both;
-  }
+}
 
-  .sm24-fade {
-    animation: sm24-fade var(--sm24-duration, var(--dauer-base)) var(--kurve-standard)
+:where(:root[data-bewegung='an']) .sm24-ordnen {
+  animation: sm24-ordnen var(--sm24-duration, var(--dauer-base)) var(--kurve-standard)
       var(--sm24-delay, 0s) both;
-  }
+}
 
-  .sm24-pop {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: sm24-pop var(--sm24-duration, var(--dauer-enter)) var(--kurve-enter)
+/* Eingangsinszenierung (B-31): Die Teile laufen von ihrem Startzustand (Variablen --start-*) in das
+   Endbild, nur solange das Startskript `sm24-start` gesetzt hat (höchstens 2 s). Ohne Klasse, ohne
+   JavaScript oder bei „ruhig“ steht sofort das Endbild. */
+.sm24-eingang-teil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes sm24-eingang {
+  from {
+    transform: translate(var(--start-x, 0px), 0) rotate(var(--start-dreh, 0deg)) scale(var(--start-gross, 1));
+    opacity: var(--start-deckkraft, 1);
+  }
+}
+
+:where(:root.sm24-start[data-bewegung='an']) .sm24-eingang-teil {
+  animation: sm24-eingang var(--eingang-dauer, var(--dauer-enter)) var(--kurve-enter) var(--eingang-verzug, 0s) both;
+}
+
+/* Dauerschleife der Inszenierung (B-32): Schlüssel zieht zurück, Kern dreht zurück, im Takt der Hülle */
+:where(:root[data-bewegung='an']) [data-schleife='an'] :is(.sm24-eingang-schluessel, .sm24-eingang-kern) {
+  transition: transform var(--dauer-slow) var(--kurve-standard);
+}
+
+:where(:root[data-bewegung='an']) [data-schleife='an'][data-phase='b'] .sm24-eingang-schluessel {
+  transform: translateX(-12px);
+}
+
+:where(:root[data-bewegung='an']) [data-schleife='an'][data-phase='b'] .sm24-eingang-kern {
+  transform: rotate(-90deg);
+}
+
+:where(:root[data-bewegung='an']) .sm24-fade {
+  animation: sm24-fade var(--sm24-duration, var(--dauer-base)) var(--kurve-standard)
       var(--sm24-delay, 0s) both;
-  }
+}
 
-  .sm24-dash {
-    stroke-dasharray: 6 6;
-    animation: sm24-dash var(--sm24-duration, 1.6s) linear var(--sm24-delay, 0s) 1;
-  }
+:where(:root[data-bewegung='an']) .sm24-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sm24-pop var(--sm24-duration, var(--dauer-enter)) var(--kurve-enter)
+      var(--sm24-delay, 0s) both;
+}
 
-  .sm24-aufdecken {
-    animation: sm24-aufdecken var(--sm24-duration, var(--dauer-scene)) var(--kurve-draw) var(--sm24-delay, 0s) both;
-  }
+/* In SVG löst jede transform-Änderung je Bild ein SVG-Layout aus (beim Scrollen von framer erzwungen);
+   dort blenden Marker nur ein. HTML-Elemente mit .sm24-pop behalten den Pop. */
+:where(:root[data-bewegung='an']) svg .sm24-pop {
+  animation-name: sm24-fade;
+}
 
-  .sm24-schritt-vor {
-    animation: sm24-schritt-vor var(--dauer-base) var(--kurve-enter) both;
-  }
+:where(:root[data-bewegung='an']) .sm24-dash {
+  stroke-dasharray: 6 6;
+  animation: sm24-dash var(--sm24-duration, 1.6s) linear var(--sm24-delay, 0s) 1;
+}
 
-  .sm24-schritt-zurueck {
-    animation: sm24-schritt-zurueck var(--dauer-base) var(--kurve-enter) both;
-  }
+:where(:root[data-bewegung='an']) .sm24-aufdecken {
+  animation: sm24-aufdecken var(--sm24-duration, var(--dauer-scene)) var(--kurve-draw) var(--sm24-delay, 0s) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-schritt-vor {
+  animation: sm24-schritt-vor var(--dauer-base) var(--kurve-enter) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-schritt-zurueck {
+  animation: sm24-schritt-zurueck var(--dauer-base) var(--kurve-enter) both;
 }
 
 /*
@@ -560,10 +800,8 @@ header a[aria-label$='Startseite'] > span {
   animation: none;
 }
 
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-motion='wait'] :is(.sm24-draw, .sm24-reveal, .sm24-fade, .sm24-pop, .sm24-dash, .sm24-aufdecken) {
-    animation-play-state: paused;
-  }
+:where(:root[data-bewegung='an']) [data-zustand='wait'] :is(.sm24-draw, .sm24-reveal, .sm24-ordnen, .sm24-fade, .sm24-pop, .sm24-dash, .sm24-aufdecken) {
+  animation-play-state: paused;
 }
 
 /* Ohne Scroll-Timeline oder bei reduzierter Bewegung ruht die Anzeige: keine Leiste (B-24; die Regel unten blendet sie ein). */
@@ -577,33 +815,33 @@ header a[aria-label$='Startseite'] > span {
  * Unterstützung stehen die Elemente im Endzustand (keine Animation).
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .sm24-scrub-y,
-    .sm24-scrub-marke {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 55%;
-    }
+  :where(:root[data-bewegung='an']) .sm24-scrub-y,
+  :where(:root[data-bewegung='an']) .sm24-scrub-marke {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 55%;
+  }
 
-    .sm24-scrub-y {
-      transform-origin: top;
-      animation-name: sm24-scrub-y;
-    }
+  :where(:root[data-bewegung='an']) .sm24-scrub-y {
+    transform-origin: top;
+    animation-name: sm24-scrub-y;
+  }
 
-    .sm24-scrub-marke {
-      animation-name: sm24-scrub-marke;
-      animation-range: entry 60% cover 45%;
-    }
+  :where(:root[data-bewegung='an']) .sm24-scrub-marke {
+    animation-name: sm24-scrub-marke;
+    animation-range: entry 60% cover 45%;
+  }
 
-    /*
+  /*
      * Lesefortschritt im Ratgeber (B-24): `.sm24-lesen` umschließt Artikel und
      * Verzeichnis. Die Leiste am Verzeichnis wächst, während der Artikel
      * (`.sm24-lesen-artikel`) durch den Bildschirm läuft; die Nummer des
-     * Abschnitts (`data-abschnitt`), der die Leselinie bei 40 % kreuzt, wird
-     * Primärfarbe (`.sm24-lesen-nummer` mit `data-zu`). Höchstens sechs Abschnitte.
+     * Abschnitts (`data-abschnitt`), der die Leselinie bei 40 % kreuzt, steht im
+     * Verzeichnis in Markenblau (`.sm24-lesen-eintrag` mit `data-zu`). Höchstens sechs Abschnitte.
      */
-    /*
+
+  /*
      * Stiftzuhaltung am Scrollen (B-25): `.sm24-szene` am SVG gibt die Zeitleiste vor.
      * Der Schlüssel (`.sm24-scrub-schluessel`, `--schluessel-von` in Einheiten) fährt
      * in der ersten Hälfte ein; je Bohrung heben sich Kernstift und Gehäusestift
@@ -612,93 +850,128 @@ header a[aria-label$='Startseite'] > span {
      * (0–4); die Prüfmarken (`.sm24-scrub-pruefung`) erscheinen zuletzt.
      * Ohne Unterstützung oder bei reduzierter Bewegung steht die Endlage: alles passt.
      */
-    .sm24-szene {
-      view-timeline-name: --szene;
-    }
 
-    /* Ein Rahmen mit `overflow: hidden` (etwa `ImagePlaceholder`) wäre Scrollcontainer der Szene
+  :where(:root[data-bewegung='an']) .sm24-szene {
+    view-timeline-name: --szene;
+  }
+
+  /* Ein Rahmen mit `overflow: hidden` (etwa `ImagePlaceholder`) wäre Scrollcontainer der Szene
        und hielte ihre Zeitleiste an; `clip` schneidet gleich ab, ohne Scrollcontainer zu sein. */
-    :is(.overflow-hidden, .overflow-x-hidden, .overflow-y-hidden):has(.sm24-szene) {
-      overflow: clip;
-    }
 
-    :is(.sm24-scrub-schluessel, .sm24-scrub-stift, .sm24-scrub-feder, .sm24-scrub-pruefung) {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --szene;
-    }
+  :where(:root[data-bewegung='an']) :is(.overflow-hidden, .overflow-x-hidden, .overflow-y-hidden):has(.sm24-szene) {
+    overflow: clip;
+  }
 
-    .sm24-scrub-schluessel {
-      animation-name: sm24-schluessel-ein;
-      animation-range: entry 40% cover 45%;
-    }
+  :where(:root[data-bewegung='an']) :is(.sm24-scrub-schluessel, .sm24-scrub-stift, .sm24-scrub-feder, .sm24-scrub-pruefung) {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --szene;
+  }
 
-    .sm24-scrub-stift,
-    .sm24-scrub-feder {
-      animation-range: cover calc(42% + var(--stift-nr, 0) * 2%) cover calc(52% + var(--stift-nr, 0) * 2%);
-    }
+  :where(:root[data-bewegung='an']) .sm24-scrub-schluessel {
+    animation-name: sm24-schluessel-ein;
+    animation-range: entry 40% cover 45%;
+  }
 
-    .sm24-scrub-stift {
-      animation-name: sm24-stift-heben;
-    }
+  :where(:root[data-bewegung='an']) .sm24-scrub-stift,
+  :where(:root[data-bewegung='an']) .sm24-scrub-feder {
+    animation-range: cover calc(42% + var(--stift-nr, 0) * 2%) cover calc(52% + var(--stift-nr, 0) * 2%);
+  }
 
-    .sm24-scrub-feder {
-      transform-box: fill-box;
-      transform-origin: top;
-      animation-name: sm24-feder-heben;
-    }
+  :where(:root[data-bewegung='an']) .sm24-scrub-stift {
+    animation-name: sm24-stift-heben;
+  }
 
-    .sm24-scrub-pruefung {
-      animation-name: sm24-erscheinen;
-      animation-range: cover 60% cover 64%;
-    }
+  :where(:root[data-bewegung='an']) .sm24-scrub-feder {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation-name: sm24-feder-heben;
+  }
 
-    .sm24-lesen {
-      timeline-scope: --artikel, --abschnitt-1, --abschnitt-2, --abschnitt-3, --abschnitt-4, --abschnitt-5,
+  :where(:root[data-bewegung='an']) .sm24-scrub-pruefung {
+    animation-name: sm24-erscheinen;
+    animation-range: cover 60% cover 64%;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen {
+    timeline-scope: --artikel, --abschnitt-1, --abschnitt-2, --abschnitt-3, --abschnitt-4, --abschnitt-5,
         --abschnitt-6;
-    }
+  }
 
-    .sm24-lesen-artikel {
-      view-timeline-name: --artikel;
-    }
+  :where(:root[data-bewegung='an']) .sm24-lesen-artikel {
+    view-timeline-name: --artikel;
+  }
 
-    .sm24-lesen-leiste {
-      visibility: visible;
-      transform-origin: top;
-      animation: sm24-scrub-y linear both;
-      animation-timeline: --artikel;
-      animation-range: contain 0% contain 100%;
-    }
+  :where(:root[data-bewegung='an']) .sm24-lesen-leiste {
+    visibility: visible;
+    transform-origin: top;
+    animation: sm24-scrub-y linear both;
+    animation-timeline: --artikel;
+    animation-range: contain 0% contain 100%;
+  }
 
-    .sm24-lesen [data-abschnitt] {
-      view-timeline-inset: 40% 59.9%;
-    }
+  :where(:root[data-bewegung='an']) .sm24-lesen [data-abschnitt] {
+    view-timeline-inset: 40% 59.9%;
+  }
 
-    .sm24-lesen [data-abschnitt='1'] { view-timeline-name: --abschnitt-1; }
-    .sm24-lesen [data-abschnitt='2'] { view-timeline-name: --abschnitt-2; }
-    .sm24-lesen [data-abschnitt='3'] { view-timeline-name: --abschnitt-3; }
-    .sm24-lesen [data-abschnitt='4'] { view-timeline-name: --abschnitt-4; }
-    .sm24-lesen [data-abschnitt='5'] { view-timeline-name: --abschnitt-5; }
-    .sm24-lesen [data-abschnitt='6'] { view-timeline-name: --abschnitt-6; }
+  :where(:root[data-bewegung='an']) .sm24-lesen [data-abschnitt='1'] {
+    view-timeline-name: --abschnitt-1;
+  }
 
-    .sm24-lesen-nummer {
-      animation: sm24-lesen-aktiv linear none;
-      animation-range: cover 0% cover 100%;
-    }
+  :where(:root[data-bewegung='an']) .sm24-lesen [data-abschnitt='2'] {
+    view-timeline-name: --abschnitt-2;
+  }
 
-    .sm24-lesen-nummer[data-zu='1'] { animation-timeline: --abschnitt-1; }
-    .sm24-lesen-nummer[data-zu='2'] { animation-timeline: --abschnitt-2; }
-    .sm24-lesen-nummer[data-zu='3'] { animation-timeline: --abschnitt-3; }
-    .sm24-lesen-nummer[data-zu='4'] { animation-timeline: --abschnitt-4; }
-    .sm24-lesen-nummer[data-zu='5'] { animation-timeline: --abschnitt-5; }
-    .sm24-lesen-nummer[data-zu='6'] { animation-timeline: --abschnitt-6; }
+  :where(:root[data-bewegung='an']) .sm24-lesen [data-abschnitt='3'] {
+    view-timeline-name: --abschnitt-3;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen [data-abschnitt='4'] {
+    view-timeline-name: --abschnitt-4;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen [data-abschnitt='5'] {
+    view-timeline-name: --abschnitt-5;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen [data-abschnitt='6'] {
+    view-timeline-name: --abschnitt-6;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag {
+    animation: sm24-lesen-aktiv linear none;
+    animation-range: cover 0% cover 100%;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='1'] {
+    animation-timeline: --abschnitt-1;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='2'] {
+    animation-timeline: --abschnitt-2;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='3'] {
+    animation-timeline: --abschnitt-3;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='4'] {
+    animation-timeline: --abschnitt-4;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='5'] {
+    animation-timeline: --abschnitt-5;
+  }
+
+  :where(:root[data-bewegung='an']) .sm24-lesen-eintrag[data-zu='6'] {
+    animation-timeline: --abschnitt-6;
   }
 }
 
 @keyframes sm24-lesen-aktiv {
   from,
   to {
-    color: hsl(var(--primary));
+    color: oklch(var(--accent));
   }
 }
 
@@ -708,27 +981,625 @@ header a[aria-label$='Startseite'] > span {
   animation-timing-function: var(--kurve-standard);
 }
 
+/* Rückfall ohne View Transitions (B-35): Der Rubrikkopf blendet nach dem Tipp im Hub kurz über. */
+:where(:root[data-bewegung='an']) .sm24-ueberblendung {
+  animation: sm24-fade var(--dauer-quick) var(--kurve-standard) both;
+}
+
 /* Klicks während des Wechsels erreichen die neue Seite statt der Überlagerung. */
 ::view-transition {
   pointer-events: none;
 }
 
-/* Bewegung reduzieren — Layout darf dadurch nicht brechen */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Bewegungsschalter (A-007, B-36): Angabe aus html[data-bewegung], ohne JavaScript ausgeblendet. */
+:root:not([data-bewegung]) .sm24-bewegung-schalter {
+  display: none;
+}
 
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+:root:not([data-bewegung='an']) .sm24-wenn-an,
+:root[data-bewegung='an'] .sm24-wenn-ruhig {
+  display: none;
+}
+
+/* ==========================================================================
+   Motion-Paket M0 (Futuristic Precision): Maskentext, HUD-Raster, Glas-Chip, Flugmaske.
+   Bewegung nur bei html[data-bewegung="an"]; ruhig und ohne JavaScript steht das Endbild.
+   ========================================================================== */
+
+/* Kinetische Maskentypografie: Wörter steigen aus einer harten Maske (KineticMaskText). */
+.sm24-maske {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: 0.1em 0.14em;
+  margin-block: -0.1em -0.14em;
+}
+
+.sm24-maske-wort {
+  display: inline-block;
+  max-width: 100%;
+}
+
+@keyframes sm24-maske {
+  from {
+    transform: translate3d(0, calc(100% + 0.3em), 0);
   }
+  to {
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-maske-wort {
+  animation: sm24-maske var(--sm24-duration, 550ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
+}
+
+:where(:root[data-bewegung='an']) [data-zustand='wait'] .sm24-maske-wort {
+  animation-play-state: paused;
+}
+
+/* DE-MOTION-01 · HUD-Raster (HudReticle): Punktraster als SVG-Muster, Eckklammern, Fadenkreuz am Zeiger.
+   Ohne Verlauf (Dokument 06, Abschnitt 14): nur Punkte und 1-px-Linien. */
+.sm24-hud-raster {
+  color: oklch(var(--accent) / 0.16);
+}
+
+.sm24-hud-ecke {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 0 solid oklch(var(--accent) / 0.45);
+}
+
+.sm24-hud-ecke[data-ecke='lo'] {
+  top: 12px;
+  left: 12px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.sm24-hud-ecke[data-ecke='ro'] {
+  top: 12px;
+  right: 12px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.sm24-hud-ecke[data-ecke='lu'] {
+  bottom: 12px;
+  left: 12px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.sm24-hud-ecke[data-ecke='ru'] {
+  right: 12px;
+  bottom: 12px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.sm24-hud-zeiger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  transition: opacity var(--dauer-base) var(--kurve-standard);
+}
+
+.sm24-hud-zeiger::before,
+.sm24-hud-zeiger::after {
+  position: absolute;
+  content: '';
+  background-color: oklch(var(--accent) / 0.55);
+}
+
+.sm24-hud-zeiger::before {
+  top: 13.5px;
+  left: 0;
+  width: 28px;
+  height: 1px;
+}
+
+.sm24-hud-zeiger::after {
+  top: 0;
+  left: 13.5px;
+  width: 1px;
+  height: 28px;
+}
+
+/* Schwebender Glas-Chip über dunklen Flächen (Blur unter 20 px). */
+.sm24-glass-pill {
+  border: 1px solid oklch(1 0 0 / 0.16);
+  background-color: oklch(1 0 0 / 0.08);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+
+/* Motion-Paket M1: Kachel-Einflug der Startseite (gestaffelt über --sm24-delay) und Puls im Glas-Chip. */
+@keyframes sm24-kachel-ein {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-kachel-ein {
+  animation: sm24-kachel-ein var(--sm24-duration, 700ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
+}
+
+@keyframes sm24-puls {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-puls {
+  animation: sm24-puls 2.4s ease-in-out infinite;
+}
+
+/* Startbühne (M1): Ringdrehung und Schweben als CSS statt framer-Schleife. Läuft im Compositor,
+   ruht bei verborgenem Hero (display: none) und kostet beim Scrollen keinen Hauptthread. */
+@keyframes sm24-dreh-langsam {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sm24-schweben {
+  from {
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-dreh-langsam {
+  animation: sm24-dreh-langsam 50s linear infinite;
+}
+
+:where(:root[data-bewegung='an']) .sm24-schweben {
+  animation: sm24-schweben 5.5s ease-in-out infinite alternate;
+}
+
+/* Motion-Paket M2: Einblendungen über den EinBeobachter (data-ein="wait" → "play").
+   Füllmodus backwards: Nach der Einblendung gelten wieder die normalen Regeln (Hover, Einrasten). */
+@keyframes sm24-ein {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--ein-y, 18px), 0) scale(var(--ein-skala, 0.97));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-vorhang {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes sm24-ein-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Spezifität (0,1,0) wie die Pause unten: Mit `:not([data-ein-art])` (0,2,0) setzte das Kürzel `animation` die Pause
+   außer Kraft, Karten spielten schon beim Laden außerhalb des Bildes. Verschachtelt (Wischleiste li > Karte) spielt
+   nur die äußere Einblendung, sonst addierten sich 36 px Weg und Skala 0,94. */
+:where(:root[data-bewegung='an']) [data-ein]:where(:not([data-ein-art])) {
+  animation: sm24-ein var(--sm24-duration, 650ms) var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein] [data-ein]:where(:not([data-ein-art])) {
+  animation: none;
+}
+
+/* Bildwischer als Vorhang: ein ::after in Kartenfarbe schrumpft per transform zum unteren Rand (Compositor),
+   statt das Bild per clip-path in jedem Bild neu zu malen. Gleiche Richtung, Dauer und Kurve wie zuvor.
+   Die Kartenfarbe kommt aus --vorhang (Bildkarte setzt sie für „muted“), Standard ist --surface. */
+.sm24-ein-blende::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: oklch(var(--vorhang, var(--surface)));
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+
+:where(:root[data-bewegung='an']) .sm24-ein-blende::after {
+  animation: sm24-vorhang 600ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-ein-blende img {
+  animation: sm24-ein-zoom 900ms var(--kurve-enter) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-ein-teil {
+  animation: sm24-ein var(--sm24-duration, 650ms) var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein='wait'],
+:where(:root[data-bewegung='an']) [data-ein='wait'] :is(.sm24-ein-blende img, .sm24-ein-teil),
+:where(:root[data-bewegung='an']) [data-ein='wait'] .sm24-ein-blende::after {
+  animation-play-state: paused;
+}
+
+/* Fotozoom beim Darüberfahren (Karten mit .group), nur mit feinem Zeiger und Bewegung „an“. */
+.sm24-foto-zoom img {
+  transition: transform 600ms var(--kurve-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(:root[data-bewegung='an']) .group:hover .sm24-foto-zoom img {
+    transform: scale(1.04);
+  }
+}
+
+/* Wisch-Fortschritt: nur sichtbar, wenn die Leiste überläuft (WischFortschritt setzt data-bereit). */
+[data-wischfortschritt]:not([data-bereit]) {
+  display: none;
+}
+
+/* Motion-Paket M3: Scannerlinie, Messstrahl, federndes Dehnen, Bestätigungswelle, Trennlinien-Blitz. */
+.sm24-scanlinie,
+.sm24-laser,
+.sm24-trenn-blitz {
+  opacity: 0;
+}
+
+.sm24-scanlinie {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: oklch(var(--accent));
+  pointer-events: none;
+}
+
+.sm24-laser {
+  position: absolute;
+  top: 1rem;
+  bottom: 2.5rem;
+  left: 0;
+  width: 1px;
+  background-color: oklch(var(--accent));
+  pointer-events: none;
+}
+
+@keyframes sm24-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes sm24-laser {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes sm24-feder-dehnen {
+  0% {
+    transform: scaleX(0.96);
+  }
+  55% {
+    transform: scaleX(1.012);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sm24-welle {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes sm24-blitz {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-scanlinie {
+  animation: sm24-scan 700ms var(--kurve-standard) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-laser {
+  animation: sm24-laser 650ms var(--kurve-standard) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-feder-dehnen {
+  animation: sm24-feder-dehnen 420ms var(--kurve-enter) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-bestaetigen[aria-pressed='true']::after {
+  position: absolute;
+  inset: -3px;
+  border: 1px solid oklch(var(--accent));
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+  animation: sm24-welle 520ms var(--kurve-enter) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-trenn-blitz {
+  animation: sm24-blitz 900ms var(--kurve-standard) 1.5s both;
+}
+
+:where(:root[data-bewegung='an']) [data-zustand='wait'] .sm24-trenn-blitz {
+  animation-play-state: paused;
+}
+
+/* Motion-Paket M4: Beträge und Summen rollen ein (ohne Überschwingen, R9); der Haken einer
+   Auswahl rastet mit kurzer Feder ein. Ohne „an“ steht alles sofort. */
+@keyframes sm24-wert-rollen {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.45em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-haken-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-wert-rollen {
+  animation: sm24-wert-rollen 320ms var(--kurve-enter) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-haken-pop {
+  animation: sm24-haken-pop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Motion-Paket M5: Brotkrumen und Suchtreffer laufen von links ein, die Vorschlagsliste klappt auf,
+   FAQ-Antworten klappen in der Höhe (interpolate-size; ohne Unterstützung sofort), Plus/Minus dreht. */
+@keyframes sm24-ein-links {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-aufklappen {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm24-dreh-ein {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1.05);
+  }
+  to {
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) :is(.sm24-krume, .sm24-option-ein) {
+  animation: sm24-ein-links var(--sm24-duration, 360ms) var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) .sm24-aufklappen {
+  transform-origin: top center;
+  animation: sm24-aufklappen 220ms var(--kurve-enter) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-dreh-ein {
+  animation: sm24-dreh-ein 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+:where(:root[data-bewegung='an']) .sm24-klappe {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  transition:
+    height 280ms var(--kurve-enter),
+    padding-bottom 280ms var(--kurve-enter),
+    display 280ms allow-discrete;
+}
+
+:where(:root[data-bewegung='an']) .sm24-klappe[hidden] {
+  height: 0;
+  padding-bottom: 0;
+}
+
+@starting-style {
+  :where(:root[data-bewegung='an']) .sm24-klappe:not([hidden]) {
+    height: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* Motion-Paket M6: Iris-Blende (DE-MOTION-04) und Abschnittstitel hinter der Maske.
+   Die Blende öffnet von einem kleinen Achteck in der Mitte zu einem Achteck, das die Fläche ganz deckt;
+   der Titel steigt über eine feste Bodenlinie auf, Einleitung und Rechts-Link folgen um 90 bzw. 180 ms. */
+@keyframes sm24-iris {
+  from {
+    clip-path: polygon(44% 38%, 56% 38%, 62% 44%, 62% 56%, 56% 62%, 44% 62%, 38% 56%, 38% 44%);
+  }
+  to {
+    clip-path: polygon(20% -30%, 80% -30%, 130% 20%, 130% 80%, 80% 130%, 20% 130%, -30% 80%, -30% 20%);
+  }
+}
+
+@keyframes sm24-titel-maske {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='iris'] {
+  animation: sm24-iris 650ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='iris'] img {
+  animation: sm24-ein-zoom 900ms var(--kurve-enter) var(--sm24-delay, 0s) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='titel'] h2 {
+  animation: sm24-titel-maske 700ms var(--kurve-enter) backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='titel'] h2 ~ p {
+  animation: sm24-ein 600ms var(--kurve-enter) 90ms backwards;
+}
+
+:where(:root[data-bewegung='an']) [data-ein-art='titel'] > div ~ div {
+  animation: sm24-ein 600ms var(--kurve-enter) 180ms backwards;
+}
+
+/* Die Iris selbst wartet ebenfalls: Ihre Regel oben (0,1,0) steht nach der allgemeinen Pause und schlug sie,
+   die Blende lief deshalb schon beim Laden außerhalb des Bildes (Scroll-Befund 12/2026). */
+:where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='iris'],
+:where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='iris'] img,
+:where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='titel'] :is(h2, h2 ~ p, div ~ div) {
+  animation-play-state: paused;
+}
+
+/* Motion-Paket M7: Die Aktionsleiste fährt nach dem ersten Bild federnd von unten ein. */
+@keyframes sm24-leiste-ein {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:where(:root[data-bewegung='an']) .sm24-leiste-ein {
+  animation: sm24-leiste-ein 560ms cubic-bezier(0.34, 1.3, 0.64, 1) 250ms backwards;
+}
+
+/* Motion-Paket M7, Scroll-HUD: Fortschrittslinie an die Scroll-Timeline der Seite gebunden
+   (Compositor statt Feder je Bild; Rückfall ohne Unterstützung in scroll-hud.tsx). */
+@keyframes sm24-scrub-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  :where(:root[data-bewegung='an']) .sm24-scroll-hud {
+    transform-origin: left;
+    animation: sm24-scrub-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Ruhige Darstellung („ruhig“, Systemeinstellung ohne Wahl oder ohne JavaScript) — Layout darf dadurch nicht brechen */
+:where(:root:not([data-bewegung='an'])),
+:where(:root:not([data-bewegung='an'])) *,
+:where(:root:not([data-bewegung='an'])) *::before,
+:where(:root:not([data-bewegung='an'])) *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+:where(:root:not([data-bewegung='an']))::view-transition-group(*),
+:where(:root:not([data-bewegung='an']))::view-transition-old(*),
+:where(:root:not([data-bewegung='an']))::view-transition-new(*) {
+  animation: none !important;
 }
 
 /* ==========================================================================
@@ -753,11 +1624,6 @@ header a[aria-label$='Startseite'] > span {
      wenn das Fenster sie ganz fasst (Startseite, E6-L-31). */
   .sm24-ausschnitt:not(.sm24-ausschnitt-bemasst) [data-bemassung] {
     display: none;
-  }
-
-  /* Legenden, deren Generator den Ausschnitt dafür bemisst (tuer-schutz). */
-  .sm24-ausschnitt [data-legende] {
-    font-size: 16px;
   }
 }
 
@@ -798,7 +1664,7 @@ header a[aria-label$='Startseite'] > span {
   }
 
   body {
-    background: hsl(var(--surface));
+    background: oklch(var(--surface));
   }
 
   main {

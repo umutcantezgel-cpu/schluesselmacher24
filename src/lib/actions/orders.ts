@@ -2,21 +2,42 @@
 
 import { z } from 'zod';
 
-import { getCollection, getSettings } from '@/lib/data';
+import { UPLOAD_KATEGORIEN } from '@/lib/server/datei-pruefung';
+
+import { getAbusMagtec, getBksPz88, getCollection, getSettings } from '@/lib/data';
+import { MAGTEC_GRUPPEN_SCHLUESSEL_MAX } from '@/lib/abus-magtec/kern';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { systemBestellungSchema } from '@/lib/zylindersystem/bestellung-schema';
+import {
+  aufstellungZeilen,
+  bereinigteBestellung,
+  bestellDetails,
+  bestellungProblem,
+  preisAufstellung,
+  preisSperre,
+} from '@/lib/zylindersystem/kern';
+import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { codePasst } from '@/lib/code-pattern';
+import { verfuegbarkeitVon } from '@/lib/data/shop';
+import { standardPositionPruefen } from '@/lib/varianten';
 import { validateCylinderDraft } from '@/lib/cylinder-rules';
 import { zylinderDetails } from '@/lib/cylinder-summary';
+import { herstellerAngabeProblem, systemeFuerSperrschliessung } from '@/lib/konfigurator/hersteller-angabe';
 import { formatCents } from '@/lib/format';
 import { SCHUTZ_ERNEUERT, type FormularSchutz, type SchutzAntwort } from '@/lib/formular-schutz';
-import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
+import { storageStatus } from '@/lib/integrations';
+import { LIEFERLAND, bestellBereich, istSonderanfertigung } from '@/lib/kasse';
 import { availableShipping, cartTotals, priceCylinderOrder, unitPriceForCodeLine } from '@/lib/pricing';
 import { RECHTSTEXTE_FASSUNG } from '@/lib/rechtliches/texte';
 import { createRecord } from '@/lib/server/create-record';
 import { KUNDENDATEI_ID_MUSTER, UPLOAD_TOKEN_MUSTER } from '@/lib/server/datei-pruefung';
 import { botVerdachtMelden, formularSchutzPruefen, scheinNummer } from '@/lib/server/formular-schutz';
 import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
+import { nachweisPruefen } from '@/lib/server/unterlagen-pflicht';
 import { contactSchema } from '@/lib/server/record-schema';
-import type { Cart, CartItem, ContactDetails, OrderLine, OrderTotals, RecordConsents, SummarySection } from '@/lib/types';
+import type { Cart, CartItem, ContactDetails, OrderLine, OrderTotals, RecordConsents, SummarySection, Verfuegbarkeit } from '@/lib/types';
+import { codeVerlangtKarte } from '@/lib/wege/nachweis';
 
 export interface CheckoutInput {
   items: CartItem[];
@@ -55,11 +76,20 @@ const uploadRefSchema = z.object({
   fileName: z.string().max(255),
   sizeBytes: z.number().int().min(0).max(30 * 1024 * 1024),
   mimeType: z.string().max(120),
-  category: z.enum(['schluesselfoto', 'fahrzeugschein', 'grundriss', 'dokument', 'objektfoto']),
+  category: z.enum(UPLOAD_KATEGORIEN),
   storageKey: z.string().regex(KUNDENDATEI_ID_MUSTER).optional(),
   uploadToken: z.string().regex(UPLOAD_TOKEN_MUSTER).optional(),
   uploadedAt: z.string().max(40),
 });
+
+/**
+ * BKS PZ 88 (Paket B28-PZ88-01) und ABUS Magtec (B28-MAGTEC-01): nur die Form (gemeinsames Schema der
+ * Zylindersysteme). Ausführung, Maße, Stückzahlen, Schlüssel und Grenzen prüft der Fachkern mit
+ * verständlichen Meldungen; die Obergrenzen hier liegen deshalb darüber. Bei Magtec gelten die Schlüssel einer
+ * Gruppe je Zylinder, darum liegt dort die Formgrenze der Gruppenschlüssel höher.
+ */
+const pz88BestellungSchema = systemBestellungSchema();
+const magtecBestellungSchema = systemBestellungSchema(MAGTEC_GRUPPEN_SCHLUESSEL_MAX);
 
 const cartItemSchema = z.discriminatedUnion('kind', [
   z.object({
@@ -96,7 +126,24 @@ const cartItemSchema = z.discriminatedUnion('kind', [
         .array(z.object({ name: z.string().max(200), qty: z.number().int().min(1).max(999) }))
         .max(20)
         .optional(),
+      herstellerAngabe: z.string().trim().min(1).max(80).optional(),
     }),
+    unitPriceCents: z.number().int().min(0),
+    qty: z.literal(1),
+    note: z.string().max(1000).optional(),
+  }),
+  z.object({
+    kind: z.literal('bks-pz88'),
+    uid: z.string().max(80),
+    bestellung: pz88BestellungSchema,
+    unitPriceCents: z.number().int().min(0),
+    qty: z.literal(1),
+    note: z.string().max(1000).optional(),
+  }),
+  z.object({
+    kind: z.literal('abus-magtec'),
+    uid: z.string().max(80),
+    bestellung: magtecBestellungSchema,
     unitPriceCents: z.number().int().min(0),
     qty: z.literal(1),
     note: z.string().max(1000).optional(),
@@ -105,6 +152,7 @@ const cartItemSchema = z.discriminatedUnion('kind', [
     kind: z.literal('standard'),
     uid: z.string().max(80),
     productId: z.string().max(80),
+    variantId: z.string().max(80).optional(),
     label: z.string().max(200),
     shippingClass: z.enum(['code-schluessel', 'zylinder', 'zubehoer']),
     qty: z.number().int().min(1).max(999),
@@ -134,6 +182,21 @@ const checkoutSchema = z.object({
 
 function fail(error: string): CheckoutResult {
   return { ok: false, notices: [], error };
+}
+
+/**
+ * Verfügbarkeit (FA-22-10): Nur lieferbare Artikel werden bestellt. Gilt auch für Positionen,
+ * die schon im Warenkorb lagen, bevor der Betrieb die Verfügbarkeit geändert hat.
+ */
+function nichtBestellbar(artikel: { name: string; availability?: Verfuegbarkeit }): string | null {
+  switch (verfuegbarkeitVon(artikel)) {
+    case 'nicht-lieferbar':
+      return `„${artikel.name}“ ist derzeit nicht lieferbar. Bitte entfernen Sie den Artikel aus dem Warenkorb.`;
+    case 'auf-anfrage':
+      return `„${artikel.name}“ gibt es nur auf Anfrage. Bitte entfernen Sie den Artikel aus dem Warenkorb und fragen Sie ihn bei uns an.`;
+    default:
+      return null;
+  }
 }
 
 /**
@@ -186,7 +249,49 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
     getCollection('cylinderCatalog'),
   ]);
 
+  // BKS PZ 88 und ABUS Magtec: Daten nur laden, wenn eine solche Position im Warenkorb liegt.
+  let pz88: BksPz88Daten | null = null;
+  let magtec: AbusMagtecDaten | null = null;
+
+  /**
+   * Position eines Zylindersystems (BKS PZ 88, ABUS Magtec): Ausführung, Maße, Schlüssel und Grenzen aus den
+   * Daten prüfen und den Preis neu berechnen; der Betrag aus dem Browser zählt nicht. Sind die Preise des
+   * Systems nicht freigegeben, ist die Position nicht bestellbar (Weg: kostenlose Anfrage im Konfigurator).
+   */
+  function systemPosition(daten: ZylinderSystemDaten, item: Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>): string | null {
+    const weg = daten.profil.position[item.bestellung.weg];
+    const sperre = preisSperre(daten);
+    if (sperre) return `${weg.label}: ${sperre}`;
+    const bestellung = bereinigteBestellung(item.bestellung);
+    const problem = bestellungProblem(daten, bestellung);
+    if (problem) return `${weg.label}: ${problem}`;
+    const aufstellung = preisAufstellung(daten, bestellung);
+    verified.push({ ...item, bestellung, unitPriceCents: aufstellung.summeCents });
+    rows.push({
+      label: weg.label,
+      value:
+        `${aufstellung.zylinderAnzahl} Zylinder · ${aufstellung.schluesselGesamt} Schlüssel · `
+        + formatCents(aufstellung.summeCents),
+    });
+    for (const zeile of aufstellungZeilen(aufstellung)) {
+      rows.push({ label: `— ${zeile.label}`, value: zeile.value });
+    }
+    // Festgeschrieben als Zylinder-Schließung: Anfertigung nach Kundenangaben, keine neue Auswahl im Backend.
+    positions.push({
+      kind: 'zylinder-schliessung',
+      productId: weg.productId,
+      label: weg.label,
+      details: bestellDetails(daten, bestellung),
+      qty: 1,
+      unitPriceCents: aufstellung.summeCents,
+      totalCents: aufstellung.summeCents,
+    });
+    return null;
+  }
+
   const verified: CartItem[] = [];
+  // Stückzahl je Standardartikel und Variante über alle Positionen (Höchstmenge).
+  const standardMengen = new Map<string, number>();
   const rows: SummarySection['rows'] = [];
   // Positionen zum Festschreiben — der Steuersatz folgt aus den Summen.
   const positions: Array<Omit<OrderLine, 'vatPercent'>> = [];
@@ -197,11 +302,18 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       if (!line) {
         return fail('Ein Artikel im Warenkorb ist nicht mehr verfügbar. Bitte prüfen Sie Ihren Warenkorb.');
       }
+      const gesperrt = nichtBestellbar(line);
+      if (gesperrt) return fail(gesperrt);
       if (!codePasst(line.codePattern, item.code)) {
         return fail(`Der Code „${item.code}“ passt nicht zum erwarteten Format (${line.codeFormatLabel}).`);
       }
       if (item.qty > line.maxQty) {
         return fail(`Von „${line.name}“ sind höchstens ${line.maxQty} Stück je Bestellung möglich.`);
+      }
+      // Berechtigungsnachweis (R13, E-102): Das Pflichtfoto einer Codelinie ist die Sicherungskarte.
+      if (codeVerlangtKarte(line)) {
+        const fehlt = nachweisPruefen('sicherungskarte', item.photoRefs, storageStatus().configured);
+        if (fehlt) return fail(fehlt);
       }
       const unit = unitPriceForCodeLine(line, item.qty);
       verified.push({ ...item, unitPriceCents: unit });
@@ -226,25 +338,51 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       if (article.example) {
         return fail(`„${article.name}“ ist ein Beispielartikel und kann nicht bestellt werden.`);
       }
-      if (item.qty > article.maxQty) {
-        return fail(`Von „${article.name}“ sind höchstens ${article.maxQty} Stück je Bestellung möglich.`);
+      const gesperrt = nichtBestellbar(article);
+      if (gesperrt) return fail(gesperrt);
+      // Varianten (B28-SHOP-01): Die gewählte Variante muss es geben und sie muss lieferbar sein; Preis,
+      // Höchstmenge, Bezeichnung und Angaben kommen aus ihr. Ohne Varianten gilt der Artikel wie bisher.
+      const pruefung = standardPositionPruefen(article, item.variantId);
+      if (!pruefung.ok) return fail(pruefung.fehler);
+      const { bezeichnung, details, preisdaten } = pruefung;
+      // Höchstmenge je Artikel und Variante, auch wenn dieselbe Wahl mehrfach im Warenkorb liegt.
+      const mengenSchluessel = `${article.id}\u0000${item.variantId ?? ''}`;
+      const menge = (standardMengen.get(mengenSchluessel) ?? 0) + item.qty;
+      standardMengen.set(mengenSchluessel, menge);
+      if (menge > preisdaten.maxQty) {
+        return fail(`Von „${bezeichnung}“ sind höchstens ${preisdaten.maxQty} Stück je Bestellung möglich.`);
       }
-      const unit = unitPriceForCodeLine(article, item.qty);
+      const unit = unitPriceForCodeLine(preisdaten, item.qty);
       // Name, Preis und Versandklasse kommen aus dem Artikel, nie aus dem Browser.
-      verified.push({ ...item, label: article.name, shippingClass: article.shippingClass, unitPriceCents: unit });
-      rows.push({ label: article.name, value: `${item.qty} Stück · ${formatCents(unit * item.qty)}` });
+      verified.push({ ...item, label: bezeichnung, shippingClass: article.shippingClass, unitPriceCents: unit });
+      rows.push({ label: bezeichnung, value: `${item.qty} Stück · ${formatCents(unit * item.qty)}` });
       positions.push({
         kind: 'standard',
         productId: article.id,
-        label: article.name,
-        details: '',
+        label: bezeichnung,
+        details,
         qty: item.qty,
         unitPriceCents: unit,
         totalCents: unit * item.qty,
       });
+    } else if (item.kind === 'bks-pz88') {
+      // BKS PZ 88 (B28-PZ88-01): Prüfung und Preis aus der Preisliste.
+      pz88 ??= await getBksPz88();
+      const problem = systemPosition(pz88, item);
+      if (problem) return fail(problem);
+    } else if (item.kind === 'abus-magtec') {
+      // ABUS Magtec.1500 (B28-MAGTEC-01): derselbe Weg, aber nur mit freigegebenen Preisen.
+      magtec ??= await getAbusMagtec();
+      const problem = systemPosition(magtec, item);
+      if (problem) return fail(problem);
     } else {
       const problem = validateCylinderDraft(item.draft, catalog);
       if (problem) return fail(`Zylinder-Zusammenstellung: ${problem}`);
+      // Herstellerwahl ohne Preiswirkung (FA-SHOP-04B): nur ein System aus der Stammliste.
+      if (item.draft.herstellerAngabe) {
+        const angabe = herstellerAngabeProblem(item.draft, catalog, systemeFuerSperrschliessung(await getCollection('hersteller')));
+        if (angabe) return fail(`Zylinder-Zusammenstellung: ${angabe}`);
+      }
 
       const breakdown = priceCylinderOrder(item.draft, catalog);
       verified.push({ ...item, unitPriceCents: breakdown.totalCents });
@@ -335,9 +473,7 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
 
   return createRecord({
     kind: 'bestellung',
-    area: verified.some((i) => i.kind === 'zylinder-schliessung')
-      ? 'gleichschliessende-zylinder'
-      : 'schluessel-nach-code',
+    area: bestellBereich(verified),
     process: 'direktkauf',
     contact: data.contact,
     payload: {

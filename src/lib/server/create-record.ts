@@ -9,9 +9,11 @@ import {
   vorgangAendern,
   vorgangAnlegen,
   vorgangDateienSetzen,
+  type AusgangsBindung,
   type TerminSperre,
   type VorgangsAenderung,
 } from '@/lib/data';
+import { AnlageAbgelehntFehler } from '@/lib/data/anlage-abgelehnt';
 import { buchungsOrt } from '@/lib/terminort';
 import { createPayment, storageStatus } from '@/lib/integrations';
 import { quoteCarKeyService } from '@/lib/pricing';
@@ -19,9 +21,11 @@ import { buildRecordId } from '@/lib/reference';
 import { VERLAUF } from '@/lib/zahlung/uebergaenge';
 import { heuteInBerlin, jahrInBerlin } from '@/lib/berliner-zeit';
 import { availableSlots, minutenInBerlin } from '@/lib/scheduling';
+import { kundenvorgaengeAnnehmen } from '@/lib/umgebung';
 import type {
   AppointmentInfo,
   AreaKey,
+  Auftragsweg,
   BlockedDay,
   BusinessRecord,
   ContactDetails,
@@ -32,14 +36,16 @@ import type {
   ProcessKind,
   RecordConsents,
   RecordKind,
+  RemainderInfo,
   Settings,
   SummarySection,
   TimeSlot,
   UploadRef,
 } from '@/lib/types';
 
-import { createAccessToken } from './access-token';
+import { createAccessToken, hashToken } from './access-token';
 import { benachrichtigeNeuerVorgang } from './benachrichtigungen';
+import { OHNE_SPEICHER } from './ohne-speicher';
 
 /**
  * Eingabe für einen Vorgang, die bereits geprüft ist.
@@ -64,6 +70,29 @@ export interface TrustedRecordInput {
   totals?: OrderTotals;
   /** Zustimmungen beim Absenden, mit Zeitpunkt und Fassung der Rechtstexte. */
   consents?: RecordConsents;
+  /** Auftragsweg, vom Server ermittelt (FA-KERN-03); wird gleich beim Anlegen gespeichert (FA-KERN-04). */
+  auftragsweg?: Auftragsweg;
+  /** Gesamtpreis und Rest, vom Server ermittelt (FA-KERN-03). */
+  remainder?: RemainderInfo;
+  /**
+   * Schon gespeicherte Unterlagen eines anderen Vorgangs, die dieser Vorgang mit übernimmt (B28-AUTO-01:
+   * der Termin aus der freigegebenen Anfrage). Die Kundendateien bleiben bei der Anfrage; der Termin verweist
+   * zusätzlich auf sie. Nur Server-Code setzt diese Angabe, nie der Browser.
+   */
+  dateienUebernehmen?: UploadRef[];
+  /**
+   * Bindung an einen bestehenden Vorgang, geprüft und verknüpft in derselben Transaktion wie die Anlage
+   * (B28-AUTO-01B: höchstens ein laufender Termin je Freigabe). Lehnt `pruefen` ab, meldet `createRecord` den
+   * Text des `AnlageAbgelehntFehler`. Nur Server-Code setzt diese Angabe.
+   */
+  ausgang?: AusgangsBindung;
+  /**
+   * Vorgegebener Link-Schlüssel statt eines neuen (B28-AUTO-01B): Der Termin aus einer Freigabe übernimmt den
+   * geprüften persönlichen Link der Anfrage. So führt „Neu buchen“ auf seiner Seite zurück auf die Buchungsseite
+   * der Freigabe, solange dieser Link dort noch gilt. Gespeichert wird wie immer nur der Hash. Nur Server-Code,
+   * nur mit einem Schlüssel, den der Server eben gegen den Ausgangsvorgang geprüft hat.
+   */
+  linkSchluessel?: string;
 }
 
 export interface CreateRecordResult {
@@ -80,6 +109,8 @@ export interface CreateRecordResult {
 const GENERIC_ERROR =
   'Der Vorgang konnte gerade nicht gespeichert werden. Bitte versuchen Sie es in einigen Minuten erneut.';
 
+export { OHNE_SPEICHER };
+
 const SLOT_TAKEN =
   'Der gewählte Termin ist inzwischen nicht mehr frei. Bitte wählen Sie ein anderes '
   + 'Zeitfenster aus.';
@@ -92,16 +123,24 @@ const ZU_VIELE_OFFENE_TERMINE =
   + 'Sie zuerst deren Zahlung ab oder melden Sie sich bei uns — wir helfen gern weiter.';
 
 const PAYMENT_NOT_STARTED =
-  'Die Online-Zahlung konnte gerade nicht gestartet werden. Ihr Vorgang ist gespeichert; '
+  'Die Online-Zahlung konnte gerade nicht gestartet werden. Ihre Angaben sind gespeichert; '
   + 'wir melden uns mit den Zahlungsinformationen.';
 
 type PaymentRequest = NonNullable<TrustedRecordInput['payment']>;
 
 export async function createRecord(input: TrustedRecordInput): Promise<CreateRecordResult> {
   const notices: string[] = [];
+  // Ohne Datenbank auf schreibgeschütztem Dateisystem lehnt die Datenschicht jedes
+  // Speichern ab (src/lib/data/json-adapter.ts); in der Vorschau mit Verwaltung
+  // nimmt die Seite bewusst nichts an. Das gleich und ehrlich sagen, statt „in
+  // einigen Minuten erneut“ zu versprechen — vor jedem Zugriff auf Termine,
+  // Nummern oder Zahlung.
+  if (!kundenvorgaengeAnnehmen()) return { ok: false, notices, error: OHNE_SPEICHER };
   const now = new Date();
   const timestamp = now.toISOString();
-  const { token, hash } = createAccessToken();
+  const { token, hash } = input.linkSchluessel
+    ? { token: input.linkSchluessel, hash: hashToken(input.linkSchluessel) }
+    : createAccessToken();
 
   let settings: Settings;
   let saved: BusinessRecord;
@@ -119,6 +158,11 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
       // Jahr der Werkstatt: Silvester nach 23 Uhr UTC zählt schon das neue Jahr.
       jahr: jahrInBerlin(now),
       termin,
+      ...(input.ausgang ? { ausgang: input.ausgang } : {}),
+      // Partnertermin ohne Zeitfenster mit Zahlung (FA-KERN-05): dieselbe Begrenzung je E-Mail-Adresse.
+      ...(input.kind === 'termin' && !input.appointment && input.payment
+        ? { kunde: { email: input.contact.email, hoechstensOffen: OFFENE_TERMINE_JE_EMAIL, abDatum: heuteInBerlin() } }
+        : {}),
       aufbauen: (reference) => ({
         area: input.area,
         process: input.process,
@@ -129,12 +173,25 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
         payload: input.payload,
         summary: input.summary,
         // Kennung und Einmal-Schlüssel erst nach der Zuordnung übernehmen —
-        // der Schlüssel wird nie gespeichert.
-        uploads: input.uploads.map((upload, index) => ({
+        // der Schlüssel wird nie gespeichert. Übernommene Unterlagen behalten ihre Kennung.
+        uploads: input.dateienUebernehmen
+          ? input.dateienUebernehmen.map((upload, index) => ({
+              fileName: upload.fileName,
+              sizeBytes: upload.sizeBytes,
+              mimeType: upload.mimeType,
+              category: upload.category,
+              ...(upload.steckplatz ? { steckplatz: upload.steckplatz } : {}),
+              ...(upload.storageKey ? { storageKey: upload.storageKey } : {}),
+              id: `${buildRecordId(reference)}-datei-${index + 1}`,
+              uploadedAt: upload.uploadedAt,
+            }))
+          : input.uploads.map((upload, index) => ({
           fileName: upload.fileName,
           sizeBytes: upload.sizeBytes,
           mimeType: upload.mimeType,
           category: upload.category,
+          // Steckplatz (FA-KERN-02): bei eingerichteter Ablage vom Server aus der Kundendatei gesetzt.
+          ...(upload.steckplatz ? { steckplatz: upload.steckplatz } : {}),
           id: `${buildRecordId(reference)}-datei-${index + 1}`,
           uploadedAt: timestamp,
         })),
@@ -150,6 +207,8 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
         lines: input.lines,
         totals: input.totals,
         consents: input.consents,
+        ...(input.auftragsweg ? { auftragsweg: input.auftragsweg } : {}),
+        ...(input.remainder ? { remainder: input.remainder } : {}),
       }),
     });
   } catch (error) {
@@ -159,6 +218,9 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
     if (error instanceof ZuVieleOffeneTermineFehler) {
       return { ok: false, notices, error: ZU_VIELE_OFFENE_TERMINE };
     }
+    if (error instanceof AnlageAbgelehntFehler) {
+      return { ok: false, notices, error: error.message };
+    }
     console.error('[vorgang] Speichern fehlgeschlagen', error);
     return { ok: false, notices, error: GENERIC_ERROR };
   }
@@ -166,7 +228,9 @@ export async function createRecord(input: TrustedRecordInput): Promise<CreateRec
   // Ab hier ist der Vorgang gespeichert. Was jetzt scheitert, wird als Hinweis
   // gemeldet, nicht als Fehler — sonst bestellt der Kunde ein zweites Mal.
 
-  if (input.uploads.length > 0) {
+  if (input.dateienUebernehmen) {
+    saved = await dateienVerweisen(saved);
+  } else if (input.uploads.length > 0) {
     saved = await dateienZuordnen(saved, input.uploads, notices);
   }
 
@@ -448,6 +512,21 @@ export async function verifyCarKeyBooking(
 }
 
 /* ---------- Hochgeladene Dateien ----------------------------------------- */
+
+/**
+ * Übernommene Unterlagen (B28-AUTO-01): Der neue Vorgang verweist im Backend auf dieselben Kundendateien,
+ * damit das Team sie am Termin sieht. Ein Fehler kostet nur den Verweis, nie den Vorgang.
+ */
+async function dateienVerweisen(saved: BusinessRecord): Promise<BusinessRecord> {
+  const ids = saved.uploads.flatMap((upload) => (upload.storageKey && /^\d{1,15}$/.test(upload.storageKey) ? [Number(upload.storageKey)] : []));
+  if (ids.length === 0 || !storageStatus().configured) return saved;
+  try {
+    return (await vorgangDateienSetzen(saved.id, ids, saved.uploads)) ?? saved;
+  } catch (error) {
+    console.error('[vorgang] Unterlagen der Anfrage nicht verknüpft', error);
+    return saved;
+  }
+}
 
 const DATEIEN_NICHT_ZUGEORDNET =
   'Einige Ihrer Dateien konnten nicht übernommen werden. Wir melden uns, falls wir sie benötigen.';

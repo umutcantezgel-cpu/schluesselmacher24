@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { gaMessId } from '@/lib/statistik';
+import { videosFreigegeben } from '@/lib/tutorials/freigabe';
 
 import { CookieSettings } from './cookie-einstellungen';
 
@@ -14,10 +15,32 @@ export const metadata: Metadata = {
 export default function CookieEinstellungenPage() {
   // Google Analytics nur, wenn eine Mess-ID gesetzt ist — sonst bleibt die Seite wie bisher.
   const statistik = Boolean(gaMessId());
+  // Videos von YouTube nur mit dem Schalter SM24_VIDEOS=an (FA-INHALT-01C): dann eine eigene Einleitung, die mit
+  // eingebetteten Videos wahr bleibt. Entwurf zur anwaltlichen Prüfung (R10); ohne Schalter bleibt alles wie bisher.
+  const videos = videosFreigegeben();
   return (
     <>
       <h1 className="text-headline font-bold text-balance">Cookie-Einstellungen</h1>
-      {statistik ? (
+      {videos ? (
+        statistik ? (
+          <p className="mt-3">
+            Diese Website setzt keine Werbe- oder Marketingdienste ein. Für die Reichweitenmessung nutzen wir Google
+            Analytics, aber nur, wenn Sie unten in „Statistik“ einwilligen. Videos von YouTube laden erst nach Ihrem
+            Klick auf „Video laden“; dabei kann YouTube Cookies setzen (siehe{' '}
+            <Link href="/rechtliches/datenschutz">Datenschutzerklärung</Link>). Alles Weitere, was gespeichert wird, ist
+            für die von Ihnen genutzten Funktionen technisch notwendig und liegt im lokalen Speicher Ihres Browsers;
+            dafür ist keine Einwilligung erforderlich.
+          </p>
+        ) : (
+          <p className="mt-3">
+            Diese Website setzt keine Analyse-, Werbe- oder Marketingdienste ein. Videos von YouTube bindet sie erst nach
+            Ihrem Klick auf „Video laden“ ein; dabei kann YouTube Cookies setzen (siehe{' '}
+            <Link href="/rechtliches/datenschutz">Datenschutzerklärung</Link>). Inhalte anderer Anbieter bindet sie
+            nicht ein. Alles andere, was gespeichert wird, ist für die von Ihnen genutzten Funktionen technisch
+            notwendig und liegt im lokalen Speicher Ihres Browsers. Eine Einwilligung ist dafür nicht erforderlich.
+          </p>
+        )
+      ) : statistik ? (
         <p className="mt-3">
           Diese Website setzt keine Werbe- oder Marketingdienste ein. Für die Reichweitenmessung
           nutzen wir Google Analytics — aber nur, wenn Sie unten in „Statistik“ einwilligen. Alles
@@ -36,7 +59,7 @@ export default function CookieEinstellungenPage() {
 
       <CookieSettings statistikAktiv={statistik} />
 
-      <h2>Was genau gespeichert wird</h2>
+      <h2 className="text-title font-bold">Was genau gespeichert wird</h2>
       <ul>
         <li>
           <strong>Warenkorb</strong> — damit ausgewählte Artikel beim Wechsel zwischen Seiten
@@ -58,10 +81,16 @@ export default function CookieEinstellungenPage() {
         übertragen; Einzelheiten stehen in der{' '}
         <Link href="/rechtliches/datenschutz">Datenschutzerklärung</Link>.
       </p>
+      {videos && (
+        <p>
+          Cookies, die YouTube nach Ihrem Klick auf „Video laden“ setzt, speichern nicht wir. Sie löschen sie über
+          die Einstellungen Ihres Browsers.
+        </p>
+      )}
 
       {statistik && (
         <>
-          <h2>Statistik mit Google Analytics</h2>
+          <h2 className="text-title font-bold">Statistik mit Google Analytics</h2>
           <p>
             Nur mit Ihrer Einwilligung lädt die Seite Google Analytics 4. Google setzt dann die
             Cookies <code>_ga</code> und <code>_ga_…</code> mit einer zufälligen Kennung (Laufzeit bis
@@ -72,7 +101,7 @@ export default function CookieEinstellungenPage() {
         </>
       )}
 
-      <h2>Online-Zahlung</h2>
+      <h2 className="text-title font-bold">Online-Zahlung</h2>
       <p>
         Für die Online-Zahlung leiten wir Sie auf die Bezahlseite von Stripe weiter. Auf unserer
         Website selbst werden dafür keine Skripte oder Cookies von Stripe geladen. Was Stripe auf

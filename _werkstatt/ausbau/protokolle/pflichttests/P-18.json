@@ -1,0 +1,101 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-18",
+  "titel": "Admin: Preise unter Shop › Zylindersysteme ändern, auf der Seite wiederfinden, zurücksetzen",
+  "zeit": "2026-11-29T01:25:58.798Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 15862
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-18-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-18",
+      "titel": "Admin: Preise unter Shop › Zylindersysteme ändern, auf der Seite wiederfinden, zurücksetzen",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1709
+        },
+        {
+          "nr": 2,
+          "name": "Shop › Zylindersysteme öffnen, Reiter BKS PZ 88",
+          "erwartung": "Feld „Grundpreis Doppelzylinder“ mit Startwert",
+          "ergebnis": "ok",
+          "detail": "Startwert 29.9; Seite zeigt ab 29,90 €",
+          "dauer_ms": 3104
+        },
+        {
+          "nr": 3,
+          "name": "Preis ändern auf 31,90 € und speichern",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.",
+          "dauer_ms": 450
+        },
+        {
+          "nr": 4,
+          "name": "Neuer Preis auf der Seite",
+          "erwartung": "„Doppelzylinder ab 31,90 €“",
+          "ergebnis": "ok",
+          "detail": "Seite: ab 31,90 €",
+          "dauer_ms": 784
+        },
+        {
+          "nr": 5,
+          "name": "Fehlerfall: negativer Preis wird abgelehnt",
+          "erwartung": "Speichern scheitert mit Hinweis",
+          "ergebnis": "ok",
+          "detail": "Das folgende Feld ist nicht korrekt: bksPz88.doppelzylinder",
+          "dauer_ms": 1662
+        },
+        {
+          "nr": 6,
+          "name": "Zurücksetzen auf 29.9 € und speichern",
+          "erwartung": "Speichern erfolgreich, Seite zeigt wieder den Startwert",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.; Seite: ab 29,90 €",
+          "dauer_ms": 3125
+        },
+        {
+          "nr": 7,
+          "name": "Admin-Anmeldung (Testzugang Mitarbeiter)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1646
+        },
+        {
+          "nr": 8,
+          "name": "Mitarbeiter: Zylindersysteme nur lesen",
+          "erwartung": "Feld schreibgeschützt oder Speichern abgelehnt",
+          "ergebnis": "ok",
+          "detail": "schreibgeschützt",
+          "dauer_ms": 2349
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-18/P-18-desktop-01-admin-zylindersysteme.jpg",
+        "bilder/arbeit/FA-QA-01/P-18/P-18-desktop-02-pz88-neuer-preis.jpg"
+      ],
+      "dauer_ms": 15862,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+Prüflauf P-15 (erfundene Testdaten)
+BKS PZ 88: Einzel- und Sperrschließung bis zur Kasse
+Zeit: 2026-11-28T21:45:42.910Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Einzelschließung /bks-pz-88/einzelschliessung | bestanden | HTTP 200
+ 2. Fehlerfall: nicht angebotene Kombination (8892 mit Außenmaß über 27 mm) | bestanden | wählbare Außenmaße: 27 mm
+ 3. Doppelzylinder Standard (8890) 30/35, 2 Stück, 4 Schlüssel je Zylinder | bestanden
+ 4. Fehlerfall: 0 Schlüssel für den Zylinder | bestanden | Eingabe 0 dann 1; „Weiter“ bedienbar
+ 5. „Zurück“ ohne Datenverlust („Zylinder zusammenstellen“) | bestanden | 11 Eingaben unverändert (über „Übersicht prüfen“ und zurück)
+ 6. Übersicht prüfen mit Bruttopreis | bestanden | Preis 95,60 €
+ 7. Einzelschließung in den Warenkorb | bestanden
+ 8. Sperrschließung /bks-pz-88/sperrschliessung: Gruppe mit zwei Zylindern, 5 Schlüssel | bestanden | Zylinder 2 angelegt
+ 9. Sperrschließung: Übersicht mit Preis | bestanden | Preis 89,60 €
+10. Sperrschließung in den Warenkorb | bestanden | 2 Positionen
+11. Warenkorb zeigt die Position | bestanden | PZ 88
+12. Versandart wählen | bestanden | 185,20 € + 7,95 € = 193,15 €
+13. Kasse öffnen | bestanden
+14. Kontaktdaten und Anschrift eintragen, Bestätigungen setzen | bestanden
+15. Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst) | bestanden | SM24-B-2026-0013; Hinweis: Zahlung offen
+16. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+17. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 54, Status neu, Art bestellung, Bereich gleichschliessende-zylinder
+18. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-B-2026-0013
+19. Admin: Bestellung: Art, Status „Neu“, Zahlung offen | bestanden | bestellung/neu/Zahlung offen
+20. Admin: Bestellung: Gesamtbetrag wie in der Kasse | bestanden | Admin 193,15 €, Kasse 193,15 €
+21. Admin: Bestellung: Positionen | bestanden | [["bks-pz88-einzel",1,9560],["bks-pz88-sperr",1,8960]]
+
+Gerät iPhone 13 (Profil, Chromium): 18 Schritte, 18 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 18 Schritte, 18 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 18 Schritte, 18 bestanden.
+
+Hinweise der Testumgebung:
+- Preise laut Übersicht: Einzel 95,60 €, Sperr 89,60 €; die Rechnung selbst belegen die 432 Prüfwerte der Unit-Tests (B28-PZ88-01).
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

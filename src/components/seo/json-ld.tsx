@@ -1,7 +1,9 @@
+import { kreisAnzeige } from '@/lib/orte/ortsseiten';
 import type { CityPage, CodeLine, Guide, Settings } from '@/lib/types';
 import { getSiteUrl } from '@/lib/site-url';
 import { angabe, firmaVeroeffentlichbar, kontakt, standort, ustId } from '@/lib/rechtliches/firma';
 import { telefonE164 } from '@/lib/telefon';
+import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { istPlatzhalter } from '@/lib/platzhalter';
 import type { Graph, DayOfWeek, Thing } from 'schema-dts';
 
@@ -24,6 +26,24 @@ export function JsonLd({ data }: { data: Graph }) {
 
 const siteUrl = getSiteUrl();
 
+/**
+ * Feste Kennungen des Betriebs (FA-25-08). Der Graph mit diesen Knoten steht einmal je Seite im
+ * Root-Layout (`localBusinessSchema`); alle Seiten-Graphen verweisen nur per `@id` darauf und
+ * definieren sie nicht erneut (keine doppelten Kennungen).
+ */
+export const KENNUNG = {
+  organisation: `${siteUrl}/#organization`,
+  website: `${siteUrl}/#website`,
+  betrieb: `${siteUrl}/#localbusiness`,
+} as const;
+
+/**
+ * Leistungsgebiet „Deutschland“ — nur für Leistungen, deren Seite das bundesweite Gebiet sichtbar nennt
+ * (etwa die Einsendung: „Sie schicken aus ganz Deutschland“). Werkstatt- und Vor-Ort-Leistungen tragen
+ * kein Gebiet: Vor-Ort-Einsätze gibt es nur nach Prüfung im Einsatzgebiet der Werkstatt (R4, R8).
+ */
+const GEBIET_DEUTSCHLAND = { '@type': 'Country' as const, name: 'Deutschland' };
+
 const WEEKDAYS = [
   'https://schema.org/Monday',
   'https://schema.org/Tuesday',
@@ -45,7 +65,9 @@ function postanschrift(street: string, postalCode: string, city: string) {
 }
 
 /**
- * Der Betrieb selbst. Wird auf der Startseite eingebunden.
+ * Der Betrieb selbst: Organisation, Website und Locksmith mit festen Kennungen. Steht einmal je Seite im
+ * Root-Layout, gedeckt durch den Fuß jeder Seite (Anschrift, Telefon, Erreichbarkeit; R8). Die Webseite
+ * der Startseite liefert die Startseite selbst (`pageGraphSchema({ path: '/' … })`).
  *
  * Firmendaten erscheinen nur, wenn sie nicht als Platzhalter markiert sind;
  * Telefon, E-Mail und USt-IdNr. nur, wenn sie gepflegt sind. Die Organisation
@@ -73,23 +95,32 @@ export function localBusinessSchema(settings: Settings): Graph {
     ...(vatID ? { vatID } : {}),
   };
 
-  const openingHours = settings.openingHours
-    .filter((entry) => entry.spans.length > 0)
-    .flatMap((entry) =>
-      entry.spans.map((span) => ({
-        '@type': 'OpeningHoursSpecification' as const,
-        dayOfWeek: WEEKDAYS[entry.day - 1] as DayOfWeek,
-        opens: span.from,
-        closes: span.to,
-      })),
-    );
+  /* Keine Öffnungszeiten (FA-23): Die Werkstatt arbeitet nach Termin und ist kein Ladenlokal mit festen
+     Zeiten. Ausgezeichnet wird nur, was sichtbar auf der Seite steht: am Telefon rund um die Uhr erreichbar. */
+  const erreichbar = erreichbarkeit(settings);
+  const kontaktpunkt =
+    veroeffentlichbar && telephone && erreichbar.rundUmDieUhr
+      ? {
+          '@type': 'ContactPoint' as const,
+          contactType: 'customer service',
+          telephone,
+          areaServed: 'DE',
+          availableLanguage: 'de',
+          hoursAvailable: {
+            '@type': 'OpeningHoursSpecification' as const,
+            dayOfWeek: [...WEEKDAYS] as DayOfWeek[],
+            opens: '00:00',
+            closes: '23:59',
+          },
+        }
+      : undefined;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
+        '@id': KENNUNG.organisation,
         name: company.brandName,
         url: siteUrl,
         ...kontaktAngaben,
@@ -97,108 +128,136 @@ export function localBusinessSchema(settings: Settings): Graph {
       },
       {
         '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
+        '@id': KENNUNG.website,
         url: siteUrl,
         name: company.brandName,
-        publisher: { '@id': `${siteUrl}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${siteUrl}/#webpage`,
-        url: siteUrl,
-        name: company.brandName,
-        isPartOf: { '@id': `${siteUrl}/#website` },
-        about: { '@id': `${siteUrl}/#organization` },
+        inLanguage: 'de-DE',
+        publisher: { '@id': KENNUNG.organisation },
       },
       {
         '@type': 'Locksmith',
-        '@id': `${siteUrl}/#localbusiness`,
+        '@id': KENNUNG.betrieb,
         name: company.brandName,
         url: siteUrl,
-        parentOrganization: { '@id': `${siteUrl}/#organization` },
+        parentOrganization: { '@id': KENNUNG.organisation },
         description:
           'Fachbetrieb für Autoschlüssel, Schlüssel- und Schließtechnik, elektronische '
           + 'Zutrittslösungen und Sicherheitstechnik.',
         ...kontaktAngaben,
         ...(betriebsort ? { address: betriebsort } : {}),
-        ...(veroeffentlichbar && openingHours.length ? { openingHoursSpecification: openingHours } : {}),
+        ...(kontaktpunkt ? { contactPoint: kontaktpunkt } : {}),
       }
     ]
   } satisfies Graph;
+}
+
+/** Eingaben für den Graphen einer Codelinien-Seite: nur, was auf der Seite sichtbar steht (R8). */
+export interface CodelinienSeite {
+  line: Pick<CodeLine, 'slug' | 'name' | 'application' | 'manufacturer' | 'priceCents' | 'productImage'>;
+  /** Der Text, der auf der Seite steht (gepflegt oder aus den Daten der Linie zusammengesetzt). */
+  beschreibung: string;
+  /** Sichtbare Brotkrumen der Seite. */
+  crumbs?: Array<{ href: string; label: string }>;
+  /** Sichtbare und vollständige Fragen und Antworten; ohne sie keine FAQPage. */
+  faq?: Array<{ question: string; answer: string }>;
+  /** Hersteller laut Stammliste oder gepflegtem Freitext; ohne ihn keine Marke. */
+  hersteller?: string;
+  /**
+   * Ein Angebot nur, wenn die Seite den Direktkauf mit echtem Preis zeigt (lieferbar, kein Beispiel).
+   * Ohne Angebot entfällt auch das Produkt: „auf Anfrage“ und „nicht lieferbar“ tragen nur die Webseite.
+   */
+  angebot: boolean;
 }
 
 /**
- * Eine Codelinie im Shop. `beschreibung` ist der Text, der auf der Seite
- * steht (gepflegt oder aus den Daten der Linie zusammengesetzt).
+ * Eine Codelinie im Shop als ein Graph (FA-SHOP-01B, Punkt 4a, nach dem Muster von `articleSchema`):
+ * eine Webseite, die Brotkrumen, die sichtbaren Fragen und, nur bei echtem Preis und echter Verfügbarkeit,
+ * das Produkt mit Angebot (R8). Organisation und Website stehen im Root-Layout (`localBusinessSchema`);
+ * hier nur Verweise darauf (keine doppelten Kennungen).
  */
-export function productSchema(line: CodeLine, beschreibung: string = line.description): Graph {
-  const productUrl = `${siteUrl}/schluessel-nach-code/${line.slug}`;
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
+export function codelinieSchema(input: CodelinienSeite): Graph {
+  const { line } = input;
+  const pageUrl = `${siteUrl}/schluessel-nach-code/${line.slug}`;
+  const krumen = krumenTeil(pageUrl, input.crumbs);
+  const mitAngebot = input.angebot && line.priceCents > 0;
+  const marke = input.hersteller?.trim() || (istPlatzhalter(line.manufacturer) ? undefined : line.manufacturer.trim());
+  const bild = line.productImage?.bild?.url;
+  const graph: Thing[] = [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}/#webpage`,
+      url: pageUrl,
+      name: line.name,
+      inLanguage: 'de-DE',
+      isPartOf: { '@id': KENNUNG.website },
+      about: { '@id': KENNUNG.organisation },
+      ...(mitAngebot ? { mainEntity: { '@id': `${pageUrl}/#product` } } : {}),
+      ...krumen.verweis,
+    },
+  ];
+  if (mitAngebot) {
+    graph.push({
+      '@type': 'Product',
+      '@id': `${pageUrl}/#product`,
+      name: line.name,
+      description: input.beschreibung,
+      category: line.application,
+      ...(marke ? { brand: { '@type': 'Brand', name: marke } } : {}),
+      ...(bild ? { image: bild.startsWith('http') ? bild : `${siteUrl}${bild}` } : {}),
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'EUR',
+        price: (line.priceCents / 100).toFixed(2),
+        availability: 'https://schema.org/InStock',
+        url: pageUrl,
+        seller: { '@id': KENNUNG.organisation },
       },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        publisher: { '@id': `${siteUrl}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${productUrl}/#webpage`,
-        url: productUrl,
-        name: line.name,
-        isPartOf: { '@id': `${siteUrl}/#website` },
-        about: { '@id': `${siteUrl}/#organization` },
-      },
-      {
-        '@type': 'Product',
-        '@id': `${productUrl}/#product`,
-        name: line.name,
-        description: beschreibung,
-        category: line.application,
-        // Hersteller nur, wenn gepflegt — Platzhalter und leere Werte nie.
-        ...(istPlatzhalter(line.manufacturer)
-          ? {}
-          : { brand: { '@type': 'Brand', name: line.manufacturer.trim() } }),
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'EUR',
-          price: (line.priceCents / 100).toFixed(2),
-          availability: line.active
-            ? 'https://schema.org/InStock'
-            : 'https://schema.org/OutOfStock',
-          url: productUrl,
-        },
-      }
-    ]
-  } satisfies Graph;
+    });
+  }
+  if (input.faq?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}/#faq`,
+      isPartOf: { '@id': `${pageUrl}/#webpage` },
+      mainEntity: input.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
+  graph.push(...krumen.knoten);
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-/** Ein Ratgeberbeitrag. */
-export function articleSchema(guide: Guide): Graph {
+/** Brotkrumen als Teil eines Seiten-Graphen: Verweis an der Webseite und die Liste selbst. */
+function krumenTeil(pageUrl: string, crumbs?: Array<{ href: string; label: string }>) {
+  if (!crumbs?.length) return { verweis: {}, knoten: [] as Thing[] };
+  return {
+    verweis: { breadcrumb: { '@id': `${pageUrl}/#breadcrumb` } },
+    knoten: [{ '@type': 'BreadcrumbList', '@id': `${pageUrl}/#breadcrumb`, itemListElement: brotkrumen(crumbs) }] as Thing[],
+  };
+}
+
+/**
+ * Ein Ratgeberbeitrag mit seinen sichtbaren Brotkrumen in einem Graphen (eine Webseite je Seite).
+ * Organisation und Website stehen im Root-Layout; hier nur Verweise darauf.
+ */
+export function articleSchema(guide: Guide, crumbs?: Array<{ href: string; label: string }>): Graph {
   const articleUrl = `${siteUrl}/ratgeber/${guide.slug}`;
+  const krumen = krumenTeil(articleUrl, crumbs);
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        publisher: { '@id': `${siteUrl}/#organization` },
-      },
       {
         '@type': 'WebPage',
         '@id': `${articleUrl}/#webpage`,
         url: articleUrl,
         name: guide.title,
-        isPartOf: { '@id': `${siteUrl}/#website` },
-        about: { '@id': `${siteUrl}/#organization` },
+        inLanguage: 'de-DE',
+        isPartOf: { '@id': KENNUNG.website },
+        about: { '@id': KENNUNG.organisation },
+        ...krumen.verweis,
       },
       {
         '@type': 'Article',
@@ -208,36 +267,26 @@ export function articleSchema(guide: Guide): Graph {
         inLanguage: 'de-DE',
         dateModified: guide.updatedAt,
         mainEntityOfPage: { '@id': `${articleUrl}/#webpage` },
-        publisher: { '@type': 'Organization', name: 'SCHLÜSSELMACHER24', '@id': `${siteUrl}/#organization` },
-      }
+        publisher: { '@id': KENNUNG.organisation },
+      },
+      ...krumen.knoten,
     ]
   } satisfies Graph;
 }
 
-/** Häufige Fragen einer Seite. */
+/**
+ * Häufige Fragen einer Seite. Nur mit Fragen und Antworten aufrufen, die auf der Seite sichtbar
+ * und vollständig stehen (R8); sonst keine FAQPage. Die Webseite (`…/#webpage`) definiert der
+ * Hauptgraph der Seite; hier steht nur der Verweis darauf.
+ */
 export function faqSchema(items: Array<{ question: string; answer: string }>, pageUrl: string = siteUrl): Graph {
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        publisher: { '@id': `${siteUrl}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${pageUrl}/#webpage`,
-        url: pageUrl,
-        isPartOf: { '@id': `${siteUrl}/#website` },
-        about: { '@id': `${siteUrl}/#organization` },
-      },
-      {
         '@type': 'FAQPage',
         '@id': `${pageUrl}/#faq`,
+        isPartOf: { '@id': `${pageUrl}/#webpage` },
         mainEntity: items.map((item) => ({
           '@type': 'Question',
           name: item.question,
@@ -248,28 +297,29 @@ export function faqSchema(items: Array<{ question: string; answer: string }>, pa
   } satisfies Graph;
 }
 
-/** Ein Einsatzgebiet. */
-export function serviceAreaSchema(city: CityPage): Graph {
+/**
+ * Ein Einsatzgebiet: Leistung des Betriebs in einer Stadt, mit den sichtbaren Brotkrumen in einem Graphen. Nur
+ * Sichtbares (R8): Stadt und Bundesland stehen im Kopf, der Kreis aus dem Ortsstamm steht im Abschnitt „Region“ der
+ * Ortsseite (dieselbe Anzeige `kreisAnzeige`).
+ */
+export function serviceAreaSchema(city: CityPage, crumbs?: Array<{ href: string; label: string }>): Graph {
+  const kreis = kreisAnzeige(city.lage?.kreis ?? null)?.name;
   const pageUrl = `${siteUrl}/standorte/${city.slug}`;
+  const krumen = krumenTeil(pageUrl, crumbs);
+  const land = { '@type': 'AdministrativeArea' as const, name: city.state };
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        publisher: { '@id': `${siteUrl}/#organization` },
-      },
       {
         '@type': 'WebPage',
         '@id': `${pageUrl}/#webpage`,
         url: pageUrl,
         name: `Schlüssel- und Schließtechnik in ${city.city}`,
-        isPartOf: { '@id': `${siteUrl}/#website` },
-        about: { '@id': `${siteUrl}/#organization` },
+        inLanguage: 'de-DE',
+        isPartOf: { '@id': KENNUNG.website },
+        about: { '@id': KENNUNG.organisation },
+        mainEntity: { '@id': `${pageUrl}/#service` },
+        ...krumen.verweis,
       },
       {
         '@type': 'Service',
@@ -279,72 +329,99 @@ export function serviceAreaSchema(city: CityPage): Graph {
         areaServed: {
           '@type': 'City',
           name: city.city,
-          containedInPlace: { '@type': 'AdministrativeArea', name: city.state },
+          containedInPlace: kreis ? { '@type': 'AdministrativeArea', name: kreis, containedInPlace: land } : land,
         },
-        provider: { '@type': 'Organization', name: 'SCHLÜSSELMACHER24', '@id': `${siteUrl}/#organization` },
-      }
-    ]
-  } satisfies Graph;
-}
-
-/** Brotkrumenpfad — hilft bei der Einordnung tiefer Seiten. */
-export function breadcrumbSchema(crumbs: Array<{ href: string; label: string }>, pageUrl: string = siteUrl): Graph {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
+        provider: { '@id': KENNUNG.betrieb },
       },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        publisher: { '@id': `${siteUrl}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${pageUrl}/#webpage`,
-        url: pageUrl,
-        isPartOf: { '@id': `${siteUrl}/#website` },
-        about: { '@id': `${siteUrl}/#organization` },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}/#breadcrumb`,
-        itemListElement: [{ href: '/', label: 'Start' }, ...crumbs].map((crumb, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: crumb.label,
-          item: `${siteUrl}${crumb.href}`,
-        })),
-      }
+      ...krumen.knoten,
     ]
   } satisfies Graph;
 }
 
 /**
- * Graph für eine Inhaltsseite: Webseite, optional sichtbare FAQ und
+ * Brotkrumenpfad — hilft bei der Einordnung tiefer Seiten. Nur zusammen mit sichtbaren Brotkrumen.
+ * Nur die Liste: Die Webseite definiert der Hauptgraph der Seite (keine doppelte Kennung). Ratgeber
+ * und Ortsseiten übergeben ihre Brotkrumen direkt an `articleSchema` bzw. `serviceAreaSchema`.
+ */
+export function breadcrumbSchema(crumbs: Array<{ href: string; label: string }>, pageUrl: string = siteUrl): Graph {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}/#breadcrumb`,
+        itemListElement: brotkrumen(crumbs),
+      }
+    ]
+  } satisfies Graph;
+}
+
+/** Startseite vorn, dann die sichtbaren Brotkrumen; ein doppelter Startseiten-Eintrag entfällt. */
+function brotkrumen(crumbs: Array<{ href: string; label: string }>) {
+  return [{ href: '/', label: 'Startseite' }, ...crumbs.filter((crumb) => crumb.href !== '/')].map((crumb, index) => ({
+    '@type': 'ListItem' as const,
+    position: index + 1,
+    name: crumb.label,
+    item: crumb.href === '/' ? `${siteUrl}/` : `${siteUrl}${crumb.href}`,
+  }));
+}
+
+/** Eine Leistung auf ihrer Leistungsseite (FA-25-10). Bezeichnung und Beschreibung stehen sichtbar im Kopf. */
+export interface LeistungsAngabe {
+  /** Bezeichnung der Leistung, wie die Überschrift sie nennt. */
+  name: string;
+  /** Der sichtbare Kurztext (Einleitung im Seitenkopf); ohne sichtbaren Kurztext entfällt er. */
+  description?: string;
+  /**
+   * Nur setzen, wenn die Seite das bundesweite Gebiet sichtbar nennt (Einsendung, Versand). Ohne Angabe
+   * trägt die Leistung kein `areaServed` — Werkstatt- und Vor-Ort-Leistungen behaupten kein Gebiet (R4, R8).
+   */
+  bundesweit?: boolean;
+}
+
+/**
+ * Ein eingebettetes Video der Seite (FA-INHALT-01B). Nur mit Freigabe der Einbettung und nur, wenn Titel,
+ * Beschreibung, Datum und ein eigenes Vorschaubild vorliegen (R8). Der Eintrag nennt `name`, `description`,
+ * `thumbnailUrl` (das eigene Vorschaubild), `uploadDate` und, wenn gepflegt, `duration`. Damit sind die Felder
+ * belegt, die Google für `VideoObject` verlangt (`name`, `thumbnailUrl`, `uploadDate`).
+ * Die Adresse des Players fehlt bewusst: `embedUrl` und `contentUrl` sind bei Google nur empfohlen, und vor dem
+ * Klick soll im HTML keine Adresse von YouTube stehen (FA-INHALT-01B, FA-INHALT-01C). Ob und wie Suchmaschinen
+ * den Eintrag nutzen, entscheiden sie selbst.
+ */
+export interface VideoAngabe {
+  name: string;
+  description: string;
+  /** ISO-Datum. */
+  uploadDate: string;
+  /** Eigenes Vorschaubild, Pfad ab Wurzel. */
+  thumbnailPfad: string;
+  /** Dauer als ISO 8601. */
+  duration?: string;
+}
+
+/**
+ * Graph für eine Inhaltsseite: Webseite, optional Leistung, sichtbare FAQ und
  * Brotkrumen — jeweils mit eigener `@id` je Seite, damit sich Seiten nicht
- * gegenseitig überschreiben.
+ * gegenseitig überschreiben. Organisation, Website und Betrieb kommen aus dem
+ * Root-Layout und werden hier nur per `@id` angesprochen.
  *
  * Nur Inhalte übergeben, die auf der Seite auch sichtbar sind.
  */
 export function pageGraphSchema(input: {
-  /** Pfad ab Wurzel, z. B. "/schliessanlagen". */
+  /** Pfad ab Wurzel, z. B. "/schliessanlagen"; "/" für die Startseite. */
   path: string;
   name: string;
   description?: string;
   faq?: Array<{ question: string; answer: string }>;
   crumbs?: Array<{ href: string; label: string }>;
+  /** Leistungsseite: `Service` mit dem Betrieb als Anbieter. */
+  service?: LeistungsAngabe;
+  /** Eingebettetes Video (`VideoObject`), nur mit Freigabe und vollständigen Angaben. */
+  video?: VideoAngabe;
 }): Graph {
-  const pageUrl = `${siteUrl}${input.path}`;
+  const pageUrl = input.path === '/' ? `${siteUrl}/` : `${siteUrl}${input.path}`;
+  const mitKrumen = Boolean(input.crumbs?.length) && input.path !== '/';
   const graph: Thing[] = [
-    { '@type': 'Organization', '@id': `${siteUrl}/#organization` },
-    {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
-      publisher: { '@id': `${siteUrl}/#organization` },
-    },
     {
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
@@ -352,11 +429,24 @@ export function pageGraphSchema(input: {
       name: input.name,
       ...(input.description ? { description: input.description } : {}),
       inLanguage: 'de-DE',
-      isPartOf: { '@id': `${siteUrl}/#website` },
-      about: { '@id': `${siteUrl}/#organization` },
-      ...(input.crumbs?.length ? { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } } : {}),
+      isPartOf: { '@id': KENNUNG.website },
+      about: { '@id': KENNUNG.organisation },
+      ...(input.service ? { mainEntity: { '@id': `${pageUrl}#service` } } : {}),
+      ...(mitKrumen ? { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } } : {}),
     },
   ];
+
+  if (input.service) {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: input.service.name,
+      ...(input.service.description ? { description: input.service.description } : {}),
+      provider: { '@id': KENNUNG.betrieb },
+      ...(input.service.bundesweit ? { areaServed: GEBIET_DEUTSCHLAND } : {}),
+      url: pageUrl,
+    });
+  }
 
   if (input.faq?.length) {
     graph.push({
@@ -371,16 +461,25 @@ export function pageGraphSchema(input: {
     });
   }
 
-  if (input.crumbs?.length) {
+  if (input.video) {
+    graph.push({
+      '@type': 'VideoObject',
+      '@id': `${pageUrl}#video`,
+      name: input.video.name,
+      description: input.video.description,
+      uploadDate: input.video.uploadDate,
+      thumbnailUrl: `${siteUrl}${input.video.thumbnailPfad}`,
+      ...(input.video.duration ? { duration: input.video.duration } : {}),
+      inLanguage: 'de-DE',
+      isPartOf: { '@id': `${pageUrl}#webpage` },
+    });
+  }
+
+  if (mitKrumen) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${pageUrl}#breadcrumb`,
-      itemListElement: [{ href: '/', label: 'Start' }, ...input.crumbs].map((crumb, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: crumb.label,
-        item: `${siteUrl}${crumb.href}`,
-      })),
+      itemListElement: brotkrumen(input.crumbs!),
     });
   }
 

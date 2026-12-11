@@ -1,0 +1,237 @@
+{
+  "format_version": "sm24-json-1",
+  "instruction": "Create exactly one image that matches this specification. The scene and its object counts are binding; add nothing that is not described. If any field conflicts, follow priority_order.",
+  "priority_order": [
+    "output",
+    "hard_constraints",
+    "negative",
+    "scene",
+    "objects_anatomy",
+    "composition",
+    "camera",
+    "lighting",
+    "style",
+    "realism"
+  ],
+  "image_id": "DE-H5-M",
+  "output": {
+    "aspect_ratio": "9:16",
+    "orientation": "vertical portrait",
+    "number_of_images": 1,
+    "full_bleed": "the image fills the whole canvas: no borders, no frames, no letterboxing, no collage, no split screen",
+    "verbatim": "Vertical portrait image, aspect ratio 9:16."
+  },
+  "intended_use": "full-width page hero of a locksmith and security web shop; a white headline and a button are overlaid later in the empty zone",
+  "scene": {
+    "summary": "A heavy solid wooden interior door with a modern brushed-steel lever handle on a long escutcheon plate stands slightly ajar, warm light from the room behind falling through the gap.",
+    "details_verbatim": [
+      "A heavy solid wooden interior door with a modern brushed-steel lever handle on a long escutcheon plate stands slightly ajar, warm light from the room behind falling through the gap."
+    ],
+    "binding_rule": "Everything named here appears exactly as described, with exactly the stated number of each object; nothing else appears in the image."
+  },
+  "objects_anatomy": {
+    "note": "Reference anatomy only for objects that scene.details_verbatim names. Never add an object because it is listed here. If the scene says an object is outside the frame, hidden or absent, it stays out of the image.",
+    "objects": [
+      {
+        "object": "door lever handle",
+        "anatomy": [
+          "a horizontal grip about 120 to 140 mm long on a square spindle through a round rose or a long escutcheon",
+          "at rest the lever is exactly horizontal and points away from the door edge, towards the hinge side",
+          "the profile cylinder sits directly BELOW the lever on the same vertical axis (72 mm centre distance, on many front doors 92 mm)"
+        ],
+        "real_size": "grip about 120 to 140 mm",
+        "typical_errors_to_avoid": [
+          "cylinder above the handle",
+          "handle pointing out over the door edge",
+          "two handles on one side"
+        ]
+      },
+      {
+        "object": "escutcheon or rose",
+        "anatomy": [
+          "a long narrow plate, or two round roses: the spindle hole for the lever at the top, the cylinder cut-out in European profile outline at the bottom",
+          "screw heads hidden or flush",
+          "the cylinder face sits flush or protrudes only a few millimetres"
+        ],
+        "real_size": "long plate about 240 x 40 mm, rose about 50 mm",
+        "typical_errors_to_avoid": [
+          "round cylinder hole",
+          "cylinder sticking out far"
+        ]
+      },
+      {
+        "object": "door",
+        "anatomy": [
+          "a door leaf in a frame, hinges on one vertical side, hardware on the opposite lock side",
+          "on the lock side: lever handle or pull bar above, profile cylinder below on the same vertical axis"
+        ],
+        "real_size": "German standard door about 2 m high",
+        "typical_errors_to_avoid": [
+          "hinges and handle on the same side",
+          "cylinder above the handle"
+        ]
+      }
+    ]
+  },
+  "style": {
+    "family": "hero photograph at blue hour",
+    "dna": {
+      "genre": "architectural entrance photography for a premium home-security brand",
+      "mood": "calm, safe, premium, a quiet evening at home",
+      "look": [
+        "low-key image: most of the frame is very dark blue-anthracite",
+        "exactly one warm practical light source as the only warm accent",
+        "cool, dim blue-hour ambient light on all other surfaces",
+        "matte, finely textured surfaces: render, stone, clinker, concrete",
+        "metal hardware catches small, believable highlights from the warm light"
+      ]
+    },
+    "verbatim": []
+  },
+  "composition": {
+    "verbatim": [
+      "The subject group sits low in the frame, between about 66 and 92 percent of the image height, above a narrow calm dark floor strip; the upper 65 percent is an empty, very dark blue-anthracite surface with fine texture and no objects, as calm negative space for white headline text.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "layout_zones": {
+      "text_zone": "upper 65 percent of the height: completely empty, very dark, finely textured, no objects, no light spots",
+      "subject_zone": "between about 66 and 92 percent of the image height",
+      "floor_strip": "the bottom 8 percent: a narrow, calm, dark floor strip"
+    }
+  },
+  "camera": {
+    "spec": {
+      "body": "full-frame camera on a tripod, long exposure at dusk",
+      "lens": "35 mm rectilinear (no fisheye, no wide-angle bulge)",
+      "aperture": "f/8 to f/11, deep focus from front to back",
+      "iso": "100, clean image",
+      "height": "eye level, about 1.6 m",
+      "perspective": "sensor parallel to the facade, all vertical lines exactly vertical (shift-lens look), no tilt"
+    },
+    "verbatim": [
+      "Photorealistic architectural photograph at blue hour, straight-on view parallel to the facade, eye level, 35 mm lens, no perspective distortion, deep focus."
+    ]
+  },
+  "lighting": {
+    "spec": {
+      "ambient": "blue-hour sky light, very dim and cool (about 8000 K)",
+      "key_light": "one warm practical light of about 2700 K, exactly the lamp the scene names",
+      "falloff": "the warm light falls off naturally across wall and door; a soft cone, not a hard beam",
+      "highlights": "no clipped highlights; the lamp itself may be bright but small",
+      "forbidden": [
+        "sun",
+        "moon",
+        "stars",
+        "a second warm lamp",
+        "neon",
+        "volumetric light rays",
+        "lens flare"
+      ]
+    },
+    "verbatim": [
+      "Cool, dim ambient dusk light with one warm practical light source around 2700 K, strong warm-cold contrast, low-key, high dynamic range, crisp detail."
+    ]
+  },
+  "background": {
+    "spec": "dark, smooth, finely textured wall surfaces around the subject; nothing at all in the empty text zone",
+    "verbatim": []
+  },
+  "color_palette": [
+    {
+      "name": "night blue-anthracite",
+      "approx_hex": "#141D29",
+      "use": "empty text zone and dominant surfaces"
+    },
+    {
+      "name": "dark graphite",
+      "approx_hex": "#1F2630",
+      "use": "floor, recess, shadows"
+    },
+    {
+      "name": "warm lamp light",
+      "approx_hex": "#F2B36B",
+      "use": "only the practical light and its reflections"
+    },
+    {
+      "name": "brushed stainless steel",
+      "approx_hex": "#9EA3A8",
+      "use": "hardware highlights"
+    }
+  ],
+  "realism": {
+    "verbatim": [
+      "It must look like a genuine long-exposure architectural photograph from a professional camera: natural noise in the deepest shadows, subtle real imperfections in render, stone and metal, realistic light spill and falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "details": {
+      "optics": "real lens rendering: subtle vignetting, natural depth-of-field falloff, no artificial bokeh shapes",
+      "surfaces": "visible micro-texture: fine brushing lines and tiny machining marks on metal, grain on wood, grain on plaster or stone",
+      "imperfections": "small and subtle only: faint dust, faint fingerprints on polished metal in scene images; no dirt and no damage unless the scene names it",
+      "noise": "fine natural sensor grain, a little stronger only in the deepest shadows",
+      "avoid_generator_artifacts": [
+        "waxy or plastic sheen",
+        "over-sharpened halos",
+        "perfectly uniform gradients",
+        "melted or merged small parts",
+        "repeated identical texture patches",
+        "reflections that do not match the surroundings"
+      ]
+    }
+  },
+  "series_consistency": "all hero images share the same dusk world: very dark blue-anthracite surfaces, one warm 2700 K light, calm architecture, no people",
+  "hard_constraints": [
+    "Exactly the objects and counts of scene.details_verbatim; count every object before finishing.",
+    "Every object rests on a surface, hangs from a hook or ring, or is mounted; nothing floats. Contact shadows where objects touch.",
+    "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+    "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+    "No impossible shapes, no duplicated parts, no floating parts.",
+    "Real-world scale between objects as given in objects_anatomy.real_size.",
+    "No text of any kind anywhere: not on tags, screens, buttons, rulers, papers, packaging, walls or products.",
+    "No brand: no logo, emblem or recognisable product design of a real manufacturer.",
+    "No people. Hands only where the scene asks for them.",
+    "One single image in the exact aspect ratio of output.aspect_ratio."
+  ],
+  "negative": {
+    "verbatim": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces.",
+      "No people."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "do_not_add": [
+      "people or silhouettes",
+      "house numbers",
+      "door bells with name plates",
+      "cars unless the scene names one",
+      "olive trees",
+      "ribbed glass side panels",
+      "wall lamps unless the scene names one",
+      "snow, rain or puddles",
+      "seasonal decoration",
+      "graffiti or posters"
+    ]
+  },
+  "quality": [
+    "Premium commercial image quality with true-to-life materials and believable reflections."
+  ],
+  "self_check_before_output": {
+    "rule": "Check every point; if one fails, correct the image before you show it.",
+    "checks": [
+      "Is the image exactly 9:16 (vertical portrait) and a single image without borders?",
+      "Does every object of the scene appear, in exactly the stated number, and nothing else?",
+      "Is there no letter, digit, symbol, logo or emblem anywhere, including tiny ones?",
+      "Is every key, cylinder, handle and lock mechanically correct as in objects_anatomy?",
+      "Do sizes between objects match real life?",
+      "Is the text zone completely empty and dark, with exactly one warm light source?",
+      "Does it look like a real photograph from a professional camera, not like a waxy render?"
+    ]
+  }
+}

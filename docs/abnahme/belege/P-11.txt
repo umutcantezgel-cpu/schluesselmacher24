@@ -1,0 +1,41 @@
+Prüflauf P-11 (erfundene Testdaten)
+Partner: Bewerbung, Prüfung, Freischaltung, Region, Leadzuordnung
+Zeit: 2026-11-28T21:49:46.670Z
+Geräte:
+  Chromium Desktop 1440 × 900: Befund
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Bewerbung /partner-werden | bestanden | HTTP 200
+ 2. Fehlerfall: Weiter ohne Firmenname | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 3. Fehlerfall: Postleitzahl des Betriebs ungültig („3557“) | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 4. „Zurück“ ohne Datenverlust („Region und Einsatzgebiet“) | bestanden | 6 Eingaben unverändert (über „Leistungen“ und zurück)
+ 5. Bewerbung absenden | bestanden | SM24-N-2026-0005
+ 6. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 7. Prüfung: Bewerbung im Admin | bestanden | SM24-N-2026-0005 (partner, neu)
+ 8. Partnerbetrieb im Admin anlegen und mit der Bewerbung verknüpfen | bestanden | Partnerbetrieb erfolgreich erstellt.; PLZ 35578, Umkreis 30, Stand eingegangen
+ 9. Direkte Freischaltung aus „Eingegangen“ wird abgelehnt, mit verständlicher Meldung | Befund | Stand eingegangen; Meldung im Admin: „Something went wrong.“
+10. Prüfung: Stand „In Prüfung“ | bestanden | Erfolgreich aktualisiert.; Stand in-pruefung
+11. Prüfung: Stand „Vertrag versendet“ | bestanden | Erfolgreich aktualisiert.; Stand vertrag-versendet
+12. Prüfung: Stand „Vertrag unterschrieben“ | bestanden | Erfolgreich aktualisiert.; Stand vertrag-unterschrieben
+13. Freischaltung ohne Prüfliste wird abgelehnt, mit verständlicher Meldung | Befund | Stand vertrag-unterschrieben; Meldung im Admin: „Something went wrong.“
+14. Prüfliste abhaken (Identität, Leistungsumfang, Ausstattung, Region), Besuch „nicht möglich“ mit Grund, Qualitätsstandard mit Vertragsverweis, Datum der Vertragsunterschrift | bestanden | Erfolgreich aktualisiert.
+15. Freischaltung nach vollständiger Prüfliste | bestanden | Erfolgreich aktualisiert.; Stand freigeschaltet
+16. Region: Einsatzgebiet mit Umkreis wirksam | bestanden | Umkreis 30 km, Punkt Region erledigt
+17. Leadzuordnung: Anfrage aus 35578 schlägt den Partnerbetrieb vor (Vermittlung „geprüft“) | bestanden | SM24-A-2026-0004: Prüfschlüsseldienst desktop (erfunden) (Wetzlar): Postleitzahl 35578; Umkreis: 0 km von 35578 (bis 30 km) Prüfschlüsseldienst desktop (erfunde
+
+Gerät iPhone 13 (Profil, Chromium): 4 Schritte, 4 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 4 Schritte, 4 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 4 Schritte, 4 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.
+
+Befunde:
+- desktop: 9. Direkte Freischaltung aus „Eingegangen“ wird abgelehnt, mit verständlicher Meldung: Stand eingegangen; Meldung im Admin: „Something went wrong.“
+- desktop: 13. Freischaltung ohne Prüfliste wird abgelehnt, mit verständlicher Meldung: Stand vertrag-unterschrieben; Meldung im Admin: „Something went wrong.“

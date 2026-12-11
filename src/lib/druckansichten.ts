@@ -12,26 +12,44 @@
    Reine Funktionen, nur relative Importe (Endpunkte im Backend).
    ========================================================================== */
 
+import { auftragswegZeilen } from './auftragsweg';
+import { freigabeZeilen } from './autoschluessel-anfrage';
 import { formatCents, formatDate, formatDateTime, formatDuration } from './format';
+import { fahrzeugklasseText } from './fahrzeuge/anfrage-klassen';
 import { escapeHtml } from './mail/html';
 import { ART_LABEL, BEREICH_LABEL, UMFANG_LABEL, ZAHLUNG_LABEL } from './mail/vorlagen/gemeinsam';
+import { vermittlungZeilen } from './partner/vermittlung';
 import { vorgangOrtText } from './terminort';
 import type { BusinessRecord, CompanyProfile, OrderLine, UploadRef } from './types';
 import { STATUS_LABEL } from './vorgang-status';
+import { dateiBezeichnung } from './wege/nachweis';
+import { systemZurPosition } from './zylindersystem/positionen';
 
-const KATEGORIE_LABEL: Record<UploadRef['category'], string> = {
+export const KATEGORIE_LABEL: Record<UploadRef['category'], string> = {
   schluesselfoto: 'Schlüsselfoto',
   fahrzeugschein: 'Fahrzeugschein',
   grundriss: 'Grundriss',
   dokument: 'Dokument',
   objektfoto: 'Objektfoto',
+  sicherungskarte: 'Sicherungskarte',
+  vollmacht: 'Vollmacht',
 };
 
-const POSITION_LABEL: Record<OrderLine['kind'], string> = {
+export const POSITION_LABEL: Record<OrderLine['kind'], string> = {
   'code-schluessel': 'Schlüssel nach Code',
   'zylinder-schliessung': 'Gleichschließende Zylinder',
   standard: 'Standardartikel',
 };
+
+/**
+ * Art einer Position zum Anzeigen. BKS PZ 88 und ABUS Magtec werden als Zylinder-Schließung festgeschrieben
+ * (keine neue Auswahl im Backend), sind aber keine gleichschließende Zusammenstellung des Bestands: Sie
+ * bekommen einen eigenen Namen, damit die Werkstatt die Systeme und Wege nicht verwechselt (Pakete
+ * B28-PZ88-01, B28-MAGTEC-01).
+ */
+export function positionArt(line: Pick<OrderLine, 'kind' | 'productId'>): string {
+  return systemZurPosition(line.productId)?.positionArt ?? POSITION_LABEL[line.kind] ?? '';
+}
 
 /** Text maskieren, Zeilenumbrüche erhalten. */
 function t(wert: string | number | undefined | null): string {
@@ -42,9 +60,9 @@ const STIL = `
   @page { size: A4; margin: 14mm 12mm; }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 16px; font: 10.5pt/1.4 -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #192133; background: #fff; }
-  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 2px solid #1d5fd1; padding-bottom: 6px; margin-bottom: 12px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 2px solid #123780; padding-bottom: 6px; margin-bottom: 12px; }
   .marke { font-weight: 700; letter-spacing: 0.02em; }
-  .marke span { color: #1d5fd1; }
+  .marke span { color: #2e62c9; }
   .leise { color: #5B6578; font-size: 9pt; }
   h1 { font-size: 15pt; margin: 0 0 8px; }
   h2 { font-size: 11.5pt; margin: 14px 0 6px; padding-bottom: 2px; border-bottom: 1px solid #D9E0EA; }
@@ -59,7 +77,7 @@ const STIL = `
   section { break-inside: avoid; }
   tr { break-inside: avoid; }
   .werkzeug { position: sticky; top: 0; background: #F7F9FC; border: 1px solid #D9E0EA; padding: 8px 12px; margin-bottom: 12px; display: flex; gap: 12px; align-items: center; }
-  .werkzeug button { font: inherit; font-weight: 600; padding: 6px 14px; border: 1px solid #1d5fd1; background: #1d5fd1; color: #fff; border-radius: 4px; cursor: pointer; }
+  .werkzeug button { font: inherit; font-weight: 600; padding: 6px 14px; border: 1px solid #123780; background: #123780; color: #fff; border-radius: 4px; cursor: pointer; }
   footer { margin-top: 16px; padding-top: 6px; border-top: 1px solid #D9E0EA; }
   @media print { body { padding: 0; } .werkzeug { display: none; } a { color: inherit; text-decoration: none; } }
 `;
@@ -122,6 +140,8 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
     tabelle([
       ['Art', t(ART_LABEL[vorgang.kind] ?? vorgang.kind)],
       ['Bereich', t(BEREICH_LABEL[vorgang.area] ?? vorgang.area)],
+      // Fahrzeugklasse der gemeinsamen Anfrage (FA-KERN-02B), nur wenn der Vorgang eine trägt.
+      ...(fahrzeugklasseText(vorgang.payload) ? [['Fahrzeugklasse', t(fahrzeugklasseText(vorgang.payload))] as [string, string]] : []),
       ['Status', t(STATUS_LABEL[vorgang.status] ?? vorgang.status)],
       ['Eingegangen', t(`${formatDateTime(vorgang.createdAt)} Uhr`)],
       ['Kunde', t([name(vorgang), vorgang.contact.company].filter(Boolean).join(' · '))],
@@ -148,7 +168,7 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
     const zeilen = vorgang.lines
       .map(
         (line) =>
-          `<tr><td class="zahl">${t(line.qty)}</td><td>${t(line.label)}<br><span class="leise">${t(POSITION_LABEL[line.kind])}</span></td>`
+          `<tr><td class="zahl">${t(line.qty)}</td><td>${t(line.label)}<br><span class="leise">${t(positionArt(line))}</span></td>`
           + `<td class="code">${t(line.details)}</td><td class="zahl">${t(formatCents(line.unitPriceCents))}</td>`
           + `<td class="zahl">${t(formatCents(line.totalCents))}</td></tr>`,
       )
@@ -194,6 +214,18 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
     );
   }
 
+  // Auftragsweg, Gesamtpreis und Rest (FA-KERN-03).
+  const wegZeilen = auftragswegZeilen(vorgang);
+  if (wegZeilen.length) {
+    teile.push('<section><h2>Auftragsweg und Rest</h2>', tabelle(wegZeilen.map(([name, wert]) => [name, t(wert)])), '</section>');
+  }
+
+  // Vermittlung, Partnerauszahlung und Erstattung (FA-KERN-04).
+  const vermittlung = vermittlungZeilen(vorgang);
+  if (vermittlung.length) {
+    teile.push('<section><h2>Vermittlung und Auszahlung</h2>', tabelle(vermittlung.map(([name, wert]) => [name, t(wert)])), '</section>');
+  }
+
   if (vorgang.approval && Object.keys(vorgang.approval).length) {
     const freigabe = vorgang.approval;
     teile.push(
@@ -208,13 +240,28 @@ export function vorgangsblattHtml({ vorgang, firma, nonce, jetzt = new Date() }:
     );
   }
 
+  // Terminfreigabe der kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01), wie im Vorgangsblatt.
+  const terminFreigabe = vorgang.terminFreigabe;
+  if (terminFreigabe && Object.keys(terminFreigabe).length) {
+    teile.push(
+      '<section><h2>Terminbuchung freigegeben</h2>',
+      tabelle([
+        ...freigabeZeilen(terminFreigabe).map(([name, wert]): [string, string] => [name, t(wert)]),
+        ['Hinweis an den Kunden', t(terminFreigabe.note ?? '')],
+        ['Freigegeben am', terminFreigabe.approvedAt ? t(`${formatDateTime(terminFreigabe.approvedAt)} Uhr`) : ''],
+        ['Gebuchter Termin', t(terminFreigabe.bookedReference ?? '')],
+      ]),
+      '</section>',
+    );
+  }
+
   if (vorgang.uploads.length) {
     teile.push(
       '<section><h2>Unterlagen</h2><table><tbody>'
         + vorgang.uploads
           .map(
             (datei) =>
-              `<tr><td>${t(KATEGORIE_LABEL[datei.category] ?? datei.category)}</td><td>${t(datei.fileName)}</td>`
+              `<tr><td>${t(dateiBezeichnung(datei, KATEGORIE_LABEL))}</td><td>${t(datei.fileName)}</td>`
               + `<td class="leise">${datei.storageKey ? 'im Backend' : 'nicht gespeichert'}</td></tr>`,
           )
           .join('')
@@ -246,6 +293,8 @@ export interface Produktionsposition {
   bezahltAm?: string;
   kunde: string;
   art: OrderLine['kind'];
+  /** Art zum Anzeigen (`positionArt`). */
+  artLabel: string;
   artikel: string;
   /** Code bzw. Zylinder, Maße, Funktionen und Schlüssel. */
   angaben: string;
@@ -258,7 +307,7 @@ export interface Produktionsposition {
 export function inProduktion(vorgang: BusinessRecord): boolean {
   return (
     vorgang.kind === 'bestellung'
-    && vorgang.payment?.status === 'bezahlt'
+    && (vorgang.payment?.status === 'bezahlt' || vorgang.payment?.status === 'teilweise-erstattet')
     && !['versendet', 'abgeschlossen', 'storniert'].includes(vorgang.status)
   );
 }
@@ -287,6 +336,7 @@ export function produktionsPositionen(vorgaenge: BusinessRecord[]): Produktionsp
         bezahltAm: vorgang.payment?.paidAt,
         kunde: [name(vorgang), vorgang.contact.company].filter(Boolean).join(' · '),
         art: line.kind,
+        artLabel: positionArt(line),
         artikel: line.label,
         angaben: line.details,
         stueck: line.qty,
@@ -321,7 +371,7 @@ export function produktionslisteHtml({ vorgaenge, nonce, jetzt = new Date(), vor
           const nummer = vorgangLink ? `<a href="${escapeHtml(vorgangLink(p.vorgangId))}">${t(p.nummer)}</a>` : t(p.nummer);
           return (
             `<tr><td>${nummer}${p.bezahltAm ? `<br><span class="leise">bezahlt ${t(formatDateTime(p.bezahltAm))}</span>` : ''}</td>`
-            + `<td>${t(p.kunde)}</td><td>${t(p.artikel)}<br><span class="leise">${t(POSITION_LABEL[p.art])}</span></td>`
+            + `<td>${t(p.kunde)}</td><td>${t(p.artikel)}<br><span class="leise">${t(p.artLabel)}</span></td>`
             + `<td class="code">${t(p.angaben)}</td><td class="zahl">${t(p.stueck)}</td>`
             + `<td>${p.hinweise.map(t).join('<br>')}</td><td>${t(STATUS_LABEL[p.status])}</td><td>☐</td></tr>`
           );

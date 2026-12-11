@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { echteEinstellungen, platzhalterEinstellungen } from '@/lib/rechtliches/test-hilfen';
+import { einstellungenMitWerkstatt, platzhalterEinstellungen } from '@/lib/rechtliches/test-hilfen';
 import type { BusinessRecord } from '@/lib/types';
+import { variantenAus } from '@/lib/versand/varianten';
 
 import { einsendeAnschrift } from './einsendung';
 import { vertragsbestaetigungOffen } from './vertrag';
@@ -19,7 +20,7 @@ import { mailArtZumStatus } from './vorlagen/status';
  * Mails rund um „Partner werden“. */
 
 const SITE = 'https://schluesselmacher24.de';
-const settings = echteEinstellungen();
+const settings = einstellungenMitWerkstatt();
 const kontext = { site: SITE, firma: settings.company };
 const LINK = `${SITE}/bestellung/51?t=neuer-link-schluessel`;
 const ANSCHRIFT = einsendeAnschrift(settings.company);
@@ -48,11 +49,11 @@ function fotoanfrage(teil: Partial<BusinessRecord> = {}): BusinessRecord {
 
 describe('Einsendeanschrift', () => {
   it('nimmt die Werkstatt mit Firmenname — nie Platzhalter', () => {
-    expect(ANSCHRIFT).toEqual(['SCHLÜSSELMACHER24 – Inhaber Mina Saad', 'Langgasse 70', '35576 Wetzlar', 'Deutschland']);
+    expect(ANSCHRIFT).toEqual(['SCHLÜSSELMACHER24 – Inhaber Mina Saad', 'Werkstattweg 7', '35576 Wetzlar', 'Deutschland']);
     expect(einsendeAnschrift(platzhalterEinstellungen().company)).toEqual([]);
     expect(einsendeAnschrift({ ...settings.company, location: undefined })).toEqual([
       'SCHLÜSSELMACHER24 – Inhaber Mina Saad',
-      'Gloelstraße 11',
+      'Langgasse 61',
       '35576 Wetzlar',
       'Deutschland',
     ]);
@@ -69,7 +70,7 @@ describe('Freigabe-Mail', () => {
       zahlungsLink: LINK,
       einsendeAnschrift: ANSCHRIFT,
     });
-    expect(mail.betreff).toBe('Ihre Anfrage ist freigegeben – SM24-A-2026-0011');
+    expect(mail.betreff).toBe('Ihre Anfrage ist freigegeben (SM24-A-2026-0011)');
     expect(mailArtZumStatus('freigegeben')).toBe('freigabe');
     for (const inhalt of [mail.text, mail.html]) {
       expect(inhalt).toContain('Anfertigung möglich');
@@ -82,7 +83,7 @@ describe('Freigabe-Mail', () => {
       expect(inhalt).toContain(`${SITE}/rechtliches/agb`);
       expect(inhalt).toContain('Rohling BKS, Profil 32.');
       expect(inhalt).toContain('Bitte den Schlüssel gut verpacken.');
-      expect(inhalt).toContain('Langgasse 70');
+      expect(inhalt).toContain('Werkstattweg 7');
       expect(inhalt).toContain('Vorgangsnummer SM24-A-2026-0011');
       expect(inhalt).toContain('erst, nachdem Sie den Auftrag mit der Zahlung erteilt haben');
       // Angaben des Kunden zum Schlüssel gehen nicht in die Mail.
@@ -119,7 +120,7 @@ describe('Freigabe-Mail', () => {
       status: 'nicht-moeglich',
       kontext,
     });
-    expect(mail.betreff).toBe('Ergebnis Ihrer Anfrage – SM24-A-2026-0011');
+    expect(mail.betreff).toBe('Ergebnis Ihrer Anfrage (SM24-A-2026-0011)');
     expect(mail.text).toContain('Leider können wir ihn nicht nach Ihrer Vorlage anfertigen.');
     expect(mail.text).toContain('Begründung');
     expect(mail.text).toContain('Das Profil ist geschützt.');
@@ -135,7 +136,7 @@ describe('Freigabe-Mail', () => {
       nachricht: 'Bitte senden Sie ein schärferes Foto der Spitze.',
       kontext,
     });
-    expect(mail.betreff).toBe('Rückfrage zu Ihrer Anfrage – SM24-A-2026-0011');
+    expect(mail.betreff).toBe('Rückfrage zu Ihrer Anfrage (SM24-A-2026-0011)');
     expect(mail.text).toContain('Unsere Rückfrage');
     expect(mail.text).toContain('Bitte senden Sie ein schärferes Foto der Spitze.');
     expect(mail.text).toContain('erst ein, wenn wir Sie ausdrücklich darum bitten');
@@ -144,8 +145,24 @@ describe('Freigabe-Mail', () => {
   it('lässt andere Vorgänge bei der bisherigen Statusmail', () => {
     const anfrage = fotoanfrage({ area: 'schliessanlagen', approval: undefined, payment: undefined });
     expect(statusMail({ vorgang: anfrage, status: 'wartet-auf-kunde', kontext }).betreff).toBe(
-      'Wir brauchen noch etwas von Ihnen – SM24-A-2026-0011',
+      'Wir brauchen noch etwas von Ihnen (SM24-A-2026-0011)',
     );
+  });
+});
+
+describe('Einsendung nach der Freigabe (FA-SHOP-03)', () => {
+  it('nennt Haftungsbeträge nur aus den Einstellungen, nie als festen Text', () => {
+    const ohne = statusMail({ vorgang: fotoanfrage(), status: 'freigegeben', kontext });
+    expect(ohne.text).toContain('Für wertvolle Originalschlüssel empfehlen wir DHL Paket.');
+    expect(ohne.text).toContain('Die Haftung jeder Variante steht auf Ihrer Vorgangsseite.');
+    expect(ohne.text).not.toMatch(/Haftung bis \d+ €|nur bis 20 €/);
+    const varianten = variantenAus(undefined).map((v) =>
+      v.kennung === 'einschreiben-einwurf' ? { ...v, haftungEuro: 25, bezeichnung: 'Einwurf-Brief' } : v,
+    );
+    const mit = statusMail({ vorgang: fotoanfrage(), status: 'freigegeben', kontext: { ...kontext, sendIn: { varianten } } });
+    expect(mit.text).toContain('empfehlen wir DHL Paket (Haftung bis 500 € je Sendung).');
+    expect(mit.text).toContain('Einwurf-Brief: Haftung bis 25 € je Sendung.');
+    expect(mit.text).not.toContain('Einschreiben Wert');
   });
 });
 
@@ -157,7 +174,7 @@ describe('Zahlung einer freigegebenen Fotoanfrage', () => {
     expect(mail.text).toContain('Damit ist Ihr Auftrag erteilt');
     expect(mail.text).toContain('Bitte jetzt den Originalschlüssel einsenden');
     const team = betriebBezahlt({ vorgang: bezahlt, kontext, adminUrl: `${SITE}/admin/collections/vorgaenge/51` });
-    expect(team.betreff).toBe('Bezahlt: Fotoanfrage SM24-A-2026-0011');
+    expect(team.betreff).toBe('Bezahlt: Schlüssel nach Vorlage SM24-A-2026-0011');
     expect(team.text).toContain('„In Fertigung“');
     expect(team.text).toContain('Originalschlüssel muss noch eingesendet werden');
   });

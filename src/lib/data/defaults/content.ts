@@ -1,3 +1,4 @@
+import { KLASSEN_SEITEN, type SeitenKopf } from '@/lib/fahrzeuge/anfrage-klassen';
 import type { CityPage, Guide, PageContent } from '@/lib/types';
 
 /**
@@ -25,11 +26,10 @@ export function pages(): PageContent[] {
         + 'Autoschlüsseln: nachmachen, programmieren, reparieren. Daneben bearbeiten wir Schlüssel '
         + 'nach Vorlage und nach Code, planen Schließanlagen, richten elektronische Zutrittslösungen '
         + 'ein und sichern Gebäude ab.',
-      title: 'SCHLÜSSELMACHER24 — Autoschlüssel, Schließtechnik und Sicherheitstechnik',
+      title: 'Schlüsselwerkstatt in Wetzlar | SCHLÜSSELMACHER24',
       description:
-        'Autoschlüssel nachmachen und programmieren, Schlüssel nach Code und Vorlage, '
-        + 'gleichschließende Zylinder, Schließanlagen, elektronische Zutrittslösungen und '
-        + 'Sicherheitstechnik — aus einer Hand.',
+        'Wir fertigen Autoschlüssel in unserer Werkstatt in Wetzlar und liefern Schlüssel nach '
+        + 'Code in ganz Deutschland. Wir planen auch Schließanlagen.',
       links: [
         ['/autoschluessel', 'Autoschlüssel'],
         ['/schluessel-nach-code', 'Schlüssel nach Code'],
@@ -39,17 +39,19 @@ export function pages(): PageContent[] {
     {
       route: 'autoschluessel',
       headline: 'Autoschlüssel',
-      subline: 'Nachmachen, programmieren, reparieren — mit klarem Ablauf und festem Termin.',
+      subline:
+        'Wir machen Autoschlüssel nach, programmieren und reparieren sie. Sie kommen mit festem Termin '
+        + 'in unsere Werkstatt in Wetzlar, gern auch von weiter her.',
       intro:
         'Ob Zweitschlüssel, Ersatz nach Verlust, Programmierung oder Reparatur: Wir klären zuerst, '
-        + 'was Ihr Fahrzeug braucht, und nennen Ihnen danach Preis oder Preisrahmen. Erst dann '
-        + 'buchen Sie einen Termin.',
-      title: 'Autoschlüssel nachmachen und programmieren',
+        + 'was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst '
+        + 'danach buchen Sie einen Termin.',
+      title: 'Autoschlüssel-Werkstatt in Wetzlar',
       description:
-        'Autoschlüssel nachmachen, kopieren, programmieren und reparieren. Geführte Anfrage mit '
-        + 'Schlüsselfotos, Preisangabe, Anzahlung und fester Terminbuchung.',
+        'Autoschlüssel nachmachen, programmieren und reparieren in Wetzlar. Wir klären zuerst, '
+        + 'was Ihr Fahrzeug braucht. Danach buchen Sie einen festen Termin.',
       links: [
-        ['/autoschluessel/anfrage', 'Fahrzeug auswählen und Termin starten'],
+        ['/autoschluessel/anfrage', 'Termin anfragen'],
         ['/autoschluessel/programmieren', 'Autoschlüssel programmieren'],
         ['/autoschluessel/marken', 'Fahrzeugmarken und Modelle'],
       ],
@@ -57,48 +59,46 @@ export function pages(): PageContent[] {
     {
       route: 'autoschluessel/nachmachen',
       headline: 'Autoschlüssel nachmachen',
-      subline: 'Zweitschlüssel und Ersatzschlüssel für Ihr Fahrzeug.',
+      subline: 'Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug.',
       intro:
-        'Ein zweiter Schlüssel ist dann am günstigsten, wenn noch ein funktionierender vorhanden '
-        + 'ist. Ist kein Schlüssel mehr da, prüfen wir den Einzelfall gesondert — Umfang und '
-        + 'Aufwand unterscheiden sich deutlich.',
-      title: 'Autoschlüssel nachmachen — Zweit- und Ersatzschlüssel',
+        'Am günstigsten ist ein neuer Schlüssel, solange noch einer funktioniert. Ist keiner mehr '
+        + 'da, prüfen wir Ihren Fall zuerst einzeln. Der Aufwand ist dann deutlich höher.',
+      title: 'Zweitschlüssel fürs Auto in Wetzlar',
       description:
-        'Zweitschlüssel und Ersatzschlüssel für Ihr Fahrzeug anfertigen lassen. Mit Schlüsselfotos, '
-        + 'Preisangabe und fester Terminbuchung.',
+        'Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug in Wetzlar. Ist '
+        + 'kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln.',
       links: [
-        ['/autoschluessel/anfrage', 'Anfrage starten'],
+        ['/autoschluessel/anfrage', 'Termin anfragen'],
         ['/autoschluessel/programmieren', 'Programmierung und Anlernen'],
       ],
     },
     {
       route: 'autoschluessel/programmieren',
       headline: 'Autoschlüssel programmieren und anlernen',
-      subline: 'Transponder, Funk und Smart Key elektronisch am Fahrzeug anlernen.',
+      subline: 'Wir machen einen neuen oder vorhandenen Schlüssel Ihrem Fahrzeug bekannt.',
       intro:
-        'Ein neuer oder vorhandener Schlüssel muss dem Fahrzeug bekannt gemacht werden. Dafür ist '
-        + 'in aller Regel Zugriff auf das Fahrzeug nötig — das lässt sich nicht per Versand lösen.',
-      title: 'Autoschlüssel programmieren und anlernen',
+        'Zum Anlernen brauchen wir in aller Regel Ihr Fahrzeug. Per Versand lässt sich das nicht lösen.',
+      title: 'Autoschlüssel anlernen in Wetzlar',
       description:
-        'Transponder, Wegfahrsperre, Funkfernbedienung und Smart Key anlernen lassen. '
-        + 'Termin mit Fahrzeug vor Ort.',
+        'Wir machen einen neuen oder vorhandenen Schlüssel Ihrem Fahrzeug bekannt. Zum Anlernen '
+        + 'in Wetzlar brauchen wir in aller Regel Ihr Fahrzeug.',
       links: [
-        ['/autoschluessel/anfrage', 'Termin mit Fahrzeug buchen'],
+        ['/autoschluessel/anfrage', 'Termin anfragen'],
         ['/autoschluessel/smart-key', 'Smart Key und Keyless'],
       ],
     },
     {
       route: 'autoschluessel/kopieren',
       headline: 'Autoschlüssel kopieren',
-      subline: 'Mechanische Kopie nach Vorlage — und was sie leistet.',
+      subline: 'Wir kopieren den mechanischen Teil Ihres Autoschlüssels nach Vorlage.',
       intro:
-        'Eine mechanische Kopie bildet den Bart des Originals ab. Bei vielen Fahrzeugen öffnet sie '
-        + 'die Tür, startet den Motor aber nicht, weil Transponder und Wegfahrsperre fehlen. Was in '
-        + 'Ihrem Fall möglich ist, klären wir vorab.',
-      title: 'Autoschlüssel kopieren — was mechanisch möglich ist',
+        'Die Kopie passt ins Schloss und öffnet bei vielen Fahrzeugen die Tür. Den Motor startet '
+        + 'sie dort aber nicht. Der Kopie fehlt der Transponder, ein kleiner Chip im Schlüssel. Ohne ihn '
+        + 'gibt die Wegfahrsperre den Motor nicht frei. Was in Ihrem Fall reicht, klären wir vorab.',
+      title: 'Autoschlüssel kopieren in Wetzlar',
       description:
-        'Mechanische Kopie von Autoschlüsseln nach Vorlage. Wir erklären, wann eine Kopie reicht '
-        + 'und wann zusätzlich programmiert werden muss.',
+        'Wir kopieren den mechanischen Teil Ihres Autoschlüssels nach Vorlage. Der Kopie fehlt '
+        + 'der Transponder, darum klären wir vorab, was in Ihrem Fall reicht.',
       links: [
         ['/schluessel-nach-vorlage', 'Schlüssel nach Vorlage anfragen'],
         ['/autoschluessel/programmieren', 'Programmierung ergänzen'],
@@ -107,47 +107,48 @@ export function pages(): PageContent[] {
     {
       route: 'autoschluessel/funkschluessel',
       headline: 'Funkschlüssel und Funkfernbedienung',
-      subline: 'Tasten, Funkfunktion, Gehäuse und Ersatz.',
+      subline: 'Wir reparieren Tasten, Gehäuse und Funk oder fertigen einen neuen Schlüssel.',
       intro:
-        'Wenn das Fahrzeug auf Knopfdruck nicht mehr reagiert, liegt das nicht immer am Schlüssel. '
-        + 'Wir grenzen ein, ob Batterie, Taster, Platine oder das Anlernen die Ursache ist.',
-      title: 'Funkschlüssel und Funkfernbedienung',
+        'Reagiert das Fahrzeug nicht mehr auf Knopfdruck, liegt das nicht immer am Schlüssel. Wir '
+        + 'prüfen, ob Batterie, Tasten, Elektronik oder das Anlernen am Fahrzeug die Ursache ist.',
+      title: 'Funkschlüssel reparieren in Wetzlar',
       description:
-        'Funkschlüssel reparieren, Gehäuse und Tasten tauschen, Funkfunktion prüfen und Ersatz '
-        + 'anfertigen lassen.',
+        'Reagiert das Fahrzeug nicht mehr auf Knopfdruck? Wir prüfen Batterie, Tasten und '
+        + 'Elektronik, reparieren Gehäuse und Funk oder fertigen einen neuen Schlüssel.',
       links: [
-        ['/autoschluessel/anfrage', 'Anfrage starten'],
+        ['/autoschluessel/anfrage', 'Termin anfragen'],
         ['/autoschluessel/nachmachen', 'Ersatzschlüssel anfertigen'],
       ],
     },
     {
       route: 'autoschluessel/smart-key',
       headline: 'Smart Key und Keyless',
-      subline: 'Schlüsselloser Zugang und Start — je nach Fahrzeug.',
+      subline: 'Wir beschaffen Ersatz für Ihren Smart Key und lernen ihn an Ihrem Fahrzeug an.',
       intro:
-        'Smart-Key-Systeme erkennen den Schlüssel in der Nähe des Fahrzeugs. Beschaffung und '
-        + 'Anlernen sind aufwendiger als bei einfachen Funkschlüsseln. Planen Sie dafür mehr '
-        + 'Vorlauf und mehr Zeit am Fahrzeug ein.',
-      title: 'Smart Key und Keyless — Ersatz und Programmierung',
+        'Ein Smart Key ist ein Schlüssel, den das Fahrzeug in der Nähe erkennt. Keyless heißt, '
+        + 'Sie öffnen und starten, ohne ihn in die Hand zu nehmen. Beschaffung und Anlernen sind '
+        + 'aufwendiger als bei einem einfachen Funkschlüssel.',
+      title: 'Smart Key und Keyless in Wetzlar',
       description:
-        'Smart Key und schlüssellose Systeme: Ersatz, Programmierung und Prüfung. '
-        + 'Mit Vorlaufzeit und festem Termin.',
+        'Ein Smart Key ist ein Schlüssel, den das Fahrzeug in der Nähe erkennt. Wir beschaffen '
+        + 'Ersatz für Ihren Smart Key und lernen ihn an Ihrem Fahrzeug an.',
       links: [
-        ['/autoschluessel/anfrage', 'Anfrage starten'],
+        ['/autoschluessel/anfrage', 'Termin anfragen'],
         ['/autoschluessel/programmieren', 'Programmierung und Anlernen'],
       ],
     },
     {
       route: 'autoschluessel/schluesselbart-fraesen',
       headline: 'Schlüsselbart fräsen',
-      subline: 'Mechanische Fertigung nach Vorlage oder geeigneten Fahrzeugdaten.',
+      subline: 'Wir fräsen den Bart Ihres Autoschlüssels nach Vorlage oder nach Fahrzeugdaten.',
       intro:
-        'Der Bart ist der mechanische Teil des Schlüssels. Wir fräsen ihn nach einem vorhandenen '
-        + 'Schlüssel oder anhand geeigneter Fahrzeugdaten. Die Elektronik ist davon unabhängig.',
-      title: 'Schlüsselbart fräsen nach Vorlage oder Fahrzeugdaten',
+        'Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Als Vorlage '
+        + 'dient ein vorhandener Schlüssel oder geeignete Fahrzeugdaten. Die Elektronik ist davon '
+        + 'unabhängig.',
+      title: 'Schlüsselbart fräsen in Wetzlar',
       description:
-        'Schlüsselbart für Autoschlüssel fräsen lassen — nach Original oder geeigneten '
-        + 'Fahrzeugdaten.',
+        'Wir fräsen den Bart Ihres Autoschlüssels nach Vorlage oder nach Fahrzeugdaten. Der Bart '
+        + 'ist der metallene Teil mit den Einschnitten, der ins Schloss passt.',
       links: [
         ['/schluessel-nach-vorlage', 'Nach Vorlage anfragen'],
         ['/autoschluessel/kopieren', 'Was eine Kopie leistet'],
@@ -156,48 +157,50 @@ export function pages(): PageContent[] {
     {
       route: 'autoschluessel/fahrzeugoeffnung',
       headline: 'Fahrzeugöffnung',
-      subline: 'Wenn der Schlüssel im Fahrzeug liegt.',
+      subline: 'Wir öffnen Ihr Fahrzeug, wenn Sie ausgesperrt sind.',
       intro:
-        'Wir öffnen Fahrzeuge zerstörungsfrei. Vor Ort weisen Sie bitte nach, dass Sie über das '
-        + 'Fahrzeug verfügen dürfen. Die Öffnung ist eine eigene Leistung und ersetzt keinen '
+        'Wir arbeiten zerstörungsfrei. Vor Ort weisen Sie bitte nach, dass Sie über das Fahrzeug '
+        + 'verfügen dürfen. Die Öffnung ist eine eigene Leistung und ersetzt keinen '
         + 'Ersatzschlüssel.',
-      title: 'Fahrzeugöffnung — zerstörungsfrei',
+      title: 'Zerstörungsfreie Fahrzeugöffnung',
       description:
-        'Zerstörungsfreie Fahrzeugöffnung als eigene Serviceleistung. Nachweis der '
-        + 'Verfügungsberechtigung erforderlich.',
+        'Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Vor Ort weisen Sie '
+        + 'bitte nach, dass Sie über das Fahrzeug verfügen dürfen.',
       links: [
-        ['/service-und-termin/anfrage?thema=fahrzeugoeffnung', 'Fahrzeugöffnung anfragen'],
+        ['/autoschluessel/anfrage?leistung=fahrzeugoeffnung', 'Termin anfragen'],
         ['/autoschluessel/nachmachen', 'Ersatzschlüssel anfertigen'],
       ],
     },
     {
       route: 'schluessel-nach-vorlage',
       headline: 'Schlüssel nach Vorlage',
-      subline: 'Sie haben den Schlüssel — wir prüfen, ob wir ihn nachfertigen können.',
+      subline:
+        'Sie haben einen Schlüssel und brauchen einen weiteren. Anhand Ihrer Fotos prüfen wir, '
+        + 'ob wir ihn nachfertigen können.',
       intro:
         'Sie fotografieren Ihren Schlüssel aus drei Richtungen und schicken uns die Bilder. Wir '
         + 'sagen Ihnen, ob eine Anfertigung möglich ist und was sie kostet. Einsenden müssen Sie '
         + 'Ihren Schlüssel zunächst nicht.',
-      title: 'Schlüssel nach Vorlage nachmachen lassen',
+      title: 'Schlüssel nach Vorlage nachmachen',
       description:
-        'Schlüssel nach Vorlage: drei Fotos hochladen, Machbarkeit und Preis erhalten. '
-        + 'Einsendung des Originals nur, wenn es nötig ist.',
+        'Sie schicken uns drei Fotos Ihres Schlüssels. Wir sagen Ihnen, ob eine Anfertigung '
+        + 'möglich ist und was sie kostet. Einsenden müssen Sie ihn zunächst nicht.',
       links: [
-        ['/schluessel-nach-code', 'Code vorhanden? Direkt bestellen'],
+        ['/schluessel-nach-code', 'Code vorhanden? Schlüssel nach Code'],
         ['/autoschluessel/kopieren', 'Mechanische Autoschlüssel'],
       ],
     },
     {
       route: 'schluessel-nach-code',
       headline: 'Schlüssel nach Code',
-      subline: 'Code eingeben, bestellen, fertig. Ohne Einsendung des Originals.',
+      subline: 'Code eingeben, Stückzahl wählen, bestellen. Ihr Originalschlüssel bleibt bei Ihnen.',
       intro:
-        'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Mit diesem Code '
-        + 'fertigen wir den passenden Schlüssel an — Sie behalten Ihren Originalschlüssel.',
+        'Viele Schlösser tragen einen aufgedruckten oder eingeprägten Code. Nach diesem Code '
+        + 'fertigen wir den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
       title: 'Schlüssel nach Code bestellen',
       description:
-        'Nachschlüssel nach Code für Möbel, Briefkasten, Spind, Technikschrank und mehr. '
-        + 'Ohne Einsendung des Originalschlüssels.',
+        'Code eingeben, Stückzahl wählen, bestellen: Nach dem Code auf Ihrem Schloss fertigen wir '
+        + 'den passenden Schlüssel. Ihr Originalschlüssel bleibt bei Ihnen.',
       links: [
         ['/schluessel-nach-vorlage', 'Kein Code? Schlüssel nach Vorlage'],
         ['/gleichschliessende-zylinder', 'Mehrere Türen mit einem Schlüssel'],
@@ -205,15 +208,16 @@ export function pages(): PageContent[] {
     },
     {
       route: 'gleichschliessende-zylinder',
-      headline: 'Gleichschließende Zylinder',
-      subline: 'Mehrere Türen, ein Schlüssel. Direkt konfigurierbar.',
+      headline: 'Gleichschließende Zylinder (Sperrschließung)',
+      subline:
+        'Ein Schlüssel für mehrere Türen. Sie stellen die Zylinder selbst zusammen und bestellen direkt.',
       intro:
-        'Sie stellen sich Ihre Zylinder mit den passenden Maßen zusammen. Alle erhalten dieselbe '
-        + 'Schließung und werden mit derselben Anzahl gemeinsamer Schlüssel geliefert.',
-      title: 'Gleichschließende Zylinder konfigurieren und bestellen',
+        'Sie wählen für jede Tür den passenden Zylinder und seine Maße. Alle Zylinder bekommen '
+        + 'dieselbe Schließung. Jeder gemeinsame Schlüssel sperrt dann jede dieser Türen.',
+      title: 'Gleichschließende Zylinder bestellen',
       description:
-        'Gleichschließende Zylinder online zusammenstellen: Bauform, Maße, Funktion, Stückzahl '
-        + 'und Anzahl gemeinsamer Schlüssel.',
+        'Ein Schlüssel für mehrere Türen: Sie wählen für jede Tür den passenden Zylinder und '
+        + 'seine Maße. Alle Zylinder bekommen dieselbe Schließung.',
       links: [
         ['/schliessanlagen', 'Größere Anlage? Zur Projektplanung'],
         ['/tuer-und-schliesstechnik', 'Tür- und Schließtechnik'],
@@ -222,14 +226,16 @@ export function pages(): PageContent[] {
     {
       route: 'schliessanlagen',
       headline: 'Mechanische Schließanlagen',
-      subline: 'Von der Gleichschließung bis zur Generalhauptschlüsselanlage.',
+      subline:
+        'Wir planen Ihre Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+        + 'Generalhauptschlüsselanlage.',
       intro:
-        'Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Systeme in '
-        + 'einfacher Sprache und planen Ihre Anlage so, dass sie später erweitert werden kann.',
-      title: 'Schließanlagen planen — Z, HS und GHS',
+        'Eine Schließanlage regelt, wer welche Tür öffnen darf. Wir erklären die Arten in '
+        + 'einfacher Sprache. Ihre Anlage planen wir so, dass sie später erweitert werden kann.',
+      title: 'Mechanische Schließanlagen planen',
       description:
-        'Mechanische Schließanlagen für Privat, Unternehmen und Hausverwaltungen. '
-        + 'Gleichschließung, Zentralschloss, Hauptschlüssel und Generalhauptschlüssel.',
+        'Wir planen Ihre mechanische Schließanlage mit Ihnen, von der Gleichschließung bis zur '
+        + 'Generalhauptschlüsselanlage. Die Anlage bleibt später erweiterbar.',
       links: [
         ['/schliessanlagen/konfigurator', 'Projekt erfassen'],
         ['/elektronische-zutrittsloesungen', 'Elektronische Zutrittslösungen'],
@@ -238,14 +244,17 @@ export function pages(): PageContent[] {
     {
       route: 'elektronische-zutrittsloesungen',
       headline: 'Elektronische Zutrittslösungen',
-      subline: 'Karte, Transponder, PIN, App und digitale Zylinder.',
+      subline:
+        'Zutritt mit Karte, Transponder, PIN, App oder digitalem Zylinder. Wir planen die Lösung '
+        + 'für Ihr Objekt und richten sie ein.',
       intro:
-        'Elektronische Zutrittslösungen ersetzen den mechanischen Schlüssel oder ergänzen ihn. '
-        + 'Verlorene Medien sperren Sie selbst — ohne die Zylinder zu tauschen.',
-      title: 'Elektronische Zutrittslösungen — RFID, PIN, App',
+        'Eine elektronische Zutrittslösung ersetzt den mechanischen Schlüssel oder ergänzt ihn. '
+        + 'Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Die '
+        + 'Zylinder müssen Sie dafür nicht tauschen.',
+      title: 'Elektronische Zutrittslösungen',
       description:
-        'Elektronische Zutrittskontrolle mit Karte, Transponder, PIN, Smartphone und digitalen '
-        + 'Zylindern. Benutzerverwaltung und zeitliche Berechtigungen.',
+        'Zutritt mit Karte, Transponder, PIN, App oder digitalem Zylinder. Geht ein Medium '
+        + 'verloren, sperren Sie es selbst. Wir planen die Lösung für Ihr Objekt.',
       links: [
         ['/elektronische-zutrittsloesungen/konfigurator', 'Bedarf erfassen'],
         ['/schliessanlagen', 'Mechanische Schließanlagen'],
@@ -258,10 +267,10 @@ export function pages(): PageContent[] {
       intro:
         'Alles rund um die Tür selbst: Zylinder, Einsteckschlösser, Mehrfachverriegelungen, '
         + 'Beschläge, Türschließer und die Technik, die dafür sorgt, dass eine Tür sauber schließt.',
-      title: 'Tür- und Schließtechnik — Zylinder, Schlösser, Beschläge',
+      title: 'Tür- und Schließtechnik',
       description:
-        'Profilzylinder, Einsteckschlösser, Mehrfachverriegelungen, Schutzbeschläge, '
-        + 'Türzusatzschlösser und Türschließer — Beratung, Montage und Reparatur.',
+        'Zylinder, Einsteckschlösser, Mehrfachverriegelungen, Beschläge und Türschließer: Wir '
+        + 'kümmern uns um die Technik, die dafür sorgt, dass Ihre Tür sauber schließt.',
       links: [
         ['/gleichschliessende-zylinder', 'Gleichschließende Zylinder'],
         ['/sicherheitstechnik', 'Sicherheitstechnik'],
@@ -274,10 +283,10 @@ export function pages(): PageContent[] {
       intro:
         'Sicherheit entsteht aus dem Zusammenspiel: Mechanik hält auf, Meldetechnik erkennt, '
         + 'Alarmierung informiert. Wir planen die Bereiche gemeinsam statt einzeln.',
-      title: 'Sicherheitstechnik — Kamera, Alarm, Einbruchschutz',
+      title: 'Sicherheitstechnik gegen Einbruch',
       description:
-        'Videoüberwachung, Alarmanlagen, Glasbruch- und Bewegungsmelder, Tür- und '
-        + 'Fenstersicherung sowie kombinierte Einbruchschutzkonzepte.',
+        'Einbruchschutz, Überwachung und Alarmierung: Mechanik hält auf, Meldetechnik erkennt, '
+        + 'Alarmierung informiert. Wir planen die Bereiche gemeinsam statt einzeln.',
       links: [
         ['/sicherheitstechnik/sicherheitscheck', 'Sicherheitscheck starten'],
         ['/tuer-und-schliesstechnik', 'Mechanischer Grundschutz'],
@@ -286,32 +295,34 @@ export function pages(): PageContent[] {
     {
       route: 'autoschluessel/marken',
       headline: 'Fahrzeugmarken und Modelle',
-      subline: 'Was bei Ihrem Fahrzeug technisch möglich ist.',
+      subline: 'Sehen Sie nach, welche Schlüsselarten es für Ihr Fahrzeug gibt und ob es zum Anlernen zu uns muss.',
       intro:
-        'Welche Schlüsselart Ihr Fahrzeug hat und ob es zum Anlernen vor Ort sein muss, hängt '
-        + 'von Marke, Modell und Baujahr ab. Hier finden Sie, was wir zu den gängigen Fahrzeugen '
-        + 'hinterlegt haben.',
-      title: 'Autoschlüssel nach Fahrzeugmarke und Modell',
+        'Welche Schlüsselart Ihr Fahrzeug hat, hängt von Marke, Modell und Baujahr ab. Davon hängt '
+        + 'auch ab, ob Ihr Fahrzeug zum Anlernen bei uns sein muss. Beim Anlernen tragen wir den neuen '
+        + 'Schlüssel im Fahrzeug ein. Hier sehen Sie, was wir zu gängigen Fahrzeugen hinterlegt haben.',
+      title: 'Autoschlüssel je Marke und Modell',
       description:
-        'Übersicht der Fahrzeugmarken und Modelle: mögliche Schlüsselarten, Baujahre und ob das '
-        + 'Fahrzeug zum Anlernen vor Ort sein muss.',
+        'Welche Schlüsselart hat Ihr Fahrzeug, und muss es zum Anlernen vor Ort sein? Das hängt '
+        + 'von Marke, Modell und Baujahr ab. Hier finden Sie die gängigen Fahrzeuge.',
       links: [
-        ['/autoschluessel/anfrage', 'Anfrage für Ihr Fahrzeug starten'],
+        ['/autoschluessel/anfrage', 'Termin anfragen'],
         ['/autoschluessel', 'Alle Autoschlüssel-Leistungen'],
       ],
     },
     {
       route: 'autoschluessel/anfrage',
-      headline: 'Autoschlüssel-Anfrage mit Termin und Anzahlung',
-      subline: 'Fahrzeug angeben, Fotos hochladen, Preis sehen, Termin buchen.',
+      headline: 'Autoschlüssel anfragen',
+      // Erst kostenlos anfragen, später verbindlich buchen (B28-AUTO-01).
+      subline: 'Fahrzeug angeben, Fotos hochladen, kostenlos anfragen. Termin erst nach der Prüfung.',
       intro:
-        'Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Am '
-        + 'Ende sehen Sie den Preis oder den Preisrahmen, leisten eine Anzahlung und buchen einen '
-        + 'festen Termin. Ihre Eingaben werden im Browser zwischengespeichert.',
-      title: 'Autoschlüssel-Anfrage mit Termin und Anzahlung',
+        'Sie geben Schritt für Schritt an, welches Fahrzeug und welchen Schlüssel Sie haben. Die '
+        + 'Anfrage ist kostenlos und unverbindlich. Nach der Prüfung schicken wir Ihnen den verbindlichen '
+        + 'Preis und einen Link, über den Sie Ihren Termin mit Anzahlung buchen. Ihre Eingaben werden im '
+        + 'Browser zwischengespeichert.',
+      title: 'Autoschlüssel kostenlos anfragen',
       description:
-        'Geführte Autoschlüssel-Anfrage: Fahrzeugdaten, Schlüsselfotos, Fahrzeugschein, '
-        + 'Preisangabe, Anzahlung und feste Terminbuchung.',
+        'Sie geben Fahrzeug und Schlüssel an und laden Fotos hoch. Die Anfrage ist kostenlos und '
+        + 'unverbindlich. Nach der Prüfung buchen Sie Ihren Termin mit Anzahlung.',
       links: [
         ['/autoschluessel', 'Alle Autoschlüssel-Leistungen'],
         ['/service-und-termin/terminstatus', 'Terminstatus abrufen'],
@@ -319,19 +330,19 @@ export function pages(): PageContent[] {
     },
     {
       route: 'schluessel-nach-vorlage/anfrage',
-      headline: 'Anfrage: Schlüssel nach Vorlage',
-      subline: 'Drei Fotos genügen für die Prüfung.',
+      headline: 'Schlüssel nach Vorlage anfragen',
+      subline: 'Für die Prüfung genügen drei Fotos. Ihren Schlüssel behalten Sie zunächst.',
       intro:
         'Fotografieren Sie Ihren Schlüssel aus drei Richtungen und ergänzen Sie, was Sie über ihn '
-        + 'wissen. Wir melden uns mit Machbarkeit und Preis. Einsenden müssen Sie Ihren Schlüssel '
-        + 'zunächst nicht.',
+        + 'wissen. Wir sagen Ihnen dann, ob wir ihn nachfertigen können und was es kostet. '
+        + 'Einsenden müssen Sie Ihren Schlüssel zunächst nicht.',
       title: 'Schlüssel nach Vorlage anfragen',
       description:
-        'Anfrage für einen Schlüssel nach Vorlage: drei Fotos, Nummern und Beschriftungen, '
-        + 'Stückzahl und Kontaktdaten.',
+        'Für die Prüfung genügen drei Fotos Ihres Schlüssels und Ihre Angaben dazu. Wir sagen '
+        + 'Ihnen, ob wir ihn nachfertigen können. Den Schlüssel behalten Sie zunächst.',
       links: [
         ['/schluessel-nach-vorlage', 'So funktioniert es'],
-        ['/schluessel-nach-code', 'Code vorhanden? Direkt bestellen'],
+        ['/schluessel-nach-code', 'Code vorhanden? Schlüssel nach Code'],
       ],
     },
     {
@@ -341,10 +352,10 @@ export function pages(): PageContent[] {
       intro:
         'Legen Sie für jede Tür eine Position an. Am Ende sehen Sie die vollständige '
         + 'Preisaufstellung und legen die Zusammenstellung in den Warenkorb.',
-      title: 'Gleichschließende Zylinder konfigurieren',
+      title: 'Gleichschließung zusammenstellen',
       description:
-        'Zylinder zusammenstellen: Bauform, Maß A und Maß B, Funktion, Stückzahl, Anzahl '
-        + 'gemeinsamer Schlüssel und Zusatzoptionen.',
+        'Legen Sie für jede Tür eine Position an: Bauform, Maße, Funktion und Anzahl gemeinsamer '
+        + 'Schlüssel. Am Ende legen Sie die Zusammenstellung in den Warenkorb.',
       links: [
         ['/gleichschliessende-zylinder', 'Was ist eine Gleichschließung?'],
         ['/ratgeber/zylinder-richtig-ausmessen', 'Zylinder richtig messen'],
@@ -358,10 +369,10 @@ export function pages(): PageContent[] {
         'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen. Am Ende sehen Sie eine '
         + 'Zusammenfassung, die wir als Projektbericht übernehmen. Ihre Eingaben werden im '
         + 'Browser zwischengespeichert.',
-      title: 'Schließanlage planen — Projektkonfigurator',
+      title: 'Schließanlage: Projekt erfassen',
       description:
-        'Projektkonfigurator für mechanische Schließanlagen: Kundentyp, Objekt, Nutzer, '
-        + 'bestehende Anlage, Türen, Berechtigungen, Schlüssel, Unterlagen und Service.',
+        'Sie beschreiben Ihr Objekt, Ihre Nutzer und Ihre Türen in zehn Frageblöcken. Am Ende '
+        + 'sehen Sie eine Zusammenfassung, die wir als Projektbericht übernehmen.',
       links: [
         ['/schliessanlagen', 'Systeme im Vergleich'],
         ['/ratgeber/welche-schliessanlage-passt', 'Welche Anlage passt?'],
@@ -370,14 +381,14 @@ export function pages(): PageContent[] {
     {
       route: 'elektronische-zutrittsloesungen/konfigurator',
       headline: 'Elektronische Zutrittslösung: Bedarf erfassen',
-      subline: 'Acht Fragen zu Objekt, Umfang, Medien und Berechtigungen.',
+      subline: 'Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen.',
       intro:
         'Wir klären, wie viele Türen und Nutzer es gibt, womit geöffnet werden soll und wie die '
         + 'Berechtigungen aussehen. Daraus entsteht ein passender Vorschlag.',
-      title: 'Elektronische Zutrittslösung konfigurieren',
+      title: 'Zutrittslösung: Bedarf erfassen',
       description:
-        'Bedarf für eine elektronische Zutrittslösung erfassen: Objekt, Türen, Nutzer, '
-        + 'Identmedium, Verwaltung, Berechtigungen, Standorte und Service.',
+        'Neun Fragen zu Objekt, Umfang, Medien und Berechtigungen: Wir klären, wie viele Türen '
+        + 'und Nutzer es gibt und womit geöffnet werden soll.',
       links: [
         ['/elektronische-zutrittsloesungen', 'Überblick über die Lösungen'],
         ['/ratgeber/mechanisch-oder-elektronisch', 'Mechanisch oder elektronisch?'],
@@ -392,8 +403,8 @@ export function pages(): PageContent[] {
         + 'vorhandene Technik. Daraus entsteht ein Vorschlag, der zu Ihrer Situation passt.',
       title: 'Sicherheitscheck für Ihr Objekt',
       description:
-        'Geführter Sicherheitscheck: Objektart, Zugänge, erreichbare Fenster, vorhandene Technik, '
-        + 'Schwerpunkte und Vor-Ort-Termin.',
+        'Bestandsaufnahme Ihres Objekts in wenigen Schritten: Zugänge, erreichbare Fenster, '
+        + 'Nebengebäude und vorhandene Technik. Daraus entsteht ein passender Vorschlag.',
       links: [
         ['/sicherheitstechnik', 'Alle Bereiche der Sicherheitstechnik'],
         ['/ratgeber/einbruchschutz-wo-anfangen', 'Wo sinnvoll anfangen?'],
@@ -402,16 +413,18 @@ export function pages(): PageContent[] {
     {
       route: 'service-und-termin',
       headline: 'Service und Termin',
-      subline: 'Anfrage stellen, Terminstatus prüfen, Kontakt aufnehmen.',
+      subline:
+        'Hier stellen Sie eine Anfrage, sehen den Stand Ihres Auftrags oder nehmen Kontakt mit '
+        + 'uns auf.',
       intro:
-        'Hier finden Sie alles, was nicht in einen der Fachbereiche gehört: die allgemeine '
-        + 'Anfrage, den Stand Ihres Vorgangs, unsere Erreichbarkeit und unsere Vor-Ort-Leistungen.',
+        'Wählen Sie den Weg, der zu Ihrem Anliegen passt. Gehört es in keinen der Fachbereiche, '
+        + 'stellen Sie eine allgemeine Anfrage.',
       title: 'Service und Termin',
       description:
-        'Allgemeine Anfrage stellen, Terminstatus abrufen, Kontakt aufnehmen und '
-        + 'Vor-Ort-Leistungen ansehen.',
+        'Hier stellen Sie eine allgemeine Anfrage, sehen den Stand Ihres Auftrags oder nehmen '
+        + 'Kontakt mit uns auf. Wählen Sie den Weg, der zu Ihrem Anliegen passt.',
       links: [
-        ['/service-und-termin/anfrage', 'Allgemeine Anfrage'],
+        ['/service-und-termin/anfrage', 'Anfrage zu einer Leistung'],
         ['/service-und-termin/terminstatus', 'Terminstatus prüfen'],
       ],
     },
@@ -419,22 +432,87 @@ export function pages(): PageContent[] {
       route: 'partner-werden',
       headline: 'Partner werden',
       subline:
-        'Wir vermitteln Kundenanfragen aus ganz Deutschland an geprüfte, unabhängige Fachbetriebe vor Ort — '
-        + 'vor allem für Autoschlüssel.',
+        'Wir geben geprüfte Anfragen zu Autoschlüsseln und Fahrzeugschlüsseln an Fachbetriebe vor Ort weiter.',
       intro:
         'Bei uns gehen auch Anfragen aus Regionen ein, in denen wir selbst nicht tätig sind. Diese Aufträge '
-        + 'vermitteln wir an zuverlässige Fachbetriebe vor Ort. Sie bewerben sich mit wenigen Angaben; wir prüfen '
+        + 'vermitteln wir an zuverlässige Fachbetriebe vor Ort. Sie bewerben sich online mit Angaben zu Betrieb, Leistungen und Ausstattung; wir prüfen '
         + 'Ihre Bewerbung und melden uns bei Ihnen.',
-      title: 'Partner werden – Auftragsvermittlung für Fachbetriebe',
+      title: 'Autoschlüssel-Partner werden',
       description:
-        'Für Schlüsseldienste und Fachbetriebe: Als Partner von SCHLÜSSELMACHER24 übernehmen Sie geprüfte '
-        + 'Kundenanfragen aus Ihrer Region und rechnen direkt mit dem Kunden ab.',
+        'Wir geben geprüfte Anfragen zu Autoschlüsseln und Fahrzeugschlüsseln an Fachbetriebe vor '
+        + 'Ort weiter. Bewerben Sie sich online als Partner.',
       links: [
+        ['/partner-werden/netzwerk-deutschland', 'Das Partnernetz für Fahrzeugschlüssel'],
         ['/autoschluessel', 'Autoschlüssel'],
         ['/service-und-termin/kontakt', 'Kontakt'],
       ],
     },
+    // Partnerseiten (FA-22-36, FA-PLATTFORM-02B): Überschrift, Kurztext (subline), Einleitung (intro) und
+    // Suchtexte wortgleich mit dem Rückfall in src/lib/partner/gewinnung.ts (Zahlweg Modell A) und mit
+    // content/seo.json. Gegliederte Inhalte bleiben im Code. Keine eigenen Verweise: Die Seiten verlinken
+    // sich gegenseitig über gewinnung.ts.
+    {
+      route: 'partner-werden/auftraege-erhalten',
+      headline: 'So erhalten Sie Autoschlüssel-Aufträge',
+      subline: 'Von der geprüften Anfrage bis zur Abrechnung: der Weg eines Auftrags.',
+      intro:
+        'Kundinnen und Kunden kommen über SCHLÜSSELMACHER24. Wir prüfen jede Anfrage und geben passende '
+        + 'Aufträge an Partnerbetriebe in der Region weiter.',
+      title: 'Autoschlüssel-Aufträge erhalten',
+      description:
+        'So kommen Autoschlüssel-Aufträge zu Ihrem Betrieb: geprüfte Anfrage, Zuordnung nach Region und '
+        + 'Leistung, Annahme, Einsatz und Abrechnung mit dem Kunden.',
+      links: [],
+    },
+    {
+      route: 'partner-werden/netzwerk-deutschland',
+      headline: 'Ein Netzwerk für Fahrzeugschlüssel in ganz Deutschland',
+      subline: 'Leistungen, Qualitätsstandard und die Länder, in denen wir Partner suchen.',
+      intro:
+        'Das Netzwerk verbindet Kundenanfragen mit geprüften Fachbetrieben vor Ort. Es betrifft ausschließlich '
+        + 'Autoschlüssel und Fahrzeugschlüssel.',
+      title: 'Netzwerk für Fahrzeugschlüssel',
+      description:
+        'Das Partnernetz von SCHLÜSSELMACHER24 für Autoschlüssel und Fahrzeugschlüssel: Leistungen, '
+        + 'Qualitätsstandard und die Bundesländer, in denen wir Partner suchen.',
+      links: [],
+    },
+    {
+      route: 'partner-werden/kfz-betriebe',
+      headline: 'Kfz-Schlüssel-Partner werden: für Werkstätten und Autohäuser',
+      subline: 'Für Werkstätten und Autohäuser, die Schlüsselarbeiten anbieten oder ausbauen.',
+      intro:
+        'Sie bieten Schlüsselarbeiten schon an oder wollen sie ausbauen? Als Partner erhalten Sie geprüfte '
+        + 'Anfragen zu Autoschlüsseln aus Ihrer Region.',
+      title: 'Kfz-Schlüssel-Partner für Werkstätten',
+      description:
+        'Für Kfz-Werkstätten und Autohäuser mit Schlüsselarbeiten: welche Ausstattung zählt, welche Fälle Sie '
+        + 'lösen und wie Anfragen aus Ihrer Region kommen.',
+      links: [],
+    },
+    {
+      route: 'partner-werden/kooperation',
+      headline: 'Kooperation: Autoschlüssel-Fälle weitergeben',
+      subline: 'Für Betriebe, die selbst keine Schlüssel fertigen und Fälle weitergeben wollen.',
+      intro:
+        'Sie fertigen selbst keine Schlüssel, haben aber Kunden oder Fahrzeuge mit Schlüsselproblemen? Dann '
+        + 'passt eine Kooperation besser als eine Partnerschaft.',
+      title: 'Kooperation für Autoschlüssel-Fälle',
+      description:
+        'Für Autohäuser, Fuhrparks, Pannenhilfe und Verwaltungen mit Fahrzeugen: Autoschlüssel-Fälle an '
+        + 'SCHLÜSSELMACHER24 weitergeben, ohne selbst zu fertigen.',
+      links: [],
+    },
   ];
+
+  // Seiten der gemeinsamen Fahrzeugschlüssel-Anfrage (FA-KERN-02B): Kopftexte aus den Klassendaten,
+  // gleichlautend in content/seo.json. Verweise führen in die Anfrage und auf die Einstiegsseite.
+  const klassenSeiten = Object.values(KLASSEN_SEITEN).flatMap(({ einstieg, anfrage }) =>
+    [einstieg, anfrage].filter((kopf): kopf is SeitenKopf => kopf !== null),
+  );
+  for (const kopf of klassenSeiten) {
+    raw.push({ ...kopf, links: [['/autoschluessel', 'Autoschlüssel']] });
+  }
 
   return raw.map((entry) => ({
     route: entry.route,
@@ -467,134 +545,194 @@ export function guides(): Guide[] {
     topic: Guide['topic'];
     body: Array<[string, string]>;
     next: [string, string];
+    /** Suchergebnis-Texte und Verweise, wortgleich mit content/guides.json (FA-SEO-01B). */
+    seo: { title: string; description: string; links: Array<[string, string]> };
   }> = [
     {
       slug: 'autoschluessel-verloren-was-tun',
-      title: 'Autoschlüssel verloren — was jetzt zu tun ist',
+      title: 'Autoschlüssel verloren: Was jetzt zu tun ist',
       excerpt:
-        'Die richtige Reihenfolge spart Zeit und Geld: erst sichern, dann prüfen, dann bestellen.',
+        'Suchen Sie zuerst gründlich nach dem Schlüssel. Hilft das nicht, gehen Sie Schritt für '
+        + 'Schritt vor. Erst prüfen, dann sichern, dann anfragen.',
       topic: 'autoschluessel',
       body: [
         [
-          'Zuerst: Ruhe bewahren und nachsehen',
-          'Prüfen Sie zuerst die üblichen Stellen und fragen Sie an den Orten nach, an denen Sie '
-            + 'zuletzt waren. Ein wiedergefundener Schlüssel ist immer die günstigste Lösung.',
+          'Zuerst gründlich suchen',
+          'Sehen Sie an den üblichen Stellen nach. Fragen Sie dort nach, wo Sie zuletzt waren. Ein '
+            + 'wiedergefundener Schlüssel ist immer die günstigste Lösung.',
         ],
         [
-          'Prüfen: Ist noch ein Schlüssel vorhanden?',
-          'Wenn noch ein funktionierender Schlüssel da ist, ist der Aufwand für einen Ersatz '
-            + 'deutlich geringer. Ist kein Schlüssel mehr vorhanden, ist mehr Vorarbeit nötig — '
-            + 'und wir brauchen Ihre Fahrzeugpapiere.',
+          'Prüfen, ob noch ein Schlüssel da ist',
+          'Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich '
+            + 'geringer. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit. Dann brauchen wir auch '
+            + 'Ihre Fahrzeugpapiere.',
         ],
         [
-          'Sicherheitsfrage: Sollte etwas gesperrt werden?',
-          'Wenn der Schlüssel zusammen mit Unterlagen verloren ging, aus denen sich Ihre Adresse '
-            + 'ergibt, sprechen Sie mit uns über das weitere Vorgehen. In manchen Fällen ist es '
-            + 'sinnvoll, den verlorenen Schlüssel aus dem Fahrzeug zu entfernen.',
+          'Klären, ob etwas gesperrt werden sollte',
+          'Vielleicht lagen beim Schlüssel Unterlagen, aus denen sich Ihre Adresse ergibt. Dann '
+            + 'sprechen Sie mit uns über das weitere Vorgehen. In manchen Fällen ist es sinnvoll, den '
+            + 'verlorenen Schlüssel aus dem Fahrzeug zu entfernen.',
         ],
         [
           'Was wir von Ihnen brauchen',
-          'Fahrzeugmarke, Modell und Baujahr, Fotos eines vorhandenen Schlüssels, falls es einen '
-            + 'gibt, und den Fahrzeugschein. Damit können wir Machbarkeit und Preis einordnen.',
+          'Wir brauchen Marke, Modell und Baujahr des Fahrzeugs. Als Nachweis, dass Sie den '
+            + 'Schlüssel bekommen dürfen, zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht '
+            + 'das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. '
+            + 'Gibt es noch einen Schlüssel, schicken Sie uns Fotos davon. Damit können wir Machbarkeit '
+            + 'und Preis einordnen.',
         ],
       ],
       next: ['/autoschluessel/anfrage?vorhanden=0', 'Anfrage für Ersatzschlüssel starten'],
+      seo: {
+        title: 'Autoschlüssel verloren: Was tun?',
+        description:
+          'Suchen Sie zuerst gründlich. Hilft das nicht, gehen Sie in dieser Reihenfolge vor: erst '
+          + 'prüfen, dann sichern, dann einen Ersatzschlüssel anfragen.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/autoschluessel/anfrage?vorhanden=0', 'Anfrage für Ersatzschlüssel starten'],
+        ],
+      },
     },
     {
       slug: 'unterschied-kopie-und-programmierung',
-      title: 'Kopie oder Programmierung — wo ist der Unterschied?',
+      title: 'Kopie oder Programmierung: Wo ist der Unterschied?',
       excerpt:
-        'Ein gefräster Bart öffnet die Tür. Für den Motorstart braucht es meist mehr.',
+        'Eine reine Kopie kann Türen und Klappen öffnen. Soll der Schlüssel auch den Motor '
+        + 'starten, muss er meist zusätzlich programmiert werden.',
       topic: 'autoschluessel',
       body: [
         [
           'Der mechanische Teil',
-          'Der Bart ist der gefräste Teil des Schlüssels. Er passt in das Schloss und öffnet Tür '
-            + 'oder Lenkradschloss. Diesen Teil können wir nach Vorlage oder geeigneten '
-            + 'Fahrzeugdaten anfertigen.',
+          'Der Bart ist der gefräste Teil des Schlüssels. Er passt ins Schloss und öffnet Tür oder '
+            + 'Lenkradschloss. Diesen Teil fertigen wir nach Vorlage oder nach geeigneten '
+            + 'Fahrzeugdaten.',
         ],
         [
           'Der elektronische Teil',
-          'Im Schlüssel sitzt meist zusätzlich ein Transponder. Das Fahrzeug startet nur, wenn es '
-            + 'diesen Transponder kennt. Dieses Anlernen ist ein eigener Arbeitsschritt am Fahrzeug.',
+          'Im Schlüssel sitzt meist zusätzlich ein Transponder, also ein kleiner Chip. Das Fahrzeug '
+            + 'startet nur, wenn es diesen Chip kennt. Dieses Anlernen ist ein eigener Arbeitsschritt '
+            + 'am Fahrzeug.',
         ],
         [
           'Was das für Sie bedeutet',
-          'Eine reine Kopie kann ausreichen, wenn Sie nur eine Tür oder eine Klappe öffnen wollen. '
-            + 'Soll der Schlüssel das Fahrzeug starten, gehört die Programmierung dazu.',
+          'Wollen Sie nur eine Tür oder eine Klappe öffnen, kann eine reine Kopie reichen. Soll der '
+            + 'Schlüssel das Fahrzeug starten, gehört die Programmierung dazu.',
         ],
       ],
       next: ['/autoschluessel/programmieren', 'Programmierung und Anlernen'],
+      seo: {
+        title: 'Autoschlüssel: Kopie oder Anlernen?',
+        description:
+          'Eine reine Kopie öffnet Türen und Klappen. Soll der Schlüssel auch den Motor starten, '
+          + 'muss sein Chip meist zusätzlich am Fahrzeug angelernt werden.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/autoschluessel/programmieren', 'Programmierung und Anlernen'],
+        ],
+      },
     },
     {
       slug: 'zylinder-richtig-ausmessen',
       title: 'Zylinder richtig ausmessen',
-      excerpt: 'Maß A und Maß B — gemessen ab der Mitte der Stulpschraube.',
+      excerpt:
+        'Sie messen zwei Längen, Maß A nach außen und Maß B nach innen. Beide messen Sie ab der '
+        + 'Mitte der Stulpschraube in der schmalen Stirnseite der Tür.',
       topic: 'gleichschliessende-zylinder',
       body: [
         [
           'Der Bezugspunkt',
-          'Gemessen wird immer ab der Mitte der Stulpschraube — das ist die Schraube in der '
-            + 'schmalen Stirnseite der Tür. Von dort nach außen ist Maß A, nach innen Maß B.',
+          'Gemessen wird immer ab der Mitte der Stulpschraube. Das ist die Schraube in der schmalen '
+            + 'Stirnseite der Tür. Von dort nach außen ist Maß A, nach innen Maß B.',
         ],
         [
           'So gehen Sie vor',
-          'Öffnen Sie die Tür und messen Sie mit einem Lineal oder Zollstock von der Schraubenmitte '
-            + 'bis zum jeweiligen Ende des Zylinders. Runden Sie auf volle 5 Millimeter.',
+          'Öffnen Sie die Tür. Messen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum '
+            + 'Ende des Zylinders, einmal außen und einmal innen. Runden Sie auf die nächsten vollen 5 '
+            + 'Millimeter auf.',
         ],
         [
           'Typische Fehler',
-          'Ein zu kurzer Zylinder lässt sich nicht sicher betätigen. Ein zu langer steht über und '
-            + 'bietet unnötig Angriffsfläche. Ein Überstand von mehr als etwa 3 Millimetern sollte '
-            + 'durch einen passenden Schutzbeschlag abgedeckt sein.',
+          'Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Ein zu langer steht über und '
+            + 'bietet unnötig Angriffsfläche. Der Zylinder sollte höchstens 3 Millimeter über den '
+            + 'Beschlag außen vorstehen. Sonst braucht es einen Schutzbeschlag. Das ist ein verstärkter '
+            + 'Beschlag außen an der Tür.',
         ],
       ],
       next: ['/gleichschliessende-zylinder', 'Zylinder konfigurieren'],
+      seo: {
+        title: 'Zylinder richtig ausmessen',
+        description:
+          'Sie messen zwei Längen: Maß A nach außen und Maß B nach innen, beide ab der Mitte der '
+          + 'Stulpschraube. So gehen Sie vor, und diese Fehler vermeiden Sie.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/gleichschliessende-zylinder', 'Zylinder konfigurieren'],
+        ],
+      },
     },
     {
       slug: 'welche-schliessanlage-passt',
       title: 'Welche Schließanlage passt zu meinem Objekt?',
-      excerpt: 'Gleichschließung, Z, HS oder GHS — in einfacher Sprache erklärt.',
+      excerpt:
+        'Das hängt davon ab, wer welche Türen öffnen soll. Öffnet ein Schlüssel alle Türen, ist '
+        + 'das eine Gleichschließung. Brauchen Personen unterschiedliche Rechte, passt eine '
+        + 'Schließanlage.',
       topic: 'schliessanlagen',
       body: [
         [
           'Gleichschließung',
-          'Alle Zylinder werden mit demselben Schlüssel geöffnet. Passt für ein Einfamilienhaus '
-            + 'oder einen klar abgegrenzten Bereich.',
+          'Alle Zylinder öffnen mit demselben Schlüssel. Das passt für ein Einfamilienhaus oder '
+            + 'einen klar abgegrenzten Bereich.',
         ],
         [
           'Zentralschlossanlage (Z)',
-          'Jeder hat seinen eigenen Schlüssel für die eigene Tür. Zusätzlich öffnet jeder Schlüssel '
-            + 'eine gemeinsame Tür, meist den Hauseingang. Typisch für Mehrfamilienhäuser.',
+          'Jeder hat einen eigenen Schlüssel für die eigene Tür. Zusätzlich öffnet jeder dieser '
+            + 'Schlüssel die gemeinsamen Türen, meist den Hauseingang. Das ist typisch für '
+            + 'Mehrfamilienhäuser.',
         ],
         [
           'Hauptschlüsselanlage (HS)',
-          'Einzelschlüssel öffnen bestimmte Türen. Ein Hauptschlüssel öffnet alle oder eine größere '
-            + 'Gruppe davon. Typisch für Betriebe und Verwaltungen.',
+          'Jeder Einzelschlüssel öffnet nur die Türen, die ihm zugeordnet sind. Ein Hauptschlüssel '
+            + 'öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für '
+            + 'Betriebe und Verwaltungen.',
         ],
         [
           'Generalhauptschlüsselanlage (GHS)',
-          'Mehrere Ebenen: Abteilungs- oder Bereichsschlüssel, darüber Hauptschlüssel und ganz oben '
-            + 'ein Generalhauptschlüssel. Für größere Liegenschaften mit mehreren Gebäuden.',
+          'Diese Anlage hat mehrere Ebenen. Unten stehen Schlüssel für einzelne Abteilungen oder '
+            + 'Bereiche, darüber Hauptschlüssel. Ganz oben steht ein Generalhauptschlüssel. Das passt '
+            + 'für größere Grundstücke mit mehreren Gebäuden.',
         ],
         [
-          'Und die Erweiterbarkeit?',
-          'Planen Sie früh mit, ob später Türen, Nutzer oder Gebäude dazukommen. Eine Anlage, die '
-            + 'von Anfang an Reserve hat, lässt sich später ergänzen, ohne alles zu tauschen.',
+          'An später denken',
+          'Planen Sie früh, ob später Türen, Nutzer oder Gebäude dazukommen. Hat die Anlage von '
+            + 'Anfang an Reserve, lässt sie sich später ergänzen. Sie müssen dann nicht alles tauschen.',
         ],
       ],
       next: ['/schliessanlagen/konfigurator', 'Projekt erfassen'],
+      seo: {
+        title: 'Welche Schließanlage passt zu mir?',
+        description:
+          'Gleichschließung, Zentralschlossanlage, Hauptschlüsselanlage oder '
+          + 'Generalhauptschlüsselanlage: Es hängt davon ab, wer welche Türen öffnen soll.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/schliessanlagen/konfigurator', 'Projekt erfassen'],
+        ],
+      },
     },
     {
       slug: 'schluesselcode-finden',
       title: 'Wo finde ich den Schlüsselcode?',
-      excerpt: 'Auf dem Schloss, auf dem Schlüsselkopf oder in den Unterlagen.',
+      excerpt:
+        'Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Finden '
+        + 'Sie keinen, hilft der Weg über Schlüssel nach Vorlage.',
       topic: 'schluessel-nach-code',
       body: [
         [
           'Am Schloss selbst',
-          'Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Stirnseite '
-            + 'des Schlosses oder auf dem Schließzylinder — sichtbar, sobald die Tür offen ist.',
+          'Bei Möbel-, Spind- und Briefkastenschlössern steht der Code häufig auf der Vorderseite '
+            + 'des Schlosses oder rund um das Schlüsselloch. Sie sehen ihn, sobald die Tür offen ist.',
         ],
         [
           'Auf dem Schlüssel',
@@ -604,92 +742,145 @@ export function guides(): Guide[] {
         [
           'In den Unterlagen',
           'Bei Schließanlagen und geschützten Systemen steht die Nummer auf der Sicherungskarte '
-            + 'oder im Schließplan. Bewahren Sie diese Unterlagen getrennt von den Schlüsseln auf.',
+            + 'oder im Schließplan. Die Sicherungskarte ist zugleich Ihr Nachweis, dass Sie '
+            + 'Nachschlüssel bestellen dürfen. Bewahren Sie diese Unterlagen getrennt von den '
+            + 'Schlüsseln auf.',
         ],
         [
           'Wenn Sie keinen Code finden',
-          'Dann ist der Weg über Schlüssel nach Vorlage der richtige: drei Fotos, und wir prüfen, '
-            + 'ob eine Anfertigung möglich ist.',
+          'Dann nutzen Sie Schlüssel nach Vorlage. Sie schicken uns drei Fotos, und wir prüfen, ob '
+            + 'eine Anfertigung möglich ist.',
         ],
       ],
-      next: ['/schluessel-nach-code', 'Codelinien ansehen'],
+      next: ['/schluessel-nach-code', 'Schlüssel nach Code'],
+      seo: {
+        title: 'Wo finde ich den Schlüsselcode?',
+        description:
+          'Der Code steht auf dem Schloss, auf dem Schlüsselkopf oder in Ihren Unterlagen. Finden '
+          + 'Sie keinen, hilft der Weg über Schlüssel nach Vorlage mit drei Fotos.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/schluessel-nach-code', 'Schlüssel nach Code'],
+        ],
+      },
     },
     {
       slug: 'einbruchschutz-wo-anfangen',
-      title: 'Einbruchschutz — wo fängt man sinnvoll an?',
-      excerpt: 'Erst die erreichbaren Stellen, dann die Meldetechnik.',
+      title: 'Einbruchschutz: Wo fängt man sinnvoll an?',
+      excerpt:
+        'Fangen Sie bei Türen und Fenstern an, die man ohne Hilfsmittel erreicht. Dort hilft '
+        + 'zuerst gute Mechanik. Meldetechnik und Kamera ergänzen sie später.',
       topic: 'sicherheitstechnik',
       body: [
         [
           'Schauen Sie von außen auf Ihr Gebäude',
-          'Welche Türen und Fenster sind ohne Hilfsmittel erreichbar? Genau dort beginnt sinnvoller '
-            + 'Schutz — nicht bei der Kamera.',
+          'Prüfen Sie, welche Türen und Fenster man ohne Hilfsmittel erreicht. Genau dort beginnt '
+            + 'sinnvoller Schutz, nicht bei der Kamera.',
         ],
         [
           'Mechanik zuerst',
-          'Mechanik hält auf und kostet Zeit. Zusatzschlösser, Schutzbeschläge und geeignete '
-            + 'Zylinder wirken auch dann, wenn niemand zu Hause ist und kein Strom fließt.',
+          'Mechanik hält Einbrecher auf und kostet sie Zeit. Zusatzschlösser, Schutzbeschläge und '
+            + 'geeignete Zylinder wirken auch, wenn niemand zu Hause ist. Sie brauchen dafür keinen '
+            + 'Strom.',
         ],
         [
           'Dann Meldetechnik',
-          'Alarm- und Meldetechnik erkennt und informiert. Sie ersetzt keine Mechanik, sondern '
-            + 'ergänzt sie.',
+          'Alarm- und Meldetechnik erkennt einen Einbruch und gibt Bescheid. Sie ersetzt keine '
+            + 'Mechanik, sondern ergänzt sie.',
         ],
         [
-          'Kamera zuletzt — und rechtlich sauber',
+          'Kamera zuletzt und rechtlich sauber',
           'Kameras helfen bei der Aufklärung. Achten Sie darauf, dass Sie nur Ihren eigenen Bereich '
             + 'erfassen. Öffentliche Flächen und Nachbargrundstücke dürfen nicht gefilmt werden.',
         ],
       ],
       next: ['/sicherheitstechnik/sicherheitscheck', 'Sicherheitscheck starten'],
+      seo: {
+        title: 'Einbruchschutz: Wo fange ich an?',
+        description:
+          'Fangen Sie bei Türen und Fenstern an, die man ohne Hilfsmittel erreicht. Dort hilft '
+          + 'zuerst gute Mechanik. Meldetechnik und Kamera ergänzen sie später.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/sicherheitstechnik/sicherheitscheck', 'Sicherheitscheck starten'],
+        ],
+      },
     },
     {
       slug: 'schluessel-verloren-wohnung',
-      title: 'Wohnungsschlüssel verloren — Schloss tauschen oder nicht?',
-      excerpt: 'Es kommt darauf an, ob der Schlüssel Ihrer Wohnung zugeordnet werden kann.',
+      title: 'Wohnungsschlüssel verloren: Schloss tauschen oder nicht?',
+      excerpt:
+        'Das hängt davon ab, ob jemand den Schlüssel Ihrer Wohnung zuordnen kann. Hing eine '
+        + 'Adresse am Schlüsselbund, sollten Sie handeln. Oft genügt dann ein neuer Zylinder an der '
+        + 'betroffenen Tür.',
       topic: 'tuer-und-schliesstechnik',
       body: [
         [
           'Die entscheidende Frage',
-          'Kann jemand den gefundenen Schlüssel Ihrer Wohnung zuordnen? Wenn am Schlüsselbund eine '
-            + 'Adresse oder ein beschrifteter Anhänger hing, sollten Sie handeln.',
+          'Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Hing am '
+            + 'Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln.',
         ],
         [
           'Bei einer Schließanlage',
-          'Gehört der Schlüssel zu einer Anlage, betrifft der Verlust nicht nur Ihre Tür. '
-            + 'Informieren Sie in diesem Fall Vermieter oder Verwaltung.',
+          'Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. '
+            + 'Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid.',
         ],
         [
           'Die praktische Lösung',
-          'Oft genügt ein Zylindertausch an der betroffenen Tür. Wenn mehrere Türen betroffen sind, '
-            + 'ist eine gleichschließende Lösung häufig günstiger als einzelne Zylinder.',
+          'Oft genügt es, an der betroffenen Tür den Zylinder zu tauschen. Der Zylinder ist der '
+            + 'Teil des Schlosses, in den Sie den Schlüssel stecken. Sind mehrere Türen betroffen, sind '
+            + 'gleichschließende Zylinder häufig günstiger als einzelne. Gleichschließend heißt, ein '
+            + 'Schlüssel öffnet alle diese Türen.',
         ],
       ],
       next: ['/gleichschliessende-zylinder', 'Gleichschließende Zylinder'],
+      seo: {
+        title: 'Wohnungsschlüssel verloren',
+        description:
+          'Ob Sie das Schloss tauschen sollten, hängt davon ab, ob ein Finder den Schlüssel Ihrer '
+          + 'Wohnung zuordnen kann. Oft genügt ein neuer Zylinder an der Tür.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/gleichschliessende-zylinder', 'Gleichschließende Zylinder'],
+        ],
+      },
     },
     {
       slug: 'mechanisch-oder-elektronisch',
-      title: 'Mechanisch oder elektronisch — was ist sinnvoller?',
-      excerpt: 'Beides hat seinen Platz. Entscheidend ist, wie oft sich etwas ändert.',
+      title: 'Mechanisch oder elektronisch: Was ist sinnvoller?',
+      excerpt:
+        'Entscheidend ist, wie oft sich etwas ändert. Bleiben die Nutzer gleich, ist Mechanik '
+        + 'robust und wartungsarm. Wechseln sie oft, spielt Elektronik ihre Stärke aus.',
       topic: 'elektronische-zutrittsloesungen',
       body: [
         [
           'Wenn sich selten etwas ändert',
-          'Bei einem Einfamilienhaus mit festen Nutzern ist eine mechanische Lösung robust, '
-            + 'wartungsarm und unabhängig von Strom und Netz.',
+          'Bei einem Einfamilienhaus mit festen Nutzern ist eine mechanische Lösung robust und '
+            + 'wartungsarm. Sie funktioniert ohne Strom und Netz.',
         ],
         [
           'Wenn sich häufig etwas ändert',
-          'Wechseln Nutzer regelmäßig — Personal, Reinigung, Handwerk, Mieter — spielt Elektronik '
-            + 'ihre Stärke aus: Ein verlorenes Medium wird gesperrt, statt Zylinder zu tauschen.',
+          'Wechseln Nutzer regelmäßig, etwa Personal, Reinigung, Handwerker oder Mieter, spielt '
+            + 'Elektronik ihre Stärke aus. Geht ein elektronischer Schlüssel oder eine Karte verloren, '
+            + 'lässt sich beides sperren. Zylinder müssen Sie dafür nicht tauschen.',
         ],
         [
           'Die Kombination',
-          'In der Praxis ist die Mischung häufig die beste Lösung: elektronisch an den Türen mit '
-            + 'wechselnden Nutzern, mechanisch überall dort, wo Ruhe herrscht.',
+          'In der Praxis ist eine Mischung häufig die beste Lösung. Elektronik kommt an die Türen '
+            + 'mit wechselnden Nutzern, Mechanik überall dort, wo sich wenig ändert.',
         ],
       ],
       next: ['/elektronische-zutrittsloesungen/konfigurator', 'Bedarf erfassen'],
+      seo: {
+        title: 'Zutritt mechanisch oder elektronisch?',
+        description:
+          'Entscheidend ist, wie oft sich etwas ändert. Bei festen Nutzern ist Mechanik robust und '
+          + 'wartungsarm, bei wechselnden Nutzern spielt Elektronik ihre Stärke aus.',
+        links: [
+          ['/ratgeber', 'Alle Ratgeber'],
+          ['/elektronische-zutrittsloesungen/konfigurator', 'Bedarf erfassen'],
+        ],
+      },
     },
   ];
 
@@ -703,12 +894,9 @@ export function guides(): Guide[] {
     image: { motif: `Beitragsbild: ${g.title}`, ratio: '16/9' },
     nextStep: { href: g.next[0], label: g.next[1] },
     seo: {
-      title: `${g.title}`,
-      description: g.excerpt,
-      internalLinks: [
-        { href: '/ratgeber', label: 'Alle Ratgeber' },
-        { href: g.next[0], label: g.next[1] },
-      ],
+      title: g.seo.title,
+      description: g.seo.description,
+      internalLinks: g.seo.links.map(([href, label]) => ({ href, label })),
     },
     updatedAt: now,
   }));

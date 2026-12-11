@@ -30,7 +30,7 @@ export function EinwilligungHinweis() {
   return (
     <section
       aria-labelledby="einwilligung-titel"
-      className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-overlay rounded-lg border border-border bg-surface p-4 shadow-overlay md:inset-x-auto md:bottom-4 md:right-4 md:max-w-md md:p-5"
+      className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-overlay rounded-karte bg-surface-muted p-5 sm:p-6 md:inset-x-auto md:bottom-4 md:right-4 md:max-w-md"
     >
       <h2 id="einwilligung-titel" className="text-body font-semibold text-foreground">
         Statistik erlauben?
@@ -38,9 +38,9 @@ export function EinwilligungHinweis() {
       <p className="mt-1.5 text-small leading-relaxed text-foreground-muted">
         Mit Ihrer Einwilligung messen wir mit Google Analytics, wie die Seite genutzt wird. Dabei
         können Daten in die USA übertragen werden. Ohne Einwilligung bleibt die Statistik aus.
-        Mehr in der <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">Datenschutzerklärung</Link>{' '}
+        Mehr in der <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">Datenschutzerklärung</Link>{' '}
         und unter{' '}
-        <Link href="/rechtliches/cookie-einstellungen" className="font-semibold text-primary hover:underline">
+        <Link href="/rechtliches/cookie-einstellungen" className="font-semibold text-accent hover:underline">
           Cookie-Einstellungen
         </Link>
         .

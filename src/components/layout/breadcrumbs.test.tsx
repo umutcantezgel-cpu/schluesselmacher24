@@ -44,3 +44,16 @@ describe('Breadcrumbs', () => {
     expect(html).toContain('>Marken</span>');
   });
 });
+
+describe('Breadcrumbs im neuen Aussehen (Dokument 07, Abschnitt 23)', () => {
+  it('ohne Mono und Versalien, Trefferfläche 44 px, Trenner verdeckt vor Hilfstechnik', () => {
+    const html = renderToStaticMarkup(
+      <Breadcrumbs crumbs={[{ href: '/autoschluessel', label: 'Autoschlüssel' }]} />,
+    );
+    expect(html).not.toMatch(/font-mono|uppercase|tracking-label/);
+    expect(html).toContain('min-h-[44px]');
+    expect(html).toMatch(/<svg[^>]*aria-hidden="true"/);
+    expect(html).toContain('aria-label="Brotkrumennavigation"');
+    expect(html).toContain('<span class="font-semibold text-foreground" aria-current="page">Autoschlüssel</span>');
+  });
+});

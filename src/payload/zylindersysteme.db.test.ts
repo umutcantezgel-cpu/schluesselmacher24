@@ -1,0 +1,446 @@
+import { sql } from '@payloadcms/db-postgres';
+import { ValidationError, getPayload, type Payload } from 'payload';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import config from '@payload-config';
+import { submitOrder } from '@/lib/actions/orders';
+import { heuteInBerlin } from '@/lib/berliner-zeit';
+import { getAbusMagtec, getBksPz88, getRecord, getSettings } from '@/lib/data';
+import { defaults } from '@/lib/data/defaults';
+import { JsonFileAdapter } from '@/lib/data/json-adapter';
+import { PayloadAdapter } from '@/lib/data/payload-adapter';
+import { zylindersystemeZuPayload } from '@/lib/data/zylindersysteme';
+import { startSignieren } from '@/lib/server/formular-schutz';
+import { resetRateLimits } from '@/lib/server/rate-limit';
+import type { CartItem } from '@/lib/types';
+import { preisAufstellung } from '@/lib/zylindersystem/kern';
+import type { SystemPflege } from '@/lib/zylindersystem/pflege';
+import type { SystemBestellung } from '@/lib/zylindersystem/typen';
+import type { Zylindersysteme } from '@/payload-types';
+import { gleichBisAufFreigabe, inhalteUebernehmen, seitSeedUngespeichert, type InhaltsQuelle } from '@/payload/seed';
+
+/* Global „Zylindersysteme (PZ 88, Magtec)“ (Paket B28-PZ88-02) gegen die Testdatenbank (siehe
+ * src/test/db-global-setup.ts): Migration angelegt, Startwert vom Seed exakt aus content/*.json, Lesen über
+ * die Datenschicht, Speicherprüfung im Klartext, nur die Inhaberin speichert, die Kasse rechnet nach einer
+ * Änderung neu und ältere Vorgänge behalten ihre Positionen. Erfundene Testdaten (G4). */
+
+vi.mock('next/headers', () => ({
+  headers: async () => new Headers({ 'x-forwarded-for': '198.51.100.88' }),
+}));
+
+let payload: Payload;
+let original: Zylindersysteme;
+const adapter = new PayloadAdapter();
+const context = { disableRevalidate: true };
+const INHABER = { id: 1, collection: 'benutzer', rollen: ['inhaber'], email: 'inhaber@example.org', name: 'Test Inhaber' };
+const TEAM = { id: 2, collection: 'benutzer', rollen: ['mitarbeiter'], email: 'team@example.org', name: 'Test Team' };
+
+const START = zylindersystemeZuPayload({ bksPz88: defaults.bksPz88(), abusMagtec: defaults.abusMagtec() });
+
+/** Das Global ohne Verwaltungsfelder (Kennungen der Zeilen, Zeitstempel). */
+function ohneVerwaltung(doc: Zylindersysteme): Record<'bksPz88' | 'abusMagtec', SystemPflege> {
+  const block = (b: SystemPflege) => {
+    const zeilen = (b.ausfuehrungen ?? []).map((zeile) => {
+      const kopie: Record<string, unknown> = { ...zeile };
+      delete kopie.id;
+      if (kopie.innenMm === null) delete kopie.innenMm;
+      return kopie;
+    });
+    const kopie: Record<string, unknown> = { ...b, ausfuehrungen: zeilen };
+    return kopie as SystemPflege;
+  };
+  return { bksPz88: block(doc.bksPz88), abusMagtec: block(doc.abusMagtec) };
+}
+
+async function lesen(): Promise<Zylindersysteme> {
+  return (await payload.findGlobal({ slug: 'zylindersysteme', depth: 0 })) as Zylindersysteme;
+}
+
+async function speichern(data: Record<string, unknown>, user: Record<string, unknown> = INHABER) {
+  return payload.updateGlobal({ slug: 'zylindersysteme', data: data as never, depth: 0, user: user as never, overrideAccess: false, context });
+}
+
+/** Meldungen der Speicherprüfung; ohne Ablehnung schlägt der Test fehl. */
+async function meldungen(vorgang: Promise<unknown>): Promise<string[]> {
+  try {
+    await vorgang;
+  } catch (fehler) {
+    expect(fehler).toBeInstanceOf(ValidationError);
+    return ((fehler as ValidationError).data.errors ?? []).map((e) => `${e.path}: ${e.message}`);
+  }
+  throw new Error('Die Prüfung hat nicht angeschlagen.');
+}
+
+beforeAll(async () => {
+  payload = await getPayload({ config });
+  original = await lesen();
+});
+
+beforeEach(() => resetRateLimits());
+
+afterAll(async () => {
+  // Andere Testdateien teilen sich die Datenbank: Seed-Stand wiederherstellen.
+  await payload.updateGlobal({ slug: 'zylindersysteme', data: ohneVerwaltung(original) as never, depth: 0, context });
+});
+
+describe('Zylindersysteme in der Datenbank (B28-PZ88-02)', () => {
+  it('die Migration legt das Global und die Ausführungen an (nur additiv)', async () => {
+    const { rows } = await payload.db.drizzle.execute(sql`
+      SELECT table_name FROM information_schema.tables
+      WHERE table_schema = 'public' AND table_name LIKE 'zylindersysteme%'
+      ORDER BY table_name;`);
+    expect((rows as Array<{ table_name: string }>).map((r) => r.table_name)).toEqual([
+      'zylindersysteme',
+      'zylindersysteme_abus_magtec_ausfuehrungen',
+      'zylindersysteme_bks_pz88_ausfuehrungen',
+    ]);
+    const { rows: migration } = await payload.db.drizzle.execute(sql`SELECT name FROM payload_migrations WHERE name = '20261128_193139_b28_zylindersysteme';`);
+    expect(migration).toHaveLength(1);
+  });
+
+  it('der Seed hat den Startwert exakt aus content/*.json übernommen; die Datenschicht liest ihn unverändert', async () => {
+    expect(ohneVerwaltung(original)).toEqual(JSON.parse(JSON.stringify(START)));
+    expect(await adapter.read('bksPz88')).toEqual(defaults.bksPz88());
+    expect(await adapter.read('abusMagtec')).toEqual(defaults.abusMagtec());
+    // Seit A-121 steht der Haken im Bestand (content/abus-magtec.json); der Seed übernimmt ihn unverändert.
+    expect((await getAbusMagtec()).preiseBestaetigt).toBe(true);
+  });
+
+  it('ohne Anmeldung nicht lesbar, die Seite liest trotzdem; speichern darf nur die Inhaberin', async () => {
+    await expect(payload.findGlobal({ slug: 'zylindersysteme', overrideAccess: false })).rejects.toThrow();
+    await expect(getBksPz88()).resolves.toBeDefined();
+    await expect(speichern({ bksPz88: { doppelzylinder: 1 } }, TEAM)).rejects.toThrow();
+    expect((await lesen()).bksPz88.doppelzylinder).toBe(29.9);
+  });
+
+  it('lehnt ungültige Werte mit Klartext ab und lässt den Stand unverändert', async () => {
+    const zeilen = original.bksPz88.ausfuehrungen!.map((z) => (z.kennung === 'knauf' ? { ...z, aussenMm: '27, 35, 31' } : z));
+    expect(await meldungen(speichern({ bksPz88: { ...original.bksPz88, doppelzylinder: -1, schluesselMin: 7, schluesselMax: 3, ausfuehrungen: zeilen } }))).toEqual([
+      'bksPz88.doppelzylinder: Negative Preise gibt es nicht. Bitte einen Betrag ab 0 eintragen.',
+      'bksPz88.schluesselMax: „Schlüssel höchstens“ (3) liegt unter „Schlüssel mindestens“ (7). Bitte die Höchstzahl erhöhen oder die Mindestzahl senken.',
+      'bksPz88.ausfuehrungen.3.aussenMm: Bitte die Maße aufsteigend eintragen: 31 mm steht hinter 35 mm.',
+    ]);
+    const keine = original.abusMagtec.ausfuehrungen!.map((z) => ({ ...z, angeboten: false }));
+    expect(await meldungen(speichern({ abusMagtec: { ausfuehrungen: keine } }))).toEqual([
+      'abusMagtec.ausfuehrungen: Mindestens eine Ausführung muss angeboten sein. Bitte bei mindestens einer Ausführung den Haken „Angeboten“ setzen.',
+    ]);
+    const doppelt = original.abusMagtec.ausfuehrungen!.map((z) => (z.kennung === 'halb' ? { ...z, aussenMm: '30, 35, 35' } : z));
+    expect(await meldungen(speichern({ abusMagtec: { ausfuehrungen: doppelt } }))).toEqual([
+      'abusMagtec.ausfuehrungen.3.aussenMm: 35 mm steht doppelt in der Liste. Bitte jedes Maß nur einmal eintragen.',
+    ]);
+    expect(ohneVerwaltung(await lesen())).toEqual(ohneVerwaltung(original));
+  });
+
+  it('die Kasse rechnet nach einer Änderung neu; der ältere Vorgang behält seine Positionen', async () => {
+    const settings = await getSettings();
+    const versand = settings.shipping.find((s) => s.productClasses.includes('zylinder'))!;
+    const bestellung: SystemBestellung = {
+      weg: 'einzel',
+      zylinder: [{ uid: 'z1', ausfuehrung: 'knauf', aussenMm: 45, innenMm: 45, tuer: 'Bürotür', menge: 1, schluessel: 4 }],
+    };
+    const item: CartItem = { kind: 'bks-pz88', uid: 'pz-db', bestellung, unitPriceCents: 1, qty: 1 };
+    const bestellen = (expectedTotalCents: number) =>
+      submitOrder({
+        items: [item],
+        shippingOptionId: versand.id,
+        contact: { firstName: 'Erika', lastName: 'Muster', email: 'erika@example.org', phone: '0301234567', street: 'Musterweg 1', postalCode: '35576', city: 'Wetzlar', country: 'Deutschland' },
+        acceptedTerms: true,
+        acceptedCustomMade: true,
+        expectedTotalCents,
+        schutz: { start: startSignieren(Date.now() - 10_000), website: '' },
+      });
+
+    // Knauf 45/45 = 44,90 + 6 × 3,00 + 1 weiterer Schlüssel 14,90 (Preisliste).
+    const vorher = preisAufstellung(await getBksPz88(), bestellung).summeCents;
+    expect(vorher).toBe(4490 + 6 * 300 + 1490);
+    const erste = await bestellen(vorher + versand.priceCents);
+    expect(erste.ok).toBe(true);
+    const alt = await getRecord(erste.recordId!);
+    expect(alt?.lines?.[0]).toMatchObject({ productId: 'bks-pz88-einzel', unitPriceCents: vorher, totalCents: vorher });
+
+    // Die Inhaberin ändert im Admin Knaufzylinder, Zuschlag und Schlüsselpreis; der Preisstand zieht nach.
+    await speichern({ bksPz88: { knaufzylinder: 46.9, verlaengerungJeStufeUndSeite: 3.5, schluesselPreis: 15.9 } });
+    const gepflegt = await getBksPz88();
+    expect(gepflegt.regeln).toMatchObject({ knaufzylinderCents: 4690, verlaengerungJeStufeUndSeiteCents: 350, schluesselCents: 1590 });
+    expect(gepflegt.preisstand).toBe(heuteInBerlin());
+    const nachher = preisAufstellung(gepflegt, bestellung).summeCents;
+    expect(nachher).toBe(4690 + 6 * 350 + 1590);
+
+    const mitAltemBetrag = await bestellen(vorher + versand.priceCents);
+    expect(mitAltemBetrag.ok).toBe(false);
+    expect(mitAltemBetrag.priceChanged).toEqual({ expectedCents: vorher + versand.priceCents, actualCents: nachher + versand.priceCents });
+
+    const neu = await bestellen(nachher + versand.priceCents);
+    expect(neu.ok).toBe(true);
+    expect((await getRecord(neu.recordId!))?.lines?.[0]).toMatchObject({ unitPriceCents: nachher, totalCents: nachher });
+    // Festgeschrieben: Der ältere Vorgang bleibt, wie er war.
+    expect(await getRecord(erste.recordId!)).toEqual(alt);
+  });
+
+  it('ein erneuter Seed überschreibt die im Admin gepflegten Werte nicht', async () => {
+    // Gegen den Bestand gesetzt (dort seit A-121 true): Der Seed darf den Admin-Wert nicht zurückdrehen.
+    await speichern({ abusMagtec: { preiseBestaetigt: false, halbzylinder: 41.9 } });
+    await inhalteUebernehmen(payload, { ortsstamm: 'aus' });
+    const nachSeed = await lesen();
+    expect(nachSeed.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(nachSeed.abusMagtec.halbzylinder).toBe(41.9);
+    expect(nachSeed.bksPz88.knaufzylinder).toBe(46.9);
+    expect((await getAbusMagtec()).regeln.halbzylinderCents).toBe(4190);
+  }, 120_000);
+});
+
+/*
+ * Startwert-Abgleich des Schalters „Preise bestätigt (bestellbar)“ (A-121, A-122): Eine Datenbank aus der Zeit vor
+ * A-121 trägt bei ABUS Magtec noch den Startwert `false`. Der Seed zieht den neuen Bestand (`true`) nur nach, solange
+ * niemand das Global seit dem letzten Schreiben des Seeds gespeichert hat und der Block sonst dem Bestand gleicht.
+ * Jedes Speichern im Admin friert den Schalter ein; eine Sperre im Admin hält den Seed an.
+ */
+describe('Zylindersysteme: Startwert-Abgleich des Schalters (A-121, A-122)', () => {
+  const STAND = 'sm24:seed-stand:zylindersysteme';
+  const seed = (quelle?: InhaltsQuelle) => inhalteUebernehmen(payload, { ortsstamm: 'aus', ...(quelle ? { quelle } : {}) });
+  let vermerkVorher: unknown;
+
+  /** Inhalte wie `content/*.json`, nur mit einem anderen Startwert des Magtec-Schalters. */
+  function quelleMitFreigabe(wert: boolean): InhaltsQuelle {
+    const basis = new JsonFileAdapter();
+    const read = async (name: Parameters<InhaltsQuelle['read']>[0]) => {
+      const daten = await basis.read(name);
+      return name === 'abusMagtec' ? { ...(daten as object), preiseBestaetigt: wert } : daten;
+    };
+    return { read: read as InhaltsQuelle['read'] };
+  }
+
+  /** Wie vom Seed angelegt und nie gespeichert: `updatedAt` gleich `createdAt`. */
+  async function nieGespeichert() {
+    await payload.db.drizzle.execute(sql`UPDATE "zylindersysteme" SET "updated_at" = "created_at";`);
+  }
+
+  /** Stand einer Live-Datenbank vor A-121: Bestand mit Schalter „aus“, nie gespeichert, kein Vermerk des Abgleichs. */
+  async function standVorA121(magtec: Record<string, unknown> = {}) {
+    const alt = ohneVerwaltung(original);
+    await payload.updateGlobal({
+      slug: 'zylindersysteme',
+      data: { ...alt, abusMagtec: { ...START.abusMagtec, preiseBestaetigt: false, ...magtec } } as never,
+      depth: 0,
+      context,
+    });
+    await nieGespeichert();
+    await payload.kv.delete(STAND);
+  }
+
+  /** Gleicht der Magtec-Block bis auf den Schalter dem Bestand? (Vorbedingung der Tests zum Zeitstempel) */
+  const sonstWieBestand = (doc: Zylindersysteme) =>
+    gleichBisAufFreigabe(doc.abusMagtec as SystemPflege, START.abusMagtec as SystemPflege);
+
+  beforeAll(async () => {
+    vermerkVorher = await payload.kv.get(STAND);
+  });
+
+  afterAll(async () => {
+    await payload.updateGlobal({ slug: 'zylindersysteme', data: ohneVerwaltung(original) as never, depth: 0, context });
+    if (vermerkVorher === null || vermerkVorher === undefined) await payload.kv.delete(STAND);
+    else await payload.kv.set(STAND, vermerkVorher);
+  });
+
+  it('unberührter, nie gespeicherter Block mit dem früheren Startwert: der Seed setzt den Haken wie im Bestand und merkt ihn sich', async () => {
+    expect(defaults.abusMagtec().preiseBestaetigt).toBe(true);
+    await standVorA121();
+    const vorher = await lesen();
+    expect(vorher.updatedAt).toBe(vorher.createdAt);
+    expect(sonstWieBestand(vorher)).toBe(true);
+    expect((await getAbusMagtec()).preiseBestaetigt).toBe(false);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(true);
+    // Sonst ändert der Abgleich nichts: Block gleich dem Bestand (auch der Preisstand), BKS unverändert.
+    expect(ohneVerwaltung(nachher)).toEqual(JSON.parse(JSON.stringify(START)));
+    expect(nachher.abusMagtec.preisstand).toBe(vorher.abusMagtec.preisstand);
+    expect((await getAbusMagtec()).preiseBestaetigt).toBe(true);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: { abusMagtec: true }, geschrieben: nachher.updatedAt });
+  }, 120_000);
+
+  it('echter Anlagepfad ohne Angleichen der Zeitstempel: das vom Seed angelegte Global folgt', async () => {
+    // Zeile entfernen (Ausführungen hängen per ON DELETE CASCADE daran), dann legt updateGlobal sie neu an —
+    // wie der Seed am 28.11.2026 in der Live-Datenbank.
+    await payload.db.drizzle.execute(sql`DELETE FROM "zylindersysteme";`);
+    const alt = ohneVerwaltung(original);
+    await payload.updateGlobal({
+      slug: 'zylindersysteme',
+      data: { ...alt, abusMagtec: { ...START.abusMagtec, preiseBestaetigt: false } } as never,
+      depth: 0,
+      context,
+    });
+    await payload.kv.delete(STAND);
+    const vorher = await lesen();
+    expect(Math.abs(Date.parse(vorher.createdAt ?? '') - Date.parse(vorher.updatedAt ?? ''))).toBeLessThan(1000);
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+  }, 120_000);
+
+  it('bei der Anlage liegen die Zeitstempel bis zu einer Sekunde auseinander; ein späteres Speichern zählt', async () => {
+    await standVorA121();
+    await payload.db.drizzle.execute(sql`UPDATE "zylindersysteme" SET "created_at" = "updated_at" + interval '1 millisecond';`);
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+
+    await standVorA121();
+    await payload.db.drizzle.execute(sql`UPDATE "zylindersysteme" SET "updated_at" = "created_at" + interval '5 seconds';`);
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(false);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
+  }, 180_000);
+
+  it('ein im Admin geänderter Betrag zählt als gepflegt: der Schalter bleibt aus', async () => {
+    await standVorA121({ halbzylinder: 41.9 });
+    const vorher = await lesen();
+    // Nur der Blockvergleich hält den Seed an, nicht der Zeitstempel.
+    expect(vorher.updatedAt).toBe(vorher.createdAt);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(nachher.abusMagtec.halbzylinder).toBe(41.9);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
+  }, 120_000);
+
+  it('eine abgewählte Ausführung zählt als gepflegt, auch bei unverändertem Preisstand: der Schalter bleibt aus', async () => {
+    const zeilen = (START.abusMagtec.ausfuehrungen ?? []).map((zeile, i) => ({ ...zeile, angeboten: i !== 0 }));
+    await standVorA121({ ausfuehrungen: zeilen });
+    const vorher = await lesen();
+    expect(vorher.abusMagtec.preisstand).toBe(START.abusMagtec.preisstand);
+    expect(vorher.updatedAt).toBe(vorher.createdAt);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(nachher.abusMagtec.ausfuehrungen?.[0]?.angeboten).toBe(false);
+    expect(nachher.updatedAt).toBe(vorher.updatedAt);
+  }, 120_000);
+
+  it('Haken gesetzt und wieder herausgenommen, Vermerk fehlt: das Global wurde gespeichert, der Schalter bleibt aus', async () => {
+    await standVorA121();
+    await speichern({ abusMagtec: { preiseBestaetigt: true } });
+    await speichern({ abusMagtec: { preiseBestaetigt: false } });
+    const vorher = await lesen();
+    // Der Block gleicht wieder dem Stand vor A-121 — nur der Zeitstempel verrät das Speichern.
+    expect(sonstWieBestand(vorher)).toBe(true);
+    expect(vorher.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(vorher.updatedAt).not.toBe(vorher.createdAt);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(nachher.updatedAt).toBe(vorher.updatedAt);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
+  }, 120_000);
+
+  it('Haken im Admin selbst gesetzt: der Seed schreibt nichts und übernimmt den Schalter nicht in seinen Stand', async () => {
+    await standVorA121();
+    await speichern({ abusMagtec: { preiseBestaetigt: true } });
+    const vorher = await lesen();
+    expect(sonstWieBestand(vorher)).toBe(true);
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(true);
+    expect(nachher.updatedAt).toBe(vorher.updatedAt);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: {} });
+  }, 120_000);
+
+  it('ist das Global im Admin geöffnet (Sperre), schreibt der Seed nicht; ohne Sperre im nächsten Lauf', async () => {
+    const nutzer = await payload.create({
+      collection: 'benutzer',
+      data: { email: `sperre-zylinder-${Date.now()}@example.org`, password: 'nur-fuer-tests-123456', rollen: ['inhaber'] } as never,
+      overrideAccess: true,
+    });
+    try {
+      await standVorA121();
+      await payload.create({
+        collection: 'payload-locked-documents',
+        data: { globalSlug: 'zylindersysteme', user: { relationTo: 'benutzer', value: nutzer.id } } as never,
+        overrideAccess: true,
+      });
+      const vorher = await lesen();
+      await seed();
+      const gesperrt = await lesen();
+      expect(gesperrt.abusMagtec.preiseBestaetigt).toBe(false);
+      expect(gesperrt.updatedAt).toBe(vorher.updatedAt);
+      expect(await payload.kv.get(STAND)).toBeFalsy();
+
+      await payload.delete({ collection: 'payload-locked-documents', where: { globalSlug: { equals: 'zylindersysteme' } }, overrideAccess: true });
+      await seed();
+      expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+    } finally {
+      await payload.delete({ collection: 'payload-locked-documents', where: { globalSlug: { equals: 'zylindersysteme' } }, overrideAccess: true });
+      await payload.delete({ collection: 'benutzer', id: nutzer.id, overrideAccess: true });
+    }
+  }, 180_000);
+
+  it('nimmt der Betrieb den Haken nach dem Abgleich heraus, bleibt er draußen; weitere Läufe ändern nichts', async () => {
+    await standVorA121();
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+    const nachAbgleich = await payload.kv.get(STAND);
+    await speichern({ abusMagtec: { preiseBestaetigt: false } });
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(false);
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(false);
+    expect(await payload.kv.get(STAND)).toEqual(nachAbgleich);
+  }, 180_000);
+
+  it('Folgepfad: ein späterer Startwert folgt nur ungespeichert; nach jedem Speichern im Admin gilt der Admin', async () => {
+    await standVorA121();
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+
+    // Neuer Startwert „aus“ im Bestand, niemand hat gespeichert: der Schalter folgt, der Vermerk auch.
+    await seed(quelleMitFreigabe(false));
+    const zurueck = await lesen();
+    expect(zurueck.abusMagtec.preiseBestaetigt).toBe(false);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: { abusMagtec: false }, geschrieben: zurueck.updatedAt });
+
+    // Der Betrieb setzt den Haken bewusst wieder: kein späterer Startwert nimmt ihn heraus.
+    await speichern({ abusMagtec: { preiseBestaetigt: true } });
+    await seed(quelleMitFreigabe(false));
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+    await seed(quelleMitFreigabe(false));
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+  }, 240_000);
+
+  it('Folgepfad: Speichern eines anderen Werts friert den Schalter ebenfalls ein', async () => {
+    await standVorA121();
+    await seed();
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+    // Nur ein BKS-Betrag geändert, der Magtec-Haken bleibt wie vom Seed gesetzt.
+    await speichern({ bksPz88: { halbzylinder: START.bksPz88.halbzylinder } });
+    await seed(quelleMitFreigabe(false));
+    expect((await lesen()).abusMagtec.preiseBestaetigt).toBe(true);
+  }, 180_000);
+
+  it('wiederholbar: steht der Haken im nie gespeicherten Block schon wie im Bestand, merkt der Seed ihn sich und schreibt nichts', async () => {
+    await standVorA121({ preiseBestaetigt: true });
+    const vorher = await lesen();
+    await seed();
+    const nachher = await lesen();
+    expect(nachher.abusMagtec.preiseBestaetigt).toBe(true);
+    expect(nachher.updatedAt).toBe(vorher.updatedAt);
+    expect(await payload.kv.get(STAND)).toEqual({ systeme: { abusMagtec: true } });
+    await seed();
+    expect((await lesen()).updatedAt).toBe(vorher.updatedAt);
+  }, 180_000);
+});
+
+describe('seitSeedUngespeichert (A-122)', () => {
+  const t = '2026-11-28T19:00:00.000Z';
+  it('Anlage: bis eine Sekunde Abstand zählt als ungespeichert, ein späteres Speichern nicht', () => {
+    expect(seitSeedUngespeichert({ createdAt: t, updatedAt: t })).toBe(true);
+    expect(seitSeedUngespeichert({ createdAt: '2026-11-28T19:00:00.001Z', updatedAt: t })).toBe(true);
+    expect(seitSeedUngespeichert({ createdAt: t, updatedAt: '2026-11-28T19:00:05.000Z' })).toBe(false);
+    expect(seitSeedUngespeichert({ createdAt: t })).toBe(false);
+    expect(seitSeedUngespeichert({})).toBe(false);
+  });
+  it('nach eigenem Abgleich zählt genau dessen Zeitpunkt', () => {
+    const geschrieben = '2026-12-09T10:00:00.123Z';
+    expect(seitSeedUngespeichert({ createdAt: t, updatedAt: geschrieben }, geschrieben)).toBe(true);
+    expect(seitSeedUngespeichert({ createdAt: t, updatedAt: '2026-12-09T10:00:00.124Z' }, geschrieben)).toBe(false);
+  });
+});

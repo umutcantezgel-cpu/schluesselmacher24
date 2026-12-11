@@ -9,7 +9,7 @@ export function AnfrageHinweis() {
     <p className="text-small leading-relaxed text-foreground-subtle">
       Ihre Anfrage ist unverbindlich. Ein Vertrag kommt erst zustande, wenn Sie unser Angebot annehmen;
       dafür gelten unsere{' '}
-      <Link href="/rechtliches/agb" className="font-semibold text-primary hover:underline">
+      <Link href="/rechtliches/agb" className="font-semibold text-accent hover:underline">
         AGB
       </Link>
       .

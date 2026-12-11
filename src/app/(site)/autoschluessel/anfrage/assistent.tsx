@@ -1,31 +1,49 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 
 import type {
-  AppointmentInfo,
   CarKeyService,
+  Erreichbarkeit,
+  ImageSlot,
+  InfoHint,
   KeyKind,
+  OwnArea,
   PriceQuote,
   SummarySection,
   UploadRef,
   VehicleMake,
 } from '@/lib/types';
 import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
-import { fetchQuote, fetchSlots, type SlotsResponse } from '@/lib/actions/booking';
+import { fetchQuote, fetchTerminstandorte, type StandorteResponse } from '@/lib/actions/booking';
+import {
+  ANFRAGE_KOSTENLOS,
+  ANFRAGE_WEITER,
+  AUTOSCHLUESSEL_ANFRAGE_QUELLE,
+  BAUJAHR_UNBEKANNT,
+  ERST_MIT_BUCHUNG,
+  OHNE_TERMIN_OHNE_ZAHLUNG,
+  ORIENTIERUNG_HINWEIS,
+  baujahrText,
+  orientierungText,
+} from '@/lib/autoschluessel-anfrage';
 import { submitRecord } from '@/lib/actions/records';
-import { formatCents, formatDuration } from '@/lib/format';
+import { erreichbarkeitSatz } from '@/lib/erreichbarkeit';
 import { aktionMelden } from '@/lib/statistik';
+import { SCHRITTE_AUTOSCHLUESSEL_ANFRAGE } from '@/lib/wege/naechste-schritte-listen';
 import { Alert } from '@/components/ui/alert';
 import { Card, CardBody } from '@/components/ui/card';
 import { InfoTip } from '@/components/ui/info-tip';
+import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { Field } from '@/components/forms/field';
 import { Select, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
-import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { PhotoUpload, alsUpload, uploadErgebnisVon, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
+import { aktuelleFelder, mitUploadHinweis } from '@/components/forms/upload-stand';
+import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
 import {
   KEY_KIND_OPTIONS,
   KEY_KIND_ORDER,
@@ -36,38 +54,47 @@ import {
   WORKING_KEYS_OPTIONS,
   serviceInfo,
 } from '@/components/autoschluessel/optionen';
-import { PreisAnzeige } from '@/components/autoschluessel/preis-anzeige';
-import { TerminAuswahl } from '@/components/autoschluessel/termin-auswahl';
-import { Bestaetigung } from '@/components/autoschluessel/bestaetigung';
-import { GlyphInfo } from '@/components/visual/glyphen/info';
+import { FahrzeugSuche, useKatalog, type FahrzeugWahl } from '@/components/autoschluessel/fahrzeug-suche';
+import { anfrageHref, fahrzeugZiel, KATALOG_QUELLE, markenZuordnung, reihenJeBestandsmarke, type KatalogEintrag } from '@/components/autoschluessel/fahrzeug-ziel';
+import { MarkeModellAuswahl, MotorisierungAuswahl, type MotorWahl } from '@/components/fahrzeug-auswahl/auswahl';
+import { generationText, jahreFuerReihe, jahreZurAuswahl } from '@/lib/fahrzeuge/auswahl';
+import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
+import { ETAPPEN } from '@/components/autoschluessel/etappen';
+import { AnfrageBestaetigung } from '@/components/autoschluessel/anfrage-bestaetigung';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
-import { GlyphPruefsiegel } from '@/components/visual/glyphen/pruefsiegel';
 import { GlyphWaage } from '@/components/visual/glyphen/waage';
 import { SchluesselartZeichnung } from '@/components/visual/schluesselart-zeichnung';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
-import { ausserhalbDerRegion, ausserhalbHinweis, buchungsOrt, terminBeimKunden } from '@/lib/terminort';
+import { telefonLink } from '@/lib/telefon';
+import { BESCHREIBUNG_MIN, beschreibungGueltig } from '@/lib/wege/nachweis';
+import { ausserhalbDerRegion, ausserhalbHinweis } from '@/lib/terminort';
 import {
   schluesselfotosFreiwillig,
   unterlagenSchrittErfuellt,
+  unterlagenUploadGescheitert,
   type UploadSlotId,
 } from './unterlagen-pruefung';
+import { leistungPasst, vorgewaehlteLeistung } from './leistung-vorwahl';
 
 /* ==========================================================================
-   Autoschlüssel — geführter Ablauf in 13 Schritten
-   Prozessart: Termin mit Anzahlung.
-   Alle Fahrzeug-, Leistungs-, Preis- und Termindaten kommen aus der
-   Datenschicht; in dieser Datei steht kein fachlicher Wert fest.
+   Autoschlüssel – kostenlose Anfrage in drei Etappen mit elf Schritten (B28-AUTO-01)
+   Prozessart: geführte Anfrage. Kein Termin, keine Zahlung, keine Zustimmung zu
+   Zahlungsbedingungen: Das Team prüft die Anfrage und schickt den verbindlichen
+   Preis mit einem persönlichen Link; erst dort bucht der Kunde Termin und
+   Anzahlung (/autoschluessel/termin-buchen/[id]).
+   Alle Fahrzeug-, Leistungs- und Preisdaten kommen aus der Datenschicht; in
+   dieser Datei steht kein fachlicher Wert fest.
    ========================================================================== */
 
 const FLOW_ID = 'autoschluessel-anfrage';
-/** Erhöhen, sobald sich AssistentData ändert — alte Zwischenstände verfallen. */
-const FLOW_VERSION = 2;
+/** Erhöhen, sobald sich AssistentData ändert – alte Zwischenstände verfallen. */
+const FLOW_VERSION = 5;
 
 /** Kennung für „Modell nicht in der Liste“. */
 const OTHER_MODEL = '__nicht-aufgefuehrt';
 
-/** Allgemeine Anfrage mit vorgewähltem Bereich, wenn die Marke fehlt. */
-const ANFRAGE_OHNE_MARKE = '/service-und-termin/anfrage?thema=autoschluessel';
+/** „Fahrzeug nicht gefunden?“: Anfrage mit Fahrzeugschein, drei Schlüsselfotos und Beschreibung (FA-KERN-02B). */
+const ANFRAGE_OHNE_MARKE = anfrageHref();
 
 const VIN_PATTERN = /^[A-HJ-NPR-Z0-9]{17}$/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -78,94 +105,150 @@ const COUNTRIES = ['Deutschland', 'Österreich', 'Schweiz'];
 const STEPS: FlowStep[] = [
   {
     id: 'marke',
-    short: 'Marke',
-    title: 'Welche Marke hat Ihr Fahrzeug?',
-    hint: 'Wir brauchen die Marke, um die passenden Modelle und Schlüsselarten anzuzeigen.',
+    etappe: ETAPPEN.fahrzeug,
+    short: 'Fahrzeug',
+    title: 'Welches Fahrzeug haben Sie?',
+    hint: 'Geben Sie Marke und Modell ein oder wählen Sie die Marke. So sehen Sie die passenden Schlüsselarten und Preise.',
   },
   {
     id: 'modell',
+    etappe: ETAPPEN.fahrzeug,
     short: 'Modell',
     title: 'Welches Modell fahren Sie?',
     hint: 'Das Modell entscheidet darüber, welche Schlüsselarten technisch infrage kommen.',
   },
   {
     id: 'baujahr',
+    etappe: ETAPPEN.fahrzeug,
     short: 'Baujahr',
-    title: 'Baujahr beziehungsweise Erstzulassung',
-    hint: 'Innerhalb einer Baureihe ändert sich die Schlüsseltechnik oft mit dem Modelljahr.',
+    title: 'Baujahr oder Erstzulassung',
+    hint: 'Innerhalb einer Baureihe ändert sich die Schlüsseltechnik oft mit dem Modelljahr. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“.',
   },
   {
     id: 'fahrzeugdaten',
+    etappe: ETAPPEN.fahrzeug,
     short: 'Fahrzeugdaten',
     title: 'Weitere Fahrzeugdaten (freiwillig)',
     hint: 'Diese Angaben sind freiwillig. Sie helfen uns, den richtigen Schlüssel eindeutig zuzuordnen.',
   },
   {
     id: 'schluesselart',
+    etappe: ETAPPEN.fahrzeug,
     short: 'Schlüsselart',
     title: 'Welche Schlüsselart haben Sie?',
     hint: 'Angezeigt werden nur die Arten, die für Ihr Modell hinterlegt sind.',
   },
   {
     id: 'vorhandene-schluessel',
-    short: 'Vorhandene',
+    etappe: ETAPPEN.fahrzeug,
+    short: 'Vorhandene Schlüssel',
     title: 'Wie viele funktionierende Schlüssel haben Sie noch?',
     hint: 'Davon hängt ab, wie aufwendig die Arbeit wird und wie belastbar wir den Preis nennen können.',
   },
   {
     id: 'leistung',
+    etappe: ETAPPEN.fahrzeug,
     short: 'Leistung',
     title: 'Was sollen wir für Sie tun?',
     hint: 'Angezeigt werden nur Leistungen, die zu Ihrer Schlüsselart passen.',
   },
   {
     id: 'schluesselfotos',
+    etappe: ETAPPEN.fotos,
     short: 'Schlüsselfotos',
     title: 'Fotos Ihres Schlüssels',
     hint: 'Anhand der Fotos erkennen wir Bauform, Profil und Elektronik. Drei Aufnahmen brauchen wir auf jeden Fall.',
   },
   {
     id: 'fahrzeugschein',
+    etappe: ETAPPEN.fotos,
     short: 'Fahrzeugschein',
     title: 'Zulassungsbescheinigung Teil I',
     hint: 'Wir fertigen Fahrzeugschlüssel nur für Berechtigte. Dafür brauchen wir einen Nachweis.',
   },
   {
     id: 'kontakt',
+    etappe: ETAPPEN.anfrage,
     short: 'Kontakt',
     title: 'Wie erreichen wir Sie?',
-    hint: 'Über diese Angaben bestätigen wir den Termin und melden uns bei Rückfragen.',
+    hint: 'Über diese Angaben melden wir uns mit dem verbindlichen Preis, dem Link zur Terminbuchung und bei Rückfragen.',
   },
   {
-    id: 'preis',
-    short: 'Preis',
-    title: 'Preis für Ihren Fall',
-    hint: 'Aus Fahrzeug, Schlüsselart und Leistung ermitteln wir, was für Sie gilt.',
-  },
-  {
-    id: 'anzahlung',
-    short: 'Anzahlung',
-    title: 'Anzahlung',
-    hint: 'Die Anzahlung reserviert Ihren Platz im Terminplan und wird vollständig angerechnet.',
-  },
-  {
-    id: 'termin',
-    short: 'Termin',
-    title: 'Termin auswählen',
-    hint: 'Wählen Sie ein freies Zeitfenster. Danach senden Sie Ihre Anfrage ab.',
+    id: 'absenden',
+    etappe: ETAPPEN.anfrage,
+    short: 'Absenden',
+    title: 'Kostenlos und unverbindlich anfragen',
+    hint: 'Prüfen Sie Ihre Angaben. Mit dem Absenden entstehen Ihnen keine Kosten.',
   },
 ];
 
-/** Hinweis im Fotoschritt, wenn kein funktionierender Schlüssel mehr da ist. */
+/**
+ * Hilfe statt Ausstieg (FA-KERN-02, A-048): Fotos und Fahrzeugschein bleiben Pflicht, ein Weg ohne
+ * Unterlagen entfällt. Wer nicht weiterkommt, ruft an, macht später weiter (die Angaben bleiben auf diesem
+ * Gerät gespeichert) oder erbittet einen Rückruf. Der Rückruf ist nur eine Kontaktbitte über die
+ * bestehende Beratung, kein Auftrag und kein Weg zu einem Schlüssel.
+ */
+function HilfeBeiUnterlagen({ telefon, erreichbarkeit }: { telefon?: string; erreichbarkeit?: Erreichbarkeit }) {
+  const telefonHref = telefonLink(telefon);
+  return (
+    <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
+      <p className="text-body font-semibold text-foreground">Sie kommen hier nicht weiter?</p>
+      <ul className="mt-2 max-w-measure space-y-2 text-small text-foreground-muted">
+        {telefon && (
+          <li>
+            Rufen Sie uns an:{' '}
+            {telefonHref ? (
+              <a href={telefonHref} className="font-semibold tabular-nums text-accent">
+                {telefon}
+              </a>
+            ) : (
+              <span className="tabular-nums">{telefon}</span>
+            )}
+            {erreichbarkeit && <span className="block">{erreichbarkeitSatz(erreichbarkeit)}</span>}
+          </li>
+        )}
+        <li>
+          Später weitermachen: Ihre Angaben bleiben auf diesem Gerät gespeichert. Die Fotos wählen Sie dann bitte erneut aus.
+        </li>
+        <li>
+          <Link href="/beratung#rueckruf" className="font-semibold text-accent underline">
+            Rückruf erbitten
+          </Link>
+          : Wir rufen Sie an und klären Ihre Fragen.
+        </li>
+      </ul>
+      <p className="mt-3 max-w-measure text-small text-foreground-muted">
+        Die Unterlagen schützen Sie vor Missbrauch: Wir fertigen Fahrzeugschlüssel nur für Berechtigte.
+      </p>
+    </div>
+  );
+}
+
+/** Hinweis im Fotoschritt, wenn kein funktionierender Schlüssel mehr da ist (noch nicht bestätigt). */
 const HINWEIS_OHNE_SCHLUESSEL =
-  'Ist noch ein (defekter) Schlüssel da, fotografieren Sie ihn bitte. Ist keiner mehr da, '
-  + 'überspringen Sie diesen Schritt.';
+  'Ist noch ein Schlüssel da, auch ein defekter, fotografieren Sie ihn bitte. Ist keiner mehr da, '
+  + 'bestätigen Sie das unten.';
+
+/** Hinweis im Fotoschritt nach der Bestätigung „Ich habe keinen Schlüssel mehr“. */
+const HINWEIS_KEIN_SCHLUESSEL_BESTAETIGT =
+  'Sie haben bestätigt, dass kein Schlüssel mehr da ist. Die Fotos sind dann freiwillig.';
 
 interface AssistentData {
   makeSlug: string;
   modelSlug: string;
   /** Freitext, wenn das Modell nicht aufgeführt ist. */
   modelOther: string;
+  /** Generationen der in der Suche gewählten Reihe (A-047); leer, wenn sie keine trägt. */
+  generationen: NonNullable<KatalogEintrag['generationen']>;
+  /** Gewählte Generation (Bezeichnung), freiwillig. */
+  generation: string;
+  /** Kennung der Reihe im Fahrzeugkatalog aus Suche oder Liste (FA-FAHRZEUGDB); leer, wenn unbekannt. */
+  reiheId: string;
+  /** Gewählte Motorisierung aus der Liste (Schlüssel) oder „frei“; leer: keine Angabe. */
+  motor: string;
+  /** Typschlüssel aus Feld 2.2 (drei Zeichen), freiwillig. */
+  typschluessel: string;
+  /** Jahr (vier Ziffern) oder `BAUJAHR_UNBEKANNT` („Weiß ich nicht“). */
   year: string;
   /** Monat der Erstzulassung, freiwillig ("1" bis "12"). */
   registrationMonth: string;
@@ -173,6 +256,8 @@ interface AssistentData {
   vin: string;
   keyKind: KeyKind | '';
   workingKeys: number | null;
+  /** Ausdrücklich bestätigt: kein Schlüssel mehr vorhanden (nur bei 0 funktionierenden Schlüsseln). */
+  keinSchluesselMehr: boolean;
   serviceId: string;
   entitlementConfirmed: boolean;
   salutation: string;
@@ -186,13 +271,11 @@ interface AssistentData {
   city: string;
   country: string;
   note: string;
-  depositAccepted: boolean;
-  /** AGB gelesen, Widerrufsbelehrung zur Kenntnis genommen. */
-  termsAccepted: boolean;
-  /** Ausdrückliches Verlangen nach Beginn vor Ende der Widerrufsfrist (§ 356 Abs. 4, § 357a Abs. 2 BGB). */
-  earlyStartRequested: boolean;
-  slotDate: string;
-  slotTime: string;
+}
+
+/** Schlüssel für die Terminstandorte: Postleitzahl, Land und Leistung. */
+function standorteKeyOf(data: AssistentData): string {
+  return [data.postalCode.trim(), data.country, data.serviceId].join('|');
 }
 
 /**
@@ -212,40 +295,97 @@ function quoteKeyOf(data: AssistentData): string {
 
 export interface AssistentProps {
   makes: VehicleMake[];
+  /** Adresse, unter der die Suche den Fahrzeugkatalog nachlädt (G-14, A-047); ohne sie bleibt nur das Markenraster. */
+  katalogAdresse?: string;
   services: CarKeyService[];
-  /** Ist ein Zahlungsdienstleister angebunden? */
-  paymentConfigured: boolean;
   /** Aufbewahrungsfristen in Tagen. */
   retentionDays: { vehicleRegistration: number; keyPhotos: number };
-  /** Aktuelles Jahr — auf dem Server ermittelt, damit Server und Browser übereinstimmen. */
+  /** Aktuelles Jahr – auf dem Server ermittelt, damit Server und Browser übereinstimmen. */
   currentYear: number;
-  /** Vorbelegung aus ?marke=, ?modell= und ?vorhanden=. */
-  preselect: { makeSlug: string; modelSlug: string; workingKeys: number | null };
-  /** Werkstatt und Telefon über dem Buchungsknopf — fehlt der Standort, entfällt die Zeile. */
+  /**
+   * Vorbelegung aus ?marke=, ?modell=, ?vorhanden= und ?leistung=. Die Leistung (geprüfte Kennung oder leer)
+   * wird gewählt, sobald die Schlüsselart dazu passt (FA-05-09).
+   */
+  preselect: {
+    makeSlug: string;
+    modelSlug: string;
+    workingKeys: number | null;
+    serviceId?: string;
+    /**
+     * Fahrzeug aus `?reihe=<Kennung>` (FZ-30, A-119), auf dem Server gegen Katalog und gepflegte Marken geprüft:
+     * gepflegtes Modell oder „Modell nicht aufgeführt“ einer gepflegten Marke. Geht vor `?marke=` und `?modell=`.
+     */
+    fahrzeug?: FahrzeugWahl;
+  };
+  /** Nummer eines stornierten Termins, dessen Anzahlung nicht einging (E-120); der Server prüft sie. */
+  vorherigerVorgang?: string;
+  /** Werkstatt und Telefon über dem Absendeknopf – fehlt der Standort, entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
+  /** Erreichbarkeit aus den Einstellungen, neben der Telefonnummer in der Hilfe bei den Unterlagen. */
+  erreichbarkeit?: Erreichbarkeit;
+  /** Regionaler Eigenbereich aus den Einstellungen (FA-KERN-03); ohne Angabe gilt 35*. */
+  eigenbereich?: OwnArea;
+  /** Fertig gerenderte Tutorial-Hinweise der Seite bei der Hilfe der Unterlagen (FA-INHALT-01B, A-071). */
+  tutorialHinweise?: { fotos?: ReactNode; fahrzeugschein?: ReactNode };
+  /** Eigene Fotos der Infokästen zu den Schlüsselarten (Global „Bildstellen“, FA-INHALT-04); ohne Foto das Fach-Icon. */
+  bildstellen?: Bildstellenfotos;
+}
+
+/**
+ * Bildstelle der Grafik im Infokasten je Schlüsselart (Global „Bildstellen“, FA-INHALT-04). Die Grafiken selbst
+ * stehen in `optionen.ts`; die Schlüssel stehen hier, weil nur dieser Schritt die Infokästen zeigt und andere
+ * Formulare `optionen.ts` für die Fotoplätze laden (A-071).
+ */
+const SCHLUESSELART_STELLE = {
+  mechanisch: { stelle: 'autoschluessel-art-mechanisch' },
+  funk: { stelle: 'autoschluessel-art-funk' },
+  klappschluessel: { stelle: 'autoschluessel-art-klapp' },
+  'smart-key': { stelle: 'autoschluessel-smart-key-notschluessel' },
+  keyless: { stelle: 'autoschluessel-art-keyless' },
+} as const satisfies Record<KeyKind, Required<Pick<ImageSlot, 'stelle'>>>;
+
+/** Erklärung zur Schlüsselart mit dem Foto ihrer Bildstelle, sonst unverändert. */
+function schluesselartHinweis(kind: KeyKind, bildstellen: Bildstellenfotos | undefined): InfoHint {
+  const info = KEY_KIND_OPTIONS[kind].info;
+  if (!info.figure) return info;
+  const figure = mitFoto({ ...info.figure, ...SCHLUESSELART_STELLE[kind] }, bildstellen);
+  return figure.bild ? { ...info, figure } : info;
 }
 
 export function Assistent({
   makes,
+  katalogAdresse,
   services,
-  paymentConfigured,
   retentionDays,
   currentYear,
   preselect,
   werkstatt,
+  erreichbarkeit,
+  vorherigerVorgang,
+  eigenbereich,
+  tutorialHinweise,
+  bildstellen,
 }: AssistentProps) {
+  const vorwahl = preselect.fahrzeug;
   const initial = useMemo<AssistentData>(
     () => ({
-      makeSlug: preselect.makeSlug,
-      modelSlug: preselect.modelSlug,
-      modelOther: '',
+      // Ein Fahrzeug aus `?reihe=` belegt wie ein Treffer der Suche vor (fahrzeugGewaehlt).
+      makeSlug: vorwahl ? vorwahl.ziel.makeSlug : preselect.makeSlug,
+      modelSlug: vorwahl ? (vorwahl.ziel.art === 'gepflegt' ? vorwahl.ziel.modelSlug : OTHER_MODEL) : preselect.modelSlug,
+      modelOther: vorwahl?.ziel.art === 'marke' ? vorwahl.ziel.modelOther : '',
+      generationen: vorwahl?.eintrag.generationen ?? [],
+      generation: '',
+      reiheId: vorwahl?.eintrag.id ?? '',
+      motor: '',
+      typschluessel: '',
       year: '',
       registrationMonth: '',
       engine: '',
       vin: '',
       keyKind: '',
       workingKeys: preselect.workingKeys,
-      serviceId: '',
+      keinSchluesselMehr: false,
+      serviceId: preselect.serviceId ?? '',
       entitlementConfirmed: false,
       salutation: '',
       firstName: '',
@@ -258,16 +398,11 @@ export function Assistent({
       city: '',
       country: COUNTRIES[0],
       note: '',
-      depositAccepted: false,
-      termsAccepted: false,
-      earlyStartRequested: false,
-      slotDate: '',
-      slotTime: '',
     }),
-    [preselect.makeSlug, preselect.modelSlug, preselect.workingKeys],
+    [preselect.makeSlug, preselect.modelSlug, preselect.workingKeys, preselect.serviceId, vorwahl],
   );
 
-  /* Dateien bleiben bewusst außerhalb des Zwischenspeichers — sie lassen
+  /* Dateien bleiben bewusst außerhalb des Zwischenspeichers – sie lassen
      sich nicht im Browserspeicher ablegen und werden nach einem Neuladen
      erneut ausgewählt. */
   const [files, setFiles] = useState<Record<UploadSlotId, PickedFile[]>>(() => ({
@@ -278,62 +413,38 @@ export function Assistent({
     fahrzeugschein: [],
   }));
 
-  /* Preis und Termine werden zusammen mit dem Schlüssel gespeichert, aus dem
-     sie ermittelt wurden. Ändert sich eine Eingabe, passt der Schlüssel nicht
-     mehr — das alte Ergebnis gilt damit automatisch als überholt. */
+  /* Der Preis zur Orientierung wird zusammen mit dem Schlüssel gespeichert, aus
+     dem er ermittelt wurde. Ändert sich eine Eingabe, passt der Schlüssel nicht
+     mehr – das alte Ergebnis gilt damit automatisch als überholt. */
   const [quoteResult, setQuoteResult] = useState<{
     key: string;
     quote: PriceQuote | null;
     error: string | null;
   } | null>(null);
 
-  const [slotsResult, setSlotsResult] = useState<{
-    key: string;
-    days: SlotsResponse | null;
-    error: string | null;
-  } | null>(null);
+  /* Terminstandorte (FA-KERN-03) hängen an Postleitzahl, Land und Leistung; der Server ermittelt sie. */
+  const [standorteResult, setStandorteResult] = useState<{ key: string; daten: StandorteResponse } | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  // Erster wählbarer Treffer der Fahrzeugsuche: „Weiter“ übernimmt ihn (A-025)
+  const [vorschlag, setVorschlag] = useState<FahrzeugWahl | null>(null);
   const [done, setDone] = useState<{
     reference: string;
-    appointment: AppointmentInfo;
-    quote: PriceQuote;
     summary: SummarySection[];
     notices: string[];
-    redirectUrl?: string;
-    /** Bis wann der Termin ohne Anzahlung reserviert bleibt (ISO). */
-    reserviertBis?: string;
+    /** Preis aus den Preisregeln als Text, nur zur Orientierung. */
+    orientierung: string | null;
   } | null>(null);
 
-  /* Preis und Zeitfenster werden über einen Schlüssel an die Eingaben
-     gebunden. Die folgenden Funktionen sind bewusst vor dem Ablauf definiert,
-     weil die Schrittprüfung sie schon beim ersten Rendern braucht. */
+  /* Der Preis zur Orientierung wird über einen Schlüssel an die Eingaben
+     gebunden. Die Funktionen sind bewusst vor dem Ablauf definiert. */
   function quoteFor(current: AssistentData): PriceQuote | null {
     return quoteResult?.key === quoteKeyOf(current) ? quoteResult.quote : null;
   }
 
-  function slotsKeyOf(current: AssistentData): string {
-    const found = quoteFor(current);
-    return `${found?.slotMinutes ?? ''}|${found?.leadTimeDays ?? ''}`;
-  }
-
-  function slotsFor(current: AssistentData): SlotsResponse | null {
-    return slotsResult?.key === slotsKeyOf(current) ? slotsResult.days : null;
-  }
-
-  /**
-   * Ein zwischengespeicherter Termin kann inzwischen vergeben sein. Erst wenn
-   * die Zeitfenster geladen sind, gilt eine Auswahl als gesichert.
-   */
-  function isSelectedSlotFree(current: AssistentData): boolean {
-    const loaded = slotsFor(current);
-    if (!loaded || !current.slotDate || !current.slotTime) return false;
-    return loaded.days.some(
-      (day) =>
-        day.date === current.slotDate &&
-        day.slots.some((entry) => entry.time === current.slotTime && entry.available),
-    );
+  function standorteFor(current: AssistentData): StandorteResponse | null {
+    return standorteResult?.key === standorteKeyOf(current) ? standorteResult.daten : null;
   }
 
   const schutz = useFormularSchutz();
@@ -359,7 +470,6 @@ export function Assistent({
     () => (make && !isOtherModel ? make.models.find((m) => m.slug === data.modelSlug) ?? null : null),
     [make, isOtherModel, data.modelSlug],
   );
-
   const keyKinds = useMemo<KeyKind[]>(() => {
     if (model) return KEY_KIND_ORDER.filter((kind) => model.keyKinds.includes(kind));
     if (!make) return [];
@@ -370,27 +480,81 @@ export function Assistent({
 
   const matchingServices = useMemo(
     () =>
-      data.keyKind
-        ? services.filter((s) => s.active && s.keyKinds.includes(data.keyKind as KeyKind))
-        : [],
-    [services, data.keyKind],
+      // Ein Zweitschlüssel braucht einen funktionierenden Schlüssel als Vorlage (E4-PROBENUTZER-01).
+      data.keyKind ? services.filter((s) => leistungPasst(s, data.keyKind as KeyKind, data.workingKeys)) : [],
+    [services, data.keyKind, data.workingKeys],
   );
   const service = useMemo(
     () => services.find((s) => s.id === data.serviceId) ?? null,
     [services, data.serviceId],
   );
 
+  /*
+   * Fahrzeugkatalog (FA-FAHRZEUGDB): dieselbe Ladung wie die Suche. Er liefert die Liste Marke → Modell, die
+   * Reihe zu einem gepflegten Modell (Generationen, Motorisierungen) und das Ziel eines Listeneintrags.
+   */
+  const katalogStand = useKatalog(katalogAdresse ?? '');
+  const katalogLaden = katalogStand.laden;
+  const katalogLadenWennDa = useMemo(() => (katalogAdresse ? katalogLaden : () => {}), [katalogAdresse, katalogLaden]);
+  const katalogMarken = useMemo(() => markenZuordnung(katalogStand.katalog, makes), [katalogStand.katalog, makes]);
+  /** Modellreihen des Katalogs je gepflegter Marke: Zahl an den Marken-Kacheln und Liste im Schritt Modell (A-091). */
+  const katalogReihenJeMarke = useMemo(() => reihenJeBestandsmarke(katalogStand.katalog, katalogMarken), [katalogStand.katalog, katalogMarken]);
+  /**
+   * Liste statt Karten im Schritt Modell, sobald der Katalog die Marke kennt (während er lädt, die Liste im
+   * Ladezustand). Ohne Katalog, bei einem Fehler oder ohne Reihen der Marke bleiben die gepflegten Modelle.
+   */
+  const modellReihen = make ? (katalogReihenJeMarke.get(make.slug) ?? []) : [];
+  const modellAusListe =
+    Boolean(katalogAdresse) && katalogStand.status !== 'fehler' && !(katalogStand.status === 'bereit' && modellReihen.length === 0);
+  /** „Mein Modell ist nicht aufgeführt“ mit eigener Bezeichnung; eine Reihe aus der Liste zählt nicht dazu. */
+  const freiesModell = isOtherModel && !data.reiheId;
+
+  /**
+   * Zahl an einer Marken-Kachel: so viele Modelle, wie der Schritt Modell danach anbietet, mit Katalog die
+   * Modellreihen der Datenbank. Solange der Katalog lädt, keine Zahl (nie eine, die gleich wieder wechselt).
+   */
+  function modellZahl(entry: VehicleMake): number | null {
+    if (!katalogAdresse || katalogStand.status === 'fehler') return entry.models.length;
+    if (katalogStand.status !== 'bereit') return null;
+    return katalogReihenJeMarke.get(entry.slug)?.length || entry.models.length;
+  }
+  /** Reihe des Katalogs: aus Suche oder Liste, sonst die Reihe, die auf das gepflegte Modell verweist. */
+  const reihe = useMemo<KatalogEintrag | null>(() => {
+    if (data.reiheId) return katalogStand.katalog.find((e) => e.id === data.reiheId) ?? null;
+    if (!data.makeSlug || !data.modelSlug || data.modelSlug === OTHER_MODEL) return null;
+    return katalogStand.katalog.find((e) => e.bestandsModell === `${data.makeSlug}/${data.modelSlug}`) ?? null;
+  }, [katalogStand.katalog, data.reiheId, data.makeSlug, data.modelSlug]);
+  /**
+   * Generationen zur Auswahl: aus der gewählten Reihe, sonst aus der Reihe des gepflegten Modells. Beim gepflegten
+   * Modell nur die, deren Bauzeitraum seine Jahre berührt (sonst böte „Golf I“ die Jahre ab 2003 an).
+   */
+  const generationen = useMemo(() => {
+    const alle = data.generationen.length > 0 ? data.generationen : (reihe?.generationen ?? []);
+    if (!model) return alle;
+    const bis = model.yearTo ?? currentYear;
+    return alle.filter((g) => !g.baujahrVon || (g.baujahrVon <= bis && (g.baujahrBis ?? currentYear) >= model.yearFrom));
+  }, [data.generationen, reihe, model, currentYear]);
+  const reiheFuerMotor = data.reiheId || reihe?.id || null;
+  useEffect(() => {
+    // Modellliste, Generationen und Motorisierungen brauchen den Katalog auch ohne Suche (Weg über das Markenraster).
+    if (flow.step.id === 'modell' || flow.step.id === 'baujahr' || flow.step.id === 'fahrzeugdaten') katalogLadenWennDa();
+  }, [flow.step.id, katalogLadenWennDa]);
+
+  /** Auswahl über die Listen Marke → Modell im ersten Schritt. */
+  const [listenMarke, setListenMarke] = useState('');
+  const [listenReihe, setListenReihe] = useState<KatalogEintrag | null>(null);
+  const listenZiel = listenReihe ? fahrzeugZiel(listenReihe, makes, katalogMarken) : null;
+
   const years = useMemo(() => {
-    const from = model
-      ? model.yearFrom
-      : make
-        ? Math.min(...make.models.map((m) => m.yearFrom))
-        : currentYear;
-    const to = model?.yearTo ?? currentYear;
-    const list: number[] = [];
-    for (let year = to; year >= from; year -= 1) list.push(year);
-    return list;
-  }, [make, model, currentYear]);
+    // Gepflegtes Modell: seine Jahre (dafür gelten Preise und Schlüsselarten). Jede andere Reihe: die Jahre aus
+    // Katalog und Generationen, ohne Bauzeitraum ab 1950 (FZ-24, A-119); früher begann die Liste beim
+    // frühesten gepflegten Modell der Marke, ein VW Käfer hatte so kein passendes Jahr.
+    const { von, bis } = model
+      ? { von: model.yearFrom, bis: model.yearTo ?? currentYear }
+      : jahreFuerReihe(reihe ?? { generationen: data.generationen }, currentYear);
+    // Gewählte Generation mit Bauzeitraum (A-047): nur ihre Jahre, sonst die Jahre wie bisher.
+    return jahreZurAuswahl(von, bis, generationen.find((g) => g.bezeichnung === data.generation));
+  }, [model, reihe, currentYear, generationen, data.generation, data.generationen]);
 
   const months = useMemo(() => {
     const formatter = new Intl.DateTimeFormat('de-DE', { month: 'long' });
@@ -401,11 +565,12 @@ export function Assistent({
   }, []);
 
   const modelName = isOtherModel ? data.modelOther.trim() : model?.name ?? '';
-  const fotosFreiwillig = schluesselfotosFreiwillig(data.workingKeys);
+  const fotosFreiwillig = schluesselfotosFreiwillig(data.workingKeys, data.keinSchluesselMehr);
 
   /* ---------- Schrittprüfung -------------------------------------------- */
 
-  function isStepComplete(current: AssistentData, stepId: string): boolean {
+  /** `dateien`: beim Absenden der Stand nach dem Warten auf die Uploads, sonst der Zustand (FA-QA-01-UPLOAD). */
+  function isStepComplete(current: AssistentData, stepId: string, dateien: Record<UploadSlotId, PickedFile[]> = files): boolean {
     switch (stepId) {
       case 'marke':
         return Boolean(current.makeSlug);
@@ -414,7 +579,7 @@ export function Assistent({
           ? current.modelOther.trim().length >= 2
           : Boolean(current.modelSlug);
       case 'baujahr':
-        return /^\d{4}$/.test(current.year);
+        return /^\d{4}$/.test(current.year) || current.year === BAUJAHR_UNBEKANNT;
       case 'fahrzeugdaten':
         return current.vin.trim() === '' || VIN_PATTERN.test(current.vin.trim());
       case 'schluesselart':
@@ -425,35 +590,24 @@ export function Assistent({
         return Boolean(current.serviceId);
       case 'schluesselfotos':
       case 'fahrzeugschein':
-        return unterlagenSchrittErfuellt(stepId, current, files);
+        return unterlagenSchrittErfuellt(stepId, current, dateien);
       case 'kontakt':
         return isContactComplete(current);
-      case 'preis':
-        return quoteFor(current) !== null;
-      case 'anzahlung':
-        return (
-          quoteFor(current) !== null
-          && current.depositAccepted
-          && current.termsAccepted
-          && current.earlyStartRequested
-        );
-      case 'termin':
-        return isSelectedSlotFree(current);
       default:
         return true;
     }
   }
 
-  function blockedHint(stepId: string): string {
+  function blockedHint(stepId: string, dateien: Record<UploadSlotId, PickedFile[]> = files): string {
     switch (stepId) {
       case 'marke':
-        return 'Bitte wählen Sie zuerst eine Marke aus.';
+        return 'Bitte wählen Sie zuerst Ihr Fahrzeug.';
       case 'modell':
         return isOtherModel
           ? 'Bitte tragen Sie die Modellbezeichnung ein.'
           : 'Bitte wählen Sie ein Modell aus.';
       case 'baujahr':
-        return 'Bitte wählen Sie das Baujahr beziehungsweise das Jahr der Erstzulassung.';
+        return 'Bitte wählen Sie das Baujahr oder das Jahr der Erstzulassung, oder „Weiß ich nicht“.';
       case 'fahrzeugdaten':
         return 'Die Fahrgestellnummer besteht aus genau 17 Zeichen. Bitte prüfen Sie die Eingabe oder lassen Sie das Feld leer.';
       case 'schluesselart':
@@ -462,18 +616,21 @@ export function Assistent({
         return 'Bitte geben Sie an, wie viele Schlüssel noch funktionieren.';
       case 'leistung':
         return 'Bitte wählen Sie die gewünschte Leistung aus.';
+      // Ein gescheiterter Upload zählt nicht als Datei; der Hinweis sagt dann, warum (FA-QA-01-UPLOAD).
       case 'schluesselfotos':
-        return 'Bitte laden Sie Vorderseite, Rückseite und Bart Ihres Schlüssels hoch.';
+        return mitUploadHinweis(
+          data.workingKeys === 0
+            ? 'Bitte laden Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels hoch oder bestätigen Sie, dass Sie keinen Schlüssel mehr haben.'
+            : 'Bitte laden Sie Vorderseite, Rückseite und Spitze Ihres Schlüssels hoch.',
+          unterlagenUploadGescheitert(stepId, data, dateien),
+        );
       case 'fahrzeugschein':
-        return 'Bitte laden Sie die Zulassungsbescheinigung hoch und bestätigen Sie Ihre Berechtigung.';
+        return mitUploadHinweis(
+          'Bitte laden Sie die Zulassungsbescheinigung hoch und bestätigen Sie Ihre Berechtigung.',
+          unterlagenUploadGescheitert(stepId, data, dateien),
+        );
       case 'kontakt':
-        return 'Bitte füllen Sie Name, E-Mail-Adresse, Telefonnummer, Postleitzahl und Ort aus.';
-      case 'preis':
-        return 'Der Preis wird noch ermittelt.';
-      case 'anzahlung':
-        return 'Bitte bestätigen Sie die Anzahlung, die AGB und den Beginn vor Ablauf der Widerrufsfrist, um fortzufahren.';
-      case 'termin':
-        return 'Bitte wählen Sie ein freies Zeitfenster aus.';
+        return `Bitte füllen Sie Name, E-Mail-Adresse, Telefonnummer, Postleitzahl und Ort aus und beschreiben Sie Ihr Anliegen kurz (mindestens ${BESCHREIBUNG_MIN} Zeichen).`;
       default:
         return '';
     }
@@ -481,59 +638,107 @@ export function Assistent({
 
   /* ---------- Auswahl zurücksetzen, wenn sich die Grundlage ändert ------- */
 
+  /** Neue Reihe: Generation, Motorisierung und Typschlüssel gelten nicht mehr. */
+  const OHNE_REIHE: Partial<AssistentData> = { generationen: [], generation: '', reiheId: '', motor: '', typschluessel: '' };
+
   function selectMake(slug: string) {
     flow.update({
       makeSlug: slug,
       modelSlug: '',
       modelOther: '',
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
       year: '',
       keyKind: '',
       serviceId: '',
-      slotDate: '',
-      slotTime: '',
-      depositAccepted: false,
     });
+  }
+
+  /**
+   * Treffer der Fahrzeugsuche: gepflegtes Modell direkt zum Baujahr, sonst „Modell nicht aufgeführt“
+   * vorbelegt. Trägt die Reihe Generationen, bietet der Schritt Baujahr sie zur Auswahl an (A-047).
+   */
+  function fahrzeugGewaehlt({ ziel, eintrag }: FahrzeugWahl) {
+    const neu: Partial<AssistentData> = {
+      makeSlug: ziel.makeSlug,
+      modelSlug: ziel.art === 'gepflegt' ? ziel.modelSlug : OTHER_MODEL,
+      modelOther: ziel.art === 'gepflegt' ? '' : ziel.modelOther,
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
+      generationen: eintrag.generationen ?? [],
+      reiheId: eintrag.id,
+      year: '',
+      keyKind: '',
+      serviceId: '',
+    };
+    flow.updateAndGoTo(neu, ziel.art === 'gepflegt' ? 'baujahr' : 'modell');
   }
 
   function selectModel(slug: string) {
     flow.update({
       modelSlug: slug,
       modelOther: '',
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
       year: '',
       keyKind: '',
       serviceId: '',
-      slotDate: '',
-      slotTime: '',
-      depositAccepted: false,
+    });
+  }
+
+  /**
+   * Modellreihe aus der Liste im Schritt Modell (A-091): ein gepflegtes Modell wie seine Karte, jede andere Reihe
+   * als „Modell nicht aufgeführt“ mit ihrem Namen, beide mit Reihe (Generationen, Motorisierungen) wie ein
+   * Treffer der Suche. Gepflegt zählt nur ein Modell der gewählten Marke.
+   */
+  function modellReiheGewaehlt(eintrag: KatalogEintrag | null) {
+    if (!eintrag) {
+      selectModel('');
+      return;
+    }
+    const ziel = fahrzeugZiel(eintrag, makes, katalogMarken);
+    const gepflegt = ziel.art === 'gepflegt' && ziel.makeSlug === data.makeSlug ? ziel.modelSlug : '';
+    flow.update({
+      modelSlug: gepflegt || OTHER_MODEL,
+      modelOther: gepflegt ? '' : eintrag.reihe,
+      ...OHNE_REIHE,
+      ...(data.motor ? { engine: '' } : {}),
+      generationen: eintrag.generationen ?? [],
+      reiheId: eintrag.id,
+      year: '',
+      keyKind: '',
+      serviceId: '',
     });
   }
 
   function selectKeyKind(kind: string) {
     flow.update({
       keyKind: kind as KeyKind,
-      serviceId: '',
-      slotDate: '',
-      slotTime: '',
-      depositAccepted: false,
+      // Leistung aus der Adresse (etwa von der Seite Fahrzeugöffnung), wenn sie zur Art passt (FA-05-09).
+      serviceId: vorgewaehlteLeistung(preselect.serviceId ?? '', services, kind as KeyKind, data.workingKeys),
     });
   }
 
   function selectService(id: string) {
-    flow.update({ serviceId: id, slotDate: '', slotTime: '', depositAccepted: false });
+    flow.update({ serviceId: id });
   }
 
   function selectWorkingKeys(value: number) {
-    flow.update({ workingKeys: value, slotDate: '', slotTime: '', depositAccepted: false });
+    // Totalverlust gilt nur bei 0 funktionierenden Schlüsseln (FA-KERN-02).
+    // Eine vorgewählte Leistung, die zur neuen Zahl nicht mehr passt (Zweitschlüssel ohne Vorlage, Ersatz bei Verlust trotz
+    // funktionierendem Schlüssel), entfällt.
+    const serviceId = vorgewaehlteLeistung(data.serviceId, services, data.keyKind, value) || (data.keyKind ? '' : data.serviceId);
+    flow.update({ workingKeys: value, keinSchluesselMehr: value === 0 && data.keinSchluesselMehr, serviceId });
   }
 
   function setSlotFiles(slot: UploadSlotId, next: PickedFile[]) {
     setFiles((prev) => ({ ...prev, [slot]: next }));
   }
 
-  /* ---------- Preis ermitteln ------------------------------------------- */
+  /* ---------- Preis zur Orientierung ermitteln -------------------------- */
 
-  const needsQuote =
-    flow.step.id === 'preis' || flow.step.id === 'anzahlung' || flow.step.id === 'termin';
+  // Nur als unverbindliche Orientierung im letzten Schritt; der Server prüft beim Absenden selbst.
+  const needsQuote = flow.step.id === 'absenden';
   const hasQuoteInputs = Boolean(
     data.makeSlug && data.serviceId && data.keyKind && data.workingKeys !== null,
   );
@@ -572,82 +777,61 @@ export function Assistent({
     };
   }, [needsQuote, hasQuoteInputs, quoteKey, data.makeSlug, model?.slug, data.serviceId, data.keyKind, data.workingKeys]);
 
-  /* ---------- Termine laden --------------------------------------------- */
+  /* ---------- Terminstandorte laden (FA-KERN-03) ------------------------- */
 
-  const isSlotStep = flow.step.id === 'termin';
-  const slotMinutes = quote?.slotMinutes ?? null;
-  const leadTimeDays = quote?.leadTimeDays ?? null;
-  const slotsKey = slotsKeyOf(data);
-  const slots = slotsFor(data);
-  const slotsError = slotsResult?.key === slotsKey ? slotsResult.error : null;
-  const slotsLoading = isSlotStep && slotMinutes !== null && slotsResult?.key !== slotsKey;
-  const staleSlotSelection = Boolean(data.slotDate) && slots !== null && !isSelectedSlotFree(data);
+  /* Nur für den Hinweis im Kontaktschritt: Termine in der Werkstatt, außer der Server bietet einen
+     Partnerbetrieb an. Den Terminort wählt der Kunde erst bei der Buchung nach der Freigabe. */
+  const standorteKey = standorteKeyOf(data);
+  const standorte = standorteFor(data);
+  const kontaktVollstaendig = isContactComplete(data);
+  const needsStandorte = flow.step.id === 'kontakt' || flow.step.id === 'absenden';
 
   useEffect(() => {
-    if (!isSlotStep || slotMinutes === null || leadTimeDays === null) return;
-
+    if (!needsStandorte || !kontaktVollstaendig) return;
     let cancelled = false;
-    const failure = 'Die freien Termine konnten nicht geladen werden. Bitte versuchen Sie es erneut.';
-
-    fetchSlots(slotMinutes, leadTimeDays)
-      .then((response) => {
-        if (cancelled) return;
-        setSlotsResult(
-          response.error
-            ? { key: slotsKey, days: null, error: response.error }
-            : { key: slotsKey, days: response, error: null },
-        );
+    fetchTerminstandorte({ postleitzahl: data.postalCode.trim(), land: data.country, leistung: data.serviceId })
+      .then((daten) => {
+        if (!cancelled) setStandorteResult({ key: standorteKey, daten });
       })
       .catch(() => {
-        if (!cancelled) setSlotsResult({ key: slotsKey, days: null, error: failure });
+        // Ohne Antwort bleibt es beim Werkstatttermin wie bisher.
+        if (!cancelled) setStandorteResult({ key: standorteKey, daten: { standorte: [{ standort: 'werkstatt', weg: 'hauptzentrale' }], ohnePartner: false } });
       });
-
     return () => {
       cancelled = true;
     };
-  }, [isSlotStep, slotMinutes, leadTimeDays, slotsKey]);
+  }, [needsStandorte, kontaktVollstaendig, standorteKey, data.postalCode, data.country, data.serviceId]);
 
   /* ---------- Zusammenfassung und Absenden ------------------------------ */
 
   function buildUploads(): Array<Omit<UploadRef, 'id' | 'uploadedAt'>> {
     const result: Array<Omit<UploadRef, 'id' | 'uploadedAt'>> = [];
+    // Jede Datei mit ihrem Steckplatz (FA-KERN-02); der Server prüft die drei Pflichtaufnahmen daran.
     for (const slot of KEY_PHOTO_SLOTS) {
       for (const file of files[slot.id]) {
-        result.push(alsUpload(file, 'schluesselfoto'));
+        result.push(alsUpload(file, 'schluesselfoto', slot.steckplatz));
       }
     }
     for (const file of files.fahrzeugschein) {
-      result.push(alsUpload(file, 'fahrzeugschein'));
+      result.push(alsUpload(file, 'fahrzeugschein', 'fahrzeugschein'));
     }
     return result;
   }
 
-  function priceValue(current: PriceQuote): string {
-    if (current.mode === 'fest' && current.priceCents !== undefined) {
-      return formatCents(current.priceCents);
-    }
-    if (current.mode === 'rahmen') {
-      if (current.priceFromCents !== undefined && current.priceToCents !== undefined) {
-        return `${formatCents(current.priceFromCents)} — ${formatCents(current.priceToCents)}`;
-      }
-      if (current.priceFromCents !== undefined) return `ab ${formatCents(current.priceFromCents)}`;
-      return 'Preisrahmen wird nach Prüfung genannt';
-    }
-    return 'Wird vor der verbindlichen Buchung geprüft';
-  }
-
-  function buildSummary(current: PriceQuote): SummarySection[] {
+  /** Angaben des Kunden. Leistung, Marke und Modell setzt der Server aus den Stammdaten, den Preis zur Orientierung ebenso. */
+  function buildSummary(current: PriceQuote | null): SummarySection[] {
     const vehicleRows = [
-      { label: 'Marke', value: make?.name ?? '—' },
+      { label: 'Marke', value: make?.name ?? '–' },
       {
         label: 'Modell',
-        value: isOtherModel ? `${modelName} (nicht in der Liste aufgeführt)` : modelName || '—',
+        value: isOtherModel ? `${modelName} (nicht in der Liste aufgeführt)` : modelName || '–',
       },
+      ...(data.generation ? [{ label: 'Generation', value: data.generation }] : []),
       {
         label: 'Baujahr / Erstzulassung',
-        value: data.registrationMonth
+        value: data.registrationMonth && data.year !== BAUJAHR_UNBEKANNT
           ? `${months.find((m) => m.value === data.registrationMonth)?.label ?? ''} ${data.year}`
-          : data.year,
+          : baujahrText(data.year),
       },
     ];
     if (data.engine.trim()) vehicleRows.push({ label: 'Motorisierung', value: data.engine.trim() });
@@ -655,10 +839,10 @@ export function Assistent({
       vehicleRows.push({ label: 'Fahrgestellnummer', value: data.vin.trim().toUpperCase() });
     }
 
-    const keyKindLabel = data.keyKind ? KEY_KIND_OPTIONS[data.keyKind as KeyKind].label : '—';
+    const keyKindLabel = data.keyKind ? KEY_KIND_OPTIONS[data.keyKind as KeyKind].label : '–';
     const anzahlFotos = KEY_PHOTO_SLOTS.reduce((sum, slot) => sum + files[slot.id].length, 0);
     const workingKeysLabel =
-      WORKING_KEYS_OPTIONS.find((option) => option.value === data.workingKeys)?.label ?? '—';
+      WORKING_KEYS_OPTIONS.find((option) => option.value === data.workingKeys)?.label ?? '–';
 
     const sections: SummarySection[] = [
       { title: 'Fahrzeug', rows: vehicleRows },
@@ -667,45 +851,10 @@ export function Assistent({
         rows: [
           { label: 'Schlüsselart', value: keyKindLabel },
           { label: 'Funktionierende Schlüssel', value: workingKeysLabel },
-          { label: 'Gewünschte Leistung', value: service?.label ?? '—' },
-          {
-            label: 'Fahrzeug beim Termin',
-            value: current.requiresVehicleOnSite ? 'wird benötigt' : 'nicht zwingend nötig',
-          },
-        ],
-      },
-      {
-        title: 'Preis und Anzahlung',
-        rows: [
-          {
-            label:
-              current.mode === 'fest'
-                ? 'Gesamtpreis'
-                : current.mode === 'rahmen'
-                  ? 'Preisrahmen'
-                  : 'Preis',
-            value: priceValue(current),
-          },
-          { label: 'Anzahlung', value: formatCents(current.depositCents) },
-          ...(current.mode === 'fest' && current.remainderCents !== undefined
-            ? [{ label: 'Restbetrag beim Termin', value: formatCents(current.remainderCents) }]
+          { label: 'Gewünschte Leistung', value: service?.label ?? '–' },
+          ...(current
+            ? [{ label: 'Fahrzeug beim Termin', value: current.requiresVehicleOnSite ? 'wird benötigt' : 'nicht zwingend nötig' }]
             : []),
-        ],
-      },
-      {
-        title: 'Termin',
-        rows: [
-          { label: 'Datum', value: data.slotDate },
-          { label: 'Uhrzeit', value: `${data.slotTime} Uhr` },
-          { label: 'Eingeplante Dauer', value: formatDuration(current.slotMinutes) },
-          {
-            label: 'Art des Termins',
-            value: terminBeimKunden(data.serviceId)
-              ? 'Bei Ihrem Fahrzeug (Ort nach telefonischer Absprache)'
-              : current.requiresVehicleOnSite
-                ? 'In der Werkstatt, mit Fahrzeug'
-                : 'In der Werkstatt',
-          },
         ],
       },
       {
@@ -730,7 +879,7 @@ export function Assistent({
               .filter(Boolean)
               .join(', '),
           },
-          ...(data.note.trim() ? [{ label: 'Ihre Nachricht', value: data.note.trim() }] : []),
+          { label: 'Ihr Anliegen', value: data.note.trim() },
         ],
       },
       {
@@ -751,22 +900,23 @@ export function Assistent({
     return sections;
   }
 
-  /** Erster Schritt, der noch nicht vollständig ist — sonst null. */
-  function firstIncompleteStep(): FlowStep | null {
-    return STEPS.find((step) => !isStepComplete(data, step.id)) ?? null;
+  /** Erster Schritt, der noch nicht vollständig ist – sonst null. */
+  function firstIncompleteStep(dateien: Record<UploadSlotId, PickedFile[]> = files): FlowStep | null {
+    return STEPS.find((step) => !isStepComplete(data, step.id, dateien)) ?? null;
   }
 
   async function handleSubmit() {
-    if (!quote || !data.slotDate || !data.slotTime) return;
     // Laufende Uploads abschließen, damit ihre Kennungen mitgehen.
     await uploadsAbwarten();
 
     /* Ein geladener Zwischenstand enthält keine Dateien mehr. Deshalb vor dem
-       Absenden noch einmal jeden Schritt prüfen und notfalls dorthin zurück. */
-    const incomplete = firstIncompleteStep();
+       Absenden noch einmal jeden Schritt prüfen und notfalls dorthin zurück. Maßgeblich
+       ist der Stand nach dem Warten: Ein Upload kann inzwischen gescheitert sein (FA-QA-01-UPLOAD). */
+    const dateienJetzt = aktuelleFelder(files, uploadErgebnisVon);
+    const incomplete = firstIncompleteStep(dateienJetzt);
     if (incomplete) {
       setSubmitError(
-        `Bitte ergänzen Sie zuerst den Schritt „${incomplete.title}“. ${blockedHint(incomplete.id)}`,
+        `Bitte ergänzen Sie zuerst den Schritt „${incomplete.title}“. ${blockedHint(incomplete.id, dateienJetzt)}`,
       );
       flow.goTo(incomplete.id);
       return;
@@ -775,21 +925,14 @@ export function Assistent({
     setSubmitting(true);
     setSubmitError(null);
 
-    const appointment: AppointmentInfo = {
-      date: data.slotDate,
-      time: data.slotTime,
-      durationMinutes: quote.slotMinutes,
-      // Online gebuchte Termine finden in der Werkstatt statt (Erg. Leitfaden §1),
-      // Leistungen beim Fahrzeug des Kunden (Fahrzeugöffnung) nach Absprache.
-      location: buchungsOrt(data.serviceId),
-    };
     const summary = buildSummary(quote);
 
     try {
+      // Kostenlose Anfrage (B28-AUTO-01): ohne Termin, ohne Zahlung, ohne Zustimmung zu Zahlungsbedingungen.
       const result = await submitRecord({
-        kind: 'termin',
+        kind: 'anfrage',
         area: 'autoschluessel',
-        process: 'termin-mit-anzahlung',
+        process: 'gefuehrte-anfrage',
         contact: {
           salutation: data.salutation || undefined,
           firstName: data.firstName.trim(),
@@ -803,36 +946,31 @@ export function Assistent({
           country: data.country,
         },
         payload: {
+          quelle: AUTOSCHLUESSEL_ANFRAGE_QUELLE,
+          ...(vorherigerVorgang ? { vorherigerVorgang } : {}),
           makeSlug: data.makeSlug,
           makeName: make?.name,
           modelSlug: isOtherModel ? null : model?.slug,
           modelName,
           modelNotListed: isOtherModel,
           year: data.year,
-          registrationMonth: data.registrationMonth || null,
+          registrationMonth: data.year === BAUJAHR_UNBEKANNT ? null : data.registrationMonth || null,
+          generation: data.generation || null,
           engine: data.engine.trim() || null,
+          typschluessel: data.typschluessel || null,
+          fahrzeugreihe: reiheFuerMotor,
           vin: data.vin.trim().toUpperCase() || null,
           keyKind: data.keyKind,
           workingKeys: data.workingKeys,
+          keinSchluesselMehr: data.workingKeys === 0 && data.keinSchluesselMehr,
           serviceId: data.serviceId,
           serviceLabel: service?.label,
-          note: data.note.trim() || null,
+          note: data.note.trim(),
           entitlementConfirmed: data.entitlementConfirmed,
-          depositAccepted: data.depositAccepted,
-        },
-        // Pflicht-Zustimmungen — der Server prüft sie und speichert sie mit Zeitpunkt.
-        consents: {
-          terms: data.termsAccepted,
-          deposit: data.depositAccepted,
-          authorization: data.entitlementConfirmed,
-          earlyStart: data.earlyStartRequested,
         },
         summary,
         uploads: buildUploads(),
-        quote,
-        appointment,
-        // Der Server leitet Preis, Anzahlung und Terminlänge aus diesen
-        // Angaben selbst her und prüft das Zeitfenster erneut.
+        // Der Server prüft Fahrzeug und Leistung gegen die Stammdaten; ein Preis daraus ist nur Orientierung.
         verify: {
           kind: 'autoschluessel',
           makeSlug: data.makeSlug,
@@ -841,31 +979,20 @@ export function Assistent({
           keyKind: data.keyKind as KeyKind,
           workingKeys: data.workingKeys ?? 0,
         },
-        payment: {
-          scope: 'anzahlung',
-          amountCents: quote.depositCents,
-          description: `Anzahlung für ${service?.label ?? 'Autoschlüssel-Leistung'}`,
-        },
         schutz: await schutz.daten(),
       });
       schutz.antwortBeachten(result);
 
       if (result.ok && result.reference) {
-        // Messung (nur mit Einwilligung in die Statistik): Terminanfrage abgesendet.
+        // Messung (nur mit Einwilligung in die Statistik): Anfrage zum Termin abgesendet.
         aktionMelden('terminanfrage', 'autoschluessel');
         setDone({
           reference: result.reference,
-          appointment,
-          quote,
           summary,
           notices: result.notices,
-          redirectUrl: result.redirectUrl,
-          // Stripe hält die Zahlungsseite 31 Minuten offen — angezeigt wird die sichere Untergrenze.
-          reserviertBis: result.redirectUrl ? new Date(Date.now() + 30 * 60 * 1000).toISOString() : undefined,
+          orientierung: quote ? orientierungText(quote) : null,
         });
         clearFlow(FLOW_ID);
-        // Wie in der Kasse: sofort zur Zahlungsseite. Ohne Anzahlung wird das Zeitfenster wieder frei.
-        if (result.redirectUrl) window.location.assign(result.redirectUrl);
       } else {
         setSubmitError(
           result.error ?? 'Ihre Anfrage konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.',
@@ -880,36 +1007,43 @@ export function Assistent({
 
   if (done) {
     return (
-      <Bestaetigung
+      <AnfrageBestaetigung
         reference={done.reference}
-        appointment={done.appointment}
-        quote={done.quote}
         summary={done.summary}
         notices={done.notices}
-        redirectUrl={done.redirectUrl}
-        reserviertBis={done.reserviertBis}
-        werkstatt={werkstatt?.standort}
+        orientierung={done.orientierung}
       />
     );
   }
 
   /* ---------- Darstellung der einzelnen Schritte ------------------------ */
 
-  /* Bei Totalverlust ersetzt ein eigener Hinweis den des Fotoschritts —
-     der Rahmen zeigt den Hinweis aus dem aktuellen Schritt. */
+  /* Ohne funktionierenden Schlüssel ersetzt ein eigener Hinweis den des Fotoschritts: vor der Bestätigung
+     der Weg dorthin, danach die Bestätigung selbst. Der Rahmen zeigt den Hinweis aus dem aktuellen Schritt. */
   const anzeigeFlow =
-    flow.step.id === 'schluesselfotos' && fotosFreiwillig
-      ? { ...flow, step: { ...flow.step, hint: HINWEIS_OHNE_SCHLUESSEL } }
+    flow.step.id === 'schluesselfotos' && data.workingKeys === 0
+      ? { ...flow, step: { ...flow.step, hint: fotosFreiwillig ? HINWEIS_KEIN_SCHLUESSEL_BESTAETIGT : HINWEIS_OHNE_SCHLUESSEL } }
       : flow;
+
+  // Telefon und Erreichbarkeit für Hilfe und Fehlermeldung (FA-QA-02).
+  const hilfe = { telefon: werkstatt?.telefon, erreichbarkeit };
+  const dateienGewaehlt = Object.values(files).some((liste) => liste.length > 0);
 
   return (
     <FlowShell
       flow={anzeigeFlow}
-      title="Autoschlüssel: Anfrage mit Termin"
-      submitLabel="Zahlungspflichtig buchen"
+      ungesichert={dateienGewaehlt}
+      mitDateien
+      title="Autoschlüssel: kostenlose Anfrage"
+      submitLabel="Kostenlos anfragen"
       onSubmit={handleSubmit}
       submitting={submitting}
       blockedHint={blockedHint(flow.step.id)}
+      vorschlag={
+        flow.step.id === 'marke' && !data.makeSlug && vorschlag
+          ? { hinweis: `Weiter mit ${vorschlag.ziel.name}`, onWeiter: () => fahrzeugGewaehlt(vorschlag) }
+          : null
+      }
       raster="seite"
       schutz={schutz}
       abschlussHinweis={
@@ -918,64 +1052,161 @@ export function Assistent({
         )
       }
     >
-      {submitError && (
-        <Alert tone="warning" title="Absenden nicht möglich" className="mb-5">
-          {submitError}
-        </Alert>
-      )}
+      {submitError && <AbsendeFehler fehler={submitError} hilfe={hilfe} className="mb-5" />}
 
-      {/* 1 — Marke */}
+      {/* 1 – Marke */}
       {flow.step.id === 'marke' && (
         <div className="space-y-4">
+          {/* Fahrzeug aus dem Link (?reihe=, A-119): sichtbar übernommen, ein Klick führt weiter wie ein Treffer. */}
+          {vorwahl && data.reiheId === vorwahl.eintrag.id && (
+            <div data-block="fahrzeug-aus-link" className="rounded-karte border border-accent/40 bg-surface p-4 text-small">
+              <p className="text-foreground">
+                Aus dem Link übernommen: <strong>{vorwahl.ziel.name}</strong>
+              </p>
+              <button
+                type="button"
+                onClick={() => fahrzeugGewaehlt(vorwahl)}
+                className="mt-1 inline-flex min-h-touch items-center font-semibold text-accent hover:underline"
+              >
+                {vorwahl.ziel.art === 'gepflegt' ? 'Weiter zum Baujahr' : 'Weiter zum Modell'}
+              </button>
+            </div>
+          )}
+          {katalogAdresse && (
+            <>
+              <FahrzeugSuche katalogAdresse={katalogAdresse} makes={makes} onWahl={fahrzeugGewaehlt} onVorschlag={setVorschlag} mitQuelle={false} nichtGefunden={false} />
+              {/* Alle Marken und Modelle über Listen (FA-FAHRZEUGDB, A-089). */}
+              <div className="space-y-3 rounded-karte bg-surface-muted p-5 sm:p-6">
+                <p className="text-caption font-semibold text-foreground-muted">Oder aus der Liste wählen</p>
+                <MarkeModellAuswahl
+                  katalog={katalogStand.katalog}
+                  status={katalogStand.status}
+                  laden={katalogLadenWennDa}
+                  marke={listenMarke}
+                  reiheId={listenReihe?.id ?? ''}
+                  onMarke={setListenMarke}
+                  onReihe={(eintrag) => {
+                    setListenReihe(eintrag);
+                    const ziel = eintrag ? fahrzeugZiel(eintrag, makes, katalogMarken) : null;
+                    // Wie der erste Treffer der Suche: „Weiter“ übernimmt das gewählte Fahrzeug (A-025).
+                    setVorschlag(eintrag && ziel && ziel.art !== 'anfrage' ? { ziel, eintrag } : null);
+                  }}
+                />
+                {listenReihe && listenZiel && (
+                  listenZiel.art === 'anfrage' ? (
+                    <p className="text-small text-foreground-muted">
+                      Für den {listenZiel.name} prüfen wir Ihre Angaben persönlich.{' '}
+                      <Link href={anfrageHref({ marke: listenReihe.marke, reihe: listenReihe.reihe })} className="font-semibold text-accent hover:underline">
+                        Weiter zur Anfrage mit Fahrzeugschein und drei Schlüsselfotos
+                      </Link>
+                    </p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => fahrzeugGewaehlt({ ziel: listenZiel, eintrag: listenReihe })}
+                      className="inline-flex min-h-touch items-center text-body font-semibold text-accent hover:underline"
+                    >
+                      Weiter mit {listenZiel.name}
+                    </button>
+                  )
+                )}
+              </div>
+              <p className="pt-2 text-caption font-semibold text-foreground-muted">Oder Marke wählen</p>
+            </>
+          )}
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
-            {makes.map((entry) => (
-              <OptionCard
-                key={entry.id}
-                name="marke"
-                value={entry.slug}
-                checked={data.makeSlug === entry.slug}
-                onSelect={selectMake}
-                title={entry.name}
-                description={<span className="whitespace-nowrap font-mono tabular-nums">{entry.models.length} Modelle</span>}
-              />
-            ))}
+            {makes.map((entry) => {
+              // Zahl wie im Schritt Modell danach (A-091); während der Katalog lädt, eine leere Zeile gleicher Höhe.
+              const zahl = modellZahl(entry);
+              return (
+                <OptionCard
+                  key={entry.id}
+                  name="marke"
+                  value={entry.slug}
+                  checked={data.makeSlug === entry.slug}
+                  onSelect={selectMake}
+                  title={entry.name}
+                  description={
+                    <span className="whitespace-nowrap tabular-nums">
+                      {zahl === null ? ' ' : `${zahl} ${zahl === 1 ? 'Modell' : 'Modelle'}`}
+                    </span>
+                  }
+                />
+              );
+            })}
           </div>
-          {/* Fehlt die Marke, führt der Weg über die allgemeine Anfrage mit vorgewähltem Bereich. */}
-          <p className="text-small leading-relaxed text-foreground-muted">
-            Ihre Marke ist nicht dabei?{' '}
-            <Link href={ANFRAGE_OHNE_MARKE} className="font-semibold text-primary hover:underline">
-              Fall schildern
-            </Link>
-          </p>
+          {/* Fester Block am Ende des Fahrzeugschritts (FA-KERN-02B): Fahrzeug nicht gefunden, mit Telefon. */}
+          <FahrzeugNichtGefunden href={ANFRAGE_OHNE_MARKE} telefon={werkstatt?.telefon} erreichbarkeit={erreichbarkeit} />
+          {/* Quelle des Katalogs am Ende des Schritts statt im Arbeitsfluss (A-025, MA-17) */}
+          {katalogAdresse && <p className="text-caption text-foreground-muted">{KATALOG_QUELLE}</p>}
         </div>
       )}
 
-      {/* 2 — Modell */}
+      {/* 2 – Modell */}
       {flow.step.id === 'modell' && make && (
         <div className="space-y-4">
-          <div className="grid gap-2 sm:grid-cols-2">
-            {make.models.map((entry) => (
+          {modellAusListe ? (
+            <>
+              {/* Alle Modellreihen der Marke aus dem Fahrzeugkatalog, so viele wie an der Kachel (A-091). */}
+              <Field
+                label="Modell"
+                hint={
+                  katalogStand.status === 'bereit'
+                    ? `${modellReihen.length} ${modellReihen.length === 1 ? 'Modellreihe' : 'Modellreihen'} von ${make.name}`
+                    : undefined
+                }
+              >
+                {({ id, describedBy }) => (
+                  <Select
+                    id={id}
+                    aria-describedby={describedBy}
+                    value={reihe && modellReihen.some((r) => r.id === reihe.id) ? reihe.id : ''}
+                    disabled={katalogStand.status !== 'bereit'}
+                    onChange={(event) => modellReiheGewaehlt(modellReihen.find((r) => r.id === event.target.value) ?? null)}
+                  >
+                    <option value="">{katalogStand.status === 'bereit' ? 'Bitte wählen' : 'Liste wird geladen …'}</option>
+                    {modellReihen.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.reihe}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
               <OptionCard
-                key={entry.id}
                 name="modell"
-                value={entry.slug}
-                checked={data.modelSlug === entry.slug}
+                value={OTHER_MODEL}
+                checked={freiesModell}
                 onSelect={selectModel}
-                title={entry.name}
-                description={`ab ${entry.yearFrom}${entry.yearTo ? ` bis ${entry.yearTo}` : ''}`}
+                title="Mein Modell ist nicht aufgeführt"
+                description="Wir ordnen Ihr Fahrzeug anhand Ihrer Angaben und Fotos manuell zu."
               />
-            ))}
-            <OptionCard
-              name="modell"
-              value={OTHER_MODEL}
-              checked={isOtherModel}
-              onSelect={selectModel}
-              title="Mein Modell ist nicht aufgeführt"
-              description="Wir ordnen Ihr Fahrzeug anhand Ihrer Angaben und Fotos manuell zu."
-            />
-          </div>
+            </>
+          ) : (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {make.models.map((entry) => (
+                <OptionCard
+                  key={entry.id}
+                  name="modell"
+                  value={entry.slug}
+                  checked={data.modelSlug === entry.slug}
+                  onSelect={selectModel}
+                  title={entry.name}
+                  description={`ab ${entry.yearFrom}${entry.yearTo ? ` bis ${entry.yearTo}` : ''}`}
+                />
+              ))}
+              <OptionCard
+                name="modell"
+                value={OTHER_MODEL}
+                checked={freiesModell}
+                onSelect={selectModel}
+                title="Mein Modell ist nicht aufgeführt"
+                description="Wir ordnen Ihr Fahrzeug anhand Ihrer Angaben und Fotos manuell zu."
+              />
+            </div>
+          )}
 
-          {isOtherModel && (
+          {freiesModell && (
             <Field
               label="Modellbezeichnung"
               required
@@ -1000,9 +1231,41 @@ export function Assistent({
         </div>
       )}
 
-      {/* 3 — Baujahr / Erstzulassung */}
+      {/* 3 – Baujahr / Erstzulassung */}
       {flow.step.id === 'baujahr' && (
         <div className="grid gap-4 sm:grid-cols-2">
+          {make && (
+            <p className="flex flex-wrap items-baseline gap-x-3 text-body text-foreground sm:col-span-2">
+              <span>
+                Ihr Fahrzeug: <strong className="font-semibold">{make.name} {isOtherModel ? data.modelOther : (model?.name ?? '')}</strong>
+              </span>
+              <button type="button" onClick={() => flow.goTo('marke')} className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline">
+                Ändern
+              </button>
+            </p>
+          )}
+          {/* Generation nur bei Reihen, die welche tragen (A-047); sonst bleibt es beim Baujahr. */}
+          {generationen.length > 0 && (
+            <div className="sm:col-span-2">
+              <Field label="Generation (freiwillig)" hint="Mit bekanntem Bauzeitraum grenzt sie die Jahre ein. Quelle der Generationen: Wikidata (CC0).">
+                {({ id, describedBy }) => (
+                  <Select
+                    id={id}
+                    aria-describedby={describedBy}
+                    value={data.generation}
+                    onChange={(event) => flow.update({ generation: event.target.value, year: '' })}
+                  >
+                    <option value="">Weiß ich nicht</option>
+                    {generationen.map((g) => (
+                      <option key={g.bezeichnung} value={g.bezeichnung}>
+                        {generationText(g)}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
+            </div>
+          )}
           <Field
             label="Jahr"
             required
@@ -1010,7 +1273,7 @@ export function Assistent({
               title: 'Wo Sie das Jahr finden',
               body:
                 'Das Datum der Erstzulassung steht in der Zulassungsbescheinigung Teil I unter Feld B. '
-                + 'Wenn Sie unsicher sind, nehmen Sie das Baujahr — wir gleichen es mit Ihren Fotos ab.',
+                + 'Wenn Sie unsicher sind, nehmen Sie das Baujahr – wir gleichen es mit Ihren Fotos ab.',
             }}
           >
             {({ id, describedBy, invalid }) => (
@@ -1018,11 +1281,13 @@ export function Assistent({
                 id={id}
                 aria-describedby={describedBy}
                 invalid={invalid}
-                className="font-mono tabular-nums"
+                className="tabular-nums"
                 value={data.year}
                 onChange={(event) => flow.set('year', event.target.value)}
               >
                 <option value="">Bitte wählen</option>
+                {/* Baujahr Pflicht oder ausdrücklich „weiß ich nicht“ (B28-AUTO-01); wir gleichen es mit den Unterlagen ab. */}
+                <option value={BAUJAHR_UNBEKANNT}>Weiß ich nicht</option>
                 {years.map((year) => (
                   <option key={year} value={String(year)}>
                     {year}
@@ -1053,6 +1318,19 @@ export function Assistent({
             )}
           </Field>
 
+          {/* Älter als das gepflegte Modell (FZ-24): kein Online-Preis, darum die Anfrage ohne Preis; Preise bleiben unberührt (G9). */}
+          {model && make && (
+            <p className="text-small text-foreground-muted sm:col-span-2">
+              Ihr Fahrzeug ist älter als Baujahr {model.yearFrom}? Dafür nennen wir online keinen Preis.{' '}
+              <Link
+                href={anfrageHref({ marke: reihe?.marke ?? make.name, reihe: reihe?.reihe ?? model.name })}
+                className="font-semibold text-accent hover:underline"
+              >
+                Fahrzeug ohne Online-Preis anfragen
+              </Link>
+            </p>
+          )}
+
           {model?.notes && (
             <Alert tone="info" title="Hinweis zu diesem Modell" className="sm:col-span-2">
               {model.notes}
@@ -1061,23 +1339,16 @@ export function Assistent({
         </div>
       )}
 
-      {/* 4 — Freiwillige Fahrzeugdaten */}
+      {/* 4 – Freiwillige Fahrzeugdaten */}
       {flow.step.id === 'fahrzeugdaten' && (
         <div className="space-y-5">
-          <Field
-            label="Motorisierung (freiwillig)"
-            hint="Zum Beispiel Leistung in kW oder die Motorkennung aus dem Fahrzeugschein."
-          >
-            {({ id, describedBy }) => (
-              <TextInput
-                id={id}
-                aria-describedby={describedBy}
-                value={data.engine}
-                onChange={(event) => flow.set('engine', event.target.value)}
-                autoComplete="off"
-              />
-            )}
-          </Field>
+          {/* Motorisierung aus der Liste der Reihe (KBA FZ 2.2) mit Typschlüssel, sonst frei (FA-FAHRZEUGDB). */}
+          <MotorisierungAuswahl
+            key={reiheFuerMotor ?? 'ohne-reihe'}
+            reiheId={reiheFuerMotor}
+            wahl={{ motor: data.motor, typschluessel: data.typschluessel, angabe: data.engine }}
+            onWahl={(wahl: MotorWahl) => flow.update({ motor: wahl.motor, typschluessel: wahl.typschluessel, engine: wahl.angabe })}
+          />
 
           <Field
             label="Fahrgestellnummer / FIN (freiwillig)"
@@ -1109,14 +1380,14 @@ export function Assistent({
               Die Fahrgestellnummer ist ein personenbezogenes Datum, weil sie sich einem Fahrzeug und
               damit seiner Halterin oder seinem Halter zuordnen lässt. Wir verwenden sie
               ausschließlich zur technischen Zuordnung des Schlüssels innerhalb dieses Vorgangs und
-              geben sie nicht zu anderen Zwecken weiter. Die Angabe ist freiwillig — ohne sie können
+              geben sie nicht zu anderen Zwecken weiter. Die Angabe ist freiwillig – ohne sie können
               wir Ihren Auftrag ebenfalls bearbeiten.
             </p>
           </Alert>
         </div>
       )}
 
-      {/* 5 — Schlüsselart */}
+      {/* 5 – Schlüsselart */}
       {flow.step.id === 'schluesselart' && (
         <div className="space-y-4">
           {keyKinds.length === 0 && (
@@ -1135,7 +1406,7 @@ export function Assistent({
                 onSelect={selectKeyKind}
                 title={KEY_KIND_OPTIONS[kind].label}
                 description={KEY_KIND_OPTIONS[kind].description}
-                info={KEY_KIND_OPTIONS[kind].info}
+                info={schluesselartHinweis(kind, bildstellen)}
                 bildLage="oben"
                 bild={<SchluesselartZeichnung art={kind} />}
               />
@@ -1148,7 +1419,7 @@ export function Assistent({
         </div>
       )}
 
-      {/* 6 — Vorhandene Schlüssel */}
+      {/* 6 – Vorhandene Schlüssel */}
       {flow.step.id === 'vorhandene-schluessel' && (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
@@ -1171,7 +1442,7 @@ export function Assistent({
         </div>
       )}
 
-      {/* 7 — Leistung */}
+      {/* 7 – Leistung */}
       {flow.step.id === 'leistung' && (
         <div className="space-y-4">
           {matchingServices.length === 0 ? (
@@ -1198,11 +1469,27 @@ export function Assistent({
         </div>
       )}
 
-      {/* 8 — Schlüsselfotos */}
+      {/* 8 – Schlüsselfotos */}
       {flow.step.id === 'schluesselfotos' && (
         <div className="space-y-7">
+          <HilfeBeiUnterlagen telefon={werkstatt?.telefon} erreichbarkeit={erreichbarkeit} />
+          {tutorialHinweise?.fotos}
+          {/* Totalverlust nur ausdrücklich bestätigt (FA-KERN-02): Ein defekter Schlüssel zählt als vorhanden. */}
+          {data.workingKeys === 0 && (
+            <OptionCard
+              name="kein-schluessel"
+              value="kein-schluessel"
+              multiple
+              checked={data.keinSchluesselMehr}
+              onSelect={() => flow.set('keinSchluesselMehr', !data.keinSchluesselMehr)}
+              title="Ich habe keinen Schlüssel mehr"
+              description="Auch keinen defekten. Dann entfallen die Schlüsselfotos; der Fahrzeugschein bleibt Pflicht."
+            />
+          )}
           <Alert tone="info" title="So werden die Fotos brauchbar">
             <ul className="space-y-1">
+              <li>Drei Aufnahmen: Vorderseite, Rückseite, Spitze beziehungsweise Profil von vorne.</li>
+              <li>Beschriftungen und Prägungen müssen lesbar sein.</li>
               <li>Legen Sie den Schlüssel auf einen einfarbigen, hellen Untergrund.</li>
               <li>Fotografieren Sie senkrecht von oben, ohne Blitz und ohne Schatten.</li>
               <li>Der Schlüssel sollte das Bild möglichst ausfüllen und scharf sein.</li>
@@ -1212,6 +1499,7 @@ export function Assistent({
           {KEY_PHOTO_SLOTS.map((slot) => (
             <PhotoUpload
               category="schluesselfoto"
+              steckplatz={slot.steckplatz}
               key={slot.id}
               id={`schluessel-${slot.id}`}
               label={fotosFreiwillig && slot.required ? `${slot.label} (freiwillig)` : slot.label}
@@ -1236,11 +1524,14 @@ export function Assistent({
         </div>
       )}
 
-      {/* 9 — Fahrzeugschein */}
+      {/* 9 – Fahrzeugschein */}
       {flow.step.id === 'fahrzeugschein' && (
         <div className="space-y-6">
+          <HilfeBeiUnterlagen telefon={werkstatt?.telefon} erreichbarkeit={erreichbarkeit} />
+          {tutorialHinweise?.fahrzeugschein}
           <PhotoUpload
             category="fahrzeugschein"
+            steckplatz="fahrzeugschein"
             id="fahrzeugschein"
             label="Zulassungsbescheinigung Teil I (Fahrzeugschein)"
             description="Als Foto oder als PDF. Bitte vollständig und lesbar, alle vier Ecken im Bild."
@@ -1251,7 +1542,7 @@ export function Assistent({
             onChange={(next) => setSlotFiles('fahrzeugschein', next)}
           />
 
-          <Alert tone="legal" title="Zweck und Aufbewahrung">
+          <Alert tone="nachweis" title="Zweck und Aufbewahrung">
             <p>
               Wir fertigen Fahrzeugschlüssel ausschließlich für Berechtigte. Die
               Zulassungsbescheinigung dient allein diesem Nachweis und der Zuordnung Ihres
@@ -1277,7 +1568,7 @@ export function Assistent({
         </div>
       )}
 
-      {/* 10 — Kontaktdaten */}
+      {/* 10 – Kontaktdaten */}
       {flow.step.id === 'kontakt' && (
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -1423,8 +1714,9 @@ export function Assistent({
               </Field>
             </div>
 
-            {/* Erg. Leitfaden §1: Schwerpunkt Wetzlar — Kunden von außerhalb reisen an. */}
-            {ausserhalbDerRegion(data.postalCode, data.country) && (
+            {/* Erg. Leitfaden §1: Schwerpunkt Wetzlar – Kunden von außerhalb reisen an. */}
+            {/* Bietet der Server einen Partnerbetrieb an (FA-KERN-03), stimmt „Termine nur in der Werkstatt“ nicht. */}
+            {ausserhalbDerRegion(data.postalCode, data.country, eigenbereich) && !standorte?.standorte.some((s) => s.standort === 'partner') && (
               <Alert tone="info" title="Termin in unserer Werkstatt" className="sm:col-span-2">
                 {ausserhalbHinweis(werkstatt?.standort?.city)}
               </Alert>
@@ -1437,7 +1729,7 @@ export function Assistent({
                 title: 'Wozu wir die Anschrift brauchen',
                 body:
                   'Termine finden in unserer Werkstatt statt. Ein Einsatz bei Ihnen ist nur nach '
-                  + 'individueller Prüfung möglich — dafür brauchen wir mindestens Postleitzahl und Ort.',
+                  + 'individueller Prüfung möglich – dafür brauchen wir mindestens Postleitzahl und Ort.',
               }}
             >
               {({ id, describedBy, invalid }) => (
@@ -1459,13 +1751,15 @@ export function Assistent({
           </div>
 
           <Field
-            label="Ihre Nachricht an uns (freiwillig)"
-            hint="Zum Beispiel Besonderheiten am Schlüssel oder Wunschzeiten."
+            label="Kurze Beschreibung Ihres Anliegens"
+            required
+            hint={`Ein Satz genügt, zum Beispiel: Zweitschlüssel gewünscht, der Funkschlüssel klemmt. Mindestens ${BESCHREIBUNG_MIN} Zeichen.`}
           >
-            {({ id, describedBy }) => (
+            {({ id, describedBy, invalid }) => (
               <TextArea
                 id={id}
                 aria-describedby={describedBy}
+                invalid={invalid}
                 value={data.note}
                 onChange={(event) => flow.set('note', event.target.value)}
               />
@@ -1474,186 +1768,76 @@ export function Assistent({
         </div>
       )}
 
-      {/* 11 — Preis */}
-      {flow.step.id === 'preis' && (
-        <div className="space-y-5">
-          {quoteLoading && (
-            <p className="flex items-center gap-2 text-body text-foreground-muted" role="status">
-              <GlyphLaden size={17} className="animate-spin motion-reduce:animate-none" />
-              Ihr Preis wird ermittelt …
-            </p>
-          )}
-
-          {!quoteLoading && quoteError && (
-            <Alert tone="warning" title="Preis konnte nicht ermittelt werden">
-              {quoteError}
-            </Alert>
-          )}
-
-          {!quoteLoading && !quoteError && quote && (
-            <>
-              <Card variant="outline" className="rounded-none border-x-0">
-                <CardBody className="px-0 md:px-0">
-                  <p className="text-small leading-relaxed text-foreground">
-                    <span className="mb-1 block font-mono text-caption uppercase tracking-label text-foreground-muted">Grundlage</span>
-                    {make?.name} {modelName}, Baujahr <span className="font-mono tabular-nums">{data.year}</span>,{' '}
-                    {data.keyKind ? KEY_KIND_OPTIONS[data.keyKind as KeyKind].label : ''},{' '}
-                    {service?.label}.
-                  </p>
-                </CardBody>
-              </Card>
-
-              <PreisAnzeige quote={quote} beimKunden={terminBeimKunden(data.serviceId)} />
-
-              <div role="note" className="flex items-start gap-2 text-small leading-relaxed text-foreground-muted">
-                <GlyphWaage size={16} className="mt-0.5 shrink-0" />
-                <div className="min-w-0">
-                  <p className="font-semibold text-foreground">Prüfung vor der Ausführung</p>
-                  <p className="mt-1">
-                    Bevor wir arbeiten, sehen wir uns Ihre Fotos und die Zulassungsbescheinigung an.
-                    Ergibt sich daraus ein anderer Fall als hier angenommen, melden wir uns mit dem
-                    angepassten Preis. Sie entscheiden dann, ob der Termin bestehen bleibt.
-                  </p>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Preis wird für Anzahlung und Termin gebraucht */}
-      {(flow.step.id === 'anzahlung' || flow.step.id === 'termin') && !quote && (
-        <div className="space-y-4">
-          {quoteError ? (
-            <Alert tone="warning" title="Preis konnte nicht ermittelt werden">
-              <p>{quoteError}</p>
-              <p className="mt-2">
-                Bitte gehen Sie einen Schritt zurück und prüfen Sie Ihre Angaben.
+      {/* 11 – Absenden: kostenlos und unverbindlich, Preis nur zur Orientierung (B28-AUTO-01) */}
+      {flow.step.id === 'absenden' && (
+        <div className="space-y-6">
+          <Card variant="outline" className="rounded-none border-x-0">
+            <CardBody className="px-0 md:px-0">
+              <p className="text-small leading-relaxed text-foreground">
+                <span className="mb-1 block text-caption font-semibold text-foreground-muted">Ihre Anfrage</span>
+                {make?.name} {modelName}, Baujahr <span className="tabular-nums">{baujahrText(data.year)}</span>,{' '}
+                {data.keyKind ? KEY_KIND_OPTIONS[data.keyKind as KeyKind].label : ''},{' '}
+                {service?.label}.
               </p>
-            </Alert>
-          ) : (
-            <p className="flex items-center gap-2 text-body text-foreground-muted" role="status">
-              <GlyphLaden size={17} className="animate-spin motion-reduce:animate-none" />
-              Ihre Angaben werden geprüft …
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* 12 — Anzahlung */}
-      {flow.step.id === 'anzahlung' && quote && (
-        <div className="space-y-5">
-          <dl className="border-y border-border py-5">
-            <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-              Jetzt fällig
-            </dt>
-            <dd className="mt-1 font-mono text-title font-semibold tabular-nums text-foreground">
-              {formatCents(quote.depositCents)}
-            </dd>
-          </dl>
+            </CardBody>
+          </Card>
 
           <div className="space-y-2">
-            <p className="text-small leading-relaxed text-foreground-muted">
-              Die Anzahlung wird <strong className="font-semibold text-foreground">vollständig
-              auf den Gesamtpreis angerechnet</strong>. Sie ist kein Zuschlag und keine
-              Bearbeitungsgebühr.
-            </p>
-            {quote.mode === 'fest' && quote.remainderCents !== undefined && (
-              <p className="text-small leading-relaxed text-foreground-muted">
-                Beim Termin verbleiben damit <span className="font-mono tabular-nums">{formatCents(quote.remainderCents)}</span>.
+            <p className="text-caption font-semibold text-foreground-muted">Preis zur Orientierung</p>
+            {quoteLoading && (
+              <p className="flex items-center gap-2 text-body text-foreground-muted" role="status">
+                <GlyphLaden size={17} className="animate-spin ruhig:animate-none" />
+                Der Preis zur Orientierung wird ermittelt …
               </p>
             )}
-            {quote.mode !== 'fest' && (
-              <p className="text-small leading-relaxed text-foreground-muted">
-                Den Restbetrag nennen wir Ihnen, sobald der Gesamtpreis feststeht.
-              </p>
+            {!quoteLoading && quote && orientierungText(quote) && (
+              <p className="text-title-sm font-semibold tabular-nums text-foreground">{orientierungText(quote)}</p>
+            )}
+            {!quoteLoading && (!quote || !orientierungText(quote)) && (
+              <p className="text-body text-foreground">Für Ihren Fall nennen wir den Preis nach der Prüfung.</p>
+            )}
+            {!quoteLoading && quote?.note && (
+              <p className="max-w-measure text-small leading-relaxed text-foreground-muted">{quote.note}</p>
+            )}
+            <p className="max-w-measure text-small leading-relaxed text-foreground-muted">
+              {ORIENTIERUNG_HINWEIS} Der Preis aus unserer Liste ist keine Zusage.
+            </p>
+            {!quoteLoading && quoteError && (
+              <p className="text-small text-foreground-muted">{quoteError} Sie können die Anfrage trotzdem absenden.</p>
             )}
           </div>
 
-          <div role="note" className="flex items-start gap-2 text-small leading-relaxed text-foreground-muted">
-            <GlyphInfo size={16} className="mt-0.5 shrink-0" />
+          <div role="note" className="flex items-start gap-2 rounded-karte bg-surface-muted p-5 text-small leading-relaxed text-foreground-muted sm:p-6">
+            <GlyphWaage size={16} className="mt-0.5 shrink-0" />
             <div className="min-w-0">
-              <p className="font-semibold text-foreground">Wofür die Anzahlung steht</p>
-              <p className="mt-1">
-                Mit der Anzahlung reservieren wir Ihnen ein festes Zeitfenster und beginnen mit der
-                Beschaffung des passenden Rohlings beziehungsweise Gehäuses. Dadurch entsteht uns
-                Aufwand, bevor Sie in der Werkstatt sind.
-              </p>
+              <p className="font-semibold text-foreground">{ANFRAGE_KOSTENLOS}</p>
+              <p className="mt-1">{OHNE_TERMIN_OHNE_ZAHLUNG} {ANFRAGE_WEITER} {ERST_MIT_BUCHUNG}</p>
             </div>
           </div>
 
-          {!paymentConfigured && (
-            <Alert tone="warning" title="Online-Zahlung ist noch nicht eingerichtet">
-              <p>
-                Ihr Vorgang wird mit dem Zahlungsstatus „offen“ angelegt. Wir melden uns mit den
-                Zahlungsinformationen. Bitte bewahren Sie Ihre Vorgangsnummer auf.
-              </p>
-            </Alert>
-          )}
+          <div className="space-y-3">
+            <p className="text-caption font-semibold text-foreground-muted">So geht es weiter</p>
+            <ol className="space-y-3">
+              {SCHRITTE_AUTOSCHLUESSEL_ANFRAGE.map((schritt) => (
+                <li key={schritt.titel}>
+                  <span className="block text-body font-semibold text-foreground">{schritt.titel}</span>
+                  <span className="mt-0.5 block max-w-measure text-small leading-relaxed text-foreground-muted">{schritt.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-          <OptionCard
-            name="anzahlung"
-            value="bestaetigt"
-            multiple
-            checked={data.depositAccepted}
-            onSelect={() => flow.set('depositAccepted', !data.depositAccepted)}
-            title={`Ich habe verstanden, dass eine Anzahlung von ${formatCents(quote.depositCents)} anfällt.`}
-            description="Sie wird vollständig auf den Gesamtpreis angerechnet."
-          />
-
-          <p className="text-small leading-relaxed text-foreground-muted">
-            Bitte lesen Sie vor der Buchung unsere{' '}
-            <Link href="/rechtliches/agb" target="_blank" className="font-semibold text-primary hover:underline">
-              AGB
-            </Link>{' '}
-            und die{' '}
-            <Link href="/rechtliches/widerruf" target="_blank" className="font-semibold text-primary hover:underline">
-              Widerrufsbelehrung
-            </Link>
-            . Beide öffnen sich in einem neuen Fenster; Ihre Angaben bleiben hier erhalten.
-          </p>
-
-          <OptionCard
-            name="agb"
-            value="bestaetigt"
-            multiple
-            checked={data.termsAccepted}
-            onSelect={() => flow.set('termsAccepted', !data.termsAccepted)}
-            title="Ich habe die AGB gelesen und die Widerrufsbelehrung zur Kenntnis genommen."
-          />
-
-          <OptionCard
-            name="vorzeitiger-beginn"
-            value="verlangt"
-            multiple
-            checked={data.earlyStartRequested}
-            onSelect={() => flow.set('earlyStartRequested', !data.earlyStartRequested)}
-            title="Ich verlange ausdrücklich, dass Sie vor Ablauf der Widerrufsfrist mit der Leistung beginnen (z. B. Rohling bestellen)."
-            description="Mir ist bekannt, dass ich bei vollständiger Vertragserfüllung mein Widerrufsrecht verliere und bei Widerruf Wertersatz leiste."
-          />
-
-          <p className="flex items-start gap-2 text-small leading-relaxed text-foreground-subtle">
-            <GlyphPruefsiegel size={15} className="mt-0.5 shrink-0" />
-            Im nächsten Schritt wählen Sie Ihren Termin. Erst danach senden Sie die Anfrage ab.
-          </p>
         </div>
       )}
 
-      {/* 13 — Termin */}
-      {flow.step.id === 'termin' && quote && (
-        <TerminAuswahl
-          days={slots?.days ?? []}
-          loading={slotsLoading}
-          error={slotsError}
-          leadTimeDays={slots?.leadTimeDays ?? quote.leadTimeDays}
-          slotMinutes={quote.slotMinutes}
-          requiresVehicleOnSite={quote.requiresVehicleOnSite}
-          beimKunden={terminBeimKunden(data.serviceId)}
-          werkstatt={werkstatt?.standort}
-          staleSelection={staleSlotSelection}
-          selectedDate={data.slotDate}
-          selectedTime={data.slotTime}
-          onSelect={(date, time) => flow.update({ slotDate: date, slotTime: time })}
+      {/* Preis und Ablauf sind kritische Stellen: Telefon und Rückruf (FA Abschnitt 26, FA-QA-02). */}
+      {flow.step.id === 'absenden' && (
+        <HilfeBlock
+          hilfe={hilfe}
+          stelle="preis"
+          titel="Fragen zu Preis oder Ablauf?"
+          satz="Wir erklären Ihnen Preis und Ablauf gern am Telefon, bevor Sie anfragen."
+          className="mt-8"
         />
       )}
     </FlowShell>
@@ -1668,6 +1852,7 @@ function isContactComplete(data: AssistentData): boolean {
     data.phone.trim().length >= 6 &&
     POSTAL_PATTERN.test(data.postalCode.trim()) &&
     data.city.trim().length >= 2 &&
-    data.country.trim().length > 0
+    data.country.trim().length > 0 &&
+    beschreibungGueltig(data.note)
   );
 }

@@ -1,11 +1,15 @@
 import { APIError, isolateObjectProperty, type CollectionAfterChangeHook, type CollectionBeforeChangeHook, type PayloadRequest } from 'payload';
 
+import { istPartnerAnfrage, partnerFreigabeZahlbar } from '../../lib/auftragsweg';
+import { terminBuchenPfad, terminFreigabeOffen } from '../../lib/autoschluessel-anfrage';
 import { einstellungenZuSeite, vorgangAenderungZuPayload, vorgangZuSeite } from '../../lib/data/payload-mapping';
+import { EINSENDE_QUELLE } from '../../lib/einsenden/vorgang';
 import { formatCents } from '../../lib/format';
-import { auftragErteiltVerlauf, fotoanfrageVerlauf, freigabeZahlbar, istFotoanfrage } from '../../lib/foto-freigabe';
+import { auftragErteiltVerlauf, freigabeZahlbar, istFotoanfrage } from '../../lib/foto-freigabe';
+import { kundenVerlauf } from '../../lib/kundenstatus';
 import { antwortAdresse, idempotenzSchluessel, sendeVorlage, vorlagenKontext } from '../../lib/mail/versand';
 import { BESTAETIGENDE_STATUS, sendeVertragsbestaetigung, vertragsbestaetigungOffen } from '../../lib/mail/vertrag';
-import { vorgangsLink } from '../../lib/mail/vorlagen/gemeinsam';
+import { ohneSchraegstrich, vorgangsLink } from '../../lib/mail/vorlagen/gemeinsam';
 import { istStatusMitMail, mailArtZumStatus, statusMail, type StatusMailDaten, type StatusMitMail } from '../../lib/mail/vorlagen/status';
 import { kundeBezahlt } from '../../lib/mail/vorlagen/zahlung';
 import type { AreaKey, BusinessRecord, MailLogEntry, Settings } from '../../lib/types';
@@ -26,7 +30,7 @@ import { statusBezeichnung } from '../fields/vorgang-status';
 /** Kennzeichen für Änderungen, die der Server selbst schreibt (kein erneuter Hook-Lauf). */
 export const SYSTEM_AENDERUNG = 'sm24System';
 
-interface Vorhaben {
+export interface Vorhaben {
   statusMail?: { status: StatusMitMail; nachricht?: string };
   /** Zahlung von Hand auf „bezahlt“ gesetzt. */
   zahlungsMail?: boolean;
@@ -37,6 +41,15 @@ interface Vorhaben {
 }
 
 const vorhabenSchluessel = (id: number | string) => `sm24Vorhaben:${id}`;
+
+/**
+ * Ergänzt die Vorhaben eines Speicherns aus einem weiteren Hook (etwa der Terminfreigabe, B28-AUTO-01):
+ * Die Mail geht wie jede Statusmail nach dem Speichern hinaus.
+ */
+export function vorhabenErgaenzen(req: PayloadRequest, id: number | string, teil: Vorhaben): void {
+  const schluessel = vorhabenSchluessel(id);
+  req.context[schluessel] = { ...((req.context[schluessel] as Vorhaben | undefined) ?? {}), ...teil };
+}
 
 /** Name des Benutzers für Notizen — nur intern sichtbar. */
 export function benutzerName(user: PayloadRequest['user']): string {
@@ -49,6 +62,7 @@ const ZAHLUNGSSTAND: Record<string, string> = {
   bezahlt: 'Bezahlt',
   fehlgeschlagen: 'Fehlgeschlagen',
   erstattet: 'Erstattet',
+  'teilweise-erstattet': 'Teilweise erstattet',
 };
 
 const veraltet = (grund: string) => `Der Vorgang wurde inzwischen geändert (${grund}). Bitte die Seite neu laden.`;
@@ -98,13 +112,24 @@ export const vorgangVorAenderung: CollectionBeforeChangeHook<Vorgaenge> = ({ dat
   const vorhaben: Vorhaben = {};
   const bearbeiter = benutzerName(req.user);
   const fotoanfrage = istFotoanfrage({ kind: originalDoc.art, area: originalDoc.bereich as AreaKey });
+  // Einsendung (E6-OPUS-02): Das Original liegt schon vor; „Original einsenden“ gilt hier nie.
+  const einsendung = fotoanfrage && (originalDoc.daten as Record<string, unknown> | null | undefined)?.quelle === EINSENDE_QUELLE;
   const freigabe = data.freigabe ?? originalDoc.freigabe;
-  const preis = Number(freigabe?.preisCent ?? 0);
+  // Partner-Anfrage ohne Festpreis (FA-KERN-03): Freigabe mit Zahlungslink über den Gesamtpreis aus „Gesamtpreis und Rest“.
+  const partnerAnfrage = istPartnerAnfrage({
+    kind: originalDoc.art,
+    area: originalDoc.bereich as AreaKey,
+    auftragsweg: (data.auftragsweg === undefined ? originalDoc.auftragsweg : data.auftragsweg) ?? undefined,
+    payload: (originalDoc.daten ?? undefined) as Record<string, unknown> | undefined,
+  });
+  const mitFreigabeZahlung = fotoanfrage || partnerAnfrage;
+  const preis = Number((partnerAnfrage ? (data.restzahlung ?? originalDoc.restzahlung)?.gesamtpreisCent : freigabe?.preisCent) ?? 0);
   const mitPreis = Number.isSafeInteger(preis) && preis > 0;
   const informieren = (data.kundeInformieren ?? originalDoc.kundeInformieren) !== false;
   const notiz = (text: string) => {
     data.notizen = [...(data.notizen ?? originalDoc.notizen ?? []), { am: jetzt, von: 'team', text }];
   };
+  let auftragErteilt = false;
   const verlauf = (text: string) => {
     data.verlauf = [...(data.verlauf ?? originalDoc.verlauf ?? []), { am: jetzt, von: 'team', text }];
   };
@@ -112,7 +137,7 @@ export const vorgangVorAenderung: CollectionBeforeChangeHook<Vorgaenge> = ({ dat
   const gespeichert = originalDoc.zahlung;
   const formularZahlung = data.zahlung?.status;
   if (
-    gespeichert?.status === 'bezahlt'
+    (gespeichert?.status === 'bezahlt' || gespeichert?.status === 'teilweise-erstattet')
     && gespeichert.anbieterRef
     && (formularZahlung === 'offen' || formularZahlung === 'fehlgeschlagen')
   ) {
@@ -143,7 +168,8 @@ export const vorgangVorAenderung: CollectionBeforeChangeHook<Vorgaenge> = ({ dat
       if (fotoanfrage && (data.status ?? originalDoc.status) === 'freigegeben') {
         if (!data.zahlung.umfang && mitPreis) data.zahlung = { ...data.zahlung, umfang: 'gesamt', betragCent: preis };
         data.status = 'in-fertigung';
-        verlauf(auftragErteiltVerlauf(freigabe?.einsendenNoetig === true));
+        verlauf(auftragErteiltVerlauf(!einsendung && freigabe?.einsendenNoetig === true));
+        auftragErteilt = true;
       }
     }
     notiz(
@@ -156,8 +182,15 @@ export const vorgangVorAenderung: CollectionBeforeChangeHook<Vorgaenge> = ({ dat
   if (data.status && data.status !== originalDoc.status) {
     // Statusverlauf (Erg. Leitfaden §2): intern mit altem und neuem Status, Zeit und Bearbeiter.
     notiz(`Status von „${statusBezeichnung(originalDoc.status)}“ auf „${statusBezeichnung(data.status)}“ geändert (${bearbeiter}).`);
-    // Für den Kunden nur die Schritte der Foto-Prüfung (Statusabfrage).
-    const kundentext = fotoanfrage ? fotoanfrageVerlauf(data.status, mitPreis) : null;
+    // Für den Kunden (E6-OPUS-04, E-58, G-25): jeder Schritt in einfacher Sprache, bei Foto-Anfragen mit
+    // den Sätzen der Foto-Prüfung. Nach „Auftrag erteilt“ (Zahlung von Hand) kein zweiter Eintrag.
+    const kundentext = auftragErteilt
+      ? null
+      : kundenVerlauf(
+          { kind: originalDoc.art, area: originalDoc.bereich as AreaKey, status: data.status, payload: (originalDoc.daten ?? undefined) as Record<string, unknown> | undefined },
+          data.status,
+          mitPreis,
+        );
     if (kundentext) verlauf(kundentext);
 
     // Foto-Freigabe: Zeitpunkt der ersten Freigabe festhalten (Systemfeld).
@@ -185,9 +218,9 @@ export const vorgangVorAenderung: CollectionBeforeChangeHook<Vorgaenge> = ({ dat
 
   // Foto-Freigabe mit Preis: Zahlung anlegen — beim Wechsel auf „Freigegeben“
   // oder wenn der Preis danach eingetragen bzw. geändert wird.
-  if (fotoanfrage && (data.status ?? originalDoc.status) === 'freigegeben' && mitPreis) {
+  if (mitFreigabeZahlung && (data.status ?? originalDoc.status) === 'freigegeben' && mitPreis) {
     const alt = originalDoc.zahlung;
-    const erledigt = alt?.status === 'bezahlt' || alt?.status === 'erstattet';
+    const erledigt = alt?.status === 'bezahlt' || alt?.status === 'erstattet' || alt?.status === 'teilweise-erstattet';
     const betragAlt = alt?.umfang ? (alt.betragCent ?? null) : null;
     if (!erledigt && (statusWechsel || betragAlt !== preis)) {
       if (alt?.status === 'offen' && alt.checkoutSitzung) vorhaben.sitzungBeenden = alt.checkoutSitzung;
@@ -223,7 +256,7 @@ export const vorgangVorAenderung: CollectionBeforeChangeHook<Vorgaenge> = ({ dat
   // Der Kunde bekommt den Zahlungslink erst wieder mit einem neuen Preis.
   const offeneZahlung = originalDoc.zahlung;
   if (
-    fotoanfrage
+    mitFreigabeZahlung
     && (data.status ?? originalDoc.status) === 'freigegeben'
     && !mitPreis
     && offeneZahlung?.umfang
@@ -293,11 +326,22 @@ async function freigabeAngaben(
   status: StatusMitMail,
   settings: Settings | undefined,
   site: string,
-): Promise<{ mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift'>; hash?: string }> {
-  if (status !== 'freigegeben' || !istFotoanfrage(vorgang)) return { mail: {} };
+): Promise<{ mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift' | 'terminLink'>; hash?: string; notiz?: string }> {
+  // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): neuer persönlicher Link zur Terminbuchung, auch ohne
+  // Online-Zahlung (dann bleibt die Anzahlung nach der Buchung offen, wie im Bestand).
+  if (status === 'freigegeben' && terminFreigabeOffen(vorgang)) {
+    const { createAccessToken } = await import('../../lib/server/access-token');
+    const neu = createAccessToken();
+    return {
+      mail: { terminLink: `${ohneSchraegstrich(site)}${terminBuchenPfad(vorgang.id, neu.token)}` },
+      hash: neu.hash,
+      notiz: 'Freigabe mit neuem persönlichem Link zur Terminbuchung gesendet; der bisherige Link gilt nicht mehr.',
+    };
+  }
+  if (status !== 'freigegeben' || !(istFotoanfrage(vorgang) || istPartnerAnfrage(vorgang))) return { mail: {} };
   const mail: Pick<StatusMailDaten, 'zahlungsLink' | 'einsendeAnschrift'> = {};
   let hash: string | undefined;
-  if (freigabeZahlbar(vorgang) && zahlungKonfiguration()) {
+  if ((freigabeZahlbar(vorgang) || partnerFreigabeZahlbar(vorgang)) && zahlungKonfiguration()) {
     // Erst hier laden: Der Link-Schlüssel gehört zum Server der Seite.
     const { createAccessToken } = await import('../../lib/server/access-token');
     const neu = createAccessToken();
@@ -347,6 +391,7 @@ export const vorgangNachAenderung: CollectionAfterChangeHook<Vorgaenge> = async 
   const eintraege: MailLogEntry[] = [];
   /** Neuer Link-Schlüssel aus der Freigabe-Mail — nur, wenn sie mit ihm rausging. */
   let neuerLink: string | undefined;
+  let linkNotiz = 'Freigabe mit neuem persönlichem Zahlungslink gesendet; der bisherige Link gilt nicht mehr.';
 
   if (vorhaben.statusMail) {
     const { status, nachricht } = vorhaben.statusMail;
@@ -362,7 +407,10 @@ export const vorgangNachAenderung: CollectionAfterChangeHook<Vorgaenge> = async 
     // „Gesendet“ umfasst auch „möglicherweise gesendet“ (siehe versand.ts). Bei einer
     // Zeitüberschreitung kann die Mail ebenfalls angekommen sein — dann muss ihr Link gelten.
     const vielleichtZugestellt = eintrag.result === 'fehlgeschlagen' && /Zeitlimit/.test(eintrag.error ?? '');
-    if (freigabe.hash && (eintrag.result === 'gesendet' || vielleichtZugestellt)) neuerLink = freigabe.hash;
+    if (freigabe.hash && (eintrag.result === 'gesendet' || vielleichtZugestellt)) {
+      neuerLink = freigabe.hash;
+      if (freigabe.notiz) linkNotiz = freigabe.notiz;
+    }
   }
   if (vorhaben.zahlungsMail) {
     eintraege.push(
@@ -398,7 +446,7 @@ export const vorgangNachAenderung: CollectionAfterChangeHook<Vorgaenge> = async 
               {
                 at: new Date().toISOString(),
                 actor: 'system' as const,
-                message: 'Freigabe mit neuem persönlichem Zahlungslink gesendet; der bisherige Link gilt nicht mehr.',
+                message: linkNotiz,
               },
             ],
           }

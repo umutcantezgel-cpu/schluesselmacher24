@@ -65,14 +65,14 @@ export function GpsrAngaben({
             zeile.art === 'email' ? `mailto:${zeile.wert}` : zeile.art === 'web' ? webAdresse(zeile.wert) : null;
           return (
             <div key={zeile.label} className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted sm:col-span-4">
+              <dt className="text-caption font-semibold text-foreground-muted sm:col-span-4">
                 {zeile.label}
               </dt>
               <dd className="whitespace-pre-line break-words text-body text-foreground sm:col-span-8">
                 {href ? (
                   <a
                     href={href}
-                    className="hover:text-primary hover:underline"
+                    className="hover:text-accent hover:underline"
                     {...(zeile.art === 'web' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
                     {zeile.wert}

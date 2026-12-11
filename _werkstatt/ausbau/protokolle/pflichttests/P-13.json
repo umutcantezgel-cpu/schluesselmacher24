@@ -1,0 +1,377 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-13",
+  "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
+  "zeit": "2026-11-29T01:22:35.788Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 8769
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 6102
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 6242
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 6169
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-13-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-13",
+      "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/ auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 875
+        },
+        {
+          "nr": 2,
+          "name": "/autoschluessel/anfrage auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 755
+        },
+        {
+          "nr": 3,
+          "name": "/schluessel-nach-code auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 711
+        },
+        {
+          "nr": 4,
+          "name": "/shop auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 699
+        },
+        {
+          "nr": 5,
+          "name": "/bks-pz-88/einzelschliessung auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 1118
+        },
+        {
+          "nr": 6,
+          "name": "/schliessanlagen/konfigurator auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 749
+        },
+        {
+          "nr": 7,
+          "name": "/warenkorb auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 1911
+        },
+        {
+          "nr": 8,
+          "name": "/kasse auf Chromium Desktop 1440 × 900",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 1301
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-13/P-13-desktop-01-start-desktop.jpg"
+      ],
+      "dauer_ms": 8769,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-13",
+      "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/ auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 728
+        },
+        {
+          "nr": 2,
+          "name": "/autoschluessel/anfrage auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 742
+        },
+        {
+          "nr": 3,
+          "name": "/schluessel-nach-code auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 675
+        },
+        {
+          "nr": 4,
+          "name": "/shop auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 618
+        },
+        {
+          "nr": 5,
+          "name": "/bks-pz-88/einzelschliessung auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 676
+        },
+        {
+          "nr": 6,
+          "name": "/schliessanlagen/konfigurator auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 700
+        },
+        {
+          "nr": 7,
+          "name": "/warenkorb auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 674
+        },
+        {
+          "nr": 8,
+          "name": "/kasse auf iPhone 13 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 682
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-13/P-13-iphone-01-start-iphone.jpg"
+      ],
+      "dauer_ms": 6102,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-13",
+      "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/ auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 751
+        },
+        {
+          "nr": 2,
+          "name": "/autoschluessel/anfrage auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 721
+        },
+        {
+          "nr": 3,
+          "name": "/schluessel-nach-code auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 667
+        },
+        {
+          "nr": 4,
+          "name": "/shop auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 624
+        },
+        {
+          "nr": 5,
+          "name": "/bks-pz-88/einzelschliessung auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 706
+        },
+        {
+          "nr": 6,
+          "name": "/schliessanlagen/konfigurator auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 657
+        },
+        {
+          "nr": 7,
+          "name": "/warenkorb auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 740
+        },
+        {
+          "nr": 8,
+          "name": "/kasse auf iPad (gen 7) (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 768
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-13/P-13-ipad-01-start-ipad.jpg"
+      ],
+      "dauer_ms": 6242,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-13",
+      "titel": "Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "/ auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 745
+        },
+        {
+          "nr": 2,
+          "name": "/autoschluessel/anfrage auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 725
+        },
+        {
+          "nr": 3,
+          "name": "/schluessel-nach-code auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 691
+        },
+        {
+          "nr": 4,
+          "name": "/shop auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 624
+        },
+        {
+          "nr": 5,
+          "name": "/bks-pz-88/einzelschliessung auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 680
+        },
+        {
+          "nr": 6,
+          "name": "/schliessanlagen/konfigurator auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 687
+        },
+        {
+          "nr": 7,
+          "name": "/warenkorb auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 753
+        },
+        {
+          "nr": 8,
+          "name": "/kasse auf Pixel 7 (Profil, Chromium)",
+          "erwartung": "HTTP 200, keine seitliche Überbreite, keine Seitenfehler",
+          "ergebnis": "ok",
+          "detail": "HTTP 200, Überbreite 0px, Fehler keine",
+          "dauer_ms": 676
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-13/P-13-android-01-start-android.jpg"
+      ],
+      "dauer_ms": 6169,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-13",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

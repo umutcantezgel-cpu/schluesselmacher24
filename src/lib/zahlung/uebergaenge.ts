@@ -12,6 +12,7 @@
      ihn schon bestätigt, bleibt er stehen; das Team sieht eine Notiz.
    ========================================================================== */
 
+import { PARTNER_NICHT_ZUSTANDE, auftragswegVon, istPartnerAnfrage, restbetragCents } from '@/lib/auftragsweg';
 import { formatCents } from '@/lib/format';
 import { auftragErteiltVerlauf, istFotoanfrage } from '@/lib/foto-freigabe';
 import type { VorgangsAenderung } from '@/lib/data/payload-mapping';
@@ -67,7 +68,9 @@ export type ZahlungsErgebnis =
 export type ZahlungsMail =
   | { art: 'bezahlt' }
   | { art: 'nicht-abgeschlossen'; terminFreigegeben: boolean }
-  | { art: 'erstattet'; betragCent: number };
+  | { art: 'erstattet'; betragCent: number }
+  /** Nur an das Team: Anzahlung zu einem schon bearbeiteten Termin nicht eingegangen, der Termin bleibt (E-60). */
+  | { art: 'team-anzahlung-offen' };
 
 export interface Uebergang {
   aenderung: VorgangsAenderung | null;
@@ -86,9 +89,13 @@ export interface UebergangsKontext {
 export const VERLAUF = {
   bezahlt: 'Zahlung eingegangen.',
   anzahlung: 'Anzahlung eingegangen.',
+  /** Partnerweg (FA-KERN-03): Gesamtbetrag eingegangen. */
+  partner: 'Zahlung eingegangen. Ihr Auftrag ist verbindlich; wir geben ihn an den Partnerbetrieb weiter, der den Termin mit Ihnen abstimmt.',
   ausstehend: 'Zahlung eingeleitet – die Bestätigung der Bank steht noch aus.',
   fehlgeschlagen: 'Zahlung nicht abgeschlossen.',
   terminFrei: 'Die Anzahlung ist nicht eingegangen. Der Termin wurde freigegeben.',
+  /** Partnerweg (FA-KERN-03): Gesamtbetrag nicht eingegangen; es gab weder Anzahlung noch Zeitfenster. */
+  partnerNichtZustande: PARTNER_NICHT_ZUSTANDE,
   abgelaufen: 'Zahlungslink abgelaufen.',
   gestartet: 'Online-Zahlung gestartet.',
   /** Merkmal für den Abgleich: Stripe war eingerichtet, die Sitzung kam nicht zustande. */
@@ -97,6 +104,16 @@ export const VERLAUF = {
 
 function eintrag(at: string, message: string): TimelineEntry {
   return { at, actor: 'system', message };
+}
+
+/**
+ * Rest neu (FA-KERN-03): Angerechnet wird nur eine bezahlte Zahlung. In der Datenbank rechnet der Hook
+ * ohnehin bei jedem Speichern; hier steht es für den Dateimodus und für den Vorgang im Speicher.
+ */
+function mitRest(vorgang: BusinessRecord, payment: PaymentInfo): Pick<VorgangsAenderung, 'remainder'> {
+  const r = vorgang.remainder;
+  if (typeof r?.totalCents !== 'number') return {};
+  return { remainder: { ...r, remainderCents: restbetragCents(r.totalCents, payment) ?? r.remainderCents } };
 }
 
 /** Gehört die Sitzung zu diesem Vorgang — und ist sie die zuletzt gestartete? */
@@ -120,7 +137,7 @@ function bezahlt(
 ): Uebergang | null {
   const notizen: TimelineEntry[] = [];
 
-  if (zahlung.status === 'bezahlt' || zahlung.status === 'erstattet') {
+  if (zahlung.status === 'bezahlt' || zahlung.status === 'erstattet' || zahlung.status === 'teilweise-erstattet') {
     // Dieselbe Sitzung noch einmal (Rückkehr und Webhook): nichts zu tun.
     if (zahlung.checkoutSessionId === sitzung.id || (sitzung.paymentIntent && zahlung.providerRef === sitzung.paymentIntent)) {
       return null;
@@ -156,7 +173,7 @@ function bezahlt(
           : 'Zahlung eingegangen, obwohl der Vorgang auf „Nicht möglich“ steht – bitte Erstattung prüfen.',
       ),
     );
-  } else if (istFotoanfrage(vorgang) && !NACH_FREIGABE.includes(vorgang.status)) {
+  } else if ((istFotoanfrage(vorgang) || istPartnerAnfrage(vorgang)) && !NACH_FREIGABE.includes(vorgang.status)) {
     // Etwa gleichzeitig zur Rückfrage bezahlt: kein Auftrag, das Team entscheidet.
     notizen.push(
       eintrag(
@@ -166,17 +183,24 @@ function bezahlt(
     );
   }
 
-  const timeline = [...vorgang.timeline, eintrag(kontext.jetzt, vorgang.kind === 'termin' ? VERLAUF.anzahlung : VERLAUF.bezahlt)];
-  const aenderung: VorgangsAenderung = {
-    payment: {
-      ...zahlung,
-      status: 'bezahlt',
-      paidAt: kontext.jetzt,
-      checkoutSessionId: sitzung.id,
-      ...(sitzung.paymentIntent ? { providerRef: sitzung.paymentIntent } : {}),
-    },
-    timeline,
+  // Partnerweg (FA-KERN-03): Gesamtbetrag statt Anzahlung; erst damit ist der Auftrag verbindlich.
+  const partnerweg = zahlung.scope === 'gesamt' && auftragswegVon(vorgang) === 'partner'
+    && (vorgang.kind === 'termin' || (istPartnerAnfrage(vorgang) && vorgang.status === 'freigegeben'));
+  const timeline = [
+    ...vorgang.timeline,
+    eintrag(kontext.jetzt, partnerweg ? VERLAUF.partner : vorgang.kind === 'termin' ? VERLAUF.anzahlung : VERLAUF.bezahlt),
+  ];
+  if (partnerweg) {
+    notizen.push(eintrag(kontext.jetzt, 'Partnerweg: Gesamtbetrag eingegangen. Der Auftrag kann jetzt an den Partnerbetrieb freigegeben werden.'));
+  }
+  const neueZahlung: PaymentInfo = {
+    ...zahlung,
+    status: 'bezahlt',
+    paidAt: kontext.jetzt,
+    checkoutSessionId: sitzung.id,
+    ...(sitzung.paymentIntent ? { providerRef: sitzung.paymentIntent } : {}),
   };
+  const aenderung: VorgangsAenderung = { payment: neueZahlung, timeline, ...mitRest(vorgang, neueZahlung) };
   // Freigegebene Fotoanfrage: Mit der Zahlung erteilt der Kunde den Auftrag (Erg. Leitfaden §2).
   if (istFotoanfrage(vorgang) && vorgang.status === 'freigegeben') {
     const einsenden = vorgang.approval?.sendInRequired === true;
@@ -224,10 +248,27 @@ function nichtAbgeschlossen(
   }
 
   const payment: PaymentInfo = { ...zahlung, status: 'fehlgeschlagen' };
+  // Partnerweg mit Gesamtbetrag (FA-KERN-03): keine Anzahlung, kein Zeitfenster der Werkstatt.
+  const gesamt = zahlung.scope === 'gesamt';
+  const ursache = grund === 'abgelaufen' ? 'Zahlungslink abgelaufen' : 'Zahlung fehlgeschlagen';
 
   if (vorgang.status === 'neu') {
     return {
-      aenderung: { status: 'storniert', payment, timeline: [...vorgang.timeline, eintrag(jetzt, VERLAUF.terminFrei)] },
+      aenderung: {
+        status: 'storniert',
+        payment,
+        timeline: [...vorgang.timeline, eintrag(jetzt, gesamt ? VERLAUF.partnerNichtZustande : VERLAUF.terminFrei)],
+        // Statuswechsel ohne Team (E-58): intern mit Grund, wie im Tagesabgleich.
+        internalNotes: [
+          ...vorgang.internalNotes,
+          eintrag(
+            jetzt,
+            gesamt
+              ? `Automatisch storniert: Gesamtbetrag im Partnerweg nicht eingegangen (${ursache}). Status von „Neu“ auf „Storniert“.`
+              : `Automatisch storniert: Anzahlung nicht eingegangen (${ursache}). Status von „Neu“ auf „Storniert“, Zeitfenster freigegeben.`,
+          ),
+        ],
+      },
       ergebnis: 'termin-freigegeben',
       mail: { art: 'nicht-abgeschlossen', terminFreigegeben: true },
     };
@@ -240,12 +281,18 @@ function nichtAbgeschlossen(
       ...vorgang.internalNotes,
       eintrag(
         jetzt,
-        `Anzahlung nicht eingegangen (${grund === 'abgelaufen' ? 'Zahlungslink abgelaufen' : 'Zahlung fehlgeschlagen'}). `
-          + `Der Termin wurde nicht automatisch storniert, weil er schon bearbeitet wird (Status „${vorgang.status}“).`,
+        `${gesamt ? 'Gesamtbetrag im Partnerweg' : 'Anzahlung'} nicht eingegangen (${ursache}). `
+          + `Der ${gesamt ? 'Auftrag' : 'Termin'} wurde nicht automatisch storniert, weil er schon bearbeitet wird (Status „${vorgang.status}“).`,
       ),
     ];
   }
-  return { aenderung, ergebnis: grund === 'abgelaufen' ? 'abgelaufen' : 'fehlgeschlagen' };
+  return {
+    aenderung,
+    ergebnis: grund === 'abgelaufen' ? 'abgelaufen' : 'fehlgeschlagen',
+    // Das Team erfährt es per Mail, nicht nur aus der Notiz (E-60); der Kunde bekommt hier keine Mail.
+    // Nur, solange der Termin noch läuft: nicht nach Storno, Absage oder Abschluss.
+    ...(!ohneAuftrag(vorgang.status) && vorgang.status !== 'abgeschlossen' ? { mail: { art: 'team-anzahlung-offen' } as const } : {}),
+  };
 }
 
 export function zahlungsUebergang(
@@ -291,7 +338,7 @@ export function zahlungsUebergang(
       if (zu === 'frueher') return null;
       // Fotoanfrage nicht (mehr) freigegeben, oder Sitzung zu einem alten Freigabepreis:
       // Es gilt die Rückfrage-, Absage- bzw. neue Freigabe-Mail, keine „nicht abgeschlossen“-Mail.
-      if (istFotoanfrage(vorgang) && vorgang.status !== 'freigegeben') return null;
+      if ((istFotoanfrage(vorgang) || istPartnerAnfrage(vorgang)) && vorgang.status !== 'freigegeben') return null;
       if (sitzung.betragCent !== null && sitzung.betragCent !== zahlung.amountCents) return null;
       if (ereignis.typ === 'checkout.session.async_payment_failed') {
         if (zahlung.status !== 'offen') return null;
@@ -307,9 +354,13 @@ export function zahlungsUebergang(
       const bisher = zahlung.refundedCents ?? 0;
       if (erstattetCent <= bisher && (!vollstaendig || zahlung.status === 'erstattet')) return null;
       const neu = Math.max(erstattetCent - bisher, 0);
+      // Teilerstattung: Zahlungsstand „teilweise erstattet“ (FA-KERN-04), damit er eindeutig ist und die Partnerauszahlung sperrt.
+      const teil = zahlung.status === 'bezahlt' || zahlung.status === 'teilweise-erstattet' ? 'teilweise-erstattet' : zahlung.status;
+      const erstattet: PaymentInfo = { ...zahlung, refundedCents: erstattetCent, status: vollstaendig ? 'erstattet' : teil };
       return {
         aenderung: {
-          payment: { ...zahlung, refundedCents: erstattetCent, status: vollstaendig ? 'erstattet' : zahlung.status },
+          payment: erstattet,
+          ...mitRest(vorgang, erstattet),
           timeline: [
             ...vorgang.timeline,
             eintrag(kontext.jetzt, vollstaendig ? `Betrag erstattet (${formatCents(erstattetCent)}).` : `Teilbetrag erstattet (${formatCents(neu)}).`),

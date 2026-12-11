@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   aktiveStufe,
   artikelPfad,
+  fahrzeugText,
+  fahrzeugteilAngaben,
+  fahrzeugteilHinweise,
   filterArtikel,
   istIndexierbar,
   kurztext,
@@ -17,7 +20,7 @@ import {
 } from './artikel';
 import { standardArticles } from './data/defaults/standard-articles';
 import { unitPriceForCodeLine } from './pricing';
-import type { ShippingOption, StandardArticle } from './types';
+import type { GehaeuseBauform, ShippingOption, StandardArticle } from './types';
 
 const SITE = 'https://beispiel.test';
 
@@ -255,5 +258,128 @@ describe('Suchmaschinen', () => {
 
   it('bildet den Pfad der Detailseite', () => {
     expect(artikelPfad('schluesselkasten')).toBe('/artikel/schluesselkasten');
+  });
+});
+
+describe('Gehäuse und Ersatzteile auf der Seite des Artikels (FA-SHOP-02B)', () => {
+  /* Erfundene Testdaten (G4). */
+  const teil = {
+    teileart: 'gehaeuse' as const,
+    bauformen: ['klappschluessel', 'unbekannt'],
+    reihen: ['testmarke-alpha', 'unbekannt'],
+    schluesselarten: ['klappschluessel' as const],
+    kompatibilitaet: '  Elektronik und Bart werden übernommen. ',
+    elektronik: 'pruefung' as const,
+    marke: 'Testmarke',
+    baujahrVon: 2008,
+    baujahrBis: 2016,
+    tastenzahl: 3,
+  };
+  const quellen = {
+    bauformen: [{ id: 'klappschluessel', name: 'Klappschlüssel', reihenfolge: 10 } as GehaeuseBauform],
+    katalog: [{ id: 'testmarke-alpha', reihe: 'Alpha' }],
+  };
+
+  it('zeigt nur gepflegte Angaben, unbekannte Verweise entfallen', () => {
+    expect(fahrzeugteilAngaben(teil, quellen)).toEqual([
+      { name: 'Art des Teils', value: 'Gehäuse' },
+      { name: 'Fahrzeug', value: 'Testmarke Alpha, Baujahr 2008 bis 2016' },
+      { name: 'Bauform', value: 'Klappschlüssel' },
+      { name: 'Tasten', value: '3' },
+      { name: 'Schlüsseltyp', value: 'Klappschlüssel' },
+    ]);
+    const batterie = { ...teil, teileart: 'batterie' as const, marke: undefined, bauformen: [], reihen: [], schluesselarten: [], tastenzahl: undefined };
+    expect(fahrzeugteilAngaben(batterie, quellen)).toEqual([
+      { name: 'Art des Teils', value: 'Batterie' },
+      { name: 'Fahrzeug', value: 'Passt zu jedem Fahrzeug' },
+    ]);
+  });
+
+  it('ein Teil mit Passform ohne Marke verspricht kein Fahrzeug (Gegenprüfung Teil A, Punkt 2)', () => {
+    const ohneMarke = { ...teil, marke: undefined, reihen: [] };
+    expect(fahrzeugText(ohneMarke, quellen.katalog)).toBe('Fahrzeug nicht angegeben, bitte anfragen');
+    expect(fahrzeugText({ ...ohneMarke, teileart: 'batterie' as const }, quellen.katalog)).toBe('Passt zu jedem Fahrzeug');
+  });
+
+  it('Baujahre als Text, auch einseitig', () => {
+    expect(fahrzeugText({ ...teil, reihen: [], baujahrBis: undefined }, quellen.katalog)).toBe('Testmarke, alle Modelle, ab Baujahr 2008');
+    expect(fahrzeugText({ ...teil, reihen: [], baujahrVon: undefined }, quellen.katalog)).toBe('Testmarke, alle Modelle, bis Baujahr 2016');
+  });
+
+  it('der Satz „nur nach Prüfung“ kommt nur mit dem Verweis in die Anfrage (Gegenprüfung Teil A, Punkt 1)', () => {
+    expect(fahrzeugteilHinweise(teil)).toEqual({
+      kompatibilitaet: 'Elektronik und Bart werden übernommen.',
+      elektronik: 'Ob sich Elektronik und Transponder Ihres Schlüssels weiter verwenden lassen, klären wir vor dem Kauf. Schreiben Sie uns dazu.',
+      anfrage: true,
+    });
+    expect(fahrzeugteilHinweise({ ...teil, elektronik: 'ja' }).anfrage).toBe(false);
+    expect(fahrzeugteilHinweise({ ...teil, elektronik: 'nein' }).anfrage).toBe(false);
+  });
+});
+
+describe('Varianten in Liste und Strukturdaten (B28-SHOP-01)', () => {
+  // Erfundene Testdaten (G4).
+  const mitVarianten = artikel({
+    merkmale: [{ name: 'Ausführung', werte: ['DIN links', 'DIN rechts', 'Sonder'] }],
+    varianten: [
+      { id: 'l', werte: ['DIN links'], priceCents: 4990 },
+      { id: 'r', werte: ['DIN rechts'], priceCents: 5490 },
+      { id: 's', werte: ['Sonder'], priceCents: 1000, availability: 'auf-anfrage' },
+    ],
+  });
+
+  it('„ab“ mit dem niedrigsten Preis der lieferbaren Varianten', () => {
+    expect(preisAb(mitVarianten)).toEqual({ cents: 4990, einzelCents: 4990, ab: true, abMenge: 1, varianten: 2 });
+    expect(preisAbText(mitVarianten)).toBe('ab 49,90 €');
+  });
+
+  it('gleiche Preise ohne „ab“; Staffeln des Artikels zählen je Variante', () => {
+    const gleich = artikel({
+      merkmale: [{ name: 'Farbe', werte: ['A', 'B'] }],
+      varianten: [
+        { id: 'a', werte: ['A'], priceCents: 3000 },
+        { id: 'b', werte: ['B'], priceCents: 3000 },
+      ],
+    });
+    expect(preisAbText(gleich)).toBe('30,00 €');
+    const staffel = artikel({
+      merkmale: gleich.merkmale,
+      varianten: [{ id: 'a', werte: ['A'], priceCents: 3000, bulkPrices: [{ minQty: 5, priceCents: 2700 }] }],
+    });
+    expect(preisAb(staffel)).toMatchObject({ cents: 2700, ab: true, abMenge: 5, varianten: 1 });
+  });
+
+  it('ohne lieferbare Variante zählen die Varianten mit Preis', () => {
+    const anfrage = artikel({
+      merkmale: mitVarianten.merkmale,
+      varianten: [{ id: 's', werte: ['Sonder'], priceCents: 1000, availability: 'auf-anfrage' }],
+    });
+    expect(preisAb(anfrage)).toMatchObject({ cents: 1000, varianten: 1 });
+  });
+
+  it('Strukturdaten: Spanne der lieferbaren Varianten als AggregateOffer', () => {
+    const produkt = produktJsonLd(mitVarianten, SITE)?.['@graph'][0] as { offers: Record<string, unknown> };
+    expect(produkt.offers).toMatchObject({
+      '@type': 'AggregateOffer',
+      lowPrice: '49.90',
+      highPrice: '54.90',
+      offerCount: 2,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+    });
+  });
+
+  it('Strukturdaten: gleiche Preise als ein Angebot, ohne lieferbare Variante gar keins (R8)', () => {
+    const gleich = artikel({ merkmale: mitVarianten.merkmale, varianten: [mitVarianten.varianten![0], { ...mitVarianten.varianten![1], priceCents: 4990 }] });
+    const produkt = produktJsonLd(gleich, SITE)?.['@graph'][0] as { offers: Record<string, unknown> };
+    expect(produkt.offers).toMatchObject({ '@type': 'Offer', price: '49.90' });
+    const keine = artikel({ merkmale: mitVarianten.merkmale, varianten: [mitVarianten.varianten![2]] });
+    expect(produktJsonLd(keine, SITE)).toBeNull();
+  });
+
+  it('ohne Varianten bleibt alles wie bisher', () => {
+    expect(preisAb(gestaffelt).varianten).toBeUndefined();
+    const produkt = produktJsonLd(gestaffelt, SITE)?.['@graph'][0] as { offers: Record<string, unknown> };
+    expect(produkt.offers).toMatchObject({ '@type': 'Offer', price: '40.00' });
   });
 });

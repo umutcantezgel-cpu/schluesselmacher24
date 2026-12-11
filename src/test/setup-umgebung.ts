@@ -11,6 +11,10 @@ for (const name of Object.keys(process.env)) {
   if (/^(MAIL|PAYMENT|STORAGE)_/.test(name)) delete process.env[name];
 }
 
+// Der Schaufenster-Schalter (src/lib/umgebung.ts) kommt nie aus der Shell: Tests, die ihn brauchen, setzen ihn selbst.
+delete process.env.SM24_SCHAUFENSTER;
+delete process.env.SM24_SCHAUFENSTER_DATEI;
+
 const GESPERRT = /^https:\/\/api\.(resend|stripe)\.com(\/|$)/;
 const echtesFetch = globalThis.fetch;
 

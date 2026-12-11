@@ -40,7 +40,7 @@ describe('Ergebnisbereich', () => {
     expect(html).toContain('ca. 120 – 181 €');
     expect(html).toContain('inklusive Umsatzsteuer, einschließlich Anfahrt');
     expect(html).toContain('Unverbindliche Orientierung. Preis nach Prüfung.');
-    expect(html).toContain('<dd class="font-mono text-small tabular-nums text-foreground sm:col-span-8">Schutzbeschlag</dd>');
+    expect(html).toContain('<dd class="text-small tabular-nums text-foreground sm:col-span-8">Schutzbeschlag</dd>');
     expect(html).not.toContain(KEIN_RICHTWERT_TEXT);
     expect(html).toContain(`href="${ANFRAGE.replace('&', '&amp;')}"`);
   });
@@ -114,7 +114,7 @@ describe('Rechner auf Platzhalter-Richtwerten', () => {
       <TuerAbsicherungRechner werte={PLATZHALTER_RICHTWERTE.tuerAbsicherung} anfrageHref={ANFRAGE} />,
     );
     pruefeVertrag(tuer);
-    const liste = 'class="mt-3 divide-y divide-border overflow-hidden rounded-lg border border-border"';
+    const liste = 'class="mt-3 divide-y divide-border overflow-hidden rounded-karte border border-border"';
     expect(tuer.split(liste)).toHaveLength(3);
     expect(tuer).not.toContain('grid-cols-kacheln');
 

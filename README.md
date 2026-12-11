@@ -41,6 +41,7 @@ SM24_DATA=json npx next build
 
 **Build.** `npm run build` ruft `scripts/build.mjs` auf:
 - In Produktion (`VERCEL_ENV=production`) bricht er ab, wenn Datenbank, `PAYLOAD_SECRET` oder `NEXT_PUBLIC_SITE_URL` fehlen.
+- Ausnahme Schaufenster: Steht in `scripts/schaufenster.json` `"aktiv": true`, baut die Produktion ohne Datenbank aus `content/*.json`. Das dient nur der Sichtprüfung: Die Seite nimmt nichts an, und Suchmaschinen bleiben gesperrt. `SM24_SCHAUFENSTER=1` oder `=0` in der Umgebung geht der Datei vor. Mit Datenbank wird daraus die Vorschau mit Verwaltung: Pflichtprüfung wie im vollen Betrieb (nur `NEXT_PUBLIC_SITE_URL` darf fehlen), das Backend ist nutzbar, Kunden gegenüber bleibt alles aus. Erst mit `"aktiv": false` gilt der volle Betrieb (`docs/LIVEGANG.md`).
 - Mit Datenbank laufen Migrationen (über die direkte Verbindung `DATABASE_URL_UNPOOLED`), Seed, Anlage des ersten Inhaber-Zugangs aus `SEED_ADMIN_*` und die Livegang-Prüfung (`npm run pruefen:livegang`; in Produktion ein Abbruch bei Platzhaltern in Firmendaten oder Rechtsseiten), danach `next build`.
 - Vorschau-Deployments überspringen Migration und Seed (`SM24_PREVIEW_MIGRATE=1` schaltet sie ein).
 - Lokal ohne externe `DATABASE_URL` startet `scripts/db.mjs` das eingebettete Postgres; als root scheitert dort `initdb`. Ohne Datenbank baut `SM24_DATA=json npx next build`.
@@ -68,7 +69,7 @@ SM24_DATA=json npx next build
   - Dauern: `--dauer-instant` (120 ms) bis `--dauer-scene` (900 ms). Kurven: `--kurve-standard`, `--kurve-enter`, `--kurve-exit`, `--kurve-draw`.
   - Schatten: `shadow-raised`, `shadow-overlay`.
   - Farben: semantische Tokens wie `surface`, `primary` oder `foreground-muted`. Der Bereichsakzent wird über `data-area` gesetzt (Werte in `src/lib/visual/area-theme.ts`).
-- **Icons** (`src/components/visual/`): 54 Fach-Icons in `icons/` auf einem gemeinsamen Rahmen (`icon-base.tsx`), 39 einfarbige UI-Glyphen in `glyphen/`. Eine Icon-Familie: `lucide-react` ist entfernt, die Seite nutzt nur Fach-Icons und Glyphen (`grep -rl lucide-react src` ohne Treffer).
+- **Icons** (`src/components/visual/`): 65 Fach-Icons in `icons/` auf einem gemeinsamen Rahmen (`icon-base.tsx`), 42 einfarbige UI-Glyphen in `glyphen/`. Eine Icon-Familie: `lucide-react` ist entfernt, die Seite nutzt nur Fach-Icons und Glyphen (`grep -rl lucide-react src` ohne Treffer).
 - **Grafik-Generatoren:** 9 Generatoren in `generators/` (`ablauf`, `code-fundstelle`, `profilschnitt`, `schliessplan`, `schluessel`, `stiftzuhaltung`, `tuer-schutz`, `zutritt-signal`, `zylinder-mass`), eingetragen in `registry.tsx`. Sie erzeugen reines, deterministisches SVG; jeder hat einen Test. Gemeinsame Strichskala und Raster stehen in `grafik-basis.tsx`.
 - **Bewegung** (K-007): CSS-Klassen `sm24-*` in `globals.css`, Bausteine in `motion/` (`InView`, `Reveal`, `DrawOn`, `CheckDraw`). Animiert werden laut Regel nur `transform` und `opacity` sowie Strich- und Maskenbewegungen.
 - **Reduzierte Bewegung:** `@media (prefers-reduced-motion: reduce)` in `globals.css` verkürzt Animationen und Übergänge. JavaScript-Scrollen nutzt `scrollVerhalten()` aus `src/lib/bewegung.ts`.
@@ -113,7 +114,7 @@ Alle Anbindungen sind fertig programmiert und schalten sich ein, sobald ihre Var
 |---|---|---|---|
 | Online-Zahlung (Stripe Checkout) | `src/lib/integrations/stripe.ts`, `src/lib/zahlung/*`, Webhook `api/zahlung/stripe`, Rückkehr `api/zahlung/rueckkehr` | `PAYMENT_PROVIDER`, `PAYMENT_API_KEY`, `PAYMENT_WEBHOOK_SECRET`, `PAYMENT_METHODS`, `PAYMENT_INVOICES` | Vorgang mit Zahlung „offen“, Verbuchung von Hand |
 | E-Mail (Resend) | `src/lib/mail/*`, `src/lib/server/benachrichtigungen.ts`, Payload-Adapter `@payloadcms/email-resend` | `MAIL_PROVIDER`, `MAIL_API_KEY`, `MAIL_FROM_ADDRESS`, `MAIL_TEAM_ADDRESS`, `MAIL_REPLY_TO` | keine Mails, Vorgänge werden trotzdem gespeichert |
-| Datenbank (Supabase Postgres) | `src/payload.config.ts`, `src/payload/betrieb.ts` | `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `DATABASE_CA_CERT` | Seite liest `content/*.json`, keine Vorgänge (in Produktion verboten) |
+| Datenbank (Supabase Postgres) | `src/payload.config.ts`, `src/payload/betrieb.ts` | `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `DATABASE_CA_CERT` | Seite liest `content/*.json`, keine Vorgänge (in Produktion nur als Schaufenster, sonst verboten) |
 | Dateiablage (Supabase Storage, privater Bucket) | `@payloadcms/storage-s3` für Medien, Kundendateien, interne Dateien | `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET`, `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY` | auf Vercel keine Uploads |
 | Crons (Vercel) | `api/cron/taeglich` (Löschfristen), `api/cron/zahlungen` (Abgleich), `vercel.json` | `CRON_SECRET` | Crons werden abgewiesen |
 

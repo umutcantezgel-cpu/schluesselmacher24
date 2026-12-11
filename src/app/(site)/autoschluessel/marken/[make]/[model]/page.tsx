@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getCities, getCollection, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
+import { getBildstellen, getCities, getCollection, getFahrzeugkatalog, getSettings, getVehicleMakes, getVehicleModel } from '@/lib/data';
+import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
 import type { ImageSlot, KeyKind } from '@/lib/types';
+import { anzahlungBeiBuchungText } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatDuration } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import {
@@ -25,7 +28,6 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { ButtonLink } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { InfoTip } from '@/components/ui/info-tip';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
@@ -40,6 +42,7 @@ import {
   keyKindShortLabel,
 } from '@/components/autoschluessel/key-kinds';
 import { formatModelYears, hatBaujahre } from '@/components/autoschluessel/vehicle-facts';
+import { generationenTexte, GENERATIONEN_QUELLE, verknuepfteReihe } from '@/lib/fahrzeuge/uebersicht';
 
 interface PageProps {
   params: Promise<{ make: string; model: string }>;
@@ -70,7 +73,7 @@ const SPALTEN: Record<number, string> = {
  * Mobil eine Leiste mit Anschnitt (KERN K-006), ab `md` ein Raster ohne Anschnitt.
  */
 const LEISTE =
-  '-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 ' +
+  '-mx-5 flex gap-3 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-2 ' +
   'sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:overflow-visible md:scroll-px-0 md:px-0 md:pb-0';
 
 /**
@@ -117,7 +120,8 @@ async function laden(makeSlug: string, modelSlug: string) {
   const werkstattSeite = werkstatt
     ? cities.find((city) => city.city === werkstatt.city && stadtIndexierbar(city))
     : undefined;
-  return { make, model, preise, werkstatt, werkstattSeite, texte };
+  // Anzahlung nur als Vorschlag der späteren Buchung laut Freigabe (B28-AUTO-01B), nie aus den Preisregeln.
+  return { make, model, preise, werkstatt, werkstattSeite, texte, anzahlungCents: settings.booking.depositCents };
 }
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
@@ -140,11 +144,11 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
 export default async function ModelPage(props: PageProps) {
   const { make: makeSlug, model: modelSlug } = await props.params;
-  const geladen = await laden(makeSlug, modelSlug);
+  const [geladen, fotos, katalog] = await Promise.all([laden(makeSlug, modelSlug), getBildstellen(), getFahrzeugkatalog()]);
 
   if (!geladen) notFound();
 
-  const { make, model, preise, werkstatt, werkstattSeite, texte } = geladen;
+  const { make, model, preise, werkstatt, werkstattSeite, texte, anzahlungCents } = geladen;
   const years = formatModelYears(model);
   const erfasst = hatBaujahre(model);
   const daten = eckdaten(preise);
@@ -172,9 +176,10 @@ export default async function ModelPage(props: PageProps) {
 
   // Vorbelegung des Assistenten über Suchparameter.
   const assistantHref = `/autoschluessel/anfrage?marke=${make.slug}&modell=${model.slug}`;
+  // Generationen der verknüpften Katalogreihe mit Bauzeitraum laut Wikidata (FZ-13), nur wenn vorhanden (R4).
+  const generationen = generationenTexte(verknuepfteReihe(katalog, make.slug, model.slug) ?? {});
 
-  // Nur Angaben, die tatsächlich im Datensatz stehen. Die Wertespalte steht durchgehend in Mono;
-  // `prosa`: freier Redaktionstext bleibt in Fließschrift.
+  // Nur Angaben, die tatsächlich im Datensatz stehen. `prosa`: freier Redaktionstext bleibt in Fließschrift.
   const angaben: { label: string; value: string | string[]; prosa?: boolean }[] = [
     { label: 'Marke', value: make.name },
     { label: 'Modell', value: model.name },
@@ -184,7 +189,7 @@ export default async function ModelPage(props: PageProps) {
       value:
         model.keyKinds.length > 0
           ? model.keyKinds.map((kind) => keyKindLabel(kind))
-          : 'nicht erfasst — wir klären das anhand Ihrer Schlüsselfotos',
+          : 'Nicht erfasst. Wir klären das anhand Ihrer Schlüsselfotos.',
     },
     {
       label: 'Fahrzeug zum Anlernen mitbringen',
@@ -192,27 +197,19 @@ export default async function ModelPage(props: PageProps) {
     },
     ...(ab !== undefined ? [{ label: 'Leistungen ab', value: formatCents(ab) }] : []),
     ...(daten.vorlauf ? [{ label: 'Vorlauf bis zum Termin', value: daten.vorlauf }] : []),
+    ...(generationen.length > 0 ? [{ label: 'Generationen der Modellreihe', value: generationen }] : []),
     ...(model.notes ? [{ label: 'Hinweis', value: model.notes, prosa: true }] : []),
   ];
 
-  // Bildstelle: die Bauform der ersten erfassten Art, bis zu drei Exemplare.
-  const zeichenbar = model.keyKinds
-    .map((art) => SCHLUESSELARTEN_REIHE.find((eintrag) => eintrag.art === art))
-    .filter((eintrag): eintrag is (typeof SCHLUESSELARTEN_REIHE)[number] => eintrag !== undefined);
-
+  // Foto am Modell im Admin (Fahrzeugmarken › Modelle › Foto, FA-INHALT-04). Fotos liefert nur der Inhaber (E08):
+  // Ohne Foto steht der Kopf ohne Bild, statt einen leeren Rahmen zu zeigen (R7, R12).
   const bildstelle: ImageSlot = {
     motif: `Produktfoto: typische Schlüsselbauformen für ${make.name} ${model.name} nebeneinander`,
-    ratio: '16/9',
+    ratio: '4/3',
     note: 'Eigene Aufnahme. Kein Herstellerlogo im Bild.',
-    ...(zeichenbar.length > 0
-      ? {
-          visual: {
-            generator: 'schluessel',
-            params: { typ: zeichenbar[0].typ, anzahl: Math.min(3, zeichenbar.length) },
-          },
-        }
-      : {}),
+    ...(model.bild ? { bild: model.bild } : {}),
   };
+  const kopfFoto = fotoDerStelle(bildstelle);
 
   const baujahrSatz = erfasst
     ? `Für ${make.name} ${model.name} sind die Baujahre ${years} erfasst.`
@@ -222,38 +219,40 @@ export default async function ModelPage(props: PageProps) {
     {
       titel: daten.mitFahrzeug.length
         ? 'Ihr Fahrzeug muss zum Termin da sein'
-        : 'Ohne Fahrzeug möglich',
+        : daten.ohneFahrzeug.length
+          ? 'Ohne Fahrzeug möglich'
+          : 'Fahrzeug zum Termin',
       text: [
         daten.mitFahrzeug.length
-          ? `${daten.ohneFahrzeug.length ? `Für ${aufzaehlung(daten.mitFahrzeug.map((l) => `„${l}“`))}` : 'Für alle angebotenen Leistungen'} braucht es Zugriff auf Ihren ${make.name} ${model.name}; ein Versand des Schlüssels löst die Aufgabe dann nicht.`
+          ? `${daten.ohneFahrzeug.length ? `Für ${aufzaehlung(daten.mitFahrzeug.map((l) => `„${l}“`))}` : 'Für alle angebotenen Leistungen'} muss Ihr ${make.name} ${model.name} bei uns sein. Den Schlüssel nur einzuschicken reicht dann nicht.`
           : undefined,
         daten.ohneFahrzeug.length
           ? `${aufzaehlung(daten.ohneFahrzeug.map((l) => `„${l}“`))} ${daten.ohneFahrzeug.length === 1 ? 'geht' : 'gehen'} ohne Fahrzeug.`
           : undefined,
       ]
         .filter(Boolean)
-        .join(' ') || 'Ob das Fahrzeug nötig ist, hängt von der Leistung ab — das zeigt der Ablauf.',
+        .join(' ') || 'Ob das Fahrzeug nötig ist, hängt von der Leistung ab. Das sehen Sie im Ablauf.',
     },
     {
       titel: 'Baujahr entscheidet mit',
-      text: `${baujahrSatz} Innerhalb einer Baureihe ändern sich Schlüsselsysteme im Laufe der Zeit. `
-        + 'Geben Sie im Ablauf daher bitte das Baujahr Ihres Fahrzeugs an — es beeinflusst '
-        + 'Beschaffung und Aufwand.',
+      text: `${baujahrSatz} Auch innerhalb einer Baureihe ändern sich die Schlüssel mit der Zeit. `
+        + 'Geben Sie deshalb im Ablauf das Baujahr Ihres Fahrzeugs an. Es bestimmt Beschaffung '
+        + 'und Aufwand mit.',
     },
     {
       titel: 'Anzahlung und Vorlauf',
+      // Die Anzahlung gehört zur verbindlichen Buchung nach der Freigabe, nicht zur kostenlosen Anfrage (B28-AUTO-01B).
       text: [
-        daten.anzahlung ? `Die Anzahlung beträgt bei ${make.name} ${model.name} ${daten.anzahlung} und wird vollständig auf den Gesamtpreis angerechnet.` : undefined,
-        daten.vorlauf ? `Der früheste Termin liegt etwa ${daten.vorlauf} in der Zukunft, weil wir den passenden Schlüssel vorher beschaffen.` : undefined,
+        anzahlungBeiBuchungText(anzahlungCents),
+        daten.vorlauf ? `Bis zum frühesten Termin dauert es etwa ${daten.vorlauf}, weil wir den passenden Schlüssel vorher beschaffen.` : undefined,
       ]
         .filter(Boolean)
-        .join(' ') || 'Anzahlung und Vorlauf sehen Sie im Ablauf, sobald die Leistung gewählt ist.',
+        .join(' '),
     },
     {
       titel: 'Ein vorhandener Schlüssel hilft',
-      text: 'Solange mindestens ein funktionierender Schlüssel da ist, ist der Ablauf deutlich '
-        + 'planbarer. Ist kein Schlüssel mehr vorhanden, prüfen wir Unterlagen und '
-        + 'Machbarkeit gesondert, bevor ein Termin bestätigt wird.',
+      text: 'Mit einem funktionierenden Schlüssel lässt sich der Auftrag besser planen. Ist keiner '
+        + 'mehr da, prüfen wir Unterlagen und Machbarkeit einzeln. Erst dann bestätigen wir den Termin.',
     },
   ];
 
@@ -275,21 +274,17 @@ export default async function ModelPage(props: PageProps) {
         crumbs={crumbs}
         actions={
           <ButtonLink href={assistantHref} pfeil>
-            Mit diesem Fahrzeug starten
+            Termin anfragen
           </ButtonLink>
         }
-        visual={
-          <div className="sm:mx-auto sm:max-w-xl lg:-mr-8 lg:max-w-none xl:-mr-12">
-            <ImagePlaceholder slot={bildstelle} frei />
-          </div>
-        }
+        bild={kopfFoto ? { foto: kopfFoto, ratio: '4/3' } : undefined}
       >
-        {/* Schriftfeld wie auf der Themenseite Autoschlüssel: Kennzahlen als Felder, Werte in Mono nur für Zahlen. */}
+        {/* Schriftfeld wie auf der Themenseite Autoschlüssel: Kennzahlen als Felder, Zahlen mit Ziffernbreite. */}
         <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
           <div className="col-span-2 py-4 max-sm:border-b max-sm:border-border sm:pr-4">
-            <dt className="flex min-h-6 items-center gap-1.5 font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng">
+            <dt className="flex min-h-6 items-center gap-1.5 text-caption font-semibold text-foreground-muted">
               Schlüsselarten
-              {model.keyKinds.length > 0 && <InfoTip hint={KEY_KIND_HINT} />}
+              {model.keyKinds.length > 0 && <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(KEY_KIND_HINT, fotos))} />}
             </dt>
             <dd className="mt-1">
               {model.keyKinds.length > 0 ? (
@@ -307,10 +302,10 @@ export default async function ModelPage(props: PageProps) {
           </div>
           {erfasst && (
             <div className="py-4 pr-3 sm:border-l sm:border-border sm:px-4">
-              <dt className="flex min-h-6 items-center gap-1.5 font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng">
+              <dt className="flex min-h-6 items-center gap-1.5 text-caption font-semibold text-foreground-muted">
                 Baujahre
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {years}
               </dd>
             </div>
@@ -321,7 +316,7 @@ export default async function ModelPage(props: PageProps) {
               erfasst && 'border-l border-border pl-3',
             )}
           >
-            <dt className="flex min-h-6 items-center gap-1.5 font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng">
+            <dt className="flex min-h-6 items-center gap-1.5 text-caption font-semibold text-foreground-muted">
               Anlernen
               {model.requiresVehicleOnSite && <InfoTip hint={ON_SITE_HINT} />}
             </dt>
@@ -334,17 +329,16 @@ export default async function ModelPage(props: PageProps) {
 
       {/* Hinterlegte Angaben: 5/7 (Kopf links, Tabelle rechts). Ohne Abstand nach unten: der Abstand
           zu „02“ kommt vom Abschnittsmaß des folgenden Abschnitts (D01). */}
-      <Section className="pb-0">
+      <Section className="pb-0" labelledBy="datensatz-titel">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading
+            id="datensatz-titel"
             className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
-            nummer="01"
-            eyebrow="Datensatz"
             title="Das ist zu diesem Modell hinterlegt"
-            lead="Diese Angaben stammen aus unserem Fahrzeugdatensatz. Was darin nicht steht, erfinden wir nicht — das klären wir anhand Ihrer Schlüsselfotos."
+            lead="Diese Angaben stammen aus unseren Fahrzeugdaten. Was dort fehlt, klären wir anhand Ihrer Schlüsselfotos."
           />
           <div className="lg:col-span-7">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <p className="text-caption font-semibold text-foreground-muted">
               Hinterlegte Fahrzeugangaben
             </p>
             <dl className="mt-2 border-t border-border">
@@ -359,7 +353,7 @@ export default async function ModelPage(props: PageProps) {
                   <dd
                     className={cn(
                       'text-body text-foreground sm:col-span-7',
-                      !zeile.prosa && 'font-mono tabular-nums sm:text-right',
+                      !zeile.prosa && 'tabular-nums sm:text-right',
                     )}
                   >
                     {Array.isArray(zeile.value) ? (
@@ -375,17 +369,17 @@ export default async function ModelPage(props: PageProps) {
                 </div>
               ))}
             </dl>
+            {generationen.length > 0 && <p className="mt-3 text-caption text-foreground-muted">{GENERATIONEN_QUELLE}</p>}
           </div>
         </div>
       </Section>
 
       {/* Leistungen mit Preis: dieselbe Berechnung wie im Termin-Assistenten (quoteCarKeyService) */}
-      <Section id="preise">
+      <Section id="preise" labelledBy="preise-titel">
         <SectionHeading
-          nummer="02"
-          eyebrow="Leistungen und Preise"
+          id="preise-titel"
           title={`Leistungen für ${make.name} ${model.name}`}
-          lead="Berechnet wie im Termin-Assistenten für dieses Modell, wenn mindestens ein funktionierender Schlüssel vorhanden ist."
+          lead="Die Preise gelten, wenn Sie noch einen funktionierenden Schlüssel haben. Wo es ohne Schlüssel anders ist, steht das dabei. Es sind dieselben Preise wie bei der Terminanfrage."
         />
         {preise.length > 0 ? (
           <ul className="mt-8 border-t border-border">
@@ -399,15 +393,16 @@ export default async function ModelPage(props: PageProps) {
                   {eintrag.mitSchluessel.map((zeile) => (
                     <div key={zeile.arten.join('-')}>
                       {eintrag.mitSchluessel.length > 1 && (
-                        <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                        <p className="text-caption font-semibold text-foreground-muted">
                           {zeile.arten.map((art) => keyKindShortLabel(art)).join(' · ')}
                         </p>
                       )}
-                      <p className="font-mono text-title-sm font-semibold tabular-nums text-foreground">
+                      <p className="text-title-sm font-semibold tabular-nums text-foreground">
                         {preisAngabe(zeile.quote)}
                       </p>
+                      {/* Ohne Anzahlung: Sie hängt nicht an der Leistung, sondern an der Freigabe (B28-AUTO-01B). */}
                       <p className="mt-1 text-caption text-foreground-muted">
-                        Anzahlung {formatCents(zeile.quote.depositCents)} · Termin {formatDuration(zeile.quote.slotMinutes)} ·
+                        Termin {formatDuration(zeile.quote.slotMinutes)} ·
                         Vorlauf ca. {zeile.quote.leadTimeDays} Tage ·{' '}
                         {zeile.quote.requiresVehicleOnSite ? 'Fahrzeug muss da sein' : 'ohne Fahrzeug'}
                       </p>
@@ -422,11 +417,11 @@ export default async function ModelPage(props: PageProps) {
                   {eintrag.ohneSchluessel.length > 0 && (
                     <p className="text-caption text-foreground-muted">
                       Ohne funktionierenden Schlüssel:{' '}
-                      <span className="font-mono tabular-nums text-foreground">
+                      <span className="font-semibold tabular-nums text-foreground">
                         {[...new Set(eintrag.ohneSchluessel.map((zeile) => preisAngabe(zeile.quote)))].join(' / ')}
                       </span>
                       {eintrag.ohneSchluessel.some((zeile) => erstNachPruefung(zeile.quote))
-                        && ' — verbindlich nach Prüfung der Unterlagen'}
+                        && ', verbindlich nach Prüfung der Unterlagen'}
                       .
                     </p>
                   )}
@@ -444,10 +439,9 @@ export default async function ModelPage(props: PageProps) {
 
       {/* Großer Moment (B-21): je erfasster Schlüsselart eine Zeichnung */}
       {model.keyKinds.length > 0 && (
-        <Section id="schluesselarten-detail">
+        <Section id="schluesselarten-detail" labelledBy="bauformen-titel">
           <SectionHeading
-            nummer="03"
-            eyebrow="Schlüsselarten"
+            id="bauformen-titel"
             title={`Diese Bauformen kommen beim ${make.name} ${model.name} vor`}
             lead="Welche davon Ihr Fahrzeug hat, erkennen wir an Ihren Schlüsselfotos."
           />
@@ -488,7 +482,7 @@ export default async function ModelPage(props: PageProps) {
             </ol>
           )}
           {hatZeichnung && (
-            <p className="mt-4 font-mono text-caption text-foreground-muted">
+            <p className="mt-4 text-caption text-foreground-muted">
               Schematische Darstellung, nicht maßstäblich.
             </p>
           )}
@@ -496,41 +490,34 @@ export default async function ModelPage(props: PageProps) {
       )}
 
       {/* Bedeutung für den Kunden: Stückliste mit Positionsnummern */}
-      <Section tone="muted">
+      <Section tone="muted" labelledBy="einordnung-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading
+            id="einordnung-titel"
             className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
-            nummer="04"
-            eyebrow="Einordnung"
             title="Was das für Ihren Auftrag bedeutet"
-            lead="Die technischen Angaben allein helfen wenig. Hier steht, was daraus für Ablauf, Termin und Aufwand folgt."
+            lead="Hier steht, was die Angaben für Ablauf, Termin und Aufwand bedeuten."
           />
 
           <ol className="border-t border-border lg:col-span-7">
-            {einordnung.map((punkt, index) => (
-              <li key={punkt.titel} className="grid grid-cols-12 gap-x-4 border-b border-border py-6">
-                <span className="col-span-2 font-mono text-title font-semibold tabular-nums text-primary sm:col-span-1">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div className="col-span-10 sm:col-span-11">
-                  <p className="text-title-sm font-semibold text-foreground">{punkt.titel}</p>
-                  <p className="mt-2 max-w-measure text-small text-foreground-muted">{punkt.text}</p>
-                </div>
+            {einordnung.map((punkt) => (
+              <li key={punkt.titel} className="border-b border-border py-6">
+                <p className="text-title-sm font-semibold text-foreground">{punkt.titel}</p>
+                <p className="mt-2 max-w-measure text-small text-foreground-muted">{punkt.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </Section>
 
-      {/* Termin in der Werkstatt: Anschrift und Öffnungszeiten aus den Einstellungen, Mitbringliste */}
-      <Section>
+      {/* Termin in der Werkstatt: Anschrift aus den Einstellungen, Mitbringliste */}
+      <Section labelledBy="termin-titel">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-5">
             <SectionHeading
-              nummer="05"
-              eyebrow="Termin"
+              id="termin-titel"
               title={werkstatt ? `Termin in der Werkstatt in ${werkstatt.city}` : 'Den Termin vorbereiten'}
-              lead="Kunden aus Mittelhessen und darüber hinaus können für ihren Termin anreisen; Einsätze vor Ort nur nach Prüfung."
+              lead="Sie kommen zum Termin in unsere Werkstatt, gern auch von außerhalb Mittelhessens."
             />
             {werkstatt && (
               <address className="mt-6 text-body not-italic text-foreground">
@@ -539,29 +526,24 @@ export default async function ModelPage(props: PageProps) {
                 {werkstatt.street}, {werkstatt.postalCode} {werkstatt.city}
               </address>
             )}
-            {/* Öffnungszeiten und Anreise stehen auf der Standortseite (aus den Einstellungen). */}
+            {/* Erreichbarkeit und Anreise stehen auf der Standortseite (aus den Einstellungen). */}
             {werkstattSeite && (
               <Link
                 href={`/standorte/${werkstattSeite.slug}`}
-                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
               >
-                Öffnungszeiten und Anreise: Standort {werkstattSeite.city}
+                Erreichbarkeit und Anreise: Standort {werkstattSeite.city}
                 <GlyphPfeilRechts size={16} />
               </Link>
             )}
           </div>
           <div className="lg:col-span-7">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Bitte mitbringen</p>
+            <p className="text-caption font-semibold text-foreground-muted">Bitte mitbringen</p>
             <ol className="mt-3 border-t border-border">
-              {texte.mitbringen.map((punkt, index) => (
-                <li key={punkt.titel} className="grid grid-cols-12 gap-x-4 border-b border-border py-4">
-                  <span className="col-span-2 font-mono text-title-sm font-semibold tabular-nums text-primary sm:col-span-1">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <div className="col-span-10 sm:col-span-11">
-                    <p className="text-body font-semibold text-foreground">{punkt.titel}</p>
-                    <p className="mt-1 max-w-measure text-small text-foreground-muted">{punkt.text}</p>
-                  </div>
+              {texte.mitbringen.map((punkt) => (
+                <li key={punkt.titel} className="border-b border-border py-4">
+                  <p className="text-body font-semibold text-foreground">{punkt.titel}</p>
+                  <p className="mt-1 max-w-measure text-small text-foreground-muted">{punkt.text}</p>
                 </li>
               ))}
             </ol>
@@ -571,34 +553,32 @@ export default async function ModelPage(props: PageProps) {
 
       {/* Häufige Fragen: Antworten aus Fahrzeugdaten und Preisregeln dieses Modells */}
       {texte.faq.length > 0 && (
-        <Section tone="muted" tight>
-          <SectionHeading nummer="06" eyebrow="Fragen" title={`Häufige Fragen zu ${make.name} ${model.name}`} />
+        <Section tone="muted" tight labelledBy="fragen-titel">
+          <SectionHeading id="fragen-titel" title={`Häufige Fragen zu ${make.name} ${model.name}`} />
           <Accordion items={texte.faq} className="mt-8 max-w-4xl" />
         </Section>
       )}
 
       {/* Was wir nicht wissen */}
-      <Section tone="sunken" tight>
+      <Section tone="sunken" tight labelledBy="vorbehalt-titel">
         <div className="lg:grid lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-8">
             <SectionHeading
-              nummer="07"
-              eyebrow="Vorbehalt"
+              id="vorbehalt-titel"
               title="Was wir ohne Ihre Unterlagen nicht sagen können"
             />
             <div
               role="note"
-              className="relative mt-6 flex gap-3 overflow-hidden rounded-lg border border-border bg-surface p-4 pl-5"
+              className="mt-6 flex gap-3 rounded-karte bg-surface-muted p-5 sm:p-6"
             >
-              <span aria-hidden className="absolute inset-y-0 left-0 w-0.5 bg-warning" />
               <GlyphWarnung size={18} className="mt-0.5 shrink-0 text-warning" />
               <div className="min-w-0 text-small leading-relaxed">
                 <p className="mb-1 font-bold">Angaben ohne Gewähr für Ihr konkretes Fahrzeug</p>
                 Der Datensatz beschreibt die Baureihe {model.name}, nicht Ihr einzelnes Fahrzeug. Ausstattung,
                 Sonderausstattung, Umbauten und das genaue Baujahr können abweichen. Wir legen uns erst
-                fest, wenn uns Ihre Schlüsselfotos und der Fahrzeugschein vorliegen. Angaben, die hier
-                nicht stehen — etwa Rohlingstyp oder Elektronikvariante —, klären wir in der Prüfung und
-                nennen sie Ihnen vor der Terminbestätigung.
+                fest, wenn wir Ihre Schlüsselfotos und den Fahrzeugschein haben. Was hier fehlt, etwa
+                die Art des Rohlings oder der Elektronik, klären wir bei der Prüfung. Das Ergebnis
+                nennen wir Ihnen vor der Terminbestätigung.
               </div>
             </div>
           </div>
@@ -606,18 +586,17 @@ export default async function ModelPage(props: PageProps) {
       </Section>
 
       {/* Nächster Schritt */}
-      <Section tight>
+      <Section tight labelledBy="schritt-titel">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading
-              nummer="08"
-              eyebrow="Anfrage"
+              id="schritt-titel"
               title="Der nächste Schritt"
-              lead="Marke und Modell sind im Ablauf schon vorbelegt. Sie ergänzen Baujahr, Schlüsselart und Ihre Fotos."
+              lead="Marke und Modell sind im Ablauf schon eingetragen. Sie ergänzen Baujahr und Schlüsselart und laden den Fahrzeugschein und Ihre Schlüsselfotos hoch. Sind alle Schlüssel verloren, entfallen die Fotos."
             />
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={assistantHref} size="lg" pfeil>
-                Mit diesem Fahrzeug starten
+                Termin anfragen
               </ButtonLink>
               <ButtonLink
                 href={`/autoschluessel/marken/${make.slug}`}
@@ -630,10 +609,7 @@ export default async function ModelPage(props: PageProps) {
           </div>
 
           <nav aria-label="Weiterführende Seiten" className="lg:col-span-5">
-            <p className="eyebrow">
-              <span className="text-foreground-muted tabular-nums">09</span>
-              Weiterlesen
-            </p>
+            <p className="text-caption font-semibold text-foreground-muted">Weiterlesen</p>
             {geschwister.length > 0 && (
               <>
                 <h2 className="mt-3 text-title-sm font-semibold text-foreground">Weitere {make.name}-Modelle</h2>
@@ -642,13 +618,13 @@ export default async function ModelPage(props: PageProps) {
                     <li key={anderes.id}>
                       <Link
                         href={`/autoschluessel/marken/${make.slug}/${anderes.slug}`}
-                        className="group flex min-h-touch items-center justify-between gap-4 py-3 hover:text-primary"
+                        className="group flex min-h-touch items-center justify-between gap-4 py-3 hover:text-accent"
                       >
                         <span className="min-w-0">
-                          <span className="block text-body font-semibold text-foreground group-hover:text-primary">
+                          <span className="block text-body font-semibold text-foreground group-hover:text-accent">
                             {anderes.name}
                           </span>
-                          <span className="block font-mono text-caption text-foreground-muted">
+                          <span className="block text-caption text-foreground-muted">
                             {formatModelYears(anderes)} · {anderes.keyKinds.map((art) => keyKindShortLabel(art)).join(', ')}
                           </span>
                         </span>
@@ -679,12 +655,12 @@ export default async function ModelPage(props: PageProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-primary"
+                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-accent"
                   >
                     {link.label}
                     <GlyphPfeilRechts
                       size={16}
-                      className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-primary group-focus-visible:text-primary"
+                      className="shrink-0 text-foreground-muted transition-transform duration-quick ease-standard zeiger:group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent"
                     />
                   </Link>
                 </li>

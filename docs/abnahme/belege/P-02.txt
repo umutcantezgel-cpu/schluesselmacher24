@@ -1,0 +1,39 @@
+Prüflauf P-02 (erfundene Testdaten)
+Motorrad und Kleinstfahrzeuge: Datenbank, alternative Dokumente, Fotos, Anfrage, Admin
+Zeit: 2026-11-28T21:34:41.341Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Motorrad: Seite /motorradschluessel/anfrage | bestanden | HTTP 200
+ 2. Fehlerfall: Weiter ohne Hersteller und Modell | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 3. Datenbank: Suche „Honda“ liefert Modelle, Auswahl übernimmt Hersteller und Modell | bestanden | Treffer 0, gewählt „Honda CBF125NA“ dann Honda / CBF125NA
+ 4. „Zurück“ ohne Datenverlust | bestanden | zurück zu „Welches Motorrad ist es?“, Wert erhalten: ja, wieder vor zu „Ihr Schlüssel“
+ 5. Fehlerfall: falsche Datei als Fahrzeugschein (Text mit .jpg-Endung) | bestanden | Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie, bei Unterlagen, PDF-Dokumente.
+ 6. Fahrzeugschein und drei Schlüsselfotos hochgeladen | bestanden | gespeichert 5, Fehler 0
+ 7. Motorrad: Anfrage absenden | bestanden | Vorgangsnummer SM24-A-2026-0005; Schritte Ihr Schlüssel dann Unterlagen und Fotos dann Ihr Anliegen in einem Satz dann Kontakt dann Angaben prüfen und Anfrage a
+ 8. Kleinstfahrzeug: Seite /roller-und-kleinstfahrzeuge/anfrage | bestanden | HTTP 200
+ 9. Alternative Dokumente: Ohne Fahrzeugschein werden Ersatznachweis und Typenschild verlangt | bestanden | anfrage-ersatznachweis-gallery, anfrage-typenschild-gallery, anfrage-roller-schluessel-vorderseite-gallery, anfrage-roller-schluessel-rueckseite-gallery, anfrag
+10. Kleinstfahrzeug: Anfrage absenden | bestanden | Vorgangsnummer SM24-A-2026-0006
+11. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+12. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 6, Status neu, Art anfrage, Bereich autoschluessel
+13. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-A-2026-0005
+14. Admin: Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos | bestanden | fahrzeugschein/fahrzeugschein, fahrzeugschein/fahrzeugschein, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schlue
+15. Admin: Motorrad: Status „Neu“ | bestanden | neu
+16. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 7, Status neu, Art anfrage, Bereich autoschluessel
+17. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-A-2026-0006
+18. Admin: Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen | bestanden | dokument/ersatznachweis, dokument/typenschild, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze
+19. Admin: Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang | bestanden | Versicherungskennzeichen
+
+Gerät iPhone 13 (Profil, Chromium): 16 Schritte, 16 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 16 Schritte, 16 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 16 Schritte, 16 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

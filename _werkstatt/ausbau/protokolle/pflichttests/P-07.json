@@ -1,0 +1,741 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-07",
+  "titel": "Sperrschließungen: Hersteller, Zylindertyp, Maße, Optionen, mehrere Positionen, Preis",
+  "zeit": "2026-11-29T01:17:18.426Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 19041
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 15004
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 15754
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 15301
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-07-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-07",
+      "titel": "Sperrschließungen: Hersteller, Zylindertyp, Maße, Optionen, mehrere Positionen, Preis",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /gleichschliessende-zylinder/konfigurator",
+          "erwartung": "Schritt „Hersteller wählen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 894
+        },
+        {
+          "nr": 2,
+          "name": "Fehlerfall: Weiter ohne Hersteller",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 645
+        },
+        {
+          "nr": 3,
+          "name": "Hersteller BKS",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 268
+        },
+        {
+          "nr": 4,
+          "name": "Zylindertyp und Maße: Position 1 Doppelzylinder 30/35, Not- und Gefahrenfunktion",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 218
+        },
+        {
+          "nr": 5,
+          "name": "Mehrere Positionen: „Weitere Tür hinzufügen“, Position 2 Knaufzylinder 30/30, 2 Stück",
+          "erwartung": "zwei Positionen",
+          "ergebnis": "ok",
+          "detail": "Maßfelder A 2, B 2",
+          "dauer_ms": 1041
+        },
+        {
+          "nr": 6,
+          "name": "Fehlerfall: 0 gemeinsame Schlüssel",
+          "erwartung": "Wert wird abgelehnt: „Weiter“ gesperrt, Hinweis oder Korrektur auf den Mindestwert",
+          "ergebnis": "ok",
+          "detail": "Eingabe 0 korrigiert auf 1",
+          "dauer_ms": 434
+        },
+        {
+          "nr": 7,
+          "name": "„Zurück“ ohne Datenverlust („Schutz und Optionen“)",
+          "erwartung": "nach „Weiter“ und „Zurück“ sind alle Eingaben des Schritts unverändert",
+          "ergebnis": "ok",
+          "detail": "4 Eingaben unverändert (über „Spätere Erweiterung“ und zurück)",
+          "dauer_ms": 1204
+        },
+        {
+          "nr": 8,
+          "name": "Zusammenfassung mit Preis",
+          "erwartung": "Gesamtpreis in Euro, beide Positionen genannt",
+          "ergebnis": "ok",
+          "detail": "Preis 235,80 €; Zylinder zusammenstellen → Gemeinsame Schlüssel → Schutz und Optionen → Spätere Erweiterung → Prüfen und in den Warenkorb legen",
+          "dauer_ms": 4
+        },
+        {
+          "nr": 9,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 260
+        },
+        {
+          "nr": 10,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „Zylinder“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "Zylinder",
+          "dauer_ms": 715
+        },
+        {
+          "nr": 11,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "235,80 € + 7,95 € = 243,75 €",
+          "dauer_ms": 731
+        },
+        {
+          "nr": 12,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 731
+        },
+        {
+          "nr": 13,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 473
+        },
+        {
+          "nr": 14,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0005; Hinweis: Zahlung offen",
+          "dauer_ms": 3248
+        },
+        {
+          "nr": 15,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1646
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0005 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 68, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 28
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0005",
+          "dauer_ms": 1586
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 19,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 243,75 €, Kasse 243,75 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 20,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"Gleichschließende Zylinder\",1,23580,\"Hersteller (Ihre Wahl): BKS\\nDoppelzylinder: 30 mm / 35 mm · Not- und Gefahrenfun\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0005",
+          "id": 68,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-07/P-07-desktop-01-zylinder-positionen.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-desktop-02-zylinder-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-desktop-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-desktop-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-desktop-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-desktop-06-admin-sm24-b-2026-0005.jpg"
+      ],
+      "dauer_ms": 19041,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-07",
+      "titel": "Sperrschließungen: Hersteller, Zylindertyp, Maße, Optionen, mehrere Positionen, Preis",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /gleichschliessende-zylinder/konfigurator",
+          "erwartung": "Schritt „Hersteller wählen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 690
+        },
+        {
+          "nr": 2,
+          "name": "Hersteller BKS",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 289
+        },
+        {
+          "nr": 3,
+          "name": "Zylindertyp und Maße: Position 1 Doppelzylinder 30/35, Not- und Gefahrenfunktion",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 201
+        },
+        {
+          "nr": 4,
+          "name": "Mehrere Positionen: „Weitere Tür hinzufügen“, Position 2 Knaufzylinder 30/30, 2 Stück",
+          "erwartung": "zwei Positionen",
+          "ergebnis": "ok",
+          "detail": "Maßfelder A 2, B 2",
+          "dauer_ms": 876
+        },
+        {
+          "nr": 5,
+          "name": "Zusammenfassung mit Preis",
+          "erwartung": "Gesamtpreis in Euro, beide Positionen genannt",
+          "ergebnis": "ok",
+          "detail": "Preis 235,80 €; Zylinder zusammenstellen → Gemeinsame Schlüssel → Schutz und Optionen → Spätere Erweiterung → Prüfen und in den Warenkorb legen",
+          "dauer_ms": 2
+        },
+        {
+          "nr": 6,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 52
+        },
+        {
+          "nr": 7,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „Zylinder“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "Zylinder",
+          "dauer_ms": 679
+        },
+        {
+          "nr": 8,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "235,80 € + 7,95 € = 243,75 €",
+          "dauer_ms": 729
+        },
+        {
+          "nr": 9,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 687
+        },
+        {
+          "nr": 10,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 460
+        },
+        {
+          "nr": 11,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0006; Hinweis: Zahlung offen",
+          "dauer_ms": 3658
+        },
+        {
+          "nr": 12,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1653
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0006 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 69, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 29
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0006",
+          "dauer_ms": 1615
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 243,75 €, Kasse 243,75 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"Gleichschließende Zylinder\",1,23580,\"Hersteller (Ihre Wahl): BKS\\nDoppelzylinder: 30 mm / 35 mm · Not- und Gefahrenfun\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0006",
+          "id": 69,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-07/P-07-iphone-01-zylinder-positionen.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-iphone-02-zylinder-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-iphone-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-iphone-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-iphone-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-iphone-06-admin-sm24-b-2026-0006.jpg"
+      ],
+      "dauer_ms": 15004,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-07",
+      "titel": "Sperrschließungen: Hersteller, Zylindertyp, Maße, Optionen, mehrere Positionen, Preis",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /gleichschliessende-zylinder/konfigurator",
+          "erwartung": "Schritt „Hersteller wählen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 743
+        },
+        {
+          "nr": 2,
+          "name": "Hersteller BKS",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 293
+        },
+        {
+          "nr": 3,
+          "name": "Zylindertyp und Maße: Position 1 Doppelzylinder 30/35, Not- und Gefahrenfunktion",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 228
+        },
+        {
+          "nr": 4,
+          "name": "Mehrere Positionen: „Weitere Tür hinzufügen“, Position 2 Knaufzylinder 30/30, 2 Stück",
+          "erwartung": "zwei Positionen",
+          "ergebnis": "ok",
+          "detail": "Maßfelder A 2, B 2",
+          "dauer_ms": 988
+        },
+        {
+          "nr": 5,
+          "name": "Zusammenfassung mit Preis",
+          "erwartung": "Gesamtpreis in Euro, beide Positionen genannt",
+          "ergebnis": "ok",
+          "detail": "Preis 235,80 €; Zylinder zusammenstellen → Gemeinsame Schlüssel → Schutz und Optionen → Spätere Erweiterung → Prüfen und in den Warenkorb legen",
+          "dauer_ms": 3
+        },
+        {
+          "nr": 6,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 93
+        },
+        {
+          "nr": 7,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „Zylinder“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "Zylinder",
+          "dauer_ms": 701
+        },
+        {
+          "nr": 8,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "235,80 € + 7,95 € = 243,75 €",
+          "dauer_ms": 730
+        },
+        {
+          "nr": 9,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 696
+        },
+        {
+          "nr": 10,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 458
+        },
+        {
+          "nr": 11,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0007; Hinweis: Zahlung offen",
+          "dauer_ms": 3654
+        },
+        {
+          "nr": 12,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1631
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0007 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 70, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 33
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0007",
+          "dauer_ms": 1618
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 243,75 €, Kasse 243,75 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"Gleichschließende Zylinder\",1,23580,\"Hersteller (Ihre Wahl): BKS\\nDoppelzylinder: 30 mm / 35 mm · Not- und Gefahrenfun\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0007",
+          "id": 70,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-07/P-07-ipad-01-zylinder-positionen.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-ipad-02-zylinder-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-ipad-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-ipad-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-ipad-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-ipad-06-admin-sm24-b-2026-0007.jpg"
+      ],
+      "dauer_ms": 15754,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-07",
+      "titel": "Sperrschließungen: Hersteller, Zylindertyp, Maße, Optionen, mehrere Positionen, Preis",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Konfigurator /gleichschliessende-zylinder/konfigurator",
+          "erwartung": "Schritt „Hersteller wählen“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 788
+        },
+        {
+          "nr": 2,
+          "name": "Hersteller BKS",
+          "erwartung": "Schritt „Zylinder zusammenstellen“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 287
+        },
+        {
+          "nr": 3,
+          "name": "Zylindertyp und Maße: Position 1 Doppelzylinder 30/35, Not- und Gefahrenfunktion",
+          "erwartung": "Werte gesetzt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 217
+        },
+        {
+          "nr": 4,
+          "name": "Mehrere Positionen: „Weitere Tür hinzufügen“, Position 2 Knaufzylinder 30/30, 2 Stück",
+          "erwartung": "zwei Positionen",
+          "ergebnis": "ok",
+          "detail": "Maßfelder A 2, B 2",
+          "dauer_ms": 887
+        },
+        {
+          "nr": 5,
+          "name": "Zusammenfassung mit Preis",
+          "erwartung": "Gesamtpreis in Euro, beide Positionen genannt",
+          "ergebnis": "ok",
+          "detail": "Preis 235,80 €; Zylinder zusammenstellen → Gemeinsame Schlüssel → Schutz und Optionen → Spätere Erweiterung → Prüfen und in den Warenkorb legen",
+          "dauer_ms": 2
+        },
+        {
+          "nr": 6,
+          "name": "In den Warenkorb",
+          "erwartung": "Warenkorb gespeichert",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 56
+        },
+        {
+          "nr": 7,
+          "name": "Warenkorb zeigt die Position",
+          "erwartung": "Position „Zylinder“ sichtbar",
+          "ergebnis": "ok",
+          "detail": "Zylinder",
+          "dauer_ms": 705
+        },
+        {
+          "nr": 8,
+          "name": "Versandart wählen",
+          "erwartung": "Gesamtbetrag = Zwischensumme + Versand",
+          "ergebnis": "ok",
+          "detail": "235,80 € + 7,95 € = 243,75 €",
+          "dauer_ms": 749
+        },
+        {
+          "nr": 9,
+          "name": "Kasse öffnen",
+          "erwartung": "Formular „Kontaktdaten“",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 697
+        },
+        {
+          "nr": 10,
+          "name": "Kontaktdaten und Anschrift eintragen, Bestätigungen setzen",
+          "erwartung": "alle Pflichtfelder gefüllt",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 455
+        },
+        {
+          "nr": 11,
+          "name": "Zahlungspflichtig bestellen (Zahlung über Attrappe: ohne Zahlungsdienst)",
+          "erwartung": "Bestellseite /bestellung/<id>?t=… mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0008; Hinweis: Zahlung offen",
+          "dauer_ms": 3656
+        },
+        {
+          "nr": 12,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1721
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-B-2026-0008 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 71, Status neu, Art bestellung, Bereich gleichschliessende-zylinder",
+          "dauer_ms": 28
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-B-2026-0008",
+          "dauer_ms": 1673
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Bestellung: Art, Status „Neu“, Zahlung offen",
+          "erwartung": "Bestellung: Art, Status „Neu“, Zahlung offen",
+          "ergebnis": "ok",
+          "detail": "bestellung/neu/Zahlung offen",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Bestellung: Gesamtbetrag wie in der Kasse",
+          "erwartung": "Bestellung: Gesamtbetrag wie in der Kasse",
+          "ergebnis": "ok",
+          "detail": "Admin 243,75 €, Kasse 243,75 €",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bestellung: Positionen",
+          "erwartung": "Bestellung: Positionen",
+          "ergebnis": "ok",
+          "detail": "[[\"Gleichschließende Zylinder\",1,23580,\"Hersteller (Ihre Wahl): BKS\\nDoppelzylinder: 30 mm / 35 mm · Not- und Gefahrenfun\"]]",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-B-2026-0008",
+          "id": 71,
+          "art": "bestellung",
+          "bereich": "gleichschliessende-zylinder",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-07/P-07-android-01-zylinder-positionen.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-android-02-zylinder-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-android-03-warenkorb.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-android-04-kasse.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-android-05-bestellung.jpg",
+        "bilder/arbeit/FA-QA-01/P-07/P-07-android-06-admin-sm24-b-2026-0008.jpg"
+      ],
+      "dauer_ms": 15301,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-07",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

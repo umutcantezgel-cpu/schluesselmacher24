@@ -13,7 +13,7 @@ export function cylinderCatalog(): CylinderCatalog {
     measuringInfo: {
       title: 'So messen Sie richtig',
       body:
-        'Gemessen wird immer von der Mitte der Stulpschraube bis zum äußeren Ende des Zylinders — '
+        'Gemessen wird immer von der Mitte der Stulpschraube bis zum äußeren Ende des Zylinders, '
         + 'einmal nach außen (Maß A) und einmal nach innen (Maß B). Messen Sie den eingebauten '
         + 'Zylinder oder legen Sie den ausgebauten Zylinder an ein Lineal. Ein zu kurzer Zylinder '
         + 'lässt sich nicht sicher schließen, ein zu langer steht vor und lässt sich leichter angreifen.',

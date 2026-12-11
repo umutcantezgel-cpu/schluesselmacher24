@@ -3,6 +3,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import type { Pz88Bestellung } from '@/lib/bks-pz88/typen';
+import type { SystemBestellung } from '@/lib/zylindersystem/typen';
 import type { CartItem, CylinderOrderDraft, ProductClass, UploadRef } from '@/lib/types';
 
 interface CartState {
@@ -17,12 +19,20 @@ interface CartState {
     note?: string;
   }) => void;
   addCylinderOrder: (draft: CylinderOrderDraft, unitPriceCents: number, note?: string) => void;
+  /** BKS PZ 88: Einzel- oder Sperrschließung als eine Position (Paket B28-PZ88-01). */
+  addPz88: (bestellung: Pz88Bestellung, unitPriceCents: number) => void;
+  /** ABUS Magtec.1500: Einzelschließung oder gleichschließende Gruppen als eine Position (Paket B28-MAGTEC-01). */
+  addMagtec: (bestellung: SystemBestellung, unitPriceCents: number) => void;
   addStandard: (input: {
     productId: string;
+    /** Gewählte Variante (B28-SHOP-01), nur bei Artikeln mit Varianten. */
+    variantId?: string;
     label: string;
     shippingClass: ProductClass;
     qty: number;
     unitPriceCents: number;
+    /** Produktfoto nur zur Anzeige in Schublade und Warenkorb (A-110); geht nicht in die Bestellung. */
+    bildUrl?: string;
   }) => void;
   updateQty: (uid: string, qty: number, unitPriceCents?: number) => void;
   remove: (uid: string) => void;
@@ -37,7 +47,7 @@ function nextUid(prefix: string): string {
   return `${prefix}-${counter}-${Math.round(performance.now())}`;
 }
 
-/** Warenkorb für „Direkt kaufen“ — Code-Schlüssel, Zylinder-Schließungen und Standardartikel. */
+/** Warenkorb für „Direkt kaufen“ — Code-Schlüssel, Zylinder-Schließungen (auch BKS PZ 88 und ABUS Magtec) und Standardartikel. */
 export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
@@ -84,14 +94,27 @@ export const useCartStore = create<CartState>()(
           ],
         })),
 
-      addStandard: ({ productId, label, shippingClass, qty, unitPriceCents }) =>
+      addPz88: (bestellung, unitPriceCents) =>
+        set((state) => ({
+          items: [...state.items, { kind: 'bks-pz88', uid: nextUid('pz'), bestellung, unitPriceCents, qty: 1 }],
+        })),
+
+      addMagtec: (bestellung, unitPriceCents) =>
+        set((state) => ({
+          items: [...state.items, { kind: 'abus-magtec', uid: nextUid('mt'), bestellung, unitPriceCents, qty: 1 }],
+        })),
+
+      addStandard: ({ productId, variantId, label, shippingClass, qty, unitPriceCents, bildUrl }) =>
         set((state) => {
-          const existing = state.items.find((i) => i.kind === 'standard' && i.productId === productId);
+          // Gleicher Artikel in gleicher Variante wird zusammengefasst; jede Variante ist eine eigene Position.
+          const existing = state.items.find(
+            (i) => i.kind === 'standard' && i.productId === productId && i.variantId === variantId,
+          );
           if (existing) {
             return {
               items: state.items.map((i) =>
                 i.uid === existing.uid && i.kind === 'standard'
-                  ? { ...i, qty: i.qty + qty, unitPriceCents }
+                  ? { ...i, qty: i.qty + qty, unitPriceCents, ...(bildUrl && !i.bildUrl ? { bildUrl } : {}) }
                   : i,
               ),
             };
@@ -99,7 +122,17 @@ export const useCartStore = create<CartState>()(
           return {
             items: [
               ...state.items,
-              { kind: 'standard', uid: nextUid('st'), productId, label, shippingClass, qty, unitPriceCents },
+              {
+                kind: 'standard',
+                uid: nextUid('st'),
+                productId,
+                ...(variantId ? { variantId } : {}),
+                label,
+                shippingClass,
+                qty,
+                unitPriceCents,
+                ...(bildUrl ? { bildUrl } : {}),
+              },
             ],
           };
         }),

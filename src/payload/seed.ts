@@ -5,7 +5,9 @@
  * Eintrag für Eintrag nach seinem natürlichen Schlüssel (Route, Kennung,
  * Adresse, Datum, Titel — siehe `seed()` unten):
  *
- * - Neue Einträge aus `content/*.json` werden angelegt.
+ * - Neue Einträge aus `content/*.json` werden angelegt. Ausgenommen sind
+ *   Beispiel-Einträge (Codelinien und Standardartikel mit `example: true`):
+ *   Musterdaten kommen nie in eine Datenbank (A-046, src/lib/beispiele.ts).
  * - Vorhandene werden nie überschrieben — außer beim Startwert-Abgleich.
  * - Gelöschte kommen nicht wieder: Je Sammlung führt der Vermerk
  *   `sm24:seed-schluessel:<name>` alle Schlüssel, die schon einmal angelegt
@@ -23,7 +25,11 @@
  * selbst. Einträge mit offenem Entwurf oder im Papierkorb bleiben unberührt.
  *
  * Globals werden einmal übernommen; danach füllt der Seed nur neue Felder,
- * die noch leer sind (`GLOBAL_ERGAENZUNGEN`).
+ * die noch leer sind (`GLOBAL_ERGAENZUNGEN`). Ausnahmen: die Erklärtexte
+ * (FA-INHALT-06): je System und Baustein eine Zeile mit Startwert-Abgleich je
+ * Textfeld, siehe `erklaertexteUebernehmen`; und der Schalter „Preise bestätigt
+ * (bestellbar)“ der Zylindersysteme, der einem neuen Startwert nur bei nie
+ * gespeichertem, unberührtem Block folgt (A-122), siehe `freigabeAbgleichen`.
  */
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -32,8 +38,21 @@ import path from 'node:path';
 import type { CollectionSlug, Payload, Where } from 'payload';
 
 import type { CollectionName, Collections } from '../lib/data/adapter';
+import { ohneBeispiele } from '../lib/beispiele';
 import { JsonFileAdapter } from '../lib/data/json-adapter';
 import * as m from '../lib/data/payload-mapping';
+import { ZYLINDERSYSTEME, blockGefuellt, zylindersystemeZuPayload, type ZylinderSystemName } from '../lib/data/zylindersysteme';
+import {
+  SCHLIESSSYSTEM_FELDER,
+  ZUTRITTSBAUSTEIN_FELDER,
+  erklaertexteMitStandard,
+  erklaertexteZuPayload,
+} from '../lib/data/systemerklaerungen';
+import { ladeAbusMagtec } from '../lib/abus-magtec/laden';
+import { ladeBksPz88 } from '../lib/bks-pz88/laden';
+import { systemZuPflege, type SystemPflege } from '../lib/zylindersystem/pflege';
+import { ortsstammUebernehmen, umfangAusUmgebung, type OrtsstammUmfang } from '../lib/orte/uebernahme';
+import { altAufpreis, istVariantenKennung } from '../lib/versand/varianten';
 
 const context = { disableRevalidate: true };
 
@@ -56,6 +75,12 @@ const STARTWERT_DATEIEN = {
   cities: 'cities.json',
   blockedDays: 'blocked-days.json',
   nachweise: 'nachweise.json',
+  rubriken: 'rubriken.json',
+  fahrzeugkatalog: 'fahrzeugkatalog.json',
+  kategorien: 'kategorien.json',
+  hersteller: 'hersteller.json',
+  bauformen: 'bauformen.json',
+  tutorials: 'tutorials.json',
 } as const;
 
 export type StartwertName = keyof typeof STARTWERT_DATEIEN;
@@ -67,6 +92,11 @@ export interface SeedOptionen {
   quelle?: InhaltsQuelle;
   /** Frühere Stände; Standard: alle Ordner unter `content/startwerte/`. */
   startwerte?: Startwerte[];
+  /**
+   * Ortsstamm (FA-PLATTFORM-03): „voll“, „stichprobe“ (Datenbanktests) oder „aus“. Standard: `SM24_ORTSSTAMM`,
+   * sonst „voll“. Geschrieben wird nur, wenn sich der Stamm seit dem letzten Lauf geändert hat.
+   */
+  ortsstamm?: OrtsstammUmfang;
 }
 
 /** Liest alle Schnappschüsse unter `content/startwerte/`, ältester zuerst. */
@@ -108,6 +138,12 @@ interface AbgleichFeld {
    * Bild) bleibt beim Abgleich erhalten.
    */
   spalten?: string[];
+  /**
+   * Neues Feld eines schon angelegten Eintrags (etwa die Bereiche der Hersteller, FA-SHOP-04): Ist es
+   * in der Datenbank leer und gibt es dafür noch keinen eigenen Stand, wird es mit dem Startwert
+   * gefüllt. Danach gilt der Abgleich wie bei jedem Feld; leert der Betrieb es später, bleibt es leer.
+   */
+  leerErgaenzen?: boolean;
 }
 
 const SEO_ABGLEICH: AbgleichFeld[] = [
@@ -115,6 +151,20 @@ const SEO_ABGLEICH: AbgleichFeld[] = [
   { pfad: 'seo.beschreibung' },
   { pfad: 'seo.interneLinks', spalten: ['href', 'label'] },
 ];
+
+/**
+ * Varianten beim ersten Füllen: Aufpreis aus den bisherigen Feldern „versichert“ und „unversichert“
+ * (Euro), wenn dort einer gepflegt ist. Andere Werte der Startliste bleiben.
+ */
+export function mitAltAufpreis(varianten: unknown, einsenden: unknown): unknown {
+  if (!Array.isArray(varianten)) return varianten;
+  const e = (einsenden && typeof einsenden === 'object' ? einsenden : {}) as Daten;
+  const alt = { versichert: e.aufpreisVersichert, unversichert: e.aufpreisUnversichert };
+  return varianten.map((zeile: Daten) => {
+    const aufpreis = istVariantenKennung(zeile.kennung) ? altAufpreis(zeile.kennung, alt) : undefined;
+    return typeof aufpreis === 'number' && Number.isFinite(aufpreis) && aufpreis > 0 ? { ...zeile, aufpreis } : zeile;
+  });
+}
 
 function lesen(daten: unknown, pfad: string): unknown {
   return pfad.split('.').reduce<unknown>((wert, teil) => (wert && typeof wert === 'object' ? (wert as Daten)[teil] : undefined), daten);
@@ -132,6 +182,8 @@ function setzen(ziel: Daten, pfad: string, wert: unknown) {
 
 /** Leer ist leer — `null`, `undefined` und `''` gelten als gleich. */
 const normal = (wert: unknown) => (wert === undefined || wert === null || wert === '' ? null : wert);
+/** Für die Ergänzung neuer Global-Felder: leer oder eine leere Liste. */
+const leerOderLeereListe = (wert: unknown) => normal(wert) === null || (Array.isArray(wert) && wert.length === 0);
 
 function vergleichswert(daten: unknown, feld: AbgleichFeld): unknown {
   const roh = lesen(daten, feld.pfad);
@@ -334,7 +386,8 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
         // früheren Startwert bewusst wieder her, bleibt dieser stehen.
         const unveraendert = eigenerStand[feld.pfad] !== undefined
           ? eigenerStand[feld.pfad] === summeDb
-          : frueher.get(schluessel)?.get(feld.pfad)?.has(summeDb);
+          : frueher.get(schluessel)?.get(feld.pfad)?.has(summeDb)
+            || (feld.leerErgaenzen === true && summeDb === pruefsumme(vergleichswert({}, feld)));
         if (!unveraendert) continue; // vom Betrieb geändert — bleibt
         const wert = feld.spalten
           ? zeilenAbgleichen(lesen(doc, feld.pfad), lesen(neu, feld.pfad), feld.spalten)
@@ -366,7 +419,7 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
   }
 
   async function globalUebernehmen(
-    slug: 'einstellungen' | 'zylinderkatalog' | 'richtwerte',
+    slug: keyof typeof GLOBAL_ERGAENZUNGEN,
     gefuellt: (doc: Record<string, unknown>) => boolean,
     daten: () => Promise<Record<string, unknown>>,
   ) {
@@ -387,7 +440,8 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     daten: () => Promise<Record<string, unknown>>,
   ) {
     const pfade = GLOBAL_ERGAENZUNGEN[slug];
-    const offen = pfade.filter((pfad) => normal(lesen(doc, pfad)) === null);
+    // Eine leere Liste (neue Array-Felder wie einsenden.varianten) zählt hier als leer.
+    const offen = pfade.filter((pfad) => leerOderLeereListe(lesen(doc, pfad)));
     if (!offen.length) {
       console.log(`  ${slug}: bereits übernommen`);
       return;
@@ -395,15 +449,176 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     const neu = await daten();
     const aenderung: Daten = {};
     for (const pfad of offen) {
-      const wert = lesen(neu, pfad);
-      if (normal(wert) !== null) setzen(aenderung, pfad, wert);
+      let wert = lesen(neu, pfad);
+      // Einsende-Varianten (FA-SHOP-03): bisher gepflegte Aufpreise übernehmen, nicht still auf 0 setzen (G9).
+      if (pfad === 'einsenden.varianten') wert = mitAltAufpreis(wert, lesen(doc, 'einsenden'));
+      if (!leerOderLeereListe(wert)) setzen(aenderung, pfad, wert);
     }
     if (!Object.keys(aenderung).length) return;
     await payload.updateGlobal({ slug, data: aenderung as never, context });
     console.log(`  ${slug}: ergänzt (${Object.keys(aenderung).join(', ')})`);
   }
 
+  /**
+   * Erklärtexte (FA-INHALT-06): je System und Baustein eine Zeile im Global, Schlüssel ist die Kennung.
+   * Fehlende Zeilen legt der Seed mit dem Startwert an; eine Zeile, die das Team entfernt hat, kommt nicht
+   * wieder (dort gilt ohnehin der Standardtext). Je Textfeld gilt der Startwert-Abgleich: Steht noch der
+   * Wert darin, den der Seed zuletzt geschrieben hat, folgt das Feld dem aktuellen Startwert aus
+   * content/systemerklaerungen.json. Was das Team geändert oder geleert hat, bleibt.
+   */
+  async function erklaertexteUebernehmen() {
+    const slug = 'systemerklaerungen';
+    const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Daten;
+    const start = erklaertexteZuPayload(erklaertexteMitStandard(await quelle.read('systemerklaerungen'))) as unknown as Record<
+      string,
+      Daten[]
+    >;
+    const stand = (await payload.kv.get<Stand>(standVermerk(slug))) ?? {};
+    const bekannt = new Set((await payload.kv.get<{ schluessel: string[] }>(schluesselVermerk(slug)))?.schluessel ?? []);
+    /** Vergleichswert eines Felds: Text oder Liste der Stichpunkte, leer ist leer. */
+    const wert = (zeile: Daten, feld: string) =>
+      feld === 'stichpunkte'
+        ? (Array.isArray(zeile.stichpunkte) ? (zeile.stichpunkte as Daten[]) : []).map((punkt) => normal(punkt?.text))
+        : normal(zeile[feld]);
+    const summen = (zeile: Daten, felder: readonly string[]) =>
+      Object.fromEntries(felder.map((feld) => [feld, pruefsumme(wert(zeile, feld))]));
+    let angelegt = 0;
+    let abgeglichen = 0;
+    const daten: Daten = {};
+
+    for (const [liste, felder] of [
+      ['schliesssysteme', SCHLIESSSYSTEM_FELDER],
+      ['zutrittsbausteine', ZUTRITTSBAUSTEIN_FELDER],
+    ] as const) {
+      const vorhanden = Array.isArray(doc[liste]) ? (doc[liste] as Daten[]) : [];
+      const vorlagen = start[liste] ?? [];
+      const zeilen = vorhanden.map((zeile) => {
+        const vorlage = vorlagen.find((v) => v.kennung === zeile.kennung);
+        if (!vorlage) return zeile;
+        const schluessel = `${liste}:${String(zeile.kennung)}`;
+        bekannt.add(schluessel);
+        const eigenerStand = { ...stand[schluessel] };
+        const neu: Daten = { ...zeile };
+        let geaendert = false;
+        for (const feld of felder) {
+          const summeNeu = pruefsumme(wert(vorlage, feld));
+          const summeDb = pruefsumme(wert(zeile, feld));
+          if (summeDb === summeNeu) {
+            eigenerStand[feld] = summeNeu;
+            continue;
+          }
+          // Nur was der Seed selbst geschrieben hat, folgt dem Startwert; alles andere gehört dem Team.
+          if (eigenerStand[feld] !== summeDb) continue;
+          neu[feld] = vorlage[feld];
+          eigenerStand[feld] = summeNeu;
+          geaendert = true;
+        }
+        stand[schluessel] = eigenerStand;
+        if (geaendert) abgeglichen += 1;
+        return neu;
+      });
+      for (const vorlage of vorlagen) {
+        const schluessel = `${liste}:${String(vorlage.kennung)}`;
+        if (vorhanden.some((zeile) => zeile.kennung === vorlage.kennung) || bekannt.has(schluessel)) continue;
+        zeilen.push(vorlage);
+        bekannt.add(schluessel);
+        stand[schluessel] = summen(vorlage, felder);
+        angelegt += 1;
+      }
+      daten[liste] = zeilen;
+    }
+
+    if (angelegt || abgeglichen) {
+      try {
+        await payload.updateGlobal({ slug, data: daten as never, context });
+      } catch (fehler) {
+        // Ein Inhaltsproblem darf den Produktions-Build nicht abbrechen; der nächste Lauf versucht es erneut.
+        console.warn(`  ${slug}: nicht übernommen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
+        return;
+      }
+    }
+    await payload.kv.set(schluesselVermerk(slug), { schluessel: [...bekannt].sort() });
+    await payload.kv.set(standVermerk(slug), stand);
+    const teile = [angelegt && `${angelegt} angelegt`, abgeglichen && `${abgeglichen} abgeglichen`].filter(Boolean);
+    console.log(`  ${slug}: ${teile.length ? teile.join(', ') : 'aktuell'}`);
+  }
+
   const kennung = (doc: Daten) => (typeof doc.kennung === 'string' && doc.kennung ? doc.kennung : undefined);
+
+  /**
+   * Startwert-Abgleich des Schalters „Preise bestätigt (bestellbar)“ je Zylindersystem (A-121, A-122). Der Seed legt
+   * das Global nur einmal an, danach gilt der Admin. Ein neuer Startwert des Schalters aus `content/*.json` kommt nur
+   * an, solange niemand das Global gespeichert hat, seit der Seed es zuletzt geschrieben hat (Anlage oder letzter
+   * Abgleich, `nieGespeichert`). Jedes Speichern im Admin — Haken gesetzt, herausgenommen, ein Betrag geändert —
+   * friert den Schalter dauerhaft ein. Zusätzlich:
+   * - Beim ersten Abgleich eines Systems (noch kein Stand im Vermerk) muss der Schalter auf einem früheren Startwert
+   *   stehen (`FRUEHERE_FREIGABEN`) und der übrige Block (Beträge, Anzahlen, Preisstand, Ausführungen) genau dem
+   *   Bestand gleichen.
+   * - Danach muss der Schalter noch den Wert tragen, den der Seed zuletzt geschrieben hat.
+   * Systeme ohne Schalter (BKS PZ 88) bleiben unberührt. Ist das Global im Admin geöffnet (Sperre), schreibt der Seed
+   * nicht. Ein Fehler bricht den Produktions-Build nicht ab; der nächste Lauf versucht es erneut.
+   */
+  async function freigabeAbgleichen() {
+    const slug = 'zylindersysteme';
+    const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Daten;
+    const vermerkt = await payload.kv.get<FreigabeStand>(standVermerk(slug));
+    const stand: FreigabeStand = { systeme: { ...vermerkt?.systeme }, ...(vermerkt?.geschrieben ? { geschrieben: vermerkt.geschrieben } : {}) };
+    const bestand: Record<ZylinderSystemName, SystemPflege> = {
+      bksPz88: systemZuPflege(ladeBksPz88(await quelle.read('bksPz88'))),
+      abusMagtec: systemZuPflege(ladeAbusMagtec(await quelle.read('abusMagtec'))),
+    };
+    const nieGespeichert = seitSeedUngespeichert(doc, stand.geschrieben);
+    const aenderung: Daten = {};
+    for (const name of Object.keys(ZYLINDERSYSTEME) as ZylinderSystemName[]) {
+      const block = doc[name] as SystemPflege | undefined;
+      const neu = bestand[name].preiseBestaetigt;
+      if (typeof neu !== 'boolean' || !blockGefuellt(block)) continue;
+      const db = block.preiseBestaetigt === true;
+      const bisher = stand.systeme[name];
+      // Warum der Schalter dem Bestand nicht folgen darf; null: er darf.
+      const hindernis = !nieGespeichert
+        ? 'das Global wurde im Admin gespeichert'
+        : bisher !== undefined
+          ? bisher === db
+            ? null
+            : 'der Schalter weicht vom Vermerk ab'
+          : db !== neu && !(FRUEHERE_FREIGABEN[name] ?? []).includes(db)
+            ? 'der Schalter steht nicht auf einem früheren Startwert'
+            : gleichBisAufFreigabe(block, bestand[name])
+              ? null
+              : 'der Block weicht vom Bestand ab';
+      if (db === neu) {
+        // Einen unberührten Block übernimmt der Seed in seinen Stand; einen im Admin gesetzten Haken nicht.
+        if (hindernis === null && bisher === undefined) stand.systeme[name] = neu;
+        continue;
+      }
+      if (hindernis !== null) {
+        console.log(`  ${slug}: Schalter ${name} bleibt, ${hindernis}`);
+        continue;
+      }
+      aenderung[name] = { preiseBestaetigt: neu };
+      stand.systeme[name] = neu;
+    }
+    if (Object.keys(aenderung).length) {
+      try {
+        // overrideLock: false — ist das Global gerade im Admin geöffnet, schreibt der Seed nicht dazwischen.
+        const ergebnis = (await payload.updateGlobal({
+          slug,
+          data: aenderung as never,
+          depth: 0,
+          overrideLock: false,
+          context,
+        })) as unknown as Daten;
+        if (typeof ergebnis.updatedAt === 'string') stand.geschrieben = ergebnis.updatedAt;
+      } catch (fehler) {
+        // Stand nicht fortschreiben, damit der nächste Lauf es erneut versucht.
+        console.warn(`  ${slug}: Freigabe nicht abgeglichen – ${fehler instanceof Error ? fehler.message : String(fehler)}`);
+        return;
+      }
+      console.log(`  ${slug}: Freigabe abgeglichen (${Object.keys(aenderung).join(', ')})`);
+    }
+    await payload.kv.set(standVermerk(slug), stand);
+  }
 
   async function seed() {
     console.log('Inhalte übernehmen …');
@@ -418,6 +633,19 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       (d) => Boolean((d.bauformen as unknown[] | undefined)?.length),
       async () => m.zylinderkatalogZuPayload(await quelle.read('cylinderCatalog')) as unknown as Record<string, unknown>,
     );
+    // Preisregeln BKS PZ 88 und ABUS Magtec.1500 (B28-PZ88-02): Startwert exakt aus content/*.json, einmal;
+    // danach gilt, was im Admin steht.
+    await globalUebernehmen(
+      'zylindersysteme',
+      (d) => Object.keys(ZYLINDERSYSTEME).some((name) => blockGefuellt(d[name] as SystemPflege | undefined)),
+      async () =>
+        zylindersystemeZuPayload({
+          bksPz88: ladeBksPz88(await quelle.read('bksPz88')),
+          abusMagtec: ladeAbusMagtec(await quelle.read('abusMagtec')),
+        }) as unknown as Record<string, unknown>,
+    );
+    // Schalter „Preise bestätigt (bestellbar)“: neuer Startwert nur bei unberührtem Block (A-121).
+    await freigabeAbgleichen();
 
     await eintraegeUebernehmen({
       name: 'preisgruppen',
@@ -465,14 +693,86 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       // Datenmigration 20261025 „leitfaden_daten“.
       umbenannt: { koda: 'skoda' },
     });
+    // Shop-Kategorien und Hersteller (FA-SHOP-01) vor den Artikeln, damit deren Verweise aufgelöst werden.
+    // Übergeordnete Kategorien werden über die Kennung verknüpft; der Startbestand hat nur Hauptkategorien.
+    const vorhandeneKategorien = await kennungen('kategorien');
+    const kategorienInhalt = await quelle.read('kategorien');
+    await eintraegeUebernehmen({
+      name: 'kategorien',
+      collection: 'kategorien',
+      inhalt: kategorienInhalt,
+      startwert: 'kategorien',
+      schluessel: (k) => k.id,
+      dbSchluessel: kennung,
+      zuDaten: (k) => m.kategorieZuPayload(k, vorhandeneKategorien),
+      abgleich: [
+        { pfad: 'name' },
+        { pfad: 'beschreibung' },
+        { pfad: 'hinweis' },
+        { pfad: 'ziel' },
+        { pfad: 'reihenfolge' },
+        ...SEO_ABGLEICH,
+      ],
+    });
+    // Zweiter Durchgang: In diesem Lauf neu angelegte Unterkategorien bekommen ihre übergeordnete
+    // Kategorie, auch wenn diese erst im selben Lauf entstand. Bestehende Einträge bleiben, wie der
+    // Betrieb sie eingeordnet hat.
+    const kategorienIds = await kennungen('kategorien');
+    for (const k of kategorienInhalt) {
+      const id = kategorienIds.get(k.id);
+      const elternId = k.eltern ? kategorienIds.get(k.eltern) : undefined;
+      if (!id || !elternId || vorhandeneKategorien.has(k.id)) continue;
+      try {
+        const doc = await payload.findByID({ collection: 'kategorien', id, depth: 0 });
+        if (doc.eltern != null) continue;
+        await payload.update({ collection: 'kategorien', id, data: { eltern: elternId }, context });
+      } catch (fehler) {
+        const grund = fehler instanceof Error ? fehler.message : String(fehler);
+        console.warn(`  kategorien: übergeordnete Kategorie für „${k.id}“ nicht gesetzt – ${grund}`);
+      }
+    }
+    await eintraegeUebernehmen({
+      name: 'hersteller',
+      collection: 'hersteller',
+      inhalt: await quelle.read('hersteller'),
+      startwert: 'hersteller',
+      schluessel: (h) => h.id,
+      dbSchluessel: kennung,
+      zuDaten: m.herstellerZuPayload,
+      // Bereiche (FA-SHOP-04): bei schon angelegten Herstellern einmal mit den Startwerten füllen.
+      abgleich: [{ pfad: 'einsatz' }, { pfad: 'bereiche', spalten: ['art', 'einsatz'], leerErgaenzen: true }],
+    });
+    // Bauformen der Gehäuse (FA-SHOP-02) vor den Artikeln, die sie auswählen. Umbau-Beispiele
+    // kommen nie aus dem Seed: Sie brauchen echte Fotos (R4).
+    await eintraegeUebernehmen({
+      name: 'bauformen',
+      collection: 'bauformen',
+      inhalt: await quelle.read('bauformen'),
+      startwert: 'bauformen',
+      schluessel: (b) => b.id,
+      dbSchluessel: kennung,
+      zuDaten: m.bauformZuPayload,
+      abgleich: [{ pfad: 'name' }, { pfad: 'reihenfolge' }],
+    });
+    const produktVerweise: m.ProduktVerweise = {
+      kategorien: await kennungen('kategorien'),
+      hersteller: await kennungen('hersteller'),
+      bauformen: await kennungen('bauformen'),
+      // Der Fahrzeugkatalog wird erst weiter unten übernommen; beim ersten Lauf ist die Karte leer,
+      // Reihen-Verweise aus dem Inhalt entfallen dann (der Startbestand hat keine).
+      fahrzeugreihen: await kennungen('fahrzeugreihen'),
+    };
+
     await eintraegeUebernehmen({
       name: 'codelinien',
       collection: 'produkte',
-      inhalt: await quelle.read('codeLines'),
+      // Beispiel-Linien (Musterdaten) kommen nie in eine Datenbank, auch nicht mit SM24_BEISPIELE (A-046).
+      // Schon angelegte bleiben unberührt: kein Löschen, kein Abgleich.
+      inhalt: ohneBeispiele(await quelle.read('codeLines')),
       startwert: 'codeLines',
       schluessel: (l) => l.id,
       dbSchluessel: kennung,
-      zuDaten: m.codeLineZuPayload,
+      zuDaten: (l) => m.codeLineZuPayload(l, produktVerweise),
       where: { typ: { equals: 'code_key' } },
       abgleich: [
         { pfad: 'name' },
@@ -492,13 +792,51 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
     await eintraegeUebernehmen({
       name: 'beispielartikel',
       collection: 'produkte',
-      inhalt: await quelle.read('standardArticles'),
+      // Beispielartikel ebenso (A-046): nur echte Artikel werden angelegt.
+      inhalt: ohneBeispiele(await quelle.read('standardArticles')),
       startwert: 'standardArticles',
       schluessel: (a) => a.id,
       dbSchluessel: kennung,
-      zuDaten: m.standardartikelZuPayload,
+      zuDaten: (a) => m.standardartikelZuPayload(a, produktVerweise),
       where: { typ: { equals: 'standard' } },
       abgleich: [{ pfad: 'name' }, { pfad: 'beschreibung' }, { pfad: 'umfang' }, { pfad: 'lieferzeit' }, ...SEO_ABGLEICH],
+    });
+    await eintraegeUebernehmen({
+      name: 'rubriken',
+      collection: 'rubriken',
+      inhalt: await quelle.read('rubriken'),
+      startwert: 'rubriken',
+      schluessel: (r) => r.id,
+      dbSchluessel: kennung,
+      zuDaten: m.rubrikZuPayload,
+      // Datenmigration 20261115 „rubrik_nach_vorlage“ (FA-03): Die Leistung „Schlüssel nach Foto“ gibt es nicht mehr.
+      umbenannt: { 'schluessel-nach-foto': 'schluessel-nach-vorlage' },
+      abgleich: [
+        { pfad: 'name' },
+        { pfad: 'laienname' },
+        { pfad: 'zusatz' },
+        { pfad: 'erklaerung' },
+        { pfad: 'ablauf', spalten: ['titel', 'text'] },
+        // Hub des Inhabers (FA-SOFORT-05): Reihenfolge und Hub-Haken folgen künftigen Änderungen im Inhalt,
+        // solange der Betrieb sie nicht selbst geändert hat. Bestehende Datenbanken setzt die Datenmigration
+        // 20261115 „rubrik_symbole_fahrzeugklassen“ einmal auf die Reihenfolge des Inhabers.
+        { pfad: 'reihenfolge' },
+        { pfad: 'imHub' },
+      ],
+    });
+    // Fahrzeugkatalog (A-009): Zeilen anlegen, gepflegte Angaben (Klonbarkeit, Transponder) nie überschreiben.
+    // Generationen (FA-FAHRZEUGDB, A-089) kamen nach dem ersten Livegang-Stand: Bei einer schon angelegten
+    // Reihe füllt sie der Seed, solange sie in der Datenbank leer sind; danach gilt der Abgleich wie bei jedem
+    // Feld, eine vom Betrieb gepflegte oder geleerte Liste bleibt.
+    await eintraegeUebernehmen({
+      name: 'fahrzeugreihen',
+      collection: 'fahrzeugreihen',
+      inhalt: await quelle.read('fahrzeugkatalog'),
+      startwert: 'fahrzeugkatalog',
+      schluessel: (r) => r.id,
+      dbSchluessel: kennung,
+      zuDaten: m.fahrzeugreiheZuPayload,
+      abgleich: [{ pfad: 'generationen', spalten: ['bezeichnung', 'baujahrVon', 'baujahrBis', 'quelle'], leerErgaenzen: true }],
     });
     await eintraegeUebernehmen({
       name: 'leistungsseiten',
@@ -552,6 +890,23 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
         ...SEO_ABGLEICH,
       ],
     });
+    // Tutorials (FA-INHALT-01) nach den Ratgebern, auf die sie verweisen. Unveröffentlichte bleiben Entwurf.
+    const tutorialVerweise: m.TutorialVerweise = { ratgeber: await kennungen('ratgeber') };
+    await eintraegeUebernehmen({
+      name: 'tutorials',
+      collection: 'tutorials',
+      inhalt: await quelle.read('tutorials'),
+      startwert: 'tutorials',
+      schluessel: (t) => t.id,
+      dbSchluessel: kennung,
+      zuDaten: (t) => m.tutorialZuPayload(t, tutorialVerweise),
+      abgleich: [
+        { pfad: 'titel' },
+        { pfad: 'kurzantwort' },
+        { pfad: 'schritte', spalten: ['ueberschrift', 'text'] },
+        ...SEO_ABGLEICH,
+      ],
+    });
     await eintraegeUebernehmen({
       name: 'einsatzgebiete',
       collection: 'einsatzgebiete',
@@ -560,6 +915,9 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       schluessel: (c) => c.id,
       dbSchluessel: kennung,
       zuDaten: m.einsatzgebietZuPayload,
+      // Titel, Beschreibung und Verweise der Ortsseiten folgen den Startwerten, solange der Betrieb sie nicht geändert hat (FA-SEO-01B).
+      // Der Gemeindeschlüssel (FA-PLATTFORM-03B) wird nur ergänzt, wo er noch leer ist.
+      abgleich: [...SEO_ABGLEICH, { pfad: 'gemeindeschluessel', leerErgaenzen: true }],
     });
     await eintraegeUebernehmen({
       name: 'sperrtage',
@@ -579,11 +937,15 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
       dbSchluessel: (doc) => (typeof doc.titel === 'string' ? doc.titel : undefined),
       zuDaten: (n) => n,
     });
+    // Ortsstamm (FA-PLATTFORM-03): alle Gemeinden als Stammdaten, in Stapeln, ohne eine Seite anzulegen.
+    await ortsstammUebernehmen(payload, { umfang: optionen.ortsstamm ?? umfangAusUmgebung() });
     await globalUebernehmen(
       'richtwerte',
       (d) => Boolean((d.tuerAbsicherung as { tuerarten?: unknown[] } | undefined)?.tuerarten?.length),
       async () => RICHTWERTE,
     );
+    // Erklärtexte der Schließsysteme und Zutrittsbausteine (FA-INHALT-06).
+    await erklaertexteUebernehmen();
 
     console.log('Fertig.');
   }
@@ -596,10 +958,71 @@ export async function inhalteUebernehmen(payload: Payload, optionen: SeedOptione
  * leer sind. Gepflegte Werte bleiben unberührt.
  */
 const GLOBAL_ERGAENZUNGEN = {
-  einstellungen: ['buchung.erinnerungTageVorher'],
+  einstellungen: [
+    'buchung.erinnerungTageVorher',
+    'buchung.eigenbereich.bezeichnung',
+    'buchung.eigenbereich.postleitzahlen',
+    'einsenden.portoVersichert',
+    'einsenden.portoUnversichert',
+    'einsenden.haftungVersichert',
+    'einsenden.portoStand',
+    'einsenden.varianten',
+    'erreichbarkeit.kernaussage',
+    'erreichbarkeit.zeilen',
+  ],
   zylinderkatalog: [] as string[],
+  zylindersysteme: [] as string[],
   richtwerte: [] as string[],
-} satisfies Record<'einstellungen' | 'zylinderkatalog' | 'richtwerte', string[]>;
+} satisfies Record<'einstellungen' | 'zylinderkatalog' | 'zylindersysteme' | 'richtwerte', string[]>;
+
+/**
+ * Frühere Startwerte des Schalters „Preise bestätigt (bestellbar)“ (A-121): ABUS Magtec.1500 stand vom ersten Bestand
+ * (28.11.2026, B28-MAGTEC-01) bis A-121 auf `false`. Nur wer noch einen davon trägt, folgt beim ersten Abgleich.
+ */
+const FRUEHERE_FREIGABEN: Partial<Record<ZylinderSystemName, boolean[]>> = { abusMagtec: [false] };
+
+/**
+ * Vermerk `sm24:seed-stand:zylindersysteme`: je System der Schalterwert, den der Seed zuletzt geschrieben oder als
+ * unberührt übernommen hat, und `geschrieben` — `updatedAt` nach dem letzten Schreiben des Seeds.
+ */
+export type FreigabeStand = { systeme: Partial<Record<ZylinderSystemName, boolean>>; geschrieben?: string };
+
+/**
+ * Bei der Anlage eines Globals setzt Payload `updatedAt` und `createdAt` in zwei Schritten (die Operation setzt
+ * `updatedAt`, `@payloadcms/drizzle` createGlobal danach `createdAt`); beide können um Millisekunden auseinanderliegen.
+ * Ein Speichern im Admin liegt immer später, nach Build und Anmeldung.
+ */
+const ANLAGE_SPIELRAUM_MS = 1000;
+
+/**
+ * Hat seit dem letzten Schreiben des Seeds niemand das Global gespeichert? Nach einem eigenen Abgleich zählt genau
+ * dessen `updatedAt` (`geschrieben`), sonst die Anlage (`createdAt`, mit `ANLAGE_SPIELRAUM_MS`).
+ */
+export function seitSeedUngespeichert(doc: { createdAt?: unknown; updatedAt?: unknown }, geschrieben?: string): boolean {
+  const zeit = (wert: unknown) => (typeof wert === 'string' ? Date.parse(wert) : Number.NaN);
+  const geaendert = zeit(doc.updatedAt);
+  if (!Number.isFinite(geaendert)) return false;
+  if (geschrieben) return geaendert === zeit(geschrieben);
+  const angelegt = zeit(doc.createdAt);
+  return Number.isFinite(angelegt) && Math.abs(geaendert - angelegt) <= ANLAGE_SPIELRAUM_MS;
+}
+
+/** Werte ohne Reihenfolge der Schlüssel, ohne leere Felder und ohne Zeilenkennungen der Datenbank. */
+function blockVergleichswert(wert: unknown): unknown {
+  if (Array.isArray(wert)) return wert.map(blockVergleichswert);
+  if (!wert || typeof wert !== 'object') return wert;
+  const eintraege = Object.entries(wert as Daten)
+    .filter(([schluessel, inhalt]) => schluessel !== 'id' && inhalt !== null && inhalt !== undefined)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([schluessel, inhalt]) => [schluessel, blockVergleichswert(inhalt)]);
+  return Object.fromEntries(eintraege);
+}
+
+/** Gleicht ein Block des Globals bis auf den Schalter „Preise bestätigt“ dem Bestand? */
+export function gleichBisAufFreigabe(block: SystemPflege, bestand: SystemPflege): boolean {
+  const ohneSchalter = (b: SystemPflege) => blockVergleichswert({ ...b, preiseBestaetigt: undefined });
+  return pruefsumme(ohneSchalter(block)) === pruefsumme(ohneSchalter(bestand));
+}
 
 /**
  * Nachweise, auf die sich Aussagen der Seite stützen. Der Betreiber hat die

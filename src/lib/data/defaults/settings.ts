@@ -1,4 +1,5 @@
 import type { Settings } from '@/lib/types';
+import { STANDARD_VARIANTEN } from '@/lib/versand/varianten';
 
 /**
  * Standard-Einstellungen — nur der Rückfall, wenn weder `content/settings.json`
@@ -44,10 +45,10 @@ export function settings(): Settings {
     booking: {
       // Leitfaden Abschnitt 06: Standard-Vorlauf 7 bis 8 Tage.
       leadTimeDays: 7,
-      // Leitfaden Abschnitt 06: Standard-Anzahlung 69,90 Euro,
-      // je Fahrzeug oder Leistung etwa 50 bis 80 Euro einstellbar.
-      depositCents: 6990,
-      depositMinCents: 5000,
+      // Briefing der Inhaberin vom 28.11.2026 (B28-AUTO-01): Anzahlung 49,90 Euro, nur bei der Terminbuchung
+      // nach der kostenlosen Anfrage; Untergrenze so, dass 49,90 Euro zulässig sind (vorher 69,90 und 50 Euro).
+      depositCents: 4990,
+      depositMinCents: 4990,
       depositMaxCents: 8000,
       slotMinutes: 60,
       bookingHorizonDays: 90,
@@ -55,6 +56,8 @@ export function settings(): Settings {
       federalState: 'HE',
       // Termin-Erinnerung einen Tag vorher (0 = aus), im Backend änderbar.
       reminderDaysBefore: 1,
+      // Regionaler Eigenbereich (FA-KERN-03): bisher fest im Code (PLZ-Bereich 35), jetzt im Backend pflegbar.
+      ownArea: { label: 'Wetzlar und Umgebung', postalPatterns: ['35*'] },
       windows: [
         { from: '09:00', to: '10:00' },
         { from: '10:00', to: '11:00' },
@@ -98,6 +101,17 @@ export function settings(): Settings {
       keyPhotos: 180,
       floorPlans: 365,
       projectDocuments: 365,
+    },
+    sendIn: {
+      labelAktiv: false,
+      aufpreisVersichertCents: 0,
+      aufpreisUnversichertCents: 0,
+      portoVersichertCents: 445,
+      portoUnversichertCents: 180,
+      haftungVersichertEuro: 25,
+      portoStand: 'Deutsche Post, Preise ab 1.1.2026: Einschreiben 4,45 €, Großbrief 1,80 €',
+      // Varianten des Inhabers (A-050); die Felder darüber gelten nur noch für ältere Vorgänge.
+      varianten: STANDARD_VARIANTEN.map((v) => ({ ...v, einlieferung: [...v.einlieferung], empfohlenFuer: [...v.empfohlenFuer] })),
     },
     updatedAt: '2026-09-15T00:00:00.000Z',
   };

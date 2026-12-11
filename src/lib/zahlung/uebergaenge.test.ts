@@ -162,6 +162,8 @@ describe('zahlungsUebergang: nicht abgeschlossen', () => {
     const u = zahlungsUebergang(vorgang(), expired(), KONTEXT);
     expect(u?.ergebnis).toBe('termin-freigegeben');
     expect(u?.aenderung?.status).toBe('storniert');
+    // E-58: Der Statuswechsel ohne Team steht mit Grund in den internen Notizen.
+    expect(u?.aenderung?.internalNotes?.at(-1)?.message).toMatch(/^Automatisch storniert: Anzahlung nicht eingegangen \((Zahlungslink abgelaufen|Zahlung fehlgeschlagen)\)/);
     expect(u?.aenderung?.payment?.status).toBe('fehlgeschlagen');
     expect(u?.aenderung?.timeline?.at(-1)?.message).toBe(VERLAUF.terminFrei);
     expect(u?.mail).toEqual({ art: 'nicht-abgeschlossen', terminFreigegeben: true });
@@ -172,6 +174,13 @@ describe('zahlungsUebergang: nicht abgeschlossen', () => {
     expect(u?.aenderung?.status).toBeUndefined();
     expect(u?.aenderung?.payment?.status).toBe('fehlgeschlagen');
     expect(u?.aenderung?.internalNotes?.[0].message).toContain('nicht automatisch storniert');
+    // E-60: Das Team bekommt eine Mail; der Kunde nicht (keine Mail an ihn in diesem Fall).
+    expect(u?.mail).toEqual({ art: 'team-anzahlung-offen' });
+  });
+
+  it.each(['nicht-moeglich', 'abgeschlossen'] as const)('meldet dem Team keinen bleibenden Termin, wenn er %s ist', (status) => {
+    const u = zahlungsUebergang(vorgang({ status }), expired(), KONTEXT);
+    expect(u?.aenderung?.payment?.status).toBe('fehlgeschlagen');
     expect(u?.mail).toBeUndefined();
   });
 
@@ -221,14 +230,19 @@ describe('zahlungsUebergang: Erstattung und Streitfall', () => {
     erstattung: { betragCent: 6990, erstattetCent, vollstaendig, waehrung: 'eur' },
   });
 
-  it('vermerkt Teilerstattungen und setzt bei voller Erstattung „erstattet“', () => {
+  it('vermerkt Teilerstattungen als „teilweise erstattet“ und setzt bei voller Erstattung „erstattet“', () => {
     const teil = zahlungsUebergang(bezahlt(), erstattung(2000, false), KONTEXT);
     expect(teil?.ergebnis).toBe('teilerstattet');
-    expect(teil?.aenderung?.payment).toMatchObject({ status: 'bezahlt', refundedCents: 2000 });
+    // FA-KERN-04: eindeutiger Zahlungsstand statt „bezahlt“ mit erstattetem Betrag.
+    expect(teil?.aenderung?.payment).toMatchObject({ status: 'teilweise-erstattet', refundedCents: 2000 });
     expect(teil?.mail).toEqual({ art: 'erstattet', betragCent: 2000 });
 
     const nachTeil = vorgang({}, { status: 'bezahlt', providerRef: 'pi_1', refundedCents: 2000 });
     expect(zahlungsUebergang(nachTeil, erstattung(2000, false), KONTEXT)).toBeNull();
+
+    const nachTeilNeu = vorgang({}, { status: 'teilweise-erstattet', providerRef: 'pi_1', refundedCents: 2000 });
+    expect(zahlungsUebergang(nachTeilNeu, erstattung(2000, false), KONTEXT)).toBeNull();
+    expect(zahlungsUebergang(nachTeilNeu, erstattung(3000, false), KONTEXT)?.aenderung?.payment).toMatchObject({ status: 'teilweise-erstattet', refundedCents: 3000 });
 
     const voll = zahlungsUebergang(nachTeil, erstattung(6990, true), KONTEXT);
     expect(voll?.ergebnis).toBe('erstattet');

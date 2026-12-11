@@ -1,0 +1,99 @@
+{
+  "auftrag": {
+    "auftrag_id": "L32b",
+    "bild_id": "L32",
+    "variante": "b",
+    "fassung": "desktop",
+    "titel": "Mehrfachverriegelung am Stulp einer Haustür",
+    "prioritaet": "P2",
+    "los": "J-09",
+    "nr_im_los": 7,
+    "ziel": "`/tuer-und-schliesstechnik/mehrfachverriegelungen`, Feld `image` in `content/service-pages.json` (Dokument 12, Anhang A: `tuer-mehrfachverriegelungen`)",
+    "seitenverhaeltnis_erzeugen": "4:3",
+    "endformat": "4:3 (Format der Bildstelle), Motiv mittig",
+    "datei_final": "src/bilder/leistungen/sm24-l32-tuer-mehrfachverriegelung.webp",
+    "lieferdatei": "L32b.png",
+    "alt_text": "Stulp einer Mehrfachverriegelung mit mehreren Verriegelungspunkten an der Kante einer Haustür aus Eiche (KI-generiert)",
+    "pruefpunkte": "(1) mindestens drei Verriegelungspunkte auf einem durchgehenden Stulp, nichts doppelt oder schwebend; (2) keine Herstellerprägung auf dem Stulp; (3) Abstand zu L27 (Teil 1): Tür offen, kein Schließblech im Bild",
+    "quelle": "prompts/15-L32-S-b.txt",
+    "quelle_sha256_12": "764bfb34727c",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-AUFLAGE",
+      "KS-PERSON"
+    ]
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "The open front door of a single-family house in warm natural oak, seen at its narrow locking edge, with one long brushed stainless steel forend running from top to bottom.",
+      "Along the forend three locking points are visible: the main lock with latch and bolt in the middle and two additional round steel locking bolts above and below it, all extended.",
+      "The camera faces the door edge directly at the height of the main lock, which sits in the centre of the frame, while the upper and lower bolts are softly out of focus near the top and bottom.",
+      "A bright entrance hall with white walls and a light oak floor is softly blurred in the background."
+    ],
+    "critical_details": [
+      "All locking parts come out of the one faceplate on the narrow door edge only: in the middle the bevelled latch at the height of the lever handle and the square bolt a little below it, one round steel locking bolt above and one below; nothing protrudes anywhere else on the door.",
+      "The faceplate never shows a cylinder or a keyway: the profile cylinder sits in the escutcheon on the face of the door leaf below the lever handle, and from this angle it is only partly visible or not at all.",
+      "The faceplate is one continuous, smooth stainless steel strip from top to bottom, fixed with a few plain countersunk screws."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one long brushed stainless steel forend running from top to bottom along the narrow locking edge of an open front door in warm natural oak",
+      "three locking points on the forend: the main lock with latch and bolt in the middle, and two round steel locking bolts above and below it, all extended",
+      "the main lock in the centre of the frame, with the camera at its height",
+      "the upper and lower round steel locking bolts softly out of focus near the top and bottom of the frame",
+      "a bright entrance hall with white walls and a light oak floor, softly blurred in the background"
+    ],
+    "checkpoints": [
+      "Show at least three locking points on one continuous forend, none doubled or floating.",
+      "Show no manufacturer embossing on the forend.",
+      "Keep the door open and show no strike plate in the image."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "The faceplate is completely smooth metal: no stamped, engraved or embossed characters, numbers, marks or logos anywhere on it, also not below the bolts or the latch."
+    ],
+    "output": {
+      "aspect_ratio": "4:3",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 4:3."
+    }
+  },
+  "prompt_text": "The open front door of a single-family house in warm natural oak, seen at its narrow locking edge, with one long brushed stainless steel forend running from top to bottom. Along the forend three locking points are visible: the main lock with latch and bolt in the middle and two additional round steel locking bolts above and below it, all extended. The camera faces the door edge directly at the height of the main lock, which sits in the centre of the frame, while the upper and lower bolts are softly out of focus near the top and bottom. A bright entrance hall with white walls and a light oak floor is softly blurred in the background. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 4:3. All locking parts come out of the one faceplate on the narrow door edge only: in the middle the bevelled latch at the height of the lever handle and the square bolt a little below it, one round steel locking bolt above and one below; nothing protrudes anywhere else on the door. The faceplate never shows a cylinder or a keyway: the profile cylinder sits in the escutcheon on the face of the door leaf below the lever handle, and from this angle it is only partly visible or not at all. The faceplate is one continuous, smooth stainless steel strip from top to bottom, fixed with a few plain countersunk screws. The faceplate is completely smooth metal: no stamped, engraved or embossed characters, numbers, marks or logos anywhere on it, also not below the bolts or the latch."
+}

@@ -1,0 +1,6 @@
+{
+  "aktiv": true,
+  "seit": "2026-11-10",
+  "grund": "Sichtprüfung von Gestaltung und Texten durch den Inhaber vor dem Livegang. Ohne diesen Schalter bricht der Produktions-Build ohne Datenbank ab (scripts/build.mjs).",
+  "ende": "Mit Datenbank-Variablen in Vercel wird daraus die Vorschau mit Verwaltung: Backend nutzbar, Kundenwege weiter aus (docs/LIVEGANG.md, Abschnitt Vorschau mit Verwaltung). Für den Livegang hier \"aktiv\": false eintragen und neu bauen."
+}

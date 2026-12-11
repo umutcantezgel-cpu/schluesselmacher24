@@ -4,7 +4,7 @@
     "brandName": "SCHLÜSSELMACHER24",
     "legalForm": "einzelunternehmen",
     "owner": "Mina Saad",
-    "street": "Gloelstraße 11",
+    "street": "Langgasse 61",
     "postalCode": "35576",
     "city": "Wetzlar",
     "country": "Deutschland",
@@ -16,14 +16,8 @@
     "managingDirector": "Mina Saad",
     "profession": "Schlüsseldienst und Sicherheitstechnik",
     "chamber": "Handwerkskammer Wiesbaden, Zweigstelle Wetzlar, Ederstraße 2, 35576 Wetzlar",
-    "contentResponsible": "Mina Saad, Gloelstraße 11, 35576 Wetzlar",
+    "contentResponsible": "Mina Saad, Langgasse 61, 35576 Wetzlar",
     "taxNumber": "03986300160",
-    "location": {
-      "label": "Werkstatt und Abholung",
-      "street": "Langgasse 70",
-      "postalCode": "35576",
-      "city": "Wetzlar"
-    },
     "isPlaceholder": false
   },
   "openingHours": [
@@ -97,16 +91,30 @@
       "spans": []
     }
   ],
+  "reachability": {
+    "kernaussage": "24 Stunden erreichbar",
+    "zeilen": [
+      "Notdienst rund um die Uhr",
+      "Werkstatt und persönliche Beratung nach Terminvereinbarung"
+    ],
+    "rundUmDieUhr": true
+  },
   "booking": {
     "leadTimeDays": 7,
-    "depositCents": 6990,
-    "depositMinCents": 5000,
+    "depositCents": 4990,
+    "depositMinCents": 4990,
     "depositMaxCents": 8000,
     "slotMinutes": 60,
     "bookingHorizonDays": 90,
     "slotsPerWindow": 1,
     "federalState": "HE",
     "reminderDaysBefore": 1,
+    "ownArea": {
+      "label": "Wetzlar und Umgebung",
+      "postalPatterns": [
+        "35*"
+      ]
+    },
     "windows": [
       {
         "from": "09:00",
@@ -179,6 +187,69 @@
     "keyPhotos": 180,
     "floorPlans": 365,
     "projectDocuments": 365
+  },
+  "sendIn": {
+    "labelAktiv": false,
+    "aufpreisVersichertCents": 0,
+    "aufpreisUnversichertCents": 0,
+    "portoVersichertCents": 445,
+    "portoUnversichertCents": 180,
+    "haftungVersichertEuro": 25,
+    "portoStand": "Deutsche Post, Preise ab 1.1.2026: Einschreiben 4,45 €, Großbrief 1,80 €",
+    "varianten": [
+      {
+        "kennung": "dhl-paket",
+        "bezeichnung": "DHL Paket",
+        "einsatz": "Empfohlene Standardoption für wertvolle Originalschlüssel, mit Sendungsverfolgung.",
+        "haftungEuro": 500,
+        "sendungsverfolgung": true,
+        "einlieferung": [
+          "filiale",
+          "paketshop"
+        ],
+        "portoCents": 769,
+        "portoStand": "DHL Paket bis 5 kg, abgegeben in Filiale oder Paketshop. Deutsche Post, Leistungen und Preise (Stand 1.1.2026), geprüft am 15.11.2026",
+        "aufpreisCents": 0,
+        "empfohlenFuer": [
+          "originalschluessel",
+          "autoschluessel"
+        ],
+        "nurSonderfall": false,
+        "aktiv": true
+      },
+      {
+        "kennung": "einschreiben-einwurf",
+        "bezeichnung": "Einschreiben Einwurf",
+        "einsatz": "Günstige Briefoption für weniger wertvolle Schlüssel. Die Zustellung ist dokumentiert.",
+        "haftungEuro": 20,
+        "sendungsverfolgung": true,
+        "einlieferung": [
+          "filiale"
+        ],
+        "portoCents": 415,
+        "portoStand": "Großbrief 1,80 € und Zuschlag Einschreiben Einwurf 2,35 €. Deutsche Post, Leistungen und Preise (Stand 1.1.2026), geprüft am 15.11.2026",
+        "aufpreisCents": 0,
+        "empfohlenFuer": [],
+        "nurSonderfall": false,
+        "aktiv": true
+      },
+      {
+        "kennung": "einschreiben-wert",
+        "bezeichnung": "Einschreiben Wert",
+        "einsatz": "Nur für geeignete Sonderfälle: höhere Absicherung, Einlieferung nur in der Filiale.",
+        "haftungEuro": 500,
+        "sendungsverfolgung": true,
+        "einlieferung": [
+          "filiale"
+        ],
+        "portoCents": 625,
+        "portoStand": "Großbrief 1,80 €, Zuschlag Einschreiben 2,65 € und Zusatzentgelt Wert 1,80 €. Deutsche Post, Leistungen und Preise (Stand 1.1.2026), geprüft am 15.11.2026",
+        "aufpreisCents": 0,
+        "empfohlenFuer": [],
+        "nurSonderfall": true,
+        "aktiv": true
+      }
+    ]
   },
   "updatedAt": "2026-09-16T05:43:05.154Z"
 }

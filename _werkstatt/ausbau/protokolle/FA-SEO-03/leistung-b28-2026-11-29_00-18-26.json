@@ -1,0 +1,3357 @@
+{
+  "skript": "leistung",
+  "marke": "b28",
+  "methode": "simulate",
+  "zeit": "2026-11-28T23:21:27.938Z",
+  "basis": "http://localhost:3200",
+  "laeufe": 3,
+  "lighthouse": "12.6.1",
+  "chrome": "158.0.0.0",
+  "drosselung": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "geraet": "412 × 823, DPR 1.75, mobile",
+  "ansichten": [
+    {
+      "id": "start",
+      "name": "Startseite",
+      "pfad": "/",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1509.0033,
+            "lcp": 3379.5049500000005,
+            "si": 1509.0033,
+            "tbt": 139,
+            "cls": 0,
+            "gesamtKB": 369.2,
+            "dateien": 20,
+            "jsKB": 192.7,
+            "htmlKB": 81.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 88,
+            "fcp": 1503.6028999999999,
+            "lcp": 3547.40435,
+            "si": 1503.6028999999999,
+            "tbt": 151,
+            "cls": 0,
+            "gesamtKB": 369.2,
+            "dateien": 20,
+            "jsKB": 192.7,
+            "htmlKB": 81.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1507.5227,
+            "lcp": 3487.2840499999993,
+            "si": 1507.5227,
+            "tbt": 99,
+            "cls": 0,
+            "gesamtKB": 369.2,
+            "dateien": 20,
+            "jsKB": 192.7,
+            "htmlKB": 81.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 90,
+          "min": 88,
+          "max": 90,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1507.5227,
+          "min": 1503.6028999999999,
+          "max": 1509.0033,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3487.2840499999993,
+          "min": 3379.5049500000005,
+          "max": 3547.40435,
+          "n": 3
+        },
+        "si": {
+          "median": 1507.5227,
+          "min": 1503.6028999999999,
+          "max": 1509.0033,
+          "n": 3
+        },
+        "tbt": {
+          "median": 139,
+          "min": 99,
+          "max": 151,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 369.2,
+          "min": 369.2,
+          "max": 369.2,
+          "n": 3
+        },
+        "dateien": {
+          "median": 20,
+          "min": 20,
+          "max": 20,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 192.7,
+          "min": 192.7,
+          "max": 192.7,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 81.4,
+          "min": 81.4,
+          "max": 81.4,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 1,
+        "werte": {
+          "leistung": 90,
+          "fcp": 1509.0033,
+          "lcp": 3379.5049500000005,
+          "si": 1509.0033,
+          "tbt": 139,
+          "cls": 0,
+          "gesamtKB": 369.2,
+          "dateien": 20,
+          "jsKB": 192.7,
+          "htmlKB": 81.4
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "section.border-b > div.shell > div.xl:col-span-12 > h1#hub-frage",
+            "ausschnitt": "<h1 id=\"hub-frage\" class=\"text-display font-bold text-foreground\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 455,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 2925
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 371,
+              "ungenutztKB": 27.4,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/36_03ed5otp0s.js",
+              "kb": 8.8,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+              "kb": 5.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/421c_el12128q.js",
+              "kb": 4.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2ksv7p9obax5c.js",
+              "kb": 3.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 16,
+          "hauptthreadMs": 1650,
+          "hauptthread": [
+            {
+              "gruppe": "Other",
+              "ms": 578
+            },
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 414
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 311
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 222
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 69
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 44
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 14
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/",
+              "startMs": 1128,
+              "dauerMs": 189
+            },
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3318,
+              "dauerMs": 189
+            },
+            {
+              "datei": "/",
+              "startMs": 1317,
+              "dauerMs": 74
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 27 KiB",
+              "einsparungMs": 300,
+              "einsparungKB": 27.4
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.4 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "190 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 10 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 10.2
+            },
+            {
+              "id": "dom-size",
+              "anzeige": "1,176 elements",
+              "einsparungMs": null,
+              "einsparungKB": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "autoschluessel",
+      "name": "Autoschlüssel",
+      "pfad": "/autoschluessel",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 87,
+            "fcp": 1814.0101999999997,
+            "lcp": 3834.015299999999,
+            "si": 1814.0101999999997,
+            "tbt": 112.5,
+            "cls": 0,
+            "gesamtKB": 399.1,
+            "dateien": 22,
+            "jsKB": 196.3,
+            "htmlKB": 76.6
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 86,
+            "fcp": 1806.3980999999999,
+            "lcp": 3791.5971500000005,
+            "si": 1806.3980999999999,
+            "tbt": 128.80095000000006,
+            "cls": 0,
+            "gesamtKB": 399.1,
+            "dateien": 22,
+            "jsKB": 196.3,
+            "htmlKB": 76.6
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1806.413,
+            "lcp": 3309.6194999999993,
+            "si": 1806.413,
+            "tbt": 128.79350000000022,
+            "cls": 0,
+            "gesamtKB": 399.1,
+            "dateien": 22,
+            "jsKB": 196.3,
+            "htmlKB": 76.6
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 87,
+          "min": 86,
+          "max": 90,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1806.413,
+          "min": 1806.3980999999999,
+          "max": 1814.0101999999997,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3791.5971500000005,
+          "min": 3309.6194999999993,
+          "max": 3834.015299999999,
+          "n": 3
+        },
+        "si": {
+          "median": 1806.413,
+          "min": 1806.3980999999999,
+          "max": 1814.0101999999997,
+          "n": 3
+        },
+        "tbt": {
+          "median": 128.79350000000022,
+          "min": 112.5,
+          "max": 128.80095000000006,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 399.1,
+          "min": 399.1,
+          "max": 399.1,
+          "n": 3
+        },
+        "dateien": {
+          "median": 22,
+          "min": 22,
+          "max": 22,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 196.3,
+          "min": 196.3,
+          "max": 196.3,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 76.6,
+          "min": 76.6,
+          "max": 76.6,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 1,
+        "werte": {
+          "leistung": 87,
+          "fcp": 1814.0101999999997,
+          "lcp": 3834.015299999999,
+          "si": 1814.0101999999997,
+          "tbt": 112.5,
+          "cls": 0,
+          "gesamtKB": 399.1,
+          "dateien": 22,
+          "jsKB": 196.3,
+          "htmlKB": 76.6
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "div.shell > div.grid > div.lg:col-span-7 > p.mt-4",
+            "ausschnitt": "<p class=\"mt-4 max-w-measure text-foreground-muted text-lead\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 457,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 3377
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 359,
+              "ungenutztKB": 27.5,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": 23.3,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3_gthfse-8neu.js",
+              "kb": 10.7,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+              "kb": 5.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/421c_el12128q.js",
+              "kb": 4.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2ksv7p9obax5c.js",
+              "kb": 3.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 15,
+          "hauptthreadMs": 1522,
+          "hauptthread": [
+            {
+              "gruppe": "Other",
+              "ms": 558
+            },
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 431
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 202
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 171
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 90
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 43
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 27
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3635,
+              "dauerMs": 162
+            },
+            {
+              "datei": "/autoschluessel",
+              "startMs": 1139,
+              "dauerMs": 133
+            },
+            {
+              "datei": "/autoschluessel",
+              "startMs": 1272,
+              "dauerMs": 54
+            },
+            {
+              "datei": "/_next/static/chunks/1dqg_3tc6t0c8.js",
+              "startMs": 3797,
+              "dauerMs": 51
+            },
+            {
+              "datei": "/autoschluessel",
+              "startMs": 1089,
+              "dauerMs": 50
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 51 KiB",
+              "einsparungMs": 450,
+              "einsparungKB": 50.8
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "first-contentful-paint",
+              "anzeige": "1.8 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.8 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "interactive",
+              "anzeige": "3.8 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "160 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "assistent",
+      "name": "Assistent Autoschlüssel",
+      "pfad": "/autoschluessel/anfrage",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 86,
+            "fcp": 1680.6591,
+            "lcp": 3851.9886499999993,
+            "si": 1680.6591,
+            "tbt": 150.17044999999985,
+            "cls": 0,
+            "gesamtKB": 433.8,
+            "dateien": 27,
+            "jsKB": 251,
+            "htmlKB": 56.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 1,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 86,
+            "fcp": 1657.5291,
+            "lcp": 3947.293649999999,
+            "si": 1657.5291,
+            "tbt": 140.73545000000013,
+            "cls": 0,
+            "gesamtKB": 433.8,
+            "dateien": 27,
+            "jsKB": 251,
+            "htmlKB": 56.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 1,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1658.2778,
+            "lcp": 3174.8334,
+            "si": 1658.2778,
+            "tbt": 176.50000000000023,
+            "cls": 0,
+            "gesamtKB": 433.8,
+            "dateien": 27,
+            "jsKB": 251,
+            "htmlKB": 56.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 1,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 3,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 86,
+          "min": 86,
+          "max": 90,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1658.2778,
+          "min": 1657.5291,
+          "max": 1680.6591,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3851.9886499999993,
+          "min": 3174.8334,
+          "max": 3947.293649999999,
+          "n": 3
+        },
+        "si": {
+          "median": 1658.2778,
+          "min": 1657.5291,
+          "max": 1680.6591,
+          "n": 3
+        },
+        "tbt": {
+          "median": 150.17044999999985,
+          "min": 140.73545000000013,
+          "max": 176.50000000000023,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 433.8,
+          "min": 433.8,
+          "max": 433.8,
+          "n": 3
+        },
+        "dateien": {
+          "median": 27,
+          "min": 27,
+          "max": 27,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 251,
+          "min": 251,
+          "max": 251,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 56.5,
+          "min": 56.5,
+          "max": 56.5,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 2,
+        "werte": {
+          "leistung": 86,
+          "fcp": 1657.5291,
+          "lcp": 3947.293649999999,
+          "si": 1657.5291,
+          "tbt": 140.73545000000013,
+          "cls": 0,
+          "gesamtKB": 433.8,
+          "dateien": 27,
+          "jsKB": 251,
+          "htmlKB": 56.5
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "div.lg:col-span-8 > div.-mx-5 > div.mt-6 > p.mt-2",
+            "ausschnitt": "<p class=\"mt-2 max-w-measure text-body text-foreground-muted\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 454,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 3494
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 407,
+              "ungenutztKB": 25.8,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": 20.2,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3mt5zlph95a3b.js",
+              "kb": 12.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/1kq183l-fdpla.js",
+              "kb": 11.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2n147970l2t9m.js",
+              "kb": 11,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3_gthfse-8neu.js",
+              "kb": 10.7,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0osq8pdalybd7.js",
+              "kb": 10.7,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/41lzukgmx3-3d.js",
+              "kb": 10.6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 17,
+          "hauptthreadMs": 1103,
+          "hauptthread": [
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 447
+            },
+            {
+              "gruppe": "Other",
+              "ms": 338
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 186
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 68
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 29
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 20
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 14
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3769,
+              "dauerMs": 186
+            },
+            {
+              "datei": "/autoschluessel/anfrage",
+              "startMs": 1032,
+              "dauerMs": 87
+            },
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3955,
+              "dauerMs": 67
+            },
+            {
+              "datei": "/autoschluessel/anfrage",
+              "startMs": 974,
+              "dauerMs": 58
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 46 KiB",
+              "einsparungMs": 600,
+              "einsparungKB": 46
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.9 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "interactive",
+              "anzeige": "4.0 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "190 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 69 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 69.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "code",
+      "name": "Schlüssel nach Code (Liste)",
+      "pfad": "/schluessel-nach-code",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 92,
+            "fcp": 1357.0014,
+            "lcp": 3367.5021000000006,
+            "si": 1357.0014,
+            "tbt": 63,
+            "cls": 0,
+            "gesamtKB": 367.8,
+            "dateien": 25,
+            "jsKB": 210.2,
+            "htmlKB": 57.8
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 91,
+            "fcp": 1357.9186,
+            "lcp": 3409.8779,
+            "si": 1547.1338678994862,
+            "tbt": 72,
+            "cls": 0,
+            "gesamtKB": 367.8,
+            "dateien": 25,
+            "jsKB": 210.2,
+            "htmlKB": 57.8
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 92,
+            "fcp": 1356.3859,
+            "lcp": 3387.5788499999994,
+            "si": 1511.0977653661394,
+            "tbt": 64,
+            "cls": 0,
+            "gesamtKB": 367.8,
+            "dateien": 25,
+            "jsKB": 210.2,
+            "htmlKB": 57.8
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 92,
+          "min": 91,
+          "max": 92,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1357.0014,
+          "min": 1356.3859,
+          "max": 1357.9186,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3387.5788499999994,
+          "min": 3367.5021000000006,
+          "max": 3409.8779,
+          "n": 3
+        },
+        "si": {
+          "median": 1511.0977653661394,
+          "min": 1357.0014,
+          "max": 1547.1338678994862,
+          "n": 3
+        },
+        "tbt": {
+          "median": 64,
+          "min": 63,
+          "max": 72,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 367.8,
+          "min": 367.8,
+          "max": 367.8,
+          "n": 3
+        },
+        "dateien": {
+          "median": 25,
+          "min": 25,
+          "max": 25,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 210.2,
+          "min": 210.2,
+          "max": 210.2,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 57.8,
+          "min": 57.8,
+          "max": 57.8,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 1,
+        "werte": {
+          "leistung": 92,
+          "fcp": 1357.0014,
+          "lcp": 3367.5021000000006,
+          "si": 1357.0014,
+          "tbt": 63,
+          "cls": 0,
+          "gesamtKB": 367.8,
+          "dateien": 25,
+          "jsKB": 210.2,
+          "htmlKB": 57.8
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "div.shell > div.grid > div.lg:col-span-7 > p.mt-4",
+            "ausschnitt": "<p class=\"mt-4 max-w-measure text-foreground-muted text-lead\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 454,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 2914
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 335,
+              "ungenutztKB": 27.6,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3_gthfse-8neu.js",
+              "kb": 10.7,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/29q-pxc51bfwm.js",
+              "kb": 8,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3s1-87ojpz2vg.js",
+              "kb": 7.5,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+              "kb": 5.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 16,
+          "hauptthreadMs": 1399,
+          "hauptthread": [
+            {
+              "gruppe": "Other",
+              "ms": 514
+            },
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 397
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 254
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 130
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 62
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 30
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 12
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3464,
+              "dauerMs": 176
+            },
+            {
+              "datei": "/schluessel-nach-code",
+              "startMs": 1033,
+              "dauerMs": 157
+            },
+            {
+              "datei": "Unattributable",
+              "startMs": 905,
+              "dauerMs": 54
+            },
+            {
+              "datei": "/schluessel-nach-code",
+              "startMs": 1190,
+              "dauerMs": 53
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 28 KiB",
+              "einsparungMs": 300,
+              "einsparungKB": 27.6
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.4 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "180 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 12 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 12.2
+            },
+            {
+              "id": "largest-contentful-paint-element",
+              "anzeige": "3,370 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "konfigurator",
+      "name": "Konfigurator Sperrschließung",
+      "pfad": "/gleichschliessende-zylinder/konfigurator",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 93,
+            "fcp": 1359.1302999999998,
+            "lcp": 3190.6954499999993,
+            "si": 1359.1302999999998,
+            "tbt": 63,
+            "cls": 0,
+            "gesamtKB": 380.5,
+            "dateien": 23,
+            "jsKB": 230.9,
+            "htmlKB": 54.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1356.7944,
+            "lcp": 3535.1916000000006,
+            "si": 1356.7944,
+            "tbt": 95.30140000000006,
+            "cls": 0,
+            "gesamtKB": 380.5,
+            "dateien": 23,
+            "jsKB": 230.9,
+            "htmlKB": 54.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1358.5728,
+            "lcp": 3518.8592,
+            "si": 1358.5728,
+            "tbt": 66.35680000000002,
+            "cls": 0,
+            "gesamtKB": 380.5,
+            "dateien": 23,
+            "jsKB": 230.9,
+            "htmlKB": 54.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 90,
+          "min": 90,
+          "max": 93,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1358.5728,
+          "min": 1356.7944,
+          "max": 1359.1302999999998,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3518.8592,
+          "min": 3190.6954499999993,
+          "max": 3535.1916000000006,
+          "n": 3
+        },
+        "si": {
+          "median": 1358.5728,
+          "min": 1356.7944,
+          "max": 1359.1302999999998,
+          "n": 3
+        },
+        "tbt": {
+          "median": 66.35680000000002,
+          "min": 63,
+          "max": 95.30140000000006,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 380.5,
+          "min": 380.5,
+          "max": 380.5,
+          "n": 3
+        },
+        "dateien": {
+          "median": 23,
+          "min": 23,
+          "max": 23,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 230.9,
+          "min": 230.9,
+          "max": 230.9,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 54.5,
+          "min": 54.5,
+          "max": 54.5,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 2,
+        "werte": {
+          "leistung": 90,
+          "fcp": 1356.7944,
+          "lcp": 3535.1916000000006,
+          "si": 1356.7944,
+          "tbt": 95.30140000000006,
+          "cls": 0,
+          "gesamtKB": 380.5,
+          "dateien": 23,
+          "jsKB": 230.9,
+          "htmlKB": 54.5
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "div.shell > div.grid > div > h1.text-balance",
+            "ausschnitt": "<h1 class=\"text-balance font-bold text-foreground focus:outline-none mt-3 text-headli…\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 453,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 3082
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 446,
+              "ungenutztKB": 27,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": 23.2,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/1croe18mdhpgb.js",
+              "kb": 14.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2u7eu26dkggbh.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3_gthfse-8neu.js",
+              "kb": 10.7,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/1k9tihgde6u87.js",
+              "kb": 10,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 15,
+          "hauptthreadMs": 1155,
+          "hauptthread": [
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 485
+            },
+            {
+              "gruppe": "Other",
+              "ms": 372
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 169
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 72
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 22
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 21
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 15
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3464,
+              "dauerMs": 195
+            },
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3706,
+              "dauerMs": 74
+            },
+            {
+              "datei": "Unattributable",
+              "startMs": 904,
+              "dauerMs": 64
+            },
+            {
+              "datei": "/gleichschliessende-zylinder/konfigurator",
+              "startMs": 1040,
+              "dauerMs": 61
+            },
+            {
+              "datei": "/gleichschliessende-zylinder/konfigurator",
+              "startMs": 1101,
+              "dauerMs": 55
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 50 KiB",
+              "einsparungMs": 450,
+              "einsparungKB": 50.3
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.5 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "200 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 12.8
+            },
+            {
+              "id": "largest-contentful-paint-element",
+              "anzeige": "3,540 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shop",
+      "name": "Shop",
+      "pfad": "/shop",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 91,
+            "fcp": 1356.8143,
+            "lcp": 3359.22145,
+            "si": 1356.8143,
+            "tbt": 126,
+            "cls": 0,
+            "gesamtKB": 346.8,
+            "dateien": 21,
+            "jsKB": 196.3,
+            "htmlKB": 55.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 96,
+            "fcp": 1352.9897,
+            "lcp": 2584.48455,
+            "si": 1352.9897,
+            "tbt": 135,
+            "cls": 0,
+            "gesamtKB": 346.8,
+            "dateien": 21,
+            "jsKB": 196.3,
+            "htmlKB": 55.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 95,
+            "fcp": 1354.2428,
+            "lcp": 2710.607,
+            "si": 1354.2428,
+            "tbt": 94,
+            "cls": 0,
+            "gesamtKB": 346.8,
+            "dateien": 21,
+            "jsKB": 196.3,
+            "htmlKB": 55.5
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 95,
+          "min": 91,
+          "max": 96,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1354.2428,
+          "min": 1352.9897,
+          "max": 1356.8143,
+          "n": 3
+        },
+        "lcp": {
+          "median": 2710.607,
+          "min": 2584.48455,
+          "max": 3359.22145,
+          "n": 3
+        },
+        "si": {
+          "median": 1354.2428,
+          "min": 1352.9897,
+          "max": 1356.8143,
+          "n": 3
+        },
+        "tbt": {
+          "median": 126,
+          "min": 94,
+          "max": 135,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 346.8,
+          "min": 346.8,
+          "max": 346.8,
+          "n": 3
+        },
+        "dateien": {
+          "median": 21,
+          "min": 21,
+          "max": 21,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 196.3,
+          "min": 196.3,
+          "max": 196.3,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 55.5,
+          "min": 55.5,
+          "max": 55.5,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 3,
+        "werte": {
+          "leistung": 95,
+          "fcp": 1354.2428,
+          "lcp": 2710.607,
+          "si": 1354.2428,
+          "tbt": 94,
+          "cls": 0,
+          "gesamtKB": 346.8,
+          "dateien": 21,
+          "jsKB": 196.3,
+          "htmlKB": 55.5
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "li#schluessel-nach-code > div.grid > div.min-w-0 > p.mt-1",
+            "ausschnitt": "<p class=\"mt-1 max-w-measure text-body text-foreground-muted\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 452,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 2258
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 303,
+              "ungenutztKB": 27.6,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": 23.3,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3_gthfse-8neu.js",
+              "kb": 10.7,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+              "kb": 5.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/421c_el12128q.js",
+              "kb": 4.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2ksv7p9obax5c.js",
+              "kb": 3.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 14,
+          "hauptthreadMs": 1023,
+          "hauptthread": [
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 370
+            },
+            {
+              "gruppe": "Other",
+              "ms": 307
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 190
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 65
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 54
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 23
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 12
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3158,
+              "dauerMs": 144
+            },
+            {
+              "datei": "/shop",
+              "startMs": 1031,
+              "dauerMs": 75
+            },
+            {
+              "datei": "/shop",
+              "startMs": 967,
+              "dauerMs": 64
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 51 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 50.9
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "2.7 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "140 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 12 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 12.1
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint-element",
+              "anzeige": "2,710 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ort",
+      "name": "Ortsseite Wetzlar",
+      "pfad": "/standorte/wetzlar",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 93,
+            "fcp": 1354.8752,
+            "lcp": 3176.3128000000006,
+            "si": 1354.8752,
+            "tbt": 47,
+            "cls": 0,
+            "gesamtKB": 339.7,
+            "dateien": 22,
+            "jsKB": 185.8,
+            "htmlKB": 55.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 93,
+            "fcp": 1358.4243,
+            "lcp": 3212.6364499999995,
+            "si": 1358.4243,
+            "tbt": 62.5,
+            "cls": 0,
+            "gesamtKB": 339.7,
+            "dateien": 22,
+            "jsKB": 185.8,
+            "htmlKB": 55.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 92,
+            "fcp": 1356.2597,
+            "lcp": 3255.3895499999994,
+            "si": 1372.0666601548965,
+            "tbt": 84.4350750000001,
+            "cls": 0,
+            "gesamtKB": 339.7,
+            "dateien": 22,
+            "jsKB": 185.8,
+            "htmlKB": 55.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 93,
+          "min": 92,
+          "max": 93,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1356.2597,
+          "min": 1354.8752,
+          "max": 1358.4243,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3212.6364499999995,
+          "min": 3176.3128000000006,
+          "max": 3255.3895499999994,
+          "n": 3
+        },
+        "si": {
+          "median": 1358.4243,
+          "min": 1354.8752,
+          "max": 1372.0666601548965,
+          "n": 3
+        },
+        "tbt": {
+          "median": 62.5,
+          "min": 47,
+          "max": 84.4350750000001,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 339.7,
+          "min": 339.7,
+          "max": 339.7,
+          "n": 3
+        },
+        "dateien": {
+          "median": 22,
+          "min": 22,
+          "max": 22,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 185.8,
+          "min": 185.8,
+          "max": 185.8,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 55.4,
+          "min": 55.4,
+          "max": 55.4,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 1,
+        "werte": {
+          "leistung": 93,
+          "fcp": 1354.8752,
+          "lcp": 3176.3128000000006,
+          "si": 1354.8752,
+          "tbt": 47,
+          "cls": 0,
+          "gesamtKB": 339.7,
+          "dateien": 22,
+          "jsKB": 185.8,
+          "htmlKB": 55.4
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "div.shell > div.grid > div.lg:col-span-7 > p.mt-4",
+            "ausschnitt": "<p class=\"mt-4 max-w-measure text-foreground-muted text-lead\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 452,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 2724
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 191,
+              "ungenutztKB": 27.6,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": 152,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+              "kb": 5.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/421c_el12128q.js",
+              "kb": 4.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2ksv7p9obax5c.js",
+              "kb": 3.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/1dqg_3tc6t0c8.js",
+              "kb": 1.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 13,
+          "hauptthreadMs": 1310,
+          "hauptthread": [
+            {
+              "gruppe": "Other",
+              "ms": 444
+            },
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 412
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 249
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 94
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 74
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 24
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 15
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "startMs": 3160,
+              "dauerMs": 144
+            },
+            {
+              "datei": "/standorte/wetzlar",
+              "startMs": 1109,
+              "dauerMs": 89
+            },
+            {
+              "datei": "Unattributable",
+              "startMs": 904,
+              "dauerMs": 71
+            },
+            {
+              "datei": "/standorte/wetzlar",
+              "startMs": 1043,
+              "dauerMs": 66
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 28 KiB",
+              "einsparungMs": 30,
+              "einsparungKB": 27.6
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 30,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.2 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "140 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 12 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 12.5
+            },
+            {
+              "id": "largest-contentful-paint-element",
+              "anzeige": "3,180 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ratgeber",
+      "name": "Ratgeber Zylinder messen",
+      "pfad": "/ratgeber/zylinder-richtig-ausmessen",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 91,
+            "fcp": 1357.0568,
+            "lcp": 3366.5851999999995,
+            "si": 1357.0568,
+            "tbt": 124,
+            "cls": 0,
+            "gesamtKB": 342.2,
+            "dateien": 20,
+            "jsKB": 191.1,
+            "htmlKB": 56.1
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1356.1678000000002,
+            "lcp": 3372.2517000000007,
+            "si": 1356.1678000000002,
+            "tbt": 138,
+            "cls": 0,
+            "gesamtKB": 342.2,
+            "dateien": 20,
+            "jsKB": 191.1,
+            "htmlKB": 56.1
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 91,
+            "fcp": 1354.6628,
+            "lcp": 3363.9942,
+            "si": 1354.6628,
+            "tbt": 127,
+            "cls": 0,
+            "gesamtKB": 342.2,
+            "dateien": 20,
+            "jsKB": 191.1,
+            "htmlKB": 56.1
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 91,
+          "min": 90,
+          "max": 91,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1356.1678000000002,
+          "min": 1354.6628,
+          "max": 1357.0568,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3366.5851999999995,
+          "min": 3363.9942,
+          "max": 3372.2517000000007,
+          "n": 3
+        },
+        "si": {
+          "median": 1356.1678000000002,
+          "min": 1354.6628,
+          "max": 1357.0568,
+          "n": 3
+        },
+        "tbt": {
+          "median": 127,
+          "min": 124,
+          "max": 138,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 342.2,
+          "min": 342.2,
+          "max": 342.2,
+          "n": 3
+        },
+        "dateien": {
+          "median": 20,
+          "min": 20,
+          "max": 20,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 191.1,
+          "min": 191.1,
+          "max": 191.1,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 56.1,
+          "min": 56.1,
+          "max": 56.1,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 3,
+        "werte": {
+          "leistung": 91,
+          "fcp": 1354.6628,
+          "lcp": 3363.9942,
+          "si": 1354.6628,
+          "tbt": 127,
+          "cls": 0,
+          "gesamtKB": 342.2,
+          "dateien": 20,
+          "jsKB": 191.1,
+          "htmlKB": 56.1
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "div.shell > div.grid > div.lg:col-span-7 > p.mt-4",
+            "ausschnitt": "<p class=\"mt-4 max-w-measure text-foreground-muted text-lead\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 452,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 2912
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 195,
+              "ungenutztKB": 27.6,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": 155,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/11b5gult0wfrr.js",
+              "kb": 7.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+              "kb": 5.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/421c_el12128q.js",
+              "kb": 4.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2ksv7p9obax5c.js",
+              "kb": 3.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 15,
+          "hauptthreadMs": 1577,
+          "hauptthread": [
+            {
+              "gruppe": "Other",
+              "ms": 683
+            },
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 383
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 222
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 182
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 64
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 31
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 13
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "startMs": 3159,
+              "dauerMs": 177
+            },
+            {
+              "datei": "Unattributable",
+              "startMs": 904,
+              "dauerMs": 130
+            },
+            {
+              "datei": "/ratgeber/zylinder-richtig-ausmessen",
+              "startMs": 1104,
+              "dauerMs": 88
+            },
+            {
+              "datei": "/ratgeber/zylinder-richtig-ausmessen",
+              "startMs": 1192,
+              "dauerMs": 65
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 28 KiB",
+              "einsparungMs": 180,
+              "einsparungKB": 27.6
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.4 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "180 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 12.6
+            },
+            {
+              "id": "largest-contentful-paint-element",
+              "anzeige": "3,360 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kontakt",
+      "name": "Kontakt",
+      "pfad": "/service-und-termin/kontakt",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": {
+            "leistung": 88,
+            "fcp": 1357.6212,
+            "lcp": 3665.4318,
+            "si": 1357.6212,
+            "tbt": 139,
+            "cls": 0,
+            "gesamtKB": 387.8,
+            "dateien": 28,
+            "jsKB": 233.7,
+            "htmlKB": 55.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 1,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 88,
+            "fcp": 1354.9561,
+            "lcp": 3673.434149999999,
+            "si": 1354.9561,
+            "tbt": 156,
+            "cls": 0,
+            "gesamtKB": 387.8,
+            "dateien": 28,
+            "jsKB": 233.7,
+            "htmlKB": 55.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 1,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 89,
+            "fcp": 1006.4361,
+            "lcp": 3293.8722,
+            "si": 1006.4361,
+            "tbt": 214.9999999999999,
+            "cls": 0,
+            "gesamtKB": 387.8,
+            "dateien": 28,
+            "jsKB": 233.7,
+            "htmlKB": 55.4
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 1,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 3,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 3
+      },
+      "statistik": {
+        "leistung": {
+          "median": 88,
+          "min": 88,
+          "max": 89,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1354.9561,
+          "min": 1006.4361,
+          "max": 1357.6212,
+          "n": 3
+        },
+        "lcp": {
+          "median": 3665.4318,
+          "min": 3293.8722,
+          "max": 3673.434149999999,
+          "n": 3
+        },
+        "si": {
+          "median": 1354.9561,
+          "min": 1006.4361,
+          "max": 1357.6212,
+          "n": 3
+        },
+        "tbt": {
+          "median": 156,
+          "min": 139,
+          "max": 214.9999999999999,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 387.8,
+          "min": 387.8,
+          "max": 387.8,
+          "n": 3
+        },
+        "dateien": {
+          "median": 28,
+          "min": 28,
+          "max": 28,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 233.7,
+          "min": 233.7,
+          "max": 233.7,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 55.4,
+          "min": 55.4,
+          "max": 55.4,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 2,
+        "werte": {
+          "leistung": 88,
+          "fcp": 1354.9561,
+          "lcp": 3673.434149999999,
+          "si": 1354.9561,
+          "tbt": 156,
+          "cls": 0,
+          "gesamtKB": 387.8,
+          "dateien": 28,
+          "jsKB": 233.7,
+          "htmlKB": 55.4
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "div.shell > div.grid > div.lg:col-span-8 > p.mt-4",
+            "ausschnitt": "<p class=\"mt-4 max-w-measure text-foreground-muted text-lead\">"
+          },
+          "lcpPhasen": {
+            "serverantwort": 452,
+            "ladeverzoegerung": 0,
+            "ladedauer": 0,
+            "darstellungsverzoegerung": 3221
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "kb": 72.4,
+              "ausfuehrungMs": 476,
+              "ungenutztKB": 25,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/198evho4xwjs2.js",
+              "kb": 44.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0csjm42klbjoj.js",
+              "kb": 13.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0owrfk7tncnw6.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2n147970l2t9m.js",
+              "kb": 11,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3_gthfse-8neu.js",
+              "kb": 10.7,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/41lzukgmx3-3d.js",
+              "kb": 10.6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0-y3n0uwz2pmn.js",
+              "kb": 9.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/20n_drg1zb0_1.js",
+              "kb": 9.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2qquo_37hn5nv.js",
+              "kb": 8.9,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/3nsh1jo227gxn.js",
+              "kb": 6.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0i8woupcm8y6x.js",
+              "kb": 6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 16,
+          "hauptthreadMs": 1517,
+          "hauptthread": [
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 550
+            },
+            {
+              "gruppe": "Other",
+              "ms": 460
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 331
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 74
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 65
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 24
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 13
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3460,
+              "dauerMs": 191
+            },
+            {
+              "datei": "/service-und-termin/kontakt",
+              "startMs": 1042,
+              "dauerMs": 129
+            },
+            {
+              "datei": "Unattributable",
+              "startMs": 902,
+              "dauerMs": 70
+            },
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3651,
+              "dauerMs": 61
+            },
+            {
+              "datei": "/_next/static/chunks/2dmg2rln22ufa.js",
+              "startMs": 3757,
+              "dauerMs": 58
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "unused-javascript",
+              "anzeige": "Est savings of 25 KiB",
+              "einsparungMs": 450,
+              "einsparungKB": 25
+            },
+            {
+              "id": "legacy-javascript",
+              "anzeige": "Est savings of 13 KiB",
+              "einsparungMs": 150,
+              "einsparungKB": 13.4
+            },
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.7 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "dom-size-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "190 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 67 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 67.3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "vergleich": null
+}

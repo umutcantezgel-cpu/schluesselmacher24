@@ -1,0 +1,1690 @@
+{
+  "abus-magtec/doppel-ng/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "m1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "m1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-ng",
+              "bauform": "doppelzylinder",
+              "funktion": "not-und-gefahrenfunktion",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Mit Not- und Gefahrenfunktion",
+              "aussenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "innenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "gefahrenfunktionAufpreis": true,
+              "kuerzel": "DZNG",
+              "beschreibung": "Von beiden Seiten bedienbar, auch wenn auf der anderen Seite ein Schlüssel steckt. Kostet beim Doppelzylinder einen Aufpreis."
+            },
+            "kennung": "MAGTEC-DZNG-70-70",
+            "aussenMm": 70,
+            "innenMm": 70,
+            "menge": 1,
+            "stueckCents": 11890,
+            "summeCents": 11890,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 990,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 11890,
+        "summeCents": 11890
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 11890,
+    "schluesselCents": 0,
+    "summeCents": 11890
+  },
+  "abus-magtec/doppel-ng/problem": null,
+  "abus-magtec/doppel-ng/stueckpreis": 11890,
+  "abus-magtec/doppel-standard/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "m1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "m1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-standard",
+              "bauform": "doppelzylinder",
+              "funktion": "standard",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "innenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "gefahrenfunktionAufpreis": false,
+              "kuerzel": "DZ",
+              "beschreibung": "Ohne Not- und Gefahrenfunktion: Steckt innen ein Schlüssel, lässt sich von außen nicht aufschließen."
+            },
+            "kennung": "MAGTEC-DZ-70-70",
+            "aussenMm": 70,
+            "innenMm": 70,
+            "menge": 1,
+            "stueckCents": 11390,
+            "summeCents": 11390,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 990,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 11390,
+        "summeCents": 11390
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 11390,
+    "schluesselCents": 0,
+    "summeCents": 11390
+  },
+  "abus-magtec/doppel-standard/problem": null,
+  "abus-magtec/doppel-standard/stueckpreis": 11390,
+  "abus-magtec/halb/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "m1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "m1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "halb",
+              "bauform": "halbzylinder",
+              "funktion": "standard",
+              "label": "Halbzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "kuerzel": "HZ",
+              "beschreibung": "Sie wählen die Länge der Schlüsselseite von 30 bis 70 mm. Die andere Seite hat fest 10 mm, zum Beispiel 30/10.",
+              "festesInnenMm": 10
+            },
+            "kennung": "MAGTEC-HZ-70-10",
+            "aussenMm": 70,
+            "menge": 1,
+            "stueckCents": 7190,
+            "summeCents": 7190,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 990,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 7190,
+        "summeCents": 7190
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 7190,
+    "schluesselCents": 0,
+    "summeCents": 7190
+  },
+  "abus-magtec/halb/problem": null,
+  "abus-magtec/halb/stueckpreis": 7190,
+  "abus-magtec/knauf/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "m1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "m1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "knauf",
+              "bauform": "knaufzylinder",
+              "funktion": "standard",
+              "label": "Knaufzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "innenMm": [
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70
+              ],
+              "kuerzel": "KZ",
+              "beschreibung": "Das Innenmaß ist die Knaufseite. Einen Aufpreis für die Not- und Gefahrenfunktion berechnen wir beim Knaufzylinder nicht."
+            },
+            "kennung": "MAGTEC-KZ-70-70",
+            "aussenMm": 70,
+            "innenMm": 70,
+            "menge": 1,
+            "stueckCents": 11890,
+            "summeCents": 11890,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 990,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 11890,
+        "summeCents": 11890
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 11890,
+    "schluesselCents": 0,
+    "summeCents": 11890
+  },
+  "abus-magtec/knauf/problem": null,
+  "abus-magtec/knauf/stueckpreis": 11890,
+  "bks-pz88/doppel-gf-beidseitig/einzel/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "e1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "e1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-gf-beidseitig",
+              "servicetyp": 8893,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-beidseitig",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
+              "aussenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": true
+            },
+            "kennung": "PZ88-8893-31-31",
+            "aussenMm": 31,
+            "innenMm": 31,
+            "menge": 1,
+            "stueckCents": 3490,
+            "summeCents": 3490,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 3490,
+        "summeCents": 3490
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 3490,
+    "schluesselCents": 0,
+    "summeCents": 3490,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/doppel-gf-beidseitig/einzel/problem": null,
+  "bks-pz88/doppel-gf-beidseitig/sperr/aufstellung": {
+    "weg": "sperr",
+    "bloecke": [
+      {
+        "uid": "g1",
+        "titel": "Haus",
+        "posten": [
+          {
+            "uid": "z1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-gf-beidseitig",
+              "servicetyp": 8893,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-beidseitig",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
+              "aussenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": true
+            },
+            "kennung": "PZ88-8893-31-31",
+            "aussenMm": 31,
+            "innenMm": 31,
+            "menge": 1,
+            "stueckCents": 3490,
+            "summeCents": 3490,
+            "angeboten": true
+          },
+          {
+            "uid": "z2",
+            "name": "Zylinder 2",
+            "ausfuehrung": {
+              "id": "doppel-gf-beidseitig",
+              "servicetyp": 8893,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-beidseitig",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Beidseitige Gefahrenfunktion",
+              "aussenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": true
+            },
+            "kennung": "PZ88-8893-31-31",
+            "aussenMm": 31,
+            "innenMm": 31,
+            "menge": 1,
+            "stueckCents": 3490,
+            "summeCents": 3490,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 2,
+        "zylinderCents": 6980,
+        "summeCents": 6980
+      }
+    ],
+    "zylinderAnzahl": 2,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 6980,
+    "schluesselCents": 0,
+    "summeCents": 6980,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/doppel-gf-beidseitig/sperr/problem": null,
+  "bks-pz88/doppel-gf-beidseitig/stueckpreis": 3490,
+  "bks-pz88/doppel-gf-einseitig/einzel/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "e1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "e1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-gf-einseitig",
+              "servicetyp": 8892,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-einseitig-aussen",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
+              "aussenMm": [
+                27
+              ],
+              "innenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": true
+            },
+            "kennung": "PZ88-8892-27-31",
+            "aussenMm": 27,
+            "innenMm": 31,
+            "menge": 1,
+            "stueckCents": 3490,
+            "summeCents": 3490,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 3490,
+        "summeCents": 3490
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 3490,
+    "schluesselCents": 0,
+    "summeCents": 3490,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/doppel-gf-einseitig/einzel/problem": null,
+  "bks-pz88/doppel-gf-einseitig/sperr/aufstellung": {
+    "weg": "sperr",
+    "bloecke": [
+      {
+        "uid": "g1",
+        "titel": "Haus",
+        "posten": [
+          {
+            "uid": "z1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-gf-einseitig",
+              "servicetyp": 8892,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-einseitig-aussen",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
+              "aussenMm": [
+                27
+              ],
+              "innenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": true
+            },
+            "kennung": "PZ88-8892-27-31",
+            "aussenMm": 27,
+            "innenMm": 31,
+            "menge": 1,
+            "stueckCents": 3490,
+            "summeCents": 3490,
+            "angeboten": true
+          },
+          {
+            "uid": "z2",
+            "name": "Zylinder 2",
+            "ausfuehrung": {
+              "id": "doppel-gf-einseitig",
+              "servicetyp": 8892,
+              "bauform": "doppelzylinder",
+              "funktion": "gf-einseitig-aussen",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion außen",
+              "aussenMm": [
+                27
+              ],
+              "innenMm": [
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": true
+            },
+            "kennung": "PZ88-8892-27-31",
+            "aussenMm": 27,
+            "innenMm": 31,
+            "menge": 1,
+            "stueckCents": 3490,
+            "summeCents": 3490,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 2,
+        "zylinderCents": 6980,
+        "summeCents": 6980
+      }
+    ],
+    "zylinderAnzahl": 2,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 6980,
+    "schluesselCents": 0,
+    "summeCents": 6980,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/doppel-gf-einseitig/sperr/problem": null,
+  "bks-pz88/doppel-gf-einseitig/stueckpreis": 3490,
+  "bks-pz88/doppel-standard/einzel/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "e1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "e1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-standard",
+              "servicetyp": 8890,
+              "bauform": "doppelzylinder",
+              "funktion": "standard",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": false
+            },
+            "kennung": "PZ88-8890-27-27",
+            "aussenMm": 27,
+            "innenMm": 27,
+            "menge": 1,
+            "stueckCents": 2990,
+            "summeCents": 2990,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 2990,
+        "summeCents": 2990
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 2990,
+    "schluesselCents": 0,
+    "summeCents": 2990,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/doppel-standard/einzel/problem": null,
+  "bks-pz88/doppel-standard/sperr/aufstellung": {
+    "weg": "sperr",
+    "bloecke": [
+      {
+        "uid": "g1",
+        "titel": "Haus",
+        "posten": [
+          {
+            "uid": "z1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "doppel-standard",
+              "servicetyp": 8890,
+              "bauform": "doppelzylinder",
+              "funktion": "standard",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": false
+            },
+            "kennung": "PZ88-8890-27-27",
+            "aussenMm": 27,
+            "innenMm": 27,
+            "menge": 1,
+            "stueckCents": 2990,
+            "summeCents": 2990,
+            "angeboten": true
+          },
+          {
+            "uid": "z2",
+            "name": "Zylinder 2",
+            "ausfuehrung": {
+              "id": "doppel-standard",
+              "servicetyp": 8890,
+              "bauform": "doppelzylinder",
+              "funktion": "standard",
+              "label": "Doppelzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "gefahrenfunktionAufpreis": false
+            },
+            "kennung": "PZ88-8890-27-27",
+            "aussenMm": 27,
+            "innenMm": 27,
+            "menge": 1,
+            "stueckCents": 2990,
+            "summeCents": 2990,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 2,
+        "zylinderCents": 5980,
+        "summeCents": 5980
+      }
+    ],
+    "zylinderAnzahl": 2,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 5980,
+    "schluesselCents": 0,
+    "summeCents": 5980,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/doppel-standard/sperr/problem": null,
+  "bks-pz88/doppel-standard/stueckpreis": 2990,
+  "bks-pz88/halb/einzel/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "e1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "e1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "halb",
+              "servicetyp": 8891,
+              "bauform": "halbzylinder",
+              "funktion": "standard",
+              "label": "Halbzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "kennung": "PZ88-8891-27",
+            "aussenMm": 27,
+            "menge": 1,
+            "stueckCents": 1990,
+            "summeCents": 1990,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 1990,
+        "summeCents": 1990
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 1990,
+    "schluesselCents": 0,
+    "summeCents": 1990,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/halb/einzel/problem": null,
+  "bks-pz88/halb/sperr/aufstellung": {
+    "weg": "sperr",
+    "bloecke": [
+      {
+        "uid": "g1",
+        "titel": "Haus",
+        "posten": [
+          {
+            "uid": "z1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "halb",
+              "servicetyp": 8891,
+              "bauform": "halbzylinder",
+              "funktion": "standard",
+              "label": "Halbzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "kennung": "PZ88-8891-27",
+            "aussenMm": 27,
+            "menge": 1,
+            "stueckCents": 1990,
+            "summeCents": 1990,
+            "angeboten": true
+          },
+          {
+            "uid": "z2",
+            "name": "Zylinder 2",
+            "ausfuehrung": {
+              "id": "halb",
+              "servicetyp": 8891,
+              "bauform": "halbzylinder",
+              "funktion": "standard",
+              "label": "Halbzylinder",
+              "funktionLabel": "Standard",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "kennung": "PZ88-8891-27",
+            "aussenMm": 27,
+            "menge": 1,
+            "stueckCents": 1990,
+            "summeCents": 1990,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 2,
+        "zylinderCents": 3980,
+        "summeCents": 3980
+      }
+    ],
+    "zylinderAnzahl": 2,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 3980,
+    "schluesselCents": 0,
+    "summeCents": 3980,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/halb/sperr/problem": null,
+  "bks-pz88/halb/stueckpreis": 1990,
+  "bks-pz88/knauf/einzel/aufstellung": {
+    "weg": "einzel",
+    "bloecke": [
+      {
+        "uid": "e1",
+        "titel": "Zylinder 1",
+        "posten": [
+          {
+            "uid": "e1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "knauf",
+              "servicetyp": 8896,
+              "bauform": "knaufzylinder",
+              "funktion": "gf-einseitig-inklusive",
+              "label": "Knaufzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion inklusive",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "kennung": "PZ88-8896-27-27",
+            "aussenMm": 27,
+            "innenMm": 27,
+            "menge": 1,
+            "stueckCents": 4490,
+            "summeCents": 4490,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 1,
+        "zylinderCents": 4490,
+        "summeCents": 4490
+      }
+    ],
+    "zylinderAnzahl": 1,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 4490,
+    "schluesselCents": 0,
+    "summeCents": 4490,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/knauf/einzel/problem": null,
+  "bks-pz88/knauf/sperr/aufstellung": {
+    "weg": "sperr",
+    "bloecke": [
+      {
+        "uid": "g1",
+        "titel": "Haus",
+        "posten": [
+          {
+            "uid": "z1",
+            "name": "Zylinder 1",
+            "ausfuehrung": {
+              "id": "knauf",
+              "servicetyp": 8896,
+              "bauform": "knaufzylinder",
+              "funktion": "gf-einseitig-inklusive",
+              "label": "Knaufzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion inklusive",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "kennung": "PZ88-8896-27-27",
+            "aussenMm": 27,
+            "innenMm": 27,
+            "menge": 1,
+            "stueckCents": 4490,
+            "summeCents": 4490,
+            "angeboten": true
+          },
+          {
+            "uid": "z2",
+            "name": "Zylinder 2",
+            "ausfuehrung": {
+              "id": "knauf",
+              "servicetyp": 8896,
+              "bauform": "knaufzylinder",
+              "funktion": "gf-einseitig-inklusive",
+              "label": "Knaufzylinder",
+              "funktionLabel": "Einseitige Gefahrenfunktion inklusive",
+              "aussenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ],
+              "innenMm": [
+                27,
+                31,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60,
+                65,
+                70,
+                75,
+                80
+              ]
+            },
+            "kennung": "PZ88-8896-27-27",
+            "aussenMm": 27,
+            "innenMm": 27,
+            "menge": 1,
+            "stueckCents": 4490,
+            "summeCents": 4490,
+            "angeboten": true
+          }
+        ],
+        "schluessel": {
+          "jeSchliessung": 3,
+          "schliessungen": 1,
+          "gesamt": 3,
+          "enthalten": 3,
+          "zusaetzlich": 0,
+          "stueckCents": 1490,
+          "zusaetzlichCents": 0
+        },
+        "zylinderAnzahl": 2,
+        "zylinderCents": 8980,
+        "summeCents": 8980
+      }
+    ],
+    "zylinderAnzahl": 2,
+    "schluesselGesamt": 3,
+    "schluesselEnthalten": 3,
+    "schluesselZusaetzlich": 0,
+    "zylinderCents": 8980,
+    "schluesselCents": 0,
+    "summeCents": 8980,
+    "typBezeichnung": "BKS-Servicetyp"
+  },
+  "bks-pz88/knauf/sperr/problem": null,
+  "bks-pz88/knauf/stueckpreis": 4490,
+  "codelinie/bk-01/menge-1": 700,
+  "codelinie/bk-01/staffel-ab-3": 630,
+  "codelinie/bk-02/menge-1": 800,
+  "codelinie/bk-02/staffel-ab-3": 720,
+  "codelinie/bk-03/menge-1": 800,
+  "codelinie/bk-03/staffel-ab-3": 720,
+  "codelinie/bk-04/menge-1": 700,
+  "codelinie/bk-04/staffel-ab-3": 630,
+  "codelinie/bk-05/menge-1": 900,
+  "codelinie/bk-05/staffel-ab-3": 810,
+  "codelinie/fa-01/menge-1": 1000,
+  "codelinie/fa-01/staffel-ab-3": 900,
+  "codelinie/fa-02/menge-1": 1200,
+  "codelinie/fa-02/staffel-ab-3": 1080,
+  "codelinie/fa-03/menge-1": 1000,
+  "codelinie/fa-03/staffel-ab-3": 900,
+  "codelinie/fa-04/menge-1": 1100,
+  "codelinie/fa-04/staffel-ab-3": 990,
+  "codelinie/fa-05/menge-1": 1000,
+  "codelinie/fa-05/staffel-ab-3": 900,
+  "codelinie/fe-01/menge-1": 700,
+  "codelinie/fe-01/staffel-ab-3": 630,
+  "codelinie/fe-02/menge-1": 800,
+  "codelinie/fe-02/staffel-ab-3": 720,
+  "codelinie/fe-03/menge-1": 900,
+  "codelinie/fe-03/staffel-ab-3": 810,
+  "codelinie/fe-04/menge-1": 900,
+  "codelinie/fe-04/staffel-ab-3": 810,
+  "codelinie/fe-05/menge-1": 900,
+  "codelinie/fe-05/staffel-ab-3": 810,
+  "codelinie/go-01/menge-1": 900,
+  "codelinie/go-01/staffel-ab-3": 810,
+  "codelinie/go-02/menge-1": 1200,
+  "codelinie/go-02/staffel-ab-3": 1080,
+  "codelinie/go-03/menge-1": 1200,
+  "codelinie/go-03/staffel-ab-3": 1080,
+  "codelinie/go-04/menge-1": 800,
+  "codelinie/go-04/staffel-ab-3": 720,
+  "codelinie/go-05/menge-1": 900,
+  "codelinie/go-05/staffel-ab-3": 810,
+  "codelinie/ma-01/menge-1": 1200,
+  "codelinie/ma-01/staffel-ab-3": 1080,
+  "codelinie/ma-02/menge-1": 1200,
+  "codelinie/ma-02/staffel-ab-3": 1080,
+  "codelinie/ma-03/menge-1": 1100,
+  "codelinie/ma-03/staffel-ab-3": 990,
+  "codelinie/ma-04/menge-1": 1400,
+  "codelinie/ma-04/staffel-ab-3": 1260,
+  "codelinie/ma-05/menge-1": 1200,
+  "codelinie/ma-05/staffel-ab-3": 1080,
+  "codelinie/ms-01/menge-1": 800,
+  "codelinie/ms-01/staffel-ab-3": 720,
+  "codelinie/ms-02/menge-1": 800,
+  "codelinie/ms-02/staffel-ab-3": 720,
+  "codelinie/ms-03/menge-1": 800,
+  "codelinie/ms-03/staffel-ab-3": 720,
+  "codelinie/ms-04/menge-1": 800,
+  "codelinie/ms-04/staffel-ab-3": 720,
+  "codelinie/ms-05/menge-1": 800,
+  "codelinie/ms-05/staffel-ab-3": 720,
+  "codelinie/ms-06/menge-1": 900,
+  "codelinie/ms-06/staffel-ab-3": 810,
+  "codelinie/sp-01/menge-1": 800,
+  "codelinie/sp-01/staffel-ab-3": 720,
+  "codelinie/sp-02/menge-1": 800,
+  "codelinie/sp-02/staffel-ab-3": 720,
+  "codelinie/sp-03/menge-1": 900,
+  "codelinie/sp-03/staffel-ab-3": 810,
+  "codelinie/sp-04/menge-1": 900,
+  "codelinie/sp-04/staffel-ab-3": 810,
+  "codelinie/sp-05/menge-1": 1000,
+  "codelinie/sp-05/staffel-ab-3": 900,
+  "codelinie/ts-01/menge-1": 900,
+  "codelinie/ts-01/staffel-ab-3": 810,
+  "codelinie/ts-02/menge-1": 1000,
+  "codelinie/ts-02/staffel-ab-3": 900,
+  "codelinie/ts-03/menge-1": 900,
+  "codelinie/ts-03/staffel-ab-3": 810,
+  "codelinie/ts-04/menge-1": 1100,
+  "codelinie/ts-04/staffel-ab-3": 990,
+  "codelinie/ts-05/menge-1": 1000,
+  "codelinie/ts-05/staffel-ab-3": 900,
+  "codelinie/vh-01/menge-1": 900,
+  "codelinie/vh-01/staffel-ab-3": 810,
+  "codelinie/vh-02/menge-1": 900,
+  "codelinie/vh-02/staffel-ab-3": 810,
+  "codelinie/vh-03/menge-1": 900,
+  "codelinie/vh-03/staffel-ab-3": 810,
+  "codelinie/vh-04/menge-1": 900,
+  "codelinie/vh-04/staffel-ab-3": 810,
+  "codelinie/vh-05/menge-1": 1000,
+  "codelinie/vh-05/staffel-ab-3": 900,
+  "codelinie/zy-01/menge-1": 2200,
+  "codelinie/zy-01/staffel-ab-3": 1980,
+  "codelinie/zy-02/menge-1": 2900,
+  "codelinie/zy-02/staffel-ab-3": 2610,
+  "codelinie/zy-03/menge-1": 1900,
+  "codelinie/zy-03/staffel-ab-3": 1710,
+  "codelinie/zy-04/menge-1": 2100,
+  "codelinie/zy-04/staffel-ab-3": 1890,
+  "codelinie/zy-05/menge-1": 600,
+  "codelinie/zy-05/staffel-ab-3": 540,
+  "codelinie/zy-06/menge-1": 1200,
+  "codelinie/zy-06/staffel-ab-3": 1080,
+  "warenkorb/ohne-versandart": {
+    "itemsCents": 9500,
+    "shippingCents": 0,
+    "totalCents": 9500,
+    "vatCents": 1517,
+    "vatRate": 0.19
+  },
+  "warenkorb/versand/abholung/summe": {
+    "itemsCents": 9500,
+    "shippingCents": 0,
+    "totalCents": 9500,
+    "vatCents": 1517,
+    "vatRate": 0.19
+  },
+  "warenkorb/versand/abholung/verfuegbar": true,
+  "warenkorb/versand/brief-verfolgt/summe": {
+    "itemsCents": 9500,
+    "shippingCents": 495,
+    "totalCents": 9995,
+    "vatCents": 1596,
+    "vatRate": 0.19
+  },
+  "warenkorb/versand/brief-verfolgt/verfuegbar": false,
+  "warenkorb/versand/paket-versichert/summe": {
+    "itemsCents": 9500,
+    "shippingCents": 795,
+    "totalCents": 10295,
+    "vatCents": 1644,
+    "vatRate": 0.19
+  },
+  "warenkorb/versand/paket-versichert/verfuegbar": true,
+  "warenkorb/versandarten-verfuegbar": [
+    "paket-versichert",
+    "abholung"
+  ],
+  "zylinder/doppelzylinder/alle-funktionen-und-extras/details": "Doppelzylinder: 35 mm / 35 mm · Standardfunktion · 2 Stück\nDoppelzylinder: 35 mm / 35 mm · Not- und Gefahrenfunktion · 2 Stück\nGemeinsame Schlüssel: 6 Stück\nZusatzoptionen: Sicherungskarte und geschütztes System, Aufbohr- und Ziehschutz, Beschriftete Schlüsselanhänger, Erweiterbar reservieren\nSpätere Erweiterung: Vorgesehen",
+  "zylinder/doppelzylinder/alle-funktionen-und-extras/preis": {
+    "lines": [
+      {
+        "label": "Doppelzylinder 35/35 mm",
+        "qty": 2,
+        "unitCents": 3900,
+        "totalCents": 7800
+      },
+      {
+        "label": "Doppelzylinder 35/35 mm · Not- und Gefahrenfunktion",
+        "qty": 2,
+        "unitCents": 5100,
+        "totalCents": 10200
+      }
+    ],
+    "cylindersCents": 18000,
+    "keysCents": 4470,
+    "extrasCents": 12760,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 4,
+    "totalCents": 35230
+  },
+  "zylinder/doppelzylinder/alle-funktionen-und-extras/zeilen": [
+    {
+      "label": "Doppelzylinder",
+      "value": "35 mm / 35 mm · Standardfunktion · 2 Stück"
+    },
+    {
+      "label": "Doppelzylinder",
+      "value": "35 mm / 35 mm · Not- und Gefahrenfunktion · 2 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "6 Stück"
+    },
+    {
+      "label": "Zusatzoptionen",
+      "value": "Sicherungskarte und geschütztes System, Aufbohr- und Ziehschutz, Beschriftete Schlüsselanhänger, Erweiterbar reservieren"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Vorgesehen"
+    }
+  ],
+  "zylinder/doppelzylinder/grundmass/details": "Doppelzylinder: 35 mm / 35 mm · Standardfunktion · 1 Stück\nGemeinsame Schlüssel: 3 Stück\nSpätere Erweiterung: Nicht vorgesehen",
+  "zylinder/doppelzylinder/grundmass/preis": {
+    "lines": [
+      {
+        "label": "Doppelzylinder 35/35 mm",
+        "qty": 1,
+        "unitCents": 3900,
+        "totalCents": 3900
+      }
+    ],
+    "cylindersCents": 3900,
+    "keysCents": 0,
+    "extrasCents": 0,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 1,
+    "totalCents": 3900
+  },
+  "zylinder/doppelzylinder/grundmass/zeilen": [
+    {
+      "label": "Doppelzylinder",
+      "value": "35 mm / 35 mm · Standardfunktion · 1 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "3 Stück"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Nicht vorgesehen"
+    }
+  ],
+  "zylinder/doppelzylinder/laengstes-mass/details": "Doppelzylinder: 80 mm / 80 mm · Standardfunktion · 1 Stück\nGemeinsame Schlüssel: 3 Stück\nSpätere Erweiterung: Nicht vorgesehen",
+  "zylinder/doppelzylinder/laengstes-mass/preis": {
+    "lines": [
+      {
+        "label": "Doppelzylinder 80/80 mm",
+        "qty": 1,
+        "unitCents": 10200,
+        "totalCents": 10200
+      }
+    ],
+    "cylindersCents": 10200,
+    "keysCents": 0,
+    "extrasCents": 0,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 1,
+    "totalCents": 10200
+  },
+  "zylinder/doppelzylinder/laengstes-mass/zeilen": [
+    {
+      "label": "Doppelzylinder",
+      "value": "80 mm / 80 mm · Standardfunktion · 1 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "3 Stück"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Nicht vorgesehen"
+    }
+  ],
+  "zylinder/halbzylinder/alle-funktionen-und-extras/details": "Halbzylinder: 45 mm · Standardfunktion · 2 Stück\nGemeinsame Schlüssel: 6 Stück\nZusatzoptionen: Sicherungskarte und geschütztes System, Aufbohr- und Ziehschutz, Beschriftete Schlüsselanhänger, Erweiterbar reservieren\nSpätere Erweiterung: Vorgesehen",
+  "zylinder/halbzylinder/alle-funktionen-und-extras/preis": {
+    "lines": [
+      {
+        "label": "Halbzylinder 45 mm",
+        "qty": 2,
+        "unitCents": 2900,
+        "totalCents": 5800
+      }
+    ],
+    "cylindersCents": 5800,
+    "keysCents": 4470,
+    "extrasCents": 8580,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 2,
+    "totalCents": 18850
+  },
+  "zylinder/halbzylinder/alle-funktionen-und-extras/zeilen": [
+    {
+      "label": "Halbzylinder",
+      "value": "45 mm · Standardfunktion · 2 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "6 Stück"
+    },
+    {
+      "label": "Zusatzoptionen",
+      "value": "Sicherungskarte und geschütztes System, Aufbohr- und Ziehschutz, Beschriftete Schlüsselanhänger, Erweiterbar reservieren"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Vorgesehen"
+    }
+  ],
+  "zylinder/halbzylinder/grundmass/details": "Halbzylinder: 45 mm · Standardfunktion · 1 Stück\nGemeinsame Schlüssel: 3 Stück\nSpätere Erweiterung: Nicht vorgesehen",
+  "zylinder/halbzylinder/grundmass/preis": {
+    "lines": [
+      {
+        "label": "Halbzylinder 45 mm",
+        "qty": 1,
+        "unitCents": 2900,
+        "totalCents": 2900
+      }
+    ],
+    "cylindersCents": 2900,
+    "keysCents": 0,
+    "extrasCents": 0,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 1,
+    "totalCents": 2900
+  },
+  "zylinder/halbzylinder/grundmass/zeilen": [
+    {
+      "label": "Halbzylinder",
+      "value": "45 mm · Standardfunktion · 1 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "3 Stück"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Nicht vorgesehen"
+    }
+  ],
+  "zylinder/halbzylinder/laengstes-mass/details": "Halbzylinder: 60 mm · Standardfunktion · 1 Stück\nGemeinsame Schlüssel: 3 Stück\nSpätere Erweiterung: Nicht vorgesehen",
+  "zylinder/halbzylinder/laengstes-mass/preis": {
+    "lines": [
+      {
+        "label": "Halbzylinder 60 mm",
+        "qty": 1,
+        "unitCents": 3950,
+        "totalCents": 3950
+      }
+    ],
+    "cylindersCents": 3950,
+    "keysCents": 0,
+    "extrasCents": 0,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 1,
+    "totalCents": 3950
+  },
+  "zylinder/halbzylinder/laengstes-mass/zeilen": [
+    {
+      "label": "Halbzylinder",
+      "value": "60 mm · Standardfunktion · 1 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "3 Stück"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Nicht vorgesehen"
+    }
+  ],
+  "zylinder/knaufzylinder/alle-funktionen-und-extras/details": "Knaufzylinder: 35 mm / 35 mm · Standardfunktion · 2 Stück\nGemeinsame Schlüssel: 6 Stück\nZusatzoptionen: Sicherungskarte und geschütztes System, Aufbohr- und Ziehschutz, Beschriftete Schlüsselanhänger, Erweiterbar reservieren\nSpätere Erweiterung: Vorgesehen",
+  "zylinder/knaufzylinder/alle-funktionen-und-extras/preis": {
+    "lines": [
+      {
+        "label": "Knaufzylinder 35/35 mm",
+        "qty": 2,
+        "unitCents": 4900,
+        "totalCents": 9800
+      }
+    ],
+    "cylindersCents": 9800,
+    "keysCents": 4470,
+    "extrasCents": 8580,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 2,
+    "totalCents": 22850
+  },
+  "zylinder/knaufzylinder/alle-funktionen-und-extras/zeilen": [
+    {
+      "label": "Knaufzylinder",
+      "value": "35 mm / 35 mm · Standardfunktion · 2 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "6 Stück"
+    },
+    {
+      "label": "Zusatzoptionen",
+      "value": "Sicherungskarte und geschütztes System, Aufbohr- und Ziehschutz, Beschriftete Schlüsselanhänger, Erweiterbar reservieren"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Vorgesehen"
+    }
+  ],
+  "zylinder/knaufzylinder/grundmass/details": "Knaufzylinder: 35 mm / 35 mm · Standardfunktion · 1 Stück\nGemeinsame Schlüssel: 3 Stück\nSpätere Erweiterung: Nicht vorgesehen",
+  "zylinder/knaufzylinder/grundmass/preis": {
+    "lines": [
+      {
+        "label": "Knaufzylinder 35/35 mm",
+        "qty": 1,
+        "unitCents": 4900,
+        "totalCents": 4900
+      }
+    ],
+    "cylindersCents": 4900,
+    "keysCents": 0,
+    "extrasCents": 0,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 1,
+    "totalCents": 4900
+  },
+  "zylinder/knaufzylinder/grundmass/zeilen": [
+    {
+      "label": "Knaufzylinder",
+      "value": "35 mm / 35 mm · Standardfunktion · 1 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "3 Stück"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Nicht vorgesehen"
+    }
+  ],
+  "zylinder/knaufzylinder/laengstes-mass/details": "Knaufzylinder: 80 mm / 80 mm · Standardfunktion · 1 Stück\nGemeinsame Schlüssel: 3 Stück\nSpätere Erweiterung: Nicht vorgesehen",
+  "zylinder/knaufzylinder/laengstes-mass/preis": {
+    "lines": [
+      {
+        "label": "Knaufzylinder 80/80 mm",
+        "qty": 1,
+        "unitCents": 11200,
+        "totalCents": 11200
+      }
+    ],
+    "cylindersCents": 11200,
+    "keysCents": 0,
+    "extrasCents": 0,
+    "componentLines": [],
+    "componentsCents": 0,
+    "cylinderCount": 1,
+    "totalCents": 11200
+  },
+  "zylinder/knaufzylinder/laengstes-mass/zeilen": [
+    {
+      "label": "Knaufzylinder",
+      "value": "80 mm / 80 mm · Standardfunktion · 1 Stück"
+    },
+    {
+      "label": "Gemeinsame Schlüssel",
+      "value": "3 Stück"
+    },
+    {
+      "label": "Spätere Erweiterung",
+      "value": "Nicht vorgesehen"
+    }
+  ]
+}

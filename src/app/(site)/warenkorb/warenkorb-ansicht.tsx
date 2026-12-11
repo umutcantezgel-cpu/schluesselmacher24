@@ -1,15 +1,28 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { Fragment, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 
 import { useHydrated } from '@/lib/client-state';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { useCartStore } from '@/lib/store/cart';
 import { availableShipping, cartTotals, priceCylinderOrder, type CylinderPriceBreakdown, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { zylinderZeilen } from '@/lib/cylinder-summary';
 import { istPlatzhalter } from '@/lib/platzhalter';
+import { VERFUEGBARKEIT_LABEL, verfuegbarkeitVon } from '@/lib/data/shop';
+import { artikelAnfragePfad } from '@/lib/artikel';
+import { MAGTEC_PFAD } from '@/lib/abus-magtec/kern';
+import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
+import { PZ88_PROFIL } from '@/lib/bks-pz88/profil';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
+import { aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
+import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
+import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
+import { standardPositionPruefen, standardPreisdaten, varianteBezeichnung, varianteMerkmalText, varianteNachId } from '@/lib/varianten';
 import type {
   Cart,
   CartItem,
@@ -21,25 +34,38 @@ import type {
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
-import { Card, CardBody, CardHeader } from '@/components/ui/card';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Card, CardBody } from '@/components/ui/card';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
 import { OptionCard } from '@/components/forms/option-card';
 import { QuantityInput } from '@/components/forms/controls';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
 import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
-import { SchluesselGrafik } from '@/components/visual/generators/schluessel';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
+
+import { CodeProfilBild } from './code-profil-bild';
+import { PositionsBild } from '@/components/warenkorb/positions-bild';
+import { eigeneBildUrl } from '@/components/shop/in-den-warenkorb';
+import { mitFoto, type Bildstellenfotos, fotoDerStelle } from '@/components/ui/bildstelle';
 
 export interface WarenkorbAnsichtProps {
   shipping: ShippingOption[];
   codeLines: CodeLine[];
   standardArticles: StandardArticle[];
   catalog: CylinderCatalog;
+  /** Preisliste BKS PZ 88: Positionen der Einzel- und Sperrschließung rechnen damit wie die Kasse. */
+  pz88: BksPz88Daten;
+  /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01); ohne Daten ist eine solche Position nicht bestellbar. */
+  magtec?: AbusMagtecDaten;
   /** Abholort bei der Versandart „Abholung“ — ohne gepflegten Standort entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
+  /** Eigene Fotos der Zusammenstellungen aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto das Fach-Icon. */
+  bildstellen?: Bildstellenfotos;
 }
+
+/** Vorschaubild einer Position: höchstens 96 px breit, ab sm sichtbar. */
+const VORSCHAU_GROESSE = '96px';
 
 /** Kennung der Versandart „Abholung im Fachbetrieb“ in den Einstellungen. */
 const ABHOLUNG = 'abholung';
@@ -47,16 +73,91 @@ const ABHOLUNG = 'abholung';
 type CodePosition = Extract<CartItem, { kind: 'code-schluessel' }>;
 type ZylinderPosition = Extract<CartItem, { kind: 'zylinder-schliessung' }>;
 type StandardPosition = Extract<CartItem, { kind: 'standard' }>;
+type SystemPosition = Extract<CartItem, { kind: 'bks-pz88' | 'abus-magtec' }>;
 
 type Position =
   | { art: 'code'; item: CodePosition; line: CodeLine | null }
   | { art: 'zylinder'; item: ZylinderPosition; breakdown: CylinderPriceBreakdown }
+  | { art: 'system'; item: SystemPosition; profil: SystemProfil; name: string; aufstellung: SystemAufstellung | null; problem: string | null }
   | { art: 'standard'; item: StandardPosition; article: StandardArticle | null };
+
+/** Profil je Art der Warenkorbposition, auch wenn die Daten des Systems fehlen. */
+const SYSTEM_PROFIL: Record<SystemPosition['kind'], SystemProfil> = { 'bks-pz88': PZ88_PROFIL, 'abus-magtec': MAGTEC_PROFIL };
+
+/**
+ * Formbild je System ohne Produktfoto (A-119): dasselbe Symbolbild wie auf Shop-Kachel und Startseite (K19, K20), mit
+ * der Zeile „Symbolbild“ darunter, wie bei der Position „Gleichschließende Zylinder“ (K07). Das Foto der Bildstelle
+ * geht vor.
+ */
+const SYSTEM_POSITION_BILD: Record<SystemPosition['kind'], string> = {
+  'bks-pz88': SYSTEM_BILD['bks-pz-88'],
+  'abus-magtec': SYSTEM_BILD['abus-magtec'],
+};
+
+/** Systemseite BKS PZ 88 mit beiden Wegen (Einzel- und Sperrschließung) und ihren Ab-Preisen. */
+const BKS_SEITE = '/bks-pz-88';
+
+/**
+ * Weiterer Weg im Warenkorb (A-119, V-02): BKS PZ 88 nur mit freigegebenen Preisen, sonst keiner. Ziel ist die
+ * Systemseite wie bei Shop-Kachel und Startseite: Dort stehen Einzel- und Sperrschließung nebeneinander.
+ */
+export function bksWeg(pz88: Pick<BksPz88Daten, 'preiseBestaetigt'>): { href: string; label: string } | null {
+  return preiseBestaetigt(pz88) ? { href: BKS_SEITE, label: 'BKS PZ 88' } : null;
+}
+
+/**
+ * Weiterer Weg ABUS Magtec.1500 (A-121): wie BKS PZ 88 nur mit freigegebenen Preisen; ohne Daten keiner. Ziel ist die
+ * Systemseite mit Einzelschließung und gleichschließender Gruppe.
+ */
+export function magtecWeg(magtec?: Pick<AbusMagtecDaten, 'preiseBestaetigt'>): { href: string; label: string } | null {
+  return magtec && preiseBestaetigt(magtec) ? { href: MAGTEC_PFAD, label: 'ABUS Magtec.1500' } : null;
+}
+
+/** Aufzählung im Satz: „a, b und c“ bzw. „a, b oder c“. */
+function aufzaehlung(teile: string[], wort: 'und' | 'oder'): string {
+  return teile.length < 2 ? (teile[0] ?? '') : `${teile.slice(0, -1).join(', ')} ${wort} ${teile[teile.length - 1]}`;
+}
+
+/** Position eines Zylindersystems ohne Daten (etwa ohne Preisraster): nicht bestellbar. */
+const SYSTEM_FEHLT = 'Die Angaben zu diesem System sind gerade nicht verfügbar.';
 
 /** Versandarten, die zu allen Produktklassen im Warenkorb passen. */
 function passendeVersandarten(items: CartItem[], shipping: ShippingOption[]): ShippingOption[] {
   if (items.length === 0) return shipping;
   return availableShipping(items, shipping);
+}
+
+/**
+ * Ruhiger Hinweis an einer Position, die inzwischen nicht mehr lieferbar ist (FA-22-10): die Verfügbarkeit
+ * und was zu tun ist. Der Server lehnt die Bestellung ohnehin ab; hier sieht der Kunde es schon vorher.
+ */
+function VerfuegbarkeitZeile({
+  availability,
+  anfrage,
+}: {
+  availability?: Parameters<typeof verfuegbarkeitVon>[0]['availability'];
+  anfrage: { href: string; label: string };
+}) {
+  const verfuegbarkeit = verfuegbarkeitVon({ availability });
+  if (verfuegbarkeit === 'lieferbar') return null;
+  return (
+    <p className="mt-3 flex items-start gap-2 text-small text-foreground-muted" role="note">
+      <GlyphInfo size={16} className="mt-0.5 shrink-0" />
+      <span>
+        <span className="font-semibold text-foreground">{VERFUEGBARKEIT_LABEL[verfuegbarkeit]}.</span>{' '}
+        {verfuegbarkeit === 'auf-anfrage' ? (
+          <>
+            Diese Position können Sie nicht über den Warenkorb bestellen. Bitte entfernen Sie sie.{' '}
+            <Link href={anfrage.href} prefetch={false} className="font-semibold text-accent hover:underline">
+              {anfrage.label}
+            </Link>
+          </>
+        ) : (
+          'Bitte entfernen Sie die Position.'
+        )}
+      </span>
+    </p>
+  );
 }
 
 /** Erklärung der Staffelpreise einer Codelinie — nur aus den Stammdaten. */
@@ -68,7 +169,7 @@ function staffelHinweis(line: CodeLine): string | null {
   return `Einzelpreis ${formatCents(line.priceCents)} je Stück, ${stufen.join(', ')}.`;
 }
 
-export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, werkstatt }: WarenkorbAnsichtProps) {
+export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt, bildstellen }: WarenkorbAnsichtProps) {
   const items = useCartStore((state) => state.items);
   const shippingOptionId = useCartStore((state) => state.shippingOptionId);
   const updateQty = useCartStore((state) => state.updateQty);
@@ -78,6 +179,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
   // Der Warenkorb liegt im Browser. Vor dem Hydrieren wird bewusst nichts
   // angezeigt, damit Server- und Browserausgabe übereinstimmen.
   const geladen = useHydrated();
+  // Weitere Wege mit freigegebenen Preisen (A-119, A-121): BKS PZ 88 und ABUS Magtec.1500.
+  const systemWege = [bksWeg(pz88), magtecWeg(magtec)].filter((weg): weg is { href: string; label: string } => weg !== null);
 
   const positionen = useMemo<Position[]>(
     () =>
@@ -92,12 +195,32 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
         }
         if (item.kind === 'standard') {
           const article = standardArticles.find((eintrag) => eintrag.id === item.productId) ?? null;
-          const qty = Math.min(Math.max(1, item.qty), Math.max(1, article?.maxQty ?? item.qty));
-          const unitPriceCents = article ? unitPriceForCodeLine(article, qty) : item.unitPriceCents;
+          // Mit Varianten rechnen Preis und Höchstmenge der gewählten Variante (B28-SHOP-01).
+          const daten = article ? standardPreisdaten(article, item.variantId) : null;
+          const qty = Math.min(Math.max(1, item.qty), Math.max(1, daten?.maxQty ?? item.qty));
+          const unitPriceCents = daten ? unitPriceForCodeLine(daten, qty) : item.unitPriceCents;
           return {
             art: 'standard',
             item: { ...item, qty, unitPriceCents, shippingClass: article?.shippingClass ?? item.shippingClass },
             article,
+          };
+        }
+        if (item.kind === 'bks-pz88' || item.kind === 'abus-magtec') {
+          // Preis wie beim Absenden aus den Daten des Systems; eine nicht mehr bestellbare Position ist gesperrt,
+          // ebenso eine, deren Preise die Inhaberin noch nicht freigegeben hat (ABUS Magtec).
+          const daten: ZylinderSystemDaten | undefined = item.kind === 'bks-pz88' ? pz88 : magtec;
+          const profil = SYSTEM_PROFIL[item.kind];
+          if (!daten) {
+            return { art: 'system', item, profil, name: profil.position[item.bestellung.weg].label, aufstellung: null, problem: SYSTEM_FEHLT };
+          }
+          const aufstellung = preisAufstellung(daten, item.bestellung);
+          return {
+            art: 'system',
+            item: { ...item, unitPriceCents: aufstellung.summeCents },
+            profil: daten.profil,
+            name: daten.name,
+            aufstellung,
+            problem: preisSperre(daten) ?? bestellungProblem(daten, item.bestellung),
           };
         }
         const breakdown = priceCylinderOrder(item.draft, catalog);
@@ -107,7 +230,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           breakdown,
         };
       }),
-    [items, codeLines, standardArticles, catalog],
+    [items, codeLines, standardArticles, catalog, pz88, magtec],
   );
 
   const versandarten = useMemo(() => passendeVersandarten(items, shipping), [items, shipping]);
@@ -129,8 +252,13 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
   const gewaehlteVersandart = shipping.find((option) => option.id === shippingOptionId) ?? null;
   const nichtVerfuegbar = positionen.some(
     (position) =>
-      (position.art === 'code' && (!position.line || !position.line.active))
-      || (position.art === 'standard' && (!position.article || position.article.example)),
+      (position.art === 'code' && (!position.line || !position.line.active || verfuegbarkeitVon(position.line) !== 'lieferbar'))
+      || (position.art === 'standard'
+        && (!position.article
+          || position.article.example
+          || verfuegbarkeitVon(position.article) !== 'lieferbar'
+          || !standardPositionPruefen(position.article, position.item.variantId).ok))
+      || (position.art === 'system' && position.problem !== null),
   );
 
   if (!geladen) {
@@ -139,7 +267,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
       <Card className="sm24-leerzustand min-h-96 sm:min-h-64 lg:col-span-8" data-leerzustand>
         <CardBody>
           <p className="flex items-center gap-3 text-body text-foreground-muted" role="status">
-            <GlyphLaden size={18} className="animate-spin motion-reduce:animate-none" />
+            <GlyphLaden size={18} className="animate-spin ruhig:animate-none" />
             Warenkorb wird geladen.
           </p>
         </CardBody>
@@ -151,20 +279,27 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
     return (
       <Card className="sm24-leerzustand flex min-h-96 flex-col justify-center sm:min-h-64 lg:col-span-8" data-leerzustand>
         <CardBody className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-gutter">
-          <div aria-hidden="true" className="sm24-ruhig w-40 shrink-0">
-            <SchluesselGrafik params={{ typ: 'zylinder', rohling: true }} title="" />
-          </div>
+          {/* DE-07 „Warenkorb leer“ (Runde 4); ohne Bild im Register steht hier nur der Text */}
+          <KleineZeichnung bildId="DE-07" groesse={160} nurAbSm={false} />
           <div className="min-w-0 flex-1">
             <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
             <p className="mt-2 text-small text-foreground-muted">
-              Sie können Schlüssel über den Schlüsselcode bestellen oder eine Gleichschließung
-              selbst zusammenstellen.
+              Hier sammeln Sie, was Sie direkt bestellen möchten.{' '}
+              {aufzaehlung(['Gleichschließende Zylinder', ...systemWege.map((weg) => weg.label)], 'und')} stellen Sie
+              selbst zusammen. Bei Schlüsseln nach Code sehen Sie auf der Seite, was Sie direkt bestellen und was Sie
+              anfragen können.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/schluessel-nach-code">Schlüssel nach Code</ButtonLink>
               <ButtonLink href="/gleichschliessende-zylinder" variant="outline">
                 Gleichschließende Zylinder
               </ButtonLink>
+              {/* A-119 (V-02), A-121: Wege mit freigegebenen Preisen, nur solange sie freigegeben sind */}
+              {systemWege.map((weg) => (
+                <ButtonLink key={weg.href} href={weg.href} variant="outline" prefetch={false}>
+                  {weg.label}
+                </ButtonLink>
+              ))}
             </div>
           </div>
         </CardBody>
@@ -176,13 +311,18 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
     <div className="grid gap-10 lg:col-span-12 lg:grid-cols-12 lg:items-start lg:gap-gutter">
       <div className="space-y-6 lg:col-span-8">
         <h2 className="text-title-sm font-semibold text-foreground">
-          Positionen <span className="font-mono text-small font-normal tabular-nums text-foreground-muted">({positionen.length})</span>
+          Positionen <span className="text-small font-normal tabular-nums text-foreground-muted">({positionen.length})</span>
         </h2>
 
         {nichtVerfuegbar && (
           <Alert tone="warning" title="Eine Position ist derzeit nicht bestellbar">
-            Bitte entfernen Sie die betroffene Position. Wenn Sie den Artikel trotzdem benötigen,
-            schreiben Sie uns über das Kontaktformular.
+            {/* Kein Verweis auf einen Link an der Position: den gibt es nur bei „auf Anfrage“ (FA-INHALT-03I, L-12, L-18).
+                „Position“ bleibt, weil der Knopf „Position entfernen“ heißt. */}
+            Bitte entfernen Sie die betroffene Position. Brauchen Sie das Produkt trotzdem, schreiben Sie uns über das{' '}
+            <Link href="/service-und-termin/kontakt" prefetch={false} className="font-semibold text-accent hover:underline">
+              Kontaktformular
+            </Link>
+            .
           </Alert>
         )}
 
@@ -190,20 +330,13 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
         <ul className="border-t border-border">
           {positionen.map((position) =>
             position.art === 'code' ? (
-              <li key={position.item.uid} className="border-b border-border py-6">
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <div className="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:gap-x-4">
                   <div className="flex gap-4 sm:contents">
                     {/* Schlüsselprofil des Codes auf Sunken-Fläche; mobil 64 px breit links vom Titel. */}
                     {position.line && (
-                      <div className="sm24-ruhig w-16 shrink-0 self-start overflow-hidden rounded-lg bg-surface-sunken sm:col-span-2 sm:w-auto">
-                        <ImagePlaceholder
-                          slot={{
-                            motif: 'Schlüsselprofil zum Code',
-                            ratio: '1/1',
-                            visual: { generator: 'schluessel', params: { typ: 'zylinder', code: position.item.code } },
-                          }}
-                          frei
-                        />
+                      <div className="sm24-ruhig w-16 shrink-0 self-start overflow-hidden rounded-bild bg-surface sm:col-span-2 sm:w-auto">
+                        <CodeProfilBild code={position.item.code} />
                       </div>
                     )}
 
@@ -212,7 +345,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                         {position.line ? (
                           <Link
                             href={`/schluessel-nach-code/${position.line.slug}`}
-                            className="inline-flex min-h-touch items-center hover:text-primary hover:underline"
+                            className="inline-flex min-h-touch items-center hover:text-accent hover:underline"
                           >
                             {position.line.name}
                           </Link>
@@ -256,12 +389,18 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
 
                       {position.line && !position.line.active && (
                         <p className="mt-3 text-small font-semibold text-danger">
-                          Diese Codelinie ist derzeit nicht bestellbar.
+                          Dieser Schlüssel ist derzeit nicht bestellbar. Bitte entfernen Sie die Position.
                         </p>
+                      )}
+                      {position.line?.active && (
+                        <VerfuegbarkeitZeile
+                          availability={position.line.availability}
+                          anfrage={{ href: codeAnfragePfad({ code: position.item.code, schloss: position.line.name }), label: 'Code anfragen' }}
+                        />
                       )}
                       {!position.line && (
                         <p className="mt-3 text-small font-semibold text-danger">
-                          Diese Codelinie gibt es nicht mehr. Bitte entfernen Sie die Position.
+                          Diesen Schlüssel gibt es nicht mehr im Angebot. Bitte entfernen Sie die Position.
                         </p>
                       )}
                     </div>
@@ -299,7 +438,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                       </div>
                     </div>
 
-                    <div className="text-right font-mono text-small tabular-nums sm:col-span-3 sm:col-start-10">
+                    <div className="text-right text-small tabular-nums sm:col-span-3 sm:col-start-10">
                       <p key={position.item.unitPriceCents * position.item.qty} className="text-title-sm font-semibold text-foreground animate-schleier-ein">
                         {formatCents(position.item.unitPriceCents * position.item.qty)}
                       </p>
@@ -322,30 +461,41 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                   </div>
                 </div>
               </li>
+            ) : position.art === 'system' ? (
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
+                <SystemPositionKarte position={position} bildstellen={bildstellen} onRemove={() => entfernen(position.item.uid)} />
+              </li>
             ) : position.art === 'standard' ? (
-              <li key={position.item.uid} className="border-b border-border py-6">
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <StandardPositionKarte
                   position={position}
-                  onQty={(wert) =>
-                    updateQty(
-                      position.item.uid,
-                      wert,
-                      position.article ? unitPriceForCodeLine(position.article, wert) : undefined,
-                    )
-                  }
+                  onQty={(wert) => {
+                    const daten = position.article ? standardPreisdaten(position.article, position.item.variantId) : null;
+                    updateQty(position.item.uid, wert, daten ? unitPriceForCodeLine(daten, wert) : undefined);
+                  }}
                   onRemove={() => entfernen(position.item.uid)}
                 />
               </li>
             ) : (
-              <li key={position.item.uid} className="border-b border-border py-6">
+              <li id={position.item.uid} key={position.item.uid} className="scroll-mt-28 border-b border-border py-6">
                 <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
                   <div className="hidden sm:col-span-2 sm:block">
-                    <ImagePlaceholder
-                      slot={{
-                        motif: 'Produktfoto: Satz gleichschließender Zylinder mit gemeinsamen Schlüsseln',
-                        ratio: '1/1',
-                      }}
-                      compact
+                    {/* Ohne Echtfoto das Symbolbild K07 mit der Zeile „Symbolbild“: der Warenkorb ist ein Kaufweg (Dokument 10, F-10-2). */}
+                    <Bildrahmen
+                      foto={fotoDerStelle(mitFoto(
+                        {
+                          stelle: 'warenkorb-gleichschliessend',
+                          motif: 'Produktfoto: Satz gleichschließender Zylinder mit gemeinsamen Schlüsseln',
+                          ratio: '1/1',
+                        },
+                        bildstellen,
+                      ))}
+                      bildId="K07"
+                      kaufweg
+                      ratio="1/1"
+                      einpassen="contain"
+                      sizes={VORSCHAU_GROESSE}
+                      className="bg-surface"
                     />
                   </div>
 
@@ -382,8 +532,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                     )}
 
                     <p className="mt-3 text-small text-foreground-muted">
-                      Stückzahl 1 — eine Zusammenstellung. Weitere Zylinder ändern Sie im
-                      Konfigurator.
+                      Stückzahl 1 für die ganze Zusammenstellung. Zylinder ändern oder ergänzen Sie
+                      im Konfigurator.
                     </p>
 
                     <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -398,14 +548,14 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                       </Button>
                       <Link
                         href="/gleichschliessende-zylinder/konfigurator"
-                        className="inline-flex min-h-touch items-center text-small font-semibold text-primary hover:underline"
+                        className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
                       >
                         Zusammenstellung ändern
                       </Link>
                     </div>
                   </div>
 
-                  <div className="font-mono text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
+                  <div className="text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
                     {formatCents(position.item.unitPriceCents)}
                   </div>
                 </div>
@@ -432,8 +582,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           <div className="mt-6 border-t border-border pt-6">
             {versandarten.length === 0 ? (
               <Alert tone="warning" title="Keine passende Versandart">
-                Für diese Kombination aus Artikeln ist keine gemeinsame Versandart hinterlegt.
-                Bitte bestellen Sie die Positionen getrennt oder sprechen Sie uns an.
+                Für diese Artikel gibt es keine gemeinsame Versandart. Bitte bestellen Sie die
+                Positionen getrennt oder sprechen Sie uns an.
               </Alert>
             ) : (
               <div className="space-y-2">
@@ -471,37 +621,43 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           Weiter einkaufen:{' '}
           <Link
             href="/schluessel-nach-code"
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             Schlüssel nach Code
-          </Link>{' '}
-          oder{' '}
+          </Link>
+          {systemWege.length > 0 ? ', ' : ' oder '}
           <Link
             href="/gleichschliessende-zylinder/konfigurator"
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             Zylinder-Konfigurator
           </Link>
+          {systemWege.map((weg, index) => (
+            <Fragment key={weg.href}>
+              {index === systemWege.length - 1 ? ' oder ' : ', '}
+              <Link href={weg.href} prefetch={false} className="font-semibold text-accent hover:underline">
+                {weg.label}
+              </Link>
+            </Fragment>
+          ))}
           .
         </p>
       </div>
 
       {/* Rechts ab lg nur Summe und Kasse */}
       <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-        <Card>
-          <CardHeader>
-            <h2 className="text-title-sm font-semibold text-foreground">Summe</h2>
-          </CardHeader>
-          <CardBody>
-            {/* Schriftfeld: Beträge in Mono, Haarlinien zwischen den Zeilen. Wechselt der Wert, blendet er ein (B-20). */}
-            <dl className="border-y border-border">
+        <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
+          <h2 className="text-title-sm font-semibold text-foreground">Summe</h2>
+          <div className="mt-4">
+            {/* Beträge in Plex mit tabellarischen Ziffern, Trennlinien zwischen den Zeilen. Wechselt der Wert, blendet er ein (B-20). */}
+            <dl className="divide-y divide-border">
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-small text-foreground-muted">Zwischensumme</dt>
-                <dd className="font-mono text-small font-semibold tabular-nums text-foreground">
+                <dd className="text-small font-semibold tabular-nums text-foreground">
                   {formatCents(summen.itemsCents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+              <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-small text-foreground-muted">Versand</dt>
                 <dd
                   key={summen.shippingCents}
@@ -510,25 +666,25 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                   {gewaehlteVersandart && (
                     <span className="block text-foreground-muted">{gewaehlteVersandart.label}</span>
                   )}
-                  <span className="block whitespace-nowrap font-mono font-semibold tabular-nums text-foreground">
+                  <span className="block whitespace-nowrap font-semibold tabular-nums text-foreground">
                     {formatCents(summen.shippingCents)}
                   </span>
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 border-t border-border py-4">
+              <div className="flex items-baseline justify-between gap-4 py-4">
                 <dt className="font-semibold text-foreground">Gesamtbetrag</dt>
                 <dd
                   key={summen.totalCents}
-                  className="animate-schleier-ein font-mono text-title font-semibold tabular-nums text-foreground"
+                  className="animate-schleier-ein text-title font-bold tabular-nums text-foreground"
                 >
                   {formatCents(summen.totalCents)}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 border-t border-border py-3">
+              <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-caption text-foreground-muted">
                   darin enthaltene Umsatzsteuer ({Math.round(summen.vatRate * 100)} %)
                 </dt>
-                <dd className="font-mono text-caption tabular-nums text-foreground-muted">
+                <dd className="text-caption tabular-nums text-foreground-muted">
                   {formatCents(summen.vatCents)}
                 </dd>
               </div>
@@ -560,8 +716,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                 Server berechnet. Maßgeblich sind die dort hinterlegten Preise.
               </span>
             </p>
-          </CardBody>
-        </Card>
+          </div>
+        </div>
       </div>
 
       {/* Mobil eigene Leiste unten: Gesamtbetrag und Kasse. Die globale Aktionsleiste blendet sich dann aus (globals.css). */}
@@ -573,7 +729,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           <p className="text-small text-foreground-muted">
             Gesamtbetrag <span
               key={summen.totalCents}
-              className="animate-schleier-ein font-mono text-body font-semibold tabular-nums text-foreground"
+              className="animate-schleier-ein text-body font-semibold tabular-nums text-foreground"
             >
               {formatCents(summen.totalCents)}
             </span>
@@ -593,6 +749,109 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
   );
 }
 
+/**
+ * Position eines Zylindersystems (Pakete B28-PZ88-01, B28-MAGTEC-01): Einzelschließung oder Gruppen mit allen
+ * Zylindern, Maßen, Herstellertypen und Schlüsseln. Stückzahl 1 für die ganze Zusammenstellung, wie beim
+ * Zylinder-Konfigurator. Bezeichnung und Konfigurator kommen aus dem Profil des Systems.
+ */
+function SystemPositionKarte({
+  position,
+  bildstellen,
+  onRemove,
+}: {
+  position: Extract<Position, { art: 'system' }>;
+  bildstellen?: Bildstellenfotos;
+  onRemove: () => void;
+}) {
+  const { item, profil, name, aufstellung, problem } = position;
+  const weg = profil.position[item.bestellung.weg];
+  const gruppen = item.bestellung.weg === 'sperr' ? item.bestellung.gruppen.length : 0;
+  return (
+    <div className="grid gap-4 sm:grid-cols-12 sm:gap-x-4">
+      <div className="hidden sm:col-span-2 sm:block">
+        {/* Produktfoto der Bildstelle; ohne Foto das Formbild des Systems mit der Zeile „Symbolbild“ (R7, A-119). */}
+        <Bildrahmen
+          foto={fotoDerStelle(mitFoto(
+            {
+              // Dasselbe Produktfoto wie auf der Seite des Systems (Global „Bildstellen“, FA-INHALT-04).
+              stelle: item.kind === 'bks-pz88' ? 'bks-pz-88-produkt' : 'abus-magtec-produkt',
+              motif: `Produktfoto: ${name} Schließzylinder mit Schlüsseln`,
+              ratio: '1/1',
+            },
+            bildstellen,
+          ))}
+          bildId={SYSTEM_POSITION_BILD[item.kind]}
+          kaufweg
+          ratio="1/1"
+          einpassen="contain"
+          sizes={VORSCHAU_GROESSE}
+          className="bg-surface"
+        />
+      </div>
+
+      <div className="min-w-0 sm:col-span-7 sm:col-start-3">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <h3 className="text-title-sm font-semibold text-foreground">{weg.label}</h3>
+          <Badge tone="outline">Zusammenstellung</Badge>
+        </div>
+
+        {aufstellung && (
+          <>
+            <p className="mt-1 text-small text-foreground-muted">
+              {aufstellung.zylinderAnzahl} Zylinder ·{' '}
+              {item.bestellung.weg === 'einzel'
+                ? 'jeder mit eigener Schließung'
+                : gruppen === 1
+                  ? 'eine Schließgruppe'
+                  : `${gruppen} getrennte Schließgruppen`}{' '}
+              · {aufstellung.schluesselGesamt} Schlüssel
+            </p>
+
+            <dl className="mt-3 divide-y divide-border border-y border-border">
+              {aufstellungZeilen(aufstellung).map((zeile, index) => (
+                <div key={`${zeile.label}-${index}`} className="grid gap-0.5 py-2 sm:grid-cols-12 sm:gap-x-gutter">
+                  <dt className="text-small font-semibold text-foreground-muted sm:col-span-4">{zeile.label}</dt>
+                  <dd className="text-small text-foreground sm:col-span-8">{zeile.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
+
+        {problem && (
+          <p className="mt-3 text-small font-semibold text-danger" role="note">
+            Diese Zusammenstellung ist so nicht bestellbar: {problem} Bitte entfernen Sie die Position und stellen Sie
+            sie im Konfigurator neu zusammen.
+          </p>
+        )}
+
+        <p className="mt-3 text-small text-foreground-muted">
+          Stückzahl 1 für die ganze Zusammenstellung. Ändern: Position entfernen und im Konfigurator neu
+          zusammenstellen.
+        </p>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Button variant="ghost" onClick={onRemove} className="px-0">
+            <GlyphPapierkorb size={16} />
+            Position entfernen
+            <span className="sr-only">: {weg.label}</span>
+          </Button>
+          <Link
+            href={weg.konfigurator}
+            className="inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
+          >
+            Zum Konfigurator
+          </Link>
+        </div>
+      </div>
+
+      <div className="text-title-sm font-semibold tabular-nums text-foreground sm:col-span-3 sm:col-start-10 sm:text-right">
+        {formatCents(item.unitPriceCents)}
+      </div>
+    </div>
+  );
+}
+
 /** Position eines Standardartikels aus dem Shop. */
 function StandardPositionKarte({
   position,
@@ -604,12 +863,25 @@ function StandardPositionKarte({
   onRemove: () => void;
 }) {
   const { item, article } = position;
+  // Varianten (B28-SHOP-01): gewählte Variante mit Merkmalen, Bild und Höchstmenge; der Server prüft sie erneut.
+  const variante = article ? varianteNachId(article, item.variantId) : undefined;
+  const pruefung = article ? standardPositionPruefen(article, item.variantId) : null;
+  const daten = article ? standardPreisdaten(article, item.variantId) : null;
+  const bild = variante?.bild ? { motif: variante.bild.alt || article!.name, ratio: '1/1' as const, bild: variante.bild } : article?.image;
+  const merkmale = article && variante ? varianteMerkmalText(article.merkmale, variante) : '';
+  // Gespeichertes Produktfoto der Position (A-110, Plan E1-08): gleich groß wie in der Schublade. Ein eigenes
+  // Foto der gewählten Ausführung bleibt bei seinem großen Rahmen.
+  const eigenesBild = eigeneBildUrl(item.bildUrl);
   return (
     <div className="flex flex-col gap-4 sm:grid sm:grid-cols-12 sm:gap-x-4">
       <div className="flex gap-4 sm:contents">
-        {article && (
+        {eigenesBild && !variante?.bild ? (
+          <div className="shrink-0 self-start sm:col-span-2">
+            <PositionsBild item={item} />
+          </div>
+        ) : bild && (
           <div className="hidden sm:col-span-2 sm:block">
-            <ImagePlaceholder slot={article.image} compact />
+            <Bildrahmen foto={bild ? fotoDerStelle(bild) : undefined} ratio="1/1" einpassen="contain" sizes={VORSCHAU_GROESSE} className="bg-surface" />
           </div>
         )}
 
@@ -619,7 +891,7 @@ function StandardPositionKarte({
               {article ? (
                 <Link
                   href={`/artikel/${article.slug}`}
-                  className="inline-flex min-h-touch items-center hover:text-primary hover:underline"
+                  className="inline-flex min-h-touch items-center hover:text-accent hover:underline"
                 >
                   {article.name}
                 </Link>
@@ -635,10 +907,29 @@ function StandardPositionKarte({
               Diesen Artikel gibt es nicht mehr. Bitte entfernen Sie die Position.
             </p>
           )}
+          {merkmale && <p className="mt-1 text-small text-foreground-muted">{merkmale}</p>}
+          {variante?.artikelnummer && (
+            <p className="mt-1 font-mono text-caption tabular-nums text-foreground-muted">Artikelnummer {variante.artikelnummer}</p>
+          )}
           {article?.example && (
             <p className="mt-3 text-small font-semibold text-danger">
               Beispielartikel können nicht bestellt werden. Bitte entfernen Sie die Position.
             </p>
+          )}
+          {article && !article.example && verfuegbarkeitVon(article) !== 'lieferbar' && (
+            <VerfuegbarkeitZeile
+              availability={article.availability}
+              anfrage={{ href: artikelAnfragePfad(article.name), label: 'Artikel anfragen' }}
+            />
+          )}
+          {article && !article.example && verfuegbarkeitVon(article) === 'lieferbar' && variante && (
+            <VerfuegbarkeitZeile
+              availability={variante.availability}
+              anfrage={{ href: artikelAnfragePfad(varianteBezeichnung(article.name, variante)), label: 'Diese Ausführung anfragen' }}
+            />
+          )}
+          {article && !article.example && verfuegbarkeitVon(article) === 'lieferbar' && !variante && pruefung && !pruefung.ok && (
+            <p className="mt-3 text-small font-semibold text-danger">{pruefung.fehler}</p>
           )}
         </div>
       </div>
@@ -651,13 +942,13 @@ function StandardPositionKarte({
               value={item.qty}
               onChange={onQty}
               min={1}
-              max={article?.maxQty ?? item.qty}
-              label={`Stückzahl ${article?.name ?? item.label}`}
+              max={daten?.maxQty ?? item.qty}
+              label={`Stückzahl ${article ? (variante ? varianteBezeichnung(article.name, variante) : article.name) : item.label}`}
             />
           </div>
         </div>
 
-        <div className="text-right font-mono text-small tabular-nums sm:col-span-3 sm:col-start-10">
+        <div className="text-right text-small tabular-nums sm:col-span-3 sm:col-start-10">
           <p key={item.unitPriceCents * item.qty} className="animate-schleier-ein text-title-sm font-semibold text-foreground">
             {formatCents(item.unitPriceCents * item.qty)}
           </p>

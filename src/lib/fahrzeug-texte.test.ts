@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import servicesJson from '../../content/car-key-services.json';
@@ -7,9 +10,13 @@ import vehiclesJson from '../../content/vehicles.json';
 import type { CarKeyService, PricingRule, Settings, VehicleMake } from '@/lib/types';
 import { quoteCarKeyService } from '@/lib/pricing';
 
+import { titelPasst } from '@/lib/titelbreite';
+
 import {
   BESCHREIBUNG_MAX,
+  BESCHREIBUNG_MIN,
   TITEL_MAX,
+  eckdaten,
   leistungsPreise,
   markenTexte,
   modellIndexierbar,
@@ -22,7 +29,7 @@ const SERVICES = servicesJson as CarKeyService[];
 const RULES = rulesJson as PricingRule[];
 const BOOKING = (settingsJson as unknown as Settings).booking;
 const kontext = { services: SERVICES, rules: RULES, booking: BOOKING };
-const WERKSTATT = { street: 'Langgasse 70', postalCode: '35576', city: 'Wetzlar' };
+const WERKSTATT = { street: 'Werkstattweg 7', postalCode: '35576', city: 'Wetzlar' };
 
 const marke = (slug: string) => MARKEN.find((m) => m.slug === slug)!;
 const modell = (makeSlug: string, modelSlug: string) => marke(makeSlug).models.find((m) => m.slug === modelSlug)!;
@@ -72,6 +79,31 @@ describe('leistungsPreise', () => {
   });
 });
 
+describe('Anzahlung auf Marken- und Modellseiten (B28-AUTO-01B)', () => {
+  const seite = (datei: string) => readFileSync(path.join(process.cwd(), 'src', 'app', '(site)', 'autoschluessel', 'marken', datei), 'utf8');
+
+  it('nennt in den Eckdaten keine Anzahlung aus den Preisregeln, obwohl diese eigene Werte tragen', () => {
+    for (const [makeSlug, modelSlug, regelwert] of [['volkswagen', 'passat', 7_900], ['mercedes-benz', 'c-klasse', 8_000]] as const) {
+      const preise = leistungsPreise(marke(makeSlug), modell(makeSlug, modelSlug), kontext);
+      // Die Werte der Preisregeln bleiben unverändert (G9) …
+      expect(preise.flatMap((p) => p.mitSchluessel).some((z) => z.quote.depositCents === regelwert), `${makeSlug}/${modelSlug}`).toBe(true);
+      // … die Buchung nimmt aber die Anzahlung aus der Freigabe; die Seiten nennen deshalb keine aus den Regeln.
+      expect(eckdaten(preise)).not.toHaveProperty('anzahlung');
+    }
+  });
+
+  it('zeigt auf Modell- und Markenseite nur die Anzahlung der späteren Buchung laut Freigabe', () => {
+    const modellseite = seite('[make]/[model]/page.tsx');
+    expect(modellseite).not.toMatch(/quote\.depositCents/);
+    expect(modellseite).toContain('anzahlungBeiBuchungText(anzahlungCents)');
+    expect(modellseite).toContain('anzahlungCents: settings.booking.depositCents');
+    const markenseite = seite('[make]/page.tsx');
+    expect(markenseite).not.toMatch(/alle\.anzahlung/);
+    expect(markenseite).toContain('{ label: ANZAHLUNG_BEI_BUCHUNG, wert: deposit }');
+    expect(markenseite).toContain('const deposit = formatCents(settings.booking.depositCents);');
+  });
+});
+
 describe('modellTexte', () => {
   it('setzt für zwei Modelle unterschiedliche Texte aus den Fahrzeugdaten zusammen', () => {
     const golf = modellTexte(marke('volkswagen'), modell('volkswagen', 'golf'), leistungsPreise(marke('volkswagen'), modell('volkswagen', 'golf'), kontext), WERKSTATT);
@@ -82,7 +114,9 @@ describe('modellTexte', () => {
     expect(golf.metaTitel.length).toBeLessThanOrEqual(TITEL_MAX);
     expect(golf.metaBeschreibung.length).toBeLessThanOrEqual(BESCHREIBUNG_MAX);
     expect(golf.metaBeschreibung).toContain('Termin in Wetzlar');
-    expect(golf.metaBeschreibung).toContain('249,00');
+    // Preis oder Prüfung als Satz, ohne Betrag und ohne Frist (FA-SEO-01B); die Beträge stehen auf der Seite.
+    expect(golf.metaBeschreibung).toContain('Preis je Leistung');
+    expect(golf.metaBeschreibung).not.toMatch(/€|\d+,\d\d|Vorlauf|Tage/);
     expect(golf.mitbringen.map((p) => p.titel)).toContain('Fahrzeugschein und Ausweisdokument');
   });
 
@@ -93,6 +127,8 @@ describe('modellTexte', () => {
     expect(alle).toHaveLength(49);
     for (const t of alle) {
       expect(t.metaTitel.length, t.metaTitel).toBeLessThanOrEqual(TITEL_MAX);
+      expect(titelPasst(t.metaTitel), t.metaTitel).toBe(true);
+      expect(t.metaBeschreibung.length, t.metaBeschreibung).toBeGreaterThanOrEqual(BESCHREIBUNG_MIN);
       expect(t.metaBeschreibung.length, t.metaBeschreibung).toBeLessThanOrEqual(BESCHREIBUNG_MAX);
     }
     expect(new Set(alle.map((t) => t.metaTitel)).size).toBe(49);

@@ -1,17 +1,17 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import type {
   CylinderCatalog,
-  CylinderComponentChoice,
   CylinderFormOption,
   CylinderLineItem,
   CylinderManufacturer,
-  CylinderOrderDraft,
   InfoHint,
+  MediaImage,
   SummarySection,
 } from '@/lib/types';
 import {
@@ -19,8 +19,19 @@ import {
   aktiveHersteller,
   herstellerFuehrtBauform,
   measureOptions,
-  wirksameZusatzIds,
 } from '@/lib/cylinder-rules';
+import {
+  HERSTELLER_ANGABE_SATZ,
+  KEINE_HERSTELLER_VORGABE,
+  dekodiere,
+  herstellerModus,
+  kodiere,
+  passtInLink,
+  preisSperreText,
+  unbestaetigteInPosition,
+  unbestaetigtePreise,
+  type HerstellerSystem,
+} from '@/lib/konfigurator';
 import { priceCylinderOrder } from '@/lib/pricing';
 import { formatCents, formatMillimeter } from '@/lib/format';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
@@ -28,13 +39,17 @@ import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import { useCartStore } from '@/lib/store/cart';
 import { FlowShell } from '@/components/flow/flow-shell';
 import { Field } from '@/components/forms/field';
+import { HilfeBlock } from '@/components/forms/hilfe';
+import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { QuantityInput, Select } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody, CardHeader } from '@/components/ui/card';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+/* KompaktBild statt ImagePlaceholder compact: gleiche Ausgabe (Foto oder Fach-Icon), aber ohne das Register
+   aller Zeichnungs-Generatoren im Bündel des Konfigurators (FA-SEO-03B). */
+import { KompaktBild } from '@/components/ui/bild-flaeche';
 import { InfoTip } from '@/components/ui/info-tip';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphLineal } from '@/components/visual/glyphen/lineal';
@@ -43,11 +58,35 @@ import { GlyphPlus } from '@/components/visual/glyphen/plus';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
 import { ZylinderMassLive } from '@/components/visual/interaktiv/zylinder-mass-live';
 
+import {
+  ANDERE_BAUFORM_ANFRAGE,
+  SET_UEBLICH,
+  abschlussAktion,
+  abschlussKnopf,
+  anfrageZiel,
+  ausLink,
+  gewaehltesSystem,
+  istStartzustand,
+  masseRueckfragen,
+  planZuPositionen,
+  positionenZuPlan,
+  zuEntwurf,
+  zusammenfassungBereit,
+  type Zusammenstellung,
+} from './kern';
+import { AnfrageWeg, HerstellerAngabeWahl } from './teile';
+
 const FLOW_ID = 'zylinder-konfigurator';
+
+/** Ohne Systeme aus der Stammliste: dieselbe leere Liste bei jedem Rendern. */
+const KEINE_SYSTEME: HerstellerSystem[] = [];
+
+/** Anzeige statt eines Betrags bei gesetztem Haken „Preis nicht bestätigt“ (FA-SHOP-04, R9). */
+const PREIS_AUF_ANFRAGE = 'Preis auf Anfrage';
 
 const STEPS: FlowStep[] = [
   {
-    // Erscheint nur, wenn im Katalog mindestens ein Hersteller angeboten wird.
+    // Erscheint, wenn der Katalog Hersteller anbietet oder die Stammliste Systeme für Sperrschließungen führt.
     id: 'hersteller',
     short: 'Hersteller',
     title: 'Hersteller wählen',
@@ -88,16 +127,9 @@ const STEPS: FlowStep[] = [
 /**
  * Zwischenstand im Browser. `expandable` bleibt offen, bis gewählt wurde. Die Option
  * „Erweiterbar reservieren“ steht nie in `extraIds`: Sie folgt allein `expandable`.
+ * `manufacturerId` gilt für Hersteller des Katalogs, `herstellerAngabe` für Systeme der Stammliste.
  */
-interface ConfigState {
-  items: CylinderLineItem[];
-  keyCount: number;
-  extraIds: string[];
-  expandable: boolean | null;
-  /** Kennung des Herstellers; leer, solange keiner gewählt ist oder keiner angeboten wird. */
-  manufacturerId: string;
-  components: CylinderComponentChoice[];
-}
+type ConfigState = Zusammenstellung;
 
 const EXPANDABLE_HINTS: Record<'ja' | 'nein', InfoHint> = {
   ja: {
@@ -157,6 +189,22 @@ function herstellerAusState(catalog: CylinderCatalog, manufacturerId: string): C
   return manufacturerId ? aktiveHersteller(catalog).find((h) => h.id === manufacturerId) : undefined;
 }
 
+/* Adresse als äußerer Zustand wie im Schließplan-Planer (E5-OPUS-02): auf dem Server leer, im
+   Browser die Suche; nach dem Bereinigen meldet ein eigenes Ereignis die neue Adresse. */
+const ADRESSE_EREIGNIS = 'sm24-adresse';
+function abonniereAdresse(melden: () => void) {
+  window.addEventListener('popstate', melden);
+  window.addEventListener(ADRESSE_EREIGNIS, melden);
+  return () => {
+    window.removeEventListener('popstate', melden);
+    window.removeEventListener(ADRESSE_EREIGNIS, melden);
+  };
+}
+function adresseBereinigen() {
+  window.history.replaceState(null, '', window.location.pathname);
+  window.dispatchEvent(new Event(ADRESSE_EREIGNIS));
+}
+
 /** Fortlaufende, vorhersagbare Kennung — gleich auf Server und im Browser. */
 function nextUid(items: CylinderLineItem[]): string {
   let index = 1;
@@ -203,29 +251,6 @@ function cylinderCount(items: CylinderLineItem[]): number {
   return items.reduce((sum, item) => sum + item.qty, 0);
 }
 
-/**
- * Bestellentwurf aus dem Zwischenstand. Hersteller und Komponenten kommen nur hinein, wenn der
- * Katalog Hersteller anbietet — sonst bleibt der Entwurf genau wie ohne Herstellerauswahl.
- */
-function toDraft(state: ConfigState, catalog: CylinderCatalog): CylinderOrderDraft {
-  const expandable = state.expandable === true;
-  const draft: CylinderOrderDraft = {
-    items: state.items,
-    keyCount: state.keyCount,
-    extraIds: wirksameZusatzIds({ extraIds: state.extraIds, expandable }, catalog),
-    expandable,
-  };
-  if (aktiveHersteller(catalog).length > 0 && state.manufacturerId) {
-    draft.manufacturerId = state.manufacturerId;
-    const hersteller = herstellerAusState(catalog, state.manufacturerId);
-    const components = state.components.filter(
-      (wahl) => wahl.qty >= 1 && hersteller?.components.some((k) => k.name === wahl.name),
-    );
-    if (components.length > 0) draft.components = components;
-  }
-  return draft;
-}
-
 /** Preis einer einzelnen Position — dieselbe Rechnung wie für die Bestellung. */
 function positionTotalCents(catalog: CylinderCatalog, item: CylinderLineItem, manufacturerId: string): number {
   return priceCylinderOrder(
@@ -242,13 +267,29 @@ function positionTotalCents(catalog: CylinderCatalog, item: CylinderLineItem, ma
 
 /* ---------- Konfigurator -------------------------------------------------- */
 
-export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
+export function Konfigurator({
+  catalog,
+  formBilder,
+  hilfe,
+  systeme = KEINE_SYSTEME,
+  tutorialHinweise,
+}: {
+  catalog: CylinderCatalog;
+  /** Formbild je Bauform (`forms[].id`), vom Server aus dem Register gelöst (`form-bilder.ts`, A-099). */
+  formBilder?: Readonly<Partial<Record<string, MediaImage>>>;
+  hilfe?: HilfeKontakt;
+  /** Systeme der Stammliste für Sperrschließungen (FA-SHOP-04B); wählbar, solange der Katalog keine Hersteller anbietet. */
+  systeme?: HerstellerSystem[];
+  /** Fertig gerenderte Tutorial-Hinweise der Seite beim Hilfeblock der Maße (FA-INHALT-01B, A-071). */
+  tutorialHinweise?: { messen?: ReactNode; funktion?: ReactNode };
+}) {
   const router = useRouter();
   const addCylinderOrder = useCartStore((state) => state.addCylinderOrder);
   const [submitting, setSubmitting] = useState(false);
 
   const extras = useMemo(() => catalog.extras.filter((extra) => extra.active), [catalog]);
   const herstellerListe = useMemo(() => aktiveHersteller(catalog), [catalog]);
+  const modus = herstellerModus(catalog, systeme);
   const erweiterbarOption = extras.find((extra) => extra.id === ERWEITERBAR_OPTION_ID);
 
   const initial = useMemo<ConfigState>(() => {
@@ -260,48 +301,107 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
       expandable: null,
       manufacturerId: '',
       components: [],
+      herstellerAngabe: '',
     };
   }, [catalog]);
+
+  /** Angaben der Schritte, ohne die Preisprüfung; gemeinsam für Schrittprüfung und Sperrhinweis. */
+  function angabenPruefen(data: ConfigState) {
+    const hersteller = herstellerAusState(catalog, data.manufacturerId);
+    const count = cylinderCount(data.items);
+    return {
+      herstellerOk:
+        modus === 'katalog'
+          ? hersteller !== undefined
+          : modus === 'angabe'
+            ? data.herstellerAngabe === KEINE_HERSTELLER_VORGABE || gewaehltesSystem(data, systeme) !== undefined
+            : true,
+      cylindersOk:
+        data.items.length > 0
+        && count >= 1
+        && count <= catalog.maxCylinders
+        && data.items.every((item) => isItemValid(catalog, item, hersteller)),
+      keysOk: data.keyCount >= 1 && data.keyCount <= catalog.maxKeys,
+      erweiterungOk: data.expandable !== null,
+    };
+  }
 
   const flow = useFlow<ConfigState>({
     id: FLOW_ID,
     steps: STEPS,
     initial,
     version: 1,
-    // Den Herstellerschritt gibt es nur, wenn der Katalog Hersteller anbietet.
-    isStepRelevant: (_data, stepId) => stepId !== 'hersteller' || herstellerListe.length > 0,
+    // Den Herstellerschritt gibt es, wenn der Katalog Hersteller anbietet oder die Stammliste Systeme führt.
+    isStepRelevant: (_data, stepId) => stepId !== 'hersteller' || modus !== 'keine',
     validate: (data, stepId) => {
-      const hersteller = herstellerAusState(catalog, data.manufacturerId);
-      const herstellerOk = herstellerListe.length === 0 || hersteller !== undefined;
-      const count = cylinderCount(data.items);
-      const cylindersOk =
-        data.items.length > 0
-        && count >= 1
-        && count <= catalog.maxCylinders
-        && data.items.every((item) => isItemValid(catalog, item, hersteller));
-      const keysOk = data.keyCount >= 1 && data.keyCount <= catalog.maxKeys;
+      const { herstellerOk, cylindersOk, keysOk, erweiterungOk } = angabenPruefen(data);
 
       if (stepId === 'hersteller') return herstellerOk;
       if (stepId === 'zylinder') return cylindersOk;
       if (stepId === 'schluessel') return keysOk;
-      if (stepId === 'erweiterung') return data.expandable !== null;
+      if (stepId === 'erweiterung') return erweiterungOk;
       if (stepId === 'zusammenfassung') {
-        return herstellerOk && cylindersOk && keysOk && data.expandable !== null;
+        // Unbestätigte Preise (FA-SHOP-04B): Der Knopf führt dann in die Anfrage statt in den Warenkorb.
+        return zusammenfassungBereit({ herstellerOk, cylindersOk, keysOk, erweiterungOk });
       }
       return true;
     },
   });
 
   const { data } = flow;
+
+  // Zusammenstellung als Link (KE5) in derselben Form wie im Schließplan-Planer (E5-OPUS-02): Ein
+  // unveränderter Start wird sofort ersetzt, eine eigene Zusammenstellung erst nach Rückfrage.
+  const adresse = useSyncExternalStore(abonniereAdresse, () => window.location.search, () => '');
+  const linkRoh = useMemo(() => new URLSearchParams(adresse).get('plan'), [adresse]);
+  const linkInhalt = useMemo(() => {
+    const plan = linkRoh ? dekodiere(linkRoh) : null;
+    return plan ? planZuPositionen(plan, catalog) : null;
+  }, [linkRoh, catalog]);
+  const linkFehler = Boolean(linkRoh) && !linkInhalt;
+  useEffect(() => {
+    if (linkInhalt && !linkInhalt.schutzTeilweise && istStartzustand(flow.data, initial)) {
+      flow.update(ausLink(linkInhalt, initial));
+      adresseBereinigen();
+    }
+  }, [linkInhalt, flow, initial]);
+  const [linkStatus, setLinkStatus] = useState<{ url: string; kopiert: boolean } | { zuGross: true } | null>(null);
+  const rueckfragen = useMemo(() => masseRueckfragen(data.items, catalog), [data.items, catalog]);
+
+  async function linkKopieren() {
+    const plan = positionenZuPlan(data.items, data.keyCount, { extraIds: data.extraIds, expandable: data.expandable });
+    if (!passtInLink(plan)) {
+      setLinkStatus({ zuGross: true });
+      return;
+    }
+    const url = `${window.location.origin}${window.location.pathname}?plan=${kodiere(plan)}`;
+    let kopiert = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      kopiert = true;
+    } catch {
+      kopiert = false;
+    }
+    setLinkStatus({ url, kopiert });
+  }
   const hersteller = useMemo(() => herstellerAusState(catalog, data.manufacturerId), [catalog, data.manufacturerId]);
-  const draft = useMemo(() => toDraft(data, catalog), [data, catalog]);
+  const system = modus === 'angabe' ? gewaehltesSystem(data, systeme) : undefined;
+  const draft = useMemo(() => zuEntwurf(data, catalog, systeme), [data, catalog, systeme]);
   const breakdown = useMemo(() => priceCylinderOrder(draft, catalog), [draft, catalog]);
+  // Sperre für unbestätigte Preise (FA-SHOP-04): Solche Einträge zeigen keinen Betrag und gehen nicht in den Warenkorb.
+  const unbestaetigt = useMemo(() => unbestaetigtePreise(draft, catalog), [draft, catalog]);
+  const preisOffen = unbestaetigt.length > 0;
+  const summeText = preisOffen ? 'auf Anfrage' : formatCents(breakdown.totalCents);
+  // Weg in die Anfrage: mit Link in den Schließplan-Planer (Zylinder, Optionen, Hersteller), sonst die allgemeine Anfrage.
+  const herstellerName = hersteller?.name ?? system?.name;
+  const anfrage = useMemo(() => anfrageZiel(data, herstellerName), [data, herstellerName]);
+  const knopf = abschlussKnopf(preisOffen);
   const count = cylinderCount(data.items);
   const canAddPosition = count < catalog.maxCylinders && data.items.length < catalog.maxCylinders;
   const extraKeys = Math.max(0, data.keyCount - catalog.includedKeys);
 
   const blockedHints: Record<string, string> = {
-    hersteller: 'Bitte wählen Sie einen Hersteller.',
+    hersteller: modus === 'angabe' ? 'Bitte wählen Sie einen Hersteller oder „Keine Vorgabe“.' : 'Bitte wählen Sie einen Hersteller.',
     zylinder:
       data.items.length === 0
         ? 'Bitte legen Sie mindestens eine Position an.'
@@ -321,14 +421,18 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
   }
 
   /** Bauform, Maße und Funktion einer Position auf eine neue Bauform umstellen. */
+  /** Neue Bauform: wählbare Maße und eine passende Funktion bleiben stehen (E5-PROBENUTZER-01), sonst Vorbelegung. */
   function mitBauform(item: CylinderLineItem, form: CylinderFormOption): CylinderLineItem {
     const measures = defaultMeasures(form);
+    const werte = measureOptions(form);
+    const behalten = (wert: number | undefined, sonst: number | undefined) => (wert !== undefined && werte.includes(wert) ? wert : sonst);
+    const funktionen = availableFunctions(catalog, form.id);
     return {
       ...item,
       form: form.id,
-      measureAMm: measures.measureAMm,
-      measureBMm: form.measures === 'beide' ? measures.measureBMm : undefined,
-      functionId: availableFunctions(catalog, form.id)[0]?.id,
+      measureAMm: behalten(item.measureAMm, measures.measureAMm) ?? measures.measureAMm,
+      measureBMm: form.measures === 'beide' ? behalten(item.measureBMm, measures.measureBMm) : undefined,
+      functionId: funktionen.some((fn) => fn.id === item.functionId) ? item.functionId : funktionen[0]?.id,
     };
   }
 
@@ -386,6 +490,12 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
 
   function handleSubmit() {
     if (!flow.canContinue || submitting) return;
+    // Unbestätigter Preis: kein Warenkorb, sondern die Anfrage mit der ganzen Zusammenstellung.
+    const aktion = abschlussAktion(preisOffen, anfrage.href);
+    if (aktion.art === 'anfrage') {
+      router.push(aktion.href);
+      return;
+    }
     setSubmitting(true);
     addCylinderOrder(draft, breakdown.totalCents);
     clearFlow(FLOW_ID);
@@ -394,7 +504,19 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
 
   const summary = useMemo<SummarySection[]>(() => {
     const selectedExtras = extras.filter((extra) => draft.extraIds.includes(extra.id));
-    const herstellerAbschnitt: SummarySection[] = hersteller
+    // Ist ein Preis nicht bestätigt, nennt die Zusammenfassung Mengen, aber keine Beträge (R9).
+    const betrag = (text: string) => (preisOffen ? 'mit dem Angebot' : text);
+    const herstellerAbschnitt: SummarySection[] = modus === 'angabe'
+      ? [
+          {
+            title: 'Hersteller',
+            rows: [
+              { label: 'Hersteller', value: system?.name ?? 'keine Vorgabe' },
+              { label: 'Hinweis', value: HERSTELLER_ANGABE_SATZ },
+            ],
+          },
+        ]
+      : hersteller
       ? [
           {
             title: 'Hersteller',
@@ -404,12 +526,12 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                 label: 'Aufpreis je Zylinder',
                 value:
                   hersteller.surchargeCentsPerCylinder > 0
-                    ? `${formatCents(hersteller.surchargeCentsPerCylinder)} (im Zylinderpreis enthalten)`
+                    ? betrag(`${formatCents(hersteller.surchargeCentsPerCylinder)} (im Zylinderpreis enthalten)`)
                     : 'keiner',
               },
               ...breakdown.componentLines.map((line) => ({
                 label: line.label,
-                value: `${line.qty} × ${formatCents(line.unitCents)} = ${formatCents(line.totalCents)}`,
+                value: preisOffen ? `${line.qty} Stück` : `${line.qty} × ${formatCents(line.unitCents)} = ${formatCents(line.totalCents)}`,
               })),
             ],
           },
@@ -422,7 +544,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
         title: 'Zylinder',
         rows: breakdown.lines.map((line) => ({
           label: line.label,
-          value: `${line.qty} × ${formatCents(line.unitCents)} = ${formatCents(line.totalCents)}`,
+          value: preisOffen ? `${line.qty} Stück` : `${line.qty} × ${formatCents(line.unitCents)} = ${formatCents(line.totalCents)}`,
         })),
       },
       {
@@ -434,7 +556,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
             label: 'Zusätzlich berechnet',
             value:
               extraKeys > 0
-                ? `${extraKeys} × ${formatCents(catalog.keyPriceCents)} = ${formatCents(breakdown.keysCents)}`
+                ? (preisOffen ? `${extraKeys} Stück` : `${extraKeys} × ${formatCents(catalog.keyPriceCents)} = ${formatCents(breakdown.keysCents)}`)
                 : 'keine',
           },
         ],
@@ -445,9 +567,9 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
           selectedExtras.length > 0
             ? selectedExtras.map((extra) => ({
                 label: extra.label,
-                value: `${formatCents(extra.priceCents)} ${
+                value: betrag(`${formatCents(extra.priceCents)} ${
                   extra.unit === 'stueck' ? `je Zylinder · ${breakdown.cylinderCount} Zylinder` : 'einmalig'
-                }`,
+                }`),
               }))
             : [{ label: 'Gewählte Optionen', value: 'keine' }],
       },
@@ -462,7 +584,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
       },
       {
         title: 'Preis',
-        rows: [
+        rows: preisOffen ? [{ label: 'Gesamt', value: 'auf Anfrage, Sie bekommen ein Angebot' }] : [
           { label: 'Zylinder', value: formatCents(breakdown.cylindersCents) },
           { label: 'Zusätzliche Schlüssel', value: formatCents(breakdown.keysCents) },
           { label: 'Optionen', value: formatCents(breakdown.extrasCents) },
@@ -473,7 +595,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
         ],
       },
     ];
-  }, [breakdown, catalog, data.expandable, data.keyCount, draft.extraIds, extraKeys, extras, hersteller]);
+  }, [breakdown, catalog, data.expandable, data.keyCount, draft.extraIds, extraKeys, extras, hersteller, modus, preisOffen, system]);
 
   // Ohne gepflegte Bauformen ist keine Zusammenstellung möglich.
   if (catalog.forms.filter((form) => form.active).length === 0) {
@@ -489,61 +611,169 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
     <FlowShell
       flow={flow}
       title="Gleichschließende Zylinder"
-      submitLabel="In den Warenkorb"
+      submitLabel={knopf.label}
       onSubmit={handleSubmit}
       submitting={submitting}
       blockedHint={blockedHints[flow.step?.id ?? '']}
-      summe={{ label: 'Summe', wert: formatCents(breakdown.totalCents) }}
+      summe={{ label: 'Summe', wert: summeText }}
+      raster="seite"
+      seite={
+        <div className="space-y-4">
+          {/* Laienerklärung mit Beispiel (G-09) und der Weg zur Schließanlage */}
+          <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
+            <p className="text-small font-semibold text-foreground">Sperrschließung: ein Schlüssel für alle Türen</p>
+            <p className="mt-1 text-small leading-relaxed text-foreground-muted">
+              Bei einer Schließanlage ist das anders. Dort öffnet der Schlüssel des Kindes etwa nur sein Zimmer und
+              die Haustür, der Schlüssel der Eltern alle Türen.
+            </p>
+            {/* Privat oder Unternehmen (G-30) */}
+            <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+              Für ein Haus oder ein kleines Team genügt meist die Sperrschließung. Für Firmen mit mehreren Bereichen
+              empfehlen wir eine Schließanlage.
+            </p>
+            <Link
+              href="/service-und-termin/kontakt"
+              className="mt-1 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
+            >
+              Unsicher? Wir beraten Sie
+            </Link>
+            <Link
+              href="/schliessanlagen/konfigurator/schliessplan"
+              className="mt-2 inline-flex min-h-touch items-center text-small font-semibold text-accent hover:underline"
+            >
+              Schließanlage im Schließplan-Planer
+            </Link>
+          </div>
+          <Button variant="outline" size="md" onClick={linkKopieren}>
+            Zusammenstellung als Link speichern
+          </Button>
+          <div role="status" className="text-small text-foreground-muted">
+            {linkStatus && 'zuGross' in linkStatus && (
+              <p>Die Zusammenstellung ist zu groß für einen Link. Sie bleibt in diesem Browser gespeichert.</p>
+            )}
+            {linkStatus && 'url' in linkStatus && (
+              <>
+                <p>
+                  {linkStatus.kopiert ? 'Link kopiert.' : 'Kopieren Sie diesen Link.'} Er enthält Bauformen, Maße und
+                  die Schlüsselzahl, keine Kontaktdaten; Zusatzoptionen wählen Sie danach neu.
+                </p>
+                {!linkStatus.kopiert && (
+                  <input
+                    readOnly
+                    value={linkStatus.url}
+                    aria-label="Link zur Zusammenstellung"
+                    onFocus={(e) => e.currentTarget.select()}
+                    className="mt-2 w-full rounded-feld border border-input bg-surface px-3 py-2 font-mono text-caption text-foreground"
+                  />
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      }
     >
       <div className="space-y-6">
-        {/* Laufende Summe — in jedem Schritt sichtbar, als Schriftfeld in Mono */}
+        {linkFehler && (
+          <Alert tone="warning" title="Der Link ließ sich nicht öffnen">
+            Er enthält keine Sperrschließung, die sich hier bestellen lässt, oder ist unvollständig. Einen Plan
+            mit unterschiedlichen Schlüsseln öffnen Sie im{' '}
+            <Link href="/schliessanlagen/konfigurator/schliessplan" className="font-semibold text-accent hover:underline">
+              Schließplan-Planer
+            </Link>
+            .
+          </Alert>
+        )}
+        {linkInhalt && (linkInhalt.schutzTeilweise || !istStartzustand(data, initial)) && (
+          <Alert tone="info" title="Zusammenstellung aus dem Link übernehmen?">
+            <p>
+              Der Link enthält {linkInhalt.items.reduce((n, item) => n + item.qty, 0)} Zylinder und {linkInhalt.keyCount}{' '}
+              Schlüssel{linkInhalt.extraIds.length ? ', mit Ziehschutz' : ''}
+              {linkInhalt.expandable ? ', später erweiterbar' : ''}. Ihre bisherige Zusammenstellung würde ersetzt, auch
+              Optionen und Hersteller.
+            </p>
+            {linkInhalt.schutzTeilweise && (
+              <p className="mt-2">
+                Ziehschutz nur an einigen Türen lässt sich hier nicht bestellen; dafür gibt es im Schließplan-Planer ein
+                Angebot. Übernommen werden die Zylinder ohne Ziehschutz.
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                size="md"
+                onClick={() => {
+                  flow.update(ausLink(linkInhalt, initial));
+                  adresseBereinigen();
+                }}
+              >
+                Übernehmen
+              </Button>
+              <Button size="md" variant="outline" onClick={adresseBereinigen}>
+                Meine behalten
+              </Button>
+            </div>
+          </Alert>
+        )}
+
+        {/* Laufende Summe — in jedem Schritt sichtbar */}
         <div aria-live="polite">
           <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
             <div className="py-4 pr-3 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Zylinder
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {breakdown.cylinderCount}
               </dd>
             </div>
             <div className="border-l border-border py-4 pl-3 pr-3 sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Schlüssel
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {data.keyCount}
               </dd>
             </div>
             <div className="py-4 pr-3 sm:border-l sm:border-border sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Optionen
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {draft.extraIds.length}
               </dd>
             </div>
             <div className="border-l border-border py-4 pl-3 pr-3 sm:pl-4 sm:pr-4">
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 Laufende Summe
               </dt>
               <dd
-                key={breakdown.totalCents}
-                className="mt-1 font-mono text-title font-semibold tabular-nums text-foreground animate-schleier-ein"
+                key={summeText}
+                className="mt-1 text-title font-bold tabular-nums text-foreground animate-schleier-ein"
               >
-                {formatCents(breakdown.totalCents)}
+                {summeText}
               </dd>
             </div>
           </dl>
           <PreisHinweis className="mt-2" />
-          <p className="mt-1 text-caption leading-snug text-foreground-muted">
-            Die Versandart wählen Sie im Warenkorb. Bis dahin ändert sich die Summe mit jeder
-            Anpassung.
-          </p>
+          {preisOffen ? (
+            <p className="mt-1 text-small leading-snug text-foreground-muted">
+              {preisSperreText(unbestaetigt)} Diese Zusammenstellung schicken Sie uns am Ende als Anfrage und
+              bekommen ein Angebot.
+            </p>
+          ) : (
+            <p className="mt-1 text-small leading-snug text-foreground-muted">
+              Die Versandart wählen Sie im Warenkorb. Bis dahin ändert sich die Summe mit jeder
+              Anpassung.
+            </p>
+          )}
         </div>
 
-        {/* Hersteller — nur, wenn der Katalog Hersteller anbietet */}
-        {flow.step?.id === 'hersteller' && (
+        {/* Hersteller ohne Herstellerpreise: Systeme der Stammliste als Angabe (FA-SHOP-04B) */}
+        {flow.step?.id === 'hersteller' && modus === 'angabe' && (
+          <HerstellerAngabeWahl systeme={systeme} wert={data.herstellerAngabe} onWahl={(wert) => flow.set('herstellerAngabe', wert)} />
+        )}
+
+        {/* Hersteller des Katalogs mit seiner Preisregel (Bestand) */}
+        {flow.step?.id === 'hersteller' && modus === 'katalog' && (
           <div className="space-y-4">
             <fieldset>
               <legend className="mb-3 text-body font-semibold text-foreground">
@@ -560,17 +790,19 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                     title={eintrag.name}
                     description={eintrag.description || undefined}
                     meta={
-                      eintrag.surchargeCentsPerCylinder > 0
-                        ? `+ ${formatCents(eintrag.surchargeCentsPerCylinder)} je Zylinder`
-                        : 'ohne Aufpreis'
+                      eintrag.priceUnconfirmed
+                        ? PREIS_AUF_ANFRAGE
+                        : eintrag.surchargeCentsPerCylinder > 0
+                          ? `+ ${formatCents(eintrag.surchargeCentsPerCylinder)} je Zylinder`
+                          : 'ohne Aufpreis'
                     }
                   />
                 ))}
               </div>
             </fieldset>
             <p className="text-small leading-relaxed text-foreground-muted">
-              Weitere Hersteller oder Sonderlösungen auf Anfrage — schreiben Sie uns über die{' '}
-              <Link href="/service-und-termin/anfrage" className="font-semibold text-primary hover:underline">
+              Weitere Hersteller oder Sonderlösungen auf Anfrage. Schreiben Sie uns über die{' '}
+              <Link href="/service-und-termin/anfrage" className="font-semibold text-accent hover:underline">
                 allgemeine Anfrage
               </Link>
               .
@@ -583,7 +815,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
           <div className="space-y-4">
             <a
               href="#weiterfuehrend"
-              className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-primary hover:underline"
+              className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               <GlyphLineal size={16} className="shrink-0" />
               Zylinder richtig ausmessen
@@ -600,6 +832,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
               <PositionCard
                 key={item.uid}
                 catalog={catalog}
+                formBilder={formBilder}
                 hersteller={hersteller}
                 item={item}
                 index={index}
@@ -616,11 +849,64 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
               Weitere Tür hinzufügen
             </Button>
 
+            {/* Weitere Bauformen nur aus dem Katalog; sonst der Weg in die Anfrage (FA-15-03). */}
+            <p className="text-small leading-relaxed text-foreground-muted">
+              Ihre Bauform ist nicht dabei?{' '}
+              <Link href={ANDERE_BAUFORM_ANFRAGE} className="font-semibold text-accent hover:underline">
+                Andere Bauform anfragen
+              </Link>
+            </p>
+
             <p className="text-small leading-relaxed text-foreground-muted">
               {canAddPosition
                 ? `Bisher ${count} von ${catalog.maxCylinders} möglichen Zylindern.`
                 : `Die Höchstzahl von ${catalog.maxCylinders} Zylindern je Bestellung ist erreicht. Für größere Vorhaben planen wir eine Schließanlage.`}
             </p>
+
+            {/* Übliche Sets zwei bis zehn Zylinder (G-28); bestellbar bleibt alles bis zur Höchstzahl (G9) */}
+            {count > SET_UEBLICH.bis && canAddPosition && (
+              <Alert tone="info" title={`Mehr als ${SET_UEBLICH.bis} Zylinder`}>
+                Bis {catalog.maxCylinders} Zylinder bestellen Sie hier direkt. Eine größere Schließung prüfen wir gern
+                vorab mit Ihnen:{' '}
+                <Link href="/service-und-termin/kontakt" className="font-semibold text-accent hover:underline">
+                  Frage zur Zusammenstellung stellen
+                </Link>
+                .
+              </Alert>
+            )}
+
+            {/* Maß unbekannt: kein Ende des Wegs (FA-QA-02), sondern Anleitung, Telefon oder Anfrage mit Foto. */}
+            <HilfeBlock
+              hilfe={hilfe}
+              stelle="masse"
+              titel="Maß unbekannt oder unsicher?"
+              satz={
+                <>
+                  Die Anleitung{' '}
+                  <Link href="/gleichschliessende-zylinder#messen" className="font-semibold text-accent underline">
+                    Zylinder richtig ausmessen
+                  </Link>{' '}
+                  zeigt, wo Sie messen. Oder rufen Sie uns an. Sie können uns auch eine{' '}
+                  <Link href="/service-und-termin/anfrage" className="font-semibold text-accent underline">
+                    Anfrage mit Foto Ihres Zylinders
+                  </Link>{' '}
+                  schicken.
+                </>
+              }
+            />
+            {tutorialHinweise?.messen}
+            {tutorialHinweise?.funktion}
+
+            {/* Rückfragen der Maßprüfung des Kerns (E5-OPUS-02): halten nichts auf */}
+            {rueckfragen.length > 0 && (
+              <Alert tone="info" title="Bitte prüfen Sie die Maße">
+                <ul className="space-y-1">
+                  {rueckfragen.map((text) => (
+                    <li key={text}>{text}</li>
+                  ))}
+                </ul>
+              </Alert>
+            )}
           </div>
         )}
 
@@ -649,25 +935,27 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                   )}
                 </Field>
 
-                <dl className="divide-y divide-border rounded-lg border border-border">
+                <dl className="divide-y divide-border rounded-karte border border-border bg-surface">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
                     <dt className="text-small text-foreground-muted">Im Grundpreis enthalten</dt>
-                    <dd className="font-mono text-body font-semibold tabular-nums text-foreground">
+                    <dd className="text-body font-semibold tabular-nums text-foreground">
                       {catalog.includedKeys} Stück
                     </dd>
                   </div>
                   <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
                     <dt className="text-small text-foreground-muted">
-                      Zusätzliche Schlüssel je {formatCents(catalog.keyPriceCents)}
+                      {catalog.keyPriceUnconfirmed
+                        ? `Zusätzliche Schlüssel, ${PREIS_AUF_ANFRAGE}`
+                        : `Zusätzliche Schlüssel je ${formatCents(catalog.keyPriceCents)}`}
                     </dt>
-                    <dd className="font-mono text-body font-semibold tabular-nums text-foreground">
+                    <dd className="text-body font-semibold tabular-nums text-foreground">
                       {extraKeys} Stück
                     </dd>
                   </div>
                   <div className="flex flex-wrap items-baseline justify-between gap-2 bg-surface-muted px-4 py-3">
                     <dt className="text-small font-semibold text-foreground">Summe Schlüssel</dt>
-                    <dd className="font-mono text-body font-bold tabular-nums text-foreground">
-                      {formatCents(breakdown.keysCents)}
+                    <dd className="text-body font-bold tabular-nums text-foreground">
+                      {preisOffen ? 'auf Anfrage' : formatCents(breakdown.keysCents)}
                     </dd>
                   </div>
                 </dl>
@@ -676,7 +964,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
 
             <Alert tone="info" title="Alle Schlüssel sind gleichwertig">
               Jeder dieser Schlüssel sperrt jeden Zylinder dieser Bestellung. Eine Unterscheidung
-              nach Personen oder Türen ist damit nicht möglich — dafür planen wir eine Schließanlage.
+              nach Personen oder Türen ist damit nicht möglich. Dafür planen wir eine Schließanlage.
             </Alert>
           </div>
         )}
@@ -698,18 +986,20 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                     title={extra.label}
                     description={extra.description}
                     info={extra.info}
-                    meta={`${formatCents(extra.priceCents)} ${
-                      extra.unit === 'stueck' ? 'je Zylinder' : 'einmalig'
-                    }`}
+                    meta={
+                      extra.priceUnconfirmed
+                        ? PREIS_AUF_ANFRAGE
+                        : `${formatCents(extra.priceCents)} ${extra.unit === 'stueck' ? 'je Zylinder' : 'einmalig'}`
+                    }
                   />
                 ))}
               </div>
             </fieldset>
 
-            <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-surface-muted px-4 py-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-karte bg-surface-muted p-5 sm:p-6">
               <p className="text-small font-semibold text-foreground">Summe Optionen</p>
-              <p className="font-mono text-body font-bold tabular-nums text-foreground">
-                {formatCents(breakdown.extrasCents)}
+              <p className="text-body font-bold tabular-nums text-foreground">
+                {preisOffen ? 'auf Anfrage' : formatCents(breakdown.extrasCents)}
               </p>
             </div>
 
@@ -722,7 +1012,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                 <p className="mb-3 text-small leading-relaxed text-foreground-muted">
                   Weitere Teile mit derselben Schließung. Freiwillig — Stückzahl 0 heißt: nicht gewählt.
                 </p>
-                <ul className="divide-y divide-border rounded-lg border border-border">
+                <ul className="divide-y divide-border rounded-karte bg-surface-muted">
                   {hersteller.components.map((komponente, index) => {
                     const qty = data.components.find((wahl) => wahl.name === komponente.name)?.qty ?? 0;
                     return (
@@ -732,8 +1022,8 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                           {komponente.description && (
                             <p className="mt-0.5 text-small text-foreground-muted">{komponente.description}</p>
                           )}
-                          <p className="mt-1 font-mono text-small tabular-nums text-foreground-muted">
-                            {formatCents(komponente.priceCents)} je Stück
+                          <p className="mt-1 text-small tabular-nums text-foreground-muted">
+                            {hersteller.priceUnconfirmed ? PREIS_AUF_ANFRAGE : `${formatCents(komponente.priceCents)} je Stück`}
                           </p>
                         </div>
                         <QuantityInput
@@ -748,17 +1038,17 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                     );
                   })}
                 </ul>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-border bg-surface-muted px-4 py-3">
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 rounded-karte bg-surface-muted p-5 sm:p-6">
                   <p className="text-small font-semibold text-foreground">Summe Zusatzkomponenten</p>
-                  <p className="font-mono text-body font-bold tabular-nums text-foreground">
-                    {formatCents(breakdown.componentsCents)}
+                  <p className="text-body font-bold tabular-nums text-foreground">
+                    {preisOffen ? 'auf Anfrage' : formatCents(breakdown.componentsCents)}
                   </p>
                 </div>
               </fieldset>
             )}
 
             <p className="text-small leading-relaxed text-foreground-muted">
-              Optionen mit Preis je Zylinder werden für jeden Zylinder dieser Bestellung gerechnet, zurzeit <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{breakdown.cylinderCount} Stück</span>.
+              Optionen mit Preis je Zylinder werden für jeden Zylinder dieser Bestellung gerechnet, zurzeit <span className="whitespace-nowrap tabular-nums text-foreground">{breakdown.cylinderCount} Stück</span>.
               Sie können jede Option wieder abwählen.
             </p>
           </div>
@@ -782,9 +1072,11 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                   info={EXPANDABLE_HINTS.ja}
                   meta={
                     erweiterbarOption
-                      ? `+ ${formatCents(erweiterbarOption.priceCents)} ${
-                          erweiterbarOption.unit === 'stueck' ? 'je Zylinder' : 'einmalig'
-                        }`
+                      ? erweiterbarOption.priceUnconfirmed
+                        ? PREIS_AUF_ANFRAGE
+                        : `+ ${formatCents(erweiterbarOption.priceCents)} ${
+                            erweiterbarOption.unit === 'stueck' ? 'je Zylinder' : 'einmalig'
+                          }`
                       : undefined
                   }
                 />
@@ -802,12 +1094,21 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
 
             {erweiterbarOption && (
               <Alert tone="info" title="Hinterlegung als Option">
-                Mit „Ja“ ist die Option „{erweiterbarOption.label}“ für{' '}
-                <span className="whitespace-nowrap font-mono tabular-nums">
-                  {formatCents(erweiterbarOption.priceCents)}
-                </span>{' '}
-                {erweiterbarOption.unit === 'stueck' ? 'je Zylinder' : 'einmalig'} gewählt und in der
-                Summe enthalten. Sie steht auch im Schritt „Schutz und Optionen“.
+                {erweiterbarOption.priceUnconfirmed || preisOffen ? (
+                  <>
+                    Mit „Ja“ ist die Option „{erweiterbarOption.label}“ gewählt. Ihren Preis nennen wir Ihnen im
+                    Angebot. Sie steht auch im Schritt „Schutz und Optionen“.
+                  </>
+                ) : (
+                  <>
+                    Mit „Ja“ ist die Option „{erweiterbarOption.label}“ für{' '}
+                    <span className="whitespace-nowrap font-semibold tabular-nums">
+                      {formatCents(erweiterbarOption.priceCents)}
+                    </span>{' '}
+                    {erweiterbarOption.unit === 'stueck' ? 'je Zylinder' : 'einmalig'} gewählt und in der
+                    Summe enthalten. Sie steht auch im Schritt „Schutz und Optionen“.
+                  </>
+                )}
                 <span className="mt-3 block">
                   <Button variant="outline" size="md" onClick={() => flow.goTo('optionen')}>
                     Optionen noch einmal ansehen
@@ -821,14 +1122,26 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
         {/* Schritt 5 — Zusammenfassung */}
         {flow.step?.id === 'zusammenfassung' && (
           <div className="space-y-6">
+            {preisOffen && (
+              <AnfrageWeg
+                sperrText={preisSperreText(unbestaetigt)}
+                href={anfrage.href}
+                mitPlan={anfrage.mitPlan}
+                hersteller={herstellerName}
+                komponenten={(draft.components?.length ?? 0) > 0}
+              />
+            )}
             {/* Je Position die Maßzeichnung, damit die Maße vor dem Bestellen sichtbar geprüft werden;
-                die Zahlen stehen vollständig im Schriftfeld darunter. */}
+                die Zahlen stehen vollständig im Schriftfeld darunter. Die Spalten sind schmal, deshalb
+                steht hier immer die schmale Fassung, und drei Spalten gibt es erst ab xl: So bleibt die
+                Schrift in der Zeichnung bei jeder Fensterbreite über 14 px (FA-26-01; im Browser
+                gemessen: 1024 px zwei Spalten, 1280 px drei Spalten mit etwa 237 px je Zeichnung). */}
             <div>
-              <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">Ihre Zylinder</p>
-              <ul className="mt-2 grid gap-x-gutter border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+              <p className="text-caption font-semibold text-foreground-muted">Ihre Zylinder</p>
+              <ul className="mt-2 grid gap-x-gutter border-t border-border sm:grid-cols-2 xl:grid-cols-3">
                 {data.items.map((item, index) => (
                   <li key={item.uid} className="border-b border-border py-4">
-                    <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                    <p className="text-caption font-semibold text-foreground-muted">
                       Position {index + 1}
                     </p>
                     <ZylinderMassLive
@@ -836,6 +1149,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                       aussen={item.measureAMm}
                       innen={item.measureBMm}
                       name={catalog.forms.find((f) => f.id === item.form)?.label ?? ''}
+                      schmal
                       className="mt-2"
                     />
                   </li>
@@ -863,6 +1177,8 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
                 Zusammenstellung verwerfen
               </Button>
             </div>
+
+            <HilfeBlock hilfe={hilfe} stelle="preis" titel="Fragen zu Preis oder Bestellung?" satz="Wir prüfen Ihre Zusammenstellung gern mit Ihnen, bevor Sie bestellen." />
           </div>
         )}
       </div>
@@ -874,6 +1190,7 @@ export function Konfigurator({ catalog }: { catalog: CylinderCatalog }) {
 
 interface PositionCardProps {
   catalog: CylinderCatalog;
+  formBilder?: Readonly<Partial<Record<string, MediaImage>>>;
   /** Gewählter Hersteller: begrenzt die Bauformen und trägt seinen Aufpreis bei. */
   hersteller?: CylinderManufacturer;
   item: CylinderLineItem;
@@ -887,6 +1204,7 @@ interface PositionCardProps {
 
 function PositionCard({
   catalog,
+  formBilder,
   hersteller,
   item,
   index,
@@ -905,6 +1223,7 @@ function PositionCard({
   const values = measureOptions(form);
   const measureFigure = catalog.measuringInfo.figure ?? catalog.measuringFigure;
   const positionTotal = positionTotalCents(catalog, item, hersteller?.id ?? '');
+  const positionPreisOffen = Boolean(hersteller?.priceUnconfirmed) || unbestaetigteInPosition(item, catalog).length > 0;
   // Nach einem Bauformwechsel oder aus einem alten Zwischenstand kann ein Maß
   // außerhalb des erlaubten Bereichs liegen — dann bleibt die Auswahl leer.
   const hasA = values.includes(item.measureAMm);
@@ -915,7 +1234,7 @@ function PositionCard({
       <CardHeader className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-body font-semibold text-foreground">Position {index + 1}</h3>
-          <Badge tone="primary">{form.label}</Badge>
+          <Badge tone="accent">{form.label}</Badge>
         </div>
         {canRemove && (
           <Button variant="ghost" size="md" onClick={onRemove}>
@@ -952,7 +1271,13 @@ function PositionCard({
                 title={option.label}
                 description={option.description}
                 info={option.info}
-                meta={`ab ${formatCents(option.basePriceCents + (hersteller?.surchargeCentsPerCylinder ?? 0))}`}
+                bild={formBilder?.[option.id] ? <FormSymbolbild bild={formBilder[option.id]!} /> : undefined}
+                bildLage="oben"
+                meta={
+                  option.priceUnconfirmed || hersteller?.priceUnconfirmed
+                    ? PREIS_AUF_ANFRAGE
+                    : `ab ${formatCents(option.basePriceCents + (hersteller?.surchargeCentsPerCylinder ?? 0))}`
+                }
               />
             ))}
           </div>
@@ -1022,7 +1347,7 @@ function PositionCard({
                 Neben den Feldern erst ab lg; darunter in voller Breite, sonst wird die Schrift zu klein. */}
             <div className="lg:col-span-7 lg:row-span-2">
               {measureFigure.bild ? (
-                <ImagePlaceholder slot={measureFigure} compact />
+                <KompaktBild slot={measureFigure} />
               ) : (
                 <ZylinderMassLive
                   form={item.form}
@@ -1034,11 +1359,18 @@ function PositionCard({
             </div>
 
             <p className="text-small leading-relaxed text-foreground-muted lg:col-span-5">
-            Gemessen wird ab Mitte der Stulpschraube — Maß A nach außen
-            {form.measures === 'beide' ? ', Maß B nach innen' : ''}. Gesamtlänge dieser Position:{' '}
-            <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatMillimeter(item.measureAMm + (item.measureBMm ?? 0))}</span>. Bis{' '}
-            <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatMillimeter(form.baseLengthMm)}</span> gilt der Grundpreis, darüber kommen{' '}
-            <span className="whitespace-nowrap font-mono tabular-nums text-foreground">{formatCents(form.lengthSurchargeCents)}</span> je angefangene <span className="whitespace-nowrap font-mono tabular-nums text-foreground">5 mm</span> hinzu.
+            Gemessen wird ab der Mitte der Stulpschraube, der langen Schraube in der Türkante. Maß A messen Sie
+            nach außen{form.measures === 'beide' ? ', Maß B nach innen' : ''}. Gesamtlänge dieser Position:{' '}
+            <span className="whitespace-nowrap tabular-nums text-foreground">{formatMillimeter(item.measureAMm + (item.measureBMm ?? 0))}</span>.{' '}
+            {form.priceUnconfirmed ? (
+              <>Den Preis dieser Bauform nennen wir Ihnen im Angebot.</>
+            ) : (
+              <>
+                Bis{' '}
+                <span className="whitespace-nowrap tabular-nums text-foreground">{formatMillimeter(form.baseLengthMm)}</span> gilt der Grundpreis, darüber kommen{' '}
+                <span className="whitespace-nowrap tabular-nums text-foreground">{formatCents(form.lengthSurchargeCents)}</span> je angefangene <span className="whitespace-nowrap tabular-nums text-foreground">5 mm</span> hinzu.
+              </>
+            )}
             </p>
           </div>
         </div>
@@ -1065,9 +1397,11 @@ function PositionCard({
                     info={fn.info}
                     meta={
                       allowed
-                        ? fn.surchargeCents > 0
-                          ? `+ ${formatCents(fn.surchargeCents)} je Zylinder`
-                          : 'ohne Aufpreis'
+                        ? fn.priceUnconfirmed
+                          ? PREIS_AUF_ANFRAGE
+                          : fn.surchargeCents > 0
+                            ? `+ ${formatCents(fn.surchargeCents)} je Zylinder`
+                            : 'ohne Aufpreis'
                         : `nicht für ${form.label}`
                     }
                   />
@@ -1099,15 +1433,35 @@ function PositionCard({
           </Field>
 
           <p className="ml-auto text-right">
-            <span className="block font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <span className="block text-caption font-semibold text-foreground-muted">
               Zwischensumme
             </span>
-            <span className="mt-1 block font-mono text-title-sm font-semibold tabular-nums text-foreground">
-              {formatCents(positionTotal)}
+            <span className="mt-1 block text-title-sm font-bold tabular-nums text-foreground">
+              {positionPreisOffen ? 'auf Anfrage' : formatCents(positionTotal)}
             </span>
           </p>
         </div>
       </CardBody>
     </Card>
+  );
+}
+
+/**
+ * Formbild in der Auswahlkarte der Bauform (K19 bis K21). Kaufweg: Unter dem Produktbild steht „Symbolbild“
+ * (Fusionslauf, LG14-1). Die Karte nennt die Bauform im Titel, darum ist das Bild für Screenreader ausgeblendet.
+ */
+function FormSymbolbild({ bild }: { bild: MediaImage }) {
+  return (
+    <span aria-hidden="true" className="block">
+      <Image
+        src={bild.url}
+        alt=""
+        width={bild.width ?? 1200}
+        height={bild.height ?? 900}
+        sizes="96px"
+        className="aspect-[4/3] w-full object-contain mix-blend-multiply"
+      />
+      <span className="mt-1 block text-caption text-foreground-muted">Symbolbild</span>
+    </span>
   );
 }

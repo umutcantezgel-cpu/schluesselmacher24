@@ -1,0 +1,67 @@
+# FA-KERN-03 · Auftragsweg und Zahlung: Hauptzentrale, Eigenbereich oder Partner; Anzahlung im Direktweg, Vollzahlung im Partnerweg; Anzeige vor der Zahlung; Restbetrag (Teil 1; Vermittlung, Auszahlung, Storno und Rückzahlung baut FA-KERN-04)
+
+Kopf: Etappe FA Priorität 2 und 4 · Rolle Baumeister · Modell Opus · Stufe 3 (Preis- und Abrechnungslogik, Datenmodell) · Kostenklasse L · ändert das Datenschema und nutzt `sicher.sh --pg` (in dieser Zeit kein anderes Paket) · Anforderungen FA-05-12 bis FA-05-20, FA-22-17 bis FA-22-24, FA-22-27, FA-07-13 bis -16 (soweit Zuordnung), FA-22-39 (Pausieren wirkt) · Befunde: `berichte/FA-ABGLEICH.md` Blöcke 01, 03, 10 mit Einzelberichten · Recherche: `erhebung/FA-RECHERCHE-04.md` · Entscheidung A-049.
+
+## Aufgabe in einem Satz
+Baue die Zahlungslogik des Inhabers für Autoschlüssel-Aufträge: Die Seite erkennt aus Postleitzahl, Ort und gewähltem Terminstandort den Auftragsweg, verlangt im Direktweg die Anzahlung und im Partnerweg den Gesamtbetrag, zeigt das vor der Zahlung klar an und führt Auftragsweg, Zahlungsumfang und Restbetrag im Admin. Die Stände der Vermittlung bis zur dokumentierten Partnerauszahlung, die Kundenbestätigung, Storno und Rückzahlung baut FA-KERN-04 auf deinem Ergebnis.
+
+## Vorgabe des Inhabers (wörtlich, Arbeitsanweisung vom 11.11.2026, Abschnitt 05)
+- „Hauptzentrale und regionaler Direkttermin: 69,90 Euro Anzahlung. Der Betrag wird vollständig auf den Endpreis angerechnet. Den Restbetrag kann der Kunde beim Termin vor Ort bezahlen.“
+- „Die Website muss über Postleitzahl, Ort und ausgewählten Terminstandort automatisch erkennen, ob der Auftrag direkt über die Hauptzentrale beziehungsweise den regionalen Eigenbereich läuft oder über einen Partner vermittelt wird.“
+- „Termine außerhalb des direkten Eigenbereichs, die über das bundesweite Autoschlüssel Partnernetzwerk ausgeführt werden, werden erst nach vollständiger Zahlung des Gesamtpreises verbindlich gebucht. Eine Anzahlung von 69,90 Euro allein reicht bei einem vermittelten Partnerauftrag nicht aus.“
+- „Der Kunde muss vor der Zahlung klar sehen, ob es sich um einen Termin an der Hauptzentrale oder um einen vermittelten Termin bei einem regionalen Partner handelt und welcher Gesamtbetrag fällig ist.“
+- „Bei Partneraufträgen wird der Gesamtbetrag zentral über Schluesselmacher24 vereinnahmt. Erst nach erfolgter Zahlung darf der Auftrag verbindlich an den Partner freigegeben werden.“
+- „Nach Durchführung des Auftrags muss im Adminbereich eine saubere Partnerauszahlung möglich sein. Der Auftrag erhält dafür einen eindeutigen Status, zum Beispiel bezahlt, an Partner vermittelt, Termin bestätigt, ausgeführt, Kunde bestätigt und zur Auszahlung freigegeben.“
+- „Die Auszahlung an den Partner erfolgt erst nach der vereinbarten Bestätigung des erledigten Auftrags. Die Plattform muss Provision beziehungsweise Vermittlungsanteil, Partnerbetrag, Zahlungsstatus und Auszahlungsstatus nachvollziehbar dokumentieren.“
+- „Zahlungsabwicklung, Rechnungsstellung, Stornierung, Rückzahlung und Partnerauszahlung müssen technisch sauber umgesetzt und rechtlich sowie steuerlich korrekt abgebildet werden. Dafür ist eine geeignete Zahlungs beziehungsweise Marketplace Lösung zu verwenden und nicht nur eine manuelle Notlösung.“
+- „Termine in der Regel mit etwa sieben bis acht Tagen Vorlauf.“ · „Der bereits vorhandene Terminablauf bleibt.“
+- Abschnitt 22: Zahlungsstatus, Anzahlung, Vollzahlung und Restbetrag sehen · erkennen, ob ein Auftrag Hauptzentrale, Eigenbereich oder Partnernetzwerk ist · Partnerbetrag, Plattformanteil und Auszahlungsstatus sehen · Partnerauszahlung nach erfolgreicher Auftragsbestätigung freigeben und dokumentieren · Rückzahlungen und Stornierungen mit eindeutigem Zahlungsstatus verwalten.
+
+## Lage (geprüft)
+- Eigenbereich: `src/lib/terminort.ts` kennt nur `PLZ_REGION = '35'` fest im Code; außerhalb erscheint ein Hinweis, gebucht wird immer ein Werkstatttermin mit Anzahlung.
+- Partner: Sammlung `Partnerbetriebe` mit Stand (freigeschaltet, pausiert und weitere), Einsatzgebiet als Postleitzahlen-Muster (auch `355*`), Auftragsarten, Abrechnungsmodell A oder B; `src/lib/partner/vermittlung.ts` (Übergänge, `darfVermitteln`) und `abrechnung.ts` (Modell A aktiv, Modell B gebaut und per `PARTNERMODELL_B` ausgeschaltet) werden nur in Tests benutzt. Die Gruppe `vermittlung` am Vorgang verweist auf die Bewerbung, nicht auf den Partnerbetrieb; `provisionCent` wird von Hand eingetragen.
+- Zahlung: Stripe Checkout mit signiertem Webhook und Abgleich; `zahlung.umfang` (anzahlung oder gesamt), `zahlung.status` (offen, bezahlt, fehlgeschlagen, erstattet). Restbetrag wird nicht geführt. Es gibt heute keinen freigeschalteten Partner; der Partnerweg wird also erst wirksam, wenn der Inhaber Partner freischaltet.
+- Der Inhaber hat sich mit der Arbeitsanweisung für das Modell entschieden, in dem der Kunde an Schlüsselmacher24 zahlt (bisher „Modell B“). Die rechtliche und steuerliche Klärung (Zahlungsdiensteaufsicht, Rechnung, Umsatzsteuer) und das Konto bei einem Zahlungsdienst mit Marktplatzfunktion sind Sache von Menschen (MENSCHEN.md, MA-36).
+
+## Entscheidung (A-049), so bauen
+1. Auftragsweg als Daten: neues Feld `auftragsweg` am Vorgang (`hauptzentrale`, `eigenbereich`, `partner`), vom Server bei der Buchung gesetzt, im Admin sichtbar, filterbar und mit Begründung änderbar (Eintrag im Verlauf).
+2. Eigenbereich pflegbar: In den Einstellungen (Reiter Termine) eine Liste von Postleitzahlen-Mustern für den regionalen Eigenbereich (Start: `35*`, der heutige Wert) und eine Bezeichnung. `terminort.ts` liest sie; die feste Konstante entfällt als Quelle (Rückfall bleibt `35`).
+3. Ermittlung als reine Funktion mit Tests: `src/lib/auftragsweg.ts` → Eingabe Postleitzahl, gewählter Terminstandort, Leistung, Muster des Eigenbereichs, Liste der Partner (Stand, Einsatzgebiet, Auftragsarten). Ausgabe: mögliche Terminstandorte für den Kunden und der daraus folgende Weg.
+   - „In der Werkstatt in Wetzlar“ (Hauptzentrale) steht jedem offen: Der Kunde reist an. Weg `hauptzentrale`, Anzahlung.
+   - Liegt die Postleitzahl im Eigenbereich: zusätzlich der regionale Direkttermin. Weg `eigenbereich`, Anzahlung. Ob das heute schon ein eigener Terminort ist oder derselbe Werkstatttermin, entnimm dem Bestand und ändere den Terminablauf nicht; der Weg wird in jedem Fall gespeichert.
+   - Deckt ein freigeschalteter, nicht pausierter Partner mit passender Auftragsart die Postleitzahl ab: zusätzlich „Termin bei einem Partnerbetrieb in Ihrer Region (vermittelt)“. Weg `partner`. Ohne solchen Partner erscheint dieser Standort nicht; stattdessen der ehrliche Satz, dass es in dieser Region noch keinen Partner gibt, mit den Wegen Werkstatt oder Anfrage. Kein Partnername vor der Buchung, wenn der Bestand das nicht vorsieht.
+   - Mehrere passende Partner: Zuordnung erfolgt im Admin durch das Team (Vorschlagsliste), nicht automatisch nach einer erfundenen Regel.
+4. Zahlung je Weg:
+   - `hauptzentrale` und `eigenbereich`: Anzahlung wie im Bestand (Standard 69,90 Euro aus den Einstellungen), voll angerechnet, Restbetrag beim Termin. Preise und Preisregeln änderst du nicht (G9); dass einzelne Preisregeln 79 oder 80 Euro Anzahlung tragen, steht als Frage an den Inhaber im Bericht.
+   - `partner`: Es wird nie nur die Anzahlung genommen. Hat die Leistung für das Fahrzeug einen Festpreis, zahlt der Kunde den Gesamtbetrag sofort (Umfang `gesamt`). Gibt es nur einen Preisrahmen oder „Prüfung“, entsteht eine Anfrage ohne Zahlung; das Team trägt den Gesamtpreis ein und schickt den persönlichen Zahlungslink über den Gesamtbetrag (nutze den vorhandenen Mechanismus der Freigabe mit Zahlungslink aus der Vorlage-Anfrage, `src/lib/foto-freigabe.ts`, `src/lib/actions/zahlung.ts`); erst mit Zahlungseingang ist der Termin verbindlich.
+   - Restbetrag im Direktweg: neue Felder am Vorgang für Gesamtpreis (wenn er feststeht), Restbetrag (berechnet), „Rest bezahlt am“ und Zahlart beim Termin (bar, Karte, Überweisung); im Admin setzbar, im Vorgangsblatt und in der Übersicht sichtbar. Den Zahlungsstand „teilweise erstattet“ ergänzt FA-KERN-04.
+5. Anzeige vor der Zahlung (Assistent, Zusammenfassung, Zahlungsseite, Bestätigung, Mail): eine klare Zeile „Ihr Termin: in unserer Werkstatt in Wetzlar“ beziehungsweise „Ihr Termin: bei einem Partnerbetrieb in Ihrer Region, vermittelt durch Schlüsselmacher24“, dazu „Jetzt fällig“ und „Gesamtpreis“ oder Preisrahmen und, im Direktweg, „Rest beim Termin“. Kein Kleingedrucktes.
+6. und 7. (Vermittlung und Auszahlung am Vorgang, Kundenbestätigung, Zahlungsdienst mit Marktplatzfunktion, Storno und Rückzahlung): nicht in diesem Paket, das baut FA-KERN-04. Lege aber den Verweis vom Vorgang auf den Partnerbetrieb (Sammlung `partnerbetriebe`) schon an, zusätzlich zum bisherigen Verweis auf die Bewerbung, weil der Partnerweg ihn braucht; das Team setzt ihn im Admin (Vorschlagsliste der passenden Partner).
+8. Abrechnungsmodell: Für Partneraufträge über die Plattform gilt das Modell „Kunde zahlt an Schlüsselmacher24“. Die Sperre `PARTNERMODELL_B` bleibt als Schalter bestehen und entscheidet, ob der Partnerweg Kunden angeboten wird: Ohne Schalter erscheint der Partner-Terminstandort nicht (Standard, bis die rechtliche Klärung vorliegt), alles andere ist gebaut und getestet. Beschrifte die Auswahl am Partnerbetrieb neu, ohne „(ausgeschaltet)“ fest im Text.
+9. Vorlauf: Die Übersicht nennt den Standardvorlauf aus den Einstellungen (sieben Tage) als „in der Regel etwa sieben bis acht Tage“ nur dort, wo der Bestand schon eine Angabe macht; Preisregeln mit längerem Vorlauf bleiben (G9) und stehen als Frage an den Inhaber im Bericht.
+10. Admin-Übersicht: In der Liste der Vorgänge Spalten und Filter für Auftragsweg, Zahlungsstand und Rest offen. Kein neues Dashboard in diesem Paket.
+
+## Stand des Bestands (vom Orchestrator, 15.11.2026)
+- Seit FA-KERN-02 und FA-KERN-02B prüft `submitRecord` Unterlagen über `src/lib/server/unterlagen-pflicht.ts`; ein Termin gilt nur im Bereich `autoschluessel`; bekannte Quellen stehen in `ANFRAGE_QUELLEN`. Diese Prüfungen bleiben unangetastet (R13). Lies `berichte/FA-KERN-02.md` und `berichte/FA-KERN-02B.md`, bevor du `records.ts` oder den Termin-Assistenten änderst.
+- Der Hub und die Rubriken sind fertig (FA-SOFORT-05); Texte des Assistenten sind in FA-INHALT-03A überarbeitet: Ändere nur, was die neue Regel verlangt, im selben Ton.
+
+## Schreibrechte
+- src/payload/collections/Vorgaenge.ts, Partnerbetriebe.ts (nur Beschriftung des Modells), src/payload/globals/Einstellungen.ts (nur Eigenbereich), src/payload/hooks/** (nur Auftragsweg und Restbetrag), src/payload/components/** (Anzeige am Vorgang), neue Migration (`sicher.sh --pg -- npx payload migrate:create auftragsweg`), src/migrations/index.ts, src/payload-types.ts, src/payload/seed.ts (nur neue Einstellungsfelder), content/settings.json (nur der Eigenbereich), src/lib/data/payload-mapping.ts und defaults/settings.ts (nur die neuen Felder), src/lib/types.ts
+- neu: src/lib/auftragsweg.ts; ändern: src/lib/terminort.ts, src/lib/partner/**, src/lib/zahlung/**, src/lib/actions/booking.ts, records.ts (nur Auftragsweg und Zahlungsumfang), zahlung.ts, src/lib/mail/vorlagen/** (nur die neuen Mails und die Zeile zum Terminort), src/lib/pdf und druckansichten (nur die neuen Zeilen), src/app/(site)/autoschluessel/anfrage/** (nur Terminstandort, Anzeige vor der Zahlung), src/components/autoschluessel/bestaetigung.tsx, preis-anzeige.tsx, termin-auswahl.tsx, src/app/(site)/bestellung/[id]/**
+- zugehörige Tests; _werkstatt/ausbau/berichte/FA-KERN-03.md
+Nicht anfassen: Preise und Preisregeln (content/service-pricing.json, pricing-groups.json), Rechtstexte, content/rubriken.json, Navigation, Startseite.
+
+## Prüfen
+- `_werkstatt/ausbau/werkzeuge/sicher.sh --json -- npx vitest run`, `… -- npm run typecheck`, `… -- npm run lint`
+- `_werkstatt/ausbau/werkzeuge/sicher.sh --pg -- npx vitest run -c vitest.db.config.ts`
+- `_werkstatt/ausbau/werkzeuge/sicher.sh --json -- npm run build`
+- Tests, die nicht fehlen dürfen: Weg je Postleitzahl (Eigenbereich, außerhalb ohne Partner, außerhalb mit freigeschaltetem Partner, mit pausiertem Partner); Zahlungsumfang je Weg (Partnerweg nie nur Anzahlung, auch wenn der Browser es so sendet); Partnerweg ohne Festpreis endet als Anfrage ohne Zahlung; Zahlungslink über den Gesamtbetrag; Restbetrag richtig berechnet; ohne Schalter kein Partner-Terminstandort; der bestehende Terminablauf im Direktweg unverändert (vorhandene Tests bleiben grün).
+- Lies vor Änderungen an Next-Schnittstellen die Anleitungen in `node_modules/next/dist/docs` (G12). Kein Server, kein git.
+
+## Grenzen
+G3 und G5 (keine echten Zahlungen, Überweisungen oder Mails; Zahlungsdienste nur als Attrappe), G4, G6 (additive Migration, bestehende Werte bleiben gültig, JSON-Fallback), G8, G9 (bestehendes Verhalten der Anzahlung im Direktweg bleibt; neu ist nur der Partnerweg und die Dokumentation), G13 (keine Provisionssätze im Repository), R9 (Gesamtpreis vor der Zahlung), R10 (rechtliche Texte nur als Entwurf im Bericht). Texte kurz, verständlich, ohne Gedankenstriche. Prettier nicht auf Bestand anwenden.
+
+## Ausgabeformular
+GEÄNDERTE DATEIEN · WAS UND WARUM · PRÜFUNG UND ERGEBNIS (Zahlen) · BELEGE · OFFENE FRAGEN · FÜR MENSCHEN (Fragen an Inhaber, Anwalt, Steuerberatung; Schritte für das Konto beim Zahlungsdienst).
+Markiere Unsicheres als OFFENE FRAGE statt zu raten, und erfülle nur deinen Auftrag.
+=== ENDE FA-KERN-03 · BEREIT ZUR RÜCKGABE ===

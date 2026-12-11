@@ -52,7 +52,14 @@ function vorgang(): BusinessRecord {
   };
 }
 
-type Aufruf = { an: string[]; betreff: string; antwortAn?: string[]; schluessel?: string };
+type Aufruf = {
+  an: string[];
+  betreff: string;
+  antwortAn?: string[];
+  schluessel?: string;
+  anhaenge?: Array<{ filename: string; content: string; content_type?: string }>;
+  text?: string;
+};
 const aufrufe: Aufruf[] = [];
 let antworten: Array<{ status: number; body: unknown }> = [];
 
@@ -64,6 +71,8 @@ function fetchErsatz() {
       betreff: body.subject,
       antwortAn: body.reply_to,
       schluessel: (init.headers as Record<string, string>)['Idempotency-Key'],
+      anhaenge: body.attachments,
+      text: body.text,
     });
     const naechste = antworten.shift() ?? { status: 200, body: { id: `re_${aufrufe.length}` } };
     return new Response(JSON.stringify(naechste.body), { status: naechste.status });
@@ -113,6 +122,14 @@ describe('benachrichtigeNeuerVorgang', () => {
     expect(kunde?.schluessel).toBe('lokal-SM24-T-2026-0007-eingang-kunde');
     expect(team?.an).toEqual(['team@schluesselmacher24.de', 'inhaber@schluesselmacher24.de']);
     expect(team?.schluessel).toBe('lokal-SM24-T-2026-0007-eingang-team');
+    /* G-37: Vorgangsblatt als PDF nur an den Betrieb */
+    expect(kunde?.anhaenge).toBeUndefined();
+    expect(team?.anhaenge).toHaveLength(1);
+    expect(team?.anhaenge?.[0]).toMatchObject({ filename: 'Vorgangsblatt-SM24-T-2026-0007.pdf', content_type: 'application/pdf' });
+    expect(Buffer.from(team?.anhaenge?.[0].content ?? '', 'base64').subarray(0, 5).toString('latin1')).toBe('%PDF-');
+    /* Die Betriebsmail sagt, dass das Blatt anhängt (Erzeugung gelungen). */
+    expect(team?.text).toContain('Das Vorgangsblatt mit allen Angaben hängt als PDF an.');
+    expect(team?.text).not.toContain('konnte nicht als PDF erzeugt werden');
 
     expect(gespeichert.mailLog?.map((m) => [m.kind, m.result])).toEqual([
       ['eingang-kunde', 'gesendet'],
@@ -120,6 +137,19 @@ describe('benachrichtigeNeuerVorgang', () => {
     ]);
     expect(gespeichert.mailLog?.[0].providerId).toMatch(/^re_/);
     expect(gespeichert.timeline.at(-1)?.message).toBe('Eingangsbestätigung per E-Mail versendet.');
+  });
+
+  it('speichert die Eingangsbestätigung im Verlauf ohne den persönlichen Link (FA-KERN-05)', async () => {
+    mailEinrichten();
+    await benachrichtigeNeuerVorgang({ saved: vorgang(), token: 'geheimes-token-123', settings: ECHTE_FIRMA });
+    const kunde = aufrufe.find((a) => a.an.includes('erika@example.org'));
+    // Hinaus geht der Link mit Token.
+    expect(kunde?.text).toContain('?t=geheimes-token-123');
+    const eintrag = gespeichert.mailLog?.find((m) => m.kind === 'eingang-kunde');
+    expect(eintrag?.body).toBeTruthy();
+    expect(eintrag?.body).not.toContain('geheimes-token-123');
+    expect(eintrag?.body).not.toMatch(/[?&]t=/);
+    expect(eintrag?.body).toContain('[persönlicher Link, nicht gespeichert]');
   });
 
   it('meldet eine gescheiterte Kundenmail als Hinweis — die Betriebsmail geht trotzdem', async () => {
@@ -147,7 +177,7 @@ describe('benachrichtigeZahlung', () => {
     mailEinrichten();
     await benachrichtigeZahlung({ vorgang: vorgang(), mail: { art: 'bezahlt' }, ereignisId: 'evt_1' });
     expect(aufrufe.map((a) => a.betreff)).toEqual([
-      'Zahlung erhalten – SM24-T-2026-0007',
+      'Zahlung erhalten (SM24-T-2026-0007)',
       'Bezahlt: Termin SM24-T-2026-0007',
       'Vertragsbestätigung – SM24-T-2026-0007',
     ]);
@@ -179,6 +209,18 @@ describe('benachrichtigeZahlung', () => {
       schluessel: 'lokal-SM24-T-2026-0007-team-hinweis-rueckruf',
     });
     expect(gespeichert.mailLog?.map((m) => m.kind)).toEqual(['zahlung-nicht-abgeschlossen', 'team-hinweis']);
+  });
+
+  it('meldet dem Team eine ausgebliebene Anzahlung zu einem bleibenden Termin, ohne Mail an den Kunden (E-60)', async () => {
+    mailEinrichten();
+    await benachrichtigeZahlung({ vorgang: vorgang(), mail: { art: 'team-anzahlung-offen' }, ereignisId: 'evt_4' });
+    expect(aufrufe).toHaveLength(1);
+    expect(aufrufe[0]).toMatchObject({
+      an: ['team@schluesselmacher24.de', 'inhaber@schluesselmacher24.de'],
+      betreff: 'Anzahlung nicht eingegangen, Termin bleibt: SM24-T-2026-0007',
+      schluessel: 'lokal-SM24-T-2026-0007-team-hinweis-anzahlung-offen:evt_4',
+    });
+    expect(gespeichert.mailLog?.map((m) => m.kind)).toEqual(['team-hinweis']);
   });
 
   it('empfiehlt keinen Rückruf, solange der Termin bestehen bleibt', async () => {

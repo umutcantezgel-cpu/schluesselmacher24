@@ -3,18 +3,18 @@
  * Payload legt seine Stile in @layer payload-default ab; diese Regeln gewinnen.
  */
 :root {
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --style-radius-s: 6px;
   --style-radius-m: 10px;
   --style-radius-l: 14px;
 }
 
-/* Markenfarbe für Schaltflächen und Links — hell und freundlich wie die Seite. */
+/* Markenblau für Schaltflächen und Links (A-074; Hex der Stufen aus area-theme.ts). Das Backend bleibt hell. */
 :root {
-  --theme-success-500: #1d5fd1;
-  --theme-success-600: #1a54b8;
-  --theme-success-100: #eaf1ff;
-  --theme-success-150: #dce8ff;
+  --theme-success-500: #123780;
+  --theme-success-600: #092661;
+  --theme-success-100: #ebf2fe;
+  --theme-success-150: #cddffe;
 }
 
 /* Eigene Aktionen: Termin verschieben (Seitenleiste), Werkzeuge über der Vorgangsliste. */

@@ -1,0 +1,58 @@
+{
+  "auftrag": {
+    "auftrag_id": "DE-T1",
+    "bild_id": "DE-T1",
+    "variante": null,
+    "fassung": "desktop",
+    "titel": "Dunkle Fläche",
+    "prioritaet": "P2",
+    "los": "J-07",
+    "nr_im_los": 3,
+    "ziel": "Hintergrund der dunklen Bänder (Beratung, Abschluss), mit `cover` und Farbüberlagerung nur in Token-Farbe",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": null,
+    "datei_final": "src/bilder/flaechen/sm24-det1-dunkel.webp",
+    "lieferdatei": "DE-T1.png",
+    "alt_text": "leer (`alt=\"\"`, reine Gestaltung)",
+    "pruefpunkte": null,
+    "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
+    "quelle_sha256_12": "de8b743a0b2d",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-PERSON"
+    ]
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic material photograph with flat, even exposure, crisp fine detail and true dark colours; it must look like a genuine photograph from a professional camera, with natural fine grain and nothing over-smoothed.",
+    "scene": [
+      "Seamless close-up of a very dark blue-anthracite mineral plaster wall with a fine, even, calm texture, lit softly and evenly from the upper left so that the grain is only just visible.",
+      "No objects, no edges, no joints, no light spots, no vignette."
+    ],
+    "must_show": [
+      "a seamless close-up of a very dark blue-anthracite mineral plaster wall surface",
+      "a fine, even, calm texture with the grain only just visible",
+      "soft, even light falling from the upper left"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Wide landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "Seamless close-up of a very dark blue-anthracite mineral plaster wall with a fine, even, calm texture, lit softly and evenly from the upper left so that the grain is only just visible. No objects, no edges, no joints, no light spots, no vignette. Photorealistic material photograph with flat, even exposure, crisp fine detail and true dark colours; it must look like a genuine photograph from a professional camera, with natural fine grain and nothing over-smoothed. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Wide landscape image, aspect ratio 16:9."
+}

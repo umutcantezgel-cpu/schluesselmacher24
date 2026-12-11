@@ -12,6 +12,25 @@ updates:
       # src/lib/integrations/stripe.ts): nur nach Umstellung der Zahlarten anheben.
       - dependency-name: stripe
         update-types: ['version-update:semver-major']
+      # Hauptversionen der Werkzeuge nur mit eigener Umstellung (G7, A-128). Die Sammel-PR mit
+      # Tailwind 4 scheiterte im Build: Tailwind 4 braucht @tailwindcss/postcss und eine neue
+      # Konfiguration. TypeScript, ESLint und Vitest bringen eigene Umstellungen mit. @types/node
+      # folgt der Laufzeit (engines: Node 22), embedded-postgres der Postgres-Hauptversion.
+      # Minor- und Patch-Updates (auch Sicherheits-Patches) kommen weiter.
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: vitest
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@vitest/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      - dependency-name: embedded-postgres
+        update-types: ['version-update:semver-major']
     groups:
       # Payload-Pakete müssen exakt dieselbe Version haben.
       payload:

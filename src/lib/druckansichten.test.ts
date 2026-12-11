@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { inProduktion, produktionslisteHtml, produktionsPositionen, vorgangsblattHtml } from './druckansichten';
-import { echteEinstellungen } from './rechtliches/test-hilfen';
+import { einstellungenMitWerkstatt } from './rechtliches/test-hilfen';
 import type { BusinessRecord } from './types';
 
 const JETZT = new Date('2026-10-25T09:00:00.000Z');
@@ -39,7 +39,7 @@ function vorgang(teil: Partial<BusinessRecord>): BusinessRecord {
 }
 
 describe('Vorgangsblatt', () => {
-  const html = vorgangsblattHtml({ vorgang: vorgang({}), firma: echteEinstellungen().company, nonce: 'abc123', jetzt: JETZT });
+  const html = vorgangsblattHtml({ vorgang: vorgang({}), firma: einstellungenMitWerkstatt().company, nonce: 'abc123', jetzt: JETZT });
 
   it('Kopf mit Nummer, Art, Bereich, Status und Kunde', () => {
     expect(html.startsWith('<!doctype html><html lang="de">')).toBe(true);
@@ -78,12 +78,12 @@ describe('Vorgangsblatt', () => {
         quote: { mode: 'fest', depositCents: 6990, slotMinutes: 90, leadTimeDays: 7, requiresVehicleOnSite: true },
         payment: { scope: 'anzahlung', amountCents: 6990, status: 'bezahlt', paidAt: '2026-10-20T08:20:00.000Z' },
       }),
-      firma: echteEinstellungen().company,
+      firma: einstellungenMitWerkstatt().company,
       nonce: 'n',
       jetzt: JETZT,
     });
     expect(termin).toContain('Montag, 2. November 2026, 09:00 Uhr');
-    expect(termin).toContain('In unserer Werkstatt, mit Fahrzeug (Langgasse 70, 35576 Wetzlar)');
+    expect(termin).toContain('In unserer Werkstatt, mit Fahrzeug (Werkstattweg 7, 35576 Wetzlar)');
     expect(termin).toContain('<th>Anzahlung</th><td>69,90');
 
     const bestellung = vorgangsblattHtml({
@@ -130,6 +130,10 @@ describe('Produktionsliste', () => {
 
   it('nur bezahlt und nicht versendet, nur Code- und Zylinderpositionen, älteste Zahlung zuerst', () => {
     expect(vorgaenge.filter(inProduktion).map((v) => v.id)).toEqual(['2', '1']);
+    // Teilerstattung (etwa eine Position storniert): Der Rest wird weiter gefertigt.
+    const teilweise = bestellung({ id: '6', payment: { scope: 'gesamt', amountCents: 3075, status: 'teilweise-erstattet', refundedCents: 300 } });
+    expect(inProduktion(teilweise)).toBe(true);
+    expect(inProduktion(bestellung({ id: '7', payment: { scope: 'gesamt', amountCents: 3075, status: 'erstattet' } }))).toBe(false);
     const positionen = produktionsPositionen(vorgaenge);
     expect(positionen.map((p) => [p.nummer, p.art, p.stueck])).toEqual([
       ['SM24-B-2026-0001', 'code-schluessel', 2],

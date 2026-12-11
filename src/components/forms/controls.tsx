@@ -4,14 +4,17 @@ import { forwardRef, type InputHTMLAttributes, type SelectHTMLAttributes, type T
 import { cn } from '@/lib/cn';
 import { GlyphMinus } from '@/components/visual/glyphen/minus';
 import { GlyphPlus } from '@/components/visual/glyphen/plus';
+import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 
+/* Eingabefelder: 48 px hoch, Schrift 17 px, Radius `feld`. Der Fokusring kommt global (`:focus-visible`). */
 const control =
-  'w-full rounded-lg border bg-surface px-3.5 py-3 text-eingabe text-foreground ' +
+  'h-12 w-full rounded-feld border bg-surface px-3.5 text-eingabe text-foreground ' +
   'placeholder:text-foreground-subtle transition-colors duration-quick ' +
-  'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60';
+  'focus-visible:border-ring ' +
+  'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-foreground-subtle';
 
-const ok = 'border-input hover:border-border-strong';
-const bad = 'border-danger';
+const ok = 'border border-input zeiger:hover:border-foreground-muted';
+const bad = 'border-2 border-danger';
 
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
   invalid?: boolean;
@@ -44,7 +47,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       ref={ref}
       rows={rows}
       aria-invalid={invalid || undefined}
-      className={cn(control, invalid ? bad : ok, 'resize-y', className)}
+      className={cn(control, 'h-auto min-h-32 py-3', invalid ? bad : ok, 'resize-y', className)}
       {...props}
     />
   );
@@ -59,14 +62,21 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   ref,
 ) {
   return (
-    <select
-      ref={ref}
-      aria-invalid={invalid || undefined}
-      className={cn(control, invalid ? bad : ok, 'sm24-auswahl min-h-touch appearance-none pr-10', className)}
-      {...props}
-    >
-      {children}
-    </select>
+    <div className="relative w-full">
+      <select
+        ref={ref}
+        aria-invalid={invalid || undefined}
+        className={cn(control, invalid ? bad : ok, 'sm24-auswahl min-h-touch appearance-none pr-11', className)}
+        {...props}
+      >
+        {children}
+      </select>
+      <GlyphWinkelUnten
+        size={20}
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-foreground-muted"
+      />
+    </div>
   );
 });
 
@@ -84,7 +94,7 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }:
   const clamp = (next: number) => Math.min(max, Math.max(min, next));
 
   return (
-    <div className="inline-flex items-stretch overflow-hidden rounded-lg border border-input">
+    <div className="inline-flex h-12 items-stretch overflow-hidden rounded-feld border border-input">
       <button
         type="button"
         onClick={() => onChange(clamp(value - 1))}
@@ -107,7 +117,7 @@ export function QuantityInput({ value, onChange, min = 1, max = 99, label, id }:
         max={max}
         aria-label={label}
         onChange={(e) => onChange(clamp(Number(e.target.value) || min))}
-        className="zahl-ohne-pfeile w-16 border-x border-input bg-surface text-center font-mono text-eingabe font-semibold tabular-nums text-foreground"
+        className="zahl-ohne-pfeile w-16 border-x border-input bg-surface text-center text-eingabe font-semibold tabular-nums text-foreground"
       />
       <button
         type="button"

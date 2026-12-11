@@ -1,0 +1,1962 @@
+{
+ "H01a-M": {
+  "must_show": [
+   "one modern house entrance set into a shallow recess under a flat, thin concrete canopy",
+   "one wood-aluminium front door with a smooth night-blue anthracite outer panel and a few fine horizontal grooves",
+   "one tall vertical brushed stainless-steel pull bar on the opening side of the door, with a flush profile cylinder below it",
+   "dark charcoal clinker brick side wall to the right of the door with fine light grey joints",
+   "one small recessed downlight in the underside of the canopy casting a warm cone of light down across the door and the clinker texture",
+   "one matte dark planter with tall, soft ornamental grasses standing on the dark stone floor slab beside the door",
+   "subject group low in the frame, between about 66 and 92 percent of the image height, above a narrow dark floor strip"
+  ],
+  "checkpoints": [
+   "Negative space empty and evenly dark: the upper 65 percent of the image stays empty, with the subject group between about 66 and 92 percent of the image height and a narrow calm floor strip at the bottom; door, canopy and planter keep clear space to the top and bottom edges.",
+   "Door in night-blue anthracite with a vertical brushed stainless-steel pull bar and a flush profile cylinder.",
+   "Exactly one warm light source, the downlight in the canopy; no additional light sources.",
+   "No house number, no doorbell plate, no letterbox, no lettering."
+  ]
+ },
+ "H01b-M": {
+  "must_show": [
+   "one modern house entrance set into a shallow recess under a flat, thin concrete canopy",
+   "one wood-aluminium front door with a smooth night-blue anthracite outer panel and a few fine horizontal grooves",
+   "one tall vertical brushed stainless-steel pull bar on the opening side of the door, with a flush profile cylinder below it",
+   "dark charcoal clinker brick side wall to the right of the door with fine light grey joints",
+   "one small recessed downlight in the underside of the canopy, placed close to the door, grazing the door surface with warm light so that the grooves and the pull bar catch soft highlights",
+   "one matte dark planter with tall, soft ornamental grasses standing on the dark stone floor slab beside the door",
+   "subject group low in the frame, between about 66 and 92 percent of the image height"
+  ],
+  "checkpoints": [
+   "Negative space empty and evenly dark: the upper 65 percent of the image stays empty, with the subject group between about 66 and 92 percent of the image height and a narrow calm floor strip at the bottom; door, canopy and planter keep clear space to the top and bottom edges.",
+   "Door in night-blue anthracite with a vertical brushed stainless-steel pull bar and a flush profile cylinder.",
+   "Exactly one warm light source, the downlight in the canopy; no additional light sources.",
+   "No house number, no doorbell plate, no letterbox, no lettering."
+  ]
+ },
+ "H01c-M": {
+  "must_show": [
+   "one modern house entrance set into a shallow recess under a flat, thin concrete canopy",
+   "one wood-aluminium front door with a smooth night-blue anthracite outer panel and a few fine horizontal grooves",
+   "one tall vertical brushed stainless-steel pull bar on the opening side of the door, with a flush profile cylinder below it",
+   "dark charcoal clinker brick side wall to the right of the door with fine light grey joints",
+   "one small recessed downlight in the underside of the canopy casting a warm cone of light down across the door and the clinker texture",
+   "one low, wide matte dark planter with ornamental grasses standing to the left of the door on the dark stone floor slab",
+   "subject group low in the frame, between about 66 and 92 percent of the image height, above a narrow dark floor strip"
+  ],
+  "checkpoints": [
+   "Negative space empty and evenly dark: the upper 65 percent of the image stays empty, with the subject group between about 66 and 92 percent of the image height and a narrow calm floor strip at the bottom; door, canopy and planter keep clear space to the top and bottom edges.",
+   "Door in night-blue anthracite with a vertical brushed stainless-steel pull bar and a flush profile cylinder.",
+   "Exactly one warm light source, the downlight in the canopy; no additional light sources.",
+   "No house number, no doorbell plate, no letterbox, no lettering."
+  ]
+ },
+ "DE-H1": {
+  "must_show": [
+   "one dark grey car parked in a clean residential carport, seen from the side at the rear wheel",
+   "one modern flip remote car key and one black keyless smart key fob lying on a dark stone pillar in the foreground",
+   "subject group in the right third of the frame, with the left 55 to 60 percent empty, very dark blue-anthracite negative space"
+  ],
+  "checkpoints": []
+ },
+ "DE-H1-mobil": {
+  "must_show": [
+   "one dark grey car parked in a clean residential carport, seen from the side at the rear wheel",
+   "one modern flip remote car key and one black keyless smart key fob lying on a dark stone pillar in the foreground",
+   "subject group low in the frame, between about 66 and 92 percent of the image height, with the upper 65 percent empty, very dark blue-anthracite negative space"
+  ],
+  "checkpoints": []
+ },
+ "DE-H2": {
+  "must_show": [
+   "two identical modern apartment doors standing side by side in a dark hallway",
+   "each door with the same flush brushed-steel profile cylinder and a straight lever handle",
+   "one single warm downlight between the two doors",
+   "subject group in the right third of the frame, with the left 55 to 60 percent empty, very dark blue-anthracite negative space"
+  ],
+  "checkpoints": []
+ },
+ "DE-H2-mobil": {
+  "must_show": [
+   "two identical modern apartment doors standing side by side in a dark hallway",
+   "each door with the same flush brushed-steel profile cylinder and a straight lever handle",
+   "one single warm downlight between the two doors",
+   "subject group low in the frame, between about 66 and 92 percent of the image height, with the upper 65 percent empty, very dark blue-anthracite negative space"
+  ],
+  "checkpoints": []
+ },
+ "DE-H3": {
+  "must_show": [
+   "one modern office corridor in dark anthracite",
+   "three glass-and-steel doors receding into depth along the corridor, each with a flush profile cylinder",
+   "warm light spilling from one open office far behind the doors",
+   "subject group in the right third of the frame, with the left 55 to 60 percent empty, very dark blue-anthracite negative space"
+  ],
+  "checkpoints": []
+ },
+ "DE-H3-mobil": {
+  "must_show": [
+   "one modern office corridor in dark anthracite",
+   "three glass-and-steel doors receding into depth along the corridor, each with a flush profile cylinder",
+   "warm light spilling from one open office far behind the doors",
+   "subject group low in the frame, between about 66 and 92 percent of the image height, with the upper 65 percent empty, very dark blue-anthracite negative space"
+  ],
+  "checkpoints": []
+ },
+ "DE-H4": {
+  "must_show": [
+   "one dark glass entrance door",
+   "one slim unmarked wall-mounted access reader beside the door",
+   "one small warm status light glowing on the reader",
+   "the door and reader group placed in the right third of the frame"
+  ],
+  "checkpoints": []
+ },
+ "DE-H4-mobil": {
+  "must_show": [
+   "one dark glass entrance door",
+   "one slim unmarked wall-mounted access reader beside the door",
+   "one small warm status light glowing on the reader",
+   "the door and reader group sitting low in the frame, between about 66 and 92 percent of the image height"
+  ],
+  "checkpoints": []
+ },
+ "DE-H5": {
+  "must_show": [
+   "one heavy solid wooden interior door standing slightly ajar",
+   "one modern brushed-steel lever handle on a long escutcheon plate",
+   "warm light from the room behind falling through the gap",
+   "the door group placed in the right third of the frame"
+  ],
+  "checkpoints": []
+ },
+ "DE-H5-mobil": {
+  "must_show": [
+   "one heavy solid wooden interior door standing slightly ajar",
+   "one modern brushed-steel lever handle on a long escutcheon plate",
+   "warm light from the room behind falling through the gap",
+   "the door group sitting low in the frame, between about 66 and 92 percent of the image height"
+  ],
+  "checkpoints": []
+ },
+ "A03a": {
+  "must_show": [
+   "one euro-profile double cylinder in satin nickel finish, seen at an angle from the front, with one keyway face and the long side with the cam visible",
+   "exactly two identical cylinder keys side by side, slightly offset, with matching cuts and plain round heads, lying in front of the cylinder",
+   "the cylinder filling the upper two thirds of the frame",
+   "the two keys lying across the lower third of the frame"
+  ],
+  "checkpoints": [
+   "Cylinder profile correct: round upper body, narrow web, locking bit centred, fixing thread in the web.",
+   "Both keys identical (same cuts, identical ridges), bit fits the keyway.",
+   "No embossing or stamping on the cylinder or the keys.",
+   "Two keys, not one."
+  ]
+ },
+ "A03b": {
+  "must_show": [
+   "one euro-profile double cylinder in satin nickel finish, seen at an angle from the front, with one keyway face and the long side with the cam visible",
+   "exactly two identical cylinder keys, one resting partly on top of the other, with matching cuts and plain round heads, lying in front of the cylinder",
+   "the cylinder filling the upper two thirds of the frame",
+   "the two keys lying across the lower third of the frame"
+  ],
+  "checkpoints": [
+   "Cylinder profile correct: round upper body, narrow web, locking bit centred, fixing thread in the web.",
+   "Both keys identical (same cuts, identical ridges), bit fits the keyway.",
+   "No embossing or stamping on the cylinder or the keys.",
+   "Two keys, not one."
+  ]
+ },
+ "A03c": {
+  "must_show": [
+   "one euro-profile double cylinder in satin nickel finish, seen at an angle from the front, with one keyway face and the long side with the cam visible",
+   "the cylinder lying in the left half of the frame",
+   "exactly two identical cylinder keys side by side, slightly offset, with matching cuts and plain round heads",
+   "the two keys lying diagonally beside the cylinder in the right half of the frame"
+  ],
+  "checkpoints": [
+   "Cylinder profile correct: round upper body, narrow web, locking bit centred, fixing thread in the web.",
+   "Both keys identical (same cuts, identical ridges), bit fits the keyway.",
+   "No embossing or stamping on the cylinder or the keys.",
+   "Two keys, not one."
+  ]
+ },
+ "A04a": {
+  "must_show": [
+   "a small white architectural model of a three-storey apartment house with a flat roof, regular window openings, small balconies and a central entrance door",
+   "exactly four cylinder keys of the same shape with different cuts on one steel key ring, fanned out slightly in front of the model",
+   "the house standing at the back right",
+   "the key ring lying at the front left"
+  ],
+  "checkpoints": [
+   "exactly four keys with visibly different cuts",
+   "model without house number, doorbell plate, letterbox or lettering",
+   "factual architectural model, not a toy house",
+   "house and key ring together filling about 90 percent of the frame"
+  ]
+ },
+ "A04b": {
+  "must_show": [
+   "a small white architectural model of a three-storey apartment house with a flat roof, regular window openings, small balconies and a central entrance door",
+   "exactly four cylinder keys of the same shape with different cuts on one steel key ring, fanned out slightly in front of the model",
+   "the house standing at the back left",
+   "the key ring lying at the front right"
+  ],
+  "checkpoints": [
+   "exactly four keys with visibly different cuts",
+   "model without house number, doorbell plate, letterbox or lettering",
+   "factual architectural model, not a toy house",
+   "house and key ring together filling about 90 percent of the frame"
+  ]
+ },
+ "A04c": {
+  "must_show": [
+   "a small white architectural model of a three-storey apartment house with a flat roof, regular window openings, small balconies and a central entrance door",
+   "exactly four cylinder keys of the same shape with different cuts hanging from a single steel ring, spread out in a half circle in front of the model",
+   "the house standing at the back right",
+   "the key ring lying at the front left"
+  ],
+  "checkpoints": [
+   "exactly four keys with visibly different cuts",
+   "model without house number, doorbell plate, letterbox or lettering",
+   "factual architectural model, not a toy house",
+   "house and key ring together filling about 90 percent of the frame"
+  ]
+ },
+ "A05a": {
+  "must_show": [
+   "an electronic knob cylinder in brushed stainless steel lying horizontally, with a euro-profile cylinder body and the cam in the middle",
+   "one larger round electronic knob on one end and one smaller mechanical knob on the other end",
+   "exactly one small teardrop-shaped transponder key fob with a metal eyelet",
+   "the transponder key fob lying at the lower right next to the cylinder"
+  ],
+  "checkpoints": [
+   "no keyway in the knobs",
+   "cylinder body with the cam in the middle, both knobs coaxial and attached, not floating",
+   "no logo, symbol, light or display on the knob or the transponder",
+   "no cables, card reader or smartphone"
+  ]
+ },
+ "A05b": {
+  "must_show": [
+   "an electronic knob cylinder in brushed stainless steel lying horizontally, with a euro-profile cylinder body and the cam in the middle",
+   "one larger round electronic knob on one end and one smaller mechanical knob on the other end",
+   "exactly one small round transponder key fob with a metal eyelet",
+   "the transponder key fob lying in front of the cylinder at the lower left"
+  ],
+  "checkpoints": [
+   "no keyway in the knobs",
+   "cylinder body with the cam in the middle, both knobs coaxial and attached, not floating",
+   "no logo, symbol, light or display on the knob or the transponder",
+   "no cables, card reader or smartphone"
+  ]
+ },
+ "A05c": {
+  "must_show": [
+   "an electronic knob cylinder in brushed stainless steel lying horizontally, with a euro-profile cylinder body and the cam in the middle",
+   "one larger round electronic knob on one end and one smaller mechanical knob on the other end",
+   "exactly one small teardrop-shaped transponder key fob with a metal eyelet",
+   "the transponder key fob lying behind the cylinder at the upper right, partly visible above it"
+  ],
+  "checkpoints": [
+   "no keyway in the knobs",
+   "cylinder body with the cam in the middle, both knobs coaxial and attached, not floating",
+   "no logo, symbol, light or display on the knob or the transponder",
+   "no cables, card reader or smartphone"
+  ]
+ },
+ "A06a": {
+  "must_show": [
+   "a plain padded mailing envelope with a white paper surface, lying flat and slightly turned, with its flap closed",
+   "exactly one single nickel house key with a round head lying diagonally on top of the envelope, blade pointing to the lower right",
+   "the envelope filling the frame with a small margin",
+   "padded edges that look slightly puffy"
+  ],
+  "checkpoints": [
+   "envelope without label, stamp, address field, barcode or logo of a shipping service",
+   "key plausible: bow, shoulder and bit with cuts",
+   "envelope fills the frame with a small margin; key clearly recognizable and not too small"
+  ]
+ },
+ "A06b": {
+  "must_show": [
+   "a plain padded mailing envelope with a white paper surface, lying flat and slightly turned, with its flap closed",
+   "exactly one single nickel house key with a round head lying on top of the envelope, parallel to its long edge and close to the closed flap",
+   "the envelope filling the frame with a small margin",
+   "padded edges that look slightly puffy"
+  ],
+  "checkpoints": [
+   "envelope without label, stamp, address field, barcode or logo of a shipping service",
+   "key plausible: bow, shoulder and bit with cuts",
+   "envelope fills the frame with a small margin; key clearly recognizable and not too small"
+  ]
+ },
+ "A06c": {
+  "must_show": [
+   "a plain padded mailing envelope with a white paper surface, lying flat and slightly turned, with its flap open and empty",
+   "exactly one single nickel house key with a round head lying diagonally on top of the envelope, blade pointing to the lower right",
+   "the envelope filling the frame with a small margin",
+   "padded edges that look slightly puffy"
+  ],
+  "checkpoints": [
+   "envelope without label, stamp, address field, barcode or logo of a shipping service",
+   "key plausible: bow, shoulder and bit with cuts",
+   "envelope fills the frame with a small margin; key clearly recognizable and not too small"
+  ]
+ },
+ "F01a": {
+  "must_show": [
+   "one generic compact five-door hatchback in metallic silver-grey",
+   "slim horizontal headlights and a plain closed panel in place of a grille",
+   "simple dark grey five-spoke alloy wheels",
+   "a smooth, empty surface where a front number plate would sit",
+   "the car seen from the front left"
+  ],
+  "checkpoints": [
+   "The vehicle must not resemble a recognisable production model or carry manufacturer-typical design features, even when no logo is visible.",
+   "No emblem, no number plate and no lettering anywhere, including on the wheels, tyres or rear.",
+   "The vehicle fills about 80 percent of the image width, with a soft floor shadow on a clean white background."
+  ]
+ },
+ "F01b": {
+  "must_show": [
+   "one generic compact five-door hatchback in metallic silver-grey",
+   "slim horizontal headlights and a plain closed panel in place of a grille",
+   "simple dark grey five-spoke alloy wheels",
+   "a smooth, empty surface where a front number plate would sit",
+   "the car seen from the front right"
+  ],
+  "checkpoints": [
+   "The vehicle must not resemble a recognisable production model or carry manufacturer-typical design features, even when no logo is visible.",
+   "No emblem, no number plate and no lettering anywhere, including on the wheels, tyres or rear.",
+   "The vehicle fills about 80 percent of the image width, with a soft floor shadow on a clean white background."
+  ]
+ },
+ "F01c": {
+  "must_show": [
+   "one generic compact five-door hatchback in metallic silver-grey",
+   "slim headlights joined by a thin horizontal light strip and a low, plain air intake at the front",
+   "simple dark grey multi-spoke alloy wheels",
+   "a smooth, empty surface where a front number plate would sit",
+   "the car seen from the front left"
+  ],
+  "checkpoints": [
+   "The vehicle must not resemble a recognisable production model or carry manufacturer-typical design features, even when no logo is visible.",
+   "No emblem, no number plate and no lettering anywhere, including on the wheels, tyres or rear.",
+   "The vehicle fills about 80 percent of the image width, with a soft floor shadow on a clean white background."
+  ]
+ },
+ "F02a": {
+  "must_show": [
+   "one generic naked motorcycle in graphite grey with an exposed tubular steel frame",
+   "a compact sculpted fuel tank, a short seat and an upright wide handlebar",
+   "a small round headlight at the front",
+   "matte dark grey engine and brushed steel exhaust",
+   "black cast wheels",
+   "three-quarter front view from the right, the motorcycle standing on its side stand"
+  ],
+  "checkpoints": [
+   "The motorcycle must not resemble a recognisable production model or carry manufacturer-typical design features, even when no logo is visible.",
+   "Fuel tank, engine cover and exhaust free of any lettering or emblem; no number plate and no number-plate holder with a plate.",
+   "Three-quarter view, as specified for this variant; the side stand is plausible."
+  ]
+ },
+ "F02b": {
+  "must_show": [
+   "one generic naked motorcycle in graphite grey with an exposed tubular steel frame",
+   "a compact sculpted fuel tank, a short seat and an upright wide handlebar",
+   "a small round headlight at the front",
+   "matte dark grey engine and brushed steel exhaust",
+   "black cast wheels",
+   "exact side view from the right, the motorcycle standing on its side stand"
+  ],
+  "checkpoints": [
+   "The motorcycle must not resemble a recognisable production model or carry manufacturer-typical design features, even when no logo is visible.",
+   "Fuel tank, engine cover and exhaust free of any lettering or emblem; no number plate and no number-plate holder with a plate.",
+   "Side view, as specified for this variant; the side stand is plausible."
+  ]
+ },
+ "F02c": {
+  "must_show": [
+   "one generic naked motorcycle in graphite grey with an exposed tubular steel frame",
+   "an angular fuel tank, a flat single-piece seat and an upright wide handlebar",
+   "a small rectangular headlight",
+   "matte dark grey engine and brushed steel exhaust",
+   "black cast wheels",
+   "three-quarter front view from the right, the motorcycle standing on its side stand"
+  ],
+  "checkpoints": [
+   "The motorcycle must not resemble a recognisable production model or carry manufacturer-typical design features, even when no logo is visible.",
+   "Fuel tank, engine cover and exhaust free of any lettering or emblem; no number plate and no number-plate holder with a plate.",
+   "Three-quarter view, as specified for this variant; the side stand is plausible."
+  ]
+ },
+ "K04a": {
+  "must_show": [
+   "two empty plastic halves of a flip car-key shell lying side by side with the inner sides facing the camera, seen from straight above",
+   "the halves show an empty battery compartment, moulded circuit-board guides and a hinge seat",
+   "a loose black rubber button pad with three plain buttons lying to the right of the halves"
+  ],
+  "checkpoints": [
+   "The housing must be truly empty: no key blade, no circuit board and no battery.",
+   "No brand and no emblem on the outside of the housing.",
+   "The rubber button pad must be free of any symbols."
+  ]
+ },
+ "K04b": {
+  "must_show": [
+   "two empty plastic halves of a flip car-key shell lying slightly overlapping, the outer side of the upper half facing the camera, seen from straight above",
+   "the halves show an empty battery compartment, moulded circuit-board guides and a hinge seat",
+   "a loose black rubber button pad with three plain buttons lying to the right of the halves"
+  ],
+  "checkpoints": [
+   "The housing must be truly empty: no key blade, no circuit board and no battery.",
+   "No brand and no emblem on the outside of the housing.",
+   "The rubber button pad must be free of any symbols."
+  ]
+ },
+ "K04c": {
+  "must_show": [
+   "two empty plastic halves of a flip car-key shell lying side by side with the inner sides facing the camera, seen from straight above",
+   "the halves show an empty battery compartment, moulded circuit-board guides and a hinge seat",
+   "a loose black rubber button pad with three plain buttons lying between the two halves"
+  ],
+  "checkpoints": [
+   "The housing must be truly empty: no key blade, no circuit board and no battery.",
+   "No brand and no emblem on the outside of the housing.",
+   "The rubber button pad must be free of any symbols."
+  ]
+ },
+ "K17a": {
+  "must_show": [
+   "exactly two keys, both the same flip remote car key, shown side by side",
+   "the left key with its blade folded into the head",
+   "the right key with its blade folded out",
+   "both keys standing upright in frontal view, buttons facing the camera, the unfolded blade pointing down",
+   "each black plastic head with three plain, unmarked buttons",
+   "a small metal release button on the side of each head"
+  ],
+  "checkpoints": [
+   "both keys identical apart from the folded state of the blade",
+   "hinge plausible; the folded blade lies inside the head",
+   "buttons without symbols, no emblem"
+  ]
+ },
+ "K17b": {
+  "must_show": [
+   "exactly two keys, both the same flip remote car key, shown side by side",
+   "the left key with its blade folded out",
+   "the right key with its blade folded into the head",
+   "both keys standing upright in frontal view, buttons facing the camera, the unfolded blade pointing down",
+   "each black plastic head with three plain, unmarked buttons",
+   "a small metal release button on the side of each head"
+  ],
+  "checkpoints": [
+   "both keys identical apart from the folded state of the blade",
+   "hinge plausible; the folded blade lies inside the head",
+   "buttons without symbols, no emblem"
+  ]
+ },
+ "K17c": {
+  "must_show": [
+   "exactly two keys, both the same flip remote car key, shown side by side",
+   "the left key with its blade folded into the head",
+   "the right key with its blade folded out",
+   "both keys lying horizontally in frontal view, buttons facing the camera, the unfolded blade pointing to the right",
+   "each black plastic head with three plain, unmarked buttons",
+   "a small metal release button on the side of each head"
+  ],
+  "checkpoints": [
+   "both keys identical apart from the folded state of the blade",
+   "hinge plausible; the folded blade lies inside the head",
+   "buttons without symbols, no emblem"
+  ]
+ },
+ "L08a": {
+  "must_show": [
+   "two flip remote car keys side by side on a light oak workbench, blades folded out",
+   "the left key is the worn original with a scuffed black shell and a slightly dulled blade",
+   "the right key is the freshly made duplicate with a clean new shell and a bright, newly cut blade",
+   "both blades showing exactly the same cut pattern",
+   "a few fine bright metal shavings on the wood near the new blade",
+   "soft background of a white wall, a bright window and a small green plant"
+  ],
+  "checkpoints": [
+   "identical cut pattern on both blades; hinge plausible",
+   "original visibly used, copy new, both with the same basic shape",
+   "no emblems, no button symbols, no embossing",
+   "nothing may look like a company sign or the words \"our workshop\""
+  ]
+ },
+ "L08b": {
+  "must_show": [
+   "two flip remote car keys side by side on a light oak workbench, blades folded out",
+   "the left key is the worn original with a scuffed black shell and a slightly dulled blade",
+   "the right key is the freshly made duplicate with a clean new shell and a bright, newly cut blade",
+   "both blades showing exactly the same cut pattern",
+   "a few fine bright metal shavings on the wood near the new blade",
+   "the new key razor-sharp in the foreground and the original slightly softer behind it",
+   "soft background of a white wall, a bright window and a small green plant"
+  ],
+  "checkpoints": [
+   "identical cut pattern on both blades; hinge plausible",
+   "original visibly used, copy new, both with the same basic shape",
+   "no emblems, no button symbols, no embossing",
+   "nothing may look like a company sign or the words \"our workshop\""
+  ]
+ },
+ "L08c": {
+  "must_show": [
+   "two flip remote car keys on a light oak workbench, blades folded out and parallel, one above the other",
+   "the upper key is the worn original with a scuffed black shell and a slightly dulled blade",
+   "the lower key is the freshly made duplicate with a clean new shell and a bright, newly cut blade",
+   "both blades showing exactly the same cut pattern",
+   "a few fine bright metal shavings on the wood near the new blade",
+   "soft background of a white wall, a bright window and a small green plant"
+  ],
+  "checkpoints": [
+   "identical cut pattern on both blades; hinge plausible",
+   "original visibly used, copy new, both with the same basic shape",
+   "no emblems, no button symbols, no embossing",
+   "nothing may look like a company sign or the words \"our workshop\""
+  ]
+ },
+ "L16a": {
+  "must_show": [
+   "extreme macro close-up of the head of a flat nickel code key for a furniture or letterbox lock, lying on a light oak surface",
+   "a short stamped marking on the head, rendered in deep blur and not readable",
+   "the focus plane lies on the shoulder and the cut blade",
+   "beside it a smaller furniture key with a plain black plastic head, partly blurred",
+   "the two keys in the centre of a wide frame with calm, softly blurred space on both sides"
+  ],
+  "checkpoints": [
+   "stamped marking only as an unsharp structure, not a single readable character; a head with no stamping at all is also acceptable",
+   "focus on shoulder and blade, cuts clean",
+   "main subject within the central 80 percent of the width",
+   "composition of its own, without lettering; the two keys are the only subject"
+  ]
+ },
+ "L16b": {
+  "must_show": [
+   "extreme macro close-up of the head of a flat nickel code key for a furniture or letterbox lock, lying on a light oak surface",
+   "a short stamped marking on the head, rendered in deep blur and not readable",
+   "the focus plane lies on the shoulder and the cut blade",
+   "beside it a smaller furniture key with a plain black plastic head, partly blurred",
+   "the two keys crossing in a gentle diagonal in the centre of a wide frame, with calm, softly blurred space on both sides"
+  ],
+  "checkpoints": [
+   "stamped marking only as an unsharp structure, not a single readable character; a head with no stamping at all is also acceptable",
+   "focus on shoulder and blade, cuts clean",
+   "main subject within the central 80 percent of the width",
+   "composition of its own, without lettering; the two keys are the only subject"
+  ]
+ },
+ "L16c": {
+  "must_show": [
+   "extreme macro close-up of the head of a flat nickel code key for a furniture or letterbox lock, lying on a light oak surface",
+   "a short stamped marking on the head, rendered in deep blur and not readable",
+   "the focus plane lies on the shoulder and the cut blade",
+   "beside it a small split ring holding a second, identical code key, partly blurred",
+   "the two keys in the centre of a wide frame with calm, softly blurred space on both sides"
+  ],
+  "checkpoints": [
+   "stamped marking only as an unsharp structure, not a single readable character; a head with no stamping at all is also acceptable",
+   "focus on shoulder and blade, cuts clean",
+   "main subject within the central 80 percent of the width",
+   "composition of its own, without lettering; the two keys are the only subject"
+  ]
+ },
+ "L17a": {
+  "must_show": [
+   "three nickel house keys with differently shaped bows lying side by side on a sheet of plain white paper on a light oak table",
+   "all three keys with their blades pointing in the same direction",
+   "a smartphone in a plain dark grey case held flat directly above the keys by a slim black tabletop phone holder arm",
+   "the phone's back camera facing down at the keys, its screen facing upwards out of view",
+   "a bright kitchen with a window and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "The smartphone sits visibly in a holder and does not float; no hands.",
+   "No screen content visible; no logo on the back or the case.",
+   "Keys with plausible bits and blades, without any embossing.",
+   "The main subject lies within the middle 80 % of the width."
+  ]
+ },
+ "L17b": {
+  "must_show": [
+   "three nickel house keys with differently shaped bows fanned out on a sheet of plain white paper on a light oak table, their bows close together",
+   "a smartphone in a plain dark grey case held flat directly above the keys by a slim black tabletop phone holder arm",
+   "the phone's back camera facing down at the keys, its screen facing upwards out of view",
+   "a camera angle from the side at a low height, with the keys on the paper and the phone above them both visible and the keys sharp in the centre",
+   "a bright kitchen with a window and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "The smartphone sits visibly in a holder and does not float; no hands.",
+   "No screen content visible; no logo on the back or the case.",
+   "Keys with plausible bits and blades, without any embossing.",
+   "The main subject lies within the middle 80 % of the width."
+  ]
+ },
+ "L17c": {
+  "must_show": [
+   "three nickel house keys with differently shaped bows lying side by side on a sheet of plain white paper on a light oak table, all blades pointing in the same direction",
+   "a smartphone in a plain dark grey case held flat directly above the keys by a slim black tabletop phone holder arm",
+   "the phone's back camera facing down at the keys, its screen facing upwards out of view",
+   "the keys razor-sharp in the foreground and the phone holder with the phone above them slightly softer",
+   "a bright kitchen with a window and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "The smartphone sits visibly in a holder and does not float; no hands.",
+   "No screen content visible; no logo on the back or the case.",
+   "Keys with plausible bits and blades, without any embossing.",
+   "The main subject lies within the middle 80 % of the width."
+  ]
+ },
+ "L20a": {
+  "must_show": [
+   "a printed locking plan sheet on a light oak table showing only a clean grid of rows and columns",
+   "small black dots in some of the cells of the grid",
+   "a shallow light grey tray with compartments beside the sheet",
+   "nickel euro profile cylinders sorted by length in the tray, each lying with its keyway facing the camera",
+   "the cylinders sharp in the centre and the plan sheet softer at the side",
+   "a white wall and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "The grid is free of names, numbers, letters, header line and logo.",
+   "The plan sheet shows only the grid and the dots, with nothing else on it.",
+   "Cylinders plausible, without any embossing, visibly ordered by length.",
+   "The main subject lies within the middle 80 % of the width."
+  ]
+ },
+ "L20b": {
+  "must_show": [
+   "a printed locking plan sheet on a light oak table showing only a clean grid of rows and columns",
+   "small black dots in some of the cells of the grid",
+   "a shallow light grey tray with compartments beside the sheet",
+   "nickel euro profile cylinders sorted by length in the tray, each lying with its keyway facing the camera",
+   "the cylinders razor-sharp in the foreground and the plan sheet softly blurred behind them",
+   "a white wall and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "The grid is free of names, numbers, letters, header line and logo.",
+   "The plan sheet shows only the grid and the dots, with nothing else on it.",
+   "Cylinders plausible, without any embossing, visibly ordered by length.",
+   "The main subject lies within the middle 80 % of the width."
+  ]
+ },
+ "L20c": {
+  "must_show": [
+   "a printed locking plan sheet on a light oak table showing only a clean grid of rows and columns",
+   "small black dots in some of the cells of the grid",
+   "a neat row of nickel euro profile cylinders of different lengths beside the sheet, sorted from short to long",
+   "each cylinder with its key inserted",
+   "the cylinders sharp in the centre and the plan sheet softer at the side",
+   "a white wall and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "The grid is free of names, numbers, letters, header line and logo.",
+   "The plan sheet shows only the grid and the dots, with nothing else on it.",
+   "Cylinders plausible, without any embossing, visibly ordered by length.",
+   "The main subject lies within the middle 80 % of the width."
+  ]
+ },
+ "L27a": {
+  "must_show": [
+   "a white front door standing slightly ajar and its matching frame",
+   "a stainless-steel hook bolt of a multi-point lock swung out of the long faceplate on the door edge",
+   "the hook bolt directly in front of the opening of a sturdy steel strike plate mounted in the rebate of the frame, ready to engage",
+   "the bolt and the strike plate razor-sharp, with the rest of the faceplate and the hallway behind in soft blur",
+   "faceplate and strike plate with plain surfaces"
+  ],
+  "checkpoints": [
+   "The bolt and strike plate are mechanically plausible: the hook fits into the opening, the faceplate is continuous, and nothing floats.",
+   "No embossing, standard marks or manufacturer markings on the faceplate and strike plate.",
+   "Door rebate bright, stainless steel sharp, background soft.",
+   "The main subject lies within the middle 80 % of the width (header image)."
+  ]
+ },
+ "L27b": {
+  "must_show": [
+   "a white front door standing slightly ajar and its matching frame",
+   "a stainless-steel hook bolt of a multi-point lock swung out of the long faceplate on the door edge",
+   "the hook bolt directly in front of the opening of a sturdy steel strike plate mounted in the rebate of the frame, ready to engage",
+   "the bolt and the strike plate razor-sharp, with the rest of the faceplate and the hallway behind in soft blur",
+   "faceplate and strike plate with plain surfaces"
+  ],
+  "checkpoints": [
+   "The bolt and strike plate are mechanically plausible: the hook fits into the opening, the faceplate is continuous, and nothing floats.",
+   "No embossing, standard marks or manufacturer markings on the faceplate and strike plate.",
+   "Door rebate bright, stainless steel sharp, background soft.",
+   "The main subject lies within the middle 80 % of the width (header image)."
+  ]
+ },
+ "L27c": {
+  "must_show": [
+   "a white front door pushed nearly closed, with its matching frame",
+   "a stainless-steel hook bolt of a multi-point lock swung out of the long faceplate on the door edge",
+   "the hook bolt already reaching into the opening of a sturdy steel strike plate mounted in the rebate of the frame",
+   "the bolt and the strike plate razor-sharp, with the rest of the faceplate and the hallway behind in soft blur",
+   "faceplate and strike plate with plain surfaces"
+  ],
+  "checkpoints": [
+   "The bolt and strike plate are mechanically plausible: the hook fits into the opening, the faceplate is continuous, and nothing floats.",
+   "No embossing, standard marks or manufacturer markings on the faceplate and strike plate.",
+   "Door rebate bright, stainless steel sharp, background soft.",
+   "The main subject lies within the middle 80 % of the width (header image)."
+  ]
+ },
+ "DE-01": {
+  "must_show": [
+   "a padded mailing envelope lying at a slight angle with its flap open",
+   "one worn house key with a plain round bow sliding out of the envelope onto the paper",
+   "a small blank paper tag on a thin string tied to the key bow"
+  ],
+  "checkpoints": []
+ },
+ "DE-02": {
+  "must_show": [
+   "the steel clamp jaws of a key-cutting machine holding one new house key blank",
+   "a small cutter wheel touching the edge of the blade",
+   "a few fine metal shavings lying beneath"
+  ],
+  "checkpoints": []
+ },
+ "DE-03": {
+  "must_show": [
+   "a small closed cardboard shipping box standing slightly turned",
+   "neat tape on the closed shipping box",
+   "one new house key with a plain bow lying in front of the box",
+   "a simple split key ring on the key"
+  ],
+  "checkpoints": []
+ },
+ "DE-04": {
+  "must_show": [
+   "a blank notepad lying at an angle",
+   "a pencil with the notepad",
+   "one house key resting on the notepad",
+   "one modern flip remote car key resting on the notepad",
+   "one single profile cylinder resting on the notepad"
+  ],
+  "checkpoints": []
+ },
+ "DE-05": {
+  "must_show": [
+   "one small blank plastic security card with an empty raised field",
+   "one new house key lying next to the card",
+   "one matching profile cylinder lying next to the card"
+  ],
+  "checkpoints": []
+ },
+ "DE-06": {
+  "must_show": [
+   "one single profile cylinder lying on its side in side view",
+   "thin drawn dimension lines with small arrowheads",
+   "the dimension lines marking the length from the centre cam to each end face"
+  ],
+  "checkpoints": []
+ },
+ "DE-07": {
+  "must_show": [
+   "one small wire shopping basket standing slightly turned",
+   "two handles, folded down",
+   "the basket empty with nothing inside"
+  ],
+  "checkpoints": []
+ },
+ "DE-08": {
+  "must_show": [
+   "a round magnifying glass lying across a single plain house key",
+   "exactly one plain house key",
+   "the part of the key under the lens slightly enlarged"
+  ],
+  "checkpoints": []
+ },
+ "DE-09": {
+  "must_show": [
+   "exactly one old-fashioned bit key with an ornate round bow",
+   "the bit key lying alone",
+   "a small empty keyhole escutcheon plate lying next to the key"
+  ],
+  "checkpoints": []
+ },
+ "DE-10": {
+  "must_show": [
+   "one blank identity-style card lies beneath the keys",
+   "a modern car key lies over the card",
+   "a house key lies over the card",
+   "one corner of the card is slightly lifted"
+  ],
+  "checkpoints": []
+ },
+ "DE-T1": {
+  "must_show": [
+   "a seamless close-up of a very dark blue-anthracite mineral plaster wall surface",
+   "a fine, even, calm texture with the grain only just visible",
+   "soft, even light falling from the upper left"
+  ],
+  "checkpoints": []
+ },
+ "B03a": {
+  "must_show": [
+   "two hands, cropped at the wrists, work at a light oak bench",
+   "one hand holds a flip remote car key close to the reading coil of a compact grey handheld key programming device",
+   "the other hand steadies the device",
+   "the device has a dark blank screen and plain buttons without any symbols",
+   "two more car keys lie beside the device",
+   "a small screwdriver with a plain grey handle lies beside the device",
+   "the hands, the key and the device sit in the centre of the frame, seen from the front and slightly above"
+  ],
+  "checkpoints": [
+   "Exactly two hands are visible.",
+   "The device has no logo, its screen is dark and blank, and its buttons carry no symbols; the key has no emblem.",
+   "No sign pointing to a real partner business is visible."
+  ]
+ },
+ "B03b": {
+  "must_show": [
+   "two hands, cropped at the wrists, work at a light oak bench",
+   "one hand holds a flip remote car key close to the reading coil of a compact grey handheld key programming device",
+   "the other hand steadies the device",
+   "the device has a dark blank screen and plain buttons without any symbols",
+   "two more car keys lie beside the device",
+   "a small screwdriver with a plain grey handle lies beside the device",
+   "the hands, the key and the device sit in the centre of the frame, seen from a three-quarter angle from the right at bench height"
+  ],
+  "checkpoints": [
+   "Exactly two hands are visible.",
+   "The device has no logo, its screen is dark and blank, and its buttons carry no symbols; the key has no emblem.",
+   "No sign pointing to a real partner business is visible."
+  ]
+ },
+ "K05a": {
+  "must_show": [
+   "an opened remote car key seen in a straight top view",
+   "the two halves of the plastic shell lie apart",
+   "the small green circuit board lies between the shell halves",
+   "one single silver coin cell battery lies beside the parts",
+   "one slim precision screwdriver with a black handle lies beside the parts",
+   "the metal key blade stays attached to one shell half"
+  ],
+  "checkpoints": [
+   "The circuit board and the coin cell carry no legible lettering or print.",
+   "The tool is a fine precision screwdriver.",
+   "The parts fit together plausibly; the circuit board matches the housing."
+  ]
+ },
+ "K05b": {
+  "must_show": [
+   "an opened remote car key seen in a straight top view",
+   "one shell half lies upside down",
+   "the other shell half still holds the small green circuit board in place",
+   "one single silver coin cell battery lies beside the parts",
+   "one slim precision screwdriver with a black handle lies beside the parts",
+   "the metal key blade stays attached to one shell half"
+  ],
+  "checkpoints": [
+   "The circuit board and the coin cell carry no legible lettering or print.",
+   "The tool is a fine precision screwdriver.",
+   "The parts fit together plausibly; the circuit board matches the housing."
+  ]
+ },
+ "K11a": {
+  "must_show": [
+   "two matching straight lever handles in matte brushed stainless steel, each with a round rosette",
+   "two matching round escutcheon rosettes with a euro-profile cylinder cut-out",
+   "the two handles at the top point in opposite directions",
+   "the two escutcheons are centred below the handles",
+   "a square spindle lies between the handles",
+   "the set is laid out flat in a straight frontal view from above"
+  ],
+  "checkpoints": [
+   "Exactly two identical door handles, plausibly mirrored; the rosettes are round and identical in pairs.",
+   "The keyhole cut-out in the key rosettes has the correct euro-profile cylinder shape.",
+   "No loose screws and no packaging are visible."
+  ]
+ },
+ "K11b": {
+  "must_show": [
+   "two matching straight lever handles in matte brushed stainless steel, each with a round rosette",
+   "two matching round escutcheon rosettes with a euro-profile cylinder cut-out",
+   "the two lever handles are stacked one above the other on the left",
+   "the two escutcheons are stacked on the right",
+   "a square spindle lies between the handles",
+   "the set is laid out flat in a straight frontal view from above"
+  ],
+  "checkpoints": [
+   "Exactly two identical door handles, plausibly mirrored; the rosettes are round and identical in pairs.",
+   "The keyhole cut-out in the key rosettes has the correct euro-profile cylinder shape.",
+   "No loose screws and no packaging are visible."
+  ]
+ },
+ "L05a": {
+  "must_show": [
+   "a flip remote car key disassembled into its separate parts, laid out in one straight row with even gaps on a light oak workbench",
+   "exactly two plastic shell halves, upper and lower, at the far left",
+   "one dark green circuit board next to the shell halves",
+   "one plain coin cell battery",
+   "one black rubber button pad",
+   "one separate folding metal blade with its hinge at the far right",
+   "seen straight from above, every part sharp and clearly separated, centred with calm space above and below"
+  ],
+  "checkpoints": [
+   "all parts present exactly once: two shell halves, circuit board, coin cell battery, rubber button pad, blade with folding hinge",
+   "blade with clean cuts, symmetrical reversible blade, plausible hinge",
+   "no lettering on the circuit board and the coin cell, no button symbols"
+  ]
+ },
+ "L05b": {
+  "must_show": [
+   "a flip remote car key disassembled into its separate parts, laid out in a gentle arc with even gaps on a light oak workbench",
+   "exactly two plastic shell halves, upper and lower, at the far left",
+   "one dark green circuit board next to the shell halves",
+   "one plain coin cell battery",
+   "one black rubber button pad",
+   "one separate folding metal blade with its hinge at the far right",
+   "seen straight from above, every part sharp and clearly separated, centred with calm space above and below"
+  ],
+  "checkpoints": [
+   "all parts present exactly once: two shell halves, circuit board, coin cell battery, rubber button pad, blade with folding hinge",
+   "blade with clean cuts, symmetrical reversible blade, plausible hinge",
+   "no lettering on the circuit board and the coin cell, no button symbols"
+  ]
+ },
+ "L06a": {
+  "must_show": [
+   "a compact key copying machine with two side-by-side vices, both with brushed steel jaws, on a bright workbench",
+   "in the left vice a car key with a cut blade, clamped under a fine steel tracer",
+   "in the right vice an uncut blank of the same shape, clamped under a small cutter wheel",
+   "a plain light grey machine body",
+   "three-quarter view from the front right, slightly from above, the two vices sharp in the centre of the frame and the rest of the machine in soft blur"
+  ],
+  "checkpoints": [
+   "original with cuts and blank without cuts, both of the same basic shape",
+   "machine plausible: tracer above the original, cutter above the blank, no fantastical parts",
+   "no nameplates, warning stickers, digit scales or manufacturer-specific shapes"
+  ]
+ },
+ "L06b": {
+  "must_show": [
+   "a compact key copying machine on a bright workbench, with two side-by-side vices with brushed steel jaws",
+   "in the left vice a car key with a cut blade, clamped under a fine steel tracer",
+   "in the right vice an uncut blank of the same shape, clamped under a small cutter wheel",
+   "a plain light grey machine body",
+   "frontal view at the height of the vices, original and blank parallel in the centre of the frame, rest of the machine in soft blur"
+  ],
+  "checkpoints": [
+   "original with cuts and blank without cuts, both of the same basic shape",
+   "machine plausible: tracer above the original, cutter above the blank, no fantastical parts",
+   "no nameplates, warning stickers, digit scales or manufacturer-specific shapes"
+  ]
+ },
+ "L07a": {
+  "must_show": [
+   "two car keys lying parallel side by side on a light oak table, heads on the left and blades pointing to the right",
+   "one simple mechanical key with a plain black plastic head and no buttons",
+   "one complete remote key with a fixed blade and a head with three plain buttons",
+   "both blades showing the same cut pattern",
+   "both keys equally sharp in the centre of the frame, seen three-quarter from the front, slightly from above",
+   "a white wall and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "both blades with identical cut pattern",
+   "mechanical key without buttons, remote key with three buttons without symbols",
+   "no emblems, no head shape of a specific manufacturer"
+  ]
+ },
+ "L07b": {
+  "must_show": [
+   "two car keys lying side by side on a light oak table, slightly angled towards each other, heads at the bottom and blades pointing upwards",
+   "one simple mechanical key with a plain black plastic head and no buttons",
+   "one complete remote key with a fixed blade and a head with three plain buttons",
+   "both blades showing the same cut pattern",
+   "both keys equally sharp in the centre of the frame, seen three-quarter from the front, slightly from above",
+   "a white wall and a small green plant in the soft background"
+  ],
+  "checkpoints": [
+   "both blades with identical cut pattern",
+   "mechanical key without buttons, remote key with three buttons without symbols",
+   "no emblems, no head shape of a specific manufacturer"
+  ]
+ },
+ "L09a": {
+  "must_show": [
+   "a compact black diagnostic plug inserted into the vehicle's diagnostic socket under the dashboard, next to the pedals",
+   "a thin black cable running from the plug up to a rugged dark grey handheld diagnostic tablet",
+   "the tablet resting on the edge of the driver's seat, its screen a calm dark surface",
+   "one flip remote key with its blade folded out, lying on the seat beside the tablet",
+   "camera at seat height from outside the open driver's door, plug and socket sharp in the centre, light grey interior softly blurred"
+  ],
+  "checkpoints": [
+   "no steering wheel emblem, no brand mark on dashboard, device, plug or cable; interior not attributable to any manufacturer",
+   "screen without characters, text, symbols or vehicle data",
+   "no licence plate, no vehicle identification number",
+   "plug seated plausibly in a socket under the dashboard; image shows only that the device is connected, no process"
+  ]
+ },
+ "L09b": {
+  "must_show": [
+   "a compact black diagnostic plug inserted into the vehicle's diagnostic socket under the dashboard, next to the pedals",
+   "a thin black cable running from the plug up to a rugged dark grey handheld diagnostic tablet",
+   "the tablet resting on the edge of the driver's seat, its screen a calm dark surface",
+   "one flip remote key with its blade folded out, lying on the seat beside the tablet",
+   "camera low in the footwell looking up towards the socket, plug sharp in the centre, tablet and key on the seat softly blurred at the edge"
+  ],
+  "checkpoints": [
+   "no steering wheel emblem, no brand mark on dashboard, device, plug or cable; interior not attributable to any manufacturer",
+   "screen without characters, text, symbols or vehicle data",
+   "no licence plate, no vehicle identification number",
+   "plug seated plausibly in a socket under the dashboard; image shows only that the device is connected, no process"
+  ]
+ },
+ "L10a": {
+  "must_show": [
+   "one car key blank clamped in a brushed steel vice",
+   "a small cutter wheel cutting notches into the edge of the key blank's blade",
+   "fine bright metal shavings flying from the cutting point and collecting on the machine base below",
+   "a plain light grey machine body without labels",
+   "the cutting point razor-sharp in the centre, with the spinning cutter shown with a slight motion blur",
+   "a bright workbench falling into soft blur behind the machine"
+  ],
+  "checkpoints": [
+   "Bright and friendly image look according to style STIL-S, not dark like hero H02 (own image effect; both may stand on the same page).",
+   "The cutter plausibly engages the blade edge; shavings are fine, with no sparks.",
+   "No type plates, scales with digits or manufacturer-specific shapes; no hands."
+  ]
+ },
+ "L10b": {
+  "must_show": [
+   "one car key blank clamped in a brushed steel vice",
+   "a small cutter wheel cutting notches into the edge of the key blank's blade",
+   "fine bright metal shavings flying from the cutting point and collecting on the machine base below",
+   "a plain light grey machine body without labels",
+   "the blade seen from slightly above, from the front right, with the cutting point razor-sharp in the centre and the spinning cutter shown with a slight motion blur",
+   "a bright workbench falling into soft blur behind the machine"
+  ],
+  "checkpoints": [
+   "Bright and friendly image look according to style STIL-S, not dark like hero H02 (own image effect; both may stand on the same page).",
+   "The cutter plausibly engages the blade edge; shavings are fine, with no sparks.",
+   "No type plates, scales with digits or manufacturer-specific shapes; no hands."
+  ]
+ },
+ "L13a": {
+  "must_show": [
+   "one slim black smart key fob lying on a light oak table",
+   "the small emergency key pulled halfway out of a slot at the end of the fob",
+   "the short metal blade of the emergency key with clean cuts, clearly visible",
+   "the fob with plain buttons",
+   "razor-sharp focus on the blade of the emergency key, with the rest of the fob and the table in soft blur"
+  ],
+  "checkpoints": [
+   "Emergency key plausible: short blade with clean cuts, head fits into the opening of the smart key.",
+   "No emblems, no button symbols, no embossing.",
+   "Macro close-up: sharp focus on the blade, background soft."
+  ]
+ },
+ "L13b": {
+  "must_show": [
+   "one slim black smart key fob lying on a light oak table",
+   "one small emergency key fully removed and lying parallel next to the fob",
+   "the short metal blade of the emergency key with clean cuts, clearly visible",
+   "the fob with plain buttons",
+   "razor-sharp focus on the blade of the emergency key, with the rest of the fob and the table in soft blur"
+  ],
+  "checkpoints": [
+   "Emergency key plausible: short blade with clean cuts, head fits into the opening of the smart key.",
+   "No emblems, no button symbols, no embossing.",
+   "Macro close-up: sharp focus on the blade, background soft."
+  ]
+ },
+ "L14a": {
+  "must_show": [
+   "the upper rear corner of the closed driver's door of one silver-grey car",
+   "a soft grey protective cover laid over the paint along the door edge",
+   "one closed dark grey tool case standing on a small workshop trolley right beside the door at the same height",
+   "the protective cover and the closed tool case sharp in the centre",
+   "the car body and a bright, clean workshop hall in daylight falling into soft blur"
+  ],
+  "checkpoints": [
+   "No technology: nothing in the door gap, no tool on the door or in the interior, tool case closed, no hand, door handle and lock outside the frame; no how-to content.",
+   "Daylight and bright workshop hall; nothing looks like night, break-in or access to someone else's car.",
+   "No license plate, no emblem, vehicle shape not attributable to any manufacturer.",
+   "Protective cover clearly visible."
+  ]
+ },
+ "L14b": {
+  "must_show": [
+   "the upper rear corner of the closed driver's door of one silver-grey car",
+   "a soft grey protective cover laid over the paint along the door edge",
+   "one closed dark grey tool case standing on a small workshop trolley right beside the door at the same height",
+   "the door edge seen from slightly lower at the rear quarter of the car, looking along the edge",
+   "the protective cover and the closed tool case sharp in the centre",
+   "the car body and a bright, clean workshop hall in daylight falling into soft blur"
+  ],
+  "checkpoints": [
+   "No technology: nothing in the door gap, no tool on the door or in the interior, tool case closed, no hand, door handle and lock outside the frame; no how-to content.",
+   "Daylight and bright workshop hall; nothing looks like night, break-in or access to someone else's car.",
+   "No license plate, no emblem, vehicle shape not attributable to any manufacturer.",
+   "Protective cover clearly visible."
+  ]
+ },
+ "L29a": {
+  "must_show": [
+   "two hands working at the narrow edge of an open apartment door in a bright stairwell",
+   "one hand turning the long fixing screw in the faceplate with a plain screwdriver with a grey and black handle",
+   "the other hand holding a new nickel euro profile cylinder with its key inserted, ready to fit",
+   "the screwdriver tip, the faceplate and the new cylinder razor-sharp at the height of the lock",
+   "the light grey door leaf and the stairwell wall falling into soft blur"
+  ],
+  "checkpoints": [
+   "Exactly two hands, cropped at the wrist, five fingers each, natural joints, no rings, no tattoos.",
+   "No doorbell, name plate or door number; no recognisable apartment.",
+   "Screwdriver neutral grey and black, without logo; not orange.",
+   "Cylinder with correct profile; the long fixing screw sits plausibly in the faceplate below the latch."
+  ]
+ },
+ "L29b": {
+  "must_show": [
+   "two hands working at the narrow edge of an open apartment door in a bright stairwell",
+   "one hand pulling the old cylinder out of the lock opening by its inserted key",
+   "the other hand holding a plain screwdriver with a grey and black handle ready beside the faceplate",
+   "the screwdriver tip, the faceplate and the new cylinder razor-sharp at the height of the lock",
+   "the light grey door leaf and the stairwell wall falling into soft blur"
+  ],
+  "checkpoints": [
+   "Exactly two hands, cropped at the wrist, five fingers each, natural joints, no rings, no tattoos.",
+   "No doorbell, name plate or door number; no recognisable apartment.",
+   "Screwdriver neutral grey and black, without logo; not orange.",
+   "Cylinder with correct profile; the long fixing screw sits plausibly in the faceplate below the latch."
+  ]
+ },
+ "L32a": {
+  "must_show": [
+   "one long brushed stainless steel forend running from top to bottom along the narrow locking edge of an open front door in warm natural oak",
+   "three locking points on the forend: the main lock with latch and bolt in the middle, and two round steel locking bolts above and below it, all extended",
+   "the main lock in sharp focus in the centre of the frame",
+   "a bright entrance hall with white walls and a light oak floor, softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Show at least three locking points on one continuous forend, none doubled or floating.",
+   "Show no manufacturer embossing on the forend.",
+   "Keep the door open and show no strike plate in the image."
+  ]
+ },
+ "L32b": {
+  "must_show": [
+   "one long brushed stainless steel forend running from top to bottom along the narrow locking edge of an open front door in warm natural oak",
+   "three locking points on the forend: the main lock with latch and bolt in the middle, and two round steel locking bolts above and below it, all extended",
+   "the main lock in the centre of the frame, with the camera at its height",
+   "the upper and lower round steel locking bolts softly out of focus near the top and bottom of the frame",
+   "a bright entrance hall with white walls and a light oak floor, softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Show at least three locking points on one continuous forend, none doubled or floating.",
+   "Show no manufacturer embossing on the forend.",
+   "Keep the door open and show no strike plate in the image."
+  ]
+ },
+ "L33a": {
+  "must_show": [
+   "a dark anthracite front door with a brushed stainless steel security escutcheon plate in the centre of the frame",
+   "a fixed round pull knob at the top of the escutcheon",
+   "a hardened round cylinder cover at the bottom of the escutcheon",
+   "only the keyway of the profile cylinder visible through the cover, with the cylinder face flush with the cover",
+   "a bright, softly blurred entrance canopy with light render and a small potted grass to the right"
+  ],
+  "checkpoints": [
+   "Make the cylinder cover leave only the keyway free, with the cylinder not protruding beyond it.",
+   "Show a fixed round pull knob on the outside and no embossing on the escutcheon.",
+   "Show a fixed knob on the outside, no lever handle, and no embossing on the escutcheon."
+  ]
+ },
+ "L33b": {
+  "must_show": [
+   "a dark anthracite front door with a brushed stainless steel security escutcheon plate in the centre of the frame",
+   "a fixed round pull knob at the top of the escutcheon",
+   "a hardened round cylinder cover at the bottom of the escutcheon",
+   "only the keyway of the profile cylinder visible through the cover, with the cylinder face flush with the cover",
+   "a bright, softly blurred entrance canopy with light render and a small potted grass to the right"
+  ],
+  "checkpoints": [
+   "Make the cylinder cover leave only the keyway free, with the cylinder not protruding beyond it.",
+   "Show a fixed round pull knob on the outside and no embossing on the escutcheon."
+  ]
+ },
+ "L36a": {
+  "must_show": [
+   "a grey steel emergency exit door in a bright, modern office corridor",
+   "a horizontal brushed stainless steel panic push bar across the door leaf at waist height, running through the centre of the frame",
+   "a small green rescue sign above the door showing only the pictogram of a running figure towards a door",
+   "a light grey floor, white walls and a softly blurred window with daylight on the left"
+  ],
+  "checkpoints": [
+   "Show the panic bar across nearly the full door width, plausibly fixed at both ends.",
+   "Show the rescue sign only as a pictogram without letters, with the figure neither distorted nor mirrored.",
+   "Show no people and no lettering on the door or the wall.",
+   "Show no standard symbols on the sign, only the running-figure pictogram."
+  ]
+ },
+ "L36b": {
+  "must_show": [
+   "a grey steel emergency exit door in a bright, modern office corridor",
+   "a horizontal brushed stainless steel panic push bar across the door leaf at waist height, running through the centre of the frame",
+   "a plain white wall above the door",
+   "a light grey floor, white walls and a softly blurred window with daylight on the left"
+  ],
+  "checkpoints": [
+   "Show the panic bar across nearly the full door width, plausibly fixed at both ends.",
+   "Show no people and no lettering on the door or the wall.",
+   "Show no sign above the door."
+  ]
+ },
+ "L39a": {
+  "must_show": [
+   "a half-open white interior door with a freshly mounted brushed stainless steel lever handle on a round rose",
+   "a matching round escutcheon with a profile cylinder below the handle",
+   "a compact cordless screwdriver in plain grey and black with a bit inserted, lying on a small light oak step stool right next to the door edge",
+   "a small dish of screws beside the screwdriver on the step stool",
+   "the handle and the screwdriver together in the centre of the frame",
+   "a bright room with white walls and a light oak floor, softly blurred behind"
+  ],
+  "checkpoints": [
+   "Show a cordless screwdriver with no brand, no lettering, and not in the typical colour of a well-known tool brand.",
+   "Show the handle and cylinder rose plausibly mounted.",
+   "Show no hands and no people."
+  ]
+ },
+ "L39b": {
+  "must_show": [
+   "a half-open white interior door with a freshly mounted brushed stainless steel lever handle on a round rose",
+   "a matching round escutcheon with a profile cylinder below the handle",
+   "a compact cordless screwdriver in plain grey and black with a bit inserted, lying on a small light oak step stool right next to the door edge",
+   "a small dish of screws beside the screwdriver on the step stool",
+   "the door edge with the handle and the step stool with the screwdriver together in the centre of the frame",
+   "a bright room with white walls and a light oak floor, softly blurred behind"
+  ],
+  "checkpoints": [
+   "Show a cordless screwdriver with no brand, no lettering, and not in the typical colour of a well-known tool brand.",
+   "Show the handle and cylinder rose plausibly mounted.",
+   "Show no hands and no people."
+  ]
+ },
+ "L42a": {
+  "must_show": [
+   "one white tilt-and-turn window stands slightly open",
+   "a mushroom-head locking cam in the centre of the frame along the narrow sash edge, next to a matching steel keeper on the frame",
+   "a white lockable window handle with a small key cylinder in its base, softly blurred, just above the cam, with no key inserted",
+   "a bright room with a light windowsill",
+   "a softly blurred green garden outside the window"
+  ],
+  "checkpoints": [
+   "The mushroom-head locking cam and the steel keeper are plausible and nothing floats.",
+   "The lockable handle has a small key cylinder, no key is inserted and there is no curtain.",
+   "No lettering or text anywhere in the image."
+  ]
+ },
+ "L42b": {
+  "must_show": [
+   "one white tilt-and-turn window stands slightly open",
+   "a white lockable window handle with a small key cylinder in its base, with no key inserted, in the centre of the frame",
+   "a mushroom-head locking cam, softly blurred below the handle at the open sash edge, next to a matching steel keeper on the frame",
+   "a bright room with a light windowsill",
+   "a softly blurred green garden outside the window"
+  ],
+  "checkpoints": [
+   "The mushroom-head locking cam and the steel keeper are plausible and nothing floats.",
+   "The lockable handle has a small key cylinder, no key is inserted and there is no curtain.",
+   "No lettering or text anywhere in the image."
+  ]
+ },
+ "L43a": {
+  "must_show": [
+   "the inside of one white apartment entrance door",
+   "a horizontal cross bar lock with a flat brushed steel bar running across the full width of the door at hip height",
+   "one compact lock box with a turn knob in the middle of the bar",
+   "both ends of the bar engage solid steel receivers mounted to the wall on either side of the door",
+   "the lock box sits in the centre of the frame in a slightly angled frontal view from inside",
+   "a bright hallway with light walls and an oak floor, softly blurred at the edges"
+  ],
+  "checkpoints": [
+   "The bar engages both wall-mounted receivers on either side of the door.",
+   "The lock box sits centred with a turn knob and no embossing.",
+   "Nothing suggests an attack or a break-in."
+  ]
+ },
+ "L43b": {
+  "must_show": [
+   "the inside of one white apartment entrance door",
+   "a horizontal cross bar lock with a flat brushed steel bar running across the full width of the door at hip height",
+   "one compact lock box with a turn knob in the middle of the bar",
+   "both ends of the bar engage solid steel receivers mounted to the wall on either side of the door",
+   "the lock box sits in the centre of the frame in a close-up three-quarter view from the left",
+   "the bar recedes towards the right receiver",
+   "a bright hallway with light walls and an oak floor, softly blurred at the edges"
+  ],
+  "checkpoints": [
+   "The bar engages both wall-mounted receivers on either side of the door.",
+   "The lock box sits centred with a turn knob and no embossing.",
+   "Nothing suggests an attack or a break-in."
+  ]
+ },
+ "L47a": {
+  "must_show": [
+   "a close-up of the ignition lock of one modern motorcycle, set in the top yoke between the handlebar clamps",
+   "one matching key inserted in the ignition lock",
+   "the key has a black plastic head and a nickel blade",
+   "the round lock face sits in the centre of the frame",
+   "the front edge of a graphite fuel tank softly blurred in the foreground",
+   "the instrument cluster behind the lock is dark and blank",
+   "seen from behind the handlebar, slightly from above, in a bright and tidy garage with white walls"
+  ],
+  "checkpoints": [
+   "No brand, emblem or model designation on the top yoke, tank or key, and no shape that resembles a known model.",
+   "The instruments are dark, without any markings.",
+   "The key sits plausibly in the lock and no rider appears in the image."
+  ]
+ },
+ "L47b": {
+  "must_show": [
+   "a close-up of the ignition lock of one modern motorcycle, set in the top yoke between the handlebar clamps",
+   "one matching key inserted in the ignition lock",
+   "the key has a black plastic head and a nickel blade",
+   "the round lock face sits in the centre of the frame",
+   "the front edge of a graphite fuel tank softly blurred in the foreground",
+   "the instrument cluster behind the lock is dark and blank",
+   "seen from the side at the height of the top yoke, in a bright and tidy garage with white walls"
+  ],
+  "checkpoints": [
+   "No brand, emblem or model designation on the top yoke, tank or key, and no shape that resembles a known model.",
+   "The instruments are dark, without any markings.",
+   "The key sits plausibly in the lock and no rider appears in the image."
+  ]
+ },
+ "L52a": {
+  "must_show": [
+   "two identical flip remote car keys lie side by side on a light grey work mat, both with their blades folded out",
+   "the key on the left has a worn shell with scratches, rubbed edges and faded rubber buttons",
+   "the key on the right has a new, clean matte black shell with crisp edges",
+   "seen from above at an angle of about forty degrees, both keys sit in the centre of the frame with even space between them",
+   "a light oak workbench edge and a small green plant softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Both keys are identical in shape and blade; only the shell differs.",
+   "The buttons have no symbols and there are no emblems.",
+   "Nothing suggests a real customer order."
+  ]
+ },
+ "L52b": {
+  "must_show": [
+   "two identical flip remote car keys lie side by side on a light grey work mat, both with their blades folded out",
+   "the key on the left has a worn shell with scratches, rubbed edges and faded rubber buttons",
+   "the key on the right has a new, clean matte black shell with crisp edges",
+   "seen straight from above as a flat lay, the two keys lie parallel in the centre of the frame with their blades pointing to the right",
+   "a light oak workbench edge and a small green plant softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Both keys are identical in shape and blade; only the shell differs.",
+   "The buttons have no symbols and there are no emblems.",
+   "Nothing suggests a real customer order."
+  ]
+ },
+ "L53a": {
+  "must_show": [
+   "exactly four empty car key shells of different shapes lying in a neat row on a light oak tabletop",
+   "a flip key shell, a slim smart key shell, an oval remote fob shell and a classic remote key head",
+   "neutral finishes of matte black, gloss black, graphite and satin silver grey",
+   "seen from the front at about thirty degrees from above, the row running horizontally through the centre of the frame",
+   "a bright, softly blurred room with white walls and a small green plant in the background"
+  ],
+  "checkpoints": [
+   "Shells empty, with no blade and no circuit board.",
+   "No brand, no emblem, no button symbols.",
+   "No before-and-after arrangement, and no colourful finishes that promise an unconfirmed offer."
+  ]
+ },
+ "L53b": {
+  "must_show": [
+   "exactly four empty car key shells of different shapes on a light oak tabletop",
+   "a flip key shell, a slim smart key shell, an oval remote fob shell and a classic remote key head",
+   "neutral finishes of matte black, gloss black, graphite and satin silver grey",
+   "seen straight from above as a flat lay, the four shells lying in a gentle arc in the centre of the frame",
+   "a bright, softly blurred room with white walls and a small green plant in the background"
+  ],
+  "checkpoints": [
+   "Shells empty, with no blade and no circuit board.",
+   "No brand, no emblem, no button symbols.",
+   "No before-and-after arrangement, and no colourful finishes that promise an unconfirmed offer."
+  ]
+ },
+ "R03a": {
+  "must_show": [
+   "a white front door standing open, seen from inside close to its narrow edge",
+   "a brushed stainless steel forend and a nickel profile cylinder protruding slightly from the inner escutcheon below the lever handle",
+   "a light wooden folding rule with only black tick marks and no numbers, lying horizontally on the extended dead bolt and running across the door edge from the forend to the end of the cylinder",
+   "forend, cylinder end and folding rule sitting in the centre of the frame in a close-up at lock height from a three-quarter angle",
+   "a softly blurred hallway with a light oak floor in the background"
+  ],
+  "checkpoints": [
+   "The folding rule shows only tick marks and no numbers; an image with visible numbers is to be discarded.",
+   "The folding rule lies plausibly on the bolt and does not float; no hands."
+  ]
+ },
+ "R03b": {
+  "must_show": [
+   "a white front door standing open, seen from inside close to its narrow edge",
+   "a brushed stainless steel forend and a nickel profile cylinder protruding slightly from the inner escutcheon below the lever handle",
+   "a light wooden folding rule with only black tick marks and no numbers, lying horizontally on the extended dead bolt and running across the door edge from the forend to the end of the cylinder",
+   "seen from above, looking down along the door edge, the forend screw, the folding rule and the protruding cylinder end lined up in the centre of the frame",
+   "a softly blurred hallway with a light oak floor in the background"
+  ],
+  "checkpoints": [
+   "The folding rule shows only tick marks and no numbers; an image with visible numbers is to be discarded.",
+   "The folding rule lies plausibly on the bolt and does not float; no hands."
+  ]
+ },
+ "R05a": {
+  "must_show": [
+   "exactly one small flat nickel furniture key lying on the top edge of a half-open light oak drawer",
+   "a matching small round lock in the drawer front, behind the key, in sharp focus with its keyway clearly visible",
+   "a macro close-up from slightly above at drawer height with the key head and the lock in the centre of the frame",
+   "a softly blurred white wall and a small green plant in the background"
+  ],
+  "checkpoints": [
+   "The stamped marking is not legible; no characters are recognisable.",
+   "The key plausibly fits the keyway of the lock.",
+   "The drawer is made of light oak."
+  ]
+ },
+ "R05b": {
+  "must_show": [
+   "exactly one small flat nickel furniture key lying on the top edge of a half-open light oak drawer",
+   "a matching small round lock in the drawer front, in sharp focus with its keyway clearly visible",
+   "seen straight on at drawer height, the round lock in the centre of the frame and the key lying softly out of focus in front of it",
+   "a softly blurred white wall and a small green plant in the background"
+  ],
+  "checkpoints": [
+   "The stamped marking is not legible; no characters are recognisable.",
+   "The key plausibly fits the keyway of the lock.",
+   "The drawer is made of light oak."
+  ]
+ },
+ "R06a": {
+  "must_show": [
+   "a large terrace door with a slim anthracite frame, seen from inside a bright living room, next to a fixed window of the same style",
+   "a lockable handle in brushed stainless steel with a small round cylinder at its base and no key inserted",
+   "seen from a three-quarter angle at handle height, the handle in sharp focus in the centre of the frame and the glass beyond softly blurred",
+   "soft bright afternoon daylight, a light oak floor and a garden with green shrubs outside"
+  ],
+  "checkpoints": [
+   "Daylight rather than evening light.",
+   "The image shows a terrace door with no key inserted.",
+   "No person in the garden, no reflection in the glass."
+  ]
+ },
+ "R06b": {
+  "must_show": [
+   "a large terrace door with a slim anthracite frame, seen from inside a bright living room, next to a fixed window of the same style",
+   "a lockable handle in brushed stainless steel with a small round cylinder at its base and no key inserted",
+   "seen in a wider view at standing height, the handle in sharp focus in the centre of the frame with the whole terrace door and window visible around it",
+   "soft bright afternoon daylight, a light oak floor and a garden with green shrubs outside"
+  ],
+  "checkpoints": [
+   "Daylight rather than evening light.",
+   "The image shows a terrace door with no key inserted.",
+   "No person in the garden, no reflection in the glass."
+  ]
+ },
+ "R07a": {
+  "must_show": [
+   "one closed white apartment entrance door, seen from inside the apartment",
+   "a brushed stainless steel lever handle on a round rose",
+   "below the handle a round escutcheon with a nickel profile cylinder",
+   "handle and cylinder centred in the frame, seen from a three-quarter angle from the left at handle height",
+   "softly blurred hallway with a slim coat rail and a small green plant"
+  ],
+  "checkpoints": [
+   "Show the cylinder below the handle, with plausible roses.",
+   "Show no name plate and no peephole with lettering.",
+   "Show a closed apartment entrance door without an additional lock."
+  ]
+ },
+ "R07b": {
+  "must_show": [
+   "one closed white apartment entrance door, seen from inside the apartment",
+   "a brushed stainless steel lever handle on a round rose",
+   "below the handle a round escutcheon with a nickel profile cylinder",
+   "handle and cylinder centred in the frame, seen straight on at the height of the cylinder",
+   "softly blurred hallway with a slim coat rail and a small green plant"
+  ],
+  "checkpoints": [
+   "Show the cylinder below the handle, with plausible roses.",
+   "Show no name plate and no peephole with lettering.",
+   "Show a closed apartment entrance door without an additional lock."
+  ]
+ },
+ "L22a": {
+  "must_show": [
+   "a bright, quiet hotel corridor with light grey carpet and white walls, seen at eye level",
+   "a row of room doors in natural oak veneer along the right side",
+   "each door with a slim stainless-steel electronic lock fitting, lever handle and small dark reader field",
+   "the nearest fitting in the foreground razor-sharp, with the corridor behind it in soft blur",
+   "soft daylight entering through a window on the left side of the corridor"
+  ],
+  "checkpoints": [
+   "Show no room numbers, signs, pictograms or door hangers.",
+   "Show no people, not even blurred at the far end of the corridor.",
+   "Show brand-neutral fittings, with no illuminated character display on the reader field."
+  ]
+ },
+ "L24a": {
+  "must_show": [
+   "a bright, calm clinic corridor with a pale grey floor and white walls, seen at eye level from slightly to the left",
+   "one wide white double door in the centre with narrow glass panels and stainless-steel lever handles",
+   "beside it, at door handle height, a slim white wall reader with a dark reading field, razor-sharp in focus",
+   "the corridor behind in soft blur with daylight from a window on the left"
+  ],
+  "checkpoints": [
+   "Show no ward signs, pictograms, notices or stickers on the glass.",
+   "Show no patients, no staff, no beds and no equipment.",
+   "Show a brand-neutral wall reader, with no illuminated display showing characters."
+  ]
+ },
+ "L26a": {
+  "must_show": [
+   "the entrance to a small commercial office: one solid white door with a stainless-steel lever handle and a profile cylinder",
+   "the door set in a light concrete-grey wall above a polished concrete floor",
+   "one compact black transponder reader with a smooth surface, mounted next to the door frame at door handle height, razor-sharp in focus",
+   "a bright storage area with neat grey shelving to the side, in soft blur, with daylight from a high window on the left"
+  ],
+  "checkpoints": [
+   "Show no signs, company names, printed cartons or notices in the storage area.",
+   "Show no people.",
+   "Show a brand-neutral reader, with the solid door, concrete wall and storage area as the setting."
+  ]
+ },
+ "L48a": {
+  "must_show": [
+   "a close-up of the ignition lock in the smooth light grey inner leg shield panel of a modern motor scooter",
+   "one key with a black plastic head inserted in the lock",
+   "the round lock face centred in the frame, with the curved panel around it plain and without markings",
+   "seen from the seat side at a slight angle from above, with a bright courtyard softly blurred behind"
+  ],
+  "checkpoints": [
+   "Show the leg shield panel plain, with no brand, emblem or lettering, and without the form of any known scooter model.",
+   "Show the key plausibly seated in the lock.",
+   "Show no person and no number plate."
+  ]
+ },
+ "L51a": {
+  "must_show": [
+   "a close-up of one black frame lock mounted on the seat stays of a trekking bicycle",
+   "one key inserted in the lock, with the curved locking bar closed through the spokes of the rear wheel",
+   "matte light grey bicycle frame, with the rear tyre and spokes softly out of focus",
+   "seen from the side at lock height, slightly from behind, the lock centred, with a bright courtyard and a green hedge softly blurred behind"
+  ],
+  "checkpoints": [
+   "Show the lock without any brand or lettering.",
+   "Show the locking bar plausibly routed through the spokes, with the key inserted.",
+   "Show a close-up taken on location."
+  ]
+ },
+ "R09a": {
+  "must_show": [
+   "one single nickel house key lying on a sheet of plain white paper on a light oak table",
+   "one hand, cropped at the wrist, holding a smartphone at a slight angle above the key",
+   "the phone screen showing only the camera view of the key",
+   "seen from the side and slightly above, the key and phone centred in the frame",
+   "a bright kitchen with a window and a small green plant softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Show one hand, cropped at the wrist, with five fingers and no ring.",
+   "Show a screen without text, symbols or controls, and a phone without a logo.",
+   "Show a single key, with the phone held by a hand."
+  ]
+ },
+ "R10a": {
+  "must_show": [
+   "one flip remote car key with its blade folded out, lying on a sheet of plain white paper on a light grey table",
+   "one hand, cropped at the wrist, holding a smartphone flat directly above the key",
+   "the phone screen showing only the camera view of the key",
+   "seen from slightly behind and above the phone, with the screen and key centred in the frame",
+   "a bright room with a window and a small green plant softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Show one hand, cropped at the wrist, with five fingers and no ring.",
+   "Show a screen without text, a key without an emblem, and buttons without symbols.",
+   "Show only one hand, with the phone held flat above the key."
+  ]
+ },
+ "R13a": {
+  "must_show": [
+   "exactly two hands, cropped at the wrists, sliding one nickel house key on a small split ring into an envelope",
+   "a plain white padded mailing envelope with no label, stamp, print or barcode",
+   "the hands, the key and the envelope opening sit in the centre of the frame, seen from the front and slightly above",
+   "a light oak table and a bright room with a small green plant, softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Exactly two hands are visible.",
+   "The mailing envelope has no sticker, brand, print, barcode or shipping-service logo."
+  ]
+ },
+ "R14a": {
+  "must_show": [
+   "one removed nickel double profile cylinder lying on a sheet of plain white paper on a light oak table",
+   "a plain brushed steel ruler with only fine tick marks and no numerals lying beside the cylinder",
+   "the ruler's end aligned with the outer face of the cylinder",
+   "seen from directly above as a tidy flat lay, with the cylinder and ruler in the centre of the frame"
+  ],
+  "checkpoints": [
+   "The ruler has no numerals.",
+   "The cylinder shows its keyway and bit in the centre of the frame, with nothing doubled."
+  ]
+ },
+ "R15a": {
+  "must_show": [
+   "one nickel double profile cylinder lying on its side on a light oak table",
+   "one key fully inserted from the left side of the cylinder",
+   "one second identical key fully inserted from the right side at the same time",
+   "the cylinder with both keys seen from the front at a low angle, centred in the frame",
+   "a white wall and a small green plant softly blurred in the background"
+  ],
+  "checkpoints": [
+   "Both keys are fully inserted and identical; the cylinder's bit is visible in the centre.",
+   "Nothing is fused or doubled."
+  ]
+ },
+ "R16a": {
+  "must_show": [
+   "exactly three identical white doors side by side in a bright corridor, seen straight on",
+   "each door with a brushed stainless steel lever handle and a profile cylinder",
+   "exactly one nickel key lying on the edge of a light oak bench in the foreground, centred, in sharp focus",
+   "the doors softly blurred behind the key",
+   "a light grey floor and a small green plant at the end of the corridor"
+  ],
+  "checkpoints": [
+   "No door numbers, name plates or room signs.",
+   "The image does not look like a photomontage; perspective and light are consistent.",
+   "The doors carry mechanical lever handles and profile cylinders."
+  ]
+ },
+ "R18a": {
+  "must_show": [
+   "exactly two opened flip-key shells lying side by side on a light grey repair mat",
+   "on the left an old, scratched shell with its circuit board and folded blade still inside",
+   "on the right a new, empty matte black shell of the same shape",
+   "a precision screwdriver with a plain grey handle lying in front of both shells",
+   "both shells seen from the front at about forty-five degrees from above, in the centre of the frame"
+  ],
+  "checkpoints": [
+   "The circuit board carries no lettering and the shell no emblem.",
+   "Not a customer example; not captioned as a before-and-after of an order.",
+   "Both shells are open, with the tool lying in front of them."
+  ]
+ },
+ "H02a-M": {
+  "must_show": [
+   "one compact key cutting machine on a dark steel workbench, seen straight-on from the side at the height of the cutting head",
+   "one car key with a plain black plastic head, its blade clamped in the vice jaw",
+   "a small milling cutter cutting notches into the blade",
+   "fine bright metal shavings lying on the vice jaw and on the workbench",
+   "one small warm work lamp on an articulated arm lighting the clamp and the cutter from above, the only warm light in the scene",
+   "matte grey cast metal machine body with brushed steel guide rods and small handwheels",
+   "subject group low in the frame, between about 66 and 92 percent of image height, above a narrow calm dark floor strip; the upper 65 percent is an empty dark blue-anthracite surface"
+  ],
+  "checkpoints": [
+   "The cutter engages the blade plausibly and the key is firmly clamped; no sparks and no hands.",
+   "The machine has no nameplate, no lettering and no scale with digits; the key head has no emblem.",
+   "Cool dusk light with exactly one warm light accent; the upper 65 percent of the image is empty negative space.",
+   "The background is a calm dark wall with no shelves or signs and no recognisable workshop room."
+  ]
+ },
+ "H02b-M": {
+  "must_show": [
+   "one compact key cutting machine on a dark steel workbench, seen straight-on from the front so that the clamp and the cutter face the camera",
+   "one car key with a plain black plastic head, its blade clamped in the vice jaw",
+   "a small milling cutter cutting notches into the blade",
+   "fine bright metal shavings lying on the vice jaw and on the workbench",
+   "one small warm work lamp on an articulated arm lighting the clamp and the cutter from above, the only warm light in the scene",
+   "matte grey cast metal machine body with brushed steel guide rods and small handwheels",
+   "subject group low in the frame, between about 66 and 92 percent of image height, above a narrow calm dark floor strip; the upper 65 percent is an empty dark blue-anthracite surface"
+  ],
+  "checkpoints": [
+   "The cutter engages the blade plausibly and the key is firmly clamped; no sparks and no hands.",
+   "The machine has no nameplate, no lettering and no scale with digits; the key head has no emblem.",
+   "Cool dusk light with exactly one warm light accent; the upper 65 percent of the image is empty negative space.",
+   "The background is a calm dark wall with no shelves or signs and no recognisable workshop room."
+  ]
+ },
+ "H02c-M": {
+  "must_show": [
+   "one compact key cutting machine on a dark steel workbench, seen straight-on from the side at the height of the cutting head",
+   "one car key with a plain black plastic head, its blade clamped in the vice jaw",
+   "a small milling cutter cutting notches into the blade",
+   "fine bright metal shavings lying on the vice jaw and on the workbench",
+   "one small warm work lamp on an articulated arm lighting the clamp and the cutter from the right side, the only warm light in the scene",
+   "matte grey cast metal machine body with brushed steel guide rods and small handwheels",
+   "subject group low in the frame, between about 66 and 92 percent of image height, above a narrow calm dark floor strip; the upper 65 percent is an empty dark blue-anthracite surface"
+  ],
+  "checkpoints": [
+   "The cutter engages the blade plausibly and the key is firmly clamped; no sparks and no hands.",
+   "The machine has no nameplate, no lettering and no scale with digits; the key head has no emblem.",
+   "Cool dusk light with exactly one warm light accent; the upper 65 percent of the image is empty negative space.",
+   "The background is a calm dark wall with no shelves or signs and no recognisable workshop room."
+  ]
+ },
+ "H03a-M": {
+  "must_show": [
+   "one dark matte natural stone shelf slab mounted on a dark blue-anthracite wall as the base of a calm still life",
+   "exactly three objects on the slab: a modern flip remote car key with its blade folded out and plain unmarked buttons, a single nickel house key, and a small round transponder key fob",
+   "the three objects loosely arranged side by side with small gaps between them",
+   "camera looks straight at the wall from slightly above the slab, so the top faces of the three objects are clearly visible",
+   "a narrow warm light beam from a small spotlight at the right side rakes across the stone surface and lights the objects from the side with soft shadows",
+   "the subject group sits low in the frame, between about 66 and 92 percent of the image height, above a narrow calm dark floor strip",
+   "the upper 65 percent of the image is an empty, very dark blue-anthracite surface with fine texture and no objects"
+  ],
+  "checkpoints": [
+   "Show exactly three objects, the flip remote car key, the house key and the transponder key fob, with nothing else on the slab.",
+   "The remote key shows no emblem and its buttons show no symbols; the house key has a plausible bit.",
+   "Show the stone slab as a wall-mounted console seen straight on; the upper 65 percent of the image stays empty negative space.",
+   "Light the scene with warm sidelight from the side, otherwise cool dusk light."
+  ]
+ },
+ "H03b-M": {
+  "must_show": [
+   "one dark matte natural stone shelf slab mounted on a dark blue-anthracite wall as the base of a calm still life",
+   "exactly one modern flip remote car key with its blade folded in and plain unmarked buttons on the slab",
+   "exactly one single nickel house key resting partly on the car key",
+   "exactly one small round transponder key fob in front of the other two keys",
+   "camera looks straight at the wall from slightly above the slab, so the top faces of the three objects are clearly visible",
+   "a narrow warm light beam from a small spotlight at the right side rakes across the stone surface and lights the objects from the side with soft shadows",
+   "the subject group sits low in the frame, between about 66 and 92 percent of the image height, above a narrow calm dark floor strip, with the upper 65 percent an empty, very dark blue-anthracite surface"
+  ],
+  "checkpoints": [
+   "Show exactly three objects, the flip remote car key, the house key and the transponder key fob, with nothing else on the slab.",
+   "The remote key shows no emblem and its buttons show no symbols; the house key has a plausible bit.",
+   "Show the stone slab as a wall-mounted console seen straight on; the upper 65 percent of the image stays empty negative space.",
+   "Light the scene with warm sidelight from the side, otherwise cool dusk light."
+  ]
+ },
+ "H03c-M": {
+  "must_show": [
+   "one dark matte natural stone shelf slab mounted on a dark blue-anthracite wall as the base of a calm still life",
+   "exactly one modern flip remote car key with its blade folded out and plain unmarked buttons on the slab",
+   "the three objects loosely arranged side by side with small gaps between them",
+   "exactly one single nickel house key among them",
+   "exactly one small round transponder key fob among them",
+   "camera looks straight at the wall from slightly above the slab, so the top faces of the three objects are clearly visible",
+   "a narrow warm light beam from a small spotlight at the left side rakes across the stone surface and lights the objects from the side with soft shadows"
+  ],
+  "checkpoints": [
+   "Show exactly three objects, the flip remote car key, the house key and the transponder key fob, with nothing else on the slab.",
+   "The remote key shows no emblem and its buttons show no symbols; the house key has a plausible bit.",
+   "Show the stone slab as a wall-mounted console seen straight on; the upper 65 percent of the image stays empty negative space.",
+   "Light the scene with warm sidelight from the side, otherwise cool dusk light."
+  ]
+ },
+ "L03a": {
+  "must_show": [
+   "close-up of a wall rack made of small open steel compartments",
+   "each compartment holds a neat bundle of uncut car key blanks of one kind",
+   "plain metal blades with black plastic heads, bare flip-key blades and slim blades for smart key emergency keys",
+   "compartment fronts plain and completely unlabelled, without tags, stickers or printed codes",
+   "a white workbench top and a light grey wall at the edge of the frame, softly blurred",
+   "camera at an angle from the front left, the rows of compartments receding diagonally into soft blur, sharp focus on the middle rows"
+  ],
+  "checkpoints": [
+   "No labels, manufacturer names, codes or digits on the compartments or on the key blanks; an image showing any of these is to be discarded.",
+   "Key blanks are plausible: blades without cuts but with a profile groove; no key head shape that could be assigned to a vehicle manufacturer.",
+   "The rack looks neutral and nothing suggests a photo of a real shop; an image that looks like a photo of a real shop is to be discarded. No hand and no key held in front of the rack."
+  ]
+ },
+ "L03b": {
+  "must_show": [
+   "close-up of a wall rack made of small open steel compartments",
+   "each compartment holds a neat bundle of uncut car key blanks of one kind",
+   "plain metal blades with black plastic heads, bare flip-key blades and slim blades for smart key emergency keys",
+   "compartment fronts plain and completely unlabelled, without tags, stickers or printed codes",
+   "a white workbench top and a light grey wall at the edge of the frame, softly blurred",
+   "straight frontal view of the rack, the compartments forming a calm, even grid across the frame, sharp focus in the centre"
+  ],
+  "checkpoints": [
+   "No labels, manufacturer names, codes or digits on the compartments or on the key blanks; an image showing any of these is to be discarded.",
+   "Key blanks are plausible: blades without cuts but with a profile groove; no key head shape that could be assigned to a vehicle manufacturer.",
+   "The rack looks neutral and nothing suggests a photo of a real shop; an image that looks like a photo of a real shop is to be discarded. No hand and no key held in front of the rack."
+  ]
+ },
+ "L04a": {
+  "must_show": [
+   "an opened remote car key lying on a light grey repair mat on a bright workbench",
+   "the plastic shell split into two halves",
+   "a small dark green circuit board with button contacts lying beside the shell halves",
+   "a plain coin cell battery resting next to the board",
+   "a slim precision screwdriver with a plain grey handle and a small plastic opening lever lying neatly at the edge of the mat",
+   "a white wall and a small green plant in the soft background",
+   "three-quarter view from the front, slightly from above, the opened key in the centre and in sharp focus"
+  ],
+  "checkpoints": [
+   "The circuit board shows no lettering and no component numbers, and the coin cell shows no print; an image with any lettering or component numbers on the circuit board or any print on the coin cell is to be discarded.",
+   "The parts fit together: the shell has a battery compartment, the circuit board matches the size of the shell, and the key blade is attached to the shell.",
+   "The screwdriver and the opening lever show no logo, and the shell shows no emblem."
+  ]
+ },
+ "L04b": {
+  "must_show": [
+   "an opened remote car key lying on a light grey repair mat on a bright workbench",
+   "the plastic shell split into two halves",
+   "a small dark green circuit board with button contacts lying beside the shell halves",
+   "a plain coin cell battery resting next to the board",
+   "a slim precision screwdriver with a plain grey handle and a small plastic opening lever lying neatly at the edge of the mat",
+   "a white wall and a small green plant in the soft background",
+   "low camera angle from the front right, the circuit board and the opened shell in sharp focus in the centre, the tools softly blurred at the edge"
+  ],
+  "checkpoints": [
+   "The circuit board shows no lettering and no component numbers, and the coin cell shows no print; an image with any lettering or component numbers on the circuit board or any print on the coin cell is to be discarded.",
+   "The parts fit together: the shell has a battery compartment, the circuit board matches the size of the shell, and the key blade is attached to the shell.",
+   "The screwdriver and the opening lever show no logo, and the shell shows no emblem."
+  ]
+ },
+ "R04a": {
+  "must_show": [
+   "the entrance of a modern apartment building with a glass and anthracite aluminium front door",
+   "a vertical brushed stainless steel pull handle and a profile cylinder in the door",
+   "a brushed stainless steel bell panel mounted on the light rendered wall beside the door",
+   "one column of plain round buttons on the bell panel, with no name fields, labels or numbers",
+   "a clean light grey stone step and a small ornamental grass in a planter",
+   "soft daylight",
+   "seen from a slight three-quarter angle at eye level, the pull handle and the bell panel sit in the centre of the frame"
+  ],
+  "checkpoints": [
+   "The bell panel has no name fields, signs or numbers, and no house number or labelled letterbox is visible.",
+   "The image clearly shows an apartment building entrance with a bell panel; there is no camera and no detector of any kind, such as a motion detector or alarm sensor, anywhere in the image, including built into the bell panel.",
+   "There is no light grey front door, no long escutcheon plate and no box tree.",
+   "The outdoor scene is bright and naturally lit."
+  ]
+ },
+ "R04b": {
+  "must_show": [
+   "the entrance of a modern apartment building with a glass and anthracite aluminium front door",
+   "a vertical brushed stainless steel pull handle and a profile cylinder in the door",
+   "a brushed stainless steel bell panel mounted on the light rendered wall beside the door",
+   "one column of plain round buttons on the bell panel, with no name fields, labels or numbers",
+   "a clean light grey stone step and a small ornamental grass in a planter",
+   "soft daylight",
+   "close-up from a three-quarter angle from the right, the bell panel and the pull handle with the cylinder fill the centre of the frame"
+  ],
+  "checkpoints": [
+   "The bell panel has no name fields, signs or numbers, and no house number or labelled letterbox is visible.",
+   "The image clearly shows an apartment building entrance with a bell panel; there is no camera and no detector of any kind, such as a motion detector or alarm sensor, anywhere in the image, including built into the bell panel.",
+   "There is no light grey front door, no long escutcheon plate and no box tree.",
+   "The outdoor scene is bright and naturally lit."
+  ]
+ },
+ "L50a": {
+  "must_show": [
+   "close-up of the control panel on the tiller of a four-wheeled mobility scooter",
+   "a key inserted in the round key switch in the middle of the panel",
+   "a plain rotary knob without markings",
+   "a few round buttons without symbols",
+   "a dark blank display",
+   "the panel framed by the two handlebar grips",
+   "seen from the seat slightly from above, with the front basket softly blurred below and a bright garden path behind"
+  ],
+  "checkpoints": [
+   "The control panel shows no digits, scales, symbols or brand marks; the rotary knob, the buttons and the display are blank.",
+   "The key sits plausibly inside the round key switch.",
+   "No person and no hands are visible."
+  ]
+ },
+ "K20a": {
+  "must_show": [
+   "one single euro-profile knob cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the left half ends in a flat end face",
+   "a round turning knob fixed on the axis of the right half",
+   "the cam in the middle, pointing down",
+   "the threaded fixing hole visible in the web below the cam"
+  ],
+  "checkpoints": [
+   "Exact side view without perspective: no end face and no keyway visible.",
+   "The knob sits coaxially on the cylinder axis and does not float.",
+   "The cam sits in the middle; the threaded fixing hole is in the web below it.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K20b": {
+  "must_show": [
+   "one single euro-profile knob cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the right half ends in a flat end face",
+   "a round turning knob fixed on the axis of the left half",
+   "the cam in the middle, pointing down",
+   "the threaded fixing hole visible in the web below the cam"
+  ],
+  "checkpoints": [
+   "Exact side view without perspective: no end face and no keyway visible.",
+   "The knob sits coaxially on the cylinder axis and does not float.",
+   "The cam sits in the middle; the threaded fixing hole is in the web below it.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K20c": {
+  "must_show": [
+   "one single euro-profile knob cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the left half ends in a flat end face",
+   "an oval turning knob with a flat grip fixed on the axis of the right half",
+   "the cam in the middle, pointing down",
+   "the threaded fixing hole visible in the web below the cam"
+  ],
+  "checkpoints": [
+   "Exact side view without perspective: no end face and no keyway visible.",
+   "The knob sits coaxially on the cylinder axis and does not float.",
+   "The cam sits in the middle; the threaded fixing hole is in the web below it.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K21a": {
+  "must_show": [
+   "one single euro-profile half cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the cylinder body with the keyway end on the left",
+   "the rotating cam near the right end of the body, pointing down",
+   "the threaded fixing hole visible in the web just beside the cam"
+  ],
+  "checkpoints": [
+   "Only one cylinder half with the cam at its inner end; no second cylinder body.",
+   "Exact side view without perspective: no end face visible.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K21b": {
+  "must_show": [
+   "one single euro-profile half cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the cylinder body with the keyway end on the right",
+   "the rotating cam near the left end of the body, pointing down",
+   "the threaded fixing hole visible in the web just beside the cam"
+  ],
+  "checkpoints": [
+   "Only one cylinder half with the cam at its inner end; no second cylinder body.",
+   "Exact side view without perspective: no end face visible.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ },
+ "K21c": {
+  "must_show": [
+   "one single euro-profile half cylinder in nickel-plated brass with a satin finish, without any key and without any stamped or engraved marks",
+   "exact side view perpendicular to the cylinder axis, the long side facing the camera",
+   "the cylinder lying horizontally, the round upper body at the top and the narrower lower web at the bottom",
+   "the cylinder body with the keyway end on the left",
+   "the rotating cam near the right end of the body, turned slightly so that its rounded tip shows below the web",
+   "the threaded fixing hole visible in the web just beside the cam"
+  ],
+  "checkpoints": [
+   "Only one cylinder half with the cam at its inner end; no second cylinder body.",
+   "Exact side view without perspective: no end face visible.",
+   "Nickel-plated silver surface, not brass yellow; no stamped marks, no logo."
+  ]
+ }
+}

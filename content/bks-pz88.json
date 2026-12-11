@@ -1,0 +1,188 @@
+{
+  "_quelle": "Preisliste der Inhaberin „BKS_PZ88_Preisliste.xlsx“ vom 28.11.2026 (Reiter Zylinderpreise, Preisregeln, Schlüsselanzahl). Die Rohdatei liegt nur lokal unter _werkstatt/ausbau/daten/inhaberin-2026-11-28/. Alle 432 Preise der Datei folgen aus den Regeln unten; die Prüfung steht in src/lib/bks-pz88/preisliste.test.ts.",
+  "id": "bks-pz88",
+  "name": "BKS PZ 88",
+  "angebot": "Sperrschließung ohne Sicherungskarte, Ausführung Messing vernickelt",
+  "lieferumfang": "Servicezylinder. Die Typnummer bezeichnet die BKS-Servicebaureihe, keine maßbezogene Bestellnummer.",
+  "technischeGrundlage": "BKS Leistungskatalog Schließzylinder 04/2025, Seiten 139 und 142 bis 143",
+  "preisstand": "2026-11-28",
+  "regeln": {
+    "doppelzylinderCents": 2990,
+    "gefahrenfunktionAufpreisCents": 500,
+    "knaufzylinderCents": 4490,
+    "halbzylinderCents": 1990,
+    "verlaengerungJeStufeUndSeiteCents": 300,
+    "grundMm": 30,
+    "stufeMm": 5,
+    "ersteStufeAbMm": 35,
+    "schluesselInklusive": 3,
+    "schluesselCents": 1490,
+    "schluesselMin": 1,
+    "schluesselMax": 50
+  },
+  "ausfuehrungen": [
+    {
+      "id": "doppel-standard",
+      "servicetyp": 8890,
+      "bauform": "doppelzylinder",
+      "funktion": "standard",
+      "label": "Doppelzylinder",
+      "funktionLabel": "Standard",
+      "aussenMm": [
+        27,
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "innenMm": [
+        27,
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "gefahrenfunktionAufpreis": false
+    },
+    {
+      "id": "doppel-gf-einseitig",
+      "servicetyp": 8892,
+      "bauform": "doppelzylinder",
+      "funktion": "gf-einseitig-aussen",
+      "label": "Doppelzylinder",
+      "funktionLabel": "Einseitige Gefahrenfunktion außen",
+      "aussenMm": [
+        27
+      ],
+      "innenMm": [
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "gefahrenfunktionAufpreis": true
+    },
+    {
+      "id": "doppel-gf-beidseitig",
+      "servicetyp": 8893,
+      "bauform": "doppelzylinder",
+      "funktion": "gf-beidseitig",
+      "label": "Doppelzylinder",
+      "funktionLabel": "Beidseitige Gefahrenfunktion",
+      "aussenMm": [
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "innenMm": [
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "gefahrenfunktionAufpreis": true
+    },
+    {
+      "id": "knauf",
+      "servicetyp": 8896,
+      "bauform": "knaufzylinder",
+      "funktion": "gf-einseitig-inklusive",
+      "label": "Knaufzylinder",
+      "funktionLabel": "Einseitige Gefahrenfunktion inklusive",
+      "aussenMm": [
+        27,
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "innenMm": [
+        27,
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ]
+    },
+    {
+      "id": "halb",
+      "servicetyp": 8891,
+      "bauform": "halbzylinder",
+      "funktion": "standard",
+      "label": "Halbzylinder",
+      "funktionLabel": "Standard",
+      "aussenMm": [
+        27,
+        31,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ]
+    }
+  ],
+  "hinweise": {
+    "knauf": "Das Innenmaß ist die Knaufseite. Die einseitige Gefahrenfunktion ist enthalten; einen eigenen Aufpreis dafür gibt es beim Knaufzylinder nicht.",
+    "halb": "Bestellmaß ist die Länge der Schlüsselseite.",
+    "gfEinseitig": "Das Außenmaß bezeichnet die Seite mit Gefahrenfunktion; diese Ausführung gibt es mit 27 mm außen.",
+    "verlaengerung": "27 und 31 mm ohne Zuschlag. Ab 35 mm eine Stufe, danach alle 5 mm eine weitere, je Seite.",
+    "schluessel": "Drei Schlüssel sind je Schließung enthalten, einmal über alle zugehörigen Zylinder hinweg. Ein bis drei Schlüssel kosten dasselbe.",
+    "freilauf": "Für die angebotenen PZ-88-Servicebaureihen ist keine Freilauf-Variante ausgewiesen."
+  }
+}

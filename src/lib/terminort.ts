@@ -4,14 +4,18 @@
    statt, Kundinnen und Kunden reisen an. Bedeutung von `location`:
    - `werkstatt` — in der Werkstatt; bei Leistungen am Fahrzeug mit Fahrzeug
      (`quote.requiresVehicleOnSite`),
-   - `vor-ort` — beim Kunden. Nur nach individueller Prüfung von Aufwand und
-     Kosten und nur vom Team gesetzt (Telefontermin), nie von der Buchung.
+   - `vor-ort` — beim Kunden. Die Buchung setzt ihn nur für Leistungen beim
+     Fahrzeug (`LEISTUNGEN_BEIM_KUNDEN`, heute die Fahrzeugöffnung, siehe
+     `buchungsOrt`); Ort und Anfahrt klärt das Team danach telefonisch. Jeder
+     andere Einsatz beim Kunden nur nach individueller Prüfung von Aufwand und
+     Kosten und nur vom Team gesetzt (Telefontermin).
    Reine Funktionen, nur relative Importe: Mailvorlagen und Endpunkte im
    Backend laden diese Datei ebenfalls.
    ========================================================================== */
 
+import { EIGENBEREICH_STANDARD, eigenbereichMuster, plzPasst } from './auftragsweg';
 import { angabe, firmaVeroeffentlichbar, standort } from './rechtliches/firma';
-import type { AppointmentInfo, BusinessRecord, CompanyLocation, CompanyProfile } from './types';
+import type { AppointmentInfo, BusinessRecord, CompanyLocation, CompanyProfile, OwnArea } from './types';
 
 /** Außeneinsätze nur nach Prüfung — Wortlaut für Assistent, Mails und Hinweise. */
 export const AUSSENEINSATZ_HINWEIS =
@@ -33,13 +37,17 @@ export function buchungsOrt(leistung: string | null | undefined): AppointmentInf
   return terminBeimKunden(leistung) ? 'vor-ort' : 'werkstatt';
 }
 
-/** Hinweis für Leistungen beim Kunden — Assistent und Bestätigung. */
-export const BEIM_KUNDEN_HINWEIS =
-  'Die Leistung findet bei Ihrem Fahrzeug statt. Ort und Anfahrt klären wir nach der Buchung telefonisch mit Ihnen; '
-  + 'außerhalb von Wetzlar und Umgebung nur nach individueller Prüfung von Aufwand und Kosten.';
+/**
+ * Hinweis für Leistungen beim Kunden — Assistent und Bestätigung. `bereich` ist die Bezeichnung des
+ * regionalen Eigenbereichs aus den Einstellungen (Reiter Termine, FA-KERN-03).
+ */
+export function beimKundenHinweis(bereich: string = EIGENBEREICH_STANDARD.label): string {
+  return 'Die Leistung findet bei Ihrem Fahrzeug statt. Ort und Anfahrt klären wir nach der Buchung telefonisch mit Ihnen; '
+    + `außerhalb von ${bereich.trim() || EIGENBEREICH_STANDARD.label} nur nach individueller Prüfung von Aufwand und Kosten.`;
+}
 
-/** Leitbereich der Werkstatt (Wetzlar und Umgebung). */
-const PLZ_REGION = '35';
+/** Hinweis mit der Standardbezeichnung des Eigenbereichs. */
+export const BEIM_KUNDEN_HINWEIS = beimKundenHinweis();
 
 /**
  * Anschrift der Werkstatt: der gepflegte Standort („Werkstatt und Abholung“),
@@ -58,7 +66,7 @@ export function werkstattAnschrift(company: CompanyProfile | undefined): Company
   return { label: 'Werkstatt', street, postalCode, city };
 }
 
-/** „Langgasse 70, 35576 Wetzlar“. */
+/** „Langgasse 61, 35576 Wetzlar“. */
 export function anschriftEinzeilig(anschrift: Pick<CompanyLocation, 'street' | 'postalCode' | 'city'>): string {
   return `${anschrift.street}, ${anschrift.postalCode} ${anschrift.city}`;
 }
@@ -77,7 +85,7 @@ export interface TerminOrtOptionen {
 
 /**
  * Ort für Kundinnen und Kunden, z. B. „In unserer Werkstatt, mit Fahrzeug
- * (Langgasse 70, 35576 Wetzlar)“ oder „Bei Ihnen vor Ort (nach Absprache)“.
+ * (Langgasse 61, 35576 Wetzlar)“ oder „Bei Ihnen vor Ort (nach Absprache)“.
  */
 export function terminOrtText(termin: Pick<AppointmentInfo, 'location'>, optionen: TerminOrtOptionen = {}): string {
   if (termin.location === 'vor-ort') return 'Bei Ihnen vor Ort (nach Absprache)';
@@ -95,14 +103,15 @@ export function vorgangOrtText(
 }
 
 /**
- * Liegt die Anschrift außerhalb der Region der Werkstatt (PLZ-Bereich 35)?
+ * Liegt die Anschrift außerhalb des regionalen Eigenbereichs der Werkstatt? Die Muster stehen in den
+ * Einstellungen (Reiter Termine, FA-KERN-03); ohne Angabe gilt der Rückfall `35*`.
  * Erst mit vollständiger Postleitzahl — beim Tippen erscheint nichts.
  */
-export function ausserhalbDerRegion(postleitzahl: string, land = 'Deutschland'): boolean {
+export function ausserhalbDerRegion(postleitzahl: string, land = 'Deutschland', eigenbereich?: OwnArea): boolean {
   const plz = postleitzahl.trim();
   if (!/^\d{4,5}$/.test(plz)) return false;
   if (land !== 'Deutschland') return true;
-  return plz.length === 5 && !plz.startsWith(PLZ_REGION);
+  return plz.length === 5 && !plzPasst(plz, eigenbereichMuster(eigenbereich));
 }
 
 /** Hinweis für Anfragen von außerhalb der Region. */

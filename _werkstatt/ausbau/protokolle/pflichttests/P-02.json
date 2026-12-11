@@ -1,0 +1,733 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-02",
+  "titel": "Motorrad und Kleinstfahrzeuge: Datenbank, alternative Dokumente, Fotos, Anfrage, Admin",
+  "zeit": "2026-11-29T02:15:01.953Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 20779
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 16797
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 16481
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 16777
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-02-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-02",
+      "titel": "Motorrad und Kleinstfahrzeuge: Datenbank, alternative Dokumente, Fotos, Anfrage, Admin",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Motorrad: Seite /motorradschluessel/anfrage",
+          "erwartung": "Schritt „Welches Motorrad ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 792
+        },
+        {
+          "nr": 2,
+          "name": "Fehlerfall: Weiter ohne Hersteller und Modell",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 629
+        },
+        {
+          "nr": 3,
+          "name": "Datenbank: Suche „Honda“ liefert Modelle, Auswahl übernimmt Hersteller und Modell",
+          "erwartung": "Treffer aus der Fahrzeugdatenbank, Felder gefüllt",
+          "ergebnis": "ok",
+          "detail": "Treffer 0, gewählt „Honda CBF125NA“ → Honda / CBF125NA",
+          "dauer_ms": 992
+        },
+        {
+          "nr": 4,
+          "name": "„Zurück“ ohne Datenverlust",
+          "erwartung": "Hersteller und Modell bleiben",
+          "ergebnis": "ok",
+          "detail": "zurück zu „Welches Motorrad ist es?“, Wert erhalten: ja, wieder vor zu „Ihr Schlüssel“",
+          "dauer_ms": 1898
+        },
+        {
+          "nr": 5,
+          "name": "Fehlerfall: falsche Datei als Fahrzeugschein (Text mit .jpg-Endung)",
+          "erwartung": "Server lehnt ab, Meldung sichtbar",
+          "ergebnis": "ok",
+          "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
+          "dauer_ms": 657
+        },
+        {
+          "nr": 6,
+          "name": "Fahrzeugschein und drei Schlüsselfotos hochgeladen",
+          "erwartung": "mindestens vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 5, Fehler 0",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 7,
+          "name": "Motorrad: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0049; Schritte Ihr Schlüssel → Unterlagen und Fotos → Ihr Anliegen in einem Satz → Kontakt → Angaben prüfen und Anfrage absenden",
+          "dauer_ms": 1340
+        },
+        {
+          "nr": 8,
+          "name": "Kleinstfahrzeug: Seite /roller-und-kleinstfahrzeuge/anfrage",
+          "erwartung": "Schritt „Welcher Roller ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 664
+        },
+        {
+          "nr": 9,
+          "name": "Alternative Dokumente: Ohne Fahrzeugschein werden Ersatznachweis und Typenschild verlangt",
+          "erwartung": "Upload-Felder „ersatznachweis“ und „typenschild“, kein Fahrzeugschein-Feld",
+          "ergebnis": "ok",
+          "detail": "anfrage-ersatznachweis-gallery, anfrage-typenschild-gallery, anfrage-roller-schluessel-vorderseite-gallery, anfrage-roller-schluessel-rueckseite-gallery, anfrage-roller-schluessel-spitze-gallery",
+          "dauer_ms": 3
+        },
+        {
+          "nr": 10,
+          "name": "Kleinstfahrzeug: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0050",
+          "dauer_ms": 951
+        },
+        {
+          "nr": 11,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1680
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0049 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 106, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 37
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0049",
+          "dauer_ms": 1737
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "erwartung": "Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "ergebnis": "ok",
+          "detail": "fahrzeugschein/fahrzeugschein, fahrzeugschein/fahrzeugschein, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Motorrad: Status „Neu“",
+          "erwartung": "Motorrad: Status „Neu“",
+          "ergebnis": "ok",
+          "detail": "neu",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0050 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 107, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 27
+        },
+        {
+          "nr": 17,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0050",
+          "dauer_ms": 1749
+        },
+        {
+          "nr": 18,
+          "name": "Admin: Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "erwartung": "Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "ergebnis": "ok",
+          "detail": "dokument/ersatznachweis, dokument/typenschild, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 19,
+          "name": "Admin: Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "erwartung": "Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Versicherungskennzeichen",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0049",
+          "id": 106,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        },
+        {
+          "nummer": "SM24-A-2026-0050",
+          "id": 107,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-02/P-02-desktop-01-motorrad-unterlagen.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-desktop-02-motorrad-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-desktop-03-roller-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-desktop-04-admin-sm24-a-2026-0049.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-desktop-05-admin-sm24-a-2026-0050.jpg"
+      ],
+      "dauer_ms": 20779,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-02",
+      "titel": "Motorrad und Kleinstfahrzeuge: Datenbank, alternative Dokumente, Fotos, Anfrage, Admin",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Motorrad: Seite /motorradschluessel/anfrage",
+          "erwartung": "Schritt „Welches Motorrad ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 772
+        },
+        {
+          "nr": 2,
+          "name": "Datenbank: Suche „Honda“ liefert Modelle, Auswahl übernimmt Hersteller und Modell",
+          "erwartung": "Treffer aus der Fahrzeugdatenbank, Felder gefüllt",
+          "ergebnis": "ok",
+          "detail": "Treffer 0, gewählt „Honda CBF125NA“ → Honda / CBF125NA",
+          "dauer_ms": 1022
+        },
+        {
+          "nr": 3,
+          "name": "Fahrzeugschein und drei Schlüsselfotos hochgeladen",
+          "erwartung": "mindestens vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 4, Fehler 0",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 4,
+          "name": "Motorrad: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0051; Schritte Welches Motorrad ist es? → Ihr Schlüssel → Unterlagen und Fotos → Ihr Anliegen in einem Satz → Kontakt → Angaben prüfen und Anfrage absenden",
+          "dauer_ms": 1263
+        },
+        {
+          "nr": 5,
+          "name": "Kleinstfahrzeug: Seite /roller-und-kleinstfahrzeuge/anfrage",
+          "erwartung": "Schritt „Welcher Roller ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 662
+        },
+        {
+          "nr": 6,
+          "name": "Alternative Dokumente: Ohne Fahrzeugschein werden Ersatznachweis und Typenschild verlangt",
+          "erwartung": "Upload-Felder „ersatznachweis“ und „typenschild“, kein Fahrzeugschein-Feld",
+          "ergebnis": "ok",
+          "detail": "anfrage-ersatznachweis-gallery, anfrage-typenschild-gallery, anfrage-roller-schluessel-vorderseite-gallery, anfrage-roller-schluessel-rueckseite-gallery, anfrage-roller-schluessel-spitze-gallery",
+          "dauer_ms": 3
+        },
+        {
+          "nr": 7,
+          "name": "Kleinstfahrzeug: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0052",
+          "dauer_ms": 1676
+        },
+        {
+          "nr": 8,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1675
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0051 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 108, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 34
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0051",
+          "dauer_ms": 1690
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "erwartung": "Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "ergebnis": "ok",
+          "detail": "fahrzeugschein/fahrzeugschein, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Motorrad: Status „Neu“",
+          "erwartung": "Motorrad: Status „Neu“",
+          "ergebnis": "ok",
+          "detail": "neu",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0052 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 109, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 27
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0052",
+          "dauer_ms": 1712
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "erwartung": "Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "ergebnis": "ok",
+          "detail": "dokument/ersatznachweis, dokument/typenschild, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "erwartung": "Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Versicherungskennzeichen",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0051",
+          "id": 108,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        },
+        {
+          "nummer": "SM24-A-2026-0052",
+          "id": 109,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-02/P-02-iphone-01-motorrad-unterlagen.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-iphone-02-motorrad-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-iphone-03-roller-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-iphone-04-admin-sm24-a-2026-0051.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-iphone-05-admin-sm24-a-2026-0052.jpg"
+      ],
+      "dauer_ms": 16797,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-02",
+      "titel": "Motorrad und Kleinstfahrzeuge: Datenbank, alternative Dokumente, Fotos, Anfrage, Admin",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Motorrad: Seite /motorradschluessel/anfrage",
+          "erwartung": "Schritt „Welches Motorrad ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 795
+        },
+        {
+          "nr": 2,
+          "name": "Datenbank: Suche „Honda“ liefert Modelle, Auswahl übernimmt Hersteller und Modell",
+          "erwartung": "Treffer aus der Fahrzeugdatenbank, Felder gefüllt",
+          "ergebnis": "ok",
+          "detail": "Treffer 0, gewählt „Honda CBF125NA“ → Honda / CBF125NA",
+          "dauer_ms": 891
+        },
+        {
+          "nr": 3,
+          "name": "Fahrzeugschein und drei Schlüsselfotos hochgeladen",
+          "erwartung": "mindestens vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 4, Fehler 0",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 4,
+          "name": "Motorrad: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0053; Schritte Welches Motorrad ist es? → Ihr Schlüssel → Unterlagen und Fotos → Ihr Anliegen in einem Satz → Kontakt → Angaben prüfen und Anfrage absenden",
+          "dauer_ms": 806
+        },
+        {
+          "nr": 5,
+          "name": "Kleinstfahrzeug: Seite /roller-und-kleinstfahrzeuge/anfrage",
+          "erwartung": "Schritt „Welcher Roller ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 650
+        },
+        {
+          "nr": 6,
+          "name": "Alternative Dokumente: Ohne Fahrzeugschein werden Ersatznachweis und Typenschild verlangt",
+          "erwartung": "Upload-Felder „ersatznachweis“ und „typenschild“, kein Fahrzeugschein-Feld",
+          "ergebnis": "ok",
+          "detail": "anfrage-ersatznachweis-gallery, anfrage-typenschild-gallery, anfrage-roller-schluessel-vorderseite-gallery, anfrage-roller-schluessel-rueckseite-gallery, anfrage-roller-schluessel-spitze-gallery",
+          "dauer_ms": 3
+        },
+        {
+          "nr": 7,
+          "name": "Kleinstfahrzeug: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0054",
+          "dauer_ms": 1259
+        },
+        {
+          "nr": 8,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1638
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0053 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 110, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 34
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0053",
+          "dauer_ms": 1666
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "erwartung": "Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "ergebnis": "ok",
+          "detail": "fahrzeugschein/fahrzeugschein, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Motorrad: Status „Neu“",
+          "erwartung": "Motorrad: Status „Neu“",
+          "ergebnis": "ok",
+          "detail": "neu",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0054 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 111, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 29
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0054",
+          "dauer_ms": 1599
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "erwartung": "Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "ergebnis": "ok",
+          "detail": "dokument/ersatznachweis, dokument/typenschild, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "erwartung": "Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Versicherungskennzeichen",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0053",
+          "id": 110,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        },
+        {
+          "nummer": "SM24-A-2026-0054",
+          "id": 111,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-02/P-02-ipad-01-motorrad-unterlagen.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-ipad-02-motorrad-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-ipad-03-roller-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-ipad-04-admin-sm24-a-2026-0053.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-ipad-05-admin-sm24-a-2026-0054.jpg"
+      ],
+      "dauer_ms": 16481,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-02",
+      "titel": "Motorrad und Kleinstfahrzeuge: Datenbank, alternative Dokumente, Fotos, Anfrage, Admin",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Motorrad: Seite /motorradschluessel/anfrage",
+          "erwartung": "Schritt „Welches Motorrad ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 808
+        },
+        {
+          "nr": 2,
+          "name": "Datenbank: Suche „Honda“ liefert Modelle, Auswahl übernimmt Hersteller und Modell",
+          "erwartung": "Treffer aus der Fahrzeugdatenbank, Felder gefüllt",
+          "ergebnis": "ok",
+          "detail": "Treffer 0, gewählt „Honda CBF125NA“ → Honda / CBF125NA",
+          "dauer_ms": 1014
+        },
+        {
+          "nr": 3,
+          "name": "Fahrzeugschein und drei Schlüsselfotos hochgeladen",
+          "erwartung": "mindestens vier Dateien „Gespeichert“",
+          "ergebnis": "ok",
+          "detail": "gespeichert 4, Fehler 0",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 4,
+          "name": "Motorrad: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0055; Schritte Welches Motorrad ist es? → Ihr Schlüssel → Unterlagen und Fotos → Ihr Anliegen in einem Satz → Kontakt → Angaben prüfen und Anfrage absenden",
+          "dauer_ms": 1260
+        },
+        {
+          "nr": 5,
+          "name": "Kleinstfahrzeug: Seite /roller-und-kleinstfahrzeuge/anfrage",
+          "erwartung": "Schritt „Welcher Roller ist es?“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 637
+        },
+        {
+          "nr": 6,
+          "name": "Alternative Dokumente: Ohne Fahrzeugschein werden Ersatznachweis und Typenschild verlangt",
+          "erwartung": "Upload-Felder „ersatznachweis“ und „typenschild“, kein Fahrzeugschein-Feld",
+          "ergebnis": "ok",
+          "detail": "anfrage-ersatznachweis-gallery, anfrage-typenschild-gallery, anfrage-roller-schluessel-vorderseite-gallery, anfrage-roller-schluessel-rueckseite-gallery, anfrage-roller-schluessel-spitze-gallery",
+          "dauer_ms": 3
+        },
+        {
+          "nr": 7,
+          "name": "Kleinstfahrzeug: Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0056",
+          "dauer_ms": 1652
+        },
+        {
+          "nr": 8,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1671
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0055 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 112, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 34
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0055",
+          "dauer_ms": 1667
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "erwartung": "Motorrad: Hersteller und Modell aus der Datenbank, Fahrzeugschein und drei Fotos",
+          "ergebnis": "ok",
+          "detail": "fahrzeugschein/fahrzeugschein, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Motorrad: Status „Neu“",
+          "erwartung": "Motorrad: Status „Neu“",
+          "ergebnis": "ok",
+          "detail": "neu",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0056 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 113, Status neu, Art anfrage, Bereich autoschluessel",
+          "dauer_ms": 48
+        },
+        {
+          "nr": 14,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0056",
+          "dauer_ms": 1690
+        },
+        {
+          "nr": 15,
+          "name": "Admin: Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "erwartung": "Kleinstfahrzeug: Ersatznachweis und Typenschild als Unterlagen",
+          "ergebnis": "ok",
+          "detail": "dokument/ersatznachweis, dokument/typenschild, schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 16,
+          "name": "Admin: Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "erwartung": "Kleinstfahrzeug: Angabe Versicherungskennzeichen im Vorgang",
+          "ergebnis": "ok",
+          "detail": "Versicherungskennzeichen",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0055",
+          "id": 112,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        },
+        {
+          "nummer": "SM24-A-2026-0056",
+          "id": 113,
+          "art": "anfrage",
+          "bereich": "autoschluessel",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-02/P-02-android-01-motorrad-unterlagen.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-android-02-motorrad-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-android-03-roller-zusammenfassung.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-android-04-admin-sm24-a-2026-0055.jpg",
+        "bilder/arbeit/FA-QA-01/P-02/P-02-android-05-admin-sm24-a-2026-0056.jpg"
+      ],
+      "dauer_ms": 16777,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-02",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

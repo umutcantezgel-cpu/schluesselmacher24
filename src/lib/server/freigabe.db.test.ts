@@ -133,19 +133,34 @@ describe('Partner werden', () => {
       summary: [],
       uploads: [],
     });
-    await imBackendSpeichern(auftrag.recordId!, {
-      vermittlung: { status: 'partner-angefragt', partner: Number(partner.id), provisionCent: null, notiz: 'Hamburg' },
+    // Seit FA-KERN-04 beginnt eine Vermittlung mit „neu“; „an Partner vermittelt“ verlangt Zahlung und einen
+    // freigeschalteten Partnerbetrieb (src/lib/partner/vermittlung.db.test.ts). Der Verweis auf die Bewerbung bleibt.
+    // Seit FA-PLATTFORM-01B (Zusatz 9) ist das Altfeld „Bewerbung (alt)“ nur lesbar: Das Backend setzt es nicht
+    // mehr, ein vorhandener Wert (hier wie aus der Zeit davor, über die Datenschicht) bleibt erhalten.
+    await imBackendSpeichern(auftrag.recordId!, { vermittlung: { status: 'neu', provisionCent: null, notiz: 'Hamburg' } });
+    await payload.update({
+      collection: 'vorgaenge',
+      id: Number(auftrag.recordId),
+      data: { vermittlung: { status: 'neu', partner: Number(partner.id), provisionCent: null, notiz: 'Hamburg' } } as never,
+      depth: 0,
+      overrideAccess: true,
     });
+    const anderer = await createRecord({ kind: 'anfrage', area: 'autoschluessel', process: 'gefuehrte-anfrage', contact: kontakt, payload: {}, summary: [], uploads: [] });
+    await imBackendSpeichern(anderer.recordId!, { vermittlung: { status: 'neu', partner: Number(partner.id) } });
+    const vomBackend = (await payload.findByID({ collection: 'vorgaenge', id: Number(anderer.recordId), depth: 0, overrideAccess: true })) as Vorgaenge;
+    expect(vomBackend.vermittlung?.partner ?? null).toBeNull();
+    // Ein weiteres Speichern im Backend lässt den vorhandenen Verweis stehen.
+    await imBackendSpeichern(auftrag.recordId!, {});
 
     const { docs } = await payload.find({
       collection: 'vorgaenge',
-      where: { and: [{ 'vermittlung.partner': { equals: Number(partner.id) } }, { 'vermittlung.status': { equals: 'partner-angefragt' } }] },
+      where: { and: [{ 'vermittlung.partner': { equals: Number(partner.id) } }, { 'vermittlung.status': { equals: 'neu' } }] },
       depth: 0,
       overrideAccess: false,
       user,
     });
     expect(docs.map((d) => String(d.id))).toEqual([auftrag.recordId]);
-    expect((await getRecord(auftrag.recordId!))?.referral).toMatchObject({ status: 'partner-angefragt', partnerId: partner.id });
+    expect((await getRecord(auftrag.recordId!))?.referral).toMatchObject({ status: 'neu', partnerId: partner.id });
 
     const partnerListe = await payload.find({ collection: 'vorgaenge', where: { art: { equals: 'partner' } }, depth: 0 });
     expect(partnerListe.docs.every((d) => d.nummer.startsWith('SM24-N-'))).toBe(true);

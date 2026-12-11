@@ -111,7 +111,7 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
   }
 
   return (
-    <div className="not-prose my-8 rounded-lg border border-border bg-surface p-5 md:p-6">
+    <div className="not-prose my-8 rounded-karte bg-surface-muted p-5 sm:p-6">
       <ul className="divide-y divide-border">
         {kategorien.map((category) => {
           const checked = category.locked ? true : consent[category.id];
@@ -135,9 +135,9 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
                   aria-hidden
                   className={[
                     'flex h-6 w-11 items-center rounded-full p-0.5 transition-colors duration-quick ease-standard',
-                    checked ? 'bg-primary' : 'bg-surface-sunken',
+                    checked ? 'bg-accent' : 'bg-surface-sunken',
                     category.locked || !category.active ? 'opacity-60' : '',
-                    !category.locked && category.active && checked ? 'group-hover:bg-primary-hover' : '',
+                    !category.locked && category.active && checked ? 'group-hover:bg-accent/90' : '',
                     !category.locked && category.active && !checked ? 'group-hover:bg-surface-muted' : '',
                   ].join(' ')}
                 >
@@ -148,7 +148,7 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
                       checked ? 'translate-x-5' : 'translate-x-0',
                     ].join(' ')}
                   >
-                    {checked && <GlyphHaken size={14} className="text-primary" />}
+                    {checked && <GlyphHaken size={14} className="text-accent" />}
                   </span>
                 </span>
                 <span className="sr-only">{category.label} aktivieren</span>
@@ -192,7 +192,7 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
       )}
 
       {consent.updatedAt && (
-        <p className="mt-3 font-mono text-caption tabular-nums text-foreground-muted">
+        <p className="mt-3 text-caption tabular-nums text-foreground-muted">
           Zuletzt gespeichert: {new Date(consent.updatedAt).toLocaleString('de-DE')}
         </p>
       )}

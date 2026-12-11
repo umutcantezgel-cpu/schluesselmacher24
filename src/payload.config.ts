@@ -12,26 +12,38 @@ import sharp from 'sharp';
 import { dateiablage, mailKonfiguration } from './lib/umgebung';
 import { csrfHerkuenfte, payloadGeheimnis, payloadServerUrl, poolKonfiguration } from './payload/betrieb';
 import { AutoschluesselLeistungen } from './payload/collections/AutoschluesselLeistungen';
+import { Bauformen } from './payload/collections/Bauformen';
 import { Benutzer } from './payload/collections/Benutzer';
 import { Einsatzgebiete } from './payload/collections/Einsatzgebiete';
 import { Fahrzeugmarken } from './payload/collections/Fahrzeugmarken';
+import { Hersteller } from './payload/collections/Hersteller';
 import { InterneDateien } from './payload/collections/InterneDateien';
+import { Kategorien } from './payload/collections/Kategorien';
 import { Kundendateien } from './payload/collections/Kundendateien';
 import { Leistungsseiten } from './payload/collections/Leistungsseiten';
 import { Medien } from './payload/collections/Medien';
 import { Nachweise } from './payload/collections/Nachweise';
+import { Orte } from './payload/collections/Orte';
 import { Preisgruppen } from './payload/collections/Preisgruppen';
 import { Preisregeln } from './payload/collections/Preisregeln';
 import { Produkte } from './payload/collections/Produkte';
 import { Ratgeber } from './payload/collections/Ratgeber';
+import { Rubriken } from './payload/collections/Rubriken';
+import { Fahrzeugreihen } from './payload/collections/Fahrzeugreihen';
+import { Partnerbetriebe } from './payload/collections/Partnerbetriebe';
 import { Seiten } from './payload/collections/Seiten';
 import { Sperrtage } from './payload/collections/Sperrtage';
+import { Tutorials } from './payload/collections/Tutorials';
+import { UmbauBeispiele } from './payload/collections/UmbauBeispiele';
 import { Vorgaenge } from './payload/collections/Vorgaenge';
 import { WebhookEreignisse } from './payload/collections/WebhookEreignisse';
 import { Widerrufe } from './payload/collections/Widerrufe';
+import { Bildstellen } from './payload/globals/Bildstellen';
 import { Einstellungen } from './payload/globals/Einstellungen';
 import { Richtwerte } from './payload/globals/Richtwerte';
+import { Systemerklaerungen } from './payload/globals/Systemerklaerungen';
 import { Zylinderkatalog } from './payload/globals/Zylinderkatalog';
+import { Zylindersysteme } from './payload/globals/Zylindersysteme';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -69,22 +81,32 @@ export default buildConfig({
   collections: [
     // Aufträge
     Vorgaenge,
+    Partnerbetriebe,
     Kundendateien,
     Widerrufe,
     // Shop
     Produkte,
+    Kategorien,
+    Hersteller,
+    Bauformen,
     // Autoschlüssel
     Fahrzeugmarken,
+    Fahrzeugreihen,
+    UmbauBeispiele,
     AutoschluesselLeistungen,
     Preisregeln,
     Preisgruppen,
     // Termine
     Sperrtage,
     // Inhalte
+    Rubriken,
     Seiten,
     Leistungsseiten,
     Ratgeber,
+    Tutorials,
     Einsatzgebiete,
+    // Ortsstamm (FA-PLATTFORM-03): alle Gemeinden, nur lesbar, keine Seiten.
+    Orte,
     Nachweise,
     Medien,
     // Verwaltung
@@ -92,7 +114,8 @@ export default buildConfig({
     InterneDateien,
     WebhookEreignisse,
   ],
-  globals: [Zylinderkatalog, Richtwerte, Einstellungen],
+  // Erklärtexte (FA-INHALT-06) und Bildstellen (FA-INHALT-04) in der Gruppe Inhalte.
+  globals: [Zylinderkatalog, Zylindersysteme, Richtwerte, Systemerklaerungen, Bildstellen, Einstellungen],
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: poolKonfiguration(),

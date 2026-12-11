@@ -1,8 +1,8 @@
 import { ButtonLink } from '@/components/ui/button';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
-import { IconSicherungskarte } from '@/components/visual/icons/sicherungskarte';
 import type { CodeLine } from '@/lib/types';
+import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 
 /** Codelinie für Nachschlüssel mit Sicherungskarte. */
 const SICHERUNGSKARTEN_LINIE = 'zy-02';
@@ -21,7 +21,6 @@ export function sicherungskartenLinie(lines: readonly CodeLine[]): CodeLine | un
 
 interface NachbestellenAbschnittProps {
   linie: CodeLine | undefined;
-  nummer: string;
   tone?: 'default' | 'muted';
 }
 
@@ -29,11 +28,11 @@ interface NachbestellenAbschnittProps {
  * Nachbestellweg für Schließungen mit Sicherungskarte (Leitfaden Kap. 09/10): weitere Schlüssel
  * nach Code, mit Foto der Karte. Texte aus der Codelinie und der Katalog-Option „Sicherungskarte“.
  */
-export function NachbestellenAbschnitt({ linie, nummer, tone = 'default' }: NachbestellenAbschnittProps) {
+export function NachbestellenAbschnitt({ linie, tone = 'default' }: NachbestellenAbschnittProps) {
   const punkte = [
     linie
       ? `Code der Schließung eingeben (${linie.codeFormatLabel}).`
-      : 'Code der Schließung eingeben — er steht auf der Sicherungskarte.',
+      : 'Code der Schließung nennen. Er steht auf der Sicherungskarte.',
     linie?.photoUploadHint ?? 'Foto Ihrer Sicherungskarte hochladen.',
     'Nachschlüssel werden nur gegen Vorlage der Sicherungskarte gefertigt.',
   ];
@@ -44,19 +43,20 @@ export function NachbestellenAbschnitt({ linie, nummer, tone = 'default' }: Nach
         <div className="lg:col-span-5">
           <SectionHeading
             id="nachbestellen-titel"
-            nummer={nummer}
-            eyebrow="Nachbestellen"
             title="Schlüssel nachbestellen (mit Sicherungskarte)"
-            lead="Gehört zu Ihrer Schließung eine Sicherungskarte, bestellen Sie weitere Schlüssel direkt nach Code."
+            lead={
+              linie
+                ? 'Gehört zu Ihrer Schließung eine Sicherungskarte, bestellen Sie weitere Schlüssel direkt nach Code.'
+                : 'Gehört zu Ihrer Schließung eine Sicherungskarte, fragen Sie weitere Schlüssel mit dem Code der Karte an.'
+            }
           />
         </div>
         <div className="lg:col-span-7">
-          <div className="flex items-start gap-4 border-t border-border pt-6">
-            <IconSicherungskarte size={40} className="shrink-0 text-area-strong" />
-            <ul className="min-w-0 space-y-3">
+          <div className="border-t border-border pt-6">
+            <ul className="space-y-3">
               {punkte.map((punkt) => (
                 <li key={punkt} className="flex gap-3">
-                  <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-primary" />
+                  <GlyphHakenKreis size={16} className="mt-0.5 shrink-0 text-accent" />
                   <span className="text-small text-foreground-muted">{punkt}</span>
                 </li>
               ))}
@@ -64,11 +64,11 @@ export function NachbestellenAbschnitt({ linie, nummer, tone = 'default' }: Nach
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink
-              href={linie ? `/schluessel-nach-code/${linie.slug}` : '/schluessel-nach-code#codelinien'}
+              href={linie ? `/schluessel-nach-code/${linie.slug}` : codeAnfragePfad({ schloss: 'Schließung mit Sicherungskarte' })}
               pfeil
               className="w-full justify-between text-left sm:w-auto"
             >
-              Schlüssel nachbestellen (mit Sicherungskarte)
+              {linie ? 'Schlüssel nachbestellen (mit Sicherungskarte)' : 'Nachschlüssel anfragen (mit Sicherungskarte)'}
             </ButtonLink>
             <ButtonLink href="/service-und-termin/anfrage" variant="outline" className="w-full sm:w-auto">
               Karte nicht zur Hand? Anfrage stellen

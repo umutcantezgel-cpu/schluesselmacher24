@@ -10,7 +10,12 @@ import { submitOrder } from '@/lib/actions/orders';
 import { cartTotals, priceCylinderOrder, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
 import { zylinderZeilen } from '@/lib/cylinder-summary';
+import { MAGTEC_PROFIL } from '@/lib/abus-magtec/profil';
+import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
+import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
+import { aufstellungZeilen, preisAufstellung } from '@/lib/zylindersystem/kern';
 import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
+import { standardPreisdaten, varianteBezeichnung, varianteNachId } from '@/lib/varianten';
 import { aktionMelden } from '@/lib/statistik';
 import type {
   Cart,
@@ -40,12 +45,22 @@ export interface KasseFormularProps {
   codeLines: CodeLine[];
   standardArticles: StandardArticle[];
   catalog: CylinderCatalog;
+  /** Preisliste BKS PZ 88: Einzel- und Sperrschließung rechnen damit wie der Server. */
+  pz88: BksPz88Daten;
+  /** Preisraster ABUS Magtec.1500 (B28-MAGTEC-01): rechnet wie der Server; ohne Daten gilt der Betrag der Position. */
+  magtec?: AbusMagtecDaten;
   /** Ist ein Zahlungsdienstleister angebunden? */
   paymentConfigured: boolean;
   /** Aus `onlineZahlarten()`; `null` ohne Online-Zahlung. */
   zahlarten: string[] | null;
   /** Werkstatt am Bestellknopf — ohne gepflegten Standort entfällt die Zeile. */
   werkstatt?: WerkstattAngaben;
+  /**
+   * Nimmt die Seite Bestellungen an (`kundenvorgaengeAnnehmen()`)? Ohne Annahme steht über der Kasse der Hinweis mit
+   * dem Wortlaut der Ablehnung (A-119, V-10); der Satz „Sie können trotzdem bestellen“ entfällt dann, weil er nicht
+   * stimmt. Absenden und Prüfungen bleiben unverändert.
+   */
+  nimmtAn?: boolean;
 }
 
 interface Eingaben {
@@ -75,11 +90,11 @@ function pruefen(werte: Eingaben): Fehler {
 
   if (!werte.email.trim()) fehler.email = 'Bitte geben Sie Ihre E-Mail-Adresse an.';
   else if (!EMAIL_MUSTER.test(werte.email.trim()))
-    fehler.email = 'Diese E-Mail-Adresse hat kein gültiges Format.';
+    fehler.email = 'Diese E-Mail-Adresse stimmt so nicht. Bitte prüfen Sie sie auf Tippfehler.';
 
   if (!werte.phone.trim()) fehler.phone = 'Bitte geben Sie eine Telefonnummer für Rückfragen an.';
   else if (!TELEFON_MUSTER.test(werte.phone.trim()))
-    fehler.phone = 'Bitte geben Sie die Telefonnummer nur mit Ziffern und Trennzeichen an.';
+    fehler.phone = 'Bitte schreiben Sie die Telefonnummer nur mit Ziffern, Leerzeichen und Zeichen wie + oder /.';
 
   if (!werte.street.trim()) fehler.street = 'Bitte geben Sie Straße und Hausnummer an.';
   if (!werte.city.trim()) fehler.city = 'Bitte geben Sie den Ort an.';
@@ -99,9 +114,12 @@ export function KasseFormular({
   codeLines,
   standardArticles,
   catalog,
+  pz88,
+  magtec,
   paymentConfigured,
   zahlarten,
   werkstatt,
+  nimmtAn = true,
 }: KasseFormularProps) {
   const router = useRouter();
   const schutz = useFormularSchutz();
@@ -159,17 +177,25 @@ export function KasseFormular({
         }
         if (item.kind === 'standard') {
           const article = standardArticles.find((eintrag) => eintrag.id === item.productId) ?? null;
-          const qty = Math.min(Math.max(1, item.qty), Math.max(1, article?.maxQty ?? item.qty));
+          // Mit Varianten rechnen Preis und Höchstmenge der gewählten Variante (B28-SHOP-01).
+          const daten = article ? standardPreisdaten(article, item.variantId) : null;
+          const qty = Math.min(Math.max(1, item.qty), Math.max(1, daten?.maxQty ?? item.qty));
           return {
             ...item,
             qty,
             shippingClass: article?.shippingClass ?? item.shippingClass,
-            unitPriceCents: article ? unitPriceForCodeLine(article, qty) : item.unitPriceCents,
+            unitPriceCents: daten ? unitPriceForCodeLine(daten, qty) : item.unitPriceCents,
           };
+        }
+        if (item.kind === 'bks-pz88') {
+          return { ...item, unitPriceCents: preisAufstellung(pz88, item.bestellung).summeCents };
+        }
+        if (item.kind === 'abus-magtec') {
+          return magtec ? { ...item, unitPriceCents: preisAufstellung(magtec, item.bestellung).summeCents } : item;
         }
         return { ...item, unitPriceCents: priceCylinderOrder(item.draft, catalog).totalCents };
       }),
-    [items, codeLines, standardArticles, catalog],
+    [items, codeLines, standardArticles, catalog, pz88, magtec],
   );
 
   // Schlüssel nach Code und Zylinder werden nach Kundenangaben gefertigt — nur dann ist der Hinweis nötig.
@@ -195,10 +221,24 @@ export function KasseFormular({
         });
       } else if (item.kind === 'standard') {
         const article = standardArticles.find((eintrag) => eintrag.id === item.productId);
+        const variante = article ? varianteNachId(article, item.variantId) : undefined;
         artikel.push({
-          label: article?.name ?? item.label,
+          label: article ? (variante ? varianteBezeichnung(article.name, variante) : article.name) : item.label,
           value: `${item.qty} Stück · ${formatCents(item.unitPriceCents * item.qty)}`,
         });
+      } else if (item.kind === 'bks-pz88' || item.kind === 'abus-magtec') {
+        const daten = item.kind === 'bks-pz88' ? pz88 : magtec;
+        if (!daten) {
+          artikel.push({ label: MAGTEC_PROFIL.position[item.bestellung.weg].label, value: formatCents(item.unitPriceCents) });
+          continue;
+        }
+        const aufstellung = preisAufstellung(daten, item.bestellung);
+        artikel.push({
+          label: daten.profil.position[item.bestellung.weg].label,
+          value: `${aufstellung.zylinderAnzahl} Zylinder · ${formatCents(aufstellung.summeCents)}`,
+        });
+        // Alle Maße, Herstellertypen und Schlüssel, wie sie festgeschrieben werden.
+        for (const zeile of aufstellungZeilen(aufstellung)) artikel.push({ label: zeile.label, value: zeile.value });
       } else {
         const breakdown = priceCylinderOrder(item.draft, catalog);
         artikel.push({
@@ -206,7 +246,8 @@ export function KasseFormular({
           value: `${breakdown.cylinderCount} Zylinder · ${formatCents(breakdown.totalCents)}`,
         });
         for (const zeile of zylinderZeilen(item.draft, catalog)) {
-          artikel.push({ label: `— ${zeile.label}`, value: zeile.value });
+          // Unterzeilen der Zusammenstellung ohne vorangestellten Gedankenstrich (FA-SHOP-01B, Punkt 5).
+          artikel.push({ label: zeile.label, value: zeile.value });
         }
       }
     }
@@ -255,7 +296,7 @@ export function KasseFormular({
       { title: 'Summe', rows: summenZeilen },
       { title: 'Kontakt und Lieferanschrift', rows: anschrift },
     ];
-  }, [positionen, codeLines, standardArticles, catalog, summen, versandart, werte]);
+  }, [positionen, codeLines, standardArticles, catalog, pz88, magtec, summen, versandart, werte]);
 
   async function absenden(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -280,7 +321,7 @@ export function KasseFormular({
     }
 
     if (!shippingOptionId) {
-      setFormularFehler('Bitte wählen Sie zuerst im Warenkorb eine Versandart.');
+      setFormularFehler('Bitte wählen Sie im Warenkorb zuerst eine Versandart.');
       return;
     }
 
@@ -314,7 +355,7 @@ export function KasseFormular({
     if (!ergebnis.ok) {
       setSendet(false);
       setHinweise(ergebnis.notices);
-      setFormularFehler(ergebnis.error ?? 'Die Bestellung konnte nicht abgeschlossen werden.');
+      setFormularFehler(ergebnis.error ?? 'Die Bestellung ist nicht angekommen. Bitte versuchen Sie es noch einmal.');
       return;
     }
 
@@ -343,8 +384,8 @@ export function KasseFormular({
         <CardBody>
           <p className="text-body text-foreground-muted" role="status">
             {zurZahlung
-              ? 'Ihre Bestellung wurde aufgenommen. Sie werden zur sicheren Zahlungsseite weitergeleitet.'
-              : 'Ihre Bestellung wurde aufgenommen. Sie werden zur Bestätigung weitergeleitet.'}
+              ? 'Ihre Bestellung ist gespeichert. Gleich öffnet sich die sichere Zahlungsseite.'
+              : 'Ihre Bestellung ist gespeichert. Gleich sehen Sie Ihre Bestätigung.'}
           </p>
         </CardBody>
       </Card>
@@ -357,7 +398,7 @@ export function KasseFormular({
       <Card className="sm24-leerzustand min-h-96 sm:min-h-64 lg:col-span-8" data-leerzustand>
         <CardBody>
           <p className="text-body text-foreground-muted" role="status">
-            Bestelldaten werden geladen.
+            Ihr Warenkorb wird geladen.
           </p>
         </CardBody>
       </Card>
@@ -374,7 +415,7 @@ export function KasseFormular({
           <div className="min-w-0 max-w-xl">
             <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
             <p className="mt-2 text-small text-foreground-muted">
-              Ohne Positionen lässt sich keine Bestellung abschließen.
+              Legen Sie zuerst etwas in den Warenkorb. Hier geht es weiter:
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/schluessel-nach-code">Schlüssel nach Code</ButtonLink>
@@ -392,25 +433,25 @@ export function KasseFormular({
     <form onSubmit={absenden} noValidate className="relative grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-gutter lg:col-span-12">
       <SchutzFelder schutz={schutz} />
       <div className="space-y-10 lg:col-span-7">
-        {!paymentConfigured && (
-          <Alert tone="warning" title="Zahlung derzeit nicht online möglich">
-            Es ist noch kein Zahlungsdienstleister angebunden. Ihre Bestellung wird mit dem
-            Zahlungsstatus „offen“ gespeichert; wir melden uns mit den Zahlungsinformationen.
+        {nimmtAn && !paymentConfigured && (
+          <Alert tone="warning" title="Online bezahlen geht zurzeit nicht">
+            Sie können trotzdem bestellen. Die Zahlung steht dann auf „offen“. Wir melden uns
+            bei Ihnen mit den Angaben zur Zahlung.
           </Alert>
         )}
 
         {/* Mobil oben: Gesamtbetrag einklappbar (B-09). Die volle Übersicht steht vor dem Knopf. */}
-        <details className="group overflow-hidden rounded-lg border border-border bg-surface lg:hidden">
-          <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 transition-colors duration-quick hover:bg-surface-muted [&::-webkit-details-marker]:hidden">
+        <details className="group overflow-hidden rounded-karte bg-surface-muted lg:hidden">
+          <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 transition-colors duration-quick hover:bg-surface [&::-webkit-details-marker]:hidden">
             <span className="text-small font-semibold text-foreground">
-              Bestellübersicht · <span className="font-mono tabular-nums">{formatCents(summen.totalCents)}</span>
+              Bestellübersicht · <span className="tabular-nums">{formatCents(summen.totalCents)}</span>
             </span>
             <GlyphWinkelUnten
               size={18}
               className="shrink-0 text-foreground-subtle transition-transform duration-base ease-standard group-open:rotate-180"
             />
           </summary>
-          <div className="sm24-fade border-t border-border px-4 py-4 [--sm24-duration:var(--dauer-quick)]">
+          <div className="sm24-fade border-t border-border px-5 py-4 [--sm24-duration:var(--dauer-quick)]">
             <SummaryList dicht sections={uebersicht} variante="schriftfeld" hervorheben="Gesamtbetrag" leer="Noch nicht ausgefüllt" />
           </div>
         </details>
@@ -419,8 +460,7 @@ export function KasseFormular({
 
         <section className="border-t border-border pt-8">
           <header>
-            <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" /></p>
-            <h2 className="mt-1 text-title font-semibold text-foreground">Kontaktdaten</h2>
+            <h2 className="text-title font-semibold text-foreground">Kontaktdaten</h2>
           </header>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Field label="Anrede" hint="Freiwillige Angabe." className="sm:col-span-2 sm:max-w-xs">
@@ -506,8 +546,8 @@ export function KasseFormular({
                 title: 'Warum eine Telefonnummer?',
                 body:
                   'Bei Schlüsseln nach Code und bei Zylindern kommt es auf Code und Maße an. '
-                  + 'Wenn eine Angabe unklar ist, klären wir das vor der Fertigung lieber kurz '
-                  + 'telefonisch, statt eine falsche Anfertigung zu liefern.',
+                  + 'Ist eine Angabe unklar, rufen wir Sie kurz an, bevor wir fertigen. '
+                  + 'So vermeiden wir eine falsche Anfertigung.',
               }}
             >
               {({ id, describedBy, invalid }) => (
@@ -528,8 +568,7 @@ export function KasseFormular({
 
         <section className="border-t border-border pt-8">
           <header>
-            <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" /></p>
-            <h2 className="mt-1 text-title font-semibold text-foreground">Lieferanschrift</h2>
+            <h2 className="text-title font-semibold text-foreground">Lieferanschrift</h2>
           </header>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Field label="Straße und Hausnummer" required error={fehler.street} className="sm:col-span-2">
@@ -607,11 +646,10 @@ export function KasseFormular({
 
         <section className="border-t border-border pt-8">
           <header>
-            <p className="eyebrow"><span className="sm24-nummer tabular-nums text-foreground-muted" /></p>
-            <h2 className="mt-1 text-title font-semibold text-foreground">Erforderliche Bestätigungen</h2>
+            <h2 className="text-title font-semibold text-foreground">Erforderliche Bestätigungen</h2>
           </header>
           <div className="mt-6 space-y-3">
-            <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-lg border border-border bg-surface p-4">
+            <label className="flex min-h-touch cursor-pointer items-start gap-3 rounded-feld border border-border bg-surface p-4">
               <input
                 type="checkbox"
                 checked={agbBestaetigt}
@@ -620,15 +658,15 @@ export function KasseFormular({
                   setBestaetigungsFehler(null);
                 }}
                 aria-describedby="bestaetigung-fehler"
-                className="mt-0.5 size-5 shrink-0 accent-primary"
+                className="mt-0.5 size-5 shrink-0 accent-accent"
               />
               <span className="text-small leading-relaxed text-foreground">
                 Ich habe die{' '}
-                <Link href="/rechtliches/agb" className="font-semibold text-primary hover:underline">
+                <Link href="/rechtliches/agb" className="font-semibold text-accent hover:underline">
                   AGB
                 </Link>{' '}
                 und die{' '}
-                <Link href="/rechtliches/widerruf" className="font-semibold text-primary hover:underline">
+                <Link href="/rechtliches/widerruf" className="font-semibold text-accent hover:underline">
                   Widerrufsbelehrung
                 </Link>{' '}
                 zur Kenntnis genommen.
@@ -637,7 +675,7 @@ export function KasseFormular({
 
             {/* Gleiche Breite wie die Karte darüber: das Info-Symbol sitzt rechts oben in der Karte. */}
             {mitAnfertigung && (
-              <div className="flex min-h-touch items-start rounded-lg border border-border bg-surface">
+              <div className="flex min-h-touch items-start rounded-feld border border-border bg-surface">
                 <label className="flex flex-1 cursor-pointer items-start gap-3 p-4">
                   <input
                     type="checkbox"
@@ -647,12 +685,12 @@ export function KasseFormular({
                       setBestaetigungsFehler(null);
                     }}
                     aria-describedby="bestaetigung-fehler"
-                    className="mt-0.5 size-5 shrink-0 accent-primary"
+                    className="mt-0.5 size-5 shrink-0 accent-accent"
                   />
                   <span className="text-small leading-relaxed text-foreground">
                     Mir ist bekannt, dass Schlüssel und Zylinder nach meinen Angaben angefertigt
                     werden. Einzelheiten dazu, was das für den Widerruf bedeutet, stehen in der{' '}
-                    <Link href="/rechtliches/widerruf" className="font-semibold text-primary hover:underline">
+                    <Link href="/rechtliches/widerruf" className="font-semibold text-accent hover:underline">
                       Widerrufsbelehrung
                     </Link>
                     .
@@ -684,13 +722,13 @@ export function KasseFormular({
       <div className="space-y-6 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
         <h2 className="text-title-sm font-semibold text-foreground">Bestellübersicht</h2>
 
-        {/* Schriftfeld mit Haarlinien: Zahlen in Mono, Gesamtsumme groß */}
+        {/* Schriftfeld mit Haarlinien: Zahlen in Plex mit tabellarischen Ziffern, Gesamtsumme groß */}
         <SummaryList dicht sections={uebersicht} variante="schriftfeld" hervorheben="Gesamtbetrag" leer="Noch nicht ausgefüllt" />
 
         {!versandart && (
           <Alert tone="warning" title="Versandart fehlt">
             Bitte wählen Sie im{' '}
-            <Link href="/warenkorb" className="font-semibold text-primary hover:underline">
+            <Link href="/warenkorb" className="font-semibold text-accent hover:underline">
               Warenkorb
             </Link>{' '}
             eine Versandart.
@@ -724,7 +762,7 @@ export function KasseFormular({
         {/* Mobil steht der Betrag direkt über dem Knopf, damit er beim Absenden im Blick bleibt. */}
         <div className="flex items-baseline justify-between gap-4 lg:hidden">
           <span className="text-small font-semibold text-foreground-muted">Gesamtbetrag</span>
-          <span className="font-mono text-title-sm font-semibold tabular-nums text-foreground">
+          <span className="text-title-sm font-semibold tabular-nums text-foreground">
             {formatCents(summen.totalCents)}
           </span>
         </div>
@@ -734,13 +772,13 @@ export function KasseFormular({
         </Button>
 
         <p className="text-small leading-relaxed text-foreground-muted">
-          Beim Absenden wird der Preis auf unserem Server noch einmal berechnet. Maßgeblich sind
-          die dort hinterlegten Preise. Anschließend erhalten Sie eine Vorgangsnummer.
+          Beim Absenden rechnen wir den Preis noch einmal nach. Es gelten die Preise in unserem
+          System. Danach bekommen Sie eine Vorgangsnummer.
         </p>
 
         <p className="text-small leading-relaxed text-foreground-muted">
           Etwas ändern?{' '}
-          <Link href="/warenkorb" className="font-semibold text-primary hover:underline">
+          <Link href="/warenkorb" className="font-semibold text-accent hover:underline">
             Zurück zum Warenkorb
           </Link>
         </p>

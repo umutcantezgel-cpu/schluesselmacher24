@@ -1,0 +1,32 @@
+Prüflauf P-13 (erfundene Testdaten)
+Geräte: iPhone, iPad, Android, Desktop, Safari, Chrome
+Zeit: 2026-11-28T21:43:37.140Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): Befund
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): Befund
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. / auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+ 2. /autoschluessel/anfrage auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+ 3. /schluessel-nach-code auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+ 4. /shop auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+ 5. /bks-pz-88/einzelschliessung auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+ 6. /schliessanlagen/konfigurator auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+ 7. /warenkorb auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+ 8. /kasse auf Chromium Desktop 1440 × 900 | bestanden | HTTP 200, Überbreite 0px, Fehler keine
+
+Gerät iPhone 13 (Profil, Chromium): 8 Schritte, 7 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 8 Schritte, 7 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.
+
+Befunde:
+- iphone: 3. /schluessel-nach-code auf iPhone 13 (Profil, Chromium): HTTP 200, Überbreite 71px, Fehler keine
+- android: 3. /schluessel-nach-code auf Pixel 7 (Profil, Chromium): HTTP 200, Überbreite 49px, Fehler keine

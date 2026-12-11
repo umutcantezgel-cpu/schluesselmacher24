@@ -5,10 +5,16 @@
  * Absage aus der eigenen Vorlage `./freigabe`.
  */
 
+import { istPartnerAnfrage } from '../../auftragsweg';
+import { istAutoschluesselAnfrage } from '../../autoschluessel-anfrage';
+import { istEinsendung } from '../../einsenden/vorgang';
 import { istFotoanfrage } from '../../foto-freigabe';
+import { zahlungEingegangen } from '../../partner/vermittlung';
 import type { BusinessRecord, ShipmentCarrier } from '../../types';
 import { anrede, baueMail, type Baustein, type MailInhalt } from '../html';
 import { freigabeMail } from './freigabe';
+import { partnerFreigabeMail } from './partner-freigabe';
+import { terminFreigabeMail } from './termin-freigabe';
 import { ANTWORT_HINWEIS, nummerBaustein, statusLink, terminZeilen, type VorlagenKontext } from './gemeinsam';
 
 /** Status, zu denen der Kunde eine Mail erhält. */
@@ -26,7 +32,8 @@ export function istStatusMitMail(status: string): status is StatusMitMail {
   return (STATUS_MIT_MAIL as readonly string[]).includes(status);
 }
 
-const DIENSTLEISTER: Record<ShipmentCarrier, string> = {
+/** Name des Versanddienstleisters für Kundentexte, Mails und Vorgangsblatt. */
+export const DIENSTLEISTER: Record<ShipmentCarrier, string> = {
   dhl: 'DHL',
   dpd: 'DPD',
   'deutsche-post': 'Deutsche Post',
@@ -67,11 +74,21 @@ export interface StatusMailDaten {
   zahlungsLink?: string;
   /** Freigabe mit Einsendung: Anschrift der Werkstatt (`einsendeAnschrift`). */
   einsendeAnschrift?: string[];
+  /** Freigabe einer kostenlosen Autoschlüssel-Anfrage (B28-AUTO-01): persönlicher Link zur Terminbuchung. */
+  terminLink?: string;
 }
 
-export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, einsendeAnschrift }: StatusMailDaten): MailInhalt {
+export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, einsendeAnschrift, terminLink }: StatusMailDaten): MailInhalt {
+  // Kostenlose Autoschlüssel-Anfrage (B28-AUTO-01): verbindlicher Preis und Link zur Terminbuchung bzw. Absage.
+  if (istAutoschluesselAnfrage(vorgang) && (status === 'freigegeben' || status === 'nicht-moeglich')) {
+    return terminFreigabeMail({ vorgang, ergebnis: status, nachricht, kontext, terminLink });
+  }
   if (istFotoanfrage(vorgang) && (status === 'freigegeben' || status === 'nicht-moeglich' || status === 'wartet-auf-kunde')) {
     return freigabeMail({ vorgang, ergebnis: status, nachricht, kontext, zahlungsLink, einsendeAnschrift });
+  }
+  // Partner-Anfrage ohne Festpreis (FA-KERN-03): Gesamtpreis und persönlicher Zahlungslink.
+  if (istPartnerAnfrage(vorgang) && status === 'freigegeben') {
+    return partnerFreigabeMail({ vorgang, nachricht, kontext, zahlungsLink });
   }
 
   const bausteine: Baustein[] = [];
@@ -80,42 +97,48 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
   switch (status) {
     // Freigabe und Absage gibt es nur bei Fotoanfragen (oben); dies ist der Rückfall für andere Vorgänge.
     case 'freigegeben':
-      betreff = `Ihre Anfrage ist freigegeben – ${vorgang.reference}`;
+      betreff = `Ihre Anfrage ist freigegeben (${vorgang.reference})`;
       bausteine.push({
         art: 'absatz',
-        text: 'wir haben Ihre Anfrage geprüft: Die Anfertigung ist möglich. Wir melden uns mit dem nächsten Schritt.',
+        text: 'wir haben Ihre Anfrage geprüft. Die Anfertigung ist möglich. Sie müssen jetzt nichts tun, wir melden uns mit dem nächsten Schritt.',
       });
       break;
     case 'nicht-moeglich':
-      betreff = `Ergebnis Ihrer Anfrage – ${vorgang.reference}`;
+      betreff = `Ergebnis Ihrer Anfrage (${vorgang.reference})`;
       bausteine.push({
         art: 'absatz',
-        text: 'wir haben Ihre Anfrage geprüft. Leider können wir diesen Schlüssel nicht anfertigen.',
+        text: 'wir haben Ihre Anfrage geprüft. Leider können wir diesen Schlüssel nicht anfertigen. Sie müssen nichts weiter tun.',
       });
       break;
     case 'wartet-auf-kunde':
-      betreff = `Wir brauchen noch etwas von Ihnen – ${vorgang.reference}`;
+      betreff = `Wir brauchen noch etwas von Ihnen (${vorgang.reference})`;
       bausteine.push({
         art: 'absatz',
-        text: 'für Ihren Vorgang brauchen wir noch eine Angabe oder Unterlage von Ihnen. Antworten Sie einfach auf diese E-Mail.',
+        text: 'wir brauchen noch eine Angabe oder Unterlage von Ihnen. Bitte antworten Sie einfach auf diese E-Mail.',
       });
       break;
     case 'terminiert':
-      betreff = `Ihr Termin steht – ${vorgang.reference}`;
+      betreff = `Ihr Termin steht (${vorgang.reference})`;
       bausteine.push({ art: 'absatz', text: 'Ihr Termin ist bei uns verbindlich eingeplant.' });
       break;
     case 'versendet': {
-      betreff = `Ihre Sendung ist unterwegs – ${vorgang.reference}`;
-      bausteine.push({ art: 'absatz', text: 'Ihre Bestellung hat unsere Werkstatt verlassen und ist auf dem Weg zu Ihnen.' });
+      betreff = `Ihre Sendung ist unterwegs (${vorgang.reference})`;
+      // Foto-Anfrage und Einsendung (E6-OPUS-04, G-25): Es kommen Schlüssel zurück, keine Bestellung.
+      const versandText = istFotoanfrage(vorgang)
+        ? istEinsendung(vorgang)
+          ? 'Ihr Original und die Kopien haben unsere Werkstatt verlassen und sind auf dem Weg zu Ihnen.'
+          : 'Ihr Schlüssel hat unsere Werkstatt verlassen und ist auf dem Weg zu Ihnen.'
+        : 'Ihre Bestellung hat unsere Werkstatt verlassen und ist auf dem Weg zu Ihnen.';
+      bausteine.push({ art: 'absatz', text: versandText });
       break;
     }
     case 'storniert':
-      betreff = `Ihr Vorgang wurde storniert – ${vorgang.reference}`;
+      betreff = `Ihr Auftrag wurde storniert (${vorgang.reference})`;
       bausteine.push({
         art: 'absatz',
         text:
-          'Ihr Vorgang wurde storniert.'
-          + (vorgang.payment?.status === 'bezahlt' ? ' Zu einer bereits geleisteten Zahlung melden wir uns gesondert.' : ''),
+          'Ihr Auftrag ist storniert. Sie müssen nichts mehr tun.'
+          + (zahlungEingegangen(vorgang.payment?.status) ? ' Zu einer bereits geleisteten Zahlung melden wir uns gesondert.' : ''),
       });
       break;
   }
@@ -128,6 +151,9 @@ export function statusMail({ vorgang, status, nachricht, kontext, zahlungsLink, 
     if (carrier) zeilen.push(['Versand mit', DIENSTLEISTER[carrier]]);
     if (trackingNumber) zeilen.push(['Sendungsnummer', trackingNumber]);
   }
+  // Sendung des Kunden zu uns (FA-SHOP-03B), getrennt von der Rücksendung genannt.
+  const zuUns = vorgang.einsendeSendung?.trackingNumber?.trim();
+  if (zuUns && istFotoanfrage(vorgang)) zeilen.push(['Ihre Sendung an uns', zuUns]);
   if (zeilen.length) bausteine.push({ art: 'felder', zeilen });
 
   const verfolgung = status === 'versendet' ? verfolgungsLink(vorgang.shipment?.carrier, vorgang.shipment?.trackingNumber) : null;

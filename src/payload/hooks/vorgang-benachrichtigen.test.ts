@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { einstellungenZuPayload } from '../../lib/data/payload-mapping';
 import { formatCents } from '../../lib/format';
-import { echteEinstellungen } from '../../lib/rechtliches/test-hilfen';
+import { einstellungenMitWerkstatt } from '../../lib/rechtliches/test-hilfen';
 import { hashToken } from '../../lib/server/access-token';
 import type { Vorgaenge } from '../../payload-types';
 import { bestaetigungSendenHandler } from './bestaetigung-senden';
@@ -206,7 +206,7 @@ describe('vorgangNachAenderung', () => {
     const ergebnis = await nach({ doc: doc({ status: 'versendet' }), operation: 'update', req: r });
 
     expect(gesendet).toHaveLength(1);
-    expect(gesendet[0]).toMatchObject({ an: ['erika@example.org'], betreff: 'Ihre Sendung ist unterwegs – SM24-B-2026-0007' });
+    expect(gesendet[0]).toMatchObject({ an: ['erika@example.org'], betreff: 'Ihre Sendung ist unterwegs (SM24-B-2026-0007)' });
     expect(gesendet[0].schluessel).toBe('lokal-SM24-B-2026-0007-status-versendet-2026-10-24T12:00:00.000Z');
     expect(systemBeimSpeichern).toBe(true);
     expect(r.context[SYSTEM_AENDERUNG]).toBeUndefined();
@@ -218,7 +218,7 @@ describe('vorgangNachAenderung', () => {
 
   it('sendet beim Annehmen die Vertragsbestätigung genau einmal', async () => {
     const r = req();
-    r.payload.findGlobal = vi.fn(async () => einstellungenZuPayload(echteEinstellungen()) as never);
+    r.payload.findGlobal = vi.fn(async () => einstellungenZuPayload(einstellungenMitWerkstatt()) as never);
     r.context['sm24Vorhaben:42'] = { vertrag: true };
     const ergebnis = await nach({ doc: doc({ status: 'geprueft' }), operation: 'update', req: r });
     expect(gesendet).toHaveLength(1);
@@ -233,7 +233,7 @@ describe('vorgangNachAenderung', () => {
 
   it('sendet für Anfragen keine Vertragsbestätigung', async () => {
     const r = req();
-    r.payload.findGlobal = vi.fn(async () => einstellungenZuPayload(echteEinstellungen()) as never);
+    r.payload.findGlobal = vi.fn(async () => einstellungenZuPayload(einstellungenMitWerkstatt()) as never);
     r.context['sm24Vorhaben:42'] = { vertrag: true };
     await nach({ doc: doc({ art: 'anfrage', status: 'geprueft' }), operation: 'update', req: r });
     expect(gesendet).toHaveLength(0);
@@ -272,7 +272,13 @@ describe('Statusverlauf und Foto-Freigabe', () => {
       am: expect.any(String),
       text: 'Status von „In Prüfung“ auf „Versendet“ geändert (Mina Saad).',
     });
-    // Kundensichtbar nur die Schritte der Foto-Prüfung.
+    // Kundensichtbar in einfacher Sprache (E6-OPUS-04, E-58, G-25), mit Zeit und Team als Urheber.
+    expect(data.verlauf).toEqual([{ am: expect.any(String), von: 'team', text: expect.stringMatching(/^Versendet: /) }]);
+  });
+
+  it('schreibt beim Zurücksetzen auf „Neu“ keinen Kundeneintrag, wohl aber die Notiz', () => {
+    const data = vor({ data: { ...doc(), status: 'neu' }, originalDoc: doc(), operation: 'update', req: req() });
+    expect(data.notizen?.at(-1)?.text).toBe('Status von „In Prüfung“ auf „Neu“ geändert (Mina Saad).');
     expect(data.verlauf).toEqual([]);
   });
 
@@ -331,7 +337,7 @@ describe('Statusverlauf und Foto-Freigabe', () => {
       }),
     );
     const r = req();
-    r.payload.findGlobal = vi.fn(async () => einstellungenZuPayload(echteEinstellungen()) as never);
+    r.payload.findGlobal = vi.fn(async () => einstellungenZuPayload(einstellungenMitWerkstatt()) as never);
     r.context['sm24Vorhaben:42'] = { statusMail: { status: 'freigegeben' } };
     const gespeichert = foto({
       status: 'freigegeben',
@@ -343,7 +349,7 @@ describe('Statusverlauf und Foto-Freigabe', () => {
     expect(texte).toHaveLength(1);
     const link = texte[0].match(/https?:\/\/\S+\/bestellung\/42\?t=([\w-]+)/);
     expect(link).not.toBeNull();
-    expect(texte[0]).toContain('Langgasse 70');
+    expect(texte[0]).toContain('Werkstattweg 7');
     const daten = update.mock.calls[0][0].data as Partial<Vorgaenge>;
     expect(daten.zugriffsHash).toBe(hashToken(link![1]));
     expect(daten.mails?.[0]).toMatchObject({ art: 'freigabe', ergebnis: 'gesendet' });
@@ -362,7 +368,7 @@ describe('Statusverlauf und Foto-Freigabe', () => {
     r.context['sm24Vorhaben:42'] = { statusMail: { status: 'freigegeben' } };
     await nach({ doc: foto({ status: 'freigegeben', zahlung: { umfang: 'gesamt', betragCent: 2490, status: 'offen' } }), operation: 'update', req: r });
     expect(gesendet).toHaveLength(1);
-    expect(gesendet[0].betreff).toBe('Ihre Anfrage ist freigegeben – SM24-A-2026-0011');
+    expect(gesendet[0].betreff).toBe('Ihre Anfrage ist freigegeben (SM24-A-2026-0011)');
     expect((update.mock.calls[0][0].data as Partial<Vorgaenge>).zugriffsHash).toBeUndefined();
   });
 });

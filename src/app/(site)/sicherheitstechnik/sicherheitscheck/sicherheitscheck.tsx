@@ -8,9 +8,11 @@ import { clearFlow, useFlow, type FlowStep } from '@/lib/flow/use-flow';
 import type { InfoHint, SummarySection, UploadRef } from '@/lib/types';
 import { aktionMelden } from '@/lib/statistik';
 import { Alert } from '@/components/ui/alert';
-import { ButtonLink } from '@/components/ui/button';
 import { InfoTip } from '@/components/ui/info-tip';
+import { hinweisMitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { Field } from '@/components/forms/field';
+import { AbsendeFehler, HilfeBlock } from '@/components/forms/hilfe';
+import type { HilfeKontakt } from '@/components/forms/hilfe-daten';
 import { QuantityInput, Select, TextArea, TextInput } from '@/components/forms/controls';
 import { OptionCard } from '@/components/forms/option-card';
 import { PhotoUpload, alsUpload, uploadsAbwarten, type PickedFile } from '@/components/forms/photo-upload';
@@ -18,7 +20,10 @@ import { FlowShell } from '@/components/flow/flow-shell';
 import { useFormularSchutz } from '@/components/forms/formular-schutz';
 import { AnfrageHinweis } from '@/components/recht/anfrage-hinweis';
 import { SummaryList } from '@/components/layout/summary-list';
-import { CheckDraw } from '@/components/visual/motion/check-draw';
+import { WegBestaetigung } from '@/components/weg/bestaetigung';
+import { SCHRITTE_SICHERHEITSTECHNIK } from '@/lib/wege/naechste-schritte-listen';
+
+import { HINWEIS_TON_UND_AUFZEICHNUNG } from '../rechtshinweis-ton';
 
 const FLOW_ID = 'sicherheitscheck';
 
@@ -179,6 +184,7 @@ const HINT_WINDOWS: InfoHint = {
     + 'Aufstiegshilfen erreicht werden können — typischerweise im Erdgeschoss, über Anbauten, '
     + 'Balkone, Mülltonnen oder Garagendächer.',
   figure: {
+    stelle: 'sicherheitscheck-oeffnungen',
     motif: 'Messzeichnung: Gebäudeschnitt mit markierten, leicht erreichbaren Öffnungen',
     ratio: '4/3',
   },
@@ -392,6 +398,7 @@ function LegalNotice({ className }: { className?: string }) {
           Verdeckte Audioüberwachung bieten wir nicht als Standardprodukt an. Gegensprech- und
           Alarmfunktionen richten wir nur für zulässige Einsatzzwecke ein.
         </li>
+        <li>{HINWEIS_TON_UND_AUFZEICHNUNG}</li>
         <li>
           Protokollfunktionen erfassen personenbezogene Daten. Im Beschäftigtenkontext ist
           zusätzlich die betriebliche Mitbestimmung zu beachten.
@@ -399,7 +406,7 @@ function LegalNotice({ className }: { className?: string }) {
         <li>Wir beraten technisch und leisten keine Rechtsberatung.</li>
       </ul>
       <p className="mt-3">
-        <Link href="/rechtliches/datenschutz" className="font-semibold text-primary hover:underline">
+        <Link href="/rechtliches/datenschutz" className="font-semibold text-accent hover:underline">
           Hinweise zum Datenschutz
         </Link>
       </p>
@@ -409,12 +416,28 @@ function LegalNotice({ className }: { className?: string }) {
 
 /* ---------- Ablauf ------------------------------------------------------- */
 
+/** Was im Schritt noch fehlt, in einem Satz (FA-QA-02); die Angaben, die die Prüfung verlangt. */
+const GESPERRT: Record<string, string> = {
+  objekt: 'Bitte wählen Sie die Objektart.',
+  zugaenge: 'Bitte geben Sie an, wie viele Zugänge von außen es gibt (mindestens 1).',
+  bestand: 'Bitte wählen Sie, was bereits vorhanden ist, oder „Nichts vorhanden“ oder „Unbekannt“.',
+  schwerpunkte: 'Bitte wählen Sie mindestens einen Schwerpunkt.',
+  netz: 'Bitte beantworten Sie die vier Fragen zu Internet, WLAN, App-Steuerung und Protokollen. „Weiß ich nicht“ ist erlaubt.',
+  rahmen: 'Bitte sagen Sie uns, ob Sie einen Vor-Ort-Termin anfragen möchten.',
+  kontakt: 'Bitte füllen Sie Vorname, Nachname, E-Mail, Telefon und Land aus und stimmen Sie der Datenschutzerklärung zu.',
+  zusammenfassung: 'Bitte füllen Sie Vorname, Nachname, E-Mail, Telefon und Land aus und stimmen Sie der Datenschutzerklärung zu.',
+};
+
 export interface SicherheitscheckProps {
   /** Aufbewahrungsfristen aus den Einstellungen, in Tagen. */
   retention: { floorPlans: number; objectPhotos: number };
+  /** Telefon und Erreichbarkeit aus den Einstellungen, für die Hilfe an kritischen Stellen (FA-QA-02). */
+  hilfe?: HilfeKontakt;
+  /** Eigenes Foto für den Infokasten „leicht erreichbar“ (Global „Bildstellen“, FA-INHALT-04). */
+  bildstellen?: Bildstellenfotos;
 }
 
-export function Sicherheitscheck({ retention }: SicherheitscheckProps) {
+export function Sicherheitscheck({ retention, hilfe, bildstellen }: SicherheitscheckProps) {
   const [objectPhotos, setObjectPhotos] = useState<PickedFile[]>([]);
   const [floorPlans, setFloorPlans] = useState<PickedFile[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -609,52 +632,19 @@ export function Sicherheitscheck({ retention }: SicherheitscheckProps) {
 
   if (result?.ok) {
     return (
-      <div className="mx-auto max-w-2xl">
-        <div className="rounded-lg border border-border bg-surface p-6 md:p-8">
-          <CheckDraw size={56} />
-
-          <h2 className="mt-5 text-headline text-foreground">
-            Ihre Anfrage ist bei uns eingegangen
-          </h2>
-          <p className="mt-2 text-body leading-relaxed text-foreground-muted">
-            Wir prüfen Ihre Angaben und melden uns mit einer Einschätzung sowie den nächsten
-            Schritten.
-          </p>
-
-          <div className="mt-6 rounded-lg border border-border bg-surface-muted p-5">
-            <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-              Ihre Vorgangsnummer
-            </p>
-            <p className="mt-1 break-words font-mono text-headline tabular-nums text-foreground">
-              {result.reference}
-            </p>
-            <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-              Bitte notieren Sie sich diese Nummer. Damit können Sie den Stand Ihres Vorgangs
-              abrufen.
-            </p>
-          </div>
-
-          {result.notices.length > 0 && (
-            <div className="mt-5 space-y-3">
-              {result.notices.map((notice) => (
-                <Alert key={notice} tone="warning">
-                  {notice}
-                </Alert>
-              ))}
-            </div>
-          )}
-
+      <div className="mx-auto max-w-3xl">
+        <WegBestaetigung
+          marke="Anfrage eingegangen"
+          titel="Ihre Anfrage ist bei uns eingegangen"
+          text="Wir prüfen Ihre Angaben und melden uns mit einer Einschätzung sowie den nächsten Schritten."
+          reference={result.reference ?? ''}
+          notices={result.notices}
+          schritte={SCHRITTE_SICHERHEITSTECHNIK}
+          summary={summary}
+          zurueck={{ href: '/sicherheitstechnik', label: 'Zurück zur Sicherheitstechnik' }}
+        >
           {legalRelevant && <LegalNotice className="mt-5" />}
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/service-und-termin/terminstatus" size="lg">
-              Stand des Vorgangs abrufen
-            </ButtonLink>
-            <ButtonLink href="/sicherheitstechnik" size="lg" variant="outline">
-              Zurück zur Sicherheitstechnik
-            </ButtonLink>
-          </div>
-        </div>
+        </WegBestaetigung>
       </div>
     );
   }
@@ -670,13 +660,11 @@ export function Sicherheitscheck({ retention }: SicherheitscheckProps) {
       submitLabel="Anfrage absenden"
       onSubmit={handleSubmit}
       submitting={submitting}
-      blockedHint="Bitte füllen Sie die Pflichtangaben dieses Schrittes aus."
+      blockedHint={GESPERRT[flow.step?.id ?? '']}
+      ungesichert={objectPhotos.length > 0 || floorPlans.length > 0}
+      mitDateien
     >
-      {error && (
-        <Alert tone="warning" title="Senden nicht möglich" className="mb-5" role="alert">
-          {error}
-        </Alert>
-      )}
+      {error && <AbsendeFehler fehler={error} hilfe={hilfe} titel="Senden nicht möglich" className="mb-5" />}
 
       {/* 1 Objektart */}
       {flow.step?.id === 'objekt' && (
@@ -741,7 +729,7 @@ export function Sicherheitscheck({ retention }: SicherheitscheckProps) {
           <Field
             label="Leicht erreichbare Fenster und Balkontüren"
             hint="Eine Schätzung genügt. Null ist möglich."
-            info={HINT_WINDOWS}
+            info={hinweisMitFoto(HINT_WINDOWS, bildstellen)}
           >
             {({ id }) => (
               <QuantityInput
@@ -956,6 +944,11 @@ export function Sicherheitscheck({ retention }: SicherheitscheckProps) {
         </div>
       )}
 
+      {/* Technische Fragen ohne Fachwissen: Telefon und Rückruf (FA-QA-02). */}
+      {flow.step?.id === 'netz' && (
+        <HilfeBlock hilfe={hilfe} stelle="technik" satz="Wählen Sie „Weiß ich nicht“, wenn Sie unsicher sind. Wir klären das mit Ihnen." className="mt-8" />
+      )}
+
       {/* 7 Unterlagen */}
       {flow.step?.id === 'unterlagen' && (
         <div className="space-y-8">
@@ -994,6 +987,7 @@ export function Sicherheitscheck({ retention }: SicherheitscheckProps) {
             Ohne Unterlagen geht es auch weiter. Wir klären die offenen Punkte dann schriftlich oder
             bei einem Termin vor Ort.
           </Alert>
+          <HilfeBlock hilfe={hilfe} stelle="unterlagen" titel="Unsicher, was Sie hochladen sollen?" spaeter mitDateien />
         </div>
       )}
 
@@ -1209,20 +1203,20 @@ export function Sicherheitscheck({ retention }: SicherheitscheckProps) {
             )}
           </Field>
 
-          <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="rounded-karte bg-surface-muted p-5 sm:p-6">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
                 checked={data.privacy}
                 onChange={(event) => flow.set('privacy', event.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 rounded border-border-strong text-primary"
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-border-strong text-accent"
               />
               <span className="text-small leading-relaxed text-foreground-muted">
                 Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage
                 gespeichert und verarbeitet werden.{' '}
                 <Link
                   href="/rechtliches/datenschutz"
-                  className="font-semibold text-primary hover:underline"
+                  className="font-semibold text-accent hover:underline"
                 >
                   Hinweise zum Datenschutz
                 </Link>

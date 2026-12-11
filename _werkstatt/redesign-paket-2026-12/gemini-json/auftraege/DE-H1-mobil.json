@@ -1,0 +1,90 @@
+{
+  "auftrag": {
+    "auftrag_id": "DE-H1-mobil",
+    "bild_id": "DE-H1",
+    "variante": null,
+    "fassung": "mobil",
+    "titel": "Themenwelt Autoschlüssel",
+    "prioritaet": "P1",
+    "los": "J-01",
+    "nr_im_los": 5,
+    "ziel": "Kopf /autoschluessel",
+    "seitenverhaeltnis_erzeugen": "9:16",
+    "endformat": null,
+    "datei_final": "src/bilder/kopf/sm24-deh1-autoschluessel-mobil.webp",
+    "lieferdatei": "DE-H1-mobil.png",
+    "alt_text": "Klapp-Funkschlüssel und Smart Key auf einem dunklen Steinpfeiler vor einem geparkten Auto am Abend",
+    "pruefpunkte": null,
+    "quelle": "fusion/GEMINI-DESIGNELEMENTE.md",
+    "quelle_sha256_12": "cc328f3d5714",
+    "korrektur_erlaubt": [
+      "KS-TASTEN",
+      "KS-SCHRIFT",
+      "KS-BART",
+      "KS-AUFLAGE",
+      "KS-LAGE",
+      "KS-PERSON"
+    ]
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic architectural photograph at blue hour, straight-on view parallel to the facade, eye level, 35 mm lens, no perspective distortion, deep focus.",
+    "scene": [
+      "A dark grey car stands parked in a clean residential carport, seen from the side at the rear wheel, without badge or license plate.",
+      "On a dark stone pillar in the foreground lie a modern flip remote car key and a black keyless smart key fob."
+    ],
+    "critical_details": [
+      "Vertical layout, measured from the top edge of the image: from 0 to 65 percent of the height there is only the dark, unlit back wall and roof of the carport, without lamps, sky or light spots; the stone pillar with the two keys and the rear wheel of the car behind it begins at about 66 percent of the height and ends at about 92 percent, above a narrow calm dark floor strip.",
+      "The camera stays level and the 35 mm lens is an architectural shift lens shifted upward, so the frame shows a tall stretch of the dark empty area above the subject group; the group appears small in the lowest third of the image, between about 66 and 92 percent of the image height.",
+      "The car is an invented, anonymous design that matches no real make or model; only its rear wheel and the lower edge of its side are visible behind the pillar, and the rest of the car disappears into deep darkness: no tail light, no badge and no lettering.",
+      "The wheel is a plain dark multi-spoke wheel with a smooth, plain centre cap without any emblem.",
+      "Both keys lie on the pillar with their smooth back sides facing up, so that no buttons are visible: the flip key shows its plain back shell and its folded-out metal blade with clearly milled cuts; the smart key fob shows its plain, smooth back."
+    ],
+    "composition": [
+      "The subject group sits low in the frame, between about 66 and 92 percent of the image height, above a narrow calm dark floor strip; the upper 65 percent is an empty, very dark blue-anthracite surface with fine texture and no objects, as calm negative space for white headline text.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Cool, dim ambient dusk light with one warm practical light source around 2700 K, strong warm-cold contrast, low-key, high dynamic range, crisp detail."
+    ],
+    "people": "No people.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine long-exposure architectural photograph from a professional camera: natural noise in the deepest shadows, subtle real imperfections in render, stone and metal, realistic light spill and falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one dark grey car parked in a clean residential carport, seen from the side at the rear wheel",
+      "one modern flip remote car key and one black keyless smart key fob lying on a dark stone pillar in the foreground",
+      "subject group low in the frame, between about 66 and 92 percent of the image height, with the upper 65 percent empty, very dark blue-anthracite negative space"
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Keep the whole upper 65 percent of the image very dark and calm (deep blue-anthracite): no sky, no windows, no lamps, no bright reflections, no light spots and no light cone may reach into this zone; all light sources and highlights stay inside the subject group at the bottom.",
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+    ],
+    "output": {
+      "aspect_ratio": "9:16",
+      "orientation": "portrait",
+      "number_of_images": 1,
+      "sentence": "Vertical portrait image, aspect ratio 9:16."
+    }
+  },
+  "prompt_text": "A dark grey car stands parked in a clean residential carport, seen from the side at the rear wheel, without badge or license plate. On a dark stone pillar in the foreground lie a modern flip remote car key and a black keyless smart key fob. Photorealistic architectural photograph at blue hour, straight-on view parallel to the facade, eye level, 35 mm lens, no perspective distortion, deep focus. The subject group sits low in the frame, between about 66 and 92 percent of the image height, above a narrow calm dark floor strip; the upper 65 percent is an empty, very dark blue-anthracite surface with fine texture and no objects, as calm negative space for white headline text. Cool, dim ambient dusk light with one warm practical light source around 2700 K, strong warm-cold contrast, low-key, high dynamic range, crisp detail. No people. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine long-exposure architectural photograph from a professional camera: natural noise in the deepest shadows, subtle real imperfections in render, stone and metal, realistic light spill and falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Vertical portrait image, aspect ratio 9:16. Vertical layout, measured from the top edge of the image: from 0 to 65 percent of the height there is only the dark, unlit back wall and roof of the carport, without lamps, sky or light spots; the stone pillar with the two keys and the rear wheel of the car behind it begins at about 66 percent of the height and ends at about 92 percent, above a narrow calm dark floor strip. The camera stays level and the 35 mm lens is an architectural shift lens shifted upward, so the frame shows a tall stretch of the dark empty area above the subject group; the group appears small in the lowest third of the image, between about 66 and 92 percent of the image height. The car is an invented, anonymous design that matches no real make or model; only its rear wheel and the lower edge of its side are visible behind the pillar, and the rest of the car disappears into deep darkness: no tail light, no badge and no lettering. The wheel is a plain dark multi-spoke wheel with a smooth, plain centre cap without any emblem. Both keys lie on the pillar with their smooth back sides facing up, so that no buttons are visible: the flip key shows its plain back shell and its folded-out metal blade with clearly milled cuts; the smart key fob shows its plain, smooth back. Keep the whole upper 65 percent of the image very dark and calm (deep blue-anthracite): no sky, no windows, no lamps, no bright reflections, no light spots and no light cone may reach into this zone; all light sources and highlights stay inside the subject group at the bottom. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess."
+}

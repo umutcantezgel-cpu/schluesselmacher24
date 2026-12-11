@@ -1,0 +1,501 @@
+{
+  "skript": "pflichttests",
+  "paket": "FA-QA-01",
+  "lauf": "P-04",
+  "titel": "Schlüssel nach Vorlage: drei Fotos, Anfrage, Preisprozess, Versandoption, E-Mail",
+  "zeit": "2026-11-29T02:16:54.376Z",
+  "server": "http://localhost:3000",
+  "stand": "bestanden",
+  "geraete": [
+    {
+      "geraet": "desktop",
+      "name": "Chromium Desktop 1440 × 900",
+      "stand": "bestanden",
+      "dauer_ms": 17000
+    },
+    {
+      "geraet": "iphone",
+      "name": "iPhone 13 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9304
+    },
+    {
+      "geraet": "ipad",
+      "name": "iPad (gen 7) (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9469
+    },
+    {
+      "geraet": "android",
+      "name": "Pixel 7 (Profil, Chromium)",
+      "stand": "bestanden",
+      "dauer_ms": 9457
+    },
+    {
+      "geraet": "webkit",
+      "name": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "dauer_ms": 0
+    }
+  ],
+  "kontaktbogen": "bilder/abschluss/FA-QA-01/P-04-kontaktbogen.jpg",
+  "ergebnisse": [
+    {
+      "id": "P-04",
+      "titel": "Schlüssel nach Vorlage: drei Fotos, Anfrage, Preisprozess, Versandoption, E-Mail",
+      "geraet": "desktop",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-nach-vorlage/anfrage",
+          "erwartung": "Schritt „Foto der Vorderseite“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 786
+        },
+        {
+          "nr": 2,
+          "name": "Fehlerfall: Weiter ohne Foto",
+          "erwartung": "„Weiter“ gesperrt oder Hinweis",
+          "ergebnis": "ok",
+          "detail": "„Weiter“ gesperrt, Schritt bleibt: ja",
+          "dauer_ms": 633
+        },
+        {
+          "nr": 3,
+          "name": "Fehlerfall: falsche Datei als Foto",
+          "erwartung": "Server lehnt ab",
+          "ergebnis": "ok",
+          "detail": "Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie – bei Unterlagen – PDF-Dokumente.",
+          "dauer_ms": 683
+        },
+        {
+          "nr": 4,
+          "name": "Drei Fotos, Hersteller, Beschriftung, Stückzahl 2, Kontakt bis zur Prüfung",
+          "erwartung": "letzter Schritt „Anfrage prüfen und absenden“",
+          "ergebnis": "ok",
+          "detail": "Foto der Vorderseite:weiter → Foto der Rückseite:weiter → Foto der Spitze beziehungsweise des Profils von vorne:weiter → Hersteller oder Marke:weiter → Nummern und Beschriftungen:weiter → Gewünschte Stückzahl:weiter → Kontaktdaten und Versandland:weiter → Anfrage prüfen und absenden:ende",
+          "dauer_ms": 4746
+        },
+        {
+          "nr": 5,
+          "name": "„Zurück“ ohne Datenverlust (Stückzahl)",
+          "erwartung": "Stückzahl 2 bleibt",
+          "ergebnis": "ok",
+          "detail": "zurück zu „Nummern und Beschriftungen“, Wert erhalten: ja, wieder vor zu „Gewünschte Stückzahl“",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 6,
+          "name": "Zusammenfassung nennt Versand und Preisprozess",
+          "erwartung": "Hinweis, dass Preis nach Prüfung kommt; Versandland",
+          "ergebnis": "ok",
+          "detail": "Preis nach Prüfung; Versand genannt",
+          "dauer_ms": 2
+        },
+        {
+          "nr": 7,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0057",
+          "dauer_ms": 471
+        },
+        {
+          "nr": 8,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1621
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0057 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 118, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 33
+        },
+        {
+          "nr": 10,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0057",
+          "dauer_ms": 1722
+        },
+        {
+          "nr": 11,
+          "name": "Admin: Drei Fotos nach Steckplatz",
+          "erwartung": "Drei Fotos nach Steckplatz",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, schluesselfoto/sonstiges",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 12,
+          "name": "Admin: Angaben: Hersteller, Beschriftung, Stückzahl",
+          "erwartung": "Angaben: Hersteller, Beschriftung, Stückzahl",
+          "ergebnis": "ok",
+          "detail": "BKS, PRÜF-4711, 2",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 13,
+          "name": "Preisprozess im Admin: Freigabe mit Preis 24,90 € und Status „Freigegeben“",
+          "erwartung": "Speichern erfolgreich",
+          "ergebnis": "ok",
+          "detail": "Erfolgreich aktualisiert.",
+          "dauer_ms": 3389
+        },
+        {
+          "nr": 14,
+          "name": "Freigabe im Vorgang und beim Kunden (Terminstatus mit Nummer und E-Mail)",
+          "erwartung": "Status freigegeben; Statusabruf zeigt „Freigegeben“",
+          "ergebnis": "ok",
+          "detail": "Admin freigegeben 24,90 €; Kunde: „Freigegeben“",
+          "dauer_ms": 1128
+        },
+        {
+          "nr": 15,
+          "name": "E-Mail: Mailprotokoll im Vorgang",
+          "erwartung": "ohne Mailversand: kein Versand, Vorgang nennt das",
+          "ergebnis": "ok",
+          "detail": "0 Einträge im Mailprotokoll (keine); echter Versand nur mit Mailanbieter",
+          "dauer_ms": 24
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0057",
+          "id": 118,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [
+        "Echte E-Mails (Eingang, Freigabe mit Zahlungslink) prüft ein Mensch mit angebundenem Mailanbieter; in der Testumgebung ist kein Mailversand eingerichtet."
+      ],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-04/P-04-desktop-01-vorlage-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-desktop-02-vorlage-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-desktop-03-admin-sm24-a-2026-0057.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-desktop-04-admin-vorlage-freigabe.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-desktop-05-vorlage-status.jpg"
+      ],
+      "dauer_ms": 17000,
+      "geraetName": "Chromium Desktop 1440 × 900"
+    },
+    {
+      "id": "P-04",
+      "titel": "Schlüssel nach Vorlage: drei Fotos, Anfrage, Preisprozess, Versandoption, E-Mail",
+      "geraet": "iphone",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-nach-vorlage/anfrage",
+          "erwartung": "Schritt „Foto der Vorderseite“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 747
+        },
+        {
+          "nr": 2,
+          "name": "Drei Fotos, Hersteller, Beschriftung, Stückzahl 2, Kontakt bis zur Prüfung",
+          "erwartung": "letzter Schritt „Anfrage prüfen und absenden“",
+          "ergebnis": "ok",
+          "detail": "Foto der Vorderseite:weiter → Foto der Rückseite:weiter → Foto der Spitze beziehungsweise des Profils von vorne:weiter → Hersteller oder Marke:weiter → Nummern und Beschriftungen:weiter → Gewünschte Stückzahl:weiter → Kontaktdaten und Versandland:weiter → Anfrage prüfen und absenden:ende",
+          "dauer_ms": 2056
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung nennt Versand und Preisprozess",
+          "erwartung": "Hinweis, dass Preis nach Prüfung kommt; Versandland",
+          "ergebnis": "ok",
+          "detail": "Preis nach Prüfung; Versand genannt",
+          "dauer_ms": 8
+        },
+        {
+          "nr": 4,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0058",
+          "dauer_ms": 1657
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1718
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0058 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 119, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 33
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0058",
+          "dauer_ms": 1722
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Drei Fotos nach Steckplatz",
+          "erwartung": "Drei Fotos nach Steckplatz",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, schluesselfoto/sonstiges",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Angaben: Hersteller, Beschriftung, Stückzahl",
+          "erwartung": "Angaben: Hersteller, Beschriftung, Stückzahl",
+          "ergebnis": "ok",
+          "detail": "BKS, PRÜF-4711, 2",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0058",
+          "id": 119,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-04/P-04-iphone-01-vorlage-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-iphone-02-vorlage-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-iphone-03-admin-sm24-a-2026-0058.jpg"
+      ],
+      "dauer_ms": 9304,
+      "geraetName": "iPhone 13 (Profil, Chromium)"
+    },
+    {
+      "id": "P-04",
+      "titel": "Schlüssel nach Vorlage: drei Fotos, Anfrage, Preisprozess, Versandoption, E-Mail",
+      "geraet": "ipad",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-nach-vorlage/anfrage",
+          "erwartung": "Schritt „Foto der Vorderseite“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 740
+        },
+        {
+          "nr": 2,
+          "name": "Drei Fotos, Hersteller, Beschriftung, Stückzahl 2, Kontakt bis zur Prüfung",
+          "erwartung": "letzter Schritt „Anfrage prüfen und absenden“",
+          "ergebnis": "ok",
+          "detail": "Foto der Vorderseite:weiter → Foto der Rückseite:weiter → Foto der Spitze beziehungsweise des Profils von vorne:weiter → Hersteller oder Marke:weiter → Nummern und Beschriftungen:weiter → Gewünschte Stückzahl:weiter → Kontaktdaten und Versandland:weiter → Anfrage prüfen und absenden:ende",
+          "dauer_ms": 3104
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung nennt Versand und Preisprozess",
+          "erwartung": "Hinweis, dass Preis nach Prüfung kommt; Versandland",
+          "ergebnis": "ok",
+          "detail": "Preis nach Prüfung; Versand genannt",
+          "dauer_ms": 3
+        },
+        {
+          "nr": 4,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0059",
+          "dauer_ms": 866
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1605
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0059 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 120, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 28
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0059",
+          "dauer_ms": 1673
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Drei Fotos nach Steckplatz",
+          "erwartung": "Drei Fotos nach Steckplatz",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, schluesselfoto/sonstiges",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Angaben: Hersteller, Beschriftung, Stückzahl",
+          "erwartung": "Angaben: Hersteller, Beschriftung, Stückzahl",
+          "ergebnis": "ok",
+          "detail": "BKS, PRÜF-4711, 2",
+          "dauer_ms": 1
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0059",
+          "id": 120,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-04/P-04-ipad-01-vorlage-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-ipad-02-vorlage-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-ipad-03-admin-sm24-a-2026-0059.jpg"
+      ],
+      "dauer_ms": 9469,
+      "geraetName": "iPad (gen 7) (Profil, Chromium)"
+    },
+    {
+      "id": "P-04",
+      "titel": "Schlüssel nach Vorlage: drei Fotos, Anfrage, Preisprozess, Versandoption, E-Mail",
+      "geraet": "android",
+      "stand": "bestanden",
+      "schritte": [
+        {
+          "nr": 1,
+          "name": "Seite /schluessel-nach-vorlage/anfrage",
+          "erwartung": "Schritt „Foto der Vorderseite“",
+          "ergebnis": "ok",
+          "detail": "HTTP 200",
+          "dauer_ms": 762
+        },
+        {
+          "nr": 2,
+          "name": "Drei Fotos, Hersteller, Beschriftung, Stückzahl 2, Kontakt bis zur Prüfung",
+          "erwartung": "letzter Schritt „Anfrage prüfen und absenden“",
+          "ergebnis": "ok",
+          "detail": "Foto der Vorderseite:weiter → Foto der Rückseite:weiter → Foto der Spitze beziehungsweise des Profils von vorne:weiter → Hersteller oder Marke:weiter → Nummern und Beschriftungen:weiter → Gewünschte Stückzahl:weiter → Kontaktdaten und Versandland:weiter → Anfrage prüfen und absenden:ende",
+          "dauer_ms": 2084
+        },
+        {
+          "nr": 3,
+          "name": "Zusammenfassung nennt Versand und Preisprozess",
+          "erwartung": "Hinweis, dass Preis nach Prüfung kommt; Versandland",
+          "ergebnis": "ok",
+          "detail": "Preis nach Prüfung; Versand genannt",
+          "dauer_ms": 1
+        },
+        {
+          "nr": 4,
+          "name": "Anfrage absenden",
+          "erwartung": "Bestätigung mit Vorgangsnummer",
+          "ergebnis": "ok",
+          "detail": "Vorgangsnummer SM24-A-2026-0060",
+          "dauer_ms": 1671
+        },
+        {
+          "nr": 5,
+          "name": "Admin-Anmeldung (Testzugang Inhaber)",
+          "erwartung": "Dashboard nach Anmeldung",
+          "ergebnis": "ok",
+          "detail": "",
+          "dauer_ms": 1800
+        },
+        {
+          "nr": 6,
+          "name": "Admin: Vorgang in der Liste der Vorgänge vorhanden",
+          "erwartung": "Vorgang SM24-A-2026-0060 im Admin",
+          "ergebnis": "ok",
+          "detail": "id 121, Status neu, Art anfrage, Bereich schluessel-nach-vorlage",
+          "dauer_ms": 37
+        },
+        {
+          "nr": 7,
+          "name": "Admin: Bearbeitungsansicht zeigt den Vorgang",
+          "erwartung": "Vorgangsnummer in der Ansicht",
+          "ergebnis": "ok",
+          "detail": "SM24-A-2026-0060",
+          "dauer_ms": 1708
+        },
+        {
+          "nr": 8,
+          "name": "Admin: Drei Fotos nach Steckplatz",
+          "erwartung": "Drei Fotos nach Steckplatz",
+          "ergebnis": "ok",
+          "detail": "schluesselfoto/schluessel-vorderseite, schluesselfoto/schluessel-rueckseite, schluesselfoto/schluessel-spitze, schluesselfoto/sonstiges",
+          "dauer_ms": 0
+        },
+        {
+          "nr": 9,
+          "name": "Admin: Angaben: Hersteller, Beschriftung, Stückzahl",
+          "erwartung": "Angaben: Hersteller, Beschriftung, Stückzahl",
+          "ergebnis": "ok",
+          "detail": "BKS, PRÜF-4711, 2",
+          "dauer_ms": 0
+        }
+      ],
+      "befunde": [],
+      "vorgaenge": [
+        {
+          "nummer": "SM24-A-2026-0060",
+          "id": 121,
+          "art": "anfrage",
+          "bereich": "schluessel-nach-vorlage",
+          "status": "neu"
+        }
+      ],
+      "hinweise": [],
+      "bilder": [
+        "bilder/arbeit/FA-QA-01/P-04/P-04-android-01-vorlage-pruefen.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-android-02-vorlage-bestaetigt.jpg",
+        "bilder/arbeit/FA-QA-01/P-04/P-04-android-03-admin-sm24-a-2026-0060.jpg"
+      ],
+      "dauer_ms": 9457,
+      "geraetName": "Pixel 7 (Profil, Chromium)"
+    },
+    {
+      "id": "P-04",
+      "geraet": "webkit",
+      "geraetName": "WebKit (Näherung für Safari)",
+      "stand": "nicht möglich",
+      "schritte": [],
+      "befunde": [],
+      "hinweise": [
+        "WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch."
+      ],
+      "bilder": [],
+      "dauer_ms": 0
+    }
+  ]
+}

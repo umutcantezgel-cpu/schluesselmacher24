@@ -58,7 +58,8 @@ describe('SchluesselartenReihe in der Kopf-Variante', () => {
   it('setzt die Namen als Absatz, nicht als Überschrift, und bricht die Gliederung nicht', () => {
     expect(html).not.toContain('<h3');
     expect(html).not.toContain('<h2');
-    expect(html).toContain('snap-x snap-mandatory');
+    expect(html).toContain('flex overflow-x-auto overscroll-x-contain');
+    expect(html).not.toContain('snap-mandatory');
     expect(html).toContain('md:grid-cols-2');
   });
 
@@ -79,7 +80,7 @@ describe('SchluesselartenReihe in der Kopf-Variante', () => {
   });
 
   it('lässt jede Karte erst beim Sichtbarwerden zeichnen', () => {
-    expect(html.match(/<li[^>]*data-motion="wait"/g)).toHaveLength(4);
+    expect(html.match(/<li[^>]*data-zustand="wait"/g)).toHaveLength(4);
   });
 
   it('beschriftet die Zeichnungen und kennzeichnet sie als schematisch', () => {

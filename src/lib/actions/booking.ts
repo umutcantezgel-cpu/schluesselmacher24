@@ -4,9 +4,14 @@ import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limi
 
 import { getAppointments, getCollection, getRecordByReference, getSettings } from '@/lib/data';
 import { heuteInBerlin } from '@/lib/berliner-zeit';
+import { einsendeKundenStatus, kundenEinsendeSendung } from '@/lib/einsenden/sendung';
+import { istEinsendung } from '@/lib/einsenden/vorgang';
+import { kundenSendung } from '@/lib/kundenstatus';
 import { addDays, availableSlots, bookableDays, earliestBookableDate, minutenInBerlin } from '@/lib/scheduling';
 import { quoteCarKeyService } from '@/lib/pricing';
 import { vorgangOrtText } from '@/lib/terminort';
+import type { Auftragsweg, Terminstandort } from '@/lib/auftragsweg';
+import { standorteErmitteln } from '@/lib/partner/partnerweg-daten';
 import type { KeyKind, PriceQuote, TimeSlot } from '@/lib/types';
 
 export interface QuoteRequest {
@@ -51,6 +56,28 @@ export async function fetchQuote(request: QuoteRequest): Promise<QuoteResponse> 
   );
 
   return { ok: true, quote };
+}
+
+export interface StandorteResponse {
+  /** Standorte, die der Kunde wählen kann; die Werkstatt steht immer zuerst. */
+  standorte: Array<{ standort: Terminstandort; weg: Auftragsweg }>;
+  /** Partnerweg eingeschaltet, aber in dieser Region noch kein Partnerbetrieb. */
+  ohnePartner: boolean;
+  error?: string;
+}
+
+/**
+ * Terminstandorte für eine Postleitzahl (FA-KERN-03): die Werkstatt immer, ein vermittelter
+ * Partnerbetrieb nur mit Schalter und passendem, freigeschaltetem Partner. Ohne Partnernamen.
+ */
+export async function fetchTerminstandorte(eingabe: { postleitzahl: string; land?: string; leistung?: string }): Promise<StandorteResponse> {
+  const werkstatt: StandorteResponse = { standorte: [{ standort: 'werkstatt', weg: 'hauptzentrale' }], ohnePartner: false };
+  if (!(await allowRequest(LIMITS.preis))) return { ...werkstatt, error: RATE_LIMIT_MESSAGE };
+  const plz = typeof eingabe?.postleitzahl === 'string' ? eingabe.postleitzahl.trim().slice(0, 10) : '';
+  const land = typeof eingabe?.land === 'string' ? eingabe.land.slice(0, 60) : undefined;
+  const leistung = typeof eingabe?.leistung === 'string' ? eingabe.leistung.slice(0, 80) : undefined;
+  const ermittlung = await standorteErmitteln({ postleitzahl: plz, land, leistung });
+  return { standorte: ermittlung.standorte, ohnePartner: ermittlung.ohnePartner };
 }
 
 export interface SlotsResponse {
@@ -128,12 +155,29 @@ export async function fetchRecordStatus(reference: string, email: string) {
     };
   }
 
+  // Kundenstatus aus einer Quelle (E6-OPUS-04): dieselben Wörter wie auf der Vorgangsseite, mit den
+  // eigenen Namen der Foto-Anfrage und der Einsendung (E6-OPUS-02), mit „Unterwegs zu uns“ (FA-SHOP-03B).
+  const anzeige = einsendeKundenStatus(record);
+  const sendungZuUns = record.einsendeSendung?.trackingNumber
+    ? kundenEinsendeSendung(record, (await getSettings().catch(() => null))?.sendIn)
+    : undefined;
   return {
     ok: true as const,
     record: {
       reference: record.reference,
       kind: record.kind,
       status: record.status,
+      statusLabel: anzeige.label,
+      statusText: anzeige.text,
+      // Der Begleitschein liegt auf der Vorgangsseite; hierher führt nur der Link aus der Eingangsbestätigung.
+      statusHinweis:
+        istEinsendung(record) && record.status === 'neu'
+          ? 'Den Begleitschein finden Sie über den Knopf „Stand und Begleitschein ansehen“ in unserer Eingangsbestätigung.'
+          : undefined,
+      // Nach dem Versand: Dienstleister, Sendungsnummer und öffentlicher Verfolgungslink (G-25).
+      sendung: kundenSendung(record),
+      // Sendung des Kunden zur Werkstatt (FA-SHOP-03B): wie auf der Vorgangsseite.
+      sendungZuUns,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
       appointment: record.appointment,

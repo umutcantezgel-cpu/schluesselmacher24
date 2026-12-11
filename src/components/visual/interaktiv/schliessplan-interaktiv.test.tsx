@@ -34,6 +34,23 @@ describe('SchliessplanInteraktiv: Reiterinhalt', () => {
     expect(html).not.toContain('Jede Person öffnet');
   });
 
+  it('zeigt auf dem Reiterknopf den gepflegten Namen, ohne Eintrag den festen (FA-INHALT-06)', () => {
+    const html = renderToStaticMarkup(
+      <SchliessplanInteraktiv anfang="haupt" tueren={4} gruppen={2} details={{ haupt: { ...HAUPT, reiterName: 'Erfundener Anlagenname' } }} />,
+    );
+    const knoepfe = [...html.matchAll(/<button[^>]*role="tab"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1]);
+    expect(knoepfe).toContain('Erfundener Anlagenname');
+    expect(knoepfe).not.toContain('Hauptschlüsselanlage');
+    expect(knoepfe).toContain('Zentralschlossanlage');
+  });
+
+  it('erlaubt zwei gleiche Merkpunkte ohne doppelten Schlüssel', () => {
+    const html = renderToStaticMarkup(
+      <SchliessplanInteraktiv anfang="haupt" details={{ haupt: { ...HAUPT, haken: ['Gleicher Punkt', 'Gleicher Punkt'] } }} />,
+    );
+    expect(html.match(/Gleicher Punkt/g)).toHaveLength(2);
+  });
+
   it('bleibt ohne details unverändert', () => {
     const html = renderToStaticMarkup(<SchliessplanInteraktiv />);
     expect(html).not.toContain('Geeignet für');

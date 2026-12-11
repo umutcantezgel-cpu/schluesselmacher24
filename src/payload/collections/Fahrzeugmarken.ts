@@ -66,6 +66,18 @@ export const Fahrzeugmarken: CollectionConfig = {
           admin: { description: 'Eigener Text. Leer lassen = die Seite erzeugt ihn aus den Modelldaten.' },
         },
         {
+          // FA-INHALT-04: Foto der Modellseite. Ohne Foto zeigt die Seite die Zeichnung der Schlüsselbauformen.
+          name: 'bild',
+          type: 'upload',
+          relationTo: 'medien',
+          label: 'Foto der Modellseite (optional)',
+          admin: {
+            description:
+              'Eigenes Foto der typischen Schlüssel für dieses Modell, ohne Herstellerlogo. Es erscheint oben auf der Modellseite, '
+              + 'zugeschnitten auf das Format 16:9. Ohne Foto zeigt die Seite eine Zeichnung.',
+          },
+        },
+        {
           name: 'seo',
           type: 'group',
           label: 'Suchmaschinen',

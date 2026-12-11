@@ -14,39 +14,14 @@ import { TextInput } from '@/components/forms/controls';
 import { SummaryList } from '@/components/layout/summary-list';
 import { GlyphSuche } from '@/components/visual/glyphen/suche';
 
-const STATUS_TEXT: Record<RecordStatus, { label: string; erklaerung: string }> = {
-  neu: { label: 'Eingegangen', erklaerung: 'Ihr Vorgang liegt uns vor und wird in Kürze gesichtet.' },
-  'in-pruefung': { label: 'In Prüfung', erklaerung: 'Wir prüfen Machbarkeit, Unterlagen und Preis.' },
-  geprueft: { label: 'Geprüft', erklaerung: 'Die Prüfung ist abgeschlossen. Sie hören von uns.' },
-  freigegeben: {
-    label: 'Freigegeben',
-    erklaerung:
-      'Die Anfertigung ist nach unserer Prüfung möglich; Preis und Weg zur Zahlung stehen in unserer E-Mail. '
-      + 'Die Freigabe ist noch keine Fertigungszusage: Den Auftrag erteilen Sie mit der Zahlung.',
-  },
-  'nicht-moeglich': {
-    label: 'Nicht möglich',
-    erklaerung: 'Nach unserer Prüfung können wir diesen Auftrag leider nicht ausführen. Einzelheiten stehen in unserer E-Mail.',
-  },
-  'wartet-auf-kunde': {
-    label: 'Rückfrage an Sie',
-    erklaerung: 'Wir brauchen noch eine Angabe oder eine Unterlage von Ihnen. Einzelheiten stehen in unserer E-Mail.',
-  },
-  'in-fertigung': { label: 'In Fertigung', erklaerung: 'Ihr Auftrag wird bearbeitet.' },
-  terminiert: { label: 'Termin steht', erklaerung: 'Ihr Termin ist verbindlich eingeplant.' },
-  versendet: { label: 'Versendet', erklaerung: 'Ihre Sendung ist auf dem Weg.' },
-  abgeschlossen: { label: 'Abgeschlossen', erklaerung: 'Der Vorgang ist erledigt.' },
-  storniert: { label: 'Storniert', erklaerung: 'Der Vorgang wurde storniert.' },
-};
-
-const STATUS_TON: Record<RecordStatus, 'neutral' | 'primary' | 'success' | 'warning' | 'danger'> = {
-  neu: 'primary',
-  'in-pruefung': 'primary',
-  geprueft: 'primary',
+const STATUS_TON: Record<RecordStatus, 'neutral' | 'accent' | 'success' | 'warning' | 'danger'> = {
+  neu: 'accent',
+  'in-pruefung': 'accent',
+  geprueft: 'accent',
   freigegeben: 'success',
   'nicht-moeglich': 'danger',
   'wartet-auf-kunde': 'warning',
-  'in-fertigung': 'primary',
+  'in-fertigung': 'accent',
   terminiert: 'success',
   versendet: 'success',
   abgeschlossen: 'success',
@@ -58,11 +33,20 @@ const ZAHLUNG_TEXT: Record<PaymentInfo['status'], string> = {
   bezahlt: 'bezahlt',
   fehlgeschlagen: 'nicht abgeschlossen',
   erstattet: 'erstattet',
+  'teilweise-erstattet': 'teilweise erstattet',
 };
 
 interface Ergebnis {
   reference: string;
   status: RecordStatus;
+  /** Name und Erklärung des Status in einfacher Sprache, vom Server aus derselben Quelle wie die Vorgangsseite. */
+  statusLabel: string;
+  statusText: string;
+  statusHinweis?: string;
+  /** Nach dem Versand: Dienstleister, Sendungsnummer, Verfolgungslink. */
+  sendung?: { dienstleister?: string; nummer?: string; link?: string };
+  /** Sendung des Kunden zur Werkstatt (Einsendung). */
+  sendungZuUns?: { nummer: string; dienstleister?: string; link?: string; variante?: string };
   createdAt: string;
   updatedAt: string;
   appointment?: AppointmentInfo;
@@ -101,7 +85,7 @@ export function TerminStatusFormular() {
 
   return (
     <div className="max-w-3xl">
-      <form onSubmit={suchen} className="rounded-lg border border-border bg-surface p-5 md:p-6">
+      <form onSubmit={suchen} className="rounded-karte bg-surface-muted p-5 md:p-6">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field
             label="Vorgangsnummer"
@@ -121,7 +105,7 @@ export function TerminStatusFormular() {
             )}
           </Field>
 
-          <Field label="E-Mail-Adresse" required hint="Die Adresse, mit der Sie den Vorgang angelegt haben.">
+          <Field label="E-Mail-Adresse" required hint="Die Adresse, die Sie bei Ihrem Auftrag oder Ihrer Anfrage angegeben haben.">
             {({ id, describedBy }) => (
               <TextInput
                 id={id}
@@ -144,11 +128,11 @@ export function TerminStatusFormular() {
 
       {fehler && (
         <Alert tone="warning" title="Nichts gefunden" className="mt-6" role="alert">
-          {fehler}{' '}
+          {fehler} Wenn Sie die Nummer nicht mehr haben, helfen wir Ihnen über die{' '}
           <Link href="/service-und-termin/kontakt" className="font-semibold underline">
-            Nehmen Sie Kontakt auf
+            Kontaktseite
           </Link>
-          , wenn Sie Ihre Nummer nicht mehr haben.
+          {' '}weiter.
         </Alert>
       )}
 
@@ -157,32 +141,33 @@ export function TerminStatusFormular() {
           <div>
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
               <div>
-                <p className="font-mono text-caption uppercase tracking-label text-foreground-muted">
-                  Vorgang
+                <p className="text-caption font-semibold text-foreground-muted">
+                  Vorgangsnummer
                 </p>
                 <p className="mt-1 break-words font-mono text-title-sm font-semibold tabular-nums text-foreground">
                   {ergebnis.reference}
                 </p>
               </div>
-              <Badge tone={STATUS_TON[ergebnis.status]}>{STATUS_TEXT[ergebnis.status].label}</Badge>
+              <Badge tone={STATUS_TON[ergebnis.status]}>{ergebnis.statusLabel}</Badge>
             </div>
 
             <p className="mt-4 text-body text-foreground-muted">
-              {STATUS_TEXT[ergebnis.status].erklaerung}
+              {ergebnis.statusText}
+              {ergebnis.statusHinweis && <span className="mt-2 block">{ergebnis.statusHinweis}</span>}
             </p>
 
             <dl className="mt-5 border-t border-border">
               <div className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4">
-                <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Angelegt</dt>
-                <dd className="font-mono text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
+                <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Eingegangen am</dt>
+                <dd className="text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
                   {formatDateTime(ergebnis.createdAt)}
                 </dd>
               </div>
               <div className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4">
                 <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">
-                  Zuletzt aktualisiert
+                  Zuletzt geändert
                 </dt>
-                <dd className="font-mono text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
+                <dd className="text-body tabular-nums text-foreground sm:col-span-7 sm:text-right">
                   {formatDateTime(ergebnis.updatedAt)}
                 </dd>
               </div>
@@ -192,10 +177,52 @@ export function TerminStatusFormular() {
                   <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Termin</dt>
                   <dd className="text-body text-foreground sm:col-span-7 sm:text-right">
                     {formatDate(ergebnis.appointment.date)}, {ergebnis.appointment.time} Uhr ·{' '}
-                    <span className="font-mono tabular-nums">
+                    <span className="tabular-nums">
                       {formatDuration(ergebnis.appointment.durationMinutes)}
                     </span>
                     {ergebnis.ort && <span className="block">{ergebnis.ort}</span>}
+                  </dd>
+                </div>
+              )}
+
+              {ergebnis.sendung && (
+                <div className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4">
+                  <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Sendung</dt>
+                  <dd className="text-body text-foreground sm:col-span-7 sm:text-right">
+                    {ergebnis.sendung.dienstleister}
+                    {ergebnis.sendung.nummer && (
+                      <span className="block font-mono tabular-nums">{ergebnis.sendung.nummer}</span>
+                    )}
+                    {ergebnis.sendung.link && (
+                      <a
+                        href={ergebnis.sendung.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex min-h-touch items-center font-semibold text-accent underline"
+                      >
+                        Sendung verfolgen
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              )}
+
+              {ergebnis.sendungZuUns && (
+                <div className="grid gap-1 border-b border-border py-3 sm:grid-cols-12 sm:gap-4">
+                  <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Ihre Sendung an uns</dt>
+                  <dd className="text-body text-foreground sm:col-span-7 sm:text-right">
+                    {ergebnis.sendungZuUns.variante ?? ergebnis.sendungZuUns.dienstleister}
+                    <span className="block font-mono tabular-nums">{ergebnis.sendungZuUns.nummer}</span>
+                    {ergebnis.sendungZuUns.link && (
+                      <a
+                        href={ergebnis.sendungZuUns.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex min-h-touch items-center font-semibold text-accent underline"
+                      >
+                        Sendung verfolgen
+                      </a>
+                    )}
                   </dd>
                 </div>
               )}
@@ -205,8 +232,8 @@ export function TerminStatusFormular() {
                   <dt className="text-small font-semibold text-foreground-muted sm:col-span-5">Zahlung</dt>
                   <dd className="text-body text-foreground sm:col-span-7 sm:text-right">
                     {ergebnis.payment.scope === 'anzahlung' ? 'Anzahlung' : 'Gesamtbetrag'}{' '}
-                    <span className="font-mono tabular-nums">{formatCents(ergebnis.payment.amountCents)}</span>{' '}
-                    — {ZAHLUNG_TEXT[ergebnis.payment.status]}
+                    <span className="tabular-nums">{formatCents(ergebnis.payment.amountCents)}</span>:{' '}
+                    {ZAHLUNG_TEXT[ergebnis.payment.status]}
                     {ergebnis.payment.paidAt && `, bezahlt am ${formatDateTime(ergebnis.payment.paidAt)}`}
                   </dd>
                 </div>
@@ -222,14 +249,14 @@ export function TerminStatusFormular() {
               <ol className="mt-4 space-y-4 border-l border-border pl-5">
                 {ergebnis.timeline.map((entry, index) => (
                   <li key={`${entry.at}-${index}`} className="relative">
-                    <p className="relative font-mono text-caption tabular-nums text-foreground-muted">
+                    <p className="relative text-caption tabular-nums text-foreground-muted">
                       <span
                         aria-hidden
                         className="absolute -left-5 top-1/2 h-px w-5 bg-border"
                       />
                       <span
                         aria-hidden
-                        className="absolute -left-6 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-area-strong ring-4 ring-background"
+                        className="absolute -left-6 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent ring-4 ring-background"
                       />
                       {formatDateTime(entry.at)}
                     </p>
@@ -241,12 +268,12 @@ export function TerminStatusFormular() {
           )}
 
           <Alert tone="info">
-            Passt etwas nicht oder möchten Sie Ihren Termin verschieben? Melden Sie sich mit Ihrer
-            Vorgangsnummer über die{' '}
+            Wenn etwas nicht stimmt oder Sie einen Termin verschieben möchten, schreiben Sie uns
+            über die{' '}
             <Link href="/service-und-termin/kontakt" className="font-semibold underline">
               Kontaktseite
             </Link>
-            .
+            . Bitte nennen Sie dabei Ihre Vorgangsnummer.
           </Alert>
         </div>
       )}

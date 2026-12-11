@@ -1,0 +1,16 @@
+Prüflauf P-17 (erfundene Testdaten)
+Projektanfrage Schließanlage und elektronische Zutrittslösung: alle Angaben im Vorgang
+Zeit: 2026-11-28T21:46:42.659Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Projektanfrage Schließanlage mit eindeutigen Prüfwerten absenden | bestanden | Vorgangsnummer SM24-P-2026-0009
+ 2. Projektanfrage elektronische Zutrittslösung mit eindeutigen Prüfwerten absenden | bestanden | Vorgangsnummer SM24-P-2026-0010
+ 3. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 4. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 62, Status neu, Art projekt, Bereich schliessanlagen
+ 5. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-P-2026-0009
+ 6. Admin: Schließanlage: alle Angaben im Vorgang | bestanden | 15 von 15 Angaben im Vorgang
+ 7. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 63, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen
+ 8. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-P-2026-0010
+ 9. Admin: Zutritt: alle Angaben im Vorgang | bestanden | 14 von 14 Angaben im Vorgang

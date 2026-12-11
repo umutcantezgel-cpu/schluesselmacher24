@@ -4,8 +4,9 @@ import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphWaage } from '@/components/visual/glyphen/waage';
 import { GlyphWarnung } from '@/components/visual/glyphen/warnung';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 
-type Tone = 'info' | 'success' | 'warning' | 'danger' | 'legal';
+type Tone = 'info' | 'success' | 'warning' | 'danger' | 'legal' | 'nachweis';
 
 /*
  * Ruhige Fläche mit 2-px-Leiste in der Tonfarbe statt getönter Kästen (KERN 1.10, sparsame
@@ -17,6 +18,8 @@ const tones: Record<Tone, { box: string; icon: typeof GlyphInfo; farbe: string }
   warning: { box: 'border-l-warning', icon: GlyphWarnung, farbe: 'text-warning' },
   danger: { box: 'border-l-danger', icon: GlyphWarnung, farbe: 'text-danger' },
   legal: { box: 'border-l-border-strong', icon: GlyphWaage, farbe: 'text-foreground-muted' },
+  // Hinweiskasten Berechtigungsnachweis (R13, Dokument 07, Abschnitt 21): Inhalt kommt vom Aufrufer.
+  nachweis: { box: '', icon: GlyphInfo, farbe: 'text-accent' },
 };
 
 export interface AlertProps {
@@ -30,14 +33,32 @@ export interface AlertProps {
    * Rückmeldungen wie „gespeichert“ (höflich angesagt).
    */
   role?: 'note' | 'alert' | 'status';
+  /** Nur `nachweis`: Zeichnung aus dem Bildregister am rechten Rand (DE-05, DE-10), ab 640 px. */
+  bildId?: string;
 }
 
-export function Alert({ tone = 'info', title, children, className, role = 'note' }: AlertProps) {
+export function Alert({ tone = 'info', title, children, className, role = 'note', bildId }: AlertProps) {
   const { box, icon: Icon, farbe } = tones[tone];
+
+  if (tone === 'nachweis') {
+    return (
+      <div
+        className={cn('flex gap-4 rounded-feld border-l-4 border-accent bg-surface-muted px-5 py-4 text-foreground', className)}
+        role={role}
+      >
+        <Icon size={20} className={cn('mt-1 shrink-0', farbe)} />
+        <div className="min-w-0">
+          {title && <p className="text-body font-bold leading-6">{title}</p>}
+          <div className="text-body leading-[27px]">{children}</div>
+        </div>
+        {bildId && <KleineZeichnung bildId={bildId} className="ml-auto self-center" />}
+      </div>
+    );
+  }
 
   return (
     <div
-      className={cn('flex gap-3 rounded-md border border-l-2 border-border bg-surface p-4 text-foreground', box, className)}
+      className={cn('flex gap-3 rounded-feld border border-l-2 border-border bg-surface p-4 text-foreground', box, className)}
       role={role}
     >
       <Icon size={18} className={cn('mt-0.5 shrink-0', farbe)} />

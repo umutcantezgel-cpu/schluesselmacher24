@@ -1,39 +1,72 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ReactElement } from 'react';
 
-import { getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
-import type { InfoHint, KeyKind } from '@/lib/types';
+import { getBildstellen, getGuides, getPageContent, getRubrik, getRubriken, getSettings, getTutorials, getVehicleMakes } from '@/lib/data';
+import { hinweisMitFoto, mitFoto } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
+import { seoAdresse } from '@/lib/seo/kanonisch';
+import type { InfoHint } from '@/lib/types';
 import { formatCents } from '@/lib/format';
 import { PROCESS_LABELS } from '@/lib/navigation';
-import { cn } from '@/lib/cn';
+import { ratgeberKarten } from '@/lib/ratgeber/karten';
 import { PageHeader } from '@/components/layout/page-header';
+import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { ButtonLink } from '@/components/ui/button';
+import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Accordion } from '@/components/ui/accordion';
+import { Alert } from '@/components/ui/alert';
+import { Bildkarte } from '@/components/ui/bildkarte';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
+import { KategorieKachel } from '@/components/ui/kategorie-kachel';
+import { Wischleiste } from '@/components/ui/wischleiste';
+import { Zahlkreis } from '@/components/ui/zahlkreis';
+import { AbschlussBand } from '@/components/leistung/abschluss-band';
 import { KEY_KIND_HINT, ON_SITE_HINT, keyKindDescription, keyKindLabel } from '@/components/autoschluessel/key-kinds';
-import { SCHLUESSELARTEN_REIHE, SchluesselartenReihe } from '@/components/autoschluessel/schluesselarten-reihe';
+import { SCHLUESSELARTEN_REIHE } from '@/components/autoschluessel/schluesselarten-reihe';
+import { anfrageHref } from '@/components/autoschluessel/fahrzeug-ziel';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
-import type { IconProps } from '@/components/visual/icons/icon-base';
-import { IconReparaturAustausch } from '@/components/visual/icons/reparatur-austausch';
-import { IconSchluesselKopieren } from '@/components/visual/icons/schluessel-kopieren';
-import { IconSchluesselProgrammieren } from '@/components/visual/icons/schluessel-programmieren';
-import { SchluesselartZeichnung } from '@/components/visual/schluesselart-zeichnung';
-import { GlyphInfo } from '@/components/visual/glyphen/info';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+import { AUFBAU_TEILE } from '@/components/visual/generators/autoschluessel-aufbau';
+import { standort } from '@/lib/rechtliches/firma';
+import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
+import { PasstDazu } from '@/components/seo/passt-dazu';
+import { bildAusRegister } from '@/bilder/register';
+import { AUTOSCHLUESSEL_FAQ } from './faq';
+
+/**
+ * Kopfbild der Themenwelt: DE-H1, sobald es eingelesen ist. Bis dahin das freigegebene Kopfbild H02 aus der
+ * Hero-Familie (Schlüsselfräse mit Autoschlüssel, Negativraum links), statt der leeren dunklen Fläche (A-121).
+ */
+const KOPF_BILD = bildAusRegister('DE-H1') ? 'DE-H1' : 'H02';
+
+/*
+ * Themenwelt Autoschlüssel (Fusionslauf T2, Musterseite; Dokument 09, Abschnitt 3.1): dunkler Kopf mit
+ * dem Bild DE-H1, Ablaufkasten mit Eckdaten und Nachweis (R13), acht Leistungen als Bildkarten, Aufbau
+ * eines Funkschlüssels, Schlüsselarten, Fahrzeuge, Fragen, Ratgeber und das dunkle Abschlussband.
+ * Alle Texte sind Bestand; Werte nur aus den Einstellungen (G9).
+ */
 
 const ROUTE = 'autoschluessel';
+
+/** Ziele, die diese Seite schon verlinkt; „Passt dazu“ zeigt sie nicht noch einmal. */
+const AUF_DER_SEITE = [
+  '/autoschluessel/anfrage', '/autoschluessel/nachmachen', '/autoschluessel/programmieren', '/autoschluessel/kopieren',
+  '/autoschluessel/schluesselbart-fraesen', '/autoschluessel/funkschluessel', '/autoschluessel/smart-key',
+  '/autoschluessel/fahrzeugoeffnung', '/autoschluessel/schluesselverlust', '/autoschluessel/marken', '/motorradschluessel', '/roller-und-kleinstfahrzeuge',
+  '/e-scooter', '/seniorenmobile', '/fahrradschluessel', '/ratgeber/autoschluessel-verloren-was-tun',
+  '/ratgeber/unterschied-kopie-und-programmierung', '/schluessel-nach-vorlage', '/service-und-termin/terminstatus',
+];
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageContent(ROUTE);
   return {
-    title: page?.seo.title ?? 'Autoschlüssel — Leistungen im Überblick',
+    title: page?.seo.title ?? 'Autoschlüssel-Werkstatt in Wetzlar',
     description:
       page?.seo.description
-      ?? 'Autoschlüssel nachmachen, kopieren, programmieren und reparieren. Alle Leistungen, '
-        + 'der Ablauf und die passenden Fahrzeugmarken im Überblick.',
-    alternates: { canonical: '/autoschluessel' },
+      ?? 'Autoschlüssel nachmachen, programmieren und reparieren in Wetzlar. Wir klären zuerst, '
+        + 'was Ihr Fahrzeug braucht. Danach buchen Sie einen festen Termin.',
+    ...seoAdresse(page?.seo, { canonical: '/autoschluessel' }),
   };
 }
 
@@ -41,9 +74,11 @@ const TRANSPONDER_HINT: InfoHint = {
   title: 'Transponder und Wegfahrsperre',
   body:
     'Im Schlüssel sitzt ein kleiner Chip, der Transponder. Beim Starten fragt das Fahrzeug diesen '
-    + 'Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv und der Motor springt nicht '
-    + 'an — auch dann, wenn der mechanische Bart passt und die Tür aufgeht.',
+    + 'Chip ab. Passt die Antwort nicht, bleibt die Wegfahrsperre aktiv. Dann springt der Motor nicht '
+    + 'an, auch wenn der Bart passt und die Tür aufgeht.',
   figure: {
+    stelle: 'autoschluessel-transponder',
+    bildId: 'L02',
     motif: 'Makroaufnahme: geöffnetes Schlüsselgehäuse mit sichtbarem Transponder',
     ratio: '3/2',
     note: 'Eigene Werkstattaufnahme, Chip deutlich erkennbar.',
@@ -51,12 +86,12 @@ const TRANSPONDER_HINT: InfoHint = {
 };
 
 const BART_HINT: InfoHint = {
-  title: 'Was ist der Schlüsselbart?',
+  title: 'Der Schlüsselbart',
   body:
-    'Der Bart ist der metallene Teil des Schlüssels, der in das Schloss passt. Er wird nach einer '
-    + 'Vorlage oder nach geeigneten Fahrzeugdaten gefräst. Mit der Elektronik im Schlüssel hat er '
-    + 'nichts zu tun.',
+    'Der Bart ist der Teil aus Metall, der ins Schloss passt. Wir fräsen ihn nach einer Vorlage '
+    + 'oder nach passenden Fahrzeugdaten. Mit der Elektronik im Schlüssel hat er nichts zu tun.',
   figure: {
+    stelle: 'autoschluessel-bart-zeichnung',
     motif: 'Messzeichnung: Schlüsselbart mit Einschnitten und Bezeichnung der Positionen',
     ratio: '3/2',
   },
@@ -65,7 +100,7 @@ const BART_HINT: InfoHint = {
 const SMART_KEY_HINT: InfoHint = {
   title: 'Smart Key und Keyless',
   body:
-    'Bei diesen Systemen erkennt das Fahrzeug den Schlüssel, sobald er sich in der Nähe befindet. '
+    'Hier erkennt das Fahrzeug den Schlüssel, sobald er in der Nähe ist. '
     + 'Sie öffnen und starten, ohne den Schlüssel in die Hand zu nehmen. Beschaffung und Anlernen '
     + 'sind aufwendiger als bei einem einfachen Funkschlüssel.',
 };
@@ -80,213 +115,201 @@ interface Topic {
 interface TopicGroup {
   title: string;
   lead: string;
-  /** Fach-Icon des Leistungsfelds (Zweiton, ab 24 px). */
-  icon: (props: IconProps) => ReactElement;
   topics: Topic[];
 }
 
 const TOPIC_GROUPS: TopicGroup[] = [
   {
     title: 'Schlüssel anfertigen',
-    lead: 'Alles, was einen zusätzlichen oder neuen Schlüssel für Ihr Fahrzeug betrifft.',
-    icon: IconSchluesselKopieren,
+    lead: 'Wenn Sie einen zusätzlichen oder neuen Schlüssel für Ihr Fahrzeug brauchen.',
     topics: [
       {
         term: 'Autoschlüssel nachmachen',
         href: '/autoschluessel/nachmachen',
-        body: 'Ein vollständiger weiterer Schlüssel — mechanisch gefertigt und elektronisch angelernt.',
+        body: 'Ein vollständiger weiterer Schlüssel. Wir fräsen den Bart und lernen die Elektronik an.',
       },
       {
         term: 'Zweitschlüssel',
         href: '/autoschluessel/nachmachen',
-        body: 'Ein zusätzlicher Schlüssel, solange mindestens ein funktionierender vorhanden ist.',
+        body: 'Ein zusätzlicher Schlüssel, solange noch mindestens einer funktioniert.',
       },
       {
         term: 'Ersatzschlüssel nach Verlust',
         href: '/autoschluessel/nachmachen',
-        body: 'Kein Schlüssel mehr vorhanden. Umfang und Machbarkeit prüfen wir im Einzelfall.',
+        body: 'Sie haben keinen Schlüssel mehr. Was machbar ist, prüfen wir für jeden Fall einzeln.',
       },
       {
         term: 'Autoschlüssel kopieren',
         href: '/autoschluessel/kopieren',
-        body: 'Mechanische Kopie nach Vorlage. Ohne Elektronik startet sie das Fahrzeug nicht.',
+        body: 'Wir kopieren nur den Bart nach Ihrem Schlüssel. Ohne Elektronik startet die Kopie das Fahrzeug nicht.',
       },
       {
         term: 'Schlüsselbart fräsen',
         href: '/autoschluessel/schluesselbart-fraesen',
-        body: 'Der metallene Teil des Schlüssels — nach Vorlage oder geeigneten Fahrzeugdaten.',
+        body: 'Wir fräsen den Teil aus Metall nach einer Vorlage oder nach passenden Fahrzeugdaten.',
         hint: BART_HINT,
       },
     ],
   },
   {
     title: 'Elektronik und Programmierung',
-    lead: 'Damit das Fahrzeug den Schlüssel erkennt und annimmt.',
-    icon: IconSchluesselProgrammieren,
+    lead: 'Hier geht es darum, dass Ihr Fahrzeug den Schlüssel erkennt.',
     topics: [
       {
         term: 'Programmieren und anlernen',
         href: '/autoschluessel/programmieren',
-        body: 'Der Schlüssel wird dem Fahrzeug bekannt gemacht. Dafür ist Zugriff auf das Fahrzeug nötig.',
+        body: 'Wir tragen den Schlüssel im Fahrzeug ein. Dafür muss das Fahrzeug vor Ort sein.',
         hint: ON_SITE_HINT,
       },
       {
         term: 'Transponder und Wegfahrsperre',
         href: '/autoschluessel/programmieren',
-        body: 'Der Chip im Schlüssel entscheidet darüber, ob der Motor startet.',
+        body: 'Der Chip im Schlüssel entscheidet, ob der Motor startet.',
         hint: TRANSPONDER_HINT,
       },
       {
         term: 'Funkschlüssel',
         href: '/autoschluessel/funkschluessel',
-        body: 'Fernbedienung zum Ver- und Entriegeln. Funk und Wegfahrsperre sind getrennte Funktionen.',
+        body: 'Damit öffnen und schließen Sie per Taste. Der Funk arbeitet getrennt von der Wegfahrsperre.',
       },
       {
         term: 'Smart Key und Keyless',
         href: '/autoschluessel/smart-key',
-        body: 'Schlüsselloser Zugang und Start. Mehr Vorlauf und mehr Zeit am Fahrzeug einplanen.',
+        body: 'Öffnen und starten, ohne den Schlüssel in die Hand zu nehmen. Planen Sie mehr Vorlauf und mehr Zeit am Fahrzeug ein.',
         hint: SMART_KEY_HINT,
       },
     ],
   },
   {
     title: 'Reparatur und Sonderfälle',
-    lead: 'Wenn der vorhandene Schlüssel nicht mehr richtig arbeitet oder gar nicht greifbar ist.',
-    icon: IconReparaturAustausch,
+    lead: 'Wenn Ihr Schlüssel nicht mehr richtig funktioniert oder nicht greifbar ist.',
     topics: [
       {
         term: 'Gehäuse, Tasten und Batterie',
         href: '/autoschluessel/funkschluessel',
-        body: 'Gebrochenes Gehäuse, klemmende Tasten oder schwache Batterie — die Elektronik bleibt erhalten.',
+        body: 'Bei gebrochenem Gehäuse, klemmenden Tasten oder schwacher Batterie. Die vorhandene Elektronik bleibt, wenn sie in das neue Gehäuse passt.',
       },
       {
         term: 'Schlüsselverlust',
-        href: '/autoschluessel/nachmachen',
-        body: 'Die richtige Reihenfolge spart Zeit: erst prüfen, was noch vorhanden ist, dann beauftragen.',
+        href: '/autoschluessel/schluesselverlust',
+        body: 'Prüfen Sie zuerst, was noch vorhanden ist. Beauftragen Sie uns danach. Das spart Zeit.',
       },
       {
         term: 'Fahrzeugöffnung',
         href: '/autoschluessel/fahrzeugoeffnung',
-        body: 'Zerstörungsfreies Öffnen als eigene Leistung. Sie ersetzt keinen Ersatzschlüssel.',
+        body: 'Wir öffnen Ihr Fahrzeug, ohne etwas zu beschädigen. Das ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel.',
       },
     ],
   },
 ];
 
-const FAQ = [
-  {
-    question: 'Muss mein Fahrzeug für einen neuen Autoschlüssel vor Ort sein?',
-    answer:
-      'Für rein mechanische Arbeiten am Bart in vielen Fällen nicht. Sobald der Schlüssel elektronisch '
-      + 'angelernt werden muss, ist Zugriff auf das Fahrzeug erforderlich. Ob das bei Ihrem Fahrzeug '
-      + 'der Fall ist, sehen Sie auf der jeweiligen Modellseite und im geführten Ablauf.',
-  },
-  {
-    question: 'Was kostet ein neuer Autoschlüssel?',
-    answer:
-      'Das hängt vom Fahrzeug und von der Schlüsselart ab. Im geführten Ablauf erhalten Sie nach der '
-      + 'Auswahl Ihres Fahrzeugs entweder einen festen Preis, einen Preisrahmen oder den Hinweis, dass '
-      + 'wir Ihren Fall zuerst manuell prüfen. Erst danach buchen Sie einen Termin.',
-  },
-  {
-    question: 'Warum brauchen Sie Fotos von meinem Schlüssel?',
-    answer:
-      'Die Bauform sagt uns, welches Gehäuse, welcher Rohling und welche Elektronik verbaut sind. '
-      + 'Drei Aufnahmen aus unterschiedlichen Richtungen reichen in aller Regel aus. Das erspart '
-      + 'Rückfragen und verhindert, dass beim Termin etwas fehlt.',
-  },
-  {
-    question: 'Kann ich meinen Schlüssel einschicken?',
-    answer:
-      'Für mechanische Arbeiten ist ein Versand in vielen Fällen möglich. Muss der Schlüssel am '
-      + 'Fahrzeug angelernt werden, hilft ein Versand nicht weiter — dann ist ein Termin mit Fahrzeug '
-      + 'der richtige Weg.',
-  },
-  {
-    question: 'Wofür ist die Anzahlung?',
-    answer:
-      'Die Anzahlung sichert Ihren Termin und die Beschaffung des passenden Schlüssels. Sie wird '
-      + 'vollständig auf den Gesamtpreis angerechnet.',
-  },
-  {
-    question: 'Ich habe meinen Schlüssel im Fahrzeug eingeschlossen. Was jetzt?',
-    answer:
-      'Dafür gibt es die Fahrzeugöffnung als eigene Leistung. Bitte halten Sie einen Nachweis bereit, '
-      + 'dass Sie über das Fahrzeug verfügen dürfen.',
-  },
+
+/** Die acht Leistungen als Bildkarten 4:3 (Dokument 09, Abschnitt 3.1); Titel und Text aus den Begriffen oben. */
+const LEISTUNGS_KARTEN: ReadonlyArray<{ term: string; bildId: string }> = [
+  { term: 'Autoschlüssel nachmachen', bildId: 'L08' },
+  { term: 'Programmieren und anlernen', bildId: 'L09' },
+  { term: 'Autoschlüssel kopieren', bildId: 'L06' },
+  { term: 'Funkschlüssel', bildId: 'L04' },
+  { term: 'Smart Key und Keyless', bildId: 'L12' },
+  { term: 'Schlüsselbart fräsen', bildId: 'L10' },
+  { term: 'Schlüsselverlust', bildId: 'L11' },
+  { term: 'Fahrzeugöffnung', bildId: 'L14' },
 ];
 
-/** Begriffe der Schlüsselarten-Liste: die vier Bauformen, danach Keyless als Zusatz des Smart Key. */
-const SCHLUESSELARTEN_BEGRIFFE: KeyKind[] = [...SCHLUESSELARTEN_REIHE.map(({ art }) => art), 'keyless'];
+/** Bilder der vier Schlüsselarten in der Reihenfolge der Reihe (Dokument 12: K15 bis K18). */
+const SCHLUESSELART_BILD = ['K15', 'K16', 'K17', 'K18'] as const;
 
-/**
- * Zeilenpfeil: gedämpft in Ruhe, bei Hover und Fokus der Zeile in Primärblau; bei feinem
- * Zeiger rückt er nach rechts (B-06).
- */
-function Weiter({ size = 18, className }: { size?: number; className?: string }) {
-  return (
-    <GlyphPfeilRechts
-      size={size}
-      className={cn(
-        'shrink-0 text-foreground-muted transition duration-quick ease-standard group-hover:text-primary group-focus-within:text-primary zeiger:group-hover:translate-x-1',
-        className,
-      )}
-    />
-  );
-}
+/** Die anderen Fahrzeugklassen mit ihren Bildern (Dokument 12, Abschnitt 3.3: F02 bis F06). */
+const ANDERE_FAHRZEUGE = [
+  ['motorradschluessel', 'F02'],
+  ['roller-und-kleinstfahrzeuge', 'F03'],
+  ['e-scooter', 'F04'],
+  ['seniorenmobile', 'F05'],
+  ['fahrradschluessel', 'F06'],
+] as const;
+
+/** Weiterlesen: Wege, die keine Karte und kein Knopf auf dieser Seite schon zeigt. */
+const ZUM_NACHLESEN = [
+  { href: '/autoschluessel/anfrage', label: 'Termin anfragen', description: 'Kostenlos anfragen, nach der Prüfung Termin buchen' },
+  { href: '/autoschluessel/marken', label: 'Marken und Modelle', description: 'Schlüsselarten je Fahrzeug nachschlagen' },
+  { href: '/schluessel-nach-vorlage', label: 'Schlüssel nach Vorlage', description: 'Für Schlüssel ohne Fahrzeugbezug' },
+  { href: '/service-und-termin/terminstatus', label: 'Terminstatus', description: 'Stand Ihres Auftrags abrufen' },
+];
+
+const AUFBAU_TEXTE: Record<number, { text: string; links: { href: string; label: string }[] }> = {
+  1: {
+    text: 'Der gefräste Bart öffnet die Tür. Zum Starten braucht es meist auch den Transponder.',
+    links: [
+      { href: '/autoschluessel/schluesselbart-fraesen', label: 'Schlüsselbart fräsen' },
+      { href: '/autoschluessel/kopieren', label: 'Autoschlüssel kopieren' },
+    ],
+  },
+  2: {
+    text: 'Er meldet den Schlüssel bei der Wegfahrsperre an. Ohne angelernten Transponder startet das Fahrzeug nicht. Zum Anlernen muss das Fahrzeug vor Ort sein.',
+    links: [{ href: '/autoschluessel/programmieren', label: 'Programmieren und anlernen' }],
+  },
+  3: {
+    text: 'Der Sender öffnet und schließt das Fahrzeug per Taste.',
+    links: [{ href: '/autoschluessel/funkschluessel', label: 'Funkschlüssel' }],
+  },
+  4: {
+    text: 'Bei den meisten Fahrzeugen bleibt die Programmierung beim Batteriewechsel erhalten.',
+    links: [{ href: '/autoschluessel/funkschluessel', label: 'Batteriewechsel' }],
+  },
+  5: {
+    text: 'Bei gebrochenem Gehäuse oder klemmenden Tasten bleibt die vorhandene Elektronik erhalten.',
+    links: [{ href: '/autoschluessel/funkschluessel', label: 'Gehäuse tauschen' }],
+  },
+};
+
+const AUFBAU_LEISTUNGEN = AUFBAU_TEILE.map((teil) => ({ ...teil, ...AUFBAU_TEXTE[teil.nr] }));
 
 export default async function AutoschluesselHubPage() {
-  const [page, settings, makes] = await Promise.all([
+  // Rubrik dieser Seite: Ziel des Übergangs aus der Hub-Kachel (B-35)
+  const rubrik = await getRubrik('autoschluessel');
+  const [page, settings, makes, fotos, rubriken, guides, tutorials] = await Promise.all([
     getPageContent(ROUTE),
     getSettings(),
     getVehicleMakes(),
+    getBildstellen(),
+    getRubriken(),
+    getGuides(),
+    getTutorials(),
   ]);
 
   const deposit = formatCents(settings.booking.depositCents);
   const leadDays = settings.booking.leadTimeDays;
   const modelCount = makes.reduce((sum, make) => sum + make.models.length, 0);
+  const werkstatt = standort(settings.company)?.city ?? settings.company.city;
 
-  // Der Ablauf ist überall derselbe; Beträge und Vorlauf kommen aus den Einstellungen.
-  const steps = [
-    {
-      title: 'Fahrzeug wählen',
-      body: 'Marke, Modell, Baujahr und Schlüsselart. Wir fragen nur ab, was für Ihr Fahrzeug zählt.',
-    },
-    {
-      title: 'Fotos hochladen',
-      body: 'Ihren Schlüssel aus drei Richtungen und den Fahrzeugschein.',
-    },
-    {
-      title: 'Preis oder Prüfung',
-      body: 'Sie erhalten einen festen Preis, einen Preisrahmen oder den Hinweis auf eine manuelle Prüfung.',
-    },
-    {
-      title: 'Anzahlung',
-      body: `Standard ${deposit}. Der Betrag wird vollständig auf den Gesamtpreis angerechnet.`,
-    },
-    {
-      title: 'Termin buchen',
-      body: `Der früheste Termin liegt etwa ${leadDays}\u00a0Tage in der Zukunft, weil wir Ihren Schlüssel vorher beschaffen.`,
-    },
-  ];
+  // Der Ablauf kommt aus der Rubrik (G-10, G-11); Anzahlung und Vorlauf setzt er aus den Einstellungen ein.
+  const ablaufWerte = { anzahlung: deposit, vorlauf: `${leadDays}\u00a0Tage` };
 
-  // Anzahlung und Vorlauf: ein Text, der zweimal ausgegeben wird (Desktop unter den Knöpfen, mobil nach Schritt 5)
-  const anzahlungHinweis = (
-    <>
-      <GlyphInfo size={18} className="mt-0.5 shrink-0 text-foreground-muted" />
-      <div className="min-w-0 max-w-measure text-small leading-relaxed">
-        <p className="mb-1 font-semibold text-foreground">Anzahlung und Vorlauf</p>
-        <p className="text-foreground-muted">
-          Die Anzahlung beträgt standardmäßig{' '}
-          <span className="font-mono tabular-nums text-foreground">{deposit}</span> und wird
-          vollständig auf den Gesamtpreis angerechnet. Der Vorlauf von etwa{' '}
-          <span className="font-mono tabular-nums text-foreground">{leadDays}</span>
-          {'\u00a0'}Tagen entsteht durch die Beschaffung des passenden Schlüssels. Für einzelne Fahrzeuge und Leistungen
-          können abweichende Werte gelten — diese sehen Sie im Ablauf, bevor Sie etwas verbindlich buchen.
-        </p>
-      </div>
-    </>
-  );
+  // Sichtbarer Kurztext im Seitenkopf, zugleich Beschreibung der Leistung in den Strukturdaten (FA-25-10).
+  const kurztext =
+    page?.subline
+    ?? 'Wir machen Autoschlüssel nach, programmieren und reparieren sie. Sie kommen mit festem Termin in unsere Werkstatt in Wetzlar, gern auch von weiter her.';
+
+
+  const begriffe = TOPIC_GROUPS.flatMap((group) => group.topics.map((topic) => ({ ...topic, gruppe: group.title })));
+  const karten = LEISTUNGS_KARTEN.flatMap(({ term, bildId }) => {
+    const topic = begriffe.find((eintrag) => eintrag.term === term);
+    return topic ? [{ ...topic, bildId }] : [];
+  });
+  const weitereBegriffe = begriffe.filter((topic) => !LEISTUNGS_KARTEN.some((karte) => karte.term === topic.term));
+  const aufbauFoto = mitFoto(
+    {
+      stelle: 'autoschluessel-funkschluessel-aufbau',
+      motif: 'Funkschlüssel in Einzelteilen: Gehäuse, Platine mit Transponder, Batterie, Bart',
+      ratio: '3/2',
+    },
+    fotos,
+  ).bild;
+  const andereFahrzeuge = ANDERE_FAHRZEUGE.flatMap(([id, bildId]) => {
+    const eintrag = rubriken.find((r) => r.id === id);
+    return eintrag && eintrag.status === 'live' ? [{ id, bildId, titel: eintrag.laienname, href: eintrag.ziel }] : [];
+  });
+  const ratgeber = ratgeberKarten(['R01', 'R02', 'R11'], { guides, tutorials });
 
   return (
     <>
@@ -294,301 +317,274 @@ export default async function AutoschluesselHubPage() {
         data={pageGraphSchema({
           path: '/autoschluessel',
           name: page?.headline ?? 'Autoschlüssel',
+          service: { name: page?.headline ?? 'Autoschlüssel', description: kurztext },
           description: page?.seo.description,
           crumbs: [{ href: '/autoschluessel', label: 'Autoschlüssel' }],
-          faq: page?.faq?.length ? page.faq : FAQ,
+          faq: page?.faq?.length ? page.faq : AUTOSCHLUESSEL_FAQ,
         })}
       />
 
-      {/* Kopf mit Blickfang (7/5): die vier Schlüsselarten als Zeichnungen, Schriftfeld mit den Eckdaten */}
+      {/* Dunkler Kopf mit Negativraum wie der Hero der Startseite (Fusionslauf T2) */}
       <PageHeader
-        bereich="autoschluessel"
+        art="themenwelt"
+        bild={{ bildId: KOPF_BILD }}
+        bildAuftritt="iris"
+        rubrik={rubrik}
         eyebrow="Themenwelt Autoschlüssel"
         title={page?.headline ?? 'Autoschlüssel'}
-        lead={page?.subline ?? 'Nachmachen, programmieren, reparieren — mit klarem Ablauf und festem Termin.'}
+        lead={kurztext}
         crumbs={[{ href: '/autoschluessel', label: 'Autoschlüssel' }]}
-        visual={<SchluesselartenReihe variante="kopf" />}
+        haken={[
+          PROCESS_LABELS['termin-mit-anzahlung'].label,
+          `Werkstatt in ${werkstatt}`,
+          `Vorlauf ca. ${leadDays}\u00a0Tage`,
+        ]}
         actions={
-          <ButtonLink href="/autoschluessel/anfrage" pfeil prefetch={false} className="whitespace-nowrap">
-            {/* Telefon: Kurzlaut, damit der Knopf einzeilig bleibt */}
-            <span className="sm:hidden">Termin anfragen</span>
-            <span className="hidden sm:inline">Fahrzeug auswählen und Termin anfragen</span>
-          </ButtonLink>
+          <>
+            {/* Ein Knopftext je Ziel (E4-JURY-02): wie auf der Startseite */}
+            <ButtonLink href="/autoschluessel/anfrage" size="lg" pfeil prefetch={false} className="w-full sm:w-auto">
+              Termin anfragen
+            </ButtonLink>
+            <PfeilLink href="/autoschluessel/marken" variante="sektion">
+              Fahrzeug nachschlagen
+            </PfeilLink>
+          </>
         }
-      >
-        <dl className="grid grid-cols-2 border-y border-border sm:grid-cols-4">
-          {[
-            { label: 'Ablauf', wert: PROCESS_LABELS['termin-mit-anzahlung'].label, wort: true },
-            { label: 'Anzahlung', wert: deposit },
-            { label: 'Vorlauf', wert: `ca. ${leadDays}\u00a0Tage` },
-            { label: 'Erfasste Modelle', wert: String(modelCount) },
-          ].map((feld, index) => (
-            <div
-              key={feld.label}
-              className={cn(
-                'flex flex-col py-4 pr-3 sm:pr-4',
-                index % 2 === 1 && 'border-l border-border pl-3',
-                index > 0 && 'sm:border-l sm:pl-4',
-              )}
-            >
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng xl:whitespace-nowrap">
-                {feld.label}
-              </dt>
-              {/* Werte stehen unten auf einer Grundlinie; Zahlen in Mono, Wortwerte in Inter */}
-              <dd
-                className={cn(
-                  'mt-auto pt-1 text-title-sm font-semibold text-foreground',
-                  !feld.wort && 'font-mono tabular-nums',
-                )}
-              >
-                {feld.wert}
-              </dd>
+      />
+
+      {/* Ablaufkasten wie auf der Startseite (Dokument 08, Abschnitt 7): Pillen und Knopf links, Eckdaten und Nachweis rechts */}
+      <Section id="ablauf" labelledBy="ablauf-titel">
+        <div className="grid gap-8 rounded-karte bg-surface-muted p-5 sm:p-8 lg:grid-cols-[minmax(0,609px)_minmax(0,1fr)] lg:gap-12 lg:px-12 lg:py-11">
+          <div>
+            <h2 id="ablauf-titel" className="text-headline font-bold text-foreground">
+              So läuft Ihr Auftrag ab
+            </h2>
+            <p className="mt-3 text-lead text-foreground-muted">
+              {page?.intro ?? 'Wir klären zuerst, was Ihr Fahrzeug braucht. Dann nennen wir Ihnen den Preis oder einen Preisrahmen. Erst danach buchen Sie einen Termin.'}{' '}
+              Ihre Eingaben bleiben erhalten, wenn Sie zwischendurch abbrechen.
+            </p>
+            {rubrik?.status === 'live' && <RubrikAblauf rubrik={rubrik} werte={ablaufWerte} className="mt-6" />}
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+              <ButtonLink href="/autoschluessel/anfrage" size="lg" pfeil className="w-full sm:w-auto">
+                Termin anfragen
+              </ButtonLink>
+              <PfeilLink href="/autoschluessel/marken" variante="sektion">
+                Fahrzeug nachschlagen
+              </PfeilLink>
             </div>
-          ))}
-        </dl>
-      </PageHeader>
-
-      {/* Abschnitt 01: Einleitung, danach die Begriffsliste mit ruhiger Zeichnung je Bauform */}
-      <Section id="schluesselarten" labelledBy="schluesselarten-titel">
-        <SectionHeading
-          id="schluesselarten-titel"
-          nummer="01"
-          eyebrow="Schlüsselarten"
-          title="Worum es in diesem Bereich geht"
-        />
-        <div className="mt-6 lg:grid lg:grid-cols-12 lg:gap-gutter">
-          <div className="prose-sm24 max-w-measure lg:col-span-7">
-            <p>
-              {page?.intro
-                ?? 'Wir klären zuerst, was Ihr Fahrzeug braucht, und nennen Ihnen danach Preis oder '
-                  + 'Preisrahmen. Erst dann buchen Sie einen Termin.'}
-            </p>
-            <p>
-              Ein Autoschlüssel besteht aus zwei Teilen, die getrennt betrachtet werden: dem
-              mechanischen Bart und der Elektronik. Für Ihren Auftrag ist entscheidend, welcher der
-              beiden Teile bearbeitet werden muss — davon hängen Aufwand, Termin und Preis ab.
-            </p>
-            <p>
-              Die folgenden Begriffe führen Sie zu der Seite, die Ihren Fall beschreibt. Wenn Sie
-              unsicher sind, beginnen Sie mit dem geführten Ablauf: Dort fragen wir Schritt für
-              Schritt genau die Angaben ab, die für Ihr Fahrzeug nötig sind.
-            </p>
           </div>
-
-          {/* Randnotiz rechts neben der Einleitung, unten bündig: führt in die Begriffsliste darunter */}
-          <div className="mt-10 lg:col-span-5 lg:col-start-8 lg:mt-0 lg:self-end lg:border-t lg:border-border lg:pt-5">
-            <h3 className="text-title-sm font-semibold text-foreground">{KEY_KIND_HINT.title}</h3>
-            <p className="mt-2 max-w-measure text-body text-foreground-muted">{KEY_KIND_HINT.body}</p>
-          </div>
-        </div>
-
-        <div className="mt-8">
-          <dl className="border-t border-border">
-            {SCHLUESSELARTEN_BEGRIFFE.map((art) => (
-              <div
-                key={art}
-                className="grid gap-x-6 gap-y-2 border-b border-border py-5 lg:grid-cols-12 lg:items-start"
-              >
-                <dt className="flex items-start gap-4 lg:col-span-5 lg:gap-6">
-                  {art === 'keyless' ? (
-                    // Keyless ist keine Bauform: gleich breiter Platz, damit der Name in der Spalte bleibt
-                    <span aria-hidden className="w-28 shrink-0 sm:w-40" />
-                  ) : (
-                    <SchluesselartZeichnung art={art} className="w-28 shrink-0 sm:w-40" />
-                  )}
-                  <span className="text-title-sm font-semibold text-foreground">{keyKindLabel(art)}</span>
-                </dt>
-                <dd className="max-w-measure text-small text-foreground-muted sm:pl-44 lg:col-span-7 lg:pl-0">
-                  {keyKindDescription(art)}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
-
-      {/* Leistungsbegriffe als Begriffsliste mit Haarlinien; die ganze Zeile ist der Link */}
-      <Section tone="muted" id="leistungen">
-        <SectionHeading
-          nummer="02"
-          eyebrow="Leistungen"
-          title="Alle Begriffe, sauber getrennt"
-          lead="Die Begriffe werden im Alltag oft vermischt. Hier steht, was jeweils gemeint ist und wohin er führt."
-        />
-
-        <div className="mt-10 space-y-12">
-          {TOPIC_GROUPS.map((group) => {
-            const Icon = group.icon;
-            return (
-              <div key={group.title} className="lg:grid lg:grid-cols-12 lg:gap-gutter">
-                <div className="flex items-start gap-4 lg:sticky lg:top-28 lg:col-span-4 lg:flex-col lg:self-start">
-                  <Icon size={40} className="shrink-0 text-area-strong" />
-                  <div>
-                    <h3 className="text-title font-semibold text-foreground">{group.title}</h3>
-                    <p className="mt-1 text-small text-foreground-muted">{group.lead}</p>
-                  </div>
+          <div>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+              {[
+                { label: ANZAHLUNG_BEI_BUCHUNG, wert: deposit },
+                { label: 'Vorlauf', wert: `ca. ${leadDays}\u00a0Tage` },
+                { label: 'Werkstatt', wert: werkstatt },
+              ].map((feld) => (
+                <div key={feld.label}>
+                  <dt className="text-caption font-semibold text-foreground-muted">{feld.label}</dt>
+                  <dd className="mt-1 text-title font-bold tabular-nums text-foreground">{feld.wert}</dd>
                 </div>
-
-                <ul className="mt-5 border-t border-border lg:col-span-8 lg:mt-0">
-                  {group.topics.map((topic) => (
-                    <li
-                      key={topic.term}
-                      className="group relative border-b border-border transition-colors duration-quick hover:border-primary"
-                    >
-                      {/* Telefon: Pfeil rechts neben Begriff und Erklärung; ab md drei Spalten */}
-                      <div className="grid grid-cols-12 gap-x-3 gap-y-2 py-4 md:items-start md:gap-4 md:py-5">
-                        <div className="col-span-10 col-start-1 row-start-1 flex items-center md:col-span-4 lg:col-span-5">
-                          <h4 className="text-body font-semibold text-foreground">{topic.term}</h4>
-                          {topic.hint && <InfoTip hint={topic.hint} className="relative z-raised ml-1.5" />}
-                        </div>
-                        <p className="col-span-10 col-start-1 row-start-2 text-small text-foreground-muted md:col-span-6 md:col-start-5 md:row-start-1 lg:col-span-6 lg:col-start-6">
-                          {topic.body}
-                        </p>
-                        <Weiter
-                          size={18}
-                          className="col-span-2 col-start-11 row-span-2 row-start-1 self-center justify-self-end md:col-span-1 md:col-start-12 md:row-span-1 md:row-start-1 md:self-start md:pt-1"
-                        />
-                      </div>
-                      {/* Die ganze Zeile ist der Link; der Begriff trägt die Bedeutung. */}
-                      <Link href={topic.href} className="absolute inset-0">
-                        <span className="sr-only">{topic.term}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+              ))}
+            </dl>
+            <p className="mt-6 text-small text-foreground-muted">
+              {/* Wortlaut wie vor dem Fusionslauf (G9: Zahlungsaussagen bleiben, nur die Gestalt ist neu). */}
+              Die Anzahlung beträgt in der Regel <span className="tabular-nums text-foreground">{deposit}</span>. Sie wird
+              vollständig auf den Gesamtpreis angerechnet. Bis zum Termin vergehen etwa{' '}
+              <span className="tabular-nums text-foreground">{leadDays}</span>
+              {'\u00a0'}Tage, weil wir den passenden Schlüssel erst beschaffen. Bei manchen Fahrzeugen und Leistungen
+              können andere Werte gelten. Sie sehen sie im Ablauf, bevor Sie verbindlich buchen.
+            </p>
+            <div data-nachweis="">
+              <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface" bildId="DE-10">
+                Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren
+                Namen, brauchen wir zusätzlich eine Vollmacht des Halters.
+              </Alert>
+            </div>
+          </div>
         </div>
       </Section>
 
-      {/* Ablauf in fünf Schritten: Fortschritt läuft mit dem Scrollen (B-03) */}
-      <Section tone="sunken" id="ablauf">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-gutter">
-          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-start">
-            <SectionHeading
-              nummer="03"
-              eyebrow="Ablauf"
-              title="In fünf Schritten zum Termin"
-              lead="Mobil bedienbar. Ihre Eingaben bleiben erhalten, wenn Sie zwischendurch abbrechen."
+      {/* Leistungen: acht Bildkarten 4:3, mobil als Wischleiste; die Infotipps bleiben an ihren Begriffen */}
+      <Section tone="muted" id="leistungen" labelledBy="leistungen-titel">
+        <SectionHeading
+          id="leistungen-titel"
+          title="Von Anlernen bis Zweitschlüssel"
+          lead="Die Begriffe werden oft verwechselt. Hier steht, was jeder Begriff meint. Jede Karte führt zur passenden Leistung."
+        />
+        <Wischleiste labelledBy="leistungen-titel" spalten={4}>
+          {karten.map((karte) => (
+            <Bildkarte
+              key={karte.term}
+              titel={karte.term}
+              href={karte.href}
+              text={karte.body}
+              kicker={karte.gruppe}
+              bildId={karte.bildId}
+              format="4/3"
+              sizes="(min-width: 1024px) 284px, 293px"
+              hinweis={karte.hint ? <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(karte.hint, fotos))} /> : undefined}
             />
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ButtonLink href="/autoschluessel/anfrage" size="lg" pfeil>
-                Ablauf starten
-              </ButtonLink>
-              <ButtonLink href="/autoschluessel/marken" size="lg" variant="outline">
-                Erst Fahrzeug nachschlagen
-              </ButtonLink>
-            </div>
-            <div className="mt-8 hidden gap-3 border-t border-border pt-5 lg:flex">
-              {anzahlungHinweis}
-            </div>
+          ))}
+        </Wischleiste>
+        {weitereBegriffe.length > 0 && (
+          <div className="mt-12">
+            <h3 className="text-title font-bold text-foreground">Weitere Begriffe</h3>
+            <ul className="mt-4 grid gap-x-gutter gap-y-5 md:grid-cols-2">
+              {weitereBegriffe.map((topic) => (
+                <li key={topic.term}>
+                  <div className="flex items-center gap-1.5">
+                    <PfeilLink href={topic.href} variante="sektion">
+                      {topic.term}
+                    </PfeilLink>
+                    {topic.hint && <InfoTip hint={hinweisMitRegisterbild(hinweisMitFoto(topic.hint, fotos))} />}
+                  </div>
+                  <p className="text-body text-foreground-muted">{topic.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
+        )}
+      </Section>
 
-          <ol className="relative lg:col-span-7 lg:col-start-6 lg:row-start-1">
-            {/* Schiene und Fortschritt: der Strich füllt sich, während die Schritte vorbeiziehen */}
-            <span aria-hidden className="absolute bottom-6 left-5 top-6 w-px bg-border-strong" />
-            <span aria-hidden className="sm24-scrub-y absolute bottom-6 left-5 top-6 w-px bg-area" />
-            {steps.map((step, index) => (
-              <li key={step.title} className="relative flex gap-6 pb-10 last:pb-0">
-                <span
-                  aria-hidden
-                  className="sm24-scrub-marke relative z-raised flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-area bg-surface font-mono text-small font-semibold tabular-nums text-area-strong"
-                >
-                  {index + 1}
-                </span>
-                <div className="pt-1.5">
-                  <p className="text-title-sm font-semibold text-foreground">{step.title}</p>
-                  <p className="mt-1.5 max-w-measure text-body text-foreground-muted">{step.body}</p>
+      {/* Aufbau eines Funkschlüssels: Bild L05 links, die Teile als Liste rechts (Dokument 09, Abschnitt 3.1) */}
+      <Section id="aufbau" labelledBy="aufbau-titel">
+        <SectionHeading
+          id="aufbau-titel"
+          title="Was in Ihrem Autoschlüssel steckt"
+          lead="Ein Autoschlüssel hat zwei Teile, den Bart aus Metall und die Elektronik. Wir betrachten beide getrennt. Davon hängen Aufwand, Termin und Preis ab."
+        />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,609px)_minmax(0,1fr)] lg:items-start lg:gap-12">
+          <Bildrahmen bildId="L05" foto={aufbauFoto} ratio="3/2" sizes="(min-width: 1024px) 609px, 100vw" />
+          <ol className="space-y-5">
+            {AUFBAU_LEISTUNGEN.map((teil) => (
+              <li key={teil.nr} className="flex gap-4">
+                <Zahlkreis n={teil.nr} />
+                <div className="min-w-0">
+                  <h3 className="text-body font-semibold text-foreground">{teil.name}</h3>
+                  <p className="mt-1 text-body text-foreground-muted">{teil.text}</p>
+                  <p className="flex flex-wrap gap-x-6">
+                    {teil.links.map((link) => (
+                      <PfeilLink key={link.label} href={link.href}>
+                        {link.label}
+                      </PfeilLink>
+                    ))}
+                  </p>
                 </div>
               </li>
             ))}
           </ol>
-
-          {/* Anzahlung und Vorlauf als Zeile mit Glyphe: Desktop unter den Knöpfen, mobil nach Schritt 5 */}
-          <div className="flex gap-3 border-t border-border pt-5 lg:hidden">
-            {anzahlungHinweis}
-          </div>
         </div>
+        <p className="mt-8 max-w-[797px] text-body text-foreground-muted">
+          Jedes Teil kann einzeln ausfallen. Deshalb grenzen wir die Ursache ein, bevor wir etwas tauschen.
+        </p>
       </Section>
 
-      {/* Fahrzeuge: Raster 7/5, Markenliste mit Haarlinien-Ruhe */}
-      <Section tone="muted" tight>
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-gutter">
-          <div className="lg:col-span-7">
-            <SectionHeading
-              nummer="04"
-              eyebrow="Fahrzeuge"
-              title="Was für Ihre Marke und Ihr Modell gilt"
-              lead={`Zu ${makes.length} Marken und ${modelCount} Modellen haben wir hinterlegt, welche Schlüsselarten vorkommen und ob das Fahrzeug zum Anlernen in die Werkstatt mitkommen muss.`}
-            />
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/autoschluessel/marken" pfeil>
-                Alle Marken
-              </ButtonLink>
-            </div>
-          </div>
-
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:col-span-5">
-            {makes.slice(0, 9).map((make) => (
-              <li key={make.id}>
-                <Link
-                  href={`/autoschluessel/marken/${make.slug}`}
-                  className="group flex min-h-touch items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-border bg-surface px-3.5 py-2.5 text-small font-semibold text-foreground transition-colors duration-quick hover:border-primary hover:text-primary"
-                >
-                  {make.name}
-                  <Weiter size={16} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* Schlüsselarten: vier Kacheln K15 bis K18, darunter Keyless und die Erklärung (Dokument 09, Abschnitt 3.1) */}
+      <Section tone="muted" id="schluesselarten" labelledBy="schluesselarten-titel">
+        <SectionHeading id="schluesselarten-titel" title="Welche Schlüsselart Sie haben" lead={KEY_KIND_HINT.body} />
+        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          {SCHLUESSELARTEN_REIHE.map(({ art }, index) => (
+            <li key={art}>
+              <Bildrahmen bildId={SCHLUESSELART_BILD[index]} ratio="4/3" sizes="(min-width: 1024px) 284px, 50vw" className="bg-surface" />
+              <h3 className="mt-3 text-body font-semibold text-foreground">{keyKindLabel(art)}</h3>
+              <p className="mt-1 text-small text-foreground-muted">{keyKindDescription(art)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 max-w-[797px] text-body text-foreground-muted">
+          <span className="font-semibold text-foreground">{keyKindLabel('keyless')}: </span>
+          {keyKindDescription('keyless')}
+        </p>
       </Section>
 
-      {/* Fragen */}
-      <Section>
+      {/* Fahrzeuge: Marken als Textkacheln ohne Embleme (R12), die anderen Fahrzeugklassen als Kacheln F02 bis F06 */}
+      <Section labelledBy="fahrzeuge-titel" link={{ href: '/autoschluessel/marken', label: 'Alle Marken' }}>
         <SectionHeading
-          nummer="05"
-          eyebrow="Häufige Fragen"
-          title="Was vor dem Auftrag meist offen ist"
-          className="max-w-2xl"
+          id="fahrzeuge-titel"
+          title="Was für Ihre Marke und Ihr Modell gilt"
+          lead={`Für ${makes.length} Marken und ${modelCount} Modelle zeigen wir, welche Schlüsselarten es gibt. Sie sehen auch, ob das Fahrzeug zum Anlernen in die Werkstatt muss.`}
+          link={{ href: '/autoschluessel/marken', label: 'Alle Marken' }}
         />
-        <Accordion items={page?.faq?.length ? page.faq : FAQ} className="mt-8 max-w-2xl" />
-      </Section>
-
-      {/* Weiterführend als Stückliste mit Haarlinien; die ganze Zeile ist der Link */}
-      <Section tone="muted" tight>
-        <SectionHeading
-          nummer="06"
-          eyebrow="Weiterlesen"
-          title="Weiterführende Seiten"
-          lead="Passend zum Thema Autoschlüssel."
-        />
-        <ul className="mt-6 grid border-t border-border md:grid-cols-2 md:gap-x-gutter">
-          {[
-            { href: '/autoschluessel/anfrage', label: 'Geführter Ablauf', description: 'Fahrzeug wählen, Preis erhalten, Termin buchen' },
-            { href: '/autoschluessel/marken', label: 'Marken und Modelle', description: 'Schlüsselarten je Fahrzeug nachschlagen' },
-            { href: '/ratgeber/autoschluessel-verloren-was-tun', label: 'Schlüssel verloren — was tun?', description: 'Die richtige Reihenfolge' },
-            { href: '/ratgeber/unterschied-kopie-und-programmierung', label: 'Kopie oder Programmierung?', description: 'Der Unterschied kurz erklärt' },
-            { href: '/schluessel-nach-vorlage', label: 'Schlüssel nach Vorlage', description: 'Für Schlüssel ohne Fahrzeugbezug' },
-            { href: '/service-und-termin/terminstatus', label: 'Terminstatus', description: 'Stand Ihres Vorgangs abrufen' },
-          ].map((link) => (
-            <li
-              key={link.href}
-              className="group relative flex items-center justify-between gap-4 border-b border-border py-5 transition-colors duration-quick hover:border-primary"
-            >
-              <div className="min-w-0">
-                <h3 className="text-body font-semibold text-foreground">{link.label}</h3>
-                <p className="mt-1 text-small text-foreground-muted">{link.description}</p>
-              </div>
-              <Weiter size={18} />
-              <Link href={link.href} className="absolute inset-0">
-                <span className="sr-only">{link.label}</span>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {makes.slice(0, 12).map((make) => (
+            <li key={make.id}>
+              <Link
+                href={`/autoschluessel/marken/${make.slug}`}
+                className="flex min-h-[52px] items-center rounded-feld border border-border bg-surface px-4 text-body font-semibold text-foreground transition-colors duration-quick hover:border-accent hover:text-accent"
+              >
+                {make.name}
               </Link>
             </li>
           ))}
         </ul>
+        <div className="mt-6">
+          {/* Ausweg wie auf Markenübersicht und Markenseite (FA-KERN-02B); der Block selbst steht dort. */}
+          <PfeilLink href={anfrageHref()} variante="sektion">
+            Fahrzeug nicht gefunden?
+          </PfeilLink>
+        </div>
+        {andereFahrzeuge.length > 0 && (
+          <div className="mt-12">
+            <h3 id="andere-fahrzeuge" className="text-title font-bold text-foreground">
+              Schlüssel für andere Fahrzeuge
+            </h3>
+            <ul aria-labelledby="andere-fahrzeuge" className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+              {andereFahrzeuge.map((f) => (
+                <li key={f.id}>
+                  <KategorieKachel titel={f.titel} href={f.href} bildId={f.bildId} format="4/3" ueberschrift="h3" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </Section>
+
+      {/* Fragen */}
+      <Section tone="muted">
+        <SectionHeading title="Was vor dem Auftrag meist offen ist" />
+        <Accordion items={page?.faq?.length ? page.faq : AUTOSCHLUESSEL_FAQ} className="max-w-[797px]" />
+      </Section>
+
+      {/* Ratgeber R01, R02 und R11 (Dokument 09, Abschnitt 3.1) */}
+      {ratgeber.length > 0 && (
+        <Section labelledBy="ratgeber-titel" link={{ href: '/ratgeber', label: 'Alle Ratgeber' }}>
+          <SectionHeading id="ratgeber-titel" title="Ratgeber" link={{ href: '/ratgeber', label: 'Alle Ratgeber' }} />
+          <Wischleiste labelledBy="ratgeber-titel" spalten={3}>
+            {ratgeber.map((karte) => (
+              <Bildkarte
+                key={karte.href}
+                variante="ratgeber"
+                bildId={karte.bildId}
+                kicker={karte.kicker}
+                titel={karte.titel}
+                href={karte.href}
+                text={karte.text}
+              />
+            ))}
+          </Wischleiste>
+        </Section>
+      )}
+
+      {/* Zum Nachlesen: Textlinks mit Pfeil, ohne Augenbraue */}
+      <Section tone="muted" tight labelledBy="nachlesen-titel">
+        <SectionHeading id="nachlesen-titel" title="Zum Nachlesen" lead="Weitere Seiten zum Thema Autoschlüssel." />
+        <ul className="grid gap-x-gutter gap-y-4 md:grid-cols-2">
+          {ZUM_NACHLESEN.map((link) => (
+            <li key={link.href}>
+              <PfeilLink href={link.href} variante="sektion">
+                {link.label}
+              </PfeilLink>
+              <p className="text-small text-foreground-muted">{link.description}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
+      {/* Ohne die Ziele, die diese Seite schon zeigt (Leistungen, Fahrzeugklassen, „Zum Nachlesen“). */}
+      <PasstDazu pfad={`/${ROUTE}`} eigene={page?.seo.internalLinks} ausser={AUF_DER_SEITE} />
+
+      <AbschlussBand settings={settings} anfrage={{ href: '/autoschluessel/anfrage', label: 'Termin anfragen' }} />
     </>
   );
 }

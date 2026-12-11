@@ -100,14 +100,14 @@ describe('terminErinnerungenSenden', () => {
     expect(erster).toEqual({ tageVorher: 1, termintag: '2084-05-10', termine: 2, gesendet: 2, bereitsErinnert: 0, fehlgeschlagen: 0 });
     expect(sendungen.map((s) => s.an[0]).sort()).toEqual(['bezahlt@example.org', 'telefon@example.org']);
     const mail = sendungen.find((s) => s.an[0] === 'bezahlt@example.org')!;
-    expect(mail.betreff).toBe(`Erinnerung an Ihren Termin am 10.05.2084 um 10:00 Uhr – ${bezahlt.reference}`);
+    expect(mail.betreff).toBe(`Erinnerung an Ihren Termin am 10.05.2084 um 10:00 Uhr (${bezahlt.reference})`);
     expect(mail.schluessel).toBe(`lokal-${bezahlt.reference}-erinnerung-2084-05-10-10:00`);
     expect(mail.anhaenge).toHaveLength(1);
     expect(mail.anhaenge[0].filename).toBe(`termin-${bezahlt.reference}.ics`);
     const ics = Buffer.from(mail.anhaenge[0].content, 'base64').toString('utf8');
     // 10:00 Uhr Sommerzeit = 08:00 UTC; Werkstatt aus den Firmendaten des Seeds.
     expect(ics).toContain('DTSTART:20840510T080000Z');
-    expect(ics.replace(/\r\n /g, '')).toContain('Langgasse 70\\, 35576 Wetzlar');
+    expect(ics.replace(/\r\n /g, '')).toContain('Langgasse 61\\, 35576 Wetzlar');
 
     const gespeichert = await getRecord(bezahlt.id);
     expect(gespeichert?.mailLog?.map((m) => [m.kind, m.result, m.to])).toEqual([['erinnerung', 'gesendet', 'bezahlt@example.org']]);

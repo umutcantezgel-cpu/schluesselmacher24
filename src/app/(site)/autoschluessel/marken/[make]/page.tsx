@@ -2,18 +2,26 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getCollection, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { getBildstellen, getCollection, getFahrzeugkatalog, getSettings, getVehicleMake, getVehicleMakes } from '@/lib/data';
+import { hinweisMitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
+import { hinweisMitRegisterbild } from '@/components/ui/bildstelle-register';
+import { seoAdresse } from '@/lib/seo/kanonisch';
 import type { KeyKind, VehicleMake } from '@/lib/types';
+import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { formatCents, formatNumber } from '@/lib/format';
 import { cn } from '@/lib/cn';
-import { eckdaten, leistungsPreise, markeIndexierbar, markenTexte, preisAb } from '@/lib/fahrzeug-texte';
+import { aufzaehlung, eckdaten, leistungsPreise, markeIndexierbar, markenTexte, preisAb } from '@/lib/fahrzeug-texte';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { PageHeader } from '@/components/layout/page-header';
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
+import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
+import { anfrageHref } from '@/components/autoschluessel/fahrzeug-ziel';
+import { ModellreihenListe, modellreihenDerMarke } from '../modellreihen';
+import { erreichbarkeit } from '@/lib/erreichbarkeit';
+import { kontakt } from '@/lib/rechtliches/firma';
 import { ButtonLink } from '@/components/ui/button';
-import { Alert } from '@/components/ui/alert';
 import { InfoTip } from '@/components/ui/info-tip';
-import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import {
   KeyKindBadges,
@@ -50,7 +58,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   return {
     title: texte.metaTitel,
     description: texte.metaBeschreibung,
-    alternates: { canonical: `/autoschluessel/marken/${make.slug}` },
+    ...seoAdresse(make.seo, { canonical: `/autoschluessel/marken/${make.slug}` }),
     ...(markeIndexierbar(make) ? {} : { robots: { index: false, follow: true } }),
   };
 }
@@ -66,24 +74,35 @@ function keyKindsOfMake(make: VehicleMake): KeyKind[] {
 
 export default async function MakePage(props: PageProps) {
   const { make: makeSlug } = await props.params;
-  const [make, settings, services, rules] = await Promise.all([
+  const [make, settings, services, rules, fotos, katalog] = await Promise.all([
     getVehicleMake(makeSlug),
     getSettings(),
     getCollection('carKeyServices'),
     getCollection('pricingRules'),
+    getBildstellen(),
+    getFahrzeugkatalog(),
   ]);
 
   if (!make) notFound();
+  // Alle Modellreihen der Marke aus dem Katalog (FZ-12): gepflegte zuerst, mit Bestand, Generationen und Ziel.
+  // Keine Seite je Reihe (R2, R3), keine Preise für Katalogreihen (R9).
+  const modellreihen = modellreihenDerMarke(katalog, make);
+  // Foto nur vom Inhaber (E08): Ohne Foto bleibt der Bildrahmen weg, statt einen leeren Platzhalter zu zeigen (R7, R12).
+  const markenFoto = make.image ? fotoDerStelle(make.image) : undefined;
+  const [toneEinordnung, toneModelle, toneReihen, toneWeiter] = wechselndeFlaechen([true, true, modellreihen.length > 0, true], 'muted');
+  // Infokasten Schlüsselarten mit dem Foto aus dem Global „Bildstellen“ (FA-INHALT-04).
+  const schluesselartenHinweis = hinweisMitRegisterbild(hinweisMitFoto(KEY_KIND_HINT, fotos));
 
   const models = [...make.models].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const kinds = keyKindsOfMake(make);
   const onSiteCount = models.filter((m) => m.requiresVehicleOnSite).length;
-  // Preise je Modell wie im Termin-Assistenten; Anzahlung und Vorlauf über alle Modelle und Leistungen.
+  // Preise je Modell wie im Termin-Assistenten; Vorlauf über alle Modelle und Leistungen. Die Anzahlung gehört zur
+  // verbindlichen Buchung nach der Freigabe: deren Vorschlag aus den Einstellungen, nie aus den Preisregeln (B28-AUTO-01B).
   const preiseJeModell = new Map(
     models.map((model) => [model.id, leistungsPreise(make, model, { services, rules, booking: settings.booking })]),
   );
   const alle = eckdaten([...preiseJeModell.values()].flat());
-  const deposit = alle.anzahlung ?? formatCents(settings.booking.depositCents);
+  const deposit = formatCents(settings.booking.depositCents);
   const vorlauf = alle.vorlauf ?? `${settings.booking.leadTimeDays} Tage`;
   const abPreis = (modelId: string) => {
     const ab = preisAb(preiseJeModell.get(modelId) ?? []);
@@ -96,12 +115,11 @@ export default async function MakePage(props: PageProps) {
   ];
 
   const modellSatz =
-    `Zu ${make.name} ${models.length === 1 ? 'ist' : 'sind'} bei uns `
-    + `${formatNumber(models.length)} ${nomen(models.length, 'Modell', 'Modelle')} hinterlegt.`;
+    `Zu ${make.name} haben wir ${formatNumber(models.length)} ${nomen(models.length, 'Modell', 'Modelle')} hinterlegt.`;
 
   const felder = [
     { label: 'Hinterlegte Modelle', wert: formatNumber(models.length) },
-    { label: 'Anzahlung', wert: deposit },
+    { label: ANZAHLUNG_BEI_BUCHUNG, wert: deposit },
     { label: 'Vorlauf', wert: `ca. ${vorlauf}` },
   ];
 
@@ -116,13 +134,14 @@ export default async function MakePage(props: PageProps) {
         })}
       />
       <PageHeader
+        art="erzaehl"
         eyebrow="Fahrzeugmarke"
         title={`Autoschlüssel für ${make.name}`}
-        lead={`${models.map((m) => m.name).join(', ')}: Baujahre, Schlüsselarten und Preise je Modell — berechnet wie im Termin-Assistenten.`}
+        lead={`Für ${aufzaehlung(models.map((m) => m.name))} sehen Sie Baujahre, Schlüsselarten und Preise. Es sind dieselben Preise wie bei der Terminanfrage.`}
         crumbs={crumbs}
         actions={
           <ButtonLink href={`/autoschluessel/anfrage?marke=${make.slug}`} pfeil>
-            {make.name} auswählen
+            Termin anfragen
           </ButtonLink>
         }
       >
@@ -138,10 +157,10 @@ export default async function MakePage(props: PageProps) {
                 index === 2 && 'border-l border-border pl-3 sm:pl-4',
               )}
             >
-              <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted max-sm:tracking-label-eng">
+              <dt className="text-caption font-semibold text-foreground-muted">
                 {feld.label}
               </dt>
-              <dd className="mt-1 font-mono text-title-sm font-semibold tabular-nums text-foreground">
+              <dd className="mt-1 text-title-sm font-semibold tabular-nums text-foreground">
                 {feld.wert}
               </dd>
             </div>
@@ -150,91 +169,86 @@ export default async function MakePage(props: PageProps) {
       </PageHeader>
 
       {/* Einordnung der Marke */}
-      <Section>
+      <Section tone={toneEinordnung} labelledBy="make-einordnung">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
           <div className="lg:col-span-7">
-            <SectionHeading title={`${make.name} und die verbauten Schlüsselsysteme`} />
+            <SectionHeading id="make-einordnung" title={`Diese Schlüssel gibt es für ${make.name}`} />
 
             <div className="prose-sm24 mt-5">
               {make.intro ? (
                 <p>{make.intro}</p>
               ) : (
                 <p>
-                  {modellSatz} Welche Schlüsselart Ihr Fahrzeug hat, erkennen wir an Ihren
+                  {modellSatz} Welche Schlüsselart Ihr Fahrzeug hat, sehen wir an Ihren
                   Schlüsselfotos und den Fahrzeugdaten.
                 </p>
               )}
               {kinds.length > 0 && (
                 <p>
-                  Im Datensatz sind zu dieser Marke folgende Schlüsselarten erfasst:{' '}
-                  {kinds.map((kind) => keyKindLabel(kind)).join(', ')}. Das heißt nicht, dass jedes
-                  Modell alle diese Varianten hat — die Zuordnung je Modell steht in der Tabelle
-                  darunter.
+                  {`Für ${make.name} haben wir diese Schlüsselarten erfasst: `
+                    + `${aufzaehlung(kinds.map((kind) => keyKindLabel(kind)))}.`}
+                  {kinds.length > 1 && ' Nicht jedes Modell hat alle. Was zu welchem Modell gehört, steht in der Liste darunter.'}
                 </p>
               )}
               <p>
                 {onSiteCount === models.length
-                  ? 'Bei allen hier erfassten Modellen ist zum elektronischen Anlernen Zugriff auf das Fahrzeug nötig.'
-                  : `Bei ${formatNumber(onSiteCount)} von ${formatNumber(models.length)} Modellen ist zum elektronischen Anlernen Zugriff auf das Fahrzeug nötig.`}{' '}
-                Rein mechanische Arbeiten am Bart sind davon nicht betroffen.
+                  ? 'Bei allen Modellen hier muss das Fahrzeug zum Anlernen vor Ort sein.'
+                  : onSiteCount === 0
+                    ? 'Bei keinem Modell hier muss das Fahrzeug zum Anlernen vor Ort sein.'
+                    : `Bei ${formatNumber(onSiteCount)} von ${formatNumber(models.length)} Modellen muss das Fahrzeug zum Anlernen vor Ort sein.`}
+                {onSiteCount > 0 && ' Für Arbeiten nur am Bart gilt das nicht.'}
               </p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <KeyKindBadges kinds={kinds} />
-              <InfoTip hint={KEY_KIND_HINT} />
+              <InfoTip hint={schluesselartenHinweis} />
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <ImagePlaceholder
-              slot={
-                make.image ?? {
-                  motif: `Werkstattfoto: Schlüsselbearbeitung ${make.name}`,
-                  ratio: '4/3',
-                  note: 'Eigene Aufnahme, kein Herstellerlogo im Bild.',
-                }
-              }
-            />
-          </div>
+          {markenFoto && (
+            <div className="lg:col-span-5">
+              <Bildrahmen foto={markenFoto} ratio="4/3" sizes="(min-width: 1024px) 503px, 100vw" />
+            </div>
+          )}
         </div>
       </Section>
 
       {/* Modelltabelle: ab md Tabelle, darunter dieselben Daten als Stückliste */}
-      <Section tone="muted" id="modelle">
+      <Section tone={toneModelle} id="modelle" labelledBy="make-modelle">
         <SectionHeading
-          eyebrow="Modelle"
+          id="make-modelle"
           title={`Alle erfassten ${make.name}-Modelle`}
-          lead="Baujahre, mögliche Schlüsselarten, ob das Fahrzeug zum Anlernen bei uns stehen muss, und der niedrigste Preis der angebotenen Leistungen."
+          lead="Zu jedem Modell stehen Baujahre, Schlüsselarten und der niedrigste Preis. Sie sehen auch, ob das Fahrzeug zum Anlernen bei uns sein muss."
         />
 
         <div className="mt-8 hidden md:block">
-          <table className="w-full border-collapse overflow-hidden rounded-lg border border-border bg-surface text-left">
+          <table className="w-full border-collapse overflow-hidden rounded-karte border border-border bg-surface text-left">
             <caption className="sr-only">
               Modelle der Marke {make.name} mit Baujahren, Schlüsselarten und der Angabe, ob das
               Fahrzeug vor Ort sein muss
             </caption>
             <thead>
               <tr className="border-b border-border bg-surface-muted">
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   Modell
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   Baujahre
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   <span className="inline-flex items-center gap-2">
                     Schlüsselarten
-                    <InfoTip hint={KEY_KIND_HINT} />
+                    <InfoTip hint={schluesselartenHinweis} />
                   </span>
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   <span className="inline-flex items-center gap-2">
                     Fahrzeug vor Ort
                     <InfoTip hint={ON_SITE_HINT} />
                   </span>
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono text-caption uppercase tracking-label text-foreground-muted">
+                <th scope="col" className="px-4 py-3 text-caption font-semibold text-foreground-muted">
                   Leistungen
                 </th>
                 <th scope="col" className="px-4 py-3">
@@ -248,7 +262,7 @@ export default async function MakePage(props: PageProps) {
                   <th scope="row" className="px-4 py-3 text-body font-semibold text-foreground">
                     {model.name}
                   </th>
-                  <td className="px-4 py-3 font-mono text-small tabular-nums text-foreground-muted">
+                  <td className="px-4 py-3 text-small tabular-nums text-foreground-muted">
                     {formatModelYears(model)}
                   </td>
                   <td className="px-4 py-3">
@@ -257,13 +271,13 @@ export default async function MakePage(props: PageProps) {
                   <td className="px-4 py-3 text-small text-foreground-muted">
                     {onSiteLabel(model.requiresVehicleOnSite)}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-small tabular-nums text-foreground">
+                  <td className="whitespace-nowrap px-4 py-3 text-small font-semibold tabular-nums text-foreground">
                     {abPreis(model.id)}
                   </td>
                   <td className="px-4 py-3">
                     <Link
                       href={`/autoschluessel/marken/${make.slug}/${model.slug}`}
-                      className="inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                      className="inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
                     >
                       Details
                       <GlyphPfeilRechts size={16} />
@@ -284,15 +298,15 @@ export default async function MakePage(props: PageProps) {
               <p className="text-title-sm font-semibold text-foreground">{model.name}</p>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">
                 <div>
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     Baujahre
                   </dt>
-                  <dd className="mt-1 font-mono text-small tabular-nums text-foreground-muted">
+                  <dd className="mt-1 text-small tabular-nums text-foreground-muted">
                     {formatModelYears(model)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     <span className="inline-flex items-center gap-2">
                       Fahrzeug vor Ort
                       <InfoTip hint={ON_SITE_HINT} />
@@ -303,16 +317,16 @@ export default async function MakePage(props: PageProps) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     Leistungen
                   </dt>
-                  <dd className="mt-1 font-mono text-small tabular-nums text-foreground">{abPreis(model.id)}</dd>
+                  <dd className="mt-1 text-small font-semibold tabular-nums text-foreground">{abPreis(model.id)}</dd>
                 </div>
                 <div className="col-span-2">
-                  <dt className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+                  <dt className="text-caption font-semibold text-foreground-muted">
                     <span className="inline-flex items-center gap-2">
                       Schlüsselarten
-                      <InfoTip hint={KEY_KIND_HINT} />
+                      <InfoTip hint={schluesselartenHinweis} />
                     </span>
                   </dt>
                   <dd className="mt-2">
@@ -322,7 +336,7 @@ export default async function MakePage(props: PageProps) {
               </dl>
               <Link
                 href={`/autoschluessel/marken/${make.slug}/${model.slug}`}
-                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-primary hover:underline"
+                className="mt-4 inline-flex min-h-touch items-center gap-1.5 text-small font-semibold text-accent hover:underline"
               >
                 Details
                 <GlyphPfeilRechts size={16} />
@@ -334,24 +348,41 @@ export default async function MakePage(props: PageProps) {
           ))}
         </ul>
 
-        <Alert tone="info" title="Modell nicht dabei?" className="mt-6">
-          Die Liste bildet nicht jede Baureihe und jede Ausstattung ab. Ist Ihr Modell nicht
-          aufgeführt, starten Sie bitte den geführten Ablauf — anhand Ihrer Schlüsselfotos und der
-          Fahrzeugdaten klären wir Ihren Fall einzeln.
-        </Alert>
+        {/* Fester Block „Fahrzeug nicht gefunden?“ mit Telefon (FA-KERN-02B); ersetzt die frühere Box
+            „Modell nicht dabei?“, damit hier nur ein Ausweg steht. Die Marke geht mit. */}
+        <FahrzeugNichtGefunden
+          telefon={kontakt(settings.company).telefon}
+          erreichbarkeit={erreichbarkeit(settings)}
+          href={anfrageHref({ marke: make.name })}
+          satz={`Die Liste zeigt nicht jede Baureihe und Ausstattung. Ist Ihr ${make.name} nicht dabei, senden Sie uns trotzdem eine Anfrage. Wir brauchen Fahrzeugdaten, Fahrzeugschein, drei Fotos Ihres Schlüssels und eine kurze Beschreibung. Sind alle Schlüssel verloren, entfallen die Fotos.`}
+          className="mt-6"
+        />
       </Section>
 
+      {/* Alle Modellreihen der Marke aus dem Fahrzeugkatalog (FZ-12), auf dem Server gezeichnet */}
+      {modellreihen.length > 0 && (
+        <Section tone={toneReihen} id="modellreihen" labelledBy="make-reihen">
+          <SectionHeading
+            id="make-reihen"
+            title={`Alle Modellreihen von ${make.name}`}
+            lead={`${formatNumber(modellreihen.length)} ${nomen(modellreihen.length, 'Modellreihe', 'Modellreihen')} aus der Statistik des Kraftfahrt-Bundesamts. Modelle mit eigener Seite stehen oben. Für alle anderen nennen wir den Preis nach Prüfung Ihrer Angaben.`}
+          />
+          <ModellreihenListe reihen={modellreihen} marke={make.name} />
+        </Section>
+      )}
+
       {/* Nächster Schritt */}
-      <Section tight>
+      <Section tone={toneWeiter} tight labelledBy="make-weiter">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-gutter">
           <div className="lg:col-span-7">
             <SectionHeading
+              id="make-weiter"
               title="Der nächste Schritt"
-              lead={`Wählen Sie Ihr ${make.name}-Modell aus, laden Sie Ihre Schlüsselfotos hoch und sehen Sie Preis oder Preisrahmen — noch vor der Buchung.`}
+              lead={`Wählen Sie Ihr ${make.name}-Modell und laden Sie Fahrzeugschein und Schlüsselfotos hoch. Sind alle Schlüssel verloren, entfallen die Fotos. Den Preis oder Preisrahmen sehen Sie vor der Buchung.`}
             />
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={`/autoschluessel/anfrage?marke=${make.slug}`} size="lg" pfeil>
-                Ablauf mit {make.name} starten
+                Termin anfragen
               </ButtonLink>
               <ButtonLink href="/autoschluessel/marken" size="lg" variant="outline">
                 Andere Marke wählen
@@ -360,7 +391,7 @@ export default async function MakePage(props: PageProps) {
           </div>
 
           <nav aria-label="Weiterführende Seiten" className="lg:col-span-5">
-            <h2 className="font-mono text-caption uppercase tracking-label text-foreground-muted">
+            <h2 className="text-caption font-semibold text-foreground-muted">
               Passend dazu
             </h2>
             <ul className="mt-4 divide-y divide-border border-y border-border">
@@ -374,7 +405,7 @@ export default async function MakePage(props: PageProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-primary"
+                    className="group flex min-h-touch items-center justify-between gap-4 py-3 text-body font-semibold text-foreground hover:text-accent"
                   >
                     {link.label}
                     <GlyphPfeilRechts

@@ -1,0 +1,99 @@
+{
+  "auftrag": {
+    "auftrag_id": "R05a",
+    "bild_id": "R05",
+    "variante": "a",
+    "fassung": "desktop",
+    "titel": "Möbelschlüssel vor dem Schubladenschloss",
+    "prioritaet": "P2",
+    "los": "J-11",
+    "nr_im_los": 6,
+    "ziel": "Ratgeber `schluesselcode-finden`, Feld `image` in `content/guides.json`; Karte auf `/ratgeber`",
+    "seitenverhaeltnis_erzeugen": "16:9",
+    "endformat": "16:10 (1600 × 1000) für Karten, 16:9 im Beitragskopf",
+    "datei_final": "src/bilder/ratgeber/sm24-r05-ratgeber-schluesselcode.webp",
+    "lieferdatei": "R05a.png",
+    "alt_text": "Möbelschlüssel mit unscharfer Prägung vor dem passenden Schubladenschloss (KI-generiert)",
+    "pruefpunkte": "(1) Prägung nicht lesbar, keine Zeichen erkennbar (K1); (2) Schlüssel passt plausibel zum Kanal des Schlosses; (3) Abstand zu L16 (Teil 1, Codeschlüssel-Makro), C05 und R12: hier Schublade aus Eiche",
+    "quelle": "prompts/15-R05-S-a.txt",
+    "quelle_sha256_12": "613bde6cfd4b",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-AUFLAGE",
+      "KS-PERSON"
+    ]
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic close-up product photo in its place of use.",
+    "scene": [
+      "A small flat nickel furniture key lies on the top edge of a half-open light oak drawer.",
+      "The short stamped marking on its head is completely out of focus, so that no characters can be recognised.",
+      "Behind it the matching small round lock in the drawer front is in sharp focus, its keyway clearly visible.",
+      "Macro close-up from slightly above at drawer height, the key head and the lock sit in the centre of the frame.",
+      "A white wall and a small green plant are softly blurred in the background."
+    ],
+    "critical_details": [
+      "Clear furniture geometry: a light oak chest of drawers seen from the front, its top drawer pulled out halfway toward the camera. The drawer front is the panel facing the camera; the small round lock is set into the outer face of this front panel, centred just below its top edge, with its keyway facing the camera.",
+      "The small flat key lies flat across the top edge of this drawer front, its head overhanging slightly toward the camera directly above the lock; it does not stand upright, lean or balance on its edge."
+    ],
+    "camera": [
+      "50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant."
+    ],
+    "composition": [
+      "The main subject is centred so that it survives a tighter crop on all sides.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows."
+    ],
+    "materials": [
+      "Realistic brushed stainless steel and nickel."
+    ],
+    "people": "No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "exactly one small flat nickel furniture key lying on the top edge of a half-open light oak drawer",
+      "a matching small round lock in the drawer front, behind the key, in sharp focus with its keyway clearly visible",
+      "a macro close-up from slightly above at drawer height with the key head and the lock in the centre of the frame",
+      "a softly blurred white wall and a small green plant in the background"
+    ],
+    "checkpoints": [
+      "The stamped marking is not legible; no characters are recognisable.",
+      "The key plausibly fits the keyway of the lock.",
+      "The drawer is made of light oak."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess.",
+      "Keep to exactly this motif: one small flat furniture key on the edge of a half-open wooden drawer and the small round lock in the drawer front; no other keys, no other furniture, no cabinet doors."
+    ],
+    "output": {
+      "aspect_ratio": "16:9",
+      "orientation": "landscape",
+      "number_of_images": 1,
+      "sentence": "Landscape image, aspect ratio 16:9."
+    }
+  },
+  "prompt_text": "A small flat nickel furniture key lies on the top edge of a half-open light oak drawer. The short stamped marking on its head is completely out of focus, so that no characters can be recognised. Behind it the matching small round lock in the drawer front is in sharp focus, its keyway clearly visible. Macro close-up from slightly above at drawer height, the key head and the lock sit in the centre of the frame. A white wall and a small green plant are softly blurred in the background. Photorealistic close-up product photo in its place of use. The main subject is centred so that it survives a tighter crop on all sides. Soft natural window daylight from the left, neutral-warm 5200 K, bright and airy high-key look, no harsh shadows. 50 to 85 mm lens, shallow depth of field, background softly blurred: a tidy modern German home, office or workshop in white, light grey and natural oak with a small touch of green plant. Realistic brushed stainless steel and nickel. No people; hands only where the scene explicitly asks for them, cropped at the wrist, natural neutral skin, no rings, no tattoos. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine photograph from a professional full-frame camera: natural micro-contrast, fine sensor grain, subtle lens vignetting, real material imperfections such as faint fingerprints, fine dust and tiny machining marks on metal, slightly uneven real-world light falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Landscape image, aspect ratio 16:9. Clear furniture geometry: a light oak chest of drawers seen from the front, its top drawer pulled out halfway toward the camera. The drawer front is the panel facing the camera; the small round lock is set into the outer face of this front panel, centred just below its top edge, with its keyway facing the camera. The small flat key lies flat across the top edge of this drawer front, its head overhanging slightly toward the camera directly above the lock; it does not stand upright, lean or balance on its edge. Key heads and fobs are plain and generic: no keyhole-shaped cut-outs, no head shape that resembles a known car or lock brand, no emblem recess. Keep to exactly this motif: one small flat furniture key on the edge of a half-open wooden drawer and the small round lock in the drawer front; no other keys, no other furniture, no cabinet doors."
+}

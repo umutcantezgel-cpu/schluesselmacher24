@@ -1,0 +1,31 @@
+Prüflauf P-09 (erfundene Testdaten)
+Elektronischer Zutritt: Projektanfrage, Systemauswahl, Uploads, Rückmeldung
+Zeit: 2026-11-28T21:40:44.382Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+  iPhone 13 (Profil, Chromium): bestanden
+  iPad (gen 7) (Profil, Chromium): bestanden
+  Pixel 7 (Profil, Chromium): bestanden
+  WebKit (Näherung für Safari): nicht möglich
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Konfigurator mit Vorbelegung ?objekt=hotel | bestanden | HTTP 200, Hotel gewählt: ja
+ 2. „Zurück“ ohne Datenverlust („2. Wie groß ist der Umfang?“) | bestanden | 20 Eingaben unverändert (über „3. Welche Lösung wünschen Sie?“ und zurück)
+ 3. Fehlerfall: Systemauswahl leer | bestanden | „Weiter“ gesperrt, Schritt bleibt: ja
+ 4. Fehlerfall: falsche Datei als Grundriss | bestanden | Meldung: Dieses Dateiformat können wir nicht annehmen. Möglich sind Fotos als JPEG, PNG, WEBP oder HEIC sowie, bei Unterlagen, PDF-Dokumente.
+ 5. Projektanfrage bis „Zusammenfassung und Kontakt“ mit Systemauswahl und Uploads | bestanden | 1. Um welches Objekt geht es?:weiter dann 2. Wie groß ist der Umfang?:weiter dann 3. Welche Lösung wünschen Sie?:weiter dann 4. Wie soll die Anlage verwaltet we
+ 6. Kostenlos anfragen | bestanden | Vorgangsnummer SM24-P-2026-0005
+ 7. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 8. Admin: Vorgang in der Liste der Vorgänge vorhanden | bestanden | id 38, Status neu, Art projekt, Bereich elektronische-zutrittsloesungen
+ 9. Admin: Bearbeitungsansicht zeigt den Vorgang | bestanden | SM24-P-2026-0005
+10. Admin: Systemauswahl und Objekt im Vorgang | bestanden | Hotel, Wandleser, Beschlag, Karte, Online
+11. Admin: Uploads im Vorgang | bestanden | grundriss/ohne Datei, grundriss/ohne Datei, objektfoto/ohne Datei, dokument/ohne Datei
+
+Gerät iPhone 13 (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Gerät iPad (gen 7) (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Gerät Pixel 7 (Profil, Chromium): 8 Schritte, 8 bestanden.
+
+Hinweise der Testumgebung:
+- WebKit ist in dieser Umgebung nicht installiert; nach Auftrag nichts nachinstalliert. Echte Geräte (iPhone, iPad, Android, Safari) prüft ein Mensch.

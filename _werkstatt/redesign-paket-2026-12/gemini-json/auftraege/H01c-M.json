@@ -1,0 +1,98 @@
+{
+  "auftrag": {
+    "auftrag_id": "H01c-M",
+    "bild_id": "H01",
+    "variante": "c",
+    "fassung": "mobil",
+    "titel": "Haustür in der blauen Stunde",
+    "prioritaet": "P1",
+    "los": "J-01",
+    "nr_im_los": 3,
+    "ziel": "Startseite `/`, Bildstelle `startseite-kopf` (Kopf; Empfehlung laut F-12-3)",
+    "seitenverhaeltnis_erzeugen": "9:16",
+    "endformat": "Desktop 8:3 (2560 × 960), Motiv rechts verankert · Mobil 15:26 (Anzeigebasis 750 × 1300, Master 1170 × 2028)",
+    "datei_final": "src/bilder/hero/sm24-h01-hero-haustuer-blaue-stunde-mobil.webp",
+    "lieferdatei": "H01c-mobil.png",
+    "alt_text": "Moderne nachtblaue Haustür mit senkrechter Edelstahl-Griffstange neben einer dunklen Klinkerwand, beleuchtet von einem Deckenspot im Vordach in der Abenddämmerung (KI-generiert)",
+    "pruefpunkte": "(1) Negativraum leer und gleichmäßig dunkel: Desktop die linken 55 bis 60 %, Mobil die oberen 65 % (Motivgruppe zwischen etwa 66 und 92 % der Bildhöhe, unten ein schmaler ruhiger Bodenstreifen; Klärung K-31); Tür, Vordach und Pflanzkübel mit Luft zum oberen und unteren Rand (Zuschnitt auf 8:3); (2) Tür in Nachtblau-Anthrazit mit senkrechter Stoßgriffstange und flächenbündigem Profilzylinder, kein Schlüssel steckt, kein Drückergriff; (3) genau eine warme Lichtquelle (Deckenspot im Vordach); keine Wandleuchte, kein Ornamentglas, kein Olivenbaum, keine Betonstufen; (4) keine Hausnummer, kein Klingelschild, kein Briefkasten, keine Schrift",
+    "quelle": "prompts/14-H01-M-c.txt",
+    "quelle_sha256_12": "96ae18f70bcb",
+    "korrektur_erlaubt": [
+      "KS-SCHRIFT",
+      "KS-AUFLAGE",
+      "KS-LAGE",
+      "KS-PERSON"
+    ]
+  },
+  "gemini_prompt": {
+    "image_type": "Photorealistic architectural photograph at blue hour, straight-on view parallel to the facade, eye level, 35 mm lens, no perspective distortion, deep focus.",
+    "scene": [
+      "A modern house entrance set into a shallow recess under a flat, thin concrete canopy.",
+      "The front door is a wood-aluminium door with a smooth night-blue anthracite outer panel with a few fine horizontal grooves, a tall vertical brushed stainless-steel pull bar on the opening side and a flush profile cylinder below the bar.",
+      "To the right of the door, the side wall of the recess is dark charcoal clinker brick with fine light grey joints.",
+      "A small recessed downlight in the underside of the canopy casts a warm cone of light down across the door and the clinker texture.",
+      "A low, wide matte dark planter with ornamental grasses stands to the left of the door on the dark stone floor slab, and the empty wall surface around the entrance is smooth, finely textured dark render."
+    ],
+    "critical_details": [
+      "Vertical layout, measured from the top edge of the image: from 0 to 65 percent of the height there is only the plain, dark, finely textured rendered facade above the canopy, without windows, lamps, sky or openings; the entrance group (canopy, door, clinker side wall and planter) begins at about 66 percent of the height and ends at about 92 percent, above a narrow calm dark floor strip.",
+      "The camera stays level and the 35 mm lens is an architectural shift lens shifted upward, so the frame shows a tall stretch of the dark empty area above the subject group; the group appears small in the lowest third of the image, between about 66 and 92 percent of the image height.",
+      "The whole entrance group sits inside the frame with plain dark render visible to its left and right, so the canopy, the clinker side wall and the planter all end well inside the left and right edges of the image."
+    ],
+    "composition": [
+      "The subject group sits low in the frame, between about 66 and 92 percent of the image height, above a narrow calm dark floor strip; the upper 65 percent is an empty, very dark blue-anthracite surface with fine texture and no objects, as calm negative space for white headline text.",
+      "One clear subject, calm and uncluttered composition."
+    ],
+    "lighting": [
+      "Cool, dim ambient dusk light with one warm practical light source around 2700 K, strong warm-cold contrast, low-key, high dynamic range, crisp detail."
+    ],
+    "people": "No people.",
+    "hardware_rules": [
+      "Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown.",
+      "Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle.",
+      "No impossible shapes, no duplicated parts, no floating parts."
+    ],
+    "realism_and_quality": [
+      "Premium commercial image quality with true-to-life materials and believable reflections.",
+      "It must look like a genuine long-exposure architectural photograph from a professional camera: natural noise in the deepest shadows, subtle real imperfections in render, stone and metal, realistic light spill and falloff, nothing over-smoothed, airbrushed or too perfect."
+    ],
+    "must_show": [
+      "one modern house entrance set into a shallow recess under a flat, thin concrete canopy",
+      "one wood-aluminium front door with a smooth night-blue anthracite outer panel and a few fine horizontal grooves",
+      "one tall vertical brushed stainless-steel pull bar on the opening side of the door, with a flush profile cylinder below it",
+      "dark charcoal clinker brick side wall to the right of the door with fine light grey joints",
+      "one small recessed downlight in the underside of the canopy casting a warm cone of light down across the door and the clinker texture",
+      "one low, wide matte dark planter with ornamental grasses standing to the left of the door on the dark stone floor slab",
+      "subject group low in the frame, between about 66 and 92 percent of the image height, above a narrow dark floor strip"
+    ],
+    "checkpoints": [
+      "Negative space empty and evenly dark: the upper 65 percent of the image stays empty, with the subject group between about 66 and 92 percent of the image height and a narrow calm floor strip at the bottom; door, canopy and planter keep clear space to the top and bottom edges.",
+      "Door in night-blue anthracite with a vertical brushed stainless-steel pull bar and a flush profile cylinder.",
+      "Exactly one warm light source, the downlight in the canopy; no additional light sources.",
+      "No house number, no doorbell plate, no letterbox, no lettering."
+    ],
+    "strictly_forbidden": [
+      "Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image.",
+      "No recognizable human faces."
+    ],
+    "avoid": [
+      "cartoon or comic look",
+      "plastic CGI look",
+      "oversaturated colors",
+      "gradient backdrops",
+      "lens flares",
+      "bokeh balls",
+      "distorted or melted geometry",
+      "extra or merged fingers"
+    ],
+    "extra_safeguards": [
+      "Keep the whole upper 65 percent of the image very dark and calm (deep blue-anthracite): no sky, no windows, no lamps, no bright reflections, no light spots and no light cone may reach into this zone; all light sources and highlights stay inside the subject group at the bottom."
+    ],
+    "output": {
+      "aspect_ratio": "9:16",
+      "orientation": "portrait",
+      "number_of_images": 1,
+      "sentence": "Vertical portrait image, aspect ratio 9:16."
+    }
+  },
+  "prompt_text": "A modern house entrance set into a shallow recess under a flat, thin concrete canopy. The front door is a wood-aluminium door with a smooth night-blue anthracite outer panel with a few fine horizontal grooves, a tall vertical brushed stainless-steel pull bar on the opening side and a flush profile cylinder below the bar. To the right of the door, the side wall of the recess is dark charcoal clinker brick with fine light grey joints. A small recessed downlight in the underside of the canopy casts a warm cone of light down across the door and the clinker texture. A low, wide matte dark planter with ornamental grasses stands to the left of the door on the dark stone floor slab, and the empty wall surface around the entrance is smooth, finely textured dark render. Photorealistic architectural photograph at blue hour, straight-on view parallel to the facade, eye level, 35 mm lens, no perspective distortion, deep focus. The subject group sits low in the frame, between about 66 and 92 percent of the image height, above a narrow calm dark floor strip; the upper 65 percent is an empty, very dark blue-anthracite surface with fine texture and no objects, as calm negative space for white headline text. Cool, dim ambient dusk light with one warm practical light source around 2700 K, strong warm-cold contrast, low-key, high dynamic range, crisp detail. No people. Mechanically plausible hardware: every key has a bow, a shoulder and a blade with clean cuts along the edge (or symmetric cuts on both edges for reversible keys), and the blade fits the keyway shown. Profile cylinders show the correct European profile cylinder outline (round upper body, narrower lower web), a visible keyway on the face and a cam in the middle. No impossible shapes, no duplicated parts, no floating parts. Premium commercial image quality with true-to-life materials and believable reflections. It must look like a genuine long-exposure architectural photograph from a professional camera: natural noise in the deepest shadows, subtle real imperfections in render, stone and metal, realistic light spill and falloff, nothing over-smoothed, airbrushed or too perfect. One clear subject, calm and uncluttered composition. Absolutely no text, letters, numbers, logos, brand names, emblems, badges, trademarks, watermarks, signatures, license plates, house numbers or name plates anywhere in the image. No recognizable human faces. Avoid: cartoon or comic look, plastic CGI look, oversaturated colors, gradient backdrops, lens flares, bokeh balls, distorted or melted geometry, extra or merged fingers. Vertical portrait image, aspect ratio 9:16. Vertical layout, measured from the top edge of the image: from 0 to 65 percent of the height there is only the plain, dark, finely textured rendered facade above the canopy, without windows, lamps, sky or openings; the entrance group (canopy, door, clinker side wall and planter) begins at about 66 percent of the height and ends at about 92 percent, above a narrow calm dark floor strip. The camera stays level and the 35 mm lens is an architectural shift lens shifted upward, so the frame shows a tall stretch of the dark empty area above the subject group; the group appears small in the lowest third of the image, between about 66 and 92 percent of the image height. The whole entrance group sits inside the frame with plain dark render visible to its left and right, so the canopy, the clinker side wall and the planter all end well inside the left and right edges of the image. Keep the whole upper 65 percent of the image very dark and calm (deep blue-anthracite): no sky, no windows, no lamps, no bright reflections, no light spots and no light cone may reach into this zone; all light sources and highlights stay inside the subject group at the bottom."
+}

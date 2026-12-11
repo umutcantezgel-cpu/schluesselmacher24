@@ -25,6 +25,8 @@ const NAMEN = [
   'tuer-schutz',
   'stiftzuhaltung',
   'ablauf',
+  'autoschluessel-aufbau',
+  'foto-beispiel',
 ];
 
 const GENERATOR_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'generators');

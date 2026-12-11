@@ -1,0 +1,223 @@
+import Link from 'next/link';
+
+import { PROCESS_LABELS } from '@/lib/navigation';
+import { OBJEKT, labelOf, zutrittAnfrageHref } from '@/lib/projektanfrage/zutritt';
+import type { PageContent } from '@/lib/types';
+import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
+import { mitRegisterbild } from '@/components/ui/bildstelle-register';
+import { PageHeader } from '@/components/layout/page-header';
+import { Section, SectionHeading } from '@/components/layout/section';
+import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
+import { Accordion } from '@/components/ui/accordion';
+import { Alert } from '@/components/ui/alert';
+import { ButtonLink } from '@/components/ui/button';
+import { ImagePlaceholder } from '@/components/ui/image-placeholder';
+import { PfeilLink } from '@/components/ui/pfeil-link';
+import { GlyphHaken } from '@/components/visual/glyphen/haken';
+import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
+
+import { AussagenListe, Herkunft } from './aussagen';
+import { BerechtigungsTabelle } from './berechtigungen';
+import { ZUTRITT_OBJEKTE, type ZutrittObjekt } from './objekte';
+import { TOR_HINWEIS, WANDLESER_AUSSAGEN, systemHref, systemVon } from './systeme';
+
+/*
+ * Objektseite der elektronischen Zutrittslösungen (Paket B28-OBJEKT-02): Bereiche des Objekts, ein Beispiel „Wer
+ * darf wohin?“, die passenden Systeme mit belegten Herstellerangaben, die Punkte der Planung und Fragen. Überall
+ * „Kostenlos anfragen“ mit vorbelegter Objektart. Strukturdaten nur für Sichtbares (R8): Seite, Leistung mit dem
+ * sichtbaren Kurztext, Brotkrumen und die sichtbaren Fragen.
+ */
+
+const HAUPTSEITE = { href: '/elektronische-zutrittsloesungen', label: 'Elektronische Zutrittslösungen' };
+
+/** Kopfbild je Objektkennung (Bildregister). */
+const KOPFBILD: Record<string, string> = {
+  hotels: 'L22',
+  'klinik-und-pflege': 'L24',
+  'behoerden-und-verwaltung': 'L25',
+  'gewerbe-und-betriebe': 'L26',
+};
+
+/**
+ * `fotos`: eigene Fotos aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto zeigt die Seite die Zeichnung.
+ */
+export function ObjektSeite({
+  objekt,
+  page,
+  fotos,
+}: {
+  objekt: ZutrittObjekt;
+  page?: PageContent | null;
+  fotos?: Bildstellenfotos;
+}) {
+  const titel = page?.headline || objekt.titel;
+  const lead = page?.subline || objekt.lead;
+  const faq = page?.faq.length ? page.faq : objekt.fragen.map(({ question, answer }) => ({ question, answer }));
+  const crumbs = [HAUPTSEITE, { href: objekt.href, label: objekt.name }];
+  const anfrage = zutrittAnfrageHref(objekt.objekt);
+  const objektart = labelOf(OBJEKT, objekt.objekt);
+  const alleAussagen = objekt.systeme.flatMap((s) => s.aussagen);
+  const andere = ZUTRITT_OBJEKTE.filter((o) => o.slug !== objekt.slug);
+
+  return (
+    <>
+      <JsonLd
+        data={pageGraphSchema({
+          path: objekt.href,
+          name: titel,
+          service: { name: titel, description: lead },
+          description: page?.seo.description,
+          crumbs,
+          faq,
+        })}
+      />
+
+      <PageHeader
+        eyebrow={PROCESS_LABELS.projektkonfigurator.label}
+        title={titel}
+        lead={lead}
+        crumbs={crumbs}
+        bild={{ bildId: KOPFBILD[objekt.slug], ratio: '4/3' }}
+        actions={
+          <>
+            <ButtonLink href={anfrage} size="lg" pfeil prefetch={false} className="w-full sm:w-auto">
+              Kostenlos anfragen
+            </ButtonLink>
+            <PfeilLink href={`${HAUPTSEITE.href}#systeme`} variante="sektion">
+              Alle Systeme
+            </PfeilLink>
+          </>
+        }
+      />
+
+      <Section id="bereiche" labelledBy="bereiche-titel" tight>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
+          <div className="lg:col-span-7">
+            <SectionHeading id="bereiche-titel" title="Welche Bereiche wir betrachten" />
+            <ul className="mt-6 border-t border-border">
+              {objekt.bereiche.map((bereich) => (
+                <li key={bereich.titel} className="border-b border-border py-4">
+                  <h3 className="text-title-sm font-semibold text-foreground">{bereich.titel}</h3>
+                  <p className="mt-1 text-small leading-relaxed text-foreground-muted">{bereich.text}</p>
+                </li>
+              ))}
+            </ul>
+            {objekt.tore && (
+              <Alert tone="info" title="Tore mit Wandleser" className="mt-6">
+                <AussagenListe aussagen={WANDLESER_AUSSAGEN.filter((a) => a.id !== 'programmierung')} herkunft={false} />
+                <p className="mt-3 font-semibold text-foreground">{TOR_HINWEIS}</p>
+                <Herkunft aussagen={WANDLESER_AUSSAGEN} className="mt-2" />
+              </Alert>
+            )}
+          </div>
+          <div className="lg:col-span-5">
+            <ImagePlaceholder slot={mitRegisterbild(mitFoto(objekt.bild, fotos))} />
+          </div>
+        </div>
+      </Section>
+
+      <Section id="beispiel" labelledBy="beispiel-titel" tone="muted">
+        <SectionHeading
+          id="beispiel-titel"
+          title="Wer darf wohin?"
+          lead="Ein vereinfachtes Beispiel zum Verstehen. Ihre Gruppen und Türen legen wir mit Ihnen fest."
+        />
+        <BerechtigungsTabelle schema={objekt.schema} beschriftung={`Beispiel ${objekt.name}: welche Gruppe welche Tür öffnet`} className="mt-8" />
+        <p className="mt-4 max-w-measure text-small leading-relaxed text-foreground-muted">{objekt.schemaHinweis}</p>
+      </Section>
+
+      <Section id="systeme" labelledBy="systeme-titel">
+        <SectionHeading
+          id="systeme-titel"
+          title="Diese Systeme kommen oft in Frage"
+          lead="Was der Hersteller zu den Systemen nennt, die hier häufig passen. Welches es bei Ihnen wird, klären wir nach Ihrer Anfrage."
+        />
+        <ul className="mt-8 border-t border-border">
+          {objekt.systeme.map((eintrag) => {
+            const system = systemVon(eintrag.id);
+            return (
+              <li key={eintrag.id} className="grid gap-4 border-b border-border py-6 lg:grid-cols-12 lg:gap-gutter">
+                <div className="lg:col-span-5">
+                  <p className="text-caption font-semibold text-foreground-muted">{system.art}</p>
+                  <h3 className="mt-1 text-title-sm font-semibold text-foreground">
+                    <Link href={systemHref(system.id)} className="hover:text-accent hover:underline">
+                      {system.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-small leading-relaxed text-foreground">{eintrag.warum}</p>
+                  {system.hinweis && <p className="mt-2 text-small leading-relaxed text-foreground-muted">{system.hinweis}</p>}
+                </div>
+                <div className="lg:col-span-7">
+                  {eintrag.aussagen.length > 0 ? (
+                    <AussagenListe aussagen={eintrag.aussagen} herkunft={false} />
+                  ) : (
+                    <p className="text-small text-foreground-muted">{system.kurz}</p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <Herkunft aussagen={alleAussagen} className="mt-4" />
+      </Section>
+
+      <Section id="planung" labelledBy="planung-titel" tone="muted">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
+          <div className="lg:col-span-7">
+            <SectionHeading id="planung-titel" title="Was wir mit Ihnen klären" />
+            <ul className="mt-6 space-y-2.5">
+              {objekt.planung.map((punkt) => (
+                <li key={punkt} className="flex gap-2.5 text-small leading-relaxed text-foreground">
+                  <GlyphHaken size={16} className="mt-1 shrink-0 text-accent" />
+                  <span>{punkt}</span>
+                </li>
+              ))}
+            </ul>
+            {objekt.planungBild && (
+              <ImagePlaceholder slot={mitRegisterbild(mitFoto(objekt.planungBild, fotos))} className="mt-8" />
+            )}
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-karte border border-border bg-surface p-5 sm:p-6">
+              <h3 className="text-title-sm font-semibold text-foreground">Projektanfrage</h3>
+              <p className="mt-2 text-small leading-relaxed text-foreground-muted">
+                In der Anfrage ist die Objektart „{objektart}“ schon ausgewählt. Grundriss, Fotos der Türen und weitere
+                Unterlagen wie eine Türliste können Sie hochladen. Einen Festpreis für eine ganze Anlage gibt es nicht, Sie
+                bekommen ein Angebot.
+              </p>
+              <ButtonLink href={anfrage} className="mt-5" pfeil prefetch={false}>
+                Kostenlos anfragen
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tight labelledBy="fragen-titel">
+        <SectionHeading id="fragen-titel" title={`Fragen zu Zutrittslösungen für ${objekt.name}`} />
+        <Accordion items={faq} className="mt-8" />
+      </Section>
+
+      <Section tone="muted" tight labelledBy="weiterlesen-titel">
+        <SectionHeading id="weiterlesen-titel" title="Passende Seiten" />
+        <ul className="mt-8 border-t border-border">
+          {[
+            HAUPTSEITE,
+            { href: '/elektronische-zutrittsloesungen#beispiel-buero', label: 'Beispiel: Büro mit Garage und Transponderverlust' },
+            ...andere.map((o) => ({ href: o.href, label: `Zutrittslösungen für ${o.name}` })),
+          ].map((link) => (
+            <li key={link.href} className="border-b border-border">
+              <Link href={link.href} className="group flex min-h-touch-lg items-center justify-between gap-4 py-5">
+                <span className="text-title-sm font-semibold text-foreground group-hover:text-accent">{link.label}</span>
+                <GlyphPfeilRechts
+                  size={18}
+                  className="shrink-0 text-foreground-muted transition-transform duration-quick zeiger:group-hover:translate-x-1"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
+  );
+}

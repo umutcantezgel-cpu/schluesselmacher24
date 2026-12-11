@@ -1,0 +1,29 @@
+Prüflauf P-12 (erfundene Testdaten)
+Admin: Produkte, Kategorien, Bestellung, Storno, Kunde, Partner, Inhalte (zwei Rollen, FA-22-00)
+Zeit: 2026-11-28T21:53:02.074Z
+Geräte:
+  Chromium Desktop 1440 × 900: bestanden
+
+Schritte auf dem Desktop (Chromium 1440 × 900):
+ 1. Admin-Anmeldung (Testzugang Inhaber) | bestanden
+ 2. Inhaber: Produkte öffnen | bestanden | REST 200, 2 Einträge
+ 3. Inhaber: Kategorien öffnen | bestanden | REST 200, 13 Einträge
+ 4. Inhaber: Bestellungen und Vorgänge öffnen | bestanden | REST 200, 67 Einträge
+ 5. Inhaber: Partnerbetriebe öffnen | bestanden | REST 200, 2 Einträge
+ 6. Inhaber: Inhalte (Seiten) öffnen | bestanden | REST 200, 39 Einträge
+ 7. Admin-Anmeldung (Testzugang Mitarbeiter) | bestanden
+ 8. Mitarbeiter: Produkte öffnen | bestanden | REST 200, 2 Einträge
+ 9. Mitarbeiter: Kategorien öffnen | bestanden | REST 200, 13 Einträge
+10. Mitarbeiter: Bestellungen und Vorgänge öffnen | bestanden | REST 200, 67 Einträge
+11. Mitarbeiter: Partnerbetriebe öffnen | bestanden | REST 200, 2 Einträge
+12. Mitarbeiter: Inhalte (Seiten) öffnen | bestanden | REST 200, 39 Einträge
+13. Kategorie ändern und zurücksetzen (Inhaber, Browser) | bestanden | „Türgarnituren (Prüfung)“ (auf der Kategorieseite sichtbar) dann „Türgarnituren“
+14. Mitarbeiter: Artikel endgültig löschen gesperrt | bestanden | HTTP 403
+15. Mitarbeiter: Artikel in den Papierkorb legen erlaubt | bestanden | HTTP 200
+16. Inhaber: Artikel endgültig löschen erlaubt | bestanden | HTTP 200
+17. Mitarbeiter: Zylindersysteme speichern gesperrt, Inhaber erlaubt | bestanden | Mitarbeiter 403, Inhaber 200
+18. Mitarbeiter: Benutzer anlegen gesperrt | bestanden | HTTP 403
+19. Pflegeprobe: Rechte des Mitarbeiterzugangs je Pflegeaufgabe (dokumentiert) | bestanden | Artikel als Entwurf anlegen: 201; Kategorie ändern: 200; Inhaltsseite ändern: 200; Ortsseite pflegen (Einsatzgebiet): 200; Partnerbetrieb prüfen (Notiz): 200; E
+20. Kunde: Knopf „Nachricht an den Kunden“ am Vorgang | bestanden | SM24-B-2026-0014
+21. Storno einer Bestellung (Mitarbeiter, Browser) | bestanden | SM24-B-2026-0014: storniert; Erfolgreich aktualisiert.
+22. Vermittlung und Auszahlung: Reiter am Vorgang für beide Rollen sichtbar | bestanden | Inhaber: ja, Mitarbeiter: ja

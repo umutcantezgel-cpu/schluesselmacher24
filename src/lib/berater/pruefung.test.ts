@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+
+import { angaben, pruefen, saetze } from './pruefung';
+
+const BELEG = [
+  'BKS PZ88 31/40, Verschiedenschließend, ohne Gefahrenfunktion: 18,90 €. Telefon 06441 8056279, E-Mail info@schluesselmacher24.de.',
+  'Abholung in der Werkstatt: kostenlos. Lieferung 1.250 Stück.',
+];
+
+const WORTLAUT = ['24 Stunden erreichbar', 'Notdienst rund um die Uhr', 'Werkstatt und persönliche Beratung nach Terminvereinbarung'];
+const KARTEN = [
+  'Kontakt: SCHLÜSSELMACHER24, Langgasse 61, 35576 Wetzlar. Telefon 06441 8056279, E-Mail info@schluesselmacher24.de.\nErreichbarkeit: 24 Stunden erreichbar. Notdienst rund um die Uhr. Werkstatt und persönliche Beratung nach Terminvereinbarung.',
+  'BKS PZ88 31/40 mm: Preise\nVerschiedenschließend, ohne Gefahrenfunktion: 23,90 €',
+  'BKS PZ88 31/55 mm: Preise\nVerschiedenschließend, ohne Gefahrenfunktion: 34,40 €',
+];
+
+describe('Quellenprüfung der Antwort (A-125)', () => {
+  it('liest Zahlen, Beträge und Maße einheitlich', () => {
+    expect(angaben('18,90 € für 31/40, 1.250 Stück, 20,00 €, um 9:30')).toEqual(['18,90', '31/40', '1250', '20', '9:30']);
+  });
+
+  it('teilt Sätze, ohne Abkürzungen und Beträge zu zerreißen', () => {
+    expect(saetze('Das kostet z. B. 18,90 €. Ca. 2.5 mm mehr! Fertig?\nNeu')).toEqual(['Das kostet z. B. 18,90 €.', 'Ca. 2.5 mm mehr!', 'Fertig?', 'Neu']);
+  });
+
+  it('behält belegte Sätze und streicht erfundene Zahlen', () => {
+    const r = pruefen('Der PZ88 in 31/40 kostet 18,90 € [1]. In 30/30 kostet er 15,00 €. Rufen Sie 06441 8056279 an.', BELEG);
+    expect(r.text).toBe('Der PZ88 in 31/40 kostet 18,90 € [1]. Rufen Sie 06441 8056279 an.');
+    expect(r.entfernt).toEqual(['In 30/30 kostet er 15,00 €.']);
+  });
+
+  it('streicht Links und fremde E-Mail-Adressen, behält die eigene', () => {
+    const r = pruefen('Schreiben Sie an info@schluesselmacher24.de. Oder an chef@example.org. Mehr auf www.example.org.', BELEG);
+    expect(r.text).toBe('Schreiben Sie an info@schluesselmacher24.de.');
+    expect(r.entfernt).toHaveLength(2);
+  });
+
+  it('streicht ungedeckte Zusagen, lässt belegte stehen', () => {
+    const r = pruefen('Die Abholung ist kostenlos. Der Versand ist garantiert sofort da. Wir geben 10 Prozent Rabatt.', BELEG);
+    expect(r.text).toBe('Die Abholung ist kostenlos.');
+    expect(r.entfernt).toHaveLength(2);
+  });
+
+  it('zählt Ziffern in Namen nicht als Beleg (PZ88, SCHLÜSSELMACHER24)', () => {
+    expect(angaben('SCHLÜSSELMACHER24 und PZ88 für 23,90 €')).toEqual(['23,90']);
+    // Die 24 aus dem Firmennamen belegt keine 24 Stunden.
+    expect(pruefen('Wir sind 24 Stunden für Sie da.', ['SCHLÜSSELMACHER24, Wetzlar']).text).toBe('');
+  });
+
+  it('hält Preise an ihrer Größe: alle Zahlen eines Satzes müssen in derselben Karte stehen', () => {
+    expect(pruefen('Der PZ88 in 31/40 kostet 23,90 € [1].', KARTEN).text).toBe('Der PZ88 in 31/40 kostet 23,90 € [1].');
+    expect(pruefen('Der PZ88 in 31/40 kostet 34,40 € [1].', KARTEN).text).toBe('');
+  });
+
+  it('lässt Erreichbarkeit nur im Wortlaut des Inhabers stehen (FA-23)', () => {
+    const ok = 'Wir sind 24 Stunden erreichbar, der Notdienst rund um die Uhr.';
+    expect(pruefen(ok, KARTEN, { wortlaut: WORTLAUT }).text).toBe(ok);
+    for (const satz of ['Die Werkstatt ist rund um die Uhr für Sie da.', 'Wir sind Tag und Nacht für Sie da.', 'Sie erreichen uns jederzeit, auch am Wochenende.', 'Wir helfen 24/7.']) {
+      expect(pruefen(satz, KARTEN, { wortlaut: WORTLAUT }).text, satz).toBe('');
+    }
+    // Ohne Wortlaut gilt keine Aussage zur Erreichbarkeit als belegt.
+    expect(pruefen(ok, KARTEN).text).toBe('');
+  });
+
+  it('streicht Beträge in Worten, Zahlwörter mit Einheit und Domains ohne Schema', () => {
+    for (const satz of ['Der Zylinder kostet neun Euro neunzig.', 'Sie bekommen zwanzig Prozent Nachlass.', 'Die Lieferung dauert zwei Werktage.', 'Mehr dazu auf schluesselmacher-sale.de.', 'Infos unter bks-shop.com/zylinder.']) {
+      expect(pruefen(satz, KARTEN, { wortlaut: WORTLAUT }).text, satz).toBe('');
+    }
+    expect(pruefen('Schreiben Sie an info@schluesselmacher24.de.', KARTEN).text).toBe('Schreiben Sie an info@schluesselmacher24.de.');
+    expect(pruefen('Schicken Sie uns drei Fotos des Schlüssels.', KARTEN).text).toBe('Schicken Sie uns drei Fotos des Schlüssels.');
+  });
+
+  it('streicht Öffnungszeiten, Ladenlokal und Partner-Anschein immer (FA-23, R9, R12)', () => {
+    const beleg = ['Wir haben montags geöffnet. Öffnungszeiten 8 bis 18. Partner von BKS.'];
+    for (const satz of ['Wir haben montags geöffnet.', 'Die Werkstatt ist rund um die Uhr und am Wochenende geöffnet.', 'Unsere Öffnungszeiten finden Sie online.', 'Besuchen Sie unser Ladenlokal.', 'Kommen Sie in unseren Laden.', 'Wir sind Partner von BKS.']) {
+      expect(pruefen(satz, beleg).text).toBe('');
+    }
+    // „bei geöffneter Tür“ beim Messen ist keine Öffnungszeit.
+    expect(pruefen('Messen Sie bei geöffneter Tür.', beleg).text).toBe('Messen Sie bei geöffneter Tür.');
+  });
+});

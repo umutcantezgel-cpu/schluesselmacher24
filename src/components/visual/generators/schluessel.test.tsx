@@ -2,7 +2,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import type { VisualProps } from '../registry';
-import { SchluesselGrafik } from './schluessel';
+import { AKZENT, DETAIL, HILFSLINIE, KONTUR, LINIE, LINIE_STARK, MARKE } from './grafik-basis';
+import { ausserhalb, bildschirmPx, textKaesten, ueberlappungen } from '../beschriftung-test-hilfe';
+import { LINEAL_SCHRIFT, SchluesselGrafik } from './schluessel';
 
 function zeichne(params: unknown, title: unknown = 'Schlüssel'): string {
   return renderToStaticMarkup(
@@ -27,6 +29,7 @@ function pruefeVertrag(html: string) {
 }
 
 const TYPEN = ['zylinder', 'buntbart', 'klapp', 'funk', 'smart-key', 'transponder'];
+const ANSICHTEN = ['vorn', 'hinten', 'bart', 'detail'];
 
 describe('SchluesselGrafik', () => {
   it('zeichnet mit Standardwerten einen Zylinderschlüssel', () => {
@@ -196,5 +199,142 @@ describe('Bewegung der Schlüsselzeichnung', () => {
     for (const typ of TYPEN) {
       expect(zeichne({ typ, einschnitte: [3, 5, 2, 7, 4], anzahl: 3 }), typ).not.toContain('<circle class="sm24-pop');
     }
+  });
+
+  it('endet bei jeder Ansicht des Funkschlüssels spätestens nach 1,6 s', () => {
+    for (const ansicht of ANSICHTEN) {
+      const html = renderToStaticMarkup(
+        <SchluesselGrafik params={{ typ: 'funk', ansicht, einschnitte: [3, 5, 2, 7, 4] }} title="t" />,
+      );
+      expect(ende(html), ansicht).toBeLessThanOrEqual(1.6);
+    }
+  });
+});
+
+describe('Ansichten des Funkschlüssels', () => {
+  it('zeichnet vier verschiedene Ansichten, keine davon als Seitenansicht', () => {
+    const seite = zeichne({ typ: 'funk' });
+    const ausgaben = ANSICHTEN.map((ansicht) => zeichne({ typ: 'funk', ansicht }));
+    ausgaben.forEach(pruefeVertrag);
+    expect(new Set(ausgaben).size).toBe(ANSICHTEN.length);
+    for (const html of ausgaben) expect(html).not.toBe(seite);
+  });
+
+  it('wählt ohne typ den Funkschlüssel und ignoriert Anzahl und Rohling', () => {
+    expect(zeichne({ ansicht: 'hinten' })).toBe(zeichne({ typ: 'funk', ansicht: 'hinten' }));
+    expect(zeichne({ typ: 'funk', ansicht: 'detail', anzahl: 3, rohling: true })).toBe(
+      zeichne({ typ: 'funk', ansicht: 'detail' }),
+    );
+  });
+
+  it('gilt nur für den Funkschlüssel, andere Typen bleiben bei ihrer Seitenansicht', () => {
+    expect(zeichne({ typ: 'zylinder', ansicht: 'vorn' })).toBe(zeichne({ typ: 'zylinder' }));
+    expect(zeichne({ typ: 'smart-key', ansicht: 'bart' })).toBe(zeichne({ typ: 'smart-key' }));
+  });
+
+  it('führt unbekannte Werte zur Seitenansicht', () => {
+    const seite = zeichne({ typ: 'funk' });
+    for (const ansicht of ['rakete', '', 42, null, ['vorn'], {}, 'seite']) {
+      expect(zeichne({ typ: 'funk', ansicht }), String(ansicht)).toBe(seite);
+    }
+    expect(zeichne({ ansicht: 'rakete' })).toBe(zeichne({}));
+  });
+
+  it('verwendet nur die Strichstärken der Grafikbasis', () => {
+    const erlaubt = new Set([DETAIL, HILFSLINIE, LINIE, LINIE_STARK, KONTUR, AKZENT, MARKE].map(String));
+    for (const ansicht of ANSICHTEN) {
+      const html = zeichne({ typ: 'funk', ansicht, einschnitte: [3, 5, 2, 7, 4] });
+      const staerken = [...html.matchAll(/stroke-width="([^"]+)"/g)].map((m) => m[1]);
+      expect(staerken.length, ansicht).toBeGreaterThan(0);
+      for (const s of staerken) expect(erlaubt.has(s), `${ansicht}: ${s}`).toBe(true);
+    }
+  });
+
+  it('setzt je Ansicht einen Titel, wenn keiner angegeben ist', () => {
+    expect(zeichne({ typ: 'funk', ansicht: 'vorn' }, '')).toContain('<title>Funkschlüssel, Tastenseite</title>');
+    expect(zeichne({ typ: 'funk', ansicht: 'detail' }, null)).toContain(
+      '<title>Funkschlüssel, Prägung in Nahaufnahme</title>',
+    );
+  });
+
+  it('beschriftet den Bart nur mit angegebenen Einschnitten', () => {
+    expect(zeichne({ typ: 'funk', ansicht: 'bart', code: 'AB 4711' })).not.toContain('<text');
+    const html = zeichne({ typ: 'funk', ansicht: 'bart', einschnitte: [3, 5, 2, 7, 4] });
+    const ziffern = [...html.matchAll(/<text[^>]*>(\d)<\/text>/g)].map((t) => Number(t[1]));
+    expect(ziffern).toEqual([3, 5, 2, 7, 4]);
+  });
+
+  it('zeichnet die beiden Tasten der Tastenseite als geschlossenes und geöffnetes Schloss', () => {
+    const html = zeichne({ typ: 'funk', ansicht: 'vorn' });
+    const symbole = [...html.matchAll(/<g class="([^"]+)" stroke-width="([^"]+)"><rect [^>]*><\/rect><path d="([^"]+)"><\/path><\/g>/g)];
+    expect(symbole).toHaveLength(2);
+    const [zu, auf] = symbole;
+    expect(zu[2]).toBe(String(LINIE));
+    expect(auf[2]).toBe(zu[2]);
+    expect(auf[1]).toBe(zu[1]);
+    expect(auf[3]).not.toBe(zu[3]);
+    // Der geschlossene Bügel endet im Körper, der geöffnete Bügel endet frei darüber.
+    const schenkelEnde = (d: string) => Number(/V(-?[\d.]+)$/.exec(d)?.[1]);
+    expect(schenkelEnde(auf[3])).toBeLessThan(schenkelEnde(zu[3]));
+  });
+});
+
+describe('SchluesselGrafik – Ziffern am Lineal (FA-QA-04D)', () => {
+  /** Ziffern in Einheiten der Fläche: Gruppe `translate(tx ty) scale(s)` eingerechnet. */
+  function ziffernAufFlaeche(html: string) {
+    const [, tx, ty, s] = /<g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)">/.exec(html) ?? [];
+    const skala = Number(s);
+    return textKaesten(html).map((k) => ({
+      ...k,
+      groesse: k.groesse * skala,
+      links: Number(tx) + k.links * skala,
+      rechts: Number(tx) + k.rechts * skala,
+      oben: Number(ty) + k.oben * skala,
+      unten: Number(ty) + k.unten * skala,
+    }));
+  }
+
+  it('setzt die Ziffern bei 280 px Darstellungsbreite mindestens 14 px groß, in der Fläche und getrennt', () => {
+    expect(bildschirmPx(LINEAL_SCHRIFT, 280, 480)).toBeGreaterThanOrEqual(14);
+    const faelle = [
+      { typ: 'zylinder', einschnitte: '35274' },
+      { typ: 'zylinder', einschnitte: '35274163' },
+      { typ: 'zylinder', einschnitte: '3527', anzahl: 3 },
+      { typ: 'buntbart', einschnitte: '35274' },
+      { typ: 'buntbart', einschnitte: '35274163' },
+      { typ: 'klapp', einschnitte: '352741' },
+      { typ: 'smart-key', einschnitte: '352741' },
+      { typ: 'transponder', einschnitte: '35274163' },
+      { typ: 'funk', einschnitte: '352741' },
+      { typ: 'funk', ansicht: 'bart', einschnitte: '35274163' },
+    ];
+    for (const params of faelle) {
+      const ziffern = ziffernAufFlaeche(zeichne(params));
+      if (ziffern.length === 0) continue;
+      for (const z of ziffern) expect(z.groesse).toBeGreaterThanOrEqual(LINEAL_SCHRIFT - 0.1);
+      expect(ausserhalb(ziffern, 480, 270), JSON.stringify(params)).toEqual([]);
+      expect(ueberlappungen(ziffern), JSON.stringify(params)).toEqual([]);
+    }
+    expect(ziffernAufFlaeche(zeichne({ typ: 'zylinder', einschnitte: '35274' }))).toHaveLength(5);
+    // Buntbart (13 Einheiten je Stufe): Ziffern abwechselnd in zwei Zeilen.
+    expect(new Set(ziffernAufFlaeche(zeichne({ typ: 'buntbart', einschnitte: '35274' })).map((z) => z.unten)).size).toBe(2);
+  });
+
+  it('reserviert den Platz der Ziffern auch bei kleinem Maßstab, ohne den Rand der Fläche zu brauchen', () => {
+    // Einpassung lässt oben und unten je 20 Einheiten Rand: Die Ziffern enden spätestens bei 270 − 20.
+    for (const params of [
+      { typ: 'funk', einschnitte: '35274163', anzahl: 3 },
+      { typ: 'funk', einschnitte: '35274163', anzahl: 2 },
+      { typ: 'funk', ansicht: 'bart', einschnitte: '35274163' },
+      { typ: 'buntbart', einschnitte: '35274163', anzahl: 3 },
+    ]) {
+      const html = zeichne(params);
+      const skala = Number(/scale\(([\d.]+)\)/.exec(html)?.[1]);
+      const ziffern = ziffernAufFlaeche(html);
+      expect(ziffern.length, JSON.stringify(params)).toBeGreaterThan(0);
+      for (const z of ziffern) expect(z.unten, `${JSON.stringify(params)} Maßstab ${skala}`).toBeLessThanOrEqual(250 + 0.5);
+    }
+    // Mindestens ein Fall liegt unter Maßstab 1, sonst prüfte der Test nichts.
+    expect(Number(/scale\(([\d.]+)\)/.exec(zeichne({ typ: 'funk', einschnitte: '35274163', anzahl: 3 }))?.[1])).toBeLessThan(1);
   });
 });
