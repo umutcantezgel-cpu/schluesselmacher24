@@ -287,3 +287,5 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
   - Zusatzschlüssel im Stückpreis, Server prüft Anzahl und Preis; Warenkorb, Kasse und Berater nennen sie; MA-77 und MA-78 erledigt, MA-83 neu (Höchstzahl 10)
   - Runde 6: 16 Gemini-JSON-Prompts (K22 bis K28 neu, A04a, L32a, L36b, R03a, R05a, R10a, F01a, F02a, DE-H1)
   - Prüfung: tsc, ESLint, Unit 7429 voll (442 Dateien), Build; Browser lokal 390 und 1440 px ohne Befund
+  - Livegang 33 (4c41c84) öffentlich geprüft: 178 Seiten 200, Text nur auf 7 erwarteten Seiten geändert, Kaufweg mit Zusatzschlüsseln bis zur Kasse ohne Befund
+  - Nächster Schritt: Bilder der Runde 6 aus Gemini einlesen; Antworten des Inhabers zu MA-79 bis MA-83
