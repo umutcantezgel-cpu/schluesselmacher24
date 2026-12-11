@@ -31,6 +31,8 @@ interface CartState {
     shippingClass: ProductClass;
     qty: number;
     unitPriceCents: number;
+    /** Zusatzschlüssel je Stück (A-129); jede Anzahl ist eine eigene Position. */
+    zusatzschluessel?: number;
     /** Produktfoto nur zur Anzeige in Schublade und Warenkorb (A-110); geht nicht in die Bestellung. */
     bildUrl?: string;
   }) => void;
@@ -104,11 +106,17 @@ export const useCartStore = create<CartState>()(
           items: [...state.items, { kind: 'abus-magtec', uid: nextUid('mt'), bestellung, unitPriceCents, qty: 1 }],
         })),
 
-      addStandard: ({ productId, variantId, label, shippingClass, qty, unitPriceCents, bildUrl }) =>
+      addStandard: ({ productId, variantId, label, shippingClass, qty, unitPriceCents, zusatzschluessel, bildUrl }) =>
         set((state) => {
-          // Gleicher Artikel in gleicher Variante wird zusammengefasst; jede Variante ist eine eigene Position.
+          // Gleicher Artikel in gleicher Variante mit gleich vielen Zusatzschlüsseln wird zusammengefasst; jede
+          // Variante und jede Zahl der Zusatzschlüssel ist eine eigene Position.
+          const zusatz = zusatzschluessel && zusatzschluessel > 0 ? zusatzschluessel : undefined;
           const existing = state.items.find(
-            (i) => i.kind === 'standard' && i.productId === productId && i.variantId === variantId,
+            (i) =>
+              i.kind === 'standard' &&
+              i.productId === productId &&
+              i.variantId === variantId &&
+              (i.zusatzschluessel || undefined) === zusatz,
           );
           if (existing) {
             return {
@@ -131,6 +139,7 @@ export const useCartStore = create<CartState>()(
                 shippingClass,
                 qty,
                 unitPriceCents,
+                ...(zusatz ? { zusatzschluessel: zusatz } : {}),
                 ...(bildUrl ? { bildUrl } : {}),
               },
             ],

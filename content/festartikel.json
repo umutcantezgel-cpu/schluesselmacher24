@@ -1,5 +1,5 @@
 {
-  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe und Preisliste „Schluesselmacher24_BKS_PZ88_Preise.xlsx“ der Inhaberin, Vorschlag vom 10.12.2026 (Reiter Varianten und Produkttexte). Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts. Herstellerartikel auf Anfrage (BKS, ABUS, BURG-WÄCHTER): Produktart und Merkmale nach Herstellerangaben, Recherche 10.12.2026; ohne Preis, ohne Herstellerbilder.",
+  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe der Inhaberin vom 10.12.2026 (Aufbau, Merkmale, Produkttexte); Preise, Zusatzschlüssel (7,90 € je Schlüssel) und Lieferzeit nach der Preisliste der Inhaberin, Stand 11.12.2026, die die Liste vom 10.12.2026 ersetzt. Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts. Herstellerartikel auf Anfrage (BKS, ABUS, BURG-WÄCHTER): Produktart und Merkmale nach Herstellerangaben, Recherche 10.12.2026; ohne Preis, ohne Herstellerbilder.",
   "artikel": [
     {
       "id": "bks-pz88-profilzylinder",
@@ -31,9 +31,14 @@
           "value": "BKS 8800, mit Gefahrenfunktion BKS 8812"
         }
       ],
-      "deliveryTime": "",
+      "deliveryTime": "2 bis 5 Werktage",
       "priceCents": 1690,
       "maxQty": 20,
+      "zusatzschluessel": {
+        "inklusive": 3,
+        "priceCents": 790,
+        "max": 10
+      },
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder (Doppelzylinder) mit Schlüssel, freigestellt",
@@ -137,7 +142,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 1690
+          "priceCents": 1890
         },
         {
           "id": "pz88-27-31-gs-ohne",
@@ -147,7 +152,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2090
+          "priceCents": 2290
         },
         {
           "id": "pz88-27-35-vs-ohne",
@@ -157,7 +162,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 1690
+          "priceCents": 2090
         },
         {
           "id": "pz88-27-35-gs-ohne",
@@ -167,7 +172,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2090
+          "priceCents": 2490
         },
         {
           "id": "pz88-27-40-vs-ohne",
@@ -177,7 +182,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2140
+          "priceCents": 2290
         },
         {
           "id": "pz88-27-40-gs-ohne",
@@ -187,7 +192,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2540
+          "priceCents": 2690
         },
         {
           "id": "pz88-27-45-vs-ohne",
@@ -197,7 +202,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2390
+          "priceCents": 2490
         },
         {
           "id": "pz88-27-45-gs-ohne",
@@ -207,7 +212,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2790
+          "priceCents": 2890
         },
         {
           "id": "pz88-27-50-vs-ohne",
@@ -217,7 +222,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2740
+          "priceCents": 2690
         },
         {
           "id": "pz88-27-50-gs-ohne",
@@ -227,7 +232,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3140
+          "priceCents": 3090
         },
         {
           "id": "pz88-31-31-vs-ohne",
@@ -237,7 +242,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 1690
+          "priceCents": 2090
         },
         {
           "id": "pz88-31-31-gs-ohne",
@@ -247,7 +252,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2090
+          "priceCents": 2490
         },
         {
           "id": "pz88-31-31-vs-ngf",
@@ -257,7 +262,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 1890
+          "priceCents": 2290
         },
         {
           "id": "pz88-31-31-gs-ngf",
@@ -267,7 +272,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2290
+          "priceCents": 2690
         },
         {
           "id": "pz88-31-35-vs-ohne",
@@ -277,7 +282,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2040
+          "priceCents": 2290
         },
         {
           "id": "pz88-31-35-gs-ohne",
@@ -287,7 +292,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2440
+          "priceCents": 2690
         },
         {
           "id": "pz88-31-35-vs-ngf",
@@ -297,7 +302,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2240
+          "priceCents": 2490
         },
         {
           "id": "pz88-31-35-gs-ngf",
@@ -307,7 +312,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2640
+          "priceCents": 2890
         },
         {
           "id": "pz88-31-40-vs-ohne",
@@ -317,7 +322,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2390
+          "priceCents": 2590
         },
         {
           "id": "pz88-31-40-gs-ohne",
@@ -327,7 +332,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2790
+          "priceCents": 2990
         },
         {
           "id": "pz88-31-40-vs-ngf",
@@ -337,7 +342,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2590
+          "priceCents": 2790
         },
         {
           "id": "pz88-31-40-gs-ngf",
@@ -347,7 +352,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2990
+          "priceCents": 3190
         },
         {
           "id": "pz88-31-45-vs-ohne",
@@ -357,7 +362,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2740
+          "priceCents": 2990
         },
         {
           "id": "pz88-31-45-gs-ohne",
@@ -367,7 +372,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3140
+          "priceCents": 3390
         },
         {
           "id": "pz88-31-45-vs-ngf",
@@ -377,7 +382,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2940
+          "priceCents": 3190
         },
         {
           "id": "pz88-31-45-gs-ngf",
@@ -387,7 +392,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3340
+          "priceCents": 3590
         },
         {
           "id": "pz88-31-50-vs-ohne",
@@ -397,7 +402,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3090
+          "priceCents": 3290
         },
         {
           "id": "pz88-31-50-gs-ohne",
@@ -407,7 +412,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3490
+          "priceCents": 3690
         },
         {
           "id": "pz88-31-50-vs-ngf",
@@ -417,7 +422,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3290
+          "priceCents": 3490
         },
         {
           "id": "pz88-31-50-gs-ngf",
@@ -427,7 +432,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3690
+          "priceCents": 3890
         },
         {
           "id": "pz88-31-55-vs-ohne",
@@ -437,7 +442,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3440
+          "priceCents": 3690
         },
         {
           "id": "pz88-31-55-gs-ohne",
@@ -447,7 +452,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3840
+          "priceCents": 4090
         },
         {
           "id": "pz88-31-55-vs-ngf",
@@ -457,7 +462,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3640
+          "priceCents": 3890
         },
         {
           "id": "pz88-31-55-gs-ngf",
@@ -467,7 +472,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4040
+          "priceCents": 4290
         },
         {
           "id": "pz88-31-60-vs-ohne",
@@ -477,7 +482,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3790
+          "priceCents": 3990
         },
         {
           "id": "pz88-31-60-gs-ohne",
@@ -487,7 +492,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4190
+          "priceCents": 4390
         },
         {
           "id": "pz88-31-60-vs-ngf",
@@ -497,7 +502,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3990
+          "priceCents": 4190
         },
         {
           "id": "pz88-31-60-gs-ngf",
@@ -507,7 +512,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4390
+          "priceCents": 4590
         },
         {
           "id": "pz88-35-35-vs-ohne",
@@ -517,7 +522,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2390
+          "priceCents": 2590
         },
         {
           "id": "pz88-35-35-gs-ohne",
@@ -527,7 +532,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2890
+          "priceCents": 2990
         },
         {
           "id": "pz88-35-35-vs-ngf",
@@ -537,7 +542,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2590
+          "priceCents": 2790
         },
         {
           "id": "pz88-35-35-gs-ngf",
@@ -547,7 +552,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3090
+          "priceCents": 3190
         },
         {
           "id": "pz88-35-40-vs-ohne",
@@ -557,7 +562,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 2740
+          "priceCents": 2990
         },
         {
           "id": "pz88-35-40-gs-ohne",
@@ -567,7 +572,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3140
+          "priceCents": 3390
         },
         {
           "id": "pz88-35-40-vs-ngf",
@@ -577,7 +582,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 2940
+          "priceCents": 3190
         },
         {
           "id": "pz88-35-40-gs-ngf",
@@ -587,7 +592,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3340
+          "priceCents": 3590
         },
         {
           "id": "pz88-35-45-vs-ohne",
@@ -597,7 +602,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3090
+          "priceCents": 3290
         },
         {
           "id": "pz88-35-45-gs-ohne",
@@ -607,7 +612,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3490
+          "priceCents": 3690
         },
         {
           "id": "pz88-35-45-vs-ngf",
@@ -617,7 +622,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3290
+          "priceCents": 3490
         },
         {
           "id": "pz88-35-45-gs-ngf",
@@ -627,7 +632,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3690
+          "priceCents": 3890
         },
         {
           "id": "pz88-35-50-vs-ohne",
@@ -637,7 +642,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3440
+          "priceCents": 3690
         },
         {
           "id": "pz88-35-50-gs-ohne",
@@ -647,7 +652,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3840
+          "priceCents": 4090
         },
         {
           "id": "pz88-35-50-vs-ngf",
@@ -657,7 +662,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3640
+          "priceCents": 3890
         },
         {
           "id": "pz88-35-50-gs-ngf",
@@ -667,7 +672,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4040
+          "priceCents": 4290
         },
         {
           "id": "pz88-35-55-vs-ohne",
@@ -677,7 +682,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3790
+          "priceCents": 3990
         },
         {
           "id": "pz88-35-55-gs-ohne",
@@ -687,7 +692,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4190
+          "priceCents": 4390
         },
         {
           "id": "pz88-35-55-vs-ngf",
@@ -697,7 +702,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3990
+          "priceCents": 4190
         },
         {
           "id": "pz88-35-55-gs-ngf",
@@ -707,7 +712,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4390
+          "priceCents": 4590
         },
         {
           "id": "pz88-35-60-vs-ohne",
@@ -717,7 +722,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4140
+          "priceCents": 4390
         },
         {
           "id": "pz88-35-60-gs-ohne",
@@ -727,7 +732,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4540
+          "priceCents": 4790
         },
         {
           "id": "pz88-35-60-vs-ngf",
@@ -737,7 +742,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4340
+          "priceCents": 4590
         },
         {
           "id": "pz88-35-60-gs-ngf",
@@ -747,7 +752,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4740
+          "priceCents": 4990
         },
         {
           "id": "pz88-40-40-vs-ohne",
@@ -757,7 +762,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3090
+          "priceCents": 3290
         },
         {
           "id": "pz88-40-40-gs-ohne",
@@ -767,7 +772,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3490
+          "priceCents": 3690
         },
         {
           "id": "pz88-40-40-vs-ngf",
@@ -777,7 +782,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3290
+          "priceCents": 3490
         },
         {
           "id": "pz88-40-40-gs-ngf",
@@ -787,7 +792,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3690
+          "priceCents": 3890
         },
         {
           "id": "pz88-40-45-vs-ohne",
@@ -797,7 +802,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3440
+          "priceCents": 3690
         },
         {
           "id": "pz88-40-45-gs-ohne",
@@ -807,7 +812,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3840
+          "priceCents": 4090
         },
         {
           "id": "pz88-40-45-vs-ngf",
@@ -817,7 +822,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3640
+          "priceCents": 3890
         },
         {
           "id": "pz88-40-45-gs-ngf",
@@ -827,7 +832,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4040
+          "priceCents": 4290
         },
         {
           "id": "pz88-40-50-vs-ohne",
@@ -837,7 +842,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3790
+          "priceCents": 3990
         },
         {
           "id": "pz88-40-50-gs-ohne",
@@ -847,7 +852,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4190
+          "priceCents": 4390
         },
         {
           "id": "pz88-40-50-vs-ngf",
@@ -857,7 +862,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3990
+          "priceCents": 4190
         },
         {
           "id": "pz88-40-50-gs-ngf",
@@ -867,7 +872,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4390
+          "priceCents": 4590
         },
         {
           "id": "pz88-40-55-vs-ohne",
@@ -877,7 +882,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4140
+          "priceCents": 4390
         },
         {
           "id": "pz88-40-55-gs-ohne",
@@ -887,7 +892,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4540
+          "priceCents": 4790
         },
         {
           "id": "pz88-40-55-vs-ngf",
@@ -897,7 +902,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4340
+          "priceCents": 4590
         },
         {
           "id": "pz88-40-55-gs-ngf",
@@ -907,7 +912,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4740
+          "priceCents": 4990
         },
         {
           "id": "pz88-40-60-vs-ohne",
@@ -917,7 +922,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4490
+          "priceCents": 4690
         },
         {
           "id": "pz88-40-60-gs-ohne",
@@ -927,7 +932,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4890
+          "priceCents": 5090
         },
         {
           "id": "pz88-40-60-vs-ngf",
@@ -937,7 +942,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4690
+          "priceCents": 4890
         },
         {
           "id": "pz88-40-60-gs-ngf",
@@ -947,7 +952,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 5090
+          "priceCents": 5290
         },
         {
           "id": "pz88-45-45-vs-ohne",
@@ -957,7 +962,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 3790
+          "priceCents": 3990
         },
         {
           "id": "pz88-45-45-gs-ohne",
@@ -967,7 +972,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4190
+          "priceCents": 4390
         },
         {
           "id": "pz88-45-45-vs-ngf",
@@ -977,7 +982,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 3990
+          "priceCents": 4190
         },
         {
           "id": "pz88-45-45-gs-ngf",
@@ -987,7 +992,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4390
+          "priceCents": 4590
         },
         {
           "id": "pz88-45-50-vs-ohne",
@@ -997,7 +1002,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4140
+          "priceCents": 4390
         },
         {
           "id": "pz88-45-50-gs-ohne",
@@ -1007,7 +1012,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4540
+          "priceCents": 4790
         },
         {
           "id": "pz88-45-50-vs-ngf",
@@ -1017,7 +1022,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4340
+          "priceCents": 4590
         },
         {
           "id": "pz88-45-50-gs-ngf",
@@ -1027,7 +1032,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4740
+          "priceCents": 4990
         },
         {
           "id": "pz88-45-55-vs-ohne",
@@ -1037,7 +1042,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4490
+          "priceCents": 4690
         },
         {
           "id": "pz88-45-55-gs-ohne",
@@ -1047,7 +1052,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4890
+          "priceCents": 5090
         },
         {
           "id": "pz88-45-55-vs-ngf",
@@ -1057,7 +1062,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4690
+          "priceCents": 4890
         },
         {
           "id": "pz88-45-55-gs-ngf",
@@ -1067,7 +1072,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 5090
+          "priceCents": 5290
         },
         {
           "id": "pz88-45-60-vs-ohne",
@@ -1077,7 +1082,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4840
+          "priceCents": 5090
         },
         {
           "id": "pz88-45-60-gs-ohne",
@@ -1087,7 +1092,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 5240
+          "priceCents": 5490
         },
         {
           "id": "pz88-45-60-vs-ngf",
@@ -1097,7 +1102,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 5040
+          "priceCents": 5290
         },
         {
           "id": "pz88-45-60-gs-ngf",
@@ -1107,7 +1112,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 5440
+          "priceCents": 5690
         },
         {
           "id": "pz88-50-50-vs-ohne",
@@ -1117,7 +1122,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4490
+          "priceCents": 4690
         },
         {
           "id": "pz88-50-50-gs-ohne",
@@ -1127,7 +1132,7 @@
             "Ohne Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8800",
-          "priceCents": 4890
+          "priceCents": 5090
         },
         {
           "id": "pz88-50-50-vs-ngf",
@@ -1137,7 +1142,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 4690
+          "priceCents": 4890
         },
         {
           "id": "pz88-50-50-gs-ngf",
@@ -1147,7 +1152,7 @@
             "Mit beidseitiger Gefahrenfunktion"
           ],
           "artikelnummer": "BKS 8812",
-          "priceCents": 5090
+          "priceCents": 5290
         }
       ]
     },

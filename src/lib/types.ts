@@ -618,6 +618,22 @@ export interface StandardArticle {
   merkmale?: ArtikelMerkmal[];
   /** Varianten mit eigenem Preis (B28-SHOP-01); ohne Einträge verhält sich der Artikel wie bisher. */
   varianten?: ArtikelVariante[];
+  /**
+   * Zusatzschlüssel je Stück (A-129), nur wenn gepflegt: `inklusive` Schlüssel sind im Preis, jeder weitere kostet
+   * `priceCents` brutto, höchstens `max` je Stück. Der Aufpreis geht in den Stückpreis ein; der Server prüft Anzahl
+   * und Preis aus diesen Daten.
+   */
+  zusatzschluessel?: Zusatzschluessel;
+}
+
+/** Zusatzschlüssel eines Standardartikels (A-129). */
+export interface Zusatzschluessel {
+  /** Schlüssel, die im Preis je Stück enthalten sind. */
+  inklusive: number;
+  /** Bruttopreis je Zusatzschlüssel in Cent. */
+  priceCents: number;
+  /** Höchstzahl der Zusatzschlüssel je Stück. */
+  max: number;
 }
 
 /** Ein Merkmal der Varianten eines Artikels mit seinen Werten in der gepflegten Reihenfolge (B28-SHOP-01). */
@@ -922,6 +938,11 @@ export type CartItem =
       qty: number;
       unitPriceCents: number;
       note?: string;
+      /**
+       * Zusatzschlüssel je Stück (A-129), nur bei Artikeln mit Zusatzschlüsseln; der Aufpreis steckt in
+       * `unitPriceCents`. Der Server prüft Anzahl und Preis gegen den Artikel.
+       */
+      zusatzschluessel?: number;
       /**
        * Produktfoto für Schublade und Warenkorb (Shop-Umbau A-110, E1-08), beim Hinzufügen gemerkt. Nur
        * Anzeige: Die Bestellung kennt das Feld nicht, der Server verwirft es (zod entfernt unbekannte Felder).

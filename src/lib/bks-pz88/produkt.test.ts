@@ -35,8 +35,8 @@ describe('Auswahl', () => {
   });
 
   it('findet zu jeder vollständigen Wahl genau den Preis der Liste', () => {
-    expect(varianteZurWahl(artikel, { groesse: g('31/31'), schliessart: VS, gefahr: OHNE })?.priceCents).toBe(1690);
-    expect(varianteZurWahl(artikel, { groesse: g('31/31'), schliessart: GS, gefahr: NGF })?.priceCents).toBe(2290);
+    expect(varianteZurWahl(artikel, { groesse: g('31/31'), schliessart: VS, gefahr: OHNE })?.priceCents).toBe(2090);
+    expect(varianteZurWahl(artikel, { groesse: g('31/31'), schliessart: GS, gefahr: NGF })?.priceCents).toBe(2690);
     expect(varianteZurWahl(artikel, { groesse: g('31/31'), schliessart: GS, gefahr: NGF })?.artikelnummer).toBe('BKS 8812');
   });
 

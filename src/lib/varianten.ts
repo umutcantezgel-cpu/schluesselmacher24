@@ -1,6 +1,7 @@
 // Relativ, weil auch die Sammlung „Artikel“ (Payload-Werkzeug) diese Datei lädt.
 import { VERFUEGBARKEITEN, verfuegbarkeitVon } from './data/shop';
-import type { ArtikelMerkmal, ArtikelVariante, StandardArticle, Verfuegbarkeit } from './types';
+import { formatCents } from './format';
+import type { ArtikelMerkmal, ArtikelVariante, StandardArticle, Verfuegbarkeit, Zusatzschluessel } from './types';
 
 /* ==========================================================================
    Varianten von Standardartikeln (Paket B28-SHOP-01): reine Funktionen für
@@ -14,6 +15,9 @@ export const MERKMALE_MAX = 3;
 
 /** Höchstzahl der Variantenzeilen je Artikel (Backend und Prüfung). */
 export const VARIANTEN_MAX = 200;
+
+/** Obergrenze der Zusatzschlüssel je Stück, die ein Artikel erlauben darf (A-129); auch die Grenze der Kasse. */
+export const ZUSATZSCHLUESSEL_GRENZE = 50;
 
 type VariantenDaten = Pick<StandardArticle, 'merkmale' | 'varianten'>;
 
@@ -272,17 +276,64 @@ export function variantenProbleme(
 /* ---------- Warenkorb und Kasse ------------------------------------------ */
 
 type Preisdaten = Pick<StandardArticle, 'priceCents' | 'bulkPrices' | 'maxQty'>;
-type KassenArtikel = Pick<StandardArticle, 'name' | 'priceCents' | 'bulkPrices' | 'maxQty'> & Partial<VariantenDaten>;
+type KassenArtikel = Pick<StandardArticle, 'name' | 'priceCents' | 'bulkPrices' | 'maxQty'> &
+  Partial<VariantenDaten> &
+  Partial<Pick<StandardArticle, 'zusatzschluessel'>>;
 
 /**
- * Preisdaten einer Warenkorbposition: mit Varianten die der gewählten Variante, ohne Varianten die des Artikels.
- * `null`, wenn Wahl und Artikel nicht zusammenpassen (Variante fehlt, gibt es nicht mehr oder der Artikel hat
- * keine Varianten mehr). Warenkorb und Kasse rechnen damit wie der Server.
+ * Aufpreis je Stück für `anzahl` Zusatzschlüssel (A-129). `null`, wenn die Anzahl nicht zum Artikel passt: keine
+ * ganze Zahl, negativ, über der Höchstzahl oder Zusatzschlüssel bei einem Artikel ohne diese Wahl.
  */
-export function standardPreisdaten(artikel: KassenArtikel, variantId: string | undefined): Preisdaten | null {
-  if (!hatVarianten(artikel)) return variantId ? null : { priceCents: artikel.priceCents, bulkPrices: artikel.bulkPrices, maxQty: artikel.maxQty };
-  const variante = varianteNachId(artikel, variantId);
-  return variante ? variantePreisdaten(artikel, variante) : null;
+export function zusatzschluesselAufpreis(
+  artikel: Partial<Pick<StandardArticle, 'zusatzschluessel'>>,
+  anzahl: number | undefined,
+): number | null {
+  const n = anzahl ?? 0;
+  if (!Number.isInteger(n) || n < 0) return null;
+  if (n === 0) return 0;
+  const zusatz = artikel.zusatzschluessel;
+  if (!zusatz || n > zusatz.max) return null;
+  return n * zusatz.priceCents;
+}
+
+/** „1 Zusatzschlüssel“, „2 Zusatzschlüssel“: für Bezeichnung, Warenkorb und Ansagen. */
+export function zusatzschluesselText(anzahl: number): string {
+  return `${anzahl} Zusatzschlüssel`;
+}
+
+/** Angabe für die festgeschriebene Position, etwa „Zusatzschlüssel: 2 je Stück à 7,90 € (zusammen 5 Schlüssel je Stück)“. */
+export function zusatzschluesselDetails(zusatz: Zusatzschluessel, anzahl: number): string {
+  return `Zusatzschlüssel: ${anzahl} je Stück à ${formatCents(zusatz.priceCents)} (zusammen ${zusatz.inklusive + anzahl} Schlüssel je Stück)`;
+}
+
+/**
+ * Preisdaten einer Warenkorbposition: mit Varianten die der gewählten Variante, ohne Varianten die des Artikels;
+ * Zusatzschlüssel (A-129) erhöhen den Stückpreis und jede Staffel um ihren Aufpreis. `null`, wenn Wahl und Artikel
+ * nicht zusammenpassen (Variante fehlt, gibt es nicht mehr, der Artikel hat keine Varianten mehr oder die Zahl der
+ * Zusatzschlüssel ist nicht erlaubt). Warenkorb und Kasse rechnen damit wie der Server.
+ */
+export function standardPreisdaten(
+  artikel: KassenArtikel,
+  variantId: string | undefined,
+  zusatzschluessel?: number,
+): Preisdaten | null {
+  const aufpreis = zusatzschluesselAufpreis(artikel, zusatzschluessel);
+  if (aufpreis === null) return null;
+  let daten: Preisdaten | null;
+  if (!hatVarianten(artikel)) {
+    daten = variantId ? null : { priceCents: artikel.priceCents, bulkPrices: artikel.bulkPrices, maxQty: artikel.maxQty };
+  } else {
+    const variante = varianteNachId(artikel, variantId);
+    daten = variante ? variantePreisdaten(artikel, variante) : null;
+  }
+  if (!daten || aufpreis === 0) return daten;
+  return {
+    priceCents: daten.priceCents + aufpreis,
+    ...(daten.bulkPrices?.length
+      ? { bulkPrices: daten.bulkPrices.map((staffel) => ({ ...staffel, priceCents: staffel.priceCents + aufpreis })) }
+      : {}),
+    maxQty: daten.maxQty,
+  };
 }
 
 export type StandardPruefung =
@@ -294,8 +345,30 @@ export type StandardPruefung =
  * gewählte Variante vorhanden, lieferbar und mit Preis sein; Bezeichnung, Angaben und Preis kommen dann aus ihr.
  * Ohne Varianten darf keine Variante gewählt sein. Verfügbarkeit des Artikels und Höchstmenge prüft die Kasse.
  */
-export function standardPositionPruefen(artikel: KassenArtikel, variantId: string | undefined): StandardPruefung {
-  const preisdaten = standardPreisdaten(artikel, variantId);
+export function standardPositionPruefen(
+  artikel: KassenArtikel,
+  variantId: string | undefined,
+  zusatzschluessel?: number,
+): StandardPruefung {
+  const anzahl = zusatzschluessel ?? 0;
+  if (zusatzschluesselAufpreis(artikel, anzahl) === null) {
+    return {
+      ok: false,
+      fehler: artikel.zusatzschluessel
+        ? `Bei „${artikel.name}“ sind höchstens ${artikel.zusatzschluessel.max} Zusatzschlüssel je Stück möglich. Bitte entfernen Sie die Position und wählen Sie neu.`
+        : `Zu „${artikel.name}“ gibt es keine Zusatzschlüssel. Bitte entfernen Sie die Position und legen Sie den Artikel neu in den Warenkorb.`,
+    };
+  }
+  const ergebnis = positionOhneZusatz(artikel, variantId, standardPreisdaten(artikel, variantId, anzahl));
+  if (!ergebnis.ok || anzahl === 0 || !artikel.zusatzschluessel) return ergebnis;
+  return {
+    ...ergebnis,
+    bezeichnung: `${ergebnis.bezeichnung} + ${zusatzschluesselText(anzahl)} je Stück`,
+    details: [ergebnis.details, zusatzschluesselDetails(artikel.zusatzschluessel, anzahl)].filter(Boolean).join(' · '),
+  };
+}
+
+function positionOhneZusatz(artikel: KassenArtikel, variantId: string | undefined, preisdaten: Preisdaten | null): StandardPruefung {
   if (!hatVarianten(artikel)) {
     if (!preisdaten) {
       return { ok: false, fehler: `Die gewählte Ausführung von „${artikel.name}“ gibt es nicht mehr. Bitte entfernen Sie die Position und legen Sie den Artikel neu in den Warenkorb.` };

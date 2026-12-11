@@ -6,8 +6,9 @@ import { artikelVerfuegbarkeit } from './varianten';
 
 /*
  * Festartikel (A-124): Daten aus content/festartikel.json, geprüft beim Laden.
- * BKS PZ88 nach Shopvorgabe und Preisliste vom 10.12.2026: 29 Größen, VS/GS, ohne/mit beidseitiger
- * Gefahrenfunktion; bei 27-mm-Maßen nur „Ohne Gefahrenfunktion“ → 104 Varianten.
+ * BKS PZ88 nach der Shopvorgabe vom 10.12.2026 (Aufbau) und der Preisliste vom 11.12.2026 (Preise,
+ * Zusatzschlüssel, Lieferzeit; A-129): 29 Größen, VS/GS, ohne/mit beidseitiger Gefahrenfunktion; bei 27-mm-Maßen
+ * nur „Ohne Gefahrenfunktion“ → 104 Varianten.
  */
 
 const pz88 = () => FESTARTIKEL.find((a) => a.id === BKS_PZ88_ARTIKEL_ID)!;
@@ -54,13 +55,39 @@ describe('BKS PZ88 als Festartikel', () => {
     }
   });
 
-  it('übernimmt Stichproben der Preisliste genau (Cent)', () => {
+  it('übernimmt Stichproben der Preisliste vom 11.12.2026 genau (Cent)', () => {
     const preis = (id: string) => pz88().varianten!.find((v) => v.id === id)?.priceCents;
     expect(preis('pz88-27-27-vs-ohne')).toBe(1690);
     expect(preis('pz88-27-27-gs-ohne')).toBe(2090);
-    expect(preis('pz88-31-31-gs-ngf')).toBe(2290);
-    expect(preis('pz88-35-35-gs-ohne')).toBe(2890);
+    expect(preis('pz88-27-50-gs-ohne')).toBe(3090);
+    expect(preis('pz88-31-31-gs-ngf')).toBe(2690);
+    expect(preis('pz88-31-40-vs-ohne')).toBe(2590);
+    expect(preis('pz88-35-35-gs-ohne')).toBe(2990);
+    expect(preis('pz88-45-60-gs-ngf')).toBe(5690);
+    expect(preis('pz88-50-50-vs-ngf')).toBe(4890);
     expect(preis('pz88-27-27-vs-ngf')).toBeUndefined();
+  });
+
+  it('folgt dem Aufbau der Liste: GS 4,00 € über VS, mit Gefahrenfunktion 2,00 € über ohne', () => {
+    const v = pz88().varianten!;
+    const preis = (g: string, s: string, f: string) => v.find((x) => x.werte[0] === g && x.werte[1] === s && x.werte[2] === f)?.priceCents;
+    for (const g of pz88().merkmale![0].werte) {
+      const vs = preis(g, 'Verschiedenschließend', 'Ohne Gefahrenfunktion')!;
+      expect(preis(g, 'Gleichschließend', 'Ohne Gefahrenfunktion')).toBe(vs + 400);
+      if (!g.startsWith('27/')) {
+        expect(preis(g, 'Verschiedenschließend', 'Mit beidseitiger Gefahrenfunktion')).toBe(vs + 200);
+        expect(preis(g, 'Gleichschließend', 'Mit beidseitiger Gefahrenfunktion')).toBe(vs + 600);
+      }
+    }
+    expect(Math.min(...v.map((x) => x.priceCents))).toBe(1690);
+    expect(Math.max(...v.map((x) => x.priceCents))).toBe(5690);
+    expect(pz88().priceCents).toBe(1690);
+  });
+
+  it('führt Zusatzschlüssel (3 inklusive, je 7,90 €) und die Lieferzeit der Liste', () => {
+    expect(pz88().zusatzschluessel).toEqual({ inklusive: 3, priceCents: 790, max: 10 });
+    expect(pz88().scope).toContain('3 passende Schlüssel je Zylinder');
+    expect(pz88().deliveryTime).toBe('2 bis 5 Werktage');
   });
 
   it('ist bestellbar, Versandklasse Zylinder, Hersteller mit Produktsicherheitsangaben', () => {

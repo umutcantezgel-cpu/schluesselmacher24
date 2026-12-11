@@ -27,7 +27,7 @@ import {
   type Pz88Wahl,
 } from '@/lib/bks-pz88/produkt';
 import { formatCents, formatNumber } from '@/lib/format';
-import { varianteBezeichnung } from '@/lib/varianten';
+import { varianteBezeichnung, zusatzschluesselAufpreis, zusatzschluesselText } from '@/lib/varianten';
 
 /*
  * Kaufbereich der BKS-PZ88-Produktseite (Shopvorgabe vom 10.12.2026, A-124): drei Auswahlfelder in der Reihenfolge
@@ -36,12 +36,17 @@ import { varianteBezeichnung } from '@/lib/varianten';
  * „Verschiedenschließend“ und „Ohne“ (keine teurere Vorauswahl). Bei 27er-Maßen gibt es nur „Ohne Gefahrenfunktion“.
  * Die Wahl steht in der Adresse, damit Neuladen und geteilte Links sie behalten. Warenkorb und Kasse sind dieselben
  * wie bei jedem Artikel; der Server prüft Variante und Preis beim Absenden aus den Daten.
+ *
+ * Preisliste vom 11.12.2026 (A-129): Feld 4 wählt Zusatzschlüssel je Zylinder bei beiden Schließarten; ihr Aufpreis
+ * geht in den Stückpreis ein, jede Anzahl ist eine eigene Warenkorbposition.
  */
 
 export interface Pz88KaufProps {
   artikel: Pz88Artikel;
   /** Ziel nach dem Hinzufügen („Weiter einkaufen“). */
   weiterePfad?: string;
+  /** Lieferzeit im Wortlaut der Preisliste, nur wenn gepflegt. */
+  lieferzeit?: string;
 }
 
 /** Kurze Hilfetexte direkt am Feld (Vorgabe Punkt 3), Wortlaut aus der Shopvorgabe. */
@@ -57,12 +62,20 @@ const HILFE_GEFAHR: Record<string, string> = {
     'Die Tür kann auch dann von außen aufgeschlossen werden, wenn innen ein Schlüssel steckt.',
 };
 
+/** Hilfe zu Feld 4 je Schließart (Preisliste vom 11.12.2026). */
+function hilfeZusatz(schliessart: string, inklusive: number, preis: number): string {
+  const grund = `${formatNumber(inklusive)} Schlüssel je Zylinder sind im Preis enthalten, jeder Zusatzschlüssel kostet ${formatCents(preis)}.`;
+  return schliessart === 'Gleichschließend'
+    ? `${grund} Alle Schlüssel schließen jeden gleichschließend bestellten Zylinder dieser Bestellung, auch in verschiedenen Größen.`
+    : `${grund} Die Schlüsselanzahl gilt für jeden Zylinder dieser Position separat; für andere Anzahlen legen Sie den Zylinder einfach noch einmal mit anderer Wahl in den Warenkorb.`;
+}
+
 /** Die Adresse ändert sich nur durch diese Seite selbst; ein Abonnement braucht es nicht. */
 function keinAbo(): () => void {
   return () => {};
 }
 
-export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
+export function Pz88Kauf({ artikel, weiterePfad = '/shop', lieferzeit }: Pz88KaufProps) {
   // Die Adresse gilt beim Laden: vor dem Hydrieren (und im Quelltext) die Startwahl, danach die Wahl aus der Adresse.
   // Nach der ersten Änderung zählt nur noch der eigene Zustand; er schreibt die Adresse mit.
   const adresseBeimLaden = useSyncExternalStore(keinAbo, () => window.location.search, () => '');
@@ -73,6 +86,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
   const [geaendert, setGeaendert] = useState<Pz88Wahl | null>(null);
   const wahl = geaendert ?? ausAdresse;
   const [wunsch, setWunsch] = useState(1);
+  const [zusatz, setZusatz] = useState(0);
   const [hinweis, setHinweis] = useState<string | null>(null);
   const [fehlt, setFehlt] = useState(false);
   const [hinzugefuegt, setHinzugefuegt] = useState<{ menge: number; bezeichnung: string } | null>(null);
@@ -104,7 +118,12 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
   const frei = Math.max(0, (variante?.maxQty ?? artikel.maxQty) - vorhanden);
   const menge = Math.min(Math.max(1, wunsch), Math.max(1, frei));
   const ab = abPreisFuerWahl(artikel, wahl);
-  const bezeichnung = variante ? varianteBezeichnung(artikel.name, variante) : artikel.name;
+  const zusatzDaten = artikel.zusatzschluessel;
+  const aufpreis = zusatzschluesselAufpreis(artikel, zusatz) ?? 0;
+  const stueckpreis = variante ? variante.priceCents + aufpreis : null;
+  const bezeichnung = variante
+    ? `${varianteBezeichnung(artikel.name, variante)}${zusatz > 0 ? ` + ${zusatzschluesselText(zusatz)} je Stück` : ''}`
+    : artikel.name;
   const moeglicheGefahr = gefahrFuer(artikel, wahl.groesse, wahl.schliessart);
   const bestellbar = Boolean(variante) && frei > 0;
 
@@ -121,7 +140,8 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
         variantId: variante.id,
         bezeichnung,
         shippingClass: artikel.shippingClass,
-        preisdaten: { priceCents: variante.priceCents },
+        preisdaten: { priceCents: stueckpreis ?? variante.priceCents },
+        ...(zusatz > 0 ? { zusatzschluessel: zusatz } : {}),
       },
       menge,
       vorhanden,
@@ -136,7 +156,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
       ? `Die Höchstmenge von ${formatNumber(artikel.maxQty)} Stück dieser Ausführung liegt bereits im Warenkorb.`
       : null;
 
-  const preisText = variante ? formatCents(variante.priceCents) : ab !== null ? `ab ${formatCents(ab)}` : 'Preis folgt';
+  const preisText = stueckpreis !== null ? formatCents(stueckpreis) : ab !== null ? `ab ${formatCents(ab)}` : 'Preis folgt';
 
   const vorKnopf = (
     <div className="flex flex-col gap-5">
@@ -205,6 +225,30 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
         )}
       </Field>
 
+      {zusatzDaten && (
+        <Field label="4. Zusatzschlüssel" hint={hilfeZusatz(wahl.schliessart, zusatzDaten.inklusive, zusatzDaten.priceCents)}>
+          {({ id, describedBy }) => (
+            <Select
+              id={id}
+              aria-describedby={describedBy}
+              value={String(zusatz)}
+              onChange={(e) => {
+                setZusatz(Math.min(zusatzDaten.max, Math.max(0, Number.parseInt(e.target.value, 10) || 0)));
+                setHinzugefuegt(null);
+              }}
+            >
+              {Array.from({ length: zusatzDaten.max + 1 }, (_, n) => (
+                <option key={n} value={n}>
+                  {n === 0
+                    ? `Keine (${formatNumber(zusatzDaten.inklusive)} Schlüssel inklusive)`
+                    : `${zusatzschluesselText(n)} (+${formatCents(n * zusatzDaten.priceCents)}) · ${formatNumber(zusatzDaten.inklusive + n)} Schlüssel je Zylinder`}
+                </option>
+              ))}
+            </Select>
+          )}
+        </Field>
+      )}
+
       <div aria-live="polite" className="empty:hidden">
         {hinweis && (
           <Alert tone="info" title="Auswahl angepasst">
@@ -214,8 +258,8 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {variante
-          ? `Gewählt: ${bezeichnung}. ${formatCents(variante.priceCents)} je Stück.`
+        {variante && stueckpreis !== null
+          ? `Gewählt: ${bezeichnung}. ${formatCents(stueckpreis)} je Stück.`
           : ab !== null
             ? `Noch keine Größe gewählt. Ab ${formatCents(ab)} je Stück.`
             : ''}
@@ -236,17 +280,31 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
 
   const nachKnopf = (
     <>
-      {variante && (
+      {variante && stueckpreis !== null && (
         <div className="border-t border-border pt-4">
           <dl className="space-y-2 text-small">
+            {zusatz > 0 && zusatzDaten && (
+              <>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-foreground-muted">Zylinder mit {formatNumber(zusatzDaten.inklusive)} Schlüsseln</dt>
+                  <dd className="tabular-nums text-foreground">{formatCents(variante.priceCents)}</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-foreground-muted">
+                    {zusatzschluesselText(zusatz)} à {formatCents(zusatzDaten.priceCents)}
+                  </dt>
+                  <dd className="tabular-nums text-foreground">{formatCents(aufpreis)}</dd>
+                </div>
+              </>
+            )}
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-foreground-muted">Preis je Stück</dt>
-              <dd className="font-semibold tabular-nums text-foreground">{formatCents(variante.priceCents)}</dd>
+              <dd className="font-semibold tabular-nums text-foreground">{formatCents(stueckpreis)}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 border-t border-border pt-2">
               <dt className="font-bold text-foreground">Zwischensumme</dt>
-              <dd key={variante.priceCents * menge} className="animate-schleier-ein text-[1.25rem] font-bold leading-7 tabular-nums text-foreground">
-                {formatCents(variante.priceCents * menge)}
+              <dd key={stueckpreis * menge} className="animate-schleier-ein text-[1.25rem] font-bold leading-7 tabular-nums text-foreground">
+                {formatCents(stueckpreis * menge)}
               </dd>
             </div>
           </dl>
@@ -270,6 +328,7 @@ export function Pz88Kauf({ artikel, weiterePfad = '/shop' }: Pz88KaufProps) {
         preis={preisText}
         preisZusatz={variante ? 'je Stück' : undefined}
         preisHinweis={<PreisHinweis className="text-small leading-normal" />}
+        lieferzeit={lieferzeit}
         menge={{
           wert: menge,
           min: 1,

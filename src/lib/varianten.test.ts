@@ -12,6 +12,7 @@ import {
   kombinationVorhanden,
   standardPositionPruefen,
   standardPreisdaten,
+  zusatzschluesselAufpreis,
   startVariante,
   varianteBezeichnung,
   varianteDetails,
@@ -162,6 +163,46 @@ describe('Varianten: Warenkorb und Kasse', () => {
   it('eine lieferbare Variante ohne Preis ist nicht bestellbar', () => {
     const ohnePreis = { ...ARTIKEL, varianten: [v('n', ['DIN links', 'Schwarz'], 0)] };
     expect(standardPositionPruefen(ohnePreis, 'n').ok).toBe(false);
+  });
+});
+
+describe('Zusatzschlüssel (A-129)', () => {
+  const MIT = { ...ARTIKEL, zusatzschluessel: { inklusive: 3, priceCents: 790, max: 10 } };
+
+  it('rechnet den Aufpreis je Stück und lehnt unpassende Anzahlen ab', () => {
+    expect(zusatzschluesselAufpreis(MIT, undefined)).toBe(0);
+    expect(zusatzschluesselAufpreis(MIT, 0)).toBe(0);
+    expect(zusatzschluesselAufpreis(MIT, 2)).toBe(1580);
+    expect(zusatzschluesselAufpreis(MIT, 10)).toBe(7900);
+    expect(zusatzschluesselAufpreis(MIT, 11)).toBeNull();
+    expect(zusatzschluesselAufpreis(MIT, -1)).toBeNull();
+    expect(zusatzschluesselAufpreis(MIT, 1.5)).toBeNull();
+    expect(zusatzschluesselAufpreis(ARTIKEL, 1)).toBeNull();
+    expect(zusatzschluesselAufpreis(ARTIKEL, 0)).toBe(0);
+  });
+
+  it('erhöht Stückpreis und jede Staffel um den Aufpreis; ohne Zusatzschlüssel bleibt alles gleich', () => {
+    expect(standardPreisdaten(MIT, 'v1', 2)).toEqual({ priceCents: 4990 + 1580, maxQty: 5 });
+    expect(standardPreisdaten(MIT, 'v1')).toEqual(standardPreisdaten(ARTIKEL, 'v1'));
+    const staffel = { ...OHNE, bulkPrices: [{ minQty: 5, priceCents: 3500 }], zusatzschluessel: MIT.zusatzschluessel };
+    expect(standardPreisdaten(staffel, undefined, 1)).toMatchObject({ priceCents: 3990 + 790, bulkPrices: [{ minQty: 5, priceCents: 3500 + 790 }] });
+    expect(standardPreisdaten(MIT, 'v1', 11)).toBeNull();
+    expect(standardPreisdaten(ARTIKEL, 'v1', 1)).toBeNull();
+  });
+
+  it('nennt die Zusatzschlüssel in Bezeichnung und Angaben der Position', () => {
+    expect(standardPositionPruefen(MIT, 'v1', 2)).toMatchObject({
+      ok: true,
+      bezeichnung: 'Testgarnitur (DIN links, Edelstahl matt) + 2 Zusatzschlüssel je Stück',
+      details:
+        'Ausführung: DIN links · Oberfläche: Edelstahl matt · Artikelnummer TG-1 · Zusatzschlüssel: 2 je Stück à 7,90\u00a0€ (zusammen 5 Schlüssel je Stück)',
+      preisdaten: { priceCents: 6570 },
+    });
+    expect(standardPositionPruefen(MIT, 'v1', 0)).toMatchObject({ ok: true, bezeichnung: 'Testgarnitur (DIN links, Edelstahl matt)' });
+    const zuviel = standardPositionPruefen(MIT, 'v1', 11);
+    expect(!zuviel.ok && zuviel.fehler).toContain('höchstens 10 Zusatzschlüssel');
+    const keine = standardPositionPruefen(ARTIKEL, 'v1', 1);
+    expect(!keine.ok && keine.fehler).toContain('keine Zusatzschlüssel');
   });
 });
 

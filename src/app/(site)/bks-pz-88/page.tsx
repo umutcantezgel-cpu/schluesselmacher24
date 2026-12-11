@@ -25,7 +25,7 @@ import {
   schliessarten,
 } from '@/lib/bks-pz88/produkt';
 import { getBildstellen, getCollection, getPageContent, getSettings } from '@/lib/data';
-import { formatCents } from '@/lib/format';
+import { formatCents, formatNumber } from '@/lib/format';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 
@@ -121,6 +121,12 @@ export default async function BksPz88Seite() {
     ? versand.map((v) => `${v.label}: ${v.priceCents > 0 ? formatCents(v.priceCents) : 'kostenlos'}`).join(' · ')
     : null;
 
+  // Zusatzschlüssel und Lieferzeit nach der Preisliste vom 11.12.2026 (A-129), nur wenn gepflegt.
+  const zusatz = artikel.zusatzschluessel;
+  const zusatzSatz = zusatz
+    ? `${formatNumber(zusatz.inklusive)} Schlüssel je Zylinder inklusive, jeder Zusatzschlüssel ${formatCents(zusatz.priceCents)}`
+    : null;
+
   const fragen = [
     { question: 'Was bedeutet verschiedenschließend?', answer: TEXT.verschieden },
     {
@@ -130,10 +136,24 @@ export default async function BksPz88Seite() {
     { question: 'Wozu dient die Not- und Gefahrenfunktion?', answer: `${TEXT.mit} Ohne Gefahrenfunktion gilt: ${TEXT.ohne}` },
     { question: 'Warum gibt es 27-mm-Größen nur ohne Gefahrenfunktion?', answer: TEXT.mass27 },
     { question: 'Wie messe ich die richtige Größe?', answer: `${TEXT.messen} ${TEXT.beispiel}` },
-    { question: 'Was ist im Lieferumfang enthalten?', answer: `${artikel.scope}.` },
+    {
+      question: 'Was ist im Lieferumfang enthalten?',
+      answer: `${artikel.scope}.${zusatzSatz ? ` ${zusatzSatz}.` : ''}`,
+    },
+    ...(zusatz
+      ? [
+          {
+            question: 'Wie viele Schlüssel bekomme ich, und kann ich mehr bestellen?',
+            answer: `Zu jedem Zylinder gehören ${formatNumber(zusatz.inklusive)} Schlüssel. Weitere Schlüssel wählen Sie direkt bei der Bestellung unter „4. Zusatzschlüssel“, bis zu ${formatNumber(zusatz.max)} je Zylinder zu je ${formatCents(zusatz.priceCents)}. Bei verschiedenschließenden Zylindern gilt die Anzahl für jeden Zylinder separat. Bei gleichschließenden Zylindern schließen alle Schlüssel jeden gleichschließend bestellten Zylinder der Bestellung.`,
+          },
+        ]
+      : []),
+    ...(artikel.deliveryTime.trim()
+      ? [{ question: 'Wie lange dauert die Lieferung?', answer: `Die Lieferzeit beträgt ${artikel.deliveryTime.trim()}.` }]
+      : []),
     {
       question: 'Bekomme ich eine Sicherungskarte, und kann ich Schlüssel nachbestellen?',
-      answer: `${PZ88_NACHBESTELLUNG} Zusätzliche Schlüssel fragen Sie bitte bei uns an.`,
+      answer: `${PZ88_NACHBESTELLUNG}${zusatz ? ' Zusatzschlüssel zur neuen Bestellung wählen Sie direkt im Kaufbereich.' : ' Zusätzliche Schlüssel fragen Sie bitte bei uns an.'}`,
     },
     ...(versandSatz
       ? [{ question: 'Was kostet der Versand?', answer: `${versandSatz}. Die Versandart wählen Sie im Warenkorb.` }]
@@ -175,6 +195,8 @@ export default async function BksPz88Seite() {
             <dl className="mt-6 border-t border-border text-small">
               {[
                 { label: 'Lieferumfang', value: artikel.scope },
+                ...(zusatzSatz ? [{ label: 'Zusatzschlüssel', value: zusatzSatz }] : []),
+                ...(artikel.deliveryTime.trim() ? [{ label: 'Lieferzeit', value: artikel.deliveryTime }] : []),
                 ...artikel.properties.map((p) => ({ label: p.name, value: p.value })),
               ].map((zeile) => (
                 <div key={zeile.label} className="grid gap-1 border-b border-border py-3 sm:grid-cols-3 sm:gap-4">
@@ -200,7 +222,9 @@ export default async function BksPz88Seite() {
                   varianten: artikel.varianten,
                   maxQty: artikel.maxQty,
                   shippingClass: artikel.shippingClass,
+                  zusatzschluessel: artikel.zusatzschluessel,
                 }}
+                lieferzeit={artikel.deliveryTime.trim() || undefined}
               />
             </div>
             {/* Berechtigung bei Nachbestellungen (R13), wie in den bisherigen PZ-88-Wegen. */}
@@ -384,7 +408,7 @@ export default async function BksPz88Seite() {
           </ButtonLink>
         </div>
         <p className="mt-6 max-w-[797px] text-small leading-relaxed text-foreground-muted">
-          Zusätzliche Schlüssel oder eine Größe, die hier fehlt?{' '}
+          {zusatz ? 'Eine Größe, die hier fehlt?' : 'Zusätzliche Schlüssel oder eine Größe, die hier fehlt?'}{' '}
           <Link href={artikelAnfragePfad(artikel.name)} prefetch={false} className="font-semibold text-accent hover:underline">
             Fragen Sie uns an
           </Link>

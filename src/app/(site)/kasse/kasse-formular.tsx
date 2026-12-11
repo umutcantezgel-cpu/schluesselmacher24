@@ -15,7 +15,7 @@ import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import type { BksPz88Daten } from '@/lib/bks-pz88/typen';
 import { aufstellungZeilen, preisAufstellung } from '@/lib/zylindersystem/kern';
 import { LIEFERLAND, istSonderanfertigung } from '@/lib/kasse';
-import { standardPreisdaten, varianteBezeichnung, varianteNachId } from '@/lib/varianten';
+import { standardPreisdaten, varianteBezeichnung, varianteNachId, zusatzschluesselText } from '@/lib/varianten';
 import { aktionMelden } from '@/lib/statistik';
 import type {
   Cart,
@@ -178,7 +178,7 @@ export function KasseFormular({
         if (item.kind === 'standard') {
           const article = standardArticles.find((eintrag) => eintrag.id === item.productId) ?? null;
           // Mit Varianten rechnen Preis und Höchstmenge der gewählten Variante (B28-SHOP-01).
-          const daten = article ? standardPreisdaten(article, item.variantId) : null;
+          const daten = article ? standardPreisdaten(article, item.variantId, item.zusatzschluessel) : null;
           const qty = Math.min(Math.max(1, item.qty), Math.max(1, daten?.maxQty ?? item.qty));
           return {
             ...item,
@@ -222,8 +222,11 @@ export function KasseFormular({
       } else if (item.kind === 'standard') {
         const article = standardArticles.find((eintrag) => eintrag.id === item.productId);
         const variante = article ? varianteNachId(article, item.variantId) : undefined;
+        const name = article ? (variante ? varianteBezeichnung(article.name, variante) : article.name) : item.label;
+        // Zusatzschlüssel nennt die Übersicht mit, sonst sähen zwei Positionen derselben Variante gleich aus (A-129).
+        const zusatz = item.zusatzschluessel ? ` + ${zusatzschluesselText(item.zusatzschluessel)} je Stück` : '';
         artikel.push({
-          label: article ? (variante ? varianteBezeichnung(article.name, variante) : article.name) : item.label,
+          label: `${name}${zusatz}`,
           value: `${item.qty} Stück · ${formatCents(item.unitPriceCents * item.qty)}`,
         });
       } else if (item.kind === 'bks-pz88' || item.kind === 'abus-magtec') {

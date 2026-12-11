@@ -22,7 +22,14 @@ import { SYSTEM_BILD } from '@/lib/shop/kategorie-bild';
 import { aufstellungZeilen, bestellungProblem, preisAufstellung, preiseBestaetigt, preisSperre, type SystemAufstellung } from '@/lib/zylindersystem/kern';
 import type { SystemProfil, ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
-import { standardPositionPruefen, standardPreisdaten, varianteBezeichnung, varianteMerkmalText, varianteNachId } from '@/lib/varianten';
+import {
+  standardPositionPruefen,
+  standardPreisdaten,
+  varianteBezeichnung,
+  varianteMerkmalText,
+  varianteNachId,
+  zusatzschluesselText,
+} from '@/lib/varianten';
 import type {
   Cart,
   CartItem,
@@ -196,7 +203,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
         if (item.kind === 'standard') {
           const article = standardArticles.find((eintrag) => eintrag.id === item.productId) ?? null;
           // Mit Varianten rechnen Preis und Höchstmenge der gewählten Variante (B28-SHOP-01).
-          const daten = article ? standardPreisdaten(article, item.variantId) : null;
+          const daten = article ? standardPreisdaten(article, item.variantId, item.zusatzschluessel) : null;
           const qty = Math.min(Math.max(1, item.qty), Math.max(1, daten?.maxQty ?? item.qty));
           const unitPriceCents = daten ? unitPriceForCodeLine(daten, qty) : item.unitPriceCents;
           return {
@@ -257,7 +264,7 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
         && (!position.article
           || position.article.example
           || verfuegbarkeitVon(position.article) !== 'lieferbar'
-          || !standardPositionPruefen(position.article, position.item.variantId).ok))
+          || !standardPositionPruefen(position.article, position.item.variantId, position.item.zusatzschluessel).ok))
       || (position.art === 'system' && position.problem !== null),
   );
 
@@ -470,7 +477,9 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                 <StandardPositionKarte
                   position={position}
                   onQty={(wert) => {
-                    const daten = position.article ? standardPreisdaten(position.article, position.item.variantId) : null;
+                    const daten = position.article
+                      ? standardPreisdaten(position.article, position.item.variantId, position.item.zusatzschluessel)
+                      : null;
                     updateQty(position.item.uid, wert, daten ? unitPriceForCodeLine(daten, wert) : undefined);
                   }}
                   onRemove={() => entfernen(position.item.uid)}
@@ -865,8 +874,8 @@ function StandardPositionKarte({
   const { item, article } = position;
   // Varianten (B28-SHOP-01): gewählte Variante mit Merkmalen, Bild und Höchstmenge; der Server prüft sie erneut.
   const variante = article ? varianteNachId(article, item.variantId) : undefined;
-  const pruefung = article ? standardPositionPruefen(article, item.variantId) : null;
-  const daten = article ? standardPreisdaten(article, item.variantId) : null;
+  const pruefung = article ? standardPositionPruefen(article, item.variantId, item.zusatzschluessel) : null;
+  const daten = article ? standardPreisdaten(article, item.variantId, item.zusatzschluessel) : null;
   const bild = variante?.bild ? { motif: variante.bild.alt || article!.name, ratio: '1/1' as const, bild: variante.bild } : article?.image;
   const merkmale = article && variante ? varianteMerkmalText(article.merkmale, variante) : '';
   // Gespeichertes Produktfoto der Position (A-110, Plan E1-08): gleich groß wie in der Schublade. Ein eigenes
@@ -908,6 +917,12 @@ function StandardPositionKarte({
             </p>
           )}
           {merkmale && <p className="mt-1 text-small text-foreground-muted">{merkmale}</p>}
+          {item.zusatzschluessel && article?.zusatzschluessel ? (
+            <p className="mt-1 text-small text-foreground-muted">
+              {zusatzschluesselText(item.zusatzschluessel)} je Stück à {formatCents(article.zusatzschluessel.priceCents)}, zusammen{' '}
+              {article.zusatzschluessel.inklusive + item.zusatzschluessel} Schlüssel je Stück
+            </p>
+          ) : null}
           {variante?.artikelnummer && (
             <p className="mt-1 font-mono text-caption tabular-nums text-foreground-muted">Artikelnummer {variante.artikelnummer}</p>
           )}

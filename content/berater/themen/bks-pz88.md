@@ -11,7 +11,7 @@ Original BKS PZ88 Profilzylinder für passende Haus-, Wohnungs-, Keller- oder B�
 
 ## So bestellen Sie
 <!-- quelle: src/components/bks-pz88/pz88-kauf.tsx -->
-Auf der Seite BKS PZ88 wählen Sie nacheinander 1. die Zylindergröße, 2. die Schließart und 3. die Gefahrenfunktion. Der Preis je Stück steht nach jeder Auswahl neu da. Dann wählen Sie die Stückzahl und legen den Zylinder in den Warenkorb.
+Auf der Seite BKS PZ88 wählen Sie nacheinander 1. die Zylindergröße, 2. die Schließart, 3. die Gefahrenfunktion und 4. die Zusatzschlüssel. Drei Schlüssel je Zylinder sind immer dabei; Zusatzschlüssel kosten einen Aufpreis je Schlüssel. Der Preis je Stück steht nach jeder Auswahl neu da. Dann wählen Sie die Stückzahl und legen den Zylinder in den Warenkorb.
 
 ## Größe angeben
 <!-- quelle: src/app/(site)/bks-pz-88/page.tsx -->

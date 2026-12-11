@@ -86,6 +86,25 @@ describe('Warenkorb-Store (Charakterisierung)', () => {
     expect(store().items[0]).toMatchObject({ qty: 3, unitPriceCents: 2300 });
   });
 
+  it('addStandard fasst nur gleich viele Zusatzschlüssel zusammen (A-129)', () => {
+    const zylinder = {
+      productId: 'bks-pz88-profilzylinder',
+      variantId: 'pz88-31-40-vs-ohne',
+      label: 'BKS PZ88 Profilzylinder',
+      shippingClass: 'zylinder' as const,
+      qty: 1,
+      unitPriceCents: 2590,
+    };
+    store().addStandard(zylinder);
+    store().addStandard({ ...zylinder, zusatzschluessel: 2, unitPriceCents: 2590 + 1580 });
+    store().addStandard({ ...zylinder, zusatzschluessel: 2, qty: 2, unitPriceCents: 2590 + 1580 });
+    store().addStandard({ ...zylinder, zusatzschluessel: 0 });
+    expect(store().items).toHaveLength(2);
+    expect(store().items[0]).toMatchObject({ qty: 2, unitPriceCents: 2590 });
+    expect(store().items[0]).not.toHaveProperty('zusatzschluessel');
+    expect(store().items[1]).toMatchObject({ qty: 3, zusatzschluessel: 2, unitPriceCents: 4170 });
+  });
+
   it('updateQty ändert die Menge, begrenzt auf mindestens 1, und nur bei Code- und Standardartikeln', () => {
     store().addCodeKey(codeEingabe);
     store().addCylinderOrder(zylinderEntwurf, 4900);

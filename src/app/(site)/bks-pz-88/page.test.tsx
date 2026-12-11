@@ -103,6 +103,23 @@ describe('Produktseite /bks-pz-88 (Shopvorgabe 10.12.2026, A-124)', () => {
     expect(t).toContain(PZ88_NACHBESTELLUNG);
   });
 
+  it('führt Zusatzschlüssel als Feld 4 und nennt Schlüssel und Lieferzeit der Preisliste vom 11.12.2026 (A-129)', async () => {
+    const t = await text(Uebersicht);
+    const h = await html(Uebersicht);
+    expect(h.indexOf('>4. Zusatzschlüssel<')).toBeGreaterThan(h.indexOf('>3. Gefahrenfunktion<'));
+    expect(h.indexOf('>3. Gefahrenfunktion<')).toBeGreaterThan(-1);
+    expect(h).toContain('<option value="0" selected="">Keine (3 Schlüssel inklusive)</option>');
+    expect(t).toContain(`2 Zusatzschlüssel (+${euro(1580)}) · 5 Schlüssel je Zylinder`);
+    expect(h).toContain('<option value="10">');
+    expect(h).not.toContain('<option value="11">');
+    expect(t).toContain(`3 Schlüssel je Zylinder sind im Preis enthalten, jeder Zusatzschlüssel kostet ${euro(790)}.`);
+    expect(t).toContain(`3 Schlüssel je Zylinder inklusive, jeder Zusatzschlüssel ${euro(790)}`);
+    expect(t).toContain('Lieferzeit 2 bis 5 Werktage');
+    expect(t).toContain('Die Lieferzeit beträgt 2 bis 5 Werktage.');
+    expect(t).toContain('Wie viele Schlüssel bekomme ich, und kann ich mehr bestellen?');
+    expect(t).not.toContain('Zusätzliche Schlüssel oder eine Größe, die hier fehlt?');
+  });
+
   it('hat Abschnittsanker, Fragen und Produkt in den Strukturdaten und eine eigene canonical', async () => {
     const h = await html(Uebersicht);
     for (const id of ['beschreibung', 'messen', 'preise', 'fragen']) {

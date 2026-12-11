@@ -282,3 +282,8 @@ STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxw
   - Offen: Dependabot-PR schließen (Nutzer); MA-77 bis MA-82 (Inhaber, Nachricht liegt beim Nutzer)
   - Livegang 32 (6b4855e) öffentlich geprüft: 178 Seiten 200, Text gleich, Markup nur sr-only-Überschrift ohne pb-3
   - Nächster Schritt: Antworten des Inhabers zu MA-77 bis MA-82 einarbeiten
+- 2026-12-11 17:35 · Sitzung 47fcf878 · Preisliste PZ88 vom 11.12. und Bildprompts Runde 6 (A-129), Livegang 33
+  - 104 Preise (16,90 bis 56,90 €), 3 Schlüssel und Schraube inklusive, Zusatzschlüssel 7,90 € bei VS und GS (Feld 4), Lieferzeit 2 bis 5 Werktage
+  - Zusatzschlüssel im Stückpreis, Server prüft Anzahl und Preis; Warenkorb, Kasse und Berater nennen sie; MA-77 und MA-78 erledigt, MA-83 neu (Höchstzahl 10)
+  - Runde 6: 16 Gemini-JSON-Prompts (K22 bis K28 neu, A04a, L32a, L36b, R03a, R05a, R10a, F01a, F02a, DE-H1)
+  - Prüfung: tsc, ESLint, Unit 7429 voll (442 Dateien), Build; Browser lokal 390 und 1440 px ohne Befund

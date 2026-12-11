@@ -9,7 +9,7 @@ import type { ArtikelVariante, StandardArticle } from '@/lib/types';
    Läuft im Browser und auf dem Server.
    ========================================================================== */
 
-export type Pz88Artikel = Pick<StandardArticle, 'id' | 'name' | 'merkmale' | 'varianten' | 'maxQty' | 'shippingClass'>;
+export type Pz88Artikel = Pick<StandardArticle, 'id' | 'name' | 'merkmale' | 'varianten' | 'maxQty' | 'shippingClass' | 'zusatzschluessel'>;
 
 /** Gewählte Werte; `groesse` bleibt leer, bis der Mensch eine Größe wählt (kein stilles Vorbelegen des Maßes). */
 export interface Pz88Wahl {

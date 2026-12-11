@@ -20,7 +20,7 @@ import {
 import type { ZylinderSystemDaten } from '@/lib/zylindersystem/typen';
 import { codePasst } from '@/lib/code-pattern';
 import { verfuegbarkeitVon } from '@/lib/data/shop';
-import { standardPositionPruefen } from '@/lib/varianten';
+import { standardPositionPruefen, ZUSATZSCHLUESSEL_GRENZE } from '@/lib/varianten';
 import { validateCylinderDraft } from '@/lib/cylinder-rules';
 import { zylinderDetails } from '@/lib/cylinder-summary';
 import { herstellerAngabeProblem, systemeFuerSperrschliessung } from '@/lib/konfigurator/hersteller-angabe';
@@ -157,6 +157,7 @@ const cartItemSchema = z.discriminatedUnion('kind', [
     shippingClass: z.enum(['code-schluessel', 'zylinder', 'zubehoer']),
     qty: z.number().int().min(1).max(999),
     unitPriceCents: z.number().int().min(0),
+    zusatzschluessel: z.number().int().min(0).max(ZUSATZSCHLUESSEL_GRENZE).optional(),
     note: z.string().max(1000).optional(),
   }),
 ]);
@@ -342,7 +343,8 @@ export async function submitOrder(input: CheckoutInput): Promise<CheckoutResult>
       if (gesperrt) return fail(gesperrt);
       // Varianten (B28-SHOP-01): Die gewählte Variante muss es geben und sie muss lieferbar sein; Preis,
       // Höchstmenge, Bezeichnung und Angaben kommen aus ihr. Ohne Varianten gilt der Artikel wie bisher.
-      const pruefung = standardPositionPruefen(article, item.variantId);
+      // Zusatzschlüssel (A-129): Anzahl und Aufpreis prüft der Server aus dem Artikel.
+      const pruefung = standardPositionPruefen(article, item.variantId, item.zusatzschluessel);
       if (!pruefung.ok) return fail(pruefung.fehler);
       const { bezeichnung, details, preisdaten } = pruefung;
       // Höchstmenge je Artikel und Variante, auch wenn dieselbe Wahl mehrfach im Warenkorb liegt.

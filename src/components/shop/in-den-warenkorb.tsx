@@ -33,6 +33,8 @@ export interface StandardPosition {
   bezeichnung: string;
   shippingClass: ProductClass;
   preisdaten: StandardPreisdaten;
+  /** Zusatzschlüssel je Stück (A-129); ihr Aufpreis steckt schon in `preisdaten`. */
+  zusatzschluessel?: number;
   /** Echtes Produktfoto für Schublade und Warenkorb; geht nicht in die Bestellung. */
   bildUrl?: string;
 }
@@ -67,6 +69,7 @@ export function useStandardHinzufuegen(): (position: StandardPosition, menge: nu
       qty: menge,
       // Staffel nach der Gesamtmenge im Warenkorb; maßgeblich bleibt die Berechnung beim Absenden.
       unitPriceCents: unitPriceForCodeLine(position.preisdaten, vorhanden + menge),
+      ...(position.zusatzschluessel ? { zusatzschluessel: position.zusatzschluessel } : {}),
       ...(position.bildUrl ? { bildUrl: position.bildUrl } : {}),
     });
   };

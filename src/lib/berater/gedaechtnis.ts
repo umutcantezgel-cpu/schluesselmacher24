@@ -100,6 +100,28 @@ export function pz88Karten(artikel: readonly StandardArticle[]): Karte[] {
       stichworte: ['pz88', 'pz 88', 'bks', 'profilzylinder', 'zylinder', 'preis', 'kosten', 'größen'],
     },
   ];
+  // Lieferumfang, Zusatzschlüssel und Lieferzeit nach der Preisliste vom 11.12.2026 (A-129), nur wenn gepflegt.
+  const zusatz = pz88.zusatzschluessel;
+  const lieferzeit = pz88.deliveryTime.trim();
+  if (zusatz || lieferzeit) {
+    karten.push({
+      id: 'daten/pz88-schluessel',
+      stufe: 3,
+      titel: 'BKS PZ88: Lieferumfang, Zusatzschlüssel und Lieferzeit',
+      text: [
+        `Lieferumfang je BKS PZ88 Profilzylinder: ${pz88.scope}.`,
+        zusatz
+          ? `Zusatzschlüssel wählen Sie bei der Bestellung im Feld „4. Zusatzschlüssel“, bis zu ${zusatz.max} je Zylinder, je Zusatzschlüssel ${euro(zusatz.priceCents)} inklusive Mehrwertsteuer. ` +
+            'Bei verschiedenschließenden Zylindern gilt die Anzahl für jeden Zylinder separat; bei gleichschließenden Zylindern schließen alle Schlüssel jeden gleichschließend bestellten Zylinder der Bestellung, auch in verschiedenen Größen.'
+          : '',
+        lieferzeit ? `Lieferzeit: ${lieferzeit}.` : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+      link: '/bks-pz-88',
+      stichworte: ['pz88', 'schlüssel', 'zusatzschlüssel', 'weitere schlüssel', 'lieferumfang', 'lieferzeit', 'lieferung', 'werktage'],
+    });
+  }
   for (const z of zeilen) {
     const teile: string[] = [];
     for (const s of schliessarten(pz88)) {

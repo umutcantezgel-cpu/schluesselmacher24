@@ -47,6 +47,15 @@ const GARNITUR: StandardArticle = {
 /** Ein Artikel ohne Varianten: verhält sich wie bisher. */
 const KASTEN: StandardArticle = { ...GARNITUR, id: 'test-kasten', slug: 'test-kasten', name: 'Testkasten', merkmale: undefined, varianten: undefined };
 
+/** Derselbe Aufbau mit Zusatzschlüsseln (A-129): 3 inklusive, je 7,90 €, höchstens 10 je Stück. */
+const ZYLINDER: StandardArticle = {
+  ...GARNITUR,
+  id: 'test-zylinder',
+  slug: 'test-zylinder',
+  name: 'Testzylinder',
+  zusatzschluessel: { inklusive: 3, priceCents: 790, max: 10 },
+};
+
 vi.mock('next/headers', () => ({
   headers: async () => new Headers({ 'x-forwarded-for': '203.0.113.10' }),
 }));
@@ -58,7 +67,7 @@ vi.mock('@/lib/data', () => {
     TerminVergebenFehler,
     ZuVieleOffeneTermineFehler,
     getSettings: async () => json.read('settings'),
-    getCollection: async (name: Parameters<typeof json.read>[0]) => (name === 'standardArticles' ? [GARNITUR, KASTEN] : json.read(name)),
+    getCollection: async (name: Parameters<typeof json.read>[0]) => (name === 'standardArticles' ? [GARNITUR, KASTEN, ZYLINDER] : json.read(name)),
     getAppointments: async () => [],
     vorgangAnlegen: async ({ art, jahr, aufbauen }: VorgangsAnlage) => {
       const nummer = buildReference(art, jahr, stored.length + 1);
@@ -89,7 +98,7 @@ const contact = {
   country: 'Deutschland',
 };
 
-function position(productId: string, variantId: string | undefined, qty = 1, unitPriceCents = 1): CartItem {
+function position(productId: string, variantId: string | undefined, qty = 1, unitPriceCents = 1): Extract<CartItem, { kind: 'standard' }> {
   return {
     kind: 'standard',
     uid: `st-${productId}-${variantId ?? 'ohne'}-${qty}`,
@@ -192,6 +201,52 @@ describe('submitOrder mit Varianten', () => {
     const artikelMax = await bestellen([position('test-garnitur', 'links-55', 11)], 11 * 4491 + versand.priceCents);
     expect(artikelMax.error).toContain('höchstens 10 Stück');
     expect(stored).toHaveLength(0);
+  });
+
+  it('Zusatzschlüssel: Aufpreis je Stück vom Server, in Bezeichnung und Angaben festgeschrieben', async () => {
+    const zwei = { ...position('test-zylinder', 'links-55', 2), zusatzschluessel: 2 };
+    const ohne = position('test-zylinder', 'links-55', 1);
+    const ergebnis = await bestellen([zwei, ohne], 2 * (4990 + 1580) + 4990 + versand.priceCents);
+    expect(ergebnis.error).toBeUndefined();
+    expect(stored[0].lines).toEqual([
+      expect.objectContaining({
+        label: 'Testzylinder (DIN links, 55 mm) + 2 Zusatzschlüssel je Stück',
+        details: 'Ausführung: DIN links · Dornmaß: 55 mm · Artikelnummer TG-L55 · Zusatzschlüssel: 2 je Stück à 7,90\u00a0€ (zusammen 5 Schlüssel je Stück)',
+        qty: 2,
+        unitPriceCents: 6570,
+        totalCents: 13140,
+      }),
+      expect.objectContaining({ label: 'Testzylinder (DIN links, 55 mm)', unitPriceCents: 4990, totalCents: 4990 }),
+    ]);
+    // Staffel ab 5 Stück plus Aufpreis.
+    const staffel = await bestellen([{ ...position('test-zylinder', 'links-55', 5), zusatzschluessel: 1 }], 5 * (4491 + 790) + versand.priceCents);
+    expect(staffel.error).toBeUndefined();
+    expect(stored[0].lines![0]).toMatchObject({ unitPriceCents: 5281, totalCents: 26405 });
+  });
+
+  it('Zusatzschlüssel: zu viele, bei einem Artikel ohne diese Wahl oder mit falschem Betrag führen zu keiner Bestellung', async () => {
+    const zuviel = await bestellen([{ ...position('test-zylinder', 'links-55', 1), zusatzschluessel: 11 }], 4990 + 11 * 790 + versand.priceCents);
+    expect(zuviel.ok).toBe(false);
+    expect(zuviel.error).toContain('höchstens 10 Zusatzschlüssel');
+    const fremd = await bestellen([{ ...position('test-garnitur', 'links-55', 1), zusatzschluessel: 1 }], 4990 + 790 + versand.priceCents);
+    expect(fremd.ok).toBe(false);
+    expect(fremd.error).toContain('keine Zusatzschlüssel');
+    // Der Browser zeigt den Preis ohne Aufpreis: Der Server rechnet den Aufpreis ein, der erwartete Betrag passt nicht.
+    const ohneAufpreis = await bestellen([{ ...position('test-zylinder', 'links-55', 1), zusatzschluessel: 2 }], 4990 + versand.priceCents);
+    expect(ohneAufpreis.ok).toBe(false);
+    // Weit über der Grenze der Kasse lehnt schon die Formprüfung ab.
+    const unsinn = await bestellen([{ ...position('test-zylinder', 'links-55', 1), zusatzschluessel: 500 }], 4990 + versand.priceCents);
+    expect(unsinn.ok).toBe(false);
+    expect(stored).toHaveLength(0);
+  });
+
+  it('Höchstmenge zählt Zylinder einer Variante über alle Anzahlen von Zusatzschlüsseln', async () => {
+    const geteilt = await bestellen(
+      [{ ...position('test-zylinder', 'rechts-55', 2), zusatzschluessel: 1 }, { ...position('test-zylinder', 'rechts-55', 2), uid: 'zweite' }],
+      2 * (5490 + 790) + 2 * 5490 + versand.priceCents,
+    );
+    expect(geteilt.ok).toBe(false);
+    expect(geteilt.error).toContain('höchstens 3 Stück');
   });
 
   it('ohne Varianten wie bisher; eine mitgeschickte Variante passt dann nicht', async () => {

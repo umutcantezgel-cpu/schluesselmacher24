@@ -52,9 +52,14 @@ describe('Gedächtnis des Beraters (A-125)', () => {
   it('Versand und PZ88-Preise kommen aus den Daten', () => {
     expect(versandKarten(SETTINGS)[0].text.split('\n').length).toBe(SETTINGS.shipping.length + 1);
     const pz = pz88Karten(FESTARTIKEL);
-    // Übersicht und 29 Größen
-    expect(pz).toHaveLength(30);
+    // Übersicht, Schlüssel und Lieferzeit (A-129) und 29 Größen
+    expect(pz).toHaveLength(31);
     expect(pz.find((k) => k.id === 'daten/pz88-31-40')?.link).toBe('/bks-pz-88?groesse=31-40');
+    expect(pz.find((k) => k.id === 'daten/pz88-31-40')?.text).toContain('Verschiedenschließend, Ohne Gefahrenfunktion: 25,90');
+    const schluessel = pz.find((k) => k.id === 'daten/pz88-schluessel')!;
+    expect(schluessel.text).toContain('3 passende Schlüssel je Zylinder');
+    expect(schluessel.text).toContain('7,90');
+    expect(schluessel.text).toContain('Lieferzeit: 2 bis 5 Werktage.');
     expect(anfrageKarten(FESTARTIKEL).length).toBeGreaterThanOrEqual(15);
   });
 
@@ -67,6 +72,13 @@ describe('Gedächtnis des Beraters (A-125)', () => {
     const belege = [KARTEN.filter((k) => k.stufe === 1).map((k) => k.text).join('\n'), treffer.karte.text];
     expect(pruefen(`Der PZ88 in 31/40 kostet ${preis} € [1].`, belege).entfernt).toEqual([]);
     expect(pruefen('Der PZ88 in 31/40 kostet 99,99 € [1].', belege).text).toBe('');
+  });
+
+  it('Fragen nach Zusatzschlüsseln und Lieferzeit des PZ88 finden die Karte der Preisliste (A-129)', () => {
+    const index = indexBauen(KARTEN);
+    const erstes = (frage: string) => suchen(index, frage)[0]?.karte.id ?? '';
+    expect(erstes('Kann ich zum PZ88 Zusatzschlüssel bestellen?')).toBe('daten/pz88-schluessel');
+    expect(erstes('Wie lange ist die Lieferzeit beim PZ88?')).toBe('daten/pz88-schluessel');
   });
 
   it('typische Fragen landen beim passenden Thema', () => {

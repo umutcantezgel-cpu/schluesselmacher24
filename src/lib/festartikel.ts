@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import roh from '../../content/festartikel.json';
 import type { StandardArticle } from './types';
-import { MERKMALE_MAX, VARIANTEN_MAX } from './varianten';
+import { MERKMALE_MAX, VARIANTEN_MAX, ZUSATZSCHLUESSEL_GRENZE } from './varianten';
 
 /* ==========================================================================
    Festartikel (A-124): Artikel, die ohne Datenbank gelten.
@@ -65,6 +65,13 @@ const artikelSchema = z
     categoryId: z.string().min(1).optional(),
     merkmale: z.array(z.object({ name: z.string().min(1), werte: z.array(z.string().min(1)).min(1) })).max(MERKMALE_MAX).optional(),
     varianten: z.array(varianteSchema).max(VARIANTEN_MAX).optional(),
+    zusatzschluessel: z
+      .object({
+        inklusive: z.number().int().min(0).max(20),
+        priceCents: z.number().int().positive(),
+        max: z.number().int().min(1).max(ZUSATZSCHLUESSEL_GRENZE),
+      })
+      .optional(),
   })
   .superRefine((a, ctx) => {
     // Ein Artikel auf Anfrage hat keinen Preis; ein bestellbarer Artikel hat einen.
