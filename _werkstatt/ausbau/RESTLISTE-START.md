@@ -47,11 +47,11 @@ Ohne Antwort gilt die Vorgabe aus `MENSCHEN.md`; nichts davon hält den Start au
 
 | Was | Stand |
 |---|---|
-| Längenanzeige an den SEO-Feldern der Modellseiten (FA-25-00) | nächstes Paket |
+| Längenanzeige an den SEO-Feldern der Modellseiten (FA-25-00) | erledigt (A-134) |
 | Bildregister aus dem gemeinsamen Client-Teil lösen: 28,6 KB gzip auf 28 von 30 Seiten (A-095) | gemessen, eigenes Paket |
 | axe-Lauf vom 12.12.: Kontrast in ruhiger Fassung nachmessen, Telefonlink in der Kopfzeile, Zielgröße auf `/kasse` mobil | offen |
 | Suche: bei „Notdienst 24“ oder „24 Stunden“ steht nur der Code-Vorschlag, der Leerzustand mit Anruf fehlt | offen, gering |
 | Nachmessungen der Abnahme: Funktionsliste (181 gegen 178 indexierbare Adressen), Erstbild bei 360 und 390 px, Lighthouse, Onpage | offen, `ABNAHME.md` |
-| Bilder: Rest der Runde 6 nachbestellen (A04, L32a, L36b, F01a, F02a, DE-H1; K27 neu mit erkennbarem Zahlenschloss); Runde 7 einlesen und einbauen | Runde 7 liegt beim Nutzer |
+| Bilder: Rest der Runde 6 nachbestellen (A04, L32a, L36b, F01a, F02a, DE-H1; K27 neu mit erkennbarem Zahlenschloss); Runde 7 einlesen und einbauen | Runde 7 (100 Aufträge, A-133) liegt beim Nutzer für den Chrome-Lauf |
 | Galerie-Vorschau mit Zeile „Symbolbild“, sobald Festartikel Galeriefotos bekommen | heute nicht erreichbar |
 | Node 24 vor April 2027; npm audit (8 Meldungen in Payload-Abhängigkeiten) mit dem nächsten Payload-Minor; CI-Actions v4 laufen auf Node 20 (PR #884, #885); pdfkit 0.21 (PR #975) mit Vergleich der PDF-Ausgaben übernehmen | offen |

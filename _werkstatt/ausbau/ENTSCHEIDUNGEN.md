@@ -1510,3 +1510,44 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - Rundgang `seiten.cjs` 16 von 16 sauber.
     - Kaufweg PZ88: 67,60 € bei beiden Breiten, ohne Überlauf.
     - A-131-Probe (Suche, Code-Anfrage, Fokusfallen, Ebenen): 0 Mängel.
+
+
+## A-133 · Runde 7: 100 Gestaltungselemente als Gemini-Aufträge (BP-GE-1) (2026-12-12 17:29, Orchestrator)
+
+- Anlass: Auftrag des Nutzers vom 12.12.: Gestaltungselemente (Kreise, Spitzen, Linien, Flächen) über die fünf Gemini-Konten erzeugen lassen; dazu ein Startblatt für Claude in Chrome und eine ZIP, in höchster Qualität.
+- Formsprache (`KONZEPT.md`):
+  - Gemini liefert nur, was Code nicht zeichnen kann: Material, Licht, Tiefe, Strukturen. Einfache Formen bleiben Vektoren im Code.
+  - Jedes Element stammt aus der Mechanik des Schlosses (Zylinderkern, Stift, Schließbart, Rohling, Fräser, Profilnut). So entsteht eine eigene Bildsprache statt einer Sammlung loser Formen.
+  - Graustufen auf reinem Schwarz: Die Seite macht daraus Masken und färbt sie über ihre Tokens. Die offene Farbentscheidung (MA-61, MA-65) braucht damit keine neuen Bilder.
+  - Sechs Teile: Signatur (24 Zeilen, je Desktop und Mobil), Materialformen (24), Lichtlinien (20), Strukturen (18), Kanten und Bänder (10, Format 21:9), Momente (4: 404, Bestätigung, leerer Warenkorb, Suche ohne Treffer).
+  - Einbau als eigenes Paket: etwa 30 bis 40 Elemente, der Rest bleibt Vorrat; `aria-hidden`, nicht in den Strukturdaten (R8), höchstens 120 KB je Kopf und 30 KB je Akzent, in der ruhigen Fassung statisch.
+- Paket `_werkstatt/redesign-paket-2026-12/gemini-json/runde7/`, erzeugt von `werkzeuge/runde7.py`:
+  - 100 Prompts mit 3.377 bis 4.262 Zeichen als `p/GE001.txt` bis `p/GE100.txt`, dazu `LISTE.md`, `UEBERSICHT.md`, `reihe.json`, `alle-prompts.json` und `START-CHROME.md`.
+  - Das Startblatt regelt Kontenwechsel, Format (Regler 16:9 für 21:9), Prüfung jedes Bilds, erlaubte Korrekturen, Download nur bei Bestehen und eine Protokollzeile je Bild.
+  - Die Prompt-Adressen zeigen auf den Arbeitsbranch.
+- Gegenprüfung als Workflow: Prüfer je Teil, dazu eine Jury (Opus), die widerlegen sollte. Von 42 Einwänden nahm sie 10 an und lehnte 32 ab; dazu kamen 5 eigene Korrekturen.
+  - Licht: In 40 Zeilen der Teile 1 und 2 (GE003 bis GE048) lag der Körper „in tiefem Graphitschatten“, der Zweck verlangt helle Töne. Neu: Körper in weichem Silber und Mittelgrau. Nur Motive aus Lichtkanten (Bart im Gegenlicht, Bänder) behalten die Kantenbeleuchtung.
+  - Widersprüche behoben: GE025 (Stand auf der Spitze gegen Schweben), GE060 (Richtung der Spitze offen), GE088 (feste Stiftzahl gegen eine angeschnittene Reihe).
+  - Verbotsrisiken gesenkt: GE080 ohne „Hand-“, GE083 ohne Banknotengravur, GE099 ohne das Wort „key“, GE023 ohne „hypnotisch“, GE044 mit Kerben in klar unterschiedlicher Tiefe.
+  - Rettungsweg gegen Schrift auch für GE011, GE012, GE019, GE020 und GE097 bis GE100.
+  - Eigene Korrekturen: GE039 als Glaskapsel statt Metall; Kopfmotive ohne „durch das Bild“; GE098 mit Platz für den Lichtring; der Korrektursatz gegen Schrift schont die übrigen Oberflächen; die Formatregel im Startblatt nennt die 14 Zeilen mit 21:9.
+- Prüfung: `runde7.py --pruefen` ohne Befund. Durchsicht des Pakets: keine Adressen, keine internen Daten (G13), keine Marken (R12), nichts von fremden Seiten (R11).
+- Nächster Schritt: Chrome-Lauf beim Nutzer; danach Zuordnen, Prüfen und Einbau als eigenes Paket.
+
+## A-134 · Längenanzeige an den SEO-Feldern der Modellseiten (FA-25-00) (2026-12-12 17:29, Orchestrator)
+
+- Anlass: FA-25-00 stand auf „teilweise“. Die Längenanzeige unter Seitentitel und Beschreibung (Breite samt Zusatz bis 580 px, Beschreibung 120 bis 160 Zeichen; nur Hinweis, kein Speicherverbot) gab es in allen Sammlungen mit `seoFeld()`, aber nicht bei den Modellen der Fahrzeugmarken. Deren Gruppe `modelle[].seo` hatte eigene Felder ohne Anzeige und ohne Hilfetext.
+- Umsetzung:
+  - `src/payload/fields/gemeinsam.ts`: Titel und Beschreibung stehen jetzt in `seoTitelFeld()` und `seoBeschreibungFeld()`; `seoFeld()` nutzt beide, sein Ergebnis ist unverändert.
+  - `src/payload/collections/Fahrzeugmarken.ts`: `modelle[].seo` nutzt dieselben zwei Felder; `noindex` bleibt.
+  - Namen, Typen und Höchstlängen (90 und 320) bleiben. Die Datenbank ändert sich nicht, es braucht keine Migration. Die Anzeige ist dieselbe Client-Komponente; die Import-Map kennt sie schon.
+- Test: `seo-laenge.test.ts` prüft, dass die Modellgruppe genau `titel`, `beschreibung` und `noindex` hat und Titel und Beschreibung den Feldern von `seoFeld()` gleichen, samt Anzeige und Höchstlänge.
+- Prüfungen am 12.12. (Lauf a134):
+  - tsc 0, ESLint 0 (`eslint .`).
+  - Unit: 445 Dateien mit 7493 Tests grün (2 übersprungen), einer mehr als in A-132.
+  - Build (Produktion, JSON): 224 von 224 Seiten.
+  - Admin mit lokaler Datenbank (Prüfkonto mit Zufallspasswort, Marke Volkswagen), 0 Mängel, Konsole ohne Fehler:
+    - Seitentitel eines Modells: „Mit Zusatz 55 Zeichen, etwa 575 von höchstens 580 px.“; ein breiterer Titel zeigt die Warnung.
+    - Beschreibung eines Modells: bei 80 Zeichen der Hinweis „Etwas kurz“, bei 130 Zeichen „130 Zeichen, gut sind 120 bis 160.“
+    - Seitentitel der Marke unverändert.
+  - Browser auf dem Build bei 390 und 1440 px ohne Befund: `seiten.cjs` 16 von 16, Kaufweg PZ88 67,60 €, A-131-Probe 0 Mängel, Menüprobe 0 Mängel.

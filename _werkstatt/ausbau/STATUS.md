@@ -1,4 +1,4 @@
-STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisenberg-q4ocfc · Etappe Übernahme von 47fcf878 (A-129), danach Runde 6 und 3B · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
+STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisenberg-q4ocfc · Etappe Livegang 35 (A-133, A-134) nach Livegang 34 (A-131, A-132) · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 300/352 (Stand 12.12.)
 
 # STATUS
 
@@ -298,3 +298,16 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
   - Alle 16 Festartikel zeigen ohne Foto ein Symbolbild der Familie K mit der Zeile „Symbolbild“ auf Karte, Artikelseite und im Warenkorb; /bks-pz-88 zeigt K22 (Lieferumfang)
   - Prüfung: tsc, ESLint, Unit 7487 grün
   - Nächster Schritt: Next-Minor aus Dependabot #974 nachziehen, Build, Browser 390 und 1440 px, Livegang 34
+- 2026-12-12 17:25 · Sitzung baa008e3 · Next 16.5.1 und Folgepaket A-111 (A-131), K27 zurückgezogen und Menüfokus (A-132), Livegang 34
+  - A-131: Next 16.4.6 auf 16.5.1 wie Dependabot #974 (Minor); Suche zeigt den Code-Vorschlag und doppelte Treffer nur einmal; „Code anfragen“ übernimmt `?code=`; Fokusfalle in Menü und Schublade auf Dokumentebene; Panel beim Öffnen sofort sichtbar; Alt-Texte L03 und L50; `src/types/next-bilder.d.ts` macht die CI wieder grün (0 statt 140 Fehler)
+  - A-132: Gegen-Review mit 7 Agenten ohne bestätigten Befund; K27 (Schlüsseltresor) als Inhaltsentscheidung zurückgezogen, die Tresore zeigen den Platzhalter; Fokus nach „Zurück“ im Menü der ruhigen Fassung behoben (WCAG 2.4.3)
+  - Prüfung (a132b): tsc, ESLint, Unit 7492 grün, Build 224 von 224; Browser lokal 390 und 1440 px ohne Befund (Menüprobe, Tresorprobe, seiten.cjs 16/16, Kaufweg PZ88, A-131-Probe)
+  - Akten: ABNAHME mit Nachzählung vom 12.12., `RESTLISTE-START.md` (was bis zum Start für Kunden fehlt), MA-84 (K27) und MA-85 (PR-Vorschlag)
+  - Livegang 34 (2d588ec0, Deployment um 17:24) öffentlich geprüft: 178 Seiten mit Status 200, Satz, Startskript und noindex; robots.txt wie vorher; fünf Nebendomains 308 auf www; sichtbarer Text auf 158 von 179 Seiten gleich, die 21 Änderungen sind erwartet („Symbolbild“, doppelte Suchtreffer entfernt, Code-Vorschlag bei C214)
+  - Browser gegen die Produktion bei 390 und 1440 px ohne Befund: `seiten.cjs` 16 von 16, Kaufweg PZ88 67,60 €, A-131-Probe, Menüprobe, Tresorprobe je 0 Mängel; CI auf main grün; Vercel ohne Laufzeitfehler
+- 2026-12-12 17:45 · Sitzung baa008e3 · Längenanzeige an den Modellseiten (A-134), Runde 7 Gestaltungselemente (A-133), vor Livegang 35
+  - A-134 (FA-25-00): `modelle[].seo` der Fahrzeugmarken nutzt dieselben Felder mit Längenanzeige wie alle Seiten; Namen und Höchstlängen unverändert, keine Migration
+  - Prüfung (a134): tsc, ESLint, Unit 7493 grün, Build 224 von 224; Admin mit lokaler Datenbank ohne Mangel; Browser lokal 390 und 1440 px ohne Befund
+  - A-133: 100 Gemini-Aufträge für Gestaltungselemente aus der Mechanik des Schlosses, Graustufen auf Schwarz als Masken; Gegenprüfung mit Jury (10 von 42 Einwänden angenommen, 5 eigene Korrekturen); Startblatt für Claude in Chrome
+  - Nächster Schritt: Livegang 35, danach Lieferung Runde 7 an den Nutzer
+

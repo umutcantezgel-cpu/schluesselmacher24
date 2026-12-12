@@ -27,14 +27,14 @@ Spalten: Kriterium · Methode · Schwelle · Ausgangswert E0 · Status · Beleg.
 | Z-21 Dauerbetrieb | HERZSCHLAG-Verlauf, KONTINGENT.md | keine Herzschlag-Lücke über der Frist ohne Ursache; Wachhund eingerichtet; kein Limit-Ereignis außer Endspurt oder Kalibrierpunkt ohne Messwert; jedes abgeschlossene Fenster mit Messwert zwischen Ziel minus 10 und Ziel, außer bei fehlenden bereiten Paketen | Wachhund eingerichtet und probegelaufen 23:22 | offen | STATUS.md, KONTINGENT.md |
 | Z-22 Übergabe | Endprüfung | BERICHT, MESSPLAN, Archiv docs/ausbau; MENSCHEN und AUSSEN nach Wirkung; Anleitung Zusammenführen und Zurückrollen; Entwurfs-PR; CLAUDE.md-Block entfernt; Änderungs-Commits ohne _werkstatt | kein Bericht, kein Archiv unter docs/ausbau, CLAUDE.md-Block gesetzt (E0) | offen | CLAUDE.md, docs/ |
 
-## Stand 12.12.2026 (Nachzählung, A-131 und A-132)
+## Stand 12.12.2026 (Nachzählung, A-131 bis A-134)
 
-Alle 22 Kriterien bleiben **offen**: Keines ist vollständig gegen seine Schwelle belegt. Messwerte aus der Nachzählung vom 12.12. (Workflow mit Jury) und den Prüfungen dieses Tages; Einzelbelege in `ENTSCHEIDUNGEN.md` A-131 und A-132.
+Alle 22 Kriterien bleiben **offen**: Keines ist vollständig gegen seine Schwelle belegt. Messwerte aus der Nachzählung vom 12.12. (Workflow mit Jury) und den Prüfungen dieses Tages; Einzelbelege in `ENTSCHEIDUNGEN.md` A-131 bis A-134.
 
 | Kriterium | Messwert 12.12.2026 | Lücke zur Schwelle | Wer |
 |---|---|---|---|
 | Z-01 Plan | PLAN.json: 150 Pakete, davon 140 Pflicht; 92 Pflicht committet (65,7 %), Kür 0 von 10 | 48 Pflichtpakete offen; die E0-Zahl oben (132) ist überholt | CODE, Inhaber |
-| Z-02 Bestand | tsc 0, ESLint 0, Unit 445 Dateien mit 7492 Tests (2 übersprungen), DB 248, Build 224 von 224; Livegang 33 mit 178 Seiten Status 200 | Funktionsliste seit 04.11. nicht gelaufen; 181 gegen 178 indexierbare Adressen ungeklärt; Postgres-Build nicht neu gezählt | CODE |
+| Z-02 Bestand | tsc 0, ESLint 0, Unit 445 Dateien mit 7493 Tests (2 übersprungen), DB 248, Build 224 von 224; Livegang 34 mit 178 Seiten Status 200 | Funktionsliste seit 04.11. nicht gelaufen; 181 gegen 178 indexierbare Adressen ungeklärt; Postgres-Build nicht neu gezählt | CODE |
 | Z-03 Anforderungen | ANFORDERUNGEN.json (Stand 03.11.): 623 Einträge, 7 mit Beleg | 616 ohne Endstatus und Beleg; Datei seit 03.11. nicht fortgeschrieben | CODE, Inhaber |
 | Z-04 Erster Bildschirm | 390 px: 12 von 12 Kacheln (04.11.); 1440 px ohne Scrollen (07.12.) | 360 und 390 px nach F4 und Motion nicht neu gemessen; G-03, G-07, G-08 offen | CODE |
 | Z-05 Wege und Laien | 18 Wege: 11 vorhanden, 5 teilweise, 2 fehlen (E0) | kein Probelauf aller Personas seit E0; Direktkauf seit 08.12. nicht in Personas belegt | CODE, Inhaber |
@@ -48,7 +48,7 @@ Alle 22 Kriterien bleiben **offen**: Keines ist vollständig gegen seine Schwell
 | Z-13 Anti-Slop und Text | Stil-Lauf 06.12.: 1.762 Befunde (E0 3.807), davon 297 Gedankenstriche, 231 Floskeln | S1 bis S9 nicht ohne Treffer; Slop-Index fehlt | CODE |
 | Z-14 Zugänglichkeit | axe 12.12. (14 Hauptansichten, beide Geräte): Kontrast auf 7 Ansichten (vermutlich Bewegungszwischenstände), Telefonlink in der Kopfzeile, Zielgröße auf `/kasse` mobil; Fokus im Menü nach „Zurück“ in der ruhigen Fassung behoben (A-132) | Nachmessung in ruhiger Fassung und Behebung der echten Befunde; Reflow, Zoom, erzwungene Farben nicht belegt | CODE |
 | Z-15 Leistung | Lighthouse mobil 16. bis 18.11.: LCP 2,6 bis 3,5 s, Leistung 85 bis 97 | LCP über 2,5 s; seit 18.11. kein Median-Lauf | CODE |
-| Z-16 Suche und KI-Antworten | Onpage 17.11.: 144 Seiten, 0 rote und 0 gelbe Befunde | kein Lauf auf allen indexierbaren Adressen seit E0; FA-25-00 (Längenanzeige Modellseiten) offen | CODE, Inhaber |
+| Z-16 Suche und KI-Antworten | Onpage 17.11.: 144 Seiten, 0 rote und 0 gelbe Befunde | kein Lauf auf allen indexierbaren Adressen seit E0; Längenanzeige an allen SEO-Feldern samt Modellseiten seit A-134 (FA-25-00) | CODE, Inhaber |
 | Z-17 Inhalte und Fachwissen | Jury 03.11.: Textwert 7,6 bis 7,7 | Schwelle 8 nicht erreicht; REDAKTION.md fehlt; Herstellerdaten ungeprüft | CODE, Inhaber |
 | Z-18 Medien | BILDRECHTE.md: 136 Vermerke „nicht protokolliert“; Runde 6 ohne Chrome-Protokoll; K27 zurückgezogen (A-132) | BILDBEDARF.md und DREHLISTE.md fehlen; Videofreigabe (MA-63) | CODE, Inhaber |
 | Z-19 Werkzeuge des Inhabers | Vorgangsblatt Einsendung, Kundenstatus, Artikelimport als Entwurf | Probelauf des Inhabers im Admin (MA-46) | Inhaber |
