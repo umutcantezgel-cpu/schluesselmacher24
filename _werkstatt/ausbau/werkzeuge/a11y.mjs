@@ -2,7 +2,7 @@
 // a11y.mjs – Zugänglichkeitsprüfung mit axe-core (WCAG 2.0, 2.1, 2.2; Stufen A und AA).
 // Aufruf: node a11y.mjs [--routen <pfad,pfad>] [--geraet mobil|desktop|beide] [--json <datei>]
 // Standard: alle 12 Hauptansichten, beide Geräte (mobil 390×844, desktop 1440×900).
-// Je Ansicht: laden, einmal durchscrollen, dann axe. Ausgabe: Zahl der Regelverstöße je impact
+// Je Ansicht: laden, einmal durchscrollen, einschwingen lassen, dann axe. Ausgabe: Zahl der Regelverstöße je impact
 // (critical, serious, moderate, minor), Stellen gesamt; je critical oder serious: Regel-ID,
 // Hilfetext und bis zu 3 Ziel-Selektoren. Exit: 0 fertig (auch mit Befunden), 2 Bedienfehler, 1 technischer Fehler.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -14,6 +14,23 @@ import {
 } from './lib.mjs';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+/**
+ * Einschwingen (A-136): `durchscrollen` endet mit scrollTo(0, 0). Mit `scroll-behavior: smooth` laufen Seite und
+ * Einblendungen danach noch, und axe zählte Zwischenstände als Kontrast- oder Zielgrößenbefund (A-135). Gemessen wird
+ * der ruhende Zustand: warten, bis die Seite oben steht und keine endliche Animation mehr läuft (je höchstens 4 s,
+ * danach wird trotzdem gemessen). Endlose Animationen (Schleifen) zählen nicht als laufend.
+ */
+async function einschwingen(page) {
+  await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 4000, polling: 100 }).catch(() => {});
+  await page
+    .waitForFunction(
+      () => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity),
+      null,
+      { timeout: 4000, polling: 100 },
+    )
+    .catch(() => {});
+}
 const IMPACTS = ['critical', 'serious', 'moderate', 'minor'];
 const MOBIL = GERAETE.find((g) => g.id === 'mobil');
 const DESKTOP = GERAETE.find((g) => g.id === 'desktop');
@@ -70,6 +87,7 @@ async function main() {
           const page = await context.newPage();
           await laden(page, r.pfad);
           await durchscrollen(page);
+          await einschwingen(page);
           await page.addScriptTag({ content: axeQuelle });
           const erg = await page.evaluate(async (tags) => {
             const ergebnis = await window.axe.run(document, { runOnly: { type: 'tag', values: tags } });

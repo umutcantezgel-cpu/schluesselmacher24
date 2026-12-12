@@ -232,12 +232,32 @@ export function codeKategorien(kategorien: ShopKategorie[], lines: CodeLine[]): 
     });
 }
 
+/**
+ * Einsatzbereiche von „Schlüssel nach Code“ aus dem Bestand vor dem Ausbau (Inventar E0 vom 02.11.2026). Ihre Seiten
+ * zeigten nur Musterdaten, die seit A-046 nicht mehr öffentlich sind; heute gibt es dazu keine Kategorie in den Daten.
+ * Damit jede früher indexierbare Adresse 200 oder einen Sprung liefert (Z-02), führen sie dauerhaft auf die Übersicht,
+ * solange keine sichtbare Kategorie diese Adresse trägt, auch nicht als frühere Adresse (A-136).
+ */
+export const FRUEHERE_CODE_EINSATZBEREICHE: ReadonlySet<string> = new Set([
+  'briefkasten-und-postanlagen',
+  'fahrzeugaufbauten-und-anhaenger',
+  'fenster-und-balkontechnik',
+  'gewerbe-objekt-und-aussenanlagen',
+  'maschinen-und-sonderanwendungen',
+  'moebel-und-bueroschloesser',
+  'spind-und-garderobenschloesser',
+  'technik-zaehler-und-versorgungsschraenke',
+  'vorhaenge-und-hebelschloesser',
+  'zylinder-und-tuerschloesser',
+]);
+
 /** Unterkategorie der Codeprodukte zu einer Adresse; eine frühere Adresse kommt als Weiterleitung zurück. */
 export function codeKategorieAufloesen(
   kategorien: ShopKategorie[],
   slug: string,
 ): { kategorie: ShopKategorie; weiterleitung?: undefined } | { kategorie?: undefined; weiterleitung: string } | null {
   const treffer = kategorieAufloesen(kategorien, slug);
+  if (!treffer && FRUEHERE_CODE_EINSATZBEREICHE.has(slug)) return { weiterleitung: SHOP_PFAD };
   const kategorie = treffer?.kategorie ?? treffer?.weiterleitung;
   if (!kategorie || !istCodeUnterkategorie(kategorien, kategorie)) return null;
   return treffer?.weiterleitung ? { weiterleitung: kategoriePfad(kategorie.slug) } : { kategorie };

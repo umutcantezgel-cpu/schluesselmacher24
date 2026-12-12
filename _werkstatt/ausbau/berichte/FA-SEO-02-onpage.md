@@ -1,19 +1,19 @@
 # FA-SEO-02 · Onpage-Prüfung über alle Seiten des Builds
 
-Stand: 2026-11-17_22-49-14 · Basis: http://localhost:3000 · Grenze: 95
+Stand: 2026-12-12_17-53-54 · Basis: http://localhost:3000 · Grenze: 95
 
 Der Wert (0 bis 100) ist eine eigene Ableitung aus den Prüfungen dieses Werkzeugs (Stufe C). Er ist nicht der Seobility-Score und nicht mit ihm vergleichbar. Gewichte und Teilwertung sind Festlegungen; die Gewichtung von Seobility ist nicht bekannt (FA-RECHERCHE-05, OFFENE FRAGE 1). Ein gelber Befund zählt halb, ein roter gar nicht.
 
 ## Zusammenfassung
 
-- Seiten: 144
+- Seiten: 171
 - Median des Werts: 100,0
 - Seiten unter 95: 0
-- Rote Befunde: 0 · gelbe Befunde: 0
+- Rote Befunde: 0 · gelbe Befunde: 6
 
 Zehn häufigste Befunde (Zahl der Seiten):
 
-keine
+- titel_laenge (gelb): 6 Seiten
 
 ## Seiten
 
@@ -40,14 +40,25 @@ keine
 | /autoschluessel/gehaeuse/anfrage | 100,0 | 0 | 0 | – |
 | /autoschluessel/customizing | 100,0 | 0 | 0 | – |
 | /beratung | 100,0 | 0 | 0 | – |
+| /ki-berater | 100,0 | 0 | 0 | – |
 | /schluessel-einschicken | 100,0 | 0 | 0 | – |
 | /schluessel-nach-code | 100,0 | 0 | 0 | – |
 | /gleichschliessende-zylinder | 100,0 | 0 | 0 | – |
 | /gleichschliessende-zylinder/konfigurator | 100,0 | 0 | 0 | – |
+| /bks-pz-88 | 100,0 | 0 | 0 | – |
+| /bks-pz-88/einzelschliessung | 98,2 | 0 | 1 | titel_laenge (gelb: 585 px, Schwelle 580 px) |
+| /bks-pz-88/sperrschliessung | 100,0 | 0 | 0 | – |
+| /abus-magtec | 98,2 | 0 | 1 | titel_laenge (gelb: 597 px, Schwelle 580 px) |
+| /abus-magtec/einzelschliessung | 100,0 | 0 | 0 | – |
+| /abus-magtec/gleichschliessend | 100,0 | 0 | 0 | – |
 | /schliessanlagen | 100,0 | 0 | 0 | – |
 | /schliessanlagen/konfigurator | 100,0 | 0 | 0 | – |
 | /schliessanlagen/konfigurator/schliessplan | 100,0 | 0 | 0 | – |
 | /elektronische-zutrittsloesungen | 100,0 | 0 | 0 | – |
+| /elektronische-zutrittsloesungen/hotels | 100,0 | 0 | 0 | – |
+| /elektronische-zutrittsloesungen/klinik-und-pflege | 100,0 | 0 | 0 | – |
+| /elektronische-zutrittsloesungen/behoerden-und-verwaltung | 100,0 | 0 | 0 | – |
+| /elektronische-zutrittsloesungen/gewerbe-und-betriebe | 100,0 | 0 | 0 | – |
 | /elektronische-zutrittsloesungen/konfigurator | 100,0 | 0 | 0 | – |
 | /tuer-und-schliesstechnik | 100,0 | 0 | 0 | – |
 | /sicherheitstechnik | 100,0 | 0 | 0 | – |
@@ -129,6 +140,22 @@ keine
 | /autoschluessel/marken/hyundai/i20 | 100,0 | 0 | 0 | – |
 | /autoschluessel/marken/hyundai/i30 | 100,0 | 0 | 0 | – |
 | /autoschluessel/marken/hyundai/tucson | 100,0 | 0 | 0 | – |
+| /artikel | 100,0 | 0 | 0 | – |
+| /artikel/bks-janus8000 | 100,0 | 0 | 0 | – |
+| /artikel/bks-helius4000 | 100,0 | 0 | 0 | – |
+| /artikel/bks-detect3000 | 100,0 | 0 | 0 | – |
+| /artikel/bks-nuvius | 100,0 | 0 | 0 | – |
+| /artikel/bks-pz66 | 100,0 | 0 | 0 | – |
+| /artikel/abus-ec550 | 100,0 | 0 | 0 | – |
+| /artikel/abus-ec660 | 100,0 | 0 | 0 | – |
+| /artikel/abus-fts96 | 100,0 | 0 | 0 | – |
+| /artikel/abus-fts88 | 98,2 | 0 | 1 | titel_laenge (gelb: 591 px, Schwelle 580 px) |
+| /artikel/abus-65-vorhangschloss | 100,0 | 0 | 0 | – |
+| /artikel/abus-hometec-pro-cfa3100 | 98,2 | 0 | 1 | titel_laenge (gelb: 589 px, Schwelle 580 px) |
+| /artikel/abus-keygarage-787 | 98,2 | 0 | 1 | titel_laenge (gelb: 587 px, Schwelle 580 px) |
+| /artikel/burg-waechter-key-safe-30-sb | 100,0 | 0 | 0 | – |
+| /artikel/burg-waechter-secuentry-home-5000-cyl | 98,2 | 0 | 1 | titel_laenge (gelb: 619 px, Schwelle 580 px) |
+| /artikel/burg-waechter-winsafe-ws-22 | 100,0 | 0 | 0 | – |
 | /tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder | 100,0 | 0 | 0 | – |
 | /tuer-und-schliesstechnik/einsteckschloesser | 100,0 | 0 | 0 | – |
 | /tuer-und-schliesstechnik/mehrfachverriegelungen | 100,0 | 0 | 0 | – |

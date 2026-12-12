@@ -7,6 +7,7 @@ import {
   anwendungKurz,
   bestellWeg,
   codeKategorieAufloesen,
+  FRUEHERE_CODE_EINSATZBEREICHE,
   codeKategorien,
   codelinieAufloesen,
   codelinieIndexierbar,
@@ -139,6 +140,20 @@ describe('Unterkategorien aus den Daten (FA-10, FA-22-04)', () => {
     expect(codeKategorieAufloesen(KATEGORIEN, 'verborgen')).toBeNull();
     expect(codeKategorieAufloesen(KATEGORIEN, 'zubehoer')).toBeNull();
     expect(codeKategorieAufloesen(KATEGORIEN, 'schluessel-nach-code')).toBeNull();
+  });
+
+  it('führt die Einsatzbereiche aus dem Bestand vor dem Ausbau auf die Übersicht, solange die Daten sie nicht tragen (A-136)', () => {
+    expect(FRUEHERE_CODE_EINSATZBEREICHE.size).toBe(10);
+    for (const adresse of FRUEHERE_CODE_EINSATZBEREICHE) {
+      expect(codeKategorieAufloesen(KATEGORIEN, adresse)).toEqual({ weiterleitung: '/schluessel-nach-code' });
+    }
+    // Trägt eine sichtbare Kategorie die Adresse (selbst oder als frühere), gilt die Kategorie der Daten.
+    const eigene = [...KATEGORIEN, k({ id: 'moebel-und-bueroschloesser', eltern: 'schluessel-nach-code' })];
+    expect(codeKategorieAufloesen(eigene, 'moebel-und-bueroschloesser')?.kategorie?.id).toBe('moebel-und-bueroschloesser');
+    const umgezogen = [...KATEGORIEN, k({ id: 'moebel', eltern: 'schluessel-nach-code', fruehereAdressen: ['moebel-und-bueroschloesser'] })];
+    expect(codeKategorieAufloesen(umgezogen, 'moebel-und-bueroschloesser')).toEqual({ weiterleitung: '/schluessel-nach-code/kategorie/moebel' });
+    // Unbekannte Adressen bleiben 404.
+    expect(codeKategorieAufloesen(KATEGORIEN, 'gibt-es-nicht')).toBeNull();
   });
 });
 
