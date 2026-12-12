@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-12 18:03 MEZ
+Zeit: 2026-12-12 18:23 MEZ
 Sitzung: baa008e3 (Branch claude/charming-heisenberg-q4ocfc), Nachfolge von 47fcf878
-Zustand: Livegang 36 (main 0a064aeb, A-135) seit 17:53 ausgeliefert und geprüft: 178 Seiten mit Status 200, sichtbarer Text auf 178 von 179 Seiten gleich (nur die Hilfe unter „C214“ ist neu, wie geplant), robots.txt gleich, fünf Nebendomains 308, Rundgänge ohne Mangel, axe 0 Befunde, CI grün, keine Laufzeitfehler. A-136 (Nachmessungen der Abnahme) läuft: Onpage 171 Seiten ohne roten Befund, erster Bildschirm nach Dokument 08 erfüllt; die zehn früheren Einsatzbereich-Adressen bekommen eine dauerhafte Weiterleitung, Prüfkette und Gegenprüfung laufen.
-Stand Livegang: Livegang 36 (0a064aeb) ausgeliefert und geprüft; vorher Livegang 35 (1e2f9060).
-Etappe und Welle: A-136 prüfen, dann Livegang 37; Funktionsliste und Lighthouse bei ruhiger CPU; Bericht an den Nutzer mit MA-84 und MA-85.
-Letzter grüner Commit: 378c58c2 (A-135, Code)
+Zustand: Livegang 36 (main 0a064aeb, A-135) live und geprüft. Auf dem Branch: A-136 (b8d0ea38, zehn frühere Einsatzbereich-Adressen leiten dauerhaft auf /schluessel-nach-code, a11y.mjs misst nach dem Einschwingen) und A-137 (3ca36899, kein seitliches Scrollen bei 320 px, Freisteller bei erzwungenen Farben sichtbar); tsc, ESLint und Unit 7498 grün. Nachmessungen: Onpage 171 Seiten ohne roten Befund, erster Bildschirm erfüllt, 181 E0-Adressen geklärt, Bewegung ohne Befund. Funktionsliste 9 von 19: die Fehlschläge werden per Workflow nachgestellt und eingeordnet.
+Stand Livegang: Livegang 36 (0a064aeb) ausgeliefert und geprüft; Livegang 37 mit A-136 und A-137 folgt nach Build und Nachmessung.
+Etappe und Welle: Triage der Funktionsliste, dann Build A-137, Reflow über alle Seiten, axe und Lighthouse, Akten, Livegang 37; Bericht an den Nutzer mit MA-84 und MA-85.
+Letzter grüner Commit: 3ca36899 (A-137, Code; Build und Browser folgen)
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc (frühere Branches claude/elegant-edison-u1ikcu und claude/lucid-maxwell-yjlzn0 nicht löschen)
