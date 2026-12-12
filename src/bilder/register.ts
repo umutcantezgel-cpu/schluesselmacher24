@@ -61,7 +61,6 @@ import bildK23 from './kategorien/sm24-k23-profilzylinder-wendeschluessel.webp';
 import bildK24 from './kategorien/sm24-k24-elektronischer-zylinder.webp';
 import bildK25 from './kategorien/sm24-k25-fenster-zusatzschloss.webp';
 import bildK26 from './kategorien/sm24-k26-vorhangschloss-messing.webp';
-import bildK27 from './kategorien/sm24-k27-schluesseltresor.webp';
 import bildK28 from './kategorien/sm24-k28-tuerschlossantrieb.webp';
 import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
@@ -723,15 +722,6 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1200,
     hoehe: 900,
     alt: 'Vorhangschloss aus Messing mit geschlossenem Bügel und zwei Schlüsseln',
-    symbolbild: true,
-  },
-  K27: {
-    id: 'K27',
-    datei: bildK27,
-    pfad: 'src/bilder/kategorien/sm24-k27-schluesseltresor.webp',
-    breite: 1200,
-    hoehe: 900,
-    alt: 'Kleiner Schlüsseltresor mit geschlossener Abdeckung an einer Hauswand neben der Haustür',
     symbolbild: true,
   },
   K28: {

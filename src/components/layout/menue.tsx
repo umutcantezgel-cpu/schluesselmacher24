@@ -202,8 +202,14 @@ function staffel(index: number) {
   return motionStyle(0.08 + Math.min(index, 10) * SM24_CADENCE.micro, 0.45);
 }
 
-/** Ebene des schmalen Menüs; die Ebenen schieben von rechts nach. */
-const EBENE = 'absolute inset-0 overflow-y-auto overscroll-contain bg-surface pb-safe-area duration-base ease-standard ruhig:transition-none';
+/**
+ * Ebene des schmalen Menüs; die Ebenen schieben von rechts nach. In der ruhigen Fassung bekommen alle Elemente
+ * 0,01 ms Übergang (globals.css), bei Listen ohne eigene Übergangseigenschaft auch die geerbte Sichtbarkeit: Der
+ * Eintrag wäre beim Fokussieren nach „Zurück“ noch unsichtbar, und der Fokus fiele auf BODY (Gegenprüfung A-132).
+ * Darum laufen die Nachfahren der Ebenen dort ganz ohne Übergang.
+ */
+const EBENE =
+  'absolute inset-0 overflow-y-auto overscroll-contain bg-surface pb-safe-area duration-base ease-standard ruhig:transition-none ruhig:[&_*]:!transition-none';
 
 /**
  * Sichtbar wird eine Ebene sofort, unsichtbar erst nach dem Gleiten: Der Fokus folgt im selben Bild auf „Zurück“

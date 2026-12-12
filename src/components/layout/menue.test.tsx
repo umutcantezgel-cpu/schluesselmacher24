@@ -481,6 +481,8 @@ describe('Menü unter 1024 px: Vollbild von rechts, Ebenen schieben nach', () =>
     expect(ebene2.hasAttribute('inert')).toBe(false);
     expect(ebene2.className).toContain('visible translate-x-0 transition-transform');
     expect(ebene2.className).toContain('duration-base ease-standard ruhig:transition-none');
+    // Ruhige Fassung: Nachfahren ohne Übergang, sonst bliebe der Eintrag beim Fokussieren kurz unsichtbar (A-132).
+    expect(ebene2.className).toContain('ruhig:[&_*]:!transition-none');
     expect(ebene2.className).not.toContain('visibility');
     expect(auto.closest('[inert]')).not.toBeNull();
     const zurueck2 = ebene2.querySelector('button')!;

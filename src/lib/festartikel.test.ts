@@ -170,10 +170,20 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
  * auf Karte, Artikelseite und im Warenkorb mit der Zeile „Symbolbild“ (R7). In die Strukturdaten kommen nur
  * echte Fotos (R8).
  */
+/*
+ * K27 (Schlüsseltresor) fiel bei der Gegenprüfung durch (A-132): Das Bild wirkte wie eine Außensteckdose. Bis zur
+ * Nachbestellung zeigen die beiden Tresore den Platzhalter.
+ */
+const OHNE_SYMBOLBILD = ['abus-keygarage-787', 'burg-waechter-key-safe-30-sb'];
+
 describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
-  it('jeder Festartikel trägt eine bildId, die im Bildregister als Symbolbild steht', async () => {
+  it('jeder Festartikel außer den Tresoren trägt eine bildId, die im Bildregister als Symbolbild steht', async () => {
     const { bildAusRegister } = await import('@/bilder/register');
     for (const a of FESTARTIKEL) {
+      if (OHNE_SYMBOLBILD.includes(a.slug)) {
+        expect(a.image.bildId, a.id).toBeUndefined();
+        continue;
+      }
       expect(a.image.bildId, a.id).toMatch(/^K\d{2}$/);
       const eintrag = bildAusRegister(a.image.bildId!);
       expect(eintrag, `${a.id}: ${a.image.bildId}`).toBeDefined();
@@ -181,13 +191,13 @@ describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
     }
   });
 
-  it('ordnet die Motive zu: Lieferumfang, Wendeschlüssel, Fenster, Vorhangschloss, Tresor, Antrieb, Knauf', () => {
+  it('ordnet die Motive zu: Lieferumfang, Wendeschlüssel, Fenster, Vorhangschloss, Antrieb, Knauf; Tresor ohne Bild', () => {
     const id = (slug: string) => FESTARTIKEL.find((a) => a.slug === slug)?.image.bildId;
     expect(pz88().image.bildId).toBe('K22');
     for (const slug of ['bks-janus8000', 'bks-helius4000', 'abus-ec550']) expect(id(slug), slug).toBe('K23');
     for (const slug of ['abus-fts96', 'abus-fts88', 'burg-waechter-winsafe-ws-22']) expect(id(slug), slug).toBe('K25');
     expect(id('abus-65-vorhangschloss')).toBe('K26');
-    for (const slug of ['abus-keygarage-787', 'burg-waechter-key-safe-30-sb']) expect(id(slug), slug).toBe('K27');
+    for (const slug of OHNE_SYMBOLBILD) expect(id(slug), slug).toBeUndefined();
     expect(id('abus-hometec-pro-cfa3100')).toBe('K28');
     expect(id('burg-waechter-secuentry-home-5000-cyl')).toBe('K24');
   });
