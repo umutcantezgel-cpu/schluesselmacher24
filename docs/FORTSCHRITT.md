@@ -38,8 +38,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 - 2026-12-13 · Livegang 38 (d6fcaf09: A-142, A-143) live und geprüft. A-144 (M2-T06): Anfrageseiten erklären
   Ablauf, Unterlagen, Nachweis und Antwortweg aus den Rubrikdaten (`AnfrageKontext`).
 - 2026-12-13 · A-143 Meide-Liste: Überschriften-Maske nur im ersten Abschnittskopf, Knopfradius statt Pillen,
-  toter Glas-Chip entfernt. Entscheidung: Der Entwurfs-PR nach MC §4 kommt mit dem Strang M2, weil `main` nach
-  jeder grünen Prüfung per Fast-Forward nachzieht und ein PR für A-142/A-143 sofort zusammengeführt wäre.
+  toter Glas-Chip entfernt. Entscheidung: kein Entwurfs-PR nach MC §4. `main` zieht nach jeder grünen Prüfung per
+  Fast-Forward nach (Freigabe des Nutzers), ein PR wäre beim nächsten Livegang sofort zusammengeführt. Den Stand
+  zeigen dieses Logbuch und `_werkstatt/ausbau/ENTSCHEIDUNGEN.md`.
 - 2026-12-13 · A-142: 94 Gestaltungselemente der Runde 7 zugeordnet (77 Kennungen, 23 fehlen); neun
   Signaturmotive im dunklen Abschlussband je Bereich (`src/lib/visual/band-signatur.ts`).
 - 2026-12-13 · Livegang 37 (25055082) live und geprüft: http, Vergleich, robots, Domains, Berater-Probe der
