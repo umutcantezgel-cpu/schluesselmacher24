@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 
 import { istTeam, papierkorbTeamLoeschenInhaber } from '../access/rollen';
-import { SCHLUESSELARTEN, bildFeld, kennungFeld, seoFeld, slugFeld } from '../fields/gemeinsam';
+import { SCHLUESSELARTEN, bildFeld, kennungFeld, seoBeschreibungFeld, seoFeld, seoTitelFeld, slugFeld } from '../fields/gemeinsam';
 import { erneuernHooks } from '../hooks/revalidate';
 
 /** Fahrzeugmarken mit Modellen für die Autoschlüssel-Buchung. */
@@ -82,9 +82,10 @@ export const Fahrzeugmarken: CollectionConfig = {
           type: 'group',
           label: 'Suchmaschinen',
           admin: { description: 'Eigener Titel und eigene Beschreibung der Modellseite. Leer = automatisch.' },
+          // Gleiche Felder und Längenanzeige wie bei allen Seiten (FA-25-00); Namen und Höchstlängen unverändert.
           fields: [
-            { name: 'titel', type: 'text', label: 'Seitentitel', maxLength: 90 },
-            { name: 'beschreibung', type: 'textarea', label: 'Beschreibung', maxLength: 320 },
+            seoTitelFeld(),
+            seoBeschreibungFeld(),
             { name: 'noindex', type: 'checkbox', label: 'Nicht in Suchmaschinen aufnehmen', defaultValue: false },
           ],
         },

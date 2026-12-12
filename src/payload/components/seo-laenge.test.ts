@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { TITEL_MAX_PX, titelBreitePx } from '@/lib/titelbreite';
+import { Fahrzeugmarken } from '@/payload/collections/Fahrzeugmarken';
 import { seoFeld } from '@/payload/fields/gemeinsam';
 
 import { BESCHREIBUNG_MAX, BESCHREIBUNG_MIN, beschreibungAnzeige, titelAnzeige, titelImSuchergebnis } from './seo-laenge';
@@ -89,6 +90,24 @@ describe('Einbindung im Admin', () => {
     expect(hinweis).toContain('580 px');
     expect(hinweis).toContain('60 Zeichen');
     expect(hinweis).not.toContain('40 Zeichen');
+  });
+
+  it('die Modelle der Fahrzeugmarken zeigen dieselbe Anzeige, Namen und Höchstlängen unverändert', () => {
+    type Feld = { name?: string; type?: string; fields?: Feld[]; maxLength?: number; admin?: { components?: { afterInput?: string[] } } };
+    const kind = (felder: Feld[] | undefined, name: string) => felder?.find((f) => f.name === name);
+    const modelle = kind(Fahrzeugmarken.fields as Feld[], 'modelle');
+    expect(modelle?.type).toBe('array');
+    const seo = kind(modelle?.fields, 'seo');
+    expect(seo?.type).toBe('group');
+    expect(seo?.fields?.map((f) => f.name)).toEqual(['titel', 'beschreibung', 'noindex']);
+    const titel = kind(seo?.fields, 'titel');
+    const beschreibung = kind(seo?.fields, 'beschreibung');
+    expect(titel).toEqual(feld('titel'));
+    expect(beschreibung).toEqual(feld('beschreibung'));
+    expect(titel?.admin?.components?.afterInput).toEqual(['/payload/components/SeoLaenge#SeoTitelLaenge']);
+    expect(beschreibung?.admin?.components?.afterInput).toEqual(['/payload/components/SeoLaenge#SeoBeschreibungLaenge']);
+    expect(titel?.maxLength).toBe(90);
+    expect(beschreibung?.maxLength).toBe(320);
   });
 
   it('die Anzeige ist ein Client-Baustein ohne Serverlogik (A-071)', () => {

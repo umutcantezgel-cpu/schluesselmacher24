@@ -1,4 +1,4 @@
-import type { ArrayField, CollectionSlug, Field, FieldHook, GroupField, NumberField, SelectField, TextField } from 'payload';
+import type { ArrayField, CollectionSlug, Field, FieldHook, GroupField, NumberField, SelectField, TextareaField, TextField } from 'payload';
 
 import { canonicalPruefen, canonicalZumSpeichern } from '../../lib/seo/kanonisch';
 
@@ -188,6 +188,41 @@ export function infoFeld(name: string, label: string): GroupField {
 /** Beim Speichern: volle Adresse der eigenen Domain auf den Pfad kürzen, leer zu `null` (FA-SEO-01D). */
 const canonicalNormalisieren: FieldHook = ({ value }) => canonicalZumSpeichern(value);
 
+/**
+ * Seitentitel der SEO-Angaben. Auch die Modelle der Fahrzeugmarken nutzen ihn (FA-25-00), damit jede Seite mit eigenem
+ * Titel dieselbe Längenanzeige hat. Name und Höchstlänge bleiben, die Datenbank ändert sich nicht.
+ */
+export function seoTitelFeld(): TextField {
+  return {
+    name: 'titel',
+    type: 'text',
+    label: 'Seitentitel',
+    maxLength: 90,
+    admin: {
+      description:
+        'Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. '
+        + 'Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.',
+      // Länge und Breite unter dem Feld (FA-25-00): nur Hinweis, kein Speicherverbot.
+      components: { afterInput: ['/payload/components/SeoLaenge#SeoTitelLaenge'] },
+    },
+  };
+}
+
+/** Beschreibung der SEO-Angaben mit Zeichenanzeige (FA-25-00); wie der Titel auch in den Modellen der Fahrzeugmarken. */
+export function seoBeschreibungFeld(): TextareaField {
+  return {
+    name: 'beschreibung',
+    type: 'textarea',
+    label: 'Beschreibung',
+    maxLength: 320,
+    admin: {
+      description:
+        'Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.',
+      components: { afterInput: ['/payload/components/SeoLaenge#SeoBeschreibungLaenge'] },
+    },
+  };
+}
+
 export function seoFeld(): GroupField {
   return {
     name: 'seo',
@@ -195,30 +230,8 @@ export function seoFeld(): GroupField {
     label: 'Suchmaschinen',
     admin: { description: 'Titel und Beschreibung, wie sie bei Google erscheinen.' },
     fields: [
-      {
-        name: 'titel',
-        type: 'text',
-        label: 'Seitentitel',
-        maxLength: 90,
-        admin: {
-          description:
-            'Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. '
-            + 'Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.',
-          // Länge und Breite unter dem Feld (FA-25-00): nur Hinweis, kein Speicherverbot.
-          components: { afterInput: ['/payload/components/SeoLaenge#SeoTitelLaenge'] },
-        },
-      },
-      {
-        name: 'beschreibung',
-        type: 'textarea',
-        label: 'Beschreibung',
-        maxLength: 320,
-        admin: {
-          description:
-            'Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.',
-          components: { afterInput: ['/payload/components/SeoLaenge#SeoBeschreibungLaenge'] },
-        },
-      },
+      seoTitelFeld(),
+      seoBeschreibungFeld(),
       {
         name: 'interneLinks',
         type: 'array',
