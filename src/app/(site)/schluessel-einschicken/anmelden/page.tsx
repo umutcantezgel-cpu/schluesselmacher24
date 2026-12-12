@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RubrikAnfrageKontext } from '@/components/kundenservice/anfrage-kontext';
 import Link from 'next/link';
 
 import { PageHeader } from '@/components/layout/page-header';
@@ -60,6 +61,7 @@ export default async function EinsendungAnmeldenPage() {
           </Link>
         </p>
       </div>
+      <RubrikAnfrageKontext id="schluessel-einschicken" />
     </>
   );
 }

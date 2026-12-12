@@ -1,3 +1,4 @@
+import { RubrikAnfrageKontext } from '@/components/kundenservice/anfrage-kontext';
 import { PageHeader } from '@/components/layout/page-header';
 import { jahrInBerlin } from '@/lib/berliner-zeit';
 import { getFahrzeugkatalog } from '@/lib/data';
@@ -57,7 +58,12 @@ export async function FahrzeugAnfrageInhalt({ klasse, suchparameter }: { klasse:
   );
 }
 
-/** Ganze Anfrageseite einer neuen Klasse: Kopf als Arbeitsansicht und das Formular. */
+/** „So läuft Ihre Anfrage ab“ der Rubrik einer Klasse (M2-T06); entfällt, solange die Rubrik nicht live ist. */
+export function FahrzeugAnfrageKontext({ klasse }: { klasse: FormularKlasse }) {
+  return <RubrikAnfrageKontext id={KLASSE_RUBRIK[klasse]} />;
+}
+
+/** Ganze Anfrageseite einer neuen Klasse: Kopf als Arbeitsansicht, das Formular und der Ablauf der Rubrik. */
 export async function FahrzeugAnfrageSeite({ klasse, suchparameter }: { klasse: Exclude<FormularKlasse, 'motorrad'>; suchparameter?: Suchparameter }) {
   const formular = ANFRAGE_FORMULAR[klasse];
   const [kopf, live] = await Promise.all([kopfMit(KLASSEN_SEITEN[klasse].anfrage), rubrikLive(klasse)]);
@@ -76,6 +82,7 @@ export async function FahrzeugAnfrageSeite({ klasse, suchparameter }: { klasse: 
       <div className="shell py-8 md:py-12">
         <FahrzeugAnfrageInhalt klasse={klasse} suchparameter={suchparameter} />
       </div>
+      <FahrzeugAnfrageKontext klasse={klasse} />
     </>
   );
 }

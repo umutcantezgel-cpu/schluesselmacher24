@@ -5,7 +5,7 @@ import { getPageContent } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
 
-import { FahrzeugAnfrageInhalt, RUBRIK_PAUSIERT_LEAD, robotsNachStand, rubrikLive } from '@/components/fahrzeug-anfrage/seiten';
+import { FahrzeugAnfrageInhalt, FahrzeugAnfrageKontext, RUBRIK_PAUSIERT_LEAD, robotsNachStand, rubrikLive } from '@/components/fahrzeug-anfrage/seiten';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 
 const ROUTE = 'motorradschluessel/anfrage';
@@ -58,6 +58,7 @@ export default async function MotorradAnfragePage(props: { searchParams?: Promis
       <div className="shell py-8 md:py-12">
         <FahrzeugAnfrageInhalt klasse="motorrad" suchparameter={suchparameter} />
       </div>
+      <FahrzeugAnfrageKontext klasse="motorrad" />
     </>
   );
 }

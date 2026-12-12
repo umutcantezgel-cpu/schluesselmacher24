@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RubrikAnfrageKontext } from '@/components/kundenservice/anfrage-kontext';
 import { getBildstellen, getCollection, getFahrzeugkatalog, getPageContent, getSettings, getVehicleMakes } from '@/lib/data';
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -184,6 +185,8 @@ export default async function AutoschluesselAnfragePage(props: {
           }}
         />
       </div>
+
+      <RubrikAnfrageKontext id="autoschluessel" />
 
       <Section tone="muted" tight labelledBy="verwandt-titel">
         <SectionHeading

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AllgemeinerAnfrageKontext } from '@/components/kundenservice/anfrage-kontext';
 import Link from 'next/link';
 
 import { getBildstellen, getSettings } from '@/lib/data';
@@ -223,6 +224,8 @@ export default async function KontaktPage() {
           <KontaktFormular hilfe={hilfeAus(settings)} />
         </div>
       </Section>
+
+      <AllgemeinerAnfrageKontext />
     </>
   );
 }

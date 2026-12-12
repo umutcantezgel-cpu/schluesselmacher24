@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RubrikAnfrageKontext } from '@/components/kundenservice/anfrage-kontext';
 import Link from 'next/link';
 
 import { PageHeader } from '@/components/layout/page-header';
@@ -106,6 +107,8 @@ export default async function BeratungPage() {
           <BeratungFormular hilfe={hilfeAus(await getSettings())} />
         </div>
       </Section>
+
+      <RubrikAnfrageKontext id="beratung" mitSchritten={false} />
     </>
   );
 }

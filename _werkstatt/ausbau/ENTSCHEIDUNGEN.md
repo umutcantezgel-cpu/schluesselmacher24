@@ -1715,3 +1715,19 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Bewusst geänderte Erwartung: `schritt-pillen.test.tsx` prüft jetzt `rounded-knopf` und schließt `rounded-full` aus. Das ist eine neue Gestaltungsvorgabe, keine Lockerung (G8).
 - Nachtrag zu A-142: Die volle Testreihe fand einen Test, den der gezielte Lauf von A-142 nicht abdeckte. `schliessanlagen/page.test.tsx` zählt die Fotos außerhalb des Kaufabschnitts und sah das Signaturmotiv als viertes Bild. Der Test nimmt jetzt das Motiv „Kern“ heraus, verlangt, dass es da ist, und zählt weiter genau drei Fotos. Die Erwartung ist damit strenger, nicht lockerer. `main` war nicht betroffen.
 - Prüfungen (Skill verify, 13.12.): tsc 0, ESLint 0, Unit 450 Dateien mit 7566 Tests grün (2 übersprungen), Build ohne Fehler. Browser bei 390 und 1440 px auf Start, KI-Berater, Customizing, Service und Termin, Kontakt, Gleichschließung und Schließanlagen (14 Ansichten) ohne Mangel. Gemessene Animation der Überschriften: auf Start, Schließanlagen, Kundenservice und Shop nur der erste Kopf mit `sm24-titel-maske`, alle weiteren `none`.
+
+## A-144 · M2-T06: Anfrageseiten erklären Ablauf, Unterlagen, Nachweis und Antwortweg (2026-12-13 00:45, Orchestrator)
+
+- Anlass: Mission „Portal und Sortiment“, Meilenstein M2 (dünne Seiten). Die Erhebung M2-T01 (Onpage-Lauf 13.12.) fand 68 indexierbare Seiten unter 300 Wörtern, darunter neun Anfrage- und Formularseiten mit 129 bis 276 Wörtern.
+- Entscheidung:
+  - Neuer Baustein „So läuft Ihre Anfrage ab“ (`src/components/kundenservice/anfrage-kontext.tsx`) unter dem Formular. Er zeigt die Schritte der Rubrik mit Text (Platzhalter aus den Einstellungen), die Unterlagen, den Nachweis der Berechtigung (R13, `nachweisInWorten`), den Abschluss des Weges und den Antwortweg (Vorgangsnummer, Stand Ihres Auftrags).
+  - Alles kommt aus denselben Daten und Sätzen wie „Formulare und Anfragen“ im Kundenservice. Die Sätze dazu liegen jetzt an einer Stelle (`src/lib/kundenservice/wege.ts`: `ABSCHLUSS_TEXT`, `abschlussHeute`, `UNTERLAGE_TEXT`, `ANTWORTWEG_SATZ`), der Antwortweg im Wortlaut der Bestätigung jedes Anfrage-Weges (R1).
+  - Der Baustein erscheint nur, solange die Rubrik live ist. Bei pausierter Rubrik zeigt die Seite schon den Hinweis mit Telefon.
+  - Eingebaut in Autoschlüssel, Motorrad, die gemeinsame Fahrzeug-Anfrage (Roller, E-Scooter, Seniorenmobil, Fahrrad, „Fahrzeug nicht gefunden“), Schlüssel nach Vorlage, Einsendung anmelden und Beratung (dort ohne Schritte, die Seite zeigt den Ablauf schon).
+  - Für die Formulare ohne Rubrik („Anfrage zu einer Leistung“, Kontakt) gibt es „Antwort und passende Wege“: Antwortweg und die Wege, die einen Nachweis verlangen, gruppiert wie auf „Nachweise und Unterlagen“.
+- Ergebnis (Wörter im Hauptinhalt, eigene Zählung wie `onpage.mjs`): Autoschlüssel 489, Motorrad 333, Roller 446, Vorlage 462, Kontakt 321, Beratung 347. Unter 300 bleiben Fahrrad 279, Einsendung 290 und Anfrage zu einer Leistung 231. Sie gelten als Formularseiten mit vollständiger Erklärung; weiterer Text nur mit neuer Quelle.
+- Tests: `anfrage-kontext.test.tsx` prüft Schritte, Unterlagen, Nachweis, Abschluss, Antwortweg, keine offenen Platzhalter, „ohne Schritte“, den heutigen Abschluss beim Gehäuse, den Wegfall bei nicht live geschalteter Rubrik und im allgemeinen Baustein nur Wege mit Nachweis.
+- Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 17 Dateien mit 200 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf den neun Seiten und „Formulare und Anfragen“ (20 Ansichten) ohne Mangel. Ausschnitte angesehen: Schritte links, Liste rechts (1440), untereinander (390).
+
+### Livegang 38 (2026-12-13 00:26)
+- main per Fast-Forward 25055082 → d6fcaf09 (A-142, A-143). Ausgeliefert ab 00:21:19. `livegang/lauf.sh`: http, Vergleich und Tiefenvergleich ohne Fehler, robots.txt unverändert, alle fünf Nebendomains leiten mit 308 auf www.schluesselmacher24.de.

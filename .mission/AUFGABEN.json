@@ -227,9 +227,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "68 Seiten unter 300 Wörtern erhoben und nach Typ verteilt, 11 Ausnahmen begründet (RECHERCHE.md, onpage.json)",
+      "notes": "",
+      "done_at": "2026-12-12 23:19 UTC",
+      "done_ts": 1797117580.5405717
     },
     {
       "id": "M2-T02",
@@ -322,9 +324,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-144: AnfrageKontext auf 9 Anfrageseiten, Ablauf/Unterlagen/Nachweis/Antwortweg aus Rubrikdaten; 6 von 9 über 300 Wörter",
+      "notes": "",
+      "done_at": "2026-12-12 23:28 UTC",
+      "done_ts": 1797118087.0505102
     },
     {
       "id": "M2-T07",

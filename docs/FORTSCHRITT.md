@@ -1,6 +1,6 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 37 ist live (KI-Berater vollständig, Kundenservice und Informationsportal, Reflow 320 px,
-Bildeingang F5g); Signaturmotiv je Bereich (A-142) liegt auf dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 38 ist live (Signaturmotive A-142, Meide-Liste A-143); M2 läuft, A-144 (Anfrageseiten) liegt auf
+dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,11 +14,10 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. Z4: Treffer der Meide-Liste beheben (gleiche Einblendung auf allen Abschnitten, Pillenformen,
-   Akzentkontraste), dann Livegang 38.
+1. Z6 (M2): Leistungsseiten mit Normen und Begriffen aus Normen- und Lexikondaten (T05), dann Anleitungen (T04),
+   Ratgeber (T03), Festartikel (T02); Livegang nach jeder Welle.
 2. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
-3. Z6: Vertiefungen für die 32 dünnen Seiten (M2), nur mit belegten Inhalten.
 4. Z7: Funktionsliste-Werkzeug (A-138).
 
 ## Für dich
@@ -36,6 +35,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · Livegang 38 (d6fcaf09: A-142, A-143) live und geprüft. A-144 (M2-T06): Anfrageseiten erklären
+  Ablauf, Unterlagen, Nachweis und Antwortweg aus den Rubrikdaten (`AnfrageKontext`).
 - 2026-12-13 · A-143 Meide-Liste: Überschriften-Maske nur im ersten Abschnittskopf, Knopfradius statt Pillen,
   toter Glas-Chip entfernt. Entscheidung: Der Entwurfs-PR nach MC §4 kommt mit dem Strang M2, weil `main` nach
   jeder grünen Prüfung per Fast-Forward nachzieht und ein PR für A-142/A-143 sofort zusammengeführt wäre.

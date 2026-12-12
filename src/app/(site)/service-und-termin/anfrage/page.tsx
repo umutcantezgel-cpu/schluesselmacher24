@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AllgemeinerAnfrageKontext } from '@/components/kundenservice/anfrage-kontext';
 
 import { NAV_AREAS } from '@/lib/navigation';
 import {
@@ -81,6 +82,7 @@ export default async function AnfragePage(props: {
           anliegenVorauswahl={anliegen === 'frage' ? 'frage' : undefined}
         />
       </div>
+      <AllgemeinerAnfrageKontext />
     </>
   );
 }
