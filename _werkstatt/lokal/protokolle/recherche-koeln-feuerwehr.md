@@ -113,3 +113,27 @@ Nur Lesen. Keine Kontaktaufnahme, keine Formulare. Alle Zitate sind wörtlich au
 - https://www.wetzlar.de/medien/bindata/aemter/brandschutz/vorbeugender/TAB_Stadt_Wetzlar_2017-07-01.pdf (nur Suchtreffer)
 
 Nicht verwendet, weil es andere Städte oder Firmen sind: Aachen, Dortmund, Hannover, Bonn, Berlin, Eschweiler, Ahrweiler, Schleiden, Ludwigsburg und andere Suchtreffer. Ihre Angaben wurden nicht als Kölner Regel übernommen.
+
+## Nachtrag 12.12.2026 (nach der Gegenprüfung)
+
+1. **Fassung 2018 gefunden.** Die Gegenprüfung fand eine Kopie der Kölner Anschlussbedingungen mit „Stand: 01.11.2018“
+   unter https://www.din-14675.de/tab/TAB_Koeln_11.2018.pdf. robots.txt von din-14675.de sperrt nur `/borlabs-cookie/`
+   (und alles für einen einzelnen Bot); `/tab/` ist erlaubt. Dateigröße beim Kopfabruf gleich der Kopie der Gegenprüfung
+   (11.732.520 Byte). Gelesen: Abschnitt 2.4 (Depot der Klasse 3, zwei gleichschließende Halbzylinder, Generalschlüssel
+   oder Satz aus höchstens drei Schließmedien doppelt, Nachrüsten auf zweiten Steckplatz, höchstens drei verschiedene
+   Schlüssel, Stahldrahtplombe etwa 125 mm erst im Beisein der Feuerwehr, elektronische Schlüssel stets nach Absprache,
+   Kartensysteme im Regelfall abgelehnt, Vereinbarungen bei der Abteilung Gefahrenvorbeugung). Offene Punkte 3 und 4 oben
+   sind damit für die Fassung 2018 belegt, nicht für die heute geltende Fassung.
+2. **Der frühere Satz „die öffentlich einsehbare Fassung trägt den Stand Mai 2010 … aktuelle Fassung auf Wunsch“ war
+   falsch.** Er ist im Hub ersetzt (L-015). Welche Fassung gilt, bleibt offen (ML-004).
+3. **Abruf der Fassung 2010 über einen gesperrten Pfad.** Die erste Recherche hat
+   https://epflicht.ulb.uni-bonn.de/download/pdf/335211 abgerufen. robots.txt der ULB Bonn sperrt `/download/`. Das war ein
+   Verstoß gegen G1. Der Beleg zeigt jetzt auf die erlaubte Titelseite
+   https://epflicht.ulb.uni-bonn.de/content/titleinfo/335211 (Titel, „Stand: Mai 2010“, URN urn:nbn:de:hbz:5:2-131592,
+   E-Pflicht-Sammlung). Der Download-Pfad wird nicht mehr abgerufen.
+4. **Feuerwehrgebührensatzung.** Sie nennt „Punkt 11 der Anschlussbedingungen für die Anschaltung von
+   Brandmeldeanlagen AÜA der Stadt Köln“ ohne Fassung. In der Fassung 2010 ist Punkt 11 „Kostenersatz und Entgelte“, in
+   der Fassung 2018 „Änderungen und Erweiterungen bestehender Brandmeldeanlagen“. Daraus folgt keine sichere Aussage
+   zur Fassung; der Hub sagt nur, dass die Satzung keine Fassung nennt.
+5. **Abteilung Gefahrenvorbeugung.** Die Seite der Stadt richtet sich an „Fachanwenderin oder Fachanwender“; der Hub
+   sagt deshalb „Fachleuten stellt … auf Wunsch zur Verfügung“.

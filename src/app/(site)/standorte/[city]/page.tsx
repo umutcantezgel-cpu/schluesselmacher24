@@ -64,7 +64,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   const hub = stadtHub(city.slug);
   if (hub && hub.gemeindeschluessel === city.gemeindeschluessel) {
     const daten = await hubDatenLaden(hub, city, settings);
-    return <HubSeite daten={daten} city={city} settings={settings} />;
+    return <HubSeite daten={daten} city={city} />;
   }
 
   // Die Werkstatt steht in den Einstellungen (Werkstattadresse, sonst Firmensitz). Liegt sie in dieser Gemeinde, zeigt die

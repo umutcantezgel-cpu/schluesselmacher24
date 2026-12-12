@@ -83,7 +83,8 @@ export interface StadtHub {
    */
   informationsgewinn: string[];
   brandschutz: { titel: string; einleitung: Aussage[]; zustaendigkeiten: Zustaendigkeit[]; schliessplan: string };
-  rettungswege: { titel: string; einleitung: string; regeln: Regel[]; denkmal: Aussage[] };
+  /** `folge`: eigene Einschätzung für die Schließtechnik (ohne Beleg), sichtbar als solche gekennzeichnet. */
+  rettungswege: { titel: string; einleitung: string; folge: string; regeln: Regel[]; denkmal: Aussage[] };
   bestaende: { titel: string; einleitung: string; eintraege: Bestand[]; hinweis: string };
   umland: { titel: string; einleitung: string; radiusKm: number; mindestEinwohner: number; aussagen: Aussage[] };
   /** Stadtbezogene Hinweise zum Versand; der Ablauf selbst ist für alle Hubs gleich und kommt aus dem Rubriken-Modell. */

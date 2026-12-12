@@ -8,11 +8,16 @@ Stand: offen (im Auftrag nicht ausgefüllt). Der Hub Köln hat keine Werkstatt i
 vor Ort. Er bietet Versand, Einsenden, Anfrage und belegtes Wissen zu Köln. Die Indexsperre `stadtIndexierbar` hält ihn
 deshalb auf noindex und außerhalb der Sitemap.
 
-Frage: Sollen Hubs, die die Prüfung bestehen, aber nur Versand bieten, indexierbar werden? Wenn ja, braucht es eine
-ausdrückliche Regel in `src/lib/rechtliches/indexierung.ts` (Hub bestanden als eigener Leistungsweg). Diese Änderung
-gehört dem Orchestrator und lockert keine Prüfung, sondern fügt einen belegten Weg hinzu.
+Frage: Sollen Hubs, die die Prüfung bestehen, aber nur Versand bieten, indexierbar werden?
 
-Vorschlag: nein, bis Köln vom Inhaber gelesen ist. Danach für Hubs mit bestandener Prüfung ja.
+Was dagegen steht: AUFTRAG R2 verbietet Brückenseiten, und AUFTRAG Abschnitt 13 sagt ausdrücklich, Stadt-Hubs bleiben auf
+noindex, bis ein aktiver Partner mit echten Angaben hinterlegt ist. Ein „ja“ wäre deshalb keine Auslegung, sondern eine
+Änderung dieser Regel durch den Inhaber, mit Eintrag in den Entscheidungen des Orchestrators und einer neuen Bedingung in
+`src/lib/rechtliches/indexierung.ts`, die der Orchestrator schreibt. Vorher müssten ML-006 (Leiste im Kopf) und die
+Gegenprüfung des jeweiligen Hubs erledigt sein.
+
+Vorschlag: nein. Die Hubs bleiben noindex, solange Abschnitt 13 gilt. Bis dahin sind sie unter ihrer Adresse erreichbar,
+aber nirgends verlinkt (L-004). Ändern Sie die Regel, schreiben Sie bitte den neuen Wortlaut dazu.
 
 ## ML-002 · Wellenfolge
 
@@ -24,10 +29,13 @@ Düsseldorf, Mainz, Wiesbaden. Danach Berlin, Hamburg, München, Stuttgart, Dort
 Die Bildaufträge für Köln liegen in `_werkstatt/lokal/bilder/auftraege/koeln/`. Sollen sie im selben Ablauf wie Runde 7
 erzeugt werden? Bis dahin zeigt der Hub nur die Zeichnung im Kopf.
 
-## ML-004 · Aktuelle Kölner Anschlussbedingungen
+## ML-004 · Geltende Fassung der Kölner Anschlussbedingungen
 
-Die öffentlich einsehbare Fassung ist von Mai 2010. Die Abteilung Gefahrenvorbeugung gibt die aktuelle Fassung auf
-Wunsch heraus. Möchten Sie sie anfordern? Kontakt nimmt diese Sitzung nicht auf (G5).
+Öffentlich einsehbar sind zwei Fassungen: Stand Mai 2010 (E-Pflicht-Sammlung der ULB Bonn) und Stand 01.11.2018 (Kopie
+auf dem Fachportal din-14675.de). Welche heute gilt, ist nicht belegt; der Hub sagt das so. Die Abteilung
+Gefahrenvorbeugung der Feuerwehr Köln stellt Fachleuten die Anschlussbedingungen auf Wunsch zur Verfügung. Möchten Sie
+dort nach der geltenden Fassung fragen? Kontakt nimmt diese Sitzung nicht auf (G5). (Korrigiert am 12.12.2026: Die
+frühere Fassung dieser Frage nannte nur 2010.)
 
 ## ML-005 · Bitte im Orchestrator: Hub-Belege im Admin
 
@@ -44,3 +52,28 @@ sagt, dass es dort keine Einsätze vor Ort gibt. Kopf und Layout gehören dem Or
 Vorschlag: auf Hubs ohne Vor-Ort-Weg die Zeile „Notdienst rund um die Uhr“ um den Ort ergänzen („Notdienst in Wetzlar
 und Umgebung“, nur wenn der Inhaber das so freigibt) oder auf diesen Seiten ausblenden. Der Wortlaut bleibt Sache des
 Inhabers (FA-23).
+
+## ML-007 · Bitte im Orchestrator: alter Köln-Eintrag in den Startwerten
+
+`content/startwerte/2026-10-25/cities.json` enthält einen älteren Köln-Eintrag (40 km Radius, „Schlüsseldienst und
+Autoschlüssel in Köln“, Platzhalter für eine Anfahrtszeit). Der Seed übernimmt nach Lesart der Gegenprüfung nur die
+SEO-Felder. In einer Datenbank, die aus diesen Startwerten befüllt wurde, kann der alte Text deshalb noch stehen und im
+Admin oder bei Payload als Datenquelle erscheinen. Diese Sitzung ändert weder Startwerte noch Datenbank (`content/**`
+außer cities.json ist gesperrt). Bitte vor einem Livegang prüfen, ob die Datenbank den Köln-Datensatz aus
+`content/cities.json` hat.
+
+## ML-008 · Bitte im Orchestrator: Titel in der Verweisliste
+
+`quellenAusOrten` in `src/components/seo/verweise.ts` setzt für jede indexierbare Ortsseite den Titel „Schlüssel- und
+Schließtechnik in {Ort}“ und verweist von jeder angebotenen Leistung zurück auf den Ort. Für einen Hub, der nur Versand
+bietet, passt das nicht. Solange Hubs noindex sind (ML-001), wirkt es nicht. Wird ML-001 mit „ja“ beantwortet, braucht
+die Funktion den Titel des Hubs.
+
+## ML-009 · Bitte im Orchestrator: Fokus unter der Aktionsleiste am Telefon
+
+Bei 390 px Breite landet ein per Tab fokussiertes Element im unteren Bildrand oft ganz unter der festen Aktionsleiste
+(„Autoschlüssel · Nach Code · Termin anfragen · Anrufen“). Gemessen am 12.12.2026 nach dem Scrollen: Hub Köln 14 von 80
+Tab-Halten teilweise oder ganz verdeckt, die bestehende Ortsseite Wetzlar 9. Das berührt WCAG 2.2 Kriterium 2.4.11
+(Fokus nicht verdeckt), wo ein Element ganz verdeckt ist. In `src/app/(site)/globals.css` gibt es `scroll-padding-bottom`
+nur für Abläufe (`.sm24-ablauf`). Vorschlag: unter 768 px ein `scroll-padding-bottom` in Höhe der Leiste für alle Seiten
+mit `[data-aktionsleiste]`. `globals.css` und das Layout gehören dem Orchestrator.

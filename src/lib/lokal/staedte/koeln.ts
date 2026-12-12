@@ -16,15 +16,15 @@ export const KOELN: StadtHub = {
     + 'Außerdem steht hier, was in Köln für Schließtechnik gilt: die Anschlussbedingungen der Feuerwehr, das Landesrecht in Nordrhein-Westfalen und die großen Gebäudebestände der Stadt.',
   gewichtung: ['leistungen', 'bestaende', 'brandschutz', 'rettungswege', 'versand', 'umland'],
   informationsgewinn: [
-    'Kölner Anschlussbedingungen für Brandmeldeanlagen mit Stand, Fundstelle und ihrer Folge für den Schließplan (zwei Halbzylinder der Schließanlage im Depot).',
-    'Türregeln der Sonderbauverordnung NRW je Gebäudeart mit Paragraf, dazu Denkmalrecht mit zuständiger Behörde.',
+    'Kölner Anschlussbedingungen für Brandmeldeanlagen in beiden öffentlich einsehbaren Fassungen (2010 und 2018), mit Fundstelle und ihrer Folge für den Schließplan (zwei Halbzylinder der Schließanlage im Depot, höchstens drei Schlüssel).',
+    'Türregeln aus Landesbauordnung, Sonderbauverordnung, Krankenhausbaurichtlinie und Arbeitsstättenverordnung je Gebäudeart mit Fundstelle, dazu Denkmalrecht mit zuständiger Behörde.',
     'Belegte Gebäudebestände der Stadt (Wohnungen, Schulstandorte, Hochschulen) und was sie für Schließanlagen bedeuten.',
     'Ehrliche Trennung von Versand und Vor-Ort-Leistung, mit Luftlinie zur Werkstatt und Umland aus dem amtlichen Gemeindeverzeichnis.',
   ],
   bestaende: {
     titel: 'Große Gebäudebestände in Köln',
     einleitung:
-      'Viele Türen, viele Nutzer und häufige Wechsel bei Mietern und Personal sind in Köln der Normalfall. Die Zahlen stammen von der Stadt Köln.',
+      'Die Zahlen in diesem Abschnitt stammen von der Stadt Köln. Darunter steht jeweils, was ein Bestand dieser Größe für die Schließtechnik bedeutet.',
     eintraege: [
       {
         art: 'wohnen',
@@ -33,13 +33,13 @@ export const KOELN: StadtHub = {
         text: 'So viele Wohnungen zählte die Stadt Köln Ende 2024 in ihrer Auswertung der Bautätigkeitsstatistik.',
         belege: ['koeln-wohnungen'],
         folge:
-          'In Mehrfamilienhäusern soll ein Schlüssel oft Wohnungstür, Haustür und Keller schließen. Das leistet eine Schließanlage; mit Sicherungskarte bestellt beim Mieterwechsel nur nach, wer dazu berechtigt ist.',
+          'In Mehrfamilienhäusern soll ein Schlüssel oft Wohnungstür, Haustür und Keller schließen. Das leistet eine Schließanlage. Mit Sicherungskarte bestellt beim Mieterwechsel nur nach, wer dazu berechtigt ist.',
       },
       {
         art: 'schulen',
         zahl: '292',
         einheit: 'Schulstandorte der Stadt',
-        text: 'Die Gebäudewirtschaft der Stadt Köln betreut nach eigener Angabe 292 Schulstandorte, 87 Verwaltungsgebäude und 76 Kindertagesstätten.',
+        text: 'Die Gebäudewirtschaft der Stadt Köln bewirtschaftet nach eigener Angabe 292 Schulstandorte, 87 Verwaltungsgebäude und 76 Kindertagesstätten.',
         belege: ['koeln-gebaeudewirtschaft'],
         folge:
           'Bei Beständen dieser Größe trägt der Schließplan: Er legt fest, welcher Schlüssel welche Tür schließt. Geht ein Schlüssel verloren, sind nur die Zylinder zu tauschen, die er schließt.',
@@ -61,58 +61,92 @@ export const KOELN: StadtHub = {
     einleitung: [
       {
         text:
-          'Läuft eine Brandmeldeanlage bei der Feuerwehr Köln auf, muss die Feuerwehr das Gebäude ohne Gewalt betreten können. Die Kölner Anschlussbedingungen verlangen dafür, in Absprache mit der Feuerwehr, ein Feuerwehr-Schlüsseldepot (FSD) und ein Freischaltelement (FSE), das vom VdS anerkannt ist, der Prüfstelle der Sachversicherer. Über das Freischaltelement löst die Feuerwehr die Übertragungseinrichtung aus.',
-        belege: ['koeln-tab-bma'],
+          'Eine Brandmeldeanlage kann einen Alarm direkt an die Feuerwehr Köln melden. Das Gerät dafür heißt Übertragungseinrichtung. '
+          + 'Für solche Anlagen verlangen die Kölner Anschlussbedingungen, dass die Feuerwehr das Gebäude ohne Gewalt betreten kann. '
+          + 'Dazu gehört, in Absprache mit der Feuerwehr, ein Feuerwehr-Schlüsseldepot (FSD). Das ist ein gesicherter Behälter für Gebäudeschlüssel, in der Regel neben dem Feuerwehrzugang. '
+          + 'Über ein Freischaltelement (FSE) löst die Feuerwehr die Übertragungseinrichtung aus. Depot und Freischaltelement müssen vom VdS anerkannt sein, der Prüfstelle der Sachversicherer.',
+        belege: ['koeln-tab-bma', 'koeln-tab-bma-2018'],
       },
       {
         text:
-          'Im Depot sitzen, wenn im Planungsgespräch nichts anderes vereinbart ist, zwei Halbzylinder Ihrer Schließanlage, die zwei Generalschlüssel aufnehmen. Je Objekt dürfen höchstens drei Schlüssel an einem gesicherten Generalschlüsselbund hängen. Elektronische Schlüssel brauchen eine Absprache mit der Feuerwehr Köln.',
-        belege: ['koeln-tab-bma'],
+          'Im Depot sitzen zwei gleichschließende Halbzylinder Ihrer Schließanlage, wenn im Planungsgespräch nichts anderes vereinbart ist. '
+          + 'Ein Halbzylinder ist ein Schließzylinder, der nur von einer Seite schließt. '
+          + 'In die beiden Zylinder gehören zwei gleiche Generalschlüssel. Generalschlüssel heißt hier: ein Schlüssel, mit dem die Feuerwehr in jeden überwachten Raum kommt.',
+        belege: ['koeln-tab-bma', 'koeln-tab-bma-2018'],
       },
       {
         text:
-          'Die öffentlich einsehbare Fassung der Anschlussbedingungen trägt den Stand Mai 2010. Die Feuerwehrgebührensatzung der Stadt vom 16. Dezember 2024 verweist weiter auf sie. Die aktuelle Fassung gibt die Abteilung Gefahrenvorbeugung der Feuerwehr Köln auf Wunsch heraus.',
-        belege: ['koeln-tab-bma', 'koeln-gebuehrensatzung', 'koeln-brandmeldeanlagen'],
+          'Die Fassung von 2018 regelt dazu genauer: Verlangt ist ein Depot der Klasse 3. Statt eines Generalschlüssels ist ein Satz aus höchstens drei Schlüsseln möglich. '
+          + 'Die Schließanlage ist so abzustimmen, dass die Feuerwehr mit höchstens drei verschiedenen Schlüsseln auskommt. '
+          + 'Jeder Schlüsselsatz bekommt eine Plombe aus Stahldraht, die erst im Beisein der Feuerwehr angebracht wird. '
+          + 'Elektronische Schlüssel brauchen in beiden Fassungen eine Absprache mit der Feuerwehr Köln. Kartensysteme lehnt sie nach der Fassung von 2018 im Regelfall ab.',
+        belege: ['koeln-tab-bma-2018', 'koeln-tab-bma'],
+      },
+      {
+        text:
+          'Öffentlich einsehbar sind zwei Fassungen der Anschlussbedingungen: Stand Mai 2010 in der E-Pflicht-Sammlung der Universitäts- und Landesbibliothek Bonn und Stand 1. November 2018 als Kopie auf einem Fachportal. '
+          + 'Welche Fassung heute gilt, konnten wir nicht feststellen. Die Feuerwehrgebührensatzung der Stadt vom 16. Dezember 2024 nennt die Anschlussbedingungen, aber keine Fassung. '
+          + 'Fachleuten stellt die Abteilung Gefahrenvorbeugung der Feuerwehr Köln die Anschlussbedingungen auf Wunsch zur Verfügung.',
+        belege: ['koeln-tab-bma', 'koeln-tab-bma-2018', 'koeln-gebuehrensatzung', 'koeln-brandmeldeanlagen'],
       },
     ],
     zustaendigkeiten: [
       {
         thema: 'Brandmeldeanlagen und Anschlussbedingungen',
         stelle: 'Feuerwehr Köln, Abteilung Gefahrenvorbeugung',
-        hinweis: 'Berät und stellt die technischen Anschlussbedingungen auf Wunsch zur Verfügung.',
-        belege: ['koeln-brandmeldeanlagen'],
-      },
-      {
-        thema: 'Feuerwehr-Laufkarten',
-        stelle: 'Feuerwehr Köln, Abteilung Informationssysteme (Stand 2010)',
-        hinweis: 'Je Meldergruppe liegt eine Laufkarte an der Brandmelderzentrale; die Muster sind mit dieser Abteilung abzustimmen.',
-        belege: ['koeln-tab-bma'],
+        hinweis: 'Berät Fachleute und stellt die technischen Anschlussbedingungen auf Wunsch zur Verfügung. Dort fordern Sie auch die besonderen Vereinbarungen zum Schlüsseldepot an.',
+        belege: ['koeln-brandmeldeanlagen', 'koeln-tab-bma-2018'],
       },
       {
         thema: 'Veränderungen an Baudenkmälern',
         stelle: 'Stadt Köln als Untere Denkmalbehörde',
-        hinweis: 'Erteilt die Erlaubnis, bevor Türen, Schlösser oder Beschläge eines Baudenkmals verändert werden.',
+        hinweis: 'Erteilt die Erlaubnis, bevor ein Baudenkmal verändert wird. Das kann auch Türen, Schlösser und Beschläge betreffen.',
         belege: ['nrw-dschg'],
       },
     ],
     schliessplan:
-      'Für Ihren Schließplan heißt das: Planen Sie die zwei Generalschlüssel und die zwei Halbzylinder für das Depot von Anfang an als eigene Zeilen ein, und klären Sie mit der Feuerwehr, welche Türen diese Schlüssel schließen sollen. Zylinder und Schlüssel der Anlage liefern wir nach Ihrem Plan. Depot, Brandmeldeanlage und Freischaltelement gehören in die Hand der Fachfirma, die die Brandmeldeanlage errichtet.',
+      'Für Ihren Schließplan heißt das: Planen Sie die zwei Generalschlüssel und die zwei Halbzylinder für das Depot von Anfang an als eigene Zeilen ein. '
+      + 'Klären Sie mit der Feuerwehr, welche Türen diese Schlüssel schließen sollen. Wollen Sie elektronische Schlüssel einsetzen, sprechen Sie das früh mit der Feuerwehr ab. '
+      + 'Zylinder und Schlüssel der Anlage liefern wir nach Ihrem Plan. Depot, Brandmeldeanlage und Freischaltelement gehören in die Hand der Fachfirma, die die Brandmeldeanlage errichtet.',
   },
   rettungswege: {
     titel: 'Rettungswege und Panikfunktion in Nordrhein-Westfalen',
     einleitung:
-      'Ob eine Tür im Rettungsweg von innen ohne Schlüssel aufgehen muss, regelt das Land. In Köln gelten die Landesbauordnung und die Sonderbauverordnung von Nordrhein-Westfalen. Wo eine Tür während des Betriebs von innen leicht zu öffnen sein muss, ist ein Panikschloss mit passendem Zylinder der übliche Weg; welche Ausführung genügt, klärt die Brandschutzplanung Ihres Gebäudes.',
+      'Ob eine Tür im Rettungsweg von innen ohne Schlüssel aufgehen muss, regeln das Land und, für Arbeitsstätten, der Bund. '
+      + 'In Köln gelten die Landesbauordnung und die Sonderbauverordnung von Nordrhein-Westfalen, für Krankenhäuser auch die Krankenhausbaurichtlinie des Landes.',
+    folge:
+      'Wo eine Tür von innen jederzeit leicht aufgehen muss, ist ein Panikschloss mit passendem Zylinder ein üblicher Weg. Welche Ausführung genügt, klärt die Brandschutzplanung Ihres Gebäudes.',
     regeln: [
       {
         fundstelle: '§ 33 Abs. 1 BauO NRW',
-        geltung: 'Wohnungen, Praxen, Betriebsstätten',
-        text: 'In jedem Geschoss mit Aufenthaltsräumen braucht es mindestens zwei voneinander unabhängige Rettungswege ins Freie. Beide dürfen im Geschoss über denselben notwendigen Flur führen.',
+        geltung: 'Wohnungen, Praxen, selbstständige Betriebsstätten',
+        text:
+          'In jedem Geschoss mit Aufenthaltsräumen müssen mindestens zwei voneinander unabhängige Rettungswege ins Freie vorhanden sein. '
+          + 'Aufenthaltsräume sind Räume, in denen sich Menschen nicht nur vorübergehend aufhalten sollen oder können. '
+          + 'Beide Rettungswege dürfen im Geschoss über denselben notwendigen Flur führen. '
+          + 'Für eingeschossige Einheiten zu ebener Erde genügt einer, wenn im Brandfall ein direkter Ausgang ins Freie die Rettung ermöglicht.',
         belege: ['nrw-bauo'],
+      },
+      {
+        fundstelle: '§ 36 Abs. 1 und 3 BauO NRW',
+        geltung: 'Notwendige Flure',
+        text:
+          'Notwendige Flure sind die Flure, über die der Rettungsweg zum Ausgang in einen notwendigen Treppenraum oder ins Freie führt. '
+          + 'Sie sind durch nicht abschließbare, rauchdichte und selbstschließende Abschlüsse in Rauchabschnitte zu unterteilen.',
+        belege: ['nrw-bauo'],
+      },
+      {
+        fundstelle: 'Anhang Nr. 2.3 Abs. 2 ArbStättV',
+        geltung: 'Arbeitsstätten',
+        text:
+          'Türen im Verlauf von Fluchtwegen und Türen von Notausgängen müssen sich von innen ohne besondere Hilfsmittel jederzeit leicht öffnen lassen, solange Beschäftigte in der Arbeitsstätte sind. '
+          + 'Türen von Notausgängen müssen sich nach außen öffnen lassen.',
+        belege: ['bund-arbstaettv'],
       },
       {
         fundstelle: '§ 9 Abs. 3 SBauVO NRW',
         geltung: 'Versammlungsstätten',
-        text: 'Türen in Rettungswegen schlagen in Fluchtrichtung auf und haben keine Schwellen. Solange Personen in der Versammlungsstätte sind, müssen sie jederzeit von innen leicht und in voller Breite aufgehen.',
+        text: 'Türen in Rettungswegen müssen in Fluchtrichtung aufschlagen und dürfen keine Schwellen haben. Solange Personen in der Versammlungsstätte sind, müssen sie jederzeit von innen leicht und in voller Breite aufgehen.',
         belege: ['nrw-sbauvo'],
       },
       {
@@ -124,7 +158,7 @@ export const KOELN: StadtHub = {
       {
         fundstelle: '§ 31 Abs. 3 SBauVO NRW',
         geltung: 'Versammlungsstätten im Betrieb',
-        text: 'Während des Betriebs sind alle Türen von Rettungswegen unverschlossen.',
+        text: 'Während des Betriebs müssen alle Türen von Rettungswegen unverschlossen sein.',
         belege: ['nrw-sbauvo'],
       },
       {
@@ -134,26 +168,36 @@ export const KOELN: StadtHub = {
         belege: ['nrw-sbauvo'],
       },
       {
-        fundstelle: '§ 74 Abs. 3 SBauVO NRW',
+        fundstelle: '§ 74 Abs. 1 bis 3 SBauVO NRW',
         geltung: 'Verkaufsstätten',
-        text: 'Türen in Rettungswegen und ins Freie schlagen nur in Fluchtrichtung auf, haben keine Schwellen und gehen während der Betriebszeit von innen leicht in voller Breite auf. Elektrische Verriegelungen sind nur zulässig, wenn die Türen im Gefahrenfall jederzeit geöffnet werden können.',
+        text:
+          'Das gilt für Türen notwendiger Treppenräume, für Türen notwendiger Flure für Kundinnen und Kunden und für Türen ins Freie. '
+          + 'Sie dürfen nur in Fluchtrichtung aufschlagen und keine Schwellen haben. Während der Betriebszeit müssen sie von innen leicht in voller Breite zu öffnen sein. '
+          + 'Elektrische Verriegelungen sind nur zulässig, wenn die Türen im Gefahrenfall jederzeit geöffnet werden können.',
         belege: ['nrw-sbauvo'],
       },
       {
         fundstelle: 'Nr. 5.5 KhBauR NRW',
         geltung: 'Krankenhäuser',
-        text: 'Türen, die zur sicheren Unterbringung von Personen verschlossen bleiben, muss das Personal im Gefahrenfall ohne Zeitverzug öffnen können.',
+        text:
+          'Türen im Zuge von Rettungswegen müssen in Fluchtrichtung aufschlagen, bei zwei Fluchtrichtungen in Richtung des ersten Rettungswegs. '
+          + 'Sie müssen von innen leicht in voller Breite zu öffnen sein und dürfen keine Schwellen haben. '
+          + 'Türen, die zur sicheren Unterbringung von Personen verschlossen bleiben, muss das Personal im Gefahrenfall ohne Zeitverzug öffnen können. '
+          + 'Ihre elektrischen Verriegelungen richten sich nach der Muster-Richtlinie über elektrische Verriegelungssysteme von Türen in Rettungswegen (Fassung Dezember 1997, in der jeweils geltenden Fassung).',
         belege: ['nrw-khbaur'],
       },
     ],
     denkmal: [
       {
         text:
-          'Wer ein Baudenkmal oder einen Teil davon verändern will, braucht nach § 9 Abs. 1 DSchG NRW die Erlaubnis der Unteren Denkmalbehörde. Das kann auch historische Türen, Schlösser und Beschläge betreffen; ausgenommen sind Instandsetzungen an Teilen, die für den Denkmalwert ohne Bedeutung sind.',
+          'Wer ein Baudenkmal oder einen Teil davon verändern will, braucht nach § 9 Abs. 1 DSchG NRW die Erlaubnis der Unteren Denkmalbehörde. Das kann auch historische Türen, Schlösser und Beschläge betreffen. Ausgenommen sind Instandsetzungen an Teilen, die für den Denkmalwert ohne Bedeutung sind.',
         belege: ['nrw-dschg'],
       },
       {
-        text: 'Untere Denkmalbehörden sind nach § 21 Abs. 1 DSchG NRW die Gemeinden, in Köln also die Stadt Köln. Fragen Sie dort nach, bevor Sie in einem Baudenkmal ein Schloss oder einen Zylinder tauschen lassen.',
+        text:
+          'Untere Denkmalbehörden sind nach § 21 Abs. 1 DSchG NRW die Gemeinden, in Köln also die Stadt Köln. '
+          + 'Ist das Land, der Bund oder eine der in § 38a Abs. 2 genannten Einrichtungen als Eigentümer oder Nutzer betroffen, entscheidet nach § 21 Abs. 4 die Bezirksregierung. '
+          + 'Fragen Sie nach, bevor Sie in einem Baudenkmal ein Schloss oder einen Zylinder tauschen lassen.',
         belege: ['nrw-dschg'],
       },
     ],
@@ -187,9 +231,17 @@ export const KOELN: StadtHub = {
     {
       id: 'koeln-tab-bma',
       titel: 'Anschlussbedingungen für die Anschaltung von Brandmeldeanlagen an die AÜA der Stadt Köln',
-      herausgeber: 'Stadt Köln, Der Oberbürgermeister, Berufsfeuerwehr (Pflichtexemplar der ULB Bonn)',
-      url: 'https://epflicht.ulb.uni-bonn.de/download/pdf/335211',
+      herausgeber: 'Stadt Köln, Der Oberbürgermeister (E-Pflicht-Sammlung der ULB Bonn)',
+      url: 'https://epflicht.ulb.uni-bonn.de/content/titleinfo/335211',
       stand: 'Stand Mai 2010',
+      abgerufen: '2026-12-12',
+    },
+    {
+      id: 'koeln-tab-bma-2018',
+      titel: 'Anschlussbedingungen für die Anschaltung von Brandmeldeanlagen an die Alarmübertragungsanlage der Stadt Köln',
+      herausgeber: 'Stadt Köln, Berufsfeuerwehr (Kopie auf dem Fachportal din-14675.de)',
+      url: 'https://www.din-14675.de/tab/TAB_Koeln_11.2018.pdf',
+      stand: 'Stand 01.11.2018',
       abgerufen: '2026-12-12',
     },
     {
@@ -220,7 +272,14 @@ export const KOELN: StadtHub = {
       titel: 'Verordnung über Bau und Betrieb von Sonderbauten (Sonderbauverordnung, SBauVO)',
       herausgeber: 'Land Nordrhein-Westfalen, recht.nrw.de',
       url: 'https://recht.nrw.de/lrgv/rechtsverordnung/15112019-verordnung-ueber-bau-und-betrieb-von-sonderbauten/',
-      stand: 'Fassung vom 15.11.2019',
+      stand: 'Fassung gültig ab 15.11.2019',
+      abgerufen: '2026-12-12',
+    },
+    {
+      id: 'bund-arbstaettv',
+      titel: 'Verordnung über Arbeitsstätten (Arbeitsstättenverordnung, ArbStättV), Anhang',
+      herausgeber: 'Bundesministerium der Justiz, gesetze-im-internet.de',
+      url: 'https://www.gesetze-im-internet.de/arbst_ttv_2004/anhang.html',
       abgerufen: '2026-12-12',
     },
     {
@@ -233,7 +292,7 @@ export const KOELN: StadtHub = {
     },
     {
       id: 'nrw-dschg',
-      titel: 'Gesetz zum Schutz und zur Pflege der Denkmäler im Land Nordrhein-Westfalen (Denkmalschutzgesetz, DSchG NRW)',
+      titel: 'Nordrhein-westfälisches Denkmalschutzgesetz (Denkmalschutzgesetz, DSchG NRW) vom 13. April 2022',
       herausgeber: 'Land Nordrhein-Westfalen, recht.nrw.de',
       url: 'https://recht.nrw.de/lrgv/gesetz/01092026-denkmalschutzgesetz-dschg-nrw',
       stand: 'Fassung gültig ab 01.09.2026',

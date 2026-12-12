@@ -51,7 +51,7 @@ Die Wege kommen aus `content/rubriken.json` (nur Status live), mit Abschluss und
 und Schließanlagen zeigt der Hub zusätzlich, dass weitere Schlüssel nur mit Sicherungskarte nachbestellt werden, mit
 derselben Adresse wie die Navigation (R13).
 
-## L-009 · Erreichbarkeit nur im Werkstattblock, kein Abschlussband
+## L-009 · Erreichbarkeit nur im Werkstattblock, kein Abschlussband (ersetzt durch L-014)
 
 Die Erreichbarkeit im Wortlaut des Inhabers (Komponente `Erreichbarkeit`) steht auf dem Hub nur im Block „Werkstatt in
 …“, nach dem Satz, dass es in der Stadt keine Einsätze vor Ort gibt. Das dunkle Abschlussband mit „Notdienst rund um
@@ -73,6 +73,40 @@ zusätzlich in der Tabelle.
 ## L-012 · Was für Köln nicht verwendet wird
 
 Nicht belegt oder nicht aktuell genug und deshalb weggelassen: Zahl der Kliniken, Konzessionär der Alarmübertragung,
-Namen von Ansprechpersonen, Bestandszahlen der GAG (Seite ohne Stand), EltVTR-Fassung in NRW, Schulbaurichtlinie, DIN-Normen
+Namen von Ansprechpersonen, Bestandszahlen der GAG (Seite ohne Stand), eine eigene Darstellung der EltVTR (genannt nur, wo die KhBauR sie nennt), Schulbaurichtlinie, DIN-Normen
 zu Notausgangs- und Paniktürverschlüssen (nur zur Einordnung recherchiert), Dom und andere Wahrzeichen (für Schließtechnik
 ohne Bezug).
+
+## L-013 · Brotkrume ohne „Einsatzgebiete“ (Gegenprüfung W2)
+
+Die Übersicht /standorte heißt „Einsatzgebiete“. Köln ist keins: Der Hub sagt selbst, dass es dort keine Einsätze vor
+Ort gibt. Die Brotkrume (sichtbar und in den Strukturdaten) lautet deshalb nur „Start › Köln“. Die Übersicht bleibt
+unverändert (L-004). Kehrt ein Hub mit Vor-Ort-Weg zurück, kann er die Stufe wieder bekommen.
+
+## L-014 · Keine Erreichbarkeitsangabe auf dem Hub (ersetzt L-009, Gegenprüfung W1)
+
+Auch im Werkstattblock zeigt der Hub keine Erreichbarkeit mehr. Die Zeilen des Inhabers („24 Stunden erreichbar“,
+„Notdienst rund um die Uhr“) gelten für die Werkstatt und ihre Umgebung. Auf einer Seite mit Stadtnamen im Titel kann ein
+Leser sie als Zusage für diese Stadt verstehen (R9, UWG). Die Werkstatt erscheint mit Anschrift und Luftlinie. Die
+Leiste im Seitenkopf bleibt Sache des Orchestrators (ML-006).
+
+## L-015 · Zwei Fassungen der Kölner Anschlussbedingungen (Gegenprüfung B1)
+
+Öffentlich einsehbar sind die Fassung Mai 2010 (E-Pflicht-Sammlung der ULB Bonn, Titelseite statt Download-Pfad, weil
+robots.txt `/download/` sperrt) und die Fassung 01.11.2018 (Kopie auf din-14675.de, robots.txt erlaubt `/tab/`). Welche
+gilt, ist nicht belegt. Der Hub nennt beide, sagt das offen und nennt die Regeln der Fassung 2018 ausdrücklich als
+solche (Depot Klasse 3, höchstens drei Schlüssel, Stahldrahtplombe, Kartensysteme im Regelfall abgelehnt). Die Behauptung
+„aktuelle Fassung auf Wunsch“ entfällt. Die Zeile „Laufkarten, Abteilung Informationssysteme (Stand 2010)“ entfällt, weil
+2018 eine andere Stelle nennt und Laufkarten für Schließtechnik keine Folge haben.
+
+## L-016 · Inhaltsverzeichnis im Kopf (Gegenprüfung H10)
+
+Der Hub hat sechs Abschnitte und die Quellen. Nach AUFTRAG Abschnitt 13 bekommt er ein Inhaltsverzeichnis mit Ankern
+(„Auf dieser Seite“), aus denselben Titeln wie die Abschnitte. Kein Lesefortschritt, keine haftende Leiste: Das bleibt
+den Ratgebern vorbehalten.
+
+## L-017 · Eigene Einschätzung bei Rettungswegen getrennt
+
+Der Satz zum Panikschloss steht nicht mehr in der Einleitung zwischen den Vorschriften, sondern als „Für die
+Schließtechnik:“ unter den Regeln (Feld `rettungswege.folge`). Er ist damit wie die Folgen bei den Beständen als eigene
+Einschätzung erkennbar und von der Prüfung erfasst.

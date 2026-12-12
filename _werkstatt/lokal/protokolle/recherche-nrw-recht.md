@@ -147,3 +147,28 @@ URL: https://recht.nrw.de/lrgv/gesetz/01062022-nordrhein-westfaelisches-denkmals
 - https://recht.nrw.de/system/files/pdf/state-law-and-regulations/2026/08/03/b7493c/01-09-2026-dschg-nrw-denkmalschutzgesetz.pdf (nicht lesbar)
 - https://www.dinmedia.de/en/standard/din-en-179/101208948 (Suchnotiz)
 - https://www.baunetzwissen.de/beschlaege/fachwissen/normen-im-detail/din-en-1125-panikverschluesse-mit-horizontaler-betaetigungsstange-150406 (Suchnotiz; Sekundärquelle)
+
+## Nachtrag 12.12.2026 (nach der Gegenprüfung)
+
+Die Gegenprüfung hat die HTML-Fassungen auf recht.nrw.de vollständig gelesen (BauO NRW und DSchG NRW in der Fassung ab
+01.09.2026, SBauVO Fassung gültig ab 15.11.2019, KhBauR MB.NRW 2026 Nr. 279). Offener Punkt 7 ist damit für die
+verwendeten Stellen erledigt: Jede Regel im Hub ist am Volltext gegengelesen. Offener Punkt 2 ist erledigt: Die
+HTML-Fassung des DSchG ab 01.09.2026 ist lesbar (nur das PDF war es nicht). Geändert im Hub:
+
+- § 33 Abs. 1 BauO NRW: Geltung „selbstständige Betriebsstätten“, Satz 3 (ein Rettungsweg genügt bei eingeschossigen
+  Einheiten zu ebener Erde mit direktem Ausgang) ergänzt, „Aufenthaltsräume“ nach § 2 Abs. 7 erklärt.
+- § 36 Abs. 1 und 3 BauO NRW neu: notwendige Flure, nicht abschließbare, rauchdichte, selbstschließende Abschlüsse.
+- § 74 SBauVO: Geltung genau nach Abs. 1 bis 3 (Türen notwendiger Treppenräume, notwendiger Flure für Kundinnen und
+  Kunden, Türen ins Freie), Wortlaut mit „müssen“ und „dürfen“.
+- Nr. 5.5 KhBauR: zuerst die Grundregel (Sätze 3 und 4), dann Satz 5 und der Verweis auf die Muster-Richtlinie über
+  elektrische Verriegelungssysteme von Türen in Rettungswegen, Fassung Dezember 1997.
+- § 21 Abs. 4 DSchG NRW: Bezirksregierung statt Unterer Denkmalbehörde, wenn Land, Bund oder eine Einrichtung nach
+  § 38a Abs. 2 als Eigentümer oder Nutzer betroffen ist.
+- Titel des DSchG NRW wie auf recht.nrw.de: „Nordrhein-westfälisches Denkmalschutzgesetz (Denkmalschutzgesetz,
+  DSchG NRW) vom 13. April 2022“.
+- Bund: Arbeitsstättenverordnung, Anhang Nr. 2.3 Abs. 2, nachgelesen auf
+  https://www.gesetze-im-internet.de/arbst_ttv_2004/anhang.html (Abruf 12.12.2026 über das Abrufwerkzeug). Türen im
+  Verlauf von Fluchtwegen und von Notausgängen müssen sich von innen ohne besondere Hilfsmittel jederzeit leicht öffnen
+  lassen, solange Beschäftigte da sind; Türen von Notausgängen nach außen. robots.txt von gesetze-im-internet.de
+  („User-agent: * / Disallow:“) erlaubt den Abruf; sie war erst im zweiten Versuch erreichbar.
+- Der Satz zum Panikschloss ist als eigene Einschätzung gekennzeichnet („Für die Schließtechnik:“, L-017).

@@ -51,6 +51,7 @@ export function hubTexte(hub: StadtHub): string[] {
     hub.brandschutz.schliessplan,
     hub.rettungswege.titel,
     hub.rettungswege.einleitung,
+    hub.rettungswege.folge,
     ...hub.rettungswege.regeln.flatMap((r) => [r.fundstelle, r.geltung, r.text]),
     ...hub.rettungswege.denkmal.map((a) => a.text),
     hub.bestaende.titel,

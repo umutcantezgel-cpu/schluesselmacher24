@@ -2,21 +2,20 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
-import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { belegeNummeriert, datumDeutsch, type NummerierterBeleg } from '@/lib/lokal/belege';
 import type { HubWeg } from '@/lib/lokal/leistungsgebiet';
 import type { HubDaten } from '@/lib/lokal/server';
 import { einsetzen } from '@/lib/lokal/staedte';
 import type { Aussage, HubAbschnitt } from '@/lib/lokal/typen';
 import { werkstattSpanne } from '@/lib/lokal/umland';
-import type { CityPage, Erreichbarkeit as ErreichbarkeitAngabe, Settings } from '@/lib/types';
+import type { CityPage } from '@/lib/types';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { ButtonLink } from '@/components/ui/button';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
+import { Quellenvermerk } from '@/app/(site)/standorte/quellenvermerk';
 
 import { BelegListe, BelegVerweise } from './belege';
 import { UmlandKarte } from './umland-karte';
@@ -26,9 +25,10 @@ import { UmlandKarte } from './umland-karte';
  * Gebäudebeständen, Versand und Umland. Reihenfolge nach der Gewichtung der Stadt, Flächen im Wechsel.
  *
  * Was die Seite verspricht, kommt nicht aus dem Hub-Text: Wege und Nachweise aus dem Rubriken-Modell (R13), Vor-Ort
- * nur aus den Auftragswegen, Werkstatt und Erreichbarkeit aus den Einstellungen (G9, FA-23), Entfernungen aus dem
- * Ortsstamm (Luftlinie, keine Fahrzeit). Strukturdaten nur Webseite und Brotkrumen (R8), kein LocalBusiness mit
- * Stadtadresse.
+ * nur aus den Auftragswegen, die Werkstatt aus den Einstellungen (G9), Entfernungen aus dem Ortsstamm (Luftlinie,
+ * keine Fahrzeit). Keine Erreichbarkeitsangabe im Hub (L-009): Zeiten gelten für die Werkstatt, nicht für die Stadt.
+ * Strukturdaten nur Webseite und Brotkrumen (R8), kein LocalBusiness mit Stadtadresse. Brotkrume ohne
+ * „Einsatzgebiete“, weil die Stadt kein Einsatzgebiet ist (L-013).
  */
 
 type Ton = 'default' | 'muted';
@@ -37,7 +37,6 @@ type Belege = ReadonlyMap<string, NummerierterBeleg>;
 export interface HubSeiteProps {
   daten: HubDaten;
   city: CityPage;
-  settings: Settings;
 }
 
 const ABSCHNITT_ID: Readonly<Record<HubAbschnitt, string>> = {
@@ -49,16 +48,13 @@ const ABSCHNITT_ID: Readonly<Record<HubAbschnitt, string>> = {
   umland: 'umland',
 };
 
-export function HubSeite({ daten, city, settings }: HubSeiteProps) {
+export function HubSeite({ daten, city }: HubSeiteProps) {
   const { hub, werkstatt } = daten;
   const ort = werkstatt?.city ?? null;
   const belegListe = belegeNummeriert(hub);
   const belege: Belege = new Map(belegListe.map((beleg) => [beleg.id, beleg]));
   const titel = einsetzen(hub.titel, ort);
-  const crumbs = [
-    { href: '/standorte', label: 'Einsatzgebiete' },
-    { href: `/standorte/${city.slug}`, label: city.city },
-  ];
+  const crumbs = [{ href: `/standorte/${city.slug}`, label: city.city }];
 
   const vorOrtSatz = daten.vorOrt.length === 0 ? `Einsätze vor Ort bieten wir in ${city.city} nicht an, auch nicht im Notfall.` : null;
   const lead = [einsetzen(hub.kurzantwort, ort), vorOrtSatz].filter(Boolean).join(' ');
@@ -82,10 +78,12 @@ export function HubSeite({ daten, city, settings }: HubSeiteProps) {
     bestaende: (ton) => <Bestaende key="bestaende" ton={ton} daten={daten} belege={belege} />,
     brandschutz: (ton) => <Brandschutz key="brandschutz" ton={ton} daten={daten} belege={belege} />,
     rettungswege: (ton) => <Rettungswege key="rettungswege" ton={ton} daten={daten} belege={belege} />,
-    versand: (ton) => <Versand key="versand" ton={ton} daten={daten} belege={belege} stadt={city.city} erreichbar={erreichbarkeit(settings)} />,
+    versand: (ton) => <Versand key="versand" ton={ton} daten={daten} belege={belege} stadt={city.city} />,
     umland: (ton) => <Umland key="umland" ton={ton} daten={daten} belege={belege} stadt={city.city} />,
   };
   const tonAn = (position: number): Ton => (position % 2 === 0 ? 'muted' : 'default');
+  // Inhaltsverzeichnis mit Ankern (AUFTRAG Abschnitt 13: ab mehr als vier Abschnitten).
+  const inhalt = [...hub.gewichtung.map((abschnitt) => ({ id: ABSCHNITT_ID[abschnitt], titel: abschnittTitel(abschnitt, hub, city.city) })), { id: 'quellen', titel: 'Quellen' }];
 
   return (
     <>
@@ -145,6 +143,23 @@ export function HubSeite({ daten, city, settings }: HubSeiteProps) {
           Stand {datumDeutsch(hub.stand)}. Jede Angabe mit Nummer ist belegt, die <a href="#quellen" className="underline">Quellen</a> stehen am
           Seitenende.
         </p>
+        <nav aria-labelledby="inhalt-titel" className="mt-6">
+          <p id="inhalt-titel" className="text-caption font-semibold text-foreground-muted">
+            Auf dieser Seite
+          </p>
+          <ol className="mt-2 grid border-t border-border sm:grid-cols-2 sm:gap-x-6">
+            {inhalt.map((eintrag) => (
+              <li key={eintrag.id} className="border-b border-border">
+                <a
+                  href={`#${eintrag.id}`}
+                  className="flex min-h-touch items-center py-2 text-small font-semibold text-foreground underline-offset-4 transition-colors duration-quick hover:text-accent hover:underline"
+                >
+                  {eintrag.titel}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </PageHeader>
 
       {hub.gewichtung.map((abschnitt, position) => abschnitte[abschnitt](tonAn(position)))}
@@ -160,11 +175,32 @@ export function HubSeite({ daten, city, settings }: HubSeiteProps) {
           <div className="lg:col-span-8">
             <BelegListe belege={belegListe} />
             <Quellenhinweis />
+            <div className="mt-8 border-t border-border pt-6">
+              <Quellenvermerk mitPostleitzahlen={Boolean(daten.postleitzahlen.erste)} />
+            </div>
           </div>
         </div>
       </Section>
     </>
   );
+}
+
+/** Überschrift eines Abschnitts, gleich für Abschnitt und Inhaltsverzeichnis. */
+function abschnittTitel(abschnitt: HubAbschnitt, hub: HubDaten['hub'], stadt: string): string {
+  switch (abschnitt) {
+    case 'leistungen':
+      return `Was Sie aus ${stadt} bestellen können`;
+    case 'bestaende':
+      return hub.bestaende.titel;
+    case 'brandschutz':
+      return hub.brandschutz.titel;
+    case 'rettungswege':
+      return hub.rettungswege.titel;
+    case 'versand':
+      return hub.versand.titel;
+    case 'umland':
+      return hub.umland.titel;
+  }
 }
 
 /** Kopf eines Abschnitts in der Zwölferteilung: Überschrift links (ab 1024 px haftend), Inhalt rechts. */
@@ -230,7 +266,7 @@ function Leistungen({ ton, daten, stadt }: { ton: Ton; daten: HubDaten; stadt: s
     <Abschnitt
       id={ABSCHNITT_ID.leistungen}
       ton={ton}
-      titel={`Was Sie aus ${stadt} bestellen können`}
+      titel={abschnittTitel('leistungen', daten.hub, stadt)}
       lead={`Diese Wege laufen über Versand, Post oder eine Anfrage, in ${stadt} wie überall in Deutschland. Bei jedem Schlüsselweg steht, welchen Nachweis wir brauchen.`}
     >
       <ul className="border-t border-border">
@@ -333,7 +369,11 @@ function Rettungswege({ ton, daten, belege }: { ton: Ton; daten: HubDaten; beleg
           </li>
         ))}
       </ul>
-      <p className="mt-6 max-w-measure text-small text-foreground-muted">
+      <p className="mt-6 max-w-measure text-body text-foreground">
+        <span className="font-semibold">Für die Schließtechnik: </span>
+        {rettungswege.folge}
+      </p>
+      <p className="mt-4 max-w-measure text-small text-foreground-muted">
         Die Regeln sind in eigenen Worten zusammengefasst und ersetzen weder den Wortlaut noch die Brandschutzplanung.{' '}
         <Link href="/tuer-und-schliesstechnik/panik-und-fluchttuertechnik" className="font-semibold text-foreground underline">
           Panik- und Fluchttürtechnik
@@ -354,26 +394,14 @@ function Rettungswege({ ton, daten, belege }: { ton: Ton; daten: HubDaten; beleg
   );
 }
 
-function Versand({
-  ton,
-  daten,
-  belege,
-  stadt,
-  erreichbar,
-}: {
-  ton: Ton;
-  daten: HubDaten;
-  belege: Belege;
-  stadt: string;
-  erreichbar: ErreichbarkeitAngabe;
-}) {
+function Versand({ ton, daten, belege, stadt }: { ton: Ton; daten: HubDaten; belege: Belege; stadt: string }) {
   const { hub, werkstatt } = daten;
   return (
     <Abschnitt
       id={ABSCHNITT_ID.versand}
       ton={ton}
       titel={hub.versand.titel}
-      lead={`Bestellungen nach ${stadt} gehen per Post. Zwei Abläufe als Beispiel, die übrigen stehen auf der Seite des jeweiligen Wegs.`}
+      lead={`Bestellungen nach ${stadt} kommen per Versand. Zwei Abläufe als Beispiel, die übrigen stehen auf der Seite des jeweiligen Wegs.`}
     >
       {hub.versand.aussagen.length > 0 && (
         <div className="mb-10 space-y-4">
@@ -399,7 +427,12 @@ function Versand({
             {daten.versandarten.map((art) => (
               <li key={art.id} className="border-b border-border py-4">
                 <span className="block text-body font-semibold text-foreground">{art.label}</span>
-                <span className="mt-1 block max-w-measure text-small text-foreground-muted">{art.description}</span>
+                <span className="mt-1 block max-w-measure text-small text-foreground-muted">
+                  {art.description}
+                  {art.id === 'abholung' && werkstatt
+                    ? ` Abgeholt wird in unserer Werkstatt in ${werkstatt.city}${daten.entfernungKm !== null ? `, ${daten.entfernungKm} km Luftlinie von ${stadt}` : ''}.`
+                    : ''}
+                </span>
               </li>
             ))}
           </ul>
@@ -410,7 +443,7 @@ function Versand({
       {werkstatt && (
         <div className="mt-12 border-t-2 border-foreground pt-8">
           <h3 className="text-title-sm font-semibold text-foreground">Werkstatt in {werkstatt.city}</h3>
-          <div className="mt-4 grid gap-8 sm:grid-cols-2">
+          <div className="mt-4">
             <div>
               <address className="text-body not-italic text-foreground">
                 {werkstatt.street}
@@ -422,10 +455,6 @@ function Versand({
                   {daten.entfernungKm}&nbsp;km Luftlinie bis zur Stadtmitte von {stadt}, gemessen zwischen den Mittelpunkten laut Ortsstamm. Die Strecke auf der Straße ist länger.
                 </p>
               )}
-            </div>
-            <div>
-              <p className="text-caption font-semibold text-foreground-muted">Erreichbarkeit</p>
-              <Erreichbarkeit angabe={erreichbar} className="mt-2" />
             </div>
           </div>
 
@@ -507,7 +536,7 @@ function Umland({ ton, daten, belege, stadt }: { ton: Ton; daten: HubDaten; bele
   );
 }
 
-/** Quellen der Ortsdaten (Destatis, GeoNames) stehen im Quellenvermerk; hier nur der Hinweis auf die eigene Wertung. */
+/** Hinweis auf die eigene Wertung; die Quellen der Ortsdaten (Destatis, GeoNames) nennt der Quellenvermerk darunter. */
 function Quellenhinweis() {
   return (
     <p className="mt-6 max-w-measure text-small text-foreground-muted">

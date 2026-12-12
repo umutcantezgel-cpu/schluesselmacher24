@@ -23,6 +23,7 @@ const { default: Seite, generateMetadata, generateStaticParams } = await import(
 const { default: sitemap } = await import('@/app/sitemap');
 const { getSettings } = await import('@/lib/data');
 const { werkstattAnschrift } = await import('@/lib/orte/ortsseiten');
+const { ORTSSTAMM_QUELLEN } = await import('@/lib/orte/typen');
 
 const params = (city: string) => ({ params: Promise.resolve({ city }) });
 const html = async (city: string) => renderToStaticMarkup(await Seite(params(city)));
@@ -97,6 +98,41 @@ describe('Hub Köln', async () => {
 
   it('keine Gedankenstriche und keine Ausrufezeichen im sichtbaren Text', () => {
     expect(sichtbar).not.toMatch(/[–—!]/);
+  });
+
+  it('Brotkrume ohne „Einsatzgebiete“, weil Köln kein Einsatzgebiet ist (L-013)', () => {
+    const daten = [...markup.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+    expect(daten).not.toContain('Einsatzgebiete');
+    expect(sichtbar).not.toContain('Einsatzgebiete');
+  });
+
+  it('keine Erreichbarkeitsangabe im Hub, Zeiten gelten nur für die Werkstatt (L-009)', () => {
+    expect(sichtbar).not.toMatch(/rund um die Uhr|24 Stunden|Erreichbarkeit/);
+  });
+
+  it('Quellenvermerk der Ortsdaten mit Destatis und GeoNames (Lizenz)', () => {
+    expect(sichtbar).toContain(ORTSSTAMM_QUELLEN.gemeinden.text);
+    expect(sichtbar).toContain(ORTSSTAMM_QUELLEN.postleitzahlen.text);
+    expect(markup).toContain(`href="${ORTSSTAMM_QUELLEN.postleitzahlen.lizenzUrl}"`);
+  });
+
+  it('Inhaltsverzeichnis: jeder Eintrag springt auf einen Abschnitt der Seite', () => {
+    const nav = markup.match(/<nav aria-labelledby="inhalt-titel"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    const anker = [...nav.matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1]);
+    expect(anker.length).toBeGreaterThan(4);
+    expect(anker).toContain('quellen');
+    for (const id of anker) expect(markup, id).toContain(`id="${id}"`);
+  });
+
+  it('beide Fassungen der Kölner Anschlussbedingungen, ohne eine als geltend auszugeben', () => {
+    expect(sichtbar).toContain('Stand Mai 2010');
+    expect(sichtbar).toContain('Stand 1. November 2018');
+    expect(sichtbar).toContain('Welche Fassung heute gilt, konnten wir nicht feststellen.');
+    expect(sichtbar).not.toMatch(/aktuelle Fassung/);
+  });
+
+  it('Abholung nur in der Werkstatt, mit deren Ort', () => {
+    expect(sichtbar).toContain(`Abgeholt wird in unserer Werkstatt in ${werkstatt!.city}`);
   });
 });
 
