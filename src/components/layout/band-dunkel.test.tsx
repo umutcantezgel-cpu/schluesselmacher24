@@ -109,3 +109,17 @@ describe('BandDunkel', () => {
     expect(quelltext).not.toMatch(/\+49|\d{2,}[ -]\d{3,}|Montag|Samstag|Notdienst/);
   });
 });
+
+describe('BandDunkel mit Signaturmotiv (Runde 7)', () => {
+  it('zeigt ohne Bild das Motiv des Bereichs, mit eigener Bühne oder Bild keins', async () => {
+    vi.resetModules();
+    vi.doMock('next/navigation', () => ({ usePathname: () => '/schliessanlagen' }));
+    const { BandDunkel: Band } = await import('./band-dunkel');
+    const ohne = renderToStaticMarkup(<Band titel="Beratung" />);
+    expect(ohne).toContain('data-signatur="kern"');
+    expect(ohne).toMatch(/aria-hidden="true" data-signatur="kern"/);
+    expect(ohne).toContain('<source media="(min-width: 1024px)"');
+    expect(renderToStaticMarkup(<Band titel="Beratung" dekor="signal" />)).not.toContain('data-signatur');
+    vi.doUnmock('next/navigation');
+  });
+});

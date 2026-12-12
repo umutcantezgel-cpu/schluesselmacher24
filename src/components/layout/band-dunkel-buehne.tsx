@@ -11,6 +11,8 @@ import { HudReticle } from '@/components/visual/motion/hud-reticle';
 import { OscilloscopeCanvas } from '@/components/visual/motion/oscilloscope-canvas';
 import { useBewegung } from '@/components/visual/motion/use-bewegung';
 
+import { useHatSignatur } from './band-signatur';
+
 /**
  * Schwebende Tiefenebene im dunklen Band: Explosionszeichnung des Zylinders, Fräsmodul, Signal (Oszilloskop
  * DE-MOTION-03, für elektronische Zutrittslösungen) oder keine.
@@ -28,8 +30,10 @@ const SIZES = '(min-width: 1280px) 560px, 0px';
  */
 export function BandDunkelBuehne({ dekor }: { dekor: BandDekor }) {
   const bewegung = useBewegung();
+  // Trägt der Bereich ein Signaturmotiv (Runde 7), ersetzt es die Zylinderzeichnung; Raster und Lichtpunkte bleiben.
+  const signatur = useHatSignatur();
   if (bewegung !== 'an') return null;
-  return <Buehne dekor={dekor} />;
+  return <Buehne dekor={dekor === 'zylinder' && signatur ? 'keiner' : dekor} />;
 }
 
 function Buehne({ dekor }: { dekor: BandDekor }) {
