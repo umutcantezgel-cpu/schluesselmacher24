@@ -42,7 +42,16 @@ const artikelSchema = z
     priceCents: cents,
     maxQty: z.number().int().positive(),
     shippingClass: z.enum(['code-schluessel', 'zylinder', 'zubehoer']),
-    image: z.object({ motif: z.string().min(1), ratio: z.enum(['16/9', '4/3', '1/1', '3/2', '21/9']) }),
+    image: z.object({
+      motif: z.string().min(1),
+      ratio: z.enum(['16/9', '4/3', '1/1', '3/2', '21/9']),
+      // Produkt-Symbolbild aus dem Bildregister (Familie K, A-130): erscheint mit der Zeile „Symbolbild“,
+      // solange kein echtes Foto da ist, und nie in den Strukturdaten (R7, R8).
+      bildId: z
+        .string()
+        .regex(/^K\d{2}$/)
+        .optional(),
+    }),
     gallery: z.array(z.object({ url: z.string(), alt: z.string() })),
     tags: z.array(z.string()),
     seo: z.object({

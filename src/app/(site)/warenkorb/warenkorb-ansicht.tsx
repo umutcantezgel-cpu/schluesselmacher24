@@ -890,7 +890,16 @@ function StandardPositionKarte({
           </div>
         ) : bild && (
           <div className="hidden sm:col-span-2 sm:block">
-            <Bildrahmen foto={bild ? fotoDerStelle(bild) : undefined} ratio="1/1" einpassen="contain" sizes={VORSCHAU_GROESSE} className="bg-surface" />
+            {/* Ohne Foto das Produkt-Symbolbild des Artikels mit der Zeile „Symbolbild“ (A-130, R7); ein Foto bleibt vorn. */}
+            <Bildrahmen
+              foto={bild ? fotoDerStelle(bild) : undefined}
+              bildId={variante?.bild ? undefined : article?.image.bildId}
+              kaufweg
+              ratio="1/1"
+              einpassen="contain"
+              sizes={VORSCHAU_GROESSE}
+              className="bg-surface"
+            />
           </div>
         )}
 

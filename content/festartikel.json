@@ -42,7 +42,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder (Doppelzylinder) mit Schlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K22"
       },
       "gallery": [],
       "tags": [
@@ -1180,7 +1181,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder mit Wendeschlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K23"
       },
       "gallery": [],
       "tags": [
@@ -1221,7 +1223,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder mit Wendeschlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K23"
       },
       "gallery": [],
       "tags": [
@@ -1258,7 +1261,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder mit Schlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K19"
       },
       "gallery": [],
       "tags": [
@@ -1299,7 +1303,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder mit Schlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K19"
       },
       "gallery": [],
       "tags": [
@@ -1343,7 +1348,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder mit Schlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K19"
       },
       "gallery": [],
       "tags": [
@@ -1383,7 +1389,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder mit Wendeschlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K23"
       },
       "gallery": [],
       "tags": [
@@ -1424,7 +1431,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Profilzylinder mit Schlüssel, freigestellt",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K19"
       },
       "gallery": [],
       "tags": [
@@ -1461,7 +1469,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Fenster-Zusatzschloss an einem weißen Fensterflügel",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K25"
       },
       "gallery": [],
       "tags": [
@@ -1501,7 +1510,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Fenster-Zusatzsicherung an einem weißen Fensterflügel",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K25"
       },
       "gallery": [],
       "tags": [
@@ -1542,7 +1552,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Vorhangschloss aus Messing mit Stahlbügel und zwei Schlüsseln",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K26"
       },
       "gallery": [],
       "tags": [
@@ -1583,7 +1594,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Elektronischer Türschlossantrieb innen an einer Wohnungstür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K28"
       },
       "gallery": [],
       "tags": [
@@ -1624,7 +1636,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Schlüsseltresor mit Zahlenschloss an einer Hauswand",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K27"
       },
       "gallery": [],
       "tags": [
@@ -1664,7 +1677,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Schlüsseltresor mit Zahlenschloss an einer Hauswand",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K27"
       },
       "gallery": [],
       "tags": [
@@ -1704,7 +1718,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Elektronischer Schließzylinder an einer Wohnungstür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K24"
       },
       "gallery": [],
       "tags": [
@@ -1745,7 +1760,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Fenster-Zusatzsicherung an einem weißen Fensterflügel",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K25"
       },
       "gallery": [],
       "tags": [

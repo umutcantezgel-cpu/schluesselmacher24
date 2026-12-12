@@ -181,9 +181,10 @@ export default async function BksPz88Seite() {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-10">
           <div className="min-w-0">
             <div className="rounded-karte border border-border bg-surface p-4 sm:p-6">
-              {/* Ohne Foto des Betriebs das Symbolbild der Bauform mit der Zeile „Symbolbild“; ein Foto hat Vorrang. */}
+              {/* Ohne Foto des Betriebs das Symbolbild des Artikels mit der Zeile „Symbolbild“ (K22 zeigt den Lieferumfang,
+                  A-130), sonst das der Bauform; ein Foto hat Vorrang. */}
               <Bildrahmen
-                bildId={SYSTEM_BILD['bks-pz-88']}
+                bildId={artikel.image.bildId ?? SYSTEM_BILD['bks-pz-88']}
                 kaufweg
                 foto={fotoDerStelle(produktFoto)}
                 ratio="4/3"

@@ -360,7 +360,7 @@ function kartenHandlung(article: ListenArtikel, verfuegbarkeit: ReturnType<typeo
 }
 
 /**
- * Karte im Raster der Artikellisten (Dokument 10, Abschnitt 4.2): Foto oder ruhiger Platzhalter, Hersteller
+ * Karte im Raster der Artikellisten (Dokument 10, Abschnitt 4.2): Foto, Symbolbild oder ruhiger Platzhalter, Hersteller
  * nur gepflegt, Titel als Link, Preis mit „je Stück“, Staffelzeile und Pflichtzusatz, Verfügbarkeit. Ohne
  * Lieferbarkeit kein Preis, nur die Verfügbarkeit (FA-22-10). Darunter die Handlung (A-110). Der Pflichtzusatz
  * steht in jeder Karte, weil die Karte auch außerhalb der Artikellisten steht (/shop, Startseite, Suche; R9).
@@ -379,6 +379,8 @@ export function ArtikelKachel({ article }: { article: ListenArtikel }) {
       hersteller={gepflegt(article.manufacturer)}
       kennzeichen={article.example ? 'Beispiel' : undefined}
       foto={foto}
+      // Ohne Foto das Produkt-Symbolbild der Festartikel mit der Zeile „Symbolbild“ (A-130); ein Foto bleibt vorn.
+      bildId={foto ? undefined : article.image?.bildId}
       preis={lieferbar ? preisAbText(article) : undefined}
       preisHinweis={
         <>

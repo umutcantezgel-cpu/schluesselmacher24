@@ -24,6 +24,7 @@ import { cn } from '@/lib/cn';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { bildAusRegister } from '@/bilder/register';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Verfuegbarkeit } from '@/components/ui/verfuegbarkeit';
 import { EigenschaftenTabelle } from '@/components/shop/eigenschaften-tabelle';
@@ -179,6 +180,8 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
   // Verfügbarkeit und Lieferzeit direkt unter dem Kaufknopf; mit Varianten nennt die Kaufbox die gewählte Ausführung.
   const lieferzeit = bestellbar && article.deliveryTime.trim() ? article.deliveryTime : undefined;
   const hauptFoto = article.image.bild?.url ? article.image.bild : undefined;
+  // Produkt-Symbolbild (Festartikel, A-130) nur ohne Foto und nur, wenn es im Bildregister steht; nie in den Strukturdaten (R8).
+  const symbolbildId = !hauptFoto && article.image.bildId && bildAusRegister(article.image.bildId) ? article.image.bildId : undefined;
   // Zahlarten wie in Warenkorb und Kasse aus derselben Quelle; ohne Online-Zahlung bleibt die Zeile leer (A-110, E1-14).
   const zahlarten = onlineZahlarten();
 
@@ -219,8 +222,22 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                         lcp
                       />
                     </div>
+                  ) : symbolbildId ? (
+                    // Ohne Foto das Produkt-Symbolbild des Festartikels mit der Zeile „Symbolbild“ (A-130, R7).
+                    <div className={FOTO_RAHMEN}>
+                      <Bildrahmen
+                        bildId={symbolbildId}
+                        kaufweg
+                        ratio={article.image.ratio}
+                        einpassen="contain"
+                        radius="keiner"
+                        className="bg-surface"
+                        sizes={HAUPTBILD_SIZES}
+                        lcp
+                      />
+                    </div>
                   ) : (
-                    // Ohne Foto die ruhige Fläche 16:10, kein Kategorie- oder Ersatzbild (Abschnitt 5.1).
+                    // Ohne Foto und Symbolbild die ruhige Fläche 16:10, kein Kategorie- oder Ersatzbild (Abschnitt 5.1).
                     <Bildrahmen ratio="16/10" sizes={HAUPTBILD_SIZES} />
                   )
                 }

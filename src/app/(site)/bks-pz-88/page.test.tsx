@@ -181,13 +181,13 @@ describe('Bestellwege', () => {
   });
 });
 
-/* Produktbild der Übersicht (A-119): Ohne Foto des Betriebs steht das Symbolbild der Bauform (bks-pz-88 → SYSTEM_BILD)
+/* Produktbild der Übersicht (A-119, A-130): Ohne Foto des Betriebs steht das Symbolbild des Artikels (K22, Lieferumfang)
  * mit der Zeile „Symbolbild“, statt einer leeren Bildstelle; ein Foto der Bildstelle „bks-pz-88-produkt“ geht vor. */
 describe('Übersicht /bks-pz-88: Produktbild', () => {
   it('zeigt ohne Foto das Symbolbild mit der Zeile „Symbolbild“', async () => {
-    const { SYSTEM_BILD } = await import('@/lib/shop/kategorie-bild');
     const { bildAusRegister } = await import('@/bilder/register');
-    const eintrag = bildAusRegister(SYSTEM_BILD['bks-pz-88']);
+    expect(FESTARTIKEL.find((a) => a.id === 'bks-pz88-profilzylinder')!.image.bildId).toBe('K22');
+    const eintrag = bildAusRegister('K22');
     expect(eintrag?.symbolbild).toBe(true);
     const h = await html(() => Uebersicht());
     const figur = (h.match(/<figure\b[\s\S]*?<\/figure>/g) ?? []).find((f) => f.includes(`alt="${eintrag!.alt}"`));
@@ -197,11 +197,10 @@ describe('Übersicht /bks-pz-88: Produktbild', () => {
   });
 
   it('ein Foto der Bildstelle hat Vorrang, dann ohne Zeile „Symbolbild“', async () => {
-    const { SYSTEM_BILD } = await import('@/lib/shop/kategorie-bild');
     const { bildAusRegister } = await import('@/bilder/register');
     zustand.fotos = { 'bks-pz-88-produkt': { url: '/api/medien/file/test-produkt.png', alt: 'Erfundenes Testfoto BKS PZ 88', width: 800, height: 600 } };
     const h = await html(() => Uebersicht());
     expect(h).toContain('alt="Erfundenes Testfoto BKS PZ 88"');
-    expect(h).not.toContain(`alt="${bildAusRegister(SYSTEM_BILD['bks-pz-88'])!.alt}"`);
+    expect(h).not.toContain(`alt="${bildAusRegister('K22')!.alt}"`);
   });
 });

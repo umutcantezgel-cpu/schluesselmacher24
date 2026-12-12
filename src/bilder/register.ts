@@ -56,6 +56,13 @@ import bildK18 from './kategorien/sm24-k18-schluesselart-keyless.webp';
 import bildK19 from './kategorien/sm24-k19-zylinder-doppel.webp';
 import bildK20 from './kategorien/sm24-k20-zylinder-knauf.webp';
 import bildK21 from './kategorien/sm24-k21-zylinder-halb.webp';
+import bildK22 from './kategorien/sm24-k22-profilzylinder-lieferumfang.webp';
+import bildK23 from './kategorien/sm24-k23-profilzylinder-wendeschluessel.webp';
+import bildK24 from './kategorien/sm24-k24-elektronischer-zylinder.webp';
+import bildK25 from './kategorien/sm24-k25-fenster-zusatzschloss.webp';
+import bildK26 from './kategorien/sm24-k26-vorhangschloss-messing.webp';
+import bildK27 from './kategorien/sm24-k27-schluesseltresor.webp';
+import bildK28 from './kategorien/sm24-k28-tuerschlossantrieb.webp';
 import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
 import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
@@ -112,11 +119,14 @@ import bildL57 from './leistungen/sm24-l57-zutritt-verwaltung-technikraum.webp';
 import bildL58 from './leistungen/sm24-l58-zutritt-gewerbe-halle.webp';
 import bildR01 from './ratgeber/sm24-r01-ratgeber-autoschluessel-verloren.webp';
 import bildR02 from './ratgeber/sm24-r02-ratgeber-kopie-programmierung.webp';
+import bildR03 from './ratgeber/sm24-r03-ratgeber-zylinder-messen.webp';
 import bildR04 from './ratgeber/sm24-r04-ratgeber-schliessanlage.webp';
+import bildR05 from './ratgeber/sm24-r05-ratgeber-schluesselcode.webp';
 import bildR06 from './ratgeber/sm24-r06-ratgeber-einbruchschutz.webp';
 import bildR07 from './ratgeber/sm24-r07-ratgeber-wohnung-verloren.webp';
 import bildR08 from './ratgeber/sm24-r08-ratgeber-mechanisch-elektronisch.webp';
 import bildR09 from './ratgeber/sm24-r09-tutorial-schluessel-fotografieren.webp';
+import bildR10 from './ratgeber/sm24-r10-tutorial-autoschluessel-fotografieren.webp';
 import bildR11 from './ratgeber/sm24-r11-tutorial-fahrzeugschein.webp';
 import bildR12 from './ratgeber/sm24-r12-tutorial-schluessel-nach-code.webp';
 import bildR13 from './ratgeber/sm24-r13-tutorial-einschicken.webp';
@@ -670,6 +680,69 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Halbzylinder in exakter Seitenansicht, vernickelt, ohne Prägung',
     symbolbild: true,
   },
+  K22: {
+    id: 'K22',
+    datei: bildK22,
+    pfad: 'src/bilder/kategorien/sm24-k22-profilzylinder-lieferumfang.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Profil-Doppelzylinder mit drei Schlüsseln und Befestigungsschraube',
+    symbolbild: true,
+  },
+  K23: {
+    id: 'K23',
+    datei: bildK23,
+    pfad: 'src/bilder/kategorien/sm24-k23-profilzylinder-wendeschluessel.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Profilzylinder mit zwei Wendeschlüsseln mit Bohrmulden',
+    symbolbild: true,
+  },
+  K24: {
+    id: 'K24',
+    datei: bildK24,
+    pfad: 'src/bilder/kategorien/sm24-k24-elektronischer-zylinder.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Elektronischer Profilzylinder mit zwei glatten Knäufen ohne Tasten',
+    symbolbild: true,
+  },
+  K25: {
+    id: 'K25',
+    datei: bildK25,
+    pfad: 'src/bilder/kategorien/sm24-k25-fenster-zusatzschloss.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Abschließbares Fenster-Zusatzschloss auf einem weißen Fensterflügel',
+    symbolbild: true,
+  },
+  K26: {
+    id: 'K26',
+    datei: bildK26,
+    pfad: 'src/bilder/kategorien/sm24-k26-vorhangschloss-messing.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Vorhangschloss aus Messing mit geschlossenem Bügel und zwei Schlüsseln',
+    symbolbild: true,
+  },
+  K27: {
+    id: 'K27',
+    datei: bildK27,
+    pfad: 'src/bilder/kategorien/sm24-k27-schluesseltresor.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Kleiner Schlüsseltresor mit geschlossener Abdeckung an einer Hauswand neben der Haustür',
+    symbolbild: true,
+  },
+  K28: {
+    id: 'K28',
+    datei: bildK28,
+    pfad: 'src/bilder/kategorien/sm24-k28-tuerschlossantrieb.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Motorischer Türschlossantrieb auf der Innenseite einer weißen Haustür unter dem Türdrücker',
+    symbolbild: true,
+  },
   L01: {
     id: 'L01',
     datei: bildL01,
@@ -1174,6 +1247,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Mechanischer Autoschlüssel neben einem geöffneten Funkschlüssel mit Platine',
     symbolbild: false,
   },
+  R03: {
+    id: 'R03',
+    datei: bildR03,
+    pfad: 'src/bilder/ratgeber/sm24-r03-ratgeber-zylinder-messen.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Ausgebauter Profilzylinder mit Befestigungsschraube und zusammengeklapptem Zollstock auf einem Holztisch',
+    symbolbild: false,
+  },
   R04: {
     id: 'R04',
     datei: bildR04,
@@ -1181,6 +1263,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1600,
     hoehe: 1000,
     alt: 'Eingang eines Mehrfamilienhauses mit Klingeltableau ohne Namen',
+    symbolbild: false,
+  },
+  R05: {
+    id: 'R05',
+    datei: bildR05,
+    pfad: 'src/bilder/ratgeber/sm24-r05-ratgeber-schluesselcode.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Möbelschlüssel auf der Kante einer offenen Schublade über dem Schubladenschloss',
     symbolbild: false,
   },
   R06: {
@@ -1217,6 +1308,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1600,
     hoehe: 1000,
     alt: 'Hand fotografiert einen Hausschlüssel auf weißem Papier mit dem Smartphone',
+    symbolbild: false,
+  },
+  R10: {
+    id: 'R10',
+    datei: bildR10,
+    pfad: 'src/bilder/ratgeber/sm24-r10-tutorial-autoschluessel-fotografieren.webp',
+    breite: 1600,
+    hoehe: 1000,
+    alt: 'Hand fotografiert einen Klapp-Funkschlüssel auf weißem Papier von oben',
     symbolbild: false,
   },
   R11: {

@@ -20,7 +20,7 @@ export interface ArtikelGalerieProps {
   titel: string;
   /** Produktbild wie auf dem Server gezeichnet (Foto oder Grafik). */
   hauptbild: ReactNode;
-  /** Produktbild als Vorschau in der Leiste (Foto oder Fach-Icon). */
+  /** Produktbild als Vorschau in der Leiste (Foto, Symbolbild aus `bildId` oder ruhige Fläche). */
   hauptVorschau: ImageSlot;
   /** Weitere Fotos und Fotos der Varianten, ohne Doppelte. */
   fotos: GalerieFoto[];
@@ -98,7 +98,8 @@ export function ArtikelGalerie({ titel, hauptbild, hauptVorschau, fotos }: Artik
                     ) : hauptVorschau.bild?.url ? (
                       <Bildrahmen foto={{ ...hauptVorschau.bild, alt: '' }} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
                     ) : (
-                      <Bildrahmen ratio="1/1" radius="keiner" sizes="80px" />
+                      // Ohne Foto die Vorschau des Produkt-Symbolbilds (A-130), sonst die ruhige Fläche.
+                      <Bildrahmen bildId={hauptVorschau.bildId} ratio="1/1" einpassen="contain" radius="keiner" className="bg-surface" sizes="80px" />
                     )}
                   </button>
                 </li>

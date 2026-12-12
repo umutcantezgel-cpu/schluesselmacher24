@@ -164,3 +164,44 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
     }
   });
 });
+
+/*
+ * Produkt-Symbolbilder (A-130): Jeder Festartikel zeigt ohne Foto ein Bild der Familie K aus dem Bildregister,
+ * auf Karte, Artikelseite und im Warenkorb mit der Zeile „Symbolbild“ (R7). In die Strukturdaten kommen nur
+ * echte Fotos (R8).
+ */
+describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
+  it('jeder Festartikel trägt eine bildId, die im Bildregister als Symbolbild steht', async () => {
+    const { bildAusRegister } = await import('@/bilder/register');
+    for (const a of FESTARTIKEL) {
+      expect(a.image.bildId, a.id).toMatch(/^K\d{2}$/);
+      const eintrag = bildAusRegister(a.image.bildId!);
+      expect(eintrag, `${a.id}: ${a.image.bildId}`).toBeDefined();
+      expect(eintrag!.symbolbild, `${a.id}: ${a.image.bildId}`).toBe(true);
+    }
+  });
+
+  it('ordnet die Motive zu: Lieferumfang, Wendeschlüssel, Fenster, Vorhangschloss, Tresor, Antrieb, Knauf', () => {
+    const id = (slug: string) => FESTARTIKEL.find((a) => a.slug === slug)?.image.bildId;
+    expect(pz88().image.bildId).toBe('K22');
+    for (const slug of ['bks-janus8000', 'bks-helius4000', 'abus-ec550']) expect(id(slug), slug).toBe('K23');
+    for (const slug of ['abus-fts96', 'abus-fts88', 'burg-waechter-winsafe-ws-22']) expect(id(slug), slug).toBe('K25');
+    expect(id('abus-65-vorhangschloss')).toBe('K26');
+    for (const slug of ['abus-keygarage-787', 'burg-waechter-key-safe-30-sb']) expect(id(slug), slug).toBe('K27');
+    expect(id('abus-hometec-pro-cfa3100')).toBe('K28');
+    expect(id('burg-waechter-secuentry-home-5000-cyl')).toBe('K24');
+  });
+
+  it('weist eine bildId außerhalb der Familie K ab', () => {
+    const daten = kopie();
+    (daten.artikel[0].image as Record<string, unknown>).bildId = 'E01';
+    expect(() => ladeFestartikel(daten)).toThrow(/ungültig/);
+  });
+
+  it('nimmt das Symbolbild nicht in die Strukturdaten auf', async () => {
+    const { produktJsonLd } = await import('./artikel');
+    const graph = produktJsonLd(pz88(), 'https://beispiel.test');
+    expect(graph).not.toBeNull();
+    expect(JSON.stringify(graph)).not.toContain('"image"');
+  });
+});
