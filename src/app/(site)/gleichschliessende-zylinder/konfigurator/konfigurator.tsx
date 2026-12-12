@@ -1459,7 +1459,7 @@ function FormSymbolbild({ bild }: { bild: MediaImage }) {
         width={bild.width ?? 1200}
         height={bild.height ?? 900}
         sizes="96px"
-        className="aspect-[4/3] w-full object-contain mix-blend-multiply"
+        className="aspect-[4/3] w-full object-contain mix-blend-multiply forced-colors:mix-blend-normal"
       />
       <span className="mt-1 block text-caption text-foreground-muted">Symbolbild</span>
     </span>

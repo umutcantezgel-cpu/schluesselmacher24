@@ -11,6 +11,8 @@ import type { KachelFormat } from '@/lib/start/aufgaben';
  * Freisteller auf hellgrauer Fläche, kein Rand, kein Schatten. Die ganze Kachel ist der Link.
  * Keine erfundenen Artikelzahlen: `hinweis` (z. B. „Auf Anfrage“ oder eine Zahl aus den Daten) und `zusatz`
  * (A-110: Preis mit Pflichtzusatz, Links) stehen unter dem Titel. `zusatz` liegt über dem Kartenlink.
+ * Mindestbreite 165 px, aber nie breiter als die Spalte: Zwei Kacheln à 165 px passen bei 320 px Fensterbreite
+ * nicht in das zweispaltige Raster, und die Seite liefe seitlich über (WCAG 1.4.10 Reflow, A-137).
  */
 
 export interface KategorieKachelProps {
@@ -47,7 +49,7 @@ export function KategorieKachel({
   return (
     <div
       className={cn(
-        'group relative flex h-full min-h-[200px] min-w-[165px] flex-col rounded-bild bg-surface-muted px-4 py-[18px] transition-[color,background-color,transform] duration-quick ease-standard zeiger:hover:bg-secondary bewegt:active:scale-[0.985] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
+        'group relative flex h-full min-h-[200px] min-w-[min(165px,100%)] flex-col rounded-bild bg-surface-muted px-4 py-[18px] transition-[color,background-color,transform] duration-quick ease-standard zeiger:hover:bg-secondary bewegt:active:scale-[0.985] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
         className,
       )}
       data-ein="wait"

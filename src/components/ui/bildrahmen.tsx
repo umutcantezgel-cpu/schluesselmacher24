@@ -104,6 +104,8 @@ export function Bildrahmen({
   // Vorrang 2: Bild aus dem Bildregister. Freisteller (A, K, F, DE-01 bis DE-10) liegen als Master auf
   // weißem Grund; `mix-blend-multiply` lässt das Weiß in der getönten Fläche des Rahmens aufgehen, statt
   // ein weißes Kästchen zu zeigen (Dokument 17, Abschnitt 5.4, Rückfall ohne Freistellung).
+  // Bei erzwungenen Farben wird die Fläche zur Systemfarbe, in dunklen Kontrastthemen Schwarz; multipliziert
+  // mit Schwarz verschwände das Bild. Dort mischt es normal und steht als helles Kästchen da (A-137).
   const eintrag = bildId ? bildAusRegister(bildId) : undefined;
   if (eintrag) {
     // Unschärfe-Platzhalter nur bei Szenen und nur, wenn der statische Import einen mitbringt (Next erzeugt
@@ -117,7 +119,7 @@ export function Bildrahmen({
           fill
           sizes={sizes}
           placeholder={unschaerfe ? 'blur' : 'empty'}
-          className={cn('absolute inset-0 h-full w-full', passform, einpassen === 'contain' && 'mix-blend-multiply')}
+          className={cn('absolute inset-0 h-full w-full', passform, einpassen === 'contain' && 'mix-blend-multiply forced-colors:mix-blend-normal')}
           {...ladeart}
         />
       </div>
