@@ -1,14 +1,14 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M1 (L1) · Aufgaben 5/13 · Abnahme 0/12 · als Nächstes M1-T06
+STATUS · M2 (L1) · Aufgaben 6/13 · Abnahme 0/12 · als Nächstes M2-T01
 
-Stand 2026-12-12 19:53 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-12 23:08 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
 | Meilenstein | Stufe | Titel | Aufgaben | Tor |
 | --- | --- | --- | --- | --- |
-| M1 | L1 | Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 | 5/6 | offen |
+| M1 | L1 | Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 | 6/6 | 2026-12-12 23:08 UTC · Alle sechs Aufgaben erledigt; Livegang 37 (main 25055082) in Produktion geprüft: http, Vergleich, robots, Domains, Berater-Probe 0 Mängel |
 | M2 | L1 | Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern | 0/7 | offen |
 | M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 0/0 | offen |
 | M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 0/0 | offen |
@@ -18,7 +18,7 @@ Stand 2026-12-12 19:53 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 ## Als Nächstes
 
-- M1-T06 · opus · S · Akten und Livegang 37
+- M2-T01 · haiku · S · Dünne Seiten erheben und Ausnahmen festlegen
 
 ## Abnahme
 
@@ -39,6 +39,8 @@ Stand 2026-12-12 19:53 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-12 23:08 UTC · Tor M1 · Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 · Alle sechs Aufgaben erledigt; Livegang 37 (main 25055082) in Produktion geprüft: http, Vergleich, robots, Domains, Berater-Probe 0 Mängel
+- 2026-12-12 23:08 UTC · M1-T06 · Akten und Livegang 37 · Beleg: Livegang 37: main 25055082 ausgeliefert 00:01:39, http/vergleich/robots/Domains grün, Berater-Probe Produktion 0 Mängel
 - 2026-12-12 19:53 UTC · M1-T05 · Prüfkette und Browser für M1, A-136 und A-137 · Beleg: Lauf a141: tsc 0, ESLint 0, Unit 449/7552 grün, Build 238/238, Browser 26 Ansichten M1 und Berater 42 Punkte ohne Mangel, axe 0, Reflow 184 Seiten 0, Lighthouse gemessen (Budget verfehlt, Z-15)
 - 2026-12-12 19:16 UTC · M1-T04 · Navigation, Fußzeile, Sitemap, Suche, llms.txt · Beleg: Kundenservice im Menü Mehr, Portal und Kundenservice im Fuß, Sitemap, Seitensuche (Quelle zusatz), llms.txt, vergebene Adressen (seiten-adresse-pruefung); 23 Testdateien 212/212 grün (A-139)
 - 2026-12-12 19:10 UTC · M1-T03 · Informationsportal: Hub, Lexikon v1, Normen v1, Selbst gemacht · Beleg: Informationsportal mit Hub, Lexikon (57 Begriffe, Jury wf_c8bd51d9-915), Normen und Regeln (18, Jury), Selbst gemacht; portal.test 14/14

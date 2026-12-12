@@ -160,7 +160,7 @@ export default async function CustomizingPage() {
                     <li key={typ}>
                       <Link
                         href={teileAdresse({ teileart: 'gehaeuse', schluesselart: typ })}
-                        className="inline-flex min-h-touch items-center rounded-full border border-border px-4 text-small font-semibold hover:border-foreground-subtle"
+                        className="inline-flex min-h-touch items-center rounded-knopf border border-border px-4 text-small font-semibold hover:border-foreground-subtle"
                       >
                         {SCHLUESSELTYP_LABEL[typ]}
                       </Link>

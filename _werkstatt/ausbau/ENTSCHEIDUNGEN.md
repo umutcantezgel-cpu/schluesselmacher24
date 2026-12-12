@@ -1685,3 +1685,33 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Nachweis in Worten an einer Stelle (`nachweisInWorten` in `src/lib/kundenservice/nachweise.ts`): Formularseite des Kundenservice und Rubrikkarten des Beraters nutzen denselben Satz.
   - Aussagen auf der Website angepasst: Berater-Seite, häufige Fragen, Portal und llms.txt nennen jetzt „die Inhalte unserer Seiten“ statt einer Aufzählung, die nicht mehr vollständig war.
 - Prüfungen am 12.12. (Lauf a141, Skill verify): tsc 0, ESLint 0, Unit 449 Dateien mit 7562 Tests grün (2 übersprungen), Build 238 Seiten. Browser bei 390 und 1440 px auf Start, KI-Berater, ABUS Magtec, Service und Termin, Formulare und Anfragen, häufige Fragen und Informationsportal (14 Ansichten): Status 200, kein seitliches Scrollen, keine Konsolenfehler. Funktionsprobe des Beraters (`a141-browser.cjs`: Wissensroute, Frage, Beispiel, `#frage=`, Fehlerfall, Einstiege) ohne Mangel, Wissen 314 KB unkomprimiert.
+
+## A-142 · Runde 7 eingelesen: 94 Gestaltungselemente zugeordnet, Signaturmotiv je Bereich im dunklen Band (2026-12-13 00:15, Orchestrator)
+
+- Anlass: Die 94 Bilder der Runde 7 (89 JPEG, 5 PNG) liegen seit 806dd5d auf main in `_werkstatt/ausbau/bilder/eingang/`. Auftrag des Nutzers: Design maximal aufwerten, die 100 Gestaltungselemente nutzen (12.12. 21:15).
+- Zuordnung: Jedes Bild ist nach Motiv und Format einer Kennung GE001–GE100 des Pakets zugeordnet. Abgedeckt sind 77 Kennungen, 17 Bilder sind Doppel (meist Desktop- und Handyfassung einer Signatur). Es fehlen GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080, 083, 086, 088, 091 und 096. Formate: 37× 1:1, 36× 16:9, 17× 9:16, 4× 4:3. Alle in Graustufen auf Schwarz, sauber freigestellt.
+- Entscheidung: Die neun Signaturmotive (GE003–GE006, GE011–GE024) bekommen jeweils eine Bildstelle im dunklen Abschlussband („Beratung und Kontakt“), weil dieses Band auf jeder Bereichsseite gleich aussah. Je Bereich ein Motiv, das zur Sache passt:
+  - Schließbart (GE019/GE020): Fahrzeuge und Zweiräder.
+  - Profilnuten (GE021/GE022): Schlüssel nach Code.
+  - Rohlingsfächer (GE015/GE016): Schlüssel nach Vorlage, Schlüssel einschicken, Shop, Artikel.
+  - Stiftsäulen (GE003/GE004): Gleichschließung, BKS PZ88, ABUS Magtec.
+  - Kern (GE005/GE006): Schließanlagen.
+  - Stiftkreis (GE011/GE012): Zutritt.
+  - Rändelband (GE013/GE014): Tür- und Schließtechnik.
+  - Guilloche (GE023/GE024): Sicherheitstechnik.
+  - Federachse (GE017/GE018): Service, Kundenservice, Portal, Ratgeber, Anleitungen.
+  - Startseite, Standorte und Partner bleiben ohne Motiv.
+- Umsetzung: `src/lib/visual/band-signatur.ts` (Zuordnung nach erstem Pfadteil), `src/components/layout/band-signatur.tsx` (Art Direction mit `getImageProps`: ab 1024 px 16:9 rechts auf 62 % der Breite, darunter 16:10 unter dem Text, `mix-blend-lighten`, `aria-hidden`, lazy). Bänder mit eigenem Bild oder Dekor bleiben unverändert. Im Band mit Bühne entfällt das Zylinderbild, wenn ein Motiv steht; HUD und Partikel bleiben. Dateien in `src/bilder/signatur/` als WebP in Graustufen (Desktop 1600×900, Handy 960×600 als Ausschnitt um das Motiv der 9:16-Fassung), jede unter 120 KB.
+- Prüfungen (Skill verify, 13.12.): tsc 0, Unit 15 Dateien mit 147 Tests grün (Zuordnung, Dateigrößen, Band mit und ohne Motiv), Build ohne Fehler, Browser bei 390 und 1440 px auf acht Bereichsseiten (16 Ansichten) ohne Mangel. Ausschnitte der Bänder angesehen: Motiv rechts neben dem Text bzw. darunter, keine Überdeckung, Text lesbar.
+
+## A-143 · Meide-Liste im Bestand: Überschriften-Maske nur im ersten Abschnittskopf, keine Pillenknöpfe (2026-12-13 00:15, Orchestrator)
+
+- Anlass: DESIGN.md (MISSION CONTROL XY §7) verbietet die gleiche Einblendung auf jedem Abschnitt und Pillenknöpfe. Der Bestand ließ jede Abschnittsüberschrift hinter derselben Maske aufsteigen (M6), auf der Startseite siebenmal.
+- Entscheidung:
+  - Die Maske bleibt nur im ersten Abschnittskopf einer Seite. Spätere Köpfe stehen ruhig, ihre Abschnitte zeigen die eigene Einblendung (Karten gestaffelt, Bilder mit Iris oder Vorhang, Schritte). Reines CSS über `section:has([data-ein-art='titel']) ~ section`; ohne `:has()` bleibt es beim Bestand.
+  - Knopfradius (10 px) statt `rounded-full` für Beispielfragen des Beraters, Schrittfolgen (`SchrittPillen`), Schritte der Formularführung (`FlowShell`) und die Typ- und Merkmalsverweise unter Autoschlüssel-Customizing und Gehäuseteile. Feldradius (8 px) für die Etiketten im Schließungsschema, kleiner Radius für das Etikett „Vorschlag“ in der Fahrzeugsuche. Rund bleiben Zahlkreise, Punkte, Fortschrittsbalken und der Schalter der Cookie-Einstellungen.
+  - Beispielfragen des Beraters linksbündig mit Innenabstand, damit zweizeilige Fragen sauber stehen.
+  - Toter Code entfernt: `.sm24-glass-pill` und `sm24-puls` (ohne Verwendung seit dem Wegfall des Glas-Chips am 07.12.).
+- Bewusst geänderte Erwartung: `schritt-pillen.test.tsx` prüft jetzt `rounded-knopf` und schließt `rounded-full` aus. Das ist eine neue Gestaltungsvorgabe, keine Lockerung (G8).
+- Nachtrag zu A-142: Die volle Testreihe fand einen Test, den der gezielte Lauf von A-142 nicht abdeckte. `schliessanlagen/page.test.tsx` zählt die Fotos außerhalb des Kaufabschnitts und sah das Signaturmotiv als viertes Bild. Der Test nimmt jetzt das Motiv „Kern“ heraus, verlangt, dass es da ist, und zählt weiter genau drei Fotos. Die Erwartung ist damit strenger, nicht lockerer. `main` war nicht betroffen.
+- Prüfungen (Skill verify, 13.12.): tsc 0, ESLint 0, Unit 450 Dateien mit 7566 Tests grün (2 übersprungen), Build ohne Fehler. Browser bei 390 und 1440 px auf Start, KI-Berater, Customizing, Service und Termin, Kontakt, Gleichschließung und Schließanlagen (14 Ansichten) ohne Mangel. Gemessene Animation der Überschriften: auf Start, Schließanlagen, Kundenservice und Shop nur der erste Kopf mit `sm24-titel-maske`, alle weiteren `none`.

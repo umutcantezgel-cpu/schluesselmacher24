@@ -16,8 +16,9 @@
         "Z-03",
         "Z-09"
       ],
-      "status": "open",
-      "gate": ""
+      "status": "done",
+      "gate": "2026-12-12 23:08 UTC · Alle sechs Aufgaben erledigt; Livegang 37 (main 25055082) in Produktion geprüft: http, Vergleich, robots, Domains, Berater-Probe 0 Mängel",
+      "gate_ts": 1797116890.1469805
     },
     {
       "id": "M2",
@@ -205,9 +206,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "Livegang 37: main 25055082 ausgeliefert 00:01:39, http/vergleich/robots/Domains grün, Berater-Probe Produktion 0 Mängel",
+      "notes": "",
+      "done_at": "2026-12-12 23:08 UTC",
+      "done_ts": 1797116883.810414
     },
     {
       "id": "M2-T01",

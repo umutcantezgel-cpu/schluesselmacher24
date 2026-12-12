@@ -1,6 +1,6 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 36 ist live, Livegang 37 wird vorbereitet (KI-Berater vollständig, Kundenservice und
-Informationsportal, Reflow 320 px). · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 37 ist live (KI-Berater vollständig, Kundenservice und Informationsportal, Reflow 320 px,
+Bildeingang F5g); Signaturmotiv je Bereich (A-142) liegt auf dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,12 +14,12 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. Z1/Z2: `verify`, Commit, `main` (94 neue Bilder) zusammenführen, Livegang 37 und die Produktion prüfen.
-2. Z3: F5g, die 94 Bilder aus dem Eingang zuordnen, prüfen und an ihre Bildstellen binden.
-3. Z4: `DESIGN.md` mit Referenzen und einer Richtung schreiben, dann die Treffer der Meide-Liste beheben
-   (gleiche Einblendung auf allen Abschnitten, Pillenformen, Akzentkontraste).
-4. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung) bei reduzierter Bewegung ruhig.
-5. Z6: Vertiefungen für die 32 dünnen Seiten (M2), nur mit belegten Inhalten.
+1. Z4: Treffer der Meide-Liste beheben (gleiche Einblendung auf allen Abschnitten, Pillenformen,
+   Akzentkontraste), dann Livegang 38.
+2. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
+   reduzierter Bewegung ruhig.
+3. Z6: Vertiefungen für die 32 dünnen Seiten (M2), nur mit belegten Inhalten.
+4. Z7: Funktionsliste-Werkzeug (A-138).
 
 ## Für dich
 - **MA-79 bis MA-87** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
@@ -32,9 +32,17 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   - zusammenführen: #884, #885;
   - liegen lassen: #958.
   Standardannahme: nichts schließen, bis du es sagst.
-- **Katalog der 100 Gestaltungselemente:** fehlt noch im Repo. Standardannahme: Bis er da ist, gilt `DESIGN.md`.
+- **Runde 7:** 23 Elemente kamen nicht an (GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080,
+  083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-143 Meide-Liste: Überschriften-Maske nur im ersten Abschnittskopf, Knopfradius statt Pillen,
+  toter Glas-Chip entfernt. Entscheidung: Der Entwurfs-PR nach MC §4 kommt mit dem Strang M2, weil `main` nach
+  jeder grünen Prüfung per Fast-Forward nachzieht und ein PR für A-142/A-143 sofort zusammengeführt wäre.
+- 2026-12-13 · A-142: 94 Gestaltungselemente der Runde 7 zugeordnet (77 Kennungen, 23 fehlen); neun
+  Signaturmotive im dunklen Abschlussband je Bereich (`src/lib/visual/band-signatur.ts`).
+- 2026-12-13 · Livegang 37 (25055082) live und geprüft: http, Vergleich, robots, Domains, Berater-Probe der
+  Produktion ohne Mangel. Meilenstein M1 bestanden.
 - 2026-12-12 · Entscheidung: Der Mission-Branch bleibt `claude/charming-heisenberg-q4ocfc` und wird nicht
   `claude/mission-…`. Grund: Die Sitzung schreibt ihn vor, der ganze Ausbaulauf läuft darauf, und Livegänge sind
   Fast-Forwards von ihm.

@@ -130,7 +130,7 @@ function Pille({
   return (
     <span
       className={cn(
-        'relative inline-flex h-9 items-center gap-2 rounded-full border pl-1 pr-3.5 text-small font-semibold leading-5 transition-colors duration-quick ease-standard',
+        'relative inline-flex h-9 items-center gap-2 rounded-knopf border pl-1 pr-3.5 text-small font-semibold leading-5 transition-colors duration-quick ease-standard',
         zustand === 'jetzt' && 'border-foreground bg-surface text-foreground',
         zustand === 'fertig' && 'border-border bg-surface text-foreground group-hover:border-foreground',
         zustand === 'offen' && 'border-border text-foreground-subtle',
@@ -155,7 +155,7 @@ function Pille({
           layoutId={marke}
           aria-hidden="true"
           transition={SM24_SPRINGS.glide}
-          className="pointer-events-none absolute -inset-px rounded-full border-2 border-accent"
+          className="pointer-events-none absolute -inset-px rounded-knopf border-2 border-accent"
         />
       ) : null}
     </span>

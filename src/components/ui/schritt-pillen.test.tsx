@@ -15,11 +15,12 @@ describe('SchrittPillen', () => {
     expect(reihenfolge).toEqual([...reihenfolge].sort((a, b) => a - b));
   });
 
-  it('zeichnet die Pille 36 px hoch mit Rand, Fläche und vollem Radius', () => {
+  it('zeichnet den Schritt 36 px hoch mit Rand, Fläche und Knopfradius, ohne Pillenform (DESIGN.md)', () => {
     const html = renderToStaticMarkup(<SchrittPillen schritte={['Eins']} />);
     const k = /<li class="([^"]*)"/.exec(html)?.[1].split(' ') ?? [];
     expect(k).toContain('h-9');
-    expect(k).toContain('rounded-full');
+    expect(k).toContain('rounded-knopf');
+    expect(k).not.toContain('rounded-full');
     expect(k).toContain('border');
     expect(k).toContain('border-border');
     expect(k).toContain('bg-surface');

@@ -6,6 +6,7 @@ import { IrisReveal } from '@/components/visual/motion/iris-reveal';
 import { cn } from '@/lib/cn';
 
 import { BandDunkelBuehne, type BandDekor } from './band-dunkel-buehne';
+import { BandSignatur } from './band-signatur';
 
 /*
  * Dunkles Band (Dokument 07, Abschnitt 13; F3 Paket B6). Ersetzt `Section tone="ink"` für Beratung und Abschluss.
@@ -13,6 +14,8 @@ import { BandDunkelBuehne, type BandDekor } from './band-dunkel-buehne';
  * Höchstens einmal je Seite. Der Wortlaut der Erreichbarkeit kommt vom Aufrufer aus den Einstellungen.
  * Motion-Paket M6: Hinter dem Text liegt eine leise Bühne (HUD-Raster, Lichtpunkte, ohne eigenes Bild ab 1280 px
  * die schwebende Explosionszeichnung des Zylinders); ein Bild öffnet sich als Iris-Blende.
+ * Runde 7 (DESIGN.md): Ohne Bild und ohne eigene Bühne trägt das Band das Signaturmotiv seines Bereichs
+ * (`BandSignatur`); die Zylinderzeichnung bleibt dann weg.
  */
 
 export interface BandDunkelProps {
@@ -71,6 +74,7 @@ export function BandDunkel({ titel, lead, aktionen, zeilen, bildId, foto, childr
           </div>
           {children ? <div className="mt-12">{children}</div> : null}
         </div>
+        {!mitBild && !dekor ? <BandSignatur /> : null}
       </div>
     </section>
   );

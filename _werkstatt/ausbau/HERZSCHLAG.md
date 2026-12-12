@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-12 23:53 MEZ
+Zeit: 2026-12-13 00:14 MEZ
 Sitzung: baa008e3 (Branch claude/charming-heisenberg-q4ocfc), Nachfolge von 47fcf878
-Zustand: Pause um 23:34 beendet. Es gilt MISSION CONTROL XY: kein Jury-Lauf, Pflichtprüfung ist der Skill verify. A-141 ist fertig im Arbeitsbaum: Seitenkarten, ABUS-Magtec-Karte, 31 Themen, Füllwörter, höchstens zwei Abschnitte je Quelle; Fragenbatterie 98/150. ESLint und die volle Testreihe laufen. Die Agentenstruktur nach XY entsteht (AGENTS.md, docs/FORTSCHRITT.md, .claude/). Auf main liegen 94 neue Bilder (806dd5d8, F5g).
-Stand Livegang: Livegang 36 (0a064aeb) live. Livegang 37 (A-136, A-137, M1, A-141, F5g-Eingang) folgt nach verify.
-Etappe und Welle: verify, Commit, main zusammenführen, Livegang 37, dann F5g einlesen und die Gestaltung nach DESIGN.md.
-Letzter grüner Commit: a6cb7af3 (tsc 0, ESLint 0, Unit 7559, Build 238 Seiten, Browser bei 390 und 1440 px ohne Mangel, axe 0)
+Zustand: Es läuft MISSION CONTROL XY ohne Jury; die Pflichtprüfung ist der Skill verify. Livegang 37 ist live und geprüft, Meilenstein M1 bestanden. A-142 (Signaturmotive der Runde 7 im dunklen Band) liegt auf dem Branch. A-143 (Meide-Liste: Maske nur im ersten Abschnittskopf, keine Pillenknöpfe) ist im Arbeitsbaum; ESLint und die volle Testreihe laufen.
+Stand Livegang: Livegang 37 (25055082) ist live. Livegang 38 (A-142, A-143) folgt nach grüner Prüfung.
+Etappe und Welle: Z4 Meide-Liste, dann Livegang 38, danach Z5 Signaturmomente und Z6 (M2).
+Letzter grüner Commit: 0937acdc (tsc 0, Unit 147 gezielt, Build, Browser 16 Ansichten ohne Mangel)
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc (frühere Branches claude/elegant-edison-u1ikcu und claude/lucid-maxwell-yjlzn0 nicht löschen)
