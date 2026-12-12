@@ -1428,3 +1428,57 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Anzeige: Artikelkarte (alle Listen, /shop, Startseite, Suche), Artikelseite (Hauptbild im Fotorahmen im Verhältnis des Artikels, lädt sofort), Vorschau der Galerie und Warenkorbseite, jeweils mit der Zeile „Symbolbild“ (Kaufweg, R7). Ein Foto geht überall vor, dann ohne die Zeile. Die Schublade zeigt weiter die Fach-Glyphe (56 px, ohne Platz für die Zeile; A-110). In die Strukturdaten kommen nur echte Fotos (R8); ein Test legt das fest. Kein neuer Import des Registers in Client-Dateien; die Bausteine, die es lesen, waren schon im Bündel (A-095).
 - Entscheidung K22 auf /bks-pz-88 statt K19: K22 zeigt den Lieferumfang der Preisliste vom 11.12. (Zylinder, drei Schlüssel, eine Schraube) und passt damit zu Lieferumfang und Kaufbox der Seite. K19 bleibt das Bauformbild für Systemkacheln, Konfigurator und die Systemzeile im Warenkorb. Ein Foto des Betriebs geht weiter vor.
 - Prüfung: tsc sauber; ESLint der geänderten Dateien sauber; Unit voll 444 Dateien mit 7487 Tests grün (2 übersprungen wie vorher, Skripttests ohne Quelldatei); neue Tests in `festartikel.test.ts` (4), `artikel/[slug]/symbolbild.test.tsx` (3) und `warenkorb/standard-symbolbild.test.tsx` (1); der Test der PZ88-Seite prüft jetzt K22.
+
+## A-131 · Next 16.5.1, Folgepaket A-111, Alt-Texte L03 und L50, Bildtypen für die CI (2026-12-12 16:50, Nutzer und Orchestrator)
+- Anlass: Auftrag des Nutzers vom 12.12. (UEBERGABE 3B): das Next-Minor aus Dependabot #974 auf dem Arbeitsbranch nachziehen und die kleinen Code-Punkte erledigen, also die Alt-Texte L03 und L50 (A-112) und das Folgepaket der Bestandsliste (A-111). A-095 (Register aus dem Client-Bündel) ist gemessen und bleibt ein eigenes Paket, siehe unten.
+- Next 16.4.6 auf 16.5.1 (Minor, G7): `next` ^16.5.1, `eslint-config-next` 16.5.1 und `@types/react` ^19.3.3 wie in #974. Das Lock zieht sharp 0.35.6 und @swc/helpers 0.5.24 nach. Neu ist @next/safe-image-optimization 0.0.5, eine feste Abhängigkeit von next 16.5.1. Das Projekt selbst bekommt keine neue Laufzeitbibliothek.
+- Lint: eslint-config-next 16.5.1 löst bei `@next/next/no-html-link-for-pages` jetzt lokale Konstanten auf und fand drei `<a>` auf eigene Seiten.
+  - Der Videohinweis nutzt jetzt `Link`.
+  - Die zwei Rückruf-Links der Hilfe bleiben `<a>`, mit je einer Zeilenausnahme samt Grund: Die volle Navigation hält die Rückfrage vor dem Verlassen wirksam (`verlassen-warnung.ts`, FA-QA-02), und `hilfe.test.tsx` legt das fest. Ein Umbau auf `Link` ließ diesen Test scheitern. Die Regel bleibt an (G8); Zeilenausnahmen mit Grund gibt es im Repo schon.
+- Missgeschick: Der Herzschlag-Commit f6571557 (16:33) hat die schon vorgemerkten `package.json` und `package-lock.json` mitgenommen. Die Geschichte bleibt, wie sie ist (kein force, G2). Der Inhalt ist genau das geplante Update und durch die Prüfungen unten gedeckt. Herzschläge gehen seitdem nur noch mit Pfadangabe in den Commit.
+- Folgepaket A-111 (Bestandsliste aus Livegang 18):
+  - Suche: Das Feld der Ergebnisseite zeigt den Suchbegriff und wird bei einem neuen Begriff neu gesetzt. Sieht der Begriff wie ein Schlüsselcode aus, steht der Code-Vorschlag wie im Suchfeld unter den Produkten (zu LG18-S4): `/suche?q=C214` zeigt „Schlüssel nach Code: C214“ mit Link auf `/schluessel-nach-code?code=C214#codelinien`.
+  - Gleiche Titel mit gleichem Ziel erscheinen nur einmal; die Shop-Kategorie geht der Leistung vor (A-110 P8). Das betraf „Schlüssel nach Code“ und „Customizing und Modifikation“.
+  - Der Platzhalter der Suche endet mobil mit Auslassungspunkten statt abgeschnitten.
+  - „Code anfragen“ auf `/schluessel-nach-code` (Kopf, Leerzustand, Ablauf) übernimmt `?code=` aus der Adresse, geprüft wie die Code-Übernahme der Codeseiten. Die Seite bleibt statisch. Ohne Skript und vor der Hydration führt der Knopf zur Anfrage ohne Code.
+  - Menü und Warenkorb-Schublade: Die Fokusfalle hört jetzt auf Dokumentebene. Liegt der Fokus auf BODY oder einer freien Stelle, führt Tab zum ersten und Umschalt+Tab zum letzten Element im Panel. Das schließt die Lücke aus A-111 ohne Umbau der Seitenstruktur (A-111 hatte `inert` für den übrigen Inhalt vorgeschlagen).
+  - Ursache, warum der Fokus beim Öffnen des Menüs nicht ins Panel ging (A-111, WCAG 2.4.11): Das Panel wurde mit einem Übergang auf `visibility` sichtbar. In den ersten zwei Animationsbildern war es noch verborgen, und `focus()` ging ins Leere; mit reduzierter Bewegung war es sofort sichtbar.
+    - Jetzt wird das Panel beim Öffnen sofort sichtbar und gleitet nur noch; beim Schließen wird es erst nach dem Gleiten unsichtbar.
+    - Dasselbe gilt für die Ebenen 2 und 3 des schmalen Menüs.
+    - Die Schublade hatte diesen Übergang nicht und war nicht betroffen.
+  - Bewusst so gelassen: Bei 768 px ist das Suchfeld im Kopf 190 statt 246 px breit, weil der Shop-Knopf den Platz braucht (E1-09).
+  - Schon erledigt war der Hinweis auf der Kasse vor dem Ausfüllen (A-119, V-10).
+- Alt-Texte nach Bildinhalt (A-112). Beide Bilder habe ich vorher angesehen; in L50 ist der Schlüssel nur von der Kante zu sehen.
+  - L03: „Sortierte Rohlinge für Autoschlüssel in einem Fächerregal aus Metall, ohne Beschriftung“.
+  - L50: „Lenker und Bedienpult eines Seniorenmobils von der Fahrerseite, im Zündschloss steckt ein Schlüssel“.
+  - In `auftraege.csv` stehen die Texte in Anführungszeichen, weil sie Kommas enthalten; der erste Lauf hatte sie am Komma abgeschnitten.
+  - Das Register ist neu erzeugt und hat weiter 136 Einträge; geändert sind nur diese zwei Alt-Texte.
+- CI: Der Lauf „Typprüfung, Lint, Tests, Build“ ist auf main seit mindestens 08.12. bei jedem Push rot.
+  - Ursache: `next-env.d.ts` steht in `.gitignore` und fehlt in der CI vor `tsc`. Dann haben die `.webp`-Importe im Register keinen Typ.
+  - Neu ist `src/types/next-bilder.d.ts` mit der Referenz auf `next/image-types/global`. Der Inhalt ist gleich wie in PR #959 des Nutzers.
+  - Probe mit eigener tsconfig ohne `next-env.d.ts`: mit der Datei 0 Fehler, ohne 140. #959 ist damit nicht überholt, sondern übernommen.
+  - Die CI warnt außerdem, dass actions/checkout@v4 und setup-node@v4 auf dem abgekündigten Node 20 laufen. Über die Hauptversionen #884 und #885 entscheidet der Nutzer.
+- A-095 gemessen, nicht umgesetzt:
+  - Das Register liegt im gemeinsamen Client-Chunk: 88.102 Byte roh, 28.621 gzip, 137 blurDataURL.
+  - Dieser Chunk lädt auf 28 von 30 vorgerenderten Seiten.
+  - Das Herausnehmen berührt viele Bausteine. Es wird ein eigenes Paket nach dem Livegang und steht auf der Restliste.
+- Prüfungen am 12.12.:
+  - tsc 0, ESLint 0 (`eslint .`).
+  - Unit: 445 Dateien mit 7497 Tests grün (2 übersprungen wie vorher).
+  - DB: 40 Dateien mit 248 Tests grün.
+  - Neue Tests:
+    - `code-anfrage-knopf.test.tsx` (4);
+    - Suche (Index 1, Seite 2);
+    - Fokusfalle im Menü (2) und in der Schublade (1).
+  - Build (Produktion, JSON): 224 von 224 Seiten. Er ist jünger als die letzte Quelländerung.
+  - Browser auf dem Build bei 390 und 1440 px, ohne Befund:
+    - /shop: 11 von 11 Symbolbildern.
+    - Artikelseite EC550: Bild mit Zeile „Symbolbild“, nicht in JSON-LD.
+    - /bks-pz-88 und Warenkorb zeigen K22.
+    - Suche „C214“ (Feld, Code-Link, 1 Treffer); doppelte Treffer je einmal.
+    - Code-Anfrage mit `&code=C214`; Platzhalter mit Auslassungspunkten.
+    - Fokusfalle in Menü und Schublade: von BODY und einer freien Stelle aus, je 25-mal Tab und Umschalt+Tab.
+    - Ebenen des schmalen Menüs: Öffnen fokussiert „Menü schließen“, Ebene 2 und 3 „Zurück“, der Rückweg „Leistungen“.
+    - Rundgang `seiten.cjs` 16 von 16 sauber.
+    - Kaufweg PZ88: 67,60 € bei beiden Breiten, ohne Überlauf.
+    - Konsole ohne Fehler.
