@@ -1,0 +1,39 @@
+# Plan · Auftrag „Lokal“ (Großstadt-Hubs)
+
+Parallelsitzung neben dem Orchestrator. Branch `claude/adoring-feynman-aht8da`, Commits `[L-0xx] …`, kein Deploy.
+
+## Ziel
+
+Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derzeit 79) je ein Hub unter
+`/standorte/<stadt>`: einzigartig, nützlich, ehrlich. Tempo nach Qualität (R3), nicht nach Seitenzahl.
+
+## Bausteine
+
+| Teil | Ort | Zweck |
+|---|---|---|
+| Datenmodell | `src/lib/lokal/typen.ts` | Hub mit Aussagen, Belegen, Zuständigkeiten, Regeln, Beständen |
+| Hubs | `src/lib/lokal/staedte/<slug>.ts` | belegter Inhalt je Stadt, eigene Gewichtung |
+| Prüfung | `src/lib/lokal/pruefung.ts` | Belege, Sperrwörter, Textgleichheit, Informationsgewinn |
+| Leistungsgebiet | `src/lib/lokal/leistungsgebiet.ts` | Wege und Nachweise aus Rubriken, Vor-Ort nur aus Auftragswegen |
+| Umland, Karte | `src/lib/lokal/umland.ts`, `karte.ts` | Luftlinie und Umland aus dem Ortsstamm |
+| Seite | `src/components/lokal/*`, Route `standorte/[city]` | Hub statt Ortsseite, wenn ein Hub zur Adresse passt |
+| Ortsseite | `content/cities.json` | Adresse, Suchmaschinentexte, Gemeindeschlüssel |
+
+## Ablauf je Stadt
+
+1. Recherche mit Primärquellen (Feuerwehr und TAB, Landesbauordnung und Sonderbau, Denkmalrecht, Gebäudebestände),
+   Protokoll in `protokolle/`. Unbelegtes fällt weg.
+2. Informationsgewinn-Probe gegen die ersten Treffer, Protokoll in `protokolle/informationsgewinn-<slug>.md`.
+3. Hub-Modul schreiben, eigene Gewichtung, eigene Worte (R11), Ortsseite in `cities.json` ergänzen.
+4. Prüfungen (Abschnitt 5 des Auftrags), Bildaufträge, Bericht.
+
+## Stand
+
+- Welle 0 (Pilot Köln): gebaut, Prüfungen siehe `BERICHT.md`, Gegenprüfung und Freigabe des Inhabers ausstehend.
+- Welle 1 und folgende: erst nach Gegenprüfung und Freigabe (Vorschlag in `FRAGEN.md`, ML-002).
+
+## Nicht in diesem Auftrag
+
+Startseite, Kopf, Menü, Fußzeile, Kasse, Formulare, Rechtstexte, Preise, Design-Tokens, Werkzeuge in
+`_werkstatt/ausbau/`, Steuerdateien des Orchestrators. Fehlt dort etwas, steht es in `FRAGEN.md` als „Bitte im
+Orchestrator“.

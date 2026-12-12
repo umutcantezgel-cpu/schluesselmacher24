@@ -51,5 +51,40 @@
       ]
     },
     "updatedAt": "2026-10-25T00:00:00.000Z"
+  },
+  {
+    "id": "koeln",
+    "slug": "koeln",
+    "city": "Köln",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05315000",
+    "localIntro": "Für Köln liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Dazu stehen hier die Kölner Anschlussbedingungen der Feuerwehr und die Türregeln aus Nordrhein-Westfalen. Einsätze vor Ort bieten wir in Köln nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Köln: Schließanlagen und Schlüssel",
+      "description": "Schließanlagen, Zylinder und Schlüssel nach Code für Köln per Versand. Mit Kölner Feuerwehr-Schlüsseldepot, Türregeln aus NRW und Luftlinie zur Werkstatt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

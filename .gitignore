@@ -69,3 +69,6 @@ _werkstatt/ausbau/protokolle/**/*.png
 /SM24-Bilder/
 Gemini_Generated_Image_*
 /_werkstatt/ausbau/bilder/eingang/
+
+# Auftrag „Lokal“ (G13): interne Listen und Rohdaten der Großstadt-Hubs nie ins Repository
+/_werkstatt/lokal/daten/

@@ -1,0 +1,55 @@
+{
+  "paket": "LOKAL-BILD-KOELN",
+  "fassung": 1,
+  "stand": "12.12.2026",
+  "auftraege": [
+    {
+      "nr": 1,
+      "auftrag_id": "LK001",
+      "bild_id": "LK001",
+      "titel": "Schließplan im Wohnbestand",
+      "einsatz": "Hub Köln, Abschnitt Gebäudebestände (optional neben der Liste)",
+      "art": "illustration",
+      "alt_text": "Gezeichneter Wohnblock mit vier Hauseingängen; dünne Linien verbinden einen Schlüssel mit mehreren Türen.",
+      "dekorativ": false,
+      "seitenverhaeltnis": "4:3",
+      "regler": "4:3",
+      "pruefen": "Is it clearly a line drawing on off-white paper? / Does the key connect to exactly three doors with dashed lines? / Is there no text, number or sign anywhere? / Does the building look generic, not like a real place?",
+      "lieferdatei": "sm24-lk001-roh.png",
+      "prompt_datei": "p/LK001.txt",
+      "sha256": "1e11b3e55e89646368769edb437b87fc7f8b825678e11c2992caaa3647a294eb"
+    },
+    {
+      "nr": 2,
+      "auftrag_id": "LK002",
+      "bild_id": "LK002",
+      "titel": "Schlüsseldepot neben dem Eingang",
+      "einsatz": "Hub Köln, Abschnitt Feuerwehr-Schlüsseldepot",
+      "art": "illustration",
+      "alt_text": "Gezeichnete Hauswand mit Eingangstür, daneben ein geschlossener, schlichter Metallkasten für Schlüssel.",
+      "dekorativ": false,
+      "seitenverhaeltnis": "4:3",
+      "regler": "4:3",
+      "pruefen": "Is the box closed, plain and without any text, emblem or colour coding? / Is there no fire, no vehicle and no person? / Is it clearly a drawing?",
+      "lieferdatei": "sm24-lk002-roh.png",
+      "prompt_datei": "p/LK002.txt",
+      "sha256": "53ab19410e6d77bae8012e4af0b60fd980c7852bdf1606e57581be3dd8a1751d"
+    },
+    {
+      "nr": 3,
+      "auftrag_id": "LK003",
+      "bild_id": "LK003",
+      "titel": "Fluss und Umland, abstrakt",
+      "einsatz": "Hub Köln, Hintergrund des Abschnitts Umland (dekorativ)",
+      "art": "illustration",
+      "alt_text": "",
+      "dekorativ": true,
+      "seitenverhaeltnis": "16:9",
+      "regler": "16:9",
+      "pruefen": "Is there no text, label, number or map symbol? / Does it avoid looking like a real map of a real city? / Is it calm and mostly empty?",
+      "lieferdatei": "sm24-lk003-roh.png",
+      "prompt_datei": "p/LK003.txt",
+      "sha256": "78235806f9bc92b16e572214ae511c6c4ff8bf223943efd439e50c79509009a9"
+    }
+  ]
+}

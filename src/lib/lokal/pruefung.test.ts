@@ -1,0 +1,111 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import type { CityPage } from '../types';
+
+import { hubGruende, hubTexte, SPERRMUSTER } from './pruefung';
+import { STADT_HUBS } from './staedte';
+import type { StadtHub } from './typen';
+
+/*
+ * Qualitätsprüfung der Großstadt-Hubs (Auftrag „Lokal“, R2, R3, R4, R9, R11): Jeder Hub besteht sie, und die Prüfung
+ * selbst schlägt bei Verstößen an. Die Prüfung macht nichts indexierbar; das entscheidet weiter `stadtIndexierbar`.
+ */
+
+const CITIES = JSON.parse(readFileSync(path.resolve(__dirname, '../../../content/cities.json'), 'utf8')) as CityPage[];
+const ortsnamen = (hub: StadtHub) => CITIES.filter((city) => city.slug === hub.slug).map((city) => city.city);
+
+describe('Großstadt-Hubs bestehen die Prüfung', () => {
+  it.each(STADT_HUBS.map((hub) => [hub.slug, hub] as const))('%s', (_slug, hub) => {
+    expect(hubGruende(hub, STADT_HUBS, ortsnamen)).toEqual([]);
+  });
+
+  it('jede Adresse kommt nur einmal vor', () => {
+    const slugs = STADT_HUBS.map((hub) => hub.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+});
+
+describe('die Prüfung schlägt an', () => {
+  const basis = STADT_HUBS[0];
+  const kopie = (aenderung: (hub: StadtHub) => void): StadtHub => {
+    const hub = structuredClone(basis) as StadtHub;
+    aenderung(hub);
+    return hub;
+  };
+
+  it('bei einer Aussage ohne Beleg', () => {
+    const hub = kopie((h) => {
+      h.brandschutz.einleitung[0].belege = [];
+    });
+    expect(hubGruende(hub, [hub]).some((grund) => grund.startsWith('Ohne Beleg'))).toBe(true);
+  });
+
+  it('bei einem unbekannten und einem ungenutzten Beleg', () => {
+    const hub = kopie((h) => {
+      h.rettungswege.regeln[0].belege = ['gibt-es-nicht'];
+      h.belege.push({ ...h.belege[0], id: 'ungenutzt' });
+    });
+    const gruende = hubGruende(hub, [hub]);
+    expect(gruende).toContain('Beleg „gibt-es-nicht“ fehlt in der Belegliste.');
+    expect(gruende).toContain('Beleg „ungenutzt“ wird nirgends verwendet.');
+  });
+
+  it('bei einem Abruf nach dem Redaktionsstand', () => {
+    const hub = kopie((h) => {
+      h.belege[0].abgerufen = '2099-01-01';
+    });
+    expect(hubGruende(hub, [hub]).some((grund) => grund.includes('Abrufdatum'))).toBe(true);
+  });
+
+  it.each([
+    ['Notdienst', 'Notdienst in der ganzen Stadt.'],
+    ['Reaktionszeit', 'Wir sind in 20 Minuten vor Ort.'],
+    ['Ortsvorwahl', 'Rufen Sie 0221 1234567 an.'],
+    ['Gedankenstrich', 'Schlüssel – schnell geliefert.'],
+    ['Floskel', 'Willkommen bei uns.'],
+    ['rund um die Uhr', 'Wir sind rund um die Uhr da.'],
+    ['Kundenbeziehung', 'Zu unseren Kunden gehören Hochschulen.'],
+  ])('bei Sperrwort %s', (_name, satz) => {
+    const hub = kopie((h) => {
+      h.bestaende.hinweis = satz;
+    });
+    expect(hubGruende(hub, [hub]).some((grund) => grund.startsWith('Sperrwort'))).toBe(true);
+  });
+
+  it('bei einem Hub, der nur den Ortsnamen tauscht (Textgleichheit)', () => {
+    const tausch = JSON.parse(JSON.stringify(basis).split(ortsnamen(basis)[0]).join('Musterstadt')) as StadtHub;
+    tausch.slug = 'musterstadt';
+    const gruende = hubGruende(basis, [basis, tausch], (hub) => (hub.slug === 'musterstadt' ? ['Musterstadt'] : ortsnamen(hub)));
+    expect(gruende.some((grund) => grund.startsWith('Text gleicht dem Hub „musterstadt“'))).toBe(true);
+  });
+
+  it('bei fehlendem Pflichtabschnitt und zu kurzer Informationsgewinn-Probe', () => {
+    const hub = kopie((h) => {
+      h.gewichtung = h.gewichtung.filter((abschnitt) => abschnitt !== 'versand');
+      h.informationsgewinn = h.informationsgewinn.slice(0, 2);
+    });
+    const gruende = hubGruende(hub, [hub]);
+    expect(gruende).toContain('Pflichtabschnitt „versand“ fehlt in der Gewichtung.');
+    expect(gruende.some((grund) => grund.startsWith('Informationsgewinn-Probe'))).toBe(true);
+  });
+
+  it('bei einer Kurzantwort mit mehr als zwei Sätzen', () => {
+    const hub = kopie((h) => {
+      h.kurzantwort = 'Eins. Zwei. Drei.';
+    });
+    expect(hubGruende(hub, [hub]).some((grund) => grund.startsWith('Kurzantwort'))).toBe(true);
+  });
+});
+
+describe('Sperrmuster', () => {
+  it('lassen die Texte der Hubs durch, die die Seite zeigt', () => {
+    for (const hub of STADT_HUBS) {
+      for (const text of hubTexte(hub)) {
+        expect(SPERRMUSTER.filter(({ muster }) => muster.test(text)).map(({ grund }) => grund), text).toEqual([]);
+      }
+    }
+  });
+});

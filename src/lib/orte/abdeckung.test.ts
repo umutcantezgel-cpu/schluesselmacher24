@@ -82,13 +82,15 @@ describe('Eine Definition mit dem Stamm (FA-PLATTFORM-01C)', () => {
 
   it('Ortsseiten und Prioritätsorte: „Partner deckt ab“ auch über Umkreis und Landkreis', () => {
     const cities = JSON.parse(readFileSync(path.resolve(__dirname, '../../../content/cities.json'), 'utf8')) as CityPage[];
-    const [ohne] = ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [] });
-    const [mitUmkreis] = ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [umkreis] });
-    const [gesperrt] = ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [{ ...umkreis, status: 'gesperrt' }] });
+    // Wetzlar über die Adresse, nicht über die Position: Die Liste ist nach Priorität sortiert (Hub Köln, Auftrag „Lokal“).
+    const wetzlar = (liste: CityPage[]) => liste.find((ort) => ort.slug === 'wetzlar')!;
+    const ohne = wetzlar(ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [] }));
+    const mitUmkreis = wetzlar(ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [umkreis] }));
+    const gesperrt = wetzlar(ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [{ ...umkreis, status: 'gesperrt' }] }));
     expect(ohne.lage?.partnerDeckt).toBe(false);
     expect(mitUmkreis.lage?.partnerDeckt).toBe(true);
     expect(gesperrt.lage?.partnerDeckt).toBe(false);
-    const [ungeprueft] = ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [{ ...umkreis, regionGeprueft: false }] });
+    const ungeprueft = wetzlar(ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [{ ...umkreis, regionGeprueft: false }] }));
     expect(ungeprueft.lage?.partnerDeckt).toBe(false);
     const auskunft = abdeckungsAuskunft(stamm);
     // Dillenburg (06532006) liegt im Kreis, aber außerhalb von 20 km um Wetzlar.

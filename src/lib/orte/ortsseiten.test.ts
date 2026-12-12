@@ -157,7 +157,8 @@ describe('Veröffentlichung nur mit Substanz (FA-09-05, R2, R3)', () => {
   it('Wetzlar bleibt mit dem echten Stamm indexierbar (Werkstatt im Ort)', async () => {
     const stamm = ortsstammIndex(await ortsstammLesen());
     const cities = JSON.parse(readFileSync(path.resolve(__dirname, '../../../content/cities.json'), 'utf8')) as CityPage[];
-    const [wetzlar] = ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [] });
+    // Über die Adresse, nicht über die Position: Die Liste ist nach Priorität sortiert (Hub Köln, Auftrag „Lokal“).
+    const wetzlar = ortsseitenMitLage(cities, { stamm, werkstattPlz: '35576', partner: [] }).find((ort) => ort.slug === 'wetzlar')!;
     expect(wetzlar.gemeindeschluessel).toBe('06532023');
     expect(wetzlar.lage).toMatchObject({ werkstatt: 'ort', kreis: { name: 'Lahn-Dill-Kreis' }, gruende: [] });
     expect(wetzlar.lage?.postleitzahlen).toContain('35576');

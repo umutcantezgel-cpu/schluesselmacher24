@@ -19,6 +19,9 @@ import { Section, SectionHeading } from '@/components/layout/section';
 import { EinsatzradiusZeichnung } from '@/components/visual/einsatzradius';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { JsonLd, serviceAreaSchema } from '@/components/seo/json-ld';
+import { HubSeite } from '@/components/lokal/hub-seite';
+import { hubDatenLaden } from '@/lib/lokal/server';
+import { stadtHub } from '@/lib/lokal/staedte';
 
 import { angabeEinzeilig, angabenSpalten } from '../angaben';
 import { Quellenvermerk } from '../quellenvermerk';
@@ -56,6 +59,13 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   const [city, settings] = await Promise.all([getCity(slug), getSettings()]);
 
   if (!city) notFound();
+
+  // Großstadt-Hub (Auftrag „Lokal“): nur bei gleichem Gemeindeschlüssel; Indexierung bleibt bei stadtIndexierbar.
+  const hub = stadtHub(city.slug);
+  if (hub && hub.gemeindeschluessel === city.gemeindeschluessel) {
+    const daten = await hubDatenLaden(hub, city, settings);
+    return <HubSeite daten={daten} city={city} settings={settings} />;
+  }
 
   // Die Werkstatt steht in den Einstellungen (Werkstattadresse, sonst Firmensitz). Liegt sie in dieser Gemeinde, zeigt die
   // Seite Anschrift und Erreichbarkeit; liegt sie im Landkreis, nennt der Kopf ihre Anschrift, damit der Knopf
