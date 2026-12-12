@@ -1,4 +1,4 @@
-STATUS · Sitzung lucid-maxwell (Nachfolge 5e517e4d) · Branch claude/lucid-maxwell-yjlzn0 · Etappe LG28 (A-123): zehn Bilder der Runde 5 an ihren Stellen (F5f) · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
+STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisenberg-q4ocfc · Etappe Übernahme von 47fcf878 (A-129), danach Runde 6 und 3B · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 298/352 (Stand 29.11.)
 
 # STATUS
 
