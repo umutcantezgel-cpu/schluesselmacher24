@@ -2,12 +2,11 @@ import { ablaufText } from '@/components/rubrik/rubrik-ablauf';
 import { aufzaehlung } from '@/lib/codelinie-texte';
 import { ablaufWerte } from '@/lib/kundenservice/ablauf';
 import { kundenserviceFragen, type FragenEinstellungen, type FragenOptionen } from '@/lib/kundenservice/fragen';
-import { NACHWEIS_ZITATE } from '@/lib/kundenservice/nachweise';
+import { NACHWEIS_ZITATE, nachweisInWorten } from '@/lib/kundenservice/nachweise';
 import { KUNDENSERVICE_BESCHREIBUNG, KUNDENSERVICE_PFAD, KUNDENSERVICE_SEITEN, kundenservicePfad } from '@/lib/kundenservice/seiten';
 import { lexikon, lexikonAnker, type LexikonEintrag } from '@/lib/portal/lexikon';
 import { normAnker, normen, type NormEintrag } from '@/lib/portal/normen';
 import { PORTAL_BEREICHE, PORTAL_BESCHREIBUNG } from '@/lib/portal/seiten';
-import { RUBRIK_NACHWEISE } from '@/lib/rubriken';
 import type { Guide, Rubrik, ServicePage, Settings, Tutorial, VehicleMake } from '@/lib/types';
 
 import { istInterneAdresse, KARTE_MAX, type Karte } from './karten';
@@ -94,7 +93,8 @@ export function rubrikKarten(rubriken: readonly Rubrik[], settings: Pick<Setting
   return rubriken
     .filter((rubrik) => rubrik.status === 'live')
     .flatMap((rubrik) => {
-      const nachweis = rubrik.nachweis !== 'keiner' ? RUBRIK_NACHWEISE.find((n) => n.value === rubrik.nachweis) : undefined;
+      // Dieselben Worte wie auf „Formulare und Anfragen“ (Roller: Ersatznachweis, Service vor Ort: Bestätigung in der Anfrage).
+      const nachweis = rubrik.nachweis !== 'keiner' || rubrik.ziel === NACHWEIS_ZITATE.vorOrt.href ? nachweisInWorten(rubrik) : '';
       const schritte = rubrik.ablauf
         .map((schritt, i) => ({ i, text: ablaufText(schritt.text, werte), titel: schritt.titel }))
         .filter((schritt) => schritt.text)
@@ -102,7 +102,7 @@ export function rubrikKarten(rubriken: readonly Rubrik[], settings: Pick<Setting
       const zitat = nachweisZitat(rubrik.ziel);
       const text = [
         satz(rubrik.erklaerung),
-        nachweis ? `Nachweis: ${nachweis.label}.` : '',
+        nachweis ? `Nachweis: ${nachweis}.` : '',
         zitat ? `Berechtigungsnachweis: ${zitat}` : '',
         ...schritte,
       ]

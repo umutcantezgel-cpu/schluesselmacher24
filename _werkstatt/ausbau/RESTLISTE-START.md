@@ -16,7 +16,7 @@ Reihenfolge wie in `docs/LIVEGANG.md`.
 | S4 | Inhaber, Nutzer | Stripe-Konto des Betriebs im **Testmodus**; Schlüssel (`PAYMENT_*`) in Vercel; Online-Anzahlung einrichten | MA-21, MA-36, LIVEGANG 4 |
 | S5 | Nutzer | Vercel **Pro**; `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SERVER_URL`, `PAYLOAD_SECRET`, `CRON_SECRET`, `SEED_ADMIN_*` setzen; Domain-Richtung (mit oder ohne www) festlegen | MA-23, LIVEGANG 5 |
 | S6 | Nutzer | Schaufenster aus (`SM24_SCHAUFENSTER=0` oder `scripts/schaufenster.json` auf `"aktiv": false`), neu bauen; Zugang zur Verwaltung an den Inhaber | A-087, MA-64 |
-| S7 | Anwalt | AGB, Widerrufsbelehrung (Anfertigung nach Kundenmaß), Datenschutz (Uploads, KI-Berater, Videos), Impressum (Kammerangabe), Partnertexte freigeben | MA-09, MA-24, MA-27, MA-29, MA-80 |
+| S7 | Anwalt | AGB, Widerrufsbelehrung (Anfertigung nach Kundenmaß), Datenschutz (Uploads, KI-Berater, Videos, Aufbewahrung von Sicherungskarte, Vollmacht, Ersatznachweis und Typenschild), Impressum (Kammerangabe), Partnertexte freigeben | MA-09, MA-24, MA-27, MA-29, MA-80, MA-87 |
 | S8 | Inhaber | Auftragsverarbeitungsverträge mit Vercel, Supabase, Stripe, Resend und Zoho; vor dem ersten Versand LUCID-Registrierung und Systembeteiligung | LIVEGANG, Was nicht technisch ist |
 | S9 | Inhaber | Preise freigeben: Sperrschließung (Grundpreise, Aufpreise), ABUS Magtec.1500, Höchstzahl der Zusatzschlüssel beim PZ88 | MA-49, MA-75, MA-83 |
 | S10 | Inhaber | Abnahmelauf mit Testkarte: Bestellung, Anzahlung, Anfrage mit PDF, Mails, Verwaltung; drei Punkte aus der Admin-Anleitung entscheiden | MA-46, LIVEGANG 6 |
@@ -42,6 +42,7 @@ Ohne Antwort gilt die Vorgabe aus `MENSCHEN.md`; nichts davon hält den Start au
 | Inhaber | Messregel PZ88 und Aussage des KI-Beraters zur Türöffnung | MA-81, MA-82 |
 | Inhaber, Anwalt | Videos der Tutorials und deren Freischaltung | MA-60, MA-63 |
 | Inhaber | KI-Trainings-Bots, Agenturnennung im Fuß, Mindestbrowser | MA-19, MA-11, MA-59 |
+| Inhaber | Menü „Mehr“: „Informationsportal“ statt „Ratgeber und Anleitungen“ (bis zur Antwort steht das Portal im Fuß jeder Seite) | MA-86 |
 
 ## Block 3 · CODE (ohne Inhaber machbar)
 
@@ -51,8 +52,15 @@ Ohne Antwort gilt die Vorgabe aus `MENSCHEN.md`; nichts davon hält den Start au
 | Bildregister aus dem gemeinsamen Client-Teil lösen: 28,6 KB gzip auf 28 von 30 Seiten (A-095) | gemessen, eigenes Paket |
 | axe-Lauf vom 12.12.: Kontrast in ruhiger Fassung nachmessen, Telefonlink in der Werkstattzeile, Zielgröße auf `/kasse` mobil | erledigt (A-135): Telefonlink unterstrichen; Kontrast und Zielgröße waren Messzwischenstände, Nachmessung 0 Befunde |
 | Suche: bei „Notdienst 24“ oder „24 Stunden“ steht nur der Code-Vorschlag, der Leerzustand mit Anruf fehlt | erledigt (A-135) |
-| Werkzeug `a11y.mjs`: misst gleich nach dem Zurückscrollen (smooth) und zählt so Zwischenstände; Messung nach dem Einschwingen ergänzen | offen, gering |
-| Nachmessungen der Abnahme: Funktionsliste (181 gegen 178 indexierbare Adressen), Erstbild bei 360 und 390 px, Lighthouse, Onpage | offen, `ABNAHME.md` |
+| Werkzeug `a11y.mjs`: misst gleich nach dem Zurückscrollen (smooth) und zählt so Zwischenstände; Messung nach dem Einschwingen ergänzen | erledigt (A-136) |
+| Nachmessungen der Abnahme: Funktionsliste (181 gegen 178 indexierbare Adressen), Erstbild bei 360 und 390 px, Lighthouse, Onpage | erledigt (A-136, A-137): 181 gegen 178 geklärt, Reflow 184 Seiten ohne Mangel, axe 0; offen bleiben die Punkte darunter |
+| Erster Bildschirm am Telefon: nach D-HUB erfüllt, aber keine der sechs Kacheln ganz im Bild (Oberkante 555 px bei 390 × 844) | offen, Z-04 |
+| Leistung mobil: LCP 2,9 bis 4,3 s und Leistung 75 bis 88 (lokal, Median aus 3); Budget 2,5 s und 90 verfehlt | offen, Z-15 |
+| Funktionsliste und Tastaturprobe an die heutige Seite anpassen, ohne Lockerung (Kopie der Jury mit 19 von 19 liegt vor); dabei das Suchfeld mit eigenem Namen (`aria-label`) statt nur Platzhalter | offen (A-138) |
+| Datenbankbetrieb: Die Korrektur der Zylinderlänge in `content/guides.json` und `content/tutorials.json` (A-140) erreicht eine schon befüllte Datenbank nicht, weil der Seed je Sammlung nur einmal läuft; nach dem Umschalten auf die Datenbank im Backend nachziehen | offen, beim Umschalten (S6) |
+| Informationsportal und Kundenservice (Mission M1) | erledigt (A-139, A-140) |
+| KI-Berater vollständig: alle Seiten im Gedächtnis, Zugänge aus Suche, Kundenservice und Portal, Modelldateien geprüft | erledigt (A-141); weitere Themenkarten aus Jury und Fragenbatterie folgen |
+| Mission „Portal und Sortiment“ M2 bis M7: dünne Seiten vertiefen (68 unter 300 Wörtern, darunter `/ratgeber` mit 272), Sortiment und Herstellerkacheln, Seiten für Einrichtungen und größere Kunden | offen, `.mission/` |
 | Bilder: Rest der Runde 6 nachbestellen (A04, L32a, L36b, F01a, F02a, DE-H1; K27 neu mit erkennbarem Zahlenschloss); Runde 7 einlesen und einbauen | Runde 7 (100 Aufträge, A-133) liegt beim Nutzer für den Chrome-Lauf |
 | Galerie-Vorschau mit Zeile „Symbolbild“, sobald Festartikel Galeriefotos bekommen | heute nicht erreichbar |
 | Node 24 vor April 2027; npm audit (8 Meldungen in Payload-Abhängigkeiten) mit dem nächsten Payload-Minor; CI-Actions v4 laufen auf Node 20 (PR #884, #885); pdfkit 0.21 (PR #975) mit Vergleich der PDF-Ausgaben übernehmen | offen |

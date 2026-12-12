@@ -1,14 +1,14 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M1 (L1) · Aufgaben 1/13 · Abnahme 0/12 · als Nächstes M1-T02
+STATUS · M1 (L1) · Aufgaben 5/13 · Abnahme 0/12 · als Nächstes M1-T06
 
-Stand 2026-12-12 17:50 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-12 19:53 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
 | Meilenstein | Stufe | Titel | Aufgaben | Tor |
 | --- | --- | --- | --- | --- |
-| M1 | L1 | Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 | 1/6 | offen |
+| M1 | L1 | Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 | 5/6 | offen |
 | M2 | L1 | Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern | 0/7 | offen |
 | M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 0/0 | offen |
 | M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 0/0 | offen |
@@ -18,8 +18,7 @@ Stand 2026-12-12 17:50 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 ## Als Nächstes
 
-- M1-T02 · opus · M · Kundenservice: Daten, Hub und 8 Unterseiten aus belegten Quellen
-- M1-T03 · opus · M · Informationsportal: Hub, Lexikon v1, Normen v1, Selbst gemacht
+- M1-T06 · opus · S · Akten und Livegang 37
 
 ## Abnahme
 
@@ -40,4 +39,8 @@ Stand 2026-12-12 17:50 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-12 19:53 UTC · M1-T05 · Prüfkette und Browser für M1, A-136 und A-137 · Beleg: Lauf a141: tsc 0, ESLint 0, Unit 449/7552 grün, Build 238/238, Browser 26 Ansichten M1 und Berater 42 Punkte ohne Mangel, axe 0, Reflow 184 Seiten 0, Lighthouse gemessen (Budget verfehlt, Z-15)
+- 2026-12-12 19:16 UTC · M1-T04 · Navigation, Fußzeile, Sitemap, Suche, llms.txt · Beleg: Kundenservice im Menü Mehr, Portal und Kundenservice im Fuß, Sitemap, Seitensuche (Quelle zusatz), llms.txt, vergebene Adressen (seiten-adresse-pruefung); 23 Testdateien 212/212 grün (A-139)
+- 2026-12-12 19:10 UTC · M1-T03 · Informationsportal: Hub, Lexikon v1, Normen v1, Selbst gemacht · Beleg: Informationsportal mit Hub, Lexikon (57 Begriffe, Jury wf_c8bd51d9-915), Normen und Regeln (18, Jury), Selbst gemacht; portal.test 14/14
+- 2026-12-12 18:58 UTC · M1-T02 · Kundenservice: Daten, Hub und 8 Unterseiten aus belegten Quellen · Beleg: e275ce2e: 28 Befunde, Jury 7 bestätigt, 7 teilweise, 4 übersehen, alle umgesetzt; tsc, ESLint, 17 Tests grün
 - 2026-12-12 17:50 UTC · M1-T01 · Hub-Kachel „Elektronische Zutrittslösungen“ · Beleg: aufgaben.ts: ID und Titel „Elektronische Zutrittslösungen“, hyphens-auto an der Kachelüberschrift; vitest aufgaben und start 30/30 grün; Messung im Browser 320–1440 px: Titel ragt nirgends über die Kachel (Abstand −2 bis −52 px)

@@ -1582,3 +1582,78 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - Rundgang `seiten.cjs` 16 von 16 sauber; Kaufweg PZ88 67,60 € bei beiden Breiten, ohne Überlauf.
     - A-131-Probe mit der neuen Erwartung bei „C214“ (Code-Link und Kasten, kein Leersatz ohne Vorschlag): 0 Mängel.
     - Menüprobe der ruhigen Fassung 0 Mängel; Tresorprobe 8 von 8.
+
+## A-136 · Nachmessungen der Abnahme, frühere Einsatzbereich-Adressen leiten weiter, `a11y.mjs` misst nach dem Einschwingen (2026-12-12 20:55, Orchestrator)
+
+- Anlass: Block 3 der Restliste (A-132): Nachmessungen der Abnahme (Onpage, Erstbild, Funktionsliste, Lighthouse, die Frage „181 gegen 178 indexierbare Adressen“) und das Werkzeug `a11y.mjs`. Alle Messungen nur gegen den lokalen Server (Build mit A-136, JSON, `SM24_INDEXIERUNG=an`).
+- 181 gegen 178 geklärt:
+  - 181 sind die in E0 indexierbaren Adressen (Inventar 02.11.); 178 sind die Seiten der Livegang-Prüfung (Sitemap heute 171 plus 7 Zusatzseiten). Die Zahlen messen Verschiedenes.
+  - Abgleich aller 181 E0-Adressen mit dem heutigen Stand: 119 liefern 200. 62 lieferten 404:
+    - 52 Beispiel-Codelinien (`/schluessel-nach-code/bk-01` bis `zy-06`): Musterdaten, seit A-046 (FA-10-02, FA-11-02) nie öffentlich; die Livegang-Prüfung verlangt für sie ausdrücklich 404. Bleibt so.
+    - 10 Einsatzbereich-Seiten `/schluessel-nach-code/kategorie/…` aus E0: Sie zeigten nur Musterdaten; seit FA-SHOP-01B kommen Kategorieseiten aus den Shop-Kategorien, und dort gibt es heute keine Unterkategorie von „Schlüssel nach Code“.
+  - Änderung: Die 10 Adressen führen dauerhaft (308) auf `/schluessel-nach-code`, solange keine sichtbare Kategorie der Daten die Adresse trägt, selbst oder als frühere Adresse (`FRUEHERE_CODE_EINSATZBEREICHE` in `src/lib/codelinie.ts`, geprüft in `codeKategorieAufloesen`). Legt der Inhaber später eine solche Kategorie an, gilt seine Seite; unbekannte Adressen bleiben 404.
+  - Bewusst geänderte Erwartung: `beispiele-oeffentlich.test.ts` verlangte für `moebel-und-bueroschloesser` 404 und verlangt jetzt die Weiterleitung auf die Übersicht. Die Absicht des Tests bleibt: keine Detailseite und keine Kategorieseite mit Beispielen, Beispiellinien weder in `getCodeLines` noch in der Sitemap; neu geprüft wird, dass eine unbekannte Adresse 404 bleibt.
+- Ergebnisse der Nachmessung (lokal, Build mit A-136, A-137 und M1):
+  - Onpage (`onpage.mjs`, 184 Seiten): Median 100 Punkte, keine Seite unter 95, 0 rote und 6 gelbe Befunde (Titellänge). Median 663 Wörter; 68 Seiten haben unter 300 Wörter, das ist der Gegenstand von M2.
+  - Erster Bildschirm (Probe `a136-erstbild.cjs`, bewegt und ruhig): Nach dem Kriterium D-HUB (Dokument 08, Abschnitt 23: H1, Hauptknopf, Suchfeld und Menüknopf ohne Scrollen, Oberkante der Kacheln im ersten Bildschirm, kein seitliches Wischen) bei 360 × 780, 390 × 844 und 1440 × 900 erfüllt. Nach der älteren Zählung von Z-04 (alle Kacheln ganz im Bild) am Telefon nicht: Bei 360 und 390 px ist keine der sechs Kacheln ganz zu sehen (Oberkante 590 und 555 px, die Aktionsleiste beginnt bei 722 und 786 px); bei 1440 px sind es 6 von 6. Das bleibt offen (Restliste).
+  - Funktionsliste: 9 von 19 Funktionen bestanden. Alle 10 Fehlschläge gehen auf das Werkzeug zurück, nicht auf die Seite (Triage mit Jury, Workflow `wf_a9616a56-880`): Es nutzt noch den Beispielartikel, der seit A-046 nur mit Beispieldaten erscheint, und veraltete Wege zu Menü, Suchfeld und Absendeknopf; im Zutritt-Konfigurator liest es eine Überschrift über den Schritten als Schritttitel. Jeder Nutzerweg wurde von Hand nachgestellt und geht. Mit der von der Jury angepassten Kopie des Werkzeugs bestehen 19 von 19. Die Anpassung ohne Lockerung ist A-138. Die Tastaturprobe (0 von 4) scheitert an denselben Selektoren.
+  - Bewegung: 0 unbekannte Keyframes; ruhige Fassung auf 14 Ansichten ohne Befund.
+  - Lighthouse mobil (Median aus drei Läufen, 14 Hauptansichten): Barrierefreiheit 100, Best Practices 100 (Schließanlagen-Konfigurator 96), SEO 100 (Kasse 63, weil sie noindex trägt). Leistung 75 bis 87, LCP 2,97 bis 4,33 s, TBT 268 bis 580 ms, CLS höchstens 0,008. Das Budget (Leistung mindestens 90, LCP höchstens 2,5 s) ist nicht erreicht. Die Codeprodukt-Ansicht ließ sich nicht messen, weil es öffentlich kein Codeprodukt gibt (A-046). Neue Seiten: Informationsportal 88, Lexikon 85, Kundenservice 88, sonst wie oben. Gemessen lokal mit Drosselung, ohne CDN.
+  - axe (`a11y.mjs`, nach dem Einschwingen): 14 Hauptansichten und die 13 neuen Seiten bei 390 und 1440 px, 0 Befunde.
+- Werkzeug `a11y.mjs`: Nach dem Durchscrollen wartet es, bis die Seite oben steht und keine endliche Animation mehr läuft (je höchstens 4 s), und misst dann. Grund: A-135; mit `scroll-behavior: smooth` maß es Zwischenstände. Endlose Animationen zählen nicht als laufend. Die Regeln und Stufen von axe sind unverändert.
+- Gegenprüfung (Workflow `wf_60d9912a-389`, zwei Prüfer und Jury): zwei Befunde, beide verworfen. Die Briefkasten-Prüfung der Funktionsliste lief schon vor der Änderung auf eine 404-Seite (es gibt dort keine Kategorie), und Akte nach Code-Commit ist die übliche Reihenfolge. Der Hinweis zur geänderten Testerwartung wurde ebenfalls verworfen: Die neue Erwartung (genau eine Weiterleitung auf die Übersicht, unbekannte Adressen 404) ist strenger als die alte.
+- Prüfungen: mit A-141 im Lauf a141, siehe dort.
+
+## A-137 · Reflow bei 320 px und Freisteller bei erzwungenen Farben (2026-12-12 20:55, Orchestrator)
+
+- Anlass: Nachmessung zu Z-14 in A-136 (Probe `a136-reflow.cjs`: 16 Ansichten bei 320 × 568 und bei Zoom 200 % mit 640 × 450, dazu Bildschirmfotos mit erzwungenen Farben, dunkles Thema).
+- Reflow (WCAG 1.4.10): Bei 320 px Fensterbreite waren `/` und `/autoschluessel` 329 px breit, die Seite ließ sich seitlich schieben.
+  - Ursache: Die Kategorie-Kachel hatte eine feste Mindestbreite von 165 px (Dokument 07, Abschnitt 8). Zwei Kacheln mit Abstand passen bei 320 px nicht in das zweispaltige Raster (Spalte 138 px). Der Shop setzte deshalb schon `min-w-0` an jede Kachel.
+  - Änderung (`src/components/ui/kategorie-kachel.tsx`): Mindestbreite `min(165px, 100%)`, also 165 px, aber nie breiter als die Spalte. Ab 390 px bleibt alles wie vorher (Kachel 160 px sichtbar breit); bei 360 px 146 px und bei 320 px 126 px wie im Shop. Kein Titel läuft über.
+  - Zoom 200 % (640 × 450) war ohne Befund, die übrigen 14 Ansichten bei 320 px auch.
+- Erzwungene Farben: Im dunklen Kontrastthema verschwanden alle Freisteller (Produktbild PZ88, Bilder der Aufgaben- und Kategorie-Kacheln, Bild im Zylinder-Konfigurator).
+  - Ursache: `mix-blend-multiply` lässt den weißen Grund der Freisteller in der getönten Fläche aufgehen (Dokument 17, 5.4). Bei erzwungenen Farben wird die Fläche zur Systemfarbe Schwarz, und Multiplizieren mit Schwarz ergibt Schwarz.
+  - Änderung: `forced-colors:mix-blend-normal` im Bildrahmen (`src/components/ui/bildrahmen.tsx`) und am Bild im Zylinder-Konfigurator. Dort steht das Bild bei erzwungenen Farben als helles Kästchen; ohne erzwungene Farben ändert sich nichts.
+  - Endlose Dekorbilder mit `mix-blend-lighten` auf dunklen Bändern (Startbühne, `band-dunkel-buehne`) bleiben, wie sie sind: Sie sind `aria-hidden`, und auf Schwarz zeigt „lighten“ das Bild.
+- Tests:
+  - `kategorie-kachel.test.tsx`: `min-w-[min(165px,100%)]` statt fester 165 px; eine feste Mindestbreite ohne Deckel darf nicht zurückkommen; `className="min-w-0"` ersetzt die Mindestbreite, wie der Shop es nutzt.
+  - `bildrahmen.test.tsx`: Freisteller tragen `mix-blend-multiply forced-colors:mix-blend-normal`.
+  - Bewusst geänderte Erwartung: Der Test der Kachel verlangte `min-w-[165px]`; er verlangt jetzt den Deckel durch die Spaltenbreite. Die Absicht (Kachel nicht kleiner als 165 px, wo der Platz reicht) bleibt.
+- Nachmessung: Reflow über alle 184 Seiten der Onpage-Liste bei 320 px (Probe `a137-reflow-sitemap.cjs`): 0 Mängel. Die Probe mit 16 Ansichten bei 320 px, Zoom 200 % und erzwungenen Farben: 0 Mängel, die Freisteller sind im dunklen Kontrastthema sichtbar.
+- Prüfungen: mit A-141 im Lauf a141, siehe dort.
+
+## A-139 · Informationsportal und Kundenservice: Ort in Menü, Fuß, Sitemap, Seitensuche und llms.txt (2026-12-12 20:55, Orchestrator)
+
+- Anlass: Mission „Portal und Sortiment“ (Nutzer 12.12. 18:30): Rubriken Informationsportal und Kundenservice mit Unterseiten. Beide Übersichten brauchen Verweise von jeder Seite (Sitemap nimmt nur verlinkte Rubriken auf, Waisentest), und die Inhalte sollen in der Seitensuche zu finden sein.
+- Grenzen: `MENUE_GRENZE` (2 Spalten, je 4 Verweise) bleibt fest (G8). G-08 verlangt „Ratgeber und Anleitungen“ unter „Mehr“.
+- Entscheidung:
+  - Menü „Mehr“, Spalte „Außerdem“: „Kundenservice“ als vierter Verweis neben „Partner werden“, „Ratgeber und Anleitungen“ und „Kontakt“. Mehr Verweise erlaubt die Grenze nicht.
+  - Das Informationsportal kommt nicht ins Menü, sondern in den Fuß (Inhalte, vor „Ratgeber“), zusammen mit dem Kundenservice. „Ratgeber und Anleitungen“ im Menü bleibt nach G-08 stehen; ob es „Informationsportal“ heißen und auf die Übersicht führen soll, ist eine Änderung an G-08 und geht als MA-86 an den Inhaber.
+  - Sitemap: `/informationsportal` (0,6), die eigenen Bereiche (Lexikon, Normen und Regeln, Selbst gemacht, je 0,5), `/kundenservice` (0,5) und die acht Unterseiten (je 0,4), alle aus den Seitendaten (`PORTAL_BEREICHE`, `KUNDENSERVICE_SEITEN`).
+  - Seitensuche: neue Quelle `zusatz` in `baueIndex` (nur auf dem Server, nicht im Rückfallindex des Browsers). Einträge für Portal, Bereiche, jeden Lexikonbegriff (Anker `#begriff-…`, gesucht wird über Begriff und Synonyme, nicht über den ganzen Erklärtext), jede Norm (Anker `#norm-…`), die acht Kundenservice-Seiten und jede häufige Frage (Anker `#frage-…`). Typ „Ratgeber“ mit Herkunft als Hinweis (Lexikon, Regel oder Norm, Kundenservice, Häufige Fragen), damit kein neues Glyph nötig ist.
+  - llms.txt: je eine Zeile für Informationsportal und Kundenservice.
+- Tests: `navigation.test.ts` (Kundenservice unter „Mehr“, beide im Fuß), `sitemap`- und Waisentest, `route.test.ts` der Indexdaten (Portal, Lexikon- und Normanker, 8 Kundenservice-Seiten, häufige Fragen), `seo-canonical.test.ts` (vier Portalseiten als feste Seiten), `portal.test.ts` (Bereiche, Lexikon, Normen: Schema, Anker, Ziele, Quellen, Stilregeln, kein FAQ- oder DefinedTerm-Markup).
+- Umkehrprobe: Entscheidet der Inhaber MA-86 für „Informationsportal“ im Menü, ändert sich nur der Eintrag in `MEHR_LINKS` und die Erwartung in G-08; Sitemap, Suche und Fuß bleiben.
+
+## A-140 · Mission „Portal und Sortiment“, Meilenstein M1: Kundenservice und Informationsportal (2026-12-12 20:55, Nutzer und Orchestrator)
+
+- Anlass: Auftrag des Nutzers vom 12.12. 18:30: nach dem Vorbild großer Fachhändler eine Rubrik Informationsportal und eine Rubrik Kundenservice mit mehreren Unterseiten und Hilfen zum Selbermachen; die Kachel „Zutritt per Chip“ heißt „Elektronische Zutrittslösungen“. Plan und Abnahmekriterien in `.mission/` (Mission Control, Modus autonom).
+- Kundenservice (`/kundenservice`, Daten in `src/lib/kundenservice/`):
+  - Übersicht und acht Unterseiten: Bestellung und Lieferung, Zahlung und Anzahlung, Widerruf und Rücksendung, Berechtigungsnachweis, Reklamation und Mängel, Unterlagen und Datenschutz, Häufige Fragen, Formulare und Anfragewege.
+  - Jede Aussage kommt aus vorhandenen Quellen der Seite (Rubriken, Bezahlwege, Nachweise, Aufbewahrung, Rechtstexte über ihre Schalter). Wo eine Aussage vom Stand einer Entscheidung abhängt (Partnerweg, Rechnungskauf, Widerrufsformular, Abschluss bis zur Freigabe nach A-036), fragt die Seite den Schalter ab und sagt sonst nichts Bestimmtes (R4, R9, R10).
+  - Häufige Fragen ohne FAQ-Strukturdaten (R8).
+  - Gegenprüfung (Workflow `wf_25cb9466-fbb`, Jury mit Gegenlesern): 28 Befunde, davon 14 widerlegt, 7 bestätigt, 7 teilweise bestätigt; dazu 4 übersehene Punkte. Alle bestätigten, teilweise bestätigten und übersehenen Punkte sind in e275ce2e behoben. Eine Lücke betrifft einen Rechtstext und geht als MA-87 an den Inhaber.
+- Informationsportal (`/informationsportal`, Daten in `src/lib/portal/` und `content/lexikon.json`, `content/normen.json`):
+  - Übersicht mit fünf Bereichen: Ratgeber, Anleitungen, Lexikon, Normen und Regeln, Selbst gemacht.
+  - Lexikon: eine Seite mit Ankern, keine Einzelseiten je Begriff (R3). 57 Begriffe in sieben Bereichen, alphabetisch nach DIN 5007-1. Entwurf durch drei Entwerfer aus dem Bestand, danach Jury (Workflow `wf_c8bd51d9-915`), die jeden Eintrag gegen Fachwissen und die Seiten des Bestands prüfte.
+  - Normen und Regeln: 18 Einträge (Normen zu Schließzylindern, Schlössern, Fluchttüren, Beschlägen, Einbruchschutz und die Arbeitsstättenregeln ASR A1.7 und ASR A2.3), jede Quelle beim Herausgeber per Websuche belegt und von der Jury nachgeprüft. Keine Pflicht ohne Rechtsquelle; keine Prüffrist für Panik- und Notausgangsverschlüsse (nicht belegt).
+  - Selbst gemacht: Profilzylinder messen und wechseln, Schlüssel fotografieren und einschicken, Schlüsselcode finden, Zylinder pflegen, Batterie im Funkschlüssel wechseln, wann eine Fachkraft nötig ist.
+- Widersprüche im Bestand, von der Lexikon-Jury gemeldet:
+  - Zylinderlänge: Ratgeber, Anleitung, Berater-Thema und Rückfalldaten sagten „auf die nächsten vollen 5 Millimeter aufrunden“. Das passt nicht zu Systemen mit 27 und 31 Millimetern (BKS PZ88, `content/bks-pz88.json`): Aus 31 würde 35, und der Zylinder stünde zu weit vor. Neu überall: „Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.“
+  - Transponder: „Karte und Transponder sind unabhängig von Strom“ widersprach dem aktiven Transponder von ixalo SE (eigene Batterie, `src/components/zutritt/systeme.ts`). Neu: Karte und Transponder brauchen kein Mobilfunknetz; ein passiver Transponder kommt ohne Batterie aus, ein aktiver hat eine eigene.
+  - Sicherungskarte: „Ohne Karte ist später keine Nachbestellung möglich“ (Zylinderkatalog) gegen „Wir prüfen dann, welche Wege es gibt“ (Schließanlagen). Bleibt: Die strenge Aussage deckt sich mit dem Wortlaut des Inhabers in `nachweise.ts`, und die Prüfung der Wege verspricht keinen Nachschlüssel. Das Lexikon sagt „in der Regel nicht möglich“.
+- Navigation, Sitemap, Suche und llms.txt: A-139.
+- Kachel „Elektronische Zutrittslösungen“: c4405d7c (M1-T01).
+- Datenbankbetrieb: Ratgeber und Anleitungen liegen dort in der Datenbank; die Korrektur der Zylinderlänge in `content/guides.json` und `content/tutorials.json` erreicht eine schon befüllte Datenbank nicht (Seed je Sammlung nur einmal). Steht in der Restliste (Block 3).
+- Stil: Auf den 13 neuen Seiten meldet `stil.mjs` nur die bekannten Stellen der Hülle und „Fahrzeug-Identifizierungsnummer“. Der Begriff bleibt mit Bindestrich, weil er amtlich so heißt und Pflichtfelder und Tests ihn so führen (`pflicht.ts`, `anfrage-klassen.ts`). Auf der Seite „Zahlung und Anzahlung“ heißt es jetzt „im Ablauf für Autoschlüssel“ statt „Autoschlüssel-Ablauf“.
+- Prüfungen am 12.12. (Lauf m1): tsc 0, ESLint 0, Unit 447 Dateien mit 7530 Tests grün (2 übersprungen), Build ohne Fehler, alle 13 neuen Seiten statisch. Browser bei 390 und 1440 px auf den 13 Seiten (26 Ansichten): Status 200, genau eine h1, kein seitliches Scrollen, keine Konsolenfehler, Verweise im Fuß. axe 0 Befunde, Reflow bei 320 px 0 Mängel. Endgültig mit A-141 im Lauf a141.

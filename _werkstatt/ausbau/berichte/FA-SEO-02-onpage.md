@@ -1,12 +1,12 @@
 # FA-SEO-02 · Onpage-Prüfung über alle Seiten des Builds
 
-Stand: 2026-12-12_17-53-54 · Basis: http://localhost:3000 · Grenze: 95
+Stand: 2026-12-12_20-17-32 · Basis: http://localhost:3000 · Grenze: 95
 
 Der Wert (0 bis 100) ist eine eigene Ableitung aus den Prüfungen dieses Werkzeugs (Stufe C). Er ist nicht der Seobility-Score und nicht mit ihm vergleichbar. Gewichte und Teilwertung sind Festlegungen; die Gewichtung von Seobility ist nicht bekannt (FA-RECHERCHE-05, OFFENE FRAGE 1). Ein gelber Befund zählt halb, ein roter gar nicht.
 
 ## Zusammenfassung
 
-- Seiten: 171
+- Seiten: 184
 - Median des Werts: 100,0
 - Seiten unter 95: 0
 - Rote Befunde: 0 · gelbe Befunde: 6
@@ -73,6 +73,19 @@ Zehn häufigste Befunde (Zahl der Seiten):
 | /partner-werden/kfz-betriebe | 100,0 | 0 | 0 | – |
 | /partner-werden/kooperation | 100,0 | 0 | 0 | – |
 | /ratgeber | 100,0 | 0 | 0 | – |
+| /informationsportal | 100,0 | 0 | 0 | – |
+| /informationsportal/lexikon | 100,0 | 0 | 0 | – |
+| /informationsportal/normen | 100,0 | 0 | 0 | – |
+| /informationsportal/selbst-gemacht | 100,0 | 0 | 0 | – |
+| /kundenservice | 100,0 | 0 | 0 | – |
+| /kundenservice/bestellung-und-lieferung | 100,0 | 0 | 0 | – |
+| /kundenservice/zahlung | 100,0 | 0 | 0 | – |
+| /kundenservice/widerruf-und-ruecksendung | 100,0 | 0 | 0 | – |
+| /kundenservice/berechtigungsnachweis | 100,0 | 0 | 0 | – |
+| /kundenservice/reklamation-und-maengel | 100,0 | 0 | 0 | – |
+| /kundenservice/unterlagen-und-datenschutz | 100,0 | 0 | 0 | – |
+| /kundenservice/haeufige-fragen | 100,0 | 0 | 0 | – |
+| /kundenservice/formulare-und-anfragen | 100,0 | 0 | 0 | – |
 | /rechtliches/versand-und-zahlung | 100,0 | 0 | 0 | – |
 | /shop | 100,0 | 0 | 0 | – |
 | /roller-und-kleinstfahrzeuge | 100,0 | 0 | 0 | – |

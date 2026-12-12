@@ -119,9 +119,11 @@
       "depends_on": [],
       "parallel": false,
       "size": "M",
-      "status": "in_progress",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "e275ce2e: 28 Befunde, Jury 7 bestätigt, 7 teilweise, 4 übersehen, alle umgesetzt; tsc, ESLint, 17 Tests grün",
+      "notes": "",
+      "done_at": "2026-12-12 18:58 UTC",
+      "done_ts": 1797101939.6257467
     },
     {
       "id": "M1-T03",
@@ -137,9 +139,11 @@
       "depends_on": [],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "Informationsportal mit Hub, Lexikon (57 Begriffe, Jury wf_c8bd51d9-915), Normen und Regeln (18, Jury), Selbst gemacht; portal.test 14/14",
+      "notes": "",
+      "done_at": "2026-12-12 19:10 UTC",
+      "done_ts": 1797102659.5025172
     },
     {
       "id": "M1-T04",
@@ -158,9 +162,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "Kundenservice im Menü Mehr, Portal und Kundenservice im Fuß, Sitemap, Seitensuche (Quelle zusatz), llms.txt, vergebene Adressen (seiten-adresse-pruefung); 23 Testdateien 212/212 grün (A-139)",
+      "notes": "",
+      "done_at": "2026-12-12 19:16 UTC",
+      "done_ts": 1797102973.1703584
     },
     {
       "id": "M1-T05",
@@ -178,9 +184,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "Lauf a141: tsc 0, ESLint 0, Unit 449/7552 grün, Build 238/238, Browser 26 Ansichten M1 und Berater 42 Punkte ohne Mangel, axe 0, Reflow 184 Seiten 0, Lighthouse gemessen (Budget verfehlt, Z-15)",
+      "notes": "",
+      "done_at": "2026-12-12 19:53 UTC",
+      "done_ts": 1797105192.2736704
     },
     {
       "id": "M1-T06",

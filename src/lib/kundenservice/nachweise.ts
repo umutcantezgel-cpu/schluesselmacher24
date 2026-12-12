@@ -92,3 +92,20 @@ export const NACHWEIS_ZITATE = {
       + 'dürfen. Das schützt Sie und uns. Welche Nachweise wir benötigen, sagen wir Ihnen bei der Terminbestätigung.',
   },
 } as const satisfies Record<string, NachweisZitat>;
+
+const NACHWEIS_LABEL = new Map(RUBRIK_NACHWEISE.map((eintrag) => [eintrag.value, eintrag.label]));
+
+/**
+ * Nachweis eines Weges in Worten, genauer als das Kurzlabel der Rubrikdaten, wo der Weg es verlangt.
+ * Eine Fassung für die Seite „Formulare und Anfragen“ und den KI-Berater (R1, R13).
+ */
+export function nachweisInWorten(rubrik: Pick<Rubrik, 'id' | 'ziel' | 'nachweis'>): string {
+  // Service vor Ort: Bestätigung in der Anfrage (Pflichtfeld des Formulars), der Nachweis selbst vor Ort.
+  if (rubrik.ziel === NACHWEIS_ZITATE.vorOrt.href) return 'Berechtigung in der Anfrage bestätigen, Nachweis vor Ort';
+  // Roller: Wahl zwischen Fahrzeugschein und Versicherungskennzeichen (Fahrzeugklasse roller, nachweis „wahl“).
+  if (rubrik.id === 'roller-und-kleinstfahrzeuge') {
+    return 'Fahrzeugschein oder, bei Versicherungskennzeichen, ein Ersatznachweis';
+  }
+  if (rubrik.nachweis === 'keiner') return 'Kein Nachweis beim Absenden';
+  return NACHWEIS_LABEL.get(rubrik.nachweis) ?? rubrik.nachweis;
+}
