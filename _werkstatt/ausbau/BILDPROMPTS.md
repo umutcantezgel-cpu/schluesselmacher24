@@ -475,6 +475,76 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `14:K21:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/14-K21-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## K22 · Profil-Doppelzylinder mit Lieferumfang
+
+- Motiv: Profil-Doppelzylinder mit Lieferumfang
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k22-profilzylinder-lieferumfang.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K22a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, K22a)
+- Prüfung: genau drei gleiche Schlüssel mit gefrästem Bart, eine lange Schraube, Zylinder ohne Prägung; bestanden. Ort: /bks-pz-88 und Karte des Artikels BKS PZ88 (A-130).
+- Eingelesen: Runde 6 (A-130)
+
+## K23 · Profilzylinder mit Wendeschlüsseln
+
+- Motiv: Profilzylinder mit Wendeschlüsseln
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k23-profilzylinder-wendeschluessel.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K23a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, K23a)
+- Prüfung: Wendeschlüssel mit Bohrmulden, kein Zackenbart, Zylinder ohne Prägung; bestanden. Ort: BKS Janus 8000, BKS Helius 4000, ABUS EC550 (A-130).
+- Eingelesen: Runde 6 (A-130)
+
+## K24 · Elektronischer Knaufzylinder
+
+- Motiv: Elektronischer Knaufzylinder
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k24-elektronischer-zylinder.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K24a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, K24a)
+- Prüfung: zwei glatte Knäufe ohne Tasten, Anzeige oder Symbole, Profilzylinder-Körper erkennbar; bestanden. Alt-Text auf „zwei glatten Knäufen“ berichtigt. Ort: BURG-WÄCHTER secuENTRY home 5000 Cyl (A-130).
+- Eingelesen: Runde 6 (A-130)
+
+## K25 · Fenster-Zusatzschloss
+
+- Motiv: Fenster-Zusatzschloss
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k25-fenster-zusatzschloss.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K25a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, K25a)
+- Prüfung: Schloss auf dem Flügel, Gegenstück auf dem Blendrahmen, Griff nach unten; bestanden. Ort: ABUS FTS96, ABUS FTS88, BURG-WÄCHTER WinSafe WS 22 (A-130).
+- Eingelesen: Runde 6 (A-130)
+
+## K26 · Vorhangschloss aus Messing
+
+- Motiv: Vorhangschloss aus Messing
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k26-vorhangschloss-messing.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K26a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, K26a)
+- Prüfung: Messingkörper ohne Prägung, Bügel geschlossen, zwei gleiche Schlüssel; bestanden. Ort: ABUS 65 Vorhangschloss (A-130).
+- Eingelesen: Runde 6 (A-130)
+
+## K27 · Schlüsseltresor an der Hauswand
+
+- Motiv: Schlüsseltresor an der Hauswand
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k27-schluesseltresor.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K27a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, K27a)
+- Prüfung: Abdeckung geschlossen, keine Ziffern sichtbar, Box an der Wand verschraubt; bestanden. Ort: ABUS KeyGarage 787, BURG-WÄCHTER Key Safe 30 SB (A-130).
+- Eingelesen: Runde 6 (A-130)
+
+## K28 · Türschlossantrieb auf dem Zylinder
+
+- Motiv: Türschlossantrieb auf dem Zylinder
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k28-tuerschlossantrieb.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K28a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, K28a, zweite Fassung)
+- Prüfung: Antrieb unter dem Drücker auf dem Zylinder, Bänder sichtbar, Drücker zeigt zur Bandseite, keine Tasten; bestanden. Von zwei Fassungen die zweite gewählt (Bandseite eindeutig), die erste bleibt als Reserve außerhalb des Repos. Ort: ABUS HomeTec Pro CFA3100 (A-130).
+- Eingelesen: Runde 6 (A-130)
+
 ## L01 · Drei Autoschlüsselarten nebeneinander
 
 - Motiv: Drei Autoschlüsselarten nebeneinander
@@ -958,6 +1028,16 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: nicht protokolliert
 - Eingelesen: F5b (A-096)
 
+## R03 · Ausgebauter Profilzylinder mit Zollstock
+
+- Motiv: Ausgebauter Profilzylinder mit Zollstock
+- Format: erzeugt 16:9 (2720x1530 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r03-ratgeber-zylinder-messen.webp` (1600x1000 px, mittig auf 16:10 beschnitten)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/R03a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, R03a)
+- Prüfung: Zollstock zusammengeklappt auf der Kante, keine Skala und keine Ziffern lesbar; bestanden (A-130).
+- Eingelesen: Runde 6 (A-130)
+
 ## R04 · Hauseingang mit Klingeltableau ohne Namen
 
 - Motiv: Hauseingang mit Klingeltableau ohne Namen
@@ -966,6 +1046,16 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:R04:S:b` in `_werkstatt/redesign-paket-2026-12/prompts/15-R04-S-b.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R04b.json` (Los J-14)
 - Variante: b (Protokoll R04b)
 - Eingelesen: F5d (A-107)
+
+## R05 · Möbelschlüssel an der offenen Schublade
+
+- Motiv: Möbelschlüssel an der offenen Schublade
+- Format: erzeugt 16:9 (2720x1530 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r05-ratgeber-schluesselcode.webp` (1600x1000 px, mittig auf 16:10 beschnitten)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/R05a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, R05a)
+- Prüfung: keine Schrift, keine Prägung lesbar; bestanden. Das Bild zeigt den Schlüssel auf der Kante einer offenen Schublade über dem Schloss, Alt-Text darauf berichtigt (A-130).
+- Eingelesen: Runde 6 (A-130)
 
 ## R06 · Terrassentür mit abschließbarem Griff
 
@@ -1000,6 +1090,16 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:R09:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-R09-S-a.txt` (Familienblock und Ausschlüsse stehen dort); eingegeben als JSON-Fassung `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/R09a.json` (Los J-12)
 - Variante: a (Protokoll R09a)
 - Eingelesen: F5d (A-107)
+
+## R10 · Hand fotografiert einen Autoschlüssel von oben
+
+- Motiv: Hand fotografiert einen Autoschlüssel von oben
+- Format: erzeugt 16:9 (2720x1530 px), Soll 16:9, Master `src/bilder/ratgeber/sm24-r10-tutorial-autoschluessel-fotografieren.webp` (1600x1000 px, mittig auf 16:10 beschnitten)
+- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/R10a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
+- Variante: a (Runde 6, R10a)
+- Prüfung: eine Hand, Tasten ohne Symbole, gefräster Bart; bestanden (A-130).
+- Eingelesen: Runde 6 (A-130)
 
 ## R11 · Leeres Formular nach Art eines Fahrzeugscheins
 

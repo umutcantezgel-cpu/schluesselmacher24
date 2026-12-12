@@ -292,3 +292,9 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-12 13:05 · Sitzung 47fcf878 · ÜBERGABE an einen neuen Chat
   - PR #973 war schon von Dependabot geschlossen (11.12.); Produktion unverändert auf Livegang 33; Startblatt Runde 6 an den Nutzer ausgegeben
   - `UEBERGABE.md` auf Stand 12.12. neu geschrieben; Browser-Rundgänge nach `werkzeuge/livegang/browser/` (seiten.cjs, kaufweg-pz88.cjs, öffentlich ohne Befund)
+- 2026-12-12 16:10 · Sitzung baa008e3 · Runde 6 und Bildstelle der Shop-Artikel (A-130)
+  - Übernahme von 47fcf878 abgeschlossen (Branch charming-heisenberg auf elegant-edison 00974a21, Leitstand und Sitzung nachgeführt)
+  - ZIP der Runde 6 ohne Chrome-Protokoll: 10 von 12 Bildern bestanden und eingelesen (K22 bis K28, R03, R05, R10), A04 nicht bestanden (Ring aufrecht), K28-Reserve; nicht geliefert L32a, L36b, F01a, F02a, DE-H1
+  - Alle 16 Festartikel zeigen ohne Foto ein Symbolbild der Familie K mit der Zeile „Symbolbild“ auf Karte, Artikelseite und im Warenkorb; /bks-pz-88 zeigt K22 (Lieferumfang)
+  - Prüfung: tsc, ESLint, Unit 7487 grün
+  - Nächster Schritt: Next-Minor aus Dependabot #974 nachziehen, Build, Browser 390 und 1440 px, Livegang 34
