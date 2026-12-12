@@ -13,7 +13,7 @@ describe('AUFGABEN (Dokument 08, Abschnitt 5; Dokument 12, Abschnitt 3.1)', () =
       'Schlüssel nach Code',
       'Zylinder nach Maß',
       'Schließanlage',
-      'Zutritt mit Chip',
+      'Elektronische Zutrittslösungen',
       'Schlüssel einschicken',
     ]);
   });

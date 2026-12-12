@@ -222,6 +222,16 @@ const OHNE_SAMMLUNGS_SEO = [
   'beratung/page.tsx',
   // KI-Berater (A-125): feste Metadaten wie die allgemeine Anfrage, keine Seitentexte aus der Sammlung.
   'ki-berater/page.tsx',
+  // Kundenservice (M1-T02): feste Texte, Rechtliches wortgleich aus src/lib/rechtliches, keine Sammlung.
+  'kundenservice/page.tsx',
+  'kundenservice/berechtigungsnachweis/page.tsx',
+  'kundenservice/bestellung-und-lieferung/page.tsx',
+  'kundenservice/formulare-und-anfragen/page.tsx',
+  'kundenservice/haeufige-fragen/page.tsx',
+  'kundenservice/reklamation-und-maengel/page.tsx',
+  'kundenservice/unterlagen-und-datenschutz/page.tsx',
+  'kundenservice/widerruf-und-ruecksendung/page.tsx',
+  'kundenservice/zahlung/page.tsx',
   'ratgeber/page.tsx',
   'rechtliches/versand-und-zahlung/page.tsx',
   'schliessanlagen/konfigurator/schliessplan/page.tsx',
@@ -254,7 +264,7 @@ describe('Eine Stelle für die Entscheidung', () => {
     // Keine Seite setzt canonical daneben noch einmal von Hand.
     const doppelt = mitCanonical.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle) && /alternates:\s*\{\s*canonical/.test(quelle));
     expect(doppelt.map(({ datei }) => datei)).toEqual([]);
-    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 14 bleiben (seit A-125 mit dem KI-Berater).
+    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 23 bleiben (seit A-125 mit dem KI-Berater, seit M1-T02 mit den neun Kundenservice-Seiten).
     expect(alle.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle))).toHaveLength(69);
   });
 

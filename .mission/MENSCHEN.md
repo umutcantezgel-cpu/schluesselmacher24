@@ -1,0 +1,7 @@
+# Für Menschen
+
+- M-01 · offen · eBay-Angebote „schluessel-schmiede“ als Export (Seller Hub, Bericht „Aktive Angebote“ als CSV) oder per Chrome-Sitzung im eigenen Konto herunterladen (entspricht MA-34) · Standardannahme: Sortiment und Importweg werden gebaut, die eBay-Artikel folgen mit dem Export · blockiert: Z-07 nur teilweise
+- M-02 · offen · Welche Projektleistungen für Einrichtungen bietet der Inhaber wirklich (Montage, Wartung und Prüfung von Fluchttüren und Feststellanlagen, Notöffnung, Einsatzradius, Kapazität)? · Standardannahme: nur, was die Seite heute schon nennt (Planung und Lieferung von Schließanlagen, Zylindern und Zutrittslösungen bundesweit, Arbeiten vor Ort nur nach Prüfung im Raum Wetzlar) · blockiert: nichts, Branchenseiten bleiben bei dieser Annahme
+- M-03 · offen · „Preis auf Anfrage“ bei Verbraucherartikeln anwaltlich bestätigen lassen (PAngV, UWG) · Standardannahme: nur bei Artikeln ohne Warenkorb und ohne Bestellmöglichkeit, Anfrage statt Kauf, keine Preiswerbung · blockiert: nichts
+- M-04 · offen · Welche BKS-Panikschlösser liefert der Inhaber (Baureihen)? · Standardannahme: Rubrik mit den Baureihen laut Herstellerkatalog, alle „Preis auf Anfrage“ · blockiert: nichts
+- M-05 · offen · Großstadt-Hubs der Sitzung „Lokal“ indexieren (Auslegung R2: ehrliche Versand- und Projekt-Hubs ohne Werkstatt vor Ort)? · Standardannahme: bauen ja, indexieren erst nach Freigabe des Nutzers · blockiert: Indexierung der Städteseiten

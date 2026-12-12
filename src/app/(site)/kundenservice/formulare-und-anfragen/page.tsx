@@ -1,0 +1,126 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+import { KundenserviceRahmen } from '@/components/kundenservice/rahmen';
+import { getRubriken, getSettings } from '@/lib/data';
+import { eingebauteAgb } from '@/lib/kundenservice/rechtsauszug';
+import { kundenserviceSeite } from '@/lib/kundenservice/seiten';
+import { WIDERRUF_ERKLAEREN_HREF } from '@/lib/navigation';
+import { RUBRIK_ABSCHLUESSE, RUBRIK_NACHWEISE, sortiereRubriken } from '@/lib/rubriken';
+import type { RubrikAbschluss } from '@/lib/types';
+
+const SEITE = kundenserviceSeite('formulare-und-anfragen');
+
+export const metadata: Metadata = {
+  title: SEITE.titel,
+  description: SEITE.beschreibung,
+  alternates: { canonical: '/kundenservice/formulare-und-anfragen' },
+};
+
+/** Was der Abschluss eines Weges für Sie bedeutet; die Wege selbst kommen aus den Rubrikdaten. */
+const ABSCHLUSS: Record<RubrikAbschluss, { titel: string; satz: string }> = {
+  kasse: {
+    titel: 'Direkt bestellen',
+    satz: 'Der Preis steht vorab fest. Sie legen den Artikel in den Warenkorb und bezahlen in der Kasse.',
+  },
+  'termin-anzahlung': {
+    titel: 'Anfragen, dann Termin mit Anzahlung',
+    satz:
+      'Sie fragen kostenlos an. Nach der Prüfung erhalten Sie den verbindlichen Preis und einen Link, über den Sie den Termin buchen und die Anzahlung leisten.',
+  },
+  'angebot-zahlungslink': {
+    titel: 'Prüfen lassen, dann mit Zahlungslink beauftragen',
+    satz:
+      'Wir prüfen Ihre Angaben und nennen Ihnen Preis und Ablauf. Den Auftrag erteilen Sie erst danach, in der Regel über einen persönlichen Zahlungslink.',
+  },
+  anfrage: {
+    titel: 'Anfragen, wir melden uns mit Preis',
+    satz: 'Sie schicken uns Ihre Angaben. Wir prüfen sie und melden uns mit Preis und, wo nötig, einem Termin.',
+  },
+  beratung: {
+    titel: 'Beraten lassen, dann Angebot',
+    satz: 'Nach Ihrer Anfrage klären wir mit Ihnen, was passt. Sie erhalten ein Angebot oder einen Vorschlag mit Preis.',
+  },
+};
+
+const NACHWEIS_LABEL = new Map(RUBRIK_NACHWEISE.map((eintrag) => [eintrag.value, eintrag.label]));
+
+/** Unterlagen in Worten (Kategorien aus RUBRIK_UPLOADS). */
+const UNTERLAGE: Record<string, string> = {
+  schluesselfoto: 'Fotos des Schlüssels',
+  fahrzeugschein: 'Fahrzeugschein',
+  grundriss: 'Grundriss',
+  dokument: 'Nachweis als Foto oder PDF',
+  objektfoto: 'Fotos des Objekts',
+  sicherungskarte: 'Foto der Sicherungskarte',
+  vollmacht: 'Vollmacht',
+};
+
+export default async function FormulareUndAnfragenPage() {
+  const [settings, rubriken] = await Promise.all([getSettings(), getRubriken()]);
+  const sichtbar = sortiereRubriken(rubriken.filter((rubrik) => rubrik.status === 'live'));
+  const gruppen = RUBRIK_ABSCHLUESSE.map(({ value }) => ({
+    abschluss: value,
+    wege: sichtbar.filter((rubrik) => rubrik.abschluss === value),
+  })).filter((gruppe) => gruppe.wege.length > 0);
+
+  return (
+    <KundenserviceRahmen
+      slug={SEITE.slug}
+      settings={settings}
+      lead="Jeder Weg zu uns auf einen Blick: wie er endet, welche Schritte er hat und welche Unterlagen Sie dafür brauchen."
+    >
+      {eingebauteAgb(settings) && (
+        <p>
+          Anfragen über unsere Formulare und Konfiguratoren sind unverbindlich. Mit dem Absenden kommt noch kein Vertrag
+          zustande; verbindlich wird es erst mit einer Bestellung in der Kasse, einer Terminbuchung oder der Annahme eines
+          Angebots.
+        </p>
+      )}
+
+      {gruppen.map((gruppe) => (
+        <section key={gruppe.abschluss} aria-labelledby={`abschluss-${gruppe.abschluss}`}>
+          <h2 id={`abschluss-${gruppe.abschluss}`}>{ABSCHLUSS[gruppe.abschluss].titel}</h2>
+          <p>{ABSCHLUSS[gruppe.abschluss].satz}</p>
+          {gruppe.wege.map((weg) => (
+            <section key={weg.id} aria-labelledby={`weg-${weg.id}`}>
+              <h3 id={`weg-${weg.id}`}>
+                <Link href={weg.ziel}>{weg.name}</Link>
+              </h3>
+              <p>{weg.erklaerung}</p>
+              <ul>
+                <li>
+                  <strong>Schritte:</strong> {weg.ablauf.map((schritt) => schritt.titel).join(' · ')}
+                </li>
+                {weg.pflichtUploads.length > 0 && (
+                  <li>
+                    <strong>Unterlagen:</strong> {weg.pflichtUploads.map((kategorie) => UNTERLAGE[kategorie] ?? kategorie).join(', ')}
+                  </li>
+                )}
+                <li>
+                  <strong>Nachweis:</strong> {NACHWEIS_LABEL.get(weg.nachweis) ?? weg.nachweis}
+                </li>
+              </ul>
+            </section>
+          ))}
+        </section>
+      ))}
+
+      <h2>Weitere Formulare</h2>
+      <ul>
+        <li>
+          <Link href="/service-und-termin/kontakt">Kontakt</Link>: für alle Fragen, die zu keinem Weg passen.
+        </li>
+        <li>
+          <Link href="/service-und-termin/anfrage">Anfrage zu einer Leistung</Link>: eine Anfrage zu einem Thema Ihrer Wahl.
+        </li>
+        <li>
+          <Link href="/service-und-termin/terminstatus">Stand Ihres Auftrags</Link>: mit Vorgangsnummer und E-Mail-Adresse.
+        </li>
+        <li>
+          <Link href={WIDERRUF_ERKLAEREN_HREF}>Vertrag widerrufen</Link>: den Widerruf online erklären.
+        </li>
+      </ul>
+    </KundenserviceRahmen>
+  );
+}

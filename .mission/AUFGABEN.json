@@ -1,0 +1,343 @@
+{
+  "mission": "portal-sortiment",
+  "title": "Portal, Kundenservice, Branchen und Sortiment",
+  "protocol": "2.1",
+  "state": "running",
+  "reason": "",
+  "branch": "claude/charming-heisenberg-q4ocfc",
+  "milestones": [
+    {
+      "id": "M1",
+      "level": "L1",
+      "title": "Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37",
+      "serves": [
+        "Z-01",
+        "Z-02",
+        "Z-03",
+        "Z-09"
+      ],
+      "status": "open",
+      "gate": ""
+    },
+    {
+      "id": "M2",
+      "level": "L1",
+      "title": "Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern",
+      "serves": [
+        "Z-04",
+        "Z-09"
+      ],
+      "status": "open",
+      "gate": ""
+    },
+    {
+      "id": "M3",
+      "level": "L1",
+      "title": "Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten",
+      "serves": [
+        "Z-05",
+        "Z-09"
+      ],
+      "status": "open",
+      "gate": ""
+    },
+    {
+      "id": "M4",
+      "level": "L2",
+      "title": "Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten",
+      "serves": [
+        "Z-06"
+      ],
+      "status": "open",
+      "gate": ""
+    },
+    {
+      "id": "M5",
+      "level": "L2",
+      "title": "Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen",
+      "serves": [
+        "Z-07",
+        "Z-08"
+      ],
+      "status": "open",
+      "gate": ""
+    },
+    {
+      "id": "M6",
+      "level": "L3",
+      "title": "Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter",
+      "serves": [
+        "Z-04",
+        "Z-10",
+        "Z-11"
+      ],
+      "status": "open",
+      "gate": ""
+    },
+    {
+      "id": "M7",
+      "level": "L2",
+      "title": "Städteseiten der Sitzung Lokal zusammenführen",
+      "serves": [
+        "Z-12"
+      ],
+      "status": "open",
+      "gate": ""
+    }
+  ],
+  "tasks": [
+    {
+      "id": "M1-T01",
+      "milestone": "M1",
+      "title": "Hub-Kachel „Elektronische Zutrittslösungen“",
+      "dod": "Titel und ID geändert, Test angepasst, kein Überlauf bei 320, 390 und 1440 px",
+      "verify": "vitest aufgaben.test.ts; Browser-Reflow auf /",
+      "model": "opus",
+      "serves": [
+        "Z-01"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "size": "S",
+      "status": "done",
+      "evidence": "aufgaben.ts: ID und Titel „Elektronische Zutrittslösungen“, hyphens-auto an der Kachelüberschrift; vitest aufgaben und start 30/30 grün; Messung im Browser 320–1440 px: Titel ragt nirgends über die Kachel (Abstand −2 bis −52 px)",
+      "notes": "",
+      "prio": true,
+      "done_at": "2026-12-12 17:50 UTC",
+      "done_ts": 1797097846.12879
+    },
+    {
+      "id": "M1-T02",
+      "milestone": "M1",
+      "title": "Kundenservice: Daten, Hub und 8 Unterseiten aus belegten Quellen",
+      "dod": "8 Unterseiten mit Status 200, jede Aussage mit Quelle (Rechtstexte, Einstellungen, Bestandsseiten), Tests für Daten und Ziele",
+      "verify": "vitest src/lib/kundenservice; Build; Quellen-Tabelle in RECHERCHE.md",
+      "model": "opus",
+      "serves": [
+        "Z-03"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "size": "M",
+      "status": "in_progress",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M1-T03",
+      "milestone": "M1",
+      "title": "Informationsportal: Hub, Lexikon v1, Normen v1, Selbst gemacht",
+      "dod": "Hub verlinkt Ratgeber, Anleitungen, Lexikon, Normen, Selbst gemacht; Lexikon mindestens 40 Begriffe, Normen mindestens 12 mit Gegenstand und Quelle",
+      "verify": "vitest src/lib/portal; Build; Linkprüfung",
+      "model": "opus",
+      "serves": [
+        "Z-02",
+        "Z-11"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M1-T04",
+      "milestone": "M1",
+      "title": "Navigation, Fußzeile, Sitemap, Suche, llms.txt",
+      "dod": "Beide Hubs im Menü und in der Fußzeile, alle neuen Seiten in Sitemap und Seitensuche",
+      "verify": "vitest seitenstruktur, canonical, sitemap; Browser-Menü",
+      "model": "opus",
+      "serves": [
+        "Z-02",
+        "Z-03"
+      ],
+      "depends_on": [
+        "M1-T02",
+        "M1-T03"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M1-T05",
+      "milestone": "M1",
+      "title": "Prüfkette und Browser für M1, A-136 und A-137",
+      "dod": "tsc, ESLint, Unit, Build grün; Browser 390/1440, Reflow 320 über alle Seiten, axe 0, Lighthouse mobil",
+      "verify": "scratchpad/pruefkette.sh; a137-messungen.sh",
+      "model": "opus",
+      "serves": [
+        "Z-09"
+      ],
+      "depends_on": [
+        "M1-T01",
+        "M1-T04"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M1-T06",
+      "milestone": "M1",
+      "title": "Akten und Livegang 37",
+      "dod": "Fast-Forward main, lauf.sh, Rundgänge, axe, Vercel-Laufzeitfehler 0",
+      "verify": "livegang/lauf.sh; Browser-Rundgänge",
+      "model": "opus",
+      "serves": [
+        "Z-09"
+      ],
+      "depends_on": [
+        "M1-T05"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M2-T01",
+      "milestone": "M2",
+      "title": "Dünne Seiten erheben und Ausnahmen festlegen",
+      "dod": "Liste aller indexierbaren Seiten unter 300 und unter 800 Wörtern mit Seitentyp; Funktionsseiten begründet",
+      "verify": "onpage.mjs; Liste in RECHERCHE.md",
+      "model": "haiku",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M1-T06"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M2-T02",
+      "milestone": "M2",
+      "title": "Festartikel: technische Daten, Einsatz, Normen, Lieferung, Fragen",
+      "dod": "16 Artikelseiten je mindestens 300 Wörter, jede Angabe mit Herstellerquelle",
+      "verify": "onpage.mjs; Fakten-Jury",
+      "model": "opus",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M2-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M2-T03",
+      "milestone": "M2",
+      "title": "Ratgeber vertiefen",
+      "dod": "8 Ratgeber je mindestens 800 Wörter, Normen und Zahlen nur mit Quelle",
+      "verify": "onpage.mjs; slopscan; Fakten-Jury",
+      "model": "opus",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M2-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M2-T04",
+      "milestone": "M2",
+      "title": "Anleitungen vertiefen",
+      "dod": "10 Anleitungen mit Werkzeug, Dauer, Fehlerquellen, mindestens 300 Wörter",
+      "verify": "onpage.mjs; slopscan",
+      "model": "opus",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M2-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M2-T05",
+      "milestone": "M2",
+      "title": "Leistungsseiten Tür- und Schließtechnik und Sicherheitstechnik vertiefen",
+      "dod": "alle Unterseiten mindestens 300 Wörter mit Normen, Ablauf, Auswahlhilfe",
+      "verify": "onpage.mjs; Fakten-Jury",
+      "model": "opus",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M2-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M2-T06",
+      "milestone": "M2",
+      "title": "Formular- und Anfrageseiten mit Kontextmodulen",
+      "dod": "jede Anfrageseite erklärt Ablauf, Unterlagen, Nachweis (R13) und Antwortweg",
+      "verify": "onpage.mjs; Browser",
+      "model": "opus",
+      "serves": [
+        "Z-04"
+      ],
+      "depends_on": [
+        "M2-T01"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M2-T07",
+      "milestone": "M2",
+      "title": "Fakten-Jury, slopscan, Textgleichheit, Livegang",
+      "dod": "Jury ohne offenen Befund, slopscan 0, Livegang geprüft",
+      "verify": "Workflow Jury; livegang/lauf.sh",
+      "model": "opus",
+      "serves": [
+        "Z-04",
+        "Z-09"
+      ],
+      "depends_on": [
+        "M2-T02",
+        "M2-T03",
+        "M2-T04",
+        "M2-T05",
+        "M2-T06"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    }
+  ]
+}
