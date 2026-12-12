@@ -102,3 +102,93 @@ Ortsseite bleibt für alle anderen Adressen, Wetzlar unverändert) und `hub.test
 Siehe `FRAGEN.md`: ML-001 (Freigabe R2), ML-002 (Wellenfolge), ML-003 (Bilder), ML-004 (geltende Fassung der Kölner
 TAB), ML-005 (Pflege im Admin), ML-006 (Erreichbarkeitsleiste im Kopf), ML-007 (alter Köln-Eintrag in den
 Startwerten), ML-008 (Titel in der Verweisliste), ML-009 (Fokus unter der Aktionsleiste).
+
+## Welle 1 · Düsseldorf, Bonn, Frankfurt am Main, Mainz, Wiesbaden (Stand 12.12.2026)
+
+### Was gebaut ist
+
+Fünf Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnitten, eigenen Belegen und eigenem
+Strukturdaten-Graphen (L-019, L-020, L-021). Kein Hub verlinkt einen anderen. Der Köln-Pilot ist auf dasselbe
+Abschnittsmodell umgestellt.
+
+| Stadt | Abschnitte | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|---|
+| Düsseldorf | 6 | Anschlussbedingungen der Feuerwehr 1.4 (02/2026), Stadtseiten, IT.NRW, DSchG NRW | Schlüsseldepot, elektronische Anlagen, Hotels | keine |
+| Bonn | 5 | DSchG NRW (Fassung 01.09.2026), Berlin/Bonn-Gesetz, Auswärtiges Amt, Universität | Zuständigkeit bei Bund, Land, Hochschulen | Umland |
+| Frankfurt am Main | 6 | HBO, H-VV TB mit Hochhaus-Richtlinie (Erlass 10.11.2025), HDSchG mit Novelle, Universität, ABG | Abschließen, Hochhaus, Kulturdenkmal | Umland |
+| Mainz | 5 | Merkblatt M-20, VV TB RP Anlage 2, Wohnungsmarktbericht 2025 | Brandwarnanlage ohne Depot | keine |
+| Wiesbaden | 6 | Stadt Wiesbaden, HDSchG mit Novelle und Synopse, H-VStättR, Statistik, GWW | Gesamtanlagen, Antrag, Versammlungsstätten | Umland |
+
+Neu in der Prüfung (`pruefung.ts`, Test in `pruefung.test.ts`): Ein Verweis auf eine Leistungsseite mit Arbeiten vor
+Ort braucht den Hinweis, dass es diese Arbeiten in der Stadt nicht gibt (L-022).
+
+### Indexierbar
+
+Keiner. Der Inhaber will die Seiten in Suchmaschinen (ML-001, Antwort vom 12.12.2026). Die Bedingung schreibt der
+Orchestrator (ML-010). Bis dahin noindex, nicht in Sitemap und Übersicht.
+
+### Gegenprüfungen (unabhängig, Unteragent mit Modell opus)
+
+Erste Runde über alle fünf Hubs und Köln, zweite Runde nur über die geänderten Stellen gegen die lokalen Quelltexte.
+
+| Runde | MUSS | SOLL | KANN | Erledigt |
+|---|---|---|---|---|
+| 1 | Zuständigkeit nach § 38a DSchG NRW fehlte; „vor dem Zylindertausch fragen“ fehlte | Typ A bei aufgeschalteter BMA, Transponder abstimmen, R11-Nähe in Bonn, Düsseldorf, Frankfurt, Wiesbaden; Hochhaus-Richtlinie statt allgemeiner Sonderbauten; § 39 HBO; Titel Bonn und Mainz; „nicht besetzt“ in Mainz; Kundenhinweis bei Zahlen; Verweise auf Seiten mit Arbeiten vor Ort; allgemeine Bestände (R3); HDSchG-Novelle | Rundungen, Beschriftungen | alle MUSS und SOLL; KANN „Alle Einsatzgebiete“ in cities.json bleibt wie bei Köln (L-013) |
+| 2 | Frankfurt: Fristen der Novelle als neu dargestellt, obwohl die Fiktion schon gilt; § 39 HBO ohne „innerhalb“ | Hochhaus-Richtlinie im Wortlaut „mechanische Vorrichtungen“, „müssen“, nur Rettungswege und innenliegende Sicherheitstreppenräume; „können Teile sein“; Bonn „in der Regel“, „Eigentümer und Nutzer“; Düsseldorf „zuständige Denkmalbehörde“; Mainz Wohnheime im Wortlaut; Wiesbaden GWW als Eigenangabe | Wortlaut § 18 Abs. 4, Ausnahme nur für Gesamtanlagen, „geplant ab 1. Januar 2027“, Verkündung der Novelle, § 38a-Zeile in Bonn, „verbaut werden können“ | alle MUSS, SOLL und KANN eingearbeitet |
+
+Bestätigt hat die zweite Runde an der Quelle unter anderem: TAB Düsseldorf Seiten 26 bis 28, Beherbergungszahlen,
+§§ 21, 38a, 9 DSchG NRW, Berlin/Bonn-Gesetz § 4, UN Campus, 67 von 349 Uni-Gebäuden, HBO §§ 2, 36, 39, 53,
+Anhang HE 12, HDSchG 2016 und Novelle, M-20 und VV TB RP Anlage 2, Wohnungsmarktbericht Mainz, Wiesbadener
+Antragsunterlagen, H-VStättR § 9, GWW. Keine Versprechen zu Arbeiten vor Ort, Fristen oder Genehmigungen, keine
+nennenswerten wörtlichen Übernahmen, Stil eingehalten.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Bonn: `gesetze-im-internet.de/berlin_bonng/__4.html` einmal abgerufen, obwohl robots.txt in dem Moment nicht lesbar
+  war. Später gelesen: „Disallow:“ leer, Abruf erlaubt.
+- Frankfurt am Main: `kultur-frankfurt.de` und `frankfurt.de` je einmal abgerufen. Deren robots.txt erlaubt `*`, sperrt
+  aber ClaudeBot namentlich. Inhalte von dort sind nicht verwendet.
+- Mainz: drei Merkblatt-Adressen aus Suchtreffern abgerufen, obwohl die Vorgabe „Treffer nicht abrufen“ lautete.
+  Antwort 404, nichts verwendet.
+
+Eigene Abrufe dieser Sitzung: robots.txt jeweils vorher gelesen (wirtschaft.hessen.de `/sites/` erlaubt,
+wissenschaft.hessen.de `*` erlaubt, mainz.de Downloads erlaubt), je ein Abruf mit mindestens 1,5 s Pause. Für Welle 2
+ist die robots-Regel im Auftrag an die Unteragenten verschärft: Eine namentliche Sperre für Claude-Agenten gilt wie
+eine Sperre für alle.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `duesseldorf`, `bonn`, `frankfurt-am-main`, `mainz`, `wiesbaden` | Ortsseiten zu den Hubs (L-001) |
+
+Sonst nichts außerhalb des eigenen Bereichs. Nicht berührt wie in Welle 0, `_werkstatt/ausbau/**` nach onpage mit
+`git checkout` zurückgesetzt.
+
+### Eigener Bereich
+
+`src/lib/lokal/**` (neu: `inhalt.ts`, `strukturdaten.ts` mit Test, fünf Stadtmodule; geändert: Typen, Belege,
+Prüfung, Köln), `src/components/lokal/hub-seite.tsx`, `_werkstatt/lokal/**`.
+
+### Prüfungen (Endstand Welle 1, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 (dazu `freigabe.ts` und Test einzeln, EXIT 0) |
+| `npx vitest run` | EXIT 0, 450 Dateien, 7590 Tests bestanden, 2 übersprungen; dazu `freigabe.test.ts` 9 Tests |
+| Hub-Tests (`src/lib/lokal`, `src/components/lokal`, `standorte`, `seo-laengen`) | 7 Dateien, 667 Tests |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle sechs Hubs statisch erzeugt |
+| Ausgeliefert | je `noindex, follow`; Titel 31 bis 35 Zeichen plus Marke, alle unter 580 px; Strukturdaten WebPage, City, Legislation, CreativeWork, BreadcrumbList; LocalBusiness nur der globale Eintrag Wetzlar; kein Link auf einen anderen Hub |
+| Browser 320, 390, 1440 px | je Hub Konsole 0, fremde Abrufe 0, Überlauf 0 px, axe 0 Verstöße |
+| Forced Colors | je Hub Konsole 0 |
+| Tastatur | je 80 Tabs; 1440 px nach dem Scrollen alle im Bild; 390 px je 15 Halte teilweise unter der globalen Aktionsleiste (ML-009) |
+| onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter Düsseldorf 1535, Bonn 1169, Frankfurt 1600, Mainz 1263, Wiesbaden 1560 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden, beide mit hessischem Denkmalrecht), Grenze 0,12 |
+
+### Offene Fragen
+
+Neu: ML-010 (Indexierung im Orchestrator, mit `hubBereitschaft`), ML-011 (fehlende Anschlussbedingungen), ML-012
+(Leistungsseiten mit Arbeiten vor Ort), ML-013 (hessische Hubs nach dem 1. Januar 2027). ML-001 und ML-002 beantwortet.

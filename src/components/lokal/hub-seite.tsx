@@ -1,33 +1,35 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { Graph } from 'schema-dts';
 
 import { cn } from '@/lib/cn';
 import { belegeNummeriert, datumDeutsch, type NummerierterBeleg } from '@/lib/lokal/belege';
 import type { HubWeg } from '@/lib/lokal/leistungsgebiet';
 import type { HubDaten } from '@/lib/lokal/server';
 import { einsetzen } from '@/lib/lokal/staedte';
-import type { Aussage, HubAbschnitt } from '@/lib/lokal/typen';
+import { hubGraph } from '@/lib/lokal/strukturdaten';
+import type { Aussage, HubAbschnitt, Teil } from '@/lib/lokal/typen';
 import { werkstattSpanne } from '@/lib/lokal/umland';
+import { getSiteUrl } from '@/lib/site-url';
 import type { CityPage } from '@/lib/types';
+import { Quellenvermerk } from '@/app/(site)/standorte/quellenvermerk';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { RubrikAblauf } from '@/components/rubrik/rubrik-ablauf';
-import { SeitenDaten } from '@/components/seo/seiten-daten';
+import { JsonLd, KENNUNG } from '@/components/seo/json-ld';
 import { ButtonLink } from '@/components/ui/button';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { Quellenvermerk } from '@/app/(site)/standorte/quellenvermerk';
 
 import { BelegListe, BelegVerweise } from './belege';
 import { UmlandKarte } from './umland-karte';
 
 /*
- * Großstadt-Hub (Auftrag „Lokal“): eine gepflegte Ortsseite mit belegten Abschnitten zu Feuerwehr, Landesrecht,
- * Gebäudebeständen, Versand und Umland. Reihenfolge nach der Gewichtung der Stadt, Flächen im Wechsel.
+ * Großstadt-Hub (Auftrag „Lokal“): eine gepflegte Ortsseite mit belegten Abschnitten, die jede Stadt selbst
+ * zusammensetzt (eigene Überschriften, eigene Reihenfolge, eigene Teile). Flächen im Wechsel, Quellen am Ende.
  *
  * Was die Seite verspricht, kommt nicht aus dem Hub-Text: Wege und Nachweise aus dem Rubriken-Modell (R13), Vor-Ort
  * nur aus den Auftragswegen, die Werkstatt aus den Einstellungen (G9), Entfernungen aus dem Ortsstamm (Luftlinie,
- * keine Fahrzeit). Keine Erreichbarkeitsangabe im Hub (L-009): Zeiten gelten für die Werkstatt, nicht für die Stadt.
- * Strukturdaten nur Webseite und Brotkrumen (R8), kein LocalBusiness mit Stadtadresse. Brotkrume ohne
+ * keine Fahrzeit). Keine Erreichbarkeitsangabe im Hub (L-014): Zeiten gelten für die Werkstatt, nicht für die Stadt.
+ * Eigene Strukturdaten je Stadt (strukturdaten.ts), kein LocalBusiness mit Stadtadresse (R8). Brotkrume ohne
  * „Einsatzgebiete“, weil die Stadt kein Einsatzgebiet ist (L-013).
  */
 
@@ -39,18 +41,20 @@ export interface HubSeiteProps {
   city: CityPage;
 }
 
-const ABSCHNITT_ID: Readonly<Record<HubAbschnitt, string>> = {
-  leistungen: 'wege',
-  bestaende: 'bestaende',
-  brandschutz: 'feuerwehr',
-  rettungswege: 'rettungswege',
-  versand: 'versand',
-  umland: 'umland',
-};
+/** Was jeder Teil zum Anzeigen braucht. */
+interface Kontext {
+  daten: HubDaten;
+  belege: Belege;
+  stadt: string;
+  /** Ort der Werkstatt, null ohne Angabe in den Einstellungen. */
+  ort: string | null;
+  /** Präfix für Kennungen innerhalb eines Abschnitts. */
+  abschnittId: string;
+}
 
 export function HubSeite({ daten, city }: HubSeiteProps) {
-  const { hub, werkstatt } = daten;
-  const ort = werkstatt?.city ?? null;
+  const { hub } = daten;
+  const ort = daten.werkstatt?.city ?? null;
   const belegListe = belegeNummeriert(hub);
   const belege: Belege = new Map(belegListe.map((beleg) => [beleg.id, beleg]));
   const titel = einsetzen(hub.titel, ort);
@@ -63,7 +67,7 @@ export function HubSeite({ daten, city }: HubSeiteProps) {
   const beratung = daten.versandWege.find((weg) => weg.id === 'beratung');
 
   const angaben = [
-    daten.entfernungKm !== null && ort ? { label: `Luftlinie zur Werkstatt in ${ort}`, wert: `${daten.entfernungKm} km` } : null,
+    daten.entfernungKm !== null && ort ? { label: `Luftlinie zur Werkstatt in ${ort}`, wert: `${daten.entfernungKm} km` } : null,
     daten.postleitzahlen.erste && daten.postleitzahlen.letzte
       ? {
           label: 'Postleitzahlen',
@@ -73,21 +77,25 @@ export function HubSeite({ daten, city }: HubSeiteProps) {
     { label: 'Einsätze vor Ort', wert: daten.vorOrt.length === 0 ? 'nicht angeboten' : 'nach Termin' },
   ].filter((angabe): angabe is { label: string; wert: string } => angabe !== null);
 
-  const abschnitte: Record<HubAbschnitt, (ton: Ton) => ReactNode> = {
-    leistungen: (ton) => <Leistungen key="leistungen" ton={ton} daten={daten} stadt={city.city} />,
-    bestaende: (ton) => <Bestaende key="bestaende" ton={ton} daten={daten} belege={belege} />,
-    brandschutz: (ton) => <Brandschutz key="brandschutz" ton={ton} daten={daten} belege={belege} />,
-    rettungswege: (ton) => <Rettungswege key="rettungswege" ton={ton} daten={daten} belege={belege} />,
-    versand: (ton) => <Versand key="versand" ton={ton} daten={daten} belege={belege} stadt={city.city} />,
-    umland: (ton) => <Umland key="umland" ton={ton} daten={daten} belege={belege} stadt={city.city} />,
-  };
   const tonAn = (position: number): Ton => (position % 2 === 0 ? 'muted' : 'default');
-  // Inhaltsverzeichnis mit Ankern (AUFTRAG Abschnitt 13: ab mehr als vier Abschnitten).
-  const inhalt = [...hub.gewichtung.map((abschnitt) => ({ id: ABSCHNITT_ID[abschnitt], titel: abschnittTitel(abschnitt, hub, city.city) })), { id: 'quellen', titel: 'Quellen' }];
+  // Inhaltsverzeichnis mit Ankern (AUFTRAG Abschnitt 13), aus denselben Überschriften wie die Abschnitte.
+  const inhalt = [...hub.abschnitte.map((abschnitt) => ({ id: abschnitt.id, titel: einsetzen(abschnitt.titel, ort) })), { id: 'quellen', titel: 'Quellen' }];
+
+  const graph = hubGraph({
+    hub,
+    siteUrl: getSiteUrl(),
+    kennung: KENNUNG,
+    titel,
+    beschreibung: city.seo.description,
+    stadt: city.city,
+    bundesland: city.state,
+    crumbs,
+    belege: belegListe,
+  });
 
   return (
     <>
-      <SeitenDaten pfad={`/standorte/${city.slug}`} name={titel} beschreibung={city.seo.description} crumbs={crumbs} />
+      <JsonLd data={graph as unknown as Graph} />
 
       <PageHeader
         eyebrow={city.state}
@@ -111,7 +119,7 @@ export function HubSeite({ daten, city }: HubSeiteProps) {
           ) : undefined
         }
         funktion={
-          daten.stadtKoordinate ? (
+          hub.kopfzeichnung === 'umland' && daten.stadtKoordinate ? (
             <UmlandKarte
               stadt={city.city}
               stadtKoordinate={daten.stadtKoordinate}
@@ -162,9 +170,16 @@ export function HubSeite({ daten, city }: HubSeiteProps) {
         </nav>
       </PageHeader>
 
-      {hub.gewichtung.map((abschnitt, position) => abschnitte[abschnitt](tonAn(position)))}
+      {hub.abschnitte.map((abschnitt, position) => (
+        <AbschnittAnzeige
+          key={abschnitt.id}
+          abschnitt={abschnitt}
+          ton={tonAn(position)}
+          kontext={{ daten, belege, stadt: city.city, ort, abschnittId: abschnitt.id }}
+        />
+      ))}
 
-      <Section tone={tonAn(hub.gewichtung.length)} labelledBy="quellen-titel" id="quellen">
+      <Section tone={tonAn(hub.abschnitte.length)} labelledBy="quellen-titel" id="quellen">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
           <SectionHeading
             id="quellen-titel"
@@ -174,7 +189,10 @@ export function HubSeite({ daten, city }: HubSeiteProps) {
           />
           <div className="lg:col-span-8">
             <BelegListe belege={belegListe} />
-            <Quellenhinweis />
+            <p className="mt-6 max-w-measure text-small text-foreground-muted">
+              Hinweise „Für die Schließtechnik“, hervorgehobene Empfehlungen und Schritte ohne Quellennummer sind unsere fachliche
+              Einschätzung und stammen nicht aus den Quellen.
+            </p>
             <div className="mt-8 border-t border-border pt-6">
               <Quellenvermerk mitPostleitzahlen={Boolean(daten.postleitzahlen.erste)} />
             </div>
@@ -185,34 +203,221 @@ export function HubSeite({ daten, city }: HubSeiteProps) {
   );
 }
 
-/** Überschrift eines Abschnitts, gleich für Abschnitt und Inhaltsverzeichnis. */
-function abschnittTitel(abschnitt: HubAbschnitt, hub: HubDaten['hub'], stadt: string): string {
-  switch (abschnitt) {
-    case 'leistungen':
-      return `Was Sie aus ${stadt} bestellen können`;
-    case 'bestaende':
-      return hub.bestaende.titel;
-    case 'brandschutz':
-      return hub.brandschutz.titel;
-    case 'rettungswege':
-      return hub.rettungswege.titel;
-    case 'versand':
-      return hub.versand.titel;
-    case 'umland':
-      return hub.umland.titel;
-  }
-}
-
-/** Kopf eines Abschnitts in der Zwölferteilung: Überschrift links (ab 1024 px haftend), Inhalt rechts. */
-function Abschnitt({ id, ton, titel, lead, children }: { id: string; ton: Ton; titel: string; lead?: string; children: ReactNode }) {
+/** Ein Abschnitt in der Zwölferteilung: Überschrift links (ab 1024 px haftend), Teile rechts. */
+function AbschnittAnzeige({ abschnitt, ton, kontext }: { abschnitt: HubAbschnitt; ton: Ton; kontext: Kontext }) {
+  const id = abschnitt.id;
   return (
     <Section tone={ton} labelledBy={`${id}-titel`} id={id}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-gutter">
-        <SectionHeading id={`${id}-titel`} className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start" title={titel} lead={lead} />
-        <div className="min-w-0 lg:col-span-8">{children}</div>
+        <SectionHeading
+          id={`${id}-titel`}
+          className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start"
+          title={einsetzen(abschnitt.titel, kontext.ort)}
+          lead={abschnitt.lead ? einsetzen(abschnitt.lead, kontext.ort) : undefined}
+        />
+        <div className="min-w-0 lg:col-span-8">
+          {abschnitt.teile.map((teil, index) => {
+            const vorher = abschnitt.teile[index - 1];
+            const abstand = index === 0 ? '' : teil.art === 'zwischentitel' ? 'mt-12' : vorher?.art === 'zwischentitel' ? 'mt-4' : 'mt-10';
+            return (
+              <div key={`${teil.art}-${index}`} className={abstand}>
+                <TeilAnzeige teil={teil} kontext={{ ...kontext, abschnittId: `${id}-${index}` }} />
+              </div>
+            );
+          })}
+        </div>
       </div>
     </Section>
   );
+}
+
+function TeilAnzeige({ teil, kontext }: { teil: Teil; kontext: Kontext }) {
+  const { belege, ort } = kontext;
+  const text = (wert: string) => einsetzen(wert, ort);
+  switch (teil.art) {
+    case 'absaetze':
+      return (
+        <div className="space-y-4">
+          {teil.aussagen.map((aussage) => (
+            <AussageAbsatz key={aussage.text} aussage={{ ...aussage, text: text(aussage.text) }} belege={belege} />
+          ))}
+        </div>
+      );
+    case 'zwischentitel':
+      return <h3 className="text-title-sm font-semibold text-foreground">{text(teil.text)}</h3>;
+    case 'einschaetzung':
+      return teil.form === 'kasten' ? (
+        <p className="max-w-measure border-l-4 border-accent pl-4 text-body text-foreground">{text(teil.text)}</p>
+      ) : (
+        <p className="max-w-measure text-body text-foreground">
+          <span className="font-semibold">Für die Schließtechnik: </span>
+          {text(teil.text)}
+        </p>
+      );
+    case 'regeln':
+      return (
+        <>
+          <ul className="border-t border-border">
+            {teil.regeln.map((regel) => (
+              <li key={regel.fundstelle} className="border-b border-border py-5">
+                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-body font-semibold text-foreground">{regel.fundstelle}</span>
+                  <span className="text-caption font-semibold text-foreground-muted">{regel.geltung}</span>
+                </p>
+                <p className="mt-2 max-w-measure text-body text-foreground">
+                  {text(regel.text)}
+                  <BelegVerweise ids={regel.belege} belege={belege} />
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 max-w-measure text-small text-foreground-muted">{text(teil.hinweis)}</p>
+        </>
+      );
+    case 'zahlen':
+      return (
+        <>
+          <ul className="border-t border-border">
+            {teil.eintraege.map((eintrag) => (
+              <li key={eintrag.art} className="grid gap-4 border-b border-border py-6 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:gap-8">
+                <p>
+                  <span className="block text-headline font-bold tabular-nums text-foreground">{eintrag.zahl}</span>
+                  <span className="mt-1 block text-caption font-semibold text-foreground-muted">{eintrag.einheit}</span>
+                </p>
+                <div className="min-w-0">
+                  <p className="max-w-measure text-body text-foreground">
+                    {text(eintrag.text)}
+                    <BelegVerweise ids={eintrag.belege} belege={belege} />
+                  </p>
+                  <p className="mt-3 max-w-measure text-small text-foreground-muted">
+                    <span className="font-semibold text-foreground">Für die Schließtechnik: </span>
+                    {text(eintrag.folge)}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {teil.hinweis && <p className="mt-6 max-w-measure text-small text-foreground-muted">{text(teil.hinweis)}</p>}
+        </>
+      );
+    case 'zustaendigkeiten':
+      return (
+        <>
+          <h3 className="text-title-sm font-semibold text-foreground">{text(teil.titel)}</h3>
+          <dl className="mt-4 border-t border-border">
+            {teil.eintraege.map((eintrag) => (
+              <div key={eintrag.thema} className="grid gap-1 border-b border-border py-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-6">
+                <dt className="text-small font-semibold text-foreground-muted">{eintrag.thema}</dt>
+                <dd className="min-w-0">
+                  <span className="block text-body font-semibold text-foreground">{eintrag.stelle}</span>
+                  <span className="mt-1 block max-w-measure text-small text-foreground-muted">
+                    {text(eintrag.hinweis)}
+                    <BelegVerweise ids={eintrag.belege} belege={belege} />
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      );
+    case 'schritte':
+      return (
+        <>
+          <h3 className="text-title-sm font-semibold text-foreground">{text(teil.titel)}</h3>
+          <ol className="mt-4 border-t border-border">
+            {teil.schritte.map((schritt, index) => (
+              <li key={schritt.titel} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-b border-border py-4">
+                <span aria-hidden className="text-title-sm font-bold tabular-nums text-accent">
+                  {index + 1}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-body font-semibold text-foreground">{text(schritt.titel)}</p>
+                  <p className="mt-1 max-w-measure text-small text-foreground-muted">
+                    {text(schritt.text)}
+                    {schritt.belege && <BelegVerweise ids={schritt.belege} belege={belege} />}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      );
+    case 'tabelle': {
+      const titelId = `${kontext.abschnittId}-tabelle`;
+      return (
+        <>
+          <h3 id={titelId} className="text-title-sm font-semibold text-foreground">
+            {text(teil.titel)}
+          </h3>
+          <div className="mt-4 overflow-x-auto">
+            <table aria-labelledby={titelId} className="w-full border-collapse text-left text-small">
+              <thead>
+                <tr className="border-b-2 border-foreground">
+                  {teil.spalten.map((spalte) => (
+                    <th key={spalte} scope="col" className="py-2 pr-3 font-semibold text-foreground">
+                      {spalte}
+                    </th>
+                  ))}
+                  <th scope="col" className="py-2 font-semibold text-foreground">
+                    Quelle
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {teil.zeilen.map((zeile) => (
+                  <tr key={zeile.zellen.join('|')} className="border-b border-border align-top">
+                    {zeile.zellen.map((zelle, index) =>
+                      index === 0 ? (
+                        <th key={index} scope="row" className="py-3 pr-3 font-semibold text-foreground">
+                          {text(zelle)}
+                        </th>
+                      ) : (
+                        <td key={index} className="py-3 pr-3 text-foreground-muted">
+                          {text(zelle)}
+                        </td>
+                      ),
+                    )}
+                    <td className="py-3">
+                      <BelegVerweise ids={zeile.belege} belege={belege} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {teil.fussnote && <p className="mt-3 max-w-measure text-caption text-foreground-muted">{text(teil.fussnote)}</p>}
+        </>
+      );
+    }
+    case 'verweis':
+      return (
+        <p className="max-w-measure text-small text-foreground-muted">
+          <Link href={teil.href} className="inline-flex min-h-touch items-center font-semibold text-foreground underline">
+            {text(teil.text)}
+          </Link>
+          {teil.erklaerung ? ` ${text(teil.erklaerung)}` : ''}
+        </p>
+      );
+    case 'wege':
+      return <Wege kontext={kontext} />;
+    case 'ablauf':
+      return (
+        <div className="space-y-10">
+          {kontext.daten.ablaeufe.map((rubrik) => (
+            <div key={rubrik.id}>
+              <h3 className="text-title-sm font-semibold text-foreground">{rubrik.name}</h3>
+              <RubrikAblauf rubrik={rubrik} className="mt-4" />
+            </div>
+          ))}
+        </div>
+      );
+    case 'versandarten':
+      return <Versandarten kontext={kontext} />;
+    case 'werkstatt':
+      return <Werkstatt kontext={kontext} />;
+    case 'umlandtabelle':
+      return <UmlandTabelle kontext={kontext} />;
+  }
 }
 
 function AussageAbsatz({ aussage, belege, className }: { aussage: Aussage; belege: Belege; className?: string }) {
@@ -260,15 +465,11 @@ function WegZeile({ weg }: { weg: HubWeg }) {
   );
 }
 
-function Leistungen({ ton, daten, stadt }: { ton: Ton; daten: HubDaten; stadt: string }) {
-  const ort = daten.werkstatt?.city;
+/** Wege per Versand mit Abschluss und Nachweis, dazu der ehrliche Satz zu Einsätzen vor Ort. */
+function Wege({ kontext }: { kontext: Kontext }) {
+  const { daten, stadt, ort } = kontext;
   return (
-    <Abschnitt
-      id={ABSCHNITT_ID.leistungen}
-      ton={ton}
-      titel={abschnittTitel('leistungen', daten.hub, stadt)}
-      lead={`Diese Wege laufen über Versand, Post oder eine Anfrage, in ${stadt} wie überall in Deutschland. Bei jedem Schlüsselweg steht, welchen Nachweis wir brauchen.`}
-    >
+    <>
       <ul className="border-t border-border">
         {daten.versandWege.map((weg) => (
           <WegZeile key={weg.id} weg={weg} />
@@ -279,268 +480,121 @@ function Leistungen({ ton, daten, stadt }: { ton: Ton; daten: HubDaten; stadt: s
       {daten.vorOrt.length === 0 || !daten.vorOrtWeg ? (
         <p className="mt-3 max-w-measure text-body text-foreground">
           Einsätze vor Ort bieten wir in {stadt} nicht an, auch nicht im Notfall.
-          {ort && daten.entfernungKm !== null
-            ? ` Unsere Werkstatt liegt in ${ort}, ${daten.entfernungKm} km Luftlinie von der Stadtmitte entfernt.`
-            : ''}
+          {ort && daten.entfernungKm !== null ? ` Unsere Werkstatt liegt in ${ort}, ${daten.entfernungKm} km Luftlinie von der Stadtmitte entfernt.` : ''}
         </p>
       ) : (
         <ul className="mt-3 border-t border-border">
           <WegZeile weg={daten.vorOrtWeg} />
         </ul>
       )}
-    </Abschnitt>
+    </>
   );
 }
 
-function Bestaende({ ton, daten, belege }: { ton: Ton; daten: HubDaten; belege: Belege }) {
-  const { bestaende } = daten.hub;
+function Versandarten({ kontext }: { kontext: Kontext }) {
+  const { daten, stadt } = kontext;
+  if (daten.versandarten.length === 0) return null;
   return (
-    <Abschnitt id={ABSCHNITT_ID.bestaende} ton={ton} titel={bestaende.titel} lead={bestaende.einleitung}>
-      <ul className="border-t border-border">
-        {bestaende.eintraege.map((eintrag) => (
-          <li key={eintrag.art} className="grid gap-4 border-b border-border py-6 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:gap-8">
-            <p>
-              <span className="block text-headline font-bold tabular-nums text-foreground">{eintrag.zahl}</span>
-              <span className="mt-1 block text-caption font-semibold text-foreground-muted">{eintrag.einheit}</span>
-            </p>
-            <div className="min-w-0">
-              <p className="max-w-measure text-body text-foreground">
-                {eintrag.text}
-                <BelegVerweise ids={eintrag.belege} belege={belege} />
-              </p>
-              <p className="mt-3 max-w-measure text-small text-foreground-muted">
-                <span className="font-semibold text-foreground">Für die Schließtechnik: </span>
-                {eintrag.folge}
-              </p>
-            </div>
+    <>
+      <h3 className="text-title-sm font-semibold text-foreground">Versandarten im Shop</h3>
+      <ul className="mt-4 border-t border-border">
+        {daten.versandarten.map((art) => (
+          <li key={art.id} className="border-b border-border py-4">
+            <span className="block text-body font-semibold text-foreground">{art.label}</span>
+            <span className="mt-1 block max-w-measure text-small text-foreground-muted">
+              {art.description}
+              {art.id === 'abholung' && daten.werkstatt
+                ? ` Abgeholt wird in unserer Werkstatt in ${daten.werkstatt.city}${daten.entfernungKm !== null ? `, ${daten.entfernungKm} km Luftlinie von ${stadt}` : ''}.`
+                : ''}
+            </span>
           </li>
         ))}
       </ul>
-      <p className="mt-6 max-w-measure text-small text-foreground-muted">{bestaende.hinweis}</p>
-    </Abschnitt>
+      <p className="mt-4 max-w-measure text-small text-foreground-muted">Welche Versandart zu Ihrer Bestellung passt und was sie kostet, sehen Sie vor dem Bezahlen.</p>
+    </>
   );
 }
 
-function Brandschutz({ ton, daten, belege }: { ton: Ton; daten: HubDaten; belege: Belege }) {
-  const { brandschutz } = daten.hub;
+function Werkstatt({ kontext }: { kontext: Kontext }) {
+  const { daten, stadt } = kontext;
+  const { werkstatt } = daten;
+  if (!werkstatt) return null;
   return (
-    <Abschnitt id={ABSCHNITT_ID.brandschutz} ton={ton} titel={brandschutz.titel}>
-      <div className="space-y-4">
-        {brandschutz.einleitung.map((aussage) => (
-          <AussageAbsatz key={aussage.text} aussage={aussage} belege={belege} />
-        ))}
-      </div>
-      <p className="mt-8 max-w-measure border-l-4 border-accent pl-4 text-body text-foreground">{brandschutz.schliessplan}</p>
-
-      <h3 className="mt-12 text-title-sm font-semibold text-foreground">Wer wofür zuständig ist</h3>
-      <dl className="mt-4 border-t border-border">
-        {brandschutz.zustaendigkeiten.map((zustaendigkeit) => (
-          <div key={zustaendigkeit.thema} className="grid gap-1 border-b border-border py-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-6">
-            <dt className="text-small font-semibold text-foreground-muted">{zustaendigkeit.thema}</dt>
-            <dd className="min-w-0">
-              <span className="block text-body font-semibold text-foreground">{zustaendigkeit.stelle}</span>
-              <span className="mt-1 block max-w-measure text-small text-foreground-muted">
-                {zustaendigkeit.hinweis}
-                <BelegVerweise ids={zustaendigkeit.belege} belege={belege} />
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Abschnitt>
-  );
-}
-
-function Rettungswege({ ton, daten, belege }: { ton: Ton; daten: HubDaten; belege: Belege }) {
-  const { rettungswege } = daten.hub;
-  return (
-    <Abschnitt id={ABSCHNITT_ID.rettungswege} ton={ton} titel={rettungswege.titel} lead={rettungswege.einleitung}>
-      <ul className="border-t border-border">
-        {rettungswege.regeln.map((regel) => (
-          <li key={regel.fundstelle} className="border-b border-border py-5">
-            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-body font-semibold text-foreground">{regel.fundstelle}</span>
-              <span className="text-caption font-semibold text-foreground-muted">{regel.geltung}</span>
-            </p>
-            <p className="mt-2 max-w-measure text-body text-foreground">
-              {regel.text}
-              <BelegVerweise ids={regel.belege} belege={belege} />
-            </p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 max-w-measure text-body text-foreground">
-        <span className="font-semibold">Für die Schließtechnik: </span>
-        {rettungswege.folge}
-      </p>
-      <p className="mt-4 max-w-measure text-small text-foreground-muted">
-        Die Regeln sind in eigenen Worten zusammengefasst und ersetzen weder den Wortlaut noch die Brandschutzplanung.{' '}
-        <Link href="/tuer-und-schliesstechnik/panik-und-fluchttuertechnik" className="font-semibold text-foreground underline">
-          Panik- und Fluchttürtechnik
-        </Link>
-      </p>
-
-      {rettungswege.denkmal.length > 0 && (
-        <>
-          <h3 className="mt-12 text-title-sm font-semibold text-foreground">Baudenkmäler</h3>
-          <div className="mt-3 space-y-4">
-            {rettungswege.denkmal.map((aussage) => (
-              <AussageAbsatz key={aussage.text} aussage={aussage} belege={belege} />
-            ))}
-          </div>
-        </>
-      )}
-    </Abschnitt>
-  );
-}
-
-function Versand({ ton, daten, belege, stadt }: { ton: Ton; daten: HubDaten; belege: Belege; stadt: string }) {
-  const { hub, werkstatt } = daten;
-  return (
-    <Abschnitt
-      id={ABSCHNITT_ID.versand}
-      ton={ton}
-      titel={hub.versand.titel}
-      lead={`Bestellungen nach ${stadt} kommen per Versand. Zwei Abläufe als Beispiel, die übrigen stehen auf der Seite des jeweiligen Wegs.`}
-    >
-      {hub.versand.aussagen.length > 0 && (
-        <div className="mb-10 space-y-4">
-          {hub.versand.aussagen.map((aussage) => (
-            <AussageAbsatz key={aussage.text} aussage={aussage} belege={belege} />
-          ))}
-        </div>
+    <div className="border-t-2 border-foreground pt-8">
+      <h3 className="text-title-sm font-semibold text-foreground">Werkstatt in {werkstatt.city}</h3>
+      <address className="mt-4 text-body not-italic text-foreground">
+        {werkstatt.street}
+        <br />
+        {werkstatt.postalCode} {werkstatt.city}
+      </address>
+      {daten.entfernungKm !== null && (
+        <p className="mt-3 max-w-measure text-small text-foreground-muted">
+          {daten.entfernungKm}&nbsp;km Luftlinie bis zur Stadtmitte von {stadt}, gemessen zwischen den Mittelpunkten laut Ortsstamm. Die Strecke auf der Straße ist länger.
+        </p>
       )}
 
-      <div className="space-y-10">
-        {daten.ablaeufe.map((rubrik) => (
-          <div key={rubrik.id}>
-            <h3 className="text-title-sm font-semibold text-foreground">{rubrik.name}</h3>
-            <RubrikAblauf rubrik={rubrik} className="mt-4" />
-          </div>
-        ))}
-      </div>
-
-      {daten.versandarten.length > 0 && (
+      {daten.werkstattWege.length > 0 && (
         <>
-          <h3 className="mt-12 text-title-sm font-semibold text-foreground">Versandarten im Shop</h3>
-          <ul className="mt-4 border-t border-border">
-            {daten.versandarten.map((art) => (
-              <li key={art.id} className="border-b border-border py-4">
-                <span className="block text-body font-semibold text-foreground">{art.label}</span>
-                <span className="mt-1 block max-w-measure text-small text-foreground-muted">
-                  {art.description}
-                  {art.id === 'abholung' && werkstatt
-                    ? ` Abgeholt wird in unserer Werkstatt in ${werkstatt.city}${daten.entfernungKm !== null ? `, ${daten.entfernungKm} km Luftlinie von ${stadt}` : ''}.`
-                    : ''}
-                </span>
-              </li>
+          <p className="mt-8 max-w-measure text-body text-foreground">Mit Termin in der Werkstatt, mit Anreise aus {stadt}:</p>
+          <ul className="mt-3 border-t border-border">
+            {daten.werkstattWege.map((weg) => (
+              <WegZeile key={weg.id} weg={weg} />
             ))}
           </ul>
-          <p className="mt-4 max-w-measure text-small text-foreground-muted">Welche Versandart zu Ihrer Bestellung passt und was sie kostet, sehen Sie vor dem Bezahlen.</p>
         </>
       )}
-
-      {werkstatt && (
-        <div className="mt-12 border-t-2 border-foreground pt-8">
-          <h3 className="text-title-sm font-semibold text-foreground">Werkstatt in {werkstatt.city}</h3>
-          <div className="mt-4">
-            <div>
-              <address className="text-body not-italic text-foreground">
-                {werkstatt.street}
-                <br />
-                {werkstatt.postalCode} {werkstatt.city}
-              </address>
-              {daten.entfernungKm !== null && (
-                <p className="mt-3 text-small text-foreground-muted">
-                  {daten.entfernungKm}&nbsp;km Luftlinie bis zur Stadtmitte von {stadt}, gemessen zwischen den Mittelpunkten laut Ortsstamm. Die Strecke auf der Straße ist länger.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {daten.werkstattWege.length > 0 && (
-            <>
-              <p className="mt-8 max-w-measure text-body text-foreground">Mit Termin in der Werkstatt, mit Anreise aus {stadt}:</p>
-              <ul className="mt-3 border-t border-border">
-                {daten.werkstattWege.map((weg) => (
-                  <WegZeile key={weg.id} weg={weg} />
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-      )}
-    </Abschnitt>
+    </div>
   );
 }
 
-function Umland({ ton, daten, belege, stadt }: { ton: Ton; daten: HubDaten; belege: Belege; stadt: string }) {
+function UmlandTabelle({ kontext }: { kontext: Kontext }) {
+  const { daten, stadt } = kontext;
   const { umland } = daten.hub;
+  if (daten.umland.length === 0) return null;
   const mitWerkstatt = daten.umland.some((kreis) => kreis.orte.some((ort) => ort.kmZurWerkstatt !== null)) && Boolean(daten.werkstatt);
   return (
-    <Abschnitt id={ABSCHNITT_ID.umland} ton={ton} titel={umland.titel} lead={umland.einleitung}>
-      {daten.umland.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-small">
-            <caption className="sr-only">
-              Orte ab {umland.mindestEinwohner.toLocaleString('de-DE')} Einwohnern im Umkreis von {umland.radiusKm}&nbsp;km um {stadt}, nach Kreis
-            </caption>
-            <thead>
-              <tr className="border-b-2 border-foreground">
-                <th scope="col" className="py-2 pr-3 font-semibold text-foreground">
-                  Ort
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse text-left text-small">
+        <caption className="sr-only">
+          Orte ab {umland.mindestEinwohner.toLocaleString('de-DE')} Einwohnern im Umkreis von {umland.radiusKm}&nbsp;km um {stadt}, nach Kreis
+        </caption>
+        <thead>
+          <tr className="border-b-2 border-foreground">
+            <th scope="col" className="py-2 pr-3 font-semibold text-foreground">
+              Ort
+            </th>
+            <th scope="col" className="py-2 pr-3 text-right font-semibold text-foreground">
+              bis {stadt}
+            </th>
+            {mitWerkstatt && (
+              <th scope="col" className="py-2 text-right font-semibold text-foreground">
+                bis {daten.werkstatt?.city}
+              </th>
+            )}
+          </tr>
+        </thead>
+        {daten.umland.map((kreis) => (
+          <tbody key={kreis.schluessel}>
+            <tr className="border-b border-border">
+              <th scope="colgroup" colSpan={mitWerkstatt ? 3 : 2} className="pb-2 pt-5 font-semibold text-foreground-muted">
+                {kreis.name}
+                {!/kreis/i.test(kreis.name) && <span className="font-normal">, {kreis.bezeichnung}</span>}
+                {mitWerkstatt && kreis.orte.length > 1 && <span className="sr-only">, bis {daten.werkstatt?.city} {werkstattSpanne(kreis.orte)}</span>}
+              </th>
+            </tr>
+            {kreis.orte.map((ort) => (
+              <tr key={ort.schluessel} className="border-b border-border">
+                <th scope="row" className="py-2 pr-3 font-semibold text-foreground">
+                  {ort.name}
                 </th>
-                <th scope="col" className="py-2 pr-3 text-right font-semibold text-foreground">
-                  bis {stadt}
-                </th>
-                {mitWerkstatt && (
-                  <th scope="col" className="py-2 text-right font-semibold text-foreground">
-                    bis {daten.werkstatt?.city}
-                  </th>
-                )}
+                <td className="py-2 pr-3 text-right tabular-nums text-foreground-muted">{ort.kmZurStadt}&nbsp;km</td>
+                {mitWerkstatt && <td className="py-2 text-right tabular-nums text-foreground-muted">{ort.kmZurWerkstatt !== null ? `${ort.kmZurWerkstatt} km` : ''}</td>}
               </tr>
-            </thead>
-            {daten.umland.map((kreis) => (
-              <tbody key={kreis.schluessel}>
-                <tr className="border-b border-border">
-                  <th scope="colgroup" colSpan={mitWerkstatt ? 3 : 2} className="pb-2 pt-5 font-semibold text-foreground-muted">
-                    {kreis.name}
-                    {!/kreis/i.test(kreis.name) && <span className="font-normal">, {kreis.bezeichnung}</span>}
-                    {mitWerkstatt && kreis.orte.length > 1 && <span className="sr-only">, bis {daten.werkstatt?.city} {werkstattSpanne(kreis.orte)}</span>}
-                  </th>
-                </tr>
-                {kreis.orte.map((ort) => (
-                  <tr key={ort.schluessel} className="border-b border-border">
-                    <th scope="row" className="py-2 pr-3 font-semibold text-foreground">
-                      {ort.name}
-                    </th>
-                    <td className="py-2 pr-3 text-right tabular-nums text-foreground-muted">{ort.kmZurStadt}&nbsp;km</td>
-                    {mitWerkstatt && <td className="py-2 text-right tabular-nums text-foreground-muted">{ort.kmZurWerkstatt !== null ? `${ort.kmZurWerkstatt} km` : ''}</td>}
-                  </tr>
-                ))}
-              </tbody>
             ))}
-          </table>
-          <p className="mt-3 text-caption text-foreground-muted">Luftlinie zwischen den Mittelpunkten laut Ortsstamm, gerundet.</p>
-        </div>
-      )}
-
-      {umland.aussagen.length > 0 && (
-        <div className="mt-10 space-y-4">
-          {umland.aussagen.map((aussage) => (
-            <AussageAbsatz key={aussage.text} aussage={aussage} belege={belege} />
-          ))}
-        </div>
-      )}
-    </Abschnitt>
-  );
-}
-
-/** Hinweis auf die eigene Wertung; die Quellen der Ortsdaten (Destatis, GeoNames) nennt der Quellenvermerk darunter. */
-function Quellenhinweis() {
-  return (
-    <p className="mt-6 max-w-measure text-small text-foreground-muted">
-      Die Hinweise „Für die Schließtechnik“ und zum Schließplan sind unsere fachliche Einschätzung und stammen nicht aus den Quellen.
-    </p>
+          </tbody>
+        ))}
+      </table>
+      <p className="mt-3 text-caption text-foreground-muted">Luftlinie zwischen den Mittelpunkten laut Ortsstamm, gerundet.</p>
+    </div>
   );
 }

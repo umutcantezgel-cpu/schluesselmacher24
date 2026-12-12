@@ -7,7 +7,10 @@
  * (pruefung.test.ts), damit kein schwacher Hub ins Repository kommt. Reine Funktionen, nur relative Importe.
  */
 
-import type { HubAbschnitt, StadtHub } from './typen';
+import { FAKTEN_TEILE, hubTexte, unbelegteStellen, verwendeteBelege, verwendeteTeilArten } from './inhalt';
+import type { StadtHub, TeilArt } from './typen';
+
+export { hubTexte, verwendeteBelege } from './inhalt';
 
 /** Höchste Ähnlichkeit (Jaccard der Wort-Trigramme) zwischen den Texten zweier Hubs. */
 export const TEXTGLEICHHEIT_GRENZE = 0.12;
@@ -15,8 +18,29 @@ export const TEXTGLEICHHEIT_GRENZE = 0.12;
 /** Mindestzahl der Punkte der Informationsgewinn-Probe. */
 export const INFORMATIONSGEWINN_MINDESTENS = 3;
 
-/** Abschnitte, ohne die ein Hub nicht ehrlich ist: was es gibt, und wie es zur Stadt kommt. */
-export const PFLICHT_ABSCHNITTE: readonly HubAbschnitt[] = ['leistungen', 'versand'];
+/** Teile, ohne die ein Hub nicht ehrlich ist: was es gibt (mit Nachweis, R13), und woher es kommt. */
+export const PFLICHT_TEILE: readonly TeilArt[] = ['wege', 'werkstatt'];
+
+/**
+ * Leistungsseiten, die Arbeiten vor Ort beschreiben (Gegenprüfung Welle 1). Ein Hub ohne Einsatz vor Ort verweist nur
+ * mit einer Erklärung dorthin, die sagt, dass es diese Arbeit in der Stadt nicht gibt (R9, UWG).
+ */
+const LEISTUNGSSEITEN_VOR_ORT = /^\/tuer-und-schliesstechnik\//;
+
+/** Anker, die die Seite selbst vergibt; kein Abschnitt darf sie verwenden. */
+const BELEGTE_ANKER = /^(quellen|inhalt-titel|beleg-.*|.*-titel)$/;
+
+/** Gestalt eines Hubs: Teile je Abschnitt in Reihenfolge. Zwei Hubs mit gleicher Gestalt sind eine Vorlage, keine eigene Seite. */
+export function hubGestalt(hub: StadtHub): string {
+  return hub.abschnitte.map((abschnitt) => abschnitt.teile.map((teil) => teil.art).join('+')).join(' | ');
+}
+
+/** Überschrift in Vergleichsform: klein, Ortsnamen durch einen Platzhalter ersetzt. */
+function titelForm(titel: string, ortsnamen: readonly string[]): string {
+  let form = titel.normalize('NFKC').toLowerCase();
+  for (const name of [...ortsnamen].map((n) => n.toLowerCase()).sort((a, b) => b.length - a.length)) form = form.split(name).join('ortsname');
+  return form.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
 
 /**
  * Sperrmuster für Hub-Texte. Verboten sind Versprechen, die eine Werkstatt in Wetzlar für eine andere Stadt nicht halten
@@ -39,62 +63,6 @@ export const SPERRMUSTER: ReadonlyArray<{ muster: RegExp; grund: string }> = [
   },
   { muster: /kunde[n]? (von uns|unser)|zu unseren kunden|unsere kunden in/i, grund: 'Andeutung einer Kundenbeziehung.' },
 ];
-
-/** Alle sichtbaren Redaktionstexte eines Hubs (ohne Belegliste und ohne Texte aus dem Rubriken-Modell). */
-export function hubTexte(hub: StadtHub): string[] {
-  return [
-    hub.titel,
-    hub.kurzantwort,
-    hub.brandschutz.titel,
-    ...hub.brandschutz.einleitung.map((a) => a.text),
-    ...hub.brandschutz.zustaendigkeiten.flatMap((z) => [z.thema, z.stelle, z.hinweis]),
-    hub.brandschutz.schliessplan,
-    hub.rettungswege.titel,
-    hub.rettungswege.einleitung,
-    hub.rettungswege.folge,
-    ...hub.rettungswege.regeln.flatMap((r) => [r.fundstelle, r.geltung, r.text]),
-    ...hub.rettungswege.denkmal.map((a) => a.text),
-    hub.bestaende.titel,
-    hub.bestaende.einleitung,
-    ...hub.bestaende.eintraege.flatMap((b) => [b.zahl, b.einheit, b.text, b.folge]),
-    hub.bestaende.hinweis,
-    hub.umland.titel,
-    hub.umland.einleitung,
-    ...hub.umland.aussagen.map((a) => a.text),
-    hub.versand.titel,
-    ...hub.versand.aussagen.map((a) => a.text),
-  ];
-}
-
-/** Belegkennungen, auf die der Hub verweist, in der Reihenfolge des Vorkommens. */
-export function verwendeteBelege(hub: StadtHub): string[] {
-  const ids = [
-    ...hub.brandschutz.einleitung.flatMap((a) => a.belege),
-    ...hub.brandschutz.zustaendigkeiten.flatMap((z) => z.belege),
-    ...hub.rettungswege.regeln.flatMap((r) => r.belege),
-    ...hub.rettungswege.denkmal.flatMap((a) => a.belege),
-    ...hub.bestaende.eintraege.flatMap((b) => b.belege),
-    ...hub.umland.aussagen.flatMap((a) => a.belege),
-    ...hub.versand.aussagen.flatMap((a) => a.belege),
-  ];
-  return [...new Set(ids)];
-}
-
-/** Belegpflichtige Einträge ohne Beleg, als lesbare Fundstellen. */
-function unbelegt(hub: StadtHub): string[] {
-  const ohne: string[] = [];
-  const pruefe = (stelle: string, belege: readonly string[]) => {
-    if (belege.length === 0) ohne.push(stelle);
-  };
-  hub.brandschutz.einleitung.forEach((a, i) => pruefe(`Brandschutz, Einleitung ${i + 1}`, a.belege));
-  hub.brandschutz.zustaendigkeiten.forEach((z) => pruefe(`Zuständigkeit „${z.thema}“`, z.belege));
-  hub.rettungswege.regeln.forEach((r) => pruefe(`Regel „${r.fundstelle}“`, r.belege));
-  hub.rettungswege.denkmal.forEach((a, i) => pruefe(`Denkmal ${i + 1}`, a.belege));
-  hub.bestaende.eintraege.forEach((b) => pruefe(`Bestand „${b.einheit}“`, b.belege));
-  hub.umland.aussagen.forEach((a, i) => pruefe(`Umland ${i + 1}`, a.belege));
-  hub.versand.aussagen.forEach((a, i) => pruefe(`Versand ${i + 1}`, a.belege));
-  return ohne;
-}
 
 /** Wort-Trigramme eines Textes, klein, Ortsnamen durch einen Platzhalter ersetzt. */
 export function hubTrigramme(texte: readonly string[], ortsnamen: readonly string[]): Set<string> {
@@ -128,11 +96,33 @@ function saetze(text: string): number {
 export function hubGruende(hub: StadtHub, alle: readonly StadtHub[], ortsnamen: (hub: StadtHub) => string[] = () => []): string[] {
   const gruende: string[] = [];
 
-  const reihenfolge = new Set(hub.gewichtung);
-  if (reihenfolge.size !== hub.gewichtung.length) gruende.push('Ein Abschnitt steht doppelt in der Gewichtung.');
-  for (const pflicht of PFLICHT_ABSCHNITTE) {
-    if (!reihenfolge.has(pflicht)) gruende.push(`Pflichtabschnitt „${pflicht}“ fehlt in der Gewichtung.`);
+  // Gliederung: eigene Abschnitte mit gültigen, eindeutigen Ankern, Pflichtteile genau einmal (R13, ehrliche Herkunft).
+  const ids = hub.abschnitte.map((abschnitt) => abschnitt.id);
+  if (new Set(ids).size !== ids.length) gruende.push('Ein Abschnittsanker steht doppelt.');
+  for (const id of ids) {
+    if (!/^[a-z][a-z0-9-]*$/.test(id) || BELEGTE_ANKER.test(id)) gruende.push(`Abschnittsanker „${id}“ ist ungültig oder von der Seite belegt.`);
   }
+  const arten = hub.abschnitte.flatMap((abschnitt) => abschnitt.teile.map((teil) => teil.art));
+  const vorhanden = verwendeteTeilArten(hub);
+  for (const pflicht of PFLICHT_TEILE) {
+    if (!vorhanden.has(pflicht)) gruende.push(`Pflichtteil „${pflicht}“ fehlt.`);
+  }
+  for (const fakt of FAKTEN_TEILE) {
+    if (arten.filter((art) => art === fakt).length > 1) gruende.push(`Teil „${fakt}“ steht mehr als einmal auf der Seite.`);
+  }
+  for (const abschnitt of hub.abschnitte) {
+    if (abschnitt.teile.length === 0) gruende.push(`Abschnitt „${abschnitt.titel}“ ist leer.`);
+    for (const teil of abschnitt.teile) {
+      if (teil.art === 'tabelle' && teil.zeilen.some((zeile) => zeile.zellen.length !== teil.spalten.length)) {
+        gruende.push(`Tabelle „${teil.titel}“: Zeile mit falscher Spaltenzahl.`);
+      }
+      if (teil.art === 'verweis' && LEISTUNGSSEITEN_VOR_ORT.test(teil.href) && !(teil.erklaerung && /vor Ort/.test(teil.erklaerung) && /\bnicht\b/.test(teil.erklaerung))) {
+        gruende.push(`Verweis „${teil.text}“ führt auf eine Seite mit Arbeiten vor Ort, ohne zu sagen, dass es sie hier nicht gibt (R9).`);
+      }
+    }
+  }
+  const belegteAbschnitte = hub.abschnitte.filter((abschnitt) => abschnitt.teile.some((teil) => !FAKTEN_TEILE.includes(teil.art) && teil.art !== 'zwischentitel' && teil.art !== 'einschaetzung' && teil.art !== 'verweis'));
+  if (belegteAbschnitte.length < 2) gruende.push('Weniger als zwei Abschnitte mit eigenem, belegtem Inhalt (R3).');
 
   if (hub.informationsgewinn.length < INFORMATIONSGEWINN_MINDESTENS) {
     gruende.push(`Informationsgewinn-Probe: ${hub.informationsgewinn.length} von mindestens ${INFORMATIONSGEWINN_MINDESTENS} Punkten.`);
@@ -140,7 +130,7 @@ export function hubGruende(hub: StadtHub, alle: readonly StadtHub[], ortsnamen: 
   // Drei Sätze unter der H1 (AUFTRAG Abschnitt 13); den dritten setzt die Seite aus den Vor-Ort-Wegen.
   if (saetze(hub.kurzantwort) > 2) gruende.push('Kurzantwort länger als zwei Sätze (der dritte kommt aus den Vor-Ort-Wegen).');
 
-  for (const stelle of unbelegt(hub)) gruende.push(`Ohne Beleg: ${stelle}.`);
+  for (const stelle of unbelegteStellen(hub)) gruende.push(`Ohne Beleg: ${stelle}.`);
   const bekannt = new Set(hub.belege.map((b) => b.id));
   const verwendet = verwendeteBelege(hub);
   for (const id of verwendet) if (!bekannt.has(id)) gruende.push(`Beleg „${id}“ fehlt in der Belegliste.`);
@@ -150,6 +140,7 @@ export function hubGruende(hub: StadtHub, alle: readonly StadtHub[], ortsnamen: 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(beleg.abgerufen) || beleg.abgerufen > hub.stand) {
       gruende.push(`Beleg „${beleg.id}“: Abrufdatum fehlt oder liegt nach dem Redaktionsstand.`);
     }
+    if (['gesetz', 'verordnung', 'satzung', 'richtlinie'].includes(beleg.art) && !beleg.gebiet) gruende.push(`Beleg „${beleg.id}“: Rechtsquelle ohne Geltungsgebiet.`);
   }
 
   const texte = hubTexte(hub);
@@ -164,6 +155,12 @@ export function hubGruende(hub: StadtHub, alle: readonly StadtHub[], ortsnamen: 
     const aehnlich = jaccard(eigene, hubTrigramme(hubTexte(andere), ortsnamen(andere)));
     if (aehnlich > TEXTGLEICHHEIT_GRENZE) {
       gruende.push(`Text gleicht dem Hub „${andere.slug}“ zu ${Math.round(aehnlich * 100)} % (Grenze ${Math.round(TEXTGLEICHHEIT_GRENZE * 100)} %).`);
+    }
+    // Eigene Struktur je Stadt: keine gleiche Gliederung, keine gleiche Abschnittsüberschrift (bis auf den Ortsnamen).
+    if (hubGestalt(andere) === hubGestalt(hub)) gruende.push(`Gliederung gleicht dem Hub „${andere.slug}“.`);
+    const fremdeTitel = new Set(andere.abschnitte.map((abschnitt) => titelForm(abschnitt.titel, ortsnamen(andere))));
+    for (const abschnitt of hub.abschnitte) {
+      if (fremdeTitel.has(titelForm(abschnitt.titel, ortsnamen(hub)))) gruende.push(`Überschrift „${abschnitt.titel}“ gleicht einer Überschrift im Hub „${andere.slug}“.`);
     }
   }
   return gruende;

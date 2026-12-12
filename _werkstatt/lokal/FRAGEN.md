@@ -19,10 +19,16 @@ Gegenprüfung des jeweiligen Hubs erledigt sein.
 Vorschlag: nein. Die Hubs bleiben noindex, solange Abschnitt 13 gilt. Bis dahin sind sie unter ihrer Adresse erreichbar,
 aber nirgends verlinkt (L-004). Ändern Sie die Regel, schreiben Sie bitte den neuen Wortlaut dazu.
 
+Antwort des Inhabers, 12.12.2026 (im Chat, sinngemäß): Jede Stadtseite soll eigenständig ranken und eigenständig von
+Google aufgenommen werden. Das gilt hier als „ja“. Die Bedingung in `indexierung.ts` schreibt der Orchestrator (ML-010).
+Diese Sitzung ändert `stadtIndexierbar` und `ortsseiteGruende` nicht (G8, L-002).
+
 ## ML-002 · Wellenfolge
 
 Vorschlag für Welle 1 (je fünf Städte, nach Einwohnern und Entfernung zur Werkstatt): Frankfurt am Main, Bonn,
 Düsseldorf, Mainz, Wiesbaden. Danach Berlin, Hamburg, München, Stuttgart, Dortmund. Bitte bestätigen oder ändern.
+
+Antwort des Inhabers, 12.12.2026: Welle 1 mit diesen fünf Städten gestartet, danach weiter bis zu allen Großstädten.
 
 ## ML-003 · Bilder
 
@@ -77,3 +83,34 @@ Tab-Halten teilweise oder ganz verdeckt, die bestehende Ortsseite Wetzlar 9. Das
 (Fokus nicht verdeckt), wo ein Element ganz verdeckt ist. In `src/app/(site)/globals.css` gibt es `scroll-padding-bottom`
 nur für Abläufe (`.sm24-ablauf`). Vorschlag: unter 768 px ein `scroll-padding-bottom` in Höhe der Leiste für alle Seiten
 mit `[data-aktionsleiste]`. `globals.css` und das Layout gehören dem Orchestrator.
+
+## ML-010 · Bitte im Orchestrator: Indexierung der Stadt-Hubs
+
+Der Inhaber will die Stadtseiten in Suchmaschinen (ML-001). `stadtIndexierbar` verlangt heute eine Verfügbarkeit vor
+Ort, die es in den Hub-Städten nicht gibt. Vorschlag für eine zusätzliche, eigene Bedingung in
+`src/lib/rechtliches/indexierung.ts`: Eine Ortsseite ist indexierbar, wenn `hubBereitschaft(ort, alleOrte).bereit`
+aus `src/lib/lokal/freigabe.ts` wahr ist. Die Funktion prüft Adresse, Gemeindeschlüssel und die Hub-Prüfung und ist
+getestet (`freigabe.test.ts`); sie schaltet selbst nichts frei. Die bestehende Sperre bleibt für alle anderen Ortsseiten unverändert. Dazu gehören ML-006 (Leiste im Kopf),
+ML-008 (Titel in der Verweisliste) und ML-012 (Leistungsseiten mit Arbeiten vor Ort), und ein Eintrag in den
+Entscheidungen des Orchestrators, weil AUFTRAG Abschnitt 13 bisher einen aktiven Partner verlangt. Fertig sind sechs
+Hubs: Köln, Düsseldorf, Bonn, Frankfurt am Main, Mainz, Wiesbaden.
+
+## ML-011 · Anschlussbedingungen der Feuerwehr in Bonn, Frankfurt, Wiesbaden und Mainz
+
+Für Bonn, Frankfurt am Main und Wiesbaden waren keine Technischen Anschlussbedingungen der Feuerwehr öffentlich
+abrufbar, die wir belegen könnten. Die Mainzer Anschaltbedingungen für Brandmeldeanlagen (M-11, Stand 01/2021) und die
+Merkblätter zum Schlüsseldepot (M-05 FSD III, M-15 Kennzeichnung) lieferten am 12.12.2026 nur eine Fehlerseite. Liegen Ihnen aktuelle Fassungen vor, die wir nennen dürfen, ergänzen wir die Hubs.
+Bis dahin steht dort nichts zum Depot.
+
+## ML-012 · Bitte im Orchestrator: Leistungsseiten mit Arbeiten vor Ort ohne Gebiet
+
+`/tuer-und-schliesstechnik/tuerschliesser`, `/tuer-und-schliesstechnik/panik-und-fluchttuertechnik` und
+`/tuer-und-schliesstechnik/profilzylinder` beschreiben Arbeiten vor Ort (einstellen, prüfen, tauschen), ohne zu sagen,
+wo es sie gibt. Wer von einem Stadt-Hub kommt, kann das als Angebot in seiner Stadt lesen. Die Hubs sagen es deshalb
+selbst (L-022). Vorschlag: auf diesen Seiten das Gebiet für Arbeiten vor Ort nennen, im Wortlaut des Inhabers.
+
+## ML-013 · Hessische Hubs nach dem 1. Januar 2027 prüfen
+
+Frankfurt am Main und Wiesbaden zitieren das Hessische Denkmalschutzgesetz in der Fassung von 2016 (L-024). Nach dem
+Inkrafttreten der Novelle sind Paragrafen, Fristen und Ausnahmen gegen den dann geltenden Text zu prüfen. Kein Handeln
+des Inhabers nötig, nur ein Termin.

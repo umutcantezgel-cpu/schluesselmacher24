@@ -7,7 +7,7 @@ import type { CityPage } from '../types';
 
 import { hubGruende, hubTexte, SPERRMUSTER } from './pruefung';
 import { STADT_HUBS } from './staedte';
-import type { StadtHub } from './typen';
+import type { StadtHub, Teil } from './typen';
 
 /*
  * Qualitätsprüfung der Großstadt-Hubs (Auftrag „Lokal“, R2, R3, R4, R9, R11): Jeder Hub besteht sie, und die Prüfung
@@ -35,17 +35,20 @@ describe('die Prüfung schlägt an', () => {
     aenderung(hub);
     return hub;
   };
+  /** Der erste Teil einer Art im Hub, für gezielte Verstöße. */
+  const teil = <A extends Teil['art']>(hub: StadtHub, art: A) =>
+    hub.abschnitte.flatMap((abschnitt) => abschnitt.teile).find((t): t is Extract<Teil, { art: A }> => t.art === art) as Extract<Teil, { art: A }>;
 
   it('bei einer Aussage ohne Beleg', () => {
     const hub = kopie((h) => {
-      h.brandschutz.einleitung[0].belege = [];
+      teil(h, 'absaetze').aussagen[0].belege = [];
     });
     expect(hubGruende(hub, [hub]).some((grund) => grund.startsWith('Ohne Beleg'))).toBe(true);
   });
 
   it('bei einem unbekannten und einem ungenutzten Beleg', () => {
     const hub = kopie((h) => {
-      h.rettungswege.regeln[0].belege = ['gibt-es-nicht'];
+      teil(h, 'regeln').regeln[0].belege = ['gibt-es-nicht'];
       h.belege.push({ ...h.belege[0], id: 'ungenutzt' });
     });
     const gruende = hubGruende(hub, [hub]);
@@ -70,7 +73,7 @@ describe('die Prüfung schlägt an', () => {
     ['Kundenbeziehung', 'Zu unseren Kunden gehören Hochschulen.'],
   ])('bei Sperrwort %s', (_name, satz) => {
     const hub = kopie((h) => {
-      h.bestaende.hinweis = satz;
+      teil(h, 'regeln').hinweis = satz;
     });
     expect(hubGruende(hub, [hub]).some((grund) => grund.startsWith('Sperrwort'))).toBe(true);
   });
@@ -82,14 +85,64 @@ describe('die Prüfung schlägt an', () => {
     expect(gruende.some((grund) => grund.startsWith('Text gleicht dem Hub „musterstadt“'))).toBe(true);
   });
 
-  it('bei fehlendem Pflichtabschnitt und zu kurzer Informationsgewinn-Probe', () => {
+  it('bei fehlendem Pflichtteil und zu kurzer Informationsgewinn-Probe', () => {
     const hub = kopie((h) => {
-      h.gewichtung = h.gewichtung.filter((abschnitt) => abschnitt !== 'versand');
+      for (const abschnitt of h.abschnitte) abschnitt.teile = abschnitt.teile.filter((t) => t.art !== 'werkstatt');
       h.informationsgewinn = h.informationsgewinn.slice(0, 2);
     });
     const gruende = hubGruende(hub, [hub]);
-    expect(gruende).toContain('Pflichtabschnitt „versand“ fehlt in der Gewichtung.');
+    expect(gruende).toContain('Pflichtteil „werkstatt“ fehlt.');
     expect(gruende.some((grund) => grund.startsWith('Informationsgewinn-Probe'))).toBe(true);
+  });
+
+  it('bei einem doppelten Faktenteil, einem leeren Abschnitt und einem belegten Anker', () => {
+    const hub = kopie((h) => {
+      h.abschnitte[0].teile.push({ art: 'wege' });
+      h.abschnitte.push({ id: 'quellen', titel: 'Leer', teile: [] });
+    });
+    const gruende = hubGruende(hub, [hub]);
+    expect(gruende).toContain('Teil „wege“ steht mehr als einmal auf der Seite.');
+    expect(gruende).toContain('Abschnitt „Leer“ ist leer.');
+    expect(gruende).toContain('Abschnittsanker „quellen“ ist ungültig oder von der Seite belegt.');
+  });
+
+  it('bei einer Tabellenzeile mit falscher Spaltenzahl', () => {
+    const hub = kopie((h) => {
+      h.abschnitte[0].teile.push({ art: 'tabelle', titel: 'Probe', spalten: ['A', 'B'], zeilen: [{ zellen: ['nur eine'], belege: [h.belege[0].id] }] });
+    });
+    expect(hubGruende(hub, [hub])).toContain('Tabelle „Probe“: Zeile mit falscher Spaltenzahl.');
+  });
+
+  it('bei einem Verweis auf eine Seite mit Arbeiten vor Ort ohne Hinweis, dass es sie hier nicht gibt', () => {
+    const ohne = kopie((h) => {
+      h.abschnitte[0].teile.push({ art: 'verweis', href: '/tuer-und-schliesstechnik/tuerschliesser', text: 'Probe' });
+    });
+    expect(hubGruende(ohne, [ohne])).toContain('Verweis „Probe“ führt auf eine Seite mit Arbeiten vor Ort, ohne zu sagen, dass es sie hier nicht gibt (R9).');
+    const mit = kopie((h) => {
+      h.abschnitte[0].teile.push({ art: 'verweis', href: '/tuer-und-schliesstechnik/tuerschliesser', text: 'Probe', erklaerung: 'Arbeiten vor Ort bieten wir hier nicht an.' });
+    });
+    expect(hubGruende(mit, [mit]).some((grund) => grund.startsWith('Verweis „Probe“'))).toBe(false);
+  });
+
+  it('bei einer Rechtsquelle ohne Geltungsgebiet', () => {
+    const hub = kopie((h) => {
+      const gesetz = h.belege.find((beleg) => beleg.art === 'gesetz');
+      if (gesetz) delete gesetz.gebiet;
+    });
+    expect(hubGruende(hub, [hub]).some((grund) => grund.endsWith('Rechtsquelle ohne Geltungsgebiet.'))).toBe(true);
+  });
+
+  it('bei gleicher Gliederung und gleicher Überschrift wie ein anderer Hub, auch mit eigenem Text', () => {
+    const fremd = kopie((h) => {
+      h.slug = 'musterstadt';
+      // Eigener Text: jede Aussage ersetzt, damit nur die Struktur gleich ist.
+      for (const abschnitt of h.abschnitte) {
+        for (const t of abschnitt.teile) if (t.art === 'absaetze') t.aussagen = t.aussagen.map((a, i) => ({ ...a, text: `Musterstadt Absatz ${i}.` }));
+      }
+    });
+    const gruende = hubGruende(basis, [basis, fremd], (hub) => (hub.slug === 'musterstadt' ? ['Musterstadt'] : ortsnamen(hub)));
+    expect(gruende).toContain('Gliederung gleicht dem Hub „musterstadt“.');
+    expect(gruende.some((grund) => grund.startsWith('Überschrift „') && grund.endsWith('im Hub „musterstadt“.'))).toBe(true);
   });
 
   it('bei einer Kurzantwort mit mehr als zwei Sätzen', () => {

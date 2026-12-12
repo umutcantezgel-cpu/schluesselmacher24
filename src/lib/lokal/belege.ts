@@ -1,30 +1,10 @@
 /*
- * Nummerierung der Belege eines Hubs in der Reihenfolge, in der die Seite sie zeigt (Gewichtung der Stadt), damit die
- * Verweise im Text von 1 an aufsteigen. Reine Funktionen, nur relative Importe.
+ * Nummerierung der Belege eines Hubs in der Reihenfolge, in der die Seite sie zeigt (Abschnitte der Stadt von oben nach
+ * unten), damit die Verweise im Text von 1 an aufsteigen. Reine Funktionen, nur relative Importe.
  */
 
-import type { Beleg, HubAbschnitt, StadtHub } from './typen';
-
-/** Belege eines Abschnitts in Anzeigereihenfolge (Einleitung, dann Tabellen und Listen). */
-export function belegeImAbschnitt(hub: StadtHub, abschnitt: HubAbschnitt): string[] {
-  switch (abschnitt) {
-    case 'leistungen':
-      return [];
-    case 'bestaende':
-      return hub.bestaende.eintraege.flatMap((eintrag) => eintrag.belege);
-    case 'brandschutz':
-      return [
-        ...hub.brandschutz.einleitung.flatMap((aussage) => aussage.belege),
-        ...hub.brandschutz.zustaendigkeiten.flatMap((zustaendigkeit) => zustaendigkeit.belege),
-      ];
-    case 'rettungswege':
-      return [...hub.rettungswege.regeln.flatMap((regel) => regel.belege), ...hub.rettungswege.denkmal.flatMap((aussage) => aussage.belege)];
-    case 'versand':
-      return hub.versand.aussagen.flatMap((aussage) => aussage.belege);
-    case 'umland':
-      return hub.umland.aussagen.flatMap((aussage) => aussage.belege);
-  }
-}
+import { verwendeteBelege } from './inhalt';
+import type { Beleg, StadtHub } from './typen';
 
 export interface NummerierterBeleg extends Beleg {
   nummer: number;
@@ -32,12 +12,7 @@ export interface NummerierterBeleg extends Beleg {
 
 /** Belege mit fortlaufender Nummer nach erstem Auftreten; nicht verwendete Belege hängen hinten an (die Prüfung meldet sie). */
 export function belegeNummeriert(hub: StadtHub): NummerierterBeleg[] {
-  const reihenfolge: string[] = [];
-  for (const abschnitt of hub.gewichtung) {
-    for (const id of belegeImAbschnitt(hub, abschnitt)) {
-      if (!reihenfolge.includes(id)) reihenfolge.push(id);
-    }
-  }
+  const reihenfolge = verwendeteBelege(hub);
   for (const beleg of hub.belege) {
     if (!reihenfolge.includes(beleg.id)) reihenfolge.push(beleg.id);
   }

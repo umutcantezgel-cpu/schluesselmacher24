@@ -86,5 +86,180 @@
       ]
     },
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "duesseldorf",
+    "slug": "duesseldorf",
+    "city": "Düsseldorf",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05111000",
+    "localIntro": "Für Düsseldorf liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite fasst zusammen, was die Feuerwehr Düsseldorf für ein Schlüsseldepot verlangt. Einsätze vor Ort bieten wir in Düsseldorf nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Düsseldorf: Schlüsseldepot, Zutritt",
+      "description": "Was die Feuerwehr Düsseldorf im Schlüsseldepot verlangt, wie elektronische Anlagen hineinpassen und was wir für Düsseldorf per Versand liefern.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "bonn",
+    "slug": "bonn",
+    "city": "Bonn",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05314000",
+    "localIntro": "Für Bonn liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt, welche Denkmalbehörde in Bonn für welches Gebäude zuständig ist, je nach Eigentum und Nutzung. Einsätze vor Ort bieten wir in Bonn nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Bonn: Denkmalbehörden und Türen",
+      "description": "Baudenkmal in Bonn: wann Stadt oder Bezirksregierung über Türen entscheidet, für Bund, Land und Universität, und wie Schließanlagen nach Bonn kommen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "frankfurt-am-main",
+    "slug": "frankfurt-am-main",
+    "city": "Frankfurt am Main",
+    "state": "Hessen",
+    "gemeindeschluessel": "06412000",
+    "localIntro": "Für Frankfurt am Main liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite nennt die Türregeln der Hessischen Bauordnung und der Hessischen Hochhaus-Richtlinie. Einsätze vor Ort bieten wir in Frankfurt nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Frankfurt am Main: Türen und HBO",
+      "description": "Welche Türen Sie nach Hessischer Bauordnung abschließen dürfen, was die Hochhaus-Richtlinie für Frankfurter Türme sagt und wie Schließanlagen kommen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "mainz",
+    "slug": "mainz",
+    "city": "Mainz",
+    "state": "Rheinland-Pfalz",
+    "gemeindeschluessel": "07315000",
+    "localIntro": "Für Mainz liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt das Mainzer Merkblatt zur Brandwarnanlage und wo Rheinland-Pfalz die Regeln für Sonderbauten festlegt. Einsätze vor Ort bieten wir in Mainz nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Mainz: Brandwarnanlage nach M-20",
+      "description": "Das Mainzer Merkblatt M-20 zur Brandwarnanlage ohne Schlüsseldepot, Regelwerke für Sonderbauten in Rheinland-Pfalz und Schließanlagen per Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "wiesbaden",
+    "slug": "wiesbaden",
+    "city": "Wiesbaden",
+    "state": "Hessen",
+    "gemeindeschluessel": "06414000",
+    "localIntro": "Für Wiesbaden liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt, wann eine Tür in einer Wiesbadener Gesamtanlage eine Genehmigung braucht und was sich ab 2027 ändert. Einsätze vor Ort bieten wir in Wiesbaden nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Wiesbaden: Türen im Kulturdenkmal",
+      "description": "Tür im Wiesbadener Kulturdenkmal oder in einer Gesamtanlage: wann eine Genehmigung nötig ist, was sich 2027 ändert und was wir per Versand liefern.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

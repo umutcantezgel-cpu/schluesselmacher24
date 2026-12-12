@@ -29,8 +29,10 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 
 ## Stand
 
-- Welle 0 (Pilot Köln): gebaut, Prüfungen siehe `BERICHT.md`, Gegenprüfung und Freigabe des Inhabers ausstehend.
-- Welle 1 und folgende: erst nach Gegenprüfung und Freigabe (Vorschlag in `FRAGEN.md`, ML-002).
+- Welle 0 (Pilot Köln): fertig, vom Inhaber am 12.12.2026 freigegeben.
+- Welle 1 (Düsseldorf, Bonn, Frankfurt am Main, Mainz, Wiesbaden): fertig, zwei Gegenprüfungen, siehe `BERICHT.md`.
+- Welle 2 (Berlin, Hamburg, München, Stuttgart, Dortmund): Recherche fertig, Hubs in Arbeit.
+- Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Nicht in diesem Auftrag
 

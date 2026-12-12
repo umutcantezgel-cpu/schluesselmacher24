@@ -110,3 +110,71 @@ den Ratgebern vorbehalten.
 Der Satz zum Panikschloss steht nicht mehr in der Einleitung zwischen den Vorschriften, sondern als „Für die
 Schließtechnik:“ unter den Regeln (Feld `rettungswege.folge`). Er ist damit wie die Folgen bei den Beständen als eigene
 Einschätzung erkennbar und von der Prüfung erfasst.
+
+## L-018 · Auftrag des Inhabers vom 12.12.2026: alle Großstädte, jede eigenständig
+
+Der Inhaber hat den Pilot freigegeben und Welle 1 gestartet. Die Arbeit läuft ohne Pause bis zu allen 79 Großstädten.
+Jede Stadt bekommt eine eigene Seite mit eigener Gliederung, eigenen Strukturdaten und eigenem Inhalt, ohne Verbindung
+zu den anderen Stadtseiten. Umsetzung: Wellen zu fünf Städten, jede mit Recherche an Primärquellen, eigener Gliederung,
+Informationsgewinn-Probe und unabhängiger Gegenprüfung. Die Seiten verlinken sich nicht gegenseitig (R2, R6). Die
+Freigabe zur Indexierung bleibt beim Orchestrator (ML-001, ML-010).
+
+## L-019 · Abschnitte und Teile statt fester Felder
+
+Ein Hub besteht aus eigenen Abschnitten (`abschnitte`) mit Teilen (Absätze, Regeln, Zahlen, Zuständigkeiten, Schritte,
+Tabelle, Einschätzung, Verweis) und den Faktenteilen Wege, Ablauf, Versandarten, Werkstatt, Umlandtabelle. Reihenfolge,
+Titel und Zusammensetzung wählt jede Stadt selbst. Die Prüfung verlangt eine eigene Gliederung (`hubGestalt`), eigene
+Abschnittstitel, Ähnlichkeit unter 0,12 (Trigramme), mindestens zwei belegte Abschnitte und jeden Faktenteil höchstens
+einmal. Grund: Ein festes Raster ergäbe Seiten, die sich nur im Stadtnamen unterscheiden (R3).
+
+## L-020 · Eigene Strukturdaten je Stadtseite
+
+`hubGraph()` baut aus dem Hub der Stadt einen eigenen Graphen: WebPage mit eigener Beschreibung, `about` City mit
+Gemeindeschlüssel, `citation` nur für die Belege, die auf der Seite sichtbar sind (Gesetze als `Legislation`, sonst
+`CreativeWork`), und Brotkrumen. Kein LocalBusiness, kein Service mit Stadtgebiet, kein FAQ-Markup (R8).
+
+## L-021 · Was die Hubs der Welle 1 tragen
+
+- Düsseldorf: Schlüsseldepot nach den Anschlussbedingungen der Feuerwehr (Typen, Generalschlüssel, Transponder), Hotels
+  und Veranstaltungen, Denkmalzuständigkeit.
+- Bonn: Bund, Land und Universität als Eigentümer und Nutzer, Zuständigkeit Stadt oder Bezirksregierung nach § 21 Abs. 4
+  und § 38a DSchG NRW, Schritte vor dem Tausch.
+- Frankfurt am Main: Abschließen nach §§ 36, 39 HBO, Türen im Hochhaus nach der Hessischen Hochhaus-Richtlinie, Bestände
+  von Universität und ABG, Kulturdenkmal.
+- Mainz: Merkblatt M-20 der Feuerwehr Mainz (Brandwarnanlage ohne Depot), Regelwerke für Sonderbauten in Rheinland-Pfalz,
+  Wohnheime.
+- Wiesbaden: Gesamtanlagen und Kulturdenkmal nach HDSchG, Antrag bei der Unteren Denkmalschutzbehörde, Versammlungsstätten
+  nach H-VStättR.
+
+Für Bonn, Frankfurt und Wiesbaden gibt es keinen Abschnitt zum Feuerwehr-Schlüsseldepot, weil keine Anschlussbedingungen
+öffentlich belegt abrufbar waren (ML-011). Mainz stützt sich auf M-20.
+
+## L-022 · Verweise auf Leistungsseiten mit Arbeiten vor Ort
+
+Einige Leistungsseiten unter `/tuer-und-schliesstechnik/` beschreiben Arbeiten vor Ort (Türschließer einstellen,
+Panikschloss prüfen, Zylinder tauschen), ohne ein Gebiet zu nennen. Ein Hub darf auf sie nur mit dem Hinweis verweisen,
+dass es diese Arbeiten in der Stadt nicht gibt. Die Prüfung erzwingt das (R9, Test in `pruefung.test.ts`). Köln hat den
+Hinweis nachträglich bekommen. Die Leistungsseiten selbst gehören dem Orchestrator (ML-012).
+
+## L-023 · Zahlen zu Beständen nur mit Folge und Hinweis
+
+Zahlen zu Hochschulen und Wohnungsgesellschaften stehen nur, wo sie eine Folge für Schließpläne haben, und immer mit dem
+Hinweis, dass die genannten Einrichtungen nicht unsere Kunden sein müssen. Allgemeine Bestände ohne eigene Folge sind
+nach der Gegenprüfung entfallen (Bonn VEBOWAG, Düsseldorf Wohnungszahl, Mainz JGU und Wohnbau, Wiesbaden Schulen und
+Hochschule RheinMain).
+
+## L-024 · Hessisches Denkmalschutzgesetz: geltende Fassung und Novelle
+
+Der Landtag hat am 10. Juni 2026 ein neues Denkmalschutzgesetz beschlossen, verkündet mit Gesetz vom 22. Juni 2026
+(GVBl. 2026 Nr. 39), geplant ab 1. Januar 2027. Die Hubs Frankfurt und Wiesbaden zitieren die Paragrafen der Fassung
+von 2016, sagen das und nennen die Änderungen mit Beleg (FAQ des Ministeriums, Synopse mit Begründung): neue Fristen,
+genehmigungsfreie Arbeiten in Gesamtanlagen ohne Wirkung nach außen. Bußgeldbeträge stehen nicht auf den Seiten, weil
+die Synopse sie nicht eindeutig lesbar wiedergibt. Nach dem 1. Januar 2027 sind beide Hubs mit den neuen
+Paragrafennummern zu prüfen (ML-013).
+
+## L-025 · Bereitschaft je Stadt als Meldung, nicht als Schalter
+
+`src/lib/lokal/freigabe.ts` meldet für eine Ortsseite, ob ein passender Hub die Prüfung besteht
+(`hubBereitschaft`). Die Funktion ist nirgends eingebunden. Ob sie die Indexierung öffnet, entscheidet der
+Orchestrator in `indexierung.ts` (ML-010). So bleibt die bestehende Sperre unverändert (G8), und die Übergabe ist eine
+Zeile statt einer neuen Logik.
