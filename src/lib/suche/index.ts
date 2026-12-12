@@ -81,6 +81,21 @@ export interface SucheQuellen {
   artikel?: StandardArticle[];
   /** Gepflegte Automarken mit ihren Modellen (FZ-28): je eine Markenseite und eine Seite je Modell. */
   makes?: VehicleMake[];
+  /**
+   * Informationsportal und Kundenservice (M1-T03, M1-T04): Bereiche, Lexikonbegriffe, Normen und häufige Fragen mit
+   * Anker. Nur der Server liefert sie (`portalSuchEintraege`, `kundenserviceSuchEintraege`); im Rückfall der
+   * Seitensuche fehlen sie, damit diese Daten nicht im Browser-Bündel jeder Seite landen.
+   */
+  zusatz?: ZusatzEintrag[];
+}
+
+/** Ein Eintrag aus Informationsportal oder Kundenservice; der Hinweis nennt die Herkunft („Lexikon“, „Kundenservice“). */
+export interface ZusatzEintrag {
+  titel: string;
+  bereich: Extract<SucheBereich, 'Ratgeber' | 'Fragen'>;
+  href: string;
+  zusatz: string[];
+  hinweis: string;
 }
 
 /**
@@ -237,6 +252,11 @@ export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
   // Ratgeber.
   for (const guide of quellen.guides) {
     eintraege.push(eintrag(guide.title, 'Ratgeber', `/ratgeber/${guide.slug}`, [guide.excerpt], { typ: 'Ratgeber' }));
+  }
+
+  // Informationsportal und Kundenservice (M1-T03, M1-T04): nach den Ratgebern, mit Herkunft als Hinweis.
+  for (const zusatz of quellen.zusatz ?? []) {
+    eintraege.push(eintrag(zusatz.titel, zusatz.bereich, zusatz.href, zusatz.zusatz, { typ: 'Ratgeber', hinweis: zusatz.hinweis }));
   }
 
   // Fahrzeuge (FZ-28): gepflegte Automarken und ihre Modelle mit eigener Seite, Marke vor ihren Modellen. Suchtext:

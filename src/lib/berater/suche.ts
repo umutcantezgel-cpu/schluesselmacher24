@@ -18,7 +18,10 @@ const FUELLWOERTER = new Set(
     // Fragegerüst: „Was bedeutet …“, „Was heißt …“, „beim Zylinder“ sagen nichts über das Thema, wären aber
     // seltene Wörter mit hohem Gewicht und würden den Fachbegriff der Frage überstimmen.
     'beim bedeutet bedeuten bedeutung heisst heissen meint meinen gemeint versteht verstehen verstehe ' +
-    'erklaer erklaere erklaeren erklaert eigentlich genau'
+    'erklaer erklaere erklaeren erklaert eigentlich genau ' +
+    // „Wie lange …“ und „Was kostet …“ (A-141): zogen eine häufige Frage mit demselben Gerüst im Titel über die
+    // Karte zum Gegenstand der Frage (Lieferzeit des PZ88, Versand). „Länge“ bleibt, es wird zu „laenge“ gefaltet.
+    'lange kostet kosten'
   ).split(' '),
 );
 
@@ -84,8 +87,16 @@ export interface Treffer {
 }
 
 /**
+ * Vorrang der Themenkarten (Stufe 2, A-141): Sie sind für den Berater geschrieben und erklären ein Thema ganz.
+ * Seit alle Seiten im Gedächtnis sind, erklären Lexikon, Anleitung oder Seitenfrage oft dasselbe mit fast gleicher
+ * Punktzahl; liegt die Themenkarte höchstens zehn Prozent dahinter, steht sie vorn. Ein klar besserer Treffer
+ * (etwa die Preisliste zum PZ88) bleibt vorn. Die Tests zu Livegang 30 und A-129 halten beides fest.
+ */
+export const THEMEN_VORRANG = 1.1;
+
+/**
  * Die besten Karten zur Frage (BM25, k1 = 1,2, b = 0,75). Stufe 1 (Kern) ist ausgenommen, weil sie immer
- * mitgeht. Ohne passendes Wort ist das Ergebnis leer.
+ * mitgeht; Stufe 2 hat {@link THEMEN_VORRANG}. Ohne passendes Wort ist das Ergebnis leer.
  */
 export function suchen(index: Suchindex, frage: string, anzahl = 3): Treffer[] {
   const anfrage = [...new Set(woerter(frage))];
@@ -105,7 +116,7 @@ export function suchen(index: Suchindex, frage: string, anzahl = 3): Treffer[] {
       const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
       punkte += (idf * f * (k1 + 1)) / (f + k1 * (1 - b + (b * index.laengen[i]) / index.mittel));
     }
-    if (punkte > 0) treffer.push({ karte, punkte });
+    if (punkte > 0) treffer.push({ karte, punkte: karte.stufe === 2 ? punkte * THEMEN_VORRANG : punkte });
   });
   return treffer.sort((a, b2) => b2.punkte - a.punkte || a.karte.id.localeCompare(b2.karte.id)).slice(0, anzahl);
 }

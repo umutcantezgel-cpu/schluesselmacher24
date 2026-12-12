@@ -14,6 +14,7 @@ vi.mock('@/lib/data', async () => {
     getGuides: async () => d.guides(),
     getCollection: async () => d.standardArticles(),
     getVehicleMakes: async () => d.vehicleMakes(),
+    getSettings: async () => d.settings(),
   };
 });
 
@@ -49,6 +50,15 @@ describe('Suchindex /suche/index-daten', () => {
     const makes = defaults.vehicleMakes();
     expect(fahrzeuge).toHaveLength(makes.length + makes.reduce((n, m) => n + m.models.length, 0));
     expect(fahrzeuge.every((e) => e.href.startsWith('/autoschluessel/marken/'))).toBe(true);
+  });
+
+  it('enthält Informationsportal und Kundenservice mit Ankern, ohne ganze Erklärtexte (M1-T04)', async () => {
+    const daten = (await (await route.GET()).json()) as Array<{ bereich: string; href: string; hinweis?: string }>;
+    expect(daten.some((e) => e.href === '/informationsportal')).toBe(true);
+    expect(daten.some((e) => e.href.startsWith('/informationsportal/lexikon#begriff-') && e.hinweis === 'Lexikon')).toBe(true);
+    expect(daten.some((e) => e.href.startsWith('/informationsportal/normen#norm-'))).toBe(true);
+    expect(daten.some((e) => e.bereich === 'Fragen' && e.href.startsWith('/kundenservice/haeufige-fragen#frage-'))).toBe(true);
+    expect(daten.filter((e) => e.bereich === 'Fragen' && e.hinweis === 'Kundenservice')).toHaveLength(8);
   });
 
   it('enthält keine Beispiel-Artikel oder -Codelinien', async () => {

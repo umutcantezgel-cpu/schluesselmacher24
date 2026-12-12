@@ -78,6 +78,14 @@ export default async function TutorialsPage() {
             ))}
           </ul>
         )}
+        {/* Informationsportal (M1-T04): Die Anleitungen sind ein Bereich des Portals. */}
+        <p className="mt-10 max-w-measure text-body text-foreground-muted">
+          Fachbegriffe, Normen und Hilfe zum Selbermachen stehen im{' '}
+          <Link href="/informationsportal" className="font-semibold text-accent underline-offset-4 hover:underline">
+            Informationsportal
+          </Link>
+          .
+        </p>
       </Section>
     </>
   );

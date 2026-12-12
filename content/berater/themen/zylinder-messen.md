@@ -11,7 +11,7 @@ Gemessen wird immer ab der Mitte der Stulpschraube. Das ist die Schraube in der 
 
 ## So messen Sie
 <!-- quelle: content/guides.json -->
-Öffnen Sie die Tür. Messen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum Ende des Zylinders, einmal außen und einmal innen. Der Ratgeber rundet auf die nächsten vollen 5 Millimeter auf.
+Öffnen Sie die Tür. Messen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum Ende des Zylinders, einmal außen und einmal innen. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere.
 
 ## Die Messhilfe auf der BKS-PZ88-Seite
 <!-- quelle: src/app/(site)/bks-pz-88/page.tsx -->

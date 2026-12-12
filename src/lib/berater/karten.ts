@@ -28,6 +28,9 @@ export interface Karte {
 
 export const KARTE_MAX = 900;
 
+/** Route, die das ganze Gedächtnis liefert (A-141); der Berater lädt sie einmal je Besuch. */
+export const WISSEN_ADRESSE = '/ki-berater/wissen';
+
 interface Kopf {
   titel: string;
   stufe: Stufe;
@@ -104,5 +107,30 @@ export function dateiZuKarten(roh: string, datei: string): Karte[] {
     if (/https?:\/\//i.test(k.text)) throw new Error(`${datei}: Abschnitt „${k.titel}“ enthält eine externe Adresse`);
   }
   if (karten.length === 0) throw new Error(`${datei}: keine Abschnitte`);
+  return karten;
+}
+
+/**
+ * Karten aus der Antwort der Route lesen (A-141). Nimmt nur vollständige Karten mit interner Adresse an; was nicht
+ * passt, fällt weg. Ohne eine einzige brauchbare Karte gilt das Laden als fehlgeschlagen.
+ */
+export function kartenAusJson(daten: unknown): Karte[] {
+  const liste = (daten as { karten?: unknown } | null)?.karten;
+  if (!Array.isArray(liste)) throw new Error('Antwort ohne Karten');
+  const karten = liste.filter((k): k is Karte => {
+    if (!k || typeof k !== 'object') return false;
+    const karte = k as Record<string, unknown>;
+    return (
+      typeof karte.id === 'string' &&
+      (karte.stufe === 1 || karte.stufe === 2 || karte.stufe === 3) &&
+      typeof karte.titel === 'string' &&
+      typeof karte.text === 'string' &&
+      typeof karte.link === 'string' &&
+      istInterneAdresse(karte.link) &&
+      Array.isArray(karte.stichworte) &&
+      karte.stichworte.every((s) => typeof s === 'string')
+    );
+  });
+  if (karten.length === 0) throw new Error('Keine gültige Karte');
   return karten;
 }

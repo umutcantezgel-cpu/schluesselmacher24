@@ -76,6 +76,15 @@ export default async function RatgeberPage() {
             .
           </p>
         )}
+        {/* Informationsportal (M1-T04): Der Ratgeber ist ein Bereich des Portals; Lexikon, Normen und Hilfe zum
+            Selbermachen stehen dort. */}
+        <p className="mt-4 max-w-measure text-body text-foreground-muted">
+          Fachbegriffe, Normen und Hilfe zum Selbermachen stehen im{' '}
+          <Link href="/informationsportal" className="font-semibold text-accent underline-offset-4 hover:underline">
+            Informationsportal
+          </Link>
+          .
+        </p>
       </Section>
     </>
   );

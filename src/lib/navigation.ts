@@ -322,6 +322,8 @@ export const MEHR_LINKS: NavLink[] = [
   { href: '/shop', label: 'Shop', description: 'Alle Kategorien im Überblick' },
   { href: '/partner-werden', label: 'Partner werden', description: 'Für Autoschlüssel-Fachbetriebe aus ganz Deutschland' },
   { href: '/ratgeber', label: 'Ratgeber und Anleitungen' },
+  // Kundenservice (M1-T04): vierter Verweis unter „Außerdem“, mehr erlaubt MENUE_GRENZE nicht.
+  { href: '/kundenservice', label: 'Kundenservice', description: 'Bestellung, Zahlung, Widerruf und Nachweise' },
   { href: '/service-und-termin/kontakt', label: 'Kontakt' },
 ];
 
@@ -510,6 +512,9 @@ export const FOOTER_LEGAL: NavLink[] = [
 ];
 
 export const FOOTER_CONTENT: NavLink[] = [
+  // Informationsportal und Kundenservice (M1-T04): die beiden Übersichten der Mission „Portal und Sortiment“.
+  { href: '/informationsportal', label: 'Informationsportal' },
+  { href: '/kundenservice', label: 'Kundenservice' },
   { href: '/ratgeber', label: 'Ratgeber' },
   // Rubrik „Tutorials“ (FA-21, FA-INHALT-01): von jeder Seite aus erreichbar; erst mit diesem Eintrag nimmt
   // die Sitemap die Rubrik auf (`tutorialsVerlinkt`). Im Menü „Mehr“ führt „Ratgeber und Anleitungen“ auf die

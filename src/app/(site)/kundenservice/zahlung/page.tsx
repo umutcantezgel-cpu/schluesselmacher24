@@ -122,7 +122,7 @@ export default async function ZahlungPage() {
         <>
           <h2>Wenn der Preis erst nach einer Prüfung feststeht</h2>
           <p>
-            Im Autoschlüssel-Ablauf sehen Sie einen Festpreis, einen Preisrahmen oder den Hinweis, dass der Preis erst
+            Im Ablauf für Autoschlüssel sehen Sie einen Festpreis, einen Preisrahmen oder den Hinweis, dass der Preis erst
             nach einer Prüfung feststeht. In den beiden letzten Fällen teilen wir Ihnen den verbindlichen Preis vor Beginn
             der Arbeiten mit. Liegt er über dem genannten Rahmen, führen wir die Leistung nur mit Ihrer Zustimmung aus.
           </p>

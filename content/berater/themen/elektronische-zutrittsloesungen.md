@@ -11,7 +11,7 @@ Eine elektronische Zutrittslösung ersetzt den mechanischen Schlüssel oder erg�
 
 ## Welches Medium passt
 <!-- quelle: src/app/(site)/elektronische-zutrittsloesungen/page.tsx -->
-Karte und Transponder sind unabhängig von Strom und Mobilfunk und für alle Nutzergruppen gleich bedienbar. Das Smartphone spart die Übergabe eines Gegenstands, setzt aber ein geeignetes Gerät voraus. PIN braucht kein Medium, dafür muss der Code vertraulich bleiben.
+Karte und Transponder brauchen kein Mobilfunknetz und sind für alle Nutzergruppen gleich bedienbar. Ein passiver Transponder kommt ohne Batterie aus, ein aktiver hat eine eigene. Das Smartphone spart die Übergabe eines Gegenstands, setzt aber ein geeignetes Gerät voraus. PIN braucht kein Medium, dafür muss der Code vertraulich bleiben.
 
 ## Lokal oder online verwaltet
 <!-- quelle: src/app/(site)/elektronische-zutrittsloesungen/page.tsx -->

@@ -8,16 +8,30 @@ import { BKS_PZ88_ARTIKEL_ID } from '@/lib/artikel-seiten';
 import { gefahrenfunktionen, kurzmass, preisSchluessel, preisTabelle, schliessarten, abPreisCents } from '@/lib/bks-pz88/produkt';
 import { formatCents } from '@/lib/format';
 import { erreichbarkeit, erreichbarkeitSatz } from '@/lib/erreichbarkeit';
-import type { Settings, StandardArticle } from '@/lib/types';
+import type { Guide, Rubrik, ServicePage, Settings, StandardArticle, Tutorial, VehicleMake } from '@/lib/types';
 
 import { dateiZuKarten, type Karte } from './karten';
+import {
+  anleitungKarten,
+  kundenserviceKarten,
+  leistungKarten,
+  lexikonKarten,
+  markenKarten,
+  normKarten,
+  portalKarten,
+  ratgeberKarten,
+  rubrikKarten,
+  seitenfragenKarten,
+  type SeitenFragen,
+} from './wissen';
 
 /* ==========================================================================
    Berater (A-125): das ganze Gedächtnis, auf dem Server zusammengestellt.
 
-   Stufe 1 und 2 aus content/berater (Markdown), Stufe 3 aus den Daten. Die Seite /ki-berater gibt die Karten
-   an den Browser; dort sucht der Berater ohne Netz. Beträge und Kontaktdaten stehen nur in Karten, die aus
-   den Daten entstehen, damit sie zu Shop und Kasse passen.
+   Stufe 1 und 2 aus content/berater (Markdown), Stufe 3 aus den Daten: Preise, Versand und Artikel (A-125)
+   und seit A-141 alle Inhalte der Seite (`wissen.ts`). Die Route /ki-berater/wissen liefert die Karten an
+   den Browser; dort sucht der Berater ohne Netz. Beträge und Kontaktdaten stehen nur in Karten, die aus den
+   Daten entstehen, damit sie zu Shop und Kasse passen.
    ========================================================================== */
 
 const ORDNER = path.join(process.cwd(), 'content', 'berater');
@@ -75,7 +89,8 @@ export function versandKarten(settings: Pick<Settings, 'shipping'>): Karte[] {
       stufe: 3,
       titel: 'Versandarten und Versandkosten',
       text: `Versandarten im Shop, Preise inklusive Mehrwertsteuer:\n${text}`,
-      link: '/warenkorb',
+      // Die Seite zeigt dieselbe Liste aus den Einstellungen; der leere Warenkorb zeigt sie nicht (A-141, Gegenprüfung).
+      link: '/kundenservice/bestellung-und-lieferung',
       stichworte: ['versand', 'versandkosten', 'porto', 'lieferung', 'paket', 'abholen', 'abholung', 'liefern'],
     },
   ];
@@ -157,7 +172,39 @@ export function anfrageKarten(artikel: readonly StandardArticle[]): Karte[] {
     }));
 }
 
-/** Alle Karten für /ki-berater. */
-export function gedaechtnis(settings: Settings, artikel: readonly StandardArticle[]): Karte[] {
-  return [...markdownKarten(), ...kontaktKarten(settings), ...versandKarten(settings), ...pz88Karten(artikel), ...anfrageKarten(artikel)];
+/** Was das Gedächtnis aus den Daten braucht; dieselben Quellen wie die Seiten (`getRubriken`, `getServicePages` …). */
+export interface WissensQuellen {
+  settings: Settings;
+  artikel: readonly StandardArticle[];
+  rubriken?: readonly Rubrik[];
+  leistungen?: readonly ServicePage[];
+  ratgeber?: readonly Guide[];
+  anleitungen?: readonly Tutorial[];
+  marken?: readonly VehicleMake[];
+  /** Anzeigetexte der Online-Zahlarten wie im Kundenservice; `null` ohne Online-Zahlung. */
+  zahlarten?: string[] | null;
+  /** Häufige Fragen der Wegseiten Autoschlüssel, Gleichschließung und Schließanlagen. */
+  seitenfragen?: readonly SeitenFragen[];
+}
+
+/** Alle Karten für /ki-berater: Kern, Themen, Daten des Shops und (A-141) alle Inhalte der Seite. */
+export function gedaechtnis(quellen: WissensQuellen): Karte[] {
+  const { settings, artikel } = quellen;
+  return [
+    ...markdownKarten(),
+    ...kontaktKarten(settings),
+    ...versandKarten(settings),
+    ...pz88Karten(artikel),
+    ...anfrageKarten(artikel),
+    ...rubrikKarten(quellen.rubriken ?? [], settings),
+    ...leistungKarten(quellen.leistungen ?? []),
+    ...ratgeberKarten(quellen.ratgeber ?? []),
+    ...anleitungKarten(quellen.anleitungen ?? []),
+    ...lexikonKarten(),
+    ...normKarten(),
+    ...kundenserviceKarten(settings, { zahlarten: quellen.zahlarten ?? null }),
+    ...seitenfragenKarten(quellen.seitenfragen ?? []),
+    ...portalKarten(),
+    ...markenKarten(quellen.marken ?? []),
+  ];
 }

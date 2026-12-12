@@ -146,6 +146,9 @@ describe('Hauptnavigation nach G-08', () => {
     expect(mehr.weitere).toEqual(MEHR_LINKS.filter((l) => l.href !== '/shop'));
     expect(mehr.rubriken.filter((r) => r.href === '/shop').map((r) => r.label)).toEqual(['Onlineshop']);
     expect(MEHR_LINKS.map((l) => l.href)).toEqual(expect.arrayContaining(['/partner-werden', '/ratgeber', '/service-und-termin/kontakt']));
+    // Kundenservice (M1-T04) als vierter Verweis unter „Außerdem“; Informationsportal und Kundenservice stehen im Fuß.
+    expect(MEHR_LINKS.map((l) => l.href)).toContain('/kundenservice');
+    expect(FOOTER_CONTENT.map((l) => l.href)).toEqual(expect.arrayContaining(['/informationsportal', '/kundenservice']));
   });
 
   it('behält die Spalten des Bestands an den Gruppen mit eigenem Bereich (nichts geht verloren)', () => {

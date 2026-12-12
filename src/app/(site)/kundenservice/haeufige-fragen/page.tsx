@@ -62,6 +62,15 @@ export default async function HaeufigeFragenPage() {
           ))}
         </section>
       ))}
+
+      {/* A-141: Für Fragen, die hier fehlen, sucht der Berater in allen Seiten, nicht nur in dieser Liste. */}
+      <section aria-labelledby="fragen-berater">
+        <h2 id="fragen-berater">Ihre Frage ist nicht dabei</h2>
+        <p>
+          Der <Link href="/ki-berater">KI-Berater</Link> sucht in allen unseren Seiten, auch in Ratgebern, Anleitungen, Lexikon und Normen,
+          und nennt die Seite, auf der die Antwort steht. Ihre Frage verlässt Ihr Gerät nicht.
+        </p>
+      </section>
     </KundenserviceRahmen>
   );
 }

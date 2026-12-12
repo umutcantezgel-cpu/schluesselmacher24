@@ -132,8 +132,9 @@ const PROTOCOL_HINT = {
 const MEDIA_HINT = {
   title: 'Welches Medium passt?',
   body:
-    'Karte und Transponder sind unabhängig von Strom und Mobilfunk und für alle Nutzergruppen '
-    + 'gleich bedienbar. Das Smartphone spart die Übergabe eines Gegenstands, setzt aber ein '
+    'Karte und Transponder brauchen kein Mobilfunknetz und sind für alle Nutzergruppen gleich '
+    + 'bedienbar. Ein passiver Transponder kommt ohne Batterie aus, ein aktiver hat eine eigene. '
+    + 'Das Smartphone spart die Übergabe eines Gegenstands, setzt aber ein '
     + 'geeignetes Gerät voraus. PIN braucht gar kein Medium, dafür muss der Code vertraulich '
     + 'bleiben. In der Praxis werden häufig zwei Medien parallel geführt.',
 };

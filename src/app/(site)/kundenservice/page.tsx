@@ -47,6 +47,12 @@ export default async function KundenservicePage() {
       titel: 'Kontakt',
       satz: 'Anschrift, Telefon, E-Mail und Erreichbarkeit.',
     },
+    {
+      // A-141: Der Berater kennt alle Antworten dieser Seiten und verweist auf die Stelle, an der sie stehen.
+      href: '/ki-berater',
+      titel: 'KI-Berater fragen',
+      satz: 'Der Berater sucht die passenden Angaben aus unseren Seiten heraus, auch aus allen häufigen Fragen. Ihre Frage verlässt Ihr Gerät nicht.',
+    },
   ];
 
   const crumbs = [{ href: KUNDENSERVICE_PFAD, label: 'Kundenservice' }];

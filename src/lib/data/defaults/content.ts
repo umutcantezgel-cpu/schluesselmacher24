@@ -648,8 +648,8 @@ export function guides(): Guide[] {
         [
           'So gehen Sie vor',
           'Öffnen Sie die Tür. Messen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum '
-            + 'Ende des Zylinders, einmal außen und einmal innen. Runden Sie auf die nächsten vollen 5 '
-            + 'Millimeter auf.',
+            + 'Ende des Zylinders, einmal außen und einmal innen. Liegt ein Wert zwischen zwei '
+            + 'lieferbaren Längen, nehmen Sie die nächste längere.',
         ],
         [
           'Typische Fehler',

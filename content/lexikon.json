@@ -1,0 +1,1139 @@
+[
+  {
+    "id": "profilzylinder",
+    "begriff": "Profilzylinder",
+    "auch": [
+      "Europrofilzylinder"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Profilzylinder ist ein Schließzylinder mit genormtem Querschnitt: oben rund, darunter ein schmaler Steg. Er sitzt im Einsteckschloss der Tür. Die Stulpschraube in der Türkante hält ihn fest.",
+      "Passt der Schlüssel, lässt sich der Kern im Zylinder drehen. Der Kern nimmt den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.",
+      "Es gibt ihn als Doppelzylinder, Knaufzylinder und Halbzylinder. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "doppelzylinder",
+      "halbzylinder",
+      "knaufzylinder"
+    ]
+  },
+  {
+    "id": "doppelzylinder",
+    "begriff": "Doppelzylinder",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Doppelzylinder ist ein Profilzylinder, der sich von beiden Seiten mit einem Schlüssel bedienen lässt. Das ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren.",
+      "Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Soll das trotzdem gehen, braucht der Zylinder eine Not- und Gefahrenfunktion.",
+      "Bestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Beide messen Sie ab der Mitte der Stulpschraube."
+    ],
+    "mehr": {
+      "href": "/gleichschliessende-zylinder",
+      "label": "Gleichschließende Zylinder"
+    },
+    "siehe": [
+      "profilzylinder",
+      "not-und-gefahrenfunktion",
+      "mass-a-und-b"
+    ]
+  },
+  {
+    "id": "halbzylinder",
+    "begriff": "Halbzylinder",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Halbzylinder ist ein Profilzylinder mit nur einem Schlüsselkanal. Er wird nur von einer Seite bedient. Der Schließbart sitzt am Ende, dort liegt auch das Loch für die Stulpschraube.",
+      "Eingesetzt wird er dort, wo nur eine Seite einen Schlüssel braucht, etwa an Garagentoren, Technikschränken oder Nebenklappen.",
+      "Gemessen wird nur die Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende. Ein Maß B gibt es beim Halbzylinder nicht."
+    ],
+    "mehr": {
+      "href": "/gleichschliessende-zylinder",
+      "label": "Gleichschließende Zylinder"
+    },
+    "siehe": [
+      "profilzylinder",
+      "mass-a-und-b",
+      "schliessbart"
+    ]
+  },
+  {
+    "id": "knaufzylinder",
+    "begriff": "Knaufzylinder",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Knaufzylinder hat auf einer Seite einen Schlüssel und auf der anderen einen Drehknauf. Der Knauf sitzt meist innen. Von innen schließen Sie dann ohne Schlüssel auf und ab.",
+      "Maß A ist die Schlüsselseite außen, Maß B die Knaufseite innen. Beide messen Sie ab der Mitte der Stulpschraube.",
+      "Bei Türen mit Glasausschnitt in Griffweite ist ein Knauf nicht in jedem Fall die sicherere Wahl. Durch eine eingeschlagene Scheibe ließe sich der Knauf von außen drehen."
+    ],
+    "mehr": {
+      "href": "/gleichschliessende-zylinder",
+      "label": "Gleichschließende Zylinder"
+    },
+    "siehe": [
+      "profilzylinder",
+      "doppelzylinder",
+      "mass-a-und-b"
+    ]
+  },
+  {
+    "id": "mass-a-und-b",
+    "begriff": "Maß A und Maß B",
+    "auch": [
+      "Zylinderlänge"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Maß A und Maß B geben die Länge eines Profilzylinders an. Gemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen. Die Angabe 31/40 bedeutet 31 Millimeter außen und 40 Millimeter innen, zusammen 71 Millimeter.",
+      "Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen.",
+      "Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Ein Halbzylinder hat nur Maß A."
+    ],
+    "mehr": {
+      "href": "/tutorials/profilzylinder-messen",
+      "label": "Profilzylinder messen"
+    },
+    "siehe": [
+      "stulpschraube",
+      "profilzylinder",
+      "schutzbeschlag"
+    ]
+  },
+  {
+    "id": "stulpschraube",
+    "begriff": "Stulpschraube",
+    "auch": [
+      "Befestigungsschraube"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Die Stulpschraube hält den Profilzylinder im Schloss. Sie sitzt in der schmalen Kante der Tür, im Stulp des Einsteckschlosses, und greift in das Gewinde im Steg des Zylinders.",
+      "Ihre Mitte ist der Bezugspunkt beim Messen. Von dort reicht Maß A nach außen und Maß B nach innen.",
+      "Zum Ausbau lassen Sie die Tür offen und drehen die Schraube heraus. Dann drehen Sie den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht, und ziehen den Zylinder am Schlüssel heraus."
+    ],
+    "mehr": {
+      "href": "/tutorials/profilzylinder-messen",
+      "label": "Profilzylinder messen"
+    },
+    "siehe": [
+      "mass-a-und-b",
+      "profilzylinder",
+      "schliessbart"
+    ]
+  },
+  {
+    "id": "schliessbart",
+    "begriff": "Schließbart",
+    "auch": [
+      "Schließnase"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Der Schließbart ist der drehbare Mitnehmer am Profilzylinder. Beim Doppelzylinder sitzt er in der Mitte, beim Halbzylinder am Ende. Dreht der Schlüssel den Kern, nimmt der Kern den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel.",
+      "Der Schließbart gehört zum Zylinder. Er ist nicht dasselbe wie der Bart am Schlüssel, also der Teil mit den Einschnitten.",
+      "Zum Aus- und Einbau eines Zylinders muss der Schließbart so stehen, dass er nicht übersteht. Dafür drehen Sie den Schlüssel ein kleines Stück."
+    ],
+    "siehe": [
+      "profilzylinder",
+      "stulpschraube",
+      "freilauf"
+    ]
+  },
+  {
+    "id": "not-und-gefahrenfunktion",
+    "begriff": "Not- und Gefahrenfunktion",
+    "auch": [
+      "Gefahrenfunktion",
+      "N+G"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Mit Not- und Gefahrenfunktion lässt sich ein Doppelzylinder von außen aufschließen, auch wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung geht das nicht, solange innen ein Schlüssel steckt.",
+      "Sinnvoll ist die Funktion an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit dieser Funktion.",
+      "Je nach Ausführung wirkt sie auf einer oder auf beiden Seiten. Sie ist nicht dasselbe wie der Freilauf, den manche Schlösser an Fluchttüren brauchen. Nicht jede Funktion gibt es für jede Bauform."
+    ],
+    "mehr": {
+      "href": "/tutorials/not-und-gefahrenfunktion",
+      "label": "Not- und Gefahrenfunktion erklärt"
+    },
+    "siehe": [
+      "doppelzylinder",
+      "freilauf",
+      "motorschloss"
+    ]
+  },
+  {
+    "id": "freilauf",
+    "begriff": "Freilauf",
+    "auch": [
+      "Freilauffunktion"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt. Er dreht sich dann frei und kann das Schloss nicht blockieren.",
+      "Gebraucht wird das bei manchen Panikschlössern und Getriebeschlössern an Fluchttüren. Dort bewegt das Schloss beim Öffnen von innen den Riegel, und der Schließbart darf dabei nicht im Weg stehen. Bleibt ein Schlüssel stecken, kann der Schließbart die Funktion wieder blockieren.",
+      "Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Welcher Zylinder in ein bestimmtes Panikschloss passt, steht in den Unterlagen des Schlossherstellers."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "schliessbart",
+      "panikschloss",
+      "not-und-gefahrenfunktion"
+    ]
+  },
+  {
+    "id": "bohrschutz",
+    "begriff": "Bohrschutz",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Bohrschutz erschwert es, einen Zylinder aufzubohren. Dazu sitzen gehärtete Stifte oder Einlagen im Zylinder, an denen ein Bohrer stumpf wird oder abgleitet.",
+      "Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag. Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt oder sich der Beschlag von außen abschrauben lässt.",
+      "DIN EN 1303 bewertet den Widerstand gegen Aufbohren, Ziehen und andere Gewalt als Angriffswiderstand. Die Klasse eines Zylinders nennt der Hersteller."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "ziehschutz",
+      "schutzbeschlag",
+      "verschlusssicherheit"
+    ]
+  },
+  {
+    "id": "ziehschutz",
+    "begriff": "Ziehschutz",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ziehschutz erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen. Das gelingt über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung.",
+      "Ein Zylinder, der außen weit übersteht, bietet beim Ziehen Angriffsfläche. Deshalb sollte er höchstens 3 Millimeter über den Beschlag hinausstehen.",
+      "Ziehschutz wirkt nur zusammen mit der ganzen Tür. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft er wenig."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "bohrschutz",
+      "zylinderabdeckung",
+      "schutzbeschlag"
+    ]
+  },
+  {
+    "id": "schluesselcode",
+    "begriff": "Schlüsselcode",
+    "auch": [
+      "Schlüsselnummer"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Der Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Je nach Schloss steht er auf dem Schlüssel, auf dem Schloss oder in den Unterlagen.",
+      "Bei Schlössern an Möbeln, Spinden und Briefkästen steht der Code häufig vorn am Schloss. Viele Schlüssel tragen ihn auf dem Kopf oder am Schaft. Bei Schließanlagen und geschützten Systemen steht die Nummer auf der Sicherungskarte oder im Schließplan.",
+      "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Bei geschützten Profilen braucht es zusätzlich einen Nachweis, etwa die Sicherungskarte."
+    ],
+    "mehr": {
+      "href": "/ratgeber/schluesselcode-finden",
+      "label": "Schlüsselcode finden"
+    },
+    "siehe": [
+      "sicherungskarte",
+      "codekarte",
+      "geschuetztes-profil"
+    ]
+  },
+  {
+    "id": "schluesselprofil",
+    "begriff": "Schlüsselprofil",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Das Schlüsselprofil ist die Form des Schlüssels im Querschnitt, also die Rillen und Rippen entlang des Schlüssels. Es muss zum Schlüsselkanal im Zylinder passen, sonst lässt sich der Schlüssel gar nicht einstecken.",
+      "Die Einschnitte für die Zuhaltungen sind etwas anderes. Sie bilden die Schließung. Zwei Schlüssel können dasselbe Profil und trotzdem verschiedene Schließungen haben.",
+      "Ob ein Profil zusätzlich geschützt ist und wie lange, hängt vom Hersteller und vom System ab. Nachschlüssel für geschützte Profile gibt es nur mit Nachweis, etwa der Sicherungskarte."
+    ],
+    "mehr": {
+      "href": "/schluessel-nach-vorlage",
+      "label": "Schlüssel nach Vorlage"
+    },
+    "siehe": [
+      "geschuetztes-profil",
+      "schluesselrohling",
+      "wendeschluessel"
+    ]
+  },
+  {
+    "id": "wendeschluessel",
+    "begriff": "Wendeschlüssel",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken. Es ist also gleich, wie herum Sie ihn halten.",
+      "Dafür ist die Codierung auf beiden Seiten gleich angelegt. Bei vielen Wendeschlüsseln sitzt sie als Bohrmulden auf den flachen Seiten, bei anderen als Einschnitte an beiden Kanten."
+    ],
+    "siehe": [
+      "schluesselprofil",
+      "profilzylinder",
+      "geschuetztes-profil"
+    ]
+  },
+  {
+    "id": "stiftzuhaltung",
+    "begriff": "Stiftzuhaltung",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Die Stiftzuhaltung ist ein verbreitetes Prinzip im Profilzylinder. In mehreren Bohrungen liegen je ein Kernstift und ein Gehäusestift übereinander, eine Feder drückt sie in den Kern. Ohne Schlüssel sperren die Stifte den Kern.",
+      "Der passende Schlüssel schiebt jedes Stiftpaar so weit, dass die Trennstelle zwischen den beiden Stiften genau an der Trennlinie zwischen Kern und Gehäuse liegt. Erst dann lässt sich der Kern drehen.",
+      "Die Tiefe der Einschnitte am Schlüssel bestimmt, welche Stiftlängen passen. Diese Kombination heißt Schließung."
+    ],
+    "mehr": {
+      "href": "/gleichschliessende-zylinder",
+      "label": "Gleichschließende Zylinder"
+    },
+    "siehe": [
+      "profilzylinder",
+      "schluesselprofil",
+      "gleichschliessend"
+    ]
+  },
+  {
+    "id": "verschlusssicherheit",
+    "begriff": "Verschlusssicherheit",
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Verschlusssicherheit ist ein Merkmal in der Klassifizierung von Schließzylindern nach DIN EN 1303. Die Norm bewertet damit, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet, etwa über die Zahl möglicher Schließungen und beweglicher Zuhaltungen.",
+      "Dazu gehört auch, ob ein Schlüssel mit anderer Schließung den Zylinder schließen kann. Den Widerstand gegen Gewalt wie Aufbohren oder Ziehen bewertet die Norm getrennt davon als Angriffswiderstand.",
+      "Die Norm ist eine Prüfgrundlage und kein Gesetz. Welche Klassen ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen."
+    ],
+    "siehe": [
+      "bohrschutz",
+      "ziehschutz",
+      "stiftzuhaltung"
+    ]
+  },
+  {
+    "id": "geschuetztes-profil",
+    "begriff": "Geschütztes Profil",
+    "auch": [
+      "Patentschutz",
+      "Profilschutz"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich.",
+      "Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus.",
+      "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen."
+    ],
+    "mehr": {
+      "href": "/kundenservice/berechtigungsnachweis",
+      "label": "Berechtigungsnachweis"
+    },
+    "siehe": [
+      "sicherungskarte",
+      "schluesselprofil",
+      "berechtigungsnachweis"
+    ]
+  },
+  {
+    "id": "schluesselrohling",
+    "begriff": "Schlüsselrohling",
+    "auch": [
+      "Rohling"
+    ],
+    "bereich": "zylinder-und-schluessel",
+    "text": [
+      "Ein Schlüsselrohling ist ein noch ungefräster Schlüssel. Er hat schon Kopf und Profil, aber noch keine Einschnitte.",
+      "Welcher Rohling passt, ergibt sich aus dem Profil, also der Form im Querschnitt, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Erst danach wird die Schließung eingefräst.",
+      "Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder."
+    ],
+    "mehr": {
+      "href": "/schluessel-nach-vorlage",
+      "label": "Schlüssel nach Vorlage"
+    },
+    "siehe": [
+      "schluesselprofil",
+      "transponder",
+      "geschuetztes-profil"
+    ]
+  },
+  {
+    "id": "einsteckschloss",
+    "begriff": "Einsteckschloss",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp, das Blech an der Kante, mit Falle und Riegel. Bedient wird es mit Drücker und Schlüssel.",
+      "Der Drücker zieht die Falle zurück. Der Schlüssel bewegt den Riegel, entweder über einen Profilzylinder oder direkt als Buntbartschlüssel.",
+      "Ein Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß. Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "dornmass",
+      "entfernung",
+      "falle-und-riegel"
+    ]
+  },
+  {
+    "id": "dornmass",
+    "begriff": "Dornmaß",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt.",
+      "Drückernuss und Zylinderloch liegen senkrecht übereinander. Das Dornmaß ist deshalb zugleich der Abstand bis zur Mitte des Zylinders. Passt es nicht, sitzen Drücker und Zylinder nicht über den Löchern in der Tür.",
+      "Zusammen mit Entfernung und Stulpmaß bestimmt das Dornmaß, welches Einsteckschloss in die Tür passt."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "entfernung",
+      "einsteckschloss"
+    ]
+  },
+  {
+    "id": "entfernung",
+    "begriff": "Entfernung",
+    "auch": [
+      "Lochabstand"
+    ],
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Die Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs im Einsteckschloss.",
+      "Schloss und Beschlag brauchen dieselbe Entfernung. Sonst passt der Beschlag nicht über Drücker und Zylinder.",
+      "Entfernung, Dornmaß und Stulpmaß bestimmen zusammen, welches Einsteckschloss in die Tür passt."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "dornmass",
+      "einsteckschloss",
+      "schutzbeschlag"
+    ]
+  },
+  {
+    "id": "schliessblech",
+    "begriff": "Schließblech",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Das Schließblech sitzt im Türrahmen gegenüber dem Schloss. In seine Öffnungen greifen Falle und Riegel, wenn die Tür geschlossen ist.",
+      "Es nimmt die Kraft des Riegels auf und leitet sie in Rahmen und Wand. Ein stabiles, gut befestigtes Schließblech ist deshalb wichtig für den Einbruchschutz.",
+      "Sitzt es falsch, klemmt die Tür oder fällt nicht sauber ins Schloss. Dann wird das Schließblech eingestellt oder nachgearbeitet."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "falle-und-riegel",
+      "einsteckschloss",
+      "mehrfachverriegelung"
+    ]
+  },
+  {
+    "id": "falle-und-riegel",
+    "begriff": "Falle und Riegel",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Die Falle ist der schräge, federnde Teil im Schloss. Beim Zuziehen der Tür rastet sie von selbst ins Schließblech ein. Mit dem Drücker ziehen Sie sie zurück.",
+      "Der Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen, und hält die Tür dann fest verschlossen. Ist die Tür nur zugezogen, hält sie allein die Falle.",
+      "Bei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "schliessblech",
+      "einsteckschloss",
+      "mehrfachverriegelung"
+    ]
+  },
+  {
+    "id": "mehrfachverriegelung",
+    "begriff": "Mehrfachverriegelung",
+    "auch": [
+      "Stangenschloss"
+    ],
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen.",
+      "Bewegt werden sie über eine Stange in der Türkante, angetrieben vom Hauptschloss mit Zylinder und Drücker. So verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.",
+      "Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "falle-und-riegel",
+      "schliessblech",
+      "einsteckschloss"
+    ]
+  },
+  {
+    "id": "schutzbeschlag",
+    "begriff": "Schutzbeschlag",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen.",
+      "Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt. Manche Schutzbeschläge haben zusätzlich eine Zylinderabdeckung als Kernziehschutz.",
+      "Der Zylinder sollte höchstens 3 Millimeter über den Beschlag außen vorstehen. Welcher Beschlag passt, hängt vom Türblatt ab und davon, wie weit der Zylinder vorsteht."
+    ],
+    "mehr": {
+      "href": "/ratgeber/zylinder-richtig-ausmessen",
+      "label": "Zylinder richtig ausmessen"
+    },
+    "siehe": [
+      "zylinderabdeckung",
+      "ziehschutz",
+      "mass-a-und-b"
+    ]
+  },
+  {
+    "id": "zylinderabdeckung",
+    "begriff": "Zylinderabdeckung",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Eine Zylinderabdeckung ist eine Platte am Schutzbeschlag, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt. Der Kern lässt sich dann von außen kaum greifen.",
+      "So erschwert sie es, den Zylinderkern herauszuziehen. Man spricht dann von Kernziehschutz.",
+      "Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "schutzbeschlag",
+      "ziehschutz",
+      "profilzylinder"
+    ]
+  },
+  {
+    "id": "tuerschliesser",
+    "begriff": "Türschließer",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Türschließer schließt eine Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung.",
+      "Es gibt obenliegende Türschließer am Türblatt oder am Rahmen und Bodentürschließer im Boden. Eingestellt werden Schließgeschwindigkeit und Endschlag, also das letzte Stück vor dem Schloss.",
+      "Für Flucht- und Rauchschutztüren gibt es eigene Schließer. Welcher passt, hängt von der Tür und ihrer Zulassung ab."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "feststellanlage",
+      "falle-und-riegel"
+    ]
+  },
+  {
+    "id": "motorschloss",
+    "begriff": "Motorschloss",
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt der Motor die Riegel ein oder aus, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle.",
+      "Dafür braucht es Strom im Türblatt. Fehlt dieser, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion.",
+      "An Fluchttüren gibt es Motorschlösser mit Panikfunktion. Sie geben den Weg nach draußen frei und schützen verriegelt trotzdem gegen Einbruch."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "elektrischer-tueroeffner",
+      "not-und-gefahrenfunktion",
+      "panikfunktion"
+    ]
+  },
+  {
+    "id": "elektrischer-tueroeffner",
+    "begriff": "Elektrischer Türöffner",
+    "auch": [
+      "Türöffner",
+      "Türsummer"
+    ],
+    "bereich": "schloss-und-tuer",
+    "text": [
+      "Ein elektrischer Türöffner sitzt im Türrahmen an der Stelle des Schließblechs. Auf ein elektrisches Signal gibt er die Falle frei, und die Tür lässt sich aufdrücken.",
+      "Er hält nur die Falle. Ist die Tür abgeschlossen und der Riegel ausgefahren, öffnet der Türöffner sie nicht.",
+      "Ausgelöst wird er zum Beispiel über Taster, Sprechanlage oder Wandleser. Es gibt Ausführungen, die bei Strom freigeben, und solche, die bei Stromausfall freigeben. An Fluchttüren hängt die Wahl von der Tür und ihrer Zulassung ab."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "wandleser",
+      "motorschloss",
+      "falle-und-riegel"
+    ]
+  },
+  {
+    "id": "panikschloss",
+    "begriff": "Panikschloss",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Ein Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet es mit einer Bewegung von Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Falle und Riegel ziehen sich dabei gemeinsam zurück.",
+      "Wie sich die Tür von außen verhält, legt die Panikfunktion fest, zum Beispiel B, D oder E. Nicht jeder Zylinder passt in jedes Panikschloss, maßgeblich sind die Unterlagen des Herstellers.",
+      "In Arbeitsstätten verlangt die Arbeitsstättenverordnung, dass sich Türen in Fluchtwegen von innen jederzeit ohne besondere Hilfsmittel leicht öffnen lassen, solange Beschäftigte anwesend sind. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile, sonst kann die Zulassung der Tür verloren gehen."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "panikfunktion",
+      "freilauf",
+      "notausgangsverschluss"
+    ]
+  },
+  {
+    "id": "panikfunktion",
+    "begriff": "Panikfunktion",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Die Panikfunktion beschreibt, wie sich eine Tür mit Panikschloss von außen verhält. Von innen öffnet die Tür in jedem Fall über Drücker oder Stange, auch wenn sie abgeschlossen ist. Hersteller bezeichnen die Funktionen mit Buchstaben.",
+      "Bei B, der Umschaltfunktion, schalten Sie den Außendrücker mit dem Schlüssel frei oder sperren ihn, und das bleibt bis zum nächsten Umschalten so. Bei D, der Durchgangsfunktion, ist der Außendrücker nach dem Aufschließen oder dem Öffnen von innen frei, bis die Tür wieder abgeschlossen wird.",
+      "Bei E, der Wechselfunktion, hat die Tür außen einen festen Knauf oder Griff und öffnet von außen nur mit dem Schlüssel. Welche Funktion passt, hängt davon ab, wer von außen hinein soll, und von der Zulassung der Tür. Bei Zylindern meint Panikfunktion meist, dass sich der Zylinder für Panikschlösser eignet."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "panikschloss",
+      "freilauf",
+      "notausgangsverschluss"
+    ]
+  },
+  {
+    "id": "notausgangsverschluss",
+    "begriff": "Notausgangsverschluss",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Ein Notausgangsverschluss öffnet eine Tür in Fluchtrichtung über einen Drücker oder eine Stoßplatte, ohne Schlüssel. Er ist für Türen gedacht, deren Nutzer die Tür und ihren Verschluss kennen, sodass keine Panik zu erwarten ist.",
+      "DIN EN 179 legt Anforderungen an solche Verschlüsse fest und beschreibt ihre Prüfung. Für Türen, an denen eine Panik möglich ist, gibt es Paniktürverschlüsse nach DIN EN 1125.",
+      "Welche Lösung eine Tür braucht, hängt vom Gebäude und seiner Nutzung ab und wird vorab geklärt."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "paniktuerverschluss",
+      "panikschloss"
+    ]
+  },
+  {
+    "id": "paniktuerverschluss",
+    "begriff": "Paniktürverschluss",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Ein Paniktürverschluss öffnet eine Tür in Fluchtrichtung über eine waagerechte Stange quer über das Türblatt, ohne Schlüssel. Ein Druck auf die Stange genügt, auch wenn viele Menschen gleichzeitig gegen die Tür drängen.",
+      "Er ist für Gebäude gedacht, in denen viele Menschen sind, die die Tür nicht kennen und in Panik geraten können. DIN EN 1125 legt Anforderungen an solche Verschlüsse fest und beschreibt ihre Prüfung.",
+      "Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile und lassen Sie die Arbeit fachgerecht ausführen. Sonst kann die Zulassung der Tür verloren gehen."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "notausgangsverschluss",
+      "panikschloss",
+      "panikfunktion"
+    ]
+  },
+  {
+    "id": "feststellanlage",
+    "begriff": "Feststellanlage",
+    "bereich": "flucht-und-brandschutz",
+    "text": [
+      "Eine Feststellanlage hält eine Brandschutztür oder Rauchschutztür offen, etwa mit einem Haftmagneten oder einer Feststellung am Türschließer. Erkennt ein Rauchmelder Rauch, gibt sie die Tür frei, und der Türschließer schließt sie.",
+      "Die Tür lässt sich auch von Hand freigeben, etwa über einen Taster. Fällt der Strom aus, schließt die Tür ebenfalls.",
+      "Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Welche Anlage an einer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage."
+    ],
+    "mehr": {
+      "href": "/tuer-und-schliesstechnik",
+      "label": "Tür und Schließtechnik"
+    },
+    "siehe": [
+      "tuerschliesser",
+      "panikschloss"
+    ]
+  },
+  {
+    "id": "schliessanlage",
+    "begriff": "Schließanlage",
+    "bereich": "schliessanlage",
+    "text": [
+      "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind.",
+      "Welcher Schlüssel welche Tür öffnet, steht im Schließplan. Zur Anlage gehört eine Sicherungskarte, mit der Sie Nachschlüssel und weitere Zylinder bestellen.",
+      "Übliche Formen sind die Gleichschließung, die Zentralschlossanlage, die Hauptschlüsselanlage und die Generalhauptschlüsselanlage. Welche passt, hängt davon ab, wer welche Türen öffnen soll."
+    ],
+    "mehr": {
+      "href": "/ratgeber/welche-schliessanlage-passt",
+      "label": "Welche Schließanlage passt"
+    },
+    "siehe": [
+      "schliessplan",
+      "hauptschluessel",
+      "zentralschloss"
+    ]
+  },
+  {
+    "id": "gleichschliessend",
+    "begriff": "Gleichschließend",
+    "auch": [
+      "Gleichschließung"
+    ],
+    "bereich": "schliessanlage",
+    "text": [
+      "Gleichschließend heißt: Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung.",
+      "Die Zylinder können verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür. Wichtig ist, dass alle zusammen gefertigt werden. Weitere Zylinder mit derselben Schließung gibt es später, wenn die Schließung hinterlegt ist.",
+      "Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage."
+    ],
+    "mehr": {
+      "href": "/tutorials/was-bedeutet-gleichschliessend",
+      "label": "Gleichschließend erklärt"
+    },
+    "siehe": [
+      "schliessanlage",
+      "stiftzuhaltung",
+      "profilzylinder"
+    ]
+  },
+  {
+    "id": "hauptschluessel",
+    "begriff": "Hauptschlüssel und Generalhauptschlüssel",
+    "auch": [
+      "HS",
+      "GHS",
+      "Hauptschlüsselanlage"
+    ],
+    "bereich": "schliessanlage",
+    "text": [
+      "In einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen.",
+      "Eine Generalhauptschlüsselanlage hat mehrere Ebenen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel. Das passt zu größeren Grundstücken mit mehreren Gebäuden.",
+      "Ein Hauptschlüssel öffnet viele Türen. Geht er bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden."
+    ],
+    "mehr": {
+      "href": "/tutorials/hs-und-ghs",
+      "label": "HS und GHS erklärt"
+    },
+    "siehe": [
+      "schliessanlage",
+      "zentralschloss",
+      "schliessplan"
+    ]
+  },
+  {
+    "id": "zentralschloss",
+    "begriff": "Zentralschlossanlage",
+    "auch": [
+      "Zentralschloss",
+      "Z"
+    ],
+    "bereich": "schliessanlage",
+    "text": [
+      "In einer Zentralschlossanlage hat jede Partei einen eigenen Schlüssel für die eigene Tür. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang.",
+      "Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Diese Anlage ist typisch für Mehrfamilienhäuser.",
+      "In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Abgekürzt wird die Anlage mit Z."
+    ],
+    "mehr": {
+      "href": "/ratgeber/welche-schliessanlage-passt",
+      "label": "Welche Schließanlage passt"
+    },
+    "siehe": [
+      "schliessanlage",
+      "hauptschluessel"
+    ]
+  },
+  {
+    "id": "schliessplan",
+    "begriff": "Schließplan",
+    "bereich": "schliessanlage",
+    "text": [
+      "Der Schließplan ist die Übersicht einer Schließanlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet.",
+      "Der Plan wird vor der Fertigung abgestimmt. Danach ist er die Grundlage für die Anlage und für jede Erweiterung.",
+      "Im Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie ihn wie die Sicherungskarte getrennt von den Schlüsseln auf."
+    ],
+    "mehr": {
+      "href": "/schliessanlagen/konfigurator/schliessplan",
+      "label": "Schließplan im Konfigurator"
+    },
+    "siehe": [
+      "schliessanlage",
+      "sicherungskarte",
+      "hauptschluessel"
+    ]
+  },
+  {
+    "id": "elektronischer-zylinder",
+    "begriff": "Elektronischer Schließzylinder",
+    "auch": [
+      "Digitaler Zylinder"
+    ],
+    "bereich": "elektronik",
+    "text": [
+      "Ein elektronischer Schließzylinder hat die Bauform eines Profilzylinders und ersetzt den mechanischen Zylinder im vorhandenen Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind nicht nötig.",
+      "Statt eines Schlüssels prüft er ein Medium, etwa eine Karte, einen Transponder oder je nach System ein Smartphone. Ist das Medium berechtigt, gibt er den Zylinder frei, und Sie schließen mit dem Knauf.",
+      "Geht ein Medium verloren, wird es gesperrt. Der Zylinder muss dafür nicht getauscht werden."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "transponder",
+      "zutrittskontrolle",
+      "profilzylinder"
+    ]
+  },
+  {
+    "id": "transponder",
+    "begriff": "Transponder",
+    "auch": [
+      "Transponderchip"
+    ],
+    "bereich": "elektronik",
+    "text": [
+      "Ein Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er sitzt im Autoschlüssel, in einer Karte oder in einem Schlüsselanhänger. Passive Transponder beziehen die Energie aus dem Feld des Lesers, aktive haben eine eigene Batterie.",
+      "Im Auto fragt die Wegfahrsperre den Transponder beim Starten ab. Kennt das Fahrzeug ihn nicht, springt der Motor nicht an, auch wenn der Bart passt.",
+      "In Zutrittsanlagen dient der Transponder als Medium. Die Tür öffnet, wenn er für diese Tür berechtigt ist. Geht er verloren, wird er gesperrt."
+    ],
+    "mehr": {
+      "href": "/ratgeber/unterschied-kopie-und-programmierung",
+      "label": "Kopie oder Programmierung"
+    },
+    "siehe": [
+      "wegfahrsperre",
+      "zutrittskontrolle",
+      "elektronischer-zylinder"
+    ]
+  },
+  {
+    "id": "zutrittskontrolle",
+    "begriff": "Zutrittskontrolle",
+    "auch": [
+      "Zutrittslösung"
+    ],
+    "bereich": "elektronik",
+    "text": [
+      "Eine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Statt Schlüsseln nutzen die Berechtigten Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein.",
+      "Rechte lassen sich ändern, ohne Zylinder zu tauschen. Geht ein Medium verloren, wird es gesperrt. Wie schnell das an allen Türen wirkt, hängt davon ab, ob die Anlage lokal oder online verwaltet wird.",
+      "Ein Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten, für deren zulässige Nutzung der Betreiber der Anlage verantwortlich ist."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "online-offline-system",
+      "wandleser",
+      "elektronischer-zylinder"
+    ]
+  },
+  {
+    "id": "wandleser",
+    "begriff": "Wandleser",
+    "bereich": "elektronik",
+    "text": [
+      "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Er prüft das Medium berührungslos, etwa eine Karte oder einen Transponder, und gibt bei Berechtigung den Zugang frei.",
+      "Dafür steuert er ein anderes Gerät an, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Einen Zylinder braucht er nicht. Was ein bestimmtes Gerät ansteuern kann, steht in den Unterlagen des Herstellers.",
+      "Je nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "zutrittskontrolle",
+      "elektrischer-tueroeffner",
+      "online-offline-system"
+    ]
+  },
+  {
+    "id": "online-offline-system",
+    "begriff": "Onlinesystem und Offlinesystem",
+    "auch": [
+      "lokal verwaltet",
+      "online verwaltet"
+    ],
+    "bereich": "elektronik",
+    "text": [
+      "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht.",
+      "Bei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Dafür gibt es ein Programmiergerät oder ein Mastermedium, also eine Karte mit Verwaltungsrechten. Eine Sperre muss dann an jede betroffene Tür gebracht werden.",
+      "Lokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit."
+    ],
+    "mehr": {
+      "href": "/elektronische-zutrittsloesungen",
+      "label": "Elektronische Zutrittslösungen"
+    },
+    "siehe": [
+      "zutrittskontrolle",
+      "wandleser",
+      "transponder"
+    ]
+  },
+  {
+    "id": "wegfahrsperre",
+    "begriff": "Wegfahrsperre",
+    "bereich": "fahrzeug",
+    "text": [
+      "Die Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Sie gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür sitzt im Schlüssel ein Transponder.",
+      "Beim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt.",
+      "Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/programmieren",
+      "label": "Autoschlüssel programmieren"
+    },
+    "siehe": [
+      "transponder",
+      "funkfernbedienung"
+    ]
+  },
+  {
+    "id": "funkfernbedienung",
+    "begriff": "Funkfernbedienung",
+    "auch": [
+      "Funkschlüssel"
+    ],
+    "bereich": "fahrzeug",
+    "text": [
+      "Die Funkfernbedienung sitzt im Gehäuse des Autoschlüssels. Per Taste sendet sie ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.",
+      "Im Gehäuse liegen eine Platine mit Sender, eine Batterie und meist der Transponder für die Wegfahrsperre. Dazu kommt der mechanische Bart.",
+      "Funk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Beides wird am Fahrzeug getrennt angelernt."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/funkschluessel",
+      "label": "Funkschlüssel"
+    },
+    "siehe": [
+      "wegfahrsperre",
+      "klappschluessel",
+      "keyless"
+    ]
+  },
+  {
+    "id": "klappschluessel",
+    "begriff": "Klappschlüssel",
+    "bereich": "fahrzeug",
+    "text": [
+      "Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Zugeklappt ist vom Bart nichts zu sehen. Im Gehäuse sitzen oft auch Funkfernbedienung und Transponder.",
+      "Für die Anfertigung braucht es ein Foto des ausgeklappten Bartes. Nur dann sind Form und Einschnitte zu erkennen.",
+      "Ist nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst."
+    ],
+    "mehr": {
+      "href": "/tutorials/autoschluessel-richtig-fotografieren",
+      "label": "Autoschlüssel richtig fotografieren"
+    },
+    "siehe": [
+      "funkfernbedienung",
+      "transponder"
+    ]
+  },
+  {
+    "id": "keyless",
+    "begriff": "Keyless",
+    "auch": [
+      "Komfortzugang",
+      "schlüsselloser Zugang"
+    ],
+    "bereich": "fahrzeug",
+    "text": [
+      "Keyless bedeutet: Sie öffnen und starten das Fahrzeug, ohne den Schlüssel in die Hand zu nehmen. Das Fahrzeug erkennt den Schlüssel auf kurze Entfernung. Die Türen entriegeln beim Anfassen des Griffs, gestartet wird per Knopf.",
+      "Der Schlüssel dazu ist meist ein Smart Key, also ein Schlüssel ohne herausstehenden Bart. Smart Key meint die Bauform, Keyless die Funktion. In vielen Smart Keys steckt ein kleiner Notschlüssel.",
+      "Beschaffung und Anlernen sind aufwendiger als bei einem einfachen Funkschlüssel. Ob sich ein gebrauchter Smart Key übernehmen lässt, zeigt erst die Prüfung am Fahrzeug."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/smart-key",
+      "label": "Smart Key und Keyless"
+    },
+    "siehe": [
+      "notschluessel",
+      "funkfernbedienung",
+      "wegfahrsperre"
+    ]
+  },
+  {
+    "id": "notschluessel",
+    "begriff": "Notschlüssel",
+    "bereich": "fahrzeug",
+    "text": [
+      "Der Notschlüssel ist ein kleiner mechanischer Schlüssel im Gehäuse vieler Smart Keys. Mit ihm öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist.",
+      "Zum Starten reicht er in der Regel nicht, dafür braucht das Fahrzeug die Elektronik im Schlüssel. Viele Fahrzeuge haben für diesen Fall eine Ersatzposition zum Starten. Wie das geht, steht in der Bedienungsanleitung des Herstellers.",
+      "Bei einer Anfrage für einen Smart Key gehört ein Foto der Seite mit dem Notschlüssel zu den Schlüsselfotos."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/smart-key",
+      "label": "Smart Key und Keyless"
+    },
+    "siehe": [
+      "keyless",
+      "transponder"
+    ]
+  },
+  {
+    "id": "fahrzeugschein",
+    "begriff": "Fahrzeugschein",
+    "auch": [
+      "Zulassungsbescheinigung Teil I",
+      "ZB I"
+    ],
+    "bereich": "fahrzeug",
+    "text": [
+      "Fahrzeugschein ist der gebräuchliche Name für die Zulassungsbescheinigung Teil I. Sie nennt unter anderem Halter, Hersteller und Typ und in Feld E die Fahrzeugidentifizierungsnummer.",
+      "Für einen Autoschlüssel ist der Fahrzeugschein Teil des Berechtigungsnachweises, zusammen mit einem amtlichen Ausweisdokument. Er ist auch dann nötig, wenn keine Schlüsselfotos vorliegen.",
+      "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge."
+    ],
+    "mehr": {
+      "href": "/kundenservice/berechtigungsnachweis",
+      "label": "Berechtigungsnachweis"
+    },
+    "siehe": [
+      "berechtigungsnachweis",
+      "fahrzeugidentifizierungsnummer",
+      "vollmacht"
+    ]
+  },
+  {
+    "id": "fahrzeugidentifizierungsnummer",
+    "begriff": "Fahrzeugidentifizierungsnummer",
+    "auch": [
+      "FIN",
+      "Fahrgestellnummer"
+    ],
+    "bereich": "fahrzeug",
+    "text": [
+      "Die Fahrzeugidentifizierungsnummer, kurz FIN, kennzeichnet ein Fahrzeug eindeutig. Sie hat genau 17 Zeichen aus Ziffern und Buchstaben. Die Buchstaben I, O und Q kommen nicht vor, damit sie nicht mit 1 und 0 verwechselt werden.",
+      "Sie steht in der Zulassungsbescheinigung Teil I in Feld E. Oft ist sie zusätzlich an der Windschutzscheibe zu sehen.",
+      "In der Anfrage für einen Autoschlüssel ist die FIN freiwillig. Sie dient dort nur der technischen Zuordnung des Schlüssels."
+    ],
+    "mehr": {
+      "href": "/autoschluessel/anfrage",
+      "label": "Anfrage für Autoschlüssel"
+    },
+    "siehe": [
+      "fahrzeugschein",
+      "berechtigungsnachweis"
+    ]
+  },
+  {
+    "id": "sicherungskarte",
+    "begriff": "Sicherungskarte",
+    "bereich": "auftrag",
+    "text": [
+      "Die Sicherungskarte gehört zu Schließanlagen und zu Zylindern mit geschütztem Profil. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden.",
+      "Sie ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. So kann niemand ohne Ihre Zustimmung Nachschlüssel bestellen.",
+      "Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich."
+    ],
+    "mehr": {
+      "href": "/kundenservice/berechtigungsnachweis",
+      "label": "Berechtigungsnachweis"
+    },
+    "siehe": [
+      "schluesselcode",
+      "berechtigungsnachweis",
+      "geschuetztes-profil"
+    ]
+  },
+  {
+    "id": "codekarte",
+    "begriff": "Codekarte",
+    "bereich": "auftrag",
+    "text": [
+      "Eine Codekarte liegt manchen Schlössern beim Kauf bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen.",
+      "Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügt der Kaufbeleg oder die Codekarte des Schlosses.",
+      "Bewahren Sie die Karte getrennt vom Schlüssel auf. Dann geht sie bei einem Verlust nicht mit verloren."
+    ],
+    "mehr": {
+      "href": "/fahrradschluessel",
+      "label": "Fahrradschlüssel"
+    },
+    "siehe": [
+      "schluesselcode",
+      "sicherungskarte",
+      "berechtigungsnachweis"
+    ]
+  },
+  {
+    "id": "berechtigungsnachweis",
+    "begriff": "Berechtigungsnachweis",
+    "bereich": "auftrag",
+    "text": [
+      "Ein Berechtigungsnachweis zeigt, dass Sie den Schlüssel bekommen dürfen. Er soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Das schützt Sie und uns.",
+      "Für Autoschlüssel sind das ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht oder Bestätigung des Halters dazu.",
+      "Bei Schließanlagen und Zylindern mit geschütztem Profil ist die Sicherungskarte der Nachweis. Die Prüfung findet vor Beginn der Arbeit statt."
+    ],
+    "mehr": {
+      "href": "/kundenservice/berechtigungsnachweis",
+      "label": "Berechtigungsnachweis"
+    },
+    "siehe": [
+      "sicherungskarte",
+      "fahrzeugschein",
+      "vollmacht"
+    ]
+  },
+  {
+    "id": "vollmacht",
+    "begriff": "Vollmacht",
+    "bereich": "auftrag",
+    "text": [
+      "Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Bei Schlüsseln geht es meist um Fahrzeuge, die nicht auf Ihren Namen zugelassen sind.",
+      "Dann brauchen wir eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge.",
+      "Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu. Sie ersetzt diese Unterlagen nicht."
+    ],
+    "mehr": {
+      "href": "/kundenservice/berechtigungsnachweis",
+      "label": "Berechtigungsnachweis"
+    },
+    "siehe": [
+      "berechtigungsnachweis",
+      "fahrzeugschein"
+    ]
+  },
+  {
+    "id": "vorgangsnummer",
+    "begriff": "Vorgangsnummer",
+    "bereich": "auftrag",
+    "text": [
+      "Die Vorgangsnummer ist die Nummer, unter der wir Ihre Anfrage oder Ihren Auftrag führen. Sie steht unter anderem in der Freigabe und auf dem Begleitschein.",
+      "Mit der Vorgangsnummer und Ihrer Mailadresse rufen Sie den Stand Ihres Auftrags oder Ihrer Anfrage ab.",
+      "Schicken Sie etwas ein, gehört der Begleitschein mit der Vorgangsnummer in die Sendung. Ohne Begleitschein oder Vorgangsnummer lässt sich eine Sendung keinem Auftrag zuordnen."
+    ],
+    "mehr": {
+      "href": "/service-und-termin/terminstatus",
+      "label": "Terminstatus abrufen"
+    },
+    "siehe": [
+      "anfertigung-nach-kundenangaben"
+    ]
+  },
+  {
+    "id": "anfertigung-nach-kundenangaben",
+    "begriff": "Anfertigung nach Kundenangaben",
+    "bereich": "auftrag",
+    "text": [
+      "Schlüssel nach Code, Schlüssel nach Vorlage und gleichschließende Zylinder werden eigens nach Ihren Angaben gefertigt. Dazu zählen Code, Vorlage, Maße, Funktionen und Schlüsselanzahl.",
+      "Prüfen Sie diese Angaben deshalb vor dem Absenden. Wo der Code steht und wie Sie einen Zylinder messen, erklären die Ratgeber.",
+      "Bei einem Schlüssel nach Vorlage prüfen wir zuerst, ob die Anfertigung möglich ist. Die Prüfung ist noch keine Zusage. Ist sie möglich, erhalten Sie eine Freigabe mit Preis, und mit Ihrer Zahlung erteilen Sie den Auftrag."
+    ],
+    "mehr": {
+      "href": "/kundenservice/bestellung-und-lieferung",
+      "label": "Bestellung und Lieferung"
+    },
+    "siehe": [
+      "vorgangsnummer",
+      "schluesselcode",
+      "mass-a-und-b"
+    ]
+  }
+]
