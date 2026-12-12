@@ -1002,7 +1002,7 @@ header a[aria-label$='Startseite'] > span {
 }
 
 /* ==========================================================================
-   Motion-Paket M0 (Futuristic Precision): Maskentext, HUD-Raster, Glas-Chip, Flugmaske.
+   Motion-Paket M0 (Futuristic Precision): Maskentext, HUD-Raster, Flugmaske.
    Bewegung nur bei html[data-bewegung="an"]; ruhig und ohne JavaScript steht das Endbild.
    ========================================================================== */
 
@@ -1110,15 +1110,7 @@ header a[aria-label$='Startseite'] > span {
   height: 28px;
 }
 
-/* Schwebender Glas-Chip über dunklen Flächen (Blur unter 20 px). */
-.sm24-glass-pill {
-  border: 1px solid oklch(1 0 0 / 0.16);
-  background-color: oklch(1 0 0 / 0.08);
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
-  backdrop-filter: blur(12px) saturate(1.2);
-}
-
-/* Motion-Paket M1: Kachel-Einflug der Startseite (gestaffelt über --sm24-delay) und Puls im Glas-Chip. */
+/* Motion-Paket M1: Kachel-Einflug der Startseite (gestaffelt über --sm24-delay). */
 @keyframes sm24-kachel-ein {
   from {
     opacity: 0;
@@ -1132,22 +1124,6 @@ header a[aria-label$='Startseite'] > span {
 
 :where(:root[data-bewegung='an']) .sm24-kachel-ein {
   animation: sm24-kachel-ein var(--sm24-duration, 700ms) var(--kurve-enter) var(--sm24-delay, 0s) both;
-}
-
-@keyframes sm24-puls {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
-}
-
-:where(:root[data-bewegung='an']) .sm24-puls {
-  animation: sm24-puls 2.4s ease-in-out infinite;
 }
 
 /* Startbühne (M1): Ringdrehung und Schweben als CSS statt framer-Schleife. Läuft im Compositor,
@@ -1548,6 +1524,13 @@ header a[aria-label$='Startseite'] > span {
 :where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='iris'] img,
 :where(:root[data-bewegung='an']) [data-ein='wait'][data-ein-art='titel'] :is(h2, h2 ~ p, div ~ div) {
   animation-play-state: paused;
+}
+
+/* Meide-Liste (DESIGN.md, A-143): Die Maske gehört nur dem ersten Abschnittskopf einer Seite. Spätere Köpfe stehen
+   ruhig da; ihre Abschnitte zeigen die eigene Einblendung (Karten gestaffelt, Bilder per Iris oder Vorhang, Schritte).
+   Ohne :has() bleibt es bei der Maske auf jedem Kopf. */
+:where(:root[data-bewegung='an']) :where(section:has([data-ein-art='titel']) ~ section) [data-ein-art='titel'] :is(h2, h2 ~ p, div ~ div) {
+  animation: none;
 }
 
 /* Motion-Paket M7: Die Aktionsleiste fährt nach dem ersten Bild federnd von unten ein. */

@@ -225,7 +225,7 @@ export function FahrzeugSuche({
                   <span className="flex flex-wrap items-center gap-x-2 text-body font-semibold text-foreground">
                     {ziel.name}
                     {vorgeschlagen && (
-                      <span className="rounded-full bg-accent-soft px-2 text-caption font-semibold text-accent">Vorschlag</span>
+                      <span className="rounded-sm bg-accent-soft px-2 text-caption font-semibold text-accent">Vorschlag</span>
                     )}
                   </span>
                   <span className="block text-small text-foreground-muted">{HINWEIS[ziel.art]}</span>

@@ -22,7 +22,7 @@ export function SchrittPillen({ schritte, className }: SchrittPillenProps) {
       {schritte.map((text, index) => (
         <li
           key={index}
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-surface pl-1 pr-3.5"
+          className="inline-flex h-9 items-center gap-2 rounded-knopf border border-border bg-surface pl-1 pr-3.5"
           data-ein="wait"
           style={motionStyle(Math.min(index, 8) * SM24_CADENCE.micro)}
         >

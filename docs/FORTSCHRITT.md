@@ -36,6 +36,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-143 Meide-Liste: Überschriften-Maske nur im ersten Abschnittskopf, Knopfradius statt Pillen,
+  toter Glas-Chip entfernt. Entscheidung: Der Entwurfs-PR nach MC §4 kommt mit dem Strang M2, weil `main` nach
+  jeder grünen Prüfung per Fast-Forward nachzieht und ein PR für A-142/A-143 sofort zusammengeführt wäre.
 - 2026-12-13 · A-142: 94 Gestaltungselemente der Runde 7 zugeordnet (77 Kennungen, 23 fehlen); neun
   Signaturmotive im dunklen Abschlussband je Bereich (`src/lib/visual/band-signatur.ts`).
 - 2026-12-13 · Livegang 37 (25055082) live und geprüft: http, Vergleich, robots, Domains, Berater-Probe der

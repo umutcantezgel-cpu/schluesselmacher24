@@ -387,7 +387,7 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
                       onClick={() => absenden(undefined, b)}
                       // Erst mit geladenem Wissen bedienbar, sonst ginge der Klick verloren.
                       disabled={!index}
-                      className="min-h-touch rounded-full border border-border px-4 text-small text-foreground enabled:hover:border-accent enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
+                      className="min-h-touch rounded-knopf border border-border px-4 py-2 text-left text-small text-foreground enabled:hover:border-accent enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {b}
                     </button>

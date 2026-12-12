@@ -10,7 +10,7 @@ import { IconProfilzylinder } from '@/components/visual/icons/profilzylinder';
  */
 
 const PILLE =
-  'inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-small text-foreground';
+  'inline-flex items-center gap-1.5 rounded-feld border border-border bg-surface px-2.5 py-1 text-small text-foreground';
 
 /** Einzelschließung: Bürotür und Kellertür, jede mit ihrem eigenen Schlüssel. */
 function Einzel() {

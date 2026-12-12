@@ -231,7 +231,7 @@ function MitTeilen({ filter, teile, quellen }: { filter: FahrzeugteilFilter; tei
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Gewählte Merkmale">
             {zeilen.map((z) => (
               <li key={z.text}>
-                <Link href={z.ohne} className="inline-flex min-h-touch items-center gap-2 rounded-full border border-border px-3 text-small hover:border-foreground-subtle">
+                <Link href={z.ohne} className="inline-flex min-h-touch items-center gap-2 rounded-knopf border border-border px-3 text-small hover:border-foreground-subtle">
                   {z.text}
                   <span className="text-foreground-muted">entfernen</span>
                 </Link>
