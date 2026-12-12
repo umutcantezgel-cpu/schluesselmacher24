@@ -1482,3 +1482,31 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - Rundgang `seiten.cjs` 16 von 16 sauber.
     - Kaufweg PZ88: 67,60 € bei beiden Breiten, ohne Überlauf.
     - Konsole ohne Fehler.
+
+
+## A-132 · Gegen-Review vor Livegang 34: K27 zurückgezogen, Fokus im Menü der ruhigen Fassung (2026-12-12 17:20, Orchestrator)
+
+- Gegen-Review des Diffs 91d2b90..886f7b59 als Workflow: vier Prüfer (Haiku) für Suche und Code-Anfrage, Menü und Schublade, Symbolbilder, Next und CI; je eine Jury (Opus), die widerlegt. Kein Befund bestätigt.
+  - Suche: Der Code-Vorschlag bei „Golf 4“ oder „Notdienst 24“ ist gewollt (A-131 spiegelt das Kopffeld). Für Wörter mit Ziffer fehlt aber der Leerzustand mit Anruf; das steht als Feinarbeit auf der Restliste.
+  - Next und CI: Lock passt, `npm audit` gleich wie in 91d2b90 (8 Meldungen in Payload-Abhängigkeiten), Lint-Ausnahmen in `hilfe.tsx` nötig, `next-bilder.d.ts` behebt die CI (0 statt 140 Fehler).
+  - Galerie-Vorschau ohne Zeile „Symbolbild“: heute nicht erreichbar (alle Festartikel ohne Galerie); steht auf der Restliste.
+- K27 (Schlüsseltresor) zurückgezogen:
+  - Ein Prüfer meldete, das Bild wirke wie eine Außensteckdose. Eigene Sichtprüfung: dunkler Kasten mit oben angeschlagenem Deckel und Lasche, kein Zahlenschloss, keine Tasten; als Schlüsseltresor nicht zu erkennen.
+  - Die Jury wertete es nicht als Fehler: Der Prompt verbot sichtbare Ziffern und Tasten, der Alt-Text beschreibt das Gezeigte. Die Rücknahme ist eine Inhaltsentscheidung: Ein Symbolbild, das den Artikel nicht erkennen lässt, hilft weniger als der Platzhalter.
+  - Master `src/bilder/kategorien/sm24-k27-schluesseltresor.webp` entfernt, Register neu (135 Einträge), `bildId` an `abus-keygarage-787` und `burg-waechter-key-safe-30-sb` entfernt; beide zeigen wieder den Platzhalter wie vor A-130.
+  - Test `festartikel.test.ts` führt die zwei Tresore als Artikel ohne Symbolbild; `register.test.ts` hat 5 Tests weniger (5 je Eintrag).
+  - BILDRECHTE und `auftraege.csv` vermerken: durchgefallen, Nachbestellung mit erkennbarem Zahlenschloss.
+- Fokus nach „Zurück“ im schmalen Menü in der ruhigen Fassung:
+  - Vorbestehender Fehler (WCAG 2.4.3), von der Jury nachgestellt: Der Fokus fiel auf BODY. Ursache: `globals.css` gibt in der ruhigen Fassung allen Elementen 0,01 ms Übergang; Listen ohne eigene Übergangseigenschaft übergeben damit auch die geerbte Sichtbarkeit verzögert, und `focus()` im Effekt trifft einen noch unsichtbaren Knopf.
+  - Behebung: Die Ebenen tragen `ruhig:[&_*]:!transition-none`; ihre Nachfahren laufen in der ruhigen Fassung ohne Übergang. Die bewegte Fassung ist unverändert.
+  - Browserprobe `a132-menue-ruhig.cjs` (390 px, Klick, Enter, Leertaste): vorher 3 Mängel (BODY), nachher 0 Mängel in beiden Fassungen (Fokus auf „Autoschlüssel“ und „Leistungen“). `menue.test.tsx` prüft die Klasse an Ebene 2.
+- Prüfungen am 12.12. (Lauf a132b, Stand mit beiden Änderungen):
+  - tsc 0, ESLint 0 (`eslint .`).
+  - Unit: 445 Dateien mit 7492 Tests grün (2 übersprungen). Die 5 Tests weniger als in A-131 sind die von K27 in `register.test.ts`.
+  - Build (Produktion, JSON): 224 von 224 Seiten; das CSS enthält die Regel für `ruhig:[&_*]:!transition-none`.
+  - Browser auf dem Build bei 390 und 1440 px, ohne Befund:
+    - Menüprobe `a132-menue-ruhig.cjs`: 0 Mängel.
+    - Tresorprobe `a132-tresor.cjs`: beide Tresorseiten, /shop (11 Symbolbilder) und die Suche „Schlüsseltresor“ mit Status 200, ohne K27, ohne kaputtes Bild, ohne Überlauf, ohne Konsolenfehler.
+    - Rundgang `seiten.cjs` 16 von 16 sauber.
+    - Kaufweg PZ88: 67,60 € bei beiden Breiten, ohne Überlauf.
+    - A-131-Probe (Suche, Code-Anfrage, Fokusfallen, Ebenen): 0 Mängel.

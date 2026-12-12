@@ -1,0 +1,779 @@
+{
+  "skript": "a11y",
+  "zeit": "2026-12-12T15:44:55.526Z",
+  "argumente": {
+    "_": [],
+    "geraet": "beide"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "zeilen": [
+    {
+      "ansicht": "H01-start",
+      "pfad": "/",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 2,
+      "stellen": 3,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            ".pl-1.pr-3\\.5.h-9:nth-child(5) > .leading-5.text-caption.font-semibold",
+            "#konfiguratoren-titel"
+          ]
+        },
+        {
+          "regel": "link-in-text-block",
+          "impact": "serious",
+          "hilfe": "Links must be distinguishable without relying on color",
+          "ziele": [
+            ".whitespace-nowrap.hover\\:text-accent[href=\"tel:+4964418056279\"]"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".pl-1.pr-3\\.5.h-9:nth-child(5) > .leading-5.text-caption.font-semibold"
+              ],
+              "html": "<span class=\"text-caption font-semibold leading-5 text-foreground\">Termin buchen</span>"
+            },
+            {
+              "target": [
+                "#konfiguratoren-titel"
+              ],
+              "html": "<h2 id=\"konfiguratoren-titel\" class=\"text-headline font-bold text-foreground\">Selbst zusammenstellen und anfragen</h2>"
+            }
+          ]
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "help": "Links must be distinguishable without relying on color",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/link-in-text-block?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".whitespace-nowrap.hover\\:text-accent[href=\"tel:+4964418056279\"]"
+              ],
+              "html": "<a href=\"tel:+4964418056279\" class=\"whitespace-nowrap tabular-nums text-foreground transition-colors duration-quick hover:text-accent\">06441 8056279</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H01-start",
+      "pfad": "/",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 2,
+      "stellen": 3,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            "section[aria-labelledby=\"autoschluessel-titel\"] > .shell[data-zustand=\"wait\"][data-motion=\"B-27\"] > .md\\:items-end.md\\:justify-between.md\\:gap-8 > .md\\:max-w-\\[797px\\].md\\:flex-1.min-w-0 > .max-w-measure.text-lead.mt-3",
+            ".md\\:w-\\[387px\\].md\\:shrink-0.md\\:justify-end > .hover\\:decoration-2.decoration-1[href$=\"autoschluessel\"]"
+          ]
+        },
+        {
+          "regel": "link-in-text-block",
+          "impact": "serious",
+          "hilfe": "Links must be distinguishable without relying on color",
+          "ziele": [
+            ".whitespace-nowrap.hover\\:text-accent[href=\"tel:+4964418056279\"]"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "section[aria-labelledby=\"autoschluessel-titel\"] > .shell[data-zustand=\"wait\"][data-motion=\"B-27\"] > .md\\:items-end.md\\:justify-between.md\\:gap-8 > .md\\:max-w-\\[797px\\].md\\:flex-1.min-w-0 > .max-w-measure.text-lead.mt-3"
+              ],
+              "html": "<p class=\"mt-3 max-w-measure text-lead text-foreground-muted\">Sie bekommen einen festen Termin in unserer Werkstatt in Wetzlar, auch wenn Sie von weiter her anreisen.</p>"
+            },
+            {
+              "target": [
+                ".md\\:w-\\[387px\\].md\\:shrink-0.md\\:justify-end > .hover\\:decoration-2.decoration-1[href$=\"autoschluessel\"]"
+              ],
+              "html": "<a class=\"group inline-flex min-h-[44px] items-center gap-2 text-lead leading-7 font-medium text-foreground underline decoration-1 underline-offset-[3px] hover:decoration-2\" href=\"/autoschluessel\">"
+            }
+          ]
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "help": "Links must be distinguishable without relying on color",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/link-in-text-block?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".whitespace-nowrap.hover\\:text-accent[href=\"tel:+4964418056279\"]"
+              ],
+              "html": "<a href=\"tel:+4964418056279\" class=\"whitespace-nowrap tabular-nums text-foreground transition-colors duration-quick hover:text-accent\">06441 8056279</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H02-autoschluessel",
+      "pfad": "/autoschluessel",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            "#aufbau > .shell[data-zustand=\"play\"][data-motion=\"B-27\"] > .mb-8[data-ein-art=\"titel\"][data-ein=\"play\"] > .max-w-2xl > .max-w-measure.mt-3.text-lead"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#aufbau > .shell[data-zustand=\"play\"][data-motion=\"B-27\"] > .mb-8[data-ein-art=\"titel\"][data-ein=\"play\"] > .max-w-2xl > .max-w-measure.mt-3.text-lead"
+              ],
+              "html": "<p class=\"mt-3 max-w-measure text-lead text-foreground-muted\">Ein Autoschlüssel hat zwei Teile, den Bart aus Metall und die Elektronik. Wir betrachten beide getrennt. Davon hängen Aufwand, Termin und Preis ab.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H02-autoschluessel",
+      "pfad": "/autoschluessel",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            ".w-\\[293px\\].snap-start.md\\:w-auto:nth-child(8) > article > .md\\:p-\\[22px\\].p-5.flex-1 > .mt-3"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".w-\\[293px\\].snap-start.md\\:w-auto:nth-child(8) > article > .md\\:p-\\[22px\\].p-5.flex-1 > .mt-3"
+              ],
+              "html": "<p class=\"mt-3 text-body text-foreground-muted\">Wir öffnen Ihr Fahrzeug, ohne etwas zu beschädigen. Das ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H03-modell-golf",
+      "pfad": "/autoschluessel/marken/volkswagen/golf",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            ".pt-4.sm24-reveal.border-t:nth-child(1) > .mt-1.text-small"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".pt-4.sm24-reveal.border-t:nth-child(1) > .mt-1.text-small"
+              ],
+              "html": "<p class=\"mt-1 text-small text-foreground-muted\">Schlüssel mit Bart und ohne Tasten am Griff. Türen und Zündschloss werden mechanisch bedient.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H03-modell-golf",
+      "pfad": "/autoschluessel/marken/volkswagen/golf",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            ".gap-10.lg\\:grid-cols-12.lg\\:gap-gutter > .lg\\:sticky.lg\\:top-28.lg\\:self-start > .max-w-2xl > .text-lead.mt-3.max-w-measure"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".gap-10.lg\\:grid-cols-12.lg\\:gap-gutter > .lg\\:sticky.lg\\:top-28.lg\\:self-start > .max-w-2xl > .text-lead.mt-3.max-w-measure"
+              ],
+              "html": "<p class=\"mt-3 max-w-measure text-lead text-foreground-muted\">Hier steht, was die Angaben für Ablauf, Termin und Aufwand bedeuten.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H04-autoschluessel-anfrage",
+      "pfad": "/autoschluessel/anfrage",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H04-autoschluessel-anfrage",
+      "pfad": "/autoschluessel/anfrage",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H05-code",
+      "pfad": "/schluessel-nach-code",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H05-code",
+      "pfad": "/schluessel-nach-code",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            ".-mt-px > .shell[data-motion=\"B-27\"][data-zustand=\"play\"] > .mb-8.max-w-2xl[data-ein-art=\"titel\"] > .max-w-2xl > .mt-3.text-lead.max-w-measure"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".-mt-px > .shell[data-motion=\"B-27\"][data-zustand=\"play\"] > .mb-8.max-w-2xl[data-ein-art=\"titel\"] > .max-w-2xl > .mt-3.text-lead.max-w-measure"
+              ],
+              "html": "<p class=\"mt-3 max-w-measure text-lead text-foreground-muted\">Hier geht es weiter, wenn der Code fehlt oder mehrere Türen zusammengehören.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H06-code-produkt",
+      "pfad": "/schluessel-nach-code/ms-01",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H06-code-produkt",
+      "pfad": "/schluessel-nach-code/ms-01",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H07-foto",
+      "pfad": "/schluessel-nach-vorlage",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H07-foto",
+      "pfad": "/schluessel-nach-vorlage",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H08-einschicken",
+      "pfad": "/schluessel-einschicken",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H08-einschicken",
+      "pfad": "/schluessel-einschicken",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            ".gap-10 > .lg\\:col-span-5 > .mb-8[data-ein-art=\"titel\"][data-ein=\"play\"] > .max-w-2xl > .mt-3.text-lead.max-w-measure"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".gap-10 > .lg\\:col-span-5 > .mb-8[data-ein-art=\"titel\"][data-ein=\"play\"] > .max-w-2xl > .mt-3.text-lead.max-w-measure"
+              ],
+              "html": "<p class=\"mt-3 max-w-measure text-lead text-foreground-muted\">Die Anschrift steht auch auf Ihrem Begleitschein, zusammen mit Ihrer Vorgangsnummer.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H09-sperrschliessung-konfigurator",
+      "pfad": "/gleichschliessende-zylinder/konfigurator",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H09-sperrschliessung-konfigurator",
+      "pfad": "/gleichschliessende-zylinder/konfigurator",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H10-schliessanlagen",
+      "pfad": "/schliessanlagen",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H10-schliessanlagen",
+      "pfad": "/schliessanlagen",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H11-schliessanlagen-konfigurator",
+      "pfad": "/schliessanlagen/konfigurator",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H11-schliessanlagen-konfigurator",
+      "pfad": "/schliessanlagen/konfigurator",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H12-partner-werden",
+      "pfad": "/partner-werden",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            "section[aria-labelledby=\"pruefung-titel\"] > .shell[data-zustand=\"play\"][data-motion=\"B-27\"] > .gap-10.lg\\:grid-cols-12.lg\\:gap-gutter > .lg\\:col-span-5 > .mb-8[data-ein=\"play\"][data-ein-art=\"titel\"] > .max-w-2xl > .text-lead.mt-3.max-w-measure"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "section[aria-labelledby=\"pruefung-titel\"] > .shell[data-zustand=\"play\"][data-motion=\"B-27\"] > .gap-10.lg\\:grid-cols-12.lg\\:gap-gutter > .lg\\:col-span-5 > .mb-8[data-ein=\"play\"][data-ein-art=\"titel\"] > .max-w-2xl > .text-lead.mt-3.max-w-measure"
+              ],
+              "html": "<p class=\"mt-3 max-w-measure text-lead text-foreground-muted\">Kundinnen und Kunden sollen sich auf jeden vermittelten Betrieb verlassen können.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H12-partner-werden",
+      "pfad": "/partner-werden",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H13-kasse",
+      "pfad": "/kasse",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 1,
+      "details": [
+        {
+          "regel": "target-size",
+          "impact": "serious",
+          "hilfe": "All touch targets must be 24px large, or leave sufficient space",
+          "ziele": [
+            "a[href$=\"sicherheitstechnik\"]"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/target-size?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "a[href$=\"sicherheitstechnik\"]"
+              ],
+              "html": "<a class=\"inline-flex min-h-touch items-center text-small text-foreground-muted underline-offset-[3px] transition-colors duration-quick hover:text-foreground hover:underline md:min-h-8\" href=\"/sicherheitstechnik\">Sicherheitstechnik</a>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ansicht": "H13-kasse",
+      "pfad": "/kasse",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H14-ratgeber-messen",
+      "pfad": "/ratgeber/zylinder-richtig-ausmessen",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H14-ratgeber-messen",
+      "pfad": "/ratgeber/zylinder-richtig-ausmessen",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 1,
+      "stellen": 4,
+      "details": [
+        {
+          "regel": "color-contrast",
+          "impact": "serious",
+          "hilfe": "Elements must meet minimum color contrast ratio thresholds",
+          "ziele": [
+            "li:nth-child(3) > .rounded-karte.p-2.bewegt\\:active\\:scale-\\[0\\.985\\] > figure > figcaption",
+            "li:nth-child(3) > .rounded-karte.p-2.bewegt\\:active\\:scale-\\[0\\.985\\] > .pb-5.flex-1.px-5 > h3 > .karten-link.after\\:absolute.after\\:inset-0",
+            "li:nth-child(3) > .rounded-karte.p-2.bewegt\\:active\\:scale-\\[0\\.985\\] > .pb-5.flex-1.px-5 > .leading-relaxed.mt-2"
+          ]
+        }
+      ],
+      "verstoesse": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "li:nth-child(3) > .rounded-karte.p-2.bewegt\\:active\\:scale-\\[0\\.985\\] > figure > figcaption"
+              ],
+              "html": "<figcaption class=\"mt-2 text-caption text-foreground-muted\">Symbolbild</figcaption>"
+            },
+            {
+              "target": [
+                "li:nth-child(3) > .rounded-karte.p-2.bewegt\\:active\\:scale-\\[0\\.985\\] > .pb-5.flex-1.px-5 > h3 > .karten-link.after\\:absolute.after\\:inset-0"
+              ],
+              "html": "<a class=\"karten-link text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none zeiger:group-hover:underline\" href=\"/gleichschliessende-zylinder/konfigurator\">Gleichschließende Zylinder</a>"
+            },
+            {
+              "target": [
+                "li:nth-child(3) > .rounded-karte.p-2.bewegt\\:active\\:scale-\\[0\\.985\\] > .pb-5.flex-1.px-5 > .leading-relaxed.mt-2"
+              ],
+              "html": "<p class=\"mt-2 text-small leading-relaxed text-foreground-muted\">Bauform, Maße und Zahl der Schlüssel wählen Sie im Konfigurator.</p>"
+            },
+            {
+              "target": [
+                "li:nth-child(3) > .rounded-karte.p-2.bewegt\\:active\\:scale-\\[0\\.985\\] > .pb-5.flex-1.px-5 > .mt-auto.pt-4 > .border-t.pt-4.border-border > .tabular-nums.text-title.font-bold"
+              ],
+              "html": "<p class=\"text-title font-bold tabular-nums text-foreground\">ab 29,00&nbsp;€</p>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
