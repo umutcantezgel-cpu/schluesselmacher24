@@ -267,9 +267,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-147: 8 Ratgeber mit 41 belegten Abschnitten (454–714 Wörter); Entscheidung: kein Auffüllen bis 800 (R3)",
+      "notes": "",
+      "done_at": "2026-12-12 23:55 UTC",
+      "done_ts": 1797119706.2059934
     },
     {
       "id": "M2-T04",

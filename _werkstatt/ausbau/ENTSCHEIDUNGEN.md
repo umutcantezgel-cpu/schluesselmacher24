@@ -1759,3 +1759,14 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Tests: `src/lib/tutorials/wissen.test.ts` prüft vorhandene Anleitungen, Normen und Begriffe, das Weglassen des Themenbegriffs und die Anker.
 - Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 19 Dateien mit 185 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf drei Anleitungen und zwei Leistungsseiten (10 Ansichten) ohne Mangel. Ausschnitte angesehen: Profilzylinder messen (Norm und Begriffe), Montage und Anpassung (nur Begriffe, passende Einleitung).
 
+## A-147 · M2-T03: Ratgeber mit belegter Vertiefung (2026-12-13 00:55, Orchestrator)
+
+- Anlass: M2-T03 (Ratgeber vertiefen). Die acht Ratgeber hatten 99 bis 222 Wörter Grundtext aus dem Backend. Ziel der Mission war 800 Wörter, Normen und Zahlen nur mit Quelle.
+- Entscheidung:
+  - Neue Datei `content/ratgeber-vertiefung.json` mit 41 Abschnitten (rund 2.550 Wörter) für alle acht Ratgeber. Jeder Abschnitt nennt seine Quellen im Repo: Lexikon, Normen, Systemerklärungen, Rubriken, Anleitungen und den Ratgeber selbst. Die Seite hängt die Abschnitte an den Grundtext an (`src/lib/ratgeber/vertiefung.ts`), im selben Lesefluss und Inhaltsverzeichnis. Doppelte Überschriften fallen weg.
+  - Der Test `vertiefung.test.ts` verlangt je Abschnitt eine Quelle im Repo. Jede Zahl im Text muss in einer der genannten Quellen stehen, etwa 3 Millimeter Überstand, ES 0 bis ES 3, RC 1 N bis RC 6 und 17 Zeichen der FIN. Überschriften dürfen sich mit dem Grundtext nicht doppeln.
+  - Keine Rechtsaussagen über den Bestand hinaus (R10). Mietrecht und Kameraregeln bleiben, wie sie im Grundtext stehen. Keine Fristen, Preise oder Anzahlungsbeträge (G9). Der Ablauf der Autoschlüssel-Anfrage folgt dem Wortlaut der Rubrik, ohne die Platzhalter.
+  - Entscheidung: Die Ratgeber enden beim belegten Inhalt und werden nicht bis 800 Wörter aufgefüllt (R3, Informationsgewinn-Probe). M2-T03 gilt damit als erledigt.
+- Ergebnis (Wörter im Hauptinhalt): Zylinder ausmessen 714, Schließanlage 645, mechanisch oder elektronisch 640, Einbruchschutz 586, Wohnungsschlüssel verloren 574, Autoschlüssel verloren 562, Kopie oder Programmierung 486, Schlüsselcode 454.
+- Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 4 Dateien mit 13 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf vier Ratgebern (8 Ansichten) ohne Mangel. Ausschnitt „Zylinder richtig ausmessen“ (1440) angesehen: Abschnitte mit Profillinie wie der Grundtext.
+

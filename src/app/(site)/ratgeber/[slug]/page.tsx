@@ -12,6 +12,7 @@ import { JsonLd, articleSchema } from '@/components/seo/json-ld';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { Profillinie } from '@/components/visual/profillinie';
 import { RATGEBER_BILD } from '@/lib/ratgeber-bilder';
+import { vertiefungFuer } from '@/lib/ratgeber/vertiefung';
 import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 
 /**
@@ -89,6 +90,10 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   const kauf = KAUFWEGE_JE_RATGEBER[guide.slug];
   const kaufDaten = kauf ? await ladeKaufdaten() : null;
   const related = allGuides.filter((g) => g.topic === guide.topic && g.id !== guide.id).slice(0, 3);
+  // Grundtext aus dem Backend, danach die belegte Vertiefung aus dem Repo (M2-T03); doppelte Überschriften fallen weg.
+  const abschnitte = [...guide.body, ...vertiefungFuer(guide.slug)].filter(
+    (block, index, alle) => alle.findIndex((b) => b.heading === block.heading) === index,
+  );
 
   const crumbs = [
     { href: '/ratgeber', label: 'Ratgeber' },
@@ -119,7 +124,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         </>
       )}
       <ol className="border-t border-border">
-        {guide.body.map((block, index) => (
+        {abschnitte.map((block, index) => (
           <li key={block.heading} className="border-b border-border">
             {/* `data-zu`: Der Eintrag des Abschnitts, der gerade die Leselinie kreuzt, steht in Markenblau (B-24). */}
             <a
@@ -159,7 +164,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           {/* Die Lesezeitleiste (B-24) misst Text und nächsten Schritt, nicht den Kaufblock darunter (A-118). */}
           <div className="sm24-lesen-artikel">
             <div className="prose-sm24">
-              {guide.body.map((block, index) => {
+              {abschnitte.map((block, index) => {
                 const zu = index < 6 ? index + 1 : undefined;
                 return (
                   <section key={block.heading} className="flow-root" data-abschnitt={zu}>

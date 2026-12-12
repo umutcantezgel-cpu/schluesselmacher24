@@ -1,6 +1,6 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 39 ist live (Anfrageseiten A-144, Leistungsseiten A-145); M2 läuft, A-146 (Anleitungen) liegt auf
-dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 39 ist live (Anfrageseiten A-144, Leistungsseiten A-145); M2 läuft, A-146 (Anleitungen) und A-147
+(Ratgeber) liegen auf dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,8 +14,8 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. Z6 (M2): Ratgeber (T03) und Festartikel (T02) mit belegtem Inhalt, dann Livegang 40. T05 und T06 sind erledigt.
-   T04 wartet auf Praxisangaben des Inhabers (MA-89).
+1. Z6 (M2): Festartikel (T02) mit belegtem Inhalt, dann Livegang 40 und M2-T07 (Slop-Prüfung). T03, T05 und T06
+   sind erledigt. T04 wartet auf Praxisangaben des Inhabers (MA-89).
 2. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
 4. Z7: Funktionsliste-Werkzeug (A-138).
@@ -35,6 +35,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-147 (M2-T03): alle acht Ratgeber mit belegter Vertiefung (41 Abschnitte, jede Zahl mit Quelle
+  im Repo, 454 bis 714 Wörter). Entscheidung: kein Auffüllen bis 800 Wörter (R3).
 - 2026-12-13 · Livegang 39 (b446afa8: A-144, A-145) live und geprüft. A-146 (M2-T04): Anleitungen zeigen
   Fachbegriffe aus ihrem Text. Drei liegen über 300 Wörtern. Für die übrigen fünf fehlen Praxisangaben des
   Inhabers (MA-89). Die Einleitung des Abschnitts folgt jetzt dem Inhalt.
