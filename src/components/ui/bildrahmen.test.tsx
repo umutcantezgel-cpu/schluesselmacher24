@@ -105,6 +105,8 @@ describe('Bildrahmen', () => {
   it('Freisteller aus dem Register gehen per mix-blend-multiply in der getönten Fläche auf, Szenen und Echtfotos nicht (Dokument 17, 5.4)', () => {
     const freisteller = renderToStaticMarkup(<Bildrahmen bildId="K07" ratio="4/3" sizes={SIZES} einpassen="contain" />);
     expect(freisteller).toMatch(/<img[^>]*class="[^"]*\bobject-contain mix-blend-multiply\b/);
+    // Erzwungene Farben (dunkle Kontrastthemen): normal mischen, sonst bleibt auf schwarzer Fläche nur Schwarz (A-137)
+    expect(freisteller).toMatch(/<img[^>]*class="[^"]*\bmix-blend-multiply forced-colors:mix-blend-normal\b/);
     const szene = renderToStaticMarkup(<Bildrahmen bildId="K07" ratio="4/3" sizes={SIZES} einpassen="cover" />);
     expect(szene).not.toContain('mix-blend-multiply');
     const echtfoto = renderToStaticMarkup(<Bildrahmen foto={foto} ratio="1/1" sizes={SIZES} einpassen="contain" />);

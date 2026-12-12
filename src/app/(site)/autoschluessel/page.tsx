@@ -540,8 +540,8 @@ export default async function AutoschluesselHubPage() {
       </Section>
 
       {/* Fragen */}
-      <Section tone="muted">
-        <SectionHeading title="Was vor dem Auftrag meist offen ist" />
+      <Section tone="muted" labelledBy="fragen-titel">
+        <SectionHeading id="fragen-titel" title="Was vor dem Auftrag meist offen ist" />
         <Accordion items={page?.faq?.length ? page.faq : AUTOSCHLUESSEL_FAQ} className="max-w-[797px]" />
       </Section>
 

@@ -16,7 +16,25 @@
 export function angaben(text: string): string[] {
   const normal = text.replace(/\u00a0/g, ' ');
   const funde = normal.match(/(?<![\p{L}\d])\d+(?:[.,:/]\d+)*/gu) ?? [];
-  return funde.map((f) => f.replace(/\.(?=\d{3}\b)/g, '').replace(/,00$/, ''));
+  return funde.map(zahlNormal);
+}
+
+function zahlNormal(zahl: string): string {
+  return zahl.replace(/\.(?=\d{3}\b)/g, '').replace(/,00$/, '');
+}
+
+/**
+ * Beträge mit Währung („39,90 €“, „4,95 Euro“, „EUR 12“, „50 Cent“), normalisiert wie {@link angaben}. Ein Betrag
+ * gilt nur als belegt, wenn dieselbe Karte ihn als Betrag nennt: Eine Ziffer aus einem anderen Zusammenhang
+ * („31/40 mm bedeutet 31 mm …“) deckt keinen Preis (A-141, Gegenprüfung).
+ */
+export function betraege(text: string): string[] {
+  const normal = text.replace(/\u00a0/g, ' ');
+  const zahl = String.raw`(\d+(?:[.,]\d+)*)`;
+  const dahinter = new RegExp(String.raw`(?<![\p{L}\d])${zahl}\s*(?:€|(?:euro|eur|cent)(?![\p{L}]))`, 'giu');
+  const davor = new RegExp(String.raw`(?:€|(?<![\p{L}])(?:euro|eur)(?![\p{L}]))\s*${zahl}`, 'giu');
+  const funde = [...normal.matchAll(dahinter), ...normal.matchAll(davor)].map((m) => zahlNormal(m[1]));
+  return [...new Set(funde)];
 }
 
 /** Zerlegt in Sätze; Abkürzungen wie „z. B.“ und Beträge mit Komma bleiben ganz. */
@@ -83,6 +101,7 @@ function fremdeAdresse(satz: string, belegtKlein: string): boolean {
  */
 export function pruefen(antwort: string, belege: readonly string[], optionen: PruefOptionen = {}): Pruefergebnis {
   const mengen = belege.map((b) => new Set(angaben(b)));
+  const geldMengen = belege.map((b) => new Set(betraege(b)));
   const belegtKlein = klein(belege.join('\n'));
   const wortlaut = (optionen.wortlaut ?? []).map(klein).filter(Boolean);
   const behalten: string[] = [];
@@ -91,7 +110,10 @@ export function pruefen(antwort: string, belege: readonly string[], optionen: Pr
     // Quellenverweise „[2]“ sind keine Angaben.
     const ohneVerweise = satz.replace(/\[\d+\]/g, '');
     const zahlen = angaben(ohneVerweise);
-    const ungedeckt = zahlen.length > 0 && !mengen.some((m) => zahlen.every((z) => m.has(z)));
+    const geld = betraege(ohneVerweise);
+    // Alle Zahlen in derselben Karte, und jeder Betrag dort auch als Betrag.
+    const ungedeckt =
+      zahlen.length > 0 && !mengen.some((m, i) => zahlen.every((z) => m.has(z)) && geld.every((b) => geldMengen[i].has(b)));
     const geldInWorten = zahlen.length === 0 && GELD_WORT.test(ohneVerweise);
     const zahlwort = (ohneVerweise.match(ZAHLWORT_EINHEIT) ?? []).some((m) => !belegtKlein.includes(klein(m)));
     const satzKlein = klein(satz);

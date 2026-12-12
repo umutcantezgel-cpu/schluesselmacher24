@@ -1,0 +1,713 @@
+{
+  "skript": "stil",
+  "zeit": "2026-12-12T19:18:43.335Z",
+  "argumente": {
+    "_": [],
+    "routen": "/kundenservice,/kundenservice/bestellung-und-lieferung,/kundenservice/zahlung,/kundenservice/widerruf-und-ruecksendung,/kundenservice/berechtigungsnachweis,/kundenservice/reklamation-und-maengel,/kundenservice/unterlagen-und-datenschutz,/kundenservice/formulare-und-anfragen,/kundenservice/haeufige-fragen,/informationsportal,/informationsportal/selbst-gemacht,/informationsportal/lexikon,/informationsportal/normen"
+  },
+  "seitenQuelle": "--routen",
+  "ansichten": [
+    {
+      "name": "/kundenservice",
+      "zeilen": 133,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/bestellung-und-lieferung",
+      "zeilen": 112,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/bestellung-und-lieferung"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/bestellung-und-lieferung"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/bestellung-und-lieferung"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/bestellung-und-lieferung"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/bestellung-und-lieferung"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/zahlung",
+      "zeilen": 100,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 3,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 6,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Im Autoschlüssel-Ablauf sehen Sie einen Fes…",
+          "quelle": "/kundenservice/zahlung"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/zahlung"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/zahlung"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/zahlung"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/zahlung"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/zahlung"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/widerruf-und-ruecksendung",
+      "zeilen": 100,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/widerruf-und-ruecksendung"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/widerruf-und-ruecksendung"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/widerruf-und-ruecksendung"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/widerruf-und-ruecksendung"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/widerruf-und-ruecksendung"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/berechtigungsnachweis",
+      "zeilen": 150,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 9,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 12,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…Hersteller, Typ und Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer. Hat Ihr Fahrzeug k…",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…Hersteller, Typ und Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer. Hat Ihr Fahrzeug k…",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…Hersteller, Typ und Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer. Hat Ihr Fahrzeug k…",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/berechtigungsnachweis"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/reklamation-und-maengel",
+      "zeilen": 100,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/reklamation-und-maengel"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/reklamation-und-maengel"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/reklamation-und-maengel"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/reklamation-und-maengel"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/reklamation-und-maengel"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/unterlagen-und-datenschutz",
+      "zeilen": 106,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/unterlagen-und-datenschutz"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/unterlagen-und-datenschutz"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/unterlagen-und-datenschutz"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/unterlagen-und-datenschutz"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/unterlagen-und-datenschutz"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/formulare-und-anfragen",
+      "zeilen": 186,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 3,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 6,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/formulare-und-anfragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/formulare-und-anfragen"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/formulare-und-anfragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/formulare-und-anfragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/formulare-und-anfragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/formulare-und-anfragen"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/haeufige-fragen",
+      "zeilen": 174,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 3,
+        "Bindestrich": 5,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 9,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "…reichbar. Notdienst rund um die Uhr. Werkstatt und pers…",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/haeufige-fragen"
+        }
+      ]
+    },
+    {
+      "name": "/informationsportal",
+      "zeilen": 237,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/informationsportal"
+        }
+      ]
+    },
+    {
+      "name": "/informationsportal/selbst-gemacht",
+      "zeilen": 137,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal/selbst-gemacht"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/informationsportal/selbst-gemacht"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal/selbst-gemacht"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/informationsportal/selbst-gemacht"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/informationsportal/selbst-gemacht"
+        }
+      ]
+    },
+    {
+      "name": "/informationsportal/lexikon",
+      "zeilen": 461,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal/lexikon"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/informationsportal/lexikon"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal/lexikon"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/informationsportal/lexikon"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/informationsportal/lexikon"
+        }
+      ]
+    },
+    {
+      "name": "/informationsportal/normen",
+      "zeilen": 274,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal/normen"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/informationsportal/normen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal/normen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/informationsportal/normen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/informationsportal/normen"
+        }
+      ]
+    }
+  ]
+}

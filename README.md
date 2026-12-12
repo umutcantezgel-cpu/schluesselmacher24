@@ -4,6 +4,8 @@ Website und Shop eines Fachbetriebs für Autoschlüssel, Schlüssel nach Code un
 
 Domain: `schluesselmacher24.de` (hinterlegt in `src/lib/site-url.ts`).
 
+Für Menschen und Agenten, die weiterarbeiten: Befehle, Konventionen und Stolperfallen in `AGENTS.md`, Stand und nächste Schritte in `docs/FORTSCHRITT.md` (Ziele: `docs/ziele.json`), Gestaltung in `DESIGN.md`. Die Pflichtprüfung vor jedem Commit beschreibt `.claude/skills/verify/SKILL.md`.
+
 ## Entwicklung
 
 ```bash

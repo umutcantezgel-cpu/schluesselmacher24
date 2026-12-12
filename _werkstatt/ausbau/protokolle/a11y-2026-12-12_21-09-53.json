@@ -1,0 +1,168 @@
+{
+  "skript": "a11y",
+  "zeit": "2026-12-12T20:09:53.488Z",
+  "argumente": {
+    "_": [],
+    "routen": "/autoschluessel,/ki-berater,/suche?q=qxzvbn,/gleichschliessende-zylinder,/schliessanlagen",
+    "geraet": "beide"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "zeilen": [
+    {
+      "ansicht": "H02-autoschluessel",
+      "pfad": "/autoschluessel",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H02-autoschluessel",
+      "pfad": "/autoschluessel",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "ki-berater",
+      "pfad": "/ki-berater",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "ki-berater",
+      "pfad": "/ki-berater",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "suche-q-qxzvbn",
+      "pfad": "/suche?q=qxzvbn",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "suche-q-qxzvbn",
+      "pfad": "/suche?q=qxzvbn",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "gleichschliessende-zylinder",
+      "pfad": "/gleichschliessende-zylinder",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "gleichschliessende-zylinder",
+      "pfad": "/gleichschliessende-zylinder",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H10-schliessanlagen",
+      "pfad": "/schliessanlagen",
+      "geraet": "mobil",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    },
+    {
+      "ansicht": "H10-schliessanlagen",
+      "pfad": "/schliessanlagen",
+      "geraet": "desktop",
+      "zaehl": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "regeln": 0,
+      "stellen": 0,
+      "details": [],
+      "verstoesse": []
+    }
+  ]
+}

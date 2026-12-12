@@ -84,6 +84,15 @@ describe('Ergebnisseite /suche', () => {
     expect(html).not.toMatch(/\d{3,}[\s/-]\d{3,}/);
   });
 
+  it('bietet ohne Treffer den KI-Berater mit dem Begriff als Frage an (A-141)', async () => {
+    const html = await seite('Quxelbar & Co');
+    expect(html).toContain('haben wir keine Seite gefunden');
+    // Im Fragment, nicht in der Abfrage: die Frage geht nicht an den Server (A-141, Gegenprüfung).
+    expect(html).toContain(`href="/ki-berater#frage=${encodeURIComponent('Quxelbar & Co').replace(/&/g, '&amp;')}"`);
+    expect(html).not.toContain('/ki-berater?frage=');
+    expect(html).toContain('>KI-Berater fragen<');
+  });
+
   it('zeigt Fahrzeuge: Modellseite und Reihen aus dem Katalog mit ihrem Ziel (FZ-28)', async () => {
     const golf = await seite('Golf');
     expect(golf).toContain('>Fahrzeuge<');

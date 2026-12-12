@@ -273,7 +273,7 @@
     "id": "profilzylinder-messen",
     "slug": "profilzylinder-messen",
     "title": "Wie messe ich einen Profilzylinder?",
-    "answer": "Sie messen zwei Längen ab der Mitte der Stulpschraube: Maß A nach außen und Maß B nach innen. Runden Sie auf die nächsten vollen 5 Millimeter auf. Messen Sie jede Tür einzeln.",
+    "answer": "Sie messen zwei Längen ab der Mitte der Stulpschraube: Maß A nach außen und Maß B nach innen. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Messen Sie jede Tür einzeln.",
     "topic": "gleichschliessende-zylinder",
     "steps": [
       {

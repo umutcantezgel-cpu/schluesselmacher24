@@ -1,0 +1,500 @@
+[
+  {
+    "id": "din-en-1303",
+    "kennung": "DIN EN 1303",
+    "kurz": "Schließzylinder",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Schließzylinder und Hauptschlüsselanlagen (HS-Anlagen) für Schlösser",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "zylinder-und-schloss",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für Schließzylinder und ihre Schlüssel fest. Die Ausgabe von August 2026 erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen. Sie ersetzt die Ausgabe von 2015.",
+    "fuerSie": "Die Norm ist die europäische Prüfgrundlage für Schließzylinder. Seit August 2026 gibt es eine neue Ausgabe. Fragen Sie beim Kauf, nach welcher Ausgabe ein Zylinder geprüft ist.",
+    "beiUns": [
+      {
+        "href": "/gleichschliessende-zylinder",
+        "label": "Gleichschließende Zylinder"
+      },
+      {
+        "href": "/schliessanlagen",
+        "label": "Mechanische Schließanlagen"
+      },
+      {
+        "href": "/tutorials/hs-und-ghs",
+        "label": "HS und GHS erklärt"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-en-1303/401073981",
+      "linkText": "Produktseite zu DIN EN 1303"
+    }
+  },
+  {
+    "id": "din-18252",
+    "kennung": "DIN 18252",
+    "kurz": "Profilzylinder, Maße und Klassen",
+    "titelTeile": [
+      "Profilzylinder für Türschlösser",
+      "Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung"
+    ],
+    "art": "norm",
+    "thema": "zylinder-und-schloss",
+    "gegenstand": "Die Norm legt Begriffe, Maße, Anforderungen, Prüfverfahren und Kennzeichnung für mechanische und mechatronische Profilzylinder fest. Sie ergänzt DIN EN 1303 und soll sichern, dass Profilzylinder in passend vorgerichtete Schlösser und Beschläge austauschbar sind. Rundzylinder und Ovalzylinder sind nicht erfasst.",
+    "fuerSie": "Weil die Maße genormt sind, passt ein Profilzylinder nach dieser Norm in Schlösser, die dafür vorgerichtet sind. Für den Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube. Für Panikfunktionen und Schließanlagen enthält die Norm eigene Klassen.",
+    "beiUns": [
+      {
+        "href": "/gleichschliessende-zylinder",
+        "label": "Gleichschließende Zylinder"
+      },
+      {
+        "href": "/tutorials/profilzylinder-messen",
+        "label": "Profilzylinder messen"
+      },
+      {
+        "href": "/ratgeber/zylinder-richtig-ausmessen",
+        "label": "Zylinder richtig ausmessen"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-18252/286575374",
+      "linkText": "Produktseite zu DIN 18252"
+    }
+  },
+  {
+    "id": "din-en-15684",
+    "kennung": "DIN EN 15684",
+    "kurz": "Mechatronische Schließzylinder",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Mechatronische Schließzylinder",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "zylinder-und-schloss",
+    "gegenstand": "Die Norm legt Leistungsanforderungen und Prüfverfahren für mechatronische Schließzylinder und ihre Schlüssel oder elektronischen Schlüssel fest. Ein achtstelliger Klassifizierungsschlüssel beschreibt unter anderem Berechtigungssicherheit, Systemmanagement und Angriffswiderstand.",
+    "fuerSie": "Elektronische Zylinder lassen sich über diese Klassen vergleichen, sofern der Hersteller sie angibt. Ob ein Zylinder für Feuerschutztüren oder Rauchschutztüren geeignet ist, wird nach der Norm mit zusätzlichen Prüfungen bestimmt.",
+    "beiUns": [
+      {
+        "href": "/elektronische-zutrittsloesungen",
+        "label": "Elektronische Zutrittslösungen"
+      },
+      {
+        "href": "/elektronische-zutrittsloesungen/konfigurator",
+        "label": "Zutrittslösung: Bedarf erfassen"
+      },
+      {
+        "href": "/ratgeber/mechanisch-oder-elektronisch",
+        "label": "Mechanisch oder elektronisch"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-en-15684/325987131",
+      "linkText": "Produktseite zu DIN EN 15684"
+    }
+  },
+  {
+    "id": "din-en-12209",
+    "kennung": "DIN EN 12209",
+    "kurz": "Mechanische Schlösser und Schließbleche",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Mechanisch betätigte Schlösser und Schließbleche",
+      "Merkmale und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "zylinder-und-schloss",
+    "gegenstand": "Die Norm beschreibt Merkmale und Prüfverfahren für mechanisch betätigte Schlösser und Schließbleche, zum Beispiel Einsteckschlösser und Kastenschlösser. Ein achtstelliger Klassifizierungsschlüssel fasst die Ergebnisse zusammen, unter anderem zu Dauerfunktion, Eignung für Feuerschutztüren und Rauchschutztüren, Korrosionsbeständigkeit und Schutzwirkung. Die Ausgabe von Dezember 2025 ersetzt die Ausgabe von 2016.",
+    "fuerSie": "Beim Kauf eines Einsteckschlosses zeigt der Klassifizierungsschlüssel, wofür das Schloss geprüft ist. Die vierte Stelle gibt an, ob es sich für Feuerschutztüren oder Rauchschutztüren eignet. Die Maße von Einsteckschlössern beschreibt zusätzlich DIN 18251.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-en-12209/386117616",
+      "linkText": "Produktseite zu DIN EN 12209"
+    }
+  },
+  {
+    "id": "din-18251",
+    "kennung": "DIN 18251",
+    "kurz": "Einsteckschlösser, Begriffe und Maße",
+    "titelTeile": [
+      "Schlösser",
+      "Einsteckschlösser und Mehrfachverriegelungen",
+      "Begriffe und Maße"
+    ],
+    "art": "norm",
+    "thema": "zylinder-und-schloss",
+    "gegenstand": "Die Norm legt Begriffe und Maße für Einsteckschlösser und Mehrfachverriegelungen fest. Sie bezieht sich auf Schlösser und Mehrfachverriegelungen nach den europäischen Normen DIN EN 12209, DIN EN 14846 und DIN EN 15685. Sie ersetzt mehrere ältere Normen aus den Jahren 2002 und 2006.",
+    "fuerSie": "Für den Austausch eines Einsteckschlosses ist vor allem das Dornmaß wichtig. Die Norm benennt dieses und weitere Maße einheitlich. Das erleichtert die Auswahl eines passenden Ersatzschlosses.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-18251/318269990",
+      "linkText": "Produktseite zu DIN 18251"
+    }
+  },
+  {
+    "id": "din-en-14846",
+    "kennung": "DIN EN 14846",
+    "kurz": "Elektromechanische Schlösser",
+    "titelTeile": [
+      "Baubeschläge",
+      "Schlösser",
+      "Elektromechanische Schlösser und Schließbleche",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "zylinder-und-schloss",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für elektromechanisch betätigte Schlösser und Schließbleche an Türen in Gebäuden fest. Sie betrifft Festigkeit, Schutzwirkung, Dauerfunktion und Wirkungsweise der elektrischen und elektronischen Bauteile. Rein magnetische Schlösser, Schließzylinder und Türdrücker gehören nicht dazu.",
+    "fuerSie": "Wenn ein Schloss elektrisch verriegelt oder entriegelt, etwa in einer Zutrittskontrolle, ist diese Norm die Prüfgrundlage für das Schloss. Geräte zur Identifizierung mit Karte oder Zahlencode sind nicht Teil der Norm. Mechanische Merkmale wie die Aufbohrsicherheit behandelt DIN EN 12209.",
+    "beiUns": [
+      {
+        "href": "/elektronische-zutrittsloesungen",
+        "label": "Elektronische Zutrittslösungen"
+      },
+      {
+        "href": "/elektronische-zutrittsloesungen/gewerbe-und-betriebe",
+        "label": "Zutritt für Gewerbe und Betriebe"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-en-14846/107293138",
+      "linkText": "Produktseite zu DIN EN 14846"
+    }
+  },
+  {
+    "id": "din-en-179",
+    "kennung": "DIN EN 179",
+    "kurz": "Notausgangsverschlüsse",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Notausgangsverschlüsse mit Drücker oder Stoßplatte für Türen in Rettungswegen",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "flucht-und-brandschutz",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für Notausgangsverschlüsse fest, die über einen Drücker oder eine Stoßplatte geöffnet werden. Sie gilt für Türen in Rettungswegen. Die Eigenschaften eines Verschlusses werden in einem Klassifizierungsschlüssel angegeben.",
+    "fuerSie": "Notausgangsverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall nicht mit Panik zu rechnen ist. Wo Panik möglich ist, etwa in öffentlichen Gebäuden, gibt es Paniktürverschlüsse nach DIN EN 1125.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/en/standard/din-en-179/101208948",
+      "linkText": "Produktseite zu DIN EN 179"
+    }
+  },
+  {
+    "id": "din-en-1125",
+    "kennung": "DIN EN 1125",
+    "kurz": "Paniktürverschlüsse",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Paniktürverschlüsse mit horizontaler Betätigungsstange für Türen in Rettungswegen",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "flucht-und-brandschutz",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für Paniktürverschlüsse fest, die über eine waagerechte Betätigungsstange geöffnet werden. Sie gilt für Türen in Rettungswegen. Ein Klassifizierungsschlüssel beschreibt unter anderem die Art der Stange und wie weit sie übersteht.",
+    "fuerSie": "Paniktürverschlüsse nach dieser Norm sind für Türen gedacht, an denen im Notfall mit Panik zu rechnen ist, etwa in öffentlichen Gebäuden. Wo das nicht zu erwarten ist, kommen auch Notausgangsverschlüsse nach DIN EN 179 in Frage.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/en/standard/din-en-1125/101208943",
+      "linkText": "Produktseite zu DIN EN 1125"
+    }
+  },
+  {
+    "id": "din-en-13637",
+    "kennung": "DIN EN 13637",
+    "kurz": "Elektrisch gesteuerte Fluchttüranlagen",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Elektrisch gesteuerte Fluchttüranlagen für Türen in Fluchtwegen",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "flucht-und-brandschutz",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch gesteuerte Fluchttüranlagen an Türen in Fluchtwegen fest. Eine solche Anlage besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer elektrischen Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen.",
+    "fuerSie": "Mit einer solchen Anlage bleibt eine Fluchttür im Alltag elektrisch verriegelt, und das Auslöseelement gibt sie im Notfall frei. Für rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      },
+      {
+        "href": "/elektronische-zutrittsloesungen",
+        "label": "Elektronische Zutrittslösungen"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/en/standard/din-en-13637/240016275",
+      "linkText": "Produktseite zu DIN EN 13637"
+    }
+  },
+  {
+    "id": "din-en-1154",
+    "kennung": "DIN EN 1154",
+    "kurz": "Türschließer",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Türschließmittel mit kontrolliertem Schließablauf",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "flucht-und-brandschutz",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für Türschließer fest, die eine geöffnete Tür selbsttätig und in einem kontrollierten Ablauf schließen. Ein Beiblatt behandelt Anschlagmaße und Einbau.",
+    "fuerSie": "Türschließer werden nach dieser Norm in Größen eingeteilt, die zur Breite und zum Gewicht des Türflügels passen. Bei einem Austausch richtet sich die passende Größe deshalb nach der Tür.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/en/standard/din-en-1154/60811752",
+      "linkText": "Produktseite zu DIN EN 1154"
+    }
+  },
+  {
+    "id": "din-en-1155",
+    "kennung": "DIN EN 1155",
+    "kurz": "Feststellvorrichtungen",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Elektrisch betriebene Feststellvorrichtungen für Drehflügeltüren",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "flucht-und-brandschutz",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. Eine Feststellvorrichtung hält die Tür in geöffneter Stellung, bis die Feststellung aufgehoben wird.",
+    "fuerSie": "An Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Die Anlage hebt die Feststellung zum Beispiel bei Brandalarm, Störung oder Auslösung von Hand auf, damit die Tür schließt. Für die Anlage als Ganzes gibt es eigene Anforderungen.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-en-1155/60811039",
+      "linkText": "Produktseite zu DIN EN 1155"
+    }
+  },
+  {
+    "id": "din-18273",
+    "kennung": "DIN 18273",
+    "kurz": "Drückergarnituren für Feuerschutztüren",
+    "titelTeile": [
+      "Baubeschläge",
+      "Türdrückergarnituren für Feuerschutztüren und Rauchschutztüren",
+      "Begriffe, Maße, Anforderungen, Prüfung und Kennzeichnung"
+    ],
+    "art": "norm",
+    "thema": "flucht-und-brandschutz",
+    "gegenstand": "Die Norm legt Begriffe, Maße, Anforderungen, Prüfung und Kennzeichnung von Türdrückergarnituren für Feuerschutztüren und Rauchschutztüren fest. Sie gilt nur zusammen mit DIN EN 1906. Griffstangen und Stoßstangen sind nicht erfasst.",
+    "fuerSie": "Garnituren nach dieser Norm sind für den Einsatz an Feuerschutztüren und Rauchschutztüren geprüft und gekennzeichnet. Wenn Sie an einer solchen Tür den Drücker tauschen, achten Sie auf diese Kennzeichnung.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/en/standard/din-18273/232756527",
+      "linkText": "Produktseite zu DIN 18273"
+    }
+  },
+  {
+    "id": "din-en-1906",
+    "kennung": "DIN EN 1906",
+    "kurz": "Türdrücker und Türknäufe",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Türdrücker und Türknäufe",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "beschlag-und-einbruchschutz",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für Türdrücker und Türknäufe fest, mit denen eine Falle oder ein Schloss betätigt wird. Geprüft werden unter anderem Betätigungsmomente, Dauerfunktion, statische Festigkeit und Korrosionsbeständigkeit.",
+    "fuerSie": "Die Klassen nach dieser Norm zeigen unter anderem, für wie viele Betätigungen ein Drücker geprüft ist. Für Garnituren an Feuerschutztüren und Rauchschutztüren gibt es ergänzend DIN 18273.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-en-1906/166930937",
+      "linkText": "Produktseite zu DIN EN 1906"
+    }
+  },
+  {
+    "id": "din-18257",
+    "kennung": "DIN 18257",
+    "kurz": "Schutzbeschläge",
+    "titelTeile": [
+      "Baubeschläge",
+      "Schutzbeschläge",
+      "Begriffe, Maße, Anforderungen, Kennzeichnung"
+    ],
+    "art": "norm",
+    "thema": "beschlag-und-einbruchschutz",
+    "gegenstand": "Die Norm legt Begriffe, Maße, Anforderungen, Prüfungen und Kennzeichnung von Schutzbeschlägen fest. Ein Schutzbeschlag schützt Zylinder und Schloss von außen gegen Angriffe. Die Norm teilt Schutzbeschläge in vier Klassen der Einbruchhemmung ein, ES 0 bis ES 3.",
+    "fuerSie": "An der Klasse erkennen Sie, für welche Stufe der Einbruchhemmung ein Schutzbeschlag geprüft ist. Eine RC-Klasse nach DIN EN 1627 gilt dagegen für das ganze Bauteil; ein Schutzbeschlag allein ergibt keine RC-Klasse. An Feuerschutztüren und Rauchschutztüren kommen weitere Anforderungen hinzu.",
+    "beiUns": [
+      {
+        "href": "/sicherheitstechnik",
+        "label": "Sicherheitstechnik"
+      },
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      },
+      {
+        "href": "/ratgeber/einbruchschutz-wo-anfangen",
+        "label": "Ratgeber Einbruchschutz"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-18257/348923000",
+      "linkText": "Produktseite zu DIN 18257"
+    }
+  },
+  {
+    "id": "din-en-1627",
+    "kennung": "DIN EN 1627",
+    "kurz": "Einbruchhemmung von Bauteilen",
+    "titelTeile": [
+      "Türen, Fenster, Vorhangfassaden, Gitterelemente und Abschlüsse",
+      "Einbruchhemmung",
+      "Anforderungen und Klassifizierung"
+    ],
+    "art": "norm",
+    "thema": "beschlag-und-einbruchschutz",
+    "gegenstand": "Die Norm legt Anforderungen und eine Klassifizierung für die Einbruchhemmung von Türen, Fenstern, Vorhangfassaden, Gitterelementen und Abschlüssen fest. Sie unterscheidet die Widerstandsklassen RC 1 N, RC 2 N und RC 2 bis RC 6. Je nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft.",
+    "fuerSie": "Eine Widerstandsklasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+    "beiUns": [
+      {
+        "href": "/sicherheitstechnik",
+        "label": "Sicherheitstechnik"
+      },
+      {
+        "href": "/sicherheitstechnik/sicherheitscheck",
+        "label": "Sicherheitscheck für Ihr Objekt"
+      },
+      {
+        "href": "/ratgeber/einbruchschutz-wo-anfangen",
+        "label": "Ratgeber Einbruchschutz"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/de/norm/din-en-1627/332355073",
+      "linkText": "Produktseite zu DIN EN 1627"
+    }
+  },
+  {
+    "id": "din-en-16867",
+    "kennung": "DIN EN 16867",
+    "kurz": "Mechatronische Türbeschläge",
+    "titelTeile": [
+      "Schlösser und Baubeschläge",
+      "Mechatronische Türbeschläge",
+      "Anforderungen und Prüfverfahren"
+    ],
+    "art": "norm",
+    "thema": "beschlag-und-einbruchschutz",
+    "gegenstand": "Die Norm legt Anforderungen und Prüfverfahren für mechatronische Türbeschläge fest. Solche Beschläge steuern das Verriegeln oder Freigeben über eine elektronische Berechtigung, etwa eine Karte, einen Code oder ein biometrisches Merkmal. Mechatronische Zylinder nach DIN EN 15684 fallen nicht darunter.",
+    "fuerSie": "Ein mechatronischer Beschlag lässt sich nach der Norm mit Schlössern nach EN 12209, EN 14846 oder EN 15685 kombinieren oder als Teil eines Notausgangsverschlusses einsetzen. Die Eignung für Feuerschutztüren und Rauchschutztüren setzt zusätzliche Prüfungen voraus.",
+    "beiUns": [
+      {
+        "href": "/elektronische-zutrittsloesungen",
+        "label": "Elektronische Zutrittslösungen"
+      },
+      {
+        "href": "/elektronische-zutrittsloesungen/konfigurator",
+        "label": "Zutrittslösung: Bedarf erfassen"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "DIN Media",
+      "href": "https://www.dinmedia.de/en/standard/din-en-16867/380115252",
+      "linkText": "Produktseite zu DIN EN 16867"
+    }
+  },
+  {
+    "id": "asr-a1-7",
+    "kennung": "ASR A1.7",
+    "kurz": "Türen und Tore in Arbeitsstätten",
+    "titelTeile": [
+      "Türen und Tore"
+    ],
+    "art": "regel",
+    "thema": "arbeitsstaetten",
+    "gegenstand": "Die Technische Regel konkretisiert die Anforderungen der Arbeitsstättenverordnung an Türen und Tore. Sie gilt für von Hand betätigte und kraftbetätigte Türen und Tore in Gebäuden und auf dem Betriebsgelände, zu denen Beschäftigte bei der Arbeit Zugang haben. Anforderungen an Türen in Fluchtwegen stehen seit 2022 in der ASR A2.3.",
+    "fuerSie": "Wenn Sie als Arbeitgeber kraftbetätigte Türen oder Tore betreiben, sieht die Regel Prüfungen vor: vor der ersten Inbetriebnahme, nach wesentlichen Änderungen und wiederkehrend. Die wiederkehrende Prüfung sollte mindestens einmal jährlich durch Sachkundige erfolgen, die Ergebnisse werden aufgezeichnet.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+      "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/ASR-A1-7",
+      "linkText": "ASR A1.7 Türen und Tore"
+    }
+  },
+  {
+    "id": "asr-a2-3",
+    "kennung": "ASR A2.3",
+    "kurz": "Fluchtwege und Notausgänge",
+    "titelTeile": [
+      "Fluchtwege und Notausgänge"
+    ],
+    "art": "regel",
+    "thema": "arbeitsstaetten",
+    "gegenstand": "Die Technische Regel konkretisiert die Arbeitsstättenverordnung für Fluchtwege und Notausgänge. Seit der Neufassung von 2022 enthält sie auch die Anforderungen an Türen im Verlauf von Fluchtwegen. Sie behandelt außerdem Sicherheitsbeleuchtung und optische Sicherheitsleitsysteme.",
+    "fuerSie": "Wenn Sie in einer Arbeitsstätte an einer Tür im Fluchtweg etwas ändern möchten, etwa am Schloss oder am Verschluss, beschreibt diese Regel die Anforderungen aus Sicht des Arbeitsschutzes. Sie richtet sich an Arbeitgeber.",
+    "beiUns": [
+      {
+        "href": "/tuer-und-schliesstechnik",
+        "label": "Tür- und Schließtechnik"
+      }
+    ],
+    "quelle": {
+      "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+      "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/ASR-A2-3",
+      "linkText": "ASR A2.3 Fluchtwege und Notausgänge"
+    }
+  }
+]

@@ -31,7 +31,10 @@ describe('KategorieKachel', () => {
   it('hat die Mindestgröße 165 × 200 px und Hover-Fläche secondary', () => {
     const html = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/x" />);
     expect(html).toContain('min-h-[200px]');
-    expect(html).toContain('min-w-[165px]');
+    // 165 px Mindestbreite, aber nie breiter als die Rasterspalte: bei 320 px Fensterbreite kein seitlicher
+    // Überlauf (WCAG 1.4.10, A-137). Eine feste Mindestbreite ohne Deckel darf nicht zurückkommen.
+    expect(html).toContain('min-w-[min(165px,100%)]');
+    expect(html).not.toContain(' min-w-[165px]');
     expect(html).toContain('zeiger:hover:bg-secondary');
     expect(html).toContain('zeiger:group-hover:underline');
     expect(html).toContain('has-[:focus-visible]:ring-2');
@@ -57,6 +60,12 @@ describe('KategorieKachel', () => {
     expect(html).toContain('text-foreground-muted');
     expect(html).toContain('text-caption');
     expect(html).not.toMatch(/\d+ (Artikel|Produkte)/);
+  });
+
+  it('lässt die Mindestbreite per className ersetzen, wie der Shop es mit min-w-0 tut (A-137)', () => {
+    const html = renderToStaticMarkup(<KategorieKachel titel="Zylinder" href="/x" className="min-w-0" />);
+    expect(html).toContain('min-w-0');
+    expect(html).not.toContain('min-w-[min(165px,100%)]');
   });
 
   it('funktioniert ohne Bild und ohne Hinweis', () => {

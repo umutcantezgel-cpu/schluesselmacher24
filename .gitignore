@@ -69,6 +69,10 @@ _werkstatt/ausbau/protokolle/**/*.png
 /SM24-Bilder/
 Gemini_Generated_Image_*
 /_werkstatt/ausbau/bilder/eingang/
+.mission/.lokal/
+# Protokoll und Werkzeug von Mission Control (vom Nutzer hochgeladen) bleiben lokal; Kopie in _werkstatt/ausbau/daten/mission
+.mission/MISSION-CONTROL.md
+.mission/mc.py
 
 # Auftrag „Lokal“ (G13): interne Listen und Rohdaten der Großstadt-Hubs nie ins Repository
 /_werkstatt/lokal/daten/

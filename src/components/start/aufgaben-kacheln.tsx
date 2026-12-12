@@ -44,7 +44,7 @@ export function AufgabenKacheln({ kacheln, ueberlappend = true, className }: Auf
                   radius="keiner"
                   className="w-[88px] shrink-0 lg:w-[112px]"
                 />
-                <h2 className="mt-4 text-lead leading-6 font-bold text-foreground lg:text-title lg:leading-[26px]">
+                <h2 className="mt-4 text-lead leading-6 font-bold text-foreground hyphens-auto lg:text-title lg:leading-[26px]">
                   <Link href={kachel.href} className="after:absolute after:inset-0 focus-visible:outline-none">
                     {kachel.titel}
                   </Link>

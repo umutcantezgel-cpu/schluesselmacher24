@@ -1,0 +1,404 @@
+{
+  "skript": "funktionsliste",
+  "zeit": "2026-12-12T17:12:42.702Z",
+  "argumente": {
+    "_": []
+  },
+  "server": "http://localhost:3000",
+  "records": {
+    "vorher": false,
+    "nachher": false
+  },
+  "serverlog": {
+    "neuZeichen": 0,
+    "treffer": 0
+  },
+  "ergebnisse": [
+    {
+      "id": "F-01",
+      "funktion": "Warenkorb: Code-Schlüssel hinzufügen, Menge ändern, entfernen, Versandart, Summe",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fehler: locator.fill: Timeout 10000ms exceeded.",
+      "messwert": null,
+      "dauer_ms": 11172,
+      "attrappen": []
+    },
+    {
+      "id": "F-02",
+      "funktion": "Kasse: Pflichtfelder, zwei Bestätigungen, Absenden",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fehler: locator.fill: Timeout 10000ms exceeded.",
+      "messwert": null,
+      "dauer_ms": 11239,
+      "attrappen": []
+    },
+    {
+      "id": "F-03",
+      "funktion": "Bestellseite nur mit gültigem Zugangsschlüssel",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "HTTP 404",
+      "messwert": null,
+      "dauer_ms": 1320,
+      "attrappen": []
+    },
+    {
+      "id": "F-04",
+      "funktion": "Autoschlüssel-Assistent: Schritte, Fotos, Preis, Termin, Absenden",
+      "geraet": "mobil",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "weder „Weiter“ noch Absende-Knopf in „Kostenlos und unverbindlich anfragen“; Schritte: Welches Fahrzeug haben Sie?: weiter → Welches Modell fahren Sie?: weiter → Baujahr oder Erstzulassung: weiter → Weitere Fahrzeugdaten (freiwillig): weiter → Welche Schlüsselart haben Sie?: weiter → Wie viele funktionierende Schlüssel haben Sie noch?: weiter → Was sollen wir für Sie tun?: weiter → Fotos Ihres Schlüssels: weiter → Zulassungsbescheinigung Teil I: weiter → Wie erreichen wir Sie?: weiter → Kostenlos und unverbindlich anfragen: ohne-weiter-und-absenden",
+      "messwert": null,
+      "dauer_ms": 2842,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/autoschluessel/anfrage",
+          "laenge": 2
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        }
+      ]
+    },
+    {
+      "id": "F-05",
+      "funktion": "Zylinder-Konfigurator in den Warenkorb",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "Warenkorb gespeichert mit 1 Eintrag/Einträgen, Seite nicht leer; Schritte: Hersteller wählen: weiter → Zylinder zusammenstellen: weiter → Gemeinsame Schlüssel: weiter → Schutz und Optionen: weiter → Spätere Erweiterung: weiter → Prüfen und in den Warenkorb legen: letzter",
+      "messwert": "Attrappen: 0",
+      "dauer_ms": 9325,
+      "attrappen": []
+    },
+    {
+      "id": "F-06",
+      "funktion": "Schließanlagen-Konfigurator bis Zusammenfassung und Absenden",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "Projekt-Absenden als Attrappe abgefangen; 11 Schritte",
+      "messwert": null,
+      "dauer_ms": 10085,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/schliessanlagen/konfigurator",
+          "laenge": 2
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/schliessanlagen/konfigurator",
+          "laenge": 2
+        },
+        {
+          "art": "action-schreibend",
+          "methode": "POST",
+          "url": "/schliessanlagen/konfigurator",
+          "laenge": 5700
+        }
+      ]
+    },
+    {
+      "id": "F-07",
+      "funktion": "Weitere Abläufe: vorlage, Sicherheitscheck, Zutritt, Service-Anfrage",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Zeitlimit 60 s überschritten (zuletzt im Schritt „Wer soll welche Tür öffnen können?“)",
+      "messwert": null,
+      "dauer_ms": 60153,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/schluessel-nach-vorlage/anfrage",
+          "laenge": 2
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/schluessel-nach-vorlage/anfrage",
+          "laenge": 2
+        },
+        {
+          "art": "action-schreibend",
+          "methode": "POST",
+          "url": "/schluessel-nach-vorlage/anfrage",
+          "laenge": 2770
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/sicherheitstechnik/sicherheitscheck",
+          "laenge": 2
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/sicherheitstechnik/sicherheitscheck",
+          "laenge": 2
+        },
+        {
+          "art": "action-schreibend",
+          "methode": "POST",
+          "url": "/sicherheitstechnik/sicherheitscheck",
+          "laenge": 2980
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/elektronische-zutrittsloesungen/konfigurator",
+          "laenge": 2
+        }
+      ]
+    },
+    {
+      "id": "F-08",
+      "funktion": "Terminstatus abfragen",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "Rückmeldung erscheint: „Nichts gefundenZu dieser Kombination aus Vorgangsnummer und E-Mail-Adresse wurde nichts gefunden. Bitte prüfen Sie Ihre Eingabe. Wenn Sie die Nummer nicht mehr haben, helfen wir Ihnen über die Kontakt“",
+      "messwert": null,
+      "dauer_ms": 1985,
+      "attrappen": []
+    },
+    {
+      "id": "F-09",
+      "funktion": "Cookie-Einstellungen speichern und löschen",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "nach Speichern gesetzt: ja ({\"notwendig\":true,\"statistik\":false,\"komfort\":false,\"updatedAt\":\"2026-12-12T17:1); nach Löschen entfernt: ja; aktiver Schalter umgelegt: nein (Komfort und Statistik deaktiviert)",
+      "messwert": null,
+      "dauer_ms": 1327,
+      "attrappen": []
+    },
+    {
+      "id": "F-10",
+      "funktion": "Zwischenspeicherung in Abläufen („Weitermachen“)",
+      "geraet": "mobil",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "Zwischenstand im Browser: ja; nach Neuladen „Weitermachen“: ja (Schritt 1: Foto der Vorderseite: weiter)",
+      "messwert": null,
+      "dauer_ms": 2505,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/schluessel-nach-vorlage/anfrage",
+          "laenge": 2
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/schluessel-nach-vorlage/anfrage",
+          "laenge": 2
+        }
+      ]
+    },
+    {
+      "id": "F-11",
+      "funktion": "Navigation: Megamenü, mobiler Drawer, Sprunglink, mobile Aktionsleiste",
+      "geraet": "mobil",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fehler: locator.focus: Timeout 10000ms exceeded.",
+      "messwert": null,
+      "dauer_ms": 14174,
+      "attrappen": []
+    },
+    {
+      "id": "F-12",
+      "funktion": "robots.txt, sitemap.xml, llms.txt, JSON-LD",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "sitemap.xml 200, 171 <loc>; robots.txt 200, 5 Disallow; llms.txt 200; JSON-LD Start 2, MS-01 1",
+      "messwert": null,
+      "dauer_ms": 2784,
+      "attrappen": []
+    },
+    {
+      "id": "F-13",
+      "funktion": "Rechner Türabsicherung und Serviceeinsatz",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "/tuer-und-schliesstechnik: 2 Auswahl(en), Ergebnisbereich ändert sich · /service-und-termin: 2 Auswahl(en), Ergebnisbereich ändert sich",
+      "messwert": null,
+      "dauer_ms": 6022,
+      "attrappen": []
+    },
+    {
+      "id": "F-14",
+      "funktion": "Shop-Filter und Liste der Codelinien",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fehler: locator.fill: Error: strict mode violation: getByLabel(/^Suche/) resolved to 2 elements:",
+      "messwert": null,
+      "dauer_ms": 1354,
+      "attrappen": []
+    },
+    {
+      "id": "F-15",
+      "funktion": "Partner werden: fünf Schritte bis zur Bewerbung",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fünf Schritte bis „Angaben prüfen und absenden“: nein (5 Schritte: Ihr Betrieb · Region und Einsatzgebiet · Leistungen · Werkstatt und Geräte · Erfahrung); Datenschutz bestätigt: nein; Bestätigung oder abgefangene schreibende Anfrage mit Prüf-E-Mail: nein („Weiter“ gesperrt im Schritt „Erfahrung“ [Felder: text(website)=Prüfeingabe, text=leer, textarea=Prüfeingabe für den Funktionstest. Die Angabe ist vollständig und nachvollziehbar., textarea=Prüfeingabe für den Funktionstest. Die Angabe ist vollständig und nachvollziehbar., textarea=Prüfeingabe für den Funktionstest. Die Angabe ist vollständig und nachvollziehbar.]); Abgesendete Angaben: Firma, PLZ und Prüf-E-Mail: nein (Server-Aktionen mit Körper: 1)",
+      "messwert": null,
+      "dauer_ms": 31628,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/partner-werden",
+          "laenge": 2
+        }
+      ]
+    },
+    {
+      "id": "F-16",
+      "funktion": "Widerruf erklären: Name, Prüf-E-Mail, Absenden",
+      "geraet": "desktop",
+      "ergebnis": "BESTANDEN",
+      "begruendung": "Formular mit Feld „Name“ und „E-Mail-Adresse“: ja; Name und Prüf-E-Mail eingetragen: ja; Knopf „Widerruf jetzt erklären“ bedienbar: ja; Bestätigung oder abgefangene schreibende Anfrage mit Prüf-E-Mail: ja (Attrappe action-schreibend); Abgesendete Angaben: Name und Prüf-E-Mail: ja (Server-Aktionen mit Körper: 3)",
+      "messwert": null,
+      "dauer_ms": 1246,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/rechtliches/widerruf/erklaeren",
+          "laenge": 2
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/rechtliches/widerruf/erklaeren",
+          "laenge": 2
+        },
+        {
+          "art": "action-schreibend",
+          "methode": "POST",
+          "url": "/rechtliches/widerruf/erklaeren",
+          "laenge": 1287
+        }
+      ]
+    },
+    {
+      "id": "F-17",
+      "funktion": "Codesuche, Serie und Kategorie-Seite",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fehler: locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]",
+      "messwert": null,
+      "dauer_ms": 1044,
+      "attrappen": []
+    },
+    {
+      "id": "F-18",
+      "funktion": "Fahrzeugwahl: Marke, Modell und Termin mit Vorauswahl",
+      "geraet": "mobil",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fehler: locator.click: Timeout 10000ms exceeded.",
+      "messwert": null,
+      "dauer_ms": 21653,
+      "attrappen": []
+    },
+    {
+      "id": "F-19",
+      "funktion": "Kontakt mit tel- und mailto-Link, Vor-Ort-Verweis, Einsenden",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Telefon als tel:-Link: ja (tel:+4964418056279); E-Mail als mailto:-Link: ja (mailto:info@schluesselmacher24.de); Vor-Ort-Seite verweist in eine Anfrage: ja (3 Verweise); Einsenden zeigt den Weg zur Foto-Anfrage: nein (kein Link)",
+      "messwert": null,
+      "dauer_ms": 12791,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/service-und-termin/kontakt",
+          "laenge": 2
+        },
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/service-und-termin/vor-ort",
+          "laenge": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
+
+STATUS · M1 (L1) · Aufgaben 5/13 · Abnahme 0/12 · als Nächstes M1-T06
+
+Stand 2026-12-12 19:53 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+
+## Meilensteine
+
+| Meilenstein | Stufe | Titel | Aufgaben | Tor |
+| --- | --- | --- | --- | --- |
+| M1 | L1 | Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 | 5/6 | offen |
+| M2 | L1 | Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern | 0/7 | offen |
+| M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 0/0 | offen |
+| M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 0/0 | offen |
+| M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 0/0 | offen |
+| M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 0/0 | offen |
+| M7 | L2 | Städteseiten der Sitzung Lokal zusammenführen | 0/0 | offen |
+
+## Als Nächstes
+
+- M1-T06 · opus · S · Akten und Livegang 37
+
+## Abnahme
+
+- [ ] Z-01 · L1 · Im Hub der Startseite heißt die Kachel „Elektronische Zutrittslösungen“ und führt nach /elektronische-zutrittsloesungen · Methode: Unit-Test aufgaben.test.ts, Browser bei 390 und 1440 px auf Produktion · Schwelle: Text und Ziel exakt, 0 Treffer für „Zutritt mit Chip“ im ausgelieferten HTML · Beleg: –
+- [ ] Z-02 · L1 · Informationsportal /informationsportal mit mindestens 6 Unterseiten (Ratgeber, Anleitungen, Selbst gemacht, Lexikon, Normen und Sicherheitsklassen, Dokumente), erreichbar aus Menü, Fußzeile und Suche · Methode: Sitemap-Abgleich, Browser-Rundgang, Onpage-Lauf · Schwelle: alle Unterseiten mit Status 200, indexierbar, in der Sitemap, 0 rote Onpage-Befunde · Beleg: –
+- [ ] Z-03 · L1 · Kundenservice /kundenservice mit mindestens 8 Unterseiten. Jede Aussage zu Lieferung, Zahlung, Widerruf, Gewährleistung und Erreichbarkeit stammt aus den geprüften Rechtstexten, Einstellungen oder FA-Wortlaut · Methode: Abgleich jeder Aussage mit ihrer Quelle (Tabelle in RECHERCHE.md), Opus-Jury · Schwelle: 0 Aussagen ohne Quelle, 0 neue Rechtsaussagen · Beleg: –
+- [ ] Z-04 · L1 · Kein Thin Content: Jede indexierbare Seite trägt Substanz für ihre Suchabsicht · Methode: Onpage-Lauf (Wörter im Hauptinhalt) über alle Sitemap-Seiten, Informationsgewinn-Probe, slopscan · Schwelle: 0 indexierbare Seiten unter 300 Wörtern (Ausnahmen nur Formular-, Konto- und Kassenschritte, die auf noindex stehen oder rein funktional sind, einzeln begründet), Median aller indexierbaren Seiten mindestens 800 Wörter, 0 slopscan-Befunde · Beleg: –
+- [ ] Z-05 · L1 · Schlüssel nach Code zeigt oben die Hersteller als Kacheln und darunter die Schlüssel als Kacheln mit Bild, Name, Hersteller und „Preis auf Anfrage“ oder echtem Preis. Sortieren und Filtern funktionieren ohne JavaScript-Fehler; ohne öffentliche Codelinien (A-046) erscheint ein ehrlicher Anfrageweg je Hersteller · Methode: Unit-Tests, Browser-Rundgang mit Sortier- und Filterwechsel bei 390 und 1440 px, axe · Schwelle: alle Hersteller der Herstellerliste sichtbar, Sortierung belegt, 0 Konsolenfehler, 0 axe-Befunde · Beleg: –
+- [ ] Z-06 · L2 · Recherche zu Einrichtungen und Großkunden liegt vor: Zielgruppen nach Umsatzpotenzial gereiht, mit Quelle und Datum. Daraus mindestens 8 Branchenseiten unter /branchen mit Pflichten, Normen, typischen Türen, Projektablauf und Anfrageweg · Methode: RECHERCHE.md mit Quellen, Browser-Rundgang, Informationsgewinn-Probe, Opus-Jury gegen R4 und R12 · Schwelle: jede Branchenseite besteht die Probe, 0 erfundene Referenzen oder Kunden · Beleg: –
+- [ ] Z-07 · L2 · Sortiment: alle Artikelarten eines Fachhändlers sind in eigenen Worten mit „Preis auf Anfrage“ in den passenden Rubriken angelegt. Der Import der eBay-Angebote ist mit einer Testdatei bewiesen und läuft, sobald der Export vorliegt · Methode: Zählung je Rubrik, Unit-Test des Imports, Browser-Rundgang durch alle Rubriken · Schwelle: jede sichtbare Rubrik mit Inhalt, 0 Offer-Strukturdaten ohne Preis, Importtest grün · Beleg: –
+- [ ] Z-08 · L2 · Panikschloss- und Schließanlagenseiten (BKS) haben passende, geprüfte Bilder ohne fremde Marken- oder Herstellerzeichen im generierten Bild · Methode: Bildregister, Sichtprüfung je Bild, Browser-Rundgang · Schwelle: jede dieser Seiten mit mindestens einem passenden Bild, 0 kaputte Bilder · Beleg: –
+- [ ] Z-09 · L1 · Prüfkette und Livegang: tsc, ESLint, Unit, Build, Browser bei 390 und 1440 px, axe, Reflow bei 320 px, Lighthouse mobil. Danach Fast-Forward von main und Produktionsprüfung nach dem Livegang-Ablauf · Methode: Prüfkette, Livegang-Werkzeuge · Schwelle: alles grün, 0 axe-Befunde, LCP lokal ≤ 2,5 s, Produktion mit Status 200 auf allen Sitemap-Seiten · Beleg: –
+- [ ] Z-10 · L3 · Mindestens 12 druckbare Selbermach-Dokumente als PDF, je mit HTML-Seite, verlinkt aus Portal und passenden Fachseiten · Methode: Download je PDF, Prüfung auf Text und Barrierefreiheit (Tags, Sprache, Titel) · Schwelle: 12 PDFs mit Status 200, Titel und Sprache gesetzt · Beleg: –
+- [ ] Z-11 · L3 · Lexikon mit mindestens 120 Begriffen und Normenübersicht. Jeder Begriff ist intern mit seiner Fachseite verknüpft · Methode: Zählung, Linkprüfung · Schwelle: 120 Begriffe, 0 tote Links · Beleg: –
+- [ ] Z-12 · L2 · Städteseiten der Sitzung „Lokal“ sind zusammengeführt, geprüft und live, sobald die Sitzung eine Welle als bereit meldet · Methode: Merge, Prüfkette, Livegang · Schwelle: Prüfkette grün nach jedem Merge · Beleg: –
+
+## Verlauf
+
+Neueste zuerst; erzeugt aus AUFGABEN.json.
+
+- 2026-12-12 19:53 UTC · M1-T05 · Prüfkette und Browser für M1, A-136 und A-137 · Beleg: Lauf a141: tsc 0, ESLint 0, Unit 449/7552 grün, Build 238/238, Browser 26 Ansichten M1 und Berater 42 Punkte ohne Mangel, axe 0, Reflow 184 Seiten 0, Lighthouse gemessen (Budget verfehlt, Z-15)
+- 2026-12-12 19:16 UTC · M1-T04 · Navigation, Fußzeile, Sitemap, Suche, llms.txt · Beleg: Kundenservice im Menü Mehr, Portal und Kundenservice im Fuß, Sitemap, Seitensuche (Quelle zusatz), llms.txt, vergebene Adressen (seiten-adresse-pruefung); 23 Testdateien 212/212 grün (A-139)
+- 2026-12-12 19:10 UTC · M1-T03 · Informationsportal: Hub, Lexikon v1, Normen v1, Selbst gemacht · Beleg: Informationsportal mit Hub, Lexikon (57 Begriffe, Jury wf_c8bd51d9-915), Normen und Regeln (18, Jury), Selbst gemacht; portal.test 14/14
+- 2026-12-12 18:58 UTC · M1-T02 · Kundenservice: Daten, Hub und 8 Unterseiten aus belegten Quellen · Beleg: e275ce2e: 28 Befunde, Jury 7 bestätigt, 7 teilweise, 4 übersehen, alle umgesetzt; tsc, ESLint, 17 Tests grün
+- 2026-12-12 17:50 UTC · M1-T01 · Hub-Kachel „Elektronische Zutrittslösungen“ · Beleg: aufgaben.ts: ID und Titel „Elektronische Zutrittslösungen“, hyphens-auto an der Kachelüberschrift; vitest aufgaben und start 30/30 grün; Messung im Browser 320–1440 px: Titel ragt nirgends über die Kachel (Abstand −2 bis −52 px)

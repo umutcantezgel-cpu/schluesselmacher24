@@ -34,6 +34,8 @@ import { ZUTRITT_OBJEKTE } from '@/components/zutritt/objekte';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { istZweitfassung, type CanonicalAngaben } from '@/lib/seo/kanonisch';
 import { tutorialsVerlinkt } from '@/lib/tutorials/erreichbar';
+import { KUNDENSERVICE_SEITEN, kundenservicePfad } from '@/lib/kundenservice/seiten';
+import { PORTAL_BEREICHE } from '@/lib/portal/seiten';
 import { tutorialIndexierbar, tutorialPfad } from '@/lib/tutorials/tutorials';
 import { getSiteUrl } from '@/lib/site-url';
 import type { CodeLine } from '@/lib/types';
@@ -110,6 +112,11 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   // Partnergewinnung (FA-08-05 bis FA-08-08): Pfade aus den Seitendaten.
   ...GEWINNUNG_SEITEN.map((seite) => ({ path: seite.pfad, priority: 0.4 })),
   { path: '/ratgeber', priority: 0.6 },
+  // Informationsportal (M1-T03) und Kundenservice (M1-T02): Übersichten und eigene Unterseiten aus den Seitendaten.
+  { path: '/informationsportal', priority: 0.6 },
+  ...PORTAL_BEREICHE.filter((bereich) => bereich.eigen).map((bereich) => ({ path: bereich.href, priority: 0.5 })),
+  { path: '/kundenservice', priority: 0.5 },
+  ...KUNDENSERVICE_SEITEN.map((seite) => ({ path: kundenservicePfad(seite.slug), priority: 0.4 })),
   { path: '/rechtliches/versand-und-zahlung', priority: 0.3 },
   // Übersicht der Shop-Kategorien (FA-SHOP-01B).
   { path: '/shop', priority: 0.7 },

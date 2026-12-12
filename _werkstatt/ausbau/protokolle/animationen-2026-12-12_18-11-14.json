@@ -1,0 +1,300 @@
+{
+  "skript": "animationen",
+  "server": "http://localhost:3000",
+  "geraet": "mobil",
+  "bekannt": [
+    "spin",
+    "ping",
+    "pulse",
+    "bounce",
+    "sm24-draw",
+    "sm24-reveal",
+    "sm24-ordnen",
+    "sm24-fade",
+    "sm24-pop",
+    "sm24-dash",
+    "sm24-schritt-vor",
+    "sm24-schritt-zurueck",
+    "sm24-scrub-y",
+    "sm24-scrub-marke",
+    "sm24-schluessel-ein",
+    "sm24-stift-heben",
+    "sm24-feder-heben",
+    "sm24-erscheinen",
+    "sm24-aufdecken",
+    "sm24-eingang",
+    "sm24-lesen-aktiv",
+    "sm24-maske",
+    "sm24-kachel-ein",
+    "sm24-puls",
+    "sm24-dreh-langsam",
+    "sm24-schweben",
+    "sm24-ein",
+    "sm24-vorhang",
+    "sm24-ein-zoom",
+    "sm24-scan",
+    "sm24-laser",
+    "sm24-feder-dehnen",
+    "sm24-welle",
+    "sm24-blitz",
+    "sm24-wert-rollen",
+    "sm24-haken-pop",
+    "sm24-ein-links",
+    "sm24-aufklappen",
+    "sm24-dreh-ein",
+    "sm24-iris",
+    "sm24-titel-maske",
+    "sm24-leiste-ein",
+    "sm24-scrub-x",
+    "menue-ein",
+    "schublade-ein",
+    "schleier-ein"
+  ],
+  "ansichten": [
+    {
+      "id": "H01-start",
+      "pfad": "/",
+      "css": {
+        "sm24-titel-maske": 7,
+        "sm24-ein": 43,
+        "sm24-vorhang": 9,
+        "sm24-ein-zoom": 10,
+        "sm24-iris": 1,
+        "sm24-maske": 5,
+        "sm24-kachel-ein": 6,
+        "sm24-reveal": 2,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1
+      },
+      "uebergang": {
+        "transform": 5
+      },
+      "waapi": [
+        "div"
+      ],
+      "unbekannt": []
+    },
+    {
+      "id": "H02-autoschluessel",
+      "pfad": "/autoschluessel",
+      "css": {
+        "sm24-ein": 25,
+        "sm24-titel-maske": 8,
+        "sm24-vorhang": 10,
+        "sm24-ein-zoom": 11,
+        "sm24-iris": 1,
+        "sm24-ein-links": 2,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1
+      },
+      "uebergang": {
+        "transform": 4
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H03-modell-golf",
+      "pfad": "/autoschluessel/marken/volkswagen/golf",
+      "css": {
+        "sm24-titel-maske": 8,
+        "sm24-reveal": 7,
+        "sm24-ein-links": 5,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1,
+        "sm24-ein": 6,
+        "sm24-dash": 3,
+        "sm24-draw": 6,
+        "sm24-fade": 3
+      },
+      "uebergang": {
+        "transform": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H04-autoschluessel-anfrage",
+      "pfad": "/autoschluessel/anfrage",
+      "css": {
+        "sm24-titel-maske": 1,
+        "sm24-ein-links": 3,
+        "sm24-scrub-x": 1,
+        "sm24-ein": 1
+      },
+      "uebergang": {
+        "background-color": 1,
+        "color": 1
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H05-code",
+      "pfad": "/schluessel-nach-code",
+      "css": {
+        "sm24-titel-maske": 3,
+        "sm24-ein": 6,
+        "sm24-ein-links": 2,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1
+      },
+      "uebergang": {
+        "transform": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H06-code-produkt",
+      "pfad": "/schluessel-nach-code/ms-01",
+      "css": {},
+      "uebergang": {
+        "background-color": 1,
+        "margin-bottom": 1,
+        "border-left-color": 2,
+        "margin-left": 1,
+        "border-left-width": 2,
+        "color": 112,
+        "border-right-color": 2,
+        "border-right-width": 2,
+        "margin-right": 1,
+        "margin-top": 1,
+        "border-top-color": 2,
+        "tab-size": 210,
+        "border-bottom-color": 2,
+        "border-top-width": 2,
+        "border-bottom-width": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H07-foto",
+      "pfad": "/schluessel-nach-vorlage",
+      "css": {
+        "sm24-titel-maske": 6,
+        "sm24-ein": 9,
+        "sm24-reveal": 5,
+        "sm24-fade": 3,
+        "sm24-ein-links": 2,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1,
+        "sm24-aufdecken": 1,
+        "sm24-draw": 3
+      },
+      "uebergang": {
+        "transform": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H08-einschicken",
+      "pfad": "/schluessel-einschicken",
+      "css": {
+        "sm24-titel-maske": 6,
+        "sm24-ein": 7,
+        "sm24-reveal": 3,
+        "sm24-ein-links": 3,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1
+      },
+      "uebergang": {
+        "transform": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H09-sperrschliessung-konfigurator",
+      "pfad": "/gleichschliessende-zylinder/konfigurator",
+      "css": {
+        "sm24-titel-maske": 1,
+        "sm24-ein-links": 3,
+        "schleier-ein": 1,
+        "sm24-wert-rollen": 1,
+        "sm24-scrub-x": 1
+      },
+      "uebergang": {},
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H10-schliessanlagen",
+      "pfad": "/schliessanlagen",
+      "css": {
+        "sm24-titel-maske": 8,
+        "sm24-ein": 12,
+        "sm24-reveal": 4,
+        "sm24-iris": 1,
+        "sm24-ein-zoom": 1,
+        "sm24-ein-links": 2,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1,
+        "sm24-fade": 80,
+        "sm24-draw": 66
+      },
+      "uebergang": {
+        "transform": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H11-schliessanlagen-konfigurator",
+      "pfad": "/schliessanlagen/konfigurator",
+      "css": {
+        "sm24-titel-maske": 1,
+        "sm24-ein-links": 3,
+        "sm24-scrub-x": 1
+      },
+      "uebergang": {},
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H12-partner-werden",
+      "pfad": "/partner-werden",
+      "css": {
+        "sm24-titel-maske": 5,
+        "sm24-ein-links": 2,
+        "sm24-scrub-x": 1,
+        "sm24-ein": 5
+      },
+      "uebergang": {},
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H13-kasse",
+      "pfad": "/kasse",
+      "css": {
+        "sm24-ein-links": 3,
+        "sm24-scrub-x": 1
+      },
+      "uebergang": {
+        "transform": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    },
+    {
+      "id": "H14-ratgeber-messen",
+      "pfad": "/ratgeber/zylinder-richtig-ausmessen",
+      "css": {
+        "sm24-ein": 3,
+        "sm24-ein-links": 3,
+        "sm24-draw": 3,
+        "sm24-scrub-x": 1,
+        "sm24-leiste-ein": 1,
+        "sm24-lesen-aktiv": 6
+      },
+      "uebergang": {
+        "transform": 2
+      },
+      "waapi": [],
+      "unbekannt": []
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+# DESIGN – SCHLÜSSELMACHER24
+Leitidee: **Präzision, die man sieht.** Die Seite arbeitet wie eine technische Zeichnung. Feine Linien zeichnen
+Schlüsselprofile, Maße und Abläufe nach, und echte Werkstattfotos zeigen, dass die Arbeit wirklich gemacht wird.
+Markenblau trägt Vertrauen, ein scharfes Signal-Orange markiert die eine Handlung je Bereich. Gewählt ist diese
+Richtung, weil ein Fachbetrieb für Schlüssel und Zylinder mit Genauigkeit überzeugt, nicht mit Effekten. Die
+Referenzen unten zeigen, dass Ruhe, Linie und gezielte Bewegung die stärksten Noten bekommen.
+
+Quelle der Werte: `src/app/(site)/globals.css` (`:root`), `tailwind.config.ts`, `src/lib/visual/area-theme.ts`.
+Bei Abweichung gilt der Code; diese Datei beschreibt die Regeln.
+
+## Farben
+OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARIANTE`).
+- `--background` / `--surface` #FFFFFF: Seitengrund ist **reines Weiß**, nie Creme.
+- `--surface-muted` #F4F6F8 · `--surface-sunken` #EBEDF0 · `--border` #E3E5E9: Tiefe entsteht aus Flächenstufen
+  und Haarlinien, nicht aus Schatten.
+- `--foreground` #192133 · `--foreground-muted` #4F5A6D: Text.
+- `--accent` #123780 (Markenblau 262°): Links, Auswahl, Linienzeichnungen, Wortmarke.
+- `--primary` #C04606, Hover #A33901: **Signal-Orange** für genau einen Hauptknopf je Gruppe. Weiße Schrift erreicht
+  AA, der Test `area-theme.test.ts` prüft das.
+- `--surface-ink` #1A2338: dunkles Band (`Section tone="ink"`, `.flaeche-dunkel`) für Signaturmomente. Auf Dunkel
+  wird Orange #EE8545 und Blau hell.
+- `--ring` #3672E9: Fokusring, 2 px mit 2 px Abstand, auf jeder bedienbaren Fläche.
+- Bereichsfarben (`[data-area]`, `area-theme.ts`) färben nur Linie, Glyphe und Fläche eines Bereichs, nie Text.
+
+## Schrift
+- IBM Plex Sans (variabel, lokal) für alles; IBM Plex Mono nur für Werte, die man abliest, etwa Schlüsselnummer,
+  FIN, Maße in Tabellen und Codes. Mono ist **nie** Etikett oder Kicker.
+- Skala (Tailwind `fontSize`): display 38→64 · seitentitel 32→48 · headline 28→38 · title 18→20 · lead 18→20 ·
+  body 17→18 · small 15 · caption 14 (Untergrenze).
+- Überschriften 700 mit enger Laufweite (−0,02 em), Text 400, Links 500, Knöpfe 600. Keine Kursiven in
+  Überschriften.
+
+## Raster, Abstände, Radien
+- Shell 1280 px (Shop 1440 px), Rand 24 px; Abschnitte `--space-section` 48→80 px oben, 24→56 px unten.
+- Abstandsstufen 4/8/16/24/32/48; Kopf zu Inhalt 32 px; Textbreite höchstens 68ch.
+- Radien: Karte 16 · Bild 12 · Knopf 10 · Feld 8. Keine Pillenknöpfe; `rounded-full` nur für Zahlkreise, Symbolkreise
+  und Fortschritt.
+- Zielgrößen mindestens 44 px (`touch`), am Telefon Eingaben 16 px.
+- Kompositionen wechseln je Abschnittsart: Text mit Bild versetzt, Schritte als Linie, Tabellen, dunkles Band.
+  Gleichförmige Raster aus Icon, Titel und Text sind keine Standardlösung.
+
+## Bildsprache
+- Echte Werkstatt- und Produktfotos aus dem Register (`content/bilder`, Bildstellen); generierte Bilder nur, wenn
+  sie geprüft und als Symbolbild erkennbar sind.
+- Technische Zeichnungen aus den Generatoren (`src/components/visual/generators`): Schlüsselprofil, Schließplan,
+  Zylinder mit Maßen. Strich 1,75 px (`--icon-strich`), Blau auf Weiß.
+- Herstellerlogos nur auf der weißen Plakette, sachlich, ohne Bezug auf Partnerstatus.
+- Feste Seitenverhältnisse (4/3, 3/2, 16/10, 21/9), moderne Formate, nie Layoutverschiebung.
+
+## Bewegung
+- Dauern 120/200/300/400/600/900 ms; Kurven standard `cubic-bezier(0.2,0,0,1)`, enter `(0.16,1,0.3,1)`,
+  draw `(0.65,0,0.35,1)`.
+- **Ladebewegung (eine, inszeniert):** Im ersten Bildschirm der Startseite zeichnet sich das Schlüsselprofil als
+  Linie nach, danach erscheinen die Aufgaben-Kacheln. Sonst gibt es keine Bühnenbewegung beim Laden.
+- **Signaturmomente:** Linien zeichnen sich nach (Abläufe, Schließplan, Maße). Zahlen rollen nur bei echten,
+  belegten Werten. Ein Bild öffnet sich wie eine Blende (Iris) nur im Seitenkopf.
+- Einblendungen hängen von der Art des Abschnitts ab: Überschrift mit Maske nur im ersten Abschnittskopf einer
+  Seite, Listen gestaffelt, Zeichnungen zeichnend, Tabellen und Text ohne Bewegung. Nie dieselbe Einblendung auf
+  jedem Abschnitt.
+- Reduzierte Bewegung: `html[data-bewegung]`, ohne JavaScript ruhig; alle Animationen 0,01 ms, Inhalte sofort
+  sichtbar. Hover nur bei feinem Zeiger.
+
+## Komponenten
+- Knopf (`ui/button.tsx`): primary (Orange, einer je Gruppe), secondary, outline, ghost, danger; 40/44/48 px;
+  Druck `scale 0.98`; Laden mit Spinner und gesperrtem Knopf; Fokusring immer sichtbar.
+- Karte (`ui/card.tsx`): default, muted, ink, outline; interaktive Karten heben sich durch Linie und Fläche, ohne
+  Leuchten.
+- Abschnitt (`layout/section.tsx`): wechselnde Flächen (`wechselndeFlaechen`), nie zwei gleiche nebeneinander.
+- Formulare: Beschriftung über dem Feld, Fehler unter dem Feld mit Text und Symbol, Pflicht ausgeschrieben.
+- Zustände: Hover, Fokus, Aktiv, Gesperrt, Laden, Leer und Fehler sind für jede Komponente gestaltet
+  (`ui/leerzustand.tsx`, `ui/alert.tsx`).
+- Berechtigungsnachweis (R13) steht in jedem Schlüsselweg sichtbar in derselben Form (`nachweisInWorten`).
+
+## Referenzen
+Gelesen am 12.12.2026 auf awwwards.com (Detailseiten mit Noten). Übernommen werden Prinzipien, nie Identität,
+Texte, Bilder oder Code.
+
+| URL | Noten (Design/Usability/Kreativität/Inhalt · Dev) | Was meisterhaft ist | Prinzip für uns | Nicht übernehmen |
+|---|---|---|---|---|
+| [PDA Architecture](https://www.awwwards.com/sites/pda-architecture) (pda.archi) | 7,39/7,11/7,3/7,5 · Dev 7,79 (A11y 7,4, WPO 8,0) | Ruhige Zweifarbigkeit; neun gezielte Interaktionen (Filter, Menü, Modal mit Morph, Galerie beim Scrollen) statt Dauerbewegung | Wenige, präzise Bewegungen an Stellen mit Zweck: Filter im Shop, Bildöffnung, Menü | Beige-Grund (#ECEAE5) – bei uns Weiß |
+| [Terminal Industries](https://www.awwwards.com/sites/terminal-industries) (terminal-industries.com) | 7,95/7,36/7,65/7,57 · Dev 7,89 (Animation 8,8, WPO 8,2) | Ein Industrieprozess wird als Folge erzählt, jede Stufe mit eigener Zeichnung; hohe Leistung trotz Bewegung | Abläufe (Schlüssel einschicken, Schließanlage planen) als gezeichnete Prozesslinie | Storytelling über ganze Bildschirmhöhen; bei uns kurz und scanbar |
+| [Prägen Hätlen](https://www.awwwards.com/sites/pragen-hatlen) (pragenhatlen.com) | 7,38/7,06/7,38/7,59 · Dev 7,27 (WPO 6,4) | Präzisionsmechanik mit Explosionsansicht, Gravur und Ebenen; Technik wird sichtbar statt behauptet | Zylinder und Schlüssel als technische Zeichnung mit Maßen und Ebenen | Schweres 3D und Ladebildschirm – schwache Leistung (WPO 6,4) |
+
+Ergänzend gelesen: Cartier Watches & Wonders 2025 (Animation 9,0, Barrierefreiheit 6,8). Daraus nehmen wir nur das
+Prinzip, ein Produkt durch Interaktion zu begreifen, und nichts von der 3D-Inszenierung. Mustergeber im Code:
+Ant Design und MUI für Zustände und Abstandsstufen. `docs/CREDITS.md` führt Übernommenes mit Lizenz.
+
+## Meide-Liste
+- Creme- oder Off-White-Grund · kursive Akzentwörter in Überschriften · Abschnittslabel 01/02/03 (Zähler nur in
+  echten Schrittfolgen) · Monospace-Label und Kicker · Pillenknöpfe
+- Inter, Roboto, Arial, Systemschriften, Space Grotesk als sichtbare Schrift (nur Ersatzkette beim Laden)
+- Lila-Verläufe · Glasflächen und Leuchtkugeln als Selbstzweck (`.sm24-glass-pill` ist ungenutzt und fällt weg) ·
+  Leuchten (`shadow-leuchten`) nur, wo es Bedienung anzeigt
+- gleichförmige Kartenraster aus Icon, Titel und Text · dieselbe Einblendung auf jedem Abschnitt
+- Floskeln wie „nahtlos“, „innovativ“, „rund um die Uhr“ (Erreichbarkeit nur im Wortlaut des Inhabers)

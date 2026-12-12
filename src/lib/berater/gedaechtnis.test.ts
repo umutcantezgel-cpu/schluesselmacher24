@@ -4,18 +4,43 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import settingsJson from '../../../content/settings.json';
+import { getCollection, getGuides, getRubriken, getServicePages, getTutorials, getVehicleMakes } from '@/lib/data';
 import { FESTARTIKEL } from '@/lib/festartikel';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
+import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import type { Settings } from '@/lib/types';
 
 import { anfrageKarten, gedaechtnis, kontaktKarten, markdownKarten, pz88Karten, versandKarten } from './gedaechtnis';
 import { istInterneAdresse } from './karten';
 import { pruefen } from './pruefung';
+import { seiteneinleitungen, seitenfragen } from './seitenfragen';
 import { indexBauen, suchen } from './suche';
 
 const SETTINGS = settingsJson as unknown as Settings;
 const ORDNER = path.join(process.cwd(), 'content', 'berater');
-const KARTEN = gedaechtnis(SETTINGS, FESTARTIKEL);
+// Dasselbe Gedächtnis wie die Route /ki-berater/wissen (A-141): alle Quellen aus der Datenschicht ohne Datenbank.
+const [artikel, rubriken, leistungen, ratgeber, anleitungen, marken, fragen, seiten] = await Promise.all([
+  getCollection('standardArticles'),
+  getRubriken(),
+  getServicePages(),
+  getGuides(),
+  getTutorials(),
+  getVehicleMakes(),
+  seitenfragen(),
+  seiteneinleitungen(),
+]);
+const KARTEN = gedaechtnis({
+  settings: SETTINGS,
+  artikel,
+  rubriken,
+  leistungen,
+  ratgeber,
+  anleitungen,
+  marken,
+  zahlarten: onlineZahlarten(),
+  seitenfragen: fragen,
+  seiten,
+});
 
 describe('Gedächtnis des Beraters (A-125)', () => {
   it('hat drei Stufen: Kern, Themen, Daten', () => {
@@ -84,8 +109,12 @@ describe('Gedächtnis des Beraters (A-125)', () => {
   it('typische Fragen landen beim passenden Thema', () => {
     const index = indexBauen(KARTEN);
     const erstes = (frage: string) => suchen(index, frage)[0]?.karte.id ?? '';
+    const dreiIds = (frage: string) => suchen(index, frage).map((t) => t.karte.id);
     expect(erstes('Wie messe ich meinen Zylinder richtig?')).toMatch(/zylinder-messen|bks-pz88/);
     expect(erstes('Was ist eine Gefahrenfunktion?')).toMatch(/schliessart-und-gefahrenfunktion|bks-pz88/);
+    // A-141: Mit allen Seiten im Gedächtnis steht die Seite zum Thema unter den drei Karten (Ratgeber, Lexikon).
+    expect(dreiIds('Wie messe ich meinen Zylinder richtig?')).toContain('daten/ratgeber-zylinder-richtig-ausmessen');
+    expect(dreiIds('Was bedeutet Sicherungskarte?')).toContain('daten/lexikon-sicherungskarte');
     // Der Berater zeigt drei Karten; die Seite zum Code oder zum Nachweis ist darunter.
     const drei = suchen(index, 'Schlüssel nach Code bestellen, welchen Nachweis brauche ich?').map((t) => t.karte.id);
     expect(drei.some((id) => /schluessel-nach-code|berechtigungsnachweis/.test(id)), drei.join(', ')).toBe(true);

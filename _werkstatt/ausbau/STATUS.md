@@ -317,3 +317,10 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
   - Prüfung (a135): tsc, ESLint, Unit 7496 grün, Build 224 von 224; Gegenprüfung ohne bestätigten Befund; Browser lokal 390 und 1440 px ohne Befund
   - Nächster Schritt: Livegang 36
 
+- 2026-12-12 20:58 · Sitzung baa008e3 · Livegang 36, Mission „Portal und Sortiment“ M1, Nachmessungen (A-136, A-137), KI-Berater vollständig (A-141); Sammelzeile, die Stundenzeilen 18 bis 20 Uhr fehlten
+  - Livegang 36 (0a064aeb) live und geprüft. Auftrag 18:30: Mission Control, Informationsportal und Kundenservice nach dem Vorbild großer Fachhändler, Einrichtungen und größere Kunden, dünne Seiten, BKS-Bilder, Marken- und Code-Kacheln; Brief, Recherche und Masterplan in `.mission/`, Auftrag für die getrennte Sitzung zum lokalen SEO im Chat ausgegeben
+  - M1: Kachel „Elektronische Zutrittslösungen“ (c4405d7c), Kundenservice mit acht Unterseiten (e275ce2e), Informationsportal mit Lexikon (57), Normen und Regeln (18), Selbst gemacht; Menü, Fuß, Sitemap, Seitensuche, llms.txt (A-139, A-140)
+  - A-136 und A-137: 181 gegen 178 geklärt, frühere Einsatzbereich-Adressen leiten weiter, `a11y.mjs` misst nach dem Einschwingen, Reflow bei 320 px und Freisteller bei erzwungenen Farben behoben; axe 0, Reflow 184 Seiten 0; Lighthouse mobil unter Budget (Z-15), Telefon-Erstbild nach Z-04 offen
+  - A-141 (Auftrag 20:25 „KI-Chatbot komplett“): Berater kennt alle Seiten (342 statt 89 Karten, nach der Gegenprüfung 364) über die Route `/ki-berater/wissen`, Zugänge aus Suche, Kundenservice und Portal, Modelldateien 92 von 92 unverändert
+  - Prüfung (a141): tsc 0, ESLint 0, Unit 449 Dateien mit 7552 Tests grün, Build 238 von 238, Browser 390 und 1440 px ohne Mangel, axe 0; Gegenprüfung läuft
+  - Nächster Schritt: Livegang 37

@@ -7,17 +7,19 @@ import { Field } from '@/components/forms/field';
 import { TextArea } from '@/components/forms/controls';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { istInterneAdresse, type Karte } from '@/lib/berater/karten';
+import { istInterneAdresse, kartenAusJson, WISSEN_ADRESSE, type Karte } from '@/lib/berater/karten';
 import { modellPruefen, modellVollstaendig, WEBLLM_CACHES } from '@/lib/berater/integritaet';
 import { MODELLE, modellFuerGeraet, webLlmEintrag, type ModellGroesse } from '@/lib/berater/modelle';
 import { FRAGE_MAX, frageSaeubern, nachrichtenBauen } from '@/lib/berater/prompt';
 import { pruefen } from '@/lib/berater/pruefung';
-import { indexBauen, suchen } from '@/lib/berater/suche';
+import { indexBauen, suchen, type Suchindex } from '@/lib/berater/suche';
 
 /* ==========================================================================
    Berater (A-125): Fragen und Antworten nur auf dem Gerät.
 
-   Stufe 0: Jede Frage bekommt sofort die passenden Karten aus dem Gedächtnis, ohne Modell und ohne Netz.
+   Stufe 0: Jede Frage bekommt sofort die passenden Karten aus dem Gedächtnis, ohne Modell und ohne Netz. Das
+   Gedächtnis lädt die Seite einmal von /ki-berater/wissen (A-141); eine Frage im Fragment `#frage=` (etwa aus der
+   Suche ohne Treffer) stellt der Berater gleich danach. Das Fragment verlässt den Browser nicht.
    KI-Antwort: erst nach ausdrücklicher Einwilligung lädt der Browser ein Sprachmodell (WebLLM, WebGPU) in
    einen eigenen Worker. Es bekommt nur Kern und Quellen und antwortet auf dem Gerät; die Antwort erscheint
    erst nach der Quellenprüfung. Fragen und Antworten gehen an keinen Server, auch nicht an uns, und werden
@@ -30,7 +32,17 @@ interface Wechsel {
   id: number;
   frage: string;
   karten: Karte[];
-  ki?: { status: 'laeuft' | 'fertig' | 'leer' | 'fehler'; text: string; quellen: Karte[]; entfernt: number; zeichen: number };
+  ki?: {
+    status: 'laeuft' | 'fertig' | 'leer' | 'fehler';
+    text: string;
+    quellen: Karte[];
+    entfernt: number;
+    zeichen: number;
+    /** Auf „Antwort abbrechen“ beendet; der Text bis dahin ist geprüft wie jede Antwort. */
+    abgebrochen?: boolean;
+  };
+  /** Gestellt, während die KI noch eine frühere Frage beantwortete: nur Karten, keine zweite KI-Antwort. */
+  ohneKi?: boolean;
 }
 
 interface Motor {
@@ -59,17 +71,39 @@ interface GpuNavigator {
 const BEISPIELE = [
   'Welche Zylindergröße brauche ich?',
   'Was kostet der BKS PZ88 in 31/40?',
-  'Was bedeutet Gefahrenfunktion?',
+  'Was ist eine Sicherungskarte?',
+  'Welche Unterlagen brauche ich für einen Autoschlüssel?',
+  'Was regelt die DIN EN 1125?',
   'Wie bekomme ich einen Schlüssel nach Code?',
 ];
+
+/**
+ * Frage aus der Adresse (`/ki-berater#frage=…`), etwa aus der Suche ohne Treffer. Sie steht im Fragment, das der
+ * Browser nie an den Server schickt, und wird danach aus der Adresse entfernt (Verlauf, Lesezeichen, Teilen).
+ */
+function frageAusAdresse(): string {
+  try {
+    const frage = frageSaeubern(new URLSearchParams(window.location.hash.slice(1)).get('frage') ?? '');
+    if (window.location.hash) {
+      // Wie in der Next-Anleitung „Native History API“: mit null, damit der Router die Adresse übernimmt.
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    return frage;
+  } catch {
+    return '';
+  }
+}
 
 function mbText(mb: number): string {
   return mb >= 1000 ? `${(mb / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} GB` : `${mb} MB`;
 }
 
-export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: string[] }) {
-  const index = useMemo(() => indexBauen(karten), [karten]);
-  const kern = useMemo(() => karten.filter((k) => k.stufe === 1), [karten]);
+export function Berater({ wortlaut }: { wortlaut: string[] }) {
+  const [karten, setKarten] = useState<Karte[] | null>(null);
+  const [wissenFehler, setWissenFehler] = useState(false);
+  const [ladeVersuch, setLadeVersuch] = useState(0);
+  const index = useMemo(() => (karten ? indexBauen(karten) : null), [karten]);
+  const kern = useMemo(() => (karten ?? []).filter((k) => k.stufe === 1), [karten]);
   const [frage, setFrage] = useState('');
   const [verlauf, setVerlauf] = useState<Wechsel[]>([]);
   const [phase, setPhase] = useState<Phase>('aus');
@@ -81,8 +115,12 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
   const motor = useRef<Motor | null>(null);
   const worker = useRef<Worker | null>(null);
   const laufend = useRef(false);
+  const abbrechen = useRef(false);
+  const vorgabeGestellt = useRef(false);
   const naechsteId = useRef(1);
   const ende = useRef<HTMLDivElement>(null);
+  // Fokus zurück ins Eingabefeld, wenn der bediente Knopf verschwindet (WCAG 2.4.3).
+  const eingabe = useRef<HTMLTextAreaElement>(null);
 
   const modellId = modellFuerGeraet(groesse, kannF16);
   const modell = MODELLE[groesse];
@@ -96,6 +134,34 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
       aktiv = false;
     };
   }, [modellId]);
+
+  // Gedächtnis laden (A-141). Eine Frage aus der Adresse wird gestellt, sobald die Karten da sind.
+  useEffect(() => {
+    let aktiv = true;
+    fetch(WISSEN_ADRESSE, { headers: { Accept: 'application/json' } })
+      .then((antwort) => {
+        if (!antwort.ok) throw new Error(`Status ${antwort.status}`);
+        return antwort.json() as Promise<unknown>;
+      })
+      .then((daten) => {
+        if (!aktiv) return;
+        const liste = kartenAusJson(daten);
+        setKarten(liste);
+        const vorgabe = frageAusAdresse();
+        if (vorgabe && !vorgabeGestellt.current) {
+          // Beim Laden ist noch kein Modell bereit: nur die Karten, wie bei jeder Frage ohne KI.
+          vorgabeGestellt.current = true;
+          const treffer = suchen(indexBauen(liste), vorgabe, 3).map((t) => t.karte);
+          setVerlauf((v) => [...v, { id: naechsteId.current++, frage: vorgabe, karten: treffer }]);
+        }
+      })
+      .catch(() => {
+        if (aktiv) setWissenFehler(true);
+      });
+    return () => {
+      aktiv = false;
+    };
+  }, [ladeVersuch]);
 
   // Beim Verlassen der Seite Worker beenden: gibt Grafikspeicher frei.
   useEffect(
@@ -112,6 +178,7 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
       const m = motor.current;
       if (!m) return;
       laufend.current = true;
+      abbrechen.current = false;
       const setzeKi = (ki: Wechsel['ki']) => setVerlauf((v) => v.map((w) => (w.id === id ? { ...w, ki } : w)));
       setzeKi({ status: 'laeuft', text: '', quellen, entfernt: 0, zeichen: 0 });
       try {
@@ -134,9 +201,10 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
           quellen,
           entfernt: geprueft.entfernt.length,
           zeichen: roh.length,
+          abgebrochen: abbrechen.current,
         });
       } catch {
-        setzeKi({ status: 'fehler', text: '', quellen, entfernt: 0, zeichen: 0 });
+        setzeKi({ status: 'fehler', text: '', quellen, entfernt: 0, zeichen: 0, abgebrochen: abbrechen.current });
       } finally {
         laufend.current = false;
       }
@@ -144,17 +212,47 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
     [kern, wortlaut],
   );
 
-  function absenden(e?: FormEvent, vorgabe?: string) {
-    e?.preventDefault();
-    const text = frageSaeubern(vorgabe ?? frage);
-    if (!text || laufend.current) return;
-    const treffer = suchen(index, text, 3).map((t) => t.karte);
+  /** Frage stellen: Karten sofort, KI-Antwort dazu, wenn das Modell bereit ist. */
+  function stellen(text: string, suchindex: Suchindex) {
+    if (!text) return;
+    const treffer = suchen(suchindex, text, 3).map((t) => t.karte);
     const id = naechsteId.current++;
     const frueher = verlauf;
-    setVerlauf((v) => [...v, { id, frage: text, karten: treffer }]);
+    // Läuft noch eine KI-Antwort, bekommt die neue Frage ihre Karten trotzdem sofort, nur keine zweite KI-Antwort.
+    const ohneKi = phase === 'bereit' && laufend.current;
+    setVerlauf((v) => [...v, { id, frage: text, karten: treffer, ohneKi }]);
     setFrage('');
-    if (phase === 'bereit') void kiAntworten(id, text, treffer, frueher);
+    if (phase === 'bereit' && !ohneKi) void kiAntworten(id, text, treffer, frueher);
     requestAnimationFrame(() => ende.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+  }
+
+  function absenden(e?: FormEvent, vorgabe?: string) {
+    e?.preventDefault();
+    if (!index) return;
+    stellen(frageSaeubern(vorgabe ?? frage), index);
+  }
+
+  /** Laufende KI-Antwort beenden; was bis dahin entstanden ist, geht durch die Quellenprüfung. */
+  function antwortAbbrechen() {
+    abbrechen.current = true;
+    try {
+      motor.current?.interruptGenerate();
+    } catch {
+      // Ohne Motor gibt es nichts abzubrechen.
+    }
+  }
+
+  /** Gespräch löschen beendet auch eine laufende KI-Antwort, sonst bliebe sie im Hintergrund aktiv. */
+  function gespraechLoeschen() {
+    if (laufend.current) antwortAbbrechen();
+    setVerlauf([]);
+    eingabe.current?.focus();
+  }
+
+  function wissenNeuLaden() {
+    setWissenFehler(false);
+    setLadeVersuch((n) => n + 1);
+    eingabe.current?.focus();
   }
 
   async function geraetPruefen() {
@@ -240,6 +338,7 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
           <Field label="Ihre Frage" hint={`Höchstens ${FRAGE_MAX} Zeichen. Bitte keine persönlichen Daten eingeben.`}>
             {({ id, describedBy }) => (
               <TextArea
+                ref={eingabe}
                 id={id}
                 aria-describedby={describedBy}
                 value={frage}
@@ -254,12 +353,25 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
               />
             )}
           </Field>
+          {!karten && !wissenFehler && (
+            <p className="mt-3 text-small text-foreground-muted" role="status">
+              Unser Wissen wird geladen …
+            </p>
+          )}
+          {wissenFehler && (
+            <Alert tone="warning" className="mt-3" role="alert">
+              Unser Wissen konnte nicht geladen werden. Bitte prüfen Sie Ihre Verbindung.{' '}
+              <button type="button" onClick={wissenNeuLaden} className="font-semibold text-accent underline underline-offset-[3px]">
+                Erneut laden
+              </button>
+            </Alert>
+          )}
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Button type="submit" disabled={!frage.trim()}>
+            <Button type="submit" disabled={!frage.trim() || !index}>
               Fragen
             </Button>
             {verlauf.length > 0 && (
-              <Button type="button" variant="ghost" onClick={() => setVerlauf([])}>
+              <Button type="button" variant="ghost" onClick={gespraechLoeschen}>
                 Gespräch löschen
               </Button>
             )}
@@ -273,7 +385,9 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
                     <button
                       type="button"
                       onClick={() => absenden(undefined, b)}
-                      className="min-h-touch rounded-full border border-border px-4 text-small text-foreground hover:border-accent hover:text-accent"
+                      // Erst mit geladenem Wissen bedienbar, sonst ginge der Klick verloren.
+                      disabled={!index}
+                      className="min-h-touch rounded-full border border-border px-4 text-small text-foreground enabled:hover:border-accent enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {b}
                     </button>
@@ -388,22 +502,51 @@ export function Berater({ karten, wortlaut }: { karten: Karte[]; wortlaut: strin
                 {w.frage}
               </p>
 
+              {w.ohneKi && (
+                <p className="text-small text-foreground-muted">
+                  Die KI beantwortet gerade noch die vorige Frage. Zu dieser Frage sehen Sie deshalb nur die Angaben aus unserem Wissen.
+                </p>
+              )}
+
               {w.ki && (
                 <section aria-label="KI-Antwort" className="rounded-karte border border-border bg-surface p-4 sm:p-6">
                   <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">KI-Antwort, auf Ihrem Gerät berechnet</h3>
                   {w.ki.status === 'laeuft' && (
-                    <p className="mt-2 text-body text-foreground-muted" role="status">
-                      Die Antwort entsteht und wird vor der Anzeige mit unseren Angaben abgeglichen … ({w.ki.zeichen} Zeichen)
-                    </p>
+                    <div className="mt-2 grid justify-items-start gap-3">
+                      <p className="text-body text-foreground-muted" role="status">
+                        Die Antwort entsteht und wird vor der Anzeige mit unseren Angaben abgeglichen …{' '}
+                        {/* Der Zähler ändert sich mit jedem Textteil; angesagt wird nur die Meldung selbst. */}
+                        <span aria-hidden="true">({w.ki.zeichen} Zeichen)</span>
+                      </p>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          antwortAbbrechen();
+                          eingabe.current?.focus();
+                        }}
+                      >
+                        Antwort abbrechen
+                      </Button>
+                    </div>
                   )}
                   {w.ki.status === 'fertig' && <p className="mt-2 whitespace-pre-line text-body leading-relaxed text-foreground">{w.ki.text}</p>}
-                  {w.ki.status === 'leer' && (
+                  {w.ki.status === 'leer' && !w.ki.abgebrochen && (
                     <p className="mt-2 text-body text-foreground">
                       Die KI-Antwort enthielt Angaben, die nicht durch unsere Seiten gedeckt sind, und wird deshalb nicht angezeigt. Bitte
                       nutzen Sie die Angaben unten oder fragen Sie uns direkt.
                     </p>
                   )}
-                  {w.ki.status === 'fehler' && <p className="mt-2 text-body text-foreground">Die KI-Antwort ist fehlgeschlagen. Die Angaben unten gelten weiter.</p>}
+                  {w.ki.status === 'fehler' && !w.ki.abgebrochen && (
+                    <p className="mt-2 text-body text-foreground">Die KI-Antwort ist fehlgeschlagen. Die Angaben unten gelten weiter.</p>
+                  )}
+                  {w.ki.abgebrochen && w.ki.status !== 'laeuft' && (
+                    <p className="mt-3 text-small text-foreground-muted">
+                      {w.ki.text
+                        ? 'Sie haben die Antwort abgebrochen. Angezeigt ist der geprüfte Teil bis dahin.'
+                        : 'Sie haben die Antwort abgebrochen. Die Angaben unten gelten weiter.'}
+                    </p>
+                  )}
                   {w.ki.status === 'fertig' && w.ki.entfernt > 0 && (
                     <p className="mt-3 text-small text-foreground-muted">
                       {w.ki.entfernt === 1 ? 'Ein Satz wurde' : `${w.ki.entfernt} Sätze wurden`} entfernt, weil {w.ki.entfernt === 1 ? 'er' : 'sie'} nicht durch

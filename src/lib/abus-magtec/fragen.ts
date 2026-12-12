@@ -1,0 +1,70 @@
+import { formatCents } from '@/lib/format';
+import { abPreisCents, masseBereich, preiseBestaetigt } from '@/lib/zylindersystem/kern';
+
+import type { AbusMagtecDaten } from './typen';
+
+/*
+ * Häufige Fragen und Eckdaten der Seite /abus-magtec, eine Fassung für die Seite und den KI-Berater (R1, A-141).
+ * Jede Zahl kommt aus den Daten (`getAbusMagtec`); die Preise stehen so, wie die Seite sie zeigt.
+ */
+
+/** Eckdaten im Kopf der Seite. */
+export function magtecFakten(daten: AbusMagtecDaten): { label: string; value: string }[] {
+  const r = daten.regeln;
+  const alleMasse = daten.ausfuehrungen.filter((a) => a.innenMm).flatMap((a) => [...a.aussenMm, ...(a.innenMm ?? [])]);
+  const abPreis = Math.min(...daten.ausfuehrungen.map((a) => abPreisCents(daten, a)));
+  return [
+    { label: 'Ausführungen', value: `${daten.ausfuehrungen.length} im Preisraster` },
+    { label: 'Maße je Seite', value: masseBereich(alleMasse) },
+    { label: 'Schlüssel', value: `${r.schluesselInklusive} je Zylinder enthalten` },
+    { label: 'Zylinder', value: `ab ${formatCents(abPreis)}` },
+  ];
+}
+
+/** Fragen nur mit Aussagen aus dem Briefing. */
+export function magtecFragen(daten: AbusMagtecDaten): { question: string; answer: string }[] {
+  const r = daten.regeln;
+  return [
+    {
+      question: 'Was unterscheidet Einzelschließung und gleichschließende Gruppe?',
+      answer:
+        'Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung: Die Bürotür öffnet nicht mit dem '
+        + 'Kellerschlüssel. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel, etwa '
+        + 'Haustür, Garage und Nebentür. Mehrere voneinander getrennte Gruppen sind in einer Zusammenstellung möglich.',
+    },
+    {
+      question: 'Wie viele Schlüssel sind dabei?',
+      answer:
+        `${daten.hinweise.schluessel} Jeder weitere Schlüssel kostet ${formatCents(r.schluesselCents)}, wenn Sie ihn gleich `
+        + 'mitbestellen. Zwei Doppelzylinder in einer Gruppe bringen so sechs gleiche Schlüssel mit.',
+    },
+    {
+      question: 'Ab welcher Länge kostet ein Zylinder mehr?',
+      answer: `${daten.hinweise.verlaengerung} Je 5 mm kostet ${formatCents(r.verlaengerungJeStufeUndSeiteCents)}.`,
+    },
+    {
+      question: 'Was kostet die Not- und Gefahrenfunktion?',
+      answer: `${daten.hinweise.gefahrenfunktion} Der Aufpreis beträgt ${formatCents(r.gefahrenfunktionAufpreisCents)}.`,
+    },
+    { question: 'Welches Maß gilt beim Knaufzylinder?', answer: daten.hinweise.knauf },
+    { question: 'Welches Maß gilt beim Halbzylinder?', answer: daten.hinweise.halb },
+    { question: 'Gibt es Sondermaße, Freilauf oder andere Oberflächen?', answer: `${daten.hinweise.sondermasse} ${daten.hinweise.freilauf}` },
+    {
+      question: 'Bekomme ich eine Sicherungskarte?',
+      answer:
+        `${daten.lieferumfang} ${daten.hinweise.nachbestellung} Ein Einzelschlüssel bei späterer berechtigter `
+        + `Nachbestellung kostet ${formatCents(daten.nachbestellungSchluesselCents)}.`,
+    },
+    { question: 'Ist ABUS Magtec eine elektronische Schließanlage?', answer: daten.abgrenzung },
+    ...(preiseBestaetigt(daten)
+      ? []
+      : [
+          {
+            question: 'Warum kann ich noch nicht direkt bestellen?',
+            answer:
+              'Die Preise sind noch in Abstimmung. Bis dahin schicken Sie Ihre Zusammenstellung über die beiden Wege '
+              + 'als kostenlose Anfrage und bekommen ein Angebot.',
+          },
+        ]),
+  ];
+}

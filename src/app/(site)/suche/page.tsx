@@ -15,12 +15,15 @@ import { katalogIndex } from '@/components/autoschluessel/fahrzeug-ziel';
 import { zielMarken } from '@/lib/fahrzeuge/uebersicht';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
 import { telefonLink } from '@/lib/telefon';
+import { kundenserviceSuchEintraege } from '@/lib/kundenservice/suche';
+import { portalSuchEintraege } from '@/lib/portal/suche';
+import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 
 /* Ergebnisseite der Seitensuche (Paket S1; Paket P8, A-110). Liest `q` aus der Adresse; ohne JavaScript läuft die Suche
  * über das Formular. Die Seite ist nicht für Suchmaschinen bestimmt. Reihenfolge: Produkte (Artikel als Kaufkarten,
  * Codelinien und Kategorien als Liste), dann Leistungen, Fahrzeuge und Ratgeber. Ohne Treffer: Anruf oder Kontakt.
  * Fahrzeuge (FZ-28, A-119): Marken- und Modellseiten, dazu alle passenden Reihen aus dem Katalog beider Klassen mit
- * demselben Ziel wie in der Fahrzeugübersicht.
+ * demselben Ziel wie in der Fahrzeugübersicht. Ohne Treffer führt ein dritter Weg zum KI-Berater mit dem Begriff als Frage (A-141).
  * Folgepaket A-111: Das Feld zeigt den Suchbegriff; sieht er wie ein Schlüsselcode aus, steht der Code-Vorschlag wie im
  * Suchfeld unter den Produkten (zu LG18-S4). */
 
@@ -58,6 +61,7 @@ export default async function SuchePage(props: SuchePageProps) {
     guides,
     artikel: sichtbareArtikel,
     makes,
+    zusatz: [...portalSuchEintraege(), ...kundenserviceSuchEintraege(settings, { zahlarten: onlineZahlarten() })],
   });
   // Krafträder nur bei laufender Rubrik Motorradschlüssel (wie die Übersicht auf ihrer Seite).
   const kraftrad = rubriken.some((r) => r.id === 'motorradschluessel' && r.status === 'live');
@@ -165,7 +169,7 @@ export default async function SuchePage(props: SuchePageProps) {
             <div className="min-w-0">
               <p className="text-body text-foreground">
                 {anzahl > 0 ? `Außer dem Vorschlag oben haben wir zu „${begriff}“` : `Zu „${begriff}“ haben wir`} keine Seite gefunden.
-                Versuchen Sie einen anderen Begriff oder fragen Sie uns direkt.
+                Versuchen Sie einen anderen Begriff, stellen Sie die Frage unserem KI-Berater oder fragen Sie uns direkt.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-6">
                 {telefon && (
@@ -175,6 +179,10 @@ export default async function SuchePage(props: SuchePageProps) {
                 )}
                 <ButtonLink href="/service-und-termin/kontakt" variant="outline" className="w-full sm:w-auto">
                   Kontakt
+                </ButtonLink>
+                {/* A-141: Der Berater übernimmt den Suchbegriff als Frage und sucht sofort, ohne Modell und ohne Netz. */}
+                <ButtonLink href={`/ki-berater#frage=${encodeURIComponent(begriff)}`} variant="outline" className="w-full sm:w-auto">
+                  KI-Berater fragen
                 </ButtonLink>
               </div>
             </div>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Karte } from './karten';
-import { falten, indexBauen, stamm, suchen, woerter } from './suche';
+import { falten, indexBauen, JE_QUELLE, stamm, suchen, THEMEN_VORRANG, woerter } from './suche';
 
 const karte = (id: string, titel: string, text: string, stufe: 1 | 2 | 3 = 2, stichworte: string[] = []): Karte => ({
   id,
@@ -25,7 +25,11 @@ describe('Suche im Gedächtnis (A-125)', () => {
     expect(falten('Schlüssel Größe')).toBe('schluessel groesse');
     expect(stamm('schliessungen')).toBe('schliess');
     expect(stamm('maß')).toBe('maß');
-    expect(woerter('Was kostet der Zylinder in 31 / 40?')).toEqual(['31/40', 'kostet', 'zylind', '31', '40']);
+    // A-141: „kostet“ gehört zum Fragegerüst wie „was“ und „der“; es zog Karten mit „Kostet …?“ im Titel nach oben.
+    expect(woerter('Was kostet der Zylinder in 31 / 40?')).toEqual(['31/40', 'zylind', '31', '40']);
+    // „dauert“ gehört ebenfalls zum Gerüst; „Länge“ bleibt als Gegenstand der Frage.
+    expect(woerter('Wie lange dauert die Länge?')).toEqual(['laeng']);
+    expect(woerter('Wie funktioniert und läuft die Fräsung?')).toEqual(['fraesung'].map(stamm));
   });
 
   it('findet die passende Karte und lässt den Kern aus', () => {
@@ -43,5 +47,35 @@ describe('Suche im Gedächtnis (A-125)', () => {
     expect(suchen(index, 'Was bedeutet das genau?')).toEqual([]);
     expect(suchen(index, 'Quantenphysik')).toEqual([]);
     expect(suchen(index, 'Zylinder Gefahrenfunktion Preise', 2)).toHaveLength(2);
+  });
+
+  it('gibt der Themenkarte bei fast gleicher Punktzahl Vorrang, nicht bei klar besserem Treffer (A-141)', () => {
+    const gleich = [
+      karte('a-daten', 'Sicherungskarte', 'Die Sicherungskarte gehört zur Schließung.', 3),
+      karte('b-thema', 'Sicherungskarte', 'Die Sicherungskarte gehört zur Schließung.', 2),
+    ];
+    // Ohne Vorrang entschiede bei Gleichstand die Kennung („a-daten“ vor „b-thema“).
+    expect(suchen(indexBauen(gleich), 'Sicherungskarte')[0].karte.id).toBe('b-thema');
+    expect(THEMEN_VORRANG).toBe(1.1);
+    const klar = [
+      karte('daten', 'Zusatzschlüssel PZ88', 'Zusatzschlüssel PZ88 bestellen: bis zu fünf Zusatzschlüssel je Zylinder.', 3),
+      karte('thema', 'Profilzylinder', 'Der PZ88 ist ein Profilzylinder von BKS.', 2),
+    ];
+    expect(suchen(indexBauen(klar), 'Zusatzschlüssel zum PZ88')[0].karte.id).toBe('daten');
+  });
+
+  it('nimmt höchstens zwei Abschnitte derselben Quelle (A-141)', () => {
+    const abschnitte = [
+      karte('themen/shop#1', 'Shop', 'Zylinder im Shop bestellen, Zylinder nach Maß.'),
+      karte('themen/shop#2', 'Shop', 'Zylinder im Shop bestellen, Zylinder mit Staffelpreis.'),
+      karte('themen/shop#3', 'Shop', 'Zylinder im Shop bestellen, Zylinder auf Anfrage.'),
+      karte('daten/magtec', 'ABUS Magtec', 'Der Magtec ist ein Zylinder.', 3),
+    ];
+    expect(JE_QUELLE).toBe(2);
+    expect(suchen(indexBauen(abschnitte), 'Zylinder bestellen').map((t) => t.karte.id)).toEqual([
+      'themen/shop#1',
+      'themen/shop#2',
+      'daten/magtec',
+    ]);
   });
 });

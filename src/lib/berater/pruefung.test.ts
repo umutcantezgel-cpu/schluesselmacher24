@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { angaben, pruefen, saetze } from './pruefung';
+import { angaben, betraege, pruefen, saetze } from './pruefung';
 
 const BELEG = [
   'BKS PZ88 31/40, Verschiedenschließend, ohne Gefahrenfunktion: 18,90 €. Telefon 06441 8056279, E-Mail info@schluesselmacher24.de.',
@@ -50,6 +50,20 @@ describe('Quellenprüfung der Antwort (A-125)', () => {
   it('hält Preise an ihrer Größe: alle Zahlen eines Satzes müssen in derselben Karte stehen', () => {
     expect(pruefen('Der PZ88 in 31/40 kostet 23,90 € [1].', KARTEN).text).toBe('Der PZ88 in 31/40 kostet 23,90 € [1].');
     expect(pruefen('Der PZ88 in 31/40 kostet 34,40 € [1].', KARTEN).text).toBe('');
+  });
+
+  it('liest Beträge mit Währung davor oder dahinter (A-141)', () => {
+    expect(betraege('18,90 € für 31/40, 4,95 Euro, 50 Cent, EUR 12 und € 7,00, dazu 3 mm und 2 Euroschlüssel')).toEqual(['18,90', '4,95', '50', '12', '7']);
+    expect(betraege('Kein Betrag: 31/40 mm, 3 Schlüssel, Europa 5')).toEqual([]);
+  });
+
+  it('deckt einen Betrag nur durch einen Betrag derselben Karte, nicht durch eine Ziffer (A-141, Gegenprüfung)', () => {
+    const karten = ['Das Beispiel 31/40 mm bedeutet 31 mm außen und 40 mm innen; 3 Schlüssel gehören dazu.', ...KARTEN];
+    const r = pruefen('Der BKS PZ88 in 31/40 kostet 3 Euro. Der PZ88 in 31/40 kostet 23,90 € [2].', karten);
+    expect(r.entfernt).toEqual(['Der BKS PZ88 in 31/40 kostet 3 Euro.']);
+    expect(r.text).toBe('Der PZ88 in 31/40 kostet 23,90 € [2].');
+    // Ohne Währung bleibt eine belegte Zahl eine Zahl: „3 Schlüssel“ steht so in der Karte.
+    expect(pruefen('Zu 31/40 gehören 3 Schlüssel.', karten).text).toBe('Zu 31/40 gehören 3 Schlüssel.');
   });
 
   it('lässt Erreichbarkeit nur im Wortlaut des Inhabers stehen (FA-23)', () => {

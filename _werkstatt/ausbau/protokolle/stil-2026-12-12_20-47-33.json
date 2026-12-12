@@ -1,0 +1,299 @@
+{
+  "skript": "stil",
+  "zeit": "2026-12-12T19:47:33.529Z",
+  "argumente": {
+    "_": [],
+    "routen": "/ki-berater,/suche?q=qxzvbn,/kundenservice,/kundenservice/haeufige-fragen,/informationsportal"
+  },
+  "seitenQuelle": "--routen",
+  "ansichten": [
+    {
+      "name": "/ki-berater",
+      "zeilen": 78,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 6,
+        "Floskel": 1,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 10,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Frage",
+          "typ": "Befund",
+          "auszug": "Welche Zylindergröße brauche ich?",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Frage",
+          "typ": "Befund",
+          "auszug": "Was kostet der BKS PZ88 in 31/40?",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Frage",
+          "typ": "Befund",
+          "auszug": "Was ist eine Sicherungskarte?",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Frage",
+          "typ": "Befund",
+          "auszug": "Welche Unterlagen brauche ich für einen Autoschlüssel?",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Frage",
+          "typ": "Befund",
+          "auszug": "Was regelt die DIN EN 1125?",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Frage",
+          "typ": "Befund",
+          "auszug": "Wie bekomme ich einen Schlüssel nach Code?",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/ki-berater"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/ki-berater"
+        }
+      ]
+    },
+    {
+      "name": "/suche?q=qxzvbn",
+      "zeilen": 64,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 1,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 4,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/suche?q=qxzvbn"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/suche?q=qxzvbn"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/suche?q=qxzvbn"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/suche?q=qxzvbn"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice",
+      "zeilen": 136,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice"
+        }
+      ]
+    },
+    {
+      "name": "/kundenservice/haeufige-fragen",
+      "zeilen": 176,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 3,
+        "Bindestrich": 5,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 9,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "…penschilds oder die Fahrzeug-Identifizierungsnummer.",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "…reichbar. Notdienst rund um die Uhr. Werkstatt und pers…",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/kundenservice/haeufige-fragen"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/kundenservice/haeufige-fragen"
+        }
+      ]
+    },
+    {
+      "name": "/informationsportal",
+      "zeilen": 238,
+      "zaehl": {
+        "Gedankenstrich": 1,
+        "Ausrufezeichen": 0,
+        "Emoji": 0,
+        "Frage": 0,
+        "Floskel": 2,
+        "Bindestrich": 2,
+        "Platzhalter": 0,
+        "Dreierreihe": 0,
+        "befunde": 5,
+        "hinweise": 0
+      },
+      "funde": [
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Gedankenstrich",
+          "typ": "Befund",
+          "auszug": "SCHLÜSSELMACHER24 – Inhaber Mina Saad",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Floskel",
+          "typ": "Befund",
+          "auszug": "Notdienst rund um die Uhr",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Autoschlüssel-Finder",
+          "quelle": "/informationsportal"
+        },
+        {
+          "regel": "Bindestrich",
+          "typ": "Befund",
+          "auszug": "Cookie-Einstellungen",
+          "quelle": "/informationsportal"
+        }
+      ]
+    }
+  ]
+}
