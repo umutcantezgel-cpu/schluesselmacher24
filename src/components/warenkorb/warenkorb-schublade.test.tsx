@@ -117,6 +117,42 @@ describe('WarenkorbSchublade', () => {
     expect(dialog().getAttribute('aria-hidden')).toBe('true');
   });
 
+  // A-111, Folgepaket: Die Falle greift auch, wenn der Fokus auf dem Panel selbst oder auf der Seite (BODY) liegt.
+  it('Fokusfalle: Tab und Umschalt+Tab bleiben im Panel, auch vom Panel selbst und von der Seite aus', () => {
+    rendern();
+    act(() => useWarenkorbSchublade.getState().oeffnen());
+    const panel = dialog();
+    expect(panel.getAttribute('tabindex')).toBe('-1');
+    const elemente = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])'));
+    const erstes = elemente[0];
+    const letztes = elemente[elemente.length - 1];
+    const tab = (shiftKey: boolean, ziel: Element) => {
+      const ereignis = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
+      act(() => {
+        ziel.dispatchEvent(ereignis);
+      });
+      return ereignis;
+    };
+
+    act(() => letztes.focus());
+    expect(tab(false, letztes).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(erstes);
+    expect(tab(true, erstes).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(letztes);
+
+    // Klick auf eine freie Stelle: Der Fokus liegt auf dem Panel; Umschalt+Tab führt zum letzten Element.
+    act(() => panel.focus());
+    expect(document.activeElement).toBe(panel);
+    expect(tab(true, panel).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(letztes);
+
+    // Fokus verloren (BODY): Tab führt zum ersten Element des Panels, nicht auf die Seite dahinter.
+    act(() => (document.activeElement as HTMLElement | null)?.blur());
+    expect(document.activeElement).toBe(document.body);
+    expect(tab(false, document.body).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(erstes);
+  });
+
   it('schließt über den Schließen-Knopf', () => {
     rendern();
     act(() => useWarenkorbSchublade.getState().oeffnen());

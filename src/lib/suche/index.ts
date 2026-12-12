@@ -137,6 +137,23 @@ function mitHerkunft(eintraege: SucheEintrag[], herkunft: ReadonlyMap<SucheEintr
   });
 }
 
+/**
+ * Gleicher Titel mit gleichem Ziel steht nur einmal im Index (A-111, Folgepaket). Die Shop-Kategorie geht der
+ * gleichnamigen Leistung vor, weil die Ergebnisseite Produkte zuerst zeigt (A-110, P8). Gleiche Titel mit
+ * verschiedenen Zielen bleiben und erhalten ihren Menübereich als Hinweis (`mitHerkunft`).
+ */
+function ohneDoppelte(eintraege: SucheEintrag[]): SucheEintrag[] {
+  const schluessel = (e: SucheEintrag) => `${normalisiere(e.titel)}|${e.href}`;
+  const produkte = new Set(eintraege.filter((e) => e.bereich === 'Produkte').map(schluessel));
+  const gesehen = new Set<string>();
+  return eintraege.filter((e) => {
+    const k = schluessel(e);
+    if ((e.bereich !== 'Produkte' && produkte.has(k)) || gesehen.has(k)) return false;
+    gesehen.add(k);
+    return true;
+  });
+}
+
 /** Baut den Index aus den Quelldaten. Reine Funktion: gleiche Eingabe, gleicher Index. */
 export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
   const eintraege: SucheEintrag[] = [];
@@ -238,7 +255,7 @@ export function baueIndex(quellen: SucheQuellen): SucheEintrag[] {
     }
   }
 
-  return mitHerkunft(eintraege, herkunft);
+  return mitHerkunft(ohneDoppelte(eintraege), herkunft);
 }
 
 /** Kurzformen einer Marke aus der Fahrzeugsuche („vw“ für Volkswagen), ohne die, die schon im Namen stehen. */

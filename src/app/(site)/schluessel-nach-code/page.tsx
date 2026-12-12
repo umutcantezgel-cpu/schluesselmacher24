@@ -27,6 +27,7 @@ import { shopDaten } from './shop-daten';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
+import { CodeAnfrageKnopf } from './code-anfrage-knopf';
 
 const ROUTE = 'schluessel-nach-code';
 
@@ -166,9 +167,9 @@ export default async function SchluesselNachCodePage() {
         bereich="schluessel-nach-code"
         actions={
           ohneProdukte ? (
-            <ButtonLink href={CODE_ANFRAGE_PFAD} size="lg" pfeil>
+            <CodeAnfrageKnopf size="lg" pfeil>
               Code anfragen
-            </ButtonLink>
+            </CodeAnfrageKnopf>
           ) : direktkauf ? (
             <ButtonLink href="#codelinien" size="lg" pfeil>
               Nach Code bestellen
@@ -226,9 +227,9 @@ export default async function SchluesselNachCodePage() {
                 So schützen wir Ihr Schloss vor Unbefugten. Wir melden uns mit einem Angebot oder einer Rückfrage.
               </p>
               <div className="mt-6">
-                <ButtonLink href={CODE_ANFRAGE_PFAD} pfeil>
+                <CodeAnfrageKnopf pfeil>
                   Code anfragen
-                </ButtonLink>
+                </CodeAnfrageKnopf>
               </div>
             </div>
             <KleineZeichnung bildId="DE-05" groesse={120} className="ml-auto" />
@@ -334,9 +335,9 @@ export default async function SchluesselNachCodePage() {
         }
         aktion={
           !direktkauf ? (
-            <ButtonLink href={CODE_ANFRAGE_PFAD} variant="outline">
+            <CodeAnfrageKnopf variant="outline">
               Code anfragen
-            </ButtonLink>
+            </CodeAnfrageKnopf>
           ) : (
             <ButtonLink href="#codelinien" variant="outline">
               Schlüssel finden

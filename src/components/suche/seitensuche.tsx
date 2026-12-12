@@ -32,6 +32,8 @@ import type { Verfuegbarkeit } from '@/lib/types';
  */
 export interface SeitensucheProps {
   variante: 'kopf' | 'mobil' | 'menue';
+  /** Vorbelegung des Feldes, etwa der Suchbegriff auf der Ergebnisseite (A-111, Folgepaket). */
+  startwert?: string;
   className?: string;
 }
 
@@ -149,14 +151,14 @@ export function VorschlagInhalt({ treffer, teile }: VorschlagInhaltProps) {
   );
 }
 
-export function Seitensuche({ variante, className }: SeitensucheProps) {
+export function Seitensuche({ variante, startwert = '', className }: SeitensucheProps) {
   const basis = useId();
   const feldId = `${basis}-feld`;
   const listeId = `${basis}-liste`;
   const optionId = (i: number) => `${basis}-vorschlag-${i}`;
 
-  const [eingabe, setEingabe] = useState('');
-  const [verzoegert, setVerzoegert] = useState('');
+  const [eingabe, setEingabe] = useState(startwert);
+  const [verzoegert, setVerzoegert] = useState(startwert);
   const [offen, setOffen] = useState(false);
   const [aktiv, setAktiv] = useState(-1);
   const [modul, setModul] = useState<SucheModul | null>(null);
@@ -288,7 +290,8 @@ export function Seitensuche({ variante, className }: SeitensucheProps) {
         enterKeyHint="search"
         placeholder="Produkt, Schlüsselcode oder Leistung suchen"
         className={cn(
-          'w-full rounded-feld border border-input bg-surface text-foreground placeholder:text-foreground-subtle zeiger:hover:border-foreground-muted focus-visible:border-ring',
+          // Schmale Felder kürzen den Platzhalter mit Auslassungszeichen statt ihn hart abzuschneiden (A-111, Folgepaket).
+          'w-full text-ellipsis rounded-feld border border-input bg-surface text-foreground placeholder:text-foreground-subtle zeiger:hover:border-foreground-muted focus-visible:border-ring',
           'transition-[border-color,box-shadow] duration-quick ease-standard',
           variante === 'kopf' ? 'h-14 pl-5 pr-14 text-[1.125rem]' : 'h-12 pl-12 pr-4 text-eingabe',
         )}

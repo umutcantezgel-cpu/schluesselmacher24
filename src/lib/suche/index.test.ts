@@ -132,6 +132,20 @@ describe('baueIndex', () => {
     expect(eindeutig.every((e) => e.hinweis === undefined)).toBe(true);
   });
 
+  it('führt gleichen Titel mit gleichem Ziel nur einmal; die Shop-Kategorie geht der Leistung vor (A-111)', () => {
+    const schluessel = (e: SucheEintrag) => `${normalisiere(e.titel)}|${e.href}`;
+    const zahl = new Map<string, number>();
+    for (const e of eintraege) zahl.set(schluessel(e), (zahl.get(schluessel(e)) ?? 0) + 1);
+    expect([...zahl.values()].every((n) => n === 1)).toBe(true);
+    // Die Hauptkategorie der Codeprodukte und die Leistung gleichen Namens führen zum selben Ziel: Es bleibt die Kategorie.
+    const kategorie = defaults.kategorien().find((k) => k.art === 'codeprodukte' && !k.eltern)!;
+    const gleich = eintraege.filter((e) => e.titel === kategorie.name && e.href === kategorie.ziel);
+    expect(gleich).toHaveLength(1);
+    expect(gleich[0]).toMatchObject({ bereich: 'Produkte', typ: 'Kategorie' });
+    // Gleicher Titel mit anderem Ziel bleibt (Menübereich als Hinweis, siehe oben).
+    expect(eintraege.filter((e) => e.titel === 'Schlüssel nachbestellen').length).toBeGreaterThan(1);
+  });
+
   it('lädt die Standarddaten ohne Musterlinien', async () => {
     const geladen = await ladeIndex();
     expect(geladen.some((e) => e.bereich === 'Leistungen')).toBe(true);

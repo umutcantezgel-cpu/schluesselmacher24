@@ -234,7 +234,7 @@ describe('Menü: Dialog, Schleier, Tastatur (beide Breiten)', () => {
     zeichnen();
     expect(panel().getAttribute('role')).toBe('dialog');
     expect(panel().hasAttribute('inert')).toBe(true);
-    expect(panel().className).toContain('invisible translate-x-full');
+    expect(panel().className).toContain('invisible translate-x-full transition-[transform,visibility]');
     expect(panel().querySelector('nav')).toBeNull();
     expect(schleier().className).toContain('invisible opacity-0');
   });
@@ -247,8 +247,10 @@ describe('Menü: Dialog, Schleier, Tastatur (beide Breiten)', () => {
     expect(p.getAttribute('aria-modal')).toBe('true');
     expect(p.getAttribute('aria-label')).toBe('Menü');
     expect(p.className).toContain('fixed inset-y-0 right-0 z-drawer');
-    expect(p.className).toContain('transition-[transform,visibility] duration-base ease-standard ruhig:transition-none');
-    expect(p.className).toContain('visible translate-x-0 shadow-overlay');
+    expect(p.className).toContain('duration-base ease-standard ruhig:transition-none');
+    // Sichtbar sofort, damit der Fokus im ersten Bild ankommt; nur das Schließen wartet auf das Gleiten (A-131).
+    expect(p.className).toContain('visible translate-x-0 shadow-overlay transition-transform');
+    expect(p.className).not.toContain('visibility');
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Menü schließen');
     expect(document.body.style.overflow).toBe('hidden');
     expect(schleier().className).toContain('fixed inset-0 z-overlay bg-surface-ink/70');
@@ -310,6 +312,27 @@ describe('Menü: Dialog, Schleier, Tastatur (beide Breiten)', () => {
     expect(document.activeElement).toBe(erstes);
     expect(taste('Tab', true).defaultPrevented).toBe(true);
     expect(document.activeElement).toBe(letztes);
+  });
+
+  // A-111, Folgepaket: Die Falle greift auch, wenn der Fokus auf dem Panel selbst oder auf der Seite (BODY) liegt.
+  it.each([true, false])('Fokusfalle greift auch vom Panel selbst und von der Seite aus (breit: %s)', (istBreit) => {
+    breit = istBreit;
+    zeichnen();
+    oeffnen();
+    expect(panel().getAttribute('tabindex')).toBe('-1');
+    const elemente = bedienbar();
+    const erstes = elemente[0];
+    const letztes = elemente[elemente.length - 1];
+
+    act(() => panel().focus());
+    expect(document.activeElement).toBe(panel());
+    expect(taste('Tab', true, panel()).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(letztes);
+
+    act(() => (document.activeElement as HTMLElement | null)?.blur());
+    expect(document.activeElement).toBe(document.body);
+    expect(taste('Tab', false, document.body).defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(erstes);
   });
 
   it('ein Klick auf einen Link schließt (auch Anker auf derselben Seite)', () => {
@@ -456,8 +479,9 @@ describe('Menü unter 1024 px: Vollbild von rechts, Ebenen schieben nach', () =>
     expect(auto.getAttribute('aria-expanded')).toBe('true');
     const ebene2 = document.getElementById(auto.getAttribute('aria-controls')!)!;
     expect(ebene2.hasAttribute('inert')).toBe(false);
-    expect(ebene2.className).toContain('visible translate-x-0');
-    expect(ebene2.className).toContain('transition-[transform,visibility] duration-base ease-standard ruhig:transition-none');
+    expect(ebene2.className).toContain('visible translate-x-0 transition-transform');
+    expect(ebene2.className).toContain('duration-base ease-standard ruhig:transition-none');
+    expect(ebene2.className).not.toContain('visibility');
     expect(auto.closest('[inert]')).not.toBeNull();
     const zurueck2 = ebene2.querySelector('button')!;
     expect(zurueck2.textContent).toBe('Zurück');
@@ -479,7 +503,7 @@ describe('Menü unter 1024 px: Vollbild von rechts, Ebenen schieben nach', () =>
 
     klick(document.activeElement);
     expect(document.activeElement).toBe(leistungen);
-    expect(ebene3.className).toContain('invisible translate-x-full');
+    expect(ebene3.className).toContain('invisible translate-x-full transition-[transform,visibility]');
     klick(zurueck2);
     expect(document.activeElement).toBe(auto);
     expect(auto.getAttribute('aria-expanded')).toBe('false');

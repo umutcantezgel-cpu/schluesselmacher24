@@ -91,6 +91,7 @@ export function HilfeBlock({
           )}
           {rueckruf && (
             <li>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF, verlassen-warnung.ts) */}
               <a href={RUECKRUF_HREF} className="inline-flex min-h-touch items-center font-semibold text-accent underline">
                 Rückruf erbitten
               </a>
@@ -139,6 +140,7 @@ export function AbsendeFehler({
         ) : (
           <>
             {' '}oder{' '}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- bewusst volle Navigation, damit die Rückfrage vor dem Verlassen greift (RUECKRUF_HREF, verlassen-warnung.ts) */}
             <a href={RUECKRUF_HREF} className="font-semibold text-accent underline">
               erbitten Sie einen Rückruf
             </a>

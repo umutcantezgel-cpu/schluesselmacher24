@@ -8,7 +8,6 @@ import {
   useState,
   useSyncExternalStore,
   type Dispatch,
-  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type RefObject,
   type SetStateAction,
@@ -204,14 +203,17 @@ function staffel(index: number) {
 }
 
 /** Ebene des schmalen Menüs; die Ebenen schieben von rechts nach. */
-const EBENE =
-  'absolute inset-0 overflow-y-auto overscroll-contain bg-surface pb-safe-area transition-[transform,visibility] duration-base ease-standard ruhig:transition-none';
+const EBENE = 'absolute inset-0 overflow-y-auto overscroll-contain bg-surface pb-safe-area duration-base ease-standard ruhig:transition-none';
 
+/**
+ * Sichtbar wird eine Ebene sofort, unsichtbar erst nach dem Gleiten: Der Fokus folgt im selben Bild auf „Zurück“
+ * oder den Eintrag, und eine noch unsichtbare Ebene nähme ihn nicht an (Browserprüfung A-131).
+ */
 function ebeneKlassen(nummer: MenueAuswahl['ebene'], aktuell: MenueAuswahl['ebene']): string {
-  if (nummer === aktuell) return 'visible translate-x-0';
+  if (nummer === aktuell) return 'visible translate-x-0 transition-transform';
   // Darunterliegende Ebenen bleiben stehen; die neue schiebt sich darüber.
-  if (nummer < aktuell) return 'invisible translate-x-0';
-  return 'invisible translate-x-full';
+  if (nummer < aktuell) return 'invisible translate-x-0 transition-[transform,visibility]';
+  return 'invisible translate-x-full transition-[transform,visibility]';
 }
 
 /* --------------------------------------------------------------------------
@@ -292,23 +294,30 @@ export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, 
     return () => document.removeEventListener('keydown', taste);
   }, [offen, onSchliessen]);
 
-  // Fokusfalle: Tab und Umschalt+Tab bleiben im Panel.
-  const fokusFalle = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Tab') return;
-    const elemente = fokussierbare(panelRef.current);
-    if (elemente.length === 0) return;
-    const erstes = elemente[0];
-    const letztes = elemente[elemente.length - 1];
-    const aktiv = document.activeElement;
-    const drinnen = elemente.some((element) => element === aktiv);
-    if (event.shiftKey && (aktiv === erstes || !drinnen)) {
-      event.preventDefault();
-      letztes.focus();
-    } else if (!event.shiftKey && (aktiv === letztes || !drinnen)) {
-      event.preventDefault();
-      erstes.focus();
-    }
-  };
+  // Fokusfalle: Tab und Umschalt+Tab bleiben im Panel. Sie hört auf dem Dokument, damit sie auch greift, wenn der
+  // Fokus auf der Seite (BODY) oder dem Panel selbst liegt, etwa nach einem Klick auf eine freie Stelle im Panel
+  // (A-111, Folgepaket): Dann führt Tab zum ersten, Umschalt+Tab zum letzten Element des Panels.
+  useEffect(() => {
+    if (!offen) return;
+    const taste = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || event.defaultPrevented) return;
+      const elemente = fokussierbare(panelRef.current);
+      if (elemente.length === 0) return;
+      const erstes = elemente[0];
+      const letztes = elemente[elemente.length - 1];
+      const aktiv = document.activeElement;
+      const drinnen = elemente.some((element) => element === aktiv);
+      if (event.shiftKey && (aktiv === erstes || !drinnen)) {
+        event.preventDefault();
+        letztes.focus();
+      } else if (!event.shiftKey && (aktiv === letztes || !drinnen)) {
+        event.preventDefault();
+        erstes.focus();
+      }
+    };
+    document.addEventListener('keydown', taste);
+    return () => document.removeEventListener('keydown', taste);
+  }, [offen]);
 
   // Ein Klick auf einen Link schließt (auch Anker auf derselben Seite, bei denen sich der Pfad nicht ändert).
   const beiLinkKlick = (event: ReactMouseEvent<HTMLElement>) => {
@@ -346,12 +355,16 @@ export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, 
         aria-modal="true"
         aria-label="Menü"
         inert={!offen}
-        onKeyDown={fokusFalle}
+        // Ein Klick auf eine freie Stelle setzt den Fokus aufs Panel statt auf die Seite dahinter.
+        tabIndex={-1}
         data-nicht-drucken=""
+        // Sichtbarkeit beim Öffnen sofort, beim Schließen erst nach dem Hinausgleiten: Mit Übergang auf `visibility`
+        // wäre das Panel im ersten Bild noch unsichtbar, und der Fokus auf „Menü schließen“ ginge ins Leere
+        // (Browserprüfung A-131, Folgepaket A-111).
         className={cn(
-          'fixed inset-y-0 right-0 z-drawer flex w-full flex-col bg-surface pt-safe md:w-[28rem] lg:w-[820px]',
-          'transition-[transform,visibility] duration-base ease-standard ruhig:transition-none',
-          offen ? 'visible translate-x-0 shadow-overlay' : 'invisible translate-x-full',
+          'fixed inset-y-0 right-0 z-drawer flex w-full flex-col bg-surface pt-safe outline-none md:w-[28rem] lg:w-[820px]',
+          'duration-base ease-standard ruhig:transition-none',
+          offen ? 'visible translate-x-0 shadow-overlay transition-transform' : 'invisible translate-x-full transition-[transform,visibility]',
         )}
       >
         {durchlauf > 0 &&

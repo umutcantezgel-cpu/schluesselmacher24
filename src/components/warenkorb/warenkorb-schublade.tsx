@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -165,21 +165,30 @@ export function WarenkorbSchublade() {
     return () => document.removeEventListener('keydown', taste);
   }, [offen, schliessen]);
 
-  // Fokusfalle: Tab und Shift+Tab bleiben im Panel.
-  const fokusFalle = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Tab') return;
-    const elemente = fokussierbare(panelRef.current);
-    if (elemente.length === 0) return;
-    const erstes = elemente[0];
-    const letztes = elemente[elemente.length - 1];
-    if (event.shiftKey && document.activeElement === erstes) {
-      event.preventDefault();
-      letztes.focus();
-    } else if (!event.shiftKey && document.activeElement === letztes) {
-      event.preventDefault();
-      erstes.focus();
-    }
-  };
+  // Fokusfalle: Tab und Shift+Tab bleiben im Panel. Sie hört auf dem Dokument, damit sie auch greift, wenn der
+  // Fokus auf der Seite (BODY) oder dem Panel selbst liegt, etwa nach einem Klick auf eine freie Stelle oder nachdem
+  // eine Position samt ihrem Knopf entfernt wurde (A-111, Folgepaket).
+  useEffect(() => {
+    if (!offen) return;
+    const taste = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || event.defaultPrevented) return;
+      const elemente = fokussierbare(panelRef.current);
+      if (elemente.length === 0) return;
+      const erstes = elemente[0];
+      const letztes = elemente[elemente.length - 1];
+      const aktiv = document.activeElement;
+      const drinnen = elemente.some((element) => element === aktiv);
+      if (event.shiftKey && (aktiv === erstes || !drinnen)) {
+        event.preventDefault();
+        letztes.focus();
+      } else if (!event.shiftKey && (aktiv === letztes || !drinnen)) {
+        event.preventDefault();
+        erstes.focus();
+      }
+    };
+    document.addEventListener('keydown', taste);
+    return () => document.removeEventListener('keydown', taste);
+  }, [offen]);
 
   const zeigen = geladen ? items : [];
   // Dieselbe Summe wie auf der Warenkorbseite: Stückpreis mal Menge, ohne Versand.
@@ -202,9 +211,10 @@ export function WarenkorbSchublade() {
         aria-label="Warenkorb"
         aria-hidden={offen ? undefined : true}
         inert={!offen}
-        onKeyDown={fokusFalle}
+        // Ein Klick auf eine freie Stelle setzt den Fokus aufs Panel statt auf die Seite dahinter.
+        tabIndex={-1}
         className={cn(
-          'fixed inset-y-0 right-0 z-drawer flex w-[min(440px,100vw)] flex-col bg-surface',
+          'fixed inset-y-0 right-0 z-drawer flex w-[min(440px,100vw)] flex-col bg-surface outline-none',
           'transition-transform ruhig:transition-none',
           offen ? 'translate-x-0 shadow-overlay duration-slow ease-enter' : 'translate-x-full duration-base ease-standard',
         )}

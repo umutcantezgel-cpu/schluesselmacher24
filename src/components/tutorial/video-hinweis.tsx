@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 // Absoluter Pfad, damit ein Alias in next.config.ts ihn ohne Schalter durch `video-rahmen-aus.tsx` ersetzen kann (A-076).
 import { VideoRahmen } from '@/components/tutorial/video-rahmen';
@@ -82,9 +83,9 @@ export function VideoEinbettung({
       </VideoRahmen>
       <p className="mt-3 max-w-measure text-small text-foreground-muted">
         {VIDEO_DATEN_SATZ}{' '}
-        <a href={VIDEO_DATENSCHUTZ_HREF} className="font-semibold text-accent underline">
+        <Link href={VIDEO_DATENSCHUTZ_HREF} className="font-semibold text-accent underline">
           Mehr in der Datenschutzerklärung
-        </a>
+        </Link>
         .
       </p>
     </>

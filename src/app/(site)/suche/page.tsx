@@ -20,7 +20,9 @@ import { telefonLink } from '@/lib/telefon';
  * über das Formular. Die Seite ist nicht für Suchmaschinen bestimmt. Reihenfolge: Produkte (Artikel als Kaufkarten,
  * Codelinien und Kategorien als Liste), dann Leistungen, Fahrzeuge und Ratgeber. Ohne Treffer: Anruf oder Kontakt.
  * Fahrzeuge (FZ-28, A-119): Marken- und Modellseiten, dazu alle passenden Reihen aus dem Katalog beider Klassen mit
- * demselben Ziel wie in der Fahrzeugübersicht. */
+ * demselben Ziel wie in der Fahrzeugübersicht.
+ * Folgepaket A-111: Das Feld zeigt den Suchbegriff; sieht er wie ein Schlüsselcode aus, steht der Code-Vorschlag wie im
+ * Suchfeld unter den Produkten (zu LG18-S4). */
 
 export const metadata: Metadata = {
   title: 'Suche',
@@ -63,7 +65,7 @@ export default async function SuchePage(props: SuchePageProps) {
     begriff.length >= 2
       ? fahrzeugTreffer(begriff, fahrzeugQuelle([...katalogIndex(katalog, 'pkw'), ...katalogIndex(katalog, 'kraftrad')], zielMarken(makes), { kraftrad }))
       : [];
-  const gruppen = sucheGruppen(index, begriff, Number.POSITIVE_INFINITY, false, fahrzeuge);
+  const gruppen = sucheGruppen(index, begriff, Number.POSITIVE_INFINITY, true, fahrzeuge);
   const anzahl = gruppen.reduce((summe, gruppe) => summe + gruppe.treffer.length, 0);
   const telefon = telefonLink(settings.company.phone);
 
@@ -84,7 +86,8 @@ export default async function SuchePage(props: SuchePageProps) {
       <PageHeader title="Suche" art="arbeit" />
       <div className="shell pb-section-tight">
         <div className="max-w-[560px]">
-          <Seitensuche variante="mobil" />
+          {/* key: Ein neuer Begriff setzt das Feld neu, auch bei einem Wechsel innerhalb der App. */}
+          <Seitensuche key={begriff} variante="mobil" startwert={begriff} />
         </div>
 
         {begriff === '' && <p className="mt-8 text-body text-foreground-muted">Geben Sie oben einen Begriff ein.</p>}

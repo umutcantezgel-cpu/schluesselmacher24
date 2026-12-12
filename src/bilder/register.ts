@@ -767,7 +767,7 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     pfad: 'src/bilder/leistungen/sm24-l03-autoschluessel-rohlinge.webp',
     breite: 1920,
     hoehe: 1440,
-    alt: 'Sortierte Rohlinge für Autoschlüssel in einem Wandregal ohne Beschriftung',
+    alt: 'Sortierte Rohlinge für Autoschlüssel in einem Fächerregal aus Metall, ohne Beschriftung',
     symbolbild: false,
   },
   L04: {
@@ -1154,7 +1154,7 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     pfad: 'src/bilder/leistungen/sm24-l50-kopf-seniorenmobil.webp',
     breite: 1920,
     hoehe: 1080,
-    alt: 'Bedienpult eines Seniorenmobils mit steckendem Zündschlüssel',
+    alt: 'Lenker und Bedienpult eines Seniorenmobils von der Fahrerseite, im Zündschloss steckt ein Schlüssel',
     symbolbild: false,
   },
   L51: {

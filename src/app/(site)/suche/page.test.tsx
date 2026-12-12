@@ -156,6 +156,23 @@ describe('Ergebnisseite /suche', () => {
     }
   });
 
+  it('zeigt den Suchbegriff im Feld der Ergebnisseite (A-111)', async () => {
+    const html = await seite('Golf');
+    expect(html).toContain('value="Golf"');
+    const leer = await seite();
+    expect(leer).toContain('value=""');
+  });
+
+  it('zeigt bei einem Schlüsselcode den Code-Vorschlag unter den Produkten (A-111, zu LG18-S4)', async () => {
+    const html = await seite('C214');
+    expect(html).not.toContain('haben wir keine Seite gefunden');
+    expect(html).toContain('>Produkte<');
+    expect(html).toContain('href="/schluessel-nach-code?code=C214#codelinien"');
+    expect(html).toContain('Schlüssel nach Code: C214');
+    // Wörter ohne Ziffern sind kein Code: der Leerzustand bleibt.
+    expect(await seite('Fahrradschloss')).toContain('haben wir keine Seite gefunden');
+  });
+
   it('zeigt Beispiel-Artikel nie als Treffer', async () => {
     const artikel = defaults.standardArticles()[0];
     const html = await seite(artikel.name);
