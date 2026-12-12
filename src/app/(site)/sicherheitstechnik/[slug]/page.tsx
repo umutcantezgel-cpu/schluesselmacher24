@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation';
 
 import { getServicePage, getServicePages, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
+import { leistungsWissen } from '@/lib/leistungen/wissen';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
+import { LeistungsWissen, zeigtWissen } from '@/components/leistung/leistungs-wissen';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
@@ -121,11 +123,13 @@ export default async function SecurityDetailPage(props: PageProps) {
   });
 
   // Flächen wechseln: Umfang weiß, danach abwechselnd in der Folge, in der die Abschnitte wirklich erscheinen
-  // (Kaufen, Artikel, Recht, Weitere, Passende Seiten; A-118).
+  // (Kaufen, Artikel, Normen und Begriffe, Recht, Weitere, Passende Seiten; A-118, A-145).
   const zeigtKauf = !!(kaufwege && kaufDaten?.zeigen && kaufkarten(kaufwege, kaufDaten).length > 0);
-  const [toneKauf, toneArtikel, toneRecht, toneWeitere, toneLinks] = wechselndeFlaechen([
+  const wissen = leistungsWissen(page.slug);
+  const [toneKauf, toneArtikel, toneWissen, toneRecht, toneWeitere, toneLinks] = wechselndeFlaechen([
     zeigtKauf,
     !!artikelTreffer,
+    zeigtWissen(wissen),
     showLegal,
     others.length > 0,
     true,
@@ -200,6 +204,9 @@ export default async function SecurityDetailPage(props: PageProps) {
 
       {/* Artikel der passenden Shop-Kategorie, sobald veröffentlichte da sind */}
       <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} tone={toneArtikel} />
+
+      {/* Normen und Fachbegriffe zur Leistung, nur wo die Zuordnung eindeutig ist (M2-T05) */}
+      <LeistungsWissen wissen={wissen} tone={toneWissen} />
 
       {/* Recht und Verantwortung, wenn die Leistung es berührt: Kasten mit Haarlinien */}
       {showLegal && (

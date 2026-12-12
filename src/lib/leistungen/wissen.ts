@@ -1,0 +1,92 @@
+import { lexikon, lexikonAnker, type LexikonEintrag } from '@/lib/portal/lexikon';
+import { normAnker, normen, type NormEintrag } from '@/lib/portal/normen';
+
+/*
+ * Normen und Fachbegriffe je Leistungsseite (M2-T05, A-145). Die Zuordnung steht im Code, weil die
+ * Leistungsseiten aus dem Backend kommen. Zugeordnet ist nur, was der Text der Leistung selbst nennt: Bauteil,
+ * Maß oder Funktion. Seiten ohne eindeutigen Bezug bleiben ohne Abschnitt (R3, R4).
+ */
+export const LEISTUNGS_WISSEN: Readonly<Record<string, { normen: readonly string[]; begriffe: readonly string[] }>> = {
+  // Tür- und Schließtechnik
+  'profilzylinder-und-spezialzylinder': {
+    normen: ['din-en-1303', 'din-18252', 'din-en-15684'],
+    begriffe: ['mass-a-und-b', 'doppelzylinder', 'knaufzylinder', 'halbzylinder', 'gleichschliessend'],
+  },
+  einsteckschloesser: {
+    normen: ['din-en-12209', 'din-18251'],
+    begriffe: ['einsteckschloss', 'dornmass', 'entfernung', 'falle-und-riegel'],
+  },
+  mehrfachverriegelungen: {
+    normen: ['din-18251'],
+    begriffe: ['mehrfachverriegelung', 'falle-und-riegel', 'schliessblech'],
+  },
+  schutzbeschlaege: {
+    normen: ['din-18257', 'din-en-1906'],
+    begriffe: ['schutzbeschlag', 'zylinderabdeckung', 'ziehschutz'],
+  },
+  tuerschliesser: {
+    normen: ['din-en-1154', 'din-en-1155'],
+    begriffe: ['tuerschliesser', 'feststellanlage'],
+  },
+  'panik-und-fluchttuertechnik': {
+    normen: ['din-en-179', 'din-en-1125', 'din-en-13637', 'asr-a2-3'],
+    begriffe: ['panikschloss', 'panikfunktion', 'notausgangsverschluss', 'paniktuerverschluss'],
+  },
+  'reparatur-und-austausch': {
+    normen: ['din-18251'],
+    begriffe: ['einsteckschloss', 'dornmass', 'profilzylinder', 'schliessblech'],
+  },
+  'montage-und-anpassung': {
+    normen: [],
+    begriffe: ['schliessblech', 'falle-und-riegel'],
+  },
+  // Sicherheitstechnik
+  aussenhautsicherung: {
+    normen: ['din-en-1627'],
+    begriffe: [],
+  },
+  'mechanischer-schutz': {
+    normen: ['din-18257', 'din-en-1627'],
+    begriffe: ['schutzbeschlag', 'ziehschutz', 'bohrschutz'],
+  },
+  'kombinierte-konzepte': {
+    normen: ['din-en-1627'],
+    begriffe: ['zutrittskontrolle', 'online-offline-system'],
+  },
+};
+
+export interface WissenNorm {
+  id: string;
+  kennung: string;
+  kurz: string;
+  fuerSie: string;
+  href: string;
+}
+
+export interface WissenBegriff {
+  id: string;
+  begriff: string;
+  /** Erster Absatz des Lexikoneintrags. */
+  text: string;
+  href: string;
+}
+
+/** Normen und Begriffe einer Leistung in der Reihenfolge der Zuordnung; ohne Eintrag `null`. */
+export function leistungsWissen(slug: string): { normen: WissenNorm[]; begriffe: WissenBegriff[] } | null {
+  const zuordnung = LEISTUNGS_WISSEN[slug];
+  if (!zuordnung) return null;
+
+  const normNachId = new Map<string, NormEintrag>(normen().map((e) => [e.id, e]));
+  const begriffNachId = new Map<string, LexikonEintrag>(lexikon().map((e) => [e.id, e]));
+
+  return {
+    normen: zuordnung.normen.flatMap((id) => {
+      const e = normNachId.get(id);
+      return e ? [{ id, kennung: e.kennung, kurz: e.kurz, fuerSie: e.fuerSie, href: `/informationsportal/normen#${normAnker(id)}` }] : [];
+    }),
+    begriffe: zuordnung.begriffe.flatMap((id) => {
+      const e = begriffNachId.get(id);
+      return e ? [{ id, begriff: e.begriff, text: e.text[0], href: `/informationsportal/lexikon#${lexikonAnker(id)}` }] : [];
+    }),
+  };
+}

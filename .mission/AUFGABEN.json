@@ -305,9 +305,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-145: Normen und Fachbegriffe auf 11 Leistungsseiten, 9 über 300 Wörtern, Rest MA-88",
+      "notes": "",
+      "done_at": "2026-12-12 23:34 UTC",
+      "done_ts": 1797118494.8936272
     },
     {
       "id": "M2-T06",

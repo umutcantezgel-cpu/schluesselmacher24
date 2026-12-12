@@ -1716,7 +1716,7 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Nachtrag zu A-142: Die volle Testreihe fand einen Test, den der gezielte Lauf von A-142 nicht abdeckte. `schliessanlagen/page.test.tsx` zählt die Fotos außerhalb des Kaufabschnitts und sah das Signaturmotiv als viertes Bild. Der Test nimmt jetzt das Motiv „Kern“ heraus, verlangt, dass es da ist, und zählt weiter genau drei Fotos. Die Erwartung ist damit strenger, nicht lockerer. `main` war nicht betroffen.
 - Prüfungen (Skill verify, 13.12.): tsc 0, ESLint 0, Unit 450 Dateien mit 7566 Tests grün (2 übersprungen), Build ohne Fehler. Browser bei 390 und 1440 px auf Start, KI-Berater, Customizing, Service und Termin, Kontakt, Gleichschließung und Schließanlagen (14 Ansichten) ohne Mangel. Gemessene Animation der Überschriften: auf Start, Schließanlagen, Kundenservice und Shop nur der erste Kopf mit `sm24-titel-maske`, alle weiteren `none`.
 
-## A-144 · M2-T06: Anfrageseiten erklären Ablauf, Unterlagen, Nachweis und Antwortweg (2026-12-13 00:45, Orchestrator)
+## A-144 · M2-T06: Anfrageseiten erklären Ablauf, Unterlagen, Nachweis und Antwortweg (2026-12-13 00:28, Orchestrator)
 
 - Anlass: Mission „Portal und Sortiment“, Meilenstein M2 (dünne Seiten). Die Erhebung M2-T01 (Onpage-Lauf 13.12.) fand 68 indexierbare Seiten unter 300 Wörtern, darunter neun Anfrage- und Formularseiten mit 129 bis 276 Wörtern.
 - Entscheidung:
@@ -1731,3 +1731,16 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 
 ### Livegang 38 (2026-12-13 00:26)
 - main per Fast-Forward 25055082 → d6fcaf09 (A-142, A-143). Ausgeliefert ab 00:21:19. `livegang/lauf.sh`: http, Vergleich und Tiefenvergleich ohne Fehler, robots.txt unverändert, alle fünf Nebendomains leiten mit 308 auf www.schluesselmacher24.de.
+
+## A-145 · M2-T05: Leistungsseiten mit Normen und Fachbegriffen (2026-12-13 00:40, Orchestrator)
+
+- Anlass: M2 (dünne Seiten). 16 der 17 Leistungsseiten unter Tür- und Schließtechnik und Sicherheitstechnik lagen nach der Erhebung M2-T01 unter 300 Wörtern. Ihr Text kommt aus dem Backend (`service-pages`) und ist Inhaberwortlaut.
+- Entscheidung:
+  - Neuer Abschnitt „Normen und Fachbegriffe“ (`src/components/leistung/leistungs-wissen.tsx`) nach Kaufkarten und Artikeln. Er zeigt je Norm Kennung, Gegenstand und den Satz „Was das für Sie bedeutet“, je Begriff den ersten Absatz des Lexikons. Beides steht im selben Wortlaut wie im Informationsportal und verlinkt auf den Eintrag (R1).
+  - Die Zuordnung steht im Code (`src/lib/leistungen/wissen.ts`), weil die Seiten aus dem Backend kommen. Zugeordnet ist nur, was der Text der Leistung selbst nennt: Bauteil, Maß oder Funktion. Beispiele: Türschließer → DIN EN 1154, DIN EN 1155, Türschließer, Feststellanlage. Panik- und Fluchttürtechnik → DIN EN 179, DIN EN 1125, DIN EN 13637, ASR A2.3 und vier Begriffe.
+  - Ohne eindeutigen Bezug bleibt der Abschnitt weg: Türzusatzschlösser, technische Beratung, Videoüberwachung, Alarmtechnik, smarte Funktionen, Panik- und Alarmtaster (R3, R4). Smarte Funktionen meinen Licht und Schaltmodule, nicht elektronische Schlösser. Deshalb gibt es dort keine DIN EN 14846 oder 16867.
+  - Die Flächenfolge zählt den neuen Abschnitt mit (`wechselndeFlaechen`).
+- Ergebnis (Wörter im Hauptinhalt): Profilzylinder 644, Panik 501, Reparatur 450, Einsteckschlösser 427, Schutzbeschläge 411, mechanischer Schutz 407, kombinierte Konzepte 362, Mehrfachverriegelungen 343, Türschließer 335. Unter 300 bleiben acht Seiten: Außenhautsicherung 277, Videoüberwachung 257, Panik- und Alarmtaster 254, Alarmtechnik 247, Montage und Anpassung 244, smarte Funktionen 241, technische Beratung 178, Türzusatzschlösser 172. Mehr Text braucht dort Angaben des Inhabers zu Umfang, Herstellern und Ablauf (MA-88).
+- Tests: `wissen.test.ts` prüft, dass jede Zuordnung auf eine vorhandene Leistung, Norm und einen vorhandenen Begriff zeigt, sowie Reihenfolge und Anker. `leistungs-wissen.test.tsx` prüft beide Gruppen, die Variante nur mit Normen und den leeren Fall.
+- Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 7 Dateien mit 34 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf sechs Leistungsseiten (12 Ansichten) ohne Mangel. Ausschnitte bei 390 und 1440 px angesehen: zwei Spalten (1440), untereinander (390).
+

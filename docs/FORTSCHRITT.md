@@ -21,9 +21,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 4. Z7: Funktionsliste-Werkzeug (A-138).
 
 ## Für dich
-- **MA-79 bis MA-87** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
+- **MA-79 bis MA-88** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
   Datenschutzerklärung für Berater und Fristen, die Messregel, die Türöffnung, die PZ88-Zusatzschlüssel,
-  den Schlüsseltresor, offene PRs und das Menü „Mehr“.
+  den Schlüsseltresor, offene PRs, das Menü „Mehr“ und Text für acht dünne Leistungsseiten.
   Standardannahme: Der heutige Text bleibt, bis du entscheidest. · blockiert: nichts.
 - **PRs (MA-85):** Vorschlag:
   - schließen: #974, #959, #970, #976, #977 (mit Ausnahme für die Hauptversionen);
@@ -35,6 +35,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-145 (M2-T05): Leistungsseiten zeigen „Normen und Fachbegriffe“ aus dem Informationsportal, nur
+  bei eindeutigem Bezug. Neun Seiten liegen jetzt über 300 Wörtern. Acht bleiben darunter, weil der Text des Inhabers fehlt (MA-88).
 - 2026-12-13 · Livegang 38 (d6fcaf09: A-142, A-143) live und geprüft. A-144 (M2-T06): Anfrageseiten erklären
   Ablauf, Unterlagen, Nachweis und Antwortweg aus den Rubrikdaten (`AnfrageKontext`).
 - 2026-12-13 · A-143 Meide-Liste: Überschriften-Maske nur im ersten Abschnittskopf, Knopfradius statt Pillen,
