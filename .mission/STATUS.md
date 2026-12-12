@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 9/13 · Abnahme 0/12 · als Nächstes M2-T02
+STATUS · M2 (L1) · Aufgaben 9/13 · Abnahme 0/12 · blockiert 1 · als Nächstes M2-T02
 
-Stand 2026-12-12 23:34 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-12 23:47 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -20,7 +20,10 @@ Stand 2026-12-12 23:34 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 - M2-T02 · opus · M · Festartikel: technische Daten, Einsatz, Normen, Lieferung, Fragen
 - M2-T03 · opus · M · Ratgeber vertiefen
-- M2-T04 · opus · M · Anleitungen vertiefen
+
+## Blockiert
+
+- M2-T04 · 2026-12-12 23:47 UTC blocked: A-146: Begriffe in 8 Anleitungen, 3 über 300 Wörtern; Werkzeug, Dauer und Fehler nur mit Inhaberangaben (MA-89)
 
 ## Abnahme
 

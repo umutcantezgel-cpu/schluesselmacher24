@@ -17,23 +17,30 @@ export function zeigtWissen(wissen: Wissen | null): wissen is Wissen {
 }
 
 /**
- * „Normen und Fachbegriffe“ auf einer Leistungsseite (M2-T05): was die passenden Normen für Kundinnen und Kunden
- * bedeuten und was die Begriffe der Leistung heißen, mit denselben Sätzen wie im Informationsportal (R1) und
+ * „Normen und Fachbegriffe“ auf Leistungsseiten und in Anleitungen (M2-T05, M2-T04): was die passenden Normen für
+ * Kundinnen und Kunden bedeuten und was die Begriffe heißen, mit denselben Sätzen wie im Informationsportal (R1) und
  * einem Link zum vollständigen Eintrag.
  */
 export function LeistungsWissen({ wissen, tone }: LeistungsWissenProps) {
   if (!zeigtWissen(wissen)) return null;
-  const beide = wissen.normen.length > 0 && wissen.begriffe.length > 0;
+  const mitNormen = wissen.normen.length > 0;
+  const beide = mitNormen && wissen.begriffe.length > 0;
+  const titel = beide ? 'Normen und Fachbegriffe' : mitNormen ? 'Normen zu dieser Leistung' : 'Fachbegriffe kurz erklärt';
+  const was = beide
+    ? 'Was die Normen regeln und was die Begriffe bedeuten'
+    : mitNormen
+      ? 'Was die Normen regeln'
+      : 'Was die Begriffe bedeuten';
 
   return (
     <Section tone={tone} tight labelledBy="wissen-titel">
       <SectionHeading
         id="wissen-titel"
-        title={beide ? 'Normen und Fachbegriffe' : wissen.normen.length > 0 ? 'Normen zu dieser Leistung' : 'Fachbegriffe kurz erklärt'}
-        lead="Was die Normen regeln und was die Begriffe bedeuten, in wenigen Sätzen. Den vollständigen Eintrag finden Sie im Informationsportal."
+        title={titel}
+        lead={`${was}, in wenigen Sätzen. Den vollständigen Eintrag finden Sie im Informationsportal.`}
       />
       <div className={beide ? 'grid gap-12 lg:grid-cols-2 lg:gap-gutter' : 'max-w-3xl'}>
-        {wissen.normen.length > 0 && (
+        {mitNormen && (
           <div className="min-w-0">
             {beide && <h3 className="text-body font-semibold text-foreground">Normen und Regeln</h3>}
             <dl className={beide ? 'mt-4 divide-y divide-border border-y border-border' : 'divide-y divide-border border-y border-border'}>

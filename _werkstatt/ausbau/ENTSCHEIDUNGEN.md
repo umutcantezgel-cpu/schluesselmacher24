@@ -1744,3 +1744,18 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Tests: `wissen.test.ts` prüft, dass jede Zuordnung auf eine vorhandene Leistung, Norm und einen vorhandenen Begriff zeigt, sowie Reihenfolge und Anker. `leistungs-wissen.test.tsx` prüft beide Gruppen, die Variante nur mit Normen und den leeren Fall.
 - Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 7 Dateien mit 34 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf sechs Leistungsseiten (12 Ansichten) ohne Mangel. Ausschnitte bei 390 und 1440 px angesehen: zwei Spalten (1440), untereinander (390).
 
+### Livegang 39 (2026-12-13 00:46)
+- main per Fast-Forward d6fcaf09 → b446afa8 (A-144, A-145). Vorher volle Prüfung: ESLint 0 über alles, Unit 453 Dateien mit 7577 Tests grün. Ausgeliefert ab 00:41:49. `livegang/lauf.sh`: http, Vergleich und Tiefenvergleich ohne Fehler, robots.txt unverändert, alle fünf Nebendomains leiten mit 308 auf www.schluesselmacher24.de. Stichprobe der Produktion: „So läuft Ihre Anfrage ab“ (Autoschlüssel), „Antwort und passende Wege“ (Kontakt), „Normen und Fachbegriffe“ (Türschließer), „Normen zu dieser Leistung“ (Außenhautsicherung) vorhanden, Alarmtechnik ohne Abschnitt.
+
+## A-146 · M2-T04: Anleitungen mit Fachbegriffen, Einleitung des Abschnitts je Inhalt (2026-12-13 00:48, Orchestrator)
+
+- Anlass: M2-T04 (Anleitungen vertiefen). Die acht veröffentlichten Anleitungen lagen bei 128 bis 209 Wörtern. Ihr Text kommt wie die Leistungsseiten aus dem Backend.
+- Entscheidung:
+  - Die Anleitungen bekommen denselben Abschnitt wie die Leistungsseiten (A-145), mit eigener Zuordnung in `src/lib/tutorials/wissen.ts`. Zugeordnet ist nur, was der Text der Anleitung selbst nennt. Der Begriff, den die Anleitung ohnehin erklärt, fehlt: kein „gleichschließend“ in „Was bedeutet gleichschließend?“, kein Hauptschlüssel in „Was ist HS und GHS?“. „Not- und Gefahrenfunktion“ bleibt deshalb ohne Abschnitt.
+  - Die Auflösung in Texte und Anker ist jetzt eine gemeinsame Funktion (`wissenAus`).
+  - Korrektur zu A-145: Die Einleitung nannte immer „Normen und Begriffe“, auch wenn nur eines von beiden gezeigt wird (Montage und Anpassung, Außenhautsicherung). Titel und Einleitung folgen jetzt dem Inhalt.
+  - Werkzeug, Dauer und typische Fehler je Anleitung (DoD von M2-T04) stehen nicht im Repo. Sie werden nicht erfunden (R4). Die Angaben kommen vom Inhaber (MA-89). M2-T04 bleibt deshalb blockiert.
+- Ergebnis (Wörter im Hauptinhalt): Profilzylinder messen 422, Schlüssel fotografieren 347, Schlüssel nach Code 306. Unter 300 bleiben Autoschlüssel fotografieren 263, Schlüssel einschicken 259, gleichschließend 247, Not- und Gefahrenfunktion 228, HS und GHS 222.
+- Tests: `src/lib/tutorials/wissen.test.ts` prüft vorhandene Anleitungen, Normen und Begriffe, das Weglassen des Themenbegriffs und die Anker.
+- Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 19 Dateien mit 185 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf drei Anleitungen und zwei Leistungsseiten (10 Ansichten) ohne Mangel. Ausschnitte angesehen: Profilzylinder messen (Norm und Begriffe), Montage und Anpassung (nur Begriffe, passende Einleitung).
+

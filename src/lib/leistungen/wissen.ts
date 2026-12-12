@@ -6,7 +6,7 @@ import { normAnker, normen, type NormEintrag } from '@/lib/portal/normen';
  * Leistungsseiten aus dem Backend kommen. Zugeordnet ist nur, was der Text der Leistung selbst nennt: Bauteil,
  * Maß oder Funktion. Seiten ohne eindeutigen Bezug bleiben ohne Abschnitt (R3, R4).
  */
-export const LEISTUNGS_WISSEN: Readonly<Record<string, { normen: readonly string[]; begriffe: readonly string[] }>> = {
+export const LEISTUNGS_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
   // Tür- und Schließtechnik
   'profilzylinder-und-spezialzylinder': {
     normen: ['din-en-1303', 'din-18252', 'din-en-15684'],
@@ -71,9 +71,18 @@ export interface WissenBegriff {
   href: string;
 }
 
+export interface WissenZuordnung {
+  normen: readonly string[];
+  begriffe: readonly string[];
+}
+
 /** Normen und Begriffe einer Leistung in der Reihenfolge der Zuordnung; ohne Eintrag `null`. */
 export function leistungsWissen(slug: string): { normen: WissenNorm[]; begriffe: WissenBegriff[] } | null {
-  const zuordnung = LEISTUNGS_WISSEN[slug];
+  return wissenAus(LEISTUNGS_WISSEN[slug]);
+}
+
+/** Löst eine Zuordnung in Texte und Anker des Informationsportals auf (gemeinsam für Leistungen und Anleitungen). */
+export function wissenAus(zuordnung: WissenZuordnung | undefined): { normen: WissenNorm[]; begriffe: WissenBegriff[] } | null {
   if (!zuordnung) return null;
 
   const normNachId = new Map<string, NormEintrag>(normen().map((e) => [e.id, e]));
