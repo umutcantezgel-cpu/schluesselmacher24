@@ -324,3 +324,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
   - A-141 (Auftrag 20:25 „KI-Chatbot komplett“): Berater kennt alle Seiten (342 statt 89 Karten, nach der Gegenprüfung 364) über die Route `/ki-berater/wissen`, Zugänge aus Suche, Kundenservice und Portal, Modelldateien 92 von 92 unverändert
   - Prüfung (a141): tsc 0, ESLint 0, Unit 449 Dateien mit 7552 Tests grün, Build 238 von 238, Browser 390 und 1440 px ohne Mangel, axe 0; Gegenprüfung läuft
   - Nächster Schritt: Livegang 37
+- 2026-12-13 00:10 · Livegang 37 live und geprüft (main 25055082): A-136, A-137, M1, A-141, F5g. Meilenstein M1 bestanden. A-142 Signaturmotive der Runde 7 im dunklen Band auf dem Branch (verify grün). Nächster Schritt: Z4 Meide-Liste, Livegang 38.
