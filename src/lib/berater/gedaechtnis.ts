@@ -22,6 +22,8 @@ import {
   ratgeberKarten,
   rubrikKarten,
   seitenfragenKarten,
+  seitenKarten,
+  type SeitenEinleitung,
   type SeitenFragen,
 } from './wissen';
 
@@ -29,7 +31,7 @@ import {
    Berater (A-125): das ganze Gedächtnis, auf dem Server zusammengestellt.
 
    Stufe 1 und 2 aus content/berater (Markdown), Stufe 3 aus den Daten: Preise, Versand und Artikel (A-125)
-   und seit A-141 alle Inhalte der Seite (`wissen.ts`). Die Route /ki-berater/wissen liefert die Karten an
+   und seit A-141 die Inhalte der Seiten (`wissen.ts`). Die Route /ki-berater/wissen liefert die Karten an
    den Browser; dort sucht der Berater ohne Netz. Beträge und Kontaktdaten stehen nur in Karten, die aus den
    Daten entstehen, damit sie zu Shop und Kasse passen.
    ========================================================================== */
@@ -183,11 +185,13 @@ export interface WissensQuellen {
   marken?: readonly VehicleMake[];
   /** Anzeigetexte der Online-Zahlarten wie im Kundenservice; `null` ohne Online-Zahlung. */
   zahlarten?: string[] | null;
-  /** Häufige Fragen der Wegseiten Autoschlüssel, Gleichschließung und Schließanlagen. */
+  /** Häufige Fragen der Wegseiten (Autoschlüssel, Gleichschließung, Schließanlagen, Service und Termin, ABUS Magtec). */
   seitenfragen?: readonly SeitenFragen[];
+  /** Überschrift und Einleitung der Wegseiten (A-141). */
+  seiten?: readonly SeitenEinleitung[];
 }
 
-/** Alle Karten für /ki-berater: Kern, Themen, Daten des Shops und (A-141) alle Inhalte der Seite. */
+/** Alle Karten für /ki-berater: Kern, Themen, Daten des Shops und (A-141) die Inhalte der Seiten. */
 export function gedaechtnis(quellen: WissensQuellen): Karte[] {
   const { settings, artikel } = quellen;
   return [
@@ -204,6 +208,7 @@ export function gedaechtnis(quellen: WissensQuellen): Karte[] {
     ...normKarten(),
     ...kundenserviceKarten(settings, { zahlarten: quellen.zahlarten ?? null }),
     ...seitenfragenKarten(quellen.seitenfragen ?? []),
+    ...seitenKarten(quellen.seiten ?? []),
     ...portalKarten(),
     ...markenKarten(quellen.marken ?? []),
   ];

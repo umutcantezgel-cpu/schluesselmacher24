@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import settingsJson from '../../../content/settings.json';
-import { getCollection, getGuides, getRubriken, getServicePages, getTutorials, getVehicleMakes } from '@/lib/data';
+import { getAbusMagtec, getCollection, getGuides, getRubriken, getServicePages, getTutorials, getVehicleMakes } from '@/lib/data';
 import { kundenserviceFragen } from '@/lib/kundenservice/fragen';
 import { NACHWEIS_ZITATE } from '@/lib/kundenservice/nachweise';
 import { KUNDENSERVICE_SEITEN } from '@/lib/kundenservice/seiten';
@@ -17,7 +17,7 @@ import type { Settings } from '@/lib/types';
 import { gedaechtnis } from './gedaechtnis';
 import { istInterneAdresse, KARTE_MAX } from './karten';
 import { pruefen } from './pruefung';
-import { seitenfragen } from './seitenfragen';
+import { seiteneinleitungen, seitenfragen } from './seitenfragen';
 import { indexBauen, suchen } from './suche';
 import {
   anleitungKarten,
@@ -30,14 +30,17 @@ import {
   ratgeberKarten,
   rubrikKarten,
   seitenfragenKarten,
+  seitenKarten,
   stuecke,
 } from './wissen';
+import { SEITEN_MIT_EINLEITUNG } from './seiten';
+import { magtecFakten } from '@/lib/abus-magtec/fragen';
 
 /* Berater (A-141): Stufe 3 aus allen Inhalten der Seite. Geprüft wird mit den echten Inhalten aus der
  * Datenschicht ohne Datenbank, also mit dem, was die Route /ki-berater/wissen ausliefert. */
 
 const SETTINGS = settingsJson as unknown as Settings;
-const [artikel, rubriken, leistungen, ratgeber, anleitungen, marken, fragen] = await Promise.all([
+const [artikel, rubriken, leistungen, ratgeber, anleitungen, marken, fragen, seiten] = await Promise.all([
   getCollection('standardArticles'),
   getRubriken(),
   getServicePages(),
@@ -45,6 +48,7 @@ const [artikel, rubriken, leistungen, ratgeber, anleitungen, marken, fragen] = a
   getTutorials(),
   getVehicleMakes(),
   seitenfragen(),
+  seiteneinleitungen(),
 ]);
 const ZAHLARTEN = onlineZahlarten();
 const KARTEN = gedaechtnis({
@@ -57,6 +61,7 @@ const KARTEN = gedaechtnis({
   marken,
   zahlarten: ZAHLARTEN,
   seitenfragen: fragen,
+  seiten,
 });
 
 /** Kennung ohne „#n“ eines geteilten Textes. */
@@ -141,7 +146,7 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
   });
 
   it('jede häufige Frage der Wegseiten hat eine Karte mit Verweis auf den Fragenteil der Seite', () => {
-    expect(fragen.map((f) => f.route)).toEqual(['autoschluessel', 'gleichschliessende-zylinder', 'schliessanlagen']);
+    expect(fragen.map((f) => f.route)).toEqual(['autoschluessel', 'gleichschliessende-zylinder', 'schliessanlagen', 'service-und-termin', 'abus-magtec']);
     const karten = seitenfragenKarten(fragen);
     for (const seite of fragen) {
       const quelle = readFileSync(path.join(process.cwd(), 'src/app/(site)', seite.route, 'page.tsx'), 'utf8');
@@ -152,10 +157,41 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
         expect(karte!.link).toBe(`/${seite.route}#${seite.anker}`);
       }
     }
-    expect(karten.length).toBeGreaterThanOrEqual(22);
+    expect(karten.length).toBeGreaterThanOrEqual(36);
     // Schließanlagen: Wer Nachschlüssel bestellen darf, steht als eigene Karte im Wissen (R13).
     const nachschluessel = KARTEN.find((k) => k.titel === 'Wer darf Nachschlüssel bestellen?');
     expect(nachschluessel?.text).toMatch(/Sicherungskarte/);
+  });
+
+  it('Einleitungen nur von Seiten, die sie sichtbar zeigen; je Seite eine Karte, keine Partner-Seite (R1)', () => {
+    for (const { route, felder, vorlage } of SEITEN_MIT_EINLEITUNG) {
+      expect(route.startsWith('partner-werden'), route).toBe(false);
+      const quelle = readFileSync(path.join(process.cwd(), 'src/app/(site)', route, 'page.tsx'), 'utf8');
+      if (vorlage) {
+        expect(quelle, route).toContain('content={page}');
+        continue;
+      }
+      expect(quelle, route).toMatch(/page\?\.headline/);
+      for (const feld of felder) expect(quelle, `${route}: ${feld}`).toMatch(new RegExp(`page\\??\\.${feld}`));
+    }
+    const karten = seitenKarten(seiten);
+    expect(seiten.length).toBe(SEITEN_MIT_EINLEITUNG.length + 1);
+    for (const seite of seiten) {
+      const zuSeite = karten.filter((k) => k.link === `/${seite.route}`);
+      expect(zuSeite.length, seite.route).toBeGreaterThan(0);
+      for (const text of seite.texte) expect(zuSeite.map((k) => k.text).join(' ').replace(/\s+/g, ' '), seite.route).toContain(text.replace(/\s+/g, ' ').trim().slice(0, 40));
+    }
+  });
+
+  it('ABUS Magtec: Eckdaten mit dem Preis der Seite, gefunden über die Preisfrage', async () => {
+    const fakten = magtecFakten(await getAbusMagtec());
+    const zylinder = fakten.find((f) => f.label === 'Zylinder')!;
+    // Leerzeichen vereinheitlicht: Der Betrag enthält ein geschütztes Leerzeichen, die Karte ein normales.
+    const eben = (t: string) => t.replace(/\s+/g, ' ');
+    const karte = KARTEN.find((k) => k.link === '/abus-magtec' && eben(k.text).includes(eben(`Zylinder: ${zylinder.value}`)));
+    expect(karte, zylinder.value).toBeDefined();
+    const treffer = suchen(indexBauen(KARTEN), 'Was kostet der ABUS Magtec?', 3).map((t) => t.karte.link);
+    expect(treffer.some((link) => link.startsWith('/abus-magtec')), treffer.join(', ')).toBe(true);
   });
 
   it('jeder Anker zeigt auf eine Stelle, die die Seite auch setzt', () => {

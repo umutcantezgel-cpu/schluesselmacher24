@@ -317,3 +317,30 @@ export function seitenfragenKarten(seiten: readonly SeitenFragen[]): Karte[] {
       ),
   );
 }
+
+export interface SeitenEinleitung {
+  /** Pfad ohne führenden Schrägstrich; '' ist die Startseite. */
+  route: string;
+  /** Überschrift der Seite. */
+  titel: string;
+  /** Sichtbare Texte der Seite in ihrer Reihenfolge (Unterzeile, Einleitung, Eckdaten). */
+  texte: readonly string[];
+}
+
+/** Überschrift und Einleitung der Wegseiten (A-141): eine Karte je Seite, Verweis auf die Seite selbst. */
+export function seitenKarten(seiten: readonly SeitenEinleitung[]): Karte[] {
+  return seiten
+    .filter((seite) => seite.texte.length > 0)
+    .flatMap((seite) =>
+      teilKarten(
+        {
+          id: `daten/seite-${seite.route ? seite.route.replaceAll('/', '-') : 'startseite'}`,
+          stufe: 3,
+          titel: seite.route ? seite.titel : `Startseite: ${seite.titel}`,
+          link: `/${seite.route}`,
+          stichworte: [klein(seite.titel)],
+        },
+        seite.texte.map(satz).join('\n'),
+      ),
+    );
+}

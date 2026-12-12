@@ -21,7 +21,10 @@ const FUELLWOERTER = new Set(
     'erklaer erklaere erklaeren erklaert eigentlich genau ' +
     // „Wie lange …“ und „Was kostet …“ (A-141): zogen eine häufige Frage mit demselben Gerüst im Titel über die
     // Karte zum Gegenstand der Frage (Lieferzeit des PZ88, Versand). „Länge“ bleibt, es wird zu „laenge“ gefaltet.
-    'lange kostet kosten'
+    'lange kostet kosten ' +
+    // „Wie lange dauert …“, „Wie funktioniert …“, „Wie läuft … ab“ (A-141): dasselbe Gerüst, es zog „Lieferzeit“,
+    // „Anleitung: Wie funktioniert …“ und „Widerruf“ über die Karte zum Gegenstand der Frage.
+    'dauert dauern funktioniert funktionieren laeuft'
   ).split(' '),
 );
 
@@ -95,6 +98,13 @@ export interface Treffer {
 export const THEMEN_VORRANG = 1.1;
 
 /**
+ * Höchstens so viele Abschnitte derselben Quelle (Karten-ID ohne Abschnitt) gehen in die Auswahl (A-141). Drei
+ * Abschnitte eines Textes verdrängten sonst die Seite, nach der eigentlich gefragt war; zwei halten Preis und
+ * Ablauf zusammen.
+ */
+export const JE_QUELLE = 2;
+
+/**
  * Die besten Karten zur Frage (BM25, k1 = 1,2, b = 0,75). Stufe 1 (Kern) ist ausgenommen, weil sie immer
  * mitgeht; Stufe 2 hat {@link THEMEN_VORRANG}. Ohne passendes Wort ist das Ergebnis leer.
  */
@@ -118,5 +128,14 @@ export function suchen(index: Suchindex, frage: string, anzahl = 3): Treffer[] {
     }
     if (punkte > 0) treffer.push({ karte, punkte: karte.stufe === 2 ? punkte * THEMEN_VORRANG : punkte });
   });
-  return treffer.sort((a, b2) => b2.punkte - a.punkte || a.karte.id.localeCompare(b2.karte.id)).slice(0, anzahl);
+  treffer.sort((a, b2) => b2.punkte - a.punkte || a.karte.id.localeCompare(b2.karte.id));
+  const jeQuelle = new Map<string, number>();
+  return treffer
+    .filter(({ karte }) => {
+      const quelle = karte.id.split('#')[0];
+      const zahl = (jeQuelle.get(quelle) ?? 0) + 1;
+      jeQuelle.set(quelle, zahl);
+      return zahl <= JE_QUELLE;
+    })
+    .slice(0, anzahl);
 }

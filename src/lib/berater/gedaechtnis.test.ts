@@ -13,13 +13,13 @@ import type { Settings } from '@/lib/types';
 import { anfrageKarten, gedaechtnis, kontaktKarten, markdownKarten, pz88Karten, versandKarten } from './gedaechtnis';
 import { istInterneAdresse } from './karten';
 import { pruefen } from './pruefung';
-import { seitenfragen } from './seitenfragen';
+import { seiteneinleitungen, seitenfragen } from './seitenfragen';
 import { indexBauen, suchen } from './suche';
 
 const SETTINGS = settingsJson as unknown as Settings;
 const ORDNER = path.join(process.cwd(), 'content', 'berater');
 // Dasselbe Gedächtnis wie die Route /ki-berater/wissen (A-141): alle Quellen aus der Datenschicht ohne Datenbank.
-const [artikel, rubriken, leistungen, ratgeber, anleitungen, marken, fragen] = await Promise.all([
+const [artikel, rubriken, leistungen, ratgeber, anleitungen, marken, fragen, seiten] = await Promise.all([
   getCollection('standardArticles'),
   getRubriken(),
   getServicePages(),
@@ -27,6 +27,7 @@ const [artikel, rubriken, leistungen, ratgeber, anleitungen, marken, fragen] = a
   getTutorials(),
   getVehicleMakes(),
   seitenfragen(),
+  seiteneinleitungen(),
 ]);
 const KARTEN = gedaechtnis({
   settings: SETTINGS,
@@ -38,6 +39,7 @@ const KARTEN = gedaechtnis({
   marken,
   zahlarten: onlineZahlarten(),
   seitenfragen: fragen,
+  seiten,
 });
 
 describe('Gedächtnis des Beraters (A-125)', () => {

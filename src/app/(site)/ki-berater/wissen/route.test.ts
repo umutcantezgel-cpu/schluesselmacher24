@@ -18,6 +18,11 @@ vi.mock('@/lib/data', async () => {
     getTutorials: async () => d.tutorials().filter((t) => t.published),
     getVehicleMakes: async () => d.vehicleMakes(),
     getPageContent: async () => null,
+    getAbusMagtec: async () => {
+      const { readFileSync } = await import('node:fs');
+      const { ladeAbusMagtec } = await import('@/lib/abus-magtec/laden');
+      return ladeAbusMagtec(JSON.parse(readFileSync('content/abus-magtec.json', 'utf8')));
+    },
   };
 });
 

@@ -41,8 +41,9 @@ export default async function KiBeraterPage() {
           <h2 className="text-body font-semibold text-foreground">So arbeitet der Berater</h2>
           <p className="mt-2">
             Grundlage sind unsere eigenen Texte in drei Stufen: das Wichtigste über den Betrieb, Themen zu Zylindern, Schlüsseln,
-            Bestellung und Berechtigung sowie alle Inhalte dieser Website aus unseren gepflegten Daten. Dazu gehören Wege und Abläufe,
-            Leistungen, Ratgeber, Anleitungen, das Lexikon, Normen und Regeln, der Kundenservice mit den häufigen Fragen, Automarken,
+            Bestellung und Berechtigung sowie die Inhalte unserer Seiten aus den gepflegten Daten. Dazu gehören Wege und Abläufe,
+            Einleitungen und häufige Fragen der Leistungsseiten, Leistungen, Ratgeber, Anleitungen, das Lexikon, Normen und Regeln, der
+            Kundenservice mit den häufigen Fragen, Automarken,
             Preise und Versandarten. Die KI darf nur daraus antworten; jeder Satz mit einer Zahl oder Zusage, die dort nicht steht, wird
             vor der Anzeige entfernt.
           </p>

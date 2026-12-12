@@ -204,7 +204,7 @@ export default async function InformationsportalPage() {
             </p>
             {/* A-141: Der Berater sucht in allen Bereichen des Portals und im Kundenservice zugleich. */}
             <p>
-              Eine Frage quer durch alle Bereiche beantwortet der <Link href="/ki-berater">KI-Berater</Link>. Er sucht in Ratgebern,
+              Eine Frage, die mehrere Bereiche berührt, beantwortet der <Link href="/ki-berater">KI-Berater</Link>. Er sucht in Ratgebern,
               Anleitungen, Lexikon, Normen und Kundenservice und nennt die Seite, auf der die Antwort steht. Ihre Frage verlässt
               Ihr Gerät nicht.
             </p>

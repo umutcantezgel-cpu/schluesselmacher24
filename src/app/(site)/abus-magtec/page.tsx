@@ -5,6 +5,7 @@ import { getAbusMagtec, getBildstellen, getCollection, getPageContent, getSettin
 import { mitFoto, fotoDerStelle } from '@/components/ui/bildstelle';
 import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { seoAdresse } from '@/lib/seo/kanonisch';
+import { magtecFakten, magtecFragen } from '@/lib/abus-magtec/fragen';
 import { MAGTEC_SONDERANFRAGE } from '@/lib/abus-magtec/kern';
 import type { AbusMagtecDaten } from '@/lib/abus-magtec/typen';
 import {
@@ -106,54 +107,6 @@ function gruppenBeispiel(daten: AbusMagtecDaten) {
   return posten?.angeboten ? { posten, zylinderCents: ohne.zylinderCents, enthalten, mit } : null;
 }
 
-/** Fragen nur mit Aussagen aus dem Briefing. */
-function fragen(daten: AbusMagtecDaten) {
-  const r = daten.regeln;
-  return [
-    {
-      question: 'Was unterscheidet Einzelschließung und gleichschließende Gruppe?',
-      answer:
-        'Bei der Einzelschließung hat jeder Zylinder seine eigene Schließung: Die Bürotür öffnet nicht mit dem '
-        + 'Kellerschlüssel. In einer gleichschließenden Gruppe schließen alle Zylinder mit demselben Schlüssel, etwa '
-        + 'Haustür, Garage und Nebentür. Mehrere voneinander getrennte Gruppen sind in einer Zusammenstellung möglich.',
-    },
-    {
-      question: 'Wie viele Schlüssel sind dabei?',
-      answer:
-        `${daten.hinweise.schluessel} Jeder weitere Schlüssel kostet ${formatCents(r.schluesselCents)}, wenn Sie ihn gleich `
-        + 'mitbestellen. Zwei Doppelzylinder in einer Gruppe bringen so sechs gleiche Schlüssel mit.',
-    },
-    {
-      question: 'Ab welcher Länge kostet ein Zylinder mehr?',
-      answer: `${daten.hinweise.verlaengerung} Je 5 mm kostet ${formatCents(r.verlaengerungJeStufeUndSeiteCents)}.`,
-    },
-    {
-      question: 'Was kostet die Not- und Gefahrenfunktion?',
-      answer: `${daten.hinweise.gefahrenfunktion} Der Aufpreis beträgt ${formatCents(r.gefahrenfunktionAufpreisCents)}.`,
-    },
-    { question: 'Welches Maß gilt beim Knaufzylinder?', answer: daten.hinweise.knauf },
-    { question: 'Welches Maß gilt beim Halbzylinder?', answer: daten.hinweise.halb },
-    { question: 'Gibt es Sondermaße, Freilauf oder andere Oberflächen?', answer: `${daten.hinweise.sondermasse} ${daten.hinweise.freilauf}` },
-    {
-      question: 'Bekomme ich eine Sicherungskarte?',
-      answer:
-        `${daten.lieferumfang} ${daten.hinweise.nachbestellung} Ein Einzelschlüssel bei späterer berechtigter `
-        + `Nachbestellung kostet ${formatCents(daten.nachbestellungSchluesselCents)}.`,
-    },
-    { question: 'Ist ABUS Magtec eine elektronische Schließanlage?', answer: daten.abgrenzung },
-    ...(preiseBestaetigt(daten)
-      ? []
-      : [
-          {
-            question: 'Warum kann ich noch nicht direkt bestellen?',
-            answer:
-              'Die Preise sind noch in Abstimmung. Bis dahin schicken Sie Ihre Zusammenstellung über die beiden Wege '
-              + 'als kostenlose Anfrage und bekommen ein Angebot.',
-          },
-        ]),
-  ];
-}
-
 const SCHRITTE = [
   {
     title: 'Stulpschraube suchen',
@@ -183,9 +136,7 @@ export default async function AbusMagtecSeite() {
   ]);
   const r = daten.regeln;
   const bestaetigt = preiseBestaetigt(daten);
-  const faq = page?.faq.length ? page.faq : fragen(daten);
-  const alleMasse = daten.ausfuehrungen.filter((a) => a.innenMm).flatMap((a) => [...a.aussenMm, ...(a.innenMm ?? [])]);
-  const abPreis = Math.min(...daten.ausfuehrungen.map((a) => abPreisCents(daten, a)));
+  const faq = page?.faq.length ? page.faq : magtecFragen(daten);
   const beispiele = BEISPIELE.flatMap((b) => {
     const a = ausfuehrungVon(daten, b.ausfuehrung);
     const preis = stueckpreisCents(daten, b);
@@ -207,12 +158,7 @@ export default async function AbusMagtecSeite() {
     fotos,
   );
 
-  const fakten = [
-    { label: 'Ausführungen', value: `${daten.ausfuehrungen.length} im Preisraster` },
-    { label: 'Maße je Seite', value: masseBereich(alleMasse) },
-    { label: 'Schlüssel', value: `${r.schluesselInklusive} je Zylinder enthalten` },
-    { label: 'Zylinder', value: `ab ${formatCents(abPreis)}` },
-  ];
+  const fakten = magtecFakten(daten);
 
   // Ein vom Betrieb hochgeladenes Foto der Kopf-Bildstelle füllt den dunklen Kopf (vor dem Bild der Hero-Familie).
   const kopfFoto = mitFoto({ stelle: 'abus-magtec-kopf', motif: 'Messzeichnung Profilzylinder mit Außenmaß A und Innenmaß B', ratio: '16/9' }, fotos).bild;

@@ -119,6 +119,8 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
   const vorgabeGestellt = useRef(false);
   const naechsteId = useRef(1);
   const ende = useRef<HTMLDivElement>(null);
+  // Fokus zurück ins Eingabefeld, wenn der bediente Knopf verschwindet (WCAG 2.4.3).
+  const eingabe = useRef<HTMLTextAreaElement>(null);
 
   const modellId = modellFuerGeraet(groesse, kannF16);
   const modell = MODELLE[groesse];
@@ -244,11 +246,13 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
   function gespraechLoeschen() {
     if (laufend.current) antwortAbbrechen();
     setVerlauf([]);
+    eingabe.current?.focus();
   }
 
   function wissenNeuLaden() {
     setWissenFehler(false);
     setLadeVersuch((n) => n + 1);
+    eingabe.current?.focus();
   }
 
   async function geraetPruefen() {
@@ -334,6 +338,7 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
           <Field label="Ihre Frage" hint={`Höchstens ${FRAGE_MAX} Zeichen. Bitte keine persönlichen Daten eingeben.`}>
             {({ id, describedBy }) => (
               <TextArea
+                ref={eingabe}
                 id={id}
                 aria-describedby={describedBy}
                 value={frage}
@@ -380,7 +385,9 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
                     <button
                       type="button"
                       onClick={() => absenden(undefined, b)}
-                      className="min-h-touch rounded-full border border-border px-4 text-small text-foreground hover:border-accent hover:text-accent"
+                      // Erst mit geladenem Wissen bedienbar, sonst ginge der Klick verloren.
+                      disabled={!index}
+                      className="min-h-touch rounded-full border border-border px-4 text-small text-foreground enabled:hover:border-accent enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {b}
                     </button>
@@ -511,7 +518,14 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
                         {/* Der Zähler ändert sich mit jedem Textteil; angesagt wird nur die Meldung selbst. */}
                         <span aria-hidden="true">({w.ki.zeichen} Zeichen)</span>
                       </p>
-                      <Button type="button" variant="outline" onClick={antwortAbbrechen}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          antwortAbbrechen();
+                          eingabe.current?.focus();
+                        }}
+                      >
                         Antwort abbrechen
                       </Button>
                     </div>
