@@ -49,8 +49,9 @@ Ohne Antwort gilt die Vorgabe aus `MENSCHEN.md`; nichts davon hält den Start au
 |---|---|
 | Längenanzeige an den SEO-Feldern der Modellseiten (FA-25-00) | erledigt (A-134) |
 | Bildregister aus dem gemeinsamen Client-Teil lösen: 28,6 KB gzip auf 28 von 30 Seiten (A-095) | gemessen, eigenes Paket |
-| axe-Lauf vom 12.12.: Kontrast in ruhiger Fassung nachmessen, Telefonlink in der Kopfzeile, Zielgröße auf `/kasse` mobil | offen |
-| Suche: bei „Notdienst 24“ oder „24 Stunden“ steht nur der Code-Vorschlag, der Leerzustand mit Anruf fehlt | offen, gering |
+| axe-Lauf vom 12.12.: Kontrast in ruhiger Fassung nachmessen, Telefonlink in der Werkstattzeile, Zielgröße auf `/kasse` mobil | erledigt (A-135): Telefonlink unterstrichen; Kontrast und Zielgröße waren Messzwischenstände, Nachmessung 0 Befunde |
+| Suche: bei „Notdienst 24“ oder „24 Stunden“ steht nur der Code-Vorschlag, der Leerzustand mit Anruf fehlt | erledigt (A-135) |
+| Werkzeug `a11y.mjs`: misst gleich nach dem Zurückscrollen (smooth) und zählt so Zwischenstände; Messung nach dem Einschwingen ergänzen | offen, gering |
 | Nachmessungen der Abnahme: Funktionsliste (181 gegen 178 indexierbare Adressen), Erstbild bei 360 und 390 px, Lighthouse, Onpage | offen, `ABNAHME.md` |
 | Bilder: Rest der Runde 6 nachbestellen (A04, L32a, L36b, F01a, F02a, DE-H1; K27 neu mit erkennbarem Zahlenschloss); Runde 7 einlesen und einbauen | Runde 7 (100 Aufträge, A-133) liegt beim Nutzer für den Chrome-Lauf |
 | Galerie-Vorschau mit Zeile „Symbolbild“, sobald Festartikel Galeriefotos bekommen | heute nicht erreichbar |

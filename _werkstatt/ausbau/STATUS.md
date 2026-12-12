@@ -1,4 +1,4 @@
-STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisenberg-q4ocfc · Etappe Livegang 35 (A-133, A-134) nach Livegang 34 (A-131, A-132) · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 300/352 (Stand 12.12.)
+STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisenberg-q4ocfc · Etappe Livegang 36 (A-135) nach Livegang 35 (A-133, A-134) · Welle keine · Pflicht offen · Kür offen · Anforderungen FA 300/352 (Stand 12.12.)
 
 # STATUS
 
@@ -305,9 +305,15 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
   - Akten: ABNAHME mit Nachzählung vom 12.12., `RESTLISTE-START.md` (was bis zum Start für Kunden fehlt), MA-84 (K27) und MA-85 (PR-Vorschlag)
   - Livegang 34 (2d588ec0, Deployment um 17:24) öffentlich geprüft: 178 Seiten mit Status 200, Satz, Startskript und noindex; robots.txt wie vorher; fünf Nebendomains 308 auf www; sichtbarer Text auf 158 von 179 Seiten gleich, die 21 Änderungen sind erwartet („Symbolbild“, doppelte Suchtreffer entfernt, Code-Vorschlag bei C214)
   - Browser gegen die Produktion bei 390 und 1440 px ohne Befund: `seiten.cjs` 16 von 16, Kaufweg PZ88 67,60 €, A-131-Probe, Menüprobe, Tresorprobe je 0 Mängel; CI auf main grün; Vercel ohne Laufzeitfehler
-- 2026-12-12 17:45 · Sitzung baa008e3 · Längenanzeige an den Modellseiten (A-134), Runde 7 Gestaltungselemente (A-133), vor Livegang 35
+- 2026-12-12 17:34 · Sitzung baa008e3 · Längenanzeige an den Modellseiten (A-134), Runde 7 Gestaltungselemente (A-133), Livegang 35
   - A-134 (FA-25-00): `modelle[].seo` der Fahrzeugmarken nutzt dieselben Felder mit Längenanzeige wie alle Seiten; Namen und Höchstlängen unverändert, keine Migration
   - Prüfung (a134): tsc, ESLint, Unit 7493 grün, Build 224 von 224; Admin mit lokaler Datenbank ohne Mangel; Browser lokal 390 und 1440 px ohne Befund
   - A-133: 100 Gemini-Aufträge für Gestaltungselemente aus der Mechanik des Schlosses, Graustufen auf Schwarz als Masken; Gegenprüfung mit Jury (10 von 42 Einwänden angenommen, 5 eigene Korrekturen); Startblatt für Claude in Chrome
-  - Nächster Schritt: Livegang 35, danach Lieferung Runde 7 an den Nutzer
+  - Livegang 35 (1e2f9060, Deployment um 17:38) öffentlich geprüft: 178 Seiten mit Status 200; sichtbarer Text, Markup und Skriptdateien auf allen 179 Seiten gleich (A-134 betrifft nur die Verwaltung, A-133 nur `_werkstatt`); robots.txt gleich; fünf Nebendomains 308; Browser `seiten.cjs` 16 von 16 und Kaufweg PZ88 67,60 € ohne Befund
+  - Runde 7 als ZIP mit Startblatt an den Nutzer ausgegeben
+- 2026-12-12 17:50 · Sitzung baa008e3 · Suche ohne Fund neben dem Code-Vorschlag, Telefonlink unterstrichen, axe nachgemessen (A-135), vor Livegang 36
+  - A-135: `/suche` zeigt neben dem Code-Vorschlag Anrufen und Kontakt, wenn sonst nichts passt („Notdienst 24“, „C214“); Telefonnummer der Werkstattzeile unterstrichen (WCAG 1.4.1)
+  - axe auf 14 Hauptansichten, 390 und 1440 px, bewegt und ruhig: 0 Befunde; Kontrast und Zielgröße vom 12.12. waren Messzwischenstände
+  - Prüfung (a135): tsc, ESLint, Unit 7496 grün, Build 224 von 224; Gegenprüfung ohne bestätigten Befund; Browser lokal 390 und 1440 px ohne Befund
+  - Nächster Schritt: Livegang 36
 

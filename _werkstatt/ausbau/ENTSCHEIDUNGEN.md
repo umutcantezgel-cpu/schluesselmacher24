@@ -1551,3 +1551,34 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
     - Beschreibung eines Modells: bei 80 Zeichen der Hinweis „Etwas kurz“, bei 130 Zeichen „130 Zeichen, gut sind 120 bis 160.“
     - Seitentitel der Marke unverändert.
   - Browser auf dem Build bei 390 und 1440 px ohne Befund: `seiten.cjs` 16 von 16, Kaufweg PZ88 67,60 €, A-131-Probe 0 Mängel, Menüprobe 0 Mängel.
+
+## A-135 · Suche ohne Fund neben dem Code-Vorschlag, Telefonlink unterstrichen, axe nachgemessen (2026-12-12 17:50, Orchestrator)
+
+- Anlass: Block 3 der Restliste (A-132).
+  - Auf `/suche` stand bei „Notdienst 24“ oder „24 Stunden“ nur „Schlüssel nach Code: …“; der Weg zu Anruf und Kontakt fehlte. `istSchluesselCode` hält Wörter mit Ziffer für einen möglichen Code, der Vorschlag zählte als Treffer.
+  - axe-Lauf vom 12.12.: Telefonlink nur an der Farbe erkennbar (link-in-text-block; 2,3:1 zum Umgebungstext, ohne Unterstreichung), Kontrast auf 7 Ansichten, Zielgröße auf `/kasse` mobil. Der Telefonlink sitzt in der Werkstattzeile der Startseite, nicht in der Kopfzeile, wie ABNAHME und Restliste bisher sagten.
+- Suche (`src/app/(site)/suche/page.tsx`):
+  - Der Code-Vorschlag zählt nicht als Fund. Steht außer ihm nichts da, folgt der Kasten mit Anrufen und Kontakt: „Außer dem Vorschlag oben haben wir zu „…“ keine Seite gefunden.“
+  - Gibt es weitere Treffer (etwa „Golf 4“ mit dem Golf unter Fahrzeuge), bleibt die Seite wie bisher.
+  - Das gilt auch für echte Codes wie C214: Der Vorschlag steht zuerst, der Anruf darunter. Ohne Vorschlag gilt der bisherige Satz.
+  - Keine Aussage zur Erreichbarkeit (R9); der Anruf-Knopf erscheint nur mit gepflegter Nummer.
+- Telefonlink (`src/components/vertrauen/werkstatt-zeile.tsx`): Die Nummer ist unterstrichen (1 px, Abstand 3 px, beim Zeigen 2 px) wie die übrigen Textlinks. Betrifft Startseite, Warenkorb, Kasse, Code-Bestellung, Anfrage-Assistent und Terminbuchung.
+- Nachmessung der übrigen axe-Befunde (Probe `a135-axe.cjs` mit axe-core der Abhängigkeiten, 390 und 1440 px, nach dem Einschwingen):
+  - Alle 14 Hauptansichten bei 390 und 1440 px, bewegte und ruhige Fassung, auf dem Build mit A-135: 0 Befunde (axe-core, WCAG 2.0 bis 2.2, A und AA).
+  - Kontrast: Die Befunde vom 12.12. stammen aus Zwischenständen. `a11y.mjs` misst gleich nach dem Zurückscrollen; mit `scroll-behavior: smooth` laufen Seite und Einblendungen dann noch. Nach dem Einschwingen gibt es keinen Kontrastbefund, auch nicht in der ruhigen Fassung.
+  - Zielgröße `/kasse` mobil: nur nachzustellen, wenn ein Fußlink genau am oberen Bildrand steht und der Kopf beim Herunterscrollen nach oben geschoben ist. axe rechnet den verschobenen Kopf als Überdeckung. Auf dem Bildschirm verdeckt nichts den Link, `scroll-padding-top` hält fokussierte Ziele unter dem Kopf frei. Kein Mangel, kein Eingriff.
+  - Folge für das Werkzeug: `a11y.mjs` sollte nach dem Zurückscrollen das Einschwingen abwarten; das steht als offener Punkt auf der Restliste.
+- Tests:
+  - `suche/page.test.tsx`: „Notdienst 24“ und „C214“ zeigen Vorschlag, Satz, Anruf und Kontakt; „Golf 4“ mit Fahrzeugtreffern zeigt den Kasten nicht.
+  - `werkstatt-zeile.test.tsx`: Der Telefonlink trägt `underline`, `decoration-1` und `underline-offset-[3px]`.
+- Gegenprüfung: Workflow mit zwei Prüfern (Haiku) und Jury (Opus). Am Telefonlink kein Befund. Zur Suche meldete der Prüfer, „1 Treffer“ über dem Satz „Außer dem Vorschlag oben …“ widerspreche sich; die Jury stellte den Fall nach und verwarf ihn: Die Zahl ist genau der sichtbare Vorschlag, der Satz nimmt ihn ausdrücklich aus. Keine Änderung.
+- Prüfungen am 12.12. (Lauf a135, Stand 378c58c2):
+  - tsc 0, ESLint 0 (`eslint .`).
+  - Unit: 445 Dateien mit 7496 Tests grün (2 übersprungen), drei mehr als in A-134.
+  - Build (Produktion, JSON): 224 von 224 Seiten.
+  - Browser auf dem Build bei 390 und 1440 px, ohne Befund:
+    - `/suche?q=Notdienst%2024` zeigt Vorschlag und Kasten mit Anrufen und Kontakt; die Werkstattzeile der Startseite trägt die Unterstreichung.
+    - axe auf 14 Hauptansichten, bewegt und ruhig: 0 Befunde.
+    - Rundgang `seiten.cjs` 16 von 16 sauber; Kaufweg PZ88 67,60 € bei beiden Breiten, ohne Überlauf.
+    - A-131-Probe mit der neuen Erwartung bei „C214“ (Code-Link und Kasten, kein Leersatz ohne Vorschlag): 0 Mängel.
+    - Menüprobe der ruhigen Fassung 0 Mängel; Tresorprobe 8 von 8.
