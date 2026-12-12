@@ -5,7 +5,7 @@ import { NACHWEIS_ZITATE, ersatzKlassen } from '@/lib/kundenservice/nachweise';
 import { eingebauteAgb, eingebauterWiderruf } from '@/lib/kundenservice/rechtsauszug';
 import { kundenservicePfad } from '@/lib/kundenservice/seiten';
 import { WIDERRUF_ERKLAEREN_HREF } from '@/lib/navigation';
-import { standort } from '@/lib/rechtliches/firma';
+import { kontakt, standort } from '@/lib/rechtliches/firma';
 import { ZAHLUNG_OHNE_ONLINE } from '@/lib/rechtliches/zahlarten';
 import type { Settings } from '@/lib/types';
 
@@ -55,6 +55,7 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
   const abholung = shipping.find((option) => option.id === 'abholung');
   const mitLieferzeit = shipping.filter((option) => option.deliveryTime?.trim());
   const online = zahlarten && zahlarten.length > 0 ? zahlarten : null;
+  const { email } = kontakt(settings.company);
 
   const gruppen: FragenGruppe[] = [
     {
@@ -151,7 +152,7 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
                   mitLieferzeit.length > 0
                     ? `Es gelten diese Lieferzeiten: ${aufzaehlung(mitLieferzeit.map((option) => `${option.label} ${option.deliveryTime!.trim()}`))}.`
                     : 'Ist bei einem Artikel eine Lieferzeit angegeben, gilt diese.',
-                  'Eine angegebene Lieferzeit beginnt mit dem Vertragsschluss, bei Online-Zahlung mit dem Eingang der Zahlung.',
+                  'Eine angegebene Lieferzeit beginnt mit dem Vertragsschluss, bei Zahlung online mit dem Eingang der Zahlung.',
                 ],
                 mehr: { href: '/rechtliches/agb#lieferung', label: 'AGB, § 9' },
               },
@@ -185,7 +186,7 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
         },
         {
           id: 'anzahlung',
-          frage: 'Warum verlangen Sie bei Autoschlüssel-Terminen eine Anzahlung?',
+          frage: 'Warum verlangen Sie bei Terminen für Autoschlüssel eine Anzahlung?',
           antwort: [
             'Für viele Fahrzeuge muss fahrzeugspezifisches Material im Voraus beschafft werden. Die Anzahlung sichert diese '
               + `Beschaffung und den reservierten Termin ab. Sie liegt je nach Fahrzeug und Leistung zwischen ${formatCents(booking.depositMinCents)} `
@@ -195,7 +196,7 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
         },
         {
           id: 'vorlauf',
-          frage: 'Wie früh bekomme ich einen Autoschlüssel-Termin?',
+          frage: 'Wie früh bekomme ich einen Termin für meinen Autoschlüssel?',
           antwort: [
             `Der früheste Termin liegt in der Regel etwa ${booking.leadTimeDays} Tage in der Zukunft, damit Beschaffung und `
               + 'Vorbereitung sicher abgeschlossen sind.',
@@ -230,12 +231,16 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
           id: 'ohne-fahrzeugschein',
           frage: 'Mein Fahrzeug hat keinen Fahrzeugschein. Was dann?',
           antwort: [
-            'Bei manchen Fahrzeugen genügt statt des Fahrzeugscheins einer dieser Ersatznachweise:',
+            'Bei manchen Fahrzeugen tritt einer dieser Ersatznachweise an die Stelle des Fahrzeugscheins:',
             ...ersatzKlassen().map(
               (klasse) =>
                 `${klasse.bezeichnung}: ${oderReihe(klasse.nachweise.map((nachweis) => nachweis.titel))}`
-                + (klasse.wahl ? ' (wenn Sie den Weg mit Versicherungskennzeichen wählen).' : '.'),
+                + (klasse.wahl ? ' (wenn Sie den Weg mit Versicherungskennzeichen wählen)' : '')
+                + (klasse.typenschild ? ', dazu ein Foto des Typenschilds oder die Fahrzeug-Identifizierungsnummer.' : '.'),
             ),
+            ...(ersatzKlassen().some((klasse) => klasse.typenschild)
+              ? ['Hat Ihr Fahrzeug kein Typenschild, sagen Sie es uns in der Anfrage.']
+              : []),
           ],
           mehr: { href: kundenservicePfad('berechtigungsnachweis'), label: 'Berechtigungsnachweis' },
         },
@@ -248,7 +253,7 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
               + 'bestellen dürfen. Ohne die Karte oder einen gleichwertigen Nachweis fertigen wir solche Schlüssel nicht. Bewahren '
               + 'Sie die Karte getrennt von den Schlüsseln auf.',
           ],
-          mehr: { href: '/ratgeber/schluesselcode-finden', label: 'Wo finde ich den Schlüsselcode?' },
+          mehr: { href: '/ratgeber/schluesselcode-finden', label: 'Schlüsselcode finden' },
         },
       ],
     },
@@ -264,7 +269,7 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
               + 'häufig auf der Vorderseite des Schlosses oder rund um das Schlüsselloch. Bei Schließanlagen und geschützten '
               + 'Systemen steht die Nummer auf der Sicherungskarte oder im Schließplan.',
           ],
-          mehr: { href: '/ratgeber/schluesselcode-finden', label: 'Wo finde ich den Schlüsselcode?' },
+          mehr: { href: '/ratgeber/schluesselcode-finden', label: 'Schlüsselcode finden' },
         },
         {
           id: 'kein-code',
@@ -300,8 +305,9 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
                 id: 'widerrufsrecht',
                 frage: 'Kann ich meine Bestellung widerrufen?',
                 antwort: [
-                  'Verbraucherinnen und Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Für Käufe im Shop und für '
-                    + 'Autoschlüssel-Termine gelten unterschiedliche Fristen. Für Waren, die wir nach Ihren Angaben anfertigen, '
+                  'Verbraucherinnen und Verbrauchern steht ein gesetzliches Widerrufsrecht von vierzehn Tagen zu. Bei Käufen im '
+                    + 'Shop beginnt die Frist, wenn Sie die Ware in Besitz genommen haben, bei Dienstleistungen wie Terminen für '
+                    + 'Autoschlüssel mit dem Vertragsschluss. Für Waren, die wir nach Ihren Angaben anfertigen, '
                     + 'etwa Schlüssel nach Code oder gleichschließende Zylinder, besteht kein Widerrufsrecht.',
                 ],
                 mehr: { href: kundenservicePfad('widerruf-und-ruecksendung'), label: 'Widerruf und Rücksendung' },
@@ -313,7 +319,11 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
           frage: 'Kann ich online widerrufen?',
           antwort: [
             'Ja. Über die Schaltfläche „Vertrag widerrufen“ auf der Seite „Widerruf und Rückgabe“ kommen Sie zum Formular für '
-              + 'den Online-Widerruf. Sie können den Widerruf auch per Post oder E-Mail erklären.',
+              + 'den Widerruf online. '
+              // Post und E-Mail stehen als Wortlaut nur in der eingebauten Belehrung; E-Mail nur, wenn hinterlegt.
+              + (widerruf
+                ? `Sie können den Widerruf auch per Post${email ? ' oder E-Mail' : ''} erklären.`
+                : 'Wie Sie sonst widerrufen, steht in der Widerrufsbelehrung.'),
           ],
           mehr: { href: WIDERRUF_ERKLAEREN_HREF, label: 'Vertrag online widerrufen' },
         },

@@ -10,10 +10,10 @@ Abgewogen (D-01):
 ## Architektur
 - Routen:
   - /informationsportal: Hub, darunter /lexikon, /normen und /selbst-gemacht. Das Lexikon ist eine Seite mit Ankern, keine Einzelseiten je Begriff (R3).
-  - /kundenservice: Hub, darunter /bestellung-und-lieferung, /zahlung, /widerruf-und-ruecksendung, /berechtigungsnachweis, /reklamation-und-gewaehrleistung, /haeufige-fragen, /kontakt-und-erreichbarkeit und /formulare.
+  - /kundenservice: Hub, darunter /bestellung-und-lieferung, /zahlung, /widerruf-und-ruecksendung, /berechtigungsnachweis, /reklamation-und-maengel, /unterlagen-und-datenschutz, /formulare-und-anfragen und /haeufige-fragen (so gebaut in M1-T02). Kontakt und Erreichbarkeit bleiben auf /service-und-termin/kontakt, der Hub verlinkt dorthin; eine zweite Kontaktseite gäbe es sonst doppelt.
   - /branchen: Hub und Branchenseiten. Danach bekommt /schluessel-nach-code Herstellerkacheln und Herstellerseiten.
 - Daten:
-  - `content/lexikon.json`, `content/normen.json`, `content/branchen.json` und `content/kundenservice.json` mit Typen und Ladern in `src/lib/portal/*`, `src/lib/kundenservice/*` und `src/lib/branchen/*`. Tests prüfen Schema, eindeutige Anker, interne Ziele und Quellen.
+  - `content/lexikon.json`, `content/normen.json` und `content/branchen.json` mit Typen und Ladern in `src/lib/portal/*` und `src/lib/branchen/*`. Der Kundenservice braucht keine eigene JSON-Datei: Seiten und Fragen stehen in `src/lib/kundenservice/*` und lesen Beträge, Fristen und Versandarten aus den Einstellungen. Tests prüfen Schema, eindeutige Anker, interne Ziele und Quellen.
   - Rechtliches kommt nur aus `src/lib/rechtliches/*` (gleiche Quelle wie die Rechtsseiten). Der Kundenservice formuliert nichts Rechtliches neu. Er zitiert Abschnitte wortgleich oder verlinkt sie.
   - Erreichbarkeit nur über `src/lib/erreichbarkeit.ts`.
 - Darstellung: Bestehende Bausteine (PageHeader, Section, SectionHeading, Kacheln, Brotkrumen) und Tokens. Keine neue Designsprache, aber eigene Module je Hub: Themenkacheln, Inhaltsverzeichnis, Normentabelle.

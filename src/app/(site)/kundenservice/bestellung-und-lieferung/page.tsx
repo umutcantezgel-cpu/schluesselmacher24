@@ -36,7 +36,7 @@ export default async function BestellungUndLieferungPage() {
     <KundenserviceRahmen
       slug={SEITE.slug}
       settings={settings}
-      lead="Bei uns kaufen Sie im Shop, buchen einen Autoschlüssel-Termin oder stellen eine Anfrage. Hier steht, wie jeder Weg abläuft und wie Ihre Ware zu Ihnen kommt."
+      lead="Bei uns kaufen Sie im Shop, buchen einen Termin für Ihren Autoschlüssel oder stellen eine Anfrage. Hier steht, wie jeder Weg abläuft und wie Ihre Ware zu Ihnen kommt."
     >
       <h2>Drei Wege zu Ihrem Auftrag</h2>
       <p>
@@ -55,7 +55,9 @@ export default async function BestellungUndLieferungPage() {
         </li>
         <li>
           <strong>Anfrage:</strong> Schlüssel nach Vorlage, Schließanlagen, elektronische Zutrittslösungen,
-          Sicherheitstechnik und alles andere fragen Sie unverbindlich an. Sie erhalten ein Angebot in Textform. Alle
+          Sicherheitstechnik und alles andere fragen Sie unverbindlich an.{' '}
+          {/* „Angebot in Textform“ steht nur in AGB § 5 Abs. 2; sonst der Wortlaut des Abschlusses der Anfragewege. */}
+          {auszug ? 'Sie erhalten ein Angebot in Textform.' : 'Wir prüfen Ihre Angaben und melden uns mit Preis.'} Alle
           Wege mit ihren Unterlagen stehen unter{' '}
           <Link href={kundenservicePfad('formulare-und-anfragen')}>Formulare und Anfragewege</Link>.
         </li>
@@ -87,7 +89,7 @@ export default async function BestellungUndLieferungPage() {
             Schlüssel nach Code, Schlüssel nach Vorlage und gleichschließende Zylinder fertigen wir eigens nach Ihren
             Angaben: Code, Vorlage, Maße, Funktionen und Schlüsselanzahl. Prüfen Sie diese Angaben deshalb vor dem
             Absenden. Wo der Code steht, erklärt der Ratgeber{' '}
-            <Link href="/ratgeber/schluesselcode-finden">Wo finde ich den Schlüsselcode?</Link>, wie Sie einen Zylinder
+            <Link href="/ratgeber/schluesselcode-finden">Schlüsselcode finden</Link>, wie Sie einen Zylinder
             messen, steht unter <Link href="/ratgeber/zylinder-richtig-ausmessen">Zylinder richtig ausmessen</Link>.
           </p>
         </>
@@ -121,7 +123,7 @@ export default async function BestellungUndLieferungPage() {
           <h2>Liefergebiet und Lieferzeit</h2>
           <p>
             Wir liefern ausschließlich an Lieferanschriften in Deutschland. Ist bei einem Artikel eine Lieferzeit
-            angegeben, gilt diese. Sie beginnt mit dem Vertragsschluss, bei Online-Zahlung mit dem Eingang der Zahlung.
+            angegeben, gilt diese. Sie beginnt mit dem Vertragsschluss, bei Zahlung online mit dem Eingang der Zahlung.
           </p>
 
           <h2>Abholung</h2>

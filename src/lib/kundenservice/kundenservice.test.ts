@@ -195,9 +195,9 @@ describe('Kundenservice: Abläufe und Versandklassen', () => {
   });
 
   it('nennt die Versandklassen als Satzteil', () => {
-    expect(versandklassenText({ productClasses: ['zubehoer'] })).toBe('Zubehör und weitere Shop-Artikel');
+    expect(versandklassenText({ productClasses: ['zubehoer'] })).toBe('Zubehör und weitere Artikel aus dem Shop');
     expect(versandklassenText({ productClasses: ['code-schluessel', 'zylinder', 'zubehoer'] })).toBe(
-      'Schlüssel nach Code, Zylinder und Schließungen sowie Zubehör und weitere Shop-Artikel',
+      'Schlüssel nach Code, Zylinder und Schließungen sowie Zubehör und weitere Artikel aus dem Shop',
     );
     expect(versandklassenText({ productClasses: [] })).toBe('');
   });

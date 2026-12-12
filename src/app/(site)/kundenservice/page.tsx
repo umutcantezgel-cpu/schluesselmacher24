@@ -133,25 +133,25 @@ export default async function KundenservicePage() {
           title="Häufige Fragen"
           lead={`Je Thema eine Frage. Alle ${anzahlFragen} Antworten stehen auf der Seite „Häufige Fragen“.`}
         />
-        <dl className="mt-12 grid gap-x-gutter gap-y-8 border-t border-border pt-8 md:grid-cols-2">
+        <ul className="mt-12 grid gap-x-gutter gap-y-8 border-t border-border pt-8 md:grid-cols-2">
           {gruppen.map((gruppe) => {
             const frage = gruppe.fragen[0];
             return (
-              <div key={gruppe.id} className="min-w-0">
-                <dt className="text-caption font-semibold text-foreground-muted">{gruppe.titel}</dt>
-                <dd className="mt-2">
+              <li key={gruppe.id} className="min-w-0">
+                <p className="text-caption font-semibold text-foreground-muted">{gruppe.titel}</p>
+                <h3 className="mt-2 text-body font-semibold text-foreground">
                   <Link
                     href={`/kundenservice/haeufige-fragen#frage-${frage.id}`}
-                    className="text-body font-semibold text-foreground underline underline-offset-[3px] hover:text-accent"
+                    className="underline underline-offset-[3px] hover:text-accent"
                   >
                     {frage.frage}
                   </Link>
-                  <p className="mt-2 max-w-measure text-small text-foreground-muted">{frage.antwort[0]}</p>
-                </dd>
-              </div>
+                </h3>
+                <p className="mt-2 max-w-measure text-small text-foreground-muted">{frage.antwort[0]}</p>
+              </li>
             );
           })}
-        </dl>
+        </ul>
         <p className="mt-10">
           <Link
             href="/kundenservice/haeufige-fragen"

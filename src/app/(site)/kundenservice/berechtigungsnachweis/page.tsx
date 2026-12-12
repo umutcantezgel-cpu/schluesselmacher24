@@ -20,10 +20,20 @@ export const metadata: Metadata = {
 /** Satz zur Gruppe in der Übersicht; die Wege selbst kommen aus den Rubrikdaten. */
 const GRUPPEN_SATZ: Record<string, string> = {
   fahrzeugschein:
-    'Sie laden den Fahrzeugschein mit der Anfrage hoch. Kommen Sie zu einem Termin in die Werkstatt, zeigen Sie uns dort Ihren Ausweis und den Fahrzeugschein.',
-  ersatznachweis: 'Statt des Fahrzeugscheins genügt einer der Ersatznachweise, die unten stehen.',
-  sicherungskarte: 'Bei Schließanlagen und geschützten Profilen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage.',
-  keiner: 'Für die Bestellung oder Anfrage brauchen Sie keinen Nachweis. Für Arbeiten vor Ort gilt der Abschnitt weiter unten.',
+    'Sie laden den Fahrzeugschein mit der Anfrage hoch. Bei Rollern mit Versicherungskennzeichen tritt ein Ersatznachweis an seine Stelle. Für Termine für Autoschlüssel gilt zusätzlich: Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein.',
+  ersatznachweis: 'An die Stelle des Fahrzeugscheins tritt einer der Ersatznachweise, die unten stehen.',
+  sicherungskarte:
+    'Für Nachschlüssel zu bestehenden Schließanlagen und für Schlüssel mit geschütztem Profil gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage.',
+  keiner:
+    'Für Bestellungen im Shop, neue Zylinder und neue Anlagen sowie für Anfragen laden Sie keinen Nachweis hoch. Für Arbeiten vor Ort gilt der Abschnitt weiter unten.',
+};
+
+/**
+ * Überschrift der Gruppe auf dieser Seite. „Kein Nachweis nötig“ aus den Rubrikdaten passt nicht zum Service vor Ort,
+ * der eine Bestätigung in der Anfrage und den Nachweis vor Ort verlangt; deshalb hier genauer.
+ */
+const GRUPPEN_TITEL: Record<string, string> = {
+  keiner: 'Kein Nachweis beim Absenden',
 };
 
 export default async function BerechtigungsnachweisPage() {
@@ -42,14 +52,16 @@ export default async function BerechtigungsnachweisPage() {
       <h2>Warum wir einen Nachweis verlangen</h2>
       <p>
         Ein Schlüssel öffnet ein Fahrzeug, eine Wohnung oder eine ganze Schließanlage. Deshalb prüfen wir vor der
-        Anfertigung, ob Sie über das Fahrzeug oder Objekt verfügen dürfen. Das schützt Sie und uns. Fehlt ein geforderter
-        Nachweis oder gibt es begründete Zweifel an der Berechtigung, können wir die Leistung zurückstellen oder ablehnen.
+        Anfertigung, ob Sie über das Fahrzeug oder Objekt verfügen dürfen. Das schützt Sie und uns. Ohne den geforderten
+        Nachweis fertigen wir nicht.
+        {/* Zurückstellen oder Ablehnen bei Zweifeln regelt nur AGB § 11 Abs. 2. */}
+        {agb && ' Gibt es begründete Zweifel an der Berechtigung, können wir die Leistung zurückstellen oder ablehnen.'}
       </p>
 
       <h2>Welcher Weg welchen Nachweis verlangt</h2>
       {gruppen.map((gruppe) => (
         <section key={gruppe.nachweis} aria-labelledby={`nachweis-${gruppe.nachweis}`}>
-          <h3 id={`nachweis-${gruppe.nachweis}`}>{gruppe.label}</h3>
+          <h3 id={`nachweis-${gruppe.nachweis}`}>{GRUPPEN_TITEL[gruppe.nachweis] ?? gruppe.label}</h3>
           {GRUPPEN_SATZ[gruppe.nachweis] && <p>{GRUPPEN_SATZ[gruppe.nachweis]}</p>}
           <ul>
             {gruppe.wege.map((weg) => (
@@ -61,24 +73,25 @@ export default async function BerechtigungsnachweisPage() {
         </section>
       ))}
 
-      <h2>Fahrzeugschlüssel: Fahrzeugschein und Ausweis</h2>
+      <h2>Fahrzeugschlüssel: der Fahrzeugschein</h2>
       <p>
         Für Autos, Motorräder und zugelassene Roller verlangen wir die Zulassungsbescheinigung Teil I, also den
-        Fahrzeugschein. Sie laden ihn mit der Anfrage hoch. {NACHWEIS_ZITATE.autoschluessel.satz}
+        Fahrzeugschein. Sie laden ihn mit der Anfrage hoch. Für Termine für Autoschlüssel gilt:{' '}
+        {NACHWEIS_ZITATE.autoschluessel.satz}
       </p>
 
       <h2>Fahrzeuge ohne Fahrzeugschein: Ersatznachweise</h2>
       <p>
-        Manche Fahrzeuge haben keinen Fahrzeugschein. Dann genügt einer dieser Nachweise. Sie wählen im Formular, welchen
-        Sie hochladen.
+        Manche Fahrzeuge haben keinen Fahrzeugschein. Dann tritt einer dieser Nachweise an seine Stelle. Sie wählen im
+        Formular, welchen Sie hochladen.
       </p>
       {ersatz.map((klasse) => (
         <section key={klasse.kennung} aria-labelledby={`ersatz-${klasse.kennung}`}>
           <h3 id={`ersatz-${klasse.kennung}`}>{klasse.bezeichnung}</h3>
           {klasse.wahl && (
             <p>
-              Hat Ihr Fahrzeug einen Fahrzeugschein, laden Sie ihn hoch. Fährt es mit Versicherungskennzeichen, genügt
-              einer dieser Nachweise:
+              Hat Ihr Fahrzeug einen Fahrzeugschein, laden Sie ihn hoch. Fährt es mit Versicherungskennzeichen, tritt
+              einer dieser Nachweise an seine Stelle:
             </p>
           )}
           <ul>
@@ -88,12 +101,19 @@ export default async function BerechtigungsnachweisPage() {
               </li>
             ))}
           </ul>
+          {/* Wortlaut der Pflichtliste der Anfrage (components/fahrzeug-anfrage/pflicht.ts). */}
+          {klasse.typenschild && (
+            <p>
+              Dazu kommt ein Foto des Typenschilds oder die Fahrzeug-Identifizierungsnummer. Hat Ihr Fahrzeug keines,
+              sagen Sie es uns in der Anfrage.
+            </p>
+          )}
         </section>
       ))}
 
       <h2>Schließanlagen und geschützte Profile: die Sicherungskarte</h2>
       <p>
-        Zu Schließanlagen und Zylindern mit geschütztem Profil gehört eine Sicherungskarte. Auf ihr oder im Schließplan
+        Zu vielen Schließanlagen und zu Zylindern mit geschütztem Profil gehört eine Sicherungskarte. Auf ihr oder im Schließplan
         steht die Nummer, nach der Nachschlüssel gefertigt werden. {NACHWEIS_ZITATE.zylinder.satz} Bewahren Sie die Karte
         getrennt von den Schlüsseln auf.
       </p>
@@ -119,7 +139,7 @@ export default async function BerechtigungsnachweisPage() {
       </ul>
       <p>
         Wo die Nummer stehen kann, zeigt der Ratgeber{' '}
-        <Link href="/ratgeber/schluesselcode-finden">Wo finde ich den Schlüsselcode?</Link>.
+        <Link href="/ratgeber/schluesselcode-finden">Schlüsselcode finden</Link>.
       </p>
 
       <h2>Arbeiten vor Ort</h2>

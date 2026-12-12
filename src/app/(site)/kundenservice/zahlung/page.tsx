@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { KundenserviceRahmen } from '@/components/kundenservice/rahmen';
 import { RechtsAuszug } from '@/components/kundenservice/rechts-auszug';
+import { partnerwegAktiv } from '@/lib/auftragsweg';
 import { getSettings } from '@/lib/data';
 import { formatCents } from '@/lib/format';
 import { agbAuszug } from '@/lib/kundenservice/rechtsauszug';
@@ -24,12 +25,13 @@ export default async function ZahlungPage() {
   const zahlarten = onlineZahlarten();
   const online = zahlarten && zahlarten.length > 0 ? zahlarten : null;
   const auszug = agbAuszug(settings, ['preise', 'zahlung', 'anzahlung', 'vertragsschluss-termin']);
+  const partner = partnerwegAktiv();
 
   return (
     <KundenserviceRahmen
       slug={SEITE.slug}
       settings={settings}
-      lead="Wie Sie bei uns bezahlen, wann der Betrag fällig wird und wofür die Anzahlung bei Autoschlüssel-Terminen da ist."
+      lead="Wie Sie bei uns bezahlen, wann der Betrag fällig wird und wofür die Anzahlung bei Terminen für Autoschlüssel da ist."
     >
       <h2>Zahlungsarten</h2>
       {online ? (
@@ -55,21 +57,36 @@ export default async function ZahlungPage() {
       <p>Der Zeitpunkt hängt vom Weg ab, auf dem Ihr Auftrag entsteht:</p>
       <ul>
         <li>
-          <strong>Shop:</strong> Bei Online-Zahlung ist der Betrag mit der Bestellung fällig, bei Zahlung nach Rechnung
-          mit Zugang der Rechnung.
+          <strong>Shop:</strong>{' '}
+          {/* Fälligkeit nach AGB § 7 Abs. 2, nur mit den eingebauten AGB; sonst nur der Ablauf der Kasse. */}
+          {auszug
+            ? online
+              ? 'Bei Zahlung online ist der Betrag mit der Bestellung fällig.'
+              : 'Bei Zahlung nach Rechnung ist der Betrag mit Zugang der Rechnung fällig.'
+            : online
+              ? 'Bei Zahlung online zahlen Sie mit der Bestellung.'
+              : 'Die Zahlungsinformationen erhalten Sie mit unserer Bestätigung.'}
         </li>
         <li>
-          <strong>Autoschlüssel-Termin:</strong> Bei der Buchung leisten Sie die Anzahlung. Der Restbetrag ist mit
-          Abschluss der Leistung fällig.
+          <strong>Termin für Autoschlüssel:</strong> Bei der Buchung leisten Sie die Anzahlung, den Rest zahlen Sie
+          beim Termin.
+          {partner && ' Vermitteln wir den Termin an einen Partnerbetrieb, zahlen Sie den Gesamtbetrag vorab.'}
         </li>
         <li>
           <strong>Schlüssel nach Vorlage und eingeschickte Schlüssel:</strong> Mit der Freigabe erhalten Sie einen
           persönlichen Zahlungslink. Erst mit Ihrer Zahlung erteilen Sie den Auftrag.
         </li>
-        <li>
-          <strong>Anfragen und Projekte:</strong> Es gelten die Zahlungsbedingungen, die im Angebot stehen.
-        </li>
+        {auszug && (
+          <li>
+            <strong>Anfragen und Projekte:</strong> Es gelten die Zahlungsbedingungen, die im Angebot stehen.
+          </li>
+        )}
       </ul>
+      {!auszug && (
+        <p>
+          Wann der Betrag fällig wird, regeln die <Link href="/rechtliches/agb">Allgemeinen Geschäftsbedingungen</Link>.
+        </p>
+      )}
 
       <h2>Endpreise und Versandkosten</h2>
       <p>
@@ -78,9 +95,9 @@ export default async function ZahlungPage() {
         <Link href="/rechtliches/versand-und-zahlung">Zahlung und Versand</Link>.
       </p>
 
-      <h2>Die Anzahlung bei Autoschlüssel-Terminen</h2>
+      <h2>Die Anzahlung bei Terminen für Autoschlüssel</h2>
       <p>
-        Für Autoschlüssel-Termine erheben wir eine Anzahlung. Sie beträgt in der Regel{' '}
+        Bei Terminen für Autoschlüssel erheben wir eine Anzahlung. Sie beträgt in der Regel{' '}
         <strong className="tabular-nums">{formatCents(booking.depositCents)}</strong> und liegt je nach Fahrzeug und
         Leistung zwischen <span className="tabular-nums">{formatCents(booking.depositMinCents)}</span> und{' '}
         <span className="tabular-nums">{formatCents(booking.depositMaxCents)}</span>. Die Höhe sehen Sie, bevor Sie
@@ -97,8 +114,8 @@ export default async function ZahlungPage() {
       </p>
       <p>
         Was bei Absage, Verschiebung oder Nichterscheinen mit der Anzahlung geschieht, richtet sich nach der
-        individuellen Vereinbarung mit Ihnen. Ihr gesetzliches Widerrufsrecht bleibt davon unberührt; widerrufen können
-        Sie auch <Link href={WIDERRUF_ERKLAEREN_HREF}>online</Link>.
+        individuellen Vereinbarung mit Ihnen. Ihr gesetzliches Widerrufsrecht bleibt davon unberührt. Den Widerruf
+        erklären Sie auch online mit dem Formular <Link href={WIDERRUF_ERKLAEREN_HREF}>Vertrag widerrufen</Link>.
       </p>
 
       {auszug && (

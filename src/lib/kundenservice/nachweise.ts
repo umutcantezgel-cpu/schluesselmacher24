@@ -38,6 +38,8 @@ export interface ErsatzKlasse {
   /** Roller: Sie wählen zwischen Fahrzeugschein und Versicherungskennzeichen. */
   wahl: boolean;
   nachweise: ReadonlyArray<{ titel: string; satz: string }>;
+  /** Mit einem Ersatznachweis gehört ein Foto des Typenschilds oder die Fahrzeug-Identifizierungsnummer dazu. */
+  typenschild: boolean;
 }
 
 /** Fahrzeugklassen, bei denen ein Ersatznachweis den Fahrzeugschein ersetzen kann. */
@@ -49,6 +51,7 @@ export function ersatzKlassen(): ErsatzKlasse[] {
       bezeichnung: klasse.bezeichnung,
       wahl: klasse.nachweis === 'wahl',
       nachweise: klasse.ersatznachweise.map((art) => ERSATZNACHWEISE[art]),
+      typenschild: klasse.typenschild,
     }));
 }
 

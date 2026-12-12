@@ -66,6 +66,14 @@ export default async function UnterlagenUndDatenschutzPage() {
         ))}
       </ul>
       <p>
+        {/* Nachweise, die nicht aus den Pflichtuploads der Rubriken kommen (wege/nachweis.ts, Einsendeformular). */}
+        Je nach Angabe kommen Nachweise dazu: ein Foto der Sicherungskarte bei{' '}
+        <Link href="/schluessel-nach-vorlage">Schlüssel nach Vorlage</Link>, wenn es zu Ihrem Schlüssel eine Karte gibt,
+        und bei Schlüsseln mit geschütztem Profil über <Link href="/schluessel-nach-code">Schlüssel nach Code</Link> oder{' '}
+        <Link href="/schluessel-einschicken">Schlüssel einschicken</Link>; bei eingeschickten Autoschlüsseln der
+        Fahrzeugschein.
+      </p>
+      <p>
         Fotos des Schlüssels entfallen, wo das Formular es vorsieht, etwa wenn alle Schlüssel verloren sind. Welche Wege
         einen Berechtigungsnachweis verlangen, steht unter{' '}
         <Link href={kundenservicePfad('berechtigungsnachweis')}>Berechtigungsnachweis</Link>.
@@ -78,15 +86,13 @@ export default async function UnterlagenUndDatenschutzPage() {
       </p>
       <ul>
         <li>
-          <Link href="/tutorials/schluessel-richtig-fotografieren">Wie fotografiere ich einen Schlüssel richtig?</Link>
+          <Link href="/tutorials/schluessel-richtig-fotografieren">Schlüssel richtig fotografieren</Link>
         </li>
         <li>
-          <Link href="/tutorials/autoschluessel-richtig-fotografieren">
-            Wie fotografiere ich einen Autoschlüssel richtig?
-          </Link>
+          <Link href="/tutorials/autoschluessel-richtig-fotografieren">Autoschlüssel richtig fotografieren</Link>
         </li>
         <li>
-          <Link href="/tutorials/schluessel-richtig-einschicken">Wie sende ich meinen Schlüssel ein?</Link>
+          <Link href="/tutorials/schluessel-richtig-einschicken">Schlüssel richtig einschicken</Link>
         </li>
       </ul>
 
@@ -102,7 +108,9 @@ export default async function UnterlagenUndDatenschutzPage() {
           <p>Ab dem Hochladen gelten diese Fristen. Danach werden die Dateien automatisch gelöscht.</p>
           <ul>
             <li>
-              Fahrzeugschein: <span className="tabular-nums">{tage(fristen.vehicleRegistration)}</span>
+              {/* Gleiche Frist für alle Nachweise der Berechtigung (server/kundendateien.ts, FRIST_JE_KATEGORIE). */}
+              Fahrzeugschein und andere Nachweise der Berechtigung (Sicherungskarte, Vollmacht, Ersatznachweis,
+              Typenschild): <span className="tabular-nums">{tage(fristen.vehicleRegistration)}</span>
             </li>
             <li>
               Schlüsselfotos: <span className="tabular-nums">{tage(fristen.keyPhotos)}</span>

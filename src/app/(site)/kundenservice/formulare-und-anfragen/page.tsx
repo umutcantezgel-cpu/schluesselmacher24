@@ -3,11 +3,12 @@ import Link from 'next/link';
 
 import { KundenserviceRahmen } from '@/components/kundenservice/rahmen';
 import { getRubriken, getSettings } from '@/lib/data';
+import { NACHWEIS_ZITATE } from '@/lib/kundenservice/nachweise';
 import { eingebauteAgb } from '@/lib/kundenservice/rechtsauszug';
 import { kundenserviceSeite } from '@/lib/kundenservice/seiten';
 import { WIDERRUF_ERKLAEREN_HREF } from '@/lib/navigation';
 import { RUBRIK_ABSCHLUESSE, RUBRIK_NACHWEISE, sortiereRubriken } from '@/lib/rubriken';
-import type { RubrikAbschluss } from '@/lib/types';
+import type { Rubrik, RubrikAbschluss } from '@/lib/types';
 
 const SEITE = kundenserviceSeite('formulare-und-anfragen');
 
@@ -45,6 +46,30 @@ const ABSCHLUSS: Record<RubrikAbschluss, { titel: string; satz: string }> = {
 
 const NACHWEIS_LABEL = new Map(RUBRIK_NACHWEISE.map((eintrag) => [eintrag.value, eintrag.label]));
 
+/**
+ * A-036: Das Gehäuse läuft als Anfrage mit Rückmeldung zu Preis und Ablauf, bis Inhaber und Anwalt die Freigabe mit
+ * Zahlungslink festlegen (MA-27). Die Rubrikdaten tragen schon den späteren Abschluss; diese Seite zeigt den heutigen.
+ */
+const ABSCHLUSS_BIS_FREIGABE: Partial<Record<string, RubrikAbschluss>> = {
+  'autoschluessel-gehaeuse': 'anfrage',
+};
+
+function abschlussHeute(rubrik: Rubrik): RubrikAbschluss {
+  return ABSCHLUSS_BIS_FREIGABE[rubrik.id] ?? rubrik.abschluss;
+}
+
+/** Nachweis in Worten, genauer als das Kurzlabel der Rubrikdaten, wo der Weg es verlangt. */
+function nachweisText(rubrik: Rubrik): string {
+  // Service vor Ort: Bestätigung in der Anfrage (Pflichtfeld des Formulars), der Nachweis selbst vor Ort.
+  if (rubrik.ziel === NACHWEIS_ZITATE.vorOrt.href) return 'Berechtigung in der Anfrage bestätigen, Nachweis vor Ort';
+  // Roller: Wahl zwischen Fahrzeugschein und Versicherungskennzeichen (Fahrzeugklasse roller, nachweis „wahl“).
+  if (rubrik.id === 'roller-und-kleinstfahrzeuge') {
+    return 'Fahrzeugschein oder, bei Versicherungskennzeichen, ein Ersatznachweis';
+  }
+  if (rubrik.nachweis === 'keiner') return 'Kein Nachweis beim Absenden';
+  return NACHWEIS_LABEL.get(rubrik.nachweis) ?? rubrik.nachweis;
+}
+
 /** Unterlagen in Worten (Kategorien aus RUBRIK_UPLOADS). */
 const UNTERLAGE: Record<string, string> = {
   schluesselfoto: 'Fotos des Schlüssels',
@@ -61,7 +86,7 @@ export default async function FormulareUndAnfragenPage() {
   const sichtbar = sortiereRubriken(rubriken.filter((rubrik) => rubrik.status === 'live'));
   const gruppen = RUBRIK_ABSCHLUESSE.map(({ value }) => ({
     abschluss: value,
-    wege: sichtbar.filter((rubrik) => rubrik.abschluss === value),
+    wege: sichtbar.filter((rubrik) => abschlussHeute(rubrik) === value),
   })).filter((gruppe) => gruppe.wege.length > 0);
 
   return (
@@ -98,7 +123,7 @@ export default async function FormulareUndAnfragenPage() {
                   </li>
                 )}
                 <li>
-                  <strong>Nachweis:</strong> {NACHWEIS_LABEL.get(weg.nachweis) ?? weg.nachweis}
+                  <strong>Nachweis:</strong> {nachweisText(weg)}
                 </li>
               </ul>
             </section>

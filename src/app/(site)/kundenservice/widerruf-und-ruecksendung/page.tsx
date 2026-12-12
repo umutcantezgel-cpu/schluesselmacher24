@@ -22,7 +22,7 @@ export default async function WiderrufUndRuecksendungPage() {
   const eingebaut = eingebauterWiderruf(settings);
   const ausnahmen = widerrufAusnahmen(settings);
   const folgen = widerrufFolgenWaren(settings);
-  const { email } = kontakt(settings.company);
+  const { email, telefon } = kontakt(settings.company);
 
   return (
     <KundenserviceRahmen
@@ -32,16 +32,19 @@ export default async function WiderrufUndRuecksendungPage() {
     >
       <p>
         <strong>Schnell erledigt:</strong> Den Widerruf erklären Sie online mit dem Formular{' '}
-        <Link href={WIDERRUF_ERKLAEREN_HREF}>Vertrag widerrufen</Link>. Die vollständigen Belehrungen und das
-        Muster-Widerrufsformular stehen auf der Seite <Link href="/rechtliches/widerruf">Widerruf und Rückgabe</Link>.
+        <Link href={WIDERRUF_ERKLAEREN_HREF}>Vertrag widerrufen</Link>.{' '}
+        {/* Das Musterformular gibt es nur in der eingebauten Belehrung (rechtliches/widerruf, Abschnitt 6). */}
+        {eingebaut ? 'Die vollständigen Belehrungen und das Musterformular für den Widerruf stehen' : 'Die Belehrung steht'}{' '}
+        auf der Seite <Link href="/rechtliches/widerruf">Widerruf und Rückgabe</Link>.
       </p>
 
       <h2>Ihr Widerrufsrecht im Überblick</h2>
       {eingebaut ? (
         <p>
           Verbraucherinnen und Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Es gibt zwei Belehrungen: eine für
-          Käufe im Shop und eine für Dienstleistungen wie Autoschlüssel-Termine. Für beide gelten unterschiedliche
-          Fristen. Lesen Sie deshalb die Belehrung, die zu Ihrem Auftrag passt.
+          Käufe im Shop und eine für Dienstleistungen wie Termine für Autoschlüssel. Die Frist beträgt in beiden Fällen
+          vierzehn Tage, sie beginnt aber unterschiedlich: bei Käufen im Shop, wenn Sie die Ware in Besitz genommen
+          haben, bei Dienstleistungen mit dem Vertragsschluss. Lesen Sie deshalb die Belehrung, die zu Ihrem Auftrag passt.
         </p>
       ) : (
         <p>
@@ -56,7 +59,7 @@ export default async function WiderrufUndRuecksendungPage() {
           </li>
           <li>
             <Link href="/rechtliches/widerruf#belehrung-dienstleistungen">
-              Belehrung für Dienstleistungen und Autoschlüssel-Termine
+              Belehrung für Dienstleistungen und Termine für Autoschlüssel
             </Link>
           </li>
         </ul>
@@ -92,24 +95,35 @@ export default async function WiderrufUndRuecksendungPage() {
           <strong>Online:</strong> mit dem Formular <Link href={WIDERRUF_ERKLAEREN_HREF}>Vertrag widerrufen</Link>.
         </li>
         <li>
-          <strong>Per Post{email ? ' oder E-Mail' : ''}:</strong> mit dem Muster-Widerrufsformular von der Seite{' '}
-          <Link href="/rechtliches/widerruf">Widerruf und Rückgabe</Link> oder mit einer eigenen eindeutigen Erklärung
+          <strong>Per Post{email ? ' oder E-Mail' : ''}:</strong>{' '}
+          {eingebaut ? (
+            <>
+              mit dem Musterformular für den Widerruf von der Seite{' '}
+              <Link href="/rechtliches/widerruf">Widerruf und Rückgabe</Link> oder mit einer eigenen eindeutigen
+              Erklärung
+            </>
+          ) : (
+            'mit einer eindeutigen Erklärung'
+          )}
           {email ? `, per E-Mail an ${email}` : ''}.
         </li>
       </ul>
 
       <h2>Rücksendung</h2>
       <p>
-        Bitte legen Sie einer Rücksendung Ihre Vorgangsnummer bei, damit wir sie zuordnen können. Eine vorherige
-        Ankündigung per Telefon oder E-Mail hilft uns, ist aber keine Voraussetzung für Ihren Widerruf. Ist etwas
-        mangelhaft, gelten die gesetzlichen Rechte; mehr dazu unter{' '}
+        {/* Wortlaut aus Abschnitt 7 der eingebauten Widerrufsseite, deshalb nur mit ihr (wie auf Reklamation und Mängel). */}
+        {eingebaut &&
+          `Bitte legen Sie einer Rücksendung Ihre Vorgangsnummer bei, damit wir sie zuordnen können. Eine vorherige Ankündigung${
+            telefon || email ? ' per Telefon oder E-Mail' : ''
+          } hilft uns, ist aber keine Voraussetzung für Ihren Widerruf. `}
+        Ist etwas mangelhaft, gelten die gesetzlichen Rechte; mehr dazu unter{' '}
         <Link href={kundenservicePfad('reklamation-und-maengel')}>Reklamation und Mängel</Link>.
       </p>
       {folgen && (
         <RechtsAuszug
           titel="Folgen des Widerrufs bei Käufen im Shop"
           aus="der Widerrufsbelehrung für Käufe im Shop"
-          abschnitte={[folgen]}
+          abschnitte={[{ ...folgen, ebene: 2 }]}
           quelle={{ href: '/rechtliches/widerruf#belehrung-waren', label: 'Widerruf und Rückgabe' }}
           kennung="folgen"
         />

@@ -15,7 +15,7 @@ export function ablaufWerte(settings: Pick<Settings, 'booking'>): AblaufWerte {
 export const VERSANDKLASSE_TEXT: Readonly<Record<ProductClass, string>> = {
   'code-schluessel': 'Schlüssel nach Code',
   zylinder: 'Zylinder und Schließungen',
-  zubehoer: 'Zubehör und weitere Shop-Artikel',
+  zubehoer: 'Zubehör und weitere Artikel aus dem Shop',
 };
 
 /** Für welche Artikel eine Versandart taugt, als Satzteil. */

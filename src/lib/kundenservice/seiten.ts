@@ -35,7 +35,7 @@ export const KUNDENSERVICE_SEITEN: readonly KundenserviceSeite[] = [
     titel: 'Zahlung und Anzahlung',
     kurz: 'Zahlungsarten, Endpreise und die Anzahlung bei Terminen',
     beschreibung:
-      'Zahlungsarten, Endpreise mit Umsatzsteuer, Versandkosten und die Anzahlung bei Autoschlüssel-Terminen: alles zur Zahlung bei SCHLÜSSELMACHER24.',
+      'Zahlungsarten, Endpreise mit Umsatzsteuer, Versandkosten und die Anzahlung bei Terminen für Autoschlüssel: alles zur Zahlung bei SCHLÜSSELMACHER24.',
     icon: 'zahlung',
   },
   {
@@ -75,7 +75,7 @@ export const KUNDENSERVICE_SEITEN: readonly KundenserviceSeite[] = [
     titel: 'Häufige Fragen',
     kurz: 'Kurze Antworten zu Bestellung, Nachweis, Lieferung und Termin',
     beschreibung:
-      'Antworten auf häufige Fragen zu Schlüssel nach Code, Schlüssel nach Vorlage, Autoschlüssel-Terminen, Lieferung, Zahlung und Nachweis.',
+      'Antworten auf häufige Fragen zu Schlüssel nach Code, Schlüssel nach Vorlage, Terminen für Autoschlüssel, Lieferung, Zahlung und Nachweis.',
     icon: 'beratung-telefon',
   },
   {

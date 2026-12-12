@@ -35,7 +35,8 @@ export default async function ReklamationUndMaengelPage() {
       <h2>So melden Sie einen Mangel</h2>
       <ol>
         <li>
-          Halten Sie Ihre Vorgangsnummer bereit. Sie steht in der Bestätigung per E-Mail. Den Stand Ihres Auftrags sehen
+          Halten Sie Ihre Vorgangsnummer bereit. Sie steht auf der Bestätigung nach dem Absenden und in unseren
+          E-Mails zu Ihrem Auftrag. Den Stand Ihres Auftrags sehen
           Sie jederzeit unter <Link href="/service-und-termin/terminstatus">Stand Ihres Auftrags</Link>.
         </li>
         <li>
@@ -78,7 +79,7 @@ export default async function ReklamationUndMaengelPage() {
           <p>
             Bei gleichschließenden Zylindern prüft die Werkstatt Ihre Maße vor der Fertigung. Gefertigt wird nach Ihren
             Angaben. Messen Sie deshalb vor der Bestellung sorgfältig; wie das geht, zeigt die Anleitung{' '}
-            <Link href="/tutorials/profilzylinder-messen">Wie messe ich einen Profilzylinder?</Link>.
+            <Link href="/tutorials/profilzylinder-messen">Profilzylinder messen</Link>.
           </p>
 
           <h2>Video-, Alarm- und Zutrittstechnik</h2>
