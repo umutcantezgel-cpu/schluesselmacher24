@@ -6,14 +6,31 @@
 
 import type { StadtHub } from '../typen';
 
+import { BERLIN } from './berlin';
 import { BONN } from './bonn';
+import { DORTMUND } from './dortmund';
 import { DUESSELDORF } from './duesseldorf';
 import { FRANKFURT_AM_MAIN } from './frankfurt-am-main';
+import { HAMBURG } from './hamburg';
 import { KOELN } from './koeln';
 import { MAINZ } from './mainz';
+import { MUENCHEN } from './muenchen';
+import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
 
-export const STADT_HUBS: readonly StadtHub[] = [KOELN, DUESSELDORF, BONN, FRANKFURT_AM_MAIN, MAINZ, WIESBADEN];
+export const STADT_HUBS: readonly StadtHub[] = [
+  KOELN,
+  DUESSELDORF,
+  BONN,
+  FRANKFURT_AM_MAIN,
+  MAINZ,
+  WIESBADEN,
+  BERLIN,
+  HAMBURG,
+  MUENCHEN,
+  STUTTGART,
+  DORTMUND,
+];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
 export function stadtHub(slug: string): StadtHub | null {

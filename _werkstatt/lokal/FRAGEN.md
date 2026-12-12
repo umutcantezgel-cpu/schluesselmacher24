@@ -92,8 +92,8 @@ Ort, die es in den Hub-Städten nicht gibt. Vorschlag für eine zusätzliche, ei
 aus `src/lib/lokal/freigabe.ts` wahr ist. Die Funktion prüft Adresse, Gemeindeschlüssel und die Hub-Prüfung und ist
 getestet (`freigabe.test.ts`); sie schaltet selbst nichts frei. Die bestehende Sperre bleibt für alle anderen Ortsseiten unverändert. Dazu gehören ML-006 (Leiste im Kopf),
 ML-008 (Titel in der Verweisliste) und ML-012 (Leistungsseiten mit Arbeiten vor Ort), und ein Eintrag in den
-Entscheidungen des Orchestrators, weil AUFTRAG Abschnitt 13 bisher einen aktiven Partner verlangt. Fertig sind sechs
-Hubs: Köln, Düsseldorf, Bonn, Frankfurt am Main, Mainz, Wiesbaden.
+Entscheidungen des Orchestrators, weil AUFTRAG Abschnitt 13 bisher einen aktiven Partner verlangt. Fertig sind elf
+Hubs: Köln, Düsseldorf, Bonn, Frankfurt am Main, Mainz, Wiesbaden, Berlin, Hamburg, München, Stuttgart, Dortmund.
 
 ## ML-011 · Anschlussbedingungen der Feuerwehr in Bonn, Frankfurt, Wiesbaden und Mainz
 
@@ -114,3 +114,19 @@ selbst (L-022). Vorschlag: auf diesen Seiten das Gebiet für Arbeiten vor Ort ne
 Frankfurt am Main und Wiesbaden zitieren das Hessische Denkmalschutzgesetz in der Fassung von 2016 (L-024). Nach dem
 Inkrafttreten der Novelle sind Paragrafen, Fristen und Ausnahmen gegen den dann geltenden Text zu prüfen. Kein Handeln
 des Inhabers nötig, nur ein Termin.
+
+## ML-014 · Anschlussbedingungen der Feuerwehr in Hamburg, Stand in Stuttgart
+
+Für Hamburg war keine öffentliche TAB der Feuerwehr für Brandmeldeanlagen zu finden. Die Seite nennt deshalb nur die
+Merkblätter 05 und 11. Die Stuttgarter TAB BMA tragen den Stand Mai 2019, das Merkblatt Feuerwehrschließungen den
+Stand 23.04.2019. Die Stadt verlangt die jeweils aktuelle Fassung. Eine neuere Fassung haben wir nicht gefunden, die
+FSD-Vereinbarung (Anlage 4) lieferte am 12.12.2026 eine Fehlerseite. Liegen Ihnen neuere Fassungen vor, ergänzen wir
+die Seiten.
+
+## ML-015 · Bitte im Orchestrator: Kopfsuche bei 320 px (axe target-size)
+
+Nach der Zusammenführung mit main meldet axe auf `/standorte/stuttgart` bei 320 px den Befund `target-size` für das
+Suchfeld der Kopfzeile und den Knopf „Suchen“, der links im Feld liegt (`left-0.5`, 44 x 44 px im Feld von 288 x 48 px).
+Der Befund ist wiederholbar, erscheint aber nicht auf `/schliessanlagen` und nicht auf den anderen Hubs. Kopf und Suche
+gehören nicht zum Auftrag „Lokal“, deshalb ist dort nichts geändert. Standardannahme: Der Knopf bleibt, wie er ist,
+bis der Orchestrator die Kopfsuche prüft.

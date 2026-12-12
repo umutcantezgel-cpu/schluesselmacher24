@@ -149,7 +149,7 @@ export const DUESSELDORF: StadtHub = {
           art: 'verweis',
           href: '/elektronische-zutrittsloesungen',
           text: 'Elektronische Zutrittslösungen',
-          erklaerung: 'Was wir an elektronischen Zylindern und Transpondern anbieten. Wer die Anlage einbaut, klärt die Anfrage auf dieser Seite.',
+          erklaerung: 'Was wir an elektronischen Zylindern und Transpondern anbieten. Montage und Termine vor Ort, die die Seite beschreibt, bieten wir in Düsseldorf nicht an.',
         },
       ],
     },
@@ -231,7 +231,7 @@ export const DUESSELDORF: StadtHub = {
     {
       id: 'bestellen',
       titel: 'Bestellen aus Düsseldorf',
-      lead: 'Jeder Weg endet im Shop oder in einer vollständigen Anfrage. Bei Schlüsseln steht dabei, welchen Nachweis wir vorher brauchen.',
+      lead: 'Für Düsseldorf bestellen Sie im Shop oder schicken eine vollständige Anfrage. Wer Schlüssel bestellt, legt den Nachweis bei, den der jeweilige Weg nennt.',
       teile: [{ art: 'wege' }],
     },
     {

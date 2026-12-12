@@ -167,7 +167,7 @@ export const MAINZ: StadtHub = {
     {
       id: 'bestellung-mainz',
       titel: 'Bestellung aus Mainz',
-      lead: 'Jeder Weg endet im Shop oder in einer vollständigen Anfrage. Bei Schlüsseln steht dabei, welchen Nachweis wir vorher brauchen.',
+      lead: 'Aus Mainz bestellen Sie über den Shop oder mit einer Anfrage, die alle Angaben enthält. Vor jedem Schlüssel prüfen wir die Berechtigung, und welcher Nachweis dafür gilt, steht beim Weg.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

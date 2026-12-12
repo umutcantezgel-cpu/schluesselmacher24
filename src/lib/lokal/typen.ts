@@ -66,8 +66,8 @@ export interface Bestand {
   einheit: string;
   text: string;
   belege: string[];
-  /** Fachliche Folge für Schließtechnik, eigene Einschätzung (ohne Beleg, ohne Zahlen). */
-  folge: string;
+  /** Fachliche Folge für Schließtechnik, eigene Einschätzung (ohne Beleg, ohne Zahlen). Nur, wenn sie an diese Zahl gebunden ist. */
+  folge?: string;
 }
 
 /** Ein Schritt einer Anleitung. Ohne Beleg ist er unsere Empfehlung; die Seite sagt das. */

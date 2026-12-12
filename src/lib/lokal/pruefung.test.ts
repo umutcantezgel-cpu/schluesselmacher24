@@ -122,6 +122,10 @@ describe('die Prüfung schlägt an', () => {
       h.abschnitte[0].teile.push({ art: 'verweis', href: '/tuer-und-schliesstechnik/tuerschliesser', text: 'Probe', erklaerung: 'Arbeiten vor Ort bieten wir hier nicht an.' });
     });
     expect(hubGruende(mit, [mit]).some((grund) => grund.startsWith('Verweis „Probe“'))).toBe(false);
+    const zutritt = kopie((h) => {
+      h.abschnitte[0].teile.push({ art: 'verweis', href: '/elektronische-zutrittsloesungen', text: 'Zutritt', erklaerung: 'Für Karten statt Schlüssel.' });
+    });
+    expect(hubGruende(zutritt, [zutritt])).toContain('Verweis „Zutritt“ führt auf eine Seite mit Arbeiten vor Ort, ohne zu sagen, dass es sie hier nicht gibt (R9).');
   });
 
   it('bei einer Rechtsquelle ohne Geltungsgebiet', () => {

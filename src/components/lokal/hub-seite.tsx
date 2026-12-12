@@ -289,10 +289,12 @@ function TeilAnzeige({ teil, kontext }: { teil: Teil; kontext: Kontext }) {
                     {text(eintrag.text)}
                     <BelegVerweise ids={eintrag.belege} belege={belege} />
                   </p>
-                  <p className="mt-3 max-w-measure text-small text-foreground-muted">
-                    <span className="font-semibold text-foreground">Für die Schließtechnik: </span>
-                    {text(eintrag.folge)}
-                  </p>
+                  {eintrag.folge && (
+                    <p className="mt-3 max-w-measure text-small text-foreground-muted">
+                      <span className="font-semibold text-foreground">Für die Schließtechnik: </span>
+                      {text(eintrag.folge)}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}

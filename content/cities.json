@@ -261,5 +261,180 @@
       ]
     },
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "berlin",
+    "slug": "berlin",
+    "city": "Berlin",
+    "state": "Berlin",
+    "gemeindeschluessel": "11000000",
+    "localIntro": "Für Berlin liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt den Berliner Schlüssel, die Denkmalgenehmigung beim Bezirk und die Schlüsselregeln der Berliner Feuerwehr. Einsätze vor Ort bieten wir in Berlin nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Berlin: Berliner Schlüssel, Denkmal",
+      "description": "Berliner Schlüssel, Genehmigung am Denkmal und Schlüsselregeln der Feuerwehr: was in Berlin gilt und wie Schließanlagen nach Berlin kommen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "hamburg",
+    "slug": "hamburg",
+    "city": "Hamburg",
+    "state": "Hamburg",
+    "gemeindeschluessel": "02000000",
+    "localIntro": "Für Hamburg liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt Türen in der Speicherstadt, die Frist für Denkmalgenehmigungen, den Schlüssel zum Feuerwehraufzug und Zimmertüren in Hotels. Einsätze vor Ort bieten wir in Hamburg nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Hamburg: Speicherstadt und Hotel",
+      "description": "Türen in der Speicherstadt, Genehmigungsfrist am Denkmal, Feuerwehraufzug und Hotelzimmertüren: was in Hamburg gilt und wie Schließanlagen kommen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "muenchen",
+    "slug": "muenchen",
+    "city": "München",
+    "state": "Bayern",
+    "gemeindeschluessel": "09162000",
+    "localIntro": "Für München liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt Transponder im Feuerwehrschlüsseldepot, die Feuerwehrschließung München und die Erlaubnis an Baudenkmal und Ensemble. Einsätze vor Ort bieten wir in München nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "München: Transponder und Denkmal",
+      "description": "Transponder im Feuerwehrschlüsseldepot, Feuerwehrschließung München und Erlaubnis am Baudenkmal: was in München gilt, mit Versand von Schließanlagen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "stuttgart",
+    "slug": "stuttgart",
+    "city": "Stuttgart",
+    "state": "Baden-Württemberg",
+    "gemeindeschluessel": "08111000",
+    "localIntro": "Für Stuttgart liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt den Generalhauptschlüssel im Feuerwehrschlüsseldepot, Hoftore an Feuerwehrzufahrten und den Antrag am Kulturdenkmal. Einsätze vor Ort bieten wir in Stuttgart nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Stuttgart: Depot, Hoftor, Denkmal",
+      "description": "Generalhauptschlüssel im Depot, Hoftore an Feuerwehrflächen und Antrag am Kulturdenkmal: was in Stuttgart gilt und wie Schließanlagen dorthin kommen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "dortmund",
+    "slug": "dortmund",
+    "city": "Dortmund",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05913000",
+    "localIntro": "Für Dortmund liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt die Schließungen an Feuerwehrschlüsseldepot und Brandmeldeanlage, die Meldepflicht bei neuer Schließanlage und Tore in Sportstadien. Einsätze vor Ort bieten wir in Dortmund nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Dortmund: Depot und Meldepflicht",
+      "description": "Schließungen an Depot und Freischaltelement, Meldepflicht bei neuer Schließanlage im aufgeschalteten Objekt: was in Dortmund gilt, mit Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

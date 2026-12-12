@@ -125,7 +125,7 @@ export const BONN: StadtHub = {
     {
       id: 'bestellwege',
       titel: 'Bestellwege für Bonn',
-      lead: 'Alle Wege laufen über Versand oder eine Anfrage. Bei Schlüsseln steht dabei, welchen Nachweis wir vorher brauchen.',
+      lead: 'Alle Wege laufen über Versand oder eine Anfrage. Welcher Berechtigungsnachweis für Schlüssel gilt, steht an jedem Weg.',
       teile: [{ art: 'wege' }],
     },
     {

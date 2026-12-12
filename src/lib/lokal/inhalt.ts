@@ -21,7 +21,7 @@ export function teilTexte(teil: Teil): string[] {
     case 'regeln':
       return [...teil.regeln.flatMap((regel) => [regel.fundstelle, regel.geltung, regel.text]), teil.hinweis];
     case 'zahlen':
-      return [...teil.eintraege.flatMap((eintrag) => [eintrag.zahl, eintrag.einheit, eintrag.text, eintrag.folge]), ...(teil.hinweis ? [teil.hinweis] : [])];
+      return [...teil.eintraege.flatMap((eintrag) => [eintrag.zahl, eintrag.einheit, eintrag.text, ...(eintrag.folge ? [eintrag.folge] : [])]), ...(teil.hinweis ? [teil.hinweis] : [])];
     case 'zustaendigkeiten':
       return [teil.titel, ...teil.eintraege.flatMap((eintrag) => [eintrag.thema, eintrag.stelle, eintrag.hinweis])];
     case 'schritte':

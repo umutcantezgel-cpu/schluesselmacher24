@@ -178,3 +178,45 @@ Paragrafennummern zu prüfen (ML-013).
 (`hubBereitschaft`). Die Funktion ist nirgends eingebunden. Ob sie die Indexierung öffnet, entscheidet der
 Orchestrator in `indexierung.ts` (ML-010). So bleibt die bestehende Sperre unverändert (G8), und die Übergabe ist eine
 Zeile statt einer neuen Logik.
+
+## L-026 · Welle 2: was die Hubs Berlin, Hamburg, München, Stuttgart und Dortmund tragen
+
+Jede Seite hat ihre eigene Gliederung aus dem, was nur in dieser Stadt gilt. Berlin: Berliner Schlüssel, Genehmigung
+beim Bezirk, Schlüsselregeln und Flächenmerkblatt der Berliner Feuerwehr, Dachausbau nach BauO Bln, landeseigene
+Wohnungen. Hamburg: Gestaltungsverordnung der Speicherstadt, Ablauf mit der Zwei-Monats-Frist des DSchG,
+Feuerwehraufzug nach Merkblatt 11, Zimmertüren nach BeVO, SAGA und Studierendenwerk. München: Tabelle zum FSD 3 mit
+Transpondern und Karten, Feuerwehrschließung München, Ensemble und Ausstattungsstück nach Art. 6 BayDSchG, Münchner
+Wohnen und Studierendenwerk. Stuttgart: Generalhauptschlüssel im Depot nach TAB, Hoftor und Depot der Klasse 1 nach
+Merkblatt, Ablauf bis zum Feuerwehrzylinder, Antrag am Kulturdenkmal, SWSG und Hochschulen. Dortmund: Tabelle der
+Schließungen an der Brandmeldeanlage, Meldepflicht bei neuer Schließanlage, Stadiontore nach § 27 SBauVO NRW,
+DOGEWO21 und TU. Dortmund hat keinen Denkmalabschnitt, weil das NRW-Recht schon auf den Seiten Köln, Düsseldorf und
+Bonn steht und für Dortmund nichts Eigenes belegt ist. Keine Seite verweist auf eine andere Stadtseite.
+
+## L-027 · Nichtamtliche Wiedergaben als Beleg
+
+Wo das amtliche Portal nicht erreichbar ist oder Abrufe sperrt (landesrecht-hamburg.de ohne Antwort, landesrecht-bw.de
+sperrt alle Pfade), stützen sich die Seiten auf Lesefassungen der Behörde oder auf eine nichtamtliche Wiedergabe.
+Der Belegtitel sagt das („nichtamtliche Lesefassung“, „nichtamtliche Wiedergabe“), der Hinweis unter den Regeln nennt
+die verkündete Fassung als maßgeblich. Für Hamburg betrifft das das Denkmalschutzgesetz (gesetze.co) und die BeVO.
+Den Wortlaut des Denkmalschutzgesetzes Baden-Württemberg zitiert die Seite Stuttgart nicht, nur das Merkblatt der Stadt.
+
+## L-028 · Stuttgart: TAB und Merkblatt widersprechen sich nicht
+
+Die Recherche meldete einen Widerspruch: TAB BMA verlangt ein FSD der Klasse 3 mit Generalhauptschlüssel, das
+Merkblatt Feuerwehrschließungen verbietet einen Generalhauptschlüssel im FSD der Klasse 1. Das Merkblatt sagt in
+Ziffer 1 selbst, dass für aufgeschaltete Brandmeldeanlagen die TAB gilt. Es regelt nur Tore, Schranken und andere
+Feuerwehrzugänge. Die Seite trennt beide Fälle in eigene Abschnitte.
+
+## L-029 · Ältere Bestandszahlen nur mit Stichtag und Hinweis
+
+Wo nur eine ältere Zahl belegt ist (DOGEWO21, 31.12.2021), steht sie mit Stichtag und dem Satz, dass wir keine neuere
+gefunden haben. Zahlen von Einrichtungen, die über die Stadt hinausreichen (Studierendenwerk Stuttgart mit
+Ludwigsburg, Esslingen und weiteren Orten), sagen das im Text.
+
+## L-030 · Folge bei Zahlen nur, wo sie an die Zahl gebunden ist
+
+Die Gegenprüfung zu Welle 2 fand, dass die Folgen unter Wohnheimzahlen in jede Stadt passen würden. Eine solche Folge
+ist Schablone (R3). Das Feld `folge` ist deshalb freiwillig: Es steht nur, wo es an die Zahl oder die Einrichtung
+dieser Stadt anknüpft (Olympisches Dorf in München, Neubau Avenariusstraße in Nürnberg). Sonst stehen die Zahlen als
+Einordnung ohne Folge. Zugleich erfasst die Verweisprüfung jetzt auch `/elektronische-zutrittsloesungen`, weil auch
+diese Seite Montage und Termine vor Ort beschreibt (G8: verschärft, nicht gelockert).

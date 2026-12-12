@@ -192,3 +192,94 @@ Prüfung, Köln), `src/components/lokal/hub-seite.tsx`, `_werkstatt/lokal/**`.
 
 Neu: ML-010 (Indexierung im Orchestrator, mit `hubBereitschaft`), ML-011 (fehlende Anschlussbedingungen), ML-012
 (Leistungsseiten mit Arbeiten vor Ort), ML-013 (hessische Hubs nach dem 1. Januar 2027). ML-001 und ML-002 beantwortet.
+
+## Welle 2 · Berlin, Hamburg, München, Stuttgart, Dortmund (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Fünf Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und
+eigenem Strukturdaten-Graphen (L-026). Kein Hub verlinkt einen anderen. Gemeinsame Rechtsgrundlagen stehen nur dort,
+wo sie für die Stadt etwas Eigenes sagen; Dortmund hat deshalb keinen Denkmalabschnitt.
+
+| Stadt | Abschnitte | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|---|
+| Berlin | 8 | Merkblätter der Berliner Feuerwehr, BauO Bln (Synopse), Landesdenkmalamt, Senatsmitteilung | Berliner Schlüssel, Depot und Schlüsselschrank, Feuerwehrflächen, Dachausbau | keine |
+| Hamburg | 7 | Gestaltungsverordnung und Managementplan Speicherstadt, DSchG §§ 9 und 11, Merkblätter 05 und 11, BeVO, SAGA | Welterbe, Fristen am Denkmal, Feuerwehraufzug, Hotelzimmertüren | keine |
+| München | 6 | AB-BMA mit Anlagen 7 bis 9, BStättV § 7, BayDSchG Art. 6, Stadtseiten, Drucksache 19/9683 | Transponder im Depot, eigene Feuerwehrschließung, Ensemble | keine |
+| Stuttgart | 7 | TAB BMA und Merkblatt Feuerwehrschließungen (2019), Denkmal-Merkblatt, SWSG, Universität | Generalhauptschlüssel im Depot, Hoftor und Zufahrt, Kulturdenkmal | keine |
+| Dortmund | 6 | TAB AÜA (07/2025), SBauVO NRW § 27, DOGEWO21, TU Dortmund | Schließungen an der Brandmeldeanlage, Meldepflicht; Stadiontore als Landesrecht am Ende | keine |
+
+Ältere Zahlen stehen nur mit Stichtag und Hinweis (L-029). Nichtamtliche Wiedergaben sind als solche benannt (L-027).
+Stuttgarter TAB und Merkblatt widersprechen sich nicht (L-028).
+
+### Indexierbar
+
+Keiner, wie in Welle 1. Die Bedingung schreibt der Orchestrator (ML-010, Liste auf elf Hubs ergänzt).
+
+### Gegenprüfung (unabhängig, Unteragent mit Modell opus)
+
+Die erste Gegenprüfung brach am 12.12.2026 gegen 23 Uhr wegen des Nutzungslimits ab und wurde danach fortgesetzt.
+Vorher hatte diese Sitzung alle Aussagen an den lokalen Quelltexten nachgelesen und dabei korrigiert: Berlin § 48
+Abs. 6 statt Abs. 5, Hamburg Genehmigungspflicht § 9 und Frist § 11, Studierendenwerk Stuttgart nicht nur für
+Stuttgart, Münchner Wohnheimzahlen gegen die Tabelle der Drucksache.
+
+| Stufe | Befunde | Erledigt |
+|---|---|---|
+| MUSS | Hamburg: Verweis auf Elektronische Zutrittslösungen ohne Satz, dass Montage und Termine vor Ort in Hamburg nicht angeboten werden | eingearbeitet; dieselbe Lücke in Düsseldorf (Welle 1) ebenfalls geschlossen |
+| SOLL | Prüfung kannte nur Leistungsseiten unter `/tuer-und-schliesstechnik/`; Hamburg Zwei-Monats-Frist verkürzt (Fiktion, vollständige Unterlagen, Verlängerung, Hemmung durch den Senat) und BeVO ohne § 14; München BStättV ohne Geltungsbereich (mehr als 30 Betten, § 13) und Folge mit angedeuteter Nähe zur Verwaltung; Berlin FSD 3 als Folge jeder Aufschaltung dargestellt, Firmennamen ohne Beleg; Stuttgart „oft“ ohne Beleg, mechanische Schließpflicht nach TAB 5.3.4 fehlte; Dortmund § 27 Abs. 3 SBauVO fehlte, „Stadiontor“ in H1 und Titel ohne Dortmunder Regel; austauschbare Wohnheim-Folgen | alle eingearbeitet: Prüfung um `/elektronische-zutrittsloesungen` verschärft (mit Test), Folgen bei Zahlen sind jetzt freiwillig und stehen nur noch, wo sie an die Zahl gebunden sind (L-030), Stadionabschnitt nachrangig, Titel „Dortmund: Depot und Meldepflicht“ |
+| KANN | Berlin „Genehmigung des Bezirks“, Dachausbau-Titel, Stand zweier Belege; Hamburg Herausgeber der Gesetzeswiedergabe, Rauchschutzabschluss erklären, Gestaltungsverordnung als Vorgabe; München „grundsätzlich“, „zusätzliches Aufbewahrungssystem“; Stuttgart Hinweis zur aktuellen Fassung, „Tür verschließen“, Stand Juli 2024; Dortmund Tabellenzeile teilen, Folge als Empfehlung, Seite 17, Beschreibung; Sätze über 30 Wörter; gleiche Sätze über Hubs | alle eingearbeitet, auch die gleichen Sätze in Bonn, Düsseldorf und Mainz (Welle 1); „Alle Einsatzgebiete“ in cities.json bleibt wie bei Köln (L-013) |
+
+Bestätigt hat die Gegenprüfung an der Quelle unter anderem: Museum und Mieterverein zum Berliner Schlüssel,
+Anschlussbedingungen, Schlüsselschrank- und Flächenmerkblatt der Berliner Feuerwehr, BauO-Bln-Synopse, Senatsmitteilung;
+Gestaltungsverordnung, Managementplan, DSchG HH §§ 9 und 11, Merkblätter 05 und 11, BeVO, SAGA, Studierendenwerk Hamburg;
+AB-BMA München mit Anlagen 7 bis 9, BayDSchG Art. 6, Drucksache 19/9683; TAB BMA und Merkblatt Stuttgart,
+Denkmal-Merkblatt, SWSG, Universität; TAB AÜA Dortmund, SBauVO § 27, DOGEWO21, TU Dortmund. Keine erfundenen Kunden,
+Ortsadressen, Vorwahlen, Notdienst-, Anfahrts- oder Reaktionsangaben, keine Logos, kein LocalBusiness je Stadt, kein FAQ.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Berlin: gesetze.berlin.de dreimal versucht; Seiten des Landesdenkmalamts aus Suchtreffern abgerufen; ein HEAD-Abruf
+  auf berlin.de/feuerwehr.
+- Hamburg: Gestaltungsverordnung und Zuständigkeitsübersicht aus Suchtreffern abgerufen; HBauO zweimal angefragt.
+  robots.txt von saga.hamburg, landesrecht-hamburg.de und studierendenwerk-hamburg.de nicht lesbar, dort nichts abgerufen.
+- München: muenchenerwohnen.de mit TLS-Fehler, nicht abgerufen.
+- Stuttgart: landesrecht-bw.de sperrt alle Abrufe, der Wortlaut des DSchG BW ist deshalb nicht zitiert; die
+  FSD-Vereinbarung lieferte 404.
+- Dortmund: robots.txt der FH Dortmund erst nach dem Abruf gelesen (erlaubt); rathaus.dortmund.de antwortete mit 401.
+- Gegenprüfung: zwei Abrufe auf gesetze-bayern.de (BStättV §§ 1 und 13), robots.txt vorher gelesen („Allow: /“).
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `berlin`, `hamburg`, `muenchen`, `stuttgart`, `dortmund` | Ortsseiten zu den Hubs (L-001) |
+
+Sonst nichts außerhalb des eigenen Bereichs. `_werkstatt/ausbau/**` nach onpage mit `git checkout` zurückgesetzt.
+
+### Eigener Bereich
+
+`src/lib/lokal/staedte/` (fünf neue Module, Verzeichnis; Sätze in Bonn, Düsseldorf und Mainz), `src/lib/lokal/pruefung.ts`
+mit Test (Verweisprüfung verschärft), `src/lib/lokal/typen.ts`, `src/lib/lokal/inhalt.ts` und
+`src/components/lokal/hub-seite.tsx` (Folge bei Zahlen freiwillig, L-030), `_werkstatt/lokal/**`.
+
+### Prüfungen (Endstand Welle 2 nach Merge mit main und Gegenprüfung, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 455 Dateien, 7704 Tests bestanden, 2 übersprungen |
+| Hub-Tests (`src/lib/lokal`, `src/lib/orte`, `src/components/lokal`, `standorte`, `seo-laengen`, `sitemap-orte`, `waisen`) | 15 Dateien, alle bestanden |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle elf Hubs statisch erzeugt |
+| Ausgeliefert | je `noindex, follow`; Titel 30 bis 35 Zeichen plus Marke, alle unter 580 px; Strukturdaten WebPage, City, CreativeWork, BreadcrumbList, dazu Legislation in Hamburg, München und Dortmund; LocalBusiness nur der globale Eintrag Wetzlar; kein Link auf einen anderen Hub |
+| Browser 320, 390, 1440 px | je Hub Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus; axe 0 Verstöße außer Stuttgart bei 320 px: `target-size` an der Kopfsuche aus main (ML-015) |
+| Forced Colors | je Hub Konsole 0 |
+| Tastatur nach dem Scrollen | 1440 px alle Halte im Bild; 390 px einzelne Halte unter der globalen Aktionsleiste (ML-009, wie Welle 1) |
+| onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter Berlin 2076, Hamburg 1943, München 1660, Stuttgart 1664, Dortmund 1303 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden); neue Hubs höchstens 0,029 (Hamburg und München), Grenze 0,12 |
+
+### Offene Fragen
+
+Neu: ML-014 (fehlende TAB BMA Hamburg, Stuttgarter Unterlagen von 2019), ML-015 (Kopfsuche bei 320 px).

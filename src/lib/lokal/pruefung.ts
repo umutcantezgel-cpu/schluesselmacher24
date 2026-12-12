@@ -22,10 +22,10 @@ export const INFORMATIONSGEWINN_MINDESTENS = 3;
 export const PFLICHT_TEILE: readonly TeilArt[] = ['wege', 'werkstatt'];
 
 /**
- * Leistungsseiten, die Arbeiten vor Ort beschreiben (Gegenprüfung Welle 1). Ein Hub ohne Einsatz vor Ort verweist nur
+ * Leistungsseiten, die Arbeiten vor Ort beschreiben (Gegenprüfungen Welle 1 und 2). Ein Hub ohne Einsatz vor Ort verweist nur
  * mit einer Erklärung dorthin, die sagt, dass es diese Arbeit in der Stadt nicht gibt (R9, UWG).
  */
-const LEISTUNGSSEITEN_VOR_ORT = /^\/tuer-und-schliesstechnik\//;
+const LEISTUNGSSEITEN_VOR_ORT = /^\/(tuer-und-schliesstechnik\/|elektronische-zutrittsloesungen(\/|$))/;
 
 /** Anker, die die Seite selbst vergibt; kein Abschnitt darf sie verwenden. */
 const BELEGTE_ANKER = /^(quellen|inhalt-titel|beleg-.*|.*-titel)$/;
