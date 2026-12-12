@@ -1,0 +1,308 @@
+{
+  "skript": "funktionsliste",
+  "zeit": "2026-12-12T17:16:12.972Z",
+  "argumente": {
+    "_": [],
+    "tastatur": true,
+    "nur": "F-01,F-02,F-04,F-11"
+  },
+  "server": "http://localhost:3000",
+  "records": {
+    "vorher": false,
+    "nachher": false
+  },
+  "serverlog": {
+    "neuZeichen": 0,
+    "treffer": 0
+  },
+  "ergebnisse": [
+    {
+      "id": "F-01",
+      "funktion": "Warenkorb: Code-Schlüssel hinzufügen, Menge ändern, entfernen, Versandart, Summe",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Zeitlimit 240 s überschritten",
+      "messwert": null,
+      "dauer_ms": 240110,
+      "attrappen": [],
+      "tastatur": []
+    },
+    {
+      "id": "F-02",
+      "funktion": "Kasse: Pflichtfelder, zwei Bestätigungen, Absenden",
+      "geraet": "desktop",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Zeitlimit 240 s überschritten",
+      "messwert": null,
+      "dauer_ms": 240216,
+      "attrappen": [],
+      "tastatur": []
+    },
+    {
+      "id": "F-04",
+      "funktion": "Autoschlüssel-Assistent: Schritte, Fotos, Preis, Termin, Absenden",
+      "geraet": "mobil",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "weder „Weiter“ noch Absende-Knopf in „Kostenlos und unverbindlich anfragen“; Schritte: Welches Fahrzeug haben Sie?: weiter → Welches Modell fahren Sie?: weiter → Baujahr oder Erstzulassung: weiter → Weitere Fahrzeugdaten (freiwillig): weiter → Welche Schlüsselart haben Sie?: weiter → Wie viele funktionierende Schlüssel haben Sie noch?: weiter → Was sollen wir für Sie tun?: weiter → Fotos Ihres Schlüssels: weiter → Zulassungsbescheinigung Teil I: weiter → Wie erreichen wir Sie?: weiter → Kostenlos und unverbindlich anfragen: ohne-weiter-und-absenden",
+      "messwert": null,
+      "dauer_ms": 60933,
+      "attrappen": [
+        {
+          "art": "action-unbekannt",
+          "methode": "POST",
+          "url": "/autoschluessel/anfrage",
+          "laenge": 2
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        },
+        {
+          "art": "upload",
+          "methode": "POST",
+          "url": "/api/kunden-upload"
+        }
+      ],
+      "tastatur": [
+        {
+          "art": "Auswahl",
+          "ziel": "input[radio] „Volkswagen52 Modelle“",
+          "tabs": 12,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "input[search] „Marke und Modell“",
+          "tabs": 45,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Liste",
+          "ziel": "select[select-one] „Marke“",
+          "tabs": 2,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 5,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Auswahl",
+          "ziel": "input[radio] „Mein Modell ist nicht aufgeführtWir ordnen Ihr Fah“",
+          "tabs": 2,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Liste",
+          "ziel": "select[select-one] „Modell“",
+          "tabs": 31,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 3,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Liste",
+          "ziel": "select[select-one] „Jahr* (Pflichtangabe)“",
+          "tabs": 42,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 3,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 52,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Auswahl",
+          "ziel": "input[radio] „Schlüssel mit Transponder im KopfMechanischer Schl“",
+          "tabs": 1,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 58,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Auswahl",
+          "ziel": "input[radio] „Kein funktionierender SchlüsselAlle Schlüssel sind“",
+          "tabs": 2,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 34,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Auswahl",
+          "ziel": "input[radio] „Ersatzschlüssel bei VerlustAlle Schlüssel sind ver“",
+          "tabs": 1,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 51,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Haken",
+          "ziel": "input[checkbox] „Ich habe keinen Schlüssel mehrAuch keinen defekten“",
+          "tabs": 28,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Datei (Dialog)",
+          "ziel": "button[button] „Foto aufnehmen“",
+          "tabs": 1,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Datei (Dialog)",
+          "ziel": "button[button] „Foto aufnehmen“",
+          "tabs": 3,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Datei (Dialog)",
+          "ziel": "button[button] „Foto aufnehmen“",
+          "tabs": 3,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Datei (Dialog)",
+          "ziel": "button[button] „Foto aufnehmen“",
+          "tabs": 3,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 4,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Datei (Dialog)",
+          "ziel": "button[button] „Foto aufnehmen“",
+          "tabs": 49,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Haken",
+          "ziel": "input[checkbox] „Ich bin berechtigt, für dieses Fahrzeug einen Schl“",
+          "tabs": 3,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 2,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "input[text] „Vorname* (Pflichtangabe)“",
+          "tabs": 27,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "input[text] „Nachname* (Pflichtangabe)“",
+          "tabs": 1,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "input[email] „E-Mail-Adresse* (Pflichtangabe)“",
+          "tabs": 1,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "input[tel] „Telefonnummer* (Pflichtangabe)“",
+          "tabs": 1,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "input[text] „Postleitzahl* (Pflichtangabe)“",
+          "tabs": 2,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "input[text] „Ort* (Pflichtangabe)“",
+          "tabs": 1,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Eingabe",
+          "ziel": "textarea[textarea] „Kurze Beschreibung Ihres Anliegens* (Pflichtangabe“",
+          "tabs": 3,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[submit] „Weiter“",
+          "tabs": 2,
+          "fokusSichtbar": true
+        }
+      ]
+    },
+    {
+      "id": "F-11",
+      "funktion": "Navigation: Megamenü, mobiler Drawer, Sprunglink, mobile Aktionsleiste",
+      "geraet": "mobil",
+      "ergebnis": "NICHT BESTANDEN",
+      "begruendung": "Fehler: locator.focus: Timeout 10000ms exceeded.",
+      "messwert": null,
+      "dauer_ms": 15155,
+      "attrappen": [],
+      "tastatur": [
+        {
+          "art": "Aktivieren",
+          "ziel": "button[button] „Menü öffnen“",
+          "tabs": 136,
+          "fokusSichtbar": true
+        },
+        {
+          "art": "Aktivieren",
+          "ziel": "button[button] „Menü schließen“",
+          "tabs": 0,
+          "fokusSichtbar": true
+        }
+      ]
+    }
+  ]
+}
