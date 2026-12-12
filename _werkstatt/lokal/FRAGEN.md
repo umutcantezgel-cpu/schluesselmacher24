@@ -33,3 +33,14 @@ Wunsch heraus. Möchten Sie sie anfordern? Kontakt nimmt diese Sitzung nicht auf
 
 Bisher pflegt nur Code die Hub-Inhalte. Falls Hubs im Admin bearbeitbar werden sollen, braucht es eine Sammlung mit
 additiver Migration und JSON-Rückfall (G6). Nicht dringend.
+
+## ML-006 · Bitte im Orchestrator: Erreichbarkeitsleiste im Kopf auf Hubs
+
+Der Seitenkopf zeigt auf jeder Seite die Leiste „24 Stunden erreichbar · Notdienst rund um die Uhr · Werkstatt und
+persönliche Beratung nach Terminvereinbarung“ (am Smartphone „24 Stunden erreichbar“ und die Telefonnummer). Auf einem
+Hub mit Stadtnamen im Titel kann ein Leser das als Notdienst in dieser Stadt verstehen (R9, UWG), obwohl der Hub selbst
+sagt, dass es dort keine Einsätze vor Ort gibt. Kopf und Layout gehören dem Orchestrator.
+
+Vorschlag: auf Hubs ohne Vor-Ort-Weg die Zeile „Notdienst rund um die Uhr“ um den Ort ergänzen („Notdienst in Wetzlar
+und Umgebung“, nur wenn der Inhaber das so freigibt) oder auf diesen Seiten ausblenden. Der Wortlaut bleibt Sache des
+Inhabers (FA-23).

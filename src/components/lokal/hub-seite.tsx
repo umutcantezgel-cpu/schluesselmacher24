@@ -476,7 +476,7 @@ function Umland({ ton, daten, belege, stadt }: { ton: Ton; daten: HubDaten; bele
                 <tr className="border-b border-border">
                   <th scope="colgroup" colSpan={mitWerkstatt ? 3 : 2} className="pb-2 pt-5 font-semibold text-foreground-muted">
                     {kreis.name}
-                    <span className="font-normal">, {kreis.bezeichnung}</span>
+                    {!/kreis/i.test(kreis.name) && <span className="font-normal">, {kreis.bezeichnung}</span>}
                     {mitWerkstatt && kreis.orte.length > 1 && <span className="sr-only">, bis {daten.werkstatt?.city} {werkstattSpanne(kreis.orte)}</span>}
                   </th>
                 </tr>

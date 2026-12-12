@@ -19,6 +19,12 @@ const RADIUS = 100;
 /** Schrift in Zeicheneinheiten: bei 320 px Breite etwa 14 px (wie EinsatzradiusZeichnung). */
 const SCHRIFT = 16;
 const PFEIL_LAENGE = 46;
+/** Heller Rand um Beschriftungen, damit sie über Kreislinie und Raster lesbar bleiben. */
+const HALO = { strokeWidth: 4, paintOrder: 'stroke', strokeLinejoin: 'round' } as const;
+
+function erweitert(kasten: Rechteck, rand: number): Rechteck {
+  return { x: kasten.x - rand, y: kasten.y - rand, breite: kasten.breite + 2 * rand, hoehe: kasten.hoehe + 2 * rand };
+}
 
 export interface UmlandKarteProps {
   stadt: string;
@@ -49,7 +55,8 @@ export function UmlandKarte({ stadt, stadtKoordinate, umland, radiusKm, mindestE
   const werkstattText = pfeil && werkstattZeilen.length > 0 ? werkstattBeschriftung(pfeil.bis, zurWerkstatt!, werkstattZeilen) : null;
 
   // Beschriftungen: zuerst die Stadt, dann kreisfreie Städte nach Größe; was keinen Platz hat, entfällt.
-  const belegt: Rechteck[] = werkstattText ? [werkstattText.kasten] : [];
+  // Rand um die Werkstatt-Beschriftung, damit kein Ortsname direkt daneben steht und als ein Name gelesen wird.
+  const belegt: Rechteck[] = werkstattText ? [erweitert(werkstattText.kasten, 10)] : [];
   const kandidaten = [
     { text: stadtName, punkt: MITTE },
     ...orte
@@ -125,7 +132,8 @@ export function UmlandKarte({ stadt, stadtKoordinate, umland, radiusKm, mindestE
           x={r(beschriftung.x)}
           y={r(beschriftung.y)}
           textAnchor={beschriftung.anker}
-          className={cn('sm24-fade font-mono', index === 0 ? 'fill-foreground' : 'fill-foreground-muted')}
+          className={cn('sm24-fade stroke-surface font-mono', index === 0 ? 'fill-foreground' : 'fill-foreground-muted')}
+          {...HALO}
           fontSize={SCHRIFT}
           fontWeight={index === 0 ? 600 : undefined}
           style={motionStyle(0.2 + index * 0.05)}
@@ -141,7 +149,8 @@ export function UmlandKarte({ stadt, stadtKoordinate, umland, radiusKm, mindestE
             x={werkstattText.x}
             y={werkstattText.y + index * (SCHRIFT + 2)}
             textAnchor={werkstattText.anker}
-            className="sm24-pop fill-foreground-muted font-mono"
+            className="sm24-pop fill-foreground-muted stroke-surface font-mono"
+            {...HALO}
             fontSize={SCHRIFT}
             fontWeight={index === 0 ? 600 : undefined}
             style={motionStyle(0.95)}

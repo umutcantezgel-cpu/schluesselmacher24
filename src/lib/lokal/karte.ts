@@ -92,7 +92,7 @@ export function beschriften(
         hoehe: schrift,
       };
       const innen = kasten.x >= rand && kasten.x + kasten.breite <= flaeche.breite - rand && kasten.y >= rand && kasten.y + kasten.hoehe <= flaeche.hoehe - rand;
-      return innen && !frei.some((andere) => ueberlappt(kasten, andere));
+      return innen && !frei.some((andere) => ueberlappt(kasten, andere, 6));
     });
     if (!passend) continue;
     frei.push({ x: passend.anker === 'start' ? passend.x : passend.x - breite, y: passend.y - schrift * 0.8, breite, hoehe: schrift });
