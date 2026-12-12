@@ -173,6 +173,29 @@ describe('Ergebnisseite /suche', () => {
     expect(await seite('Fahrradschloss')).toContain('haben wir keine Seite gefunden');
   });
 
+  it('zeigt neben dem Code-Vorschlag den Weg zu Anruf und Kontakt, wenn sonst nichts passt (A-135)', async () => {
+    steuer.telefon = '0641 000 0000';
+    try {
+      for (const begriff of ['Notdienst 24', 'C214']) {
+        const html = await seite(begriff);
+        expect(html).toContain(`Schlüssel nach Code: ${begriff}`);
+        expect(html).toContain(`Außer dem Vorschlag oben haben wir zu „${begriff}“ keine Seite gefunden.`);
+        expect(html).toContain('href="tel:+496410000000"');
+        expect(html).toContain('href="/service-und-termin/kontakt"');
+      }
+    } finally {
+      steuer.telefon = undefined;
+    }
+  });
+
+  it('zeigt den Weg zu Anruf und Kontakt nicht, wenn es außer dem Code-Vorschlag Treffer gibt (A-135)', async () => {
+    // „Golf 4“ sieht wie ein Code aus, findet aber auch den Golf in den Fahrzeugen.
+    const html = await seite('Golf 4');
+    expect(html).toContain('Schlüssel nach Code: Golf 4');
+    expect(html).toContain('>Fahrzeuge<');
+    expect(html).not.toContain('keine Seite gefunden');
+  });
+
   it('zeigt Beispiel-Artikel nie als Treffer', async () => {
     const artikel = defaults.standardArticles()[0];
     const html = await seite(artikel.name);

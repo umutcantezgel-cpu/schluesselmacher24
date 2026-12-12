@@ -53,7 +53,8 @@ export function WerkstattZeile({ standort: werkstatt, telefon, className }: Werk
             {telefonHref ? (
               <a
                 href={telefonHref}
-                className="whitespace-nowrap tabular-nums text-foreground transition-colors duration-quick hover:text-accent"
+                // Unterstrichen: im Fließtext nicht nur an der Farbe als Link erkennbar (WCAG 1.4.1, axe link-in-text-block; A-135).
+                className="whitespace-nowrap tabular-nums text-foreground underline decoration-1 underline-offset-[3px] transition-colors duration-quick hover:text-accent hover:decoration-2"
               >
                 {telefon}
               </a>

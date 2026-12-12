@@ -16,6 +16,12 @@ describe('Werkstattzeile', () => {
     expect(html).toContain('06441 8056279');
   });
 
+  it('unterstreicht den Telefonlink, damit er nicht nur an der Farbe erkennbar ist (A-135, axe link-in-text-block)', () => {
+    const html = renderToStaticMarkup(<WerkstattZeile {...werkstattAngaben(firma)} />);
+    const link = html.match(/<a href="tel:[^"]+" class="([^"]*)"/);
+    expect(link?.[1].split(' ')).toEqual(expect.arrayContaining(['underline', 'decoration-1', 'underline-offset-[3px]']));
+  });
+
   it('nennt keine Öffnungszeiten', () => {
     const html = renderToStaticMarkup(<WerkstattZeile {...werkstattAngaben(firma)} />);
     expect(html).not.toMatch(/Uhr|geöffnet|Öffnungszeit/);

@@ -9,7 +9,7 @@ import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
 import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { Seitensuche } from '@/components/suche/seitensuche';
-import { baueIndex, sucheGruppen, type SucheEintrag, type SucheGruppe } from '@/lib/suche';
+import { baueIndex, codeVorschlag, sucheGruppen, type SucheEintrag, type SucheGruppe } from '@/lib/suche';
 import { fahrzeugQuelle, fahrzeugTreffer } from '@/lib/suche/fahrzeuge';
 import { katalogIndex } from '@/components/autoschluessel/fahrzeug-ziel';
 import { zielMarken } from '@/lib/fahrzeuge/uebersicht';
@@ -67,6 +67,10 @@ export default async function SuchePage(props: SuchePageProps) {
       : [];
   const gruppen = sucheGruppen(index, begriff, Number.POSITIVE_INFINITY, true, fahrzeuge);
   const anzahl = gruppen.reduce((summe, gruppe) => summe + gruppe.treffer.length, 0);
+  // Der Code-Vorschlag ist kein Fund. Steht außer ihm nichts da („Notdienst 24“), folgt trotzdem der Weg zu Anruf und
+  // Kontakt (A-135).
+  const mitVorschlag = codeVorschlag(begriff) !== null;
+  const ohneFund = begriff !== '' && anzahl - (mitVorschlag ? 1 : 0) <= 0;
   const telefon = telefonLink(settings.company.phone);
 
   const artikelNachId = new Map(sichtbareArtikel.map((a) => [a.id, a] as const));
@@ -156,11 +160,12 @@ export default async function SuchePage(props: SuchePageProps) {
           </>
         )}
 
-        {begriff !== '' && anzahl === 0 && (
+        {ohneFund && (
           <div className="mt-8 flex max-w-[797px] items-start gap-8 rounded-karte bg-surface-muted px-5 py-8 sm:px-12 sm:py-11">
             <div className="min-w-0">
               <p className="text-body text-foreground">
-                Zu „{begriff}“ haben wir keine Seite gefunden. Versuchen Sie einen anderen Begriff oder fragen Sie uns direkt.
+                {anzahl > 0 ? `Außer dem Vorschlag oben haben wir zu „${begriff}“` : `Zu „${begriff}“ haben wir`} keine Seite gefunden.
+                Versuchen Sie einen anderen Begriff oder fragen Sie uns direkt.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-x-6">
                 {telefon && (
