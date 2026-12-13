@@ -2342,3 +2342,11 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
     in der EU in Paris. Rechtstexte und Einwilligungstexte ändert nur der Inhaber (G9, R10).
   - Nicht geändert: Die Größenangabe rechnet aus den f16-Dateien; die f32-Dateien sind gleich groß (Lock-Datei,
     A-141 alle 92 Dateien beim Anbieter nachgerechnet).
+- Prüfungen (zusammengeführt mit „Lokal“ L-063): tsc 0, ESLint 0, Unit 479 Dateien mit 8.368 Tests grün (2 übersprungen),
+  Build 392 Seiten, Browser bei 390 und 1440 px auf `/`, `/ki-berater`, `/standorte`, `/shop`, `/kundenservice` ohne Mangel.
+  Scrollen geprüft: „ruhig“ und Systemeinstellung „Bewegung reduzieren“ springen, „an“ scrollt sanft.
+- Livegang 54 (19:24 Fast-Forward von main auf 27c600df, Domain ab 19:29 auf dem neuen Stand, `lauf.sh` 19:29–19:35
+  gegen die Grundlinie von 19:19): 245 Seiten, Markup und sichtbarer Text überall gleich, Skriptdateien gleich auf 244;
+  anders nur das Berater-Bündel auf `/ki-berater`. Messwerte ohne Abweichung, robots.txt gleich, Beispiele 404,
+  Nebendomains 308. In Produktion nachgeprüft: Scrollen folgt dem Schalter, vor der Einwilligung kein fremder Abruf.
+  Das Projekt im Team aus LIVEGANG.md meldete wieder „rate limited“; ausgeliefert hat das zweite Projekt (A-164).

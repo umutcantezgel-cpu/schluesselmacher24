@@ -57,6 +57,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   „Stapi“ gibt es nicht; der Bestand `/ki-berater` (WebLLM, Qwen 2.5) erfüllt den Wunsch. In Produktion belegt: kein
   fremder Abruf vor der Einwilligung, danach Modell geladen und geprüft in 17 s. Eine fertige Antwort braucht echte Grafik.
   Behoben: Scrollen im Berater folgt dem Bewegungsschalter (Wächtertest). Datenschutz-Nachträge in MA-80.
+- 2026-12-13 · Livegang 54: main auf 27c600df (A-165 und „Lokal“ L-063). lauf.sh: Markup und sichtbarer Text auf
+  245 Seiten gleich, anders nur das Berater-Bündel; Scrollen und Einwilligung in Produktion nachgeprüft.
 - 2026-12-13 · A-164 Auftrag „10/10“: Bewegungsbühnen laden erst ab 1024 px und bei „Bewegung an“ (LCP simuliert
   2,96 s, echt 1,83 s, CLS 0; Z-09 bleibt bei MA-91). Kaufweg: Sperrgrund und Vertrauensanker im Warenkorb,
   Schließplan-Bedingung auf `/` und `/shop`, „Auf Anfrage“ an Startkacheln, Messanleitung direkt aus dem Konfigurator.
