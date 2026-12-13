@@ -511,3 +511,23 @@ Bewusst nicht geändert: `stadtIndexierbar`, Sitemap und Verweislisten. Eine Fre
 auch die Verweise „Schlüssel- und Schließtechnik in {Ort}“ auf allen Leistungsseiten erzeugen (ML-008) und damit
 Arbeiten vor Ort in Städten versprechen, in denen es keine gibt. Die Hubs bleiben deshalb `noindex`, bis ML-010 und
 ML-008 umgesetzt sind; die ganze Produktion steht ohnehin im Schaufenster auf `noindex` (MA-23).
+
+## L-063 · Großstädte in Menü und Fuß, Übersicht nach Bundesländern
+
+Der Inhaber will alle Großstadt-Seiten über Menü und Fuß erreichbar haben, „mit optimierter Struktur“. Hinweise vorher:
+Google nennt Städtelisten auf jeder Seite als Keyword-Stuffing, R6 verbietet Suchbegriffe als Anker im Fuß, FA-26-02
+begrenzt die Gruppen des Menüs. Er hat sich danach ausdrücklich für alle Städte entschieden. Umsetzung:
+
+- Menü: ein eigener Bereich „Großstädte“ nach den fünf Gruppen aus G-08, darin die 14 Bundesländer als Kategorien und
+  die Städte als Einträge (`src/components/lokal/grossstaedte-menue.ts`). Die Gruppen selbst und MENUE_GRENZE bleiben
+  unverändert. Die Menütests zählen jetzt die fünf Gruppen und die Großstädte, weiterhin exakt.
+- Fuß: eine zugeklappte Liste „Großstädte“ nach Bundesländern unter den vier Spalten
+  (`src/components/lokal/grossstaedte-fuss.tsx`). Das Menü hängt seinen Inhalt erst beim Öffnen ein und steht damit
+  nicht im HTML; die Liste im Fuß schon. Anker sind nur die Städtenamen, keine Suchbegriffe.
+- Übersicht `/standorte`: Sprungmarken zu den Bundesländern, darunter je Land eine Liste.
+- Daten: `src/lib/lokal/grossstaedte.ts`, eine kleine statische Liste; ein Test hält sie deckungsgleich mit
+  `STADT_HUBS` und `content/cities.json`.
+
+In den Dateien des Orchestrators stehen nur je ein Import und eine Zeile (`menue.tsx`, `site-footer.tsx`) und die
+angepassten Zählungen in `menue.test.tsx`. Die Brotkrume der Hubs bleibt nach L-013 ohne „Einsatzgebiete“.
+Indexierung, Sitemap und Verweislisten bleiben unverändert (ML-008, ML-010).

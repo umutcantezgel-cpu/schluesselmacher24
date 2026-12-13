@@ -1050,3 +1050,23 @@ Verweislisten sind unverändert (ML-008, ML-010).
 | Livegang | `main` per Fast-Forward auf `8fd84332`, Deployment `6KR8ATrY…` ausgeliefert |
 | Vergleich mit der Grundlinie | 244 Seiten 200 und `noindex`, Sitemap 237 Pfade wie vorher, robots.txt gleich, Nebendomains 308; sichtbarer Text auf 244 von 245 Seiten gleich, geändert nur `/standorte` (ein Einblendbereich mehr) |
 | Übersicht in der Produktion | 59 verlinkte Orte (Wetzlar und 58 Hubs), Abschnitt „Großstädte“ vorhanden, „Einsatzgebiete“ im Fuß jeder Seite |
+
+## Großstädte in Menü und Fuß (13.12.2026, L-063)
+
+Auf Anweisung des Inhabers sind alle 58 Großstädte über Menü und Fuß erreichbar, nach Bundesländern geordnet. Vorher
+wies diese Sitzung auf Googles Regel zu Städtelisten, auf R6 und auf FA-26-02 hin; der Inhaber entschied sich
+ausdrücklich für alle Städte mit geordneter Struktur.
+
+- Menü: Bereich „Großstädte“ nach den fünf Gruppen, darin 14 Bundesländer und ihre Städte; „Alle anzeigen“ führt
+  zur Übersicht. Das Menü hängt seinen Inhalt erst beim Öffnen ein, für Suchmaschinen zählt deshalb der Fuß.
+- Fuß: „Großstädte (58)“ zugeklappt unter den vier Spalten, je Bundesland eine Zeile mit den Städtenamen als Anker.
+- Übersicht `/standorte`: Sprungmarken je Bundesland, darunter je Land die Städte.
+- Brotkrume der Hubs bleibt nach L-013 „Startseite › Stadt“.
+
+| Prüfung | Ergebnis |
+|---|---|
+| tsc, ESLint, Unit, Build | nach Zusammenführung mit `main` (`6cc413c6`) je EXIT 0; 8367 Tests bestanden, 2 übersprungen |
+| Browser 390 und 1440 px | `/`, `/standorte`, `/standorte/koeln`: Status 200, Konsole 0, Überlauf 0 px; Menü „Großstädte“ › „Nordrhein-Westfalen“ zeigt 23 Städte, Klick auf Köln öffnet den Hub; Fuß aufgeklappt mit 58 Links |
+| Livegang | `main` per Fast-Forward auf `ff2fa1ad`, Deployment `2gHak8Yc…` ausgeliefert |
+| Vergleich mit der Grundlinie | 244 Seiten 200 und `noindex`, Sitemap 237 Pfade wie vorher, robots.txt gleich, Nebendomains 308, Messwerte ohne Abweichung; ohne die neue Städteliste im Fuß ist der sichtbare Text auf 244 von 245 Seiten gleich, geändert nur `/standorte` (Gliederung nach Bundesländern) |
+| Produktion | Menü bei 390 und 1440 px: „Großstädte“ › „Nordrhein-Westfalen“ mit 23 Städten, Klick auf Köln öffnet den Hub, Konsole 0; Startseite mit 58 Stadtlinks im HTML |

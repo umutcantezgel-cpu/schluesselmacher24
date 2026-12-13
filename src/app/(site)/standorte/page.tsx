@@ -6,6 +6,7 @@ import { mitFoto } from '@/components/ui/bildstelle';
 import { standort } from '@/lib/rechtliches/firma';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { stadtHub } from '@/lib/lokal/staedte';
+import { landAnker } from '@/lib/lokal/grossstaedte';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
@@ -36,11 +37,17 @@ async function grossstadtHubs() {
     .sort((a, b) => a.city.localeCompare(b.city, 'de'));
 }
 
+/** Großstädte nach Bundesland, Länder alphabetisch, je mit Anker für die Sprungmarken (L-063). */
+function nachLand(staedte: readonly CityPage[]) {
+  const laender = [...new Set(staedte.map((city) => city.state))].sort((a, b) => a.localeCompare(b, 'de'));
+  return laender.map((land) => ({ land, anker: landAnker(land), staedte: staedte.filter((city) => city.state === land) }));
+}
+
 /**
- * Stückliste mit Haarlinien: die ganze Zeile ist der Link. `nurLand` für die Großstädte, deren Abschnitt das
- * Angebot einmal für alle nennt; sonst stünde derselbe Zusatz 58-mal untereinander.
+ * Stückliste mit Haarlinien: die ganze Zeile ist der Link. `ohneZusatz` für die Großstädte: Bundesland und Angebot
+ * nennen dort Zwischentitel und Abschnitt einmal für alle.
  */
-function GebietZeile({ city, nurLand = false }: { city: CityPage; nurLand?: boolean }) {
+function GebietZeile({ city, ohneZusatz = false }: { city: CityPage; ohneZusatz?: boolean }) {
   const angebot =
     city.onSiteRadiusKm > 0 ? (
       <>
@@ -63,10 +70,11 @@ function GebietZeile({ city, nurLand = false }: { city: CityPage; nurLand?: bool
           <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
             {city.city}
           </span>
-          <span className="mt-1 block text-small text-foreground-muted">
-            {city.state}
-            {!nurLand && <> · {angebot}</>}
-          </span>
+          {!ohneZusatz && (
+            <span className="mt-1 block text-small text-foreground-muted">
+              {city.state} · {angebot}
+            </span>
+          )}
         </span>
         <GlyphPfeilRechts
           size={18}
@@ -93,6 +101,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function StandortePage() {
   const [cities, hubs, settings, fotos] = await Promise.all([sichtbareGebiete(), grossstadtHubs(), getSettings(), getBildstellen()]);
   const werkstatt = standort(settings.company);
+  const hubLaender = nachLand(hubs);
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
   const crumbs = [{ href: '/standorte', label: 'Einsatzgebiete' }];
@@ -171,11 +180,30 @@ export default async function StandortePage() {
             title="Großstädte"
             lead="Für jede dieser Städte erklärt eine eigene Seite mit Quellen, was dort für Schlüssel, Zylinder und Schließanlagen gilt. Einsätze vor Ort bieten wir dort nicht an. Schlüssel und Zylinder kommen per Paket aus unserer Werkstatt."
           />
-          <ul className="mt-10 border-t border-border md:grid md:grid-cols-2 md:gap-x-gutter lg:grid-cols-3">
-            {hubs.map((city) => (
-              <GebietZeile key={city.id} city={city} nurLand />
-            ))}
-          </ul>
+          {/* Sprungmarken zu den Bundesländern. */}
+          <nav aria-label="Bundesländer" className="mt-8">
+            <ul className="flex flex-wrap gap-x-5">
+              {hubLaender.map(({ land, anker }) => (
+                <li key={anker}>
+                  <a href={`#${anker}`} className="inline-flex min-h-touch items-center text-small font-semibold text-foreground underline underline-offset-[3px] hover:text-accent">
+                    {land}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {hubLaender.map(({ land, anker, staedte }) => (
+            <section key={anker} aria-labelledby={anker} className="mt-10">
+              <h3 id={anker} className="text-title-sm font-semibold text-foreground">
+                {land}
+              </h3>
+              <ul className="mt-3 border-t border-border md:grid md:grid-cols-2 md:gap-x-gutter lg:grid-cols-3">
+                {staedte.map((city) => (
+                  <GebietZeile key={city.id} city={city} ohneZusatz />
+                ))}
+              </ul>
+            </section>
+          ))}
           <div className="mt-10">
             <Quellenvermerk />
           </div>
