@@ -350,3 +350,12 @@ L-033 als gesperrt. Die Feuerwehrregeln sind nur aus Suchausschnitten bekannt un
 der Auftragsabschnitt sagt das offen. Die Brandenburgische Bauordnung auf bravors.brandenburg.de zeigt eine ältere
 Fassung als die, die die Gestaltungssatzung Babelsberg Nord zitiert. Der Hub nennt die Bauordnung deshalb nicht. Er
 stützt sich auf die Gestaltungssatzung, das Hinweisblatt der Stadt und den Bericht der ProPotsdam.
+
+## L-045 · Ludwigshafen am Rhein zurückgestellt, Oldenburg mit Nachrecherche
+
+Ludwigshafen: Die robots.txt von ludwigshafen.de leitet auf eine Sperrseite des Schutzdienstes weiter und gilt nach
+L-033 als gesperrt. Ortsrecht, Amtsblatt und alle Dokumente der Feuerwehr liegen dort und sind nur als Suchausschnitt
+bekannt. Lesbar sind nur das Denkmalverzeichnis der GDKE und der Geschäftsbericht der GAG. Das reicht nicht für eine
+Seite mit eigenen Regeln der Stadt (R3, R4). Ludwigshafen steht deshalb in Welle 16. Oldenburg: Die erste Recherche
+fand keine Feuerwehrregeln und nur die Begründung einer Erhaltungssatzung. Vor dem Schreiben läuft eine gezielte
+Nachrecherche zu den Satzungen der Stadt, zur Denkmalbehörde und zum Bestand.
