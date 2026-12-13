@@ -11,7 +11,15 @@ export const TUTORIAL_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
   'angaben-im-fahrzeugschein': { normen: [], begriffe: ['fahrzeugidentifizierungsnummer'] },
   'so-funktioniert-schluessel-nach-code': {
     normen: [],
-    begriffe: ['schluesselcode', 'geschuetztes-profil', 'sicherungskarte', 'schliessplan'],
+    // „Nachweis, dass Sie Nachschlüssel bestellen dürfen“ und „Schlüssel nach Vorlage“ nennt der Text selbst (A-164).
+    begriffe: [
+      'schluesselcode',
+      'geschuetztes-profil',
+      'sicherungskarte',
+      'schliessplan',
+      'berechtigungsnachweis',
+      'schluessel-nach-vorlage',
+    ],
   },
   'schluessel-richtig-einschicken': { normen: [], begriffe: ['vorgangsnummer', 'sicherungskarte'] },
   'profilzylinder-messen': { normen: ['din-18252'], begriffe: ['stulpschraube', 'mass-a-und-b', 'halbzylinder'] },

@@ -20,6 +20,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 ## Für dich
 - **Lieferzeit im Zylinder-Konfigurator (A-164, AK-04):** Der Konfigurator nennt Preis, aber keine Lieferzeit. Frage:
   Welche Lieferzeit gilt für gleichschließende Zylinder nach Maß? Standardannahme: keine Angabe, bis du sie nennst.
+- **Vercel, zwei Projekte (A-164, Livegang 52):** Jeder Push baut in zwei Vercel-Projekten namens
+  `schluesselmacher24`. Das Projekt im Team aus `docs/LIVEGANG.md` lehnt seit dem 13.12. mit „Deployment rate
+  limited“ ab (Hobby-Tarif), die Domain liefert das Projekt im zweiten Konto aus. Der Vercel-Zugang dieser Sitzung
+  reicht für das Team nicht mehr. Frage: Welches Projekt soll führen? Das andere von der Git-Verbindung lösen; die
+  Variablen gehören in das führende. Standardannahme: keine Änderung, die Domain bleibt, wie sie ist.
 - **Go-Live (A-164):** Was für den vollen Betrieb fehlt, steht in `docs/abnahme/GO-LIVE-10-10.md`: Echtfotos E01–E08,
   Codelinien oder eBay-Export, Variablen in Vercel, Freigaben, dann `SM24_SCHAUFENSTER=0` und neu deployen.
 - **MA-79 bis MA-90** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
@@ -51,8 +56,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 - 2026-12-13 · A-164 Auftrag „10/10“: Bewegungsbühnen laden erst ab 1024 px und bei „Bewegung an“ (LCP simuliert
   2,96 s, echt 1,83 s, CLS 0; Z-09 bleibt bei MA-91). Kaufweg: Sperrgrund und Vertrauensanker im Warenkorb,
   Schließplan-Bedingung auf `/` und `/shop`, „Auf Anfrage“ an Startkacheln, Messanleitung direkt aus dem Konfigurator.
-  Thin Content: Normen und Fachbegriffe auf dünnen Seiten, indexierbar unter 300 Wörtern 36 → 27. Prüfkette grün,
-  DB-Tests 248/248, Go-Live-Liste und Vorher/Nachher in `docs/abnahme/GO-LIVE-10-10.md`.
+  Thin Content: Normen und Fachbegriffe auf dünnen Seiten, indexierbar unter 300 Wörtern 36 → 27, zweite Runde → 25.
+  Prüfkette grün, DB-Tests 248/248, Go-Live-Liste (gegengeprüft) und Vorher/Nachher in
+  `docs/abnahme/GO-LIVE-10-10.md`.
+- 2026-12-13 · Livegang 52: main nach Zusammenführen der Sitzung „Lokal“ auf 06af5ec3 (18:07). lauf.sh: 244 Seiten
+  200, Beispiele 404, Nebendomains 308; sichtbarer Text nur auf den 14 Seiten aus H4 und der Startseite (H3) anders.
 - 2026-12-13 · Livegang 51: main auf 30e43452 (A-163), lauf.sh gegen Livegang 50 ohne Abweichung außer den neuen
   Bildern mit „Symbolbild“ auf 15 Seiten, nur F01 bleibt Platzhalter, Anleitungen aus Payload zeigen die Zeichnungen.
 - 2026-12-13 · A-163: Runde 9 eingelesen, 30 Bilder gebunden (Register 135 → 165, `bildId` an 16 Festartikeln,

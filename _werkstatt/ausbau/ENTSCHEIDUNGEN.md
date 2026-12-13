@@ -2277,3 +2277,33 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   funktioniert Schlüssel nach Code“ und `/branchen` (Gegenprüfung der Go-Live-Liste, H5).
 - DB-Test `shop-grundlage.db.test.ts` erwartete noch 13 Kategorien. A-155 hat sechs Unterkategorien ergänzt, deshalb
   stehen dort jetzt 19 und die neun Unterkategorien ausdrücklich. Die Prüfung ist so streng wie vorher.
+
+### H5 · Go-Live-Liste, Livegang 52 (18:18)
+- `docs/abnahme/GO-LIVE-10-10.md`: Haiku-Prüfer 12 Befunde, Haiku-Gegenprüfer 10 bestätigt, 2 verworfen. Berichtigt
+  sind fehlende Pflichtvariablen (`MAIL_PROVIDER`, `MAIL_FROM_ADDRESS`, `MAIL_REPLY_TO`, `MAIL_TEAM_ADDRESS`,
+  `PAYMENT_PROVIDER`, `NEXT_PUBLIC_SERVER_URL`, `DATABASE_CA_CERT` im Supabase-Weg Pflicht), die 52 Codelinien als
+  Beispieldaten (A-046), die Zuordnung der dünnen Seiten, die Median-Erklärung und zwei Belege.
+- main war zweimal von der Sitzung „Lokal“ weitergeschoben (L-062 Großstädte, dann ihr Bericht). Zusammengeführt ohne
+  Konflikt, danach volle Prüfkette (tsc 0, ESLint 0, Unit 477 Dateien 8.302, Build 392/392, Browser 20 Ansichten
+  0 Mängel), dann Fast-Forward von main auf 06af5ec3 um 18:07.
+- Vercel: Jeder Push baut in zwei Projekten gleichen Namens. Das Projekt im Team aus `docs/LIVEGANG.md` lehnt seit
+  dem Nachmittag mit „Deployment rate limited — retry in 24 hours“ ab (Build-Limit des Hobby-Tarifs); das Projekt im
+  zweiten Konto baut. Die Domain liefert das zweite Projekt aus: Die Kennung auf der Startseite ist die seines
+  Production-Deployments von 06af5ec3 (Commit-Status bei GitHub). Der Vercel-Zugang dieser Sitzung reicht für das Team
+  aus `docs/LIVEGANG.md` nicht mehr (403); gelesen wurde deshalb über den Commit-Status und die Startseite. Nichts an
+  Vercel geändert (G3).
+- Livegang 52 (`lauf.sh`, 18:11–18:17): 244 Seiten 200, 60 Beispieladressen 404, Index noindex, fünf Nebendomains 308
+  auf www. Sichtbarer Text gleich auf 230 von 245 Seiten; anders genau die 14 Seiten aus H4 und die Startseite (H3:
+  „Ohne Termin direkt bestellen“, „Auf Anfrage“ an den Anfragewegen). Die Grundlinie enthielt schon den Stand der
+  Sitzung „Lokal“.
+
+### H4b · Thin Content, zweite Runde (18:18)
+- Vier Zuordnungen nach den Regeln der Dateien: Anleitung „So funktioniert Schlüssel nach Code“ + Berechtigungsnachweis
+  und Schlüssel nach Vorlage (der Text nennt beides); secuENTRY home 5000 + Smartphone als Schlüssel und
+  Zutrittsmedium (Herstellerangaben: App, PIN-Tastatur, Funkschlüssel); WinSafe WS 22 + Zusatzschloss (Fenster-
+  Zusatzsicherung, der Lexikoneintrag nennt Fenster).
+- Gegenprüfung (zwei Haiku): 5 von 6 Paarungen bestätigt. Verworfen von beiden: Codetastatur beim secuENTRY, weil der
+  Lexikoneintrag 999 Nutzercodes eines Funksystems nennt und dieser Zylinder mit Tastatur einen Nutzercode hat.
+- Wirkung (Onpage-Lauf 18:18): indexierbare Seiten unter 300 Wörtern 27 → 25 (Anleitung 309, secuENTRY 303),
+  Median 857. Der WinSafe bleibt bei 261. Für Vorhängeschlösser, Schlüsseltresore, Key Safe 30 SB und `/branchen`
+  führt das Repo nichts, was passt.

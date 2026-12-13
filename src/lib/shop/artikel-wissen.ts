@@ -23,8 +23,14 @@ export const ARTIKEL_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
   'abus-ec660': { normen: [], begriffe: ['doppelzylinder', 'sicherungskarte', 'bohrschutz'] },
   // Der Antrieb sitzt auf dem vorhandenen Profilzylinder; der braucht dafür eine Not- und Gefahrenfunktion (Lexikon).
   'abus-hometec-pro-cfa3100': { normen: [], begriffe: ['profilzylinder', 'not-und-gefahrenfunktion'] },
-  'burg-waechter-secuentry-home-5000-cyl': { normen: [], begriffe: ['elektronischer-zylinder', 'profilzylinder'] },
-  'burg-waechter-winsafe-ws-22': { normen: [], begriffe: ['gleichschliessend'] },
+  // App, PIN-Tastatur und Funkschlüssel nennen die Herstellerangaben (A-164). Ohne „Codetastatur“: Der Eintrag nennt
+  // 999 Nutzercodes eines Funksystems, dieser Zylinder hat mit Tastatur einen (Gegenprüfung H4b).
+  'burg-waechter-secuentry-home-5000-cyl': {
+    normen: [],
+    begriffe: ['elektronischer-zylinder', 'profilzylinder', 'smartphone-als-schluessel', 'zutrittsmedium'],
+  },
+  // Fenster-Zusatzsicherung: Der Lexikoneintrag Zusatzschloss beschreibt diese Bauart (A-164).
+  'burg-waechter-winsafe-ws-22': { normen: [], begriffe: ['zusatzschloss', 'gleichschliessend'] },
   // Panikschlösser (A-164): Funktion, Fluchttür und Dornmaß nennt der Text selbst. Die Normen stehen schon als
   // Merkmal „laut Hersteller“ auf der Seite; Herstellerangaben je Produkt fehlen dafür, daher hier ohne Normen.
   ...Object.fromEntries(

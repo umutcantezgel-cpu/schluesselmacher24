@@ -1,6 +1,6 @@
 # Go-Live-Liste und Vorher/Nachher · Auftrag „10/10“ (13.12.2026)
 
-Stand: 13.12.2026, 17:55 MEZ, Arbeitsbranch nach A-164. Die Schritte für die Dienste stehen ausführlich in
+Stand: 13.12.2026, 18:20 MEZ, nach Livegang 52 (A-164). Die Schritte für die Dienste stehen ausführlich in
 [`docs/LIVEGANG.md`](../LIVEGANG.md). Diese Liste nennt nur, was für den vollen Betrieb noch fehlt, in dieser
 Reihenfolge.
 
@@ -16,8 +16,8 @@ die Zeit steht in der Spalte Beleg, wo sie vom Kopf abweicht.
 | Bewegungsbühnen bei 390 px | im ersten Paket | 0 Anfragen (Bühnen laden erst ab 1024 px und bei „Bewegung an“) | A-164 H2 |
 | Bildregister | 165 Einträge (Runde 9, A-163: 135 → 165) | 165 Einträge; F01a, K31a, K36a offen | `src/bilder/register.ts` |
 | Graue Platzhalter außer E01–E08 | 2 Artikel (Querriegelschloss, Feststellanlage) und die Kachel Autoschlüssel bei den Fahrzeugklassen der Startseite (F01) | unverändert, wartet auf F01a, K31a, K36a | `festartikel.test.ts` (`BILD_FOLGT`) |
-| Indexierbare Seiten unter 300 Wörtern (Z-04) | 36 von 217 | 27 von 217 | Onpage-Läufe 13.12. 04:48 und 17:32, Ausnahmen wie RECHERCHE.md M2-T01 und M2-T06 |
-| Alle Sitemap-Seiten unter 300 Wörtern | 51 von 237 | 42 von 237 | `protokolle/onpage.json` |
+| Indexierbare Seiten unter 300 Wörtern (Z-04) | 36 von 217 | 25 von 217 | Onpage-Läufe 13.12. 04:48 und 18:18, Ausnahmen wie RECHERCHE.md M2-T01 und M2-T06 |
+| Alle Sitemap-Seiten unter 300 Wörtern | 51 von 237 | 40 von 237 | `protokolle/onpage.json` |
 | Median der indexierbaren Seiten | 860 Wörter | 857 Wörter | ebenda; 17 Seiten sind gewachsen. 11 längere Seiten im Kundenservice und Informationsportal, darunter die Seite auf dem Median, haben je 3 Wörter verloren. Zwischen beiden Läufen liegen auch die Commits der Sitzung „Lokal“ |
 | TypeScript | – | 0 Fehler | `tsc --noEmit` |
 | ESLint | – | 0 Befunde | `eslint .` |
@@ -72,6 +72,12 @@ seit A-046 die echten Angebote aus diesem Schritt.
 
 In dieser Reihenfolge nach `docs/LIVEGANG.md`, Abschnitte 2 bis 5. Werte nie in Code, Commits oder Chat.
 
+Vorher klären, in welchem Projekt: Jeder Push baut derzeit in zwei Vercel-Projekten namens `schluesselmacher24`
+(Commit-Status bei GitHub). Das Projekt im Team aus `docs/LIVEGANG.md` lehnt seit dem 13.12. mit „Deployment rate
+limited“ ab, die Domain liefert am 13.12. das Projekt im zweiten Konto aus (Livegang 52). Die Variablen gehören in das
+Projekt, das die Domain ausliefert. Das andere sollte von der Git-Verbindung gelöst werden, sonst zählt jeder Push
+doppelt gegen das Build-Limit.
+
 - Datenbank (Supabase Pro, Frankfurt): `DATABASE_URL`, `DATABASE_URL_UNPOOLED` und `DATABASE_CA_CERT`. Ohne das
   Zertifikat bricht der Produktions-Build ab. Nur der Neon-Weg kommt ohne aus.
 - Dateiablage: `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET`, `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY`.
@@ -104,16 +110,16 @@ In dieser Reihenfolge nach `docs/LIVEGANG.md`, Abschnitte 2 bis 5. Werte nie in 
 - Bilder F01a, K31a, K36a: Startblatt `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/START-CHROME-REST.md`.
   Selbst erzeugen ging nicht: Die Bildmodelle der Vercel AI Gateway antworten im kostenlosen Tarif mit 403
   (`_werkstatt/ausbau/ENTSCHEIDUNGEN.md`, A-163). Guthaben kauft der Lauf nur mit deinem OK.
-- Z-04, 27 dünne Seiten (Stand 17:32):
+- Z-04, 25 dünne Seiten (Stand 18:18):
   - MA-88, Leistungstexte (8): Außenhautsicherung, Videoüberwachung, Panik- und Alarmtaster, Alarmtechnik,
     Montage und Anpassung, smarte Funktionen, technische Beratung, Türzusatzschlösser.
   - MA-89, Praxis der Anleitungen (4 der 5 dort genannten; „HS und GHS“ liegt inzwischen darüber):
     Autoschlüssel fotografieren, Schlüssel einschicken, gleichschließend, Not- und Gefahrenfunktion.
   - MA-90, ABUS-Datenblätter (7): EC550, EC660, FTS88, FTS96, 65, HomeTec Pro CFA3100, KeyGarage 787.
-  - Ohne eigene Rückfrage (8): die Kategorien Vorhängeschlösser, Schlüsseltresore und Zusatzschlösser, die drei
-    BURG-WÄCHTER-Artikel (Key Safe 30 SB, WinSafe WS 22, secuENTRY home 5000), die Anleitung „So funktioniert
-    Schlüssel nach Code“ und die Übersicht `/branchen`. Für Vorhängeschlösser und Schlüsseltresore führen
-    `content/lexikon.json` und `content/normen.json` keinen Eintrag, ein Wissensblock wie in A-164 H4 geht dort
-    also nicht.
+  - Ohne eigene Rückfrage (6): die Kategorien Vorhängeschlösser, Schlüsseltresore und Zusatzschlösser, die
+    BURG-WÄCHTER-Artikel Key Safe 30 SB und WinSafe WS 22 und die Übersicht `/branchen`. Die zweite Runde (A-164 H4b)
+    hat die Anleitung „So funktioniert Schlüssel nach Code“ und den secuENTRY home 5000 über 300 Wörter gebracht.
+    Für Vorhängeschlösser, Schlüsseltresore und den Key Safe führen `content/lexikon.json` und
+    `content/normen.json` keinen passenden Eintrag. Diese Seiten brauchen eigene Fachtexte des Inhabers.
 - Z-09 Ladezeit: MA-91 (Messung in der Produktion über HTTP/2).
 - Z-12 Städteseiten: Bereit-Meldung der Sitzung „Lokal“.

@@ -1,6 +1,6 @@
 {
   "skript": "onpage",
-  "zeit": "2026-12-13T16:32:51.422Z",
+  "zeit": "2026-12-13T17:17:54.752Z",
   "argumente": {
     "nur": null,
     "grenze": 95,
@@ -359,7 +359,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1168,
-      "html_bytes": 556857,
+      "html_bytes": 556943,
       "interne_ziele": 67,
       "eingehend": true,
       "ergebnisse": [
@@ -508,7 +508,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "556857 Byte, keine belegte Schwelle"
+          "detail": "556943 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -1325,7 +1325,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 763,
-      "html_bytes": 410713,
+      "html_bytes": 410670,
       "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
@@ -1474,7 +1474,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "410713 Byte, keine belegte Schwelle"
+          "detail": "410670 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -1647,7 +1647,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 740,
-      "html_bytes": 407900,
+      "html_bytes": 407857,
       "interne_ziele": 48,
       "eingehend": true,
       "ergebnisse": [
@@ -1796,7 +1796,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "407900 Byte, keine belegte Schwelle"
+          "detail": "407857 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -2613,7 +2613,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 393,
-      "html_bytes": 364795,
+      "html_bytes": 364838,
       "interne_ziele": 44,
       "eingehend": true,
       "ergebnisse": [
@@ -2762,7 +2762,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "364795 Byte, keine belegte Schwelle"
+          "detail": "364838 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -3901,7 +3901,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 359,
-      "html_bytes": 368361,
+      "html_bytes": 368490,
       "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
@@ -4050,7 +4050,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "368361 Byte, keine belegte Schwelle"
+          "detail": "368490 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -5362,7 +5362,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1740,
-      "html_bytes": 719795,
+      "html_bytes": 719838,
       "interne_ziele": 56,
       "eingehend": true,
       "ergebnisse": [
@@ -5511,7 +5511,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "719795 Byte, keine belegte Schwelle"
+          "detail": "719838 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -6817,7 +6817,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1291,
-      "html_bytes": 547699,
+      "html_bytes": 547656,
       "interne_ziele": 67,
       "eingehend": true,
       "ergebnisse": [
@@ -6966,7 +6966,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "547699 Byte, keine belegte Schwelle"
+          "detail": "547656 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -13472,7 +13472,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 381,
-      "html_bytes": 368839,
+      "html_bytes": 368882,
       "interne_ziele": 45,
       "eingehend": true,
       "ergebnisse": [
@@ -13621,7 +13621,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "368839 Byte, keine belegte Schwelle"
+          "detail": "368882 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -21683,7 +21683,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1155,
-      "html_bytes": 500470,
+      "html_bytes": 500427,
       "interne_ziele": 84,
       "eingehend": true,
       "ergebnisse": [
@@ -21832,7 +21832,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "500470 Byte, keine belegte Schwelle"
+          "detail": "500427 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -22327,7 +22327,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 969,
-      "html_bytes": 478438,
+      "html_bytes": 478395,
       "interne_ziele": 78,
       "eingehend": true,
       "ergebnisse": [
@@ -22476,7 +22476,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "478438 Byte, keine belegte Schwelle"
+          "detail": "478395 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -22971,7 +22971,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 990,
-      "html_bytes": 487394,
+      "html_bytes": 487351,
       "interne_ziele": 82,
       "eingehend": true,
       "ergebnisse": [
@@ -23120,7 +23120,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "487394 Byte, keine belegte Schwelle"
+          "detail": "487351 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -26864,8 +26864,8 @@
           "detail": "619 px, Schwelle 580 px"
         }
       ],
-      "woerter": 258,
-      "html_bytes": 362309,
+      "woerter": 303,
+      "html_bytes": 364410,
       "interne_ziele": 46,
       "eingehend": true,
       "ergebnisse": [
@@ -26958,7 +26958,7 @@
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "59 Verweise"
+          "detail": "61 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -26986,7 +26986,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "258 Wörter, keine belegte Schwelle"
+          "detail": "303 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -27014,7 +27014,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "362309 Byte, keine belegte Schwelle"
+          "detail": "364410 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -27025,8 +27025,8 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 246,
-      "html_bytes": 363332,
+      "woerter": 261,
+      "html_bytes": 364260,
       "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
@@ -27119,7 +27119,7 @@
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "59 Verweise"
+          "detail": "60 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -27147,7 +27147,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "246 Wörter, keine belegte Schwelle"
+          "detail": "261 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -27175,7 +27175,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "363332 Byte, keine belegte Schwelle"
+          "detail": "364260 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -37715,8 +37715,8 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 264,
-      "html_bytes": 351851,
+      "woerter": 309,
+      "html_bytes": 354129,
       "interne_ziele": 46,
       "eingehend": true,
       "ergebnisse": [
@@ -37809,7 +37809,7 @@
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "57 Verweise"
+          "detail": "59 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -37837,7 +37837,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "264 Wörter, keine belegte Schwelle"
+          "detail": "309 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -37865,7 +37865,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "351851 Byte, keine belegte Schwelle"
+          "detail": "354129 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -38359,9 +38359,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 81,
-      "html_bytes": 336379,
-      "interne_ziele": 45,
+      "woerter": 126,
+      "html_bytes": 506124,
+      "interne_ziele": 103,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -38446,14 +38446,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "45 Ziele geprüft"
+          "detail": "103 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "54 Verweise"
+          "detail": "112 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -38481,7 +38481,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "81 Wörter, keine belegte Schwelle"
+          "detail": "126 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -38509,7 +38509,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "336379 Byte, keine belegte Schwelle"
+          "detail": "506124 Byte, keine belegte Schwelle"
         }
       ]
     },
