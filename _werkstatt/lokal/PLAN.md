@@ -39,7 +39,9 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 7 (Freiburg im Breisgau, Krefeld): fertig; Freiburg gegengeprüft, Krefeld ohne Feuerwehrabschnitt (L-042) in Gegenprüfung. Halle, Erfurt und Lübeck zurückgestellt (L-040).
 - Welle 8 (Oberhausen, Rostock, Potsdam): fertig; Rostock und Oberhausen gegengeprüft, Potsdam (L-044) in Gegenprüfung. Kassel und Hagen zurückgestellt (L-042).
 - Welle 9 (Saarbrücken, Mülheim an der Ruhr, Hamm, Oldenburg): alle vier geschrieben, Gegenprüfung für Saarbrücken, Mülheim und Hamm eingearbeitet. Ludwigshafen am Rhein zurückgestellt (L-045).
-- Welle 10 (Leverkusen, Osnabrück): beide geschrieben, Gegenprüfung mit Oldenburg offen. Herne (L-046), Solingen (L-047) und Darmstadt (L-048) zurückgestellt.
+- Welle 10 (Leverkusen, Osnabrück): beide geschrieben, Gegenprüfung mit Oldenburg eingearbeitet. Herne (L-046), Solingen (L-047) und Darmstadt (L-048) zurückgestellt.
+- Welle 11 (Regensburg, Paderborn, Heidelberg, Neuss): Regensburg, Paderborn und Heidelberg geschrieben und in Gegenprüfung, Neuss in Arbeit. Ingolstadt zurückgestellt (L-049).
+- Welle 12 (Pforzheim, Heilbronn): recherchiert. Fürth (L-050), Offenbach am Main (L-051) und Würzburg (L-052) zurückgestellt.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
@@ -55,7 +57,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 13: Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven
 - Welle 14: Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz
 - Welle 15: Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen
-- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen und Darmstadt, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042, L-045 bis L-048)
+- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen, Darmstadt, Ingolstadt, Fürth, Offenbach am Main und Würzburg, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042, L-045 bis L-052)
 
 ## Nicht in diesem Auftrag
 

@@ -383,3 +383,36 @@ Managementplan Mathildenhöhe von 2021, der fast nur Städtebau und Sichtachsen 
 Hessischen Denkmalschutzgesetzes, die der Hub Wiesbaden schon für Türen in Gesamtanlagen erklärt. Ein Hub daraus
 hätte kaum eigene Regeln der Stadt und wiederholte Wiesbaden (R3, R4). Darmstadt steht deshalb in Welle 16 und wird
 dort mit erneuter Prüfung der robots.txt aufgenommen.
+
+## L-049 · Ingolstadt zurückgestellt
+
+Ein eigenes Dokument der Feuerwehr Ingolstadt zu Schlüsseln wurde nicht gefunden. Lesbar ist nur die
+Anschaltrichtlinie der Region 10 im Bereich der Integrierten Leitstelle von 2011, ohne neuere Fassung und nicht von
+der Stadt allein herausgegeben. Für die Altstadt gibt es ein Denkmalensemble, aber keine gelesene Satzung mit
+Regeln zu Haustüren, Toren oder Einfriedungen; die Satzungen des Stadtplanungsamts liegen auf einem Host, dessen
+robots.txt nicht lesbar war. Was bleibt, wiederholte weitgehend den Hub Regensburg mit Bayerischem Denkmalrecht und
+Generalschlüssel in Fluchtwegen (R3, R4). Ingolstadt steht in Welle 16 und wird dort mit erneuter Suche nach einer
+aktuellen Fassung der Anschaltbedingungen und mit neuem Abruf der robots.txt aufgenommen.
+
+## L-050 · Fürth zurückgestellt
+
+Die robots.txt von www.fuerth.de ist lesbar und enthält keine Sperre für ClaudeBot, die Seiten selbst antworten aber
+mit 403 und einer Prüfseite des Schutzdienstes. Nach L-033 gilt der Host damit als gesperrt; nichts wurde umgangen.
+Feuerwehrregeln wurden auch über die Suche nicht gefunden, die Erhaltungs- und Gestaltungssatzung „Eigenes Heim“
+ist nur als Suchausschnitt bekannt. Fürth steht in Welle 16 und wird dort mit neuem Abruf aufgenommen.
+
+## L-051 · Offenbach am Main zurückgestellt
+
+www.offenbach.de sperrt ClaudeBot mit „Disallow: /“. Lesbar waren nur Dokumente auf pio.offenbach.de, darunter der
+Entwurf der Gestaltungssatzung Bieber mit Massivholztüren für Altbauten, dessen beschlossene Fassung nicht belegt
+ist. Anschlussbedingungen oder Merkblätter der Feuerwehr Offenbach wurden nicht gefunden. Ein Hub stünde auf einem
+Entwurf und dem Hessischen Recht, das Wiesbaden und Frankfurt schon erklären (R3, R4). Offenbach steht in Welle 16
+und wird dort mit erneuter Prüfung der robots.txt aufgenommen.
+
+## L-052 · Würzburg zurückgestellt
+
+www.wuerzburg.de bricht beim Abruf der robots.txt zweimal die Verbindung ab und gilt nach L-033 als gesperrt. Das
+Infoblatt zur Feuerwehrschließung „Würzburg“ von 2012 ist nur als Suchausschnitt bekannt, eine städtische Satzung
+zu Haustüren oder Toren wurde nicht gelesen. Lesbar sind nur Bayerisches Landesrecht und ein Urteil des
+Verwaltungsgerichts, das Regensburg schon abdeckt. Würzburg steht in Welle 16 und wird dort mit neuem Abruf der
+robots.txt aufgenommen.
