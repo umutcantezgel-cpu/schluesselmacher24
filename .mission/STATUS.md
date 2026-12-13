@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 10/13 · Abnahme 0/12 · blockiert 1 · als Nächstes M2-T02
+STATUS · M2 (L1) · Aufgaben 10/13 · Abnahme 0/12 · blockiert 2 · als Nächstes M3 zerlegen
 
-Stand 2026-12-12 23:55 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 00:16 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -18,10 +18,10 @@ Stand 2026-12-12 23:55 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 ## Als Nächstes
 
-- M2-T02 · opus · M · Festartikel: technische Daten, Einsatz, Normen, Lieferung, Fragen
 
 ## Blockiert
 
+- M2-T02 · 2026-12-13 00:16 UTC blocked: BKS und BURG-WÄCHTER erledigt (A-148, A-149: BKS 359-448 Wörter, BURG-WÄCHTER 186-265, belegt, kein Auffüllen nach R3); ABUS-Seiten lehnen Abruf ab, Datenblätter beim Inhaber (MA-90)
 - M2-T04 · 2026-12-12 23:47 UTC blocked: A-146: Begriffe in 8 Anleitungen, 3 über 300 Wörtern; Werkzeug, Dauer und Fehler nur mit Inhaberangaben (MA-89)
 
 ## Abnahme

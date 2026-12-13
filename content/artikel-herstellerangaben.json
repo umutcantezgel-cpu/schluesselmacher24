@@ -1,0 +1,117 @@
+{
+  "_hinweis": "Technische Angaben je Festartikel nach der Produktseite des Herstellers (M2-T02, A-149). Aufgenommen ist nur, was am Seitentext geprüft ist: Rohtext der Seite oder zwei unabhängige Auslesen mit gleichem Wortlaut. Eigene Worte, Zahlen wie beim Hersteller. Keine Preise, Lieferzeiten oder Testurteile. ABUS-Seiten waren nicht abrufbar (MA-90).",
+  "stand": "2026-12-13",
+  "artikel": {
+    "bks-janus8000": {
+      "hersteller": "BKS",
+      "quelle": "https://www.bks.de/de-de/produkte/schliess-und-zutrittskontrollsysteme/mechanische-schliesssysteme/janus8000",
+      "angaben": [
+        { "name": "Bestelllängen", "value": "27, 31 und 35 mm, danach in 5-mm-Schritten bis 100 mm" },
+        { "name": "Verschlusssicherheit", "value": "Klasse 6 nach EN 1303 und DIN 18252" },
+        { "name": "Angriffswiderstand", "value": "Klasse 0, optional Klasse B oder D" },
+        { "name": "Schutz gegen Schlagpicking", "value": "serienmäßig" },
+        { "name": "Not- und Gefahrenfunktion", "value": "optional, beidseitig ab Bestelllänge 31/31, einseitig ab 27/31" },
+        { "name": "Ausführungen mit Zulassung", "value": "VdS und SKG, jeweils optional" },
+        { "name": "Patentschutz", "value": "bis 2038" }
+      ]
+    },
+    "bks-helius4000": {
+      "hersteller": "BKS",
+      "quelle": "https://www.bks.de/de-de/produkte/schliess-und-zutrittskontrollsysteme/mechanische-schliesssysteme/helius4000",
+      "angaben": [
+        { "name": "Bestelllängen", "value": "27, 31 und 40 mm, danach in 5-mm-Schritten bis 95 mm" },
+        { "name": "Normen", "value": "erfüllt EN 1303 und DIN 18252" },
+        { "name": "Stiftanordnung", "value": "einreihig" },
+        { "name": "Schutz", "value": "gegen Schlagpicking serienmäßig, dazu Schutz vor Anbohren" },
+        { "name": "Not- und Gefahrenfunktion", "value": "optional, beidseitig ab Bestelllänge 31/31, einseitig ab 27/31" },
+        { "name": "Schließungen", "value": "Normalschließung, registrierte Schließung oder Schließanlage" },
+        { "name": "Bauformen", "value": "Doppel-, Halb- und Knaufzylinder, Hebelzylinder, Hangschloss" },
+        { "name": "Patentschutz", "value": "bis 2038" }
+      ]
+    },
+    "bks-detect3000": {
+      "hersteller": "BKS",
+      "quelle": "https://www.bks.de/de-de/produkte/schliess-und-zutrittskontrollsysteme/mechanische-schliesssysteme/detect3000",
+      "angaben": [
+        { "name": "Stifte", "value": "5 oder 6" },
+        { "name": "Verschlusssicherheit", "value": "Klasse 4 mit 5 Stiften, Klasse 6 mit 6 Stiften, nach EN 1303 und DIN 18252" },
+        { "name": "Bestelllängen", "value": "mit 5 Stiften 27, 31 und 35 mm, mit 6 Stiften 31, 35 und 40 mm, danach jeweils in 5-mm-Schritten bis 95 mm" },
+        { "name": "Sonderlängen", "value": "bis 250 mm" },
+        { "name": "Angriffswiderstand", "value": "Klasse 0, optional Klasse B oder D" },
+        { "name": "Schutz gegen Schlagpicking", "value": "serienmäßig" },
+        { "name": "Not- und Gefahrenfunktion", "value": "optional, beidseitig ab Bestelllänge 31/31, einseitig ab 27/31" },
+        { "name": "Ausführungen mit Zulassung", "value": "VdS, SKG** und SKG***, jeweils optional" },
+        { "name": "Schlüssel mit Transponder", "value": "optional" },
+        { "name": "Patentschutz", "value": "bis 2038" }
+      ]
+    },
+    "bks-nuvius": {
+      "hersteller": "BKS",
+      "quelle": "https://www.bks.de/de-de/produkte/schliess-und-zutrittskontrollsysteme/mechanische-schliesssysteme/nuvius",
+      "angaben": [
+        { "name": "Schlüssel", "value": "Wendeschlüssel aus Neusilber" },
+        { "name": "Bestelllängen", "value": "27, 31 und 35 mm, danach in 5-mm-Schritten bis 120 mm" },
+        { "name": "Sonderlängen", "value": "bis 240 mm Gesamtlänge" },
+        { "name": "Verschlusssicherheit", "value": "Klasse 6 nach EN 1303 und DIN 18252" },
+        { "name": "Angriffswiderstand", "value": "in Schließanlagen Klasse 0, optional B oder D; bei Sperrschließungen Klasse B, optional D" },
+        { "name": "Schutz gegen Schlagpicking und Bumping", "value": "serienmäßig" },
+        { "name": "Not- und Gefahrenfunktion", "value": "optional, beidseitig ab Bestelllänge 31/31, einseitig ab 27/31" },
+        { "name": "Schließungen", "value": "registrierte Schließung oder Schließanlage" },
+        { "name": "Ausführungen mit Zulassung", "value": "VdS, SKG** und SKG***, A2P*, jeweils optional" },
+        { "name": "Patentschutz", "value": "bis 2038" }
+      ]
+    },
+    "bks-pz66": {
+      "hersteller": "BKS",
+      "quelle": "https://www.bks.de/de-de/produkte/schliess-und-zutrittskontrollsysteme/mechanische-schliesssysteme/pz-66",
+      "angaben": [
+        { "name": "Verschlusssicherheit", "value": "Klasse 6 nach EN 1303" },
+        { "name": "Angriffswiderstand", "value": "Klasse D nach EN 1303" },
+        { "name": "Feuerwiderstand", "value": "Klasse B nach EN 1303" },
+        { "name": "Bohr- und Ziehschutz", "value": "serienmäßig, beidseitig" },
+        { "name": "Schutz gegen Schlagpicking", "value": "serienmäßig" },
+        { "name": "Not- und Gefahrenfunktion", "value": "serienmäßig ab Länge 28/31" },
+        { "name": "Schließungen", "value": "mehr als 100.000 verschiedene, als Einzel- oder Gleichschließung ohne Sicherungskarte" },
+        { "name": "Schlüssel", "value": "Doppelzylinder mit 3 oder 5 Schlüsseln" },
+        { "name": "Zulassung", "value": "SKG***" }
+      ]
+    },
+    "burg-waechter-key-safe-30-sb": {
+      "hersteller": "BURG-WÄCHTER",
+      "quelle": "https://burg.biz/en/products/key-safe-30-sb",
+      "angaben": [
+        { "name": "Schlüssellänge", "value": "bis 9 cm" },
+        { "name": "Gehäuse", "value": "Zink-Druckguss" },
+        { "name": "Zahlencode", "value": "vierstellig, frei einstellbar, 10.000 Kombinationen" },
+        { "name": "Montage", "value": "an der Wand, innen oder im geschützten Außenbereich" },
+        { "name": "Befestigung", "value": "vier Schrauben und Dübel liegen bei" }
+      ]
+    },
+    "burg-waechter-secuentry-home-5000-cyl": {
+      "hersteller": "BURG-WÄCHTER",
+      "quelle": "https://burg.biz/en/products/entry-home-5000-cyl",
+      "angaben": [
+        { "name": "Zylinderlängen", "value": "30/30 bis 59/59 mm" },
+        { "name": "Türstärke", "value": "bis 118 mm" },
+        { "name": "Funk", "value": "Bluetooth 5.2 LE" },
+        { "name": "App", "value": "kostenlose BURGsmart-App, ohne weiteres Zubehör nutzbar" },
+        { "name": "Zubehör", "value": "PIN-Tastatur und Funkschlüssel, jeweils optional" },
+        { "name": "Nutzer", "value": "ein Admin-Code, mit Tastatur ein Nutzercode, dazu fünf weitere Nutzer über Funkschlüssel oder Smartphone" },
+        { "name": "Batterien", "value": "2 × AA, Alkaline (LR06)" }
+      ]
+    },
+    "burg-waechter-winsafe-ws-22": {
+      "hersteller": "BURG-WÄCHTER",
+      "quelle": "https://burg.biz/en/products/winsafe-ws-22-f1-gl-w",
+      "angaben": [
+        { "name": "Montage", "value": "unten, oben oder an der Griffseite" },
+        { "name": "Riegel", "value": "zwei Schwenkriegel: ein Fenster doppelt oder zwei Fenster zugleich sichern" },
+        { "name": "Zulassung", "value": "VdS-anerkannt und ECB-S-zertifiziert für Fenster und Türen aus Holz oder Aluminium" },
+        { "name": "Norm", "value": "DIN 18104-2" },
+        { "name": "Weitere Werkstoffe", "value": "laut Hersteller auch für Fenster und Türen etwa aus Kunststoff geeignet" },
+        { "name": "Schließung", "value": "gleichschließend mit WinSafe WS 11 und WS 33 erhältlich" },
+        { "name": "Farben", "value": "weiß oder graubraun" }
+      ]
+    }
+  }
+}
