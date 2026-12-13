@@ -275,3 +275,12 @@ Ratsinformationssystem sperrt Claude ausdrücklich. Lesbar sind nur Landesrecht,
 Grundsätze der Denkmalbehörde, die fast gleich in anderen Hubs aus NRW stehen. Wie bei Bremen (L-032) hätte ein Hub
 daraus kaum eigenen Informationsgewinn (R3). Mönchengladbach bekommt vorerst weder Ortsseite noch Hub und kommt zurück,
 wenn die Quellen lesbar sind. Gelsenkirchen, die nächste Stadt nach Einwohnern, rückt in Welle 5 nach.
+
+## L-037 · Gelsenkirchen zurückgestellt
+
+Die Recherche zu Gelsenkirchen fand keine lesbare Stadtquelle. www.gelsenkirchen.de und gelsenkirchen.de beantworten
+die robots.txt mit 403, nach L-033 gilt das als Sperre. Anschaltrichtlinie und Vereinbarung der Feuerwehr zum Depot
+sind nur aus Suchausschnitten bekannt, ihr Wortlaut ist nicht gelesen. Lesbar waren zwei Einträge im Denkmalkataster
+mit erneuerten Haustüren und das Landesrecht, das in anderen Hubs aus NRW schon steht. Für einen eigenen Hub reicht das
+nicht (R3, R4). Gelsenkirchen bekommt vorerst weder Ortsseite noch Hub und steht in Welle 16 bei Bremen und
+Mönchengladbach. Welle 5 bleibt bei vier Städten, die Reihenfolge der übrigen Wellen ändert sich nicht.

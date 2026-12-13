@@ -786,5 +786,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "muenster-nordrhein-westfalen",
+    "slug": "muenster-nordrhein-westfalen",
+    "city": "Münster",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05515000",
+    "localIntro": "Nach Münster liefern wir Generalschließanlagen, Halbzylinder und Schlüsselsätze für das Feuerwehrdepot aus unserer Werkstatt. Die Seite erklärt, welche Zylinder die Feuerwehr Münster selbst einbaut, wie Tore und Schranken für sie zu öffnen sind und was in der Altstadt eine Erlaubnis braucht. Vor Ort arbeiten wir in Münster nicht.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Münster: wer welchen Zylinder stellt",
+      "description": "Welche Zylinder die Feuerwehr Münster selbst einbaut, was aus Ihrer Anlage ins Depot gehört und wie früh ein Schlüsseltausch anzumelden ist.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
