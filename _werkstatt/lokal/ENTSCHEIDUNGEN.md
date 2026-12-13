@@ -284,3 +284,12 @@ sind nur aus Suchausschnitten bekannt, ihr Wortlaut ist nicht gelesen. Lesbar wa
 mit erneuerten Haustüren und das Landesrecht, das in anderen Hubs aus NRW schon steht. Für einen eigenen Hub reicht das
 nicht (R3, R4). Gelsenkirchen bekommt vorerst weder Ortsseite noch Hub und steht in Welle 16 bei Bremen und
 Mönchengladbach. Welle 5 bleibt bei vier Städten, die Reihenfolge der übrigen Wellen ändert sich nicht.
+
+## L-038 · Aachen zurückgestellt
+
+Die Recherche zu Aachen fand keine lesbare Stadtquelle. www.aachen.de, aachen.de und ratsinfo.aachen.de brechen die
+Verbindung schon beim Abruf der robots.txt ab, auch bei einer eigenen Kontrolle dieser Sitzung am 13.12.2026. Nach L-033
+gilt das als Sperre. Die Anschlussbedingungen der Feuerwehr Aachen (Stand 12.2024), die Satzungen der Denkmalbereiche
+und die Zahlen der gewoge sind nur aus Suchausschnitten bekannt, ihr Wortlaut ist nicht gelesen. Für einen eigenen Hub
+reicht das nicht (R3, R4). Aachen bekommt vorerst weder Ortsseite noch Hub und steht in Welle 16. Welle 6 bleibt bei
+vier Städten, die Reihenfolge der übrigen Wellen ändert sich nicht.
