@@ -6,6 +6,7 @@
 
 import type { StadtHub } from '../typen';
 
+import { AUGSBURG } from './augsburg';
 import { BERLIN } from './berlin';
 import { BIELEFELD } from './bielefeld';
 import { BOCHUM } from './bochum';
@@ -54,6 +55,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   MANNHEIM,
   MUENSTER,
   KARLSRUHE,
+  AUGSBURG,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

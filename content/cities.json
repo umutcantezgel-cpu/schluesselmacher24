@@ -856,5 +856,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "augsburg",
+    "slug": "augsburg",
+    "city": "Augsburg",
+    "state": "Bayern",
+    "gemeindeschluessel": "09761000",
+    "localIntro": "Nach Augsburg liefern wir Schließanlagen, Halbzylinder und Schlüssel nach Code aus unserer Werkstatt. Die Seite ordnet die gemeinsamen Anschlussbedingungen von Stadt und Landkreisen für Depot, Schlüsselschalter und Abnahme ein und erklärt, wann die Stadt bei Türen in Baudenkmal und Ensemble eine Erlaubnis verlangt. Vor Ort sind wir in Augsburg nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Augsburg: drei Schlüssel im Depot",
+      "description": "Warum in Augsburg ab dem vierten Schlüssel im Depot ein Schadensverzicht fällig wird, was zur Abnahme bereitliegt und wann Innentüren eine Erlaubnis brauchen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
