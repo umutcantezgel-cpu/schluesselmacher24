@@ -39,6 +39,7 @@ import { MUELHEIM_AN_DER_RUHR } from './muelheim-an-der-ruhr';
 import { HAMM_NORDRHEIN_WESTFALEN } from './hamm-nordrhein-westfalen';
 import { OLDENBURG_OLDB } from './oldenburg-oldb';
 import { LEVERKUSEN } from './leverkusen';
+import { OSNABRUECK } from './osnabrueck';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
 import { WUPPERTAL } from './wuppertal';
@@ -80,6 +81,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   HAMM_NORDRHEIN_WESTFALEN,
   OLDENBURG_OLDB,
   LEVERKUSEN,
+  OSNABRUECK,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
