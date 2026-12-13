@@ -2073,7 +2073,7 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   steht; ebenso die Kachel „Motorradschlüssel“ (F02). Aufträge liegen in `gemini-json/prompts/14-A04-*` und
   `14-F02-*`; im Bericht unter „Bekannte Grenzen“ und für den Nutzer unter „Für dich“ eingetragen.
 
-## A-162 · Runde 9: jeder Platzhalter bekommt ein Bild, Gemini mit Vorlage aus dem Netz (2026-12-13 11:20, Orchestrator)
+## A-162 · Runde 9: jeder Platzhalter bekommt ein Bild, Gemini mit Vorlage aus dem Netz (2026-12-13 11:03, Orchestrator)
 
 Auftrag des Nutzers (13.12., 10:10): alle Platzhalter mit passenden Bildern füllen; die KI sucht dazu Bilder im Netz,
 kopiert sie und lässt Gemini daraus eine eigene Variation erzeugen.
@@ -2131,3 +2131,16 @@ kopiert sie und lässt Gemini daraus eine eigene Variation erzeugen.
   BART, E05a „debossed“ passend zu „eingeprägt“, E03a angelehnt ohne Hand wie Schritt 4 („aufstellen oder anlehnen“),
   Schlüssel füllt das Bild fast ganz wie Schritt 2. Nicht übernommen: Hinweis „Abgelöst“ nach der Überschrift statt
   in Zeile 1 (gewollt) und erneut „Reide“ (Griff, nicht Schaft).
+
+### Livegang 50 (2026-12-13 11:32)
+
+- main per Fast-Forward von 8a262bc1 auf bf68559b (A-162, nur Werkstatt und Doku: Bildpaket Runde 9, Akten; Code gleich
+  A-160). Die Prompt-Adressen auf `main` liefern 200 (Startblatt, `p/A04a.txt`, `p/E06a-ohne.txt`).
+- Deployment ausgeliefert ab 11:26:08. `livegang/lauf.sh` gegen die Grundlinie von Livegang 49: http, vergleich und
+  vergleich-tief mit Exit 0; 244 Seiten (Sitemap 237 + 7) mit nicht200 0 und ohneNoindex 0; von 245 Seiten 226
+  bytegleich, bei allen 245 sichtbarer Text, Markup ohne Skripte und Skriptdateien gleich. robots.txt gleich, fünf
+  Nebendomains 308 auf www.
+- Browser in Produktion bei 390 und 1440 px auf /, /kundenservice, /informationsportal, /shop, /schluessel-nach-code,
+  /ki-berater und /gibt-es-nicht: Status 200 (404 auf der Fehlerseite), kein seitliches Scrollen, 0 Konsolenfehler
+  außer dem 404 der Fehlerseite, `noindex, nofollow` (Fehlerseite per Kopfzeile `x-robots-tag` und Meta).
+
