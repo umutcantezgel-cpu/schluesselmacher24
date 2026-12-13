@@ -158,4 +158,16 @@ describe('Kopfzeilen aus next.config.ts', () => {
       .filter((datei) => /new (Shared)?Worker\(/.test(readFileSync(path.join(process.cwd(), 'src', datei), 'utf8')));
     expect(quellen.map((datei) => datei.split(path.sep).join('/'))).toEqual(['components/berater/berater.tsx']);
   });
+
+  it('schickt von Seiten mit Zugangsschlüssel keinen Referer (A-169)', async () => {
+    const liste = await regeln();
+    const trifft = (source: string, pfad: string) => pathToRegexp(source, [], { strict: true, sensitive: false, delimiter: '/' }).test(pfad);
+    for (const adresse of ['/bestellung/abc', '/auftrag-bestaetigen/abc', '/autoschluessel/termin-buchen/abc', '/rechtliches/widerruf/erklaeren']) {
+      const passend = liste.filter((r) => trifft(r.source, adresse));
+      const letzte = passend.flatMap((r) => r.headers).filter((h) => h.key === 'Referrer-Policy').at(-1);
+      expect(letzte?.value, adresse).toBe('no-referrer');
+    }
+    const start = liste.filter((r) => trifft(r.source, '/')).flatMap((r) => r.headers);
+    expect(start.filter((h) => h.key === 'Referrer-Policy').at(-1)?.value).toBe('strict-origin-when-cross-origin');
+  });
 });

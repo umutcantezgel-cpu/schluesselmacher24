@@ -2382,3 +2382,35 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   (`whatsappNummer`, nur Ziffern und Trennzeichen), Tippen am Telefon erst ab 12 px als Ziehen, Tastatur-Klick nie von
   der Wurfsperre geschluckt, Zurücksetzen springt statt zu gleiten, Testnummern erfunden (G4). Widerlegt: Fokus nach
   Seitenwechsel (Next lässt ihn absichtlich stehen) und „Nummer ohne Beleg“ (Herkunft in MA-92, Bestätigung offen).
+
+## A-168 · Einwilligung vollständig: Fassung, zwölf Monate, Löschen ohne Reste, keine Messung privater Adressen (2026-12-13 23:05, Orchestrator)
+- Anlass: Der Nutzer schrieb: „Stelle sicher, dass der Cookie-Consent-Banner vollständig integriert ist, alles
+  rechtssicher ist …“. Prüfung per Workflow (sechs Haiku-Prüfer mit Widerlegern), dann Umsetzung im Code.
+- Entscheidung: Die gespeicherte Einwilligung trägt eine Fassung (`EINWILLIGUNG_FASSUNG = 1`) und gilt zwölf Monate.
+  Danach, bei neuer Fassung oder ohne lesbares Datum gilt sie als nicht getroffen; der Hinweis fragt erneut und
+  Google Analytics bleibt bis dahin aus. Bestehende Auswahlen ohne Fassung zählen als Fassung 1. Das ist strenger als
+  bisher (nie neu fragen), also kein Lockern von Einwilligungsverhalten (G9); die Dauer steht für den Inhaber in MA-94.
+- Google Analytics misst keine Adressen mit Zugangsschlüssel: `PRIVATE_PFADE` um `/auftrag-bestaetigen`,
+  `/autoschluessel/termin-buchen` und `/rechtliches/widerruf/erklaeren` ergänzt; ein Test findet jede `[id]`-Route
+  unter `src/app/(site)` und verlangt, dass sie privat ist.
+- „Gespeicherte Daten löschen“ entfernt zusätzlich `sm24…`-Einträge im Sitzungsspeicher und die Cache Storage
+  `webllm/…` des KI-Beraters. Nur Verhalten, kein Text: Die Seite ist per Vergleichstest gesperrt (Rechtstext, G8);
+  Liste, Speicherdauer und Schalter-Beschreibung als Entwurf in MA-94.
+- Bestand bestätigt: Hinweis nur mit Mess-ID, „Ablehnen“ und „Erlauben“ gleich gewichtet, vor der Wahl kein Skript von
+  Google, Widerruf auf der Seite löscht die Analytics-Cookies. WhatsApp und der Modell-Download stehen als Entwürfe in
+  MA-92 und MA-80.
+
+## A-169 · Sicherheit: Passwortregel, Grenze je E-Mail-Adresse, kein Referer von Schlüsselseiten (2026-12-13 23:05, Orchestrator)
+- Anlass: „… im Bereich Cybersecurity die Seite so sicher ist, wie es theoretisch nur möglich ist.“ Befunde aus dem
+  Prüf-Workflow (Haiku, je Befund ein Widerleger), hier nur die bestätigten.
+- Umgesetzt: (1) Backend-Passwörter mindestens 12 Zeichen beim Anlegen, Ändern und Zurücksetzen (`passwortRegel`,
+  `beforeOperation`; Payload selbst verlangt 3). (2) Statusabfrage zusätzlich höchstens 10 Versuche je E-Mail-Adresse und
+  Stunde, gleich von welchem Anschluss (`allowRequestJe`, Kennung nur als HMAC). (3) `Referrer-Policy: no-referrer` für
+  Bestellung, Auftragsbestätigung, Terminbuchung und Widerruf (Adressen mit Zugangsschlüssel). Tests für alle drei.
+- Nicht umgesetzt, mit Grund: happy-dom ≤ 21.0.3 (hoch) kommt nur über `@lexical/headless/dom`, das Payload zur
+  Laufzeit nicht lädt (geprüft: kein Import dieses Einstiegs); ein Override auf 21 wäre ein Major-Sprung unter Vitest
+  (G7). Globales Upload-Kontingent: würde Kundenfotos für alle sperrbar machen; die Grenze je Anschluss bleibt.
+  Beträge in Vorgängen und Empfängergrenze für Widerrufsbestätigungen: Inhaberfragen MA-95.
+- Widerlegt: gefälschtes `x-forwarded-for` (Vercel setzt den Kopf), fester Schlüssel als Rückfall (Produktion bricht
+  ohne Geheimnis ab), `javascript:`-Links in Leistungsseiten (React blockt), private Ablage (nur Platzhalter).
+- CSP behält `'unsafe-inline'` für Skripte (Entscheidung Zeile 46: Nonces erzwängen dynamisches Rendern aller Seiten).

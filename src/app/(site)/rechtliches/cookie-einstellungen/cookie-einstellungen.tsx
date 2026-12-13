@@ -91,19 +91,29 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
     }
   }
 
-  function clearAll() {
+  async function clearAll() {
     try {
       const keys: string[] = [];
       for (let i = 0; i < window.localStorage.length; i += 1) {
         const key = window.localStorage.key(i);
-        if (key && (key.startsWith('sm24') || key.startsWith('sm24:'))) keys.push(key);
+        if (key?.startsWith('sm24')) keys.push(key);
       }
       for (const key of keys) removeStoredValue(key);
+      // A-168: auch Einträge dieser Sitzung und die Dateien des KI-Beraters („webllm/…“ in der Cache Storage).
+      const sitzung: string[] = [];
+      for (let i = 0; i < window.sessionStorage.length; i += 1) {
+        const key = window.sessionStorage.key(i);
+        if (key?.startsWith('sm24')) sitzung.push(key);
+      }
+      for (const key of sitzung) window.sessionStorage.removeItem(key);
+      const ablagen = 'caches' in window ? (await caches.keys()).filter((name) => name.startsWith('webllm/')) : [];
+      for (const name of ablagen) await caches.delete(name);
       // Auch die Einwilligung ist damit gelöscht: gilt als Widerruf, eine laufende Messung endet.
       einwilligungEntfernen();
       setEntwurf(null);
       setMessage(
-        `${keys.length} gespeicherte Einträge wurden gelöscht. Warenkorb und Zwischenstände sind zurückgesetzt.`,
+        `${keys.length + sitzung.length + ablagen.length} gespeicherte Einträge wurden gelöscht. Warenkorb und `
+        + 'Zwischenstände sind zurückgesetzt.',
       );
     } catch {
       setMessage('Die gespeicherten Daten konnten nicht gelöscht werden.');
@@ -179,7 +189,7 @@ export function CookieSettings({ statistikAktiv = false }: { statistikAktiv?: bo
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <Button onClick={save}>Auswahl speichern</Button>
-        <Button variant="outline" onClick={clearAll}>
+        <Button variant="outline" onClick={() => void clearAll()}>
           <GlyphPapierkorb size={16} />
           Gespeicherte Daten löschen
         </Button>

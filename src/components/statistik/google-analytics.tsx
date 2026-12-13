@@ -47,9 +47,10 @@ function gaCookiesLoeschen() {
 /**
  * Seiten, deren Adresse einen persönlichen Link-Schlüssel (`?t=…`) oder eine Vorgangsnummer
  * trägt: Dort misst GA4 gar nicht, damit nichts davon bei Google landet. Die Kasse bleibt
- * messbar (ihre Adresse ist neutral), dort entsteht das Ereignis „bestellung“.
+ * messbar (ihre Adresse ist neutral), dort entsteht das Ereignis „bestellung“. Jede Route mit
+ * `[id]` gehört hierher; ein Test hält das fest (A-168).
  */
-const PRIVATE_PFADE = ['/bestellung', '/rechtliches/widerruf/erklaeren'];
+export const PRIVATE_PFADE = ['/bestellung', '/auftrag-bestaetigen', '/autoschluessel/termin-buchen', '/rechtliches/widerruf/erklaeren'];
 
 export function istPrivaterPfad(pfad: string): boolean {
   return PRIVATE_PFADE.some((privat) => pfad === privat || pfad.startsWith(`${privat}/`));

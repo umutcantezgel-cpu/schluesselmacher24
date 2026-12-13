@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 
 import { ROLLEN, feldNurInhaber, hatRolle, istInhaber } from '../access/rollen';
-import { anmeldungBegrenzen, erstregistrierungSperren } from '../hooks/benutzer-schutz';
+import { anmeldungBegrenzen, erstregistrierungSperren, passwortRegel } from '../hooks/benutzer-schutz';
 
 /**
  * Zugänge zum Backend. Es gibt bewusst keine offene Registrierung: Den ersten
@@ -27,7 +27,7 @@ export const Benutzer: CollectionConfig = {
     },
   },
   hooks: {
-    beforeOperation: [erstregistrierungSperren, anmeldungBegrenzen],
+    beforeOperation: [erstregistrierungSperren, passwortRegel, anmeldungBegrenzen],
   },
   access: {
     // Nur Konten mit Backend-Rolle kommen ins Backend.

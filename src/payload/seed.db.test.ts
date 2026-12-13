@@ -145,6 +145,15 @@ describe('Startwert-Abgleich', () => {
     expect((await payload.findGlobal({ slug: 'einstellungen', depth: 0 })).buchung.erinnerungTageVorher).toBe(2);
     await db.execute(sql`UPDATE einstellungen SET buchung_erinnerung_tage_vorher = 1`);
   });
+
+  it('ergänzt die WhatsApp-Nummer in einer Datenbank, die vor dem Feld bestand (A-166)', async () => {
+    const db = payload.db.drizzle as unknown as { execute: (q: ReturnType<typeof sql>) => Promise<unknown> };
+    const startwert = (await dateien.read('settings')).company.whatsapp;
+    expect(startwert).toBeTruthy();
+    await db.execute(sql`UPDATE einstellungen SET firma_whatsapp = NULL`);
+    await inhalteUebernehmen(payload, { startwerte: [] });
+    expect((await payload.findGlobal({ slug: 'einstellungen', depth: 0 })).firma.whatsapp).toBe(startwert);
+  });
 });
 
 describe('Beispiel-Einträge (A-046)', () => {

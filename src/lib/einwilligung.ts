@@ -13,6 +13,14 @@ import { removeStoredValue, writeStoredValue } from '@/lib/client-state';
 export const EINWILLIGUNG_SCHLUESSEL = 'sm24-cookie-einwilligung';
 const GEAENDERT = 'sm24:einwilligung';
 
+/**
+ * Fassung der Abfrage (A-168). Kommt ein neuer Zweck hinzu, steigt sie, und jede ältere Auswahl gilt als nicht
+ * getroffen: der Hinweis fragt erneut. Gespeicherte Auswahlen ohne Fassung stammen aus Fassung 1.
+ */
+export const EINWILLIGUNG_FASSUNG = 1;
+/** Nach zwölf Monaten fragt der Hinweis erneut (A-168); bis dahin gilt die Auswahl, auch eine Ablehnung. */
+export const EINWILLIGUNG_GUELTIG_MS = 365 * 24 * 60 * 60 * 1000;
+
 export interface Einwilligung {
   notwendig: true;
   statistik: boolean;
@@ -20,16 +28,22 @@ export interface Einwilligung {
   updatedAt: string;
 }
 
-/** Gespeicherte Auswahl aus dem Rohwert; `null`, solange nichts entschieden ist. */
-export function einwilligungLesen(raw: string | null): Einwilligung | null {
+/**
+ * Gespeicherte Auswahl aus dem Rohwert; `null`, solange nichts gültig entschieden ist: ohne Eintrag, bei
+ * fremder Fassung, ohne lesbares Datum oder wenn die Auswahl älter als zwölf Monate ist.
+ */
+export function einwilligungLesen(raw: string | null, jetzt: number = Date.now()): Einwilligung | null {
   if (!raw) return null;
   try {
-    const wert = JSON.parse(raw) as Partial<Einwilligung>;
+    const wert = JSON.parse(raw) as Partial<Einwilligung> & { fassung?: unknown };
+    if ((wert.fassung ?? 1) !== EINWILLIGUNG_FASSUNG) return null;
+    const zeit = typeof wert.updatedAt === 'string' ? Date.parse(wert.updatedAt) : Number.NaN;
+    if (!Number.isFinite(zeit) || jetzt - zeit > EINWILLIGUNG_GUELTIG_MS) return null;
     return {
       notwendig: true,
       statistik: wert.statistik === true,
       komfort: wert.komfort === true,
-      updatedAt: typeof wert.updatedAt === 'string' ? wert.updatedAt : '',
+      updatedAt: wert.updatedAt as string,
     };
   } catch {
     return null;
@@ -43,7 +57,7 @@ function melden() {
 /** Speichert die Auswahl und meldet sie im selben Tab. Gibt zurück, ob es geklappt hat. */
 export function einwilligungSpeichern(auswahl: Omit<Einwilligung, 'notwendig' | 'updatedAt'>): Einwilligung | null {
   const wert: Einwilligung = { notwendig: true, ...auswahl, updatedAt: new Date().toISOString() };
-  if (!writeStoredValue(EINWILLIGUNG_SCHLUESSEL, JSON.stringify(wert))) return null;
+  if (!writeStoredValue(EINWILLIGUNG_SCHLUESSEL, JSON.stringify({ ...wert, fassung: EINWILLIGUNG_FASSUNG }))) return null;
   melden();
   return wert;
 }

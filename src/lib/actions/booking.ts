@@ -1,6 +1,6 @@
 'use server';
 
-import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest } from '@/lib/server/rate-limit';
+import { LIMITS, RATE_LIMIT_MESSAGE, allowRequest, allowRequestJe } from '@/lib/server/rate-limit';
 
 import { getAppointments, getCollection, getRecordByReference, getSettings } from '@/lib/data';
 import { heuteInBerlin } from '@/lib/berliner-zeit';
@@ -140,6 +140,9 @@ export async function fetchRecordStatus(reference: string, email: string) {
   }
   if (typeof reference !== 'string' || typeof email !== 'string' || reference.length > 40 || email.length > 254) {
     return { ok: false as const, error: 'Bitte prüfen Sie Ihre Eingabe.' };
+  }
+  if (!(await allowRequestJe(LIMITS.statusJeAdresse, email.trim().toLowerCase()))) {
+    return { ok: false as const, error: RATE_LIMIT_MESSAGE };
   }
 
   const found = await getRecordByReference(reference);

@@ -1,5 +1,5 @@
 import type { PostgresAdapter } from '@payloadcms/db-postgres';
-import { APIError, Forbidden, type CollectionBeforeOperationHook, type PayloadRequest } from 'payload';
+import { APIError, Forbidden, ValidationError, type CollectionBeforeOperationHook, type PayloadRequest } from 'payload';
 
 import {
   absenderAus,
@@ -35,6 +35,28 @@ export const erstregistrierungSperren: CollectionBeforeOperationHook = ({ operat
   if (operation !== 'create') return;
   if (req.user || context?.adminAnlage === true || req.payloadAPI === 'local') return;
   throw new Forbidden(req.t);
+};
+
+/* ---------- Passwortregel ---------------------------------------------- */
+
+/**
+ * Payload verlangt von sich aus nur drei Zeichen. Backend-Zugänge sehen Kundendaten, daher gilt dieselbe
+ * Mindestlänge wie für das erste Konto aus admin-anlegen.ts (A-169). Der Hook greift beim Anlegen, Ändern und
+ * Zurücksetzen über „Passwort vergessen“ (alle drei rufen `beforeOperation` mit dem Klartext in `data.password`).
+ */
+export const PASSWORT_MINDESTLAENGE = 12;
+
+export const passwortRegel: CollectionBeforeOperationHook = ({ args, operation, req }) => {
+  if (operation !== 'create' && operation !== 'update' && operation !== 'resetPassword') return;
+  const passwort = (args as { data?: { password?: unknown } }).data?.password;
+  if (typeof passwort !== 'string' || passwort.length === 0 || passwort.length >= PASSWORT_MINDESTLAENGE) return;
+  throw new ValidationError(
+    {
+      collection: 'benutzer',
+      errors: [{ message: `Das Passwort braucht mindestens ${PASSWORT_MINDESTLAENGE} Zeichen.`, path: 'password' }],
+    },
+    req.t,
+  );
 };
 
 /* ---------- Ratenbegrenzung für Anmeldung und „Passwort vergessen“ ------- */

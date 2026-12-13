@@ -102,6 +102,14 @@ function cspBerater(): string {
     .join('; ');
 }
 
+/** Adressen, die einen Zugangsschlüssel tragen (Bestellung, Auftragsbestätigung, Terminbuchung, Widerruf). */
+const SEITEN_MIT_SCHLUESSEL = [
+  '/bestellung/:path*',
+  '/auftrag-bestaetigen/:path*',
+  '/autoschluessel/termin-buchen/:path*',
+  '/rechtliches/widerruf/erklaeren',
+];
+
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: csp() },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -188,6 +196,8 @@ const nextConfig: NextConfig = {
       // Lokal liegen die Skripte unter /_next/static/chunks, auf Vercel unter /_next/static/immutable/chunks.
       { source: '/_next/static/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
       { source: '/_next/static/immutable/chunks/:datei(turbopack-worker-[\\w-]+\\.js)', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
+      // Seiten mit Zugangsschlüssel in der Adresse (A-169): gar kein Referer, auch nicht der Ursprung.
+      ...SEITEN_MIT_SCHLUESSEL.map((source) => ({ source, headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] })),
       ...suchmaschinenKopfzeilen(),
     ];
   },

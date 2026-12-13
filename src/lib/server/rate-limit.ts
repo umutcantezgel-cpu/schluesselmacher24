@@ -32,6 +32,9 @@ export const LIMITS = {
   vorgang: { name: 'vorgang', limit: 10, windowMs: 10 * 60 * 1000 },
   bestellung: { name: 'bestellung', limit: 10, windowMs: 10 * 60 * 1000 },
   status: { name: 'status', limit: 20, windowMs: 10 * 60 * 1000 },
+  // Je E-Mail-Adresse, gleich von welchem Anschluss (A-169): kein Durchprobieren von Vorgangsnummern zu einer
+  // bekannten Adresse über viele Anschlüsse hinweg.
+  statusJeAdresse: { name: 'status-adresse', limit: 10, windowMs: 60 * 60 * 1000 },
   // Großzügiger: ein Formular kann ein Dutzend Fotos enthalten, dazu Wiederholungen.
   upload: { name: 'upload', limit: 30, windowMs: 10 * 60 * 1000 },
   // Je Aufruf ein Abruf bei Stripe: „Jetzt bezahlen“ und Rückkehr von der Zahlungsseite.
@@ -84,8 +87,18 @@ const buckets = new Map<string, number[]>();
 
 /** Gibt `true` zurück, wenn der Aufruf erlaubt ist, und zählt ihn mit. */
 export async function allowRequest(rule: RateLimitRule, now = Date.now()): Promise<boolean> {
-  const schluessel = absenderSchluessel(rule, await clientAddress());
+  return zaehlen(rule, absenderSchluessel(rule, await clientAddress()), now);
+}
 
+/**
+ * Wie `allowRequest`, aber je Kennung statt je Absender (A-169), etwa je E-Mail-Adresse. Auch die Kennung
+ * wird nur als HMAC gezählt.
+ */
+export async function allowRequestJe(rule: RateLimitRule, kennung: string, now = Date.now()): Promise<boolean> {
+  return zaehlen(rule, absenderSchluessel(rule, `kennung:${kennung}`), now);
+}
+
+async function zaehlen(rule: RateLimitRule, schluessel: string, now: number): Promise<boolean> {
   if (datenbankVerwenden(now)) {
     try {
       return (await zaehleInDatenbank(await datenbank(), schluessel, rule, now)) <= rule.limit;

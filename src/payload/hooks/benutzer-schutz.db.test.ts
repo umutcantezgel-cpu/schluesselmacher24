@@ -1,6 +1,7 @@
 import {
   APIError,
   Forbidden,
+  ValidationError,
   createLocalReq,
   getPayload,
   initTransaction,
@@ -12,7 +13,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import config from '@payload-config';
 
-import { ANMELDE_LIMITS, MELDUNG_ZU_VIELE_VERSUCHE } from './benutzer-schutz';
+import { ANMELDE_LIMITS, MELDUNG_ZU_VIELE_VERSUCHE, PASSWORT_MINDESTLAENGE } from './benutzer-schutz';
 
 /* Gegen die Testdatenbank (src/test/db-global-setup.ts). Anfragen aus dem
  * Netz werden mit `payloadAPI: 'REST'` nachgebildet — so, wie Payloads
@@ -74,6 +75,31 @@ describe('Erstregistrierung', () => {
     const lokal = await payload.create({ collection: 'benutzer', data: daten(), overrideAccess: true });
     expect(perSkript.id).toBeDefined();
     expect(lokal.id).toBeDefined();
+  });
+});
+
+describe('Passwortregel (A-169)', () => {
+  it('verlangt beim Anlegen, Ändern und Zurücksetzen mindestens zwölf Zeichen', async () => {
+    const kurz = 'x'.repeat(PASSWORT_MINDESTLAENGE - 1);
+    await expect(
+      payload.create({ collection: 'benutzer', data: { email: neueAdresse(), password: kurz, rollen: ['mitarbeiter'] }, overrideAccess: true }),
+    ).rejects.toBeInstanceOf(ValidationError);
+
+    const konto = await payload.create({
+      collection: 'benutzer',
+      data: { email: neueAdresse(), password: 'x'.repeat(PASSWORT_MINDESTLAENGE), rollen: ['mitarbeiter'] },
+      overrideAccess: true,
+    });
+    await expect(
+      payload.update({ collection: 'benutzer', id: konto.id, data: { password: kurz }, overrideAccess: true }),
+    ).rejects.toBeInstanceOf(ValidationError);
+    // Ohne neues Passwort bleibt ein Ändern möglich.
+    await expect(payload.update({ collection: 'benutzer', id: konto.id, data: { name: 'Test' }, overrideAccess: true })).resolves.toBeDefined();
+
+    const token = await payload.forgotPassword({ collection: 'benutzer', data: { email: konto.email }, disableEmail: true });
+    await expect(
+      payload.resetPassword({ collection: 'benutzer', data: { token: token as string, password: kurz }, overrideAccess: true }),
+    ).rejects.toBeInstanceOf(ValidationError);
   });
 });
 

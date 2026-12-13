@@ -81,4 +81,13 @@ describe('Statusabruf in einfacher Sprache (E6-OPUS-04)', () => {
     expect(antwort.ok).toBe(false);
     expect(antwort).not.toHaveProperty('record');
   });
+
+  it('bremst das Durchprobieren von Nummern je E-Mail-Adresse, nicht andere Adressen (A-169)', async () => {
+    gespeichert = [vorgang()];
+    for (let i = 0; i < 10; i += 1) await fetchRecordStatus(`SM24-A-2026-${String(i + 100).padStart(4, '0')}`, 'ziel@example.invalid');
+    const gesperrt = await fetchRecordStatus('SM24-A-2026-0001', ' Ziel@Example.invalid ');
+    expect(gesperrt).toMatchObject({ ok: false, error: expect.stringContaining('Zu viele Anfragen') });
+    expect((await fetchRecordStatus('SM24-A-2026-0001', 'pruefung@example.invalid')).ok).toBe(true);
+  });
 });
+
