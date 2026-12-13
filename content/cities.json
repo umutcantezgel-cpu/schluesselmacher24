@@ -2011,5 +2011,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "moers",
+    "slug": "moers",
+    "city": "Moers",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05170024",
+    "localIntro": "Halbzylinder, Generalschlüssel und ganze Schließanlagen für Moers fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, was Stadt und Kreis Wesel für das Schlüsseldepot verlangen, welche Türen der Generalschlüssel öffnen muss und was ein Fehlalarm kostet. Dazu kommen die Satzungen für Meerbeck, die Schmitthenner-Siedlung und die Innenstadt. In Moers arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Moers: Generalschlüssel im Depot",
+      "description": "Wie viele Generalschlüssel ins Moerser Feuerwehr-Schlüsseldepot gehören, welche Haustür in Meerbeck erlaubt ist und was ein Fehlalarm in Moers kostet.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
