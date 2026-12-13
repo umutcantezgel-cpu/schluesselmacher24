@@ -30,6 +30,8 @@ export interface LexikonEintrag {
   mehr?: { href: string; label: string };
   /** Anker verwandter Einträge. */
   siehe: string[];
+  /** Belege im Repo (Datei, optional mit Anker); nur für die Prüfung, nicht für die Seite. */
+  quelle?: string[];
 }
 
 const SORTIERUNG = new Intl.Collator('de', { sensitivity: 'base', numeric: true });

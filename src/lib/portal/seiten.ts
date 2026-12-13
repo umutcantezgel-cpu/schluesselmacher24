@@ -8,7 +8,7 @@ export const PORTAL_PFAD = '/informationsportal';
 
 /** Beschreibung der Übersicht für Suchmaschinen, höchstens 160 Zeichen. */
 export const PORTAL_BESCHREIBUNG =
-  'Informationsportal von SCHLÜSSELMACHER24: Ratgeber, Anleitungen, Lexikon der Schließtechnik, Normen und Regeln und Hilfe zum Selbermachen.';
+  'Informationsportal von SCHLÜSSELMACHER24: Ratgeber, Anleitungen, Lexikon der Schließtechnik, Normen und Regeln, Dokumente zum Ausdrucken.';
 
 export interface PortalBereich {
   /** Kennung; bei eigenen Unterseiten zugleich der Slug unter /informationsportal. */
@@ -71,6 +71,16 @@ export const PORTAL_BEREICHE: readonly PortalBereich[] = [
     eigen: true,
     beschreibung:
       'Profilzylinder messen und wechseln, Schlüssel fotografieren und einschicken, Code finden: was Sie selbst erledigen können und wann wir helfen.',
+  },
+  {
+    id: 'dokumente',
+    titel: 'Dokumente zum Ausdrucken',
+    kurz: 'Anleitungen und Prüflisten als PDF, zum Ausdrucken und Abhaken',
+    href: '/informationsportal/dokumente',
+    icon: 'pruefung',
+    eigen: true,
+    beschreibung:
+      'Anleitungen und Prüflisten als PDF zum Ausdrucken: Zylinder messen, Schlüssel fotografieren und einschicken, Prüflisten für Schulen, Praxen und Hotels.',
   },
 ];
 

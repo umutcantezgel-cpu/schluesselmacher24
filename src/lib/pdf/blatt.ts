@@ -54,4 +54,6 @@ export interface Blatt {
   abschnitte: BlattAbschnitt[];
   /** Fußzeile auf jeder Seite. */
   fuss: string;
+  /** Art des Blatts in den Metadaten (Subject), etwa „Anleitung“; ohne Angabe „Vorgangsblatt“. */
+  betreff?: string;
 }

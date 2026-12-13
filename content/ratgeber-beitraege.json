@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Ratgeber aus dem Repo (M6, A-156). Sie gelten neben den Ratgebern aus dem Backend; ein gepflegter Ratgeber mit gleicher Kennung oder gleichem Slug geht vor. Jeder Abschnitt nennt seine Quellen (Pfad im Repo mit Anker oder Adresse einer amtlichen Quelle aus dem Repo); jede Zahl steht in einer Quelle im Repo (Test beitraege.test.ts).",
+  "beitraege": []
+}

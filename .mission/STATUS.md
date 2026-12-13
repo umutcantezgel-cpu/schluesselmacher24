@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 27/39 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
+STATUS · M2 (L1) · Aufgaben 30/39 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
 
-Stand 2026-12-13 02:27 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 02:43 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -13,7 +13,7 @@ Stand 2026-12-13 02:27 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 | M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 5/5 | 2026-12-13 01:01 UTC · A-152 und Livegang 42: Kacheln, Galerie, Sortieren, Herstellerseite; sichtbar mit echten Linien (MA-34) |
 | M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 5/5 | 2026-12-13 01:39 UTC · Hub /branchen und 9 Branchenseiten live (Livegang 43, 959b5472), Pflichten mit Fundstelle, Prüfliste PDF, vorbelegte Anfrage, Faktenprüfung bestanden |
 | M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 6/6 | 2026-12-13 02:27 UTC · Z-07/Z-08: 19 Rubriken, 26 Artikelarten auf Anfrage ohne Offer, eBay-Importbeweis, Bildaufträge Runde 8; Livegang 44 geprüft |
-| M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 1/10 | offen |
+| M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 4/10 | offen |
 | M7 | L2 | Städteseiten der Sitzung Lokal zusammenführen | 0/0 | offen |
 
 ## Als Nächstes
@@ -43,6 +43,9 @@ Stand 2026-12-13 02:27 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-13 02:43 UTC · M6-T04 · Dokumente: Anleitungen als PDF, Seite /informationsportal/dokumente mit mindestens 12 PDFs · Beleg: Seite /informationsportal/dokumente (17 PDFs: 8 Anleitungen, 9 Prüflisten), /tutorials/<slug>/anleitung.pdf getaggt (H1, H2, Table/TR/TH/TD, P, Figure; Kopf, Fuß, Linien als Artefakt), Lang de-DE, Titel; anleitung.test.ts prüft Titel, Sprache, Tags, Determinismus; Build grün, Browser 390/1440 ohne Mängel
+- 2026-12-13 02:40 UTC · M6-T03 · Lexikon Teil 2: Schließanlage, Elektronik, Fahrzeug, Auftrag; zusammen mindestens 120 Begriffe · Beleg: content/lexikon.json 126 Einträge (+35 Teil 2, wf_30d8c84b-4f7); portal.test.ts erzwingt ≥120, mehr bei jedem Eintrag, zielVorhanden, Stilregeln; 74 Tests grün
+- 2026-12-13 02:40 UTC · M6-T02 · Lexikon Teil 1: Zylinder, Schloss, Tür, Flucht- und Brandschutz (mindestens 32 neue Begriffe) · Beleg: content/lexikon.json +34 Begriffe Zylinder/Schloss/Flucht (Workflow wf_8203c3bd-c58: Haiku schreiben, prüfen, gegenprüfen), Belege je Eintrag in quelle, Test löst sie auf
 - 2026-12-13 02:27 UTC · M6-T01 · Ausgangswert erheben: Wörter je Seite, Lexikon, Normen, Ratgeber, Dokumente · Beleg: RECHERCHE.md M6-T01: Median 664, 53 unter 300, Lexikon 57, Normen 18 ohne DIN 14677, Ratgeber 8, PDFs 9
 - 2026-12-13 02:27 UTC · Tor M5 · Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen · Z-07/Z-08: 19 Rubriken, 26 Artikelarten auf Anfrage ohne Offer, eBay-Importbeweis, Bildaufträge Runde 8; Livegang 44 geprüft
 - 2026-12-13 02:27 UTC · M5-T06 · Prüfkette, Rundgang durch alle Rubriken, Livegang 44 · Beleg: Livegang 44: main 40397105, lauf.sh 0 Abweichungen, Stichprobe Produktion (ENTSCHEIDUNGEN A-155)

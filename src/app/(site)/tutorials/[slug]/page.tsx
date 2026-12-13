@@ -7,6 +7,7 @@ import { areaByKey } from '@/lib/navigation';
 import { videosFreigegeben } from '@/lib/tutorials/freigabe';
 import { tutorialIndexierbar, tutorialPfad, videoDaten } from '@/lib/tutorials/tutorials';
 import { tutorialWissen } from '@/lib/tutorials/wissen';
+import { anleitungPdfPfad } from '@/lib/pdf/anleitung';
 import { PageHeader } from '@/components/layout/page-header';
 import { TUTORIAL_BILD } from '@/lib/ratgeber-bilder';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
@@ -88,6 +89,7 @@ export default async function TutorialPage(props: { params: Promise<{ slug: stri
       <TutorialInhalt
         tutorial={tutorial}
         ratgeber={guide ? { href: `/ratgeber/${guide.slug}`, label: guide.title } : null}
+        pdf={anleitungPdfPfad(tutorial.slug)}
         videosFrei={videosFrei}
       />
       {/* Fachbegriffe aus dem Text der Anleitung, im Wortlaut des Lexikons (M2-T04) */}
