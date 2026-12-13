@@ -31,6 +31,7 @@ import { MUENCHEN } from './muenchen';
 import { MUENSTER } from './muenster';
 import { NUERNBERG } from './nuernberg';
 import { OBERHAUSEN_NORDRHEIN_WESTFALEN } from './oberhausen-nordrhein-westfalen';
+import { POTSDAM } from './potsdam';
 import { ROSTOCK } from './rostock';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -66,6 +67,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   FREIBURG_IM_BREISGAU,
   ROSTOCK,
   OBERHAUSEN_NORDRHEIN_WESTFALEN,
+  POTSDAM,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
