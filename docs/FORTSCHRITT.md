@@ -15,9 +15,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 ## Als Nächstes
 1. Mission „Portal und Sortiment“: docs/BERICHT.md, Rest nur mit Antworten des Inhabers (M2).
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
-3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
-   reduzierter Bewegung ruhig.
-4. Z7: Funktionsliste-Werkzeug (A-138).
+3. Z5: Momente GE097–GE100 (404, Bestätigung, leerer Warenkorb, Suche ohne Treffer) aus den Bildern der Runde 7
+   binden; Profillinie und Ladebewegung stehen (A-157).
 
 ## Für dich
 - **MA-79 bis MA-90** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
@@ -37,6 +36,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-157 (Z5): Im ersten Bildschirm zeichnet sich das Schlüsselprofil unter der Frage, danach folgen die
+  Kacheln (Takt 0,1 s / 0,55 s, nur CSS, CLS 0, bei „ruhig“ sofort da). Entscheidung: oberer Hero-Abstand ab lg 96 → 60 px,
+  damit die sechs Kacheln bei 1440 × 900 ganz im Bild bleiben. Haarlinie von `Profillinie voll` zerfiel breit, behoben.
+- 2026-12-13 · A-138 (Z7): Funktionsliste besteht 19 von 19 gegen den Build, Tastatur 4 von 4. Entscheidung: Festartikel
+  BKS PZ88 statt Beispiel-Codelinie, Leerzustand der Codelinien geprüft, F-07 nur mit schreibender Anfrage (strenger).
 - 2026-12-13 · Livegang 45: main auf 65821eee, lauf.sh gegen Livegang 44 ohne Abweichung, Sitemap 237 Adressen, Stichprobe 8 von 8. Tor M6 bestanden.
 - 2026-12-13 · A-156 (M6): Lexikon 126 Begriffe, Anleitungen als getaggte PDFs mit Seite „Dokumente“, 32 neue
   Ratgeber (zusammen 40, eigener Anteil 52 bis 81 %), Beitragsfotos aus dem Bildregister, Fachbegriffe je Ratgeber

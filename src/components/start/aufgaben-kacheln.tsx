@@ -19,10 +19,12 @@ export interface AufgabenKachelnProps {
   kacheln: readonly Aufgabe[];
   /** Ragt die Reihe in den Hero (`-mt-14`, ab lg `-mt-28`)? */
   ueberlappend?: boolean;
+  /** Beginn des gestaffelten Einflugs in Sekunden (Startseite: nach der Profillinie, `LADEBEWEGUNG`). */
+  verzoegerung?: number;
   className?: string;
 }
 
-export function AufgabenKacheln({ kacheln, ueberlappend = true, className }: AufgabenKachelnProps) {
+export function AufgabenKacheln({ kacheln, ueberlappend = true, verzoegerung = 0.08, className }: AufgabenKachelnProps) {
   return (
     <ul
       className={cn(
@@ -32,7 +34,7 @@ export function AufgabenKacheln({ kacheln, ueberlappend = true, className }: Auf
       )}
     >
       {kacheln.map((kachel, index) => (
-        <li key={kachel.id} className="sm24-kachel-ein h-full" style={motionStyle(0.08 + index * 0.055)}>
+        <li key={kachel.id} className="sm24-kachel-ein h-full" style={motionStyle(verzoegerung + index * 0.055)}>
           <article className="relative h-full">
             <TiltCard className="h-full rounded-karte" maxGrad={3.5}>
               <div className="group relative flex h-full flex-col rounded-karte border border-border bg-surface pt-6 px-5 pb-[22px] shadow-karte transition-[color,background-color,border-color,transform] duration-quick ease-standard zeiger:hover:border-accent bewegt:zeiger:hover:-translate-y-1 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">

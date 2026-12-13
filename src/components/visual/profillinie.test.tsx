@@ -57,7 +57,13 @@ describe('Profillinie', () => {
     const html = renderToStaticMarkup(<Profillinie text="Ratgeber" voll />);
     expect(html.match(/<svg/g)).toHaveLength(2);
     expect(html).toContain('preserveAspectRatio="none"');
-    expect(html).toContain('vector-effect="non-scaling-stroke"');
+    // Nur waagerecht gestreckt: Höhe gleich viewBox-Höhe, der Strich bleibt so dick wie das Profil. Kein
+    // non-scaling-stroke, sonst rechnet der Browser das Strichmuster in Bildschirmpunkten und die Linie zerfällt (Z5).
+    const haarlinie = html.match(/<svg viewBox="0 0 100 (\d+)"[^>]*height="(\d+)"[^>]*>(.*?)<\/svg>/);
+    expect(haarlinie?.[1]).toBe(haarlinie?.[2]);
+    expect(haarlinie?.[3]).toContain('pathLength="1"');
+    expect(haarlinie?.[3]).toContain('stroke-width="1.5"');
+    expect(html).not.toContain('vector-effect');
   });
 
   it('bleibt mit `ruhig` ohne Einstiegsbewegung', () => {

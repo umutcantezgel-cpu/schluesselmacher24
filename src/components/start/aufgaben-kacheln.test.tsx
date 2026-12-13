@@ -75,6 +75,12 @@ describe('AufgabenKacheln', () => {
     expect(html).not.toMatch(/\d+ (Artikel|Produkte)/);
   });
 
+  it('staffelt den Einflug ab der übergebenen Verzögerung (Startseite: nach der Profillinie)', () => {
+    const verzoegerungen = (html: string) => [...html.matchAll(/<li class="sm24-kachel-ein h-full" style="--sm24-delay:([\d.]+)s"/g)].map((m) => Number(m[1]));
+    expect(verzoegerungen(renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} />))).toEqual([0.08, 0.135, 0.19, 0.245, 0.3, 0.355]);
+    expect(verzoegerungen(renderToStaticMarkup(<AufgabenKacheln kacheln={AUFGABEN} verzoegerung={0.55} />))).toEqual([0.55, 0.605, 0.66, 0.715, 0.77, 0.825]);
+  });
+
   it('rendert eine leere Liste ohne Kacheln', () => {
     const html = renderToStaticMarkup(<AufgabenKacheln kacheln={[]} />);
     expect(html).toMatch(/^<ul/);

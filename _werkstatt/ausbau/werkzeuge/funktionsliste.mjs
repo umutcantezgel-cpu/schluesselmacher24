@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// funktionsliste.mjs – prüft die Funktionen F-01 bis F-14 aus _werkstatt/ausbau/LAGEBILD.md im Browser.
+// funktionsliste.mjs – prüft die Funktionen F-01 bis F-19 (LAGEBILD.md und Bestand) im Browser.
+// Stand A-138: Wege und Selektoren der heutigen Seite; Beispieldaten sind nie öffentlich (A-046), deshalb nutzen
+// Warenkorb und Kasse den Festartikel BKS PZ88 mit Preis aus content/festartikel.json.
 // Aufruf: node _werkstatt/ausbau/werkzeuge/funktionsliste.mjs [--nur F-01,F-04] [--json <datei>] [--tastatur] [--geraet mobil|tablet|desktop] [--md <datei>]
 // --tastatur: jede Bedienung nur mit Tab, Pfeiltasten, Leertaste und Enter; je Bedienung werden Tab-Zahl und
 // sichtbarer Fokus protokolliert (Prüfstufe C, Z-07). Dateiauswahl: Der auslösende Knopf muss per Tab erreichbar sein,
@@ -73,6 +75,8 @@ async function fokusZiel(loc) {
 
 async function tabZu(loc, ziel) {
   const page = loc.page();
+  // Ein Ziel, das nicht mehr im Dokument steht, ist mit Tab nie erreichbar: sofort melden statt 400 Schritte warten.
+  if ((await loc.count()) === 0) throw new Error(`Tastatur: ${ziel} steht nicht mehr auf der Seite`);
   for (let i = 0; i <= MAX_TABS; i += 1) {
     if (await istFokussiert(loc)) {
       fokusBeimZiel = await fokusSichtbar(page);
@@ -287,6 +291,8 @@ function beschreibeFelder() {
     const typ = (el.type || el.tagName.toLowerCase()).toLowerCase();
     if (['hidden', 'submit', 'button', 'reset', 'image'].includes(typ)) return;
     if (el.disabled) return;
+    // Honigtopf gegen Spam (Feld „website“ oder verborgen): Ein Mensch sieht und füllt ihn nicht.
+    if (el.name === 'website' || el.closest('[aria-hidden="true"]')) return;
     el.setAttribute('data-sm24-idx', String(i));
     let label = '';
     if (el.labels && el.labels.length) label = [...el.labels].map((l) => l.textContent).join(' ');
@@ -314,6 +320,7 @@ function beschreibeFelder() {
       checked: !!el.checked,
       capture: el.hasAttribute('capture'),
       min: el.getAttribute('min'),
+      inputmode: (el.getAttribute('inputmode') || '').toLowerCase(),
       dateien: el.files ? el.files.length : 0,
       optionen: el.tagName === 'SELECT'
         ? [...el.options].map((o) => ({ wert: o.value, text: o.textContent.trim(), disabled: o.disabled }))
@@ -340,16 +347,18 @@ function wertFuer(f, emailWert) {
   if (/code/i.test(l)) return '0812';
   if (f.typ === 'date') return '2015-03-01';
   if (f.typ === 'number' || f.typ === 'range') return f.min ?? '1';
+  // Zahl im Textfeld (inputmode numeric, etwa „Jahre Erfahrung“): eine Zahl, keine Prüfeingabe.
+  if (f.inputmode === 'numeric') return f.min ?? '5';
   if (f.tag === 'TEXTAREA') return 'Prüfeingabe für den Funktionstest. Die Angabe ist vollständig und nachvollziehbar.';
   if (f.typ === 'text' || f.typ === '') return 'Prüfeingabe';
   return null;
 }
 
+/** Wartet auf das Ende der Übertragungen („Wird hochgeladen …“), nicht auf „Weiter“: Das kann auch aus anderen
+ * Gründen gesperrt sein (Pflichtauswahl im selben Schritt). */
 async function warteAufUploads(page) {
-  await warteBis(async () => {
-    const weiter = page.getByRole('button', { name: 'Weiter', exact: true });
-    return (await weiter.count()) === 0 || (await weiter.first().isEnabled());
-  }, 15000, 300);
+  await pause(150);
+  await warteBis(async () => (await page.getByText('Wird hochgeladen').count()) === 0, 15000, 200);
 }
 
 /** Füllt alle leeren Pflichtfelder sichtbar im <main>. stufe 2: zusätzlich eine Auswahl je Gruppe. */
@@ -370,7 +379,7 @@ let zuletzt = '';
 
 async function felderFuellen(page, { emailWert, stufe }) {
   letzteFehler = [];
-  const felder = await page.evaluate(beschreibeFelder);
+  let felder = await page.evaluate(beschreibeFelder);
   const sel = (f) => page.locator(`[data-sm24-idx="${f.idx}"]`);
   let gesetzt = 0;
   let datei = false;
@@ -387,9 +396,14 @@ async function felderFuellen(page, { emailWert, stufe }) {
       if (await aktivieren(sel(mitglieder[0]))) gesetzt += 1;
     }
   }
+  // Eine Auswahl kann Pflichtfelder einblenden (etwa „Sicherungskarte: ja“ → Foto): neu erfassen.
+  if (gesetzt > 0) felder = await page.evaluate(beschreibeFelder);
 
   for (const f of felder) {
     try {
+      // Nur sichtbare Felder, wie ein Mensch: Eine spätere Auswahl kann ein eben eingeblendetes Feld wieder
+      // ausblenden (Modell aus der Liste statt „nicht aufgeführt“). Dateifelder sind oft nur über ihren Knopf sichtbar.
+      if (f.typ !== 'file' && f.typ !== 'radio' && !(await sel(f).isVisible().catch(() => false))) continue;
       if (f.typ === 'file') {
         if (!f.capture && f.dateien === 0) {
           await sel(f).setInputFiles(FOTO);
@@ -463,12 +477,22 @@ async function terminWaehlen(page) {
   return { status: 'kein-ui' };
 }
 
+/**
+ * Absende-Knopf des letzten Schritts: zuerst der letzte bedienbare Knopf der Ablaufleiste außer „Zurück“
+ * (dort steht etwa „Kostenlos und unverbindlich anfragen“), sonst ein Knopf mit Absende-Wort außerhalb der
+ * Schrittanzeige.
+ */
 async function absendeKnopf(page) {
-  const kandidaten = page.getByRole('button').filter({ hasText: /absenden|bestellen|abschicken|senden|buchen|warenkorb/i });
-  const n = await kandidaten.count();
-  for (let i = n - 1; i >= 0; i -= 1) {
+  const bedienbar = async (k) => (await k.isVisible().catch(() => false)) && (await k.isEnabled().catch(() => false));
+  const leiste = page.locator('.sm24-ablauf-leiste button').filter({ hasNotText: /^\s*Zurück\s*$/ });
+  for (let i = (await leiste.count()) - 1; i >= 0; i -= 1) {
+    if (await bedienbar(leiste.nth(i))) return leiste.nth(i);
+  }
+  const kandidaten = page.getByRole('button').filter({ hasText: /absenden|bestellen|abschicken|senden|buchen|warenkorb|anfragen/i });
+  for (let i = (await kandidaten.count()) - 1; i >= 0; i -= 1) {
     const k = kandidaten.nth(i);
-    if ((await k.isVisible().catch(() => false)) && (await k.isEnabled().catch(() => false))) return k;
+    if (await k.evaluate((e) => e.hasAttribute('aria-current') || !!e.closest('ol')).catch(() => true)) continue;
+    if (await bedienbar(k)) return k;
   }
   return null;
 }
@@ -497,7 +521,7 @@ async function durchlaufe(page, { emailWert = PRUEF_EMAIL, maxSchritte = 20, nur
   let absende = null;
   let grund = null;
   for (let n = 0; n < maxSchritte; n += 1) {
-    const titel = await stepTitel(page);
+    const titel = await schrittTitel(page);
     const t0 = Date.now();
     zuletzt = titel;
     await felderFuellen(page, { emailWert, stufe: 1 });
@@ -533,7 +557,7 @@ async function durchlaufe(page, { emailWert = PRUEF_EMAIL, maxSchritte = 20, nur
       schritte.push({ titel, aktion: 'weiter' });
       console.error(`    · „${titel}“ in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
       if (nurEinSchritt) break;
-      await warteBis(async () => (await stepTitel(page)) !== titel, 6000, 200);
+      await warteBis(async () => (await schrittTitel(page)) !== titel, 6000, 200);
       continue;
     }
     await schrittBild(page, titel);
@@ -549,14 +573,27 @@ const zusammenfassung = (w) => w.schritte.map((s) => `${s.titel || '(ohne Titel)
 
 /* ---------- Schritte des Warenkorbs ---------- */
 
-async function ms01Eintragen(page, menge) {
-  await laden(page, '/schluessel-nach-code/ms-01');
-  await page.getByLabel(/^Schlüsselcode/).fill('0812');
-  await page.getByRole('spinbutton', { name: /^Stückzahl/ }).fill(String(menge));
-  const knopf = page.getByRole('button', { name: 'In den Warenkorb', exact: true });
-  if (!(await warteBis(() => knopf.isEnabled(), 5000))) {
-    throw new Error('Knopf „In den Warenkorb“ bleibt gesperrt (Code oder Menge ungültig)');
-  }
+/** Festartikel BKS PZ88 aus den Daten: erste Größe mit den voreingestellten Merkmalen und ihr Preis. */
+function bksErwartung() {
+  const daten = JSON.parse(readFileSync(path.join(REPO, 'content', 'festartikel.json'), 'utf8'));
+  const artikel = (Array.isArray(daten) ? daten : daten.artikel).find((a) => a.id === 'bks-pz88-profilzylinder');
+  const werte = artikel.merkmale.map((m) => m.werte[0]);
+  const variante = artikel.varianten.find((v) => v.werte.every((w, i) => w === werte[i]));
+  return { name: artikel.name, groesse: werte[0], cents: variante.priceCents };
+}
+
+/** Öffentlicher Festartikel mit Preis (A-046: Beispiel-Codelinien sind nie öffentlich). */
+async function bksEintragen(page, menge) {
+  const { groesse } = bksErwartung();
+  await laden(page, '/bks-pz-88');
+  // Über den Index wählen, damit der Tastaturmodus die Liste mit Pfeiltasten bedient.
+  const liste = page.getByLabel(/^1\. Zylindergröße/);
+  const index = await liste.evaluate((el, l) => [...el.options].findIndex((o) => o.textContent.trim() === l), groesse);
+  if (index < 1) throw new Error(`Größe „${groesse}“ fehlt in der Liste`);
+  await liste.selectOption({ index });
+  await page.getByLabel('Stückzahl', { exact: true }).fill(String(menge));
+  const knopf = page.getByRole('button', { name: 'In den Warenkorb', exact: true }).first();
+  if (!(await warteBis(() => knopf.isEnabled(), 5000))) throw new Error('Knopf „In den Warenkorb“ bleibt gesperrt');
   await knopf.click();
   await pause(800);
 }
@@ -566,26 +603,27 @@ async function ms01Eintragen(page, menge) {
 async function f01({ page }) {
   const pr = [];
   const pruefe = (name, ok, detail = '') => pr.push({ name, ok, detail });
-  await ms01Eintragen(page, 2);
+  const { name, cents } = bksErwartung();
+  await bksEintragen(page, 2);
   await laden(page, '/warenkorb');
-  const zeile = page.getByText('Büroschrank und Rollcontainer').first();
+  const zeile = page.locator('main').getByText(name).first();
   pruefe('Eintrag erscheint', await warteBis(() => zeile.isVisible(), 8000));
-  const menge = page.getByRole('spinbutton', { name: /^Stückzahl Büroschrank/ });
+  const menge = page.getByRole('spinbutton', { name: new RegExp(`^Stückzahl ${name.split(' ').slice(0, 2).join(' ')}`) });
   const mengeWert = await menge.inputValue().catch(() => '');
   pruefe('Menge 2', mengeWert === '2', mengeWert);
   let s = summeWerte(await dlWerte(page));
-  pruefe('Zwischensumme 2 × 8,00 €', s.zwischen === 1600, centText(s.zwischen));
+  pruefe(`Zwischensumme 2 × ${centText(cents)}`, s.zwischen === 2 * cents, centText(s.zwischen));
   await page.getByRole('radio').first().check({ force: true });
   await pause(600);
   s = summeWerte(await dlWerte(page));
-  pruefe('Summe = Zwischensumme + Versand', s.gesamt !== null && s.gesamt === (s.zwischen ?? 0) + (s.versand ?? 0),
+  pruefe('Summe = Zwischensumme + Versand', s.gesamt !== null && s.versand !== null && s.gesamt === (s.zwischen ?? 0) + s.versand,
     `${centText(s.zwischen)} + ${centText(s.versand)} = ${centText(s.gesamt)}`);
   await menge.fill('3');
-  await warteBis(async () => summeWerte(await dlWerte(page)).zwischen === 2160, 6000, 300);
+  await warteBis(async () => summeWerte(await dlWerte(page)).zwischen === 3 * cents, 6000, 300);
   s = summeWerte(await dlWerte(page));
-  pruefe('Menge 3 mit Staffelpreis 3 × 7,20 €', s.zwischen === 2160, centText(s.zwischen));
+  pruefe(`Menge 3: 3 × ${centText(cents)}`, s.zwischen === 3 * cents, centText(s.zwischen));
   await page.getByRole('button', { name: 'Position entfernen' }).first().click();
-  pruefe('Entfernen zeigt „leer“', await warteBis(() => page.getByText('Ihr Warenkorb ist leer').isVisible(), 6000));
+  pruefe('Entfernen zeigt „leer“ (in main)', await warteBis(() => page.locator('main').getByText('Ihr Warenkorb ist leer').isVisible(), 6000));
   return {
     ok: pr.every((p) => p.ok),
     begruendung: pr.map((p) => `${p.name}: ${p.ok ? 'ja' : 'nein'}${p.detail ? ` (${p.detail})` : ''}`).join('; '),
@@ -593,7 +631,13 @@ async function f01({ page }) {
 }
 
 async function f02({ page, ziel }) {
-  await ms01Eintragen(page, 2);
+  // Sonderanfertigung (bks-pz88), damit die Kasse beide Bestätigungen zeigt (kasse-formular.tsx: mitAnfertigung).
+  await laden(page, '/bks-pz-88/einzelschliessung');
+  await page.getByRole('button', { name: /^Fertig\s*:\s*Zylinder 1/ }).click();
+  await page.getByRole('button', { name: 'Weiter', exact: true }).first().click();
+  await warteBis(async () => (await schrittTitel(page)) === 'Übersicht prüfen', 6000);
+  await page.locator('.sm24-ablauf-leiste').getByRole('button', { name: 'In den Warenkorb', exact: true }).click();
+  await pause(800);
   await laden(page, '/warenkorb');
   await warteBis(() => page.getByRole('radio').first().isVisible(), 8000, 200);
   await page.getByRole('radio').first().check({ force: true });
@@ -622,7 +666,7 @@ async function f02({ page, ziel }) {
   return {
     ok: gesendet,
     begruendung: gesendet
-      ? 'Absenden als Attrappe abgefangen (action-schreibend, Prüf-E-Mail im Inhalt)'
+      ? 'Sonderanfertigung: zwei Bestätigungen, Absenden als Attrappe abgefangen (action-schreibend, Prüf-E-Mail im Inhalt)'
       : `keine abgefangene Bestellung; Meldungen: ${meldungen || 'keine'}`,
   };
 }
@@ -704,7 +748,9 @@ async function f07({ page, ziel }) {
     '/schluessel-nach-vorlage/anfrage',
     '/sicherheitstechnik/sicherheitscheck',
     '/elektronische-zutrittsloesungen/konfigurator',
-    '/service-und-termin/anfrage',
+    // Häufigster Einstieg der Seite (24 Verweise). Ohne Thema wählt das Werkzeug „Autoschlüssel“ und „anfertigen“;
+    // dafür sperrt die Anfrage gewollt und verweist auf den geführten Weg.
+    '/service-und-termin/anfrage?thema=tuer-und-schliesstechnik',
   ];
   const teile = [];
   let alleOk = true;
@@ -715,10 +761,12 @@ async function f07({ page, ziel }) {
     if (w.absende) {
       const vorher = ziel.liste().length;
       await w.absende.click();
-      await warteBis(() => ziel.liste().length > vorher, 8000, 300);
-      abgesendet = ziel.liste().length > vorher ? ', Absenden als Attrappe' : ', Absenden ohne Attrappe';
+      const schreibend = () => ziel.liste().slice(vorher).some((a) => a.art === 'action-schreibend');
+      await warteBis(schreibend, 10000, 300);
+      abgesendet = schreibend() ? ', Absenden als Attrappe' : ', Absenden ohne schreibende Attrappe';
     }
-    const ok = w.grund === null && w.schritte.length > 0;
+    // Bestanden heißt: alle Schritte durchlaufen und das Absenden als schreibende Anfrage abgefangen.
+    const ok = w.grund === null && w.schritte.length > 0 && abgesendet === ', Absenden als Attrappe';
     alleOk = alleOk && ok;
     teile.push(`${r}: ${ok ? 'ok' : 'nein'} (${w.schritte.length} Schritte, erster „${w.schritte[0]?.titel ?? '–'}“, letzter „${w.letzterTitel || '–'}“${abgesendet})${w.grund ? ` – ${w.grund}` : ''}`);
   }
@@ -810,15 +858,27 @@ async function f11({ page, neuerKontext }) {
   }).catch(() => false);
   pruefe('Mobile Aktionsleiste sichtbar (390 px)', leisteOk);
   // Desktop (1440 px, eigener Kontext)
+  // Desktop: Die Hauptnavigation liegt hinter „Menü öffnen“ im Kopf; darin wechseln Bereichsknöpfe das Megamenü.
   const dp = await neuerKontext('desktop');
   await laden(dp, '/');
-  const bereich = dp.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Autoschlüssel', exact: true });
+  const menue = dp.getByRole('banner').getByRole('button', { name: 'Menü öffnen' });
+  await menue.focus();
+  await dp.keyboard.press('Enter');
+  const nav = dp.getByRole('navigation', { name: 'Hauptnavigation' });
+  pruefe('Menü öffnet mit Enter (Hauptnavigation sichtbar)', await warteBis(() => nav.isVisible(), 3000, 150));
+  const bereich = nav.getByRole('button', { name: 'Autoschlüssel', exact: true });
+  const anderer = nav.getByRole('button', { name: 'Schlüssel nach Code', exact: true });
+  await anderer.focus();
+  await dp.keyboard.press('Enter');
+  pruefe('Bereichswechsel mit Enter (aria-expanded)', await warteBis(async () => (await anderer.getAttribute('aria-expanded')) === 'true'
+    && (await bereich.getAttribute('aria-expanded')) === 'false', 3000, 150));
   await bereich.focus();
   await dp.keyboard.press('Enter');
   pruefe('Megamenü öffnet (aria-expanded)', await warteBis(async () => (await bereich.getAttribute('aria-expanded')) === 'true', 3000, 150));
   pruefe('Megamenü zeigt Link', await warteBis(() => dp.getByRole('link', { name: /^Autoschlüssel nachmachen/ }).first().isVisible(), 3000, 150));
-  await dp.keyboard.press('Enter');
-  pruefe('Megamenü schließt', await warteBis(async () => (await bereich.getAttribute('aria-expanded')) === 'false', 3000, 150));
+  await dp.keyboard.press('Escape');
+  pruefe('Megamenü schließt mit Escape, Fokus zurück auf „Menü öffnen“', await warteBis(async () => !(await nav.isVisible().catch(() => false))
+    && (await menue.evaluate((e) => e === document.activeElement).catch(() => false)), 3000, 150));
   return {
     ok: pr.every((p) => p.ok),
     begruendung: pr.map((p) => `${p.name}: ${p.ok ? 'ja' : 'nein'}${p.detail ? ` (${p.detail})` : ''}`).join('; '),
@@ -882,30 +942,38 @@ async function f13({ page }) {
   return { ok: alleOk, begruendung: teile.join(' · ') };
 }
 
+/** Öffentliche Codelinien laut Daten: aktiv und kein Beispiel (A-046, `oeffentlicheEintraege`). */
+function oeffentlicheCodelinien() {
+  const linien = JSON.parse(readFileSync(path.join(REPO, 'content', 'code-lines.json'), 'utf8'));
+  return linien.filter((z) => z.active && z.example !== true);
+}
+
+/**
+ * Heute gibt es keine öffentliche Codelinie (A-046); geprüft wird der Leerzustand mit dem Weg „Code anfragen“.
+ * Sobald die Daten öffentliche Linien führen, endet die Prüfung mit NICHT BESTANDEN und verlangt eine Prüfung
+ * für Filter und Liste, statt den Leerzustand weiter als Erfolg zu zählen.
+ */
 async function f14({ page }) {
-  await laden(page, '/schluessel-nach-code');
-  const zaehle = () => page.evaluate(() => [...document.querySelectorAll('main a[href^="/schluessel-nach-code/"]')]
+  const pr = [];
+  const pruefe = (name, ok, detail = '') => pr.push({ name, ok, detail });
+  const offen = oeffentlicheCodelinien().length;
+  pruefe('Daten ohne öffentliche Codelinien (sonst Prüfung für Filter und Liste ergänzen)', offen === 0, `${offen} Linien`);
+  const r = await laden(page, '/schluessel-nach-code');
+  const linien = await page.evaluate(() => [...document.querySelectorAll('main a[href^="/schluessel-nach-code/"]')]
     .filter((a) => a.getBoundingClientRect().height > 0).length);
-  const vorher = await zaehle();
-  let nachher = vorher;
-  const typ = page.getByLabel(/^Schlüsseltyp/);
-  let weg = '';
-  if ((await typ.count()) > 0) {
-    await typ.selectOption({ index: 1 });
-    await pause(600);
-    nachher = await zaehle();
-    weg = 'Filter Schlüsseltyp';
-  }
-  if (nachher === vorher) {
-    await page.getByLabel(/^Suche/).fill('Briefkasten');
-    await pause(600);
-    nachher = await zaehle();
-    weg += `${weg ? ' · ' : ''}Suche „Briefkasten“`;
-  }
+  pruefe('Übersicht 200', r?.status() === 200, String(r?.status()));
+  pruefe('Keine öffentlichen Codelinien auf der Seite (A-046)', linien === 0, `${linien} Links`);
+  pruefe('Leerzustand „Code anfragen“ in #codelinien', (await page.locator('#codelinien').getByRole('heading', { name: 'Code anfragen' }).count()) === 1);
+  const anfrage = page.locator('#codelinien').getByRole('link', { name: 'Code anfragen' });
+  const href = (await anfrage.getAttribute('href').catch(() => null)) ?? '';
+  pruefe('Leerzustand führt in die Code-Anfrage', href.startsWith('/service-und-termin/anfrage?thema=schluessel-nach-code'), href || 'kein Link');
+  pruefe('Kein Filter ohne Linien', (await page.locator('main select').count()) === 0 && (await page.getByLabel(/^Schlüsseltyp/).count()) === 0);
+  const demo = await page.request.get(`${BASIS_URL}/schluessel-nach-code/ms-01`, { maxRedirects: 0 });
+  pruefe('Beispiel-Linie nicht öffentlich (404)', demo.status() === 404, String(demo.status()));
   return {
-    ok: nachher !== vorher,
-    begruendung: `sichtbare Einträge ${vorher} → ${nachher} (${weg || 'kein Filter gefunden'})`,
-    messwert: `${vorher} → ${nachher}`,
+    ok: pr.every((p) => p.ok),
+    begruendung: pr.map((p) => `${p.name}: ${p.ok ? 'ja' : 'nein'}${p.detail ? ` (${p.detail})` : ''}`).join('; '),
+    messwert: `${linien} Linien`,
   };
 }
 
@@ -1070,28 +1138,24 @@ async function f16({ page, ziel }) {
 async function f17({ page }) {
   const pr = [];
   const pruefe = (name, ok, detail = '') => pr.push({ name, ok, detail });
-  // Kennung und Beispielcode liest die Prüfung aus den Daten, nicht aus einer festen Liste.
-  const linien = JSON.parse(readFileSync(path.join(REPO, 'content', 'code-lines.json'), 'utf8'));
-  const linie = linien.find((z) => z.active && z.codeExample) ?? linien[0];
-  const titel = linie.name.replace(/\s*[—–-]\s*Serie\s+[A-Za-z0-9-]+\s*$/, '');
+  const offen = oeffentlicheCodelinien().length;
+  pruefe('Daten ohne öffentliche Codelinien (sonst Prüfung für Serie und Kategorie ergänzen)', offen === 0, `${offen} Linien`);
   await laden(page, '/schluessel-nach-code');
-  const suche = page.getByLabel(/^Suche/).first();
-  await suche.fill(linie.slug);
-  const treffer = page.locator('main').getByRole('link', { name: titel });
-  pruefe(`Serie „${linie.slug}“ zeigt die Linie in der Trefferliste`, await warteBis(() => treffer.first().isVisible(), 8000), titel);
-  await suche.fill(String(linie.codeExample));
-  const passt = page.locator('main').getByRole('link', { name: titel }).filter({ hasText: 'Code hat die richtige Form' });
-  pruefe(`Code „${linie.codeExample}“ markiert die Linie als „Code hat die richtige Form“`,
-    await warteBis(async () => (await passt.count()) > 0, 8000, 200),
-    linie.codeFormatLabel);
-  await laden(page, '/schluessel-nach-code/kategorie/briefkasten-und-postanlagen');
-  const kennungen = page.locator('main').getByRole('link', { name: /[A-Z]{2}-\d{2}\b/ });
-  const anzahl = await kennungen.count();
-  pruefe('Kategorie „Briefkasten und Postanlagen“ listet mindestens eine Linie', anzahl >= 1, `${anzahl} Linien`);
+  const suche = page.getByRole('combobox', { name: 'Website durchsuchen' }).filter({ visible: true }).first();
+  pruefe('Suchfeld „Website durchsuchen“ sichtbar', await warteBis(() => suche.isVisible(), 8000));
+  await suche.fill('C214');
+  const vorschlag = page.getByRole('option', { name: /Schlüssel nach Code: C214/ });
+  pruefe('Code „C214“ ergibt den Vorschlag „Schlüssel nach Code“', await warteBis(async () => (await vorschlag.count()) > 0, 8000, 200));
+  await vorschlag.first().click();
+  pruefe('Vorschlag führt auf die Übersicht mit Code', await warteBis(() => /\/schluessel-nach-code\?code=C214/.test(page.url()), 10000, 200),
+    page.url().replace(BASIS_URL, ''));
+  pruefe('Dort der Weg „Code anfragen“', await warteBis(async () => (await page.locator('#codelinien').getByRole('link', { name: 'Code anfragen' }).count()) > 0, 8000));
+  const kat = await page.request.get(`${BASIS_URL}/schluessel-nach-code/kategorie/briefkasten-und-postanlagen`, { maxRedirects: 0 });
+  pruefe('Frühere Kategorie-Adresse 308 auf /schluessel-nach-code (A-136)', kat.status() === 308 && (kat.headers().location ?? '').endsWith('/schluessel-nach-code'),
+    `${kat.status()} ${kat.headers().location ?? ''}`);
   return {
     ok: pr.every((p) => p.ok),
     begruendung: pr.map((p) => `${p.name}: ${p.ok ? 'ja' : 'nein'}${p.detail ? ` (${p.detail})` : ''}`).join('; '),
-    messwert: `${anzahl} Linien in der Kategorie`,
   };
 }
 
@@ -1107,7 +1171,7 @@ async function f18({ page }) {
   await golf.click();
   const pfad = () => new URL(page.url()).pathname;
   pruefe('Modellseite Golf erreicht', await warteBis(() => pfad() === '/autoschluessel/marken/volkswagen/golf', 10000, 200), pfad());
-  const termin = page.locator('main').getByRole('link', { name: 'Mit diesem Fahrzeug starten' }).filter({ visible: true }).first();
+  const termin = page.locator('main').getByRole('link', { name: 'Termin anfragen' }).filter({ visible: true }).first();
   const ziel = (await termin.getAttribute('href').catch(() => null)) ?? '';
   const par = new URL(ziel, 'http://pruefung.invalid').searchParams;
   pruefe('Link in den Termin mit marke=volkswagen und modell=golf',
@@ -1138,9 +1202,9 @@ async function f19({ page }) {
   const n = await anfragen.count();
   pruefe('Vor-Ort-Seite verweist in eine Anfrage', n > 0, `${n} Verweise`);
   await laden(page, '/schluessel-einschicken');
-  const foto = page.locator('main').getByRole('link', { name: /Foto prüfen lassen/ }).filter({ visible: true }).first();
+  const foto = page.locator('main').getByRole('link', { name: /Schlüssel prüfen lassen/ }).filter({ visible: true }).first();
   const fotoZiel = (await foto.getAttribute('href').catch(() => null)) ?? '';
-  pruefe('Einsenden zeigt den Weg zur Foto-Anfrage', fotoZiel === '/schluessel-nach-vorlage/anfrage', fotoZiel || 'kein Link');
+  pruefe('Einsenden zeigt den Weg zur Foto-Anfrage („Schlüssel prüfen lassen“)', fotoZiel === '/schluessel-nach-vorlage/anfrage', fotoZiel || 'kein Link');
   return {
     ok: pr.every((p) => p.ok),
     begruendung: pr.map((p) => `${p.name}: ${p.ok ? 'ja' : 'nein'}${p.detail ? ` (${p.detail})` : ''}`).join('; '),
@@ -1148,7 +1212,7 @@ async function f19({ page }) {
 }
 
 const FUNKTIONEN = [
-  { id: 'F-01', name: 'Warenkorb: Code-Schlüssel hinzufügen, Menge ändern, entfernen, Versandart, Summe', geraet: 'desktop', lauf: f01 },
+  { id: 'F-01', name: 'Warenkorb: Festartikel hinzufügen, Menge ändern, entfernen, Versandart, Summe', geraet: 'desktop', lauf: f01 },
   { id: 'F-02', name: 'Kasse: Pflichtfelder, zwei Bestätigungen, Absenden', geraet: 'desktop', lauf: f02 },
   { id: 'F-03', name: 'Bestellseite nur mit gültigem Zugangsschlüssel', geraet: 'desktop', lauf: f03 },
   { id: 'F-04', name: 'Autoschlüssel-Assistent: Schritte, Fotos, Preis, Termin, Absenden', geraet: 'mobil', lauf: f04 },
@@ -1161,10 +1225,10 @@ const FUNKTIONEN = [
   { id: 'F-11', name: 'Navigation: Megamenü, mobiler Drawer, Sprunglink, mobile Aktionsleiste', geraet: 'mobil', lauf: f11 },
   { id: 'F-12', name: 'robots.txt, sitemap.xml, llms.txt, JSON-LD', geraet: 'desktop', lauf: f12 },
   { id: 'F-13', name: 'Rechner Türabsicherung und Serviceeinsatz', geraet: 'desktop', lauf: f13 },
-  { id: 'F-14', name: 'Shop-Filter und Liste der Codelinien', geraet: 'desktop', lauf: f14 },
+  { id: 'F-14', name: 'Codelinien: Leerzustand mit Weg „Code anfragen“, Beispiele nicht öffentlich', geraet: 'desktop', lauf: f14 },
   { id: 'F-15', name: 'Partner werden: fünf Schritte bis zur Bewerbung', geraet: 'desktop', lauf: f15 },
   { id: 'F-16', name: 'Widerruf erklären: Name, Prüf-E-Mail, Absenden', geraet: 'desktop', lauf: f16 },
-  { id: 'F-17', name: 'Codesuche, Serie und Kategorie-Seite', geraet: 'desktop', lauf: f17 },
+  { id: 'F-17', name: 'Codesuche über die Website-Suche, frühere Kategorie-Adresse', geraet: 'desktop', lauf: f17 },
   { id: 'F-18', name: 'Fahrzeugwahl: Marke, Modell und Termin mit Vorauswahl', geraet: 'mobil', lauf: f18 },
   { id: 'F-19', name: 'Kontakt mit tel- und mailto-Link, Vor-Ort-Verweis, Einsenden', geraet: 'desktop', lauf: f19 },
 ];
@@ -1313,7 +1377,7 @@ async function main() {
     ...ergebnisse.map((e) => `| ${zelle(e.id)} | ${zelle(e.funktion)} | ${e.ergebnis} | ${zelle(e.begruendung)} | ${(e.dauer_ms / 1000).toFixed(1)} s |`),
   ].join('\n');
   const modus = TASTATUR ? ' · nur Tastatur' : '';
-  const kopf = `# Funktionsliste (E0-PRUEFER-04)\n\nLauf: ${zeitbeginn} · Server ${BASIS_URL}${modus} · Bestanden ${bestanden} von ${ergebnisse.length}\n`;
+  const kopf = `# Funktionsliste\n\nLauf: ${zeitbeginn} · Server ${BASIS_URL}${modus} · Bestanden ${bestanden} von ${ergebnisse.length}\n`;
   const fuss = `\nVorher/Nachher: content/records.json vorhanden ${recordsVorher ? 'ja' : 'nein'} → ${recordsNachher ? 'ja' : 'nein'}; Serverlog neu ${logNeu.length} Zeichen, Treffer Vorgang/Anfrage/POST: ${logTreffer}\n`;
   const tastaturTeil = TASTATUR
     ? `\n## Tastatur\n\n| F-Nr. | Gerät | Bedienungen | Tab-Schritte | ohne sichtbaren Fokus |\n|---|---|---|---|---|\n${ergebnisse.map((e) => {

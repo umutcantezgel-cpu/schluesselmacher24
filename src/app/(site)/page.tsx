@@ -24,7 +24,7 @@ import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { WerkstattZeile, werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { BandDunkel } from '@/components/layout/band-dunkel';
-import { StartHero } from '@/components/start/start-hero';
+import { LADEBEWEGUNG, StartHero } from '@/components/start/start-hero';
 import { DirektBestellen } from '@/components/start/direkt-bestellen';
 import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { AufgabenKacheln } from '@/components/start/aufgaben-kacheln';
@@ -200,7 +200,7 @@ export default async function HomePage() {
 
       <section aria-label="Aufgaben" className="relative pb-12 lg:pb-14">
         <div className="shell">
-          <AufgabenKacheln kacheln={AUFGABEN} />
+          <AufgabenKacheln kacheln={AUFGABEN} verzoegerung={LADEBEWEGUNG.kacheln} />
         </div>
       </section>
 
