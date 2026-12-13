@@ -43,6 +43,7 @@ import { OSNABRUECK } from './osnabrueck';
 import { PADERBORN } from './paderborn';
 import { HEIDELBERG } from './heidelberg';
 import { HEILBRONN } from './heilbronn';
+import { PFORZHEIM } from './pforzheim';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -90,6 +91,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   PADERBORN,
   HEIDELBERG,
   HEILBRONN,
+  PFORZHEIM,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

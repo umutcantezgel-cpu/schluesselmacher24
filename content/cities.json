@@ -1486,5 +1486,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "pforzheim",
+    "slug": "pforzheim",
+    "city": "Pforzheim",
+    "state": "Baden-Württemberg",
+    "gemeindeschluessel": "08231000",
+    "localIntro": "Generalhauptschließungen und Depotschlüssel für Pforzheim fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite zeigt, wer am Pforzheimer Depot was stellt, welche Regeln für Transponder und Plomben gelten und was die Satzung der Wartbergsiedlung für Haustür und Zaun verlangt. In Pforzheim arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Pforzheim: Depot und Wartbergtür",
+      "description": "Drei Generalhauptschlüssel im Depot, Plombe K1 für Transponder und die Holztür nach der Wartberg-Satzung: was in Pforzheim für Schließanlagen gilt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
