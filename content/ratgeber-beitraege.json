@@ -10,7 +10,7 @@
       "body": [
         {
           "heading": "Am Anfang steht, wer welche Tür öffnen soll",
-          "text": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Bevor Sie planen, klären Sie deshalb drei Dinge. Erstens, wer welche Tür braucht. Zweitens, welche Türen alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum. Drittens, ob in den nächsten Jahren Türen, Nutzer oder Gebäude dazukommen. Sagen Sie uns das auch, wenn noch nichts entschieden ist. Danach richtet sich, wie viele Plätze im Schließplan frei bleiben. Welche Anlage passt, hängt davon ab, wer welche Türen öffnen soll. Wenn jeder Schlüssel jede Tür öffnen darf, genügt eine Gleichschließung.",
+          "text": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Bevor Sie planen, klären Sie deshalb drei Dinge. Erstens, wer welche Tür braucht. Zweitens, welche Türen alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum. Drittens, ob in den nächsten Jahren Türen, Nutzer oder Gebäude dazukommen. Sagen Sie uns das auch, wenn noch nichts entschieden ist. Welche Anlage passt, hängt davon ab, wer welche Türen öffnen soll. Wenn jeder Schlüssel jede Tür öffnen darf, genügt eine Gleichschließung.",
           "quelle": [
             "content/lexikon.json#schliessanlage",
             "content/ratgeber-vertiefung.json#welche-schliessanlage-passt",
@@ -29,7 +29,7 @@
         },
         {
           "heading": "Berechtigungsgruppen ersetzen Namen im Schließplan",
-          "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Büro, Werkstatt oder Reinigung. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. In einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Gruppen lassen sich in Ebenen ordnen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel.",
+          "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Büro, Werkstatt oder Reinigung. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. Gruppen lassen sich in Ebenen ordnen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel.",
           "quelle": [
             "content/lexikon.json#berechtigungsgruppe",
             "content/lexikon.json#hauptschluessel",
@@ -137,7 +137,7 @@
       "body": [
         {
           "heading": "Die Zentralschlossanlage gibt jeder Partei einen eigenen Schlüssel",
-          "text": "Für Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Sie passt auch zu Wohnanlagen mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht, einen Hauptschlüssel ebenfalls nicht. Weitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven für weitere Parteien vorsieht.",
+          "text": "Für Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Sie passt auch zu Wohnanlagen mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht, einen Hauptschlüssel ebenfalls nicht. Weitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven vorsieht.",
           "quelle": [
             "content/lexikon.json#zentralschloss",
             "content/systemerklaerungen.json#schliesssysteme",
@@ -146,7 +146,7 @@
         },
         {
           "heading": "Gemeinsame Türen und Wohnungstüren getrennt erfassen",
-          "text": "Viele Parteien teilen sich wenige gemeinsame Türen, und Mieter wechseln. Erfassen Sie zuerst die gemeinsamen Türen, also Haustür, Nebeneingang, Keller, Müllraum, Fahrradkeller, Waschküche und Technik. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung. Für jede Tür legen Sie fest, welche Parteien sie öffnen. Wohnungstüren stehen getrennt daneben. Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Auch der Türschließer an Haus- und Kellertür gehört in die Prüfung. Prüfen Sie vor der Anfrage, dass alle gemeinsamen Türen erfasst sind.",
+          "text": "Viele Parteien teilen sich wenige gemeinsame Türen, und Mieter wechseln. Erfassen Sie zuerst die gemeinsamen Türen, also Haustür, Nebeneingang, Keller, Müllraum, Fahrradkeller, Waschküche und Technik. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung. Für jede Tür legen Sie fest, welche Parteien sie öffnen. Wohnungstüren stehen getrennt daneben. Auch der Türschließer an Haus- und Kellertür gehört in die Prüfung.",
           "quelle": [
             "content/branchen.json#wohnungswirtschaft",
             "content/lexikon.json#zentralschloss"
@@ -181,7 +181,7 @@
         },
         {
           "heading": "Unterlagen mit Liste, Fotos und Schließplan bereitlegen",
-          "text": "Bereiten Sie diese Unterlagen vor. Die Anlage umfasst Haus, Keller und Wohnungen, dafür passt eine Zentralschlossanlage oder eine Hauptschlüsselanlage mit Schließplan. Die Liste der Türen mit Lage gehört dazu, etwa Haustür, Keller, Müllraum, Technik und Wohnungen. Fotos der eingebauten Zylinder helfen ebenso wie Grundrisse mit eingezeichneten Türen. Gibt es schon eine Anlage, legen Sie den Schließplan oder die Sicherungskarte bei. Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen dann Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos. Eine Handskizze mit eingezeichneten Türen genügt. Grobe Zahlen genügen, Sie können später noch korrigieren. Alles ist freiwillig, jede Unterlage spart eine Rückfrage.",
+          "text": "Bereiten Sie diese Unterlagen vor. Die Anlage umfasst Haus, Keller und Wohnungen, dafür passt eine Zentralschlossanlage oder eine Hauptschlüsselanlage mit Schließplan. Die Liste der Türen mit Lage gehört dazu, etwa Haustür, Keller, Müllraum, Technik und Wohnungen. Fotos der eingebauten Zylinder helfen ebenso wie Grundrisse mit eingezeichneten Türen. Gibt es schon eine Anlage, legen Sie den Schließplan oder die Sicherungskarte bei. Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen dann Türen, Nutzer und Bereiche ein. Eine Handskizze mit eingezeichneten Türen genügt. Grobe Zahlen genügen, Sie können später noch korrigieren. Alles ist freiwillig, jede Unterlage spart eine Rückfrage.",
           "quelle": [
             "content/branchen.json#wohnungswirtschaft",
             "content/berater/themen/schliessanlagen-konfigurator.md",
@@ -260,7 +260,7 @@
         },
         {
           "heading": "Die Nummer steht auf Karte oder Schließplan",
-          "text": "Die Nummer steht auf der Sicherungskarte oder im Schließplan. Je nach Schloss steht der Code auf dem Schlüssel, auf dem Schloss oder in den Unterlagen. Der Schließplan ist die Übersicht der Anlage und wird vor der Fertigung abgestimmt. In seinen Zeilen stehen die Türen, in seinen Spalten die Schlüssel, und ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Bewahren Sie den Plan wie die Karte getrennt von den Schlüsseln auf. Er ist danach die Grundlage für die Anlage und für jede Erweiterung.",
+          "text": "Die Nummer steht auf der Sicherungskarte oder im Schließplan. Der Schließplan ist die Übersicht der Anlage und wird vor der Fertigung abgestimmt. In seinen Zeilen stehen die Türen, in seinen Spalten die Schlüssel, und ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Bewahren Sie den Plan wie die Karte getrennt von den Schlüsseln auf. Er ist danach die Grundlage für die Anlage und für jede Erweiterung.",
           "quelle": [
             "content/lexikon.json#schliessplan",
             "content/lexikon.json#sicherungskarte",
@@ -299,7 +299,7 @@
         },
         {
           "heading": "ABUS Magtec: Nachbestellung über die Anfrage",
-          "text": "Zu jeder eigenständigen Schließung oder Gruppe bei ABUS Magtec gehört eine Sicherungskarte. Jeder Zylinder hat eine passende Befestigungsschraube. Das ist keine elektronische Schließanlage, sondern ein mechanisches Profilschließsystem. Auf der Seite zu ABUS Magtec finden Sie den Weg Nachbestellung anfragen. Auch ein Einzelschlüssel für eine spätere berechtigte Nachbestellung läuft als Anfrage. In einer gleichschließenden Gruppe passen alle Schlüssel zu allen Zylindern der Gruppe. Bei der Einzelschließung hat dagegen jeder Zylinder seine eigene Schließung.",
+          "text": "Zu jeder eigenständigen Schließung oder Gruppe bei ABUS Magtec gehört eine Sicherungskarte. Dieses System ist keine elektronische Schließanlage, sondern ein mechanisches Profilschließsystem. Auf der Seite zu ABUS Magtec finden Sie den Weg Nachbestellung anfragen. Auch ein Einzelschlüssel für eine spätere berechtigte Nachbestellung läuft als Anfrage. In einer gleichschließenden Gruppe passen alle Schlüssel zu allen Zylindern der Gruppe. Bei der Einzelschließung hat dagegen jeder Zylinder seine eigene Schließung.",
           "quelle": [
             "content/abus-magtec.json",
             "src/app/(site)/abus-magtec/page.tsx",
@@ -309,7 +309,7 @@
         },
         {
           "heading": "BKS PZ 88: Warenkorb ohne Sicherungskarte",
-          "text": "Der BKS PZ 88 ist eine Sperrschließung ohne Sicherungskarte. Im Shop wählen Sie nacheinander die Zylindergröße, die Schließart, die Gefahrenfunktion und die Zusatzschlüssel. Der Preis je Stück steht nach jeder Auswahl neu da. Dann wählen Sie die Stückzahl und legen den Zylinder in den Warenkorb. Die Zylinder kommen ohne Sicherungskarte. Drei Schlüssel sind je Schließung enthalten. Für Knaufzylinder, Halbzylinder und Anlagen mit mehreren Schließgruppen gibt es eigene Wege. Für Nachschlüssel zu einer bestehenden Anlage gilt trotzdem die Prüfung Ihrer Berechtigung, denn Nachbestellungen von Schlüsseln bearbeitet der Betrieb nur nach dieser Prüfung.",
+          "text": "Der BKS PZ 88 ist eine Sperrschließung ohne Sicherungskarte. Im Shop wählen Sie nacheinander die Zylindergröße, die Schließart, die Gefahrenfunktion und die Zusatzschlüssel. Der Preis je Stück steht nach jeder Auswahl neu da. Dann wählen Sie die Stückzahl und legen den Zylinder in den Warenkorb. Die Zylinder kommen ohne Sicherungskarte. Drei Schlüssel sind je Schließung enthalten. Für Knaufzylinder, Halbzylinder und Anlagen mit mehreren Schließgruppen gibt es eigene Wege. Für Nachschlüssel zu einer bestehenden Anlage gilt trotzdem die Prüfung Ihrer Berechtigung.",
           "quelle": [
             "content/bks-pz88.json",
             "content/berater/themen/bks-pz88.md",
@@ -329,7 +329,7 @@
         },
         {
           "heading": "Typische Fehler bei der Nachbestellung",
-          "text": "Ein typischer Fehler ist, ohne Karte eine Nachbestellung zu erwarten. Ebenso ungünstig ist es, die Karte mit den Schlüsseln aufzubewahren. Bei Zylindern liegt der zweite Fehler im Maß. Ein Halbzylinder hat nur Maß A. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen.",
+          "text": "Ein typischer Fehler ist, ohne Karte eine Nachbestellung zu erwarten. Bei Zylindern liegt ein weiterer Fehler im Maß. Ein Halbzylinder hat nur Maß A. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen.",
           "quelle": [
             "content/lexikon.json#sicherungskarte",
             "content/lexikon.json#nachbestellung",
@@ -398,7 +398,7 @@
         },
         {
           "heading": "Zuerst Vermieter oder Hausverwaltung informieren",
-          "text": "Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Hing am Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln. Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid. Sprechen Sie zuerst mit ihnen, denn neue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.",
+          "text": "Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Hing am Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln. Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid, denn neue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.",
           "quelle": [
             "content/guides.json#schluessel-verloren-wohnung",
             "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung",
@@ -408,7 +408,7 @@
         },
         {
           "heading": "Elektronische Medien lassen sich sperren",
-          "text": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben. Die Zylinder bleiben dabei, wie sie sind. Ganze Schließungen müssen Sie nicht austauschen. Karte und Transponder brauchen kein Mobilfunknetz. Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür. Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.",
+          "text": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten wie das gesperrte ausgegeben. Die Zylinder bleiben dabei, wie sie sind. Karte und Transponder brauchen kein Mobilfunknetz. Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür. Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.",
           "quelle": [
             "content/berater/themen/elektronische-zutrittsloesungen.md",
             "content/lexikon.json#medium-sperren",
@@ -428,7 +428,7 @@
         },
         {
           "heading": "Ersatz bestellen dürfen nur Berechtigte",
-          "text": "Ersatz bestellen darf, wer berechtigt ist. Sie bestätigen das in der Anfrage, etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Ohne den geforderten Nachweis fertigen wir nicht. Gibt es begründete Zweifel an der Berechtigung, können wir die Leistung zurückstellen oder ablehnen. Die Prüfung findet vor Beginn der Arbeit statt.",
+          "text": "Ersatz bestellen darf, wer berechtigt ist. Sie bestätigen Ihre Berechtigung in der Anfrage, etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Ohne den geforderten Nachweis fertigen wir nicht. Gibt es begründete Zweifel an der Berechtigung, können wir die Leistung zurückstellen oder ablehnen. Die Prüfung findet vor Beginn der Arbeit statt.",
           "quelle": [
             "content/berater/themen/berechtigungsnachweis.md",
             "content/lexikon.json#berechtigungsnachweis",
@@ -438,7 +438,7 @@
         },
         {
           "heading": "Zylinder nicht einfach austauschen",
-          "text": "Einen Zylinder dieser Anlage können Sie nicht einfach durch einen beliebigen ersetzen. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Ihr Schlüssel öffnet dann nicht nur Ihre Wohnungstür, sondern auch die gemeinsamen Türen, meist den Hauseingang. In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Messen Sie außerdem jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.",
+          "text": "Einen Zylinder einer Schließanlage können Sie nicht einfach durch einen beliebigen ersetzen. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Ihr Schlüssel öffnet dann nicht nur Ihre Wohnungstür, sondern auch die gemeinsamen Türen, meist den Hauseingang. In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Messen Sie außerdem jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.",
           "quelle": [
             "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung",
             "content/lexikon.json#sicherungskarte",
@@ -448,7 +448,7 @@
         },
         {
           "heading": "Was Sie bereithalten",
-          "text": "Halten Sie den Schließplan bereit, denn er zeigt, welche Türen der verlorene Schlüssel öffnet. Legen Sie die Sicherungskarte daneben, weil sie die Nummer trägt, nach der Nachschlüssel gefertigt werden. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Für Nachschlüssel gehört ein Foto der Sicherungskarte zur Anfrage. Fotos der Schlüssel und Zylinder sind freiwillig. Ein Halbzylinder hat nur Maß A, und ein zu kurzer Zylinder lässt sich nicht sicher bedienen.",
+          "text": "Halten Sie den Schließplan bereit, denn er zeigt, welche Türen der verlorene Schlüssel öffnet. Legen Sie die Sicherungskarte daneben, weil sie die Nummer trägt, nach der Nachschlüssel gefertigt werden. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Für Nachschlüssel gehört ein Foto der Sicherungskarte zur Anfrage. Fotos der Schlüssel und der Zylinder sind freiwillig. Ein Halbzylinder hat nur das Maß A, und ein zu kurzer Zylinder lässt sich nicht sicher bedienen.",
           "quelle": [
             "content/lexikon.json#schliessplan",
             "content/lexikon.json#sicherungskarte",
@@ -513,7 +513,7 @@
         },
         {
           "heading": "Geschütztes Profil nur mit Sicherungskarte nachbestellen",
-          "text": "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Die Sicherungskarte gehört zu Zylindern mit geschütztem Profil. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Die Karte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus.",
+          "text": "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Die Sicherungskarte gehört zu Zylindern mit geschütztem Profil. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus.",
           "quelle": [
             "content/lexikon.json#geschuetztes-profil",
             "content/lexikon.json#sicherungskarte",
@@ -563,7 +563,7 @@
         },
         {
           "heading": "Diese Angaben brauchen Sie vor dem Angebot",
-          "text": "Notieren Sie Maß A und Maß B getrennt, je Tür. Denken Sie außerdem an die Funktion, die Sie brauchen. Planen Sie einen neuen Beschlag zusammen mit dem Zylinder, denn ob Beschlag und Abdeckung passen, hängt von Tür und Zylinderlänge ab. Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Wer geschützte Schlüssel nachbestellt, hält die Sicherungskarte bereit. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
+          "text": "Notieren Sie Maß A und Maß B getrennt, je Tür. Denken Sie außerdem an die Funktion, die Sie brauchen. Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Wer geschützte Schlüssel nachbestellt, hält die Sicherungskarte bereit. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
           "quelle": [
             "content/lexikon.json#profilzylinder",
             "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen",
@@ -614,7 +614,7 @@
       "body": [
         {
           "heading": "Gleichschließend heißt ein Schlüssel für jede Tür",
-          "text": "Gleichschließende Zylinder haben alle dieselbe Schließung. Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung. Wichtig ist, dass alle Zylinder zusammen gefertigt werden. Alle Zylinder einer Schließung kommen vom selben Hersteller. Die Zylinder dürfen verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür. Die Bauform wählen Sie für jede Tür getrennt. Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen. Sie brauchen dann nur noch einen Schlüssel statt eines ganzen Bundes.",
+          "text": "Gleichschließende Zylinder haben alle dieselbe Schließung. Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung. Alle Zylinder einer Schließung kommen vom selben Hersteller. Die Zylinder dürfen verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür. Die Bauform wählen Sie für jede Tür getrennt. Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen. Sie brauchen dann nur noch einen Schlüssel statt eines ganzen Bundes.",
           "quelle": [
             "content/lexikon.json#gleichschliessend",
             "content/berater/themen/gleichschliessende-zylinder.md",
@@ -624,7 +624,7 @@
         },
         {
           "heading": "Jede Tür einzeln ausmessen",
-          "text": "Messen Sie jeden vorhandenen Zylinder einzeln aus. Gemessen wird immer ab der Mitte der Stulpschraube. Die Stulpschraube hält den Profilzylinder im Schloss und sitzt in der schmalen Kante der Tür. Ihre Mitte ist der Bezugspunkt beim Messen. Maß A reicht nach außen, Maß B nach innen. Die Angabe 31/40 bedeutet 31 Millimeter außen und 40 Millimeter innen. Türstärke und Beschlag können sich unterscheiden. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Notieren Sie die Maße getrennt und in dieser Reihenfolge, auch wenn Sie die Gesamtlänge schon kennen. Für die Bestellung brauchen wir beide Maße.",
+          "text": "Messen Sie jeden vorhandenen Zylinder einzeln aus. Gemessen wird immer ab der Mitte der Stulpschraube. Die Stulpschraube hält den Profilzylinder im Schloss und sitzt in der schmalen Kante der Tür. Maß A reicht nach außen, Maß B nach innen. Die Angabe 31/40 bedeutet 31 Millimeter außen und 40 Millimeter innen. Türstärke und Beschlag können sich unterscheiden. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Notieren Sie die Maße getrennt und in dieser Reihenfolge, auch wenn Sie die Gesamtlänge schon kennen. Für die Bestellung brauchen wir beide Maße.",
           "quelle": [
             "content/lexikon.json#mass-a-und-b",
             "content/lexikon.json#stulpschraube",
@@ -645,7 +645,7 @@
         },
         {
           "heading": "Typische Fehler beim Messen vermeiden",
-          "text": "Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Ein zu langer steht über und bietet unnötig Angriffsfläche. Außen sollte er höchstens 3 Millimeter überstehen. Steht er mehr über, braucht es einen Schutzbeschlag. Ein Maß B gibt es beim Halbzylinder nicht. Gemessen wird er deshalb nur auf der Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende. Zum Ausbau drehen Sie die Stulpschraube heraus und den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht. Der Schließbart gehört zum Zylinder. Den ausgebauten Zylinder messen Sie an einem Lineal von der Mitte des Gewindes bis zu beiden Enden.",
+          "text": "Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Ein zu langer steht über und bietet unnötig Angriffsfläche. Außen sollte er höchstens 3 Millimeter überstehen. Steht er mehr über, braucht es einen Schutzbeschlag. Ein Maß B gibt es beim Halbzylinder nicht. Gemessen wird er deshalb nur auf der Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende. Zum Ausbau drehen Sie die Stulpschraube heraus und den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht. Der Schließbart gehört zum Zylinder. Den ausgebauten Zylinder messen Sie an einem Lineal von der Mitte des Gewindes der Stulpschraube bis zu beiden Enden.",
           "quelle": [
             "content/lexikon.json#halbzylinder",
             "content/lexikon.json#stulpschraube",
@@ -664,7 +664,7 @@
         },
         {
           "heading": "Gemeinsame Schlüssel vor der Bestellung festlegen",
-          "text": "Die Zahl der Schlüssel legen Sie im zweiten Schritt des Konfigurators fest, also vor dem Prüfen und dem Warenkorb. Ein Teil der Schlüssel ist im Grundpreis enthalten, weitere werden zusätzlich berechnet. Ein Hinweis im Konfigurator hebt hervor, dass alle Schlüssel gleichwertig sind. Eine Gleichschließung unterscheidet nicht zwischen Personen. Schutz und Optionen sind freiwillig, Sie können auch ohne Zusatzoption bestellen. Im Schritt zur späteren Erweiterung legen Sie fest, ob die Schließung so hinterlegt wird, dass weitere Zylinder später dazu passen.",
+          "text": "Die Zahl der Schlüssel legen Sie in einem eigenen Schritt des Konfigurators fest, also vor dem Prüfen und dem Warenkorb. Ein Teil der Schlüssel ist im Grundpreis enthalten, weitere werden zusätzlich berechnet. Ein Hinweis im Konfigurator hebt hervor, dass alle Schlüssel gleichwertig sind. Eine Gleichschließung unterscheidet nicht zwischen Personen. Schutz und Optionen sind freiwillig, Sie können auch ohne Zusatzoption bestellen. Im Schritt zur späteren Erweiterung legen Sie fest, ob die Schließung so hinterlegt wird, dass weitere Zylinder später dazu passen.",
           "quelle": [
             "content/berater/themen/gleichschliessende-konfigurator.md",
             "content/berater/themen/gleichschliessende-zylinder.md",
@@ -743,7 +743,7 @@
         },
         {
           "heading": "Der Doppelzylinder passt an Haus-, Wohnungs- und Nebentüren",
-          "text": "Der Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Bestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Der Halbzylinder hat dagegen nur einen Schlüsselkanal und wird nur von einer Seite bedient. Er sitzt etwa an Garagentoren, Technikschränken oder Nebenklappen, also dort, wo nur eine Seite einen Schlüssel braucht. Wer innen einen Drehknauf möchte, wählt den Knaufzylinder.",
+          "text": "Der Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Bestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Der Halbzylinder hat dagegen nur einen Schlüsselkanal und wird nur von einer Seite bedient. Er sitzt etwa an Garagentoren, Technikschränken oder Nebenklappen. Wer innen einen Drehknauf möchte, wählt den Knaufzylinder.",
           "quelle": [
             "content/lexikon.json#doppelzylinder",
             "content/lexikon.json#halbzylinder",
@@ -752,7 +752,7 @@
         },
         {
           "heading": "Der Knauf innen bedient die Tür ohne Schlüssel",
-          "text": "Der Knauf sitzt bei einem Knaufzylinder meist innen. Von innen schließen Sie damit ohne Schlüssel auf und ab. Außen bleibt der Schlüssel die einzige Bedienung. Prüfen Sie deshalb vor dem Kauf, auf welcher Seite Sie den Schlüssel brauchen und auf welcher Seite der Knauf genügt. Wer die Tür von innen ohne Schlüssel bedienen will, braucht also den Knauf auf dieser Seite. Notieren Sie diese Entscheidung zusammen mit den Maßen, damit die Bestellung eindeutig ist.",
+          "text": "Von innen schließen Sie mit dem Knauf ohne Schlüssel auf und ab. Außen bleibt der Schlüssel die einzige Bedienung. Prüfen Sie deshalb vor dem Kauf, auf welcher Seite Sie den Schlüssel brauchen und auf welcher Seite der Knauf genügt.",
           "quelle": [
             "content/lexikon.json#knaufzylinder",
             "content/lexikon.json#doppelzylinder"
@@ -760,7 +760,7 @@
         },
         {
           "heading": "Die Not- und Gefahrenfunktion öffnet von außen bei steckendem Schlüssel",
-          "text": "Mit Not- und Gefahrenfunktion lässt sich ein Doppelzylinder von außen aufschließen, auch wenn innen ein Schlüssel steckt. Ohne die Funktion kann ein innen steckender Schlüssel das Aufschließen von außen verhindern. Die Funktion ist sinnvoll an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit dieser Funktion. Je nach Ausführung wirkt sie auf einer oder auf beiden Seiten. Die Funktion legen Sie im Konfigurator für jede Tür fest, denn nicht jede Funktion gibt es für jede Bauform.",
+          "text": "Mit Not- und Gefahrenfunktion lässt sich ein Doppelzylinder von außen aufschließen, auch wenn innen ein Schlüssel steckt. Die Funktion ist sinnvoll an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit dieser Funktion. Je nach Ausführung wirkt sie auf einer oder auf beiden Seiten. Die Funktion legen Sie im Konfigurator für jede Tür fest, denn nicht jede Funktion gibt es für jede Bauform.",
           "quelle": [
             "content/lexikon.json#not-und-gefahrenfunktion",
             "content/lexikon.json#doppelzylinder",
@@ -905,7 +905,7 @@
         },
         {
           "heading": "Typische Fehler beim Wechsel",
-          "text": "Ein Fehler ist ein falsches Maß. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen, ein zu langer bietet Angriffsfläche. Außen sollte er höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zweiter Fehler sind Maße, die Sie für eine Tür genommen und auf eine andere übertragen. Ein dritter Fehler betrifft den Schlüssel. Geht er schwer, liegt es oft am Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an, und welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.",
+          "text": "Ein Fehler ist ein falsches Maß. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen, ein zu langer bietet Angriffsfläche. Außen sollte er höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zweiter Fehler betrifft den Schlüssel. Geht er schwer, liegt es oft am Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an, und welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.",
           "quelle": [
             "content/lexikon.json#mass-a-und-b",
             "content/lexikon.json#ziehschutz",
@@ -925,7 +925,7 @@
         },
         {
           "heading": "Bei geschütztem Profil braucht es die Sicherungskarte",
-          "text": "Manche Zylinder haben ein geschütztes Profil. Dann hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, und passende Rohlinge sind nicht frei erhältlich. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Nachschlüssel gibt es dort nur mit Nachweis, meist mit der Sicherungskarte. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Der Berechtigungsnachweis soll verhindern, dass Unbefugte Nachschlüssel bekommen. Das schützt Sie und uns.",
+          "text": "Manche Zylinder haben ein geschütztes Profil. Dann hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, und passende Rohlinge sind nicht frei erhältlich. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Nachschlüssel gibt es dort nur mit Nachweis, meist mit der Sicherungskarte. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Der Berechtigungsnachweis soll verhindern, dass Unbefugte Nachschlüssel bekommen. Das schützt Sie und uns.",
           "quelle": [
             "content/lexikon.json#geschuetztes-profil",
             "content/lexikon.json#sicherungskarte",
@@ -1510,7 +1510,7 @@
         },
         {
           "heading": "RC-Klassen gelten nur für die ganze Tür",
-          "text": "DIN EN 1627 klassifiziert die Einbruchhemmung von Türen, Fenstern und Abschlüssen in die Widerstandsklassen RC 1 N, RC 2 N und RC 2 bis RC 6. Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert. Ein Schutzbeschlag allein ergibt keine RC-Klasse. Je nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+          "text": "DIN EN 1627 klassifiziert die Einbruchhemmung von Türen, Fenstern und Abschlüssen in die Widerstandsklassen RC 1 N, RC 2 N und RC 2 bis RC 6. Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also für die Tür mit Rahmen und Beschlägen. Ein Schutzbeschlag allein ergibt keine RC-Klasse. Je nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
           "quelle": [
             "content/normen.json#din-en-1627",
             "content/lexikon.json#widerstandsklasse",
@@ -1570,7 +1570,7 @@
       "body": [
         {
           "heading": "Was ein Schutzbeschlag schützt",
-          "text": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen. Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt. Die Montage und Anpassung vor Ort gehört bei uns dazu. Wir wählen den passenden Beschlag aus und montieren ihn bei Ihnen. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag. Die Norm DIN 18257 trägt den Titel Baubeschläge, Schutzbeschläge.",
+          "text": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen. Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt. Wir wählen den passenden Beschlag aus und montieren ihn bei Ihnen. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag. Die Norm DIN 18257 trägt den Titel Baubeschläge, Schutzbeschläge.",
           "quelle": [
             "content/lexikon.json#schutzbeschlag",
             "content/service-pages.json#schutzbeschlaege",
@@ -1581,7 +1581,7 @@
         },
         {
           "heading": "Zylinderabdeckung und Kernziehschutz",
-          "text": "Manche Schutzbeschläge haben eine Zylinderabdeckung als Kernziehschutz. Die Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab. Der Kern lässt sich dann von außen kaum greifen, und das erschwert es, den Zylinderkern herauszuziehen. Schutzbeschläge gibt es mit oder ohne Kernziehschutz. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Eine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Den Ziehschutz erreicht man über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung.",
+          "text": "Manche Schutzbeschläge haben eine Zylinderabdeckung als Kernziehschutz. Die Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab. Der Kern lässt sich dann von außen kaum greifen, und das erschwert es, den Zylinderkern herauszuziehen. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Eine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Den Ziehschutz erreicht man über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung.",
           "quelle": [
             "content/lexikon.json#zylinderabdeckung",
             "content/lexikon.json#ziehschutz",
@@ -1592,7 +1592,7 @@
         },
         {
           "heading": "Klasse nach DIN 18257 lesen",
-          "text": "DIN 18257 teilt Schutzbeschläge in vier Klassen der Einbruchhemmung ein, ES 0 bis ES 3. An der Klasse erkennen Sie, für welche Stufe ein Schutzbeschlag geprüft ist. Die Norm legt Begriffe, Maße, Anforderungen, Prüfungen und Kennzeichnung von Schutzbeschlägen fest. Die Klassen ES 0 bis ES 3 beziehen sich nur auf den Beschlag selbst. Eine RC-Klasse nach DIN EN 1627 gilt dagegen für das ganze Bauteil. Ein Schutzbeschlag allein ergibt keine RC-Klasse. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+          "text": "DIN 18257 teilt Schutzbeschläge in vier Klassen der Einbruchhemmung ein, ES 0 bis ES 3. An der Klasse erkennen Sie, für welche Stufe ein Schutzbeschlag geprüft ist. Die Norm legt Begriffe, Maße, Anforderungen, Prüfungen und Kennzeichnung von Schutzbeschlägen fest. Die Klassen ES 0 bis ES 3 beziehen sich nur auf den Beschlag selbst. Eine RC-Klasse nach DIN EN 1627 gilt dagegen für das ganze Bauteil. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
           "quelle": [
             "content/normen.json#din-18257",
             "content/lexikon.json#einbruchhemmende-tuer",
@@ -1634,7 +1634,7 @@
         },
         {
           "heading": "Brandschutztüren brauchen geprüfte Garnituren",
-          "text": "Garnituren für Feuerschutztüren und Rauchschutztüren sind für den Einsatz an diesen Türen geprüft und gekennzeichnet. Die Norm DIN 18273 legt Begriffe, Maße, Anforderungen, Prüfung und Kennzeichnung von Türdrückergarnituren für diese Türen fest. Sie gilt dabei nur zusammen mit DIN EN 1906. Griffstangen und Stoßstangen sind nicht erfasst. Der Drücker betätigt dabei die Falle oder das Schloss. Wenn Sie an einer solchen Tür den Drücker tauschen, achten Sie auf diese Kennzeichnung. Wir beraten Sie dazu. An Feuerschutztüren und Rauchschutztüren kommen weitere Anforderungen hinzu. An Brandschutztüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
+          "text": "Garnituren für Feuerschutztüren und Rauchschutztüren sind für den Einsatz an diesen Türen geprüft und gekennzeichnet. Die Norm DIN 18273 legt Begriffe, Maße, Anforderungen, Prüfung und Kennzeichnung von Türdrückergarnituren für diese Türen fest. Die Norm gilt dabei nur zusammen mit DIN EN 1906. Griffstangen und Stoßstangen sind nicht erfasst. Der Drücker betätigt dabei die Falle oder das Schloss. Wenn Sie an einer solchen Tür den Drücker tauschen, achten Sie auf diese Kennzeichnung. Wir beraten Sie dazu. An Feuerschutztüren und Rauchschutztüren kommen weitere Anforderungen hinzu. An Brandschutztüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
           "quelle": [
             "content/festartikel.json#feuerschutz-drueckergarnitur",
             "content/normen.json#din-18273",
@@ -1705,7 +1705,7 @@
         },
         {
           "heading": "Dornmaß, Entfernung und Stulpmaß bestimmen das Schloss",
-          "text": "Ein Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß. Diese drei Angaben bestimmen zusammen, welches Einsteckschloss in Ihre Tür passt. Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt. Die Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs. Den Stulp erkennen Sie bei offener Tür: Es ist das Blech an der Kante, mit Falle und Riegel. Passt eines dieser Maße nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.",
+          "text": "Ein Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß. Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt. Die Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs. Den Stulp erkennen Sie bei offener Tür: Es ist das Blech an der Kante, mit Falle und Riegel. Passt eines dieser Maße nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.",
           "quelle": [
             "content/lexikon.json#einsteckschloss",
             "content/lexikon.json#dornmass",
@@ -1714,7 +1714,7 @@
         },
         {
           "heading": "Schloss und Beschlag brauchen dieselbe Entfernung",
-          "text": "Drückernuss und Zylinderloch liegen senkrecht übereinander. Das Dornmaß ist deshalb zugleich der Abstand bis zur Mitte des Zylinders. Schloss und Beschlag brauchen dieselbe Entfernung, sonst passt der Beschlag nicht über Drücker und Zylinder. Eine Wechselgarnitur muss zum Schloss und zu seiner Entfernung passen. Von außen öffnet die Tür dann nur mit dem Schlüssel, von innen mit dem Drücker. Wird zusätzlich ein Schutzbeschlag montiert, umgibt er den Zylinder außen und schützt Zylinder und Schloss vor Ziehen und Abbrechen. Prüfen Sie deshalb Beschlag und Garnitur zusammen mit dem Schloss, bevor Sie es bestellen.",
+          "text": "Drückernuss und Zylinderloch liegen senkrecht übereinander. Schloss und Beschlag brauchen dieselbe Entfernung, sonst passt der Beschlag nicht über Drücker und Zylinder. Eine Wechselgarnitur muss zum Schloss und zu seiner Entfernung passen. Von außen öffnet die Tür dann nur mit dem Schlüssel, von innen mit dem Drücker. Wird zusätzlich ein Schutzbeschlag montiert, umgibt er den Zylinder außen und schützt Zylinder und Schloss vor Ziehen und Abbrechen. Prüfen Sie deshalb Beschlag und Garnitur zusammen mit dem Schloss, bevor Sie es bestellen.",
           "quelle": [
             "content/lexikon.json#dornmass",
             "content/lexikon.json#entfernung",
@@ -1753,7 +1753,7 @@
         },
         {
           "heading": "Brandschutz- und Fluchttüren brauchen zugelassene Teile",
-          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile, sonst kann die Zulassung der Tür verloren gehen. Eine Rauchschutztür schließt von selbst und ist nicht abschließbar. Welche Anlage an einer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage. Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist. Bei einer Fluchttür prüfen wir die Tür vor Ort und stimmen die Technik darauf ab. Jede Änderung an diesen Türen prüfen wir vorher darauf, ob sie zulässig ist. Was wir ändern, dokumentieren wir.",
+          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile, sonst kann die Zulassung der Tür verloren gehen. Eine Rauchschutztür schließt von selbst und ist nicht abschließbar. Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist. Bei einer Fluchttür prüfen wir die Tür vor Ort und stimmen die Technik darauf ab. Jede Änderung an diesen Türen prüfen wir vorher darauf, ob sie zulässig ist. Was wir ändern, dokumentieren wir.",
           "quelle": [
             "content/lexikon.json#bauaufsichtliche-zulassung",
             "content/lexikon.json#fluchttuer",
@@ -1764,7 +1764,7 @@
         },
         {
           "heading": "Ersatz nach Maß bestellen oder Montage beauftragen",
-          "text": "Ein Ersatzschloss bestellen Sie mit den gemessenen Maßen, also Dornmaß, Entfernung und Stulpmaß. Bei einer Nachbestellung von Schlüsseln zeigt der Berechtigungsnachweis, dass Sie sie bekommen dürfen. Er soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Bei Schließanlagen und Zylindern mit geschütztem Profil ist die Sicherungskarte der Nachweis. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Die Prüfung findet vor Beginn der Arbeit statt. Beauftragen Sie zusätzlich die Montage, bauen wir die gelieferten Teile ein. Bei der Übergabe weisen wir Sie ein.",
+          "text": "Ein Ersatzschloss bestellen Sie mit den gemessenen Maßen, also Dornmaß, Entfernung und Stulpmaß. Bei einer Nachbestellung von Schlüsseln zeigt der Berechtigungsnachweis, dass Sie sie bekommen dürfen. Er soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Bei Schließanlagen und Zylindern mit geschütztem Profil ist die Sicherungskarte der Nachweis. Diese Prüfung findet vor Beginn der Arbeit statt. Beauftragen Sie zusätzlich die Montage, bauen wir die gelieferten Teile ein. Bei der Übergabe weisen wir Sie ein.",
           "quelle": [
             "content/lexikon.json#dornmass",
             "content/lexikon.json#berechtigungsnachweis",
@@ -1838,7 +1838,7 @@
         },
         {
           "heading": "Schließbleche und Einstellung entscheiden über die Funktion",
-          "text": "Die Riegel und Bolzen greifen in den Rahmen, und das Schließblech nimmt ihre Kraft auf. Es sitzt im Türrahmen gegenüber dem Schloss und leitet die Kraft in Rahmen und Wand. Sitzt ein Schließblech falsch, klemmt die Tür oder fällt nicht sauber ins Schloss. Dann wird es eingestellt oder nachgearbeitet. Die Falle ist der schräge, federnde Teil im Schloss, und sie rastet beim Zuziehen von selbst ein. Mit dem Drücker ziehen Sie sie zurück. Auch Nacharbeit an Schließblech und Türfalz gehört zu unseren Leistungen. Ein stabiles, gut befestigtes Schließblech ist außerdem wichtig für den Einbruchschutz.",
+          "text": "Die Riegel und Bolzen greifen in den Rahmen, und das Schließblech nimmt ihre Kraft auf. Es sitzt im Türrahmen gegenüber dem Schloss und leitet die Kraft in Rahmen und Wand. Sitzt ein Schließblech falsch, klemmt die Tür oder fällt nicht sauber ins Schloss. Dann wird es eingestellt oder nachgearbeitet. Die Falle ist der schräge, federnde Teil im Schloss, und sie rastet beim Zuziehen von selbst ein. Mit dem Drücker ziehen Sie sie zurück. Auch Nacharbeit am Türfalz gehört zu unseren Leistungen. Ein stabiles, gut befestigtes Schließblech ist außerdem wichtig für den Einbruchschutz.",
           "quelle": [
             "content/lexikon.json#schliessblech",
             "content/lexikon.json#falle-und-riegel",
