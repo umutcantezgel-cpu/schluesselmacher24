@@ -883,9 +883,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "acb3f979, d05e608b, c17585d3, 1160c03c: Fachbegriffe je Ratgeber nach zwei Haiku-Prüfrunden ohne Wiederholung; Onpage-Median 822, 125 von 237 Seiten ab 800",
+      "notes": "",
+      "done_at": "2026-12-13 03:50 UTC",
+      "done_ts": 1797133823.8687413
     },
     {
       "id": "M6-T10",

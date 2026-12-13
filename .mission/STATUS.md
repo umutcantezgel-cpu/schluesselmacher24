@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 34/39 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
+STATUS · M2 (L1) · Aufgaben 35/39 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
 
-Stand 2026-12-13 03:30 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 03:50 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -13,7 +13,7 @@ Stand 2026-12-13 03:30 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 | M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 5/5 | 2026-12-13 01:01 UTC · A-152 und Livegang 42: Kacheln, Galerie, Sortieren, Herstellerseite; sichtbar mit echten Linien (MA-34) |
 | M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 5/5 | 2026-12-13 01:39 UTC · Hub /branchen und 9 Branchenseiten live (Livegang 43, 959b5472), Pflichten mit Fundstelle, Prüfliste PDF, vorbelegte Anfrage, Faktenprüfung bestanden |
 | M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 6/6 | 2026-12-13 02:27 UTC · Z-07/Z-08: 19 Rubriken, 26 Artikelarten auf Anfrage ohne Offer, eBay-Importbeweis, Bildaufträge Runde 8; Livegang 44 geprüft |
-| M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 8/10 | offen |
+| M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 9/10 | offen |
 | M7 | L2 | Städteseiten der Sitzung Lokal zusammenführen | 0/0 | offen |
 
 ## Als Nächstes
@@ -43,6 +43,7 @@ Stand 2026-12-13 03:30 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-13 03:50 UTC · M6-T09 · Median ab 800 Wörtern: Nachmessung und gezielte Vertiefung ohne Füllstoff · Beleg: acb3f979, d05e608b, c17585d3, 1160c03c: Fachbegriffe je Ratgeber nach zwei Haiku-Prüfrunden ohne Wiederholung; Onpage-Median 822, 125 von 237 Seiten ab 800
 - 2026-12-13 03:30 UTC · M6-T08 · Ratgeber Welle 4: acht neue Beiträge nach den gesammelten Fragen · Beleg: dc58a033: Wellen 4a/4b, 8 Beiträge, Redaktion, eigener Anteil 60–81 %; zusammen 40 Ratgeber, Test aktiv
 - 2026-12-13 03:30 UTC · M6-T07 · Ratgeber Welle 3: acht neue Beiträge nach den gesammelten Fragen · Beleg: dc58a033: Wellen 3a/3b, 8 Beiträge, Redaktion, eigener Anteil 53–79 %
 - 2026-12-13 03:30 UTC · M6-T06 · Ratgeber Welle 2: acht neue Beiträge nach den gesammelten Fragen · Beleg: 7c477acc u.a.: Wellen 2a/2b, 8 Beiträge, Redaktion zweifach, eigener Anteil 52–81 %
