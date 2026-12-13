@@ -180,3 +180,88 @@ Gesperrte Hosts und Fehler: assets.uni-augsburg.de (robots 403, trotzdem eine Da
 
 Zahl der Websuchen: 12 (Kontingent erreicht).
 Abweichungen: siehe Abschnitt „Abweichungen von den Regeln“, Punkte 1 bis 4.
+
+## Nachtrag Runde 2 (ohne Websuche)
+
+Abruf: 13.12.2026 · Websuchen in dieser Runde: 0 · Quellen: /tmp/claude-0/s/220943281273/scratchpad/quellen/augsburg/ · Sicherheit wie oben (belegt = Wortlaut im abgerufenen Text gelesen).
+
+Seitenangaben: TAB nach Fußzeile, die mit der PDF-Seite übereinstimmt (geprüft an S. 5 und S. 9). Merkblatt-Flächen-Zitate wie oben. Die neuen Feuerwehr-PDFs nennen Stand in ihrer Fußzeile oder ihrem Kopf (siehe unten).
+
+### 1. Feuerwehr Augsburg (Lücke 1)
+
+**Befund:** Die Downloadseite „Vorbeugender Brandschutz“ (augsburg.de, Berufsfeuerwehr, abgerufen 13.12.2026) listet Dokumente, aber kein eigenes Merkblatt zu Schlüsseldepot, Schlüsselschrank, Feuerwehraufzug oder Absperrungen. Gelesen wurden drei weitere Dateien. Zusätzliche Fundstellen in der TAB zu Schlüsseln (Volltext, neu geprüft):
+
+| Punkt | Aussage laut Quelle | Seite | Sicherheit |
+|---|---|---|---|
+| Berechtigung | Betreiber benennt bis zu drei verantwortliche Personen, „schlüssel- und entscheidungsberechtigt“ | TAB S. 5 | belegt |
+| Schlüsselschalter | Zugänglichkeit „auch bei Stromausfall gewährleistet“; Tür bleibt offen bis zweite Betätigung | TAB S. 7 | belegt |
+| Schlüsselprotokoll | zu deponierende Objektschlüssel werden bei Abnahme durch die Feuerwehr „in einem Schlüsselprotokoll erfasst“ (in jedem Antragsvorschlag S. 13, 16, 19, 22, 25 gleich) | TAB S. 13 | belegt |
+| Versicherung | Aufbewahrung von Schlüsseln im Schlüsseldepot ist Gefahrenerhöhung, dem Einbruchdiebstahlversicherer anzuzeigen; ohne VdS-Anerkennung und ohne Installation nach VdS 2105 kein Versicherungsschutz, wenn mit dem entwendeten Schlüssel geöffnet wird | TAB S. 13 (Fußnote 1) | belegt |
+| Antrag | Ankreuzfeld „Betrieb eines Feuerwehrschlüsseldepots“ und Rechnungsempfänger für Prüfung und Verwaltung des Schlüsseldepots | TAB S. 12 | belegt |
+| Errichterbestätigung | FSD, FSE und Feuerwehrbedienfeld als Ankreuzpunkte der Bestätigung | TAB S. 32 | belegt |
+| Bedienfeld | Halbzylinder der Feuerwehr-Schließung des Schließkreises; Höhe 1600 mm ± 200 mm | TAB S. 9 | belegt |
+| Änderungen | Änderungen mit der Kreisverwaltungsbehörde abstimmen | TAB S. 6 | belegt |
+
+Die TAB nennt weiter für elektronische Schließsysteme nur die Schadensverzichtserklärung (S. 7, Anlage 5 auf S. 31, Schwelle „mehr als 3 Schlüssel“). Transponder, Plomben und Schlüsselschrank: nicht genannt (belegt, Fehlen).
+
+**Weitere Feuerwehr-Unterlagen (neu abgerufen):**
+
+- Bestätigung der amtlichen Feuerwehrzufahrt auf gesetzeskonforme Ausführung (1 Seite, Stand März 2023, Fußzeile). Die Kosten für die Beschilderung trägt der Eigentümer. Ein Lageplanschild „Feuerwehr-Zufahrt“ kann bei unübersichtlichen Objekten verlangt werden. Schlüssel, Schranken, Poller: nicht genannt. Sicherheit: belegt.
+- Richtlinie zur Erstellung von Feuerwehreinsatzplänen (18 Seiten, Stand 2023-11, Fußzeile). Ein Einsatzplan zeigt Standort von BMZ und FSD, FBF (S. 2), Zäune mit Durchfahrtstoren (S. 2) und in der Beispielzeichnung FSD, FSE und FBF (S. 7). Anlage 3 (Objektinformation) verlangt die „Zugänglichkeit (z. B. Lage FSD, Sonder-FSD, ständig besetzte Stelle)“ und unter „Sonstiges“ Aufzüge (S. 18). Ein eigenes Feuerwehraufzug-Regelwerk steht nicht darin. Digitale Einreichung als PDF beim Amt. Sicherheit: belegt.
+- Lageplanschild (2 Seiten, Stand August 2020, Fußzeile). Darstellung lagerichtig, Standort des Betrachters als schwarzer Punkt. Schlüsselthemen: nicht enthalten. Sicherheit: belegt.
+
+**Nicht belegt:** Schlüsselschränke, Feuerwehraufzug-Schlüssel, Absperrungen und Schranken mit Feuerwehrschließung in Augsburg (Fehlen in allen gelesenen Dokumenten). Zahl der Objektschlüssel im Einzelfall.
+
+### 2. Welterbe Augsburger Wassermanagement-System (Lücke 2)
+
+**Befund:** Keine Aussage der Stadt zu Bauvorhaben an Welterbe-Bestandteilen, zur Pufferzone oder zur Abstimmung mit der Denkmalbehörde in den erreichbaren Seiten. Nicht belegt.
+
+- Die Stadt (Denkmal-Seite, Einleitungsabschnitt, Stand Zahlen 2024) nennt die Eintragung 2019. Dort heißt es allgemein: „Eine frühzeitige Abstimmung mit den Denkmalbehörden im Vorfeld ist bei allen Planungen sinnvoll.“ Sicherheit: belegt (allgemeiner Hinweis, kein Verfahren).
+- Welterbe-Seite „Die Bewerbung Augsburgs als UNESCO-Welterbe“ (wassersystem-augsburg.de/de/die-bewerbung-augsburgs-als-unesco-welterbe): Eintragung am 06.07.2019; 22 Objekte; Stadtrat beauftragte am 29.07.2015 ein Büro mit einem Managementplan (Zeitleiste). Inhalt des Managementplans nicht gelesen. Sicherheit: belegt (Wortlaut), Stand der Seite ungeklärt.
+- Welterbe-Seite „Die 22 Objekte des Augsburger Wassermanagement-Systems“: Objektbeschreibungen, keine Regeln für Bauvorhaben. Sicherheit: belegt (Fehlen).
+- Seite „Welterbe-Management und Wasserorte der Stadt“: Abruf HTTP 403. Gesperrt, nicht erneut versucht. Sie ist die wahrscheinliche Fundstelle für Pufferzone und Abstimmung und bleibt offen.
+
+### 3. Denkmalverfahren der Stadt Augsburg (Lücke 3)
+
+**Zuständigkeit:** Untere Denkmalschutzbehörde ist das Bauordnungsamt mit Unterer Denkmalschutzbehörde (augsburg.de, Behördenseite, abgerufen). Postanschrift Imhofstraße 7, 86159 Augsburg. Funktionspostfach bauordnungsamt@augsburg.de. Sicherheit: belegt.
+
+**Denkmal-Seite der Stadt** (augsburg.de/buergerservice-rathaus/wohnen-und-bauen/denkmalschutz, Stand nicht angegeben, Zahlen „Stand 2024“): 1.074 Einzelbaudenkmäler, ca. 4.500 Gebäude im Ensemble (belegt, Einleitung).
+
+- Erlaubnispflicht Art. 6 BayDSchG; die Stadt nennt Einzelbaudenkmal (außen und innen) und Ensemble, jeweils vor Ausführung zu erlauben, „sofern sie nicht sowieso baugenehmigungspflichtig sind“ (belegt).
+- Türen und Fenster: „Erneuerung und Instandsetzung von Fenstern und Türen“ ist erlaubnispflichtig, im Einzeldenkmal wie im Ensemble. Außerdem „Erneuerung von Innentüren“ (belegt, Abschnitt Einzeldenkmal und Ensemble).
+- Beschläge, Schlösser, Schließtechnik: nicht genannt (belegt, Fehlen).
+- Frist und Genehmigungsfiktion: nicht genannt (belegt, Fehlen).
+- Kosten: „Die denkmalrechtliche Erlaubnis ist für Sie kostenfrei“ (belegt, Stadtseite).
+- Unterlagen laut Stadt: Lageplan, Bauzeichnungen (Grundrisse, Schnitte, Fassaden), Detailpläne (z. B. für Fenster), Fotos, Maßnahmenbeschreibung (Bestand, beantragte Änderung), grobe Gesamtkosten, Antrag (belegt).
+- Antrag: Online-Formular „Baudenkmal Maßnahmen beantragen“ (Formularservice der Stadt) oder PDF zum Ausdrucken. Nicht abgerufen oder abgesendet. Sicherheit: belegt (Link im Wortlaut gelesen).
+- Brandschutz im Baudenkmal: Abweichungen von Brandschutzvorschriften müssen begründet und kompensiert werden; in seltenen Fällen keine Genehmigung (Abschnitt Brandschutz, belegt). Das stützt die Türregel für Rettungswege mit dem Denkmalverfahren.
+
+**Satzungen und Gestaltung:**
+
+- Gestaltungsrichtlinie für die Augsburger Innenstadt, Stand 16.02.2023 (PDF im Kopf; Seite „Zuletzt aktualisiert am 17.02.2026“). Gilt für Sondernutzungen auf öffentlichem Grund (Außenbewirtung, Warenauslagen, Werbeanlagen, Fahrradständer). Präambel: Die Innenstadt steht als Ensemble unter Denkmalschutz (S. 3). Ziffer 8, S. 19: Brand- und Denkmalschutz-Vorgaben bleiben unberührt. Keine Regel zu Türen, Fenstern oder Beschlägen. Sicherheit: belegt.
+- Stadtrecht-Verzeichnis (Themen, augsburg.de/buergerservice-rathaus/rathaus/stadtrecht/themenverzeichnis, ohne Stand): keine Denkmal-, Erhaltungs- oder Gestaltungssatzung. Gefunden wurden nur Feuerwehrsatzung (37/3700), Feuerwehraufwendungs- und Gebührensatzung, Straßensondernutzungssatzung (66/6600) und Satzung über den Schutz von Bäumen im Altstadtring. Sicherheit: belegt (Fehlen im Verzeichnis).
+- Altstadt-Handlungskonzept (2022): nicht abgerufen.
+
+### 4. Bestand mit Stichtag (Lücke 4)
+
+- **Stadt Augsburg, Gebäude und Wohnungen zum 31.12.2023** (Kurzmitteilung Statistik, ePaper vom 5. September 2024, Datenstand 03.09.2024, PDF auf augsburg.de abgerufen): 158.825 Wohnungen in 39.863 Gebäuden mit Wohnraum; davon 128.607 Wohnungen (81,0 %) in 14.689 Mehrfamilienhäusern; 20.926 in Einfamilienhäusern. Quelle: städtische Gebäudedatei. Sicherheit: belegt (Wortlaut gelesen).
+- **Studierendenwerk Augsburg** (studierendenwerk-augsburg.de, abgerufen): „insgesamt mehr als 2.000 Wohnplätze in acht Wohnanlagen“ an den Hochschulstandorten Augsburg, Kempten und Neu-Ulm (Seite „Wohnanlagen“). Stichtag: nicht angegeben. Sicherheit: belegt (Wortlaut), Stichtag nicht belegt.
+- Ebenfalls der Studierendenwerk-FAQ zum Wohnen: Kündigung vorzeitig nur zum 31.03. oder 30.09. (Mietverhältnis); Wartelisten; Wohnplätze „durchgehend bewohnt“. Stand: nicht angegeben. Sicherheit: belegt (Wortlaut), Stand nicht belegt. Einschätzung (nicht Quelle): Zwei feste Wechseltermine im Jahr erleichtern die Planung von Schlüsselübergaben.
+- **Universität Augsburg (Studierende):** nicht belegt. Die Startseite ist für ClaudeBot gesperrt (siehe Abweichungen). Keine Zahl übernommen.
+- **WBG Augsburg:** nicht belegt. Auf den erlaubten Seiten der Stadt und des Studierendenwerks fand sich kein Link. Die Adresse wurde nicht geraten.
+
+### Genutzte URLs (mit robots-Entscheidung je Host)
+
+- **www.augsburg.de:** robots.txt HTTP 200. Gesperrt nur `/typo3/` und `/typo3_src/`. Abgerufen (HTTP 200): Startseite, /buergerservice-rathaus/berufsfeuerwehr, …/berufsfeuerwehr/vorbeugender-brandschutz, PDFs unter /fileadmin/ (Bestätigung Zufahrt, Einsatzplan-Richtlinie, Lageplanschild), Denkmalschutz, Bauordnungsamt mit Unterer Denkmalschutzbehörde, Gestaltungsrichtlinie Innenstadt (Seite und PDF), Stadtrecht und Themenverzeichnis, Wohnen und Bauen, Statistik, Veröffentlichungen, Kurzmitteilung Gebäude und Wohnungen (PDF), Wohnraum. Nicht zutreffend (HTTP 404, keine Regel): …/buergerservice-rathaus/feuerwehr und …/feuerwehr/vorbeugender-brandschutz.
+- **wassersystem-augsburg.de:** robots.txt HTTP 200, nur Drupal-Systemverzeichnisse gesperrt, `/de/` nicht. Abgerufen (HTTP 200): /de, /de/die-22-objekte-des-augsburger-wassersystems (nach einem Verbindungsabbruch im zweiten Versuch), /de/das-ist-die-unesco, /de/die-bewerbung-augsburgs-als-unesco-welterbe. Abruf HTTP 403: /de/welterbe-management-und-wasserorte-der-stadt (gesperrt, nicht wiederholt).
+- **studierendenwerk-augsburg.de:** robots.txt HTTP 200, nur /wp-admin/ gesperrt. Abgerufen (HTTP 200): Startseite, /wohnanlagen/, /faq-wohnen/.
+- **www.uni-augsburg.de:** robots.txt HTTP 200, aber `User-agent: ClaudeBot` mit `Disallow: /`. Gesperrt, nicht weiter abgerufen. Siehe Abweichungen.
+- **assets.uni-augsburg.de:** robots.txt HTTP 403 (vorheriger Lauf). Gesperrt, nicht abgerufen.
+- **lra-aic-fdb.de, gesetze-bayern.de, hs-augsburg.de:** keine Abrufe in dieser Runde.
+
+### Abweichungen
+
+1. **Gesperrter Host teilweise abgerufen.** Die Startseite von www.uni-augsburg.de wurde in derselben Befehlszeile wie der robots-Abruf geladen, bevor die ClaudeBot-Sperre gelesen war. Die Datei wurde gelöscht. Nichts daraus ist übernommen. Die Universität ist seitdem nicht mehr abgerufen worden.
+2. **Host ohne vorherige robots-Prüfung.** Für den Host www.wassersystem-augsburg.de wurde robots.txt nicht gelesen. Die Seite brach mit einem Verbindungsabbruch ab; danach wurde der kanonische Host wassersystem-augsburg.de (robots gelesen) genutzt. Der Abruf auf www war ein Fehler in meiner Reihenfolge. Die Antwort kam nicht zurück und ist nicht verwendet.
+3. **Wiederholung.** Die Seite zu den 22 Objekten brach einmal ab und wurde einmal wiederholt (zwei Versuche insgesamt, erlaubt).
+4. **Keine Websuche.** Bei WBG und Studierendenwerk wurde keine Adresse durch Raten ermittelt. Die WBG-Adresse ist nicht auffindbar.

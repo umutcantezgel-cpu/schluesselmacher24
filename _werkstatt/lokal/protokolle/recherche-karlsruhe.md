@@ -151,3 +151,91 @@ robots-Entscheidungen je Host (Gruppen `*`, ClaudeBot, Claude-User, anthropic-ai
 - Frage 2 (LBO) und Frage 3 (Novelle DSchG): Aktualitätsprüfung nicht durchgeführt (Suchkontingent).
 - Suchtreffer-Adresse der Gesamtanlage (6005255) enthält einen Fremdtext („Stadt Singen“). Nicht als Karlsruher Aussage verwendet.
 - Eine Musterplan-Adresse auf dweb.karlsruhe.de wurde abgerufen; die Host-Regel lautet 401. Weitere Adressen dieses Hosts wurden nicht aufgerufen.
+
+## Nachtrag Runde 2 (ohne Websuche)
+
+Abruf: 13.12.2026 · Websuchen in dieser Runde: 0 · Quelltexte: /tmp/claude-0/s/220943281273/scratchpad/quellen/karlsruhe/r2/ (Satzungen unter `r2/satzungen/`). Der ältere Text oben ist unverändert; dieser Nachtrag korrigiert ihn an den unten genannten Stellen.
+
+### Lücke 1: TAB BMA und Anlage 1 (Feuerwehr Karlsruhe)
+
+**Befund, Fassung.** Die über die Feuerwehrseiten erreichbare aktuelle TAB BMA ist die Datei `2025-1210_TAB_BMA_BD_KA.pdf` (39 Seiten). Deckblatt: „Stand: 24.04.2025“. Fundstelle: www.karlsruhe.de, Stadt-Rathaus › Service/Bürgerinformation › Brand- und Bevölkerungsschutz › Informationen für Fachplaner (Link auf den PDF-Pfad unter `fileadmin/…/Informationen_fuer_Fachplaner/`). Der Stand 05.09.2023 aus dem Auftrag ist nicht mehr die aktuelle Fassung. In der Änderungsliste (Kapitel 17, S. 38) steht 05.09.2023 nur für „Preisanpassung PHZ FW-Schließung“. Die Änderungsliste zur Fassung 24.04.2025 nennt u. a. 6.3, 7.4, 8.2.3, 8.2.5, 8.2.9, 8.3, 8.4.3 und 15.4 (S. 38–39). Sicherheit: belegt (Volltext gelesen).
+
+**Schlüsselvorgaben nach TAB (Ziffer, Seite).**
+- Feuerwehrschlüsseldepot Klasse 3 (FSD): Objektschlüssel müssen im FSD hinterlegt sein, damit die Feuerwehr gewaltfrei alle BMA-überwachten Bereiche erreicht (8.2.1, S. 17). FSD nach Klasse 3 und VdS 2350/2105 (8.2.2, S. 17–18).
+- Einfach-Schlüsseldepot Klasse 1 (SD): Ist der direkte Zugang zum FSD durch Tore oder Schranken versperrt, kommt ein SD ohne elektronische Überwachung in den Zufahrtsbereich. Darin liegen nur untergeordnete Schlüssel für die Toranlage (8.2.1, S. 17). Das SD öffnet mit Profilhalbzylinder (PHZ) Feuerwehr-Schließung Typ 2 und trägt ein Schild „SD“ nach DIN 4066 (8.2.3, S. 18).
+- Position: SD unmittelbar an Zufahrt oder Zugang, FSD unmittelbar am Feuerwehrstützpunkt, Wege dauerhaft frei (8.2.4, S. 18). Der Standort wird im Vorgespräch festgelegt.
+- Objektschlüssel im FSD: je FSD zwei identische Schlüsselsätze mit höchstens drei Einzelschlüsseln oder Transpondern je Satz. Verbindung: VdS-anerkannte unlösbare Verbindung oder stabiler Schlüsselring. Der Betreiber stellt die vereinbarte Zahl PHZ der Objektschließung. Der Errichter baut sie vor der Aufschaltung ein. Die Schlüssel in den PHZ sind elektronisch überwacht. Bei fehlendem oder falsch stehendem Schlüssel darf sich das FSD nicht verriegeln lassen (8.2.5, S. 18).
+- E-Schlüssel und Transponder: Öffnen der Türen muss jederzeit möglich sein, die Funktion darf nicht zeitlich begrenzt sein. Es sind Langzeitbatterien zu verwenden. Der Betreiber veranlasst den Tausch vor Batterieende (8.2.6, S. 18). Bedienungsanleitung laminiert, ca. 6 × 4 cm, am Schlüssel befestigt (8.2.7, S. 19). Die Mindestschriftgröße ist im Textlayer nicht lesbar („Schriftgröße10“).
+- GHS: Die TAB nennt als Ziel eine Objektschließung mit GHS oder batterielosen Transpondern (7.6.5, S. 16). Anzahl und Vorgaben für einen GHS sind nicht geregelt.
+- Schließanlagenänderung: mindestens 3 Wochen vorher mit der Branddirektion abstimmen, Schlüsseltausch kostenpflichtig, Haftungsausschluss der Branddirektion bei gewaltsamem Öffnen (7.6.4, S. 16; 7.6.5 gleich für Transponder).
+- Umstellschloss FSD: vorgeschriebener VdS-Typ (Typ 2, ohne Schlüssel) eines genannten Herstellers, direkter Bezug ohne Bedarfsbestätigung (8.2.8, S. 19). Die Herstellerangabe ist sachlich übernommen.
+- Profilhalbzylinder FW-Schließung: Beschaffung direkt beim Lieferanten laut TAB (Firma genannt, 15.4, S. 36–37). PHZ Typ 2 und Typ 3. In Ausnahmefällen Leihe gegen Gebühr durch die Branddirektion (15.4, S. 37). Ansprechperson, Telefon und Mailadresse des Lieferanten nicht übernommen.
+- Freischaltelement FSE: in unmittelbarer Nähe des FSD, PHZ Feuerwehr-Schließung Typ 3 (8.3, S. 21). Bei Auslösung keine akustischen Alarme und keine Brandfallsteuerung. ÜE wird ausgelöst, FSD entriegelt, Blitzleuchte und Klartext am FAT, z. B. „Auslösung FSE“ (8.3, S. 21–22).
+- Öffnen des FSD Klasse 3: nur mit Auslösung der ÜE. Auslöser sind ein Brandmelder, das FSE oder die Taste „ÜE-Prüfen“ am Feuerwehrbedienfeld (8.2.10, S. 21).
+- Sabotagealarm: Für Neuanlagen ab 24.04.2025 gilt Weiterleitung an eine ständig besetzte Stelle, nicht mehr an die ILS (8.2.9, S. 20). Bei Bestandsanlagen läuft der Sabotagealarm über die ÜE mit eigener Kennung zur ILS. Das FSD entriegelt sich, die Polizei rückt aus. Die Feuerwehr zieht den Objektschlüssel bei fehlender Rücksetzung ein. Der Betreiber muss die Störung innerhalb von 24 Stunden bzw. bis zum nächsten Werktag beauftragen (8.2.9, S. 21).
+- Schrank: Feuerwehrlaufkarten-Schrank mit Objektschließung (13.2, S. 34). Ein Schlüsselschrank-Merkblatt ist in der TAB nicht enthalten.
+- Tore, Schranken, Poller: Die TAB nennt Tür-, Tor- und Schrankenöffnung nur über Brandfallsteuerung (14.1, S. 35). Codeeingaben zum Abschalten von Sicherungssystemen sind unzulässig (15.5, S. 37). Eine Poller-Vorgabe enthält die TAB nicht.
+
+**Anlage 1 „Voraussetzungen zur Abnahme-Funktionsprüfung“.** Datei `Anlage_1_Voraussetzung_zur_Abnahme-Funktionspruefung.pdf`, 2 Seiten. Im Formular steht „27. Juli 2022“, nicht 28.03.2023. Das Datum 28.03.2023 steht in der TAB-Änderungsliste nur als „Unterlagen erstellt“ (S. 38). Kontakt: Funktionspostfach bma@bd.karlsruhe.de. Inhalt Abschnitt 1 (Seite 1): vereinbarte Zahl Schlüsselsätze vorhanden und beschriftet; je Schlüsselsatz ein PHZ der Objektschließung für das FSD; Feuerwehr hat mit den Objektschlüsseln Zutritt zu allen überwachten Bereichen; Bockleitern und Bodenplattenheber vorhanden; Kurzbedienungsanleitung an der BMZ. Abschnitt 3: PHZ vorab einbauen, Überwachungsfunktion vollständig testen. Sicherheit: belegt (Volltext gelesen).
+
+**Anlage 2 „Protokoll Abnahme-Funktionsprüfung“** (gleiche Formstand 27.07.2022, 4 Seiten): Punkt 37 Schlüsselstellung gekennzeichnet; Punkt 38 Werden die Objektschlüssel im FSD überwacht, bzw. bleibt das FSD bei entnommenen Schlüsseln entriegelt; Punkt 39 Rückstellen am Feuerwehrbedienfeld; Punkt 40 Auslösung durch Melder; Punkte 42–45 Sabotage. Sicherheit: belegt (Volltext gelesen).
+
+### Lücke 2: weitere Merkblätter der Branddirektion
+
+- **Ausführungsbestimmungen Feuerwehrpläne BMA** (FWPL, Stand 24.04.2025, 32 Seiten, belegt): 8.1.10 Feuerwehrperipherie, Symbole für FIZ, Blitzleuchten, FSD, SD und FSE. 8.2.6 Tore und Schranken in räumlicher Entfernung zum Objekt sind im Detailplan darzustellen. 8.2.12 Zugänge mit Objektschließung leuchtgrünes Dreieck, andere Zugänge schwarzes Dreieck; Anfahrt mit leuchtgrünen Pfeilen. Seitenzahlen nicht ermittelt, Ziffern sind angegeben.
+- **Ausführungsbestimmungen Feuerwehrlaufkarten BMA** (FWLK, Stand 24.04.2025, 25 Seiten, belegt): Die Vorderseite der Laufkarte zeigt Blitzleuchte, FSD und FSE (Abschnitt „Darstellung“). Ziffer nicht ermittelt.
+- **Checkliste zur Prüfung von Feuerwehrplänen** (4 Seiten, belegt): Prüfnummer 3.34 (8.2.12) leuchtgrüne Dreiecke für Zugänge mit Objektschließung. Prüfnummer 3.38 (8.1.10) Standort des Einfach-SD. Feuerwehrschließungen an Bedienstellen (Schlüsselschalter für Tore, Rollgitter) und Doppelschließungen in Türen und Toren mit Symbol.
+- **Muster-Feuerwehrplan gesamt** (www.karlsruhe.de, Ersterstellung 25.02.2025, Stand 02/2025, 14 Seiten, Mustertext belegt): „Feuerwehrschlüsseldepot am Objektzugang Haus A mit vier Objektschlüsselsätzen. Zusätzliches Einfach-SD mit Zaunschlüssel im Innenhof.“ Zufahrten „über absenkbare Poller gesichert. Diese sind mit der Feuerwehrschließung ausgestattet.“ Es handelt sich um ein Musterobjekt, nicht um ein Karlsruher Einzelobjekt. Der frühere Treffer auf dweb.karlsruhe.de (401) entfällt damit; derselbe Musterpfad liegt auf www.karlsruhe.de.
+- **Checkliste Feuerwehrlaufkarten** und **Digitale Objektfunkanlagen (Stand 14.04.2026)** sind als Links auf der Fachplaner-Seite erkennbar, nicht abgerufen (außerhalb des Auftrags).
+
+Lücke 2 ergibt für Zufahrt, Schranke und Poller: Mustertext belegt; keine verbindliche Karlsruher Vorgabe für Poller oder Schrankenschlüssel gefunden.
+
+### Lücke 3: Gestaltungssatzung Altstadt Durlach (Satzungstext, § 9, Inkrafttreten)
+
+**Nicht auffindbar auf erlaubten Seiten.** Geprüft: Stadtrecht-Liste (www.karlsruhe.de/stadt-rathaus/verwaltung-stadtpolitik/stadtrecht, Gruppe 6, Bau- und Wohnungswesen) enthält keinen Eintrag „Gestaltungssatzung Altstadt Durlach“. Die Nummern 6-1-4 und 6-4-3 fehlen in der Liste. Ebenfalls geprüft ohne Treffer: Stadtplanung (/mobilitaet-stadtbild/stadtplanung), Gestaltungsbeirat, Denkmalschutz, Bauordnung und Stadtamt Durlach (keine Satzungslinks).
+
+Nur Verfahrensspuren, belegt:
+- Begründung (RIS 00611457, „Fassung vom 31. Januar 2019“, 24 S.): Gestaltungssatzung nach § 74 LBO. § 9 „Türen, Tore, Fenster, Läden, Schaufenster“ wird auf S. 16–18 begründet. Das Inkrafttreten nach § 16 wird nur angekündigt. Wortlaut des § 9 nicht belegt (nur Begründung).
+- Stadtplanungsamt-Vorlage (RIS 00604003, Datum 18.06.2018): Zusammenfassung der Anregungen zur zweiten Offenlage (1.3.–3.4.2017). Verfahrensbezeichnung dort „Bebauungsplan ‚Gestaltungssatzung Altstadt Durlach‘“. Satzungsbeschluss und Datum des Inkrafttretens nicht belegt.
+
+Sicherheit für den Satzungstext, § 9 und Inkrafttreten: nicht belegt.
+
+### Lücke 4: weitere Gesamtanlagen-, Erhaltungs- und Gestaltungssatzungen (Volltext)
+
+Gelesen wurden 12 Satzungs-PDFs aus der Stadtrecht-Liste (Gruppe 6, Dateien 6-4-1, 6-4-2, 6-3-1 bis 6-3-10). Die Suche nach Tür-, Tor- und Fenster-Begriffen war auf Wortgrenzen beschränkt; die Begründungen und Lagepläne wurden nicht vollständig gelesen.
+
+- **Gesamtanlage „Altstadt Durlach“** (6-4-1, Satzung vom 21.07.1998, Amtsblatt 07.08.1998, Stand im Druck 08.08.1998, belegt): § 3 Nr. 3 schützt Fensterformate, Fensterläden, Tür- und Torflügel. § 4 Abs. 1 Buchst. d: Genehmigungspflicht bei „Veränderung der Dachdeckung, Gesimse, Türen, Türgewände, Fenster, Fenstergewände, Fensterläden …“. § 4 Abs. 2: Genehmigung zu erteilen, wenn die Veränderung das Bild nur unerheblich oder nur vorübergehend beeinträchtigt. § 5: Bußgeld bis 100.000 DM. § 6: Inkrafttreten am Tag nach der Bekanntmachung. Die Satzung ist die Grundlage, auf die sich die Begründung der Gestaltungssatzung beruft.
+- **Gesamtanlage „Gutenbergplatz“** (6-4-2, Satzung vom 22.06.1999, Amtsblatt 02.07.1999, Stand 03.07.1999, belegt): § 4 Abs. 1 Buchst. d: Genehmigungspflicht bei Veränderung von „Haustüren, Türgewände, Fenster, Fensterwände[sic], Fensterläden“. § 6: Inkrafttreten am Tage nach der Bekanntmachung.
+- **Erhaltungssatzungen nach § 172 BauGB** (belegt, Volltext gelesen): Gegenstand ist der Rückbau, die Änderung, die Nutzungsänderung und die Errichtung baulicher Anlagen (§ 2). Keine Regel zu Türen oder Fenstern in den Volltexten. Inkrafttreten jeweils am Tag nach der öffentlichen Bekanntmachung.
+  - 6-3-1 Kentuckyallee-Louisianaring: 10.09.1996 (AB 11.10.1996) und 13.05.1997 (AB 01.08.1997)
+  - 6-3-2 Rheinbergstraße 10–12: 15.07.1997 (AB 18.07.1997)
+  - 6-3-3 Ortskern Daxlanden: 23.06.1998 (AB 17.07.1998), zuletzt geändert 18.09.2018 (AB 05.10.2018). Die Textdatei enthält viele Grafikreste; der Satzungsteil ist lesbar.
+  - 6-3-4 Breite Straße 19–27: 17.12.1996 (AB 03.01.1997)
+  - 6-3-5 Ortskern Grötzingen: 19.09.2000 (AB 13.10.2000)
+  - 6-3-6 Baumgartensiedlung: 19.09.2000 (AB 13.10.2000)
+  - 6-3-7 Ehem. Amerikanersiedlung: 22.05.2001 (AB 03.08.2001)
+  - 6-3-8 Ortskern Beiertheim: 21.11.2006 (AB 26.01.2007)
+  - 6-3-9 Baublock Schnetzler-Klose-Gutsch-Schwarzwaldstraße: 15.07.2008 (AB 08.08.2008)
+  - 6-3-10 Ortskern Bulach: 21.09.2010 (AB 17.12.2010)
+- **Gestaltungssatzungen** außer Durlach: in der Stadtrecht-Liste nicht gefunden (Stichwortsuche „Gestalt“ ohne Treffer außer „Gestaltung Hausnummern“, 6-1-3, nicht gelesen).
+
+## Genutzte URLs (mit robots-Entscheidung)
+
+robots-Entscheidung: www.karlsruhe.de/robots.txt liefert HTTP 404 (TYPO3-Fehlerseite). Nach L-033 keine Regel, Abrufe erlaubt. Ein Crawl-delay existiert nicht. Abstand zwischen den Abrufen: 2 s.
+
+Seiten (HTTP 200): /stadt-rathaus; /stadt-rathaus/service-buergerinformation/brand-bevoelkerungsschutz; …/brand-bevoelkerungsschutz/informationen-fuer-fachplaner; …/brand-bevoelkerungsschutz/verhueten-vorbeugen; /mobilitaet-stadtbild/denkmalschutz; /mobilitaet-stadtbild/stadtplanung; /mobilitaet-stadtbild/stadtplanung/gestaltungsbeirat; /mobilitaet-stadtbild/bauen-und-immobilien/bauordnung; /stadt-rathaus/stadtteile-ortsverwaltungen/stadtamt-durlach; /stadt-rathaus/verwaltung-stadtpolitik/stadtrecht.
+
+PDFs (HTTP 200) unter `www.karlsruhe.de/fileadmin/user_upload/01_Stadt_Rathaus/015_…/Brand-_und_Bevoelkerungsschutz/`: 2025-1210_TAB_BMA_BD_KA.pdf; Anlage_1_Voraussetzung_zur_Abnahme-Funktionspruefung.pdf; Anlage_2_Protokoll_BMA_Abnahme-Funktionspruefung.pdf; FWLK_Ausfuehrungsbestimmungen_BMA_2025-0424.pdf; FWPL_Ausfuehrungsbestimmungen_BMA_2025-0424_.pdf; Checkliste_zur_Pruefung_von_Feuerwehrplaenen.pdf; 000_Muster_Feuerwehrplan_gesamt.pdf.
+
+PDFs (HTTP 200) unter `…/013_Verwaltung_und_Stadtpolitik/Stadtrecht/6_Bau-_und_Wohnungswesen/`: 6-4-1, 6-4-2, 6-3-1 bis 6-3-10.
+
+Nicht abgerufen: dweb.karlsruhe.de (robots 401, gesperrt; Vorgang aus Runde 1 unverändert), web1 /db/kulturdenkmale (robots-Sperre), Digitale-Objektfunk-PDF, Gestaltungsbeirat-PDFs, Checkliste Laufkarten, Gemeindefeuerwehr-PDF, Stadtplan-Geoportal.
+
+## Abweichungen von den Regeln (Nachtrag Runde 2)
+
+- Keine Websuche, kein git, keine Dateien im Repository geändert außer dieser Protokolldatei, keine Sitzungen oder Agenten.
+- Lücke 1: Die vom Auftrag genannte TAB-Fassung (05.09.2023) ist nicht die aktuelle. Gelesen wurde die aktuelle Fassung 24.04.2025 (Datei 2025-1210). Anlage 1 trägt im Formular das Datum 27.07.2022, nicht 28.03.2023.
+- Korrektur zum älteren Text: „Kapitelnummern widersprechen sich (8.2.4 bzw. 8.2.6)“ ist aufgelöst: E-Schlüssel und Transponder stehen unter 8.2.6. Anlage 2 zählt die Überwachungsfrage als Punkt 38, nicht 39; Rückstellen ist Punkt 39.
+- Namen von Ansprechpersonen beim Lieferanten (PHZ, Umstellschloss), Telefonnummern, Mailadressen von Personen und die Personen im Musterplan wurden nicht übernommen. Firmennamen sind nur als Fundstelle für Herstellerangaben genannt.
+- Lücke 3 (Satzungstext und § 9): nicht gefunden. Zwar wurden die Seiten der Stadt zu Satzungen, Stadtplanung und Denkmalschutz geprüft, aber kein Link auf den Satzungstext. Eine Rückfrage beim Stadtplanungsamt wäre nötig.
+- Zusätzlich abgerufen: Die Gesamtanlagen-Satzungen Altstadt Durlach und Gutenbergplatz sowie die zehn Erhaltungssatzungen liegen im Volltext vor. Sie sind nicht die Gestaltungssatzung und ersetzen deren § 9 nicht.
