@@ -1,6 +1,6 @@
 {
   "skript": "onpage",
-  "zeit": "2026-12-13T02:50:39.770Z",
+  "zeit": "2026-12-13T03:32:05.698Z",
   "argumente": {
     "nur": null,
     "grenze": 95,
@@ -158,21 +158,21 @@
     }
   ],
   "zusammenfassung": {
-    "seiten": 205,
+    "seiten": 237,
     "median": 100,
     "unterGrenze": 0,
     "rot": 0,
-    "gelb": 23,
+    "gelb": 55,
     "haeufig": [
       {
         "id": "titel_laenge",
         "stufe": "gelb",
-        "seiten": 18
+        "seiten": 48
       },
       {
         "id": "beschreibung_laenge",
         "stufe": "gelb",
-        "seiten": 3
+        "seiten": 5
       },
       {
         "id": "titel_eindeutig",
@@ -359,7 +359,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1168,
-      "html_bytes": 554512,
+      "html_bytes": 554297,
       "interne_ziele": 67,
       "eingehend": true,
       "ergebnisse": [
@@ -508,7 +508,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "554512 Byte, keine belegte Schwelle"
+          "detail": "554297 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -520,8 +520,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 904,
-      "html_bytes": 425776,
-      "interne_ziele": 51,
+      "html_bytes": 427457,
+      "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -606,14 +606,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "51 Ziele geprüft"
+          "detail": "52 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "66 Verweise"
+          "detail": "67 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -669,7 +669,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "425776 Byte, keine belegte Schwelle"
+          "detail": "427457 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -681,8 +681,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 822,
-      "html_bytes": 416128,
-      "interne_ziele": 48,
+      "html_bytes": 417797,
+      "interne_ziele": 49,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -767,14 +767,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "48 Ziele geprüft"
+          "detail": "49 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "63 Verweise"
+          "detail": "64 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -830,7 +830,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "416128 Byte, keine belegte Schwelle"
+          "detail": "417797 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -842,7 +842,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 822,
-      "html_bytes": 418253,
+      "html_bytes": 418296,
       "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
@@ -991,7 +991,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "418253 Byte, keine belegte Schwelle"
+          "detail": "418296 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -1003,8 +1003,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 750,
-      "html_bytes": 406316,
-      "interne_ziele": 48,
+      "html_bytes": 407983,
+      "interne_ziele": 49,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -1089,14 +1089,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "48 Ziele geprüft"
+          "detail": "49 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "61 Verweise"
+          "detail": "62 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -1152,7 +1152,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "406316 Byte, keine belegte Schwelle"
+          "detail": "407983 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -1164,8 +1164,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 820,
-      "html_bytes": 411384,
-      "interne_ziele": 47,
+      "html_bytes": 413024,
+      "interne_ziele": 48,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -1250,14 +1250,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "47 Ziele geprüft"
+          "detail": "48 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "61 Verweise"
+          "detail": "62 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -1313,7 +1313,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "411384 Byte, keine belegte Schwelle"
+          "detail": "413024 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -1325,7 +1325,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 763,
-      "html_bytes": 410153,
+      "html_bytes": 410024,
       "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
@@ -1474,7 +1474,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "410153 Byte, keine belegte Schwelle"
+          "detail": "410024 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -1486,8 +1486,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 863,
-      "html_bytes": 413077,
-      "interne_ziele": 46,
+      "html_bytes": 414758,
+      "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -1572,14 +1572,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "46 Ziele geprüft"
+          "detail": "47 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "61 Verweise"
+          "detail": "62 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -1635,7 +1635,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "413077 Byte, keine belegte Schwelle"
+          "detail": "414758 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -1647,8 +1647,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 740,
-      "html_bytes": 405700,
-      "interne_ziele": 47,
+      "html_bytes": 407211,
+      "interne_ziele": 48,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -1733,14 +1733,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "47 Ziele geprüft"
+          "detail": "48 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "60 Verweise"
+          "detail": "61 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -1796,7 +1796,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "405700 Byte, keine belegte Schwelle"
+          "detail": "407211 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -2613,7 +2613,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 393,
-      "html_bytes": 364066,
+      "html_bytes": 364109,
       "interne_ziele": 44,
       "eingehend": true,
       "ergebnisse": [
@@ -2762,7 +2762,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "364066 Byte, keine belegte Schwelle"
+          "detail": "364109 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -2935,8 +2935,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 341,
-      "html_bytes": 368526,
-      "interne_ziele": 49,
+      "html_bytes": 371219,
+      "interne_ziele": 50,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -3021,14 +3021,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "49 Ziele geprüft"
+          "detail": "50 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "59 Verweise"
+          "detail": "60 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -3084,7 +3084,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "368526 Byte, keine belegte Schwelle"
+          "detail": "371219 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -3257,8 +3257,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 313,
-      "html_bytes": 362588,
-      "interne_ziele": 44,
+      "html_bytes": 365281,
+      "interne_ziele": 45,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -3343,14 +3343,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "44 Ziele geprüft"
+          "detail": "45 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "54 Verweise"
+          "detail": "55 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -3406,7 +3406,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "362588 Byte, keine belegte Schwelle"
+          "detail": "365281 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -3901,7 +3901,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 264,
-      "html_bytes": 360429,
+      "html_bytes": 360558,
       "interne_ziele": 46,
       "eingehend": true,
       "ergebnisse": [
@@ -4050,7 +4050,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "360429 Byte, keine belegte Schwelle"
+          "detail": "360558 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -5361,9 +5361,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 1729,
-      "html_bytes": 714922,
-      "interne_ziele": 54,
+      "woerter": 1740,
+      "html_bytes": 719078,
+      "interne_ziele": 56,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -5448,14 +5448,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "54 Ziele geprüft"
+          "detail": "56 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "81 Verweise"
+          "detail": "83 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -5483,7 +5483,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "1729 Wörter, keine belegte Schwelle"
+          "detail": "1740 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -5511,7 +5511,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "714922 Byte, keine belegte Schwelle"
+          "detail": "719078 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -5850,8 +5850,8 @@
           "detail": "Titel kommt auch auf anderen Seiten vor"
         }
       ],
-      "woerter": 3299,
-      "html_bytes": 723660,
+      "woerter": 3308,
+      "html_bytes": 723833,
       "interne_ziele": 73,
       "eingehend": true,
       "ergebnisse": [
@@ -5972,7 +5972,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "3299 Wörter, keine belegte Schwelle"
+          "detail": "3308 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -6000,7 +6000,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "723660 Byte, keine belegte Schwelle"
+          "detail": "723833 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -6817,8 +6817,8 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1291,
-      "html_bytes": 548540,
-      "interne_ziele": 66,
+      "html_bytes": 550142,
+      "interne_ziele": 67,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -6903,14 +6903,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "66 Ziele geprüft"
+          "detail": "67 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "95 Verweise"
+          "detail": "96 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -6966,7 +6966,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "548540 Byte, keine belegte Schwelle"
+          "detail": "550142 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -8105,7 +8105,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 364,
-      "html_bytes": 370984,
+      "html_bytes": 371113,
       "interne_ziele": 45,
       "eingehend": true,
       "ergebnisse": [
@@ -8254,7 +8254,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "370984 Byte, keine belegte Schwelle"
+          "detail": "371113 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -8266,7 +8266,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 338,
-      "html_bytes": 400115,
+      "html_bytes": 400201,
       "interne_ziele": 44,
       "eingehend": true,
       "ergebnisse": [
@@ -8415,7 +8415,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "400115 Byte, keine belegte Schwelle"
+          "detail": "400201 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -8427,7 +8427,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 255,
-      "html_bytes": 375862,
+      "html_bytes": 375948,
       "interne_ziele": 44,
       "eingehend": true,
       "ergebnisse": [
@@ -8576,7 +8576,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "375862 Byte, keine belegte Schwelle"
+          "detail": "375948 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -8588,7 +8588,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 171,
-      "html_bytes": 370037,
+      "html_bytes": 370123,
       "interne_ziele": 46,
       "eingehend": true,
       "ergebnisse": [
@@ -8737,7 +8737,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "370037 Byte, keine belegte Schwelle"
+          "detail": "370123 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -8748,9 +8748,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 272,
-      "html_bytes": 380813,
-      "interne_ziele": 51,
+      "woerter": 1578,
+      "html_bytes": 614336,
+      "interne_ziele": 83,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -8828,21 +8828,21 @@
           "titel": "Bilder mit Alt-Attribut",
           "gewicht": 1,
           "status": "ok",
-          "detail": "8 Bilder mit alt"
+          "detail": "40 Bilder mit alt"
         },
         {
           "id": "interne_links",
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "51 Ziele geprüft"
+          "detail": "83 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "58 Verweise"
+          "detail": "90 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -8870,7 +8870,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "272 Wörter, keine belegte Schwelle"
+          "detail": "1578 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -8898,7 +8898,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "380813 Byte, keine belegte Schwelle"
+          "detail": "614336 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -10573,9 +10573,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 820,
-      "html_bytes": 466951,
-      "interne_ziele": 64,
+      "woerter": 2091,
+      "html_bytes": 509295,
+      "interne_ziele": 96,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -10660,14 +10660,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "64 Ziele geprüft"
+          "detail": "96 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "219 Verweise"
+          "detail": "251 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -10695,7 +10695,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "820 Wörter, keine belegte Schwelle"
+          "detail": "2091 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -10723,7 +10723,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "466951 Byte, keine belegte Schwelle"
+          "detail": "509295 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -13150,7 +13150,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 413,
-      "html_bytes": 369728,
+      "html_bytes": 369814,
       "interne_ziele": 44,
       "eingehend": true,
       "ergebnisse": [
@@ -13299,7 +13299,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "369728 Byte, keine belegte Schwelle"
+          "detail": "369814 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -19268,7 +19268,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 972,
-      "html_bytes": 443959,
+      "html_bytes": 443873,
       "interne_ziele": 53,
       "eingehend": true,
       "ergebnisse": [
@@ -19417,7 +19417,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "443959 Byte, keine belegte Schwelle"
+          "detail": "443873 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -19590,7 +19590,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 969,
-      "html_bytes": 444050,
+      "html_bytes": 443964,
       "interne_ziele": 53,
       "eingehend": true,
       "ergebnisse": [
@@ -19739,7 +19739,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "444050 Byte, keine belegte Schwelle"
+          "detail": "443964 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -19751,7 +19751,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1029,
-      "html_bytes": 449524,
+      "html_bytes": 449438,
       "interne_ziele": 54,
       "eingehend": true,
       "ergebnisse": [
@@ -19900,7 +19900,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "449524 Byte, keine belegte Schwelle"
+          "detail": "449438 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -19912,7 +19912,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 981,
-      "html_bytes": 434373,
+      "html_bytes": 434287,
       "interne_ziele": 53,
       "eingehend": true,
       "ergebnisse": [
@@ -20061,7 +20061,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "434373 Byte, keine belegte Schwelle"
+          "detail": "434287 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -20073,7 +20073,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 983,
-      "html_bytes": 434528,
+      "html_bytes": 434442,
       "interne_ziele": 53,
       "eingehend": true,
       "ergebnisse": [
@@ -20222,7 +20222,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "434528 Byte, keine belegte Schwelle"
+          "detail": "434442 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -20395,7 +20395,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 968,
-      "html_bytes": 442085,
+      "html_bytes": 441999,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -20544,7 +20544,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "442085 Byte, keine belegte Schwelle"
+          "detail": "441999 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -20556,7 +20556,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1022,
-      "html_bytes": 447222,
+      "html_bytes": 447136,
       "interne_ziele": 53,
       "eingehend": true,
       "ergebnisse": [
@@ -20705,7 +20705,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "447222 Byte, keine belegte Schwelle"
+          "detail": "447136 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -20717,7 +20717,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 972,
-      "html_bytes": 431220,
+      "html_bytes": 431091,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -20866,7 +20866,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "431220 Byte, keine belegte Schwelle"
+          "detail": "431091 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -21522,7 +21522,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 926,
-      "html_bytes": 433091,
+      "html_bytes": 433220,
       "interne_ziele": 53,
       "eingehend": true,
       "ergebnisse": [
@@ -21671,7 +21671,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "433091 Byte, keine belegte Schwelle"
+          "detail": "433220 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -21844,7 +21844,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1029,
-      "html_bytes": 453309,
+      "html_bytes": 453395,
       "interne_ziele": 53,
       "eingehend": true,
       "ergebnisse": [
@@ -21993,7 +21993,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "453309 Byte, keine belegte Schwelle"
+          "detail": "453395 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -22005,7 +22005,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1013,
-      "html_bytes": 439045,
+      "html_bytes": 439217,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -22154,7 +22154,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "439045 Byte, keine belegte Schwelle"
+          "detail": "439217 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -22166,7 +22166,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 1020,
-      "html_bytes": 440005,
+      "html_bytes": 440134,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -22315,7 +22315,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "440005 Byte, keine belegte Schwelle"
+          "detail": "440134 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -22488,7 +22488,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 958,
-      "html_bytes": 440585,
+      "html_bytes": 440671,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -22637,7 +22637,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "440585 Byte, keine belegte Schwelle"
+          "detail": "440671 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -22649,7 +22649,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 958,
-      "html_bytes": 440727,
+      "html_bytes": 440813,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -22798,7 +22798,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "440727 Byte, keine belegte Schwelle"
+          "detail": "440813 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -22810,7 +22810,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 974,
-      "html_bytes": 442174,
+      "html_bytes": 442217,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -22959,7 +22959,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "442174 Byte, keine belegte Schwelle"
+          "detail": "442217 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -23132,7 +23132,7 @@
       "gelb": 0,
       "befunde": [],
       "woerter": 967,
-      "html_bytes": 436422,
+      "html_bytes": 436508,
       "interne_ziele": 52,
       "eingehend": true,
       "ergebnisse": [
@@ -23281,7 +23281,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "436422 Byte, keine belegte Schwelle"
+          "detail": "436508 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -30601,9 +30601,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 466,
-      "html_bytes": 370040,
-      "interne_ziele": 45,
+      "woerter": 477,
+      "html_bytes": 373696,
+      "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -30688,14 +30688,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "45 Ziele geprüft"
+          "detail": "47 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "52 Verweise"
+          "detail": "54 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -30723,7 +30723,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "466 Wörter, keine belegte Schwelle"
+          "detail": "477 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -30751,7 +30751,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "370040 Byte, keine belegte Schwelle"
+          "detail": "373696 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -30762,9 +30762,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 392,
-      "html_bytes": 368301,
-      "interne_ziele": 45,
+      "woerter": 403,
+      "html_bytes": 371957,
+      "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -30849,14 +30849,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "45 Ziele geprüft"
+          "detail": "47 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "52 Verweise"
+          "detail": "54 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -30884,7 +30884,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "392 Wörter, keine belegte Schwelle"
+          "detail": "403 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -30912,7 +30912,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "368301 Byte, keine belegte Schwelle"
+          "detail": "371957 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -30923,9 +30923,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 636,
-      "html_bytes": 394363,
-      "interne_ziele": 46,
+      "woerter": 643,
+      "html_bytes": 396253,
+      "interne_ziele": 47,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -31010,14 +31010,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "46 Ziele geprüft"
+          "detail": "47 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "60 Verweise"
+          "detail": "61 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -31045,7 +31045,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "636 Wörter, keine belegte Schwelle"
+          "detail": "643 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -31073,7 +31073,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "394363 Byte, keine belegte Schwelle"
+          "detail": "396253 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -31084,9 +31084,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 557,
-      "html_bytes": 396697,
-      "interne_ziele": 47,
+      "woerter": 575,
+      "html_bytes": 402190,
+      "interne_ziele": 50,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -31171,14 +31171,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "47 Ziele geprüft"
+          "detail": "50 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "59 Verweise"
+          "detail": "62 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -31206,7 +31206,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "557 Wörter, keine belegte Schwelle"
+          "detail": "575 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -31234,7 +31234,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "396697 Byte, keine belegte Schwelle"
+          "detail": "402190 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -31245,9 +31245,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 377,
-      "html_bytes": 369220,
-      "interne_ziele": 43,
+      "woerter": 389,
+      "html_bytes": 372854,
+      "interne_ziele": 45,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -31332,14 +31332,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "43 Ziele geprüft"
+          "detail": "45 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "51 Verweise"
+          "detail": "53 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -31367,7 +31367,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "377 Wörter, keine belegte Schwelle"
+          "detail": "389 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -31395,7 +31395,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "369220 Byte, keine belegte Schwelle"
+          "detail": "372854 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -31406,9 +31406,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 495,
-      "html_bytes": 379651,
-      "interne_ziele": 45,
+      "woerter": 501,
+      "html_bytes": 381473,
+      "interne_ziele": 46,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -31493,14 +31493,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "45 Ziele geprüft"
+          "detail": "46 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "54 Verweise"
+          "detail": "55 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -31528,7 +31528,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "495 Wörter, keine belegte Schwelle"
+          "detail": "501 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -31556,7 +31556,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "379651 Byte, keine belegte Schwelle"
+          "detail": "381473 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -31567,9 +31567,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 490,
-      "html_bytes": 390338,
-      "interne_ziele": 46,
+      "woerter": 504,
+      "html_bytes": 395755,
+      "interne_ziele": 49,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -31654,14 +31654,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "46 Ziele geprüft"
+          "detail": "49 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "60 Verweise"
+          "detail": "63 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -31689,7 +31689,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "490 Wörter, keine belegte Schwelle"
+          "detail": "504 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -31717,7 +31717,7 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "390338 Byte, keine belegte Schwelle"
+          "detail": "395755 Byte, keine belegte Schwelle"
         }
       ]
     },
@@ -31728,9 +31728,9 @@
       "rot": 0,
       "gelb": 0,
       "befunde": [],
-      "woerter": 547,
-      "html_bytes": 387546,
-      "interne_ziele": 46,
+      "woerter": 563,
+      "html_bytes": 393030,
+      "interne_ziele": 49,
       "eingehend": true,
       "ergebnisse": [
         {
@@ -31815,14 +31815,14 @@
           "titel": "Interne Verweise ohne Fehlerziel",
           "gewicht": 2,
           "status": "ok",
-          "detail": "46 Ziele geprüft"
+          "detail": "49 Ziele geprüft"
         },
         {
           "id": "ankertext",
           "titel": "Sprechende Ankertexte",
           "gewicht": 1,
           "status": "ok",
-          "detail": "57 Verweise"
+          "detail": "60 Verweise"
         },
         {
           "id": "titel_eindeutig",
@@ -31850,7 +31850,7 @@
           "titel": "Textmenge im Hauptinhalt",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "547 Wörter, keine belegte Schwelle"
+          "detail": "563 Wörter, keine belegte Schwelle"
         },
         {
           "id": "strukturdaten",
@@ -31878,7 +31878,5350 @@
           "titel": "Größe des HTML-Dokuments",
           "gewicht": 0,
           "status": "nicht_bewertet",
-          "detail": "387546 Byte, keine belegte Schwelle"
+          "detail": "393030 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/schliessanlage-planen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "595 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 980,
+      "html_bytes": 395620,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "595 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "128 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "60 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "980 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "395620 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/schliessanlage-mehrfamilienhaus",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "627 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 918,
+      "html_bytes": 393386,
+      "interne_ziele": 49,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "627 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "130 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "49 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "918 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "393386 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/schluessel-einer-schliessanlage-nachbestellen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "624 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 915,
+      "html_bytes": 395560,
+      "interne_ziele": 51,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "624 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "142 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "51 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "62 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "915 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "395560 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/schliessanlagenschluessel-verloren",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "610 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 857,
+      "html_bytes": 390884,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "610 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "153 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "857 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "390884 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/zylinder-sicherheitsmerkmale",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "652 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 910,
+      "html_bytes": 397289,
+      "interne_ziele": 51,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "652 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "135 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "51 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "64 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "910 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "397289 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/gleichschliessend-haus-und-garage",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "678 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 881,
+      "html_bytes": 387663,
+      "interne_ziele": 47,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "678 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "128 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "47 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "59 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "881 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "387663 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/knaufzylinder-oder-doppelzylinder",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "678 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 970,
+      "html_bytes": 395913,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "678 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "149 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "970 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "395913 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/profilzylinder-wechseln",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "607 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 916,
+      "html_bytes": 390251,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "607 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "148 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "916 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "390251 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/fluchttuer-richtig-ausstatten",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "beschreibung_laenge",
+          "status": "gelb",
+          "detail": "95 Zeichen, Schwelle 120 bis 160"
+        }
+      ],
+      "woerter": 971,
+      "html_bytes": 396282,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "479 px, 48 Zeichen"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "95 Zeichen, Schwelle 120 bis 160"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "64 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "971 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "396282 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/panikfunktionen-erklaert",
+      "status": 200,
+      "wert": 100,
+      "rot": 0,
+      "gelb": 0,
+      "befunde": [],
+      "woerter": 1009,
+      "html_bytes": 394491,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "422 px, 40 Zeichen"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "121 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "64 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "1009 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "394491 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/brandschutztuer-offen-halten",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "723 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 939,
+      "html_bytes": 398357,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "723 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "139 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "64 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "939 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "398357 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/tuerschliesser-auswaehlen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "644 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 955,
+      "html_bytes": 395932,
+      "interne_ziele": 49,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "644 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "123 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "49 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "63 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "955 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "395932 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/wohnungstuer-nachruesten",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "612 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 923,
+      "html_bytes": 389727,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "612 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "151 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "923 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "389727 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/schutzbeschlag-auswaehlen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "658 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 964,
+      "html_bytes": 397168,
+      "interne_ziele": 51,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "658 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "153 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "51 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "65 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "964 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "397168 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/einsteckschloss-tauschen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "650 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 970,
+      "html_bytes": 397142,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "650 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "142 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "64 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "970 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "397142 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/mehrfachverriegelung-erklaert",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "688 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 877,
+      "html_bytes": 393428,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "688 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "158 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "62 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "877 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "393428 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/elektronischen-zylinder-nachruesten",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "680 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 887,
+      "html_bytes": 390959,
+      "interne_ziele": 49,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "680 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "130 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "49 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "887 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "390959 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/transponder-verloren",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "590 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 882,
+      "html_bytes": 390662,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "590 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "139 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "882 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "390662 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/zeitprofile-und-berechtigungsgruppen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "643 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 911,
+      "html_bytes": 391409,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "643 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "147 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "911 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "391409 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/tuer-elektrisch-oeffnen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "703 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 954,
+      "html_bytes": 394774,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "703 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "150 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "64 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "954 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "394774 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/briefkastenschluessel-nachbestellen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "746 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 865,
+      "html_bytes": 389527,
+      "interne_ziele": 46,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "746 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "145 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "46 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "60 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "865 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "389527 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/moebelschluessel-und-spindschluessel",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "671 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 869,
+      "html_bytes": 388490,
+      "interne_ziele": 46,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "671 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "139 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "46 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "59 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "869 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "388490 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/schluessel-nachmachen-lassen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "636 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 860,
+      "html_bytes": 387033,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "636 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "152 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "59 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "860 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "387033 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/schluessel-einschicken-ablauf",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "661 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 893,
+      "html_bytes": 390222,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "661 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "148 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "58 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "893 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "390222 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/zweitschluessel-auto",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "651 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 927,
+      "html_bytes": 388006,
+      "interne_ziele": 47,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "651 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "145 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "47 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "59 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "927 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "388006 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/funkschluessel-reagiert-nicht",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "682 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 949,
+      "html_bytes": 391602,
+      "interne_ziele": 49,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "682 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "149 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "49 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "949 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "391602 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/autoschluessel-gehaeuse-kaputt",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "629 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 949,
+      "html_bytes": 392145,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "629 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "122 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "949 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "392145 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/keyless-smart-key-ersetzen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "669 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 923,
+      "html_bytes": 393137,
+      "interne_ziele": 50,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "669 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "122 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "50 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "62 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "923 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "393137 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/motorradschluessel-verloren",
+      "status": 200,
+      "wert": 96.55172413793103,
+      "rot": 0,
+      "gelb": 2,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "694 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "status": "gelb",
+          "detail": "119 Zeichen, Schwelle 120 bis 160"
+        }
+      ],
+      "woerter": 869,
+      "html_bytes": 387888,
+      "interne_ziele": 49,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "694 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "119 Zeichen, Schwelle 120 bis 160"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "49 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "60 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "869 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "387888 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/fahrradschluessel-nachmachen",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "757 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 858,
+      "html_bytes": 390328,
+      "interne_ziele": 49,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "757 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "133 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "49 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "60 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "858 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "390328 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/e-scooter-und-seniorenmobil-schluessel",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "687 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 882,
+      "html_bytes": 388574,
+      "interne_ziele": 48,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "687 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "137 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "48 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "60 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "882 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "388574 Byte, keine belegte Schwelle"
+        }
+      ]
+    },
+    {
+      "adresse": "http://localhost:3000/ratgeber/auto-zugefallen-schluessel-drin",
+      "status": 200,
+      "wert": 98.27586206896552,
+      "rot": 0,
+      "gelb": 1,
+      "befunde": [
+        {
+          "id": "titel_laenge",
+          "status": "gelb",
+          "detail": "675 px, Schwelle 580 px"
+        }
+      ],
+      "woerter": 836,
+      "html_bytes": 389843,
+      "interne_ziele": 49,
+      "eingehend": true,
+      "ergebnisse": [
+        {
+          "id": "status",
+          "titel": "Statuscode 200 und HTML",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "HTTP 200, HTML"
+        },
+        {
+          "id": "titel_einzeln",
+          "titel": "Genau ein Titel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 Titel"
+        },
+        {
+          "id": "titel_laenge",
+          "titel": "Titellänge",
+          "gewicht": 1,
+          "status": "gelb",
+          "detail": "675 px, Schwelle 580 px"
+        },
+        {
+          "id": "beschreibung_vorhanden",
+          "titel": "Beschreibung vorhanden",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "beschreibung_laenge",
+          "titel": "Beschreibungslänge",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "140 Zeichen"
+        },
+        {
+          "id": "h1",
+          "titel": "Genau eine h1",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "1 h1"
+        },
+        {
+          "id": "ueberschriften",
+          "titel": "Überschriften ohne Sprung",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "keine Sprünge"
+        },
+        {
+          "id": "lang",
+          "titel": "Sprachangabe de",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "lang=\"de\""
+        },
+        {
+          "id": "canonical",
+          "titel": "Canonical auf die eigene Adresse",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "auf die eigene Adresse"
+        },
+        {
+          "id": "noindex",
+          "titel": "Kein noindex in der Sitemap",
+          "gewicht": 3,
+          "status": "ok",
+          "detail": "indexierbar"
+        },
+        {
+          "id": "alt",
+          "titel": "Bilder mit Alt-Attribut",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "1 Bilder mit alt"
+        },
+        {
+          "id": "interne_links",
+          "titel": "Interne Verweise ohne Fehlerziel",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "49 Ziele geprüft"
+        },
+        {
+          "id": "ankertext",
+          "titel": "Sprechende Ankertexte",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "61 Verweise"
+        },
+        {
+          "id": "titel_eindeutig",
+          "titel": "Titel über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "beschreibung_eindeutig",
+          "titel": "Beschreibung über alle Seiten eindeutig",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "eindeutig"
+        },
+        {
+          "id": "eingehend",
+          "titel": "Interner Verweis von einer anderen Seite",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "verlinkt"
+        },
+        {
+          "id": "textmenge",
+          "titel": "Textmenge im Hauptinhalt",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "836 Wörter, keine belegte Schwelle"
+        },
+        {
+          "id": "strukturdaten",
+          "titel": "Strukturierte Daten als gültiges JSON",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "2 JSON-LD-Blöcke gültig"
+        },
+        {
+          "id": "viewport",
+          "titel": "Viewport-Angabe",
+          "gewicht": 2,
+          "status": "ok",
+          "detail": "device-width"
+        },
+        {
+          "id": "favicon",
+          "titel": "Favicon angegeben",
+          "gewicht": 1,
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "html_groesse",
+          "titel": "Größe des HTML-Dokuments",
+          "gewicht": 0,
+          "status": "nicht_bewertet",
+          "detail": "389843 Byte, keine belegte Schwelle"
         }
       ]
     },

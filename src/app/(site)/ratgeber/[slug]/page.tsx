@@ -13,6 +13,8 @@ import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { Profillinie } from '@/components/visual/profillinie';
 import { ratgeberBild } from '@/lib/ratgeber-bilder';
 import { vertiefungFuer } from '@/lib/ratgeber/vertiefung';
+import { ratgeberWissen } from '@/lib/ratgeber/wissen';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 
 /**
@@ -228,6 +230,9 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           </div>
         </aside>
       </div>
+
+      {/* Normen und Begriffe, die der Beitrag nennt, im Wortlaut des Informationsportals (M6-T09) */}
+      <LeistungsWissen wissen={ratgeberWissen(guide.slug)} tone="muted" />
     </>
   );
 }

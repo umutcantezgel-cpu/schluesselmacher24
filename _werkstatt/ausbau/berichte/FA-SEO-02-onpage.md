@@ -1,20 +1,20 @@
 # FA-SEO-02 · Onpage-Prüfung über alle Seiten des Builds
 
-Stand: 2026-12-13_03-51-07 · Basis: http://localhost:3000 · Grenze: 95
+Stand: 2026-12-13_04-32-31 · Basis: http://localhost:3000 · Grenze: 95
 
 Der Wert (0 bis 100) ist eine eigene Ableitung aus den Prüfungen dieses Werkzeugs (Stufe C). Er ist nicht der Seobility-Score und nicht mit ihm vergleichbar. Gewichte und Teilwertung sind Festlegungen; die Gewichtung von Seobility ist nicht bekannt (FA-RECHERCHE-05, OFFENE FRAGE 1). Ein gelber Befund zählt halb, ein roter gar nicht.
 
 ## Zusammenfassung
 
-- Seiten: 205
+- Seiten: 237
 - Median des Werts: 100,0
 - Seiten unter 95: 0
-- Rote Befunde: 0 · gelbe Befunde: 23
+- Rote Befunde: 0 · gelbe Befunde: 55
 
 Zehn häufigste Befunde (Zahl der Seiten):
 
-- titel_laenge (gelb): 18 Seiten
-- beschreibung_laenge (gelb): 3 Seiten
+- titel_laenge (gelb): 48 Seiten
+- beschreibung_laenge (gelb): 5 Seiten
 - titel_eindeutig (gelb): 2 Seiten
 
 ## Seiten
@@ -217,6 +217,38 @@ Zehn häufigste Befunde (Zahl der Seiten):
 | /ratgeber/einbruchschutz-wo-anfangen | 100,0 | 0 | 0 | – |
 | /ratgeber/schluessel-verloren-wohnung | 100,0 | 0 | 0 | – |
 | /ratgeber/mechanisch-oder-elektronisch | 100,0 | 0 | 0 | – |
+| /ratgeber/schliessanlage-planen | 98,2 | 0 | 1 | titel_laenge (gelb: 595 px, Schwelle 580 px) |
+| /ratgeber/schliessanlage-mehrfamilienhaus | 98,2 | 0 | 1 | titel_laenge (gelb: 627 px, Schwelle 580 px) |
+| /ratgeber/schluessel-einer-schliessanlage-nachbestellen | 98,2 | 0 | 1 | titel_laenge (gelb: 624 px, Schwelle 580 px) |
+| /ratgeber/schliessanlagenschluessel-verloren | 98,2 | 0 | 1 | titel_laenge (gelb: 610 px, Schwelle 580 px) |
+| /ratgeber/zylinder-sicherheitsmerkmale | 98,2 | 0 | 1 | titel_laenge (gelb: 652 px, Schwelle 580 px) |
+| /ratgeber/gleichschliessend-haus-und-garage | 98,2 | 0 | 1 | titel_laenge (gelb: 678 px, Schwelle 580 px) |
+| /ratgeber/knaufzylinder-oder-doppelzylinder | 98,2 | 0 | 1 | titel_laenge (gelb: 678 px, Schwelle 580 px) |
+| /ratgeber/profilzylinder-wechseln | 98,2 | 0 | 1 | titel_laenge (gelb: 607 px, Schwelle 580 px) |
+| /ratgeber/fluchttuer-richtig-ausstatten | 98,2 | 0 | 1 | beschreibung_laenge (gelb: 95 Zeichen, Schwelle 120 bis 160) |
+| /ratgeber/panikfunktionen-erklaert | 100,0 | 0 | 0 | – |
+| /ratgeber/brandschutztuer-offen-halten | 98,2 | 0 | 1 | titel_laenge (gelb: 723 px, Schwelle 580 px) |
+| /ratgeber/tuerschliesser-auswaehlen | 98,2 | 0 | 1 | titel_laenge (gelb: 644 px, Schwelle 580 px) |
+| /ratgeber/wohnungstuer-nachruesten | 98,2 | 0 | 1 | titel_laenge (gelb: 612 px, Schwelle 580 px) |
+| /ratgeber/schutzbeschlag-auswaehlen | 98,2 | 0 | 1 | titel_laenge (gelb: 658 px, Schwelle 580 px) |
+| /ratgeber/einsteckschloss-tauschen | 98,2 | 0 | 1 | titel_laenge (gelb: 650 px, Schwelle 580 px) |
+| /ratgeber/mehrfachverriegelung-erklaert | 98,2 | 0 | 1 | titel_laenge (gelb: 688 px, Schwelle 580 px) |
+| /ratgeber/elektronischen-zylinder-nachruesten | 98,2 | 0 | 1 | titel_laenge (gelb: 680 px, Schwelle 580 px) |
+| /ratgeber/transponder-verloren | 98,2 | 0 | 1 | titel_laenge (gelb: 590 px, Schwelle 580 px) |
+| /ratgeber/zeitprofile-und-berechtigungsgruppen | 98,2 | 0 | 1 | titel_laenge (gelb: 643 px, Schwelle 580 px) |
+| /ratgeber/tuer-elektrisch-oeffnen | 98,2 | 0 | 1 | titel_laenge (gelb: 703 px, Schwelle 580 px) |
+| /ratgeber/briefkastenschluessel-nachbestellen | 98,2 | 0 | 1 | titel_laenge (gelb: 746 px, Schwelle 580 px) |
+| /ratgeber/moebelschluessel-und-spindschluessel | 98,2 | 0 | 1 | titel_laenge (gelb: 671 px, Schwelle 580 px) |
+| /ratgeber/schluessel-nachmachen-lassen | 98,2 | 0 | 1 | titel_laenge (gelb: 636 px, Schwelle 580 px) |
+| /ratgeber/schluessel-einschicken-ablauf | 98,2 | 0 | 1 | titel_laenge (gelb: 661 px, Schwelle 580 px) |
+| /ratgeber/zweitschluessel-auto | 98,2 | 0 | 1 | titel_laenge (gelb: 651 px, Schwelle 580 px) |
+| /ratgeber/funkschluessel-reagiert-nicht | 98,2 | 0 | 1 | titel_laenge (gelb: 682 px, Schwelle 580 px) |
+| /ratgeber/autoschluessel-gehaeuse-kaputt | 98,2 | 0 | 1 | titel_laenge (gelb: 629 px, Schwelle 580 px) |
+| /ratgeber/keyless-smart-key-ersetzen | 98,2 | 0 | 1 | titel_laenge (gelb: 669 px, Schwelle 580 px) |
+| /ratgeber/motorradschluessel-verloren | 96,5 | 0 | 2 | titel_laenge (gelb: 694 px, Schwelle 580 px); beschreibung_laenge (gelb: 119 Zeichen, Schwelle 120 bis 160) |
+| /ratgeber/fahrradschluessel-nachmachen | 98,2 | 0 | 1 | titel_laenge (gelb: 757 px, Schwelle 580 px) |
+| /ratgeber/e-scooter-und-seniorenmobil-schluessel | 98,2 | 0 | 1 | titel_laenge (gelb: 687 px, Schwelle 580 px) |
+| /ratgeber/auto-zugefallen-schluessel-drin | 98,2 | 0 | 1 | titel_laenge (gelb: 675 px, Schwelle 580 px) |
 | /tutorials | 100,0 | 0 | 0 | – |
 | /tutorials/schluessel-richtig-fotografieren | 100,0 | 0 | 0 | – |
 | /tutorials/autoschluessel-richtig-fotografieren | 100,0 | 0 | 0 | – |
