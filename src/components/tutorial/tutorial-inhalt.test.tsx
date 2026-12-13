@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { tutorials } from '@/lib/data/defaults/tutorials';
 import type { Tutorial } from '@/lib/types';
 
+import { beispielZeichnungId } from './schritt-bild';
 import { TutorialInhalt, funktionszeichnung } from './tutorial-inhalt';
 import { TRANSKRIPT_TITEL, VIDEO_HINWEIS_TEXT, VideoHinweis } from './video-hinweis';
 
@@ -118,9 +119,32 @@ describe('Bilder der Tutorial-Schritte', () => {
     }
   });
 
-  it('zeigt die Beispielfotos zum Fotografieren weiter als ruhigen Platzhalter', () => {
-    const html = renderToStaticMarkup(<TutorialInhalt tutorial={fotografieren} ratgeber={null} videosFrei={false} />);
-    const fotos = fotografieren.steps.filter((schritt) => schritt.image).length;
-    expect((html.match(/<div aria-hidden="true" class="[^"]*ring-border/g) ?? []).length).toBe(fotos);
+  it('zeigt zu den Foto-Schritten die Zeichnungen aus dem Bildregister statt eines Platzhalters (A-162)', async () => {
+    const { bildAusRegister } = await import('@/bilder/register');
+    for (const id of ['schluessel-richtig-fotografieren', 'autoschluessel-richtig-fotografieren']) {
+      const tutorial = start.find((t) => t.id === id)!;
+      const html = renderToStaticMarkup(<TutorialInhalt tutorial={tutorial} ratgeber={null} videosFrei={false} />);
+      const stellen = tutorial.steps.filter((schritt) => schritt.image);
+      expect(stellen.length, id).toBe(3);
+      for (const schritt of stellen) {
+        const bildId = beispielZeichnungId(schritt.image!.motif);
+        expect(bildId, schritt.image!.motif).toMatch(/^E0[1-6]$/);
+        const eintrag = bildAusRegister(bildId!);
+        expect(eintrag?.alt, bildId).toMatch(/^Zeichnung: /);
+        expect(html, bildId).toContain(`alt="${eintrag!.alt}"`);
+      }
+      expect(html, id).not.toMatch(/<div aria-hidden="true" class="[^"]*ring-border/);
+    }
+  });
+
+  it('lässt ein Foto des Inhabers an der Stelle vor der Zeichnung', () => {
+    const schritte = fotografieren.steps.map((schritt) =>
+      schritt.image ? { ...schritt, image: { ...schritt.image, bild: { url: '/api/medien/file/foto.jpg', alt: 'Foto des Inhabers' } } } : schritt,
+    );
+    const html = renderToStaticMarkup(
+      <TutorialInhalt tutorial={{ ...fotografieren, steps: schritte }} ratgeber={null} videosFrei={false} />,
+    );
+    expect(html).toContain('alt="Foto des Inhabers"');
+    expect(html).not.toMatch(/alt="Zeichnung: /);
   });
 });

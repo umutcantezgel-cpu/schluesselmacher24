@@ -27,6 +27,17 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: a (Protokoll A03a)
 - Eingelesen: F5d (A-107)
 
+## A04 · Hausmodell mit Schlüsselring
+
+- Motiv: Hausmodell mit Schlüsselring
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/aufgaben/sm24-a04-aufgabe-schliessanlage.webp` (704x704 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/A04a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/A04a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, A04a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Startseite: Hub-Kachel Schließanlage (src/lib/start/aufgaben.ts, bildId A04).
+- Eingelesen: Runde 9 (A-163)
+
 ## A05 · Digitaler Knaufzylinder mit Transponder
 
 - Motiv: Digitaler Knaufzylinder mit Transponder
@@ -245,6 +256,83 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/auftraege/DE-H5.json` (Los J-02; Bildidee nach `fusion/GEMINI-DESIGNELEMENTE.md`)
 - Variante: eine Fassung (Protokoll DE-H5)
 - Eingelesen: F5d (A-107)
+
+## E01 · Zeichnung: Schlüssel flach von oben
+
+- Motiv: Zeichnung: Schlüssel flach von oben
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/beispiele/sm24-e01-schluessel-schritt2.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E01a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/E01a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, E01a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Anleitung schluessel-richtig-fotografieren, Schritt 2, gebunden über das Motiv in BEISPIEL_ZEICHNUNG (src/components/tutorial/schritt-bild.ts), weil der Schritt im CMS kein Bildfeld mit ID hat.
+- Eingelesen: Runde 9 (A-163)
+
+## E02 · Zeichnung: Schlüssel gewendet mit Prägung
+
+- Motiv: Zeichnung: Schlüssel gewendet mit Prägung
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/beispiele/sm24-e02-schluessel-schritt3.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E02a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/E02a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, E02a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Anleitung schluessel-richtig-fotografieren, Schritt 3, gebunden über das Motiv in BEISPIEL_ZEICHNUNG (src/components/tutorial/schritt-bild.ts), weil der Schritt im CMS kein Bildfeld mit ID hat.
+- Eingelesen: Runde 9 (A-163)
+
+## E03 · Zeichnung: Schlüsselspitze von vorn
+
+- Motiv: Zeichnung: Schlüsselspitze von vorn
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/beispiele/sm24-e03-schluessel-schritt4.webp` (1920x1920 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E03a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/E03a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, E03a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Anleitung schluessel-richtig-fotografieren, Schritt 4, gebunden über das Motiv in BEISPIEL_ZEICHNUNG (src/components/tutorial/schritt-bild.ts), weil der Schritt im CMS kein Bildfeld mit ID hat.
+- Eingelesen: Runde 9 (A-163)
+
+## E04 · Zeichnung: Autoschlüssel, Tastenseite von oben
+
+- Motiv: Zeichnung: Autoschlüssel, Tastenseite von oben
+- Format: erzeugt 16:9 (2720x1530 px), Soll 16:9, Master `src/bilder/beispiele/sm24-e04-autoschluessel-schritt2.webp` (1920x1080 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E04a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/E04a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, E04a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Anleitung autoschluessel-richtig-fotografieren, Schritt 2, gebunden über das Motiv in BEISPIEL_ZEICHNUNG (src/components/tutorial/schritt-bild.ts), weil der Schritt im CMS kein Bildfeld mit ID hat.
+- Eingelesen: Runde 9 (A-163)
+
+## E05 · Zeichnung: Autoschlüssel, Rückseite von oben
+
+- Motiv: Zeichnung: Autoschlüssel, Rückseite von oben
+- Format: erzeugt 16:9 (2720x1530 px), Soll 16:9, Master `src/bilder/beispiele/sm24-e05-autoschluessel-schritt3.webp` (1920x1080 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E05a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/E05a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, E05a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Anleitung autoschluessel-richtig-fotografieren, Schritt 3, gebunden über das Motiv in BEISPIEL_ZEICHNUNG (src/components/tutorial/schritt-bild.ts), weil der Schritt im CMS kein Bildfeld mit ID hat.
+- Eingelesen: Runde 9 (A-163)
+
+## E06 · Zeichnung: Autoschlüssel-Spitze von vorn
+
+- Motiv: Zeichnung: Autoschlüssel-Spitze von vorn
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/beispiele/sm24-e06-autoschluessel-schritt4.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E06a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/E06a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, E06a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Anleitung autoschluessel-richtig-fotografieren, Schritt 4, gebunden über das Motiv in BEISPIEL_ZEICHNUNG (src/components/tutorial/schritt-bild.ts), weil der Schritt im CMS kein Bildfeld mit ID hat.
+- Eingelesen: Runde 9 (A-163)
+
+## F02 · Naked-Bike
+
+- Motiv: Naked-Bike
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/fahrzeugklassen/sm24-f02-klasse-motorrad.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/F02a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/F02a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, F02a)
+- Prüfung: Gegenprüfer: wirkt gerendert; CODE nach Zoom: Schweißnähte, Schrauben und Kette fotografisch, der Fleck am Tank ist die Spiegelung des Hebels; bestanden, Einspruch des Inhabers möglich. Ort: Startseite und /autoschluessel: Kachel Motorradschlüssel (der Kopf von /motorradschluessel trägt L47).
+- Eingelesen: Runde 9 (A-163)
 
 ## F03 · Motorroller
 
@@ -525,15 +613,17 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prüfung: Messingkörper ohne Prägung, Bügel geschlossen, zwei gleiche Schlüssel; bestanden. Ort: ABUS 65 Vorhangschloss (A-130).
 - Eingelesen: Runde 6 (A-130)
 
-## K27 · Schlüsseltresor an der Hauswand
+## K27 · Schlüsseltresor mit Zahlenrädern
 
-- Motiv: Schlüsseltresor an der Hauswand
+- Motiv: Schlüsseltresor mit Zahlenrädern
 - Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k27-schluesseltresor.webp` (1200x900 px)
-- Alt-Text: siehe `src/bilder/register.ts` (aus auftraege.csv ohne Zusatz in Klammern)
-- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde6/p/K27a.txt` (Runde 6, BP-JSON-5, Commit 4c41c841; Lieferung als ZIP am 2026-12-12 ohne Chrome-Protokoll)
-- Variante: a (Runde 6, K27a)
-- Prüfung: Abdeckung geschlossen, keine Ziffern sichtbar, Box an der Wand verschraubt; bestanden. Ort: ABUS KeyGarage 787, BURG-WÄCHTER Key Safe 30 SB (A-130).
-- Eingelesen: Runde 6 (A-130)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K27b.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K27b-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: b (Runde 9, K27b)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Festartikel abus-keygarage-787 und burg-waechter-key-safe-30-sb (Symbolbild).
+- Eingelesen: Runde 9 (A-163)
+- Vorgänger: Runde 6 (K27a), bei der Gegenprüfung durchgefallen und entfernt (A-132)
 
 ## K28 · Türschlossantrieb auf dem Zylinder
 
@@ -544,6 +634,215 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Variante: a (Runde 6, K28a, zweite Fassung)
 - Prüfung: Antrieb unter dem Drücker auf dem Zylinder, Bänder sichtbar, Drücker zeigt zur Bandseite, keine Tasten; bestanden. Von zwei Fassungen die zweite gewählt (Bandseite eindeutig), die erste bleibt als Reserve außerhalb des Repos. Ort: ABUS HomeTec Pro CFA3100 (A-130).
 - Eingelesen: Runde 6 (A-130)
+
+## K29 · Einsteckschloss für Buntbartschlüssel
+
+- Motiv: Einsteckschloss für Buntbartschlüssel
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k29-einsteckschloss-buntbart.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K29a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K29a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K29a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart einsteckschloss-fuer-buntbartschluessel.
+- Eingelesen: Runde 9 (A-163)
+
+## K30 · Mehrfachverriegelung an der Türkante
+
+- Motiv: Mehrfachverriegelung an der Türkante
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k30-mehrfachverriegelung.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K30a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K30a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K30a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart mehrfachverriegelung.
+- Eingelesen: Runde 9 (A-163)
+
+## K32 · Kastenzusatzschloss innen an der Tür
+
+- Motiv: Kastenzusatzschloss innen an der Tür
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k32-kastenzusatzschloss.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K32a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K32a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K32a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart kastenzusatzschloss.
+- Eingelesen: Runde 9 (A-163)
+
+## K33 · Bandseitensicherung an der Türkante
+
+- Motiv: Bandseitensicherung an der Türkante
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k33-bandseitensicherung.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K33a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K33a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K33a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart bandseitensicherung.
+- Eingelesen: Runde 9 (A-163)
+
+## K34 · Obenliegender Türschließer mit Gestänge
+
+- Motiv: Obenliegender Türschließer mit Gestänge
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k34-tuerschliesser-oben.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K34a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K34a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K34a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart obenliegender-tuerschliesser.
+- Eingelesen: Runde 9 (A-163)
+
+## K35 · Bodentürschließer unter einer Glastür
+
+- Motiv: Bodentürschließer unter einer Glastür
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k35-bodentuerschliesser.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K35a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K35a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K35a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart bodentuerschliesser.
+- Eingelesen: Runde 9 (A-163)
+
+## K37 · Paniktürverschluss mit Stange
+
+- Motiv: Paniktürverschluss mit Stange
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k37-panikstange.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K37a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K37a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K37a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart paniktuerverschluss-mit-stange.
+- Eingelesen: Runde 9 (A-163)
+
+## K38 · Notausgangsverschluss mit Stoßplatte
+
+- Motiv: Notausgangsverschluss mit Stoßplatte
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k38-notausgang-stossplatte.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K38a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K38a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K38a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart notausgangsverschluss.
+- Eingelesen: Runde 9 (A-163)
+
+## K39 · Auslöseelement einer Fluchttüranlage
+
+- Motiv: Auslöseelement einer Fluchttüranlage
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k39-fluchttueranlage.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K39a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K39a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K39a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart elektrisch-gesteuerte-fluchttueranlage.
+- Eingelesen: Runde 9 (A-163)
+
+## K40 · Wechselgarnitur mit Knauf und Drücker
+
+- Motiv: Wechselgarnitur mit Knauf und Drücker
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k40-wechselgarnitur.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K40a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K40a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K40a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart wechselgarnitur.
+- Eingelesen: Runde 9 (A-163)
+
+## K41 · Schutzbeschlag mit Knauf
+
+- Motiv: Schutzbeschlag mit Knauf
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k41-schutzbeschlag.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K41a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K41a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K41a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart schutzbeschlag.
+- Eingelesen: Runde 9 (A-163)
+
+## K42 · Elektronischer Türbeschlag
+
+- Motiv: Elektronischer Türbeschlag
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k42-elektronischer-beschlag.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K42a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K42a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K42a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Artikelart elektronischer-tuerbeschlag.
+- Eingelesen: Runde 9 (A-163)
+
+## K43 · Motorschloss
+
+- Motiv: Motorschloss
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k43-motorschloss.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K43a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K43a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K43a)
+- Prüfung: Gegenprüfer: Zeichen an der Schräge; CODE nach Zoom: Bürstspuren im Metall, nichts lesbar; bestanden. Ort: Shop: Artikelart motorschloss.
+- Eingelesen: Runde 9 (A-163)
+
+## K44 · Elektrischer Türöffner
+
+- Motiv: Elektrischer Türöffner
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/kategorien/sm24-k44-tueroeffner.webp` (1200x900 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K44a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K44a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K44a)
+- Prüfung: Gegenprüfer: Ringmarke; CODE nach Zoom: Gussring ohne Zeichen; bestanden. Ort: Shop: Artikelart elektrischer-tueroeffner.
+- Eingelesen: Runde 9 (A-163)
+
+## K45 · Einsteckschlösser und Mehrfachverriegelungen
+
+- Motiv: Einsteckschlösser und Mehrfachverriegelungen
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k45-kategorie-einsteckschloesser.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K45a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K45a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K45a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Rubrik-Kachel einsteckschloesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts).
+- Eingelesen: Runde 9 (A-163)
+
+## K46 · Zusatzschlösser und Fenstersicherungen
+
+- Motiv: Zusatzschlösser und Fenstersicherungen
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k46-kategorie-zusatzschloesser.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K46a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K46a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K46a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Rubrik-Kachel zusatzschloesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts).
+- Eingelesen: Runde 9 (A-163)
+
+## K47 · Türschließer und Feststellanlagen
+
+- Motiv: Türschließer und Feststellanlagen
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k47-kategorie-tuerschliesser.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K47a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K47a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K47a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Rubrik-Kachel tuerschliesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts).
+- Eingelesen: Runde 9 (A-163)
+
+## K48 · Vorhangschlösser
+
+- Motiv: Vorhangschlösser
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k48-kategorie-vorhangschloesser.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K48a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K48a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K48a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Rubrik-Kachel vorhangschloesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts).
+- Eingelesen: Runde 9 (A-163)
+
+## K49 · Schlüsseltresore
+
+- Motiv: Schlüsseltresore
+- Format: erzeugt 1:1 (2048x2048 px), Soll 1:1, Master `src/bilder/kategorien/sm24-k49-kategorie-schluesseltresore.webp` (960x960 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K49a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/K49a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, K49a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: Shop: Rubrik-Kachel schluesseltresore (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts).
+- Eingelesen: Runde 9 (A-163)
 
 ## L01 · Drei Autoschlüsselarten nebeneinander
 
@@ -795,6 +1094,17 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L31:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L31-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 
+## L32 · Mehrfachverriegelung am Stulp einer Haustür
+
+- Motiv: Mehrfachverriegelung am Stulp einer Haustür
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l32-tuer-mehrfachverriegelung.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/L32a.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/L32a-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: a (Runde 9, L32a)
+- Prüfung: Prüfer und Gegenprüfer einig, Zoomprüfung CODE; bestanden. Ort: /tuer-und-schliesstechnik/mehrfachverriegelungen: Kopfbild (KOPFBILD) und Kachel auf /tuer-und-schliesstechnik (KACHELBILD).
+- Eingelesen: Runde 9 (A-163)
+
 ## L33 · Schutzbeschlag mit Zylinderabdeckung
 
 - Motiv: Schutzbeschlag mit Zylinderabdeckung
@@ -820,6 +1130,17 @@ Ein Abschnitt je Bildplatz (Dokument 17, Abschnitt 5.11). Der englische Wortlaut
 - Prompt: `15:L35:S:a` in `_werkstatt/redesign-paket-2026-12/prompts/15-L35-S-a.txt` (Familienblock und Ausschlüsse stehen dort)
 - Variante: nicht protokolliert
 - Eingelesen: F5b (A-096)
+
+## L36 · Panikstange an der Fluchttür
+
+- Motiv: Panikstange an der Fluchttür
+- Format: erzeugt 4:3 (2336x1752 px), Soll 4:3, Master `src/bilder/leistungen/sm24-l36-tuer-panik-fluchttuer.webp` (1920x1440 px)
+- Alt-Text: siehe `src/bilder/register.ts` (aus `gemini-json/runde9/reihe.json` ohne Zusatz in Klammern)
+- Prompt: `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/L36b.txt` (Runde 9 mit Webvorlage, A-162); Fassung ohne Vorlage `p/L36b-ohne.txt`; welche Fassung lief, ist nicht protokolliert
+- Vorlage: Adresse, Lizenz und Urheber nicht protokolliert (Lieferung am 2026-12-13 ohne Chrome-Protokoll)
+- Variante: b (Runde 9, L36b)
+- Prüfung: Gegenprüfer: Stange fast über die volle Flügelbreite; CODE nach Zoom: Stange endet beidseits auf dem Flügel, bauüblich; bestanden. Ort: /tuer-und-schliesstechnik/panik-und-fluchttuertechnik: Kopfbild (KOPFBILD) und Kachel auf /tuer-und-schliesstechnik (KACHELBILD).
+- Eingelesen: Runde 9 (A-163)
 
 ## L37 · Ausgebautes Einsteckschloss mit Werkzeug
 

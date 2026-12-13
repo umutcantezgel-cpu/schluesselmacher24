@@ -181,40 +181,36 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
  * echte Fotos (R8).
  */
 /*
- * K27 (Schlüsseltresor) fiel bei der Gegenprüfung durch (A-132): Das Bild wirkte wie eine Außensteckdose. Bis zur
- * Nachbestellung zeigen die beiden Tresore den Platzhalter.
+ * Runde 9 (A-162) hat die Lücken gefüllt: K27 (Schlüsseltresor, Ersatz für das verworfene Wandbild aus A-132) und
+ * K29 bis K44 (Artikelarten aus M5). Offen bleiben zwei Artikelarten, deren Bild die Runde nicht geliefert hat; sie
+ * zeigen bis zur Lieferung den Platzhalter. Ein geliefertes Bild wird gebunden und der Artikel aus der Liste genommen.
  */
-const OHNE_SYMBOLBILD = ['abus-keygarage-787', 'burg-waechter-key-safe-30-sb'];
-/*
- * Rubriken und Artikelarten aus M5 (A-155): Für diese Motive gibt es im Bildregister noch kein Symbolbild. Sie sind
- * als Bildaufträge der Runde 8 bestellt (gemini-json/runde8, K29a bis K44a) und zeigen bis zur Lieferung den
- * Platzhalter; ein geliefertes Bild wird gebunden und der Artikel aus dieser Liste genommen.
- */
-const BILD_FOLGT_RUNDE_8 = [
-  'einsteckschloss-fuer-buntbartschluessel',
-  'mehrfachverriegelung',
-  'querriegelschloss',
-  'kastenzusatzschloss',
-  'bandseitensicherung',
-  'obenliegender-tuerschliesser',
-  'bodentuerschliesser',
-  'feststellanlage',
-  'paniktuerverschluss-mit-stange',
-  'notausgangsverschluss',
-  'elektrisch-gesteuerte-fluchttueranlage',
-  'wechselgarnitur',
-  'schutzbeschlag',
-  'elektronischer-tuerbeschlag',
-  'motorschloss',
-  'elektrischer-tueroeffner',
-];
+const BILD_FOLGT = ['querriegelschloss', 'feststellanlage'];
+
+/** Artikelarten mit Symbolbild aus Runde 9, in der Reihenfolge der Aufträge K29a bis K44a. */
+const RUNDE_9: Record<string, string> = {
+  'einsteckschloss-fuer-buntbartschluessel': 'K29',
+  mehrfachverriegelung: 'K30',
+  kastenzusatzschloss: 'K32',
+  bandseitensicherung: 'K33',
+  'obenliegender-tuerschliesser': 'K34',
+  bodentuerschliesser: 'K35',
+  'paniktuerverschluss-mit-stange': 'K37',
+  notausgangsverschluss: 'K38',
+  'elektrisch-gesteuerte-fluchttueranlage': 'K39',
+  wechselgarnitur: 'K40',
+  schutzbeschlag: 'K41',
+  'elektronischer-tuerbeschlag': 'K42',
+  motorschloss: 'K43',
+  'elektrischer-tueroeffner': 'K44',
+};
 
 describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
-  it('jeder Festartikel außer den Tresoren und den Aufträgen der Runde 8 trägt eine bildId, die im Bildregister als Symbolbild steht', async () => {
+  it('jeder Festartikel außer den offenen Aufträgen trägt eine bildId, die im Bildregister als Symbolbild steht', async () => {
     const { bildAusRegister } = await import('@/bilder/register');
-    for (const slug of BILD_FOLGT_RUNDE_8) expect(FESTARTIKEL.some((a) => a.slug === slug), slug).toBe(true);
+    for (const slug of BILD_FOLGT) expect(FESTARTIKEL.some((a) => a.slug === slug), slug).toBe(true);
     for (const a of FESTARTIKEL) {
-      if (OHNE_SYMBOLBILD.includes(a.slug) || BILD_FOLGT_RUNDE_8.includes(a.slug)) {
+      if (BILD_FOLGT.includes(a.slug)) {
         expect(a.image.bildId, a.id).toBeUndefined();
         continue;
       }
@@ -225,13 +221,13 @@ describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
     }
   });
 
-  it('ordnet die Motive zu: Lieferumfang, Wendeschlüssel, Fenster, Vorhangschloss, Antrieb, Knauf; Tresor ohne Bild', () => {
+  it('ordnet die Motive zu: Lieferumfang, Wendeschlüssel, Fenster, Vorhangschloss, Antrieb, Knauf, Tresor', () => {
     const id = (slug: string) => FESTARTIKEL.find((a) => a.slug === slug)?.image.bildId;
     expect(pz88().image.bildId).toBe('K22');
     for (const slug of ['bks-janus8000', 'bks-helius4000', 'abus-ec550']) expect(id(slug), slug).toBe('K23');
     for (const slug of ['abus-fts96', 'abus-fts88', 'burg-waechter-winsafe-ws-22']) expect(id(slug), slug).toBe('K25');
     expect(id('abus-65-vorhangschloss')).toBe('K26');
-    for (const slug of OHNE_SYMBOLBILD) expect(id(slug), slug).toBeUndefined();
+    for (const slug of ['abus-keygarage-787', 'burg-waechter-key-safe-30-sb']) expect(id(slug), slug).toBe('K27');
     expect(id('abus-hometec-pro-cfa3100')).toBe('K28');
     expect(id('burg-waechter-secuentry-home-5000-cyl')).toBe('K24');
     // Artikelarten aus M5 mit einem passenden Symbolbild des Registers (Familie K, Kategoriebilder).
@@ -240,6 +236,8 @@ describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
     expect(id('schutzbeschlag-mit-zylinderabdeckung')).toBe('K12');
     expect(id('einsteckschloss-fuer-profilzylinder')).toBe('K13');
     for (const slug of ['wandleser', 'transponder-und-karten']) expect(id(slug), slug).toBe('K09');
+    // Artikelarten aus M5 mit eigenem Symbolbild aus Runde 9 (A-162).
+    for (const [slug, bildId] of Object.entries(RUNDE_9)) expect(id(slug), slug).toBe(bildId);
   });
 
   it('weist eine bildId außerhalb der Familie K ab', () => {

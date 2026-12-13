@@ -19,6 +19,12 @@ export const KATEGORIE_BILD: Readonly<Record<string, string>> = {
   sicherheitsbeschlaege: 'K12',
   'schliesstechnik-und-zubehoer': 'K13',
   'weitere-sicherheitstechnik': 'K14',
+  // Rubriken aus M5 (A-155) mit eigenem quadratischem Kategoriebild aus Runde 9 (A-162).
+  einsteckschloesser: 'K45',
+  zusatzschloesser: 'K46',
+  tuerschliesser: 'K47',
+  vorhangschloesser: 'K48',
+  schluesseltresore: 'K49',
 };
 
 /**

@@ -2144,3 +2144,40 @@ kopiert sie und lässt Gemini daraus eine eigene Variation erzeugen.
   /ki-berater und /gibt-es-nicht: Status 200 (404 auf der Fehlerseite), kein seitliches Scrollen, 0 Konsolenfehler
   außer dem 404 der Fehlerseite, `noindex, nofollow` (Fehlerseite per Kopfzeile `x-robots-tag` und Meta).
 
+
+## A-163 · Runde 9 eingelesen: 30 Bilder gebunden, drei offen, Logo-Entwürfe nicht übernommen (2026-12-13 16:20, Orchestrator)
+
+Lieferung des Nutzers über eine lokale Sitzung: 46 JPEG aus „Neuer Ordner mit Objekten 8“ direkt auf `main` unter
+`_werkstatt/ausbau/bilder/eingang/` (Commit 9565bb2d, Eingang danach 490 Dateien). Ein Chrome-Protokoll kam nicht mit.
+
+- Entscheidung: Zuordnung nach Bildinhalt und Format gegen `runde9/reihe.json`; 30 Dateien gehören zu 30 der 33
+  Aufträge (A04a, F02a, L32a, L36b, K27b, K29a, K30a, K32a bis K35a, K37a bis K49a, E01a bis E06a). Es fehlen F01a
+  (Kleinwagen), K31a (Querriegelschloss) und K36a (Feststellanlage); deren Platzhalter bleiben, die Aufträge bleiben in
+  Runde 9 offen.
+- Entscheidung: Die übrigen 16 Dateien sind Logo-Entwürfe „Der Schlüsselmacher“ (Figur mit Schiebermütze und Schlüssel,
+  Hand mit Schlüssel als Zeichen). Sie werden nicht eingelesen und nirgends gebunden: ein neues Logo gibt es nur nach
+  Wahl des Inhabers (MA-12, G9), wie bei den Logo-Paketen in A-107.
+- Prüfung per Workflow (vier Lose, je ein Haiku-Prüfer und ein Haiku-Gegenprüfer, Prüfregeln der Runde 9: Marke,
+  Schrift, Ziffern, Hände, Weißgrund, Format, Zeichnung statt Foto bei E): 26 einstimmig bestanden, vier strittig.
+  Entscheidung nach eigener Zoomprüfung: F02a bestanden (Schweißnähte, Schrauben und Kette fotografisch, der Fleck am
+  Tank ist die Spiegelung des Hebels; der Inhaber kann widersprechen), L36b bestanden (Stange endet beidseits auf dem
+  Flügel, bauüblich), K43a bestanden (Bürstspuren, nichts lesbar), K44a bestanden (Gussring ohne Zeichen). Weißgrund
+  der W-Zeilen am Rand gemessen ≥ 99,7 % rein weiß, alle Formate wie bestellt (7 × 1:1, 21 × 4:3, 2 × 16:9).
+- Entscheidung: Das Eingangswerkzeug liest `runde9/reihe.json` als dritte Quelle (Vorrang vor älteren Zeilen
+  derselben ID, Alt-Text ohne Klammerzusatz), kennt die Familie E (lange Seite 1920 px nach Seitenverhältnis) und gibt
+  K-Bildern im Format 1:1 960 × 960 px. Kein bestehender Master hat dadurch seinen Katalogeintrag geändert. Register
+  135 → 165 Einträge, nur Zugänge.
+- Entscheidung: Bindung ohne neue Bildstelle, wo das Register reicht (A04 in `aufgaben.ts`, F02 auf Startseite und
+  /autoschluessel, L32 und L36 über KOPFBILD und KACHELBILD). Neu gebunden: `bildId` an 16 Festartikeln (K27 an beiden
+  Schlüsseltresoren, K29 bis K44 je Artikelart; Querriegelschloss und Feststellanlage bleiben ohne), K45 bis K49 in
+  `KATEGORIE_BILD`, die Zeichnungen E01 bis E06 über `BEISPIEL_ZEICHNUNG` in `src/components/tutorial/schritt-bild.ts`.
+  Die Anleitungsschritte kommen in Produktion aus Payload, deren Bildgruppe kein Feld für eine Bild-ID hat; die
+  Zuordnung läuft deshalb über den Motivtext, ein Foto des Inhabers an derselben Stelle geht weiter vor (G-45).
+- Tests: `festartikel.test.ts` führt nur noch Querriegelschloss und Feststellanlage als offen, `kategorie-bild.test.ts`
+  prüft, dass jedes Kategoriebild quadratisch im Register steht, `tutorial-inhalt.test.tsx` prüft Zeichnung statt
+  Platzhalter und den Vorrang des Fotos.
+- Akten: `BILDRECHTE.md` und `BILDPROMPTS.md` je ID mit SHA-256 des Originals; Vorlage (Adresse, Lizenz, Urheber)
+  „nicht protokolliert“, bis das Chrome-Protokoll nachkommt. Alle 30 Originale tragen C2PA-Daten, die Master nicht.
+- MA-74: Mit der Lieferung liegen 46 weitere Rohbilder im öffentlichen Repo (Eingang ist in `.gitignore`, die Dateien
+  wurden erzwungen hinzugefügt), darunter die 16 Logo-Entwürfe. Nichts gelöscht (Leitplanke Löschen); Entscheidung
+  beim Inhaber.

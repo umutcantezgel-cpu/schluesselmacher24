@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 import bildA01 from './aufgaben/sm24-a01-aufgabe-autoschluessel.webp';
 import bildA02 from './aufgaben/sm24-a02-aufgabe-schluessel-nach-code.webp';
 import bildA03 from './aufgaben/sm24-a03-aufgabe-zylinder.webp';
+import bildA04 from './aufgaben/sm24-a04-aufgabe-schliessanlage.webp';
 import bildA05 from './aufgaben/sm24-a05-aufgabe-zutritt.webp';
 import bildA06 from './aufgaben/sm24-a06-aufgabe-einschicken.webp';
 import bildB01 from './baender/sm24-b01-band-hausverwaltung.webp';
@@ -28,6 +29,13 @@ import bildDeH2 from './kopf/sm24-deh2-gleichschliessend.webp';
 import bildDeH3 from './kopf/sm24-deh3-schliessanlagen.webp';
 import bildDeH4 from './kopf/sm24-deh4-zutritt.webp';
 import bildDeH5 from './kopf/sm24-deh5-tuer.webp';
+import bildE01 from './beispiele/sm24-e01-schluessel-schritt2.webp';
+import bildE02 from './beispiele/sm24-e02-schluessel-schritt3.webp';
+import bildE03 from './beispiele/sm24-e03-schluessel-schritt4.webp';
+import bildE04 from './beispiele/sm24-e04-autoschluessel-schritt2.webp';
+import bildE05 from './beispiele/sm24-e05-autoschluessel-schritt3.webp';
+import bildE06 from './beispiele/sm24-e06-autoschluessel-schritt4.webp';
+import bildF02 from './fahrzeugklassen/sm24-f02-klasse-motorrad.webp';
 import bildF03 from './fahrzeugklassen/sm24-f03-klasse-roller.webp';
 import bildF04 from './fahrzeugklassen/sm24-f04-klasse-e-scooter.webp';
 import bildF05 from './fahrzeugklassen/sm24-f05-klasse-seniorenmobil.webp';
@@ -61,7 +69,27 @@ import bildK23 from './kategorien/sm24-k23-profilzylinder-wendeschluessel.webp';
 import bildK24 from './kategorien/sm24-k24-elektronischer-zylinder.webp';
 import bildK25 from './kategorien/sm24-k25-fenster-zusatzschloss.webp';
 import bildK26 from './kategorien/sm24-k26-vorhangschloss-messing.webp';
+import bildK27 from './kategorien/sm24-k27-schluesseltresor.webp';
 import bildK28 from './kategorien/sm24-k28-tuerschlossantrieb.webp';
+import bildK29 from './kategorien/sm24-k29-einsteckschloss-buntbart.webp';
+import bildK30 from './kategorien/sm24-k30-mehrfachverriegelung.webp';
+import bildK32 from './kategorien/sm24-k32-kastenzusatzschloss.webp';
+import bildK33 from './kategorien/sm24-k33-bandseitensicherung.webp';
+import bildK34 from './kategorien/sm24-k34-tuerschliesser-oben.webp';
+import bildK35 from './kategorien/sm24-k35-bodentuerschliesser.webp';
+import bildK37 from './kategorien/sm24-k37-panikstange.webp';
+import bildK38 from './kategorien/sm24-k38-notausgang-stossplatte.webp';
+import bildK39 from './kategorien/sm24-k39-fluchttueranlage.webp';
+import bildK40 from './kategorien/sm24-k40-wechselgarnitur.webp';
+import bildK41 from './kategorien/sm24-k41-schutzbeschlag.webp';
+import bildK42 from './kategorien/sm24-k42-elektronischer-beschlag.webp';
+import bildK43 from './kategorien/sm24-k43-motorschloss.webp';
+import bildK44 from './kategorien/sm24-k44-tueroeffner.webp';
+import bildK45 from './kategorien/sm24-k45-kategorie-einsteckschloesser.webp';
+import bildK46 from './kategorien/sm24-k46-kategorie-zusatzschloesser.webp';
+import bildK47 from './kategorien/sm24-k47-kategorie-tuerschliesser.webp';
+import bildK48 from './kategorien/sm24-k48-kategorie-vorhangschloesser.webp';
+import bildK49 from './kategorien/sm24-k49-kategorie-schluesseltresore.webp';
 import bildL01 from './leistungen/sm24-l01-autoschluessel-schluesselarten.webp';
 import bildL02 from './leistungen/sm24-l02-autoschluessel-transponder.webp';
 import bildL03 from './leistungen/sm24-l03-autoschluessel-rohlinge.webp';
@@ -91,9 +119,11 @@ import bildL28 from './leistungen/sm24-l28-sicherheitstechnik-hauseingang.webp';
 import bildL29 from './leistungen/sm24-l29-vor-ort-zylindertausch.webp';
 import bildL30 from './leistungen/sm24-l30-tuer-profilzylinder.webp';
 import bildL31 from './leistungen/sm24-l31-tuer-einsteckschloss.webp';
+import bildL32 from './leistungen/sm24-l32-tuer-mehrfachverriegelung.webp';
 import bildL33 from './leistungen/sm24-l33-tuer-schutzbeschlag.webp';
 import bildL34 from './leistungen/sm24-l34-tuer-zusatzschloss.webp';
 import bildL35 from './leistungen/sm24-l35-tuer-tuerschliesser.webp';
+import bildL36 from './leistungen/sm24-l36-tuer-panik-fluchttuer.webp';
 import bildL37 from './leistungen/sm24-l37-tuer-reparatur.webp';
 import bildL38 from './leistungen/sm24-l38-tuer-beratung.webp';
 import bildL39 from './leistungen/sm24-l39-tuer-montage.webp';
@@ -191,6 +221,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 704,
     hoehe: 704,
     alt: 'Zeichnung eines Profil-Doppelzylinders mit zwei gleichen Schlüsseln davor',
+    symbolbild: false,
+  },
+  A04: {
+    id: 'A04',
+    datei: bildA04,
+    pfad: 'src/bilder/aufgaben/sm24-a04-aufgabe-schliessanlage.webp',
+    breite: 704,
+    hoehe: 704,
+    alt: 'Zeichnung eines Mehrfamilienhaus-Modells mit einem Schlüsselring mit vier Zylinderschlüsseln davor',
     symbolbild: false,
   },
   A05: {
@@ -425,6 +464,69 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 2560,
     hoehe: 960,
     alt: 'Massive Holztür mit Edelstahldrücker und Langschild, einen Spalt geöffnet',
+    symbolbild: false,
+  },
+  E01: {
+    id: 'E01',
+    datei: bildE01,
+    pfad: 'src/bilder/beispiele/sm24-e01-schluessel-schritt2.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Zeichnung: Zylinderschlüssel flach von oben, Reide und Bart vollständig',
+    symbolbild: false,
+  },
+  E02: {
+    id: 'E02',
+    datei: bildE02,
+    pfad: 'src/bilder/beispiele/sm24-e02-schluessel-schritt3.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Zeichnung: gewendeter Zylinderschlüssel mit eingeprägter Nummer auf der Reide',
+    symbolbild: false,
+  },
+  E03: {
+    id: 'E03',
+    datei: bildE03,
+    pfad: 'src/bilder/beispiele/sm24-e03-schluessel-schritt4.webp',
+    breite: 1920,
+    hoehe: 1920,
+    alt: 'Zeichnung: Blick von vorn auf die Spitze eines angelehnten Zylinderschlüssels mit erkennbarem Profil',
+    symbolbild: false,
+  },
+  E04: {
+    id: 'E04',
+    datei: bildE04,
+    pfad: 'src/bilder/beispiele/sm24-e04-autoschluessel-schritt2.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Zeichnung: Klappschlüssel eines Autos mit Tastenseite von oben und ausgeklapptem Bart',
+    symbolbild: false,
+  },
+  E05: {
+    id: 'E05',
+    datei: bildE05,
+    pfad: 'src/bilder/beispiele/sm24-e05-autoschluessel-schritt3.webp',
+    breite: 1920,
+    hoehe: 1080,
+    alt: 'Zeichnung: Rückseite eines Autoschlüssels mit eingeprägter Nummer auf dem Gehäuse',
+    symbolbild: false,
+  },
+  E06: {
+    id: 'E06',
+    datei: bildE06,
+    pfad: 'src/bilder/beispiele/sm24-e06-autoschluessel-schritt4.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Zeichnung: Blick von vorn auf die Spitze eines ausgeklappten Autoschlüsselbarts mit erkennbarem Profil, gehalten von einer Hand',
+    symbolbild: false,
+  },
+  F02: {
+    id: 'F02',
+    datei: bildF02,
+    pfad: 'src/bilder/fahrzeugklassen/sm24-f02-klasse-motorrad.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Generisches Naked-Bike in Graphit ohne Markenzeichen',
     symbolbild: false,
   },
   F03: {
@@ -724,6 +826,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Vorhangschloss aus Messing mit geschlossenem Bügel und zwei Schlüsseln',
     symbolbild: true,
   },
+  K27: {
+    id: 'K27',
+    datei: bildK27,
+    pfad: 'src/bilder/kategorien/sm24-k27-schluesseltresor.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Schlüsseltresor mit vier gerändelten Zahlenrädern und geschlossener Front, davor ein Schlüssel',
+    symbolbild: true,
+  },
   K28: {
     id: 'K28',
     datei: bildK28,
@@ -731,6 +842,177 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1200,
     hoehe: 900,
     alt: 'Motorischer Türschlossantrieb auf der Innenseite einer weißen Haustür unter dem Türdrücker',
+    symbolbild: true,
+  },
+  K29: {
+    id: 'K29',
+    datei: bildK29,
+    pfad: 'src/bilder/kategorien/sm24-k29-einsteckschloss-buntbart.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Einsteckschloss mit Schlüsselloch für einen Buntbartschlüssel und ein Buntbartschlüssel davor',
+    symbolbild: true,
+  },
+  K30: {
+    id: 'K30',
+    datei: bildK30,
+    pfad: 'src/bilder/kategorien/sm24-k30-mehrfachverriegelung.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Kante einer geöffneten Haustür mit langem Stulp, Hauptschloss und zwei Zusatzriegeln',
+    symbolbild: true,
+  },
+  K32: {
+    id: 'K32',
+    datei: bildK32,
+    pfad: 'src/bilder/kategorien/sm24-k32-kastenzusatzschloss.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Kastenzusatzschloss innen auf einer Wohnungstür mit Schließkasten am Rahmen',
+    symbolbild: true,
+  },
+  K33: {
+    id: 'K33',
+    datei: bildK33,
+    pfad: 'src/bilder/kategorien/sm24-k33-bandseitensicherung.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Geöffnete Haustür mit zwei Stahlbolzen an der Bandseite und Gegenstücken im Rahmen',
+    symbolbild: true,
+  },
+  K34: {
+    id: 'K34',
+    datei: bildK34,
+    pfad: 'src/bilder/kategorien/sm24-k34-tuerschliesser-oben.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Türschließer oben auf einer weißen Tür mit Gestänge zum Rahmen',
+    symbolbild: true,
+  },
+  K35: {
+    id: 'K35',
+    datei: bildK35,
+    pfad: 'src/bilder/kategorien/sm24-k35-bodentuerschliesser.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Glastür mit Bodentürschließer, dessen Deckplatte bündig im Boden liegt',
+    symbolbild: true,
+  },
+  K37: {
+    id: 'K37',
+    datei: bildK37,
+    pfad: 'src/bilder/kategorien/sm24-k37-panikstange.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Innenseite einer grauen Stahltür mit waagerechter Panikstange',
+    symbolbild: true,
+  },
+  K38: {
+    id: 'K38',
+    datei: bildK38,
+    pfad: 'src/bilder/kategorien/sm24-k38-notausgang-stossplatte.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Innenseite einer Tür mit Stoßplatte für den Notausgang',
+    symbolbild: true,
+  },
+  K39: {
+    id: 'K39',
+    datei: bildK39,
+    pfad: 'src/bilder/kategorien/sm24-k39-fluchttueranlage.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Fluchttür mit grünem Auslöseelement an der Wand daneben',
+    symbolbild: true,
+  },
+  K40: {
+    id: 'K40',
+    datei: bildK40,
+    pfad: 'src/bilder/kategorien/sm24-k40-wechselgarnitur.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Wechselgarnitur aus Edelstahl mit festem Knauf und Drücker auf Rosetten',
+    symbolbild: true,
+  },
+  K41: {
+    id: 'K41',
+    datei: bildK41,
+    pfad: 'src/bilder/kategorien/sm24-k41-schutzbeschlag.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Schutzbeschlag aus Edelstahl mit Knauf und offener Zylinderöffnung',
+    symbolbild: true,
+  },
+  K42: {
+    id: 'K42',
+    datei: bildK42,
+    pfad: 'src/bilder/kategorien/sm24-k42-elektronischer-beschlag.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Elektronischer Langschildbeschlag mit Drücker und dunklem Lesefeld',
+    symbolbild: true,
+  },
+  K43: {
+    id: 'K43',
+    datei: bildK43,
+    pfad: 'src/bilder/kategorien/sm24-k43-motorschloss.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Einsteckschloss mit eingebautem Motor und Kabel',
+    symbolbild: true,
+  },
+  K44: {
+    id: 'K44',
+    datei: bildK44,
+    pfad: 'src/bilder/kategorien/sm24-k44-tueroeffner.webp',
+    breite: 1200,
+    hoehe: 900,
+    alt: 'Elektrischer Türöffner mit beweglicher Falle und zwei Anschlussdrähten',
+    symbolbild: true,
+  },
+  K45: {
+    id: 'K45',
+    datei: bildK45,
+    pfad: 'src/bilder/kategorien/sm24-k45-kategorie-einsteckschloesser.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Einsteckschloss und Stulp einer Mehrfachverriegelung nebeneinander',
+    symbolbild: true,
+  },
+  K46: {
+    id: 'K46',
+    datei: bildK46,
+    pfad: 'src/bilder/kategorien/sm24-k46-kategorie-zusatzschloesser.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Aufgesetzter Schlosskasten mit Drehknauf und kleines Fensterschloss mit Schlüssel',
+    symbolbild: true,
+  },
+  K47: {
+    id: 'K47',
+    datei: bildK47,
+    pfad: 'src/bilder/kategorien/sm24-k47-kategorie-tuerschliesser.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Obenliegender Türschließer mit Gestänge und Haftmagnet mit Gegenplatte',
+    symbolbild: true,
+  },
+  K48: {
+    id: 'K48',
+    datei: bildK48,
+    pfad: 'src/bilder/kategorien/sm24-k48-kategorie-vorhangschloesser.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Zwei Vorhangschlösser aus Messing in zwei Breiten mit einem Schlüssel',
+    symbolbild: true,
+  },
+  K49: {
+    id: 'K49',
+    datei: bildK49,
+    pfad: 'src/bilder/kategorien/sm24-k49-kategorie-schluesseltresore.webp',
+    breite: 960,
+    hoehe: 960,
+    alt: 'Geöffneter Schlüsseltresor mit gerändelten Zahlenrädern und einem Schlüssel am Haken',
     symbolbild: true,
   },
   L01: {
@@ -994,6 +1276,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     alt: 'Stulp eines Einsteckschlosses mit Falle und Riegel an der Kante einer hellgrauen Wohnungstür',
     symbolbild: false,
   },
+  L32: {
+    id: 'L32',
+    datei: bildL32,
+    pfad: 'src/bilder/leistungen/sm24-l32-tuer-mehrfachverriegelung.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Stulp einer Mehrfachverriegelung mit mehreren Verriegelungspunkten an der Kante einer Haustür aus Eiche',
+    symbolbild: false,
+  },
   L33: {
     id: 'L33',
     datei: bildL33,
@@ -1019,6 +1310,15 @@ export const BILDREGISTER: Readonly<Record<string, BildEintrag>> = {
     breite: 1920,
     hoehe: 1440,
     alt: 'Obentürschließer mit Gleitschiene an einer halb geöffneten weißen Tür',
+    symbolbild: false,
+  },
+  L36: {
+    id: 'L36',
+    datei: bildL36,
+    pfad: 'src/bilder/leistungen/sm24-l36-tuer-panik-fluchttuer.webp',
+    breite: 1920,
+    hoehe: 1440,
+    alt: 'Fluchttür mit Panikstange in einem hellen Flur',
     symbolbild: false,
   },
   L37: {

@@ -8,7 +8,7 @@ import type { ImageSlot, Tutorial } from '@/lib/types';
 import { belegteSchritte } from '@/lib/tutorials/tutorials';
 import { visualFuerMotiv } from '@/lib/visual/motiv';
 
-import { SCHRITT_BILD_EINZUG, SCHRITT_BILD_KLASSE, SCHRITT_BILD_SIZES } from './schritt-bild';
+import { SCHRITT_BILD_EINZUG, SCHRITT_BILD_KLASSE, SCHRITT_BILD_SIZES, beispielZeichnungId } from './schritt-bild';
 import { VideoHinweis } from './video-hinweis';
 
 /** Generatoren, deren Zeichnung selbst das Motiv ist: Schließplan und Messhilfe Maß A/B. */
@@ -17,7 +17,8 @@ const FUNKTIONSZEICHNUNGEN = new Set(['schliessplan', 'zylinder-mass']);
 /**
  * Schemata und Messhilfen bleiben Funktionszeichnungen (A-092-41; Dokument 09, Abschnitt 3.14: „Zeichnungen im
  * Tutorial (Maß A/B, Schemata) bleiben, wo der Text sie erklärt“). Die Stelle mit Zeichnung, sonst `null`: Dann
- * zeigt der Bildrahmen das Foto oder den ruhigen Platzhalter (Beispielfotos sind Sache des Inhabers, G-45).
+ * zeigt der Bildrahmen das Foto, die Zeichnung aus dem Bildregister oder den ruhigen Platzhalter (Fotos sind Sache
+ * des Inhabers, G-45).
  */
 export function funktionszeichnung(slot: ImageSlot): ImageSlot | null {
   if (slot.bild?.url) return null;
@@ -148,9 +149,19 @@ export function TutorialInhalt({ tutorial, ratgeber, pdf, videosFrei = false }: 
   );
 }
 
-/** Bild eines Schritts: Funktionszeichnung, wo das Motiv eine ist; sonst Foto oder ruhiger Platzhalter. */
+/**
+ * Bild eines Schritts: Funktionszeichnung, wo das Motiv eine ist; sonst Foto, Zeichnung aus dem Bildregister
+ * (`beispielZeichnungId`) oder ruhiger Platzhalter.
+ */
 function SchrittBild({ slot }: { slot: ImageSlot }) {
   const zeichnung = funktionszeichnung(slot);
   if (zeichnung) return <ImagePlaceholder slot={zeichnung} sizes={SCHRITT_BILD_SIZES} />;
-  return <Bildrahmen foto={fotoDerStelle(slot)} ratio={slot.ratio} sizes={SCHRITT_BILD_SIZES} />;
+  return (
+    <Bildrahmen
+      foto={fotoDerStelle(slot)}
+      bildId={beispielZeichnungId(slot.motif)}
+      ratio={slot.ratio}
+      sizes={SCHRITT_BILD_SIZES}
+    />
+  );
 }
