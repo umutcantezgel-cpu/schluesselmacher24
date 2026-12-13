@@ -11,6 +11,7 @@ import { BERLIN } from './berlin';
 import { BIELEFELD } from './bielefeld';
 import { BOCHUM } from './bochum';
 import { BONN } from './bonn';
+import { BRAUNSCHWEIG } from './braunschweig';
 import { DORTMUND } from './dortmund';
 import { DRESDEN } from './dresden';
 import { DUESSELDORF } from './duesseldorf';
@@ -56,6 +57,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   MUENSTER,
   KARLSRUHE,
   AUGSBURG,
+  BRAUNSCHWEIG,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

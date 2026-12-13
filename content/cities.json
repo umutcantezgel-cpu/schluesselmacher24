@@ -891,5 +891,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "braunschweig",
+    "slug": "braunschweig",
+    "city": "Braunschweig",
+    "state": "Niedersachsen",
+    "gemeindeschluessel": "03101000",
+    "localIntro": "Nach Braunschweig liefern wir Schließanlagen, Halbzylinder und Schlüssel nach Code aus unserer Werkstatt. Die Seite ordnet die Anschlussbedingungen der Feuerwehr Braunschweig für Feuerwehrschließung, Depot und Informationssystem ein und erklärt, was der städtische Antrag für Arbeiten am Baudenkmal abfragt. Vor Ort sind wir in Braunschweig nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Braunschweig: Feuerwehrschließung",
+      "description": "Wie die Feuerwehrschließung in Braunschweig geliefert und wieder eingezogen wird, was ins FSD 3 darf und was der städtische Denkmalantrag abfragt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
