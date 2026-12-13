@@ -7,7 +7,7 @@
  * und verlangen für Transponder im Depot Nachweise bis zum Explosionsschutz. Das trägt die ersten beiden Abschnitte.
  * Danach eine Tabelle, wer an welcher Stelle welchen Schlüssel hat, weil der Betreiber für mehrere Feuerwehrzylinder
  * zahlt und keinen Schlüssel bekommt. Die Depotvereinbarung folgt als Schrittfolge vom Versicherer bis zur
- * Nullstellung bei der Kündigung. Dann ein Denkmallistenblatt aus einer Zechenkolonie und der Anteil der Wohnungen in
+ * Rückstellung der Schließung bei der Kündigung. Dann ein Denkmallistenblatt aus einer Zechenkolonie und der Anteil der Wohnungen in
  * Mehrfamilienhäusern nach der NRW.BANK. Eine Gestaltungssatzung mit Türregeln haben wir nicht gefunden; die Seite sagt
  * das. Keine Umlandzeichnung.
  */
@@ -18,14 +18,14 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
   slug: 'muelheim-an-der-ruhr',
   gemeindeschluessel: '05117000',
   stand: '2026-12-13',
-  titel: 'Schließanlagen für Mülheim an der Ruhr: Generalschließanlage, Transponder im Depot und Zechenhaus',
+  titel: 'Generalschließanlage nach Vorgabe der Feuerwehr Mülheim an der Ruhr: Depot, Transponder und Vereinbarung',
   kurzantwort:
     'Ist die Brandmeldeanlage Ihres Mülheimer Gebäudes auf die Feuerwehr aufgeschaltet, braucht das Objekt eine Generalschließanlage, und ins Depot kommen grundsätzlich zwei Generalschlüssel. Diese Anlage bauen wir in {werkstatt} nach Ihrem Schließplan, Nachschlüssel für eine vorhandene Anlage nur gegen deren Sicherungskarte, die Ihre Berechtigung belegt.',
   informationsgewinn: [
     'Dass die Feuerwehr Mülheim für aufgeschaltete Brandmeldeanlagen ausdrücklich eine Generalschließanlage verlangt, mit grundsätzlich zwei Generalschlüsseln im Depot, die je ein Zylinder der Objektschließanlage überwacht, und höchstens drei Schließungen im Objekt.',
     'Welche Bedingungen ein Transponder im Mülheimer Depot erfüllen muss: verklebtes Gehäuse IP 66, regelmäßige Funktionsprüfung, zugelassene Aufnahme ohne Hilfszylinder, Prüfung nach den genannten Normen zum Explosionsschutz.',
     'Wer an Depot-Innentür, Freischaltelement, Leiterhalterung, Doppelboden-Hebergehäuse und Informationssystem welche Schließung hat, wer sie bezahlt und dass der Betreiber für den Zylinder am Freischaltelement keinen Schlüssel bekommt.',
-    'Wie die Depotvereinbarung abläuft: Anzeige beim Versicherer, Einlegen der Schlüssel mit Protokoll, gebührenpflichtige Wartung mit der Feuerwehr, Kündigung mit vier Wochen Frist und Rückstellung der Schließung auf die Nullstellung.',
+    'Wie die Depotvereinbarung abläuft: Anzeige beim Versicherer, Einlegen der Schlüssel mit Protokoll, gebührenpflichtige Wartung mit der Feuerwehr, Kündigung mit vier Wochen Frist und Rückstellung der Schließung in ihre Ausgangsstellung.',
     'Wie hoch der Anteil der Wohnungen in Mehrfamilienhäusern in Mülheim im Vergleich zum Land ist.',
   ],
   kopfzeichnung: null,
@@ -47,7 +47,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
               belege: ['mh-ab'],
             },
             {
-              text: 'In Absprache mit der Feuerwehr wird dazu ein Feuerwehrschlüsseldepot der Bauart FSD 3 eingebaut, zusammen mit einem zusätzlichen Freischaltelement.',
+              text: 'In Absprache mit der Feuerwehr wird dazu ein Feuerwehrschlüsseldepot der Bauart FSD 3 eingebaut, ein Schlüsseltresor für die Feuerwehr, zusammen mit einem zusätzlichen Freischaltelement. Dieses hat eine Aufnahme für einen Profil-Halbzylinder, und die Brandmeldeanlage führt es als eigene Meldergruppe.',
               belege: ['mh-ab'],
             },
           ],
@@ -58,13 +58,13 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
             {
               fundstelle: 'Ziffer 1.5.1 AB',
               geltung: 'Schließung des Depots',
-              text: 'Das FSD 3 bekommt mindestens eine Doppelschließung. In begründeten Einzelfällen wird nach Absprache mit der Feuerwehr eine Mehrfachschließung nötig.',
-              belege: ['mh-ab'],
+              text: 'Das FSD 3 bekommt grundsätzlich mindestens eine Doppelschließung, in begründeten Einzelfällen nach Absprache eine Mehrfachschließung. Nach der Vereinbarung liegen in der Regel zwei Generalschlüssel im Depot, jeder in einem eigenen Zylinder Ihrer Schließanlage überwacht.',
+              belege: ['mh-ab', 'mh-vereinbarung'],
             },
             {
               fundstelle: 'Ziffer 1.6.1 AB',
               geltung: 'Bund je Aufnahmezylinder',
-              text: 'Für jeden Aufnahmezylinder liegt ein Generalschlüsselbund im Depot, mit höchstens drei Schlüsseln. Welche Schlüssel für die Zugänge gebraucht werden, wird im Planungsgespräch abgestimmt.',
+              text: 'Ein Aufnahmezylinder ist ein Zylinder Ihrer Schließanlage im Depot, in dem ein Generalschlüssel steckt und überwacht wird. Der Generalschlüsselbund je Aufnahmezylinder hat höchstens drei Schlüssel. Welche Schlüssel für die Zugänge gebraucht werden, wird im Planungsgespräch abgestimmt.',
               belege: ['mh-ab'],
             },
             {
@@ -82,7 +82,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
             {
               fundstelle: 'Anhang A, Vereinbarung',
               geltung: 'Schließungen im Objekt',
-              text: 'Mehr als drei unterschiedliche Schließungen im Objekt, und damit mehr als drei verschiedene Objektschlüssel im Depot, sieht die Vereinbarung nicht vor. Die Schlüssel öffnen den direkten Weg zur Brandmelderzentrale und zu allen Sicherungsbereichen.',
+              text: 'Mehr als drei unterschiedliche Schließungen im Objekt, und damit mehr als drei verschiedene Objektschlüssel im Depot, sieht die Vereinbarung nicht vor. Die Schlüssel öffnen den direkten Weg zur Brandmelderzentrale und zu allen Sicherungsbereichen der Brandmeldeanlage.',
               belege: ['mh-vereinbarung'],
             },
             {
@@ -115,7 +115,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
             {
               zellen: [
                 'Gehäuse',
-                'verklebt, in Schutzart IP 66, also staubdicht und gegen starkes Strahlwasser geschützt',
+                'verklebt und in Schutzart IP 66 ausgeführt',
               ],
               belege: ['mh-ab'],
             },
@@ -136,17 +136,17 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
             {
               zellen: [
                 'Explosionsschutz',
-                'geprüft nach Richtlinie 94/9/EG, DIN EN 50014 und DIN EN 50020 (Eigensicherheit)',
+                'geprüft nach Richtlinie 94/9/EG, DIN EN 50014 und DIN EN 50020',
               ],
               belege: ['mh-ab'],
             },
           ],
-          fussnote: 'Hinweis zu Ziffer 1.6.1 der Anschlussbedingungen.',
+          fussnote: 'Hinweis zu Ziffer 1.6.1 der Anschlussbedingungen, Stand August 2021. Die Normen sind so genannt, wie die Feuerwehr sie damals angab.',
         },
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Fragen Sie vor der Bestellung bei der Feuerwehr nach, welche Prüfnachweise zum Explosionsschutz sie für einen neuen Transponder annimmt, und bitten Sie um eine schriftliche Antwort.',
+          text: 'Unser Rat: Fragen Sie vor der Bestellung bei der Feuerwehr nach, welche Prüfnachweise zum Explosionsschutz sie heute für einen neuen Transponder annimmt. Bitten Sie um eine schriftliche Antwort.',
         },
         {
           art: 'verweis',
@@ -163,7 +163,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
       teile: [
         {
           art: 'tabelle',
-          titel: 'Schließungen am und neben dem Depot',
+          titel: 'Feuerwehrschließungen im und am Objekt',
           spalten: ['Stelle', 'Schloss oder Zylinder', 'Schlüssel'],
           zeilen: [
             {
@@ -232,7 +232,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
     },
     {
       id: 'vereinbarung-muelheim',
-      titel: 'Depotvereinbarung in Mülheim: Versicherer, Protokoll, Wartung, Nullstellung',
+      titel: 'Depotvereinbarung in Mülheim: Versicherer, Protokoll, Wartung, Kündigung',
       teile: [
         {
           art: 'schritte',
@@ -260,7 +260,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
             },
             {
               titel: 'Kündigen',
-              text: 'Beide Seiten können jederzeit mit vier Wochen Frist und ohne Gründe kündigen. Die Feuerwehr öffnet dann das Depot in Ihrem Beisein, stellt die Schließung auf die Nullstellung zurück und protokolliert, welche Schlüssel Sie entnehmen.',
+              text: 'Beide Seiten können jederzeit mit vier Wochen Frist und ohne Gründe kündigen. Die Feuerwehr öffnet dann das Depot in Ihrem Beisein, stellt die Schließung in ihre Ausgangsstellung zurück, im Wortlaut „0-Stellung“, und protokolliert, welche Schlüssel Sie entnehmen.',
               belege: ['mh-vereinbarung'],
             },
           ],
@@ -287,7 +287,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
     },
     {
       id: 'zechenhaus-muelheim',
-      titel: 'Haus in einer Zechenkolonie: die Eingangstüren im Denkmallistenblatt',
+      titel: 'Ein Denkmallistenblatt aus der Kolonie Wiesche: was es zu den Eingangstüren sagt',
       teile: [
         {
           art: 'absaetze',
@@ -338,7 +338,7 @@ export const MUELHEIM_AN_DER_RUHR: StadtHub = {
               text: 'Der Landeswert liegt bei 57,6 Prozent, Mülheim also deutlich darüber. Insgesamt zählt die Auswertung 91.229 Wohnungen in der Stadt.',
               belege: ['mh-nrwbank'],
               folge:
-                'Wo sich mehrere Parteien Haustür und Keller teilen, öffnet in einer Schließanlage jeder Wohnungsschlüssel auch die gemeinsamen Türen. Fehlt später ein Schlüssel, zeigt der Schließplan, welche Türen betroffen sind.',
+                'Wo sich mehrere Parteien Haustür und Keller teilen, kann in einer Zentralschlossanlage jeder Wohnungsschlüssel auch die gemeinsamen Türen öffnen. Fehlt später ein Schlüssel, zeigt der Schließplan, welche Türen betroffen sind.',
             },
           ],
         },

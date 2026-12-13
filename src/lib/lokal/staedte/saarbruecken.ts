@@ -18,7 +18,7 @@ export const SAARBRUECKEN: StadtHub = {
   slug: 'saarbruecken',
   gemeindeschluessel: '10041100',
   stand: '2026-12-13',
-  titel: 'Schließanlagen für Saarbrücken: Objektschlüssel im Depot, Feuerwehrschließung und Vereinbarung',
+  titel: 'Objektschlüssel für das Feuerwehrdepot in Saarbrücken: zwei Schlüsselsätze, Feuerwehrschließung und Vereinbarung',
   kurzantwort:
     'Im Feuerwehrschlüsseldepot liegen in Saarbrücken in der Regel zwei gleichwertige Schlüsselsätze zu höchstens drei Schlüsseln, jeder Satz untrennbar verbunden. Eine Schließanlage mit diesen Objektschlüsseln bauen wir in {werkstatt}, Nachschlüssel für eine vorhandene Anlage nur gegen ihre Sicherungskarte, den Nachweis zur Anlage.',
   informationsgewinn: [
@@ -44,7 +44,7 @@ export const SAARBRUECKEN: StadtHub = {
           art: 'regeln',
           regeln: [
             {
-              fundstelle: 'Ziffer 6 TAB Saarbrücken',
+              fundstelle: 'Ziffer 6 und 7 TAB Saarbrücken',
               geltung: 'Depot',
               text: 'Für die Objektschlüssel verlangt die Feuerwehr ein Feuerwehrschlüsseldepot der Klasse 3 mit VdS-Anerkennung, einen geprüften Schlüsseltresor in der Hauswand oder auf einer Säule. Wo es sitzt, wird im Planungsgespräch mit der Feuerwehr abgestimmt.',
               belege: ['sb-tab'],
@@ -103,7 +103,7 @@ export const SAARBRUECKEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Profilzylinder und Kastenschloss mit der Schließung „Feuerwehr Saarbrücken“ bestellt der Betreiber oder Eigentümer selbst. Vorher beantragt er bei der Feuerwehr formlos und schriftlich, die im Planungsgespräch festgelegten Schließungen freizugeben.',
+              text: 'Profilzylinder und Kastenumstellschloss mit der Schließung „Feuerwehr Saarbrücken“ bestellt der Betreiber oder Eigentümer selbst. Vorher beantragt er bei der Feuerwehr formlos und schriftlich, die im Planungsgespräch festgelegten Schließungen freizugeben.',
               belege: ['sb-tab'],
             },
             {
@@ -121,7 +121,7 @@ export const SAARBRUECKEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Das Freischaltelement ist ein Schalter neben dem Depot, als eigene Meldergruppe an die Brandmeldeanlage angeschlossen. Darin steckt ein Profil-Halbzylinder mit derselben Schließung, und es muss ohne Leiter erreichbar sein.',
+              text: 'Das Freischaltelement ist ein Schlüsselschalter für die Feuerwehr direkt neben dem Depot, als eigene Meldergruppe an die Brandmeldeanlage angeschlossen. Darin steckt ein Profil-Halbzylinder mit der Schließung „Feuerwehr Saarbrücken“, und es muss ohne Leiter erreichbar sein.',
               belege: ['sb-tab'],
             },
             {
@@ -133,7 +133,7 @@ export const SAARBRUECKEN: StadtHub = {
               belege: ['sb-tab'],
             },
             {
-              text: 'Liegt die Leiter im Informationszentrum, kann an dessen Tür eine Doppelschließung nötig sein. Auch der Heber für Doppelböden und separat angebrachte Hilfswerkzeuge bekommen eine Feuerwehrschließung.',
+              text: 'Liegt die Leiter im Informationszentrum, kann an dessen Tür eine Doppelschließung nötig sein, also ein Schloss, das der Feuerwehrschlüssel und ebenso ein Schlüssel des Objekts öffnet. Auch der Heber für Doppelböden und separat angebrachte Hilfswerkzeuge bekommen eine Feuerwehrschließung.',
               belege: ['sb-tab'],
             },
           ],
@@ -151,7 +151,7 @@ export const SAARBRUECKEN: StadtHub = {
       teile: [
         {
           art: 'tabelle',
-          titel: 'Was wann bei der Feuerwehr Saarbrücken vorliegen muss',
+          titel: 'Fristen bei der Feuerwehr Saarbrücken',
           spalten: ['Was', 'Frist', 'Fundstelle'],
           zeilen: [
             {
@@ -197,7 +197,7 @@ export const SAARBRUECKEN: StadtHub = {
               belege: ['sb-vereinbarung'],
             },
             {
-              text: 'Wird die Brandmeldeanlage abgeschaltet, baut die Feuerwehr alle Schlösser mit Feuerwehrschließung aus und gibt die Objektschlüssel an den Betreiber zurück.',
+              text: 'Wird die Brandmeldeanlage gekündigt oder abgeschaltet, teilen Sie das der Feuerwehr formlos schriftlich mit und vereinbaren einen Termin. Dabei werden alle Schließungen der Feuerwehr ausgebaut und ihr zur Verwahrung übergeben, den Objektschlüssel erhalten Sie zurück.',
               belege: ['sb-tab'],
             },
           ],
@@ -218,7 +218,7 @@ export const SAARBRUECKEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Für das Gründerzeitviertel in St. Arnual gilt eine Gestaltungssatzung vom 03.02.2015. Ihr Gebiet reicht von Hindenburg- und Elsässer Straße bis zur Saargemünder Straße und im Westen bis zur Präsident-Baltz-Straße.',
+              text: 'Für das Gründerzeitviertel in St. Arnual gilt eine Gestaltungssatzung vom 03.02.2015. Ihr Gebiet reicht von Hindenburg- und Elsässer Straße bis zur Saargemünder Straße und im Westen bis zur Präsident-Baltz-Straße. Die Gebäude selbst sichert nach ihrer Präambel die Erhaltungssatzung IV der Stadt, die Gestaltungssatzung schützt die Vorgärten.',
               belege: ['sb-arnual'],
             },
             {
@@ -230,7 +230,7 @@ export const SAARBRUECKEN: StadtHub = {
               belege: ['sb-arnual'],
             },
             {
-              text: 'Eine Abweichung kann die Stadt auf schriftlichen Antrag zulassen, wenn die Regel im Einzelfall zu einer offenbar nicht beabsichtigten Härte führt und die Ziele der Satzung gewahrt bleiben.',
+              text: 'Eine Abweichung kann die Stadt auf schriftlichen Antrag zulassen, wenn die Regel im Einzelfall zu einer offenbar nicht beabsichtigten Härte führt. Die Abweichung muss außerdem mit den öffentlichen Belangen und den Zielen der Satzung vereinbar sein.',
               belege: ['sb-arnual'],
             },
           ],

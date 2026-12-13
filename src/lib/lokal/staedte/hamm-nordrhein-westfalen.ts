@@ -18,7 +18,7 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
   stand: '2026-12-13',
   titel: 'Zylinder und Schließanlagen für Hamm: Haustüren in den Siedlungen, Denkmalbereiche und Entgelte der Feuerwehr',
   kurzantwort:
-    'In drei Hammer Siedlungen legen Satzungen fest, wie eine neue Haustür aussehen darf, und machen sonst genehmigungsfreie Änderungen genehmigungspflichtig, soweit sie dazu etwas regeln. Zylinder für alte und neue Türen schicken wir aus {werkstatt}, weitere Schlüssel für eine Schließanlage nur gegen deren Sicherungskarte als Nachweis Ihrer Berechtigung.',
+    'Für Siedlungen in Heessen, Wiescherhöfen und Herringen regeln drei Satzungen, wie eine neue Haustür aussieht, und machen solche Änderungen auch genehmigungspflichtig, wenn die Bauordnung keine Genehmigung verlangt. Zylinder für alte und neue Türen schicken wir aus {werkstatt}, weitere Schlüssel für eine Schließanlage nur gegen deren Sicherungskarte als Nachweis Ihrer Berechtigung.',
   informationsgewinn: [
     'Wie die drei Hammer Siedlungssatzungen für Heessen, Wiescherhöfen und Herringen die neue Haustür regeln, nebeneinander gestellt: Holz und Rahmentür, nachempfundene Form, ohne Metalleffekt.',
     'Dass alle drei Satzungen auch sonst genehmigungsfreie Änderungen genehmigungspflichtig machen und zu Schloss, Zylinder und Beschlag nichts sagen.',
@@ -36,7 +36,7 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
     {
       id: 'haustuer-siedlungen-hamm',
       titel: 'Neue Haustür in einer Hammer Siedlung: drei Satzungen, drei Maßstäbe',
-      lead: 'Für Siedlungen in Heessen, Wiescherhöfen und Herringen hat die Stadt Erhaltungs- und Gestaltungssatzungen erlassen. Alle drei regeln die Haustür, aber verschieden streng.',
+      lead: 'Für Siedlungen in Heessen, Wiescherhöfen und Herringen hat die Stadt Erhaltungs- und Gestaltungssatzungen erlassen. Sie sollen das Bild der Siedlung bewahren und schreiben dafür Bauteile wie die Haustür vor, verschieden streng.',
       teile: [
         {
           art: 'tabelle',
@@ -46,23 +46,23 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
             {
               zellen: [
                 'Heessen: Siedlungen der ehemaligen Zeche Sachsen (Volkswohnungen Vor dem Tore, Neue Kolonie, Vogelsang, Alte Kolonie)',
-                'Alte Hauseingangstüren bleiben erhalten. Eine neue Tür muss Form und Konstruktion der ursprünglichen nachempfunden sein, Lichtöffnungen nur im oberen Drittel. In Vogelsang sind nur Holztüren als Rahmentür zulässig.',
-                '§ 9 Abs. 7',
+                'Alte Hauseingangstüren bleiben erhalten. Eine neue Tür muss Form und Konstruktion der ursprünglichen nachempfunden sein, Glas nur im oberen Drittel. In Vogelsang sind nur Holztüren als Rahmentür zulässig, also mit Rahmen und eingesetzter Füllung. Die Farbe der Tür steht in Anlage 3.',
+                '§ 9 Abs. 7 und 10',
               ],
               belege: ['hamm-heessen'],
             },
             {
               zellen: [
                 'Wiescherhöfen in Pelkum',
-                'Alte Hauseingangstüren sind zu erhalten und zu pflegen. Neue Türen sind aus Holz und entsprechen der ursprünglichen Rahmentür, Lichtöffnungen nur im oberen Drittel. Stahl, Leichtmetall, Kunststoff und große Glasflächen sind unzulässig, außer beim Gebäudetyp H in Wasserfall, Röttgersbank und Wielandstraße.',
-                '§ 8 Abs. 6',
+                'Alte Hauseingangstüren sind zu erhalten und zu pflegen. Neue Türen sind aus Holz und entsprechen der ursprünglichen Rahmentür, Glas nur im oberen Drittel. Türen aus Stahl, Leichtmetall oder Kunststoff und Türen mit großer Glasfläche sind unzulässig. Nur beim Gebäudetyp H in Wasserfall, Röttgersbank und Wielandstraße sind Kunststofftüren und kunststoffbeschichtete Aluminiumtüren erlaubt. Die Farben legt der Farbenplan in Anlage 4 fest.',
+                '§ 8 Abs. 6 und 11',
               ],
               belege: ['hamm-wiescherhoefen'],
             },
             {
               zellen: [
-                'Herringen: Alte, Neue und Bever Kolonie',
-                'Neue Haustüren ohne Metalleffekt sind zulässig. Die Farbe steht im Farbenplan der Satzung, Doppelhäuser und Hausgruppen werden einheitlich gestaltet.',
+                'Herringen: Siedlung „Alte Kolonie“, Straßen nach § 1 Abs. 1',
+                'Neue Haustüren sind zulässig, wenn sie nicht metallisch wirken. Die Farbe steht im Farbenplan der Satzung, Doppelhäuser und Hausgruppen werden einheitlich gestaltet.',
                 '§ 7 Abs. 4 und 6, § 5 Abs. 4',
               ],
               belege: ['hamm-herringen'],
@@ -74,7 +74,7 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'In allen drei Siedlungen bleiben die Maueröffnungen für Haustüren in Größe und Form, wie sie sind. Heessen schützt außerdem Türpfeiler, Türlaibungen und Oberlichter im Original, sie dürfen auch nicht verdeckt werden.',
+              text: 'An der Straßen- und Seitenfassade dürfen die Maueröffnungen für Haustüren in Größe und Form nicht verändert werden, Ausnahmen nennen die Satzungen nur eng. Heessen schützt außerdem Türpfeiler, Türlaibungen und Oberlichter im Original, sie dürfen auch nicht verdeckt werden.',
               belege: ['hamm-heessen', 'hamm-wiescherhoefen', 'hamm-herringen'],
             },
             {
@@ -147,11 +147,15 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
     },
     {
       id: 'denkmalbereiche-hamm',
-      titel: 'Denkmalbereiche Markgrafenufer und Ostring: bauzeitliche Türblätter zählen',
+      titel: 'Denkmalbereich Markgrafenufer in Kraft, Ostring im Entwurf',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
+            {
+              text: 'Ein Denkmalbereich schützt nach dem Landesgesetz eine Gruppe von Gebäuden samt Straßen, Plätzen und Grün, auch wenn kein einzelnes Haus selbst ein Denkmal ist.',
+              belege: ['nrw-dschg'],
+            },
             {
               text: 'Die Denkmalbereichssatzung Nr. 1 Markgrafenufer ist mit ihrer Bekanntmachung in Kraft getreten, die am 24. August 2024 erschienen ist. Für die Flurstücke darin gelten seitdem die Vorschriften des Denkmalschutzgesetzes.',
               belege: ['hamm-markgrafenufer'],
@@ -183,7 +187,7 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Wer an einem bauzeitlichen Türblatt nur den Zylinder tauscht, lässt die Tür selbst unberührt. Vor Arbeiten an Türblatt, Schloss oder Tor fragen Sie besser die Untere Denkmalbehörde.',
+          text: 'Wer an einem bauzeitlichen Türblatt nur den Zylinder gegen einen gleich langen in gleicher Oberfläche tauscht, verändert das Türbild kaum. Vor Arbeiten an Türblatt, Schloss oder Tor fragen Sie besser die Untere Denkmalbehörde.',
         },
         {
           art: 'einschaetzung',
@@ -247,7 +251,7 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
               einheit: 'Ein- und Zweifamilienhäuser, bewohnt von Haushalten mit einem Altersdurchschnitt ab 65 Jahren',
               text: 'Das sind etwa 23 Prozent dieser Häuser. Besonders viele stehen in Uentrop, Rhynern und Bockum-Hövel.',
               belege: ['hamm-masterplan'],
-              folge: 'Wechselt ein solches Haus den Eigentümer, weiß oft niemand genau, wie viele Schlüssel noch im Umlauf sind. Neue Zylinder für alle Außentüren, untereinander gleichschließend, beenden diese Unsicherheit.',
+              folge: 'Wechselt ein solches Haus den Eigentümer, wissen Sie nur, welche Schlüssel Ihnen übergeben wurden. Neue Zylinder für alle Außentüren, untereinander gleichschließend, schaffen hier Klarheit.',
             },
           ],
         },
@@ -271,7 +275,7 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
       titel: 'Erhaltungs- und Gestaltungssatzung für die Siedlungen Volkswohnungen Vor dem Tore, Neue Kolonie, Vogelsang und Alte Kolonie im Stadtbezirk Hamm-Heessen',
       herausgeber: 'Stadt Hamm, Ortsrecht',
       url: 'https://www.hamm.de/satzungen/satzungen/detail/115',
-      stand: 'vom 08.04.1991',
+      stand: 'vom 08.04.1991, auf hamm.de in der geltenden Fassung',
       abgerufen: '2026-12-13',
       art: 'satzung',
       gebiet: 'Siedlungen der ehemaligen Zeche Sachsen in Hamm-Heessen',
@@ -288,13 +292,23 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
     },
     {
       id: 'hamm-herringen',
-      titel: 'Erhaltungs- und Gestaltungssatzung für die Siedlungen Alte Kolonie, Neue Kolonie und Bever Kolonie in Hamm-Herringen',
+      titel: 'Satzung über die Erhaltung und die Gestaltung baulicher und sonstiger Anlagen im Bereich der Siedlung „Alte Kolonie“ in Hamm-Herringen',
       herausgeber: 'Stadt Hamm, Ortsrecht',
       url: 'https://www.hamm.de/satzungen/satzungen/detail/108',
       stand: '2. Änderung, beschlossen am 06.02.2007',
       abgerufen: '2026-12-13',
       art: 'satzung',
-      gebiet: 'Siedlungen in Hamm-Herringen nach § 1 der Satzung',
+      gebiet: 'Siedlung „Alte Kolonie“ in Hamm-Herringen, Straßen nach § 1 der Satzung',
+    },
+    {
+      id: 'nrw-dschg',
+      titel: 'Nordrhein-westfälisches Denkmalschutzgesetz (Denkmalschutzgesetz, DSchG NRW) vom 13. April 2022',
+      herausgeber: 'Land Nordrhein-Westfalen, recht.nrw.de',
+      url: 'https://recht.nrw.de/lrgv/gesetz/01092026-denkmalschutzgesetz-dschg-nrw',
+      stand: 'Fassung gültig ab 01.09.2026, § 2 Abs. 3',
+      abgerufen: '2026-12-13',
+      art: 'gesetz',
+      gebiet: 'Nordrhein-Westfalen',
     },
     {
       id: 'hamm-markgrafenufer',
@@ -335,7 +349,7 @@ export const HAMM_NORDRHEIN_WESTFALEN: StadtHub = {
     {
       id: 'hamm-masterplan',
       titel: 'Masterplan Wohnen, Endbericht',
-      herausgeber: 'Stadt Hamm, Stadtplanungsamt',
+      herausgeber: 'Stadt Hamm (Auftraggeberin), Endbericht des Instituts für Raumforschung & Immobilienwirtschaft',
       url: 'https://www.hamm.de/fileadmin/user_upload/Medienarchiv_neu/Dokumente/Stadtplanungsamt/Stadt_Region/Anlage_Masterplan_Wohnen_Endbericht.pdf',
       stand: 'Juni 2024, Daten zum 31.12.2022',
       abgerufen: '2026-12-13',

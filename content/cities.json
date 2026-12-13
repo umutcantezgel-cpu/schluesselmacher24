@@ -1213,7 +1213,7 @@
     "city": "Hamm",
     "state": "Nordrhein-Westfalen",
     "gemeindeschluessel": "05915000",
-    "localIntro": "Zylinder, Schließanlagen und Schlüssel für Hamm stellen wir in unserer Werkstatt her und liefern sie per Paket. Die Seite stellt die Haustür-Regeln der Siedlungssatzungen für Heessen, Wiescherhöfen und Herringen nebeneinander, erklärt die Denkmalbereiche Markgrafenufer und Ostring und nennt die Entgelte der Feuerwehr am Depot. Vor Ort arbeiten wir in Hamm nicht.",
+    "localIntro": "Zylinder, Schließanlagen und Schlüssel für Hamm stellen wir in unserer Werkstatt her und liefern sie per Paket. Die Seite stellt die Haustür-Regeln der Siedlungssatzungen für Heessen, Wiescherhöfen und Herringen nebeneinander, erklärt den Denkmalbereich Markgrafenufer und den Entwurf für den Ostring und nennt die Entgelte der Feuerwehr am Depot. Vor Ort arbeiten wir in Hamm nicht.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1224,7 +1224,7 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Hamm: Haustür in der Siedlung",
-      "description": "Wie eine neue Haustür in Heessen, Wiescherhöfen und Herringen aussehen darf, was der Denkmalbereich Ostring zu Türen sagt und was die Feuerwehr berechnet.",
+      "description": "Wie eine neue Haustür in Heessen, Wiescherhöfen und Herringen aussehen darf, was der Entwurf für den Ostring zu Türen sagt und was die Feuerwehr berechnet.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
