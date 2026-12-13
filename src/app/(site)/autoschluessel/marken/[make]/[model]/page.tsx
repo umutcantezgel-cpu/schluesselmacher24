@@ -22,6 +22,8 @@ import {
 import { standort } from '@/lib/rechtliches/firma';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { Accordion } from '@/components/ui/accordion';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
+import { fahrzeugWissen } from '@/lib/leistungen/wissen';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
@@ -558,6 +560,12 @@ export default async function ModelPage(props: PageProps) {
           <Accordion items={texte.faq} className="mt-8 max-w-4xl" />
         </Section>
       )}
+
+      {/* Fachbegriffe zu den Schlüsselarten dieses Modells, dieselben Sätze wie im Lexikon (M6-T09) */}
+      <LeistungsWissen
+        wissen={fahrzeugWissen(model.keyKinds, model.requiresVehicleOnSite)}
+        tone={texte.faq.length > 0 ? 'default' : 'muted'}
+      />
 
       {/* Was wir nicht wissen */}
       <Section tone="sunken" tight labelledBy="vorbehalt-titel">

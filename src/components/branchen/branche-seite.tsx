@@ -10,7 +10,8 @@ import { SchrittPillen } from '@/components/ui/schritt-pillen';
 import { GlyphHaken } from '@/components/visual/glyphen/haken';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { BRANCHEN_PFAD, anfrageHref, branchePfad, branchen, prueflistePfad, type Branche } from '@/lib/branchen';
-import { normAnker, normen } from '@/lib/portal/normen';
+import { wissenAus } from '@/lib/leistungen/wissen';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 
 import { PflichtenListe } from './pflichten';
 
@@ -49,8 +50,8 @@ export function BrancheSeite({ branche }: { branche: Branche }) {
   const crumbs = [BRANCHEN_CRUMB, { href: pfad, label: branche.name }];
   const anfrage = anfrageHref(branche);
   const pdf = prueflistePfad(branche.slug);
-  const verzeichnis = new Map(normen().map((norm) => [norm.id, norm]));
-  const regeln = branche.normen.flatMap((id) => verzeichnis.get(id) ?? []);
+  // Normen mit dem, was sie für Sie bedeuten, und die Fachbegriffe der Seite, dieselben Sätze wie im Portal (M6-T09).
+  const wissen = wissenAus({ normen: branche.normen, begriffe: branche.begriffe });
   const andere = branchen().filter((b) => b.slug !== branche.slug);
 
   return (
@@ -103,21 +104,7 @@ export function BrancheSeite({ branche }: { branche: Branche }) {
         <PflichtenListe pflichten={branche.pflichten} />
       </Section>
 
-      {regeln.length > 0 && (
-        <Section id="normen" labelledBy="normen-titel" tight>
-          <SectionHeading
-            id="normen-titel"
-            title="Normen und Regeln dazu"
-            lead="Was die Normen regeln und worauf Sie achten sollten, steht in unserem Normenverzeichnis."
-          />
-          <LinkListe
-            links={regeln.map((norm) => ({
-              href: `/informationsportal/normen#${normAnker(norm.id)}`,
-              titel: `${norm.kennung} · ${norm.kurz}`,
-            }))}
-          />
-        </Section>
-      )}
+      <LeistungsWissen wissen={wissen} />
 
       <Section id="loesungen" labelledBy="loesungen-titel" tone="muted">
         <SectionHeading id="loesungen-titel" title="Was oft passt" />

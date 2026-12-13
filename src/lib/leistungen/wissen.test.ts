@@ -4,7 +4,8 @@ import servicePages from '../../../content/service-pages.json';
 import { lexikon } from '@/lib/portal/lexikon';
 import { normen } from '@/lib/portal/normen';
 
-import { LEISTUNGS_WISSEN, leistungsWissen } from './wissen';
+import { LEISTUNGS_WISSEN, ZUTRITT_OBJEKT_BEGRIFFE, fahrzeugWissen, leistungsWissen } from './wissen';
+import { ZUTRITT_OBJEKTE } from '@/components/zutritt/objekte';
 
 describe('Normen und Fachbegriffe je Leistung', () => {
   it('ordnet nur vorhandene Leistungen, Normen und Begriffe zu', () => {
@@ -34,5 +35,36 @@ describe('Normen und Fachbegriffe je Leistung', () => {
   it('lässt Leistungen ohne eindeutigen Bezug ohne Abschnitt', () => {
     expect(leistungsWissen('alarmtechnik')).toBeNull();
     expect(leistungsWissen('technische-beratung')).toBeNull();
+  });
+});
+
+describe('Fachbegriffe für Marken- und Modellseiten (M6-T09)', () => {
+  it('nennt die Schlüsselarten des Datensatzes und immer den Nachweis', () => {
+    const ids = (wissen: ReturnType<typeof fahrzeugWissen>) => wissen?.begriffe.map((b) => b.id);
+    expect(ids(fahrzeugWissen(['mechanisch'], false))).toEqual(['bartschluessel', 'berechtigungsnachweis', 'fahrzeugschein']);
+    expect(ids(fahrzeugWissen(['funk', 'klappschluessel', 'keyless'], true))).toEqual([
+      'funkfernbedienung',
+      'klappschluessel',
+      'keyless',
+      'wegfahrsperre',
+      'anlernen',
+      'berechtigungsnachweis',
+      'fahrzeugschein',
+    ]);
+    // Jede Schlüsselart führt auf einen vorhandenen Lexikoneintrag.
+    const alle = fahrzeugWissen(['mechanisch', 'funk', 'klappschluessel', 'smart-key', 'keyless'], true);
+    expect(alle?.begriffe).toHaveLength(9);
+    expect(alle?.normen).toEqual([]);
+  });
+});
+
+describe('Fachbegriffe der Zutritt-Objektseiten (M6-T09)', () => {
+  it('jede Objektseite hat Begriffe, jeder Begriff steht im Lexikon', () => {
+    const begriffIds = new Set(lexikon().map((e) => e.id));
+    for (const objekt of ZUTRITT_OBJEKTE) {
+      const liste = ZUTRITT_OBJEKT_BEGRIFFE[objekt.slug] ?? [];
+      expect(liste.length, objekt.slug).toBeGreaterThanOrEqual(4);
+      for (const id of liste) expect(begriffIds.has(id), `${objekt.slug}: ${id}`).toBe(true);
+    }
   });
 });

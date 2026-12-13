@@ -14,6 +14,8 @@ import { aufzaehlung, eckdaten, leistungsPreise, markeIndexierbar, markenTexte, 
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading, wechselndeFlaechen } from '@/components/layout/section';
+import { LeistungsWissen, zeigtWissen } from '@/components/leistung/leistungs-wissen';
+import { fahrzeugWissen } from '@/lib/leistungen/wissen';
 import { FahrzeugNichtGefunden } from '@/components/fahrzeug-anfrage/nicht-gefunden';
 import { anfrageHref } from '@/components/autoschluessel/fahrzeug-ziel';
 import { ModellreihenListe, modellreihenDerMarke } from '../modellreihen';
@@ -89,7 +91,12 @@ export default async function MakePage(props: PageProps) {
   const modellreihen = modellreihenDerMarke(katalog, make);
   // Foto nur vom Inhaber (E08): Ohne Foto bleibt der Bildrahmen weg, statt einen leeren Platzhalter zu zeigen (R7, R12).
   const markenFoto = make.image ? fotoDerStelle(make.image) : undefined;
-  const [toneEinordnung, toneModelle, toneReihen, toneWeiter] = wechselndeFlaechen([true, true, modellreihen.length > 0, true], 'muted');
+  // Fachbegriffe zu allen Schlüsselarten der Marke (M6-T09), dieselben Sätze wie im Lexikon.
+  const wissen = fahrzeugWissen(keyKindsOfMake(make), make.models.some((m) => m.requiresVehicleOnSite));
+  const [toneEinordnung, toneModelle, toneReihen, toneWissen, toneWeiter] = wechselndeFlaechen(
+    [true, true, modellreihen.length > 0, zeigtWissen(wissen), true],
+    'muted',
+  );
   // Infokasten Schlüsselarten mit dem Foto aus dem Global „Bildstellen“ (FA-INHALT-04).
   const schluesselartenHinweis = hinweisMitRegisterbild(hinweisMitFoto(KEY_KIND_HINT, fotos));
 
@@ -370,6 +377,8 @@ export default async function MakePage(props: PageProps) {
           <ModellreihenListe reihen={modellreihen} marke={make.name} />
         </Section>
       )}
+
+      <LeistungsWissen wissen={wissen} tone={toneWissen} />
 
       {/* Nächster Schritt */}
       <Section tone={toneWeiter} tight labelledBy="make-weiter">

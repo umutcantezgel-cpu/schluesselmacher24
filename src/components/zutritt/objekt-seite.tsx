@@ -6,6 +6,8 @@ import type { PageContent } from '@/lib/types';
 import { mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { mitRegisterbild } from '@/components/ui/bildstelle-register';
 import { PageHeader } from '@/components/layout/page-header';
+import { LeistungsWissen, zeigtWissen } from '@/components/leistung/leistungs-wissen';
+import { ZUTRITT_OBJEKT_BEGRIFFE, wissenAus } from '@/lib/leistungen/wissen';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { Accordion } from '@/components/ui/accordion';
@@ -58,6 +60,8 @@ export function ObjektSeite({
   const objektart = labelOf(OBJEKT, objekt.objekt);
   const alleAussagen = objekt.systeme.flatMap((s) => s.aussagen);
   const andere = ZUTRITT_OBJEKTE.filter((o) => o.slug !== objekt.slug);
+  // Fachbegriffe der Seite mit denselben Sätzen wie im Lexikon (M6-T09).
+  const wissen = wissenAus({ normen: [], begriffe: ZUTRITT_OBJEKT_BEGRIFFE[objekt.slug] ?? [] });
 
   return (
     <>
@@ -198,7 +202,9 @@ export function ObjektSeite({
         <Accordion items={faq} className="mt-8" />
       </Section>
 
-      <Section tone="muted" tight labelledBy="weiterlesen-titel">
+      <LeistungsWissen wissen={wissen} tone="muted" />
+
+      <Section tone={zeigtWissen(wissen) ? 'default' : 'muted'} tight labelledBy="weiterlesen-titel">
         <SectionHeading id="weiterlesen-titel" title="Passende Seiten" />
         <ul className="mt-8 border-t border-border">
           {[
