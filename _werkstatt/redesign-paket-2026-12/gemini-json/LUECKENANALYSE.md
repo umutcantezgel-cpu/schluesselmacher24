@@ -96,7 +96,7 @@ Diese Bilder erscheinen nach der Lieferung **nirgends von selbst**. Vor dem Erze
 | E03 | `/bks-pz-88` (`bks-pz-88-produkt`) | Produktfoto auf hellem Grund: Herstellerbild mit Nutzungsrecht oder eigenes Foto | Dokument 12, Nr. 16; R12 |
 | E04 | `/abus-magtec` (`abus-magtec-produkt`) | Produktfoto ABUS Magtec.1500, wie E03 | Dokument 12, Nr. 17; R12 |
 | E08 | Marken- und Modellseiten | Werkstattfoto mit Schlüsseln der jeweiligen Marke | Kein generiertes Markenbild (R12); dasselbe Bild auf 61 Seiten brächte nichts (R3); F-09-6, K-39 |
-| E07 | `/tutorials/schluessel-richtig-fotografieren`, `/tutorials/autoschluessel-richtig-fotografieren` | Beispielfotos zu den Schritten | Ein Vorbild für ein gutes Kundenfoto muss echt sein (G-45; Dokument 12, Nr. 28) |
+| E07 | `/tutorials/schluessel-richtig-fotografieren`, `/tutorials/autoschluessel-richtig-fotografieren` | Beispielfotos zu den Schritten | Ein Vorbild für ein gutes Kundenfoto muss echt sein (G-45; Dokument 12, Nr. 28); bis dahin Zeichnungen E01a bis E06a aus Runde 9, wie G-45 es vorsieht (A-162) |
 
 ## Geprüft und ohne neuen Auftrag
 

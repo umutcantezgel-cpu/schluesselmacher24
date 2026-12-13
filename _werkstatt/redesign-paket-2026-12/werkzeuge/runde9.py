@@ -21,24 +21,38 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import runde6 as r6  # noqa: E402
 import runde8 as r8  # noqa: E402
-from runde9_neu import NEU, SUCHE  # noqa: E402
+from runde9_neu import NEU, SUCHE, ZEICHNUNG_QUALI  # noqa: E402
 
 ZIEL = r6.GJ / "runde9"
 URL = r6.URL.replace("/runde6/", "/runde9/")
 STAND = "13.12.2026"
 PRAEFIX = (
     "Attached is a reference photo. Use it only to understand the type of object, its construction, its proportions "
-    "and how it is mounted. Do not copy the photo: create a completely new, original image with your own camera "
-    "position, light, background and surfaces, and leave out every brand, logo, label and text that the reference "
-    "shows. Generate exactly one image that follows this JSON specification precisely: "
+    "and how it is mounted. Do not copy the photo: create a completely new, original image with your own viewpoint, "
+    "light, background and surfaces, and leave out every brand, logo, label and text that the reference shows. If the "
+    "specification asks for a drawing, draw it. Generate exactly one image that follows this JSON specification "
+    "precisely: "
 )
 TEILE = {
     1: "Startseite und Leistungsseiten: Platzhalter mit Bild-ID (A04, F01, F02, L32, L36)",
     2: "Shop: Symbolbilder der Artikelarten und der beiden Schlüsseltresore",
     3: "Shop: Bilder der fünf Rubriken ohne Kategoriebild",
-    4: "Anleitungen: Beispielfotos „So fotografieren Sie Ihren Schlüssel“",
+    4: "Anleitungen: Zeichnungen zu den Foto-Schritten (G-45: gezeichnet, bis Fotos des Inhabers da sind)",
 }
 ALT_FIX = {"F01a": "Generischer silbergrauer Kompaktwagen ohne Markenzeichen in reiner Seitenansicht (KI-generiert)"}
+# Ziele nach dem Code (Gegenprüfung A-162): wo die Bild-ID heute gebunden ist.
+ZIEL_FIX = {
+    "A04a": "Startseite: Hub-Kachel Schließanlage (src/lib/start/aufgaben.ts, bildId A04)",
+    "F01a": "Startseite: Kachel Autoschlüssel (src/app/(site)/page.tsx)",
+    "F02a": "Startseite und /autoschluessel: Kachel Motorradschlüssel (der Kopf von /motorradschluessel trägt L47)",
+    "L32a": "/tuer-und-schliesstechnik/mehrfachverriegelungen: Kopfbild (KOPFBILD) und Kachel auf "
+            "/tuer-und-schliesstechnik (KACHELBILD)",
+    "L36b": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik: Kopfbild (KOPFBILD) und Kachel auf "
+            "/tuer-und-schliesstechnik (KACHELBILD)",
+}
+KORREKTUR_FIX = {"A04a": ["RING", "SCHRIFT", "WEISS", "AUFLAGE"]}
+KUERZEL = {"TASTEN", "SCHRIFT", "WEISS", "PERSON", "BART", "RING", "AUFLAGE"}
+MIT_ZIFFERN = {"E02a", "E05a"}
 
 
 def mit_vorlage(prompt: dict) -> str:
@@ -48,11 +62,15 @@ def mit_vorlage(prompt: dict) -> str:
 def zeilen() -> list[dict]:
     r6z = {z["id"]: z for z in r6.zeilen()}
     liste = [dict(r6z[i], teil=1) for i in ("A04a", "F01a", "F02a", "L32a", "L36b")]
-    liste += [dict(z, teil=2) for z in r8.zeilen()]
+    liste += [dict(z, teil=2, grundlage=f"{z['grundlage']}; ersetzt Runde 8") for z in r8.zeilen()]
     liste += [dict(z) for z in NEU]
     for nr, z in enumerate(liste, 1):
         z["nr"] = nr
         z["alt"] = ALT_FIX.get(z["id"], z["alt"])
+        z["ziel"] = ZIEL_FIX.get(z["id"], z["ziel"])
+        z["korrektur"] = KORREKTUR_FIX.get(z["id"], z["korrektur"])
+        if z["id"] == "A04a":
+            z["prompt"] = dict(z["prompt"], realism_and_quality=ZEICHNUNG_QUALI)
         z["suche"], z["vorlage"] = SUCHE[z["id"]]
         if "A-162" not in z["grundlage"]:
             z["grundlage"] = f"{z['grundlage']}; Runde 9 mit Vorlage (A-162)"
@@ -71,6 +89,13 @@ def pruefen(liste: list[dict]) -> list[str]:
             fehler.append(f"{z['id']}: Suchbegriffe oder Vorlage fehlen")
         if "KI-generiert" not in z["alt"]:
             fehler.append(f"{z['id']}: Alt-Text ohne Kennzeichnung")
+        if z["weiss"] != ("WEISS" in z["korrektur"]) or not set(z["korrektur"]) <= KUERZEL:
+            fehler.append(f"{z['id']}: Korrektur passt nicht zu W oder unbekanntes Kürzel")
+        roh = json.dumps(z["prompt"]).lower()
+        if (z["id"] in MIT_ZIFFERN) != ("five-digit" in roh) or "digits 0 to 9" in roh:
+            fehler.append(f"{z['id']}: Ziffern nur bei {', '.join(sorted(MIT_ZIFFERN))}")
+        if z["teil"] == 4 and "drawing_precision" not in z["prompt"]:
+            fehler.append(f"{z['id']}: Anleitungsbild muss eine Zeichnung sein (G-45)")
     if len(liste) != len({z["id"] for z in liste}) or set(SUCHE) != {z["id"] for z in liste}:
         fehler.append("IDs der Liste und der Suchbegriffe passen nicht")
     return fehler
@@ -95,10 +120,14 @@ def start_chrome(liste: list[dict]) -> str:
         "Im Zweifel gilt ein Bild als nicht bestanden.",
         "8. **Eigenes Bild, keine Kopie:** kein Ausschnitt der Vorlage, Blickwinkel, Hintergrund oder Licht sichtbar anders, "
         "nichts von Marke, Schrift, Aufkleber oder Wasserzeichen der Vorlage übrig.\n"
-        "9. **Ziffern nur, wo die Zeile sie verlangt:** K27b und K49a zeigen Zahlenräder mit Ziffern, E02a und E05a eine kurze "
-        "eingeprägte Ziffernfolge. Dort sind diese Ziffern richtig, alles andere aus Punkt 1 gilt weiter; der Satz SCHRIFT "
-        "ist dort nicht erlaubt.\n\nIm Zweifel gilt ein Bild als nicht bestanden.")
-    korrektur = korrektur.replace("Bei R10a gehört die Hand zum Motiv.", "Bei E03a und E06a gehört die Hand zum Motiv.")
+        "9. **Ziffern nur, wo die Zeile sie verlangt:** E02a und E05a zeigen eine kurze eingeprägte Ziffernfolge. Dort "
+        "sind diese Ziffern richtig, alles andere aus Punkt 1 gilt weiter; der Satz SCHRIFT ist dort nicht erlaubt. Die "
+        "Zahlenräder von K27b und K49a zeigen nur gerändelte Kanten: Eine lesbare Ziffer dort ist ein Fehler (Satz SCHRIFT).\n"
+        "10. **Teil 4 ist gezeichnet:** E01a bis E06a sind Zeichnungen mit Tusche, Bleistift und Aquarell auf weißem "
+        "Papier wie die Aufgaben-Kachel A04a, nie ein Foto.\n\nIm Zweifel gilt ein Bild als nicht bestanden.")
+    pruefung = pruefung.replace(" (DE-H1 also 16:9 oder 21:9)", "")
+    korrektur = korrektur.replace("Bei R10a gehört die Hand zum Motiv.", "Bei E03a und E06a gehört die gezeichnete Hand zum Motiv.")
+    korrektur = "\n".join(z for z in korrektur.split("\n") if not z.startswith("| LAGE |"))
     k = [
         f"# Bilder erzeugen · Runde 9 mit Vorlage aus dem Netz (Fassung 1, Stand {STAND})", "",
         "Diesen ganzen Text in Claude in Chrome einfügen. Die fünf Gemini-Konten bleiben in Chrome angemeldet.", "",
@@ -110,7 +139,8 @@ def start_chrome(liste: list[dict]) -> str:
         "stehen sichtbar auf der Startseite und den Leistungsseiten und sind die wichtigsten.", "",
         konten, "", "Dazu kommt ein Tab „Vorlage“ für die Suche.", "",
         "## 2 · Ablauf je Zeile", "",
-        "1. **Konto:** reihum K1, K2, K3, K4, K5, dann wieder K1. Zeilen mit **W** (weißer Hintergrund) nie in K3.",
+        "1. **Konto:** reihum K1, K2, K3, K4, K5, dann wieder K1. Zeilen mit **W** (weißer Hintergrund) nie in K3: dann das "
+        "nächste Konto.",
         "2. **Vorlage suchen** im Tab „Vorlage“, höchstens 5 Minuten je Zeile und höchstens ein Seitenaufruf je Sekunde. "
         "Nur diese Quellen, in dieser Reihenfolge, mit den Suchbegriffen der Zeile:",
         "   - Wikimedia Commons: `https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image"

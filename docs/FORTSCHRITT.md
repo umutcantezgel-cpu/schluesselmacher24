@@ -32,7 +32,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   - liegen lassen: #958.
   Standardannahme: nichts schließen, bis du es sagst.
 - **Runde 9 (Bilder, A-162):** 33 Bilder für alle Platzhalter: Startseite (A04, F01, F02), L32, L36, die 16
-  Artikelarten, fünf Rubriken, die zwei Schlüsseltresore und sechs Beispielfotos der Foto-Anleitungen. Startblatt
+  Artikelarten, fünf Rubriken, die zwei Schlüsseltresore und sechs Zeichnungen für die Foto-Anleitungen (G-45). Startblatt
   `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/START-CHROME.md` ganz in Claude in Chrome einfügen; es sucht
   je Zeile eine Vorlage mit CC0 oder gemeinfrei und lässt Gemini ein eigenes Bild erzeugen. Danach das ZIP mit
   Protokoll hier abgeben. Runde 8 und die Einzelaufträge für A04 und F02 gehen darin auf. Nicht dabei: Foto vom
@@ -43,7 +43,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 ## Logbuch
 - 2026-12-13 · A-162: Runde 9 für alle Platzhalter (33 Zeilen). Entscheidung: Vorlagen nur mit CC0 oder gemeinfrei
   (Commons, Openverse), weil Pexels, Unsplash und Pixabay die Nutzung mit KI beschränken; Kontakt-Fassade und
-  Anfahrtskarte bleiben beim Inhaber, Markenartikel bekommen das Symbolbild K27b.
+  Anfahrtskarte bleiben beim Inhaber, Markenartikel bekommen das Symbolbild K27b (Rändelräder ohne Ziffern, MA-84 a),
+  die Foto-Anleitungen Zeichnungen (G-45); Runde 8 ist abgelöst.
 - 2026-12-13 · Livegang 49: main auf 8a262bc1 (nur Akten), lauf.sh gegen Livegang 48 ohne Abweichung, 244 Seiten 200
   mit noindex, Produktion bei 390 und 1440 px ohne Mangel; Platzhalter A04 und F02 auf der Startseite unter „Für dich“.
 - 2026-12-13 · A-161: Abschluss auf Auftrag „Alles finalisieren und live schalten“. Entscheidung: Zustand „wartet“

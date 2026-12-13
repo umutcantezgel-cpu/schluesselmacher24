@@ -7,7 +7,7 @@
     "1": "Startseite und Leistungsseiten: Platzhalter mit Bild-ID (A04, F01, F02, L32, L36)",
     "2": "Shop: Symbolbilder der Artikelarten und der beiden Schlüsseltresore",
     "3": "Shop: Bilder der fünf Rubriken ohne Kategoriebild",
-    "4": "Anleitungen: Beispielfotos „So fotografieren Sie Ihren Schlüssel“"
+    "4": "Anleitungen: Zeichnungen zu den Foto-Schritten (G-45: gezeichnet, bis Fotos des Inhabers da sind)"
   },
   "regler": {
     "1:1": "1:1",
@@ -22,7 +22,7 @@
       "auftrag_id": "A04a",
       "bild_id": "A04",
       "titel": "Hausmodell mit Schlüsselring",
-      "ziel": "Startseite, Aufgaben-Kachel 4 „Schließanlage“ → `/schliessanlagen`",
+      "ziel": "Startseite: Hub-Kachel Schließanlage (src/lib/start/aufgaben.ts, bildId A04)",
       "datei_final": "src/bilder/aufgaben/sm24-a04-aufgabe-schliessanlage.webp",
       "lieferdatei": "A04a.png",
       "alt_text": "Zeichnung eines Mehrfamilienhaus-Modells mit einem Schlüsselring mit vier Zylinderschlüsseln davor (KI-generiert)",
@@ -33,13 +33,14 @@
       "korrektur_erlaubt": [
         "KS-RING",
         "KS-SCHRIFT",
+        "KS-WEISS",
         "KS-AUFLAGE"
       ],
       "grundlage": "runde5/p/A04a.txt; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/A04a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/A04a.txt",
-      "zeichen": 5149,
-      "sha256_12": "57f8e1720dc0",
+      "zeichen": 5240,
+      "sha256_12": "bec4d8494c21",
       "suche": [
         "keys on key ring",
         "architectural model apartment building",
@@ -48,7 +49,7 @@
       "vorlage_zeigt": "mehrere gleiche Zylinderschlüssel an einem flach liegenden Ring oder ein weißes Hausmodell",
       "prompt_datei_ohne": "p/A04a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/A04a-ohne.txt",
-      "zeichen_mit_vorlage": 5483
+      "zeichen_mit_vorlage": 5618
     },
     {
       "nr": 2,
@@ -56,7 +57,7 @@
       "auftrag_id": "F01a",
       "bild_id": "F01",
       "titel": "Kompakt-Pkw",
-      "ziel": "`/autoschluessel` Abschnitt Fahrzeugklassen; Fahrzeugauswahl (Dokument 18); Fahrzeugklassen-Band Startseite",
+      "ziel": "Startseite: Kachel Autoschlüssel (src/app/(site)/page.tsx)",
       "datei_final": "src/bilder/fahrzeugklassen/sm24-f01-klasse-pkw.webp",
       "lieferdatei": "F01a.png",
       "alt_text": "Generischer silbergrauer Kompaktwagen ohne Markenzeichen in reiner Seitenansicht (KI-generiert)",
@@ -81,7 +82,7 @@
       "vorlage_zeigt": "Kleinwagen in reiner Seitenansicht",
       "prompt_datei_ohne": "p/F01a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/F01a-ohne.txt",
-      "zeichen_mit_vorlage": 5716
+      "zeichen_mit_vorlage": 5760
     },
     {
       "nr": 3,
@@ -89,7 +90,7 @@
       "auftrag_id": "F02a",
       "bild_id": "F02",
       "titel": "Naked-Bike",
-      "ziel": "`/motorradschluessel` Kopf und Kachel; Fahrzeugklassen-Band",
+      "ziel": "Startseite und /autoschluessel: Kachel Motorradschlüssel (der Kopf von /motorradschluessel trägt L47)",
       "datei_final": "src/bilder/fahrzeugklassen/sm24-f02-klasse-motorrad.webp",
       "lieferdatei": "F02a.png",
       "alt_text": "Generisches Naked-Bike in Graphit ohne Markenzeichen (KI-generiert)",
@@ -114,7 +115,7 @@
       "vorlage_zeigt": "Motorrad in reiner Seitenansicht",
       "prompt_datei_ohne": "p/F02a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/F02a-ohne.txt",
-      "zeichen_mit_vorlage": 5770
+      "zeichen_mit_vorlage": 5814
     },
     {
       "nr": 4,
@@ -122,7 +123,7 @@
       "auftrag_id": "L32a",
       "bild_id": "L32",
       "titel": "Mehrfachverriegelung am Stulp einer Haustür",
-      "ziel": "`/tuer-und-schliesstechnik/mehrfachverriegelungen`, Feld `image` in `content/service-pages.json` (Dokument 12, Anhang A: `tuer-mehrfachverriegelungen`)",
+      "ziel": "/tuer-und-schliesstechnik/mehrfachverriegelungen: Kopfbild (KOPFBILD) und Kachel auf /tuer-und-schliesstechnik (KACHELBILD)",
       "datei_final": "src/bilder/leistungen/sm24-l32-tuer-mehrfachverriegelung.webp",
       "lieferdatei": "L32a.png",
       "alt_text": "Stulp einer Mehrfachverriegelung mit mehreren Verriegelungspunkten an der Kante einer Haustür aus Eiche (KI-generiert)",
@@ -148,7 +149,7 @@
       "vorlage_zeigt": "Kante einer Haustür mit langem Stulp und mehreren Riegeln",
       "prompt_datei_ohne": "p/L32a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/L32a-ohne.txt",
-      "zeichen_mit_vorlage": 7070
+      "zeichen_mit_vorlage": 7114
     },
     {
       "nr": 5,
@@ -156,7 +157,7 @@
       "auftrag_id": "L36b",
       "bild_id": "L36",
       "titel": "Panikstange an der Fluchttür",
-      "ziel": "`/tuer-und-schliesstechnik/panik-und-fluchttuertechnik`, Feld `image` in `content/service-pages.json` (Dokument 12, Anhang A: `tuer-panik-und-fluchttuertechnik`)",
+      "ziel": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik: Kopfbild (KOPFBILD) und Kachel auf /tuer-und-schliesstechnik (KACHELBILD)",
       "datei_final": "src/bilder/leistungen/sm24-l36-tuer-panik-fluchttuer.webp",
       "lieferdatei": "L36b.png",
       "alt_text": "Fluchttür mit Panikstange in einem hellen Flur (KI-generiert)",
@@ -182,7 +183,7 @@
       "vorlage_zeigt": "Stahltür mit waagerechter Panikstange",
       "prompt_datei_ohne": "p/L36b-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/L36b-ohne.txt",
-      "zeichen_mit_vorlage": 6222
+      "zeichen_mit_vorlage": 6266
     },
     {
       "nr": 6,
@@ -203,7 +204,7 @@
         "KS-WEISS",
         "KS-AUFLAGE"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K29a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K29a.txt",
       "zeichen": 4014,
@@ -216,7 +217,7 @@
       "vorlage_zeigt": "Schloss mit klassischem Schlüsselloch oder ein Buntbartschlüssel",
       "prompt_datei_ohne": "p/K29a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K29a-ohne.txt",
-      "zeichen_mit_vorlage": 4348
+      "zeichen_mit_vorlage": 4392
     },
     {
       "nr": 7,
@@ -237,7 +238,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K30a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K30a.txt",
       "zeichen": 3679,
@@ -249,7 +250,7 @@
       "vorlage_zeigt": "Türkante mit langem Stulp und mehreren Riegeln",
       "prompt_datei_ohne": "p/K30a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K30a-ohne.txt",
-      "zeichen_mit_vorlage": 4013
+      "zeichen_mit_vorlage": 4057
     },
     {
       "nr": 8,
@@ -270,7 +271,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K31a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K31a.txt",
       "zeichen": 3638,
@@ -283,7 +284,7 @@
       "vorlage_zeigt": "Riegel quer über eine Tür",
       "prompt_datei_ohne": "p/K31a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K31a-ohne.txt",
-      "zeichen_mit_vorlage": 3972
+      "zeichen_mit_vorlage": 4016
     },
     {
       "nr": 9,
@@ -304,7 +305,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K32a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K32a.txt",
       "zeichen": 3608,
@@ -317,7 +318,7 @@
       "vorlage_zeigt": "aufgesetzter Schlosskasten auf einer Tür",
       "prompt_datei_ohne": "p/K32a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K32a-ohne.txt",
-      "zeichen_mit_vorlage": 3942
+      "zeichen_mit_vorlage": 3986
     },
     {
       "nr": 10,
@@ -338,7 +339,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K33a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K33a.txt",
       "zeichen": 3517,
@@ -351,7 +352,7 @@
       "vorlage_zeigt": "Bandseite einer Tür mit Türbändern",
       "prompt_datei_ohne": "p/K33a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K33a-ohne.txt",
-      "zeichen_mit_vorlage": 3851
+      "zeichen_mit_vorlage": 3895
     },
     {
       "nr": 11,
@@ -372,7 +373,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K34a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K34a.txt",
       "zeichen": 3444,
@@ -385,7 +386,7 @@
       "vorlage_zeigt": "Türschließer mit Gestänge oben an einer Tür",
       "prompt_datei_ohne": "p/K34a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K34a-ohne.txt",
-      "zeichen_mit_vorlage": 3778
+      "zeichen_mit_vorlage": 3822
     },
     {
       "nr": 12,
@@ -406,7 +407,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K35a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K35a.txt",
       "zeichen": 3629,
@@ -419,7 +420,7 @@
       "vorlage_zeigt": "rahmenlose Glastür mit Beschlag unten",
       "prompt_datei_ohne": "p/K35a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K35a-ohne.txt",
-      "zeichen_mit_vorlage": 3963
+      "zeichen_mit_vorlage": 4007
     },
     {
       "nr": 13,
@@ -440,7 +441,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K36a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K36a.txt",
       "zeichen": 3482,
@@ -453,7 +454,7 @@
       "vorlage_zeigt": "Haftmagnet an der Wand, der eine Tür hält",
       "prompt_datei_ohne": "p/K36a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K36a-ohne.txt",
-      "zeichen_mit_vorlage": 3816
+      "zeichen_mit_vorlage": 3860
     },
     {
       "nr": 14,
@@ -474,7 +475,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K37a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K37a.txt",
       "zeichen": 3384,
@@ -486,7 +487,7 @@
       "vorlage_zeigt": "Tür mit waagerechter Panikstange",
       "prompt_datei_ohne": "p/K37a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K37a-ohne.txt",
-      "zeichen_mit_vorlage": 3718
+      "zeichen_mit_vorlage": 3762
     },
     {
       "nr": 15,
@@ -507,7 +508,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K38a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K38a.txt",
       "zeichen": 3354,
@@ -519,7 +520,7 @@
       "vorlage_zeigt": "Tür mit Stoßplatte",
       "prompt_datei_ohne": "p/K38a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K38a-ohne.txt",
-      "zeichen_mit_vorlage": 3688
+      "zeichen_mit_vorlage": 3732
     },
     {
       "nr": 16,
@@ -540,7 +541,7 @@
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K39a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K39a.txt",
       "zeichen": 3329,
@@ -552,7 +553,7 @@
       "vorlage_zeigt": "grüner Notauslöser an der Wand neben einer Tür",
       "prompt_datei_ohne": "p/K39a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K39a-ohne.txt",
-      "zeichen_mit_vorlage": 3663
+      "zeichen_mit_vorlage": 3707
     },
     {
       "nr": 17,
@@ -573,7 +574,7 @@
         "KS-WEISS",
         "KS-AUFLAGE"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K40a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K40a.txt",
       "zeichen": 3665,
@@ -586,7 +587,7 @@
       "vorlage_zeigt": "Türknauf und Drücker mit Rosetten",
       "prompt_datei_ohne": "p/K40a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K40a-ohne.txt",
-      "zeichen_mit_vorlage": 3999
+      "zeichen_mit_vorlage": 4043
     },
     {
       "nr": 18,
@@ -607,7 +608,7 @@
         "KS-WEISS",
         "KS-AUFLAGE"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K41a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K41a.txt",
       "zeichen": 3584,
@@ -620,7 +621,7 @@
       "vorlage_zeigt": "Langschild mit Knauf an einer Haustür",
       "prompt_datei_ohne": "p/K41a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K41a-ohne.txt",
-      "zeichen_mit_vorlage": 3918
+      "zeichen_mit_vorlage": 3962
     },
     {
       "nr": 19,
@@ -641,7 +642,7 @@
         "KS-WEISS",
         "KS-AUFLAGE"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K42a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K42a.txt",
       "zeichen": 3562,
@@ -653,7 +654,7 @@
       "vorlage_zeigt": "elektronischer Türbeschlag mit Lesefeld",
       "prompt_datei_ohne": "p/K42a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K42a-ohne.txt",
-      "zeichen_mit_vorlage": 3896
+      "zeichen_mit_vorlage": 3940
     },
     {
       "nr": 20,
@@ -674,7 +675,7 @@
         "KS-WEISS",
         "KS-AUFLAGE"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K43a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K43a.txt",
       "zeichen": 3597,
@@ -687,7 +688,7 @@
       "vorlage_zeigt": "Einsteckschloss mit Stulp, Falle und Riegel",
       "prompt_datei_ohne": "p/K43a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K43a-ohne.txt",
-      "zeichen_mit_vorlage": 3931
+      "zeichen_mit_vorlage": 3975
     },
     {
       "nr": 21,
@@ -708,7 +709,7 @@
         "KS-WEISS",
         "KS-AUFLAGE"
       ],
-      "grundlage": "neu (A-155); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "neu (A-155); ersetzt Runde 8; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K44a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K44a.txt",
       "zeichen": 3591,
@@ -720,7 +721,7 @@
       "vorlage_zeigt": "elektrischer Türöffner oder Schließblech",
       "prompt_datei_ohne": "p/K44a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K44a-ohne.txt",
-      "zeichen_mit_vorlage": 3925
+      "zeichen_mit_vorlage": 3969
     },
     {
       "nr": 22,
@@ -728,23 +729,24 @@
       "auftrag_id": "K27b",
       "bild_id": "K27",
       "titel": "Schlüsseltresor mit Zahlenrädern",
-      "ziel": "Shop: abus-keygarage-787 und burg-waechter-key-safe-30-sb (Symbolbild)",
+      "ziel": "Shop: Festartikel abus-keygarage-787 und burg-waechter-key-safe-30-sb (Symbolbild); beim Einlesen bildId K27 in content/festartikel.json setzen und beide aus OHNE_SYMBOLBILD in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k27-schluesseltresor.webp",
       "lieferdatei": "K27b.png",
-      "alt_text": "Schlüsseltresor mit vier Zahlenrädern an einer Hauswand (Symbolbild) (KI-generiert)",
+      "alt_text": "Schlüsseltresor mit vier gerändelten Zahlenrädern und geschlossener Front, davor ein Schlüssel (Symbolbild, KI-generiert)",
       "seitenverhaeltnis": "4:3",
       "regler": "4:3",
-      "weissgrund": false,
-      "pruefen": "Zahlenräder klar zu sehen, sonst nichts auf der Front; fest an der Wand",
+      "weissgrund": true,
+      "pruefen": "Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, sonst nichts auf der Front; genau ein Schlüssel",
       "korrektur_erlaubt": [
-        "KS-AUFLAGE",
-        "KS-PERSON"
+        "KS-SCHRIFT",
+        "KS-WEISS",
+        "KS-AUFLAGE"
       ],
-      "grundlage": "Nachbestellung nach A-132 (K27 zurückgezogen, weil nicht als Tresor erkennbar); Runde 9 mit Vorlage (A-162)",
+      "grundlage": "Nachbestellung nach A-132 und MA-84 (a): Rändelräder sichtbar, Ziffern nicht lesbar; Runde 9 mit Vorlage (A-162)",
       "prompt_datei": "p/K27b.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K27b.txt",
-      "zeichen": 3523,
-      "sha256_12": "3cdbba32f5d0",
+      "zeichen": 4032,
+      "sha256_12": "878367e94a60",
       "suche": [
         "key safe wall",
         "key lock box",
@@ -753,7 +755,7 @@
       "vorlage_zeigt": "Schlüsseltresor mit Zahlenrädern an einer Wand",
       "prompt_datei_ohne": "p/K27b-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K27b-ohne.txt",
-      "zeichen_mit_vorlage": 3857
+      "zeichen_mit_vorlage": 4410
     },
     {
       "nr": 23,
@@ -761,12 +763,12 @@
       "auftrag_id": "K45a",
       "bild_id": "K45",
       "titel": "Einsteckschlösser und Mehrfachverriegelungen",
-      "ziel": "Shop: Rubrik einsteckschloesser (KATEGORIE_BILD)",
+      "ziel": "Shop: Rubrik-Kachel einsteckschloesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts)",
       "datei_final": "src/bilder/kategorien/sm24-k45-kategorie-einsteckschloesser.webp",
       "lieferdatei": "K45a.png",
       "alt_text": "Einsteckschloss und Stulp einer Mehrfachverriegelung nebeneinander (KI-generiert)",
-      "seitenverhaeltnis": "4:3",
-      "regler": "4:3",
+      "seitenverhaeltnis": "1:1",
+      "regler": "1:1",
       "weissgrund": true,
       "pruefen": "ein Einsteckschloss mit Zylinderloch und ein langer Stulp mit Zusatzriegeln",
       "korrektur_erlaubt": [
@@ -777,8 +779,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/K45a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K45a.txt",
-      "zeichen": 3603,
-      "sha256_12": "64cf82b240c5",
+      "zeichen": 3669,
+      "sha256_12": "6cf991fb2573",
       "suche": [
         "mortise lock",
         "door lock case"
@@ -786,7 +788,7 @@
       "vorlage_zeigt": "Einsteckschloss mit Stulp",
       "prompt_datei_ohne": "p/K45a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K45a-ohne.txt",
-      "zeichen_mit_vorlage": 3937
+      "zeichen_mit_vorlage": 4047
     },
     {
       "nr": 24,
@@ -794,12 +796,12 @@
       "auftrag_id": "K46a",
       "bild_id": "K46",
       "titel": "Zusatzschlösser und Fenstersicherungen",
-      "ziel": "Shop: Rubrik zusatzschloesser (KATEGORIE_BILD)",
+      "ziel": "Shop: Rubrik-Kachel zusatzschloesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts)",
       "datei_final": "src/bilder/kategorien/sm24-k46-kategorie-zusatzschloesser.webp",
       "lieferdatei": "K46a.png",
       "alt_text": "Aufgesetzter Schlosskasten mit Drehknauf und kleines Fensterschloss mit Schlüssel (KI-generiert)",
-      "seitenverhaeltnis": "4:3",
-      "regler": "4:3",
+      "seitenverhaeltnis": "1:1",
+      "regler": "1:1",
       "weissgrund": true,
       "pruefen": "ein weißer Schlosskasten mit Knauf und ein kleines Fensterschloss, genau ein Schlüssel",
       "korrektur_erlaubt": [
@@ -810,8 +812,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/K46a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K46a.txt",
-      "zeichen": 3567,
-      "sha256_12": "0bb77a265443",
+      "zeichen": 3633,
+      "sha256_12": "718aac8aeba0",
       "suche": [
         "rim lock door",
         "window lock key"
@@ -819,7 +821,7 @@
       "vorlage_zeigt": "aufgesetztes Türschloss oder Fensterschloss",
       "prompt_datei_ohne": "p/K46a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K46a-ohne.txt",
-      "zeichen_mit_vorlage": 3901
+      "zeichen_mit_vorlage": 4011
     },
     {
       "nr": 25,
@@ -827,12 +829,12 @@
       "auftrag_id": "K47a",
       "bild_id": "K47",
       "titel": "Türschließer und Feststellanlagen",
-      "ziel": "Shop: Rubrik tuerschliesser (KATEGORIE_BILD)",
+      "ziel": "Shop: Rubrik-Kachel tuerschliesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts)",
       "datei_final": "src/bilder/kategorien/sm24-k47-kategorie-tuerschliesser.webp",
       "lieferdatei": "K47a.png",
       "alt_text": "Obenliegender Türschließer mit Gestänge und Haftmagnet mit Gegenplatte (KI-generiert)",
-      "seitenverhaeltnis": "4:3",
-      "regler": "4:3",
+      "seitenverhaeltnis": "1:1",
+      "regler": "1:1",
       "weissgrund": true,
       "pruefen": "ein silberner Türschließer mit zweiteiligem Gestänge und ein runder Haftmagnet",
       "korrektur_erlaubt": [
@@ -843,8 +845,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/K47a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K47a.txt",
-      "zeichen": 3562,
-      "sha256_12": "4e6b007e7dd3",
+      "zeichen": 3628,
+      "sha256_12": "959882cd42f1",
       "suche": [
         "door closer",
         "door holder magnet"
@@ -852,7 +854,7 @@
       "vorlage_zeigt": "Türschließer mit Gestänge",
       "prompt_datei_ohne": "p/K47a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K47a-ohne.txt",
-      "zeichen_mit_vorlage": 3896
+      "zeichen_mit_vorlage": 4006
     },
     {
       "nr": 26,
@@ -860,12 +862,12 @@
       "auftrag_id": "K48a",
       "bild_id": "K48",
       "titel": "Vorhangschlösser",
-      "ziel": "Shop: Rubrik vorhangschloesser (KATEGORIE_BILD)",
+      "ziel": "Shop: Rubrik-Kachel vorhangschloesser (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts)",
       "datei_final": "src/bilder/kategorien/sm24-k48-kategorie-vorhangschloesser.webp",
       "lieferdatei": "K48a.png",
       "alt_text": "Zwei Vorhangschlösser aus Messing in zwei Breiten mit einem Schlüssel (KI-generiert)",
-      "seitenverhaeltnis": "4:3",
-      "regler": "4:3",
+      "seitenverhaeltnis": "1:1",
+      "regler": "1:1",
       "weissgrund": true,
       "pruefen": "genau zwei Vorhangschlösser verschiedener Breite, Bügel geschlossen, genau ein Schlüssel",
       "korrektur_erlaubt": [
@@ -876,8 +878,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/K48a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K48a.txt",
-      "zeichen": 3515,
-      "sha256_12": "0063a63bf71c",
+      "zeichen": 3575,
+      "sha256_12": "86a16fcdf15f",
       "suche": [
         "brass padlock",
         "padlocks"
@@ -885,7 +887,7 @@
       "vorlage_zeigt": "Vorhangschlösser aus Messing",
       "prompt_datei_ohne": "p/K48a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K48a-ohne.txt",
-      "zeichen_mit_vorlage": 3849
+      "zeichen_mit_vorlage": 3953
     },
     {
       "nr": 27,
@@ -893,23 +895,24 @@
       "auftrag_id": "K49a",
       "bild_id": "K49",
       "titel": "Schlüsseltresore",
-      "ziel": "Shop: Rubrik schluesseltresore (KATEGORIE_BILD)",
+      "ziel": "Shop: Rubrik-Kachel schluesseltresore (KATEGORIE_BILD in src/lib/shop/kategorie-bild.ts)",
       "datei_final": "src/bilder/kategorien/sm24-k49-kategorie-schluesseltresore.webp",
       "lieferdatei": "K49a.png",
-      "alt_text": "Geöffneter Schlüsseltresor mit Zahlenrädern und einem Schlüssel am Haken (KI-generiert)",
-      "seitenverhaeltnis": "4:3",
-      "regler": "4:3",
+      "alt_text": "Geöffneter Schlüsseltresor mit gerändelten Zahlenrädern und einem Schlüssel am Haken (KI-generiert)",
+      "seitenverhaeltnis": "1:1",
+      "regler": "1:1",
       "weissgrund": true,
-      "pruefen": "Tresor offen, Haken mit genau einem Schlüssel, Zahlenräder mit Ziffern",
+      "pruefen": "Tresor offen, Haken mit genau einem Schlüssel, Zahlenräder gerändelt, keine lesbare Ziffer",
       "korrektur_erlaubt": [
+        "KS-SCHRIFT",
         "KS-WEISS",
         "KS-AUFLAGE"
       ],
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/K49a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K49a.txt",
-      "zeichen": 3555,
-      "sha256_12": "812a56fd440b",
+      "zeichen": 3815,
+      "sha256_12": "2a823dc24950",
       "suche": [
         "key safe",
         "key lock box open"
@@ -917,32 +920,33 @@
       "vorlage_zeigt": "geöffneter Schlüsseltresor mit Schlüssel",
       "prompt_datei_ohne": "p/K49a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/K49a-ohne.txt",
-      "zeichen_mit_vorlage": 3889
+      "zeichen_mit_vorlage": 4193
     },
     {
       "nr": 28,
       "teil": 4,
       "auftrag_id": "E01a",
       "bild_id": "E01",
-      "titel": "Schlüssel flach von oben",
-      "ziel": "Anleitung schluessel-richtig-fotografieren, Schritt 2",
+      "titel": "Zeichnung: Schlüssel flach von oben",
+      "ziel": "Anleitung schluessel-richtig-fotografieren, Schritt 2: content/tutorials.json steps[1].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e01-schluessel-schritt2.webp",
       "lieferdatei": "E01a.png",
-      "alt_text": "Beispielfoto: Zylinderschlüssel flach auf weißem Papier, von oben, Kopf und Bart vollständig (KI-generiert)",
+      "alt_text": "Zeichnung: Zylinderschlüssel flach von oben, Reide und Bart vollständig (KI-generiert)",
       "seitenverhaeltnis": "4:3",
       "regler": "4:3",
-      "weissgrund": false,
-      "pruefen": "ganzer Schlüssel von oben, Reide und Bart vollständig und scharf",
+      "weissgrund": true,
+      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); ganzer Schlüssel von oben, Reide und Bart vollständig und deutlich",
       "korrektur_erlaubt": [
         "KS-SCHRIFT",
+        "KS-WEISS",
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E01a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E01a.txt",
-      "zeichen": 3277,
-      "sha256_12": "f155b8185db6",
+      "zeichen": 3857,
+      "sha256_12": "4cfb44f19c20",
       "suche": [
         "house key on white",
         "key flat lay",
@@ -951,31 +955,32 @@
       "vorlage_zeigt": "einzelner Zylinderschlüssel flach von oben",
       "prompt_datei_ohne": "p/E01a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E01a-ohne.txt",
-      "zeichen_mit_vorlage": 3611
+      "zeichen_mit_vorlage": 4235
     },
     {
       "nr": 29,
       "teil": 4,
       "auftrag_id": "E02a",
       "bild_id": "E02",
-      "titel": "Schlüssel gewendet mit Prägung",
-      "ziel": "Anleitung schluessel-richtig-fotografieren, Schritt 3",
+      "titel": "Zeichnung: Schlüssel gewendet mit Prägung",
+      "ziel": "Anleitung schluessel-richtig-fotografieren, Schritt 3: content/tutorials.json steps[2].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e02-schluessel-schritt3.webp",
       "lieferdatei": "E02a.png",
-      "alt_text": "Beispielfoto: gewendeter Zylinderschlüssel mit eingeprägter Nummer auf der Reide (KI-generiert)",
+      "alt_text": "Zeichnung: gewendeter Zylinderschlüssel mit eingeprägter Nummer auf der Reide (KI-generiert)",
       "seitenverhaeltnis": "4:3",
       "regler": "4:3",
-      "weissgrund": false,
-      "pruefen": "Rückseite, eingeprägte fünfstellige Nummer lesbar, keine Buchstaben, kein Logo",
+      "weissgrund": true,
+      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, keine Buchstaben, kein Logo",
       "korrektur_erlaubt": [
+        "KS-WEISS",
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E02a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E02a.txt",
-      "zeichen": 3249,
-      "sha256_12": "b50c53e21cea",
+      "zeichen": 3846,
+      "sha256_12": "09819e2bd08f",
       "suche": [
         "key close up",
         "house key macro"
@@ -983,32 +988,33 @@
       "vorlage_zeigt": "Zylinderschlüssel in Nahaufnahme",
       "prompt_datei_ohne": "p/E02a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E02a-ohne.txt",
-      "zeichen_mit_vorlage": 3583
+      "zeichen_mit_vorlage": 4224
     },
     {
       "nr": 30,
       "teil": 4,
       "auftrag_id": "E03a",
       "bild_id": "E03",
-      "titel": "Schlüsselspitze von vorn",
-      "ziel": "Anleitung schluessel-richtig-fotografieren, Schritt 4",
+      "titel": "Zeichnung: Schlüsselspitze von vorn",
+      "ziel": "Anleitung schluessel-richtig-fotografieren, Schritt 4: content/tutorials.json steps[3].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e03-schluessel-schritt4.webp",
       "lieferdatei": "E03a.png",
-      "alt_text": "Beispielfoto: Blick von vorn auf die Spitze eines Zylinderschlüssels mit erkennbarem Profil (KI-generiert)",
+      "alt_text": "Zeichnung: Blick von vorn auf die Spitze eines Zylinderschlüssels mit erkennbarem Profil, gehalten von einer Hand (KI-generiert)",
       "seitenverhaeltnis": "1:1",
       "regler": "1:1",
-      "weissgrund": false,
-      "pruefen": "Spitze zeigt zur Kamera, Profilquerschnitt deutlich; eine Hand mit fünf Fingern",
+      "weissgrund": true,
+      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; eine Hand mit fünf Fingern",
       "korrektur_erlaubt": [
         "KS-SCHRIFT",
+        "KS-WEISS",
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E03a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E03a.txt",
-      "zeichen": 3409,
-      "sha256_12": "a427cd7a04c1",
+      "zeichen": 4042,
+      "sha256_12": "8459f8e04b86",
       "suche": [
         "key tip macro",
         "key blade close up"
@@ -1016,25 +1022,26 @@
       "vorlage_zeigt": "Schlüsselspitze oder Schlüsselbart in Nahaufnahme",
       "prompt_datei_ohne": "p/E03a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E03a-ohne.txt",
-      "zeichen_mit_vorlage": 3743
+      "zeichen_mit_vorlage": 4420
     },
     {
       "nr": 31,
       "teil": 4,
       "auftrag_id": "E04a",
       "bild_id": "E04",
-      "titel": "Autoschlüssel von vorn",
-      "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 2",
+      "titel": "Zeichnung: Autoschlüssel von vorn",
+      "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 2: content/tutorials.json steps[1].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e04-autoschluessel-schritt2.webp",
       "lieferdatei": "E04a.png",
-      "alt_text": "Beispielfoto: Klappschlüssel eines Autos von vorn mit Tastenseite, flach auf weißem Papier (KI-generiert)",
+      "alt_text": "Zeichnung: Klappschlüssel eines Autos von vorn mit Tastenseite und ausgeklapptem Bart (KI-generiert)",
       "seitenverhaeltnis": "16:9",
       "regler": "16:9",
-      "weissgrund": false,
-      "pruefen": "Tastenseite ganz und scharf, Tasten glatt ohne Symbole, Bart ausgeklappt",
+      "weissgrund": true,
+      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Tastenseite ganz und deutlich, Tasten glatt ohne Symbole, Bart ausgeklappt",
       "korrektur_erlaubt": [
         "KS-TASTEN",
         "KS-SCHRIFT",
+        "KS-WEISS",
         "KS-BART",
         "KS-AUFLAGE",
         "KS-PERSON"
@@ -1042,8 +1049,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E04a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E04a.txt",
-      "zeichen": 3247,
-      "sha256_12": "bdceb9c4da70",
+      "zeichen": 3824,
+      "sha256_12": "bbe17144cdf5",
       "suche": [
         "car key",
         "flip car key"
@@ -1051,23 +1058,24 @@
       "vorlage_zeigt": "Klappschlüssel eines Autos von der Tastenseite",
       "prompt_datei_ohne": "p/E04a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E04a-ohne.txt",
-      "zeichen_mit_vorlage": 3581
+      "zeichen_mit_vorlage": 4202
     },
     {
       "nr": 32,
       "teil": 4,
       "auftrag_id": "E05a",
       "bild_id": "E05",
-      "titel": "Autoschlüssel von hinten",
-      "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 3",
+      "titel": "Zeichnung: Autoschlüssel von hinten",
+      "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 3: content/tutorials.json steps[2].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e05-autoschluessel-schritt3.webp",
       "lieferdatei": "E05a.png",
-      "alt_text": "Beispielfoto: Rückseite eines Autoschlüssels mit eingeprägter Nummer auf dem Gehäuse (KI-generiert)",
+      "alt_text": "Zeichnung: Rückseite eines Autoschlüssels mit eingeprägter Nummer auf dem Gehäuse (KI-generiert)",
       "seitenverhaeltnis": "16:9",
       "regler": "16:9",
-      "weissgrund": false,
-      "pruefen": "Rückseite, eingeprägte fünfstellige Nummer lesbar, kein Logo, keine Buchstaben",
+      "weissgrund": true,
+      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, kein Logo, keine Buchstaben",
       "korrektur_erlaubt": [
+        "KS-WEISS",
         "KS-BART",
         "KS-AUFLAGE",
         "KS-PERSON"
@@ -1075,8 +1083,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E05a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E05a.txt",
-      "zeichen": 3212,
-      "sha256_12": "c55cdd6c9939",
+      "zeichen": 3847,
+      "sha256_12": "c08b4f6af16f",
       "suche": [
         "car key back",
         "car remote key"
@@ -1084,24 +1092,25 @@
       "vorlage_zeigt": "Autoschlüssel von hinten",
       "prompt_datei_ohne": "p/E05a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E05a-ohne.txt",
-      "zeichen_mit_vorlage": 3546
+      "zeichen_mit_vorlage": 4225
     },
     {
       "nr": 33,
       "teil": 4,
       "auftrag_id": "E06a",
       "bild_id": "E06",
-      "titel": "Autoschlüssel-Spitze von vorn",
-      "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 4",
+      "titel": "Zeichnung: Autoschlüssel-Spitze von vorn",
+      "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 4: content/tutorials.json steps[3].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e06-autoschluessel-schritt4.webp",
       "lieferdatei": "E06a.png",
-      "alt_text": "Beispielfoto: Blick von vorn auf die Spitze eines ausgeklappten Autoschlüsselbarts mit erkennbarem Profil (KI-generiert)",
+      "alt_text": "Zeichnung: Blick von vorn auf die Spitze eines ausgeklappten Autoschlüsselbarts mit erkennbarem Profil, gehalten von einer Hand (KI-generiert)",
       "seitenverhaeltnis": "4:3",
       "regler": "4:3",
-      "weissgrund": false,
-      "pruefen": "Spitze zeigt zur Kamera, Profil der Fräsung deutlich; eine Hand mit fünf Fingern",
+      "weissgrund": true,
+      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Spitze zeigt zum Betrachter, Profil der Fräsung deutlich; eine Hand mit fünf Fingern",
       "korrektur_erlaubt": [
         "KS-SCHRIFT",
+        "KS-WEISS",
         "KS-BART",
         "KS-AUFLAGE",
         "KS-PERSON"
@@ -1109,8 +1118,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E06a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E06a.txt",
-      "zeichen": 3394,
-      "sha256_12": "a51480f31241",
+      "zeichen": 4045,
+      "sha256_12": "4cc5a17f3a11",
       "suche": [
         "car key blade",
         "flip key blade close up"
@@ -1118,7 +1127,7 @@
       "vorlage_zeigt": "ausgeklappter Bart eines Autoschlüssels in Nahaufnahme",
       "prompt_datei_ohne": "p/E06a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E06a-ohne.txt",
-      "zeichen_mit_vorlage": 3728
+      "zeichen_mit_vorlage": 4423
     }
   ]
 }

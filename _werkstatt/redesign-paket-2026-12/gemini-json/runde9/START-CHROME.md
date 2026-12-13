@@ -22,7 +22,7 @@ Dazu kommt ein Tab „Vorlage“ für die Suche.
 
 ## 2 · Ablauf je Zeile
 
-1. **Konto:** reihum K1, K2, K3, K4, K5, dann wieder K1. Zeilen mit **W** (weißer Hintergrund) nie in K3.
+1. **Konto:** reihum K1, K2, K3, K4, K5, dann wieder K1. Zeilen mit **W** (weißer Hintergrund) nie in K3: dann das nächste Konto.
 2. **Vorlage suchen** im Tab „Vorlage“, höchstens 5 Minuten je Zeile und höchstens ein Seitenaufruf je Sekunde. Nur diese Quellen, in dieser Reihenfolge, mit den Suchbegriffen der Zeile:
    - Wikimedia Commons: `https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&haslicense=unrestricted&search=` + Suchbegriff (Filter „Keine Einschränkungen“)
    - Openverse: `https://openverse.org/de/search/image?license=cc0,pdm&q=` + Suchbegriff (Filter „CC0“ und „Public Domain Mark“ angehakt)
@@ -52,7 +52,7 @@ Großansicht ohne Klick ins Bild (Tab zoomen ist erlaubt). Ein Bild besteht nur,
    doppelt, verschmolzen oder schwebend; die Anzahl stimmt.
    Ein Türdrücker zeigt zur Bandseite der Tür, nie zur Schlossseite.
 4. **Motiv, Blickwinkel und Format** wie bestellt, und „Besonders prüfen“ der Zeile ist erfüllt. Beim Format gilt
-   die Spalte „Format“ oder das Seitenverhältnis am Ende des Prompts (DE-H1 also 16:9 oder 21:9).
+   die Spalte „Format“ oder das Seitenverhältnis am Ende des Prompts.
 5. **Wirkt echt:** Ein Foto sieht aus wie ein echtes Foto, nicht wie ein 3D-Render, ohne Wachs- oder Plastikglanz,
    ohne Studiolicht oder andere Lichttechnik im Bild. Eine Zeichnung sieht aus wie Tusche und Bleistift auf Papier. Bei **W** ist
    der Hintergrund bis an alle Ränder rein weiß.
@@ -62,7 +62,8 @@ Großansicht ohne Klick ins Bild (Tab zoomen ist erlaubt). Ein Bild besteht nur,
 7. **Teil 2 und 3 (Shop):** Das Produkt sieht aus wie ein echtes Produkt dieser Bauform, aber wie keins eines bestimmten Herstellers; die Anzahl der Teile stimmt genau.
 
 8. **Eigenes Bild, keine Kopie:** kein Ausschnitt der Vorlage, Blickwinkel, Hintergrund oder Licht sichtbar anders, nichts von Marke, Schrift, Aufkleber oder Wasserzeichen der Vorlage übrig.
-9. **Ziffern nur, wo die Zeile sie verlangt:** K27b und K49a zeigen Zahlenräder mit Ziffern, E02a und E05a eine kurze eingeprägte Ziffernfolge. Dort sind diese Ziffern richtig, alles andere aus Punkt 1 gilt weiter; der Satz SCHRIFT ist dort nicht erlaubt.
+9. **Ziffern nur, wo die Zeile sie verlangt:** E02a und E05a zeigen eine kurze eingeprägte Ziffernfolge. Dort sind diese Ziffern richtig, alles andere aus Punkt 1 gilt weiter; der Satz SCHRIFT ist dort nicht erlaubt. Die Zahlenräder von K27b und K49a zeigen nur gerändelte Kanten: Eine lesbare Ziffer dort ist ein Fehler (Satz SCHRIFT).
+10. **Teil 4 ist gezeichnet:** E01a bis E06a sind Zeichnungen mit Tusche, Bleistift und Aquarell auf weißem Papier wie die Aufgaben-Kachel A04a, nie ein Foto.
 
 Im Zweifel gilt ein Bild als nicht bestanden.
 
@@ -76,7 +77,6 @@ Spalte „Korrektur“ der Zeile steht (Abschnitt 6):
 | TASTEN | Symbole, Pfeile oder Punkte auf Tasten | Please edit this image: keep everything exactly as it is, but make every button completely smooth and blank. Remove all symbols, pictograms, arrows, dots, letters and embossed marks from all buttons. |
 | SCHRIFT | Schrift, Ziffern, Logo oder Emblem irgendwo | Please edit this image: keep everything exactly as it is, but remove every letter, number, logo, emblem and stamped or engraved mark from all surfaces; the surfaces stay plain. |
 | WEISS | Hintergrund grau, mit Boden, Verlauf oder Lichttechnik (nur W-Zeilen) | Please edit this image: keep the subject exactly as it is, but make the whole background pure white (#FFFFFF) right up to all four edges, with no grey floor, no vignette and no visible lighting equipment. |
-| LAGE | Mobil-Kopf: Motiv sitzt zu hoch, obere 65 % nicht leer | Please edit this image: zoom out and move the whole scene down. Keep the scene exactly as it is, but make it smaller so that its highest point sits at two thirds of the image height and its base rests just above the lower edge. Fill the entire upper two thirds with more of the same very dark, plain, empty wall: no lamps, no windows, no sky, no light spots, no objects. |
 | PERSON | Person, Gesicht oder Spiegelbild | Please edit this image: keep everything exactly as it is, but remove every person and every face completely, also in reflections and in the background. |
 | BART | Schlüsselbart glatt, ohne Fräsung | Please edit this image: keep everything exactly as it is, but give the folded-out key blade clearly milled cuts: a distinct wavy track along the blade like a real cut car key, not a smooth blank. |
 | RING | Schlüsselring steht aufrecht (A04) | Please edit this image: keep everything exactly as it is, but let the steel key ring lie flat on the paper in the same plane as the keys, not standing upright. |
@@ -86,7 +86,7 @@ Bei F01a und F02a gehört ein weicher Schatten direkt unter dem Fahrzeug zum Bil
 du an den WEISS-Satz, ebenfalls wörtlich, diesen Satz an:
 `Keep the soft shadow directly under the vehicle; everything else around the vehicle is pure white.`
 
-Bei E03a und E06a gehört die Hand zum Motiv. Dort hängst du an den PERSON-Satz, ebenfalls wörtlich, diesen Satz an:
+Bei E03a und E06a gehört die gezeichnete Hand zum Motiv. Dort hängst du an den PERSON-Satz, ebenfalls wörtlich, diesen Satz an:
 `Keep the hand or hands exactly as they are.`
 
 Kein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falscher Blickwinkel, falsche Anzahl, Marke
@@ -107,7 +107,7 @@ Von oben nach unten abarbeiten. Suchbegriffe nacheinander versuchen, bis eine Vo
 | Nr | ID | Format | W | Motiv | Suchbegriffe | Vorlage zeigt | Besonders prüfen | Korrektur |
 |---|---|---|---|---|---|---|---|---|
 | | **Teil 1** | | | Startseite und Leistungsseiten: Platzhalter mit Bild-ID (A04, F01, F02, L32, L36) | | | | |
-| 1 | A04a | 1:1 | W | Hausmodell mit Schlüsselring | keys on key ring · architectural model apartment building · Schlüsselbund | mehrere gleiche Zylinderschlüssel an einem flach liegenden Ring oder ein weißes Hausmodell | Zeichnung wie die übrigen Aufgaben-Kacheln (Tusche, Bleistift, Aquarell); genau vier Schlüssel am flach liegenden Ring | RING, SCHRIFT, AUFLAGE |
+| 1 | A04a | 1:1 | W | Hausmodell mit Schlüsselring | keys on key ring · architectural model apartment building · Schlüsselbund | mehrere gleiche Zylinderschlüssel an einem flach liegenden Ring oder ein weißes Hausmodell | Zeichnung wie die übrigen Aufgaben-Kacheln (Tusche, Bleistift, Aquarell); genau vier Schlüssel am flach liegenden Ring | RING, SCHRIFT, WEISS, AUFLAGE |
 | 2 | F01a | 4:3 | W | Kompakt-Pkw | car side view white background · hatchback side profile | Kleinwagen in reiner Seitenansicht | reine Seitenansicht; Auto erinnert an keine Marke; reines Weiß bis an alle Ränder, nur Schatten unter dem Auto | WEISS, SCHRIFT, PERSON |
 | 3 | F02a | 4:3 | W | Naked-Bike | motorcycle side view white background · naked bike side profile | Motorrad in reiner Seitenansicht | reine Seitenansicht von links; lehnt leicht auf dem Seitenständer; keine Marke, keine Schrift; reines Weiß | WEISS, SCHRIFT, PERSON |
 | 4 | L32a | 4:3 |  | Mehrfachverriegelung am Stulp einer Haustür | multipoint lock door edge · door lock bolts edge · Mehrfachverriegelung Tür | Kante einer Haustür mit langem Stulp und mehreren Riegeln | alle Riegel nur aus dem Stulp an der Türkante; kein Zylinder im Stulp; Stulp ohne jedes Zeichen | SCHRIFT, AUFLAGE, PERSON |
@@ -129,17 +129,17 @@ Von oben nach unten abarbeiten. Suchbegriffe nacheinander versuchen, bis eine Vo
 | 19 | K42a | 4:3 | W | Elektronischer Türbeschlag | electronic door handle · smart lock handle | elektronischer Türbeschlag mit Lesefeld | Langschild mit Drücker und glattem dunklem Lesefeld, keine Tasten, keine Anzeige | SCHRIFT, WEISS, AUFLAGE |
 | 20 | K43a | 4:3 | W | Motorschloss | mortise lock · door lock case · Einsteckschloss | Einsteckschloss mit Stulp, Falle und Riegel | Schlosskasten mit Stulp, Falle und Riegel, Kabel mit Stecker aus dem Kasten | SCHRIFT, WEISS, AUFLAGE |
 | 21 | K44a | 4:3 | W | Elektrischer Türöffner | electric door strike · door strike plate | elektrischer Türöffner oder Schließblech | kleiner Kasten mit Fallenklappe, Lappenblech, zwei Drähte | SCHRIFT, WEISS, AUFLAGE |
-| 22 | K27b | 4:3 |  | Schlüsseltresor mit Zahlenrädern | key safe wall · key lock box · Schlüsseltresor | Schlüsseltresor mit Zahlenrädern an einer Wand | Zahlenräder klar zu sehen, sonst nichts auf der Front; fest an der Wand | AUFLAGE, PERSON |
+| 22 | K27b | 4:3 | W | Schlüsseltresor mit Zahlenrädern | key safe wall · key lock box · Schlüsseltresor | Schlüsseltresor mit Zahlenrädern an einer Wand | Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, sonst nichts auf der Front; genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
 | | **Teil 3** | | | Shop: Bilder der fünf Rubriken ohne Kategoriebild | | | | |
-| 23 | K45a | 4:3 | W | Einsteckschlösser und Mehrfachverriegelungen | mortise lock · door lock case | Einsteckschloss mit Stulp | ein Einsteckschloss mit Zylinderloch und ein langer Stulp mit Zusatzriegeln | SCHRIFT, WEISS, AUFLAGE |
-| 24 | K46a | 4:3 | W | Zusatzschlösser und Fenstersicherungen | rim lock door · window lock key | aufgesetztes Türschloss oder Fensterschloss | ein weißer Schlosskasten mit Knauf und ein kleines Fensterschloss, genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
-| 25 | K47a | 4:3 | W | Türschließer und Feststellanlagen | door closer · door holder magnet | Türschließer mit Gestänge | ein silberner Türschließer mit zweiteiligem Gestänge und ein runder Haftmagnet | SCHRIFT, WEISS, AUFLAGE |
-| 26 | K48a | 4:3 | W | Vorhangschlösser | brass padlock · padlocks | Vorhangschlösser aus Messing | genau zwei Vorhangschlösser verschiedener Breite, Bügel geschlossen, genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
-| 27 | K49a | 4:3 | W | Schlüsseltresore | key safe · key lock box open | geöffneter Schlüsseltresor mit Schlüssel | Tresor offen, Haken mit genau einem Schlüssel, Zahlenräder mit Ziffern | WEISS, AUFLAGE |
-| | **Teil 4** | | | Anleitungen: Beispielfotos „So fotografieren Sie Ihren Schlüssel“ | | | | |
-| 28 | E01a | 4:3 |  | Schlüssel flach von oben | house key on white · key flat lay · Schlüssel | einzelner Zylinderschlüssel flach von oben | ganzer Schlüssel von oben, Reide und Bart vollständig und scharf | SCHRIFT, AUFLAGE, PERSON |
-| 29 | E02a | 4:3 |  | Schlüssel gewendet mit Prägung | key close up · house key macro | Zylinderschlüssel in Nahaufnahme | Rückseite, eingeprägte fünfstellige Nummer lesbar, keine Buchstaben, kein Logo | AUFLAGE, PERSON |
-| 30 | E03a | 1:1 |  | Schlüsselspitze von vorn | key tip macro · key blade close up | Schlüsselspitze oder Schlüsselbart in Nahaufnahme | Spitze zeigt zur Kamera, Profilquerschnitt deutlich; eine Hand mit fünf Fingern | SCHRIFT, AUFLAGE, PERSON |
-| 31 | E04a | 16:9 |  | Autoschlüssel von vorn | car key · flip car key | Klappschlüssel eines Autos von der Tastenseite | Tastenseite ganz und scharf, Tasten glatt ohne Symbole, Bart ausgeklappt | TASTEN, SCHRIFT, BART, AUFLAGE, PERSON |
-| 32 | E05a | 16:9 |  | Autoschlüssel von hinten | car key back · car remote key | Autoschlüssel von hinten | Rückseite, eingeprägte fünfstellige Nummer lesbar, kein Logo, keine Buchstaben | BART, AUFLAGE, PERSON |
-| 33 | E06a | 4:3 |  | Autoschlüssel-Spitze von vorn | car key blade · flip key blade close up | ausgeklappter Bart eines Autoschlüssels in Nahaufnahme | Spitze zeigt zur Kamera, Profil der Fräsung deutlich; eine Hand mit fünf Fingern | SCHRIFT, BART, AUFLAGE, PERSON |
+| 23 | K45a | 1:1 | W | Einsteckschlösser und Mehrfachverriegelungen | mortise lock · door lock case | Einsteckschloss mit Stulp | ein Einsteckschloss mit Zylinderloch und ein langer Stulp mit Zusatzriegeln | SCHRIFT, WEISS, AUFLAGE |
+| 24 | K46a | 1:1 | W | Zusatzschlösser und Fenstersicherungen | rim lock door · window lock key | aufgesetztes Türschloss oder Fensterschloss | ein weißer Schlosskasten mit Knauf und ein kleines Fensterschloss, genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
+| 25 | K47a | 1:1 | W | Türschließer und Feststellanlagen | door closer · door holder magnet | Türschließer mit Gestänge | ein silberner Türschließer mit zweiteiligem Gestänge und ein runder Haftmagnet | SCHRIFT, WEISS, AUFLAGE |
+| 26 | K48a | 1:1 | W | Vorhangschlösser | brass padlock · padlocks | Vorhangschlösser aus Messing | genau zwei Vorhangschlösser verschiedener Breite, Bügel geschlossen, genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
+| 27 | K49a | 1:1 | W | Schlüsseltresore | key safe · key lock box open | geöffneter Schlüsseltresor mit Schlüssel | Tresor offen, Haken mit genau einem Schlüssel, Zahlenräder gerändelt, keine lesbare Ziffer | SCHRIFT, WEISS, AUFLAGE |
+| | **Teil 4** | | | Anleitungen: Zeichnungen zu den Foto-Schritten (G-45: gezeichnet, bis Fotos des Inhabers da sind) | | | | |
+| 28 | E01a | 4:3 | W | Zeichnung: Schlüssel flach von oben | house key on white · key flat lay · Schlüssel | einzelner Zylinderschlüssel flach von oben | Zeichnung (Tusche, Bleistift, Aquarell); ganzer Schlüssel von oben, Reide und Bart vollständig und deutlich | SCHRIFT, WEISS, AUFLAGE, PERSON |
+| 29 | E02a | 4:3 | W | Zeichnung: Schlüssel gewendet mit Prägung | key close up · house key macro | Zylinderschlüssel in Nahaufnahme | Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, keine Buchstaben, kein Logo | WEISS, AUFLAGE, PERSON |
+| 30 | E03a | 1:1 | W | Zeichnung: Schlüsselspitze von vorn | key tip macro · key blade close up | Schlüsselspitze oder Schlüsselbart in Nahaufnahme | Zeichnung (Tusche, Bleistift, Aquarell); Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; eine Hand mit fünf Fingern | SCHRIFT, WEISS, AUFLAGE, PERSON |
+| 31 | E04a | 16:9 | W | Zeichnung: Autoschlüssel von vorn | car key · flip car key | Klappschlüssel eines Autos von der Tastenseite | Zeichnung (Tusche, Bleistift, Aquarell); Tastenseite ganz und deutlich, Tasten glatt ohne Symbole, Bart ausgeklappt | TASTEN, SCHRIFT, WEISS, BART, AUFLAGE, PERSON |
+| 32 | E05a | 16:9 | W | Zeichnung: Autoschlüssel von hinten | car key back · car remote key | Autoschlüssel von hinten | Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, kein Logo, keine Buchstaben | WEISS, BART, AUFLAGE, PERSON |
+| 33 | E06a | 4:3 | W | Zeichnung: Autoschlüssel-Spitze von vorn | car key blade · flip key blade close up | ausgeklappter Bart eines Autoschlüssels in Nahaufnahme | Zeichnung (Tusche, Bleistift, Aquarell); Spitze zeigt zum Betrachter, Profil der Fräsung deutlich; eine Hand mit fünf Fingern | SCHRIFT, WEISS, BART, AUFLAGE, PERSON |

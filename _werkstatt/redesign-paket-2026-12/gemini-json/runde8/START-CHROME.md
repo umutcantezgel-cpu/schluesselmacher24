@@ -1,5 +1,7 @@
 # Bilder erzeugen · Runde 8 (Fassung 1, Stand 13.12.2026)
 
+> **Abgelöst durch Runde 9 (A-162, 13.12.2026):** Diese 16 Aufträge stehen mit Vorlage aus dem Netz in `gemini-json/runde9/`. Runde 8 nicht mehr ausführen.
+
 Diesen ganzen Text in Claude in Chrome einfügen. Die fünf Gemini-Konten bleiben in Chrome angemeldet.
 
 **Auftrag:** Erzeuge mit Gemini für jede Zeile der Liste (Abschnitt 6) genau ein gutes, echt wirkendes Bild und lade es herunter. Sonst nichts: nichts hochladen, nichts teilen, keine Einstellungen ändern, keine E-Mail-Adressen notieren. Arbeite ohne Rückfragen durch, bis die Liste fertig ist oder alle fünf Konten ihr Limit erreicht haben. Ich beauftrage ausdrücklich, dafür reihum zwischen den fünf Konten zu wechseln. Es sind 16 Zeilen; alle sind Shop-Bilder.

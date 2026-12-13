@@ -2097,13 +2097,30 @@ kopiert sie und lässt Gemini daraus eine eigene Variation erzeugen.
   `kontakt-anfahrt` (Anfahrtskarte braucht Genauigkeit und klare Nutzungsrechte); beides liefert der Inhaber.
   Die Markenartikel ABUS KeyGarage 787 und BURG-WÄCHTER Key Safe 30 SB bekommen das Symbolbild K27b einer
   Bauform, kein nachgemachtes Produktfoto (wie A-130 und A-132, R12).
-- Entscheidung: K27b ersetzt das zurückgezogene K27a (A-132): Wandtresor mit vier Zahlenrädern, geschlossene Front,
-  Hauswand im Hintergrund; Ziffern auf den Rädern sind dort ausdrücklich erlaubt (Prüfpunkt 9, nur K27b, K49a, E02a,
-  E05a).
-- Entscheidung: Die fünf Rubriken ohne Kategoriebild bekommen eigene Packshots K45a bis K49a auf Weiß
-  (Ziel `KATEGORIE_BILD` in `src/lib/shop/kategorie-bild.ts`).
-- Entscheidung: Die sechs Beispielfotos der Anleitungen „Schlüssel richtig fotografieren“ und „Autoschlüssel richtig
-  fotografieren“ (E01a bis E06a) entstehen als gekennzeichnete Stellvertreter (Alt-Text „KI-generiert“). MA-05 und
-  G-45 sehen dafür Fotos des Inhabers vor; seine Fotos ersetzen sie, sobald sie da sind.
+- Entscheidung: K27b ersetzt das zurückgezogene K27a (A-132) nach Weg (a) aus MA-84: geschlossener Schlüsseltresor
+  als Packshot auf Weiß (Familie K wird im Bildrahmen freigestellt eingepasst), vier gerändelte Zahlenräder ohne
+  lesbare Ziffer, davor ein Schlüssel. Beim Einlesen bekommen beide Festartikel `bildId` K27, und
+  `OHNE_SYMBOLBILD` in `src/lib/festartikel.test.ts` wird leer. MA-84 gilt damit als (a) entschieden, solange der
+  Inhaber nichts anderes sagt.
+- Entscheidung: Die fünf Rubriken ohne Kategoriebild bekommen eigene Packshots K45a bis K49a auf Weiß im Format 1:1
+  wie K01 bis K14 (960 × 960); Ziel `KATEGORIE_BILD` in `src/lib/shop/kategorie-bild.ts`. Die Artikelarten K29a bis
+  K44a und K27b bleiben 4:3 wie K15 bis K28.
+- Entscheidung: Die Anleitungen „Schlüssel richtig fotografieren“ und „Autoschlüssel richtig fotografieren“ bekommen
+  Zeichnungen (E01a bis E06a, Tusche, Bleistift und Aquarell wie A04a), keine erzeugten Fotos. G-45 verlangt bis zu
+  den Fotos des Inhabers eine gezeichnete Anleitung, „ohne Fotos vorzutäuschen“ (MA-05, E07 in der Lückenanalyse).
+  Ziffern sind nur auf E02a und E05a erlaubt (eingeprägte Nummer, Prüfpunkt 9).
+- Entscheidung: Runde 9 ersetzt Runde 8 (gleiche 16 IDs K29a bis K44a, gleiche Zieldateien); `runde8/README.md` und
+  `runde8/START-CHROME.md` tragen den Hinweis „Abgelöst“. DE-H1 ist nicht dabei: kein Platzhalter, der Kopf von
+  /autoschluessel zeigt bis dahin H02; der Auftrag bleibt in Runde 6.
 - Reihenfolge: Teil 1 (Startseite und Leistungsseiten) zuerst, dann Shop, Rubriken, Anleitungen. Die Prompt-Adressen
   zeigen auf `main`, darum zieht main per Fast-Forward nach (nur Werkstatt-Dateien, Code unverändert).
+- Gegenprüfung (Workflow, zwei Haiku-Prüfer mit je einem Haiku-Gegenprüfer): 20 Befunde, alle bestätigt; 19 behoben:
+  Zeichnungen statt Fotos (G-45), Zahlenräder ohne lesbare Ziffern (MA-84), K27b auf Weiß, Rubrikbilder 1:1, Runde 8
+  abgelöst, Ziele nach dem Code (A04 `aufgaben.ts`, F01 nur Startseite, F02 Startseite und /autoschluessel, L32 und L36
+  über KOPFBILD und KACHELBILD, K27 mit Testausnahme, Tutorials mit `steps[n].image`), WEISS bei A04a, Ausweichregel
+  für K3, DE-H1- und LAGE-Reste aus dem Startblatt entfernt, Qualitätsfeld der Zeichnung A04a ohne Fotobegriffe, E05a
+  einheitlich „eingeprägt“. `runde9.py --pruefen` prüft jetzt W gegen WEISS, die Kürzel, die Ziffern-Ausnahme und
+  dass Teil 4 gezeichnet ist.
+- Nicht übernommen: „Reide“ im Alt-Text von E02a sei falsch. Die Reide ist der Griff des Schlüssels (englisch bow),
+  passt also zum Prompt. Die gekürzte Klassenspalte und die zwei gleichen Kontaktzeilen betreffen nur die
+  Erhebungsliste im Arbeitsordner, nicht das Paket.
