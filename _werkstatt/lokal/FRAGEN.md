@@ -138,3 +138,12 @@ Hub-Inhalte sind nicht beteiligt.
 
 Nachtrag 13.12.2026 (Welle 8): Auf `/standorte/rostock` meldete axe einmal bei 390 px `target-size` an `left-0.5` in der
 Kopfzeile, in der Wiederholung keinen Befund. Das passt zur Abhängigkeit von der Scrolllage. Am Hub ist nichts geändert.
+
+## ML-016 · Ersatzzylinder mit neuer Schließung für bestehende Anlagen
+
+Die Gegenprüfung der Wellen 7 und 8 (KR5) fand im Repo keinen Beleg dafür, dass wir zu einer bestehenden Anlage
+einzelne Ersatzzylinder mit neuer Schließung liefern, etwa wenn ein Schlüssel nach einem Auszug fehlt, auch nicht für
+Anlagen anderer Hersteller. Belegt sind das Nachbestellen von Schlüsseln mit Sicherungskarte und weitere Zylinder mit
+derselben Schließung. Potsdam und Krefeld nennen deshalb nur die Anfrage mit Sicherungskarte und keinen Bestellweg.
+Standardannahme: Es bleibt bei der Anfrage. Bieten Sie den Tausch einzelner Zylinder mit neuer Schließung an, nennen
+Sie uns bitte, für welche Systeme; dann ergänzen wir die Hubs, die Mieterwechsel behandeln.

@@ -3,12 +3,13 @@
  * Rechercheprotokoll in _werkstatt/lokal/protokolle/recherche-krefeld.md. `{werkstatt}` setzt die Seite aus den
  * Einstellungen ein.
  *
- * Gliederung für Krefeld: Die Gestaltungssatzung für den historischen Stadtkern Uerdingen legt Türblatt, Glasanteil,
- * Tore und Einfriedungen bis ins Einzelne fest. Das steht als Tabelle vorn, mit Geltungsbereich und Abweichungen.
- * Danach der Denkmalbereich Linn und die Frage, wer in Krefeld über eine denkmalrechtliche Erlaubnis entscheidet
- * und wer berät. Zum Schluss Bestand und Mieterwechsel der Wohnstätte Krefeld und die Wohnheimlage am Hochschulort.
- * Die Feuerwehr Krefeld war nur über Suchtreffer und Drittkopien zu erreichen, ihr Teil fehlt deshalb.
- * Keine Umlandzeichnung.
+ * Gliederung für Krefeld: Im Stadtkern Uerdingen gelten Gestaltungssatzung und Denkmalbereichssatzung nebeneinander.
+ * Der erste Abschnitt zeigt beides: die Tabelle zu Türblatt, Glasfeld und Toren und die zusätzliche Erlaubnis nach
+ * § 9 DSchG NRW. Der Denkmalbereich Linn folgt als eigener, kürzerer Abschnitt, mit Herkunft der Satzung von 1986
+ * und der Frage, wer in Krefeld entscheidet. Danach Mieterwechsel der Wohnstätte Krefeld seit 2021 und die
+ * Wohnheimlage am Hochschulort. Die Feuerwehr Krefeld war nur über Suchtreffer und Drittkopien zu erreichen; der
+ * Hinweis darauf eröffnet den Auftragsabschnitt. Keine Umlandzeichnung. Überarbeitet nach der Gegenprüfung vom
+ * 13.12.2026.
  */
 
 import type { StadtHub } from '../typen';
@@ -19,14 +20,14 @@ export const KREFELD: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schließanlagen für Krefeld: Holztüren im Stadtkern Uerdingen, Denkmalbereich Linn, Mieterwechsel',
   kurzantwort:
-    'Im historischen Stadtkern von Uerdingen bekommen Haustüren ein Türblatt aus Holz mit höchstens 35 Prozent Glas, Tore eine senkrechte Holzbeplankung. Schließanlagen und Zylinder liefern wir aus {werkstatt} per Versand nach Krefeld, Schlüssel zu einer schon bestehenden Anlage erst nach Vorlage der Sicherungskarte.',
+    'Eine neue Haustür im Stadtkern Uerdingen braucht ein Türblatt aus Holz und, weil der Stadtkern zugleich Denkmalbereich ist, unter Umständen eine Erlaubnis nach Denkmalrecht. Zylinder passend zur neuen Tür schicken wir aus {werkstatt}, einen weiteren Schlüssel für eine bestehende Anlage nur gegen ihre Sicherungskarte, mit der Sie sich als berechtigt ausweisen.',
   informationsgewinn: [
-    'Welche Straßen zu den Teilbereichen „Der Kern“ und „Die Viertel“ der Gestaltungssatzung Uerdingen gehören und dass die Satzung auch für genehmigungsfreie Änderungen gilt.',
-    'Was die Satzung für Türblatt, Lichteinschnitt, Ladentür, Tor, Garagentor, Einfahrt, Hoftor und Vordach festlegt, in einer Tabelle mit Fundstellen.',
-    'Unter welchen Voraussetzungen die Stadt von der Satzung abweichen kann und welche Geldbuße droht.',
-    'Dass im Denkmalbereich Linn jede Änderung an baulichen Anlagen oder ihren Teilen erlaubnispflichtig ist, auch ohne Baugenehmigung, und wann die Erlaubnis zu erteilen ist.',
+    'Dass im Stadtkern Uerdingen Gestaltungssatzung und Denkmalbereichssatzung nebeneinander gelten und Änderungen an Baudenkmälern, ihrer Umgebung und den Schutzgegenständen zusätzlich eine Erlaubnis nach § 9 DSchG NRW brauchen.',
+    'Was die Gestaltungssatzung Uerdingen für Türblatt, Glasfeld, Ladentür, Tor, Garagentor, Einfahrt, Hoftor und Vordach festlegt, in einer Tabelle mit Fundstellen, und wann die Stadt abweichen kann.',
+    'Welche Straßen zu den Teilbereichen „Der Kern“ und „Die Viertel“ gehören und dass die Satzung auch für genehmigungsfreie Änderungen gilt.',
+    'Wo der Denkmalbereich Linn liegt, welche Häuser die Satzung von 1986 aufführt und dass dort jede Änderung an baulichen Anlagen erlaubnispflichtig ist.',
     'Wer in Krefeld über die denkmalrechtliche Erlaubnis entscheidet und wann der Ausschuss für Kultur und Denkmal vorher berät.',
-    'Bestand, Garagen und Mieterwechsel der Wohnstätte Krefeld zum Jahresende 2025 und die Zahl der Wohnheimplätze am Hochschulort Krefeld.',
+    'Wie viele Mieterwechsel die Wohnstätte Krefeld 2025 hatte, wie die Zahl seit 2021 gesunken ist und wie viele geförderte Wohnheimplätze es am Hochschulort gibt.',
   ],
   kopfzeichnung: null,
   umland: {
@@ -36,14 +37,14 @@ export const KREFELD: StadtHub = {
   abschnitte: [
     {
       id: 'uerdingen-stadtkern',
-      titel: 'Holztür, Lichteinschnitt und Tor im Stadtkern Uerdingen',
-      lead: 'Für den historischen Stadtkern von Uerdingen gilt eine Gestaltungssatzung vom 23.10.2023, bekannt gemacht im Krefelder Amtsblatt vom 16.05.2024. Sie regelt das Äußere der Häuser bis zur Haustür.',
+      titel: 'Stadtkern Uerdingen: Holztür nach Satzung, Erlaubnis im Denkmalbereich',
+      lead: 'Für den historischen Stadtkern gelten zwei Satzungen nebeneinander, und beide betreffen die Haustür.',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die Satzung teilt den Stadtkern in zwei Teilbereiche. Zu „Der Kern“ gehören unter anderem Am Marktplatz, Niederstraße, Oberstraße und Krämergasse, zu „Die Viertel“ unter anderem Bruchstraße, Burgstraße, Kronenstraße und Turmstraße.',
+              text: 'Die Gestaltungssatzung vom 23.10.2023 teilt den Stadtkern in zwei Teilbereiche. Zu „Der Kern“ gehören unter anderem Am Marktplatz, Niederstraße, Oberstraße und Krämergasse, zu „Die Viertel“ unter anderem Bruchstraße, Burgstraße, Kronenstraße und Turmstraße.',
               belege: ['kr-uerdingen'],
             },
             {
@@ -51,7 +52,11 @@ export const KREFELD: StadtHub = {
               belege: ['kr-uerdingen'],
             },
             {
-              text: 'An Baudenkmälern und an erhaltenswerten Häusern gehören baustilbildende Außentüren und Tore ausdrücklich zur Eigenart, die erhalten bleiben soll.',
+              text: 'Daneben schützt die Denkmalbereichssatzung „Historischer Stadtkern Krefeld-Uerdingen“ Stadtstruktur und Gebäudebestand. Veränderungen an Baudenkmälern, in ihrer engeren Umgebung und an den Schutzgegenständen dieser Satzung brauchen deshalb zusätzlich eine Erlaubnis nach § 9 DSchG NRW.',
+              belege: ['kr-uerdingen'],
+            },
+            {
+              text: 'An Baudenkmälern und an Häusern, die eine Liste in der Anlage der Gestaltungssatzung als erhaltenswert führt, zählen baustilbildende Außentüren und Tore ausdrücklich zur Eigenart, die zu erhalten ist.',
               belege: ['kr-uerdingen'],
             },
           ],
@@ -62,11 +67,11 @@ export const KREFELD: StadtHub = {
           spalten: ['Bauteil', 'Vorgabe', 'Fundstelle'],
           zeilen: [
             {
-              zellen: ['Haustür und Nebentür', 'Türblatt aus Holz, Farbton nach dem Farbtonkonzept der Satzung', '§ 9 Abs. 10'],
+              zellen: ['Haustür und Nebentür', 'Türblatt aus Holz, Farbton nach dem Farbtonkonzept, der Farbliste in Anlage 5 der Satzung', '§ 9 Abs. 10'],
               belege: ['kr-uerdingen'],
             },
             {
-              zellen: ['Glas in der Tür', 'ein Lichteinschnitt je Tür, höchstens 35 Prozent der Ansichtsfläche des Türblatts', '§ 9 Abs. 10'],
+              zellen: ['Glas in der Tür', 'ein Lichteinschnitt, also ein Glasfeld, je Tür, höchstens 35 Prozent der sichtbaren Fläche des Türblatts', '§ 9 Abs. 10'],
               belege: ['kr-uerdingen'],
             },
             {
@@ -74,7 +79,7 @@ export const KREFELD: StadtHub = {
               belege: ['kr-uerdingen'],
             },
             {
-              zellen: ['Tor und Garagentor', 'Holz mit senkrechter Beplankung, Farbton nach dem Farbtonkonzept', '§ 9 Abs. 4'],
+              zellen: ['Tor und Garagentor am Haus', 'Holz mit senkrechter Beplankung, also senkrecht verlaufenden Brettern, Farbton nach dem Farbtonkonzept', '§ 9 Abs. 4'],
               belege: ['kr-uerdingen'],
             },
             {
@@ -93,38 +98,62 @@ export const KREFELD: StadtHub = {
           fussnote: 'Schloss, Zylinder und Drücker kommen im Satzungstext nicht vor.',
         },
         {
-          art: 'einschaetzung',
-          form: 'kasten',
-          text: 'Unser Rat: Prüfen Sie bei einer Haustür aus dem Katalog vor dem Kauf, ob Türblatt und Glasfeld der Satzung entsprechen. Wählen Sie in Uerdingen zuerst die Tür und erst danach den Zylinder, denn seine Länge richtet sich nach Türblatt und Beschlag.',
-        },
-        {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Abweichungen lässt die Stadt im Einzelfall zu, etwa wenn sie den Zielen der Satzung nicht widersprechen, historisch belegt sind oder die Regel zu einer offensichtlich nicht beabsichtigten Härte führen würde. Den Antrag stellen Sie schriftlich mit Begründung.',
+              text: 'Abweichungen kann die Stadt im Einzelfall nach § 69 der Bauordnung NRW zulassen. Das geht nur, wenn sie den Zielen der Satzung nicht widersprechen, historisch belegt sind oder die Regel sonst zu einer offensichtlich nicht beabsichtigten Härte führen würde.',
               belege: ['kr-uerdingen'],
             },
             {
-              text: 'Wer gegen die Satzung verstößt, kann neben der Pflicht zur Korrektur eine Geldbuße bis 500.000 Euro bekommen.',
+              text: 'Den Antrag stellen Sie schriftlich und mit Begründung bei der Stadt. Wer gegen die Satzung verstößt, kann neben der Pflicht zur Korrektur eine Geldbuße bis 500.000 Euro bekommen.',
               belege: ['kr-uerdingen'],
             },
           ],
         },
+        {
+          art: 'einschaetzung',
+          form: 'kasten',
+          text: 'Unser Rat: Prüfen Sie bei einer Haustür aus dem Katalog vor dem Kauf, ob Türblatt und Glasfeld der Satzung entsprechen. Fragen Sie die Stadt, ob Ihr Haus unter die Denkmalbereichssatzung fällt, deren Text wir nicht gelesen haben. Wählen Sie zuerst die Tür und erst danach den Zylinder, denn seine Länge richtet sich nach Türblatt und Beschlag.',
+        },
       ],
     },
     {
-      id: 'denkmal-krefeld',
-      titel: 'Denkmalbereich Linn und die Erlaubnis für Ihre Haustür',
-      lead: 'Für Baudenkmäler und Denkmalbereiche braucht eine Änderung in Krefeld eine Erlaubnis nach § 9 des Denkmalschutzgesetzes NRW. Im Stadtkern Uerdingen kommt sie zur Gestaltungssatzung hinzu.',
+      id: 'linn',
+      titel: 'Denkmalbereich Linn: Altstadt, Burg und Vorburg',
       teile: [
+        {
+          art: 'absaetze',
+          aussagen: [
+            {
+              text: 'Die Satzung für den Denkmalbereich Linn hat der Rat am 10.12.1986 beschlossen, der Regierungspräsident hat sie am 13.07.1987 genehmigt. Die Stadt führt sie in ihrem Ortsrecht unter der Nummer 6.96.',
+              belege: ['kr-linn'],
+            },
+            {
+              text: 'Sie gilt für die historische Altstadt von Linn mit Burg, Vorburg und den früheren Befestigungsanlagen, nicht für den ganzen Stadtteil. Wo genau sie verläuft, ist im Übersichtsplan der Satzung schwarz umrandet.',
+              belege: ['kr-linn'],
+            },
+            {
+              text: 'Die Häuser zählt die Satzung einzeln auf, als Baudenkmal, als zur Eintragung vorgesehen oder als mitprägend und erhaltenswert. Sie liegen unter anderem an Rheinbabenstraße, Margarethenstraße, Albert-Steeger-Straße, Andreasmarkt und Issumer Straße.',
+              belege: ['kr-linn'],
+            },
+            {
+              text: 'Nach ihrem Wortlaut ist im Denkmalbereich jede Änderung an baulichen Anlagen oder an Teilen davon erlaubnispflichtig, auch ohne Baugenehmigung. Die Erlaubnis ist zu erteilen, wenn die Änderung die denkmalwerte Eigenart des Bereichs wahrt.',
+              belege: ['kr-linn'],
+            },
+            {
+              text: 'Eigene Vorgaben für Türen, Schlösser oder Beschläge macht die Linner Satzung nicht.',
+              belege: ['kr-linn'],
+            },
+          ],
+        },
         {
           art: 'zustaendigkeiten',
           titel: 'Wer in Krefeld entscheidet und wer berät',
           eintraege: [
             {
               thema: 'Erlaubnis für Denkmal und Umgebung',
-              stelle: 'Untere Denkmalbehörde, Fachbereich Stadtplanung der Stadt Krefeld',
-              hinweis: 'Erlaubnispflichtig ist, wer ein Baudenkmal verändern will. Das gilt auch für neue oder geänderte Anlagen in seiner engeren Umgebung, wenn sie das Erscheinungsbild beeinträchtigen.',
+              stelle: 'Untere Denkmalbehörde der Stadt Krefeld, die Stelle, die die Erlaubnis erteilt',
+              hinweis: 'Auskunft gibt laut Ortsrecht 6.91 der Fachbereich Stadtplanung. Erlaubnispflichtig ist, wer ein Baudenkmal verändern will, und ebenso, wer in seiner engeren Umgebung Anlagen baut oder ändert, die sein Erscheinungsbild beeinträchtigen.',
               belege: ['kr-denkmalliste'],
             },
             {
@@ -136,32 +165,15 @@ export const KREFELD: StadtHub = {
             {
               thema: 'Abweichung von der Gestaltungssatzung Uerdingen',
               stelle: 'Stadt Krefeld',
-              hinweis: 'Schriftlicher, begründeter Antrag. Für ein Baudenkmal brauchen Sie zusätzlich die Erlaubnis nach § 9 des Denkmalschutzgesetzes.',
+              hinweis: 'Schriftlicher, begründeter Antrag. Für Baudenkmäler, ihre engere Umgebung und die Schutzgegenstände des Denkmalbereichs im Stadtkern kommt die Erlaubnis nach § 9 DSchG NRW hinzu.',
               belege: ['kr-uerdingen'],
-            },
-          ],
-        },
-        {
-          art: 'absaetze',
-          aussagen: [
-            {
-              text: 'Der Denkmalbereich Linn umfasst die historische Altstadt mit Burg, Vorburg und den früheren Befestigungsanlagen. Der Rat hat die Satzung am 10.12.1986 beschlossen, der Regierungspräsident sie am 13.07.1987 genehmigt.',
-              belege: ['kr-linn'],
-            },
-            {
-              text: 'Dort ist jede Änderung an baulichen Anlagen oder an Teilen davon erlaubnispflichtig, auch wenn das Vorhaben nach der Bauordnung keine Genehmigung braucht.',
-              belege: ['kr-linn'],
-            },
-            {
-              text: 'Die Erlaubnis ist zu erteilen, wenn die Änderung die denkmalwerte Eigenart des Bereichs wahrt. Zu Türen, Schlössern oder Beschlägen sagt die Satzung nichts Eigenes.',
-              belege: ['kr-linn'],
             },
           ],
         },
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Eine neue Haustür in Linn braucht deshalb die Erlaubnis. Ob schon ein anderer Zylinder oder Beschlag darunter fällt, klären Sie vor der Bestellung mit der Unteren Denkmalbehörde.',
+          text: 'Eine neue Haustür im Denkmalbereich Linn braucht deshalb die Erlaubnis. Ob schon ein anderer Zylinder oder Beschlag darunter fällt, klären Sie vor der Bestellung mit der Unteren Denkmalbehörde.',
         },
       ],
     },
@@ -186,23 +198,23 @@ export const KREFELD: StadtHub = {
               einheit: 'Garagen und Stellplätze am selben Stichtag',
               text: 'Dazu kommen 88 Gewerbeeinheiten und zwei Seniorenheime.',
               belege: ['kr-wohnstaette'],
-              folge: 'Legen Sie im Schließplan fest, ob der Wohnungsschlüssel auch die Garage schließt oder ob die Garage einen eigenen Schlüssel bekommt.',
+              folge: 'Wo wie hier Garagen zu den Wohnungen gehören, legen Sie im Schließplan fest, ob der Wohnungsschlüssel auch das Garagentor schließt oder ob es einen eigenen Schlüssel bekommt.',
             },
             {
-              art: 'fluktuation',
-              zahl: '6,2 %',
-              einheit: 'Fluktuationsrate im Jahr 2025',
-              text: 'Im Vorjahr lag sie bei 5,9 Prozent. Der Leerstand am Jahresende betrug 4,4 Prozent.',
+              art: 'mieterwechsel',
+              zahl: '556',
+              einheit: 'Mieterwechsel im Jahr 2025',
+              text: 'Bei 8.932 Wohnungen ist das eine Fluktuationsquote von 6,2 Prozent, der Anteil der Wohnungen mit neuem Mieter. 2021 gab es noch 788 Wechsel, 2024 dann 528. Der Leerstand am Jahresende betrug 4,4 Prozent.',
               belege: ['kr-wohnstaette'],
-              folge: 'Beim Auszug zählen Sie die Schlüssel am besten gegen das Übergabeprotokoll. Fehlt einer, bestellen Sie mit der Sicherungskarte einen Ersatzzylinder mit neuer Schließung, an dem der verlorene Schlüssel nicht mehr schließt.',
+              folge: 'Halten Sie im Übergabeprotokoll fest, wie viele Schlüssel zurückkommen, und gleichen Sie das mit dem Schließplan ab. Öffnet ein fehlender Schlüssel auch gemeinsame Türen, betrifft ein neuer Zylinder dort alle Mieter dieser Türen. Das klären wir mit Ihnen über eine Anfrage, die Sicherungskarte legen Sie bei.',
             },
             {
               art: 'wohnheimplaetze',
               zahl: '198',
-              einheit: 'Plätze in dem einen Wohnheim, das die Statistik für Krefeld führt, Stand 01.01.2026',
+              einheit: 'geförderte Wohnheimplätze am Hochschulort Krefeld, in einem Wohnheim, Stand 01.01.2026',
               text: 'Ihnen stehen 4.998 Studierende im Wintersemester 2025/2026 gegenüber. Die Unterbringungsquote liegt damit bei 3,96 Prozent.',
               belege: ['kr-dsw'],
-              folge: 'Wer Zimmer an Studierende vermietet, rechnet mit vielen Auszügen. Bewahren Sie Sicherungskarte und Schließplan deshalb griffbereit auf, dann lässt sich ein Ersatz ohne Umweg bestellen.',
+              folge: 'Die meisten Studierenden in Krefeld finden also keinen geförderten Wohnheimplatz. Wer Zimmer an sie vermietet, bewahrt Sicherungskarte und Schließplan am besten sicher und getrennt von den Schlüsseln auf.',
             },
           ],
         },
@@ -211,12 +223,12 @@ export const KREFELD: StadtHub = {
     {
       id: 'auftrag-krefeld',
       titel: 'Holztür, Zylinder und Anlage für Krefeld bestellen',
-      lead: 'Zylinder für die neue Holztür und ganze Schließanlagen stellen wir nach Ihrem Schließplan zusammen. Für einen weiteren Schlüssel oder Zylinder zu einer vorhandenen Anlage brauchen wir die Sicherungskarte.',
+      lead: 'Zylinder für die neue Holztür und ganze Schließanlagen stellen wir nach Ihrem Schließplan zusammen. Ohne Sicherungskarte bauen wir keinen weiteren Schlüssel und keinen weiteren Zylinder für eine Anlage, die es schon gibt.',
       teile: [
         {
           art: 'einschaetzung',
-          form: 'folge',
-          text: 'Was die Feuerwehr Krefeld für Schlüsseldepot und Zufahrten verlangt, haben wir nicht aus einer amtlichen Fassung gelesen. Deshalb steht dazu hier nichts, bitte klären Sie Depotzylinder vorher mit der Feuerwehr.',
+          form: 'kasten',
+          text: 'Die Vorgaben der Feuerwehr Krefeld für das Schlüsseldepot, den Schlüsselkasten der Feuerwehr am Gebäude, und für Zufahrten lagen uns nicht in einer amtlichen Fassung vor. Klären Sie Zylinder für ein Depot deshalb zuerst mit der Feuerwehr.',
         },
         { art: 'wege' },
         { art: 'ablauf' },

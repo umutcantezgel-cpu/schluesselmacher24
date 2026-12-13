@@ -1073,7 +1073,7 @@
     "city": "Potsdam",
     "state": "Brandenburg",
     "gemeindeschluessel": "12054000",
-    "localIntro": "Zylinder, Schließanlagen und Schlüssel nach Code schicken wir aus unserer Werkstatt nach Potsdam. Die Seite ordnet ein, was die Gestaltungssatzung für Babelsberg Nord an Haustüren und Toren verlangt, wann ein Denkmal eine Erlaubnis braucht und was der Bestand der ProPotsdam zeigt. Vor Ort sind wir in Potsdam nicht tätig.",
+    "localIntro": "Für Potsdam stellen wir Schließanlagen und Zylinder in unserer Werkstatt zusammen und schicken sie per Paket. Die Seite ordnet ein, wann ein Denkmal schon für das Instandsetzen eine Erlaubnis braucht, was die Gestaltungssatzung für Babelsberg Nord an Haustüren und Toren verlangt und was der Bestand der ProPotsdam zeigt. Einsätze vor Ort bieten wir in Potsdam nicht an.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1083,8 +1083,8 @@
     ],
     "onSiteRadiusKm": 0,
     "seo": {
-      "title": "Potsdam: Tür und Tor in Babelsberg",
-      "description": "Welche Haustüren, Tore und Zäune die Satzung für Babelsberg Nord erlaubt, wann ein Denkmal eine Erlaubnis braucht und was der Bestand der ProPotsdam zeigt.",
+      "title": "Potsdam: Haustür am Denkmal",
+      "description": "Wann ein Potsdamer Denkmal schon zum Instandsetzen eine Erlaubnis braucht, welche Haustüren Babelsberg Nord erlaubt und was die ProPotsdam zählt.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -1108,7 +1108,7 @@
     "city": "Krefeld",
     "state": "Nordrhein-Westfalen",
     "gemeindeschluessel": "05114000",
-    "localIntro": "Zylinder, Schließanlagen und Schlüssel nach Code schicken wir aus unserer Werkstatt nach Krefeld. Die Seite zeigt, was die Gestaltungssatzung für den Stadtkern Uerdingen an Haustür und Tor verlangt, wann im Denkmalbereich Linn eine Erlaubnis nötig ist und wie oft bei der Wohnstätte Mieter wechseln. Vor Ort sind wir in Krefeld nicht tätig.",
+    "localIntro": "Schließanlagen und Zylinder für Krefeld bauen wir in unserer Werkstatt und liefern sie per Versand. Die Seite zeigt, was Gestaltungssatzung und Denkmalbereich im Stadtkern Uerdingen an Haustür und Tor verlangen, wann im Denkmalbereich Linn eine Erlaubnis nötig ist und wie oft bei der Wohnstätte Mieter wechseln. Arbeiten vor Ort übernehmen wir in Krefeld nicht.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1119,7 +1119,7 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Krefeld: Holztür in Uerdingen",
-      "description": "Welche Haustüren und Tore die Satzung für den Stadtkern Uerdingen verlangt, wann in Linn eine Erlaubnis nötig ist und wie oft Mieter der Wohnstätte wechseln.",
+      "description": "Welche Haustüren und Tore die Satzung für den Stadtkern Uerdingen verlangt, wann im Denkmalbereich Linn eine Erlaubnis nötig ist und wie oft Mieter wechseln.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
