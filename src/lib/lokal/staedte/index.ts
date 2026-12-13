@@ -18,6 +18,7 @@ import { DUESSELDORF } from './duesseldorf';
 import { DUISBURG } from './duisburg';
 import { ESSEN } from './essen';
 import { FRANKFURT_AM_MAIN } from './frankfurt-am-main';
+import { FREIBURG_IM_BREISGAU } from './freiburg-im-breisgau';
 import { HAMBURG } from './hamburg';
 import { HANNOVER } from './hannover';
 import { KARLSRUHE } from './karlsruhe';
@@ -60,6 +61,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   AUGSBURG,
   BRAUNSCHWEIG,
   KIEL,
+  FREIBURG_IM_BREISGAU,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

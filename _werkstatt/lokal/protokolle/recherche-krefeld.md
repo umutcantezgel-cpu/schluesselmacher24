@@ -166,3 +166,51 @@ Hinweis: Im Trefferbild stehen Wikipedia-Treffer (Botanischer Garten, Kunstmusee
 5. **Schlüsselaussagen aus Suchtreffern (Feuerwehr):** Aussagen zur Feuerwehr stammen aus Suchausschnitten und Drittkopien. Sie sind als „nur Suchtreffer“ markiert und nicht als Fakten übernommen.
 6. **Suchanfrage für Frage 1 war auf die Feuerwehr gerichtet:** Suche 2 und 3 sind Blickwinkel-Suchen für Frage 1 und 6 zugleich. Gemeldet, weil Welle 3 eigene Anfragen verlangt.
 7. **Websuchen:** 6 von 6 verwendet (Welle 7). Keine Suche wiederholt.
+
+## Nachtrag Runde 2 (13.12.2026)
+
+Quelltexte: /tmp/claude-0/s/220943281273/scratchpad/quellen/krefeld/ (neu: dsw-wohnen26.pdf und .txt, it-nrw-336_26_anhangtabelle.xlsx, it-nrw-hochschulen.html, hsnr-news-2025-index.html, robots-studierendenwerke-de.txt, robots-hs-niederrhein-com-r2.txt, robots-it-nrw-r2.txt).
+
+Websuchen in Runde 2: 4 von 6. Zwei Suchen dienten der Feuerwehr, eine dem Hochschulstichtag, eine der Hochschulzahl bei IT.NRW. Die Wohnheimzahl und der Uerdingen-Geltungsbereich brauchten keine Suche.
+
+### Kernbefunde Runde 2
+
+1. **Hochschule Niederrhein, amtliche Gesamtzahl (IT.NRW, belegt):** Wintersemester 2025/26: 13.382 Studierende, davon 2.093 Studienanfängerinnen und -anfänger im 1. Hochschulsemester. Vorläufig für WS 2026/27: 13.948 Studierende, 2.036 im 1. Hochschulsemester. Quelle: IT.NRW, Anhangtabelle „Ergebnisse für einzelne Hochschulen“ (Dateiname 336_26), Blatt 1, Zeile Hochschule Niederrhein. Sicherheit: **belegt** (Zelle gelesen).
+2. **Stichtag der Hochschulzahl (IT.NRW, Hinweise zur Statistik):** „Die Zahl der Studierenden wird vom Statistischen Landesamt jeweils zu Beginn der Wintersemester gezählt.“ Gezählt werden Haupthörende, Nebenhörende sind nicht berücksichtigt. Das genaue Datum ist nicht genannt. Sicherheit: **teilweise** (Stichtag nur als „Beginn des Wintersemesters“).
+3. **Abweichung zu Runde 1:** Die Suchtreffer 13.406 (Studis Online) und 13.432 (vorläufig, über die WZ) weichen von der amtlichen Zahl 13.382 ab. Die amtliche Tabelle ersetzt sie. Die Pressezahl 2.760 Neueinschreibungen (Runde 1, belegt) und die 2.093 Studienanfänger im 1. Hochschulsemester sind verschiedene Zählgrößen und dürfen nicht gleichgesetzt werden.
+4. **Wohnheimplätze Krefeld (DSW, Wohnraum für Studierende, Statistische Übersicht 2026, belegt):** Zeile „Krefeld“ im Abschnitt Nordrhein-Westfalen (PDF-Seite 12): 1 Studierendenwohnheim, 198 Wohnheimplätze insgesamt, davon 198 in Trägerschaft der Studierendenwerke, 1 Platz für Rollstuhlnutzende, 4.998 Studierende im WS 2025/2026, Unterbringungsquote 3,96 %. Erhebungsstichtag für die Plätze: 1. Januar 2026 (PDF-Seite 2 und Zeile „Stand: 1. 1. 2026“, Seite 21). Sicherheit: **belegt**. Die Zeile nennt das betreibende Studierendenwerk nicht.
+5. **Stadtrechtliche Einordnung Hochschulorte (DSW-Zeilen, belegt):** Krefeld 4.998 Studierende, Mönchengladbach 8.010 (Standort der Hochschule Niederrhein, PDF-Seite 12). Die Summe beider Standorte ist 13.008 und liegt 374 unter der Gesamtzahl 13.382. Die Verteilung auf die Standorte ist daher nicht amtlich zusammenhängend belegt.
+6. **Gestaltungssatzung Uerdingen, Geltungsbereich (§ 2, PDF-Seite 4, belegt):** Abs. 1: Der räumliche Geltungsbereich ist „durch die Umrandung im beiliegenden Lageplan abgegrenzt (Anlage 1)“. Die Umrandung ist im Textauszug nicht lesbar, deshalb ist die Fläche nur über die Teilbereiche in Textform belegt. Abs. 2: Innerhalb des Geltungsbereichs gibt es zwei Teilbereiche mit „besonderen Festsetzungen“, weil die Gestaltungen abweichen.
+   - Teilbereich A „Der Kern“: Alte Krefelder Straße, Am Marktplatz, Am Rheintor, Am Zollhof 1a und 2a, Kirchplatz, Krämergasse, Kurfürstenstraße 51, 53 und 55, Niederstraße, Oberstraße, Von-Brempt-Straße 1.
+   - Teilbereich B „Die Viertel“: Am Bahnhofsplatz 1, 3, 5 und 7, Am Zollhof 1, 2 und 3, Bruchstraße, Burgstraße, Casinogasse, Kronenstraße, Kurfürstenstraße 7 bis 69, Obere Mühlengasse, Patersgasse, Petersgasse, Roggendorfgasse, Seilbahn, Turmstraße, Untere Mühlengasse, Von-Brempt-Straße.
+   - Die Teilbereiche sind im Lageplan Anlage 2 dargestellt, der nicht als Text vorliegt. Sicherheit: **belegt** (Straßenliste im Wortlaut), **nicht belegt** (Umrandung in der Karte).
+7. **Feuerwehr Krefeld, weiterhin keine amtliche abrufbare Fassung:** Auch über die Suche fand sich kein erlaubter Host mit TAB oder Merkblatt. Nur Suchausschnitte (Sekundärzusammenfassung, nicht wörtlich, **nur Suchtreffer**): TAB Krefeld Stand 01.01.2019 mit Aufschaltung nur auf schriftlichen Antrag (Antragsvordruck als Anlage 5); Merkblatt 01/2023 mit Schlüsselkasten nach DIN 14675 Klasse 1 nahe dem Tor, Profilhalbzylinder, Einbauort mit der Feuerwehr abzustimmen, Antrag nach Anlage 1; TAB 2019 mit FSD Klasse 3 und VdS-Anerkennung. Die Zusammenfassung nennt keine Seitenzahlen.
+
+### Genutzte URLs (mit robots-Entscheidung je Host)
+
+- **www.studierendenwerke.de/robots.txt:** HTTP 404, also keine Regel (Entscheidung L-033). Antwort ist eine TYPO3-404-Seite, gespeichert als robots-studierendenwerke-de.txt.
+- **www.studierendenwerke.de/fileadmin/user_upload/260916_DSW_Wohnen26_final.pdf:** HTTP 200, application/pdf, 23 Seiten, gelesen (Seiten 2, 12, 21). Gespeichert als dsw-wohnen26.pdf und dsw-wohnen26.txt.
+- **www.hs-niederrhein.com/robots.txt:** HTTP 404, keine Regel. Gespeichert als robots-hs-niederrhein-com-r2.txt.
+- **www.hs-niederrhein.com/homepage/news/news-2025/:** HTTP 200, nur Nachrichtenübersicht, keine Studierendenzahl. Gespeichert als hsnr-news-2025-index.html.
+- **www.it.nrw/robots.txt:** HTTP 200, Gruppe `*`, kein Crawl-delay. Gesperrt sind nur /core/, /profiles/, /admin/, /search, /user/ und Medienpfade. /system/ und /thema/ sind nicht gesperrt, also erlaubt. Gespeichert als robots-it-nrw-r2.txt.
+- **www.it.nrw/thema/hochschulen:** HTTP 200, gelesen (Hinweise zur Statistik, Verweis auf die Anhangtabelle). Gespeichert als it-nrw-hochschulen.html.
+- **www.it.nrw/system/files/media/document/file/336_26_anhangtabelle.xlsx:** HTTP 200, gelesen (Blatt 1, Zeile 60). Gespeichert als it-nrw-336_26_anhangtabelle.xlsx.
+- **www.krefeld.de:** nicht erneut abgerufen, bleibt gesperrt (Runde 1).
+- **service.krefeld.de:** robots aus Runde 1 (HTTP 200, Gruppe `*`, kein Crawl-delay). In Runde 2 nicht erneut abgerufen; die Gestaltungssatzung stammt aus dem Runde-1-Abruf.
+- **Nur Suchtreffer, nicht abgerufen:** din-14675.de (TAB Krefeld, Drittseite), uds-beratung.de (TAB Krefeld, Drittkopie), docplayer.org (Drittkopien), krefeld.de/de/feuerwehr/technisches (gesperrter Host), service.krefeld.de/anforderung-einsatzbezogener-daten (Formularbereich zu Einsatzdaten, nicht für Schlüsselfragen relevant), studis-online.de, welleniederrhein.de, standort-niederrhein.de (Pressespiegel).
+
+### Nicht belegt (Runde 2)
+
+- Amtliche Feuerwehr-Dokumente Krefeld mit Stand 2026: keine erlaubte Quelle gefunden. Auch Anzahl Generalschlüssel, Halbzylinder, Transponder und Pollerschlüssel bleiben offen.
+- Genauer Erhebungsstichtag der Studierendenzahl (IT.NRW nennt nur „Beginn des Wintersemesters“).
+- Verteilung der 13.382 Studierenden auf Krefeld und Mönchengladbach (DSW-Zahlen ergeben 13.008).
+- Betreibendes Studierendenwerk der 198 Krefelder Wohnheimplätze.
+- Umrandung des Geltungsbereichs der Gestaltungssatzung Uerdingen (Lageplan Anlage 1 nicht als Text lesbar).
+- Ratsinfo und Feuerwehr-Gremienbeschlüsse: nicht gesucht, Budget.
+
+### Abweichungen (Runde 2)
+
+1. **Zwei versehentliche Aufrufe eines Repository-Listentools:** Sie lieferten keine Daten, änderten nichts und sind keine Websuche.
+2. **Suchausschnitte als Sekundärfassung:** Die Feuerwehr-Angaben in Punkt 7 stammen aus einer automatisch erstellten Zusammenfassung der Suchergebnisse und sind nicht wörtlich geprüft.
+3. **Zahlen aus Runde 1 weichen ab:** Die 13.406 und 13.432 aus Runde 1 wurden durch die amtliche Tabelle 13.382 ersetzt.
+4. **robots.txt-Status 404:** Für studierendenwerke.de und hs-niederrhein.com wurde 404 wie in L-033 als keine Regel gewertet. Die Antwortseiten sind HTML, der Statuscode ist 404.
