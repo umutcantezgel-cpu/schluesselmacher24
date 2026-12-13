@@ -797,9 +797,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "7c477acc/28ebc491 u.a.: Wellen 1a/1b, 8 Beiträge, Haiku-Schreiber/Prüfer/Gegenprüfer, zwei Redaktionsläufe, eigener Anteil 54–68 %",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.1289053
     },
     {
       "id": "M6-T06",
@@ -816,9 +818,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "7c477acc u.a.: Wellen 2a/2b, 8 Beiträge, Redaktion zweifach, eigener Anteil 52–81 %",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.1858366
     },
     {
       "id": "M6-T07",
@@ -835,9 +839,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "dc58a033: Wellen 3a/3b, 8 Beiträge, Redaktion, eigener Anteil 53–79 %",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.2351108
     },
     {
       "id": "M6-T08",
@@ -854,9 +860,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "dc58a033: Wellen 4a/4b, 8 Beiträge, Redaktion, eigener Anteil 60–81 %; zusammen 40 Ratgeber, Test aktiv",
+      "notes": "",
+      "done_at": "2026-12-13 03:30 UTC",
+      "done_ts": 1797132647.2861974
     },
     {
       "id": "M6-T09",
