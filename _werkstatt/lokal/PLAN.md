@@ -35,9 +35,10 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 3 (Dresden, Nürnberg, Leipzig, Essen): fertig, Gegenprüfung umgesetzt (L-006). Bremen zurückgestellt (L-032).
 - Welle 4 (Hannover, Duisburg, Bochum, Wuppertal, Bielefeld): fertig, Gegenprüfung umgesetzt (L-007).
 - Welle 5 (Mannheim, Münster, Karlsruhe, Augsburg): fertig, Gegenprüfung umgesetzt (L-008, L-041).
-- Welle 6 (Braunschweig, Kiel): Hubs geschrieben, Prüfungen und Browser grün, Gegenprüfung läuft.
-- Welle 7 (Freiburg im Breisgau, Krefeld): Freiburg geschrieben, in derselben Gegenprüfung; Krefeld folgt ohne Feuerwehrabschnitt (L-042). Halle, Erfurt und Lübeck zurückgestellt (L-040).
-- Welle 8 (Oberhausen, Rostock, Potsdam): recherchiert, Hubs folgen. Kassel und Hagen zurückgestellt (L-042).
+- Welle 6 (Braunschweig, Kiel): fertig, Gegenprüfung umgesetzt (L-043).
+- Welle 7 (Freiburg im Breisgau, Krefeld): fertig; Freiburg gegengeprüft, Krefeld ohne Feuerwehrabschnitt (L-042) in Gegenprüfung. Halle, Erfurt und Lübeck zurückgestellt (L-040).
+- Welle 8 (Oberhausen, Rostock, Potsdam): fertig; Rostock und Oberhausen gegengeprüft, Potsdam (L-044) in Gegenprüfung. Kassel und Hagen zurückgestellt (L-042).
+- Welle 9 (Saarbrücken, Hamm, Ludwigshafen am Rhein, Oldenburg, Mülheim an der Ruhr): Recherche läuft.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)

@@ -524,3 +524,88 @@ auf kiel.de zur Prüfung der Belegadressen.
 | onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter im Hauptteil Mannheim 2094, Münster 2320, Karlsruhe 2183, Augsburg 1912 |
 | Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
 | Gleiche Sätze (Verhältnis ab 0,75) | nur kurze Wendungen und Linktexte |
+
+## Wellen 6 bis 8 · Braunschweig, Kiel, Freiburg im Breisgau, Krefeld, Rostock, Oberhausen, Potsdam (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Sieben Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und
+eigenem Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Zurückgestellt sind Aachen, Chemnitz, Magdeburg (L-038,
+L-039), Halle, Erfurt, Lübeck (L-040), Kassel und Hagen (L-042).
+
+| Stadt | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|
+| Braunschweig | TAB BMA 30.04.2026, Denkmalantrag der Stadt, Nibelungen-Wohnbau, Studentenwerk | Weg des Feuerwehrzylinders, FSD 3 und Freischaltelement, Tausch der Objektschlüssel, Denkmalantrag mit Pflichtanlagen | keine |
+| Kiel | Anschlussbedingungen BMA März 2025, Denkmalunterlagen der Stadt, Beteiligungsbericht 2024, DSW 2026 | Generalschlüssel im Depot, Betreibertür am FIBS, Schranke und Poller, Rückbau, Kulturdenkmal mit Detailzeichnung | keine |
+| Freiburg im Breisgau | TAB BMA mit Anlagen, Gesamtanlagensatzung, Flächenpapier, Studierendenwerk | Depotklassen, Leitersicherung, mechatronische Zylinder im Depot, Gesamtanlage Altstadt | keine |
+| Krefeld | Gestaltungssatzung Uerdingen 2023, Denkmalbereich Linn, Ortsrecht 6.90 und 6.91, Wohnstätte 2025, DSW 2026 | Türblatt, Lichteinschnitt und Tor als Tabelle, Erlaubnis und Zuständigkeit, Mieterwechsel; ohne Feuerwehrteil (L-042) | keine |
+| Rostock | Anschlussbedingungen BMA Juli 2026, Denkmalseiten der Stadt, WIRO 2024, Universität | Feuerwehrschließung Typ A und B mit Bedarfsbestätigung, FSD 3, Verschluss nach dem Alarm, Schlüsselwechsel nur über das Sachgebiet | keine |
+| Oberhausen | Anschlussbedingungen BMA 14.02.2025, Broschüre Feuerwehrpläne 2025, Amtsblatt Nr. 4/2026, NRW.BANK 2025 | Objektschlüssel im Depot, Zylinder der Feuerwehr, Anschaltung, Erhaltungssatzung und vorläufiger Denkmalschutz Dunkelschlag | keine |
+| Potsdam | Gestaltungssatzung Babelsberg Nord 2021, Hinweisblatt der Stadt, ProPotsdam 2024 | Haustür und Tor in Holz oder Stahl mit Farbliste, Briefkasten im Zaun, Denkmalerlaubnis, Plattenbauanteil; ohne Feuerwehrteil (L-044) | keine |
+
+### Indexierbar
+
+Keiner (ML-001, ML-010). Die Seiten tragen `noindex`, bis der Inhaber je Stadt freigibt; das ist so gewollt.
+
+### Gegenprüfung (unabhängig, Unteragenten mit Modell opus)
+
+Geprüft gegen R2, R3, R4, R8, R9, R11, R12, R13 und UWG an den lokalen Quelltexten, ohne eigene Abrufe. Drei Läufe:
+Braunschweig, Kiel und Freiburg zusammen (37 Befunde), Rostock und Oberhausen zusammen (23 Befunde), Potsdam und Krefeld
+zusammen.
+
+| Lauf | Stufe | Befunde | Erledigt |
+|---|---|---|---|
+| Welle 6 und 7 | SOLL | Braunschweig B1 (Kennzeichnung im FIBS), B4 (Pflichtanlagen im Denkmalantrag), B8 (SEO-Titel), B9 (Fachbegriffe), B12 (austauschbare Folge); Kiel KI4 (Wohnheim-Folge), KI5 (Denkmal-Rat überdehnt), KI8 (Fachbegriffe); Freiburg F1 (mechatronischer Zylinder), F2 (Zylindermaß), F3 (Satzungszitat), F4 (Strukturdatentyp), F5 (Fachbegriffe); G1 (Versandtitel in neun Hubs gleich gebaut) | alle eingearbeitet |
+| Welle 6 und 7 | KANN | B2 bis B7, B10, B11, KI1 bis KI3, KI7, KI9 bis KI11, F6 bis F10, G2 bis G4 | eingearbeitet bis auf KI6: Die Kieler Quelle nennt für die Bestellung ausdrücklich den „FSE-Zylinder“, der Hub bleibt beim Wortlaut |
+| Welle 6 und 7 | Technik | G3: doppelter React-Schlüssel bei zwei Regeln mit gleicher Fundstelle | Schlüssel aus Fundstelle und Geltung, neue Regel in `pruefung.ts` mit Test |
+| Welle 8 | MUSS | RO5: Verweis auf die Zutrittslösungen schloss nur den Anschluss aus, nicht Einrichtung und Montage vor Ort | eingearbeitet |
+| Welle 8 | SOLL | RO1 bis RO4, RO6; OB1 (Kosten einseitig), OB2 (vorläufiger Denkmalschutz fehlte), OB3, OB4, OB5 | alle eingearbeitet |
+| Welle 8 | KANN | RO7 bis RO11, OB6 bis OB12 | eingearbeitet; Oberhausen behält den SEO-Titel „zwei Depotschlüssel“, weil jede genauere Fassung über 580 px liegt; die Zentralschloss-Folge ist gestrichen |
+| Wellen 7 und 8 (Potsdam, Krefeld) | | läuft | |
+
+G4 (Methode): Die zweite Leitanfrage der Informationsgewinn-Probe war bisher eine Reihe von Fachwörtern. Das ist eine
+bekannte Schwäche der Proben bis Welle 8 und steht in jedem Protokoll. Ab Welle 9 lautet die zweite Anfrage wie eine
+Suche von Laien (Zusatz Welle 9).
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Braunschweig: Eine Adresse aus einem Suchtreffer lieferte 404, die gültige Fassung kam über die Navigation.
+- Kiel: Drei Adressen aus Suchtreffern lieferten Fehlerseiten; die Anschlussbedingungen wurden ohne ein Pfadsegment des
+  Links abgerufen; Landesrecht ohne amtliches Portal (Portale gesperrt).
+- Rostock: Eine Weiterleitung auf rathaus.rostock.de wurde abgerufen, bevor dessen robots.txt gelesen war; Treffer zu
+  Frage 5 abgerufen (erlaubt, aber benannt).
+- Oberhausen: Ein Merkblatt aus einer Suche zu Frage 6 abgerufen; robots.txt zweier Hosts zunächst unter demselben
+  Dateinamen gespeichert.
+- Potsdam: Nach einem Verbindungsabbruch auf potsdam.de im selben Befehl ein weiteres Dokument dieses Hosts abgerufen;
+  acht statt sechs Websuchen; Abstand zur ersten Seite auf bravors.brandenburg.de nicht gemessen.
+- Krefeld: Sperrseite auf krefeld.de ohne protokollierten Statuscode; robots.txt auf www.wohnstaette-krefeld.de mit 301
+  nicht weiter ausgewertet (der Zielhost antwortet mit 404, also keine Regel); eine Adresse auf recht.nrw.de selbst
+  gebildet und nicht verwendet.
+
+Eigene Abrufe dieser Sitzung: eine HEAD-Abfrage auf wohnstaette-krefeld.de zur endgültigen Adresse des Jahresberichts.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `braunschweig`, `kiel`, `freiburg-im-breisgau`, `krefeld`, `rostock`, `oberhausen-nordrhein-westfalen`, `potsdam`; SEO-Titel Braunschweig und Rostock nach Gegenprüfung | Ortsseiten zu den Hubs (L-001) |
+| `src/components/lokal/hub-seite.tsx` | Listenschlüssel der Regeln aus Fundstelle und Geltung | doppelter Schlüssel (G3) |
+| `src/lib/lokal/pruefung.ts` und Test | Regel: keine zwei Regeln mit gleicher Fundstelle und Geltung in einem Teil | verhindert G3 dauerhaft |
+| Versandtitel in Braunschweig, Kiel, Freiburg, Augsburg, Karlsruhe, Münster, Mannheim, Rostock, Oberhausen (eigene Hub-Module) | eigene Überschrift statt „Versand nach <Stadt>“ | G1, L-043 |
+
+### Prüfungen (Endstand Wellen 6 bis 8 nach Merge mit main, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 472 Dateien, 7922 Tests bestanden, 2 übersprungen |
+| Hub-Tests | 15 Dateien, 919 Tests bestanden (nach der Gegenprüfung Welle 8) |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
+| Browser 320, 390, 1440 px | je Hub Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus, axe 0; einmal Rostock bei 390 px `target-size` an der festen Kopfzeile (`left-0.5`), in der Wiederholung 0 (ML-015) |
+| Forced Colors | je Hub Konsole 0 |
+| onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter im Hauptteil Braunschweig 1941, Kiel 2129, Freiburg 2367, Rostock 2101, Oberhausen 2232, Potsdam 1597, Krefeld 1692 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
+| Gleiche Sätze (Verhältnis ab 0,75) | nur Linktexte und kurze Einheiten |

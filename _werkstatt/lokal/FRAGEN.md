@@ -135,3 +135,6 @@ Nachtrag 13.12.2026 (Welle 3): Derselbe Befund erscheint auf `/standorte/leipzig
 hängt von der Scrolllage ab, in der axe läuft: Die feste Kopfzeile liegt dann über Inhalt und Fußlinks, und axe meldet
 je nach Lage den Suchknopf oder Links im Fuß (`kundenservice`, Servicemenü). Ohne Scrollen gibt es keinen Befund. Die
 Hub-Inhalte sind nicht beteiligt.
+
+Nachtrag 13.12.2026 (Welle 8): Auf `/standorte/rostock` meldete axe einmal bei 390 px `target-size` an `left-0.5` in der
+Kopfzeile, in der Wiederholung keinen Befund. Das passt zur Abhängigkeit von der Scrolllage. Am Hub ist nichts geändert.

@@ -334,3 +334,19 @@ Anschlussbedingungen gibt es nur auf Drittseiten. Lesbar und belegt sind die Ges
 Vorgaben für Haustüren, die Denkmalbereichssatzung Linn, der Bestand der Wohnstätte Krefeld mit Fluktuation, die
 Studierenden der Hochschule Niederrhein und die Wohnheimplätze am Hochschulort. Das trägt einen eigenen Hub ohne
 Feuerwehrabschnitt. Drittkopien der Krefelder Anschlussbedingungen werden nicht verwendet.
+
+## L-043 · Versandüberschriften ohne Schema, eine Regel je Fundstelle und Geltung
+
+Die Gegenprüfung der Wellen 6 und 7 (G1) hat gezeigt, dass neun Hubs ihren Versandabschnitt „Versand nach <Stadt>“
+nennen. Die Überschrift ist sichtbar und für Suchmaschinen ein Gliederungsmerkmal. Jeder Hub bekommt deshalb eine
+eigene Überschrift für diesen Abschnitt, ohne Stadtteile und ohne Versprechen zu Laufzeiten. Die Prüfung auf gleiche
+Abschnittstitel in `pruefung.ts` fängt Wiederholungen ab. Zusätzlich verbietet eine neue Regel zwei Regeln mit gleicher
+Fundstelle und Geltung in einem Teil, weil die Liste sie sonst mit demselben Schlüssel rendert (G3).
+
+## L-044 · Potsdam ohne Feuerwehrteil und ohne Landesbauordnung
+
+vv.potsdam.de, wo die Anschlussbedingungen der Feuerwehr liegen, brach schon den Abruf der robots.txt ab und gilt nach
+L-033 als gesperrt. Die Feuerwehrregeln sind nur aus Suchausschnitten bekannt und stehen deshalb nicht auf der Seite;
+der Auftragsabschnitt sagt das offen. Die Brandenburgische Bauordnung auf bravors.brandenburg.de zeigt eine ältere
+Fassung als die, die die Gestaltungssatzung Babelsberg Nord zitiert. Der Hub nennt die Bauordnung deshalb nicht. Er
+stützt sich auf die Gestaltungssatzung, das Hinweisblatt der Stadt und den Bericht der ProPotsdam.
