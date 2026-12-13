@@ -19,7 +19,7 @@ export const MUENSTER: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schließanlagen für Münster: Feuerwehrzylinder, Generalschlüssel und Altstadt',
   kurzantwort:
-    'In Münster bringt die Feuerwehr die Zylinder für Freischaltelement, Laufkartenkasten und ihre eigene Schließung selbst mit, Schlüssel dazu gibt sie nicht aus. Aus Ihrer Anlage stammen die Schlüsselsätze im Depot und der Halbzylinder, der sie überwacht, und die schicken wir aus {werkstatt} nach Münster.',
+    'In Münster bringt die Feuerwehr die Zylinder für Freischaltelement, Laufkartenkasten und ihre eigene Schließung selbst mit, Schlüssel dazu gibt sie nicht aus. Aus Ihrer Anlage stammen die Schlüsselsätze im Depot und der Halbzylinder, der sie überwacht, und die schicken wir gegen Ihre Sicherungskarte aus {werkstatt} nach Münster.',
   informationsgewinn: [
     'Welche Zylinder und Schlösser an einer Münsteraner Brandmeldeanlage die Feuerwehr selbst stellt und welche der Betreiber beschafft.',
     'Wie viele Schlüsselsätze die TAB der Feuerwehr Münster ab Mai 2026 im Depot verlangt und welche Türen der Generalschlüssel öffnen muss.',
@@ -46,7 +46,7 @@ export const MUENSTER: StadtHub = {
             {
               thema: 'Freischaltelement',
               stelle: 'Feuerwehr Münster',
-              hinweis: 'Sie bringt den Profilhalbzylinder der Schließgruppe 1.2 zur Abnahme mit. Mit diesem Schalter lässt die Feuerwehr das Depot auch ohne Brandalarm öffnen. Er sitzt höchstens 3 m vom Depot entfernt und ist ohne Hilfsmittel erreichbar.',
+              hinweis: 'Sie bringt den Profilhalbzylinder der Schließgruppe 1.2 zur Abnahme mit. Das Freischaltelement ist der Schalter, mit dem die Feuerwehr das Depot auch ohne Brandalarm öffnet. Er sitzt höchstens 3 m vom Depot entfernt und ist ohne Hilfsmittel erreichbar.',
               belege: ['ms-tab'],
             },
             {
@@ -64,7 +64,7 @@ export const MUENSTER: StadtHub = {
             {
               thema: 'Leiter und Bodenheber',
               stelle: 'Feuerwehr Münster',
-              hinweis: 'Leiterhalterung oder Kette und die abschließbare Box für Bodenheber nehmen einen Halbzylinder auf, den die Feuerwehr stellt.',
+              hinweis: 'Leiterhalterung, Kette mit Vorhängeschloss und die Box für Bodenheber schließen mit einem Halbzylinder, den die Feuerwehr stellt.',
               belege: ['ms-tab'],
             },
             {
@@ -76,7 +76,7 @@ export const MUENSTER: StadtHub = {
             {
               thema: 'Objektschlüssel und Überwachung',
               stelle: 'Betreiber',
-              hinweis: 'Die Schlüssel im Depot und den Zylinder, der sie elektrisch überwacht, wählt der Betreiber nach den Richtlinien des VdS aus.',
+              hinweis: 'Den Zylinder, der die Schlüssel im Depot elektrisch überwacht, wählt der Betreiber aus. Dabei gelten die Richtlinien des VdS.',
               belege: ['ms-tab'],
             },
           ],
@@ -118,7 +118,7 @@ export const MUENSTER: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die TAB gibt mechanischen Schließsystemen den Vorzug, weil sie in kritischen Lagen zuverlässiger sind. Codekarten für Kartenleser dürfen nur ins Depot, wenn sie untrennbar mit einem überwachten Schlüssel verbunden sind und der Platz reicht.',
+              text: 'Die TAB gibt mechanischen Schließsystemen den Vorzug, weil sie in kritischen Lagen zuverlässiger sind. Codekarten für Kartenleser dürfen nur ins Depot, wenn sie untrennbar mit einem überwachten Schlüssel verbunden sind und der Platz reicht oder das Depot für Codekarten vorgerüstet ist.',
               belege: ['ms-tab'],
             },
             {
@@ -130,7 +130,7 @@ export const MUENSTER: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat für Münster: Legen Sie den Schließplan so an, dass ein Generalschlüssel alle Fluchttüren von außen und das Tiefgaragentor öffnet. Dann reichen zwei Sätze mit je einem Schlüssel. Wer elektronisch schließt, gibt der Feuerwehr einen passiven Anhänger am Schlüssel statt einer losen Karte.',
+          text: 'Unser Rat: Legen Sie den Schließplan so an, dass ein Generalschlüssel den Weg zur Erstinformationsstelle, alle Sicherungsbereiche, die Fluchttüren von außen und das Tiefgaragentor öffnet. Dann kann jeder der zwei Sätze aus einem Schlüssel bestehen, wie es die TAB nach Möglichkeit vorsieht. Wer elektronisch schließt, gibt der Feuerwehr einen passiven Anhänger am Schlüssel statt einer losen Karte.',
         },
       ],
     },
@@ -231,7 +231,7 @@ export const MUENSTER: StadtHub = {
     {
       id: 'altstadt-muenster',
       titel: 'Innerhalb der Promenade und am Prinzipalmarkt',
-      lead: 'Für historische Türen in Münster zählen drei Ebenen: die Altstadtsatzung, der Denkmalbereich Prinzipalmarkt und die Erlaubnis für Baudenkmäler.',
+      lead: 'Für historische Türen in Münster zählen die Altstadtsatzung, der Denkmalbereich Prinzipalmarkt, weitere Erhaltungssatzungen und die Erlaubnis für Baudenkmäler.',
       teile: [
         {
           art: 'absaetze',
@@ -263,7 +263,7 @@ export const MUENSTER: StadtHub = {
     },
     {
       id: 'bestand-muenster',
-      titel: 'Studierendenstadt Münster: Plätze, Erstsemester, Mieterwechsel',
+      titel: 'Studierendenstadt Münster: Plätze, erstes Fachsemester, Mieterwechsel',
       teile: [
         {
           art: 'zahlen',
@@ -282,7 +282,7 @@ export const MUENSTER: StadtHub = {
               einheit: 'Wohnplätze des Studierendenwerks Münster in Münster und Steinfurt, 2025',
               text: 'Davon 1.870 Plätze in Appartements, 2.642 in Wohnungen und 851 in Einzelzimmern.',
               belege: ['ms-stw'],
-              folge: 'Wohnungen mit mehreren Plätzen teilen sich Haus- und Wohnungstür, das Zimmer schließt getrennt. Eine Anlage mit Gruppen nach Wohnung hält den Tausch beim Auszug klein.',
+              folge: 'In Wohnungen mit mehreren Plätzen teilen sich die Bewohner meist Haus- und Wohnungstür. Eine Anlage mit Gruppen nach Wohnung hält den Tausch beim Auszug klein.',
             },
             {
               art: 'wohnungen-stadt',
@@ -299,7 +299,7 @@ export const MUENSTER: StadtHub = {
     {
       id: 'auftrag-muenster',
       titel: 'Schlüsselsätze, Halbzylinder und Anlage für Münster bestellen',
-      lead: 'Welcher Schlüssel in Münster ins Depot geht, entscheidet Ihr Schließplan. Schicken Sie ihn mit einer Anfrage, einzelne Ersatzzylinder bestellen Sie im Shop.',
+      lead: 'Welcher Schlüssel in Münster ins Depot geht, entscheidet Ihr Schließplan. Schicken Sie ihn mit einer Anfrage, einzelne Ersatzzylinder Ihrer Anlage bestellen Sie im Shop mit der Sicherungskarte.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

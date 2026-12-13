@@ -18,11 +18,11 @@ export const KARLSRUHE: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schließanlagen für Karlsruhe: Sabotagealarm, zwei Depots und Altstadt Durlach',
   kurzantwort:
-    'In Karlsruhe liegen im Depot am Gebäude zwei identische Schlüsselsätze, und versperrt ein Tor den Weg, kommt dort ein zweites, einfaches Depot hinzu. Aus {werkstatt} bekommen Sie beide Sätze und die Halbzylinder Ihrer Objektschließung per Paket, die Zylinder der Feuerwehrschließung dagegen vom Lieferanten der Feuerwehr.',
+    'In Karlsruhe liegen im Depot am Gebäude zwei identische Schlüsselsätze, und versperrt ein Tor den Weg, kommt dort ein zweites, einfaches Depot hinzu. Aus {werkstatt} bekommen Sie gegen Ihre Sicherungskarte beide Sätze und die Halbzylinder Ihrer Objektschließung per Paket, die Zylinder der Feuerwehrschließung dagegen vom Lieferanten der Feuerwehr.',
   informationsgewinn: [
-    'Was ein Sabotagealarm am Depot in Karlsruhe bei Anlagen vor und nach dem 24.04.2025 auslöst und warum die Feuerwehr dann die Objektschlüssel einzieht.',
+    'Was ein Sabotagealarm am Depot in Karlsruhe bei Anlagen vor und nach dem 24.04.2025 auslöst und wann die Feuerwehr dann die Objektschlüssel einzieht.',
     'Wann in Karlsruhe ein zweites, einfaches Depot an Tor oder Schranke nötig ist und welche Schlüssel hineindürfen.',
-    'Warum die Verbindung der Schlüsselsätze bei jedem Tausch neu sein muss und wer welche Zylinder bei wem bezieht.',
+    'Dass die Verbindung der Schlüsselsätze bei jedem Tausch zu ersetzen ist und wer welche Zylinder bei wem bezieht.',
     'Wie viel Vorlauf die Branddirektion für einen Schlüsseltausch verlangt und wofür sie bei Türschäden nicht haftet.',
     'Welche Türen der Feuerwehrplan mit grünem und welche mit schwarzem Dreieck zeigt und warum das an der Schließanlage hängt.',
     'Was die Satzungen für die Gesamtanlagen Altstadt Durlach und Gutenbergplatz zu Türen sagen.',
@@ -66,7 +66,7 @@ export const KARLSRUHE: StadtHub = {
               belege: ['ka-tab'],
             },
             {
-              text: 'Nach einem Sabotagealarm an einer alten Anlage liegt der Objektschlüssel auf dem Einsatzleitwagen der zuständigen Wache. Die Störungsbeseitigung beauftragt der Betreiber spätestens am nächsten Werktag, danach vereinbart er einen Termin, an dem der Schlüssel zurück ins Depot kommt.',
+              text: 'Lässt sich eine alte Anlage nach einem Sabotagealarm nicht zurücksetzen, nimmt die Feuerwehr den Objektschlüssel an sich. Er liegt dann auf dem Einsatzleitwagen der zuständigen Wache. Die Störungsbeseitigung beauftragt der Betreiber spätestens am nächsten Werktag, danach vereinbart er einen Termin, an dem der Schlüssel zurück ins Depot kommt.',
               belege: ['ka-tab'],
             },
           ],
@@ -105,13 +105,13 @@ export const KARLSRUHE: StadtHub = {
               belege: ['ka-tab'],
             },
             {
-              fundstelle: 'TAB Ziffer 8.3, Seite 21',
+              fundstelle: 'TAB Ziffer 8.3, Seiten 21 und 22',
               geltung: 'Freischaltelement',
               text: 'Neben dem großen Depot sitzt ein Freischaltelement mit Profilhalbzylinder der Feuerwehrschließung Typ 3. Damit entriegelt die Feuerwehr das Depot, ohne dass Alarmtöne oder Brandfallsteuerungen anlaufen.',
               belege: ['ka-tab'],
             },
           ],
-          hinweis: 'In eigenen Worten nach der TAB der Branddirektion Karlsruhe. Verbindlich ist das Dokument in der Fassung, die das Vorgespräch zugrunde legt.',
+          hinweis: 'In eigenen Worten nach der TAB der Branddirektion Karlsruhe. Typ 2 und Typ 3 sind zwei getrennte Schließungen der Feuerwehr: Typ 2 öffnet das kleine Depot, Typ 3 das Freischaltelement. Verbindlich ist das Dokument in der Fassung, die das Vorgespräch zugrunde legt.',
         },
         {
           art: 'einschaetzung',
@@ -136,11 +136,11 @@ export const KARLSRUHE: StadtHub = {
               belege: ['ka-tab'],
             },
             {
-              text: 'Für jeden Satz stellt der Betreiber einen Profilhalbzylinder seiner Objektschließung, den der Errichter vor der Aufschaltung ins Depot einbaut. Die Schlüssel darin sind elektronisch überwacht, fehlt einer oder steht er falsch, lässt sich das Depot nicht verriegeln.',
+              text: 'Für jeden Satz stellt der Betreiber einen Profilhalbzylinder seiner Objektschließung, den der Errichter vor der Aufschaltung ins Depot einbaut. Die Schlüssel darin sind elektronisch überwacht. Das Depot verriegelt erst, wenn jeder Schlüssel richtig steckt.',
               belege: ['ka-tab', 'ka-anlage1'],
             },
             {
-              text: 'Ziel der Branddirektion ist eine Objektschließung, die ein Generalhauptschlüssel öffnet, oder Transponder, die keine eigene Batterie brauchen.',
+              text: 'Als Ziel nennt die Branddirektion einen Generalhauptschlüssel für die ganze Objektschließung oder, bei elektronischen Anlagen, Transponder ohne eigene Batterie.',
               belege: ['ka-tab'],
             },
           ],
@@ -165,7 +165,7 @@ export const KARLSRUHE: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat für Karlsruhe: Bestellen Sie zu jedem Satz den passenden Halbzylinder Ihrer Anlage und legen Sie die neue Verbindung gleich dazu, auch beim späteren Tausch. Für die Zylinder der Feuerwehr und das Umstellschloss sind wir nicht der Bezugsweg.',
+          text: 'Unser Rat: Bestellen Sie zu jedem Satz den passenden Halbzylinder Ihrer Anlage und legen Sie die neue Verbindung gleich dazu, auch beim späteren Tausch. Für die Zylinder der Feuerwehr und das Umstellschloss sind wir nicht der Bezugsweg.',
         },
       ],
     },
@@ -218,7 +218,7 @@ export const KARLSRUHE: StadtHub = {
               belege: ['ka-gutenberg'],
             },
             {
-              text: 'Für einzelne Kulturdenkmale nennt die Stadt als genehmigungspflichtig unter anderem Maßnahmen am Erscheinungsbild, etwa einen Fensteraustausch. Die Arbeiten dürfen nach Angabe der Stadt erst nach erteilter Genehmigung beginnen.',
+              text: 'Für einzelne Kulturdenkmale nennt die Stadt als genehmigungspflichtig unter anderem Sanierungen innen oder außen und Maßnahmen am Erscheinungsbild, etwa einen Fensteraustausch. Die Arbeiten dürfen nach Angabe der Stadt erst nach erteilter Genehmigung beginnen.',
               belege: ['ka-denkmal'],
             },
           ],
@@ -226,7 +226,7 @@ export const KARLSRUHE: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Soll eine Haustür in Durlach oder am Gutenbergplatz ein neues Schloss oder einen anderen Beschlag bekommen, fragen Sie vorher die Denkmalschutzbehörde. Sie sagt Ihnen, ob das als Veränderung im Sinne der Satzung gilt. Einen Profilzylinder tauschen Sie im vorhandenen Schloss meist, ohne die Tür anzufassen.',
+          text: 'Unser Rat: Haustüren und Türgewände nennen beide Satzungen ausdrücklich. Bevor in Durlach oder am Gutenbergplatz ein neues Schloss oder ein anderer Beschlag an die Tür kommt, fragen Sie die Denkmalschutzbehörde, ob das als Veränderung gilt. Bleibt das alte Schloss und wechselt nur der Zylinder, ändert sich am Türblatt in der Regel nichts.',
         },
       ],
     },
@@ -244,7 +244,7 @@ export const KARLSRUHE: StadtHub = {
               einheit: 'Wohnungen in Wohn- und Nichtwohngebäuden in Karlsruhe, Jahresende 2024',
               text: 'Wohngebäude zählt die Stadt 42.549. Durch Bautätigkeit kamen im Lauf des Jahres 904 Wohnungen hinzu.',
               belege: ['ka-jahrbuch'],
-              folge: 'Jeder Neubau mit mehreren Wohnungen braucht eine Schließanlage, die Haustür, Keller und Wohnungen sinnvoll trennt. Den Schließplan legen Sie fest, bevor die Türen bestellt werden.',
+              folge: 'Für einen Neubau mit mehreren Wohnungen lohnt sich eine Schließanlage, die Haustür, Keller und Wohnungen sinnvoll trennt. Den Schließplan legen Sie fest, bevor die Türen bestellt werden.',
             },
             {
               art: 'kit-studierende',
@@ -260,7 +260,7 @@ export const KARLSRUHE: StadtHub = {
     {
       id: 'auftrag-karlsruhe',
       titel: 'Schlüsselsätze und Objektschließung für Karlsruhe bestellen',
-      lead: 'Mit dem Protokoll des Vorgesprächs und Ihrem Schließplan stellen wir die Sätze und Halbzylinder für das Depot per Anfrage zusammen. Einzelne Ersatzschlüssel nach Code laufen über den Shop.',
+      lead: 'Mit dem Protokoll des Vorgesprächs und Ihrem Schließplan stellen wir die Sätze und Halbzylinder für das Depot per Anfrage zusammen. Einzelne Ersatzschlüssel nach Code laufen gegen Ihre Sicherungskarte über den Shop.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {
@@ -327,7 +327,7 @@ export const KARLSRUHE: StadtHub = {
     },
     {
       id: 'ka-jahrbuch',
-      titel: 'Statistisches Jahrbuch 2025, Kapitel 4 Bauen und Wohnen, Tabelle 401',
+      titel: 'Statistisches Jahrbuch 2025, Kapitel 4 Bauen und Wohnen, Tabellen 401 und 403',
       herausgeber: 'Stadt Karlsruhe, Amt für Stadtentwicklung',
       url: 'https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/JB_2025_KAP_4.pdf',
       stand: 'Jahresende 2024',

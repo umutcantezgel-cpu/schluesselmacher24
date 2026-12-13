@@ -16,11 +16,11 @@ export const AUGSBURG: StadtHub = {
   slug: 'augsburg',
   gemeindeschluessel: '09761000',
   stand: '2026-12-13',
-  titel: 'Schließanlagen für Augsburg: drei Schlüssel, Schlüsselschalter und Innentüren',
+  titel: 'Schließanlagen für Augsburg: Schadensverzicht, Schlüsselschalter und Innentüren',
   kurzantwort:
-    'In Augsburg nennt das Formular zum Schadensverzicht zwei Fälle: mehr als drei Schlüssel im Feuerwehrdepot oder ein elektronisches Schließsystem. Einen Generalschlüssel Ihrer Anlage, der den Bund klein hält, und den Halbzylinder für das Depot schicken wir aus {werkstatt} nach Augsburg.',
+    'In Augsburg nennt das Formular zum Schadensverzicht zwei Fälle: mehr als drei Schlüssel im Feuerwehrdepot oder ein elektronisches Schließsystem. Einen Generalschlüssel Ihrer Anlage, der den Bund klein hält, und den Halbzylinder für das Depot schicken wir gegen Ihre Sicherungskarte aus {werkstatt} nach Augsburg.',
   informationsgewinn: [
-    'Warum in Augsburg ab dem vierten Schlüssel im Depot ein Schadensverzicht unterschrieben wird und was der Betreiber damit erklärt.',
+    'Wann in Augsburg das Formular zum Schadensverzicht greift, bei mehr als drei Schlüsseln im Depot oder einem elektronischen Schließsystem, und was der Betreiber damit erklärt.',
     'Was vor Abnahme und Aufschaltung an Generalschlüssel, Halbzylinder und bestellten Feuerwehrzylindern bereitliegen muss und wann der Termin abzustimmen ist.',
     'Dass die Aufbewahrung von Schlüsseln im Depot dem Einbruchdiebstahlversicherer anzuzeigen ist und was ohne VdS-Anerkennung gilt.',
     'Wann ein Feuerwehr-Schlüsselschalter an Automatiktüren oder elektronischen Schlössern nötig ist und was bei Stromausfall gelten muss.',
@@ -35,7 +35,7 @@ export const AUGSBURG: StadtHub = {
   abschnitte: [
     {
       id: 'drei-schluessel-augsburg',
-      titel: 'Ab dem vierten Schlüssel: der Augsburger Schadensverzicht',
+      titel: 'Mehr als drei Schlüssel oder elektronisch: wann das Formular zum Schadensverzicht greift',
       lead: 'Die Technischen Anschlussbedingungen für Brandmeldeanlagen gelten gemeinsam für die Stadt Augsburg und die Landkreise Augsburg, Aichach-Friedberg, Donau-Ries und Dillingen. Sie lehnen sich an die TAB Bayern 2000 an.',
       teile: [
         {
@@ -86,7 +86,7 @@ export const AUGSBURG: StadtHub = {
             },
             {
               titel: 'Verantwortliche Personen benennen',
-              text: 'Der Betreiber nennt bis zu drei Personen, die schlüssel- und entscheidungsberechtigt sind, mit ihrer Erreichbarkeit. Die Namen liegen spätestens bei der Abnahme vor, Änderungen meldet er unverzüglich.',
+              text: 'Die TAB nennt bis zu drei Personen, die schlüssel- und entscheidungsberechtigt sind, mit ihrer Erreichbarkeit. Das Antragsformular verlangt mindestens drei oder ein ständig erreichbares Bereitschaftstelefon, planen Sie also mit drei Personen. Die Namen liegen spätestens bei der Abnahme vor, Änderungen meldet er unverzüglich.',
               belege: ['ag-tab'],
             },
             {
@@ -103,13 +103,13 @@ export const AUGSBURG: StadtHub = {
         },
         {
           art: 'zwischentitel',
-          text: 'Was der Antrag zum Versicherer sagt',
+          text: 'Was Antrag und Einsatzplan-Richtlinie zusätzlich verlangen',
         },
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Schlüssel im Depot aufzubewahren, ist nach dem Antragsformular eine Gefahrenerhöhung, die dem Einbruchdiebstahlversicherer anzuzeigen ist. Das gilt besonders für ein Depot ohne VdS-Anerkennung oder eines, das nicht nach der VdS-Richtlinie 2105 eingebaut, betrieben und instand gehalten ist. Öffnet dann jemand das Gebäude mit dem entwendeten Schlüssel, fehlt der Versicherungsschutz.',
+              text: 'Schlüssel im Depot aufzubewahren, ist nach dem Antragsformular eine Gefahrenerhöhung, die dem Einbruchdiebstahlversicherer anzuzeigen ist. Für ein Depot ohne VdS-Anerkennung oder ohne Einbau, Betrieb und Instandhaltung nach der VdS-Richtlinie 2105 nennt das Formular eine Folge. Öffnet dann jemand das Gebäude mit einem aus dem Depot entwendeten Schlüssel, besteht kein Versicherungsschutz für Einbruchdiebstahl.',
               belege: ['ag-tab'],
             },
             {
@@ -121,7 +121,7 @@ export const AUGSBURG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat für Augsburg: Geben Sie für das Depot einen eigenen Generalschlüssel aus der Anlage ab, nicht den Schlüssel einer Person, die ihn täglich braucht. Halten Sie die Schlüsselnummer neben dem Schlüsselprotokoll fest, dann wissen Sie bei einem Tausch, was nachzubestellen ist.',
+          text: 'Unser Rat: Geben Sie für das Depot einen eigenen Generalschlüssel aus der Anlage ab, nicht den Schlüssel einer Person, die ihn täglich braucht. Halten Sie die Schlüsselnummer neben dem Schlüsselprotokoll fest, dann wissen Sie bei einem Tausch, was nachzubestellen ist.',
         },
       ],
     },
@@ -135,7 +135,7 @@ export const AUGSBURG: StadtHub = {
             {
               fundstelle: 'TAB Abschnitt 3, Seite 7',
               geltung: 'Schlüsselschalter',
-              text: 'Führt der einzige Zugang durch eine Automatiktür oder ein elektrisches oder elektronisches Schloss, ist ein eigener Schlüsselschalter mit dem Schild „Feuerwehr-Schlüsselschalter“ vorzusehen.',
+              text: 'Führt der einzige Zugang durch eine Automatiktür oder ein elektrisches oder elektronisches Schloss, ist ein eigener Schlüsselschalter mit dem Schild „Feuerwehr-Schlüsselschalter“ vorzusehen. Mit ihm öffnet die Feuerwehr die Tür über ihren eigenen Schlüssel.',
               belege: ['ag-tab'],
             },
             {
@@ -223,13 +223,13 @@ export const AUGSBURG: StadtHub = {
               einheit: 'Wohnungen in 39.863 Gebäuden mit Wohnraum, Jahresende 2023',
               text: 'In Mehrfamilienhäusern liegen 128.607 davon, das sind 81,0 %. Die Stadt zählt 14.689 solcher Häuser.',
               belege: ['ag-km'],
-              folge: 'Die meisten Augsburger Wohnungen teilen sich also Haustür und Keller mit anderen Parteien. Wer dort eine Schließanlage plant, legt zuerst fest, welche Türen jeder Schlüssel öffnen soll.',
+              folge: 'Die meisten Augsburger Wohnungen teilen sich also die Haustür mit anderen Parteien. Wer dort eine Schließanlage plant, legt zuerst fest, welche Türen jeder Schlüssel öffnen soll.',
             },
             {
               art: 'baudenkmaeler',
               zahl: '1.074',
               einheit: 'Einzelbaudenkmäler in Augsburg, Stand 2024',
-              text: 'Etwa 4.500 weitere Gebäude stehen in einem Denkmalensemble. Die Stadt zählt rund 82.150 Gebäude.',
+              text: 'Etwa 4.500 Gebäude stehen in einem Denkmalensemble. Die Stadt zählt rund 82.150 Gebäude.',
               belege: ['ag-denkmal'],
               folge: 'Bei so vielen geschützten Häusern lohnt vor jedem Tausch von Tür oder Schloss die Frage, ob Ihr Gebäude dazugehört.',
             },
@@ -240,7 +240,7 @@ export const AUGSBURG: StadtHub = {
     {
       id: 'auftrag-augsburg',
       titel: 'Generalschlüssel und Depot-Halbzylinder für Augsburg anfragen',
-      lead: 'Generalschlüssel und Depot-Halbzylinder stellen wir nach Ihrem Schließplan per Anfrage zusammen, Ersatzzylinder und Schlüssel nach Code gehen über den Shop. Feuerwehrzylinder gehören nicht zu unserem Angebot.',
+      lead: 'Generalschlüssel und Depot-Halbzylinder stellen wir nach Ihrem Schließplan per Anfrage zusammen, Ersatzzylinder und Schlüssel nach Code gehen gegen Ihre Sicherungskarte über den Shop. Feuerwehrzylinder gehören nicht zu unserem Angebot.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

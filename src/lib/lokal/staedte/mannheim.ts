@@ -18,11 +18,11 @@ export const MANNHEIM: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schließanlagen für Mannheim: Feuerwehrschließung, Transponder und Kulturdenkmal',
   kurzantwort:
-    'In Mannheim nimmt das Depot der Feuerwehr als Standard drei gleiche Bunde mit je höchstens drei Schlüsseln auf, Chipkarten sind dort nicht zulässig. Halbzylinder und Bunde aus Ihrer Schließanlage schicken wir aus {werkstatt} nach Mannheim, die Feuerwehrschließung Mannheim nicht.',
+    'In Mannheim nimmt das Depot der Feuerwehr als Standard drei gleiche Bunde mit je höchstens drei Schlüsseln auf, Chipkarten sind dort nicht zulässig. Halbzylinder und Bunde aus Ihrer Schließanlage schicken wir gegen Ihre Sicherungskarte aus {werkstatt} nach Mannheim, die Feuerwehrschließung Mannheim nicht.',
   informationsgewinn: [
     'Wie viele Bunde, Schlüssel und Halbzylinder die TAB der Feuerwehr Mannheim von 2024 im Depot verlangt und warum Chipkarten dort nicht zulässig sind.',
     'Welche Bedingungen Transponder im Mannheimer Depot erfüllen müssen: keine Ablaufzeit, Langzeitbatterie, laminierte Anleitung.',
-    'In welcher Reihenfolge Abstimmungstermin, Vereinbarung, Freigabeantrag und Funktionsprüfung vor der Aufschaltung laufen.',
+    'Welche Schritte die TAB vor der Aufschaltung nennt, vom Antrag beim Konzessionär zehn Wochen vorher bis zur Funktionsprüfung.',
     'Welche Stellen an der Feuerwehrinformationszentrale eine Schließung des Betreibers brauchen.',
     'Was beim Wechsel der Schließanlage zu melden ist und was mit Sperrelementen der Einbruchmeldeanlage geschieht.',
     'Was die Stadt Mannheim vor Arbeiten an einem Kulturdenkmal verlangt, wenn eine Steuerbescheinigung folgen soll.',
@@ -50,7 +50,7 @@ export const MANNHEIM: StadtHub = {
             {
               fundstelle: 'TAB Ziffer 6.2.2, Seite 16',
               geltung: 'Schlüsselbunde',
-              text: 'Standard sind drei gleiche Bunde mit höchstens drei Schließmedien je Bund. Elektronische Schließungen in Form von Chipkarten sind nicht zulässig. Die Schlüssel eines Bundes sind so verbunden, dass sich die Verbindung nicht zerstörungsfrei lösen lässt.',
+              text: 'Standard sind drei gleiche Bunde mit höchstens drei Schließmedien je Bund. Elektronische Schließungen in Form von Chipkarten sind nicht zulässig. Die Schlüssel eines Bundes sollen so verbunden sein, dass sich die Verbindung nicht zerstörungsfrei lösen lässt.',
               belege: ['ma-tab'],
             },
             {
@@ -92,7 +92,7 @@ export const MANNHEIM: StadtHub = {
               belege: ['ma-tab'],
             },
             {
-              text: 'Grundsätzlich soll die Objektschließung mit Generalhauptschlüssel oder mit Transpondern ohne Batterie arbeiten. Liegen Transponder mit Batterie im Depot, vereinbart der Betreiber ihren Tausch früh mit der Feuerwehr, und der Tausch ist eine kostenpflichtige Leistung.',
+              text: 'Anzustreben ist nach der TAB eine Objektschließung mit Generalhauptschlüssel oder mit Transpondern ohne Batterie. Liegen Transponder mit Batterie im Depot, vereinbart der Betreiber ihren Tausch früh mit der Feuerwehr, und der Tausch ist eine kostenpflichtige Leistung.',
               belege: ['ma-tab'],
             },
           ],
@@ -100,19 +100,24 @@ export const MANNHEIM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Planen Sie eine elektronische Anlage für ein aufgeschaltetes Gebäude in Mannheim, fragen Sie nach Transpondern ohne Batterie. Alternativ bekommt die Feuerwehr einen mechanischen Generalhauptschlüssel. Beides nennt die TAB als anzustrebende Lösung, und beides erspart den kostenpflichtigen Batterietausch im Depot.',
+          text: 'Unser Rat: Planen Sie eine elektronische Anlage für ein aufgeschaltetes Gebäude in Mannheim, fragen Sie nach Transpondern ohne Batterie. Alternativ bekommt die Feuerwehr einen mechanischen Generalhauptschlüssel. Beides erspart den kostenpflichtigen Batterietausch im Depot.',
         },
       ],
     },
     {
       id: 'aufschaltung-mannheim',
       titel: 'Bis zur Aufschaltung: Termin, Vereinbarung, Freigabeantrag',
-      lead: 'Bevor eine Brandmeldeanlage in Mannheim aufgeschaltet wird, nennt die TAB diese Schritte.',
+      lead: 'Bevor eine Brandmeldeanlage in Mannheim aufgeschaltet wird, nennt die TAB unter anderem diese Schritte. Eine feste Reihenfolge zwischen Vereinbarung und Freigabeantrag legt sie nicht fest.',
       teile: [
         {
           art: 'schritte',
-          titel: 'Reihenfolge nach der TAB',
+          titel: 'Schritte nach der TAB',
           schritte: [
+            {
+              titel: 'Antrag beim Konzessionär zehn Wochen vorher',
+              text: 'Der formlose Antrag, die Alarme der Anlage an die Feuerwehr zu übertragen, geht an den Hauptkonzessionär, den die TAB nennt. Er ist mindestens zehn Wochen vor dem geplanten Aufschalttermin zu stellen.',
+              belege: ['ma-tab'],
+            },
             {
               titel: 'Feuerwehrperipherie abstimmen',
               text: 'Vor Beginn der Ausführung legt ein Termin mit der Feuerwehr die Standorte von Depot, Freischaltelement, Blitzleuchte, Informationszentrale, Brandmeldezentrale und Hilfsmitteln fest. Ein Protokoll hält das Ergebnis fest.',
@@ -151,7 +156,7 @@ export const MANNHEIM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'An der Informationszentrale braucht also der rechte Flügel einen Zylinder aus Ihrer eigenen Anlage, und auch die Sicherungen für Leiter und Bodenplattenheber schließen mit Ihrer Anlage. Nehmen Sie diese Stellen in den Schließplan auf, bevor Sie die Zylinder bestellen.',
+          text: 'An der Informationszentrale braucht also der rechte Flügel eine eigene Schließung des Betreibers, am einfachsten einen Zylinder Ihrer Anlage. Auch die Sicherungen für Leiter und Bodenplattenheber schließen mit Ihrer Anlage. Nehmen Sie diese Stellen in den Schließplan auf, bevor Sie die Zylinder bestellen.',
         },
       ],
     },
@@ -199,8 +204,8 @@ export const MANNHEIM: StadtHub = {
     },
     {
       id: 'kulturdenkmal-mannheim',
-      titel: 'Kulturdenkmal in Mannheim: abstimmen, bevor die Arbeit beginnt',
-      lead: 'Was die Stadt Mannheim zu Arbeiten an Kulturdenkmalen verlangt, steht in ihrem Merkblatt zur Steuerbescheinigung, Stand April 2023.',
+      titel: 'Kulturdenkmal in Mannheim: was vor einer Steuerbescheinigung abzustimmen ist',
+      lead: 'Wer für Arbeiten an einem Kulturdenkmal eine Steuerbescheinigung möchte, findet die Bedingungen im Merkblatt der Stadt Mannheim, Stand April 2023.',
       teile: [
         {
           art: 'absaetze',
@@ -210,11 +215,11 @@ export const MANNHEIM: StadtHub = {
               belege: ['ma-steuer'],
             },
             {
-              text: 'Steht nur ein Teil des Gebäudes unter Schutz, etwa die Fassade, zählen nur Arbeiten, die diesen Teil erhalten. Bei einem Gebäude in einer geschützten Gesamtanlage zählen nur Arbeiten, die das äußere Erscheinungsbild erhalten.',
+              text: 'Steht nur ein Teil des Gebäudes unter Schutz, etwa die Fassade, zählen nur Arbeiten, die diesen Teil erhalten. Bei einem Gebäude in einer geschützten Gesamtanlage zählen nur Arbeiten, die das äußere Erscheinungsbild erhalten, Kosten für Maßnahmen im Innern ausdrücklich nicht.',
               belege: ['ma-steuer'],
             },
             {
-              text: 'Nach Abschluss verlangt die Behörde alle Schlussrechnungen nach Gewerken und Firmen sowie Fotos vom Zustand vor und nach der Ausführung. Abschlagsrechnungen und Kostenvoranschläge ersetzen keine Schlussrechnung, und Kassenzettel müssen Menge, Artikel und Preis ausweisen. Ob die Ausgaben steuerlich abziehbar sind, prüft danach das Finanzamt.',
+              text: 'Nach Abschluss verlangt die Behörde alle Schlussrechnungen nach Gewerken und Firmen und bittet um Fotos vom Zustand vor und nach der Ausführung. Abschlagsrechnungen und Kostenvoranschläge ersetzen keine Schlussrechnung, und Kassenzettel müssen Menge, Artikel und Preis ausweisen. Ob die Ausgaben steuerlich abziehbar sind, prüft danach das Finanzamt.',
               belege: ['ma-steuer'],
             },
           ],
@@ -222,7 +227,7 @@ export const MANNHEIM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Soll die historische Haustür eines Mannheimer Kulturdenkmals ein neues Schloss oder einen Zylinder bekommen, klären Sie das vorher mit der Unteren Denkmalschutzbehörde. Heben Sie Rechnungen auf, die Schloss, Zylinder und Beschlag mit Menge und Preis einzeln nennen.',
+          text: 'Unser Rat: Soll der Tausch von Schloss oder Zylinder an der Haustür eines Mannheimer Kulturdenkmals in die Steuerbescheinigung, stimmen Sie ihn vor dem Auftrag mit der Unteren Denkmalschutzbehörde ab. Heben Sie Rechnungen auf, die Schloss, Zylinder und Beschlag mit Menge und Preis einzeln nennen.',
         },
       ],
     },
@@ -238,9 +243,9 @@ export const MANNHEIM: StadtHub = {
               art: 'stw-wohnplaetze',
               zahl: '3.008',
               einheit: 'öffentlich geförderte Wohnplätze des Studierendenwerks, Ende 2023',
-              text: 'Sie liegen in 16 Anlagen. Zu Beginn des Wintersemesters 2023/24 bewarben sich 6.618 Studierende auf 1.569 frei gewordene Zimmer.',
+              text: 'Sie liegen in 16 Anlagen. Zu Beginn des Wintersemesters 2023/24 bewarben sich 6.618 Studierende auf 1.569 frei gewordene Zimmer. Das waren mehr als im Vorjahr mit 1.051, auch wegen 196 neuer Plätze im Wohnheim B6.',
               belege: ['stw-ma-2023'],
-              folge: 'Gut die Hälfte der Zimmer wechselt damit zu einem einzigen Termin im Herbst. Ersatzzylinder für Zimmer, deren Schlüssel nicht zurückkommen, plant ein Wohnheim am besten vor diesem Termin ein.',
+              folge: 'Der größte Wechsel fällt auf den Semesterbeginn im Herbst. Ersatzzylinder für Zimmer, deren Schlüssel nicht zurückkommen, plant ein Wohnheim am besten vorher ein.',
             },
             {
               art: 'uni-studierende',
@@ -256,7 +261,7 @@ export const MANNHEIM: StadtHub = {
     {
       id: 'auftrag-mannheim',
       titel: 'Halbzylinder, Bunde und Anlage für Mannheim bestellen',
-      lead: 'Halbzylinder und gleiche Schlüsselbunde für das Depot oder eine ganze Anlage nach Schließplan bestellen Sie für Mannheim im Shop oder per Anfrage.',
+      lead: 'Halbzylinder und gleiche Schlüsselbunde für das Depot oder eine ganze Anlage nach Schließplan bestellen Sie für Mannheim im Shop oder per Anfrage. Bunde für eine bestehende Anlage fertigen wir gegen Ihre Sicherungskarte.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

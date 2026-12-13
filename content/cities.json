@@ -758,7 +758,7 @@
     "city": "Mannheim",
     "state": "Baden-Württemberg",
     "gemeindeschluessel": "08222000",
-    "localIntro": "Nach Mannheim liefern wir Schließanlagen, Halbzylinder und Schlüssel nach Code aus unserer Werkstatt. Die Seite ordnet die Anschlussbedingungen der Feuerwehr Mannheim für Depot, Transponder und Informationszentrale ein und erklärt, was die Stadt vor Arbeiten an Kulturdenkmalen verlangt. Vor Ort sind wir in Mannheim nicht tätig.",
+    "localIntro": "Nach Mannheim liefern wir Schließanlagen, Halbzylinder und Schlüssel nach Code aus unserer Werkstatt. Die Seite ordnet die Anschlussbedingungen der Feuerwehr Mannheim für Depot, Transponder und Informationszentrale ein und erklärt, was die Stadt vor einer Steuerbescheinigung für Arbeiten an Kulturdenkmalen verlangt. Vor Ort sind wir in Mannheim nicht tätig.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -839,7 +839,7 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Karlsruhe: Sabotagealarm am Depot",
-      "description": "Was ein Sabotagealarm am Karlsruher Depot auslöst, wann ein zweites Depot ans Tor kommt und warum jeder Schlüsselsatz bei jedem Tausch neu verbunden wird.",
+      "description": "Was ein Sabotagealarm am Karlsruher Depot auslöst, wann ein zweites Depot ans Tor kommt und dass die Verbindung jedes Satzes bei jedem Tausch ersetzt wird.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -873,8 +873,8 @@
     ],
     "onSiteRadiusKm": 0,
     "seo": {
-      "title": "Augsburg: drei Schlüssel im Depot",
-      "description": "Warum in Augsburg ab dem vierten Schlüssel im Depot ein Schadensverzicht fällig wird, was zur Abnahme bereitliegt und wann Innentüren eine Erlaubnis brauchen.",
+      "title": "Augsburg: Depot, Schadensverzicht",
+      "description": "Wann in Augsburg der Schadensverzicht greift, was zur Abnahme von Depot und Brandmeldeanlage bereitliegt und wann Innentüren im Denkmal eine Erlaubnis brauchen.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
