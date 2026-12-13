@@ -1521,5 +1521,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "neuss",
+    "slug": "neuss",
+    "city": "Neuss",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05162024",
+    "localIntro": "Schließanlagen, Depotschlüssel und Torschließungen für Neuss fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite zeigt, welche Sperren die Feuerwehr Neuss in Zufahrt und Zugang öffnen kann, welche Maße dafür gelten und welcher Schlüssel in welches Depot gehört. In Neuss arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Neuss: Zufahrt, Kette und Depot",
+      "description": "Dreikant ab 30 mm, Kette bis 5 mm, nur Schwenkgittertore: was die Feuerwehr Neuss an Zufahrt und Depot verlangt und welcher Schlüssel wohin gehört.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
