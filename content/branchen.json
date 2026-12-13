@@ -1,0 +1,1400 @@
+[
+  {
+    "slug": "wohnungswirtschaft",
+    "name": "Wohnungswirtschaft und Hausverwaltungen",
+    "titel": "Schließtechnik für Hausverwaltungen und Wohnanlagen",
+    "lead": "Haustür, Keller, Müllraum und Wohnungen: In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.",
+    "karte": "Haustür, Keller, Nebenräume und Wohnungen in einer Anlage. Was für die Tür zwischen Treppenhaus und Keller gilt.",
+    "meta": {
+      "title": "Schließanlage für Hausverwaltungen und Wohnanlagen",
+      "description": "Haustür, Keller und Wohnungen in einer Anlage: was für Türen am Treppenhaus gilt, welche Unterlagen wir brauchen und eine Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "schliessanlage",
+      "objekt": "mehrfamilienhaus"
+    },
+    "tueren": [
+      {
+        "titel": "Haustür",
+        "text": "In einer Zentralschlossanlage öffnet jeder Wohnungsschlüssel auch die Haustür. Ein Türschließer sorgt dafür, dass sie von selbst zufällt."
+      },
+      {
+        "titel": "Tür zwischen Treppenhaus und Keller",
+        "text": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das."
+      },
+      {
+        "titel": "Gemeinschaftsräume",
+        "text": "Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien, Heizung und Hausanschluss nur Hausmeister und Verwaltung."
+      },
+      {
+        "titel": "Wohnungstüren",
+        "text": "Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "gesetz",
+        "text": "Soweit nichts vereinbart ist, beschließen die Wohnungseigentümer über eine ordnungsmäßige Verwaltung. Dazu gehören insbesondere die Hausordnung und die ordnungsmäßige Erhaltung des gemeinschaftlichen Eigentums.",
+        "fundstelle": "§ 19 Abs. 1 und Abs. 2 Nr. 1 und 2 WEG",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/woeigg/__19.html"
+      },
+      {
+        "art": "muster",
+        "text": "Türen aus dem notwendigen Treppenraum zu Kellergeschossen, nicht ausgebauten Dachräumen, Werkstätten, Läden und Lagerräumen sind mindestens feuerhemmend, rauchdicht und selbstschließend. Türen zu notwendigen Fluren sind rauchdicht und selbstschließend.",
+        "fundstelle": "§ 35 Abs. 6 Satz 1 Nr. 1 und 2 MBO",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42323097.pdf"
+      },
+      {
+        "art": "verordnung",
+        "text": "Wer personenbezogene Daten verarbeitet, trifft geeignete technische und organisatorische Maßnahmen für ein Schutzniveau, das dem Risiko angemessen ist. Dazu gehört, die Vertraulichkeit der Systeme und Dienste auf Dauer sicherzustellen.",
+        "fundstelle": "Art. 32 Abs. 1 Buchst. b DSGVO",
+        "herausgeber": "Europäische Union (EUR-Lex)",
+        "href": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    ],
+    "normen": [
+      "din-en-1303",
+      "din-18252",
+      "din-en-1154",
+      "din-en-1155",
+      "din-18273"
+    ],
+    "loesungen": [
+      {
+        "titel": "Schließanlage planen",
+        "text": "Zentralschloss- oder Hauptschlüsselanlage für Haus, Keller und Wohnungen, mit Schließplan.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Elektronischer Zutritt",
+        "text": "Karten oder Transponder statt Schlüssel, etwa für Haustür und Nebeneingänge.",
+        "href": "/elektronische-zutrittsloesungen"
+      },
+      {
+        "titel": "Türschließer",
+        "text": "Einstellen, warten und tauschen, auch an Rauchschutztüren.",
+        "href": "/tuer-und-schliesstechnik/tuerschliesser"
+      },
+      {
+        "titel": "Gleichschließende Zylinder",
+        "text": "Für kleine Häuser: mehrere Zylinder, ein Schlüssel, der Preis steht vor dem Bezahlen fest.",
+        "href": "/gleichschliessende-zylinder"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+      },
+      {
+        "titel": "Schließplan prüfen",
+        "text": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit allen Kosten."
+      },
+      {
+        "titel": "Fertigung",
+        "text": "Die Werkstatt prüft den Plan und fertigt die Anlage."
+      }
+    ],
+    "unterlagen": [
+      "Liste der Türen mit Lage, etwa Haustür, Keller, Müllraum, Technik und Wohnungen",
+      "Zahl der Parteien und der Schlüssel je Partei",
+      "Fotos der eingebauten Zylinder",
+      "Schließplan oder Sicherungskarte, falls es schon eine Anlage gibt"
+    ],
+    "pruefliste": [
+      "Alle gemeinsamen Türen erfasst: Haustür, Nebeneingang, Keller, Müllraum, Fahrradraum, Technik",
+      "Für jede Tür festgelegt, welche Parteien sie öffnen",
+      "Tür zwischen Treppenhaus und Keller fällt von selbst zu und wird nicht festgekeilt",
+      "Türschließer an Haus- und Kellertür eingestellt",
+      "Zahl der Schlüssel je Wohnung festgelegt und im Schließplan eingetragen",
+      "Geklärt, wo die Sicherungskarte liegt und wer Nachschlüssel bestellen darf",
+      "Bei Mieterwechsel: Rückgabe der Schlüssel anhand des Schließplans geprüft",
+      "Bei elektronischem Zutritt: geklärt, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben"
+    ],
+    "fragen": [
+      {
+        "question": "Was passiert, wenn ein Mieter einen Schlüssel verliert?",
+        "answer": "Das hängt davon ab, welche Türen der Schlüssel öffnet. Im Schließplan sehen Sie es sofort. Danach entscheiden Sie, ob ein Zylinder getauscht wird."
+      },
+      {
+        "question": "Wer darf Nachschlüssel bestellen?",
+        "answer": "Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Wer die Karte verwahrt, legen Sie bei der Planung fest."
+      },
+      {
+        "question": "Darf die Kellertür offen stehen, damit Mieter Fahrräder hinaustragen können?",
+        "answer": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen selbstschließend. Eine Vorrichtung, die eine solche Tür offen hält, ist Teil einer Feststellanlage; die gibt die Tür zum Beispiel bei Brandalarm frei, damit sie schließt. Ob und wie die Tür bei Ihnen offen stehen darf, klärt die Bauaufsicht."
+      }
+    ]
+  },
+  {
+    "slug": "schulen",
+    "name": "Schulen",
+    "titel": "Schließtechnik für Schulen",
+    "lead": "Unterrichtsräume, Fachräume, Verwaltung, Turnhalle und Hausmeister: In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten. Fluchtwege müssen trotzdem jederzeit frei sein.",
+    "karte": "Viele Bereiche mit eigener Zuständigkeit. Wie Türen im Rettungsweg aufschlagen und warum Flurtüren nicht abschließbar sind.",
+    "meta": {
+      "title": "Schließanlage für Schulen: Türen und Fluchtwege",
+      "description": "Schließanlage für Schulen: welche Regeln für Türen im Rettungsweg gelten, typische Türen, Unterlagen für die Planung und eine Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "schliessanlage",
+      "objekt": "oeffentlich"
+    },
+    "tueren": [
+      {
+        "titel": "Unterrichtsräume",
+        "text": "Lehrkräfte schließen ihre Räume, der Hausmeister alle. Ausnahme in der Musterrichtlinie: Diese Türen müssen nicht in Fluchtrichtung aufschlagen."
+      },
+      {
+        "titel": "Fachräume und Sammlungen",
+        "text": "Chemie, Physik oder Werkraum öffnen nur die Fachlehrkräfte. Das gehört als eigene Gruppe in den Schließplan."
+      },
+      {
+        "titel": "Flure und Treppenhäuser",
+        "text": "Rauchschutztüren teilen lange Flure in Abschnitte. Sie schließen von selbst und sind nach der Musterbauordnung nicht abschließbar."
+      },
+      {
+        "titel": "Haupteingang",
+        "text": "Schlägt in Fluchtrichtung auf und lässt sich von innen leicht in voller Breite öffnen."
+      },
+      {
+        "titel": "Turnhalle und Mensa",
+        "text": "Werden oft auch von Vereinen oder Caterern genutzt. Sie bekommen nur die Türen, die sie brauchen."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "muster",
+        "text": "Türen im Zuge von Rettungswegen schlagen in Fluchtrichtung des ersten Rettungswegs auf, ausgenommen Türen von Unterrichtsräumen und Lernbereichen. Sie lassen sich von innen leicht in voller Breite öffnen.",
+        "fundstelle": "Muster-Schulbau-Richtlinie (Fassung 09.09.2025), Nr. 6",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.is-argebau.de/Dokumente/42312659.pdf"
+      },
+      {
+        "art": "muster",
+        "text": "Der Öffnungsradius von Türen darf die nutzbare Breite der Rettungswege nicht einengen.",
+        "fundstelle": "Muster-Schulbau-Richtlinie (Fassung 09.09.2025), Nr. 4.7 Satz 4",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.is-argebau.de/Dokumente/42312659.pdf"
+      },
+      {
+        "art": "muster",
+        "text": "Notwendige Flure werden durch Türen, die nicht abschließbar, rauchdicht und selbstschließend sind, in Rauchabschnitte geteilt. Ein Rauchabschnitt soll nicht länger als 30 m sein.",
+        "fundstelle": "§ 36 Abs. 3 Satz 1 und 2 MBO",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42323097.pdf"
+      },
+      {
+        "art": "dguv-regel",
+        "text": "Türen im Eingangsbereich von Schulen schlagen in Fluchtrichtung auf und lassen sich von innen leicht in voller Breite öffnen. Nach außen aufschlagende Flügel dürfen niemanden gefährden.",
+        "fundstelle": "DGUV Regel 102-601 „Branche Schule“ (August 2019)",
+        "herausgeber": "Deutsche Gesetzliche Unfallversicherung (DGUV)",
+        "href": "https://publikationen.dguv.de/widgets/pdf/download/article/3581"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Türen im Verlauf von Fluchtwegen lassen sich leicht und ohne besondere Hilfsmittel öffnen, solange Personen auf die Fluchtwege angewiesen sind. Ohne besondere Hilfsmittel heißt: ohne Schlüssel, Transponderkarte oder Code.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 1 und Abschnitt 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Von Hand betätigte Türen von Notausgängen schlagen in Fluchtrichtung auf.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 5",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      }
+    ],
+    "normen": [
+      "din-en-1125",
+      "din-en-179",
+      "din-en-1154",
+      "din-en-1155",
+      "din-en-1303",
+      "asr-a2-3"
+    ],
+    "loesungen": [
+      {
+        "titel": "Schließanlage planen",
+        "text": "Generalhauptschlüssel- oder Hauptschlüsselanlage mit Gruppen für Kollegium, Fachbereiche, Verwaltung und Hausmeister.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Panik- und Fluchttürtechnik",
+        "text": "Panikschlösser und Panikstangen, auf Tür, Beschlag und Zylinder abgestimmt. Wir prüfen die Tür vor Ort.",
+        "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik"
+      },
+      {
+        "titel": "Türschließer",
+        "text": "Für Flur- und Rauchschutztüren einstellen, warten und tauschen.",
+        "href": "/tuer-und-schliesstechnik/tuerschliesser"
+      },
+      {
+        "titel": "Elektronischer Zutritt",
+        "text": "Karten statt Schlüssel, wenn Hallen und Räume auch extern genutzt werden.",
+        "href": "/elektronische-zutrittsloesungen/behoerden-und-verwaltung"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+      },
+      {
+        "titel": "Schließplan prüfen",
+        "text": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit allen Kosten."
+      },
+      {
+        "titel": "Fertigung",
+        "text": "Die Werkstatt prüft den Plan und fertigt die Anlage."
+      }
+    ],
+    "unterlagen": [
+      "Grundrisse mit eingezeichneten Türen",
+      "Flucht- und Rettungsplan",
+      "Liste der Nutzergruppen, etwa Kollegium, Fachbereiche, Verwaltung, Hausmeister, Vereine",
+      "Vorhandener Schließplan und Fotos der eingebauten Zylinder"
+    ],
+    "pruefliste": [
+      "Türen im Rettungsweg schlagen in Fluchtrichtung auf, außer Unterrichtsräumen",
+      "Türen im Rettungsweg lassen sich von innen leicht in voller Breite öffnen",
+      "Offene Türflügel engen die Breite der Rettungswege nicht ein",
+      "Rauchschutztüren im Flur schließen von selbst und haben kein Schloss zum Abschließen",
+      "Nutzergruppen und ihre Türen im Schließplan festgelegt",
+      "Fachräume und Sammlungen nur für die zuständigen Lehrkräfte",
+      "Externe Nutzer wie Vereine öffnen nur Halle, Umkleiden und Zugang",
+      "Ausgabe und Rückgabe der Schlüssel bei Personalwechsel geregelt"
+    ],
+    "fragen": [
+      {
+        "question": "Gilt die Muster-Schulbau-Richtlinie bei uns?",
+        "answer": "Sie ist ein Muster der Bauministerkonferenz. Verbindlich wird sie über das Recht Ihres Landes, oft mit Abweichungen. Welche Fassung gilt, sagt Ihnen die Bauaufsicht oder Ihr Brandschutzplaner."
+      },
+      {
+        "question": "Können Klassenräume von innen abgeschlossen werden?",
+        "answer": "Das ist eine Entscheidung des Schulträgers, die mit Brandschutz und Rettungswegen zusammenpasst. Wir zeigen Ihnen die technischen Möglichkeiten und bauen ein, was festgelegt ist."
+      },
+      {
+        "question": "Warum dürfen Rauchschutztüren im Flur kein Schloss haben?",
+        "answer": "Die Musterbauordnung verlangt für die Türen, die notwendige Flure in Rauchabschnitte teilen, nicht abschließbare Abschlüsse. Im Brandfall muss jeder sie öffnen können."
+      }
+    ]
+  },
+  {
+    "slug": "kitas",
+    "name": "Kindertageseinrichtungen",
+    "titel": "Türen und Schließtechnik für Kitas",
+    "lead": "In einer Kita sollen Kinder nicht unbemerkt hinauskommen und Fremde nicht hinein. Erwachsene müssen im Notfall trotzdem jede Tür im Fluchtweg leicht öffnen können. Beides planen wir zusammen.",
+    "karte": "Kinder bleiben drinnen, Fremde draußen, Fluchtwege bleiben frei. Klemmschutz und Eingang mit Code.",
+    "meta": {
+      "title": "Türen und Schließtechnik für Kitas",
+      "description": "Kita-Türen sicher planen: Weglaufschutz, Eingang mit Code, Klemmschutz und Fluchtwege nach DGUV und ASR, mit Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "schliessanlage",
+      "objekt": "oeffentlich"
+    },
+    "tueren": [
+      {
+        "titel": "Eingangstür",
+        "text": "Gesichert gegen Fremde. Bewährt haben sich Öffner mit Code für die Eltern. Wo an der Eingangstür Quetsch- oder Scherstellen sind, gehört ein Klemmschutz daran."
+      },
+      {
+        "titel": "Türen und Tore zur Straße",
+        "text": "Kinder können sie nicht öffnen, zum Beispiel mit einem Drücker außerhalb ihrer Reichweite."
+      },
+      {
+        "titel": "Gruppen- und Schlafräume",
+        "text": "An den Nebenschließkanten darf es keine Quetsch- oder Scherstellen geben. Die Türen sind so angeordnet, dass aufschlagende Flügel Kinder und Beschäftigte nicht gefährden."
+      },
+      {
+        "titel": "Türen im Fluchtweg",
+        "text": "Erwachsene öffnen sie im Gefahrfall leicht und ohne Hilfsmittel. Abweichungen nur nach Gefährdungsbeurteilung."
+      },
+      {
+        "titel": "Küche, Technik und Büro",
+        "text": "Nur für das Personal, im Schließplan als eigene Gruppe."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "dguv-regel",
+        "text": "Kinder können Türen und Tore zum öffentlichen Verkehrsraum nicht öffnen und die Einrichtung nicht unbemerkt verlassen. Erwachsene öffnen Türen im Fluchtweg im Gefahrfall leicht und ohne Hilfsmittel.",
+        "fundstelle": "DGUV Regel 102-602 „Branche Kindertageseinrichtung“ (Juli 2019)",
+        "herausgeber": "Deutsche Gesetzliche Unfallversicherung (DGUV)",
+        "href": "https://publikationen.dguv.de/widgets/pdf/download/article/3604"
+      },
+      {
+        "art": "dguv-regel",
+        "text": "Eingangstüren werden gegen fremde Personen gesichert. Bewährt haben sich Öffner mit einem Code, den die Eltern erhalten.",
+        "fundstelle": "DGUV Regel 102-602 „Branche Kindertageseinrichtung“ (Juli 2019)",
+        "herausgeber": "Deutsche Gesetzliche Unfallversicherung (DGUV)",
+        "href": "https://publikationen.dguv.de/widgets/pdf/download/article/3604"
+      },
+      {
+        "art": "dguv-regel",
+        "text": "Wo an Eingangstüren Quetsch- oder Scherstellen sind, muss ein Klemmschutz angebracht werden. An den Nebenschließkanten darf es keine Quetsch- oder Scherstellen geben.",
+        "fundstelle": "DGUV Regel 102-602 „Branche Kindertageseinrichtung“ (Juli 2019)",
+        "herausgeber": "Deutsche Gesetzliche Unfallversicherung (DGUV)",
+        "href": "https://publikationen.dguv.de/widgets/pdf/download/article/3604"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Für bestimmte Bereiche, etwa in Kindertagesstätten oder psychiatrischen Kliniken, können abweichende Lösungen für verschließbare Türen im Fluchtweg nötig sein. Sie werden in einer Gefährdungsbeurteilung ermittelt und festgelegt.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 4",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Türen im Verlauf von Fluchtwegen lassen sich leicht und ohne besondere Hilfsmittel öffnen, solange Personen auf die Fluchtwege angewiesen sind. Ohne besondere Hilfsmittel heißt: ohne Schlüssel, Transponderkarte oder Code.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 1 und Abschnitt 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      }
+    ],
+    "normen": [
+      "din-en-179",
+      "din-en-1154",
+      "din-en-13637",
+      "din-en-1303",
+      "asr-a2-3"
+    ],
+    "loesungen": [
+      {
+        "titel": "Schließanlage planen",
+        "text": "Ein Schlüssel je Fachkraft, Büro und Technik getrennt, mit Schließplan.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Elektronischer Zutritt",
+        "text": "Eingang mit Code, Karte oder Transponder; verlorene Medien lassen sich sperren.",
+        "href": "/elektronische-zutrittsloesungen"
+      },
+      {
+        "titel": "Panik- und Fluchttürtechnik",
+        "text": "Schloss, Beschlag und Zylinder für Türen im Fluchtweg, abgestimmt auf die Gefährdungsbeurteilung.",
+        "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik"
+      },
+      {
+        "titel": "Technische Beratung",
+        "text": "Wir sehen uns die vorhandenen Türen an und zeigen, wo nachgerüstet werden sollte.",
+        "href": "/tuer-und-schliesstechnik/technische-beratung"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+      },
+      {
+        "titel": "Schließplan prüfen",
+        "text": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit allen Kosten."
+      },
+      {
+        "titel": "Fertigung",
+        "text": "Die Werkstatt prüft den Plan und fertigt die Anlage."
+      }
+    ],
+    "unterlagen": [
+      "Grundriss mit Türen, Außengelände und Toren",
+      "Flucht- und Rettungsplan",
+      "Gefährdungsbeurteilung zu verschließbaren Türen, falls vorhanden",
+      "Fotos der Eingangstür und der Tore"
+    ],
+    "pruefliste": [
+      "Kinder können Türen und Tore zur Straße nicht öffnen",
+      "Eingangstür gegen Fremde gesichert, Code für Eltern geregelt",
+      "Erwachsene öffnen jede Tür im Fluchtweg leicht und ohne Hilfsmittel",
+      "Abweichungen an Fluchttüren in der Gefährdungsbeurteilung festgelegt",
+      "Klemmschutz an Quetsch- und Scherstellen der Eingangstüren",
+      "Keine Quetsch- oder Scherstellen an den Nebenschließkanten",
+      "Küche, Technik und Büro nur für das Personal",
+      "Code bei Personal- oder Elternwechsel geändert"
+    ],
+    "fragen": [
+      {
+        "question": "Wie passt Weglaufschutz zu freien Fluchtwegen?",
+        "answer": "Die ASR A2.3 nennt Kindertagesstätten ausdrücklich: Abweichende Lösungen für verschließbare Fluchttüren sind möglich, wenn eine Gefährdungsbeurteilung sie festlegt. Die DGUV-Regel verlangt zugleich, dass Erwachsene diese Türen im Gefahrfall leicht öffnen."
+      },
+      {
+        "question": "Ist die DGUV-Regel Pflicht?",
+        "answer": "DGUV-Regeln sind Regeln der gesetzlichen Unfallversicherung, keine Gesetze. Wie sie für Ihre Einrichtung angewendet werden, sagt Ihnen Ihre Unfallkasse."
+      },
+      {
+        "question": "Wie oft sollte der Code geändert werden?",
+        "answer": "Feste Regeln dazu nennen die Quellen nicht. Sinnvoll ist ein neuer Code, wenn Personal oder Familien wechseln. Bei elektronischen Öffnern geht das ohne Umbau."
+      }
+    ]
+  },
+  {
+    "slug": "hotels-und-pensionen",
+    "name": "Hotels und Pensionen",
+    "titel": "Schließtechnik für Hotels und Pensionen",
+    "lead": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben. Für Häuser ab 13 Gastbetten gibt es dazu eigene Muster-Vorschriften.",
+    "karte": "Gästezimmer, Personal und Rettungswege. Ab welcher Größe die Beherbergungsvorschriften greifen.",
+    "meta": {
+      "title": "Schließtechnik für Hotels und Pensionen",
+      "description": "Hotel und Pension: Gästezimmer, Personalbereiche und Rettungswege, welche Muster-Vorschriften ab 13 Gastbetten gelten, Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "zutritt",
+      "objekt": "hotel"
+    },
+    "tueren": [
+      {
+        "titel": "Gästezimmer",
+        "text": "Die Karte oder der Schlüssel öffnet nur das gebuchte Zimmer. Im Zimmer hängt der Rettungswegplan."
+      },
+      {
+        "titel": "Flure",
+        "text": "Türen zu den Fluren sollen nach der Begründung der Muster-Verordnung Rauch und Feuer aus den Zimmern zurückhalten."
+      },
+      {
+        "titel": "Personal und Technik",
+        "text": "Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten."
+      },
+      {
+        "titel": "Notausgänge",
+        "text": "Lassen sich von innen ohne Schlüssel öffnen und schlagen nach außen auf."
+      },
+      {
+        "titel": "Lieferanteneingang",
+        "text": "Wer liefert, bekommt nur diesen Eingang."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "muster",
+        "text": "Die Muster-Beherbergungsstättenverordnung gilt erst ab 13 Gastbetten. Für kleinere Häuser wie Pensionen sieht ihre Begründung keinen Regelungsbedarf.",
+        "fundstelle": "Muster-Beherbergungsstättenverordnung, Begründung zu § 1",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42317842.pdf"
+      },
+      {
+        "art": "muster",
+        "text": "In den Gästezimmern hängen ein Rettungswegplan und Hinweise zum Verhalten, damit sich Gäste zurechtfinden.",
+        "fundstelle": "Muster-Beherbergungsstättenverordnung, Begründung zu § 12",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42317842.pdf"
+      },
+      {
+        "art": "muster",
+        "text": "Die Anforderungen an Feuerwiderstand und Rauchdichtigkeit von Türen sollen die Rettungswege möglichst frei von Rauch und Feuer halten. Notwendige Flure sollen vor einem Brand in einem Gästezimmer geschützt sein.",
+        "fundstelle": "Muster-Beherbergungsstättenverordnung, Begründung zu § 7",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42317842.pdf"
+      },
+      {
+        "art": "verordnung",
+        "text": "Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei, damit sie jederzeit benutzbar sind.",
+        "fundstelle": "§ 4 Abs. 4 Satz 1 ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/__4.html"
+      },
+      {
+        "art": "verordnung",
+        "text": "Türen im Verlauf von Fluchtwegen und Türen von Notausgängen lassen sich von innen ohne besondere Hilfsmittel jederzeit leicht öffnen, solange Beschäftigte im Haus sind.",
+        "fundstelle": "Anhang Nr. 2.3 Abs. 2 Buchst. a ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/BJNR217910004.html"
+      },
+      {
+        "art": "verordnung",
+        "text": "Türen von Notausgängen lassen sich nach außen öffnen. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig.",
+        "fundstelle": "Anhang Nr. 2.3 Abs. 2 ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/BJNR217910004.html"
+      }
+    ],
+    "normen": [
+      "din-en-179",
+      "din-en-1125",
+      "din-en-16867",
+      "din-en-15684",
+      "din-en-1154"
+    ],
+    "loesungen": [
+      {
+        "titel": "Zutrittslösungen für Hotels",
+        "text": "Gästezimmer, Sonderbereiche, Personal und Lieferanteneingang mit Karte, etwa mit BKS | hotel.",
+        "href": "/elektronische-zutrittsloesungen/hotels"
+      },
+      {
+        "titel": "Schließanlage planen",
+        "text": "Mechanisch für kleinere Häuser oder für Technik und Lager.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Panik- und Fluchttürtechnik",
+        "text": "Schlösser und Stangen für Notausgänge, auf die Tür abgestimmt.",
+        "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik"
+      },
+      {
+        "titel": "Türschließer",
+        "text": "Für Zimmer- und Flurtüren, die von selbst schließen sollen.",
+        "href": "/tuer-und-schliesstechnik/tuerschliesser"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Zutrittskonfigurator ist die Objektart schon gewählt. Sie beschreiben Umfang, Medien, Verwaltung und Berechtigungen."
+      },
+      {
+        "titel": "Prüfung und Beratung",
+        "text": "Wir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit nachvollziehbaren Positionen und allen Kosten."
+      }
+    ],
+    "unterlagen": [
+      "Zahl der Zimmer und Gastbetten",
+      "Grundrisse mit Zimmern, Fluren, Notausgängen und Personalbereichen",
+      "Name der Hotelsoftware, falls eine Anbindung gewünscht ist",
+      "Fotos der heutigen Zimmertüren und Beschläge"
+    ],
+    "pruefliste": [
+      "Zahl der Gastbetten geprüft: ab 13 Gastbetten setzt die Muster-Verordnung an; welche Fassung im Land gilt, klärt die Bauaufsicht",
+      "In jedem Gästezimmer hängen Rettungswegplan und Verhaltenshinweise",
+      "Notausgänge lassen sich von innen ohne Schlüssel öffnen",
+      "Notausgangstüren öffnen nach außen, keine Schiebe- oder Karusselltür im reinen Notausgang",
+      "Fluchtwege ständig frei, auch von Wäschewagen und Lieferungen",
+      "Personalgruppen und ihre Türen festgelegt",
+      "Verlorene Karte oder verlorener Schlüssel: Ablauf zum Sperren oder Tauschen geklärt"
+    ],
+    "fragen": [
+      {
+        "question": "Gilt die Beherbergungsverordnung auch für unsere Pension?",
+        "answer": "Die Muster-Verordnung setzt erst bei 13 Gastbetten an. Ihr Land kann davon abweichen. Welche Fassung bei Ihnen gilt, sagt die Bauaufsicht."
+      },
+      {
+        "question": "Können Gäste mit der Zimmerkarte auch Parkplatz oder Wellness öffnen?",
+        "answer": "Ja, je nach System und Einstellung. Wie das bei BKS | hotel aussieht, zeigt unsere Seite zu Hotels."
+      },
+      {
+        "question": "Was gilt für Notausgänge im Hotel?",
+        "answer": "Für Bereiche mit Personal gilt die Arbeitsstättenverordnung: Notausgangstüren lassen sich von innen ohne besondere Hilfsmittel öffnen und gehen nach außen auf."
+      }
+    ]
+  },
+  {
+    "slug": "pflegeheime",
+    "name": "Pflegeheime",
+    "titel": "Türen und Schließtechnik für Pflegeheime",
+    "lead": "In einem Pflegeheim treffen Fluchtwege, Weglaufschutz und die Rechte der Bewohnerinnen und Bewohner aufeinander. Dazu kommt die Aufbewahrung der Betäubungsmittel. Wir planen die Technik, über die rechtliche Seite entscheiden Sie mit Betreuung und Aufsicht.",
+    "karte": "Fluchtwege, Weglaufschutz und Betäubungsmittel. Wann eine verschlossene Tür eine Genehmigung braucht.",
+    "meta": {
+      "title": "Türen und Schließtechnik für Pflegeheime",
+      "description": "Pflegeheim: Fluchttüren, Weglaufschutz und § 1831 BGB, Betäubungsmittel nach BfArM-Richtlinie und eine Prüfliste als PDF für die Planung."
+    },
+    "anfrage": {
+      "weg": "zutritt",
+      "objekt": "klinik"
+    },
+    "tueren": [
+      {
+        "titel": "Ausgänge geschützter Bereiche",
+        "text": "Sollen Bewohner nicht unbemerkt hinausgehen, zugleich aber im Notfall heraus können. Das braucht eine abgestimmte Lösung und oft eine rechtliche Klärung."
+      },
+      {
+        "titel": "Bewohnerzimmer",
+        "text": "Die Bewohnerin schließt ihr Zimmer, das Personal kommt im Notfall hinein."
+      },
+      {
+        "titel": "Medikamenten- und Betäubungsmittelraum",
+        "text": "Betäubungsmittel lagern im zertifizierten Wertschutzschrank, die Schlüssel folgen einem schriftlichen Verteilerplan."
+      },
+      {
+        "titel": "Flure",
+        "text": "Rauchschutztüren teilen lange Flure in Abschnitte. Sie schließen von selbst und sind nach der Musterbauordnung nicht abschließbar."
+      },
+      {
+        "titel": "Personal, Technik und Lager",
+        "text": "Nur für die jeweils zuständigen Gruppen."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "gesetz",
+        "text": "Soll einer betreuten Person in einem Krankenhaus, einem Heim oder einer anderen Einrichtung über längere Zeit oder regelmäßig durch mechanische Vorrichtungen oder auf andere Weise die Freiheit entzogen werden, gelten die Regeln der Unterbringung. Dazu gehört die Genehmigung des Betreuungsgerichts.",
+        "fundstelle": "§ 1831 Abs. 4 mit Abs. 2 BGB",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/bgb/__1831.html"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Türen im Verlauf von Fluchtwegen lassen sich leicht und ohne besondere Hilfsmittel öffnen, solange Personen auf die Fluchtwege angewiesen sind. Ohne besondere Hilfsmittel heißt: ohne Schlüssel, Transponderkarte oder Code.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 1 und Abschnitt 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Eine elektrische Verriegelung an einer solchen Tür lässt sich über einen Notöffnungstaster sicher freigeben. Fällt der Strom aus, gibt sie von selbst frei.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "muster",
+        "text": "Notwendige Flure werden durch Türen, die nicht abschließbar, rauchdicht und selbstschließend sind, in Rauchabschnitte geteilt. Ein Rauchabschnitt soll nicht länger als 30 m sein.",
+        "fundstelle": "§ 36 Abs. 3 Satz 1 und 2 MBO",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42323097.pdf"
+      },
+      {
+        "art": "gesetz",
+        "text": "Wer Betäubungsmittel besitzt, bewahrt sie gesondert auf und sichert sie gegen unbefugte Entnahme.",
+        "fundstelle": "§ 15 BtMG, wiedergegeben in der Richtlinie 4114-K der Bundesopiumstelle",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "richtlinie",
+        "text": "Arztpraxen, Alten- und Pflegeheime und Teileinheiten von Krankenhäusern wie Stationen nutzen für Betäubungsmittel zertifizierte Wertschutzschränke mit Widerstandsgrad 0 oder höher nach EN 1143-1. Schränke unter 200 kg werden verankert. Sicherungen, die vor dem 1. Oktober 2026 fertig waren, haben Bestandsschutz.",
+        "fundstelle": "Richtlinie 4114-K (Fassung 10/2026), Ziffer 2",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "richtlinie",
+        "text": "Wer die Schlüssel zu den Betäubungsmittelschränken verwahrt, regelt ein schriftlicher Verteilerplan. Die Berechtigten nehmen die Schlüssel grundsätzlich in persönlichen Gewahrsam. Für Zahlenschlösser gilt das sinngemäß, der Code sollte nicht notiert werden.",
+        "fundstelle": "Richtlinie 4114-K (Fassung 10/2026), Ziffer 2",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      }
+    ],
+    "normen": [
+      "din-en-13637",
+      "din-en-179",
+      "din-en-1155",
+      "din-en-1154",
+      "asr-a2-3"
+    ],
+    "loesungen": [
+      {
+        "titel": "Zutritt für Klinik und Pflege",
+        "text": "Stationen, Personalräume, Lager und Technik mit Karte oder Transponder; verlorene Medien lassen sich sperren.",
+        "href": "/elektronische-zutrittsloesungen/klinik-und-pflege"
+      },
+      {
+        "titel": "Panik- und Fluchttürtechnik",
+        "text": "Schloss, Beschlag und Zylinder für Türen im Fluchtweg.",
+        "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik"
+      },
+      {
+        "titel": "Schließanlage planen",
+        "text": "Mechanische Anlage mit Gruppen für Pflege, Hauswirtschaft, Technik und Leitung.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Türschließer",
+        "text": "Für Rauchschutztüren in den Fluren.",
+        "href": "/tuer-und-schliesstechnik/tuerschliesser"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Zutrittskonfigurator ist die Objektart schon gewählt. Sie beschreiben Umfang, Medien, Verwaltung und Berechtigungen."
+      },
+      {
+        "titel": "Prüfung und Beratung",
+        "text": "Wir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit nachvollziehbaren Positionen und allen Kosten."
+      }
+    ],
+    "unterlagen": [
+      "Grundrisse mit Wohnbereichen, Fluren und Ausgängen",
+      "Flucht- und Rettungsplan",
+      "Festlegungen zum Weglaufschutz, soweit es sie schon gibt",
+      "Schriftlicher Verteilerplan für die Schlüssel der Betäubungsmittelschränke"
+    ],
+    "pruefliste": [
+      "Türen im Fluchtweg lassen sich ohne Schlüssel, Karte oder Code öffnen",
+      "Elektrische Verriegelungen an Fluchttüren lassen sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei",
+      "Rauchschutztüren im Flur schließen von selbst und sind nicht abschließbar",
+      "Vor jeder Tür, die Bewohner am Verlassen hindert: rechtlich geklärt, ob eine Genehmigung des Betreuungsgerichts nötig ist",
+      "Betäubungsmittel im zertifizierten Wertschutzschrank, Widerstandsgrad 0 oder höher",
+      "Schrank unter 200 kg verankert",
+      "Schriftlicher Verteilerplan für die Schlüssel, Code von Zahlenschlössern nicht notiert",
+      "Gruppen für Pflege, Hauswirtschaft, Technik und Leitung im Schließplan"
+    ],
+    "fragen": [
+      {
+        "question": "Braucht eine verschlossene Wohnbereichstür eine Genehmigung?",
+        "answer": "Wird einer betreuten Person über längere Zeit oder regelmäßig durch eine Vorrichtung die Freiheit entzogen, verlangt § 1831 Abs. 4 BGB die Genehmigung des Betreuungsgerichts. Ob Ihre Tür darunter fällt, klären Sie rechtlich. Wir bauen die Technik, die festgelegt ist."
+      },
+      {
+        "question": "Was gilt für den Schlüssel zum Betäubungsmittelschrank?",
+        "answer": "Die Richtlinie der Bundesopiumstelle verlangt einen schriftlichen Verteilerplan. Berechtigte nehmen die Schlüssel grundsätzlich in persönlichen Gewahrsam."
+      },
+      {
+        "question": "Gilt die neue BfArM-Richtlinie auch für unseren alten Schrank?",
+        "answer": "Die Richtlinie liegt in der Fassung 10/2026 vor. Sicherungen, die vor dem 1. Oktober 2026 fertig waren, haben nach der Richtlinie Bestandsschutz."
+      }
+    ]
+  },
+  {
+    "slug": "kliniken",
+    "name": "Kliniken und Krankenhäuser",
+    "titel": "Türen und Zutritt für Kliniken",
+    "lead": "Eine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik. Fluchtwege müssen überall frei bleiben, und notwendige Flure teilt die Musterbauordnung in Rauchabschnitte. Wir ordnen die Türen nach Bereichen und Gruppen.",
+    "karte": "Stationen, Rauchabschnitte, Betäubungsmittel und psychiatrische Bereiche. Was für elektrisch verriegelte Fluchttüren gilt.",
+    "meta": {
+      "title": "Türen und Zutritt für Kliniken und Krankenhäuser",
+      "description": "Klinik und Krankenhaus: Fluchttüren mit elektrischer Verriegelung, Rauchabschnitte, Betäubungsmittel auf Station und eine Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "zutritt",
+      "objekt": "klinik"
+    },
+    "tueren": [
+      {
+        "titel": "Stationen",
+        "text": "Personal öffnet die Station, Besucher zu festen Zeiten. Betäubungsmittel lagern im Wertschutzschrank."
+      },
+      {
+        "titel": "Elektrisch verriegelte Fluchttüren",
+        "text": "Nach der ASR A2.3 lassen sie sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei."
+      },
+      {
+        "titel": "Psychiatrische Bereiche",
+        "text": "Hier sind abweichende Lösungen für verschließbare Fluchttüren möglich, festgelegt in der Gefährdungsbeurteilung."
+      },
+      {
+        "titel": "Flure",
+        "text": "Nach der Musterbauordnung teilen Rauchschutztüren sie in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst und sind nicht abschließbar."
+      },
+      {
+        "titel": "Technik, Lager und Archiv",
+        "text": "Nur für die zuständigen Gruppen, im Berechtigungsplan getrennt geführt."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "technische-regel",
+        "text": "Türen im Verlauf von Fluchtwegen lassen sich leicht und ohne besondere Hilfsmittel öffnen, solange Personen auf die Fluchtwege angewiesen sind. Ohne besondere Hilfsmittel heißt: ohne Schlüssel, Transponderkarte oder Code.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 1 und Abschnitt 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Wird eine Tür im Fluchtweg aus betrieblichen Gründen mechanisch verschlossen, braucht sie eine Einrichtung, die beim Betätigen des Drückers entriegelt, zum Beispiel ein Panikschloss.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 2",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Eine elektrische Verriegelung an einer solchen Tür lässt sich über einen Notöffnungstaster sicher freigeben. Fällt der Strom aus, gibt sie von selbst frei.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Für bestimmte Bereiche, etwa in Kindertagesstätten oder psychiatrischen Kliniken, können abweichende Lösungen für verschließbare Türen im Fluchtweg nötig sein. Sie werden in einer Gefährdungsbeurteilung ermittelt und festgelegt.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 4",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "muster",
+        "text": "Notwendige Flure werden durch Türen, die nicht abschließbar, rauchdicht und selbstschließend sind, in Rauchabschnitte geteilt. Ein Rauchabschnitt soll nicht länger als 30 m sein.",
+        "fundstelle": "§ 36 Abs. 3 Satz 1 und 2 MBO",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42323097.pdf"
+      },
+      {
+        "art": "gesetz",
+        "text": "Wer Betäubungsmittel besitzt, bewahrt sie gesondert auf und sichert sie gegen unbefugte Entnahme.",
+        "fundstelle": "§ 15 BtMG, wiedergegeben in der Richtlinie 4114-K der Bundesopiumstelle",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "richtlinie",
+        "text": "Arztpraxen, Alten- und Pflegeheime und Teileinheiten von Krankenhäusern wie Stationen nutzen für Betäubungsmittel zertifizierte Wertschutzschränke mit Widerstandsgrad 0 oder höher nach EN 1143-1. Schränke unter 200 kg werden verankert. Sicherungen, die vor dem 1. Oktober 2026 fertig waren, haben Bestandsschutz.",
+        "fundstelle": "Richtlinie 4114-K (Fassung 10/2026), Ziffer 2",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      }
+    ],
+    "normen": [
+      "din-en-13637",
+      "din-en-179",
+      "din-en-1125",
+      "din-en-1155",
+      "din-en-14846",
+      "asr-a2-3"
+    ],
+    "loesungen": [
+      {
+        "titel": "Zutritt für Klinik und Pflege",
+        "text": "Stationen, Behandlungs- und Personalräume, Lager und Technik mit Karte oder Transponder.",
+        "href": "/elektronische-zutrittsloesungen/klinik-und-pflege"
+      },
+      {
+        "titel": "Panik- und Fluchttürtechnik",
+        "text": "Panikschlösser und Stangen, auf Tür, Beschlag und Zylinder abgestimmt.",
+        "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik"
+      },
+      {
+        "titel": "Sicherheitskonzept",
+        "text": "Mechanik, Zutritt, Kamera und Alarm gemeinsam geplant, mit Dokumentation.",
+        "href": "/sicherheitstechnik/kombinierte-konzepte"
+      },
+      {
+        "titel": "Schließanlage planen",
+        "text": "Mechanische Anlage für Bereiche ohne elektronischen Zutritt.",
+        "href": "/schliessanlagen"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Zutrittskonfigurator ist die Objektart schon gewählt. Sie beschreiben Umfang, Medien, Verwaltung und Berechtigungen."
+      },
+      {
+        "titel": "Prüfung und Beratung",
+        "text": "Wir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit nachvollziehbaren Positionen und allen Kosten."
+      }
+    ],
+    "unterlagen": [
+      "Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen",
+      "Brandschutzkonzept, soweit für die Türen relevant",
+      "Liste der Gruppen und ihrer Bereiche",
+      "Vorhandene Schließpläne und Türlisten"
+    ],
+    "pruefliste": [
+      "Türen im Fluchtweg lassen sich ohne Schlüssel, Karte oder Code öffnen",
+      "Mechanisch verschlossene Fluchttüren entriegeln über den Drücker, etwa mit Panikschloss",
+      "Elektrische Verriegelungen an Fluchttüren lassen sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei",
+      "Abweichungen in psychiatrischen Bereichen in der Gefährdungsbeurteilung festgelegt",
+      "Rauchschutztüren schließen von selbst und sind nicht abschließbar",
+      "Betäubungsmittel auf Station im zertifizierten Wertschutzschrank, Schlüssel nach Verteilerplan",
+      "Gruppen und Bereiche im Berechtigungsplan festgelegt",
+      "Verlorene Karten lassen sich sperren"
+    ],
+    "fragen": [
+      {
+        "question": "Was muss eine elektrisch verriegelte Fluchttür können?",
+        "answer": "Nach der ASR A2.3 lässt sie sich über einen Notöffnungstaster sicher freigeben und gibt bei Stromausfall von selbst frei. Für solche Anlagen gibt es die Norm DIN EN 13637."
+      },
+      {
+        "question": "Dürfen Türen in der Psychiatrie verschlossen sein?",
+        "answer": "Die ASR A2.3 lässt für psychiatrische Kliniken abweichende Lösungen zu, wenn eine Gefährdungsbeurteilung sie festlegt. Für betreute Personen gilt außerdem § 1831 BGB."
+      },
+      {
+        "question": "Gibt es für Stationen Erleichterungen beim Betäubungsmittelschrank?",
+        "answer": "Ja, für den Tagesbedarf einer Station, der ständig griffbereit sein muss: Er wird durch Einschließen so gesichert, dass eine schnelle Entwendung wesentlich erschwert ist. So steht es in der Richtlinie 4114-K."
+      }
+    ]
+  },
+  {
+    "slug": "einzelhandel",
+    "name": "Einzelhandel",
+    "titel": "Schließtechnik für Läden und Einzelhandel",
+    "lead": "Verkaufsraum, Lager, Kasse und Personalräume: Im Laden wechseln Schichten, und Kunden brauchen freie Fluchtwege. Wir planen, wer welche Tür öffnet, und halten die Notausgänge nutzbar.",
+    "karte": "Verkaufsraum, Lager und Personal. Notausgänge, die sich von innen öffnen lassen, und freie Fluchtwege.",
+    "meta": {
+      "title": "Schließanlage für Läden und Einzelhandel",
+      "description": "Laden und Einzelhandel: Schließanlage für Verkauf, Lager und Personal, Regeln für Notausgänge und Fluchtwege, mit Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "schliessanlage",
+      "objekt": "handel"
+    },
+    "tueren": [
+      {
+        "titel": "Ladeneingang",
+        "text": "Oft eine Glastür mit Zylinder und Zusatzschloss. Ein Schutzbeschlag deckt den Zylinder gegen Ziehen und Abbrechen ab."
+      },
+      {
+        "titel": "Notausgang",
+        "text": "Lässt sich von innen ohne Schlüssel öffnen und geht nach außen auf, auch wenn der Laden geschlossen ist und Personal noch da ist."
+      },
+      {
+        "titel": "Lager und Anlieferung",
+        "text": "Öffnen Lager und Marktleitung, Lieferanten nur zu vereinbarten Zeiten."
+      },
+      {
+        "titel": "Kasse und Büro",
+        "text": "Kleiner Kreis, im Schließplan als eigene Gruppe."
+      },
+      {
+        "titel": "Personalräume",
+        "text": "Für alle Beschäftigten, aber nicht für Kunden."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "verordnung",
+        "text": "Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei, damit sie jederzeit benutzbar sind.",
+        "fundstelle": "§ 4 Abs. 4 Satz 1 ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/__4.html"
+      },
+      {
+        "art": "verordnung",
+        "text": "Fluchtwege und Notausgänge führen auf möglichst kurzem Weg ins Freie oder, wenn das nicht möglich ist, in einen gesicherten Bereich. Sie sind in angemessener Form dauerhaft gekennzeichnet.",
+        "fundstelle": "Anhang Nr. 2.3 Abs. 1 Buchst. b und c ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/BJNR217910004.html"
+      },
+      {
+        "art": "verordnung",
+        "text": "Türen im Verlauf von Fluchtwegen und Türen von Notausgängen lassen sich von innen ohne besondere Hilfsmittel jederzeit leicht öffnen, solange Beschäftigte im Haus sind.",
+        "fundstelle": "Anhang Nr. 2.3 Abs. 2 Buchst. a ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/BJNR217910004.html"
+      },
+      {
+        "art": "verordnung",
+        "text": "Türen von Notausgängen lassen sich nach außen öffnen. In reinen Notausgängen sind Karussell- und Schiebetüren nicht zulässig.",
+        "fundstelle": "Anhang Nr. 2.3 Abs. 2 ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/BJNR217910004.html"
+      },
+      {
+        "art": "muster",
+        "text": "Rettungswege werden baulich so gesichert, dass sich Menschen im Gefahrfall selbst in Sicherheit bringen können. Für Menschen, die das nicht oder nur eingeschränkt können, regelt der Betrieb die Räumung organisatorisch.",
+        "fundstelle": "Muster-Verkaufsstättenverordnung, Begründung zu § 27 Abs. 1",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://is-argebau.de/Dokumente/42317622.pdf"
+      },
+      {
+        "art": "muster",
+        "text": "In den freizuhaltenden Bereichen von Ladenstraßen sind Einbauten wie Sitzgruppen oder Werbestände nicht zulässig, auch wenn sie nicht brennen können. Ausgenommen sind bestimmte technische Einrichtungen.",
+        "fundstelle": "Muster-Verkaufsstättenverordnung, Begründung zu § 6 Abs. 2 und 3",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://is-argebau.de/Dokumente/42317622.pdf"
+      }
+    ],
+    "normen": [
+      "din-en-1125",
+      "din-en-179",
+      "din-en-1627",
+      "din-18257",
+      "din-en-1303",
+      "asr-a2-3"
+    ],
+    "loesungen": [
+      {
+        "titel": "Schließanlage planen",
+        "text": "Hauptschlüsselanlage für Verkauf, Lager, Kasse und Personal, mit Schließplan.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Panik- und Fluchttürtechnik",
+        "text": "Panikschlösser und Stangen für Notausgänge.",
+        "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik"
+      },
+      {
+        "titel": "Schutzbeschläge",
+        "text": "Decken den Zylinder an der Eingangstür gegen Ziehen und Abbrechen ab.",
+        "href": "/tuer-und-schliesstechnik/schutzbeschlaege"
+      },
+      {
+        "titel": "Videoüberwachung",
+        "text": "Wir planen und montieren die Kameras; bei den Blickfeldern beachten wir die rechtlichen Vorgaben.",
+        "href": "/sicherheitstechnik/videoueberwachung"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+      },
+      {
+        "titel": "Schließplan prüfen",
+        "text": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit allen Kosten."
+      },
+      {
+        "titel": "Fertigung",
+        "text": "Die Werkstatt prüft den Plan und fertigt die Anlage."
+      }
+    ],
+    "unterlagen": [
+      "Grundriss mit Verkauf, Lager, Kasse, Personalräumen und Notausgängen",
+      "Zahl der Beschäftigten und Schichtleitungen, die schließen",
+      "Fotos der Eingangstür, des Notausgangs und der eingebauten Zylinder",
+      "Vorgaben des Vermieters oder des Einkaufszentrums, falls es welche gibt"
+    ],
+    "pruefliste": [
+      "Fluchtwege und Notausgänge frei, keine Ware und keine Paletten davor",
+      "Fluchtwege führen auf möglichst kurzem Weg ins Freie oder, wenn das nicht möglich ist, in einen gesicherten Bereich und sind in angemessener Form dauerhaft gekennzeichnet",
+      "Notausgänge lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist",
+      "Notausgangstüren öffnen nach außen",
+      "Räumung für Menschen, die sich nicht selbst retten können, organisatorisch geregelt",
+      "Gruppen für Verkauf, Lager, Kasse und Leitung im Schließplan",
+      "Eingangstür mit Schutzbeschlag und passendem Zylinder",
+      "Schlüsselrückgabe bei Personalwechsel geregelt"
+    ],
+    "fragen": [
+      {
+        "question": "Darf der Notausgang abgeschlossen werden, wenn der Laden zu ist?",
+        "answer": "Solange Beschäftigte im Haus sind, muss er sich nach der Arbeitsstättenverordnung von innen ohne besondere Hilfsmittel öffnen lassen. Ein Panikschloss verbindet beides: außen verschlossen, innen jederzeit zu öffnen."
+      },
+      {
+        "question": "Gilt die Verkaufsstättenverordnung für jeden Laden?",
+        "answer": "Nicht automatisch. Sie ist ein Muster, das die Länder mit eigenem Anwendungsbereich in ihr Recht übernehmen. Ob Ihr Laden darunter fällt, sagt die Bauaufsicht."
+      },
+      {
+        "question": "Was tun, wenn eine Schichtleitung den Schlüssel nicht zurückgibt?",
+        "answer": "Im Schließplan sehen Sie, welche Türen der Schlüssel öffnet. Danach entscheiden Sie, ob ein Zylinder getauscht wird."
+      }
+    ]
+  },
+  {
+    "slug": "praxen-und-apotheken",
+    "name": "Arztpraxen und Apotheken",
+    "titel": "Schließtechnik für Arztpraxen und Apotheken",
+    "lead": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander. Apotheken schützen ihre Betriebsräume gegen unbefugten Zutritt. Wir planen, wer welche Tür öffnet.",
+    "karte": "Behandlungsräume, Patientenakten und Betäubungsmittel. Was die Apothekenbetriebsordnung zu Türen sagt.",
+    "meta": {
+      "title": "Schließanlage für Arztpraxen und Apotheken",
+      "description": "Praxis und Apotheke: Betäubungsmittel nach BfArM-Richtlinie, Schutz gegen unbefugten Zutritt nach ApBetrO, Rettungswege und Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "schliessanlage",
+      "objekt": "praxis"
+    },
+    "tueren": [
+      {
+        "titel": "Praxiseingang",
+        "text": "Öffnen alle Beschäftigten. In einem Haus mit mehreren Parteien lässt er sich in die Anlage des Hauses einbinden."
+      },
+      {
+        "titel": "Behandlungs- und Untersuchungsräume",
+        "text": "Tagsüber offen, nach Feierabend verschlossen."
+      },
+      {
+        "titel": "Akten und Server",
+        "text": "Nur für einen kleinen Kreis. Abschließbare Räume sind eine der Maßnahmen, mit denen Sie Daten schützen."
+      },
+      {
+        "titel": "Betäubungsmittel",
+        "text": "Im zertifizierten Wertschutzschrank: in Praxen Widerstandsgrad 0 oder höher, in Apotheken I oder höher."
+      },
+      {
+        "titel": "Apotheke",
+        "text": "Betriebsräume durch Wände oder Türen von der Straße und von Ladenstraßen getrennt und gegen unbefugten Zutritt geschützt."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "gesetz",
+        "text": "Wer Betäubungsmittel besitzt, bewahrt sie gesondert auf und sichert sie gegen unbefugte Entnahme.",
+        "fundstelle": "§ 15 BtMG, wiedergegeben in der Richtlinie 4114-K der Bundesopiumstelle",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "richtlinie",
+        "text": "Arztpraxen, Alten- und Pflegeheime und Teileinheiten von Krankenhäusern wie Stationen nutzen für Betäubungsmittel zertifizierte Wertschutzschränke mit Widerstandsgrad 0 oder höher nach EN 1143-1. Schränke unter 200 kg werden verankert. Sicherungen, die vor dem 1. Oktober 2026 fertig waren, haben Bestandsschutz.",
+        "fundstelle": "Richtlinie 4114-K (Fassung 10/2026), Ziffer 2",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "richtlinie",
+        "text": "Öffentliche Apotheken und Krankenhausapotheken nutzen zertifizierte Wertschutzschränke mit Widerstandsgrad I oder höher nach EN 1143-1.",
+        "fundstelle": "Richtlinie 4114-K (Fassung 10/2026), Ziffer 1.1",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "richtlinie",
+        "text": "Wer die Schlüssel zu den Betäubungsmittelschränken verwahrt, regelt ein schriftlicher Verteilerplan. Die Berechtigten nehmen die Schlüssel grundsätzlich in persönlichen Gewahrsam. Für Zahlenschlösser gilt das sinngemäß, der Code sollte nicht notiert werden.",
+        "fundstelle": "Richtlinie 4114-K (Fassung 10/2026), Ziffer 2",
+        "herausgeber": "Bundesinstitut für Arzneimittel und Medizinprodukte",
+        "href": "https://www.bfarm.de/SharedDocs/Downloads/DE/Bundesopiumstelle/Betaeubungsmittel/SicherungsRL/sicherung4114-k.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "verordnung",
+        "text": "Die Betriebsräume einer Apotheke sind durch Wände oder Türen von öffentlichen Verkehrsflächen und Ladenstraßen getrennt und durch geeignete Maßnahmen gegen unbefugten Zutritt geschützt.",
+        "fundstelle": "§ 4 Abs. 1 Satz 2 Nr. 1 Buchst. b und Nr. 2 ApBetrO",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/apobetro_1987/__4.html"
+      },
+      {
+        "art": "muster",
+        "text": "Wohnungen, Praxen und andere Nutzungseinheiten mit Aufenthaltsräumen haben in jedem Geschoss mindestens zwei voneinander unabhängige Rettungswege ins Freie.",
+        "fundstelle": "§ 33 Abs. 1 MBO",
+        "herausgeber": "Bauministerkonferenz",
+        "href": "https://www.bauministerkonferenz.de/Dokumente/42323097.pdf"
+      },
+      {
+        "art": "verordnung",
+        "text": "Wer personenbezogene Daten verarbeitet, trifft geeignete technische und organisatorische Maßnahmen für ein Schutzniveau, das dem Risiko angemessen ist. Dazu gehört, die Vertraulichkeit der Systeme und Dienste auf Dauer sicherzustellen.",
+        "fundstelle": "Art. 32 Abs. 1 Buchst. b DSGVO",
+        "herausgeber": "Europäische Union (EUR-Lex)",
+        "href": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    ],
+    "normen": [
+      "din-en-1303",
+      "din-18252",
+      "din-en-1627",
+      "din-18257",
+      "din-en-179"
+    ],
+    "loesungen": [
+      {
+        "titel": "Schließanlage planen",
+        "text": "Ein Schlüssel je Person, Akten und Technik getrennt, mit Schließplan.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Elektronischer Zutritt für Praxen",
+        "text": "Gruppen für Empfang, Behandlung und Verwaltung; verlorene Medien lassen sich sperren.",
+        "href": "/elektronische-zutrittsloesungen"
+      },
+      {
+        "titel": "Mechanischer Schutz",
+        "text": "Zusatzschlösser, Schutzbeschläge und Sicherheitszylinder für Eingang und Nebentüren.",
+        "href": "/sicherheitstechnik/mechanischer-schutz"
+      },
+      {
+        "titel": "Technische Beratung",
+        "text": "Wir sehen uns die vorhandenen Türen an und sagen, was sinnvoll ist.",
+        "href": "/tuer-und-schliesstechnik/technische-beratung"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos."
+      },
+      {
+        "titel": "Schließplan prüfen",
+        "text": "Sie sehen, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit allen Kosten."
+      },
+      {
+        "titel": "Fertigung",
+        "text": "Die Werkstatt prüft den Plan und fertigt die Anlage."
+      }
+    ],
+    "unterlagen": [
+      "Grundriss mit Empfang, Behandlungsräumen, Akten, Technik und Lager",
+      "Liste der Beschäftigten und Bereiche, die sie brauchen",
+      "Schriftlicher Verteilerplan für die Schlüssel der Betäubungsmittelschränke",
+      "Fotos der Eingangstür und der eingebauten Zylinder"
+    ],
+    "pruefliste": [
+      "Betäubungsmittel gesondert aufbewahrt und gegen unbefugte Entnahme gesichert",
+      "Wertschutzschrank zertifiziert: Praxis Widerstandsgrad 0 oder höher, Apotheke I oder höher",
+      "Schrank unter 200 kg verankert",
+      "Schriftlicher Verteilerplan für die Schlüssel, Code von Zahlenschlössern nicht notiert",
+      "Akten- und Serverraum nur für den zuständigen Kreis",
+      "Apotheke: Betriebsräume getrennt und gegen unbefugten Zutritt geschützt",
+      "Zwei unabhängige Rettungswege je Geschoss geklärt",
+      "Schlüsselrückgabe bei Personalwechsel geregelt"
+    ],
+    "fragen": [
+      {
+        "question": "Welchen Tresor braucht eine Arztpraxis für Betäubungsmittel?",
+        "answer": "Nach der Richtlinie 4114-K einen zertifizierten Wertschutzschrank mit Widerstandsgrad 0 oder höher nach EN 1143-1. Wiegt er unter 200 kg, wird er verankert."
+      },
+      {
+        "question": "Gilt für Apotheken dasselbe?",
+        "answer": "Nein, für öffentliche Apotheken und Krankenhausapotheken nennt die Richtlinie Widerstandsgrad I oder höher."
+      },
+      {
+        "question": "Muss die Praxis Zutritte protokollieren?",
+        "answer": "Eine Pflicht dazu haben wir in den Quellen nicht gefunden. Wer Zutrittsdaten speichert, verarbeitet personenbezogene Daten und schützt sie nach Art. 32 DSGVO."
+      }
+    ]
+  },
+  {
+    "slug": "bueros-und-verwaltungen",
+    "name": "Büros und Verwaltungen",
+    "titel": "Schließtechnik für Büros und Verwaltungen",
+    "lead": "Büros, Besprechung, Archiv und Serverraum: Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei.",
+    "karte": "Archiv, Serverraum und Fluchtwege. Was die Arbeitsstättenverordnung zu Türen sagt und wo der Datenschutz hineinspielt.",
+    "meta": {
+      "title": "Schließanlage und Zutritt für Büros und Verwaltungen",
+      "description": "Büro und Verwaltung: Gruppen für Archiv und Serverraum, Fluchttüren nach ArbStättV und ASR A2.3, Datenschutz und Prüfliste als PDF."
+    },
+    "anfrage": {
+      "weg": "zutritt",
+      "objekt": "buero"
+    },
+    "tueren": [
+      {
+        "titel": "Eingang",
+        "text": "Öffnen alle Beschäftigten, Besucher nur mit Begleitung oder zu festen Zeiten."
+      },
+      {
+        "titel": "Archiv und Personalakten",
+        "text": "Nur für Personalabteilung oder Leitung."
+      },
+      {
+        "titel": "Serverraum und Technik",
+        "text": "Kleiner Kreis aus IT und Haustechnik."
+      },
+      {
+        "titel": "Fluchttüren",
+        "text": "Lassen sich von innen ohne Schlüssel, Karte oder Code öffnen, solange Beschäftigte da sind."
+      },
+      {
+        "titel": "Flure",
+        "text": "Nach der Musterbauordnung teilen nicht abschließbare, rauchdichte und selbstschließende Türen notwendige Flure in Rauchabschnitte; maßgeblich ist das Landesrecht."
+      }
+    ],
+    "pflichten": [
+      {
+        "art": "verordnung",
+        "text": "Der Arbeitgeber hält Verkehrswege, Fluchtwege und Notausgänge ständig frei, damit sie jederzeit benutzbar sind.",
+        "fundstelle": "§ 4 Abs. 4 Satz 1 ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/__4.html"
+      },
+      {
+        "art": "verordnung",
+        "text": "Türen im Verlauf von Fluchtwegen und Türen von Notausgängen lassen sich von innen ohne besondere Hilfsmittel jederzeit leicht öffnen, solange Beschäftigte im Haus sind.",
+        "fundstelle": "Anhang Nr. 2.3 Abs. 2 Buchst. a ArbStättV",
+        "herausgeber": "Bundesministerium der Justiz",
+        "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/BJNR217910004.html"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Türen im Verlauf von Fluchtwegen lassen sich leicht und ohne besondere Hilfsmittel öffnen, solange Personen auf die Fluchtwege angewiesen sind. Ohne besondere Hilfsmittel heißt: ohne Schlüssel, Transponderkarte oder Code.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 1 und Abschnitt 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Wird eine Tür im Fluchtweg aus betrieblichen Gründen mechanisch verschlossen, braucht sie eine Einrichtung, die beim Betätigen des Drückers entriegelt, zum Beispiel ein Panikschloss.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 2",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "technische-regel",
+        "text": "Eine elektrische Verriegelung an einer solchen Tür lässt sich über einen Notöffnungstaster sicher freigeben. Fällt der Strom aus, gibt sie von selbst frei.",
+        "fundstelle": "ASR A2.3, Abschnitt 7 Abs. 3",
+        "herausgeber": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (BAuA)",
+        "href": "https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A2-3.pdf?__blob=publicationFile"
+      },
+      {
+        "art": "verordnung",
+        "text": "Wer personenbezogene Daten verarbeitet, trifft geeignete technische und organisatorische Maßnahmen für ein Schutzniveau, das dem Risiko angemessen ist. Dazu gehört, die Vertraulichkeit der Systeme und Dienste auf Dauer sicherzustellen.",
+        "fundstelle": "Art. 32 Abs. 1 Buchst. b DSGVO",
+        "herausgeber": "Europäische Union (EUR-Lex)",
+        "href": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    ],
+    "normen": [
+      "din-en-179",
+      "din-en-13637",
+      "din-en-15684",
+      "din-en-1303",
+      "asr-a1-7",
+      "asr-a2-3"
+    ],
+    "loesungen": [
+      {
+        "titel": "Zutritt für Behörden und Verwaltung",
+        "text": "Karten oder Transponder mit Gruppen und Zeiten; verlorene Medien lassen sich sperren.",
+        "href": "/elektronische-zutrittsloesungen/behoerden-und-verwaltung"
+      },
+      {
+        "titel": "Schließanlage planen",
+        "text": "Hauptschlüsselanlage mit Gruppen für Abteilungen, Archiv und Technik.",
+        "href": "/schliessanlagen"
+      },
+      {
+        "titel": "Panik- und Fluchttürtechnik",
+        "text": "Für Türen im Fluchtweg, die von außen verschlossen bleiben sollen.",
+        "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik"
+      },
+      {
+        "titel": "Sicherheitskonzept",
+        "text": "Mechanik, Zutritt, Kamera und Alarm gemeinsam geplant.",
+        "href": "/sicherheitstechnik/kombinierte-konzepte"
+      }
+    ],
+    "ablauf": [
+      {
+        "titel": "Bedarf erfassen",
+        "text": "Im Zutrittskonfigurator ist die Objektart schon gewählt. Sie beschreiben Umfang, Medien, Verwaltung und Berechtigungen."
+      },
+      {
+        "titel": "Prüfung und Beratung",
+        "text": "Wir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und klären mit Ihnen das passende System."
+      },
+      {
+        "titel": "Angebot",
+        "text": "Sie erhalten ein Angebot mit nachvollziehbaren Positionen und allen Kosten."
+      }
+    ],
+    "unterlagen": [
+      "Grundriss mit Büros, Archiv, Serverraum und Fluchtwegen",
+      "Liste der Abteilungen und ihrer Räume",
+      "Vorhandene Schließpläne oder Türlisten",
+      "Vorgaben des Vermieters, falls es welche gibt"
+    ],
+    "pruefliste": [
+      "Fluchtwege und Notausgänge ständig frei",
+      "Fluchttüren lassen sich ohne Schlüssel, Karte oder Code öffnen",
+      "Mechanisch verschlossene Fluchttüren entriegeln über den Drücker, etwa mit Panikschloss",
+      "Elektrische Verriegelungen an Fluchttüren lassen sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei",
+      "Archiv und Personalakten nur für den zuständigen Kreis",
+      "Serverraum nur für IT und Haustechnik",
+      "Bei elektronischem Zutritt: Zugriff auf Zutrittsdaten und Speicherdauer geregelt",
+      "Schlüssel und Karten bei Austritt zurückgegeben oder gesperrt"
+    ],
+    "fragen": [
+      {
+        "question": "Darf die Bürotür nach Feierabend abgeschlossen werden?",
+        "answer": "Ja, wenn niemand mehr da ist. Solange Beschäftigte im Haus sind, müssen sich Türen im Fluchtweg von innen ohne besondere Hilfsmittel öffnen lassen."
+      },
+      {
+        "question": "Verlangt der Datenschutz eine Zutrittskontrolle?",
+        "answer": "Art. 32 DSGVO verlangt geeignete technische und organisatorische Maßnahmen, nennt eine Zutrittskontrolle aber nicht ausdrücklich. Abschließbare Räume für Akten und Server sind eine naheliegende Maßnahme."
+      },
+      {
+        "question": "Karte oder Schlüssel?",
+        "answer": "Karten und Transponder lassen sich sperren und zeitlich begrenzen, ein Schlüssel braucht keinen Strom. Welche Tür was bekommt, klären wir in der Planung."
+      }
+    ]
+  }
+]

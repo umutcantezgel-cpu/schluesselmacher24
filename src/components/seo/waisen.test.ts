@@ -30,8 +30,21 @@ import { zielPfad } from './verweise';
 const WURZEL = path.resolve(__dirname, '../../..');
 const SEITEN = path.join(WURZEL, 'src/app/(site)');
 
-/** Dateien, deren Pfade Verweise auf der Seite sind. sitemap.ts, robots.ts und Tests zählen nicht. */
-const QUELL_ORDNER = ['src/app/(site)', 'src/components', 'src/lib/navigation.ts', 'src/lib/fahrzeuge/anfrage-klassen.ts', 'src/lib/partner', 'src/lib/wege'];
+/**
+ * Dateien, deren Pfade Verweise auf der Seite sind. sitemap.ts, robots.ts und Tests zählen nicht.
+ * src/lib/data/shop.ts baut die Ziele der Kacheln „Unterkategorien“ und der Rückwege der Artikelseiten (M5);
+ * src/lib/start die Ziele des Kategorierasters der Startseite.
+ */
+const QUELL_ORDNER = [
+  'src/app/(site)',
+  'src/components',
+  'src/lib/navigation.ts',
+  'src/lib/fahrzeuge/anfrage-klassen.ts',
+  'src/lib/partner',
+  'src/lib/wege',
+  'src/lib/data/shop.ts',
+  'src/lib/start',
+];
 
 function dateien(eintrag: string): string[] {
   const voll = path.join(WURZEL, eintrag);

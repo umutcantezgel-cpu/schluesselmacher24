@@ -5,6 +5,7 @@ import { getBildstellen, getCollection, getPageContent, getSettings } from '@/li
 import { fotosFuer } from '@/components/ui/bildstelle';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { PROCESS_LABELS } from '@/lib/navigation';
+import { objektartAusAdresse } from '@/lib/projektanfrage/schliessanlage';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
@@ -26,12 +27,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function SchliessanlagenKonfiguratorPage() {
-  const [page, catalog, alleFotos] = await Promise.all([
+export default async function SchliessanlagenKonfiguratorPage(props: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const [page, catalog, alleFotos, suche] = await Promise.all([
     getPageContent(ROUTE),
     getCollection('cylinderCatalog'),
     getBildstellen(),
+    props.searchParams,
   ]);
+  // Objektart aus dem Link der Branchenseiten (M4); nur bekannte Kennungen.
+  const objektart = objektartAusAdresse(suche.objekt);
   // Nur die Fotos der vier Infokästen mit Zeichnung (FA-INHALT-04), nicht alle Bildstellen.
   const fotos = fotosFuer(alleFotos, [
     'schliessanlagen-schliessstellen',
@@ -81,6 +87,7 @@ export default async function SchliessanlagenKonfiguratorPage() {
           doorTypes={doorTypes}
           measuringInfo={catalog.measuringInfo}
           bildstellen={fotos}
+          vorbelegung={objektart ? { objektart } : undefined}
         />
       </Section>
 

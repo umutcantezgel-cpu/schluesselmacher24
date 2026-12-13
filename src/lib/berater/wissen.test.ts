@@ -3,6 +3,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { branchen } from '@/lib/branchen';
+
 import settingsJson from '../../../content/settings.json';
 import { getAbusMagtec, getCollection, getGuides, getRubriken, getServicePages, getTutorials, getVehicleMakes } from '@/lib/data';
 import { kundenserviceFragen } from '@/lib/kundenservice/fragen';
@@ -99,6 +101,10 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
     for (const frage of fragen) expect(ids.has(`daten/frage-${frage.id}`), frage.id).toBe(true);
     for (const seite of KUNDENSERVICE_SEITEN) expect(ids.has(`daten/kundenservice-${seite.slug}`), seite.slug).toBe(true);
     for (const bereich of PORTAL_BEREICHE) expect(ids.has(`daten/portal-${bereich.id}`), bereich.id).toBe(true);
+    for (const b of branchen()) {
+      expect(ids.has(`daten/branche-${b.slug}`), b.slug).toBe(true);
+      b.fragen.forEach((_, i) => expect(ids.has(`daten/branche-${b.slug}-frage-${i + 1}`), b.slug).toBe(true));
+    }
     expect(lexikon().length).toBe(57);
     expect(normen().length).toBe(18);
   });
@@ -237,6 +243,8 @@ describe('Fragen aus allen Bereichen finden ihre Seite (A-141)', () => {
     ['Welche Unterlagen brauche ich für einen Autoschlüssel?', /autoschluessel|berechtigungsnachweis|haeufige-fragen#frage-/],
     ['Gibt es Autoschlüssel für den VW Golf?', /\/autoschluessel\/marken\/vw|\/autoschluessel/],
     ['Wer darf Nachschlüssel für eine Schließanlage bestellen?', /\/schliessanlagen|sicherungskarte|berechtigungsnachweis/],
+    ['Welche Vorschriften gelten für Türen im Pflegeheim?', /\/branchen\/pflegeheime/],
+    ['Wie müssen Betäubungsmittel in der Arztpraxis gesichert sein?', /\/branchen\/(praxen-und-apotheken|pflegeheime|kliniken)/],
     ['Was kosten Versand und Porto?', /\/kundenservice\/bestellung-und-lieferung|\/kundenservice\/haeufige-fragen#frage-/],
   ])('%s', (frage, ziel) => {
     const links = dreiLinks(frage);

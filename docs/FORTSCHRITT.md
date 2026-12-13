@@ -1,6 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 41 ist live (Herstellerangaben A-149, Faktenprüfung A-150); M2 wartet auf MA-89/MA-90, M3
-(Schlüssel nach Code) läuft. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 43 ist live (M4 Branchen, A-154); M5 (Sortiment, A-155) umgesetzt, Livegang 44 folgt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,8 +13,7 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. M3 (Schlüssel nach Code): T01 Herstellerkacheln, T02 Galerie neben der Liste, T03 Sortieren, T04 Herstellerseite,
-   T05 Prüfkette und Livegang. Sichtbar wird M3 erst mit echten Linien (A-046, MA-34).
+1. M5 (Sortiment): Livegang 44 und Tor; danach M6 (Portaltiefe).
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
@@ -32,10 +30,20 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   - zusammenführen: #884, #885;
   - liegen lassen: #958.
   Standardannahme: nichts schließen, bis du es sagst.
+- **Runde 8 (Bilder):** 16 Symbolbilder für die neuen Artikelarten (K29a bis K44a). Startblatt
+  `_werkstatt/redesign-paket-2026-12/gemini-json/runde8/START-CHROME.md` ganz in Claude in Chrome einfügen
+  (die Prompt-Adressen zeigen auf `main`). Standardannahme: Bis dahin zeigen sie den Platzhalter.
 - **Runde 7:** 23 Elemente kamen nicht an (GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080,
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-155 (M5): Rubrikenbaum der Schließtechnik (19 Kategorien), 26 Artikelarten auf Anfrage (vier
+  BKS-Panikschlossserien indexierbar, 22 allgemeine noindex), eBay-Importbeweis mit Testdatei, Bildaufträge Runde 8
+  (16 Motive; zehn Artikelarten mit vorhandenem Symbolbild). Entscheidung: „mit Preisen“ nur bei Preisen (R9).
+- 2026-12-13 · Livegang 43 (959b5472: A-154 M4) live und geprüft; lauf.sh 0, Stichprobe 7 von 7.
+- 2026-12-13 · A-154 (M4): /branchen und neun Branchenseiten mit Pflichten (Art, Fundstelle, Herausgeber),
+  Prüfliste als PDF, vorbelegte Anfrage, Wissen im KI-Berater. Entscheidung: keine Sammlung, feste Daten mit
+  zod-Schema; Faktenprüfung 12 von 13 Befunden bestätigt und nachgebessert.
 - 2026-12-13 · A-150 (M2-T07, Teil 1): Faktenprüfung per Workflow, 165 Aussagen, 6 Korrekturen in den Ratgebern.
   Slop-Scan vor und nach M2 gleich. Rechtstexte unverändert.
 - 2026-12-13 · A-149 (M2-T02, Teil 2): acht Festartikel von BKS und BURG-WÄCHTER mit technischen Angaben von der
@@ -43,6 +51,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Fakten, die nicht am Rohtext prüfbar waren, gelten nur bei zwei gleichen, unabhängigen Auslesen (Workflow, Haiku).
 - 2026-12-13 · Livegang 40 (0d6be9c9: A-146 bis A-148) live und geprüft.
 - 2026-12-13 · Livegang 41 (594adf82: A-149, A-150) live und geprüft; lauf.sh 0, Stichprobe 5 von 5.
+- 2026-12-13 · Livegang 42 (1804384f: A-152 M3) live und geprüft; lauf.sh 0, Stichprobe wie erwartet (ohne Linien
+  Leerzustand „Code anfragen“, keine Herstellerseiten).
 - 2026-12-13 · A-152 M3: Herstellerkacheln, Galerie neben der Liste, Sortieren, Herstellerseite mit Fundstelle, Nachweis und Bestellweg. Entscheidung: sichtbar erst mit echten Linien (A-046, MA-34); „Neueste zuerst“ nur mit Anlagedatum aus dem Backend.
 - 2026-12-13 · A-148 (M2-T02, Teil 1): Festartikel zeigen die Fachbegriffe, die ihr Text selbst nennt. Normen
   bewusst nicht (R4). Herstellerangaben folgen.

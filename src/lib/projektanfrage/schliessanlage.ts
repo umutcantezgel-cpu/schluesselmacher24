@@ -65,6 +65,26 @@ export const OBJEKTARTEN = [
 
 export type Objektart = (typeof OBJEKTARTEN)[number]['value'];
 
+export const SCHLIESSANLAGE_ANFRAGE = '/schliessanlagen/konfigurator';
+
+/**
+ * Objektart aus der Adresse (`?objekt=praxis`), wie beim Zutrittskonfigurator: Die Branchenseiten (M4) belegen damit
+ * die Frage nach dem Objekt vor. Nur bekannte Kennungen gelten, „Anderes Objekt“ nicht, weil es eine Beschreibung
+ * verlangt. Der Kunde kann die Wahl jederzeit ändern.
+ */
+export function objektartAusAdresse(wert: unknown): Objektart | '' {
+  const roh = Array.isArray(wert) ? wert[0] : wert;
+  if (typeof roh !== 'string') return '';
+  const id = roh.trim().toLowerCase();
+  return OBJEKTARTEN.find((o) => o.value === id && o.value !== 'anderes')?.value ?? '';
+}
+
+/** Link in den Projektkonfigurator, auf Wunsch mit vorbelegter Objektart. */
+export function schliessanlageAnfrageHref(objektart?: string): string {
+  const id = objektartAusAdresse(objektart);
+  return id ? `${SCHLIESSANLAGE_ANFRAGE}?objekt=${id}` : SCHLIESSANLAGE_ANFRAGE;
+}
+
 export interface ProjectData {
   /* 1 Kundentyp */
   customerType: '' | 'privat' | 'unternehmen' | 'hausverwaltung' | 'oeffentlich' | 'mehrere-liegenschaften' | 'organisation';

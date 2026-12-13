@@ -515,6 +515,8 @@ export const FOOTER_CONTENT: NavLink[] = [
   // Informationsportal und Kundenservice (M1-T04): die beiden Übersichten der Mission „Portal und Sortiment“.
   { href: '/informationsportal', label: 'Informationsportal' },
   { href: '/kundenservice', label: 'Kundenservice' },
+  // Branchen (M4): Übersicht mit Pflichten, Lösungen und Prüfliste je Branche.
+  { href: '/branchen', label: 'Branchen' },
   { href: '/ratgeber', label: 'Ratgeber' },
   // Rubrik „Tutorials“ (FA-21, FA-INHALT-01): von jeder Seite aus erreichbar; erst mit diesem Eintrag nimmt
   // die Sitemap die Rubrik auf (`tutorialsVerlinkt`). Im Menü „Mehr“ führt „Ratgeber und Anleitungen“ auf die

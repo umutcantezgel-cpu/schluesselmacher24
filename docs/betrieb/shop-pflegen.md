@@ -155,6 +155,19 @@ Nur wenn der Inhaber die Angebote mit Preisen freigegeben hat: `node scripts/sor
 
 Nur eigene Angaben und Fotos verwenden. Keine Texte oder Bilder aus Angeboten anderer übernehmen.
 
+### Vom eBay-Export zur Tabelle (MA-34)
+
+Der Export der aktiven Angebote aus dem eigenen eBay-Verkäuferkonto (CSV) hat andere Spalten als die Vorlage und enthält nicht alles, was ein Codeprodukt braucht. Darum führt der Weg über die Vorlage:
+
+1. Im eBay-Verkäuferkonto den Bericht der aktiven Angebote als CSV herunterladen und in einem Tabellenprogramm öffnen. Einkaufspreise und Kundendaten kommen nicht in die Tabelle.
+2. Für jedes Angebot, das als Schlüssel nach Code in den Shop soll, eine Zeile der Vorlage füllen:
+   - aus dem Angebot: **hersteller** und **system** aus dem Titel, **preis** und die Angebotsnummer als **quelle** (etwa „eBay-Angebot 123456789012“);
+   - aus dem Betrieb: **codebereich**, **beispielcode**, **codeformat**, **staffel**, **max_stueck** und **hinweise**. Sie stehen nicht im Export, und das Skript rät sie nicht;
+   - Fotos nur eigene.
+3. Weiter wie oben ab Schritt 3.
+
+Wie eine fertige Tabelle aussieht, zeigt `scripts/testdaten/sortiment-ebay-test.csv` (drei erfundene Zeilen). Der Test `scripts/sortiment-import.test.ts` übernimmt sie bei jedem Prüflauf, nur als Entwurf.
+
 ## 9. Standardartikel mit Varianten anlegen
 
 Varianten brauchen Sie, wenn es einen Artikel in mehreren Ausführungen mit eigenem Preis gibt, etwa eine Türgarnitur in DIN links und DIN rechts, in zwei Oberflächen oder mit zwei Dornmaßen. Kunden wählen auf der Seite des Artikels die Ausführung. Preis, Artikelnummer, Verfügbarkeit und, falls hinterlegt, das Bild wechseln dabei mit.

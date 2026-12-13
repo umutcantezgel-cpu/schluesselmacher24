@@ -30,6 +30,7 @@ import { GlyphPlus } from '@/components/visual/glyphen/plus';
 import { WegBestaetigung } from '@/components/weg/bestaetigung';
 import { SCHRITTE_SCHLIESSANLAGE } from '@/lib/wege/naechste-schritte-listen';
 import {
+  type Objektart,
   CROSS_KEY_LABELS,
   CUSTOMER_TYPES,
   DESIRED_SYSTEM_LABELS,
@@ -39,6 +40,7 @@ import {
   CONSULTATION_LABELS,
   MASTER_LABELS,
   OBJEKTARTEN,
+  OBJEKTART_LABELS,
   SCHLIESSANLAGE_QUELLE,
   SYSTEM_NAMES,
   TIMEFRAME_LABELS,
@@ -80,6 +82,8 @@ export interface ProjektKonfiguratorProps {
   hilfe?: HilfeKontakt;
   /** Eigene Fotos der vier Infokästen mit Zeichnung (Global „Bildstellen“, FA-INHALT-04); ohne Foto das Fach-Icon. */
   bildstellen?: Bildstellenfotos;
+  /** Objektart aus dem Link (`?objekt=`, Branchenseiten M4); ein gespeicherter Zwischenstand liegt darüber. */
+  vorbelegung?: { objektart?: Objektart };
 }
 
 const FLOW_ID = 'schliessanlagen-projekt';
@@ -354,13 +358,18 @@ const HINT_BUDGET: InfoHint = {
    Konfigurator
    ========================================================================== */
 
-export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstellen }: ProjektKonfiguratorProps) {
+export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstellen, vorbelegung }: ProjektKonfiguratorProps) {
   const schutz = useFormularSchutz();
+
+  // Objektart aus dem Link als Startwert, wie im Zutrittskonfigurator (B28-OBJEKT-02).
+  const objektVorgabe = vorbelegung?.objektart ?? '';
+  const initial = useMemo<ProjectData>(() => (objektVorgabe ? { ...INITIAL, objektart: objektVorgabe } : INITIAL), [objektVorgabe]);
+  const [vorgabeErledigt, setVorgabeErledigt] = useState(false);
 
   const flow = useFlow<ProjectData>({
     id: FLOW_ID,
     steps: STEPS,
-    initial: INITIAL,
+    initial,
     version: 1,
     validate: validateStep,
     isStepRelevant,
@@ -534,6 +543,30 @@ export function ProjektKonfigurator({ doorTypes, measuringInfo, hilfe, bildstell
       mitDateien
     >
       {error && <AbsendeFehler fehler={error} hilfe={hilfe} titel="Das Absenden hat nicht geklappt" />}
+
+      {/* Geladener Zwischenstand mit anderer Objektart als im Link: fragen, nicht still verwerfen. */}
+      {objektVorgabe !== '' && !vorgabeErledigt && flow.restored && d.objektart !== objektVorgabe && (
+        <Alert tone="info" title="Andere Objektart aus dem Link" className="mb-6" role="status">
+          <p>
+            Aus dem Link: {OBJEKTART_LABELS[objektVorgabe]}. Bisher eingetragen:{' '}
+            {d.objektart ? OBJEKTART_LABELS[d.objektart] : 'noch nichts'}.
+          </p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+            <Button
+              type="button"
+              onClick={() => {
+                flow.update({ objektart: objektVorgabe, objektartAnders: '' });
+                setVorgabeErledigt(true);
+              }}
+            >
+              Objektart aus dem Link übernehmen
+            </Button>
+            <Button type="button" variant="outline" onClick={() => setVorgabeErledigt(true)}>
+              Bisherige Angabe behalten
+            </Button>
+          </div>
+        </Alert>
+      )}
 
       {/* 1 Kundentyp */}
       {stepId === 'kundentyp' && (

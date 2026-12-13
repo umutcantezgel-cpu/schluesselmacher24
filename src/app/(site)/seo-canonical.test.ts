@@ -220,6 +220,9 @@ function seiten(ordner: string): string[] {
 const OHNE_SAMMLUNGS_SEO = [
   'autoschluessel/marken/[make]/[model]/page.tsx',
   'beratung/page.tsx',
+  // Branchen (M4): feste Daten aus content/branchen.json, keine Sammlung.
+  'branchen/page.tsx',
+  'branchen/[slug]/page.tsx',
   // KI-Berater (A-125): feste Metadaten wie die allgemeine Anfrage, keine Seitentexte aus der Sammlung.
   'ki-berater/page.tsx',
   // Kundenservice (M1-T02): feste Texte, Rechtliches wortgleich aus src/lib/rechtliches, keine Sammlung.
@@ -269,7 +272,7 @@ describe('Eine Stelle für die Entscheidung', () => {
     // Keine Seite setzt canonical daneben noch einmal von Hand.
     const doppelt = mitCanonical.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle) && /alternates:\s*\{\s*canonical/.test(quelle));
     expect(doppelt.map(({ datei }) => datei)).toEqual([]);
-    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 27 bleiben (seit A-125 mit dem KI-Berater, seit M1-T02 mit den neun Kundenservice-Seiten, seit M1-T03 mit den vier Seiten des Informationsportals).
+    // Umgestellt: 69 Seitenvorlagen (schluessel-nach-code/page.tsx zweimal), 29 bleiben (seit A-125 mit dem KI-Berater, seit M1-T02 mit den neun Kundenservice-Seiten, seit M1-T03 mit den vier Seiten des Informationsportals, seit M4 mit den zwei Vorlagen der Branchen).
     expect(alle.filter(({ quelle }) => /\.\.\.seoAdresse\(/.test(quelle))).toHaveLength(69);
   });
 
