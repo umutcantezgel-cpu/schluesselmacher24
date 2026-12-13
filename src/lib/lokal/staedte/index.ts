@@ -55,6 +55,7 @@ import { KOBLENZ } from './koblenz';
 import { JENA } from './jena';
 import { TRIER } from './trier';
 import { SALZGITTER } from './salzgitter';
+import { SIEGEN } from './siegen';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -114,6 +115,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   JENA,
   TRIER,
   SALZGITTER,
+  SIEGEN,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

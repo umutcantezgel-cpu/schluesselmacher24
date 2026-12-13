@@ -1906,5 +1906,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "siegen",
+    "slug": "siegen",
+    "city": "Siegen",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05970040",
+    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Siegen fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, wo zwei Gestaltungssatzungen schon den Austausch der Haustür genehmigungspflichtig machen, wie Schranken und Tore im Feuerwehrplan stehen und was die städtische Gesellschaft an Parkhäusern und Garagen betreibt. In Siegen arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Siegen: Haustür und Feuerwehrplan",
+      "description": "Warum in Eiserfeld und im Hinteren Wenscht schon eine neue Haustür genehmigt werden muss und wie Schranken und Tore im Siegener Feuerwehrplan stehen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
