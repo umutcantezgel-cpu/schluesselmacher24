@@ -1,5 +1,5 @@
 # HERZSCHLAG
-Zeit: 2026-12-13 20:56 MEZ
+Zeit: 2026-12-13 21:55 MEZ
 Sitzung: baa008e3 (Branch claude/charming-heisenberg-q4ocfc), Nachfolge von 47fcf878
 Zustand: Auftrag „10/10“ (13.12.): H2–H5 und H4b erledigt und live; Go-Live-Liste gegengeprüft (docs/abnahme/GO-LIVE-10-10.md); dünne Seiten 36 → 25. H1 (F01a, K31a, K36a) wartet auf Chrome-Lauf oder Gateway-OK. Vercel: zwei Projekte, Team aus LIVEGANG.md am Build-Limit, Domain im zweiten Konto (Für dich). A-165: Wunsch lokales WebGPU-Modell nach Einwilligung = Bestand /ki-berater, belegt; Scrollen folgt dem Bewegungsschalter; live mit Livegang 54. A-166 (Berater als Seitenleiste auf jeder Seite, WhatsApp-Knopf der Schmiede, MCP-Prüfung nur lesend) in Arbeit.
 Stand Livegang: main per Fast-Forward auf 27c600df (A-165 + Lokal L-063), Livegang 54 geprüft ohne Abweichung außer dem Berater-Bündel. Schaufenster bleibt an (MA-23).
