@@ -27,6 +27,7 @@ const { resetRateLimits } = await import('@/lib/server/rate-limit');
 
 const MUSTER = codeLinesJson as CodeLine[];
 const { EIGENE_ARTIKELSEITEN, FESTARTIKEL } = await import('@/lib/festartikel');
+const { istIndexierbar } = await import('@/lib/artikel');
 
 beforeEach(() => {
   vi.stubEnv('SM24_BEISPIELE', '');
@@ -66,9 +67,18 @@ describe('Beispiel-Einträge ohne SM24_BEISPIELE', () => {
     const pfade = (await sitemap()).map((eintrag) => new URL(eintrag.url).pathname);
     expect(pfade).toContain('/schluessel-nach-code');
     expect(pfade.filter((pfad) => pfad.startsWith('/schluessel-nach-code/'))).toEqual([]);
-    // Artikeladressen nur für Festartikel (A-124) ohne eigene Seite; kein Beispielartikel.
-    const fest = FESTARTIKEL.filter((a) => !Object.hasOwn(EIGENE_ARTIKELSEITEN, a.slug)).map((a) => `/artikel/${a.slug}`);
-    expect(pfade.filter((pfad) => pfad.startsWith('/artikel/')).sort()).toEqual(fest.sort());
+    // Artikeladressen nur für indexierbare Festartikel (A-124) ohne eigene Seite; kein Beispielartikel.
+    // Die allgemeinen Artikelarten aus M5 tragen noindex (R3) und fehlen deshalb ebenfalls.
+    const fest = FESTARTIKEL.filter((a) => istIndexierbar(a) && !Object.hasOwn(EIGENE_ARTIKELSEITEN, a.slug)).map(
+      (a) => `/artikel/${a.slug}`,
+    );
+    const liste = '/artikel/kategorie/';
+    expect(pfade.filter((pfad) => pfad.startsWith('/artikel/') && !pfad.startsWith(liste)).sort()).toEqual(fest.sort());
+    // Kategorielisten (M5) nur dort, wo ein indexierbarer Festartikel liegt; keine Beispielkategorie.
+    const mitArtikel = new Set(FESTARTIKEL.filter(istIndexierbar).map((a) => a.categoryId));
+    const listen = pfade.filter((pfad) => pfad.startsWith(liste));
+    expect(listen.length).toBeGreaterThan(0);
+    expect(listen.filter((pfad) => !mitArtikel.has(pfad.slice(liste.length)))).toEqual([]);
     expect(pfade.includes('/artikel')).toBe(FESTARTIKEL.length > 0);
     expect(pfade.filter((pfad) => pfad === '/bks-pz-88')).toHaveLength(1);
   });

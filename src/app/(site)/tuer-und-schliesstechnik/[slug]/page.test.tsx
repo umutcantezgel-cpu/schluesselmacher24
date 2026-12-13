@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /*
  * Leistungsseite /tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder (A-119, V-09): Neben den Zylindern zum
- * Bestellen stehen veröffentlichte Artikel der Kategorie „Schließtechnik und Zubehör“, sobald es welche gibt. Ohne
+ * Bestellen stehen veröffentlichte Artikel der Kategorie „Schließzylinder“ (M5), sobald es welche gibt. Ohne
  * Artikel bleibt die Seite wie bisher (kein leeres Regal, R4). Erfundene Testdaten (G4).
  */
 
@@ -35,7 +35,7 @@ vi.mock('@/lib/data', async () => {
       if (name !== 'standardArticles' || !zustand.mitArtikel) return [];
       // Ein erfundener, veröffentlichter Artikel der Kategorie (kein Beispiel).
       const [vorlage] = defaults.standardArticles();
-      return [{ ...vorlage, id: 'test-zubehoer', slug: 'test-zubehoer', name: 'Testartikel Zubehör', example: false, categoryId: 'schliesstechnik-und-zubehoer' }];
+      return [{ ...vorlage, id: 'test-zubehoer', slug: 'test-zubehoer', name: 'Testartikel Zylinder', example: false, categoryId: 'schliesszylinder' }];
     },
   };
 });
@@ -49,12 +49,12 @@ beforeEach(() => {
   zustand.mitArtikel = true;
 });
 
-describe('/tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder: Artikel aus „Schließtechnik und Zubehör“ (A-119, V-09)', () => {
+describe('/tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder: Artikel aus „Schließzylinder“ (A-119, V-09, M5)', () => {
   it('zeigt veröffentlichte Artikel der Kategorie nach den Zylindern zum Bestellen', async () => {
     const html = await seite();
     const start = html.indexOf('id="artikel"');
     expect(start).toBeGreaterThan(-1);
-    expect(html.slice(start)).toContain('Testartikel Zubehör');
+    expect(html.slice(start)).toContain('Testartikel Zylinder');
     expect(html.indexOf('id="kaufen"')).toBeLessThan(start);
   });
 

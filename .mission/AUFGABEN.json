@@ -605,9 +605,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "in_progress",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "content/kategorien.json 19 Kategorien, sortiment.test.ts Zählung je Rubrik grün",
+      "notes": "",
+      "done_at": "2026-12-13 02:15 UTC",
+      "done_ts": 1797128134.5576406
     },
     {
       "id": "M5-T03",
@@ -624,9 +626,11 @@
       ],
       "parallel": false,
       "size": "L",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "26 Artikelarten auf Anfrage, 22 noindex, kein Offer; Faktenprüfung 3 Befunde nachgebessert",
+      "notes": "",
+      "done_at": "2026-12-13 02:15 UTC",
+      "done_ts": 1797128134.607788
     },
     {
       "id": "M5-T04",
@@ -641,9 +645,11 @@
       "depends_on": [],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "scripts/testdaten/sortiment-ebay-test.csv, Test grün (23/23), shop-pflegen.md Abschnitt 8",
+      "notes": "",
+      "done_at": "2026-12-13 02:15 UTC",
+      "done_ts": 1797128134.6576147
     },
     {
       "id": "M5-T05",
@@ -660,9 +666,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "10 Artikelarten mit K09–K13, Runde 8 mit 16 Aufträgen (K29a–K44a), Panik L36, Schließanlagen K08",
+      "notes": "",
+      "done_at": "2026-12-13 02:15 UTC",
+      "done_ts": 1797128134.7072158
     },
     {
       "id": "M5-T06",
@@ -683,9 +691,9 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
+      "status": "in_progress",
       "evidence": "",
-      "notes": ""
+      "notes": "2026-12-13 02:15 UTC in_progress: Prüfkette grün, Livegang 44 folgt"
     }
   ]
 }

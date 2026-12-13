@@ -147,14 +147,24 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
   const hersteller = new Set(['bks', 'abus', 'burg-waechter']);
 
   it('führt Artikel von BKS, ABUS und BURG-WÄCHTER ohne Preis und ohne Varianten', () => {
-    expect(anfrage().length).toBeGreaterThanOrEqual(15);
-    for (const id of hersteller) expect(anfrage().some((a) => a.manufacturerId === id)).toBe(true);
+    const herstellerArtikel = anfrage().filter((a) => a.manufacturerId);
+    expect(herstellerArtikel.length).toBeGreaterThanOrEqual(19);
+    for (const id of hersteller) expect(herstellerArtikel.some((a) => a.manufacturerId === id)).toBe(true);
     for (const a of anfrage()) {
-      expect(hersteller.has(a.manufacturerId ?? '')).toBe(true);
+      // Ohne Kennung nur die allgemeinen Artikelarten (M5): Platzhalter statt Hersteller, nie als Marke gezeigt.
+      if (a.manufacturerId) expect(hersteller.has(a.manufacturerId), a.id).toBe(true);
+      else expect(a.manufacturer, a.id).toBe('[Hersteller nach Absprache]');
       expect(a.priceCents).toBe(0);
       expect(a.varianten ?? []).toEqual([]);
       expect(a.description).toContain('auf Anfrage');
     }
+  });
+
+  it('hält die allgemeinen Artikelarten aus Suchmaschinen, Herstellerartikel bleiben auffindbar (R3)', () => {
+    const allgemein = anfrage().filter((a) => !a.manufacturerId);
+    expect(allgemein.length).toBeGreaterThanOrEqual(22);
+    for (const a of allgemein) expect(a.seo.noindex, a.id).toBe(true);
+    for (const a of anfrage().filter((x) => x.manufacturerId)) expect(a.seo.noindex, a.id).toBeUndefined();
   });
 
   it('zeigt keine Herstellerbilder und keinen Partner- oder Händleranschein', () => {
@@ -175,12 +185,36 @@ describe('Herstellerartikel auf Anfrage (A-124)', () => {
  * Nachbestellung zeigen die beiden Tresore den Platzhalter.
  */
 const OHNE_SYMBOLBILD = ['abus-keygarage-787', 'burg-waechter-key-safe-30-sb'];
+/*
+ * Rubriken und Artikelarten aus M5 (A-155): Für diese Motive gibt es im Bildregister noch kein Symbolbild. Sie sind
+ * als Bildaufträge der Runde 8 bestellt (gemini-json/runde8, K29a bis K44a) und zeigen bis zur Lieferung den
+ * Platzhalter; ein geliefertes Bild wird gebunden und der Artikel aus dieser Liste genommen.
+ */
+const BILD_FOLGT_RUNDE_8 = [
+  'einsteckschloss-fuer-buntbartschluessel',
+  'mehrfachverriegelung',
+  'querriegelschloss',
+  'kastenzusatzschloss',
+  'bandseitensicherung',
+  'obenliegender-tuerschliesser',
+  'bodentuerschliesser',
+  'feststellanlage',
+  'paniktuerverschluss-mit-stange',
+  'notausgangsverschluss',
+  'elektrisch-gesteuerte-fluchttueranlage',
+  'wechselgarnitur',
+  'schutzbeschlag',
+  'elektronischer-tuerbeschlag',
+  'motorschloss',
+  'elektrischer-tueroeffner',
+];
 
 describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
-  it('jeder Festartikel außer den Tresoren trägt eine bildId, die im Bildregister als Symbolbild steht', async () => {
+  it('jeder Festartikel außer den Tresoren und den Aufträgen der Runde 8 trägt eine bildId, die im Bildregister als Symbolbild steht', async () => {
     const { bildAusRegister } = await import('@/bilder/register');
+    for (const slug of BILD_FOLGT_RUNDE_8) expect(FESTARTIKEL.some((a) => a.slug === slug), slug).toBe(true);
     for (const a of FESTARTIKEL) {
-      if (OHNE_SYMBOLBILD.includes(a.slug)) {
+      if (OHNE_SYMBOLBILD.includes(a.slug) || BILD_FOLGT_RUNDE_8.includes(a.slug)) {
         expect(a.image.bildId, a.id).toBeUndefined();
         continue;
       }
@@ -200,6 +234,12 @@ describe('Produkt-Symbolbilder der Festartikel (A-130)', () => {
     for (const slug of OHNE_SYMBOLBILD) expect(id(slug), slug).toBeUndefined();
     expect(id('abus-hometec-pro-cfa3100')).toBe('K28');
     expect(id('burg-waechter-secuentry-home-5000-cyl')).toBe('K24');
+    // Artikelarten aus M5 mit einem passenden Symbolbild des Registers (Familie K, Kategoriebilder).
+    for (const serie of ['18', '19', '21', '23']) expect(id(`bks-panikschloss-serie-${serie}`), serie).toBe('K10');
+    for (const slug of ['drueckergarnitur', 'feuerschutz-drueckergarnitur']) expect(id(slug), slug).toBe('K11');
+    expect(id('schutzbeschlag-mit-zylinderabdeckung')).toBe('K12');
+    expect(id('einsteckschloss-fuer-profilzylinder')).toBe('K13');
+    for (const slug of ['wandleser', 'transponder-und-karten']) expect(id(slug), slug).toBe('K09');
   });
 
   it('weist eine bildId außerhalb der Familie K ab', () => {

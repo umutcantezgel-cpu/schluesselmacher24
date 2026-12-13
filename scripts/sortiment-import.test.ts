@@ -270,6 +270,29 @@ describe('Lauf über die Datei', () => {
     expect(liste.map((l) => [l.manufacturerId, l.active])).toEqual([['bks', true]]);
   });
 
+  it('Importbeweis eBay-Export (M5-T04): die Testdatei im Format der Vorlage wird ganz übernommen, nur als Entwurf', () => {
+    const datei = path.join(process.cwd(), 'scripts/testdaten/sortiment-ebay-test.csv');
+    const vorlage = path.join(process.cwd(), '_werkstatt/ausbau/erhebung/boegen/SORTIMENT-vorlage.csv');
+    const kopfzeile = (pfad: string) => readFileSync(pfad, 'utf8').split(/\r?\n/, 1)[0];
+    expect(kopfzeile(datei)).toBe(kopfzeile(vorlage));
+    const ziel = path.join(ordner, 'ebay.json');
+    writeFileSync(ziel, '[]\n');
+    const ergebnis = spawnSync(process.execPath, [skript, datei, `--ziel=${ziel}`], { encoding: 'utf8' });
+    expect(ergebnis.status, ergebnis.stderr).toBe(0);
+    const liste = JSON.parse(readFileSync(ziel, 'utf8')) as CodeLine[];
+    expect(liste.map((l) => [l.manufacturerId, l.system, l.priceCents, l.maxQty, l.active])).toEqual([
+      ['bks', 'Test A', 990, 20, false],
+      ['abus', 'Test B', 1450, 10, false],
+      ['burg-waechter', 'Test C', 1200, 5, false],
+    ]);
+    // Ein Semikolon im Feld (Tabellenprogramm setzt Anführungszeichen) bleibt Teil des Hinweises.
+    expect(liste[0].codeHint).toBe('Der Code steht auf dem Schlosskörper; bitte Foto mitschicken.');
+    expect(liste[0].bulkPrices).toEqual([
+      { minQty: 3, priceCents: 890 },
+      { minQty: 5, priceCents: 790 },
+    ]);
+  });
+
   it('bricht bei einem unbekannten Schalter ab, ohne zu schreiben', () => {
     const ziel = path.join(ordner, 'schalter.json');
     const csv = path.join(ordner, 'schalter.csv');

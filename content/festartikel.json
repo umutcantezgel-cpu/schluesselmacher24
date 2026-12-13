@@ -1,5 +1,5 @@
 {
-  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe der Inhaberin vom 10.12.2026 (Aufbau, Merkmale, Produkttexte); Preise, Zusatzschlüssel (7,90 € je Schlüssel) und Lieferzeit nach der Preisliste der Inhaberin, Stand 11.12.2026, die die Liste vom 10.12.2026 ersetzt. Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts. Herstellerartikel auf Anfrage (BKS, ABUS, BURG-WÄCHTER): Produktart und Merkmale nach Herstellerangaben, Recherche 10.12.2026; ohne Preis, ohne Herstellerbilder.",
+  "_quelle": "Festartikel ohne Datenbank (A-124). BKS PZ88: Shopvorgabe der Inhaberin vom 10.12.2026 (Aufbau, Merkmale, Produkttexte); Preise, Zusatzschlüssel (7,90 € je Schlüssel) und Lieferzeit nach der Preisliste der Inhaberin, Stand 11.12.2026, die die Liste vom 10.12.2026 ersetzt. Die Rohdateien liegen nicht im Repo (G13). Prüfung: src/lib/festartikel.test.ts. Herstellerartikel auf Anfrage (BKS, ABUS, BURG-WÄCHTER): Produktart und Merkmale nach Herstellerangaben, Recherche 10.12.2026; ohne Preis, ohne Herstellerbilder. Rubriken und Artikelarten des Sortiments (M5, A-155): allgemeine Artikelarten ohne Hersteller in eigenen Worten nach content/normen.json und content/lexikon.json, ohne Preis und nicht in Suchmaschinen; BKS-Panikschlösser Serie 18, 19, 21 und 23 nach den Produktseiten von Gretsch-Unitas, Recherche 13.12.2026.",
   "artikel": [
     {
       "id": "bks-pz88-profilzylinder",
@@ -63,7 +63,7 @@
         "manufacturerAddress": "Heidestraße 71, 42549 Velbert, Deutschland",
         "manufacturerWebsite": "https://www.g-u.com/at-de/produkte/tuertechnik/schliess-und-zutrittskontrollsysteme/mechanische-schliesssysteme/pz-88"
       },
-      "categoryId": "schliesstechnik-und-zubehoer",
+      "categoryId": "schliesszylinder",
       "merkmale": [
         {
           "name": "Zylindergröße",
@@ -1197,7 +1197,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schliesszylinder"
     },
     {
       "id": "bks-helius4000",
@@ -1239,7 +1239,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schliesszylinder"
     },
     {
       "id": "bks-detect3000",
@@ -1277,7 +1277,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schliesszylinder"
     },
     {
       "id": "bks-nuvius",
@@ -1318,7 +1318,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schliesszylinder"
     },
     {
       "id": "bks-pz66",
@@ -1363,7 +1363,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schliesszylinder"
     },
     {
       "id": "abus-ec550",
@@ -1405,7 +1405,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schliesszylinder"
     },
     {
       "id": "abus-ec660",
@@ -1447,7 +1447,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schliesszylinder"
     },
     {
       "id": "abus-fts96",
@@ -1484,7 +1484,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "zusatzschloesser"
     },
     {
       "id": "abus-fts88",
@@ -1526,7 +1526,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "zusatzschloesser"
     },
     {
       "id": "abus-65-vorhangschloss",
@@ -1568,7 +1568,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "vorhangschloesser"
     },
     {
       "id": "abus-hometec-pro-cfa3100",
@@ -1610,7 +1610,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "elektronische-zutrittsloesungen"
     },
     {
       "id": "abus-keygarage-787",
@@ -1650,7 +1650,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schluesseltresore"
     },
     {
       "id": "burg-waechter-key-safe-30-sb",
@@ -1690,7 +1690,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "schluesseltresore"
     },
     {
       "id": "burg-waechter-secuentry-home-5000-cyl",
@@ -1732,7 +1732,7 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "elektronische-zutrittsloesungen"
     },
     {
       "id": "burg-waechter-winsafe-ws-22",
@@ -1773,7 +1773,1514 @@
       },
       "example": false,
       "availability": "auf-anfrage",
-      "categoryId": "schliesstechnik-und-zubehoer"
+      "categoryId": "zusatzschloesser"
+    },
+    {
+      "id": "einsteckschloss-fuer-profilzylinder",
+      "slug": "einsteckschloss-fuer-profilzylinder",
+      "name": "Einsteckschloss für Profilzylinder",
+      "description": "Einsteckschloss für Zimmer-, Wohnungs- und Haustüren, abgeschlossen über einen Profilzylinder. Ein Ersatz muss in Dornmaß, Entfernung und Stulpmaß zu Ihrer Tür passen, sonst sitzen Drücker oder Zylinder schief. Wir wählen das Schloss nach Ihren Maßen. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Einsteckschloss"
+        },
+        {
+          "name": "Schließung",
+          "value": "Profilzylinder"
+        },
+        {
+          "name": "Auswahl nach",
+          "value": "Dornmaß, Entfernung und Stulpmaß"
+        },
+        {
+          "name": "Normen",
+          "value": "DIN 18251 (Maße), DIN EN 12209 (Prüfung)"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Einsteckschloss und Profilzylinder nebeneinander",
+        "ratio": "4/3",
+        "bildId": "K13"
+      },
+      "gallery": [],
+      "tags": [
+        "Einsteckschloss",
+        "Profilzylinder",
+        "Dornmaß"
+      ],
+      "seo": {
+        "title": "Einsteckschloss für Profilzylinder",
+        "description": "Einsteckschloss für Profilzylinder, passend nach Dornmaß, Entfernung und Stulpmaß Ihrer Tür. Preis und Lieferzeit auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/einsteckschloesser",
+            "label": "Einsteckschlösser tauschen lassen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-dornmass",
+            "label": "Was ist das Dornmaß?"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-18251",
+            "label": "DIN 18251 kurz erklärt"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "einsteckschloesser"
+    },
+    {
+      "id": "einsteckschloss-fuer-buntbartschluessel",
+      "slug": "einsteckschloss-fuer-buntbartschluessel",
+      "name": "Einsteckschloss für Buntbartschlüssel",
+      "description": "Einsteckschloss, bei dem der Schlüssel den Riegel direkt bewegt, ohne Profilzylinder. Wie jedes Einsteckschloss wählen wir es nach Dornmaß, Entfernung und Stulpmaß Ihrer Tür. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Einsteckschloss"
+        },
+        {
+          "name": "Schließung",
+          "value": "Buntbartschlüssel"
+        },
+        {
+          "name": "Auswahl nach",
+          "value": "Dornmaß, Entfernung und Stulpmaß"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN 18251 (Maße)"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Einsteckschloss für Buntbartschlüssel mit Schlüssel daneben",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Einsteckschloss",
+        "Buntbart"
+      ],
+      "seo": {
+        "title": "Einsteckschloss für Buntbartschlüssel",
+        "description": "Einsteckschloss für Buntbartschlüssel, ohne Profilzylinder, passend nach Dornmaß, Entfernung und Stulpmaß. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/einsteckschloesser",
+            "label": "Einsteckschlösser tauschen lassen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-einsteckschloss",
+            "label": "Was ist ein Einsteckschloss?"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "einsteckschloesser"
+    },
+    {
+      "id": "mehrfachverriegelung",
+      "slug": "mehrfachverriegelung",
+      "name": "Mehrfachverriegelung für Haus- und Wohnungseingangstüren",
+      "description": "Schließt die Tür an mehreren Punkten entlang der Türkante: Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Wir tauschen defekte Verriegelungen und prüfen, ob sich Ihre Tür zum Nachrüsten eignet. An Brand-, Rauchschutz- und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Mehrfachverriegelung"
+        },
+        {
+          "name": "Verriegelung",
+          "value": "Riegel, Schwenkriegel, Bolzen oder Pilzzapfen"
+        },
+        {
+          "name": "Antrieb",
+          "value": "Hauptschloss mit Zylinder und Drücker"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN 18251 (Begriffe und Maße)"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Mehrfachverriegelung mit Hauptschloss und Zusatzriegeln an der Türkante",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Mehrfachverriegelung",
+        "Stangenschloss",
+        "Haustür"
+      ],
+      "seo": {
+        "title": "Mehrfachverriegelung für Eingangstüren",
+        "description": "Mehrfachverriegelung für Haus- und Wohnungseingangstüren: Austausch und Nachrüstung, wenn die Tür sich eignet. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/mehrfachverriegelungen",
+            "label": "Mehrfachverriegelungen tauschen und nachrüsten"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-mehrfachverriegelung",
+            "label": "Was ist eine Mehrfachverriegelung?"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "einsteckschloesser"
+    },
+    {
+      "id": "querriegelschloss",
+      "slug": "querriegelschloss",
+      "name": "Querriegelschloss",
+      "description": "Ein Zusatzschloss, das die Tür ein zweites Mal verriegelt, ohne dass die Tür getauscht werden muss. Beim Querriegelschloss läuft der Riegel quer über das Türblatt. Ob es zu Ihrer Tür passt, prüfen wir vor Ort. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Türzusatzschloss"
+        },
+        {
+          "name": "Bauart",
+          "value": "Querriegelschloss"
+        },
+        {
+          "name": "Geeignet für",
+          "value": "Wohnungstüren und Nebentüren"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Querriegelschloss innen an einer Wohnungstür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Zusatzschloss",
+        "Querriegel"
+      ],
+      "seo": {
+        "title": "Querriegelschloss für Wohnungs- und Nebentüren",
+        "description": "Querriegelschloss als zweite Verriegelung für Wohnungs- und Nebentüren, ohne die Tür zu tauschen. Preis und Montage auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+            "label": "Türzusatzschlösser montieren lassen"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "zusatzschloesser"
+    },
+    {
+      "id": "kastenzusatzschloss",
+      "slug": "kastenzusatzschloss",
+      "name": "Kastenzusatzschloss",
+      "description": "Ein Zusatzschloss im Kasten, das innen auf die Tür gesetzt wird und sie ein zweites Mal verriegelt. Die Tür selbst bleibt, wie sie ist. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Türzusatzschloss"
+        },
+        {
+          "name": "Bauart",
+          "value": "Kastenschloss, innen aufgesetzt"
+        },
+        {
+          "name": "Geeignet für",
+          "value": "Wohnungstüren und Nebentüren"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 12209 (mechanische Schlösser)"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Kastenzusatzschloss innen auf einer Wohnungstür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Zusatzschloss",
+        "Kastenschloss"
+      ],
+      "seo": {
+        "title": "Kastenzusatzschloss für Wohnungs- und Nebentüren",
+        "description": "Kastenzusatzschloss, innen auf die Tür gesetzt, als zweite Verriegelung für Wohnungs- und Nebentüren. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+            "label": "Türzusatzschlösser montieren lassen"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-12209",
+            "label": "DIN EN 12209 kurz erklärt"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "zusatzschloesser"
+    },
+    {
+      "id": "bandseitensicherung",
+      "slug": "bandseitensicherung",
+      "name": "Bandseitensicherung",
+      "description": "Sichert die Bandseite der Tür zusätzlich, also die Seite mit den Türbändern. Sie ergänzt Schloss und Zusatzschloss auf der anderen Seite. Welche Ausführung passt, klären wir an Ihrer Tür. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Zusatzsicherung"
+        },
+        {
+          "name": "Sitzt an",
+          "value": "Bandseite der Tür"
+        },
+        {
+          "name": "Geeignet für",
+          "value": "Wohnungstüren und Nebentüren"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Bandseitensicherung an der Scharnierseite einer Wohnungstür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Zusatzsicherung",
+        "Bandseite"
+      ],
+      "seo": {
+        "title": "Bandseitensicherung für Wohnungs- und Nebentüren",
+        "description": "Bandseitensicherung: zusätzlicher Schutz an der Seite mit den Türbändern, passend zu Ihrer Tür. Preis und Montage auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+            "label": "Türzusatzschlösser montieren lassen"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "zusatzschloesser"
+    },
+    {
+      "id": "obenliegender-tuerschliesser",
+      "slug": "obenliegender-tuerschliesser",
+      "name": "Obenliegender Türschließer",
+      "description": "Schließt die Tür kontrolliert von selbst: Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung. Er sitzt oben am Türblatt oder am Rahmen. Die Größe richtet sich nach Breite und Gewicht des Türflügels; Schließgeschwindigkeit und Endschlag stellen wir ein. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Türschließer, obenliegend"
+        },
+        {
+          "name": "Größe",
+          "value": "nach Breite und Gewicht des Türflügels"
+        },
+        {
+          "name": "Einstellbar",
+          "value": "Schließgeschwindigkeit und Endschlag"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 1154"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Obenliegender Türschließer an einer Flurtür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Türschließer",
+        "Obentürschließer"
+      ],
+      "seo": {
+        "title": "Obenliegender Türschließer nach DIN EN 1154",
+        "description": "Obenliegender Türschließer, in der Größe passend zu Breite und Gewicht Ihrer Tür, eingestellt vor Ort. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/tuerschliesser",
+            "label": "Türschließer einstellen und tauschen"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-1154",
+            "label": "DIN EN 1154 kurz erklärt"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "tuerschliesser"
+    },
+    {
+      "id": "bodentuerschliesser",
+      "slug": "bodentuerschliesser",
+      "name": "Bodentürschließer",
+      "description": "Ein Türschließer, der im Boden unter der Tür sitzt und die Tür kontrolliert schließt. Welcher Schließer passt, hängt von der Tür ab, etwa von Breite und Gewicht des Türflügels. Für Flucht- und Rauchschutztüren kommt die Zulassung hinzu. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Türschließer im Boden"
+        },
+        {
+          "name": "Einstellbar",
+          "value": "Schließgeschwindigkeit und Endschlag"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 1154"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Bodentürschließer unter einer Glastür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Türschließer",
+        "Bodentürschließer"
+      ],
+      "seo": {
+        "title": "Bodentürschließer",
+        "description": "Bodentürschließer, der im Boden sitzt und die Tür kontrolliert schließt. Ob er zu Ihrer Tür passt, klären wir. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/tuerschliesser",
+            "label": "Türschließer einstellen und tauschen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-tuerschliesser",
+            "label": "Was ist ein Türschließer?"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "tuerschliesser"
+    },
+    {
+      "id": "feststellanlage",
+      "slug": "feststellanlage",
+      "name": "Feststellanlage für Brand- und Rauchschutztüren",
+      "description": "Hält eine Brand- oder Rauchschutztür offen, etwa mit einem Haftmagneten oder einer Feststellung am Türschließer. Erkennt ein Rauchmelder Rauch, fällt der Strom aus oder wird sie von Hand ausgelöst, gibt sie die Tür frei, und der Türschließer schließt sie. Welche Anlage an Ihrer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Feststellanlage"
+        },
+        {
+          "name": "Hält offen mit",
+          "value": "Haftmagnet oder Feststellung am Türschließer"
+        },
+        {
+          "name": "Gibt frei bei",
+          "value": "Rauch, Stromausfall oder Auslösung von Hand"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 1155 (Feststellvorrichtungen)"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Feststellanlage mit Haftmagnet an einer Brandschutztür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Feststellanlage",
+        "Brandschutztür",
+        "Rauchschutztür"
+      ],
+      "seo": {
+        "title": "Feststellanlage für Brand- und Rauchschutztüren",
+        "description": "Feststellanlage, die Brand- und Rauchschutztüren offen hält und bei Rauch freigibt. Zulässig nach Zulassung der Tür. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-feststellanlage",
+            "label": "Was ist eine Feststellanlage?"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-1155",
+            "label": "DIN EN 1155 kurz erklärt"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/tuerschliesser",
+            "label": "Türschließer einstellen und tauschen"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "tuerschliesser"
+    },
+    {
+      "id": "bks-panikschloss-serie-18",
+      "slug": "bks-panikschloss-serie-18",
+      "name": "BKS Panikschloss Serie 18 für Rohrrahmentüren",
+      "description": "Panikschloss von BKS für Rohrrahmentüren, manuell verriegelnd. Der Hersteller führt es in den Panikfunktionen B, C, D und E, ein- und zweiflügelig, dazu Ausführungen mit Panikriegel. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Panikschloss"
+        },
+        {
+          "name": "Türart",
+          "value": "Rohrrahmentür"
+        },
+        {
+          "name": "Verriegelung",
+          "value": "manuell"
+        },
+        {
+          "name": "Panikfunktionen",
+          "value": "B, C, D, E; mit Panikriegel auch P"
+        },
+        {
+          "name": "Normen laut Hersteller",
+          "value": "DIN EN 179, DIN EN 1125, DIN EN 12209 und DIN 18251, für die Panikschlösser insgesamt"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Panik-Einsteckschloss mit Edelstahlstulp",
+        "ratio": "4/3",
+        "bildId": "K10"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Panikschloss",
+        "Fluchttür",
+        "Rohrrahmentür"
+      ],
+      "seo": {
+        "title": "BKS Panikschloss Serie 18 für Rohrrahmentüren",
+        "description": "BKS Panikschloss Serie 18: manuell verriegelnd, für Rohrrahmentüren, Panikfunktionen B, C, D und E. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-panikfunktion",
+            "label": "Panikfunktionen B, D und E erklärt"
+          }
+        ]
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "panikschloesser"
+    },
+    {
+      "id": "bks-panikschloss-serie-19",
+      "slug": "bks-panikschloss-serie-19",
+      "name": "BKS Panikschloss Serie 19, selbstverriegelnd",
+      "description": "Selbstverriegelndes Panikschloss von BKS für Rohrrahmentüren, in den Panikfunktionen B, C und E. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Panikschloss"
+        },
+        {
+          "name": "Türart",
+          "value": "Rohrrahmentür"
+        },
+        {
+          "name": "Verriegelung",
+          "value": "selbstverriegelnd"
+        },
+        {
+          "name": "Panikfunktionen",
+          "value": "B, C, E"
+        },
+        {
+          "name": "Normen laut Hersteller",
+          "value": "DIN EN 179, DIN EN 1125, DIN EN 12209 und DIN 18251, für die Panikschlösser insgesamt"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Panik-Einsteckschloss mit Edelstahlstulp",
+        "ratio": "4/3",
+        "bildId": "K10"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Panikschloss",
+        "Fluchttür",
+        "selbstverriegelnd"
+      ],
+      "seo": {
+        "title": "BKS Panikschloss Serie 19, selbstverriegelnd",
+        "description": "BKS Panikschloss Serie 19: selbstverriegelnd, für Rohrrahmentüren, Panikfunktionen B, C und E. Preis und Lieferzeit auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-panikfunktion",
+            "label": "Panikfunktionen B, D und E erklärt"
+          }
+        ]
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "panikschloesser"
+    },
+    {
+      "id": "bks-panikschloss-serie-21",
+      "slug": "bks-panikschloss-serie-21",
+      "name": "BKS Panikschloss Serie 21, selbstverriegelnd",
+      "description": "Selbstverriegelndes Panikschloss von BKS, das der Hersteller bei den Schlössern für Holz- und Stahltüren führt, in den Panikfunktionen B, C und E. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Panikschloss"
+        },
+        {
+          "name": "Türart laut Hersteller",
+          "value": "Holz- und Stahltüren"
+        },
+        {
+          "name": "Verriegelung",
+          "value": "selbstverriegelnd"
+        },
+        {
+          "name": "Panikfunktionen",
+          "value": "B, C, E"
+        },
+        {
+          "name": "Normen laut Hersteller",
+          "value": "DIN EN 179, DIN EN 1125, DIN EN 12209 und DIN 18251, für die Panikschlösser insgesamt"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Panik-Einsteckschloss mit Edelstahlstulp",
+        "ratio": "4/3",
+        "bildId": "K10"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Panikschloss",
+        "Fluchttür",
+        "selbstverriegelnd"
+      ],
+      "seo": {
+        "title": "BKS Panikschloss Serie 21, selbstverriegelnd",
+        "description": "BKS Panikschloss Serie 21: selbstverriegelnd, für Holz- und Stahltüren, Panikfunktionen B, C und E. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-panikschloss",
+            "label": "Was ist ein Panikschloss?"
+          }
+        ]
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "panikschloesser"
+    },
+    {
+      "id": "bks-panikschloss-serie-23",
+      "slug": "bks-panikschloss-serie-23",
+      "name": "BKS Panikschloss Serie 23 für Holz- und Stahltüren",
+      "description": "Manuell verriegelndes Panikschloss von BKS aus den Schlössern für Holz- und Stahltüren, in den Panikfunktionen B, C, D und E. Als Panikriegelschloss gibt es Ausführungen mit Funktion P, außerdem Modelle mit höher gelegter Fluchttürfunktion. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "BKS",
+      "manufacturerId": "bks",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Panikschloss"
+        },
+        {
+          "name": "Türart laut Hersteller",
+          "value": "Holz- und Stahltüren"
+        },
+        {
+          "name": "Verriegelung",
+          "value": "manuell"
+        },
+        {
+          "name": "Panikfunktionen",
+          "value": "B, C, D, E; als Panikriegelschloss auch P"
+        },
+        {
+          "name": "Normen laut Hersteller",
+          "value": "DIN EN 179, DIN EN 1125, DIN EN 12209 und DIN 18251, für die Panikschlösser insgesamt"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Panik-Einsteckschloss mit Edelstahlstulp",
+        "ratio": "4/3",
+        "bildId": "K10"
+      },
+      "gallery": [],
+      "tags": [
+        "BKS",
+        "Panikschloss",
+        "Fluchttür"
+      ],
+      "seo": {
+        "title": "BKS Panikschloss Serie 23 für Holz- und Stahltüren",
+        "description": "BKS Panikschloss Serie 23: manuell verriegelnd, für Holz- und Stahltüren, Panikfunktionen B, C, D und E. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-panikfunktion",
+            "label": "Panikfunktionen B, D und E erklärt"
+          }
+        ]
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "panikschloesser"
+    },
+    {
+      "id": "paniktuerverschluss-mit-stange",
+      "slug": "paniktuerverschluss-mit-stange",
+      "name": "Paniktürverschluss mit Stange",
+      "description": "Öffnet die Tür in Fluchtrichtung über eine waagerechte Stange quer über das Türblatt, ohne Schlüssel. Ein Druck genügt, auch wenn viele Menschen gleichzeitig gegen die Tür drängen. Gedacht für Gebäude, in denen viele Menschen sind, die die Tür nicht kennen. Teile solcher Türen tauschen wir nur gegen zugelassene Teile. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Paniktürverschluss"
+        },
+        {
+          "name": "Betätigung",
+          "value": "waagerechte Stange"
+        },
+        {
+          "name": "Einsatz",
+          "value": "Türen, an denen mit Panik zu rechnen ist"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 1125"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Paniktürverschluss mit waagerechter Stange an einer Fluchttür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Panikstange",
+        "Fluchttür",
+        "DIN EN 1125"
+      ],
+      "seo": {
+        "title": "Paniktürverschluss mit Stange nach DIN EN 1125",
+        "description": "Paniktürverschluss mit waagerechter Stange für Fluchttüren, an denen mit Panik zu rechnen ist. Preis und Montage auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-paniktuerverschluss",
+            "label": "Was ist ein Paniktürverschluss?"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-1125",
+            "label": "DIN EN 1125 kurz erklärt"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "panikschloesser"
+    },
+    {
+      "id": "notausgangsverschluss",
+      "slug": "notausgangsverschluss",
+      "name": "Notausgangsverschluss mit Drücker oder Stoßplatte",
+      "description": "Öffnet die Tür in Fluchtrichtung über einen Drücker oder eine Stoßplatte, ohne Schlüssel. Gedacht für Türen, deren Nutzer Tür und Verschluss kennen, sodass keine Panik zu erwarten ist. Welche Lösung Ihre Tür braucht, hängt vom Gebäude und seiner Nutzung ab und wird vorab geklärt. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Notausgangsverschluss"
+        },
+        {
+          "name": "Betätigung",
+          "value": "Drücker oder Stoßplatte"
+        },
+        {
+          "name": "Einsatz",
+          "value": "Türen, an denen keine Panik zu erwarten ist"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 179"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Notausgangsverschluss mit Drücker an einer Fluchttür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Notausgang",
+        "Fluchttür",
+        "DIN EN 179"
+      ],
+      "seo": {
+        "title": "Notausgangsverschluss nach DIN EN 179",
+        "description": "Notausgangsverschluss mit Drücker oder Stoßplatte für Türen, an denen keine Panik zu erwarten ist. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-notausgangsverschluss",
+            "label": "Was ist ein Notausgangsverschluss?"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-179",
+            "label": "DIN EN 179 kurz erklärt"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "panikschloesser"
+    },
+    {
+      "id": "elektrisch-gesteuerte-fluchttueranlage",
+      "slug": "elektrisch-gesteuerte-fluchttueranlage",
+      "name": "Elektrisch gesteuerte Fluchttüranlage",
+      "description": "Hält eine Fluchttür im Alltag elektrisch verriegelt und gibt sie im Notfall über ein Auslöseelement frei. Die Anlage besteht mindestens aus Auslöseelement, elektrischem Verriegelungselement und Steuerung; eine Zeitverzögerung oder ein Sperrmodus können hinzukommen. Planung und Preis klären wir mit Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Elektrisch gesteuerte Fluchttüranlage"
+        },
+        {
+          "name": "Bestandteile",
+          "value": "Auslöseelement, elektrisches Verriegelungselement, Steuerung"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 13637"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Fluchttür mit Notauslöser und Steuerung an der Wand",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Fluchttür",
+        "Fluchttürsteuerung",
+        "DIN EN 13637"
+      ],
+      "seo": {
+        "title": "Elektrisch gesteuerte Fluchttüranlage, DIN EN 13637",
+        "description": "Elektrisch gesteuerte Fluchttüranlage: im Alltag verriegelt, im Notfall über das Auslöseelement frei. Planung und Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/normen#norm-din-en-13637",
+            "label": "DIN EN 13637 kurz erklärt"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "panikschloesser"
+    },
+    {
+      "id": "drueckergarnitur",
+      "slug": "drueckergarnitur",
+      "name": "Drückergarnitur mit Rosetten oder Schild",
+      "description": "Drücker für innen und außen mit Rosetten oder Schildern, für Haus- und Zimmertüren. Die Garnitur braucht dieselbe Entfernung wie das Schloss, sonst passt sie nicht über Drücker und Zylinder. Die Klassen nach DIN EN 1906 zeigen unter anderem, für wie viele Betätigungen ein Drücker geprüft ist. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Drückergarnitur"
+        },
+        {
+          "name": "Ausführung",
+          "value": "mit Rosetten oder Schildern"
+        },
+        {
+          "name": "Auswahl nach",
+          "value": "Entfernung des Schlosses und Türstärke"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 1906"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Türdrücker-Garnitur aus mattem Edelstahl mit Rund-Rosetten",
+        "ratio": "4/3",
+        "bildId": "K11"
+      },
+      "gallery": [],
+      "tags": [
+        "Drückergarnitur",
+        "Türdrücker",
+        "Rosette"
+      ],
+      "seo": {
+        "title": "Drückergarnitur mit Rosetten oder Schild",
+        "description": "Drückergarnitur für Haus- und Zimmertüren, passend zur Entfernung Ihres Schlosses, Klassen nach DIN EN 1906. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-entfernung",
+            "label": "Was ist die Entfernung?"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-1906",
+            "label": "DIN EN 1906 kurz erklärt"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "tuergarnituren"
+    },
+    {
+      "id": "wechselgarnitur",
+      "slug": "wechselgarnitur",
+      "name": "Wechselgarnitur mit Knauf außen und Drücker innen",
+      "description": "Außen ein fester Knauf, innen ein Drücker: Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker. Die Garnitur muss zum Schloss und zu seiner Entfernung passen. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Wechselgarnitur"
+        },
+        {
+          "name": "Außen",
+          "value": "fester Knauf"
+        },
+        {
+          "name": "Innen",
+          "value": "Drücker"
+        },
+        {
+          "name": "Auswahl nach",
+          "value": "Schloss, Entfernung und Türstärke"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Wechselgarnitur mit Knauf außen an einer Haustür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Wechselgarnitur",
+        "Knauf",
+        "Haustür"
+      ],
+      "seo": {
+        "title": "Wechselgarnitur mit Knauf außen und Drücker innen",
+        "description": "Wechselgarnitur: außen fester Knauf, innen Drücker, passend zu Schloss und Entfernung. Ausführung und Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/einsteckschloesser",
+            "label": "Einsteckschlösser tauschen lassen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-entfernung",
+            "label": "Was ist die Entfernung?"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "tuergarnituren"
+    },
+    {
+      "id": "feuerschutz-drueckergarnitur",
+      "slug": "feuerschutz-drueckergarnitur",
+      "name": "Drückergarnitur für Feuer- und Rauchschutztüren",
+      "description": "Garnitur, die für den Einsatz an Feuerschutz- und Rauchschutztüren geprüft und gekennzeichnet ist. DIN 18273 gilt dabei nur zusammen mit DIN EN 1906. Wenn Sie an einer solchen Tür den Drücker tauschen, achten Sie auf diese Kennzeichnung; wir beraten Sie dazu. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Drückergarnitur für Feuer- und Rauchschutztüren"
+        },
+        {
+          "name": "Normen",
+          "value": "DIN 18273 zusammen mit DIN EN 1906"
+        },
+        {
+          "name": "Erkennbar an",
+          "value": "Kennzeichnung nach DIN 18273"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Türdrücker-Garnitur aus mattem Edelstahl mit Rund-Rosetten",
+        "ratio": "4/3",
+        "bildId": "K11"
+      },
+      "gallery": [],
+      "tags": [
+        "Drückergarnitur",
+        "Feuerschutztür",
+        "DIN 18273"
+      ],
+      "seo": {
+        "title": "Drückergarnitur für Feuer- und Rauchschutztüren",
+        "description": "Drückergarnitur nach DIN 18273 für Feuer- und Rauchschutztüren, geprüft und gekennzeichnet. Beratung und Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/normen#norm-din-18273",
+            "label": "DIN 18273 kurz erklärt"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-1906",
+            "label": "DIN EN 1906 kurz erklärt"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "tuergarnituren"
+    },
+    {
+      "id": "schutzbeschlag",
+      "slug": "schutzbeschlag",
+      "name": "Schutzbeschlag nach DIN 18257",
+      "description": "Verstärkter Beschlag außen an der Tür, der Zylinder und Schloss vor Angriffen schützt, etwa vor Ziehen und Abbrechen. Verschraubt wird er von innen, damit sich das Außenschild nicht abschrauben lässt. DIN 18257 teilt Schutzbeschläge in die Klassen ES 0 bis ES 3 ein. Der Zylinder sollte außen höchstens 3 Millimeter über den Beschlag vorstehen. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Schutzbeschlag"
+        },
+        {
+          "name": "Klassen",
+          "value": "ES 0 bis ES 3 nach DIN 18257"
+        },
+        {
+          "name": "Verschraubung",
+          "value": "von innen"
+        },
+        {
+          "name": "Auswahl nach",
+          "value": "Türblatt und Überstand des Zylinders"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Schutzbeschlag mit Knauf außen an einer Haustür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Schutzbeschlag",
+        "Einbruchschutz",
+        "DIN 18257"
+      ],
+      "seo": {
+        "title": "Schutzbeschlag nach DIN 18257",
+        "description": "Schutzbeschlag nach DIN 18257 in den Klassen ES 0 bis ES 3, von innen verschraubt, passend zu Ihrer Tür. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/schutzbeschlaege",
+            "label": "Schutzbeschläge montieren lassen"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-18257",
+            "label": "DIN 18257 kurz erklärt"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-schutzbeschlag",
+            "label": "Was ist ein Schutzbeschlag?"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "sicherheitsbeschlaege"
+    },
+    {
+      "id": "schutzbeschlag-mit-zylinderabdeckung",
+      "slug": "schutzbeschlag-mit-zylinderabdeckung",
+      "name": "Schutzbeschlag mit Zylinderabdeckung",
+      "description": "Schutzbeschlag mit einer Platte, die die Stirnseite des Zylinders bis auf den Schlüsselkanal abdeckt. So lässt sich der Zylinderkern von außen kaum greifen und schwer herausziehen; man spricht von Kernziehschutz. Ob die Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Schutzbeschlag"
+        },
+        {
+          "name": "Zusatz",
+          "value": "Zylinderabdeckung als Kernziehschutz"
+        },
+        {
+          "name": "Auswahl nach",
+          "value": "Beschlag, Zylinderlänge und Tür"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Schutzbeschlag aus Edelstahl mit Knauf und Zylinderabdeckung",
+        "ratio": "4/3",
+        "bildId": "K12"
+      },
+      "gallery": [],
+      "tags": [
+        "Schutzbeschlag",
+        "Zylinderabdeckung",
+        "Kernziehschutz"
+      ],
+      "seo": {
+        "title": "Schutzbeschlag mit Zylinderabdeckung",
+        "description": "Schutzbeschlag mit Zylinderabdeckung als Kernziehschutz, passend zu Beschlag, Zylinderlänge und Tür. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-zylinderabdeckung",
+            "label": "Was ist eine Zylinderabdeckung?"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/schutzbeschlaege",
+            "label": "Schutzbeschläge montieren lassen"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "sicherheitsbeschlaege"
+    },
+    {
+      "id": "elektronischer-tuerbeschlag",
+      "slug": "elektronischer-tuerbeschlag",
+      "name": "Elektronischer Türbeschlag",
+      "description": "Ein Beschlag, der das Öffnen über eine elektronische Berechtigung freigibt, etwa über eine Karte, einen Code oder ein biometrisches Merkmal. DIN EN 16867 beschreibt Anforderungen an solche mechatronischen Beschläge; sie lassen sich mit passenden Schlössern kombinieren. Für Feuer- und Rauchschutztüren sind zusätzliche Prüfungen nötig. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Mechatronischer Türbeschlag"
+        },
+        {
+          "name": "Berechtigung",
+          "value": "Karte, Code oder biometrisches Merkmal"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 16867"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Elektronischer Türbeschlag mit Leser an einer Bürotür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Elektronischer Beschlag",
+        "Zutritt",
+        "DIN EN 16867"
+      ],
+      "seo": {
+        "title": "Elektronischer Türbeschlag",
+        "description": "Elektronischer Türbeschlag, der über Karte, Code oder biometrisches Merkmal öffnet, nach DIN EN 16867. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/elektronische-zutrittsloesungen",
+            "label": "Elektronische Zutrittslösungen"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-16867",
+            "label": "DIN EN 16867 kurz erklärt"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "elektronische-zutrittsloesungen"
+    },
+    {
+      "id": "wandleser",
+      "slug": "wandleser",
+      "name": "Wandleser für Karte und Transponder",
+      "description": "Lesegerät an der Wand neben der Tür. Er prüft Karte oder Transponder berührungslos und steuert bei Berechtigung ein anderes Gerät an, zum Beispiel einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Je nach System wird er lokal mit einem Programmiergerät oder online verwaltet. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Wandleser"
+        },
+        {
+          "name": "Liest",
+          "value": "Karte oder Transponder, berührungslos"
+        },
+        {
+          "name": "Steuert",
+          "value": "Türöffner, Motorschloss, Tor oder Schranke"
+        },
+        {
+          "name": "Verwaltung",
+          "value": "lokal oder online, je nach System"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Digitaler Knaufzylinder, Wandleser und Transponderkarte",
+        "ratio": "4/3",
+        "bildId": "K09"
+      },
+      "gallery": [],
+      "tags": [
+        "Wandleser",
+        "Zutritt",
+        "Transponder"
+      ],
+      "seo": {
+        "title": "Wandleser für Karte und Transponder",
+        "description": "Wandleser für Karte und Transponder: steuert Türöffner, Motorschloss oder Tor an, lokal oder online verwaltet. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/elektronische-zutrittsloesungen",
+            "label": "Elektronische Zutrittslösungen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-wandleser",
+            "label": "Was ist ein Wandleser?"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "elektronische-zutrittsloesungen"
+    },
+    {
+      "id": "motorschloss",
+      "slug": "motorschloss",
+      "name": "Motorschloss",
+      "description": "Einsteckschloss mit eingebautem Motor: Auf ein Signal, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle, fährt der Motor die Riegel ein oder aus. Dafür braucht es Strom im Türblatt. An Fluchttüren gibt es Motorschlösser mit Panikfunktion. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Motorschloss"
+        },
+        {
+          "name": "Ausgelöst von",
+          "value": "Wandleser, Taster oder Zutrittskontrolle"
+        },
+        {
+          "name": "Voraussetzung",
+          "value": "Strom im Türblatt"
+        },
+        {
+          "name": "Norm",
+          "value": "DIN EN 14846 (elektromechanische Schlösser)"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Motorschloss mit Kabelübergang an der Kante einer Eingangstür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Motorschloss",
+        "Zutritt",
+        "DIN EN 14846"
+      ],
+      "seo": {
+        "title": "Motorschloss",
+        "description": "Motorschloss: Einsteckschloss mit Motor, gesteuert von Wandleser, Taster oder Zutrittskontrolle. Preis und Lieferzeit auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-motorschloss",
+            "label": "Was ist ein Motorschloss?"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-14846",
+            "label": "DIN EN 14846 kurz erklärt"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "elektronische-zutrittsloesungen"
+    },
+    {
+      "id": "elektrischer-tueroeffner",
+      "slug": "elektrischer-tueroeffner",
+      "name": "Elektrischer Türöffner",
+      "description": "Sitzt im Türrahmen an der Stelle des Schließblechs und gibt auf ein elektrisches Signal die Falle frei, sodass sich die Tür aufdrücken lässt. Ist die Tür abgeschlossen, öffnet er sie nicht. Es gibt Ausführungen, die bei Strom freigeben, und solche, die bei Stromausfall freigeben; an Fluchttüren hängt die Wahl von der Tür und ihrer Zulassung ab. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Elektrischer Türöffner"
+        },
+        {
+          "name": "Sitzt",
+          "value": "im Türrahmen an der Stelle des Schließblechs"
+        },
+        {
+          "name": "Ausgelöst von",
+          "value": "Taster, Sprechanlage oder Wandleser"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Elektrischer Türöffner im Rahmen einer Eingangstür",
+        "ratio": "4/3"
+      },
+      "gallery": [],
+      "tags": [
+        "Türöffner",
+        "Türsummer",
+        "Zutritt"
+      ],
+      "seo": {
+        "title": "Elektrischer Türöffner",
+        "description": "Elektrischer Türöffner im Türrahmen, ausgelöst über Taster, Sprechanlage oder Wandleser. Ausführung und Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-elektrischer-tueroeffner",
+            "label": "Was ist ein elektrischer Türöffner?"
+          },
+          {
+            "href": "/elektronische-zutrittsloesungen",
+            "label": "Elektronische Zutrittslösungen"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "elektronische-zutrittsloesungen"
+    },
+    {
+      "id": "transponder-und-karten",
+      "slug": "transponder-und-karten",
+      "name": "Transponder und Karten für Zutrittsanlagen",
+      "description": "Medien für elektronische Schließ- und Zutrittsanlagen, als Karte oder Schlüsselanhänger. Die Tür öffnet, wenn das Medium für sie berechtigt ist; geht es verloren, wird es gesperrt. Welche Medien passen, richtet sich nach Ihrer Anlage. Preis und Lieferzeit nennen wir Ihnen auf Anfrage.",
+      "manufacturer": "[Hersteller nach Absprache]",
+      "scope": "",
+      "properties": [
+        {
+          "name": "Produktart",
+          "value": "Zutrittsmedium"
+        },
+        {
+          "name": "Form",
+          "value": "Karte oder Schlüsselanhänger"
+        },
+        {
+          "name": "Bei Verlust",
+          "value": "wird das Medium gesperrt"
+        }
+      ],
+      "deliveryTime": "",
+      "priceCents": 0,
+      "maxQty": 1,
+      "shippingClass": "zylinder",
+      "image": {
+        "motif": "Digitaler Knaufzylinder, Wandleser und Transponderkarte",
+        "ratio": "4/3",
+        "bildId": "K09"
+      },
+      "gallery": [],
+      "tags": [
+        "Transponder",
+        "Karte",
+        "Zutritt"
+      ],
+      "seo": {
+        "title": "Transponder und Karten für Zutrittsanlagen",
+        "description": "Transponder und Karten als Medien für elektronische Schließ- und Zutrittsanlagen, passend zu Ihrer Anlage. Preis auf Anfrage.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-transponder",
+            "label": "Was ist ein Transponder?"
+          },
+          {
+            "href": "/elektronische-zutrittsloesungen",
+            "label": "Elektronische Zutrittslösungen"
+          }
+        ],
+        "noindex": true
+      },
+      "example": false,
+      "availability": "auf-anfrage",
+      "categoryId": "elektronische-zutrittsloesungen"
     }
   ]
 }

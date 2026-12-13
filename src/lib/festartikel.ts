@@ -58,6 +58,8 @@ const artikelSchema = z
       title: z.string().min(1),
       description: z.string().min(1),
       internalLinks: z.array(z.object({ href: z.string(), label: z.string() })),
+      // Allgemeine Artikelarten ohne Hersteller (M5) wiederholen Lexikon und Normen; sie bleiben aus Suchmaschinen (R3).
+      noindex: z.boolean().optional(),
     }),
     example: z.literal(false),
     gpsr: z

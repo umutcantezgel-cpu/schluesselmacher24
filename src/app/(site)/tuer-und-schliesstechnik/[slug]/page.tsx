@@ -39,10 +39,14 @@ const KAUFWEGE: Partial<Record<string, readonly Zylinderkaufweg[]>> = {
 const ARTIKEL_KATEGORIE: Partial<Record<string, string>> = {
   'panik-und-fluchttuertechnik': 'panikschloesser',
   schutzbeschlaege: 'sicherheitsbeschlaege',
-  einsteckschloesser: 'tuergarnituren',
+  // Seit den Rubriken aus M5 (A-155) zeigt jede Leistung die Artikel ihrer eigenen Rubrik.
+  einsteckschloesser: 'einsteckschloesser',
+  mehrfachverriegelungen: 'einsteckschloesser',
+  tuerzusatzschloesser: 'zusatzschloesser',
+  tuerschliesser: 'tuerschliesser',
   'reparatur-und-austausch': 'schliesstechnik-und-zubehoer',
-  // Zylinderzubehör aus derselben Kategorie (A-119, V-09); ohne veröffentlichten Artikel bleibt die Liste weg.
-  'profilzylinder-und-spezialzylinder': 'schliesstechnik-und-zubehoer',
+  // Zylinder aus derselben Rubrik (A-119, V-09); ohne veröffentlichten Artikel bleibt die Liste weg.
+  'profilzylinder-und-spezialzylinder': 'schliesszylinder',
 };
 
 /** Kopfbild je Leistung (Bildregister). */

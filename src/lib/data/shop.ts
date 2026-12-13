@@ -218,7 +218,8 @@ export function artikelUnterkategorien<T extends { categoryId?: string; fahrzeug
     .filter((k) => kategorieSichtbar(kategorien, k))
     .map((kategorie) => ({
       kategorie,
-      href: artikelListePfad(kategorie, undefined),
+      // Eine Unterkategorie ist nie die erste Artikel-Kategorie (die ist eine Hauptkategorie): immer ihre eigene Liste.
+      href: `/artikel/kategorie/${kategorie.slug}`,
       anzahl: artikelDerKategorie(kategorien, artikel, kategorie.id, false).length,
     }))
     .filter((eintrag) => eintrag.anzahl > 0);

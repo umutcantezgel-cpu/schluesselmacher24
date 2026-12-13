@@ -135,14 +135,21 @@ describe('Startbestand (FA-SHOP-01)', () => {
       'Elektronische Zutrittslösungen',
       'Weitere Sicherheitstechnik',
     ]);
-    // Unterkategorien nur unter „Schließtechnik und Zubehör“, genau die drei der Inhaberin.
+    // Unterkategorien nur unter „Schließtechnik und Zubehör“: die drei der Inhaberin und seit M5 (A-155) die
+    // übrigen Rubriken eines Fachhändlers.
     expect(k.filter((x) => x.eltern).map((x) => [x.name, x.eltern])).toEqual([
+      ['Schließzylinder', 'schliesstechnik-und-zubehoer'],
+      ['Einsteckschlösser und Mehrfachverriegelungen', 'schliesstechnik-und-zubehoer'],
+      ['Zusatzschlösser und Fenstersicherungen', 'schliesstechnik-und-zubehoer'],
       ['Panikschlösser', 'schliesstechnik-und-zubehoer'],
       ['Türgarnituren', 'schliesstechnik-und-zubehoer'],
       ['Sicherheitsbeschläge', 'schliesstechnik-und-zubehoer'],
+      ['Türschließer und Feststellanlagen', 'schliesstechnik-und-zubehoer'],
+      ['Vorhangschlösser', 'schliesstechnik-und-zubehoer'],
+      ['Schlüsseltresore', 'schliesstechnik-und-zubehoer'],
     ]);
-    expect(new Set(k.map((x) => x.slug)).size).toBe(13);
-    expect(new Set(k.map((x) => x.reihenfolge)).size).toBe(13);
+    expect(new Set(k.map((x) => x.slug)).size).toBe(19);
+    expect(new Set(k.map((x) => x.reihenfolge)).size).toBe(19);
     expect(k.map((x) => x.reihenfolge)).toEqual([...k.map((x) => x.reihenfolge)].sort((a, b) => a - b));
   });
 
@@ -166,8 +173,8 @@ describe('Startbestand (FA-SHOP-01)', () => {
       expect(k[id]).toMatchObject({ art: 'anfrage', hinweis: HINWEIS_PRODUKTE_FOLGEN, sichtbar: true });
     }
     expect(k['weitere-sicherheitstechnik'].sichtbar).toBe(false);
-    // Acht sichtbare Hauptkategorien des Inhabers, seit B28-SHOP-01 dazu vier Artikel-Kategorien.
-    expect(sichtbareKategorien(defaults.kategorien())).toHaveLength(12);
+    // Acht sichtbare Hauptkategorien des Inhabers, seit B28-SHOP-01 dazu vier Artikel-Kategorien, seit M5 sechs Rubriken.
+    expect(sichtbareKategorien(defaults.kategorien())).toHaveLength(18);
     // Jedes Ziel ist eine Seite der Anwendung.
     for (const x of defaults.kategorien()) {
       const pfad = x.ziel.split('?')[0].replace(/^\//, '');

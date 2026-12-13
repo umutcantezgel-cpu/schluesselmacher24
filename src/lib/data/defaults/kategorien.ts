@@ -8,7 +8,8 @@ export const HINWEIS_PRODUKTE_FOLGEN = 'Direkt bestellen können Sie hier derzei
  * der Arbeitsanweisung des Inhabers, in seiner Reihenfolge, dazu seit dem
  * 28.11.2026 (B28-SHOP-01) die Hauptkategorie „Elektronische Zutrittslösungen“
  * und unter „Schließtechnik und Zubehör“ Panikschlösser, Türgarnituren und
- * Sicherheitsbeschläge. Jede führt auf den
+ * Sicherheitsbeschläge, seit M5 (A-155) dazu die übrigen Rubriken eines
+ * Fachhändlers. Jede führt auf den
  * Weg, den es heute gibt. Kategorien ohne Produkte sagen das ehrlich und
  * führen in die passende Anfrage. „Weitere Sicherheitstechnik“ ist angelegt,
  * aber nicht sichtbar.
@@ -111,8 +112,46 @@ export function kategorien(): ShopKategorie[] {
       ziel: '/artikel',
       sichtbar: true,
     },
+    // Rubriken eines Fachhändlers unter „Schließtechnik und Zubehör“ (M5, A-155): Bestand und Artikelarten aus
+    // content/festartikel.json; die drei Unterkategorien der Inhaberin (B28-SHOP-01) stehen dazwischen.
+    {
+      ...basis,
+      id: 'schliesszylinder',
+      slug: 'schliesszylinder',
+      name: 'Schließzylinder',
+      beschreibung: 'Profilzylinder für Haus- und Wohnungstüren. Für den Tausch zählen die Maße A und B, die Bauform als Doppel-, Halb- oder Knaufzylinder und ob Sie eine Not- und Gefahrenfunktion brauchen.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 81,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'einsteckschloesser',
+      slug: 'einsteckschloesser',
+      name: 'Einsteckschlösser und Mehrfachverriegelungen',
+      beschreibung: 'Schlösser, die in der Türkante sitzen, und Verriegelungen über mehrere Punkte. Ein Ersatz muss in Dornmaß, Entfernung und Stulpmaß zu Ihrer Tür passen; an Brand-, Rauchschutz- und Fluchttüren gehören nur zugelassene Teile hinein.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 82,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'zusatzschloesser',
+      slug: 'zusatzschloesser',
+      name: 'Zusatzschlösser und Fenstersicherungen',
+      beschreibung: 'Eine zweite Verriegelung für Tür oder Fenster, ohne Tür oder Fenster zu tauschen. Ob ein Modell passt, hängt vom Profil und vom Platz an Flügel und Rahmen ab; das prüfen wir mit Ihnen.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 83,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
     // Unterkategorien und Hauptkategorie nach dem Briefing der Inhaberin vom 28.11.2026 (B28-SHOP-01). Artikel
-    // dazu pflegt die Inhaberin; ohne veröffentlichte Artikel erscheinen sie in keiner Liste und nicht in der Sitemap.
+    // pflegt die Inhaberin; bis dahin stehen dort die Festartikel auf Anfrage (M5).
     {
       ...basis,
       id: 'panikschloesser',
@@ -120,7 +159,7 @@ export function kategorien(): ShopKategorie[] {
       name: 'Panikschlösser',
       beschreibung: 'Schlösser für Türen in Flucht- und Rettungswegen. Von innen lässt sich die Tür jederzeit öffnen, auch wenn sie verschlossen ist.',
       eltern: 'schliesstechnik-und-zubehoer',
-      reihenfolge: 81,
+      reihenfolge: 84,
       art: 'artikel',
       ziel: '/artikel',
       sichtbar: true,
@@ -132,7 +171,7 @@ export function kategorien(): ShopKategorie[] {
       name: 'Türgarnituren',
       beschreibung: 'Drücker und Knäufe mit Rosetten oder Schildern für Haus- und Zimmertüren.',
       eltern: 'schliesstechnik-und-zubehoer',
-      reihenfolge: 82,
+      reihenfolge: 85,
       art: 'artikel',
       ziel: '/artikel',
       sichtbar: true,
@@ -144,7 +183,43 @@ export function kategorien(): ShopKategorie[] {
       name: 'Sicherheitsbeschläge',
       beschreibung: 'Schutzbeschläge für Haus- und Wohnungstüren. Sie schützen den Schließzylinder von außen gegen Abbrechen und Aufbohren.',
       eltern: 'schliesstechnik-und-zubehoer',
-      reihenfolge: 83,
+      reihenfolge: 86,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'tuerschliesser',
+      slug: 'tuerschliesser',
+      name: 'Türschließer und Feststellanlagen',
+      beschreibung: 'Ein Türschließer zieht die Tür kontrolliert zu; seine Größe richtet sich nach Breite und Gewicht des Türflügels. Soll eine Brand- oder Rauchschutztür offen stehen, braucht sie eine Feststellanlage, die bei Rauch auslöst. Keile oder Haken ersetzen sie nicht.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 87,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'vorhangschloesser',
+      slug: 'vorhangschloesser',
+      name: 'Vorhangschlösser',
+      beschreibung: 'Gehäuse aus Messing und gehärteter Bügel, in mehreren Breiten. Ausführung und Maße nennen wir Ihnen auf Anfrage.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 88,
+      art: 'artikel',
+      ziel: '/artikel',
+      sichtbar: true,
+    },
+    {
+      ...basis,
+      id: 'schluesseltresore',
+      slug: 'schluesseltresore',
+      name: 'Schlüsseltresore',
+      beschreibung: 'Ein Ersatzschlüssel an der Wand, geöffnet mit Zahlencode, etwa für Pflegedienste oder Ferienwohnungen. Wichtig sind eine feste Montage und ein Code, den nur Berechtigte kennen.',
+      eltern: 'schliesstechnik-und-zubehoer',
+      reihenfolge: 89,
       art: 'artikel',
       ziel: '/artikel',
       sichtbar: true,
@@ -155,7 +230,7 @@ export function kategorien(): ShopKategorie[] {
       slug: 'elektronische-zutrittsloesungen',
       name: 'Elektronische Zutrittslösungen',
       beschreibung: 'Einzelne Teile elektronischer Schließsysteme zum direkten Bestellen. Ein ganzes Projekt planen wir mit Ihnen auf Anfrage.',
-      reihenfolge: 85,
+      reihenfolge: 90,
       art: 'artikel',
       ziel: '/artikel',
       sichtbar: true,
@@ -166,7 +241,7 @@ export function kategorien(): ShopKategorie[] {
       slug: 'weitere-sicherheitstechnik',
       name: 'Weitere Sicherheitstechnik',
       beschreibung: 'Technik für Einbruchschutz, Überwachung und Alarmierung.',
-      reihenfolge: 90,
+      reihenfolge: 95,
       art: 'anfrage',
       ziel: '/sicherheitstechnik',
       hinweis: HINWEIS_PRODUKTE_FOLGEN,

@@ -1,0 +1,4 @@
+﻿"hersteller";"system";"codebereich";"beispielcode";"codeformat";"preis";"staffel";"max_stueck";"hinweise";"bild_datei";"kategorie";"quelle";"schluesseltyp";"einsatz"
+"BKS";"Test A";"1 bis 999";"0812";"^[0-9]{3,4}$";"9,90";"3:8,90|5:7,90";"20";"Der Code steht auf dem Schlosskörper; bitte Foto mitschicken.";"";"";"eBay-Angebot 100000000001 (erfunden, Testdatei M5-T04)";"Flachschlüssel";"Briefkasten"
+"ABUS";"Test B";"A001 bis A500";"A123";"^[A-Z][0-9]{3}$";"14,50";"";"10";"Der Code steht auf der Stirnseite.";"";"";"eBay-Angebot 100000000002 (erfunden, Testdatei M5-T04)";"";""
+"BURG-WÄCHTER";"Test C";"100 bis 4999";"2741";"^[0-9]{3,4}$";"12,00";"2:11,00";"5";"Der Code steht auf dem Schlüssel.";"test-c.jpg";"";"eBay-Angebot 100000000003 (erfunden, Testdatei M5-T04)";"Zylinderschlüssel";""

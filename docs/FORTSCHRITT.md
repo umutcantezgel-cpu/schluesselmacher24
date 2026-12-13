@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 43 ist live (M4 Branchen, A-154); M5 (Sortiment) startet; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 43 ist live (M4 Branchen, A-154); M5 (Sortiment, A-155) umgesetzt, Livegang 44 folgt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -13,8 +13,7 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. M5 (Sortiment): Rubrikenbaum eines Fachhändlers, Artikelarten mit „Preis auf Anfrage“, keine Offer-Daten
-   ohne Preis, Importbeweis für den eBay-Export, Bilder Panikschloss und Schließanlagen.
+1. M5 (Sortiment): Livegang 44 und Tor; danach M6 (Portaltiefe).
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
@@ -31,10 +30,16 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   - zusammenführen: #884, #885;
   - liegen lassen: #958.
   Standardannahme: nichts schließen, bis du es sagst.
+- **Runde 8 (Bilder):** 16 Symbolbilder für die neuen Artikelarten (K29a bis K44a). Startblatt
+  `_werkstatt/redesign-paket-2026-12/gemini-json/runde8/START-CHROME.md` ganz in Claude in Chrome einfügen
+  (die Prompt-Adressen zeigen auf `main`). Standardannahme: Bis dahin zeigen sie den Platzhalter.
 - **Runde 7:** 23 Elemente kamen nicht an (GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080,
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-155 (M5): Rubrikenbaum der Schließtechnik (19 Kategorien), 26 Artikelarten auf Anfrage (vier
+  BKS-Panikschlossserien indexierbar, 22 allgemeine noindex), eBay-Importbeweis mit Testdatei, Bildaufträge Runde 8
+  (16 Motive; zehn Artikelarten mit vorhandenem Symbolbild). Entscheidung: „mit Preisen“ nur bei Preisen (R9).
 - 2026-12-13 · Livegang 43 (959b5472: A-154 M4) live und geprüft; lauf.sh 0, Stichprobe 7 von 7.
 - 2026-12-13 · A-154 (M4): /branchen und neun Branchenseiten mit Pflichten (Art, Fundstelle, Herausgeber),
   Prüfliste als PDF, vorbelegte Anfrage, Wissen im KI-Berater. Entscheidung: keine Sammlung, feste Daten mit

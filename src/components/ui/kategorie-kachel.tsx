@@ -64,7 +64,8 @@ export function KategorieKachel({
         kaufweg={kaufweg}
         className="w-full transition-transform duration-[280ms] ease-enter bewegt:zeiger:group-hover:-translate-y-[5px] bewegt:zeiger:group-hover:scale-[1.06]"
       />
-      <Titel className="mt-3 text-body leading-6 font-bold text-foreground">
+      {/* Kacheln sind auch am Desktop schmal (sechs Spalten): lange Komposita wie „Mehrfachverriegelungen“ trennen immer. */}
+      <Titel className="mt-3 text-body leading-6 font-bold text-foreground hyphens-auto [hyphenate-limit-chars:12_5_5]">
         <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none zeiger:group-hover:underline">
           {titel}
         </Link>

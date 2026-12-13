@@ -205,9 +205,20 @@ describe('Artikel je Kategorie (FA-10-10, FA-10-11, FA-10-01)', () => {
   });
 
   it('weitere Kategorien und Unterkategorien haben eine eigene Liste; die erste bleibt /artikel', () => {
-    // Startbestand seit B28-SHOP-01: drei Unterkategorien unter „Schließtechnik und Zubehör“ und die Hauptkategorie
-    // „Elektronische Zutrittslösungen“, in der Reihenfolge der Daten.
-    const START = ['panikschloesser', 'tuergarnituren', 'sicherheitsbeschlaege', 'elektronische-zutrittsloesungen'];
+    // Startbestand seit B28-SHOP-01: Unterkategorien unter „Schließtechnik und Zubehör“ (seit M5 neun) und die
+    // Hauptkategorie „Elektronische Zutrittslösungen“, in der Reihenfolge der Daten.
+    const START = [
+      'schliesszylinder',
+      'einsteckschloesser',
+      'zusatzschloesser',
+      'panikschloesser',
+      'tuergarnituren',
+      'sicherheitsbeschlaege',
+      'tuerschliesser',
+      'vorhangschloesser',
+      'schluesseltresore',
+      'elektronische-zutrittsloesungen',
+    ];
     expect(artikelListenKategorien(alle).map((k) => k.id)).toEqual(['test-beschlaege', ...START, 'test-technik']);
     expect(artikelListePfad(zubehoer, 'schliesstechnik-und-zubehoer')).toBe('/artikel');
     expect(artikelListePfad(unter, 'schliesstechnik-und-zubehoer')).toBe('/artikel/kategorie/test-beschlaege');

@@ -11,6 +11,8 @@ export const KATEGORIE_BILD: Readonly<Record<string, string>> = {
   'gehaeuseumbau-und-reparaturservice': 'K05',
   'customizing-und-modifikation': 'K06',
   'gleichschliessende-zylinder': 'K07',
+  // Rubrik aus M5 (A-155): das freie Kategoriebild mit vier Profilzylindern.
+  schliesszylinder: 'K08',
   'elektronische-zutrittsloesungen': 'K09',
   panikschloesser: 'K10',
   tuergarnituren: 'K11',

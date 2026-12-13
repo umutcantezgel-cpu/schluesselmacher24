@@ -6,6 +6,7 @@ import { zuListenArtikel } from '@/app/(site)/artikel/artikel-ansicht';
 import { sortiereArtikel } from '@/lib/artikel';
 import { getCollection, getKategorien } from '@/lib/data';
 import { kategorieAbschnitt } from '@/lib/data/shop';
+import { artikelVerfuegbarkeit } from '@/lib/varianten';
 
 /*
  * Artikel einer Shop-Kategorie auf der Seite, zu der sie fachlich gehören (Plan „Direkt kaufen“ 12/2026), nach
@@ -37,10 +38,14 @@ export function KategorieArtikelAbschnitt({ treffer, id, titel, lead, tone }: Ka
   if (!treffer) return null;
   const sichtbar = treffer.artikel.slice(0, KARTEN_MAX);
   const titelId = `${id}-titel`;
+  // „mit Preisen“ nur, wenn jeder Artikel einen Preis zeigt; Artikelarten auf Anfrage (M5) tragen keinen (R9).
+  const mitPreis = treffer.artikel.filter((artikel) => artikelVerfuegbarkeit(artikel) !== 'auf-anfrage').length;
+  const name = treffer.kategorie.name;
+  const standardTitel = mitPreis === treffer.artikel.length ? `${name} mit Preisen` : mitPreis === 0 ? `${name} auf Anfrage` : name;
 
   return (
     <Section tight tone={tone} id={id} labelledBy={titelId}>
-      <SectionHeading id={titelId} title={titel ?? `${treffer.kategorie.name} mit Preisen`} lead={lead} />
+      <SectionHeading id={titelId} title={titel ?? standardTitel} lead={lead} />
       <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
         {sichtbar.map((artikel) => (
           <li key={artikel.id}>
@@ -54,7 +59,7 @@ export function KategorieArtikelAbschnitt({ treffer, id, titel, lead, tone }: Ka
             ? `Alle ${treffer.artikel.length} Artikel ansehen`
             : `Zur Kategorie ${treffer.kategorie.name}`}
         </ButtonLink>
-        <PreisHinweis />
+        {mitPreis > 0 && <PreisHinweis />}
       </div>
     </Section>
   );
