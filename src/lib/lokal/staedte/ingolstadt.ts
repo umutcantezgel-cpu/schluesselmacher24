@@ -16,23 +16,23 @@ export const INGOLSTADT: StadtHub = {
   slug: 'ingolstadt',
   gemeindeschluessel: '09161000',
   stand: '2026-12-13',
-  titel: 'Höchstens drei Schlüssel im Depot, gelber Anhänger für die Alarmanlage, Pauschale nach Fehlalarm: Ingolstadt',
+  titel: 'In der Regel höchstens drei Schlüssel im Depot, gelb gekennzeichneter Schlüssel der Alarmanlage, Pauschale nach Fehlalarm: Ingolstadt',
   kurzantwort:
-    'Im Bereich der Leitstelle Ingolstadt nimmt das Feuerwehr-Schlüsseldepot höchstens drei Schlüssel auf, und sein Halbzylinder stammt aus Ihrer eigenen Schließanlage. Diesen Halbzylinder und den Generalschlüssel fertigen wir in {werkstatt}, Nachschlüssel nur gegen Vorlage der Sicherungskarte.',
+    'Im Bereich der Leitstelle Ingolstadt nimmt das Feuerwehr-Schlüsseldepot in der Regel höchstens drei Schlüssel auf, und sein Halbzylinder stammt aus Ihrer eigenen Schließanlage. Diesen Halbzylinder und den Generalschlüssel fertigen wir in {werkstatt}, beides nur gegen Vorlage der Sicherungskarte Ihrer Anlage.',
   informationsgewinn: [
-    'Dass die Anschaltrichtlinie der Region 10 höchstens drei Schlüssel im Depot zulässt und einen einzigen Generalschlüssel bevorzugt.',
+    'Dass die Anschaltrichtlinie der Region 10 in der Regel höchstens drei Schlüssel im Depot zulässt und einen einzigen Generalschlüssel bevorzugt.',
     'Wie mehrere Schlüssel im Depot zu kennzeichnen sind und welche Farbe der Schlüssel einer Alarmanlage trägt.',
     'Dass Schiebetüren an Zugängen der Feuerwehr einen eigenen Schlüsselschalter mit Zylinder der Generalschließung brauchen.',
     'Welche Pauschalen die Kostenersatzsatzung von 2026 nach einem Fehlalarm berechnet.',
-    'Dass in der Altstadt schon Putz und Anstrich einer Fassade genehmigt werden müssen.',
-    'Wie viele Garagen, Stellplätze und neue Wohnungen die GWG meldet.',
+    'Dass eine Fassadensatzung von 1995 in der Altstadt schon für Putz und Anstrich eine Genehmigung vorsieht.',
+    'Wie viele Garagen und Stellplätze die GWG meldet und wie viele neue Wohnungen sie für 2026 erwartet.',
   ],
   kopfzeichnung: null,
   umland: { radiusKm: 30, mindestEinwohner: 50_000 },
   abschnitte: [
     {
       id: 'depot-ingolstadt',
-      titel: 'Höchstens drei Schlüssel, am liebsten einer: was ins Depot an der Fassade gehört',
+      titel: 'In der Regel höchstens drei Schlüssel, am liebsten einer: was ins Depot an der Fassade gehört',
       lead: 'Für Brandmeldeanlagen im Bereich der Integrierten Leitstelle Ingolstadt gilt eine gemeinsame Anschaltrichtlinie der Feuerwehren der Region 10. Sie stammt vom Mai 2011; eine neuere Fassung haben wir weder bei der Stadt noch bei der Feuerwehr gefunden.',
       teile: [
         {
@@ -42,7 +42,7 @@ export const INGOLSTADT: StadtHub = {
             {
               fundstelle: 'Abschnitt 13, Seite 17',
               geltung: 'Bauart',
-              text: 'Zugelassen sind nur Depots vom Typ 3 mit VdS-Zulassung, bei Tiefgaragen nach Absprache auch Typ 1. Eine Heizung im Depot soll die Funktion zu jeder Jahreszeit sichern.',
+              text: 'Zugelassen sind nur Depots vom Typ 3 mit VdS-Zulassung, bei Tiefgaragen nach Absprache auch Typ 1. Eine Heizung im Depot ist vorzusehen, damit es zu jeder Jahreszeit funktioniert.',
               belege: ['in-tab'],
             },
             {
@@ -61,6 +61,12 @@ export const INGOLSTADT: StadtHub = {
               fundstelle: 'Abschnitt 13.3, Seite 18',
               geltung: 'Mehrere Schlüssel',
               text: 'Braucht das Depot mehr als einen Objektschlüssel, bekommt jeder einen eindeutig beschriebenen Anhänger, und die zugehörigen Schlösser werden farbig markiert. Alle Schlüssel hängen an einem verschweißten Ring.',
+              belege: ['in-tab'],
+            },
+            {
+              fundstelle: 'Abschnitt 13.3, Seite 18',
+              geltung: 'Weitere Generalschlüssel',
+              text: 'In weitläufigen Gebäuden mit erhöhter Personengefährdung können weitere Generalhauptschlüssel nötig werden. Sie gehören in ein zugelassenes Depot, das mehrere Schlüssel überwachen kann.',
               belege: ['in-tab'],
             },
             {
@@ -86,7 +92,7 @@ export const INGOLSTADT: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Legen Sie die Schließanlage so an, dass ein einziger Generalschlüssel alle Zugänge der Feuerwehr schließt. Dann genügt im Depot der eine Schlüssel, den die Richtlinie bevorzugt, und Anhänger und Farbmarken entfallen.',
+          text: 'Unser Rat: Legen Sie die Schließanlage so an, dass ein einziger Generalschlüssel alle Zugänge der Feuerwehr schließt. Dann genügt im Depot der eine Schlüssel, den die Richtlinie bevorzugt, und Farbmarken an den Schlössern entfallen. Anhänger und Ring verlangt die Abnahme trotzdem.',
         },
       ],
     },
@@ -150,7 +156,7 @@ export const INGOLSTADT: StadtHub = {
               belege: ['in-tab'],
             },
             {
-              text: 'Diese Schließung muss bei der zuständigen Brandschutzdienststelle freigegeben werden. Den Antrag enthält die Richtlinie als Anlage I.',
+              text: 'Diese Schließung muss bei der zuständigen Brandschutzdienststelle freigegeben werden. Einen Antrag dafür nennt die Richtlinie als Anlage I.',
               belege: ['in-tab'],
             },
             {
@@ -166,13 +172,13 @@ export const INGOLSTADT: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Zylinder mit der Schließung der Feuerwehr bekommen Sie über die Freigabe der Brandschutzdienststelle, nicht von uns. Von uns kommt der Halbzylinder fürs Depot aus Ihrer eigenen Anlage.',
+          text: 'Zylinder mit der Schließung der Feuerwehr liefern wir nicht, ihre Schließung gibt die Brandschutzdienststelle auf Antrag frei. Von uns kommt der Halbzylinder fürs Depot aus Ihrer eigenen Anlage.',
         },
       ],
     },
     {
       id: 'fehlalarm-ingolstadt',
-      titel: 'Halbzug, Löschzug, Löschzug mit Verstärkung: die Fehlalarm-Pauschalen seit Januar 2026',
+      titel: 'Halbzug, Löschzug, Löschzug mit Inspektionsdienst und Freiwilliger Feuerwehr: die Fehlalarm-Pauschalen seit Januar 2026',
       lead: 'Seit dem 1. Januar 2026 gilt in Ingolstadt eine neue Kostenersatzsatzung der Feuerwehren. Sie hat die Satzung von 2001 abgelöst.',
       teile: [
         {
@@ -212,14 +218,14 @@ export const INGOLSTADT: StadtHub = {
     },
     {
       id: 'altstadt-ingolstadt',
-      titel: 'Ensemble mit über fünfhundert Baudenkmälern, Genehmigung schon für den Anstrich: die Altstadt',
-      lead: 'Innerhalb der mittelalterlichen Stadtmauer steht das gesamte Altstadtbild mit den Festungsanlagen unter Denkmalschutz. Für Putz und Farbe der Fassaden gilt zusätzlich eine eigene Satzung.',
+      titel: 'Ensemble mit über fünfhundert Baudenkmälern, Fassadensatzung von 1995 auch für den Anstrich: die Altstadt',
+      lead: 'Das gesamte Altstadtbild mit seinen Festungsanlagen steht als Ensemble unter Denkmalschutz. Für Putz und Farbe der Fassaden gibt es zusätzlich eine Satzung von 1995.',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die Stadt hat das Altstadtbild mit seinen Festungsanlagen als Ensemble nach Art. 1 Abs. 3 des Denkmalschutzgesetzes ausgewiesen. In der Altstadt stehen über 500 Einzelbaudenkmäler, die meisten davon Bürgerhäuser.',
+              text: 'Das Altstadtbild mit seinen Festungsanlagen ist als Ensemble nach Art. 1 Abs. 3 des Denkmalschutzgesetzes ausgewiesen. Innerhalb der mittelalterlichen Stadtmauer stehen über 500 Einzelbaudenkmäler, die meisten davon Bürgerhäuser.',
               belege: ['in-denkmal'],
             },
             {
@@ -227,11 +233,15 @@ export const INGOLSTADT: StadtHub = {
               belege: ['in-denkmal'],
             },
             {
-              text: 'Nach der Fassadensatzung für die Altstadt brauchen Verkleidung, Verputz und Farbanstrich baulicher Anlagen eine Genehmigung der Stadt. Im Antrag sind Material und ein Farb- oder Putzmuster anzugeben.',
+              text: 'Nach der Fassadensatzung für die Altstadt brauchen Verkleidung, Verputz und Farbanstrich baulicher Anlagen eine Genehmigung der Stadt. Für die Genehmigung sind das Material anzugeben und ein Farb- oder Putzmuster vorzulegen.',
               belege: ['in-fassade'],
             },
             {
-              text: 'Wird ein Anstrich erneuert, dann auf der ganzen Fläche der Fassade; Ausbesserungen in gleicher Farbe bleiben erlaubt. Haustüren, Tore und Einfriedungen nennt die Satzung nicht eigens.',
+              text: 'Wird ein Anstrich erneuert, dann auf der ganzen Fläche der Fassade; Ausbesserungen in gleicher Farbe und gleichem Material bleiben erlaubt. Haustüren, Tore und Einfriedungen nennt die Satzung nicht eigens.',
+              belege: ['in-fassade'],
+            },
+            {
+              text: 'Als Grundlage nennt die Satzung Art. 91 der Bayerischen Bauordnung in der Fassung von 1997. Ob ihr Genehmigungsvorbehalt neben der heutigen Bauordnung unverändert gilt, haben wir nicht geprüft.',
               belege: ['in-fassade'],
             },
           ],
@@ -239,18 +249,18 @@ export const INGOLSTADT: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Müssen beim Tausch einer Haustür in der Altstadt Putz oder Anstrich der Wand erneuert werden, fragen Sie vorher bei der Stadt nach der Genehmigung. Den bloßen Austausch eines Zylinders in einer bestehenden Tür erwähnt die Satzung nicht.',
+          text: 'Ist das Haus ein Baudenkmal, fragen Sie vor dem Tausch der Haustür bei der Unteren Denkmalschutzbehörde nach der Erlaubnis. Müssen dabei Putz oder Anstrich erneuert werden, klären Sie mit der Stadt auch die Fassadensatzung. Den bloßen Austausch eines Zylinders in einer bestehenden Tür erwähnt die Satzung nicht.',
         },
       ],
     },
     {
       id: 'gwg-ingolstadt',
-      titel: 'Rund 3.800 Garagen und Tiefgaragenplätze, gut zweihundert neue Wohnungen: die GWG im Beteiligungsbericht',
+      titel: 'Rund 3.800 Garagen und Tiefgaragenplätze, gut zweihundert neue Wohnungen in der Prognose für 2026: die GWG im Beteiligungsbericht',
       lead: 'An der Gemeinnützigen Wohnungsbaugesellschaft Ingolstadt hält die Stadt gut drei Viertel der Stimmrechte. Ihre Leistungsdaten stehen im Beteiligungsbericht 2026.',
       teile: [
         {
           art: 'zahlen',
-          hinweis: 'Beteiligungsbericht 2026 der Stadt Ingolstadt, Leistungsdaten und Bauleistung der GWG, Seite 148; Werte für das Geschäftsjahr 2025.',
+          hinweis: 'Beteiligungsbericht 2026 der Stadt Ingolstadt, Leistungsdaten und Bauleistung der GWG, Seiten 148 und 149; Werte für das Geschäftsjahr 2025.',
           eintraege: [
             {
               art: 'garagen',
@@ -302,13 +312,13 @@ export const INGOLSTADT: StadtHub = {
             {
               thema: 'Kosten nach Fehlalarm, Beratung zum Brandschutz',
               stelle: 'Stadt Ingolstadt',
-              hinweis: 'Rechnet nach der Kostenersatzsatzung von 2026 ab.',
+              hinweis: 'Rechnet nach der Kostenersatzsatzung ab, die seit dem 1. Januar 2026 gilt.',
               belege: ['in-fwks'],
             },
             {
               thema: 'Erlaubnis an Baudenkmälern, Putz und Anstrich in der Altstadt',
               stelle: 'Stadt Ingolstadt als Untere Denkmalschutzbehörde und Satzungsgeberin',
-              hinweis: 'Berät vor baulichen Maßnahmen und genehmigt Arbeiten an Fassaden der Altstadt.',
+              hinweis: 'Berät vor baulichen Maßnahmen. Die Fassadensatzung von 1995 nennt sie als Genehmigungsstelle für Putz und Anstrich in der Altstadt.',
               belege: ['in-denkmal', 'in-fassade'],
             },
           ],

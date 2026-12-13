@@ -16,12 +16,12 @@ export const KAISERSLAUTERN: StadtHub = {
   slug: 'kaiserslautern',
   gemeindeschluessel: '07312000',
   stand: '2026-12-13',
-  titel: 'Schlüsselkasten jährlich nach VdS 2105 geprüft, 763 Garagenplätze der Bau AG, Zauntor mit Abstand zur Straße: Kaiserslautern',
+  titel: 'Prüfpauschale für den Schlüsselkasten nach VdS 2105, 763 Garagenplätze der Bau AG, Zauntor mit Abstand im Sondergebiet Mannheimer Straße: Kaiserslautern',
   kurzantwort:
-    'In Kaiserslautern prüft die Feuerwehr einen aufgeschalteten Schlüsselkasten jedes Jahr nach VdS 2105 und berechnet dafür eine eigene Pauschale. Die Objektschlüssel für den Kasten und die Zylinder Ihrer Schließanlage fertigen wir in {werkstatt}, nur gegen Vorlage der Sicherungskarte.',
+    'In Kaiserslautern nennt die Gebührensatzung der Stadt eine eigene Pauschale für die jährliche Überprüfung von Schlüsselkästen nach VdS 2105. Die Objektschlüssel für den Kasten und die Zylinder Ihrer Schließanlage fertigen wir in {werkstatt}, nur gegen Vorlage der Sicherungskarte.',
   informationsgewinn: [
     'Wie viele Wohnungen, Garagen und Gewerbeeinheiten die städtische Bau AG bewirtschaftet und wie oft dort Mieter wechseln.',
-    'Was die Feuerwehr Kaiserslautern für das Aufschalten und die jährliche Prüfung eines Schlüsselkastens berechnet.',
+    'Welche Gebühren die Satzung der Stadt für das Aufschalten eines Schlüsselkastens und für die jährliche Überprüfung nennt.',
     'Welche Regeln die Gestaltungssatzungen für Türen und Fenster in der Altstadt und für Tore an der Mannheimer Straße enthalten.',
     'Dass an Kulturdenkmälern und in Denkmalzonen jede Veränderung genehmigt werden muss.',
   ],
@@ -30,7 +30,7 @@ export const KAISERSLAUTERN: StadtHub = {
   abschnitte: [
     {
       id: 'bau-ag-kaiserslautern',
-      titel: 'Gut fünftausend Wohnungen, 763 Garagen, über dreihundert Neuvermietungen im Jahr: die Bau AG',
+      titel: 'Gut fünftausend Wohnungen, 763 Garagen- und Tiefgaragenplätze, über dreihundert Neuvermietungen im Jahr: die Bau AG',
       lead: 'Die Bau AG Kaiserslautern gehört vollständig der Stadt. Ihr Bestand zum Jahresende 2024 zeigt, wo in der Stadt viele Schlüssel im Umlauf sind.',
       teile: [
         {
@@ -85,8 +85,8 @@ export const KAISERSLAUTERN: StadtHub = {
     },
     {
       id: 'kasten-kaiserslautern',
-      titel: 'Einmal fürs Aufschalten, jedes Jahr für die Prüfung: was der Schlüsselkasten an Gebühren kostet',
-      lead: 'Was in den Kasten gehört und welche Schließung er trägt, regelt in Kaiserslautern kein Dokument, das die Feuerwehr veröffentlicht hätte. Ihre Gebührensatzung von 2023 nennt aber zwei feste Posten.',
+      titel: 'Einmal fürs Aufschalten, eine Pauschale je jährlicher Prüfung: was der Schlüsselkasten an Gebühren kostet',
+      lead: 'Veröffentlichte Vorgaben dazu, was in den Kasten gehört und welche Schließung er trägt, haben wir für Kaiserslautern nicht gefunden. Die Gebührensatzung der Stadt von 2023 nennt aber zwei feste Posten.',
       teile: [
         {
           art: 'zahlen',
@@ -103,7 +103,7 @@ export const KAISERSLAUTERN: StadtHub = {
               art: 'pruefung',
               zahl: '195,38',
               einheit: 'Euro je jährlicher Überprüfung der Schlüsselkästen nach VdS 2105',
-              text: 'Die Pauschale fällt Jahr für Jahr an, solange der Kasten aufgeschaltet ist.',
+              text: 'Die Anlage führt sie unter dem Aufschalten von Brandmeldeanlagen und Schlüsselkästen als Pauschale je Überprüfung.',
               belege: ['kl-gebuehr'],
             },
           ],
@@ -112,7 +112,7 @@ export const KAISERSLAUTERN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Nach Zeitaufwand heißt nach Stundensätzen, die halbstundenweise abgerechnet werden. Für hauptamtliche Kräfte nennt die Anlage zurzeit Sätze zwischen 66,22 und 103,32 Euro, je nach Besoldungsgruppe.',
+              text: 'Nach Zeitaufwand heißt nach Stundensätzen, die halbstundenweise abgerechnet werden. Für hauptamtliche Kräfte nennt die Anlage zurzeit Sätze zwischen 66,22 und 103,32 Euro, je nach Besoldungsgruppe. Hinzu kommen 10 Prozent der Personalkosten für die Feuerwehreinsatzzentrale und gegebenenfalls Zuschläge nach der Landeserschwerniszulagenverordnung.',
               belege: ['kl-gebuehr'],
             },
           ],
@@ -120,13 +120,13 @@ export const KAISERSLAUTERN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Fragen Sie vor der Bestellung bei der Abteilung Vorbeugender Brandschutz nach, welche und wie viele Schlüssel in den Kasten gehören. Die Satzung regelt nur die Gebühr, nicht den Inhalt des Kastens.',
+          text: 'Unser Rat: Fragen Sie vor der Bestellung beim Vorbeugenden Brandschutz der Feuerwehr nach, welche und wie viele Schlüssel in den Kasten gehören. Die Satzung regelt nur die Gebühr, nicht den Inhalt des Kastens.',
         },
       ],
     },
     {
       id: 'satzungen-kaiserslautern',
-      titel: 'Türen im Maß der Nachbarhäuser, Tor mit Abstand zur Straße: drei Gestaltungssatzungen',
+      titel: 'Fenster und Türen nach schutzwürdigen Nachbargebäuden, Zauntor mit Abstand im Sondergebiet Mannheimer Straße: drei Gestaltungssatzungen',
       lead: 'Zur Haustür selbst, zum Briefkasten oder zur Klingel schweigen alle drei gelesenen Satzungen. Vorgaben machen sie für Größe und Verteilung der Wandöffnungen von Türen und für Tore in Zäunen.',
       teile: [
         {
@@ -137,7 +137,7 @@ export const KAISERSLAUTERN: StadtHub = {
             {
               zellen: [
                 'Altstadt, Bebauungsplan Ludwig-, Stein- und Salzstraße, Satzung vom 19.02.1981, geändert 2001',
-                'In der Umgebung schutzwürdiger Gebäude übernehmen Fassaden deren Gliederung, besonders Verteilung, Größe und Proportion der Öffnungen für Fenster und Türen (§ 5 Abs. 2)',
+                'In der Umgebung schutzwürdiger Gebäude ist deren Gliederung im Wesentlichen zu übernehmen oder zu übersetzen. Das gilt besonders für Verteilung, Größe und Proportion der Öffnungen für Fenster und Türen (§ 5 Abs. 2)',
                 'Haustür, Briefkasten, Klingel und Einfriedung',
               ],
               belege: ['kl-altstadt'],
@@ -153,7 +153,7 @@ export const KAISERSLAUTERN: StadtHub = {
             {
               zellen: [
                 'Sondergebiet Mannheimer Straße 234 bis 236, Satzung vom 12.10.1988',
-                'Höhere Einfriedung aus Maschendraht bis 2,00 Meter samt Türen und Toren erst ab 1,50 Meter Abstand zu Straßen und Wegen; der Streifen davor wird begrünt (§ 6)',
+                'Höhere Einfriedung aus Maschendraht bis 2,00 Meter samt Türen und Toren erst ab 1,50 Meter Abstand zu Straßen und Wegen sowie an hinterer und seitlicher Grundstücksgrenze zulässig. Der Streifen zur Straße wird begrünt (§ 6)',
                 'Haustür und Schließtechnik',
               ],
               belege: ['kl-mannheimer'],
@@ -191,7 +191,7 @@ export const KAISERSLAUTERN: StadtHub = {
           eintraege: [
             {
               thema: 'Aufschaltung, Schlüsselkasten, Gebühren',
-              stelle: 'Referat Feuerwehr und Katastrophenschutz, Abteilung Vorbeugender Brandschutz',
+              stelle: 'Referat Feuerwehr und Katastrophenschutz, Aufgabengebiet Vorbeugender Brandschutz',
               hinweis: 'Erstellt auch die brandschutztechnischen Gutachten, die in die Baugenehmigung einfließen.',
               belege: ['kl-gebuehr', 'kl-bauinfo'],
             },
@@ -199,7 +199,7 @@ export const KAISERSLAUTERN: StadtHub = {
               thema: 'Genehmigung an Kulturdenkmälern',
               stelle: 'Untere Denkmalschutzbehörde der Stadt',
               hinweis: 'Die Serviceseite zum Denkmalschutz führt sie bei der Stadtentwicklung und nennt auch die Beratung von Bauherren und Architekten.',
-              belege: ['kl-denkmal'],
+              belege: ['kl-bauinfo', 'kl-denkmal'],
             },
             {
               thema: 'Baugenehmigung',
@@ -214,7 +214,7 @@ export const KAISERSLAUTERN: StadtHub = {
     {
       id: 'auftrag-kaiserslautern',
       titel: 'Für Kaiserslautern bestellen: Objektschlüssel für den Kasten, Wohnungszylinder, Garagenzylinder',
-      lead: 'Ohne die Sicherungskarte der vorhandenen Anlage entsteht bei uns weder ein Objektschlüssel noch ein Wohnungszylinder. Das Schloss des Schlüsselkastens selbst gehört der Feuerwehr.',
+      lead: 'Ohne die Sicherungskarte der vorhandenen Anlage entsteht bei uns weder ein Objektschlüssel noch ein Wohnungszylinder. Das Schloss des Kastens selbst liefern wir nicht. Welche Schließung es trägt, erfragen Sie bei der Feuerwehr.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

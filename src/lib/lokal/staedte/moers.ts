@@ -19,9 +19,9 @@ export const MOERS: StadtHub = {
   stand: '2026-12-13',
   titel: 'Zwei Generalschlüssel mit Plombe im Depot, moosgrüne Haustür in Meerbeck: Schließtechnik für Moers',
   kurzantwort:
-    'In Moers verlangt die Feuerwehr mindestens zwei Generalschlüssel im Depot, jeden mit nummerierter Plombe und über einen eigenen Halbzylinder Ihrer Objektschließung überwacht. Beides stellen wir in {werkstatt} her, sobald Sie uns die Sicherungskarte Ihrer Anlage vorlegen.',
+    'In Moers verlangt die Feuerwehr mindestens zwei Generalschlüssel im Depot, jeden mit nummerierter Plombe und über einen eigenen Halbzylinder Ihrer Objektschließung überwacht. Generalschlüssel und Halbzylinder stellen wir in {werkstatt} her, sobald Sie uns die Sicherungskarte Ihrer Anlage vorlegen.',
   informationsgewinn: [
-    'Dass in Moers zwei Anschlussbedingungen zusammen gelten, Teil A der Stadt und Teil B der Kreisleitstelle Wesel.',
+    'Dass in Moers Teil A der Stadt und Teil B der Kreisleitstelle Wesel zusammen gelten.',
     'Dass im Moerser Depot mindestens zwei Generalschlüssel liegen, jeder mit Plombe und eigenem Halbzylinder.',
     'Dass Zugangstüren auch mit Zutrittskontrolle von außen mit dem Generalschlüssel zu öffnen sein müssen.',
     'Was die Feuerwehr Moers nach einem Fehlalarm pauschal berechnet.',
@@ -33,7 +33,7 @@ export const MOERS: StadtHub = {
   abschnitte: [
     {
       id: 'teile-moers',
-      titel: 'Teil A der Stadt, Teil B des Kreises: welche Anschlussbedingungen in Moers gelten',
+      titel: 'Teil A der Stadt, Teil B des Kreises: die Anschlussbedingungen für Brandmeldeanlagen in Moers',
       lead: 'Moers gehört zum Kreis Wesel, dessen Leitstelle Brandmeldeanlagen aufschaltet. Die Feuerwehr Moers ergänzt die Bedingungen des Kreises für ihr Stadtgebiet.',
       teile: [
         {
@@ -46,6 +46,10 @@ export const MOERS: StadtHub = {
             {
               text: 'Teil B des Kreises Wesel trägt den Stand Juli 2018 und gilt seit dem 1. August 2018. Eine jüngere Fassung eines der beiden Teile haben wir nicht gefunden.',
               belege: ['mo-teil-b'],
+            },
+            {
+              text: 'Die Einverständniserklärung in Teil A nennt beim Kreis Wesel außerdem einen Teil C. Diesen Teil haben wir nicht gelesen.',
+              belege: ['mo-teil-a'],
             },
             {
               text: 'Nach Teil B muss die Feuerwehr jederzeit schnell und ohne Gewalt ins Gebäude kommen. Das sichert entweder ein zugelassenes Schlüsseldepot oder eine dauernd besetzte Anlaufstelle an der Feuerwehrzufahrt.',
@@ -82,7 +86,7 @@ export const MOERS: StadtHub = {
             {
               fundstelle: 'Seite 4',
               geltung: 'Überwachung',
-              text: 'Jeder Generalschlüssel wird im Depot über einen Halbzylinder der Objektschließung überwacht. Dafür braucht es ein Depot der Klasse III mit Schlüsselüberwachung für jeden einzelnen Schlüssel.',
+              text: 'Jeder Generalschlüssel wird im Depot über einen Halbzylinder der Objektschließung überwacht. Dafür braucht es ein Feuerwehr-Schlüsseldepot der Bauart FSD III mit Schlüsselüberwachung für jeden einzelnen Schlüssel.',
               belege: ['mo-teil-a'],
             },
             {
@@ -141,7 +145,7 @@ export const MOERS: StadtHub = {
             {
               fundstelle: 'Seite 5',
               geltung: 'Zufahrten und Garagen',
-              text: 'Zugangs- und Zufahrtskontrollen sind gegebenenfalls für den Brandfall anzusteuern. Bei Garagen wird die Zufahrt während eines Brandalarms gesperrt.',
+              text: 'Zugangs- und Zufahrtskontrollen sind gegebenenfalls für den Brandfall anzusteuern. Bei Garagen ist die Zufahrt während eines Brandalarms zu sperren.',
               belege: ['mo-teil-a'],
             },
             {
@@ -153,7 +157,7 @@ export const MOERS: StadtHub = {
             {
               fundstelle: 'Seite 6',
               geltung: 'Aufzüge',
-              text: 'Am Feuerwehrinformationszentrum liegen ein passendes Öffnungswerkzeug und der Schlüssel zum Triebwerksraum oder Steuerschrank des Aufzugs bereit.',
+              text: 'Am Feuerwehrinformationszentrum sind ein passendes Öffnungswerkzeug und der Schlüssel zum Triebwerksraum oder Steuerschrank des Aufzugs vorzuhalten.',
               belege: ['mo-teil-a'],
             },
           ],
@@ -161,7 +165,7 @@ export const MOERS: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'An einer Tür mit elektronischer Zutrittskontrolle braucht die Feuerwehr trotzdem einen mechanischen Weg für den Generalschlüssel, etwa einen Zylinder der Generalschließung. Planen Sie ihn bei der Bestellung mit ein, ebenso den Zylinder für den Laufkartenkasten.',
+          text: 'Auch an einer Tür mit elektronischer Zutrittskontrolle muss der hinterlegte Generalschlüssel passen, etwa über einen Zylinder der Generalschließung. Planen Sie ihn bei der Bestellung mit ein, ebenso den Zylinder für den Laufkartenkasten.',
         },
       ],
     },
@@ -185,7 +189,7 @@ export const MOERS: StadtHub = {
               belege: ['mo-teil-b'],
             },
             {
-              text: 'Leitern und Bodenheber für Melder in Zwischendecken und Doppelböden stehen beim Informationszentrum. Ein Schloss mit der Schließung der Feuerwehr sorgt dafür, dass nur sie diese Geräte benutzen kann.',
+              text: 'Leitern und Bodenheber für Melder in Zwischendecken und Doppelböden sind beim Informationszentrum bereitzuhalten. Ein Schloss mit der Schließung der Feuerwehr sorgt dafür, dass nur sie diese Geräte benutzen kann.',
               belege: ['mo-teil-b'],
             },
           ],
@@ -231,14 +235,14 @@ export const MOERS: StadtHub = {
               art: 'fehlalarm',
               zahl: '1.177,03',
               einheit: 'Euro Einsatzpauschale nach Fehlauslösung einer Brandmeldeanlage, ohne Rettungswagen',
-              text: 'Kommt ein Rettungswagen mit, berechnet der Kreis Wesel ihn zusätzlich nach seiner eigenen Gebührensatzung.',
+              text: 'Kommt ein Rettungswagen mit, kommt die Gebühr nach der Gebührensatzung für den Rettungsdienst im Kreis Wesel hinzu.',
               belege: ['mo-kosten'],
             },
             {
               art: 'personal',
               zahl: '53,22',
               einheit: 'Euro je Stunde für Personal im Einsatzdienst',
-              text: 'Ein Löschfahrzeug kostet nach demselben Tarif 138,89 Euro je Stunde.',
+              text: 'Ein Löschfahrzeug kostet nach demselben Tarif 138,89 Euro je Stunde. Abgerechnet wird je angefangene Viertelstunde, dazu kommt eine Gebühr für den Verwaltungsaufwand.',
               belege: ['mo-kosten'],
             },
           ],
@@ -287,7 +291,7 @@ export const MOERS: StadtHub = {
             {
               fundstelle: '§ 13 Abs. 1 und § 14 Abs. 2, Seite 5 und 6',
               geltung: 'Genehmigung',
-              text: 'Die Satzung erklärt Veränderungen der äußeren Gestaltung, die sie regelt, für genehmigungspflichtig. Vorsätzliche Verstöße bedroht sie mit einer Geldbuße bis zu 50.000 Euro.',
+              text: 'Die Satzung erklärt nach der damaligen Bauordnung Veränderungen der äußeren Gestaltung, die sie regelt, für genehmigungspflichtig. Vorsätzliche Verstöße bedroht sie mit einer Geldbuße bis zu 50.000 Euro.',
               belege: ['mo-meerbeck'],
             },
           ],
@@ -311,7 +315,7 @@ export const MOERS: StadtHub = {
     {
       id: 'satzungen-moers',
       titel: 'Innenstadt seit 2025, Schmitthenner-Siedlung seit 1989: Türen, Tore und Einfriedungen im Vergleich',
-      lead: 'Zwei weitere Satzungen enthalten Regeln für Türen, Tore und Einfriedungen. Briefkästen und Klingelanlagen regelt keine der Moerser Satzungen, die wir gelesen haben.',
+      lead: 'Für zwei weitere Gebiete enthalten Satzungen Regeln für Türen, Tore und Einfriedungen. Briefkästen und Klingelanlagen regelt keine der Moerser Satzungen, die wir gelesen haben.',
       teile: [
         {
           art: 'tabelle',
@@ -321,7 +325,7 @@ export const MOERS: StadtHub = {
             {
               zellen: [
                 'Innenstadt, Gestaltungssatzung vom 28.03.2025',
-                'Türen im Erdgeschoss nur aus Holz, Metall oder Kunststoff, mit höchstens einem Lichtausschnitt bis 35 Prozent des Türblatts. Tore nur aus Holz oder Metall. Farben nach dem Farbtonkonzept (§ 7 Abs. 10 bis 12)',
+                'Türen im Erdgeschoss nur aus Holz, Metall oder Kunststoff, mit höchstens einem Lichtausschnitt bis 35 Prozent des Türblatts; an Schaufenstern sind Glastüren erlaubt. Tore nur aus Holz oder Metall. Farben nach dem Farbtonkonzept (§ 7 Abs. 10 bis 12)',
                 'höchstens 80 Zentimeter, keine Teile aus Kunststoff (§ 16 Abs. 1)',
                 'Rollläden und Sicherungsgitter nur ohne kleinere Fensteröffnung und ohne außen aufgesetzten Kasten (§ 7 Abs. 9)',
               ],
@@ -330,20 +334,20 @@ export const MOERS: StadtHub = {
             {
               zellen: [
                 'Schmitthenner-Siedlung Hochstraß, Gestaltungssatzung von 1989, Fassung 2001',
-                'Öffnungen von Türen und Toren bleiben in Lage und Maß, ausgenommen das Erdgeschoss von Wohn- und Stallgebäuden, die man von der Straße nicht sieht. Material und Gestaltung passen sich der ursprünglichen Form an (§ 3 Abs. 2)',
+                'Öffnungen von Türen und Toren bleiben in Lage und Maß, ausgenommen das Erdgeschoss von Wohn- und Stallgebäuden, die man von der Straße nicht sieht. Material und Gestaltung sollen sich der ursprünglichen Form anpassen (§ 3 Abs. 2)',
                 'in ursprünglicher Form und ursprünglichem Material, soweit von der Straße aus sichtbar (§ 3 Abs. 2)',
                 'Nach der Erhaltungssatzung brauchen Abbruch und Änderung eine Genehmigung, auch an Einfriedigungen und Freitreppen (§ 4)',
               ],
               belege: ['mo-schmitthenner', 'mo-erhaltung'],
             },
           ],
-          fussnote: 'In der Innenstadt gehen Bebauungspläne, das Denkmalschutzgesetz und die Denkmalbereichssatzungen der Gestaltungssatzung vor (§ 2 Abs. 2).',
+          fussnote: 'Die Innenstadtsatzung regelt Gebäudeteile, die Straßen und öffentlichen Grünflächen zugewandt sind (§ 2 Abs. 1). Bebauungspläne, das Denkmalschutzgesetz und die Denkmalbereichssatzungen gehen ihr vor (§ 2 Abs. 2).',
         },
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die Denkmalbereiche Altmarkt und An der Linde im alten Dorfkern von Repelen bestehen seit Februar 1985. Ihre Satzungen verlangen die Erlaubnis nach § 9 des Denkmalschutzgesetzes auch für Bauarbeiten, die nach der damaligen Freistellungsverordnung keine Baugenehmigung brauchten.',
+              text: 'Die Denkmalbereiche Altmarkt in der Moerser Innenstadt und An der Linde im alten Dorfkern von Repelen bestehen seit Februar 1985. Ihre Satzungen verlangen die Erlaubnis nach § 9 des Denkmalschutzgesetzes auch für Bauarbeiten, die nach der damaligen Freistellungsverordnung keine Baugenehmigung brauchten.',
               belege: ['mo-denkmal-2', 'mo-denkmal-3'],
             },
           ],
@@ -365,9 +369,9 @@ export const MOERS: StadtHub = {
               belege: ['mo-teil-a'],
             },
             {
-              thema: 'Aufschaltung und Teil B',
+              thema: 'Teil B der Anschlussbedingungen',
               stelle: 'Kreis Wesel, Abteilung Brandschutzdienststelle',
-              hinweis: 'Gibt Teil B für die Leitstelle des Kreises heraus.',
+              hinweis: 'Gibt Teil B für die Leitstelle des Kreises heraus. Den Antrag auf Aufschaltung richtet der Betreiber spätestens acht Wochen vorher an den Konzessionsträger der Übertragungsanlage.',
               belege: ['mo-teil-b'],
             },
             {
@@ -434,7 +438,7 @@ export const MOERS: StadtHub = {
       titel: 'Satzung über die Erhebung von Kostenersatz für Einsätze und über Entgelte für freiwillige Leistungen der Feuerwehr der Stadt Moers',
       herausgeber: 'Stadt Moers',
       url: 'https://www.moers.de/sites/default/files/C125722E0056AF58/official_journal/amtsblatt_nr._04_vom_27.02.2020.pdf',
-      stand: 'Satzung vom 14.02.2020, Amtsblatt Nr. 4 vom 27.02.2020, Seiten 44 bis 47',
+      stand: 'Satzung vom 14.02.2020, Amtsblatt Nr. 4 vom 27.02.2020, Seiten 43 bis 47',
       abgerufen: '2026-12-13',
       art: 'satzung',
       gebiet: 'Stadt Moers',

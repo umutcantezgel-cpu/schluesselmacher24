@@ -33,7 +33,8 @@ Kein Treffer nennt die Anschaltrichtlinie der Region 10, die Kostenersatzsatzung
 2. Schlüsselschalter an Schiebetüren und beidseitig sperrbare Zugangstüren.
 3. Wo die Schließung der Feuerwehr sitzt und wie sie freigegeben wird.
 4. Die Pauschalen nach Fehlalarm und den Stundensatz der Brandschutzberatung seit Januar 2026.
-5. Ensemble Altstadt und Genehmigung für Putz und Anstrich nach der Fassadensatzung.
+5. Ensemble Altstadt und Genehmigungsvorbehalt für Putz und Anstrich nach der Fassadensatzung von 1995, mit dem Hinweis,
+   dass seine Fortgeltung neben der heutigen Bauordnung nicht geprüft ist (Gegenprüfung IN2).
 6. Garagen, Stellplätze, Fluktuation und Neubau der GWG.
 
 Ergebnis: Der Hub trägt eigene, belegte Inhalte, die die ersten Treffer nicht bieten. Probe bestanden.
