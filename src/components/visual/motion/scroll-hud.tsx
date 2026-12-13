@@ -1,8 +1,11 @@
 'use client';
 
-import { m, useScroll, useSpring } from 'framer-motion';
+import dynamic from 'next/dynamic';
 
 import { useBewegung } from './use-bewegung';
+
+/** Rückfall mit Feder, nur für Browser ohne Scroll-Timeline nachgeladen (Z-09, A-164). */
+const Linie = dynamic(() => import('./scroll-hud-linie').then((modul) => modul.ScrollHudLinie), { ssr: false });
 
 /**
  * Scroll-HUD (Motion-Paket M7): 2 px hohe Fortschrittslinie ganz oben, folgt dem Lesefortschritt der Seite
@@ -24,17 +27,4 @@ export function ScrollHud() {
     );
   }
   return <Linie />;
-}
-
-function Linie() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 300, damping: 35, restDelta: 0.001 });
-  return (
-    <m.div
-      aria-hidden="true"
-      data-nicht-drucken=""
-      style={{ scaleX, originX: 0 }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 bg-accent"
-    />
-  );
 }

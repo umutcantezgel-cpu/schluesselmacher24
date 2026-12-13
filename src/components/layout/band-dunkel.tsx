@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { Bildrahmen, type BildrahmenProps } from '@/components/ui/bildrahmen';
 import { GlyphUhr } from '@/components/visual/glyphen/uhr';
 import { IrisReveal } from '@/components/visual/motion/iris-reveal';
+import { BandDunkelBuehneSpaet } from '@/components/visual/motion/spaet-buehnen';
 import { cn } from '@/lib/cn';
 
-import { BandDunkelBuehne, type BandDekor } from './band-dunkel-buehne';
+import type { BandDekor } from './band-dunkel-buehne';
 import { BandSignatur } from './band-signatur';
 
 /*
@@ -46,7 +47,7 @@ export function BandDunkel({ titel, lead, aktionen, zeilen, bildId, foto, childr
   return (
     <section id={id} aria-labelledby={titelId} className={cn('flaeche-dunkel w-full', className)}>
       <div className="relative isolate [background:inherit]">
-        <BandDunkelBuehne dekor={schmuck} />
+        <BandDunkelBuehneSpaet dekor={schmuck} />
         <div className="shell py-12 lg:pt-[88px] lg:pb-16">
           <div className={cn(mitBild && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,695px)] lg:items-center lg:gap-12')}>
             <div className={cn(mitBild ? 'lg:max-w-[465px]' : 'max-w-[720px]')}>

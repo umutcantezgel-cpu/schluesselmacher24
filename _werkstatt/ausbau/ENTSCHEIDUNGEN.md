@@ -2194,3 +2194,41 @@ Lieferung des Nutzers über eine lokale Sitzung: 46 JPEG aus „Neuer Ordner mit
 - Browser in Produktion bei 390 und 1440 px auf /, /kundenservice, /informationsportal, /shop, /schluessel-nach-code,
   /ki-berater und /gibt-es-nicht: Status 200 (404 auf der Fehlerseite), kein seitliches Scrollen, 0 Konsolenfehler
   außer dem 404 der Fehlerseite; die Fehlerseite trägt `x-robots-tag: noindex, nofollow` und Meta noindex.
+
+## A-164 · Auftrag „10/10“: Bilder, LCP, Kaufweg, Thin Content, Live-Reife (2026-12-13 17:20, Orchestrator)
+
+Auftrag des Nutzers vom 13.12. (16:42): F01a, K31a, K36a neu erzeugen; dann fünf Hebel (Bilder, LCP ≤ 2,5 s auf `/`,
+Kaufweg, Thin Content, End-to-End-Härtung mit Go-Live-Liste).
+
+**H1 Bilder.** Entscheidung: Die drei Bilder entstehen wie Runde 9 in Chrome (`gemini-json/runde9/START-CHROME-REST.md`).
+Die Bildmodelle der Vercel AI Gateway (openai/gpt-image-2, bfl/flux-3.1-image, meta/muse-image-1.0) antworten im
+Free Tier mit 403; Guthaben zu kaufen ist ein Kauf und braucht das OK des Nutzers (§11). Bis dahin bleiben F01 auf
+der Startseite und die Artikel Querriegelschloss und Feststellanlage ohne Bild (BILD_FOLGT).
+
+**H2 LCP.** Ursache belegt mit Lantern-Debugspuren und Szenarien auf denselben Artefakten (Lighthouse 12.6.1, `-A`):
+- Lokal läuft `next start` über HTTP/1.1 mit sechs Verbindungen. Alle 16 Skripte laden lokal vor dem ersten Zeichnen
+  fertig. Ihr Auswertungsschritt ist kürzer als 10 ms und fällt aus dem Graphen. Deshalb zählt Lantern jedes Skript
+  als renderblockierend.
+- Szenarien vom Ausgangsstand (simuliertes LCP 3.043 ms): ohne framer-motion 2.968, ohne Schrift 2.967, nur React
+  und Router 2.818, ganz ohne JS 2.483, ohne JS und Schrift 1.850, Dokument halb so groß 2.893.
+- Dieselbe Seite über HTTP/2 mit einer Verbindung, wie Vercel ausliefert: 2.479 ms; dazu ohne framer-motion 2.329 ms.
+
+Entscheidung: Die schmückenden Bühnen (Hero-Parallax, Band mit Lichtpunkten, Oszilloskop und HUD, Feder-Rückfall
+der Scroll-Linie) laden per `next/dynamic` erst, wenn sie erscheinen (`src/components/visual/motion/spaet-buehnen.tsx`,
+`scroll-hud-linie.tsx`). Mobil und bei „ruhig“ lädt ihr Code gar nicht. Das spart 6 KB gzip auf jeder Seite; sichtbar
+ändert sich nichts.
+
+Nicht umgesetzt, mit Grund:
+- `content-visibility` brachte im Proxy-Versuch nur 50 bis 100 ms. Es birgt Risiken für Karussellmaße und
+  Sprungmarken.
+- Kein Abschalten von `inlineCss` (A-071): Die Lantern-Rechnung bestätigt den Vorteil.
+- Kein Umbau der Federn in Kacheln und Magnet-Knöpfen.
+
+Messung nachher, lokaler Produktions-Build:
+- Simulation (A-032, A-069): Median 3.069 ms aus 4 von 5 Läufen, Rauschen 2.901 bis 3.622; vorher 2.912.
+- Echte Drosselung: LCP 1.817 ms, CLS 0,001.
+- Bei 390 und 1440 px nach Scrollen CLS 0; mobil keine Anfrage nach Motion-Bildern.
+
+Z-09 bleibt bei MA-91: Mit HTTP/1.1 und React plus Router im ersten Paket ist ≤ 2,5 s in der lokalen Simulation
+nicht erreichbar. Über das Protokoll der Produktion rechnet dieselbe Simulation 2,48 s. Das Budget lockert der
+Lauf nicht (G8).

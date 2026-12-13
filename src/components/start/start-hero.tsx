@@ -4,9 +4,8 @@ import type { ReactNode } from 'react';
 import { bildAusRegister } from '@/bilder/register';
 import { KineticMaskText } from '@/components/visual/motion/kinetic-mask-text';
 import { motionStyle } from '@/components/visual/motion/motion-style';
+import { StartHeroBuehne } from '@/components/visual/motion/spaet-buehnen';
 import { Profillinie } from '@/components/visual/profillinie';
-
-import { StartHeroMotion } from './start-hero-motion';
 
 /*
  * Hero der Startseite (Dokument 08, Abschnitt 4; D-HERO H01; Fusionslauf).
@@ -20,7 +19,7 @@ import { StartHeroMotion } from './start-hero-motion';
  * Die 36 px der Profillinie (Z5) gehen ab lg vom oberen Abstand ab (60 statt 96 px).
  * Motion-Paket M1: Die H1 steigt Wort für Wort aus der Maske, Lead und Aktionen folgen gestaffelt
  * (reines CSS, ohne JavaScript und bei „ruhig“ sofort da). Nur mit Bild kommt die Bühne dazu
- * (`StartHeroMotion`); ohne Bild bleibt die dunkle Fläche allein.
+ * (`StartHeroMotion`, nachgeladen über `StartHeroBuehne`); ohne Bild bleibt die dunkle Fläche allein.
  * Ladebewegung (DESIGN.md, Bewegung; Z5): Unter der H1 zeichnet sich das Schlüsselprofil der Frage als Linie,
  * danach steigen die Aufgaben-Kacheln ein (`LADEBEWEGUNG`). Beides ist CSS und hält seinen Platz von Anfang an,
  * also ohne Layoutverschiebung; bei „ruhig“ und ohne JavaScript steht alles sofort da.
@@ -68,7 +67,7 @@ export function StartHero({ titel, lead, aktionen, bildId = 'H01', titelId = 'st
     <section aria-labelledby={titelId} className="flaeche-dunkel relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <HeroBild bildId={bildId} />
-        {mitBild ? <StartHeroMotion /> : null}
+        {mitBild ? <StartHeroBuehne /> : null}
       </div>
       <div className="shell pb-[80px] pt-10 lg:min-h-[560px] lg:pb-[168px] lg:pt-[60px]">
         <div className="max-w-[695px]">
