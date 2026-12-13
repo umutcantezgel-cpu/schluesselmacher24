@@ -173,3 +173,11 @@ Vor dem Livegang am 13.12.2026 liefen die DB-Tests (`sicher.sh --pg -- npx vites
 an. Alle Eingaben des Tests sind mit `main` vor dem Livegang identisch, der Fehlschlag besteht also schon dort. Shop und
 Seed gehören nicht zum Auftrag „Lokal“, deshalb ist nichts geändert. Standardannahme: Der Orchestrator zieht die
 Erwartung des Tests auf den Rubrikenbaum aus A-155 nach.
+
+## ML-019 · Zur Kenntnis im Orchestrator: Großstädte in Menü und Fuß
+
+Auf Anweisung des Inhabers stehen die 58 Großstädte jetzt im Menü (eigener Bereich nach den fünf Gruppen) und
+zugeklappt im Fuß (L-063). Geändert sind in `src/components/layout/menue.tsx` und `site-footer.tsx` je ein Import und
+eine Zeile, in `menue.test.tsx` die Zahl der Bereiche (fünf Gruppen und die Großstädte). Alles Weitere liegt in
+`src/components/lokal` und `src/lib/lokal`. Bitte beim nächsten Zusammenführen mit `main` übernehmen; wer Menü oder Fuß
+umbaut, hängt die beiden Bausteine wieder an dieselbe Stelle.

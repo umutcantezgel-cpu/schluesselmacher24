@@ -14,6 +14,7 @@ import {
 } from 'react';
 import Link from 'next/link';
 
+import { GROSSSTAEDTE_BEREICH } from '@/components/lokal/grossstaedte-menue';
 import { Seitensuche } from '@/components/suche/seitensuche';
 import { GlyphKalender } from '@/components/visual/glyphen/kalender';
 import { GlyphKreuz } from '@/components/visual/glyphen/kreuz';
@@ -243,7 +244,8 @@ export interface MenueProps {
 }
 
 export function Menue({ offen, onSchliessen, gruppen, pathname, erreichbarkeit, telefon, shop, rueckfokus }: MenueProps) {
-  const baum = useMemo(() => menueBaum(gruppen), [gruppen]);
+  // Großstädte als eigener Bereich nach den fünf Gruppen (L-063, Auftrag „Lokal“).
+  const baum = useMemo(() => [...menueBaum(gruppen), GROSSSTAEDTE_BEREICH], [gruppen]);
   const breit = useSyncExternalStore(breitAbonnieren, breitJetzt, breitServer);
   const basis = useId();
 

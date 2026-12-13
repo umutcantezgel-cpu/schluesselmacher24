@@ -8,6 +8,7 @@ import { FOOTER_CONTENT, FOOTER_LEGAL, NAV_AREAS, WIDERRUF_BUTTON, type NavLink 
 import { jahrInBerlin } from '@/lib/berliner-zeit';
 import { anbieterZeilen, kontakt, standort } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
+import { GrossstaedteFuss } from '@/components/lokal/grossstaedte-fuss';
 import { Erreichbarkeit } from '@/components/vertrauen/erreichbarkeit';
 import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { BILDREGISTER } from '@/bilder/register';
@@ -217,6 +218,9 @@ export async function SiteFooter() {
             </ul>
           </FussSpalte>
         </div>
+
+        {/* Großstädte nach Bundesland, aufklappbar (L-063, Auftrag „Lokal“). */}
+        <GrossstaedteFuss />
 
         <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-small text-foreground-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {jahrInBerlin()} SCHLÜSSELMACHER24</p>

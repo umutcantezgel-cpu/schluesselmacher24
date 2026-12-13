@@ -10,6 +10,8 @@ import { ERREICHBARKEIT_STANDARD } from '@/lib/erreichbarkeit';
 import { formatNumber } from '@/lib/format';
 import { navigationsGruppen, shopMenue, type ShopMenue } from '@/lib/navigation';
 
+import { GROSSSTAEDTE_BEREICH } from '@/components/lokal/grossstaedte-menue';
+
 import { istSeite, Menue, MENUE_ID, menueBaum, RUBRIKEN_TITEL, startAuswahl, WEITERE_TITEL } from './menue';
 
 vi.mock('next/link', () => ({
@@ -37,6 +39,8 @@ vi.mock('@/components/suche/seitensuche', () => ({
 const QUELLE = readFileSync(path.join(process.cwd(), 'src/components/layout/menue.tsx'), 'utf8');
 const gruppen = navigationsGruppen(defaults.rubriken());
 const baum = menueBaum(gruppen);
+/** Schalter der Ebene 1: die fünf Gruppen aus G-08, danach die Großstädte (L-063, Auftrag „Lokal“). */
+const BEREICHE_IM_MENUE = baum.length + 1;
 
 /* Erfundene Testdaten (G4) */
 const TELEFON = { anzeige: '01234 567890', href: 'tel:+491234567890' };
@@ -377,8 +381,8 @@ describe('Menü ab 1024 px: drei Spalten im Drill-down', () => {
     const spalte1 = panel().querySelector('ul[aria-label="Bereiche"]')!;
     expect(spalte1.className).toContain('flaeche-dunkel w-[300px]');
     const schalter = Array.from(spalte1.querySelectorAll('button'));
-    expect(schalter.map((b) => b.textContent)).toEqual(baum.map((b) => b.label));
-    expect(schalter.map((b) => b.getAttribute('aria-expanded'))).toEqual(['true', 'false', 'false', 'false', 'false']);
+    expect(schalter.map((b) => b.textContent)).toEqual([...baum.map((b) => b.label), GROSSSTAEDTE_BEREICH.label]);
+    expect(schalter.map((b) => b.getAttribute('aria-expanded'))).toEqual(['true', 'false', 'false', 'false', 'false', 'false']);
     expect(schalter[0].className).toContain('bg-surface before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-accent');
     expect(schalter[1].className).not.toContain('before:bg-accent');
     for (const b of schalter) {
@@ -446,7 +450,7 @@ describe('Menü unter 1024 px: Vollbild von rechts, Ebenen schieben nach', () =>
     const nav = panel().querySelector('nav[aria-label="Hauptnavigation"]')!;
     expect(nav.querySelector('form[role="search"]')?.getAttribute('data-variante')).toBe('menue');
     const bereiche = Array.from(nav.querySelectorAll('ul[aria-label="Bereiche"] > li > button'));
-    expect(bereiche).toHaveLength(5);
+    expect(bereiche).toHaveLength(BEREICHE_IM_MENUE);
     for (const b of bereiche) {
       expect(b.getAttribute('aria-expanded')).toBe('false');
       expect(b.className).toContain('min-h-14');
@@ -542,12 +546,12 @@ describe('Menü unter 1024 px: Block Shop am Anfang (A-110)', () => {
     expect(abschnitt.nextElementSibling?.querySelector('form[role="search"]')).not.toBeNull();
   });
 
-  it('die Zeilen sind Textlinks, keine Schalter; die Bereiche bleiben fünf Schalter', () => {
+  it('die Zeilen sind Textlinks, keine Schalter; die Bereiche bleiben Schalter', () => {
     zeichnen({ shop: SHOP });
     oeffnen();
     const abschnitt = panel().querySelector('section[aria-labelledby]')!;
     expect(abschnitt.querySelectorAll('button')).toHaveLength(0);
-    expect(panel().querySelectorAll('ul[aria-label="Bereiche"] > li > button')).toHaveLength(5);
+    expect(panel().querySelectorAll('ul[aria-label="Bereiche"] > li > button')).toHaveLength(BEREICHE_IM_MENUE);
   });
 
   it('markiert die aktuelle Seite mit aria-current, Anker auf der Übersicht nicht', () => {
@@ -585,6 +589,6 @@ describe('Menü unter 1024 px: Block Shop am Anfang (A-110)', () => {
     oeffnen();
     expect(panel().querySelector('section[aria-labelledby]')).toBeNull();
     expect(panel().querySelector('a[href="/shop"]')).toBeNull();
-    expect(panel().querySelectorAll('ul[aria-label="Bereiche"] > li > button')).toHaveLength(5);
+    expect(panel().querySelectorAll('ul[aria-label="Bereiche"] > li > button')).toHaveLength(BEREICHE_IM_MENUE);
   });
 });
