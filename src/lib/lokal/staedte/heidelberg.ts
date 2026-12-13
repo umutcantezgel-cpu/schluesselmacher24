@@ -18,7 +18,7 @@ export const HEIDELBERG: StadtHub = {
   stand: '2026-12-13',
   titel: 'Zwei Generalhauptschlüssel im Depot, Haustüren in geschützten Gesamtanlagen: Schließtechnik für Heidelberg',
   kurzantwort:
-    'In Heidelberg liegen im Feuerwehr-Schlüsseldepot zwei Generalhauptschlüssel des Gebäudes, und die Schließung der Feuerwehr wird mindestens acht Wochen vor der Aufschaltung beantragt. Die Schließanlage mit den beiden Halbzylindern fürs Depot fertigen wir in {werkstatt}, weitere Schlüssel zu einer bestehenden Anlage nur gegen Vorlage ihrer Sicherungskarte.',
+    'In Heidelberg liegen im Feuerwehr-Schlüsseldepot zwei Generalhauptschlüssel des Gebäudes, und die Schließung der Feuerwehr wird mindestens acht Wochen vor der Aufschaltung beantragt. Die Schließanlage mit den beiden Halbzylindern fürs Depot fertigen wir in {werkstatt}, weitere Schlüssel zu einer bestehenden Anlage nur gegen Vorlage ihrer Sicherungskarte, des Berechtigungsausweises dieser Anlage.',
   informationsgewinn: [
     'Dass die Heidelberger Feuerwehr zwei Generalhauptschlüssel in zwei überwachten Halbzylindern verlangt und das Depot erst verriegelt, wenn beide eingelegt sind.',
     'Welche Zylinder und Schlösser nur über den Antrag bei der Feuerwehr kommen und was das Gebäude selbst stellen muss.',
@@ -32,7 +32,7 @@ export const HEIDELBERG: StadtHub = {
     {
       id: 'depot-heidelberg',
       titel: 'Zwei Generalhauptschlüssel, zwei überwachte Halbzylinder: das Heidelberger Depot',
-      lead: 'Maßgeblich sind die Technischen Anschlussbedingungen der Feuerwehr Heidelberg für Brandmeldeanlagen, Stand 10/2015, ein Abschnitt aktualisiert am 5. Mai 2020. Aufgeschaltet wird nur auf die Empfangszentrale der Leitstelle der Berufsfeuerwehr.',
+      lead: 'Im Feuerwehr-Schlüsseldepot, einem kleinen Tresor außen am Gebäude, liegen die Schlüssel, mit denen die Feuerwehr bei Alarm hineinkommt. Seine Ausstattung legen die Technischen Anschlussbedingungen der Feuerwehr Heidelberg für Brandmeldeanlagen fest, Stand 10/2015, ein Abschnitt aktualisiert am 5. Mai 2020. Die Brandmeldeanlage wird dabei nur auf die Leitstelle der Berufsfeuerwehr aufgeschaltet, also über eine Alarmleitung mit ihr verbunden.',
       teile: [
         {
           art: 'regeln',
@@ -40,19 +40,19 @@ export const HEIDELBERG: StadtHub = {
             {
               fundstelle: 'Ziffer 3.2 TAB Heidelberg',
               geltung: 'Schloss der Innentür',
-              text: 'Die Innentür des Depots bekommt ein vom VdS anerkanntes Doppelbart-Umstellschloss als Zuhaltungsschloss. Es muss die Schließung der Feuerwehr Heidelberg zulassen.',
+              text: 'Die Innentür des Depots bekommt ein vom VdS anerkanntes Doppelbart-Umstellschloss als Zuhaltungsschloss. Das ist ein Kastenschloss, das die Schließung der Feuerwehr Heidelberg zulassen muss, also deren eigene Schlüssel, die nur die Feuerwehr besitzt.',
               belege: ['hd-tab'],
             },
             {
               fundstelle: 'Ziffer 3.2',
               geltung: 'Zwei Generalhauptschlüssel',
-              text: 'Im Depot liegen zwei Generalhauptschlüssel des Objekts, jeder in einem eigenen überwachten Profilhalbzylinder der Objektschließanlage. Mit ihnen muss sich jeder überwachte Bereich öffnen lassen.',
+              text: 'Im Depot liegen zwei Generalhauptschlüssel des Objekts, also Schlüssel, die jede Tür der Schließanlage öffnen. Jeder steckt in einem eigenen überwachten Profilhalbzylinder der Objektschließanlage, einem Zylinder mit nur einer Schlüsselseite. Mit ihnen muss sich jeder überwachte Bereich öffnen lassen.',
               belege: ['hd-tab'],
             },
             {
               fundstelle: 'Ziffer 3.2',
               geltung: 'Überwachung',
-              text: 'Beide Halbzylinder melden, ob ihr Schlüssel wieder eingelegt ist. Das Depot verriegelt sich erst, wenn beide Schlüssel eingelegt und gesichert sind.',
+              text: 'Beide Halbzylinder melden, ob ihr Schlüssel wieder eingelegt ist. Das Depot verriegelt sich erst, wenn beide Schlüssel eingelegt und gesichert sind. Öffnen lässt es sich nur, wenn die Anlage den Alarm zur Feuerwehr auslöst.',
               belege: ['hd-tab'],
             },
             {
@@ -64,7 +64,7 @@ export const HEIDELBERG: StadtHub = {
             {
               fundstelle: 'Ziffer 3.2',
               geltung: 'Transponder und Karten',
-              text: 'Elektronische Schlüssel, Transponder und Schließkarten können nur unter bestimmten Voraussetzungen zugelassen werden, ebenfalls erst nach Zustimmung der Feuerwehr.',
+              text: 'Elektronische Schlüssel, Transponder, die per Funk öffnen, und Schließkarten können nur unter bestimmten Voraussetzungen zugelassen werden, ebenfalls erst nach Zustimmung der Feuerwehr.',
               belege: ['hd-tab'],
             },
             {
@@ -79,7 +79,7 @@ export const HEIDELBERG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Beide Generalhauptschlüssel bleiben dauerhaft im Depot. Bestellen Sie deshalb für Hausverwaltung und Haustechnik weitere Generalhauptschlüssel gleich mit der Anlage, damit niemand einen der beiden herausnehmen muss.',
+          text: 'Das Depot öffnet nur zusammen mit dem Alarm, die beiden Generalhauptschlüssel darin stehen Ihnen also im Alltag nicht zur Verfügung. Planen Sie eigene Generalhauptschlüssel für Hausverwaltung und Haustechnik deshalb gleich mit der Anlage, und nur so viele, wie wirklich gebraucht werden.',
         },
       ],
     },
@@ -99,7 +99,7 @@ export const HEIDELBERG: StadtHub = {
             },
             {
               titel: 'Freigabe und Angebot',
-              text: 'Nach der Freigabe leitet die Feuerwehr den Antrag an den Konzessionär der Stadt weiter. Er meldet sich danach bei Ihnen für Angebot und Auftrag.',
+              text: 'Nach der Freigabe leitet die Feuerwehr den Antrag an das Unternehmen weiter, das für die Stadt die Feuerwehrschließung liefert. Es meldet sich danach bei Ihnen für Angebot und Auftrag.',
               belege: ['hd-tab'],
             },
             {
@@ -109,7 +109,7 @@ export const HEIDELBERG: StadtHub = {
             },
             {
               titel: 'Schloss für das Depot',
-              text: 'Das Kastenumstellschloss für das Depot darf auch der Errichter der Anlage beistellen. Es muss dann zusammen mit dem Depot zugelassen sein.',
+              text: 'Das Umstellschloss für die Depottür darf auch der Errichter der Brandmeldeanlage beistellen. Es muss dann zusammen mit diesem Depot zugelassen sein.',
               belege: ['hd-tab'],
             },
           ],
@@ -120,7 +120,7 @@ export const HEIDELBERG: StadtHub = {
           spalten: ['Einsatz', 'Bauform'],
           zeilen: [
             { zellen: ['Feuerwehr-Schlüsseldepot', 'Kasten-Umstellschloss'], belege: ['hd-antrag'] },
-            { zellen: ['Freischaltelement, etwa einen halben Meter neben dem Depot', 'Profilhalbzylinder'], belege: ['hd-antrag', 'hd-tab'] },
+            { zellen: ['Freischaltelement etwa einen halben Meter neben dem Depot, mit dem die Feuerwehr die Anlage von außen auslöst', 'Profilhalbzylinder'], belege: ['hd-antrag', 'hd-tab'] },
             { zellen: ['Informationszentrum, Anzeigetableau, Bedienfeld und Gebäudefunk-Bedienfeld', 'Profilhalbzylinder'], belege: ['hd-antrag'] },
             { zellen: ['Schlüsselschrank und Schlüsselrohrdepot der Feuerwehr', 'Profilhalbzylinder'], belege: ['hd-antrag'] },
             { zellen: ['Sicherung von Leiter und Plattenheber', 'Profilhalbzylinder'], belege: ['hd-antrag', 'hd-tab'] },
@@ -133,11 +133,11 @@ export const HEIDELBERG: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Am Feuerwehr-Informationszentrum öffnet die Feuerwehrschließung beide Türflügel. Eine zweite Schließung des Betreibers ist nur für den rechten Flügel vorgesehen.',
+              text: 'Das Feuerwehr-Informationszentrum ist der Schrank für Laufkarten und Feuerwehrpläne. Dort öffnet die Feuerwehrschließung beide Türflügel, eine zweite Schließung des Betreibers ist nur für den rechten Flügel vorgesehen.',
               belege: ['hd-tab'],
             },
             {
-              text: 'Leitern für Zwischendecken und Plattenheber für Doppelböden bekommen einen Sicherungsmechanismus mit Feuerwehrschließung. Die Laufkarten weisen darauf hin, sie mitzunehmen.',
+              text: 'Leitern für Zwischendecken und Plattenheber für Doppelböden bekommen einen Sicherungsmechanismus mit Feuerwehrschließung. Auf den Laufkarten, den Einsatzplänen für den Weg zum auslösenden Melder, steht der Hinweis, sie mitzunehmen.',
               belege: ['hd-tab'],
             },
             {
@@ -149,7 +149,7 @@ export const HEIDELBERG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Was die Schließung Heidelberg trägt, bestellen Sie nicht bei uns, sondern über den Antrag bei der Feuerwehr. Von uns kommen die Schließanlage des Gebäudes und die beiden Halbzylinder mit Generalhauptschlüsseln fürs Depot.',
+          text: 'Unser Rat: Was die Schließung Heidelberg trägt, bestellen Sie nicht bei uns, sondern über den Antrag bei der Feuerwehr. Bei uns können Sie die Schließanlage des Gebäudes und die beiden Halbzylinder mit Generalhauptschlüsseln fürs Depot bestellen, zu einer bestehenden Anlage gegen Vorlage ihrer Sicherungskarte.',
         },
       ],
     },
@@ -165,7 +165,7 @@ export const HEIDELBERG: StadtHub = {
               art: 'antrag',
               zahl: '8',
               einheit: 'Wochen vor dem geplanten Aufschalttermin, mindestens',
-              text: 'Bis dahin beantragen Sie bei der Feuerwehr die Freigabe aller Schließungen für die Anlage. Mit derselben Frist geht der formlose Antrag auf Aufschaltung an einen Konzessionär der Stadt.',
+              text: 'Bis dahin beantragen Sie bei der Feuerwehr die Freigabe aller Schließungen für die Anlage. Mit derselben Frist geht der formlose Antrag auf Aufschaltung an eines der beiden Unternehmen, die für die Stadt die Alarmübertragung zur Feuerwehr betreiben.',
               belege: ['hd-tab'],
             },
             {
@@ -197,7 +197,7 @@ export const HEIDELBERG: StadtHub = {
               belege: ['hd-tab', 'hd-fwks'],
             },
             {
-              text: 'Ihr Kostenverzeichnis nennt unter Posten 4.3 für Leistungen zu Schlüsseldepots Stundensätze je Person: 58 Euro im mittleren, 70 Euro im gehobenen und 93 Euro im höheren Dienst. Je Kommandowagen kommen 16 Euro hinzu.',
+              text: 'Ihr Kostenverzeichnis nennt unter Posten 4.3 für Leistungen zu Schlüsseldepots Stundensätze je Person: 58 Euro im mittleren, 70 Euro im gehobenen und 93 Euro im höheren Dienst. Je Kommandowagen kommen 16 Euro je Stunde hinzu.',
               belege: ['hd-kosten'],
             },
             {
@@ -211,7 +211,7 @@ export const HEIDELBERG: StadtHub = {
     {
       id: 'gesamtanlagen-heidelberg',
       titel: 'Alt-Heidelberg und Weststadt: Haustür, Einfriedung und Hof in einer geschützten Gesamtanlage',
-      lead: 'Zwei Gebiete hat die Stadt durch Satzung als Gesamtanlage unter Denkmalschutz gestellt: die Altstadt zwischen Sofienstraße und Karlstor mit Schloss und Neckarufern seit 2004 und die gründerzeitliche Weststadt seit 2012.',
+      lead: 'Zwei Gebiete hat die Stadt durch Satzung als Gesamtanlage unter Denkmalschutz gestellt, geschützt ist dort jeweils das Bild des ganzen Gebiets. Das sind die Altstadt zwischen Sofienstraße und Karlstor mit Schloss und Neckarufern seit 2004 und die gründerzeitliche Weststadt seit 2012.',
       teile: [
         {
           art: 'tabelle',
@@ -237,7 +237,7 @@ export const HEIDELBERG: StadtHub = {
             {
               zellen: [
                 'Einfriedung und Hof',
-                'nicht eigens genannt',
+                'Einfriedung nicht eigens genannt, als bauliche Anlage aber genehmigungspflichtig, auch ohne Baugenehmigung (§ 4 Abs. 1 Buchst. a); Höfe nicht genannt',
                 'Einfriedungen sowie Hofanlagen und ihre Nebengebäude genehmigungspflichtig (§ 4 Abs. 1 Buchst. b und c)',
               ],
               belege: ['hd-gass-alt', 'hd-gass-west'],
@@ -277,11 +277,11 @@ export const HEIDELBERG: StadtHub = {
               belege: ['hd-verfahren'],
             },
             {
-              text: 'Welche Unterlagen nötig sind, hängt vom Einzelfall ab, zum Beispiel eine Beschreibung der Maßnahme mit Materialangaben. Die Stadt rät, sich früh an die untere Denkmalschutzbehörde zu wenden.',
+              text: 'Welche Unterlagen nötig sind, hängt vom Einzelfall ab, zum Beispiel eine Beschreibung der Maßnahme mit Materialangaben. Die Verfahrensbeschreibung rät, sich früh an die untere Denkmalschutzbehörde zu wenden.',
               belege: ['hd-verfahren'],
             },
             {
-              text: 'Zuständig ist in Heidelberg das Amt für Baurecht und Denkmalschutz im Palais Prinz Carl am Kornmarkt.',
+              text: 'Zuständig ist in Heidelberg das Amt für Baurecht und Denkmalschutz im Prinz Carl am Kornmarkt.',
               belege: ['hd-denkmalamt'],
             },
           ],
@@ -296,7 +296,7 @@ export const HEIDELBERG: StadtHub = {
     {
       id: 'handschuhsheim-heidelberg',
       titel: 'Handschuhsheim: Haustür nur aus Holz, Hoftor erhalten',
-      lead: 'Für den Ortskern von Handschuhsheim gilt die Gestaltungssatzung vom 23. Januar 2003. Als historisch gilt dort, was vor 1914 entstanden ist.',
+      lead: 'Für den alten Ortsteil Handschuhsheim gilt die Gestaltungssatzung, beschlossen am 23. Januar 2003. Als historisch gilt dort, was vor 1914 entstanden ist.',
       teile: [
         {
           art: 'regeln',
@@ -337,17 +337,17 @@ export const HEIDELBERG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Weil die Holztür bleibt, wechseln Sie in Handschuhsheim eher Zylinder und Schloss als die Tür. Nimmt das Schloss am Hoftor einen Profilzylinder auf, kann es mit der Haustür gleichschließend in eine Anlage kommen.',
+          text: 'Historische Haustüren müssen bleiben, neue nur aus Holz sein. Deshalb wechseln Sie in Handschuhsheim eher Zylinder und Schloss als die Tür. Nimmt das Schloss am Hoftor einen Profilzylinder auf, kann es in dieselbe Anlage kommen und mit dem Haustürschlüssel schließen.',
         },
       ],
     },
     {
       id: 'bestand-heidelberg',
-      titel: 'GGH-Bestand, Mieterwechsel und Wohnheime in Heidelberg',
+      titel: 'Größte Vermieterin der Stadt: GGH-Wohnungen und Mieterwechsel in Heidelberg',
       teile: [
         {
           art: 'zahlen',
-          hinweis: 'Quellen sind die Pressemitteilung der GGH zum Jahresabschluss 2025 und die Statistik des Deutschen Studierendenwerks, nicht unsere eigenen Auftragsdaten.',
+          hinweis: 'Quelle ist die Pressemitteilung der GGH zum Jahresabschluss 2025, nicht unsere eigenen Auftragsdaten.',
           eintraege: [
             {
               art: 'ggh',
@@ -362,14 +362,7 @@ export const HEIDELBERG: StadtHub = {
               einheit: 'Prozent Fluktuation im GGH-Bestand 2025',
               text: 'Laut Pressemitteilung liegt der Wert unter dem Niveau der Vorjahre.',
               belege: ['hd-ggh'],
-              folge: 'Bei jedem Auszug geht es um Zylinder oder nachbestellte Schlüssel. In einer Schließanlage erledigt das der Vermieter, weil er die Sicherungskarte verwahrt.',
-            },
-            {
-              art: 'wohnheimplaetze',
-              zahl: '6.652',
-              einheit: 'Plätze in 61 Wohnheimen für Studierende in Heidelberg, Stichtag 1. Januar 2026',
-              text: 'Die Studierendenwerke stellen 4.342 davon, den Rest andere Träger. Gemessen an 32.997 Studierenden im Wintersemester 2025/26 liegt die Versorgungsquote bei 20,16 Prozent.',
-              belege: ['hd-dsw'],
+              folge: 'Fehlt bei einem Auszug ein Schlüssel, geht es um Zylinder oder nachbestellte Schlüssel. In einer Schließanlage erledigt das der Vermieter, weil er die Sicherungskarte verwahrt.',
             },
           ],
         },
@@ -484,15 +477,6 @@ export const HEIDELBERG: StadtHub = {
       stand: '29.07.2026',
       abgerufen: '2026-12-13',
       art: 'dokument',
-    },
-    {
-      id: 'hd-dsw',
-      titel: 'Wohnraum für Studierende, Statistische Übersicht 2026',
-      herausgeber: 'Deutsches Studierendenwerk',
-      url: 'https://www.studierendenwerke.de/fileadmin/user_upload/260916_DSW_Wohnen26_final.pdf',
-      stand: 'Stichtag 01.01.2026',
-      abgerufen: '2026-12-13',
-      art: 'statistik',
     },
   ],
 };

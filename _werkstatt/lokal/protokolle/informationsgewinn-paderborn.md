@@ -36,7 +36,7 @@ Keiner der zehn Treffer nennt die Aufschaltbedingungen des Kreises oder den Denk
    Viertelstunde und der Pauschale für Fehlauslösung.
 4. Der neue Denkmalbereich Schloß Neuhaus mit Erlaubnispflicht, Empfehlungen der Fibel zu Tür, Tor und Einfriedung
    und dem Vorgehen in vier Schritten, dazu der Hinweis, dass die Kernbereichssatzung Türen nicht regelt.
-5. Bestandszahlen der Genossenschaft, des Alanbrooke Quartiers und der Wohnheime mit Stichtag.
+5. Bestandszahlen der Genossenschaft und des Alanbrooke Quartiers. Die Wohnheimstatistik wurde nach der Gegenprüfung gestrichen, weil sie nichts zur Schließtechnik beiträgt.
 
 ## Abgrenzung
 

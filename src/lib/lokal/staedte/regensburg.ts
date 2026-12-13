@@ -19,7 +19,7 @@ export const REGENSBURG: StadtHub = {
   stand: '2026-12-13',
   titel: 'Holztür und alte Beschläge in der Altstadt, Feuerwehrschließung im Depot: Schließtechnik für Regensburg',
   kurzantwort:
-    'In der Regensburger Altstadt sind Haustüren aus Holz, und alte Türdrücker und Beschläge von kulturhistorischem Wert bleiben an Ort und Stelle. Zylinder und Generalschlüssel für Altstadthaus und Feuerwehrdepot entstehen in {werkstatt}, für eine bestehende Anlage nur gegen Vorlage ihrer Sicherungskarte.',
+    'In der Regensburger Altstadt sind Haustüren aus Holz, und alte Türdrücker und Beschläge von kulturhistorischem Wert bleiben an Ort und Stelle. Zylinder und Generalschlüssel für Altstadthaus und Feuerwehrdepot entstehen in {werkstatt}, für eine bestehende Anlage nur gegen Vorlage ihrer Sicherungskarte, des Ausweises zur Anlage.',
   informationsgewinn: [
     'Dass Haustüren in der Regensburger Altstadt aus Holz sein müssen und wertvolle alte Drücker und Beschläge an der Tür bleiben, und was das für den Zylinder heißt.',
     'Wann eine neue Haustür im Ensemble zusätzlich eine Erlaubnis der Denkmalbehörde braucht und dass diese nichts kostet.',
@@ -33,7 +33,7 @@ export const REGENSBURG: StadtHub = {
     {
       id: 'altstadt-regensburg',
       titel: 'Haustür aus Holz, Drücker und Beschläge bleiben: die Altstadtschutzsatzung im Welterbe Regensburg',
-      lead: 'Die Altstadt von Regensburg ist Welterbe der UNESCO. Für ihr denkmalgeschütztes Ensemble mit Stadtamhof gilt eine eigene Satzung über örtliche Bauvorschriften.',
+      lead: 'Die Altstadt von Regensburg ist Welterbe der UNESCO. Für dieses Ensemble, also die als Ganzes geschützte Altstadt mit Stadtamhof, gilt eine eigene Satzung über örtliche Bauvorschriften.',
       teile: [
         {
           art: 'regeln',
@@ -47,7 +47,7 @@ export const REGENSBURG: StadtHub = {
             {
               fundstelle: '§ 6 Abs. 4',
               geltung: 'Material der Haustür',
-              text: 'Haustüren werden ebenso wie Fenster aus Holz hergestellt. Nur Schaufenster und Ladentüren können auch als Metallkonstruktion zugelassen werden.',
+              text: 'Haustüren werden ebenso wie Fenster aus Holz hergestellt. Schaufenster und Ladentüren können auch als Metallkonstruktion zugelassen werden.',
               belege: ['rg-altstadt'],
             },
             {
@@ -69,18 +69,18 @@ export const REGENSBURG: StadtHub = {
               belege: ['rg-altstadt'],
             },
           ],
-          hinweis: 'Unsere Kurzfassung der Altstadtschutzsatzung vom 4. Dezember 2007, Stand der Änderung vom 2. Januar 2023. Vor einem Umbau gilt, was die Satzung selbst sagt.',
+          hinweis: 'Unsere Kurzfassung der Altstadtschutzsatzung vom 4. Dezember 2007 in der Fassung der Bekanntmachung im Amtsblatt Nr. 1 vom 2. Januar 2023. Vor einem Umbau gilt, was die Satzung selbst sagt.',
         },
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Fallen Drücker und Schild einer alten Tür unter die Erhaltungspflicht, bleiben sie an der Tür. Der neue Zylinder muss dann zur Lochung des vorhandenen Beschlags und zur Stärke des Türblatts passen. Messen Sie beides, bevor Sie bestellen.',
+          text: 'Fallen Drücker und Schild einer alten Tür unter die Erhaltungspflicht, bleiben sie an der Tür. Der neue Zylinder muss dann zur Lochung des Beschlags und zur Stärke von Türblatt und Beschlag passen. Hat der alte Beschlag nur ein Loch für einen Bartschlüssel, sprechen Sie uns vor der Bestellung an.',
         },
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Neben der Satzung gilt das Denkmalrecht weiter. Eine neue Haustür im Ensemble braucht eine Erlaubnis, wenn das Haus selbst Baudenkmal ist oder die Tür das Erscheinungsbild des Ensembles verändern kann (Art. 6 Abs. 1 Satz 3 BayDSchG).',
+              text: 'Neben der Satzung gilt das Denkmalrecht weiter. Eine neue Haustür im Ensemble braucht eine Erlaubnis, wenn das Haus selbst Baudenkmal ist. Dasselbe gilt, wenn sich die Tür auf das Erscheinungsbild des Ensembles auswirken kann (Art. 6 Abs. 1 Satz 3 BayDSchG).',
               belege: ['rg-altstadt', 'rg-baydschg'],
             },
             {
@@ -106,7 +106,7 @@ export const REGENSBURG: StadtHub = {
               belege: ['rg-altstadt'],
             },
             {
-              text: 'Seit dem 30. September 2025 gilt im ganzen Stadtgebiet die Einfriedungssatzung. Sie erlaubt Hecken oder offene Zäune bis 1,50 m einschließlich Sockel, abweichende örtliche Bauvorschriften wie die Altstadtschutzsatzung gehen ihr vor.',
+              text: 'Seit dem 30. September 2025 gilt im ganzen Stadtgebiet die Einfriedungssatzung. Sie verlangt Hecken oder offene Zäune, und Zäune dürfen einschließlich Sockel höchstens 1,50 m hoch sein. In Gewerbe- und Industriegebieten gilt das nicht, und abweichende örtliche Bauvorschriften wie die Altstadtschutzsatzung gehen ihr vor.',
               belege: ['rg-einfriedung'],
             },
             {
@@ -120,7 +120,7 @@ export const REGENSBURG: StadtHub = {
     {
       id: 'feuerwehrschliessung-regensburg',
       titel: 'Welcher Zylinder wohin gehört: die Schließung der Berufsfeuerwehr Regensburg an Depot, Bedienfeld und Laufkarten',
-      lead: 'Die Berufsfeuerwehr Regensburg regelt Depot und Feuerwehrschließung in ihren Technischen Anschlussbedingungen für Brandmeldeanlagen. Das Deckblatt nennt den Stand vom 9. Oktober 2024, die Kopfzeilen tragen noch den 2. Mai 2015.',
+      lead: 'Wie das Feuerwehr-Schlüsseldepot am Gebäude aussieht und wo die Feuerwehrschließung sitzt, zu der nur die Feuerwehr Schlüssel hat, regeln die Technischen Anschlussbedingungen der Berufsfeuerwehr Regensburg. Das Deckblatt nennt den Stand vom 9. Oktober 2024, die Kopfzeilen tragen noch den 2. Mai 2015.',
       teile: [
         {
           art: 'tabelle',
@@ -132,7 +132,7 @@ export const REGENSBURG: StadtHub = {
               belege: ['rg-tab'],
             },
             {
-              zellen: ['Freischaltelement', 'genormter Profilhalbzylinder 35 mm „Feuerwehr Regensburg“, Rosette gegen Vandalismus mit einem „F“', 'Kap. 7.3'],
+              zellen: ['Freischaltelement, der Schlüsselschalter außen, mit dem die Feuerwehr die Anlage auslöst', 'genormter Profilhalbzylinder 35 mm „Feuerwehr Regensburg“, Rosette gegen Vandalismus mit einem „F“', 'Kap. 7.3'],
               belege: ['rg-tab'],
             },
             {
@@ -144,19 +144,19 @@ export const REGENSBURG: StadtHub = {
               belege: ['rg-tab'],
             },
             {
-              zellen: ['Depot der Feuerwehr-Laufkarten, ab mehr als 50 Karten ein zweites', 'Feuerwehrschließung', 'Kap. 10.1'],
+              zellen: ['Depot der Feuerwehr-Laufkarten, also der Pläne, die zum ausgelösten Melder führen; ab mehr als 50 Karten ein zweites', 'Feuerwehrschließung', 'Kap. 10.1'],
               belege: ['rg-tab'],
             },
             {
-              zellen: ['Schlüsselschalter an einer Automatiktür im Zugang', 'Zylinder, der zum Generalhauptschlüssel passt', 'Kap. 2.8'],
+              zellen: ['Schlüsselschalter an einer Automatiktür im Zugang', 'Zylinder, der zum Generalhauptschlüssel passt, dem Schlüssel für alle Türen der Anlage', 'Kap. 2.8'],
               belege: ['rg-tab'],
             },
             {
-              zellen: ['Aufnahme im Depot', 'Objekthalbzylinder 30 mm mit Generalschließung, Einbau am Aufschalttermin', 'Anlage 1 Pkt. 7, Anlage 2 Pkt. 1'],
+              zellen: ['Aufnahme im Depot', 'Objekthalbzylinder 30 mm mit Generalschließung, Einbau an dem Termin, an dem die Anlage zur Feuerwehr aufgeschaltet wird', 'Anlage 1 Pkt. 7, Anlage 2 Pkt. 1'],
               belege: ['rg-tab-anlagen'],
             },
           ],
-          fussnote: 'Kapitel der TAB, Anlagen in der Datei vom 16. Mai 2025. Zylinder der Schließung „Feuerwehr Regensburg“ bestellt der Betreiber mit dem Antrag auf Freigabe der Schließung nach Anlage 3.',
+          fussnote: 'Kapitel der TAB, Anlagen in der Datei vom 16. Mai 2025. Ein Halbzylinder ist ein Profilzylinder mit nur einer Schlüsselseite. Zylinder der Schließung „Feuerwehr Regensburg“ bestellt der Betreiber mit dem Antrag auf Freigabe der Schließung nach Anlage 3.',
         },
         {
           art: 'absaetze',
@@ -186,7 +186,7 @@ export const REGENSBURG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Ein Knaufzylinder lässt sich auf der Knaufseite nicht mit dem Schlüssel bedienen. Für die Zugangstüren der Feuerwehr bestellen Sie deshalb Doppelzylinder in der Generalschließung, ebenso den Zylinder für den Schlüsselschalter.',
+          text: 'Ein Knaufzylinder lässt sich auf der Knaufseite nicht mit dem Schlüssel bedienen. Für die Zugangstüren der Feuerwehr bestellen Sie deshalb Doppelzylinder in der Generalschließung. In den Schlüsselschalter gehört ein Zylinder derselben Schließung in der Bauform, die der Schalter vorgibt, meist ein Halbzylinder.',
         },
       ],
     },
@@ -229,7 +229,7 @@ export const REGENSBURG: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Für die sichere Aufbewahrung ist die Berufsfeuerwehr nach der Erklärung nicht verantwortlich, für Gebrauch oder Verlust der Schlüssel haftet sie nicht. Schäden im Einsatz, die ein nicht hinterlegter Schlüssel verursacht, übernimmt sie ebenso wenig.',
+              text: 'Für die sichere Aufbewahrung ist die Berufsfeuerwehr nach der Erklärung nicht verantwortlich, für Gebrauch oder Verlust der Schlüssel haftet sie nicht. Für Schäden im Einsatz, die entstehen, weil ein Schlüssel nicht im Depot liegt, haftet sie ebenfalls nicht.',
               belege: ['rg-tab-anlagen'],
             },
             {
@@ -237,7 +237,7 @@ export const REGENSBURG: StadtHub = {
               belege: ['rg-tab-anlagen'],
             },
             {
-              text: 'Für Beratung im vorbeugenden Brandschutz berechnet die Feuerwehr nach ihrer Kostensatzung vom 14. Dezember 2023 je Stunde 79,00 Euro, für einen Ortstermin pauschal 51,00 Euro An- und Rückfahrt. Für „Lieferung und Einbau eines Profilhalbzylinders (35mm) anhand der Feuerbeschau“ nennt sie 200,00 Euro.',
+              text: 'Für Beratung im vorbeugenden Brandschutz berechnet die Feuerwehr nach ihrer Kostensatzung vom 14. Dezember 2023 je Stunde 79,00 Euro. Dazu zählt auch die Zeit für das Durchsehen der Unterlagen und für Schriftstücke, ein Ortstermin kostet pauschal 51,00 Euro für An- und Rückfahrt. Für „Lieferung und Einbau eines Profilhalbzylinders (35mm) anhand der Feuerbeschau“ nennt sie 200,00 Euro. Zu allen drei Beträgen kommt die Umsatzsteuer hinzu, die die Satzung seit dem 1. Januar 2025 für diese freiwilligen Leistungen erhebt.',
               belege: ['rg-kosten'],
             },
           ],

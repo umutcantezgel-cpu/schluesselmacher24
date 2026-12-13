@@ -25,7 +25,7 @@ export const HEILBRONN: StadtHub = {
     'Warum im Depot der Klasse 1 und im Schlüsselrohr kein Generalschlüssel liegen darf und wie der Antrag ohne Vereinbarung abläuft.',
     'Dass mit Löschanlage vier Generalhauptschlüssel ins Depot kommen und welche Zylinder die Feuerwehr selbst mitbringt.',
     'Dass Heilbronn nur passive Transponder und Codechips ohne Batterie annimmt und Codekarten wie Magnetstreifenkarten ausschließt.',
-    'Wie viele Wohnungen die städtische Gesellschaft hat und wie viele Wohnheimplätze es am Hochschulort gibt.',
+    'Wie viele Wohnungen, Gewerbeeinheiten und Stellplätze die städtische Gesellschaft hat und wie stark ihr Bestand 2024 gewachsen ist.',
   ],
   kopfzeichnung: null,
   umland: { radiusKm: 25, mindestEinwohner: 50_000 },
@@ -187,11 +187,11 @@ export const HEILBRONN: StadtHub = {
     },
     {
       id: 'bestand-heilbronn',
-      titel: 'Stadtsiedlung und Wohnheime: Heilbronner Bestand mit Stichtag',
+      titel: 'Wohnungen, Gewerbe, Garagen: der Bestand der Stadtsiedlung Heilbronn',
       teile: [
         {
           art: 'zahlen',
-          hinweis: 'Quellen sind der Beteiligungsbericht 2024 der Stadt Heilbronn und die Wohnraumstatistik des Deutschen Studierendenwerks.',
+          hinweis: 'Quelle ist der Beteiligungsbericht 2024 der Stadt Heilbronn, nicht unsere eigenen Auftragsdaten.',
           eintraege: [
             {
               art: 'stadtsiedlung',
@@ -200,13 +200,6 @@ export const HEILBRONN: StadtHub = {
               text: 'Anfang 2024 waren es 4.219, im Jahr kamen 109 durch Neubau und Modernisierung leerer Wohnungen hinzu. Die Gesellschaft vermietet außerdem 150 Gewerbeeinheiten und 3.389 Stellplätze oder Garagen.',
               belege: ['hn-beteiligung'],
               folge: 'Neue Häuser mit Garagen und Gewerbe lassen sich in einer gemeinsamen Schließanlage ordnen. Weitere Schlüssel bekommt dann nur, wer die Sicherungskarte vorlegt.',
-            },
-            {
-              art: 'wohnheimplaetze',
-              zahl: '455',
-              einheit: 'Plätze für Studierende in den drei Heilbronner Wohnheimen, Stand 1. Januar 2026',
-              text: 'Sämtliche Plätze stellt das Studierendenwerk. Damit steht für 4,62 Prozent der 9.851 Studierenden des Wintersemesters 2025/26 ein Wohnheimplatz bereit.',
-              belege: ['hn-dsw'],
             },
           ],
         },
@@ -254,15 +247,6 @@ export const HEILBRONN: StadtHub = {
       abgerufen: '2026-12-13',
       art: 'dokument',
       gebiet: 'Stadt Heilbronn',
-    },
-    {
-      id: 'hn-dsw',
-      titel: 'Wohnraum für Studierende, Statistische Übersicht 2026',
-      herausgeber: 'Deutsches Studierendenwerk',
-      url: 'https://www.studierendenwerke.de/fileadmin/user_upload/260916_DSW_Wohnen26_final.pdf',
-      stand: 'Stichtag 01.01.2026',
-      abgerufen: '2026-12-13',
-      art: 'statistik',
     },
   ],
 };

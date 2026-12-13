@@ -18,13 +18,13 @@ export const PADERBORN: StadtHub = {
   stand: '2026-12-13',
   titel: 'Transponder ja, Karte nein: was die Feuerwehr in Paderborn im Depot annimmt, und Türen im Denkmalbereich Schloß Neuhaus',
   kurzantwort:
-    'Für Brandmeldeanlagen in Paderborn gelten die Aufschaltbedingungen des Kreises: Ins Depot kommen Generalhauptschlüssel oder Transponder, Karten und biometrische Systeme nimmt die Feuerwehr nicht an. Den Halbzylinder fürs Depot und die Schließanlage dahinter fertigen wir in {werkstatt}, Schlüssel zu einer bestehenden Anlage erst nach Vorlage ihrer Sicherungskarte.',
+    'Für Brandmeldeanlagen in Paderborn gelten die Aufschaltbedingungen des Kreises: Ins Depot kommen Generalhauptschlüssel oder Transponder, Karten und biometrische Systeme nimmt die Feuerwehr nicht an. Den Halbzylinder fürs Depot und die Schließanlage dahinter fertigen wir in {werkstatt}, Schlüssel zu einer bestehenden Anlage nur gegen ihre Sicherungskarte, die den Inhaber ausweist.',
   informationsgewinn: [
     'Welche Schließsysteme die Feuerwehr im Kreis Paderborn im Depot annimmt, von passiven Transpondern bis zu Karten und biometrischen Systemen, und warum ein nur optisches System nicht reicht.',
     'Dass die Feuerwehr betriebsinterne Schlüsselbezeichnungen ablehnt und an einem überwachten Objektschlüssel höchstens zwei weitere hängen dürfen.',
     'Wie ein Depot der Klasse 1 ohne Brandmeldeanlage in Paderborn bestellt und eingebaut wird und was die Feuerwehr je Viertelstunde berechnet.',
     'Was seit August 2025 im Denkmalbereich Schloß Neuhaus für Haustür, Tor und Einfriedung gilt und in welcher Reihenfolge Sie die Erlaubnis einholen.',
-    'Wie viele Wohnungen die Genossenschaft und das Alanbrooke Quartier zählen und wie viele Wohnheimplätze es gibt.',
+    'Wie viele Wohnungen die Genossenschaft und das Alanbrooke Quartier zählen.',
   ],
   kopfzeichnung: null,
   umland: { radiusKm: 25, mindestEinwohner: 50_000 },
@@ -32,7 +32,7 @@ export const PADERBORN: StadtHub = {
     {
       id: 'depot-paderborn',
       titel: 'Ein Regelwerk für den ganzen Kreis: das Paderborner Depot nach den Aufschaltbedingungen vom November 2025',
-      lead: 'Maßgeblich sind die Technischen Aufschaltbedingungen der Feuerwehren im Kreis Paderborn mit Stand vom 20. November 2025. Als Ansprechpartner für die Stadt nennen sie die Abteilung Vorbeugende Gefahrenabwehr der Feuerwehr Paderborn.',
+      lead: 'Wie das Feuerwehr-Schlüsseldepot am Gebäude aussieht, also der Tresor, aus dem die Feuerwehr im Alarmfall die Schlüssel holt, regeln im ganzen Kreis dieselben Aufschaltbedingungen. Gemeint sind die Bedingungen für den Anschluss einer Brandmeldeanlage an die Feuerwehr, Stand 20. November 2025. Für die Stadt nennen sie die Abteilung Vorbeugende Gefahrenabwehr der Feuerwehr Paderborn.',
       teile: [
         {
           art: 'regeln',
@@ -46,19 +46,19 @@ export const PADERBORN: StadtHub = {
             {
               fundstelle: 'Ziffer 2.1',
               geltung: 'Klasse und Schloss',
-              text: 'Grundsätzlich ist Klasse 3 nach DIN 14675 verlangt. Das Umstellschloss gibt es nur über die vom Kreis genannten Hersteller, eingebaut wird es von der Feuerwehr bei Inbetriebnahme der Anlage.',
+              text: 'Grundsätzlich ist ein Depot der Klasse 3 nach DIN 14675 verlangt, der höchsten der drei Klassen. Sein Umstellschloss ist auf die Schließung der Feuerwehr eingestellt und nur über die Unternehmen in der Anlage des Kreises erhältlich. Eingebaut wird es von der Feuerwehr bei Inbetriebnahme.',
               belege: ['pb-kreis-tab'],
             },
             {
               fundstelle: 'Ziffer 2.1',
               geltung: 'Schlüsselsätze',
-              text: 'Die nötigen Generalhauptschlüssel stellt der Betreiber bereit. An einen überwachten Objektschlüssel dürfen höchstens zwei weitere gehängt werden, und jeder Satz wird im Depot überwacht.',
+              text: 'Die nötigen Generalhauptschlüssel, die alle Türen der Anlage schließen, stellt der Betreiber bereit. An einen überwachten Schlüssel des Gebäudes dürfen höchstens zwei weitere gehängt werden, und jeder Satz wird im Depot überwacht.',
               belege: ['pb-kreis-tab'],
             },
             {
               fundstelle: 'Ziffer 2.1',
               geltung: 'Halbzylinder im Depot',
-              text: 'Spätestens bis zur Inbetriebnahme baut der Errichter der Brandmeldeanlage einen passenden Halbzylinder für den Generalschlüssel ins Depot. Bezahlt wird er vom Betreiber.',
+              text: 'Spätestens bis zur Inbetriebnahme baut der Errichter der Brandmeldeanlage einen passenden Halbzylinder für den Generalschlüssel ins Depot, also einen Zylinder mit nur einer Schlüsselseite. Bezahlt wird er vom Betreiber.',
               belege: ['pb-kreis-tab'],
             },
             {
@@ -76,7 +76,7 @@ export const PADERBORN: StadtHub = {
             {
               fundstelle: 'Ziffer 5 und 8',
               geltung: 'Bedienfeld und roter Schrank',
-              text: 'Das Feuerwehrbedienfeld bekommt einen Halbzylinder aus der Schließung der Feuerwehr, den sie selbst einbaut und der Betreiber bezahlt. Mit ihm schließt auch der rote Schrank für Bedienfeld, Anzeigetableau und Laufkarten.',
+              text: 'Das Feuerwehrbedienfeld, an dem die Feuerwehr die Brandmeldeanlage bedient, bekommt einen Halbzylinder ihrer Schließung, den sie selbst einbaut und der Betreiber bezahlt. Mit ihm schließt auch der rote Schrank für Bedienfeld, Anzeigetableau und Laufkarten, die Pläne zum ausgelösten Melder.',
               belege: ['pb-kreis-tab'],
             },
             {
@@ -117,7 +117,7 @@ export const PADERBORN: StadtHub = {
               belege: ['pb-kreis-tab'],
             },
             {
-              zellen: ['System, das nur optisch öffnet', 'nicht ausreichend', 'Bei Rauch im Brandfall könnte es nicht nutzbar sein, die Lesestelle ist für die Feuerwehr gekennzeichnet.'],
+              zellen: ['System, das nur optisch öffnet', 'nicht ausreichend', 'Bei Rauch im Brandfall wäre es nicht sicher nutzbar.'],
               belege: ['pb-kreis-tab'],
             },
             {
@@ -129,7 +129,7 @@ export const PADERBORN: StadtHub = {
               belege: ['pb-kreis-tab'],
             },
           ],
-          fussnote: 'Ziffer 2.2 der Aufschaltbedingungen. Einzelheiten klären Sie vorher mit der Feuerwehr Paderborn, Kosten für Material, Personal und Verwaltung trägt der Betreiber.',
+          fussnote: 'Ziffer 2.2 der Aufschaltbedingungen. Für jedes System gilt: Die Lesestelle muss für die Feuerwehr eindeutig gekennzeichnet sein. Einzelheiten klären Sie vorher mit der Feuerwehr Paderborn, Kosten für Material, Personal und Verwaltung trägt der Betreiber.',
         },
         {
           art: 'einschaetzung',
@@ -140,7 +140,7 @@ export const PADERBORN: StadtHub = {
           art: 'verweis',
           href: '/elektronische-zutrittsloesungen',
           text: 'Elektronische Zutrittslösungen',
-          erklaerung: 'Dort finden Sie Transponder und elektronische Zylinder zum Bestellen. Programmieren und montieren übernehmen Sie oder Ihr Errichter, vor Ort sind wir in Paderborn nicht.',
+          erklaerung: 'Dort finden Sie Transponder und elektronische Zylinder mit Preis auf Anfrage und den Konfigurator für ein Angebot. Programmieren und montieren übernehmen Sie oder Ihr Errichter, vor Ort sind wir in Paderborn nicht.',
         },
       ],
     },
@@ -164,7 +164,7 @@ export const PADERBORN: StadtHub = {
               belege: ['pb-fsd1'],
             },
             {
-              text: 'Nach der Entgeltsatzung kostet das Öffnen und Prüfen eines Depots, eines Bedienfelds oder eines Freischaltelements je angefangene Viertelstunde 13,78 Euro netto, also 16,40 Euro brutto. Derselbe Satz gilt für Inbetriebnahme und Abnahme einer Brandmeldeanlage.',
+              text: 'Für das Öffnen und Prüfen eines Depots, eines Bedienfelds oder eines Freischaltelements berechnet die Entgeltsatzung Personalkosten nach Zeitaufwand. Je angefangene Viertelstunde und je hauptamtlicher Kraft sind das 13,78 Euro netto, also 16,40 Euro brutto. Derselbe Satz gilt für Inbetriebnahme und Abnahme einer Brandmeldeanlage.',
               belege: ['pb-entgelt'],
             },
             {
@@ -176,24 +176,28 @@ export const PADERBORN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Bauen Sie die Tür, für die das Depot gedacht ist, mit einem eigenen Zylinder außerhalb der Generalschließung aus. So liegt im Depot ein Einzelschlüssel, wie die Feuerwehr es verlangt.',
+          text: 'Unser Rat: Legen Sie ins Depot der Klasse eins nur einen Einzelschlüssel, der allein die Tür öffnet, für die das Depot gedacht ist. In einer Schließanlage ist das ein Schlüssel ohne übergeordnete Schließberechtigung.',
         },
       ],
     },
     {
       id: 'schloss-neuhaus-paderborn',
       titel: 'Haustür, Hoftor und Einfriedung im Denkmalbereich Schloß Neuhaus',
-      lead: 'Seit dem 19. August 2025 ist der historische Ortskern von Schloß Neuhaus ein Denkmalbereich mit eigener Satzung. Die Gestaltungssatzung von 1982 für den alten Ortskern ist seit dem 20. August 2025 aufgehoben.',
+      lead: 'Seit dem 19. August 2025 ist der historische Ortskern von Schloß Neuhaus ein Denkmalbereich mit eigener Satzung. Geschützt ist damit das Ortsbild als Ganzes, nicht nur das einzelne Baudenkmal.',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
             {
+              text: 'Die Gestaltungssatzung von 1982 für den alten Ortskern hat die Stadt mit einer Satzung vom 12. August 2025 aufgehoben, in Kraft seit dem 20. August 2025.',
+              belege: ['pb-aufhebung'],
+            },
+            {
               text: 'Im Denkmalbereich gilt die Erlaubnispflicht nach § 9 DSchG NRW. Bei Gebäuden, die selbst kein Denkmal sind, betrifft sie nur Änderungen am äußeren Erscheinungsbild, und beantragt wird vor Beginn der Maßnahme.',
               belege: ['pb-denkmalbereich'],
             },
             {
-              text: 'Zu den geschützten Merkmalen zählt die Satzung abgesetzte Putz- und Stuckeinfassungen der Fenster und Türen sowie Mauern und Einzäunungen. Wer ohne Erlaubnis oder abweichend von ihr baut, handelt ordnungswidrig.',
+              text: 'Zu den geschützten Merkmalen zählt die Satzung bei Putz- und Stuckfassaden die abgesetzten Einfassungen der Fenster und Türen, außerdem Mauern und Einzäunungen. Wer ohne Erlaubnis oder abweichend von ihr baut, handelt ordnungswidrig.',
               belege: ['pb-denkmalbereich'],
             },
             {
@@ -239,7 +243,7 @@ export const PADERBORN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Tauschen Sie nur den Zylinder einer vorhandenen Holztür, bleibt das Bild der Tür meist unverändert. Ein anderer Beschlag oder eine neue Tür berührt das Erscheinungsbild, dann gehört das Angebot für Beschlag oder Tür zu den Unterlagen für die Erlaubnis.',
+          text: 'Tauschen Sie nur den Zylinder einer vorhandenen Holztür, bleibt das Bild der Tür meist unverändert. Ein anderer Beschlag oder eine neue Tür berührt das Erscheinungsbild, dann gehört das Angebot für Beschlag oder Tür zu den Unterlagen für die Erlaubnis. Ist das Haus selbst eingetragenes Denkmal, stimmen Sie auch kleine Änderungen an der Tür vorher mit der Unteren Denkmalbehörde ab.',
         },
         {
           art: 'absaetze',
@@ -254,33 +258,26 @@ export const PADERBORN: StadtHub = {
     },
     {
       id: 'bestand-paderborn',
-      titel: 'Genossenschaft, Alanbrooke Quartier und Wohnheime in Paderborn',
+      titel: 'Genossenschaft und Alanbrooke Quartier: Wohnungsbestand in Paderborn',
       teile: [
         {
           art: 'zahlen',
-          hinweis: 'Zahlen aus dem Geschäftsbericht der Genossenschaft, einer Pressemitteilung der Stadt und der Statistik des Deutschen Studierendenwerks. Keine davon stammt aus unserem Versand.',
+          hinweis: 'Zahlen aus dem Geschäftsbericht der Genossenschaft und einer Pressemitteilung der Stadt.',
           eintraege: [
             {
               art: 'genossenschaft',
               zahl: '3.023',
               einheit: 'Wohnungen der Spar- und Bauverein Paderborn eG zum 31.12.2025',
-              text: 'Dazu kommen acht Gewerbeeinheiten und 1.430 Garagen und Stellplätze. Seit 2021 ist der Bestand von 2.990 auf 3.023 Wohnungen gewachsen.',
+              text: 'Dazu kommen acht Gewerbeeinheiten und 1.430 Garagen und Stellplätze. 2021 waren es 2.990 Wohnungen, 2024 zwischenzeitlich 3.011.',
               belege: ['pb-spar'],
             },
             {
               art: 'alanbrooke',
               zahl: '317',
               einheit: 'Wohnungen der Wohnungsgesellschaft Paderborn im Alanbrooke Quartier, Stand April 2026',
-              text: 'Davon sind 270 preisgebundene Mietwohnungen, 120 waren zu diesem Zeitpunkt bezogen. Am anderen Ende des Quartiers entsteht in denkmalgeschützten Gebäuden ein Heim für Studierende und Auszubildende mit 84 Plätzen.',
+              text: 'Davon sind 270 preisgebundene Mietwohnungen, 120 waren zu diesem Zeitpunkt bezogen. Am anderen Ende des Quartiers entsteht im Bereich der denkmalgeschützten Gebäude im Kreativquartier ein Heim für Studierende und Auszubildende mit 84 Plätzen.',
               belege: ['pb-alanbrooke'],
               folge: 'Weitere Schlüssel für eine Mietwohnung laufen über den Vermieter, denn er verwahrt in der Regel die Sicherungskarte der Anlage.',
-            },
-            {
-              art: 'wohnheimplaetze',
-              zahl: '1.892',
-              einheit: 'Wohnheimplätze für Studierende in Paderborn, verteilt auf sieben Häuser, Stand 1. Januar 2026',
-              text: '1.661 dieser Plätze bietet das Studierendenwerk an. Auf 17.869 Studierende ergibt das eine Unterbringungsquote von 10,59 %.',
-              belege: ['pb-dsw'],
             },
           ],
         },
@@ -359,6 +356,16 @@ export const PADERBORN: StadtHub = {
       gebiet: 'Kernbereich innerhalb der Stadtbefestigung',
     },
     {
+      id: 'pb-aufhebung',
+      titel: 'Satzung zur Aufhebung der Gestaltungssatzung für den alten Ortskern des Stadtteiles Schloß Neuhaus vom 06.01.1982',
+      herausgeber: 'Stadt Paderborn',
+      url: 'https://www.paderborn.de/rathaus-service/stadtverwaltung/satzungen/bauen-und-wohnen.php.media/305039/25-07-24-Aufhebungssatzung-Gestaltungssatzung.pdf',
+      stand: 'Satzung vom 12.08.2025, in Kraft ab 20.08.2025',
+      abgerufen: '2026-12-13',
+      art: 'satzung',
+      gebiet: 'Schloß Neuhaus, Paderborn',
+    },
+    {
       id: 'pb-spar',
       titel: 'Geschäftsbericht 2025',
       herausgeber: 'Spar- und Bauverein Paderborn eG',
@@ -376,15 +383,6 @@ export const PADERBORN: StadtHub = {
       abgerufen: '2026-12-13',
       art: 'seite',
       gebiet: 'Stadt Paderborn',
-    },
-    {
-      id: 'pb-dsw',
-      titel: 'Wohnraum für Studierende, Statistische Übersicht 2026',
-      herausgeber: 'Deutsches Studierendenwerk',
-      url: 'https://www.studierendenwerke.de/fileadmin/user_upload/260916_DSW_Wohnen26_final.pdf',
-      stand: 'Stichtag 01.01.2026',
-      abgerufen: '2026-12-13',
-      art: 'statistik',
     },
   ],
 };

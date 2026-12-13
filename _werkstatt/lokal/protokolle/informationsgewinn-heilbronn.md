@@ -36,7 +36,7 @@ die Heilbronner Anschlussbedingungen.
 3. Die Depotregeln mit Brandmeldeanlage: zwei Generalhauptschlüssel, vier bei Löschanlage, Grenzen für
    Transponder und Karten, Zylinder der Feuerwehr, Meldepflicht bei neuer Schließanlage, Schrank der Zentrale nur
    mit Generalschließung, Frist vor der Abnahme.
-4. Bestand der Stadtsiedlung mit Stichtag und die Wohnheimplätze am Hochschulort.
+4. Bestand der Stadtsiedlung mit Stichtag. Die Wohnheimplätze wurden nach der Gegenprüfung von Welle 11 gestrichen, weil sie nichts zur Schließtechnik beitragen.
 
 ## Abgrenzung
 

@@ -268,10 +268,6 @@ export const PFORZHEIM: StadtHub = {
               text: 'Für Ende 2024 meldet die Gesellschaft auf ihrer Kennzahlenseite 2.900 Wohnungen und 1.319 Garagen, drei Wohnungen weniger als ein Jahr zuvor.',
               belege: ['pf-stadtbau-zahlen'],
             },
-            {
-              text: 'Am Hochschulort kommen 669 Wohnheimplätze in vier Häusern hinzu, 471 davon in Trägerschaft des Studierendenwerks, Stichtag 1. Januar 2026.',
-              belege: ['pf-dsw'],
-            },
           ],
         },
         {
@@ -379,15 +375,6 @@ export const PFORZHEIM: StadtHub = {
       stand: 'Stand 31.12.2024',
       abgerufen: '2026-12-13',
       art: 'seite',
-    },
-    {
-      id: 'pf-dsw',
-      titel: 'Wohnraum für Studierende, Statistische Übersicht 2026',
-      herausgeber: 'Deutsches Studierendenwerk',
-      url: 'https://www.studierendenwerke.de/fileadmin/user_upload/260916_DSW_Wohnen26_final.pdf',
-      stand: 'Stichtag 01.01.2026',
-      abgerufen: '2026-12-13',
-      art: 'statistik',
     },
   ],
 };

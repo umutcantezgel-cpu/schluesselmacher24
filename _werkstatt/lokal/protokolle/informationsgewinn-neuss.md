@@ -43,7 +43,7 @@ Leverkusen zeigt beide Depottypen im Vergleich, die Schließung „Leverkusen“
 setzt beim Hoftor ohne Brandmeldeanlage an und vergleicht vier Wege mit Schlüsselschalter, Doppelschließung,
 Schlüsselrohr und Hängeschloss. Münster nennt für Zufahrten vier Varianten seines Merkblatts, darunter dasselbe
 Mindestmaß von 30 Millimetern am Dreikant. Neuss beginnt bei der Frage, womit die Feuerwehr eine Sperre öffnet, und
-ergänzt Kettenstärke, Schwenkgittertor, Depotwand und Montagehöhe, die in keinem anderen Hub stehen. Entgelte und Bedienfeld-Schließung lässt der Neuss-Hub bewusst weg, weil
+ergänzt Kettenstärke, Schwenkgittertor und Depotwand, die in keinem anderen Hub stehen; eine Montagehöhe für das Depot nennt auch Münster. Entgelte und Bedienfeld-Schließung lässt der Neuss-Hub bewusst weg, weil
 sie Leverkusen gleichen. Erstlauf und Nachtrag sind getrennt protokolliert (recherche-neuss.md,
 recherche-neuss-nachtrag.md).
 

@@ -34,7 +34,7 @@ Gesamtanlagensatzungen mit ihren Türregeln oder die Holztürpflicht in Handschu
    Bußgeld, dazu das Verfahren nach der Verfahrensbeschreibung.
 5. Die Gestaltungssatzung Handschuhsheim mit Holztür, Hoftor, Garagentor und Einfriedigung, mit offenem Hinweis auf
    ihren Stand.
-6. Bestandszahlen der GGH mit Fluktuation und die Wohnheimplätze mit Stichtag.
+6. Bestandszahlen der GGH mit Fluktuation. Die Wohnheimplätze wurden nach der Gegenprüfung gestrichen, weil sie nichts zur Schließtechnik beitragen.
 
 ## Abgrenzung
 
