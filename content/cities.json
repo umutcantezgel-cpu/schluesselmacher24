@@ -1171,5 +1171,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "muelheim-an-der-ruhr",
+    "slug": "muelheim-an-der-ruhr",
+    "city": "Mülheim an der Ruhr",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05117000",
+    "localIntro": "Für Mülheim an der Ruhr bauen wir Generalschließanlagen und Zylinder in unserer Werkstatt und versenden sie als Paket. Die Seite fasst zusammen, was die Berufsfeuerwehr für Depot, Transponder und Feuerwehrschließung vorschreibt, wie die Depotvereinbarung abläuft und was ein Denkmallistenblatt über Haustüren sagt. Vor Ort sind wir in Mülheim an der Ruhr nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Generalschließanlage in Mülheim",
+      "description": "Warum die Feuerwehr Mülheim an der Ruhr eine Generalschließanlage verlangt, was für Transponder im Depot gilt und wie die Depotvereinbarung abläuft.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
