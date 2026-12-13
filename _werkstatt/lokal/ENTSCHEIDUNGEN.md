@@ -443,3 +443,12 @@ nicht gelesen. Lesbar ist nur eine Satzung der Hochschule zur Zutrittskontrolle 
 für Hochschulangehörige und trägt allein keinen Hub (R3). Der Rechercheagent hat zwölf statt sechs Websuchen genutzt
 und die robots.txt der Stadt erst nach der elften Suche gelesen; das steht im Bericht. Reutlingen steht in Welle 16
 und wird dort mit neuem Abruf der robots.txt aufgenommen.
+
+## L-056 · Richtlinien in den Strukturdaten nicht mehr als Legislation
+
+Die Gegenprüfung von Welle 12 (SYS-1) hat bemängelt, dass Quellen der Art `richtlinie` als `Legislation` mit dem Typ
+„Verwaltungsvorschrift“ ausgegeben wurden. Unter dieser Art stehen vor allem Anschlussbedingungen, Merkblätter und
+Leitfäden der Feuerwehren, die keine Rechtsnormen sind; das überhöhte ihren Rang (R8). Seit L-056 gibt
+`strukturdaten.ts` nur Gesetze, Verordnungen und Satzungen als `Legislation` aus, Richtlinien als `CreativeWork`. Die
+wenigen echten Verwaltungsvorschriften der Länder werden damit schwächer typisiert, aber nicht falsch. Die Prüfung, dass
+jede Richtlinie ein Geltungsgebiet nennt, bleibt bestehen (G8); die Quellenliste auf der Seite ändert sich nicht.

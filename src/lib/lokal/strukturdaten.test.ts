@@ -58,7 +58,7 @@ describe.each(STADT_HUBS.map((hub) => [hub.slug, hub] as const))('Strukturdaten 
     for (const beleg of belege) {
       const quelle = knoten.find((k) => k['@id'] === `${seite}#${belegAnker(beleg.id)}`);
       expect(quelle?.url).toBe(beleg.url);
-      if (['gesetz', 'verordnung', 'satzung', 'richtlinie'].includes(beleg.art)) {
+      if (['gesetz', 'verordnung', 'satzung'].includes(beleg.art)) {
         expect(quelle?.['@type']).toBe('Legislation');
         expect(quelle?.legislationJurisdiction).toBe(beleg.gebiet);
       } else {

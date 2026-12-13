@@ -10,7 +10,7 @@
  * `stadtIndexierbar` (src/lib/rechtliches/indexierung.ts).
  */
 
-/** Art einer Quelle; steuert die Strukturdaten (Gesetze und Verordnungen als `Legislation`). */
+/** Art einer Quelle; steuert die Strukturdaten (Gesetze, Verordnungen und Satzungen als `Legislation`, Richtlinien nicht, L-056). */
 export type BelegArt = 'gesetz' | 'verordnung' | 'satzung' | 'richtlinie' | 'dokument' | 'seite' | 'statistik';
 
 /** Eine öffentliche Quelle. `abgerufen` ist das Datum, an dem die Aussage an der Quelle nachgelesen wurde. */

@@ -3,8 +3,9 @@
  *
  * - `WebPage` mit der sichtbaren H1, der Beschreibung, dem Redaktionsstand und der Stadt als Thema (`about`),
  * - die Stadt als `City` mit ihrem Bundesland (beides steht im Seitenkopf),
- * - jede Quelle der sichtbaren Quellenliste als `citation`: Gesetze, Verordnungen, Satzungen und Richtlinien als
- *   `Legislation` mit Geltungsgebiet, alles andere als `CreativeWork`; die `@id` endet auf den Anker in der Liste,
+ * - jede Quelle der sichtbaren Quellenliste als `citation`: Gesetze, Verordnungen und Satzungen als `Legislation` mit
+ *   Geltungsgebiet, alles andere als `CreativeWork`, auch Richtlinien, Merkblätter und Anschlussbedingungen, die keine
+ *   Rechtsnormen sind; die `@id` endet auf den Anker in der Liste,
  * - die sichtbare Brotkrume als `BreadcrumbList`.
  *
  * Kein `LocalBusiness` mit Stadtadresse, kein `Service` mit Leistungsgebiet in der Stadt, keine FAQ (R8, L-003): Der
@@ -19,7 +20,6 @@ const RECHTSQUELLEN: Readonly<Partial<Record<BelegArt, string>>> = {
   gesetz: 'Gesetz',
   verordnung: 'Verordnung',
   satzung: 'Satzung',
-  richtlinie: 'Verwaltungsvorschrift',
 };
 
 export interface HubGraphEingabe {
