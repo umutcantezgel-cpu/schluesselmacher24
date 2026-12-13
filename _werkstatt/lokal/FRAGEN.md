@@ -147,3 +147,20 @@ Anlagen anderer Hersteller. Belegt sind das Nachbestellen von Schlüsseln mit Si
 derselben Schließung. Potsdam und Krefeld nennen deshalb nur die Anfrage mit Sicherungskarte und keinen Bestellweg.
 Standardannahme: Es bleibt bei der Anfrage. Bieten Sie den Tausch einzelner Zylinder mit neuer Schließung an, nennen
 Sie uns bitte, für welche Systeme; dann ergänzen wir die Hubs, die Mieterwechsel behandeln.
+
+## ML-017 · 21 Großstädte ohne Hub, weil ihre Quellen gesperrt sind
+
+Für 58 der 79 Großstädte gibt es einen Hub. Für die übrigen 21 sperren die Städte Abrufe durch Programme (robots.txt
+mit 403 oder `Disallow: /`, abgebrochene Verbindungen, Prüfseiten eines Schutzdienstes), oder die lesbaren Quellen
+tragen keine eigenständige Seite (L-032, L-036 bis L-040, L-042, L-045 bis L-048, L-050 bis L-055, L-058, L-059).
+Betroffen sind Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck,
+Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen, Darmstadt, Fürth, Offenbach am Main, Würzburg, Ulm,
+Bremerhaven und Reutlingen. Die robots.txt aller dieser Hosts ist am 13.12.2026 neu gelesen
+(`protokolle/robots-pruefung-welle16.md`). Eine Sperre umgehen wir nicht, auch nicht über Spiegel, Archive oder
+Drittkopien (G1).
+
+Standardannahme: Die 21 Städte bleiben ohne Hub und Ortsseite. In etwa einem Monat liest eine Sitzung die robots.txt
+erneut, je Host ein Abruf mit Pause, und nimmt jede Stadt auf, deren Quellen dann lesbar sind. Liegen Ihnen die
+Unterlagen einer dieser Feuerwehren oder Städte als Datei vor (Anschlussbedingungen, Merkblatt zum Depot, Satzung zu
+Türen und Toren), legen Sie sie bitte in `_werkstatt/lokal/daten/` ab und nennen die amtliche Adresse; dann entsteht
+der Hub aus diesen Dateien, mit der Adresse als Beleg.
