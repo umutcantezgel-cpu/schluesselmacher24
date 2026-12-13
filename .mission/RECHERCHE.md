@@ -22,3 +22,15 @@
 - Pflichten: 44 Aussagen mit Fundstelle gegengeprüft (Haiku-Prüfer und Gegenprüfer): 33 haltbar, 10 abgeschwächt übernommen, 1 falsch (Muster-Schulbau-Richtlinie „Nr. 3“, richtig Nr. 4.7 Satz 4). Belegt aus den Originalen: ArbStättV § 4 Abs. 4 und Anhang 2.3, ASR A2.3 Abschnitt 3 und 7, MBO § 33, § 35 Abs. 6, § 36 Abs. 3 (Fassung 2002, zuletzt geändert 27.09.2019), WEG § 19, DSGVO Art. 32 Abs. 1 b, BtMG § 15 über BfArM-Richtlinie 4114-K (10/2026) Ziffer 1.1 und 2, ApBetrO § 4 Abs. 1, BGB § 1831 Abs. 2 und 4, Muster-Schulbau-Richtlinie (09.09.2025) Nr. 4.7 und 6, DGUV Regel 102-601 und 102-602, MBeVO und MVKVO (Begründungen).
 - Nicht übernommen: BGB § 535 (Quelle nicht abrufbar), Aussagen zu Einbruchshäufigkeit, Geltungsbereich der MVKVO.
 - Daten: `content/branchen.json` (9 Branchen), Schema `src/lib/branchen.ts`, Prüfung `src/lib/branchen.test.ts`.
+
+## M5-T01 · Sortiment (13.12., BKS-Panikschlösser und Rubrikenbreite)
+- Methode: Workflow mit Rechercheur, Prüfer und Gegenprüfer (Haiku), nur lesend, höchstens 1 Abruf je Sekunde.
+- BKS-Panikschlösser nach den Produktseiten von Gretsch-Unitas (g-u.com, Seiten „locks for tubular frame doors / panic locks“ und „locks for wooden and steel doors / panic locks“, abgerufen 13.12.2026) und bks.de:
+  - Serie 18: manuell verriegelnd, Rohrrahmentüren, Panikfunktionen B, C, D, E; Panikriegel-Ausführungen B-1848 und B-1849 mit Funktion P. Prüfer und Gegenprüfer bestätigt.
+  - Serie 19: selbstverriegelnd, Rohrrahmentüren, Funktionen B, C, E. Bestätigt.
+  - Serie 21: selbstverriegelnd, Funktionen B, C, E, Modelle ab B-2100; steht auf der Seite für Holz- und Stahltüren. Bauart und Funktionen bestätigt, die Türart nur seitenweit.
+  - Serie 23: manuell verriegelnd, Funktionen B, C, D, E; P nur bei den Panikriegelschlössern B-2348 und B-2349; Seite für Holz- und Stahltüren. Bauart und Funktionen bestätigt; die höher gelegte Fluchttürfunktion gehört zu Serie 23.
+  - Normen nennt die Seite für die Panikschlösser insgesamt (DIN EN 179, DIN EN 1125, DIN EN 12209, DIN 18251), nicht je Serie. Übernommen wird deshalb nur dieser Gesamthinweis.
+  - Nicht übernommen: Motor- und Schaltschlösser als eigene Reihe (nur als Option genannt), der Panikkatalog (Abruf 404), Serienangaben nur aus Suchtreffern.
+- Rubrikenbreite: drei deutsche Fachhändler für Schließ- und Türtechnik, nur Kategorienamen gelesen. Bei allen drei: Schließzylinder, elektronische Zylinder und Zutritt, Beschläge. Bei zwei: Einsteckschlösser, Rohrrahmenschlösser, Schließbleche, elektrische Türöffner. Einzeln: Türschließer, Fluchttür- und Panikschlösser, Zusatzsicherungen für Tür und Fenster, Schlüsselkästen, Transponder.
+- Folgerung für den Rubrikenbaum: die Liste aus MISSION.md (Zylinder, Schließanlagen, Panik- und Fluchttürtechnik, Beschläge, Zusatzschlösser, Schlüsseltresore, Vorhangschlösser, elektronische Zylinder und Leser, Türschließer und Feststellanlagen) deckt die Breite ab; dazu Einsteckschlösser und Türöffner. Rohrrahmenschloss und Schließblech bleiben ohne eigenen Artikel, weil der Bestand im Repo sie nicht beschreibt (R4).

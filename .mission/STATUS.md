@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 20/23 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
+STATUS · M2 (L1) · Aufgaben 21/29 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
 
-Stand 2026-12-13 01:39 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 01:48 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -12,7 +12,7 @@ Stand 2026-12-13 01:39 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 | M2 | L1 | Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern | 4/7 | offen |
 | M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 5/5 | 2026-12-13 01:01 UTC · A-152 und Livegang 42: Kacheln, Galerie, Sortieren, Herstellerseite; sichtbar mit echten Linien (MA-34) |
 | M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 5/5 | 2026-12-13 01:39 UTC · Hub /branchen und 9 Branchenseiten live (Livegang 43, 959b5472), Pflichten mit Fundstelle, Prüfliste PDF, vorbelegte Anfrage, Faktenprüfung bestanden |
-| M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 0/0 | offen |
+| M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 1/6 | offen |
 | M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 0/0 | offen |
 | M7 | L2 | Städteseiten der Sitzung Lokal zusammenführen | 0/0 | offen |
 
@@ -43,6 +43,7 @@ Stand 2026-12-13 01:39 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-13 01:48 UTC · M5-T01 · Sortiment recherchiert: BKS-Panikschlossreihen (M-04) und Rubrikenbreite eines Fachhändlers · Beleg: RECHERCHE.md M5-T01: BKS Serie 18/19/21/23 gegengeprüft, Rubriken dreier Fachhändler
 - 2026-12-13 01:39 UTC · Tor M4 · Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten · Hub /branchen und 9 Branchenseiten live (Livegang 43, 959b5472), Pflichten mit Fundstelle, Prüfliste PDF, vorbelegte Anfrage, Faktenprüfung bestanden
 - 2026-12-13 01:39 UTC · M4-T05 · Faktenprüfung, Informationsgewinn-Probe und Livegang · Beleg: Faktenprüfung 2 Workflows (12/13 Befunde bestätigt, nachgebessert), Informationsgewinn 52-85 % eigener Text, Livegang 43 lauf.sh 0, Stichprobe 7/7
 - 2026-12-13 01:29 UTC · M4-T04 · Prüfliste als PDF und Projektanfrage · Beleg: Prüfliste PDF je Branche, ?objekt= im Schließanlagen-Konfigurator, Tests (c2fd5793)

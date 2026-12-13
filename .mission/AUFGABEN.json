@@ -570,6 +570,122 @@
       "notes": "",
       "done_at": "2026-12-13 01:39 UTC",
       "done_ts": 1797125990.4213953
+    },
+    {
+      "id": "M5-T01",
+      "milestone": "M5",
+      "title": "Sortiment recherchiert: BKS-Panikschlossreihen (M-04) und Rubrikenbreite eines Fachhändlers",
+      "dod": "RECHERCHE.md: Reihen mit Bauart, Funktionen, Quelle; Rubriken dreier Fachhändler; gegengeprüft",
+      "verify": "Workflow Recherche, Prüfer und Gegenprüfer",
+      "model": "opus",
+      "serves": [
+        "Z-07"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "RECHERCHE.md M5-T01: BKS Serie 18/19/21/23 gegengeprüft, Rubriken dreier Fachhändler",
+      "notes": "",
+      "done_at": "2026-12-13 01:48 UTC",
+      "done_ts": 1797126484.6988645
+    },
+    {
+      "id": "M5-T02",
+      "milestone": "M5",
+      "title": "Rubrikenbaum: Unterkategorien unter den Artikel-Hauptkategorien, jede mit Einleitung zur Auswahl; Bestand einsortiert",
+      "dod": "content/kategorien.json mit Unterkategorien; jede sichtbare Artikel-Rubrik hat mindestens einen Artikel; Einleitung je Rubrik",
+      "verify": "Unit-Test Zählung je Rubrik",
+      "model": "opus",
+      "serves": [
+        "Z-07"
+      ],
+      "depends_on": [
+        "M5-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "in_progress",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M5-T03",
+      "milestone": "M5",
+      "title": "Artikelarten eines Fachhändlers als Festartikel mit Preis auf Anfrage, in eigenen Worten und belegt",
+      "dod": "content/festartikel.json: Artikelarten je Rubrik, availability auf-anfrage, Preis 0; Aussagen aus normen.json, lexikon.json oder Recherche; Faktenprüfung; allgemeine Artikelarten noindex (R3); 0 Offer ohne Preis",
+      "verify": "Unit-Tests festartikel und produktJsonLd, Workflow Faktenprüfung",
+      "model": "opus",
+      "serves": [
+        "Z-07"
+      ],
+      "depends_on": [
+        "M5-T02"
+      ],
+      "parallel": false,
+      "size": "L",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M5-T04",
+      "milestone": "M5",
+      "title": "Importbeweis für den eBay-Export mit Testdatei",
+      "dod": "Testdatei im Format der Vorlage aus erfundenen Zeilen; Unit-Test des Imports grün; Weg vom eBay-Export zur Tabelle beschrieben",
+      "verify": "vitest scripts/sortiment-import.test.ts",
+      "model": "opus",
+      "serves": [
+        "Z-07"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M5-T05",
+      "milestone": "M5",
+      "title": "Bilder Panikschloss und Schließanlagen: Bestand prüfen, fehlende als Bildaufträge Runde 8",
+      "dod": "Jede Panikschloss- und Schließanlagenseite mit passendem Bild oder Bildauftrag; Bildaufträge für die Artikelarten ohne Symbolbild",
+      "verify": "Bildregister, Browser-Rundgang",
+      "model": "opus",
+      "serves": [
+        "Z-08"
+      ],
+      "depends_on": [
+        "M5-T03"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M5-T06",
+      "milestone": "M5",
+      "title": "Prüfkette, Rundgang durch alle Rubriken, Livegang 44",
+      "dod": "tsc, ESLint, Unit, Build, Browser 390 und 1440 px auf allen Rubriken; Fast-Forward main; Produktion geprüft",
+      "verify": "Prüfkette und Livegang-Werkzeuge",
+      "model": "opus",
+      "serves": [
+        "Z-07",
+        "Z-08"
+      ],
+      "depends_on": [
+        "M5-T02",
+        "M5-T03",
+        "M5-T04",
+        "M5-T05"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
     }
   ]
 }
