@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 15/23 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
+STATUS · M2 (L1) · Aufgaben 17/23 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
 
-Stand 2026-12-13 01:01 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 01:20 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -11,7 +11,7 @@ Stand 2026-12-13 01:01 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 | M1 | L1 | Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 | 6/6 | 2026-12-12 23:08 UTC · Alle sechs Aufgaben erledigt; Livegang 37 (main 25055082) in Produktion geprüft: http, Vergleich, robots, Domains, Berater-Probe 0 Mängel |
 | M2 | L1 | Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern | 4/7 | offen |
 | M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 5/5 | 2026-12-13 01:01 UTC · A-152 und Livegang 42: Kacheln, Galerie, Sortieren, Herstellerseite; sichtbar mit echten Linien (MA-34) |
-| M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 0/5 | offen |
+| M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 2/5 | offen |
 | M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 0/0 | offen |
 | M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 0/0 | offen |
 | M7 | L2 | Städteseiten der Sitzung Lokal zusammenführen | 0/0 | offen |
@@ -43,6 +43,8 @@ Stand 2026-12-13 01:01 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-13 01:20 UTC · M4-T02 · Branchendaten mit JSON-Rückfall und Schema · Beleg: content/branchen.json 9 Branchen, src/lib/branchen.ts zod, branchen.test.ts 5/5
+- 2026-12-13 01:20 UTC · M4-T01 · Zielgruppen gereiht und Pflichten je Branche recherchiert · Beleg: RECHERCHE.md M4-T01: Rangfolge Destatis, 44 Aussagen 33/10/1
 - 2026-12-13 01:01 UTC · Tor M3 · Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten · A-152 und Livegang 42: Kacheln, Galerie, Sortieren, Herstellerseite; sichtbar mit echten Linien (MA-34)
 - 2026-12-13 01:01 UTC · M3-T05 · Prüfkette und Livegang · Beleg: Livegang 42 (1804384f), lauf.sh 0, Stichprobe Produktion wie erwartet
 - 2026-12-13 00:49 UTC · M3-T04 · Herstellerseite vervollständigen · Beleg: A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Fundstelle, Nachweis R13, Bestellweg auf der Herstellerseite

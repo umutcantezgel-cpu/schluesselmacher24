@@ -179,7 +179,9 @@ class Zeichner {
     this.doc.font(this.teile('fett')[0]).fontSize(12).fillColor(PDF_FARBEN.text);
     this.doc.text('SCHLÜSSELMACHER', SEITE.rand, y, { continued: true, lineBreak: false });
     this.doc.fillColor(PDF_FARBEN.marke).text('24', { continued: false, lineBreak: false });
-    const stand = `Stand ${blatt.stand.toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' })} Uhr`;
+    const stand = blatt.standOhneZeit
+      ? `Stand ${blatt.stand.toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium' })}`
+      : `Stand ${blatt.stand.toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' })} Uhr`;
     this.schreibe(stand, SEITE.rand, y + 2, { groesse: 8.5, farbe: PDF_FARBEN.leise, ausrichtung: 'right' });
     this.linie(y + 22, PDF_FARBEN.primaer, 1.5);
     this.schreibe(blatt.titel.replace(blatt.nummer, '').trim() || 'Vorgangsblatt', SEITE.rand, y + 34, { schnitt: 'fett', groesse: 9, farbe: PDF_FARBEN.leise });

@@ -47,6 +47,8 @@ export interface Blatt {
   nummer: string;
   /** Stand des Blatts; auch Erstellzeit in den Metadaten (gleiche Eingabe, gleiche Datei). */
   stand: Date;
+  /** Im Kopf nur das Datum zeigen (Merkblätter mit Inhaltsstand statt Erstellzeit). */
+  standOhneZeit?: boolean;
   /** Kopfzeilen „auf einen Blick“ (Status, nächster Schritt …). */
   kopf: BlattZeile[];
   abschnitte: BlattAbschnitt[];

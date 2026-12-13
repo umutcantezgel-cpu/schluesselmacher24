@@ -31,6 +31,7 @@ import { KLASSE_RUBRIK } from '@/components/fahrzeug-anfrage/rubrik';
 import { ANFRAGE_FORMULAR, FORMULAR_KLASSEN, type FormularKlasse } from '@/lib/fahrzeuge/anfrage-klassen';
 import { GEWINNUNG_SEITEN } from '@/lib/partner/gewinnung';
 import { ZUTRITT_OBJEKTE } from '@/components/zutritt/objekte';
+import { BRANCHEN_PFAD, branchePfad, branchen } from '@/lib/branchen';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
 import { istZweitfassung, type CanonicalAngaben } from '@/lib/seo/kanonisch';
 import { tutorialsVerlinkt } from '@/lib/tutorials/erreichbar';
@@ -113,6 +114,8 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   ...GEWINNUNG_SEITEN.map((seite) => ({ path: seite.pfad, priority: 0.4 })),
   { path: '/ratgeber', priority: 0.6 },
   // Informationsportal (M1-T03) und Kundenservice (M1-T02): Übersichten und eigene Unterseiten aus den Seitendaten.
+  { path: BRANCHEN_PFAD, priority: 0.6 },
+  ...branchen().map((branche) => ({ path: branchePfad(branche.slug), priority: 0.6 })),
   { path: '/informationsportal', priority: 0.6 },
   ...PORTAL_BEREICHE.filter((bereich) => bereich.eigen).map((bereich) => ({ path: bereich.href, priority: 0.5 })),
   { path: '/kundenservice', priority: 0.5 },

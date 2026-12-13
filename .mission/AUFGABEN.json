@@ -480,11 +480,11 @@
       "depends_on": [],
       "parallel": false,
       "size": "M",
-      "status": "in_progress",
-      "evidence": "",
+      "status": "done",
+      "evidence": "RECHERCHE.md M4-T01: Rangfolge Destatis, 44 Aussagen 33/10/1",
       "notes": "",
-      "done_at": "2026-12-13 00:49 UTC",
-      "done_ts": 1797122954.9592896
+      "done_at": "2026-12-13 01:20 UTC",
+      "done_ts": 1797124816.533726
     },
     {
       "id": "M4-T02",
@@ -501,11 +501,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
+      "status": "done",
+      "evidence": "content/branchen.json 9 Branchen, src/lib/branchen.ts zod, branchen.test.ts 5/5",
       "notes": "",
-      "done_at": "2026-12-13 00:49 UTC",
-      "done_ts": 1797122954.9592896
+      "done_at": "2026-12-13 01:20 UTC",
+      "done_ts": 1797124816.5878983
     },
     {
       "id": "M4-T03",
