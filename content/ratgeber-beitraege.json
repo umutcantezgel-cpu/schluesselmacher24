@@ -963,6 +963,483 @@
       "updatedAt": "2026-12-13T00:00:00.000Z"
     },
     {
+      "id": "fluchttuer-richtig-ausstatten",
+      "slug": "fluchttuer-richtig-ausstatten",
+      "title": "Fluchttür richtig ausstatten: Von innen jederzeit offen",
+      "excerpt": "Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist. Welcher Verschluss passt, hängt vom Gebäude und seiner Nutzung ab. Wir prüfen Ihre Tür vor Ort und stimmen Schloss, Beschlag und Zylinder aufeinander ab.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Die Arbeitsstättenverordnung setzt den Maßstab",
+          "text": "Solange Beschäftigte da sind, verlangt die Arbeitsstättenverordnung, dass sich eine Fluchttür von innen ohne besondere Hilfsmittel leicht öffnen lässt. Die ASR A2.3 konkretisiert diese Vorgabe für Fluchtwege und Notausgänge. Seit der Neufassung von 2022 enthält sie auch die Anforderungen an Türen im Verlauf von Fluchtwegen. Die Regel richtet sich an Arbeitgeber. Wenn Sie an einer solchen Tür das Schloss oder den Verschluss ändern lassen möchten, zeigt sie den Maßstab aus Sicht des Arbeitsschutzes. Auch bei geschlossenem Laden und anwesendem Personal lässt sich ein Notausgang von innen ohne Schlüssel öffnen.",
+          "quelle": [
+            "content/lexikon.json#fluchttuer",
+            "content/normen.json#asr-a2-3",
+            "content/lexikon.json#notausgang"
+          ]
+        },
+        {
+          "heading": "Gefährdungsbeurteilung klärt Ausnahmen",
+          "text": "Nicht jede Tür im Fluchtweg wird gleich behandelt. Die ASR A2.3 nennt Kindertagesstätten ausdrücklich: Abweichende Lösungen für verschließbare Fluchttüren sind dort möglich, wenn eine Gefährdungsbeurteilung sie festlegt. Außerdem gilt dort, dass Kinder Türen zum öffentlichen Verkehrsraum nicht öffnen können. Auch für bestimmte Bereiche in psychiatrischen Kliniken sind solche Lösungen möglich. Die DGUV-Regel verlangt zugleich, dass Erwachsene Türen im Gefahrfall leicht öffnen. Ob eine solche Beurteilung vorliegt, ist deshalb der erste Schritt, noch bevor Schloss oder Verschluss gewählt werden.",
+          "quelle": [
+            "content/branchen.json#kitas",
+            "content/branchen.json#kliniken",
+            "content/normen.json#asr-a2-3",
+            "content/service-pages.json#panik-und-fluchttuertechnik"
+          ]
+        },
+        {
+          "heading": "Notausgangsverschluss für Türen ohne Panik",
+          "text": "Ein Notausgangsverschluss öffnet die Tür in Fluchtrichtung über einen Drücker oder eine Stoßplatte, ohne Schlüssel. Er ist für Türen gedacht, deren Nutzer Tür und Verschluss kennen, sodass keine Panik zu erwarten ist. Die Tür geht dabei nach außen auf. Die Norm DIN EN 179 legt Anforderungen und Prüfverfahren für diese Verschlüsse fest und gilt für Türen in Rettungswegen. Ihre Eigenschaften werden in einem Klassifizierungsschlüssel angegeben. Wo Panik möglich ist, etwa in öffentlichen Gebäuden, kommen Paniktürverschlüsse nach DIN EN 1125 in Betracht.",
+          "quelle": [
+            "content/lexikon.json#notausgangsverschluss",
+            "content/normen.json#din-en-179",
+            "content/normen.json#din-en-1125",
+            "content/branchen.json#bueros-und-verwaltungen",
+            "content/lexikon.json#notausgang"
+          ]
+        },
+        {
+          "heading": "Paniktürverschluss für Gebäude mit vielen Menschen",
+          "text": "Ein Paniktürverschluss öffnet die Tür in Fluchtrichtung über eine waagerechte Stange quer über das Türblatt. Ein Druck genügt, auch wenn viele Menschen gleichzeitig gegen die Tür drängen. Er ist für Gebäude gedacht, in denen viele Menschen sind, die die Tür nicht kennen und in Panik geraten können. Die Norm DIN EN 1125 legt Anforderungen und Prüfverfahren fest. Die Norm gilt ebenfalls für Türen in Rettungswegen und beschreibt eine waagerechte Betätigungsstange. Ein Paniktürverschluss ist also nicht für jede Tür im Fluchtweg die richtige Lösung.",
+          "quelle": [
+            "content/lexikon.json#paniktuerverschluss",
+            "content/normen.json#din-en-1125",
+            "content/festartikel.json#paniktuerverschluss-mit-stange",
+            "content/service-pages.json#panik-und-fluchttuertechnik"
+          ]
+        },
+        {
+          "heading": "Welcher Verschluss zu welcher Tür passt",
+          "text": "Die Auswahl beginnt bei der Frage, wer die Tür nutzt. Kennen die Nutzer Tür und Verschluss, passt in der Regel ein Notausgangsverschluss nach DIN EN 179. Kommen viele Unbekannte zusammen, ist ein Paniktürverschluss nach DIN EN 1125 die passende Wahl. Zuerst zählt also die Nutzung. Danach zählt die Zulassung der Tür, denn Teile solcher Türen dürfen Sie nur gegen zugelassene Teile tauschen. Welche Lösung Ihre Tür braucht, hängt zusätzlich vom Gebäude und seiner Nutzung ab. Die Entscheidung fällt deshalb vorab und nicht erst beim Einbau.",
+          "quelle": [
+            "content/lexikon.json#notausgangsverschluss",
+            "content/lexikon.json#paniktuerverschluss",
+            "content/normen.json#din-en-179",
+            "content/normen.json#din-en-1125",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        },
+        {
+          "heading": "Elektrisch verriegelte Fluchttür nach DIN EN 13637",
+          "text": "Eine elektrisch gesteuerte Fluchttüranlage hält die Tür im Alltag elektrisch verriegelt. Sie besteht mindestens aus einem Auslöseelement, einem elektrischen Verriegelungselement und einer Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen. Fällt der Strom aus, gibt die elektrische Verriegelung die Tür von selbst frei. Die Norm DIN EN 13637 legt Anforderungen und Prüfverfahren für solche Anlagen an Türen in Fluchtwegen fest. Für rein mechanische Verschlüsse gibt es DIN EN 179 und DIN EN 1125.",
+          "quelle": [
+            "content/lexikon.json#elektrisch-gesteuerte-fluchttueranlage",
+            "content/normen.json#din-en-13637",
+            "content/normen.json#din-en-179",
+            "content/normen.json#din-en-1125",
+            "content/service-pages.json#panik-und-fluchttuertechnik"
+          ]
+        },
+        {
+          "heading": "Die Zulassung der Tür begrenzt den Umbau",
+          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Wird eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen. Welche Anlage an einer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage. Eine Feststellanlage gibt eine Brand- oder Rauchschutztür bei Rauch frei, bei Stromausfall oder bei Auslösung von Hand. Wir tauschen defekte Verriegelungen und prüfen, ob sich Ihre Tür zum Nachrüsten eignet. Bei Türschließern für Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu. Prüfen Sie deshalb vorab, was die Zulassung erlaubt. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus.",
+          "quelle": [
+            "content/lexikon.json#bauaufsichtliche-zulassung",
+            "content/festartikel.json#mehrfachverriegelung",
+            "content/festartikel.json#feststellanlage",
+            "content/festartikel.json#bodentuerschliesser",
+            "content/lexikon.json#rauchschutztuer"
+          ]
+        },
+        {
+          "heading": "Warum wir Ihre Tür vor Ort prüfen",
+          "text": "Bei Fluchttüren und Feuerschutztüren müssen Schloss, Beschlag und Zylinder zur Tür und ihrer Zulassung passen. Deshalb prüfen wir Ihre Tür vor Ort und stimmen die Technik darauf ab. Änderungen besprechen wir vorher mit Ihnen. Gehört die Tür zu einer Schließanlage, muss der neue Zylinder außerdem zur Anlage passen. Auch beim Schloss zählen die Maße: Passen Dornmaß, Entfernung oder Stulpmaß nicht, sitzen Drücker oder Zylinder schief. Panikschlösser und Panikstangen gehören zu unseren Leistungen. Im Zweifel beraten wir Sie unter Panik- und Fluchttürtechnik.",
+          "quelle": [
+            "content/service-pages.json#panik-und-fluchttuertechnik",
+            "content/berater/themen/selbst-gemacht.md",
+            "content/lexikon.json#einsteckschloss",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Fluchttür richtig ausstatten: Von innen jederzeit offen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/service-und-termin/anfrage",
+        "label": "Anfrage zur Fluchttür stellen"
+      },
+      "seo": {
+        "title": "Fluchttür richtig ausstatten",
+        "description": "Was eine Fluchttür leisten muss, welcher Verschluss passt und warum wir die Tür vor Ort prüfen.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-fluchttuer",
+            "label": "Fluchttür im Lexikon"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "panikfunktionen-erklaert",
+      "slug": "panikfunktionen-erklaert",
+      "title": "Panikschloss erklärt: Von innen immer offen",
+      "excerpt": "Ein Panikschloss öffnet von innen mit Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Die Panikfunktion legt fest, wie sich die Tür von außen verhält. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "So arbeitet ein Panikschloss",
+          "text": "Ein Panikschloss ist ein Einsteckschloss für Türen in Rettungswegen. Von innen öffnet es mit einer Bewegung von Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Dabei ziehen sich Falle und Riegel gemeinsam zurück. Ein Panikschloss verbindet beides: außen verschlossen, innen jederzeit zu öffnen. Wie die Tür von außen verhält, legt die Panikfunktion fest, zum Beispiel B, D oder E. Die Arbeitsstättenverordnung verlangt, dass sich solche Türen von innen leicht öffnen lassen, solange Beschäftigte anwesend sind. Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp mit Falle und Riegel.",
+          "quelle": [
+            "content/lexikon.json#panikschloss",
+            "content/lexikon.json#notausgang",
+            "content/lexikon.json#panikfunktion",
+            "content/lexikon.json#einsteckschloss"
+          ]
+        },
+        {
+          "heading": "Die Panikfunktion beschreibt die Außenseite",
+          "text": "Hersteller bezeichnen die Funktionen mit Buchstaben. Ein Panikschloss für Rohrrahmentüren führt zum Beispiel die Funktionen B, C, D und E, einflügelig und zweiflügelig. Ein selbstverriegelndes Panikschloss für Holz- und Stahltüren führt der Hersteller in den Funktionen B, C und E. Bei Zylindern meint Panikfunktion meist, dass sich der Zylinder für Panikschlösser eignet. Welche Funktion, welches Dornmaß und welcher Zylinder passen, klären wir mit Ihnen anhand der Tür und ihrer Zulassung.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "content/festartikel.json#bks-panikschloss-serie-18",
+            "content/festartikel.json#bks-panikschloss-serie-21"
+          ]
+        },
+        {
+          "heading": "Funktionen B, D und E im Vergleich",
+          "text": "Welche Funktionen ein Schloss führt, zeigen die Angaben des jeweiligen Herstellers. Bei B, der Umschaltfunktion, schalten Sie den Außendrücker mit dem Schlüssel frei oder sperren ihn, und das bleibt bis zum nächsten Umschalten so. Bei D, der Durchgangsfunktion, ist der Außendrücker nach dem Aufschließen oder dem Öffnen von innen frei, bis die Tür wieder abgeschlossen wird. Bei E, der Wechselfunktion, hat die Tür außen einen festen Knauf oder Griff und öffnet von außen nur mit dem Schlüssel. Der Unterschied liegt also darin, wann der Außendrücker frei ist.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "content/festartikel.json#bks-panikschloss-serie-18"
+          ]
+        },
+        {
+          "heading": "Welche Funktion zur Tür passt",
+          "text": "Welche Funktion passt, hängt davon ab, wer von außen hinein soll. Soll von außen nur mit Schlüssel geöffnet werden, kommt E in Betracht. Soll der Außendrücker nach dem Aufschließen frei sein, kommt D in Betracht. Manche Panikschlösser verriegeln manuell, andere selbstverriegelnd. Die Serie 19 von BKS ist selbstverriegelnd und führt die Funktionen B, C und E. Als Panikriegelschloss gibt es Ausführungen mit Funktion P, außerdem Modelle mit höher gelegter Fluchttürfunktion. Dazu kommt die Zulassung der Tür.",
+          "quelle": [
+            "content/lexikon.json#panikfunktion",
+            "content/festartikel.json#bks-panikschloss-serie-19",
+            "content/festartikel.json#bks-panikschloss-serie-23",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        },
+        {
+          "heading": "Der passende Zylinder braucht Freilauf",
+          "text": "Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt. Er dreht sich dann frei und kann das Schloss nicht blockieren. Gebraucht wird das bei manchen Panikschlössern und Getriebeschlössern an Fluchttüren. Bleibt ein Schlüssel stecken, kann der Schließbart die Funktion wieder blockieren. Freilauf ist nicht dasselbe wie die Not- und Gefahrenfunktion. Einen bestellbaren Zylinder mit Freilauf für Panikschlösser führen wir nicht. Welcher Zylinder in ein bestimmtes Panikschloss passt, steht in den Unterlagen des Schlossherstellers. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
+          "quelle": [
+            "content/lexikon.json#freilauf",
+            "content/lexikon.json#schliessbart",
+            "src/components/shop/zylinder-kauf-abschnitt.tsx",
+            "content/lexikon.json#profilzylinder",
+            "content/lexikon.json#mass-a-und-b"
+          ]
+        },
+        {
+          "heading": "Beim Tausch auf Zulassung und Unterlagen achten",
+          "text": "Nicht jeder Zylinder passt in jedes Panikschloss. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile. Wird etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen. Bei Schließanlagen gibt es Nachschlüssel nur gegen die Sicherungskarte, die Sie getrennt von den Schlüsseln aufbewahren sollten. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen.",
+          "quelle": [
+            "content/lexikon.json#panikschloss",
+            "content/lexikon.json#bauaufsichtliche-zulassung",
+            "content/berater/themen/selbst-gemacht.md",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#mass-a-und-b"
+          ]
+        },
+        {
+          "heading": "Panikschloss, Notausgang und Paniktür unterscheiden",
+          "text": "Drei Begriffe sollten Sie auseinanderhalten. Ein Panikschloss ist ein Einsteckschloss mit Drücker oder Stange, das von innen öffnet. Ein Notausgangsverschluss öffnet über Drücker oder Stoßplatte, ohne Schlüssel, und ist für Türen gedacht, an denen keine Panik zu erwarten ist. Ein Paniktürverschluss arbeitet mit einer waagerechten Stange quer über das Türblatt und passt zu Gebäuden mit vielen Menschen, die die Tür nicht kennen. Die Normen dazu sind DIN EN 179 und DIN EN 1125. Die Norm DIN EN 1125 gilt für Türen in Rettungswegen. Ein Druck auf die Stange genügt, auch wenn viele Menschen gleichzeitig gegen die Tür drängen. Der Hersteller nennt für Panikschlösser insgesamt außerdem DIN EN 12209 und DIN 18251.",
+          "quelle": [
+            "content/lexikon.json#panikschloss",
+            "content/lexikon.json#notausgangsverschluss",
+            "content/lexikon.json#paniktuerverschluss",
+            "content/normen.json#din-en-1125",
+            "content/festartikel.json#bks-panikschloss-serie-18"
+          ]
+        },
+        {
+          "heading": "Wann ein Fachbetrieb nötig ist",
+          "text": "Bei Panikschlössern und Fluchttüren entscheidet die Zulassung mit, nicht nur der Zylinder. Bei Fluchttüren müssen Schloss, Beschlag und Zylinder zur Tür und ihrer Zulassung passen. Änderungen klären wir vorher mit Ihnen. Ein Schloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß. Passt eines davon nicht, sitzen Drücker oder Zylinder schief. Gehört die Tür zu einer Schließanlage, muss der neue Zylinder außerdem zur Anlage passen. Im Zweifel beraten wir Sie unter Panik- und Fluchttürtechnik. Was wir wann brauchen, steht im Kundenservice unter Berechtigungsnachweis. Panikschlösser und Panikstangen gehören zu unseren Leistungen. Die Anforderungen hängen vom Gebäude ab und müssen vorab geklärt werden.",
+          "quelle": [
+            "content/lexikon.json#bauaufsichtliche-zulassung",
+            "content/berater/themen/selbst-gemacht.md",
+            "content/festartikel.json#bks-panikschloss-serie-18",
+            "content/lexikon.json#einsteckschloss",
+            "content/service-pages.json#panik-und-fluchttuertechnik"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Panikschloss erklärt: Von innen immer offen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/service-und-termin/anfrage",
+        "label": "Anfrage zum Panikschloss stellen"
+      },
+      "seo": {
+        "title": "Panikschloss erklärt",
+        "description": "Wie ein Panikschloss arbeitet, welche Panikfunktionen es gibt, welcher Zylinder passt und wann ein Fachbetrieb nötig ist.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-panikfunktion",
+            "label": "Panikfunktion im Lexikon"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "brandschutztuer-offen-halten",
+      "slug": "brandschutztuer-offen-halten",
+      "title": "Brandschutztür offen halten: Keile ersetzen keine Feststellanlage",
+      "excerpt": "Keile oder Haken ersetzen an einer Brandschutz- oder Rauchschutztür keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Wie eine Feststellanlage arbeitet, welche Norm gilt und wer über das Offenhalten entscheidet, zeigen wir hier.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Keile und Haken ersetzen keine Feststellanlage",
+          "text": "Ein Keil im Spalt verhindert, dass eine selbstschließende Tür zufällt. Eine Rauchschutztür teilt einen langen Flur in Abschnitte und schließt von selbst. Genau das soll sie im Ernstfall tun. Keile oder Haken ersetzen aber keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Die Tür bliebe dann offen, obwohl sie sich schließen soll. Eine Feststellanlage ist genau dafür gebaut: Erkennt ein Rauchmelder Rauch, gibt sie die Tür frei, und der Türschließer schließt sie. Wer eine Tür offen halten will, sollte deshalb eine Anlage wählen, die bei Rauch auslöst, und keinen Behelf.",
+          "quelle": [
+            "content/lexikon.json#feststellanlage",
+            "content/lexikon.json#rauchschutztuer",
+            "content/lexikon.json#selbstschliessend"
+          ]
+        },
+        {
+          "heading": "Eine Feststellanlage hält die Tür offen und gibt sie frei",
+          "text": "Eine Feststellanlage hält eine Brandschutztür oder Rauchschutztür offen, etwa mit einem Haftmagneten oder einer Feststellung am Türschließer. Der Türschließer schließt die Tür danach kontrolliert von selbst, denn beim Schließen bremst eine Hydraulik die Bewegung. Eine Feststellvorrichtung hält eine Drehflügeltür in geöffneter Stellung, bis die Feststellung aufgehoben wird. Damit die Tür schließt, hebt die Anlage diese Feststellung auf. Wer eine Feststellanlage plant, sollte deshalb von Beginn an wissen, wie die Tür gehalten und wieder freigegeben wird.",
+          "quelle": [
+            "content/lexikon.json#feststellanlage",
+            "content/lexikon.json#feststellvorrichtung",
+            "content/lexikon.json#tuerschliesser",
+            "content/festartikel.json#feststellanlage"
+          ]
+        },
+        {
+          "heading": "Die Auslösung erfolgt bei Rauch, Stromausfall oder von Hand",
+          "text": "Die Feststellanlage gibt die Tür in mehreren Fällen frei. Erkennt ein Rauchmelder Rauch, löst die Anlage aus, und der Türschließer schließt die Tür. Fällt der Strom aus, schließt die Tür ebenfalls. Auch Brandalarm oder eine Störung können die Feststellung aufheben. Die Tür lässt sich auch von Hand freigeben, etwa über einen Taster. Bei elektrisch verriegelten Fluchttüren in Kliniken lassen sich Türen über einen Notöffnungstaster freigeben. Prüfen Sie bei Ihrer Tür, welche Auslösung vorgesehen ist und wer sie auslöst, denn daran hängt die Funktion im Ernstfall.",
+          "quelle": [
+            "content/lexikon.json#feststellanlage",
+            "content/lexikon.json#feststellvorrichtung",
+            "content/festartikel.json#feststellanlage",
+            "content/branchen.json#kliniken",
+            "content/lexikon.json#fluchttuer"
+          ]
+        },
+        {
+          "heading": "DIN EN 1155 gilt für elektrisch betriebene Feststellvorrichtungen",
+          "text": "Die Norm DIN EN 1155 legt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen an Drehflügeltüren fest. Sie betrifft also Feststellungen, die über Strom gesteuert werden. An Feuerschutztüren und Rauchschutztüren ist eine solche Vorrichtung Teil einer Feststellanlage. Die Norm beschreibt damit die Vorrichtung, nicht die Anlage an Ihrer Tür. Für die Anlage als Ganzes gibt es eigene Anforderungen. Eine Norm für die Vorrichtung ersetzt deshalb weder diese Anforderungen noch die Zulassung der Tür. Fragen Sie bei jeder Tür nach, welche Norm und welche Zulassung für Ihre Anlage gelten.",
+          "quelle": [
+            "content/normen.json#din-en-1155",
+            "content/lexikon.json#feststellvorrichtung",
+            "content/festartikel.json#feststellanlage"
+          ]
+        },
+        {
+          "heading": "Die Musterbauordnung verlangt selbstschließende Türen",
+          "text": "Selbstschließend nennt man eine Tür, die von selbst zufällt. Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen selbstschließend. Die Tür zwischen Treppenhaus und Keller muss deshalb von selbst zufallen. Türen zu notwendigen Fluren sind rauchdicht und selbstschließend. Notwendige Flure werden durch Türen, die nicht abschließbar, rauchdicht und selbstschließend sind, in Rauchabschnitte geteilt. Für Rauchschutztüren verlangt die Musterbauordnung nicht abschließbare Abschlüsse, denn im Brandfall muss jeder sie öffnen können. Die Musterbauordnung wird von der Bauministerkonferenz herausgegeben.",
+          "quelle": [
+            "content/lexikon.json#selbstschliessend",
+            "content/lexikon.json#rauchschutztuer",
+            "content/branchen.json#wohnungswirtschaft",
+            "content/lexikon.json#rauchabschnitt"
+          ]
+        },
+        {
+          "heading": "Die Zulassung der Tür bestimmt die zulässige Anlage",
+          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Welche Anlage an einer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile und lassen Sie die Arbeit fachgerecht ausführen. Wird etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen. Nicht jeder Zylinder passt in jedes Panikschloss, maßgeblich sind die Unterlagen des Herstellers. Auch an Fluchttüren gilt: Sie müssen sich von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen sind.",
+          "quelle": [
+            "content/lexikon.json#bauaufsichtliche-zulassung",
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/lexikon.json#panikschloss",
+            "content/lexikon.json#fluchttuer"
+          ]
+        },
+        {
+          "heading": "Die Bauaufsicht entscheidet über das Offenhalten",
+          "text": "Ob und wie eine Tür offen stehen darf, klärt die Bauaufsicht. Eine Vorrichtung, die eine solche Tür offen hält, gehört zu einer Feststellanlage. Sie gibt die Tür etwa bei Brandalarm frei. Klären Sie diese Frage deshalb, bevor eine Anlage eingebaut wird, und nicht danach. Wer die Anlage plant, sollte die Bauaufsicht früh einbeziehen. Eine Feststellung darf nur dort vorgesehen werden, wo die Bauaufsicht das Offenhalten zulässt. Ein Rauchabschnitt soll nicht länger als 30 m sein. Maßgeblich dafür ist das Landesrecht. Deshalb lohnt der Blick auf die Vorgaben Ihres Landes, bevor eine Tür festgelegt wird.",
+          "quelle": [
+            "content/lexikon.json#selbstschliessend",
+            "content/lexikon.json#rauchabschnitt"
+          ]
+        },
+        {
+          "heading": "Bei der Nachrüstung prüfen wir zuerst die Tür",
+          "text": "Bei einer Bestandsaufnahme sehen wir uns die Tür vor Ort an und schauen, was vorhanden ist. Vorhandene Unterlagen helfen uns dabei, falls sie verfügbar sind. Welche Technik eine Tür braucht, hängt vom Gebäude ab, deshalb beginnen wir bei der Tür selbst. Für Arbeiten an der Tür brauchen wir Zugang zu ihr und Platz zum Arbeiten. Vor Arbeiten an Türen weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen. Jede Änderung an solchen Türen prüfen wir vorher darauf, ob sie zulässig ist, und was wir ändern, dokumentieren wir. Für die Planung gehören Grundrisse mit Bereichen, Rauchabschnitten und Fluchtwegen zu den Unterlagen.",
+          "quelle": [
+            "content/berater/themen/vor-ort-und-termin.md",
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx",
+            "src/app/(site)/tuer-und-schliesstechnik/page.tsx",
+            "content/lexikon.json#rauchabschnitt",
+            "content/lexikon.json#fluchttuer"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Brandschutztür offen halten: Keile ersetzen keine Feststellanlage",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/service-und-termin/anfrage",
+        "label": "Anfrage zur Tür starten"
+      },
+      "seo": {
+        "title": "Brandschutztür offen halten: Keile und Feststellanlage",
+        "description": "Warum Keile und Haken Feststellanlagen nicht ersetzen, wie eine Feststellanlage bei Rauch auslöst und wer über das Offenhalten entscheidet.",
+        "internalLinks": [
+          {
+            "href": "/informationsportal/lexikon#begriff-feststellanlage",
+            "label": "Was ist eine Feststellanlage?"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-1155",
+            "label": "DIN EN 1155 kurz erklärt"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Panik- und Fluchttürtechnik"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "tuerschliesser-auswaehlen",
+      "slug": "tuerschliesser-auswaehlen",
+      "title": "Türschließer auswählen: Größe und Bauform zuerst klären",
+      "excerpt": "Die Größe eines Türschließers richtet sich nach Breite und Gewicht des Türflügels. Bauform, Einstellung und bei Flucht- und Rauchschutztüren die Zulassung gehören deshalb zur Auswahl. Wir zeigen, wie Sie diese Punkte klären, bevor Sie anfragen.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Der Türschließer richtet sich nach der Tür",
+          "text": "Ein Türschließer schließt die Tür kontrolliert von selbst. Beim Öffnen spannt sich eine Feder, beim Schließen bremst eine Hydraulik die Bewegung. Die Norm DIN EN 1154 legt Anforderungen und Prüfverfahren für Türschließer fest, die eine geöffnete Tür selbsttätig und in einem kontrollierten Ablauf schließen. Wir stellen Schließer an Haus-, Flur- und Objekttüren ein, warten sie und tauschen sie aus. Welcher Schließer passt, hängt von der Tür ab. Eine Haustür etwa soll von selbst zufallen, und ein Türschließer sorgt dafür. Beginnen Sie deshalb mit der Tür und erst danach mit der Frage nach dem Schließer.",
+          "quelle": [
+            "content/normen.json#din-en-1154",
+            "content/lexikon.json",
+            "content/service-pages.json#tuer-tuerschliesser",
+            "content/branchen.json#wohnungswirtschaft"
+          ]
+        },
+        {
+          "heading": "Obenliegend oder im Boden: die Bauform entscheidet mit",
+          "text": "Ein obenliegender Türschließer sitzt oben am Türblatt oder am Rahmen. Den obenliegenden Schließer nennen wir auch Obentürschließer. Ein Bodentürschließer sitzt im Boden unter der Tür. Beide schließen die Tür kontrolliert, nur an unterschiedlichen Stellen. Bei beiden sind Schließgeschwindigkeit und Endschlag einstellbar. Die Produktangaben nennen DIN EN 1154 als Norm. Für Fluchttüren und Rauchschutztüren kommt die Zulassung hinzu. Ob obenliegend oder im Boden, die Bauform klären wir mit Ihnen anhand der Tür. Den Hersteller stimmen wir mit Ihnen ab.",
+          "quelle": [
+            "content/lexikon.json#obentuerschliesser",
+            "content/lexikon.json#bodentuerschliesser",
+            "content/festartikel.json#obenliegender-tuerschliesser",
+            "content/festartikel.json#bodentuerschliesser",
+            "content/normen.json#din-en-1154"
+          ]
+        },
+        {
+          "heading": "Größe nach Breite und Gewicht des Türflügels wählen",
+          "text": "Die Größe richtet sich nach Breite und Gewicht des Türflügels. Türschließer werden nach DIN EN 1154 in Größen eingeteilt, die zur Breite und zum Gewicht des Türflügels passen. Bei einem Austausch richtet sich die passende Größe deshalb nach der Tür. Notieren Sie beide Maße, bevor Sie anfragen. Größe und Zulassung sind zwei verschiedene Fragen, und beide klären wir vorab. Nennen Sie uns außerdem, ob die Tür eine Fluchttür oder Rauchschutztür ist, denn dann kommt die Zulassung hinzu. Die Norm hat zudem ein Beiblatt zu Anschlagmaßen und Einbau.",
+          "quelle": [
+            "content/festartikel.json#obenliegender-tuerschliesser",
+            "content/normen.json#din-en-1154",
+            "content/lexikon.json#bodentuerschliesser"
+          ]
+        },
+        {
+          "heading": "Schließgeschwindigkeit und Endschlag stellen wir ein",
+          "text": "Eingestellt werden Schließgeschwindigkeit und Endschlag. Der Endschlag ist das letzte Stück vor dem Schloss. Beide Einstellungen bestimmen, wie die Tür zufällt. Für die Einstellung brauchen wir Zugang zur Tür. Zu unseren Leistungen gehören das Einstellen, die Wartung und der Austausch von Türschließern. Wer den Schließer wechselt, sollte die Einstellung deshalb gleich mit klären, bevor die Tür wieder im Betrieb ist.",
+          "quelle": [
+            "content/lexikon.json#tuerschliesser",
+            "content/service-pages.json#tuer-tuerschliesser",
+            "content/festartikel.json#obenliegender-tuerschliesser",
+            "content/festartikel.json#bodentuerschliesser"
+          ]
+        },
+        {
+          "heading": "Flucht- und Brandschutztüren brauchen eigene Schließer",
+          "text": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen selbstschließend. Für Flucht- und Rauchschutztüren gibt es eigene Schließer. Welcher passt, hängt von der Tür und ihrer Zulassung ab. Für Arbeitsstätten gilt die Arbeitsstättenverordnung: Solange Beschäftigte da sind, muss sich eine Fluchttür von innen ohne besondere Hilfsmittel leicht öffnen lassen. Eine Rauchschutztür schließt von selbst und ist nicht abschließbar. Notwendige Flure werden durch solche Türen in Rauchabschnitte geteilt. Die Musterbauordnung verlangt für solche Türen nicht abschließbare Abschlüsse, und im Brandfall muss jeder sie öffnen können. Deshalb kommt an solchen Türen die Zulassung zum Schließer hinzu.",
+          "quelle": [
+            "content/lexikon.json",
+            "content/lexikon.json#rauchschutztuer",
+            "content/lexikon.json#rauchabschnitt",
+            "content/lexikon.json#fluchttuer",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        },
+        {
+          "heading": "Bei Feststellungen zählt die Zulassung von Tür und Anlage",
+          "text": "Ein Türschließer kann eine Feststellung haben, die die Tür in geöffneter Stellung hält. Diese Feststellung gehört zur Feststellanlage, die bei Rauch oder Stromausfall die Tür freigibt. Die Norm DIN EN 1155 beschreibt Anforderungen und Prüfverfahren für elektrisch betriebene Feststellvorrichtungen. Ob eine solche Feststellung an Ihrer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage. Erkennt ein Rauchmelder Rauch, gibt die Anlage die Tür frei, und der Türschließer schließt sie. Fällt der Strom aus, schließt die Tür ebenfalls. Auch Brandalarm kann die Feststellung aufheben.",
+          "quelle": [
+            "content/festartikel.json#feststellanlage",
+            "content/lexikon.json#feststellvorrichtung",
+            "content/lexikon.json#feststellanlage",
+            "content/normen.json#din-en-1155",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        },
+        {
+          "heading": "Was wir vor Ort an der Tür prüfen",
+          "text": "Bei einer Bestandsaufnahme sehen wir uns die Tür an, was vorhanden ist und was sinnvoll ist. Vorhandene Unterlagen helfen uns dabei, falls sie verfügbar sind. Dafür brauchen wir Zugang zur Tür und Platz zum Arbeiten an ihr. Zuerst klären wir, was Sie brauchen, und sehen uns Türen, vorhandene Technik und das Gebäude an. An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Bei solchen Türen prüfen wir jede Änderung vorher darauf, ob sie zulässig ist, und was wir ändern, dokumentieren wir. Zum Schluss erhalten Sie Unterlagen, etwa Bedienungsanleitungen und Protokolle.",
+          "quelle": [
+            "content/berater/themen/vor-ort-und-termin.md",
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx",
+            "src/app/(site)/tuer-und-schliesstechnik/page.tsx",
+            "src/app/(site)/service-und-termin/page.tsx",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        },
+        {
+          "heading": "Für eine genaue Anfrage brauchen wir Angaben zur Tür",
+          "text": "Für einen Kostenvoranschlag brauchen wir möglichst genaue Angaben. Dazu gehören Zahl und Art der Türen, etwa aus Holz, Metall, Glas oder als Brandschutztür. Sagen Sie uns auch, ob eine Feststellung gewünscht ist, denn sie hängt an der Zulassung. Den Ablauf eines Auftrags in fünf Schritten finden Sie auf der Seite Service und Termin. Den Einsatz vor Ort fragen Sie direkt auf der Seite an. Welche Nachweise wir benötigen, sagen wir Ihnen bei der Terminbestätigung. Der Orientierungsrechner auf dieser Seite nennt für einzelne Serviceleistungen eine unverbindliche Spanne und ersetzt kein Angebot. Vor Arbeiten an Türen weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen.",
+          "quelle": [
+            "src/app/(site)/service-und-termin/page.tsx",
+            "content/berater/themen/vor-ort-und-termin.md",
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Türschließer auswählen: Größe und Bauform zuerst klären",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/tuer-und-schliesstechnik/tuerschliesser",
+        "label": "Türschließer einstellen und tauschen"
+      },
+      "seo": {
+        "title": "Türschließer auswählen: Bauform und Größe",
+        "description": "So wählen Sie den passenden Türschließer: obenliegend oder im Boden, Größe nach Türflügel, Einstellung und Prüfung vor Ort.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/tuerschliesser",
+            "label": "Türschließer einstellen und tauschen"
+          },
+          {
+            "href": "/informationsportal/normen#norm-din-en-1154",
+            "label": "DIN EN 1154 kurz erklärt"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-obentuerschliesser",
+            "label": "Was ist ein Obentürschließer?"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
       "id": "wohnungstuer-nachruesten",
       "slug": "wohnungstuer-nachruesten",
       "title": "Wohnungstür nachrüsten: Maßnahmen in der richtigen Reihenfolge",
