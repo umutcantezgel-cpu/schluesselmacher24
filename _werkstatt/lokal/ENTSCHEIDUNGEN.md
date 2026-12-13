@@ -366,3 +366,11 @@ Die robots.txt von www.herne.de sperrt ClaudeBot mit „Disallow: /“. Anschlus
 der Zechensiedlung Teutoburgia und das Formular der Denkmalbehörde liegen alle dort und sind nur als Suchausschnitt
 bekannt. Lesbar ist nur das Landesrecht. Eine Seite mit eigenen Regeln der Stadt lässt sich daraus nicht belegen
 (R3, R4). Herne steht deshalb in Welle 16 und wird dort mit erneuter Prüfung der robots.txt aufgenommen.
+
+## L-047 · Solingen zurückgestellt
+
+www.solingen.de und solingen.de brechen schon beim Abruf der robots.txt die Verbindung ab, auch bei einem zweiten
+Versuch aus der Hauptsitzung. Nach L-033 gilt der Host damit als gesperrt. Feuerwehr, Satzungen und Denkmalbereiche
+der Stadt sind nur als Suchausschnitt bekannt, eine Regel zu Haustüren ist nicht gelesen. Solingen steht in Welle 16
+und wird dort mit neuem Abruf der robots.txt aufgenommen. Abweichung des Rechercheagenten: zehn statt sechs Websuchen
+bei gesperrtem Hauptauftritt, offen im Protokoll benannt.
