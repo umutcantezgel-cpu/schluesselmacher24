@@ -1381,5 +1381,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "paderborn",
+    "slug": "paderborn",
+    "city": "Paderborn",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05774032",
+    "localIntro": "Halbzylinder, Transponder und Schließanlagen für Paderborn entstehen in unserer Werkstatt und kommen per Paket. Die Seite zeigt, welche Schließsysteme die Feuerwehr im Kreis Paderborn im Depot annimmt, wie ein Depot ohne Brandmeldeanlage bestellt wird und was im Denkmalbereich Schloß Neuhaus für Türen gilt. In Paderborn arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Paderborn: Transponder und Depot",
+      "description": "Welche Transponder und Karten die Feuerwehr in Paderborn im Depot annimmt, wie ein Depot ohne Brandmeldeanlage bestellt wird und was in Schloß Neuhaus gilt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
