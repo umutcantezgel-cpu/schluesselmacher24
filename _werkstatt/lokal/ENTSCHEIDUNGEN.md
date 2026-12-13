@@ -452,3 +452,12 @@ Leitfäden der Feuerwehren, die keine Rechtsnormen sind; das überhöhte ihren R
 `strukturdaten.ts` nur Gesetze, Verordnungen und Satzungen als `Legislation` aus, Richtlinien als `CreativeWork`. Die
 wenigen echten Verwaltungsvorschriften der Länder werden damit schwächer typisiert, aber nicht falsch. Die Prüfung, dass
 jede Richtlinie ein Geltungsgebiet nennt, bleibt bestehen (G8); die Quellenliste auf der Seite ändert sich nicht.
+
+## L-057 · Neue Prüfung der zurückgestellten Städte vor Welle 16
+
+Vor Welle 16 hat die Hauptsitzung am 13.12.2026 die robots.txt aller zurückgestellten Städte neu gelesen, je Host ein
+Abruf mit zwei Sekunden Pause (Protokoll `robots-pruefung-welle16.md`). Gelsenkirchen (L-037) und Halle (Saale) (L-040)
+sind jetzt lesbar und werden in Welle 16 recherchiert, dazu die bisher nicht geprüften Städte Moers und Kaiserslautern.
+Für Halle bleibt die eigene Domain der Feuerwehr gesperrt; genutzt wird nur, was auf halle.de liegt. Ingolstadt (L-049)
+bekommt eine neue Suche nach einer Quelle der Feuerwehr, ohne die der Hub nicht entsteht. Für alle übrigen Städte gilt
+die alte Entscheidung weiter. Eine Sperre wird nicht umgangen, auch nicht über Spiegel, Archive oder Drittkopien (G1).
