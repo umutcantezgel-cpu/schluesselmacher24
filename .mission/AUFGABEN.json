@@ -357,6 +357,104 @@
       "status": "todo",
       "evidence": "",
       "notes": ""
+    },
+    {
+      "id": "M3-T01",
+      "milestone": "M3",
+      "title": "Herstellerkacheln über der Liste",
+      "dod": "Oben auf /schluessel-nach-code je Hersteller mit eigener Seite eine Kachel mit Name, Zahl der Linien und Link; ohne echte Linien nichts (A-046)",
+      "verify": "vitest mit Testdaten; Browser 390/1440",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M2-T06"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M3-T02",
+      "milestone": "M3",
+      "title": "Schlüsselkacheln wie eine Galerie, Liste bleibt",
+      "dod": "Ansicht Kacheln (Bild, Name, Hersteller, Preis oder „Preis auf Anfrage“, Verfügbarkeit) und Ansicht Liste (Bestand mit Kauf in der Zeile); Wahl ohne JavaScript-Fehler",
+      "verify": "vitest mit Testdaten; Browser 390/1440; axe",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M3-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M3-T03",
+      "milestone": "M3",
+      "title": "Sortieren",
+      "dod": "Sortierung Empfohlen (nach Hersteller und System, FA-11-04), Name A bis Z, Hersteller A bis Z, Neueste zuerst (createdAt aus dem Backend, ohne Datum stabil)",
+      "verify": "vitest",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M3-T02"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M3-T04",
+      "milestone": "M3",
+      "title": "Herstellerseite vervollständigen",
+      "dod": "Herstellerseite nennt wo der Code steht (codeHint/codeLocationImage der Linien), Systeme, Berechtigungsnachweis (R13) und Bestellweg",
+      "verify": "vitest; Browser",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M3-T01"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "M3-T05",
+      "milestone": "M3",
+      "title": "Prüfkette und Livegang",
+      "dod": "tsc, ESLint, Unit, Build, Browser, axe; Livegang geprüft; Produktion unverändert ohne echte Linien",
+      "verify": "Skill verify; livegang/lauf.sh",
+      "model": "opus",
+      "serves": [
+        "Z-05",
+        "Z-09"
+      ],
+      "depends_on": [
+        "M3-T02",
+        "M3-T03",
+        "M3-T04"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
     }
   ]
 }

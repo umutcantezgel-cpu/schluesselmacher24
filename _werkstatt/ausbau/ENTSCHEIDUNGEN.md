@@ -1817,3 +1817,9 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Textgleichheit: Seit Livegang 38 ist keine Datei der Rechtsseiten geändert (git diff).
 - M2-T07 bleibt offen, bis T02 (ABUS, MA-90) und T04 (MA-89) entschieden sind.
 - Prüfungen (Skill verify): Unit Ratgeber 3 Dateien mit 9 Tests grün (jede Zahl mit Quelle), Build ohne Fehler, Browser bei 390 und 1440 px auf zwei Ratgebern (4 Ansichten) ohne Mangel, beide neuen Sätze im ausgelieferten HTML.
+
+### Livegang 41 (2026-12-13 01:35)
+
+- main per Fast-Forward von 0d6be9c9 auf 594adf82 (A-149 Herstellerangaben, A-150 Faktenprüfung). Vorher volle Prüfung: ESLint 0, Unit 457 Dateien mit 7587 Tests grün (2 übersprungen).
+- Deployment READY, ausgeliefert ab 01:30:07. `livegang/lauf.sh` gegen die Grundlinie von Livegang 40: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www.
+- Stichprobe in Produktion: BKS PZ 66 „Produktseite von“ 1 und „Klasse 6 nach EN 1303“ 1, WinSafe WS 22 „Produktseite von“ 1, Ratgeber Schließanlage „Mit ihr bestellen Sie später“ 1, Ratgeber Zylinder ausmessen „Maß B ist dann die Knaufseite“ 1.
