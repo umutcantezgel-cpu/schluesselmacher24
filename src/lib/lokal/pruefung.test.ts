@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { CityPage } from '../types';
 
 import { hubGruende, hubTexte, SPERRMUSTER } from './pruefung';
-import { STADT_HUBS } from './staedte';
+import { einsetzen, STADT_HUBS } from './staedte';
 import type { StadtHub, Teil } from './typen';
 
 /*
@@ -162,6 +162,18 @@ describe('Sperrmuster', () => {
     for (const hub of STADT_HUBS) {
       for (const text of hubTexte(hub)) {
         expect(SPERRMUSTER.filter(({ muster }) => muster.test(text)).map(({ grund }) => grund), text).toEqual([]);
+      }
+    }
+  });
+});
+
+describe('Werkstatt-Platzhalter ohne bekannten Ort', () => {
+  it('ergibt in jedem Hub lesbare Sätze ohne doppelte Werkstatt', () => {
+    for (const hub of STADT_HUBS) {
+      for (const text of hubTexte(hub)) {
+        const ohneOrt = einsetzen(text, null);
+        expect(ohneOrt, text).not.toContain('{werkstatt}');
+        expect(ohneOrt, text).not.toMatch(/Werkstatt in unserer Werkstatt/);
       }
     }
   });

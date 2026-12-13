@@ -7,20 +7,25 @@
 import type { StadtHub } from '../typen';
 
 import { BERLIN } from './berlin';
+import { BIELEFELD } from './bielefeld';
+import { BOCHUM } from './bochum';
 import { BONN } from './bonn';
 import { DORTMUND } from './dortmund';
 import { DRESDEN } from './dresden';
-import { NUERNBERG } from './nuernberg';
 import { DUESSELDORF } from './duesseldorf';
+import { DUISBURG } from './duisburg';
 import { ESSEN } from './essen';
 import { FRANKFURT_AM_MAIN } from './frankfurt-am-main';
 import { HAMBURG } from './hamburg';
+import { HANNOVER } from './hannover';
 import { KOELN } from './koeln';
 import { LEIPZIG } from './leipzig';
 import { MAINZ } from './mainz';
 import { MUENCHEN } from './muenchen';
+import { NUERNBERG } from './nuernberg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
+import { WUPPERTAL } from './wuppertal';
 
 export const STADT_HUBS: readonly StadtHub[] = [
   KOELN,
@@ -38,6 +43,11 @@ export const STADT_HUBS: readonly StadtHub[] = [
   NUERNBERG,
   LEIPZIG,
   ESSEN,
+  HANNOVER,
+  DUISBURG,
+  BOCHUM,
+  WUPPERTAL,
+  BIELEFELD,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
@@ -50,14 +60,13 @@ export const WERKSTATT_PLATZHALTER = '{werkstatt}';
 
 /**
  * Setzt den Ort der Werkstatt aus den Einstellungen ein. Ohne bekannten Ort bleibt der Satz lesbar
- * („aus unserer Werkstatt“ statt „aus {werkstatt}“).
+ * („aus unserer Werkstatt“ statt „aus {werkstatt}“, „Werkstatt“ statt „Werkstatt in {werkstatt}“).
  */
 export function einsetzen(text: string, werkstattOrt: string | null | undefined): string {
   const ort = werkstattOrt?.trim();
   if (ort) return text.split(WERKSTATT_PLATZHALTER).join(ort);
   return text
-    .split(`in unserer Werkstatt in ${WERKSTATT_PLATZHALTER}`).join('in unserer Werkstatt')
-    .split(`aus unserer Werkstatt in ${WERKSTATT_PLATZHALTER}`).join('aus unserer Werkstatt')
+    .split(`Werkstatt in ${WERKSTATT_PLATZHALTER}`).join('Werkstatt')
     .split(`aus ${WERKSTATT_PLATZHALTER}`).join('aus unserer Werkstatt')
     .split(WERKSTATT_PLATZHALTER).join('unserer Werkstatt');
 }

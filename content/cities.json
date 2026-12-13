@@ -576,5 +576,180 @@
       ]
     },
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "hannover",
+    "slug": "hannover",
+    "city": "Hannover",
+    "state": "Niedersachsen",
+    "gemeindeschluessel": "03241001",
+    "localIntro": "Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code schicken wir aus unserer Werkstatt nach Hannover. Erklärt sind die drei Feuerwehrschließungen, das Depot mit einem überwachten Zylinder, der Feuerwehr-Schlüsselschrank und die Genehmigung am Baudenkmal. Vor Ort arbeiten wir in Hannover nicht.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Hannover: Feuerwehrschließungen",
+      "description": "Im Hannoverschen Depot höchstens drei Schlüssel an einem Zylinder, dazu Schlüsselschrank und Genehmigung am Baudenkmal. Schließanlagen schicken wir per Paket.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "duisburg",
+    "slug": "duisburg",
+    "city": "Duisburg",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05112000",
+    "localIntro": "Nach Duisburg versenden wir Schließanlagen, Halbzylinder einer Generalschließung und Schlüssel nach Code. Die Seite zeigt, wo die Generalschließung an der Brandmeldeanlage sitzt, was für den Feuerwehraufzug und die Tiefgarage gilt und welche Haustüren die Denkmalbehörde in Bissingheim zulässt. Einsätze vor Ort gibt es in Duisburg nicht.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Duisburg: Generalschlüssel, Aufzug",
+      "description": "Ein Generalschlüssel aus dem Depot öffnet in Duisburg auch das Bedienfeld, der Feuerwehraufzug bleibt getrennt. Dazu Haustüren in Bissingheim und Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "bochum",
+    "slug": "bochum",
+    "city": "Bochum",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05911000",
+    "localIntro": "Zylinder, Gebäudehauptschlüssel und ganze Schließanlagen liefern wir per Versand nach Bochum. Beschrieben sind die neue Fassung der Anschlussbedingungen der Feuerwehr, die Verwaltung der Gebäudehauptschlüssel, Absperrungen im Feuerwehrplan und der Denkmalbereich Langendreer Alter Bahnhof. In Bochum sind wir nicht vor Ort tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Bochum: Hauptschlüssel, Denkmal",
+      "description": "Gebäudehauptschlüssel im Depot nach den Bochumer Bedingungen ab 2027, Tore im Feuerwehrplan und der Denkmalbereich Langendreer. Zylinder kommen per Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "wuppertal",
+    "slug": "wuppertal",
+    "city": "Wuppertal",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05124000",
+    "localIntro": "Für Wuppertal versenden wir Schließanlagen, Zylinder und Schlüssel nach Code. Die Seite behandelt elektronische Schließsysteme bei Stromausfall, die Schlüsselbunde im Depot, das Notschlüsselrohr am Tor sowie die Satzungen für das Zoo-Viertel und den Ortskern Cronenberg. Termine vor Ort bieten wir in Wuppertal nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Wuppertal: Transponder und Depot",
+      "description": "Elektronische Schließung, die auch ohne Strom öffnet, verplombte Schlüsselbunde im Depot, Notschlüsselrohr am Tor und Holztüren im Zoo-Viertel von Wuppertal.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "bielefeld",
+    "slug": "bielefeld",
+    "city": "Bielefeld",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05711000",
+    "localIntro": "Schließanlagen, Zylinder und Schlüssel nach Code bekommen Sie in Bielefeld per Paket aus unserer Werkstatt. Hier stehen die Schlüsselsätze im Depot, das Depot an Toren und Schranken, die Bestellung der Feuerwehrschließung und der Antrag für Türen am Baudenkmal. Einsätze vor Ort übernehmen wir in Bielefeld nicht.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Bielefeld: Schlüsselsätze im Depot",
+      "description": "Warum im Bielefelder Depot zwei Schlüsselsätze liegen, an der Zufahrt kein Rohrdepot zulässig ist und der Denkmalantrag die Beschläge der Tür beschreiben muss.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

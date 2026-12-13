@@ -36,6 +36,21 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 4 (Hannover, Duisburg, Bochum, Wuppertal, Bielefeld): Recherche fertig, Hubs geschrieben, Prüfung folgt.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
+## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
+
+- Welle 5: Mannheim, Karlsruhe, Münster, Augsburg, Mönchengladbach (Recherche läuft)
+- Welle 6: Gelsenkirchen, Aachen, Braunschweig, Kiel, Chemnitz
+- Welle 7: Magdeburg, Freiburg im Breisgau, Krefeld, Halle (Saale), Erfurt
+- Welle 8: Lübeck, Oberhausen, Rostock, Kassel, Hagen
+- Welle 9: Potsdam, Saarbrücken, Hamm, Ludwigshafen am Rhein, Oldenburg (Oldb)
+- Welle 10: Mülheim an der Ruhr, Leverkusen, Darmstadt, Osnabrück, Solingen
+- Welle 11: Herne, Heidelberg, Paderborn, Neuss, Regensburg
+- Welle 12: Ingolstadt, Pforzheim, Würzburg, Offenbach am Main, Heilbronn
+- Welle 13: Fürth, Göttingen, Ulm, Wolfsburg, Reutlingen
+- Welle 14: Bremerhaven, Bottrop, Erlangen, Recklinghausen, Remscheid
+- Welle 15: Koblenz, Bergisch Gladbach, Jena, Trier, Salzgitter
+- Welle 16: Siegen, Moers, Kaiserslautern, dazu Bremen, sobald die Quellen lesbar sind (L-032)
+
 ## Nicht in diesem Auftrag
 
 Startseite, Kopf, Menü, Fußzeile, Kasse, Formulare, Rechtstexte, Preise, Design-Tokens, Werkzeuge in
