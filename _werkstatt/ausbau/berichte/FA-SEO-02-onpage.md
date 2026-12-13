@@ -1,12 +1,12 @@
 # FA-SEO-02 · Onpage-Prüfung über alle Seiten des Builds
 
-Stand: 2026-12-13_03-21-10 · Basis: http://localhost:3000 · Grenze: 95
+Stand: 2026-12-13_03-51-07 · Basis: http://localhost:3000 · Grenze: 95
 
 Der Wert (0 bis 100) ist eine eigene Ableitung aus den Prüfungen dieses Werkzeugs (Stufe C). Er ist nicht der Seobility-Score und nicht mit ihm vergleichbar. Gewichte und Teilwertung sind Festlegungen; die Gewichtung von Seobility ist nicht bekannt (FA-RECHERCHE-05, OFFENE FRAGE 1). Ein gelber Befund zählt halb, ein roter gar nicht.
 
 ## Zusammenfassung
 
-- Seiten: 204
+- Seiten: 205
 - Median des Werts: 100,0
 - Seiten unter 95: 0
 - Rote Befunde: 0 · gelbe Befunde: 23
@@ -89,6 +89,7 @@ Zehn häufigste Befunde (Zahl der Seiten):
 | /informationsportal/lexikon | 100,0 | 0 | 0 | – |
 | /informationsportal/normen | 100,0 | 0 | 0 | – |
 | /informationsportal/selbst-gemacht | 100,0 | 0 | 0 | – |
+| /informationsportal/dokumente | 100,0 | 0 | 0 | – |
 | /kundenservice | 100,0 | 0 | 0 | – |
 | /kundenservice/bestellung-und-lieferung | 100,0 | 0 | 0 | – |
 | /kundenservice/zahlung | 100,0 | 0 | 0 | – |
