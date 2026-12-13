@@ -47,7 +47,7 @@ export const KOBLENZ: StadtHub = {
               belege: ['ko-denkmal'],
             },
             {
-              text: 'In Rheinland-Pfalz ist ein Gebäude kraft Gesetzes ein Denkmal, wenn es die Merkmale erfüllt. Die Denkmalliste führt es nur nachrichtlich, ein fehlender Eintrag sagt also nichts.',
+              text: 'In Rheinland-Pfalz ist ein Gebäude kraft Gesetzes ein Denkmal, wenn es die Merkmale erfüllt. Die Denkmalliste führt es nur nachrichtlich, ein fehlender Eintrag schließt den Denkmalschutz also nicht aus.',
               belege: ['ko-denkmal'],
             },
             {
@@ -74,8 +74,8 @@ export const KOBLENZ: StadtHub = {
     },
     {
       id: 'ehrenbreitstein-koblenz',
-      titel: 'Müllnische mit Schloss, Abstimmung vor jedem Umbau: der Bebauungsplan für das Tal Ehrenbreitstein',
-      lead: 'Für den Kern des Tals Ehrenbreitstein gilt der Bebauungsplan Nr. 164c, zuletzt geändert im April 2019. Das Gebiet liegt in einem Erhaltungsbereich von 1993 und in der Denkmalzone Tal Ehrenbreitstein von 1998.',
+      titel: 'Verschließbare Müllnische, Abstimmung vor jedem Umbau: der Bebauungsplan für das Tal Ehrenbreitstein',
+      lead: 'Im Tal Ehrenbreitstein gilt für ein Gebiet zwischen Am Markt, Wambachstraße und Friedrich-Wilhelm-Straße der Bebauungsplan Nr. 164c, seine 2. Änderung trägt das Datum April 2019. Das Gebiet liegt in einem Erhaltungsbereich von 1993 und in der Denkmalzone Tal Ehrenbreitstein von 1998. Beide schützen das Gesamtbild der Straßen und Plätze, über das einzelne Gebäude hinaus.',
       teile: [
         {
           art: 'regeln',
@@ -84,7 +84,7 @@ export const KOBLENZ: StadtHub = {
             {
               fundstelle: 'Nr. 4.3',
               geltung: 'Mülltonnen',
-              text: 'Abfall- und Wertstoffbehälter stehen auf der von der Straße abgewandten Seite des Grundstücks. Zulässig sind auch verschließbare Wandnischen zur Straße, wenn sie den Verkehr nicht behindern.',
+              text: 'Abfall- und Wertstoffbehälter stehen, außer an den festgesetzten Standorten, auf der von der Straße abgewandten Seite des Grundstücks. Zulässig sind auch verschließbare Wandnischen zur Straße, wenn sie den Verkehr nicht behindern.',
               belege: ['ko-164c'],
             },
             {
@@ -116,7 +116,7 @@ export const KOBLENZ: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Nimmt das Schloss der Müllnische einen Profilzylinder auf, lässt sich die Nische in die Schließanlage des Hauses einbinden. Klären Sie Farbe und Material der Nischentür vorher mit der Denkmalbehörde.',
+          text: 'Nimmt das Schloss der Müllnische einen Profilzylinder auf, lässt sich die Nische meist in die Schließanlage des Hauses einbinden, sofern die Anlage erweiterbar ist. Klären Sie Farbe und Material der Nischentür vorher mit der Denkmalbehörde.',
         },
       ],
     },
@@ -144,7 +144,7 @@ export const KOBLENZ: StadtHub = {
             {
               fundstelle: '§ 4 Nr. 1 und 2',
               geltung: 'Vorgärten',
-              text: 'Vorgärten sind zur Straße höchstens 1,00 m hoch eingefriedet. Hausgruppen erhalten eine einheitliche Einfriedung.',
+              text: 'Einfriedungen von Vorgärten dürfen zur Straße höchstens 1,00 m hoch sein. Hausgruppen erhalten eine einheitliche Einfriedung.',
               belege: ['ko-b39'],
             },
             {
@@ -167,7 +167,7 @@ export const KOBLENZ: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Weil der Garagenhof nicht abgesperrt werden darf, sitzt die Sicherung am einzelnen Garagentor. Bei Gruppengaragen bietet es sich an, alle Tore in eine gemeinsame Schließung zu nehmen.',
+          text: 'Weil der Garagenhof nicht abgesperrt werden darf, sitzt die Sicherung am einzelnen Garagentor. Bei Gruppengaragen bietet sich eine Schließanlage an, in der jeder Schlüssel nur sein eigenes Tor schließt.',
         },
       ],
     },
@@ -205,14 +205,14 @@ export const KOBLENZ: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Fragen Sie die Berufsfeuerwehr vor der Planung nach ihren aktuellen Vorgaben für Schlüsselkasten und Objektschlüssel. Mit diesen Angaben fertigen wir dann Zylinder und Depotschlüssel passend zu Ihrer Anlage.',
+          text: 'Unser Rat: Fragen Sie die Berufsfeuerwehr vor der Planung nach ihren aktuellen Vorgaben für Schlüsselkasten und Objektschlüssel. Mit diesen Angaben fertigen wir die Zylinder Ihrer Objektschließung und die Objektschlüssel, die ins Depot kommen. Für Schloss und Zylinder der Feuerwehrschließung sind wir nicht der Lieferant.',
         },
       ],
     },
     {
       id: 'bestand-koblenz',
       titel: 'Gut dreitausend Wohnungen, zwei Schulen, drei Mensen: der Bestand der Koblenzer Wohnungsbaugesellschaft',
-      lead: 'Die Koblenzer Wohnungsbaugesellschaft gehört über die Stadt Koblenz GmbH ganz der Stadt. Ihr Geschäftsjahr 2023 beschreibt der Beteiligungsbericht 2024.',
+      lead: 'Die Koblenzer Wohnungsbaugesellschaft ist eine Eigengesellschaft der Stadt Koblenz. Ihr Geschäftsjahr 2023 beschreibt der Beteiligungsbericht 2024.',
       teile: [
         {
           art: 'zahlen',
@@ -229,7 +229,7 @@ export const KOBLENZ: StadtHub = {
               art: 'neuvermietungen',
               zahl: '266',
               einheit: 'neu vermietete Wohnungen 2023, nach 216 im Vorjahr',
-              text: 'Als Fluktuationsquote nennt der Bericht für 2023 rund 7,10 Prozent. In 31 Wohnungen nutzte die Gesellschaft den Mieterwechsel für eine umfassende Sanierung.',
+              text: 'Als Fluktuationsquote, also Anteil der Wohnungen mit Mieterwechsel, nennt der Bericht für 2023 rund 7,10 Prozent. In 31 Wohnungen nutzte die Gesellschaft den Mieterwechsel für eine umfassende Sanierung.',
               belege: ['ko-bb'],
             },
             {
@@ -243,7 +243,7 @@ export const KOBLENZ: StadtHub = {
               art: 'bauueberhang',
               zahl: '795',
               einheit: 'genehmigte, noch nicht fertiggestellte Wohnungen in der ganzen Stadt am 31.12.2025',
-              text: 'Fertig gemeldet wurden 2025 nur 64 Neubauwohnungen. Mehr als die Hälfte der neuen Wohnungen meldet die Statistik aus Moselweiß, Lützel und Metternich.',
+              text: 'Fertig gemeldet wurden 2025 nur 64 Neubauwohnungen. Mehr als die Hälfte der seit 2021 fertiggestellten Neubauwohnungen liegt in Moselweiß, Lützel und Metternich.',
               belege: ['ko-wohnbau'],
             },
           ],

@@ -32,7 +32,7 @@ export const BOTTROP: StadtHub = {
     {
       id: 'kleiststrasse-bottrop',
       titel: 'Austausch nur mit Genehmigung, Holztür nach Anlage 3: die Satzung für die Bergarbeitersiedlung Kleiststraße',
-      lead: 'Die Siedlung Kleiststraße in Fuhlenbrock entstand in den 1930er- und 1950er-Jahren für Bergarbeiter. Seit 2020 schützt eine Satzung der Stadt ihr Erscheinungsbild bis zur Haustür.',
+      lead: 'Die Siedlung Kleiststraße in Fuhlenbrock entstand in den 1930er-Jahren im Werkswohnungsbau für Bergarbeiter. Seit 2020 schützt eine Satzung der Stadt ihr Erscheinungsbild bis zur Haustür.',
       teile: [
         {
           art: 'regeln',
@@ -80,7 +80,7 @@ export const BOTTROP: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Zur Siedlung gehören Doppel-, Vierer- und Sechserhäuser und ein Haus in Kreuzform für vier Familien aus dem Jahr 1936.',
+              text: 'Zur Siedlung gehören Doppel-, Vierer- und Sechserhäuser und Häuser in Kreuzform für vier Familien, ein Bautyp von 1936.',
               belege: ['bot-kleist'],
             },
             {
@@ -120,7 +120,7 @@ export const BOTTROP: StadtHub = {
               art: 'fehlalarm',
               zahl: '1.013',
               einheit: 'Euro pauschal, wenn eine Brandmeldeanlage nicht bestimmungsgemäß auslöst',
-              text: 'Die ersten drei Auslösungen einer neu eingerichteten Anlage bleiben frei, wenn sie nicht vorsätzlich waren. Denselben Betrag nennt der Tarif für grundlose Alarme und ungeprüft weitergeleitete Meldungen eines Sicherheitsdienstes.',
+              text: 'Die ersten drei Auslösungen einer neu eingerichteten Anlage bleiben frei, wenn sie nicht vorsätzlich waren. Denselben Betrag nennt der Tarif für grundlose, vorsätzliche Alarmierungen und ungeprüft weitergeleitete Meldungen eines Sicherheitsdienstes.',
               belege: ['bot-kosten'],
             },
           ],
@@ -134,7 +134,7 @@ export const BOTTROP: StadtHub = {
     },
     {
       id: 'bestand-bottrop',
-      titel: 'Gut neunzehnhundert Wohnungen und über siebenhundert Garagen: der Bestand der GBB Ende 2024',
+      titel: 'Gut neunzehnhundert Wohnungen und über siebenhundert Garagen und Stellplätze: der Bestand der GBB Ende 2024',
       lead: 'Die Gesellschaft für Bauen und Wohnen Bottrop, kurz GBB, ist eine Beteiligung der Stadt. Der Beteiligungsbericht 2025 der Stadt meldet ihren Bestand zum Jahresende 2024.',
       teile: [
         {
@@ -159,7 +159,7 @@ export const BOTTROP: StadtHub = {
               art: 'kuendigungen',
               zahl: '115',
               einheit: 'aufgelöste Mietverhältnisse im Geschäftsjahr 2024',
-              text: 'Die Fluktuationsquote sank damit auf 6,04 Prozent, nach 7,20 Prozent im Vorjahr.',
+              text: 'Die Fluktuationsquote sank damit auf 6,04 Prozent, nach 7,20 Prozent im Vorjahr. Sie gibt an, welcher Teil des Bestands im Jahr den Mieter wechselt.',
               belege: ['bot-bb'],
             },
           ],
@@ -183,7 +183,7 @@ export const BOTTROP: StadtHub = {
     },
     {
       id: 'versand-bottrop',
-      titel: 'Per Post nach Bottrop: Zylinder und Schlüssel aus unserer Werkstatt',
+      titel: 'Per Post nach Bottrop: Schlüssel, Zylinder und ganze Anlagen im Paket',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],

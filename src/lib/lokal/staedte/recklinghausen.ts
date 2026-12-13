@@ -26,9 +26,9 @@ export const RECKLINGHAUSEN: StadtHub = {
     'Dass Recklinghausen seit Juli 2026 mindestens zwei identische Schlüsselsätze im Depot verlangt, jeden mit Plombe, auch wenn er nur aus einem Generalschlüssel besteht.',
     'Wie die einheitliche Feuerwehrschließung beschafft, freigegeben und am Abnahmetag mitgebracht wird und dass die Schlösser danach der Feuerwehr gehören.',
     'Welche Hilfsmittel für verdeckte Melder einen Zylinder der Feuerwehrschließung bekommen.',
-    'Was die Depot-Vereinbarung bei geänderter Schließanlage, verlorenem Originalschlüssel und Sabotagealarm verlangt.',
+    'Was die Depot-Vereinbarung bei geänderter Schließanlage, verlorenem Depotschlüssel der Feuerwehr und Sabotagealarm verlangt.',
     'Wie früh der Abnahmetermin abzustimmen ist und welche Leistungen rund ums Depot die Entgeltordnung von 2026 berechnet.',
-    'Welche Haustüren und Einfriedungen die Satzungen für vier Zechensiedlungen zulassen und was im Stadtkern und in Suderwich gilt.',
+    'Welche Haustüren und Einfriedungen die Satzungen für drei Zechensiedlungen und Speckhorn/West zulassen und was im Stadtkern und in Suderwich gilt.',
   ],
   kopfzeichnung: null,
   umland: { radiusKm: 30, mindestEinwohner: 50_000 },
@@ -57,7 +57,7 @@ export const RECKLINGHAUSEN: StadtHub = {
             {
               fundstelle: 'Ziffern 14 und 15',
               geltung: 'Halbzylinder',
-              text: 'Je Hauptschlüssel sichert ein Halbzylinder der Objektschließung den Schlüssel im Depot. Bevorzugt sind dafür Profilhalbzylinder der Gebäudeschließung, also Zylinder Ihrer Anlage mit nur einer Schlüsselseite.',
+              text: 'Je Hauptschlüssel sichert ein Halbzylinder der Objektschließung den Schlüssel im Depot. Ziffer 14 zählt ihn zu den Teilen, die über die Fachfirma laufen, und nennt vorzugsweise Profilhalbzylinder der Gebäudeschließung.',
               belege: ['re-bma'],
             },
             {
@@ -82,7 +82,7 @@ export const RECKLINGHAUSEN: StadtHub = {
               belege: ['re-bma'],
             },
             {
-              text: 'Fehlt es in einem bestehenden Depot, kann laut Hinweis eine sicherheitstechnische Schwachstelle entstehen, die den Versicherungsschutz berührt. Die Stadt empfiehlt, das im Zweifel mit dem Sachversicherer zu klären.',
+              text: 'Fehlt es in einem bestehenden Depot, kann laut Hinweis eine sicherheitstechnische Schwachstelle entstehen, die unter Umständen den Versicherungsschutz berührt. Die Stadt empfiehlt, das im Zweifel mit dem Sachversicherer zu klären.',
               belege: ['re-bma'],
             },
           ],
@@ -90,7 +90,7 @@ export const RECKLINGHAUSEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Planen Sie den zweiten Schlüsselsatz gleich mit, wenn Sie Generalschlüssel für Ihre Anlage bestellen. Umstellschloss und Feuerwehrzylinder bestellen Sie bei der Fachfirma der Feuerwehr, beides liefern wir nicht.',
+          text: 'Unser Rat: Planen Sie den zweiten Schlüsselsatz gleich mit, wenn Sie Generalschlüssel für Ihre Anlage bestellen. Ob der Halbzylinder im Depot aus Ihrer Anlage kommen darf, klären Sie vorher mit dem Vorbeugenden Brandschutz. Umstellschloss und Feuerwehrzylinder bestellen Sie bei der Fachfirma der Feuerwehr, beides liefern wir nicht.',
         },
       ],
     },
@@ -110,7 +110,7 @@ export const RECKLINGHAUSEN: StadtHub = {
             },
             {
               titel: 'Bestellung',
-              text: 'Bestellt wird bei der in Ziffer 14 genannten Fachfirma. Nur so ist laut Stadt sichergestellt, dass alles zur vorhandenen Schließanlage der Feuerwehr passt.',
+              text: 'Bestellt wird bei der in Ziffer 14 genannten Fachfirma. So soll laut Stadt sichergestellt sein, dass alles zur vorhandenen Schließanlage der Feuerwehr passt.',
               belege: ['re-bma'],
             },
             {
@@ -151,7 +151,7 @@ export const RECKLINGHAUSEN: StadtHub = {
     },
     {
       id: 'vereinbarung-recklinghausen',
-      titel: 'Neue Schließanlage, verlorener Originalschlüssel: was die Recklinghauser Depot-Vereinbarung dem Betreiber auferlegt',
+      titel: 'Neue Schließanlage, verlorener Depotschlüssel der Feuerwehr: was die Recklinghauser Depot-Vereinbarung dem Betreiber auferlegt',
       lead: 'Für jedes Depot der Klasse 3 unterschreiben Betreiber und Feuerwehr eine Vereinbarung. Ihren Wortlaut enthält Anlage 2 der Anschlussbedingungen.',
       teile: [
         {
@@ -179,13 +179,13 @@ export const RECKLINGHAUSEN: StadtHub = {
             {
               fundstelle: 'Nr. 7',
               geltung: 'Kosten',
-              text: 'Einrichtung, Unterhalt und Änderung zahlt der Betreiber, auch wenn die Feuerwehr die Änderung veranlasst. Das gilt laut Vereinbarung auch, wenn die einheitlichen Depotschlösser nach Verlust eines Originalschlüssels oder bei Verdacht auf Missbrauch geändert werden.',
+              text: 'Einrichtung, Unterhalt und Änderung zahlt der Betreiber, auch wenn die Feuerwehr die Änderung veranlasst. Das gilt laut Vereinbarung auch, wenn die einheitlichen Depotschlösser nach Verlust eines Originalschlüssels der Feuerwehr zum Depotschloss oder bei Verdacht auf Missbrauch geändert werden.',
               belege: ['re-bma'],
             },
             {
               fundstelle: 'Nr. 8',
               geltung: 'Änderung der Schließanlage',
-              text: 'Ob die hinterlegten Objektschlüssel wirklich schließen, verantwortet der Betreiber allein. Ändert er Schließanlage oder Schließsysteme, verständigt er sofort die Feuerwehr, und der Tausch läuft wie die erste Hinterlegung.',
+              text: 'Ob die hinterlegten Objektschlüssel wirklich schließen, verantwortet der Betreiber allein. Ändert er Schließanlage oder Schließsysteme, verständigt er unverzüglich die Feuerwehr, und der Tausch läuft wie die erste Hinterlegung.',
               belege: ['re-bma'],
             },
             {
@@ -236,8 +236,8 @@ export const RECKLINGHAUSEN: StadtHub = {
     },
     {
       id: 'siedlungen-recklinghausen',
-      titel: 'Blendrahmentür statt Ganzglas, Hecke statt Mauer: Haustüren und Einfriedungen in Recklinghauser Zechensiedlungen',
-      lead: 'Für mehrere frühere Bergarbeitersiedlungen hat der Rat Gestaltungssatzungen beschlossen. Vier davon regeln Haustür oder Einfriedung im Wortlaut.',
+      titel: 'Blendrahmentür statt Ganzglas, Hecke statt Mauer: Haustüren und Einfriedungen in Recklinghauser Siedlungen',
+      lead: 'Für drei frühere Zechensiedlungen und das Gebiet Speckhorn/West regeln Gestaltungssatzungen Haustür oder Einfriedung im Wortlaut.',
       teile: [
         {
           art: 'tabelle',
@@ -247,7 +247,7 @@ export const RECKLINGHAUSEN: StadtHub = {
             {
               zellen: [
                 'Dreiecksiedlung Hochlarmark, 1982, geändert 1989',
-                'vorhandene Türform aufnehmen, Blendrahmentür mit Lichtöffnung nur in der oberen Hälfte; unzulässig sind Metalltüren ohne Lichtöffnung und vor- oder aufgesetzte Metallornamente',
+                'vorhandene Türform aufnehmen, Blendrahmentür, Lichtöffnung in der oberen Hälfte zulässig; unzulässig sind Metalltüren ohne Lichtöffnung und vor- oder aufgesetzte Metallornamente',
                 'Mauern bis 50 cm, Draht- und Holzzäune bis 1 m, Hecken',
               ],
               belege: ['re-dreieck'],
@@ -263,7 +263,7 @@ export const RECKLINGHAUSEN: StadtHub = {
             {
               zellen: [
                 'Hiberniastraße und Dortmunder Straße, 2007',
-                'Blendrahmentür mit Füllung aus Holz, auch Kunststoff oder eloxiertes Aluminium in den genannten Farben; keine Ganzglastür; Nachbartüren gleich',
+                'Blendrahmentür mit Füllung aus Holz, gestrichen in Braun, Grauschwarz oder Weiß nach festgelegten RAL-Tönen, auch Kunststoff oder eloxiertes Aluminium; keine Ganzglastür; Nachbartüren gleich',
                 'Vorgärten bis 1 m, grüner Stahlmattenzaun oder Hecke',
               ],
               belege: ['re-hibernia'],
@@ -271,7 +271,7 @@ export const RECKLINGHAUSEN: StadtHub = {
             {
               zellen: [
                 'Speckhorn/West, 1989',
-                'Tür- und Fensteröffnungen senkrecht gegliedert, höher als breit',
+                'bei genehmigungsbedürftigen Bauten: Tür- und Fensteröffnungen senkrecht gegliedert, höher als breit',
                 'nur Hecken und Lattenzäune mit senkrechten Latten',
               ],
               belege: ['re-speckhorn'],
@@ -310,7 +310,7 @@ export const RECKLINGHAUSEN: StadtHub = {
     },
     {
       id: 'auftrag-recklinghausen',
-      titel: 'Bestellung für Recklinghausen: zwei Schlüsselsätze und Halbzylinder Ihrer Gebäudeschließung',
+      titel: 'Bestellung für Recklinghausen: zwei Schlüsselsätze aus Ihrer Gebäudeschließung und Zylinder Ihrer Anlage',
       lead: 'Für Nachbestellungen zu einer vorhandenen Anlage zeigen Sie uns zuerst die Sicherungskarte. Erst dann fertigen wir Schlüssel oder Zylinder, und die Bestellung bleibt beim Eigentümer.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },

@@ -720,3 +720,102 @@ und bleiben unverändert.
 | onpage (`--nur`) | alle 14 Hubs je 1 Seite, Wert 100, rot 0, gelb 0 |
 | Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
 | Gleiche Sätze (Verhältnis ab 0,75) | nach der Einarbeitung ohne Treffer für Göttingen, Wolfsburg, Heilbronn, Pforzheim und Neuss |
+
+
+## Welle 14 · Remscheid, Recklinghausen, Bottrop, Erlangen, Koblenz (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Fünf Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und
+eigenem Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Damit gab es nach Welle 14 50 Hubs.
+
+| Stadt | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|
+| Remscheid | TAB Brandmeldeanlagen, Hinweise Objektfunk, Gestaltungsrichtlinie Feuerwehrpläne, Leitfaden und Merkblatt Flächen der Feuerwehr, Gestaltungssatzungen Lennep 1982 und Lüttringhausen 2001, Denkmalbereichssatzung Lüttringhausen, Gebührensatzung Brandverhütungsschau 2023, Kostensatzung im Amtsblatt 2023, Beteiligungsbericht 2024 | wer welches Schloss fürs Depot liefert, Sperren an Zufahrten und Tandemschließung, Haustüren und Beschläge in Lennep und Lüttringhausen, Entgelte, Bestand der GEWAG | keine |
+| Recklinghausen | Anschlussbedingungen BMA mit Anlage 2, Entgeltordnung Vorbeugender Brandschutz 2025, Satzungen der Zechensiedlungen Dreiecksiedlung, Kolonie, Hibernia, Speckhorn, Altstadt und Suderwich | zwei plombierte Schlüsselsätze, Ablauf der Feuerwehrschließung, Depot-Vereinbarung, Abnahme, Blendrahmentüren und Garagen in den Siedlungen | keine |
+| Bottrop | Satzung Siedlung Kleiststraße 2020, Kosten- und Entgeltsatzung der Feuerwehr 2016, Beteiligungsbericht 2025 | Haustür aus Holz nach Zeichnung und RAL-Farbe, Entgelte rund ums Depot, Bestand der GBB | keine |
+| Erlangen | Feuerwehrgebührensatzung 2024, Datenschutzhinweise zu Zufahrt und Aufschaltung, Merkblatt FwEr-M02, Brandschutzordnung der Universität 2019, Seite zu den Erhaltungssatzungen, Beteiligungsbericht 2023/2024 | Depotinspektion mit der Feuerwehr an der Innentür, Fluchttüren der Universität, Zugänge und Sperren, Milieuschutz, Bestand der GEWOBAU, Ansprechstellen | keine |
+| Koblenz | Merkblatt zum Denkmalrecht 2022, Bebauungsplan 164c (2. Änderung 2019), Gestaltungssatzung Bebauungsplan 39, Gebührensatzung der Feuerwehr mit Tarifanlage 2001, Beteiligungsbericht 2024, Wohnbautätigkeit 2025 | Genehmigung auch für Reparaturen an Haustür und Wohnungseingangstür, verschließbare Müllnischen in Ehrenbreitstein, offene Garagenhöfe, Aufschalten mit Schlüsselkasten, Bestand der Wohnungsbaugesellschaft | keine |
+
+Bewusst weggelassen: die Türöffnungspauschalen der Feuerwehren in Bottrop, Erlangen und Koblenz (Sperrwortprüfung,
+wir bieten keine Türöffnung an), der Koblenzer Posten für den Verschluss von Türen nach einem Einbruch (Einsatz vor
+Ort) und in Remscheid die Erreichbarkeitsvorgabe der TAB für Betreiber (R9).
+
+### Indexierbar
+
+Keiner (ML-001, ML-010). Die Seiten tragen `noindex`, bis der Inhaber je Stadt freigibt; das ist so gewollt.
+
+### Gegenprüfung (unabhängig, Unteragent mit Modell opus)
+
+Ein Unteragent mit Modell opus hat die fünf Hubs gegen R2, R3, R4, R8, R9, R11, R12, R13 und UWG § 5 geprüft und
+dafür die Quellen selbst gelesen. Er fand 2 Befunde der Stufe MUSS, 14 der Stufe SOLL und 21 der Stufe KANN. Ohne
+Befund blieben R3, R9, R12, R13, R8 im Code und der Stil.
+
+| Befund | Stufe | Inhalt | Umsetzung |
+|---|---|---|---|
+| RS1 | MUSS | Kurzantwort Remscheid: „Diese Halbzylinder“ bezog sich auf die Zylinder der Feuerwehr | neu gefasst: Halbzylinder der eigenen Schließung von uns, Feuerwehrzylinder Sache der Feuerwehr |
+| KO1 | MUSS | Kasten Koblenz: „Zylinder und Depotschlüssel“ legte Teile der Feuerwehrschließung nahe | Zylinder der Objektschließung und Objektschlüssel fürs Depot; Feuerwehrschließung ausdrücklich ausgenommen |
+| RS2 | SOLL | H1 Remscheid ließ offen, wer Feuerwehrzylinder liefert | „Feuerwehrzylinder von der Feuerwehr“ |
+| RS3 | SOLL | Erklärung der Tandemschließung als belegte Aussage | Beleg nennt nur den Begriff; Erklärung in die Einschätzung verschoben |
+| RS4 | SOLL | Seiten im Beteiligungsbericht | S. 158 bis 160 |
+| RS5 | SOLL | Lüttringhausen „ohne Denkmalschutz“, Geltung ohne Instandsetzungen | Wortlaut § 14 Abs. 1 und § 2 übernommen |
+| RS6 | SOLL | Einschätzung setzte Profilzylinder voraus und riet zum Wechsel ohne Rückfrage | bedingt gefasst, Rückfrage bei der Denkmalbehörde vor jedem Eingriff |
+| RE1 | SOLL | Speckhorn/West als Zechensiedlung, „Vier davon“ nicht prüfbar | drei Zechensiedlungen und Speckhorn/West; H2 „Siedlungen“ |
+| RE2 | SOLL | Beschreibung „Feuerwehrzylinder nach Freigabe“ | „nur über die Fachfirma der Feuerwehr“ |
+| RE3 | SOLL | „Originalschlüssel“ mehrdeutig | Originalschlüssel der Feuerwehr zum Depotschloss |
+| RE4 | SOLL | Halbzylinder im Depot läuft nach Ziffer 14 über die Fachfirma | Regel nach Wortlaut, Rat zur Klärung mit dem Vorbeugenden Brandschutz, H2 Auftrag angepasst |
+| BOT1 | SOLL | Bauzeit Kleiststraße | nur 1930er-Jahre |
+| ER1 | SOLL | „zwei Erhaltungssatzungen“, daneben gibt es die Burgberg-Satzung | „zwei Milieuschutzsatzungen“ |
+| ER2 | SOLL | H1 schrieb eine Regel der Universität der Stadt zu | „an der Universität: Vorgaben in Erlangen“ |
+| KO2 | SOLL | Anteil der Stadtteile bezog sich auf 2021 bis 2025 | so benannt |
+| KO3 | SOLL | Zwischengesellschaft nicht belegt | „Eigengesellschaft der Stadt Koblenz“ |
+| RS7 bis RS11 | KANN | Kasten, Lead Abschnitt 8, Stand von vier Belegen, Garagen und Stellplätze, Einschätzung bedingt, Hinweis zu zwei Abrechnungen, eigene Erläuterung aus belegtem Satz entfernt, Fachdienst Gefahrenvorbeugung ausgeschrieben | umgesetzt; „Doppelbartschloss“ bleibt als Fachbegriff der Quelle |
+| RE5, RE6 | KANN | „unter Umständen“, „Nur so“, „unverzüglich“, Hibernia-Farben, Lichtöffnung „zulässig“, Speckhorn nur für genehmigungsbedürftige Bauten | umgesetzt |
+| BOT2 | KANN | Bautyp von 1936, „grundlose, vorsätzliche“, Garagen und Stellplätze | umgesetzt |
+| ER3 bis ER7 | KANN | vier Ziffern, Kasten als Bedingung, Verweis auf VdS und DIN, Antrag ohne „Eigentümer“, Siegel nur „künftig“, Sachgebiet als Ansprechpartner, Bauabschnitte ohne Ort | umgesetzt |
+| KO4 bis KO9 | KANN | Gebiet des Bebauungsplans, Ausnahme der festgesetzten Standorte, „verschließbar“, Einschätzungen bedingt, Einfriedungshöhe, eigener Schlüssel je Garagentor, Beschreibung ohne Genehmigungszusage und mit Tarifjahr, Denkmalzone erklärt | umgesetzt |
+| X1 | KANN | Fluktuationsquote unerklärt | in Remscheid, Bottrop, Erlangen und Koblenz je eigener Satz |
+| X2 | KANN | fast gleiche Sätze zwischen Remscheid, Bottrop, Erlangen und Heidelberg | je Paar eine Seite umformuliert |
+
+Nach der Einarbeitung: `tsc` EXIT 0, Hub-Tests 15 Dateien mit 1079 Tests bestanden, Gründe- und Satzlängenprüfung ohne
+Befund, Prüfung auf gleiche Sätze ohne Treffer für die fünf Hubs bis auf die gleichlautende Linkbeschriftung.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Remscheid: die robots.txt von www.remscheid.de und remscheid.de im selben Befehl ohne Pause abgerufen, eine
+  Wiederholung am Ende ebenfalls ohne Pause; alle übrigen Abrufe mit 2 Sekunden Pause.
+- Recklinghausen: die robots.txt beider Hosts ohne Pause abgerufen; eine falsche Satzungskennung (1979, Entgeltordnung
+  für Schulräume) versehentlich geladen, nicht verwendet, Datei entfernt.
+- Erlangen: zwei Dokumente von www.doc.zuv.fau.de geladen, bevor die robots.txt dieses Hosts geprüft war; die Prüfung
+  danach ergab 404, also keine Regel. erlangen.de verlangt 60 Sekunden Abstand; eingehalten.
+- Koblenz: landesrecht.rlp.de war nicht erreichbar und blieb gesperrt. Der Unteragent legte eine Erinnerung als
+  geplante Aufgabe an; ich habe sie gelöscht, bevor sie ausgelöst wurde.
+
+Eigene Abrufe dieser Sitzung, jeweils nach erneuter Prüfung der robots.txt:
+- Bottrop: Sitemap, Ortsrecht, Kostensatzung der Feuerwehr, Brandverhütungsschausatzung und Beteiligungsbericht 2025
+  auf www.bottrop.de, Pause mindestens 1 Sekunde (Nachtrag im Protokoll).
+- Erlangen: die deutsche Fassung der Seite zu den Erhaltungssatzungen, 60 Sekunden nach der robots.txt.
+- Koblenz: Seite der Eigen- und Beteiligungsgesellschaften und Beteiligungsbericht 2024 auf www.koblenz.de, Pause
+  mindestens 2 Sekunden; dazu zwei Websuchen auf koblenz.de.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `remscheid`, `recklinghausen`, `bottrop`, `erlangen`, `koblenz`; Beschreibung von `bottrop` ohne Türöffnung, von `recklinghausen` und `koblenz` nach der Gegenprüfung (RE2, KO8) | Ortsseiten zu den Hubs (L-001) |
+
+### Prüfungen (Endstand Welle 14 nach Merge mit main, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 477 Dateien, 8089 Tests bestanden, 2 übersprungen |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
+| Browser 320, 390, 1440 px | Remscheid, Recklinghausen, Bottrop, Erlangen, Koblenz, dazu Göttingen und Wolfsburg nach ihren Korrekturen: je Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus, axe 0 |
+| Forced Colors | je Hub Konsole 0 |
+| onpage (`--nur`) | alle sieben Seiten Wert 100, rot 0, gelb 0 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
+| Gleiche Sätze (Verhältnis ab 0,75) | ohne Treffer für die fünf neuen Hubs, bis auf die gleichlautende Linkbeschriftung „Panik- und Fluchttürtechnik“ |

@@ -15,7 +15,7 @@ export const ERLANGEN: StadtHub = {
   slug: 'erlangen',
   gemeindeschluessel: '09562000',
   stand: '2026-12-13',
-  titel: 'Jährliche Depotinspektion mit der Feuerwehr an der Innentür, Fluchttüren ohne Schlüsselkasten: so regelt es Erlangen',
+  titel: 'Jährliche Depotinspektion mit der Feuerwehr an der Innentür, Fluchttüren ohne Schlüsselkasten an der Universität: Vorgaben in Erlangen',
   kurzantwort:
     'In Erlangen nimmt an der jährlichen Inspektion eines Schlüsseldepots die Person der Feuerwehr für die Innentür teil; die Stadt berechnet dafür 130 Euro netto je Anschluss. Für Erlangen bauen wir Zylinder und Schließanlagen in {werkstatt} und schicken sie per Paket; Nachschlüssel einer Anlage gibt es nur mit der Sicherungskarte.',
   informationsgewinn: [
@@ -33,7 +33,7 @@ export const ERLANGEN: StadtHub = {
     {
       id: 'depot-erlangen',
       titel: 'Eine Pauschale im Jahr, die Feuerwehr an der Innentür: die Inspektion des Schlüsseldepots in Erlangen',
-      lead: 'Die Feuerwehrgebührensatzung der Stadt gilt in der Fassung vom 28.11.2024. Ihre Anlage nennt eine Servicepauschale für das Feuerwehr-Schlüsseldepot, den Tresor für Objektschlüssel an der Fassade.',
+      lead: 'Die Feuerwehrgebührensatzung der Stadt gilt in der Fassung vom 28.11.2024. Ihre Anlage nennt eine Servicepauschale für das Feuerwehr-Schlüsseldepot, also den Wandtresor für die Schlüssel des Gebäudes.',
       teile: [
         {
           art: 'tabelle',
@@ -76,7 +76,7 @@ export const ERLANGEN: StadtHub = {
               belege: ['er-gebuehr'],
             },
             {
-              text: 'Als Grundlage der Inspektion nennt die Satzung die Richtlinie VdS 2105 und die Norm DIN 14675.',
+              text: 'Die Satzung verweist dabei auf die Richtlinie VdS 2105 und die Norm DIN 14675.',
               belege: ['er-gebuehr'],
             },
             {
@@ -97,7 +97,7 @@ export const ERLANGEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Tauschen Sie Zylinder an Türen, die die Feuerwehr mit dem Objektschlüssel öffnet, bestellen Sie den neuen Schlüssel fürs Depot gleich mit. Probieren Sie ihn an der Tür, bevor er ins Depot kommt.',
+          text: 'Unser Rat: Wenn Sie Zylinder an Türen tauschen, die die Feuerwehr mit dem Objektschlüssel öffnet, bestellen Sie den neuen Schlüssel fürs Depot gleich mit. Probieren Sie ihn an der Tür, bevor er ins Depot kommt.',
         },
       ],
     },
@@ -142,8 +142,8 @@ export const ERLANGEN: StadtHub = {
     },
     {
       id: 'zufahrt-erlangen',
-      titel: 'Gesiegelte Zufahrten, ein Meter an jeder Tür im Zugang: das Erlanger Merkblatt für Feuerwehrflächen',
-      lead: 'Das Amt für Brand- und Katastrophenschutz gibt Bauherren und Planern ein Merkblatt mit den Maßen an die Hand, die Fahrzeuge und Trupps der Feuerwehr brauchen. Drei Ziffern betreffen Türen, Sperren und Baustellen.',
+      titel: 'Beschilderte Zufahrten, ein Meter an jeder Tür im Zugang: das Erlanger Merkblatt für Feuerwehrflächen',
+      lead: 'Das Amt für Brand- und Katastrophenschutz gibt Bauherren und Planern ein Merkblatt mit den Maßen an die Hand, die Fahrzeuge und Trupps der Feuerwehr brauchen. Vier Ziffern betreffen Türen, Sperren und Baustellen.',
       teile: [
         {
           art: 'regeln',
@@ -164,7 +164,7 @@ export const ERLANGEN: StadtHub = {
             {
               fundstelle: 'Ziffer 4.1',
               geltung: 'Zufahrten bei Bauarbeiten',
-              text: 'Beschilderte oder von der Feuerwehr gesiegelte Zufahrten auf Privatgrund bleiben auch während Bauarbeiten ohne Einschränkung erhalten. Lässt sich das nicht vermeiden, ist vorher ein Ausgleich mit dem Vorbeugenden Brandschutz abzustimmen.',
+              text: 'Beschilderte und künftig von der Feuerwehr gesiegelte Zufahrten auf Privatgrund bleiben auch während Bauarbeiten ohne Einschränkung erhalten. Lässt sich das nicht vermeiden, ist vorher ein Ausgleich mit dem Vorbeugenden Brandschutz abzustimmen.',
               belege: ['er-merkblatt'],
             },
             {
@@ -179,7 +179,7 @@ export const ERLANGEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die amtliche Kennzeichnung einer Feuerwehrzufahrt beantragen Eigentümer bei der Stadt. Sie gibt die Kennzeichnung an die Straßenverkehrsbehörde und die Polizeiinspektion Erlangen weiter, damit die Zufahrt frei bleibt.',
+              text: 'Die amtliche Kennzeichnung einer Feuerwehrzufahrt wird bei der Stadt beantragt. Sie gibt die Kennzeichnung an die Straßenverkehrsbehörde und die Polizeiinspektion Erlangen weiter, damit die Zufahrt frei bleibt.',
               belege: ['er-ds'],
             },
           ],
@@ -194,7 +194,7 @@ export const ERLANGEN: StadtHub = {
     {
       id: 'milieuschutz-erlangen',
       titel: 'Jaminstraße und östliche Hertleinstraße: Modernisieren im Milieuschutzgebiet nur mit Genehmigung',
-      lead: 'Erlangen hat zwei Erhaltungssatzungen nach § 172 BauGB. Sie sollen Luxussanierungen verhindern und die Zusammensetzung der Wohnbevölkerung erhalten.',
+      lead: 'Erlangen hat zwei Milieuschutzsatzungen, also Erhaltungssatzungen nach § 172 Abs. 1 Satz 1 Nr. 2 BauGB. Sie sollen Luxussanierungen verhindern und die Zusammensetzung der Wohnbevölkerung erhalten.',
       teile: [
         {
           art: 'absaetze',
@@ -243,7 +243,7 @@ export const ERLANGEN: StadtHub = {
               art: 'fluktuation',
               zahl: '4,9',
               einheit: 'Prozent Fluktuationsrate im Geschäftsjahr 2024, gerundet',
-              text: 'Im Vorjahr lag die Rate bei 6,5 Prozent.',
+              text: 'Im Vorjahr lag die Rate bei 6,5 Prozent. Sie misst, wie viele von hundert Wohnungen im Jahr den Mieter wechseln.',
               belege: ['er-bb'],
             },
           ],
@@ -252,7 +252,7 @@ export const ERLANGEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Mehrere Wohnblöcke in Büchenbach mit zusammen 520 Wohnungen saniert die GEWOBAU energetisch. Für zwei weitere Bauabschnitte mit 400 Wohnungen begann 2024 die Bauvorbereitung.',
+              text: 'Mehrere Wohnblöcke in Büchenbach mit zusammen 520 Wohnungen saniert die GEWOBAU energetisch. Für zwei Bauabschnitte weiterer Sanierungsprojekte mit zusammen 400 Wohnungen begann 2024 die Bauvorbereitung.',
               belege: ['er-bb'],
             },
           ],
@@ -287,7 +287,7 @@ export const ERLANGEN: StadtHub = {
             {
               thema: 'Sperrungen und Baustellen im öffentlichen Raum',
               stelle: 'Amt für Brand- und Katastrophenschutz, Sachgebiet 7, Einsatzvorbereitung',
-              hinweis: 'Ist für Baustellen, Straßensperrungen und Anfahrten der Feuerwehr auf öffentlichem Grund zuständig.',
+              hinweis: 'Ansprechpartner für Baustellen, Straßensperrungen und Anfahrten der Feuerwehr auf öffentlichem Grund.',
               belege: ['er-merkblatt'],
             },
             {

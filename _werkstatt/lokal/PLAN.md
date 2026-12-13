@@ -43,7 +43,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 11 (Regensburg, Paderborn, Heidelberg, Neuss): alle vier geschrieben, Gegenprüfung für Regensburg, Paderborn und Heidelberg eingearbeitet, Neuss in der Gegenprüfung mit Welle 12. Ingolstadt zurückgestellt (L-049).
 - Welle 12 (Pforzheim, Heilbronn): beide geschrieben, Gegenprüfung mit Neuss eingearbeitet. Fürth (L-050), Offenbach am Main (L-051) und Würzburg (L-052) zurückgestellt.
 - Welle 13 (Göttingen, Wolfsburg): beide geschrieben, Gegenprüfung eingearbeitet. Ulm (L-053), Bremerhaven (L-054) und Reutlingen (L-055) zurückgestellt.
-- Welle 14 (Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz): recherchiert, Hubs in Arbeit.
+- Welle 14 (Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz): alle fünf geschrieben, Gegenprüfung eingearbeitet.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)

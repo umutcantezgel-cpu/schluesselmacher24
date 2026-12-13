@@ -19,9 +19,9 @@ export const REMSCHEID: StadtHub = {
   slug: 'remscheid',
   gemeindeschluessel: '05120000',
   stand: '2026-12-13',
-  titel: 'Depotschloss vom Betreiber, Feuerwehrzylinder gegen Rechnung, Holztür in Lennep: Remscheider Vorgaben',
+  titel: 'Depotschloss vom Betreiber, Feuerwehrzylinder von der Feuerwehr, Holztür in Lennep: Remscheider Vorgaben',
   kurzantwort:
-    'Fürs Feuerwehr-Schlüsseldepot stellt in Remscheid der Betreiber das Schloss und die Halbzylinder seiner Schließanlage, die Zylinder der „Schließanlage Feuerwehr“ liefert die Feuerwehr gegen Rechnung. Diese Halbzylinder mit nur einer Schlüsselseite fertigen wir in {werkstatt} passend zu Ihrer Anlage, Nachschlüssel nur gegen Vorlage der Sicherungskarte.',
+    'Fürs Feuerwehr-Schlüsseldepot stellt in Remscheid der Betreiber das Schloss und die Halbzylinder seiner Schließanlage, die Zylinder der „Schließanlage Feuerwehr“ liefert die Feuerwehr gegen Rechnung. In {werkstatt} bauen wir die einseitigen Halbzylinder Ihrer eigenen Schließung, Nachschlüssel nur nach Vorlage der Sicherungskarte; die Feuerwehrzylinder bleiben Sache der Feuerwehr.',
   informationsgewinn: [
     'Welche Schlösser und Zylinder die Remscheider Anschaltbedingungen in Abschnitt 8 unterscheiden und wer jedes Teil liefert und bezahlt.',
     'Dass auch das Gebäudefunkbedienfeld der Objektfunkanlage einen Halbzylinder der Feuerwehr bekommt, den die Stadt auf Kosten des Betreibers stellt.',
@@ -37,7 +37,7 @@ export const REMSCHEID: StadtHub = {
     {
       id: 'lieferung-remscheid',
       titel: 'Depotschloss und Objektzylinder vom Betreiber, Feuerwehrzylinder von der Stadt: wer in Remscheid was liefert',
-      lead: 'Die Technischen Anschaltbedingungen der Feuerwehr Remscheid zählen in Abschnitt 8 jedes Schloss einzeln auf. Daraus ergibt sich, was Sie selbst besorgen und was die Feuerwehr liefert.',
+      lead: 'Die Technischen Anschaltbedingungen der Feuerwehr Remscheid zählen in Abschnitt 8 die Schlösser für Depot, Freischaltelement, Bedienfeld und weitere Schlüsselkästen auf. Daraus ergibt sich, was Sie selbst besorgen und was die Feuerwehr liefert.',
       teile: [
         {
           art: 'tabelle',
@@ -112,14 +112,14 @@ export const REMSCHEID: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Bei uns bestellen Sie, was der Betreiber selbst stellt, also die Halbzylinder Ihrer Objektschließung und die Schlüssel für die Ringe im Depot. Das Doppelbartschloss und alle Zylinder der Feuerwehrschließung kommen nicht von uns.',
+          text: 'Unser Rat: Von dem, was der Betreiber stellt, bestellen Sie bei uns die Halbzylinder Ihrer Objektschließung und die Schlüssel für die Ringe im Depot. Das Doppelbartschloss und alle Zylinder der Feuerwehrschließung kommen nicht von uns.',
         },
       ],
     },
     {
       id: 'depot-remscheid',
       titel: 'Drei Schlüssel je Ring, grüne Kennleuchte, drei Unterschriften: das Remscheider Depot im Einzelnen',
-      lead: 'Im Feuerwehr-Schlüsseldepot, einem kleinen Tresor an der Fassade, liegen die Objektschlüssel. Löst die Brandmeldeanlage aus, gibt es sie der Feuerwehr frei.',
+      lead: 'Die Objektschlüssel verwahrt ein Feuerwehr-Schlüsseldepot, eine Art Tresor in der Außenwand. Erst wenn die Brandmeldeanlage auslöst, gibt es die Schlüssel für die Feuerwehr frei.',
       teile: [
         {
           art: 'regeln',
@@ -128,7 +128,7 @@ export const REMSCHEID: StadtHub = {
             {
               fundstelle: 'Ziffer 4.10',
               geltung: 'Schlüsselsätze',
-              text: 'Im Depot sitzen überwachte Halbzylinder der Objektschließung, die Anlage bemerkt also, wenn ein Schlüssel fehlt. Je Schlüsselsatz sind höchstens drei Schlüssel an einem festen Ring erlaubt, jeder eindeutig beschildert.',
+              text: 'Im Depot sitzen überwachte Halbzylinder der Objektschließung. Je Schlüsselsatz sind höchstens drei Schlüssel an einem festen Ring erlaubt, jeder eindeutig beschildert.',
               belege: ['rs-tab'],
             },
             {
@@ -212,7 +212,7 @@ export const REMSCHEID: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Der Remscheider Leitfaden für Feuerwehrpläne verlangt, Einfriedungen mit Toranlagen einzuzeichnen und auf ihre Schließung hinzuweisen. Als Beispiel nennt er die Tandemschließung, bei der ein Tor mit dem eigenen Schlüssel und mit dem der Feuerwehr aufgeht.',
+              text: 'Der Remscheider Leitfaden für Feuerwehrpläne verlangt, Einfriedungen mit Toranlagen einzuzeichnen und auf ihre Schließung hinzuweisen. Er nennt dazu die Tandemschließung.',
               belege: ['rs-leitfaden'],
             },
           ],
@@ -220,7 +220,7 @@ export const REMSCHEID: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Soll Ihr Hoftor auch mit dem Schlüssel der Feuerwehr aufgehen, klären Sie die Tandemschließung mit der Gefahrenvorbeugung, bevor Sie den Zylinder Ihrer Anlage fürs Tor bestellen.',
+          text: 'Mit einer Tandemschließung geht ein Tor mit Ihrem Schlüssel und mit dem der Feuerwehr auf. Soll Ihr Hoftor so schließen, klären Sie das mit dem Fachdienst Gefahrenvorbeugung der Feuerwehr, bevor Sie den Zylinder Ihrer Anlage fürs Tor bestellen.',
         },
       ],
     },
@@ -238,7 +238,7 @@ export const REMSCHEID: StadtHub = {
               zellen: [
                 'Geltung',
                 'alle baulichen Maßnahmen, ausdrücklich auch Instandsetzungen und Einfriedungen jeder Art',
-                'Genehmigung für Maßnahmen, die das von der Straße sichtbare Äußere betreffen',
+                'alles von der Straße Sichtbare, ausdrücklich auch Instandsetzungen; Genehmigung für Maßnahmen am sichtbaren Äußeren',
               ],
               belege: ['rs-lennep', 'rs-luett'],
             },
@@ -246,7 +246,7 @@ export const REMSCHEID: StadtHub = {
               zellen: [
                 'Haustür, Material',
                 'aus Holz',
-                'historische Außentüren bleiben erhalten, neue aus Holz; ohne Denkmalschutz auch anderer Werkstoff mit gleicher Wirkung',
+                'historische Außentüren bleiben erhalten, neue aus Holz; an Gebäuden, die keine Baudenkmäler sind, auch anderer Werkstoff mit gleicher Wirkung',
               ],
               belege: ['rs-lennep', 'rs-luett'],
             },
@@ -305,7 +305,7 @@ export const REMSCHEID: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Ein neuer Zylinder lässt Drücker und Beschlag einer alten Lüttringhauser Haustür an ihrem Platz. Wechseln Sie dort nur den Zylinder, und fragen Sie vor jedem neuen Beschlag die Denkmalbehörde.',
+          text: 'Hat eine alte Lüttringhauser Haustür schon einen Profilzylinder, bleiben Drücker und Beschlag beim Wechsel an ihrem Platz. Fragen Sie vor jedem Eingriff an Schloss oder Beschlag die Denkmalbehörde.',
         },
       ],
     },
@@ -315,7 +315,7 @@ export const REMSCHEID: StadtHub = {
       teile: [
         {
           art: 'zahlen',
-          hinweis: 'Satzung über Gebühren der Brandverhütungsschau vom 20.06.2023 und Kostentarif der Satzung über Kostenersatz und Entgelte, beide im Amtsblatt vom 21.06.2023.',
+          hinweis: 'Satzung über Gebühren der Brandverhütungsschau vom 20.06.2023 und Kostentarif der Satzung über Kostenersatz und Entgelte, beide im Amtsblatt vom 21.06.2023. Welche der beiden Abrechnungen im Einzelfall gilt, sagt Ihnen die Feuerwehr.',
           eintraege: [
             {
               art: 'stundensatz',
@@ -344,8 +344,8 @@ export const REMSCHEID: StadtHub = {
     },
     {
       id: 'bestand-remscheid',
-      titel: 'Sechstausend Wohnungen und knapp zweitausend Garagen: der Bestand der GEWAG zum Jahresende 2024',
-      lead: 'Die GEWAG Wohnungsaktiengesellschaft Remscheid ist eine Beteiligung der Stadt. Ihre Zahlen stehen im Beteiligungsbericht für das Geschäftsjahr 2024.',
+      titel: 'Sechstausend Wohnungen, knapp zweitausend Garagen und Stellplätze: der Bestand der GEWAG zum Jahresende 2024',
+      lead: 'An der GEWAG Wohnungsaktiengesellschaft Remscheid ist die Stadt beteiligt. Die Zahlen für 2024 nennt der städtische Beteiligungsbericht.',
       teile: [
         {
           art: 'zahlen',
@@ -361,9 +361,9 @@ export const REMSCHEID: StadtHub = {
               art: 'wechsel',
               zahl: '367',
               einheit: 'Wohnungswechsel bei der GEWAG im Berichtsjahr 2024',
-              text: 'Die Fluktuationsrate lag bei 6,1 Prozent. Bei Mieterwechseln hat die GEWAG 330 Wohnungen saniert und dabei unter anderem Türen erneuert.',
+              text: 'Die Fluktuationsrate, also der Anteil der Wohnungen mit neuem Mieter im Jahr, lag bei 6,1 Prozent. Bei Mieterwechseln hat die GEWAG 330 Wohnungen saniert und dabei unter anderem Türen erneuert.',
               belege: ['rs-gewag'],
-              folge: 'Kommt bei einem Mieterwechsel eine neue Wohnungstür, lässt sich ihr Zylinder in die bestehende Hausschließanlage einfügen. Bestellen kann ihn nur, wer die Sicherungskarte dieser Anlage vorlegt.',
+              folge: 'Kommt bei einem Mieterwechsel eine neue Wohnungstür, lässt sich ihr Zylinder meist in die bestehende Hausschließanlage einfügen, sofern die Anlage erweiterbar ist. Bestellen kann ihn nur, wer die Sicherungskarte dieser Anlage vorlegt.',
             },
           ],
         },
@@ -377,7 +377,7 @@ export const REMSCHEID: StadtHub = {
     },
     {
       id: 'versand-remscheid',
-      titel: 'Lieferung ins Bergische Land: Zylinder und Schlüssel aus unserer Werkstatt nach Remscheid',
+      titel: 'Von der Werkbank ins Bergische Land: Lieferung von Zylindern und Schlüsseln nach Remscheid',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],
@@ -397,7 +397,7 @@ export const REMSCHEID: StadtHub = {
       titel: 'Anforderungen an Objektfunkanlagen',
       herausgeber: 'Stadt Remscheid, Feuerwehr',
       url: `${FW}/47851/Anforderungen-an-Objektfunkanlagen_V-1_6.pdf`,
-      stand: 'Version 1.6',
+      stand: 'Version V1.6, 06/2024',
       abgerufen: '2026-12-13',
       art: 'richtlinie',
       gebiet: 'Stadt Remscheid',
@@ -407,7 +407,7 @@ export const REMSCHEID: StadtHub = {
       titel: 'Merkblatt Feuerwehr Remscheid: Gestaltungsrichtlinie für Feuerwehrpläne',
       herausgeber: 'Stadt Remscheid, Fachdienst Gefahrenvorbeugung der Feuerwehr',
       url: `${FW}/46950/Merkblatt-Gestaltungsrichtlinie-fuer-Feuerwehrplaene.pdf`,
-      stand: 'Verfassungsdatum 13.11.2024',
+      stand: 'Verfassungsdatum 13.11.2024, Anhang „Kennzeichnung von Zugängen für die Feuerwehr“ vom 05.12.2024',
       abgerufen: '2026-12-13',
       art: 'richtlinie',
       gebiet: 'Stadt Remscheid',
@@ -417,6 +417,7 @@ export const REMSCHEID: StadtHub = {
       titel: 'Merkblatt Feuerwehr Remscheid: Leitfaden für Ersteller von Feuerwehrplänen',
       herausgeber: 'Stadt Remscheid, Fachdienst Gefahrenvorbeugung der Feuerwehr',
       url: `${FW}/53483/Merkblatt-Checkliste-fuer-ersteller-von-Feuerwehrplaenen.pdf`,
+      stand: 'Verfassungsdatum im Kopf 23.11.2026, am Ende 23.11.2024',
       abgerufen: '2026-12-13',
       art: 'dokument',
       gebiet: 'Stadt Remscheid',
@@ -456,7 +457,7 @@ export const REMSCHEID: StadtHub = {
       titel: 'Denkmalbereichssatzung für den historischen Ortskern Remscheid-Lüttringhausen',
       herausgeber: 'Stadt Remscheid',
       url: 'https://www.remscheid.de/vv/medien/dokumente-import-vom-altsystem/medienpool.dokumente.050.ortsrecht/0.03_6062_Denkmalbereichssatzung_Ortskern_Luettringhausen.pdf',
-      stand: 'vom 27.02.2003, in Kraft seit 11.03.2003',
+      stand: 'vom 27.02.2003, in Kraft seit 11.03.2003, zuletzt geändert durch Satzung vom 06.03.2015',
       abgerufen: '2026-12-13',
       art: 'satzung',
       gebiet: 'Ortskern Lüttringhausen',
@@ -495,7 +496,7 @@ export const REMSCHEID: StadtHub = {
       titel: 'Beteiligungsbericht 2024, Abschnitt GEWAG Wohnungsaktiengesellschaft Remscheid',
       herausgeber: 'Stadt Remscheid',
       url: 'https://www.remscheid.de/politik-verwaltung/finanzen/staedtische-beteiligungen/index.php.media/51280/Beteiligungsbericht_2024.pdf',
-      stand: 'Geschäftsjahr 2024, S. 157 bis 159',
+      stand: 'Geschäftsjahr 2024, S. 158 bis 160',
       abgerufen: '2026-12-13',
       art: 'dokument',
       gebiet: 'Stadt Remscheid',
