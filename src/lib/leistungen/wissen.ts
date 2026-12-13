@@ -41,6 +41,11 @@ export const LEISTUNGS_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
     normen: [],
     begriffe: ['schliessblech', 'falle-und-riegel'],
   },
+  // Die Seite nennt Querriegel- und Kastenzusatzschlösser und die Sicherung der Bandseite (A-164).
+  tuerzusatzschloesser: {
+    normen: [],
+    begriffe: ['zusatzschloss', 'querriegelschloss', 'kastenzusatzschloss', 'bandseitensicherung'],
+  },
   // Sicherheitstechnik
   aussenhautsicherung: {
     normen: ['din-en-1627'],
@@ -75,6 +80,74 @@ export interface WissenBegriff {
 export interface WissenZuordnung {
   normen: readonly string[];
   begriffe: readonly string[];
+}
+
+/**
+ * Normen und Fachbegriffe der Shop-Kategorien, deren Seite sonst nur Beschreibung und Artikel trägt (A-164, Z-04):
+ * nur Einträge, die Gegenstand oder Artikel der Kategorie genau treffen. Vorhängeschlösser und Schlüsseltresore haben
+ * im Lexikon und in den Normen keinen eigenen Eintrag und bleiben ohne Abschnitt (R3, R4).
+ */
+export const KATEGORIE_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
+  schliesszylinder: {
+    normen: ['din-en-1303', 'din-18252'],
+    begriffe: [
+      'profilzylinder',
+      'doppelzylinder',
+      'halbzylinder',
+      'knaufzylinder',
+      'mass-a-und-b',
+      'not-und-gefahrenfunktion',
+      'stiftzuhaltung',
+      'bohrschutz',
+      'sicherungskarte',
+    ],
+  },
+  panikschloesser: {
+    normen: ['din-en-179', 'din-en-1125', 'din-en-13637', 'asr-a2-3'],
+    begriffe: [
+      'fluchttuer',
+      'panikschloss',
+      'panikfunktion',
+      'notausgangsverschluss',
+      'paniktuerverschluss',
+      'elektrisch-gesteuerte-fluchttueranlage',
+    ],
+  },
+  // DIN EN 12209 nennt das Kastenzusatzschloss als Merkmal; ihr Text für Kunden spricht aber vom Einsteckschloss.
+  zusatzschloesser: {
+    normen: [],
+    begriffe: ['zusatzschloss', 'kastenzusatzschloss', 'querriegelschloss', 'bandseitensicherung'],
+  },
+  'elektronische-zutrittsloesungen': {
+    normen: ['din-en-15684', 'din-en-14846', 'din-en-16867'],
+    begriffe: [
+      'elektronischer-zylinder',
+      'elektronischer-tuerbeschlag',
+      'motorschloss',
+      'elektrischer-tueroeffner',
+      'wandleser',
+      'zutrittsmedium',
+      'transponder',
+      'smartphone-als-schluessel',
+      'medium-sperren',
+    ],
+  },
+};
+
+/** Normen und Begriffe einer Shop-Kategorie; ohne Eintrag `null`. */
+export function kategorieWissen(slug: string): { normen: WissenNorm[]; begriffe: WissenBegriff[] } | null {
+  return wissenAus(KATEGORIE_WISSEN[slug]);
+}
+
+/** Begriffe der Einstiegsseiten, die ihr Text selbst nennt (A-164): Code oder Schlüsselnummer, Codekarte, Vorlage, Nachweis. */
+export const SEITEN_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
+  '/schluessel-nach-code': { normen: [], begriffe: ['schluesselcode', 'schluessel-nach-vorlage', 'berechtigungsnachweis'] },
+  '/fahrradschluessel': { normen: [], begriffe: ['schluesselcode', 'codekarte', 'berechtigungsnachweis'] },
+};
+
+/** Begriffe einer Einstiegsseite; ohne Eintrag `null`. */
+export function seitenWissen(pfad: string): { normen: WissenNorm[]; begriffe: WissenBegriff[] } | null {
+  return wissenAus(SEITEN_WISSEN[pfad]);
 }
 
 /** Fachbegriffe der Objektseiten für elektronischen Zutritt (M6-T09): nur Begriffe, die der Text der Seite verwendet. */

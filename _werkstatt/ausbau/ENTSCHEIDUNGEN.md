@@ -2251,3 +2251,25 @@ Nicht umgesetzt:
 - AK-04: Eine Lieferzeit im Konfigurator braucht die Angabe des Inhabers (G9) und steht unter „Für dich“.
 - SS-03: Die Kacheltexte bleiben, weil der Inhaber sie freigegeben hat.
 - SS-07: Kein Link in einer verlinkten Kachel, weil er verschachtelte Links oder eine tote Zone ergäbe.
+
+### H4 · Thin Content (18:00)
+Entscheidung: Dünne Seiten bekommen nur den vorhandenen Baustein „Normen und Fachbegriffe“ mit Sätzen aus Lexikon und
+Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artikel oder Text der Seite selbst nennen
+(R3, R4). Keine neuen Behauptungen, keine Füllsätze.
+- Kategorien (`KATEGORIE_WISSEN`): Schließzylinder, Panikschlösser, Zusatzschlösser, Elektronische Zutrittslösungen.
+  Vorhängeschlösser und Schlüsseltresore bleiben ohne Block, weil Lexikon und Normen dazu nichts führen. DIN EN 12209
+  steht nicht bei den Zusatzschlössern, weil ihr Text für Kunden vom Einsteckschloss spricht.
+- Artikel (`ARTIKEL_WISSEN`): BKS-Panikschlösser Serie 18, 19, 21, 23 und ABUS FTS88/FTS96 nur mit Begriffen. Die
+  Normen der Panikschlösser stehen schon als Merkmal „laut Hersteller“ auf der Seite. Der Test verlangt für Normen eine
+  Herstellerangabe je Produkt, und dabei bleibt es (G8).
+- Leistung Türzusatzschlösser sowie die Einstiegsseiten Schlüssel nach Code und Fahrradschlüssel (`SEITEN_WISSEN`):
+  Begriffe, die der Seitentext nennt, immer mit dem Berechtigungsnachweis (R13).
+- Gegenprüfung (Haiku-Prüfer und -Gegenprüfer): 0 unpassende Zuordnungen und 17 Lücken, die alle gehalten haben.
+  Übernommen sind höchstens neun Begriffe je Block. Nicht übernommen: Notausgang (deckt Fluchttür ab), Schlüsselanhänger
+  (deckt Zutrittsmedium ab), Online-/Offlinesystem (der Wandleser nennt es nur als Möglichkeit), DIN EN 12209/18251 bei
+  den Panikschlössern (allgemeine Schlossnormen, schon als Merkmal genannt).
+- Wirkung (Onpage-Lauf 13.12. abends, Ausnahmen wie in RECHERCHE.md M2-T01 und die Formularseiten): indexierbare
+  Seiten unter 300 Wörtern von 36 auf 27, alle Seiten unter 300 Wörtern von 51 auf 42. Median der indexierbaren Seiten
+  860 → 857, weil Seiten unter dem Median gewachsen sind. Der Rest braucht MA-88, MA-89 und MA-90.
+- DB-Test `shop-grundlage.db.test.ts` erwartete noch 13 Kategorien. A-155 hat sechs Unterkategorien ergänzt, deshalb
+  stehen dort jetzt 19 und die neun Unterkategorien ausdrücklich. Die Prüfung ist so streng wie vorher.

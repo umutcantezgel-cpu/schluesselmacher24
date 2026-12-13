@@ -12,6 +12,8 @@ import { ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
+import { seitenWissen } from '@/lib/leistungen/wissen';
 import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
@@ -269,6 +271,9 @@ export default async function SchluesselNachCodePage() {
           <WeiterLinks links={links} />
         </div>
       </Section>
+
+      {/* Begriffe, die die Seite selbst nennt, mit dem Satz aus dem Lexikon (A-164) */}
+      <LeistungsWissen wissen={seitenWissen('/schluessel-nach-code')} tone="muted" />
     </>
   );
 }

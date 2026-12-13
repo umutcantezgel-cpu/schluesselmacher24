@@ -4,7 +4,17 @@ import servicePages from '../../../content/service-pages.json';
 import { lexikon } from '@/lib/portal/lexikon';
 import { normen } from '@/lib/portal/normen';
 
-import { LEISTUNGS_WISSEN, ZUTRITT_OBJEKT_BEGRIFFE, fahrzeugWissen, leistungsWissen } from './wissen';
+import kategorien from '../../../content/kategorien.json';
+import {
+  KATEGORIE_WISSEN,
+  LEISTUNGS_WISSEN,
+  SEITEN_WISSEN,
+  ZUTRITT_OBJEKT_BEGRIFFE,
+  fahrzeugWissen,
+  kategorieWissen,
+  leistungsWissen,
+  seitenWissen,
+} from './wissen';
 import { ZUTRITT_OBJEKTE } from '@/components/zutritt/objekte';
 
 describe('Normen und Fachbegriffe je Leistung', () => {
@@ -66,5 +76,39 @@ describe('Fachbegriffe der Zutritt-Objektseiten (M6-T09)', () => {
       expect(liste.length, objekt.slug).toBeGreaterThanOrEqual(4);
       for (const id of liste) expect(begriffIds.has(id), `${objekt.slug}: ${id}`).toBe(true);
     }
+  });
+});
+
+describe('Normen und Fachbegriffe der Shop-Kategorien (A-164)', () => {
+  it('ordnet nur vorhandene Kategorien, Normen und Begriffe zu', () => {
+    const slugs = new Set((kategorien as Array<{ slug: string }>).map((k) => k.slug));
+    const normIds = new Set(normen().map((e) => e.id));
+    const begriffIds = new Set(lexikon().map((e) => e.id));
+
+    for (const [slug, z] of Object.entries(KATEGORIE_WISSEN)) {
+      expect(slugs.has(slug), slug).toBe(true);
+      expect(z.begriffe.length, slug).toBeGreaterThan(0);
+      for (const id of z.normen) expect(normIds.has(id), `${slug}: ${id}`).toBe(true);
+      for (const id of z.begriffe) expect(begriffIds.has(id), `${slug}: ${id}`).toBe(true);
+    }
+  });
+
+  it('löst Anker auf und lässt Kategorien ohne Eintrag ohne Abschnitt', () => {
+    expect(kategorieWissen('panikschloesser')?.normen.map((n) => n.kennung)).toEqual(['DIN EN 179', 'DIN EN 1125', 'DIN EN 13637', 'ASR A2.3']);
+    expect(kategorieWissen('zusatzschloesser')?.begriffe[0].href).toBe('/informationsportal/lexikon#begriff-zusatzschloss');
+    expect(kategorieWissen('vorhangschloesser')).toBeNull();
+    expect(kategorieWissen('schluesseltresore')).toBeNull();
+  });
+});
+
+describe('Fachbegriffe der Einstiegsseiten (A-164)', () => {
+  it('nennt nur Begriffe aus dem Lexikon und immer den Nachweis', () => {
+    const begriffIds = new Set(lexikon().map((e) => e.id));
+    for (const [pfad, z] of Object.entries(SEITEN_WISSEN)) {
+      for (const id of z.begriffe) expect(begriffIds.has(id), `${pfad}: ${id}`).toBe(true);
+      expect(z.begriffe, pfad).toContain('berechtigungsnachweis');
+    }
+    expect(seitenWissen('/fahrradschluessel')?.begriffe.map((b) => b.begriff)).toContain('Codekarte');
+    expect(seitenWissen('/unbekannt')).toBeNull();
   });
 });

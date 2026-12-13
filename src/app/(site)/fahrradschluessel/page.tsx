@@ -7,6 +7,8 @@ import { EinstiegSeite, seitenMetadata, type EinstiegAbschnitt } from '@/compone
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { getPageContent, getRubrik } from '@/lib/data';
 import { KlassenSeitenDaten } from '@/components/seo/seiten-daten';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
+import { seitenWissen } from '@/lib/leistungen/wissen';
 import { PasstDazu } from '@/components/seo/passt-dazu';
 
 /*
@@ -52,6 +54,8 @@ export default async function FahrradschluesselPage() {
     <>
       <KlassenSeitenDaten klasse="fahrrad" art="einstieg" />
       <EinstiegSeite klasse="fahrrad" abschnitte={ABSCHNITTE} ablauf={ablauf} />
+      {/* Begriffe, die die Seite selbst nennt, mit dem Satz aus dem Lexikon (A-164) */}
+      <LeistungsWissen wissen={seitenWissen('/fahrradschluessel')} />
       {/* Verweisliste aus den Daten: eigene Links und Gegenrichtung (FA-SEO-01C) */}
       <PasstDazu pfad="/fahrradschluessel" eigene={(await getPageContent('fahrradschluessel'))?.seo.internalLinks} />
     </>

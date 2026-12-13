@@ -25,6 +25,17 @@ export const ARTIKEL_WISSEN: Readonly<Record<string, WissenZuordnung>> = {
   'abus-hometec-pro-cfa3100': { normen: [], begriffe: ['profilzylinder', 'not-und-gefahrenfunktion'] },
   'burg-waechter-secuentry-home-5000-cyl': { normen: [], begriffe: ['elektronischer-zylinder', 'profilzylinder'] },
   'burg-waechter-winsafe-ws-22': { normen: [], begriffe: ['gleichschliessend'] },
+  // Panikschlösser (A-164): Funktion, Fluchttür und Dornmaß nennt der Text selbst. Die Normen stehen schon als
+  // Merkmal „laut Hersteller“ auf der Seite; Herstellerangaben je Produkt fehlen dafür, daher hier ohne Normen.
+  ...Object.fromEntries(
+    ['bks-panikschloss-serie-18', 'bks-panikschloss-serie-19', 'bks-panikschloss-serie-21', 'bks-panikschloss-serie-23'].map((slug) => [
+      slug,
+      { normen: [], begriffe: ['panikschloss', 'panikfunktion', 'fluchttuer', 'dornmass'] },
+    ]),
+  ),
+  // Fenster-Zusatzschloss und -Zusatzsicherung: Der Lexikoneintrag beschreibt genau diese Bauart (A-164).
+  'abus-fts88': { normen: [], begriffe: ['zusatzschloss'] },
+  'abus-fts96': { normen: [], begriffe: ['zusatzschloss'] },
 };
 
 /** Begriffe eines Artikels; ohne Eintrag `null`. */

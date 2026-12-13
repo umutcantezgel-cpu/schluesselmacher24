@@ -53,8 +53,19 @@ describe('Shop-Kategorien', () => {
     expect(kategorien.map((k) => k.id)).toEqual(defaults.kategorien().map((k) => k.id));
     expect(kategorien).toEqual(defaults.kategorien());
     expect(sichtbareKategorien(kategorien).map((k) => k.id)).not.toContain('weitere-sicherheitstechnik');
-    // Unterkategorien unter „Schließtechnik und Zubehör“ (B28-SHOP-01), vom Seed mit ihrer Hauptkategorie verknüpft.
-    expect(kategorien.filter((k) => k.eltern === 'schliesstechnik-und-zubehoer').map((k) => k.id)).toEqual(['panikschloesser', 'tuergarnituren', 'sicherheitsbeschlaege']);
+    // Unterkategorien unter „Schließtechnik und Zubehör“ (B28-SHOP-01, Rubrikenbaum A-155), vom Seed mit ihrer
+    // Hauptkategorie verknüpft.
+    expect(kategorien.filter((k) => k.eltern === 'schliesstechnik-und-zubehoer').map((k) => k.id)).toEqual([
+      'schliesszylinder',
+      'einsteckschloesser',
+      'zusatzschloesser',
+      'panikschloesser',
+      'tuergarnituren',
+      'sicherheitsbeschlaege',
+      'tuerschliesser',
+      'vorhangschloesser',
+      'schluesseltresore',
+    ]);
   });
 
   it('der Seed legt nichts doppelt an und belebt eine gelöschte Kategorie nicht wieder', async () => {
@@ -68,9 +79,10 @@ describe('Shop-Kategorien', () => {
     } finally {
       await payload.update({ collection: 'kategorien', id, data: { deletedAt: null }, trash: true, context });
     }
-    // Neun Hauptkategorien des Inhabers, seit B28-SHOP-01 dazu eine Hauptkategorie und drei Unterkategorien.
-    expect(defaults.kategorien()).toHaveLength(13);
-    expect((await payload.count({ collection: 'kategorien' })).totalDocs).toBe(13);
+    // Neun Hauptkategorien des Inhabers, seit B28-SHOP-01 dazu eine Hauptkategorie und drei Unterkategorien, seit
+    // A-155 sechs weitere Unterkategorien.
+    expect(defaults.kategorien()).toHaveLength(19);
+    expect((await payload.count({ collection: 'kategorien' })).totalDocs).toBe(19);
   });
 
   it('behält beim Umbenennen der Adresse die alte als Weiterleitung, die Kennung bleibt', async () => {

@@ -17,10 +17,12 @@ import {
   kategorieKette,
 } from '@/lib/data/shop';
 import { PROCESS_LABELS } from '@/lib/navigation';
+import { kategorieWissen } from '@/lib/leistungen/wissen';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 import { KontaktKarte } from '@/components/shop/kontakt-karte';
 import { ButtonLink } from '@/components/ui/button';
 
@@ -191,6 +193,9 @@ export default async function ArtikelKategorieSeite(props: ArtikelKategorieProps
           breite="shop"
         />
       )}
+
+      {/* Normen und Fachbegriffe aus dem Informationsportal, wo sie die Kategorie genau treffen (A-164, Z-04). */}
+      <LeistungsWissen wissen={kategorieWissen(kategorie.slug)} />
 
       <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading id="weiter-titel" title="Weiter im Shop" />
