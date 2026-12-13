@@ -47,6 +47,7 @@ import { PFORZHEIM } from './pforzheim';
 import { NEUSS } from './neuss';
 import { GOETTINGEN } from './goettingen';
 import { WOLFSBURG } from './wolfsburg';
+import { REMSCHEID } from './remscheid';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -98,6 +99,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   NEUSS,
   GOETTINGEN,
   WOLFSBURG,
+  REMSCHEID,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

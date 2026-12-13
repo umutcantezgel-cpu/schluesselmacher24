@@ -1626,5 +1626,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "remscheid",
+    "slug": "remscheid",
+    "city": "Remscheid",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05120000",
+    "localIntro": "Halbzylinder fürs Feuerwehr-Schlüsseldepot, Schlüssel für den festen Ring und ganze Schließanlagen für Remscheid fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite zeigt, wer welches Schloss liefert, was an Zufahrten gilt und was Lennep und Lüttringhausen an der Haustür verlangen. In Remscheid arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Remscheid: Depot, Zufahrt, Lennep",
+      "description": "Was der Betreiber in Remscheid fürs Depot selbst stellt, was die Feuerwehr liefert, welche Sperren an Zufahrten gehen und was für Türen in Lennep gilt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
