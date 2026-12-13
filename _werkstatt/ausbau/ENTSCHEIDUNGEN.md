@@ -2270,6 +2270,10 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   den Panikschlössern (allgemeine Schlossnormen, schon als Merkmal genannt).
 - Wirkung (Onpage-Lauf 13.12. abends, Ausnahmen wie in RECHERCHE.md M2-T01 und die Formularseiten): indexierbare
   Seiten unter 300 Wörtern von 36 auf 27, alle Seiten unter 300 Wörtern von 51 auf 42. Median der indexierbaren Seiten
-  860 → 857, weil Seiten unter dem Median gewachsen sind. Der Rest braucht MA-88, MA-89 und MA-90.
+  860 → 857: 17 Seiten sind gewachsen, 11 längere Seiten im Kundenservice und Informationsportal (darunter die Seite
+  auf dem Median) haben je 3 Wörter verloren; zwischen beiden Läufen liegen auch die Commits der Sitzung „Lokal“.
+  Von den 27 Seiten decken MA-88 acht, MA-89 vier und MA-90 sieben ab. Ohne eigene Rückfrage bleiben acht: die
+  Kategorien Vorhängeschlösser, Schlüsseltresore und Zusatzschlösser, drei BURG-WÄCHTER-Artikel, die Anleitung „So
+  funktioniert Schlüssel nach Code“ und `/branchen` (Gegenprüfung der Go-Live-Liste, H5).
 - DB-Test `shop-grundlage.db.test.ts` erwartete noch 13 Kategorien. A-155 hat sechs Unterkategorien ergänzt, deshalb
   stehen dort jetzt 19 und die neun Unterkategorien ausdrücklich. Die Prüfung ist so streng wie vorher.

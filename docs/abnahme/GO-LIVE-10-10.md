@@ -6,25 +6,26 @@ Reihenfolge.
 
 ## Vorher/Nachher
 
-„–“ heißt: zu Beginn des Auftrags nicht gemessen.
+„–“ heißt: zu Beginn des Auftrags nicht gemessen. Die Vorher-Werte stammen aus dem letzten Lauf vor dem Auftrag;
+die Zeit steht in der Spalte Beleg, wo sie vom Kopf abweicht.
 
 | Messgröße | Vorher (13.12., 16:42) | Nachher (13.12., 17:52) | Beleg |
 |---|---|---|---|
-| LCP mobil `/`, simuliert (Lighthouse 12.6.1, lokal über HTTP/1.1) | Median 2.912 ms (5 Läufe) | Median 2.955 ms (3 von 5 Läufen gültig) | `leistung.mjs`, A-164 H2 |
+| LCP mobil `/`, simuliert (Lighthouse 12.6.1, lokal über HTTP/1.1) | Median 2.912 ms (5 Läufe) | Median 2.955 ms (3 von 5 Läufen gültig): keine Verbesserung, der Unterschied liegt im Rauschen; Ziel 2,5 s simuliert nicht erreicht | `leistung.mjs`, A-164 H2 |
 | LCP mobil `/`, echte Drosselung | nicht gemessen | 1.828 ms (3 Läufe), CLS 0,001 | `leistung.mjs --methode devtools` |
 | Bewegungsbühnen bei 390 px | im ersten Paket | 0 Anfragen (Bühnen laden erst ab 1024 px und bei „Bewegung an“) | A-164 H2 |
 | Bildregister | 165 Einträge (Runde 9, A-163: 135 → 165) | 165 Einträge; F01a, K31a, K36a offen | `src/bilder/register.ts` |
 | Graue Platzhalter außer E01–E08 | 2 Artikel (Querriegelschloss, Feststellanlage) und die Kachel Autoschlüssel bei den Fahrzeugklassen der Startseite (F01) | unverändert, wartet auf F01a, K31a, K36a | `festartikel.test.ts` (`BILD_FOLGT`) |
-| Indexierbare Seiten unter 300 Wörtern (Z-04) | 36 | 27 | Onpage-Lauf, Ausnahmen wie RECHERCHE.md M2-T01 |
+| Indexierbare Seiten unter 300 Wörtern (Z-04) | 36 von 217 | 27 von 217 | Onpage-Läufe 13.12. 04:48 und 17:32, Ausnahmen wie RECHERCHE.md M2-T01 und M2-T06 |
 | Alle Sitemap-Seiten unter 300 Wörtern | 51 von 237 | 42 von 237 | `protokolle/onpage.json` |
-| Median der indexierbaren Seiten | 860 Wörter | 857 Wörter (Seiten unter dem Median sind gewachsen) | ebenda |
+| Median der indexierbaren Seiten | 860 Wörter | 857 Wörter | ebenda; 17 Seiten sind gewachsen. 11 längere Seiten im Kundenservice und Informationsportal, darunter die Seite auf dem Median, haben je 3 Wörter verloren. Zwischen beiden Läufen liegen auch die Commits der Sitzung „Lokal“ |
 | TypeScript | – | 0 Fehler | `tsc --noEmit` |
 | ESLint | – | 0 Befunde | `eslint .` |
 | Unit-Tests | – | 477 Dateien, 8.301 bestanden, 2 übersprungen | `vitest run` |
 | DB-Tests (Warenkorb → Bestellung, Zahlung, Einsendung, Anfrage → Termin) | nicht gelaufen | 248 von 248, davon 2 veraltete Erwartungen aus A-155 nachgezogen | `vitest -c vitest.db.config.ts` mit lokalem Postgres |
 | Produktions-Build | – | Exit 0, 392 Seiten | `npm run build` |
 | axe (WCAG 2.2 A/AA) | – | 0 Verstöße auf 23 Ansichten, je 390 und 1440 px | `a11y.mjs` |
-| Reflow 320 px | 0 Überlauf (A-137) | 24 Ansichten ohne seitliches Scrollen | eigener Lauf (A-137) |
+| Reflow 320 px | – (zuletzt 12.12. nach A-137: 0 Mängel auf 184 Seiten) | 0 Überlauf auf 24 Ansichten (Hauptseiten und alle in A-164 geänderten Seiten) | eigener Lauf nach dem Muster von A-137 |
 | Browser 390 und 1440 px | – | 38 Ansichten, 0 Mängel, 0 Konsolenfehler | Skill `verify` |
 | Funktionsliste im Browser (Attrappen, G5) | 19 von 19 (A-138) | 19 von 19 | `funktionsliste.mjs` |
 
@@ -37,7 +38,8 @@ bleibt, entscheidet MA-91.
 ### 1. Echtfotos E01 bis E08 (Inhaber)
 
 Hochladen im Backend unter Medien und an der Bildstelle setzen, wie in [`docs/betrieb/bilder-pflegen.md`](../betrieb/bilder-pflegen.md).
-Bis dahin bleiben diese Plätze ohne Bild. Ein KI-Bild ersetzt sie nicht (Dokument 12, Abschnitt 7).
+Bis dahin bleiben diese Plätze ohne Bild. Ein KI-Bild ersetzt sie nicht: Dokument 12 führt sie in Abschnitt 7 als
+Echtfotos des Inhabers und in Anhang A mit „nicht generieren“.
 
 | ID | Motiv | Wo |
 |---|---|---|
@@ -55,20 +57,31 @@ Anleitungen, keine Echtfotos.
 
 ### 2. Sortiment: Codelinien und eBay-Export (MA-34)
 
-Die 52 Codelinien brauchen Hersteller und GPSR-Herstellerangaben (Backend: Produkte → GPSR). Echte Angebote kommen
-aus dem eBay-Export über die Vorlage, Schritt für Schritt in [`docs/betrieb/shop-pflegen.md`](../betrieb/shop-pflegen.md)
-(„Vom eBay-Export zur Tabelle“). Ohne diese Daten bleibt „Schlüssel nach Code“ eine Anfrage.
+Die 52 Einträge in `content/code-lines.json` sind Beispieldaten für Tests (A-046). Sie erscheinen nie öffentlich,
+ihre Adressen antworten mit 404, und eine neue Datenbank bekommt sie nicht. Sie werden also nicht ergänzt. Echte
+Angebote kommen aus dem eBay-Export des Inhabers über die Vorlage, Schritt für Schritt in
+[`docs/betrieb/shop-pflegen.md`](../betrieb/shop-pflegen.md) („Vom eBay-Export zur Tabelle“):
+`scripts/sortiment-import.mjs` legt sie als Entwurf an, sichtbar erst nach Freigabe der Preise mit `--oeffentlich`.
+Zu jedem Angebot gehören Hersteller und GPSR-Herstellerangaben (Backend: Produkte → GPSR). Ohne diese Daten bleibt
+„Schlüssel nach Code“ eine Anfrage.
+
+`docs/LIVEGANG.md` nennt im Abschnitt „Was nicht technisch ist“ noch „Hersteller der 52 Codelinien“. Gemeint sind
+seit A-046 die echten Angebote aus diesem Schritt.
 
 ### 3. Variablen in Vercel, Scope Production
 
 In dieser Reihenfolge nach `docs/LIVEGANG.md`, Abschnitte 2 bis 5. Werte nie in Code, Commits oder Chat.
 
-- Datenbank (Supabase Pro, Frankfurt): `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, falls nötig `DATABASE_CA_CERT`.
+- Datenbank (Supabase Pro, Frankfurt): `DATABASE_URL`, `DATABASE_URL_UNPOOLED` und `DATABASE_CA_CERT`. Ohne das
+  Zertifikat bricht der Produktions-Build ab. Nur der Neon-Weg kommt ohne aus.
 - Dateiablage: `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET`, `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY`.
 - Backend: `PAYLOAD_SECRET`, zum ersten Start `SEED_ADMIN_EMAIL` und `SEED_ADMIN_PASSWORD`.
-- E-Mail (Resend): `MAIL_API_KEY`.
-- Zahlung (Stripe, zuerst Testmodus): `PAYMENT_API_KEY`, `PAYMENT_WEBHOOK_SECRET`, `PAYMENT_METHODS`.
-- Betrieb: `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`, Domain im Projekt (Schritt 5.3).
+- E-Mail (Resend): `MAIL_PROVIDER=resend`, `MAIL_API_KEY`, `MAIL_FROM_ADDRESS`, `MAIL_REPLY_TO`, `MAIL_TEAM_ADDRESS`.
+  Ohne `MAIL_PROVIDER` und `MAIL_FROM_ADDRESS` gehen keine Mails an Kunden und Betrieb.
+- Zahlung (Stripe, zuerst Testmodus): `PAYMENT_PROVIDER=stripe`, `PAYMENT_API_KEY`, `PAYMENT_WEBHOOK_SECRET`,
+  `PAYMENT_METHODS`. Ohne `PAYMENT_PROVIDER` bleibt die Zahlung aus.
+- Betrieb: `NEXT_PUBLIC_SITE_URL` und `NEXT_PUBLIC_SERVER_URL` (beide auf die Hauptadresse, Domainrichtung wie in
+  `docs/LIVEGANG.md` Abschnitt 1), `CRON_SECRET`, Domain im Projekt (Schritt 5.3).
 
 ### 4. Freigaben des Inhabers
 
@@ -89,8 +102,18 @@ In dieser Reihenfolge nach `docs/LIVEGANG.md`, Abschnitte 2 bis 5. Werte nie in 
 ### 6. Offen und nur mit dem Inhaber lösbar
 
 - Bilder F01a, K31a, K36a: Startblatt `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/START-CHROME-REST.md`.
-  Die Bildmodelle der Vercel AI Gateway sind im kostenlosen Tarif gesperrt.
-- Z-04, 27 dünne Seiten: MA-88 (Leistungstexte), MA-89 (Praxis der Anleitungen), MA-90 (ABUS-Datenblätter).
-  Vorhängeschlösser und Schlüsseltresore brauchen eigene Fachtexte, weil Lexikon und Normen dazu nichts führen.
+  Selbst erzeugen ging nicht: Die Bildmodelle der Vercel AI Gateway antworten im kostenlosen Tarif mit 403
+  (`_werkstatt/ausbau/ENTSCHEIDUNGEN.md`, A-163). Guthaben kauft der Lauf nur mit deinem OK.
+- Z-04, 27 dünne Seiten (Stand 17:32):
+  - MA-88, Leistungstexte (8): Außenhautsicherung, Videoüberwachung, Panik- und Alarmtaster, Alarmtechnik,
+    Montage und Anpassung, smarte Funktionen, technische Beratung, Türzusatzschlösser.
+  - MA-89, Praxis der Anleitungen (4 der 5 dort genannten; „HS und GHS“ liegt inzwischen darüber):
+    Autoschlüssel fotografieren, Schlüssel einschicken, gleichschließend, Not- und Gefahrenfunktion.
+  - MA-90, ABUS-Datenblätter (7): EC550, EC660, FTS88, FTS96, 65, HomeTec Pro CFA3100, KeyGarage 787.
+  - Ohne eigene Rückfrage (8): die Kategorien Vorhängeschlösser, Schlüsseltresore und Zusatzschlösser, die drei
+    BURG-WÄCHTER-Artikel (Key Safe 30 SB, WinSafe WS 22, secuENTRY home 5000), die Anleitung „So funktioniert
+    Schlüssel nach Code“ und die Übersicht `/branchen`. Für Vorhängeschlösser und Schlüsseltresore führen
+    `content/lexikon.json` und `content/normen.json` keinen Eintrag, ein Wissensblock wie in A-164 H4 geht dort
+    also nicht.
 - Z-09 Ladezeit: MA-91 (Messung in der Produktion über HTTP/2).
 - Z-12 Städteseiten: Bereit-Meldung der Sitzung „Lokal“.
