@@ -50,8 +50,9 @@
       "serves": [
         "Z-06"
       ],
-      "status": "open",
-      "gate": ""
+      "status": "done",
+      "gate": "2026-12-13 01:39 UTC · Hub /branchen und 9 Branchenseiten live (Livegang 43, 959b5472), Pflichten mit Fundstelle, Prüfliste PDF, vorbelegte Anfrage, Faktenprüfung bestanden",
+      "gate_ts": 1797125992.6568146
     },
     {
       "id": "M5",
@@ -564,11 +565,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
+      "status": "done",
+      "evidence": "Faktenprüfung 2 Workflows (12/13 Befunde bestätigt, nachgebessert), Informationsgewinn 52-85 % eigener Text, Livegang 43 lauf.sh 0, Stichprobe 7/7",
       "notes": "",
-      "done_at": "2026-12-13 00:49 UTC",
-      "done_ts": 1797122954.9592896
+      "done_at": "2026-12-13 01:39 UTC",
+      "done_ts": 1797125990.4213953
     }
   ]
 }
