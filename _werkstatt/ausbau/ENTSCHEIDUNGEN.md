@@ -1770,3 +1770,14 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Ergebnis (Wörter im Hauptinhalt): Zylinder ausmessen 714, Schließanlage 645, mechanisch oder elektronisch 640, Einbruchschutz 586, Wohnungsschlüssel verloren 574, Autoschlüssel verloren 562, Kopie oder Programmierung 486, Schlüsselcode 454.
 - Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 4 Dateien mit 13 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf vier Ratgebern (8 Ansichten) ohne Mangel. Ausschnitt „Zylinder richtig ausmessen“ (1440) angesehen: Abschnitte mit Profillinie wie der Grundtext.
 
+
+## A-148 · M2-T02, Teil 1: Festartikel zeigen ihre Fachbegriffe (2026-12-13 01:00, Orchestrator)
+
+- Anlass: M2-T02 (Festartikel). Die 15 Herstellerartikel auf Anfrage hatten 150 bis 240 Wörter. Ziel der Mission sind 300 Wörter, jede Angabe mit Herstellerquelle.
+- Entscheidung:
+  - Neue Zuordnung `src/lib/shop/artikel-wissen.ts`. Jeder Artikel bekommt nur die Fachbegriffe aus dem Lexikon, die sein Name, seine Beschreibung, seine Merkmale oder Schlagworte selbst nennen (etwa Wendeschlüssel, Doppel-, Halb- und Knaufzylinder, Sicherungskarte, Anbohrschutz, elektronischer Zylinder). Die Artikelseite zeigt sie mit dem gemeinsamen Baustein `LeistungsWissen` vor „Weiter im Shop“.
+  - Normen stehen auf Artikelseiten bewusst nicht. Eine Norm neben einem Produkt liest sich wie eine Prüfaussage zu diesem Produkt, und die ist für keinen Artikel im Repo belegt (R4).
+  - Fenster-, Vorhangschloss- und Schlüsseltresor-Artikel bekommen keine Begriffe. Das Lexikon hat dafür keinen passenden Eintrag. BKS PZ88 hat eine eigene Seite und bleibt unverändert.
+  - Die Wortzahl ist danach noch unter 300 (150 bis 275). Die Herstellerangaben je Artikel folgen als eigener Schritt mit Quelle. M2-T02 bleibt offen.
+- Tests: `artikel-wissen.test.ts` prüft vorhandene Artikel und Begriffe, leere Normlisten und je ein Beispiel mit und ohne Begriffe.
+- Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 11 Dateien mit 86 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf drei Artikelseiten (6 Ansichten) ohne Mangel. Ausschnitte BKS PZ66 (390) und ABUS HomeTec Pro (1440) angesehen.
