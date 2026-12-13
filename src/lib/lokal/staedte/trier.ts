@@ -17,7 +17,7 @@ export const TRIER: StadtHub = {
   stand: '2026-12-13',
   titel: 'Generalschlüssel im Depot, Batterien für Transponder, Genehmigung für Außentüren an der Saarstraße: Vorgaben in Trier',
   kurzantwort:
-    'In Trier gehört mindestens ein Generalschlüssel ins Feuerwehrschlüsseldepot, und aktive Transponder darin muss der Betreiber selbst mit frischen Batterien versorgen. Zylinder und ganze Anlagen bauen wir in {werkstatt} und schicken sie nach Trier, einen Generalschlüssel aber erst nach Vorlage der Sicherungskarte.',
+    'In Trier gehört mindestens ein Generalschlüssel ins Feuerwehrschlüsseldepot, und für den Batteriewechsel aktiver Transponder darin ist der Betreiber verantwortlich. Zylinder und ganze Anlagen bauen wir in {werkstatt} und schicken sie nach Trier; weitere Schlüssel einer Anlage, auch den Generalschlüssel, nur gegen ihre Sicherungskarte.',
   informationsgewinn: [
     'Dass die Anschlussbedingungen der Leitstelle Trier auch für fünf Landkreise der Region gelten.',
     'Dass bis zu drei verschiedene Schlüssel oder Transponder ins Depot dürfen, fest verbunden mit dem Schlüssel des überwachten Halbzylinders.',
@@ -40,39 +40,39 @@ export const TRIER: StadtHub = {
           hinweis: 'Technische Anschlussbedingungen für Brandmeldeanlagen auf die Integrierte Leitstelle Trier, Vers. 2.0 FINAL 11.2024.',
           regeln: [
             {
-              fundstelle: 'Abschnitt 2.3',
+              fundstelle: 'Teil B, Abschnitt 2.3',
               geltung: 'Generalschlüssel',
-              text: 'Im überwachten Depot vom Typ A liegt mindestens ein Generalschlüssel des Gebäudes. So erreicht die Feuerwehr alle Bereiche mit Meldern ohne Gewalt.',
+              text: 'Im überwachten Depot vom Typ A, einem Feuerwehrschlüsseldepot der Klasse FSD 3, liegt mindestens ein Generalschlüssel des Gebäudes. So erreicht die Feuerwehr alle Bereiche mit Meldern ohne Gewalt.',
               belege: ['tr-tab'],
             },
             {
-              fundstelle: 'Abschnitt 2.3',
+              fundstelle: 'Teil B, Abschnitt 2.3',
               geltung: 'Mehrere Schlüssel',
               text: 'Öffnet ein Schlüssel nicht alle überwachten Bereiche, dürfen bis zu drei verschiedene Schlüssel oder Transponder ins Depot. Sie sind untrennbar mit dem Schlüssel des überwachten Halbzylinders verbunden.',
               belege: ['tr-tab'],
             },
             {
-              fundstelle: 'Abschnitt 2.3',
+              fundstelle: 'Teil B, Abschnitt 2.3',
               geltung: 'Transponder',
               text: 'Digitale Transponder für elektronische Zylinder sind zulässig, passive müssen dauerhaft lesbar bleiben. Bei aktiven Transpondern wechselt der Betreiber regelmäßig die Batterien.',
               belege: ['tr-tab'],
             },
             {
-              fundstelle: 'Abschnitt 2.3',
+              fundstelle: 'Teil B, Abschnitt 2.3',
               geltung: 'Kosten des Batteriewechsels',
               text: 'Für den Wechsel öffnet der Kundendienst der Brandmeldeanlage das Depot im Beisein der Brandschutzdienststelle. Die Kosten dafür trägt der Betreiber.',
               belege: ['tr-tab'],
             },
             {
-              fundstelle: 'Abschnitt 2.3',
+              fundstelle: 'Teil B, Abschnitt 2.3',
               geltung: 'Standort',
               text: 'Das Depot hängt im unmittelbaren Zugangsbereich der Feuerwehr, ein Freischaltelement direkt daneben. Der Weg dorthin hat festen Untergrund und bleibt frei von Hindernissen.',
               belege: ['tr-tab'],
             },
             {
-              fundstelle: 'Abschnitt 2.3',
+              fundstelle: 'Teil B, Abschnitt 2.3',
               geltung: 'Aufschaltung',
-              text: 'Wenn die Anlage auf die Leitstelle aufgeschaltet wird, müssen die Objektschlüssel vorliegen.',
+              text: 'Wenn die Anlage auf die Leitstelle aufgeschaltet, also mit ihr verbunden wird, müssen die Objektschlüssel vorliegen.',
               belege: ['tr-tab'],
             },
           ],
@@ -86,7 +86,7 @@ export const TRIER: StadtHub = {
           art: 'verweis',
           href: '/elektronische-zutrittsloesungen',
           text: 'Elektronische Zutrittslösungen',
-          erklaerung: 'Hier wählen Sie elektronische Zylinder und passende Transponder aus. In Trier montieren und programmieren wir nicht vor Ort, und ob ein Transponder ins Depot darf, entscheidet die Brandschutzdienststelle.',
+          erklaerung: 'Hier wählen Sie elektronische Zylinder und passende Transponder aus. In Trier montieren und programmieren wir nicht vor Ort. Transponder sind im Depot zulässig, aktive brauchen regelmäßig neue Batterien.',
         },
       ],
     },
@@ -102,7 +102,7 @@ export const TRIER: StadtHub = {
               belege: ['tr-tab'],
             },
             {
-              text: 'Schließen kann diese Zylinder nur die Feuerwehr, ein Schlüssel für den Betreiber ist nicht vorgesehen.',
+              text: 'Einen Schlüssel für diese Zylinder erhält der Betreiber nicht.',
               belege: ['tr-tab'],
             },
             {
@@ -140,19 +140,19 @@ export const TRIER: StadtHub = {
             { zellen: ['Sonstige Prüfung von Unterlagen im Baugenehmigungsverfahren', '78,00'], belege: ['tr-beratung'] },
           ],
           fussnote:
-            'Informationsblatt vom 05.05.2021. Kostenfrei bleiben kurze, einfache Anfragen, kurze telefonische Auskünfte und Bürgeranfragen ohne wirtschaftliches Interesse.',
+            'Informationsblatt vom 05.05.2021. Erhoben werden auch Zeiten für Akteneinsicht, Prüfungen und Rücksprachen. Kostenfrei bleiben kurze, einfache Anfragen, kurze telefonische Auskünfte und Bürgeranfragen ohne wirtschaftliches Interesse.',
         },
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Sammeln Sie Fragen zu Depot und Schließung für einen Termin. Berechnet werden neben der Beratung auch Akteneinsicht, Prüfungen und Rücksprachen.',
+          text: 'Unser Rat: Sammeln Sie Fragen zu Depot und Schließung für einen Termin.',
         },
       ],
     },
     {
       id: 'saarstrasse-trier',
       titel: 'Außentür tauschen an Saarstraße und Südallee: wann die Erhaltungssatzung eine Genehmigung verlangt',
-      lead: 'Für die Häuser Saarstraße 1 bis 55 und Südallee 10 bis 23 gilt seit 09.07.2013 eine Erhaltungssatzung nach § 172 BauGB. Das Stadtplanungsamt erklärt sie in einem Faltblatt vom Juli 2013.',
+      lead: 'Für das Gebiet zwischen Saarstraße 1 bis 55 und Südallee 10 bis 23 gilt seit 09.07.2013 eine Erhaltungssatzung nach § 172 BauGB. Das Stadtplanungsamt erklärt sie in einem Faltblatt vom Juli 2013.',
       teile: [
         {
           art: 'absaetze',
@@ -178,19 +178,19 @@ export const TRIER: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Ein Schloss nach einem Einbruch gleichartig zu ersetzen, ist danach Instandhaltung. Eine neue Haustür mit anderem Beschlag braucht dagegen vorher die Genehmigung.',
+          text: 'Ein Schloss nach einem Einbruch gleichartig zu ersetzen, gilt nach dem Faltblatt in der Regel als Instandhaltung. Wer die Haustür austauscht, braucht dagegen vorher die Genehmigung.',
         },
       ],
     },
     {
       id: 'gestaltung-trier',
-      titel: 'Dächer statt Türen, Hecke statt Zaun: was die übrigen Trierer Gestaltungsregeln zum Eingang sagen',
+      titel: 'Dachzone, Hecke statt Zaun: was die übrigen Trierer Gestaltungsregeln zum Eingang sagen',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die Gestaltungssatzungen für Gartenfeld und die Saarstraße regeln vor allem die Dachzone. Zu Haustüren, Toren oder Zäunen enthalten die gelesenen Texte keine Vorgabe.',
+              text: 'Die Gestaltungssatzungen für Gartenfeld und das Gebiet an der Saarstraße zwischen Gilbert- und Hohenzollernstraße regeln vor allem die Dachzone. Nach dem Faltblatt der Stadt ist im Geltungsbereich einer Gestaltungssatzung aber jede Änderung der äußeren Gestaltung genehmigungsbedürftig.',
               belege: ['tr-gartenfeld', 'tr-saar-dach'],
             },
             {
@@ -202,7 +202,11 @@ export const TRIER: StadtHub = {
               belege: ['tr-irrbach'],
             },
             {
-              text: 'Privatgärten dürfen dort Zäune haben, wenn Hecken dazukommen. Das Handbuch versteht sich als Empfehlung und soll vor allem über die Kaufverträge wirken.',
+              text: 'Privatgärten dürfen dort Zäune haben, wenn Hecken dazukommen. Als Sichtschutz sollen Einfriedungen höchstens 0,80 m hoch sein, bei hoher Privatsphäre in der Regel bis 1,25 m.',
+              belege: ['tr-irrbach'],
+            },
+            {
+              text: 'Türen und Schiebetore in der Einfriedung sollen zur übrigen Einfriedung passen. Das Handbuch versteht sich als Empfehlung, verbindlich wird die Entwurfsplanung als Anhang zum Kaufvertrag.',
               belege: ['tr-irrbach'],
             },
           ],
@@ -225,7 +229,7 @@ export const TRIER: StadtHub = {
             {
               art: 'wohnungen',
               zahl: '67.812',
-              einheit: 'Wohnungen im Trierer Stadtgebiet, Stand Jahresende 2022',
+              einheit: 'Wohnungen in Trierer Wohngebäuden, Stand Jahresende 2022',
               text: 'Gezählt sind dafür 21.677 Wohngebäude. Fortgeschrieben ist der Bestand auf Grundlage des Zensus 2011.',
               belege: ['tr-bau'],
             },
@@ -258,7 +262,7 @@ export const TRIER: StadtHub = {
           eintraege: [
             {
               thema: 'Aufschaltung und Freigabe der Feuerwehrschließung',
-              stelle: 'Brandschutzdienststelle, für die Stadt die Berufsfeuerwehr Trier',
+              stelle: 'Brandschutzdienststelle, für die Stadt das Amt für Brand-, Zivilschutz und Rettungsdienst (Berufsfeuerwehr Trier)',
               hinweis: 'Ist bei der Aufschaltung dabei und gibt die Halbzylinder frei.',
               belege: ['tr-tab'],
             },

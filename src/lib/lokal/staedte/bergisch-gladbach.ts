@@ -16,7 +16,7 @@ export const BERGISCH_GLADBACH: StadtHub = {
   slug: 'bergisch-gladbach',
   gemeindeschluessel: '05378004',
   stand: '2026-12-13',
-  titel: 'Schlüssel einlegen nach Entgelttarif, Zylinder im Funkbedienfeld von der Feuerwehr, Genehmigung im Gronauer Wald: Bergisch Gladbach',
+  titel: 'Entgelt der Feuerwehr fürs Schlüsseleinlegen, Zylinder im Funkbedienfeld von der Feuerwehr, Genehmigung im Gronauer Wald: Bergisch Gladbach',
   kurzantwort:
     'In Bergisch Gladbach berechnet die Brandschutzdienststelle das Einrichten von Schließanlagen und das Einlegen von Schlüsseln mit 48 Euro netto je Person und angefangener halber Stunde. Für Ihre eigene Schließanlage fertigen wir in {werkstatt} Zylinder und Schlüssel, Nachbestellungen nur mit der Sicherungskarte der Anlage.',
   informationsgewinn: [
@@ -67,7 +67,7 @@ export const BERGISCH_GLADBACH: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Klären Sie mit der Brandschutzdienststelle, welche Schlüssel Ihrer Anlage sie einlegen soll, bevor Sie diese bei uns bestellen. Schlösser, die nur die Feuerwehr öffnet, liefern wir nicht.',
+          text: 'Unser Rat: Klären Sie mit der Brandschutzdienststelle, ob und welche Schlüssel Ihrer Anlage sie einlegt, bevor Sie diese bei uns bestellen. Schlösser, die nur die Feuerwehr öffnet, liefern wir nicht.',
         },
       ],
     },
@@ -134,7 +134,7 @@ export const BERGISCH_GLADBACH: StadtHub = {
         },
         {
           art: 'zahlen',
-          hinweis: 'Kostenersatzsatzung vom 02.07.2024 mit Gebührentarif vom 01.08.2024; Gebührensatzung zur Brandverhütungsschau, in Kraft seit 01.10.2023.',
+          hinweis: 'Kostenersatzsatzung vom 03.07.2024 (Ratsbeschluss 02.07.2024) mit Gebührentarif vom 01.08.2024; Gebührensatzung zur Brandverhütungsschau, in Kraft seit 01.10.2023.',
           eintraege: [
             {
               art: 'personal',
@@ -163,11 +163,11 @@ export const BERGISCH_GLADBACH: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Im Gebiet der Satzung muss die Stadt jeden Rückbau, jede Änderung und jeden Neubau einer baulichen Anlage genehmigen, auch eine neue Nutzung. Das gilt ausdrücklich auch für Vorhaben, die nach der Landesbauordnung genehmigungsfrei wären.',
+              text: 'Ob Rückbau, Umbau, neue Nutzung oder Neubau: Im Gronauer Wald braucht jede dieser Maßnahmen an einer baulichen Anlage die Genehmigung der Stadt. Das gilt ausdrücklich auch für Vorhaben, die nach der Landesbauordnung genehmigungsfrei wären.',
               belege: ['bg-gronau'],
             },
             {
-              text: 'Eine Änderung darf die Stadt nur ablehnen, wenn die Anlage Ortsbild, Stadtgestalt oder Landschaftsbild prägt oder geschichtlich oder künstlerisch bedeutsam ist.',
+              text: 'Eine Änderung darf die Stadt nur ablehnen, wenn die Anlage allein oder mit anderen das Ortsbild, die Stadtgestalt oder das Landschaftsbild prägt oder sonst städtebaulich bedeutsam ist, etwa geschichtlich oder künstlerisch.',
               belege: ['bg-gronau'],
             },
             {
@@ -200,7 +200,7 @@ export const BERGISCH_GLADBACH: StadtHub = {
               art: 'wohnungen',
               zahl: '57.392',
               einheit: 'Wohnungen in 26.436 Wohngebäuden',
-              text: 'Ende 2014 zählte die Statistik 53.413 Wohnungen in 25.538 Gebäuden.',
+              text: 'Ende 2014 zählte die Statistik 53.413 Wohnungen in 25.538 Gebäuden. Seit 2024 beruht die Zählung auf dem Zensus 2022, die Werte davor auf dem Zensus 2011.',
               belege: ['bg-wohnbau'],
             },
             {

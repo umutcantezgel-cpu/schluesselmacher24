@@ -293,6 +293,15 @@ export const MOERS: StadtHub = {
           ],
         },
         {
+          art: 'absaetze',
+          aussagen: [
+            {
+              text: 'Nach der heutigen Landesbauordnung brauchen neue Fenster und Türen zwar kein Bauverfahren mehr. An Form und Farbe nach der Satzung ändert das nichts.',
+              belege: ['nrw-bauo'],
+            },
+          ],
+        },
+        {
           art: 'einschaetzung',
           form: 'folge',
           text: 'Soll in Meerbeck eine neue Haustür oder ein neues Garagentor kommen, klären Sie Form, Farbe und Verfahren vorher mit der Bauaufsicht der Stadt. Den Schließzylinder nennt die Satzung nicht, er richtet sich nach Ihrer Schließanlage.',
@@ -390,6 +399,16 @@ export const MOERS: StadtHub = {
     },
   ],
   belege: [
+    {
+      id: 'nrw-bauo',
+      titel: 'Bauordnung für das Land Nordrhein-Westfalen (Landesbauordnung 2018, BauO NRW 2018), § 60 Abs. 2 und § 62 Abs. 1 Satz 1 Nr. 11 Buchst. c',
+      herausgeber: 'Land Nordrhein-Westfalen, recht.nrw.de',
+      url: 'https://recht.nrw.de/lrgv/gesetz/01092026-landesbauordnung-2018-bauo-nrw-2018/',
+      stand: 'Fassung gültig ab 01.09.2026',
+      abgerufen: '2026-12-13',
+      art: 'gesetz',
+      gebiet: 'Nordrhein-Westfalen',
+    },
     {
       id: 'mo-teil-a',
       titel: 'Anschlussbedingungen für Brandmeldeanlagen, Feuerwehrplan, Teil A, Ergänzung für das Stadtgebiet Moers',

@@ -18,7 +18,7 @@ export const SALZGITTER: StadtHub = {
   stand: '2026-12-13',
   titel: 'Zwei gleiche Schlüssel im Depot, nur passive Transponder, Feuerwehrschließung über die Feuerwehr: so regelt es Salzgitter',
   kurzantwort:
-    'In Salzgitter gehören ins Feuerwehrschlüsseldepot mindestens zwei Objektschlüssel mit gleicher Berechtigung, und Transponder müssen ohne Batterie arbeiten. Schließanlagen und Zylinder entstehen in {werkstatt} und gehen per Paket nach Salzgitter; Objektschlüssel einer Anlage fertigen wir nur gegen ihre Sicherungskarte.',
+    'In Salzgitter gehören ins Feuerwehrschlüsseldepot mindestens zwei Objektschlüssel mit gleicher Berechtigung, und Transponder im Depot müssen ohne Batterie arbeiten. Schließanlagen und Zylinder entstehen in {werkstatt} und gehen per Paket nach Salzgitter; Objektschlüssel einer Anlage fertigen wir nur gegen ihre Sicherungskarte.',
   informationsgewinn: [
     'Dass im Salzgitter Depot zwei getrennte Objektschlüssel in zwei überwachten Zylindern mit derselben Berechtigung liegen müssen.',
     'Dass ab mehr als drei Objektschlüsseln ein Feuerwehr-Schlüsselschrank nötig ist.',
@@ -35,7 +35,7 @@ export const SALZGITTER: StadtHub = {
     {
       id: 'depot-salzgitter',
       titel: 'Zwei gleiche Objektschlüssel, nur passive Transponder, kein Schacht in der Nähe: das Depot in Salzgitter',
-      lead: 'Die Technischen Anschlussbedingungen für Brandmeldeanlagen gibt der Fachdienst Feuerwehr der Stadt heraus, Stand Dezember 2022. Ein Depot der Klasse 3 gehört danach grundsätzlich zu jeder Anlage.',
+      lead: 'Die Technischen Anschlussbedingungen für Brandmeldeanlagen gibt der Fachdienst Feuerwehr der Stadt heraus, Stand Dezember 2022. Ein Depot der Klasse 3 gehört danach grundsätzlich zu jeder Brandmeldeanlage.',
       teile: [
         {
           art: 'regeln',
@@ -88,7 +88,7 @@ export const SALZGITTER: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Fürs Depot brauchen Sie also mindestens zwei Schlüssel mit derselben Schließberechtigung und für ein Tor oft einen eigenen. Elektronische Zylinder kommen nur mit passiven Transpondern infrage.',
+          text: 'Fürs Depot brauchen Sie also mindestens zwei Schlüssel mit derselben Schließberechtigung und für ein Tor oft einen eigenen. Für das Depot kommen nur passive Transponder infrage.',
         },
       ],
     },
@@ -144,21 +144,21 @@ export const SALZGITTER: StadtHub = {
               belege: ['sz-tab'],
             },
             {
-              text: 'Falschalarme zahlt der Betreiber nach derselben Satzung, auch wenn Dritte den Alarm verursacht haben.',
+              text: 'Kosten aus Falschalarmen stellt die Stadt dem Betreiber grundsätzlich in Rechnung, auch wenn Dritte den Alarm ausgelöst haben.',
               belege: ['sz-tab'],
             },
           ],
         },
         {
           art: 'tabelle',
-          titel: 'Posten der Gebührensatzung rund um die Brandmeldeanlage',
+          titel: 'Ausgewählte Posten der Gebührensatzung der Feuerwehr',
           spalten: ['Tarifstelle', 'Leistung', 'Euro'],
           zeilen: [
             { zellen: ['1.1', 'Je Einsatzkraft der Berufsfeuerwehr, Laufbahngruppe 1, je Stunde', '70'], belege: ['sz-gebuehr'] },
             { zellen: ['6.1', 'Fehlalarmierung eines Löschzugs durch eine Brandmeldeanlage, pauschal', '992'], belege: ['sz-gebuehr'] },
           ],
           fussnote:
-            'Nicht amtliche Lesefassung der Satzung vom 30.10.2024, in Kraft seit 01.01.2025. Eine eigene Tarifstelle für Depotprüfung oder Schlüsseltausch enthält sie nicht.',
+            'Nicht amtliche Lesefassung, Ratsbeschluss vom 30.10.2024, in Kraft seit 01.01.2025. Eine eigene Tarifstelle für Depotprüfung oder Schlüsseltausch enthält sie nicht.',
         },
         {
           art: 'einschaetzung',

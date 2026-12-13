@@ -16,7 +16,7 @@ export const JENA: StadtHub = {
   slug: 'jena',
   gemeindeschluessel: '16053000',
   stand: '2026-12-13',
-  titel: 'Schlüsselrohr ohne Generalschlüssel, Feuerwehrschließung nur mit Freigabe, Erlaubnis für Türen im Ensemble: Regeln in Jena',
+  titel: 'Schlüsselrohr ohne Generalschlüssel, Feuerwehrschließung nur über die Feuerwehr, Erlaubnis für Türen im Ensemble: Regeln in Jena',
   kurzantwort:
     'In Jena darf im Schlüsselrohr neben einem Feuerwehrzugang nur ein Schlüssel der Hausanlage liegen, kein Generalschlüssel. Aus {werkstatt} kommen Zylinder und ganze Anlagen per Paket nach Jena, Nachschlüssel einer Schließanlage nur gegen ihre Sicherungskarte.',
   informationsgewinn: [
@@ -44,7 +44,7 @@ export const JENA: StadtHub = {
               belege: ['je-fw'],
             },
             {
-              text: 'Öffnen können sie Feuerwehr, Polizei und Rettungsdienst, aber auch der Eigentümer und andere ermächtigte Nutzer. Ein Schlüssel sperrt nur im eigenen Objekt, nicht in fremden Anlagen.',
+              text: 'Öffnen können sie Feuerwehr, Polizei und Rettungsdienst, aber auch der Eigentümer und andere ermächtigte Nutzer. Ein erworbener Schlüssel dieser Schließung sperrt nur im eigenen Objekt, nicht in fremden Anlagen.',
               belege: ['je-fw'],
             },
             {
@@ -56,7 +56,7 @@ export const JENA: StadtHub = {
               belege: ['je-fw'],
             },
             {
-              text: 'Bei Missbrauch oder Verlust eines Schlüssels schließt die Feuerwehr jede Haftung aus. Ändert sie das System, zahlt der Betreiber den nötigen Austausch selbst.',
+              text: 'Bei Missbrauch oder Verlust eines Schlüssels schließt die Feuerwehr jede Haftung aus. Ändert sich das Schließsystem, trägt der Betreiber die Kosten für den nötigen Austausch.',
               belege: ['je-fw'],
             },
             {
@@ -68,7 +68,7 @@ export const JENA: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Der Zylinder der Feuerwehrschließung kommt in Jena nie von uns. An einem solchen Tor liefern wir den Zylinder Ihrer eigenen Anlage, mit dem Ihre Leute es im Alltag öffnen.',
+          text: 'Der Zylinder der Feuerwehrschließung kommt in Jena nie von uns. An einem solchen Tor liefern wir den Zylinder Ihrer eigenen Anlage, mit dem Bewohner und Beschäftigte es im Alltag öffnen.',
         },
       ],
     },
@@ -93,12 +93,12 @@ export const JENA: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Der Schließplan braucht dann einen Schlüssel, der genau diesen Zugang öffnet und keine Wohnung, keinen Keller und kein Büro. Legen Sie ihn als eigene Schließberechtigung an, bevor Sie Zylinder bestellen.',
+          text: 'Der Schließplan, also die Übersicht, welcher Schlüssel welche Tür öffnet, braucht dann einen Schlüssel, der genau diesen Zugang öffnet und keine Wohnung, keinen Keller und kein Büro. Legen Sie ihn als eigene Schließberechtigung an, bevor Sie Zylinder bestellen.',
         },
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Nennen Sie uns beim Bestellen den Zugang, für den der Schlüssel im Rohr gedacht ist. Dann bleibt ein verlorener Rohrschlüssel ein kleiner Schaden und betrifft nicht das ganze Haus.',
+          text: 'Unser Rat: Nennen Sie uns beim Bestellen den Zugang, für den der Schlüssel im Rohr gedacht ist. Dann bleibt der Verlust des Schlüssels aus dem Rohr ein kleiner Schaden und betrifft nicht das ganze Haus.',
         },
       ],
     },
@@ -151,13 +151,13 @@ export const JENA: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Wer seine Zufahrt heute mit einem Schraubverschluss sperrt, hält Fremde kaum ab. Ein Zylinder der Feuerwehrschließung schließt fester, kommt aber nur über den Antrag bei der Feuerwehr.',
+          text: 'Einen Schraubverschluss können Unbefugte nach dem Merkblatt relativ leicht öffnen. Die Feuerwehrschließung bietet mehr Schutz, kommt aber nur über den Antrag bei der Feuerwehr.',
         },
       ],
     },
     {
       id: 'ensemble-jena',
-      titel: 'Villenviertel, Damenviertel, Erfurter Straße: in Jenas Ensembles brauchen Türen, Zäune und Tore eine Erlaubnis',
+      titel: 'Villenviertel, Damenviertel, Erfurter Straße: in Jenas Ensembles brauchen neue Türen, Zäune und Tore eine Erlaubnis',
       lead: 'Untere Denkmalschutzbehörde ist der Fachdienst Bauordnung und Denkmalschutz der Stadt. Seine Antworten auf häufige Fragen tragen den Stand Juli 2020.',
       teile: [
         {
@@ -224,9 +224,9 @@ export const JENA: StadtHub = {
             },
             {
               art: 'sanierung',
-              zahl: '290',
+              zahl: 'rund 290',
               einheit: 'Wohnungen am Salvador-Allende-Platz in Lobeda, saniert von 2023 bis 2029',
-              text: 'Fertig wird das Objekt Hauseingang für Hauseingang und wird dann vermietet. Bis 2029 entstehen mit Förderung des Freistaats zusammen rund 760 sanierte Wohnungen.',
+              text: 'Fertig wird das Objekt Hauseingang für Hauseingang und wird dann vermietet. Insgesamt fördert der Freistaat bis 2029 rund 760 Wohnungen der Gesellschaft, darunter 143 schon 2021 und 2022 fertiggestellte.',
               belege: ['je-jw'],
             },
           ],
@@ -271,7 +271,7 @@ export const JENA: StadtHub = {
     {
       id: 'auftrag-jena',
       titel: 'Bestellen für Jena: Zylinder und Schlüssel der eigenen Anlage für Haus, Tor und Garage',
-      lead: 'Für jeden Zylinder einer Schließanlage brauchen wir die Sicherungskarte, auch für den Schlüssel, der ins Schlüsselrohr kommt. Die Feuerwehrschließung läuft allein über Antrag und Freigabe der Feuerwehr.',
+      lead: 'Für jeden weiteren Zylinder und Schlüssel einer bestehenden Schließanlage brauchen wir ihre Sicherungskarte, auch für den Schlüssel, der ins Schlüsselrohr kommt. Die Feuerwehrschließung läuft allein über Antrag und Freigabe der Feuerwehr.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

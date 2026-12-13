@@ -1703,7 +1703,7 @@
     "city": "Bottrop",
     "state": "Nordrhein-Westfalen",
     "gemeindeschluessel": "05512000",
-    "localIntro": "Zylinder für die neue Holztür, Nachschlüssel und ganze Schließanlagen für Bottrop fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die Satzung der Siedlung Kleiststraße, die Entgelte der Feuerwehr rund ums Schlüsseldepot und den Bestand der GBB. In Bottrop arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder für die neue Holztür und ganze Schließanlagen für Bottrop fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt die Satzung der Siedlung Kleiststraße, die Entgelte der Feuerwehr rund ums Schlüsseldepot und den Bestand der GBB. In Bottrop arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1738,7 +1738,7 @@
     "city": "Erlangen",
     "state": "Bayern",
     "gemeindeschluessel": "09562000",
-    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Erlangen fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die Inspektion des Schlüsseldepots mit der Feuerwehr, die Regeln der Universität für Fluchttüren, das Merkblatt für Feuerwehrflächen und den Bestand der GEWOBAU. In Erlangen arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder und ganze Schließanlagen für Erlangen fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt die Inspektion des Schlüsseldepots mit der Feuerwehr, die Regeln der Universität für Fluchttüren, das Merkblatt für Feuerwehrflächen und den Bestand der GEWOBAU. In Erlangen arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1773,7 +1773,7 @@
     "city": "Koblenz",
     "state": "Rheinland-Pfalz",
     "gemeindeschluessel": "07111000",
-    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Koblenz fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, wann die Denkmalbehörde schon eine Reparatur an der Haustür genehmigen muss, was zwei Bebauungspläne zu Müllnischen und Garagenhöfen sagen und was die Feuerwehr fürs Aufschalten berechnet. In Koblenz arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder und ganze Schließanlagen für Koblenz fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, wann die Denkmalbehörde schon eine Reparatur an der Haustür genehmigen muss, was zwei Bebauungspläne zu Müllnischen und Garagenhöfen sagen und was die Feuerwehr fürs Aufschalten berechnet. In Koblenz arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1808,7 +1808,7 @@
     "city": "Jena",
     "state": "Thüringen",
     "gemeindeschluessel": "16053000",
-    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Jena fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die Feuerwehrschließung an Toren und Sperrpfosten, was ins Schlüsselrohr neben einem Zugang darf und wann Türen und Tore im Ensemble eine Erlaubnis brauchen. In Jena arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder und ganze Schließanlagen für Jena fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, wie die Feuerwehr Jena ihre eigene Schließung an Toren und Sperrpfosten vergibt, was ins Schlüsselrohr neben einem Zugang darf und wann Türen und Tore im Ensemble eine Erlaubnis brauchen. In Jena arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1843,7 +1843,7 @@
     "city": "Trier",
     "state": "Rheinland-Pfalz",
     "gemeindeschluessel": "07211000",
-    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Trier fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, welche Schlüssel und Transponder nach den Anschlussbedingungen der Leitstelle ins Depot gehören, wer den Batteriewechsel zahlt und wann an Saarstraße und Südallee eine neue Außentür genehmigt werden muss. In Trier arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder und ganze Schließanlagen für Trier fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, welche Schlüssel und Transponder nach den Anschlussbedingungen der Leitstelle ins Depot gehören, wer den Batteriewechsel zahlt und wann an Saarstraße und Südallee eine neue Außentür genehmigt werden muss. In Trier arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1854,7 +1854,7 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Trier: Depot, Transponder, Außentür",
-      "description": "Was in Trier ins Feuerwehrdepot gehört, wer den Batteriewechsel der Transponder zahlt und wann an der Saarstraße eine neue Außentür genehmigt werden muss.",
+      "description": "Was in Trier ins Feuerwehrschlüsseldepot gehört, wer den Batteriewechsel der Transponder zahlt und wann an der Saarstraße eine Außentür genehmigt werden muss.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -1878,7 +1878,7 @@
     "city": "Salzgitter",
     "state": "Niedersachsen",
     "gemeindeschluessel": "03102000",
-    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Salzgitter fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, welche Objektschlüssel und Transponder nach den Anschlussbedingungen der Feuerwehr ins Depot gehören, was mit verlorenen Feuerwehrschlössern geschieht und wann am Denkmal eine Genehmigung nötig ist. In Salzgitter arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder und ganze Schließanlagen für Salzgitter fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, welche Objektschlüssel und Transponder nach den Anschlussbedingungen der Feuerwehr ins Depot gehören, was mit verlorenen Feuerwehrschlössern geschieht und wann am Denkmal eine Genehmigung nötig ist. In Salzgitter arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1913,7 +1913,7 @@
     "city": "Siegen",
     "state": "Nordrhein-Westfalen",
     "gemeindeschluessel": "05970040",
-    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Siegen fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, wo zwei Gestaltungssatzungen schon den Austausch der Haustür genehmigungspflichtig machen, wie Schranken und Tore im Feuerwehrplan stehen und was die städtische Gesellschaft an Parkhäusern und Garagen betreibt. In Siegen arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder und ganze Schließanlagen für Siegen fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, was zwei Gestaltungssatzungen für die Haustür verlangen, wie Schranken und Tore im Feuerwehrplan stehen und was die städtische Gesellschaft an Parkhäusern und Garagen betreibt. In Siegen arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1924,7 +1924,7 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Siegen: Haustür und Feuerwehrplan",
-      "description": "Warum in Eiserfeld und im Hinteren Wenscht schon eine neue Haustür genehmigt werden muss und wie Schranken und Tore im Siegener Feuerwehrplan stehen.",
+      "description": "Was die Gestaltungssatzungen für Eiserfeld und das Hintere Wenscht zur Haustür verlangen und wie Schranken und Tore im Siegener Feuerwehrplan stehen.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -1948,7 +1948,7 @@
     "city": "Bergisch Gladbach",
     "state": "Nordrhein-Westfalen",
     "gemeindeschluessel": "05378004",
-    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Bergisch Gladbach fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, was die Brandschutzdienststelle fürs Einrichten von Schließanlagen berechnet, wer den Zylinder im Funkbedienfeld einbaut und warum im Gronauer Wald auch kleine Änderungen genehmigt werden müssen. In Bergisch Gladbach arbeiten wir nicht vor Ort.",
+    "localIntro": "Zylinder und ganze Schließanlagen für Bergisch Gladbach fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, was die Brandschutzdienststelle fürs Einrichten von Schließanlagen berechnet, wer den Zylinder im Funkbedienfeld einbaut und warum im Gronauer Wald auch kleine Änderungen genehmigt werden müssen. In Bergisch Gladbach arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1958,7 +1958,7 @@
     ],
     "onSiteRadiusKm": 0,
     "seo": {
-      "title": "Bergisch Gladbach: Schlüsseltarif",
+      "title": "Bergisch Gladbach: Feuerwehrentgelt",
       "description": "Was die Brandschutzdienststelle Bergisch Gladbach fürs Schlüsseleinlegen berechnet, wer den Zylinder im Funkbedienfeld setzt und was im Gronauer Wald gilt.",
       "internalLinks": [
         {

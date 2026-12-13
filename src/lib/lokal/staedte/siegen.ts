@@ -3,8 +3,8 @@
  * 13.12.2026); Rechercheprotokoll mit Nachtrag in _werkstatt/lokal/protokolle/recherche-siegen.md. `{werkstatt}`
  * setzt die Seite aus den Einstellungen ein.
  *
- * Gliederung für Siegen: Anschlussbedingungen für Brandmeldeanlagen hat die Feuerwehr nicht veröffentlicht. Dafür
- * machen zwei Gestaltungssatzungen schon den Austausch einer Haustür genehmigungspflichtig. Die Seite beginnt
+ * Gliederung für Siegen: Veröffentlichte Anschlussbedingungen für Brandmeldeanlagen haben wir nicht gefunden. Dafür
+ * regeln zwei Gestaltungssatzungen Haustür und Einfriedung im Wortlaut. Die Seite beginnt
  * deshalb an der Haustür in Eiserfeld und im Hinteren Wenscht, geht dann zu Schranke und Tor im Feuerwehrplan, zu
  * den Satzungen über Kosten, zum Entwurf für die Innenstadt und zu Parkhäusern und Garagen der städtischen
  * Entwicklungsgesellschaft.
@@ -16,11 +16,10 @@ export const SIEGEN: StadtHub = {
   slug: 'siegen',
   gemeindeschluessel: '05970040',
   stand: '2026-12-13',
-  titel: 'Neue Haustür nur mit Genehmigung, Schranke und Tor im Feuerwehrplan: was in Siegen gilt',
+  titel: 'Haustür nach Gestaltungssatzung in Eiserfeld und im Hinteren Wenscht, Schranke und Tor im Feuerwehrplan: was in Siegen gilt',
   kurzantwort:
-    'In der Ortsmitte Eiserfeld und in der Siedlung Hinteres Wenscht braucht in Siegen schon der Austausch einer Haustür eine Genehmigung. Zylinder und Schlüssel Ihrer Anlage schicken wir aus {werkstatt} nach Siegen, Nachschlüssel nur gegen die Sicherungskarte.',
+    'In der Ortsmitte Eiserfeld und in der Siedlung Hinteres Wenscht regeln Gestaltungssatzungen, wie Haustür und Einfriedung aussehen dürfen. Zylinder und Schlüssel Ihrer Anlage schicken wir aus {werkstatt} nach Siegen, Nachschlüssel nur gegen die Sicherungskarte.',
   informationsgewinn: [
-    'Dass zwei Siegener Gestaltungssatzungen den Einbau oder Austausch von Türen genehmigungspflichtig machen.',
     'Was die Satzungen für Eiserfeld und das Hintere Wenscht zu Haustür, Garagentor und Einfriedung im Wortlaut sagen.',
     'Dass Schranken, Sperrpfosten und Tore im Siegener Feuerwehrplan mit ihrer Öffnung stehen und der Plan alle zwei Jahre geprüft wird.',
     'Welche Stundensätze die Feuerwehrsatzung seit 2025 nennt und was eine Viertelstunde Brandverhütungsschau kostet.',
@@ -32,15 +31,19 @@ export const SIEGEN: StadtHub = {
   abschnitte: [
     {
       id: 'haustuer-siegen',
-      titel: 'Austausch nur mit Genehmigung: Haustür, Garagentor und Zaun in Eiserfeld und im Hinteren Wenscht',
+      titel: 'Haustür, Garagentor und Zaun in Eiserfeld und im Hinteren Wenscht: was die Gestaltungssatzungen verlangen',
       lead: 'Für die Ortsmitte Eiserfeld und für die Siedlung Hinteres Wenscht in Geisweid hat die Stadt örtliche Bauvorschriften erlassen. Beide nennen Tür und Einfriedung im Wortlaut.',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Beide Satzungen weisen auf die Bauordnung hin: Wo eine Gestaltungssatzung gilt, ist der Einbau oder Austausch von Fenstern und Türen nicht mehr genehmigungsfrei.',
+              text: 'Beide Satzungen leiten aus der Bauordnung von 2000 ab, dass der Einbau oder Austausch von Fenstern und Türen in ihrem Gebiet nicht genehmigungsfrei ist.',
               belege: ['si-eiserfeld', 'si-wenscht'],
+            },
+            {
+              text: 'Die geltende Bauordnung NRW führt Fenster und Türen als verfahrensfrei. Die Anforderungen der Satzungen gelten trotzdem weiter.',
+              belege: ['nrw-bauo'],
             },
           ],
         },
@@ -60,7 +63,7 @@ export const SIEGEN: StadtHub = {
             {
               zellen: [
                 'Einfriedung zur Straße',
-                'höchstens 1,20 m, Mauern straßenseitig bis 0,50 m; keine Flecht-, Bretter- oder Jägerzäune',
+                'höchstens 1,20 m, Mauern straßenseitig bis 0,50 m; keine Flechtzäune, waagerechten Weide- und Bretterzäune oder Jägerzäune',
                 'Hecken aus standortgerechten Laubgehölzen bis 80 cm',
               ],
               belege: ['si-eiserfeld', 'si-wenscht'],
@@ -92,21 +95,21 @@ export const SIEGEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Planen Sie in einem der beiden Gebiete eine neue Haustür, klären Sie den Antrag vor der Bestellung mit der Stadt. Einen neuen Zylinder in der vorhandenen Tür nennen die Satzungen nicht.',
+          text: 'Planen Sie in einem der beiden Gebiete eine neue Haustür, klären Sie Gestaltung und Verfahren vor der Bestellung mit der Bauaufsicht der Stadt. Einen neuen Zylinder in der vorhandenen Tür nennen die Satzungen nicht.',
         },
       ],
     },
     {
       id: 'feuerwehrplan-siegen',
       titel: 'Schranke, Sperrpfosten, Tor: wie sie im Siegener Feuerwehrplan stehen',
-      lead: 'Anschlussbedingungen für Brandmeldeanlagen hat die Feuerwehr Siegen nicht öffentlich gemacht. Öffentlich sind ihre Hinweise zur Erstellung von Feuerwehrplänen mit Stand Oktober 2021.',
+      lead: 'Veröffentlichte Anschlussbedingungen der Feuerwehr Siegen für Brandmeldeanlagen haben wir nicht gefunden. Öffentlich sind ihre Hinweise zur Erstellung von Feuerwehrplänen mit Stand Oktober 2021.',
       teile: [
         {
           art: 'regeln',
           hinweis: 'Hinweise zur Erstellung von Feuerwehrplänen, Universitätsstadt Siegen, Feuerwehr, Stand Oktober 2021.',
           regeln: [
             {
-              fundstelle: 'Ziffer 2.3',
+              fundstelle: 'Abschnitt 7.3, Punkt 2.3',
               geltung: 'Sperrvorrichtungen',
               text: 'Schranken, Sperrpfosten oder Tore stehen im Plan mit einem Hinweis darauf, wie sie sich öffnen lassen. Als Beispiel nennen die Hinweise die Feuerwehrschließung.',
               belege: ['si-fwp'],
@@ -118,7 +121,7 @@ export const SIEGEN: StadtHub = {
               belege: ['si-fwp'],
             },
             {
-              fundstelle: 'Hinterlegung am Objekt',
+              fundstelle: 'Abschnitt 8',
               geltung: 'Ablage',
               text: 'Ist die Brandmeldeanlage aufgeschaltet, liegt der Plan in der Feuerwehr-Informationszentrale. Sonst liegt er im Eingangsbereich, nach Abstimmung mit der Brandschutzdienststelle.',
               belege: ['si-fwp'],
@@ -126,7 +129,7 @@ export const SIEGEN: StadtHub = {
             {
               fundstelle: 'Abschnitt 4',
               geltung: 'Begriffe',
-              text: 'Feuerwehr-Schlüsseldepot, Freischalt-Element und Feuerwehr-Schließung führen die Hinweise als feste Begriffe. Wie viele Schlüssel ins Depot gehören, regeln sie nicht.',
+              text: 'Für Depot und Freischalt-Element nennen die Hinweise keine Zahl von Schlüsseln. Fragen Sie dazu die Brandschutzdienststelle.',
               belege: ['si-fwp'],
             },
           ],
@@ -139,13 +142,13 @@ export const SIEGEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Fragen Sie vor dem Einbau eines Depots die Brandschutzdienststelle nach den geltenden Vorgaben für Objektschlüssel und Halbzylinder. Mit diesen Angaben fertigen wir die Schlüssel Ihrer Anlage, die ins Depot kommen.',
+          text: 'Unser Rat: Fragen Sie vor dem Einbau eines Depots die Brandschutzdienststelle nach den geltenden Vorgaben für Objektschlüssel und Halbzylinder. Mit diesen Angaben und der Sicherungskarte Ihrer Anlage fertigen wir die Schlüssel, die ins Depot kommen.',
         },
       ],
     },
     {
       id: 'kosten-siegen',
-      titel: 'Stundensätze seit 2025, Brandverhütungsschau nach Viertelstunden: was Siegen der Feuerwehr wegen berechnet',
+      titel: 'Stundensätze seit 2025, Brandverhütungsschau nach Viertelstunden: was die Feuerwehr Siegen berechnet',
       teile: [
         {
           art: 'absaetze',
@@ -280,6 +283,16 @@ export const SIEGEN: StadtHub = {
     },
   ],
   belege: [
+    {
+      id: 'nrw-bauo',
+      titel: 'Bauordnung für das Land Nordrhein-Westfalen (Landesbauordnung 2018, BauO NRW 2018), § 60 Abs. 2 und § 62 Abs. 1 Satz 1 Nr. 11 Buchst. c',
+      herausgeber: 'Land Nordrhein-Westfalen, recht.nrw.de',
+      url: 'https://recht.nrw.de/lrgv/gesetz/01092026-landesbauordnung-2018-bauo-nrw-2018/',
+      stand: 'Fassung gültig ab 01.09.2026',
+      abgerufen: '2026-12-13',
+      art: 'gesetz',
+      gebiet: 'Nordrhein-Westfalen',
+    },
     {
       id: 'si-eiserfeld',
       titel: 'Satzung über die Örtlichen Bauvorschriften für die Ortsmitte Eiserfeld (Gestaltungssatzung „Ortsmitte Eiserfeld“) mit 1. und 2. Änderung',

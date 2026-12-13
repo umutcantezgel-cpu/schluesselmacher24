@@ -45,6 +45,12 @@ export const BOTTROP: StadtHub = {
               belege: ['bot-kleist'],
             },
             {
+              fundstelle: '§ 2 Abs. 1',
+              geltung: 'Erhaltung',
+              text: 'Als Erhaltungssatzung nach § 172 des Baugesetzbuchs macht sie zudem Rückbau, Änderung, Nutzungsänderung und Errichtung baulicher Anlagen genehmigungspflichtig.',
+              belege: ['bot-kleist'],
+            },
+            {
               fundstelle: '§ 8 Abs. 4',
               geltung: 'Hauseingangstür',
               text: 'Eine neue Hauseingangstür ist aus Holz nach einer der Zeichnungen in Anlage 3 auszuführen. Je Gebäude ist nur eine Tür- und Farbvariante erlaubt, in RAL 6009 Tannengrün, RAL 8012 Rotbraun oder RAL 9010 Reinweiß.',
