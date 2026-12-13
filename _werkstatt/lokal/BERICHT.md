@@ -561,7 +561,9 @@ zusammen.
 | Welle 8 | MUSS | RO5: Verweis auf die Zutrittslösungen schloss nur den Anschluss aus, nicht Einrichtung und Montage vor Ort | eingearbeitet |
 | Welle 8 | SOLL | RO1 bis RO4, RO6; OB1 (Kosten einseitig), OB2 (vorläufiger Denkmalschutz fehlte), OB3, OB4, OB5 | alle eingearbeitet |
 | Welle 8 | KANN | RO7 bis RO11, OB6 bis OB12 | eingearbeitet; Oberhausen behält den SEO-Titel „zwei Depotschlüssel“, weil jede genauere Fassung über 580 px liegt; die Zentralschloss-Folge ist gestrichen |
-| Wellen 7 und 8 (Potsdam, Krefeld) | | läuft | |
+| Wellen 7 und 8 (Potsdam, Krefeld) | MUSS | PD1: Genehmigungspflicht in Erhaltungs- und Sanierungsgebieten stand im Hinweisblatt nur für Solaranlagen; KR1: der Stadtkern Uerdingen ist selbst Denkmalbereich (§ 4 Abs. 1 der Gestaltungssatzung) | PD1 gestrichen; KR1 als belegter Absatz und in der Zuständigkeit |
+| Wellen 7 und 8 (Potsdam, Krefeld) | SOLL | PD2 bis PD5, PD8 (Pufferzone, Fluktuation, Denkmal-Folge zu eng, Vorgärten und Zaunverbote, Fachbegriffe); KR2 bis KR5, KR9 (Linn räumlich, Herkunft der Satzung von 1986, Abweichung nach § 69 BauO NRW, Ersatzzylinder in Zentralschlossanlagen, Fachbegriffe); PK1 gleiche Gliederung beider Hubs | alle eingearbeitet: BbgDSchG eigener Beleg nach eigenem Abruf, Potsdam beginnt mit dem Denkmalrecht und hat ein neues H1, Krefeld hat Linn als eigenen Abschnitt, der Feuerwehrhinweis steht in Potsdam am Ende; die Ersatzzylinder-Frage geht als ML-016 an den Inhaber |
+| Wellen 7 und 8 (Potsdam, Krefeld) | KANN | PD6, PD7, KR6 bis KR8, KR10, KR11; PK2 gleiche Sätze über Hubs | eingearbeitet, auch Kurzantwort, Auftrags-Lead und localIntro beider Städte neu formuliert; PK3 (Leads ohne Belegnummer) und PK4 (Gebiet nicht sichtbar, „in“ im Rückverweis) sind systemisch und bleiben für die Freigabeprüfung offen; „Alle Einsatzgebiete“ in cities.json bleibt (L-004, auf den Hubs nicht angezeigt) |
 
 G4 (Methode): Die zweite Leitanfrage der Informationsgewinn-Probe war bisher eine Reihe von Fachwörtern. Das ist eine
 bekannte Schwäche der Proben bis Welle 8 und steht in jedem Protokoll. Ab Welle 9 lautet die zweite Anfrage wie eine
@@ -584,13 +586,13 @@ Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
   nicht weiter ausgewertet (der Zielhost antwortet mit 404, also keine Regel); eine Adresse auf recht.nrw.de selbst
   gebildet und nicht verwendet.
 
-Eigene Abrufe dieser Sitzung: eine HEAD-Abfrage auf wohnstaette-krefeld.de zur endgültigen Adresse des Jahresberichts.
+Eigene Abrufe dieser Sitzung: eine HEAD-Abfrage auf wohnstaette-krefeld.de zur endgültigen Adresse des Jahresberichts. Nach der Gegenprüfung ein Abruf des BbgDSchG auf bravors.brandenburg.de (robots.txt erlaubt, Crawl-delay 20 eingehalten), weil das Gesetz in den lokalen Kopien fehlte.
 
 ### Gemeinsam genutzte Dateien
 
 | Datei | Änderung | Grund |
 |---|---|---|
-| `content/cities.json` | Einträge `braunschweig`, `kiel`, `freiburg-im-breisgau`, `krefeld`, `rostock`, `oberhausen-nordrhein-westfalen`, `potsdam`; SEO-Titel Braunschweig und Rostock nach Gegenprüfung | Ortsseiten zu den Hubs (L-001) |
+| `content/cities.json` | Einträge `braunschweig`, `kiel`, `freiburg-im-breisgau`, `krefeld`, `rostock`, `oberhausen-nordrhein-westfalen`, `potsdam`; SEO-Titel Braunschweig, Rostock und Potsdam, Einleitung und Beschreibung Potsdam und Krefeld nach Gegenprüfung | Ortsseiten zu den Hubs (L-001) |
 | `src/components/lokal/hub-seite.tsx` | Listenschlüssel der Regeln aus Fundstelle und Geltung | doppelter Schlüssel (G3) |
 | `src/lib/lokal/pruefung.ts` und Test | Regel: keine zwei Regeln mit gleicher Fundstelle und Geltung in einem Teil | verhindert G3 dauerhaft |
 | Versandtitel in Braunschweig, Kiel, Freiburg, Augsburg, Karlsruhe, Münster, Mannheim, Rostock, Oberhausen (eigene Hub-Module) | eigene Überschrift statt „Versand nach <Stadt>“ | G1, L-043 |
@@ -602,7 +604,7 @@ Eigene Abrufe dieser Sitzung: eine HEAD-Abfrage auf wohnstaette-krefeld.de zur e
 | `npx tsc --noEmit` | EXIT 0 |
 | `npx eslint .` | EXIT 0 |
 | `npx vitest run` | EXIT 0, 472 Dateien, 7922 Tests bestanden, 2 übersprungen |
-| Hub-Tests | 15 Dateien, 919 Tests bestanden (nach der Gegenprüfung Welle 8) |
+| Hub-Tests | 15 Dateien, 919 Tests bestanden (nach der Gegenprüfung der Wellen 7 und 8) |
 | `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
 | Browser 320, 390, 1440 px | je Hub Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus, axe 0; einmal Rostock bei 390 px `target-size` an der festen Kopfzeile (`left-0.5`), in der Wiederholung 0 (ML-015) |
 | Forced Colors | je Hub Konsole 0 |
