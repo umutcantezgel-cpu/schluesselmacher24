@@ -44,6 +44,8 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 12 (Pforzheim, Heilbronn): beide geschrieben, Gegenprüfung mit Neuss eingearbeitet. Fürth (L-050), Offenbach am Main (L-051) und Würzburg (L-052) zurückgestellt.
 - Welle 13 (Göttingen, Wolfsburg): beide geschrieben, Gegenprüfung eingearbeitet. Ulm (L-053), Bremerhaven (L-054) und Reutlingen (L-055) zurückgestellt.
 - Welle 14 (Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz): alle fünf geschrieben, Gegenprüfung eingearbeitet.
+- Welle 15 (Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen): alle fünf geschrieben, Gegenprüfung eingearbeitet.
+- Welle 16 (Ingolstadt, Moers, Kaiserslautern): alle drei geschrieben, Gegenprüfung läuft. Gelsenkirchen (L-058) und Halle (Saale) (L-059) zurückgestellt.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
@@ -59,7 +61,11 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 13: Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven
 - Welle 14: Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz
 - Welle 15: Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen
-- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen, Darmstadt, Ingolstadt, Fürth, Offenbach am Main, Würzburg, Ulm, Bremerhaven und Reutlingen, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042, L-045 bis L-055)
+- Welle 16: Ingolstadt, Moers, Kaiserslautern (Gelsenkirchen und Halle (Saale) zurückgestellt, L-058, L-059)
+- Offen, sobald die Quellen lesbar sind: Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg,
+  Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen, Darmstadt, Fürth,
+  Offenbach am Main, Würzburg, Ulm, Bremerhaven und Reutlingen (L-032, L-036 bis L-040, L-042, L-045 bis L-048,
+  L-050 bis L-055, L-058, L-059)
 
 ## Nicht in diesem Auftrag
 

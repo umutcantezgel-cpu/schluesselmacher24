@@ -819,3 +819,91 @@ Eigene Abrufe dieser Sitzung, jeweils nach erneuter Prüfung der robots.txt:
 | onpage (`--nur`) | alle sieben Seiten Wert 100, rot 0, gelb 0 |
 | Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
 | Gleiche Sätze (Verhältnis ab 0,75) | ohne Treffer für die fünf neuen Hubs, bis auf die gleichlautende Linkbeschriftung „Panik- und Fluchttürtechnik“ |
+
+## Welle 15 · Jena, Trier, Salzgitter, Siegen, Bergisch Gladbach (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Fünf Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und
+eigenem Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Damit gab es nach Welle 15 55 Hubs.
+
+| Stadt | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|
+| Jena | Merkblatt „Flächen für die Feuerwehr“, Antworten zum Denkmalschutz, Prüfbericht mit Lagebericht 2025 der jenawohnen | wo die Feuerwehrschließung an Tor, Schranke und Sperrpfosten sitzt, Schlüsselrohr nur mit Schlüssel der Hausanlage, Erlaubnis für Türen, Zäune und Tore in den Ensembles, Bestand mit Garagen | keine |
+| Trier | TAB Brandmeldeanlagen der Integrierten Leitstelle, Informationsblatt Beratungsgebühren, Faltblätter Erhaltungssatzung und Gestaltungssatzung Saarstraße, Gestaltungssatzung Gartenfeld, Gestaltungshandbuch Irrbachquartier, Bautätigkeit 2022 | Generalschlüssel, Transponder und Batterien im Depot, Halbzylinder der Feuerwehrschließung, Außentür an Saarstraße und Südallee, Dachzone und Hecke statt Zaun | keine |
+| Salzgitter | TAB Brandmeldeanlagen, Gebührensatzung der Feuerwehr in nicht amtlicher Lesefassung, Seite zum Denkmalschutz, Beteiligungsbericht 2024 | zwei gleiche Objektschlüssel und passive Transponder, Schlösser nur über die Feuerwehr, Abnahme und Schlüsseltausch, Genehmigung vor dem Umbau, Wohnungswechsel der Wohnungsbaugesellschaft | keine |
+| Siegen | BauO NRW, Gestaltungssatzungen Ortsmitte Eiserfeld und Hinteres Wenscht, Hinweise zu Feuerwehrplänen, Feuerwehrsatzung, Gebührensatzung Brandverhütungsschau, Bekanntmachung der Innenstadtsatzungen, Beteiligungsbericht 2021 | Haustür, Garagentor und Zaun nach Gestaltungssatzung, Schranke und Tor im Feuerwehrplan, Stundensätze, Bestand der Entwicklungsgesellschaft | keine |
+| Bergisch Gladbach | Entgeltordnung der Brandschutzdienststelle, Bedingungen für Gebäudefunkanlagen, Kostenersatzsatzung, Gebührensatzung Brandverhütungsschau, Erhaltungssatzung Gronauer Wald, Fachbeitrag Denkmalschutz, Wohnbaustatistik 2025 | Entgelt fürs Schlüsseleinlegen, Zylinder im Funkbedienfeld erst nach der Abnahme, Genehmigung im Gronauer Wald, Einfamilienhäuser und gleichschließende Zylinder | keine |
+
+Bewusst weggelassen: Türöffnungspauschalen der Feuerwehren (wir bieten keine Türöffnung an, später als L-060
+festgehalten) und Firmennamen von Konzessionären und Lieferanten (R12).
+
+### Indexierbar
+
+Keiner (ML-001, ML-010). Die Seiten tragen `noindex`, bis der Inhaber je Stadt freigibt; das ist so gewollt.
+
+### Gegenprüfung (unabhängig, Unteragent mit Modell opus)
+
+Ein Unteragent mit Modell opus hat die fünf Hubs gegen R2, R3, R4, R8, R9, R11, R12, R13 und UWG § 5 geprüft und
+dafür die Quellen selbst gelesen. Er fand 1 Befund der Stufe MUSS, 14 der Stufe SOLL und 32 der Stufe KANN.
+
+| Befund | Stufe | Inhalt | Umsetzung |
+|---|---|---|---|
+| SI1 | MUSS | H1, Kurzantwort und Beschreibung Siegen behaupteten eine Genehmigungspflicht für die Haustür, hergeleitet aus der Bauordnung von 2000 | neu gefasst: die Satzungen regeln das Aussehen; nach der geltenden BauO NRW sind Fenster und Türen verfahrensfrei, die Anforderungen der Satzungen gelten trotzdem (§ 62 Abs. 1 Satz 1 Nr. 11 c, § 60 Abs. 2); Rat zur Rückfrage bei der Bauaufsicht |
+| SI2 | SOLL | absolute Negativaussage zu veröffentlichten Vorgaben | „haben wir nicht gefunden“ |
+| JE1, JE2 | SOLL | mehrdeutiger Bezug beim Rohrschlüssel, Bestell-Lead gegen die Wegzeile | eindeutig gefasst, Lead an die Wege angeglichen |
+| TR1, TR2 | SOLL | Kurzantwort Trier ohne Sicherungskarte, Karte und Batterien verkürzt | neu gefasst |
+| TR3, TR4 | SOLL | Rechtsfolge ohne Quelle, „keine Vorgabe“ zu Türen gegen das eigene Handbuch | Rechtsfolge gestrichen, Abschnitt nach Faltblatt und Handbuch neu, Titel „Dachzone, Hecke statt Zaun …“ |
+| BG1 | SOLL | Titel „Schlüsseltarif“ | „Entgelt der Feuerwehr fürs Schlüsseleinlegen“, SEO-Titel angepasst |
+| BG2 | SOLL | Satz zum Gronauer Wald als Pflicht zur Erteilung lesbar | jede Maßnahme braucht die Genehmigung der Stadt |
+| JE3, TR5, SZ1, SI3, BG3 | SOLL | Ortstext in `content/cities.json` ohne Sicherungskarte | Satz zur Sicherungskarte ergänzt, ebenso für Bottrop, Erlangen und Koblenz aus Welle 14 |
+| JE4 bis JE10 | KANN | Titel, Zuspitzung, Präzision, Zahlen, Fachbegriffe | umgesetzt; 760 und 143 am Testat nachgelesen, „rund 290“ als gerundete Zahl |
+| TR6 bis TR13 | KANN | Verweise, Gebiet, Fundstellen, Kennzeichnung, Fachbegriffe, Rolle des Kaufvertrags, Einheit | umgesetzt, Fundstellen „Teil B, Abschnitt 2.3“ |
+| SZ2 bis SZ6 | KANN | zu allgemein, Bezug, Einschränkung, Tabellentitel, Datum | umgesetzt |
+| SI4 bis SI8 | KANN | Fundstellen, Wortlaut zu Zäunen, Informationsgewinn, Sicherungskarte im Kasten, Stil | umgesetzt |
+| BG4 bis BG7 | KANN | Versagungsgründe, Entgeltordnung, Zeitreihenbruch, Datum | umgesetzt |
+| SZ7, SZ8, BG8 | KANN | Host `preview` der Salzgitter-Lesefassung, Depotklassen und Gebäudefunk erklären | nicht umgesetzt: die Datei ist unter www nicht belegt, und die Erklärungen sind im Wortlaut der Quellen nicht geprüft |
+| Hinweis | außerhalb | Bottrop leitet die Genehmigung ebenfalls aus einer Satzung ab | nachgeprüft: dort trägt § 172 BauGB über die Erhaltungssatzung; Regel § 2 Abs. 1 ergänzt |
+
+Nach der Einarbeitung: `tsc` EXIT 0, Hub-Tests 15 Dateien mit 1114 Tests bestanden, Gründe- und Satzlängenprüfung ohne
+Befund, Prüfung auf gleiche Sätze ohne Treffer bis auf die gleichlautende Linkbeschriftung „Elektronische
+Zutrittslösungen“, Textgleichheit höchstens 0,023.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Jena: die robots.txt von service.jena.de in einem eigenen Befehl ohne führende Pause; die robots.txt von
+  landesrecht.thueringen.de ohne Pause, danach kein Seitenabruf, der Host blieb gesperrt.
+- Salzgitter: die robots.txt von www2.salzgitter.de dreimal ohne Pause angefragt, dazu ein Verbindungstest per openssl
+  ohne Proxy; dabei floss nur der TLS-Handshake.
+- Siegen: alle zwölf Websuchen genutzt; die robots.txt von zv.uni-siegen.de war nicht lesbar, dort nichts geladen.
+- Bergisch Gladbach: alle zwölf Websuchen genutzt; bei den ersten Abrufen von rbk-direkt und www.bergischgladbach.de
+  lag die Pause nur vor dem ersten Abruf des Hosts.
+- Trier: keine Abweichung.
+
+Eigene Abrufe dieser Sitzung, jeweils nach Prüfung der robots.txt (Nachträge in den Protokollen):
+- Jena: eine Websuche, dann der Prüfbericht zum Jahresabschluss 2025 der kommunalen Wohnungsgesellschaft aus dem
+  Lobbyregister des Bundestags, Pause 2 Sekunden.
+- Siegen: Beteiligungsbericht 2021 auf www.siegen.de mit Crawl-delay 3; eine Archivkopie mit Browserprüfung per Skript
+  galt als gesperrt und wurde nicht umgangen.
+- Bergisch Gladbach: zwei Websuchen, die robots.txt eines Archivs ohne Dokumentabruf und zwei Kopfabfragen mit
+  2 Sekunden Pause.
+- Gegenprüfung: nur die robots.txt von recht.nrw.de; den Gesetzestext las der Unteragent aus einer vorhandenen Kopie.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `jena`, `trier`, `salzgitter`, `siegen`, `bergisch-gladbach`; Ortstexte von `bottrop`, `erlangen` und `koblenz` mit Sicherungskarte; Beschreibungen von `siegen` und `trier` nach der Gegenprüfung | Ortsseiten zu den Hubs (L-001), R13 |
+
+### Prüfungen (Endstand Welle 15, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 477 Dateien, 8125 Tests bestanden |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
+| Browser 320, 390, 1440 px | die fünf Hubs nach Neustart des Servers: je Konsole 0, fremde Abrufe 0, Überlauf 0 px, axe 0 |
+| onpage (`--nur`) | rot 0, gelb 0 |
