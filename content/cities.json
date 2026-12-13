@@ -1714,7 +1714,42 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Bottrop: Kleiststraße und Depot",
-      "description": "Welche Haustür die Satzung der Siedlung Kleiststraße erlaubt, wie die Feuerwehr Bottrop Depot und Türöffnung berechnet und was die GBB für 2024 meldet.",
+      "description": "Welche Haustür die Satzung der Siedlung Kleiststraße erlaubt, wie die Feuerwehr Beratung und Abnahme des Depots berechnet und was die GBB für 2024 meldet.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "erlangen",
+    "slug": "erlangen",
+    "city": "Erlangen",
+    "state": "Bayern",
+    "gemeindeschluessel": "09562000",
+    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Erlangen fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die Inspektion des Schlüsseldepots mit der Feuerwehr, die Regeln der Universität für Fluchttüren, das Merkblatt für Feuerwehrflächen und den Bestand der GEWOBAU. In Erlangen arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Erlangen: Depot und Fluchttüren",
+      "description": "Was die jährliche Inspektion eines Schlüsseldepots in Erlangen kostet, wie die Universität Fluchttüren sichert und wo Umbauten eine Genehmigung brauchen.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",

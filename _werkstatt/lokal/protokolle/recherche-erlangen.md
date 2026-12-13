@@ -1,6 +1,6 @@
 # Recherche Erlangen
 
-Abruf: 13.12.2026 · Nur Lesen · Quelltexte: /tmp/claude-0/s/220943281273/scratchpad/quellen/erlangen · Stadt Erlangen, kreisfreie Stadt in Bayern (Gemeindeschlüssel 09564000 nach dem Nürnberg-Protokoll)
+Abruf: 13.12.2026 · Nur Lesen · Quelltexte: /tmp/claude-0/s/220943281273/scratchpad/quellen/erlangen · Stadt Erlangen, kreisfreie Stadt in Bayern (Gemeindeschlüssel 09562000 nach content/orte/gemeinden.json; im Nachtrag korrigiert)
 
 Die Quelltexte liegen im Quellordner als .pdf und .txt (aus PDF mit `pdftotext -layout`) oder als .html (Webseiten, Text ausgelesen). Die robots.txt-Antworten liegen als robots-<host>.txt daneben. Angaben aus Websuchen, die nicht abgerufen wurden, sind als „nur Suchtreffer“ gekennzeichnet. Bayern-Landesrecht (BayBO, BayDSchG, VStättV, BayVkV, BStättV) ist aus `recherche-muenchen.md` übernommen. Eine neue Prüfung der Fassung war im Suchkontingent nicht mehr möglich, daher gilt: nicht auf Aktualität geprüft.
 
@@ -94,7 +94,7 @@ Die zentrale Feuerwehrquelle der Stadt, die TAB BMA (gültig ab 01.01.2020), ist
 
 ## 5. Gebäudebestand mit Stand
 
-**GEWOBAU Erlangen Wohnungsbaugesellschaft der Stadt Erlangen mbH (kommunal, 100 Prozent Stadt).** Beteiligungsbericht 2023/2024, Abschnitt 4.2.1, S. 79. Stichtag 31.12.2024.
+**GEWOBAU Erlangen Wohnungsbaugesellschaft der Stadt Erlangen mbH (Stadt Erlangen 96 Prozent, Sparkasse 4 Prozent; im Nachtrag korrigiert).** Beteiligungsbericht 2023/2024, Abschnitt 4.2.1, S. 79. Stichtag 31.12.2024.
 - Eigene Wohnungen: 8.849 (Vorjahr 8.845), davon 2.793 preisgebunden.
 - Garagen- und Tiefgaragenstellplätze: 1.741. Stellplätze: 2.764. Gewerbeeinheiten: 59. Verwaltete Einheiten für Dritte: 91.
 - Fluktuationsrate 2024: rd. 4,9 Prozent (Vorjahr 6,5 Prozent). Belegt.
@@ -165,3 +165,41 @@ Websuchen: 11 von 12 (Suche 1 bis 4: Feuerwehr-TAB und Brandmeldeanlagen Erlange
 - Bestandszahlen städtischer Garagen, Gewerbe oder Mieterwechsel außerhalb der GEWOBAU (Stichtag 31.12.2024 belegt, andere Eigentümer nicht).
 - Ältere oder neuere Ausgaben des Beteiligungsberichts oder der GEWOBAU-Geschäftsberichte.
 - Schlüsseldienstpreise und Schließtechnik-Anbieter für Erlangen (nicht Teil der Aufgabe, nur Suchtreffer ohne Preisangaben).
+
+## Nachtrag des Orchestrators der Sitzung „Lokal“ (13.12.2026)
+
+Prüfung am Wortlaut der gespeicherten Quelltexte vor dem Schreiben des Hubs. Ergebnisse und Korrekturen:
+
+- **Gemeindeschlüssel.** Erlangen hat den Schlüssel 09562000 (content/orte/gemeinden.json). Die Angabe 09564000 im
+  Kopf war falsch und ist korrigiert.
+- **Gesellschafter der GEWOBAU.** Laut Beteiligungsbericht S. 77: Stadt Erlangen 96 Prozent, Stadt- und
+  Kreissparkasse 4 Prozent. „100 Prozent Stadt“ in Abschnitt 5 war falsch und ist korrigiert.
+- **Servicepauschale, Lesart.** Der Wortlaut lautet „unter Teilnahme der für die Innentür verantwortlichen Person
+  (gem. VdS 2105 und DIN14675) der Stadt Erlangen (Feuerwehr Erlangen, SG 4)“. Die verantwortliche Person ist damit
+  eine Person der Stadt, genannt ist das Sachgebiet 4 der Feuerwehr, nicht eine Person des Betreibers. Die Inspektion
+  selbst ist Betreiberpflicht. Der Hub folgt dieser Lesart.
+- **Netto.** § 1 Abs. 5 der Satzung: Die Beträge der Anlage sind Nettogebühren, die Umsatzsteuer kommt hinzu.
+  Streckenkosten nach Nummer 1 der Anlage je angefangenem Kilometer von der Wache zum Einsatzort und zurück.
+- **Türöffnung.** Die Pauschale „Türöffnung (ohne Zylinder)“ bleibt im Hub weg, weil der Hub keine Türöffnung
+  anbietet und die Sperrwortprüfung sie ausschließt.
+- **Merkblatt FwEr-M02.** Zusätzlich genutzt: Ziffer 3.15 (Zu- und Durchgänge mindestens 1,25 m, an Türen und
+  anderen geringfügigen Einengungen 1 m lichte Breite), Ziffer 4.1 (beschilderte oder gesiegelte Zufahrten bleiben
+  während Baumaßnahmen erhalten, Ausgleich mit dem Vorbeugenden Brandschutz), Ziffer 4.2 (Zugangswege in Baustellen
+  mindestens 2 m breit und hoch) und Abschnitt 7 (Sachgebiete 4 und 7).
+- **Datenschutzhinweise BMA und Zufahrt.** Zusätzlich genutzt: Die Stadt gibt die amtliche Kennzeichnung einer
+  Feuerwehrzufahrt an Straßenverkehrsbehörde und Polizeiinspektion zur Kenntnisnahme und Freihaltung weiter; sie
+  erhebt wiederkehrende Gebühren für aufgeschaltete Anlagen.
+- **Brandschutzordnung der Universität.** Zusätzlich genutzt: Keile zum Offenhalten von Türen im Fluchtweg sind
+  sofort zu entfernen, mit Hinweis auf § 145 Abs. 2 StGB; Brand- und Rauchschutztüren fallen bei Ansprechen des
+  Rauchmelders oder bei Stromausfall zu; die Nachrüstung von Feststellanlagen ist bei der Abteilung G zu beantragen.
+- **GEWOBAU, weitere Angaben S. 79 bis 80.** 91 Wohn- und Gewerbeeinheiten für Dritte verwaltet, Parkhaus Jaminstraße
+  Ende 2023 fertig, energetische Sanierung in Büchenbach mit 520 Wohneinheiten, Bauvorbereitung für zwei
+  Bauabschnitte mit 400 Wohnungen in 2024.
+
+Eigener Abruf: robots.txt von erlangen.de erneut geprüft (Datei `nachtrag/robots-recheck.txt`, unverändert,
+`Crawl-Delay: 60`), danach 60 Sekunden gewartet und die deutsche Fassung der Seite zu den Erhaltungssatzungen
+abgerufen: https://erlangen.de/aktuelles/erhaltungssatzung (Stand 18.05.2022, Datei `nachtrag/erhaltungssatzung-de.txt`).
+Belegt daraus: zwei Satzungen nach § 172 Abs. 1 Satz 1 Nr. 2 BauGB für „Jaminstraße“ und „östliche Hertleinstraße“;
+geplante Modernisierungen, Veränderungen und bauliche Maßnahmen müssen zusätzlich genehmigt werden; Antrag ohne
+Baugenehmigungspflicht direkt bei der zuständigen Stelle, sonst mit dem Bauantrag; Vollzug beim Sozialamt, Abteilung
+Wohnungswesen. Ob ein Türtausch oder eine Zutrittslösung als Modernisierung gilt, sagt die Seite nicht.
