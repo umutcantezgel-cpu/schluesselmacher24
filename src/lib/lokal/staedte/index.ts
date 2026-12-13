@@ -45,6 +45,7 @@ import { HEIDELBERG } from './heidelberg';
 import { HEILBRONN } from './heilbronn';
 import { PFORZHEIM } from './pforzheim';
 import { NEUSS } from './neuss';
+import { GOETTINGEN } from './goettingen';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -94,6 +95,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   HEILBRONN,
   PFORZHEIM,
   NEUSS,
+  GOETTINGEN,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

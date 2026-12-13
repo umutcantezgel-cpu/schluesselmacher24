@@ -1556,5 +1556,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "goettingen",
+    "slug": "goettingen",
+    "city": "Göttingen",
+    "state": "Niedersachsen",
+    "gemeindeschluessel": "03159016",
+    "localIntro": "Schließanlagen und überwachte Halbzylinder fürs Feuerwehr-Schlüsseldepot für Göttingen entstehen in unserer Werkstatt und kommen per Paket. Die Seite erklärt die drei Göttinger Feuerwehrschließungen, die Regeln für Depot, Transponder und Abnahme und die Vereinbarung mit der Stadt. In Göttingen arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Göttingen: Depot und Schließungen",
+      "description": "Welche drei Feuerwehrschließungen Göttingen unterscheidet, was ins Depot darf, was für Transponder gilt und was am Tag der Abnahme bereitliegen muss.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
