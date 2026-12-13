@@ -73,3 +73,5 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 Startseite, Kopf, Menü, Fußzeile, Kasse, Formulare, Rechtstexte, Preise, Design-Tokens, Werkzeuge in
 `_werkstatt/ausbau/`, Steuerdateien des Orchestrators. Fehlt dort etwas, steht es in `FRAGEN.md` als „Bitte im
 Orchestrator“.
+- Livegang 13.12.2026: `main` per Fast-Forward auf `6dcbbcb2`, alle 58 Hubs in der Produktion erreichbar und weiter
+  `noindex` (Bericht, Abschnitt „Livegang am 13.12.2026“).

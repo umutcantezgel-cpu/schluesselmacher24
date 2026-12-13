@@ -1014,3 +1014,24 @@ und Reutlingen. Die Gründe stehen je Stadt in `ENTSCHEIDUNGEN.md`, die Standard
 Offen für den Inhaber: ML-001 und ML-010 (Indexierung), ML-003 (Bilder), ML-004, ML-011 und ML-014 (neuere Fassungen von
 Anschlussbedingungen), ML-016 (Ersatzzylinder mit neuer Schließung), ML-017 (gesperrte Städte). Offen für den
 Orchestrator: ML-005 bis ML-009, ML-012 und ML-015. Termin: ML-013 (hessische Hubs nach dem 1. Januar 2027).
+
+## Livegang am 13.12.2026
+
+Auf Anweisung des Inhabers („Fusioniere alles mit Main und stelle sicher, dass alles live ist“) steht `main` per
+Fast-Forward auf `6dcbbcb2`. Darin sind alle Wellen bis 16, der Stand von `main` bis `bf68559b` und die drei
+Buchführungs-Commits des Orchestrators bis `fc61174e`. Vorgehen nach `_werkstatt/ausbau/werkzeuge/livegang/LIESMICH.md`.
+
+| Schritt | Ergebnis |
+|---|---|
+| Diff `bf68559b..6dcbbcb2` | 240 Dateien; außerhalb der Lokal-Bereiche nur `.gitignore` (Ordner `_werkstatt/lokal/daten/`) und die Buchführung des Orchestrators; keine Schlüssel, Modellkennungen, Mailadressen oder Telefonnummern |
+| tsc, ESLint, Unit, Build | je EXIT 0; Unit 477 Dateien, 8147 Tests bestanden, 2 übersprungen |
+| DB-Tests | 246 von 248 bestanden. Die zwei Fehlschläge in `src/payload/shop-grundlage.db.test.ts` bestehen schon auf `main` seit A-155 (neun Unterkategorien statt drei); alle Eingaben des Tests sind mit `main` identisch. Hinweis an den Orchestrator |
+| Grundlinie vor dem Push | 244 Seiten, alle 200 und `noindex`, 128 Register-Kennungen, 1075 Beträge auf 125 Seiten, Deployment `E7BZ2BLF…` |
+| Deployment | `F7ag938Z…` (ausliefernd) und `KF2A3f4N…` (zweites Projekt), beide erfolgreich; Startseite trägt die neue Kennung ab dem ersten Abruf |
+| Vergleich mit der Grundlinie | 244 Seiten, Sitemap 237 Pfade wie vorher, Messwerte ohne Abweichung; sichtbarer Text und Skriptdateien auf allen 245 Seiten gleich, geändert ist nur das Stylesheet |
+| robots.txt, Nebendomains | robots.txt gleich; alle fünf Nebendomains leiten mit 308 auf www |
+| Hubs in der Produktion | 58 von 58 mit Status 200, H1, Quellenteil und `noindex`; Ingolstadt zeigt den Stand nach der Gegenprüfung |
+
+Die Hubs sind damit erreichbar, aber nicht indexierbar. Die ganze Seite trägt weiter `noindex`; die Freigabe je Stadt
+bleibt bei ML-001 und ML-010. Laufzeitfehler bei Vercel konnte diese Sitzung nicht lesen, weil das Projekt nicht im
+verbundenen Team liegt.
