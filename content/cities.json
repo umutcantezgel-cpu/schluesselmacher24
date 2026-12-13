@@ -1766,5 +1766,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "koblenz",
+    "slug": "koblenz",
+    "city": "Koblenz",
+    "state": "Rheinland-Pfalz",
+    "gemeindeschluessel": "07111000",
+    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Koblenz fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, wann die Denkmalbehörde schon eine Reparatur an der Haustür genehmigen muss, was zwei Bebauungspläne zu Müllnischen und Garagenhöfen sagen und was die Feuerwehr fürs Aufschalten berechnet. In Koblenz arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Koblenz: Denkmaltür und Müllnische",
+      "description": "Wann die Denkmalbehörde in Koblenz schon eine Reparatur an der Haustür genehmigt, was in Ehrenbreitstein für Müllnischen gilt und was das Aufschalten kostet.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

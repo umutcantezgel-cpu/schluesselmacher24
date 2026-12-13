@@ -161,3 +161,47 @@ robots-Entscheidungen je Host (Gruppen `*`, ClaudeBot, Claude-User, anthropic-ai
 - Städtische Wohnungsgesellschaft mit Bestand, Garagen, Gewerbe oder Mieterwechsel.
 - Ergebnis des Stadtratsantrags zur Altstadt-Gestaltungssatzung (2017, nur Hinweis).
 - Gültigkeit der Satzung über Bebauungsplan 39 (1987) heute.
+
+## Nachtrag des Orchestrators der Sitzung „Lokal“ (13.12.2026)
+
+Prüfung am Wortlaut der gespeicherten Quelltexte vor dem Schreiben des Hubs, dazu eigene Abrufe für den Bestand.
+
+- **Tarifanlage.** Die Anlage zur Gebührensatzung ist auf den 06.09.2001 datiert und nennt jeden Betrag in DM und
+  Euro (Abschnitt VI Nr. 2: Neuaufschaltung 205,00 Euro, Erweiterung 123,00, Abschalten 82,00, Beratung je Stunde
+  41,00; Abschnitt IV Nr. 4: Fehlalarm 570,00, „Vertragliche Vereinbarungen bleiben unberührt“). Der Posten „Öffnen
+  einer Tür“ bleibt im Hub weg, weil der Hub keine Türöffnung anbietet. Der Posten „Verschluss von Schaufenstern,
+  Türen u.ä. wegen Eigentumssicherung“ bleibt ebenfalls weg, weil er einen Einsatz vor Ort beschreibt.
+- **Bebauungsplan 164c, Nr. 4.3.** Zusätzlich genutzt: „verschließbare, verkehrsflächenzugewandte Wandnischen“ sind
+  als Einstellplatz für Abfall- und Wertstoffbehälter zulässig, sofern sie Verkehrssicherheit und Verkehrsfluss
+  nicht behindern; Behälter im Freien sind einzuhausen. Nr. 4.1 zu Garagen und Gemeinschaftstiefgarage.
+- **Gestaltungssatzung Bebauungsplan 39.** Zusätzlich genutzt: § 3 Nr. 4 und 5 (Gruppengaragen einheitlich,
+  Garagenhöfe nicht durch Zäune, Mauern oder ähnliche Einrichtungen abtrennen), § 4 Nr. 1 und 2 (Vorgärten bis
+  1,00 m, Hausgruppen einheitlich), § 5 (Vorrang der Planfestsetzungen). Geltung heute weiter nicht ausdrücklich
+  belegt; der Hub sagt, dass die Stadt die Satzung im Geoportal mit dem Plan bereitstellt und wir keine Aufhebung
+  gefunden haben.
+- **Merkblatt zum Denkmalrecht.** Zusätzlich genutzt: Denkmaleigenschaft ipso jure, Denkmalliste nur nachrichtlich
+  (§ 10 DSchG RLP laut Merkblatt); Antragsunterlagen; Zugehörigkeit zu den Welterbestätten Oberes Mittelrheintal und
+  Obergermanisch-rätischer Limes.
+- **Wohnbautätigkeit 2025.** Zusätzlich genutzt: Mehr als die Hälfte der fertiggestellten Neubauwohnungen wurde aus
+  Moselweiß, Lützel und Metternich gemeldet.
+
+**Eigene Abrufe.** robots.txt von www.koblenz.de erneut geprüft (HTTP 404, keine Regel, Datei
+`nachtrag/robots-recheck.txt`). Danach mit Pausen von mindestens 2 Sekunden:
+- https://koblenz.de/wirtschaft/eigen-beteiligungsgesellschaften (Weiterleitung auf
+  /rathaus/verwaltung/finanzen/eigen-beteiligungsgesellschaften/, Datei `nachtrag/beteiligungen.html`): Liste der
+  Beteiligungsberichte 2019 bis 2024.
+- https://www.koblenz.de/downloads/aemter-und-eigenbetriebe/presse-und-oeffentlichkeitsarbeit/beteiligungsberichte/beteiligungsbericht-2024.pdf?cid=3fi6
+  (Datei `nachtrag/bb2024.pdf`, `.txt`), Abschnitt Koblenzer Wohnungsbaugesellschaft mbH, gedruckte Seiten 15 bis 25.
+
+Websuchen dafür: 2, beide auf koblenz.de beschränkt (Beteiligungsbericht und Wohnungsbaugesellschaft).
+
+**Befunde aus dem Beteiligungsbericht 2024 (Geschäftsjahr 2023), belegt.**
+- Alleingesellschafterin ist die Stadt Koblenz GmbH.
+- Liegenschaftsbestand 3.195 Wohnungen, mehrere Gewerbe, eine Vielzahl von Tiefgaragenstellplätzen, Garagen und
+  Stellplätzen; dazu zwei Schulen, eine Sporthalle, ein Bürgerzentrum und drei Schulmensen, die die Gesellschaft der
+  Stadt zur Verfügung stellt (S. 16).
+- 225 Kündigungen, Quote 7,03 Prozent zum 31.12.2023 (S. 23).
+- Modernisierungen 2023: 1.790 T€, darunter Ersteinbau von Sprechanlagen 11 T€ (Vorjahr 266 T€); in 31 Wohnungen
+  umfassende Sanierung beim Mieterwechsel; Rückbau einer Tiefgarage in der Weißen Siedlung, Neuendorf (S. 24).
+- 266 Neuvermietungen (Vorjahr 216), Fluktuationsquote rund 7,10 Prozent, 46 Umzüge im Bestand (S. 25).
+- Die Zahl der Tiefgaragenstellplätze und Garagen nennt der Bericht nicht. Nicht belegt.
