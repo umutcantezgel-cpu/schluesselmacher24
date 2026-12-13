@@ -1025,7 +1025,7 @@ Buchführungs-Commits des Orchestrators bis `fc61174e`. Vorgehen nach `_werkstat
 |---|---|
 | Diff `bf68559b..6dcbbcb2` | 240 Dateien; außerhalb der Lokal-Bereiche nur `.gitignore` (Ordner `_werkstatt/lokal/daten/`) und die Buchführung des Orchestrators; keine Schlüssel, Modellkennungen, Mailadressen oder Telefonnummern |
 | tsc, ESLint, Unit, Build | je EXIT 0; Unit 477 Dateien, 8147 Tests bestanden, 2 übersprungen |
-| DB-Tests | 246 von 248 bestanden. Die zwei Fehlschläge in `src/payload/shop-grundlage.db.test.ts` bestehen schon auf `main` seit A-155 (neun Unterkategorien statt drei); alle Eingaben des Tests sind mit `main` identisch. Hinweis an den Orchestrator |
+| DB-Tests | 246 von 248 bestanden. Die zwei Fehlschläge in `src/payload/shop-grundlage.db.test.ts` bestehen schon auf `main` seit A-155 (neun Unterkategorien statt drei); alle Eingaben des Tests sind mit `main` identisch. Hinweis an den Orchestrator in ML-018 |
 | Grundlinie vor dem Push | 244 Seiten, alle 200 und `noindex`, 128 Register-Kennungen, 1075 Beträge auf 125 Seiten, Deployment `E7BZ2BLF…` |
 | Deployment | `F7ag938Z…` (ausliefernd) und `KF2A3f4N…` (zweites Projekt), beide erfolgreich; Startseite trägt die neue Kennung ab dem ersten Abruf |
 | Vergleich mit der Grundlinie | 244 Seiten, Sitemap 237 Pfade wie vorher, Messwerte ohne Abweichung; sichtbarer Text und Skriptdateien auf allen 245 Seiten gleich, geändert ist nur das Stylesheet |

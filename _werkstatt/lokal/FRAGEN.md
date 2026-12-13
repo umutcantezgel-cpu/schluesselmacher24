@@ -164,3 +164,12 @@ erneut, je Host ein Abruf mit Pause, und nimmt jede Stadt auf, deren Quellen dan
 Unterlagen einer dieser Feuerwehren oder Städte als Datei vor (Anschlussbedingungen, Merkblatt zum Depot, Satzung zu
 Türen und Toren), legen Sie sie bitte in `_werkstatt/lokal/daten/` ab und nennen die amtliche Adresse; dann entsteht
 der Hub aus diesen Dateien, mit der Adresse als Beleg.
+
+## ML-018 · Bitte im Orchestrator: DB-Test der Shop-Kategorien seit A-155
+
+Vor dem Livegang am 13.12.2026 liefen die DB-Tests (`sicher.sh --pg -- npx vitest run -c vitest.db.config.ts`) mit
+246 von 248 bestanden. Beide Fehlschläge stehen in `src/payload/shop-grundlage.db.test.ts`: Der Test erwartet unter
+„Schließtechnik und Zubehör“ drei Unterkategorien, der Seed legt seit A-155 (`40397105`, „neun Unterkategorien“) neun
+an. Alle Eingaben des Tests sind mit `main` vor dem Livegang identisch, der Fehlschlag besteht also schon dort. Shop und
+Seed gehören nicht zum Auftrag „Lokal“, deshalb ist nichts geändert. Standardannahme: Der Orchestrator zieht die
+Erwartung des Tests auf den Rubrikenbaum aus A-155 nach.
