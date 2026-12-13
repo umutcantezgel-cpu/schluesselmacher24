@@ -2008,3 +2008,17 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Blick (lokaler Build, 390 und 1440 px): 404, `/warenkorb` leer, `/suche` ohne Treffer und die Schublade ohne Überlauf. Die Bestätigung ist als gerenderte Ansicht in einer echten Seite angesehen, ohne etwas abzuschicken (G5). Ein erster Zuschnitt war bei 96 px zu klein (Ring als Punkt) und ist berichtigt.
 
 - Volle Prüfung vor dem Commit: tsc 0, ESLint 0, Unit 470 Dateien mit 7658 Tests grün (2 übersprungen), Build 0, Browser bei 390 und 1440 px ohne Mangel (404 meldet seinen eigenen Status 404).
+
+### Livegang 47 (2026-12-13 05:50)
+
+- main per Fast-Forward von ad733560 auf de6ad8db (A-158 Momente). Vorher volle Prüfung wie oben.
+- Deployment ausgeliefert ab 05:47:25. `livegang/lauf.sh` gegen die Grundlinie von Livegang 46: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www; Sitemap 237 Adressen.
+- Produktion, höchstens ein Abruf je Sekunde: 17 PDFs (8 Anleitungen, 9 Prüflisten) mit 200 als PDF, getaggt, Sprache de-DE, mit Titel; 56 Lexikonziele je 200.
+- Momente im Browser bei 390 und 1440 px: 404 mit GE097 (Bild geladen, 280 und 420 px), leerer Warenkorb mit GE099 (160 px, nach dem Laden auf dem Gerät gezeichnet, darum nicht im Server-HTML), /suche ohne Treffer mit GE100; kein seitliches Scrollen.
+
+## A-159 · Abnahme der Mission „Portal und Sortiment“ mit Belegen (2026-12-13 06:05, Orchestrator)
+
+- Anlass: Ende der Mission nach Kern XY; ABNAHME.md hatte noch keinen Haken.
+- Entscheidung: Abgehakt wird nur mit eigenem, frischem Beleg. Ein Haiku-Prüfer hatte Z-05, Z-06 und Z-08 als offen gemeldet; nachgeprüft sind Z-06 (Reihung mit Quelle und Datum, 9 Branchenseiten, R4/R12 ohne Befund) und Z-08 (20 Inhaltsseiten mit passendem Bild, 0 kaputte Bilder, keine Herstellerzeichen) erfüllt. Z-05 bleibt offen, weil eine Herstellerliste ohne Codelinien erfunden wäre (R4, MA-34).
+- Z-08: Die Bestellschritte der Konfiguratoren tragen nach DESIGN.md den Arbeitskopf ohne Bild; sie zählen als Bestellschritte, nicht als Inhaltsseiten. Das steht offen im Beleg.
+- Z-09: LCP mobil der Startseite 3,27 s (Lighthouse-Simulation, Median aus zwei gültigen Läufen, der dritte brach mit NO_NAVSTART ab). Ursache: Das Kopfbild ist der größte Inhalt und erscheint schon im ersten Zeichnen (beobachtet 0,23 bis 0,26 s). Die Simulation rechnet aber jedes Skript ein, das bis dahin geladen ist: lokal sind das alle 27 Skripte mit 380 KB. Das ergibt 2,0 s Darstellungsverzug. Der Hebel ist weniger JavaScript auf der Startseite, ein eigener Umbau; das Budget wird nicht gelockert (G8).

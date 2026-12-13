@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 46 ist live (A-157 Ladebewegung, A-138 Funktionsliste); A-158 Momente geht in Livegang 47; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 47 ist live (A-158 Momente); Abnahme 7 von 12 belegt (A-159); M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -34,6 +34,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-159: Abnahme der Mission mit frischen Belegen: Z-01, Z-02, Z-06, Z-07, Z-08, Z-10 und Z-11 erfüllt;
+  offen sind Z-03 (Quellentabelle läuft), Z-04 (M2, MA-89/MA-90), Z-05 (Codelinien, MA-34), Z-09 (LCP 3,27 s) und Z-12 (Lokal).
+  Entscheidung: Bestellschritte der Konfiguratoren zählen bei Z-08 nicht als Inhaltsseiten (Arbeitskopf ohne Bild).
+- 2026-12-13 · Livegang 47: main auf de6ad8db, lauf.sh gegen Livegang 46 ohne Abweichung; 17 PDFs getaggt mit de-DE,
+  56 Lexikonziele 200; Momente GE097, GE099 und GE100 in Produktion bei 390 und 1440 px.
 - 2026-12-13 · A-158 (Z5): Momente der Runde 7 eingebunden: 404 GE097, Bestätigung GE098, leerer Warenkorb GE099,
   Suche ohne Treffer GE100. Entscheidung: Graustufen auf schwarzer Bühne wie die Signaturmotive statt Helligkeit als
   Deckkraft (ergab ein Negativ). Damit ist Z5 erledigt.
