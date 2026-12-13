@@ -53,6 +53,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-165 Wunsch „lokales Modell per WebGPU nach Einwilligung, Chat mit KI rechts daneben“: Eine Bibliothek
+  „Stapi“ gibt es nicht; der Bestand `/ki-berater` (WebLLM, Qwen 2.5) erfüllt den Wunsch. In Produktion belegt: kein
+  fremder Abruf vor der Einwilligung, danach Modell geladen und geprüft in 17 s. Eine fertige Antwort braucht echte Grafik.
+  Behoben: Scrollen im Berater folgt dem Bewegungsschalter (Wächtertest). Datenschutz-Nachträge in MA-80.
 - 2026-12-13 · A-164 Auftrag „10/10“: Bewegungsbühnen laden erst ab 1024 px und bei „Bewegung an“ (LCP simuliert
   2,96 s, echt 1,83 s, CLS 0; Z-09 bleibt bei MA-91). Kaufweg: Sperrgrund und Vertrauensanker im Warenkorb,
   Schließplan-Bedingung auf `/` und `/shop`, „Auf Anfrage“ an Startkacheln, Messanleitung direkt aus dem Konfigurator.

@@ -2310,3 +2310,35 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Livegang 53 (18:21 Fast-Forward von main auf 6cc413c6, `lauf.sh` 18:24–18:30 gegen den Stand von Livegang 52):
   227 von 245 Seiten bytegleich, sichtbarer Text nur auf den drei Seiten aus H4b anders, Skriptdateien gleich,
   robots.txt gleich, Beispiele 404, Nebendomains 308.
+
+## A-165 · Lokales Modell per WebGPU nach Einwilligung, Chat mit KI-Kasten rechts daneben (2026-12-13 19:15, Orchestrator)
+- Anlass: Der Nutzer schrieb: „Nutze Stapi, um ein lokales Modell laufen zu lassen per Web-GPU bei Einwilligung bei einem
+  Chatbot, der rechts direkt daneben ist.“
+- „Stapi“: Eine Bibliothek dieses Namens gibt es weder im Repo noch bei npm (`stapi`, `stapi.js`, `@stapi/core`,
+  `stapijs`, `web-stapi`: 404) noch in drei Websuchen. Gefunden wurden nur WebLLM, Transformers.js, wllama, ONNX Runtime Web
+  und LiteRT.js. Entscheidung: keine neue Laufzeitbibliothek (G7). Der Wunsch ist mit dem Bestand erfüllt: `/ki-berater`
+  (A-125, A-141) lädt nach ausdrücklicher Einwilligung WebLLM 0.2.86 mit Qwen 2.5 (1,5 Mrd. oder 0,5 Mrd. Parameter) in
+  einen eigenen Worker. Das Modell rechnet per WebGPU auf dem Gerät. Der Kasten „KI auf Ihrem Gerät“ steht ab 1024 px
+  rechts neben Frage und Antworten (Spalten 9–12), am Telefon direkt unter dem Eingabefeld.
+- Belege in Produktion (13.12., Chromium mit WebGPU über SwiftShader):
+  - Bis zum Klick auf „Einverstanden, Modell laden“ ruft die Seite keinen fremden Host ab, bei 1440 und 390 px. Die
+    Sofortantwort aus dem eigenen Wissen kommt ohne Modell. Kein seitlicher Überlauf, keine Konsolenfehler.
+  - Nach der Einwilligung („Leicht“): Modell geladen, Prüfsummen bestanden, „Die KI ist bereit“ nach 17 bis 18 Sekunden,
+    12 fremde Abrufe, gedrosselt auf höchstens einen je Sekunde.
+  - Die erste Antwort: Nach der Frage „Was ist eine Sicherungskarte?“ steht „Die Antwort entsteht …“; auf dem
+    Software-Adapter ohne Grafik blieb sie in zwei Läufen (20 und 10 Minuten) in der Vorbefüllung (0 Zeichen), wie schon
+    in Livegang 30. Auf echter Grafik dauert das Sekunden. Eine fertige Antwort ist in dieser Umgebung nicht belegbar;
+    das bleibt ein Blick am Gerät mit Grafikkarte (Chrome oder Edge).
+  - Die Modelldateien sind beim Anbieter erreichbar (Stichprobe: Gewicht, Bibliothek, Konfiguration: 206). Die CSP der Seite
+    erlaubt genau huggingface.co, *.huggingface.co, *.hf.co und raw.githubusercontent.com.
+- Gegenprüfung (Workflow, zwei Haiku): Alle Kernanforderungen sind erfüllt (lokal, WebGPU, erst nach Einwilligung,
+  Chat, Kasten rechts, Rückfall ohne WebGPU, Löschen, Prüfsummen). Bestätigte Lücken:
+  - behoben: Nach einer Frage scrollte der Berater fest „smooth“ und überging den Bewegungsschalter und die
+    Systemeinstellung. Jetzt gilt `scrollVerhalten()` aus `src/lib/bewegung.ts`. Ein Wächtertest in `bewegung.test.ts`
+    findet jedes fest eingebaute sanfte Scrollen in `src` (gegen den alten Stand geprüft: schlägt an).
+  - Inhaber (MA-80, ergänzt): Die Datenschutzerklärung nennt Hugging Face und GitHub nicht, und der Browser-Eintrag
+    nennt nur den localStorage, nicht den Modellspeicher. Der Satz „Beide Anbieter sitzen in den USA“ ist ungenau:
+    GitHub, Inc. sitzt in San Francisco; Hugging Face, Inc. hat laut eigener Datenschutzerklärung die Hauptniederlassung
+    in der EU in Paris. Rechtstexte und Einwilligungstexte ändert nur der Inhaber (G9, R10).
+  - Nicht geändert: Die Größenangabe rechnet aus den f16-Dateien; die f32-Dateien sind gleich groß (Lock-Datei,
+    A-141 alle 92 Dateien beim Anbieter nachgerechnet).

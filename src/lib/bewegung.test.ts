@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import {
   BEWEGUNG_SCHLUESSEL,
@@ -126,5 +128,18 @@ describe('STARTSKRIPT', () => {
     expect(STARTSKRIPT.length).toBeLessThan(700);
     const pruefsumme = createHash('sha256').update(STARTSKRIPT).digest('base64');
     expect(pruefsumme).toBe('qCEkOCiIvf9hq/BzIpAc0gRp+OahB7RC/laL4EU10ZA=');
+  });
+});
+
+describe('Scrollen im Quelltext', () => {
+  // A-165: Der Berater scrollte fest „smooth“ und überging so den Schalter und die Systemeinstellung.
+  it('kein fest eingebautes sanftes Scrollen; alles über scrollVerhalten()', () => {
+    const wurzel = join(__dirname, '..');
+    const dateien = readdirSync(wurzel, { recursive: true, encoding: 'utf8' }).filter(
+      (d) => /\.(ts|tsx)$/.test(d) && !/\.test\.(ts|tsx)$/.test(d) && !d.endsWith(join('lib', 'bewegung.ts')),
+    );
+    expect(dateien.length).toBeGreaterThan(100);
+    const treffer = dateien.filter((d) => /behavior:\s*['"]smooth['"]/.test(readFileSync(join(wurzel, d), 'utf8')));
+    expect(treffer).toEqual([]);
   });
 });

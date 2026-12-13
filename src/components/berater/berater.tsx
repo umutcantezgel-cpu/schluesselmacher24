@@ -13,6 +13,7 @@ import { MODELLE, modellFuerGeraet, webLlmEintrag, type ModellGroesse } from '@/
 import { FRAGE_MAX, frageSaeubern, nachrichtenBauen } from '@/lib/berater/prompt';
 import { pruefen } from '@/lib/berater/pruefung';
 import { indexBauen, suchen, type Suchindex } from '@/lib/berater/suche';
+import { scrollVerhalten } from '@/lib/bewegung';
 
 /* ==========================================================================
    Berater (A-125): Fragen und Antworten nur auf dem Gerät.
@@ -223,7 +224,8 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
     setVerlauf((v) => [...v, { id, frage: text, karten: treffer, ohneKi }]);
     setFrage('');
     if (phase === 'bereit' && !ohneKi) void kiAntworten(id, text, treffer, frueher);
-    requestAnimationFrame(() => ende.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    // Sanft nur bei „Bewegung an“; bei ruhiger Darstellung springt die Seite (A-165, bewegung.ts).
+    requestAnimationFrame(() => ende.current?.scrollIntoView({ behavior: scrollVerhalten(), block: 'nearest' }));
   }
 
   function absenden(e?: FormEvent, vorgabe?: string) {
