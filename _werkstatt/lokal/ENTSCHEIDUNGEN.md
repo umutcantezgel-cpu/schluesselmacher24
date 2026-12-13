@@ -293,3 +293,15 @@ gilt das als Sperre. Die Anschlussbedingungen der Feuerwehr Aachen (Stand 12.202
 und die Zahlen der gewoge sind nur aus Suchausschnitten bekannt, ihr Wortlaut ist nicht gelesen. Für einen eigenen Hub
 reicht das nicht (R3, R4). Aachen bekommt vorerst weder Ortsseite noch Hub und steht in Welle 16. Welle 6 bleibt bei
 vier Städten, die Reihenfolge der übrigen Wellen ändert sich nicht.
+
+## L-039 · Chemnitz und Magdeburg zurückgestellt, Welle 7 vorgezogen
+
+Chemnitz: www.chemnitz.de beantwortet die robots.txt mit 403 (eigene Kontrolle am 13.12.2026), nach L-033 gesperrt. Eine
+eigene Regel der Feuerwehr Chemnitz war nicht zu lesen; die gelesene TAB des Landkreises Mittelsachsen gilt nicht für
+das Stadtgebiet und darf auf einer Chemnitzer Seite nicht als Chemnitzer Regel erscheinen. Magdeburg: www.magdeburg.de
+sperrt für alle Nutzer den Pfad /media/custom/, unter dem TAB, Informationsblatt Feuerwehrschließung und die Unterlagen
+zum Denkmalschutz liegen. Das Landesrecht von Sachsen-Anhalt war nicht erreichbar. Lesbar waren in beiden Städten nur
+Hochschul- und Unternehmenszahlen. Für einen eigenen Hub reicht das nicht (R3, R4). Beide stehen in Welle 16.
+Damit die Arbeit nicht stockt, beginnt die Recherche der Welle 7 schon jetzt, parallel zu den Hubs Braunschweig und
+Kiel. Kiel bekommt eine zweite Runde, weil www.kiel.de erlaubt ist und nur die Dokumentadressen aus der Suche veraltet
+waren.

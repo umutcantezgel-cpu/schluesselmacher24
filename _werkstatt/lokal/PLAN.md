@@ -39,7 +39,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
 
 - Welle 5: Mannheim, Karlsruhe, Münster, Augsburg (Mönchengladbach und Gelsenkirchen zurückgestellt, L-036, L-037)
-- Welle 6: Braunschweig, Kiel, Chemnitz, Magdeburg (Aachen zurückgestellt, L-038)
+- Welle 6: Braunschweig, Kiel (Aachen, Chemnitz und Magdeburg zurückgestellt, L-038, L-039)
 - Welle 7: Freiburg im Breisgau, Krefeld, Halle (Saale), Erfurt, Lübeck
 - Welle 8: Oberhausen, Rostock, Kassel, Hagen, Potsdam
 - Welle 9: Saarbrücken, Hamm, Ludwigshafen am Rhein, Oldenburg (Oldb), Mülheim an der Ruhr
@@ -49,7 +49,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 13: Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven
 - Welle 14: Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz
 - Welle 15: Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen
-- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen und Aachen, sobald die Quellen lesbar sind (L-032, L-036, L-037, L-038)
+- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz und Magdeburg, sobald die Quellen lesbar sind (L-032, L-036 bis L-039)
 
 ## Nicht in diesem Auftrag
 
