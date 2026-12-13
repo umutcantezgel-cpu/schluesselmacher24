@@ -202,6 +202,7 @@ export default async function ShopSeite() {
                 className="min-w-0"
                 index={index + 1}
                 hinweis={plan.text}
+                zusatz={plan.hinweis ? <p className="text-small font-semibold text-foreground">{plan.hinweis}</p> : undefined}
               />
             </li>,
           ]

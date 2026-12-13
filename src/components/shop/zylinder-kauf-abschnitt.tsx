@@ -87,7 +87,7 @@ export interface Kaufkarte {
   ab: number | null;
   /** Führt der Weg heute mit Preis in den Warenkorb (oder in den Plan, der es tut)? Falsch nur ohne freigegebene Preise. */
   bestellbar: boolean;
-  /** Satz in der Kaufzone statt eines Betrags, solange der Weg nicht bestellbar ist. */
+  /** Satz in der Kaufzone statt eines Betrags: solange der Weg nicht bestellbar ist oder (Schließplan) keinen Betrag hat. */
   hinweis?: string;
   bildId?: string;
   handlung: string;
@@ -196,9 +196,11 @@ export function kaufkarten(
             weg,
             titel: 'Schließplan selbst anlegen',
             href: SCHLIESSPLAN_PFAD,
-            text: 'Schließt jeder Schlüssel jede Tür, geht der Plan mit Preis in den Warenkorb. Eine Anlage mit Ebenen wird eine Anfrage.',
+            text: 'Schließt jeder Schlüssel jede Tür, geht der Plan mit Preis in den Warenkorb.',
             ab: null,
             bestellbar: true,
+            // Die Anfrage-Bedingung steht sichtbar in der Kaufzone statt im Fließtext (A-164, Kaufweg SS-04).
+            hinweis: 'Eine Anlage mit Ebenen wird eine Anfrage.',
             bildId: 'K08',
             handlung: 'Plan anlegen',
           },

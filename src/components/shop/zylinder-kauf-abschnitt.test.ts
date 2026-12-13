@@ -91,10 +91,16 @@ describe('kaufkarten', () => {
     expect(kaufkarten(['gz', 'gz'], { bks, katalog })).toHaveLength(1);
   });
 
-  it('BKS, Konfigurator und Schließplan sind bestellbar, ohne Satz statt Preis', () => {
+  it('BKS, Konfigurator und Schließplan sind bestellbar; nur der Schließplan nennt die Anfrage-Bedingung statt eines Preises', () => {
     const karten = kaufkarten(ARTIKEL_KAUFWEGE, { bks, katalog });
     expect(karten.map((k) => k.weg)).toEqual(['bks-einzel', 'bks-sperr', 'bks-gefahrenfunktion', 'gz', 'gz-gefahrenfunktion', 'schliessplan']);
-    expect(karten.every((k) => k.bestellbar && k.hinweis === undefined)).toBe(true);
+    expect(karten.every((k) => k.bestellbar)).toBe(true);
+    expect(karten.filter((k) => k.weg !== 'schliessplan').every((k) => k.hinweis === undefined)).toBe(true);
+    // A-164 (Kaufweg SS-04): Die Bedingung steht sichtbar in der Kaufzone, der Schließplan hat keinen Betrag.
+    const plan = karten.find((k) => k.weg === 'schliessplan');
+    expect(plan?.ab).toBeNull();
+    expect(plan?.hinweis).toBe('Eine Anlage mit Ebenen wird eine Anfrage.');
+    expect(plan?.text).toBe('Schließt jeder Schlüssel jede Tür, geht der Plan mit Preis in den Warenkorb.');
   });
 });
 

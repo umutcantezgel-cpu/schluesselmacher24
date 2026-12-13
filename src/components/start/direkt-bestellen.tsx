@@ -162,6 +162,7 @@ export function DirektBestellen({ anzahlKategorien, zylinder, lead, bks, bksAb, 
                   titel={schliessplan.titel}
                   href={schliessplan.href}
                   text={schliessplan.text}
+                  preisErsatz={schliessplan.hinweis}
                   bildId={schliessplan.bildId}
                   handlung={
                     <ButtonLink href={schliessplan.href} fullWidth prefetch={false}>

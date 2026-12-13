@@ -141,6 +141,14 @@ export default async function HomePage() {
   const hauptKategorien = sichtbareKategorien.filter((k) => !k.eltern);
   const anzahlKategorien = hauptKategorien.length;
   const shopLink = { href: '/shop', label: 'Alle Kategorien im Shop', anzahl: anzahlKategorien };
+  // „Auf Anfrage“ an den Kacheln aus den Daten (A-164, Kaufweg SS-01): Schlüssel nach Code nur ohne Codeprodukte,
+  // sonst dort, wo die Shop-Kategorie keinen Kaufweg hat (`art: 'anfrage'`).
+  const anfrageKategorien = new Set(sichtbareKategorien.filter((k) => k.art === 'anfrage').map((k) => k.id));
+  const startHinweis = (k: (typeof START_KATEGORIEN)[number]) =>
+    k.hinweis
+    ?? ((k.shopKategorie === 'schluessel-nach-code' ? !codeProdukte : !!k.shopKategorie && anfrageKategorien.has(k.shopKategorie))
+      ? 'Auf Anfrage'
+      : undefined);
   // Schlüssel nach Code im Abschnitt „Direkt bestellen“ nur mit öffentlichen, lieferbaren Codelinien (A-110).
   const lieferbareCodes = oeffentlicheEintraege(codeLines).filter((l) => istBestellbar(l));
   const codeAb = lieferbareCodes.length > 0 ? Math.min(...lieferbareCodes.map((l) => l.priceCents)) : undefined;
@@ -209,7 +217,7 @@ export default async function HomePage() {
       <DirektBestellen
         anzahlKategorien={anzahlKategorien}
         zylinder={zeigtZylinderSysteme(hauptKategorien)}
-        lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin bestellen oder anfragen'}
+        lead={codeProdukte ? 'Bestellen ohne Termin' : 'Ohne Termin direkt bestellen'}
         bks={bks}
         bksAb={pz88SeitenAb(bks, artikel)}
         abus={abus}
@@ -231,7 +239,7 @@ export default async function HomePage() {
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-6">
           {START_KATEGORIEN.map((k, index) => (
             <li key={k.id}>
-              <KategorieKachel titel={k.titel} href={k.href} bildId={k.bildId} hinweis={k.hinweis} ueberschrift="h3" index={index} />
+              <KategorieKachel titel={k.titel} href={k.href} bildId={k.bildId} hinweis={startHinweis(k)} ueberschrift="h3" index={index} />
             </li>
           ))}
         </ul>

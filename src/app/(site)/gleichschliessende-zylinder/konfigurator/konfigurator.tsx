@@ -813,13 +813,14 @@ export function Konfigurator({
         {/* Schritt 1 — Zylinder */}
         {flow.step?.id === 'zylinder' && (
           <div className="space-y-4">
-            <a
-              href="#weiterfuehrend"
+            {/* Direkt zur Messanleitung; der Zwischenstand bleibt gespeichert (A-164, Kaufweg AK-01). */}
+            <Link
+              href="/gleichschliessende-zylinder#messen"
               className="inline-flex min-h-touch items-center gap-2 text-small font-semibold text-accent hover:underline"
             >
               <GlyphLineal size={16} className="shrink-0" />
               Zylinder richtig ausmessen
-            </a>
+            </Link>
 
             {data.items.length === 0 && (
               <Alert tone="info" title="Noch keine Position angelegt">
@@ -1157,9 +1158,8 @@ export function Konfigurator({
               </ul>
             </div>
 
-            <SummaryList sections={summary} variante="schriftfeld" hervorheben="Gesamt" />
-
-            <p className="flex items-start gap-3 border-t border-border pt-4 text-small leading-relaxed text-foreground-muted">
+            {/* Der Maßhinweis steht vor der Summe, damit er vor dem Preis gelesen wird (A-164, Kaufweg AK-06). */}
+            <p className="flex items-start gap-3 text-small leading-relaxed text-foreground-muted">
               <GlyphWarnung size={18} className="mt-0.5 shrink-0 text-warning" />
               <span>
                 <span className="font-semibold text-foreground">Anfertigung nach Ihren Maßen.</span>{' '}
@@ -1168,6 +1168,8 @@ export function Konfigurator({
                 Schrittleiste jederzeit möglich.
               </span>
             </p>
+
+            <SummaryList sections={summary} variante="schriftfeld" hervorheben="Gesamt" />
 
             <div className="flex flex-wrap gap-3">
               <Button variant="outline" size="md" onClick={() => flow.goTo('zylinder')}>

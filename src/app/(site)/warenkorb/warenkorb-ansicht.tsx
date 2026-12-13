@@ -50,6 +50,7 @@ import { GlyphInfo } from '@/components/visual/glyphen/info';
 import { GlyphLaden } from '@/components/visual/glyphen/laden';
 import { GlyphPapierkorb } from '@/components/visual/glyphen/papierkorb';
 import { WerkstattZeile, type WerkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
+import { ZahlartenZeile } from '@/components/vertrauen/zahlarten-zeile';
 
 import { CodeProfilBild } from './code-profil-bild';
 import { PositionsBild } from '@/components/warenkorb/positions-bild';
@@ -69,6 +70,8 @@ export interface WarenkorbAnsichtProps {
   werkstatt?: WerkstattAngaben;
   /** Eigene Fotos der Zusammenstellungen aus dem Global „Bildstellen“ (FA-INHALT-04); ohne Foto das Fach-Icon. */
   bildstellen?: Bildstellenfotos;
+  /** Aus `onlineZahlarten()`; `null` ohne Online-Zahlung (dann entfällt die Zeile). */
+  zahlarten?: string[] | null;
 }
 
 /** Vorschaubild einer Position: höchstens 96 px breit, ab sm sichtbar. */
@@ -176,7 +179,7 @@ function staffelHinweis(line: CodeLine): string | null {
   return `Einzelpreis ${formatCents(line.priceCents)} je Stück, ${stufen.join(', ')}.`;
 }
 
-export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt, bildstellen }: WarenkorbAnsichtProps) {
+export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalog, pz88, magtec, werkstatt, bildstellen, zahlarten }: WarenkorbAnsichtProps) {
   const items = useCartStore((state) => state.items);
   const shippingOptionId = useCartStore((state) => state.shippingOptionId);
   const updateQty = useCartStore((state) => state.updateQty);
@@ -267,6 +270,14 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
           || !standardPositionPruefen(position.article, position.item.variantId, position.item.zusatzschluessel).ok))
       || (position.art === 'system' && position.problem !== null),
   );
+  // Warum „Zur Kasse“ gesperrt ist, steht direkt am Knopf (A-164, Kaufweg WK-1); Wortlaut aus den Hinweisen der Seite.
+  const kasseGesperrt = nichtVerfuegbar
+    ? 'Bitte entfernen Sie zuerst die Position, die derzeit nicht bestellbar ist.'
+    : versandarten.length === 0
+      ? 'Für diese Artikel gibt es keine gemeinsame Versandart.'
+      : !gewaehlteVersandart
+        ? 'Bitte wählen Sie zuerst eine Versandart.'
+        : null;
 
   if (!geladen) {
     return (
@@ -710,12 +721,17 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
                   Zur Kasse
                 </Button>
               )}
-              {!gewaehlteVersandart && versandarten.length > 0 && (
-                <p className="mt-2 text-small text-foreground-muted">
-                  Bitte wählen Sie zuerst eine Versandart.
-                </p>
-              )}
+              {kasseGesperrt && <p className="mt-2 text-small text-foreground-muted">{kasseGesperrt}</p>}
             </div>
+
+            {/* Wer verkauft und womit bezahlt wird, direkt am Kassenknopf wie in der Kasse (A-164, Kaufweg WK-2).
+                Bei Abholung steht die Werkstatt schon unter der Versandart. */}
+            {(werkstatt?.standort && gewaehlteVersandart?.id !== ABHOLUNG) || zahlarten?.length ? (
+              <div className="mt-4 space-y-2">
+                {gewaehlteVersandart?.id !== ABHOLUNG && <WerkstattZeile {...werkstatt} />}
+                <ZahlartenZeile zahlarten={zahlarten ?? null} />
+              </div>
+            ) : null}
 
             {/* Hinweis als Zeile mit Glyphe, ohne Fläche */}
             <p className="mt-4 flex items-start gap-2 text-small text-foreground-muted">
@@ -735,14 +751,17 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
         className="sm24-eigene-leiste pb-safe-area fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-surface md:hidden"
       >
         <div className="shell flex min-h-touch-lg items-center justify-between gap-4 py-2">
-          <p className="text-small text-foreground-muted">
-            Gesamtbetrag <span
-              key={summen.totalCents}
-              className="animate-schleier-ein text-body font-semibold tabular-nums text-foreground"
-            >
-              {formatCents(summen.totalCents)}
-            </span>
-          </p>
+          <div>
+            <p className="text-small text-foreground-muted">
+              Gesamtbetrag <span
+                key={summen.totalCents}
+                className="animate-schleier-ein text-body font-semibold tabular-nums text-foreground"
+              >
+                {formatCents(summen.totalCents)}
+              </span>
+            </p>
+            {kasseGesperrt && <p className="text-caption text-foreground-muted">{kasseGesperrt}</p>}
+          </div>
           {gewaehlteVersandart && !nichtVerfuegbar ? (
             <ButtonLink href="/kasse" size="lg" pfeil>
               Zur Kasse

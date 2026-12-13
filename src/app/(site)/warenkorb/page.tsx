@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { OhneAnnahmeHinweis } from '@/components/shop/ohne-annahme-hinweis';
 import { kaufkarten } from '@/components/shop/zylinder-kauf-abschnitt';
 import { werkstattAngaben } from '@/components/vertrauen/werkstatt-zeile';
+import { onlineZahlarten } from '@/lib/rechtliches/zahlarten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { WarenkorbAnsicht } from './warenkorb-ansicht';
 import { oeffentlicheEintraege } from '@/lib/beispiele';
@@ -105,6 +106,7 @@ export default async function WarenkorbPage() {
             magtec={magtec}
             werkstatt={werkstattAngaben(settings.company)}
             bildstellen={fotos}
+            zahlarten={onlineZahlarten()}
           />
 
           {/* Mobil Abstand von 64 px zur Summe; unten Platz für die Leiste „Gesamtbetrag · Zur Kasse“ (nur mit Positionen). */}

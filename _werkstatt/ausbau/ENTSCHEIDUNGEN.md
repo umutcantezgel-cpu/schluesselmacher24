@@ -2232,3 +2232,22 @@ Messung nachher, lokaler Produktions-Build:
 Z-09 bleibt bei MA-91: Mit HTTP/1.1 und React plus Router im ersten Paket ist ≤ 2,5 s in der lokalen Simulation
 nicht erreichbar. Über das Protokoll der Produktion rechnet dieselbe Simulation 2,48 s. Das Budget lockert der
 Lauf nicht (G8).
+
+### H3 · Kaufweg und Conversion (17:40)
+Entscheidung: Nur Befunde umsetzen, die drei Haiku-Prüfer gefunden und drei Gegenprüfer gehalten haben (12 von 16).
+Umgesetzt:
+- AK-01: Im Zylinder-Konfigurator führt „Wie messe ich?“ in Schritt 1 direkt zur Messanleitung. Der Zwischenstand
+  bleibt gespeichert.
+- AK-06: „Anfertigung nach Ihren Maßen“ steht vor der Summe statt darunter.
+- WK-1/WK-2: Der Warenkorb nennt den Grund, wenn „Zur Kasse“ gesperrt ist (Position nicht bestellbar, keine
+  gemeinsame Versandart, keine Versandart gewählt), auch in der Leiste am unteren Rand. Unter dem Knopf stehen die
+  Werkstatt (außer bei Abholung) und die Zahlarten, die die Kasse anbietet.
+- SS-01/02/04: Der Schließplan trägt auf `/` und `/shop` die Bedingung „Eine Anlage mit Ebenen wird eine Anfrage.“
+  statt einer leeren Preiszeile. Die Startseite markiert Kategorien, deren Shop-Weg eine Anfrage ist, mit
+  „Auf Anfrage“.
+
+Nicht umgesetzt:
+- AK-02/03: Die InfoTips bleiben 24 px groß, weil 44 px die ganze Seite verändern würden. 24 px erfüllen WCAG 2.5.8 AA.
+- AK-04: Eine Lieferzeit im Konfigurator braucht die Angabe des Inhabers (G9) und steht unter „Für dich“.
+- SS-03: Die Kacheltexte bleiben, weil der Inhaber sie freigegeben hat.
+- SS-07: Kein Link in einer verlinkten Kachel, weil er verschachtelte Links oder eine tote Zone ergäbe.
