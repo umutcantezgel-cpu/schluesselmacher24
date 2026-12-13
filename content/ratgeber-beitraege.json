@@ -1922,6 +1922,1911 @@
         ]
       },
       "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "elektronischen-zylinder-nachruesten",
+      "slug": "elektronischen-zylinder-nachruesten",
+      "title": "Elektronischer Zylinder nachrüsten: Maße und Medium vorab klären",
+      "excerpt": "Ein elektronischer Zylinder ersetzt den mechanischen Zylinder in Ihrer vorhandenen Tür. Er hat dieselbe Bauform, läuft aber mit Batterie und öffnet mit einem Medium statt mit Schlüssel. Wir zeigen, was Sie vorher klären sollten.",
+      "topic": "elektronische-zutrittsloesungen",
+      "body": [
+        {
+          "heading": "Der Zylinder ersetzt nur den Schließzylinder",
+          "text": "Ein elektronischer Zylinder kommt statt des mechanischen Zylinders in Ihre vorhandene Tür. Er hat die Bauform eines Profilzylinders und sitzt im vorhandenen Einsteckschloss. Die Stulpschraube in der Türkante hält ihn fest. In der Regel brauchen Sie kein Kabel in der Tür und keinen Eingriff in das Türblatt. Erst wenn der Zylinder ein berechtigtes Medium erkennt, gibt er frei, und Sie schließen mit dem Knauf. Wechseln Nutzer regelmäßig, spielt Elektronik ihre Stärke aus. Rechte lassen sich später ändern. Geht ein Medium verloren, wird es gesperrt, ohne dass der Zylinder getauscht werden muss.",
+          "quelle": [
+            "content/lexikon.json#elektronischer-zylinder",
+            "content/lexikon.json#profilzylinder",
+            "content/lexikon.json#zutrittskontrolle",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/guides.json#mechanisch-oder-elektronisch"
+          ]
+        },
+        {
+          "heading": "Maße messen wie beim mechanischen Zylinder",
+          "text": "Die Länge messen Sie wie beim mechanischen Profilzylinder, weil die Bauform gleich ist. Gemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen. Ein Halbzylinder hat nur Maß A. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Die Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl. Für den Tausch brauchen wir die Maße oder den ausgebauten Zylinder.",
+          "quelle": [
+            "content/lexikon.json#mass-a-und-b",
+            "content/lexikon.json#profilzylinder",
+            "content/lexikon.json#stulpschraube",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx"
+          ]
+        },
+        {
+          "heading": "Ein Medium ersetzt den Schlüssel",
+          "text": "Statt eines Schlüssels prüft der Zylinder ein Medium. Zur Wahl stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur. Karten gibt es im Scheckkartenformat, als Schlüsselanhänger oder als Aufkleber. Karte und Transponder werden per Funk gelesen. Das Medium hat keinen Bart und lässt sich nicht nachfeilen. Ein Medium kann mehrere Türen öffnen, ohne dass Schlüssel dazukommen. Ein Smartphone setzt voraus, dass alle Beteiligten ein geeignetes Gerät haben. Eine PIN braucht kein Medium, dafür muss der Code geheim bleiben. Das Smartphone ist praktisch, wenn jemand kurzfristig hinein muss. Welche Medien passen, richtet sich nach Ihrer Anlage.",
+          "quelle": [
+            "content/lexikon.json#zutrittsmedium",
+            "content/lexikon.json#transponder",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "src/app/(site)/elektronische-zutrittsloesungen/page.tsx"
+          ]
+        },
+        {
+          "heading": "Die Batterie gehört in die Planung",
+          "text": "Der elektronische Zylinder läuft mit Batterie. Deshalb gehört der Batteriewechsel in die Planung. Bei den Medien kommt es auf die Bauart an. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers, aktive Transponder haben eine eigene Batterie. Ein Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Karte und Transponder brauchen kein Mobilfunknetz und sind für alle Nutzergruppen gleich bedienbar. Das Smartphone spart die Übergabe eines Gegenstands.",
+          "quelle": [
+            "content/lexikon.json#elektronischer-zylinder",
+            "content/lexikon.json#transponder",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "src/app/(site)/elektronische-zutrittsloesungen/page.tsx"
+          ]
+        },
+        {
+          "heading": "Die Verwaltungsart entscheidet den Aufwand",
+          "text": "Bei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür. Dafür gibt es ein Programmiergerät oder ein Mastermedium, also eine Karte mit Verwaltungsrechten. Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht. Lokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit. Bei lokaler Verwaltung muss jede Sperre an jede betroffene Tür gebracht werden.",
+          "quelle": [
+            "content/lexikon.json#online-offline-system",
+            "content/lexikon.json#programmiergeraet",
+            "src/app/(site)/elektronische-zutrittsloesungen/page.tsx"
+          ]
+        },
+        {
+          "heading": "Mischbetrieb mit der mechanischen Anlage planen",
+          "text": "Elektronische und mechanische Zylinder lassen sich verbinden. Türen, an denen die Nutzer oft wechseln, bekommen eine elektronische Lösung. Häufig elektronisch sind der Haupteingang, die Technikräume und die Lagerräume. Innentüren mit festem Nutzerkreis bleiben mechanisch. In der Praxis ist eine Mischung häufig die beste Lösung. Wir planen beide Teile zusammen, damit die Übersicht über alle Schlüssel und Medien stimmt. Der Schließplan zeigt in den Zeilen die Türen und in den Spalten die Schlüssel. Er ist die Grundlage für die Anlage und für jede Erweiterung. Im Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden.",
+          "quelle": [
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/guides.json#mechanisch-oder-elektronisch",
+            "content/lexikon.json#schliessplan"
+          ]
+        },
+        {
+          "heading": "Brand- und Fluchttüren brauchen eine Prüfung",
+          "text": "Nicht jede Tür eignet sich zum Nachrüsten, das hängt von Tür und Rahmen ab. An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten. Ob der Zylinder passt, hängt von Türstärke, Schlossart und Dornmaß ab. Eine Brandschutztür sehen wir uns vorab an. Zur Auswahl stehen im Konfigurator auch Tür im Fluchtweg und Brandschutztür. Bei einem Garagentor hängt die Öffnung über einen Leser vom Antrieb ab, das prüfen wir im Einzelfall.",
+          "quelle": [
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/kategorien.json#einsteckschloesser",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "src/lib/projektanfrage/zutritt.ts"
+          ]
+        },
+        {
+          "heading": "Diese Angaben brauchen wir vorab",
+          "text": "Für ein genaues Angebot brauchen wir Zahl und Art der Türen. Fotos von Türen und Bestand können Sie mit der Anfrage hochladen. Für die Montage brauchen wir Strom und, falls nötig, Netzwerk. Dazu kommt eine Liste der Nutzer und Berechtigungen. Bei der Einrichtung richten wir die Benutzerverwaltung ein und zeigen Ihnen die Bedienung. Dafür brauchen wir Zugang zur Tür und Platz zum Arbeiten an der Tür. Vor Arbeiten an Türen und Schließanlagen weisen Sie nach, dass Sie über das Objekt verfügen dürfen. Den Einsatz fragen Sie direkt auf der Seite Service vor Ort nach Termin an.",
+          "quelle": [
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx",
+            "src/lib/projektanfrage/zutritt.ts",
+            "content/berater/themen/zutritt-konfigurator.md",
+            "content/lexikon.json#mass-a-und-b"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Elektronischer Zylinder nachrüsten: Maße und Medium vorab klären",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/elektronische-zutrittsloesungen/konfigurator",
+        "label": "Bedarf erfassen"
+      },
+      "seo": {
+        "title": "Elektronischen Zylinder nachrüsten: Vorab klären",
+        "description": "Ein elektronischer Zylinder ersetzt den mechanischen in Ihrer Tür. Maße, Medium, Batterie und Verwaltung sollten Sie vorab klären.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          },
+          {
+            "href": "/ratgeber/mechanisch-oder-elektronisch",
+            "label": "Mechanisch oder elektronisch"
+          },
+          {
+            "href": "/ratgeber/zylinder-richtig-ausmessen",
+            "label": "Zylinder richtig ausmessen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-elektronischer-zylinder",
+            "label": "Elektronischer Schließzylinder im Lexikon"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "transponder-verloren",
+      "slug": "transponder-verloren",
+      "title": "Verlorener Transponder: Medium sperren statt Zylinder tauschen",
+      "excerpt": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben dabei, wie sie sind. Wir zeigen, worauf Sie bei der Sperre in der Verwaltung achten.",
+      "topic": "elektronische-zutrittsloesungen",
+      "body": [
+        {
+          "heading": "Das Medium sperren, nicht den Zylinder tauschen",
+          "text": "Geht ein Transponder verloren, sperren Sie das Medium selbst. Die Zylinder bleiben dabei, wie sie sind, und ganze Schließungen müssen Sie nicht austauschen. Eine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Rechte lassen sich ändern, ohne Zylinder zu tauschen. Ein Transponder ist ein kleiner Chip, der per Funk antwortet. Er sitzt in einer Karte oder einem Schlüsselanhänger. In Zutrittsanlagen öffnet die Tür, wenn er für sie berechtigt ist. Wird das Medium gesperrt, gilt diese Berechtigung nicht mehr.",
+          "quelle": [
+            "content/lexikon.json#medium-sperren",
+            "content/lexikon.json#transponder",
+            "content/lexikon.json#zutrittskontrolle",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#zutrittsmedium"
+          ]
+        },
+        {
+          "heading": "Die Sperre läuft über die Verwaltung",
+          "text": "Das Sperren erledigen Sie in der Verwaltung der Anlage. Dort geben Sie Medien aus und ziehen sie wieder ein. Die Benutzerverwaltung fasst Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Die Wirkung hängt von der Verwaltungsart ab. Bei einem Onlinesystem wirkt die Sperre sofort, ohne Gang zur Tür. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit. Lokal ist einfacher und unabhängiger. Bei einem Offlinesystem, auch lokal verwaltet genannt, muss sie mit einem Programmiergerät an jede betroffene Tür gebracht werden. Statt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.",
+          "quelle": [
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#online-offline-system",
+            "content/lexikon.json#programmiergeraet",
+            "content/lexikon.json#medium-sperren"
+          ]
+        },
+        {
+          "heading": "Ein Ersatzmedium mit denselben Rechten",
+          "text": "Das Ersatzmedium wird mit denselben Rechten ausgegeben wie das gesperrte Medium. Die Rechte pflegen Sie für die Gruppe, nicht für jede einzelne Person. Neue Personen übernehmen die Rechte ihrer Gruppe. Änderungen wirken dann auf alle Mitglieder gleichzeitig. Ein Medium kann Karte, Transponder oder Schlüsselanhänger sein, auch Smartphone und App oder PIN-Code kommen infrage. Ein Medium kann mehrere Türen öffnen, ohne dass Schlüssel dazukommen. Das Smartphone setzt voraus, dass alle Beteiligten ein geeignetes Gerät haben. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Welche Medien passen, richtet sich nach Ihrer Anlage.",
+          "quelle": [
+            "content/lexikon.json#medium-sperren",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#zutrittsmedium"
+          ]
+        },
+        {
+          "heading": "Befristung und Zeitprofile festlegen",
+          "text": "Befristete Berechtigungen bekommen ein Startdatum und ein Enddatum. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Ein Enddatum verhindert, dass alte Berechtigungen unbemerkt bestehen bleiben. Befristete Berechtigungen eignen sich etwa für Handwerk, Reinigung, Praktikum oder befristete Verträge. Zeitprofile legen fest, wann ein Medium öffnet, etwa für die Reinigung nur an bestimmten Abenden. Feiertage und Ausnahmen pflegen Sie je nach System gesondert. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen. Der Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern. Die Gruppenstruktur sollte vor dem Aufbau der Anlage stehen.",
+          "quelle": [
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#zeitprofil",
+            "content/lexikon.json#zutrittskontrolle"
+          ]
+        },
+        {
+          "heading": "Anders als bei der mechanischen Schließanlage",
+          "text": "Bei einer mechanischen Schließanlage ist der Schlüssel selbst das Medium. Geht er bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden. Eine Schließanlage ist eine Gruppe aufeinander abgestimmter Zylinder und Schlüssel. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Der Schließplan zeigt, welcher Schlüssel welche Tür öffnet. Zur Anlage gehört eine Sicherungskarte, mit der Sie Nachschlüssel und weitere Zylinder bestellen. Eine mechanische Lösung funktioniert ohne Strom und Netz. Ein elektronisches Medium hat keinen Bart und lässt sich nicht nachfeilen. Wenn häufig wechselnde Nutzer hinzukommen, spielt Elektronik ihre Stärke aus.",
+          "quelle": [
+            "content/lexikon.json#hauptschluessel",
+            "content/lexikon.json#schliessanlage",
+            "content/lexikon.json#schliessplan",
+            "content/guides.json#mechanisch-oder-elektronisch",
+            "content/lexikon.json#sicherungskarte"
+          ]
+        },
+        {
+          "heading": "Das Ereignisprotokoll nur bewusst einsetzen",
+          "text": "Manche Systeme halten fest, welches Medium wann an welcher Tür verwendet wurde. Das ist das Ereignisprotokoll. Zutritte werden nicht automatisch aufgezeichnet. Es ist optional und nur dort einsetzbar, wo System und Einsatzbereich das rechtmäßig zulassen. Damit entstehen personenbezogene Daten. Für deren zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird. In vielen Objekten bleibt die Funktion abgeschaltet.",
+          "quelle": [
+            "content/lexikon.json#ereignisprotokoll",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#zutrittskontrolle",
+            "src/app/(site)/elektronische-zutrittsloesungen/page.tsx"
+          ]
+        },
+        {
+          "heading": "Nachweise bei Schlüsseln und Arbeiten vor Ort",
+          "text": "Für Nachschlüssel zu einer Schließanlage ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Bei Arbeiten an Zylindern mit geschütztem Profil gilt die Sicherungskarte ebenso. Der Nachweis soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Die Prüfung findet vor Beginn der Arbeit statt. Vor Arbeiten an Türen und Schließanlagen weisen Sie nach, dass Sie über das Objekt verfügen dürfen. Das schützt Sie und uns. Auf der Sicherungskarte steht die Nummer, nach der Nachschlüssel gefertigt werden. Den Nachweis für Schlüssel beschreibt die Seite Berechtigungsnachweis.",
+          "quelle": [
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#berechtigungsnachweis",
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx",
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx"
+          ]
+        },
+        {
+          "heading": "Vorbereiten, bevor etwas verloren geht",
+          "text": "Legen Sie eine Liste der Nutzer und Berechtigungen an. Wir brauchen sie bei der Einrichtung ohnehin. Darin stehen Gruppe, Zeitraum und Zeitfenster der einzelnen Berechtigungen. Klären Sie außerdem, ob die Anlage online oder lokal verwaltet wird. Bei einer Schließanlage gehört außerdem der Schließplan dazu. Der Plan wird vor der Fertigung abgestimmt. Danach ist er die Grundlage für die Anlage und für jede Erweiterung. Bei der Einrichtung montieren wir die Technik, richten die Benutzerverwaltung ein und zeigen Ihnen die Bedienung.",
+          "quelle": [
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx",
+            "src/lib/projektanfrage/zutritt.ts",
+            "content/lexikon.json#online-offline-system",
+            "content/lexikon.json#schliessplan",
+            "content/lexikon.json#medium-sperren"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Verlorener Transponder: Medium sperren statt Zylinder tauschen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/elektronische-zutrittsloesungen/konfigurator",
+        "label": "Bedarf erfassen"
+      },
+      "seo": {
+        "title": "Transponder verloren: Medium sperren",
+        "description": "Geht ein Transponder oder eine Zutrittskarte verloren, sperren Sie das Medium. Die Zylinder bleiben, wie sie sind. So gehen Sie danach vor.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          },
+          {
+            "href": "/ratgeber/mechanisch-oder-elektronisch",
+            "label": "Mechanisch oder elektronisch"
+          },
+          {
+            "href": "/elektronische-zutrittsloesungen",
+            "label": "Elektronische Zutrittslösungen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-medium-sperren",
+            "label": "Medium sperren im Lexikon"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "zeitprofile-und-berechtigungsgruppen",
+      "slug": "zeitprofile-und-berechtigungsgruppen",
+      "title": "Zeitprofile und Berechtigungsgruppen planen",
+      "excerpt": "Wer wann welche Tür öffnen darf, legen Sie in Gruppen und Zeitfenstern fest, nicht Person für Person. Wir zeigen, was Sie vorab auflisten, wie Sie Gruppen bilden und wo Protokoll und Sperren den Betrieb prägen.",
+      "topic": "elektronische-zutrittsloesungen",
+      "body": [
+        {
+          "heading": "Zuerst Türen und Personen auflisten",
+          "text": "Eine Türliste gehört zu den Unterlagen, die Sie für eine Schließanlage bereitstellen können. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer selbst vorplant, legt im Schließplan Türen und Schlüssel an und kreuzt an, wer welche Tür schließt. Bei Arbeiten vor Ort kommen wir zu Ihnen ins Objekt. Bei Schließanlagen brauchen wir Zugang zu allen Türen der Anlage, eine verantwortliche Person vor Ort und den Schließplan. Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen.",
+          "quelle": [
+            "content/lexikon.json#tuerliste",
+            "content/lexikon.json#arbeiten-vor-ort"
+          ]
+        },
+        {
+          "heading": "Gruppen statt Einzelrechte",
+          "text": "Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Verwaltung, Werkstatt oder Reinigung. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. Für den Schließplan sind Gruppen wichtiger als einzelne Namen. Namen brauchen wir erst bei der Ausgabe der Schlüssel. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden, nicht danach. Ein Bereich ist ein Teil des Objekts, der zusammengehört, etwa eine Etage, eine Abteilung oder ein Lager. Im Zutrittskonfigurator stehen Berechtigungsgruppen zur Auswahl. Dort pflegen Sie die Rechte an der Gruppe, nicht je Person.",
+          "quelle": [
+            "content/lexikon.json#berechtigungsgruppe",
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "content/berater/themen/zutritt-konfigurator.md",
+            "content/systemerklaerungen.json#zutrittsbausteine"
+          ]
+        },
+        {
+          "heading": "Zeitprofile legen fest, wann die Tür öffnet",
+          "text": "Ein Zeitprofil legt fest, zu welchen Zeiten ein Medium eine Tür öffnen darf. Zum Beispiel darf die Reinigung nur dienstags und donnerstags am Abend öffnen. Ein Medium öffnet dann nur innerhalb des hinterlegten Zeitfensters, etwa werktags zwischen Öffnung und Schließung. Das Personal bekommt andere Berechtigungen, je nach Aufgabe und Uhrzeit. Zeitfenster lassen sich je Tür und je Gruppe unterschiedlich festlegen. Feiertage und Ausnahmen sind je nach System gesondert zu pflegen. Im Zutrittskonfigurator stehen Berechtigungen nach Wochentag und nach Uhrzeit als eigene Punkte zur Auswahl.",
+          "quelle": [
+            "content/lexikon.json#zeitprofil",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/berater/themen/zutritt-konfigurator.md",
+            "src/lib/projektanfrage/zutritt.ts",
+            "src/components/zutritt/wer-oeffnet-was.tsx"
+          ]
+        },
+        {
+          "heading": "Befristete Berechtigungen laufen selbst aus",
+          "text": "Eine Berechtigung kann ein Start- und ein Enddatum bekommen. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Das passt für Handwerk, Reinigung, Praktikum oder befristete Verträge. So bleiben alte Berechtigungen nicht unbemerkt bestehen. Der Ablauf wird bei der Einrichtung festgelegt und lässt sich später ändern. Im Zutrittskonfigurator wählen Sie zeitlich begrenzte Berechtigungen. Karten und Transponder eignen sich für befristete Rechte, etwa für Dienstleister. Bei externen Dienstleistern planen wir mit Ihnen, wer wohin darf.",
+          "quelle": [
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/berater/themen/zutritt-konfigurator.md",
+            "src/components/zutritt/objekte.ts"
+          ]
+        },
+        {
+          "heading": "Praxisbeispiele aus Hotel, Klinik und Verwaltung",
+          "text": "Im Hotel öffnet die Karte das gebuchte Zimmer. Housekeeping, Haustechnik und Rezeption brauchen andere Türen als Gäste, oft nur zu bestimmten Zeiten. Diese Gruppen planen wir getrennt. In einer Klinik brauchen Stationen, Personalräume und Medikamentenräume klar getrennte Rechte, oft nach Bereich und nach Uhrzeit. Jede Station hat ihren eigenen Kreis an Berechtigten. Umkleiden und Aufenthaltsräume sind nur für Beschäftigte, getrennt von den Bereichen für Patienten, Bewohner und Besucher. In einer Verwaltung sind Eingang, Wartebereich und Bürgerbüro öffentlich, die Büros dahinter nicht. Besucher bekommen in diesem Beispiel kein eigenes Medium. Eintritt, Austritt oder Vertretung ändern Sie in der Verwaltung, die Zylinder bleiben.",
+          "quelle": [
+            "src/components/zutritt/objekte.ts",
+            "content/lexikon.json#berechtigungsgruppe",
+            "content/berater/themen/zutritt-branchen-behoerden.md"
+          ]
+        },
+        {
+          "heading": "Online oder lokal bestimmt die Reaktionszeit",
+          "text": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken dann, ohne dass jemand zur Tür geht. Bei einem Offlinesystem, auch lokal verwaltet genannt, übertragen Sie Berechtigungen direkt an der Tür, mit einem Programmiergerät oder einem Mastermedium, also einer Karte mit Verwaltungsrechten. Je nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Lokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit. Wie schnell das an allen Türen wirkt, hängt davon ab, ob die Anlage lokal oder online verwaltet wird.",
+          "quelle": [
+            "content/lexikon.json#online-offline-system",
+            "content/lexikon.json#programmiergeraet",
+            "content/lexikon.json#wandleser",
+            "content/lexikon.json#zutrittskontrolle"
+          ]
+        },
+        {
+          "heading": "Rechte pflegen ohne Zylindertausch",
+          "text": "Statt Schlüsseln nutzen Berechtigte Medien wie Karte, Transponder oder Smartphone, oder sie geben eine PIN ein. Rechte lassen sich ändern, ohne Zylinder zu tauschen. Geht eine Karte oder ein Transponder verloren, wird das Medium gesperrt. Ganze Schließungen müssen Sie nicht austauschen. Ersatz bekommen Sie mit denselben Rechten. Ein Medium kann mehrere Türen öffnen, ohne dass Schlüssel dazukommen. Das Medium hat keinen Bart und lässt sich nicht nachfeilen. Karte und Transponder brauchen kein Mobilfunknetz und sind für alle Nutzergruppen gleich bedienbar. Ausgeben und Entziehen erledigen Sie in der Verwaltung, nicht an der Tür.",
+          "quelle": [
+            "content/lexikon.json#zutrittskontrolle",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "src/app/(site)/elektronische-zutrittsloesungen/page.tsx"
+          ]
+        },
+        {
+          "heading": "Protokoll nur mit festgelegtem Umfang",
+          "text": "Eine Zutrittskontrolle regelt elektronisch, wer welche Tür öffnen darf und zu welchen Zeiten. Ein Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Es ist eine optionale Funktion, die sich nicht in jedem System und nicht in jedem Einsatzbereich rechtmäßig nutzen lässt. Damit entstehen personenbezogene Daten. Für ihre zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Zutritte werden nicht automatisch aufgezeichnet. In vielen Objekten ist die Funktion nicht erforderlich und bleibt abgeschaltet. Ob und wie protokolliert wird, entscheiden Sie als Betreiber. Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird.",
+          "quelle": [
+            "content/lexikon.json#ereignisprotokoll",
+            "content/lexikon.json#zutrittskontrolle",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/berater/themen/elektronische-zutrittsloesungen.md",
+            "src/components/zutritt/objekte.ts"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Zeitprofile und Berechtigungsgruppen planen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/elektronische-zutrittsloesungen/konfigurator",
+        "label": "Zutrittskonfigurator starten"
+      },
+      "seo": {
+        "title": "Zeitprofile und Berechtigungsgruppen planen",
+        "description": "Wer wann welche Tür öffnen darf: Gruppen statt Einzelrechte, Zeitprofile, Onlinesysteme und Offlinesysteme, Protokoll und die Türliste vorbereiten.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          },
+          {
+            "href": "/elektronische-zutrittsloesungen",
+            "label": "Elektronische Zutrittslösungen"
+          },
+          {
+            "href": "/ratgeber/mechanisch-oder-elektronisch",
+            "label": "Ratgeber: mechanisch oder elektronisch"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-zeitprofil",
+            "label": "Lexikon: Zeitprofil"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "tuer-elektrisch-oeffnen",
+      "slug": "tuer-elektrisch-oeffnen",
+      "title": "Tür elektrisch öffnen: Technik und Voraussetzungen",
+      "excerpt": "Ein Türöffner gibt nur die Falle frei, ein Motorschloss fährt den Riegel. Welche Technik eine Tür braucht, hängt von Strom, Verkabelung, Beschlag und Zulassung ab.",
+      "topic": "elektronische-zutrittsloesungen",
+      "body": [
+        {
+          "heading": "Der Türöffner gibt nur die Falle frei",
+          "text": "Ein elektrischer Türöffner sitzt im Türrahmen an der Stelle des Schließblechs. Kommt ein elektrisches Signal, lässt er die Falle los, und Sie können die Tür aufdrücken. Er hält nur die Falle. Ist die Tür abgeschlossen und der Riegel ausgefahren, öffnet der Türöffner sie nicht. Ein Motorschloss fährt dagegen die Riegel ein oder aus. Ausgelöst wird der Türöffner zum Beispiel über Taster, Sprechanlage oder Wandleser, je nach System. Es gibt Ausführungen, die bei Strom freigeben, und solche, die bei Stromausfall freigeben. An Fluchttüren hängt die Wahl von der Tür und ihrer Zulassung ab.",
+          "quelle": [
+            "content/lexikon.json#elektrischer-tueroeffner",
+            "content/lexikon.json#motorschloss"
+          ]
+        },
+        {
+          "heading": "Ein Motorschloss braucht Strom im Türblatt",
+          "text": "Ein Motorschloss ist ein Einsteckschloss mit eingebautem Motor. Auf ein Signal fährt er die Riegel ein oder aus, etwa vom Wandleser, von einem Taster oder von einer Zutrittskontrolle. Dafür braucht es Strom im Türblatt. Fehlt dieser, lässt sich ein Antrieb auf den vorhandenen Zylinder setzen. Der Zylinder braucht dann eine Not- und Gefahrenfunktion. An Fluchttüren gibt es Motorschlösser mit Panikfunktion. Sie geben den Weg nach draußen frei und schützen verriegelt trotzdem gegen Einbruch. Bei einem Panikschloss öffnet die Tür von innen in jedem Fall über Drücker oder Stange, auch wenn sie abgeschlossen ist.",
+          "quelle": [
+            "content/lexikon.json#motorschloss",
+            "content/lexikon.json#panikfunktion",
+            "content/lexikon.json#panikschloss"
+          ]
+        },
+        {
+          "heading": "Wandleser, Codetastatur und Smartphone als Auslöser",
+          "text": "Ein Wandleser ist ein Lesegerät an der Wand neben der Tür. Hält jemand eine Karte oder einen Transponder davor, liest er das Medium ohne Berührung und öffnet nur, wenn es berechtigt ist. Einen Zylinder braucht er nicht. Bei einer Codetastatur müssen Sie nichts mitnehmen. Dafür muss der Code bekannt sein und geheim bleiben. Codes sollten je Person oder Gruppe vergeben und regelmäßig gewechselt werden. Bei einem Funksystem wird mit einem Funkhandsender oder einer Codetastatur geöffnet. Das Smartphone spart die Übergabe eines Gegenstands. Es setzt voraus, dass alle ein geeignetes Gerät haben. Sinnvoll ist es als Ergänzung, selten als einziges Medium.",
+          "quelle": [
+            "content/lexikon.json#wandleser",
+            "content/lexikon.json#codetastatur",
+            "content/lexikon.json#smartphone-als-schluessel",
+            "content/systemerklaerungen.json#zutrittsbausteine"
+          ]
+        },
+        {
+          "heading": "Zylinder oder Beschlag ohne Kabel in der Tür",
+          "text": "Ein elektronischer Zylinder hat die Form eines Profilzylinders und kommt anstelle des mechanischen in das vorhandene Einsteckschloss. Statt eines Schlüssels prüft er ein Medium. Ist es berechtigt, schließen Sie mit dem Knauf. Weil er mit Batterie läuft, gehört der Batteriewechsel in die Planung. Smart Locks sind elektronische Beschläge. Getauscht wird hier der Beschlag samt Griffbereich, der Zylinder bleibt. Diese Lösung passt, wenn zum Leser ohnehin ein neuer Griff oder ein Schutzbeschlag kommen soll. Leser und Griff bilden eine Einheit.",
+          "quelle": [
+            "content/lexikon.json#elektronischer-zylinder",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#smart-lock"
+          ]
+        },
+        {
+          "heading": "Stromversorgung und Verkabelung klären",
+          "text": "Ein digitaler Zylinder kommt in der Regel ohne Kabel und ohne Eingriff in das Türblatt aus. Maße der Tür und die vorhandene Beschlagsituation entscheiden über die Auswahl. Ein Wandleser steuert ein anderes Gerät an, etwa einen Türöffner, ein Motorschloss, ein Tor oder eine Schranke. Was ein bestimmtes Gerät ansteuern kann, steht in den Unterlagen des Herstellers. Je nach System wird ein Wandleser lokal mit einem Programmiergerät oder online verwaltet. Bei einer lokal verwalteten Anlage übertragen Sie Berechtigungen direkt an der Tür, dafür dient ein Programmiergerät. Statt eines Programmiergeräts gibt es auch ein Mastermedium, also eine Karte mit Verwaltungsrechten.",
+          "quelle": [
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#wandleser",
+            "content/lexikon.json#programmiergeraet"
+          ]
+        },
+        {
+          "heading": "Fluchttüren als Sonderfall",
+          "text": "Eine Fluchttür liegt in einem Fluchtweg oder Rettungsweg. Von innen muss sie sich im Notfall immer öffnen lassen, selbst wenn sie außen abgeschlossen ist. Eine elektrisch gesteuerte Fluchttüranlage hält die Tür im Alltag elektrisch verriegelt. Im Notfall gibt ein Auslöseelement die Tür frei. Die Anlage besteht mindestens aus dem Auslöseelement, einem elektrischen Verriegelungselement und einer Steuerung. Eine Zeitverzögerung oder ein Sperrmodus können hinzukommen. Für die elektrisch verriegelte Fluchttür nennt die ASR A2.3 den Notöffnungstaster, mit dem sie sicher freigegeben wird. Fällt der Strom aus, gibt die elektrische Verriegelung die Tür von selbst frei. Welche Technik sie braucht, hängt vom Gebäude ab.",
+          "quelle": [
+            "content/lexikon.json#fluchttuer",
+            "content/lexikon.json#elektrisch-gesteuerte-fluchttueranlage",
+            "content/lexikon.json#notoeffnungstaster"
+          ]
+        },
+        {
+          "heading": "Brandschutztüren nicht eigenmächtig nachrüsten",
+          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten. Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Für Smart Locks gelten an Brandschutztüren und Fluchttüren besondere Anforderungen an die Ausführung. Bei einer Brandschutztür sehen wir uns diese Ausführung vorab an. Schloss, Beschlag und Zylinder einer Flucht- oder Feuerschutztür müssen zur Tür und zu ihrer Zulassung passen.",
+          "quelle": [
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/lexikon.json#smart-lock",
+            "content/berater/themen/selbst-gemacht.md",
+            "src/components/zutritt/systeme.ts",
+            "content/berater/themen/zutritt-konfigurator.md"
+          ]
+        },
+        {
+          "heading": "Was wir vor Ort prüfen",
+          "text": "Ob ein Beschlag passt, hängt von Türstärke, Schlossart und Dornmaß ab. Das Dornmaß ist zugleich der Abstand bis zur Mitte des Zylinders. Der Zutrittskonfigurator fragt nach besonderen Türen, etwa Garagentor, Tür im Fluchtweg oder Brandschutztür. Ob sich ein Garagentor über einen Leser öffnen lässt, entscheidet sein Antrieb. Das sehen wir uns im Einzelfall an. Für die Arbeit vor Ort brauchen wir Zugang zur Tür und Platz zum Arbeiten an der Tür. Bevor wir arbeiten, weisen Sie bitte nach, dass Sie über das Objekt verfügen dürfen. Welche Nachweise wir benötigen, sagen wir Ihnen bei der Terminbestätigung.",
+          "quelle": [
+            "content/lexikon.json#dornmass",
+            "content/lexikon.json#smart-lock",
+            "content/lexikon.json#arbeiten-vor-ort",
+            "content/berater/themen/zutritt-konfigurator.md",
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Tür elektrisch öffnen: Technik und Voraussetzungen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/elektronische-zutrittsloesungen/konfigurator",
+        "label": "Zutrittskonfigurator starten"
+      },
+      "seo": {
+        "title": "Tür elektrisch öffnen: Technik und Voraussetzungen",
+        "description": "Elektrischer Türöffner, Motorschloss, Wandleser oder Codetastatur: was die Tür braucht, wie Strom und Verkabelung wirken und was bei Fluchttüren gilt.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          },
+          {
+            "href": "/elektronische-zutrittsloesungen",
+            "label": "Elektronische Zutrittslösungen"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/panik-und-fluchttuertechnik",
+            "label": "Fluchttürtechnik"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-motorschloss",
+            "label": "Lexikon: Motorschloss"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "briefkastenschluessel-nachbestellen",
+      "slug": "briefkastenschluessel-nachbestellen",
+      "title": "Briefkastenschlüssel nachbestellen: Code und Nachweis klären",
+      "excerpt": "Die Nummer am Briefkastenschloss bestimmt die Codelinie. Im Mehrfamilienhaus bekommen Sie Nachschlüssel nur mit Nachweis, meist mit der Sicherungskarte. Fehlt die Nummer, hilft der Weg über Schlüssel nach Vorlage.",
+      "topic": "schluessel-nach-code",
+      "body": [
+        {
+          "heading": "Einzelbriefkasten und Briefkastenanlage haben verschiedene Codelinien",
+          "text": "Klären Sie zuerst, ob Sie einen Einzelbriefkasten oder eine Briefkastenanlage haben. Ein Einzelbriefkasten an der Hauswand hat einen Code aus 3 bis 5 Ziffern. Bei einer Briefkastenanlage im Mehrfamilienhaus steht vor den 4 Ziffern ein Buchstabe. Beide Formen gehören also zu verschiedenen Codelinien. Wählen Sie die Linie, die zu Schloss und Code passt, bevor Sie bestellen. Manchen Schlössern liegt beim Kauf eine Codekarte bei, auf der die Schlüsselnummer steht.",
+          "quelle": [
+            "content/code-lines.json#bk-01",
+            "content/code-lines.json#bk-02",
+            "content/lexikon.json#codekarte",
+            "content/tutorials.json#so-funktioniert-schluessel-nach-code"
+          ]
+        },
+        {
+          "heading": "Der Code steht meist am Schloss oder auf dem Schlüsselkopf",
+          "text": "Bei Briefkastenschlössern steht der Code häufig vorn am Schloss. Sie sehen ihn, sobald die Tür offen ist. Viele Schlüssel tragen den Code zusätzlich auf dem Kopf oder am Schaft. Ist er am Schloss nicht lesbar, lohnt der Blick auf den Schlüsselkopf. Bei Schließanlagen und geschützten Systemen steht die Nummer dagegen auf der Sicherungskarte oder im Schließplan. Fotografieren Sie die Stelle bei gutem Licht, damit die Prägung lesbar ist. Sie nennen uns den Code auf Ihrem Schloss oder Schlüssel. Wir prüfen, ob wir danach fertigen können, und melden uns. Ihr Originalschlüssel bleibt bei Ihnen.",
+          "quelle": [
+            "content/guides.json#schluesselcode-finden",
+            "content/lexikon.json#schluesselcode",
+            "content/berater/themen/schluessel-nach-code.md",
+            "content/code-lines.json#bk-01"
+          ]
+        },
+        {
+          "heading": "Im Mehrfamilienhaus braucht es einen Nachweis",
+          "text": "Nachschlüssel gibt es in Wohnanlagen nur mit Nachweis, meist mit der Sicherungskarte. Die Bestätigung gilt etwa für Eigentümer, für Mieter mit Erlaubnis oder für eine Person im Auftrag. Das bestätigen Sie bei jeder Bestellung nach Code. Klären Sie bei der Planung, wo die Sicherungskarte liegt und wer Nachschlüssel bestellen darf. Gehört der Schlüssel zu einer Schließanlage, sagen Sie Ihrem Vermieter oder der Hausverwaltung Bescheid. Im Schließplan sehen Sie, welche Türen ein Schlüssel öffnet, und bei einem Mieterwechsel prüfen Sie die Rückgabe anhand dieses Plans. Im Schließplan steht auch die Nummer, nach der Nachschlüssel gefertigt werden.",
+          "quelle": [
+            "content/branchen.json#wohnungswirtschaft",
+            "content/berater/themen/schluessel-nach-code.md",
+            "content/lexikon.json#schluesselcode",
+            "content/guides.json#schluessel-verloren-wohnung",
+            "content/lexikon.json#schliessplan"
+          ]
+        },
+        {
+          "heading": "Die Sicherungskarte ist der Nachweis für Nachschlüssel",
+          "text": "Die Sicherungskarte ist der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Sie gehört zu Schließanlagen und zu Zylindern mit geschütztem Profil. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Eine Nachbestellung ist ein Nachschlüssel oder ein weiterer Zylinder, den Sie zu einer vorhandenen Anlage bestellen. Nachbestellungen nehmen wir zunächst als Anfrage auf und bearbeiten sie erst nach Prüfung Ihrer Berechtigung.",
+          "quelle": [
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#nachbestellung",
+            "content/berater/themen/schluessel-nach-code.md",
+            "content/berater/themen/berechtigungsnachweis.md"
+          ]
+        },
+        {
+          "heading": "Ohne Nummer hilft Schlüssel nach Vorlage",
+          "text": "Finden Sie keinen Code, nutzen Sie Schlüssel nach Vorlage. Dafür genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Entscheidend sind das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart. Wir prüfen zuerst, ob eine Anfertigung möglich ist. Diese Prüfung ist noch keine Zusage. Ist sie möglich, erhalten Sie eine Freigabe mit Preis, und mit Ihrer Zahlung erteilen Sie den Auftrag. Ist eine sichere Fertigung nur am Original möglich, bitten wir um die Einsendung. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur eingeschränkt nach. Wir melden uns mit einem Angebot oder einer Rückfrage.",
+          "quelle": [
+            "content/guides.json#schluesselcode-finden",
+            "content/lexikon.json#schluessel-nach-vorlage",
+            "content/lexikon.json#anfertigung-nach-kundenangaben",
+            "content/lexikon.json#geschuetztes-profil",
+            "content/berater/themen/schluessel-nach-code.md"
+          ]
+        },
+        {
+          "heading": "Ein Zylindertausch kommt in Betracht, wenn keine Nummer hilft",
+          "text": "In diesem Fall kommt oft ein Austausch des Zylinders in Betracht, das Schloss selbst bleibt. Der Profilzylinder sitzt im Einsteckschloss und wird von der Stulpschraube in der schmalen Kante der Tür gehalten. Für die Bestellung messen Sie Maß A und Maß B ab der Mitte der Stulpschraube, Maß A nach außen und Maß B nach innen. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Ein neuer Zylinder kommt mit neuen Schlüsseln.",
+          "quelle": [
+            "content/guides.json#schluessel-verloren-wohnung",
+            "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung",
+            "content/lexikon.json#stulpschraube",
+            "content/lexikon.json#mass-a-und-b"
+          ]
+        },
+        {
+          "heading": "Die Anfertigung richtet sich nach Ihren Angaben",
+          "text": "Die Anfertigung erfolgt nach Ihrer Angabe, deshalb prüfen Sie den Code vor dem Absenden sorgfältig. Zu Ihren Angaben gehören Code, Vorlage, Maße, Funktionen und Schlüsselanzahl. Jeder Schlüssel wird je Stück nach dem angegebenen Code gefertigt, und die Fertigung erfolgt anhand des aufgedruckten Codes. Die Anzahl der Schlüssel wählen Sie in der Bestellung, und jeder wird einzeln nach dem Code gefertigt. Ein Foto ist bei Briefkastenschlüsseln freiwillig. Es hilft uns, Profil und Beschriftung vor der Fertigung abzugleichen.",
+          "quelle": [
+            "content/lexikon.json#anfertigung-nach-kundenangaben",
+            "content/code-lines.json",
+            "content/lexikon.json#schluesselcode",
+            "content/tutorials.json#so-funktioniert-schluessel-nach-code"
+          ]
+        },
+        {
+          "heading": "Code, Stückzahl und Nachweis halten Sie bereit",
+          "text": "Bereiten Sie drei Dinge vor: den Code, die Stückzahl und den Nachweis. Bei der Anfrage nennen Sie Hersteller oder Schloss, den Code und die Stückzahl. Sie bestätigen außerdem, dass Sie den Schlüssel nachmachen lassen dürfen. Die Prüfung des Berechtigungsnachweises findet vor Beginn der Arbeit statt. Bei der Bestellung geben Sie den Code ein, wählen die Stückzahl und bezahlen. Bei einem geschützten Profil laden Sie ein Foto der Sicherungskarte hoch. Danach fertigen wir den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen. Ihren Originalschlüssel müssen Sie dafür nicht einsenden.",
+          "quelle": [
+            "content/berater/themen/schluessel-nach-code.md",
+            "content/tutorials.json#so-funktioniert-schluessel-nach-code",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/code-lines.json#bk-01"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Briefkastenschlüssel nachbestellen: Code und Nachweis klären",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schluessel-nach-code",
+        "label": "Schlüssel nach Code"
+      },
+      "seo": {
+        "title": "Briefkastenschlüssel nachbestellen: Code und Nachweis",
+        "description": "Schlüsselnummer am Briefkasten finden, Nachweis im Mehrfamilienhaus klären und wissen, wann Schlüssel nach Vorlage oder ein Zylindertausch hilft.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber/schluesselcode-finden",
+            "label": "Wo finde ich den Schlüsselcode?"
+          },
+          {
+            "href": "/schluessel-nach-vorlage",
+            "label": "Schlüssel nach Vorlage"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-sicherungskarte",
+            "label": "Sicherungskarte im Lexikon"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "moebelschluessel-und-spindschluessel",
+      "slug": "moebelschluessel-und-spindschluessel",
+      "title": "Möbel- und Spindschlüssel nach Nummer: Code richtig lesen",
+      "excerpt": "Büroschrank, Spind und Garderobe haben eigene Codelinien mit eigenem Format. Wer Buchstaben und Ziffern richtig liest, wählt die passende Linie. Ein Foto hilft bei der Abklärung, ein Schlosstausch bei verlorenen Hauptschlüsseln.",
+      "topic": "schluessel-nach-code",
+      "body": [
+        {
+          "heading": "Die Codefundstelle liegt meist am Schloss oder am Schlüssel",
+          "text": "Bei Schlössern an Möbeln und Spinden steht der Code häufig vorn am Schloss. Sie sehen ihn, sobald die Tür offen ist. Viele Schlüssel tragen den Code zusätzlich auf dem Kopf oder am Schaft. Bei Schließanlagen und geschützten Systemen steht die Nummer dagegen auf der Sicherungskarte oder im Schließplan. Manchen Schlössern liegt beim Kauf eine Codekarte bei, auf der die Schlüsselnummer steht. Die Codelinien für Büroschrank, Rollcontainer und Umkleidespind beschreiben den Code meist direkt auf dem Schloss oder auf dem Schlüsselkopf. Fotografieren Sie die Stelle bei gutem Licht, damit die Prägung lesbar ist.",
+          "quelle": [
+            "content/guides.json#schluesselcode-finden",
+            "content/lexikon.json#schluesselcode",
+            "content/lexikon.json#codekarte",
+            "content/code-lines.json"
+          ]
+        },
+        {
+          "heading": "Das Format der Codelinie legt Buchstaben und Ziffern fest",
+          "text": "Das Format der Codelinie entscheidet, wie Sie den Code lesen. Beim Büroschrank stehen drei bis vier Ziffern, ohne Buchstaben davor. Beim Schreibtisch stehen ein oder zwei Buchstaben vor drei Ziffern. Bei der Vitrine steht ein Buchstabe vorn, danach zwei bis drei Ziffern. Beim Betriebsspind steht ein Buchstabe vor drei Ziffern. Beim Schulspind stehen zwei Ziffern vor einem Bindestrich und drei danach, und dieser Bindestrich gehört zum Code. Schreiben Sie den Code so ab, wie er am Schloss steht, mit Buchstaben, Ziffern und Bindestrich.",
+          "quelle": [
+            "content/code-lines.json"
+          ]
+        },
+        {
+          "heading": "Die Codelinie richtet sich nach dem Möbel",
+          "text": "Auf der Seite Schlüssel nach Code stehen alle Codelinien mit Hersteller, Codebereich und Preis. Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt. Büroschrank und Rollcontainer haben eine eigene Linie, Schreibtisch und Sideboard eine andere. Die Vitrine im Glasschrank hat wieder ein anderes Format. Der Umkleidespind in Sport und Verein hat eine eigene Linie, und der Betriebsspind im Sozialraum ebenso. Schreibtisch und Sideboard gehören zum Möbel- und Büroschloss, der Umkleidespind zum Spind- und Garderobenschloss. Bei jeder Linie fertigen wir anhand des aufgedruckten Codes.",
+          "quelle": [
+            "content/tutorials.json#so-funktioniert-schluessel-nach-code",
+            "content/code-lines.json"
+          ]
+        },
+        {
+          "heading": "Mehrere Schlüssel nach Code ersetzen keine Schließanlage",
+          "text": "Im Bestellvorgang wählen Sie die Stückzahl, und die Menge ist für jede Codelinie begrenzt. Jeder Schlüssel wird je Stück nach dem angegebenen Code gefertigt. Eine Gleichschließung unterscheidet nicht zwischen Personen. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Im Schließplan stehen die Türen in den Zeilen und die Schlüssel in den Spalten. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Ein Hauptschlüssel öffnet dagegen alle ihm zugeordneten Türen, das ist typisch für Betriebe und Verwaltungen. Der Schließplan wird vor der Fertigung abgestimmt.",
+          "quelle": [
+            "content/code-lines.json",
+            "content/lexikon.json#gleichschliessend",
+            "content/lexikon.json#schliessplan",
+            "content/lexikon.json#hauptschluessel",
+            "content/tutorials.json#so-funktioniert-schluessel-nach-code"
+          ]
+        },
+        {
+          "heading": "Ein Foto klärt Profil und Beschriftung vor der Fertigung",
+          "text": "Bei Möbel- und Spindschlössern ist das Foto freiwillig. Es hilft uns, Profil und Beschriftung vor der Fertigung abzugleichen. Das Schlüsselprofil ist die Form des Schlüssels im Querschnitt, und es muss zum Schlüsselkanal im Zylinder passen. Welcher Rohling passt, ergibt sich aus dem Profil, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Ein Schlüsselrohling ist ein noch ungefräster Schlüssel. Fehlt der Code ganz, genügen drei Fotos für Schlüssel nach Vorlage, und Ihr Schlüssel bleibt bei Ihnen. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur eingeschränkt nach.",
+          "quelle": [
+            "content/code-lines.json",
+            "content/lexikon.json#schluesselprofil",
+            "content/lexikon.json#schluesselrohling",
+            "content/lexikon.json#schluessel-nach-vorlage",
+            "content/lexikon.json#geschuetztes-profil"
+          ]
+        },
+        {
+          "heading": "Ein verlorener Schlüssel verlangt nicht automatisch einen Tausch",
+          "text": "Entscheidend ist, ob ein Finder den Schlüssel zuordnen kann. Hing eine Adresse oder ein beschrifteter Anhänger am Schlüsselbund, sollten Sie handeln. Geht ein Hauptschlüssel bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden. Bei einer Schließanlage betrifft der Verlust nicht nur eine Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid. Gleichschließende Zylinder lassen sich mit demselben Schlüssel schließen, wenn sie zusammen gefertigt werden. Bewahren Sie die Sicherungskarte getrennt von den Schlüsseln auf.",
+          "quelle": [
+            "content/guides.json#schluessel-verloren-wohnung",
+            "content/lexikon.json#hauptschluessel",
+            "content/lexikon.json#gleichschliessend",
+            "content/lexikon.json#sicherungskarte",
+            "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung"
+          ]
+        },
+        {
+          "heading": "Der Berechtigungsnachweis gilt bei jeder Bestellung nach Code",
+          "text": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Ein Berechtigungsnachweis soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Bei geschützten Profilen braucht es zusätzlich einen Nachweis, etwa die Sicherungskarte. Bei Schließanlagen ist die Sicherungskarte der Nachweis, und die Prüfung findet vor Beginn der Arbeit statt. Wir prüfen das im Einzelfall und sagen Ihnen das Ergebnis. Nachbestellungen nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung. Ohne Code gilt der Weg über Schlüssel nach Vorlage, und die Prüfung ist dort noch keine Zusage.",
+          "quelle": [
+            "content/lexikon.json#schluesselcode",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#nachbestellung",
+            "content/lexikon.json#anfertigung-nach-kundenangaben",
+            "content/berater/themen/berechtigungsnachweis.md"
+          ]
+        },
+        {
+          "heading": "Die Anfertigung folgt Ihrer Eingabe",
+          "text": "Die Anfertigung erfolgt nach Ihrer Angabe, deshalb prüfen Sie den Code vor dem Absenden sorgfältig. Zu Ihren Angaben gehören Code, Vorlage, Maße, Funktionen und Schlüsselanzahl. Vergleichen Sie die Eingabe Zeichen für Zeichen mit dem Code am Schloss oder auf dem Schlüssel. Die Codelinie für Ihr Möbel gibt das Format vor, und der Hinweis zur Eingabe nennt es Ihnen. Wenn der Code unklar bleibt, melden wir uns mit einer Rückfrage, bevor wir fertigen. Ihren Originalschlüssel müssen Sie dafür nicht einsenden.",
+          "quelle": [
+            "content/lexikon.json#anfertigung-nach-kundenangaben",
+            "content/code-lines.json",
+            "content/berater/themen/schluessel-nach-code.md",
+            "content/tutorials.json#so-funktioniert-schluessel-nach-code"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Möbel- und Spindschlüssel nach Nummer: Code richtig lesen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schluessel-nach-code",
+        "label": "Schlüssel nach Code"
+      },
+      "seo": {
+        "title": "Möbel- und Spindschlüssel nach Code bestellen",
+        "description": "Büroschrank, Spind und Garderobe: wo die Nummer steht, wie Sie Buchstaben und Ziffern lesen und wann ein Foto oder ein Schlosstausch hilft.",
+        "internalLinks": [
+          {
+            "href": "/schluessel-nach-code",
+            "label": "Schlüssel nach Code"
+          },
+          {
+            "href": "/schluessel-nach-vorlage",
+            "label": "Schlüssel nach Vorlage"
+          },
+          {
+            "href": "/ratgeber/schluesselcode-finden",
+            "label": "Wo finde ich den Schlüsselcode?"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "schluessel-nachmachen-lassen",
+      "slug": "schluessel-nachmachen-lassen",
+      "title": "Schlüssel nachmachen lassen nach Vorlage: was geht und was nicht",
+      "excerpt": "Nach Vorlage fertigen wir einen Schlüssel an, wenn kein Code vorliegt. Drei Fotos genügen für die erste Prüfung, und Ihr Schlüssel bleibt bei Ihnen. Entscheidend sind Profil, Rohling und Beschriftung, und geschützte Profile brauchen einen Nachweis.",
+      "topic": "schluessel-nach-vorlage",
+      "body": [
+        {
+          "heading": "Nach Vorlage fertigen wir ohne Code",
+          "text": "Ein Schlüssel nach Vorlage entsteht, wenn kein Code vorliegt. Als Vorlage dient dann ein vorhandener Schlüssel. Für die erste Prüfung genügen drei Fotos, und Ihr Schlüssel bleibt bei Ihnen. Mit dem Absenden der Anfrage entsteht noch kein Auftrag und kein Vertrag. Ist die Anfertigung möglich, erhalten Sie eine Freigabe mit Preis. Die Freigabe allein ist noch keine Fertigungszusage, denn erst Ihre Zahlung erteilt den Auftrag. Trägt Ihr Schloss einen Code, fertigen wir nach diesem Code. Ihren Schlüssel müssen Sie dafür nicht fotografieren. Den Nachweis, dass Sie ihn nachmachen lassen dürfen, brauchen wir trotzdem. Prüfen Sie vor dem Absenden die Angaben zu Code, Vorlage, Maßen, Funktionen und Schlüsselanzahl.",
+          "quelle": [
+            "content/berater/themen/schluessel-nach-vorlage.md",
+            "content/lexikon.json#schluessel-nach-vorlage",
+            "content/lexikon.json#anfertigung-nach-kundenangaben",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        },
+        {
+          "heading": "Drei Aufnahmen und eine Beschriftung",
+          "text": "Wir brauchen drei Aufnahmen. Die Vorderseite zeigt den Schlüssel flach von oben, mit Kopf und Bart vollständig im Bild. Die Rückseite zeigt denselben Schlüssel gewendet, mit gleichem Abstand und gleichem Untergrund. Viele Schlüssel tragen nur auf einer Seite eine Beschriftung. Von vorne auf die Spitze fotografiert, erkennen wir den Profilquerschnitt. Legen Sie den Schlüssel auf einen hellen, einfarbigen Untergrund und fotografieren Sie ohne Blitz. Die Fotos sollen scharf und hell sein, und der Schlüssel soll das Bild fast ganz ausfüllen. Zahlen und Buchstaben auf Kopf, Bart oder Schaft helfen uns sehr. Fotografieren Sie kleine Prägungen aus der Nähe und tragen Sie sie im Formular als Text ein.",
+          "quelle": [
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx",
+            "content/tutorials.json#schluessel-richtig-fotografieren"
+          ]
+        },
+        {
+          "heading": "Profil, Rohling und Beschriftung entscheiden",
+          "text": "Entscheidend sind drei Dinge: das Profil, die Form des Rohlings und die Beschriftung auf Kopf oder Bart. Das Profil ist die Form des Schlüssels im Querschnitt. Es muss zum Schlüsselkanal im Zylinder passen, sonst lässt sich der Schlüssel nicht einstecken. Erst danach wird die Schließung eingefräst. Die Einschnitte für die Zuhaltungen sind etwas anderes als das Profil. Zwei Schlüssel können dasselbe Profil und trotzdem verschiedene Schließungen haben. Bei Autoschlüsseln muss der Rohling zusätzlich die Elektronik aufnehmen können, etwa den Transponder. Schließwerte lesen wir nicht aus Fotos ab.",
+          "quelle": [
+            "content/lexikon.json#schluesselprofil",
+            "content/lexikon.json#schluesselrohling",
+            "content/berater/themen/schluessel-nach-vorlage.md",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        },
+        {
+          "heading": "Wann das Original zur Werkstatt muss",
+          "text": "Ist eine sichere Fertigung nur am Original möglich, bitten wir Sie um die Einsendung. Bei ungewöhnlichen Profilen oder unleserlichen Prägungen ist das der Fall. Sie können den Schlüssel auch gleich einschicken, ohne vorher Fotos zu senden. Wer das tut, meldet die Einsendung an und bekommt einen Begleitschein. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen. Die Fotos dienen nur der Identifikation und Prüfung.",
+          "quelle": [
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx",
+            "content/tutorials.json#schluessel-richtig-fotografieren",
+            "content/lexikon.json#begleitschein",
+            "content/lexikon.json#schluessel-einschicken",
+            "content/berater/themen/schluessel-einschicken.md"
+          ]
+        },
+        {
+          "heading": "Geschützte Profile brauchen einen Nachweis",
+          "text": "Ein geschütztes Profil bedeutet, dass der Hersteller die Form des Schlüssels rechtlich schützen ließ, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Ein Patent läuft nach einer festen Zeit aus, doch wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Solche Schlüssel fertigen wir nur eingeschränkt nach. Je nach System brauchen wir einen Nachweis, oder der Weg führt über den Hersteller. Das prüfen wir im Einzelfall und sagen Ihnen das Ergebnis.",
+          "quelle": [
+            "content/lexikon.json#geschuetztes-profil",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        },
+        {
+          "heading": "Bart und Buntbart: Vorlage und Maße",
+          "text": "Bei einem Bartschlüssel ist der Bart der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder. Beim Autoschlüssel fräsen wir den mechanischen Bart nach Vorlage oder nach Fahrzeugdaten. Die Elektronik ist ein eigener Schritt. Anlernen heißt, dass der Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Der Buntbartschlüssel bewegt den Riegel direkt, ohne Profilzylinder. Für die Bestellung zählen deshalb die Maße des Schlosses: Dornmaß, Entfernung und Stulpmaß.",
+          "quelle": [
+            "content/lexikon.json#bartschluessel",
+            "content/lexikon.json#buntbartschluessel",
+            "content/lexikon.json#anlernen",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        },
+        {
+          "heading": "Wendeschlüssel und Angaben vor dem Absenden",
+          "text": "Ein Wendeschlüssel lässt sich in beiden Lagen in den Zylinder stecken. Dafür ist die Codierung auf beiden Seiten gleich angelegt. Bei vielen Wendeschlüsseln sitzt sie als Bohrmulden auf den flachen Seiten, bei anderen als Einschnitte an beiden Kanten. Gefertigt wird nach den Angaben auf dem Schlüssel oder am eingesendeten Original. Schlüssel nach Vorlage entstehen eigens nach Ihren Angaben. Wo der Code steht und wie Sie einen Zylinder messen, erklären unsere Ratgeber.",
+          "quelle": [
+            "content/lexikon.json#wendeschluessel",
+            "content/lexikon.json#anfertigung-nach-kundenangaben",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        },
+        {
+          "heading": "Nachweis vorbereiten, bevor Sie anfragen",
+          "text": "Ein Berechtigungsnachweis zeigt, dass Sie den Schlüssel bekommen dürfen. Er soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Bei Zylindern mit geschütztem Profil ist die Sicherungskarte dieser Nachweis. Bewahren Sie die Karte getrennt von den Schlüsseln auf, denn ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Für Nachschlüssel zu Schließanlagen und für Schlüssel mit geschütztem Profil gehört ein Foto der Sicherungskarte zur Anfrage. Für Autoschlüssel sind ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I der Nachweis. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht oder Bestätigung des Halters dazu. Die Prüfung findet vor Beginn der Arbeit statt.",
+          "quelle": [
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#vollmacht",
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schlüssel nachmachen lassen nach Vorlage: was geht und was nicht",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schluessel-nach-vorlage/anfrage",
+        "label": "Schlüssel prüfen lassen"
+      },
+      "seo": {
+        "title": "Schlüssel nachmachen lassen nach Vorlage",
+        "description": "Welche Schlüssel nach Vorlage gehen, welche Fotos wir brauchen und wann geschützte Profile einen Nachweis verlangen. Mit Entscheidungshilfen zum Ablauf.",
+        "internalLinks": [
+          {
+            "href": "/schluessel-nach-vorlage/anfrage",
+            "label": "Schlüssel prüfen lassen"
+          },
+          {
+            "href": "/tutorials/schluessel-richtig-fotografieren",
+            "label": "Schlüssel richtig fotografieren"
+          },
+          {
+            "href": "/kundenservice/berechtigungsnachweis",
+            "label": "Berechtigungsnachweis"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "schluessel-einschicken-ablauf",
+      "slug": "schluessel-einschicken-ablauf",
+      "title": "Schlüssel einschicken: Ablauf von der Anmeldung bis zur Rücksendung",
+      "excerpt": "Sie melden die Einsendung online an und schicken den Schlüssel mit Begleitschein. Wichtig sind Vorgangsnummer, gepolsterte Verpackung und eine Versandart mit Sendungsverfolgung. Original und Kopien kommen danach zu Ihnen zurück.",
+      "topic": "schluessel-nach-vorlage",
+      "body": [
+        {
+          "heading": "Erst anmelden, dann einschicken",
+          "text": "Die Einsendung melden Sie online an, in fünf Schritten. Dabei geben Sie an, was Sie einschicken, welchen Nachweis Sie haben, welche Versandart Sie wählen und wohin die Rücksendung soll. Danach laden Sie den Begleitschein als PDF herunter und drucken ihn aus. Sie können den Schlüssel auch gleich einschicken, ohne vorher Fotos zu senden. Wer das tut, meldet die Einsendung an und bekommt einen Begleitschein.",
+          "quelle": [
+            "content/berater/themen/schluessel-einschicken.md",
+            "content/tutorials.json#schluessel-richtig-einschicken",
+            "content/lexikon.json#begleitschein",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        },
+        {
+          "heading": "Der Begleitschein trägt Ihre Vorgangsnummer",
+          "text": "Der Begleitschein trägt Ihre Vorgangsnummer und Ihre Rücksendeanschrift. Die Vorgangsnummer ist die Nummer, unter der wir Ihren Auftrag führen. Sie steht außerdem auf der Bestätigung nach dem Absenden und in unseren E-Mails zu Ihrem Auftrag. Mit der Vorgangsnummer und Ihrer E-Mail rufen Sie den Stand Ihres Auftrags ab. Die Seite finden Sie unter Stand Ihres Auftrags im Bereich Service und Termin. Die Vorgangsnummer steht unter anderem in der Freigabe. Ohne Begleitschein oder Vorgangsnummer können wir eine Sendung keinem Auftrag zuordnen. Der Begleitschein ist das Dokument, das Sie bei einer Einsendung zu einem Schlüssel mitschicken.",
+          "quelle": [
+            "content/lexikon.json#begleitschein",
+            "content/lexikon.json#vorgangsnummer",
+            "content/lexikon.json#stand-des-auftrags",
+            "content/berater/themen/schluessel-einschicken.md"
+          ]
+        },
+        {
+          "heading": "Nur die betreffenden Schlüssel gehören in die Sendung",
+          "text": "Schicken Sie nur die betreffenden Schlüssel, ohne Schlüsselring und Anhänger. Legen Sie den Begleitschein in die Sendung. Schlüssel mit Sicherungskarte oder geschütztem Profil fertigen wir nur gegen die Karte. Die Karte zeigt, dass Sie den Schlüssel nachmachen lassen dürfen. Bei der Anmeldung laden Sie deshalb ein Foto der Karte hoch. Haben Sie kein Foto hochgeladen, legen Sie eine Kopie der Karte bei. Die Karte selbst behalten Sie und bewahren sie getrennt von den Schlüsseln auf. Je nach System ist zusätzlich der Weg über den Hersteller nötig. Das prüfen wir im Einzelfall.",
+          "quelle": [
+            "src/app/(site)/schluessel-einschicken/page.tsx",
+            "content/berater/themen/schluessel-einschicken.md",
+            "content/tutorials.json#schluessel-richtig-einschicken",
+            "content/lexikon.json#sicherungskarte"
+          ]
+        },
+        {
+          "heading": "Den Schlüssel gepolstert verpacken",
+          "text": "Legen Sie den Schlüssel nicht lose in einen einfachen Papierumschlag. Verpacken Sie ihn gepolstert beziehungsweise stabil. Mit Schlüssel einschicken geben Sie uns ein Original, von dem wir Kopien anfertigen. Nach der Anfertigung kommt dieses Original mit den Kopien zu Ihnen zurück. Ein Schlüssel im unverfolgten Brief ist bei Verlust nicht auffindbar. Die Anschrift steht auf Ihrem Begleitschein. Legen Sie den Begleitschein bei. Lassen Sie den Schlüssel zuerst anhand von Fotos prüfen, bleibt er vorerst bei Ihnen. Die Fotos dienen nur der Identifikation und Prüfung.",
+          "quelle": [
+            "content/tutorials.json#schluessel-richtig-einschicken",
+            "content/berater/themen/schluessel-einschicken.md",
+            "content/lexikon.json#schluessel-einschicken",
+            "src/app/(site)/schluessel-einschicken/page.tsx",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        },
+        {
+          "heading": "DHL Paket eignet sich für wertvolle Originalschlüssel",
+          "text": "Für wertvolle Originalschlüssel empfehlen wir DHL Paket mit Sendungsverfolgung, abgegeben in Filiale oder Paketshop. Wählen Sie einen Versand mit Sendungsverfolgung und einer Haftung, die zum Wert Ihres Schlüssels passt. Einschreiben Einwurf ist eine Briefoption für weniger wertvolle Schlüssel, und die Zustellung ist dokumentiert. Die Haftung gilt je Sendung nach den Bedingungen des Versanddienstes. Im Schadensfall ist der Wert nachzuweisen. Das Porto für den Weg zu uns zahlen Sie bei der Post. Die Seite zeigt die Versandarten, die der Betrieb anbietet, und vor dem Absenden die Kosten je Versandart.",
+          "quelle": [
+            "content/berater/themen/schluessel-einschicken.md",
+            "src/lib/versand/varianten.ts",
+            "src/app/(site)/schluessel-einschicken/page.tsx"
+          ]
+        },
+        {
+          "heading": "Einschreiben Wert ist nur für Sonderfälle gedacht",
+          "text": "Einschreiben Wert ist nur für geeignete Sonderfälle gedacht. Sie geben den Brief in einer Filiale der Post ab und bewahren den Einlieferungsbeleg auf. Ob ein Schlüssel als Wertgegenstand gilt, klären Sie vorher mit der Post. Die Versandart wählen Sie in der Anmeldung. Die Seite nennt die Haftung je Versandart als Zahl.",
+          "quelle": [
+            "content/berater/themen/schluessel-einschicken.md",
+            "src/lib/versand/varianten.ts",
+            "src/app/(site)/schluessel-einschicken/page.tsx",
+            "content/tutorials.json#schluessel-richtig-einschicken"
+          ]
+        },
+        {
+          "heading": "Die Freigabe kommt vor der Zahlung",
+          "text": "Bei Eingang prüfen wir den Schlüssel. Den Preis für die Kopien nennen wir Ihnen nach der Prüfung mit der Freigabe, bevor Sie etwas bezahlen. Ist die Anfertigung möglich, erhalten Sie die Freigabe mit Preis und einem persönlichen Zahlungslink. Die Freigabe allein ist noch keine Fertigungszusage. Mit Ihrer Zahlung erteilen Sie den Auftrag, erst danach fertigen wir die Kopie. Die Dauer hängt vom Schlüsseltyp und von der Qualität der Fotos ab. Wir melden uns, sobald die Prüfung abgeschlossen ist. Mit dem Stand des Auftrags sehen Sie, wie weit Ihre Einsendung ist.",
+          "quelle": [
+            "content/tutorials.json#schluessel-richtig-einschicken",
+            "src/app/(site)/schluessel-einschicken/page.tsx",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx",
+            "content/lexikon.json#vorgangsnummer",
+            "content/lexikon.json#stand-des-auftrags"
+          ]
+        },
+        {
+          "heading": "Original und Kopien kommen zurück",
+          "text": "Nach einer Anfertigung kommt Ihr Original zusammen mit den Kopien zurück. Auf Wunsch kommen beide getrennt voneinander. Die Rücksendung geht an eine Anschrift in Deutschland, die Sie im Formular angeben. Die Versandart für die Rücksendung stimmen wir vorher mit Ihnen ab. Sie können dafür die Rücksendeanschrift nutzen, die auf Ihrem Begleitschein steht. Sobald die Sendung unterwegs ist, bekommen Sie eine E-Mail. Legen Sie Ihre Vorgangsnummer der Rücksendung bei, damit wir sie zuordnen können. Den Stand Ihrer Einsendung sehen Sie unter Stand des Vorgangs.",
+          "quelle": [
+            "content/lexikon.json#ruecksendung",
+            "content/lexikon.json#begleitschein",
+            "content/berater/themen/schluessel-einschicken.md",
+            "content/tutorials.json#schluessel-richtig-einschicken"
+          ]
+        },
+        {
+          "heading": "Fotos und Nachweise werden nach festen Fristen gelöscht",
+          "text": "Für Ihren Auftrag brauchen wir Unterlagen. Dateien werden schon beim Auswählen im Formular an uns übertragen. Intern sehen die Dateien nur die dafür berechtigten Personen. Die Dateien löschen wir nach festen Fristen, die ab dem Hochladen gelten. Die Fotos werden ausschließlich für Ihren Vorgang verwendet und danach gelöscht. Fahrzeugschein und Sicherungskarte dienen zusätzlich als Nachweis, dass Sie berechtigt sind. Falls vorhanden, kommt eine Kopie der Sicherungskarte oder des Berechtigungsnachweises dazu. Je besser die Fotos, desto sicherer können wir Schlüsselart und Machbarkeit bestimmen. Die einzelnen Fristen stehen auf der Seite Unterlagen und Datenschutz.",
+          "quelle": [
+            "content/lexikon.json#datenschutz-bei-unterlagen",
+            "src/app/(site)/kundenservice/unterlagen-und-datenschutz/page.tsx",
+            "src/app/(site)/schluessel-nach-vorlage/page.tsx"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schlüssel einschicken: Ablauf von der Anmeldung bis zur Rücksendung",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schluessel-einschicken/anmelden",
+        "label": "Einsendung anmelden"
+      },
+      "seo": {
+        "title": "Schlüssel einschicken: Ablauf Schritt für Schritt",
+        "description": "Einsendung anmelden, Begleitschein beilegen, gepolstert verpacken und mit Sendungsverfolgung senden. So verläuft die Einsendung bis zur Rücksendung.",
+        "internalLinks": [
+          {
+            "href": "/schluessel-einschicken/anmelden",
+            "label": "Einsendung anmelden"
+          },
+          {
+            "href": "/tutorials/schluessel-richtig-einschicken",
+            "label": "Schlüssel richtig einschicken"
+          },
+          {
+            "href": "/kundenservice/unterlagen-und-datenschutz",
+            "label": "Unterlagen und Datenschutz"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "zweitschluessel-auto",
+      "slug": "zweitschluessel-auto",
+      "title": "Zweitschlüssel fürs Auto: früh anfertigen lassen",
+      "excerpt": "Solange noch ein Schlüssel funktioniert, ist ein Zweitschlüssel am günstigsten. Dieser Ratgeber zeigt, welche Unterlagen, Fotos und Angaben wir brauchen und wann das Fahrzeug bei uns stehen muss.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Ein Zweitschlüssel lohnt sich vor dem Verlust",
+          "text": "Solange noch ein Schlüssel funktioniert, ist ein neuer Schlüssel am günstigsten. Ein Zweitschlüssel ist ein weiterer Schlüssel für Ihr Fahrzeug, solange noch mindestens einer funktioniert. Ist dagegen gar kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln. Deshalb lohnt es sich, den Zweitschlüssel anzufertigen, bevor etwas passiert. Wir fertigen einen Zweitschlüssel oder Ersatzschlüssel für Ihr Fahrzeug an. Ist der Schlüssel verloren, brauchen Sie zum Weiterfahren einen Ersatzschlüssel. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Ohne funktionierenden Schlüssel braucht es mehr Vorarbeit, und dann brauchen wir auch Ihre Fahrzeugpapiere.",
+          "quelle": [
+            "content/lexikon.json#zweitschluessel",
+            "content/car-key-services.json#zweitschluessel",
+            "content/lexikon.json#ersatzschluessel",
+            "content/guides.json#autoschluessel-verloren-was-tun"
+          ]
+        },
+        {
+          "heading": "Mit einem funktionierenden Schlüssel geht es einfacher",
+          "text": "Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer. Dann schicken Sie uns Fotos davon, damit wir Machbarkeit und Preis einordnen können. Anhand der Fotos erkennen wir Bauform, Profil und Elektronik. Ein vorhandener Schlüssel dient außerdem als Vorlage für den Bart, zusammen mit geeigneten Fahrzeugdaten. Auf den Fotos müssen Profil und Fräsungen erkennbar sein. Ist kein Schlüssel mehr da, auch kein defekter, entfallen die Schlüsselfotos. Dann fehlt die Vorlage, und wir stützen uns auf geeignete Fahrzeugdaten. Der Fahrzeugschein bleibt Pflicht, auch wenn keine Schlüsselfotos vorliegen.",
+          "quelle": [
+            "content/guides.json#autoschluessel-verloren-was-tun",
+            "content/lexikon.json#bartschluessel",
+            "content/tutorials.json#autoschluessel-richtig-fotografieren",
+            "content/lexikon.json#fahrzeugschein"
+          ]
+        },
+        {
+          "heading": "Rohling, Bart und Elektronik sind getrennte Teile",
+          "text": "Ein Schlüsselrohling ist ein noch ungefräster Schlüssel mit Kopf und Profil. Welcher Rohling passt, ergibt sich aus dem Profil, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder. Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder. Bei Autoschlüsseln fräsen wir den Bart nach Vorlage oder nach Fahrzeugdaten. Passt der Bart, heißt das noch nicht, dass der Motor startet.",
+          "quelle": [
+            "content/lexikon.json#schluesselrohling",
+            "content/lexikon.json#bartschluessel",
+            "content/lexikon.json#wegfahrsperre",
+            "content/berater/themen/autoschluessel.md"
+          ]
+        },
+        {
+          "heading": "Fotos und Fahrzeugschein bereiten die Anfrage vor",
+          "text": "Für die Anfrage brauchen wir drei Aufnahmen des Schlüssels: Vorderseite, Rückseite und die Spitze von vorne. Fotografieren Sie senkrecht von oben, ohne Blitz und auf einem hellen, einfarbigen Untergrund. Auf der Rückseite stehen oft Herstellernummern und Teilenummern, die wir für die Zuordnung brauchen. Stehen auf dem Schlüssel Nummern oder ein Logo, hilft eine Nahaufnahme davon bei der Zuordnung. Die Nahaufnahme ist freiwillig. Einen Klappschlüssel fotografieren Sie ausgeklappt. Zum Fahrzeugschein gehört die Zulassungsbescheinigung Teil I, die Sie vollständig und lesbar hochladen. Angaben, die für den Nachweis nicht nötig sind, dürfen Sie unkenntlich machen.",
+          "quelle": [
+            "content/tutorials.json#autoschluessel-richtig-fotografieren",
+            "content/tutorials.json#angaben-im-fahrzeugschein",
+            "content/lexikon.json#fahrzeugidentifizierungsnummer",
+            "content/lexikon.json#fahrzeugschein"
+          ]
+        },
+        {
+          "heading": "Ausweis, Fahrzeugschein und Vollmacht als Nachweis",
+          "text": "Ein Berechtigungsnachweis zeigt, dass Sie den Schlüssel bekommen dürfen. Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Für einen Fahrzeugschlüssel zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge. Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu und ersetzt diese Unterlagen nicht. Der Nachweis soll verhindern, dass Unbefugte Schlüssel bekommen. Das schützt Sie und uns. Die Prüfung findet vor Beginn der Arbeit statt.",
+          "quelle": [
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#vollmacht",
+            "content/berater/themen/berechtigungsnachweis.md",
+            "content/lexikon.json#fahrzeugschein"
+          ]
+        },
+        {
+          "heading": "Das Fahrzeug muss zum Anlernen bei uns stehen",
+          "text": "Einen Zweitschlüssel gibt es für mechanische Schlüssel, Funkschlüssel, Klappschlüssel, Smart Key und Keyless. Ein Zweitschlüssel mit Funk oder Transponder wird meist am Fahrzeug angelernt. Auf der Markenseite sehen Sie je Modell, ob das Fahrzeug zum Anlernen bei uns sein muss. Rein mechanische Arbeiten am Bart brauchen das Fahrzeug nicht. Das Fahrzeug muss fahrbereit sein oder bei uns abgestellt werden können. Die Fahrzeugbatterie muss genug Spannung haben. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden. Deshalb nehmen Sie alle Schlüssel mit zum Termin. Das Anlernen geht nur am Fahrzeug. Ein eingeschickter Schlüssel wird dadurch nicht fahrbereit.",
+          "quelle": [
+            "content/car-key-services.json#zweitschluessel",
+            "content/lexikon.json#anlernen",
+            "content/lexikon.json#wegfahrsperre",
+            "src/app/(site)/autoschluessel/programmieren/page.tsx",
+            "content/berater/themen/autoschluessel-marken-und-modelle.md"
+          ]
+        },
+        {
+          "heading": "Typische Fehler beim Zweitschlüssel",
+          "text": "Der erste Fehler ist, ohne Vorprüfung auf einen Zweitschlüssel zu hoffen. Wir tragen den Schlüssel im Steuergerät ein, also im Rechner des Fahrzeugs. Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab. Wir sagen Ihnen ehrlich, ob wir sie übernehmen können. Der zweite Fehler ist ein zu knapp geplanter Termin. Planen Sie für den Termin Zeit ein. Den Termin fragen Sie über die Anfrage an. Ein Standardtermin hat eine festgelegte Dauer. Bei aufwendigeren Systemen planen wir in der Anfrage mehr Zeit ein.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/programmieren/page.tsx",
+            "content/lexikon.json#anlernen",
+            "content/lexikon.json#zweitschluessel",
+            "content/berater/themen/notoeffnung-und-service.md"
+          ]
+        },
+        {
+          "heading": "Die Anfrage braucht Fahrzeug, Fotos und Fahrzeugschein",
+          "text": "Legen Sie Marke, Modell und Baujahr des Fahrzeugs bereit. Damit können wir Machbarkeit und Preis einordnen. Dazu kommen die Fotos des Schlüssels, der Fahrzeugschein und, falls nötig, die Vollmacht. Die Fahrzeugidentifizierungsnummer steht in der Zulassungsbescheinigung Teil I in Feld E. Sie besteht aus Ziffern und Buchstaben. Die Buchstaben I, O und Q kommen nicht vor, damit sie nicht mit Zahlen verwechselt werden. Oft ist sie zusätzlich an der Windschutzscheibe zu sehen. In der Anfrage ist sie freiwillig. Sie dient nur der technischen Zuordnung des Schlüssels. Die Anfrage ist kostenlos und unverbindlich. Sie geben Fahrzeug und Schlüssel an und laden Fotos hoch.",
+          "quelle": [
+            "content/guides.json#autoschluessel-verloren-was-tun",
+            "src/app/(site)/autoschluessel/anfrage/page.tsx",
+            "content/lexikon.json#fahrzeugidentifizierungsnummer",
+            "content/lexikon.json#vollmacht"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Zweitschlüssel fürs Auto: früh anfertigen lassen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/autoschluessel/anfrage",
+        "label": "Zweitschlüssel anfragen"
+      },
+      "seo": {
+        "title": "Zweitschlüssel fürs Auto rechtzeitig anfertigen",
+        "description": "Ein Zweitschlüssel fürs Auto ist am günstigsten, solange noch ein Schlüssel funktioniert. So bereiten Sie Fotos, Fahrzeugschein und Anlernen vor.",
+        "internalLinks": [
+          {
+            "href": "/autoschluessel/anfrage",
+            "label": "Termin anfragen"
+          },
+          {
+            "href": "/ratgeber/autoschluessel-verloren-was-tun",
+            "label": "Autoschlüssel verloren: Was jetzt zu tun ist"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "funkschluessel-reagiert-nicht",
+      "slug": "funkschluessel-reagiert-nicht",
+      "title": "Funkschlüssel reagiert nicht: erst die Ursache eingrenzen",
+      "excerpt": "Reagiert das Fahrzeug nicht mehr auf Knopfdruck, liegt es nicht immer am Schlüssel. Wir zeigen, wie Sie Batterie, Gehäuse und Anlernen unterscheiden und was Sie vor der Anfrage klären.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Zuerst klären, ob Funk oder Wegfahrsperre ausfällt",
+          "text": "Reagiert das Fahrzeug nicht auf Knopfdruck, prüfen Sie zuerst, was genau ausfällt. Die Funktasten öffnen und schließen die Türen. Die Wegfahrsperre gibt den Motor frei. Funk und Wegfahrsperre arbeiten getrennt. Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt. Im Gehäuse sitzt meist auch der Transponder für die Wegfahrsperre. Welche Funktion ausfällt, entscheidet später, was am Fahrzeug angelernt werden muss. Nicht jeder Ausfall liegt an der Batterie, auch eine gelöste Lötstelle kann die Ursache sein. Ein Schlüssel mit Funkfernbedienung heißt Funkschlüssel.",
+          "quelle": [
+            "content/lexikon.json#funkfernbedienung",
+            "content/lexikon.json#wegfahrsperre",
+            "content/lexikon.json#anlernen",
+            "src/app/(site)/autoschluessel/funkschluessel/page.tsx"
+          ]
+        },
+        {
+          "heading": "Knopfzelle prüfen und die Betriebsanleitung nutzen",
+          "text": "Bei vielen Funkschlüsseln für Autos lässt sich die Knopfzelle selbst tauschen. Im Gehäuse liegen eine Platine mit Sender und eine Batterie. Per Taste sendet die Funkfernbedienung ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Welche Batterie passt und wie sich das Gehäuse öffnen lässt, steht in der Betriebsanleitung Ihres Fahrzeugs. Bei den meisten Fahrzeugen bleibt die Programmierung beim Batteriewechsel erhalten. Ob das bei Ihrem Fahrzeug gilt, prüfen wir vorher. Pauschal versprechen wir es nicht. Reagiert das Fahrzeug nach dem Tausch trotzdem nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden.",
+          "quelle": [
+            "content/lexikon.json#knopfzelle",
+            "content/lexikon.json#funkfernbedienung",
+            "content/berater/themen/selbst-gemacht.md",
+            "src/app/(site)/autoschluessel/funkschluessel/page.tsx"
+          ]
+        },
+        {
+          "heading": "Gehäuse, Tasten und Elektronik getrennt prüfen",
+          "text": "Ist das Gehäuse gebrochen oder sind die Tasten abgenutzt, tauschen wir Gehäuse, Tasten oder Batterie. Die Elektronik bleibt, wenn sie in das neue Gehäuse passt. Jedes dieser Teile kann einzeln ausfallen. Deshalb suchen wir erst die Ursache und tauschen dann. Bei einem Klappschlüssel sitzen Funk und Transponder oft im Gehäuse, zusammen mit dem Bart. War der Schlüssel nass, greift Feuchtigkeit die Platine an. Je früher wir den Schlüssel sehen, desto eher lässt sich die Elektronik retten. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg.",
+          "quelle": [
+            "content/car-key-services.json#gehaeuse-reparatur",
+            "content/lexikon.json#klappschluessel",
+            "src/app/(site)/autoschluessel/funkschluessel/page.tsx"
+          ]
+        },
+        {
+          "heading": "Notschlüssel und Notöffnung richtig einordnen",
+          "text": "Viele Smart Keys haben im Gehäuse einen kleinen mechanischen Notschlüssel. Mit ihm öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist. Zum Starten reicht er in der Regel nicht, dafür braucht das Fahrzeug die Elektronik im Schlüssel. Viele Fahrzeuge haben dafür eine Ersatzposition zum Starten. Wie das geht, steht in der Bedienungsanleitung des Herstellers. Keyless meint die Funktion, Smart Key die Bauform. Sind Sie ausgesperrt, öffnen wir das Fahrzeug zerstörungsfrei. Für diese Öffnung weisen Sie nach, dass Sie über das Fahrzeug verfügen dürfen. Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Diese Prüfung findet vor Beginn der Arbeit statt. Die Öffnung ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel.",
+          "quelle": [
+            "content/lexikon.json#notschluessel",
+            "content/lexikon.json#keyless",
+            "content/berater/themen/notoeffnung-und-service.md"
+          ]
+        },
+        {
+          "heading": "Wann Anlernen nötig ist und was dafür gilt",
+          "text": "Anlernen ist etwa nötig, wenn ein Schlüssel dazukommt oder ein Steuergerät getauscht wurde. Beim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt. Ein neuer Schlüssel muss meist am Fahrzeug angelernt werden. Das geht über die Diagnoseschnittstelle, einen Anschluss im Fahrzeug. Dafür muss das Fahrzeug bei uns stehen. Funk und Wegfahrsperre werden getrennt angelernt. Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei, solche Fälle prüfen wir vorab. Das Anlernen geht nur am Fahrzeug, ein eingeschickter Schlüssel wird dadurch nicht fahrbereit. Ist ein Schlüssel verloren gegangen, entfernen wir ihn auf Wunsch aus dem Fahrzeug. Dann wird er nicht mehr angenommen.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/programmieren/page.tsx",
+            "content/lexikon.json#anlernen",
+            "content/lexikon.json#wegfahrsperre",
+            "content/car-key-services.json#programmierung"
+          ]
+        },
+        {
+          "heading": "Was ein neuer Funkschlüssel braucht",
+          "text": "Für einen neuen Funkschlüssel brauchen wir Marke, Modell und Baujahr des Fahrzeugs, denn daraus ergibt sich das verbaute System. Als Nachweis zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht des Halters. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an. Wir fertigen den neuen Schlüssel und lernen ihn danach am Fahrzeug an. Planen Sie dafür einen Termin mit Fahrzeug ein.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/funkschluessel/page.tsx",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#vollmacht",
+            "content/car-key-services.json#programmierung",
+            "content/car-key-services.json#zweitschluessel"
+          ]
+        },
+        {
+          "heading": "Fotos und Angaben vorher bereitlegen",
+          "text": "Fotografieren Sie den Schlüssel auf einem hellen, einfarbigen Untergrund, senkrecht von oben und ohne Blitz. Der Schlüssel sollte das Bild möglichst ausfüllen und scharf sein. Für eine erste Einschätzung reichen meist Fotos und ein paar Angaben. Gemeint sind Vorderseite, Rückseite und der Bart von der Seite. Die Rückseite mit allen Aufdrucken gehört mit ins Bild. Einen Klappschlüssel fotografieren Sie ausgeklappt. Zugeklappt ist vom Bart nichts zu sehen. Ist das Gehäuse gebrochen, fotografieren Sie bitte auch die Bruchstelle. Schreiben Sie außerdem kurz, was noch geht, etwa Türen, Motorstart oder eine Kontrollleuchte. Sagen Sie auch, ob Sie die Batterie schon getauscht haben.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/funkschluessel/page.tsx",
+            "content/tutorials.json#autoschluessel-richtig-fotografieren",
+            "content/lexikon.json#klappschluessel"
+          ]
+        },
+        {
+          "heading": "Reparatur oder neuer Schlüssel: beide Wege nennen wir",
+          "text": "Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Das ist günstiger als ein ganz neuer Schlüssel. Wir nennen Ihnen beide Wege, bevor Sie entscheiden. Für die Leistung Gehäuse, Tasten und Batterie ist ein Termin mit Fahrzeug nicht nötig. Für Arbeiten an Gehäuse und Tasten geht das Einschicken in vielen Fällen. Beim Gehäusetausch entsteht kein zusätzlicher Schlüssel. Nennen Sie uns vorher Fahrzeug und Schlüsselart, dann haben wir die passende Batterie vorrätig. Die Anfrage ist kostenlos und unverbindlich. Laden Sie Fotos Ihres Schlüssels hoch und beschreiben Sie kurz den Fehler. Wir sagen Ihnen, ob eine Reparatur reicht.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/funkschluessel/page.tsx",
+            "content/car-key-services.json#gehaeuse-reparatur",
+            "src/app/(site)/autoschluessel/anfrage/page.tsx"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Funkschlüssel reagiert nicht: erst die Ursache eingrenzen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/autoschluessel/anfrage",
+        "label": "Termin anfragen"
+      },
+      "seo": {
+        "title": "Funkschlüssel reagiert nicht: Ursache eingrenzen",
+        "description": "Reagiert der Funkschlüssel nicht, prüfen Sie zuerst Knopfzelle, Gehäuse und Anlernen. Was Sie vorher klären und fotografieren, zeigt dieser Ratgeber.",
+        "internalLinks": [
+          {
+            "href": "/autoschluessel/funkschluessel",
+            "label": "Funkschlüssel"
+          },
+          {
+            "href": "/autoschluessel/programmieren",
+            "label": "Programmieren und anlernen"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "autoschluessel-gehaeuse-kaputt",
+      "slug": "autoschluessel-gehaeuse-kaputt",
+      "title": "Gehäuse am Autoschlüssel defekt: Oft reicht ein neues Gehäuse",
+      "excerpt": "Oft reicht ein neues Gehäuse, und die vorhandene Elektronik bleibt erhalten, wenn sie passt. Ob das bei Ihrem Schlüssel geht, prüfen wir vorher anhand Ihrer Fotos. Dieser Beitrag zeigt die Reihenfolge bis zur Rücksendung.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Ein neues Gehäuse hilft, wenn die Elektronik passt",
+          "text": "Ist das Gehäuse gebrochen oder klemmen die Tasten, tauschen wir die Hülle. Die vorhandene Elektronik bleibt erhalten, wenn sie in das neue Gehäuse passt. Oft reicht ein neues Gehäuse, neue Tasten oder eine neue Batterie. Im Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder. Dasselbe gilt für Klappschlüssel: Ist nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln. Ist die Platine durchkorrodiert oder zerbrochen, ist ein neuer Schlüssel der ehrlichere Weg. Ob ein Teil sich tauschen lässt, sehen wir an Ihren Fotos und am Schlüssel.",
+          "quelle": [
+            "content/lexikon.json#klappschluessel",
+            "content/lexikon.json#funkfernbedienung",
+            "content/berater/themen/autoschluessel-leistungen.md",
+            "src/app/(site)/autoschluessel/gehaeuse/page.tsx",
+            "src/app/(site)/autoschluessel/gehaeuse/leistungen.ts"
+          ]
+        },
+        {
+          "heading": "Klappschlüssel brauchen ein Foto im ausgeklappten Zustand",
+          "text": "Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Zugeklappt ist vom Bart nichts zu sehen. Für die Anfertigung braucht es deshalb ein Foto des ausgeklappten Bartes, denn nur dann sind Form und Einschnitte zu erkennen. Halten Sie den Schlüssel so, dass die Spitze zur Kamera zeigt, und lassen Sie Profil und Fräsungen gut erkennbar. Das Bild sollte den Schlüssel möglichst ausfüllen und scharf sein. Im Gehäuse sitzen oft auch Funkfernbedienung und Transponder. Ein ausgeschlagener Klappmechanismus gehört zu den Reparaturen, die wir anbieten.",
+          "quelle": [
+            "content/lexikon.json#klappschluessel",
+            "content/tutorials.json#autoschluessel-richtig-fotografieren",
+            "src/app/(site)/autoschluessel/gehaeuse/leistungen.ts",
+            "src/app/(site)/autoschluessel/gehaeuse/page.tsx"
+          ]
+        },
+        {
+          "heading": "Drei Fotos und der Fahrzeugschein gehören zur Anfrage",
+          "text": "Alle drei Leistungen beginnen mit einer Anfrage. Darin geben Sie das Fahrzeug an und senden drei Fotos Ihres Schlüssels sowie den Fahrzeugschein. Anhand der Fotos erkennen wir Bauform, Profil und Elektronik. Die Vorderseite zeigt die Tastenseite vollständig, die Rückseite alle Aufdrucke. Die Rückseite ist wichtig, weil dort häufig Teilenummern stehen, die wir für die Zuordnung brauchen. Das dritte Bild zeigt die Spitze von vorne, dort müssen Profil und Fräsungen erkennbar sein. Legen Sie den Schlüssel auf einen einfarbigen, hellen Untergrund und fotografieren Sie senkrecht von oben, ohne Blitz und ohne Schatten. Nummern oder ein Logo aus der Nähe sind freiwillig. Haben Sie keinen Schlüssel mehr, auch keinen defekten, entfallen die Schlüsselfotos. Der Fahrzeugschein bleibt Pflicht.",
+          "quelle": [
+            "content/tutorials.json#autoschluessel-richtig-fotografieren",
+            "src/app/(site)/autoschluessel/gehaeuse/leistungen.ts",
+            "src/app/(site)/autoschluessel/gehaeuse/page.tsx"
+          ]
+        },
+        {
+          "heading": "Den Preis sehen Sie vor dem Einschicken",
+          "text": "Den Preis nennen wir Ihnen, wenn wir die Fotos Ihres Schlüssels gesehen haben. Den Schlüssel schicken Sie erst nach unserer Rückmeldung, also nach Ihrer Zusage. Mit unserer Rückmeldung sagen wir Ihnen, wohin und wie der Schlüssel geht. Für Schlüssel mit Elektronik empfehlen wir einen Versand mit Sendungsverfolgung. Für Gehäuse und Tasten geht das Einsenden in vielen Fällen. Geht es bei Ihrem Schlüssel nicht, sagen wir Ihnen das, bevor Sie etwas einschicken. Der Ablauf gilt für alle drei Leistungen: Fahrzeug und Fotos senden, Preis erhalten, Schlüssel einschicken, Rückversand.",
+          "quelle": [
+            "content/lexikon.json#gehaeuseumbau",
+            "content/tutorials.json#gehaeuseumbau",
+            "src/app/(site)/autoschluessel/gehaeuse/page.tsx",
+            "src/app/(site)/autoschluessel/gehaeuse/leistungen.ts",
+            "content/berater/themen/autoschluessel-leistungen.md"
+          ]
+        },
+        {
+          "heading": "Ein Umbau geht nur, wenn die Technik passt",
+          "text": "Beim Gehäuseumbau setzen wir die Technik Ihres Schlüssels in ein anderes, etwa neueres Gehäuse um. Ein älterer Fahrzeugschlüssel bekommt dann eine neuere Gehäuseform und eine modernere Optik. Unser Grundsatz: Optischer Umbau nur dort, wo Elektronik, Transponder, Tasten und Bart technisch passend übernommen werden können. Tasten im neuen Gehäuse müssen die Kontakte der Platine treffen. Der Transponder muss mit umziehen, sonst startet das Fahrzeug nicht. Ob das bei Ihrem Schlüssel geht, prüfen wir vorher anhand Ihrer Fotos, des Fahrzeugs und des Schlüsseltyps.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/customizing/texte.ts",
+            "content/lexikon.json#customizing",
+            "content/lexikon.json#gehaeuseumbau",
+            "content/berater/themen/autoschluessel-leistungen.md",
+            "src/app/(site)/autoschluessel/gehaeuse/leistungen.ts"
+          ]
+        },
+        {
+          "heading": "Der Bart lässt sich nach Vorlage nachfräsen",
+          "text": "Der Bart ist der metallene Teil mit den Einschnitten, der ins Schloss passt. Er ist nicht dasselbe wie der Schließbart im Zylinder. Passt der vorhandene Bart nicht, prüfen wir, ob er neu gefräst werden kann. Bei Autoschlüsseln fräsen wir den Bart nach Vorlage oder nach Fahrzeugdaten. Als Vorlage dient ein vorhandener Schlüssel. Rein mechanische Arbeiten am Bart brauchen keinen Anschluss ans Fahrzeug. Die Elektronik im Schlüssel ist davon unabhängig. Die Wegfahrsperre prüft den Transponder, und passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt.",
+          "quelle": [
+            "content/lexikon.json#bartschluessel",
+            "content/lexikon.json#wegfahrsperre",
+            "content/lexikon.json#transponder",
+            "content/lexikon.json#diagnoseschnittstelle",
+            "content/lexikon.json#gehaeuseumbau"
+          ]
+        },
+        {
+          "heading": "Funk und Wegfahrsperre werden getrennt angelernt",
+          "text": "Ein neuer Schlüssel muss meist am Fahrzeug angelernt werden. Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Per Taste sendet die Funkfernbedienung ein Funksignal, mit dem Sie das Fahrzeug verriegeln und entriegeln. Die Wegfahrsperre gibt den Motor frei. Funk und Wegfahrsperre werden getrennt angelernt. Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Umgekehrt können die Tasten gehen, während der Motor nicht anspringt. Reagiert das Fahrzeug nach dem Tausch der Knopfzelle nicht auf die Tasten, muss die Fernbedienung bei manchen Fahrzeugen neu angelernt werden. Bei den meisten Fahrzeugen bleibt die Programmierung beim Batteriewechsel erhalten, das prüfen wir vorher. Für das Anlernen muss das Fahrzeug bei uns stehen.",
+          "quelle": [
+            "content/lexikon.json#wegfahrsperre",
+            "content/lexikon.json#anlernen",
+            "content/lexikon.json#funkfernbedienung",
+            "content/lexikon.json#knopfzelle",
+            "content/berater/themen/autoschluessel-leistungen.md"
+          ]
+        },
+        {
+          "heading": "Berechtigungsnachweis vor Beginn der Arbeit",
+          "text": "Auch für ein neues Gehäuse prüfen wir, ob Sie den Schlüssel bekommen dürfen. Wir fertigen Fahrzeugschlüssel nur für Berechtigte. Dafür zeigen Sie ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I, den Fahrzeugschein. Sie nennt unter anderem Halter, Hersteller und Typ. Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge. Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht. Der Nachweis schützt Sie und uns. Die Prüfung findet vor Beginn der Arbeit statt.",
+          "quelle": [
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#fahrzeugschein",
+            "content/lexikon.json#vollmacht",
+            "content/tutorials.json#autoschluessel-richtig-fotografieren"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Gehäuse am Autoschlüssel defekt: Oft reicht ein neues Gehäuse",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/autoschluessel/gehaeuse/anfrage",
+        "label": "Gehäuse anfragen"
+      },
+      "seo": {
+        "title": "Gehäuse am Autoschlüssel defekt: Was gilt",
+        "description": "Oft reicht ein neues Gehäuse. Ob die Elektronik passt, prüfen wir anhand Ihrer Fotos, bevor Sie den Schlüssel einschicken.",
+        "internalLinks": [
+          {
+            "href": "/autoschluessel/gehaeuse",
+            "label": "Gehäuse am Autoschlüssel"
+          },
+          {
+            "href": "/autoschluessel/customizing",
+            "label": "Customizing am Autoschlüssel"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "keyless-smart-key-ersetzen",
+      "slug": "keyless-smart-key-ersetzen",
+      "title": "Smart Key ersetzen: Anlernen geht nur am Fahrzeug",
+      "excerpt": "Ein Smart Key hat keinen herausstehenden Bart, und sein Ersatz braucht das Fahrzeug vor Ort. Hier steht, was Notschlüssel, Anlernen und Nachweis bedeuten und was Sie vorbereiten sollten.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Smart Key beschreibt die Bauform, Keyless die Funktion",
+          "text": "Smart Key meint die Bauform, Keyless die Funktion. Ein Smart Key hat keinen herausstehenden Bart, und das Fahrzeug erkennt ihn in der Nähe. Keyless heißt, dass Sie öffnen und starten, ohne den Schlüssel in die Hand zu nehmen, solange er sich am Fahrzeug befindet. Fahrzeug und Smart Key tauschen dafür ständig kurze Funksignale aus, das Fahrzeug erkennt den Schlüssel auf kurze Entfernung. Die Türen entriegeln beim Anfassen des Griffs, gestartet wird per Knopf. Beschaffung und Anlernen sind bei beiden aufwendiger als bei einem einfachen Funkschlüssel. Welche Art Ihr Fahrzeug hat, sehen wir an Ihren Schlüsselfotos.",
+          "quelle": [
+            "content/lexikon.json#keyless",
+            "content/berater/themen/autoschluessel-marken-und-modelle.md",
+            "src/app/(site)/autoschluessel/smart-key/page.tsx"
+          ]
+        },
+        {
+          "heading": "Der Notschlüssel öffnet die Tür, startet aber nicht",
+          "text": "Viele Smart Keys haben im Gehäuse einen kleinen mechanischen Schlüssel, den Notschlüssel. Mit ihm öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist. Zum Starten reicht er in der Regel nicht, dafür braucht das Fahrzeug die Elektronik im Schlüssel. Viele Fahrzeuge haben für diesen Fall eine Ersatzposition zum Starten. Wie das bei Ihrem Fahrzeug geht, steht in der Bedienungsanleitung des Herstellers. Erkennt das Fahrzeug den Schlüssel nicht mehr, ist oft die Batterie schwach. Reagiert der Startknopf nicht, kommt die Kennung des Schlüssels nicht an. Die Ursache kann im Schlüssel oder im Fahrzeug liegen.",
+          "quelle": [
+            "content/lexikon.json#notschluessel",
+            "content/lexikon.json#keyless",
+            "src/app/(site)/autoschluessel/smart-key/page.tsx",
+            "content/berater/themen/autoschluessel-marken-und-modelle.md"
+          ]
+        },
+        {
+          "heading": "Ein gebrauchter Smart Key lässt sich erst am Fahrzeug prüfen",
+          "text": "Ob sich ein gebrauchter Smart Key übernehmen lässt, zeigt erst die Prüfung am Fahrzeug. Ein Fahrzeug nimmt nicht jeden Schlüssel an. Wir tragen den Schlüssel im Steuergerät ein. Bei einzelnen Fahrzeugen gibt nur der Hersteller den Zugang zum Steuergerät frei. Solche Fälle prüfen wir vorab und sagen Ihnen ehrlich, ob wir sie übernehmen können. Nach einem Fahrzeugkauf mit nur einem Schlüssel lohnt sich ein zweiter Smart Key besonders. Sagen Sie uns vorher Bescheid, damit wir das einplanen. Bei Smart Keys sitzt die Elektronik eng im Gehäuse. Ob ein Tausch des Gehäuses möglich ist, prüfen wir anhand Ihrer Fotos.",
+          "quelle": [
+            "content/lexikon.json#keyless",
+            "content/lexikon.json#steuergeraet",
+            "src/app/(site)/autoschluessel/smart-key/page.tsx"
+          ]
+        },
+        {
+          "heading": "Anlernen geht nur am Fahrzeug und mit allen Schlüsseln",
+          "text": "Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt es auch Programmieren. Ein Smart Key lässt sich nicht per Versand einrichten. Dafür muss das Fahrzeug bei uns stehen. Bringen Sie alle Schlüssel mit. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden. Zwei Dinge kommen zusammen: Der passende Schlüssel muss beschafft werden, und das Anlernen am Fahrzeug dauert länger als bei einem einfachen Funkschlüssel. Beides planen wir vorher ein, damit der Termin hält.",
+          "quelle": [
+            "content/lexikon.json#anlernen",
+            "src/app/(site)/autoschluessel/smart-key/page.tsx"
+          ]
+        },
+        {
+          "heading": "Die Diagnoseschnittstelle stellt die Verbindung zum Fahrzeug her",
+          "text": "Das Anlernen läuft über die Diagnoseschnittstelle, einen Anschluss im Fahrzeug. An diesen Anschluss wird das Diagnosegerät gesteckt. Was für Ihr Fahrzeug gilt, sagen wir Ihnen vorab. Die Wegfahrsperre ist eine elektronische Sperre im Fahrzeug. Ein Transponder im Schlüssel antwortet auf die Abfrage des Fahrzeugs. Im Auto fragt die Wegfahrsperre den Transponder beim Starten ab. Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Passt die Antwort nicht, bleibt der Motor aus, auch wenn die Tür aufgeht.",
+          "quelle": [
+            "content/lexikon.json#diagnoseschnittstelle",
+            "content/lexikon.json#wegfahrsperre",
+            "content/lexikon.json#transponder",
+            "src/app/(site)/autoschluessel/smart-key/page.tsx",
+            "content/car-key-services.json#programmierung"
+          ]
+        },
+        {
+          "heading": "Verlust aller Schlüssel braucht eine Prüfung vorab",
+          "text": "Sind alle Schlüssel verloren oder beschädigt, prüfen wir vorab Umfang und Machbarkeit. Dafür bieten wir den Ersatz bei Verlust an. Haben Sie noch einen funktionierenden Schlüssel, ist der Aufwand für den Ersatz deutlich geringer. Schicken Sie uns dann Fotos davon, damit wir Machbarkeit und Preis einordnen können. Ist kein Schlüssel mehr da, braucht es mehr Vorarbeit, und wir brauchen auch Ihre Fahrzeugpapiere. In manchen Fällen ist es sinnvoll, den verlorenen Schlüssel aus dem Fahrzeug zu entfernen. Zu den Schlüsselarten dieser Leistung gehören Smart Key und Keyless.",
+          "quelle": [
+            "content/car-key-services.json#ersatz-bei-verlust",
+            "content/guides.json#autoschluessel-verloren-was-tun",
+            "content/lexikon.json#keyless",
+            "src/app/(site)/autoschluessel/smart-key/page.tsx"
+          ]
+        },
+        {
+          "heading": "Ohne Nachweis lernen wir keinen Smart Key an",
+          "text": "Bevor wir einen Smart Key anlernen, prüfen wir Ihren Nachweis. Ein Berechtigungsnachweis zeigt, dass Sie den Schlüssel bekommen dürfen. Ausweis und Fahrzeugschein zeigen Sie uns beim Termin. Der Fahrzeugschein ist die Zulassungsbescheinigung Teil I. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht des Halters dazu, auch bei Leasing und Firmenfahrzeugen. Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Die Vollmacht ersetzt Ausweis und Fahrzeugschein nicht. Ohne diesen Nachweis lernen wir keinen Schlüssel an. Der Berechtigungsnachweis soll verhindern, dass Unbefugte Schlüssel bekommen, und schützt Sie und uns.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/smart-key/page.tsx",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#fahrzeugschein",
+            "content/lexikon.json#vollmacht"
+          ]
+        },
+        {
+          "heading": "Baujahr, Fotos und Vorlauf vorab klären",
+          "text": "Für die Beschaffung brauchen wir Marke, Modell und Baujahr des Fahrzeugs. Auch innerhalb einer Baureihe ändern sich die Schlüssel mit der Zeit. Unsere Angaben beschreiben die Baureihe, nicht Ihr einzelnes Fahrzeug. Fotografieren Sie Vorderseite, Rückseite und die Seite mit dem Notschlüssel. Bitte nehmen Sie Aufdrucke auf der Rückseite gut lesbar auf. Häufig stehen dort Hersteller- und Teilenummern, die wir für die Zuordnung brauchen. Ein Foto des Fahrzeugscheins gehört dazu. Bei Smart Keys ist der Termin länger als ein Standardtermin. Der Schlüssel muss vor dem Termin bei uns sein. Deshalb lässt sich der Vorlauf nicht verkürzen. Die Werte für Ihren Fall sehen Sie in der Anfrage, bevor Sie buchen.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/smart-key/page.tsx",
+            "content/tutorials.json#autoschluessel-richtig-fotografieren",
+            "content/car-key-services.json#programmierung",
+            "content/berater/themen/autoschluessel-marken-und-modelle.md"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Smart Key ersetzen: Anlernen geht nur am Fahrzeug",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/autoschluessel/anfrage",
+        "label": "Anfrage zum Smart Key stellen"
+      },
+      "seo": {
+        "title": "Smart Key ersetzen: Anlernen nur am Fahrzeug",
+        "description": "Beim Smart Key geht das Anlernen nur am Fahrzeug, mit allen Schlüsseln und Ihrem Nachweis. So bereiten Sie den Ersatz vor.",
+        "internalLinks": [
+          {
+            "href": "/autoschluessel/smart-key",
+            "label": "Smart Key und Keyless"
+          },
+          {
+            "href": "/autoschluessel/programmieren",
+            "label": "Autoschlüssel programmieren"
+          },
+          {
+            "href": "/autoschluessel/schluesselverlust",
+            "label": "Schlüsselverlust am Autoschlüssel"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "motorradschluessel-verloren",
+      "slug": "motorradschluessel-verloren",
+      "title": "Motorradschlüssel verloren: Ohne Fahrzeugschein kein Ersatz",
+      "excerpt": "Für ein Motorrad gibt es keinen Ersatznachweis, der Fahrzeugschein ist Pflicht. Dieser Beitrag zeigt, was zum Chip, zur Fahrzeugangabe und zum Nachweis zählt und in welcher Reihenfolge Sie vorgehen.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Für das Motorrad gibt es keinen Ersatznachweis",
+          "text": "Für ein Motorrad gibt es keinen Ersatznachweis. Der Fahrzeugschein, also die Zulassungsbescheinigung Teil I, ist dafür Pflicht. Ersatznachweise gibt es bei uns nur für Roller mit Versicherungskennzeichen, E-Scooter, Seniorenmobil und Fahrradschloss. Ein Motorrad gehört nicht dazu, und das gilt für jedes Motorrad. Der Ersatzweg steht nur Klassen ohne Zulassungsbescheinigung offen. Kein Weg schwächt den Nachweis. Der Fahrzeugschein ist auch dann nötig, wenn keine Schlüsselfotos vorliegen.",
+          "quelle": [
+            "content/lexikon.json#fahrzeugschein",
+            "content/berater/themen/zweirad-und-kleinfahrzeuge.md",
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "src/components/fahrzeug-anfrage/pflicht.ts"
+          ]
+        },
+        {
+          "heading": "Ob ein Chip im Schlüssel steckt, klären Sie zuerst",
+          "text": "Ein Motorrad mit Wegfahrsperre springt ohne den passenden Chip im Schlüssel nicht an. Ein Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Er kann im Schlüssel sitzen, auf einer Karte oder in einem Schlüsselanhänger. Beim Starten fragt das Fahrzeug den Transponder ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt. Deshalb fragt die Anfrage, ob Ihr Schlüssel einen Chip hat. Die Antworten lauten Ja, mit Chip, Nein, ohne Chip oder Weiß ich nicht. Die Angabe ist Pflicht, ohne sie gilt der Schritt zum Schlüssel als nicht ausgefüllt. Wissen Sie es nicht, wählen Sie „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.",
+          "quelle": [
+            "content/lexikon.json#wegfahrsperre",
+            "content/lexikon.json#transponder",
+            "content/lexikon.json#motorradschluessel",
+            "src/app/(site)/motorradschluessel/page.tsx",
+            "src/components/fahrzeug-anfrage/kern.ts"
+          ]
+        },
+        {
+          "heading": "Ein neuer Schlüssel muss angelernt werden",
+          "text": "Ein neuer Schlüssel muss bei einer Wegfahrsperre meist am Fahrzeug angelernt werden. Anlernen heißt, dass ein Schlüssel dem Fahrzeug elektronisch bekannt gemacht wird. Man nennt diesen Vorgang auch Programmieren. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt. Die Funktasten öffnen und schließen die Türen, die Wegfahrsperre gibt den Motor frei. Gehen die Tasten nicht, der Motor startet aber, liegt es am Funk. Bei manchen Fahrzeugen müssen beim Anlernen alle vorhandenen Schlüssel neu eingetragen werden. Dafür muss das Fahrzeug bei uns stehen.",
+          "quelle": [
+            "content/lexikon.json#wegfahrsperre",
+            "content/lexikon.json#anlernen",
+            "content/lexikon.json#funkfernbedienung",
+            "content/lexikon.json#transponder"
+          ]
+        },
+        {
+          "heading": "Hersteller, Typ und Baujahr eintragen",
+          "text": "Die Anfrage fragt nach Hersteller, Modell oder Typ und Baujahr. Das Baujahr ist für das Motorrad Pflicht. Hersteller und Typ tragen Sie so ein, wie sie im Fahrzeugschein oder auf dem Typenschild stehen. Hilft die Erinnerung nicht, finden Sie Hersteller und Modellreihe in der Übersicht auf der Seite Motorradschlüssel. Die Übersicht enthält Modellreihen aus der Statistik des KBA. Die Hersteller stehen von A bis Z, und von jeder Reihe kommen Sie direkt in die Anfrage. Die Katalogsuche ist eine Erleichterung. Die freie Eingabe bleibt aber möglich, wenn Ihr Motorrad in der Übersicht nicht steht.",
+          "quelle": [
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "src/app/(site)/motorradschluessel/page.tsx",
+            "content/lexikon.json#fahrzeugschein",
+            "content/berater/themen/zweirad-und-kleinfahrzeuge.md"
+          ]
+        },
+        {
+          "heading": "Halter und Fahrzeugschein müssen zusammenpassen",
+          "text": "Im Fahrzeugschein steht der Halter. In Feld E steht die Fahrzeugidentifizierungsnummer, die das Fahrzeug eindeutig benennt. Steht das Motorrad nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder eine Bestätigung des Halters. Das gilt auch für Leasing und Firmenfahrzeuge. Prüfen Sie deshalb vorab, auf wen das Motorrad zugelassen ist. Ohne diesen Nachweis fertigen wir keinen Fahrzeugschlüssel an. Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Ein Berechtigungsnachweis zeigt, dass Sie den Schlüssel bekommen dürfen. Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu und ersetzt diese Unterlagen nicht.",
+          "quelle": [
+            "content/lexikon.json#fahrzeughalter",
+            "content/lexikon.json#fahrzeugschein",
+            "content/lexikon.json#vollmacht",
+            "content/lexikon.json#berechtigungsnachweis"
+          ]
+        },
+        {
+          "heading": "Drei Fotos und eine kurze Beschreibung gehören dazu",
+          "text": "Die Anfrage zum Motorrad verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Dazu kommt eine kurze Beschreibung Ihres Anliegens, und sie ist Pflicht. Ist kein Schlüssel mehr da, entfallen die Fotos des Schlüssels. Die übrigen Unterlagen bleiben nötig. Haben Sie noch einen, fotografieren Sie alle drei Seiten. Ein Schlüssel gilt auch dann als vorhanden, wenn er defekt ist. Ein Beispiel für die Beschreibung lautet: Zweitschlüssel gewünscht, der einzige Schlüssel ist abgebrochen. Die Anfrage hat für jede Seite einen eigenen Platz. Das Profil ist die Form im Querschnitt des Schlüssels. Welcher Rohling passt, ergibt sich unter anderem aus dem Profil.",
+          "quelle": [
+            "src/components/fahrzeug-anfrage/pflicht.ts",
+            "src/components/fahrzeug-anfrage/kern.ts",
+            "content/lexikon.json#schluesselprofil",
+            "content/lexikon.json#schluesselrohling",
+            "src/lib/fahrzeuge/anfrage-klassen.ts"
+          ]
+        },
+        {
+          "heading": "In vier Schritten zur Anfrage",
+          "text": "Der Ablauf auf der Seite Motorradschlüssel hat vier Schritte. Zuerst tragen Sie Typ und Baujahr ein. Dann fotografieren Sie den Fahrzeugschein und Ihren Schlüssel und laden die Fotos hoch. Danach klären Sie den Chip im Schlüssel mit ja, nein oder weiß nicht. Zuletzt erhalten Sie von uns den Preis und den Termin. Wir prüfen Ihre Angaben, bevor wir uns melden. Mit der Anfrage entsteht noch kein Vertrag.",
+          "quelle": [
+            "content/rubriken.json#motorradschluessel",
+            "src/app/(site)/motorradschluessel/page.tsx",
+            "src/lib/fahrzeuge/anfrage-klassen.ts"
+          ]
+        },
+        {
+          "heading": "Typische Fehler bei der Anfrage",
+          "text": "Ein Fehler ist, den Typ aus dem Gedächtnis einzutragen statt aus dem Fahrzeugschein. Ein zweiter Fehler ist, die Frage nach dem Chip offen zu lassen. Ein dritter Fehler ist, Fotos wegzulassen, obwohl noch ein Schlüssel vorhanden ist. Ein vierter Fehler ist, eine Anfrage ohne Beschreibung abzuschicken. Ein fünfter Fehler ist, die Angabe zum Baujahr zu überspringen, obwohl sie Pflicht ist. Prüfen Sie vor dem Absenden, ob Hersteller, Typ, Baujahr, Chipangabe und alle Fotos vollständig sind.",
+          "quelle": [
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "src/app/(site)/motorradschluessel/page.tsx",
+            "src/components/fahrzeug-anfrage/pflicht.ts",
+            "src/components/fahrzeug-anfrage/kern.ts"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Motorradschlüssel verloren: Ohne Fahrzeugschein kein Ersatz",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/motorradschluessel/anfrage",
+        "label": "Motorradschlüssel anfragen"
+      },
+      "seo": {
+        "title": "Motorradschlüssel verloren: Unterlagen und Ablauf",
+        "description": "Motorradschlüssel verloren: Fahrzeugschein, Chip im Schlüssel, Baujahr und drei Fotos. So bereiten Sie die Anfrage vor.",
+        "internalLinks": [
+          {
+            "href": "/motorradschluessel/anfrage",
+            "label": "Motorradschlüssel anfragen"
+          },
+          {
+            "href": "/ratgeber/schluesselcode-finden",
+            "label": "Schlüsselcode finden"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "fahrradschluessel-nachmachen",
+      "slug": "fahrradschluessel-nachmachen",
+      "title": "Fahrradschlüssel nachmachen: Das Schloss zählt",
+      "excerpt": "Für einen Fahrradschlüssel zählt das Schloss, nicht das Fahrrad. Hersteller, Schlüsselnummer, Codekarte oder Kaufbeleg und Fotos sind die Angaben, die wir für die Anfrage brauchen.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Das Schloss bestimmt den Schlüssel",
+          "text": "Für den Schlüssel ist nicht das Fahrrad wichtig, sondern das Schloss. Gemeint sind Rahmenschloss, Bügelschloss, Faltschloss oder das Schloss am Akku eines E-Bikes. Die Anfrage fragt deshalb nach dem Schloss, und das Feld dafür heißt Schlossart oder Modell. Die Art nennen Sie als freiwillige Angabe, zum Beispiel Rahmenschloss oder Schloss am Akku. Hersteller und Baujahr des Fahrrads verlangt die Anfrage nicht. Wer die Art nicht kennt, lässt das Feld frei.",
+          "quelle": [
+            "src/app/(site)/fahrradschluessel/page.tsx",
+            "content/berater/themen/fahrradschluessel.md",
+            "src/lib/fahrzeuge/anfrage-klassen.ts"
+          ]
+        },
+        {
+          "heading": "Hersteller und Schlüsselnummer des Schlosses",
+          "text": "Bitte nennen Sie uns den Hersteller des Schlosses und die Schlüsselnummer. Die Schlüsselnummer ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Der Begriff Schlüsselcode meint dasselbe. Je nach Schloss steht sie auf dem Schlüssel, auf dem Schloss oder in den Unterlagen. Die Codekarte trägt sie ebenfalls. Bei jeder Bestellung nach Code bestätigen Sie, dass Sie berechtigt sind. Hersteller und Schlüsselnummer gehören zu den Pflichtangaben der Anfrage.",
+          "quelle": [
+            "src/app/(site)/fahrradschluessel/page.tsx",
+            "content/lexikon.json#schluesselcode",
+            "content/lexikon.json#codekarte",
+            "src/components/fahrzeug-anfrage/pflicht.ts",
+            "content/berater/themen/fahrradschluessel.md"
+          ]
+        },
+        {
+          "heading": "Kaufbeleg oder Codekarte als Nachweis",
+          "text": "Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügen der Kaufbeleg oder die Codekarte des Schlosses. Die Codekarte ist die Karte mit der Schlüsselnummer, die beim Kauf des Schlosses dabei war. Manchen Schlössern liegt sie bei, zum Beispiel Fahrradschlössern. Der Kaufbeleg ist eine Rechnung oder ein Kaufvertrag, auf dem Sie als Käufer stehen. Die Anfrage fragt, welchen Nachweis Sie hochladen. Sie laden ein Foto oder ein PDF Ihres Nachweises hoch. Bewahren Sie die Codekarte getrennt vom Schlüssel auf, dann geht sie bei einem Verlust nicht mit verloren.",
+          "quelle": [
+            "content/berater/themen/fahrradschluessel.md",
+            "content/lexikon.json#codekarte",
+            "content/lexikon.json#berechtigungsnachweis",
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "src/components/fahrzeug-anfrage/pflicht.ts"
+          ]
+        },
+        {
+          "heading": "Drei Fotos des Schlüssels",
+          "text": "Die Anfrage verlangt drei Fotos Ihres Schlüssels: Vorderseite, Rückseite und Spitze beziehungsweise Profil von vorne. Ob Sie noch einen Schlüssel haben, geben Sie in der Anfrage an. Fehlt der Schlüssel, entfallen die Fotos. Die übrigen Unterlagen bleiben nötig. Haben Sie einen, fotografieren Sie alle drei Seiten. Die Anfrage hat für jede Seite einen eigenen Platz. Das Profil ist die Form im Querschnitt des Schlüssels. Fehlt der Schlüssel, bleibt die Beschreibung trotzdem Pflicht. Auf den Fotos von Spitze und Profil ist dieses Profil zu sehen.",
+          "quelle": [
+            "src/components/fahrzeug-anfrage/pflicht.ts",
+            "src/components/fahrzeug-anfrage/kern.ts",
+            "content/rubriken.json#fahrradschluessel",
+            "content/berater/themen/fahrradschluessel.md",
+            "content/lexikon.json#schluesselrohling"
+          ]
+        },
+        {
+          "heading": "Der Rohling richtet sich nach dem Profil",
+          "text": "Ein Schlüsselrohling ist ein noch ungefräster Schlüssel. Er hat Kopf und Profil, aber noch keine Einschnitte. Welcher Rohling passt, ergibt sich aus dem Profil, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Erst danach wird die Schließung eingefräst. Die Schlüsselnummer ist davon getrennt. Das Profil bestimmt also den Rohling, und die Schlüsselnummer bestimmt die Anfertigung.",
+          "quelle": [
+            "content/lexikon.json#schluesselrohling",
+            "content/lexikon.json#schluesselprofil",
+            "content/lexikon.json#schluesselcode"
+          ]
+        },
+        {
+          "heading": "Angaben vor dem Absenden prüfen",
+          "text": "Vor dem Absenden prüfen Sie Hersteller und Schlüsselnummer des Schlosses, Ihren Nachweis und alle drei Fotos. Die Anfrage verlangt außerdem eine kurze Beschreibung Ihres Anliegens, und sie ist Pflicht. Ein Beispiel dafür lautet: Zweitschlüssel für das Rahmenschloss gewünscht. Nach dem Absenden prüfen wir Ihre Angaben. Wir melden uns mit Preis und Termin oder mit einer Rückfrage. Mit der Anfrage entsteht noch kein Vertrag. Im Schritt Kontakt hinterlassen Sie Ihre Angaben, damit wir uns melden können. Eine Fortschrittsanzeige zeigt, in welchem Schritt Sie stehen.",
+          "quelle": [
+            "src/app/(site)/fahrradschluessel/page.tsx",
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "src/components/fahrzeug-anfrage/pflicht.ts"
+          ]
+        },
+        {
+          "heading": "Ohne Nachweis kein Schlüssel",
+          "text": "Fehlen Kaufbeleg und Codekarte, fehlt der Nachweis, den wir für das Fahrradschloss verlangen. Ersatznachweise gibt es für das Fahrradschloss nur in der Form Kaufbeleg oder Codekarte. Ein Berechtigungsnachweis soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Das schützt Sie und uns. Wir fertigen Schlüssel nur für Berechtigte. Wer keinen Nachweis hat, bekommt nach diesen Regeln keinen Schlüssel. Bei fehlendem Nachweis bleibt die Anfrage unvollständig. Der Nachweis ist kein Zusatz, sondern eine Pflichtangabe, die auch ohne Fotos bleibt. Die Pflichtliste nennt den Nachweis als eigenen Punkt, neben den Angaben zum Schloss und den Fotos.",
+          "quelle": [
+            "content/berater/themen/zweirad-und-kleinfahrzeuge.md",
+            "content/lexikon.json#berechtigungsnachweis",
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "content/rubriken.json#fahrradschluessel",
+            "src/components/fahrzeug-anfrage/einstieg.tsx"
+          ]
+        },
+        {
+          "heading": "Typische Fehler bei der Anfrage",
+          "text": "Ein Fehler ist, das Fahrrad statt des Schlosses zu beschreiben. Ein zweiter Fehler ist die Suche nach einem Fahrzeugschein, denn beim Fahrrad gibt es keinen. Ein dritter ist, nur zwei Fotos zu schicken, weil die Anfrage drei verlangt. Ein vierter Fehler ist, den Kaufbeleg wegzulegen, weil das Fahrrad keinen Fahrzeugschein hat. Ein fünfter Fehler ist, eine Anfrage ohne Beschreibung abzuschicken, denn sie gehört zu den Pflichtangaben.",
+          "quelle": [
+            "src/app/(site)/fahrradschluessel/page.tsx",
+            "content/berater/themen/fahrradschluessel.md",
+            "src/components/fahrzeug-anfrage/pflicht.ts"
+          ]
+        },
+        {
+          "heading": "In dieser Reihenfolge vorgehen",
+          "text": "Die Anfrage hat sechs Schritte: Schloss, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden. Die Einstiegsseite fasst sie in vier Punkten zusammen. Zuerst geben Sie das Schloss an, mit Hersteller und Schlüsselnummer. Dann sagen Sie, ob Sie noch einen Schlüssel haben. Danach laden Sie den Kaufbeleg oder die Codekarte des Schlosses hoch, dazu drei Fotos Ihres Schlüssels, wenn Sie noch einen haben. Zuletzt erhalten Sie den Preis und den Termin oder eine Rückfrage.",
+          "quelle": [
+            "content/rubriken.json#fahrradschluessel",
+            "src/app/(site)/fahrradschluessel/page.tsx",
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "src/components/fahrzeug-anfrage/pflicht.ts"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Fahrradschlüssel nachmachen: Das Schloss zählt",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/fahrradschluessel/anfrage",
+        "label": "Fahrradschlüssel anfragen"
+      },
+      "seo": {
+        "title": "Fahrradschlüssel nachmachen: Was das Schloss verlangt",
+        "description": "Fahrradschlüssel nachmachen: Hersteller und Schlüsselnummer des Schlosses, Codekarte oder Kaufbeleg und drei Fotos. So gehen Sie vor.",
+        "internalLinks": [
+          {
+            "href": "/fahrradschluessel/anfrage",
+            "label": "Fahrradschlüssel anfragen"
+          },
+          {
+            "href": "/ratgeber/schluesselcode-finden",
+            "label": "Schlüsselcode finden"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "e-scooter-und-seniorenmobil-schluessel",
+      "slug": "e-scooter-und-seniorenmobil-schluessel",
+      "title": "E-Scooter und Seniorenmobil: Schlüssel vorbereiten",
+      "excerpt": "E-Scooter und Seniorenmobile haben meist keinen Fahrzeugschein. Deshalb gilt für ihren Schlüssel ein anderer Nachweis. Wer Schloss, Typenschild, Fotos und Unterlagen vorab zusammenstellt, kann die Anfrage vollständig stellen.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Welches Schloss gemeint ist",
+          "text": "Manche Elektrofahrzeuge haben ein Zündschloss, andere nur ein Schloss am Akku. Der Schlüssel gehört deshalb nicht bei jedem Fahrzeug zum selben Schloss. Sehen Sie vor der Anfrage am Fahrzeug nach, welches Schloss Ihr Fahrzeug hat. In der Anfrage geben Sie zuerst Hersteller und Typ Ihres Fahrzeugs an. Danach sagen Sie, ob Sie noch einen Schlüssel haben. In der Anfrage wählen Sie außerdem, was auf Ihr Fahrzeug zutrifft. Schreiben Sie dann in die Beschreibung, für welches Schloss Sie den Schlüssel brauchen. Mit der Anfrage entsteht noch kein Vertrag.",
+          "quelle": [
+            "src/app/(site)/e-scooter/page.tsx",
+            "content/rubriken.json#e-scooter",
+            "src/components/fahrzeug-anfrage/zustand.ts",
+            "content/lexikon.json#rollerschluessel"
+          ]
+        },
+        {
+          "heading": "Nachweis statt Fahrzeugschein",
+          "text": "E-Scooter werden nicht zugelassen und haben deshalb keinen Fahrzeugschein. Als Nachweis genügt zum Beispiel die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung oder der Kaufbeleg. Die Versicherungsbescheinigung trägt Ihren Namen. Auf dem Kaufbeleg, also einer Rechnung oder einem Kaufvertrag, stehen Sie als Käufer. Sie bestätigen in der Anfrage, dass Sie berechtigt sind, für dieses Schloss Schlüssel anfertigen zu lassen. Ersatznachweise gibt es nur bei Roller mit Versicherungskennzeichen, E-Scooter, Seniorenmobil und Fahrradschloss. Ein Nachweis zum Fahrzeug gehört zu den Unterlagen. Der Berechtigungsnachweis zeigt, dass Sie den Schlüssel bekommen dürfen. Er soll verhindern, dass Unbefugte Schlüssel bekommen. Die Prüfung findet vor Beginn der Arbeit statt.",
+          "quelle": [
+            "src/app/(site)/e-scooter/page.tsx",
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "content/berater/themen/berechtigungsnachweis.md",
+            "content/lexikon.json#berechtigungsnachweis"
+          ]
+        },
+        {
+          "heading": "Typenschild oder Fahrzeugidentifizierungsnummer",
+          "text": "Für die Anfrage verlangen wir ein Foto des Typenschilds oder die Fahrzeugidentifizierungsnummer. Dazu fotografieren Sie das Typenschild mit Hersteller und Fahrzeugidentifizierungsnummer. Sie können die Nummer auch eintippen. Die Fahrzeugidentifizierungsnummer, kurz FIN oder Fahrgestellnummer, hat genau 17 Zeichen aus Ziffern und Buchstaben. Sie kennzeichnet ein Fahrzeug eindeutig. Die Buchstaben I, O und Q kommen darin nicht vor. Beim Abtippen prüfen Sie deshalb Länge und Buchstaben. Hat Ihr Fahrzeug kein Typenschild, sagen Sie es uns in der Anfrage. Die Angaben stehen im Schritt Fahrzeug.",
+          "quelle": [
+            "src/app/(site)/e-scooter/page.tsx",
+            "src/components/fahrzeug-anfrage/pflicht.ts",
+            "content/rubriken.json#e-scooter",
+            "content/lexikon.json#fahrzeugidentifizierungsnummer"
+          ]
+        },
+        {
+          "heading": "Drei Fotos nur bei vorhandenem Schlüssel",
+          "text": "Zur Anfrage gehören drei Fotos Ihres Schlüssels und eine kurze Beschreibung, wenn Sie noch einen Schlüssel haben. Die Beschreibung nennt das Schloss, für das Sie den Schlüssel brauchen. Haben Sie keinen mehr, entfallen die Fotos. Die Nachweise bleiben dann trotzdem wichtig. Die Angaben zum Schlüssel stehen im Schritt Schlüssel, die Nachweise im Schritt Unterlagen. Die Reihenfolge der Rubrik E-Scooter lautet: Fahrzeug angeben, Schlüssel angeben, dann Nachweis, Typenschild und drei Fotos hochladen. Zuletzt melden wir uns mit Preis und Termin oder einer Rückfrage.",
+          "quelle": [
+            "content/rubriken.json#e-scooter",
+            "content/lexikon.json#rollerschluessel",
+            "content/lexikon.json#berechtigungsnachweis",
+            "src/components/fahrzeug-anfrage/zustand.ts"
+          ]
+        },
+        {
+          "heading": "Seniorenmobil: Wem das Fahrzeug gehört",
+          "text": "Seniorenmobile haben meist keinen Fahrzeugschein. Die Betriebserlaubnis ist das Blatt zum Fahrzeug mit Hersteller, Typ und Fahrzeugidentifizierungsnummer. Dazu kommt ein Foto des Typenschilds oder die Fahrzeugidentifizierungsnummer, wenn Ihr Fahrzeug ein Typenschild hat. Gehört das Seniorenmobil nicht Ihnen, etwa weil es Ihnen nur überlassen wurde, klären Sie die Anfertigung bitte vorher mit dem Eigentümer. Berechtigt sind etwa Eigentümer, Mieter mit Erlaubnis oder wer im Auftrag handelt. Das bestätigen Sie in der Anfrage.",
+          "quelle": [
+            "src/app/(site)/seniorenmobile/page.tsx",
+            "content/berater/themen/berechtigungsnachweis.md",
+            "src/lib/fahrzeuge/anfrage-klassen.ts"
+          ]
+        },
+        {
+          "heading": "Unterschiede zwischen den Fahrzeugklassen",
+          "text": "Kleinkrafträder wie viele Roller, Mofas und Mopeds sind nicht zugelassen. Sie fahren dann mit einem Versicherungskennzeichen und haben keinen Fahrzeugschein. Mit Fahrzeugschein laden Sie ihn in der Anfrage hoch. Hat Ihr Roller einen Fahrzeugschein, können Sie Hersteller und Modell in unserer Übersicht nachschlagen. Roller mit Versicherungskennzeichen stehen dort nicht. Diese tragen Sie in der Anfrage selbst ein. Mit Versicherungskennzeichen genügt ein anderer Nachweis, etwa die Versicherungsbescheinigung. Roller mit Fahrzeugschein wählen Sie in der Anfrage als zugelassen. Zur Wahl stehen die Betriebserlaubnis oder Datenbestätigung, die Versicherungsbescheinigung und der Kaufbeleg.",
+          "quelle": [
+            "src/app/(site)/roller-und-kleinstfahrzeuge/page.tsx",
+            "content/berater/themen/zweirad-und-kleinfahrzeuge.md",
+            "src/lib/fahrzeuge/anfrage-klassen.ts",
+            "content/rubriken.json#roller-und-kleinstfahrzeuge"
+          ]
+        },
+        {
+          "heading": "Der Chip im Schlüssel",
+          "text": "Auch ein Roller kann eine Wegfahrsperre haben. Dann springt er ohne den passenden Chip im Schlüssel nicht an. Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür sitzt im Schlüssel ein Transponder. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt. Wissen Sie nicht, ob ein Chip drin ist, wählen Sie in der Anfrage „Weiß ich nicht“. Wir klären es dann anhand Ihrer Fotos.",
+          "quelle": [
+            "src/app/(site)/roller-und-kleinstfahrzeuge/page.tsx",
+            "content/lexikon.json#wegfahrsperre",
+            "src/components/fahrzeug-anfrage/kern.ts",
+            "content/berater/themen/zweirad-und-kleinfahrzeuge.md"
+          ]
+        },
+        {
+          "heading": "Was Sie vorab zusammenstellen",
+          "text": "Halten Sie das Schloss, den Nachweis und das Typenschild bereit. Nennen Sie Hersteller und Typ. Dazu fotografieren Sie das Typenschild mit Hersteller und Fahrzeugidentifizierungsnummer. Legen Sie drei Fotos Ihres Schlüssels bei, wenn Sie noch einen haben. Sie senden uns Ihre Angaben, Fotos und einen Nachweis. Die Anfrage hat sechs Schritte: Fahrzeug, Schlüssel, Unterlagen, Beschreibung, Kontakt und Absenden. Für den E-Scooter brauchen Sie keinen Fahrzeugschein, wohl aber einen Nachweis wie den Kaufbeleg. Den Nachweis prüfen wir, bevor wir mit der Arbeit beginnen. Für den Schritt Schlüssel reicht die Angabe, ob Sie noch einen haben. Den Ersatznachweis wählen Sie im Schritt Unterlagen.",
+          "quelle": [
+            "src/app/(site)/e-scooter/page.tsx",
+            "content/rubriken.json#e-scooter",
+            "content/lexikon.json#rollerschluessel",
+            "content/lexikon.json#berechtigungsnachweis",
+            "src/components/fahrzeug-anfrage/zustand.ts"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: E-Scooter und Seniorenmobil: Schlüssel vorbereiten",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/e-scooter/anfrage",
+        "label": "Anfrage für E-Scooter starten"
+      },
+      "seo": {
+        "title": "E-Scooter und Seniorenmobil: Schlüssel anfragen",
+        "description": "Schlüssel für E-Scooter und Seniorenmobil vorbereiten: Schloss, Nachweis statt Fahrzeugschein, Typenschild und drei Fotos des Schlüssels.",
+        "internalLinks": [
+          {
+            "href": "/e-scooter/anfrage",
+            "label": "Anfrage für E-Scooter"
+          },
+          {
+            "href": "/seniorenmobile",
+            "label": "Schlüssel für Seniorenmobile"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "auto-zugefallen-schluessel-drin",
+      "slug": "auto-zugefallen-schluessel-drin",
+      "title": "Schlüssel im Fahrzeug: Was Sie für die Öffnung bereithalten",
+      "excerpt": "Ist das Auto zu und der Schlüssel darin, hilft zuerst ein Blick auf vorhandene Schlüssel. Danach öffnen wir das Fahrzeug zerstörungsfrei, wenn Sie nachweisen, dass Sie darüber verfügen dürfen. Dieser Beitrag zeigt die Reihenfolge und die Unterlagen.",
+      "topic": "autoschluessel",
+      "body": [
+        {
+          "heading": "Zuerst prüfen, ob ein weiterer Schlüssel da ist",
+          "text": "Liegt der Schlüssel im Fahrzeug, prüfen Sie zuerst, ob noch ein weiterer Schlüssel vorhanden ist. Ein Zweitschlüssel ist ein weiterer Schlüssel, solange noch mindestens einer funktioniert. Dann ist ein neuer Schlüssel am günstigsten. Ist kein Schlüssel mehr da, prüfen wir Ihren Fall zuerst einzeln, und der Aufwand ist dann deutlich höher. Wir prüfen vorab Umfang und Machbarkeit. Zweitschlüssel gibt es für mechanische Schlüssel, Funkschlüssel, Klappschlüssel, Smart Keys und Keyless.",
+          "quelle": [
+            "content/guides.json#autoschluessel-verloren-was-tun",
+            "content/lexikon.json#zweitschluessel",
+            "content/car-key-services.json#zweitschluessel",
+            "content/car-key-services.json#ersatz-bei-verlust",
+            "content/berater/themen/autoschluessel.md",
+            "content/berater/themen/notoeffnung-und-service.md"
+          ]
+        },
+        {
+          "heading": "Der Notschlüssel öffnet nur die Tür",
+          "text": "Bei vielen Smart Keys liegt ein kleiner mechanischer Schlüssel im Gehäuse. Das ist der Notschlüssel. Mit ihm öffnen Sie die Tür, wenn die Batterie im Schlüssel leer ist. Zum Starten reicht er in der Regel nicht, dafür braucht das Fahrzeug die Elektronik im Schlüssel. Viele Fahrzeuge haben für diesen Fall eine Ersatzposition zum Starten. Wie das geht, steht in der Bedienungsanleitung des Herstellers. Bei einer Anfrage für einen Smart Key gehört ein Foto der Seite mit dem Notschlüssel zu den Schlüsselfotos. Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt.",
+          "quelle": [
+            "content/lexikon.json#notschluessel",
+            "content/lexikon.json#wegfahrsperre"
+          ]
+        },
+        {
+          "heading": "Die Öffnung ersetzt keinen Schlüssel",
+          "text": "Die Öffnung bringt Sie ins Fahrzeug. Sie ist eine eigene Leistung und ersetzt keinen Ersatzschlüssel. Liegt der Schlüssel im Fahrzeug, haben Sie ihn nach der Öffnung wieder. Ist er verloren, brauchen Sie zum Weiterfahren einen Ersatzschlüssel, den wir in einem zweiten Schritt fertigen. Ein Ersatzschlüssel muss beschafft und meist am Fahrzeug angelernt werden. Beides planen wir als eigenen Auftrag. Die Wegfahrsperre lässt den Motor nicht an, auch wenn der Bart passt und sich die Tür öffnen lässt. Steckt ein Teil im Schloss, klären wir auch, wie das Bruchstück herauskommt.",
+          "quelle": [
+            "content/lexikon.json#fahrzeugoeffnung",
+            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx",
+            "content/car-key-services.json#fahrzeugoeffnung",
+            "content/lexikon.json#wegfahrsperre"
+          ]
+        },
+        {
+          "heading": "Der Nachweis kommt vor der Öffnung",
+          "text": "Wir öffnen ein Fahrzeug nur, wenn die auftraggebende Person nachweisen kann, dass sie darüber verfügen darf. Dafür brauchen wir ein amtliches Ausweisdokument und die Zulassungsbescheinigung Teil I. Im Alltag heißt sie Fahrzeugschein. Die Prüfung findet vor Beginn der Arbeit statt. Vor Ort weisen Sie bitte nach, dass Sie über das Fahrzeug verfügen dürfen. Können Sie den Nachweis nicht erbringen, dürfen wir das Fahrzeug nicht öffnen. Das ist kein Misstrauen Ihnen gegenüber, sondern Voraussetzung für diese Arbeit. Der Nachweis schützt Sie ebenso wie uns.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#fahrzeugschein",
+            "content/berater/themen/autoschluessel-leistungen.md"
+          ]
+        },
+        {
+          "heading": "Wenn das Fahrzeug nicht auf Ihren Namen steht",
+          "text": "Steht das Fahrzeug nicht auf Ihren Namen, brauchen wir zusätzlich eine Vollmacht oder Bestätigung des Halters. Im Fahrzeugschein steht der Halter. Zeigen Sie uns dafür Ausweis und Fahrzeugschein. Die Vollmacht kommt zu Ausweis und Fahrzeugschein hinzu und ersetzt sie nicht. Das gilt auch für Firmenfahrzeuge und Leasingfahrzeuge. Mit einer Vollmacht erlaubt eine Person einer anderen, für sie zu handeln. Ohne Nachweis, dass Sie über das Fahrzeug verfügen dürfen, öffnen wir kein Fahrzeug.",
+          "quelle": [
+            "content/lexikon.json#fahrzeughalter",
+            "content/lexikon.json#vollmacht",
+            "content/lexikon.json#fahrzeugschein",
+            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx"
+          ]
+        },
+        {
+          "heading": "Diese Angaben halten Sie bereit",
+          "text": "Halten Sie einen gültigen amtlichen Ausweis bereit. Der Ausweis gehört der Person, die den Auftrag erteilt. Ergänzen Sie die Fahrzeugdaten mit Marke, Modell und Baujahr. Daran sehen wir, welche Technik in der Tür verbaut ist. Sagen Sie uns, wo das Fahrzeug steht und unter welcher Nummer wir Sie erreichen. Sagen Sie außerdem, ob der Schlüssel im Fahrzeug liegt, verloren oder abgebrochen ist. Davon hängt ab, was nach der Öffnung nötig ist. Die Zulassungsbescheinigung Teil I, im Alltag der Fahrzeugschein, gehört ebenfalls dazu. Wenn noch ein Schlüssel da ist, kommen Fotos davon dazu.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx",
+            "content/berater/themen/notoeffnung-und-service.md",
+            "content/lexikon.json#fahrzeugoeffnung",
+            "content/lexikon.json#fahrzeugschein"
+          ]
+        },
+        {
+          "heading": "Was zerstörungsfrei bedeutet",
+          "text": "Wir öffnen Ihr Fahrzeug zerstörungsfrei, wenn Sie ausgesperrt sind. Zerstörungsfrei heißt, wir beschädigen weder Scheibe noch Schloss noch Dichtung. Ob das gelingt, hängt von Bauart und Zustand des Fahrzeugs ab. Sehen wir vorher, dass es nicht ohne Schaden geht, sagen wir es Ihnen. Dann entscheiden Sie. Dafür nutzen wir Werkzeuge, die zur jeweiligen Tür passen. Auch getrennt verriegelte Bereiche wie Kofferraum oder Heckklappe lassen sich in vielen Fällen zerstörungsfrei öffnen. Liegt das Problem an der Fahrzeugelektronik, gehört die Reparatur nicht zu dieser Leistung.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx",
+            "content/berater/themen/autoschluessel-leistungen.md",
+            "content/car-key-services.json#fahrzeugoeffnung"
+          ]
+        },
+        {
+          "heading": "Der nächste Schritt führt über die Anfrage",
+          "text": "Im nächsten Schritt geben Sie Ihr Fahrzeug an. Die Fahrzeugöffnung ist dabei schon ausgewählt. Sie laden ein Foto Ihres Fahrzeugscheins hoch und, wenn noch einer da ist, Fotos Ihres Schlüssels. Den Preis oder Preisrahmen sehen Sie, bevor Sie verbindlich buchen. Den Termin fragen Sie über den Knopf „Termin anfragen“ an. Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Den Nachweis prüfen wir zusätzlich vor Ort. Sind Sie gerade ausgesperrt und haben Fahrzeugschein oder Schlüssel nicht zur Hand, nutzen Sie bitte unseren Kontakt.",
+          "quelle": [
+            "src/app/(site)/autoschluessel/fahrzeugoeffnung/page.tsx",
+            "content/rubriken.json#autoschluessel",
+            "content/seo.json"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schlüssel im Fahrzeug: Was Sie für die Öffnung bereithalten",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/autoschluessel/anfrage",
+        "label": "Anfrage für Autoschlüssel starten"
+      },
+      "seo": {
+        "title": "Auto zugefallen: Fahrzeugöffnung und Nachweis",
+        "description": "Schlüssel im Auto eingeschlossen: Zweitschlüssel prüfen, Nachweis als Halter oder Berechtigter und was die zerstörungsfreie Öffnung leistet.",
+        "internalLinks": [
+          {
+            "href": "/autoschluessel/fahrzeugoeffnung",
+            "label": "Fahrzeugöffnung"
+          },
+          {
+            "href": "/autoschluessel/nachmachen",
+            "label": "Ersatzschlüssel anfertigen"
+          },
+          {
+            "href": "/ratgeber/autoschluessel-verloren-was-tun",
+            "label": "Autoschlüssel verloren"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
     }
   ]
 }

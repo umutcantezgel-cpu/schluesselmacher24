@@ -105,7 +105,7 @@ describe('Wissen aller Seiten im Gedächtnis (A-141)', () => {
       expect(ids.has(`daten/branche-${b.slug}`), b.slug).toBe(true);
       b.fragen.forEach((_, i) => expect(ids.has(`daten/branche-${b.slug}-frage-${i + 1}`), b.slug).toBe(true));
     }
-    expect(lexikon().length).toBe(57);
+    expect(lexikon().length).toBe(126);
     expect(normen().length).toBe(18);
   });
 

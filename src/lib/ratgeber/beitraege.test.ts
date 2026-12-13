@@ -28,6 +28,10 @@ const INHALT = readdirSync(join(WURZEL, 'content'))
 const woerter = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
 describe('Ratgeber aus dem Repo', () => {
+  it('zusammen mit dem Backend sind es mindestens 40 Ratgeber (Ziel M6)', () => {
+    expect((guides as unknown[]).length + RATGEBER_BEITRAEGE.length).toBeGreaterThanOrEqual(40);
+  });
+
   it('Slugs sind eindeutig, neu und gleich der Kennung', () => {
     const backend = new Set((guides as Array<{ slug: string }>).map((g) => g.slug));
     const slugs = RATGEBER_BEITRAEGE.map((g) => g.slug);

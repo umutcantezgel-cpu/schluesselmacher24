@@ -16,7 +16,7 @@ import { ANZAHLUNG_BEI_BUCHUNG } from '@/lib/autoschluessel-anfrage';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { AUFGABEN } from '@/lib/start/aufgaben';
 import { START_KATEGORIEN } from '@/lib/start/kategorien';
-import { RATGEBER_BILD } from '@/lib/ratgeber-bilder';
+import { ratgeberBild } from '@/lib/ratgeber-bilder';
 import { HUB_FRAGE } from '@/components/hub/intent-hub';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
 import { PartnerSektion } from '@/components/partner/partner-sektion';
@@ -468,7 +468,7 @@ export default async function HomePage() {
             <Bildkarte
               key={guide.id}
               variante="ratgeber"
-              bildId={RATGEBER_BILD[guide.slug]}
+              bildId={ratgeberBild(guide.slug)}
               kicker={NAV_AREAS.find((a) => a.key === guide.topic)?.label}
               titel={guide.title}
               href={`/ratgeber/${guide.slug}`}

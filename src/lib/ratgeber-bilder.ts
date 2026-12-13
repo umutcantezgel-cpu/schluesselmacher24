@@ -31,3 +31,47 @@ export const TUTORIAL_BILD: Readonly<Record<string, string>> = {
   'hs-und-ghs': 'R17',
   gehaeuseumbau: 'R18',
 };
+
+/*
+ * Beitragsbild je Ratgeber aus dem Repo (M6, A-156): ein vorhandenes Foto aus dem Bildregister, das den Gegenstand
+ * des Beitrags zeigt. Keine R-ID (die gehören Backend-Ratgebern und Tutorials), jede ID nur einmal.
+ */
+export const BEITRAG_BILD: Readonly<Record<string, string>> = {
+  'schliessanlage-planen': 'C01',
+  'schliessanlage-mehrfamilienhaus': 'L28',
+  'schluessel-einer-schliessanlage-nachbestellen': 'K08',
+  'schliessanlagenschluessel-verloren': 'L29',
+  'zylinder-sicherheitsmerkmale': 'L30',
+  'gleichschliessend-haus-und-garage': 'L19',
+  'knaufzylinder-oder-doppelzylinder': 'K20',
+  'profilzylinder-wechseln': 'L39',
+  'fluchttuer-richtig-ausstatten': 'L38',
+  'panikfunktionen-erklaert': 'K10',
+  'brandschutztuer-offen-halten': 'L57',
+  'tuerschliesser-auswaehlen': 'L35',
+  'wohnungstuer-nachruesten': 'L34',
+  'schutzbeschlag-auswaehlen': 'L33',
+  'einsteckschloss-tauschen': 'L31',
+  'mehrfachverriegelung-erklaert': 'L37',
+  'elektronischen-zylinder-nachruesten': 'L21',
+  'transponder-verloren': 'L25',
+  'zeitprofile-und-berechtigungsgruppen': 'L22',
+  'tuer-elektrisch-oeffnen': 'K28',
+  'briefkastenschluessel-nachbestellen': 'C05',
+  'moebelschluessel-und-spindschluessel': 'L16',
+  'schluessel-nachmachen-lassen': 'L17',
+  'schluessel-einschicken-ablauf': 'L18',
+  'zweitschluessel-auto': 'L52',
+  'funkschluessel-reagiert-nicht': 'L13',
+  'autoschluessel-gehaeuse-kaputt': 'L05',
+  'keyless-smart-key-ersetzen': 'L12',
+  'motorradschluessel-verloren': 'L47',
+  'fahrradschluessel-nachmachen': 'L51',
+  'e-scooter-und-seniorenmobil-schluessel': 'L49',
+  'auto-zugefallen-schluessel-drin': 'L14',
+};
+
+/** Bild-ID eines Ratgebers, gleich ob aus dem Backend oder aus dem Repo. */
+export function ratgeberBild(slug: string): string | undefined {
+  return RATGEBER_BILD[slug] ?? BEITRAG_BILD[slug];
+}
