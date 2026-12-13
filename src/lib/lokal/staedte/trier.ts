@@ -20,7 +20,7 @@ export const TRIER: StadtHub = {
     'In Trier gehört mindestens ein Generalschlüssel ins Feuerwehrschlüsseldepot, und aktive Transponder darin muss der Betreiber selbst mit frischen Batterien versorgen. Zylinder und ganze Anlagen bauen wir in {werkstatt} und schicken sie nach Trier, einen Generalschlüssel aber erst nach Vorlage der Sicherungskarte.',
   informationsgewinn: [
     'Dass die Anschlussbedingungen der Leitstelle Trier auch für fünf Landkreise der Region gelten.',
-    'Dass bis zu drei verschiedene Schlüssel oder Transponder ins Depot dürfen, fest verbunden mit dem Depotschlüssel.',
+    'Dass bis zu drei verschiedene Schlüssel oder Transponder ins Depot dürfen, fest verbunden mit dem Schlüssel des überwachten Halbzylinders.',
     'Dass der Betreiber bei aktiven Transpondern den Batteriewechsel und das Öffnen des Depots bezahlt.',
     'Dass Zylinder der Feuerwehrschließung nach Außerbetriebnahme nachweislich zerstört werden müssen.',
     'Was die Berufsfeuerwehr je Stunde für Beratung berechnet und was kostenfrei bleibt.',

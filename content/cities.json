@@ -1871,5 +1871,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "salzgitter",
+    "slug": "salzgitter",
+    "city": "Salzgitter",
+    "state": "Niedersachsen",
+    "gemeindeschluessel": "03102000",
+    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Salzgitter fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, welche Objektschlüssel und Transponder nach den Anschlussbedingungen der Feuerwehr ins Depot gehören, was mit verlorenen Feuerwehrschlössern geschieht und wann am Denkmal eine Genehmigung nötig ist. In Salzgitter arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Salzgitter: Objektschlüssel im Depot",
+      "description": "Welche Objektschlüssel in Salzgitter ins Feuerwehrdepot gehören, warum nur passive Transponder zulässig sind und wann ein Denkmal eine Genehmigung braucht.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
