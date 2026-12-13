@@ -488,3 +488,12 @@ eine Seite dazu Leser mit diesem Anliegen anzöge (R9, UWG § 5). Der erste Entw
 solchen Abschnitt; er ist vor der Gegenprüfung wieder entfernt. Die Regel gilt für alle weiteren Hubs: Gebühren und
 Regeln zum Öffnen von Türen durch Feuerwehr oder Dritte erscheinen nicht, Angaben zur Haftung bei einem Einsatz am
 Depot bleiben erlaubt.
+
+## L-061 · Prüfung auf Wörter, die am Telefon nicht umbrechen
+
+Nach der Gegenprüfung von Welle 16 stand im Gebührenabschnitt von Kaiserslautern kurz das Wort
+„Landeserschwerniszulagenverordnung“. Es bricht bei 320 px nicht um und schob die Seite um 2 px zur Seite; die
+Browserprüfung fand das, die Tests nicht. Der Satz nennt jetzt „Erschwerniszulagen nach Landesrecht“. Zusätzlich
+lehnt `pruefung.ts` jeden Hubtext mit einem Wort ohne Trennstelle von mehr als 32 Zeichen ab
+(`WORT_HOECHSTLAENGE`). Leerzeichen, Schrägstrich und Bindestrich gelten als Trennstelle. Die Grenze lassen alle
+58 Hubs durch; das längste Wort hat heute 32 Zeichen. Die Prüfung wird damit nur strenger (G8).

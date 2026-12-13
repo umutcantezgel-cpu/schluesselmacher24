@@ -15,6 +15,12 @@ export { hubTexte, verwendeteBelege } from './inhalt';
 /** Höchste Ähnlichkeit (Jaccard der Wort-Trigramme) zwischen den Texten zweier Hubs. */
 export const TEXTGLEICHHEIT_GRENZE = 0.12;
 
+/**
+ * Längstes Wort ohne Trennstelle (Leerzeichen, Schrägstrich, Bindestrich). Ein längeres bricht bei 320 px nicht um und
+ * schiebt die Seite seitlich (Welle 16: „Landeserschwerniszulagenverordnung“ im Fließtext).
+ */
+export const WORT_HOECHSTLAENGE = 32;
+
 /** Mindestzahl der Punkte der Informationsgewinn-Probe. */
 export const INFORMATIONSGEWINN_MINDESTENS = 3;
 
@@ -151,6 +157,9 @@ export function hubGruende(hub: StadtHub, alle: readonly StadtHub[], ortsnamen: 
     const treffer = texte.find((t) => muster.test(t));
     if (treffer) gruende.push(`Sperrwort: ${grund} („${treffer.slice(0, 60)}“)`);
   }
+
+  const langesWort = texte.flatMap((t) => t.split(/[\s/-]+/)).find((wort) => wort.replace(/[.,;:()„“"]/g, '').length > WORT_HOECHSTLAENGE);
+  if (langesWort) gruende.push(`Wort mit mehr als ${WORT_HOECHSTLAENGE} Zeichen bricht am Telefon nicht um („${langesWort}“).`);
 
   const eigene = hubTrigramme(texte, ortsnamen(hub));
   for (const andere of alle) {

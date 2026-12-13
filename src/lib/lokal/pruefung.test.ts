@@ -163,6 +163,13 @@ describe('die Prüfung schlägt an', () => {
     });
     expect(hubGruende(hub, [hub]).some((grund) => grund.startsWith('Kurzantwort'))).toBe(true);
   });
+
+  it('bei einem Wort, das am Telefon nicht umbricht', () => {
+    const hub = kopie((h) => {
+      teil(h, 'absaetze').aussagen[0].text = 'Es gelten Zuschläge nach der Landeserschwerniszulagenverordnung.';
+    });
+    expect(hubGruende(hub, [hub]).some((grund) => grund.startsWith('Wort mit mehr als'))).toBe(true);
+  });
 });
 
 describe('Sperrmuster', () => {

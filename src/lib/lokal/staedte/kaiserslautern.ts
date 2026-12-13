@@ -112,7 +112,7 @@ export const KAISERSLAUTERN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Nach Zeitaufwand heißt nach Stundensätzen, die halbstundenweise abgerechnet werden. Für hauptamtliche Kräfte nennt die Anlage zurzeit Sätze zwischen 66,22 und 103,32 Euro, je nach Besoldungsgruppe. Hinzu kommen 10 Prozent der Personalkosten für die Feuerwehreinsatzzentrale und gegebenenfalls Zuschläge nach der Landeserschwerniszulagenverordnung.',
+              text: 'Nach Zeitaufwand heißt nach Stundensätzen, die halbstundenweise abgerechnet werden. Für hauptamtliche Kräfte nennt die Anlage zurzeit Sätze zwischen 66,22 und 103,32 Euro, je nach Besoldungsgruppe. Hinzu kommen 10 Prozent der Personalkosten für die Feuerwehreinsatzzentrale und gegebenenfalls Erschwerniszulagen nach Landesrecht.',
               belege: ['kl-gebuehr'],
             },
           ],
