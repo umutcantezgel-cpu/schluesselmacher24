@@ -4,6 +4,13 @@ Stand: 13.12.2026, 18:20 MEZ, nach Livegang 52 (A-164). Die Schritte für die Di
 [`docs/LIVEGANG.md`](../LIVEGANG.md). Diese Liste nennt nur, was für den vollen Betrieb noch fehlt, in dieser
 Reihenfolge.
 
+Nachtrag 13.12.2026, 23:40 MEZ (A-166 bis A-169): Der KI-Berater steht auf jeder Seite rechts und antwortet frei im
+Gespräch, jeder Satz geprüft (A-167). Die Einwilligung gilt zwölf Monate und fragt dann neu (A-168). Backend-Passwörter
+brauchen 12 Zeichen, der Statusabruf ist je Adresse begrenzt, Seiten mit Zugangsschlüssel senden keinen Referer
+(A-169). Prüfungen dazu: tsc 0, ESLint 0, Unit 484 Dateien mit 8.404 Tests, Build 393 Seiten, Browser ohne Mangel. Neu
+für den Inhaber: MA-92 (WhatsApp-Nummer und Datenschutztext), MA-93 (Stripe-Pflichtangaben), MA-94 (Cookie-Seite),
+MA-95 (Beträge im Team, Grenze für Widerrufsmails).
+
 ## Vorher/Nachher
 
 „–“ heißt: zu Beginn des Auftrags nicht gemessen. Die Vorher-Werte stammen aus dem letzten Lauf vor dem Auftrag;
@@ -95,6 +102,9 @@ doppelt gegen das Build-Limit.
 - Preise, Terminlängen, Anzahlung, Erreichbarkeit im eigenen Wortlaut, Lieferzeiten.
 - Rechtstexte anwaltlich prüfen lassen; Auftragsverarbeitungsverträge; Verpackungsregister LUCID
   (`docs/LIVEGANG.md`, „Was nicht technisch ist“).
+- Entwürfe zur Prüfung in `_werkstatt/ausbau/MENSCHEN.md`: MA-80 (KI-Berater und Modell-Download), MA-92 (WhatsApp),
+  MA-94 (Cookie-Seite: Liste der Speicher, zwölf Monate, Schalter), MA-95 (Beträge im Team, Widerrufsmails).
+- Stripe: Das Konto nimmt noch keine Zahlungen an, weil Pflichtangaben im Dashboard fehlen (MA-93); im Code fehlt nichts.
 
 ### 5. Schalter und erster Deploy
 
