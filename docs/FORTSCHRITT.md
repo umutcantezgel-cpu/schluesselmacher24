@@ -13,7 +13,7 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. M6 (Portaltiefe): Lexikon ab 120 Begriffen, Dokumente als PDF, Ratgeber ab 40, Median ab 800 Wörtern.
+1. M6 (Portaltiefe): Livegang 45 und Tor M6; danach docs/BERICHT.md zur Mission.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
@@ -37,6 +37,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-156 (M6): Lexikon 126 Begriffe, Anleitungen als getaggte PDFs mit Seite „Dokumente“, 32 neue
+  Ratgeber (zusammen 40, eigener Anteil 52 bis 81 %), Beitragsfotos aus dem Bildregister, Fachbegriffe je Ratgeber
+  nur ohne Wiederholung des Beitrags (29 Ratgeber). Onpage-Median 822 Wörter, 125 von 237 Seiten ab 800.
+  Entscheidung: Ein Begriff kommt nur unter einen Ratgeber, wenn der Text ihn nennt, aber nicht selbst erklärt
+  (zwei Haiku-Prüfrunden, Test gegen wörtliche Wiederholung); die Übersicht /ratgeber bleibt ein Raster.
 - 2026-12-13 · Livegang 44: main auf 40397105, lauf.sh gegen Livegang 43 ohne Abweichung, Stichprobe Rubriken, Artikelarten ohne Offer, Sitemap 204 Adressen. Tor M5 bestanden.
 - 2026-12-13 · A-155 (M5): Rubrikenbaum der Schließtechnik (19 Kategorien), 26 Artikelarten auf Anfrage (vier
   BKS-Panikschlossserien indexierbar, 22 allgemeine noindex), eBay-Importbeweis mit Testdatei, Bildaufträge Runde 8
