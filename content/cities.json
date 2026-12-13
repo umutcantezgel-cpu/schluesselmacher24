@@ -996,5 +996,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "rostock",
+    "slug": "rostock",
+    "city": "Rostock",
+    "state": "Mecklenburg-Vorpommern",
+    "gemeindeschluessel": "13003000",
+    "localIntro": "Nach Rostock liefern wir Schließanlagen, Zylinder und Schlüssel nach Code aus unserer Werkstatt. Die Seite ordnet die Anschlussbedingungen der Feuerwehr Rostock für Depot, Feuerwehrschließung und automatische Türen ein und erklärt, was die Stadt am Denkmal genehmigen lässt. Vor Ort sind wir in Rostock nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Rostock: zwei Generalschlüssel",
+      "description": "Wie viele Generalschlüssel in Rostock ins Depot gehören, wie Sie Typ A und B der Feuerwehrschließung bekommen und was nach dem Alarm wieder schließen muss.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

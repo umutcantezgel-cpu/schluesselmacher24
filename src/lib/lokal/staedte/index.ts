@@ -30,6 +30,7 @@ import { MANNHEIM } from './mannheim';
 import { MUENCHEN } from './muenchen';
 import { MUENSTER } from './muenster';
 import { NUERNBERG } from './nuernberg';
+import { ROSTOCK } from './rostock';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
 import { WUPPERTAL } from './wuppertal';
@@ -62,6 +63,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   BRAUNSCHWEIG,
   KIEL,
   FREIBURG_IM_BREISGAU,
+  ROSTOCK,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
