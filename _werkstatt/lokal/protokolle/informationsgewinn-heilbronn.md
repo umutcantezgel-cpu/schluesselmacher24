@@ -44,3 +44,10 @@ Paderborn beschreibt ein Depot der Klasse 1 mit Bestellweg und Entgelt der Stadt
 nach eigenen Regeln, Heidelberg zwei Generalhauptschlüssel mit Antrag auf die Schließung. Nur Heilbronn setzt beim
 Hoftor ohne Brandmeldeanlage an und stellt Schlüsselschalter, Doppelschließung, Schlüsselrohr und Hängeschloss
 nebeneinander.
+
+Nachtrag nach der Gegenprüfung von Welle 12: Stuttgart beschreibt ebenfalls ein Schloss für zwei Zylinder, ein Depot
+der Klasse 1 nur für einen untergeordneten Schlüssel, die Stellung „Auf“ und einen formlosen Antrag ohne
+Vereinbarung. Der Heilbronner Hub stellt deshalb das Eigene nach vorn: Schlüsselrohr mit Vandalismusrosette und
+F-Gravur, Hängeschloss mit „F“ auf Kosten des Antragstellers, Halbzylinder 30/10, Schlüsselprotokoll der Feuerwehr
+mit Haftungsausschluss und Rechnung nach der Kostensatzung. Die Bestandsfolge ist gestrichen, weil sie in vielen
+Hubs gleich lautete; die Zahlen nennen stattdessen das Quartier Hochgelegen.

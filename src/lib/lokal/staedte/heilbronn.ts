@@ -19,7 +19,7 @@ export const HEILBRONN: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schlüsselrohr am Hoftor, vier Generalhauptschlüssel bei Löschanlage: Schließtechnik für Heilbronn',
   kurzantwort:
-    'Ohne Brandmeldeanlage darf in Heilbronn nur ein untergeordneter Schlüssel wie der fürs Hoftor ins Depot, mit Brandmeldeanlage liegen dort zwei Generalhauptschlüssel, bei Löschanlage vier. Die Halbzylinder fürs Depot und die übrige Schließanlage entstehen in {werkstatt}, und wer eine Anlage schon hat, bekommt weitere Schlüssel nur mit deren Sicherungskarte.',
+    'In Heilbronn gehören zwei Generalhauptschlüssel, bei Löschanlage vier, in ein überwachtes Depot der Klasse 3, ohne Brandmeldeanlage nur ein untergeordneter Schlüssel ins unüberwachte Depot. Die überwachten Halbzylinder Ihrer Generalhauptschließung fertigen wir in {werkstatt}, Zylinder mit Feuerwehrschließung baut die Feuerwehr selbst ein, und Nachschlüssel gibt es nur gegen die Sicherungskarte.',
   informationsgewinn: [
     'Welche vier Wege die Feuerwehr Heilbronn für Tore und Türen ohne Brandmeldeanlage zulässt, vom Schlüsselschalter bis zum Hängeschloss mit Gravur.',
     'Warum im Depot der Klasse 1 und im Schlüsselrohr kein Generalschlüssel liegen darf und wie der Antrag ohne Vereinbarung abläuft.',
@@ -32,8 +32,8 @@ export const HEILBRONN: StadtHub = {
   abschnitte: [
     {
       id: 'tor-heilbronn',
-      titel: 'Hoftor, Schranke und Zufahrt ohne Brandmeldeanlage: vier Wege für die Heilbronner Feuerwehr',
-      lead: 'Für Grundstücke mit baurechtlich geforderter Feuerwehrzufahrt, aber ohne Brandmeldeanlage gilt das Hinweisblatt der Feuerwehr Heilbronn mit Stand 04/2023. Zugang oder Zufahrt muss jederzeit ohne größere Hilfsmittel möglich sein, meist über einen Feuerwehrdreikant nach DIN 3222 und DIN 3223.',
+      titel: 'Hoftor, Schranke und Zufahrt ohne Brandmeldeanlage: vier Heilbronner Wege neben dem Dreikant',
+      lead: 'Für Grundstücke mit baurechtlich geforderter Feuerwehrzufahrt, aber ohne Brandmeldeanlage gilt das Hinweisblatt der Feuerwehr Heilbronn mit Stand 04/2023. Zugang oder Zufahrt muss jederzeit ohne größere Hilfsmittel möglich sein, meist über einen Feuerwehrdreikant nach DIN 3222 und DIN 3223. Diesen Verschluss öffnet die Feuerwehr mit ihrem genormten Dreikantschlüssel.',
       teile: [
         {
           art: 'tabelle',
@@ -42,24 +42,8 @@ export const HEILBRONN: StadtHub = {
           zeilen: [
             {
               zellen: [
-                'Elektrisches Tor, Tür oder Schranke',
-                'zusätzliche Steuerung mit Schlüsselschalter und Halbzylinder 30/10 der Feuerwehr-Schließung Heilbronn; auf „Auf“ bleibt das Tor offen, bis „Zu“ oder „Auto“ gewählt wird',
-                '2.2',
-              ],
-              belege: ['hn-fsd1'],
-            },
-            {
-              zellen: [
-                'Mechanisches Tor oder Tür',
-                'Schloss für zwei Zylinder: Feuerwehrschließung und Objektschließung nebeneinander',
-                '2.3',
-              ],
-              belege: ['hn-fsd1'],
-            },
-            {
-              zellen: [
-                'Depot der Klasse 1 oder Schlüsselrohr',
-                'nur ein untergeordneter Schlüssel, etwa fürs Hoftor, nie ein Generalhauptschlüssel; Halbzylinder 30/10 der Schließung Feuerwehr Heilbronn; die Doppelschließung ist vorzuziehen',
+                'Schlüsselrohr oder Depot der Klasse 1',
+                'nur ein untergeordneter Schlüssel, etwa fürs Hoftor, nie ein Generalhauptschlüssel; Halbzylinder 30/10 der Feuerwehrschließung; ein Schlüsselrohr bekommt eine Vandalismusrosette mit „F“; die Doppelschließung ist vorzuziehen',
                 '2.4',
               ],
               belege: ['hn-fsd1'],
@@ -72,22 +56,38 @@ export const HEILBRONN: StadtHub = {
               ],
               belege: ['hn-fsd1'],
             },
+            {
+              zellen: [
+                'Mechanisches Tor oder Tür',
+                'Schloss für zwei Zylinder: neben der Objektschließung auch die Feuerwehrschließung',
+                '2.3',
+              ],
+              belege: ['hn-fsd1'],
+            },
+            {
+              zellen: [
+                'Elektrisches Tor, Tür oder Schranke',
+                'zusätzlich ein Schlüsselschalter, also ein Schalter mit Zylinder, hier ein Halbzylinder 30/10 der Feuerwehrschließung; auf „Auf“ bleibt das Tor offen, bis „Zu“ oder „Auto“ gewählt wird',
+                '2.2',
+              ],
+              belege: ['hn-fsd1'],
+            },
           ],
-          fussnote: 'Mit Brandmeldeanlage gelten statt des Hinweisblatts die Anschlussbedingungen im nächsten Abschnitt.',
+          fussnote: 'Zylinder der Feuerwehrschließung lassen sich nur mit Schlüsseln der Feuerwehr bedienen. Ein Halbzylinder hat nur auf einer Seite einen Schlüsselkanal, 30/10 nennt seine beiden Längen in Millimetern. Mit Brandmeldeanlage gelten die Anschlussbedingungen im nächsten Abschnitt.',
         },
         {
           art: 'absaetze',
           aussagen: [
-            {
-              text: 'Ein Depot der Klasse 1 meldet weder Sabotage noch Einbruch weiter. Deshalb gehört kein Generalschlüssel hinein, meist nur Schlüssel einzelner Schließungen, und das klären Sie zusätzlich mit Ihrem Versicherer.',
-              belege: ['hn-fsd1'],
-            },
             {
               text: 'Am häufigsten ist ein in die Wand eingelassenes Schlüsselrohr, weil es am wenigsten auffällt. Es sitzt sichtbar direkt neben Zufahrt oder Zugang, fest in Wand, Mauer oder einem großen Torpfosten, an einer mit der Feuerwehr abgestimmten Stelle.',
               belege: ['hn-fsd1'],
             },
             {
               text: 'Jeder Feuerwehrhalbzylinder trägt vorn ein eingraviertes „F“. Depot oder Schlüsselrohr bekommen gut sichtbar ein großes rotes „F“ oder die Aufschrift „Feuerwehr“, ein Schlüsselrohr zusätzlich eine Vandalismusrosette mit „F“.',
+              belege: ['hn-fsd1'],
+            },
+            {
+              text: 'Ein Depot der Klasse 1 meldet weder Sabotage noch Einbruch weiter. Deshalb gehört kein Generalschlüssel hinein, meist nur Schlüssel einzelner Schließungen, und das klären Sie zusätzlich mit Ihrem Versicherer.',
               belege: ['hn-fsd1'],
             },
           ],
@@ -113,7 +113,7 @@ export const HEILBRONN: StadtHub = {
             },
             {
               titel: 'Schlüsselprotokoll',
-              text: 'Für den nicht überwachten Schlüssel im Depot oder Rohr haftet die Feuerwehr nicht. Das halten Sie in einem Schlüsselprotokoll mit Haftungsausschluss fest, das Sie unterschreiben.',
+              text: 'Für den nicht überwachten Schlüssel im Depot oder Rohr haftet die Feuerwehr nicht. Sie legt Ihnen dazu ein Schlüsselprotokoll mit Haftungsausschluss vor, das Sie unterschreiben.',
               belege: ['hn-fsd1'],
             },
           ],
@@ -121,22 +121,34 @@ export const HEILBRONN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Für eine Doppelschließung am Hoftor braucht das Schloss Platz für zwei Zylinder. Den Objektzylinder nehmen wir in Ihre Schließanlage auf, den Halbzylinder mit Feuerwehrschließung baut die Feuerwehr ein.',
+          text: 'Planen Sie bei einer Doppelschließung am Hoftor ein Schloss mit Platz für zwei Zylinder. Den Objektzylinder nehmen wir in Ihre Schließanlage auf.',
         },
       ],
     },
     {
       id: 'bma-heilbronn',
       titel: 'Mit Brandmeldeanlage: Depot der Klasse 3, Generalhauptschließung und Schließung „Heilbronn“',
-      lead: 'Für Brandmeldeanlagen gelten die Technischen Anschlussbedingungen der Feuerwehr Heilbronn mit Stand 17. Mai 2024. Ein Depot der Klasse 3 darf erst betrieben werden, wenn Betreiber und Stadt eine Vereinbarung über das Depot geschlossen haben.',
+      lead: 'Für Brandmeldeanlagen gelten die Technischen Anschlussbedingungen der Feuerwehr Heilbronn mit Stand 17. Mai 2024. Sie verlangen ein Depot der Klasse 3, einen Tresor für die Objektschlüssel, der nach den Richtlinien der Sachversicherer gebaut ist.',
       teile: [
         {
           art: 'regeln',
           regeln: [
             {
               fundstelle: 'Ziffer 17 TAB Heilbronn',
+              geltung: 'Vereinbarung und Schließung „Heilbronn“',
+              text: 'Betreiben dürfen Sie das Depot erst nach einer Vereinbarung mit der Stadt. Danach erhalten Sie die Anschlussgenehmigung, und die Feuerwehr baut einen Profilhalbzylinder ihrer Schließung „Heilbronn“ ein.',
+              belege: ['hn-tab'],
+            },
+            {
+              fundstelle: 'Ziffer 17',
+              geltung: 'Innentür',
+              text: 'Die Innentür des Depots nimmt einen Halbzylinder der Tresorschließung der Feuerwehr auf. Ihn setzt die Feuerwehr bei der Abnahme ein.',
+              belege: ['hn-tab'],
+            },
+            {
+              fundstelle: 'Ziffer 17',
               geltung: 'Objektschlüssel',
-              text: 'Ins Depot kommen zwei Generalhauptschlüssel des Gebäudes, für jeden ein überwachter Profilhalbzylinder. Zylinder und Schlüssel beschafft der Eigentümer und legt sie zur Abnahme bereit.',
+              text: 'Zwei Generalhauptschlüssel des Gebäudes gehören ins Depot, und mit ihnen muss sich jeder überwachte Raum öffnen lassen. Jeder steckt in einem eigenen überwachten Profilhalbzylinder, beides beschafft der Eigentümer.',
               belege: ['hn-tab'],
             },
             {
@@ -154,13 +166,19 @@ export const HEILBRONN: StadtHub = {
             {
               fundstelle: 'Ziffer 19',
               geltung: 'Zylinder der Feuerwehr',
-              text: 'Die Halbzylinder für Informationszentrum, Freischaltelement, innere Depottür, Feuerwehraufzug sowie Leiterhalter und Bodenheber bringt die Feuerwehr zur Abnahme mit und baut sie ein.',
+              text: 'Die Halbzylinder für das Informationszentrum, also die Anlaufstelle der Feuerwehr im Gebäude, für Freischaltelement, innere Depottür, Feuerwehraufzug, Leiterhalter und Bodenheber bringt die Feuerwehr zur Abnahme mit.',
               belege: ['hn-tab'],
             },
             {
               fundstelle: 'Ziffer 19',
               geltung: 'Neue Schließanlage',
-              text: 'Jede Änderung der Gebäudeschließung, auch an einem Codechip, melden Sie der Feuerwehr rechtzeitig. Unter Umständen ist für das Depotinnere ein neuer Halbzylinder der neuen Anlage mitzubestellen und zu tauschen.',
+              text: 'Jede Änderung der Gebäudeschließung, auch an einem Codechip, melden Sie der Feuerwehr rechtzeitig. Unter Umständen braucht das Depot innen einen neuen Halbzylinder Ihrer geänderten Anlage.',
+              belege: ['hn-tab'],
+            },
+            {
+              fundstelle: 'Ziffer 18',
+              geltung: 'Freischaltelement',
+              text: 'Über das Freischaltelement löst die Feuerwehr die Anlage von außen aus. Es entriegelt allein die äußere Depottür und schaltet die Blitzleuchte ein, weitere Steuerungen sind unzulässig.',
               belege: ['hn-tab'],
             },
             {
@@ -172,7 +190,7 @@ export const HEILBRONN: StadtHub = {
             {
               fundstelle: 'Ziffer 22',
               geltung: 'Zur Abnahme',
-              text: 'Den Aufschalttermin stimmen Sie mindestens vier Wochen vor der geplanten Abnahme mit der Feuerwehr ab. Bereitliegen müssen dann zwei oder vier Profilhalbzylinder 30/10 mit der Generalschließung des Gebäudes.',
+              text: 'Aufschalten heißt, die Anlage mit der Leitstelle zu verbinden. Den Termin stimmen Sie mindestens vier Wochen vor der Abnahme ab, dann liegen zwei oder vier Profilhalbzylinder 30/10 Ihrer Generalschließung bereit.',
               belege: ['hn-tab'],
             },
           ],
@@ -191,15 +209,14 @@ export const HEILBRONN: StadtHub = {
       teile: [
         {
           art: 'zahlen',
-          hinweis: 'Quelle ist der Beteiligungsbericht 2024 der Stadt Heilbronn, nicht unsere eigenen Auftragsdaten.',
+          hinweis: 'Zahlen aus Abschnitt 3.5.2 des Beteiligungsberichts 2024 der Stadt Heilbronn.',
           eintraege: [
             {
               art: 'stadtsiedlung',
               zahl: '4.328',
               einheit: 'Wohnungen der Stadtsiedlung Heilbronn GmbH am 31.12.2024',
-              text: 'Anfang 2024 waren es 4.219, im Jahr kamen 109 durch Neubau und Modernisierung leerer Wohnungen hinzu. Die Gesellschaft vermietet außerdem 150 Gewerbeeinheiten und 3.389 Stellplätze oder Garagen.',
+              text: 'Anfang 2024 waren es 4.219. Im neuen Quartier Hochgelegen in Neckargartach stellte sie 2024 insgesamt 109 Wohnungen fertig. Die Gesellschaft vermietet außerdem 150 Gewerbeeinheiten und 3.389 Stellplätze oder Garagen.',
               belege: ['hn-beteiligung'],
-              folge: 'Neue Häuser mit Garagen und Gewerbe lassen sich in einer gemeinsamen Schließanlage ordnen. Weitere Schlüssel bekommt dann nur, wer die Sicherungskarte vorlegt.',
             },
           ],
         },
@@ -207,8 +224,8 @@ export const HEILBRONN: StadtHub = {
     },
     {
       id: 'auftrag-heilbronn',
-      titel: 'Halbzylinder 30/10 und Generalschließanlage für Heilbronn bestellen',
-      lead: 'Ohne Sicherungskarte der vorhandenen Anlage fertigen wir dazu weder Schlüssel noch Zylinder.',
+      titel: 'Generalhauptschließung mit Depot-Halbzylindern 30/10 für Heilbronn bestellen',
+      lead: 'Die Sicherungskarte gehört zur Schließanlage und weist aus, wer nachbestellen darf. Ohne sie fertigen wir zu einer vorhandenen Anlage weder Schlüssel noch Zylinder.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

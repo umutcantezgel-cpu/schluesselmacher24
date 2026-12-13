@@ -17,9 +17,9 @@ export const PFORZHEIM: StadtHub = {
   slug: 'pforzheim',
   gemeindeschluessel: '08231000',
   stand: '2026-12-13',
-  titel: 'Drei Generalhauptschlüssel im Depot, Holztür am Wartberg: Schließtechnik für Pforzheim',
+  titel: 'Schlüsselplombe K1, Zylinder im Eigentum der Feuerwehr, Holztür am Wartberg: Schließtechnik für Pforzheim',
   kurzantwort:
-    'In Pforzheim kommen mindestens drei Generalhauptschlüssel ins Feuerwehrschlüsseldepot, jeder in einem eigenen überwachten Zylinder, denn außerhalb des Depots nimmt die Feuerwehr keine entgegen. Die Generalhauptschließung samt Depotschlüsseln fertigen wir in {werkstatt}, Schlüssel zu einer vorhandenen Anlage nur gegen Vorlage ihrer Sicherungskarte.',
+    'In Pforzheim kommen mindestens drei Generalhauptschlüssel, die alle Türen der Anlage öffnen, ins Feuerwehrschlüsseldepot, jeder in einem eigenen überwachten Zylinder. Die Generalhauptschließung samt Depotschlüsseln fertigen wir in {werkstatt}, Schlüssel zu einer vorhandenen Anlage nur gegen Vorlage ihrer Sicherungskarte.',
   informationsgewinn: [
     'Wer am Pforzheimer Depot was stellt: Generalhauptschlüssel und Innentürschloss der Betreiber, die Zylinder der Feuerwehrschließung die Brandschutzdienststelle, den Einbau der Errichter.',
     'Dass die Feuerwehr keine Generalhauptschlüssel entgegennimmt und weitere Depotschlüssel als zwei gleiche verplombte Schlüsselringe verlangt.',
@@ -32,12 +32,12 @@ export const PFORZHEIM: StadtHub = {
   abschnitte: [
     {
       id: 'depot-pforzheim',
-      titel: 'Drei Generalhauptschlüssel und Zylinder im Eigentum der Feuerwehr: wer am Pforzheimer Depot was stellt',
-      lead: 'In Pforzheim gelten für Brandmeldeanlagen die Anschlussbedingungen, die Stadt und Enzkreis gemeinsam herausgeben. Die Ausgabe vom 7. August 2024 gilt seit dem 1. August 2024, die Feuerwehr verlinkt auf ihrer Seite noch die Ausgabe vom 12. April 2024.',
+      titel: 'Zylinder bleiben Eigentum der Brandschutzdienststelle: Pflichten am Pforzheimer Depot',
+      lead: 'Das Feuerwehrschlüsseldepot ist ein Tresor am Gebäude, der die Schlüssel für den Einsatz verwahrt. Für Brandmeldeanlagen gelten in Pforzheim die Anschlussbedingungen, die Stadt und Enzkreis gemeinsam herausgeben. Die Ausgabe vom 7. August 2024 gilt seit dem 1. August 2024, die Feuerwehr verlinkt auf ihrer Seite noch die Ausgabe vom 12. April 2024.',
       teile: [
         {
           art: 'zustaendigkeiten',
-          titel: 'Wer am Depot was stellt',
+          titel: 'Betreiber, Brandschutzdienststelle und Errichter: Aufgaben am Depot',
           eintraege: [
             {
               thema: 'Generalhauptschlüssel',
@@ -57,19 +57,19 @@ export const PFORZHEIM: StadtHub = {
               thema: 'Schloss der Innentür',
               stelle: 'Betreiber des Gebäudes',
               hinweis:
-                'Verlangt ist ein vom VdS anerkanntes Zuhaltungsschloss, das die Schließung „Feuerwehr“ aufnimmt. Es kann direkt beim Hersteller bezogen werden und wird in „O-Stellung“ geliefert und eingebaut.',
+                'Verlangt ist ein vom VdS anerkanntes Zuhaltungsschloss, das die Schließung „Feuerwehr“ aufnimmt. Der Hersteller liefert es direkt, und zwar in „O-Stellung“, in der noch keine Schließung eingestellt ist. So wird es auch eingebaut.',
               belege: ['pf-vereinbarung'],
             },
             {
               thema: 'Halbzylinder der Feuerwehrschließung',
               stelle: 'Brandschutzdienststelle',
               hinweis:
-                'Sie beschafft die Zylinder für Tresorklappe, Freischaltelement und Informationszentrale auf Kosten des Betreibers. Die Zylinder bleiben ihr Eigentum.',
+                'Sie beschafft auf Kosten des Betreibers die Zylinder für die Tresorklappe, also die äußere Tür des Depots, für Freischaltelement und Informationszentrale. Die Zylinder bleiben ihr Eigentum.',
               belege: ['pf-tab'],
             },
             {
               thema: 'Einbau dieser Zylinder',
-              stelle: 'Errichter der Brandmeldeanlage',
+              stelle: 'Errichter, also die Fachfirma, die die Brandmeldeanlage baut',
               hinweis:
                 'Er setzt sie laut Anschlussbedingungen am Tag der Abnahme ein. Das Merkblatt der Feuerwehr von 2020 sieht dafür noch Mitarbeiter der Brandschutzdienststelle vor.',
               belege: ['pf-tab', 'pf-merkblatt'],
@@ -87,7 +87,7 @@ export const PFORZHEIM: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Generalhauptschlüssel nimmt die Feuerwehr Pforzheim nicht entgegen. Sie liegen nur im Depot, und ihre Hinterlegung wird bei der Aufschaltung der Brandmeldeanlage dokumentiert.',
+              text: 'Generalhauptschlüssel nimmt die Feuerwehr Pforzheim nicht entgegen. Ihre Hinterlegung im Depot wird bei der Aufschaltung dokumentiert, wenn die Anlage mit der Leitstelle verbunden wird.',
               belege: ['pf-tab'],
             },
             {
@@ -99,6 +99,10 @@ export const PFORZHEIM: StadtHub = {
               belege: ['pf-tab'],
             },
             {
+              text: 'Ändern Sie die Objektschließung, benachrichtigen Sie die Brandschutzdienststelle umgehend, damit die Schlüssel im Depot getauscht werden können.',
+              belege: ['pf-tab'],
+            },
+            {
               text: 'Im Stadtgebiet sichert die Feuerwehrschließung das ganze Informationszentrum samt Laufkarten und Plänen. Sonst gilt sie nur für die linke Seite mit Anzeige und Bedienfeld.',
               belege: ['pf-tab'],
             },
@@ -107,14 +111,14 @@ export const PFORZHEIM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Legen Sie die Generalhauptschließung so an, dass drei Schlüssel dauerhaft im Depot bleiben und der Betrieb trotzdem genug eigene behält. Wird die Anlage später geändert, gehören die Depotschlüssel in denselben Auftrag.',
+          text: 'Legen Sie die Generalhauptschließung so an, dass mindestens drei Schlüssel dauerhaft im Depot bleiben und der Betrieb trotzdem genug eigene behält. Wird die Anlage später geändert, gehören die Depotschlüssel in denselben Auftrag.',
         },
       ],
     },
     {
       id: 'transponder-pforzheim',
       titel: 'Transponder, Karten und Batterien: elektronische Schließung im Pforzheimer Depot',
-      lead: 'Die Schließung für die Generalhauptschlüssel im Depot muss die Klasse A nach VdS 2156-1 erfüllen, ausdrücklich auch bei elektronischen Systemen. Was der Hersteller des Depots serienmäßig an Schließung mitliefert, ist nicht zulässig.',
+      lead: 'Die Schließung für die Generalhauptschlüssel im Depot muss die Klasse A nach VdS 2156-1 erfüllen, einer Richtlinie der Sachversicherer, ausdrücklich auch bei elektronischen Systemen. Was der Hersteller des Depots serienmäßig an Schließung mitliefert, ist nicht zulässig.',
       teile: [
         {
           art: 'tabelle',
@@ -124,7 +128,7 @@ export const PFORZHEIM: StadtHub = {
             {
               zellen: [
                 'Gebäude ganz oder teilweise mit Transpondern',
-                'Objektschließung und Transponder verbindet eine Schlüsselplombe K1 oder eine gleichwertige mit aufgedruckter Registriernummer',
+                'Objektschließung und Transponder verbindet eine Schlüsselplombe K1 oder eine gleichwertige mit aufgedruckter Registriernummer, also ein Siegel, das sich nur durch Zerstören öffnen lässt',
               ],
               belege: ['pf-tab'],
             },
@@ -163,20 +167,26 @@ export const PFORZHEIM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Entscheiden Sie vor der Bestellung, ob mechanische Schlüssel oder Transponder ins Depot kommen. Bei Transpondern gehört der Batteriewechsel in den Wartungsplan, damit die Feuerwehr nie vor einer stummen Schließung steht.',
+          text: 'Unser Rat: Entscheiden Sie vor der Bestellung, ob mechanische Schlüssel oder Transponder ins Depot kommen. Hat das elektronische System eine eigene Batterie, gehört ihr Wechsel in den Wartungsplan.',
         },
       ],
     },
     {
       id: 'wartberg-pforzheim',
       titel: 'Wartbergsiedlung: Haustür aus Holz, einflügelig, und ein Zaun aus senkrechten Latten',
-      lead: 'Für die Wartbergsiedlung gilt die Erhaltungs- und Gestaltungssatzung, die der Gemeinderat am 3. Mai 1994 beschlossen hat. Laut Hinweis in der Satzung steht die Siedlung außerdem nach § 2 DSchG unter Denkmalschutz.',
+      lead: 'Für die Wartbergsiedlung gilt die Erhaltungs- und Gestaltungssatzung, die der Gemeinderat am 3. Mai 1994 beschlossen hat, eine Ortssatzung zum Schutz des Siedlungsbilds. Laut Hinweis in der Satzung steht die Siedlung außerdem nach § 2 DSchG unter Denkmalschutz.',
       teile: [
         {
           art: 'regeln',
           regeln: [
             {
-              fundstelle: '§ 3 Abs. 2 Satzung Wartbergsiedlung',
+              fundstelle: '§ 2 Abs. 1 Satzung Wartbergsiedlung',
+              geltung: 'Erhaltung',
+              text: 'Zur Erhaltung der Eigenart des Gebiets brauchen Abbruch, Errichtung, Änderung und Nutzungsänderung baulicher Anlagen eine Genehmigung.',
+              belege: ['pf-wartberg'],
+            },
+            {
+              fundstelle: '§ 3 Abs. 2',
               geltung: 'Genehmigung',
               text: 'Wer Türen, Fenster oder Einfriedigungen ändert, braucht eine Baugenehmigung. Sie entfällt, wenn die Änderung den Gestaltungsanforderungen der Satzung entspricht.',
               belege: ['pf-wartberg'],
@@ -218,7 +228,7 @@ export const PFORZHEIM: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Weil die Siedlung Kulturdenkmal ist, genehmigt zusätzlich die Denkmalschutzbehörde jeden Eingriff in Substanz oder Erscheinungsbild. Das gilt laut Stadt unabhängig davon, ob eine Baugenehmigung nötig ist.',
+              text: 'Laut Satzung von 1995 steht die Siedlung unter Denkmalschutz. Jeder Eingriff in Substanz oder Erscheinungsbild braucht dann eine denkmalschutzrechtliche Genehmigung, und ist ohnehin eine Baugenehmigung nötig, genügt laut Stadt der Bauantrag.',
               belege: ['pf-wartberg', 'pf-verfahren'],
             },
             {
@@ -226,7 +236,7 @@ export const PFORZHEIM: StadtHub = {
               belege: ['pf-verfahren', 'pf-antrag'],
             },
             {
-              text: 'In der Innenstadt gilt dagegen die Gestaltungs- und Werbeanlagensatzung, und zwar nur für Fassaden am öffentlichen Raum. Rahmen und Teilungen von Schaufenstern und Eingangstüren sind dort aus Metall oder Holz.',
+              text: 'In der Innenstadt gilt dagegen die Gestaltungs- und Werbeanlagensatzung, und zwar nur für Fassaden am öffentlichen Raum. Rahmen und Teilungen von Schaufenstern und Ladeneingängen sind dort laut § 12 Abs. 1 aus Metall oder Holz.',
               belege: ['pf-innenstadt'],
             },
             {
@@ -238,13 +248,13 @@ export const PFORZHEIM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Ein neuer Zylinder in der vorhandenen Holztür ändert weder Material noch Form. Vor einem Türtausch oder einem auffälligen Beschlag am Wartberg fragen Sie die Denkmalschutzbehörde, bevor Sie bestellen.',
+          text: 'Am Wartberg fragen Sie die untere Denkmalschutzbehörde schon vor dem Wechsel des Zylinders, ob er genehmigt werden muss. Für einen Türtausch ist ihre Genehmigung ohnehin nötig.',
         },
       ],
     },
     {
       id: 'stadtbau-pforzheim',
-      titel: 'Stadtbau Pforzheim: wie oft Wohnungen den Mieter wechseln',
+      titel: 'Stadtbau Pforzheim: sechs Jahre Wohnungswechsel in Zahlen',
       lead: 'Die Stadtbau GmbH gehört der Stadt Pforzheim. Ihr Geschäftsbericht 2023 zeigt, wie viele Wohnungen in sechs Jahren den Mieter gewechselt haben.',
       teile: [
         {
@@ -265,22 +275,17 @@ export const PFORZHEIM: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Für Ende 2024 meldet die Gesellschaft auf ihrer Kennzahlenseite 2.900 Wohnungen und 1.319 Garagen, drei Wohnungen weniger als ein Jahr zuvor.',
-              belege: ['pf-stadtbau-zahlen'],
+              text: 'Der Lagebericht wertet die Quote von 5,9 Prozent als weiterhin sehr positiv und als langjähriges Mittel. Für Ende 2024 nennt die Kennzahlenseite der Gesellschaft 2.900 Wohnungen und 1.319 Garagen.',
+              belege: ['pf-stadtbau-bericht', 'pf-stadtbau-zahlen'],
             },
           ],
-        },
-        {
-          art: 'einschaetzung',
-          form: 'folge',
-          text: 'Wo Jahr für Jahr viele Wohnungen den Mieter wechseln, lohnt eine Anlage, deren Zylinder sich einzeln tauschen lassen. Nachschlüssel für solche Wohnungen fertigen wir nur, wenn der Eigentümer der Anlage ihre Sicherungskarte vorlegt.',
         },
       ],
     },
     {
       id: 'auftrag-pforzheim',
       titel: 'Generalhauptschließung und Depotschlüssel für Pforzheim bestellen',
-      lead: 'Gehört der Auftrag zu einer bestehenden Anlage, brauchen wir ihre Sicherungskarte, bevor wir Schlüssel oder Zylinder fertigen.',
+      lead: 'Gehört der Auftrag zu einer bestehenden Anlage, brauchen wir ihre Sicherungskarte, den Nachweis, wer nachbestellen darf, bevor wir Schlüssel oder Zylinder fertigen.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

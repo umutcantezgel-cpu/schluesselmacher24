@@ -1493,7 +1493,7 @@
     "city": "Pforzheim",
     "state": "Baden-Württemberg",
     "gemeindeschluessel": "08231000",
-    "localIntro": "Generalhauptschließungen und Depotschlüssel für Pforzheim fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite zeigt, wer am Pforzheimer Depot was stellt, welche Regeln für Transponder und Plomben gelten und was die Satzung der Wartbergsiedlung für Haustür und Zaun verlangt. In Pforzheim arbeiten wir nicht vor Ort.",
+    "localIntro": "Generalhauptschließungen und Depotschlüssel für Pforzheim fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite zeigt, welche Aufgaben Betreiber, Feuerwehr und Errichter am Pforzheimer Depot haben, welche Regeln für Transponder und Plomben gelten und was die Satzung der Wartbergsiedlung für Haustür und Zaun verlangt. In Pforzheim arbeiten wir nicht vor Ort.",
     "localFacts": [],
     "servicesOffered": [
       "schliessanlagen",
@@ -1504,7 +1504,7 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Pforzheim: Depot und Wartbergtür",
-      "description": "Drei Generalhauptschlüssel im Depot, Plombe K1 für Transponder und die Holztür nach der Wartberg-Satzung: was in Pforzheim für Schließanlagen gilt.",
+      "description": "Mindestens drei Generalhauptschlüssel im Depot, Plombe K1 für Transponder und die Holztür nach der Wartberg-Satzung: was in Pforzheim für Schließanlagen gilt.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",
@@ -1539,7 +1539,7 @@
     "onSiteRadiusKm": 0,
     "seo": {
       "title": "Neuss: Zufahrt, Kette und Depot",
-      "description": "Dreikant ab 30 mm, Kette bis 5 mm, nur Schwenkgittertore: was die Feuerwehr Neuss an Zufahrt und Depot verlangt und welcher Schlüssel wohin gehört.",
+      "description": "Dreikant mit mindestens 30 mm Öffnung, Kette bis 5 mm, in Durchfahrten Schwenkgitter statt Rolltor: was die Feuerwehr Neuss an Zufahrt und Depot verlangt.",
       "internalLinks": [
         {
           "href": "/schliessanlagen",

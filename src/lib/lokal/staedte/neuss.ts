@@ -70,7 +70,7 @@ export const NEUSS: StadtHub = {
             {
               zellen: [
                 'Ansteuerung über die Brandmeldeanlage',
-                'DIN 14675, DIN 14661, VDE 0833',
+                'DIN 14675, DIN 14661, DIN 57 833 und VDE 0833, gegebenenfalls Anschlussbedingungen für Brandmeldeanlagen',
                 'Tor oder Schranke öffnet bei Auslösung; vorher mit der Feuerwehr abstimmen',
               ],
               belege: ['ne-sperren'],
@@ -90,7 +90,7 @@ export const NEUSS: StadtHub = {
               art: 'dreikant',
               zahl: '30',
               einheit: 'Millimeter Öffnungsdurchmesser am Dreikantverschluss, mindestens',
-              text: 'Das gilt für Verschlüsse, die mit dem Schlüssel A oder dem Dreikant des Feuerwehrbeils aufgehen. Laut Leitfaden darf der Durchmesser in keinem Fall kleiner sein.',
+              text: 'Ein Dreikantverschluss geht mit einem Werkzeug auf, dessen Spitze ein Dreikant ist, hier dem Schlüssel A oder dem Feuerwehrbeil. Laut Leitfaden darf die Öffnung in keinem Fall kleiner sein.',
               belege: ['ne-sperren'],
               folge: 'Prüfen Sie ein Dreikantschloss für Tor oder Schranke vor dem Kauf auf dieses Maß und nicht nur auf die Form des Dreikants.',
             },
@@ -100,7 +100,7 @@ export const NEUSS: StadtHub = {
               einheit: 'Millimeter Materialstärke für Kette und Vorhängeschloss, höchstens',
               text: 'Solche Sperren öffnet die Feuerwehr mit dem Bolzenschneider und zerstört dabei Kette oder Schloss.',
               belege: ['ne-sperren'],
-              folge: 'Ein schweres Sicherheitsschloss an der Zufahrtskette hält hier die Feuerwehr auf. Wer mehr Schutz will, legt den Torschlüssel in ein Depot vom Typ eins.',
+              folge: 'Für die Zufahrtskette kommt nur ein Schloss infrage, dessen Bügel dieses Höchstmaß einhält. Soll die Sperre fester sein, planen Sie Tor oder Schranke mit Schlüssel im unüberwachten Depot.',
             },
             {
               art: 'depotwand',
@@ -115,11 +115,11 @@ export const NEUSS: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Keine Sperre darf die lichte Breite oder Höhe von Zugängen, Durchgängen, Zufahrten und Durchfahrten verringern. Dasselbe gilt für die Maße von Aufstell- und Bewegungsflächen.',
+              text: 'Keine Sperre darf die lichte, also frei nutzbare Breite oder Höhe von Zugängen, Durchgängen, Zufahrten und Durchfahrten verringern. Dasselbe gilt für die Flächen, auf denen Feuerwehrfahrzeuge stehen und rangieren.',
               belege: ['ne-sperren'],
             },
             {
-              text: 'Kommt in eine Durchfahrt ein Tor, darf es nur ein Schwenkgittertor sein. Einem Rolltor stimmt die Feuerwehr Neuss nicht zu.',
+              text: 'Kommt in eine Durchfahrt ein Tor, darf es nur ein Schwenkgittertor sein, also ein Gittertor mit seitlich aufschwenkenden Flügeln. Einem Rolltor stimmt die Feuerwehr Neuss nicht zu.',
               belege: ['ne-sperren'],
             },
             {
@@ -133,7 +133,7 @@ export const NEUSS: StadtHub = {
     {
       id: 'torschluessel-neuss',
       titel: 'Der Torschlüssel im Depot vom Typ 1: Ablauf in Neuss',
-      lead: 'Ins Depot vom Typ 1 kommen Schlüssel für Toranlagen, Zauntüren oder Schranken, nie ein Schlüssel ins Gebäude. Generalschlüssel sind dort ausdrücklich unzulässig, und das Depot hängt an keiner Meldeanlage.',
+      lead: 'Ins Depot vom Typ 1 kommen Schlüssel für Toranlagen, Zauntüren oder Schranken, die nur die Freiflächen des Grundstücks öffnen. Schlüssel für den Weg ins Gebäude sind dort unzulässig, und das Depot hängt an keiner Meldeanlage.',
       teile: [
         {
           art: 'schritte',
@@ -146,7 +146,7 @@ export const NEUSS: StadtHub = {
             },
             {
               titel: 'Depot und Schloss bestellen',
-              text: 'Das Depot kommt zu Ihnen. Das vom VdS geprüfte Doppelbart-Umstellschloss geht dagegen direkt an die Feuerwehr Neuss, die allein den Schlüssel dazu besitzt.',
+              text: 'Das Depot kommt zu Ihnen. Sein vom VdS geprüftes Doppelbart-Umstellschloss geht dagegen direkt an die Feuerwehr Neuss. Den Schlüssel dazu besitzt nur sie.',
               belege: ['ne-sperren'],
             },
             {
@@ -168,13 +168,13 @@ export const NEUSS: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Schließt das Hoftor mit derselben Anlage wie das Haus, darf sein Schlüssel nicht ins Depot vom Typ eins. Planen Sie für Tor und Schranke eine eigene Schließung, die nur die Freiflächen öffnet.',
+          text: 'Unser Rat: Ins unüberwachte Depot darf nur ein Schlüssel, der Tor, Zauntür oder Schranke öffnet und keine Tür ins Gebäude. Legen Sie die Schließung dafür so an, dass dieser Schlüssel allein die Freiflächen erreicht.',
         },
       ],
     },
     {
       id: 'gebaeude-neuss',
-      titel: 'Gebäudeschlüssel nur ins Depot vom Typ 3: zwei Generalschlüssel, höchstens drei Schlüssel je Satz',
+      titel: 'Gebäudeschlüssel nur ins Depot vom Typ 3: mindestens zwei Generalschlüssel, höchstens drei Schlüssel je Satz',
       lead: 'Für den Weg ins Gebäude sieht Neuss das Depot vom Typ 3 vor. Es hängt an einer Gefahrenmeldeanlage, etwa einer Brandmeldeanlage, und wird nur von zertifizierten Errichtern eingebaut.',
       teile: [
         {
@@ -189,7 +189,7 @@ export const NEUSS: StadtHub = {
             {
               fundstelle: 'Ziffer 5.2',
               geltung: 'Generalschlüssel',
-              text: 'Mindestens zwei Generalschlüssel liegen im Depot, jeder mit eigenem Halbzylinder elektrisch überwacht. Die Kontakte brauchen eindeutige Stellungen für die Schaltpunkte.',
+              text: 'Ob die Generalschlüssel im Depot liegen, wird elektrisch überwacht. Dafür hinterlegen Sie mindestens zwei, jeder in einem eigenen Halbzylinder. Ein Generalschlüssel öffnet alle Türen seiner Anlage. Die Kontakte brauchen eindeutige Stellungen für die Schaltpunkte.',
               belege: ['ne-sperren'],
             },
             {
@@ -201,7 +201,7 @@ export const NEUSS: StadtHub = {
             {
               fundstelle: 'Infoblatt 10.19, Ziffer 3.4',
               geltung: 'Freischaltelement',
-              text: 'Zum Depot vom Typ 3 gehört in unmittelbarer Nähe ein vom VdS anerkanntes Freischaltelement mit Rundzylinder der Schließung „Feuerwehr Neuss“.',
+              text: 'Zum Depot vom Typ 3 gehört in unmittelbarer Nähe ein vom VdS anerkanntes Freischaltelement, ein Schalter für die Feuerwehr, mit Rundzylinder der Schließung „Feuerwehr Neuss“.',
               belege: ['ne-schliessungen'],
             },
             {
@@ -216,7 +216,7 @@ export const NEUSS: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Teilen Sie die Generalschlüssel so auf, dass zwei im Depot bleiben und jeder Satz klein bleibt. Für den Betrieb bestellen Sie weitere Schlüssel derselben Anlage dazu.',
+          text: 'Teilen Sie die Generalschlüssel so auf, dass mindestens zwei im Depot bleiben und jeder Satz klein bleibt. Für den Betrieb bestellen Sie weitere Schlüssel derselben Anlage dazu.',
         },
       ],
     },
@@ -256,7 +256,7 @@ export const NEUSS: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Der Neusser Bauverein gehört über die Neusser Bau und Immobilienmanagement GmbH vollständig der Stadt. Sein Wohnungsbestand stieg im Geschäftsjahr 2024 auf 7.522 Einheiten.',
+              text: 'Gesellschafter des Neusser Bauvereins ist die Neusser Bau und Immobilienmanagement GmbH, eine hundertprozentige Tochter der Stadt. Sein Wohnungsbestand stieg im Geschäftsjahr 2024 auf 7.522 Einheiten.',
               belege: ['ne-bauverein'],
             },
             {
@@ -265,17 +265,12 @@ export const NEUSS: StadtHub = {
             },
           ],
         },
-        {
-          art: 'einschaetzung',
-          form: 'folge',
-          text: 'In neuen Mehrfamilienhäusern lassen sich Haustür, Keller und Müllraum in einer Anlage ordnen. Weitere Schlüssel dazu fertigen wir nur gegen die Sicherungskarte, die beim Vermieter liegt.',
-        },
       ],
     },
     {
       id: 'auftrag-neuss',
       titel: 'Schließanlage, Depotschlüssel und Torschließung für Neuss bestellen',
-      lead: 'Gibt es die Anlage schon, legen Sie uns vor jeder Fertigung ihre Sicherungskarte vor.',
+      lead: 'Gibt es die Anlage schon, legen Sie uns vor jeder Fertigung ihre Sicherungskarte vor, mit der der Eigentümer Nachbestellungen freigibt.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

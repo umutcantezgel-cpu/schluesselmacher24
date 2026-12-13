@@ -56,3 +56,9 @@ beim Hoftor an. Nur Pforzheim verlangt mindestens drei Generalhauptschlüssel, v
 Beteiligte und regelt Transponder über eine Plombe aus der Hand der Feuerwehr. Unter den bisherigen Hubs schreibt nur die Wartberg-Satzung
 eine einflügelige Tür ohne Seitenteile vor. Holzzäune kommen auch in Potsdam und Regensburg vor, dort mit anderen
 Regeln.
+
+Nachtrag nach der Gegenprüfung von Welle 12: Die Kurzantwort nennt keinen Grund mehr, den die Anschlussbedingungen
+nicht nennen. Titel und Abschnitt stellen Schlüsselplombe K1 und das Eigentum der Brandschutzdienststelle an den
+Zylindern nach vorn, statt der Vorlage „wer was stellt“ aus Münster, Kiel und Saarbrücken. Der Rat zum Zylindertausch
+am Wartberg ist vorsichtiger und weicht von Oldenburg ab. Die Folge zum Mieterwechsel bei der Stadtbau ist gestrichen;
+die Tabelle bleibt mit der Wertung des Lageberichts.

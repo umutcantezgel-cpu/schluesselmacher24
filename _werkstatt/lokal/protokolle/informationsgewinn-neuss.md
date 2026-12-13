@@ -51,3 +51,8 @@ recherche-neuss-nachtrag.md).
 
 Der Leitfaden 20.12 trägt auf dem Titelblatt „Stand: September 2019“. Der Nachtrag nennt keinen Stand; der Hub folgt
 dem Titelblatt.
+
+Nachtrag nach der Gegenprüfung von Welle 12: Der Rat zum Torschlüssel folgt nun Ziffer 5.1 des Leitfadens: Es zählt,
+was der Schlüssel öffnet, nicht welcher Anlage er angehört. Die Folge zur Kette weicht von Nürnberg ab und nennt das
+Höchstmaß als Grund, die Bauvereinsfolge ist gestrichen. Die Meta-Beschreibung nennt die 30 mm als Öffnung des
+Dreikantverschlusses und das Schwenkgitter nur für Durchfahrten.
