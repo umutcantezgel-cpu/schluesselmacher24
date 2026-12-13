@@ -425,3 +425,12 @@ Mustervereinbarung zum Depot und die Bestellung der Feuerwehrschließung „Ulm�
 Eine Satzung zu Haustüren, Toren oder Einfriedungen wurde nicht gefunden. Lesbar sind nur die Hinweise der Universität
 zur Schlüsselausgabe, die für Beschäftigte der Universität gelten und allein keinen Hub tragen. Ulm steht in Welle 16
 und wird dort mit neuem Abruf der robots.txt aufgenommen.
+
+## L-054 · Bremerhaven zurückgestellt
+
+www.bremerhaven.de sperrt in der robots.txt alle Pfade für alle Programme. Die Anschlussbedingungen der Feuerwehr für
+Brandmeldeanlagen, die Erhaltungssatzung Goethequartier und die Downloads der Stadt sind deshalb nur als
+Suchausschnitte bekannt. Lesbar sind die Geschäftsberichte zweier Wohnungsunternehmen und Landesrecht. Das Landesrecht
+stammt aus einem privaten Gesetzesportal, das amtliche Gesetzblatt antwortet mit 403. Bestandszahlen und Landesrecht
+allein tragen keinen eigenständigen Hub (R3). Bremerhaven steht mit Bremen (L-032) in Welle 16 und wird dort mit neuem
+Abruf der robots.txt aufgenommen.
