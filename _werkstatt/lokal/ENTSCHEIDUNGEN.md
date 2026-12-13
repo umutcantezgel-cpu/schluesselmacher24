@@ -479,3 +479,12 @@ wurde; L-049 ist damit erledigt. Für Halle (Saale) ist halle.de lesbar, die Feu
 gesperrt. Gelesen sind eine Kostensatzung ohne Regel zu Schlüsseln, der Leitfaden zur Erhaltungssatzung Nr. 59 und die
 Bestände von HWG und GWG. Das reicht nicht für eine Seite, die sich von den übrigen Hubs abhebt; Halle bleibt
 zurückgestellt, bis die Unterlagen der Feuerwehr lesbar sind.
+
+## L-060 · Gebühren der Feuerwehr fürs Öffnen von Türen bleiben auf allen Hubs weg
+
+Viele Gebührensatzungen nennen das Öffnen von Türen als Leistung der Feuerwehr außerhalb der Gefahrenabwehr. In
+Welle 14 blieben diese Posten in Bottrop, Erlangen und Koblenz bewusst weg, weil wir keine Türöffnung anbieten und
+eine Seite dazu Leser mit diesem Anliegen anzöge (R9, UWG § 5). Der erste Entwurf für Kaiserslautern enthielt einen
+solchen Abschnitt; er ist vor der Gegenprüfung wieder entfernt. Die Regel gilt für alle weiteren Hubs: Gebühren und
+Regeln zum Öffnen von Türen durch Feuerwehr oder Dritte erscheinen nicht, Angaben zur Haftung bei einem Einsatz am
+Depot bleiben erlaubt.

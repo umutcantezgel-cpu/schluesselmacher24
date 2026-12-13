@@ -31,8 +31,7 @@ Gestaltungssatzungen.
 
 1. Wohnungen, Garagenplätze, Gewerbeeinheiten, Kündigungen und Neuvermietungen der Bau AG mit Stichtag.
 2. Grundgebühr für das Aufschalten und Pauschale für die jährliche Prüfung des Schlüsselkastens nach VdS 2105.
-3. Wann die Feuerwehr fürs Öffnen einer Tür ohne Gefahr eine Gebühr erhebt, wer sie schuldet und wie gerechnet wird.
-4. Regeln der Gestaltungssatzungen für Öffnungen von Türen in der Altstadt und für Tore an der Mannheimer Straße.
-5. Genehmigungspflicht an Kulturdenkmälern und in Denkmalzonen, Unterlagen für den Antrag.
+3. Regeln der Gestaltungssatzungen für Öffnungen von Türen in der Altstadt und für Tore an der Mannheimer Straße.
+4. Genehmigungspflicht an Kulturdenkmälern und in Denkmalzonen, Unterlagen für den Antrag.
 
 Ergebnis: Der Hub trägt eigene, belegte Inhalte, die die ersten Treffer nicht bieten. Probe bestanden.

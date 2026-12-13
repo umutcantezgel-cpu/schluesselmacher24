@@ -3,11 +3,11 @@
  * (Abruf 13.12.2026); Rechercheprotokoll in _werkstatt/lokal/protokolle/recherche-kaiserslautern.md.
  * `{werkstatt}` setzt die Seite aus den Einstellungen ein.
  *
- * Gliederung für Kaiserslautern: Anschlussbedingungen der Berufsfeuerwehr sind nicht veröffentlicht, dafür nennt die
- * Gebührensatzung von 2023 eine jährliche Prüfung des Schlüsselkastens nach VdS 2105. Die Seite beginnt deshalb beim
- * größten städtischen Bestand, der Bau AG mit ihren Garagen und Mieterwechseln, geht dann zur Gebühr für Aufschaltung
- * und Prüfung des Kastens, zur Gebühr, wenn die Feuerwehr ohne Gefahr eine Tür öffnet, und endet bei den
- * Gestaltungssatzungen und der Genehmigung an Kulturdenkmälern. Landesrecht war nicht abrufbar und bleibt außen vor.
+ * Gliederung für Kaiserslautern: Veröffentlichte Anschlussbedingungen der Berufsfeuerwehr haben wir nicht gefunden,
+ * dafür nennt die Gebührensatzung von 2023 eine jährliche Prüfung des Schlüsselkastens nach VdS 2105. Die Seite
+ * beginnt deshalb beim größten städtischen Bestand, der Bau AG mit ihren Garagen und Mieterwechseln, geht dann zur
+ * Gebühr für Aufschaltung und Prüfung des Kastens und endet bei den Gestaltungssatzungen und der Genehmigung an
+ * Kulturdenkmälern. Landesrecht war nicht abrufbar und bleibt außen vor.
  */
 
 import type { StadtHub } from '../typen';
@@ -22,7 +22,6 @@ export const KAISERSLAUTERN: StadtHub = {
   informationsgewinn: [
     'Wie viele Wohnungen, Garagen und Gewerbeeinheiten die städtische Bau AG bewirtschaftet und wie oft dort Mieter wechseln.',
     'Was die Feuerwehr Kaiserslautern für das Aufschalten und die jährliche Prüfung eines Schlüsselkastens berechnet.',
-    'Wann die Feuerwehr eine Gebühr verlangt, wenn sie ohne Gefahr eine Tür öffnet, und wer sie zahlt.',
     'Welche Regeln die Gestaltungssatzungen für Türen und Fenster in der Altstadt und für Tore an der Mannheimer Straße enthalten.',
     'Dass an Kulturdenkmälern und in Denkmalzonen jede Veränderung genehmigt werden muss.',
   ],
@@ -122,56 +121,6 @@ export const KAISERSLAUTERN: StadtHub = {
           art: 'einschaetzung',
           form: 'kasten',
           text: 'Unser Rat: Fragen Sie vor der Bestellung bei der Abteilung Vorbeugender Brandschutz nach, welche und wie viele Schlüssel in den Kasten gehören. Die Satzung regelt nur die Gebühr, nicht den Inhalt des Kastens.',
-        },
-      ],
-    },
-    {
-      id: 'tuer-kaiserslautern',
-      titel: 'Tür geöffnet, obwohl keine Gefahr bestand: wann die Feuerwehr Kaiserslautern eine Gebühr erhebt',
-      teile: [
-        {
-          art: 'regeln',
-          hinweis: 'Satzung über den Kostenersatz und die Gebührenerhebung der Feuerwehr Kaiserslautern vom 12.04.2023, in Kraft seit 24.04.2023.',
-          regeln: [
-            {
-              fundstelle: '§ 2',
-              geltung: 'Gefahrenabwehr',
-              text: 'Maßnahmen zur Abwehr von Brandgefahren und anderen Gefahren sind unentgeltlich, soweit § 3 nichts anderes bestimmt.',
-              belege: ['kl-gebuehr'],
-            },
-            {
-              fundstelle: '§ 3 Abs. 2 Buchst. a',
-              geltung: 'Gebührenpflicht',
-              text: 'Gebühren soll die Stadt für Leistungen außerhalb der Gefahrenabwehr erheben, die überwiegend im privaten Interesse liegen. Als Beispiel nennt die Satzung das Öffnen und Absichern von Türen, Fenstern, Eigentumssicherungen und Aufzügen.',
-              belege: ['kl-gebuehr'],
-            },
-            {
-              fundstelle: '§ 4 Abs. 2',
-              geltung: 'Wer zahlt',
-              text: 'Gebührenschuldner ist, wer die Leistung anfordert. Wird die Feuerwehr im Interesse eines Mieters oder Pächters gerufen, haftet dieser nur, wenn der Einsatz seinem wirklichen oder mutmaßlichen Willen entspricht.',
-              belege: ['kl-gebuehr'],
-            },
-            {
-              fundstelle: '§ 5 Abs. 1 und 5',
-              geltung: 'Berechnung',
-              text: 'Abgerechnet wird nach Stundensätzen für Kräfte und Fahrzeuge, halbstundenweise aufgerundet. Für die Einsatzzentrale kommen zehn Prozent der Personalkosten hinzu.',
-              belege: ['kl-gebuehr'],
-            },
-          ],
-        },
-        {
-          art: 'absaetze',
-          aussagen: [
-            {
-              text: 'Einen festen Betrag für das Öffnen einer Tür enthält die Tarifanlage nicht. Wie hoch die Gebühr ausfällt, hängt deshalb von Dauer, Personal und Fahrzeugen ab.',
-              belege: ['kl-gebuehr'],
-            },
-          ],
-        },
-        {
-          art: 'einschaetzung',
-          form: 'kasten',
-          text: 'Unser Rat: Bewahren Sie die Sicherungskarte Ihrer Schließanlage getrennt vom Schlüsselbund auf. Nur mit ihr fertigen wir Ersatzschlüssel, auch wenn der ganze Bund weg ist.',
         },
       ],
     },
