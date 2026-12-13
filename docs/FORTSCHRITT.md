@@ -1,6 +1,6 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 42 ist live (M3 Schlüssel nach Code, A-152); M2 wartet auf MA-89/MA-90, M4 (Branchen)
-läuft. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 42 ist live (M3 Schlüssel nach Code, A-152); M4 (Branchen, A-154) gebaut und geprüft, Livegang 43
+folgt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,8 +14,7 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. M4 (Branchen): T01 Recherche gereiht und geprüft, T02 Daten mit Schema, T03 Hub /branchen und Branchenseiten,
-   T04 Prüfliste als PDF und Projektanfrage, T05 Faktenprüfung und Livegang.
+1. M4 (Branchen): Livegang 43 mit Produktionsprüfung, danach M4-Gate.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
@@ -36,6 +35,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-154 (M4): /branchen und neun Branchenseiten mit Pflichten (Art, Fundstelle, Herausgeber),
+  Prüfliste als PDF, vorbelegte Anfrage, Wissen im KI-Berater. Entscheidung: keine Sammlung, feste Daten mit
+  zod-Schema; Faktenprüfung 12 von 13 Befunden bestätigt und nachgebessert.
 - 2026-12-13 · A-150 (M2-T07, Teil 1): Faktenprüfung per Workflow, 165 Aussagen, 6 Korrekturen in den Ratgebern.
   Slop-Scan vor und nach M2 gleich. Rechtstexte unverändert.
 - 2026-12-13 · A-149 (M2-T02, Teil 2): acht Festartikel von BKS und BURG-WÄCHTER mit technischen Angaben von der

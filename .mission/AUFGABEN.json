@@ -522,11 +522,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
+      "status": "done",
+      "evidence": "/branchen und /branchen/[slug] (9), Sitemap, Fußzeile, Browser 390/1440 ohne Mangel (c2fd5793, 6ce171c8)",
       "notes": "",
-      "done_at": "2026-12-13 00:49 UTC",
-      "done_ts": 1797122954.9592896
+      "done_at": "2026-12-13 01:29 UTC",
+      "done_ts": 1797125352.4234903
     },
     {
       "id": "M4-T04",
@@ -543,11 +543,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
+      "status": "done",
+      "evidence": "Prüfliste PDF je Branche, ?objekt= im Schließanlagen-Konfigurator, Tests (c2fd5793)",
       "notes": "",
-      "done_at": "2026-12-13 00:49 UTC",
-      "done_ts": 1797122954.9592896
+      "done_at": "2026-12-13 01:29 UTC",
+      "done_ts": 1797125352.4731886
     },
     {
       "id": "M4-T05",
