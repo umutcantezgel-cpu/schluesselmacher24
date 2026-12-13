@@ -468,3 +468,14 @@ Bei der robots-Prüfung für L-057 antwortete www.gelsenkirchen.de mit 200, dem 
 Sperre, die nur je nach Kennung des Abrufs greift, ist trotzdem eine Sperre (L-033, G1). Die Hauptsitzung lädt deshalb
 keine Dokumente dieses Hosts, auch nicht mit anderer Kennung, und Gelsenkirchen bleibt nach L-037 ohne Hub. Der Nachtrag
 im Protokoll enthält nur Suchtreffer und bleibt als Vorarbeit stehen. Welle 16 umfasst damit höchstens vier Städte.
+
+## L-059 · Ingolstadt aufgenommen, Halle (Saale) bleibt zurückgestellt
+
+Ingolstadt hat seit dem 01.01.2026 eine eigene Kostenersatzsatzung der Feuerwehren mit Pauschalen für Fehlalarme
+privater Brandmeldeanlagen. Zusammen mit der Anschaltrichtlinie der Region 10, die das Depot genauer regelt als die
+Bedingungen in Regensburg, der Fassadensatzung der Altstadt und den Leistungsdaten der GWG trägt das einen Hub mit
+eigener Gliederung (R3). Der Hub nennt offen, dass die Richtlinie von 2011 stammt und keine neuere Fassung gefunden
+wurde; L-049 ist damit erledigt. Für Halle (Saale) ist halle.de lesbar, die Feuerwehr und das Landesrecht bleiben
+gesperrt. Gelesen sind eine Kostensatzung ohne Regel zu Schlüsseln, der Leitfaden zur Erhaltungssatzung Nr. 59 und die
+Bestände von HWG und GWG. Das reicht nicht für eine Seite, die sich von den übrigen Hubs abhebt; Halle bleibt
+zurückgestellt, bis die Unterlagen der Feuerwehr lesbar sind.

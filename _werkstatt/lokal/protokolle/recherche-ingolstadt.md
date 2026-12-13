@@ -241,3 +241,65 @@ robots-Entscheidungen je Host (robots.txt in eigenem Befehl gelesen, vor jedem A
 - Wohnungsmarkt- oder Masterplan-Gebäudezahlen mit Stichtag (Anteil Ein- und Zweifamilienhäuser): nicht gefunden.
 - Telefonnummern, Personennamen und Durchwahlen: bewusst nicht übernommen.
 - Die aktuelle BayBO-Fassung: nur aus dem Protokoll München übernommen, nicht gegengeprüft.
+
+## Nachtrag Welle 16 (13.12.2026)
+
+Abruf: 13.12.2026 · Nur Lesen · Quellordner: /tmp/claude-0/s/220943281273/scratchpad/quellen/ingolstadt/
+Der Text oberhalb dieses Abschnitts ist unverändert. Dieser Nachtrag ergänzt nur, was dort fehlte, und korrigiert einen Satz (siehe Punkt 7 der Kernbefunde).
+
+Suchkontingent: 0 neue Websuchen in diesem Nachtrag. Die zwölf Websuchen je Stadt sind aus dem ersten Lauf verbraucht. Ergänzt wurde über Direktabrufe von www.ingolstadt.de (Feuerwehrseiten, Sitemap, Stadtrecht-Verzeichnis, Satzungen). Eine eigene Suche nach Merkblättern des Feuerwehr-Schlüsseldepots bräuchte eine neue Freigabe.
+
+## Kernbefunde (Nachtrag)
+
+1. Kostenersatz der Feuerwehr für Fehlalarme (belegt, Volltext gelesen): Die „Feuerwehraufwendungs- und Kostenersatzsatzung“ (FwKS) der Stadt Ingolstadt vom 08.12.2025 (AM Nr. 53 vom 17.12.2025), in Kraft ab 01.01.2026 (§ 5 Abs. 1), nennt Pauschalen je Einsatz für Fehlalarme privater Brandmeldeanlagen: Halbzug 656,50 Euro, Löschzug 908,90 Euro, Löschzug mit I-Dienst und Freiwilliger Feuerwehr 1.239,50 Euro (Anlage Nr. 5, Seite 3). Rechtsgrundlage ist Art. 28 BayFwG; § 1 Abs. 1 Nr. 3 nennt das Ausrücken nach Fehlalarmen. Damit ist die Lücke „Kostenersatzsatzung nicht gefunden“ (Kernbefunde 10 oben) für Fehlalarme geschlossen.
+2. Kein Entgelt für Schlüsseldepot oder Feuerwehrschließung (belegt, Fehlen): In der FwKS und ihrer Anlage gibt es zu Schlüsseldepot, Freischaltelement und Feuerwehrschließung keinen Posten. Einziger Schlüsselbezug ist „Schließzylinder 35,00 Euro je Stück“ unter „Materialkosten“ (Anlage Nr. 7, Seite 4). Der Text sagt nicht, für welchen Fall dieser Preis gilt.
+3. Türöffnung ohne Pauschale (belegt, Fehlen): Die Anlage kennt eine Pauschale nur für „Öffnen bzw. Stilllegung eines Aufzugs“ (252,40 Euro, Seite 3). Eine Pauschale für Türöffnungen steht nicht darin. Die Berufsfeuerwehr nennt auf ihrer Seite „Wohnungsöffnungen bei drohender Gefahr“ als Einsatzart (Abschnitt „Wir über uns“, belegt).
+4. Altstadt-Fassadensatzung (belegt, Volltext gelesen): „Satzung über die Zulässigkeit von Verkleidung, Verputz und Farbanstrich an baulichen Anlagen innerhalb des Altstadtgebietes der Stadt Ingolstadt“ vom 03.08.1995 (AM Nr. 32 vom 10.08.1995), geändert durch Satzung vom 30.05.2001 (AM Nr. 28 vom 12.07.2001), in Kraft ab 01.01.2002 (§ 6). § 3 Abs. 1: „Die Verkleidung (§ 2 Abs. 1 Satz 2), das Verputzen (§ 2 Abs. 2) und der Farbanstrich an baulichen Anlagen bedürfen der Genehmigung der Stadt Ingolstadt.“ Der Geltungsbereich (§ 1) umfasst die Bebauung an den genannten Straßenzügen einschließlich der Stadtmaueraußenseite.
+5. Was die Fassadensatzung nicht regelt (belegt, Fehlen): Haustüren, Tore, Einfriedungen, Briefkästen und Garagen kommen im Wortlaut nicht vor. Der Text sagt auch nicht, ob Türen und Tore zu den „baulichen Anlagen“ zählen. Ein Farbanstrich einer Haustür wäre demnach nur genehmigungspflichtig, wenn die Stadt Türen als bauliche Anlagen versteht. Das ist nicht belegt.
+6. Ermächtigung der Satzung (belegt, Vorspann): Die Satzung stützt sich auf Art. 91 Abs. 1 Nr. 1 BayBO „in der Fassung der Bekanntmachung vom 04.08.1997“. Ob diese Ermächtigung in der heutigen BayBO fortgilt und ob die Satzung noch gilt, ist nicht geprüft. Das Stadtrecht-Verzeichnis führt sie weiterhin. Entwurf nur zur Prüfung (R10).
+7. Korrektur zum alten Text (belegt, Dateiprüfung): Die beiden Behördenwegweiser-Seiten „Brandschutz; Durchführung von Maßnahmen zum vorbeugenden Brandschutz“ und „Denkmalschutz; Beantragung einer Erlaubnis …“ sind im Abruf 404-Seiten mit dem Titel „Seite nicht gefunden / Stadt Ingolstadt“ (Dateien brandschutz-vorbeugend-behoerdenwegweiser.html und denkmal-erlaubnis-behoerdenwegweiser.html). Der Satz „abgerufen, Quelltext nur Navigation“ im alten Text ist deshalb ungenau. Die Angaben zu Gebühren, Unterlagen und Fristen zur Denkmalerlaubnis stammen nur aus dem Suchausschnitt.
+8. Feuerwehr-eigene Dokumente zu Schlüsseln (belegt, Negativbefund): Die Feuerwehrseiten auf www.ingolstadt.de (Amt für Brand- und Katastrophenschutz, Berufsfeuerwehr, Service und Informationen) verlinken kein Dokument zu Anschlussbedingungen, Schlüsseldepot, Feuerwehrschließung oder Freischaltelement. Als Datei verlinkt ist nur der Jahresbericht 2025 (PDF, nicht gelesen). Die Sitemap (4.447 URLs) enthält keine Adresse mit „Schlüsseldepot“, „FSD“, „Freischalt“, „Brandmeldeanlage“, „Laufkarte“ oder „Zufahrt“. Eine eigene Feuerwehrquelle der Stadt zu Schlüsseln bleibt nicht belegt. Die Anschaltrichtlinie der Region 10 (Kernbefunde 1 bis 9 oben) bleibt die einzige Fundstelle.
+9. Bestand der GWG (belegt, Beteiligungsbericht 2026, S. 148): Garagen und Tiefgaragenplätze 3.839 (2025; Vorjahr 3.866); oberirdische Stellplätze 2.182; gewerbliche Einheiten 97; Mietwohnungen 7.710; im Geschäftsjahr 2025 wurde ein Neubau mit 15 Wohneinheiten bezogen. Prognose 2026: 204 fertiggestellte Wohneinheiten (Kennzahlen, Prognosetabelle). Stichtag ist das Geschäftsjahr 2025; ein Datum nennt der Bericht für diese Angaben nicht. Die Garagen- und Gewerbezahlen sind für Schließtechnik relevant (Garagentore, Gewerbeeinheiten, Mieterwechsel).
+10. Denkmalrecht, Aktualität (belegt, Abruf vom 13.12.2026): Die Gesamtübersicht des BayDSchG zeigt „Text gilt ab: 01.05.2026“, Fassung 25.06.1973, zuletzt geändert durch § 4 des Gesetzes vom 23.04.2026 (GVBl. S. 190). Das stimmt mit dem Protokoll München überein. Eine neuere Fassung wurde nicht gefunden (Datei baydschg-gesamt.html). Der Wortlaut von Art. 6 wird hier nicht neu gelesen.
+
+## Nachtrag zu den Abschnitten 1 bis 6
+
+- Abschnitt 1 (Feuerwehr): Die Fehlalarm-Pauschalen aus der FwKS sind belegt (Punkt 1). Schlüsselbezogene Entgelte fehlen (Punkt 2). Die Feuerwehr-Seiten enthalten keine eigene Schlüsselregel (Punkt 8). Die BKR-Richtlinie der Stadt von 2014 (Dateiname bkr-feuerwehrkommission-richtlinie-465-1175.pdf) regelt Gremium und Beratung und enthält keine Schlüsselregel.
+- Abschnitt 1 (Feuerwehrsatzung): Die „Satzung für die Feuerwehr Ingolstadt“ vom 20.03.2000, zuletzt geändert 09.01.2025 (AM Nr. 03 vom 22.01.2025), enthält keine Schlüssel- oder Zufahrtsregel (Datei feuerwehr-satzung-2000-465-1174.pdf).
+- Abschnitt 2 (Bauordnung): keine Ergänzung aus diesem Lauf. Der Stand der BayBO bleibt wie im Protokoll München.
+- Abschnitt 3 (Denkmalschutz): Die Altstadt-Fassadensatzung (Punkt 4) ist die einzige Satzung der Altstadt im Verzeichnis, die Genehmigungspflicht für Anstrich und Verputz begründet. Die Ensemble-Regel nach Art. 1 Abs. 3 BayDSchG bleibt unverändert belegt.
+- Abschnitt 4 (Blickwinkel): (a) Feuerwehr: Entgelte für Fehlalarme belegt, Schlüsselentgelte nicht belegt. (b) Altstadt: Fassadensatzung belegt, Haustüren, Tore und Einfriedungen weiterhin nicht belegt. (c) Denkmalbehörde: unverändert. (d) Bestand: Punkt 9.
+- Abschnitt 5 (Bestand): Garagen, Stellplätze, gewerbliche Einheiten und Neubauprognose der GWG ergänzt (Punkt 9). INKoBau-Wohnungszahlen weiter nicht ausgewertet.
+- Abschnitt 6 (Informationsgewinn): keine neue Suche. Die Titel „Stellplatzsatzung (StS)“, „Werbeanlagen - Gestaltungssatzung“ und „Parkgebührenordnung“ stammen aus dem Stadtrecht-Verzeichnis. Sie sind nicht abgerufen und ohne Schlüsselregel.
+
+## Genutzte URLs (Nachtrag)
+
+robots-Prüfung am 13.12.2026, vor dem ersten Abruf in diesem Lauf:
+- www.ingolstadt.de/robots.txt: HTTP 200. Gruppe `*` sperrt nur /cache/, /output/, /suche.phtml, /suchen.phtml, /redirect.phtml und /showobject.phtml. Keine Gruppe für ClaudeBot, Claude-User, anthropic-ai oder Claude-SearchBot. Kein Crawl-Delay. Entscheidung: erlaubt. Keiner der unten genannten Pfade fällt unter eine Sperre.
+- Abrufe auf www.ingolstadt.de (22 insgesamt, Abstand jeweils 2 s):
+  - /Rathaus/Recht-Ordnung/Feuerwehr/ (Startseite Amt für Brand- und Katastrophenschutz)
+  - /Rathaus/Recht-Ordnung/Feuerwehr/Die-Berufsfeuerwehr/
+  - /Rathaus/Recht-Ordnung/Feuerwehr/Service-Informationen/
+  - /sitemap.xml (in robots.txt als Sitemap genannt, 4.447 URLs)
+  - /Rathaus/Recht-Ordnung/Stadtrecht-A-Z/ und dessen Listenseiten index.php?ofs_1=25 bis 225 (neun Seiten, zusammen 246 Dokumente, Titel gelesen)
+  - Adressseiten Stadtplanungsamt-Altstadtgestaltung, Amt-für-Brand-und-Katastrophenschutz-Vorbeugender-Brandschutz und Bauordnungsamt-Bauaufsicht-und-Brandschutz (unter /Service/Formulare-Adressen/Adressen/)
+  - PDF über /loadDocument.phtml: FID 465.1132.1 (Fassadengestaltung), FID 465.1118.1 (FwKS), FID 465.1174.1 (Feuerwehr-Satzung), FID 465.1175.1 (BKR-Richtlinie)
+- stadtplanungsamt.ingolstadt.de: nicht abgerufen. Die robots-Prüfung im ersten Lauf war nicht lesbar (301 auf eine Seite ohne robots-Inhalt). Die Satzungen dieses Hosts fehlen deshalb.
+- gesetze-bayern.de: kein neuer Abruf. Datei aus dem Abruf vom 13.12.2026.
+- ndsob.feuerwehren.bayern: kein neuer Abruf.
+- Wettbewerber, Verzeichnisse, Drittkopien: nicht abgerufen.
+
+## Nicht belegt (Nachtrag)
+
+- Eigene TAB, Merkblatt Schlüsseldepot oder Feuerwehrschließung der Stadt: weiterhin nicht belegt (Punkt 8).
+- Entgelt für Schlüsseldepot, Freischaltelement oder Feuerwehrschließung: nicht belegt (Punkt 2).
+- Regeln zu Haustüren, Toren, Einfriedungen, Briefkästen oder Garagen in einer Satzung der Altstadt: nicht belegt (Punkt 5). Die Stellplatzsatzung ist nur als Titel bekannt.
+- Heutige Geltung und Ermächtigungsgrundlage der Fassadensatzung: nicht belegt (Punkt 6).
+- Fristen und Genehmigungsfiktion nach Art. 6 BayDSchG: weiterhin nicht belegt.
+- Wohnungszahlen der INKoBau: nicht ausgewertet.
+
+## Regelabweichungen und offene Punkte (Nachtrag)
+
+- Keine Verletzung in diesem Lauf: keine Websuche, keine gesperrten Hosts geladen, Abstand 2 s, keine personenbezogenen Daten übernommen (Geschäftsführung und Aufsichtsrat des Beteiligungsberichts ausgelassen).
+- Im alten Text stehen Wohnheimzahlen des Deutschen Studierendenwerks (740 Plätze, Abschnitt 5 und Kernbefunde 12). Zusatz Welle 13 verbietet ihre Aufnahme. Sie sind nicht geändert, weil der alte Text unverändert bleiben soll. Empfehlung: Die Hauptsitzung streicht sie.
+- Der Satz zu den Behördenwegweiser-Seiten im alten Text ist nach Punkt 7 falsch. Empfehlung: Korrigieren oder den Nachtrag als gültige Fassung führen.

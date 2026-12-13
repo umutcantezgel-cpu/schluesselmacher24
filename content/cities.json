@@ -1976,5 +1976,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "ingolstadt",
+    "slug": "ingolstadt",
+    "city": "Ingolstadt",
+    "state": "Bayern",
+    "gemeindeschluessel": "09161000",
+    "localIntro": "Halbzylinder, Generalschlüssel und ganze Schließanlagen für Ingolstadt fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, was die Anschaltrichtlinie der Region 10 für das Schlüsseldepot verlangt, welche Türen der Generalschlüssel öffnen muss, was ein Fehlalarm seit 2026 kostet und was in der Altstadt genehmigt werden muss. In Ingolstadt arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Ingolstadt: drei Schlüssel im Depot",
+      "description": "Wie viele Schlüssel in Ingolstadt ins Feuerwehr-Schlüsseldepot dürfen, was der Generalschlüssel öffnen muss und welche Pauschale ein Fehlalarm kostet.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
