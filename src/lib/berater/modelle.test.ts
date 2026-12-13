@@ -13,8 +13,8 @@ describe('Modelle und Prüfsummen (A-125)', () => {
   });
 
   it('wählt 16 Bit nur mit shader-f16', () => {
-    expect(modellFuerGeraet('standard', true)).toBe('Qwen2.5-1.5B-Instruct-q4f16_1-MLC');
-    expect(modellFuerGeraet('leicht', false)).toBe('Qwen2.5-0.5B-Instruct-q4f32_1-MLC');
+    expect(modellFuerGeraet('standard', true)).toBe('Qwen3.5-2B-q4f16_1-MLC');
+    expect(modellFuerGeraet('leicht', false)).toBe('Qwen3.5-0.8B-q4f32_1-MLC');
   });
 
   it('hat für jedes Modell Gewichte, Manifest, Konfiguration, Tokenizer und Bibliothek im Lock', () => {
@@ -31,17 +31,34 @@ describe('Modelle und Prüfsummen (A-125)', () => {
     expect(MODELLE.standard.downloadMB).toBeGreaterThan(MODELLE.leicht.downloadMB);
   });
 
+  it('enthält nur die vier Modelle des Beraters und keine Dateien früherer Modelle (A-167)', () => {
+    const erlaubt = IDS.flatMap((id) => modellDateien(id).map((d) => d.url));
+    expect(Object.keys(lock.files).sort()).toEqual([...new Set(erlaubt)].sort());
+  });
+
+  it('stimmt mit WebLLMs eigener Modellliste überein (Bibliothek und Grafikspeicher)', async () => {
+    const { prebuiltAppConfig } = await import('@mlc-ai/web-llm');
+    for (const id of IDS) {
+      const eintrag = prebuiltAppConfig.model_list.find((m) => m.model_id === id);
+      expect(eintrag?.model_lib).toBe(modellBibliothek(id));
+      expect(eintrag?.overrides).toMatchObject(webLlmEintrag(id).overrides);
+    }
+    const vram = (id: string) => prebuiltAppConfig.model_list.find((m) => m.model_id === id)?.vram_required_MB ?? 0;
+    expect(Math.abs(MODELLE.standard.grafikspeicherMB - vram(MODELLE.standard.f16))).toBeLessThan(20);
+    expect(Math.abs(MODELLE.leicht.grafikspeicherMB - vram(MODELLE.leicht.f16))).toBeLessThan(20);
+  });
+
   it('lädt nur von Hugging Face und raw.githubusercontent.com über HTTPS', () => {
     for (const url of Object.keys(lock.files)) expect(url).toMatch(/^https:\/\/(huggingface\.co\/mlc-ai\/|raw\.githubusercontent\.com\/mlc-ai\/binary-mlc-llm-libs\/)/);
   });
 
   it('beschreibt das Modell für WebLLM mit festen Prüfsummen und Abbruch bei Abweichung', () => {
     const e = webLlmEintrag(MODELLE.leicht.f16);
-    expect(e.model).toBe('https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC');
-    expect(e.model_lib).toMatch(/Qwen2-0\.5B-Instruct-q4f16_1_cs1k-webgpu\.wasm$/);
+    expect(e.model).toBe('https://huggingface.co/mlc-ai/Qwen3.5-0.8B-q4f16_1-MLC');
+    expect(e.model_lib).toMatch(/\/v0_2_86\/base\/Qwen3\.5-0\.8B-q4f16_1_cs1k-webgpu\.wasm$/);
     expect(e.integrity.onFailure).toBe('error');
     for (const wert of [e.integrity.config, e.integrity.model_lib, e.integrity.tokenizer['tokenizer.json']]) expect(wert).toMatch(/^sha256-[A-Za-z0-9+/]{43}=$/);
-    expect(e.overrides.context_window_size).toBe(4096);
+    expect(e.overrides).toEqual({ context_window_size: 4096, max_history_size: 1 });
     expect(() => webLlmEintrag('Llama-3-8B-Instruct-q4f16_1-MLC')).toThrow();
   });
 });

@@ -24,9 +24,30 @@ const FUELLWOERTER = new Set(
     'lange kostet kosten ' +
     // „Wie lange dauert …“, „Wie funktioniert …“, „Wie läuft … ab“ (A-141): dasselbe Gerüst, es zog „Lieferzeit“,
     // „Anleitung: Wie funktioniert …“ und „Widerruf“ über die Karte zum Gegenstand der Frage.
-    'dauert dauern funktioniert funktionieren laeuft'
+    'dauert dauern funktioniert funktionieren laeuft ' +
+    // Fragegerüst im Gespräch (A-167): „Wofür brauche ich …“, „Was kann ich tun?“, „Was soll ich machen?“ zogen
+    // Karten mit „Wofür ist …“ oder „Diese Angaben brauchen Sie“ vor die Karte zum Gegenstand der Frage.
+    'wofuer wozu wieso weshalb womit woran worauf wodurch brauche brauchst braucht brauchen tun mache machen soll sollte'
   ).split(' '),
 );
+
+/**
+ * Grundwörter zusammengesetzter Begriffe (A-167): „Haustürschlüssel“ findet so auch Karten zu „Schlüssel“ und
+ * „Haustür“, „Rundzylinder“ auch „Zylinder“. Gilt für Frage und Karten gleich.
+ */
+const GRUNDWOERTER = ['schluessel', 'zylinder', 'schloss', 'schloesser'];
+/** Gleiche Sache, andere Wörter: Haus-, Haustür- und Wohnungsschlüssel meinen im Gedächtnis dasselbe. */
+const GLEICH: Record<string, string> = { haus: 'wohnung', haustuer: 'wohnung', wohnungstuer: 'wohnung' };
+
+function zerlegt(wort: string): string[] {
+  for (const grund of GRUNDWOERTER) {
+    const vorn = wort.slice(0, -grund.length);
+    // Fugen-s ab („Wohnungs-“), aber nicht das letzte Zeichen eines kurzen Worts („Haus“).
+    const bestimmung = vorn.length > 4 && vorn.endsWith('s') ? vorn.slice(0, -1) : vorn;
+    if (wort.endsWith(grund) && bestimmung.length >= 4 && !FUELLWOERTER.has(bestimmung)) return [wort, grund, GLEICH[bestimmung] ?? bestimmung];
+  }
+  return [wort];
+}
 
 /** Kleinschrift, Umlaute ausgeschrieben, ß → ss. */
 export function falten(text: string): string {
@@ -53,6 +74,7 @@ export function woerter(text: string): string[] {
   const rest = gefaltet
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length >= 2 && !FUELLWOERTER.has(w))
+    .flatMap(zerlegt)
     .map(stamm);
   return [...masse, ...rest];
 }
@@ -138,4 +160,14 @@ export function suchen(index: Suchindex, frage: string, anzahl = 3): Treffer[] {
       return zahl <= JE_QUELLE;
     })
     .slice(0, anzahl);
+}
+
+/**
+ * Suchtext für eine Frage im Gespräch (A-167): Eine kurze Nachfrage wie „Und was kostet das?“ hat kaum eigene
+ * Suchwörter und fände sonst nichts Passendes. Hat sie weniger als zwei Begriffe (Maße und Zahlen zählen nicht), sucht
+ * der Berater mit der vorigen Frage zusammen.
+ */
+export function suchanfrage(frage: string, vorige?: string): string {
+  const begriffe = woerter(frage).filter((w) => /[a-z]/.test(w));
+  return vorige && begriffe.length < 2 ? `${vorige} ${frage}` : frage;
 }

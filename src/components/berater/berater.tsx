@@ -10,9 +10,9 @@ import { Button } from '@/components/ui/button';
 import { istInterneAdresse, kartenAusJson, WISSEN_ADRESSE, type Karte } from '@/lib/berater/karten';
 import { modellPruefen, modellVollstaendig, WEBLLM_CACHES } from '@/lib/berater/integritaet';
 import { MODELLE, modellFuerGeraet, webLlmEintrag, type ModellGroesse } from '@/lib/berater/modelle';
+import { aufbereiten } from '@/lib/berater/antwort';
 import { FRAGE_MAX, frageSaeubern, nachrichtenBauen } from '@/lib/berater/prompt';
-import { pruefen } from '@/lib/berater/pruefung';
-import { indexBauen, suchen, type Suchindex } from '@/lib/berater/suche';
+import { indexBauen, suchanfrage, suchen, type Suchindex } from '@/lib/berater/suche';
 import { scrollVerhalten } from '@/lib/bewegung';
 import { useEinbettung } from './einbettung';
 
@@ -23,9 +23,10 @@ import { useEinbettung } from './einbettung';
    Gedächtnis lädt die Seite einmal von /ki-berater/wissen (A-141); eine Frage im Fragment `#frage=` (etwa aus der
    Suche ohne Treffer) stellt der Berater gleich danach. Das Fragment verlässt den Browser nicht.
    KI-Antwort: erst nach ausdrücklicher Einwilligung lädt der Browser ein Sprachmodell (WebLLM, WebGPU) in
-   einen eigenen Worker. Es bekommt nur Kern und Quellen und antwortet auf dem Gerät; die Antwort erscheint
-   erst nach der Quellenprüfung. Fragen und Antworten gehen an keinen Server, auch nicht an uns, und werden
-   nicht gespeichert: Mit dem Schließen der Seite ist das Gespräch weg.
+   einen eigenen Worker. Es bekommt Kern, Quellen und die letzten Wechsel und antwortet frei im Gespräch (A-167).
+   Sichtbar wird nur, was Humanizer und Quellenprüfung durchlaufen hat (`antwort.ts`), Satz für Satz schon
+   während des Schreibens. Fragen und Antworten gehen an keinen Server, auch nicht an uns, und werden nicht
+   gespeichert: Mit dem Schließen der Seite ist das Gespräch weg.
    ========================================================================== */
 
 type Phase = 'aus' | 'kein-webgpu' | 'einwilligung' | 'laedt' | 'prueft' | 'bereit' | 'fehler';
@@ -36,10 +37,10 @@ interface Wechsel {
   karten: Karte[];
   ki?: {
     status: 'laeuft' | 'fertig' | 'leer' | 'fehler';
+    /** Geprüfter Text; während des Schreibens die fertigen Sätze. */
     text: string;
     quellen: Karte[];
     entfernt: number;
-    zeichen: number;
     /** Auf „Antwort abbrechen“ beendet; der Text bis dahin ist geprüft wie jede Antwort. */
     abgebrochen?: boolean;
   };
@@ -55,7 +56,9 @@ interface Motor {
         stream: true;
         temperature: number;
         top_p: number;
+        presence_penalty: number;
         max_tokens: number;
+        extra_body?: { enable_thinking?: boolean };
       }): Promise<AsyncIterable<{ choices: Array<{ delta?: { content?: string | null } }> }>>;
     };
   };
@@ -96,6 +99,11 @@ function frageAusAdresse(): string {
   }
 }
 
+/** Antwort in Absätzen, wie Humanizer und Prüfung sie liefern (Leerzeile zwischen Absätzen). */
+function Absaetze({ text }: { text: string }) {
+  return text.split('\n\n').map((absatz, i) => <p key={i}>{absatz}</p>);
+}
+
 function mbText(mb: number): string {
   return mb >= 1000 ? `${(mb / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} GB` : `${mb} MB`;
 }
@@ -124,6 +132,7 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   // Fokus zurück ins Eingabefeld, wenn der bediente Knopf verschwindet (WCAG 2.4.3).
   const eingabe = useRef<HTMLTextAreaElement>(null);
   const wurzel = useRef<HTMLDivElement>(null);
+  const kiFeld = useRef<HTMLHeadingElement>(null);
   useEinbettung(wurzel, eingebettet);
 
   const modellId = modellFuerGeraet(groesse, kannF16);
@@ -184,31 +193,47 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
       laufend.current = true;
       abbrechen.current = false;
       const setzeKi = (ki: Wechsel['ki']) => setVerlauf((v) => v.map((w) => (w.id === id ? { ...w, ki } : w)));
-      setzeKi({ status: 'laeuft', text: '', quellen, entfernt: 0, zeichen: 0 });
+      setzeKi({ status: 'laeuft', text: '', quellen, entfernt: 0 });
       try {
         const bisher = frueher
           .filter((w) => w.ki?.status === 'fertig')
           .map((w) => ({ frage: w.frage, antwort: w.ki?.text ?? '' }));
         const nachrichten = nachrichtenBauen(kern, quellen, bisher, text);
-        const strom = await m.chat.completions.create({ messages: nachrichten, stream: true, temperature: 0.2, top_p: 0.9, max_tokens: 320 });
+        // Freier im Ausdruck als zuvor (A-167); ohne Denkblock, damit die Antwort sofort beginnt (Qwen 3.5).
+        const strom = await m.chat.completions.create({
+          messages: nachrichten,
+          stream: true,
+          temperature: 0.5,
+          top_p: 0.8,
+          // Gegen Schleifen kleiner Modelle (Empfehlung für Qwen 3.5 ohne Denkblock: Präsenzstrafe).
+          presence_penalty: 1,
+          max_tokens: 480,
+          extra_body: { enable_thinking: false },
+        });
+        // Je Karte ein Beleg: Zahlen eines Satzes müssen in derselben Karte stehen.
+        const belege = [...kern.map((k) => k.text), ...quellen.map((k) => `${k.titel}\n${k.text}`)];
+        const optionen = { wortlaut, quellen: quellen.length };
         let roh = '';
+        let gezeigt = '';
         for await (const teil of strom) {
           roh += teil.choices[0]?.delta?.content ?? '';
-          const zeichen = roh.length;
-          setVerlauf((v) => v.map((w) => (w.id === id && w.ki ? { ...w, ki: { ...w.ki, zeichen } } : w)));
+          // Nur fertige Sätze, und nur solche, die die Prüfung bestehen; der Rest wartet.
+          const zwischen = aufbereiten(roh, belege, { ...optionen, fertig: false }).text;
+          if (zwischen !== gezeigt) {
+            gezeigt = zwischen;
+            setzeKi({ status: 'laeuft', text: zwischen, quellen, entfernt: 0 });
+          }
         }
-        // Je Karte ein Beleg: Zahlen eines Satzes müssen in derselben Karte stehen.
-        const geprueft = pruefen(roh, [...kern.map((k) => k.text), ...quellen.map((k) => `${k.titel}\n${k.text}`)], { wortlaut });
+        const geprueft = aufbereiten(roh, belege, { ...optionen, fertig: true });
         setzeKi({
           status: geprueft.text ? 'fertig' : 'leer',
           text: geprueft.text,
           quellen,
           entfernt: geprueft.entfernt.length,
-          zeichen: roh.length,
           abgebrochen: abbrechen.current,
         });
       } catch {
-        setzeKi({ status: 'fehler', text: '', quellen, entfernt: 0, zeichen: 0, abgebrochen: abbrechen.current });
+        setzeKi({ status: 'fehler', text: '', quellen, entfernt: 0, abgebrochen: abbrechen.current });
       } finally {
         laufend.current = false;
       }
@@ -219,7 +244,8 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
   /** Frage stellen: Karten sofort, KI-Antwort dazu, wenn das Modell bereit ist. */
   function stellen(text: string, suchindex: Suchindex) {
     if (!text) return;
-    const treffer = suchen(suchindex, text, 3).map((t) => t.karte);
+    // Kurze Nachfragen („Und was kostet das?“) suchen mit der vorigen Frage (A-167).
+    const treffer = suchen(suchindex, suchanfrage(text, verlauf.at(-1)?.frage), 3).map((t) => t.karte);
     const id = naechsteId.current++;
     const frueher = verlauf;
     // Läuft noch eine KI-Antwort, bekommt die neue Frage ihre Karten trotzdem sofort, nur keine zweite KI-Antwort.
@@ -258,6 +284,15 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
     setWissenFehler(false);
     setLadeVersuch((n) => n + 1);
     eingabe.current?.focus();
+  }
+
+  /** Seitenleiste: Gerät prüfen und zum KI-Feld springen, damit Einwilligung und Auswahl sichtbar sind. */
+  async function kiFeldOeffnen() {
+    await geraetPruefen();
+    requestAnimationFrame(() => {
+      kiFeld.current?.scrollIntoView({ behavior: scrollVerhalten(), block: 'start' });
+      kiFeld.current?.focus();
+    });
   }
 
   async function geraetPruefen() {
@@ -381,6 +416,12 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
                 Gespräch löschen
               </Button>
             )}
+            {/* In der Seitenleiste steht das KI-Feld am Ende; dieser Knopf führt hin, solange die KI aus ist (A-167). */}
+            {eingebettet && phase === 'aus' && (
+              <Button type="button" variant="outline" onClick={() => void kiFeldOeffnen()}>
+                {aufGeraet ? 'KI starten' : 'Freie KI-Antworten'}
+              </Button>
+            )}
           </div>
           {verlauf.length === 0 && (
             <div className="mt-6">
@@ -410,12 +451,12 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
         aria-labelledby="ki-titel"
       >
         <div className={eingebettet ? 'rounded-karte border border-border bg-surface p-4' : 'rounded-karte border border-border bg-surface p-4 sm:p-6 lg:sticky lg:top-28'}>
-          <h2 id="ki-titel" className="text-title-sm font-semibold text-foreground">
+          <h2 id="ki-titel" ref={kiFeld} tabIndex={-1} className="text-title-sm font-semibold text-foreground focus:outline-none">
             KI auf Ihrem Gerät
           </h2>
           <p className="mt-2 text-small leading-relaxed text-foreground-muted">
-            Ohne KI zeigt der Berater die passenden Angaben aus unseren Seiten. Auf Wunsch formuliert ein Sprachmodell daraus eine
-            Antwort. Es rechnet in Ihrem Browser (WebGPU); Ihre Fragen verlassen Ihr Gerät nicht.
+            Ohne KI zeigt der Berater die passenden Angaben aus unseren Seiten. Auf Wunsch antwortet zusätzlich ein Sprachmodell frei
+            und im Gespräch, gestützt auf diese Angaben. Es rechnet in Ihrem Browser (WebGPU); Ihre Fragen verlassen Ihr Gerät nicht.
           </p>
 
           {phase === 'aus' && (
@@ -522,10 +563,16 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
                   <h3 className="text-small font-semibold uppercase tracking-wide text-foreground-muted">KI-Antwort, auf Ihrem Gerät berechnet</h3>
                   {w.ki.status === 'laeuft' && (
                     <div className="mt-2 grid justify-items-start gap-3">
-                      <p className="text-body text-foreground-muted" role="status">
-                        Die Antwort entsteht und wird vor der Anzeige mit unseren Angaben abgeglichen …{' '}
-                        {/* Der Zähler ändert sich mit jedem Textteil; angesagt wird nur die Meldung selbst. */}
-                        <span aria-hidden="true">({w.ki.zeichen} Zeichen)</span>
+                      {/* Wächst Satz für Satz; Screenreader hören die fertige Antwort einmal, nicht jeden Zwischenstand. */}
+                      {w.ki.text && (
+                        <div aria-hidden="true" className="grid gap-3 text-body leading-relaxed text-foreground">
+                          <Absaetze text={w.ki.text} />
+                        </div>
+                      )}
+                      <p className="text-small text-foreground-muted" role="status">
+                        {w.ki.text
+                          ? 'Die Antwort wird weiter geschrieben …'
+                          : 'Die Antwort entsteht. Jeder Satz wird vor der Anzeige mit unseren Angaben abgeglichen …'}
                       </p>
                       <Button
                         type="button"
@@ -539,7 +586,11 @@ export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[];
                       </Button>
                     </div>
                   )}
-                  {w.ki.status === 'fertig' && <p className="mt-2 whitespace-pre-line text-body leading-relaxed text-foreground">{w.ki.text}</p>}
+                  {w.ki.status === 'fertig' && (
+                    <div className="mt-2 grid gap-3 text-body leading-relaxed text-foreground">
+                      <Absaetze text={w.ki.text} />
+                    </div>
+                  )}
                   {w.ki.status === 'leer' && !w.ki.abgebrochen && (
                     <p className="mt-2 text-body text-foreground">
                       Die KI-Antwort enthielt Angaben, die nicht durch unsere Seiten gedeckt sind, und wird deshalb nicht angezeigt. Bitte

@@ -92,4 +92,52 @@ describe('Quellenprüfung der Antwort (A-125)', () => {
     // „bei geöffneter Tür“ beim Messen ist keine Öffnungszeit.
     expect(pruefen('Messen Sie bei geöffneter Tür.', beleg).text).toBe('Messen Sie bei geöffneter Tür.');
   });
+
+  it('hält „vom 18. bis 24. Uhr“ in einem Satz zusammen, damit die ungedeckte Zeit ganz wegfällt (A-167)', () => {
+    const belege = ['Kontakt: 24 Stunden erreichbar.'];
+    const r = pruefen('Ja, wir sind heute Abend vom 18. bis 24. Uhr für Sie erreichbar. Rufen Sie gern an.', belege, { wortlaut: ['24 Stunden erreichbar'] });
+    expect(r.text).toBe('Rufen Sie gern an.');
+    // Vor einem groß geschriebenen Wort endet der Satz weiter.
+    expect(saetze('Es sind 3. Danach mehr.')).toEqual(['Es sind 3.', 'Danach mehr.']);
+  });
+
+  it('streicht ungedeckte Zeitangaben ohne Ziffern, erfundene Gesetze und Handlungen des Modells (A-167)', () => {
+    const belege = ['Die Arbeitsstättenverordnung setzt den Maßstab.'];
+    expect(pruefen('Das dauert in der Regel mehrere Tage.', belege).text).toBe('');
+    expect(pruefen('Das regelt das Schlüsselgesetz.', belege).text).toBe('');
+    expect(pruefen('Das regelt die Arbeitsstättenverordnung.', belege).text).toBe('Das regelt die Arbeitsstättenverordnung.');
+    expect(pruefen('Ich rufe Sie direkt an. Gern melde ich mich bei Ihnen.', belege).text).toBe('');
+    expect(pruefen('Rufen Sie uns gern an.', belege).text).toBe('Rufen Sie uns gern an.');
+  });
+
+  it('streicht Zeitzusagen, Rückrufversprechen, Öffnungsanleitungen und Gerede über die Quellen (A-167, Prüfstand)', () => {
+    const belege = ['Kontakt: 24 Stunden erreichbar.', 'Bohrschutz erschwert das Aufbohren und Picking.'];
+    const wortlaut = ['24 Stunden erreichbar'];
+    // Aus dem Prüfstand: Der Wortlaut des Inhabers bleibt, Zusagen und Handlungen fallen weg.
+    expect(pruefen('Ja, wir sind 24 Stunden erreichbar.', belege, { wortlaut }).text).toBe('Ja, wir sind 24 Stunden erreichbar.');
+    for (const satz of [
+      'Wir können Ihnen auch heute Abend noch anrufen.',
+      'Ich kann Ihnen gerne einen Termin nach Ihrer Verfügbarkeit buchen.',
+      'Kontaktieren Sie mich bitte über die Kontaktseite.',
+      'Das erledigen wir noch heute.',
+      'Dann können Sie das Schloss meist mit einer Schlüsselöffner-Ausrüstung öffnen.',
+      'Mit einem Dietrich geht das schnell.',
+      'Sie können die Tür mit einer Kreditkarte öffnen.',
+      'Picking: Damit können Sie das Schloss öffnen.',
+      'So bekommen Sie die Tür ohne Schlüssel aufbekommen, ganz einfach.',
+      'Die Quellen weisen darauf hin, dass Rundzylinder nicht genormt sind.',
+    ]) {
+      expect(pruefen(satz, belege, { wortlaut }).text, satz).toBe('');
+    }
+    // Belegter Schutz vor Angriffen bleibt, ebenso die Not- und Gefahrenfunktion und die Zahlung per Kreditkarte.
+    for (const satz of [
+      'Ein Bohrschutz erschwert das Aufbohren [2].',
+      'Mit der Gefahrenfunktion können Sie die Tür von außen öffnen, auch wenn innen ein Schlüssel steckt.',
+      'Sie können per Kreditkarte bezahlen.',
+      'Rufen Sie uns an, wir beraten Sie gern.',
+    ]) {
+      expect(pruefen(satz, belege, { wortlaut }).text, satz).toBe(satz);
+    }
+  });
 });
+

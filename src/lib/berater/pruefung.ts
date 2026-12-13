@@ -42,7 +42,10 @@ export function saetze(text: string): string[] {
   const geschuetzt = text
     .replace(/\b(?:z|u|d)\.\s?(?:b|a|h|u)\./gi, (m) => m.replace(/\./g, '\u2024'))
     .replace(/\b(z|u|d|ca|bzw|inkl|zzgl|ggf|evtl|Nr|Str|mm|vgl|usw)\.\s?/gi, (m) => m.replace(/\./g, '\u2024'))
-    .replace(/(\d)\.(\d)/g, '$1\u2024$2');
+    .replace(/(\d)\.(\d)/g, '$1\u2024$2')
+    // „vom 18. bis 24. Uhr“: Eine Zahl mit Punkt vor einem klein geschriebenen Wort endet keinen Satz (A-167). Sonst
+    // fiele nur der Teil mit der ungedeckten Zahl weg, und „bis 24. Uhr erreichbar“ bliebe stehen.
+    .replace(/(\d)\.(\s+(?:[a-zäöüß]|Uhr\b))/g, '$1\u2024$2');
   return geschuetzt
     .split(/(?<=[.!?])\s+|\n+/)
     .map((s) => s.replace(/\u2024/g, '.').trim())
@@ -63,7 +66,36 @@ const GELD_WORT = /\b(?:euro|cent|prozent|nachlass|skonto)\b|%|€/i;
 
 /** Zahlwort mit Einheit („zwei Werktage“): nur, wenn genau so in den Quellen. */
 const ZAHLWORT_EINHEIT =
-  /\b(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|dreißig|hundert)\s+(?:minuten?|stunden?|tagen?|werktagen?|wochen?|monate[n]?|jahren?|schlüssel|stück)\b/gi;
+  /\b(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|dreißig|hundert|mehrere[n]?|einige[n]?|wenige[n]?|ein paar)\s+(?:minuten?|stunden?|tagen?|werktagen?|wochen?|monate[n]?|jahren?|schlüssel|stück)\b/gi;
+
+/** Gesetze, Verordnungen und Urteile nur, wenn sie wörtlich in den Quellen stehen (A-167: „Schlüsselgesetz“). */
+const RECHT = /[\p{L}]*(?:gesetz|verordnung|richtlinie|urteil)[\p{L}]*|§/giu;
+
+/**
+ * Das Modell kann nichts veranlassen; „Ich rufe Sie an“, „Ich kann Ihnen einen Termin buchen“ oder „Kontaktieren
+ * Sie mich“ wären eine Täuschung (R7, A-167). Ebenso verspricht es keinen Rückruf des Betriebs.
+ */
+const ICH_HANDLE =
+  /\bich\s+(?:rufe|melde\s+mich|schicke|sende|buche|reserviere|vereinbare|notiere|leite|bestelle|kümmere\s+mich)\b|\b(?:rufe|melde)\s+ich\s+(?:sie|mich)\b|\bich\s+(?:kann|könnte|werde|würde)\b(?:\s+\S+){0,8}?\s+(?:buchen|reservieren|vereinbaren|anrufen|zurückrufen|schicken|senden|bestellen|notieren|weiterleiten|einbauen|öffnen|vorbeikommen)\b|\b(?:kontaktieren|erreichen|rufen|anrufen)\s+sie\s+mich\b|\bschreiben\s+sie\s+mir\b|\bwir\s+(?:rufen|können|werden)\s+(?:sie|ihnen)\b(?:\s+\S+){0,6}?\s+(?:an|anrufen|zurück|zurückrufen)\b/i;
+
+/** Zusagen zu einem Zeitpunkt („heute Abend“, „noch heute“): nur, wenn sie genau so in den Quellen stehen (A-167). */
+const ZEITZUSAGE = /\bheute\s+(?:abend|nacht|noch|nachmittag)\b|\bnoch\s+heute\b|\bmorgen\s+früh\b|\bgleich\s+morgen\b|\bin\s+(?:einer|wenigen|kürzester)\s+(?:stunden?|zeit)\b/gi;
+
+/**
+ * Keine Anleitung zum Öffnen ohne Schlüssel (R13, A-167). Werkzeuge und Kniffe dürfen nur vorkommen, wenn die Quellen
+ * sie nennen (etwa „Schutz gegen Aufbohren“), und nie in einer Anleitung („Sie können … öffnen“). Hilfsmittel wie
+ * eine Kreditkarte sind nur in einer Anleitung verdächtig. „Ohne Schlüssel öffnen“ nur im Wortlaut der Quellen.
+ */
+const OEFFNEN_WERKZEUG =
+  /dietrich\w*|lock-?pick\w*|picking|pick-?set|schlagschlüssel\w*|bump(?:ing|-?key)\w*|öffnungswerkzeug\w*|schl[üö]ss?e?l+-?[öo]ff?ner\w*|aufbohr\w*|aufbrech\w*|aufhebel\w*|knacken|nachschließ\w*/gi;
+const HILFSMITTEL = /kreditkarte|haarnadel|büroklammer|draht|werkzeug|ausrüstung|spanner/i;
+const ANLEITUNG =
+  /\b(?:(?:sie|man)\s+(?:können|kann|könnten|sollten|müssen|dürfen)|(?:können|kann|könnten|sollten|müssen|dürfen)\s+(?:sie|man))\b(?:\s+\S+){0,10}?\s+(?:öffnen|aufmachen|aufsperren|aufschließen|aufbekommen|aufziehen)\b|\b(?:öffnen|probieren|versuchen)\s+sie\b/i;
+const OHNE_SCHLUESSEL =
+  /ohne\s+(?:den\s+|einen\s+|ihren\s+|passenden\s+)?schlüssel\b(?:\s+\S+){0,8}?\s+(?:öffnen|aufmachen|aufsperren|aufschließen|aufbekommen)\b|\b(?:öffnen|aufmachen|aufsperren|aufschließen|aufbekommen)\b(?:\s+\S+){0,4}?\s+ohne\s+(?:den\s+|einen\s+|ihren\s+|passenden\s+)?schlüssel\b/gi;
+
+/** Das Modell spricht nicht über seine Quellen („Die Quellen weisen darauf hin …“); es nennt nur die Nummer. */
+const UEBER_QUELLEN = /\b(?:die|den|der|laut|in\s+den|aus\s+den|meine[n]?|unsere[n]?|diese[n]?)\s+quellen?\b/i;
 
 /** Adressen ins Netz: Schema, www oder ein Name mit Endung. */
 const DOMAIN = /\b[a-z0-9][\w-]*(?:\.[\w-]+)*\.(?:de|com|net|org|eu|info|biz|shop|store|online|io|app|co|me|at|ch)\b/gi;
@@ -116,11 +148,24 @@ export function pruefen(antwort: string, belege: readonly string[], optionen: Pr
       zahlen.length > 0 && !mengen.some((m, i) => zahlen.every((z) => m.has(z)) && geld.every((b) => geldMengen[i].has(b)));
     const geldInWorten = zahlen.length === 0 && GELD_WORT.test(ohneVerweise);
     const zahlwort = (ohneVerweise.match(ZAHLWORT_EINHEIT) ?? []).some((m) => !belegtKlein.includes(klein(m)));
+    const rechtUngedeckt = (ohneVerweise.match(RECHT) ?? []).some((m) => !belegtKlein.includes(klein(m)));
     const satzKlein = klein(satz);
     const erreichbarkeit = ERREICHBARKEIT.test(satz) && !wortlaut.some((w) => satzKlein.includes(w));
     const zusage = VERBOTENE_ZUSAGEN.exec(satz);
     const zusageUngedeckt = zusage ? !belegtKlein.includes(zusage[0].toLowerCase()) : false;
-    if (ungedeckt || geldInWorten || zahlwort || erreichbarkeit || fremdeAdresse(satz, belegtKlein) || zusageUngedeckt || NIE.test(satz)) {
+    const handlung = ICH_HANDLE.test(satz);
+    const zeitzusage = (ohneVerweise.match(ZEITZUSAGE) ?? []).some((m) => !belegtKlein.includes(klein(m)));
+    const werkzeug = ohneVerweise.match(OEFFNEN_WERKZEUG) ?? [];
+    const anleitung = ANLEITUNG.test(ohneVerweise);
+    const oeffnen =
+      werkzeug.some((m) => anleitung || !belegtKlein.includes(klein(m)))
+      || (anleitung && HILFSMITTEL.test(ohneVerweise))
+      || (ohneVerweise.match(OHNE_SCHLUESSEL) ?? []).some((m) => !belegtKlein.includes(klein(m)));
+    const meta = UEBER_QUELLEN.test(ohneVerweise);
+    if (
+      ungedeckt || geldInWorten || zahlwort || rechtUngedeckt || handlung || zeitzusage || oeffnen || meta || erreichbarkeit
+      || fremdeAdresse(satz, belegtKlein) || zusageUngedeckt || NIE.test(satz)
+    ) {
       entfernt.push(satz);
     } else behalten.push(satz);
   }

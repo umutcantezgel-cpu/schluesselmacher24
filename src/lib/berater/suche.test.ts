@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Karte } from './karten';
-import { falten, indexBauen, JE_QUELLE, stamm, suchen, THEMEN_VORRANG, woerter } from './suche';
+import { falten, indexBauen, JE_QUELLE, stamm, suchanfrage, suchen, THEMEN_VORRANG, woerter } from './suche';
 
 const karte = (id: string, titel: string, text: string, stufe: 1 | 2 | 3 = 2, stichworte: string[] = []): Karte => ({
   id,
@@ -78,4 +78,21 @@ describe('Suche im Gedächtnis (A-125)', () => {
       'daten/magtec',
     ]);
   });
+
+  it('zerlegt zusammengesetzte Wörter und nimmt bei kurzer Nachfrage die vorige Frage mit (A-167)', () => {
+    const karten = [
+      karte('wohnung', 'Wohnungsschlüssel verloren', 'Ist der Schlüssel zuzuordnen, tauschen Sie den Zylinder der Tür.'),
+      karte('auto', 'Autoschlüssel verloren', 'Für einen Autoschlüssel brauchen wir den Fahrzeugschein.'),
+      karte('rund', 'Rundzylinder', 'Ein Rundzylinder hat keinen Steg.'),
+    ];
+    const index = indexBauen(karten);
+    expect(suchen(index, 'Ich habe meinen Haustürschlüssel verloren')[0].karte.id).toBe('wohnung');
+    expect(suchen(index, 'Hausschlüssel weg, was tun?')[0].karte.id).toBe('wohnung');
+    expect(woerter('Rundzylinder')).toEqual(expect.arrayContaining(['zylind']));
+    // „Und was brauche ich dafür?“ hat keinen eigenen Begriff; mit eigenem Gegenstand bleibt die Frage allein.
+    expect(suchanfrage('Und was brauche ich dafür?', 'Haustürschlüssel verloren')).toBe('Haustürschlüssel verloren Und was brauche ich dafür?');
+    expect(suchanfrage('Was kostet ein Rundzylinder?', 'Haustürschlüssel verloren')).toBe('Was kostet ein Rundzylinder?');
+    expect(suchanfrage('Und dafür?')).toBe('Und dafür?');
+  });
 });
+

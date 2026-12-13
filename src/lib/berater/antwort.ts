@@ -1,0 +1,180 @@
+import { pruefen, saetze, type PruefOptionen } from './pruefung';
+
+/* ==========================================================================
+   Berater (A-167): Antwort des Modells aufbereiten, bevor sie jemand sieht.
+
+   1. Humanizer (`menschlich`): Das Modell schreibt gern wie ein Chatprogramm, mit Aufzählungen, Fettdruck,
+      Gedankenstrichen und Floskeln. Daraus wird Fließtext in kurzen Absätzen: Listen werden zu Sätzen,
+      Gedankenstriche zu Kommas, Markdown und Denkblöcke fallen weg. Bindestriche in Wörtern („E-Mail“) bleiben.
+   2. Quellenprüfung je Absatz (`pruefung.ts`): Jeder Satz muss sie bestehen, sonst fällt er weg. Die Absätze
+      bleiben dabei erhalten. Wiederholte Sätze und Echos der Quellenliste fallen schon im Humanizer weg.
+   Während das Modell noch schreibt, gilt dasselbe für alle fertigen Sätze; der angefangene Satz wartet.
+   ========================================================================== */
+
+const LISTENPUNKT = /^\s*(?:[-*•–—+]|\d{1,2}[.)]|[a-h][)])\s+/u;
+/** Sätze, die nichts sagen und nach Maschine klingen; sie fallen ganz weg. */
+const FLOSKEL =
+  /^(?:(?:gute|tolle|sehr gute|interessante) frage|als (?:ki|künstliche intelligenz|sprachmodell|ki-assistent)\b|ich hoffe,? (?:das|dies|diese informationen?|meine antwort)\b|zögern sie nicht\b|lassen sie (?:mich|es mich) wissen\b|natürlich[!.]$|gerne?[!.]$|selbstverständlich[!.]$|kurz gesagt[!.:]$)/i;
+const SATZENDE = /[.!?:]["“”»)]*$/;
+
+function inlineMarkdown(zeile: string): string {
+  return zeile
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/(^|[^\p{L}\d*])\*(?!\s)([^*\n]+?)\*(?![\p{L}\d*])/gu, '$1$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*|__|`/g, '')
+    .replace(/^\s*>\s?/, '')
+    .replace(/\s*\|\s*/g, ', ');
+}
+
+/** Gedankenstriche und Spiegelstriche zu Kommas; Bereiche „9–12“ zu „9 bis 12“; Bindestriche in Wörtern bleiben. */
+function striche(text: string): string {
+  return text
+    .replace(/(\d)\s?[–—]\s?(\d)/g, '$1 bis $2')
+    .replace(/\s+[–—-]+\s+/g, ', ')
+    .replace(/[–—]+/g, ', ')
+    .replace(/,\s*,/g, ',')
+    .replace(/\s+([,.!?;:])/g, '$1')
+    .replace(/,([.!?;:])/g, '$1')
+    .replace(/:\s*,/g, ':')
+    .replace(/^\s*[,;:]\s*/, '');
+}
+
+function mitPunkt(text: string): string {
+  const t = text.trim();
+  // „… €. [1]“ ist schon zu Ende; den Verweis rückt `verweise` in den Satz.
+  return !t || SATZENDE.test(t.replace(/(?:\s*\[\d+\])+$/, '')) ? t : `${t}.`;
+}
+
+/** Listenpunkte, die einen Doppelpunkt fortsetzen, zu einer Aufzählung im Satz; sonst je Punkt ein Satz. */
+function listeAlsSatz(einleitung: string | null, punkte: string[]): string {
+  const kurz = punkte.map((p) => p.replace(/[.;,]+$/, '').trim()).filter(Boolean);
+  if (einleitung?.trim().endsWith(':') && kurz.length > 1 && kurz.every((p) => p.length <= 80 && !/[.!?]/.test(p))) {
+    const liste = `${kurz.slice(0, -1).join(', ')} und ${kurz[kurz.length - 1]}`;
+    return `${einleitung.trim()} ${liste}.`;
+  }
+  return [einleitung ? mitPunkt(einleitung) : '', ...punkte.map(mitPunkt)].filter(Boolean).join(' ');
+}
+
+function absatzGlaetten(zeilen: string[]): string {
+  const teile: string[] = [];
+  let einleitung: string | null = null;
+  let punkte: string[] = [];
+  const abschliessen = () => {
+    if (punkte.length) teile.push(listeAlsSatz(einleitung, punkte));
+    else if (einleitung) teile.push(mitPunkt(einleitung));
+    einleitung = null;
+    punkte = [];
+  };
+  for (const zeile of zeilen) {
+    if (LISTENPUNKT.test(zeile)) punkte.push(zeile.replace(LISTENPUNKT, ''));
+    else {
+      abschliessen();
+      einleitung = zeile;
+    }
+  }
+  abschliessen();
+  return teile.join(' ');
+}
+
+/** Quellenverweise vereinheitlichen: „[1, 2]“, „[1][2]“, „(Quelle 2)“ → „[1] [2]“; Nummern ohne Quelle fallen weg. */
+function verweise(text: string, quellen: number): string {
+  const gueltig = (n: string) => Number(n) >= 1 && Number(n) <= quellen;
+  return text
+    .replace(/\(\s*quellen?\s+([\d\s,und]+)\)/gi, (_, n: string) => `[${n.match(/\d+/g)?.join('] [') ?? ''}]`)
+    .replace(/\[(\d+(?:\s*(?:,|und)\s*\d+)+)\]/g, (_, n: string) => `[${n.match(/\d+/g)?.join('] [') ?? ''}]`)
+    .replace(/\](?=\[)/g, '] ')
+    .replace(/\s*\[(\d+)\]/g, (_, n: string) => (gueltig(n) ? ` [${n}]` : ''))
+    // „… so. [1]“ → „… so [1].“: Der Verweis gehört in den Satz, den er belegt.
+    .replace(/([.!?])((?: \[\d+\])+)(?=\s|$)/g, '$2$1');
+}
+
+/**
+ * Humanizer: Fließtext in Absätzen, ohne Listen, Markdown, Gedankenstriche, Emojis, Denkblöcke und Floskeln.
+ * `quellen` ist die Zahl der nummerierten Quellen; Verweise darüber hinaus fallen weg.
+ */
+export function menschlich(roh: string, quellen: number): string {
+  const ohneDenken = roh
+    .replace(/<think>[\s\S]*?(?:<\/think>|$)/g, '')
+    .replace(/<\/?think>/g, '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/^```.*$/gm, '')
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '');
+  const absaetze = ohneDenken
+    .split(/\n\s*\n/)
+    .map((block) =>
+      block
+        .split('\n')
+        .filter((z) => z.trim() && !/^\s*#{1,6}\s/.test(z) && !/^\s*\|?[\s:|-]+\|?\s*$/.test(z) && !/^\s*[-*_]{3,}\s*$/.test(z))
+        .map(inlineMarkdown),
+    )
+    .filter((zeilen) => zeilen.length)
+    .map((zeilen) => {
+      const glatt = striche(verweise(absatzGlaetten(zeilen), quellen));
+      return saetze(glatt)
+        .filter((s) => !FLOSKEL.test(s.replace(/\s*\[\d+\]/g, '').trim()))
+        .join(' ');
+    })
+    .filter(Boolean)
+    // Ein Absatz nur aus Verweisen („[3].“) gehört an das Ende des Absatzes davor.
+    .reduce<string[]>((liste, absatz) => {
+      const nurVerweise = /^(?:\[\d+\]\s*)+[.!?]?$/.test(absatz);
+      if (nurVerweise && liste.length) {
+        const vorher = liste[liste.length - 1];
+        const verweis = absatz.replace(/[.!?]$/, '').trim();
+        liste[liste.length - 1] = /[.!?]$/.test(vorher) ? `${vorher.slice(0, -1)} ${verweis}${vorher.slice(-1)}` : `${vorher} ${verweis}`;
+      } else if (!nurVerweise) liste.push(absatz);
+      return liste;
+    }, [])
+    // Ein späterer Absatz, der mit „[2] …“ beginnt, ist ein Echo der Quellenliste, keine Antwort (A-167).
+    .filter((absatz, i) => i === 0 || !/^\[\d+\]/.test(absatz));
+  return ohneWiederholung(absaetze).join('\n\n').replace(/[ \t]{2,}/g, ' ');
+}
+
+/** Ein Satz, der schon einmal dastand, fällt weg; kleine Modelle geraten sonst in Schleifen (A-167). */
+function ohneWiederholung(absaetze: string[]): string[] {
+  const gesehen = new Set<string>();
+  return absaetze
+    .map((absatz) =>
+      saetze(absatz)
+        .filter((satz) => {
+          const schluessel = satz.replace(/\s*\[\d+\]/g, '').toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
+          if (gesehen.has(schluessel)) return false;
+          gesehen.add(schluessel);
+          return true;
+        })
+        .join(' '),
+    )
+    .filter(Boolean);
+}
+
+/** Bis zum letzten fertigen Satz oder Zeilenende; der angefangene Rest wartet auf mehr Text. */
+export function bisSatzende(roh: string): string {
+  let ende = -1;
+  for (const m of roh.matchAll(/[.!?]["“”»)\]]*(?=\s)|\n/g)) ende = (m.index ?? 0) + m[0].length;
+  return ende < 0 ? '' : roh.slice(0, ende);
+}
+
+export interface Aufbereitet {
+  text: string;
+  /** Entfernte Sätze, nur für den Hinweis unter der Antwort. */
+  entfernt: string[];
+}
+
+/**
+ * Humanizer und Quellenprüfung. `fertig: false` für den Zwischenstand während des Schreibens: Dann zählen nur
+ * fertige Sätze. Die Prüfung läuft je Absatz mit denselben Belegen, also Satz für Satz wie über die ganze Antwort.
+ */
+export function aufbereiten(roh: string, belege: readonly string[], optionen: PruefOptionen & { quellen: number; fertig: boolean }): Aufbereitet {
+  const text = menschlich(optionen.fertig ? roh : bisSatzende(roh), optionen.quellen);
+  const behalten: string[] = [];
+  const entfernt: string[] = [];
+  for (const absatz of text.split('\n\n')) {
+    const p = pruefen(absatz, belege, { wortlaut: optionen.wortlaut });
+    if (p.text) behalten.push(p.text);
+    entfernt.push(...p.entfernt);
+  }
+  return { text: behalten.join('\n\n'), entfernt };
+}

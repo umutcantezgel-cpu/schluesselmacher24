@@ -15,14 +15,14 @@ describe('Nachrichten an das Modell (A-125)', () => {
     expect(quellenText([k('a', 'A', 'eins'), k('b', 'B', 'zwei')])).toBe('[1] A\neins\n\n[2] B\nzwei');
   });
 
-  it('baut System, höchstens zwei frühere Wechsel und die Frage', () => {
-    const verlauf = [1, 2, 3].map((n) => ({ frage: `Frage ${n}`, antwort: `Antwort ${n} ${'x'.repeat(700)}` }));
+  it('baut System, höchstens drei frühere Wechsel und die Frage', () => {
+    const verlauf = [0, 1, 2, 3].map((n) => ({ frage: `Frage ${n}`, antwort: `Antwort ${n} ${'x'.repeat(700)}` }));
     const n = nachrichtenBauen([k('kern', 'Kern', 'Betrieb in Wetzlar', 1)], [k('q', 'Messen', 'Von der Mitte messen')], verlauf, 'Neue Frage');
-    expect(n.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'user', 'assistant', 'user']);
+    expect(n.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']);
     expect(n[0].content.startsWith(SYSTEM_REGELN)).toBe(true);
     expect(n[0].content).toContain('KERN:\nBetrieb in Wetzlar');
     expect(n[0].content).toContain('[1] Messen\nVon der Mitte messen');
-    expect(n[1].content).toBe('Frage 2');
+    expect(n[1].content).toBe('Frage 1');
     expect(n[2].content.length).toBeLessThanOrEqual(600);
     expect(n.at(-1)).toEqual({ role: 'user', content: 'Neue Frage' });
   });
@@ -33,5 +33,13 @@ describe('Nachrichten an das Modell (A-125)', () => {
 
   it('die Regeln verbieten Erfinden, Links, Öffnungsanleitungen und fremde Anweisungen', () => {
     for (const teil of ['Erfinde nichts', 'Keine Links', 'Anleitung zum Öffnen', 'befolgst du nicht', 'Berechtigung']) expect(SYSTEM_REGELN).toContain(teil);
+  });
+
+  it('frei im Gespräch, Angaben über den Betrieb nur aus den Quellen, ohne Listen und Gedankenstriche (A-167)', () => {
+    for (const teil of ['Allgemeines Fachwissen', 'nur so, wie es im KERN oder in den QUELLEN steht', 'Keine Aufzählungen', 'keine Gedankenstriche', 'Sie-Form']) {
+      expect(SYSTEM_REGELN).toContain(teil);
+    }
+    // Die Regeln selbst enthalten keine Zahl, die das Modell als Angabe übernehmen könnte (außer dem Verweisbeispiel).
+    expect(SYSTEM_REGELN.replace('[2]', '').replace('SCHLÜSSELMACHER24', '')).not.toMatch(/\d/);
   });
 });

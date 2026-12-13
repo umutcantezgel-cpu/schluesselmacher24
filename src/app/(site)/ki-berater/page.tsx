@@ -44,7 +44,8 @@ export default async function KiBeraterPage() {
             Bestellung und Berechtigung sowie die Inhalte unserer Seiten aus den gepflegten Daten. Dazu gehören Wege und Abläufe,
             Einleitungen und häufige Fragen der Leistungsseiten, Leistungen, Ratgeber, Anleitungen, das Lexikon, Normen und Regeln, der
             Kundenservice mit den häufigen Fragen, Automarken,
-            Preise und Versandarten. Die KI darf nur daraus antworten; jeder Satz mit einer Zahl oder Zusage, die dort nicht steht, wird
+            Preise und Versandarten. Angaben zum Betrieb nimmt die KI nur daraus; allgemeines Fachwissen über Schlüssel und Schlösser
+            erklärt sie frei und kann sich dabei irren. Jeder Satz mit einer Zahl, Zusage oder Zeitangabe, die dort nicht steht, wird
             vor der Anzeige entfernt.
           </p>
           <p className="mt-2">
