@@ -18,12 +18,16 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
+- **Lieferzeit im Zylinder-Konfigurator (A-164, AK-04):** Der Konfigurator nennt Preis, aber keine Lieferzeit. Frage:
+  Welche Lieferzeit gilt für gleichschließende Zylinder nach Maß? Standardannahme: keine Angabe, bis du sie nennst.
+- **Go-Live (A-164):** Was für den vollen Betrieb fehlt, steht in `docs/abnahme/GO-LIVE-10-10.md`: Echtfotos E01–E08,
+  Codelinien oder eBay-Export, Variablen in Vercel, Freigaben, dann `SM24_SCHAUFENSTER=0` und neu deployen.
 - **MA-79 bis MA-90** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
   Datenschutzerklärung für Berater und Fristen, die Messregel, die Türöffnung, die PZ88-Zusatzschlüssel,
   den Schlüsseltresor, offene PRs, das Menü „Mehr“, Text für acht dünne Leistungsseiten, Praxisangaben für fünf Anleitungen und Datenblätter für sieben
   ABUS-Artikel. Standardannahme: Der heutige Text bleibt, bis du entscheidest. · blockiert: M2-T02 (ABUS), M2-T04.
-- **Ladezeit (MA-91):** Die Startseite braucht mobil 2,90 s in der Lighthouse-Simulation, mit echter Drosselung
-  1,82 s; das Budget sind 2,5 s. Frage: Zählt die echte Drosselung, oder soll ein Umbau mit weniger Skript im ersten
+- **Ladezeit (MA-91):** Die Startseite braucht mobil 2,96 s in der Lighthouse-Simulation (lokal, HTTP/1.1), mit echter
+  Drosselung 1,83 s; über HTTP/2 wie in der Produktion rechnet die Simulation 2,48 s. Das Budget sind 2,5 s. Frage: Zählt die echte Drosselung, oder soll ein Umbau mit weniger Skript im ersten
   Bildschirm folgen? Standardannahme: Die Simulation zählt, Z-09 bleibt offen.
 - **PRs (MA-85):** Vorschlag:
   - schließen: #959, #970, #976, #977 (Hauptversionen, G7; #974 ist schon zu);
@@ -44,6 +48,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-164 Auftrag „10/10“: Bewegungsbühnen laden erst ab 1024 px und bei „Bewegung an“ (LCP simuliert
+  2,96 s, echt 1,83 s, CLS 0; Z-09 bleibt bei MA-91). Kaufweg: Sperrgrund und Vertrauensanker im Warenkorb,
+  Schließplan-Bedingung auf `/` und `/shop`, „Auf Anfrage“ an Startkacheln, Messanleitung direkt aus dem Konfigurator.
+  Thin Content: Normen und Fachbegriffe auf dünnen Seiten, indexierbar unter 300 Wörtern 36 → 27. Prüfkette grün,
+  DB-Tests 248/248, Go-Live-Liste und Vorher/Nachher in `docs/abnahme/GO-LIVE-10-10.md`.
 - 2026-12-13 · Livegang 51: main auf 30e43452 (A-163), lauf.sh gegen Livegang 50 ohne Abweichung außer den neuen
   Bildern mit „Symbolbild“ auf 15 Seiten, nur F01 bleibt Platzhalter, Anleitungen aus Payload zeigen die Zeichnungen.
 - 2026-12-13 · A-163: Runde 9 eingelesen, 30 Bilder gebunden (Register 135 → 165, `bildId` an 16 Festartikeln,

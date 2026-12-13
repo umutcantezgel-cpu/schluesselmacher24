@@ -1,0 +1,428 @@
+{
+  "skript": "leistung",
+  "marke": "h5-final",
+  "methode": "simulate",
+  "zeit": "2026-12-13T16:50:32.254Z",
+  "basis": "http://localhost:3000",
+  "laeufe": 5,
+  "lighthouse": "12.6.1",
+  "chrome": "158.0.0.0",
+  "drosselung": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "geraet": "412 × 823, DPR 1.75, mobile",
+  "ansichten": [
+    {
+      "id": "start",
+      "name": "Startseite",
+      "pfad": "/",
+      "gueltig": 3,
+      "laeufe": [
+        {
+          "lauf": 1,
+          "werte": null,
+          "fehler": "NO_NAVSTART: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)",
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 2,
+          "werte": {
+            "leistung": 90,
+            "fcp": 1283.5698,
+            "lcp": 2916.0640999999996,
+            "si": 1631.637367147108,
+            "tbt": 256.2110707260126,
+            "cls": 0,
+            "gesamtKB": 766.1,
+            "dateien": 87,
+            "jsKB": 376.8,
+            "htmlKB": 100.1
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 3,
+          "werte": {
+            "leistung": 91,
+            "fcp": 1403.0985,
+            "lcp": 2972.4965292739876,
+            "si": 1873.8987813689516,
+            "tbt": 193.00000000000045,
+            "cls": 0,
+            "gesamtKB": 789.6,
+            "dateien": 94,
+            "jsKB": 376.8,
+            "htmlKB": 100.1
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 4,
+          "werte": null,
+          "fehler": "NO_NAVSTART: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)",
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        },
+        {
+          "lauf": 5,
+          "werte": {
+            "leistung": 92,
+            "fcp": 1246.44155,
+            "lcp": 2955.486975,
+            "si": 1451.1544770637202,
+            "tbt": 182.49999999999955,
+            "cls": 0,
+            "gesamtKB": 762.5,
+            "dateien": 86,
+            "jsKB": 376.8,
+            "htmlKB": 100.1
+          },
+          "fehler": null,
+          "attrappen": {
+            "fremd": 0,
+            "upload": 0,
+            "action-schreibend": 0,
+            "action-unbekannt": 0,
+            "post-sonstig": 0,
+            "fremdHosts": []
+          }
+        }
+      ],
+      "attrappen": {
+        "fremd": 0,
+        "upload": 0,
+        "action-schreibend": 0,
+        "action-unbekannt": 0,
+        "post-sonstig": 0,
+        "fremdHosts": [],
+        "laeufe": 5
+      },
+      "statistik": {
+        "leistung": {
+          "median": 91,
+          "min": 90,
+          "max": 92,
+          "n": 3
+        },
+        "fcp": {
+          "median": 1283.5698,
+          "min": 1246.44155,
+          "max": 1403.0985,
+          "n": 3
+        },
+        "lcp": {
+          "median": 2955.486975,
+          "min": 2916.0640999999996,
+          "max": 2972.4965292739876,
+          "n": 3
+        },
+        "si": {
+          "median": 1631.637367147108,
+          "min": 1451.1544770637202,
+          "max": 1873.8987813689516,
+          "n": 3
+        },
+        "tbt": {
+          "median": 193.00000000000045,
+          "min": 182.49999999999955,
+          "max": 256.2110707260126,
+          "n": 3
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "gesamtKB": {
+          "median": 766.1,
+          "min": 762.5,
+          "max": 789.6,
+          "n": 3
+        },
+        "dateien": {
+          "median": 87,
+          "min": 86,
+          "max": 94,
+          "n": 3
+        },
+        "jsKB": {
+          "median": 376.8,
+          "min": 376.8,
+          "max": 376.8,
+          "n": 3
+        },
+        "htmlKB": {
+          "median": 100.1,
+          "min": 100.1,
+          "max": 100.1,
+          "n": 3
+        }
+      },
+      "medianLauf": {
+        "lauf": 3,
+        "werte": {
+          "leistung": 91,
+          "fcp": 1403.0985,
+          "lcp": 2972.4965292739876,
+          "si": 1873.8987813689516,
+          "tbt": 193.00000000000045,
+          "cls": 0,
+          "gesamtKB": 789.6,
+          "dateien": 94,
+          "jsKB": 376.8,
+          "htmlKB": 100.1
+        },
+        "ursachen": {
+          "lcpElement": {
+            "selektor": "section.flaeche-dunkel > div.absolute > picture > img.absolute",
+            "ausschnitt": "<img alt=\"Moderne nachtblaue Haustür mit senkrechter Edelstahl-Griffstange neben ein…\" loading=\"eager\" width=\"2560\" height=\"960\" decoding=\"async\" style=\"color:t"
+          },
+          "lcpPhasen": {
+            "serverantwort": 453,
+            "ladeverzoegerung": 485,
+            "ladedauer": 183,
+            "darstellungsverzoegerung": 1852
+          },
+          "blockierend": [],
+          "skripte": [
+            {
+              "datei": "/_next/static/chunks/42_o486q8n6kp.js",
+              "kb": 73,
+              "ausfuehrungMs": 769,
+              "ungenutztKB": 22.7,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2ftncwtppwkfx.js",
+              "kb": 45.3,
+              "ausfuehrungMs": 215,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2-jpb_s57oy15.js",
+              "kb": 34,
+              "ausfuehrungMs": null,
+              "ungenutztKB": 32.8,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0psn01uuj_fcf.js",
+              "kb": 23.1,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/0t7awrzcmvbo7.js",
+              "kb": 19.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2dt82pf3tl75h.js",
+              "kb": 17.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/2mxs8n4dc_v-a.js",
+              "kb": 15.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/1oo5wij3vluak.js",
+              "kb": 13.2,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/04j1g0h6outw2.js",
+              "kb": 12,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/1_hdejan-6j_h.js",
+              "kb": 11.4,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/1ywylwvgc34yb.js",
+              "kb": 10.6,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            },
+            {
+              "datei": "/_next/static/chunks/26mjkea3on3_5.js",
+              "kb": 10.3,
+              "ausfuehrungMs": null,
+              "ungenutztKB": null,
+              "prioritaet": "Low"
+            }
+          ],
+          "dokumentSkriptMs": 78,
+          "hauptthreadMs": 3602,
+          "hauptthread": [
+            {
+              "gruppe": "Other",
+              "ms": 1334
+            },
+            {
+              "gruppe": "Script Evaluation",
+              "ms": 1176
+            },
+            {
+              "gruppe": "Style & Layout",
+              "ms": 566
+            },
+            {
+              "gruppe": "Rendering",
+              "ms": 221
+            },
+            {
+              "gruppe": "Script Parsing & Compilation",
+              "ms": 183
+            },
+            {
+              "gruppe": "Parse HTML & CSS",
+              "ms": 82
+            },
+            {
+              "gruppe": "Garbage Collection",
+              "ms": 40
+            }
+          ],
+          "langeAufgaben": [
+            {
+              "datei": "/_next/static/chunks/42_o486q8n6kp.js",
+              "startMs": 4211,
+              "dauerMs": 257
+            },
+            {
+              "datei": "/",
+              "startMs": 1262,
+              "dauerMs": 247
+            },
+            {
+              "datei": "/_next/static/chunks/42_o486q8n6kp.js",
+              "startMs": 4491,
+              "dauerMs": 89
+            },
+            {
+              "datei": "/_next/static/chunks/42_o486q8n6kp.js",
+              "startMs": 4627,
+              "dauerMs": 78
+            },
+            {
+              "datei": "/",
+              "startMs": 1053,
+              "dauerMs": 62
+            },
+            {
+              "datei": "/",
+              "startMs": 1203,
+              "dauerMs": 59
+            }
+          ],
+          "verschiebungen": [],
+          "befunde": [
+            {
+              "id": "largest-contentful-paint",
+              "anzeige": "3.0 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "dom-size-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "forced-reflow-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "legacy-javascript-insight",
+              "anzeige": "Est savings of 14 KiB",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "network-dependency-tree-insight",
+              "anzeige": null,
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "interactive",
+              "anzeige": "4.5 s",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "max-potential-fid",
+              "anzeige": "260 ms",
+              "einsparungMs": null,
+              "einsparungKB": null
+            },
+            {
+              "id": "unused-css-rules",
+              "anzeige": "Est savings of 12 KiB",
+              "einsparungMs": 0,
+              "einsparungKB": 12.4
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "vergleich": null
+}
