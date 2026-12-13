@@ -141,3 +141,74 @@ Gespeicherte Dateien im Quellordner: `robots-moenchengladbach.txt`, `robots-serv
 - Keine Personennamen übernommen. Ein Funktionspostfach der Behörde steht im Text (erlaubt).
 - Keine Abrufe von Wettbewerbern, Herstellern oder Hochschulseiten.
 - Keine PDF heruntergeladen (alle PDF-Pfade lagen unter `/fileadmin/`).
+
+## Nachtrag Runde 2 (ohne Websuche)
+
+Abruf: 13.12.2026 · Keine Websuche (Kontingent Welle 5 unverändert: 0 von 12 verbraucht) · Quelltexte: /tmp/claude-0/s/220943281273/scratchpad/quellen/moenchengladbach (Dateien mit Präfix der Abrufe dieser Runde: `vb-loeschwasserversorgung-fep`, `vb-bsw-strahlenschutz`, `gefahrenabwehr-rettungsdienst`, `verwaltungsangelegenheiten-feuerwehr`, `ortsrecht-*`, `amtsblatt`, `weg-baugenehmigung`, `fb63-hinweise`, `wohnen-kaufen-bauen`, `hs-startseite`, `wohnbau-mg-*`, `wohnbau-ueber-uns`, `service-denkmal-2`).
+
+### Lücke 1: Feuerwehr (Brandmeldeanlagen, Schlüsseldepot, Feuerwehrschließung, Freischaltelement, Zufahrten, Schranken, Poller)
+
+**Befund: weiterhin nicht auffindbar.** Zusätzlich zu den Seiten der Runde 1 wurden die bisher ungelesenen Menüpunkte des Fachbereichs Feuerwehr (37) abgerufen. Keine enthält Schlüssel-, Zufahrts- oder Schrankenangaben.
+- „VB - Stellungnahmen, Sonderobjekte, FEP, Löschwasserversorgung“ (Unterseite Vorbeugende Gefahrenabwehr): nur Sachgebietsleitung, Adresse Führungs- und Lagezentrum, Hinweis zu Notrufen. Sicherheit: belegt (gelesen), ohne Inhalt zum Thema.
+- „VB - Stellungnahmen, Sonderobjekte, Veranstaltungen“ (Strahlenschutzobjekte): ebenfalls nur Kontakt. Sicherheit: belegt (gelesen), ohne Inhalt zum Thema.
+- „37 - 1 - Gefahrenabwehr und Rettungsdienst“: Produktverantwortung, Adressen des Führungs- und Lagezentrums und der Feuer- und Rettungswachen I bis III. Keine Dokumente. Sicherheit: belegt (gelesen), ohne Inhalt zum Thema.
+- „Verwaltungsangelegenheiten der Feuerwehr“: nur Kontakt. Sicherheit: belegt (gelesen), ohne Inhalt zum Thema.
+- Die Brandmeldeanlagen-Seite (Runde 1) enthält auf der Menüleiste keinen weiteren Link zu einer TAB. Die Jahresberichte liegen unter `/fileadmin/` und sind gesperrt.
+
+Die Lücke bleibt offen. Die Feuerwehr-Dokumente liegen nur unter `/fileadmin/`. Sicherheit des Nichtfunds: nicht belegt (Menüs erschöpft, Dokumente gesperrt).
+
+### Lücke 2: Denkmalbereichssatzung Rheydt und weitere Satzungen
+
+- **Denkmalbereichssatzung Rheydt, Datum korrigiert.** Die Ortsrechtsliste „Bauverwaltung (60 ff.)“ nennt „63. 3 / Denkmalbereichssatzung Rheydt (pdf), 193 KB, vom 20. Juli 2016“. Der Suchausschnitt aus Runde 1 nannte 03.06.2015 und ist damit überholt. Sicherheit: belegt (Liste gelesen, Abruf 13.12.2026), Datum des Satzungstextes selbst nicht geprüft.
+- **Anlagen 1 bis 5** (Plan, Fotodokumentation, 15 MB) sind ebenfalls verlinkt, aber nur unter `/fileadmin/`. Gesperrt, nicht abgerufen.
+- **Paragrafen zu Türen, Fenstern, Beschlägen:** nicht belegt. Der Text der Satzung liegt unter `/fileadmin/news_import/Ortsrecht/60-ff/` und ist gesperrt.
+- **Gestaltungssatzungen (Ortsrecht, Datum aus der Liste):** 61.41 Hohenzollernstraße (05.04.1984), 61.42 Hohenzollernstraße Ost (05.04.1984), 61.43 westlich Viersener Straße (19.09.1985), 61.44 Heukenstraße u. a. (29.11.1985), 61.45 Hahner Hofstraße (29.11.1985), 61.46 Piepersweg u. a. (07.11.1996), 61.47 Grunewaldstraße (25.06.1998), 61.48 Werbeanlagen Innenstadtkern Rheydt (16.05.2018), 61.49 Werbeanlagen Innenstadt MG (18.10.2017). Alle nur als PDF verlinkt, gesperrt. Ob sie Türen, Fenster oder Beschläge regeln: nicht belegt.
+- **Erhaltungssatzungen (korrigiert):** Die Runde 1 meldete „keine Fundstelle nach § 172 BauGB“. Die Liste zeigt aber: 61.33 „Erhaltung baulicher Anlagen und der Eigenart von Gebieten gemäß § 172 Abs. 1 Nr. 1 BauGB, Campuspark-Pahlkebad“ (vom 18.06.2009, nur PDF). Zusätzlich 61.31 und 61.32 Hohenzollernstraße nach § 39h BBauG (vom 21.12.2006 und 01.12.1983). Sicherheit: belegt für Titel und Datum aus der Liste, Inhalt nicht belegt.
+- **Abteiberg:** in der Ortsrechtsliste kein Eintrag. Sicherheit: belegt für die Liste, nicht belegt für eine Satzung außerhalb der Liste.
+- **Ortsrecht-Index und Stichwortverzeichnis** gelesen (200). Keine Denkmal-Satzung außer 63.3 im Stichwort-Verzeichnis.
+
+### Lücke 3: Fristen beim Denkmalantrag und Beratung der Unteren Denkmalbehörde
+
+- **Frist für die Erlaubnis nach § 9 DSchG NRW: nicht belegt.** Gelesen wurden die Stadtseite „Der Weg zur Baugenehmigung“, die Seite „Hinweise“ des Fachbereichs 63 und der Antrag auf der Serviceseite. Keine dieser Seiten nennt eine Bearbeitungsdauer oder eine Fiktion. Die Stichwortsuche „Frist“, „Wochen“, „Monate“, „Dauer“, „gilt als“ ergab nur Treffer aus „Wochenmärkte“ und Adressangaben.
+- **Beratung:** Die Untere Denkmalbehörde ist die Stadt, Abteilung 63.40 (Stadtseite, Runde 1). Die Serviceseite zur Steuerbescheinigung (§ 36 DSchG NRW, Dienstleistung 1262748) nennt: „Maßnahmen vor Ausführungsbeginn mit der Denkmalbehörde abgestimmt“. Sie nennt keine Frist für die Beratung. Die Gebühr nach AVwGebO NRW vom 8. August 2023 beträgt 1,0 vom Hundert der bescheinigten Aufwendungen bis 250.000 € (Stand: Serviceseite, Abruf 13.12.2026). Sicherheit: belegt.
+- **Förderung 2026:** Antragsfrist 31.08.2026, abgelaufen (Runde 1, bestätigt).
+
+### Lücke 4: Bestand mit Stichtag
+
+- **Hochschule Niederrhein: belegt mit Stichtag.** Startseite (hs-niederrhein.de, Abruf 13.12.2026, Abschnitt „Zahlen und Fakten“): „Mit rund 13.363 Studierenden (Stand WiSe 25/26)“. Drei Standorte: Campus Krefeld Süd, Krefeld West und Mönchengladbach. 909 Mitarbeitende, davon 244 Professorinnen und Professoren. Sicherheit: belegt. Die Zahl aus Runde 1 (13.406) stammt aus einem Suchausschnitt und ist durch den Wortlaut der Hochschulseite überholt. Gebäudezahl und Zahl für den Standort Mönchengladbach allein: nicht belegt.
+- **Kommunale Wohnungsgesellschaft (WohnBau Mönchengladbach GmbH): Zusammenschluss belegt, Bestand nicht.** Laut wohnbau-mg.de (Startseite und Seite „Über uns“, Abruf 13.12.2026) sind die städtischen Gesellschaften Kreisbau und GWSG „seit 31.07.2026 die WohnBau Mönchengladbach GmbH“. Sitz: Königstraße 151, Rheydt. Keine Wohnungs- oder Gebäudezahl. Die Stadtseite „Wohnen, Kaufen, Bauen“ nennt die Gesellschaft als „das städtische Wohnungsbauunternehmen“, ohne Zahl. Sicherheit: Zusammenschluss belegt, Bestandszahl nicht belegt.
+- **Korrektur zur Fusion:** Der Suchausschnitt aus Runde 1 nannte „ab 2020“. Die Eigenangabe der Gesellschaft nennt 31.07.2026. Sicherheit: belegt für die Eigenangabe.
+- **www.wohnbau-moenchengladbach.de:** Der Host liefert auf der Startseite HTTP 403 („Bitte Cookies aktivieren“). Dort wurde nicht erneut abgerufen. Die Domain wohnbau-mg.de ist die tatsächliche Eigenadresse und wurde stattdessen gelesen.
+
+### Genutzte URLs (mit robots-Entscheidung)
+
+robots-Entscheidungen (Stand 13.12.2026, Regel aus Welle 5: 404 = keine Regel, 401/403/5xx/Abbruch/Sperre = gesperrt, Crawl-delay nur über 1 s):
+- **www.moenchengladbach.de:** bereits in Runde 1 gelesen (`*`: Disallow /fileadmin/). Erlaubt: alle HTML-Seiten außerhalb von `/fileadmin/`. Kein Crawl-delay.
+- **ris-moenchengladbach.itk-rheinland.de:** robots.txt HTTP 200. Gruppe `ClaudeBot`: `Disallow: /`. Gesperrt, nicht abgerufen. Das Ratsinformationssystem fällt damit aus.
+- **hs-niederrhein.de und www.hs-niederrhein.de:** robots.txt HTTP 404 (TYPO3-Fehlerseite). Keine Regel, erlaubt. Abruf der Startseite, 2 s Pause.
+- **wohnbau-mg.de:** erster Versuch in Runde 2 vor diesem Lauf lieferte eine leere Datei (Quellordner `robots-www.wohnbau-mg.de.txt`, 0 Byte, nicht lesbar, Host ausgesetzt). Zweiter Versuch in diesem Lauf: `https://wohnbau-mg.de/robots.txt` HTTP 200, `User-agent: *`, `Disallow: /wp-admin/`, keine Claude-Gruppe. Erlaubt. Abrufe: Startseite, „Über uns“.
+- **service.moenchengladbach.de:** `Disallow:` leer. Erlaubt. Abruf: Dienstleistung 1262748.
+- **Sitemap moenchengladbach.de:** HTTP 404 (bereits Runde 1).
+
+Abgerufen (alle 200, 2 s Pause, je Adresse ein Versuch):
+- Feuerwehr: `.../fachbereich-feuerwehr-37/vorbeugende-gefahrenabwehr/vb-loeschwasserversorgung-fep`, `.../vorbeugende-gefahrenabwehr/vb-versammlungswesen-bsw-strahlenschutzobjekte`, `.../fachbereich-feuerwehr-37/gefahrenabwehr-und-rettungsdienst`, `.../fachbereich-feuerwehr-37/verwaltungsangelegenheiten-der-feuerwehr`.
+- Ortsrecht: `/rathaus/veroeffentlichungen/ortsrecht`, `/ortsrecht/allgemeine-verwaltung-10-ff-1-1-6`, `/ortsrecht/bauverwaltung-60-ff`, `/ortsrecht/alphabetisches-stichwortverzeichnis`, `/rathaus/veroeffentlichungen/amtsblatt` (keine Ausgabe mit Text).
+- Denkmal: `.../fachbereich-bauordnung-und-denkmalschutz-63/der-weg-zur-baugenehmigung`, `.../fachbereich-bauordnung-und-denkmalschutz-63/hinweise`, `/wirtschaft/wohnen-kaufen-bauen`.
+- Service: `https://service.moenchengladbach.de/suche/-/egov-bis-detail/dienstleistung/1262748/show`.
+- Hochschule: `https://www.hs-niederrhein.de/` (Startseite).
+- WohnBau: `https://wohnbau-mg.de/`, `https://wohnbau-mg.de/ueber-uns/`, `https://wohnbau-mg.de/robots.txt`.
+
+Nicht abgerufen, gesperrt:
+- Alle Pfade unter `www.moenchengladbach.de/fileadmin/`: Denkmalbereichssatzung Rheydt (63.3) und Anlagen 1 bis 5, Gestaltungs- und Erhaltungssatzungen (61.x), Denkmalliste Juli 2025, Merkblätter „Denkmaleigentum“ und „Fassade und Farbe“, Jahresberichte der Feuerwehr.
+- ris-moenchengladbach.itk-rheinland.de (ClaudeBot gesperrt).
+
+Nicht abgerufen, Suchtreffer oder Sekundärquelle: Krefeld, Neuss, Nürnberg, Münster (Feuerwehr-Merkblätter, andere Städte, nicht übertragbar); Wikiwand (Sekundärquelle Hochschule 2023, nicht geprüft).
+
+### Abweichungen von den Regeln
+
+- Keine Websuche in dieser Runde. Kontingent unberührt.
+- Der zweite robots-Versuch für wohnbau-mg.de war eine zweite Anfrage an diese Adresse. Zulässig, weil die erste Datei nur leer war und die Regel „höchstens zweimal“ eingehalten wurde.
+- Die Seite www.wohnbau-moenchengladbach.de (Runde 1) wurde nicht erneut aufgerufen. Ihre Antwort (403) bleibt gültig.
+- Die Sachgebietsleitungen und Telefonnummern auf den Feuerwehr-Seiten wurden nicht übernommen (Personennamen, Durchwahlen).
+- Die Serviceseite 1262748 wurde über einen Link der Stadtseite „Denkmalschutz“ erreicht. Die Hochschulseite wurde direkt als Startseite abgerufen (Adresse aus der Hochschul-Domain, robots 404). Beides sind Behördenseiten bzw. Hochschulseiten.
+- Keine Dateien wurden außerhalb des Quellordners oder dieses Protokolls geschrieben. Kein git, keine Commits.

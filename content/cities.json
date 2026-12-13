@@ -751,5 +751,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "mannheim",
+    "slug": "mannheim",
+    "city": "Mannheim",
+    "state": "Baden-Württemberg",
+    "gemeindeschluessel": "08222000",
+    "localIntro": "Nach Mannheim liefern wir Schließanlagen, Halbzylinder und Schlüssel nach Code aus unserer Werkstatt. Die Seite ordnet die Anschlussbedingungen der Feuerwehr Mannheim für Depot, Transponder und Informationszentrale ein und erklärt, was die Stadt vor Arbeiten an Kulturdenkmalen verlangt. Vor Ort sind wir in Mannheim nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Mannheim: drei Bunde, Transponder",
+      "description": "Drei gleiche Bunde im Depot, keine Chipkarten, Transponder ohne Ablaufzeit und der Freigabeantrag vier Wochen vorher: die Mannheimer TAB von 2024 erklärt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

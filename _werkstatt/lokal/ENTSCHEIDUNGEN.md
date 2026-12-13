@@ -265,3 +265,13 @@ Zeile lautet für Städte mit Hub jetzt „Versand, keine Einsätze vor Ort“; 
 bisherigen Text. Die Änderung liegt im eigenen Bereich (`src/app/(site)/standorte/page.tsx`), die Adressen bleiben.
 Sichtbar wird sie erst, wenn ein Hub indexierbar ist: Die Übersicht zeigt nur indexierbare Orte, und die Hubs stehen
 bis zur Entscheidung des Inhabers auf `noindex` (ML-001, ML-010).
+
+## L-036 · Mönchengladbach zurückgestellt, Gelsenkirchen rückt in Welle 5
+
+Zwei Rechercheläufe fanden keine lesbare Vorgabe der Feuerwehr Mönchengladbach. Merkblätter und Anschlussbedingungen
+liegen unter `/fileadmin/` auf www.moenchengladbach.de, und die robots.txt sperrt diesen Pfad. Die Satzungstexte
+(Denkmalbereich Rheydt vom 20.07.2016, Gestaltungs- und Erhaltungssatzungen) liegen dort ebenfalls, das
+Ratsinformationssystem sperrt Claude ausdrücklich. Lesbar sind nur Landesrecht, die Zahl der Denkmäler und die
+Grundsätze der Denkmalbehörde, die fast gleich in anderen Hubs aus NRW stehen. Wie bei Bremen (L-032) hätte ein Hub
+daraus kaum eigenen Informationsgewinn (R3). Mönchengladbach bekommt vorerst weder Ortsseite noch Hub und kommt zurück,
+wenn die Quellen lesbar sind. Gelsenkirchen, die nächste Stadt nach Einwohnern, rückt in Welle 5 nach.

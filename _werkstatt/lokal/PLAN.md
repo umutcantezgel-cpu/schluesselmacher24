@@ -38,18 +38,18 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
 
-- Welle 5: Mannheim, Karlsruhe, Münster, Augsburg, Mönchengladbach (Recherche läuft)
-- Welle 6: Gelsenkirchen, Aachen, Braunschweig, Kiel, Chemnitz
-- Welle 7: Magdeburg, Freiburg im Breisgau, Krefeld, Halle (Saale), Erfurt
-- Welle 8: Lübeck, Oberhausen, Rostock, Kassel, Hagen
-- Welle 9: Potsdam, Saarbrücken, Hamm, Ludwigshafen am Rhein, Oldenburg (Oldb)
-- Welle 10: Mülheim an der Ruhr, Leverkusen, Darmstadt, Osnabrück, Solingen
-- Welle 11: Herne, Heidelberg, Paderborn, Neuss, Regensburg
-- Welle 12: Ingolstadt, Pforzheim, Würzburg, Offenbach am Main, Heilbronn
-- Welle 13: Fürth, Göttingen, Ulm, Wolfsburg, Reutlingen
-- Welle 14: Bremerhaven, Bottrop, Erlangen, Recklinghausen, Remscheid
-- Welle 15: Koblenz, Bergisch Gladbach, Jena, Trier, Salzgitter
-- Welle 16: Siegen, Moers, Kaiserslautern, dazu Bremen, sobald die Quellen lesbar sind (L-032)
+- Welle 5: Mannheim, Karlsruhe, Münster, Augsburg, Gelsenkirchen (Mönchengladbach zurückgestellt, L-036)
+- Welle 6: Aachen, Braunschweig, Kiel, Chemnitz, Magdeburg
+- Welle 7: Freiburg im Breisgau, Krefeld, Halle (Saale), Erfurt, Lübeck
+- Welle 8: Oberhausen, Rostock, Kassel, Hagen, Potsdam
+- Welle 9: Saarbrücken, Hamm, Ludwigshafen am Rhein, Oldenburg (Oldb), Mülheim an der Ruhr
+- Welle 10: Leverkusen, Darmstadt, Osnabrück, Solingen, Herne
+- Welle 11: Heidelberg, Paderborn, Neuss, Regensburg, Ingolstadt
+- Welle 12: Pforzheim, Würzburg, Offenbach am Main, Heilbronn, Fürth
+- Welle 13: Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven
+- Welle 14: Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz
+- Welle 15: Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen
+- Welle 16: Moers, Kaiserslautern, dazu Bremen und Mönchengladbach, sobald die Quellen lesbar sind (L-032, L-036)
 
 ## Nicht in diesem Auftrag
 

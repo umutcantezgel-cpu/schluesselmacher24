@@ -21,6 +21,7 @@ import { HANNOVER } from './hannover';
 import { KOELN } from './koeln';
 import { LEIPZIG } from './leipzig';
 import { MAINZ } from './mainz';
+import { MANNHEIM } from './mannheim';
 import { MUENCHEN } from './muenchen';
 import { NUERNBERG } from './nuernberg';
 import { STUTTGART } from './stuttgart';
@@ -48,6 +49,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   BOCHUM,
   WUPPERTAL,
   BIELEFELD,
+  MANNHEIM,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
