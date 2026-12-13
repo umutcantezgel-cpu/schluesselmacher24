@@ -416,3 +416,12 @@ Infoblatt zur Feuerwehrschließung „Würzburg“ von 2012 ist nur als Suchauss
 zu Haustüren oder Toren wurde nicht gelesen. Lesbar sind nur Bayerisches Landesrecht und ein Urteil des
 Verwaltungsgerichts, das Regensburg schon abdeckt. Würzburg steht in Welle 16 und wird dort mit neuem Abruf der
 robots.txt aufgenommen.
+
+## L-053 · Ulm zurückgestellt
+
+www.ulm.de antwortet auf die robots.txt mit 403, ebenso stadtarchiv.ulm.de und feuerwehr.ulm.de; alle drei gelten
+nach L-033 als gesperrt. Die Anschlussbedingungen der Feuerwehr für Brandmeldeanlagen (Stand 2019), die
+Mustervereinbarung zum Depot und die Bestellung der Feuerwehrschließung „Ulm“ sind nur als Suchausschnitte bekannt.
+Eine Satzung zu Haustüren, Toren oder Einfriedungen wurde nicht gefunden. Lesbar sind nur die Hinweise der Universität
+zur Schlüsselausgabe, die für Beschäftigte der Universität gelten und allein keinen Hub tragen. Ulm steht in Welle 16
+und wird dort mit neuem Abruf der robots.txt aufgenommen.

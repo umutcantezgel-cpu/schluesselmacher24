@@ -42,7 +42,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 10 (Leverkusen, Osnabrück): beide geschrieben, Gegenprüfung mit Oldenburg eingearbeitet. Herne (L-046), Solingen (L-047) und Darmstadt (L-048) zurückgestellt.
 - Welle 11 (Regensburg, Paderborn, Heidelberg, Neuss): alle vier geschrieben, Gegenprüfung für Regensburg, Paderborn und Heidelberg eingearbeitet, Neuss in der Gegenprüfung mit Welle 12. Ingolstadt zurückgestellt (L-049).
 - Welle 12 (Pforzheim, Heilbronn): beide geschrieben, in Gegenprüfung. Fürth (L-050), Offenbach am Main (L-051) und Würzburg (L-052) zurückgestellt.
-- Welle 13 (Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven): in Recherche.
+- Welle 13 (Göttingen, Wolfsburg, Reutlingen, Bremerhaven): in Recherche. Ulm zurückgestellt (L-053).
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
@@ -58,7 +58,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 13: Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven
 - Welle 14: Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz
 - Welle 15: Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen
-- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen, Darmstadt, Ingolstadt, Fürth, Offenbach am Main und Würzburg, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042, L-045 bis L-052)
+- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen, Darmstadt, Ingolstadt, Fürth, Offenbach am Main, Würzburg und Ulm, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042, L-045 bis L-053)
 
 ## Nicht in diesem Auftrag
 
