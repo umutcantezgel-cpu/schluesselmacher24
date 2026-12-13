@@ -17,9 +17,9 @@ export const ROSTOCK: StadtHub = {
   slug: 'rostock',
   gemeindeschluessel: '13003000',
   stand: '2026-12-13',
-  titel: 'Schließanlagen für Rostock: zwei Generalschlüssel, Typ A und B, Verschluss nach dem Alarm',
+  titel: 'Schließanlagen für Rostock: mindestens zwei Generalschlüssel, Typ A und B, Verschluss nach dem Alarm',
   kurzantwort:
-    'In Rostock gehören mindestens zwei Generalschlüssel Ihrer Objektschließanlage ins Feuerwehrdepot, die Feuerwehrschließung Typ A und B gibt es nur über eine Bedarfsbestätigung der Feuerwehr. Aus {werkstatt} bekommen Sie Generalschlüsselsätze und Depotzylinder per Paket, Nachschlüssel einer vorhandenen Anlage gegen Vorlage der Sicherungskarte.',
+    'Ist Ihre Brandmeldeanlage in Rostock an die Feuerwehr angeschlossen, gehören in der Regel mindestens zwei Generalschlüssel ins Feuerwehrdepot, also Schlüssel, die alle Türen Ihrer Anlage öffnen. Aus {werkstatt} bekommen Sie Generalschlüsselsätze und Halbzylinder Ihrer Schließanlage für das Depot per Paket, weitere Schlüssel einer vorhandenen Anlage gegen Vorlage der Sicherungskarte.',
   informationsgewinn: [
     'Dass Rostock zwei eigene Feuerwehrschließungen hat, Typ A für Depot und Freischaltelement und Typ B für das Informations- und Bediensystem, und wie man sie über Antrag und Bedarfsbestätigung bekommt.',
     'Was ins Rostocker FSD 3 gehört: mindestens zwei überwachte Generalschlüssel, höchstens drei Schlüssel daran, Chipkarten nur mit Kartenüberwachung und zwei Schlüsselsätze zur Aufschaltung.',
@@ -38,13 +38,13 @@ export const ROSTOCK: StadtHub = {
     {
       id: 'schliessung-rostock',
       titel: 'Rostocker Feuerwehrschließung Typ A und Typ B: vom Antrag bis zum Einbau',
-      lead: 'Die Hanse- und Universitätsstadt Rostock hat ihre Anschlussbedingungen für Brandmeldeanlagen im Juli 2026 neu gefasst. Sie unterscheiden zwei Feuerwehrschließungen.',
+      lead: 'Die Hanse- und Universitätsstadt Rostock hat Anschlussbedingungen für Brandmeldeanlagen mit Stand Juli 2026 herausgegeben. Sie unterscheiden zwei Feuerwehrschließungen.',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Typ A ist ein Profilhalbzylinder für das Feuerwehrschlüsseldepot und das Freischaltelement daneben. Mit Typ B wird das Feuerwehr-Informations- und Bediensystem gesichert, kurz FIBS, und zwar auch jeder einzelne Gehäusekasten wie Bedienfeld, Anzeigetableau oder Einsprechstelle.',
+              text: 'Typ A ist ein Profilhalbzylinder für das Feuerwehrschlüsseldepot, einen Schlüsseltresor außen am Gebäude, den nur die Feuerwehr öffnet. Typ A sitzt auch im Freischaltelement direkt daneben, über das die Feuerwehr das Depot ohne Feueralarm öffnen kann. Mit Typ B wird das Feuerwehr-Informations- und Bediensystem gesichert, kurz FIBS, und zwar auch jeder einzelne Gehäusekasten wie Bedienfeld, Anzeigetableau oder Einsprechstelle.',
               belege: ['ro-tab'],
             },
           ],
@@ -65,7 +65,7 @@ export const ROSTOCK: StadtHub = {
             },
             {
               titel: 'Bestellung vor dem Termin',
-              text: 'Die Bestellung muss erfolgt sein, bevor Sie den Termin zur Aufschaltung vereinbaren. Die Anfrage dafür stellen Sie mindestens 14 Tage vorher.',
+              text: 'Die Bestellung muss erfolgt sein, bevor Sie den Termin zur Aufschaltung vereinbaren. Den Termin fragen Sie mindestens 14 Tage vorher an.',
               belege: ['ro-tab'],
             },
             {
@@ -84,7 +84,7 @@ export const ROSTOCK: StadtHub = {
     },
     {
       id: 'depot-rostock',
-      titel: 'Zwei Generalschlüssel, drei Anhänger, Chipkarte nur überwacht: das Rostocker FSD 3',
+      titel: 'Zwei Generalschlüssel, höchstens drei Zusatzschlüssel, Chipkarte nur überwacht: das Rostocker FSD 3',
       lead: 'Was die Anschlussbedingungen über das Depot und die Schlüssel Ihrer eigenen Anlage darin sagen.',
       teile: [
         {
@@ -148,7 +148,7 @@ export const ROSTOCK: StadtHub = {
               belege: ['ro-tab'],
             },
             {
-              text: 'Fenster, Türen, Tore, Schranken und ähnliche Einrichtungen, die im Brandfall automatisch öffnen, müssen nach dem Rückstellen der Brandmelderzentrale von selbst wieder schließen. So kann die Feuerwehr das Gebäude wieder vollständig verschließen.',
+              text: 'Fenster, Türen, Tore, Schranken und ähnliche Einrichtungen, die im Brandfall automatisch öffnen, müssen nach dem Rückstellen der Brandmelderzentrale grundsätzlich von selbst wieder schließen. So kann die Feuerwehr das Gebäude wieder vollständig verschließen.',
               belege: ['ro-tab'],
             },
             {
@@ -156,7 +156,7 @@ export const ROSTOCK: StadtHub = {
               belege: ['ro-tab'],
             },
             {
-              text: 'Das Öffnen des Depots zählt nicht als Brandfallsteuerung. Es muss auch dann funktionieren, wenn am Bedienfeld die Brandfallsteuerungen abgeschaltet sind.',
+              text: 'Brandfallsteuerungen sind Schaltungen, die im Brandfall etwa Türen, Tore oder Schranken automatisch öffnen. Das Öffnen des Depots zählt nicht dazu. Es muss auch dann funktionieren, wenn am Bedienfeld die Brandfallsteuerungen abgeschaltet sind.',
               belege: ['ro-tab'],
             },
           ],
@@ -164,13 +164,13 @@ export const ROSTOCK: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Prüfen Sie bei Türantrieben und elektronischen Zutrittssystemen in Rostock, ob sie nach der Rückstellung von selbst wieder verriegeln. Sonst bleibt nach einem Einsatz eine Tür offen, die niemand zurücksetzt.',
+          text: 'Unser Rat: Prüfen Sie bei Türantrieben und elektronischen Zutrittssystemen in Rostock, ob sie nach der Rückstellung von selbst wieder schließen. Sonst bleibt nach einem Einsatz eine Tür offen, denn die Feuerwehr setzt solche Anlagen nicht zurück.',
         },
         {
           art: 'verweis',
           href: '/elektronische-zutrittsloesungen',
           text: 'Elektronische Zutrittslösungen',
-          erklaerung: 'Elektronische Schließsysteme aus unserem Sortiment. Anschluss an Türantrieb oder Brandmeldeanlage vor Ort in Rostock leisten wir nicht, das übernimmt Ihr Errichter.',
+          erklaerung: 'Elektronische Schließsysteme aus unserem Sortiment. Die Seite beschreibt auch Einrichtung und Montage vor Ort, das leisten wir in Rostock nicht. Den Anschluss an Türantrieb oder Brandmeldeanlage übernimmt Ihr Errichter.',
         },
       ],
     },
@@ -182,7 +182,7 @@ export const ROSTOCK: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die ganze Erstinformationsstelle darf in einer Säule sitzen. Dann ist eine Doppelschließung Pflicht, damit der Betreiber jederzeit selbst an die Feuerwehr-Laufkarten kommt, also an die Karten, die den Laufweg zum Melder zeigen.',
+              text: 'An der Erstinformationsstelle findet die Feuerwehr Anzeige, Bedienfeld, Pläne und Laufkarten gebündelt vor. Diese Stelle darf ganz in einer Säule sitzen. Dann ist eine Doppelschließung Pflicht, also ein zweites Schloss neben dem der Feuerwehr, damit der Betreiber jederzeit selbst an die Feuerwehrlaufkarten kommt, die den Laufweg zum Melder zeigen.',
               belege: ['ro-tab'],
             },
             {
@@ -218,7 +218,7 @@ export const ROSTOCK: StadtHub = {
               belege: ['ro-tab'],
             },
             {
-              text: 'Werden bei der Abnahme Mängel festgehalten, sind sie binnen zwei Wochen zu beseitigen und schriftlich nachzuweisen.',
+              text: 'Hält die Feuerwehr bei der Aufschaltung Mängel fest, sind sie binnen zwei Wochen zu beseitigen und schriftlich nachzuweisen.',
               belege: ['ro-tab'],
             },
           ],
@@ -273,7 +273,7 @@ export const ROSTOCK: StadtHub = {
     },
     {
       id: 'bestand-rostock',
-      titel: 'WIRO-Wohnungen und Studierende in Rostock',
+      titel: 'Wohnungsbestand der WIRO, Einschreibungen an der Universität Rostock',
       teile: [
         {
           art: 'zahlen',
@@ -283,17 +283,15 @@ export const ROSTOCK: StadtHub = {
               art: 'wohnungen',
               zahl: '35.179',
               einheit: 'WIRO-Wohnungen zur Miete zum Jahresende 2024',
-              text: 'Ende 2023 zählte die WIRO 34.819. Leer standen zum Stichtag 0,85 % der vermietbaren Wohnungen, die Fluktuation lag 2024 bei 8,52 %, nach 8,87 % im Vorjahr.',
+              text: 'Ende 2023 zählte die WIRO 34.819. Leer standen zum Stichtag 0,85 % der vermietbaren Wohnungen, die Fluktuation lag 2024 bei 8,52 %, nach 8,87 % im Vorjahr. Nach unserer Rechnung sind das rund 3.000 Mieterwechsel in einem Jahr.',
               belege: ['ro-wiro'],
-              folge: 'Wo jedes Jahr ein Teil der Mieter wechselt, gehört die Frage nach Zylinder oder Nachschlüssel zu jeder Wohnungsübergabe.',
-            },
+                          },
             {
               art: 'studierende',
               zahl: '12.460',
               einheit: 'an der Universität Rostock eingeschrieben, Stand 10.10.2025',
               text: 'Darunter waren 1.301 internationale Studierende. Zum Wintersemester 2025/2026 kamen 2.822 Neuimmatrikulierte hinzu, 43 mehr als im Vorjahr.',
               belege: ['ro-uni'],
-              folge: 'Der Semesterbeginn im Herbst ist für Vermieter von Zimmern und kleinen Wohnungen der Zeitpunkt, Ersatzschlüssel bereitzuhalten.',
             },
           ],
         },
@@ -302,7 +300,7 @@ export const ROSTOCK: StadtHub = {
     {
       id: 'auftrag-rostock',
       titel: 'Generalschlüsselsätze und Depotzylinder für Rostock anfragen',
-      lead: 'Für das Depot stellen wir Halbzylinder aus Ihrer Objektschließanlage samt Generalschlüsselsätzen nach Ihrem Schließplan zusammen. Nachschlüssel und Ersatzzylinder einer vorhandenen Anlage fertigen wir nur, wenn Sie die Sicherungskarte vorlegen. Die Rostocker Feuerwehrschließung, Typ A wie Typ B, ist nicht Teil unseres Angebots.',
+      lead: 'Für das Depot stellen wir Halbzylinder aus Ihrer Objektschließanlage samt Generalschlüsselsätzen nach Ihrem Schließplan zusammen. Nachschlüssel und weitere Zylinder einer vorhandenen Anlage fertigen wir nur, wenn Sie die Sicherungskarte vorlegen. Die Rostocker Feuerwehrschließung, Typ A wie Typ B, ist nicht Teil unseres Angebots.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

@@ -19,10 +19,10 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schließanlagen für Oberhausen: zwei Objektschlüssel, Feuerwehrzylinder und die Siedlung Dunkelschlag',
   kurzantwort:
-    'In Oberhausen liegen grundsätzlich zwei Objektschlüssel Ihrer Anlage im Feuerwehrschlüsseldepot, die Halbzylinder der Feuerwehrschließung stellt die Feuerwehr selbst und kostenfrei. Objektschlüssel und Zylinder für Ihre Anlage schicken wir aus {werkstatt} nach Oberhausen, einen Nachschlüssel für eine schon bestehende Anlage nur, wenn Sie die Sicherungskarte vorlegen.',
+    'Verlangt die Feuerwehr in Oberhausen ein Feuerwehrschlüsseldepot, also einen Schlüsseltresor außen am Gebäude, liegen darin grundsätzlich zwei Objektschlüssel, die alle Türen Ihrer Anlage öffnen. Diese beiden Schlüssel bauen wir mit Ihrer Anlage in {werkstatt}, einen weiteren Schlüssel zu einer schon bestehenden Anlage nur, wenn Sie die Sicherungskarte vorlegen.',
   informationsgewinn: [
     'Dass die Feuerwehr Oberhausen Generalhauptschlüssel nicht annimmt und grundsätzlich zwei Objektschlüssel im Depot verlangt, mit Abweichung nach Größe des Bauvorhabens.',
-    'An welchen Stellen die Feuerwehr ihren eigenen Halbzylinder kostenfrei stellt und behält, vom Bedienfeld bis zum Hebewerkzeug, und wo eine Generalunterschließung möglich ist.',
+    'An welchen Stellen die Feuerwehr ihren eigenen Halbzylinder stellt und behält, vom Bedienfeld bis zum Hebewerkzeug, und wo eine Generalunterschließung möglich ist.',
     'Was vor der Anschaltung vorliegen muss, von der gestempelten Vereinbarung über das Depot bis zur Meldung des Termins 14 Tage vorher.',
     'Dass die Wirk-Prinzip-Prüfung auch Depot und Tür- und Torsteuerungen umfassen kann und der Feuerwehrplan die Depotart zeigt.',
     'Wie Sabotagemeldung, Ausfall und Kosten des Depots in Oberhausen geregelt sind.',
@@ -52,7 +52,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
             {
               fundstelle: 'Anschlussbedingungen Ziffer 2 Abs. 1',
               geltung: 'Generalhauptschlüssel',
-              text: 'Objektschlüssel, also Generalhauptschlüssel des Gebäudes, nimmt die Feuerwehr als Konzessionsgeber nicht an.',
+              text: 'Objektschlüssel, also Generalhauptschlüssel, die in einer großen Anlage alle Türen öffnen, nimmt die Feuerwehr nicht in eigene Verwahrung. Sie gehören ins Depot am Gebäude.',
               belege: ['ob-tab'],
             },
             {
@@ -76,7 +76,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
             {
               fundstelle: 'Anschlussbedingungen Ziffer 3 Abs. 1 und 3',
               geltung: 'Feuerwehrraum',
-              text: 'Bei einer neuen Brandmeldeanlage oder einer wesentlichen baulichen Änderung gehören Bedienfeld, Anzeigetableau und Laufkarten in einen eigenen Feuerwehrraum mit direktem Zugang von außen. Diesen Zugang kennzeichnen eine rote Blitzleuchte und ein Hinweisschild.',
+              text: 'Bei einer neuen Brandmeldeanlage oder einer wesentlichen baulichen Änderung gehören Bedienfeld, Anzeigetableau und Laufkarten in einen eigenen Feuerwehrraum mit direktem Zugang von außen. Die Laufkarten zeigen den Weg zum ausgelösten Melder. Diesen Zugang kennzeichnen eine rote Blitzleuchte und ein Hinweisschild. Steht dem etwas entgegen, sprechen Sie rechtzeitig mit dem Vorbeugenden Brandschutz.',
               belege: ['ob-tab'],
             },
           ],
@@ -92,7 +92,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
     {
       id: 'feuerwehrzylinder-oberhausen',
       titel: 'Wo die Feuerwehr Oberhausen ihren eigenen Halbzylinder setzt',
-      lead: 'Einige Schlösser rund um die Brandmeldeanlage bekommen keinen Zylinder aus Ihrer Anlage. Die Feuerwehr stellt dafür eigene Halbzylinder kostenfrei, sie bleiben ihr Eigentum.',
+      lead: 'Einige Schlösser rund um die Brandmeldeanlage bekommen keinen Zylinder aus Ihrer Anlage. Die Feuerwehr stellt dafür eigene Halbzylinder, sie bleiben ihr Eigentum. Für Bedienfeld und Anzeigetableau nennt sie das ausdrücklich kostenfrei.',
       teile: [
         {
           art: 'tabelle',
@@ -110,7 +110,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
             {
               zellen: [
                 'Halterung der Leiter für Melder in Zwischendecken',
-                'Feuerwehrschließung mit Halbzylinder der Feuerwehr oder, abgestimmt mit der Brandschutzdienststelle, eine Generalunterschließung',
+                'Feuerwehrschließung mit Halbzylinder der Feuerwehr oder, abgestimmt mit der Brandschutzdienststelle, eine Generalunterschließung, also ein Zylinder, den auch der Objektschlüssel öffnet',
                 'Ziffer 7.2.1 Abs. 2',
               ],
               belege: ['ob-tab'],
@@ -145,7 +145,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Im Schließplan lassen Sie deshalb die Stellen frei, an denen der Zylinder der Feuerwehr sitzt. Stimmen Sie an der Leiterhalterung eine Generalunterschließung ab, wird dieser Zylinder Teil Ihrer Anlage. Dann öffnet ihn der Generalschlüssel aus dem Depot.',
+          text: 'Im Schließplan lassen Sie deshalb die Stellen frei, an denen der Zylinder der Feuerwehr sitzt. Stimmen Sie an der Leiterhalterung eine Generalunterschließung ab, wird dieser Zylinder Teil Ihrer Anlage. Dann öffnet ihn der Objektschlüssel aus dem Depot.',
         },
         {
           art: 'verweis',
@@ -189,11 +189,11 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die Wirk-Prinzip-Prüfung durch einen staatlich anerkannten Prüfsachverständigen kann je nach Bau auch das Depot mit seinen Anlagenteilen und die Tür- und Torsteuerungen umfassen. Sie ist vor der Inbetriebnahme und nach wesentlichen Änderungen an der Brandmeldeanlage fällig.',
+              text: 'Die Wirk-Prinzip-Prüfung klärt, ob alle mit der Brandmeldeanlage verbundenen Einrichtungen richtig zusammenwirken. Ein staatlich anerkannter Prüfsachverständiger nimmt sie ab, je nach Bau auch für das Depot mit seinen Anlagenteilen und die Tür- und Torsteuerungen. Fällig ist sie vor der Inbetriebnahme des Gebäudes und nach wesentlichen Änderungen an der Brandmeldeanlage.',
               belege: ['ob-tab'],
             },
             {
-              text: 'Im Feuerwehrplan steht die Lage des Depots mit seiner Art, etwa FSD-1 oder FSD-3, dazu Blitzleuchte und Freischaltelement. Das gilt im Objektplan wie in den Geschossplänen.',
+              text: 'Im Objektplan des Feuerwehrplans stehen Lage und Art des Depots, etwa FSD-1 oder FSD-3 nach der Klasse des Depots, dazu Blitzleuchte und Freischaltelement. In den Geschossplänen steht das Depot mit seiner Art.',
               belege: ['ob-plaene'],
             },
           ],
@@ -225,7 +225,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
               belege: ['ob-tab'],
             },
             {
-              text: 'Einrichtung und Instandhaltung von Depot und Freischaltelement sind nach der Feuerwehrsatzung vom 20.12.2016 und ihrem Kostentarif kostenpflichtig. In begründeten Ausnahmefällen kann auf Antrag auf den Kostenersatz verzichtet werden.',
+              text: 'Einrichtung und Instandhaltung von Depot, Freischaltelement und anderen feuerwehrtechnischen Einrichtungen der Brandmeldeanlage sind nach der Feuerwehrsatzung vom 20.12.2016 und ihrem Kostentarif kostenpflichtig. In begründeten Ausnahmefällen kann auf Antrag auf den Kostenersatz verzichtet werden.',
               belege: ['ob-tab'],
             },
             {
@@ -243,8 +243,8 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
     },
     {
       id: 'dunkelschlag-oberhausen',
-      titel: 'Siedlung Dunkelschlag in Sterkrade: Genehmigung auch ohne Bauantrag',
-      lead: 'Für die ehemalige Arbeitersiedlung Dunkelschlag hat der Rat am 15.12.2025 eine Erhaltungssatzung nach § 172 BauGB beschlossen. Bekannt gemacht wurde sie im Amtsblatt vom 02.03.2026, sie gilt seit dem Tag danach.',
+      titel: 'Siedlung Dunkelschlag bei Sterkrade: Genehmigung auch ohne Bauantrag',
+      lead: 'Für die ehemalige Arbeitersiedlung Dunkelschlag hat der Rat am 15.12.2025 eine Erhaltungssatzung nach § 172 BauGB beschlossen, mit der die Stadt das Bild des Gebiets bewahren will. Bekannt gemacht wurde sie im Amtsblatt vom 02.03.2026, sie gilt seit dem Tag danach.',
       teile: [
         {
           art: 'regeln',
@@ -270,7 +270,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
             {
               fundstelle: '§ 3 Abs. 3',
               geltung: 'Versagung',
-              text: 'Versagt werden darf die Genehmigung für eine Änderung nur, wenn die Anlage das Ortsbild oder die Stadtgestalt prägt oder sonst von städtebaulicher Bedeutung ist.',
+              text: 'Versagt werden darf die Genehmigung für eine Änderung nur aus einem Grund. Die Anlage prägt allein oder zusammen mit anderen das Ortsbild oder die Stadtgestalt oder hat sonst städtebauliche, vor allem geschichtliche oder künstlerische Bedeutung.',
               belege: ['ob-amtsblatt'],
             },
             {
@@ -293,12 +293,20 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
               text: 'Seit 1986 steht die ganze Siedlung unter Denkmalschutz, eine Bürgerinitiative hatte sich dafür eingesetzt. Am selben Tag wie die Erhaltungssatzung hat der Rat beschlossen, für Dunkelschlag eine Denkmalbereichssatzung aufzustellen.',
               belege: ['ob-amtsblatt'],
             },
+            {
+              text: 'Seit der Bekanntmachung dieses Beschlusses gilt in Dunkelschlag vorläufiger Denkmalschutz. Jede Veränderung an einem Gebäude oder an Teilen davon braucht dann die Erlaubnis der Unteren Denkmalbehörde, ob das Haus selbst Denkmal ist oder nicht.',
+              belege: ['ob-amtsblatt'],
+            },
+            {
+              text: 'Auf eine Baugenehmigung kommt es dabei nicht an. Tritt die Denkmalbereichssatzung nicht binnen zwei Jahren in Kraft, entfällt der vorläufige Schutz. Eigene Regeln für Haustür oder Schloss enthält die Erhaltungssatzung für Dunkelschlag nicht.',
+              belege: ['ob-amtsblatt'],
+            },
           ],
         },
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Zu Haustüren und Schlössern sagt die Erhaltungssatzung nichts Besonderes. Bevor Sie in Dunkelschlag eine Haustür oder einen sichtbaren Beschlag erneuern, fragen Sie deshalb bei der Stadt nach, welche Genehmigung Sie brauchen.',
+          text: 'Bevor Sie in Dunkelschlag eine Haustür, ein Schloss oder einen Beschlag erneuern, fragen Sie bei der Unteren Denkmalbehörde der Stadt nach, welche Erlaubnis Sie brauchen.',
         },
       ],
     },
@@ -314,7 +322,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
               art: 'wohnungen',
               zahl: '111.958',
               einheit: 'Wohnungen in Oberhausen im Jahr 2024',
-              text: 'In drei Jahren wuchs der Bestand um 0,5 Prozent, in zehn Jahren um 2,4 Prozent. Fertig wurden im Jahr 2024 genau 200 neue Wohnungen.',
+              text: 'In drei Jahren wuchs der Bestand um 0,5 Prozent, in zehn Jahren um 2,4 Prozent. Fertiggestellt wurden 2024 genau 200 Wohnungen, Umbauten im Bestand eingerechnet.',
               belege: ['ob-nrwbank'],
               folge: 'Neubau ist in Oberhausen selten, die meisten Türen gehören zu vorhandenen Häusern. Eine ältere Schließanlage erweitern wir nur gegen Sicherungskarte und klären vorher, ob ihr System noch lieferbar ist.',
             },
@@ -324,7 +332,6 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
               einheit: 'Anteil der Wohnungen in Mehrfamilienhäusern 2024',
               text: 'Im Land Nordrhein-Westfalen sind es 57,6 Prozent. In Ein- und Zweifamilienhäusern liegen in Oberhausen 26,8 Prozent der Wohnungen, den Rest bilden Wohnheimplätze und Wohnungen in Nichtwohngebäuden.',
               belege: ['ob-nrwbank'],
-              folge: 'Wo sich viele Parteien Haustür, Keller und Briefkästen teilen, passt eine Zentralschlossanlage. Jeder Wohnungsschlüssel öffnet dann auch die gemeinsamen Türen, aber keine fremde Wohnung.',
             },
           ],
         },
@@ -338,7 +345,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
     },
     {
       id: 'versand-oberhausen',
-      titel: 'Versand nach Oberhausen',
+      titel: 'Ihre Sendung nach Oberhausen',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],
