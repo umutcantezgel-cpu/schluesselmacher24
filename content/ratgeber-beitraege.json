@@ -961,6 +961,490 @@
         ]
       },
       "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "wohnungstuer-nachruesten",
+      "slug": "wohnungstuer-nachruesten",
+      "title": "Wohnungstür nachrüsten: Maßnahmen in der richtigen Reihenfolge",
+      "excerpt": "Eine Wohnungstür lässt sich nachrüsten, ohne sie zu tauschen. Der Weg beginnt mit den Schwachstellen an der Tür, dann folgen Zylinder, Beschlag und Zusatzschlösser. Erst danach zählt, welche RC-Klasse die ganze Tür erreicht.",
+      "topic": "sicherheitstechnik",
+      "body": [
+        {
+          "heading": "Zuerst die Schwachstellen an der Tür prüfen",
+          "text": "Bevor Sie Teile bestellen, sehen Sie sich die Tür genau an. An einer Tür lohnt der Blick auf vier Stellen. Der Zylinder steht außen zu weit über und lässt sich greifen. Der Beschlag lässt sich von außen abschrauben. Das Schließblech im Rahmen ist schwach befestigt. Und die Tür ist nur an einem Punkt verriegelt. Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt oder sich der Beschlag abschrauben lässt. Ziehschutz erschwert es, den Zylinder mit Gewalt aus der Tür zu ziehen. Bohrschutz erschwert das Aufbohren. Prüfen Sie diese Stellen zuerst, bevor Sie die Maßnahmen festlegen.",
+          "quelle": [
+            "content/ratgeber-vertiefung.json#einbruchschutz-wo-anfangen",
+            "content/lexikon.json#ziehschutz",
+            "content/lexikon.json#bohrschutz",
+            "content/lexikon.json#schliessblech",
+            "content/lexikon.json#mehrfachverriegelung"
+          ]
+        },
+        {
+          "heading": "Zylinder und Schutzbeschlag zuerst wählen",
+          "text": "Ein Bohrschutz sitzt als gehärtete Stifte oder Einlagen im Zylinder, an denen ein Bohrer stumpf wird oder abgleitet. DIN EN 1303 bewertet den Widerstand gegen Aufbohren, Ziehen und andere Gewalt. Welche Klasse ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen, denn ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche. Ein Schutzbeschlag umgibt den Zylinder außen und schützt Zylinder und Schloss vor Ziehen und Abbrechen. Er wird von innen durch die Tür verschraubt, damit sich das Außenschild nicht abschrauben lässt. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag.",
+          "quelle": [
+            "content/lexikon.json#bohrschutz",
+            "content/lexikon.json#ziehschutz",
+            "content/normen.json#din-en-1303",
+            "content/lexikon.json#zylinderueberstand",
+            "content/lexikon.json#schutzbeschlag"
+          ]
+        },
+        {
+          "heading": "Zusatzschloss als zweite Verriegelung",
+          "text": "Ein Zusatzschloss verriegelt die Tür ein zweites Mal, ohne dass die Tür getauscht werden muss. Ein Kastenzusatzschloss ist ein Zusatzschloss in Kastenbauweise. Es wird innen auf die Tür gesetzt und ist für Wohnungstüren und Nebentüren vorgesehen. Ob Ihre Tür dafür geeignet ist, klären wir vor der Montage. Als Norm ist DIN EN 12209 für mechanische Schlösser angegeben. Ein Querriegelschloss ist ebenfalls ein Zusatzschloss. Beim Querriegelschloss läuft der Riegel quer über das Türblatt und reicht über die ganze Türbreite. Ob ein Querriegelschloss passt, prüfen wir vor Ort.",
+          "quelle": [
+            "content/lexikon.json#zusatzschloss",
+            "content/lexikon.json#kastenzusatzschloss",
+            "content/lexikon.json#querriegelschloss",
+            "content/service-pages.json#mechanischer-schutz",
+            "content/normen.json#din-en-12209"
+          ]
+        },
+        {
+          "heading": "Bandseite nicht vergessen",
+          "text": "Die Bandseite ist die Seite mit den Türbändern. Eine Bandseitensicherung sichert genau diese Seite zusätzlich. Sie zählt zu den Zusatzsicherungen an der Tür und ergänzt Schloss und Zusatzschloss auf der anderen Seite, also der Seite ohne Türbänder. Sie ist für Wohnungstüren und Nebentüren vorgesehen. Welche Ausführung passt, klären wir an Ihrer Tür. Preis und Lieferzeit nennen wir Ihnen auf Anfrage. Neben Zusatzschlössern gehört die Sicherung der Bandseite zu unseren Leistungen im mechanischen Schutz.",
+          "quelle": [
+            "content/lexikon.json#bandseitensicherung",
+            "content/festartikel.json#bandseitensicherung",
+            "content/service-pages.json#mechanischer-schutz",
+            "content/lexikon.json#zusatzschloss"
+          ]
+        },
+        {
+          "heading": "Schließblech und Verriegelung prüfen",
+          "text": "In das Schließblech im Türrahmen greifen Falle und Riegel. Es nimmt die Kraft des Riegels auf und leitet sie in Rahmen und Wand. Ein stabiles, gut befestigtes Schließblech ist deshalb wichtig für den Einbruchschutz. Sitzt es falsch, klemmt die Tür oder fällt nicht sauber ins Schloss. Dann wird das Schließblech eingestellt oder nachgearbeitet. Die Falle rastet beim Zuziehen von selbst ein. Der Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen. Eine Mehrfachverriegelung schließt die Tür zusätzlich an mehreren Punkten entlang der Türkante. Bewegt wird sie über eine Stange in der Türkante. So verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer.",
+          "quelle": [
+            "content/lexikon.json#schliessblech",
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/lexikon.json#falle-und-riegel"
+          ]
+        },
+        {
+          "heading": "Brandschutztüren und Fluchttüren gesondert betrachten",
+          "text": "Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. An Brandschutztüren, Rauchschutztüren und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten. Eine Feststellanlage hält eine Brandschutztür oder Rauchschutztür offen. Erkennt ein Rauchmelder Rauch, gibt sie die Tür frei, und der Türschließer schließt sie. Prüfen Sie solche Türen deshalb zuerst auf ihre Zulassung, bevor Sie Zusatzschlösser oder Beschläge anbringen. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Für Fluchttüren und Rauchschutztüren gibt es eigene Schließer.",
+          "quelle": [
+            "content/ratgeber-vertiefung.json#einbruchschutz-wo-anfangen",
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/lexikon.json#feststellanlage",
+            "content/lexikon.json#tuerschliesser"
+          ]
+        },
+        {
+          "heading": "RC-Klassen gelten nur für die ganze Tür",
+          "text": "DIN EN 1627 klassifiziert die Einbruchhemmung von Türen, Fenstern und Abschlüssen in die Widerstandsklassen RC 1 N, RC 2 N und RC 2 bis RC 6. Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also für die Tür mit Rahmen und Beschlägen. Einzelne Beschläge werden nicht nach dieser Norm klassifiziert. Ein Schutzbeschlag allein ergibt keine RC-Klasse. Je nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+          "quelle": [
+            "content/normen.json#din-en-1627",
+            "content/lexikon.json#widerstandsklasse",
+            "content/lexikon.json#einbruchhemmende-tuer",
+            "content/normen.json#din-18257"
+          ]
+        },
+        {
+          "heading": "Sicherheitscheck vor Ort vor der Bestellung",
+          "text": "Schauen Sie zuerst von außen auf Ihr Gebäude. Prüfen Sie, welche Türen und Fenster man ohne Hilfsmittel erreicht. Genau dort beginnt sinnvoller Schutz. Den Anfang macht der Sicherheitscheck. Die Seite führt in zehn Schritten durch Ihr Objekt. Erfasst wird, was vorhanden ist und worauf es Ihnen ankommt. Dazu gehören Zugänge, erreichbare Fenster, Nebengebäude und vorhandene Technik. Am Ende steht eine Zusammenfassung, aus der wir eine Einschätzung machen. Ihr Zwischenstand wird im Browser gespeichert, damit Sie den Check unterbrechen und später fortsetzen können.",
+          "quelle": [
+            "content/guides.json#einbruchschutz-wo-anfangen",
+            "src/app/(site)/sicherheitstechnik/sicherheitscheck/page.tsx",
+            "src/app/(site)/service-und-termin/vor-ort/page.tsx",
+            "content/berater/themen/sicherheitscheck.md"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Wohnungstür nachrüsten: Maßnahmen in der richtigen Reihenfolge",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/sicherheitstechnik/sicherheitscheck",
+        "label": "Sicherheitscheck starten"
+      },
+      "seo": {
+        "title": "Wohnungstür nachrüsten ohne Türtausch",
+        "description": "Wohnungstür nachrüsten in der richtigen Reihenfolge: Zylinder, Schutzbeschlag, Zusatzschloss, Bandseite, Schließblech und die RC-Klasse der ganzen Tür.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber/einbruchschutz-wo-anfangen",
+            "label": "Ratgeber Einbruchschutz"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/tuerzusatzschloesser",
+            "label": "Türzusatzschlösser"
+          },
+          {
+            "href": "/sicherheitstechnik/sicherheitscheck",
+            "label": "Sicherheitscheck"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "schutzbeschlag-auswaehlen",
+      "slug": "schutzbeschlag-auswaehlen",
+      "title": "Schutzbeschlag auswählen: Was er schützt und worauf es ankommt",
+      "excerpt": "Ein Schutzbeschlag umgibt den Zylinder außen und schützt Zylinder und Schloss vor Angriffen von außen. Die Auswahl hängt von Türblatt, Schlossmaßen und Zylinderüberstand ab. Wir zeigen, was Sie dafür messen und vorbereiten.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Was ein Schutzbeschlag schützt",
+          "text": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen. Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt. Die Montage und Anpassung vor Ort gehört bei uns dazu. Wir wählen den passenden Beschlag aus und montieren ihn bei Ihnen. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag. Die Norm DIN 18257 trägt den Titel Baubeschläge, Schutzbeschläge.",
+          "quelle": [
+            "content/lexikon.json#schutzbeschlag",
+            "content/service-pages.json#schutzbeschlaege",
+            "content/lexikon.json#bohrschutz",
+            "content/ratgeber-vertiefung.json#einbruchschutz-wo-anfangen",
+            "content/normen.json#din-18257"
+          ]
+        },
+        {
+          "heading": "Zylinderabdeckung und Kernziehschutz",
+          "text": "Manche Schutzbeschläge haben eine Zylinderabdeckung als Kernziehschutz. Die Zylinderabdeckung ist eine Platte am Schutzbeschlag. Sie deckt die Stirnseite des Zylinders bis auf den Schlüsselkanal ab. Der Kern lässt sich dann von außen kaum greifen, und das erschwert es, den Zylinderkern herauszuziehen. Schutzbeschläge gibt es mit oder ohne Kernziehschutz. Ob eine Abdeckung passt, hängt von Beschlag, Zylinderlänge und Tür ab. Eine Sicherheitsrosette ist ein Mittel des Ziehschutzes am Zylinder. Den Ziehschutz erreicht man über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung.",
+          "quelle": [
+            "content/lexikon.json#zylinderabdeckung",
+            "content/lexikon.json#ziehschutz",
+            "content/service-pages.json#schutzbeschlaege",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen",
+            "content/lexikon.json#sicherheitsrosette"
+          ]
+        },
+        {
+          "heading": "Klasse nach DIN 18257 lesen",
+          "text": "DIN 18257 teilt Schutzbeschläge in vier Klassen der Einbruchhemmung ein, ES 0 bis ES 3. An der Klasse erkennen Sie, für welche Stufe ein Schutzbeschlag geprüft ist. Die Norm legt Begriffe, Maße, Anforderungen, Prüfungen und Kennzeichnung von Schutzbeschlägen fest. Die Klassen ES 0 bis ES 3 beziehen sich nur auf den Beschlag selbst. Eine RC-Klasse nach DIN EN 1627 gilt dagegen für das ganze Bauteil. Ein Schutzbeschlag allein ergibt keine RC-Klasse. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+          "quelle": [
+            "content/normen.json#din-18257",
+            "content/lexikon.json#einbruchhemmende-tuer",
+            "content/lexikon.json#widerstandsklasse",
+            "content/normen.json#din-en-1627"
+          ]
+        },
+        {
+          "heading": "Türstärke und Entfernung abstimmen",
+          "text": "Ob ein Schutzbeschlag passt, hängt vom Türblatt ab und davon, wie weit der Zylinder vorsteht. Für ein Schloss zählen Dornmaß, Entfernung und Stulpmaß. Ein Ersatzschloss wählen Sie nach diesen Maßen. Passt eines davon nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht. Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Bei offener Tür sehen Sie den Stulp, das Blech an der Kante, mit Falle und Riegel. Der Drücker zieht die Falle zurück. Der Schlüssel bewegt den Riegel, entweder über einen Profilzylinder oder direkt als Buntbartschlüssel. Auch eine Drückergarnitur wählen Sie nach der Entfernung des Schlosses und der Türstärke. Die Garnitur braucht dieselbe Entfernung wie das Schloss. Sonst passt sie nicht über Drücker und Zylinder.",
+          "quelle": [
+            "content/lexikon.json#schutzbeschlag",
+            "content/lexikon.json#einsteckschloss",
+            "content/lexikon.json#drueckergarnitur",
+            "content/lexikon.json#wechselgarnitur",
+            "content/festartikel.json#drueckergarnitur"
+          ]
+        },
+        {
+          "heading": "Überstand des Zylinders begrenzen",
+          "text": "Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche. Deshalb messen Sie Maß A und Maß B vor der Bestellung. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Der Zylinder sollte außen möglichst bündig mit dem Schutzbeschlag abschließen. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Profilzylinder sind nach DIN 18252 in ihren Maßen genormt. Die Norm soll sichern, dass Profilzylinder in passend vorgerichtete Schlösser und Beschläge austauschbar sind.",
+          "quelle": [
+            "content/lexikon.json#zylinderueberstand",
+            "content/lexikon.json#mass-a-und-b",
+            "content/berater/themen/zylinder-messen.md",
+            "content/normen.json#din-18252",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen"
+          ]
+        },
+        {
+          "heading": "Drückergarnitur und Wechselgarnitur unterscheiden",
+          "text": "Eine Drückergarnitur hat Drücker für innen und außen. Sie gibt es mit Rosetten oder Schildern, für Haustüren und Zimmertüren. Eine Wechselgarnitur hat außen einen festen Knauf und innen einen Drücker. Von außen öffnet die Tür nur mit dem Schlüssel, von innen mit dem Drücker. Die Wechselgarnitur gibt es für Haustüren. Die Norm DIN EN 1906 legt Anforderungen und Prüfverfahren für Türdrücker fest. Geprüft werden unter anderem Betätigungsmomente, Dauerfunktion, statische Festigkeit und Korrosionsbeständigkeit. Die Klassen nach DIN EN 1906 zeigen unter anderem, für wie viele Betätigungen ein Drücker geprüft ist.",
+          "quelle": [
+            "content/lexikon.json#drueckergarnitur",
+            "content/lexikon.json#wechselgarnitur",
+            "content/festartikel.json#wechselgarnitur",
+            "content/normen.json#din-en-1906"
+          ]
+        },
+        {
+          "heading": "Brandschutztüren brauchen geprüfte Garnituren",
+          "text": "Garnituren für Feuerschutztüren und Rauchschutztüren sind für den Einsatz an diesen Türen geprüft und gekennzeichnet. Die Norm DIN 18273 legt Begriffe, Maße, Anforderungen, Prüfung und Kennzeichnung von Türdrückergarnituren für diese Türen fest. Sie gilt dabei nur zusammen mit DIN EN 1906. Griffstangen und Stoßstangen sind nicht erfasst. Der Drücker betätigt dabei die Falle oder das Schloss. Wenn Sie an einer solchen Tür den Drücker tauschen, achten Sie auf diese Kennzeichnung. Wir beraten Sie dazu. An Feuerschutztüren und Rauchschutztüren kommen weitere Anforderungen hinzu. An Brandschutztüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
+          "quelle": [
+            "content/festartikel.json#feuerschutz-drueckergarnitur",
+            "content/normen.json#din-18273",
+            "content/normen.json#din-en-1906",
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/lexikon.json#einbruchhemmende-tuer"
+          ]
+        },
+        {
+          "heading": "Was Sie messen und fotografieren",
+          "text": "Messen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Die Stulpschraube sitzt in der schmalen Kante der Tür und hält den Profilzylinder im Schloss. Notieren Sie die beiden Maße getrennt und in dieser Reihenfolge. Die Angabe 31/40 bedeutet 31 Millimeter außen und 40 Millimeter innen, zusammen 71 Millimeter. Halten Sie außerdem Dornmaß, Entfernung und Stulpmaß des Schlosses fest. Fotos der eingebauten Zylinder helfen bei der Planung. Jede Unterlage spart eine Rückfrage, und Fotos sind freiwillig. Bei einem Knaufzylinder ist Maß B die Knaufseite innen. Ein Halbzylinder hat nur Maß A.",
+          "quelle": [
+            "content/lexikon.json#mass-a-und-b",
+            "content/lexikon.json#stulpschraube",
+            "content/lexikon.json#einsteckschloss",
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "content/lexikon.json#knaufzylinder"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schutzbeschlag auswählen: Was er schützt und worauf es ankommt",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/service-und-termin/anfrage",
+        "label": "Anfrage starten"
+      },
+      "seo": {
+        "title": "Schutzbeschlag auswählen: worauf Sie achten",
+        "description": "Schutzbeschlag auswählen: was er schützt, Zylinderabdeckung, Klasse nach der Norm für Schutzbeschläge, Überstand, Verschraubung von innen und Garnituren.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/schutzbeschlaege",
+            "label": "Schutzbeschläge"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik",
+            "label": "Tür und Schließtechnik"
+          },
+          {
+            "href": "/ratgeber/zylinder-richtig-ausmessen",
+            "label": "Zylinder richtig ausmessen"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "einsteckschloss-tauschen",
+      "slug": "einsteckschloss-tauschen",
+      "title": "Einsteckschloss tauschen: Maße, Bauart und Prüfung",
+      "excerpt": "Ein Einsteckschloss tauschen Sie, wenn es klemmt oder defekt ist, oder wenn ein Ersatz nicht in die Tür passt. Dornmaß, Entfernung und Stulpmaß entscheiden darüber, welches Schloss passt. Wir zeigen, worauf Sie bei Bauart, Schließblech und Brandschutztüren achten.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Ein Tausch ist nötig, wenn das Schloss versagt",
+          "text": "Ein Einsteckschloss tauschen Sie, wenn es klemmt, hakt oder defekt ist. Ein Einsteckschloss sitzt in einer Tasche in der Türkante. Bedient wird es mit Drücker und Schlüssel. Zuerst suchen wir den Fehler, und dann tauschen wir das Teil, das nicht mehr richtig arbeitet. Die Fehlersuche betrifft Schloss, Zylinder und Beschlag gleichermaßen. Oft genügt der Austausch einzelner Teile, statt die ganze Tür zu ersetzen. Ersatzteile wählen wir passend zur vorhandenen Technik aus. Wir tauschen Einsteckschlösser an Zimmer-, Wohnungs- und Haustüren aus und passen sie an. Ob ein Schloss passt, entscheiden die Maße, die im nächsten Abschnitt folgen.",
+          "quelle": [
+            "content/service-pages.json#tuer-reparatur-und-austausch",
+            "content/lexikon.json#einsteckschloss",
+            "content/service-pages.json#tuer-einsteckschloesser"
+          ]
+        },
+        {
+          "heading": "Dornmaß, Entfernung und Stulpmaß bestimmen das Schloss",
+          "text": "Ein Ersatzschloss wählen Sie nach Dornmaß, Entfernung und Stulpmaß. Diese drei Angaben bestimmen zusammen, welches Einsteckschloss in Ihre Tür passt. Das Dornmaß ist der Abstand von der Vorderkante des Stulps bis zur Mitte der Drückernuss. Die Drückernuss ist das Vierkantloch im Schloss, in dem der Stift des Drückers steckt. Die Entfernung ist der senkrechte Abstand zwischen der Mitte der Drückernuss und der Mitte des Zylinderlochs. Den Stulp erkennen Sie bei offener Tür: Es ist das Blech an der Kante, mit Falle und Riegel. Passt eines dieser Maße nicht, sitzen Drücker oder Zylinder schief, oder der Riegel trifft das Schließblech nicht.",
+          "quelle": [
+            "content/lexikon.json#einsteckschloss",
+            "content/lexikon.json#dornmass",
+            "content/lexikon.json#entfernung"
+          ]
+        },
+        {
+          "heading": "Schloss und Beschlag brauchen dieselbe Entfernung",
+          "text": "Drückernuss und Zylinderloch liegen senkrecht übereinander. Das Dornmaß ist deshalb zugleich der Abstand bis zur Mitte des Zylinders. Schloss und Beschlag brauchen dieselbe Entfernung, sonst passt der Beschlag nicht über Drücker und Zylinder. Eine Wechselgarnitur muss zum Schloss und zu seiner Entfernung passen. Von außen öffnet die Tür dann nur mit dem Schlüssel, von innen mit dem Drücker. Wird zusätzlich ein Schutzbeschlag montiert, umgibt er den Zylinder außen und schützt Zylinder und Schloss vor Ziehen und Abbrechen. Prüfen Sie deshalb Beschlag und Garnitur zusammen mit dem Schloss, bevor Sie es bestellen.",
+          "quelle": [
+            "content/lexikon.json#dornmass",
+            "content/lexikon.json#entfernung",
+            "content/lexikon.json#wechselgarnitur",
+            "content/lexikon.json#drueckergarnitur",
+            "content/lexikon.json#schutzbeschlag"
+          ]
+        },
+        {
+          "heading": "Buntbartschloss oder Profilzylinder bestimmen die Bauart",
+          "text": "Ein Buntbartschloss ist ein Einsteckschloss, bei dem der Schlüssel den Riegel direkt bewegt. Ein Profilzylinder wird dafür nicht gebraucht. Bei einem Schloss für Profilzylinder bedient der Schlüssel dagegen einen Zylinder, und der Schließbart bewegt im Schloss den Riegel. Der Profilzylinder sitzt im Einsteckschloss der Tür und wird von der Stulpschraube in der Türkante gehalten. Wir bieten Schlösser für Buntbartschlüssel, für Profilzylinder und mit Wechselgarnitur an. Für Zimmertüren mit Buntbartschloss gibt es Nachschlüssel nach dem aufgedruckten Code. Dafür müssen Sie Ihren Originalschlüssel nicht einsenden.",
+          "quelle": [
+            "content/lexikon.json#buntbartschloss",
+            "content/lexikon.json#profilzylinder",
+            "content/lexikon.json#schliessbart",
+            "content/service-pages.json#tuer-einsteckschloesser"
+          ]
+        },
+        {
+          "heading": "Schließblech und Falle müssen zusammen passen",
+          "text": "Die Falle ist der schräge, federnde Teil im Schloss. Sie rastet beim Zuziehen von selbst ins Schließblech ein. Mit dem Drücker ziehen Sie sie zurück. Der Riegel ist gerade und federt nicht. Er fährt erst aus, wenn Sie abschließen. Ist die Tür nur zugezogen, hält sie allein die Falle. Das Schließblech sitzt im Türrahmen gegenüber dem Schloss, und in seine Öffnungen greifen Falle und Riegel. Es nimmt die Kraft des Riegels auf und leitet sie in Rahmen und Wand. Sitzt es falsch, klemmt die Tür oder fällt nicht sauber ins Schloss. Bei der Montage stellen wir Tür, Türband und Schließblech ein und prüfen danach die Funktion.",
+          "quelle": [
+            "content/lexikon.json#falle-und-riegel",
+            "content/lexikon.json#schliessblech",
+            "content/service-pages.json#tuer-montage-und-anpassung"
+          ]
+        },
+        {
+          "heading": "DIN EN 12209 und DIN 18251 ordnen Schlösser und Maße",
+          "text": "Die DIN EN 12209 beschreibt Merkmale und Prüfverfahren für mechanisch betätigte Schlösser und Schließbleche, zum Beispiel für Einsteckschlösser. Ein achtstelliger Klassifizierungsschlüssel fasst die Ergebnisse zusammen, unter anderem zu Dauerfunktion, Korrosionsbeständigkeit und Schutzwirkung. Beim Kauf zeigt er, wofür das Schloss geprüft ist. Die vierte Stelle gibt an, ob es sich für Feuerschutztüren oder Rauchschutztüren eignet. Die DIN 18251 legt Begriffe und Maße für Einsteckschlösser und Mehrfachverriegelungen fest. Sie benennt das Dornmaß und weitere Maße einheitlich, was die Auswahl eines Ersatzschlosses erleichtert. Für Feuerschutztüren und Rauchschutztüren gibt es Drückergarnituren, die dafür geprüft und gekennzeichnet sind.",
+          "quelle": [
+            "content/normen.json#din-en-12209",
+            "content/normen.json#din-18251",
+            "content/lexikon.json#drueckergarnitur"
+          ]
+        },
+        {
+          "heading": "Brandschutz- und Fluchttüren brauchen zugelassene Teile",
+          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Tauschen Sie Teile solcher Türen nur gegen zugelassene Teile, sonst kann die Zulassung der Tür verloren gehen. Eine Rauchschutztür schließt von selbst und ist nicht abschließbar. Welche Anlage an einer Tür zulässig ist, ergibt sich aus der Zulassung von Tür und Anlage. Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist. Bei einer Fluchttür prüfen wir die Tür vor Ort und stimmen die Technik darauf ab. Jede Änderung an diesen Türen prüfen wir vorher darauf, ob sie zulässig ist. Was wir ändern, dokumentieren wir.",
+          "quelle": [
+            "content/lexikon.json#bauaufsichtliche-zulassung",
+            "content/lexikon.json#fluchttuer",
+            "content/lexikon.json#rauchschutztuer",
+            "content/service-pages.json#tuer-panik-und-fluchttuertechnik",
+            "src/app/(site)/tuer-und-schliesstechnik/page.tsx"
+          ]
+        },
+        {
+          "heading": "Ersatz nach Maß bestellen oder Montage beauftragen",
+          "text": "Ein Ersatzschloss bestellen Sie mit den gemessenen Maßen, also Dornmaß, Entfernung und Stulpmaß. Bei einer Nachbestellung von Schlüsseln zeigt der Berechtigungsnachweis, dass Sie sie bekommen dürfen. Er soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Bei Schließanlagen und Zylindern mit geschütztem Profil ist die Sicherungskarte der Nachweis. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Die Prüfung findet vor Beginn der Arbeit statt. Beauftragen Sie zusätzlich die Montage, bauen wir die gelieferten Teile ein. Bei der Übergabe weisen wir Sie ein.",
+          "quelle": [
+            "content/lexikon.json#dornmass",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#sicherungskarte",
+            "content/service-pages.json#tuer-montage-und-anpassung"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Einsteckschloss tauschen: Maße, Bauart und Prüfung",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/service-und-termin/anfrage?thema=tuer-und-schliesstechnik",
+        "label": "Anfrage zum Einsteckschloss starten"
+      },
+      "seo": {
+        "title": "Einsteckschloss tauschen: Maße und Prüfung",
+        "description": "Ein Einsteckschloss passt nach Dornmaß, Entfernung und Stulpmaß. So prüfen Sie Bauart, Schließblech und Brandschutztüren, bevor Sie bestellen.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/einsteckschloesser",
+            "label": "Einsteckschlösser"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-dornmass",
+            "label": "Dornmaß im Lexikon"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "mehrfachverriegelung-erklaert",
+      "slug": "mehrfachverriegelung-erklaert",
+      "title": "Mehrfachverriegelung erklärt: Aufbau, Nachrüstung und Prüfung",
+      "excerpt": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Ob sie sich nachrüsten lässt, hängt von Tür und Rahmen ab. Wir erklären, wie sie arbeitet, was bei Schließblechen zählt und worauf Sie bei Brand- und Fluchttüren achten.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Eine Mehrfachverriegelung schließt an mehreren Punkten",
+          "text": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten entlang der Türkante. Neben dem Hauptschloss greifen weitere Riegel, Schwenkriegel, Bolzen oder Pilzzapfen in den Rahmen. Bewegt werden sie über eine Stange in der Türkante. Angetrieben wird diese Stange vom Hauptschloss mit Zylinder und Drücker. So verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer. Man nennt sie auch Stangenschloss. Austauschen lässt sich eine Mehrfachverriegelung, wenn die Verriegelung defekt ist. Unsere Leistung dafür richtet sich an Haus- und Wohnungseingangstüren. Wir tauschen sie dort aus und stellen sie ein.",
+          "quelle": [
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/service-pages.json#tuer-mehrfachverriegelungen"
+          ]
+        },
+        {
+          "heading": "Der Unterschied zum Einsteckschloss liegt in den Punkten",
+          "text": "Ein einfaches Einsteckschloss hält die Tür an einem Punkt. Bedient wird es mit Drücker und Schlüssel. Ist die Tür nur zugezogen, hält allein die Falle. Bei einer Mehrfachverriegelung greifen zusätzlich Riegel oder Bolzen an weiteren Punkten der Tür. Der Ratgeber zum Einbruchschutz nennt eine Tür, die nur an einem Punkt verriegelt ist, als Stelle, die Sie zuerst prüfen.",
+          "quelle": [
+            "content/lexikon.json#einsteckschloss",
+            "content/lexikon.json#falle-und-riegel",
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/ratgeber-vertiefung.json#einbruchschutz-wo-anfangen"
+          ]
+        },
+        {
+          "heading": "Nachrüstung hängt von Tür und Rahmen ab",
+          "text": "Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. Wir stimmen die Mehrfachverriegelung auf Beschlag und Zylinder ab. Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Angriffen von außen, etwa vor Ziehen und Abbrechen. Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt. Bei der Technischen Beratung schauen wir uns an, was an Ihrer Tür verbaut ist. Wir machen eine Bestandsaufnahme der vorhandenen Schließtechnik und zeigen, wo die Schwachstellen liegen. Wir zeigen Ihnen Vorschläge mit mechanischen und elektronischen Möglichkeiten. Den Vorschlag legen wir als Grundlage für ein genaues Angebot vor.",
+          "quelle": [
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/lexikon.json#schutzbeschlag",
+            "content/service-pages.json#tuer-mehrfachverriegelungen",
+            "content/service-pages.json#tuer-technische-beratung"
+          ]
+        },
+        {
+          "heading": "Schließbleche und Einstellung entscheiden über die Funktion",
+          "text": "Die Riegel und Bolzen greifen in den Rahmen, und das Schließblech nimmt ihre Kraft auf. Es sitzt im Türrahmen gegenüber dem Schloss und leitet die Kraft in Rahmen und Wand. Sitzt ein Schließblech falsch, klemmt die Tür oder fällt nicht sauber ins Schloss. Dann wird es eingestellt oder nachgearbeitet. Die Falle ist der schräge, federnde Teil im Schloss, und sie rastet beim Zuziehen von selbst ein. Mit dem Drücker ziehen Sie sie zurück. Auch Nacharbeit an Schließblech und Türfalz gehört zu unseren Leistungen. Ein stabiles, gut befestigtes Schließblech ist außerdem wichtig für den Einbruchschutz.",
+          "quelle": [
+            "content/lexikon.json#schliessblech",
+            "content/lexikon.json#falle-und-riegel",
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/service-pages.json#tuer-montage-und-anpassung",
+            "content/service-pages.json#tuer-reparatur-und-austausch"
+          ]
+        },
+        {
+          "heading": "Brandschutz- und Fluchttüren verlangen die Zulassung",
+          "text": "An Brandschutztüren, Rauchschutztüren und Fluchttüren gelten die bauaufsichtlichen Zulassungen der Tür. Wird dort etwa eine Mehrfachverriegelung falsch nachgerüstet, kann die Zulassung erlöschen. Ein Paniktürverschluss öffnet eine Tür in Fluchtrichtung über eine waagerechte Stange, ohne Schlüssel. Er ist für Gebäude gedacht, in denen viele Menschen sind, die die Tür nicht kennen. Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist. Welche Technik sie braucht, hängt vom Gebäude ab. Deshalb prüfen wir vor jeder Änderung an solchen Türen, ob sie zulässig ist. Was wir ändern, dokumentieren wir.",
+          "quelle": [
+            "content/lexikon.json#bauaufsichtliche-zulassung",
+            "content/lexikon.json#mehrfachverriegelung",
+            "content/lexikon.json#paniktuerverschluss",
+            "content/lexikon.json#fluchttuer",
+            "src/app/(site)/tuer-und-schliesstechnik/page.tsx"
+          ]
+        },
+        {
+          "heading": "Störungen führen zur Fehlersuche und zum Austausch",
+          "text": "Klemmt der Schlüssel, hakt der Riegel oder wackelt der Beschlag, suchen wir den Fehler. Dann tauschen wir das Teil, das nicht mehr richtig arbeitet. Die Fehlersuche betrifft Schloss, Zylinder und Beschlag. Der Riegel einer Mehrfachverriegelung fährt erst aus, wenn Sie abschließen, und hält die Tür dann fest verschlossen. Ersatzteile wählen wir passend zur vorhandenen Technik aus. Oft genügt der Austausch einzelner Teile statt der ganzen Tür. Bevor wir Teile tauschen, prüfen wir Ihre Tür und schlagen vor, was sinnvoll ist. Wir stellen Falle, Riegel und Bolzen ein und prüfen danach die Funktion. Anfragen zur Reparatur stellen Sie über die Anfrage zur Tür und Schließtechnik.",
+          "quelle": [
+            "content/service-pages.json#tuer-reparatur-und-austausch",
+            "content/service-pages.json#tuer-mehrfachverriegelungen",
+            "content/service-pages.json#tuer-technische-beratung",
+            "content/lexikon.json#falle-und-riegel"
+          ]
+        },
+        {
+          "heading": "Vor Ort prüfen wir Tür, Beschlag und Zylinder",
+          "text": "An einer Tür lohnt der Blick auf vier Stellen. Der Zylinder steht außen zu weit über und lässt sich greifen. Er sollte höchstens 3 Millimeter über den Beschlag außen vorstehen. Der Beschlag lässt sich von außen abschrauben. Das Schließblech im Rahmen ist schwach befestigt. Und die Tür ist nur an einem Punkt verriegelt. Prüfen Sie diese Stellen zuerst. Zur Montage gehören das Einstellen von Tür, Türband und Schließblech sowie eine Funktionsprüfung nach dem Einbau. Bei der Übergabe weisen wir Sie ein.",
+          "quelle": [
+            "content/ratgeber-vertiefung.json#einbruchschutz-wo-anfangen",
+            "content/lexikon.json#schutzbeschlag",
+            "content/lexikon.json#fluchttuer",
+            "content/service-pages.json#tuer-technische-beratung",
+            "content/service-pages.json#tuer-montage-und-anpassung",
+            "src/app/(site)/tuer-und-schliesstechnik/page.tsx"
+          ]
+        },
+        {
+          "heading": "Rauchschutztüren bleiben ohne Abschluss",
+          "text": "Eine Rauchschutztür teilt einen langen Flur in Abschnitte. Sie schließt von selbst. Die Musterbauordnung verlangt für solche Türen nicht abschließbare Abschlüsse. Im Brandfall muss jeder sie öffnen können. Eine Feststellanlage hält eine Rauchschutztür offen, etwa mit einem Haftmagneten. Erkennt ein Rauchmelder Rauch, gibt sie die Tür frei, und der Türschließer schließt sie. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus.",
+          "quelle": [
+            "content/lexikon.json#rauchschutztuer",
+            "content/lexikon.json#rauchabschnitt",
+            "content/lexikon.json#feststellanlage",
+            "content/lexikon.json#bauaufsichtliche-zulassung"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Mehrfachverriegelung erklärt: Aufbau, Nachrüstung und Prüfung",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/service-und-termin/anfrage?thema=tuer-und-schliesstechnik",
+        "label": "Anfrage zur Mehrfachverriegelung starten"
+      },
+      "seo": {
+        "title": "Mehrfachverriegelung erklärt: Aufbau und Prüfung",
+        "description": "Eine Mehrfachverriegelung schließt die Tür an mehreren Punkten. So prüfen Sie Nachrüstung, Schließbleche und Brandschutztüren, bevor Sie eine Anfrage stellen.",
+        "internalLinks": [
+          {
+            "href": "/tuer-und-schliesstechnik/mehrfachverriegelungen",
+            "label": "Mehrfachverriegelungen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-mehrfachverriegelung",
+            "label": "Mehrfachverriegelung im Lexikon"
+          },
+          {
+            "href": "/ratgeber/einbruchschutz-wo-anfangen",
+            "label": "Ratgeber zum Einbruchschutz"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
     }
   ]
 }
