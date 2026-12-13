@@ -38,6 +38,7 @@ import { SAARBRUECKEN } from './saarbruecken';
 import { MUELHEIM_AN_DER_RUHR } from './muelheim-an-der-ruhr';
 import { HAMM_NORDRHEIN_WESTFALEN } from './hamm-nordrhein-westfalen';
 import { OLDENBURG_OLDB } from './oldenburg-oldb';
+import { LEVERKUSEN } from './leverkusen';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
 import { WUPPERTAL } from './wuppertal';
@@ -78,6 +79,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   MUELHEIM_AN_DER_RUHR,
   HAMM_NORDRHEIN_WESTFALEN,
   OLDENBURG_OLDB,
+  LEVERKUSEN,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

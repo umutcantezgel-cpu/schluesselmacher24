@@ -1276,5 +1276,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "leverkusen",
+    "slug": "leverkusen",
+    "city": "Leverkusen",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05316000",
+    "localIntro": "Generalschließanlagen, Halbzylinder und Schlüssel für Leverkusen entstehen in unserer Werkstatt und kommen per Paket. Die Seite stellt die beiden Depottypen der Feuerwehr gegenüber, fasst ihre Regeln zu Generalschlüsseln und elektronischen Schlüsseln zusammen und nennt die Entgelte für Depottermine. In Leverkusen arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Generalschlüssel für Leverkusen",
+      "description": "Welche Schlüssel die Feuerwehr Leverkusen im Depot Typ 1 und Typ 3 erlaubt, was sie von Generalschlüsseln verlangt und was ein Termin am Depot kostet.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
