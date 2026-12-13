@@ -31,8 +31,9 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 
 - Welle 0 (Pilot Köln): fertig, vom Inhaber am 12.12.2026 freigegeben.
 - Welle 1 (Düsseldorf, Bonn, Frankfurt am Main, Mainz, Wiesbaden): fertig, zwei Gegenprüfungen, siehe `BERICHT.md`.
-- Welle 2 (Berlin, Hamburg, München, Stuttgart, Dortmund): Hubs fertig und geprüft, Gegenprüfung wird nachgeholt.
-- Welle 3 (Leipzig, Bremen, Essen, Dresden, Nürnberg): Recherche in zwei Runden, Dresden geschrieben.
+- Welle 2 (Berlin, Hamburg, München, Stuttgart, Dortmund): fertig, Gegenprüfung umgesetzt (L-005).
+- Welle 3 (Dresden, Nürnberg, Leipzig, Essen): fertig, Gegenprüfung umgesetzt (L-006). Bremen zurückgestellt (L-032).
+- Welle 4 (Hannover, Duisburg, Bochum, Wuppertal, Bielefeld): Recherche fertig, Hubs geschrieben, Prüfung folgt.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Nicht in diesem Auftrag

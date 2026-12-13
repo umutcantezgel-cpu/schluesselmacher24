@@ -9,10 +9,14 @@ import type { StadtHub } from '../typen';
 import { BERLIN } from './berlin';
 import { BONN } from './bonn';
 import { DORTMUND } from './dortmund';
+import { DRESDEN } from './dresden';
+import { NUERNBERG } from './nuernberg';
 import { DUESSELDORF } from './duesseldorf';
+import { ESSEN } from './essen';
 import { FRANKFURT_AM_MAIN } from './frankfurt-am-main';
 import { HAMBURG } from './hamburg';
 import { KOELN } from './koeln';
+import { LEIPZIG } from './leipzig';
 import { MAINZ } from './mainz';
 import { MUENCHEN } from './muenchen';
 import { STUTTGART } from './stuttgart';
@@ -30,6 +34,10 @@ export const STADT_HUBS: readonly StadtHub[] = [
   MUENCHEN,
   STUTTGART,
   DORTMUND,
+  DRESDEN,
+  NUERNBERG,
+  LEIPZIG,
+  ESSEN,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

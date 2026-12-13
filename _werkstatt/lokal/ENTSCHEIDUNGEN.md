@@ -220,3 +220,48 @@ ist Schablone (R3). Das Feld `folge` ist deshalb freiwillig: Es steht nur, wo es
 dieser Stadt anknüpft (Olympisches Dorf in München, Neubau Avenariusstraße in Nürnberg). Sonst stehen die Zahlen als
 Einordnung ohne Folge. Zugleich erfasst die Verweisprüfung jetzt auch `/elektronische-zutrittsloesungen`, weil auch
 diese Seite Montage und Termine vor Ort beschreibt (G8: verschärft, nicht gelockert).
+
+## L-031 · Dresden und Leipzig ohne Zahlenabschnitt
+
+Für Dresden und Leipzig ist kein Bestand mit Stichtag aus einer lesbaren Quelle belegt. Die Leipziger Wohnungsgesellschaft
+sperrt Abrufe, die Zahlen der Hochschulen und Studierendenwerke standen nur in Suchausschnitten oder ohne Stand. Ein
+Zahlenabschnitt ist kein Pflichtteil. Statt Zahlen ohne Stand tragen beide Seiten mehr Vorschriften der Feuerwehr und
+der Denkmalbehörden (Dresden: acht Denkmalschutzgebiete; Leipzig: drei Richtlinien der Branddirektion und die
+Erhaltungssatzung). Essen und Nürnberg haben Zahlen mit Stand und behalten den Abschnitt.
+
+## L-032 · Bremen zurückgestellt
+
+Drei Rechercheläufe fanden die Vorgaben der Feuerwehr Bremen, die Denkmalliste und das Amtsblatt nur auf Hosts, deren
+robots.txt mit 403 antwortet (feuerwehr.bremen.de, denkmalpflege.bremen.de, amtsblatt.bremen.de und weitere). Lesbar
+waren nur das Denkmalschutzgesetz und die Bauordnung in nichtamtlicher Wiedergabe sowie die Welterbeseite der
+UNESCO-Kommission. Die Regel zu nicht abschließbaren Abschlüssen in Fluren steht fast gleich in Leipzig. Ein Hub nur
+aus Landesrecht hätte kaum eigenen Informationsgewinn (R3). Bremen bekommt vorerst weder Ortsseite noch
+Hub und kommt wieder auf die Liste, wenn die städtischen Quellen lesbar sind. Suchausschnitte ersetzen keinen Volltext (R4).
+
+## L-033 · robots.txt: 404 heißt keine Regel, 403 heißt gesperrt
+
+Die Rechercheagenten haben fehlende robots.txt unterschiedlich gewertet. Ab Welle 4 gilt einheitlich: Antwortet ein
+Host auf /robots.txt mit 404 oder 410, gibt es keine Regel, und Abrufe sind mit höchstens einem pro Sekunde erlaubt
+(RFC 9309, Abschnitt 2.3.1.3, „unavailable“). Antwortet er mit 401, 403, einem Serverfehler, einem Verbindungsabbruch
+oder einer Anmeldeseite, gilt er als gesperrt. Das ist strenger als die Norm, die auch bei 403 Abrufe zuließe; wir
+werten eine 403 als Zeichen, dass der Betreiber Abrufe durch Programme nicht wünscht (G1). Ein Crawl-delay der Gruppe `*`
+oder der Gruppe des Abrufers gilt, wenn er größer als eine Sekunde ist.
+
+## L-034 · Anschlussbedingungen der Feuerwehr sind Dokumente, keine Rechtsvorschrift
+
+Technische Anschlussbedingungen, Merkblätter und Richtlinien einer Feuerwehr oder Branddirektion (Dresden, Leipzig,
+Essen, Hannover und alle folgenden) stehen als Belegart `dokument` und erscheinen in den Strukturdaten als
+`CreativeWork`. Sie regeln die Aufschaltung beim Betreiber der Leitstelle, sind aber weder Gesetz noch Verordnung noch
+Satzung (R8: die Auszeichnung darf nicht mehr behaupten, als die Seite zeigt). Die Belegart `richtlinie` bleibt den
+Verwaltungsvorschriften eines Landes vorbehalten (Kölner KhBauR, Hessische und Rheinland-pfälzische VV TB), die als
+`Legislation` mit dem Typ Verwaltungsvorschrift erscheinen. `strukturdaten.ts` ändert sich dafür nicht; geändert sind nur
+die Belege in Leipzig und Hannover, die vorher als `richtlinie` standen.
+
+## L-035 · Die Übersicht der Standorte sagt bei Hub-Städten „Versand, keine Einsätze vor Ort“
+
+Die Liste unter `/standorte` nannte jede Stadt ohne Einsatzradius „Einsätze vor Ort nach Prüfung“. Für die Hub-Städte
+widerspricht das dem Hub selbst, der Einsätze vor Ort dort ausschließt (R9, Befund der Gegenprüfung zu Welle 3). Die
+Zeile lautet für Städte mit Hub jetzt „Versand, keine Einsätze vor Ort“; Wetzlar und alle Orte ohne Hub behalten den
+bisherigen Text. Die Änderung liegt im eigenen Bereich (`src/app/(site)/standorte/page.tsx`), die Adressen bleiben.
+Sichtbar wird sie erst, wenn ein Hub indexierbar ist: Die Übersicht zeigt nur indexierbare Orte, und die Hubs stehen
+bis zur Entscheidung des Inhabers auf `noindex` (ML-001, ML-010).

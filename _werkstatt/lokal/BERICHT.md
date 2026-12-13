@@ -283,3 +283,90 @@ mit Test (Verweisprüfung verschärft), `src/lib/lokal/typen.ts`, `src/lib/lokal
 ### Offene Fragen
 
 Neu: ML-014 (fehlende TAB BMA Hamburg, Stuttgarter Unterlagen von 2019), ML-015 (Kopfsuche bei 320 px).
+
+## Welle 3 · Dresden, Nürnberg, Leipzig, Essen (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Vier Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und eigenem
+Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Bremen ist zurückgestellt, weil die städtischen Quellen nicht
+lesbar sind (L-032). Dresden und Leipzig haben keinen Zahlenabschnitt (L-031).
+
+| Stadt | Abschnitte | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|---|
+| Dresden | 7 | TAB der Regionalleitstelle (2022), Formulare Freigabe und Depotvereinbarung, Denkmalseiten und Antragsformular, Satzungen der Denkmalschutzgebiete | Schließung Dresden, Schlüssel im Depot tauschen, acht Denkmalschutzgebiete | keine |
+| Nürnberg | 7 | Merkblätter Schlüsselschrank, Absperrungen und Feuerwehraufzüge, Ensemble-Seiten, wbg, Hochschulen | Schließung N1, Sperrpfosten mit Dreikant, Schlüsselschrank, Ensemble | keine |
+| Leipzig | 8 | Brandschutzmerkblätter Nr. 2 und Nr. 5, Information Nr. 35, SächsDSchG, Erhaltungssatzungen | Schließung Leipzig, Tandemschließung statt Rohrdepot, abgeschlossene Haustür, Erhaltungsgebiet | keine |
+| Essen | 8 | Seiten der Feuerwehr zu Schließsystemen und Formularen, Denkmalseiten, Zollverein, Allbau, Universität | drei Schließgruppen, Berechtigungsschein, Zufahrt ohne Brandmeldeanlage, Zollverein | keine |
+
+### Indexierbar
+
+Keiner, wie in Welle 1 und 2 (ML-001, ML-010).
+
+### Gegenprüfung (unabhängig, Unteragent mit Modell opus)
+
+Geprüft gegen R2, R3, R4, R8, R9, R11, R12, R13 und UWG an den lokalen Quelltexten. Der Prüfer hat keine fremde Seite
+abgerufen und für Satzvergleiche eigene Skripte mit `python3 -I` im Notizordner geschrieben.
+
+| Stufe | Befunde | Erledigt |
+|---|---|---|
+| MUSS | Essen: Zollverein mit falscher Reihenfolge von Schließung, Denkmalschutz und Welterbe; Essen: Folge zur Fluktuation der Allbau mit Schablonensatz | beide eingearbeitet, Daten an der Basis-Information von Zollverein nachgelesen |
+| SOLL | Leipzig § 36 SächsBO ohne eigenen Leipziger Bezug; Titel und Beschreibung Essen und Nürnberg; Kurzantwort Nürnberg ohne Sperrpfosten; Leipzig Unterlagen unvollständig; Dresden Vollmacht; Essen Bestellweg und Hinweis; Tandemschließung ohne „unabhängig“; gleiche Funktionssätze über Hubs | alle eingearbeitet; § 36 SächsBO samt Beleg entfernt; gleiche Sätze in Welle 3 und den Entwürfen der Welle 4 umgeschrieben |
+| KANN | Dresden Preußisches Viertel, Kosten, Schritt ohne Beleg; Nürnberg Tableau, Depot, „in der Regel“, Einzeldenkmal; Leipzig „können“, Alternativen im Schließplan, „Information Nr. 35“, Laufkartenkästen; Essen Depot; wiederkehrendes Motiv „Zylinder tauschen“; Sätze über 28 Wörter | alle eingearbeitet |
+| R8 | Anschlussbedingungen der Feuerwehr als `Legislation` ausgezeichnet | Belegart `dokument`, damit `CreativeWork` (L-034) |
+| R9 | Übersicht `/standorte` nannte für jede Stadt ohne Radius „Einsätze vor Ort nach Prüfung“ | Hub-Städte jetzt „Versand, keine Einsätze vor Ort“ (L-035), sichtbar erst mit Indexierung |
+
+Bestätigt hat die Gegenprüfung an den Quellen unter anderem: TAB Dresden und die Formulare zur Schließung Dresden;
+Merkblätter der Feuerwehr Nürnberg; Brandschutzmerkblätter Nr. 2 und Nr. 5 der Branddirektion Leipzig; Seiten der
+Feuerwehr Essen. Keine erfundenen Kunden, Ortsadressen, Vorwahlen, Notdienst-, Anfahrts- oder Reaktionsangaben, keine
+Logos, kein LocalBusiness je Stadt, kein FAQ.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Dresden: ein versehentlicher Aufruf von `create_session` mit Platzhalter, abgelehnt, keine Sitzung erzeugt; Startseite
+  der TU vor dem Lesen der robots.txt des Hosts mit „www“ geladen (der Host ohne „www“ erlaubt). Crawl-delay 5 von
+  dresden.de eingehalten.
+- Leipzig: Crawl-delay 5 von www.leipzig.de nicht eingehalten (Abstand 1,5 s, etwa 40 Abrufe); zwei Abrufe über WebFetch
+  vor curl; zwei Pfade mit 404. Seit L-033 gilt ein Crawl-delay über einer Sekunde ausdrücklich.
+- Nürnberg: vier Abrufe mit 404, je Adresse ein Versuch; die TAB liegt hinter einem Formular und wurde nicht geladen.
+- Essen: robots.txt mit 404 als keine Regel gewertet (heute L-033); media.essen.de (403) und whc.unesco.org (gesperrt)
+  nicht abgerufen; vier Pfade mit 404.
+- Bremen: fast alle Behördenhosts antworten auf robots.txt mit 403, dort nichts abgerufen (L-032).
+- Websuche: Die Rechercheagenten liefen in das gemeinsame Suchlimit und haben nicht über Umwege gesucht. Diese Sitzung
+  hat vier eigene Websuchen gemacht.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `dresden`, `nuernberg`, `leipzig`, `essen` | Ortsseiten zu den Hubs (L-001) |
+
+Sonst nichts außerhalb des eigenen Bereichs. `_werkstatt/ausbau/**` nach onpage mit `git checkout` zurückgesetzt.
+
+### Eigener Bereich
+
+`src/lib/lokal/staedte/` (vier neue Module, Verzeichnis), `src/app/(site)/standorte/page.tsx` (Zeile für Hub-Städte,
+L-035), `_werkstatt/lokal/**`. Das Prüfskript im Notizordner wartet jetzt das sanfte Scrollen ab, bevor es den Fokus misst.
+
+### Prüfungen (Endstand Welle 3 nach Merge mit main und Gegenprüfung, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 456 Dateien, 7737 Tests bestanden, 2 übersprungen |
+| Hub-Tests | 15 Dateien, 801 Tests bestanden |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle 15 Hubs statisch erzeugt |
+| Ausgeliefert | je `noindex, follow`; Titel 32 bis 33 Zeichen plus Marke, alle unter 580 px; Strukturdaten WebPage, City, CreativeWork, BreadcrumbList, dazu Legislation in Dresden (Satzungen), Nürnberg und Leipzig; LocalBusiness nur der globale Eintrag Wetzlar; kein Link auf einen anderen Hub |
+| Browser 320, 390, 1440 px | je Hub Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus; axe 0 Verstöße außer Leipzig: `target-size` am Knopf der Kopfsuche, je nach Scrolllage bei 320 oder 390 px (ML-015) |
+| Forced Colors | je Hub Konsole 0 |
+| onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter Dresden 2409, Nürnberg 1755, Leipzig 2060, Essen 1609 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden); neue Hubs höchstens 0,015 (Nürnberg und Essen), Grenze 0,12 |
+| Gleiche Sätze (Verhältnis ab 0,8, Ortsnamen maskiert) | nur noch kurze Funktionssätze bis 0,85 und der Linktext „Panik- und Fluchttürtechnik“ |
+
+### Offene Fragen
+
+ML-015 ergänzt: Der Befund an der Kopfsuche hängt von der Scrolllage ab. Bei fester Kopfzeile verdeckt sie je nach Lage
+auch Links im Fuß; die Hub-Inhalte sind nicht beteiligt.

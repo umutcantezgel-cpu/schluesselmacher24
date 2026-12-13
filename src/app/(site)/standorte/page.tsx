@@ -5,6 +5,7 @@ import { getBildstellen, getCities, getSettings } from '@/lib/data';
 import { mitFoto } from '@/components/ui/bildstelle';
 import { standort } from '@/lib/rechtliches/firma';
 import { stadtIndexierbar } from '@/lib/rechtliches/indexierung';
+import { stadtHub } from '@/lib/lokal/staedte';
 import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
@@ -101,6 +102,9 @@ export default async function StandortePage() {
                             Einsatzradius etwa{' '}
                             <span className="whitespace-nowrap tabular-nums text-foreground">{city.onSiteRadiusKm} km</span>
                           </>
+                        ) : stadtHub(city.slug) ? (
+                          // Großstadt-Hubs sagen ausdrücklich, dass es dort keine Einsätze vor Ort gibt (R9).
+                          'Versand, keine Einsätze vor Ort'
                         ) : (
                           'Einsätze vor Ort nach Prüfung'
                         )}

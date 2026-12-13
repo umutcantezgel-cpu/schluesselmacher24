@@ -130,3 +130,8 @@ Suchfeld der Kopfzeile und den Knopf „Suchen“, der links im Feld liegt (`lef
 Der Befund ist wiederholbar, erscheint aber nicht auf `/schliessanlagen` und nicht auf den anderen Hubs. Kopf und Suche
 gehören nicht zum Auftrag „Lokal“, deshalb ist dort nichts geändert. Standardannahme: Der Knopf bleibt, wie er ist,
 bis der Orchestrator die Kopfsuche prüft.
+
+Nachtrag 13.12.2026 (Welle 3): Derselbe Befund erscheint auf `/standorte/leipzig` mal bei 320, mal bei 390 px. Er
+hängt von der Scrolllage ab, in der axe läuft: Die feste Kopfzeile liegt dann über Inhalt und Fußlinks, und axe meldet
+je nach Lage den Suchknopf oder Links im Fuß (`kundenservice`, Servicemenü). Ohne Scrollen gibt es keinen Befund. Die
+Hub-Inhalte sind nicht beteiligt.

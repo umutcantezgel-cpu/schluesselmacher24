@@ -436,5 +436,145 @@
       ]
     },
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "dresden",
+    "slug": "dresden",
+    "city": "Dresden",
+    "state": "Sachsen",
+    "gemeindeschluessel": "14612000",
+    "localIntro": "Für Dresden liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt die Schließungen nach den Anschlussbedingungen der Feuerwehr, die Schlüssel im Depot, das Denkmalverfahren und die acht Denkmalschutzgebiete. Einsätze vor Ort bieten wir in Dresden nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Dresden: Depot und Schutzgebiete",
+      "description": "Schließungen nach den Anschlussbedingungen von 2022, Schlüssel im Depot, Denkmalantrag auf Papier und acht Schutzgebiete: was in Dresden gilt, mit Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "nuernberg",
+    "slug": "nuernberg",
+    "city": "Nürnberg",
+    "state": "Bayern",
+    "gemeindeschluessel": "09564000",
+    "localIntro": "Für Nürnberg liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt die Schließung N1 der Feuerwehr, Sperrpfosten in Zufahrten, den Schlüsselschrank, die 35 Ensemblegebiete und die großen Wohnungsbestände. Einsätze vor Ort bieten wir in Nürnberg nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Nürnberg: Schließung N1, Ensemble",
+      "description": "Wo die Schließung N1 der Feuerwehr sitzt, Sperrpfosten mit Dreikant, Schlüsselschrank und Türen im Ensemble: was in Nürnberg gilt. Ihre Anlage per Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "leipzig",
+    "slug": "leipzig",
+    "city": "Leipzig",
+    "state": "Sachsen",
+    "gemeindeschluessel": "14713000",
+    "localIntro": "Für Leipzig liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt den Weg zur Schließung Leipzig, die Tandemschließung an Toren, den Schließplan bei Brandmeldeanlage, abgeschlossene Haustüren und die Erhaltungssatzungen. Einsätze vor Ort bieten wir in Leipzig nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Leipzig: Schließung und Tandemtor",
+      "description": "Schließung Leipzig über die Branddirektion, Tor mit zwei Zylindern, Schlüsselsätze im Depot und die abgeschlossene Haustür: was in Leipzig gilt, mit Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "essen",
+    "slug": "essen",
+    "city": "Essen",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05113000",
+    "localIntro": "Für Essen liefern wir Schließanlagen, gleichschließende Zylinder und Schlüssel nach Code per Versand aus unserer Werkstatt. Die Seite erklärt die Schließgruppen der Feuerwehr, den Berechtigungsschein für Feuerwehrzylinder, Feuerwehrzufahrten ohne Brandmeldeanlage und die denkmalrechtliche Erlaubnis. Einsätze vor Ort bieten wir in Essen nicht an.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Essen: Schließgruppen und Denkmal",
+      "description": "Feuerwehrzylinder nur mit Berechtigungsschein über die Feuerwehr, Dreikant an der Zufahrt, Fristen und Denkmal: was in Essen gilt. Ihre Anlage per Versand.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]
