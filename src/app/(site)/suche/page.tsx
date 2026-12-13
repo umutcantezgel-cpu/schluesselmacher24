@@ -7,7 +7,7 @@ import { getCodeLines, getCollection, getFahrzeugkatalog, getGuides, getKategori
 import { PageHeader } from '@/components/layout/page-header';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
-import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
+import { MomentBild } from '@/components/visual/moment-bild';
 import { Seitensuche } from '@/components/suche/seitensuche';
 import { baueIndex, codeVorschlag, sucheGruppen, type SucheEintrag, type SucheGruppe } from '@/lib/suche';
 import { fahrzeugQuelle, fahrzeugTreffer } from '@/lib/suche/fahrzeuge';
@@ -186,8 +186,8 @@ export default async function SuchePage(props: SuchePageProps) {
                 </ButtonLink>
               </div>
             </div>
-            {/* Leerzustand als kleine Zeichnung (DE-08, Runde 5), ab 640 px; ohne Bild im Register steht nichts */}
-            <KleineZeichnung bildId="DE-08" groesse={120} className="ml-auto self-center" />
+            {/* Moment „Rohling wartet“ (GE100, A-158), ab 640 px neben den Auswegen */}
+            <MomentBild moment="keine-treffer" groesse={120} className="ml-auto hidden self-center sm:block" />
           </div>
         )}
       </div>

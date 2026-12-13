@@ -17,6 +17,7 @@ import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { Leerzustand } from '@/components/ui/leerzustand';
+import { MomentBild } from '@/components/visual/moment-bild';
 import { GlyphKreuz } from '@/components/visual/glyphen/kreuz';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { SM24_CADENCE } from '@/components/visual/motion/springs';
@@ -238,7 +239,7 @@ export function WarenkorbSchublade() {
           {geladen && zeigen.length === 0 && (
             <div className="flex flex-col gap-6">
               <Leerzustand
-                bildId="DE-07"
+                bild={<MomentBild moment="warenkorb-leer" groesse={160} />}
                 titel="Ihr Warenkorb ist leer"
                 satz="Sobald Sie einen Artikel hinzufügen, erscheint er hier mit seinem Betrag."
                 aktion={

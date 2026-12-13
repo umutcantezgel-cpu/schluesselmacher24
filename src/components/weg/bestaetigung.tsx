@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { SummaryList } from '@/components/layout/summary-list';
 import { Alert } from '@/components/ui/alert';
 import { ButtonLink } from '@/components/ui/button';
+import { MomentBild } from '@/components/visual/moment-bild';
 import { CheckDraw } from '@/components/visual/motion/check-draw';
 import { scrollVerhalten } from '@/lib/bewegung';
 import type { SummarySection } from '@/lib/types';
@@ -80,6 +81,8 @@ export function WegBestaetigung({
         <p aria-hidden className="text-small font-semibold text-success">
           {marke}
         </p>
+        {/* Moment „Ring schließt sich“ (GE098, A-158), ab 640 px am Ende der Zeile */}
+        <MomentBild moment="bestaetigt" groesse={96} className="ml-auto hidden sm:block" />
       </div>
 
       {/* Beim Fokus sagen Hilfsmittel mit der Überschrift auch die Vorgangsnummer an */}

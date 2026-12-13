@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 
 import { useHydrated } from '@/lib/client-state';
-import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
+import { MomentBild } from '@/components/visual/moment-bild';
 import { useCartStore } from '@/lib/store/cart';
 import { availableShipping, cartTotals, priceCylinderOrder, type CylinderPriceBreakdown, unitPriceForCodeLine } from '@/lib/pricing';
 import { formatCents } from '@/lib/format';
@@ -286,8 +286,8 @@ export function WarenkorbAnsicht({ shipping, codeLines, standardArticles, catalo
     return (
       <Card className="sm24-leerzustand flex min-h-96 flex-col justify-center sm:min-h-64 lg:col-span-8" data-leerzustand>
         <CardBody className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-gutter">
-          {/* DE-07 „Warenkorb leer“ (Runde 4); ohne Bild im Register steht hier nur der Text */}
-          <KleineZeichnung bildId="DE-07" groesse={160} nurAbSm={false} />
+          {/* Moment „leerer Ring“ (GE099, A-158) */}
+          <MomentBild moment="warenkorb-leer" groesse={160} />
           <div className="min-w-0 flex-1">
             <h2 className="text-title-sm font-semibold text-foreground">Ihr Warenkorb ist leer</h2>
             <p className="mt-2 text-small text-foreground-muted">
