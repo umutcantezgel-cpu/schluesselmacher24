@@ -2383,7 +2383,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   der Wurfsperre geschluckt, Zurücksetzen springt statt zu gleiten, Testnummern erfunden (G4). Widerlegt: Fokus nach
   Seitenwechsel (Next lässt ihn absichtlich stehen) und „Nummer ohne Beleg“ (Herkunft in MA-92, Bestätigung offen).
 
-## A-167 · KI-Berater antwortet frei im Gespräch, jeder Satz geprüft (2026-12-13 23:20, Orchestrator)
+## A-167 · KI-Berater antwortet frei im Gespräch, jeder Satz geprüft (2026-12-13 23:14, Orchestrator)
 - Anlass: Der Nutzer schrieb: „Aber die KI soll ja auch auf alles antworten … fluide, individuell antworten“ und
   „Markdown-Gedächtnis … strukturiert die Informationen ohne Bindestriche und mit einem Humanizer sozusagen wieder
   ausgeben“.
@@ -2447,7 +2447,7 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   `sm24:seed-einmal:einstellungen.firma.whatsapp`). (c) „Gespeicherte Daten löschen“ widerruft die Einwilligung jetzt vor
   dem Leeren der Cache Storage, damit ein Fehler dort die Messung nicht weiterlaufen lässt.
 
-## Livegang 56 und Prüfung der Deploy-Bereitschaft (2026-12-13 23:50, Orchestrator, A-170)
+## Livegang 56 und Prüfung der Deploy-Bereitschaft (2026-12-13 23:31, Orchestrator, A-170)
 - Livegang 56: main per Fast-Forward auf a0223348 (A-167, A-168, A-169 mit Gegenprüfung, Go-Live-Nachtrag). Grundlinie
   23:14, Auslieferung 23:24. `lauf.sh`: 244 Seiten 200, Messwerte ohne Abweichung (Beträge, Register-IDs, noindex,
   Beispiele 404), sichtbarer Text auf 244 von 245 Seiten gleich, anders nur /ki-berater (neuer Erklärtext, gewollt);
@@ -2468,4 +2468,22 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
     (MA-94) in „Für dich“ genannt.
   - Variablen: `PARTNERMODELL_B` und `SM24_VIDEOS` mit Freigabebedingung in `.env.example`; Mess-ID, Search-Console-Tag,
     Partner- und Videoschalter als optionale Variablen in der Go-Live-Liste.
+
+## Livegang 57 und Einwilligungsablauf mit Test-ID (2026-12-13 23:42, Orchestrator, A-170)
+
+- Livegang 57: main per Fast-Forward auf bd3e4e44 (nur Akten und `.env.example`), Auslieferung 23:36. `lauf.sh`
+  gegen Livegang 56: 244 Seiten 200, Messwerte ohne Abweichung; auf allen 245 Seiten Markup, sichtbarer Text,
+  Skriptdateien und RSC-Zeilen als Menge gleich (15 Seiten nur in der Reihenfolge der Nutzlast anders). robots.txt
+  gleich, fünf Nebendomains 308. Vercel lesend: READY, keine Laufzeitfehler in 2 h.
+- Einwilligung mit erfundener Mess-ID `G-TEST1234` im lokalen Build, Google-Abrufe abgefangen und abgebrochen:
+  46 von 46 Prüfpunkten bei 390 und 1440 px. Vor der Einwilligung kein Abruf und kein config/event, Consent Mode
+  „denied“ als erster Befehl. Ablehnen bleibt nach Neuladen, ohne Cookies. Erlauben lädt gtag.js ohne CSP-Verletzung,
+  ein Seitenaufruf ohne Query. Private Pfade messen nicht, kein Link-Schlüssel geht an Google. „Gespeicherte Daten
+  löschen“ entfernt Einwilligung und `_ga`-Cookies, danach fragt der Hinweis neu. Die Datenschutzerklärung nennt
+  Google Analytics. Beide Knöpfe des Hinweises liegen frei; er steht über Berater und WhatsApp, bis entschieden ist.
+- Entscheidung: Das Prüfskript liegt als `werkzeuge/livegang/einwilligung.cjs` bereit und läuft nach dem Setzen der
+  echten Mess-ID gegen die Produktion (`BASIS`, `MESS_ID`). Kein weiterer Livegang nur für diese Akte: Die Seite ist
+  unverändert, main folgt mit dem nächsten Code-Stand.
+- Korrektur: Die Zeitangaben 23:20, 23:25, 23:40, 23:50 und 23:52 der Einträge zu A-167 bis Livegang 56 waren im
+  Voraus geschätzt. Sie stehen jetzt auf den Commit-Zeiten 23:14 und 23:31.
 

@@ -1,10 +1,10 @@
 # Go-Live-Liste und Vorher/Nachher · Auftrag „10/10“ (13.12.2026)
 
-Stand: 13.12.2026, 23:50 MEZ, nach Livegang 56 (main auf a0223348; Liste zuerst nach Livegang 52, A-164). Die Schritte für die Dienste stehen ausführlich in
+Stand: 13.12.2026, 23:42 MEZ, nach Livegang 57 (main auf bd3e4e44; Liste zuerst nach Livegang 52, A-164). Die Schritte für die Dienste stehen ausführlich in
 [`docs/LIVEGANG.md`](../LIVEGANG.md). Diese Liste nennt nur, was für den vollen Betrieb noch fehlt, in dieser
 Reihenfolge.
 
-Nachtrag 13.12.2026, 23:40 MEZ (A-165 bis A-169, Livegang 54 bis 56): Das lokale Modell des Beraters lädt erst nach
+Nachtrag 13.12.2026, 23:31 MEZ (A-165 bis A-169, Livegang 54 bis 56): Das lokale Modell des Beraters lädt erst nach
 Einwilligung (A-165). Der KI-Berater steht auf jeder Seite rechts und antwortet frei im
 Gespräch, jeder Satz geprüft (A-167). Die Einwilligung gilt zwölf Monate und fragt dann neu (A-168). Backend-Passwörter
 brauchen 12 Zeichen, der Statusabruf ist je Adresse begrenzt, Seiten mit Zugangsschlüssel senden keinen Referer
@@ -99,7 +99,10 @@ doppelt gegen das Build-Limit.
 - Betrieb: `NEXT_PUBLIC_SITE_URL` und `NEXT_PUBLIC_SERVER_URL` (beide auf die Hauptadresse, Domainrichtung wie in
   `docs/LIVEGANG.md` Abschnitt 1), `CRON_SECRET`, Domain im Projekt (Schritt 5.3).
 - Optional, erst nach Freigabe (leer lassen ändert nichts): `NEXT_PUBLIC_GA_MEASUREMENT_ID` (Statistik; erst dann
-  erscheint der Cookie-Hinweis, Texte MA-94), `GOOGLE_SITE_VERIFICATION` (Search Console per Meta-Tag),
+  erscheint der Cookie-Hinweis, Texte MA-94; mit erfundener Mess-ID am 13.12. bei 390 und 1440 px belegt, 46 von 46
+  Prüfpunkten: kein Google-Abruf vor der Einwilligung, Ablehnen bleibt, Seitenaufruf ohne Query, private Pfade ohne
+  Messung, Widerruf löscht die Cookies, keine CSP-Verletzung. Nach dem Setzen mit
+  `_werkstatt/ausbau/werkzeuge/livegang/einwilligung.cjs` gegen die Produktion wiederholen), `GOOGLE_SITE_VERIFICATION` (Search Console per Meta-Tag),
   `PARTNERMODELL_B=aktiv` (Partnerweg, MA-36), `SM24_VIDEOS=an` (Videos, MA-63). Alle stehen in `.env.example`.
 
 ### 4. Freigaben des Inhabers

@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 56 (a0223348, 13.12. 23:24) live mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 57 (bd3e4e44, 13.12. 23:36) live mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -65,6 +65,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-170 Deploy-Bereitschaft: Livegang 56 und 57 geprüft (Seiten, Messwerte, Kopfzeilen, Vercel ohne
+  Fehler). Cookie-Hinweis mit erfundener Mess-ID lokal belegt (46 von 46 Punkten); Prüfskript für die echte Mess-ID
+  unter `_werkstatt/ausbau/werkzeuge/livegang/einwilligung.cjs`. Go-Live-Liste mit allen optionalen Variablen.
 - 2026-12-13 · A-167 KI-Berater antwortet frei im Gespräch: Qwen 3.5 (2B, Rückfall 0,8B), Verlauf, bessere Suche,
   Humanizer (Fließtext ohne Listen und Gedankenstriche) und Prüfung je Satz; drei Läufe des Prüfstands, Regeln nur
   verschärft. A-168 Einwilligung mit Fassung und zwölf Monaten, Löschen ohne Reste. A-169 Passwortregel (12 Zeichen),

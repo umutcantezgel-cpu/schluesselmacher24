@@ -21,3 +21,7 @@ Prüft die Produktion nach einem Fast-Forward von main, nur lesend und mit höch
 6. Bei Vercel die Laufzeitfehler seit dem Push ansehen, nur lesend. Das Ergebnis trägst du in ENTSCHEIDUNGEN (A-Eintrag des Livegangs) und STATUS ein.
 
 `werkzeuge/workflows/lg19-gegenpruefung.js` ist das Muster für die unabhängige Gegenprüfung durch zwei Prüfer.
+
+`einwilligung.cjs` prüft den Cookie-Hinweis von Google Analytics im Browser bei 390 und 1440 px: lokal mit erfundener
+Mess-ID oder, sobald der Inhaber seine Mess-ID gesetzt hat, gegen die Produktion (`BASIS`, `MESS_ID`). Abrufe zu Google
+fängt es ab und bricht sie ab. Aufruf und Erwartung stehen im Kopf der Datei.
