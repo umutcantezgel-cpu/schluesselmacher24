@@ -434,3 +434,12 @@ Suchausschnitte bekannt. Lesbar sind die Geschäftsberichte zweier Wohnungsunter
 stammt aus einem privaten Gesetzesportal, das amtliche Gesetzblatt antwortet mit 403. Bestandszahlen und Landesrecht
 allein tragen keinen eigenständigen Hub (R3). Bremerhaven steht mit Bremen (L-032) in Welle 16 und wird dort mit neuem
 Abruf der robots.txt aufgenommen.
+
+## L-055 · Reutlingen zurückgestellt
+
+www.reutlingen.de sperrt ClaudeBot in der robots.txt mit „Disallow: /“, feuerwehr.reutlingen.de leitet dorthin weiter.
+Anschlussbedingungen der Feuerwehr, eine Altstadtsatzung und Bestandszahlen der Wohnungsgesellschaft wurden deshalb
+nicht gelesen. Lesbar ist nur eine Satzung der Hochschule zur Zutrittskontrolle mit dem Studierendenausweis; sie gilt
+für Hochschulangehörige und trägt allein keinen Hub (R3). Der Rechercheagent hat zwölf statt sechs Websuchen genutzt
+und die robots.txt der Stadt erst nach der elften Suche gelesen; das steht im Bericht. Reutlingen steht in Welle 16
+und wird dort mit neuem Abruf der robots.txt aufgenommen.
