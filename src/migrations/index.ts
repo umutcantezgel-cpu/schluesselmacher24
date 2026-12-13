@@ -36,6 +36,7 @@ import * as migration_20261128_215901_systemerklaerungen from './20261128_215901
 import * as migration_20261128_224250_seo_canonical from './20261128_224250_seo_canonical';
 import * as migration_20261128_234244_bilder from './20261128_234244_bilder';
 import * as migration_20261129_003304_medien_wortmarke from './20261129_003304_medien_wortmarke';
+import * as migration_20261213_195951_firma_whatsapp from './20261213_195951_firma_whatsapp';
 
 export const migrations = [
   {
@@ -227,5 +228,10 @@ export const migrations = [
     up: migration_20261129_003304_medien_wortmarke.up,
     down: migration_20261129_003304_medien_wortmarke.down,
     name: '20261129_003304_medien_wortmarke',
+  },
+  {
+    up: migration_20261213_195951_firma_whatsapp.up,
+    down: migration_20261213_195951_firma_whatsapp.down,
+    name: '20261213_195951_firma_whatsapp',
   },
 ];

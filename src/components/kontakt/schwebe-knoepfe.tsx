@@ -1,0 +1,99 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
+
+import { BeraterSchublade } from '@/components/berater/berater-schublade';
+import { WhatsAppKnopf } from '@/components/kontakt/whatsapp-knopf';
+import { useBeraterSchublade } from '@/lib/store/berater';
+
+/** Feste Leisten am unteren Rand: Aktionsleiste (Telefon), Kaufleiste (bis Tablet), Ablaufleiste (Telefon). */
+const LEISTEN = '[data-aktionsleiste], .sm24-eigene-leiste, .sm24-ablauf-leiste';
+
+/**
+ * Höhe der sichtbaren festen Leiste unten als `--untere-leiste` am Wurzelelement, damit die schwebenden Knöpfe
+ * darüber stehen und nie „Weiter“, „In den Warenkorb“ oder „Anrufen“ verdecken. Gemessen wird die Layouthöhe
+ * (offsetHeight, ohne Einfahr-Bewegung); neu gemessen bei Seitenwechsel, Größenänderung und Änderungen im Dokument.
+ */
+function useUntereLeiste(pfad: string) {
+  useEffect(() => {
+    const html = document.documentElement;
+    let bild = 0;
+    const beobachter = new ResizeObserver(() => planen());
+    // Nur neue Leisten beobachten: observe() meldet sofort einmal, ein Neu-Beobachten je Messung liefe endlos.
+    let beobachtet = new Set<HTMLElement>();
+    const messen = () => {
+      bild = 0;
+      const jetzt = new Set(document.querySelectorAll<HTMLElement>(LEISTEN));
+      for (const leiste of beobachtet) if (!jetzt.has(leiste)) beobachter.unobserve(leiste);
+      for (const leiste of jetzt) if (!beobachtet.has(leiste)) beobachter.observe(leiste);
+      beobachtet = jetzt;
+      let hoehe = 0;
+      for (const leiste of jetzt) {
+        const stil = getComputedStyle(leiste);
+        if (stil.position !== 'fixed' || stil.display === 'none' || stil.visibility === 'hidden' || stil.bottom !== '0px') continue;
+        hoehe = Math.max(hoehe, leiste.offsetHeight);
+      }
+      html.style.setProperty('--untere-leiste', `${hoehe}px`);
+    };
+    const planen = () => {
+      if (!bild) bild = requestAnimationFrame(messen);
+    };
+    const aenderungen = new MutationObserver(planen);
+    aenderungen.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', planen);
+    messen();
+    return () => {
+      cancelAnimationFrame(bild);
+      beobachter.disconnect();
+      aenderungen.disconnect();
+      window.removeEventListener('resize', planen);
+    };
+  }, [pfad]);
+}
+
+/**
+ * Am Telefon warten die Knöpfe, bis die Seite um einen halben Bildschirm gescrollt ist (`data-schwebe-warten`,
+ * globals.css): Im ersten Bildschirm liegt der Hauptknopf der Seite frei. Kurze Seiten zeigen sie sofort.
+ */
+function useErsterBildschirm(pfad: string) {
+  useEffect(() => {
+    const html = document.documentElement;
+    let bild = 0;
+    const pruefen = () => {
+      bild = 0;
+      const hoch = window.innerHeight;
+      const warten = window.innerWidth < 768 && window.scrollY < hoch * 0.5 && html.scrollHeight > hoch * 1.5;
+      html.toggleAttribute('data-schwebe-warten', warten);
+    };
+    const planen = () => {
+      if (!bild) bild = requestAnimationFrame(pruefen);
+    };
+    pruefen();
+    window.addEventListener('scroll', planen, { passive: true });
+    window.addEventListener('resize', planen);
+    return () => {
+      cancelAnimationFrame(bild);
+      window.removeEventListener('scroll', planen);
+      window.removeEventListener('resize', planen);
+      html.removeAttribute('data-schwebe-warten');
+    };
+  }, [pfad]);
+}
+
+/**
+ * Rechts unten auf jeder Seite (A-166): KI-Berater und, mit hinterlegter Nummer, WhatsApp darunter. Bei offenem
+ * Berater tritt WhatsApp zurück: Das Fenster läge darüber, der Knopf bliebe sonst verdeckt in der Tab-Folge.
+ */
+export function SchwebeKnoepfe({ whatsapp }: { whatsapp?: string }) {
+  const pfad = usePathname();
+  const beraterOffen = useBeraterSchublade((s) => s.offen);
+  useUntereLeiste(pfad);
+  useErsterBildschirm(pfad);
+  return (
+    <>
+      <BeraterSchublade ueberWhatsApp={Boolean(whatsapp)} />
+      {whatsapp && <WhatsAppKnopf nummer={whatsapp} verborgen={beraterOffen} />}
+    </>
+  );
+}

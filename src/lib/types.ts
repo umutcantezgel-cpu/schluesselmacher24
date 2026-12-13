@@ -144,6 +144,8 @@ export interface CompanyProfile {
   city: string;
   country: string;
   phone: string;
+  /** WhatsApp-Nummer international (z. B. +49…); ohne Angabe kein WhatsApp-Knopf (A-166). */
+  whatsapp?: string;
   email: string;
   vatId: string;
   /** Nur mit Handelsregister (nicht beim Einzelunternehmen). */

@@ -27,6 +27,8 @@ const config = {
         mono: ['var(--font-mono)', "'SM24 Ersatz Plex Mono'", 'ui-monospace', 'monospace'],
       },
       colors: {
+        /* Markenfarbe eines fremden Dienstes, nur am WhatsApp-Knopf (A-166, wie in der Schlüssel Schmiede). */
+        whatsapp: '#128c7e',
         background: 'oklch(var(--background) / <alpha-value>)',
         surface: {
           DEFAULT: 'oklch(var(--surface) / <alpha-value>)',

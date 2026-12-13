@@ -70,6 +70,15 @@ OKLCH-Werte in `globals.css`, Hex ungefähr. Farbvariante A ist aktiv (`FARBVARI
 - Zustände: Hover, Fokus, Aktiv, Gesperrt, Laden, Leer und Fehler sind für jede Komponente gestaltet
   (`ui/leerzustand.tsx`, `ui/alert.tsx`).
 - Berechtigungsnachweis (R13) steht in jedem Schlüsselweg sichtbar in derselben Form (`nachweisInWorten`).
+- Schwebeknöpfe (`kontakt/schwebe-knoepfe.tsx`, `.sm24-schwebend`): rechts unten, höchstens zwei übereinander,
+  je 52 px. Oben der KI-Berater (Fläche `surface-ink`, Glyphe Nachricht, `rounded-knopf`, nur Symbol mit Namen
+  für Screenreader), darunter WhatsApp (kreisrund in der fremden Markenfarbe `whatsapp`, nur dort; lässt sich
+  werfen und rastet am Rand ein, ruhig ohne Wurf). Ab 1024 px im Rand neben der Inhaltsspalte, am Telefon über der
+  unteren Leiste (`--untere-leiste`); im ersten Bildschirm langer Seiten und in Abläufen verborgen. Nie Orange:
+  der Hauptknopf der Seite bleibt der einzige.
+- Berater-Leiste (`berater/berater-schublade.tsx`): ab 1024 px eine angedockte Karte rechts unten ohne Schleier,
+  die Seite bleibt bedienbar und das Gespräch übersteht Seitenwechsel; darunter eine Schublade von rechts mit
+  Schleier, Fokusfalle und Scroll-Sperre. Inhalt ist `/berater-fenster` im iframe (eigenes Root-Layout, noindex).
 
 ## Referenzen
 Gelesen am 12.12.2026 auf awwwards.com (Detailseiten mit Noten). Übernommen werden Prinzipien, nie Identität,
@@ -92,4 +101,5 @@ Ant Design und MUI für Zustände und Abstandsstufen. `docs/CREDITS.md` führt �
 - Lila-Verläufe · Glasflächen und Leuchtkugeln als Selbstzweck (`.sm24-glass-pill` ist ungenutzt und fällt weg) ·
   Leuchten (`shadow-leuchten`) nur, wo es Bedienung anzeigt
 - gleichförmige Kartenraster aus Icon, Titel und Text · dieselbe Einblendung auf jedem Abschnitt
+- weitere schwebende Knöpfe oder Blasen (Rückruf, Gutschein, Chat-Teaser) neben den zwei Schwebeknöpfen
 - Floskeln wie „nahtlos“, „innovativ“, „rund um die Uhr“ (Erreichbarkeit nur im Wortlaut des Inhabers)

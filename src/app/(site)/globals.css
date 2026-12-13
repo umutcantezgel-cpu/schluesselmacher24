@@ -1619,6 +1619,80 @@ header a[aria-label$='Startseite'] > span {
   padding-bottom: calc(1rem + env(safe-area-inset-bottom));
 }
 
+/* ==========================================================================
+   Schwebende Knöpfe rechts unten (A-166): KI-Berater und WhatsApp. Sie stehen über
+   der festen Leiste unten (`--untere-leiste`, gemessen in schwebe-knoepfe.tsx; vor
+   dem Messen am Telefon die Aktionsleiste) und unter Kopf, Schleier und Schubladen.
+   Der WhatsApp-Knopf lässt sich bei Bewegung „an“ werfen und rastet wieder ein.
+   ========================================================================== */
+:root {
+  --untere-leiste: 5rem;
+  --schwebe-rand: 1rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --untere-leiste: 0px;
+    --schwebe-rand: 1.5rem;
+  }
+}
+
+.sm24-schwebend {
+  position: fixed;
+  right: calc(var(--schwebe-rand) + env(safe-area-inset-right));
+  bottom: calc(max(var(--untere-leiste), env(safe-area-inset-bottom)) + var(--schwebe-rand));
+  z-index: 30;
+  transition:
+    opacity var(--dauer-quick) ease-out,
+    visibility var(--dauer-quick) linear,
+    background-color var(--dauer-quick) ease-out,
+    box-shadow var(--dauer-quick) ease-out,
+    transform var(--dauer-quick) ease-out;
+}
+
+/* Am Desktop neben der Inhaltsspalte (1232 px), solange der Rand reicht (wie in der Schmiede). */
+@media (min-width: 1024px) {
+  .sm24-schwebend {
+    right: max(var(--schwebe-rand), calc((100vw - 1232px) / 2 - 3.25rem - 1rem));
+  }
+}
+
+/* Am Telefon warten die Knöpfe im ersten Bildschirm (Hauptknopf frei, wie in der Schmiede) und bleiben in
+   Abläufen weg, wo auch die Aktionsleiste fehlt: Dort führt „Weiter“, und kein Eingabefeld liegt darunter. */
+@media (max-width: 767.98px) {
+  html[data-schwebe-warten] .sm24-schwebend:not([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet']),
+  body:has(.sm24-ablauf:not([data-eingebettet])) .sm24-schwebend {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Der Berater steht über dem WhatsApp-Knopf: dessen Höhe (3,25rem) plus 0,75rem Abstand. */
+.sm24-schwebend[data-ueber-whatsapp] {
+  bottom: calc(max(var(--untere-leiste), env(safe-area-inset-bottom)) + var(--schwebe-rand) + 4rem);
+}
+
+.sm24-whatsapp {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html[data-bewegung='an'] .sm24-whatsapp {
+  cursor: grab;
+}
+
+.sm24-whatsapp[data-wurf='gezogen'] {
+  cursor: grabbing;
+}
+
+.sm24-whatsapp:is([data-wurf='gezogen'], [data-wurf='fliegt'], [data-wurf='rastet']) {
+  z-index: 50;
+  transition: none;
+}
+
 /* Auswahlfeld mit eigenem Pfeil (forms/controls, Select); vorher als style-Wert. */
 .sm24-auswahl {
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");

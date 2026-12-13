@@ -1669,7 +1669,13 @@ export interface Fahrzeugmarken {
          * Eigener Titel und eigene Beschreibung der Modellseite. Leer = automatisch.
          */
         seo?: {
+          /**
+           * Das wichtigste Wort vorn. Den Zusatz „| SCHLÜSSELMACHER24“ hängt die Seite selbst an; nur bei der Startseite steht er im Titel. Mit Zusatz höchstens 580 px breit, das sind etwa 60 Zeichen. Die Anzeige unter dem Feld rechnet mit und wird gelb, wenn es zu breit ist.
+           */
           titel?: string | null;
+          /**
+           * Ein bis zwei ganze Sätze mit 120 bis 160 Zeichen. Schreiben Sie nur, was auch auf der Seite steht: keine Preise, keine Zeiten, keine Versprechen.
+           */
           beschreibung?: string | null;
           noindex?: boolean | null;
         };
@@ -5104,6 +5110,10 @@ export interface Einstellungen {
      * Die Adresse für Kunden. Sie muss auf schluesselmacher24.de liegen, sonst hält die Livegang-Prüfung die Veröffentlichung an.
      */
     email: string;
+    /**
+     * International mit +49, z. B. +49 176 …. Ist sie eingetragen, steht auf jeder Seite unten rechts ein WhatsApp-Knopf; leer = kein Knopf (A-166).
+     */
+    whatsapp?: string | null;
     ustId?: string | null;
     /**
      * intern, wird nicht veröffentlicht
@@ -5702,6 +5712,7 @@ export interface EinstellungenSelect<T extends boolean = true> {
         land?: T;
         telefon?: T;
         email?: T;
+        whatsapp?: T;
         ustId?: T;
         steuernummer?: T;
         registergericht?: T;

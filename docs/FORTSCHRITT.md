@@ -18,6 +18,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
+- **WhatsApp und Stripe (A-166, MA-92, MA-93):** Der WhatsApp-Knopf nutzt die Nummer der Schlüssel Schmiede
+  (+49 176 16310315). Frage: Gilt sie auch hier? Für die Datenschutzerklärung liegt ein Entwurf in MA-92 bereit.
+  Stripe nimmt noch keine Zahlungen an, weil Pflichtangaben fehlen (MA-93); die fehlen nur im Dashboard, nicht im Code.
+  Standardannahme: Die Nummer bleibt, die Kasse bleibt im Schaufenster aus.
 - **Lieferzeit im Zylinder-Konfigurator (A-164, AK-04):** Der Konfigurator nennt Preis, aber keine Lieferzeit. Frage:
   Welche Lieferzeit gilt für gleichschließende Zylinder nach Maß? Standardannahme: keine Angabe, bis du sie nennst.
 - **Vercel, zwei Projekte (A-164, Livegang 52):** Jeder Push baut in zwei Vercel-Projekten namens
@@ -53,6 +57,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-166 KI-Berater auf jeder Seite rechts (Schublade mit `/berater-fenster` im iframe; ab 1024 px angedockt,
+  Gespräch und Modell überstehen Seitenwechsel) und WhatsApp-Knopf der Schlüssel Schmiede (Wurf, Einrasten, Begrüßung je
+  Thema). Neues Feld `firma.whatsapp` mit additiver Migration. Nummer und Datenschutz: MA-92; Stripe-Konto: MA-93.
 - 2026-12-13 · A-165 Wunsch „lokales Modell per WebGPU nach Einwilligung, Chat mit KI rechts daneben“: Eine Bibliothek
   „Stapi“ gibt es nicht; der Bestand `/ki-berater` (WebLLM, Qwen 2.5) erfüllt den Wunsch. In Produktion belegt: kein
   fremder Abruf vor der Einwilligung, danach Modell geladen und geprüft in 17 s. Eine fertige Antwort braucht echte Grafik.

@@ -121,6 +121,14 @@ describe('Kopfzeilen aus next.config.ts', () => {
     expect(b).not.toMatch(/connect-src [^;]*(https:(;| )|\*(;| ))/);
     for (const teil of ["object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'", 'form-action']) expect(b).toContain(teil);
 
+    // Die Seitenleiste jeder Seite bettet denselben Berater als Fenster ein (A-166): gleiche Richtlinie.
+    // Außer /ki-berater, dem Fenster und dem Worker erweitert keine Regel die Richtlinie.
+    const fenster = liste.find((r) => r.source === '/berater-fenster');
+    expect(fenster && csp(fenster)).toBe(b);
+    expect(liste.indexOf(fenster!)).toBeGreaterThan(allgemein);
+    const erweitert = liste.filter((r) => csp(r).includes('wasm-unsafe-eval')).map((r) => r.source);
+    expect(erweitert.filter((q) => !q.includes('turbopack-worker'))).toEqual(['/ki-berater', '/berater-fenster']);
+
     // Der Worker bekommt seine Richtlinie aus der Antwort auf sein Einstiegsskript: genau diese Regeln, nur dafür.
     // Geprüft mit dem Pfad-Matcher von Next selbst, an den echten Pfaden lokal und auf Vercel (Livegang 29).
     const worker = liste.filter((r) => r.source.includes('turbopack-worker'));

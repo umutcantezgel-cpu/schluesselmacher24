@@ -14,6 +14,7 @@ import { FRAGE_MAX, frageSaeubern, nachrichtenBauen } from '@/lib/berater/prompt
 import { pruefen } from '@/lib/berater/pruefung';
 import { indexBauen, suchen, type Suchindex } from '@/lib/berater/suche';
 import { scrollVerhalten } from '@/lib/bewegung';
+import { useEinbettung } from './einbettung';
 
 /* ==========================================================================
    Berater (A-125): Fragen und Antworten nur auf dem Gerät.
@@ -99,7 +100,7 @@ function mbText(mb: number): string {
   return mb >= 1000 ? `${(mb / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} GB` : `${mb} MB`;
 }
 
-export function Berater({ wortlaut }: { wortlaut: string[] }) {
+export function Berater({ wortlaut, eingebettet = false }: { wortlaut: string[]; eingebettet?: boolean }) {
   const [karten, setKarten] = useState<Karte[] | null>(null);
   const [wissenFehler, setWissenFehler] = useState(false);
   const [ladeVersuch, setLadeVersuch] = useState(0);
@@ -122,6 +123,8 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
   const ende = useRef<HTMLDivElement>(null);
   // Fokus zurück ins Eingabefeld, wenn der bediente Knopf verschwindet (WCAG 2.4.3).
   const eingabe = useRef<HTMLTextAreaElement>(null);
+  const wurzel = useRef<HTMLDivElement>(null);
+  useEinbettung(wurzel, eingebettet);
 
   const modellId = modellFuerGeraet(groesse, kannF16);
   const modell = MODELLE[groesse];
@@ -333,9 +336,10 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
   const anteil = Math.round(fortschritt.anteil * 100);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-gutter">
-      {/* Reihenfolge am Telefon: Frage, KI-Feld, Antworten. Am Desktop steht das KI-Feld rechts über beide Zeilen. */}
-      <div className="min-w-0 lg:col-span-8 lg:row-start-1">
+    <div ref={wurzel} className={eingebettet ? 'grid gap-6' : 'grid gap-8 lg:grid-cols-12 lg:gap-x-gutter'}>
+      {/* Reihenfolge am Telefon: Frage, KI-Feld, Antworten. Am Desktop steht das KI-Feld rechts über beide Zeilen.
+          In der Seitenleiste folgen die Antworten direkt auf die Frage, das KI-Feld steht am Ende (A-166). */}
+      <div className={eingebettet ? 'min-w-0' : 'min-w-0 lg:col-span-8 lg:row-start-1'}>
         <form onSubmit={absenden} className="rounded-karte border border-border bg-surface p-4 sm:p-6" aria-label="Frage an den Berater">
           <Field label="Ihre Frage" hint={`Höchstens ${FRAGE_MAX} Zeichen. Bitte keine persönlichen Daten eingeben.`}>
             {({ id, describedBy }) => (
@@ -401,8 +405,11 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
         </form>
       </div>
 
-      <aside className="min-w-0 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1" aria-labelledby="ki-titel">
-        <div className="rounded-karte border border-border bg-surface p-4 sm:p-6 lg:sticky lg:top-28">
+      <aside
+        className={eingebettet ? 'order-last min-w-0' : 'min-w-0 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1'}
+        aria-labelledby="ki-titel"
+      >
+        <div className={eingebettet ? 'rounded-karte border border-border bg-surface p-4' : 'rounded-karte border border-border bg-surface p-4 sm:p-6 lg:sticky lg:top-28'}>
           <h2 id="ki-titel" className="text-title-sm font-semibold text-foreground">
             KI auf Ihrem Gerät
           </h2>
@@ -494,7 +501,7 @@ export function Berater({ wortlaut }: { wortlaut: string[] }) {
         </div>
       </aside>
 
-      <div className="min-w-0 lg:col-span-8 lg:row-start-2">
+      <div className={eingebettet ? 'min-w-0' : 'min-w-0 lg:col-span-8 lg:row-start-2'}>
         {verlauf.length > 0 && <h2 className="sr-only">Antworten</h2>}
         <ol className="grid gap-8" aria-live="polite">
           {verlauf.map((w) => (

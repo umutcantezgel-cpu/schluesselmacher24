@@ -2350,3 +2350,35 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   anders nur das Berater-Bündel auf `/ki-berater`. Messwerte ohne Abweichung, robots.txt gleich, Beispiele 404,
   Nebendomains 308. In Produktion nachgeprüft: Scrollen folgt dem Schalter, vor der Einwilligung kein fremder Abruf.
   Das Projekt im Team aus LIVEGANG.md meldete wieder „rate limited“; ausgeliefert hat das zweite Projekt (A-164).
+
+## A-166 · KI-Berater auf jeder Seite rechts, WhatsApp-Knopf der Schlüssel Schmiede (2026-12-13 22:10, Orchestrator)
+- Anlass: Der Nutzer schrieb: „Mach den Chatbot auf jeder Seite rechts verfügbar sowie baue den whatsapp button aus der
+  schlüsselschmeiden seite mit ein. stelle am ende alles live und stelle sicher das du sämtliche MCP Tools komplett nutzt
+  um die seite so deploy ready zu machen wie nur möglich“.
+- Entscheidung: Der Berater läuft als eigene Seite `/berater-fenster` (Routengruppe `(fenster)` mit eigenem Root-Layout,
+  noindex, Berater-CSP wie `/ki-berater`) in einem iframe. Eine Schublade rechts (`berater-schublade.tsx`) lädt ihn erst
+  beim ersten Öffnen. Grund: Das Modell (WebLLM im Worker) und das Gespräch überstehen so jeden Seitenwechsel; die
+  Seite selbst bekommt weder `wasm-unsafe-eval` noch fremde Quellen in ihrer CSP. Ab 1024 px dockt die Leiste als Karte
+  rechts unten an (kein Schleier, Seite bleibt bedienbar), darunter ist sie ein modaler Dialog mit Fokusfalle.
+- Links im Fenster öffnen die Seite im Elternfenster (`postMessage`, nur gleiche Herkunft, nur die eigene iframe-Quelle,
+  nur Pfade wie `/…`, keine `//`, kein Backslash, keine Steuerzeichen). Escape im Fenster schließt die Leiste.
+- WhatsApp: `FloatingWhatsAppWidget` der Schmiede übernommen (Wurf-Physik `lib/wurf.ts`, Einrasten am Rand, ruhig ohne
+  Wurf), ohne gtag. Nummer als neues Feld `firma.whatsapp` (Einstellungen, JSON-Rückfall `content/settings.json`,
+  Migration `20261213_195951_firma_whatsapp` nur additiv). Begrüßungssatz je Thema der Seite, ohne Versprechen.
+  Nummer und Datenschutz: MA-92.
+- Lage: Beide Knöpfe 52 px, rechts unten übereinander; ab 1024 px im Rand neben der Inhaltsspalte; am Telefon über der
+  unteren Leiste (gemessen als `--untere-leiste`), im ersten Bildschirm langer Seiten und in Abläufen verborgen, damit
+  sie keinen Hauptknopf und kein Eingabefeld verdecken. Der Berater-Knopf ist dunkel, nicht Orange (ein Hauptknopf je
+  Seite). Muster in DESIGN.md (Schwebeknöpfe, Berater-Leiste, Meide-Liste).
+- Prüfungen: tsc 0, ESLint 0, Unit 482 Dateien mit 8.380 Tests grün, DB 248/248 mit der neuen Migration, Build 393 Seiten,
+  Browser bei 390 und 1440 px auf `/`, `/autoschluessel`, `/artikel/bks-janus8000`, `/schluessel-nach-code`,
+  `/autoschluessel/anfrage`, `/ki-berater`, `/warenkorb` ohne Mangel: Fokus beim Öffnen auf „Schließen“, Escape
+  zurück auf den Knopf, „Zur Seite“ navigiert die Elternseite, das Gespräch bleibt, vor der Einwilligung kein fremder Abruf.
+- MCP, nur lesend: Vercel ohne Laufzeitfehler in 7 Tagen, Variablen ohne Sicherheitsbefund; Supabase gesund, Hinweise
+  nur INFO (RLS ohne Richtlinie ist gewollt); Resend-Domain geprüft; Stripe nimmt noch keine Zahlungen an (MA-93).
+- Gegenprüfung (Haiku, zwei Blickwinkel mit je einem Widerleger): 12 Befunde, 10 bestätigt und behoben: Messschleife
+  des ResizeObservers (nur neue Leisten beobachten), WhatsApp bei offenem Berater verborgen, Starter bei offenem Berater
+  `inert` mit Fokusrückgabe nach dem Rendern, Fokuswächter ohne `aria-hidden`, Pflegeregel der Nummer = Anzeigeregel
+  (`whatsappNummer`, nur Ziffern und Trennzeichen), Tippen am Telefon erst ab 12 px als Ziehen, Tastatur-Klick nie von
+  der Wurfsperre geschluckt, Zurücksetzen springt statt zu gleiten, Testnummern erfunden (G4). Widerlegt: Fokus nach
+  Seitenwechsel (Next lässt ihn absichtlich stehen) und „Nummer ohne Beleg“ (Herkunft in MA-92, Bestätigung offen).

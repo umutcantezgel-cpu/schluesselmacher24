@@ -11,6 +11,7 @@ import { EinwilligungHinweis } from '@/components/statistik/einwilligung-hinweis
 import { GoogleAnalytics } from '@/components/statistik/google-analytics';
 import { JsonLd, localBusinessSchema } from '@/components/seo/json-ld';
 import { WarenkorbSchublade } from '@/components/warenkorb/warenkorb-schublade';
+import { SchwebeKnoepfe } from '@/components/kontakt/schwebe-knoepfe';
 import { ladeKategorieKauf, ladeMenueKaufwege } from '@/components/shop/zylinder-kauf-abschnitt';
 import { getCodeLines, getCollection, getKategorien, getRubriken, getSettings, getShopKategorien } from '@/lib/data';
 import { defaults } from '@/lib/data/defaults';
@@ -18,6 +19,7 @@ import { erreichbarkeit } from '@/lib/erreichbarkeit';
 import { navigationsGruppen, shopMenue, SHOP_HREF, type ShopMenue } from '@/lib/navigation';
 import { kontakt } from '@/lib/rechtliches/firma';
 import { telefonLink } from '@/lib/telefon';
+import { whatsappNummer } from '@/lib/whatsapp';
 import { getSiteUrl } from '@/lib/site-url';
 import { gaMessId } from '@/lib/statistik';
 import { googleVerifizierung, indexierungErlaubt } from '@/lib/umgebung';
@@ -131,6 +133,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const telefon = nummer ? { anzeige: nummer, href: telefonLink(nummer) } : null;
   // Erreichbarkeit im Wortlaut der Einstellungen (R9, FA-23): Topbar oben, Menü am Ende.
   const { kernaussage, zeilen } = erreichbarkeit(settings);
+  // WhatsApp-Knopf nur mit gültiger Nummer aus den Einstellungen (A-166).
+  const whatsapp = whatsappNummer(settings.company.whatsapp) ? settings.company.whatsapp : undefined;
 
   return (
     <html
@@ -173,6 +177,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <ScrollHud />
           {/* Einmal im Layout; der Warenkorbknopf im Kopf öffnet sie. */}
           <WarenkorbSchublade />
+          {/* KI-Berater rechts auf jeder Seite und WhatsApp darunter (A-166). */}
+          <SchwebeKnoepfe whatsapp={whatsapp} />
         </MotionProvider>
         {gaId && (
           <>

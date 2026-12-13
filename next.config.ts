@@ -79,7 +79,8 @@ function csp(): string {
 }
 
 /**
- * KI-Berater (A-125): Richtlinie nur für /ki-berater und den Rechen-Worker des Modells.
+ * KI-Berater (A-125): Richtlinie nur für /ki-berater, sein Fenster in der Seitenleiste (/berater-fenster, A-166)
+ * und den Rechen-Worker des Modells.
  * - `'wasm-unsafe-eval'`: WebLLM übersetzt die Modellbibliothek (WebAssembly) im Browser; kein `eval` für JavaScript.
  * - connect-src: einmaliger Download der Modelldateien von Hugging Face (Weiterleitung auf deren CDN unter
  *   hf.co) und der Modellbibliothek von raw.githubusercontent.com, erst nach Einwilligung auf der Seite.
@@ -177,6 +178,8 @@ const nextConfig: NextConfig = {
       { source: '/(.*)', headers: securityHeaders },
       // Spätere Einträge überschreiben gleiche Kopfzeilen (Next-Doku „Header Overriding Behavior“).
       { source: '/ki-berater', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
+      // Derselbe Berater als Fenster in der Seitenleiste jeder Seite (A-166); noindex steht in seinem Layout.
+      { source: '/berater-fenster', headers: [{ key: 'Content-Security-Policy', value: cspBerater() }] },
       /*
        * Ein Worker bekommt die Richtlinie aus der Antwort auf sein eigenes Skript, nicht von der Seite. Turbopack
        * startet jeden Worker über diesen Einstieg (einziger Worker der Website: der KI-Berater); er lädt die

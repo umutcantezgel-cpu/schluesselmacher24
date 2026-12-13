@@ -6,6 +6,7 @@ import { testmail } from '../../lib/mail/vorlagen/testmail';
 import { enthaeltPlatzhalter, istPlatzhalter } from '../../lib/platzhalter';
 import { mailKonfiguration } from '../../lib/umgebung';
 import { labelWegStand } from '../../lib/versand/label-weg';
+import { whatsappNummer } from '../../lib/whatsapp';
 import type { Einstellungen as EinstellungenDoc } from '../../payload-types';
 import { hatRolle, istInhaber, istTeam } from '../access/rollen';
 import { VERSANDKLASSEN, euroFeld, zeitfensterFeld } from '../fields/gemeinsam';
@@ -230,6 +231,20 @@ export const Einstellungen: GlobalConfig = {
                     : 'Bitte eine gültige E-Mail-Adresse eintragen.',
               },
             ] },
+            {
+              name: 'whatsapp',
+              type: 'text',
+              label: 'WhatsApp-Nummer',
+              admin: {
+                description:
+                  'International mit +49, z. B. +49 176 …. Ist sie eingetragen, steht auf jeder Seite unten rechts ein WhatsApp-Knopf; leer = kein Knopf (A-166).',
+              },
+              // Dieselbe Regel wie beim Anzeigen (lib/whatsapp.ts): sonst speichert die Verwaltung, und der Knopf fehlt still.
+              validate: (value: unknown) =>
+                value == null || value === '' || (typeof value === 'string' && whatsappNummer(value))
+                  ? true
+                  : 'Bitte die Nummer international mit + und Ländervorwahl eintragen (8 bis 15 Ziffern).',
+            },
             { type: 'row', fields: [
               { name: 'ustId', type: 'text', label: 'USt-IdNr.', admin: { width: '50%' } },
               {
