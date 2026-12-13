@@ -34,16 +34,18 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 2 (Berlin, Hamburg, München, Stuttgart, Dortmund): fertig, Gegenprüfung umgesetzt (L-005).
 - Welle 3 (Dresden, Nürnberg, Leipzig, Essen): fertig, Gegenprüfung umgesetzt (L-006). Bremen zurückgestellt (L-032).
 - Welle 4 (Hannover, Duisburg, Bochum, Wuppertal, Bielefeld): fertig, Gegenprüfung umgesetzt (L-007).
-- Welle 5 (Mannheim, Münster, Karlsruhe, Augsburg): Hubs geschrieben, Prüfungen grün, Gegenprüfung läuft.
-- Welle 6 (Braunschweig, Kiel): Braunschweig geschrieben und geprüft, Kiel folgt.
+- Welle 5 (Mannheim, Münster, Karlsruhe, Augsburg): fertig, Gegenprüfung umgesetzt (L-008, L-041).
+- Welle 6 (Braunschweig, Kiel): Hubs geschrieben, Prüfungen und Browser grün, Gegenprüfung läuft.
+- Welle 7 (Freiburg im Breisgau, Krefeld): Freiburg geschrieben, in derselben Gegenprüfung; Krefeld folgt ohne Feuerwehrabschnitt (L-042). Halle, Erfurt und Lübeck zurückgestellt (L-040).
+- Welle 8 (Oberhausen, Rostock, Potsdam): recherchiert, Hubs folgen. Kassel und Hagen zurückgestellt (L-042).
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
 
 - Welle 5: Mannheim, Karlsruhe, Münster, Augsburg (Mönchengladbach und Gelsenkirchen zurückgestellt, L-036, L-037)
 - Welle 6: Braunschweig, Kiel (Aachen, Chemnitz und Magdeburg zurückgestellt, L-038, L-039)
-- Welle 7: Freiburg im Breisgau, Krefeld, Halle (Saale), Erfurt, Lübeck
-- Welle 8: Oberhausen, Rostock, Kassel, Hagen, Potsdam
+- Welle 7: Freiburg im Breisgau, Krefeld (Halle, Erfurt und Lübeck zurückgestellt, L-040)
+- Welle 8: Oberhausen, Rostock, Potsdam (Kassel und Hagen zurückgestellt, L-042)
 - Welle 9: Saarbrücken, Hamm, Ludwigshafen am Rhein, Oldenburg (Oldb), Mülheim an der Ruhr
 - Welle 10: Leverkusen, Darmstadt, Osnabrück, Solingen, Herne
 - Welle 11: Heidelberg, Paderborn, Neuss, Regensburg, Ingolstadt
@@ -51,7 +53,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 13: Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven
 - Welle 14: Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz
 - Welle 15: Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen
-- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz und Magdeburg, sobald die Quellen lesbar sind (L-032, L-036 bis L-039)
+- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel und Hagen, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042)
 
 ## Nicht in diesem Auftrag
 

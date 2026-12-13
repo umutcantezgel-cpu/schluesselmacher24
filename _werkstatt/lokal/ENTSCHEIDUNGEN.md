@@ -305,3 +305,32 @@ Hochschul- und Unternehmenszahlen. Für einen eigenen Hub reicht das nicht (R3, 
 Damit die Arbeit nicht stockt, beginnt die Recherche der Welle 7 schon jetzt, parallel zu den Hubs Braunschweig und
 Kiel. Kiel bekommt eine zweite Runde, weil www.kiel.de erlaubt ist und nur die Dokumentadressen aus der Suche veraltet
 waren.
+
+## L-040 · Halle (Saale), Erfurt und Lübeck zurückgestellt
+
+Halle: feuerwehr.halle.de beantwortet die robots.txt mit 500, m.halle.de mit 502; nach L-033 gesperrt. Eine Regel der
+Feuerwehr zu Depot, Schließung oder Zufahrt war nicht zu lesen. Erfurt: www.erfurt.de bricht die Verbindung ab, die
+Unterlagen von Feuerwehr und Denkmalbehörde sind nur aus Suchausschnitten bekannt. Lübeck: www.luebeck.de sperrt die
+Gruppe ClaudeBot mit `Disallow: /`, deshalb wurde dort nichts abgerufen. Lesbar waren in allen drei Städten nur
+Landesrecht und einzelne Zahlen ohne Stadtbezug zu Schließtechnik. Für einen eigenen Hub reicht das nicht (R3, R4). Die
+drei Städte stehen in Welle 16. Welle 7 bleibt bei Freiburg im Breisgau und Krefeld.
+
+## L-041 · Sicherungskarte in Kurzantwort und Auftrag
+
+Die Gegenprüfung der Welle 5 (Q1) hat bemängelt, dass Kurzantworten und Auftragsabschnitte Zylinder und Schlüssel
+„Ihrer Anlage“ anbieten, ohne den Nachweis zu nennen. Die Kurzantwort steht allein im Kopf der Seite und wird von
+Suchmaschinen und KI-Antworten oft ohne den Rest gezeigt. Ab Welle 5 nennt jeder neue Hub die Sicherungskarte in der
+Kurzantwort und im Lead des Auftragsabschnitts. Die vier Hubs der Welle 5 sind nachgezogen. Die älteren Hubs bleiben,
+wie sie sind; dort zeigt die Komponente „wege“ den Nachweis je Rubrik, und eine Freigabe wird sie ohnehin noch einmal
+prüfen. Eine Regel in `pruefung.ts` gibt es dafür nicht, weil der Wortlaut je Stadt verschieden ist.
+
+## L-042 · Kassel und Hagen zurückgestellt, Krefeld ohne Feuerwehrabschnitt
+
+Kassel: www.kassel.de, selbstauskunft.kassel.de und www1.kassel.de sperren ClaudeBot mit `Disallow: /`. Hagen:
+www.hagen.de bricht die Verbindung schon beim Abruf der robots.txt ab. In beiden Städten sind die Anschlussbedingungen
+der Feuerwehr nur aus Suchausschnitten bekannt, und eine Stadtquelle zu Denkmal oder Bestand war nicht zu lesen. Beide
+stehen in Welle 16 (R3, R4). Krefeld: Die Seiten der Feuerwehr auf www.krefeld.de liefern eine Sperrseite, die
+Anschlussbedingungen gibt es nur auf Drittseiten. Lesbar und belegt sind die Gestaltungssatzung Uerdingen mit
+Vorgaben für Haustüren, die Denkmalbereichssatzung Linn, der Bestand der Wohnstätte Krefeld mit Fluktuation, die
+Studierenden der Hochschule Niederrhein und die Wohnheimplätze am Hochschulort. Das trägt einen eigenen Hub ohne
+Feuerwehrabschnitt. Drittkopien der Krefelder Anschlussbedingungen werden nicht verwendet.

@@ -130,7 +130,7 @@ export const MANNHEIM: StadtHub = {
             },
             {
               titel: 'Freigabeantrag mindestens vier Wochen vorher',
-              text: 'Für die Bestellung von Umstellschloss und Freischaltelement mit der Schließung Mannheim braucht die Feuerwehr den unterschriebenen Freigabeantrag im Original. Die Aufnahme des Freischaltelements bestellt der Betreiber oder sein Errichter beim Schlosslieferanten.',
+              text: 'Für die Bestellung von Umstellschloss und Freischaltelement mit der Schließung Mannheim braucht die Feuerwehr den unterschriebenen Freigabeantrag im Original. Die Aufnahme des Freischaltelements bestellt der Betreiber oder sein Errichter beim Schlosslieferanten. Zieht die Feuerwehr dieses Element neben dem Depot, entriegelt das Depot und die Blitzleuchte geht an, ohne akustischen Alarm.',
               belege: ['ma-tab'],
             },
             {

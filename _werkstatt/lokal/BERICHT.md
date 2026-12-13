@@ -457,3 +457,70 @@ Rückfall), `_werkstatt/lokal/**`.
 | onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter Hannover 2041, Duisburg 1986, Bochum 1835, Wuppertal 1951, Bielefeld 1840 |
 | Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
 | Gleiche Sätze (Verhältnis ab 0,75, Ortsnamen maskiert) | ohne Befund außer Linktexten wie „Elektronische Zutrittslösungen“ |
+
+## Welle 5 · Mannheim, Münster, Karlsruhe, Augsburg (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Vier Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und eigenem
+Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Mönchengladbach und Gelsenkirchen sind zurückgestellt (L-036,
+L-037).
+
+| Stadt | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|
+| Mannheim | TAB BMA 26.02.2024, Merkblatt Steuerbescheinigung, Studierendenwerk, Universität | drei Bunde mit je höchstens drei Schlüsseln, Freigabeantrag vier Wochen vorher, Informationszentrale, Wechsel der Schließanlage, Kulturdenkmal und Steuerbescheinigung | keine |
+| Münster | TAB gültig ab 01.05.2026, Merkblatt Feuerwehrschließung, Altstadtsatzung, Erhaltungssatzungen, Universität, Studierendenwerk, Wohn+Stadtbau | Zylinder, die die Feuerwehr stellt, zwei Schlüsselsätze, Merkblatt-Varianten, Schranken, Prinzipalmarkt | keine |
+| Karlsruhe | TAB 24.04.2025 mit Anlage 1, Feuerwehrplan-Bestimmungen, Satzungen Durlach und Gutenbergplatz, Jahrbuch, KIT | Sabotagealarm alt und neu, zwei Sätze, Verbindung der Sätze, Umstellschloss, Haustüren in den Satzungen | keine |
+| Augsburg | gemeinsame TAB mit vier Landkreisen, Denkmalseite, Bauordnungsamt, Einsatzplan-Richtlinie, Kurzmitteilung 2023 | Schadensverzicht, Schlüsselschalter an Automatiktüren, Innentüren im Einzeldenkmal | keine |
+
+### Indexierbar
+
+Keiner (ML-001, ML-010).
+
+### Gegenprüfung (unabhängig, Unteragent mit Modell opus)
+
+Geprüft gegen R2, R3, R4, R8, R9, R11, R12, R13 und UWG an den lokalen Quelltexten, ohne eigene Abrufe.
+
+| Stufe | Befunde | Erledigt |
+|---|---|---|
+| MUSS | Mannheim M1: Folge zu den Wohnheimplätzen stützte sich auf ein Sonderjahr und versprach einen einzigen Termin | eingearbeitet; Vorjahr und Neubau stehen im Text, die Folge spricht vom Semesterbeginn im Herbst |
+| SOLL | Mannheim M2 (Denkmalabschnitt auf die Steuerbescheinigung begrenzt); Münster MS1 (Rat mit Erstinformationsstelle und allen Sicherungsbereichen), MS2 (Sicherungskarte im Auftrag); Karlsruhe K1 (Tabellen 401 und 403 im Beleg); Augsburg A1 (Schadensverzicht als Formularfeld, nicht als Pflicht ab dem vierten Schlüssel, in Titel, H2 und Beschreibung), A2 (Versicherungshinweis nach dem Formular), A3 (drei Personen oder Bereitschaftstelefon), A4 (Sicherungskarte); Q1 (Sicherungskarte in Kurzantwort und Auftrag) | alle eingearbeitet |
+| KANN | M3 bis M6, MS3 bis MS9, K2 bis K7, A5 bis A8, Q2 (Fachbegriffe), Q3 (gleiche Sätze) | eingearbeitet; Q2 in Mannheim mit dem Freischaltelement nachgezogen, das Umstellschloss erklärt die Mannheimer Quelle nicht und bleibt ohne eigene Erklärung |
+| offen | M7 und MS10: Zahlen von Studierendenwerk Mannheim (Ende 2023) und Wohn+Stadtbau (2022) sind nicht die neuesten Jahre | bleiben mit ihrem Stichtag stehen, eine neuere lesbare Quelle fehlt |
+
+Q1 gilt ab Welle 5 für jeden neuen Hub (L-041). Die älteren Hubs zeigen den Nachweis über die Komponente „wege“.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Münster: robots.txt zweimal gelesen; die Adresse wohn-stadtbau.de wurde geraten.
+- Karlsruhe: Wiederholte Abrufe nach 404; robots.txt zweimal gelesen; ein Abruf auf einem Host mit 401 (einmal, ohne
+  Datennutzung).
+- Augsburg: ein Abruf auf einem Host mit 403 (assets der Universität); die Startseite der Universität vor der Prüfung
+  der ClaudeBot-Gruppe abgerufen; www.wassersystem-augsburg.de ohne vorherige robots.txt abgerufen.
+- Mönchengladbach: Domain geraten. Gelsenkirchen: zwei PDF aus Suchtreffern zu Frage 6 abgerufen.
+
+Eigene Abrufe dieser Sitzung: zwei Websuchen zu Karlsruhe, robots.txt von aachen.de und chemnitz.de, drei HEAD-Abfragen
+auf kiel.de zur Prüfung der Belegadressen.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `mannheim`, `muenster-nordrhein-westfalen`, `karlsruhe`, `augsburg` | Ortsseiten zu den Hubs (L-001) |
+
+### Prüfungen (Endstand Welle 5, gemeinsam mit Welle 6 nach Merge mit main, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 467 Dateien, 7855 Tests bestanden, 2 übersprungen |
+| Hub-Tests | 15 Dateien, 880 Tests bestanden |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
+| Browser 320, 390, 1440 px | je Hub Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus; axe 0 Verstöße außer Karlsruhe bei 320 px: `target-size` an der Kopfsuche, in zwei Läufen (ML-015) |
+| Forced Colors | je Hub Konsole 0 |
+| onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter im Hauptteil Mannheim 2094, Münster 2320, Karlsruhe 2183, Augsburg 1912 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
+| Gleiche Sätze (Verhältnis ab 0,75) | nur kurze Wendungen und Linktexte |
