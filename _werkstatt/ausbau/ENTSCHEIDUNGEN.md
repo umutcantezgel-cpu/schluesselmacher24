@@ -2031,3 +2031,103 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Wirkung Startseite: 18 statt 21 Skripte, roh 841 statt 975 KB, das Register-Skript fehlt. LCP mobil in der Simulation 2,90 s (vorher 3,27 s, Leistung 90), mit echter Drosselung unverändert 1,82 s. Das Budget von 2,5 s ist noch nicht erreicht; Z-09 bleibt offen, das Budget bleibt (G8).
 - Sicherung: `src/bilder/register-grenze.test.ts` läuft den Importgraphen ab Layout und Startseite bis zu jeder Client-Grenze ab und schlägt an, sobald ein Client-Modul das Register erreicht (mit dem alten Import nachweislich rot). /warenkorb lädt das Register weiter, weil die Ansicht dort Produktbilder zeigt.
 
+### Livegang 48 (2026-12-13 06:38)
+
+- main per Fast-Forward auf 76d05142 (A-160), ausgeliefert ab 06:32:17. lauf.sh gegen die Grundlinie von Livegang 47: http.mjs, vergleich.mjs und vergleich-tief.mjs mit Exit 0, 244 Seiten mit Status 200, Sitemap 237, robots.txt gleich, fünf Nebendomains mit 308 auf www.
+- Sichtbarer Text nur auf den 14 erwarteten Seiten geändert (neun Kundenservice-, fünf Portalseiten): der Satz „Wir antworten persönlich.“ entfällt, die Widerrufsfrage trägt die Einschränkung der Belehrung, der Shop-Nachweis die Sicherungskarte. Startseite, /shop, /schluessel-einschicken und /autoschluessel mit gleichem Markup.
+- Produktion bei 390 und 1440 px: kein seitliches Scrollen, Zeichnungen DE-10 und DE-05 an ihrem Platz. Das Register-Skript steht nur im HTML von /warenkorb; auf den anderen Seiten holt es erst der Spätlader nach 2,5 s im Leerlauf (Vorladen des Warenkorbs, D-044), also nach dem ersten Bildschirm.
+
+## A-161 · Abschluss auf Auftrag „Alles finalisieren und live schalten“ (2026-12-13 09:50, Orchestrator)
+
+- Anlass: Auftrag des Nutzers vom 13.12. 09:37.
+- Entscheidung: Die Mission endet im Zustand „wartet“, nicht „abgeschlossen“. `mc.py state done` lehnt ab, solange
+  Kriterien der Stufen 1 und 2 offen sind (Z-04, Z-05, Z-09, Z-12). Keines davon wird zur Ausnahme umgedeutet, weil
+  jedes eine Angabe des Inhabers (MA-34, MA-88 bis MA-91) oder die Bereit-Meldung der Sitzung „Lokal“ braucht.
+- Entscheidung: Der Anker `.claude/rules/mission.md` entfällt (Kern XY, Missionsende). `mc.py uninstall` läuft nicht:
+  Es gibt keine `.mission/.installiert.json`, keinen Block in `CLAUDE.md` und keine Hooks in `.claude/settings.json`;
+  ein Lauf schriebe die Einstellungen nur neu (G10).
+- Entscheidung: „Live schalten“ heißt Livegang 49 mit dem Schaufenster-Schalter an. Der volle Betrieb (Schalter aus)
+  nähme echte Bestellungen, Zahlungen und Mails an und braucht vorher die Punkte aus `docs/LIVEGANG.md` „Was nicht
+  technisch ist“. Das entscheidet der Inhaber (MA-23, G5, G9, R10).
+- `docs/BERICHT.md` hat den Endstand mit „Was „live“ heute heißt“, `.mission/UEBERGABE.md` die Übergabe.
+- Code unverändert seit A-160 (volle Prüfung dort grün); dieser Commit ändert nur Akten, Bericht und den Anker.
+- Belege für den Bericht (13.12., nur lesend): Vercel Production führt die Variablen für Datenbank, Dateiablage,
+  Zahlung und Mail (nur Namen gelesen, keine Werte; MA-23 und `docs/LIVEGANG.md` beschreiben noch den Stand ohne
+  Datenbank). Startseite in Produktion (Livegang 48): 18 Skripte mit 841 944 Byte roh, davon React 234 188 und der
+  Router von Next 161 543 Byte.
+- Gegenprüfung des Berichts: Haiku-Prüfer mit 100 geprüften Aussagen, Haiku-Gegenprüfer bestätigte 3 von 5 Befunden
+  (fehlender Beleg für die Vercel-Variablen, unbelegte 386 KB, Livegang 35 bis 37 stehen in `STATUS.md`); alle
+  behoben, die zwei unscharfen Sätze zum Abschluss und zur Regel von `mc.py` umformuliert.
+
+### Livegang 49 (2026-12-13 10:05)
+
+- main per Fast-Forward von 76d05142 auf 8a262bc1 (A-161, nur Akten, Bericht und Anker; Code gleich A-160).
+- Deployment ausgeliefert ab 09:54:24. `livegang/lauf.sh` gegen die Grundlinie von Livegang 48: http, vergleich und
+  vergleich-tief mit Exit 0; 244 Seiten (Sitemap 237 + 7) mit nicht200 0 und ohneNoindex 0. Von 245 verglichenen Seiten
+  sind 226 bytegleich, bei allen 245 sind sichtbarer Text, Markup ohne Skripte und die Menge der Skriptdateien gleich;
+  die Abweichungen sind nur die Reihenfolge der Skript-Tags. robots.txt gleich, fünf Nebendomains 308 auf www.
+- Browser in Produktion bei 390 und 1440 px auf /, /kundenservice, /informationsportal, /shop, /schluessel-nach-code,
+  /ki-berater und /gibt-es-nicht: Status 200 (404 auf der Fehlerseite), kein seitliches Scrollen, 0 Konsolenfehler
+  außer dem 404 der Fehlerseite, überall `noindex, nofollow`.
+- Befund beim Ansehen, nicht neu: Die Hub-Kachel „Schließanlage“ zeigt den Platzhalter, weil A04 nicht im Register
+  steht; ebenso die Kachel „Motorradschlüssel“ (F02). Aufträge liegen in `gemini-json/prompts/14-A04-*` und
+  `14-F02-*`; im Bericht unter „Bekannte Grenzen“ und für den Nutzer unter „Für dich“ eingetragen.
+
+## A-162 · Runde 9: jeder Platzhalter bekommt ein Bild, Gemini mit Vorlage aus dem Netz (2026-12-13 11:20, Orchestrator)
+
+Auftrag des Nutzers (13.12., 10:10): alle Platzhalter mit passenden Bildern füllen; die KI sucht dazu Bilder im Netz,
+kopiert sie und lässt Gemini daraus eine eigene Variation erzeugen.
+
+- Bestand der Lücken in Produktion (Livegang 49, 66 Platzhalter-Glyphen auf allen Seiten): A04, F01, F02, L32, L36, die
+  16 Artikelarten K29 bis K44, die fünf Rubriken ohne Kategoriebild (Einsteckschlösser, Zusatzschlösser, Türschließer,
+  Vorhangschlösser, Schlüsseltresore), die zwei Schlüsseltresore im Shop, sechs Beispielfotos der Foto-Anleitungen
+  und zwei Stellen auf /kontakt.
+- Paket `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/` (Generator `werkzeuge/runde9.py`, neue Motive in
+  `runde9_neu.py`): 33 Zeilen, je Prompt mit Vorlage (`p/<ID>.txt`, beginnt „Attached is a reference photo“) und
+  ohne (`p/<ID>-ohne.txt`), Startblatt `START-CHROME.md` für Claude in Chrome mit den fünf Gemini-Konten.
+- Entscheidung: Vorlagen nur ohne jede Nutzungsbeschränkung, also CC0 oder gemeinfrei, gesucht über Wikimedia Commons
+  (Filter „Keine Einschränkungen“) und Openverse (Filter CC0 und Public Domain Mark); maßgeblich ist die Lizenz auf
+  der Bildseite der Quelle. Pexels, Unsplash und Pixabay fallen weg: Pixabay untersagt nach eigener Auskunft, Inhalte
+  in KI-Bildwerkzeuge einzuspeisen, Unsplash beschränkt in seinen Bedingungen die Nutzung für maschinelles Lernen und
+  KI, bei Pexels ist die Lage offen. Ein Bildschirmfoto der Vorlage geht in Gemini, nicht die Datei (R11, G11).
+- Entscheidung: Die Vorlage zeigt nur Bauform, Aufbau und Proportionen. Gemini erzeugt ein eigenes Bild mit eigenem
+  Blickwinkel, Licht, Grund und Oberflächen, ohne Marke, Schrift oder Aufkleber der Vorlage (Prüfpunkt 8). Adresse,
+  Lizenz und Urheber jeder Vorlage stehen im Protokoll und kommen beim Einlesen in `BILDRECHTE.md`.
+- Entscheidung: Ausgenommen bleiben `kontakt-eingang` (ein erzeugtes Bild der Fassade wäre erfunden, R4, R7) und
+  `kontakt-anfahrt` (Anfahrtskarte braucht Genauigkeit und klare Nutzungsrechte); beides liefert der Inhaber.
+  Die Markenartikel ABUS KeyGarage 787 und BURG-WÄCHTER Key Safe 30 SB bekommen das Symbolbild K27b einer
+  Bauform, kein nachgemachtes Produktfoto (wie A-130 und A-132, R12).
+- Entscheidung: K27b ersetzt das zurückgezogene K27a (A-132) nach Weg (a) aus MA-84: geschlossener Schlüsseltresor
+  als Packshot auf Weiß (Familie K wird im Bildrahmen freigestellt eingepasst), vier gerändelte Zahlenräder ohne
+  lesbare Ziffer, davor ein Schlüssel. Beim Einlesen bekommen beide Festartikel `bildId` K27, und
+  `OHNE_SYMBOLBILD` in `src/lib/festartikel.test.ts` wird leer. MA-84 gilt damit als (a) entschieden, solange der
+  Inhaber nichts anderes sagt.
+- Entscheidung: Die fünf Rubriken ohne Kategoriebild bekommen eigene Packshots K45a bis K49a auf Weiß im Format 1:1
+  wie K01 bis K14 (960 × 960); Ziel `KATEGORIE_BILD` in `src/lib/shop/kategorie-bild.ts`. Die Artikelarten K29a bis
+  K44a und K27b bleiben 4:3 wie K15 bis K28.
+- Entscheidung: Die Anleitungen „Schlüssel richtig fotografieren“ und „Autoschlüssel richtig fotografieren“ bekommen
+  Zeichnungen (E01a bis E06a, Tusche, Bleistift und Aquarell wie A04a), keine erzeugten Fotos. G-45 verlangt bis zu
+  den Fotos des Inhabers eine gezeichnete Anleitung, „ohne Fotos vorzutäuschen“ (MA-05, E07 in der Lückenanalyse).
+  Ziffern sind nur auf E02a und E05a erlaubt (eingeprägte Nummer, Prüfpunkt 9).
+- Entscheidung: Runde 9 ersetzt Runde 8 (gleiche 16 IDs K29a bis K44a, gleiche Zieldateien); `runde8/README.md` und
+  `runde8/START-CHROME.md` tragen den Hinweis „Abgelöst“. DE-H1 ist nicht dabei: kein Platzhalter, der Kopf von
+  /autoschluessel zeigt bis dahin H02; der Auftrag bleibt in Runde 6.
+- Reihenfolge: Teil 1 (Startseite und Leistungsseiten) zuerst, dann Shop, Rubriken, Anleitungen. Die Prompt-Adressen
+  zeigen auf `main`, darum zieht main per Fast-Forward nach (nur Werkstatt-Dateien, Code unverändert).
+- Gegenprüfung (Workflow, zwei Haiku-Prüfer mit je einem Haiku-Gegenprüfer): 20 Befunde, alle bestätigt; 19 behoben:
+  Zeichnungen statt Fotos (G-45), Zahlenräder ohne lesbare Ziffern (MA-84), K27b auf Weiß, Rubrikbilder 1:1, Runde 8
+  abgelöst, Ziele nach dem Code (A04 `aufgaben.ts`, F01 nur Startseite, F02 Startseite und /autoschluessel, L32 und L36
+  über KOPFBILD und KACHELBILD, K27 mit Testausnahme, Tutorials mit `steps[n].image`), WEISS bei A04a, Ausweichregel
+  für K3, DE-H1- und LAGE-Reste aus dem Startblatt entfernt, Qualitätsfeld der Zeichnung A04a ohne Fotobegriffe, E05a
+  einheitlich „eingeprägt“. `runde9.py --pruefen` prüft jetzt W gegen WEISS, die Kürzel, die Ziffern-Ausnahme und
+  dass Teil 4 gezeichnet ist.
+- Nicht übernommen: „Reide“ im Alt-Text von E02a sei falsch. Die Reide ist der Griff des Schlüssels (englisch bow),
+  passt also zum Prompt. Die gekürzte Klassenspalte und die zwei gleichen Kontaktzeilen betreffen nur die
+  Erhebungsliste im Arbeitsordner, nicht das Paket.
+- Nachprüfung (Workflow, Haiku-Nachprüfer und Haiku-Gegenprüfer): die zehn Sollpunkte der ersten Runde erfüllt bis auf
+  das verneinte „photographic“ im Qualitätsfeld der Zeichnungen (jetzt „matt paper look“); acht neue Befunde, sieben
+  bestätigt und behoben: Kontaktschatten bleibt beim WEISS-Satz für alle W-Zeilen, K29a bis K44a nennen das Entfernen
+  aus `BILD_FOLGT_RUNDE_8`, K27b-Prüfwort mit Schieber, E04a und E05a „von oben“ wie der Anleitungstext, E05a ohne
+  BART, E05a „debossed“ passend zu „eingeprägt“, E03a angelehnt ohne Hand wie Schritt 4 („aufstellen oder anlehnen“),
+  Schlüssel füllt das Bild fast ganz wie Schritt 2. Nicht übernommen: Hinweis „Abgelöst“ nach der Überschrift statt
+  in Zeile 1 (gewollt) und erneut „Reide“ (Griff, nicht Schaft).

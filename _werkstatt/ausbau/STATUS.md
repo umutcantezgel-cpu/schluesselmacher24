@@ -325,3 +325,8 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
   - Prüfung (a141): tsc 0, ESLint 0, Unit 449 Dateien mit 7552 Tests grün, Build 238 von 238, Browser 390 und 1440 px ohne Mangel, axe 0; Gegenprüfung läuft
   - Nächster Schritt: Livegang 37
 - 2026-12-13 00:10 · Livegang 37 live und geprüft (main 25055082): A-136, A-137, M1, A-141, F5g. Meilenstein M1 bestanden. A-142 Signaturmotive der Runde 7 im dunklen Band auf dem Branch (verify grün). Nächster Schritt: Z4 Meide-Liste, Livegang 38.
+- 2026-12-13 09:50 · A-161 Abschluss: Bericht auf Endstand, Anker entfernt, Mission „wartet“ (Abnahme 8/12; Z-04, Z-05, Z-09, Z-12 brauchen den Inhaber). Livegang 38 bis 48 stehen in ENTSCHEIDUNGEN. Nächster Schritt: Livegang 49 (nur Akten), Schaufenster bleibt an.
+- 2026-12-13 10:05 · Livegang 49 live und geprüft (main 8a262bc1, nur Akten): lauf.sh 0, 244 Seiten 200 mit noindex, Browser 390/1440 ohne Mangel. Mission wartet auf den Inhaber; Schaufenster bleibt an.
+- 2026-12-13 11:30 · A-162 Runde 9: Paket für alle 33 Platzhalter (Gemini mit Vorlage, nur CC0 oder gemeinfrei) auf dem Branch; Gegenprüfung läuft. Nächster Schritt: Befunde einarbeiten, main nachziehen, Startblatt liefern.
+- 2026-12-13 12:05 · A-162 nach Gegenprüfung (20 Befunde, 19 behoben): Anleitungsbilder als Zeichnungen (G-45), Zahlenräder ohne Ziffern (MA-84 a), Rubrikbilder 1:1, Runde 8 abgelöst. Nächster Schritt: Nachprüfung, main nachziehen, Startblatt liefern.
+- 2026-12-13 12:35 · A-162 Nachprüfung eingearbeitet (7 von 8 Befunden); Paket fertig. Nächster Schritt: main nachziehen, Livegang 50 prüfen, Startblatt liefern.

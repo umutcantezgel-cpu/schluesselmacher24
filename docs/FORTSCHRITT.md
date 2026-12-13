@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: A-160 geprüft (Quellen Kundenservice, Register aus dem Startseiten-Bündel); Abnahme 8 von 12 belegt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 49 (8a262bc1) live mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -13,7 +13,8 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. Mission „Portal und Sortiment“: docs/BERICHT.md, Rest nur mit Antworten des Inhabers (M2).
+1. Nichts ohne den Inhaber: Endstand in `docs/BERICHT.md`, Übergabe in `.mission/UEBERGABE.md`; der Missionsanker
+   ist entfernt (A-161). Mit seinen Antworten auf MA-34, MA-88 bis MA-91 geht es hier weiter.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
@@ -21,19 +22,36 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Datenschutzerklärung für Berater und Fristen, die Messregel, die Türöffnung, die PZ88-Zusatzschlüssel,
   den Schlüsseltresor, offene PRs, das Menü „Mehr“, Text für acht dünne Leistungsseiten, Praxisangaben für fünf Anleitungen und Datenblätter für sieben
   ABUS-Artikel. Standardannahme: Der heutige Text bleibt, bis du entscheidest. · blockiert: M2-T02 (ABUS), M2-T04.
+- **Ladezeit (MA-91):** Die Startseite braucht mobil 2,90 s in der Lighthouse-Simulation, mit echter Drosselung
+  1,82 s; das Budget sind 2,5 s. Frage: Zählt die echte Drosselung, oder soll ein Umbau mit weniger Skript im ersten
+  Bildschirm folgen? Standardannahme: Die Simulation zählt, Z-09 bleibt offen.
 - **PRs (MA-85):** Vorschlag:
-  - schließen: #974, #959, #970, #976, #977 (mit Ausnahme für die Hauptversionen);
+  - schließen: #959, #970, #976, #977 (Hauptversionen, G7; #974 ist schon zu);
   - behalten: #975;
   - zusammenführen: #884, #885;
   - liegen lassen: #958.
   Standardannahme: nichts schließen, bis du es sagst.
-- **Runde 8 (Bilder):** 16 Symbolbilder für die neuen Artikelarten (K29a bis K44a). Startblatt
-  `_werkstatt/redesign-paket-2026-12/gemini-json/runde8/START-CHROME.md` ganz in Claude in Chrome einfügen
-  (die Prompt-Adressen zeigen auf `main`). Standardannahme: Bis dahin zeigen sie den Platzhalter.
+- **Runde 9 (Bilder, A-162):** 33 Bilder für alle Platzhalter: Startseite (A04, F01, F02), L32, L36, die 16
+  Artikelarten, fünf Rubriken, die zwei Schlüsseltresore und sechs Zeichnungen für die Foto-Anleitungen (G-45). Startblatt
+  `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/START-CHROME.md` ganz in Claude in Chrome einfügen; es sucht
+  je Zeile eine Vorlage mit CC0 oder gemeinfrei und lässt Gemini ein eigenes Bild erzeugen. Danach das ZIP mit
+  Protokoll hier abgeben. Runde 8 und die Einzelaufträge für A04 und F02 gehen darin auf. Nicht dabei: Foto vom
+  Eingang und Anfahrtskarte auf /kontakt, die kommen von dir. Standardannahme: Bis dahin zeigen die Stellen den Platzhalter.
 - **Runde 7:** 23 Elemente kamen nicht an (GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080,
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-162: Runde 9 für alle Platzhalter (33 Zeilen). Entscheidung: Vorlagen nur mit CC0 oder gemeinfrei
+  (Commons, Openverse), weil Pexels, Unsplash und Pixabay die Nutzung mit KI beschränken; Kontakt-Fassade und
+  Anfahrtskarte bleiben beim Inhaber, Markenartikel bekommen das Symbolbild K27b (Rändelräder ohne Ziffern, MA-84 a),
+  die Foto-Anleitungen Zeichnungen (G-45); Runde 8 ist abgelöst.
+- 2026-12-13 · Livegang 49: main auf 8a262bc1 (nur Akten), lauf.sh gegen Livegang 48 ohne Abweichung, 244 Seiten 200
+  mit noindex, Produktion bei 390 und 1440 px ohne Mangel; Platzhalter A04 und F02 auf der Startseite unter „Für dich“.
+- 2026-12-13 · A-161: Abschluss auf Auftrag „Alles finalisieren und live schalten“. Entscheidung: Zustand „wartet“
+  statt „abgeschlossen“, weil Z-04, Z-05, Z-09 und Z-12 den Inhaber brauchen; Anker `.claude/rules/mission.md` entfernt;
+  Livegang 49 mit Schaufenster, den vollen Betrieb schaltet der Inhaber (MA-23).
+- 2026-12-13 · Livegang 48: main auf 76d05142, lauf.sh gegen Livegang 47 ohne Abweichung außer den 14 gewollten
+  Textstellen; 244 Seiten 200, Nebendomains 308; Produktion bei 390 und 1440 px geprüft.
 - 2026-12-13 · A-160: Z-03 belegt: 227 Kundenservice-Aussagen mit Quelle (`.mission/RECHERCHE-Z03.md`), drei Stellen
   berichtigt, „Wir antworten persönlich“ ohne Quelle gestrichen. Entscheidung: Das Bildregister bleibt auf dem Server;
   Leerzustand und Alert bekommen ihr Bild vom Aufrufer, die Artikelkachel steht ohne `'use client'`. Startseite 18

@@ -1,5 +1,7 @@
 # Runde 8 · Symbolbilder der Artikelarten (M5-T05, Stand 13.12.2026)
 
+> **Abgelöst durch Runde 9 (A-162, 13.12.2026):** Diese 16 Aufträge stehen mit Vorlage aus dem Netz in `gemini-json/runde9/`. Runde 8 nicht mehr ausführen.
+
 16 Bildaufträge für die Artikelarten aus M5, für die das Bildregister noch kein passendes Symbolbild hat
 (Liste `BILD_FOLGT_RUNDE_8` in `src/lib/festartikel.test.ts`). Zehn weitere Artikelarten zeigen schon ein
 vorhandenes Symbolbild (K09 bis K13). Ablauf wie Runde 6: `START-CHROME.md` ganz in Claude in Chrome einfügen.

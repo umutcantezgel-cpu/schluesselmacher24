@@ -61,6 +61,6 @@ Ohne Antwort gilt die Vorgabe aus `MENSCHEN.md`; nichts davon hält den Start au
 | Informationsportal und Kundenservice (Mission M1) | erledigt (A-139, A-140) |
 | KI-Berater vollständig: alle Seiten im Gedächtnis, Zugänge aus Suche, Kundenservice und Portal, Modelldateien geprüft | erledigt (A-141); weitere Themenkarten aus Jury und Fragenbatterie folgen |
 | Mission „Portal und Sortiment“ M2 bis M7: dünne Seiten vertiefen (68 unter 300 Wörtern, darunter `/ratgeber` mit 272), Sortiment und Herstellerkacheln, Seiten für Einrichtungen und größere Kunden | offen, `.mission/` |
-| Bilder: Rest der Runde 6 nachbestellen (A04, L32a, L36b, F01a, F02a, DE-H1; K27 neu mit erkennbarem Zahlenschloss); Runde 7 einlesen und einbauen | Runde 7 (100 Aufträge, A-133) liegt beim Nutzer für den Chrome-Lauf |
+| Bilder: alle Platzhalter (A04, F01, F02, L32, L36, K29 bis K44, K27 neu mit Rändelrädern, fünf Rubriken, Zeichnungen für die zwei Foto-Anleitungen) in Runde 9; DE-H1 bleibt im Paket der Runde 6 (kein Platzhalter, der Kopf von /autoschluessel zeigt H02); Runde 7 einlesen und einbauen | Runde 9 (33 Aufträge, A-162) und Runde 7 (100 Aufträge, A-133) liegen beim Nutzer für den Chrome-Lauf |
 | Galerie-Vorschau mit Zeile „Symbolbild“, sobald Festartikel Galeriefotos bekommen | heute nicht erreichbar |
 | Node 24 vor April 2027; npm audit (8 Meldungen in Payload-Abhängigkeiten) mit dem nächsten Payload-Minor; CI-Actions v4 laufen auf Node 20 (PR #884, #885); pdfkit 0.21 (PR #975) mit Vergleich der PDF-Ausgaben übernehmen | offen |
