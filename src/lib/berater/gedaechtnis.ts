@@ -10,6 +10,7 @@ import { formatCents } from '@/lib/format';
 import { erreichbarkeit, erreichbarkeitSatz } from '@/lib/erreichbarkeit';
 import type { Guide, Rubrik, ServicePage, Settings, StandardArticle, Tutorial, VehicleMake } from '@/lib/types';
 
+import { branchenKarten } from './branchen-karten';
 import { dateiZuKarten, type Karte } from './karten';
 import {
   anleitungKarten,
@@ -206,6 +207,7 @@ export function gedaechtnis(quellen: WissensQuellen): Karte[] {
     ...anleitungKarten(quellen.anleitungen ?? []),
     ...lexikonKarten(),
     ...normKarten(),
+    ...branchenKarten(),
     ...kundenserviceKarten(settings, { zahlarten: quellen.zahlarten ?? null }),
     ...seitenfragenKarten(quellen.seitenfragen ?? []),
     ...seitenKarten(quellen.seiten ?? []),
