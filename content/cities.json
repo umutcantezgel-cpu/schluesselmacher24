@@ -1591,5 +1591,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "wolfsburg",
+    "slug": "wolfsburg",
+    "city": "Wolfsburg",
+    "state": "Niedersachsen",
+    "gemeindeschluessel": "03103000",
+    "localIntro": "Für Wolfsburg fertigen wir Schließanlagen und die Halbzylinder fürs Feuerwehr-Schlüsseldepot in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die beiden Depottypen der Berufsfeuerwehr, die Freigabe der Feuerwehrzylinder und was die Erhaltungssatzungen für Fallersleben und Detmerode zu Türen und Toren sagen. In Wolfsburg arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Wolfsburg: Zwei Depots, alte Türen",
+      "description": "Welche Schlüssel in Wolfsburg ins Depot vom Typ 3 oder 1 dürfen, wie Feuerwehrzylinder freigegeben werden und was Fallersleben und Detmerode für Türen regeln.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
