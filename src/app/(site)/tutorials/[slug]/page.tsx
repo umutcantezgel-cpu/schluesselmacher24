@@ -6,10 +6,12 @@ import { seoAdresse } from '@/lib/seo/kanonisch';
 import { areaByKey } from '@/lib/navigation';
 import { videosFreigegeben } from '@/lib/tutorials/freigabe';
 import { tutorialIndexierbar, tutorialPfad, videoDaten } from '@/lib/tutorials/tutorials';
+import { tutorialWissen } from '@/lib/tutorials/wissen';
 import { PageHeader } from '@/components/layout/page-header';
 import { TUTORIAL_BILD } from '@/lib/ratgeber-bilder';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { TutorialInhalt } from '@/components/tutorial/tutorial-inhalt';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 import { ZylinderKaufAbschnitt, ladeKaufdaten, type Zylinderkaufweg } from '@/components/shop/zylinder-kauf-abschnitt';
 
 /** Nur veröffentlichte Tutorials erzeugen eine Seite (FA-INHALT-01). */
@@ -88,6 +90,8 @@ export default async function TutorialPage(props: { params: Promise<{ slug: stri
         ratgeber={guide ? { href: `/ratgeber/${guide.slug}`, label: guide.title } : null}
         videosFrei={videosFrei}
       />
+      {/* Fachbegriffe aus dem Text der Anleitung, im Wortlaut des Lexikons (M2-T04) */}
+      <LeistungsWissen wissen={tutorialWissen(tutorial.slug)} tone="muted" />
       {/* Direkt bestellen (Plan „Direkt kaufen“ 12/2026): nur bei Tutorials zu einem bestellbaren Zylinder */}
       {kauf && kaufDaten && <ZylinderKaufAbschnitt daten={kaufDaten} id="kaufen" wege={kauf.wege} lead={kauf.lead} />}
     </>

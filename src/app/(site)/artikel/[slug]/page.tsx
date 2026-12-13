@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { EIGENE_ARTIKELSEITEN } from '@/lib/artikel-seiten';
+import { artikelWissen } from '@/lib/shop/artikel-wissen';
+import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 
 import {
   artikelAnfragePfad,
@@ -415,6 +417,9 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
           </div>
         </ArtikelWahl>
       </Section>
+
+      {/* Fachbegriffe aus Name und Merkmalen des Artikels, im Wortlaut des Lexikons (M2-T02) */}
+      <LeistungsWissen wissen={artikelWissen(article.slug)} />
 
       <Section tone="muted" tight labelledBy="weiter-titel">
         <SectionHeading id="weiter-titel" title="Weiter im Shop" />

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RubrikAnfrageKontext } from '@/components/kundenservice/anfrage-kontext';
 
 import { getPageContent, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
@@ -67,6 +68,8 @@ export default async function SchluesselNachVorlageAnfragePage() {
         />
 
       </div>
+
+      <RubrikAnfrageKontext id="schluessel-nach-vorlage" />
 
       <Section tone="muted" labelledBy="verwandte-bereiche">
         <SectionHeading id="verwandte-bereiche" title="Verwandte Bereiche" />

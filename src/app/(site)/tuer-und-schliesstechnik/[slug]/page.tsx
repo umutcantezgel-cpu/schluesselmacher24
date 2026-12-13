@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation';
 
 import { getServicePage, getServicePages, getSettings } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
+import { leistungsWissen } from '@/lib/leistungen/wissen';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { AbschlussBand } from '@/components/leistung/abschluss-band';
+import { LeistungsWissen, zeigtWissen } from '@/components/leistung/leistungs-wissen';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { PageHeader } from '@/components/layout/page-header';
@@ -112,9 +114,16 @@ export default async function ServiceDetailPage(props: PageProps) {
   const foto = page.image.bild?.url ? page.image.bild : undefined;
 
   // Flächen wechseln: Umfang weiß, danach abwechselnd in der Folge, in der die Abschnitte wirklich erscheinen
-  // (Kaufen, Artikel, Weitere, Passende Seiten; A-118).
+  // (Kaufen, Artikel, Normen und Begriffe, Weitere, Passende Seiten; A-118, A-145).
   const zeigtKauf = !!(kaufwege && kaufDaten && zeigtKaufabschnitt(kaufwege, kaufDaten, { ziehschutz: page.slug === 'schutzbeschlaege' }));
-  const [toneKauf, toneArtikel, toneWeitere, toneLinks] = wechselndeFlaechen([zeigtKauf, !!artikelTreffer, others.length > 0, true]);
+  const wissen = leistungsWissen(page.slug);
+  const [toneKauf, toneArtikel, toneWissen, toneWeitere, toneLinks] = wechselndeFlaechen([
+    zeigtKauf,
+    !!artikelTreffer,
+    zeigtWissen(wissen),
+    others.length > 0,
+    true,
+  ]);
 
   return (
     <>
@@ -184,6 +193,9 @@ export default async function ServiceDetailPage(props: PageProps) {
 
       {/* Artikel der passenden Shop-Kategorie, sobald veröffentlichte da sind */}
       <KategorieArtikelAbschnitt id="artikel" treffer={artikelTreffer} tone={toneArtikel} />
+
+      {/* Normen und Fachbegriffe zur Leistung, nur wo die Zuordnung eindeutig ist (M2-T05) */}
+      <LeistungsWissen wissen={wissen} tone={toneWissen} />
 
       {/* Weitere Leistungen des Bereichs: Haarlinienliste, ganze Zeile ist der Link */}
       {others.length > 0 && (

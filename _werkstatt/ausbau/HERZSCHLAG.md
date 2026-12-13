@@ -1,8 +1,8 @@
 # HERZSCHLAG
-Zeit: 2026-12-13 00:14 MEZ
+Zeit: 2026-12-13 01:01 MEZ
 Sitzung: baa008e3 (Branch claude/charming-heisenberg-q4ocfc), Nachfolge von 47fcf878
-Zustand: Es läuft MISSION CONTROL XY ohne Jury; die Pflichtprüfung ist der Skill verify. Livegang 37 ist live und geprüft, Meilenstein M1 bestanden. A-142 (Signaturmotive der Runde 7 im dunklen Band) liegt auf dem Branch. A-143 (Meide-Liste: Maske nur im ersten Abschnittskopf, keine Pillenknöpfe) ist im Arbeitsbaum; ESLint und die volle Testreihe laufen.
-Stand Livegang: Livegang 37 (25055082) ist live. Livegang 38 (A-142, A-143) folgt nach grüner Prüfung.
-Etappe und Welle: Z4 Meide-Liste, dann Livegang 38, danach Z5 Signaturmomente und Z6 (M2).
-Letzter grüner Commit: 0937acdc (tsc 0, Unit 147 gezielt, Build, Browser 16 Ansichten ohne Mangel)
+Zustand: Es läuft MISSION CONTROL XY ohne Jury; die Pflichtprüfung ist der Skill verify. Livegang 39 (b446afa8) ist live und geprüft. A-146 (Anleitungen), A-147 (Ratgeber) und A-148 (Festartikel, Fachbegriffe) liegen auf dem Branch.
+Stand Livegang: Livegang 39 (b446afa8) ist live. Livegang 40 (A-146 bis A-148) folgt nach vollem ESLint und voller Testreihe.
+Etappe und Welle: Z6 (M2): als Nächstes Livegang 40, dann T02 Herstellerangaben und T07 Slop-Prüfung; danach Z5 und Z7.
+Letzter grüner Commit: c53aa468 (tsc 0, ESLint gezielt 0, Unit 86 gezielt, Build, Browser 6 Ansichten ohne Mangel)
 ARBEITSBRANCH: claude/charming-heisenberg-q4ocfc (frühere Branches claude/elegant-edison-u1ikcu und claude/lucid-maxwell-yjlzn0 nicht löschen)

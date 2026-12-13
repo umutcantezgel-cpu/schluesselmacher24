@@ -1,0 +1,353 @@
+{
+  "_hinweis": "Vertiefung der Ratgeber (M2-T03, A-147). Die Abschnitte stehen nach dem Text aus dem Backend. Jede Aussage ist in den Quellen belegt; Zahlen müssen in einer Quelle im Repo stehen (Test vertiefung.test.ts).",
+  "zylinder-richtig-ausmessen": [
+    {
+      "heading": "Welche Bauform eingebaut ist",
+      "text": "Sehen Sie vor dem Messen nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Das ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Ein Knaufzylinder hat innen einen Drehknauf, dort ist Maß B die Knaufseite. Ein Halbzylinder hat nur einen Schlüsselkanal und sitzt etwa an Garagentoren oder Technikschränken. Bei ihm messen Sie nur die Schlüsselseite, ein Maß B gibt es nicht.",
+      "quelle": [
+        "content/lexikon.json#doppelzylinder",
+        "content/lexikon.json#knaufzylinder",
+        "content/lexikon.json#halbzylinder"
+      ]
+    },
+    {
+      "heading": "Zwei Maße, nicht die Gesamtlänge",
+      "text": "Die Länge eines Profilzylinders wird mit zwei Zahlen angegeben, zuerst außen, dann innen. Die Angabe 31/40 bedeutet 31 Millimeter außen und 40 Millimeter innen, zusammen 71 Millimeter. Für die Bestellung brauchen wir beide Maße, denn jede Seite wird für sich ab der Mitte der Stulpschraube gemessen. Notieren Sie die Maße deshalb immer getrennt und in dieser Reihenfolge, auch wenn Sie die Gesamtlänge schon kennen.",
+      "quelle": [
+        "content/lexikon.json#mass-a-und-b",
+        "content/lexikon.json#stulpschraube"
+      ]
+    },
+    {
+      "heading": "Zylinder ausbauen und nachmessen",
+      "text": "Sitzt der Zylinder so, dass Sie nicht sauber messen können, bauen Sie ihn aus. Lassen Sie die Tür offen und drehen Sie die Stulpschraube in der schmalen Kante der Tür heraus. Drehen Sie den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht, und ziehen Sie den Zylinder am Schlüssel heraus. Den ausgebauten Zylinder legen Sie an ein Lineal und messen von der Mitte des Gewindes für die Stulpschraube bis zu beiden Enden.",
+      "quelle": [
+        "content/lexikon.json#stulpschraube",
+        "content/lexikon.json#schliessbart",
+        "content/cylinder-catalog.json#measuringInfo"
+      ]
+    },
+    {
+      "heading": "Überstand und Schutzbeschlag",
+      "text": "Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein Schutzbeschlag umgibt den Zylinder und schützt Zylinder und Schloss vor Ziehen und Abbrechen. Er wird von innen durch die Tür verschraubt. Manche Schutzbeschläge haben eine Zylinderabdeckung, die die Stirnseite bis auf den Schlüsselkanal abdeckt. Ob Beschlag und Abdeckung passen, hängt von Tür und Zylinderlänge ab. Planen Sie einen neuen Beschlag deshalb zusammen mit dem Zylinder. Nach DIN 18257 sind Schutzbeschläge in die Klassen ES 0 bis ES 3 eingeteilt.",
+      "quelle": [
+        "content/lexikon.json#schutzbeschlag",
+        "content/lexikon.json#zylinderabdeckung",
+        "content/normen.json#din-18257"
+      ]
+    },
+    {
+      "heading": "Mehrere Türen mit einem Schlüssel",
+      "text": "Sollen etwa Haustür und Kellertür mit demselben Schlüssel schließen, bestellen Sie gleichschließende Zylinder. Jeder mitgelieferte Schlüssel öffnet dann jede Tür der Bestellung. Die Zylinder dürfen verschiedene Bauformen und Längen haben. Messen Sie deshalb jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Wichtig ist, dass alle Zylinder zusammen gefertigt werden. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage.",
+      "quelle": [
+        "content/lexikon.json#gleichschliessend",
+        "content/lexikon.json#mass-a-und-b"
+      ]
+    },
+    {
+      "heading": "Genormte Maße beim Austausch",
+      "text": "Profilzylinder sind nach DIN 18252 in ihren Maßen genormt. Ein Zylinder nach dieser Norm passt deshalb in Schlösser und Beschläge, die dafür vorgerichtet sind. Beim Austausch zählen vor allem die beiden Längen ab der Mitte der Stulpschraube. Die Bauform und die Funktion wählen Sie dazu passend, etwa einen Doppelzylinder mit Not- und Gefahrenfunktion, wenn die Tür von außen zu öffnen sein soll, während innen ein Schlüssel steckt.",
+      "quelle": [
+        "content/normen.json#din-18252",
+        "content/lexikon.json#not-und-gefahrenfunktion"
+      ]
+    }
+  ],
+  "welche-schliessanlage-passt": [
+    {
+      "heading": "Drei Fragen vor der Planung",
+      "text": "Welche Anlage passt, hängt davon ab, wer welche Türen öffnen soll. Klären Sie deshalb zuerst drei Dinge. Wer braucht Zugang zu welcher Tür? Gibt es Türen, die alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum? Und kommen in den nächsten Jahren Türen, Nutzer oder Gebäude dazu? Sagen Sie uns das auch, wenn noch nichts entschieden ist. Danach richtet sich, wie viele Plätze im Schließplan frei bleiben.",
+      "quelle": [
+        "content/lexikon.json#schliessanlage",
+        "content/systemerklaerungen.json#schliesssysteme"
+      ]
+    },
+    {
+      "heading": "Der Schließplan als Grundlage",
+      "text": "Der Schließplan ist die Übersicht der Anlage. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Der Plan wird vor der Fertigung abgestimmt und ist danach die Grundlage für jede Erweiterung. Bleiben dort Plätze frei, lassen sich später Türen und Nutzer ergänzen. Ohne diese Reserve muss eine Anlage unter Umständen neu aufgebaut werden.",
+      "quelle": [
+        "content/lexikon.json#schliessplan",
+        "content/systemerklaerungen.json#schliesssysteme"
+      ]
+    },
+    {
+      "heading": "Sicherungskarte und Nachschlüssel",
+      "text": "Zur Anlage gehört eine Sicherungskarte. Auf ihr steht die Nummer, nach der Nachschlüssel und weitere Zylinder gefertigt werden. Sie ist zugleich der Nachweis, dass Sie nachbestellen dürfen. So kann niemand ohne Ihre Zustimmung Schlüssel bestellen. Bewahren Sie Karte und Schließplan getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
+      "quelle": [
+        "content/lexikon.json#sicherungskarte",
+        "content/lexikon.json#schliessanlage",
+        "content/lexikon.json#schliessplan"
+      ]
+    },
+    {
+      "heading": "Wenn ein Schlüssel verloren geht",
+      "text": "In einer Hauptschlüsselanlage öffnet jeder Nutzerschlüssel nur die Türen, die diese Person braucht. Geht er verloren, hält sich der Aufwand deshalb in Grenzen. Ein Hauptschlüssel öffnet dagegen viele Türen. Geht er bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden. Bei elektronischen Systemen sperren Sie stattdessen das Medium. Bei einem Onlinesystem wirkt die Sperre, ohne dass jemand zur Tür geht, bei einem Offlinesystem wird sie an jede betroffene Tür gebracht.",
+      "quelle": [
+        "content/lexikon.json#hauptschluessel",
+        "content/systemerklaerungen.json#schliesssysteme",
+        "content/lexikon.json#online-offline-system"
+      ]
+    },
+    {
+      "heading": "So läuft die Bestellung bei uns",
+      "text": "Im Konfigurator legen Sie die Zylinder je Tür und die Schlüssel je Person an. Danach sehen Sie im Schließplan, welcher Schlüssel welche Tür öffnet. Sie bestellen mit Preis oder fragen ein Angebot an. Die Werkstatt prüft den Plan und fertigt die Anlage. Weitere Zylinder mit derselben Schließung gibt es später, wenn die Schließung hinterlegt ist.",
+      "quelle": [
+        "content/rubriken.json#schliessanlage",
+        "content/lexikon.json#gleichschliessend"
+      ]
+    }
+  ],
+  "schluesselcode-finden": [
+    {
+      "heading": "Was der Code ist",
+      "text": "Der Schlüsselcode ist eine Nummer, nach der sich ein Schlüssel anfertigen lässt, ohne dass ein Muster vorliegt. Sie müssen Ihren Schlüssel dafür weder einschicken noch fotografieren. Auf der Seite Schlüssel nach Code stehen alle Codelinien, die wir fertigen, mit Hersteller, Codebereich und Preis. Wählen Sie die Linie, die zu Hersteller und Code Ihres Schlüssels passt.",
+      "quelle": [
+        "content/lexikon.json#schluesselcode",
+        "content/tutorials.json#so-funktioniert-schluessel-nach-code"
+      ]
+    },
+    {
+      "heading": "Codekarte bei Fahrradschlössern",
+      "text": "Manchen Schlössern liegt beim Kauf eine Codekarte bei, zum Beispiel Fahrradschlössern. Auf ihr steht die Schlüsselnummer, nach der sich Ersatzschlüssel anfertigen lassen. Für ein Fahrrad gibt es keinen Fahrzeugschein. Als Nachweis genügt deshalb der Kaufbeleg oder die Codekarte des Schlosses.",
+      "quelle": [
+        "content/lexikon.json#codekarte"
+      ]
+    },
+    {
+      "heading": "Geschützte Profile",
+      "text": "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab.",
+      "quelle": [
+        "content/lexikon.json#geschuetztes-profil",
+        "content/lexikon.json#sicherungskarte"
+      ]
+    },
+    {
+      "heading": "Ihre Berechtigung bei der Bestellung",
+      "text": "Bei jeder Bestellung nach Code bestätigen Sie, dass Sie den Schlüssel nachmachen lassen dürfen. Sie geben den Code ein, wählen die Stückzahl und bezahlen. Bei geschützten Profilen laden Sie zusätzlich ein Foto der Sicherungskarte hoch. Wir fertigen den Schlüssel in unserer Werkstatt, und er kommt per Post zu Ihnen.",
+      "quelle": [
+        "content/lexikon.json#schluesselcode",
+        "content/rubriken.json#schluessel-nach-code"
+      ]
+    },
+    {
+      "heading": "Unterlagen sicher aufbewahren",
+      "text": "Sicherungskarte, Codekarte und Schließplan gehören nicht an den Schlüsselbund. Bewahren Sie sie getrennt von den Schlüsseln auf. Dann gehen sie bei einem Verlust nicht mit verloren, und niemand kann mit dem Fund zugleich Nachschlüssel bestellen. Ohne Sicherungskarte ist eine Nachbestellung in der Regel nicht möglich.",
+      "quelle": [
+        "content/lexikon.json#sicherungskarte",
+        "content/lexikon.json#codekarte",
+        "content/lexikon.json#schliessplan"
+      ]
+    }
+  ],
+  "einbruchschutz-wo-anfangen": [
+    {
+      "heading": "Wo eine Tür nachgibt",
+      "text": "An einer Tür lohnt der Blick auf vier Stellen. Der Zylinder steht außen zu weit über und lässt sich greifen. Der Beschlag lässt sich von außen abschrauben. Das Schließblech im Rahmen ist schwach befestigt. Und die Tür ist nur an einem Punkt verriegelt. Prüfen Sie diese Stellen zuerst. Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt oder sich der Beschlag abschrauben lässt.",
+      "quelle": [
+        "content/lexikon.json#ziehschutz",
+        "content/lexikon.json#bohrschutz",
+        "content/lexikon.json#schliessblech",
+        "content/lexikon.json#mehrfachverriegelung"
+      ]
+    },
+    {
+      "heading": "Zylinder mit Zieh- und Bohrschutz",
+      "text": "Ziehschutz erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen. Bohrschutz erschwert das Aufbohren, weil gehärtete Stifte oder Einlagen im Zylinder sitzen. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. DIN EN 1303 bewertet den Widerstand gegen Aufbohren, Ziehen und andere Gewalt als Angriffswiderstand. Welche Klasse ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen.",
+      "quelle": [
+        "content/lexikon.json#ziehschutz",
+        "content/lexikon.json#bohrschutz",
+        "content/lexikon.json#verschlusssicherheit"
+      ]
+    },
+    {
+      "heading": "Schutzbeschlag statt einfacher Rosette",
+      "text": "Ein Schutzbeschlag umgibt den Zylinder außen und schützt Zylinder und Schloss vor Ziehen und Abbrechen. Er wird von innen durch die Tür verschraubt, damit sich das Außenschild nicht abschrauben lässt. Manche Schutzbeschläge haben eine Zylinderabdeckung als Kernziehschutz. DIN 18257 teilt Schutzbeschläge in vier Klassen der Einbruchhemmung ein, ES 0 bis ES 3. Welcher Beschlag passt, hängt vom Türblatt ab und davon, wie weit der Zylinder vorsteht.",
+      "quelle": [
+        "content/lexikon.json#schutzbeschlag",
+        "content/normen.json#din-18257"
+      ]
+    },
+    {
+      "heading": "Rahmen, Schließblech und Verriegelung",
+      "text": "In das Schließblech im Türrahmen greifen Falle und Riegel. Es nimmt die Kraft des Riegels auf und leitet sie in Rahmen und Wand. Ein stabiles, gut befestigtes Schließblech ist deshalb wichtig. Eine Mehrfachverriegelung schließt die Tür zusätzlich an mehreren Punkten entlang der Türkante. So verteilt sich die Kraft über die ganze Türhöhe, und Aufhebeln wird schwerer. Ob sich eine Tür zum Nachrüsten eignet, hängt von Tür und Rahmen ab. An Brandschutz-, Rauchschutz- und Fluchttüren kann eine falsche Nachrüstung die Zulassung der Tür kosten.",
+      "quelle": [
+        "content/lexikon.json#schliessblech",
+        "content/lexikon.json#mehrfachverriegelung"
+      ]
+    },
+    {
+      "heading": "Was eine RC-Klasse aussagt",
+      "text": "DIN EN 1627 klassifiziert die Einbruchhemmung von Türen, Fenstern und Abschlüssen in die Widerstandsklassen RC 1 N, RC 2 N und RC 2 bis RC 6. Je nach Klasse wird mit anderen Werkzeugsätzen und Prüfzeiten geprüft. Eine Klasse gilt für das geprüfte Bauteil als Ganzes, also etwa für die Tür mit Rahmen und Beschlägen. Ein Schutzbeschlag allein ergibt keine RC-Klasse. Fragen Sie bei einem Angebot nach dem Nachweis für die genannte Klasse.",
+      "quelle": [
+        "content/normen.json#din-en-1627",
+        "content/normen.json#din-18257"
+      ]
+    }
+  ],
+  "mechanisch-oder-elektronisch": [
+    {
+      "heading": "So arbeitet ein elektronischer Zylinder",
+      "text": "Ein elektronischer Zylinder hat die Bauform eines Profilzylinders und kommt statt des mechanischen Zylinders in das vorhandene Einsteckschloss. Er läuft mit Batterie, Kabel in der Tür sind in der Regel nicht nötig. Statt eines Schlüssels prüft er ein Medium. Ist es berechtigt, schließen Sie mit dem Knauf. Weil er mit Batterie läuft, gehört der Batteriewechsel in die Planung. Über die Auswahl entscheiden die Maße der Tür und der vorhandene Beschlag.",
+      "quelle": [
+        "content/lexikon.json#elektronischer-zylinder",
+        "content/systemerklaerungen.json#zutrittsbausteine"
+      ]
+    },
+    {
+      "heading": "Karte, Transponder, Smartphone oder PIN",
+      "text": "Karte und Transponder werden per Funk gelesen. Sie halten das Medium vor den Leser, und er prüft, ob Sie hinein dürfen. Ein solches Medium hat keinen Bart und lässt sich nicht nachfeilen. Mit dem Smartphone liegt die Berechtigung in einer App. Das ist praktisch, wenn jemand kurzfristig hinein muss, setzt aber voraus, dass alle ein geeignetes Gerät haben. Eine PIN tippen Sie an einer Tastatur ein. Mitnehmen müssen Sie nichts, dafür muss der Code geheim bleiben.",
+      "quelle": [
+        "content/systemerklaerungen.json#zutrittsbausteine",
+        "content/lexikon.json#transponder"
+      ]
+    },
+    {
+      "heading": "Rechte nach Gruppe und Zeit",
+      "text": "Elektronik kann mehr als auf und zu. Sie fassen Nutzer zu Gruppen zusammen, etwa Verwaltung, Werkstatt oder Reinigung, und pflegen die Rechte für die Gruppe. Eine Berechtigung kann ein Start- und ein Enddatum bekommen. Danach öffnet das Medium nicht mehr, auch wenn niemand es zurückgegeben hat. Zeitfenster legen fest, wann ein Medium öffnet, zum Beispiel für die Reinigung nur an bestimmten Abenden.",
+      "quelle": [
+        "content/systemerklaerungen.json#zutrittsbausteine"
+      ]
+    },
+    {
+      "heading": "Lokal oder online verwalten",
+      "text": "Bei einem Onlinesystem sind die Türen mit einer Verwaltungsstelle verbunden. Neue Rechte und Sperren wirken, ohne dass jemand zur Tür geht. Bei einem Offlinesystem übertragen Sie Berechtigungen direkt an der Tür, mit einem Programmiergerät oder einer Karte mit Verwaltungsrechten. Eine Sperre muss dann an jede betroffene Tür gebracht werden. Lokal ist einfacher und unabhängiger. Online macht bei vielen Türen und häufigen Änderungen deutlich weniger Arbeit.",
+      "quelle": [
+        "content/lexikon.json#online-offline-system"
+      ]
+    },
+    {
+      "heading": "Protokoll und Verantwortung",
+      "text": "Eine Zutrittskontrolle kann in einem Ereignisprotokoll festhalten, welches Medium wann an welcher Tür verwendet wurde. Damit entstehen personenbezogene Daten. Für ihre zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Klären Sie deshalb vor dem Aufbau, ob und wie lange ein Protokoll gebraucht wird.",
+      "quelle": [
+        "content/lexikon.json#zutrittskontrolle"
+      ]
+    },
+    {
+      "heading": "Vergleichen und anfragen",
+      "text": "Elektronische Zylinder lassen sich nach DIN EN 15684 vergleichen, sofern der Hersteller die Klassen angibt. Ein Klassifizierungsschlüssel beschreibt unter anderem Berechtigungssicherheit, Systemmanagement und Angriffswiderstand. Bei uns beschreiben Sie den Bedarf im Konfigurator: Objekt, Umfang, Medien, Verwaltung und Berechtigungen. Wir schauen uns die Türsituation an, sagen Ihnen, was technisch möglich ist, und Sie erhalten ein Angebot mit allen Kosten.",
+      "quelle": [
+        "content/normen.json#din-en-15684",
+        "content/rubriken.json#elektronische-schliesssysteme"
+      ]
+    }
+  ],
+  "schluessel-verloren-wohnung": [
+    {
+      "heading": "Zylinder tauschen, Schloss behalten",
+      "text": "Oft genügt es, den Zylinder zu tauschen, das Schloss selbst bleibt. Der Profilzylinder sitzt im Einsteckschloss und wird von der Stulpschraube in der schmalen Kante der Tür gehalten. Zum Ausbau lassen Sie die Tür offen und drehen die Schraube heraus. Dann drehen Sie den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht, und ziehen den Zylinder heraus. Ein neuer Zylinder kommt mit neuen Schlüsseln.",
+      "quelle": [
+        "content/lexikon.json#stulpschraube",
+        "content/lexikon.json#profilzylinder",
+        "src/app/(site)/ratgeber/[slug]/page.tsx",
+        "content/guides.json#schluessel-verloren-wohnung"
+      ]
+    },
+    {
+      "heading": "Vor der Bestellung messen",
+      "text": "Damit der neue Zylinder passt, brauchen wir zwei Maße ab der Mitte der Stulpschraube: Maß A nach außen und Maß B nach innen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Wie Sie genau vorgehen, steht im Ratgeber zum Ausmessen.",
+      "quelle": [
+        "content/lexikon.json#mass-a-und-b",
+        "content/guides.json#zylinder-richtig-ausmessen"
+      ]
+    },
+    {
+      "heading": "Gleich mit Not- und Gefahrenfunktion",
+      "text": "Bei der üblichen Ausführung lässt sich ein Doppelzylinder von außen nicht aufschließen, solange innen ein Schlüssel steckt. Mit Not- und Gefahrenfunktion geht das. Sinnvoll ist sie an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Tauschen Sie ohnehin den Zylinder, können Sie die Funktion gleich mitbestellen.",
+      "quelle": [
+        "content/lexikon.json#not-und-gefahrenfunktion",
+        "content/lexikon.json#doppelzylinder"
+      ]
+    },
+    {
+      "heading": "Wenn der Schlüssel zu einer Anlage gehört",
+      "text": "Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Ihr Schlüssel öffnet dann nicht nur Ihre Wohnungstür, sondern auch die gemeinsamen Türen, meist den Hauseingang. Einen Zylinder dieser Anlage können Sie nicht einfach durch einen beliebigen ersetzen, denn neue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Sprechen Sie deshalb zuerst mit Vermieter oder Hausverwaltung.",
+      "quelle": [
+        "content/lexikon.json#zentralschloss",
+        "content/lexikon.json#sicherungskarte",
+        "content/lexikon.json#schliessanlage"
+      ]
+    },
+    {
+      "heading": "Mehrere Türen mit einem Schlüssel",
+      "text": "Sind Haustür und Kellertür betroffen, können beide neuen Zylinder mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet dann jede Tür der Bestellung. Die Zylinder dürfen verschiedene Bauformen und Längen haben. Wichtig ist, dass alle zusammen gefertigt werden. Weitere Zylinder mit derselben Schließung gibt es später, wenn die Schließung hinterlegt ist.",
+      "quelle": [
+        "content/lexikon.json#gleichschliessend"
+      ]
+    }
+  ],
+  "autoschluessel-verloren-was-tun": [
+    {
+      "heading": "Welcher Schlüssel es war",
+      "text": "Für die Anfrage hilft es zu wissen, welche Art Schlüssel verloren ging. Ein Funkschlüssel verriegelt per Taste, im Gehäuse sitzen Sender, Batterie und meist der Transponder. Bei einem Klappschlüssel klappt der Bart auf Knopfdruck aus dem Gehäuse. Bei Keyless öffnen und starten Sie, ohne den Schlüssel in die Hand zu nehmen. Der Schlüssel dazu ist meist ein Smart Key ohne herausstehenden Bart. Beschaffung und Anlernen sind dabei aufwendiger als bei einem einfachen Funkschlüssel.",
+      "quelle": [
+        "content/lexikon.json#funkfernbedienung",
+        "content/lexikon.json#klappschluessel",
+        "content/lexikon.json#keyless"
+      ]
+    },
+    {
+      "heading": "Warum der neue Schlüssel angelernt wird",
+      "text": "Die Wegfahrsperre gibt den Motor nur frei, wenn sie einen bekannten Schlüssel erkennt. Dafür fragt das Fahrzeug beim Starten den Transponder im Schlüssel ab. Passt die Antwort nicht, bleibt der Motor aus, auch wenn der Bart passt und sich die Tür öffnen lässt. Ein neuer Schlüssel muss deshalb meist am Fahrzeug angelernt werden. Funk und Wegfahrsperre sind zwei getrennte Dinge und werden getrennt angelernt.",
+      "quelle": [
+        "content/lexikon.json#wegfahrsperre",
+        "content/lexikon.json#transponder"
+      ]
+    },
+    {
+      "heading": "Welche Unterlagen Sie brauchen",
+      "text": "Der Nachweis besteht aus einem amtlichen Ausweisdokument und der Zulassungsbescheinigung Teil I, dem Fahrzeugschein. Er ist auch dann nötig, wenn keine Schlüsselfotos vorliegen. Steht das Fahrzeug nicht auf Ihren Namen, kommt eine Vollmacht oder Bestätigung des Halters dazu. Das gilt auch für Leasing und Firmenfahrzeuge. Die Fahrzeugidentifizierungsnummer steht im Fahrzeugschein in Feld E und hat genau 17 Zeichen. In der Anfrage ist sie freiwillig. Die Prüfung des Nachweises findet vor Beginn der Arbeit statt.",
+      "quelle": [
+        "content/lexikon.json#berechtigungsnachweis",
+        "content/lexikon.json#fahrzeugschein",
+        "content/lexikon.json#vollmacht",
+        "content/lexikon.json#fahrzeugidentifizierungsnummer"
+      ]
+    },
+    {
+      "heading": "So läuft die Anfrage",
+      "text": "Sie wählen Marke, Modell, Baujahr und Schlüsselart und laden den Fahrzeugschein hoch. Sind alle Schlüssel verloren, entfallen die Schlüsselfotos. Die Anfrage ist kostenlos und unverbindlich, ohne Termin und ohne Zahlung. Wir prüfen Ihre Angaben und nennen Ihnen danach per E-Mail den verbindlichen Preis. Mit dem Link darin buchen Sie den Termin und leisten die Anzahlung, die voll auf den Preis angerechnet wird. Zum Termin zeigen Sie Ausweis und Fahrzeugschein.",
+      "quelle": [
+        "content/rubriken.json#autoschluessel"
+      ]
+    }
+  ],
+  "unterschied-kopie-und-programmierung": [
+    {
+      "heading": "Der passende Rohling",
+      "text": "Jede Kopie beginnt mit einem Rohling, also einem noch ungefrästen Schlüssel mit Kopf und Profil. Welcher Rohling passt, ergibt sich aus dem Profil im Querschnitt, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Erst danach wird die Schließung eingefräst. Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder.",
+      "quelle": [
+        "content/lexikon.json#schluesselrohling"
+      ]
+    },
+    {
+      "heading": "Transponder und Wegfahrsperre",
+      "text": "Ein Transponder ist ein kleiner Chip, der auf eine Abfrage per Funk antwortet. Passive Transponder beziehen ihre Energie aus dem Feld des Lesers, aktive haben eine eigene Batterie. Beim Starten fragt die Wegfahrsperre den Transponder ab. Kennt das Fahrzeug ihn nicht, springt der Motor nicht an, auch wenn der Bart passt. Deshalb muss ein neuer Schlüssel meist am Fahrzeug angelernt werden.",
+      "quelle": [
+        "content/lexikon.json#transponder",
+        "content/lexikon.json#wegfahrsperre"
+      ]
+    },
+    {
+      "heading": "Funk ist ein eigener Teil",
+      "text": "Die Funkfernbedienung verriegelt und entriegelt das Fahrzeug per Taste. Sie arbeitet getrennt von der Wegfahrsperre und wird auch getrennt angelernt. Daran erkennen Sie, wo ein Fehler liegt: Gehen die Tasten nicht, startet der Motor aber, liegt es am Funk. Im Gehäuse sitzen eine Platine mit Sender, eine Batterie und meist der Transponder.",
+      "quelle": [
+        "content/lexikon.json#funkfernbedienung"
+      ]
+    },
+    {
+      "heading": "Keyless und Smart Key",
+      "text": "Bei Keyless erkennt das Fahrzeug den Schlüssel auf kurze Entfernung. Die Türen entriegeln beim Anfassen des Griffs, gestartet wird per Knopf. Smart Key meint die Bauform, Keyless die Funktion. In vielen Smart Keys steckt ein kleiner Notschlüssel, mit dem Sie die Tür öffnen, wenn die Batterie leer ist. Zum Starten reicht er in der Regel nicht. Ob sich ein gebrauchter Smart Key übernehmen lässt, zeigt erst die Prüfung am Fahrzeug.",
+      "quelle": [
+        "content/lexikon.json#keyless",
+        "content/lexikon.json#notschluessel"
+      ]
+    },
+    {
+      "heading": "Wenn nur das Gehäuse kaputt ist",
+      "text": "Nicht jeder Schaden braucht einen neuen Schlüssel. Ist bei einem Klappschlüssel nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst. Für die Anfertigung eines Klappschlüssels braucht es ein Foto des ausgeklappten Bartes, denn nur dann sind Form und Einschnitte zu erkennen.",
+      "quelle": [
+        "content/lexikon.json#klappschluessel"
+      ]
+    }
+  ]
+}

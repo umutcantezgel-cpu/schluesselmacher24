@@ -227,9 +227,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "68 Seiten unter 300 Wörtern erhoben und nach Typ verteilt, 11 Ausnahmen begründet (RECHERCHE.md, onpage.json)",
+      "notes": "",
+      "done_at": "2026-12-12 23:19 UTC",
+      "done_ts": 1797117580.5405717
     },
     {
       "id": "M2-T02",
@@ -265,9 +267,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-147: 8 Ratgeber mit 41 belegten Abschnitten (454–714 Wörter); Entscheidung: kein Auffüllen bis 800 (R3)",
+      "notes": "",
+      "done_at": "2026-12-12 23:55 UTC",
+      "done_ts": 1797119706.2059934
     },
     {
       "id": "M2-T04",
@@ -284,9 +288,9 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
+      "status": "blocked",
       "evidence": "",
-      "notes": ""
+      "notes": "2026-12-12 23:47 UTC blocked: A-146: Begriffe in 8 Anleitungen, 3 über 300 Wörtern; Werkzeug, Dauer und Fehler nur mit Inhaberangaben (MA-89)"
     },
     {
       "id": "M2-T05",
@@ -303,9 +307,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-145: Normen und Fachbegriffe auf 11 Leistungsseiten, 9 über 300 Wörtern, Rest MA-88",
+      "notes": "",
+      "done_at": "2026-12-12 23:34 UTC",
+      "done_ts": 1797118494.8936272
     },
     {
       "id": "M2-T06",
@@ -322,9 +328,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-144: AnfrageKontext auf 9 Anfrageseiten, Ablauf/Unterlagen/Nachweis/Antwortweg aus Rubrikdaten; 6 von 9 über 300 Wörter",
+      "notes": "",
+      "done_at": "2026-12-12 23:28 UTC",
+      "done_ts": 1797118087.0505102
     },
     {
       "id": "M2-T07",
