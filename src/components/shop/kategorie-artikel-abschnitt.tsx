@@ -1,7 +1,7 @@
 import { Section, SectionHeading, type SectionProps } from '@/components/layout/section';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { ButtonLink } from '@/components/ui/button';
-import { ArtikelKachel } from '@/app/(site)/artikel/artikel-liste';
+import { ArtikelKachel } from '@/app/(site)/artikel/artikel-kachel';
 import { zuListenArtikel } from '@/app/(site)/artikel/artikel-ansicht';
 import { sortiereArtikel } from '@/lib/artikel';
 import { getCollection, getKategorien } from '@/lib/data';

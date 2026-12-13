@@ -36,6 +36,7 @@ import { SchrittPillen } from '@/components/ui/schritt-pillen';
 import { HinweisLeiste } from '@/components/ui/hinweis-leiste';
 import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { GlyphHakenKreis } from '@/components/visual/glyphen/haken-kreis';
@@ -279,7 +280,7 @@ export default async function HomePage() {
               ))}
             </dl>
             <WerkstattZeile {...werkstattAngaben(settings.company)} className="mt-4" />
-            <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface" bildId="DE-10">
+            <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface" bild={<KleineZeichnung bildId="DE-10" className="ml-auto self-center" />}>
               Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren Namen,
               brauchen wir zusätzlich eine Vollmacht des Halters.
             </Alert>

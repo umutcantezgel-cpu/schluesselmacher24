@@ -41,3 +41,9 @@
 - Normen 18 Einträge; die acht Pflichtnormen aus MISSION.md (DIN EN 1303, DIN 18252, DIN EN 179, DIN EN 1125, DIN EN 1627, DIN EN 12209, DIN EN 15684, DIN 14677) stehen bis auf DIN 14677 darin.
 - Ratgeber 8 (Backend, dazu Vertiefung aus dem Repo). Ziel 40. Produktion liest Ratgeber aus Payload; neue Beiträge brauchen deshalb einen Ort im Repo, ohne die Datenbank zu ändern (G3).
 - Dokumente als PDF: 9 Prüflisten der Branchen; Anleitungen (10) ohne PDF. Ziel 12 mit HTML-Seite.
+
+## Z-03 · Quellen der Kundenservice-Aussagen (13.12., A-160)
+- Tabelle aller 227 Aussagen der neun Kundenservice-Seiten mit Quelle, Prüfer, Gegenprüfung und Entscheidung: `.mission/RECHERCHE-Z03.md`.
+- Ergebnis: 189 mit Quelle belegt, 3 im Anfrageweg belegt, 6 im Kern belegt; 19 Handlungshinweise ohne Zusage, 1 Verweis auf die Rechtstexte.
+- Berichtigt: Widerrufsausschluss in den häufigen Fragen jetzt mit „eigens für Sie erzeugter Schließung“ wie die Belehrung; „Wir antworten persönlich“ an vier Stellen gestrichen (keine Quelle); Nachweis im Shop mit der Ausnahme geschützter Profile (AGB § 11 Abs. 1).
+- Nicht gehalten haben 13 Befunde der Prüfer: Ihre Quellen liegen im Bestellweg (Einsendeformular, Gehäuse-Einsendung), in der Vorgabe der Inhaberin (kostenlose Anfrage, Rest beim Termin), im Lexikon oder im Berater-Code.

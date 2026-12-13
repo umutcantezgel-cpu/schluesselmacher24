@@ -106,6 +106,8 @@ export function nachweisInWorten(rubrik: Pick<Rubrik, 'id' | 'ziel' | 'nachweis'
   if (rubrik.id === 'roller-und-kleinstfahrzeuge') {
     return 'Fahrzeugschein oder, bei Versicherungskennzeichen, ein Ersatznachweis';
   }
+  // Shop: Standardartikel ohne Nachweis; Schlüssel nach Code mit geschütztem Profil nur gegen die Karte (AGB § 11 Abs. 1).
+  if (rubrik.id === 'onlineshop') return 'Kein Nachweis beim Absenden, bei Schlüsseln mit geschütztem Profil die Sicherungskarte';
   if (rubrik.nachweis === 'keiner') return 'Kein Nachweis beim Absenden';
   return NACHWEIS_LABEL.get(rubrik.nachweis) ?? rubrik.nachweis;
 }

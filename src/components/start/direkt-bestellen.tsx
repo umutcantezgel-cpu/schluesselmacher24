@@ -6,7 +6,7 @@ import { Section, SectionHeading, type SektionsLink } from '@/components/layout/
 import { ButtonLink } from '@/components/ui/button';
 import { fotoDerStelle, mitFoto, type Bildstellenfotos } from '@/components/ui/bildstelle';
 import { Wischleiste } from '@/components/ui/wischleiste';
-import { ArtikelKachel, type ListenArtikel } from '@/app/(site)/artikel/artikel-liste';
+import { ArtikelKachel, type ListenArtikel } from '@/app/(site)/artikel/artikel-kachel';
 import { abPreisJeSystem } from '@/app/(site)/shop/kategorie-weg';
 import { formatCents } from '@/lib/format';
 import { SYSTEM_BILD, kategorieBildId } from '@/lib/shop/kategorie-bild';

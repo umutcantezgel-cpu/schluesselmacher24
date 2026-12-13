@@ -1,16 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { bildAusRegister } from '@/bilder/register';
-import { Bildrahmen } from '@/components/ui/bildrahmen';
+import { MomentBild } from '@/components/visual/moment-bild';
 import { NAV_AREAS } from '@/lib/navigation';
-
-/**
- * Bild der Fehleransicht: DE-09 aus dem Fusionslauf (T11). Bis es geliefert ist, steht hier B05, das für die
- * Fehlerseite erzeugte Bild (Dokument 09, Abschnitt 3.16: 16:9), statt eines leeren Rahmens (A-099).
- */
-export const FEHLER_BILD = bildAusRegister('DE-09')
-  ? ({ bildId: 'DE-09', ratio: '4/3' } as const)
-  : ({ bildId: 'B05', ratio: '16/9' } as const);
 
 export interface FehlerAnsichtProps {
   /** Themenzeile, z. B. „Fehler 404“. */
@@ -25,7 +16,7 @@ export interface FehlerAnsichtProps {
 
 /**
  * Gemeinsame Ansicht für „Seite nicht gefunden“ und technische Fehler:
- * links Text und Auswege, rechts das Bild DE-09 (bis zur Lieferung B05), darunter alle Bereiche.
+ * links Text und Auswege, rechts der Moment „verlorener Schlüssel“ (GE097, A-158), darunter alle Bereiche.
  * Ohne Hooks, daher auch in der Client-Fehlergrenze nutzbar.
  */
 export function FehlerAnsicht({ eyebrow, title, lead, aktionen, children }: FehlerAnsichtProps) {
@@ -41,7 +32,11 @@ export function FehlerAnsicht({ eyebrow, title, lead, aktionen, children }: Fehl
         </div>
 
         <div className="lg:col-span-6">
-          <Bildrahmen bildId={FEHLER_BILD.bildId} ratio={FEHLER_BILD.ratio} sizes="(min-width: 1024px) 503px, 100vw" />
+          <MomentBild
+            moment="nicht-gefunden"
+            sizes="(min-width: 1024px) 420px, 280px"
+            className="mx-auto w-full max-w-[280px] lg:max-w-[420px]"
+          />
         </div>
       </div>
 

@@ -17,7 +17,7 @@ import { zutrittAnfrageHref } from '@/lib/projektanfrage/zutritt';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 
 import { zuListenArtikel } from '../artikel/artikel-ansicht';
-import { ArtikelKachel } from '../artikel/artikel-liste';
+import { ArtikelKachel } from '../artikel/artikel-kachel';
 import { HerstellerBereich } from '@/components/hersteller/hersteller-bereich';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import { cn } from '@/lib/cn';

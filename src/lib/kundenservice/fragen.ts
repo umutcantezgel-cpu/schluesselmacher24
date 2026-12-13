@@ -308,7 +308,8 @@ export function kundenserviceFragen(settings: FragenEinstellungen, { zahlarten }
                   'Verbraucherinnen und Verbrauchern steht ein gesetzliches Widerrufsrecht von vierzehn Tagen zu. Bei Käufen im '
                     + 'Shop beginnt die Frist, wenn Sie die Ware in Besitz genommen haben, bei Dienstleistungen wie Terminen für '
                     + 'Autoschlüssel mit dem Vertragsschluss. Für Waren, die wir nach Ihren Angaben anfertigen, '
-                    + 'etwa Schlüssel nach Code oder gleichschließende Zylinder, besteht kein Widerrufsrecht.',
+                    + 'etwa Schlüssel nach Code oder gleichschließende Zylinder mit einer eigens für Sie erzeugten Schließung, besteht kein '
+                    + 'Widerrufsrecht.',
                 ],
                 mehr: { href: kundenservicePfad('widerruf-und-ruecksendung'), label: 'Widerruf und Rücksendung' },
               },

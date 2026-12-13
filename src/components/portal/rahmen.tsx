@@ -52,7 +52,7 @@ export function PortalRahmen({ id, lead, settings, children, kopf, breit = false
         settings={settings}
         anfrage={{ href: '/service-und-termin/kontakt', label: 'Kontakt aufnehmen' }}
         titel="Fachfrage offen geblieben?"
-        lead="Schreiben Sie uns über das Kontaktformular oder rufen Sie an. Wir antworten persönlich."
+        lead="Schreiben Sie uns über das Kontaktformular oder rufen Sie an."
       />
     </>
   );

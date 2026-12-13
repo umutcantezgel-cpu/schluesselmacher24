@@ -41,7 +41,7 @@ import { KategorieKachel } from '@/components/ui/kategorie-kachel';
 import { Wischleiste } from '@/components/ui/wischleiste';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
 
-import { ArtikelKachel } from '../artikel/artikel-liste';
+import { ArtikelKachel } from '../artikel/artikel-kachel';
 import { zuListenArtikel } from '../artikel/artikel-ansicht';
 import { SHOP_SEO, abPreisJeSystem, abPreisKatalog, pz88SeitenAb, anzahlJeKategorie, istKaufweg, kategorieWeg, sofortLieferbare, zeigtZylinderSysteme } from './kategorie-weg';
 

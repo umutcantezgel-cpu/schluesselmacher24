@@ -1914,7 +1914,6 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Stichprobe in Produktion (höchstens ein Abruf je Sekunde): /ratgeber 200 mit 40 Beitragslinks und 40 Bildern; /ratgeber/tuer-elektrisch-oeffnen 200 mit „Normen und Fachbegriffe“ und ASR A2.3; /ratgeber/mehrfachverriegelung-erklaert 200 ohne Block; /ratgeber/zweitschluessel-auto mit Anlernen, Fahrzeugschein, Steuergerät, Transponder; /informationsportal/dokumente 200 mit 17 PDFs, ein PDF 200 als application/pdf; Lexikon 200 mit 126 Einträgen; Sitemap mit 40 Ratgebern und den Dokumenten.
 - Produktion steht weiter seitenweit auf „noindex, nofollow“ (Schalter `SM24_INDEXIERUNG` beim Inhaber, unverändert). Tor M6 bestanden.
 
-
 ## A-138 · Funktionsliste an die heutige Seite angepasst, ohne Lockerung (2026-12-13 05:30, Orchestrator)
 
 - Anlass: Ziel Z7. In A-136 bestanden 9 von 19 Funktionen, und alle Fehlschläge lagen am Werkzeug. Die Ausgangsmessung heute gegen den Stand von Livegang 45 (65821eee) ergab wieder 9 von 19. Nicht bestanden waren F-01, F-02, F-04, F-07, F-11, F-14, F-15, F-17, F-18 und F-19.
@@ -1954,7 +1953,7 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - In A-136 stand die Tastaturprobe bei 0 von 4.
 - Gegenprüfung (`wf_80e6af3e-254`, Haiku-Prüfer und -Gegenprüfer): Im Werkzeug fand sie keine Lockerung und keinen Fehler. Die Sichtbarkeitsregel und der Abbruch der Tab-Suche kamen danach hinzu. Belegt sind beide durch den vollen Lauf mit 19 von 19 und die Tastaturprobe mit 4 von 4.
 
-## A-157 · Z5: Ladebewegung im ersten Bildschirm, das Schlüsselprofil zeichnet sich, dann folgen die Kacheln (2026-12-13 05:40, Orchestrator)
+## A-157 · Z5: Ladebewegung im ersten Bildschirm, das Schlüsselprofil zeichnet sich, dann folgen die Kacheln (2026-12-13 05:30, Orchestrator)
 
 - Anlass: Ziel Z5 (DESIGN.md, Bewegung): Im ersten Bildschirm der Startseite zeichnet sich das Schlüsselprofil als Linie nach, danach erscheinen die Aufgaben-Kacheln. Prüfung: läuft flüssig, keine Layoutverschiebung, entfällt bei reduzierter Bewegung.
 - Umsetzung:
@@ -1980,3 +1979,55 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Gegenprüfung (`wf_80e6af3e-254`): zwei haltbare Befunde, beides veraltete Kommentare (Ausweichform im Kopf von `start-hero.tsx`, Auslöser in `profillinie.tsx`). Beide sind berichtigt. Den Befund „Lockerung“ hat der Gegenprüfer verworfen.
 - Volle Prüfung vor dem Commit: tsc 0, ESLint 0, Unit 469 Dateien mit 7655 Tests grün (2 übersprungen), Build, Browser bei 390 und 1440 px ohne Mangel.
 - Offen in Z5: die vier Momente GE097 bis GE100 (404, Bestätigung, leerer Warenkorb, Suche ohne Treffer). Die Fehlerseite zeigt bisher B05.
+
+### Livegang 46 (2026-12-13 05:40)
+
+- main per Fast-Forward von 65821eee auf ad733560 (A-157 Ladebewegung, A-138 Funktionsliste). Vorher volle Prüfung: tsc 0, ESLint 0, Unit 469 Dateien mit 7655 Tests grün (2 übersprungen), Build, Browser bei 390 und 1440 px ohne Mangel.
+- Deployment ausgeliefert ab 05:34:30. `livegang/lauf.sh` gegen die Grundlinie von Livegang 45: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www. Sitemap 237 → 237 Adressen, 244 Seiten.
+- Stichprobe der Ladebewegung in Produktion (Probe `z5.cjs`, 390 × 844 und 1440 × 900, je bewegt und ruhig):
+  - Bewegt: Im frühen Messpunkt zeichnet das Profil noch und die Kacheln stehen bei Deckkraft 0. Im Endstand Versatz 0 und Deckkraft 1.
+  - Ruhig: keine Animation, alles sofort sichtbar.
+  - Kachel-Oberkante 579 px (390) und 582 px (1440) wie im lokalen Build.
+  - CLS 0 bei 390 px. Bei 1440 px 0,0012 in beiden Fassungen. Die Verschiebung liegt im Seitenkopf (Text der Kopfzeile und Suchzeile), nicht im Hero, und weit unter der Schwelle von 0,1.
+- Produktion steht weiter seitenweit auf „noindex, nofollow“ (Schalter `SM24_INDEXIERUNG` beim Inhaber, unverändert).
+
+## A-158 · Z5: Momente GE097 bis GE100 an 404, Bestätigung, leerem Warenkorb und Suche ohne Treffer (2026-12-13 05:45, Orchestrator)
+
+- Anlass: Ziel Z5, Teil 6 der Runde 7 (A-133). Die vier Momente sind für genau diese Stellen erzeugt und lagen seit A-142 zugeordnet, aber ungenutzt im Eingang.
+  - GE097 „verlorener Schlüssel“: Fehler 404 und technische Fehler (`FehlerAnsicht`).
+  - GE098 „Ring schließt sich“: Bestätigung am Ende jedes Anfrage-Weges (`WegBestaetigung`), ab 640 px am Ende der Zeile mit dem Haken.
+  - GE099 „leerer Ring“: leerer Warenkorb auf der Seite und in der Schublade.
+  - GE100 „Rohling wartet“: Suche ohne Treffer, ab 640 px wie zuvor die Zeichnung.
+- Entscheidung: Graustufen auf schwarzer Bühne statt Helligkeit als Deckkraft. Die Maske auf Weiß ergab ein Negativ: Der Schatten des Schlüssels wurde zur hellen Kontur. Die Bühne folgt den Signaturmotiven aus A-142.
+- Umsetzung:
+  - Ein Baustein `MomentBild` (`src/components/visual/moment-bild.tsx`) mit fester Zuordnung Moment → Kennung, quadratisch, Kartenradius, `aria-hidden` und leerer Alternativtext. Die Meldung daneben trägt die Aussage. Keine Bewegung, also bei reduzierter Bewegung gleich.
+  - Bilder als WebP in `src/bilder/momente/`, 11 bis 19 KB. GE097 voll im Bild (800 px, groß auf der Fehlerseite); GE098 bis GE100 enger um das Teil geschnitten (480 px), weil sie mit 96 bis 160 px stehen.
+  - `Leerzustand` nimmt ein eigenes Bild (`bild`) neben der Register-ID.
+  - Die Zeichnungen DE-07, DE-08 und DE-09 (Runde 4) bleiben im Register, sind aber an diesen Stellen ersetzt.
+- Bewusst geänderte Testerwartung: `fehler-ansicht.test.tsx` prüfte die Wahl zwischen DE-09 und B05 samt Alternativtext. Jetzt prüft er GE097 als schmückendes Bild ohne leeren Rahmen. Neu: `moment-bild.test.tsx` (Zuordnung, Dateigröße, aria-hidden, keine Bewegung, Leerzustand).
+- Blick (lokaler Build, 390 und 1440 px): 404, `/warenkorb` leer, `/suche` ohne Treffer und die Schublade ohne Überlauf. Die Bestätigung ist als gerenderte Ansicht in einer echten Seite angesehen, ohne etwas abzuschicken (G5). Ein erster Zuschnitt war bei 96 px zu klein (Ring als Punkt) und ist berichtigt.
+
+- Volle Prüfung vor dem Commit: tsc 0, ESLint 0, Unit 470 Dateien mit 7658 Tests grün (2 übersprungen), Build 0, Browser bei 390 und 1440 px ohne Mangel (404 meldet seinen eigenen Status 404).
+
+### Livegang 47 (2026-12-13 05:50)
+
+- main per Fast-Forward von ad733560 auf de6ad8db (A-158 Momente). Vorher volle Prüfung wie oben.
+- Deployment ausgeliefert ab 05:47:25. `livegang/lauf.sh` gegen die Grundlinie von Livegang 46: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www; Sitemap 237 Adressen.
+- Produktion, höchstens ein Abruf je Sekunde: 17 PDFs (8 Anleitungen, 9 Prüflisten) mit 200 als PDF, getaggt, Sprache de-DE, mit Titel; 56 Lexikonziele je 200.
+- Momente im Browser bei 390 und 1440 px: 404 mit GE097 (Bild geladen, 280 und 420 px), leerer Warenkorb mit GE099 (160 px, nach dem Laden auf dem Gerät gezeichnet, darum nicht im Server-HTML), /suche ohne Treffer mit GE100; kein seitliches Scrollen.
+
+## A-159 · Abnahme der Mission „Portal und Sortiment“ mit Belegen (2026-12-13 06:05, Orchestrator)
+
+- Anlass: Ende der Mission nach Kern XY; ABNAHME.md hatte noch keinen Haken.
+- Entscheidung: Abgehakt wird nur mit eigenem, frischem Beleg. Ein Haiku-Prüfer hatte Z-05, Z-06 und Z-08 als offen gemeldet; nachgeprüft sind Z-06 (Reihung mit Quelle und Datum, 9 Branchenseiten, R4/R12 ohne Befund) und Z-08 (20 Inhaltsseiten mit passendem Bild, 0 kaputte Bilder, keine Herstellerzeichen) erfüllt. Z-05 bleibt offen, weil eine Herstellerliste ohne Codelinien erfunden wäre (R4, MA-34).
+- Z-08: Die Bestellschritte der Konfiguratoren tragen nach DESIGN.md den Arbeitskopf ohne Bild; sie zählen als Bestellschritte, nicht als Inhaltsseiten. Das steht offen im Beleg.
+- Z-09: LCP mobil der Startseite 3,27 s (Lighthouse-Simulation, Median aus zwei gültigen Läufen, der dritte brach mit NO_NAVSTART ab). Ursache: Das Kopfbild ist der größte Inhalt und erscheint schon im ersten Zeichnen (beobachtet 0,23 bis 0,26 s). Die Simulation rechnet aber jedes Skript ein, das bis dahin geladen ist: lokal sind das alle 27 Skripte mit 380 KB. Das ergibt 2,0 s Darstellungsverzug. Der Hebel ist weniger JavaScript auf der Startseite, ein eigener Umbau; das Budget wird nicht gelockert (G8).
+
+## A-160 · Quellen des Kundenservice (Z-03) und Bildregister aus dem Startseiten-Bündel (2026-12-13 06:35, Orchestrator)
+
+- Anlass: Abnahme Z-03 verlangt für jede Kundenservice-Aussage eine Quelle; Z-09 scheitert am LCP der Startseite (Simulation 3,27 s), weil die Simulation jedes vor dem ersten Zeichnen geladene Skript einrechnet.
+- Z-03: 227 Aussagen der neun Seiten in `.mission/RECHERCHE-Z03.md`, je mit Quelle, Prüfer und Gegenprüfer (Haiku; Kern XY ersetzt die Opus-Jury). Berichtigt: Widerrufsausschluss in den häufigen Fragen mit „eigens für Sie erzeugter Schließung“ wie die Belehrung (texte.ts), „Wir antworten persönlich“ an allen sieben Stellen gestrichen (keine Quelle), Nachweis im Shop mit der Ausnahme geschützter Profile (AGB § 11 Abs. 1). Keine neue Rechtsaussage.
+- Entscheidung: Das Bildregister (alle Bilddaten, 87 KB Skript) bleibt auf dem Server. Bauteile, die auch in Client-Dateien stehen, bekommen ihr Bild als Knoten vom Aufrufer statt einer Register-Kennung: `Leerzustand` (Warenkorb-Schublade auf jeder Seite) und `Alert` (Formulare, Berater). Die Artikelkachel zieht aus der Client-Datei der Liste in `artikel/artikel-kachel.tsx` ohne `'use client'`; Startseite, /shop, Suche und Kategorieseiten setzen sie auf dem Server.
+- Wirkung Startseite: 18 statt 21 Skripte, roh 841 statt 975 KB, das Register-Skript fehlt. LCP mobil in der Simulation 2,90 s (vorher 3,27 s, Leistung 90), mit echter Drosselung unverändert 1,82 s. Das Budget von 2,5 s ist noch nicht erreicht; Z-09 bleibt offen, das Budget bleibt (G8).
+- Sicherung: `src/bilder/register-grenze.test.ts` läuft den Importgraphen ab Layout und Startseite bis zu jeder Client-Grenze ab und schlägt an, sobald ein Client-Modul das Register erreicht (mit dem alten Import nachweislich rot). /warenkorb lädt das Register weiter, weil die Ansicht dort Produktbilder zeigt.
+

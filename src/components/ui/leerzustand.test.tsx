@@ -45,16 +45,13 @@ describe('Leerzustand (Dokument 04 Abschnitt 10.17)', () => {
     expect(doc.querySelectorAll('a')).toHaveLength(0);
   });
 
-  it('zeigt keine Illustration ohne bildId', () => {
+  it('zeigt keine Illustration ohne Bild', () => {
     const doc = markup();
-    expect(doc.querySelector('.aspect-square')).toBeNull();
-    expect(doc.querySelector('.w-40')).toBeNull();
+    expect(doc.body.firstElementChild?.firstElementChild?.tagName).toBe('H2');
   });
 
-  it('zeigt die Illustration mit 160 px Breite und Seitenverhältnis 1/1, wenn bildId gesetzt ist', () => {
-    const doc = markup({ bildId: 'TEST-01' });
-    const rahmen = doc.querySelector('.w-40');
-    expect(rahmen).not.toBeNull();
-    expect(rahmen?.querySelector('.aspect-square')).not.toBeNull();
+  it('zeigt das übergebene Bild über dem Titel', () => {
+    const doc = markup({ bild: <span data-testid="bild" /> });
+    expect(doc.body.firstElementChild?.firstElementChild?.getAttribute('data-testid')).toBe('bild');
   });
 });

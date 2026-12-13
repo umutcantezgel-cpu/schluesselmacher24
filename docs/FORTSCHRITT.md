@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 44 ist live (M5 Sortiment, A-155); M6 (Portaltiefe) läuft; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: A-160 geprüft (Quellen Kundenservice, Register aus dem Startseiten-Bündel); Abnahme 8 von 12 belegt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -15,8 +15,6 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 ## Als Nächstes
 1. Mission „Portal und Sortiment“: docs/BERICHT.md, Rest nur mit Antworten des Inhabers (M2).
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
-3. Z5: Momente GE097–GE100 (404, Bestätigung, leerer Warenkorb, Suche ohne Treffer) aus den Bildern der Runde 7
-   binden; Profillinie und Ladebewegung stehen (A-157).
 
 ## Für dich
 - **MA-79 bis MA-90** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
@@ -36,6 +34,20 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-160: Z-03 belegt: 227 Kundenservice-Aussagen mit Quelle (`.mission/RECHERCHE-Z03.md`), drei Stellen
+  berichtigt, „Wir antworten persönlich“ ohne Quelle gestrichen. Entscheidung: Das Bildregister bleibt auf dem Server;
+  Leerzustand und Alert bekommen ihr Bild vom Aufrufer, die Artikelkachel steht ohne `'use client'`. Startseite 18
+  statt 21 Skripte, LCP simuliert 2,90 s statt 3,27 s (Budget 2,5 s, Z-09 bleibt offen).
+- 2026-12-13 · A-159: Abnahme der Mission mit frischen Belegen: Z-01, Z-02, Z-06, Z-07, Z-08, Z-10 und Z-11 erfüllt;
+  offen sind Z-03 (Quellentabelle läuft), Z-04 (M2, MA-89/MA-90), Z-05 (Codelinien, MA-34), Z-09 (LCP 3,27 s) und Z-12 (Lokal).
+  Entscheidung: Bestellschritte der Konfiguratoren zählen bei Z-08 nicht als Inhaltsseiten (Arbeitskopf ohne Bild).
+- 2026-12-13 · Livegang 47: main auf de6ad8db, lauf.sh gegen Livegang 46 ohne Abweichung; 17 PDFs getaggt mit de-DE,
+  56 Lexikonziele 200; Momente GE097, GE099 und GE100 in Produktion bei 390 und 1440 px.
+- 2026-12-13 · A-158 (Z5): Momente der Runde 7 eingebunden: 404 GE097, Bestätigung GE098, leerer Warenkorb GE099,
+  Suche ohne Treffer GE100. Entscheidung: Graustufen auf schwarzer Bühne wie die Signaturmotive statt Helligkeit als
+  Deckkraft (ergab ein Negativ). Damit ist Z5 erledigt.
+- 2026-12-13 · Livegang 46: main auf ad733560, lauf.sh gegen Livegang 45 ohne Abweichung, Sitemap 237 Adressen;
+  Ladebewegung in Produktion bei 390 und 1440 px bewegt und ruhig geprüft, Kacheln wie lokal.
 - 2026-12-13 · A-157 (Z5): Im ersten Bildschirm zeichnet sich das Schlüsselprofil unter der Frage, danach folgen die
   Kacheln (Takt 0,1 s / 0,55 s, nur CSS, CLS 0, bei „ruhig“ sofort da). Entscheidung: oberer Hero-Abstand ab lg 96 → 60 px,
   damit die sechs Kacheln bei 1440 × 900 ganz im Bild bleiben. Haarlinie von `Profillinie voll` zerfiel breit, behoben.
