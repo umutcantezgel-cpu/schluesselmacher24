@@ -8,6 +8,7 @@ import type { StadtHub } from '../typen';
 
 import { AUGSBURG } from './augsburg';
 import { BERLIN } from './berlin';
+import { BERGISCH_GLADBACH } from './bergisch-gladbach';
 import { BIELEFELD } from './bielefeld';
 import { BOCHUM } from './bochum';
 import { BONN } from './bonn';
@@ -116,6 +117,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   TRIER,
   SALZGITTER,
   SIEGEN,
+  BERGISCH_GLADBACH,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

@@ -1941,5 +1941,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "bergisch-gladbach",
+    "slug": "bergisch-gladbach",
+    "city": "Bergisch Gladbach",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05378004",
+    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Bergisch Gladbach fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, was die Brandschutzdienststelle fürs Einrichten von Schließanlagen berechnet, wer den Zylinder im Funkbedienfeld einbaut und warum im Gronauer Wald auch kleine Änderungen genehmigt werden müssen. In Bergisch Gladbach arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Bergisch Gladbach: Schlüsseltarif",
+      "description": "Was die Brandschutzdienststelle Bergisch Gladbach fürs Schlüsseleinlegen berechnet, wer den Zylinder im Funkbedienfeld setzt und was im Gronauer Wald gilt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
