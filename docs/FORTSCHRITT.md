@@ -41,6 +41,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · Livegang 50: main auf bf68559b (nur Werkstatt und Doku, Runde 9), lauf.sh gegen Livegang 49 ohne
+  Abweichung, 244 Seiten 200 mit noindex, Produktion bei 390 und 1440 px ohne Mangel; Startblatt Runde 9 an den Nutzer.
 - 2026-12-13 · A-162: Runde 9 für alle Platzhalter (33 Zeilen). Entscheidung: Vorlagen nur mit CC0 oder gemeinfrei
   (Commons, Openverse), weil Pexels, Unsplash und Pixabay die Nutzung mit KI beschränken; Kontakt-Fassade und
   Anfahrtskarte bleiben beim Inhaber, Markenartikel bekommen das Symbolbild K27b (Rändelräder ohne Ziffern, MA-84 a),

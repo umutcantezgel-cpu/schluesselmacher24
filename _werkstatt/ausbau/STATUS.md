@@ -330,3 +330,4 @@ STATUS · Sitzung baa008e3 (Nachfolge 47fcf878) · Branch claude/charming-heisen
 - 2026-12-13 11:03 · A-162 Runde 9: Paket für alle 33 Platzhalter (Gemini mit Vorlage, nur CC0 oder gemeinfrei) auf dem Branch; Gegenprüfung läuft. Nächster Schritt: Befunde einarbeiten, main nachziehen, Startblatt liefern.
 - 2026-12-13 11:14 · A-162 nach Gegenprüfung (20 Befunde, 19 behoben): Anleitungsbilder als Zeichnungen (G-45), Zahlenräder ohne Ziffern (MA-84 a), Rubrikbilder 1:1, Runde 8 abgelöst. Nächster Schritt: Nachprüfung, main nachziehen, Startblatt liefern.
 - 2026-12-13 11:22 · A-162 Nachprüfung eingearbeitet (7 von 8 Befunden); Paket fertig. Nächster Schritt: main nachziehen, Livegang 50 prüfen, Startblatt liefern.
+- 2026-12-13 11:34 · Livegang 50 live und geprüft (main bf68559b, nur Werkstatt und Doku): lauf.sh 0, 244 Seiten 200 mit noindex, Browser 390/1440 ohne Mangel. Startblatt Runde 9 beim Nutzer; nächster Schritt: ZIP einlesen und Bilder binden.
