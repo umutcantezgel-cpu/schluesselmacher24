@@ -34,6 +34,7 @@ import { NUERNBERG } from './nuernberg';
 import { OBERHAUSEN_NORDRHEIN_WESTFALEN } from './oberhausen-nordrhein-westfalen';
 import { POTSDAM } from './potsdam';
 import { ROSTOCK } from './rostock';
+import { SAARBRUECKEN } from './saarbruecken';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
 import { WUPPERTAL } from './wuppertal';
@@ -70,6 +71,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   OBERHAUSEN_NORDRHEIN_WESTFALEN,
   POTSDAM,
   KREFELD,
+  SAARBRUECKEN,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

@@ -1136,5 +1136,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "saarbruecken",
+    "slug": "saarbruecken",
+    "city": "Saarbrücken",
+    "state": "Saarland",
+    "gemeindeschluessel": "10041100",
+    "localIntro": "Schließanlagen, Halbzylinder und Schlüsselsätze für Saarbrücken fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, was die Feuerwehr Saarbrücken im Schlüsseldepot verlangt, wie die Feuerwehrschließung bestellt wird und welche Fristen die Depotvereinbarung setzt, dazu die Satzungen für St. Arnual und die Eisenbahnstraße. In Saarbrücken arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Saarbrücken: Schlüssel im Depot",
+      "description": "Was die Feuerwehr Saarbrücken im Schlüsseldepot verlangt, wer die Feuerwehrschließung bestellt, welche Fristen gelten und wie Zäune in St. Arnual aussehen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
