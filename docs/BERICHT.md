@@ -4,14 +4,14 @@ Auftrag vom 12.12.2026: den Ausbau von www.schluesselmacher24.de fortsetzen und 
 mit Livegang ohne Rückfrage, sobald alle Prüfungen grün sind. Darin lief die Mission „Portal und Sortiment“
 (`.mission/`). Dieser Bericht fasst das Ergebnis gegen die Ziele in `docs/ziele.json` und die Abnahme in
 `.mission/ABNAHME.md` zusammen. Einzelheiten und Belege stehen in `_werkstatt/ausbau/ENTSCHEIDUNGEN.md`
-(A-135 bis A-161, Livegang 35 bis 49).
+(A-135 bis A-161, Livegang 38 bis 49); Livegang 35 bis 37 stehen in `_werkstatt/ausbau/STATUS.md`.
 
 ## Endstand
 
-- **Abgeschlossen am 13.12.2026** auf den Auftrag „Alles finalisieren und live schalten“ (A-161). Der letzte
+- **Auftrag abgeschlossen am 13.12.2026:** „Alles finalisieren und live schalten“ (A-161). Der letzte
   Code-Stand ist A-160 (Livegang 48). Livegang 49 bringt nur diesen Bericht und die Akten auf `main`.
-- **Zustand der Mission: wartet.** `mc.py` lehnt „abgeschlossen“ ab, solange Kriterien der Stufen 1 und 2 offen sind
-  (Z-04, Z-05, Z-09, Z-12). Keines davon ist zur Ausnahme umgedeutet. Jedes braucht eine Antwort des Inhabers oder
+- **Zustand der Mission: wartet.** `mc.py` lehnt „abgeschlossen“ ab, solange ein Kriterium offen ist; offen
+  sind vier der Stufen 1 und 2 (Z-04, Z-05, Z-09, Z-12). Keines davon ist zur Ausnahme umgedeutet. Jedes braucht eine Antwort des Inhabers oder
   die Bereit-Meldung der Sitzung „Lokal“.
 - **Anker entfernt:** `.claude/rules/mission.md` ist gelöscht. Neue Sitzungen arbeiten die Mission also nicht mehr
   von selbst weiter. Fortsetzen: Fragen unter „Für dich“ in `docs/FORTSCHRITT.md` beantworten, dann dort bei
@@ -23,8 +23,10 @@ mit Livegang ohne Rückfrage, sobald alle Prüfungen grün sind. Darin lief die 
 www.schluesselmacher24.de zeigt den vollen Stand dieses Branches; alle Seiten der Sitemap antworten mit 200.
 Die Produktion läuft aber weiter mit dem Schaufenster-Schalter (`scripts/schaufenster.json`, `"aktiv": true`):
 Suchmaschinen sollen nichts aufnehmen (noindex), und Bestellungen, Zahlungen, Mails und Formulare sind aus.
-In Vercel sind Datenbank, Dateiablage, Zahlung und Mail eingetragen. Ein Build mit Schalter aus nähme deshalb
-echte Bestellungen an, startete Zahlungen und verschickte Mails. Vorher fehlen nach `docs/LIVEGANG.md` noch:
+In Vercel (Production) sind die Variablen für Datenbank, Dateiablage, Zahlung und Mail eingetragen (am 13.12. nur
+die Namen gelesen, keine Werte, A-161); `docs/LIVEGANG.md` und MA-23 beschreiben noch den Stand ohne Datenbank.
+Ein Build mit Schalter aus nähme deshalb Bestellungen an, startete Zahlungen über den eingetragenen Anbieter und
+verschickte Mails. Ob der Zahlungsschlüssel ein Test- oder Live-Schlüssel ist, ist nicht gelesen. Vorher fehlen nach `docs/LIVEGANG.md` noch:
 
 - Freigabe der Rechtstexte durch Anwalt oder Rechtstexte-Dienst (Entwürfe, R10, MA-87);
 - Auftragsverarbeitungsverträge mit Vercel, Supabase, Stripe und Resend;
@@ -108,8 +110,8 @@ folgt `docs/LIVEGANG.md` und `_werkstatt/ausbau/werkzeuge/livegang/lauf.sh`.
   bis zum größten Element, das Budget sind 2,5 s. Mit echter Drosselung im Browser sind es 1,82 s (Leistung 89).
   Ursache: Die Simulation rechnet jedes Skript ein, das vor dem ersten Zeichnen geladen ist. A-160 hat das
   Bildregister aus dem Bündel genommen (vorher 3,27 s, jetzt 18 statt 21 Skripte). Fast die Hälfte der übrigen
-  841 KB sind React und der Router von Next (386 KB roh), der Rest Kopf, Suche, Warenkorb und die Bewegung, die auf
-  jeder Seite stehen. Das Budget bleibt, wie es ist (G8).
+  842 KB (roh) sind React (234 KB) und der Router von Next (162 KB), gemessen in Produktion am 13.12. (A-161); der
+  Rest sind Kopf, Suche, Warenkorb und die Bewegung, die auf jeder Seite stehen. Das Budget bleibt, wie es ist (G8).
 - **Städteseiten (Z-12):** Die Sitzung „Lokal“ hat noch keine Welle als bereit gemeldet.
 - **Schaufenster:** siehe „Was „live“ heute heißt“; den Schalter legt der Inhaber um (MA-23).
 - **Bilder:** 16 Symbolbilder der Runde 8 (K29a bis K44a) und 23 Elemente der Runde 7 fehlen; an diesen Stellen

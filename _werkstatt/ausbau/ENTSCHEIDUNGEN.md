@@ -2051,3 +2051,10 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   technisch ist“. Das entscheidet der Inhaber (MA-23, G5, G9, R10).
 - `docs/BERICHT.md` hat den Endstand mit „Was „live“ heute heißt“, `.mission/UEBERGABE.md` die Übergabe.
 - Code unverändert seit A-160 (volle Prüfung dort grün); dieser Commit ändert nur Akten, Bericht und den Anker.
+- Belege für den Bericht (13.12., nur lesend): Vercel Production führt die Variablen für Datenbank, Dateiablage,
+  Zahlung und Mail (nur Namen gelesen, keine Werte; MA-23 und `docs/LIVEGANG.md` beschreiben noch den Stand ohne
+  Datenbank). Startseite in Produktion (Livegang 48): 18 Skripte mit 841 944 Byte roh, davon React 234 188 und der
+  Router von Next 161 543 Byte.
+- Gegenprüfung des Berichts: Haiku-Prüfer mit 100 geprüften Aussagen, Haiku-Gegenprüfer bestätigte 3 von 5 Befunden
+  (fehlender Beleg für die Vercel-Variablen, unbelegte 386 KB, Livegang 35 bis 37 stehen in `STATUS.md`); alle
+  behoben, die zwei unscharfen Sätze zum Abschluss und zur Regel von `mc.py` umformuliert.
