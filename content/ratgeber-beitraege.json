@@ -1,4 +1,490 @@
 {
   "_hinweis": "Ratgeber aus dem Repo (M6, A-156). Sie gelten neben den Ratgebern aus dem Backend; ein gepflegter Ratgeber mit gleicher Kennung oder gleichem Slug geht vor. Jeder Abschnitt nennt seine Quellen (Pfad im Repo mit Anker oder Adresse einer amtlichen Quelle aus dem Repo); jede Zahl steht in einer Quelle im Repo (Test beitraege.test.ts).",
-  "beitraege": []
+  "beitraege": [
+    {
+      "id": "schliessanlage-planen",
+      "slug": "schliessanlage-planen",
+      "title": "Schließanlage planen: Schritt für Schritt zum Schließplan",
+      "excerpt": "Eine Schließanlage planen Sie in klaren Schritten: erst die Türen und Nutzer, dann der Schließplan mit Reserven. Wir zeigen, welche Unterlagen Sie vorbereiten und was die Sicherungskarte bedeutet. Danach führt Sie der Projektkonfigurator zur Anfrage.",
+      "topic": "schliessanlagen",
+      "body": [
+        {
+          "heading": "Am Anfang steht, wer welche Tür öffnen soll",
+          "text": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Bevor Sie planen, klären Sie deshalb drei Dinge. Erstens, wer welche Tür braucht. Zweitens, welche Türen alle gemeinsam nutzen, etwa Hauseingang, Keller oder Müllraum. Drittens, ob in den nächsten Jahren Türen, Nutzer oder Gebäude dazukommen. Sagen Sie uns das auch, wenn noch nichts entschieden ist. Danach richtet sich, wie viele Plätze im Schließplan frei bleiben. Welche Anlage passt, hängt davon ab, wer welche Türen öffnen soll. Wenn jeder Schlüssel jede Tür öffnen darf, genügt eine Gleichschließung.",
+          "quelle": [
+            "content/lexikon.json#schliessanlage",
+            "content/ratgeber-vertiefung.json#welche-schliessanlage-passt",
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+          ]
+        },
+        {
+          "heading": "Bereiche und Schließstellen vor dem Plan zählen",
+          "text": "Der Konfigurator fragt nach Gebäuden, Liegenschaften und Bereichen. Ein Bereich ist ein Teil des Objekts, der zusammengehört, zum Beispiel Wohnung, Etage, Abteilung, Werkstatt, Lager oder Außenanlage. Bereiche helfen später beim Aufbau der Ebenen. Eine Liegenschaft ist ein Grundstück mit allem, was darauf steht. Ein Einfamilienhaus mit Garage ist eine Liegenschaft, zwei Häuser an verschiedenen Adressen sind zwei. Zählen Sie danach die Schließstellen. Eine Schließstelle ist jede Stelle, an der geschlossen wird, also ein Türzylinder, aber auch Briefkasten, Schrank oder Vorhangschloss. Eine Tür mit zwei Zylindern zählt doppelt. Eine Schätzung genügt, die genaue Liste entsteht im nächsten Schritt.",
+          "quelle": [
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "content/lexikon.json#schliessanlage"
+          ]
+        },
+        {
+          "heading": "Berechtigungsgruppen ersetzen Namen im Schließplan",
+          "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Büro, Werkstatt oder Reinigung. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. In einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Die Ebenen bauen Sie auf den Bereichen auf, die Sie vorher festlegen. Gruppen lassen sich in Ebenen ordnen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel.",
+          "quelle": [
+            "content/lexikon.json#berechtigungsgruppe",
+            "content/lexikon.json#hauptschluessel",
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+          ]
+        },
+        {
+          "heading": "Der Schließplan zeigt, welcher Schlüssel welche Tür öffnet",
+          "text": "Der Schließplan ist eine Tabelle. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz heißt, dass dieser Schlüssel diese Tür öffnet. Ein Schlüssel öffnet alle ihm zugeordneten Türen. Ein Hauptschlüssel öffnet meist alle Türen der Anlage, das ist typisch für Betriebe und Verwaltungen. Legen Sie für jede Tür fest, welche Personen oder Gruppen sie öffnen sollen. Der Plan zeigt Ihnen das, bevor etwas gefertigt wird, und Sie prüfen ihn vorab. Wir stimmen den Plan vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage für jede Erweiterung der Anlage.",
+          "quelle": [
+            "content/lexikon.json#schliessplan",
+            "content/ratgeber-vertiefung.json#welche-schliessanlage-passt",
+            "content/branchen.json#wohnungswirtschaft"
+          ]
+        },
+        {
+          "heading": "Reserven für Türen und Nutzer gehören in den Plan",
+          "text": "Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben. Fehlen diese Reserven, muss eine Anlage später unter Umständen neu aufgebaut werden. Dazu gehört die Zahl der Türen und Schließungen, die später noch dazukommen können. Die Erweiterbarkeit ist eine Entscheidung bei der Planung. Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist. Auch ein noch unentschiedenes Vorhaben ist eine hilfreiche Angabe.",
+          "quelle": [
+            "content/lexikon.json#erweiterbarkeit",
+            "content/systemerklaerungen.json#schliesssysteme",
+            "content/ratgeber-vertiefung.json#welche-schliessanlage-passt",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+          ]
+        },
+        {
+          "heading": "Schlüsselzahl und Unterlagen vor der Anfrage festlegen",
+          "text": "Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Rechnen Sie Ersatzschlüssel und Vertretungen ein. Eine spätere Nachbestellung ist möglich, aber aufwendiger als die Fertigung in einem Zug. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Eine Handskizze mit eingezeichneten Türen genügt. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt unter Schließplan selbst anlegen Türen und Schlüssel an und kreuzt an, wer welche Tür schließt. Geht bei einer rein mechanischen Anlage ein Hauptschlüssel verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.",
+          "quelle": [
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "content/lexikon.json#hauptschluessel"
+          ]
+        },
+        {
+          "heading": "Mechanisch oder elektronisch hängt davon ab, wie oft Nutzer wechseln",
+          "text": "Entscheidend ist, wie oft sich etwas ändert. Bleiben die Nutzer gleich, ist Mechanik robust und wartungsarm. Wechseln sie oft, spielt Elektronik ihre Stärke aus. In der Praxis ist eine Mischung häufig die beste Lösung. Sie können beides verbinden, etwa elektronische Lösungen an den Türen mit wechselnden Nutzern und mechanische Schlüssel dort, wo sich selten etwas ändert. Elektronik fasst Nutzer zu Gruppen zusammen und pflegt die Rechte für die Gruppe. Eine Berechtigung kann ein Startdatum und ein Enddatum bekommen. Bei einem Onlinesystem wirken neue Rechte und Sperren, ohne dass jemand zur Tür geht. Bei einem Offlinesystem übertragen Sie Berechtigungen direkt an der Tür, und jede betroffene Tür braucht die Sperre.",
+          "quelle": [
+            "content/guides.json",
+            "content/berater/themen/zutritt-bausteine.md",
+            "content/systemerklaerungen.json#zutrittsbausteine",
+            "content/lexikon.json#online-offline-system"
+          ]
+        },
+        {
+          "heading": "Der Projektkonfigurator führt in Blöcken zur Anfrage",
+          "text": "Der Projektkonfigurator führt in Frageblöcken durch das Projekt. Er fragt nach Auftraggeber, Objekt und Standort, Gebäuden, Bereichen, Nutzern und Rollen, bestehender Anlage, Türen und Schließstellen, Berechtigungen, Anzahl der Schlüssel, Unterlagen sowie Montage und Zeitraum. Grobe Zahlen genügen, Sie können später noch korrigieren. Ihr Zwischenstand bleibt in diesem Browser erhalten. Am Ende steht eine Zusammenfassung mit Kontakt, die wir als Projektbericht übernehmen. Der Preis folgt mit dem Angebot zu Ihrem Schließplan. Die Werkstatt prüft den Plan und fertigt die Anlage. Ein anderes System als ABUS oder BKS wählen Sie mit „Noch offen“ und nennen Ihren Wunsch in den Hinweisen zum Service.",
+          "quelle": [
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "content/branchen.json#wohnungswirtschaft"
+          ]
+        },
+        {
+          "heading": "Die Sicherungskarte ist der Nachweis für Nachbestellungen",
+          "text": "Zur Anlage gehört eine Sicherungskarte. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Die Karte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Dieser Nachweis soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Finden Sie die Karte nicht, wählen Sie im Konfigurator Nicht bekannt. Wir prüfen dann, welche Wege es gibt. Nachbestellungen nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung. Die Karte gehört zu Schließanlagen und zu Zylindern mit geschütztem Profil.",
+          "quelle": [
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#nachbestellung",
+            "content/lexikon.json#geschuetztes-profil",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schließanlage planen: Schritt für Schritt zum Schließplan",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schliessanlagen/konfigurator",
+        "label": "Schließanlage im Konfigurator planen"
+      },
+      "seo": {
+        "title": "Schließanlage planen: Schritt für Schritt",
+        "description": "Bereiche, Berechtigungsgruppen, Schließplan, Reserven und Sicherungskarte: So planen Sie eine Schließanlage, bevor Sie anfragen.",
+        "internalLinks": [
+          {
+            "href": "/schliessanlagen",
+            "label": "Schließanlagen"
+          },
+          {
+            "href": "/schliessanlagen/konfigurator",
+            "label": "Projektkonfigurator"
+          },
+          {
+            "href": "/ratgeber/welche-schliessanlage-passt",
+            "label": "Welche Schließanlage passt"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "schliessanlage-mehrfamilienhaus",
+      "slug": "schliessanlage-mehrfamilienhaus",
+      "title": "Schließanlage im Mehrfamilienhaus: gemeinsame Türen planen",
+      "excerpt": "Im Mehrfamilienhaus teilen sich viele Parteien wenige gemeinsame Türen. Wir zeigen, welche Türen alle öffnen, welche nur eine Partei, und was für Treppenhaus, Keller und Sicherungskarte gilt. Danach führt Sie der Konfigurator zur Anfrage.",
+      "topic": "schliessanlagen",
+      "body": [
+        {
+          "heading": "Die Zentralschlossanlage gibt jeder Partei einen eigenen Schlüssel",
+          "text": "Für Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Sie passt auch zu Wohnanlagen mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder Fahrradraum. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Die Anlage wird auch Zentralschloss genannt, abgekürzt Z. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht, einen Hauptschlüssel ebenfalls nicht. Die eigene Tür bleibt privat, so behält jede Partei ihren eigenen Bereich. Weitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven für weitere Parteien vorsieht.",
+          "quelle": [
+            "content/lexikon.json#zentralschloss",
+            "content/systemerklaerungen.json#schliesssysteme",
+            "content/branchen.json#wohnungswirtschaft"
+          ]
+        },
+        {
+          "heading": "Gemeinsame Türen und Wohnungstüren getrennt erfassen",
+          "text": "Viele Parteien teilen sich wenige gemeinsame Türen, und Mieter wechseln. Erfassen Sie zuerst die gemeinsamen Türen, also Haustür, Nebeneingang, Keller, Müllraum, Fahrradkeller, Waschküche und Technik. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung. Für jede Tür legen Sie fest, welche Parteien sie öffnen. Wohnungstüren stehen getrennt daneben. Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Als Unterlage nennen wir eine Liste der Türen mit Lage. Auch der Türschließer an Haus- und Kellertür gehört in die Prüfung. Prüfen Sie vor der Anfrage, dass alle gemeinsamen Türen erfasst sind.",
+          "quelle": [
+            "content/branchen.json#wohnungswirtschaft",
+            "content/lexikon.json#zentralschloss"
+          ]
+        },
+        {
+          "heading": "Die Tür zwischen Treppenhaus und Keller fällt von selbst zu",
+          "text": "Die Tür zwischen Treppenhaus und Keller ist mindestens feuerhemmend, rauchdicht und selbstschließend. Nach der Musterbauordnung gilt das für Türen aus dem notwendigen Treppenraum zu Kellergeschossen. Sie müssen von selbst zufallen, ein Keil im Spalt verhindert das. Auch die Haustür bekommt einen Türschließer, der sie von selbst zufallen lässt. Eine Vorrichtung, die eine solche Tür offen hält, gehört zu einer Feststellanlage. Sie gibt die Tür etwa bei Brandalarm frei. Nach derselben Musterbauordnung gilt die Pflicht zu feuerhemmenden, rauchdichten und selbstschließenden Türen auch für Werkstätten, Läden und Lagerräume. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Ob eine Tür offen stehen darf, klärt die Bauaufsicht.",
+          "quelle": [
+            "content/branchen.json#wohnungswirtschaft",
+            "content/lexikon.json#selbstschliessend",
+            "content/lexikon.json#feststellanlage"
+          ]
+        },
+        {
+          "heading": "Rettungswege führen von innen ins Freie",
+          "text": "Ein Rettungsweg führt Menschen im Gefahrfall ins Freie. Er ist baulich so gesichert, dass sich Menschen selbst in Sicherheit bringen können. Wohnungen und andere Nutzungseinheiten mit Aufenthaltsräumen haben in jedem Geschoss mindestens zwei voneinander unabhängige Rettungswege ins Freie. Türen im Zuge eines Rettungswegs schlagen in Fluchtrichtung auf. Sie lassen sich von innen leicht in voller Breite öffnen. Der Öffnungsradius von Türen darf die nutzbare Breite der Rettungswege nicht einengen. Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist. Welche Technik sie braucht, hängt vom Gebäude ab. Wir prüfen Ihre Tür vor Ort und stimmen die Technik darauf ab.",
+          "quelle": [
+            "content/lexikon.json#rettungsweg",
+            "content/lexikon.json#fluchttuer",
+            "content/branchen.json"
+          ]
+        },
+        {
+          "heading": "Schlüssel je Partei und Wohnung im Plan festhalten",
+          "text": "Halten Sie je Partei fest, wie viele Schlüssel sie erhält, denn diese Zahl gehört zu den Unterlagen für die Anfrage. Die Zahl der Schlüssel je Wohnung tragen Sie im Schließplan ein. Verliert ein Mieter einen Schlüssel, sehen Sie im Schließplan sofort, welche Türen betroffen sind. Danach entscheiden Sie, ob ein Zylinder getauscht wird. Bei einem Onlinesystem wirkt eine Sperre dagegen ohne Weg zur Tür. Bei einem Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans. So sehen Sie, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird. Bewahren Sie den Schließplan wie die Sicherungskarte getrennt von den Schlüsseln auf.",
+          "quelle": [
+            "content/branchen.json#wohnungswirtschaft",
+            "content/lexikon.json#schliessplan",
+            "content/lexikon.json#online-offline-system"
+          ]
+        },
+        {
+          "heading": "Unterlagen mit Liste, Fotos und Schließplan bereitlegen",
+          "text": "Bereiten Sie diese Unterlagen vor. Die Anlage umfasst Haus, Keller und Wohnungen, dafür passt eine Zentralschlossanlage oder eine Hauptschlüsselanlage mit Schließplan. Die Liste der Türen mit Lage gehört dazu, etwa Haustür, Keller, Müllraum, Technik und Wohnungen. Fotos der eingebauten Zylinder helfen ebenso wie Grundrisse mit eingezeichneten Türen. Gibt es schon eine Anlage, legen Sie den Schließplan oder die Sicherungskarte bei. Im Projektkonfigurator ist die Objektart schon gewählt. Sie tragen dann Türen, Nutzer und Bereiche ein, gern mit Grundriss und Fotos. Eine Handskizze mit eingezeichneten Türen genügt. Grobe Zahlen genügen, Sie können später noch korrigieren. Alles ist freiwillig, jede Unterlage spart eine Rückfrage.",
+          "quelle": [
+            "content/branchen.json#wohnungswirtschaft",
+            "content/berater/themen/schliessanlagen-konfigurator.md",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+          ]
+        },
+        {
+          "heading": "Sicherungskarte verwahren und Nachbestellung regeln",
+          "text": "Eine Nachbestellung ist ein Nachschlüssel oder ein weiterer Zylinder, den Sie zu einer vorhandenen Anlage bestellen. Legen Sie fest, wo die Sicherungskarte liegt und wer Nachschlüssel bestellen darf. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Auf der Karte steht die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf. Wir bearbeiten sie nur nach Prüfung Ihrer Berechtigung. Der Nachweis soll verhindern, dass Unbefugte Schlüssel oder Nachschlüssel bekommen.",
+          "quelle": [
+            "content/branchen.json#wohnungswirtschaft",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#nachbestellung",
+            "content/lexikon.json#berechtigungsnachweis"
+          ]
+        },
+        {
+          "heading": "Karten oder Transponder können Haustür und Nebeneingänge öffnen",
+          "text": "Statt Schlüssel können Karten oder Transponder die Haustür und Nebeneingänge öffnen. Klären Sie vorher, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben. Ein Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Es ist eine optionale Funktion, die sich nicht in jedem System und nicht in jedem Einsatzbereich rechtmäßig nutzen lässt. Damit entstehen personenbezogene Daten. Für ihre zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Geht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind. Bei einem Onlinesystem wirkt die Sperre, ohne dass jemand zur Tür geht. Bei einem Offlinesystem muss sie an jede betroffene Tür gebracht werden.",
+          "quelle": [
+            "content/branchen.json#wohnungswirtschaft",
+            "content/lexikon.json#ereignisprotokoll",
+            "content/lexikon.json#zutrittsmedium",
+            "content/lexikon.json#online-offline-system"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schließanlage im Mehrfamilienhaus: gemeinsame Türen planen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schliessanlagen/konfigurator",
+        "label": "Schließanlage im Konfigurator planen"
+      },
+      "seo": {
+        "title": "Schließanlage im Mehrfamilienhaus planen",
+        "description": "Zentralschlossanlage, gemeinsame Türen, Treppenhaus und Keller, Mieterwechsel und Sicherungskarte: Was Sie vor der Anfrage klären.",
+        "internalLinks": [
+          {
+            "href": "/branchen/wohnungswirtschaft",
+            "label": "Wohnungswirtschaft"
+          },
+          {
+            "href": "/schliessanlagen",
+            "label": "Schließanlagen"
+          },
+          {
+            "href": "/ratgeber/welche-schliessanlage-passt",
+            "label": "Welche Schließanlage passt"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "schluessel-einer-schliessanlage-nachbestellen",
+      "slug": "schluessel-einer-schliessanlage-nachbestellen",
+      "title": "Schlüssel zu einer Schließanlage nachbestellen: Nachweis und Ablauf",
+      "excerpt": "Für Nachschlüssel zu einer Schließanlage verlangen wir die Sicherungskarte als Nachweis und prüfen Ihre Berechtigung. Dieser Beitrag zeigt, wo die Nummer steht, wie die Anfrage abläuft und was bei ABUS Magtec und BKS PZ 88 gilt. Am Ende steht, was Sie bereithalten sollten.",
+      "topic": "schliessanlagen",
+      "body": [
+        {
+          "heading": "Die Sicherungskarte gehört zur Anlage",
+          "text": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Jeder Schlüssel öffnet genau die Türen, die ihm zugeordnet sind. Welcher Schlüssel welche Tür öffnet, steht im Schließplan. Zu einer Schließanlage gehört eine Sicherungskarte. Mit ihr bestellen Sie Nachschlüssel und weitere Zylinder. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Sie ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen, und so kann niemand ohne Ihre Zustimmung Nachschlüssel bestellen. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich.",
+          "quelle": [
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#schliessanlage",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#nachbestellung"
+          ]
+        },
+        {
+          "heading": "Die Nummer steht auf Karte oder Schließplan",
+          "text": "Die Nummer steht auf der Sicherungskarte oder im Schließplan. Je nach Schloss steht der Code auf dem Schlüssel, auf dem Schloss oder in den Unterlagen. Bei Schließanlagen und geschützten Systemen ist das so. Der Schließplan ist die Übersicht der Anlage und wird vor der Fertigung abgestimmt. In seinen Zeilen stehen die Türen, in seinen Spalten die Schlüssel, und ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Auch im Schließplan steht die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie den Plan wie die Karte getrennt von den Schlüsseln auf. Er ist danach die Grundlage für die Anlage und für jede Erweiterung.",
+          "quelle": [
+            "content/lexikon.json#schliessplan",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#schluesselcode"
+          ]
+        },
+        {
+          "heading": "Ihre Berechtigung prüfen wir vor der Anfertigung",
+          "text": "Ein Schlüssel öffnet ein Fahrzeug, eine Wohnung oder eine ganze Schließanlage. Deshalb prüfen wir vor der Anfertigung, ob Sie über das Fahrzeug oder Objekt verfügen dürfen. Das schützt Sie und uns. Sie bestätigen Ihre Berechtigung in der Anfrage, etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei einer Schließanlage ist die Sicherungskarte der Nachweis. Ohne den geforderten Nachweis fertigen wir nicht. Gibt es begründete Zweifel an der Berechtigung, können wir die Leistung zurückstellen oder ablehnen. Die Prüfung findet vor Beginn der Arbeit statt, und wir sagen Ihnen das Ergebnis.",
+          "quelle": [
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx",
+            "content/berater/themen/berechtigungsnachweis.md",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#sicherungskarte"
+          ]
+        },
+        {
+          "heading": "Nachbestellung läuft zunächst als Anfrage",
+          "text": "Eine Nachbestellung ist ein Nachschlüssel oder ein weiterer Zylinder, den Sie zu einer vorhandenen Anlage bestellen. Zu einer vorhandenen Sicherungskarte nehmen wir sie zunächst als Anfrage auf und bearbeiten sie erst nach Prüfung Ihrer Berechtigung. Für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Sicherungskarte zur Bestellung oder Anfrage. Für Bestellungen im Shop, neue Zylinder und neue Anlagen laden Sie dagegen keinen Nachweis hoch. Für größere Anlagen führt der Weg zu den Schließanlagen. Dort fragt die Anfrage unter anderem das System oder die Anlagennummer ab. Danach melden wir uns mit Rückfragen oder einem Vorschlag für den Schließplan.",
+          "quelle": [
+            "content/lexikon.json#nachbestellung",
+            "content/berater/themen/bks-pz88.md",
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+          ]
+        },
+        {
+          "heading": "Geschützte Profile brauchen einen Nachweis",
+          "text": "Ein geschütztes Profil hat der Hersteller rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Die Form des Schlüssels im Querschnitt heißt Schlüsselprofil, und es muss zum Schlüsselkanal im Zylinder passen. Bei geschützten Profilen fragen wir deshalb nach einem Nachweis, etwa der Sicherungskarte. Nachschlüssel gibt es nur mit Nachweis, meist mit der Karte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus. Zwei Schlüssel können dasselbe Profil und trotzdem verschiedene Schließungen haben.",
+          "quelle": [
+            "content/lexikon.json#geschuetztes-profil",
+            "content/lexikon.json#schluesselprofil",
+            "content/berater/themen/berechtigungsnachweis.md",
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx"
+          ]
+        },
+        {
+          "heading": "ABUS Magtec: Nachbestellung über die Anfrage",
+          "text": "Zu jeder eigenständigen Schließung oder Gruppe bei ABUS Magtec gehört eine Sicherungskarte. Jeder Zylinder hat eine passende Befestigungsschraube. Das ist keine elektronische Schließanlage, sondern ein mechanisches Profilschließsystem. Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung. Auf der Seite zu ABUS Magtec finden Sie dafür den Weg Nachbestellung anfragen. Auch ein Einzelschlüssel für eine spätere berechtigte Nachbestellung läuft als Anfrage. In einer gleichschließenden Gruppe passen alle Schlüssel zu allen Zylindern der Gruppe. Bei der Einzelschließung hat dagegen jeder Zylinder seine eigene Schließung.",
+          "quelle": [
+            "content/abus-magtec.json",
+            "src/app/(site)/abus-magtec/page.tsx",
+            "content/berater/themen/abus-magtec.md",
+            "content/lexikon.json#einzelschliessung"
+          ]
+        },
+        {
+          "heading": "BKS PZ 88: Warenkorb ohne Sicherungskarte",
+          "text": "Der BKS PZ 88 ist eine Sperrschließung ohne Sicherungskarte. Im Shop wählen Sie nacheinander die Zylindergröße, die Schließart, die Gefahrenfunktion und die Zusatzschlüssel. Der Preis je Stück steht nach jeder Auswahl neu da. Dann wählen Sie die Stückzahl und legen den Zylinder in den Warenkorb. Die Zylinder kommen ohne Sicherungskarte. Drei Schlüssel sind je Schließung enthalten. Für Knaufzylinder, Halbzylinder und Anlagen mit mehreren Schließgruppen gibt es eigene Wege. Für Nachschlüssel zu einer bestehenden Anlage gilt trotzdem die Prüfung Ihrer Berechtigung, denn Nachbestellungen von Schlüsseln bearbeitet der Betrieb nur nach dieser Prüfung.",
+          "quelle": [
+            "content/bks-pz88.json",
+            "content/berater/themen/bks-pz88.md",
+            "src/components/bks-pz88/pz88-kauf.tsx",
+            "src/lib/bks-pz88/kern.ts"
+          ]
+        },
+        {
+          "heading": "Was Sie für die Anfrage bereithalten",
+          "text": "Halten Sie die Sicherungskarte bereit, denn für Nachschlüssel zu bestehenden Schließanlagen gehört ein Foto der Karte zur Bestellung oder Anfrage. Auf ihr oder im Schließplan steht die Nummer, nach der Nachschlüssel gefertigt werden. Nennen Sie das System oder die Anlagennummer, die auf der Karte steht. Zu Zylindern mit geschütztem Profil gehört ebenfalls eine Sicherungskarte. Wenn es um einen Zylinder geht, messen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Fotos oder ein vorhandener Schließplan sind freiwillig.",
+          "quelle": [
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
+            "content/lexikon.json#mass-a-und-b",
+            "content/lexikon.json#schliessplan"
+          ]
+        },
+        {
+          "heading": "Typische Fehler bei der Nachbestellung",
+          "text": "Ein typischer Fehler ist, ohne Karte eine Nachbestellung zu erwarten. Ebenso ungünstig ist es, die Karte mit den Schlüsseln aufzubewahren, denn die Karte gehört getrennt von ihnen verwahrt. Bei Zylindern liegt der zweite Fehler im Maß. Ein Halbzylinder hat nur Maß A. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen. Die Prüfung findet vor Beginn der Arbeit statt, deshalb bestätigen Sie Ihre Berechtigung schon in der Anfrage.",
+          "quelle": [
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#nachbestellung",
+            "content/lexikon.json#mass-a-und-b",
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schlüssel zu einer Schließanlage nachbestellen: Nachweis und Ablauf",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schliessanlagen/konfigurator",
+        "label": "Anfrage zur Schließanlage"
+      },
+      "seo": {
+        "title": "Schlüssel zur Schließanlage nachbestellen",
+        "description": "Nachbestellung zu einer Schließanlage: Sicherungskarte, Nummer im Schließplan, Berechtigungsnachweis und Ablauf bei ABUS Magtec und BKS PZ 88.",
+        "internalLinks": [
+          {
+            "href": "/kundenservice/berechtigungsnachweis",
+            "label": "Berechtigungsnachweis"
+          },
+          {
+            "href": "/abus-magtec",
+            "label": "ABUS Magtec"
+          },
+          {
+            "href": "/bks-pz-88",
+            "label": "BKS PZ 88"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "schliessanlagenschluessel-verloren",
+      "slug": "schliessanlagenschluessel-verloren",
+      "title": "Schließanlagenschlüssel verloren: Risiko und erster Schritt",
+      "excerpt": "Ein Schlüssel einer Schließanlage kann mehrere Türen öffnen. Welche Türen er öffnet, zeigt der Schließplan. Dieser Beitrag beschreibt die Reihenfolge, in der Sie vorgehen sollten, bei mechanischen und bei elektronischen Anlagen.",
+      "topic": "schliessanlagen",
+      "body": [
+        {
+          "heading": "Einzelschlüssel und Hauptschlüssel unterscheiden",
+          "text": "In einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Der Hauptschlüssel öffnet alle ihm zugeordneten Türen, meist alle Türen der Anlage. Das ist typisch für Betriebe und Verwaltungen. Eine Generalhauptschlüsselanlage hat mehrere Ebenen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel und ganz oben der Generalhauptschlüssel. Das passt zu größeren Grundstücken mit mehreren Gebäuden. Sollen einzelne Personen nur bestimmte Türen öffnen, brauchen Sie eine Schließanlage. Eine Gleichschließung unterscheidet dagegen nicht zwischen Personen.",
+          "quelle": [
+            "content/lexikon.json#einzelschluessel",
+            "content/lexikon.json#hauptschluessel",
+            "content/lexikon.json#gleichschliessend",
+            "content/lexikon.json#schliessanlage"
+          ]
+        },
+        {
+          "heading": "Das Risiko hängt an den Türen",
+          "text": "Der Schließplan zeigt, welche Türen ein Schlüssel öffnet. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Damit lesen Sie ab, welche Türen ein verlorener Schlüssel erreicht. Ein Hauptschlüssel öffnet viele Türen. Geht er bei einer rein mechanischen Anlage verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden. Ein Einzelschlüssel erreicht dagegen weniger Türen, weil er nur die ihm zugeordneten öffnet. Der Schließplan wird vor der Fertigung abgestimmt und ist danach die Grundlage für die Anlage und für jede Erweiterung.",
+          "quelle": [
+            "content/lexikon.json#schliessplan",
+            "content/lexikon.json#hauptschluessel",
+            "content/lexikon.json#einzelschluessel"
+          ]
+        },
+        {
+          "heading": "Zuerst Vermieter oder Hausverwaltung informieren",
+          "text": "Ein Ersatzschlüssel ersetzt einen verlorenen Schlüssel. Entscheidend ist, ob ein Finder den Schlüssel Ihrer Wohnung zuordnen kann. Hing am Schlüsselbund eine Adresse oder ein beschrifteter Anhänger, sollten Sie handeln. Gehört der Schlüssel zu einer Schließanlage, betrifft der Verlust nicht nur Ihre Tür. Sagen Sie dann Ihrem Vermieter oder der Hausverwaltung Bescheid. Sprechen Sie zuerst mit ihnen, denn neue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Empfohlen wird diese Reihenfolge: erst prüfen, dann sichern, dann einen Ersatzschlüssel anfragen. Bei Schließanlagen rechnen Sie Ersatzschlüssel und Vertretungen mit ein.",
+          "quelle": [
+            "content/guides.json#schluessel-verloren-wohnung",
+            "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung",
+            "content/lexikon.json#ersatzschluessel",
+            "content/lexikon.json#sicherungskarte"
+          ]
+        },
+        {
+          "heading": "Elektronische Medien lassen sich sperren",
+          "text": "Geht eine Karte oder ein Transponder verloren, sperren Sie das Medium selbst. Ein Ersatzmedium wird danach mit denselben Rechten ausgegeben. Die Zylinder bleiben dabei, wie sie sind. Ganze Schließungen müssen Sie nicht austauschen. Karte und Transponder brauchen kein Mobilfunknetz. Bei lokal verwalteten Anlagen muss die Sperre an die betroffenen Türen übertragen werden. Bei online verwalteten Anlagen wirkt sie ohne Gang zur Tür. Ein Zutrittsmedium ist die Karte, der Transponder oder der Schlüsselanhänger, mit dem Sie eine elektronische Tür öffnen. Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Welche Medien passen, richtet sich nach Ihrer Anlage.",
+          "quelle": [
+            "content/berater/themen/elektronische-zutrittsloesungen.md",
+            "content/lexikon.json#medium-sperren",
+            "content/lexikon.json#online-offline-system",
+            "content/lexikon.json#zutrittsmedium"
+          ]
+        },
+        {
+          "heading": "Mechanische Anlagen: Zylinder tauschen oder umstellen",
+          "text": "Welche Zylinder betroffen sind, lesen Sie im Schließplan ab. Oft genügt es, den Zylinder zu tauschen, das Schloss selbst bleibt. Der Zylinder ist der Teil, in den Sie den Schlüssel stecken. Die Stulpschraube hält ihn im Schloss, und ihre Mitte ist der Bezugspunkt beim Messen. Die Stulpschraube sitzt in der schmalen Kante der Tür, im Stulp des Einsteckschlosses. Zum Ausbau lassen Sie die Tür offen und drehen die Schraube heraus. Ein neuer Zylinder kommt mit neuen Schlüsseln.",
+          "quelle": [
+            "content/lexikon.json#hauptschluessel",
+            "content/guides.json#schluessel-verloren-wohnung",
+            "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung",
+            "content/lexikon.json#stulpschraube"
+          ]
+        },
+        {
+          "heading": "Ersatz bestellen dürfen nur Berechtigte",
+          "text": "Ersatz bestellen darf, wer berechtigt ist. Sie bestätigen das in der Anfrage, etwa als Eigentümer, als Mieter mit Erlaubnis oder im Auftrag. Bei Schließanlagen ist die Sicherungskarte der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Ohne den geforderten Nachweis fertigen wir nicht. Gibt es begründete Zweifel an der Berechtigung, können wir die Leistung zurückstellen oder ablehnen. Die Prüfung findet vor Beginn der Arbeit statt.",
+          "quelle": [
+            "content/berater/themen/berechtigungsnachweis.md",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/lexikon.json#nachbestellung",
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx"
+          ]
+        },
+        {
+          "heading": "Zylinder nicht einfach austauschen",
+          "text": "Einen Zylinder dieser Anlage können Sie nicht einfach durch einen beliebigen ersetzen, denn neue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Ihr Schlüssel öffnet dann nicht nur Ihre Wohnungstür, sondern auch die gemeinsamen Türen, meist den Hauseingang. In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Messen Sie außerdem jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.",
+          "quelle": [
+            "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#zentralschloss",
+            "content/lexikon.json#mass-a-und-b"
+          ]
+        },
+        {
+          "heading": "Was Sie bereithalten",
+          "text": "Halten Sie den Schließplan bereit, denn er zeigt, welche Türen der verlorene Schlüssel öffnet. Legen Sie die Sicherungskarte daneben, weil sie die Nummer trägt, nach der Nachschlüssel gefertigt werden. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ist ein Zylinder betroffen, brauchen Sie Maß A und Maß B ab der Mitte der Stulpschraube. Maß A geht nach außen, Maß B nach innen. Für Nachschlüssel gehört ein Foto der Sicherungskarte zur Anfrage. Fotos der Schlüssel und Zylinder sind freiwillig. Ein Halbzylinder hat nur Maß A, und ein zu kurzer Zylinder lässt sich nicht sicher bedienen.",
+          "quelle": [
+            "content/lexikon.json#schliessplan",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#mass-a-und-b",
+            "src/app/(site)/kundenservice/berechtigungsnachweis/page.tsx",
+            "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Schließanlagenschlüssel verloren: Risiko und erster Schritt",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/schliessanlagen/konfigurator",
+        "label": "Anfrage zur Schließanlage"
+      },
+      "seo": {
+        "title": "Schließanlagenschlüssel verloren: Ablauf",
+        "description": "Schlüssel einer Schließanlage verloren: Einzelschlüssel und Hauptschlüssel, Risiko je Tür, Medium sperren, Zylinder tauschen und der Nachweis für Ersatz.",
+        "internalLinks": [
+          {
+            "href": "/schliessanlagen",
+            "label": "Schließanlagen"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-hauptschluessel",
+            "label": "Hauptschlüssel im Lexikon"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    }
+  ]
 }
