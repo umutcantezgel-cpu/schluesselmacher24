@@ -2072,3 +2072,38 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Befund beim Ansehen, nicht neu: Die Hub-Kachel „Schließanlage“ zeigt den Platzhalter, weil A04 nicht im Register
   steht; ebenso die Kachel „Motorradschlüssel“ (F02). Aufträge liegen in `gemini-json/prompts/14-A04-*` und
   `14-F02-*`; im Bericht unter „Bekannte Grenzen“ und für den Nutzer unter „Für dich“ eingetragen.
+
+## A-162 · Runde 9: jeder Platzhalter bekommt ein Bild, Gemini mit Vorlage aus dem Netz (2026-12-13 11:20, Orchestrator)
+
+Auftrag des Nutzers (13.12., 10:10): alle Platzhalter mit passenden Bildern füllen; die KI sucht dazu Bilder im Netz,
+kopiert sie und lässt Gemini daraus eine eigene Variation erzeugen.
+
+- Bestand der Lücken in Produktion (Livegang 49, 66 Platzhalter-Glyphen auf allen Seiten): A04, F01, F02, L32, L36, die
+  16 Artikelarten K29 bis K44, die fünf Rubriken ohne Kategoriebild (Einsteckschlösser, Zusatzschlösser, Türschließer,
+  Vorhangschlösser, Schlüsseltresore), die zwei Schlüsseltresore im Shop, sechs Beispielfotos der Foto-Anleitungen
+  und zwei Stellen auf /kontakt.
+- Paket `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/` (Generator `werkzeuge/runde9.py`, neue Motive in
+  `runde9_neu.py`): 33 Zeilen, je Prompt mit Vorlage (`p/<ID>.txt`, beginnt „Attached is a reference photo“) und
+  ohne (`p/<ID>-ohne.txt`), Startblatt `START-CHROME.md` für Claude in Chrome mit den fünf Gemini-Konten.
+- Entscheidung: Vorlagen nur ohne jede Nutzungsbeschränkung, also CC0 oder gemeinfrei, gesucht über Wikimedia Commons
+  (Filter „Keine Einschränkungen“) und Openverse (Filter CC0 und Public Domain Mark); maßgeblich ist die Lizenz auf
+  der Bildseite der Quelle. Pexels, Unsplash und Pixabay fallen weg: Pixabay untersagt nach eigener Auskunft, Inhalte
+  in KI-Bildwerkzeuge einzuspeisen, Unsplash beschränkt in seinen Bedingungen die Nutzung für maschinelles Lernen und
+  KI, bei Pexels ist die Lage offen. Ein Bildschirmfoto der Vorlage geht in Gemini, nicht die Datei (R11, G11).
+- Entscheidung: Die Vorlage zeigt nur Bauform, Aufbau und Proportionen. Gemini erzeugt ein eigenes Bild mit eigenem
+  Blickwinkel, Licht, Grund und Oberflächen, ohne Marke, Schrift oder Aufkleber der Vorlage (Prüfpunkt 8). Adresse,
+  Lizenz und Urheber jeder Vorlage stehen im Protokoll und kommen beim Einlesen in `BILDRECHTE.md`.
+- Entscheidung: Ausgenommen bleiben `kontakt-eingang` (ein erzeugtes Bild der Fassade wäre erfunden, R4, R7) und
+  `kontakt-anfahrt` (Anfahrtskarte braucht Genauigkeit und klare Nutzungsrechte); beides liefert der Inhaber.
+  Die Markenartikel ABUS KeyGarage 787 und BURG-WÄCHTER Key Safe 30 SB bekommen das Symbolbild K27b einer
+  Bauform, kein nachgemachtes Produktfoto (wie A-130 und A-132, R12).
+- Entscheidung: K27b ersetzt das zurückgezogene K27a (A-132): Wandtresor mit vier Zahlenrädern, geschlossene Front,
+  Hauswand im Hintergrund; Ziffern auf den Rädern sind dort ausdrücklich erlaubt (Prüfpunkt 9, nur K27b, K49a, E02a,
+  E05a).
+- Entscheidung: Die fünf Rubriken ohne Kategoriebild bekommen eigene Packshots K45a bis K49a auf Weiß
+  (Ziel `KATEGORIE_BILD` in `src/lib/shop/kategorie-bild.ts`).
+- Entscheidung: Die sechs Beispielfotos der Anleitungen „Schlüssel richtig fotografieren“ und „Autoschlüssel richtig
+  fotografieren“ (E01a bis E06a) entstehen als gekennzeichnete Stellvertreter (Alt-Text „KI-generiert“). MA-05 und
+  G-45 sehen dafür Fotos des Inhabers vor; seine Fotos ersetzen sie, sobald sie da sind.
+- Reihenfolge: Teil 1 (Startseite und Leistungsseiten) zuerst, dann Shop, Rubriken, Anleitungen. Die Prompt-Adressen
+  zeigen auf `main`, darum zieht main per Fast-Forward nach (nur Werkstatt-Dateien, Code unverändert).

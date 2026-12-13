@@ -31,16 +31,19 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   - zusammenführen: #884, #885;
   - liegen lassen: #958.
   Standardannahme: nichts schließen, bis du es sagst.
-- **Runde 8 (Bilder):** 16 Symbolbilder für die neuen Artikelarten (K29a bis K44a). Startblatt
-  `_werkstatt/redesign-paket-2026-12/gemini-json/runde8/START-CHROME.md` ganz in Claude in Chrome einfügen
-  (die Prompt-Adressen zeigen auf `main`). Standardannahme: Bis dahin zeigen sie den Platzhalter.
-- **Startseite ohne zwei Bilder:** Die Hub-Kachel „Schließanlage“ (A04, erster Bildschirm) und „Motorradschlüssel“
-  (F02) zeigen den Platzhalter. Die Aufträge liegen in `_werkstatt/redesign-paket-2026-12/gemini-json/prompts/14-A04-*.json`
-  und `14-F02-*.json`. Standardannahme: Der Platzhalter bleibt, bis die Bilder geliefert sind.
+- **Runde 9 (Bilder, A-162):** 33 Bilder für alle Platzhalter: Startseite (A04, F01, F02), L32, L36, die 16
+  Artikelarten, fünf Rubriken, die zwei Schlüsseltresore und sechs Beispielfotos der Foto-Anleitungen. Startblatt
+  `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/START-CHROME.md` ganz in Claude in Chrome einfügen; es sucht
+  je Zeile eine Vorlage mit CC0 oder gemeinfrei und lässt Gemini ein eigenes Bild erzeugen. Danach das ZIP mit
+  Protokoll hier abgeben. Runde 8 und die Einzelaufträge für A04 und F02 gehen darin auf. Nicht dabei: Foto vom
+  Eingang und Anfahrtskarte auf /kontakt, die kommen von dir. Standardannahme: Bis dahin zeigen die Stellen den Platzhalter.
 - **Runde 7:** 23 Elemente kamen nicht an (GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080,
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-162: Runde 9 für alle Platzhalter (33 Zeilen). Entscheidung: Vorlagen nur mit CC0 oder gemeinfrei
+  (Commons, Openverse), weil Pexels, Unsplash und Pixabay die Nutzung mit KI beschränken; Kontakt-Fassade und
+  Anfahrtskarte bleiben beim Inhaber, Markenartikel bekommen das Symbolbild K27b.
 - 2026-12-13 · Livegang 49: main auf 8a262bc1 (nur Akten), lauf.sh gegen Livegang 48 ohne Abweichung, 244 Seiten 200
   mit noindex, Produktion bei 390 und 1440 px ohne Mangel; Platzhalter A04 und F02 auf der Startseite unter „Für dich“.
 - 2026-12-13 · A-161: Abschluss auf Auftrag „Alles finalisieren und live schalten“. Entscheidung: Zustand „wartet“
