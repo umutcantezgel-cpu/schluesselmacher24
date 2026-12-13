@@ -359,3 +359,10 @@ bekannt. Lesbar sind nur das Denkmalverzeichnis der GDKE und der Geschäftsberic
 Seite mit eigenen Regeln der Stadt (R3, R4). Ludwigshafen steht deshalb in Welle 16. Oldenburg: Die erste Recherche
 fand keine Feuerwehrregeln und nur die Begründung einer Erhaltungssatzung. Vor dem Schreiben läuft eine gezielte
 Nachrecherche zu den Satzungen der Stadt, zur Denkmalbehörde und zum Bestand.
+
+## L-046 · Herne zurückgestellt
+
+Die robots.txt von www.herne.de sperrt ClaudeBot mit „Disallow: /“. Anschlussbedingungen der Feuerwehr, Satzungen
+der Zechensiedlung Teutoburgia und das Formular der Denkmalbehörde liegen alle dort und sind nur als Suchausschnitt
+bekannt. Lesbar ist nur das Landesrecht. Eine Seite mit eigenen Regeln der Stadt lässt sich daraus nicht belegen
+(R3, R4). Herne steht deshalb in Welle 16 und wird dort mit erneuter Prüfung der robots.txt aufgenommen.
