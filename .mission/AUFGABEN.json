@@ -373,9 +373,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Herstellerkacheln über der Liste",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.644229
     },
     {
       "id": "M3-T02",
@@ -392,9 +394,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Galerie je Hersteller neben der Liste",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.7526364
     },
     {
       "id": "M3-T03",
@@ -411,9 +415,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Empfohlen, Name, Hersteller, Neueste (createdAt)",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.8585517
     },
     {
       "id": "M3-T04",
@@ -430,9 +436,11 @@
       ],
       "parallel": false,
       "size": "S",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Fundstelle, Nachweis R13, Bestellweg auf der Herstellerseite",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.9592896
     },
     {
       "id": "M3-T05",

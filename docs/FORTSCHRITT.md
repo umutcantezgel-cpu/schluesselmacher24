@@ -43,6 +43,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Fakten, die nicht am Rohtext prüfbar waren, gelten nur bei zwei gleichen, unabhängigen Auslesen (Workflow, Haiku).
 - 2026-12-13 · Livegang 40 (0d6be9c9: A-146 bis A-148) live und geprüft.
 - 2026-12-13 · Livegang 41 (594adf82: A-149, A-150) live und geprüft; lauf.sh 0, Stichprobe 5 von 5.
+- 2026-12-13 · A-152 M3: Herstellerkacheln, Galerie neben der Liste, Sortieren, Herstellerseite mit Fundstelle, Nachweis und Bestellweg. Entscheidung: sichtbar erst mit echten Linien (A-046, MA-34); „Neueste zuerst“ nur mit Anlagedatum aus dem Backend.
 - 2026-12-13 · A-148 (M2-T02, Teil 1): Festartikel zeigen die Fachbegriffe, die ihr Text selbst nennt. Normen
   bewusst nicht (R4). Herstellerangaben folgen.
 - 2026-12-13 · A-147 (M2-T03): alle acht Ratgeber mit belegter Vertiefung (41 Abschnitte, jede Zahl mit Quelle

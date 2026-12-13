@@ -1823,3 +1823,13 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - main per Fast-Forward von 0d6be9c9 auf 594adf82 (A-149 Herstellerangaben, A-150 Faktenprüfung). Vorher volle Prüfung: ESLint 0, Unit 457 Dateien mit 7587 Tests grün (2 übersprungen).
 - Deployment READY, ausgeliefert ab 01:30:07. `livegang/lauf.sh` gegen die Grundlinie von Livegang 40: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www.
 - Stichprobe in Produktion: BKS PZ 66 „Produktseite von“ 1 und „Klasse 6 nach EN 1303“ 1, WinSafe WS 22 „Produktseite von“ 1, Ratgeber Schließanlage „Mit ihr bestellen Sie später“ 1, Ratgeber Zylinder ausmessen „Maß B ist dann die Knaufseite“ 1.
+
+## A-152 · M3: Schlüssel nach Code mit Kacheln, Galerie, Sortierung und vollständiger Herstellerseite (2026-12-13 01:55, Orchestrator)
+
+- Anlass: M3-T01 bis T04 (Mission „Portal und Sortiment“).
+- Entscheidung:
+  - T01: Die Herstellerübersicht steht als Kachelraster über der Trefferliste. Jede Kachel trägt nur Daten: Logo nur mit Freigabe (R12), Name, Zahl der Produkte und Systeme, die ersten drei Systemnamen, „ab“ nur aus lieferbaren Produkten (R9) und darunter den Preis-Pflichtzusatz. Ohne echte Linien bleibt der Leerzustand „Code anfragen“ (A-046); erfunden wird keine Herstellerliste (R4, MA-34). Die Töne der Abschnitte wechseln weiter (K-006): Ablauf jetzt grau, „Passende Bereiche“ weiß.
+  - T02: Umschalter Liste/Galerie (zwei Knöpfe mit `aria-pressed`, 44 px). Die Liste mit Kaufzeile bleibt Standard. Die Galerie zeigt je Hersteller ein Raster; die Kachel nennt Hersteller und System, Titel, Codeform, Preis je Stück oder die Verfügbarkeit. Code-Treffer behalten Hinweis und Knopf.
+  - T03: Sortieren nach Empfohlen (Gruppierung FA-11-04), Name A–Z (Zahlen als Zahlen), Hersteller A–Z und Neueste zuerst. „Neueste zuerst“ erscheint nur, wenn mindestens zwei Linien ein Anlagedatum tragen; dafür liest die Datenschicht `createdAt` aus dem Backend (additiv, keine Migration). Code-Treffer stehen in jeder Sortierung oben (A-110).
+  - T04: Die Herstellerseite nennt vor der Bestellung, wo der Code steht (Ratgebersatz und gepflegte Hinweise der Linien, sonst der Satz der Rubrikdaten), den Berechtigungsnachweis im Wortlaut der Bestell- und Anfragewege (R13) und den Bestellweg wie die Übersicht: Kaufschritte nur mit lieferbarem Produkt, sonst die Schritte der Anfrage.
+- Prüfung: Browserblick auf einer lokalen Vorschau mit erfundenen Linien (nicht committet), dazu der heutige Stand ohne Linien.

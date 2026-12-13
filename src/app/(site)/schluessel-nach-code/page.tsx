@@ -5,29 +5,26 @@ import { getCodeLines, getPageContent, getRubrik } from '@/lib/data';
 import { seoAdresse } from '@/lib/seo/kanonisch';
 import { TutorialHinweisSeite } from '@/components/tutorial/tutorial-hinweis-seite';
 import { tutorialVerweiseFuer } from '@/lib/tutorials/hinweise';
-import { herstellerPfad, kategoriePfad, verfuegbarkeitVon } from '@/lib/codelinie';
-import { formatCents, formatNumber } from '@/lib/format';
 import { GRUPPE_AUF_ANFRAGE, gruppeLieferbar } from '@/lib/codelinie-texte';
 import { PROCESS_LABELS } from '@/lib/navigation';
 import type { NavLink } from '@/lib/navigation';
-import type { Rubrik, RubrikSchritt } from '@/lib/types';
 import { ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
 import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { GlyphInfo } from '@/components/visual/glyphen/info';
-import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { WeiterLinks } from '../artikel/artikel-ansicht';
 
-import { HerstellerMarke } from './hersteller-marke';
+import { HerstellerKacheln } from './hersteller-kacheln';
 import { ShopListe } from './shop-liste';
 import { shopDaten } from './shop-daten';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { SpaetVorladen } from '@/lib/spaet-vorladen';
 import { CODE_ANFRAGE_PFAD } from '@/lib/wege/code-anfrage';
 import { CodeAnfrageKnopf } from './code-anfrage-knopf';
+import { anfrageAblauf } from './ablauf';
 
 const ROUTE = 'schluessel-nach-code';
 
@@ -67,32 +64,6 @@ const OHNE_PRODUKTE_SEO = {
     'Nennen Sie uns den Code auf Ihrem Schloss oder Schlüssel. Wir prüfen, ob wir danach fertigen können, und melden uns. Ihr Originalschlüssel bleibt bei Ihnen.',
 } as const;
 
-/**
- * Schritte der Code-Anfrage, solange nichts direkt bestellbar ist: kein „bezahlen“, keine Fertigung,
- * kein Versand (R4). Der erste Schritt „Code finden“ kommt aus den Rubrikdaten; der zweite nennt den
- * Berechtigungsnachweis wie der Leerzustand (R13).
- */
-function anfrageAblauf(rubrik: Rubrik): RubrikSchritt[] {
-  const finden = rubrik.ablauf.find((schritt) => schritt.titel === 'Code finden') ?? {
-    titel: 'Code finden',
-    text: 'Die Nummer steht auf dem Schlüssel oder am Schloss.',
-    icon: 'schluessel-nach-code',
-  };
-  return [
-    finden,
-    {
-      titel: 'Code anfragen',
-      text: 'Sie nennen uns Hersteller oder Schloss, den Code und die Stückzahl. Sie bestätigen, dass Sie den Schlüssel nachmachen lassen dürfen.',
-      icon: 'dokument',
-    },
-    {
-      titel: 'Angebot oder Rückfrage',
-      text: 'Wir prüfen Ihren Code. Mit unserem Angebot entscheiden Sie, ob Sie bestellen.',
-      icon: 'pruefung',
-    },
-  ];
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const [page, lines] = await Promise.all([getPageContent(ROUTE), getCodeLines()]);
   // Ohne lieferbares Produkt versprechen Suchergebnis und Strukturdaten keine Bestellung (R4, R8);
@@ -126,11 +97,6 @@ export default async function SchluesselNachCodePage() {
   const links = [...BASE_LINKS, ...extraLinks];
   // Hersteller und Kategorien als feste Links (Erg. Leitfaden §3): jede Linie mit Hersteller ist auch ohne Suche erreichbar.
   const kategorienMitLinien = kategorien.filter((k) => k.lines.length > 0);
-  const mitUebersicht = hersteller.length > 0 || kategorienMitLinien.length > 0;
-  const ab = (linien: typeof lines) => {
-    const preise = linien.filter((line) => verfuegbarkeitVon(line) === 'lieferbar').map((line) => line.priceCents);
-    return preise.length ? ` · ab ${formatCents(Math.min(...preise))}` : '';
-  };
   // Ohne echte Codeprodukte (A-046): ehrlicher Leerzustand mit Code-Anfrage statt Produktliste.
   const ohneProdukte = lines.length === 0;
   // Direktkauf im Kopf nur, wenn mindestens ein Produkt lieferbar ist (FA-INHALT-03I, L-14).
@@ -237,6 +203,9 @@ export default async function SchluesselNachCodePage() {
         </Section>
       ) : (
         <>
+      {/* Herstellerkacheln über der Liste (M3-T01): Startseite › Schlüssel nach Code › Hersteller › Produkt */}
+      <HerstellerKacheln hersteller={hersteller} kategorien={kategorienMitLinien} />
+
       <Section id="codelinien" tight labelledBy="trefferliste-titel">
         <SectionHeading
           id="trefferliste-titel"
@@ -258,75 +227,13 @@ export default async function SchluesselNachCodePage() {
           </Link>
         </p>
       </Section>
-
-      {/* Hersteller und Kategorien als Stückliste: Startseite › Schlüssel nach Code › Hersteller › Produkt */}
-      {mitUebersicht && (
-      <Section tone="muted" tight labelledBy="kategorien-titel">
-        <SectionHeading
-          id="kategorien-titel"
-          title="Schlüssel nach Hersteller"
-          lead="Für jeden Hersteller gibt es eine eigene Seite mit seinen Systemen und Codes."
-        />
-        <ul className="mt-8 border-t border-border md:grid md:grid-cols-2 md:gap-x-gutter">
-          {hersteller.map((eintrag) => (
-            <li key={eintrag.adresse} className="border-b border-border">
-              <Link
-                href={herstellerPfad(eintrag.adresse)}
-                prefetch={false}
-                className="group flex min-h-touch-lg items-center gap-4 py-4 transition-colors duration-quick"
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block text-body font-semibold text-foreground group-hover:text-accent">
-                    {eintrag.name}
-                  </span>
-                  <span className="mt-0.5 block text-caption tabular-nums text-foreground-muted">
-                    {formatNumber(eintrag.lines.length)} {eintrag.lines.length === 1 ? 'Produkt' : 'Produkte'}
-                    {eintrag.systeme.some((sys) => sys.name) &&
-                      ` · ${eintrag.systeme.filter((sys) => sys.name).length} ${eintrag.systeme.filter((sys) => sys.name).length === 1 ? 'System' : 'Systeme'}`}
-                    {ab(eintrag.lines)}
-                  </span>
-                </span>
-                {eintrag.stamm?.logo && (
-                  <span aria-hidden className="shrink-0">
-                    <HerstellerMarke name={eintrag.name} logo={eintrag.stamm.logo} />
-                  </span>
-                )}
-                <GlyphPfeilRechts
-                  size={16}
-                  className="shrink-0 text-foreground-subtle transition-transform duration-base ease-standard group-hover:translate-x-1 group-hover:text-accent"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {kategorienMitLinien.length > 0 && (
-          <>
-            <p className="mt-10 text-caption font-semibold text-foreground-muted">Nach Kategorie</p>
-            <ul className="mt-3 flex flex-wrap gap-x-6 border-t border-border pt-2">
-              {kategorienMitLinien.map(({ kategorie }) => (
-                <li key={kategorie.id}>
-                  <Link
-                    href={kategoriePfad(kategorie.slug)}
-                    prefetch={false}
-                    className="inline-flex min-h-touch items-center text-body font-semibold text-accent hover:underline"
-                  >
-                    {kategorie.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </Section>
-      )}
-
         </>
       )}
 
       {/* Ablauf aus den Rubrikdaten (G-10, G-11); ohne Direktkauf die Schritte der Anfrage (FA-INHALT-03I) */}
       <RubrikAblaufAbschnitt
         rubrik={ablaufRubrik}
+        tone="muted"
         titel={direktkauf ? 'Vom Code zum fertigen Schlüssel' : 'Vom Code zur Anfrage'}
         lead={
           direktkauf
@@ -347,7 +254,7 @@ export default async function SchluesselNachCodePage() {
       />
 
       {/* Ton wechselt zum Ablauf darüber (K-006); die Fundstelle steht im Kopf */}
-      <Section tone="muted" tight labelledBy="weiter-titel">
+      <Section tight labelledBy="weiter-titel">
         <SectionHeading
           id="weiter-titel"
           title="Passende Bereiche und Erklärungen"

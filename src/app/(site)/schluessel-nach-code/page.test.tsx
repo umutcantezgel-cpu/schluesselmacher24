@@ -109,6 +109,30 @@ describe('Übersicht Schlüssel nach Code', () => {
     expect(html).not.toMatch(/Linien?\b/);
   });
 
+  it('Herstellerkacheln (M3-T01): über der Liste, mit Systemen und Ab-Preis nur aus lieferbaren Produkten', async () => {
+    const [a, b, c] = mit('lieferbar', 'nicht-lieferbar', 'auf-anfrage');
+    zustand.lines = [
+      { ...a, system: 'Alpha', priceCents: 1290 },
+      { ...b, system: 'Beta', priceCents: 900 },
+      { ...c, manufacturer: 'Zweitwerk', system: 'Gamma', priceCents: 700 },
+    ];
+    const html = await seite();
+    expect(html.indexOf('Schlüssel nach Hersteller')).toBeGreaterThan(-1);
+    expect(html.indexOf('Schlüssel nach Hersteller')).toBeLessThan(html.indexOf('Passenden Schlüssel finden'));
+    expect(html).toContain('href="/schluessel-nach-code/hersteller/testwerk"');
+    expect(html).toContain('href="/schluessel-nach-code/hersteller/zweitwerk"');
+    expect(html.replace(/<[^>]+>/g, '')).toContain('2 Produkte · 2 Systeme');
+    expect(html).toContain('Alpha, Beta');
+    // Ab-Preis nur aus lieferbaren Produkten (R9): 12,90 € statt 9,00 €; Zweitwerk ganz ohne Betrag.
+    expect(html).toMatch(/ab 12,90\s€/);
+    expect(html).not.toMatch(/ab 9,00\s€|ab 7,00\s€/);
+  });
+
+  it('ohne Produkte: keine Herstellerkacheln (A-046)', async () => {
+    const html = await seite();
+    expect(html).not.toContain('Schlüssel nach Hersteller');
+  });
+
   it('ohne Produkte: keine Zusage eines künftigen Direktkaufs', async () => {
     const html = await seite();
     expect(html).toContain('Direkt bestellen können Sie hier derzeit nicht.');

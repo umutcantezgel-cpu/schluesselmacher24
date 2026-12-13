@@ -6,10 +6,7 @@ import Link from 'next/link';
 import type { CodeLine, ShopHersteller } from '@/lib/types';
 import { cn } from '@/lib/cn';
 import {
-  bestellWeg,
   codelinienFamilie,
-  codelinienPfad,
-  codelinienTitel,
   gepflegt,
   herstellerDerLinie,
   herstellerPfad,
@@ -30,8 +27,10 @@ import { GlyphWinkelUnten } from '@/components/visual/glyphen/winkel-unten';
 import { GlyphZuruecksetzen } from '@/components/visual/glyphen/zuruecksetzen';
 import { motionStyle } from '@/components/visual/motion/motion-style';
 import { useAbsichtVorladen } from '@/lib/absicht-vorladen';
-import { codeFuerAdresse, nachCodeHref } from './[slug]/code-uebernahme';
-import { LINIEN_ZEILE_KAUF_KLASSE, LinienKaufInhalt } from './linien-zeile';
+import { codeFuerAdresse } from './[slug]/code-uebernahme';
+import { LinienEintrag, linienSammlungKlasse } from './linien-eintrag';
+import { SORTIERUNG_LABEL, sortiereLinien, sortierungenFuer, trefferZuerst, type Ansicht, type Sortierung } from './liste-ansicht';
+import { ListenSteuerung } from './listen-steuerung';
 
 /** Sammelwert „keine Einschränkung“ in den Auswahlfeldern. */
 const ALL = 'alle';
@@ -123,6 +122,9 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
   // Nur lieferbare Linien anzeigen (A-110); ausgeschaltet zeigt die Liste alle Codelinien.
   const [nurLieferbar, setNurLieferbar] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
+  // Sortierung und Ansicht (M3-T02, M3-T03): „Empfohlen“ gruppiert nach Hersteller und System (FA-11-04).
+  const [sortierung, setSortierung] = useState<Sortierung>('empfohlen');
+  const [ansicht, setAnsicht] = useState<Ansicht>('liste');
   // Zeilen laden erst bei erkennbarer Absicht vor, nicht alle beim Erscheinen (D-044)
   const vorladen = useAbsichtVorladen();
   const [aufgeklappt, setAufgeklappt] = useState<ReadonlySet<string>>(() => new Set());
@@ -182,6 +184,15 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
   const gruppen = useMemo(
     () => codeTrefferZuerst(nachHerstellerUndSystem(results, hersteller), codeTreffer),
     [results, hersteller, codeTreffer],
+  );
+  // Andere Sortierungen zeigen eine Folge ohne Gruppenköpfe; Code-Treffer bleiben oben (A-110).
+  const sortierungen = useMemo(() => sortierungenFuer(lines), [lines]);
+  const folge = useMemo(
+    () =>
+      sortierung === 'empfohlen'
+        ? null
+        : trefferZuerst(sortiereLinien(results, sortierung, (line) => herstellerVon.get(line.id)), codeTreffer),
+    [results, sortierung, herstellerVon, codeTreffer],
   );
   // Überschriften nur, wenn es mehr als eine Gruppe oder einen Herstellernamen gibt.
   const mitKoepfen = gruppen.length > 1 || Boolean(gruppen[0]?.name);
@@ -399,6 +410,32 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
       {results.length > 0 ? (
         // min-w-0: Rasterzelle darf schmaler werden als die Sprungleiste; die Leiste scrollt in sich.
         <div className="min-w-0">
+          {/* Sortieren und Ansicht (M3-T02, M3-T03): eine Zeile über den Treffern */}
+          <ListenSteuerung
+            sortierungen={sortierungen}
+            sortierung={sortierung}
+            onSortierung={setSortierung}
+            ansicht={ansicht}
+            onAnsicht={setAnsicht}
+            className="mb-8"
+          />
+
+          {folge ? (
+            <ul className={linienSammlungKlasse(ansicht)} aria-label={`Produkte, ${SORTIERUNG_LABEL[sortierung]}`}>
+              {folge.map((line) => (
+                <LinienEintrag
+                  key={line.id}
+                  line={line}
+                  ansicht={ansicht}
+                  treffer={codeTreffer.has(line.id)}
+                  query={query}
+                  hersteller={herstellerVon.get(line.id)}
+                  vorladen={vorladen}
+                />
+              ))}
+            </ul>
+          ) : (
+          <>
           {gruppen.length > 1 && (
             <nav
               aria-label="Hersteller"
@@ -449,68 +486,44 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
                     </div>
                   )}
 
-                  {gruppe.systeme.map((systemGruppe, systemIndex) => {
+                  {/* Galerie: ein Raster je Hersteller, das System steht auf der Kachel (M3-T02) */}
+                  {ansicht === 'galerie' ? (
+                    <ul className={cn(linienSammlungKlasse('galerie'), mitKoepfen && 'mt-6')}>
+                      {gruppe.systeme.flatMap((systemGruppe) => systemGruppe.lines).map((line) => (
+                        <LinienEintrag
+                          key={line.id}
+                          line={line}
+                          ansicht="galerie"
+                          treffer={codeTreffer.has(line.id)}
+                          query={query}
+                          hersteller={gruppe.name}
+                          vorladen={vorladen}
+                        />
+                      ))}
+                    </ul>
+                  ) : gruppe.systeme.map((systemGruppe, systemIndex) => {
                     const schluessel = `${gruppenIndex}-${systemIndex}`;
                     const offen = aufgeklappt.has(schluessel);
                     const listenId = `${id}-gruppe-${schluessel}`;
                     return (
                       <div key={systemGruppe.name ?? 'ohne-system'} className={cn(mitKoepfen && 'mt-6')}>
                         {systemGruppe.name && <h4 className="text-caption font-semibold text-foreground-muted">System {systemGruppe.name}</h4>}
-                        <ul id={listenId} className={cn('border-t border-border', systemGruppe.name && 'mt-3')}>
+                        <ul id={listenId} className={cn(linienSammlungKlasse(ansicht), systemGruppe.name && 'mt-3')}>
                           {systemGruppe.lines.map((line, zeile) => {
                             const aufgeklappteZeile = zeile >= VORSCHAU && offen;
-                            const ziel = codelinienPfad(line);
-                            const weg = bestellWeg(line);
-                            // Nur Treffer der Codesuche bekommen einen Knopf; die Adresse trägt den Code.
-                            const treffer = codeTreffer.has(line.id);
-                            // Bei einem bestellbaren Treffer trägt auch der Zeilenlink den Code (A-110), damit er auf
-                            // der Produktseite schon im Feld steht, egal ob Zeile oder Knopf gewählt wird.
-                            const zeilenZiel = treffer && weg === 'warenkorb' ? (nachCodeHref(line.slug, query) ?? ziel) : ziel;
                             return (
-                              <li
+                              <LinienEintrag
                                 key={line.id}
-                                className={cn(
-                                  'border-b border-border',
-                                  zeile >= VORSCHAU && !offen && 'hidden md:block',
-                                  aufgeklappteZeile && 'sm24-fade',
-                                )}
+                                line={line}
+                                ansicht={ansicht}
+                                treffer={codeTreffer.has(line.id)}
+                                query={query}
+                                hersteller={gruppe.name}
+                                vorladen={vorladen}
+                                versteckt={zeile >= VORSCHAU && !offen}
+                                className={cn(aufgeklappteZeile && 'sm24-fade')}
                                 style={aufgeklappteZeile ? motionStyle(0, 0.18) : undefined}
-                              >
-                                <Link
-                                  href={zeilenZiel}
-                                  prefetch={false}
-                                  onPointerEnter={() => vorladen(zeilenZiel)}
-                                  onFocus={() => vorladen(zeilenZiel)}
-                                  onTouchStart={() => vorladen(zeilenZiel)}
-                                  className={LINIEN_ZEILE_KAUF_KLASSE}
-                                >
-                                  <LinienKaufInhalt
-                                    line={line}
-                                    zusatz={
-                                      treffer && (
-                                        <Badge tone="accent" className="ml-2 align-middle font-sans">
-                                          Code hat die richtige Form
-                                        </Badge>
-                                      )
-                                    }
-                                  />
-                                </Link>
-                                {/* „Nicht lieferbar“: kein Knopf; „auf Anfrage“: Code anfragen statt Warenkorb (FA-22-10). */}
-                                {treffer && weg !== 'keiner' && (
-                                  <div className="flex justify-end pb-4">
-                                    <ButtonLink
-                                      href={weg === 'warenkorb' ? zeilenZiel : codeAnfragePfad({ code: query, schloss: line.name })}
-                                      size="sm"
-                                      variant={weg === 'warenkorb' ? 'primary' : 'outline'}
-                                      prefetch={false}
-                                    >
-                                      {weg === 'warenkorb' ? 'Nach Code bestellen' : 'Code anfragen'}
-                                      {/* Je Treffer ein eigener Name für Screenreader (WCAG 2.4.4); sichtbar bleibt der Knopftext. */}
-                                      <span className="sr-only">: {codelinienTitel(line)}</span>
-                                    </ButtonLink>
-                                  </div>
-                                )}
-                              </li>
+                              />
                             );
                           })}
                         </ul>
@@ -545,6 +558,8 @@ export function ShopListe({ lines, hersteller = [], startSuche = '', className }
               );
             })}
           </div>
+          </>
+          )}
         </div>
       ) : (
         <Card variant="muted">

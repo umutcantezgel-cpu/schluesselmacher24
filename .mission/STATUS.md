@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 10/13 · Abnahme 0/12 · blockiert 2 · als Nächstes M3 zerlegen
+STATUS · M2 (L1) · Aufgaben 14/18 · Abnahme 0/12 · blockiert 2 · als Nächstes M3-T05
 
-Stand 2026-12-13 00:16 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 00:49 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -10,7 +10,7 @@ Stand 2026-12-13 00:16 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 | --- | --- | --- | --- | --- |
 | M1 | L1 | Durchstich: Kachel, Hubs Informationsportal und Kundenservice, Livegang 37 | 6/6 | 2026-12-12 23:08 UTC · Alle sechs Aufgaben erledigt; Livegang 37 (main 25055082) in Produktion geprüft: http, Vergleich, robots, Domains, Berater-Probe 0 Mängel |
 | M2 | L1 | Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern | 4/7 | offen |
-| M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 0/0 | offen |
+| M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 4/5 | offen |
 | M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 0/0 | offen |
 | M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 0/0 | offen |
 | M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 0/0 | offen |
@@ -18,6 +18,7 @@ Stand 2026-12-13 00:16 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 ## Als Nächstes
 
+- M3-T05 · opus · S · Prüfkette und Livegang
 
 ## Blockiert
 
@@ -43,6 +44,10 @@ Stand 2026-12-13 00:16 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-13 00:49 UTC · M3-T04 · Herstellerseite vervollständigen · Beleg: A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Fundstelle, Nachweis R13, Bestellweg auf der Herstellerseite
+- 2026-12-13 00:49 UTC · M3-T03 · Sortieren · Beleg: A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Empfohlen, Name, Hersteller, Neueste (createdAt)
+- 2026-12-13 00:49 UTC · M3-T02 · Schlüsselkacheln wie eine Galerie, Liste bleibt · Beleg: A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Galerie je Hersteller neben der Liste
+- 2026-12-13 00:49 UTC · M3-T01 · Herstellerkacheln über der Liste · Beleg: A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Herstellerkacheln über der Liste
 - 2026-12-12 23:55 UTC · M2-T03 · Ratgeber vertiefen · Beleg: A-147: 8 Ratgeber mit 41 belegten Abschnitten (454–714 Wörter); Entscheidung: kein Auffüllen bis 800 (R3)
 - 2026-12-12 23:34 UTC · M2-T05 · Leistungsseiten Tür- und Schließtechnik und Sicherheitstechnik vertiefen · Beleg: A-145: Normen und Fachbegriffe auf 11 Leistungsseiten, 9 über 300 Wörtern, Rest MA-88
 - 2026-12-12 23:28 UTC · M2-T06 · Formular- und Anfrageseiten mit Kontextmodulen · Beleg: A-144: AnfrageKontext auf 9 Anfrageseiten, Ablauf/Unterlagen/Nachweis/Antwortweg aus Rubrikdaten; 6 von 9 über 300 Wörter
