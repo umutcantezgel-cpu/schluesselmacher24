@@ -18,6 +18,7 @@ export const VORHANDENE_ROUTEN: readonly string[] = [
   'beratung',
   'bestellung',
   'bks-pz-88',
+  'branchen',
   'e-scooter',
   'elektronische-zutrittsloesungen',
   'fahrradschluessel',

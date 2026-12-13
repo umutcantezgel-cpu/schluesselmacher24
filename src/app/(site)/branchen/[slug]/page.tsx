@@ -22,8 +22,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const branche = brancheVon(slug);
   if (!branche) return {};
   return {
-    title: branche.seo.title,
-    description: branche.seo.description,
+    title: branche.meta.title,
+    description: branche.meta.description,
     alternates: { canonical: branchePfad(branche.slug) },
   };
 }

@@ -52,7 +52,8 @@ const brancheSchema = z.object({
   lead: z.string().min(1),
   /** Text der Karte im Hub. */
   karte: z.string().min(1),
-  seo: z.object({ title: z.string().min(1).max(60), description: z.string().min(50).max(160) }),
+  /** Titel und Beschreibung für Suchmaschinen (feste Daten, keine Sammlung mit seoFeld()). */
+  meta: z.object({ title: z.string().min(1).max(60), description: z.string().min(50).max(160) }),
   /** Anfrageweg: Konfigurator und Objektart dort. */
   anfrage: z.discriminatedUnion('weg', [
     z.object({ weg: z.literal('zutritt'), objekt: slug }),

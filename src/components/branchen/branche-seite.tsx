@@ -58,7 +58,7 @@ export function BrancheSeite({ branche }: { branche: Branche }) {
       <SeitenDaten
         pfad={pfad}
         name={branche.titel}
-        beschreibung={branche.seo.description}
+        beschreibung={branche.meta.description}
         crumbs={crumbs}
         leistung={{ name: branche.titel, description: branche.lead }}
         faq={branche.fragen}

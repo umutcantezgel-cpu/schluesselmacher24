@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
-import { BRANCHEN_PFAD, RECHTS_HINWEIS, branchePfad, branchen } from '@/lib/branchen';
+import { BRANCHEN_PFAD, RECHTS_HINWEIS, branchen } from '@/lib/branchen';
 
 const BESCHREIBUNG =
   'Schließtechnik nach Branche: was Vorschriften für Türen in Wohnhäusern, Schulen, Kitas, Hotels, Pflege, Kliniken, '
@@ -43,7 +43,7 @@ export default function BranchenUebersicht() {
           {alle.map((branche) => (
             <li key={branche.slug} className="border-b border-border">
               <Link
-                href={branchePfad(branche.slug)}
+                href={`/branchen/${branche.slug}`}
                 className="group grid min-h-touch-lg items-center gap-2 py-5 md:grid-cols-12 md:gap-gutter"
               >
                 <span className="text-title-sm font-semibold text-foreground group-hover:text-accent md:col-span-3">{branche.name}</span>

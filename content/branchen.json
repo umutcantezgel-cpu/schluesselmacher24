@@ -5,7 +5,7 @@
     "titel": "Schließtechnik für Hausverwaltungen und Wohnanlagen",
     "lead": "Haustür, Keller, Müllraum und Wohnungen: In einer Wohnanlage teilen sich viele Parteien wenige gemeinsame Türen, und Mieter wechseln. Mit Schließplan und Sicherungskarte behalten Sie den Überblick, wer welchen Schlüssel hat.",
     "karte": "Haustür, Keller, Nebenräume und Wohnungen in einer Anlage. Was für die Tür zwischen Treppenhaus und Keller gilt.",
-    "seo": {
+    "meta": {
       "title": "Schließanlage für Hausverwaltungen und Wohnanlagen",
       "description": "Haustür, Keller und Wohnungen in einer Anlage: was für Türen am Treppenhaus gilt, welche Unterlagen wir brauchen und eine Prüfliste als PDF."
     },
@@ -138,7 +138,7 @@
     "titel": "Schließtechnik für Schulen",
     "lead": "Unterrichtsräume, Fachräume, Verwaltung, Turnhalle und Hausmeister: In einer Schule gibt es viele Bereiche mit eigenen Zuständigkeiten. Fluchtwege müssen trotzdem jederzeit frei sein.",
     "karte": "Viele Bereiche mit eigener Zuständigkeit. Wie Türen im Rettungsweg aufschlagen und warum Flurtüren nicht abschließbar sind.",
-    "seo": {
+    "meta": {
       "title": "Schließanlage für Schulen: Türen und Fluchtwege",
       "description": "Schließanlage für Schulen: welche Regeln für Türen im Rettungsweg gelten, typische Türen, Unterlagen für die Planung und eine Prüfliste als PDF."
     },
@@ -297,7 +297,7 @@
     "titel": "Türen und Schließtechnik für Kitas",
     "lead": "In einer Kita sollen Kinder nicht unbemerkt hinauskommen und Fremde nicht hinein. Erwachsene müssen im Notfall trotzdem jede Tür im Fluchtweg leicht öffnen können. Beides planen wir zusammen.",
     "karte": "Kinder bleiben drinnen, Fremde draußen, Fluchtwege bleiben frei. Klemmschutz und Eingang mit Code.",
-    "seo": {
+    "meta": {
       "title": "Türen und Schließtechnik für Kitas",
       "description": "Kita-Türen sicher planen: Weglaufschutz, Eingang mit Code, Klemmschutz und Fluchtwege nach DGUV und ASR, mit Prüfliste als PDF."
     },
@@ -448,7 +448,7 @@
     "titel": "Schließtechnik für Hotels und Pensionen",
     "lead": "Gäste brauchen ihr Zimmer, das Personal viele Türen, und die Rettungswege müssen frei bleiben. Für Häuser ab 13 Gastbetten gibt es dazu eigene Muster-Vorschriften.",
     "karte": "Gästezimmer, Personal und Rettungswege. Ab welcher Größe die Beherbergungsvorschriften greifen.",
-    "seo": {
+    "meta": {
       "title": "Schließtechnik für Hotels und Pensionen",
       "description": "Hotel und Pension: Gästezimmer, Personalbereiche und Rettungswege, welche Muster-Vorschriften ab 13 Gastbetten gelten, Prüfliste als PDF."
     },
@@ -601,7 +601,7 @@
     "titel": "Türen und Schließtechnik für Pflegeheime",
     "lead": "In einem Pflegeheim treffen Fluchtwege, Weglaufschutz und die Rechte der Bewohnerinnen und Bewohner aufeinander. Dazu kommt die Aufbewahrung der Betäubungsmittel. Wir planen die Technik, über die rechtliche Seite entscheiden Sie mit Betreuung und Aufsicht.",
     "karte": "Fluchtwege, Weglaufschutz und Betäubungsmittel. Wann eine verschlossene Tür eine Genehmigung braucht.",
-    "seo": {
+    "meta": {
       "title": "Türen und Schließtechnik für Pflegeheime",
       "description": "Pflegeheim: Fluchttüren, Weglaufschutz und § 1831 BGB, Betäubungsmittel nach BfArM-Richtlinie und eine Prüfliste als PDF für die Planung."
     },
@@ -762,7 +762,7 @@
     "titel": "Türen und Zutritt für Kliniken",
     "lead": "Eine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik. Fluchtwege und Rauchabschnitte gelten überall. Wir ordnen die Türen nach Bereichen und Gruppen.",
     "karte": "Stationen, Rauchabschnitte, Betäubungsmittel und psychiatrische Bereiche. Was für elektrisch verriegelte Fluchttüren gilt.",
-    "seo": {
+    "meta": {
       "title": "Türen und Zutritt für Kliniken und Krankenhäuser",
       "description": "Klinik und Krankenhaus: Fluchttüren mit elektrischer Verriegelung, Rauchabschnitte, Betäubungsmittel auf Station und eine Prüfliste als PDF."
     },
@@ -924,7 +924,7 @@
     "titel": "Schließtechnik für Läden und Einzelhandel",
     "lead": "Verkaufsraum, Lager, Kasse und Personalräume: Im Laden wechseln Schichten, und Kunden brauchen freie Fluchtwege. Wir planen, wer welche Tür öffnet, und halten die Notausgänge nutzbar.",
     "karte": "Verkaufsraum, Lager und Personal. Notausgänge, die sich von innen öffnen lassen, und freie Fluchtwege.",
-    "seo": {
+    "meta": {
       "title": "Schließanlage für Läden und Einzelhandel",
       "description": "Laden und Einzelhandel: Schließanlage für Verkauf, Lager und Personal, Regeln für Notausgänge und Fluchtwege, mit Prüfliste als PDF."
     },
@@ -1083,7 +1083,7 @@
     "titel": "Schließtechnik für Arztpraxen und Apotheken",
     "lead": "Empfang, Behandlungsräume, Akten und Betäubungsmittel liegen in einer Praxis dicht beieinander. Apotheken schützen ihre Betriebsräume gegen unbefugten Zutritt. Wir planen, wer welche Tür öffnet.",
     "karte": "Behandlungsräume, Patientenakten und Betäubungsmittel. Was die Apothekenbetriebsordnung zu Türen sagt.",
-    "seo": {
+    "meta": {
       "title": "Schließanlage für Arztpraxen und Apotheken",
       "description": "Praxis und Apotheke: Betäubungsmittel nach BfArM-Richtlinie, Schutz gegen unbefugten Zutritt nach ApBetrO, Rettungswege und Prüfliste als PDF."
     },
@@ -1248,7 +1248,7 @@
     "titel": "Schließtechnik für Büros und Verwaltungen",
     "lead": "Büros, Besprechung, Archiv und Serverraum: Nicht jeder soll überall hinein, aber im Notfall muss jeder hinauskommen. Wir planen Gruppen und Türen und halten die Fluchtwege frei.",
     "karte": "Archiv, Serverraum und Fluchtwege. Was die Arbeitsstättenverordnung zu Türen sagt und wo der Datenschutz hineinspielt.",
-    "seo": {
+    "meta": {
       "title": "Schließanlage und Zutritt für Büros und Verwaltungen",
       "description": "Büro und Verwaltung: Gruppen für Archiv und Serverraum, Fluchttüren nach ArbStättV und ASR A2.3, Datenschutz und Prüfliste als PDF."
     },
