@@ -18,9 +18,9 @@ export const WOLFSBURG: StadtHub = {
   slug: 'wolfsburg',
   gemeindeschluessel: '03103000',
   stand: '2026-12-13',
-  titel: 'Generalschlüssel nur im überwachten Depot, historische Türen in Fallersleben: Schließtechnik für Wolfsburg',
+  titel: 'Zwei Depottypen, Feuerwehrzylinder erst nach Freigabe, historische Türen in Fallersleben: Wolfsburger Regeln',
   kurzantwort:
-    'In Wolfsburg gehört ein Generalschlüssel nur ins überwachte Feuerwehr-Schlüsseldepot vom Typ 3, ins unüberwachte vom Typ 1 allein Schlüssel für Tore und Türen der Außengrenze. Die Halbzylinder fürs Depot gehören zu Ihrer eigenen Schließanlage und entstehen in {werkstatt}, Nachschlüssel dazu gegen Vorlage der Sicherungskarte, mit der sich der Eigentümer ausweist.',
+    'Ein Generalschlüssel, der alle Türen seiner Anlage schließt, gehört in Wolfsburg nur ins überwachte Feuerwehr-Schlüsseldepot vom Typ 3, ins unüberwachte vom Typ 1 nur Schlüssel der Außengrenze. Die Halbzylinder fürs Depot, Zylinder mit nur einer Schlüsselseite aus Ihrer Schließanlage, entstehen in {werkstatt}, Nachschlüssel gegen Vorlage der Sicherungskarte, mit der sich der Eigentümer ausweist.',
   informationsgewinn: [
     'Dass Wolfsburg zwei Depots unterscheidet: Typ 3 mit Generalschlüssel und Typ 1 ohne Überwachung nur für Tore und Türen der Außengrenze.',
     'Dass jede hinterlegte Schließung einen eigenen Halbzylinder der Gebäudeschließanlage bekommt und ungenutzte Werkszylinder leer sein müssen.',
@@ -34,7 +34,7 @@ export const WOLFSBURG: StadtHub = {
   abschnitte: [
     {
       id: 'depot-wolfsburg',
-      titel: 'Typ 3 mit Generalschlüssel, Typ 1 nur für die Außengrenze: zwei Depots nach den Wolfsburger Hinweisen',
+      titel: 'Überwacht mit Generalschlüssel oder unüberwacht für die Außengrenze: was die Wolfsburger Hinweise ins Depot lassen',
       lead: 'Das Feuerwehr-Schlüsseldepot ist ein Tresor neben dem Feuerwehrzugang. Aus ihm nimmt die Feuerwehr bei Alarm den Schlüssel, damit sie gewaltlos in alle überwachten Räume kommt.',
       teile: [
         {
@@ -73,7 +73,7 @@ export const WOLFSBURG: StadtHub = {
             {
               fundstelle: 'Ziffer 2.5',
               geltung: 'Bei Revision',
-              text: 'Schaltet die Feuerwehr am Bedienfeld alle Brandfallsteuerungen für eine Revision ab, muss sich das Depot weiterhin öffnen lassen.',
+              text: 'Werden am Feuerwehrbedienfeld, dem Tastenfeld der Feuerwehr an der Anlage, alle Brandfallsteuerungen für eine Revision abgeschaltet, muss sich das Depot weiterhin öffnen lassen. Brandfallsteuerungen schließen im Alarm etwa Türen oder halten Aufzüge an, die Revision ist die Wartung der Anlage.',
               belege: ['wob-bma'],
             },
             {
@@ -89,7 +89,7 @@ export const WOLFSBURG: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Damit die Feuerwehr das Depot öffnen kann, ohne dass die Zentrale Alarm gibt, gehört grundsätzlich ein Freischaltelement dazu. Dieser Schalter sitzt in 2,40 m Höhe, hängt an einer eigenen Meldergruppe und bleibt stets frei zugänglich.',
+              text: 'Damit die Feuerwehr das Depot öffnen kann, ohne dass die Zentrale Alarm gibt, gehört grundsätzlich ein Freischaltelement dazu. Dieser Schalter sitzt in 2,40 m Höhe, bleibt stets frei zugänglich und hat eine eigene Meldergruppe, also einen eigenen Anschluss an der Brandmelderzentrale.',
               belege: ['wob-bma'],
             },
             {
@@ -105,13 +105,13 @@ export const WOLFSBURG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Planen Sie die Anlage so, dass ein einziger Generalschlüssel alle überwachten Räume öffnet. Tore an der Grundstücksgrenze bekommen eigene Schlüssel, denn nur solche dürfen in ein unüberwachtes Depot.',
+          text: 'Planen Sie für Tore und Türen an der Grundstücksgrenze eigene Schlüssel, die nicht zur Generalschließung gehören. Dann dürfen sie ins unüberwachte Depot vom Typ 1.',
         },
       ],
     },
     {
       id: 'bedienfeld-wolfsburg',
-      titel: 'Ein Zylinder für Bedienfeld und Anzeigetableau, bestellt erst mit Freigabe der Berufsfeuerwehr',
+      titel: 'Gleiche Zylinder für Bedienfeld und Anzeigetableau, bestellt erst mit Freigabe der Berufsfeuerwehr',
       lead: 'Am Feuerwehrbedienfeld schaltet die Feuerwehr die Brandmeldeanlage, das Anzeigetableau zeigt ihr den ausgelösten Melder. In Wolfsburg schließen beide nur mit dem Zylindertyp, den die Feuerwehr Wolfsburg verwendet.',
       teile: [
         {
@@ -125,7 +125,7 @@ export const WOLFSBURG: StadtHub = {
             },
             {
               titel: 'Freigabe beantragen',
-              text: 'Die Freigabe beantragen Sie formlos und mit der vollständigen Postanschrift des Objekts. Bestellen lassen sich die Zylinder bei der Lieferfirma nur mit der schriftlichen Freigabe der Berufsfeuerwehr.',
+              text: 'Die Freigabe beantragen Sie formlos und mit der vollständigen Postanschrift des Objekts. Bei der Lieferfirma der Feuerwehr lassen sich die Zylinder nur mit der schriftlichen Freigabe der Berufsfeuerwehr bestellen.',
               belege: ['wob-bma'],
             },
             {
@@ -135,7 +135,7 @@ export const WOLFSBURG: StadtHub = {
             },
             {
               titel: 'Anschaltung',
-              text: 'Am Tag der Anschaltung legen Sie der Feuerwehr unter anderem das Betriebsbuch, einen Kasten für die Feuerwehr-Laufkarten und den Wartungsvertrag vor. Die Laufkarten führen die Einsatzkräfte Blatt für Blatt zum ausgelösten Melder.',
+              text: 'Am Tag der Anschaltung legen Sie der Feuerwehr unter anderem das Betriebsbuch, einen Kasten für die Feuerwehr-Laufkarten und den Wartungsvertrag vor. Auf den Laufkarten finden die Einsatzkräfte den Weg zu jedem ausgelösten Melder.',
               belege: ['wob-bma'],
             },
           ],
@@ -154,8 +154,8 @@ export const WOLFSBURG: StadtHub = {
             {
               art: 'plaene',
               zahl: '2',
-              einheit: 'Jahre, nach denen die Feuerwehrpläne unaufgefordert aktualisiert werden',
-              text: 'Zur Anschaltung müssen sie vorliegen. Sie kennzeichnen nach den Wolfsburger Vorgaben auch Türen, die sich nur von einer Seite öffnen lassen.',
+              einheit: 'Jahre, nach denen die Feuerwehrpläne überprüft und wenn nötig aktualisiert werden',
+              text: 'Feuerwehrpläne sind die Übersichtspläne des Gebäudes für den Einsatz. Zur Anschaltung müssen sie vorliegen. Sie kennzeichnen nach den Wolfsburger Vorgaben auch Türen, die sich nur von einer Seite öffnen lassen.',
               belege: ['wob-bma', 'wob-plaene'],
             },
           ],
@@ -176,13 +176,13 @@ export const WOLFSBURG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Bringen Sie die Freigabe für Bedienfeld und Anzeigetableau schon in die erste Besprechung mit der Feuerwehr ein. Die Halbzylinder Ihrer Gebäudeschließanlage fürs Depot fertigen wir passend zum Generalschlüssel.',
+          text: 'Unser Rat: Bringen Sie die Freigabe für Bedienfeld und Anzeigetableau schon in die erste Besprechung mit der Feuerwehr ein. Diese beiden Zylinder liefert nach der Freigabe die Lieferfirma der Feuerwehr, nicht wir. Bei uns bekommen Sie die Halbzylinder Ihrer Gebäudeschließanlage fürs Depot, passend zum Generalschlüssel.',
         },
       ],
     },
     {
       id: 'erhaltung-wolfsburg',
-      titel: 'Fallersleben und Detmerode: was zwei Erhaltungssatzungen von 2026 für Türen und Tore verlangen',
+      titel: 'Fallersleben und Detmerode: Türen und Tore nach den Erhaltungssatzungen im Amtsblatt vom Januar 2026',
       lead: 'Eine Erhaltungssatzung schützt das Ortsbild eines Viertels. Die geänderte Satzung für die Altstadt Fallersleben und die neue für Detmerode hat die Stadt im Amtsblatt vom 30. Januar 2026 bekannt gemacht.',
       teile: [
         {
@@ -191,13 +191,13 @@ export const WOLFSBURG: StadtHub = {
           spalten: ['Thema', 'Altstadt Fallersleben', 'Detmerode'],
           zeilen: [
             {
-              zellen: ['Reparatur und Instandsetzung', 'ohne Genehmigung', 'ohne Genehmigung'],
+              zellen: ['Reparatur und Instandsetzung, Gestalt unverändert', 'ohne Genehmigung', 'ohne Genehmigung'],
               belege: ['wob-fallersleben', 'wob-detmerode'],
             },
             {
               zellen: [
                 'Türen zur Straße',
-                'in historisch verbürgter Gestaltung zu bewahren, bauzeitliche Türen sind zu erhalten',
+                'in historisch verbürgter Gestaltung zu bewahren, bauzeitliche, also originale Türen sind zu erhalten',
                 'Türformate der Straßenseite gelten als prägendes Merkmal',
               ],
               belege: ['wob-fallersleben', 'wob-detmerode'],
@@ -206,7 +206,7 @@ export const WOLFSBURG: StadtHub = {
               zellen: [
                 'Material',
                 'Holz ist für die Altersklassen 1 bis 5 bestandsgerecht',
-                'energetische Erneuerung von Türen ohne Genehmigung, solange Material und Gestaltung bleiben',
+                'energetische Sanierung von Türen ohne Genehmigung, solange Material und Gestaltung bleiben',
               ],
               belege: ['wob-fallersleben', 'wob-detmerode'],
             },
@@ -219,7 +219,7 @@ export const WOLFSBURG: StadtHub = {
               belege: ['wob-fallersleben', 'wob-detmerode'],
             },
             {
-              zellen: ['Bauen ohne Genehmigung', 'Geldbuße bis 30.000 Euro', 'Geldbuße bis 30.000 Euro'],
+              zellen: ['Abbruch oder Änderung ohne Genehmigung', 'Geldbuße bis 30.000 Euro, auch beim Errichten', 'Geldbuße bis 30.000 Euro'],
               belege: ['wob-fallersleben', 'wob-detmerode'],
             },
           ],
@@ -233,11 +233,11 @@ export const WOLFSBURG: StadtHub = {
               belege: ['wob-fallersleben', 'wob-detmerode'],
             },
             {
-              text: 'Eine vorgezogene Genehmigung bestimmter Vorhaben ist laut Begründung für Detmerode unzulässig. Jedes Vorhaben wird einzeln und nach den örtlichen Gegebenheiten geprüft.',
-              belege: ['wob-detmerode'],
+              text: 'Eine vorgezogene Genehmigung bestimmter Vorhaben ist laut den Begründungen beider Satzungen unzulässig. Jedes Vorhaben wird einzeln und nach den örtlichen Gegebenheiten geprüft.',
+              belege: ['wob-fallersleben', 'wob-detmerode'],
             },
             {
-              text: 'Für Baudenkmale gilt das Denkmalschutzgesetz neben der Satzung. Jede Änderung an Substanz oder Erscheinungsbild eines Denkmals genehmigt vorher die untere Denkmalschutzbehörde, auch im Inneren und auch ohne Baugenehmigung.',
+              text: 'Für Baudenkmale gilt das Denkmalschutzgesetz neben der Satzung. Jede Änderung an Substanz oder Erscheinungsbild eines Denkmals muss die untere Denkmalschutzbehörde vorher genehmigen, auch im Inneren und auch dann, wenn keine Baugenehmigung nötig ist.',
               belege: ['wob-fallersleben', 'wob-denkmal'],
             },
           ],
@@ -245,7 +245,7 @@ export const WOLFSBURG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Soll eine alte Haustür in Fallersleben ein neues Schloss bekommen, fragen Sie die Stadt, bevor sich Beschlag oder Ansicht ändern. Bei einem Denkmal klären Sie schon den Zylindertausch vorab mit der Denkmalschutzbehörde.',
+          text: 'Messen Sie bei einer bauzeitlichen Haustür in Fallersleben den Zylinder im vorhandenen Beschlag aus, dann bleibt die Ansicht der Tür unverändert. Soll sich der Beschlag ändern, fragen Sie vorher die Stadt.',
         },
       ],
     },
@@ -260,7 +260,7 @@ export const WOLFSBURG: StadtHub = {
           schritte: [
             {
               titel: 'Angaben zu Eigentum und Maßnahme',
-              text: 'Der Vordruck fragt, ob Sie Alleineigentümer sind und ob die übrigen Eigentümer zugestimmt haben. Dazu beschreiben Sie jede geplante Maßnahme und nennen eine fachliche Betreuung, etwa einen Handwerksbetrieb.',
+              text: 'Der Vordruck fragt, ob Sie Alleineigentümer sind und ob die übrigen Eigentümer zugestimmt haben. Dazu beschreiben Sie jede geplante Maßnahme und geben an, ob jemand sie fachlich betreut, etwa ein Handwerksbetrieb.',
               belege: ['wob-antrag'],
             },
             {
@@ -283,7 +283,7 @@ export const WOLFSBURG: StadtHub = {
               belege: ['wob-denkmal'],
             },
             {
-              text: 'Mit ihrer Zuschussaktion fördert die Stadt Arbeiten an Denkmalen und an Gebäuden in den geschützten Ortskernen von Fallersleben und Vorsfelde. Gefördert wird nur, was vorher mit der Denkmalbehörde oder der Stadtbildpflege abgestimmt ist und erhaltenswerte Substanz betrifft.',
+              text: 'Die Zuschussaktion der Stadt fördert Arbeiten an Privatgebäuden. Gefördert werden Denkmale, Häuser in den geschützten Ortskernen von Fallersleben und Vorsfelde und Bauten mit der Bescheinigung „Besonders erhaltenswerte Bausubstanz“. Die Arbeiten müssen mit der Unteren Denkmalschutzbehörde oder der Stadtbildpflege abgestimmt sein und erhaltenswerte Substanz betreffen.',
               belege: ['wob-denkmal'],
             },
             {
@@ -295,19 +295,19 @@ export const WOLFSBURG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Lassen Sie eine historische Tür instand setzen, stimmen Sie das vorher mit der Stadt ab. Ohne diese Abstimmung kommt eine Förderung nicht in Betracht.',
+          text: 'Steht Ihr Haus unter Denkmalschutz oder in einem der beiden Ortskerne, stimmen Sie die Arbeit an einer historischen Tür vorher mit der Stadt ab.',
         },
       ],
     },
     {
       id: 'auftrag-wolfsburg',
-      titel: 'Generalschlüssel und Depot-Halbzylinder für Wolfsburg bestellen',
+      titel: 'Bestellung für Wolfsburg: Generalschlüssel und Halbzylinder für das Depot vom Typ 3',
       lead: 'Bestellen Sie Nachschlüssel oder Zylinder für eine bestehende Anlage, legen Sie uns deren Sicherungskarte vor. Mit dieser Karte weist sich der Eigentümer als bestellberechtigt aus.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {
       id: 'versand-wolfsburg',
-      titel: 'Paket nach Wolfsburg: Halbzylinder und Generalschlüssel aus unserer Werkstatt',
+      titel: 'Paket nach Wolfsburg: Halbzylinder Ihrer Schließanlage und Generalschlüssel aus unserer Werkstatt',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],

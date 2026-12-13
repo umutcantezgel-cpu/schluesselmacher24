@@ -53,3 +53,10 @@ Feuerwehrschließungen und ein Freischaltelement in anderer Höhe. Oldenburg und
 Erhaltungssatzung mit Türen, aber nicht den Vergleich zweier Satzungsgebiete und keine Garagenhöfe. Kein
 Bestandsabschnitt: Die Zahlen der städtischen Wohnungsgesellschaft reichen nur bis 2021, und eine eigene Folge für
 die Schließtechnik trägt daraus nicht.
+
+## Nachtrag nach der Gegenprüfung (13.12.2026)
+
+Die Seite sagt jetzt ausdrücklich, dass die Zylinder für Bedienfeld und Anzeigetableau die Lieferfirma der Feuerwehr
+liefert und nicht wir. Die Folgen stehen auf Wolfsburger Eigenheiten: eigene Schlüssel für die Außengrenze, damit sie ins
+Depot vom Typ 1 dürfen, und das Ausmessen des Zylinders im vorhandenen Beschlag einer bauzeitlichen Haustür. Bußgeld,
+Denkmalgenehmigung, Antragsvordruck und Zuschussaktion folgen enger dem Wortlaut der Quellen.

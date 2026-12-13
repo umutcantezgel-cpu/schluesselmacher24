@@ -18,15 +18,15 @@ export const GOETTINGEN: StadtHub = {
   slug: 'goettingen',
   gemeindeschluessel: '03159016',
   stand: '2026-12-13',
-  titel: 'Drei Feuerwehrschließungen, höchstens drei Depotschlüssel: Schließtechnik für Göttingen',
+  titel: 'Feuerwehrzylinder nur nach Freigabe, Depot nach Vereinbarung mit der Stadt: was in Göttingen gilt',
   kurzantwort:
-    'In Göttingen gibt es drei Feuerwehrschließungen: für Türen, Tore und Schranken, für die Brandmeldeanlage und für Leitern, und ins Feuerwehr-Schlüsseldepot kommen höchstens drei Schlüssel. Die Schließanlage samt überwachtem Halbzylinder fürs Depot fertigen wir in {werkstatt}, Nachschlüssel zu einer vorhandenen Anlage erst, wenn deren Sicherungskarte vorliegt.',
+    'Göttingen kennt drei Feuerwehrschließungen, für Zugänge und Tore, für die Brandmeldeanlage und für Leitern, und ins Feuerwehr-Schlüsseldepot, einen kleinen Tresor am Gebäude, kommen höchstens drei Schlüssel. Die Schließanlage samt überwachtem Halbzylinder fürs Depot fertigen wir in {werkstatt}, Nachschlüssel nur gegen die Sicherungskarte, den Ausweis des Eigentümers für Nachbestellungen.',
   informationsgewinn: [
     'Welche drei Feuerwehrschließungen Göttingen unterscheidet und wofür jede gedacht ist, von der Schranke bis zur Leitersicherung.',
     'Dass der Freigabevordruck der Stadt nur freigibt und nicht bestellt, und wer die Zylinder bezahlt.',
     'Dass ins Depot höchstens drei verbundene Schlüssel kommen, große Gebäude aber bis zu vier überwachte Halbzylinder brauchen können.',
     'Was die Depotvereinbarung der Stadt regelt, von weniger als zehn Innentürschlüsseln bei der Feuerwehr bis zur Kündigung mit vier Wochen.',
-    'Dass zwei gleiche Generalhaupttransponder ins Depot gehören und die Tür zum Feuerwehr-Informationssystem trotzdem einen mechanischen Zylinder braucht.',
+    'Dass zwei gleiche Generalhaupttransponder ins Depot gehören und die Tür zum Feuerwehr-Informations- und Bediensystem trotzdem einen mechanischen Zylinder braucht.',
     'Was vor der Abnahme eingereicht und am Abnahmetag bereitliegen muss, und was ein Fehlalarm seit 2026 kostet.',
   ],
   kopfzeichnung: null,
@@ -34,7 +34,7 @@ export const GOETTINGEN: StadtHub = {
   abschnitte: [
     {
       id: 'schliessungen-goettingen',
-      titel: 'Gruppen-, Haupt- und Leiterschließung: drei Göttinger Feuerwehrschließungen und ihr Einsatz',
+      titel: 'Freigabe statt Bestellung: wofür die Göttinger Gruppen-, Haupt- und Leiterschließung gedacht sind',
       lead: 'Eine Feuerwehrschließung ist eine Schließung, zu der nur die Feuerwehr Schlüssel hat. Der Freigabevordruck des Göttinger Fachbereichs Feuerwehr unterscheidet drei davon.',
       teile: [
         {
@@ -47,7 +47,7 @@ export const GOETTINGEN: StadtHub = {
               belege: ['goe-freigabe'],
             },
             {
-              zellen: ['Göttinger Hauptschließung', 'Halbprofilzylinder', 'Brandmeldeanlage, etwa Feuerwehr-Informationssystem und Freischaltelement'],
+              zellen: ['Göttinger Hauptschließung', 'Halbprofilzylinder', 'Brandmeldeanlage, etwa Feuerwehr-Informations- und Bediensystem und Freischaltelement'],
               belege: ['goe-freigabe'],
             },
             {
@@ -59,7 +59,7 @@ export const GOETTINGEN: StadtHub = {
               belege: ['goe-freigabe'],
             },
           ],
-          fussnote: 'Ein Halbprofilzylinder hat nur eine Schlüsselseite, ein Doppelprofilzylinder zwei. Der Vordruck trägt kein Datum.',
+          fussnote: 'Ein Halbprofilzylinder, kurz Halbzylinder, hat nur eine Schlüsselseite, ein Doppelprofilzylinder zwei. Mit dem Freischaltelement, einem Schalter neben dem Depot, öffnet die Feuerwehr das Depot auch ohne Brandmeldung. Plattenheber heben die Platten von Doppelböden an. Der Vordruck trägt kein Datum.',
         },
         {
           art: 'absaetze',
@@ -69,7 +69,7 @@ export const GOETTINGEN: StadtHub = {
               belege: ['goe-freigabe'],
             },
             {
-              text: 'Mit dem Antrag erlauben Sie der Berufsfeuerwehr, diese Zylinder vom Herstellerwerk entgegenzunehmen und bis zum Einbau zu verwahren. Geben Sie die Anlage später auf, beantragen Sie bei ihr den Ausbau.',
+              text: 'Mit dem Antrag erlauben Sie der Berufsfeuerwehr, diese Zylinder vom Herstellerwerk entgegenzunehmen, wenn nötig bis zum Einbau zu verwahren und weiterzuleiten. Geben Sie die Anlage später auf, beantragen Sie bei ihr den Ausbau.',
               belege: ['goe-freigabe'],
             },
             {
@@ -77,11 +77,11 @@ export const GOETTINGEN: StadtHub = {
               belege: ['goe-freigabe', 'goe-gebuehren'],
             },
             {
-              text: 'Das Feuerwehr-Informationssystem ist der Schrank am Eingang mit Bedienfeld, Anzeige und Laufkarten. Es schließt mit einem Halbzylinder der Feuerwehrschließung, den der Betreiber stellt, ohne selbst einen Schlüssel dafür zu erhalten.',
+              text: 'Das Feuerwehr-Informations- und Bediensystem ist der Schrank am Eingang mit Anzeige, Laufkarten und dem Feuerwehrbedienfeld, an dem die Einsatzkräfte die Anlage bedienen. Es schließt mit einem Halbzylinder der Feuerwehrschließung, den der Betreiber stellt, ohne selbst einen Schlüssel dafür zu erhalten.',
               belege: ['goe-tab'],
             },
             {
-              text: 'Laufkarten sind die Pläne, die den Weg zum ausgelösten Melder zeigen. Ihr Fach bekommt für die Wartung zusätzlich ein Revisionsschloss, der Profilzylinder der Feuerwehr öffnet laut Anschlussbedingungen beide Türen.',
+              text: 'Laufkarten sind die Pläne, die den Weg zum ausgelösten Melder zeigen. Die Tür ihres Fachs bekommt für die Wartung zusätzlich ein Revisionsschloss. Laut Anschlussbedingungen öffnet der Zylinder der Feuerwehr beide Türen, die des Bediensystems und die des Laufkartenfachs.',
               belege: ['goe-tab'],
             },
             {
@@ -99,8 +99,8 @@ export const GOETTINGEN: StadtHub = {
     },
     {
       id: 'depot-goettingen',
-      titel: 'Höchstens drei Schlüssel, bis zu vier überwachte Halbzylinder: das Depot nach den Göttinger Anschlussbedingungen',
-      lead: 'Für Brandmeldeanlagen gelten in Stadt und Landkreis Göttingen dieselben Technischen Anschlussbedingungen, Stand 27.12.2017. Kann kein Pförtner oder Wachdienst der Feuerwehr öffnen, verlangen sie ein Feuerwehr-Schlüsseldepot der Klasse 3, einen kleinen Tresor für die Objektschlüssel am Gebäude.',
+      titel: 'Drei Schlüssel, aber bis zu vier Überwachungen: was Stadt und Landkreis Göttingen fürs Depot verlangen',
+      lead: 'Für Brandmeldeanlagen gelten in Stadt und Landkreis Göttingen dieselben Technischen Anschlussbedingungen, Stand 27.12.2017. Kann kein Pförtner oder Wachdienst der Feuerwehr öffnen, verlangen sie ein Feuerwehr-Schlüsseldepot der Klasse 3. Das ist ein kleiner Tresor am Gebäude für die Objektschlüssel, also die Schlüssel des Gebäudes für die Feuerwehr.',
       teile: [
         {
           art: 'regeln',
@@ -108,7 +108,7 @@ export const GOETTINGEN: StadtHub = {
             {
               fundstelle: 'Ziffern 2.1 und 2.3 TAB Göttingen',
               geltung: 'Zahl der Schlüssel',
-              text: 'Mehr als drei Schlüssel dürfen aus einsatztaktischen Gründen nicht ins Depot. Mehrere Schlüssel werden mit dem überwachten, meist dem Generalschlüssel für alle Türen, so verbunden, dass sie sich nur durch Zerstören trennen lassen.',
+              text: 'Mehr als drei Schlüssel dürfen aus einsatztaktischen Gründen nicht ins Depot. Der Objektschlüssel muss in alle überwachten Bereiche führen. Weitere Schlüssel werden mit dem überwachten, meist einem Generalschlüssel, so verbunden, dass sie sich nur durch Zerstören trennen lassen.',
               belege: ['goe-tab'],
             },
             {
@@ -120,7 +120,7 @@ export const GOETTINGEN: StadtHub = {
             {
               fundstelle: 'Ziffer 2.3',
               geltung: 'Überwachung',
-              text: 'Das Depot bekommt einen Profilhalbzylinder mit verstellbarer Schließnase, passend zum Objektschlüssel. Über ihn meldet die Anlage, ob der Schlüssel an seinem Platz ist.',
+              text: 'Das Depot bekommt einen Halbzylinder mit verstellbarer Schließnase, passend zum Objektschlüssel. Die Schließnase ist der Nocken, den der Schlüssel dreht. Über diesen Zylinder meldet die Anlage, ob der Schlüssel an seinem Platz ist.',
               belege: ['goe-tab'],
             },
             {
@@ -132,7 +132,7 @@ export const GOETTINGEN: StadtHub = {
             {
               fundstelle: 'Ziffern 2.3 und 2.4',
               geltung: 'Höhe und Freischaltelement',
-              text: 'Die Oberkante des Tresors liegt bei 1,50 m, mit 10 cm Spielraum. Etwa 2,0 m hoch und senkrecht über dem Depot sitzt das Freischaltelement. Über diesen Schalter öffnet die Feuerwehr das Depot, auch wenn die Zentrale keinen Brand meldet.',
+              text: 'Die Oberkante des Tresors soll bei 1,50 m liegen, mit 10 cm Spielraum. Das Freischaltelement wird etwa 2,0 m hoch in einer gedachten senkrechten Linie mit dem Depot angebracht und muss stets frei zugänglich sein.',
               belege: ['goe-tab'],
             },
             {
@@ -144,11 +144,11 @@ export const GOETTINGEN: StadtHub = {
             {
               fundstelle: 'Ziffer 13.1',
               geltung: 'Änderung der Schließanlage',
-              text: 'Ändert sich die Schließung des Objekts, zeigt der Betreiber das der Brandschutzdienststelle unverzüglich an.',
+              text: 'Ändert sich die Schließung des Objekts, zeigt der Betreiber das der Brandschutzdienststelle unverzüglich an. So heißt die Stelle der Feuerwehr für vorbeugenden Brandschutz.',
               belege: ['goe-tab'],
             },
           ],
-          hinweis: 'Zusammengefasst aus den Anschlussbedingungen von Stadt und Landkreis Göttingen. Für Aufschaltung und Abnahme zählt der Originaltext.',
+          hinweis: 'Zusammengefasst aus den Anschlussbedingungen von Stadt und Landkreis Göttingen. Für Anschluss und Abnahme der Anlage zählt der Originaltext.',
         },
         {
           art: 'absaetze',
@@ -158,15 +158,19 @@ export const GOETTINGEN: StadtHub = {
               belege: ['goe-tab', 'goe-freigabe'],
             },
             {
-              text: 'In Gebäuden der Universität liegen laut deren Brandschutzordnung im Allgemeinen ein Generalhauptschlüssel und ein Technikschlüssel im Depot.',
+              text: 'In Gebäuden der Universität liegen laut deren Brandschutzordnung im Allgemeinen ein Generalhauptschlüssel und ein eigener Schlüssel für die Technik im Depot. Mit einem Generalhauptschlüssel lassen sich sämtliche Schlösser seiner Schließanlage öffnen.',
               belege: ['goe-uni'],
+            },
+            {
+              text: 'Wie sich höchstens drei Schlüssel und bis zu vier überwachte Halbzylinder zueinander verhalten, lassen die Anschlussbedingungen offen.',
+              belege: ['goe-tab'],
             },
           ],
         },
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Ein einziger Generalschlüssel, der alle überwachten Bereiche öffnet, erspart Schlüsselbund und Anhänger im Depot. Das legen Sie am besten schon beim Planen der Schließanlage fest.',
+          text: 'Klären Sie die Zahl der Schlüssel und der Überwachungen mit der Brandschutzdienststelle, bevor wir die Halbzylinder fürs Depot fertigen.',
         },
       ],
     },
@@ -190,14 +194,14 @@ export const GOETTINGEN: StadtHub = {
               art: 'kuendigung',
               zahl: '4',
               einheit: 'Wochen Kündigungsfrist für beide Seiten',
-              text: 'Danach öffnet die Feuerwehr das Depot im Beisein des Betreibers und stellt das Schloss in die 0-Stellung zurück. Ein Protokoll hält fest, welche Schlüssel der Betreiber entnimmt.',
+              text: 'Danach öffnet die Feuerwehr das Depot im Beisein des Betreibers und stellt das Schloss in die 0-Stellung zurück, in der keine Schließung eingestellt ist. Ein Protokoll hält fest, welche Schlüssel der Betreiber entnimmt.',
               belege: ['goe-fsd'],
             },
             {
               art: 'personen',
               zahl: '3',
               einheit: 'eingewiesene Personen mit Schlüsselberechtigung, mindestens',
-              text: 'Am Tag der Freigabe benennt der Betreiber sie der Feuerwehr. Sie müssen entscheiden dürfen und Meldergruppen außer Dienst nehmen können.',
+              text: 'Am Tag der Freigabe benennt der Betreiber sie der Feuerwehr. Sie müssen entscheiden dürfen und Meldergruppen außer Dienst nehmen können, also die zusammengeschalteten Melder eines Bereichs.',
               belege: ['goe-tab'],
             },
           ],
@@ -206,23 +210,27 @@ export const GOETTINGEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Nach Möglichkeit soll laut Vereinbarung nur ein Schlüssel im Depot liegen: ein Generalschlüssel, den ein Zylinder der Objektschließanlage direkt überwacht. Liegen mehrere darin, sind sie untrennbar verbunden, und der Schlüssel für den inneren Zylinder ist gekennzeichnet.',
+              text: 'Die Vereinbarung sieht möglichst einen einzigen Generalschlüssel im Depot vor, unmittelbar überwacht von einem Zylinder der Schließanlage des Gebäudes. Sind es mehrere, werden sie untrennbar verbunden, und der Schlüssel für den inneren Zylinder des Depots bekommt eine Kennzeichnung.',
               belege: ['goe-fsd'],
             },
             {
-              text: 'Für die Innentür verlangt die Vereinbarung ein Doppelbart-Umstellschloss mit VdS-Anerkennung, also ein Kastenschloss, dessen Schließung sich umstellen lässt. Bestellen dürfen Sie es direkt beim Hersteller, ausgeliefert und eingebaut wird es in der sogenannten 0-Stellung, also noch ohne eingestellte Schließung.',
+              text: 'Die Innentür des Depots bekommt laut Vereinbarung ein Doppelbart-Umstellschloss, anerkannt vom VdS, der Prüfstelle der Sachversicherer. Das ist ein Schloss für einen Schlüssel mit zwei Bärten, dessen Schließung sich umstellen lässt, geliefert und eingebaut in der 0-Stellung.',
               belege: ['goe-fsd'],
             },
             {
-              text: 'Die Feuerwehr muss Depot und Objektschlüssel nicht benutzen. Sie darf auch gewaltsam eindringen, etwa wenn die ersten Kräfte ohne Depotschlüssel eintreffen, und der Betreiber hat dann keine Ansprüche.',
+              text: 'Beim Bezug dieses Schlosses unterscheiden sich die Unterlagen. Die Vereinbarung erlaubt den Kauf direkt beim Hersteller, die Anschlussbedingungen verlangen die Bestellung beim Schlüssellieferanten der Gemeinde nach Freigabe.',
               belege: ['goe-fsd', 'goe-tab'],
             },
             {
-              text: 'Gehen Depotschlüssel oder hinterlegte Objektschlüssel verloren oder werden gestohlen, macht der Betreiber gegen die Stadt keine Ersatzansprüche geltend. Das gilt nicht, wenn ein städtischer Bediensteter den Schaden vorsätzlich oder grob fahrlässig verursacht hat.',
+              text: 'Die Feuerwehr muss Depot und Objektschlüssel nicht benutzen. Nach pflichtgemäßem Ermessen und unter Wahrung der Verhältnismäßigkeit darf sie auch gewaltsam eindringen, etwa wenn die ersten Kräfte ohne Schlüssel zur Depot-Innentür eintreffen. Ansprüche hat der Betreiber dann nicht.',
+              belege: ['goe-fsd', 'goe-tab'],
+            },
+            {
+              text: 'Gehen Schlüssel zur Depot-Innentür oder hinterlegte Objektschlüssel verloren oder werden gestohlen, macht der Betreiber gegen die Stadt keine Ersatzansprüche geltend. Das gilt nicht, wenn ein städtischer Bediensteter den Schaden vorsätzlich oder grob fahrlässig verursacht hat.',
               belege: ['goe-fsd'],
             },
             {
-              text: 'Die Sabotagemeldung des Depots geht an eine ständig besetzte Stelle wie die Polizei oder ein anerkanntes Wachunternehmen, nicht an die Feuerwehr. Außerdem versichert der Betreiber, dass sein Einbruchdiebstahlversicherer dem Depot zugestimmt hat.',
+              text: 'Die Sabotagemeldung des Depots geht an eine ständig besetzte Stelle wie die Polizei oder ein anerkanntes Wachunternehmen, nicht an die Feuerwehr. Außerdem versichert der Betreiber, dass er das Depot seinem Einbruchdiebstahlversicherer angezeigt hat.',
               belege: ['goe-fsd'],
             },
           ],
@@ -230,7 +238,7 @@ export const GOETTINGEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Holen Sie die Zustimmung des Versicherers vor dem Einbau ein, weil die Vereinbarung sie voraussetzt. Den überwachten Halbzylinder mit Generalschlüssel fertigen wir, sobald die Sicherungskarte Ihrer Anlage vorliegt.',
+          text: 'Unser Rat: Zeigen Sie das Depot Ihrem Versicherer an, bevor Sie die Vereinbarung unterschreiben, und klären Sie den Bezugsweg des Umstellschlosses vorher mit der Feuerwehr. Den überwachten Halbzylinder mit Generalschlüssel fertigen wir, sobald die Sicherungskarte Ihrer Anlage vorliegt.',
         },
       ],
     },
@@ -263,7 +271,7 @@ export const GOETTINGEN: StadtHub = {
             {
               fundstelle: 'Ziffer 2.1.1',
               geltung: 'Hinweis für die Feuerwehr',
-              text: 'Öffnet der Transponder wirklich alle Türen, genügt ein deutlicher Hinweis nach DIN 4066 am Feuerwehrbedienfeld, möglichst auch im Depot. Gilt er nur für einzelne Türen, tragen die Laufkarten entsprechende Hinweise.',
+              text: 'Öffnet der Transponder tatsächlich jede Tür, reicht ein gut sichtbares Schild nach DIN 4066 am Feuerwehrbedienfeld und möglichst auch im Depot. Gilt er nur für einzelne Türen, tragen die Laufkarten entsprechende Hinweise.',
               belege: ['goe-tab'],
             },
             {
@@ -278,13 +286,13 @@ export const GOETTINGEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Bei einer elektronischen Anlage brauchen Sie damit beides: zwei gleich programmierte Transponder fürs Depot und einen mechanischen Zylinder an der Tür zum Informationssystem. Weil die genannten Normen älter sind, klären Sie vor dem Kauf mit der Feuerwehr, welcher Prüfnachweis heute genügt.',
+          text: 'Bei einer elektronischen Anlage brauchen Sie damit beides: zwei gleich programmierte Transponder fürs Depot und einen mechanischen Zylinder an der Tür zum Bediensystem. Klären Sie vor dem Kauf mit der Feuerwehr, welcher Prüfnachweis für den Explosionsschutz heute genügt, denn die Anschlussbedingungen stammen von 2017.',
         },
       ],
     },
     {
       id: 'abnahme-goettingen',
-      titel: 'Abnahme in Göttingen: was vorher eingereicht wird und am Termin bereitliegen muss',
+      titel: 'Acht Wochen bis zur Aufschaltung: Unterlagen und Abnahmetag nach der Göttinger Checkliste',
       lead: 'Aufschalten heißt, die Brandmeldeanlage über eine Übertragungseinrichtung mit der Leitstelle zu verbinden. Vorher nimmt die Feuerwehr die Anlage ab, die Checkliste der Stadt zeigt die Schritte.',
       teile: [
         {
@@ -298,12 +306,12 @@ export const GOETTINGEN: StadtHub = {
             },
             {
               titel: 'Übertragung beantragen',
-              text: 'Mindestens acht Wochen vor dem Termin beantragen Sie die Aufschaltung schriftlich beim Unternehmen, das die Übertragung betreibt, und bei der Brandschutzdienststelle.',
+              text: 'Mindestens acht Wochen vor dem geplanten Aufschalttermin beantragen Sie die Aufschaltung schriftlich beim Unternehmen, das die Übertragung betreibt, und bei der Brandschutzdienststelle.',
               belege: ['goe-tab'],
             },
             {
               titel: 'Abnahme beantragen',
-              text: 'Mindestens vier Wochen vorher geht der Antrag mit den Unterlagen an die Abteilung Brandmeldetechnik. Dazu gehört die unterschriebene Vereinbarung über das Depot.',
+              text: 'Mindestens vier Wochen vor diesem Termin beantragen Sie die Abnahme bei der Feuerwehr, laut Checkliste bei ihrer Brandmeldetechnik. Mit dem Antrag gehen die Unterlagen ein, darunter die unterschriebene Vereinbarung über das Depot.',
               belege: ['goe-checkliste'],
             },
             {
@@ -322,7 +330,7 @@ export const GOETTINGEN: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Tiefgaragentore öffnen sich bei Brandalarm selbsttätig und schließen erst wieder, wenn die Anlage zurückgestellt ist. Für das Tor ist ein Funktionserhalt vorzusehen, es muss also auch im Brandfall weiterlaufen.',
+              text: 'Tiefgaragentore müssen sich bei Brandalarm selbsttätig öffnen und dürfen sich erst wieder schließen, wenn die Anlage zurückgestellt ist. Für das Tor ist ein Funktionserhalt vorzusehen, es muss also auch im Brandfall weiterlaufen.',
               belege: ['goe-tab'],
             },
             {
@@ -334,13 +342,13 @@ export const GOETTINGEN: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Rechnen Sie bei der Schließanlage vom Abnahmetag rückwärts. Objektschlüssel und überwachter Halbzylinder gehören zu dem, was an diesem Tag vorliegen muss.',
+          text: 'Rechnen Sie bei der Schließanlage vom geplanten Aufschalttermin rückwärts und bestellen Sie den überwachten Halbzylinder so früh, dass er zur Abnahme im Depot sitzt.',
         },
       ],
     },
     {
       id: 'auftrag-goettingen',
-      titel: 'Objektschlüssel und Depot-Halbzylinder für Göttingen bestellen',
+      titel: 'Ihre Göttinger Schließanlage und der überwachte Zylinder fürs Depot: so bestellen Sie',
       lead: 'Zu einer vorhandenen Anlage brauchen wir deren Sicherungskarte, den Ausweis, mit dem der Eigentümer Nachschlüssel und Zylinder bestellen darf.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
@@ -405,7 +413,7 @@ export const GOETTINGEN: StadtHub = {
       url: 'https://uni-goettingen.de/de/brandschutzordnung+teil+c/640508.html',
       stand: 'Stand 09/2024',
       abgerufen: '2026-12-13',
-      art: 'richtlinie',
+      art: 'dokument',
       gebiet: 'Gebäude der Universität Göttingen',
     },
   ],

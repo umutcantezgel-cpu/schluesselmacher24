@@ -47,3 +47,11 @@ Depotvereinbarung; der Göttinger Hub formuliert beides eigenständig und ergän
 mechanischen Zylinder an der Zugangstür. Heidelberg kennt ebenfalls eine Leitersicherung mit Feuerwehrschließung.
 Nur Göttingen unterscheidet drei benannte Feuerwehrschließungen und gibt sie per Vordruck frei. Kein Denkmal- und
 kein Bestandsabschnitt, weil die Quellen dazu nichts zur Schließtechnik tragen.
+
+## Nachtrag nach der Gegenprüfung (13.12.2026)
+
+Die unabhängige Prüfung fand die H1 und Teile der Gliederung zu nah an Hannover, Osnabrück, Münster und Freiburg.
+Die Seite trägt jetzt eine eigene H1 zur Freigabe der Feuerwehrzylinder und zur Depotvereinbarung, eigene Titel für
+Schließungen, Depot, Abnahme und Bestellung und eine neue Folge zum offenen Verhältnis von drei Schlüsseln zu vier
+Überwachungen. Neu belegt ist, dass Vereinbarung und Anschlussbedingungen den Bezug des Umstellschlosses verschieden
+regeln. Berichtigt: Der Betreiber zeigt das Depot seinem Versicherer an, eine Zustimmung verlangt die Vereinbarung nicht.
