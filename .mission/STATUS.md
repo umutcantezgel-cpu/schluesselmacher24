@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-STATUS · M2 (L1) · Aufgaben 25/29 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
+STATUS · M2 (L1) · Aufgaben 27/39 · Abnahme 0/12 · blockiert 2 · als Nächstes Blocker lösen
 
-Stand 2026-12-13 02:15 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 02:27 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 
@@ -12,8 +12,8 @@ Stand 2026-12-13 02:15 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 | M2 | L1 | Thin Content Welle 1: alle indexierbaren Seiten unter 300 Wörtern | 4/7 | offen |
 | M3 | L1 | Schlüssel nach Code: Hersteller- und Schlüsselkacheln, Sortieren, Filtern, Herstellerseiten | 5/5 | 2026-12-13 01:01 UTC · A-152 und Livegang 42: Kacheln, Galerie, Sortieren, Herstellerseite; sichtbar mit echten Linien (MA-34) |
 | M4 | L2 | Branchen und Einrichtungen: Hub und mindestens 8 Branchenseiten | 5/5 | 2026-12-13 01:39 UTC · Hub /branchen und 9 Branchenseiten live (Livegang 43, 959b5472), Pflichten mit Fundstelle, Prüfliste PDF, vorbelegte Anfrage, Faktenprüfung bestanden |
-| M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 5/6 | offen |
-| M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 0/0 | offen |
+| M5 | L2 | Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen | 6/6 | 2026-12-13 02:27 UTC · Z-07/Z-08: 19 Rubriken, 26 Artikelarten auf Anfrage ohne Offer, eBay-Importbeweis, Bildaufträge Runde 8; Livegang 44 geprüft |
+| M6 | L3 | Portal in der Tiefe: Lexikon, Normen, 40 Ratgeber, 12 PDFs, Median 800 Wörter | 1/10 | offen |
 | M7 | L2 | Städteseiten der Sitzung Lokal zusammenführen | 0/0 | offen |
 
 ## Als Nächstes
@@ -43,6 +43,9 @@ Stand 2026-12-13 02:15 UTC · Branch claude/charming-heisenberg-q4ocfc · Protok
 
 Neueste zuerst; erzeugt aus AUFGABEN.json.
 
+- 2026-12-13 02:27 UTC · M6-T01 · Ausgangswert erheben: Wörter je Seite, Lexikon, Normen, Ratgeber, Dokumente · Beleg: RECHERCHE.md M6-T01: Median 664, 53 unter 300, Lexikon 57, Normen 18 ohne DIN 14677, Ratgeber 8, PDFs 9
+- 2026-12-13 02:27 UTC · Tor M5 · Sortiment mit Preis auf Anfrage, eBay-Importbeweis, Bilder Panikschloss und Schließanlagen · Z-07/Z-08: 19 Rubriken, 26 Artikelarten auf Anfrage ohne Offer, eBay-Importbeweis, Bildaufträge Runde 8; Livegang 44 geprüft
+- 2026-12-13 02:27 UTC · M5-T06 · Prüfkette, Rundgang durch alle Rubriken, Livegang 44 · Beleg: Livegang 44: main 40397105, lauf.sh 0 Abweichungen, Stichprobe Produktion (ENTSCHEIDUNGEN A-155)
 - 2026-12-13 02:15 UTC · M5-T05 · Bilder Panikschloss und Schließanlagen: Bestand prüfen, fehlende als Bildaufträge Runde 8 · Beleg: 10 Artikelarten mit K09–K13, Runde 8 mit 16 Aufträgen (K29a–K44a), Panik L36, Schließanlagen K08
 - 2026-12-13 02:15 UTC · M5-T04 · Importbeweis für den eBay-Export mit Testdatei · Beleg: scripts/testdaten/sortiment-ebay-test.csv, Test grün (23/23), shop-pflegen.md Abschnitt 8
 - 2026-12-13 02:15 UTC · M5-T03 · Artikelarten eines Fachhändlers als Festartikel mit Preis auf Anfrage, in eigenen Worten und belegt · Beleg: 26 Artikelarten auf Anfrage, 22 noindex, kein Offer; Faktenprüfung 3 Befunde nachgebessert

@@ -1876,3 +1876,10 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Faktenprüfung (Workflow, zwei Haiku-Prüfer und ein Gegenprüfer, 32 Aussagen gegen Normen, Lexikon, Leistungsseiten, Festartikel und Recherche): 3 Befunde, alle bestätigt und nachgebessert (Zulassung beim Bodentürschließer nur für Flucht- und Rauchschutztüren; Einsatzorte und Bügelpassung der Vorhangschlösser unbelegt, Rubriktext auf Messing, gehärteten Bügel und Breiten beschränkt).
 - Kacheltitel trennen lange Komposita jetzt auf jeder Breite (`hyphens: auto`, ab 12 Zeichen): Bei 1440 px brach „Mehrfachverriegelungen“ in der sechsspaltigen Kachelreihe ohne Trennstrich um.
 - Prüfungen: tsc 0, ESLint 0, Unit 466 Dateien mit 7633 Tests grün (nach den letzten Datenänderungen die betroffenen 37 Dateien erneut grün), Build, Browser bei 390 und 1440 px auf /artikel, drei Rubriklisten, zwei Artikelarten, drei Leistungsseiten, /shop und / ohne Mangel.
+
+### Livegang 44 (2026-12-13 03:27)
+
+- main per Fast-Forward von 959b5472 auf 40397105 (A-155, M5 Sortiment). Vorher volle Prüfung: ESLint 0, Unit 466 Dateien mit 7633 Tests grün (2 übersprungen), Build, Browser bei 390 und 1440 px ohne Mangel.
+- Deployment ausgeliefert ab 03:21:29. `livegang/lauf.sh` gegen die Grundlinie von Livegang 43: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www.
+- Stichprobe in Produktion (höchstens ein Abruf je Sekunde): /artikel 200 mit zehn Rubriklinks, /artikel/kategorie/panikschloesser 200 mit den vier BKS-Serien, /artikel/bks-panikschloss-serie-18 200 mit „auf Anfrage“ und ohne Offer, /artikel/bodentuerschliesser 200 mit eigenem noindex, ohne Offer und ohne Briefhinweis, /tuer-und-schliesstechnik/panik-und-fluchttuertechnik 200 mit „Panikschlösser auf Anfrage“, Sitemap 204 Adressen mit sechs Rubriklisten und ohne die allgemeinen Artikelarten, Bildauftrag K29a auf main abrufbar.
+- Produktion steht weiter seitenweit auf „noindex, nofollow“ (Schalter `SM24_INDEXIERUNG` beim Inhaber, unverändert).

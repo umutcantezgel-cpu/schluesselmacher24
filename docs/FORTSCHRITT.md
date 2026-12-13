@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 43 ist live (M4 Branchen, A-154); M5 (Sortiment, A-155) umgesetzt, Livegang 44 folgt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 44 ist live (M5 Sortiment, A-155); M6 (Portaltiefe) läuft; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -13,7 +13,7 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. M5 (Sortiment): Livegang 44 und Tor; danach M6 (Portaltiefe).
+1. M6 (Portaltiefe): Lexikon ab 120 Begriffen, Dokumente als PDF, Ratgeber ab 40, Median ab 800 Wörtern.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
@@ -37,6 +37,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · Livegang 44: main auf 40397105, lauf.sh gegen Livegang 43 ohne Abweichung, Stichprobe Rubriken, Artikelarten ohne Offer, Sitemap 204 Adressen. Tor M5 bestanden.
 - 2026-12-13 · A-155 (M5): Rubrikenbaum der Schließtechnik (19 Kategorien), 26 Artikelarten auf Anfrage (vier
   BKS-Panikschlossserien indexierbar, 22 allgemeine noindex), eBay-Importbeweis mit Testdatei, Bildaufträge Runde 8
   (16 Motive; zehn Artikelarten mit vorhandenem Symbolbild). Entscheidung: „mit Preisen“ nur bei Preisen (R9).
