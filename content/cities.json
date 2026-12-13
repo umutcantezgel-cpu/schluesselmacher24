@@ -1661,5 +1661,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "recklinghausen",
+    "slug": "recklinghausen",
+    "city": "Recklinghausen",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05562032",
+    "localIntro": "Plombierte Schlüsselsätze fürs Feuerwehr-Schlüsseldepot, Halbzylinder Ihrer Gebäudeschließung und ganze Schließanlagen für Recklinghausen fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die Anschlussbedingungen von 2026, die Depot-Vereinbarung und die Türregeln der Zechensiedlungen. In Recklinghausen arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Recklinghausen: Depot und Haustür",
+      "description": "Zwei plombierte Schlüsselsätze im Depot, Feuerwehrzylinder nach Freigabe, Pflichten bei neuer Schließanlage und Haustüren in Recklinghauser Zechensiedlungen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
