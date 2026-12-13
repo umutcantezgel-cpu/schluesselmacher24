@@ -38,8 +38,8 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 6 (Braunschweig, Kiel): fertig, Gegenprüfung umgesetzt (L-043).
 - Welle 7 (Freiburg im Breisgau, Krefeld): fertig; Freiburg gegengeprüft, Krefeld ohne Feuerwehrabschnitt (L-042) in Gegenprüfung. Halle, Erfurt und Lübeck zurückgestellt (L-040).
 - Welle 8 (Oberhausen, Rostock, Potsdam): fertig; Rostock und Oberhausen gegengeprüft, Potsdam (L-044) in Gegenprüfung. Kassel und Hagen zurückgestellt (L-042).
-- Welle 9 (Saarbrücken, Mülheim an der Ruhr, Hamm, Oldenburg): alle vier geschrieben, Gegenprüfung läuft. Ludwigshafen am Rhein zurückgestellt (L-045).
-- Welle 10 (Leverkusen, Darmstadt, Osnabrück): Recherche fertig, Hubs in Arbeit. Herne (L-046) und Solingen (L-047) zurückgestellt.
+- Welle 9 (Saarbrücken, Mülheim an der Ruhr, Hamm, Oldenburg): alle vier geschrieben, Gegenprüfung für Saarbrücken, Mülheim und Hamm eingearbeitet. Ludwigshafen am Rhein zurückgestellt (L-045).
+- Welle 10 (Leverkusen, Osnabrück): beide geschrieben, Gegenprüfung mit Oldenburg offen. Herne (L-046), Solingen (L-047) und Darmstadt (L-048) zurückgestellt.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
@@ -55,7 +55,7 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 13: Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven
 - Welle 14: Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz
 - Welle 15: Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen
-- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne und Solingen, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042, L-045 bis L-047)
+- Welle 16: Moers, Kaiserslautern, dazu Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck, Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen und Darmstadt, sobald die Quellen lesbar sind (L-032, L-036 bis L-040, L-042, L-045 bis L-048)
 
 ## Nicht in diesem Auftrag
 

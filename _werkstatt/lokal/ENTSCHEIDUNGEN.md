@@ -374,3 +374,12 @@ Versuch aus der Hauptsitzung. Nach L-033 gilt der Host damit als gesperrt. Feuer
 der Stadt sind nur als Suchausschnitt bekannt, eine Regel zu Haustüren ist nicht gelesen. Solingen steht in Welle 16
 und wird dort mit neuem Abruf der robots.txt aufgenommen. Abweichung des Rechercheagenten: zehn statt sechs Websuchen
 bei gesperrtem Hauptauftritt, offen im Protokoll benannt.
+
+## L-048 · Darmstadt zurückgestellt
+
+www.darmstadt.de sperrt ClaudeBot und weitere Agenten mit „Disallow: /“. Anschlussbedingungen oder Merkblätter der
+Feuerwehr Darmstadt, Ortsrecht und Satzungen sind nicht lesbar und nur als Suchausschnitt bekannt. Lesbar sind der
+Managementplan Mathildenhöhe von 2021, der fast nur Städtebau und Sichtachsen behandelt, und die Novelle des
+Hessischen Denkmalschutzgesetzes, die der Hub Wiesbaden schon für Türen in Gesamtanlagen erklärt. Ein Hub daraus
+hätte kaum eigene Regeln der Stadt und wiederholte Wiesbaden (R3, R4). Darmstadt steht deshalb in Welle 16 und wird
+dort mit erneuter Prüfung der robots.txt aufgenommen.
