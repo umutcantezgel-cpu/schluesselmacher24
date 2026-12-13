@@ -154,3 +154,76 @@ Weitere Treffer: Dortmund (Oberdorstfeld, Fragen und Antworten), Stadt Gelsenkir
 3. Feuerwehr: Die Anschaltrichtlinie und die FSD-Vereinbarung konnten wegen der Sperre nicht gelesen werden. Die Angaben zu Schlüsseln sind nur Suchzusammenfassungen. Sie sind als solche gekennzeichnet.
 
 Websuchen: 8 von 10 verwendet (Feuerwehr Anschaltrichtlinie, Denkmalsatzung Schüngelberg, GGW-Bestand, Feuerwehr-Schranke, Denkmal-Antrag, Denkmalbereich-Satzung, Schließanlage Gelsenkirchen, Blickwinkel Haustür).
+
+## Nachtrag Welle 16 (13.12.2026)
+
+Abruf: 13.12.2026 · Nur Lesen · Quellordner: /tmp/claude-0/s/220943281273/scratchpad/quellen/gelsenkirchen (robots-Dateien mit Datum im Namen)
+
+Vorrang: Dieser Nachtrag gilt zusätzlich zu den Zusätzen Welle 12 bis 16. Der alte Text oben bleibt unverändert.
+
+### Kernbefunde (Welle 16)
+
+1. **Hauptauftritt gesperrt, nicht abgerufen:** /robots.txt von www.gelsenkirchen.de und gelsenkirchen.de liefert am 13.12.2026 (07:30 UTC) je 403 (nginx). Nach Regel gilt das als gesperrt. Die Angabe der Hauptsitzung, robots sei 200 gewesen, ist nicht bestätigt (siehe Abweichung 1). Deshalb wurde keine Seite und kein PDF dieses Hosts geladen. Alle Angaben zu Feuerwehr, Satzungen und Beteiligungsbericht stammen aus Suchausschnitten.
+2. **Anschaltrichtlinie der Feuerwehr:** Es gibt Fassungen 2016 (Titel „Anschaltrichtlinie FW Gelsenkirchen 2016“), 08.06.2020 und 18.08.2021 (laut Suchausschnitt „Stand 08/2021“). Eine Fassung mit Stand 2026 wurde nicht gefunden. Welche Fassung gilt, ist nicht belegt. Die neueste Fassung im Suchergebnis ist 2021. Sicherheit: nur Suchtreffer.
+3. **Feuerwehr-Schlüsseldepot:** Die „2025 07 12 FSD Vereinbarung“ ist die jüngste gefundene Fassung. Der Ausschnitt nennt als Vertragspartei „Referat 37 - Feuerwehr“ und an anderer Stelle „Referat Feuerschutz, Rettungsdienst und Katastrophenschutz“. Die Bezeichnung ist uneinheitlich, deshalb nicht belegt. Nach dem Ausschnitt führt der Betreiber ein Betriebsbuch. Die Stadt haftet nach dieser Fassung nicht für Schäden aus dem Schlüsselbesitz der Stadt. Zur älteren Fassung (Muster um 2007) gibt der Ausschnitt an: Außenschlösser gehen mit Lieferung in städtisches Eigentum über, jährliche Prüfung durch das Sachgebiet 37/3. Sicherheit: nur Suchtreffer.
+4. **Zahl der Generalschlüssel, Halbzylinder, Plomben, Transponder und Schlüsselschränke im Depot:** nicht belegt. Auch zu Freischaltelement, Feuerwehrschließung, Schranken, Toren und Pollern gibt es keinen belegten Wortlaut.
+5. **Entgelte:** Der Ausschnitt nennt eine Feuerwehrkosten- und -entgeltsatzung (FwKES) vom 01.12.2016 mit Gebührentarif in Anlage 2 der Verwaltungsgebührensatzung. Der Tarif wurde laut Ausschnitt am 09.12.2022 neu gefasst (Amtsblatt Nr. 51/2022). Ein anderer Ausschnitt nennt eine Feuerwehrsatzung vom 10.04.2019 mit Änderung vom 16.10.2023 (in Kraft 01.01.2024). Die Angaben widersprechen sich. Konkrete Sätze für Fehlalarme oder Brandverhütungsschau sind nicht belegt. Sicherheit: nur Suchtreffer, widersprüchlich.
+6. **Gestaltungssatzungen (Suchausschnitt, Wortlaut nicht gelesen):** Hassel und Brosch (Fassung 05.08.2022, reduziert) hat laut Ausschnitt eigene Abschnitte zu Garagen und Carports (§ 3), Einfriedungen (Nr. 8.3) und Abweichungen (§ 9). Bei der Gestaltungssatzung Meistersiedlung (Gartenstadt nördlich Zeche Westerholt) gilt laut Ausschnitt: Der Austausch von Fenstern und Türen braucht eine Genehmigung nach BauO NRW. City und Buer (Fassung 18.02.2022) haben laut Ausschnitt keine Details. Konkrete Regeln zu Haustüren und Einfriedungen sind nicht belegt.
+7. **Denkmalbereich Flöz Dickebank:** Die Satzung vom 28.01.2008 wurde in dieser Welle nicht erneut gefunden. Der Wortlaut mit Paragraf und Seite ist nicht belegt. Die Regeln zu Haustüren und Toren sind nicht belegt.
+8. **GGW-Bestand:** Die GGW-Startseite (gelesen, gespeichert als ggw-startseite.html) nennt zwei Fassungen: „Mit fast 5.000 Mietwohnungen“ im Textabschnitt und „ca. 5.000 Mietwohnungen insgesamt“ im Zahlenblock. Ein Stichtag fehlt. Sicherheit: teilweise (Eigenangabe, undatiert). Der Beteiligungsbericht der Stadt (Fassungen 2007 bis 2022, neueste „2022, Stand 16.11.2023“) führt die GGW, nennt aber im Ausschnitt keine aktuelle Wohnungszahl. Die PDF liegt auf dem gesperrten Host. Der Stichtag aus dem Beteiligungsbericht ist nicht belegt.
+9. **Garagen und Stellplätze der GGW:** Die GGW-Startseite führt einen Menüpunkt „Garagen-/Stellplatzangebote“. Das ist eine Angabe ohne Zahl. Für Schließanlagen kann das relevant sein, Bestandszahlen dazu sind nicht belegt.
+10. **Landesrecht (Aktualität):** recht.nrw.de-Fassungsseite des DSchG NRW (gespeichert als recht-dschg-nrw-fassungen.html, 13.12.2026) zeigt „Fassungen vom 01.09.2026 (aktuelle Seite)“ und „vom 01.06.2022“. Änderung: Gesetz vom 21. Juli 2026 (GV. NRW. S. 537), Inkrafttreten 1. September 2026. Der Inhalt der Änderung ist nicht gelesen. Sicherheit: belegt für Fassung und Änderungsgesetz.
+
+### 1. Feuerwehr (Frage 1)
+
+**Herausgeber:** Stadt Gelsenkirchen, Feuerwehr (Sachgebiet Vorbeugender Brand- und Gefahrenschutz, Abteilung 37/3). Laut Anlage 1 der Anschaltrichtlinie ist die Abteilung 37/4 (Technische Dienste) in der Zentralen Feuer- und Rettungswache, Seestraße 3, 45894 Gelsenkirchen (nur Suchtreffer). Eine Richtlinie zu Gebäudefunkanlagen (DA 37/4, 01-2016) ist ebenfalls als Titel gefunden, nicht gelesen.
+
+**Frage 1, TAB und Schlüssel:** Die Dokumente liegen auf dem gesperrten Host. Der Stand zu Schlüsseln beruht auf Suchausschnitten (Abschnitt Kernbefunde 2 bis 4). Alle Ziffern und Seitenzahlen sind nicht belegt, weil nichts gelesen wurde.
+
+**Flächen für die Feuerwehr:** Die „Richtlinie für die Ausführung von Flächen für die Feuerwehr“ liegt nach dem Titel in der Fassung 03-2016 vor. Eine neuere Fassung ist nicht gefunden. Zu Zufahrten, Schranken, Toren und Pollern: nicht belegt.
+
+### 2. Bauordnung und Sonderbau (Frage 2)
+
+Nicht neu recherchiert. Das Landesrecht steht im Abschnitt 2 des Hauptprotokolls und in `recherche-nrw-recht.md`. Die Aktualität ist für BauO NRW 2018 (Fassung 01.09.2026) und SBauVO NRW (Fassung 15.11.2019) im Hauptprotokoll belegt.
+
+### 3. Denkmalschutz (Frage 3)
+
+Das DSchG NRW ist in der Fassung ab 01.09.2026 gültig (Kernbefund 10). Die Untere Denkmalbehörde der Stadt steht in der Kopfzeile der Denkmalkataster-Blätter. Den Antrag der Stadt, Fristen und Genehmigungsfiktion habe ich in dieser Welle nicht erneut belegt. Ein Wortlaut aus einer Gelsenkirchener Satzung ist nicht belegt (Kernbefund 7).
+
+### 4. Blickwinkel der Stadt (Frage 4)
+
+Die Stadt liefert Gestaltungssatzungen für einzelne Quartiere, keine Stadtsatzung für Haustüren, Tore, Einfriedungen oder Briefkästen. Die Quartiere haben eigene Geltungsbereiche (Karte im Anhang, nicht gelesen). Eine pauschale Aussage für das Stadtgebiet ist nicht belegt. Baumschutz, Stellplatzablöse und Waldquartier-Gestaltungshandbuch sind keine Regelwerke für Türen oder Einfriedungen.
+
+### 5. Gebäudebestand (Frage 5)
+
+- GGW: „ca. 5.000 Mietwohnungen insgesamt“ (Eigenangabe, Stichtag fehlt). Sicherheit: teilweise.
+- Gesamtbestand Stadt: nicht Teil dieses Nachtrags (Angaben aus dem Hauptprotokoll, Wohnungsmarktbericht 2024 und NRW.BANK-Profil 2025 widersprechen sich).
+- Mieterwechsel, Fluktuation, Zahl der Garagen: nicht belegt.
+
+### 6. Gebühren (Auftrag, Punkt 4)
+
+Siehe Kernbefund 5. Die Satzungstexte selbst sind nicht gelesen.
+
+## Genutzte URLs (Welle 16)
+
+- **www.gelsenkirchen.de:** robots.txt 403 (13.12.2026, 07:30 UTC). Entscheidung: gesperrt. Keine Seite abgerufen.
+- **gelsenkirchen.de (ohne www):** robots.txt 403 (13.12.2026, 07:31 UTC). Entscheidung: gesperrt.
+- **www.ggw-gelsenkirchen.de:** robots.txt 200 (13.12.2026). Gesperrt nur /wp-admin/, admin-ajax.php erlaubt. Entscheidung: erlaubt. Keine neue Seite geladen, die gespeicherten Seiten (ggw-startseite.html, ggw-unternehmen.html) wurden ausgewertet.
+- **recht.nrw.de:** robots.txt 200, „Allow: /“. Entscheidung: erlaubt. Keine neue Seite geladen, die Fassungsseite vom 13.12.2026 (recht-dschg-nrw-fassungen.html) wurde ausgewertet.
+- **Suchtreffer, nicht abgerufen:** Gelsenkirchener PDFs auf www.gelsenkirchen.de (Anschaltrichtlinien, FSD-Vereinbarung, Gestaltungssatzungen, FwKES, Amtsblatt, Beteiligungsberichte, Wohnungsmarktbericht). Fremde Städte und Wettbewerber (Dortmund, Oberhausen, Herne, Bochum, Münster, Herten, Herne, Mülheim, Hannover, Stuttgart, Heilbronn, Geislingen, Bad Vilbel, Hanau, Wiesbaden, Bensheim, Weiterstadt, Gemeinde Diemelsee u.a.) wurden nicht abgerufen und sind nicht verwertet.
+
+## Nicht belegt (Welle 16)
+
+- Welche Anschaltrichtlinie gilt (2016, 2020 oder 2021), Wortlaut und Ziffern.
+- Ziffern und Seiten zu Schlüsseln, Schließung, Freischaltelement, Zufahrt, Schranken, Toren, Pollern und Entgelten in den Feuerwehrdokumenten.
+- Stichtag der GGW-Wohnungszahl im Beteiligungsbericht oder im Lagebericht.
+- Satzung Denkmalbereich Flöz Dickebank (Wortlaut, Paragraf, Seite).
+- Gebührensätze für Fehlalarme und Brandverhütungsschau (widersprüchliche Ausschnitte).
+- Antragsverfahren, Frist und Genehmigungsfiktion nach DSchG NRW für Gelsenkirchen.
+
+## Abweichungen von den Regeln (Welle 16, offen)
+
+1. **Robots-Angabe der Hauptsitzung:** Die Hauptsitzung meldet robots 200 für www.gelsenkirchen.de. Die Prüfung am 13.12.2026 ergab 403 (zweimal, auf beiden Hosts). Ich habe den Host als gesperrt behandelt.
+2. **Websuchen:** In dieser Welle 5 Suchen (Anschaltrichtlinie, Gestaltungssatzungen, FSD-Vereinbarung, GGW-Beteiligungsbericht, Gebührensatzung). Das Hauptprotokoll nennt 8 Suchen (8 von 10). Zusammen sind es 13. Das liegt über der Grenze von sechs (Hauptauftritt gesperrt). Die frühere Überschreitung ist nicht von mir zu verantworten, muss aber offen benannt werden.
+3. **Früher abgerufene Quellen (Abweichung des Hauptprotokolls):** Die Denkmalkataster-PDFs A 339 und A 251 wurden im früheren Lauf aus einem Suchtreffer abgerufen (Zusatz Welle 3 verbietet das). Sie sind im Hauptprotokoll als Abweichung 1 vermerkt. In dieser Welle wurden sie nicht erneut verwendet.
+4. **Unbeabsichtigter Abruf:** Ein Befehl mit einer selbst gebildeten recht.nrw.de-URL (Fassungsseite, nicht aus einem Suchtreffer) wurde im Hintergrund ausgeführt und hat dabei möglicherweise eine Anfrage an recht.nrw.de gesendet. Die Antwort ist nicht gespeichert und nicht verwertet. Die Regel sieht keinen Nachteil für diesen Host vor (robots erlaubt), die Anfrage hätte aber nicht gesendet werden sollen.

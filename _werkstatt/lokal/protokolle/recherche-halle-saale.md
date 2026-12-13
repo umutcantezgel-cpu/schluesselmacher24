@@ -149,3 +149,47 @@ Die Suche bestätigt keine Gestaltungssatzung für Türen oder Fenster. Die Erge
 4. Das DSW-Dokument mit Stichtag 01.01.2025 wurde vor der neueren Fassung (Stichtag 01.01.2026) abgerufen. Die neuere Fassung wurde mit einem zweiten Abruf geprüft. Beide sind belegt.
 5. Der Abschnitt-6-Treffer „halle.de Begründung Erhaltungssatzung Nr. 59“ stammt aus der Suche zu Frage 3 und wurde dort gelesen. Er ist hier nur als Treffer gezählt.
 6. Keine Personennamen, Durchwahlen oder Telefonnummern wurden übernommen. Funktionspostfächer wurden nicht übernommen.
+
+## Nachtrag Welle 16 (13.12.2026)
+
+Abruf: 13.12.2026 · Quelltexte: /tmp/claude-0/s/220943281273/scratchpad/quellen/halle-saale (neue Dateien mit Präfix halle-feuerwehr-gebuehren-, robots-halle-w16.txt)
+
+Dieser Nachtrag ergänzt die Abschnitte oben, ändert sie aber nicht. Websuchen insgesamt 12 von 12 verbraucht (11 früher, 1 in Welle 16). Weitere Suchen für Halle sind nicht zulässig.
+
+### Kernbefunde Welle 16
+
+1. Feuerwehr-Host feuerwehr.halle.de bleibt gesperrt. Er wurde in Welle 16 nicht erneut angefragt, auch nicht für robots.txt. Die Feuerwehr-Downloadseite und die dort verlinkten Dokumente zu Brandmeldeanlagen, Schlüsseldepot, Feuerwehrschließung und Zufahrten sind deshalb nicht belegt.
+2. Neue Quelle auf halle.de: Satzung über die Erhebung von Kostenersatz, Gebühren und Auslagen für Dienst- und Sachleistungen der Feuerwehr (SR 3.23-0, Stadtrat 20.11.2002, Amtsblatt Nr. 25 vom 11.12.2002, in Kraft 01.01.2003). Belegt im Wortlaut. Schlüssel-, Türöffnungs- und Schlossregeln kommen im Haupttext nicht vor. Das Stichwortsuchen nach Tür, Öffnen, Schlüssel, Schloss, Zutritt ergab keinen Treffer.
+3. Der Kostentarif (Anlage 1) ist ein Scan. Die PDF-Seiten 5 und 6 enthalten nur Bilder ohne Textschicht. Preise für Feuerwehreinsätze, zum Beispiel für eine Türöffnung, sind deshalb nicht belegt. Nicht erfinden.
+4. Änderungssatzung (SR 3.23-0.1, Amtsblatt Nr. 30 vom 18.11.2022, Stadtratsbeschluss 26.10.2022, Ausfertigung 08.11.2022, in Kraft 01.01.2023): § 1 ergänzt § 7 um Absatz 3. Danach kommt zu den Gebühren die Umsatzsteuer hinzu, soweit die Leistung steuerpflichtig ist. Die Änderungssatzung nennt die Satzung „über die Erhebung von Kostenersatz und Entgelten“, der Haupttext „Kostenersatz, Gebühren und Auslagen“. Die Titelabweichung ist im Original nicht geklärt. Sicherheit: belegt.
+5. Feuerwehrsatzung SR 307-1 (Amtsblatt Nr. 17 vom 02.08.2024, § 3, Seite 3): verweist auf die Gebührensatzung nach § 22 Abs. 3 BrSchG LSA. Weitere Schließtechnik-Regeln enthält sie nicht. Sicherheit: belegt. Hinweis: Eine ältere Feuerwehrsatzung SR 307-0 (Treffer der Suche, nicht abgerufen) kann nicht ausgeschlossen werden. Maßgeblich ist SR 307-1, sofern die Stadt nichts anderes bekannt gibt.
+6. Erhaltungssatzung Nr. 59 (Leitfaden, Seite 4, Abschnitt 1.2): „Im Geltungsbereich einer Erhaltungssatzung sind der Rückbau (Abbruch), die Errichtung, die Nutzungsänderung und die Änderung baulicher Anlagen genehmigungspflichtig.“ Zur Änderung gehört ausdrücklich „die Modernisierung von Gebäudeaußenteilen“. Einfriedungen gehören zu den baulichen Anlagen, deren Abbruch, Neubau und Änderung genehmigungspflichtig ist. Der Genehmigungsvorbehalt gilt auch für verfahrensfreie Vorhaben (§ 60 und § 61 BauO LSA). Sicherheit: belegt für den Leitfaden, nicht für den Satzungstext.
+7. Einfriedungen (Leitfaden, Seite 20 von 76): „Auch neu errichtete Einfriedungen müssen sich gestalterisch qualitätsvoll in die nähere Umgebung einfügen.“ Eine Regel zu Haustüren, Toren, Briefkästen, Klingeln oder Garagen im Wortlaut der Satzung ist nicht belegt. Der Leitfaden nennt Haustüren nur als Teil der Beschreibung historischer Fassaden. Sicherheit: belegt für den Leitfaden, Haustür nicht belegt.
+8. Satzungsbeschluss, Bekanntmachung und Inkrafttreten der Erhaltungssatzung Nr. 59 sind im Leitfaden nicht angegeben. Der Leitfaden ist auf den 28.01.2020 datiert (Verfasser, Ort Berlin). Die Satzung selbst wurde nicht abgerufen. Nicht belegt.
+9. Bestand HWG und GWG (Beteiligungsbericht 2024, Kurzbericht, Stand 31.12.2024): Im Kurzbericht stehen keine Angaben zu Garagen, Mieterwechsel oder Neubau in Zahlen. Die Gewerbeeinheiten sind belegt (HWG 271, GWG 117). Eine Wechselrate ist nicht belegt.
+10. Landesrecht Sachsen-Anhalt: Die robots.txt von landesrecht.sachsen-anhalt.de wurde am 13.12.2026 erneut angefragt. Der Proxy setzte die Verbindung zurück (curl Fehler 35, ws_closed_mid_exchange). Nach Vorgabe gilt das als gesperrt. Es wurde kein weiterer Abruf versucht. BauO LSA und DenkmSchG LSA sind im Volltext weiterhin nicht gelesen. Nicht belegt.
+
+### Quellen Welle 16
+
+- halle.de, robots.txt, Abruf 13.12.2026 07:31 (Datei robots-halle-w16.txt): HTTP 200, keine Weiterleitung. Gruppe `*` sperrt nur /typo3/ und /typo3_src/, kein Crawl-Delay, keine Gruppe für ClaudeBot, Claude-User, anthropic-ai oder Claude-SearchBot. Entscheidung: Abruf erlaubt. Inhalt gegenüber der früheren Prüfung (robots-halle.txt, 13.12.2026) unverändert.
+- Abgerufen: https://halle.de/fileadmin/Binaries/Verwaltung/Stadtpolitik_und_Ortsrecht/Satzungen_und_Verordnungen/GB_OB/FB_Sicherheit/SR_323-0_Erhebung_von_Kostenersatz_Gebuehren_und_Auslagen_der_Feuerwehr.pdf (Datei halle-feuerwehr-gebuehren-SR323-0.pdf, 6 Seiten, Textdatei halle-feuerwehr-gebuehren-SR323-0.txt; Anlage 1 als Bild)
+- Abgerufen: https://halle.de/fileadmin/Binaries/Verwaltung/Stadtpolitik_und_Ortsrecht/Satzungen_und_Verordnungen/GB_OB/FB_Sicherheit/SR_323-01_1_Aenderungssatzung.pdf (Datei halle-feuerwehr-gebuehren-aenderung-SR323-01-1.pdf, 1 Seite)
+- Abstand zwischen den beiden Abrufen: 2 Sekunden (sleep 2 vor jedem Abruf).
+- feuerwehr.halle.de: keine Anfrage in Welle 16. Gesperrt nach L-033.
+- landesrecht.sachsen-anhalt.de: robots.txt angefragt, Verbindung abgebrochen, gesperrt. Kein Abruf weiterer Seiten.
+- Suche (Welle 16, Nummer 12 von 12): „Satzung Erhebung von Kosten Gebühren Auslagen Dienst- und Sachleistungen Feuerwehr Halle (Saale)“. Trefferlinks ausschließlich halle.de (SR 323-0, SR 307-0, SR 323-01-1) und Vergleichsstädte (nur Suchtreffer, nicht abgerufen).
+
+### Nicht belegt (Welle 16)
+
+- Feuerwehr-Downloadseite und alle dort verlinkten Dokumente (TAB, Merkblatt Schlüsseldepot, Feuerwehrschließung, Laufkarten, Zufahrten). Ursache: Host gesperrt.
+- Entgelte der Feuerwehr im Kostentarif (Anlage 1, Scan ohne Textschicht).
+- Türöffnung durch die Feuerwehr als Leistung mit Preis oder Regel.
+- Satzungstext der Erhaltungssatzung Nr. 59 mit Beschluss, Bekanntmachung und Inkrafttreten. Regeln zu Haustüren im Satzungswortlaut.
+- Gestaltungssatzung Altstadt: Ausgang des Antrags vom 01.11.2023 (unverändert).
+- Wortlaut von BauO LSA und DenkmSchG LSA. Ursache: Landesportal gesperrt.
+- Garagen, Mieterwechsel und Neubau der HWG oder GWG in Zahlen.
+
+### Abweichungen Welle 16
+
+1. Keine. Alle Abrufe nach robots-Prüfung, Pausen von 2 Sekunden, keine Suchtreffer abgerufen, keine Namen oder Funktionspostfächer übernommen.
+2. Hinweis: Die Feuerwehrsatzung SR 307-0 und das Protokoll oben geben die Feuerwehrsatzung unter zwei Ständen an. Der Nachtrag stützt sich auf SR 307-1 (2024), SR 307-0 wurde nicht abgerufen.

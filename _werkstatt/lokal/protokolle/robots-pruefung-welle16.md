@@ -36,3 +36,10 @@ Verbindungsabbruch oder Sperrseite heißt gesperrt. Maßgeblich sind die Gruppen
 Folge für Welle 16: Moers, Kaiserslautern, Gelsenkirchen und Halle (Saale) werden recherchiert. Für Halle bleibt
 feuerwehr.halle.de gesperrt; gesucht wird, ob Unterlagen der Feuerwehr auf halle.de liegen. Ingolstadt bekommt eine
 neue Suche nach einer eigenen Quelle der Feuerwehr. Die übrigen Städte bleiben zurückgestellt; nichts wurde umgangen.
+
+## Nachtrag 13.12.2026, nach der Recherche
+
+Der Rechercheagent für Gelsenkirchen erhielt um 07:30 UTC auf /robots.txt von www.gelsenkirchen.de und
+gelsenkirchen.de je 403 (nginx). Die Antwort des Servers hängt offenbar von der Kennung des Abrufs ab. Eine Antwort, die
+nur für eine bestimmte Kennung offen ist, wird nicht genutzt, um eine Sperre zu umgehen. Gelsenkirchen bleibt deshalb
+nach L-037 zurückgestellt (L-058); kein Dokument von www.gelsenkirchen.de wurde geladen.

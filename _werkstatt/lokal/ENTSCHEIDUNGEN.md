@@ -461,3 +461,10 @@ sind jetzt lesbar und werden in Welle 16 recherchiert, dazu die bisher nicht gep
 Für Halle bleibt die eigene Domain der Feuerwehr gesperrt; genutzt wird nur, was auf halle.de liegt. Ingolstadt (L-049)
 bekommt eine neue Suche nach einer Quelle der Feuerwehr, ohne die der Hub nicht entsteht. Für alle übrigen Städte gilt
 die alte Entscheidung weiter. Eine Sperre wird nicht umgangen, auch nicht über Spiegel, Archive oder Drittkopien (G1).
+
+## L-058 · Gelsenkirchen bleibt zurückgestellt
+
+Bei der robots-Prüfung für L-057 antwortete www.gelsenkirchen.de mit 200, dem Rechercheagenten kurz darauf mit 403. Eine
+Sperre, die nur je nach Kennung des Abrufs greift, ist trotzdem eine Sperre (L-033, G1). Die Hauptsitzung lädt deshalb
+keine Dokumente dieses Hosts, auch nicht mit anderer Kennung, und Gelsenkirchen bleibt nach L-037 ohne Hub. Der Nachtrag
+im Protokoll enthält nur Suchtreffer und bleibt als Vorarbeit stehen. Welle 16 umfasst damit höchstens vier Städte.
