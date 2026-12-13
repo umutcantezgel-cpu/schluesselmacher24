@@ -169,7 +169,7 @@ export default async function SchluesselEinschickenPage() {
       {/* Nachweiskasten direkt unter dem Kopf (R13): Sicherungskarte als Berechtigungsnachweis */}
       <div className="shell pt-8">
         <div data-nachweis="">
-          <Alert tone="nachweis" title="Sicherungskarte als Nachweis" bildId="DE-05">
+          <Alert tone="nachweis" title="Sicherungskarte als Nachweis" bild={<KleineZeichnung bildId="DE-05" className="ml-auto self-center" />}>
             Solche Schlüssel fertigen wir nur gegen die Karte. Sie zeigt, dass Sie den Schlüssel nachmachen lassen dürfen. Bei der
             Anmeldung laden Sie deshalb ein Foto der Sicherungskarte hoch.
           </Alert>

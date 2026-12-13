@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { ArtikelKachel, type ListenArtikel } from '../artikel/artikel-liste';
+import { ArtikelKachel, type ListenArtikel } from '../artikel/artikel-kachel';
 import { zuListenArtikel } from '../artikel/artikel-ansicht';
 import { getCodeLines, getCollection, getFahrzeugkatalog, getGuides, getKategorien, getRubriken, getSettings, getVehicleMakes } from '@/lib/data';
 import { PageHeader } from '@/components/layout/page-header';

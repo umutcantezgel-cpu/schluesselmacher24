@@ -30,7 +30,7 @@ vi.mock('next/navigation', async (original) => ({
 const { bildAusRegister } = await import('@/bilder/register');
 const { FESTARTIKEL } = await import('@/lib/festartikel');
 const { default: ArtikelSeite } = await import('./page');
-const { ArtikelKachel } = await import('../artikel-liste');
+const { ArtikelKachel } = await import('../artikel-kachel');
 const { zuListenArtikel } = await import('../artikel-ansicht');
 
 const festartikel = (slug: string) => FESTARTIKEL.find((a) => a.slug === slug)!;

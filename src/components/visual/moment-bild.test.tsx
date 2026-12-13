@@ -33,11 +33,10 @@ describe('MomentBild', () => {
     expect(html).not.toMatch(/sm24-|animation|data-zustand/);
   });
 
-  it('steht im Leerzustand an der Stelle der Registerzeichnung', () => {
+  it('steht im Leerzustand über dem Titel', () => {
     const html = renderToStaticMarkup(
-      <Leerzustand bild={<MomentBild moment="warenkorb-leer" groesse={160} />} bildId="DE-07" titel="Leer" satz="Noch nichts." />,
+      <Leerzustand bild={<MomentBild moment="warenkorb-leer" groesse={160} />} titel="Leer" satz="Noch nichts." />,
     );
-    expect(html).toContain('data-moment="GE099"');
-    expect(html).not.toContain('sm24-de07');
+    expect(html.indexOf('data-moment="GE099"')).toBeLessThan(html.indexOf('<h2'));
   });
 });

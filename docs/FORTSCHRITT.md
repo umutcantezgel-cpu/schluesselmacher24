@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 47 ist live (A-158 Momente); Abnahme 7 von 12 belegt (A-159); M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: A-160 geprüft (Quellen Kundenservice, Register aus dem Startseiten-Bündel); Abnahme 8 von 12 belegt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -34,6 +34,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-160: Z-03 belegt: 227 Kundenservice-Aussagen mit Quelle (`.mission/RECHERCHE-Z03.md`), drei Stellen
+  berichtigt, „Wir antworten persönlich“ ohne Quelle gestrichen. Entscheidung: Das Bildregister bleibt auf dem Server;
+  Leerzustand und Alert bekommen ihr Bild vom Aufrufer, die Artikelkachel steht ohne `'use client'`. Startseite 18
+  statt 21 Skripte, LCP simuliert 2,90 s statt 3,27 s (Budget 2,5 s, Z-09 bleibt offen).
 - 2026-12-13 · A-159: Abnahme der Mission mit frischen Belegen: Z-01, Z-02, Z-06, Z-07, Z-08, Z-10 und Z-11 erfüllt;
   offen sind Z-03 (Quellentabelle läuft), Z-04 (M2, MA-89/MA-90), Z-05 (Codelinien, MA-34), Z-09 (LCP 3,27 s) und Z-12 (Lokal).
   Entscheidung: Bestellschritte der Konfiguratoren zählen bei Z-08 nicht als Inhaltsseiten (Arbeitskopf ohne Bild).

@@ -16,6 +16,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { PfeilLink } from '@/components/ui/pfeil-link';
 import { Accordion } from '@/components/ui/accordion';
 import { Alert } from '@/components/ui/alert';
+import { KleineZeichnung } from '@/components/ui/kleine-zeichnung';
 import { Bildkarte } from '@/components/ui/bildkarte';
 import { Bildrahmen } from '@/components/ui/bildrahmen';
 import { InfoTip } from '@/components/ui/info-tip';
@@ -395,7 +396,7 @@ export default async function AutoschluesselHubPage() {
               können andere Werte gelten. Sie sehen sie im Ablauf, bevor Sie verbindlich buchen.
             </p>
             <div data-nachweis="">
-              <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface" bildId="DE-10">
+              <Alert tone="nachweis" title="Berechtigung nachweisen" className="mt-6 bg-surface" bild={<KleineZeichnung bildId="DE-10" className="ml-auto self-center" />}>
                 Zum Termin zeigen Sie uns Ihren Ausweis und den Fahrzeugschein. Steht das Fahrzeug nicht auf Ihren
                 Namen, brauchen wir zusätzlich eine Vollmacht des Halters.
               </Alert>

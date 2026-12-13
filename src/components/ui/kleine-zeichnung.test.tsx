@@ -27,8 +27,12 @@ describe('KleineZeichnung (Runde 4, DE-01 bis DE-10)', () => {
 });
 
 describe('Alert „nachweis“ mit Zeichnung', () => {
-  it('setzt die Zeichnung an den rechten Rand, nur wenn bildId gesetzt ist', () => {
-    const mit = renderToStaticMarkup(<Alert tone="nachweis" title="Berechtigung nachweisen" bildId="DE-10">Text</Alert>);
+  it('setzt die übergebene Zeichnung an den rechten Rand, ohne Bild bleibt der Rand leer', () => {
+    const mit = renderToStaticMarkup(
+      <Alert tone="nachweis" title="Berechtigung nachweisen" bild={<KleineZeichnung bildId="DE-10" className="ml-auto self-center" />}>
+        Text
+      </Alert>,
+    );
     expect(mit).toContain('data-zeichnung="DE-10"');
     expect(mit).toContain('ml-auto');
     const ohne = renderToStaticMarkup(<Alert tone="nachweis" title="Berechtigung nachweisen">Text</Alert>);

@@ -51,7 +51,7 @@ export function KundenserviceRahmen({ slug, lead, settings, children }: Kundense
         settings={settings}
         anfrage={{ href: '/service-und-termin/kontakt', label: 'Kontakt aufnehmen' }}
         titel="Ihre Frage war nicht dabei?"
-        lead="Schreiben Sie uns über das Kontaktformular oder rufen Sie an. Wir antworten persönlich."
+        lead="Schreiben Sie uns über das Kontaktformular oder rufen Sie an."
       />
     </>
   );
