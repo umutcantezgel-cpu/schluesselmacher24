@@ -1788,7 +1788,7 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Deployment READY, ausgeliefert ab 01:06:46. `livegang/lauf.sh` gegen die Grundlinie von Livegang 39: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www.
 - Stichprobe in Produktion: BKS PZ 66 „Fachbegriffe kurz erklärt“ 1, ABUS 65 ohne Abschnitt 0, Profilzylinder messen „Normen und Fachbegriffe“ 1, Ratgeber Zylinder neue Überschrift 1, Außenhautsicherung „Normen zu dieser Leistung“ 1, Montage „Fachbegriffe kurz erklärt“ 1.
 
-## A-149 · M2-T02, Teil 2: Festartikel mit Herstellerangaben (2026-12-13 01:35, Orchestrator)
+## A-149 · M2-T02, Teil 2: Festartikel mit Herstellerangaben (2026-12-13 01:16, Orchestrator)
 
 - Anlass: M2-T02 verlangt technische Angaben je Festartikel mit Herstellerquelle.
 - Entscheidung:
