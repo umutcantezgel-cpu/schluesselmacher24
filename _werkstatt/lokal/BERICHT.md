@@ -1035,3 +1035,18 @@ Buchführungs-Commits des Orchestrators bis `fc61174e`. Vorgehen nach `_werkstat
 Die Hubs sind damit erreichbar, aber nicht indexierbar. Die ganze Seite trägt weiter `noindex`; die Freigabe je Stadt
 bleibt bei ML-001 und ML-010. Laufzeitfehler bei Vercel konnte diese Sitzung nicht lesen, weil das Projekt nicht im
 verbundenen Team liegt.
+
+## Großstädte in der Navigation (13.12.2026, L-062)
+
+Der Inhaber fand die Hubs nach dem Livegang nicht über die Navigation. Die Übersicht „Einsatzgebiete“ (`/standorte`,
+im Fuß jeder Seite) zeigt jetzt unter „Großstädte“ alle 58 Hubs alphabetisch mit Bundesland. Der Abschnitt sagt
+einmal für alle, dass es dort keine Einsätze vor Ort gibt und alles per Paket kommt. Indexierung, Sitemap und
+Verweislisten sind unverändert (ML-008, ML-010).
+
+| Prüfung | Ergebnis |
+|---|---|
+| tsc, ESLint, Unit, Build | vor und nach der Zusammenführung mit `main` (`30e43452`) je EXIT 0; danach 8299 Tests bestanden, 2 übersprungen |
+| Browser 390 und 1440 px | `/standorte` und `/standorte/koeln`: Status 200, Konsole 0, Überlauf 0 px |
+| Livegang | `main` per Fast-Forward auf `8fd84332`, Deployment `6KR8ATrY…` ausgeliefert |
+| Vergleich mit der Grundlinie | 244 Seiten 200 und `noindex`, Sitemap 237 Pfade wie vorher, robots.txt gleich, Nebendomains 308; sichtbarer Text auf 244 von 245 Seiten gleich, geändert nur `/standorte` (ein Einblendbereich mehr) |
+| Übersicht in der Produktion | 59 verlinkte Orte (Wetzlar und 58 Hubs), Abschnitt „Großstädte“ vorhanden, „Einsatzgebiete“ im Fuß jeder Seite |
