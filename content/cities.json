@@ -1451,5 +1451,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "heilbronn",
+    "slug": "heilbronn",
+    "city": "Heilbronn",
+    "state": "Baden-Württemberg",
+    "gemeindeschluessel": "08121000",
+    "localIntro": "Profilhalbzylinder und Generalschließanlagen für Heilbronn entstehen in unserer Werkstatt und kommen per Paket. Die Seite zeigt, wie die Feuerwehr Heilbronn ohne Brandmeldeanlage durch Tor und Schranke kommt, warum dann kein Generalschlüssel ins Schlüsselrohr darf und was mit Brandmeldeanlage ins Depot gehört. In Heilbronn arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Heilbronn: Schlüsselrohr und Depot",
+      "description": "Was die Feuerwehr Heilbronn an Hoftor, Schranke und Schlüsselrohr verlangt, warum dort kein Generalschlüssel hinein darf und was mit Brandmeldeanlage gilt.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

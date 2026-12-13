@@ -42,6 +42,7 @@ import { LEVERKUSEN } from './leverkusen';
 import { OSNABRUECK } from './osnabrueck';
 import { PADERBORN } from './paderborn';
 import { HEIDELBERG } from './heidelberg';
+import { HEILBRONN } from './heilbronn';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -88,6 +89,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   REGENSBURG,
   PADERBORN,
   HEIDELBERG,
+  HEILBRONN,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
