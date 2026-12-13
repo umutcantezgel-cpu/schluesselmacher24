@@ -23,6 +23,7 @@ import { HAMBURG } from './hamburg';
 import { HANNOVER } from './hannover';
 import { KARLSRUHE } from './karlsruhe';
 import { KIEL } from './kiel';
+import { KREFELD } from './krefeld';
 import { KOELN } from './koeln';
 import { LEIPZIG } from './leipzig';
 import { MAINZ } from './mainz';
@@ -68,6 +69,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   ROSTOCK,
   OBERHAUSEN_NORDRHEIN_WESTFALEN,
   POTSDAM,
+  KREFELD,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

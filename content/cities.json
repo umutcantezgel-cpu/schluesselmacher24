@@ -1101,5 +1101,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "krefeld",
+    "slug": "krefeld",
+    "city": "Krefeld",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05114000",
+    "localIntro": "Zylinder, Schließanlagen und Schlüssel nach Code schicken wir aus unserer Werkstatt nach Krefeld. Die Seite zeigt, was die Gestaltungssatzung für den Stadtkern Uerdingen an Haustür und Tor verlangt, wann im Denkmalbereich Linn eine Erlaubnis nötig ist und wie oft bei der Wohnstätte Mieter wechseln. Vor Ort sind wir in Krefeld nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Krefeld: Holztür in Uerdingen",
+      "description": "Welche Haustüren und Tore die Satzung für den Stadtkern Uerdingen verlangt, wann in Linn eine Erlaubnis nötig ist und wie oft Mieter der Wohnstätte wechseln.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
