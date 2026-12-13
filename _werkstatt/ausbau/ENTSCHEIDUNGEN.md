@@ -2031,3 +2031,9 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Wirkung Startseite: 18 statt 21 Skripte, roh 841 statt 975 KB, das Register-Skript fehlt. LCP mobil in der Simulation 2,90 s (vorher 3,27 s, Leistung 90), mit echter Drosselung unverändert 1,82 s. Das Budget von 2,5 s ist noch nicht erreicht; Z-09 bleibt offen, das Budget bleibt (G8).
 - Sicherung: `src/bilder/register-grenze.test.ts` läuft den Importgraphen ab Layout und Startseite bis zu jeder Client-Grenze ab und schlägt an, sobald ein Client-Modul das Register erreicht (mit dem alten Import nachweislich rot). /warenkorb lädt das Register weiter, weil die Ansicht dort Produktbilder zeigt.
 
+### Livegang 48 (2026-12-13 06:38)
+
+- main per Fast-Forward auf 76d05142 (A-160), ausgeliefert ab 06:32:17. lauf.sh gegen die Grundlinie von Livegang 47: http.mjs, vergleich.mjs und vergleich-tief.mjs mit Exit 0, 244 Seiten mit Status 200, Sitemap 237, robots.txt gleich, fünf Nebendomains mit 308 auf www.
+- Sichtbarer Text nur auf den 14 erwarteten Seiten geändert (neun Kundenservice-, fünf Portalseiten): der Satz „Wir antworten persönlich.“ entfällt, die Widerrufsfrage trägt die Einschränkung der Belehrung, der Shop-Nachweis die Sicherungskarte. Startseite, /shop, /schluessel-einschicken und /autoschluessel mit gleichem Markup.
+- Produktion bei 390 und 1440 px: kein seitliches Scrollen, Zeichnungen DE-10 und DE-05 an ihrem Platz. Das Register-Skript steht nur im HTML von /warenkorb; auf den anderen Seiten holt es erst der Spätlader nach 2,5 s im Leerlauf (Vorladen des Warenkorbs, D-044), also nach dem ersten Bildschirm.
+

@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: A-160 geprüft (Quellen Kundenservice, Register aus dem Startseiten-Bündel); Abnahme 8 von 12 belegt; M2 wartet auf MA-89/MA-90. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 48 ist live (A-160); Abnahme 8 von 12 belegt; der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -37,6 +37,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · Livegang 48: main auf 76d05142, lauf.sh gegen Livegang 47 ohne Abweichung außer den 14 gewollten
+  Textstellen; 244 Seiten 200, Nebendomains 308; Produktion bei 390 und 1440 px geprüft.
 - 2026-12-13 · A-160: Z-03 belegt: 227 Kundenservice-Aussagen mit Quelle (`.mission/RECHERCHE-Z03.md`), drei Stellen
   berichtigt, „Wir antworten persönlich“ ohne Quelle gestrichen. Entscheidung: Das Bildregister bleibt auf dem Server;
   Leerzustand und Alert bekommen ihr Bild vom Aufrufer, die Artikelkachel steht ohne `'use client'`. Startseite 18

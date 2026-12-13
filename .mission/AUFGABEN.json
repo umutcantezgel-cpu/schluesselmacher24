@@ -2,8 +2,8 @@
   "mission": "portal-sortiment",
   "title": "Portal, Kundenservice, Branchen und Sortiment",
   "protocol": "2.1",
-  "state": "running",
-  "reason": "",
+  "state": "waiting",
+  "reason": "Abnahme 8/12; offen Z-04 (MA-88 bis MA-90), Z-05 (MA-34), Z-09 (MA-91 Messart), Z-12 (Sitzung Lokal ohne Bereit-Meldung)",
   "branch": "claude/charming-heisenberg-q4ocfc",
   "milestones": [
     {
