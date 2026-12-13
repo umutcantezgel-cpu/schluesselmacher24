@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 49 mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 49 (8a262bc1) live mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -34,10 +34,15 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
 - **Runde 8 (Bilder):** 16 Symbolbilder für die neuen Artikelarten (K29a bis K44a). Startblatt
   `_werkstatt/redesign-paket-2026-12/gemini-json/runde8/START-CHROME.md` ganz in Claude in Chrome einfügen
   (die Prompt-Adressen zeigen auf `main`). Standardannahme: Bis dahin zeigen sie den Platzhalter.
+- **Startseite ohne zwei Bilder:** Die Hub-Kachel „Schließanlage“ (A04, erster Bildschirm) und „Motorradschlüssel“
+  (F02) zeigen den Platzhalter. Die Aufträge liegen in `_werkstatt/redesign-paket-2026-12/gemini-json/prompts/14-A04-*.json`
+  und `14-F02-*.json`. Standardannahme: Der Platzhalter bleibt, bis die Bilder geliefert sind.
 - **Runde 7:** 23 Elemente kamen nicht an (GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080,
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · Livegang 49: main auf 8a262bc1 (nur Akten), lauf.sh gegen Livegang 48 ohne Abweichung, 244 Seiten 200
+  mit noindex, Produktion bei 390 und 1440 px ohne Mangel; Platzhalter A04 und F02 auf der Startseite unter „Für dich“.
 - 2026-12-13 · A-161: Abschluss auf Auftrag „Alles finalisieren und live schalten“. Entscheidung: Zustand „wartet“
   statt „abgeschlossen“, weil Z-04, Z-05, Z-09 und Z-12 den Inhaber brauchen; Anker `.claude/rules/mission.md` entfernt;
   Livegang 49 mit Schaufenster, den vollen Betrieb schaltet der Inhaber (MA-23).

@@ -9,7 +9,9 @@ mit Livegang ohne Rückfrage, sobald alle Prüfungen grün sind. Darin lief die 
 ## Endstand
 
 - **Auftrag abgeschlossen am 13.12.2026:** „Alles finalisieren und live schalten“ (A-161). Der letzte
-  Code-Stand ist A-160 (Livegang 48). Livegang 49 bringt nur diesen Bericht und die Akten auf `main`.
+  Code-Stand ist A-160 (Livegang 48). Livegang 49 (main 8a262bc1) hat nur diesen Bericht und
+  die Akten gebracht. Danach waren alle 244 Seiten erreichbar mit Status 200 und überall noindex, der sichtbare Text auf
+  allen 245 verglichenen Seiten gleich und die Nebendomains leiten weiter (308).
 - **Zustand der Mission: wartet.** `mc.py` lehnt „abgeschlossen“ ab, solange ein Kriterium offen ist; offen
   sind vier der Stufen 1 und 2 (Z-04, Z-05, Z-09, Z-12). Keines davon ist zur Ausnahme umgedeutet. Jedes braucht eine Antwort des Inhabers oder
   die Bereit-Meldung der Sitzung „Lokal“.
@@ -115,7 +117,9 @@ folgt `docs/LIVEGANG.md` und `_werkstatt/ausbau/werkzeuge/livegang/lauf.sh`.
 - **Städteseiten (Z-12):** Die Sitzung „Lokal“ hat noch keine Welle als bereit gemeldet.
 - **Schaufenster:** siehe „Was „live“ heute heißt“; den Schalter legt der Inhaber um (MA-23).
 - **Bilder:** 16 Symbolbilder der Runde 8 (K29a bis K44a) und 23 Elemente der Runde 7 fehlen; an diesen Stellen
-  steht der ruhige Platzhalter oder gar nichts.
+  steht der ruhige Platzhalter oder gar nichts. Auf der Startseite betrifft das die Hub-Kachel „Schließanlage“ (A04,
+  im ersten Bildschirm) und die Kachel „Motorradschlüssel“ (F02). Die Aufträge liegen als
+  `_werkstatt/redesign-paket-2026-12/gemini-json/prompts/14-A04-*.json` und `14-F02-*.json` bereit.
 
 ## Nächste Schritte (L4-Ideen)
 

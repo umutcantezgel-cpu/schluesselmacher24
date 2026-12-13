@@ -2058,3 +2058,17 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Gegenprüfung des Berichts: Haiku-Prüfer mit 100 geprüften Aussagen, Haiku-Gegenprüfer bestätigte 3 von 5 Befunden
   (fehlender Beleg für die Vercel-Variablen, unbelegte 386 KB, Livegang 35 bis 37 stehen in `STATUS.md`); alle
   behoben, die zwei unscharfen Sätze zum Abschluss und zur Regel von `mc.py` umformuliert.
+
+### Livegang 49 (2026-12-13 10:05)
+
+- main per Fast-Forward von 76d05142 auf 8a262bc1 (A-161, nur Akten, Bericht und Anker; Code gleich A-160).
+- Deployment ausgeliefert ab 09:54:24. `livegang/lauf.sh` gegen die Grundlinie von Livegang 48: http, vergleich und
+  vergleich-tief mit Exit 0; 244 Seiten (Sitemap 237 + 7) mit nicht200 0 und ohneNoindex 0. Von 245 verglichenen Seiten
+  sind 226 bytegleich, bei allen 245 sind sichtbarer Text, Markup ohne Skripte und die Menge der Skriptdateien gleich;
+  die Abweichungen sind nur die Reihenfolge der Skript-Tags. robots.txt gleich, fünf Nebendomains 308 auf www.
+- Browser in Produktion bei 390 und 1440 px auf /, /kundenservice, /informationsportal, /shop, /schluessel-nach-code,
+  /ki-berater und /gibt-es-nicht: Status 200 (404 auf der Fehlerseite), kein seitliches Scrollen, 0 Konsolenfehler
+  außer dem 404 der Fehlerseite, überall `noindex, nofollow`.
+- Befund beim Ansehen, nicht neu: Die Hub-Kachel „Schließanlage“ zeigt den Platzhalter, weil A04 nicht im Register
+  steht; ebenso die Kachel „Motorradschlüssel“ (F02). Aufträge liegen in `gemini-json/prompts/14-A04-*` und
+  `14-F02-*`; im Bericht unter „Bekannte Grenzen“ und für den Nutzer unter „Für dich“ eingetragen.
