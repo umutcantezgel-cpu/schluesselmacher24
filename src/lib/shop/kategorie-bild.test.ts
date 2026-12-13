@@ -13,7 +13,16 @@ describe('Kategoriebilder (Dokument 10, Abschnitt 3.2)', () => {
     for (const slug of Object.keys(KATEGORIE_BILD)) expect(slugs.has(slug), slug).toBe(true);
     const ids = Object.values(KATEGORIE_BILD);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(id).toMatch(/^K(0[1-9]|1[0-4])$/);
+    for (const id of ids) expect(id).toMatch(/^K(0[1-9]|1[0-4]|4[5-9])$/);
+  });
+
+  it('jedes Kategoriebild steht quadratisch im Bildregister (die Kachel ist 1:1)', async () => {
+    const { bildAusRegister } = await import('@/bilder/register');
+    for (const [slug, id] of Object.entries(KATEGORIE_BILD)) {
+      const eintrag = bildAusRegister(id);
+      expect(eintrag, `${slug}: ${id}`).toBeDefined();
+      expect(eintrag!.breite, `${slug}: ${id}`).toBe(eintrag!.hoehe);
+    }
   });
 
   it('liefert ohne Eintrag kein Bild, auch nicht für geerbte Schlüssel', () => {

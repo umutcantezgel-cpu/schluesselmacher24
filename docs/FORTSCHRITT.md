@@ -31,16 +31,22 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   - zusammenführen: #884, #885;
   - liegen lassen: #958.
   Standardannahme: nichts schließen, bis du es sagst.
-- **Runde 9 (Bilder, A-162):** 33 Bilder für alle Platzhalter: Startseite (A04, F01, F02), L32, L36, die 16
-  Artikelarten, fünf Rubriken, die zwei Schlüsseltresore und sechs Zeichnungen für die Foto-Anleitungen (G-45). Startblatt
-  `_werkstatt/redesign-paket-2026-12/gemini-json/runde9/START-CHROME.md` ganz in Claude in Chrome einfügen; es sucht
-  je Zeile eine Vorlage mit CC0 oder gemeinfrei und lässt Gemini ein eigenes Bild erzeugen. Danach das ZIP mit
-  Protokoll hier abgeben. Runde 8 und die Einzelaufträge für A04 und F02 gehen darin auf. Nicht dabei: Foto vom
-  Eingang und Anfahrtskarte auf /kontakt, die kommen von dir. Standardannahme: Bis dahin zeigen die Stellen den Platzhalter.
+- **Runde 9 (Bilder, A-163):** 30 von 33 Bildern sind eingelesen und gebunden: Startseite (A04, F02), L32, L36, 14
+  Artikelarten, beide Schlüsseltresore, fünf Rubriken und sechs Zeichnungen in den Foto-Anleitungen. Es fehlen F01a
+  (Kleinwagen), K31a (Querriegelschloss) und K36a (Feststellanlage); dafür dieselben drei Zeilen aus dem Startblatt
+  noch einmal laufen lassen. Bitte das **Chrome-Protokoll** nachreichen (je Bild Adresse, Lizenz und Urheber der
+  Vorlage); bis dahin steht in `BILDRECHTE.md` „nicht protokolliert“. F02a (Motorrad) habe ich trotz Einwand des
+  Gegenprüfers („wirkt gerendert“) genommen; ein Wort von dir, und es fliegt raus. Die 16 Logo-Entwürfe „Der
+  Schlüsselmacher“ aus derselben Lieferung sind nicht eingebaut: ein neues Logo gibt es erst nach deiner Wahl (MA-12),
+  und sie liegen wie die übrigen Rohbilder öffentlich im Repo (MA-74). Standardannahme: Die drei Stellen zeigen weiter
+  den Platzhalter, das alte Logo bleibt.
 - **Runde 7:** 23 Elemente kamen nicht an (GE001, 007–010, 031, 044, 050, 062, 063, 069, 070, 073–077, 080,
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-163: Runde 9 eingelesen, 30 Bilder gebunden (Register 135 → 165, `bildId` an 16 Festartikeln,
+  K45 bis K49 als Rubrikbilder, Zeichnungen E01 bis E06 über den Motivtext der Anleitungsschritte); vier strittige
+  Bilder nach Zoomprüfung bestanden; F01a, K31a, K36a fehlen; 16 Logo-Entwürfe nicht übernommen (MA-12).
 - 2026-12-13 · Livegang 50: main auf bf68559b (nur Werkstatt und Doku, Runde 9), lauf.sh gegen Livegang 49 ohne
   Abweichung, 244 Seiten 200 mit noindex, Produktion bei 390 und 1440 px ohne Mangel; Startblatt Runde 9 an den Nutzer.
 - 2026-12-13 · A-162: Runde 9 für alle Platzhalter (33 Zeilen). Entscheidung: Vorlagen nur mit CC0 oder gemeinfrei

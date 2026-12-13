@@ -1636,7 +1636,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Schlüsseltresor mit Zahlenschloss an einer Hauswand",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K27"
       },
       "gallery": [],
       "tags": [
@@ -1676,7 +1677,8 @@
       "shippingClass": "zubehoer",
       "image": {
         "motif": "Schlüsseltresor mit Zahlenschloss an einer Hauswand",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K27"
       },
       "gallery": [],
       "tags": [
@@ -1869,7 +1871,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Einsteckschloss für Buntbartschlüssel mit Schlüssel daneben",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K29"
       },
       "gallery": [],
       "tags": [
@@ -1926,7 +1929,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Mehrfachverriegelung mit Hauptschloss und Zusatzriegeln an der Türkante",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K30"
       },
       "gallery": [],
       "tags": [
@@ -2033,7 +2037,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Kastenzusatzschloss innen auf einer Wohnungstür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K32"
       },
       "gallery": [],
       "tags": [
@@ -2086,7 +2091,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Bandseitensicherung an der Scharnierseite einer Wohnungstür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K33"
       },
       "gallery": [],
       "tags": [
@@ -2139,7 +2145,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Obenliegender Türschließer an einer Flurtür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K34"
       },
       "gallery": [],
       "tags": [
@@ -2192,7 +2199,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Bodentürschließer unter einer Glastür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K35"
       },
       "gallery": [],
       "tags": [
@@ -2566,7 +2574,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Paniktürverschluss mit waagerechter Stange an einer Fluchttür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K37"
       },
       "gallery": [],
       "tags": [
@@ -2628,7 +2637,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Notausgangsverschluss mit Drücker an einer Fluchttür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K38"
       },
       "gallery": [],
       "tags": [
@@ -2686,7 +2696,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Fluchttür mit Notauslöser und Steuerung an der Wand",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K39"
       },
       "gallery": [],
       "tags": [
@@ -2803,7 +2814,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Wechselgarnitur mit Knauf außen an einer Haustür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K40"
       },
       "gallery": [],
       "tags": [
@@ -2916,7 +2928,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Schutzbeschlag mit Knauf außen an einer Haustür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K41"
       },
       "gallery": [],
       "tags": [
@@ -3029,7 +3042,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Elektronischer Türbeschlag mit Leser an einer Bürotür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K42"
       },
       "gallery": [],
       "tags": [
@@ -3146,7 +3160,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Motorschloss mit Kabelübergang an der Kante einer Eingangstür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K43"
       },
       "gallery": [],
       "tags": [
@@ -3200,7 +3215,8 @@
       "shippingClass": "zylinder",
       "image": {
         "motif": "Elektrischer Türöffner im Rahmen einer Eingangstür",
-        "ratio": "4/3"
+        "ratio": "4/3",
+        "bildId": "K44"
       },
       "gallery": [],
       "tags": [

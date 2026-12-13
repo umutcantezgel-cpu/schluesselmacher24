@@ -8,7 +8,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import {
-  parseCsv, idAusDateiname, idsAusDateiname, leseAuftraege, leseDesignelemente, leseZuordnung,
+  parseCsv, idAusDateiname, idsAusDateiname, leseAuftraege, leseDesignelemente, leseReihe, leseZuordnung,
   altBereinigen, zielFuer, masterMass, masterSchreiben, einlesen, registerQuelltext, registerErzeugen, leseKatalog,
 } from './bilder-einlesen.mjs';
 
@@ -108,6 +108,7 @@ describe('Erkennung', () => {
     assert.deepEqual(idAusDateiname('a04-mobil.jpg'), { id: 'A04', fassung: 'mobil' });
     assert.deepEqual(idAusDateiname('k07.jpeg'), { id: 'K07', fassung: 'desktop' });
     assert.deepEqual(idAusDateiname('r18.webp'), { id: 'R18', fassung: 'desktop' });
+    assert.deepEqual(idAusDateiname('E04.jpeg'), { id: 'E04', fassung: 'desktop' }, 'Familie E (Anleitungen, A-162)');
   });
 
   test('Designelement-IDs in allen Schreibweisen', () => {
@@ -175,6 +176,21 @@ describe('Texte und Quellen', () => {
     assert.equal(katalog.get('DE-T1').alt, '');
   });
 
+  test('Runde 9 (reihe.json) ersetzt ältere Zeilen derselben ID; ohne Datei leer', () => {
+    const pfad = join(basis, 'reihe-test.json');
+    writeFileSync(pfad, JSON.stringify({ auftraege: [
+      { bild_id: 'F01', datei_final: 'src/bilder/fahrzeugklassen/sm24-f01-neu.webp', alt_text: 'Kompaktwagen in Seitenansicht (KI-generiert)', seitenverhaeltnis: '4:3' },
+      { bild_id: 'E02', datei_final: 'src/bilder/beispiele/sm24-e02-test.webp', alt_text: 'Zeichnung: gewendeter Schlüssel (KI-generiert)', seitenverhaeltnis: '4:3' },
+    ] }));
+    const reihe = leseReihe(pfad);
+    assert.equal(reihe.get('E02').alt, 'Zeichnung: gewendeter Schlüssel');
+    const katalog = leseKatalog({ ...quellen, reihe: pfad });
+    assert.equal(katalog.get('F01').alt, 'Kompaktwagen in Seitenansicht', 'die jüngere Runde gewinnt');
+    assert.equal(katalog.get('F01').pfad, 'src/bilder/fahrzeugklassen/sm24-f01-neu.webp');
+    assert.equal(katalog.get('A01').alt, 'Zeichnung eines Schlüssels, mit Bart', 'andere IDs bleiben');
+    assert.equal(leseReihe(join(basis, 'fehlt.json')).size, 0);
+  });
+
   test('Ziel der Mobilfassung: -mobil vor .webp', () => {
     const k = leseAuftraege(quellen.auftraege).get('H01');
     assert.equal(zielFuer(k, 'mobil'), 'src/bilder/hero/sm24-h01-hero-test-mobil.webp');
@@ -193,6 +209,11 @@ describe('Master-Maße je Familie', () => {
     ['K14', 'desktop', '1:1', 960, 960, true],
     ['K15', 'desktop', '4:3', 1200, 900, true],
     ['K21', 'desktop', '4:3', 1200, 900, true],
+    ['K45', 'desktop', '1:1', 960, 960, true],
+    ['K29', 'desktop', '4:3', 1200, 900, true],
+    ['E01', 'desktop', '4:3', 1920, 1440, false],
+    ['E03', 'desktop', '1:1', 1920, 1920, false],
+    ['E04', 'desktop', '16:9', 1920, 1080, false],
     ['F01', 'desktop', '4:3', 1200, 900, false],
     ['L01', 'desktop', '3:2', 1920, 1280, false],
     ['L02', 'desktop', '4:3', 1920, 1440, false],

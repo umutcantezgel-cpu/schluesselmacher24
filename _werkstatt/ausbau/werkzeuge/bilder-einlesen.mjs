@@ -16,6 +16,7 @@ const WURZEL_STANDARD = resolve(HIER, '..', '..', '..');
 const QUELLEN_STANDARD = {
   auftraege: resolve(HIER, '..', '..', 'redesign-paket-2026-12', 'auftraege.csv'),
   designelemente: resolve(HIER, '..', '..', 'redesign-paket-2026-12', 'fusion', 'GEMINI-DESIGNELEMENTE.md'),
+  reihe: resolve(HIER, '..', '..', 'redesign-paket-2026-12', 'gemini-json', 'runde9', 'reihe.json'),
 };
 const BILD_ENDUNGEN = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 const KB_GRENZE = 800 * 1024;
@@ -63,13 +64,13 @@ function kanonisch(text) {
 
 /** Prüft eine ID aus der Protokolldatei; null bei unbekannter Form. */
 function normalisiereId(text) {
-  const m = String(text ?? '').trim().match(/^(DE-?(?:H[1-5]|T1|\d{2})|[ABCFHKLR]\d{2})$/i);
+  const m = String(text ?? '').trim().match(/^(DE-?(?:H[1-5]|T1|\d{2})|[ABCEFHKLR]\d{2})$/i);
   return m ? kanonisch(m[1]) : null;
 }
 
 /** Alle IDs im Dateinamen (ohne Rücksicht auf Groß- und Kleinschreibung), kanonisch und ohne Doppelte. */
 export function idsAusDateiname(name) {
-  const re = /(?<![A-Za-z0-9])(DE-?(?:H[1-5]|T1|\d{2})|[ABCFHKLR]\d{2})(?!\d)/gi;
+  const re = /(?<![A-Za-z0-9])(DE-?(?:H[1-5]|T1|\d{2})|[ABCEFHKLR]\d{2})(?!\d)/gi;
   const treffer = new Set();
   for (const m of String(name).matchAll(re)) treffer.add(kanonisch(m[1]));
   return [...treffer];
@@ -166,9 +167,26 @@ export function leseDesignelemente(pfad) {
   return katalog;
 }
 
-/** Vereinigt beide Quellen zu einem Katalog nach ID. */
+/**
+ * reihe.json der jüngsten Bildrunde (Runde 9, A-162): je Bild-ID Zieldatei, Alt-Text und Format. Die Runde ist der
+ * jüngste Auftrag und ersetzt ältere Zeilen derselben ID in auftraege.csv (dort fehlten K29 bis K44, und K27 trug
+ * noch den Alt-Text des verworfenen Wandbilds). Ohne Datei bleibt der Katalog unverändert.
+ */
+export function leseReihe(pfad) {
+  const katalog = new Map();
+  if (!pfad || !existsSync(pfad)) return katalog;
+  for (const z of JSON.parse(readFileSync(pfad, 'utf8')).auftraege ?? []) {
+    const id = normalisiereId(z.bild_id);
+    if (!id || !z.datei_final) continue;
+    katalog.set(id, { id, pfad: z.datei_final, alt: altBereinigen(z.alt_text), seitenverhaeltnis: z.seitenverhaeltnis ?? '', quelle: 'reihe' });
+  }
+  return katalog;
+}
+
+/** Vereinigt die Quellen zu einem Katalog nach ID: Aufträge, darüber die jüngste Runde, darüber die Designelemente. */
 export function leseKatalog(quellen = QUELLEN_STANDARD) {
   const katalog = new Map([...leseAuftraege(quellen.auftraege)]);
+  for (const [id, e] of leseReihe(quellen.reihe)) katalog.set(id, e);
   for (const [id, e] of leseDesignelemente(quellen.designelemente)) katalog.set(id, e);
   return katalog;
 }
@@ -210,12 +228,13 @@ export function masterMass(id, fassung = 'desktop', seitenverhaeltnis = '') {
       return { breite: 704, hoehe: 704, qualitaet: 90, alpha: false, anker: mitte };
     case 'K': {
       const n = Number(id.slice(1));
-      return n <= 14
+      return n <= 14 || seitenverhaeltnis === '1:1'
         ? { breite: 960, hoehe: 960, qualitaet: 85, alpha: true, anker: mitte }
         : { breite: 1200, hoehe: 900, qualitaet: 85, alpha: true, anker: mitte };
     }
     case 'F':
       return { breite: 1200, hoehe: 900, qualitaet: 85, alpha: false, anker: mitte };
+    case 'E':
     case 'L': {
       const m = String(seitenverhaeltnis).match(/^(\d+):(\d+)$/);
       if (!m) throw new Error(`Seitenverhältnis fehlt oder ist ungültig: „${seitenverhaeltnis}“`);
