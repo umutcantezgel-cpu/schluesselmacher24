@@ -53,6 +53,7 @@ import { BOTTROP } from './bottrop';
 import { ERLANGEN } from './erlangen';
 import { KOBLENZ } from './koblenz';
 import { JENA } from './jena';
+import { TRIER } from './trier';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -110,6 +111,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   ERLANGEN,
   KOBLENZ,
   JENA,
+  TRIER,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

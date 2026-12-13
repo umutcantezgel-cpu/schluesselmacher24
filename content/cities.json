@@ -1836,5 +1836,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "trier",
+    "slug": "trier",
+    "city": "Trier",
+    "state": "Rheinland-Pfalz",
+    "gemeindeschluessel": "07211000",
+    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Trier fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt, welche Schlüssel und Transponder nach den Anschlussbedingungen der Leitstelle ins Depot gehören, wer den Batteriewechsel zahlt und wann an Saarstraße und Südallee eine neue Außentür genehmigt werden muss. In Trier arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Trier: Depot, Transponder, Außentür",
+      "description": "Was in Trier ins Feuerwehrdepot gehört, wer den Batteriewechsel der Transponder zahlt und wann an der Saarstraße eine neue Außentür genehmigt werden muss.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
