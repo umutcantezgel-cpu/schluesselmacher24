@@ -35,6 +35,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-150 (M2-T07, Teil 1): Faktenprüfung per Workflow, 165 Aussagen, 6 Korrekturen in den Ratgebern.
+  Slop-Scan vor und nach M2 gleich. Rechtstexte unverändert.
 - 2026-12-13 · A-149 (M2-T02, Teil 2): acht Festartikel von BKS und BURG-WÄCHTER mit technischen Angaben von der
   Herstellerseite (BKS 359 bis 448 Wörter). abus.com lehnt den Abruf ab: MA-90. Entscheidung: Ultracode ist an;
   Fakten, die nicht am Rohtext prüfbar waren, gelten nur bei zwei gleichen, unabhängigen Auslesen (Workflow, Haiku).
