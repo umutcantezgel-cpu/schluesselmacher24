@@ -308,7 +308,7 @@
     "tueren": [
       {
         "titel": "Eingangstür",
-        "text": "Gesichert gegen Fremde. Bewährt haben sich Öffner mit Code für die Eltern."
+        "text": "Gesichert gegen Fremde. Bewährt haben sich Öffner mit Code für die Eltern. Wo an der Eingangstür Quetsch- oder Scherstellen sind, gehört ein Klemmschutz daran."
       },
       {
         "titel": "Türen und Tore zur Straße",
@@ -316,7 +316,7 @@
       },
       {
         "titel": "Gruppen- und Schlafräume",
-        "text": "Wo an Türen Quetsch- oder Scherstellen sind, wird Klemmschutz angebracht. An den Nebenschließkanten darf es keine Quetsch- oder Scherstellen geben."
+        "text": "An den Nebenschließkanten darf es keine Quetsch- oder Scherstellen geben. Die Türen sind so angeordnet, dass aufschlagende Flügel Kinder und Beschäftigte nicht gefährden."
       },
       {
         "titel": "Türen im Fluchtweg",
@@ -344,7 +344,7 @@
       },
       {
         "art": "dguv-regel",
-        "text": "Wo an Türen Quetsch- oder Scherstellen sind, wird ein Klemmschutz angebracht. An den Nebenschließkanten darf es keine Quetsch- oder Scherstellen geben.",
+        "text": "Wo an Eingangstüren Quetsch- oder Scherstellen sind, muss ein Klemmschutz angebracht werden. An den Nebenschließkanten darf es keine Quetsch- oder Scherstellen geben.",
         "fundstelle": "DGUV Regel 102-602 „Branche Kindertageseinrichtung“ (Juli 2019)",
         "herausgeber": "Deutsche Gesetzliche Unfallversicherung (DGUV)",
         "href": "https://publikationen.dguv.de/widgets/pdf/download/article/3604"
@@ -422,7 +422,7 @@
       "Eingangstür gegen Fremde gesichert, Code für Eltern geregelt",
       "Erwachsene öffnen jede Tür im Fluchtweg leicht und ohne Hilfsmittel",
       "Abweichungen an Fluchttüren in der Gefährdungsbeurteilung festgelegt",
-      "Klemmschutz an allen Quetsch- und Scherstellen",
+      "Klemmschutz an Quetsch- und Scherstellen der Eingangstüren",
       "Keine Quetsch- oder Scherstellen an den Nebenschließkanten",
       "Küche, Technik und Büro nur für das Personal",
       "Code bei Personal- oder Elternwechsel geändert"
@@ -964,7 +964,7 @@
       },
       {
         "art": "verordnung",
-        "text": "Fluchtwege und Notausgänge führen auf möglichst kurzem Weg ins Freie oder, wo das nicht geht, in einen gesicherten Bereich. Sie sind dauerhaft gekennzeichnet.",
+        "text": "Fluchtwege und Notausgänge führen auf möglichst kurzem Weg ins Freie oder, wenn das nicht möglich ist, in einen gesicherten Bereich. Sie sind in angemessener Form dauerhaft gekennzeichnet.",
         "fundstelle": "Anhang Nr. 2.3 Abs. 1 Buchst. b und c ArbStättV",
         "herausgeber": "Bundesministerium der Justiz",
         "href": "https://www.gesetze-im-internet.de/arbst_ttv_2004/BJNR217910004.html"
@@ -1054,7 +1054,7 @@
     ],
     "pruefliste": [
       "Fluchtwege und Notausgänge frei, keine Ware und keine Paletten davor",
-      "Fluchtwege führen auf möglichst kurzem Weg ins Freie oder in einen gesicherten Bereich und sind dauerhaft gekennzeichnet",
+      "Fluchtwege führen auf möglichst kurzem Weg ins Freie oder, wenn das nicht möglich ist, in einen gesicherten Bereich und sind in angemessener Form dauerhaft gekennzeichnet",
       "Notausgänge lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist",
       "Notausgangstüren öffnen nach außen",
       "Räumung für Menschen, die sich nicht selbst retten können, organisatorisch geregelt",
