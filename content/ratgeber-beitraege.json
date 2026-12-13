@@ -29,7 +29,7 @@
         },
         {
           "heading": "Berechtigungsgruppen ersetzen Namen im Schließplan",
-          "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Büro, Werkstatt oder Reinigung. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. In einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Die Ebenen bauen Sie auf den Bereichen auf, die Sie vorher festlegen. Gruppen lassen sich in Ebenen ordnen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel.",
+          "text": "Planen Sie mit Berechtigungsgruppen statt mit Namen. Eine Berechtigungsgruppe fasst Personen mit denselben Rechten zusammen, etwa Büro, Werkstatt oder Reinigung. Namen brauchen wir erst bei der Ausgabe der Schlüssel, also nach der Planung. Die Gruppenstruktur sollte vor dem Aufbau der Anlage festgelegt werden. Neue Personen übernehmen die Rechte ihrer Gruppe, und Änderungen wirken auf alle Mitglieder gleichzeitig. In einer Hauptschlüsselanlage öffnet jeder Einzelschlüssel nur die Türen, die ihm zugeordnet sind. Gruppen lassen sich in Ebenen ordnen. Unten stehen Schlüssel für einzelne Bereiche, darüber Hauptschlüssel, ganz oben der Generalhauptschlüssel.",
           "quelle": [
             "content/lexikon.json#berechtigungsgruppe",
             "content/lexikon.json#hauptschluessel",
@@ -39,7 +39,7 @@
         },
         {
           "heading": "Der Schließplan zeigt, welcher Schlüssel welche Tür öffnet",
-          "text": "Der Schließplan ist eine Tabelle. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz heißt, dass dieser Schlüssel diese Tür öffnet. Ein Schlüssel öffnet alle ihm zugeordneten Türen. Ein Hauptschlüssel öffnet meist alle Türen der Anlage, das ist typisch für Betriebe und Verwaltungen. Legen Sie für jede Tür fest, welche Personen oder Gruppen sie öffnen sollen. Der Plan zeigt Ihnen das, bevor etwas gefertigt wird, und Sie prüfen ihn vorab. Wir stimmen den Plan vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage für jede Erweiterung der Anlage.",
+          "text": "Der Schließplan ist eine Tabelle. In den Zeilen stehen die Türen, in den Spalten die Schlüssel. Ein Kreuz heißt, dass dieser Schlüssel diese Tür öffnet. Ein Hauptschlüssel öffnet meist alle Türen der Anlage, das ist typisch für Betriebe und Verwaltungen. Legen Sie für jede Tür fest, welche Personen oder Gruppen sie öffnen sollen. Wir stimmen den Plan vor der Fertigung mit Ihnen ab. Danach ist er die Grundlage für jede Erweiterung der Anlage.",
           "quelle": [
             "content/lexikon.json#schliessplan",
             "content/ratgeber-vertiefung.json#welche-schliessanlage-passt",
@@ -48,7 +48,7 @@
         },
         {
           "heading": "Reserven für Türen und Nutzer gehören in den Plan",
-          "text": "Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben. Fehlen diese Reserven, muss eine Anlage später unter Umständen neu aufgebaut werden. Dazu gehört die Zahl der Türen und Schließungen, die später noch dazukommen können. Die Erweiterbarkeit ist eine Entscheidung bei der Planung. Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist. Auch ein noch unentschiedenes Vorhaben ist eine hilfreiche Angabe.",
+          "text": "Reserven legen Sie beim Anlegen des Schließplans fest. Sie betreffen spätere Türen und Nutzer, für die im Schließplan Plätze frei bleiben. Fehlen diese Reserven, muss eine Anlage später unter Umständen neu aufgebaut werden. Dazu gehört die Zahl der Türen und Schließungen, die später noch dazukommen können. Bei einer Gleichschließung kommen weitere Zylinder mit derselben Schließung erst dazu, wenn die Schließung hinterlegt ist.",
           "quelle": [
             "content/lexikon.json#erweiterbarkeit",
             "content/systemerklaerungen.json#schliesssysteme",
@@ -58,7 +58,7 @@
         },
         {
           "heading": "Schlüsselzahl und Unterlagen vor der Anfrage festlegen",
-          "text": "Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Rechnen Sie Ersatzschlüssel und Vertretungen ein. Eine spätere Nachbestellung ist möglich, aber aufwendiger als die Fertigung in einem Zug. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Eine Handskizze mit eingezeichneten Türen genügt. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt unter Schließplan selbst anlegen Türen und Schlüssel an und kreuzt an, wer welche Tür schließt. Geht bei einer rein mechanischen Anlage ein Hauptschlüssel verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.",
+          "text": "Legen Sie die Zahl der Schlüssel fest, bevor Sie anfragen. Rechnen Sie Ersatzschlüssel und Vertretungen ein. Eine spätere Nachbestellung ist möglich, aber aufwendiger als die Fertigung in einem Zug. Hilfreich sind Grundrisse mit eingezeichneten Türen, vorhandene Türlisten, Fotos der eingebauten Zylinder und bestehende Schließpläne. Eine Handskizze mit eingezeichneten Türen genügt. Alles ist freiwillig, jede Unterlage spart eine Rückfrage. Wer vorab selbst planen möchte, legt unter „Schließplan selbst anlegen“ Türen und Schlüssel an und kreuzt an, wer welche Tür schließt. Geht bei einer rein mechanischen Anlage ein Hauptschlüssel verloren, müssen meist die betroffenen Zylinder getauscht oder umgestellt werden.",
           "quelle": [
             "content/berater/themen/schliessanlagen-konfigurator.md",
             "src/app/(site)/schliessanlagen/konfigurator/projekt-konfigurator.tsx",
@@ -137,7 +137,7 @@
       "body": [
         {
           "heading": "Die Zentralschlossanlage gibt jeder Partei einen eigenen Schlüssel",
-          "text": "Für Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Sie passt auch zu Wohnanlagen mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet auch Hauseingang, Keller, Müllraum oder Fahrradraum. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Die Anlage wird auch Zentralschloss genannt, abgekürzt Z. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht, einen Hauptschlüssel ebenfalls nicht. Die eigene Tür bleibt privat, so behält jede Partei ihren eigenen Bereich. Weitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven für weitere Parteien vorsieht.",
+          "text": "Für Mehrfamilienhäuser ist die Zentralschlossanlage typisch, kurz Z. Sie passt auch zu Wohnanlagen mit mehreren Parteien, eigenen Türen und gemeinsamen Zugängen. Jede Partei hat einen eigenen Schlüssel für die eigene Wohnung. Derselbe Schlüssel öffnet zusätzlich die gemeinsamen Türen, meist den Hauseingang. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Einen Schlüssel für alle Wohnungen gibt es in einer reinen Zentralschlossanlage nicht, einen Hauptschlüssel ebenfalls nicht. Weitere Parteien lassen sich ergänzen, wenn der Schließplan Reserven für weitere Parteien vorsieht.",
           "quelle": [
             "content/lexikon.json#zentralschloss",
             "content/systemerklaerungen.json#schliesssysteme",
@@ -146,7 +146,7 @@
         },
         {
           "heading": "Gemeinsame Türen und Wohnungstüren getrennt erfassen",
-          "text": "Viele Parteien teilen sich wenige gemeinsame Türen, und Mieter wechseln. Erfassen Sie zuerst die gemeinsamen Türen, also Haustür, Nebeneingang, Keller, Müllraum, Fahrradkeller, Waschküche und Technik. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung. Für jede Tür legen Sie fest, welche Parteien sie öffnen. Wohnungstüren stehen getrennt daneben. Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Als Unterlage nennen wir eine Liste der Türen mit Lage. Auch der Türschließer an Haus- und Kellertür gehört in die Prüfung. Prüfen Sie vor der Anfrage, dass alle gemeinsamen Türen erfasst sind.",
+          "text": "Viele Parteien teilen sich wenige gemeinsame Türen, und Mieter wechseln. Erfassen Sie zuerst die gemeinsamen Türen, also Haustür, Nebeneingang, Keller, Müllraum, Fahrradkeller, Waschküche und Technik. Müllraum, Fahrradkeller und Waschküche öffnen alle Parteien. Heizung und Hausanschluss öffnen nur Hausmeister und Verwaltung. Für jede Tür legen Sie fest, welche Parteien sie öffnen. Wohnungstüren stehen getrennt daneben. Der Wohnungsschlüssel öffnet die eigene Wohnung und die gemeinsamen Türen, aber keine fremde Wohnung. Auch der Türschließer an Haus- und Kellertür gehört in die Prüfung. Prüfen Sie vor der Anfrage, dass alle gemeinsamen Türen erfasst sind.",
           "quelle": [
             "content/branchen.json#wohnungswirtschaft",
             "content/lexikon.json#zentralschloss"
@@ -154,7 +154,7 @@
         },
         {
           "heading": "Die Tür zwischen Treppenhaus und Keller fällt von selbst zu",
-          "text": "Die Tür zwischen Treppenhaus und Keller ist mindestens feuerhemmend, rauchdicht und selbstschließend. Nach der Musterbauordnung gilt das für Türen aus dem notwendigen Treppenraum zu Kellergeschossen. Sie müssen von selbst zufallen, ein Keil im Spalt verhindert das. Auch die Haustür bekommt einen Türschließer, der sie von selbst zufallen lässt. Eine Vorrichtung, die eine solche Tür offen hält, gehört zu einer Feststellanlage. Sie gibt die Tür etwa bei Brandalarm frei. Nach derselben Musterbauordnung gilt die Pflicht zu feuerhemmenden, rauchdichten und selbstschließenden Türen auch für Werkstätten, Läden und Lagerräume. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Ob eine Tür offen stehen darf, klärt die Bauaufsicht.",
+          "text": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen mindestens feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen, ein Keil im Spalt verhindert das. Eine Vorrichtung, die eine solche Tür offen hält, gehört zu einer Feststellanlage. Sie gibt die Tür etwa bei Brandalarm frei. Nach derselben Musterbauordnung gilt die Pflicht zu feuerhemmenden, rauchdichten und selbstschließenden Türen auch für Werkstätten, Läden und Lagerräume. Keile oder Haken ersetzen keine Feststellanlage, denn sie lösen bei Rauch nicht aus. Ob eine Tür offen stehen darf, klärt die Bauaufsicht.",
           "quelle": [
             "content/branchen.json#wohnungswirtschaft",
             "content/lexikon.json#selbstschliessend",
@@ -172,7 +172,7 @@
         },
         {
           "heading": "Schlüssel je Partei und Wohnung im Plan festhalten",
-          "text": "Halten Sie je Partei fest, wie viele Schlüssel sie erhält, denn diese Zahl gehört zu den Unterlagen für die Anfrage. Die Zahl der Schlüssel je Wohnung tragen Sie im Schließplan ein. Verliert ein Mieter einen Schlüssel, sehen Sie im Schließplan sofort, welche Türen betroffen sind. Danach entscheiden Sie, ob ein Zylinder getauscht wird. Bei einem Onlinesystem wirkt eine Sperre dagegen ohne Weg zur Tür. Bei einem Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans. So sehen Sie, welcher Schlüssel welche Tür öffnet, bevor etwas gefertigt wird. Bewahren Sie den Schließplan wie die Sicherungskarte getrennt von den Schlüsseln auf.",
+          "text": "Halten Sie je Partei fest, wie viele Schlüssel sie erhält, denn diese Zahl gehört zu den Unterlagen für die Anfrage. Die Zahl der Schlüssel je Wohnung tragen Sie im Schließplan ein. Verliert ein Mieter einen Schlüssel, sehen Sie im Schließplan sofort, welche Türen betroffen sind. Danach entscheiden Sie, ob ein Zylinder getauscht wird. Bei einem Mieterwechsel prüfen Sie die Rückgabe der Schlüssel anhand des Schließplans. Bewahren Sie den Schließplan wie die Sicherungskarte getrennt von den Schlüsseln auf.",
           "quelle": [
             "content/branchen.json#wohnungswirtschaft",
             "content/lexikon.json#schliessplan",
@@ -200,7 +200,7 @@
         },
         {
           "heading": "Karten oder Transponder können Haustür und Nebeneingänge öffnen",
-          "text": "Statt Schlüssel können Karten oder Transponder die Haustür und Nebeneingänge öffnen. Klären Sie vorher, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben. Ein Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Es ist eine optionale Funktion, die sich nicht in jedem System und nicht in jedem Einsatzbereich rechtmäßig nutzen lässt. Damit entstehen personenbezogene Daten. Für ihre zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Geht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind. Bei einem Onlinesystem wirkt die Sperre, ohne dass jemand zur Tür geht. Bei einem Offlinesystem muss sie an jede betroffene Tür gebracht werden.",
+          "text": "Statt Schlüssel können Karten oder Transponder die Haustür und Nebeneingänge öffnen. Klären Sie vorher, wer Zutrittsdaten sieht und wie lange sie gespeichert bleiben. Ein Ereignisprotokoll hält fest, welches Medium wann an welcher Tür verwendet wurde. Es ist eine optionale Funktion, die sich nicht in jedem System und nicht in jedem Einsatzbereich rechtmäßig nutzen lässt. Ein Ereignisprotokoll erzeugt personenbezogene Daten. Für ihre zulässige Nutzung ist der Betreiber der Anlage verantwortlich. Als Medium stehen Zutrittskarte, Transponder oder Schlüsselanhänger, Smartphone und App sowie PIN-Code an einer Tastatur zur Wahl. Geht ein Medium verloren, wird es gesperrt. Die Zylinder bleiben dabei, wie sie sind. Bei einem Onlinesystem wirkt die Sperre, ohne dass jemand zur Tür geht. Bei einem Offlinesystem muss die Sperre an jede betroffene Tür gebracht werden.",
           "quelle": [
             "content/branchen.json#wohnungswirtschaft",
             "content/lexikon.json#ereignisprotokoll",
@@ -260,7 +260,7 @@
         },
         {
           "heading": "Die Nummer steht auf Karte oder Schließplan",
-          "text": "Die Nummer steht auf der Sicherungskarte oder im Schließplan. Je nach Schloss steht der Code auf dem Schlüssel, auf dem Schloss oder in den Unterlagen. Bei Schließanlagen und geschützten Systemen ist das so. Der Schließplan ist die Übersicht der Anlage und wird vor der Fertigung abgestimmt. In seinen Zeilen stehen die Türen, in seinen Spalten die Schlüssel, und ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Auch im Schließplan steht die Nummer, nach der Nachschlüssel gefertigt werden. Bewahren Sie den Plan wie die Karte getrennt von den Schlüsseln auf. Er ist danach die Grundlage für die Anlage und für jede Erweiterung.",
+          "text": "Die Nummer steht auf der Sicherungskarte oder im Schließplan. Je nach Schloss steht der Code auf dem Schlüssel, auf dem Schloss oder in den Unterlagen. Der Schließplan ist die Übersicht der Anlage und wird vor der Fertigung abgestimmt. In seinen Zeilen stehen die Türen, in seinen Spalten die Schlüssel, und ein Kreuz zeigt, dass dieser Schlüssel diese Tür öffnet. Bewahren Sie den Plan wie die Karte getrennt von den Schlüsseln auf. Er ist danach die Grundlage für die Anlage und für jede Erweiterung.",
           "quelle": [
             "content/lexikon.json#schliessplan",
             "content/lexikon.json#sicherungskarte",
@@ -289,7 +289,7 @@
         },
         {
           "heading": "Geschützte Profile brauchen einen Nachweis",
-          "text": "Ein geschütztes Profil hat der Hersteller rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Die Form des Schlüssels im Querschnitt heißt Schlüsselprofil, und es muss zum Schlüsselkanal im Zylinder passen. Bei geschützten Profilen fragen wir deshalb nach einem Nachweis, etwa der Sicherungskarte. Nachschlüssel gibt es nur mit Nachweis, meist mit der Karte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus. Zwei Schlüssel können dasselbe Profil und trotzdem verschiedene Schließungen haben.",
+          "text": "Ein geschütztes Profil hat der Hersteller rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Die Form des Schlüssels im Querschnitt heißt Schlüsselprofil, und es muss zum Schlüsselkanal im Zylinder passen. Nachschlüssel gibt es nur mit Nachweis, meist mit der Karte. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus. Zwei Schlüssel können dasselbe Profil und trotzdem verschiedene Schließungen haben.",
           "quelle": [
             "content/lexikon.json#geschuetztes-profil",
             "content/lexikon.json#schluesselprofil",
@@ -299,7 +299,7 @@
         },
         {
           "heading": "ABUS Magtec: Nachbestellung über die Anfrage",
-          "text": "Zu jeder eigenständigen Schließung oder Gruppe bei ABUS Magtec gehört eine Sicherungskarte. Jeder Zylinder hat eine passende Befestigungsschraube. Das ist keine elektronische Schließanlage, sondern ein mechanisches Profilschließsystem. Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf und bearbeiten sie nur nach Prüfung Ihrer Berechtigung. Auf der Seite zu ABUS Magtec finden Sie dafür den Weg Nachbestellung anfragen. Auch ein Einzelschlüssel für eine spätere berechtigte Nachbestellung läuft als Anfrage. In einer gleichschließenden Gruppe passen alle Schlüssel zu allen Zylindern der Gruppe. Bei der Einzelschließung hat dagegen jeder Zylinder seine eigene Schließung.",
+          "text": "Zu jeder eigenständigen Schließung oder Gruppe bei ABUS Magtec gehört eine Sicherungskarte. Jeder Zylinder hat eine passende Befestigungsschraube. Das ist keine elektronische Schließanlage, sondern ein mechanisches Profilschließsystem. Auf der Seite zu ABUS Magtec finden Sie den Weg Nachbestellung anfragen. Auch ein Einzelschlüssel für eine spätere berechtigte Nachbestellung läuft als Anfrage. In einer gleichschließenden Gruppe passen alle Schlüssel zu allen Zylindern der Gruppe. Bei der Einzelschließung hat dagegen jeder Zylinder seine eigene Schließung.",
           "quelle": [
             "content/abus-magtec.json",
             "src/app/(site)/abus-magtec/page.tsx",
@@ -329,7 +329,7 @@
         },
         {
           "heading": "Typische Fehler bei der Nachbestellung",
-          "text": "Ein typischer Fehler ist, ohne Karte eine Nachbestellung zu erwarten. Ebenso ungünstig ist es, die Karte mit den Schlüsseln aufzubewahren, denn die Karte gehört getrennt von ihnen verwahrt. Bei Zylindern liegt der zweite Fehler im Maß. Ein Halbzylinder hat nur Maß A. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen. Die Prüfung findet vor Beginn der Arbeit statt, deshalb bestätigen Sie Ihre Berechtigung schon in der Anfrage.",
+          "text": "Ein typischer Fehler ist, ohne Karte eine Nachbestellung zu erwarten. Ebenso ungünstig ist es, die Karte mit den Schlüsseln aufzubewahren. Bei Zylindern liegt der zweite Fehler im Maß. Ein Halbzylinder hat nur Maß A. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen.",
           "quelle": [
             "content/lexikon.json#sicherungskarte",
             "content/lexikon.json#nachbestellung",
@@ -438,7 +438,7 @@
         },
         {
           "heading": "Zylinder nicht einfach austauschen",
-          "text": "Einen Zylinder dieser Anlage können Sie nicht einfach durch einen beliebigen ersetzen, denn neue Zylinder und Schlüssel werden nach der Nummer auf der Sicherungskarte gefertigt. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Ihr Schlüssel öffnet dann nicht nur Ihre Wohnungstür, sondern auch die gemeinsamen Türen, meist den Hauseingang. In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Messen Sie außerdem jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.",
+          "text": "Einen Zylinder dieser Anlage können Sie nicht einfach durch einen beliebigen ersetzen. Typisch für Mehrfamilienhäuser ist eine Zentralschlossanlage. Ihr Schlüssel öffnet dann nicht nur Ihre Wohnungstür, sondern auch die gemeinsamen Türen, meist den Hauseingang. In einer reinen Zentralschlossanlage gibt es keinen Schlüssel, der alle Wohnungstüren öffnet. Die Zylinder an den gemeinsamen Türen heißen Zentralschlösser. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Messen Sie außerdem jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.",
           "quelle": [
             "content/ratgeber-vertiefung.json#schluessel-verloren-wohnung",
             "content/lexikon.json#sicherungskarte",
