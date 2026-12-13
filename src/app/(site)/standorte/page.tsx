@@ -13,6 +13,7 @@ import { Alert } from '@/components/ui/alert';
 import { GlyphOrt } from '@/components/visual/glyphen/ort';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 import { SeitenDaten } from '@/components/seo/seiten-daten';
+import type { CityPage } from '@/lib/types';
 
 import { Quellenvermerk } from './quellenvermerk';
 
@@ -22,6 +23,58 @@ import { Quellenvermerk } from './quellenvermerk';
  */
 async function sichtbareGebiete() {
   return (await getCities()).filter(stadtIndexierbar);
+}
+
+/**
+ * Großstadt-Hubs ohne Freigabe für Suchmaschinen (ML-010): eigene Liste, damit die Seiten über die Navigation
+ * erreichbar sind. Sie sagen ausdrücklich, dass es dort keine Einsätze vor Ort gibt (R9). Mit der Freigabe
+ * wandert ein Hub in die Liste der Einsatzgebiete.
+ */
+async function grossstadtHubs() {
+  return (await getCities())
+    .filter((city) => stadtHub(city.slug) !== null && !stadtIndexierbar(city))
+    .sort((a, b) => a.city.localeCompare(b.city, 'de'));
+}
+
+/**
+ * Stückliste mit Haarlinien: die ganze Zeile ist der Link. `nurLand` für die Großstädte, deren Abschnitt das
+ * Angebot einmal für alle nennt; sonst stünde derselbe Zusatz 58-mal untereinander.
+ */
+function GebietZeile({ city, nurLand = false }: { city: CityPage; nurLand?: boolean }) {
+  const angebot =
+    city.onSiteRadiusKm > 0 ? (
+      <>
+        Einsatzradius etwa <span className="whitespace-nowrap tabular-nums text-foreground">{city.onSiteRadiusKm} km</span>
+      </>
+    ) : stadtHub(city.slug) ? (
+      // Großstadt-Hubs sagen ausdrücklich, dass es dort keine Einsätze vor Ort gibt (R9).
+      'Versand, keine Einsätze vor Ort'
+    ) : (
+      'Einsätze vor Ort nach Prüfung'
+    );
+  return (
+    <li className="border-b border-border">
+      <Link
+        href={`/standorte/${city.slug}`}
+        className="group flex min-h-touch-lg items-center gap-4 py-5 transition-colors duration-quick sm:gap-6 sm:py-6"
+      >
+        <GlyphOrt size={24} className="shrink-0 text-accent" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
+            {city.city}
+          </span>
+          <span className="mt-1 block text-small text-foreground-muted">
+            {city.state}
+            {!nurLand && <> · {angebot}</>}
+          </span>
+        </span>
+        <GlyphPfeilRechts
+          size={18}
+          className="shrink-0 text-foreground-muted transition-transform duration-quick group-hover:translate-x-1"
+        />
+      </Link>
+    </li>
+  );
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,7 +91,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StandortePage() {
-  const [cities, settings, fotos] = await Promise.all([sichtbareGebiete(), getSettings(), getBildstellen()]);
+  const [cities, hubs, settings, fotos] = await Promise.all([sichtbareGebiete(), grossstadtHubs(), getSettings(), getBildstellen()]);
   const werkstatt = standort(settings.company);
 
   // Sichtbare Brotkrumen, zugleich Grundlage der Strukturdaten (FA-SEO-01C).
@@ -85,37 +138,7 @@ export default async function StandortePage() {
             {/* Stückliste mit Haarlinien: die ganze Zeile ist der Link. Mobil eine Spalte, ab 768 px zwei. */}
             <ul className="mt-10 border-t border-border md:grid md:grid-cols-2 md:gap-x-gutter">
               {cities.map((city) => (
-                <li key={city.id} className="border-b border-border">
-                  <Link
-                    href={`/standorte/${city.slug}`}
-                    className="group flex min-h-touch-lg items-center gap-4 py-5 transition-colors duration-quick sm:gap-6 sm:py-6"
-                  >
-                    <GlyphOrt size={24} className="shrink-0 text-accent" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-title-sm font-semibold text-foreground transition-colors duration-quick group-hover:text-accent">
-                        {city.city}
-                      </span>
-                      <span className="mt-1 block text-small text-foreground-muted">
-                        {city.state} ·{' '}
-                        {city.onSiteRadiusKm > 0 ? (
-                          <>
-                            Einsatzradius etwa{' '}
-                            <span className="whitespace-nowrap tabular-nums text-foreground">{city.onSiteRadiusKm} km</span>
-                          </>
-                        ) : stadtHub(city.slug) ? (
-                          // Großstadt-Hubs sagen ausdrücklich, dass es dort keine Einsätze vor Ort gibt (R9).
-                          'Versand, keine Einsätze vor Ort'
-                        ) : (
-                          'Einsätze vor Ort nach Prüfung'
-                        )}
-                      </span>
-                    </span>
-                    <GlyphPfeilRechts
-                      size={18}
-                      className="shrink-0 text-foreground-muted transition-transform duration-quick group-hover:translate-x-1"
-                    />
-                  </Link>
-                </li>
+                <GebietZeile key={city.id} city={city} />
               ))}
             </ul>
           </>
@@ -134,10 +157,30 @@ export default async function StandortePage() {
           — wir sagen Ihnen, was möglich ist.
         </Alert>
 
-        <div className="mt-10">
-          <Quellenvermerk />
-        </div>
+        {hubs.length === 0 && (
+          <div className="mt-10">
+            <Quellenvermerk />
+          </div>
+        )}
       </Section>
+
+      {hubs.length > 0 && (
+        <Section labelledBy="grossstaedte-titel" tone="muted">
+          <SectionHeading
+            id="grossstaedte-titel"
+            title="Großstädte"
+            lead="Für jede dieser Städte erklärt eine eigene Seite mit Quellen, was dort für Schlüssel, Zylinder und Schließanlagen gilt. Einsätze vor Ort bieten wir dort nicht an. Schlüssel und Zylinder kommen per Paket aus unserer Werkstatt."
+          />
+          <ul className="mt-10 border-t border-border md:grid md:grid-cols-2 md:gap-x-gutter lg:grid-cols-3">
+            {hubs.map((city) => (
+              <GebietZeile key={city.id} city={city} nurLand />
+            ))}
+          </ul>
+          <div className="mt-10">
+            <Quellenvermerk />
+          </div>
+        </Section>
+      )}
 
       <AbschlussBand settings={settings} anfrage={{ href: '/service-und-termin/anfrage', label: 'Allgemeine Anfrage' }} />
     </>

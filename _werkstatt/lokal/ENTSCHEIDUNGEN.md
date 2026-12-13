@@ -497,3 +497,17 @@ Browserprüfung fand das, die Tests nicht. Der Satz nennt jetzt „Erschwerniszu
 lehnt `pruefung.ts` jeden Hubtext mit einem Wort ohne Trennstelle von mehr als 32 Zeichen ab
 (`WORT_HOECHSTLAENGE`). Leerzeichen, Schrägstrich und Bindestrich gelten als Trennstelle. Die Grenze lassen alle
 58 Hubs durch; das längste Wort hat heute 32 Zeichen. Die Prüfung wird damit nur strenger (G8).
+
+## L-062 · Großstädte in der Übersicht „Einsatzgebiete“, Indexierung unverändert
+
+Der Inhaber fand die Hubs nach dem Livegang über die Navigation nicht. Die Übersicht `/standorte` (im Fuß
+„Einsatzgebiete“) zeigte nur freigegebene Orte (`stadtIndexierbar`), und die Freigabe der Hubs (ML-010) fehlt noch.
+Die Übersicht hat jetzt einen zweiten Abschnitt „Großstädte“ mit allen Hubs ohne Freigabe, alphabetisch, je mit
+Bundesland. Der Abschnitt sagt einmal für alle, dass es dort keine Einsätze vor Ort gibt und alles per Paket kommt
+(R9); 58-mal derselbe Zusatz machte die Liste am Telefon doppelt so lang. Mit der Freigabe wandert ein Hub von selbst in die Liste der
+Einsatzgebiete.
+
+Bewusst nicht geändert: `stadtIndexierbar`, Sitemap und Verweislisten. Eine Freigabe über `indexierung.ts` würde
+auch die Verweise „Schlüssel- und Schließtechnik in {Ort}“ auf allen Leistungsseiten erzeugen (ML-008) und damit
+Arbeiten vor Ort in Städten versprechen, in denen es keine gibt. Die Hubs bleiben deshalb `noindex`, bis ML-010 und
+ML-008 umgesetzt sind; die ganze Produktion steht ohnehin im Schaufenster auf `noindex` (MA-23).
