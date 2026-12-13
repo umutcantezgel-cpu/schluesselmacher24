@@ -1,6 +1,6 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 41 ist live (Herstellerangaben A-149, Faktenprüfung A-150); M2 wartet auf MA-89/MA-90, M3
-(Schlüssel nach Code) läuft. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 42 ist live (M3 Schlüssel nach Code, A-152); M2 wartet auf MA-89/MA-90, M4 (Branchen)
+läuft. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,8 +14,8 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. M3 (Schlüssel nach Code): T01 Herstellerkacheln, T02 Galerie neben der Liste, T03 Sortieren, T04 Herstellerseite,
-   T05 Prüfkette und Livegang. Sichtbar wird M3 erst mit echten Linien (A-046, MA-34).
+1. M4 (Branchen): T01 Recherche gereiht und geprüft, T02 Daten mit Schema, T03 Hub /branchen und Branchenseiten,
+   T04 Prüfliste als PDF und Projektanfrage, T05 Faktenprüfung und Livegang.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
@@ -43,6 +43,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Fakten, die nicht am Rohtext prüfbar waren, gelten nur bei zwei gleichen, unabhängigen Auslesen (Workflow, Haiku).
 - 2026-12-13 · Livegang 40 (0d6be9c9: A-146 bis A-148) live und geprüft.
 - 2026-12-13 · Livegang 41 (594adf82: A-149, A-150) live und geprüft; lauf.sh 0, Stichprobe 5 von 5.
+- 2026-12-13 · Livegang 42 (1804384f: A-152 M3) live und geprüft; lauf.sh 0, Stichprobe wie erwartet (ohne Linien
+  Leerzustand „Code anfragen“, keine Herstellerseiten).
 - 2026-12-13 · A-152 M3: Herstellerkacheln, Galerie neben der Liste, Sortieren, Herstellerseite mit Fundstelle, Nachweis und Bestellweg. Entscheidung: sichtbar erst mit echten Linien (A-046, MA-34); „Neueste zuerst“ nur mit Anlagedatum aus dem Backend.
 - 2026-12-13 · A-148 (M2-T02, Teil 1): Festartikel zeigen die Fachbegriffe, die ihr Text selbst nennt. Normen
   bewusst nicht (R4). Herstellerangaben folgen.

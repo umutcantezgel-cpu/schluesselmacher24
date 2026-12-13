@@ -39,8 +39,9 @@
         "Z-05",
         "Z-09"
       ],
-      "status": "open",
-      "gate": ""
+      "status": "done",
+      "gate": "2026-12-13 01:01 UTC · A-152 und Livegang 42: Kacheln, Galerie, Sortieren, Herstellerseite; sichtbar mit echten Linien (MA-34)",
+      "gate_ts": 1797123712.6330118
     },
     {
       "id": "M4",
@@ -460,9 +461,114 @@
       ],
       "parallel": false,
       "size": "S",
+      "status": "done",
+      "evidence": "Livegang 42 (1804384f), lauf.sh 0, Stichprobe Produktion wie erwartet",
+      "notes": "",
+      "done_at": "2026-12-13 01:01 UTC",
+      "done_ts": 1797123712.5820713
+    },
+    {
+      "id": "M4-T01",
+      "milestone": "M4",
+      "title": "Zielgruppen gereiht und Pflichten je Branche recherchiert",
+      "dod": "RECHERCHE.md: Reihung mit Kennzahl, Quelle und Datum; je Branche 4 bis 8 Pflichten mit Fundstelle, URL und Zitat, gegengeprüft",
+      "verify": "Workflow Recherche und Gegenprüfung",
+      "model": "opus",
+      "serves": [
+        "Z-06"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "size": "M",
+      "status": "in_progress",
+      "evidence": "",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.9592896
+    },
+    {
+      "id": "M4-T02",
+      "milestone": "M4",
+      "title": "Branchendaten mit JSON-Rückfall und Schema",
+      "dod": "content/branchen.json mit zod-Schema; jede Pflicht trägt Quelle; Test: keine Preise, keine Kunden, nur haltbare Aussagen",
+      "verify": "vitest",
+      "model": "opus",
+      "serves": [
+        "Z-06"
+      ],
+      "depends_on": [
+        "M4-T01"
+      ],
+      "parallel": false,
+      "size": "M",
       "status": "todo",
       "evidence": "",
-      "notes": ""
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.9592896
+    },
+    {
+      "id": "M4-T03",
+      "milestone": "M4",
+      "title": "Hub /branchen und Branchenseiten",
+      "dod": "Hub mit Reihung und 8 Seiten unter /branchen/[slug]: Pflichten mit Fundstelle, typische Türen, Lösungen aus dem Sortiment, Projektablauf, Unterlagen; Navigation und Sitemap",
+      "verify": "vitest; Browser 390/1440",
+      "model": "opus",
+      "serves": [
+        "Z-06"
+      ],
+      "depends_on": [
+        "M4-T02"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "todo",
+      "evidence": "",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.9592896
+    },
+    {
+      "id": "M4-T04",
+      "milestone": "M4",
+      "title": "Prüfliste als PDF und Projektanfrage",
+      "dod": "Je Branche eine Prüfliste als PDF (Titel, Sprache, Text) und der vorhandene Anfrageweg mit Branche vorbelegt",
+      "verify": "vitest; Browser",
+      "model": "opus",
+      "serves": [
+        "Z-06"
+      ],
+      "depends_on": [
+        "M4-T03"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.9592896
+    },
+    {
+      "id": "M4-T05",
+      "milestone": "M4",
+      "title": "Faktenprüfung, Informationsgewinn-Probe und Livegang",
+      "dod": "Gegenprüfung aller Seiten gegen R4 und R12, Wörterzahl, Livegang mit Produktionsprüfung",
+      "verify": "Workflow; lauf.sh",
+      "model": "opus",
+      "serves": [
+        "Z-06"
+      ],
+      "depends_on": [
+        "M4-T04"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.9592896
     }
   ]
 }

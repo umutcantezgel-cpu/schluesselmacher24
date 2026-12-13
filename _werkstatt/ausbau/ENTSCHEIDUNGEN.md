@@ -1833,3 +1833,9 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - T03: Sortieren nach Empfohlen (Gruppierung FA-11-04), Name A–Z (Zahlen als Zahlen), Hersteller A–Z und Neueste zuerst. „Neueste zuerst“ erscheint nur, wenn mindestens zwei Linien ein Anlagedatum tragen; dafür liest die Datenschicht `createdAt` aus dem Backend (additiv, keine Migration). Code-Treffer stehen in jeder Sortierung oben (A-110).
   - T04: Die Herstellerseite nennt vor der Bestellung, wo der Code steht (Ratgebersatz und gepflegte Hinweise der Linien, sonst der Satz der Rubrikdaten), den Berechtigungsnachweis im Wortlaut der Bestell- und Anfragewege (R13) und den Bestellweg wie die Übersicht: Kaufschritte nur mit lieferbarem Produkt, sonst die Schritte der Anfrage.
 - Prüfung: Browserblick auf einer lokalen Vorschau mit erfundenen Linien (nicht committet), dazu der heutige Stand ohne Linien.
+
+### Livegang 42 (2026-12-13 02:02)
+
+- main per Fast-Forward von 594adf82 auf 1804384f (A-152, M3). Vorher volle Prüfung: ESLint 0, Unit 461 Dateien mit 7605 Tests grün (2 übersprungen).
+- Deployment ausgeliefert ab 01:55:29. `livegang/lauf.sh` gegen die Grundlinie von Livegang 41: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www.
+- Stichprobe in Produktion: /schluessel-nach-code „Vom Code zur Anfrage“ 2, „Code anfragen“ 19, „Passende Bereiche“ 2, „Schlüssel nach Hersteller“ 0 (ohne Linien keine Kacheln, wie vorgesehen); /schluessel-nach-code/hersteller/bks 404 (ohne Linien keine Herstellerseite, FA-11-05).
