@@ -370,3 +370,90 @@ L-035), `_werkstatt/lokal/**`. Das Prüfskript im Notizordner wartet jetzt das s
 
 ML-015 ergänzt: Der Befund an der Kopfsuche hängt von der Scrolllage ab. Bei fester Kopfzeile verdeckt sie je nach Lage
 auch Links im Fuß; die Hub-Inhalte sind nicht beteiligt.
+
+
+## Welle 4 · Hannover, Duisburg, Bochum, Wuppertal, Bielefeld (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Fünf Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und eigenem
+Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Duisburg und Wuppertal haben keinen Zahlenabschnitt, weil die
+Quellen keinen Bestand mit Stichtag hergaben.
+
+| Stadt | Abschnitte | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|---|
+| Hannover | 7 | TAB 2026 mit Anlagen 1 und 2, Denkmalseiten, Erhaltungssatzung, Beteiligungsbericht, Studentenwerk | drei Feuerwehrschließungen, ein Zylinder mit höchstens drei Schlüsseln, Schlüsselschrank, Denkmalgenehmigung | keine |
+| Duisburg | 6 | Bedingungen BMA mit FSD 3 (2019), Antrag Profilhalbzylinder, Checkliste, Denkmalseiten, Gestaltungsfibel Bissingheim | Generalschlüssel für Bedienfeld und Anzeigetableau, elektronischer Generalschlüssel, Aufzug, Schrank, Tiefgarage, Bissingheim | keine |
+| Bochum | 7 | Anschlussbedingungen 03.2014 und Fassung ab 01.01.2027, Leitfaden Feuerwehrpläne, Denkmalseiten, Satzung Langendreer, VBW, Ruhr-Universität | zwei Fassungen nebeneinander, Schlüsselverwaltung, Absperrungen im Feuerwehrplan, Langendreer | keine |
+| Wuppertal | 6 | TAB Rev. 01-2023 mit Anlage 7, Denkmalbereichssatzung Zoo-Viertel, Gestaltungssatzung Cronenberg | elektronische passive Schließsysteme, Schlüsselbunde, Notschlüsselrohr, Zoo-Viertel und Cronenberg | keine |
+| Bielefeld | 6 | Anschlussbedingungen BMA 03/2025, Denkmalseite, Antragsformular, Merkblatt Fenster und Türen, Satzungen, BGW, Studierendenwerk | zwei Schlüsselsätze, kein Rohrdepot an der Zufahrt, Feuerwehrschließung, Denkmalantrag mit Beschlägen | keine |
+
+### Indexierbar
+
+Keiner, wie in den Wellen 1 bis 3 (ML-001, ML-010).
+
+### Gegenprüfung (unabhängig, Unteragent mit Modell opus)
+
+Geprüft gegen R2, R3, R4, R8, R9, R11, R12, R13 und UWG an den lokalen Quelltexten.
+
+| Stufe | Befunde | Erledigt |
+|---|---|---|
+| MUSS | Hannover H1: Zwei-Jahres-Folge im Denkmalabschnitt falsch abgeleitet; Duisburg D1: Kurzantwort nannte nur die Vorrangfahrt und widersprach der eigenen Seite | beide eingearbeitet; H1 ohne Fristsatz, D1 nennt jetzt, was der Generalschlüssel öffnet und was nicht |
+| SOLL | Hannover H3 bis H6 (Depot-Halbzylinder beim Anlagentausch, Kurzantwort, „haftet“, Schlüsselschrank-Folge); Duisburg D2 bis D5 (Widersprüche 4.3 gegen A 2.5, A 4.1 gegen Checkliste, A 2.4 gegen Checkliste Nr. 5, Floskel im Lead); Bochum B1, B2 (Beschreibung mit Stand 01.01.2027, Fundstelle § 4 Abs. 2); Wuppertal W1 (Lieferung nur an die Feuerwehr auf Depot, Freischaltelement und Notschlüsselrohr eingegrenzt); Bielefeld BI1, BI2 (Bestellung der Feuerwehrschließung, Auftragslead); Q1 Fachbegriffe | alle eingearbeitet; die Widersprüche der Duisburger Quelle stehen offen auf der Seite |
+| KANN | Hannover H2, H8; Duisburg D6, D7; Bochum B3 bis B5; Wuppertal W2; Bielefeld BI3 bis BI8; Q2 Sätze über 28 Wörter | eingearbeitet; Q2 in Welle 4 und Münster vollständig, ältere Hubs mit langen Sätzen bleiben wie in Welle 1 bis 3 angenommen |
+| offen | BI9: Unterschied Rohrdepot und Depot an der Zufahrt nur knapp erklärt, Herkunft der Halbzylinder nicht aufgenommen | bewusst knapp gelassen, die Quelle nennt keinen Bezugsweg |
+| Hinweis | H7: Entwurf zur Änderung des NDSchG (Landtag Drs. 19/11397, 19/11398), kein Inkrafttreten gefunden | kein Hub-Satz betroffen; vor einer Freigabe Hannovers erneut prüfen |
+| Hinweis | BI10: robots.txt des Studierendenwerks Bielefeld antwortet mit 404 | nach L-033 keine Regel, Beleg bleibt |
+| Hinweis | Q4: DSchG NRW ab 01.09.2026 | vom Prüfer an recht.nrw.de nachgelesen; § 9 Abs. 1 bis 3 und § 27 Abs. 3 unverändert, kein Hub-Satz betroffen |
+
+Codeänderung `einsetzen()` in `src/lib/lokal/staedte/index.ts` (Rückfall ohne Werkstattort): vom Prüfer als korrekt
+und minimal bestätigt. Alle Stellen mit `{werkstatt}` stehen nach „aus“, „von“ oder „in“.
+
+Der Prüfer hat drei Abrufe gemacht (recht.nrw.de robots.txt, DSchG NRW ab 01.09.2026 mit Weiterleitung) und eine
+Websuche zum NDSchG ohne Abruf.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Hannover: DSW-Statistik trotz robots-404 abgerufen (heute nach L-033 zulässig); mw.niedersachsen.de wegen 502 nicht
+  abgerufen; eine PDF-Adresse von ihk.de lieferte HTML und wurde gelöscht.
+- Duisburg: In Runde 1 war die robots.txt von duisburg.de nicht lesbar, deshalb fehlten die Feuerwehrdokumente; in
+  Runde 2 nach L-033 abgerufen. www2.duisburg.de (502) blieb gesperrt. Eine Seite der Universität nach gezielter Anfrage
+  abgerufen, die zugleich Suchtreffer zu Frage 6 war. Die Stadt nennt für die Denkmalbehörde drei Adressvarianten; auf
+  der Seite steht keine davon.
+- Bochum: zwei Fehlaufrufe eines Repository-Werkzeugs ohne Datennutzung; geoinfo.bochum.de nicht abgerufen; robots.txt
+  von www.bochum.de zweimal gelesen.
+- Wuppertal: Suchkontingent voll genutzt (16); zwei Stadtdokumente aus Suchtreffern zu Fragen 3 und 4 abgerufen.
+- Bielefeld: Datensatzseite von open-data.bielefeld.de angefragt, obwohl robots.txt nicht erreichbar war (Anfrage
+  scheiterte); Geschäftsbericht des Studierendenwerks bei robots-404 abgerufen (heute L-033); eine selbst gebildete
+  Adresse auf recht.nrw.de mit 404.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `hannover`, `duisburg`, `bochum`, `wuppertal`, `bielefeld` | Ortsseiten zu den Hubs (L-001) |
+
+Sonst nichts außerhalb des eigenen Bereichs. `_werkstatt/ausbau/**` nach onpage mit `git checkout` zurückgesetzt.
+
+### Eigener Bereich
+
+`src/lib/lokal/staedte/` (fünf neue Module, Verzeichnis, `einsetzen()`), `src/lib/lokal/pruefung.test.ts` (Test für den
+Rückfall), `_werkstatt/lokal/**`.
+
+### Prüfungen (Endstand Welle 4, gemeinsam mit Welle 5 nach Merge mit main, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 463 Dateien, 7822 Tests bestanden, 2 übersprungen |
+| Hub-Tests | 15 Dateien, 865 Tests bestanden |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
+| Ausgeliefert | je `noindex, follow`; Titel 31 bis 34 Zeichen plus Marke, alle unter 580 px; Beschreibungen 154 bis 158 Zeichen; Strukturdaten WebPage, City, CreativeWork, BreadcrumbList, dazu Legislation in Hannover, Bochum und Wuppertal; kein FAQPage; LocalBusiness nur der globale Eintrag Wetzlar; kein Link auf einen anderen Hub |
+| Browser 320, 390, 1440 px | je Hub Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus; axe 0 Verstöße außer einmal Duisburg bei 320 px: `target-size` an der Kopfsuche (ML-015), zwei Wiederholungen ohne Befund |
+| Forced Colors | je Hub Konsole 0 |
+| onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter Hannover 2041, Duisburg 1986, Bochum 1835, Wuppertal 1951, Bielefeld 1840 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
+| Gleiche Sätze (Verhältnis ab 0,75, Ortsnamen maskiert) | ohne Befund außer Linktexten wie „Elektronische Zutrittslösungen“ |

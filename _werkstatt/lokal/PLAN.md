@@ -33,7 +33,9 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 1 (Düsseldorf, Bonn, Frankfurt am Main, Mainz, Wiesbaden): fertig, zwei Gegenprüfungen, siehe `BERICHT.md`.
 - Welle 2 (Berlin, Hamburg, München, Stuttgart, Dortmund): fertig, Gegenprüfung umgesetzt (L-005).
 - Welle 3 (Dresden, Nürnberg, Leipzig, Essen): fertig, Gegenprüfung umgesetzt (L-006). Bremen zurückgestellt (L-032).
-- Welle 4 (Hannover, Duisburg, Bochum, Wuppertal, Bielefeld): Recherche fertig, Hubs geschrieben, Prüfung folgt.
+- Welle 4 (Hannover, Duisburg, Bochum, Wuppertal, Bielefeld): fertig, Gegenprüfung umgesetzt (L-007).
+- Welle 5 (Mannheim, Münster, Karlsruhe, Augsburg): Hubs geschrieben, Prüfungen grün, Gegenprüfung läuft.
+- Welle 6 (Braunschweig, Kiel): Braunschweig geschrieben und geprüft, Kiel folgt.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
