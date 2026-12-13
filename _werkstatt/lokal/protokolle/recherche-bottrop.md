@@ -92,7 +92,7 @@ Die Quelltexte liegen im Quellordner: PDF und daraus mit `pdftotext -layout` erz
 ## 6. Informationsgewinn (Suchtreffer, nicht abgerufen)
 
 **Suche 1: „Schließanlage Bottrop“.** Erste Treffer:
-1. Verzeichniseintrag Schlüssel- und Schließtechnik-Fachbetrieb in Bottrop. Art: Verzeichnis, Wettbewerber. Ausschnitt: Schließanlagen mit Schließplan, Konfigurator, Marken ABUS, BKS, Burg-Wächter, Gera, ISEO. Nur Suchtreffer.
+1. Verzeichniseintrag Schlüssel- und Schließtechnik-Fachbetrieb in Bottrop. Art: Verzeichnis, Wettbewerber. Ausschnitt: Schließanlagen mit Schließplan, Konfigurator und Herstellermarken (Namen nicht übernommen, R12). Nur Suchtreffer.
 2. Gelbe-Seiten-Eintrag eines Betriebes für Schließ- und Sicherheitsanlagen. Art: Verzeichnis, Wettbewerber. Ausschnitt: mechanische und elektronische Anlagen. Nur Suchtreffer.
 3. ADAC-Schlüsselnotdienst Bottrop. Art: Verbandsangebot. Ausschnitt: Notöffnung auch an Wochenenden. Nur Suchtreffer.
 4. Wikipedia-Artikel Bottrop. Art: Enzyklopädie. Nicht einschlägig.
@@ -136,3 +136,41 @@ Websuchen: 12 von 12. (1) Feuerwehr Bottrop, Brandmeldeanlage, Anschlussbedingun
 - Sonderbauverordnung NRW im Volltext und Technische Baubestimmungen für diese Recherche.
 - Gültigkeit von § 172 BauGB in der Fassung nach 2017 (die Satzung zitiert die Fassung von 2017).
 - Bottroper Schlüsseldienstpreise und Preise für Schließanlagen in Bottrop.
+
+## Nachtrag des Orchestrators der Sitzung „Lokal“ (13.12.2026)
+
+Eigene Abrufe auf www.bottrop.de nach erneuter Prüfung der robots.txt (Datei `robots-www-bottrop-de-recheck.txt`,
+keine Sperre für die geprüften Gruppen), Pause mindestens 1 Sekunde: Sitemap, Ortsrecht Bauwesen und Ordnung, Seite
+der Kosten- und Entgeltsatzung der Feuerwehr, Seite der Brandverhütungsschau-Satzung, Seite der Beteiligungsberichte
+und der Beteiligungsbericht 2025 als Datei. Quelltexte im Unterordner `nachtrag`.
+
+**Kosten- und Entgeltsatzung der Feuerwehr vom 16.12.2016, in Kraft seit 01.01.2017 (Rat 29.11.2016).**
+https://www.bottrop.de/rathaus/ortsrecht/ordnung/Kostensatzung_Feuerwehr.php
+- § 1 Buchstabe g: Kostenersatz bei nicht bestimmungsgemäßer oder missbräuchlicher Auslösung einer
+  Brandmeldeanlage, „ausgenommen die ersten drei Auslösungen bei neu eingerichteten Anlagen, sofern die Auslösung
+  nicht vorsätzlich war“. Belegt.
+- Kostenersatztarif 3.1: grundlose Alarmierung, Fehlauslösung einer Brandmeldeanlage und ungeprüfte Weiterleitung
+  durch einen Sicherheitsdienst pauschal 1.013 Euro. Belegt.
+- Entgelttarif 1.1 bis 1.3: Personal 64, 78 und 97 Euro je Stunde nach Laufbahn; 2.10: 0,50 Euro je Kilometer.
+  § 5 Abs. 3: Mindesttarif je angefangene halbe Stunde. Belegt.
+- Entgelttarif 7.1 und 7.2: Beratung bei Planung, Errichtung und Betrieb von Feuerwehrschlüsseldepots, Erstanschluss
+  und Abnahmen; 7.3 und 7.4 dasselbe für Brandmeldeanlagen; 7.5 Überprüfung von Feuerwehrzufahrten; 7.8
+  Feuerwehrpläne. Berechnung nach Dauer, Kräften und Fahrzeugen. Belegt.
+- Türöffnungspauschalen (Kostenersatztarif 3.2: 300 Euro, Entgelttarif 8.4: 356 Euro, jeweils einschließlich
+  Schließzylinder) stehen in zwei verschiedenen Tarifen. Auf der Seite nicht verwendet, weil die Sperrwortprüfung
+  Türöffnungen ausschließt und der Hub keine Türöffnung anbietet.
+
+**Beteiligungsbericht 2025, Abschnitt GBB (S. 269 bis 274, Stichtag 31.12.2024).**
+https://www.bottrop.de/downloads/downloads/beteiligungsberichte/_Beteiligungsbericht-2025.pdf
+- 1.904 Wohnungen, davon 807 öffentlich gefördert, 36 gewerbliche Einheiten, 713 Garagen oder Stellplätze (S. 272).
+- 150 eigene Wohnungen in fremdverwalteten Eigentümergemeinschaften; Betreuung solcher Gemeinschaften seit
+  31.12.2021 eingestellt (S. 272).
+- 115 aufgelöste Mietverhältnisse (Vorjahr 133), Fluktuationsquote 6,04 Prozent (Vorjahr 7,20 Prozent); 44 leere
+  Wohnungen (S. 273).
+- Neubau mit sechs Wohnungen nahe der Innenstadt, bezugsfertig April 2024, im Hof je eine Garage, bei einer Wohnung
+  ein Carport (S. 274).
+- Beteiligung: Stadt 80 Prozent, Sparkasse Bottrop 20 Prozent (Beteiligungsübersicht). Personennamen aus dem Bericht
+  sind nicht übernommen.
+
+Damit ersetzt der Bericht 2025 die Zahlen des Berichts für 2021 aus Kernbefund 8 und 9. Kernbefund 11 (Entgelte nicht
+belegt) ist durch die Kostensatzung überholt; Anschlussbedingungen der Feuerwehr bleiben nicht belegt.

@@ -46,8 +46,8 @@ Anschlussbedingungen von Juli 2026, die Depot-Vereinbarung oder die Satzungen de
 Göttingen und Wolfsburg behandeln Feuerwehrzylinder nach Freigabe und die Zahl der Schlüssel im Depot; Recklinghausen
 verlangt als einzige der bisherigen Städte zwei identische plombierte Sätze und überträgt die Feuerwehrschlösser in
 das Eigentum der Feuerwehr. Remscheid ordnet die Teile Lieferanten zu, Recklinghausen beschreibt den Ablauf von der
-Stückzahl bis zum Abnahmetag. Bottrop, Oberhausen und Gelsenkirchen liegen ebenfalls im Ruhrgebiet; Bottrop behandelt
-eine Bergarbeitersiedlung mit eigener Satzung, Recklinghausen vergleicht vier Siedlungssatzungen. Die Folgen stehen
+Stückzahl bis zum Abnahmetag. Bottrop und Oberhausen liegen ebenfalls im Ruhrgebiet; Bottrop behandelt eine
+Bergarbeitersiedlung mit eigener Satzung, Recklinghausen vergleicht vier Siedlungssatzungen. Die Folgen stehen
 auf Recklinghauser Eigenheiten: zweiter Schlüsselsatz bei der Bestellung, keine eigenen Schlüssel für Einrichtungen
 mit Feuerwehrschließung, Zylindertausch mit der Feuerwehr abstimmen, Garagentor in der Dreiecksiedlung.
 Kein Bestandsabschnitt, weil für die städtische Wohnungsgesellschaft keine Zahlen mit Stichtag vorliegen.

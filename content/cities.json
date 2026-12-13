@@ -1696,5 +1696,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "bottrop",
+    "slug": "bottrop",
+    "city": "Bottrop",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05512000",
+    "localIntro": "Zylinder für die neue Holztür, Nachschlüssel und ganze Schließanlagen für Bottrop fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die Satzung der Siedlung Kleiststraße, die Entgelte der Feuerwehr rund ums Schlüsseldepot und den Bestand der GBB. In Bottrop arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Bottrop: Kleiststraße und Depot",
+      "description": "Welche Haustür die Satzung der Siedlung Kleiststraße erlaubt, wie die Feuerwehr Bottrop Depot und Türöffnung berechnet und was die GBB für 2024 meldet.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

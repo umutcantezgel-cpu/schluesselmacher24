@@ -49,6 +49,7 @@ import { GOETTINGEN } from './goettingen';
 import { WOLFSBURG } from './wolfsburg';
 import { REMSCHEID } from './remscheid';
 import { RECKLINGHAUSEN } from './recklinghausen';
+import { BOTTROP } from './bottrop';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -102,6 +103,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   WOLFSBURG,
   REMSCHEID,
   RECKLINGHAUSEN,
+  BOTTROP,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
