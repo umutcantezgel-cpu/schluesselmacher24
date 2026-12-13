@@ -3,7 +3,7 @@
   "zylinder-richtig-ausmessen": [
     {
       "heading": "Welche Bauform eingebaut ist",
-      "text": "Sehen Sie vor dem Messen nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Das ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Ein Knaufzylinder hat innen einen Drehknauf, dort ist Maß B die Knaufseite. Ein Halbzylinder hat nur einen Schlüsselkanal und sitzt etwa an Garagentoren oder Technikschränken. Bei ihm messen Sie nur die Schlüsselseite, ein Maß B gibt es nicht.",
+      "text": "Sehen Sie vor dem Messen nach, welche Bauform in Ihrer Tür sitzt. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Das ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Ein Knaufzylinder hat auf einer Seite einen Drehknauf, meist innen. Maß B ist dann die Knaufseite. Ein Halbzylinder hat nur einen Schlüsselkanal und sitzt etwa an Garagentoren oder Technikschränken. Bei ihm messen Sie nur die Schlüsselseite, ein Maß B gibt es nicht.",
       "quelle": [
         "content/lexikon.json#doppelzylinder",
         "content/lexikon.json#knaufzylinder",
@@ -90,10 +90,10 @@
     },
     {
       "heading": "So läuft die Bestellung bei uns",
-      "text": "Im Konfigurator legen Sie die Zylinder je Tür und die Schlüssel je Person an. Danach sehen Sie im Schließplan, welcher Schlüssel welche Tür öffnet. Sie bestellen mit Preis oder fragen ein Angebot an. Die Werkstatt prüft den Plan und fertigt die Anlage. Weitere Zylinder mit derselben Schließung gibt es später, wenn die Schließung hinterlegt ist.",
+      "text": "Im Konfigurator legen Sie die Zylinder je Tür und die Schlüssel je Person an. Danach sehen Sie im Schließplan, welcher Schlüssel welche Tür öffnet. Sie bestellen mit Preis oder fragen ein Angebot an. Die Werkstatt prüft den Plan und fertigt die Anlage. Zur Anlage gehört eine Sicherungskarte. Mit ihr bestellen Sie später Nachschlüssel und weitere Zylinder.",
       "quelle": [
         "content/rubriken.json#schliessanlage",
-        "content/lexikon.json#gleichschliessend"
+        "content/lexikon.json#schliessanlage"
       ]
     }
   ],
@@ -131,7 +131,7 @@
     },
     {
       "heading": "Unterlagen sicher aufbewahren",
-      "text": "Sicherungskarte, Codekarte und Schließplan gehören nicht an den Schlüsselbund. Bewahren Sie sie getrennt von den Schlüsseln auf. Dann gehen sie bei einem Verlust nicht mit verloren, und niemand kann mit dem Fund zugleich Nachschlüssel bestellen. Ohne Sicherungskarte ist eine Nachbestellung in der Regel nicht möglich.",
+      "text": "Sicherungskarte, Codekarte und Schließplan gehören nicht an den Schlüsselbund. Bewahren Sie sie getrennt von den Schlüsseln auf. Dann gehen sie bei einem Verlust nicht mit verloren. Die Sicherungskarte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Sicherungskarte ist eine Nachbestellung in der Regel nicht möglich.",
       "quelle": [
         "content/lexikon.json#sicherungskarte",
         "content/lexikon.json#codekarte",
@@ -252,10 +252,11 @@
     },
     {
       "heading": "Gleich mit Not- und Gefahrenfunktion",
-      "text": "Bei der üblichen Ausführung lässt sich ein Doppelzylinder von außen nicht aufschließen, solange innen ein Schlüssel steckt. Mit Not- und Gefahrenfunktion geht das. Sinnvoll ist sie an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Tauschen Sie ohnehin den Zylinder, können Sie die Funktion gleich mitbestellen.",
+      "text": "Bei der üblichen Ausführung lässt sich ein Doppelzylinder von außen nicht aufschließen, solange innen ein Schlüssel steckt. Mit Not- und Gefahrenfunktion geht das. Sinnvoll ist sie an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Nicht jede Funktion gibt es für jede Bauform. Bei einigen Zylindern im Shop wählen Sie sie als Ausführung, etwa beim BKS PZ 88.",
       "quelle": [
         "content/lexikon.json#not-und-gefahrenfunktion",
-        "content/lexikon.json#doppelzylinder"
+        "content/lexikon.json#doppelzylinder",
+        "content/bks-pz88.json"
       ]
     },
     {
@@ -314,7 +315,7 @@
   "unterschied-kopie-und-programmierung": [
     {
       "heading": "Der passende Rohling",
-      "text": "Jede Kopie beginnt mit einem Rohling, also einem noch ungefrästen Schlüssel mit Kopf und Profil. Welcher Rohling passt, ergibt sich aus dem Profil im Querschnitt, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Erst danach wird die Schließung eingefräst. Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder.",
+      "text": "Ein Rohling ist ein noch ungefräster Schlüssel mit Kopf und Profil. Welcher Rohling passt, ergibt sich aus dem Profil im Querschnitt, aus der Form des Schlüssels und aus der Beschriftung auf Kopf oder Bart. Erst danach wird die Schließung eingefräst. Bei Autoschlüsseln muss der Rohling zusätzlich die nötige Elektronik aufnehmen können, etwa den Transponder.",
       "quelle": [
         "content/lexikon.json#schluesselrohling"
       ]
@@ -344,7 +345,7 @@
     },
     {
       "heading": "Wenn nur das Gehäuse kaputt ist",
-      "text": "Nicht jeder Schaden braucht einen neuen Schlüssel. Ist bei einem Klappschlüssel nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst. Für die Anfertigung eines Klappschlüssels braucht es ein Foto des ausgeklappten Bartes, denn nur dann sind Form und Einschnitte zu erkennen.",
+      "text": "Ist bei einem Klappschlüssel nur das Gehäuse beschädigt, kann die Elektronik in ein neues Gehäuse wechseln, wenn sie hineinpasst. Für die Anfertigung eines Klappschlüssels braucht es ein Foto des ausgeklappten Bartes, denn nur dann sind Form und Einschnitte zu erkennen.",
       "quelle": [
         "content/lexikon.json#klappschluessel"
       ]

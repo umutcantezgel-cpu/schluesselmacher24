@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 
 import { EIGENE_ARTIKELSEITEN } from '@/lib/artikel-seiten';
 import { artikelWissen } from '@/lib/shop/artikel-wissen';
+import { HERSTELLERANGABEN_STAND, herstellerangaben } from '@/lib/shop/herstellerangaben';
 import { LeistungsWissen } from '@/components/leistung/leistungs-wissen';
 
 import {
@@ -141,11 +142,13 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
   const mitVarianten = hatVarianten(article);
   const start = mitVarianten ? startVariante(article.varianten) : undefined;
 
-  // Nur gepflegte Angaben — fehlende Werte werden nicht ergänzt.
+  // Nur gepflegte Angaben — fehlende Werte werden nicht ergänzt. Technische Angaben des Herstellers (A-149) mit Quelle.
+  const technik = herstellerangaben(article.slug);
   const eigenschaften = [
     ...teilAngaben,
     ...(hersteller ? [{ name: 'Hersteller', value: hersteller }] : []),
     ...article.properties.filter((p) => p.name.trim() && p.value.trim()),
+    ...(technik?.angaben ?? []),
     // Lieferzeit nur, solange der Artikel bestellbar ist.
     ...(bestellbar && article.deliveryTime.trim() ? [{ name: 'Lieferzeit', value: article.deliveryTime }] : []),
   ];
@@ -366,6 +369,11 @@ export default async function ArtikelSeite(props: ArtikelSeiteProps) {
                   titelVerborgen
                   zeilen={eigenschaften.map((eintrag) => ({ name: eintrag.name, wert: eintrag.value }))}
                 />
+                {technik && (
+                  <p className="mt-3 text-sm text-foreground-muted">
+                    Technische Angaben nach der Produktseite von {technik.hersteller}, Stand {HERSTELLERANGABEN_STAND}.
+                  </p>
+                )}
               </section>
             )}
 

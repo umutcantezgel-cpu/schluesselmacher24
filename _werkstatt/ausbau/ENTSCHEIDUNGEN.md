@@ -1781,3 +1781,39 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
   - Die Wortzahl ist danach noch unter 300 (150 bis 275). Die Herstellerangaben je Artikel folgen als eigener Schritt mit Quelle. M2-T02 bleibt offen.
 - Tests: `artikel-wissen.test.ts` prüft vorhandene Artikel und Begriffe, leere Normlisten und je ein Beispiel mit und ohne Begriffe.
 - Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 11 Dateien mit 86 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf drei Artikelseiten (6 Ansichten) ohne Mangel. Ausschnitte BKS PZ66 (390) und ABUS HomeTec Pro (1440) angesehen.
+
+### Livegang 40 (2026-12-13 01:12)
+
+- main per Fast-Forward von b446afa8 auf 0d6be9c9 (A-146 Anleitungen, A-147 Ratgeber, A-148 Festartikel). Vorher volle Prüfung: ESLint 0, Unit 456 Dateien mit 7584 Tests grün (2 übersprungen).
+- Deployment READY, ausgeliefert ab 01:06:46. `livegang/lauf.sh` gegen die Grundlinie von Livegang 39: http 0, vergleich 0, vergleich-tief 0, robots.txt gleich, alle fünf Nebendomains 308 auf www.
+- Stichprobe in Produktion: BKS PZ 66 „Fachbegriffe kurz erklärt“ 1, ABUS 65 ohne Abschnitt 0, Profilzylinder messen „Normen und Fachbegriffe“ 1, Ratgeber Zylinder neue Überschrift 1, Außenhautsicherung „Normen zu dieser Leistung“ 1, Montage „Fachbegriffe kurz erklärt“ 1.
+
+## A-149 · M2-T02, Teil 2: Festartikel mit Herstellerangaben (2026-12-13 01:16, Orchestrator)
+
+- Anlass: M2-T02 verlangt technische Angaben je Festartikel mit Herstellerquelle.
+- Entscheidung:
+  - Neue Datei `content/artikel-herstellerangaben.json` mit Quelle (Produktseite des Herstellers), Stand und Angaben je Artikel. Die Artikelseite hängt die Angaben an die Eigenschaften an und nennt darunter Hersteller und Stand. Eigene Worte, Zahlen wie beim Hersteller; keine Preise, Lieferzeiten oder Testurteile (G9, R5). Die Testnote der WinSafe und die Polizei-Empfehlung bleiben deshalb draußen.
+  - Aufgenommen ist nur, was am Seitentext geprüft ist. BKS nuvius, BKS PZ 66 und die drei BURG-WÄCHTER-Artikel sind gegen den Rohtext der Seite geprüft. Bei BKS janus8000, helius4000 und detect3000 lehnt bks.de den direkten Abruf ab; dort gilt nur, was zwei unabhängige Auslesen mit gleichem Wortlaut liefern. Was nur eine Auslese nannte, fehlt.
+  - Normen erscheinen auf Artikelseiten jetzt dort, wo der Hersteller sie für das Produkt nennt (EN 1303, DIN 18252 bei BKS). Der Test verlangt, dass jede zugeordnete Norm in den Herstellerangaben des Artikels steht; ABUS-Artikel bleiben ohne Norm.
+  - abus.com lehnt jeden Abruf ab (403). Keine Umgehung (G1), keine Angaben aus Suchausschnitten (R4). Die sieben ABUS-Artikel bleiben unverändert; MA-90 bittet um die Datenblätter.
+  - Entscheidung: kein Auffüllen auf 300 Wörter (R3). M2-T02 ist für BKS und BURG-WÄCHTER erledigt und wartet für ABUS auf MA-90.
+- Ergebnis (Wörter im Hauptinhalt): BKS janus8000 377, helius4000 359, detect3000 411, nuvius 448, PZ 66 417; BURG-WÄCHTER Key Safe 30 SB 186, secuENTRY 265, WinSafe 252; ABUS unverändert 150 bis 240.
+- Tests: `herstellerangaben.test.ts` prüft vorhandene Artikel, Hersteller und Quelldomain, keine doppelten Eigenschaften, keine Preise, Lieferzeiten oder Testurteile. `artikel-wissen.test.ts` prüft Normen gegen die Herstellerangaben.
+- Prüfungen (Skill verify): tsc 0, ESLint 0 auf den betroffenen Pfaden, Unit 13 Dateien mit 109 Tests grün, Build ohne Fehler, Browser bei 390 und 1440 px auf vier Artikelseiten (8 Ansichten) ohne Mangel. Ausschnitte Eigenschaften BKS PZ 66 (1440) und WinSafe WS 22 (390) angesehen.
+
+## A-150 · M2-T07, Teil 1: Faktenprüfung, Slop-Vergleich, Rechtstexte (2026-12-13 01:24, Orchestrator)
+
+- Anlass: M2-T07 (Fakten-Jury, slopscan, Textgleichheit) für die fertigen Teile von M2 (A-144 bis A-149).
+- Entscheidung: Ultracode ist an, deshalb läuft die Faktenprüfung als Workflow: fünf Lose (vier Mal zwei Ratgeber-Vertiefungen, dazu die Anfrage-Kontexte), je ein Haiku-Prüfer gegen die Quellen im Repo, dann je Los mit Befund ein Haiku-Gegenprüfer, der den Befund zu widerlegen versucht. Das weicht vom Kern ab („keine Jury“); die Einstellung des Nutzers hat Vorrang.
+- Ergebnis: 165 Aussagen geprüft, 8 Befunde, davon 7 haltbar. Sechs sind behoben:
+  - Knaufzylinder: Der Knauf sitzt „meist“ innen, nicht immer (Lexikon).
+  - Schließanlage: Weitere Zylinder bestellt man mit der Sicherungskarte; die Bedingung „Schließung hinterlegt“ gilt nur für die Gleichschließung.
+  - Unterlagen aufbewahren: Statt „niemand kann bestellen“ steht jetzt der Wortlaut des Lexikons, dass die Sicherungskarte der Nachweis ist.
+  - Not- und Gefahrenfunktion: Statt „gleich mitbestellen“ steht jetzt „nicht jede Bauform“ und das Beispiel BKS PZ 88 mit Quelle.
+  - Rohling: „Jede Kopie beginnt …“ ist durch die Begriffserklärung ersetzt.
+  - Gehäuse: Der verallgemeinernde Satz „Nicht jeder Schaden …“ ist gestrichen.
+- Der siebte haltbare Befund ist kein Fehler: Auf der Roller-Anfrage nennt die Zeile „Unterlagen“ nur die Pflichtfotos, den Fahrzeugschein oder Ersatznachweis nennt die Zeile „Nachweis der Berechtigung“ direkt darunter. Keine Änderung.
+- Slop-Scan: 11 Ansichten von M2 bei 390 und 1440 px, einmal auf dem Stand vor M2 (Livegang 38, eigener Build) und einmal auf dem heutigen Stand. Alle 22 Zeilen sind gleich (Index 4 bis 6 aus Radien, Bewegungsklassen und Einblendungen der ganzen Seite). M2 bringt keinen neuen Befund.
+- Textgleichheit: Seit Livegang 38 ist keine Datei der Rechtsseiten geändert (git diff).
+- M2-T07 bleibt offen, bis T02 (ABUS, MA-90) und T04 (MA-89) entschieden sind.
+- Prüfungen (Skill verify): Unit Ratgeber 3 Dateien mit 9 Tests grün (jede Zahl mit Quelle), Build ohne Fehler, Browser bei 390 und 1440 px auf zwei Ratgebern (4 Ansichten) ohne Mangel, beide neuen Sätze im ausgelieferten HTML.

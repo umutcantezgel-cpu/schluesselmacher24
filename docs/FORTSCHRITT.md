@@ -1,6 +1,6 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 39 ist live (Anfrageseiten A-144, Leistungsseiten A-145); M2 läuft, A-146 (Anleitungen) und A-147
-(Ratgeber) liegen auf dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 40 ist live (Anleitungen A-146, Ratgeber A-147, Festartikel-Begriffe A-148); M2 läuft, A-149
+(Herstellerangaben) liegt auf dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,17 +14,17 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. Z6 (M2): Livegang 40 (A-146 bis A-148), dann Festartikel (T02) mit Herstellerangaben samt Quelle und M2-T07
-   (Slop-Prüfung). T03, T05 und T06 sind erledigt. T04 wartet auf Praxisangaben des Inhabers (MA-89).
+1. Z6 (M2): M2-T07 (Slop-Prüfung, Textgleichheit, Livegang 41 mit A-149). T03, T05 und T06 sind erledigt. T02 ist
+   für BKS und BURG-WÄCHTER erledigt und wartet für ABUS auf Datenblätter (MA-90). T04 wartet auf Praxisangaben (MA-89).
 2. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
 4. Z7: Funktionsliste-Werkzeug (A-138).
 
 ## Für dich
-- **MA-79 bis MA-89** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
+- **MA-79 bis MA-90** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
   Datenschutzerklärung für Berater und Fristen, die Messregel, die Türöffnung, die PZ88-Zusatzschlüssel,
-  den Schlüsseltresor, offene PRs, das Menü „Mehr“, Text für acht dünne Leistungsseiten und Praxisangaben für fünf Anleitungen.
-  Standardannahme: Der heutige Text bleibt, bis du entscheidest. · blockiert: nichts.
+  den Schlüsseltresor, offene PRs, das Menü „Mehr“, Text für acht dünne Leistungsseiten, Praxisangaben für fünf Anleitungen und Datenblätter für sieben
+  ABUS-Artikel. Standardannahme: Der heutige Text bleibt, bis du entscheidest. · blockiert: M2-T02 (ABUS), M2-T04.
 - **PRs (MA-85):** Vorschlag:
   - schließen: #974, #959, #970, #976, #977 (mit Ausnahme für die Hauptversionen);
   - behalten: #975;
@@ -35,6 +35,12 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-150 (M2-T07, Teil 1): Faktenprüfung per Workflow, 165 Aussagen, 6 Korrekturen in den Ratgebern.
+  Slop-Scan vor und nach M2 gleich. Rechtstexte unverändert.
+- 2026-12-13 · A-149 (M2-T02, Teil 2): acht Festartikel von BKS und BURG-WÄCHTER mit technischen Angaben von der
+  Herstellerseite (BKS 359 bis 448 Wörter). abus.com lehnt den Abruf ab: MA-90. Entscheidung: Ultracode ist an;
+  Fakten, die nicht am Rohtext prüfbar waren, gelten nur bei zwei gleichen, unabhängigen Auslesen (Workflow, Haiku).
+- 2026-12-13 · Livegang 40 (0d6be9c9: A-146 bis A-148) live und geprüft.
 - 2026-12-13 · A-148 (M2-T02, Teil 1): Festartikel zeigen die Fachbegriffe, die ihr Text selbst nennt. Normen
   bewusst nicht (R4). Herstellerangaben folgen.
 - 2026-12-13 · A-147 (M2-T03): alle acht Ratgeber mit belegter Vertiefung (41 Abschnitte, jede Zahl mit Quelle
