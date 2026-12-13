@@ -907,3 +907,110 @@ Eigene Abrufe dieser Sitzung, jeweils nach Prüfung der robots.txt (Nachträge i
 | `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
 | Browser 320, 390, 1440 px | die fünf Hubs nach Neustart des Servers: je Konsole 0, fremde Abrufe 0, Überlauf 0 px, axe 0 |
 | onpage (`--nur`) | rot 0, gelb 0 |
+
+## Welle 16 · Ingolstadt, Moers, Kaiserslautern (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Drei Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und
+eigenem Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Damit gibt es 58 Hubs.
+
+| Stadt | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|
+| Ingolstadt | Anschaltrichtlinie der Region 10, Kostenersatzsatzung der Feuerwehren 2026, Satzung zu Verkleidung, Verputz und Farbanstrich in der Altstadt, Seite zur Denkmalpflege, Beteiligungsbericht 2026 | höchstens drei Schlüssel im Depot, Schiebetür mit Schlüsselschalter, Bedienfeld mit der Schließung der Feuerwehr, Fehlalarm-Pauschalen seit Januar 2026, Genehmigung schon für den Anstrich, Garagen der GWG | keine |
+| Moers | BauO NRW, Anschlussbedingungen Teil A der Stadt und Teil B des Kreises Wesel, Kostenersatzsatzung der Feuerwehr, Satzungen Meerbeck-Hochstraß, Innenstadt und Schmitthenner-Siedlung, Erhaltungssatzung, Denkmalbereiche Altmarkt und An der Linde | zwei Generalschlüssel mit Plombe und eigenem Halbzylinder, Türen und Laufkartenkasten, Freigabe der Feuerwehrschließung, Fehlalarm-Pauschale, moosgrüne Haustür und Garagentor in Meerbeck, Innenstadt und Schmitthenner-Siedlung im Vergleich | keine |
+| Kaiserslautern | Beteiligungsbericht 2025, Kostenersatz- und Gebührensatzung der Feuerwehr 2023, Bauinformationsbroschüre, Serviceportal Denkmalschutz, Gestaltungssatzungen 6/25, 6/26 und 6/27 | Bestand, Garagen und Neuvermietungen der Bau AG, Gebühren fürs Aufschalten und die jährliche Prüfung des Schlüsselkastens, Türen im Maß der Nachbarhäuser, Tor mit Abstand zur Straße | keine |
+
+Bewusst weggelassen: die Gebühren der Kaiserslauterer Feuerwehr fürs Öffnen von Türen (nachträglich entfernt und als
+L-060 festgehalten), Wohnheimzahlen in Ingolstadt, Firmennamen von Errichtern und Konzessionären (R12).
+
+Zurückgestellt: Gelsenkirchen (L-058), weil www.gelsenkirchen.de je nach Kennung des Abrufs mit 403 antwortet, und
+Halle (Saale) (L-059), weil Feuerwehr und Landesrecht gesperrt sind und die lesbaren Quellen keinen eigenständigen
+Hub tragen.
+
+### Indexierbar
+
+Keiner (ML-001, ML-010). Die Seiten tragen `noindex`, bis der Inhaber je Stadt freigibt; das ist so gewollt.
+
+### Gegenprüfung (unabhängig, Unteragent mit Modell opus)
+
+Ein Unteragent mit Modell opus hat die drei Hubs gegen R2, R3, R4, R8, R9, R10, R11, R12, R13 und UWG § 5 geprüft und
+die Quellen selbst gelesen. Er fand in Ingolstadt 3 Befunde der Stufe MUSS, 7 der Stufe SOLL und 8 der Stufe KANN, in
+Moers 4 SOLL und 10 KANN, in Kaiserslautern 5 SOLL und 6 KANN. Ohne Befund blieben Kurzantworten, Stil, SEO-Längen,
+R9 mit L-060, R12, R8 und die Ähnlichkeit zu den übrigen Hubs.
+
+| Befund | Stufe | Inhalt | Umsetzung |
+|---|---|---|---|
+| IN1 | MUSS | Ortstext Ingolstadt ohne Sicherungskarte | ergänzt, Satz mit 33 Wörtern geteilt (IN10) |
+| IN2 | MUSS | Genehmigung für Putz und Anstrich aus der Fassadensatzung von 1995 ohne Einordnung als geltendes Recht | Jahr der Satzung in Titel, Lead, Zuständigkeit und Ortstext; neuer Satz: Grundlage Art. 91 BayBO in der Fassung von 1997, Fortgeltung neben der heutigen Bauordnung von uns nicht geprüft |
+| IN3 | MUSS | Rat ließ Anhänger entfallen, die Abnahme verlangt sie | nur Farbmarken entfallen; Anhänger und Ring verlangt die Abnahme |
+| IN4, IN5 | SOLL | „gelber Anhänger“ im H1, Grenze von drei Schlüsseln ohne die Ausnahme der Richtlinie | „gelb gekennzeichnet“, „in der Regel höchstens drei“; neue Regel zu weiteren Generalhauptschlüsseln in weitläufigen Gebäuden |
+| IN6, IN7 | SOLL | Stadt als Akteur der Ausweisung, Prognose als Tatsache im Titel | Passiv wie die Quelle; „in der Prognose für 2026“ |
+| IN8, IN9 | SOLL | Folge zur Altstadt ohne Denkmalerlaubnis, Kurzantwort ließ die Karte nur für Nachschlüssel gelten | Erlaubnis bei der Unteren Denkmalschutzbehörde zuerst; „beides nur gegen Vorlage der Sicherungskarte“ |
+| IN11 bis IN18 | KANN | Seiten, Anlage I, Heizung als Pflicht, Muster vorlegen, Datum der Satzung, Bezugsweg, Ensemble, Titel der Pauschalen | umgesetzt |
+| MO1 | SOLL | Teil A nennt beim Kreis Wesel auch einen Teil C | offen benannt: Teil C nicht gelesen; Titel ohne „welche gelten“ |
+| MO2, MO3 | SOLL | Abrechner des Rettungswagens erfunden, Denkmalbereich Altmarkt in Repelen verortet | Gebühr nach der Satzung des Rettungsdienstes; Altmarkt in der Innenstadt |
+| MO4 | SOLL | Folge verlangte einen mechanischen Weg, Teil A lässt passive Transponder zu | „der hinterlegte Generalschlüssel muss passen“ |
+| MO5 bis MO14 | KANN | Seiten im Amtsblatt, Alter der Ermächtigung, Bezug von „Beides“, Pflichten im Indikativ, Viertelstundentakt und Verwaltungsgebühr, Zuständigkeit für den Antrag, FSD III, Zählung, Schaufenster und Geltungsbereich, Sollvorschrift | umgesetzt |
+| KL1, KL2 | SOLL | Gebührenposten als Prüfpraxis, Bedingung „solange aufgeschaltet“ erfunden | Kurzantwort und H1 nennen die Pauschale der Satzung; Bedingung gestrichen |
+| KL3, KL4 | SOLL | „kein Dokument“ als Tatsache, „Ihre Gebührensatzung“, Schloss des Kastens als Eigentum der Feuerwehr | „haben wir nicht gefunden“, „Gebührensatzung der Stadt“; Schloss liefern wir nicht, Schließung erfragen |
+| KL5 | SOLL | Torregel des Sondergebiets im H1 verallgemeinert | H1 und H2 nennen das Sondergebiet Mannheimer Straße |
+| KL6 bis KL11 | KANN | Grundstücksgrenzen, Wortlaut § 5 Abs. 2, Zuschläge, Garagen- und Tiefgaragenplätze, Aufgabengebiet statt Abteilung, Beleg der Denkmalbehörde | umgesetzt |
+
+Nach der Einarbeitung: `tsc` EXIT 0, Hub-Tests 15 Dateien mit 1114 Tests bestanden, Gründe- und Satzlängenprüfung ohne
+Befund, Prüfung auf gleiche Sätze ohne Treffer.
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Kaiserslautern: Behördenseiten aus Treffern von sechs Suchen direkt abgerufen statt über eine eigene gezielte
+  Anfrage; die Downloadseite der Feuerwehr wurde nicht gefunden.
+- Gelsenkirchen: zusammen mit dem früheren Lauf 13 Websuchen bei gesperrtem Hauptauftritt, Grenze sechs; ein Befehl
+  mit einer selbst gebildeten Adresse auf recht.nrw.de lief im Hintergrund und hat womöglich eine Anfrage gesendet,
+  die Antwort ist nicht gespeichert und nicht verwertet. Für den Hub wurde nichts davon verwendet.
+- Ingolstadt, Moers und Halle (Saale): keine Abweichung.
+
+Eigene Abrufe dieser Sitzung: die robots.txt aller zurückgestellten Städte, je Host ein Abruf mit zwei Sekunden Pause,
+dazu je eine Startseite für Fürth und Gelsenkirchen (`protokolle/robots-pruefung-welle16.md`). Ein weiterer Abruf
+von www.gelsenkirchen.de durch diese Sitzung wurde vor dem Senden abgelehnt; es floss nichts (L-058).
+Die Gegenprüfung rief nichts ab und las nur die lokal abgelegten Quellen.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `ingolstadt`, `moers`, `kaiserslautern`; Ortstext von `kaiserslautern` ohne Türöffnung (L-060), von `ingolstadt` mit Sicherungskarte und Satzungsjahr (IN1, IN2, IN10) | Ortsseiten zu den Hubs (L-001) |
+
+### Prüfungen (Endstand Welle 16, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 477 Dateien, 8146 Tests bestanden, 2 übersprungen (vor der Gegenprüfung); danach Hub-Tests 1114 und Prüfungstest 81 mit der neuen Regel L-061 bestanden |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, vor und nach der Einarbeitung |
+| Browser 320, 390, 1440 px | Ingolstadt, Moers, Kaiserslautern nach der Einarbeitung, dazu Siegen, Jena, Trier, Salzgitter, Bergisch Gladbach und Bottrop nach ihren Korrekturen: je Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus, axe 0. Der Befund der Kopfsuche aus ML-015 trat in Trier, Bergisch Gladbach und Ingolstadt einmal auf und verschwand bei der Wiederholung. Ein Überlauf von 2 px in Kaiserslautern nach der Einarbeitung ist behoben (L-061) |
+| Forced Colors | je Hub Konsole 0 |
+| onpage (`--nur`) | alle neun Seiten rot 0, gelb 0; die drei neuen Hubs nach der Einarbeitung erneut rot 0, gelb 0 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
+| Gleiche Sätze (Verhältnis ab 0,75) | ohne Treffer für die drei neuen Hubs |
+
+## Gesamtstand nach Welle 16 (13.12.2026)
+
+58 der 79 Großstädte aus `content/orte/gemeinden.json` haben einen eigenen Hub. Jeder Hub hat eigene Gliederung,
+eigene Abschnittstitel, eigene Belege und einen eigenen Strukturdaten-Graphen; kein Hub verlinkt einen anderen, und die
+Prüfung auf Textgleichheit liegt für jedes Paar höchstens bei 0,046 (Grenze 0,12). Jede Welle ist von einem
+unabhängigen Unteragenten mit Modell opus an den Quellen gegengeprüft; alle Befunde der Stufe MUSS sind behoben.
+
+Indexierbar ist keiner. Die Hubs tragen `noindex` und fehlen in Sitemap und Übersicht, bis der Inhaber je Stadt
+freigibt (ML-001, ML-010).
+
+Ohne Hub bleiben 21 Städte, weil ihre Quellen für Programme gesperrt sind oder die lesbaren Quellen keine eigenständige
+Seite tragen: Bremen, Mönchengladbach, Gelsenkirchen, Aachen, Chemnitz, Magdeburg, Halle (Saale), Erfurt, Lübeck,
+Kassel, Hagen, Ludwigshafen am Rhein, Herne, Solingen, Darmstadt, Fürth, Offenbach am Main, Würzburg, Ulm, Bremerhaven
+und Reutlingen. Die Gründe stehen je Stadt in `ENTSCHEIDUNGEN.md`, die Standardannahme in ML-017.
+
+Offen für den Inhaber: ML-001 und ML-010 (Indexierung), ML-003 (Bilder), ML-004, ML-011 und ML-014 (neuere Fassungen von
+Anschlussbedingungen), ML-016 (Ersatzzylinder mit neuer Schließung), ML-017 (gesperrte Städte). Offen für den
+Orchestrator: ML-005 bis ML-009, ML-012 und ML-015. Termin: ML-013 (hessische Hubs nach dem 1. Januar 2027).

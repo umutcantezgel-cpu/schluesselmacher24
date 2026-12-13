@@ -45,8 +45,9 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 13 (Göttingen, Wolfsburg): beide geschrieben, Gegenprüfung eingearbeitet. Ulm (L-053), Bremerhaven (L-054) und Reutlingen (L-055) zurückgestellt.
 - Welle 14 (Bottrop, Erlangen, Recklinghausen, Remscheid, Koblenz): alle fünf geschrieben, Gegenprüfung eingearbeitet.
 - Welle 15 (Bergisch Gladbach, Jena, Trier, Salzgitter, Siegen): alle fünf geschrieben, Gegenprüfung eingearbeitet.
-- Welle 16 (Ingolstadt, Moers, Kaiserslautern): alle drei geschrieben, Gegenprüfung läuft. Gelsenkirchen (L-058) und Halle (Saale) (L-059) zurückgestellt.
-- Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
+- Welle 16 (Ingolstadt, Moers, Kaiserslautern): alle drei geschrieben, Gegenprüfung eingearbeitet. Gelsenkirchen (L-058) und Halle (Saale) (L-059) zurückgestellt.
+- Stand nach Welle 16: 58 Hubs. Die übrigen 21 Großstädte warten auf lesbare Quellen (ML-017); neue Prüfung der
+  robots.txt in etwa einem Monat.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
 
