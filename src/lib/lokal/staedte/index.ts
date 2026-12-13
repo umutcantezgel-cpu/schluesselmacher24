@@ -41,6 +41,7 @@ import { OLDENBURG_OLDB } from './oldenburg-oldb';
 import { LEVERKUSEN } from './leverkusen';
 import { OSNABRUECK } from './osnabrueck';
 import { PADERBORN } from './paderborn';
+import { HEIDELBERG } from './heidelberg';
 import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
@@ -86,6 +87,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   OSNABRUECK,
   REGENSBURG,
   PADERBORN,
+  HEIDELBERG,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */

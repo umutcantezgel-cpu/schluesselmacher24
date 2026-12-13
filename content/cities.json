@@ -1416,5 +1416,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "heidelberg",
+    "slug": "heidelberg",
+    "city": "Heidelberg",
+    "state": "Baden-Württemberg",
+    "gemeindeschluessel": "08221000",
+    "localIntro": "Generalhauptschlüssel, Halbzylinder und Schließanlagen für Heidelberg entstehen in unserer Werkstatt und kommen per Paket. Die Seite zeigt, was die Feuerwehr Heidelberg im Depot verlangt, welche Zylinder nur über ihren Antrag kommen und was in Alt-Heidelberg, der Weststadt und Handschuhsheim für Haustüren gilt. In Heidelberg arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Heidelberg: Depot und Altstadttür",
+      "description": "Zwei Generalhauptschlüssel im Feuerwehrdepot, die Schließung Heidelberg über Antrag und was Altstadt, Weststadt und Handschuhsheim für Haustüren verlangen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
