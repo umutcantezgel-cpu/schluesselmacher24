@@ -1801,5 +1801,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "jena",
+    "slug": "jena",
+    "city": "Jena",
+    "state": "Thüringen",
+    "gemeindeschluessel": "16053000",
+    "localIntro": "Zylinder, Nachschlüssel und ganze Schließanlagen für Jena fertigen wir in unserer Werkstatt und schicken sie per Paket. Die Seite erklärt die Feuerwehrschließung an Toren und Sperrpfosten, was ins Schlüsselrohr neben einem Zugang darf und wann Türen und Tore im Ensemble eine Erlaubnis brauchen. In Jena arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Jena: Schlüsselrohr und Ensembletür",
+      "description": "Was in Jena ins Schlüsselrohr neben einem Feuerwehrzugang darf, wer die Feuerwehrschließung bekommt und wann Türen im Ensemble eine Erlaubnis brauchen.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
