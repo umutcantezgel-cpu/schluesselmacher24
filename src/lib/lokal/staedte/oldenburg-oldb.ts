@@ -17,14 +17,14 @@ export const OLDENBURG_OLDB: StadtHub = {
   slug: 'oldenburg-oldb',
   gemeindeschluessel: '03403000',
   stand: '2026-12-13',
-  titel: 'Schließtechnik für Oldenburg: Siedlungen mit Erhaltungssatzung, Häusing-Tor und Ladeneingang in der Innenstadt',
+  titel: 'Schließtechnik für Oldenburg: Siedlungen mit Erhaltungssatzung, Tore zwischen Innenstadthäusern und Eingangsbreite',
   kurzantwort:
-    'In drei Oldenburger Siedlungen der 1920er Jahre braucht auch eine sonst verfahrensfreie Änderung am Haus eine Genehmigung, in der Innenstadt regelt eine Bauvorschrift Häusing-Tor und Ladeneingang. Zylinder und Schließanlagen dafür kommen aus {werkstatt}, weitere Schlüssel einer bestehenden Anlage nur gegen ihre Sicherungskarte.',
+    'In drei Oldenburger Siedlungen ist selbst eine verfahrensfreie Änderung am Haus genehmigungspflichtig, in der Innenstadt regelt eine Bauvorschrift Tore zwischen Häusern und die Eingangsbreite. Zylinder und Schließanlagen dafür fertigen wir in {werkstatt}, und wer schon eine Anlage hat, belegt mit ihrer Sicherungskarte die Berechtigung für weitere Schlüssel.',
   informationsgewinn: [
     'Was die drei Oldenburger Erhaltungssatzungen Wardenburgstraße, Rüthningstraße und Friedrich-August-Platz zu Hauseingang, Pfeilern, Hecken und Einfriedungen als Ziel nennen, nebeneinander gestellt.',
     'Dass der Satzungstext selbst Türen nicht regelt und die Stadt eine Erhaltungssatzung ausdrücklich von einer Gestaltungssatzung abgrenzt, die etwa die Farbe von Eingangstüren bestimmen könnte.',
     'Wie hoch und wo ein Tor in der Häusing der Innenstadt stehen darf und warum die Stadt dabei auf Durchlüftung achtet.',
-    'Dass ein Eingang ohne Sockel in der Innenstadt höchstens 40 Prozent der Fassadenbreite einnehmen darf, mit Ausnahme bis 80 Prozent bei schmalen Gastronomiebauten.',
+    'Dass ein Eingang ohne Sockel in der Innenstadt höchstens 40 Prozent der Fassadenbreite einnehmen darf, mit Ausnahme bis 80 Prozent, wenn vor allem Gastronomie es wegen geringer Gebäudebreite erfordert.',
     'Welche Unterlagen das Antragsformular der Oldenburger Denkmalschutzbehörde verlangt.',
     'Wie viele Wohnungen und Wohnheimplätze die Stadt zählt, mit Jahr und Stichtag.',
   ],
@@ -34,7 +34,7 @@ export const OLDENBURG_OLDB: StadtHub = {
     {
       id: 'siedlungen-oldenburg',
       titel: 'Wardenburgstraße, Rüthningstraße, Friedrich-August-Platz: was die Erhaltungssatzungen am Eingang schützen',
-      lead: 'Den Kern aller drei Siedlungen hat die Oldenburger Wohnungsbaugesellschaft GSG in den 1920er Jahren gebaut. Seit 2021 und 2023 schützt jede eine eigene Erhaltungssatzung der Stadt.',
+      lead: 'Den Kern aller drei Siedlungen hat die Oldenburger Wohnungsbaugesellschaft GSG ab den 1920er Jahren geplant und gebaut. Seit 2021 und 2023 schützt jede eine eigene Erhaltungssatzung der Stadt.',
       teile: [
         {
           art: 'tabelle',
@@ -68,8 +68,8 @@ export const OLDENBURG_OLDB: StadtHub = {
             {
               zellen: [
                 'Friedrich-August-Platz',
-                'Holztüren mit Oberlicht nennt die Begründung als Merkmal, nicht als Ziel.',
-                'Zum Platz grenzen Hecken oder begrünte Zäune den Garten ab. Gartenwege säumt Grün, kein Sichtschutzzaun.',
+                'Westlich und östlich des Platzes bleiben erhöhte, eingerückte Eingänge, je zwei einander zugeordnet und ohne zusätzlichen Wetterschutz. An den Reihenhausstraßen bleiben erhöhte Eingänge ohne Anbau, ein untergeordneter Wetterschutz ist möglich.',
+                'Nördlich und südlich grenzen Hecken oder begrünte Zäune die Gärten zum Platz ab. Westlich und östlich und an den Reihenhausstraßen bleiben die Vorgärten ohne Einfriedung.',
               ],
               belege: ['ol-fap-begr'],
             },
@@ -81,7 +81,7 @@ export const OLDENBURG_OLDB: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Der Satzungstext ist in allen drei Gebieten gleich gebaut. Ob ein Gebäude abgerissen, zurückgebaut, geändert, anders genutzt oder neu errichtet wird: Die Stadt Oldenburg muss es vorher auf Antrag genehmigen.',
+              text: 'Der Satzungstext ist in allen drei Gebieten gleich gebaut. Ob eine bauliche Anlage abgerissen, zurückgebaut, geändert, anders genutzt oder neu errichtet wird: Die Stadt Oldenburg muss es vorher auf Antrag genehmigen.',
               belege: ['ol-wardenburg-satzung', 'ol-ruethning-satzung', 'ol-fap-satzung'],
             },
             {
@@ -107,7 +107,7 @@ export const OLDENBURG_OLDB: StadtHub = {
     },
     {
       id: 'innenstadt-oldenburg',
-      titel: 'Innenstadt im Wallring: Tor in der Häusing und Breite der Ladentür',
+      titel: 'Innenstadt im Wallring: Tor in der Häusing und Breite des Eingangs',
       lead: 'Für die Altstadt innerhalb des Wallrings und beide Seiten der Heiligengeiststraße gilt eine örtliche Bauvorschrift über Gestaltung und Werbung, bekannt gemacht im August 2016.',
       teile: [
         {
@@ -116,7 +116,7 @@ export const OLDENBURG_OLDB: StadtHub = {
             {
               fundstelle: '§ 11 Abs. 2',
               geltung: 'Häusing oder Traufgasse',
-              text: 'Den schmalen Gang zwischen zwei Häusern darf ein Bauteil im Erdgeschoss bis 2,5 m Höhe schließen. Es muss sich in Material und Farbe von der Fassade abheben und mindestens 0,2 m hinter der Bauflucht stehen.',
+              text: 'Die Häusing, den schmalen Gang zwischen zwei Häusern, darf ein Bauteil im Erdgeschoss bis 2,5 m Höhe schließen. Es muss sich in Material und Farbe von der Fassade abheben und mindestens 0,2 m hinter der Bauflucht stehen.',
               belege: ['ol-oebv'],
             },
             {
@@ -128,7 +128,7 @@ export const OLDENBURG_OLDB: StadtHub = {
             {
               fundstelle: '§ 18',
               geltung: 'Abweichung',
-              text: 'Auf Antrag lässt die Stadt Abweichungen zu, wenn das Wohl der Allgemeinheit sie erfordert. Ebenso, wenn sie städtebaulich vertretbar sind und die Regel sonst eine offenbar unbeabsichtigte Härte brächte. Nachbarliche und öffentliche Belange müssen dabei gewahrt bleiben.',
+              text: 'Auf Antrag kann die Stadt Abweichungen zulassen, wenn das Wohl der Allgemeinheit sie erfordert. Ebenso, wenn sie städtebaulich vertretbar sind und die Regel sonst eine offenbar unbeabsichtigte Härte brächte. Unter Würdigung der Nachbarinteressen muss die Abweichung mit den öffentlichen Belangen vereinbar sein.',
               belege: ['ol-oebv'],
             },
             {
@@ -156,13 +156,13 @@ export const OLDENBURG_OLDB: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Für ein Tor in der Häusing passt ein offenes Gitter, das den Gang lüftet, mit Torschloss und Halbzylinder. Hat der Torzylinder dieselbe Schließung wie die Haustür, genügt Ihnen am Schlüsselbund ein Schlüssel für Tor und Tür.',
+          text: 'Für ein Tor in der Häusing passt ein offenes Gitter, das den Gang lüftet, mit Torschloss und Halbzylinder, einem Zylinder mit nur einer Schlüsselseite. Hat der Torzylinder dieselbe Schließung wie die Haustür, genügt Ihnen am Schlüsselbund ein Schlüssel für Tor und Tür.',
         },
       ],
     },
     {
       id: 'denkmalantrag-oldenburg',
-      titel: 'Tür am Oldenburger Baudenkmal: was der Antrag an die Denkmalschutzbehörde enthält',
+      titel: 'Denkmalschutz in Oldenburg: Formular, Anlagen und Gebühr bei Änderungen am Eingang',
       teile: [
         {
           art: 'schritte',
@@ -180,7 +180,7 @@ export const OLDENBURG_OLDB: StadtHub = {
             },
             {
               titel: 'Anlagen beifügen',
-              text: 'Beizulegen sind ein Lageplan im Maßstab 1 : 500 oder eine Liegenschaftskarte 1 : 1 000 und eine genaue Baubeschreibung. Planungsunterlagen braucht es nur, wenn sich Grundriss oder Ansicht ändern.',
+              text: 'Immer beizulegen ist eine genaue Baubeschreibung. Je nach Vorhaben kommen ein Lageplan im Maßstab 1 : 500 oder eine Liegenschaftskarte 1 : 1 000 hinzu, Planungsunterlagen dann, wenn sich Grundriss oder Ansicht ändern.',
               belege: ['ol-denkmal-antrag'],
             },
             {
@@ -205,7 +205,7 @@ export const OLDENBURG_OLDB: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Wer ein Gebäude mit Brandmeldeanlage besitzt, stellt der Feuerwehr Oldenburg in der Regel einen Feuerwehrplan nach festen Gestaltungsrichtlinien bereit. Anlagen und Pläne verwaltet die Abteilung Vorbeugender Brand- und Gefahrenschutz.',
+              text: 'Als Eigentümer eines Gebäudes mit Brandmeldeanlage stellen Sie der Feuerwehr Oldenburg in der Regel einen Feuerwehrplan nach festen Gestaltungsrichtlinien bereit. Anlagen und Pläne verwaltet die Abteilung Vorbeugender Brand- und Gefahrenschutz.',
               belege: ['ol-feuerwehr'],
             },
             {

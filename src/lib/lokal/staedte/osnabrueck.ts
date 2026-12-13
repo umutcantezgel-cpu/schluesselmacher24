@@ -16,9 +16,9 @@ export const OSNABRUECK: StadtHub = {
   slug: 'osnabrueck',
   gemeindeschluessel: '03404000',
   stand: '2026-12-13',
-  titel: 'Was die Feuerwehr Osnabrück verlangt: drei Schlüssel im Depot, Geräte ohne Betreiberschlüssel und Unterlagen zur Abnahme',
+  titel: 'Was die Feuerwehr Osnabrück verlangt: höchstens drei Schlüssel im Depot, Geräte ohne Betreiberschlüssel und Unterlagen zur Abnahme',
   kurzantwort:
-    'Die Feuerwehr Osnabrück lässt im Depot höchstens drei fest verbundene Schlüssel zu, und für Bedienfeld, Anzeigetableau und Gebäudefunk erhält der Betreiber gar keinen Schlüssel. Halbzylinder fürs Depot und Generalhauptschlüssel entstehen in {werkstatt}, für eine vorhandene Anlage nur, wenn Sie uns deren Sicherungskarte vorlegen.',
+    'Die Feuerwehr Osnabrück lässt im Depot höchstens drei fest verbundene Schlüssel zu, und für Bedienfeld, Anzeigetableau und Gebäudefunk erhält der Betreiber gar keinen Schlüssel. Halbzylinder fürs Depot und Generalhauptschlüssel entstehen in {werkstatt}, für eine vorhandene Anlage nur, wenn Sie uns deren Sicherungskarte als Berechtigungsnachweis vorlegen.',
   informationsgewinn: [
     'Dass Objektschlüssel in Osnabrück nie bei der Feuerwehr selbst liegen, sondern nur im Depot, und in welcher Höhe das Depot hängt.',
     'Dass ein Batterietausch beim Transponder im Depot einen kostenpflichtigen Termin auslösen kann, und welche zweite Lösung es für Code-Karten gibt.',
@@ -32,7 +32,7 @@ export const OSNABRUECK: StadtHub = {
     {
       id: 'depot-osnabrueck',
       titel: 'Höchstens drei Schlüssel, fest verbunden und beschildert: das Depot nach den Osnabrücker Anschlussbedingungen',
-      lead: 'Die Feuerwehr Osnabrück regelt das Schlüsseldepot in ihren Technischen Anschlussbedingungen für Brandmeldeanlagen, kurz TAB, in der Fassung vom 1. Januar 2023.',
+      lead: 'Was ins Osnabrücker Depot darf und wie es eingebaut wird, steht in den Technischen Anschlussbedingungen der Feuerwehr für Brandmeldeanlagen, kurz TAB. Maßgeblich ist die Fassung vom 1. Januar 2023.',
       teile: [
         {
           art: 'regeln',
@@ -46,7 +46,7 @@ export const OSNABRUECK: StadtHub = {
             {
               fundstelle: 'Nr. 4.1',
               geltung: 'Bauart und Schloss',
-              text: 'Verlangt ist ein Depot der Klasse 3, zugelassen vom Verband der Schadenversicherer. Seine Innentür schließt ein vom VdS anerkanntes Doppelbartumstellschloss.',
+              text: 'Verlangt ist ein Depot der Klasse 3, zugelassen vom Verband der Schadenversicherer. Seine Innentür schließt ein vom VdS anerkanntes Doppelbartumstellschloss, ein Bartschloss, dessen Schlüssel nur die Feuerwehr hat.',
               belege: ['osn-tab'],
             },
             {
@@ -64,7 +64,7 @@ export const OSNABRUECK: StadtHub = {
             {
               fundstelle: 'Nr. 4.1',
               geltung: 'Objektschlüssel',
-              text: 'Die Objektschlüssel stellt der Betreiber bereit, für ihre Aufnahme wird ein Halbzylinder seiner Objektschließung ins Depot eingebaut. Objektschlüssel bei der Feuerwehr selbst zu hinterlegen, ist in jedem Fall ausgeschlossen.',
+              text: 'Die Objektschlüssel stellt der Betreiber bereit, für ihre Aufnahme wird ein Halbzylinder seiner Objektschließung ins Depot eingebaut, ein Zylinder mit nur einer Schlüsselseite. Objektschlüssel bei der Feuerwehr selbst zu hinterlegen, ist in jedem Fall ausgeschlossen.',
               belege: ['osn-tab'],
             },
             {
@@ -94,7 +94,7 @@ export const OSNABRUECK: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Legen Sie den Schließplan deshalb so an, dass ein einziger Generalhauptschlüssel jede Tür zu überwachten Räumen öffnet. Erst danach lohnt sich die Bestellung der Zylinder.',
+          text: 'Legen Sie den Schließplan deshalb so an, dass die Schlüssel aus dem Depot jede Tür zu überwachten Räumen öffnen. Am einfachsten gelingt das mit einem Generalhauptschlüssel, der alle Zylinder der Anlage schließt.',
         },
         { art: 'zwischentitel', text: 'Code-Karte und Transponder im Osnabrücker Depot' },
         {
@@ -109,7 +109,7 @@ export const OSNABRUECK: StadtHub = {
               belege: ['osn-tab'],
             },
             {
-              text: 'Elektronische passive Schließsysteme, wie die TAB sie nennt, sind in Zugangstüren zu überwachten Bereichen nur zulässig, solange der Zugang auch bei Spannungsausfall gesichert bleibt.',
+              text: 'Elektronische passive Schließsysteme, wie die TAB sie nennt, etwa Transponder ohne eigene Batterie, sind in Zugangstüren zu überwachten Bereichen nur zulässig, solange der Zugang auch bei Spannungsausfall gesichert bleibt.',
               belege: ['osn-tab'],
             },
           ],
@@ -118,7 +118,7 @@ export const OSNABRUECK: StadtHub = {
           art: 'verweis',
           href: '/elektronische-zutrittsloesungen',
           text: 'Elektronische Zutrittslösungen',
-          erklaerung: 'Elektronische Zylinder und Transponder bestellen Sie dort. Einrichtung oder Montage vor Ort übernehmen wir in Osnabrück nicht. Ob der Transponder mit seinem Profilzylinderschlüssel ins Depot darf, entscheidet die Feuerwehr.',
+          erklaerung: 'Elektronische Zylinder und Transponder bestellen Sie dort. Einrichtung oder Montage vor Ort übernehmen wir in Osnabrück nicht. Wie ein Transponder ins Depot kommt, regelt allein die TAB der Feuerwehr.',
         },
       ],
     },
@@ -133,13 +133,13 @@ export const OSNABRUECK: StadtHub = {
             {
               thema: 'Doppelbartumstellschloss des Depots und Freischaltelement',
               stelle: 'Betreiber, Errichter oder Fachplaner nach schriftlicher Freigabe der Feuerwehr',
-              hinweis: 'Antrag nach Anlage 3 der TAB. Die Hersteller liefern nur an die Feuerwehr.',
+              hinweis: 'Mit dem Freischaltelement öffnet die Feuerwehr das Depot, ohne dass die Brandmeldezentrale Alarm ausgelöst hat. Antrag nach Anlage 3 der TAB, die Hersteller liefern nur an die Feuerwehr.',
               belege: ['osn-tab'],
             },
             {
               thema: 'Feuerwehrbedienfeld, Anzeigetableau oder Informationszentrale',
               stelle: 'Errichter oder Betreiber, Profilhalbzylinder mit Schließung der Feuerwehr Osnabrück',
-              hinweis: 'Das Bedienfeld liefert die Errichterfirma. Der Betreiber erhält für diese Geräte keinen Schlüssel.',
+              hinweis: 'Laut Abnahmeformular gibt die Feuerwehr auch diese Halbzylinder vorher frei. Der Betreiber erhält für diese Geräte keinen Schlüssel.',
               belege: ['osn-tab'],
             },
             {
@@ -151,13 +151,13 @@ export const OSNABRUECK: StadtHub = {
             {
               thema: 'Depot vom Typ 1 am Torpfosten',
               stelle: 'Profilhalbzylinder mit Schließung „Feuerwehr Osnabrück“, laut TAB über örtliche Schlüsseldienste',
-              hinweis: 'Nur nötig, wenn das Tor in der Zufahrt nicht schon mit dem Schlüssel aus dem Depot vom Typ 3 aufgeht.',
+              hinweis: 'Möglich, wenn das Tor in der Zufahrt nicht schon mit dem Schlüssel aus dem Depot vom Typ 3 aufgeht.',
               belege: ['osn-tab'],
             },
             {
               thema: 'Halbzylinder der Objektschließung und Generalhauptschlüssel für das Depot',
               stelle: 'Betreiber, aus der eigenen Schließanlage',
-              hinweis: 'Beides liegt am Tag der Abnahme bereit, zusammen mit dem Objektschlüssel.',
+              hinweis: 'Am Tag der Abnahme liegen der Halbzylinder zum Einbau ins Depot und der Generalhauptschlüssel bereit, der als Objektschlüssel hineinkommt.',
               belege: ['osn-tab'],
             },
           ],
@@ -178,7 +178,7 @@ export const OSNABRUECK: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Fragen Sie vor der Bestellung des Torzylinders bei der Abteilung Vorbeugender Brandschutz nach, ob er freigegeben werden muss. So hält ein Missverständnis die Abnahme nicht auf.',
+          text: 'Unser Rat: Beantragen Sie die Freigabe für alle Zylinder mit Feuerwehrschließung zusammen, auch für Torzylinder und Bedienfeld. So hält ein Widerspruch in der TAB die Abnahme nicht auf.',
         },
         {
           art: 'einschaetzung',
@@ -205,7 +205,7 @@ export const OSNABRUECK: StadtHub = {
               belege: ['osn-tab'],
             },
             {
-              zellen: ['spätestens 14 Tage vorher, digital', 'Abnahmeformular nach Anlage 1, Feuerwehrpläne und Laufkarten zur Freigabe', 'Nr. 10'],
+              zellen: ['spätestens 14 Tage vorher, digital', 'Abnahmeformular nach Anlage 1, Feuerwehrpläne und Laufkarten zur Freigabe, Brandmeldekonzept nach Anlage 4', 'Nr. 10'],
               belege: ['osn-tab'],
             },
             {
@@ -214,6 +214,10 @@ export const OSNABRUECK: StadtHub = {
             },
             {
               zellen: ['am Termin', 'Profilhalbzylinder der Objektschließung zum Einbau ins Depot und Profilhalbzylinder der Feuerwehrschließung', 'Nr. 10'],
+              belege: ['osn-tab'],
+            },
+            {
+              zellen: ['am Termin', 'Laufkarten zur Stichprobe, freigegebene Feuerwehrpläne, Aufstiegshilfen und Bodenheber', 'Nr. 10'],
               belege: ['osn-tab'],
             },
           ],
@@ -239,7 +243,7 @@ export const OSNABRUECK: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Wer die Schließanlage umbaut, braucht danach ein neues Schlüsselprotokoll. Halten Sie die Bezeichnungen aus dem Schließplan bereit, damit der neue Bestand genau eingetragen wird.',
+          text: 'Ändern sich die Schlüssel im Depot, etwa nach einem Umbau der Schließanlage, braucht es ein neues Schlüsselprotokoll. Halten Sie die Bezeichnungen aus dem Schließplan bereit, damit der neue Bestand genau eingetragen wird.',
         },
       ],
     },

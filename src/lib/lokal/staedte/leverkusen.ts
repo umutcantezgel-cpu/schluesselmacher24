@@ -18,7 +18,7 @@ export const LEVERKUSEN: StadtHub = {
   stand: '2026-12-13',
   titel: 'Generalschließanlage für Leverkusen: zwei Depottypen, Schließung „Leverkusen“ und Entgelte der Feuerwehr',
   kurzantwort:
-    'Ins Leverkusener Feuerwehrschlüsseldepot vom Typ 3 kommen mindestens zwei Generalschlüssel, jeder mit eigenem Halbzylinder, ins Depot vom Typ 1 nur Schlüssel für Hoftor, Zauntür oder Schranke. Die passende Generalschließanlage entsteht in {werkstatt}, Nachschlüssel für eine Leverkusener Anlage, die schon besteht, schicken wir nur gegen ihre Sicherungskarte.',
+    'Ins Leverkusener Feuerwehrschlüsseldepot vom Typ 3 kommen mindestens zwei Generalschlüssel, jeder mit eigenem Halbzylinder, ins Depot vom Typ 1 nur Schlüssel für Hoftor, Zauntür oder Schranke. Die passende Generalschließanlage entsteht in {werkstatt}, weitere Schlüssel für eine bestehende Leverkusener Anlage schicken wir nur gegen ihre Sicherungskarte, den Berechtigungsnachweis.',
   informationsgewinn: [
     'Was in Leverkusen in ein Depot vom Typ 1 darf und was nur ins Depot vom Typ 3, nebeneinander gestellt mit Schloss, Überwachung und Gehäuse.',
     'Wie viele Generalschlüssel und Halbzylinder die Feuerwehr verlangt, wie die Bunde gekennzeichnet werden und wann ein Wechsel der Schließanlage beantragt werden muss.',
@@ -58,7 +58,7 @@ export const LEVERKUSEN: StadtHub = {
             {
               zellen: [
                 'Schloss',
-                'Doppelbart-Umstellschloss, dessen Schließung nur die Feuerwehr hat.',
+                'Ein vom VdS geprüftes Doppelbart-Umstellschloss, ein Schloss mit Bartschlüssel, dessen Schließung nur die Feuerwehr hat.',
                 'Ebenso ein vom VdS geprüftes Doppelbart-Umstellschloss allein der Feuerwehr.',
               ],
               belege: ['lev-schliessungen'],
@@ -67,7 +67,7 @@ export const LEVERKUSEN: StadtHub = {
               zellen: [
                 'Gehäuse und Einbau',
                 'Quader aus V2A-Edelstahl mit mindestens 3 mm Wand, außen neben Zugang oder Zufahrt.',
-                'Fest in einer massiven Außenwand oder als Säule vor dem Eingang, eingebaut nur von zertifizierten Errichtern.',
+                'Etwa fest in einer massiven Außenwand oder als Säule vor dem Eingang, eingebaut nur von zertifizierten Errichtern.',
               ],
               belege: ['lev-schliessungen'],
             },
@@ -111,7 +111,7 @@ export const LEVERKUSEN: StadtHub = {
             {
               fundstelle: 'Nr. 2.2.8',
               geltung: 'Zahl der Schlüssel',
-              text: 'Mindestens zwei Generalschlüssel liegen im Depot, jeder in einem eigenen Halbzylinder. An jedem hängen höchstens zwei weitere Schlüssel fest, also drei je Bund. Besondere Objekte können mehr Generalschlüssel brauchen.',
+              text: 'Mindestens zwei Generalschlüssel, die alle Türen der Anlage schließen, liegen im Depot, jeder in einem eigenen Halbzylinder mit nur einer Schlüsselseite. An jedem hängen höchstens zwei weitere Schlüssel fest, also drei je Bund. Besondere Objekte können mehr Generalschlüssel brauchen.',
               belege: ['lev-tab'],
             },
             {
@@ -165,19 +165,19 @@ export const LEVERKUSEN: StadtHub = {
             {
               thema: 'Freischaltelement am Depot vom Typ 3',
               stelle: 'Nur die Feuerwehr',
-              hinweis: 'Ebenfalls mit Profilhalbzylinder dieser Schließung, eingesetzt bei der Abnahme der Brandmeldeanlage.',
+              hinweis: 'Mit ihm löst die Feuerwehr von außen den Alarm aus und schaltet so das Depot frei. Es hat ebenfalls einen Profilhalbzylinder dieser Schließung, eingesetzt bei der Abnahme der Brandmeldeanlage.',
               belege: ['lev-schliessungen'],
             },
             {
               thema: 'Schrank mit Laufkarten und Feuerwehrplan',
               stelle: 'Linke Tür Feuerwehr, rechte Tür Betreiber und Feuerwehr',
-              hinweis: 'Rechts sitzt ein Halbzylinder der Schließung CL1. Für ihn erhält der Besteller einen Schlüssel.',
+              hinweis: 'Rechts sitzt ein Halbzylinder der Schließung CL1, einer eigenen Schließung für diese Kästen. Für ihn erhält der Besteller einen Schlüssel.',
               belege: ['lev-schliessungen'],
             },
             {
               thema: 'Hubpoller, Schranke, Tor',
               stelle: 'Feuerwehr, am Tor auch das Objekt',
-              hinweis: 'Am Tor ist eine Doppelschließung zulässig. Nach dem Abziehen des Feuerwehrschlüssels muss die Objektschließung ohne Zurücksetzen weiter funktionieren.',
+              hinweis: 'Die Feuerwehrschließung ist hier nur in besonderen Fällen zulässig, vor allem auf öffentlichen Flächen. Am Tor ist eine Doppelschließung möglich. Nach dem Abziehen des Feuerwehrschlüssels muss die Objektschließung ohne Zurücksetzen weiter funktionieren.',
               belege: ['lev-schliessungen'],
             },
           ],
@@ -214,7 +214,7 @@ export const LEVERKUSEN: StadtHub = {
               art: 'depottermin',
               zahl: '19,00',
               einheit: 'Euro je angefangene Viertelstunde für Inbetriebnahme oder Überprüfung des Depots und die Schlüsseleinlage',
-              text: 'Hinzu kommt ein Betrag aus dem Gebührentarif der Feuerwehr. Auch das Öffnen des Depots und das Einsetzen der Feuerwehrzylinder kosten etwas.',
+              text: 'Der Satz gilt je eingesetzter Kraft, die Dauer zählt mit An- und Abfahrt. Hinzu kommt ein Betrag aus dem Gebührentarif, auch Öffnen des Depots und Einsetzen der Feuerwehrzylinder kosten etwas.',
               belege: ['lev-entgelte', 'lev-tab'],
               folge:
                 'Liegen beim Termin alle Generalschlüssel beschriftet bereit, ist die Einlage schnell protokolliert, und jede angefangene Viertelstunde weniger zählt.',
@@ -222,8 +222,8 @@ export const LEVERKUSEN: StadtHub = {
             {
               art: 'fehlalarm',
               zahl: '1.119,00',
-              einheit: 'Euro Einsatzpauschale B 2 BMA nach einer nicht bestimmungsgemäßen oder missbräuchlichen Auslösung',
-              text: 'Für die Stufen B 3 und B 4 nennt die Gebührensatzung 1.479 und 2.178 Euro.',
+              einheit: 'Euro Einsatzpauschale für die Einsatzstufe B 2 BMA nach einer nicht bestimmungsgemäßen oder missbräuchlichen Auslösung',
+              text: 'Für die Stufen B 3 und B 4 nennt die Gebührensatzung 1.479 und 2.178 Euro. Zahlen muss der Eigentümer, Besitzer oder Nutzungsberechtigte der Anlage, hat ein Sicherheitsdienst ungeprüft weitergeleitet, dieser.',
               belege: ['lev-gebuehren'],
             },
           ],
