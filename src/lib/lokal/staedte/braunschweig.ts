@@ -19,7 +19,7 @@ export const BRAUNSCHWEIG: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schließanlagen für Braunschweig: Feuerwehrschließung, Depot und Denkmalantrag',
   kurzantwort:
-    'In Braunschweig gehen die Zylinder der Feuerwehrschließung nur an die Feuerwehr, und beim Abbau der Brandmeldeanlage zieht sie sie wieder ein. Die Zylinder Ihrer Objektschließung und die Schlüsselsätze für das Depot stellen wir aus {werkstatt} zusammen und schicken sie nach Braunschweig.',
+    'In Braunschweig gehen die Zylinder der Feuerwehrschließung nur an die Feuerwehr, und beim Abbau der Brandmeldeanlage zieht sie sie wieder ein. Zylinder Ihrer Objektschließung und Schlüsselsätze für das Depot schicken wir aus {werkstatt} nach Braunschweig, Nachschlüssel einer bestehenden Anlage nur gegen Ihre Sicherungskarte.',
   informationsgewinn: [
     'Welchen Weg ein Zylinder der Braunschweiger Feuerwehrschließung nimmt: schriftliche Freigabe, Lieferung an die Feuerwehr, Ortstermin, Einbau durch den Errichter, Einziehung beim Abbau.',
     'Dass die Feuerwehr Braunschweig sich bei Verlust eines Feuerwehrzylinders den Tausch sämtlicher Schließungen auf Kosten des Verursachers vorbehält.',
@@ -149,7 +149,7 @@ export const BRAUNSCHWEIG: StadtHub = {
           art: 'verweis',
           href: '/elektronische-zutrittsloesungen',
           text: 'Elektronische Zutrittslösungen',
-          erklaerung: 'Unser Sortiment für elektronische Anlagen. Den Einbau in Braunschweig übernimmt ein Betrieb Ihrer Wahl, nicht wir.',
+          erklaerung: 'Unser Sortiment für elektronische Anlagen. Den Einbau vor Ort in Braunschweig übernimmt ein Betrieb Ihrer Wahl, nicht wir.',
         },
       ],
     },
@@ -268,7 +268,7 @@ export const BRAUNSCHWEIG: StadtHub = {
     {
       id: 'auftrag-braunschweig',
       titel: 'Objektschließung und Depot-Sätze für Braunschweig anfragen',
-      lead: 'Die Zylinder Ihrer Objektschließung und die Schlüsselsätze für das Depot stellen wir nach Ihrem Schließplan zusammen. Einzelne Zylinder und Schlüssel nach Code bestellen Sie im Shop, die Feuerwehrschließung kommt nur über die Feuerwehr.',
+      lead: 'Die Zylinder Ihrer Objektschließung und die Schlüsselsätze für das Depot stellen wir nach Ihrem Schließplan zusammen. Ersatzzylinder und Nachschlüssel Ihrer Anlage fertigen wir nur gegen die Sicherungskarte. Für die Feuerwehrschließung bleibt es beim Weg über Freigabe und Ortstermin.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {
