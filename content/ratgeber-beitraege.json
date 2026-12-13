@@ -485,6 +485,482 @@
         ]
       },
       "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "zylinder-sicherheitsmerkmale",
+      "slug": "zylinder-sicherheitsmerkmale",
+      "title": "Sicherer Profilzylinder: Merkmale, die Sie prüfen",
+      "excerpt": "Bohrschutz, Ziehschutz und Verschlusssicherheit sind verschiedene Merkmale. Wir zeigen, wie Sie sie unterscheiden, was die Norm DIN EN 1303 bewertet und was ein Zylinder ohne Schutzbeschlag nicht leistet. Am Ende wissen Sie, welche Angaben Sie vor dem Angebot brauchen.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Bohrschutz, Ziehschutz und Verschlusssicherheit unterscheiden",
+          "text": "Drei Begriffe begegnen Ihnen bei Zylindern immer wieder, und sie meinen Verschiedenes. Bohrschutz erschwert das Aufbohren. Dafür sitzen gehärtete Stifte oder Einlagen im Zylinder, an denen ein Bohrer stumpf wird oder abgleitet. Ziehschutz erschwert, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen. Er entsteht durch gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung. Verschlusssicherheit ist ein anderes Merkmal. Sie beschreibt, wie gut ein Zylinder seinen Schlüssel von anderen unterscheidet. Der Widerstand gegen Aufbohren oder Ziehen wird davon getrennt bewertet. Lässt sich der Beschlag abschrauben oder gibt das Schloss nach, hilft der Ziehschutz wenig.",
+          "quelle": [
+            "content/lexikon.json#bohrschutz",
+            "content/lexikon.json#ziehschutz",
+            "content/lexikon.json#verschlusssicherheit"
+          ]
+        },
+        {
+          "heading": "Die Norm bewertet den Angriffswiderstand gesondert",
+          "text": "Die europäische Norm DIN EN 1303 ist die Prüfgrundlage für Schließzylinder. Ihre Titelteile lauten Schlösser und Baubeschläge, Schließzylinder und Hauptschlüsselanlagen (HS-Anlagen) für Schlösser sowie Anforderungen und Prüfverfahren. Sie bewertet den Widerstand gegen Aufbohren, Ziehen und andere Gewalt als Angriffswiderstand. Verschlusssicherheit ist ein Merkmal in der Klassifizierung von Schließzylindern nach DIN EN 1303. Welche Klassen ein Zylinder erreicht, nennt der Hersteller in seinen Unterlagen. Die Ausgabe von August 2026 erweitert den Anwendungsbereich auf Schließzylinder in Schließanlagen, etwa in Hauptschlüsselanlagen. Fragen Sie deshalb beim Kauf, nach welcher Ausgabe der Norm der Zylinder geprüft ist.",
+          "quelle": [
+            "content/normen.json#din-en-1303",
+            "content/lexikon.json#bohrschutz",
+            "content/lexikon.json#verschlusssicherheit"
+          ]
+        },
+        {
+          "heading": "Geschütztes Profil nur mit Sicherungskarte nachbestellen",
+          "text": "Bei einem geschützten Profil hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, etwa durch ein Patent. Passende Rohlinge sind dann nicht frei erhältlich. Nachschlüssel gibt es nur mit Nachweis, meist mit der Sicherungskarte. Die Sicherungskarte gehört zu Zylindern mit geschütztem Profil. Auf ihr steht die Nummer, nach der Nachschlüssel gefertigt werden. Die Karte ist zugleich der Nachweis, dass Sie Nachschlüssel bestellen dürfen. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Wie lange der Schutz gilt, hängt vom Hersteller und vom System ab. Ein Patent läuft nach einer festen Zeit aus.",
+          "quelle": [
+            "content/lexikon.json#geschuetztes-profil",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/berater/themen/berechtigungsnachweis.md"
+          ]
+        },
+        {
+          "heading": "Die Not- und Gefahrenfunktion ist eine eigene Eigenschaft",
+          "text": "Mit Not- und Gefahrenfunktion lässt sich ein Doppelzylinder von außen aufschließen, auch wenn innen ein Schlüssel steckt. Bei der üblichen Ausführung geht das nicht. Sinnvoll ist die Funktion an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Je nach Ausführung wirkt sie auf einer oder auf beiden Seiten. Nicht jede Funktion gibt es für jede Bauform. Die Funktion legen Sie für jede Tür einzeln im Konfigurator fest. Setzen Sie einen Antrieb auf den vorhandenen Zylinder, braucht er diese Funktion. Freilauf brauchen manche Panikschlösser und Getriebeschlösser an Fluchttüren.",
+          "quelle": [
+            "content/lexikon.json#not-und-gefahrenfunktion",
+            "content/lexikon.json#freilauf",
+            "content/tutorials.json#not-und-gefahrenfunktion"
+          ]
+        },
+        {
+          "heading": "Der Überstand am Beschlag bestimmt die Angriffsfläche",
+          "text": "Der Zylinderüberstand ist der Teil, der außen über den Beschlag hinaussteht. Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Am besten schließt er außen bündig mit dem Schutzbeschlag ab. Ein weit überstehender Zylinder bietet beim Ziehen Angriffsfläche. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Deshalb messen Sie Maß A und Maß B vor der Bestellung. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Steht der Zylinder mehr als 3 Millimeter über, braucht es einen Schutzbeschlag.",
+          "quelle": [
+            "content/lexikon.json#zylinderueberstand",
+            "content/lexikon.json#ziehschutz",
+            "content/lexikon.json#mass-a-und-b",
+            "content/berater/themen/zylinder-messen.md",
+            "content/tutorials.json#profilzylinder-messen"
+          ]
+        },
+        {
+          "heading": "Schutzbeschlag mit Zylinderabdeckung schützt den Kern",
+          "text": "Ein Schutzbeschlag ist ein verstärkter Beschlag außen an der Tür. Er umgibt den Zylinder und schützt Zylinder und Schloss vor Ziehen und Abbrechen. Verschraubt wird er von innen durch die Tür, damit sich das Außenschild nicht abschrauben lässt. Manche Schutzbeschläge haben eine Zylinderabdeckung. Sie deckt die Stirnseite bis auf den Schlüsselkanal ab und erschwert, den Kern herauszuziehen. Man spricht dann von Kernziehschutz. Die Norm teilt Schutzbeschläge in vier Klassen der Einbruchhemmung ein, ES 0 bis ES 3. An der Klasse erkennen Sie, für welche Stufe der Einbruchhemmung ein Schutzbeschlag geprüft ist. Ob Beschlag und Abdeckung passen, hängt von Tür und Zylinderlänge ab.",
+          "quelle": [
+            "content/lexikon.json#schutzbeschlag",
+            "content/lexikon.json#zylinderabdeckung",
+            "content/normen.json#din-18257"
+          ]
+        },
+        {
+          "heading": "Was der Zylinder allein nicht leistet",
+          "text": "Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt. Ebenso wenig hilft er, wenn sich der Beschlag von außen abschrauben lässt. Ziehschutz wirkt nur zusammen mit der ganzen Tür. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag. Die Norm ist eine Prüfgrundlage und kein Gesetz.",
+          "quelle": [
+            "content/lexikon.json#bohrschutz",
+            "content/lexikon.json#ziehschutz",
+            "content/lexikon.json#schutzbeschlag",
+            "content/lexikon.json#zylinderabdeckung",
+            "content/lexikon.json#verschlusssicherheit"
+          ]
+        },
+        {
+          "heading": "Diese Angaben brauchen Sie vor dem Angebot",
+          "text": "Notieren Sie Maß A und Maß B getrennt, je Tür. Denken Sie außerdem an die Funktion, die Sie brauchen. Planen Sie einen neuen Beschlag zusammen mit dem Zylinder, denn ob Beschlag und Abdeckung passen, hängt von Tür und Zylinderlänge ab. Fragen Sie nach der Norm und der Klasse des Zylinders, die der Hersteller nennt. Wer geschützte Schlüssel nachbestellt, hält die Sicherungskarte bereit. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
+          "quelle": [
+            "content/lexikon.json#profilzylinder",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen",
+            "content/normen.json#din-en-1303",
+            "content/lexikon.json#verschlusssicherheit",
+            "content/lexikon.json#sicherungskarte"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Sicherer Profilzylinder: Merkmale, die Sie prüfen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/tuer-und-schliesstechnik/profilzylinder-und-spezialzylinder",
+        "label": "Profilzylinder und Spezialzylinder"
+      },
+      "seo": {
+        "title": "Sicherer Profilzylinder: Merkmale und Prüfung",
+        "description": "Bohrschutz, Ziehschutz, Verschlusssicherheit, DIN EN 1303, Schutzbeschlag und Überstand: so erkennen Sie einen sicheren Profilzylinder.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber/zylinder-richtig-ausmessen",
+            "label": "Zylinder richtig ausmessen"
+          },
+          {
+            "href": "/tuer-und-schliesstechnik/schutzbeschlaege",
+            "label": "Schutzbeschläge"
+          },
+          {
+            "href": "/informationsportal/lexikon#begriff-ziehschutz",
+            "label": "Lexikon: Ziehschutz"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "gleichschliessend-haus-und-garage",
+      "slug": "gleichschliessend-haus-und-garage",
+      "title": "Gleichschließende Zylinder: ein Schlüssel für Haus und Garage",
+      "excerpt": "Haustür, Nebentür und Garage lassen sich mit einem Schlüssel öffnen. Wir erklären, wie Sie jede Tür einzeln messen, welche Bauform wohin passt, wie der Konfigurator abläuft und wo die Grenze zur Schließanlage liegt.",
+      "topic": "gleichschliessende-zylinder",
+      "body": [
+        {
+          "heading": "Gleichschließend heißt ein Schlüssel für jede Tür",
+          "text": "Gleichschließende Zylinder haben alle dieselbe Schließung. Mehrere Zylinder lassen sich mit demselben Schlüssel schließen. Jeder mitgelieferte Schlüssel öffnet jede Tür der Bestellung. Wichtig ist, dass alle Zylinder zusammen gefertigt werden. Alle Zylinder einer Schließung kommen vom selben Hersteller. Die Zylinder dürfen verschiedene Bauformen und Längen haben, etwa für Haustür und Kellertür. Die Bauform wählen Sie für jede Tür getrennt. Für die Gleichschließung zählt nicht die Bauform, sondern dass alle Zylinder aus derselben Bestellung stammen. Sie brauchen dann nur noch einen Schlüssel statt eines ganzen Bundes.",
+          "quelle": [
+            "content/lexikon.json#gleichschliessend",
+            "content/berater/themen/gleichschliessende-zylinder.md",
+            "content/berater/themen/gleichschliessende-konfigurator.md",
+            "content/tutorials.json#was-bedeutet-gleichschliessend"
+          ]
+        },
+        {
+          "heading": "Jede Tür einzeln ausmessen",
+          "text": "Messen Sie jeden vorhandenen Zylinder einzeln aus. Gemessen wird immer ab der Mitte der Stulpschraube. Die Stulpschraube hält den Profilzylinder im Schloss und sitzt in der schmalen Kante der Tür. Ihre Mitte ist der Bezugspunkt beim Messen. Maß A reicht nach außen, Maß B nach innen. Die Angabe 31/40 bedeutet 31 Millimeter außen und 40 Millimeter innen. Türstärke und Beschlag können sich unterscheiden. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Notieren Sie die Maße getrennt und in dieser Reihenfolge, auch wenn Sie die Gesamtlänge schon kennen. Für die Bestellung brauchen wir beide Maße.",
+          "quelle": [
+            "content/lexikon.json#mass-a-und-b",
+            "content/lexikon.json#stulpschraube",
+            "content/berater/themen/zylinder-messen.md",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen",
+            "content/tutorials.json#profilzylinder-messen"
+          ]
+        },
+        {
+          "heading": "Bauform je Tür passend wählen",
+          "text": "Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Er ist die übliche Bauform für Haustüren, Wohnungstüren und Nebentüren. Bei der üblichen Ausführung lässt sich von außen nicht aufschließen, solange innen ein Schlüssel steckt. Ein Knaufzylinder hat auf einer Seite einen Drehknauf, meist innen, und Maß B ist dann die Knaufseite. Bei Türen mit Glasausschnitt in Griffweite ist ein Knauf nicht in jedem Fall die sicherere Wahl, denn eine eingeschlagene Scheibe erlaubt, den Knauf von außen zu drehen. Ein Halbzylinder hat nur einen Schlüsselkanal und sitzt etwa an Garagentoren oder Technikschränken. Sehen Sie vor dem Messen nach, welche Bauform in Ihrer Tür sitzt.",
+          "quelle": [
+            "content/lexikon.json#doppelzylinder",
+            "content/lexikon.json#knaufzylinder",
+            "content/lexikon.json#halbzylinder",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen"
+          ]
+        },
+        {
+          "heading": "Typische Fehler beim Messen vermeiden",
+          "text": "Ein zu kurzer Zylinder lässt sich nicht sicher bedienen. Ein zu langer steht über und bietet unnötig Angriffsfläche. Außen sollte er höchstens 3 Millimeter überstehen. Steht er mehr über, braucht es einen Schutzbeschlag. Ein Maß B gibt es beim Halbzylinder nicht. Gemessen wird er deshalb nur auf der Schlüsselseite, von der Mitte der Stulpschraube bis zum Ende. Zum Ausbau drehen Sie die Stulpschraube heraus und den Schlüssel ein kleines Stück, bis der Schließbart nicht mehr übersteht. Der Schließbart gehört zum Zylinder. Den ausgebauten Zylinder messen Sie an einem Lineal von der Mitte des Gewindes bis zu beiden Enden.",
+          "quelle": [
+            "content/lexikon.json#halbzylinder",
+            "content/lexikon.json#stulpschraube",
+            "content/lexikon.json#schliessbart",
+            "content/berater/themen/zylinder-messen.md",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen"
+          ]
+        },
+        {
+          "heading": "Der Konfigurator führt Schritt für Schritt",
+          "text": "Der Konfigurator führt in Schritten durch die Zusammenstellung: Hersteller wählen, Zylinder zusammenstellen, gemeinsame Schlüssel, Schutz und Optionen, spätere Erweiterung sowie Prüfen und in den Warenkorb legen. Bitte prüfen Sie vor allem die Maße, denn die Zylinder werden nach Ihren Angaben gefertigt. Für jede Tür legen Sie eine eigene Position an. Bauform, Maße und Stückzahl bestimmen Sie je Position getrennt. Die Funktion legen Sie für jede Tür fest. Ist der Preis einer Position noch offen, steht dort auf Anfrage, und Sie erhalten ein Angebot. Liegt eine Zusammenstellung als Link vor, lässt sie sich übernehmen.",
+          "quelle": [
+            "content/berater/themen/gleichschliessende-konfigurator.md",
+            "content/tutorials.json#not-und-gefahrenfunktion"
+          ]
+        },
+        {
+          "heading": "Gemeinsame Schlüssel vor der Bestellung festlegen",
+          "text": "Die Zahl der Schlüssel legen Sie im zweiten Schritt des Konfigurators fest, also vor dem Prüfen und dem Warenkorb. Ein Teil der Schlüssel ist im Grundpreis enthalten, weitere werden zusätzlich berechnet. Ein Hinweis im Konfigurator hebt hervor, dass alle Schlüssel gleichwertig sind. Eine Gleichschließung unterscheidet nicht zwischen Personen. Schutz und Optionen sind freiwillig, Sie können auch ohne Zusatzoption bestellen. Im Schritt zur späteren Erweiterung legen Sie fest, ob die Schließung so hinterlegt wird, dass weitere Zylinder später dazu passen.",
+          "quelle": [
+            "content/berater/themen/gleichschliessende-konfigurator.md",
+            "content/berater/themen/gleichschliessende-zylinder.md",
+            "content/lexikon.json#gleichschliessend"
+          ]
+        },
+        {
+          "heading": "Nachbestellung mit hinterlegter Schließung",
+          "text": "Weitere Zylinder mit derselben Schließung gibt es später, wenn wir Ihre Schließung hinterlegen. Das wählen Sie im Konfigurator als Option aus. Ohne Hinterlegung bestellen ist ebenfalls möglich. Eine Nachbestellung ist ein Nachschlüssel oder ein weiterer Zylinder, den Sie zu einer vorhandenen Anlage bestellen. Für Nachschlüssel gilt der Nachweis der Berechtigung. Bei geschützten Profilen ist das meist die Sicherungskarte. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Nachbestellungen zu einer vorhandenen Sicherungskarte nehmen wir zunächst als Anfrage auf.",
+          "quelle": [
+            "content/berater/themen/gleichschliessende-zylinder.md",
+            "content/berater/themen/gleichschliessende-konfigurator.md",
+            "content/lexikon.json#nachbestellung",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#berechtigungsnachweis"
+          ]
+        },
+        {
+          "heading": "Wann eine Schließanlage die bessere Wahl ist",
+          "text": "Eine Schließanlage ist eine Gruppe von Zylindern und Schlüsseln, die aufeinander abgestimmt sind. Sobald nicht mehr jede Person überall hinein soll, brauchen Sie eine Schließanlage. In einer Schließanlage öffnet jeder Schlüssel genau die Türen, die ihm zugeordnet sind. Welcher Schlüssel welche Tür öffnet, steht im Schließplan. Welche Form passt, hängt davon ab, wer welche Türen öffnen soll. Zur Anlage gehört eine Sicherungskarte, mit der Sie Nachschlüssel und weitere Zylinder bestellen. Übliche Formen sind die Gleichschließung, die Zentralschlossanlage, die Hauptschlüsselanlage und die Generalhauptschlüsselanlage.",
+          "quelle": [
+            "content/lexikon.json#schliessanlage",
+            "content/lexikon.json#gleichschliessend",
+            "content/berater/themen/gleichschliessende-zylinder.md",
+            "content/lexikon.json#sicherungskarte"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Gleichschließende Zylinder: ein Schlüssel für Haus und Garage",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/gleichschliessende-zylinder/konfigurator",
+        "label": "Zylinder zusammenstellen"
+      },
+      "seo": {
+        "title": "Gleichschließende Zylinder für Haus und Garage",
+        "description": "Ein Schlüssel für Haustür, Nebentür und Garage: Maße je Tür, Bauform, Konfigurator, Nachbestellung und Grenze zur Schließanlage.",
+        "internalLinks": [
+          {
+            "href": "/gleichschliessende-zylinder",
+            "label": "Gleichschließende Zylinder"
+          },
+          {
+            "href": "/ratgeber/welche-schliessanlage-passt",
+            "label": "Welche Schließanlage passt"
+          },
+          {
+            "href": "/ratgeber/zylinder-richtig-ausmessen",
+            "label": "Zylinder richtig ausmessen"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "knaufzylinder-oder-doppelzylinder",
+      "slug": "knaufzylinder-oder-doppelzylinder",
+      "title": "Knaufzylinder oder Doppelzylinder: Wo welcher passt",
+      "excerpt": "Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen, ein Knaufzylinder hat auf einer Seite einen Drehknauf, meist innen. Dieser Beitrag zeigt, wo welche Bauform passt, was die Not- und Gefahrenfunktion leistet und wie Sie Maß A und Maß B auf der Knaufseite messen.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Doppelzylinder und Knaufzylinder unterscheiden sich auf einer Seite",
+          "text": "Doppelzylinder und Knaufzylinder sind beide Profilzylinder. Der Unterschied liegt auf der zweiten Seite. Ein Doppelzylinder lässt sich von beiden Seiten mit einem Schlüssel bedienen. Ein Knaufzylinder hat auf einer Seite einen Schlüssel und auf der anderen einen Drehknauf, meist innen. Sehen Sie deshalb an Ihrer Tür nach, was auf der Innenseite sitzt. Lässt sich die Innenseite mit einem Schlüssel bedienen, ist das ein Doppelzylinder. Ist dort ein Drehknauf montiert, handelt es sich um einen Knaufzylinder. Bestellen Sie erst, wenn Sie diese Frage für jede Tür beantwortet haben. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
+          "quelle": [
+            "content/lexikon.json#profilzylinder",
+            "content/lexikon.json#doppelzylinder",
+            "content/lexikon.json#knaufzylinder"
+          ]
+        },
+        {
+          "heading": "Der Doppelzylinder passt an Haus-, Wohnungs- und Nebentüren",
+          "text": "Der Doppelzylinder ist die übliche Bauform für Haus-, Wohnungs- und Nebentüren. Bestellt wird er mit zwei Längen: Maß A nach außen und Maß B nach innen. Der Halbzylinder hat dagegen nur einen Schlüsselkanal und wird nur von einer Seite bedient. Er sitzt etwa an Garagentoren, Technikschränken oder Nebenklappen, also dort, wo nur eine Seite einen Schlüssel braucht. Wer innen einen Drehknauf möchte, wählt den Knaufzylinder.",
+          "quelle": [
+            "content/lexikon.json#doppelzylinder",
+            "content/lexikon.json#halbzylinder",
+            "content/lexikon.json#knaufzylinder"
+          ]
+        },
+        {
+          "heading": "Der Knauf innen bedient die Tür ohne Schlüssel",
+          "text": "Der Knauf sitzt bei einem Knaufzylinder meist innen. Von innen schließen Sie damit ohne Schlüssel auf und ab. Außen bleibt der Schlüssel die einzige Bedienung. Prüfen Sie deshalb vor dem Kauf, auf welcher Seite Sie den Schlüssel brauchen und auf welcher Seite der Knauf genügt. Wer die Tür von innen ohne Schlüssel bedienen will, braucht also den Knauf auf dieser Seite. Notieren Sie diese Entscheidung zusammen mit den Maßen, damit die Bestellung eindeutig ist.",
+          "quelle": [
+            "content/lexikon.json#knaufzylinder",
+            "content/lexikon.json#doppelzylinder"
+          ]
+        },
+        {
+          "heading": "Die Not- und Gefahrenfunktion öffnet von außen bei steckendem Schlüssel",
+          "text": "Mit Not- und Gefahrenfunktion lässt sich ein Doppelzylinder von außen aufschließen, auch wenn innen ein Schlüssel steckt. Ohne die Funktion kann ein innen steckender Schlüssel das Aufschließen von außen verhindern. Die Funktion ist sinnvoll an Wohnungstüren, in Pflegesituationen und überall dort, wo im Notfall jemand von außen öffnen muss. Auch ein Antrieb, der auf den vorhandenen Zylinder gesetzt wird, braucht einen Zylinder mit dieser Funktion. Je nach Ausführung wirkt sie auf einer oder auf beiden Seiten. Die Funktion legen Sie im Konfigurator für jede Tür fest, denn nicht jede Funktion gibt es für jede Bauform.",
+          "quelle": [
+            "content/lexikon.json#not-und-gefahrenfunktion",
+            "content/lexikon.json#doppelzylinder",
+            "content/tutorials.json#not-und-gefahrenfunktion",
+            "content/berater/themen/schliessart-und-gefahrenfunktion.md"
+          ]
+        },
+        {
+          "heading": "Der Freilauf gehört zu Panikschlössern und ist nicht die Gefahrenfunktion",
+          "text": "Der Freilauf ist eine andere Funktion als die Not- und Gefahrenfunktion. Bei einem Zylinder mit Freilauf ist der Schließbart vom Kern entkoppelt, solange kein Schlüssel steckt. Er dreht sich dann frei und kann das Schloss nicht blockieren. Gebraucht wird das bei manchen Panikschlössern und Getriebeschlössern an Fluchttüren, denn dort darf der Schließbart beim Öffnen von innen nicht im Weg stehen. Bleibt ein Schlüssel stecken, kann der Schließbart die Funktion wieder blockieren. Nicht jeder Zylinder passt in jedes Panikschloss. Welcher Zylinder passt, steht in den Unterlagen des Schlossherstellers. Im Zweifel beraten wir Sie unter Panik- und Fluchttürtechnik.",
+          "quelle": [
+            "content/lexikon.json#freilauf",
+            "content/lexikon.json#panikschloss",
+            "content/lexikon.json#not-und-gefahrenfunktion",
+            "src/app/(site)/informationsportal/selbst-gemacht/page.tsx"
+          ]
+        },
+        {
+          "heading": "Fluchttüren müssen sich von innen jederzeit öffnen lassen",
+          "text": "Eine Fluchttür muss sich im Notfall von innen jederzeit öffnen lassen, auch wenn sie von außen verschlossen ist. Für Arbeitsstätten gilt: Solange Beschäftigte da sind, muss sie sich von innen ohne besondere Hilfsmittel leicht öffnen lassen. Ein Panikschloss öffnet von innen über Drücker oder Stange, auch wenn die Tür abgeschlossen ist. Wie sich die Tür von außen verhält, legt die Panikfunktion fest. Hersteller bezeichnen diese Funktionen mit Buchstaben. Bei Zylindern meint die Panikfunktion meist, dass sich der Zylinder für Panikschlösser eignet. Wir prüfen Ihre Tür vor Ort und stimmen die Technik darauf ab.",
+          "quelle": [
+            "content/lexikon.json#fluchttuer",
+            "content/lexikon.json#panikschloss",
+            "content/lexikon.json#panikfunktion"
+          ]
+        },
+        {
+          "heading": "Glas in der Tür verlangt einen Blick auf den Knauf",
+          "text": "Bei Türen mit Glasausschnitt in Griffweite ist ein Knauf nicht in jedem Fall die sicherere Wahl. Durch eine eingeschlagene Scheibe ließe sich der Knauf von außen drehen. Prüfen Sie deshalb, wie weit der Glasausschnitt reicht und ob man von dort an den Knauf kommt. Ein guter Zylinder hilft wenig, wenn das Schloss beim Hebeln nachgibt oder sich der Beschlag von außen abschrauben lässt. Bohrschutz wirkt am besten zusammen mit einem passenden Schutzbeschlag. Ziehschutz wirkt nur zusammen mit der ganzen Tür. Denken Sie die Glasfläche deshalb zusammen mit Schloss, Beschlag und Zylinder.",
+          "quelle": [
+            "content/lexikon.json#knaufzylinder",
+            "content/lexikon.json#bohrschutz",
+            "content/lexikon.json#ziehschutz"
+          ]
+        },
+        {
+          "heading": "Maß A und Maß B auf der Knaufseite messen",
+          "text": "Beide Maße messen Sie ab der Mitte der Stulpschraube. Die Stulpschraube sitzt in der schmalen Kante der Tür, im Stulp des Einsteckschlosses. Maß A ist die Schlüsselseite außen. Maß B ist die Knaufseite innen. Öffnen Sie die Tür und messen Sie mit Lineal oder Zollstock von der Schraubenmitte bis zum Ende des Zylinders, einmal außen und einmal innen. Notieren Sie beide Werte getrennt. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Messen Sie jede Tür einzeln, denn Türstärke und Beschlag können sich unterscheiden.",
+          "quelle": [
+            "content/lexikon.json#knaufzylinder",
+            "content/lexikon.json#stulpschraube",
+            "content/tutorials.json#profilzylinder-messen",
+            "content/berater/themen/zylinder-messen.md",
+            "content/lexikon.json#mass-a-und-b"
+          ]
+        },
+        {
+          "heading": "Steht der Zylinder zu weit vor, hilft ein Schutzbeschlag",
+          "text": "Außen sollte der Zylinder höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zu langer Zylinder bietet Angriffsfläche, ein zu kurzer lässt sich nicht sicher bedienen. Steht der Zylinder weiter vor, braucht es einen Schutzbeschlag. Das ist ein verstärkter Beschlag außen an der Tür. Ziehschutz erschwert es, den Zylinder oder seinen Kern mit Gewalt aus der Tür zu ziehen. Das gelingt über gehärtete Teile im Zylinder oder von außen über Sicherheitsrosetten und Schutzbeschläge mit Zylinderabdeckung.",
+          "quelle": [
+            "content/guides.json#zylinder-richtig-ausmessen",
+            "content/lexikon.json#mass-a-und-b",
+            "content/lexikon.json#ziehschutz"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Knaufzylinder oder Doppelzylinder: Wo welcher passt",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/gleichschliessende-zylinder/konfigurator",
+        "label": "Zylinder zusammenstellen"
+      },
+      "seo": {
+        "title": "Knaufzylinder oder Doppelzylinder: Unterschiede",
+        "description": "Doppelzylinder oder Knaufzylinder: Wo welcher passt, was die Not- und Gefahrenfunktion leistet und wie Sie Maß A und Maß B auf der Knaufseite messen.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber/zylinder-richtig-ausmessen",
+            "label": "Zylinder richtig ausmessen"
+          },
+          {
+            "href": "/tutorials/not-und-gefahrenfunktion",
+            "label": "Not- und Gefahrenfunktion erklärt"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "profilzylinder-wechseln",
+      "slug": "profilzylinder-wechseln",
+      "title": "Profilzylinder wechseln: Messen, Ausbauen, Prüfen",
+      "excerpt": "Ein Profilzylinder lässt sich selbst wechseln, wenn Sie vorher Maß A und Maß B richtig nehmen. Dieser Beitrag führt Sie von der Messung über den Ausbau bis zur Prüfung. Er zeigt auch, wann Sie besser vor Ort beraten werden und wann ein geschütztes Profil den Nachweis verlangt.",
+      "topic": "tuer-und-schliesstechnik",
+      "body": [
+        {
+          "heading": "Die Bauform klären, bevor Sie messen",
+          "text": "Einen Profilzylinder gibt es als Doppelzylinder, Knaufzylinder und Halbzylinder. Welche Bauform in Ihrer Tür sitzt, bestimmt, was Sie messen. Beim Doppelzylinder und beim Knaufzylinder messen Sie zwei Längen, Maß A außen und Maß B innen. Beim Halbzylinder gibt es nur die Schlüsselseite, also nur Maß A. Der Schließbart sitzt beim Doppelzylinder in der Mitte, beim Halbzylinder am Ende. Ein Knaufzylinder hat meist innen einen Drehknauf, und Maß B ist dann die Knaufseite. Für die Bestellung zählen Bauform, Länge nach Maß A und Maß B und die gewünschten Funktionen.",
+          "quelle": [
+            "content/lexikon.json#profilzylinder",
+            "content/lexikon.json#halbzylinder",
+            "content/lexikon.json#knaufzylinder",
+            "content/lexikon.json#schliessbart",
+            "content/lexikon.json#mass-a-und-b"
+          ]
+        },
+        {
+          "heading": "Maß A und Maß B ab der Stulpschraube messen",
+          "text": "Die Länge eines Profilzylinders wird mit zwei Zahlen angegeben, zuerst außen, dann innen. Gemessen wird ab der Mitte der Stulpschraube: Maß A nach außen, Maß B nach innen. Die Stulpschraube sitzt in der schmalen Kante der Tür und hält den Zylinder im Schloss. Messen Sie mit Lineal oder Zollstock von ihrer Mitte bis zum Ende des Zylinders auf beiden Seiten. Liegt ein Wert zwischen zwei lieferbaren Längen, nehmen Sie die nächste längere. Jede Tür messen Sie einzeln, denn Türstärke und Beschlag können sich unterscheiden. Notieren Sie die Maße deshalb immer getrennt und in dieser Reihenfolge, auch wenn Sie die Gesamtlänge schon kennen.",
+          "quelle": [
+            "content/lexikon.json#stulpschraube",
+            "content/lexikon.json#mass-a-und-b",
+            "content/guides.json#zylinder-richtig-ausmessen",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen",
+            "content/tutorials.json#profilzylinder-messen"
+          ]
+        },
+        {
+          "heading": "Stulpschraube lösen und den alten Zylinder ziehen",
+          "text": "Lassen Sie die Tür während der ganzen Arbeit offen, damit Sie sich nicht aussperren. Dann drehen Sie die Stulpschraube in der Stirnseite der Tür ganz heraus. Stecken Sie den Schlüssel des alten Zylinders ein und drehen Sie ihn ein kleines Stück, bis der Schließbart nicht mehr übersteht. Dann lässt sich der Zylinder am Schlüssel herausziehen. Klemmt er, bewegen Sie den Schlüssel leicht hin und her. Nötig sind ein Schraubendreher, der genau in die Stulpschraube passt, der Schlüssel des alten Zylinders und der neue Zylinder mit den gemessenen Maßen A und B.",
+          "quelle": [
+            "content/lexikon.json#stulpschraube",
+            "content/lexikon.json#schliessbart",
+            "content/berater/themen/selbst-gemacht.md",
+            "src/app/(site)/informationsportal/selbst-gemacht/page.tsx"
+          ]
+        },
+        {
+          "heading": "Den neuen Zylinder mit dem Schließbart ausrichten",
+          "text": "Bringen Sie den Schließbart des neuen Zylinders mit seinem Schlüssel in dieselbe Stellung. Der Schließbart ist der drehbare Mitnehmer am Zylinder und gehört zum Zylinder, nicht zum Bart am Schlüssel. Zum Einbau drehen Sie den Schlüssel des neuen Zylinders ein kleines Stück, bis der Schließbart nicht übersteht. Schieben Sie den Zylinder so ein, dass Maß A nach außen zeigt. Dann drehen Sie die Stulpschraube wieder ein und ziehen sie fest, aber ohne Gewalt. Die Schraube greift in das Gewinde im Steg des Zylinders.",
+          "quelle": [
+            "content/lexikon.json#schliessbart",
+            "content/lexikon.json#stulpschraube",
+            "content/lexikon.json#mass-a-und-b",
+            "src/app/(site)/informationsportal/selbst-gemacht/page.tsx"
+          ]
+        },
+        {
+          "heading": "Vor dem Schließen der Tür prüfen",
+          "text": "Prüfen Sie den Zylinder, bevor Sie die Tür schließen. Lassen Sie die Tür dazu offen und drehen Sie den Schlüssel von beiden Seiten. Riegel und Falle müssen sich ganz ausfahren und wieder einfahren lassen. Erst wenn beides funktioniert, schließen Sie die Tür. Dreht der Schlüssel den Kern, nimmt der Kern den Schließbart mit, und der Schließbart bewegt im Schloss den Riegel. Die Prüfung von beiden Seiten zeigt also, ob diese Kette funktioniert. Ein Halbzylinder wird nur von einer Seite bedient, dort prüfen Sie also nur diese Seite.",
+          "quelle": [
+            "content/lexikon.json#schliessbart",
+            "content/lexikon.json#halbzylinder",
+            "src/app/(site)/informationsportal/selbst-gemacht/page.tsx"
+          ]
+        },
+        {
+          "heading": "Typische Fehler beim Wechsel",
+          "text": "Ein Fehler ist ein falsches Maß. Ein zu kurzer Zylinder lässt sich nicht sicher bedienen, ein zu langer bietet Angriffsfläche. Außen sollte er höchstens 3 Millimeter über den Beschlag hinausstehen. Ein zweiter Fehler sind Maße, die Sie für eine Tür genommen und auf eine andere übertragen. Ein dritter Fehler betrifft den Schlüssel. Geht er schwer, liegt es oft am Schmutz im Zylinder. Viele Hersteller bieten ein eigenes Pflegemittel an, und welches zu Ihrem Zylinder passt, steht in der Pflegeanleitung. Öl und Fett eignen sich meist nicht, weil Staub daran haften bleibt.",
+          "quelle": [
+            "content/lexikon.json#mass-a-und-b",
+            "content/lexikon.json#ziehschutz",
+            "content/ratgeber-vertiefung.json#zylinder-richtig-ausmessen",
+            "src/app/(site)/informationsportal/selbst-gemacht/page.tsx"
+          ]
+        },
+        {
+          "heading": "Wann Sie uns besser vor Ort holen",
+          "text": "Gehört die Tür zu einer Schließanlage, etwa im Mehrfamilienhaus oder im Betrieb, muss der neue Zylinder zur Anlage passen. Sprechen Sie vorher mit der Hausverwaltung oder der Stelle, die die Anlage verwaltet. In einer Mietwohnung klären Sie den Tausch vorher mit der Vermieterin oder dem Vermieter. An Türen mit Panikschloss und an Feuerschutztüren passt nicht jeder Zylinder. Welche Zylinder geeignet sind, steht in den Unterlagen des Herstellers von Schloss oder Tür. Solange Beschäftigte da sind, muss sich eine Fluchttür von innen ohne besondere Hilfsmittel leicht öffnen lassen. Dann prüfen wir Ihre Tür vor Ort. Änderungen klären wir vorher mit Ihnen.",
+          "quelle": [
+            "content/lexikon.json#schliessanlage",
+            "content/lexikon.json#panikschloss",
+            "content/lexikon.json#fluchttuer",
+            "src/app/(site)/informationsportal/selbst-gemacht/page.tsx"
+          ]
+        },
+        {
+          "heading": "Bei geschütztem Profil braucht es die Sicherungskarte",
+          "text": "Manche Zylinder haben ein geschütztes Profil. Dann hat der Hersteller die Form des Schlüssels rechtlich schützen lassen, und passende Rohlinge sind nicht frei erhältlich. Manche Schlüssel lassen sich nur über den Hersteller beschaffen. Nachschlüssel gibt es dort nur mit Nachweis, meist mit der Sicherungskarte. Bewahren Sie die Karte getrennt von den Schlüsseln auf. Ohne Karte ist eine Nachbestellung in der Regel nicht möglich. Der Berechtigungsnachweis soll verhindern, dass Unbefugte Nachschlüssel bekommen. Das schützt Sie und uns.",
+          "quelle": [
+            "content/lexikon.json#geschuetztes-profil",
+            "content/lexikon.json#sicherungskarte",
+            "content/lexikon.json#berechtigungsnachweis",
+            "content/berater/themen/berechtigungsnachweis.md"
+          ]
+        }
+      ],
+      "image": {
+        "motif": "Beitragsbild: Profilzylinder wechseln: Messen, Ausbauen, Prüfen",
+        "ratio": "16/9"
+      },
+      "nextStep": {
+        "href": "/gleichschliessende-zylinder/konfigurator",
+        "label": "Zylinder zusammenstellen"
+      },
+      "seo": {
+        "title": "Profilzylinder wechseln: Schritt für Schritt",
+        "description": "So wechseln Sie einen Profilzylinder: Maß A und Maß B messen, Stulpschraube lösen, neuen Zylinder einsetzen und prüfen, bevor Sie die Tür schließen.",
+        "internalLinks": [
+          {
+            "href": "/ratgeber/zylinder-richtig-ausmessen",
+            "label": "Zylinder richtig ausmessen"
+          },
+          {
+            "href": "/tutorials/profilzylinder-messen",
+            "label": "Profilzylinder messen"
+          },
+          {
+            "href": "/ratgeber",
+            "label": "Alle Ratgeber"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-13T00:00:00.000Z"
     }
   ]
 }
