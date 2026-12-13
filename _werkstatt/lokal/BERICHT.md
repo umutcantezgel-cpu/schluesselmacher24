@@ -611,3 +611,112 @@ Eigene Abrufe dieser Sitzung: eine HEAD-Abfrage auf wohnstaette-krefeld.de zur e
 | onpage (`--nur`) | je 1 Seite, Wert 100, rot 0, gelb 0; Wörter im Hauptteil Braunschweig 1941, Kiel 2129, Freiburg 2367, Rostock 2101, Oberhausen 2232, Potsdam 1597, Krefeld 1692 |
 | Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
 | Gleiche Sätze (Verhältnis ab 0,75) | nur Linktexte und kurze Einheiten |
+
+## Wellen 9 bis 13 · Saarbrücken, Mülheim an der Ruhr, Hamm, Oldenburg (Oldb), Leverkusen, Osnabrück, Regensburg, Paderborn, Heidelberg, Heilbronn, Pforzheim, Neuss, Göttingen, Wolfsburg (Stand 13.12.2026)
+
+### Was gebaut ist
+
+Vierzehn Hubs unter `/standorte/<stadt>`, jeder mit eigener Gliederung, eigenen Abschnittstiteln, eigenen Belegen und
+eigenem Strukturdaten-Graphen. Kein Hub verlinkt einen anderen. Zurückgestellt sind Ludwigshafen am Rhein (L-045),
+Herne (L-046), Solingen (L-047), Darmstadt (L-048), Ingolstadt (L-049), Fürth (L-050), Offenbach am Main (L-051),
+Würzburg (L-052), Ulm (L-053), Bremerhaven (L-054) und Reutlingen (L-055). Sie stehen in Welle 16 und werden dort mit
+neuem Abruf der robots.txt aufgenommen.
+
+| Stadt | Belege | Schwerpunkt | Kopfzeichnung |
+|---|---|---|---|
+| Saarbrücken | TAB 1.1 vom 19.02.2025 mit Anlage 3 und 6, Gestaltungssatzung St. Arnual 2015, Erhaltungssatzung Eisenbahnstraße | zwei Schlüsselsätze im Depot, Bestellweg der Schließung „Feuerwehr Saarbrücken“, Fristentabelle, Vorgartenzaun und Eingänge | keine |
+| Mülheim an der Ruhr | Anschlussbedingungen BMA 05.08.2021 mit Anhang A, Gestaltungsrichtlinie Feuerwehrpläne 01/2022, Listenblatt Mausegattstraße, DSchG NRW, NRW.BANK 2025 | Generalschließanlage nach Vorgabe der Feuerwehr, Transponder im Depot mit Ex-Prüfung, Depotvereinbarung, Eingangstüren im Listenblatt | keine |
+| Hamm | Erhaltungs- und Gestaltungssatzungen Heessen 1991, Wiescherhöfen 1989, Herringen (2. Änderung 2007), Denkmalbereich Markgrafenufer 2024, Entwurf Ostring 2025, Entgeltordnung Brandschutz 2016, Masterplan Wohnen 2024 | Haustüren in den Siedlungen als Vergleichstabelle, Denkmalbereiche, Entgelte der Feuerwehr | keine |
+| Oldenburg (Oldb) | drei Erhaltungssatzungen 2023 mit Begründungen, Örtliche Bauvorschrift Innenstadt 2016, Denkmalantrag, Statistik 2025, DSW 2026 | Siedlungen der 1920er Jahre, Häusing-Tor und Ladeneingang, Denkmalantrag, Feuerwehrplan | keine |
+| Leverkusen | Anschlussbedingungen BMA 01/2023, Infoblatt Feuerwehrschließungen 12/2022, Entgeltordnung und Gebührensatzung 2022 | Depot Typ 1 und Typ 3 im Vergleich, Generalschlüssel, wer welchen Zylinder schließt, Entgelte und Fehlalarmpauschalen | keine |
+| Osnabrück | TAB BMA 01.01.2023, Anforderungen Objektfunk 13.05.2026 | Depotregeln, Code-Karte und Transponder kurz, Geräte ohne Betreiberschlüssel, Widerspruch zur Freigabe des Torzylinders, Abnahme | keine |
+| Regensburg | Altstadtschutzsatzung, Einfriedungssatzung, BayDSchG, Leitfaden für Denkmaleigentümer, TAB der Integrierten Leitstelle mit Anlagen, Kostenersatzsatzung | Türen und Tore im Welterbe, Einfriedungen im ganzen Stadtgebiet, Feuerwehrschließung und Hinterlegung im Depot, Entgelte mit Umsatzsteuer | keine |
+| Paderborn | Aufschaltbedingungen der Feuerwehren im Kreis Paderborn, Merkblatt FSD Klasse 1, Kostenersatzsatzung, Denkmalbereichssatzung und Gestaltungsfibel Schloß Neuhaus, Aufhebung der Gestaltungssatzung 2025, Geschäftsbericht 2025, Alanbrooke-Quartier | Depot nach Kreisregeln, Schließsysteme, Klasse 1, Denkmalbereich Schloß Neuhaus ohne Gestaltungssatzung, Konversionsquartier | keine |
+| Heidelberg | TAB BMA mit Freigabeantrag „Schließung HD“, Kostenersatzsatzung mit Kostenverzeichnis, Gesamtanlagensatzungen Alt Heidelberg und Weststadt, Gestaltungssatzung Handschuhsheim, Denkmalanträge, Jahresabschluss 2025 | Depot mit zwei Generalhauptschlüsseln, Freigabe der Schließung, Gesamtanlagen, Einfriedung in Alt-Heidelberg, Handschuhsheim | keine |
+| Heilbronn | Hinweisblatt der Feuerwehr zu Depot Klasse 1, Schlüsselrohr und Feuerwehrschließung ohne BMA, TAB BMA, Beteiligungsbericht 2024 | vier Wege neben dem Dreikant an Hoftor und Schranke, Depot mit zwei oder vier Generalhauptschlüsseln, Schließung „Heilbronn“, Stadtsiedlung | keine |
+| Pforzheim | Anschlussbedingungen Enzkreis und Pforzheim mit Depotvereinbarung, Merkblatt Feuerwehr-Schließung, Erhaltungs- und Gestaltungssatzung Wartberg, Innenstadtsatzung, Denkmalantrag, Stadtbau 2023 und Kennzahlen | Zylinder im Eigentum der Brandschutzdienststelle, Schlüsselplombe K1 und Transponder, Holztür am Wartberg, sechs Jahre Wohnungswechsel | keine |
+| Neuss | Leitfäden 20.12 und 20.13, Infoblatt 10.19 Schließungen, Geschäftsbericht Bauverein 2024 | Sperren in der Feuerwehrzufahrt, Torschlüssel im Depot Typ 1, Generalschlüssel im Typ 3, Poller und Ketten | keine |
+| Göttingen | TAB-BMA mit Freigabevordruck, Depotvereinbarung und Checkliste zur Aufschaltung, Kostensatzung der Feuerwehr, Brandschutzordnung Teil C der Universität | drei Feuerwehrschließungen, Depot und Depotvereinbarung, Transponder, Abnahme, Depot der Universität | keine |
+| Wolfsburg | Hinweise der Feuerwehr zu Brandmeldeanlagen und Feuerwehrplänen, Erhaltungssatzungen Fallersleben und Detmerode (Amtsblatt 04/2026), Vordruck erhaltungsrechtliche Genehmigung, Denkmalseite der Stadt | Depot Typ 3 und Typ 1, Bedienfeldzylinder erst nach Freigabe, Türen und Tore in zwei Erhaltungsgebieten, Antrag mit Fotos | keine |
+
+### Indexierbar
+
+Keiner (ML-001, ML-010). Die Seiten tragen `noindex`, bis der Inhaber je Stadt freigibt; das ist so gewollt.
+
+### Gegenprüfung (unabhängig, Unteragenten mit Modell opus)
+
+Geprüft gegen R2, R3, R4, R8, R9, R11, R12, R13 und UWG an den lokalen Quelltexten. Fünf Läufe, je Welle einer.
+
+| Lauf | Stufe | Befunde | Erledigt |
+|---|---|---|---|
+| Welle 9 | MUSS | HA1: Ausnahme für den Gebäudetyp H in Wiescherhöfen falsch wiedergegeben; HA2: Entwurf Ostring als geltende Regel dargestellt | beide eingearbeitet: Türregel nach § 8 Abs. 6 und 11, Ostring ausdrücklich als Entwurf |
+| Welle 9 | SOLL und KANN | SB1 bis SB9, MH1 bis MH12, HA3 bis HA11, UE1 bis UE3 (Kündigung nach Ziffer 24, Erhaltungssatzung IV, Ausgangsstellung, Doppelschließung, Normstände, Fachbegriffe, Satzlängen, Überschriften) | eingearbeitet |
+| Welle 10 | MUSS | OL1: Zelle zu den Einfriedungen im Oldenburger Vergleich falsch | eingearbeitet |
+| Welle 10 | SOLL und KANN | OL2, OL3 (§ 18, Eingangsziele); LE1 bis LE3 (Entgeltmaßstab, Hubpoller, Fachbegriffe); OS1 bis OS6 (H1, Abnahmetabelle, Generalhauptschlüssel, Freigabe der Bedienfeldzylinder, Folge zum einzigen Schlüssel); Nähe Osnabrück zu Wuppertal | eingearbeitet, dazu die Linkbezeichnung der drei Einträge in `cities.json` |
+| Welle 11 | MUSS | RG1: Entgelte der Regensburger Feuerwehr ohne den Zusatz „zuzüglich Umsatzsteuer“ | eingearbeitet |
+| Welle 11 | SOLL und KANN | RG2 bis RG4 (Einfriedung, Zylinder, Fachbegriffe); Paderborn (kein „zum Bestellen“ bei Produkten auf Anfrage, Stundensatz je Kraft, Alanbrooke-Wortlaut, Depot-Rat, Aufhebung der Gestaltungssatzung 2025); Heidelberg (zwei Bedeutungen von „Konzessionär“, Depot öffnet nur mit Alarm, Kommandowagen je Stunde); Austauschprobe | eingearbeitet; Wohnheimzahlen ohne Bezug zur Schließtechnik in Paderborn, Heidelberg, Heilbronn und Pforzheim gestrichen |
+| Welle 12 | MUSS | HN1: Heilbronn erweckte den Eindruck, wir lieferten die Halbzylinder der Feuerwehrschließung; NE1: Neusser Meta-Beschreibung nannte eine falsche Regel | beide eingearbeitet: Kurzantwort und Titel neu, Feuerwehrzylinder baut die Feuerwehr selbst ein; neue Beschreibung |
+| Welle 12 | SOLL und KANN | HN2 bis HN8, PF1 bis PF9, NE2 bis NE6, NE8, ALLE-1 (Fachbegriffe für Laien), ALLE-2 (austauschbare Folgen am Bestand) | eingearbeitet bis auf NE7: Die Prüfung hielt die Wellenangabe im Protokoll für falsch, Neuss gehört aber zu Welle 11 |
+| Welle 13 | MUSS | WOB1: Wolfsburg sagte nicht, dass die Zylinder für Bedienfeld und Anzeigetableau die Lieferfirma der Feuerwehr liefert und nicht wir | eingearbeitet im Rat des Abschnitts und im Bestellschritt |
+| Welle 13 | SOLL | GOE1 bis GOE5, GOE13, GOE15 (H1 mit missverständlichem „Depotschlüssel“, „Kastenschloss“ ohne Quelle, nur einer von zwei Bezugswegen des Umstellschlosses, Tatsachen und unbelegte Gründe in Folgen, Fachbegriffe, Nähe zu Hannover, Osnabrück, Münster und Freiburg); WOB2 bis WOB5, WOB9, WOB10 (Denkmalgenehmigung, Bußgeld nur bei Abbruch oder Änderung, Antragsvordruck, Zuschussaktion, Fachbegriffe, eigene Folgen) | alle eingearbeitet; zusätzlich selbst gefunden: Die Göttinger Vereinbarung verlangt, das Depot dem Versicherer anzuzeigen, nicht seine Zustimmung |
+| Welle 13 | KANN | GOE6 bis GOE12, GOE14, GOE16, WOB6 bis WOB8 | eingearbeitet; GOE14 war durch L-056 schon entschärft, die Brandschutzordnung der Universität ist jetzt ein Dokument |
+
+### Abrufe fremder Seiten (G1)
+
+Offen benannte Abweichungen der Unteragenten in der Recherche (Modell haiku):
+
+- Saarbrücken: zwei Dateien aus Suchtreffern der Frage 6 abgerufen, eine davon verwendet (Anlage 6); Landesrecht nur
+  als Suchtreffer, die Portale des Saarlands waren gesperrt.
+- Mülheim an der Ruhr: Landesrecht aus dem Nachtrag NRW übernommen, nicht neu geprüft; zwei Feuerwehrdokumente aus
+  Suchen zu Frage 1 und 4.
+- Hamm: eine Bekanntmachung auf hamm.de ohne www abgerufen, bevor dessen robots.txt gelesen war (sie leitet auf www
+  um, dort keine Sperre); TAB-Aussagen nur als Suchtreffer und deshalb nicht im Hub.
+- Oldenburg (Oldb): elf von zwölf Suchen; zwei Adressen aus Suchtreffern ohne verwertbare Fassung; Landesrecht aus
+  dem Hannover-Protokoll übernommen.
+- Leverkusen: Denkmalaussagen nur als Suchtreffer, im Hub nicht verwendet.
+- Osnabrück: Verstoß gegen Regel 2. Zwei Dateien von informiert.osnabrueck.de geladen, obwohl dessen robots.txt
+  ClaudeBot sperrt; eine Seite des Landesrechts ohne robots-Prüfung. Beides ist nicht ausgewertet und nicht zitiert,
+  die Kopien liegen nur im Scratchpad.
+- Regensburg: eine nicht einschlägige Gebührensatzung aus einem Suchtreffer abgerufen, nicht ausgewertet.
+- Paderborn: eine Seite des Serviceportals aus einem Suchtreffer der Laienfrage abgerufen (A1).
+- Neuss: Infoblatt 10.19 aus einem Treffer der Standardsuche abgerufen und verwendet; im Nachtrag über die
+  Downloadseite der Feuerwehr bestätigt.
+- Pforzheim: Scans der Satzungen als Bild gelesen, weil kein OCR verfügbar war.
+- Göttingen: uni-goettingen.de ohne www einmal abgerufen, bevor dessen robots.txt gelesen war (keine Sperre); die
+  Seite der Feuerwehr fehlte im ersten Lauf, ein Nachtrag hat sie ergänzt.
+- Wolfsburg: zwei Adressen auf wolfsburg.de ohne www abgerufen, bevor dessen robots.txt geprüft war (Weiterleitung auf
+  www, dort 404, also keine Regel).
+- Reutlingen (zurückgestellt): zwölf statt sechs Websuchen bei gesperrtem Hauptauftritt.
+- Bremerhaven (zurückgestellt): Landesrecht von einem privaten Portal, im Hub nicht verwendet.
+
+Eigene Abrufe dieser Sitzung: die Denkmalseite www.wolfsburg.de/bauenwohnen/denkmalschutz, nachdem die robots.txt des
+Hosts mit 404 geantwortet hatte (keine Regel). Den Paragrafen 2 der Wartberg-Satzung habe ich am Scan aus der
+Recherche selbst nachgelesen.
+
+### Gemeinsam genutzte Dateien
+
+| Datei | Änderung | Grund |
+|---|---|---|
+| `content/cities.json` | Einträge `saarbruecken`, `muelheim-an-der-ruhr`, `hamm-nordrhein-westfalen`, `oldenburg-oldb`, `leverkusen`, `osnabrueck`, `regensburg`, `paderborn`, `heidelberg`, `heilbronn`, `pforzheim`, `neuss`, `goettingen`, `wolfsburg`; Beschreibungen und Einleitungen nach den Gegenprüfungen (Neuss NE1, Pforzheim) | Ortsseiten zu den Hubs (L-001) |
+| `src/lib/lokal/strukturdaten.ts`, `typen.ts` und Test | Richtlinien der Feuerwehren werden `CreativeWork` statt `Legislation` | L-056, R8 |
+
+### Hinweis zu zwei Commit-Kennungen
+
+Die Commits bbf5c26f (Rechercheprotokolle Welle 12) und b8374a9a (Hub Heidelberg) tragen versehentlich die Kennung
+[L-047] statt [L-009]. Inhaltlich gehören sie zu L-009; L-047 betrifft nur Solingen. Die Commits sind veröffentlicht
+und bleiben unverändert.
+
+### Prüfungen (Endstand Wellen 9 bis 13 nach Merge mit main, alle über die Datenweiche)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npx tsc --noEmit` | EXIT 0 |
+| `npx eslint .` | EXIT 0 |
+| `npx vitest run` | EXIT 0, 477 Dateien, 8053 Tests bestanden, 2 übersprungen (nach Merge mit main, vor der Einarbeitung Welle 13) |
+| Hub-Tests | 15 Dateien, 1021 Tests bestanden (nach der Einarbeitung Welle 13) |
+| `SM24_INDEXIERUNG=an npm run build` | EXIT 0, alle Hubs statisch erzeugt |
+| Browser 320, 390, 1440 px | Göttingen und Wolfsburg je Konsole 0, fremde Abrufe 0, Überlauf 0 px, 80 Tabs mit sichtbarem Fokus, axe 0; Regensburg bei 320 px einmal `target-size` an der Kopfsuche (`left-0.5`), in der Wiederholung 0 (ML-015); die übrigen Hubs wie in ihren Wellen geprüft |
+| Forced Colors | je Hub Konsole 0 |
+| onpage (`--nur`) | alle 14 Hubs je 1 Seite, Wert 100, rot 0, gelb 0 |
+| Textgleichheit (Trigramme, ohne Ortsnamen) | höchstens 0,046 (Frankfurt am Main und Wiesbaden), Grenze 0,12 |
+| Gleiche Sätze (Verhältnis ab 0,75) | nach der Einarbeitung ohne Treffer für Göttingen, Wolfsburg, Heilbronn, Pforzheim und Neuss |
