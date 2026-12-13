@@ -2307,3 +2307,6 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
 - Wirkung (Onpage-Lauf 18:18): indexierbare Seiten unter 300 Wörtern 27 → 25 (Anleitung 309, secuENTRY 303),
   Median 857. Der WinSafe bleibt bei 261. Für Vorhängeschlösser, Schlüsseltresore, Key Safe 30 SB und `/branchen`
   führt das Repo nichts, was passt.
+- Livegang 53 (18:21 Fast-Forward von main auf 6cc413c6, `lauf.sh` 18:24–18:30 gegen den Stand von Livegang 52):
+  227 von 245 Seiten bytegleich, sichtbarer Text nur auf den drei Seiten aus H4b anders, Skriptdateien gleich,
+  robots.txt gleich, Beispiele 404, Nebendomains 308.

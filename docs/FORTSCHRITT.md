@@ -61,6 +61,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   `docs/abnahme/GO-LIVE-10-10.md`.
 - 2026-12-13 · Livegang 52: main nach Zusammenführen der Sitzung „Lokal“ auf 06af5ec3 (18:07). lauf.sh: 244 Seiten
   200, Beispiele 404, Nebendomains 308; sichtbarer Text nur auf den 14 Seiten aus H4 und der Startseite (H3) anders.
+- 2026-12-13 · Livegang 53: main auf 6cc413c6 (Thin Content zweite Runde). lauf.sh: 227 von 245 Seiten bytegleich,
+  sichtbarer Text nur auf den drei Seiten aus H4b anders.
 - 2026-12-13 · Livegang 51: main auf 30e43452 (A-163), lauf.sh gegen Livegang 50 ohne Abweichung außer den neuen
   Bildern mit „Symbolbild“ auf 15 Seiten, nur F01 bleibt Platzhalter, Anleitungen aus Payload zeigen die Zeichnungen.
 - 2026-12-13 · A-163: Runde 9 eingelesen, 30 Bilder gebunden (Register 135 → 165, `bildId` an 16 Festartikeln,
