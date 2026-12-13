@@ -44,6 +44,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · Livegang 51: main auf 30e43452 (A-163), lauf.sh gegen Livegang 50 ohne Abweichung außer den neuen
+  Bildern mit „Symbolbild“ auf 15 Seiten, nur F01 bleibt Platzhalter, Anleitungen aus Payload zeigen die Zeichnungen.
 - 2026-12-13 · A-163: Runde 9 eingelesen, 30 Bilder gebunden (Register 135 → 165, `bildId` an 16 Festartikeln,
   K45 bis K49 als Rubrikbilder, Zeichnungen E01 bis E06 über den Motivtext der Anleitungsschritte); vier strittige
   Bilder nach Zoomprüfung bestanden; F01a, K31a, K36a fehlen; 16 Logo-Entwürfe nicht übernommen (MA-12).

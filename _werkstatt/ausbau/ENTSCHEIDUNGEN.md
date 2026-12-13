@@ -2181,3 +2181,16 @@ Lieferung des Nutzers über eine lokale Sitzung: 46 JPEG aus „Neuer Ordner mit
 - MA-74: Mit der Lieferung liegen 46 weitere Rohbilder im öffentlichen Repo (Eingang ist in `.gitignore`, die Dateien
   wurden erzwungen hinzugefügt), darunter die 16 Logo-Entwürfe. Nichts gelöscht (Leitplanke Löschen); Entscheidung
   beim Inhaber.
+
+### Livegang 51 (2026-12-13 16:45)
+
+- main per Fast-Forward von 9565bb2d auf 30e43452 (A-163). Deployment ausgeliefert ab 16:32:20. `livegang/lauf.sh`
+  gegen die Grundlinie von Livegang 50: http, vergleich und vergleich-tief mit Exit 0; 244 Seiten (Sitemap 237 + 7) mit
+  Status 200 und noindex; sichtbarer Text auf 230 von 245 Seiten gleich, die 15 übrigen bekommen nur die neuen Bilder
+  mit der Zeile „Symbolbild“ (Artikel, Rubriken, Leistungsseiten der Tür- und Sicherheitstechnik, Suche). robots.txt
+  gleich, fünf Nebendomains 308 auf www.
+- Platzhalter in Produktion auf 14 Seiten: nur noch F01 auf der Startseite; A04, F02, L32, L36, K27, K29 bis K49 und die
+  Zeichnungen E01 bis E06 laden, auch in den Anleitungen aus Payload (Bindung über den Motivtext greift dort).
+- Browser in Produktion bei 390 und 1440 px auf /, /kundenservice, /informationsportal, /shop, /schluessel-nach-code,
+  /ki-berater und /gibt-es-nicht: Status 200 (404 auf der Fehlerseite), kein seitliches Scrollen, 0 Konsolenfehler
+  außer dem 404 der Fehlerseite; die Fehlerseite trägt `x-robots-tag: noindex, nofollow` und Meta noindex.
