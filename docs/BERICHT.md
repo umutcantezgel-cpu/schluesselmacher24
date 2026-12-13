@@ -76,8 +76,9 @@ folgt `docs/LIVEGANG.md` und `_werkstatt/ausbau/werkzeuge/livegang/lauf.sh`.
 - **Ladezeit (Z-09):** Gemessen mit der Lighthouse-Simulation (Messregel A-032) braucht die Startseite mobil 2,90 s
   bis zum größten Element, das Budget sind 2,5 s. Mit echter Drosselung im Browser sind es 1,82 s (Leistung 89).
   Ursache: Die Simulation rechnet jedes Skript ein, das vor dem ersten Zeichnen geladen ist. A-160 hat das
-  Bildregister aus dem Bündel genommen (vorher 3,27 s, jetzt 18 statt 21 Skripte). Der nächste Hebel ist weniger
-  Bewegungs-Code im ersten Bildschirm. Das Budget bleibt, wie es ist (G8).
+  Bildregister aus dem Bündel genommen (vorher 3,27 s, jetzt 18 statt 21 Skripte). Fast die Hälfte der übrigen
+  841 KB sind React und der Router von Next (386 KB roh), der Rest Kopf, Suche, Warenkorb und die Bewegung, die auf
+  jeder Seite stehen. Das Budget bleibt, wie es ist (G8).
 - **Städteseiten (Z-12):** Die Sitzung „Lokal“ hat noch keine Welle als bereit gemeldet.
 - **Schaufenster:** Produktion steht auf „noindex“ und nimmt weder Bestellungen noch Formulare an. Beides schaltet
   der Inhaber nach `docs/LIVEGANG.md` frei (MA-23). Rechtstexte sind Entwürfe zur Prüfung (R10, MA-87).

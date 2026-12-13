@@ -21,8 +21,11 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Datenschutzerklärung für Berater und Fristen, die Messregel, die Türöffnung, die PZ88-Zusatzschlüssel,
   den Schlüsseltresor, offene PRs, das Menü „Mehr“, Text für acht dünne Leistungsseiten, Praxisangaben für fünf Anleitungen und Datenblätter für sieben
   ABUS-Artikel. Standardannahme: Der heutige Text bleibt, bis du entscheidest. · blockiert: M2-T02 (ABUS), M2-T04.
+- **Ladezeit (MA-91):** Die Startseite braucht mobil 2,90 s in der Lighthouse-Simulation, mit echter Drosselung
+  1,82 s; das Budget sind 2,5 s. Frage: Zählt die echte Drosselung, oder soll ein Umbau mit weniger Skript im ersten
+  Bildschirm folgen? Standardannahme: Die Simulation zählt, Z-09 bleibt offen.
 - **PRs (MA-85):** Vorschlag:
-  - schließen: #974, #959, #970, #976, #977 (mit Ausnahme für die Hauptversionen);
+  - schließen: #959, #970, #976, #977 (Hauptversionen, G7; #974 ist schon zu);
   - behalten: #975;
   - zusammenführen: #884, #885;
   - liegen lassen: #958.
