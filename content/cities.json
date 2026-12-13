@@ -1031,5 +1031,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "oberhausen-nordrhein-westfalen",
+    "slug": "oberhausen-nordrhein-westfalen",
+    "city": "Oberhausen",
+    "state": "Nordrhein-Westfalen",
+    "gemeindeschluessel": "05119000",
+    "localIntro": "Schließanlagen, Halbzylinder und Schlüssel nach Code schicken wir aus unserer Werkstatt nach Oberhausen. Die Seite erklärt, welche Schlüssel die Feuerwehr Oberhausen im Depot erwartet, welche Zylinder sie selbst stellt und was die Erhaltungssatzung für die Siedlung Dunkelschlag verlangt. Vor Ort sind wir in Oberhausen nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Oberhausen: zwei Depotschlüssel",
+      "description": "Was in Oberhausen ins Schlüsseldepot gehört, welche Zylinder die Feuerwehr selbst stellt und was in der Siedlung Dunkelschlag eine Genehmigung braucht.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
