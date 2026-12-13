@@ -18,7 +18,7 @@ export const WUPPERTAL: StadtHub = {
   stand: '2026-12-12',
   titel: 'Schließanlagen für Wuppertal: Transponder, Schlüsselbunde und Notschlüsselrohr',
   kurzantwort:
-    'In Wuppertal dürfen elektronische Schließsysteme an Zugangstüren zu überwachten Bereichen nur eingebaut werden, wenn der Zugang auch ohne Strom gesichert ist. Zylinder Ihrer Anlage samt den Halbzylindern für das Depot schicken wir aus {werkstatt} nach Wuppertal.',
+    'In Wuppertal dürfen elektronische passive Schließsysteme an Zugangstüren zu überwachten Bereichen nur eingebaut werden, wenn der Zugang auch ohne Strom gesichert ist. Zylinder Ihrer Anlage samt den Halbzylindern für das Depot schicken wir aus {werkstatt} nach Wuppertal.',
   informationsgewinn: [
     'Was die Feuerwehr Wuppertal für elektronische Schließsysteme bei Stromausfall verlangt und wann Transponder oder Karten ins Depot dürfen.',
     'Wie viele Schlüsselbunde ins Wuppertaler Depot kommen, wie sie verplombt werden und was beim Austausch Ihrer Schließanlage zu tun ist.',
@@ -42,7 +42,7 @@ export const WUPPERTAL: StadtHub = {
           art: 'regeln',
           regeln: [
             {
-              fundstelle: 'TAB Rev. 01, Ziffer 1, Seite 4',
+              fundstelle: 'TAB Rev. 01, Ziffer 1.4, Seite 4',
               geltung: 'Zugangstüren zu überwachten Bereichen',
               text: 'Werden dort elektronische passive Schließsysteme eingesetzt, muss der Zugang auch bei Ausfall der Spannungsversorgung gesichert sein. Geht das nicht, ist der Einbau unzulässig.',
               belege: ['w-tab'],
@@ -73,7 +73,7 @@ export const WUPPERTAL: StadtHub = {
             {
               fundstelle: 'TAB Rev. 01, Ziffer 3.1, Seite 5',
               geltung: 'Depot',
-              text: 'Verlangt wird ein vom VdS anerkanntes Depot der Klasse 3, dessen Innentür ein anerkanntes Doppelbartumstellschloss hat. Die Unterkante liegt in der Regel 0,8 bis 1,4 Meter über dem fertigen Fußboden. Die Objektschlüssel stellt der Betreiber.',
+              text: 'Verlangt wird ein vom VdS anerkanntes Depot der Klasse 3, das überwacht an der Brandmeldeanlage hängt. Seine Innentür hat ein anerkanntes Doppelbartumstellschloss, das die Feuerwehr auf ihre Schließung einstellt. Die Unterkante liegt in der Regel 0,8 bis 1,4 Meter über dem fertigen Fußboden. Die Objektschlüssel stellt der Betreiber.',
               belege: ['w-tab'],
             },
             {
@@ -85,7 +85,7 @@ export const WUPPERTAL: StadtHub = {
             {
               fundstelle: 'TAB Rev. 01, Ziffer 3.1, Seite 6',
               geltung: 'Zylinder im Depot',
-              text: 'Die Bunde werden mit Halbzylindern Ihrer Objektschließung gesichert. Alternativ dienen die Trägerzylinder, die mit dem Depot geliefert werden.',
+              text: 'Die Bunde werden mit Halbzylindern Ihrer Objektschließung gesichert. Alternativ halten die Trägerzylinder, die mit dem Depot geliefert werden, die Bunde fest.',
               belege: ['w-tab'],
             },
             {
@@ -106,7 +106,7 @@ export const WUPPERTAL: StadtHub = {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Die Freigabe der Feuerwehrschließung für Depot, Freischaltelement und Notschlüsselrohr beantragen Sie schriftlich bei der Feuerwehr. Bestellt und geliefert wird erst danach, und die Schließungen gehen nur an die Feuerwehr. Für die Bestellfreigabe genügt eine E-Mail mit Objektanschrift und Name des Betreibers.',
+              text: 'Das Freischaltelement ist der Schalter, mit dem die Feuerwehr das Depot öffnet, das Notschlüsselrohr ein Rohr im Torpfosten für den Torschlüssel. Die Freigabe der Feuerwehrschließung für Depot, Freischaltelement und Notschlüsselrohr beantragen Sie schriftlich bei der Feuerwehr. Bestellt und geliefert wird erst danach, und die Schließungen gehen nur an die Feuerwehr. Für die Bestellfreigabe genügt eine E-Mail mit Objektanschrift und Name des Betreibers.',
               belege: ['w-tab'],
             },
             {
@@ -118,7 +118,7 @@ export const WUPPERTAL: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Fragen Sie mit dem Antrag auf Freigabe auch, welcher Hersteller für Freischaltelement und Notschlüsselrohr derzeit gilt. Zylinder der Feuerwehrschließung gehen in Wuppertal nur an die Feuerwehr, über uns bekommen Sie sie nicht.',
+          text: 'Unser Rat: Fragen Sie mit dem Antrag auf Freigabe auch, welcher Hersteller für Freischaltelement und Notschlüsselrohr derzeit gilt. Die Schließungen für Depot, Freischaltelement und Notschlüsselrohr gehen in Wuppertal nur an die Feuerwehr. Die Halbzylinder für Bedienfeld und Anzeigetableau gibt es nach Freigabe bei einem von ihr benannten Händler. Über uns bekommen Sie keines davon.',
         },
       ],
     },

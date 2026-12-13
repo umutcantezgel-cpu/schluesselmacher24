@@ -46,13 +46,13 @@ export const MUENSTER: StadtHub = {
             {
               thema: 'Freischaltelement',
               stelle: 'Feuerwehr Münster',
-              hinweis: 'Sie bringt den Profilhalbzylinder der Schließgruppe 1.2 zur Abnahme mit. Das Element sitzt höchstens 3 m vom Depot entfernt und ist ohne Hilfsmittel erreichbar.',
+              hinweis: 'Sie bringt den Profilhalbzylinder der Schließgruppe 1.2 zur Abnahme mit. Mit diesem Schalter lässt die Feuerwehr das Depot auch ohne Brandalarm öffnen. Er sitzt höchstens 3 m vom Depot entfernt und ist ohne Hilfsmittel erreichbar.',
               belege: ['ms-tab'],
             },
             {
               thema: 'Laufkartenkasten',
               stelle: 'Feuerwehr Münster',
-              hinweis: 'Liegen die Laufkarten öffentlich zugänglich, kommen sie in einen Kasten für einen Profilhalbzylinder mit Standardmaß 30 mm. Den Zylinder liefert die Feuerwehr und baut ihn bei der Aufschaltung ein.',
+              hinweis: 'Liegen die Laufkarten, die der Feuerwehr den Weg zum ausgelösten Melder zeigen, öffentlich zugänglich, kommen sie in einen Kasten für einen Profilhalbzylinder mit Standardmaß 30 mm. Den Zylinder liefert die Feuerwehr und baut ihn bei der Aufschaltung ein.',
               belege: ['ms-tab'],
             },
             {
@@ -70,7 +70,7 @@ export const MUENSTER: StadtHub = {
             {
               thema: 'Umstellschloss des Depots',
               stelle: 'Betreiber',
-              hinweis: 'Er stellt ein VdS-anerkanntes Doppelbart-Umstellschloss in Nullstellung bereit. Die Feuerwehr stellt es bei der Abnahme auf die „Schließung Münster“ ein.',
+              hinweis: 'Er stellt für die Innentür des Depots ein VdS-anerkanntes Doppelbart-Umstellschloss in Nullstellung bereit. Die Feuerwehr stellt es bei der Abnahme auf die „Schließung Münster“ ein.',
               belege: ['ms-tab'],
             },
             {
@@ -105,7 +105,7 @@ export const MUENSTER: StadtHub = {
               belege: ['ms-tab'],
             },
             {
-              text: 'Die Schlüssel müssen den direkten Weg zur Erstinformationsstelle und in alle Sicherungsbereiche öffnen. Außentüren, die als Fluchtweg gekennzeichnet sind, müssen auch gegen die Laufrichtung mit ihnen aufgehen. Dazu kommen Tore von Tiefgaragenzufahrten oder wenigstens eine Schlupftür im Zufahrtstor.',
+              text: 'Die Schlüssel müssen den direkten Weg zur Erstinformationsstelle, dem Anlaufpunkt mit Bedienfeld und Laufkarten, und in alle Sicherungsbereiche öffnen. Außentüren, die als Fluchtweg gekennzeichnet sind, müssen auch gegen die Laufrichtung mit ihnen aufgehen. Dazu kommen Tore von Tiefgaragenzufahrten oder wenigstens eine Schlupftür im Zufahrtstor.',
               belege: ['ms-tab'],
             },
           ],
@@ -157,7 +157,7 @@ export const MUENSTER: StadtHub = {
             {
               fundstelle: 'Merkblatt, Variante 2.2',
               geltung: 'Kleines Depot',
-              text: 'Nur in genehmigten Ausnahmefällen hängt neben der Zufahrt ein Depot der Klasse 1, gut sichtbar in 120 bis 160 cm Höhe. Den 30-mm-Halbzylinder stellt die Feuerwehr, den Schlüssel der Zufahrt der Betreiber. Gebäudeschlüssel gehören nicht hinein.',
+              text: 'Nur in genehmigten Ausnahmefällen hängt neben der Zufahrt ein einfaches Depot der Klasse 1, gut sichtbar in 120 bis 160 cm Höhe. Den 30-mm-Halbzylinder stellt die Feuerwehr, den Schlüssel der Zufahrt der Betreiber. Gebäudeschlüssel gehören nicht hinein.',
               belege: ['ms-merkblatt'],
             },
             {
@@ -299,7 +299,7 @@ export const MUENSTER: StadtHub = {
     {
       id: 'auftrag-muenster',
       titel: 'Schlüsselsätze, Halbzylinder und Anlage für Münster bestellen',
-      lead: 'Den überwachenden Halbzylinder und die Schlüsselsätze für das Depot oder eine ganze Generalschließanlage nach Schließplan bestellen Sie für Münster im Shop oder per Anfrage.',
+      lead: 'Welcher Schlüssel in Münster ins Depot geht, entscheidet Ihr Schließplan. Schicken Sie ihn mit einer Anfrage, einzelne Ersatzzylinder bestellen Sie im Shop.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

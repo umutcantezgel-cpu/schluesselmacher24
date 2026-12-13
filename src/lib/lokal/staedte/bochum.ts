@@ -77,13 +77,13 @@ export const BOCHUM: StadtHub = {
             {
               zellen: [
                 'Umstellschloss der Innentür',
-                'Bestellt der Betreiber direkt beim Hersteller',
+                'Bestellt der Betreiber direkt beim Hersteller, eingesetzt von der Errichterfirma',
                 'Schließung „Feuerwehr Bochum“, bestellt über den Errichter, geliefert an die Feuerwehr',
               ],
               belege: ['bo-tab-2014', 'bo-tab-2027'],
             },
           ],
-          fussnote: 'Die Kosten für Umstellschloss und Schließzylinder trägt nach beiden Fassungen der Betreiber.',
+          fussnote: 'Sicherungszylinder halten die Schlüssel im Depot fest und überwachen sie, das Umstellschloss verschließt die Innentür und wird auf die Schließung der Feuerwehr eingestellt. Die Kosten für beides trägt nach beiden Fassungen der Betreiber.',
         },
         {
           art: 'absaetze',
@@ -92,12 +92,16 @@ export const BOCHUM: StadtHub = {
               text: 'Die neue Fassung tritt nach ihrem Kapitel 12 mit der Veröffentlichung durch die Feuerwehr in Kraft und ersetzt alle bisherigen. Sie gilt für jeden Neuanschluss und für bestehende Anlagen, sobald sie geändert oder erweitert werden.',
               belege: ['bo-tab-2027'],
             },
+            {
+              text: 'Wer die Schließungen der Feuerwehr bestellt, beschreibt die neue Fassung nicht einheitlich. Für die Bedieneinrichtungen nennt sie den Betreiber, in Kapitel 8 den Errichter.',
+              belege: ['bo-tab-2027'],
+            },
           ],
         },
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Planen Sie eine neue Anlage oder ändern Sie eine bestehende, rechnen Sie mit der neuen Fassung: zwei gleiche Gebäudehauptschlüssel und je Sicherungszylinder bis zu drei weitere Schlüssel. Welche Fassung für Ihr Objekt gilt, bestätigt die Feuerwehr im Planungsgespräch.',
+          text: 'Planen Sie eine neue Anlage oder ändern Sie eine bestehende, rechnen Sie mit der neuen Fassung: zwei gleiche Gebäudehauptschlüssel. Je Sicherungszylinder kommen bis zu drei weitere Schlüssel an einer Plombe dazu, einer davon für den Sicherungszylinder. Welche Fassung für Ihr Objekt gilt und wer bestellt, klären Sie im Planungsgespräch mit der Feuerwehr.',
         },
       ],
     },
@@ -117,7 +121,7 @@ export const BOCHUM: StadtHub = {
             {
               fundstelle: 'Stand 01.01.2027, Kapitel 8',
               geltung: 'Verwaltung',
-              text: 'Für die Schlüsselverwaltung und ihre Aktualität ist der Betreiber verantwortlich. Änderungen an Depot, Freischaltelement oder Schließsystemen stimmt er mit der Feuerwehr ab, Änderungen an den Schlüsseln unverzüglich.',
+              text: 'Für die Schlüsselverwaltung und ihre Aktualität ist der Betreiber verantwortlich. Änderungen an Depot, Freischaltelement (dem Schalter, mit dem die Feuerwehr das Depot öffnet) oder Schließsystemen stimmt er mit der Feuerwehr ab, Änderungen an den Schlüsseln unverzüglich.',
               belege: ['bo-tab-2027'],
             },
             {
@@ -132,7 +136,7 @@ export const BOCHUM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Ein Gebäudehauptschlüssel ist in einer Schließanlage der Schlüssel, der über alle Türen zur Zentrale und zu den überwachten Bereichen schließt, meist ein Haupt- oder Gruppenschlüssel. Legen Sie im Schließplan fest, welcher das ist, und bestellen Sie ihn zweimal gleich für das Depot.',
+          text: 'Ein Gebäudehauptschlüssel ist in einer Schließanlage der Schlüssel, der über alle Türen zur Zentrale und zu den überwachten Bereichen schließt, meist der Hauptschlüssel. Legen Sie im Schließplan fest, welcher das ist, und bestellen Sie ihn zweimal gleich für das Depot.',
         },
       ],
     },
@@ -162,14 +166,14 @@ export const BOCHUM: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Sichern Sie ein Tor oder einen Sperrpfosten nur mit einem Zylinder Ihrer Anlage, kommt die Feuerwehr ohne Schlüssel nicht durch, und im Textfeld steht nichts Brauchbares. Klären Sie daher vor dem Kauf, wie die Feuerwehr die Absperrung öffnet, und übernehmen Sie die Antwort in den Plan.',
+          text: 'Sichern Sie ein Tor oder einen Sperrpfosten nur mit einem Zylinder Ihrer Anlage, kommt die Feuerwehr ohne Schlüssel nicht durch. Das Textfeld im Plan bleibt dann ohne Öffnungsweg. Klären Sie daher vor dem Kauf, wie die Feuerwehr die Absperrung öffnet, und übernehmen Sie die Antwort in den Plan.',
         },
       ],
     },
     {
       id: 'denkmal-langendreer-bochum',
       titel: 'Denkmalrechtliche Erlaubnis und der Denkmalbereich Langendreer Alter Bahnhof',
-      lead: 'Die Untere Denkmalbehörde gehört in Bochum zum Amt für Stadtplanung und Wohnen. Mit der Eintragung in die Denkmalliste wird jede Maßnahme im und am Denkmal erlaubnispflichtig.',
+      lead: 'Die Untere Denkmalbehörde gehört in Bochum zum Amt für Stadtplanung und Wohnen. Mit der Eintragung in die Denkmalliste wird nach Angabe der Stadt jede Maßnahme im und am Denkmal erlaubnispflichtig.',
       teile: [
         {
           art: 'absaetze',
@@ -198,7 +202,7 @@ export const BOCHUM: StadtHub = {
               belege: ['bo-langendreer-seite'],
             },
             {
-              fundstelle: 'Denkmalbereichssatzung, Begründung',
+              fundstelle: 'Denkmalbereichssatzung, § 4 Abs. 2',
               geltung: 'Fassaden',
               text: 'Typisch für die Bauten dieser Zeit sind stehende Fenster- und Türformate. Auch Gebäude der vierten Kategorie, auf die sich das Schutzziel nicht vorrangig erstreckt, unterliegen wegen ihrer Lage der Erlaubnispflicht.',
               belege: ['bo-langendreer-satzung'],
@@ -231,14 +235,14 @@ export const BOCHUM: StadtHub = {
               art: 'vbw-wohnungen',
               zahl: '12.936',
               einheit: 'eigene Wohnungen der VBW zum 31.12.2023',
-              text: 'Verwaltet hat die VBW 13.096 Wohnungen. Die Fluktuationsquote lag 2023 bei 6,6 Prozent, nach 7,0 Prozent im Vorjahr.',
+              text: 'Verwaltet hat die VBW 13.096 Wohnungen. Die Fluktuationsquote lag 2023 bei 6,6 Prozent, nach 7,0 Prozent im Vorjahr, mit 838 Kündigungen im Jahr.',
               belege: ['bo-vbw-2023'],
-              folge: 'Rechnerisch sind das rund 850 Mieterwechsel im Jahr. Fehlt danach ein Schlüssel, fertigen wir den Ersatz nur gegen den Berechtigungsnachweis, den der Bestellweg unten nennt.',
+              folge: 'Jede Kündigung bedeutet eine Schlüsselübergabe. Fehlt danach ein Schlüssel, fertigen wir den Ersatz nur gegen den Berechtigungsnachweis, den der Bestellweg unten nennt.',
             },
             {
               art: 'rub-tueren',
               zahl: '72.000',
-              einheit: 'Türen auf dem Campus der Ruhr-Universität, Angabe der Universität mit Stand Mai 2026',
+              einheit: 'Türen auf dem Campus der Ruhr-Universität, nach ihrer Seite mit Zahlen und Fakten',
               text: 'Dazu kommen 28.000 Räume. Eingeschrieben sind nach derselben Seite 37.653 Studierende.',
               belege: ['bo-rub-fakten'],
             },

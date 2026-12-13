@@ -18,13 +18,13 @@ export const HANNOVER: StadtHub = {
   stand: '2026-12-12',
   titel: 'Schließanlagen für Hannover: drei Feuerwehrschließungen, Schlüsselschrank und Denkmal',
   kurzantwort:
-    'Das Feuerwehrdepot in Hannover nimmt höchstens drei Schlüssel an einem überwachten Zylinder auf, deshalb rät die Feuerwehr zur Generalschließanlage und, wenn sie nicht reicht, zum Schlüsselschrank. Ihre Generalschließanlage und die Schlüssel für das Depot schicken wir aus {werkstatt} nach Hannover, die drei Feuerwehrschließungen nicht.',
+    'Das Feuerwehrdepot in Hannover nimmt höchstens drei Schlüssel an einem überwachten Zylinder auf, deshalb empfiehlt die Feuerwehr eine Generalschließanlage, und reicht sie nicht, ist ein Schlüsselschrank nötig. Ihre Generalschließanlage, die Schlüssel und den Halbzylinder für das Depot schicken wir aus {werkstatt} nach Hannover, die drei Feuerwehrschließungen nicht.',
   informationsgewinn: [
     'Die drei Feuerwehrschließungen in Hannover, wo jede sitzt und wie sie beschafft wird.',
     'Warum im Hannoverschen Depot nur ein überwachter Zylinder mit höchstens drei Schlüsseln erlaubt ist und was das für Generalschlüssel und Transponder bedeutet.',
     'Wie der Feuerwehr-Schlüsselschrank arbeitet und warum jeder Bereich darin genau einen Schlüssel für alle seine Türen braucht.',
     'Was die Vereinbarung zum Schlüsseldepot bei einer Änderung der Schließanlage und bei einer Kündigung verlangt.',
-    'Dass in Hannover schon Instandsetzungen am Baudenkmal genehmigt werden müssen, die Genehmigung gebührenfrei ist und nach zwei Jahren erlischt.',
+    'Dass in Hannover schon Instandsetzungen am Baudenkmal genehmigt werden müssen, die Genehmigung gebührenfrei ist und erlischt, wenn die Arbeit zwei Jahre nicht beginnt oder ruht.',
     'Was die Erhaltungssatzung Walderseestraße von 2026 auch für verfahrensfreie Arbeiten verlangt.',
   ],
   kopfzeichnung: null,
@@ -44,15 +44,15 @@ export const HANNOVER: StadtHub = {
           spalten: ['Schließung', 'Wo sie sitzt und wie sie beschafft wird'],
           zeilen: [
             {
-              zellen: ['Schließung Feuerwehr Hannover', 'Umstellschloss der Innentür des Schlüsseldepots Klasse 3. Bestellt nur beim Hersteller mit Freigabebescheinigung der Feuerwehr, geliefert an die Feuerwehr, die es bei der Aufschaltung einsetzt (Seite 11).'],
+              zellen: ['Schließung Feuerwehr Hannover', 'Umstellschloss der Innentür des Schlüsseldepots Klasse 3, des überwachten Depots an der Brandmeldeanlage. Ein Umstellschloss lässt sich auf eine andere Schließung umstellen. Bestellt nur beim Hersteller mit Freigabebescheinigung der Feuerwehr, geliefert an die Feuerwehr, die es bei der Aufschaltung einsetzt (Seite 11).'],
               belege: ['h-tab-t01'],
             },
             {
-              zellen: ['FBF-Schließung Feuerwehr Hannover', 'DIN-Profil-Halbzylinder im Feuerwehr-Bedienfeld, im Freischaltelement und im Notfreigabeschalter des Schlüsselschranks. Der Zylinder wird bauseitig gestellt, der Betreiber erhält dafür keinen Schlüssel (Seiten 14 und 15).'],
+              zellen: ['FBF-Schließung Feuerwehr Hannover', 'DIN-Profil-Halbzylinder im Feuerwehr-Bedienfeld, im Freischaltelement (dem Schalter, mit dem die Feuerwehr das Depot auch ohne Brandalarm entriegelt) und im Notfreigabeschalter des Schlüsselschranks. Der Zylinder wird bauseitig gestellt, der Betreiber erhält dafür keinen Schlüssel (Seiten 14 und 15).'],
               belege: ['h-tab-t01'],
             },
             {
-              zellen: ['F30-Schließung Hannover', 'Kreuzbartschließung eines Schlüsseldepots Klasse 1 direkt am abschließbaren Tor der Einfriedung. Es enthält nur den Torschlüssel und wird nicht überwacht. Bezugsnachweise gibt die Feuerwehr (Seite 15).'],
+              zellen: ['F30-Schließung Hannover', 'Kreuzbartschließung eines Schlüsseldepots Klasse 1, eines einfachen kleinen Depots, in direkter Nähe des abschließbaren Tors der Einfriedung. Es enthält nur den Torschlüssel und muss nicht überwacht werden. Bezugsnachweise gibt die Feuerwehr (Seite 15).'],
               belege: ['h-tab-t01'],
             },
           ],
@@ -82,13 +82,13 @@ export const HANNOVER: StadtHub = {
             {
               fundstelle: 'TAB T-01, Nr. 4.1.1, Seite 12',
               geltung: 'Objektschlüssel',
-              text: 'Im Depot liegen höchstens drei Schlüssel. Die Feuerwehr empfiehlt deshalb ein Generalschließsystem. Sollen mehr Schlüssel hinterlegt werden, ist ein Feuerwehr-Schlüsselschrank an der Erstinformationsstelle nötig.',
+              text: 'Im Depot liegen höchstens drei Schlüssel. Die Feuerwehr empfiehlt deshalb ein Generalschließsystem. Sollen mehr Schlüssel hinterlegt werden, ist ein Feuerwehr-Schlüsselschrank an der Erstinformationsstelle nötig, dem Anlaufpunkt mit Bedienfeld und Laufkarten der Feuerwehr.',
               belege: ['h-tab-t01'],
             },
             {
               fundstelle: 'TAB T-01, Nr. 4.1.1, Seite 12',
               geltung: 'Transponder',
-              text: 'Bei elektronischen Schließsystemen liegt ein Generalhaupttransponder im Depot. Für Berechtigungen und Funktion haftet allein der Betreiber. Öffnet der Transponder alle Türen, genügt ein Hinweisschild am Feuerwehr-Bedienfeld.',
+              text: 'Bei elektronischen Schließsystemen liegt ein Generalhaupttransponder im Depot. Für Berechtigungen und Funktion ist allein der Betreiber verantwortlich. Öffnet der Transponder alle Türen, genügt ein Hinweisschild am Feuerwehr-Bedienfeld.',
               belege: ['h-tab-t01'],
             },
             {
@@ -103,20 +103,26 @@ export const HANNOVER: StadtHub = {
               text: 'Über Zahl, Art und Verwendungsbereich der eingelegten Schlüssel gibt es eine Niederschrift. Wer die Schließanlage so ändert, dass die hinterlegten Schlüssel nicht mehr passen, zeigt das der Feuerwehr unverzüglich an und haftet sonst für Schäden. Gekündigt wird mit drei Monaten Frist, danach geht das Depotschloss an die Stadt zurück.',
               belege: ['h-fsd-vereinbarung'],
             },
+            {
+              fundstelle: 'TAB 2026, Anlage 1',
+              geltung: 'Abnahme',
+              text: 'Vor Abnahme und Aufschaltung liegt ein Objektschlüssel, also ein General- oder Gruppenschlüssel, mit passendem Halbzylinder für den Einbau bereit.',
+              belege: ['h-tab-anlage1'],
+            },
           ],
-          hinweis: 'In eigenen Worten nach der TAB T-01 und ihrer Anlage 2. Verbindlich bleibt der Text der Feuerwehr Hannover.',
+          hinweis: 'In eigenen Worten nach der TAB T-01 und ihren Anlagen 1 und 2. Verbindlich bleibt der Text der Feuerwehr Hannover.',
         },
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Planen Sie den Generalhauptschlüssel so, dass er jede Tür auf dem Weg der Feuerwehr schließt. Dann reicht ein Schlüssel im Depot, und die beiden übrigen Plätze bleiben frei. Tauschen Sie später Zylinder, bestellen Sie den Generalhauptschlüssel der neuen Anlage gleich mit, damit er nach der Anzeige ins Depot kommt.',
+          text: 'Planen Sie den Generalhauptschlüssel so, dass er jede Tür auf dem Weg der Feuerwehr schließt. Dann reicht ein Schlüssel im Depot, und es bleibt Platz für zwei weitere. Tauschen Sie später die Anlage, bestellen Sie den Generalhauptschlüssel und den passenden Halbzylinder für das Depot gleich mit.',
         },
       ],
     },
     {
       id: 'schluesselschrank-hannover',
       titel: 'Feuerwehr-Schlüsselschrank: ein Schlüssel je Bereich',
-      lead: 'Reicht das Depot nicht und gibt es keine Transponderlösung, hängen die Bereichsschlüssel in einem Schrank an der Erstinformationsstelle. Die TAB legt dafür die Buchstaben A bis S fest.',
+      lead: 'Reicht das Depot nicht und gibt es keine Transponderlösung, hängen die Bereichsschlüssel in einem Schrank an der Erstinformationsstelle. Die TAB regelt ihn unter Nr. 4.1.1.1 in den Punkten A bis S.',
       teile: [
         {
           art: 'regeln',
@@ -136,7 +142,7 @@ export const HANNOVER: StadtHub = {
             {
               fundstelle: 'TAB T-01, Nr. 4.1.1.1 H, J und O, Seiten 13 und 14',
               geltung: 'Überwachung',
-              text: 'Jedes Öffnen wird protokolliert. Die Steckplätze sind unvertauschbar und durchnummeriert, mit einem Verzeichnis der Bereiche. Die Brandmeldeanlage lässt sich erst wieder scharf schalten, wenn alle Schlüssel stecken.',
+              text: 'Jedes Öffnen wird protokolliert. Die Steckplätze sind unvertauschbar und durchnummeriert, mit einem Verzeichnis der Bereiche. Die Brandmeldeanlage lässt sich erst wieder betriebsbereit schalten, wenn alle Schlüssel stecken.',
               belege: ['h-tab-t01'],
             },
           ],
@@ -145,7 +151,7 @@ export const HANNOVER: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Im Schließplan braucht deshalb jeder Bereich mit Schlüssel im Schrank einen Gruppenschlüssel, der alle Türen dieses Bereichs schließt. Ein Büro mit eigenem Einzelschloss außerhalb der Gruppe passt nicht in dieses System. Die Nummern der Steckplätze übernehmen Sie am besten als Bereichsnummern in den Schließplan.',
+          text: 'Weil je Bereich genau ein Schlüssel in den Schrank darf, muss dieser eine Schlüssel jede Tür des Bereichs schließen. Ein Büro mit eigenem Einzelschloss passt nicht in dieses System, es braucht einen Zylinder aus der Gruppe seines Bereichs.',
         },
       ],
     },
@@ -166,7 +172,7 @@ export const HANNOVER: StadtHub = {
               belege: ['h-denkmalschutz'],
             },
             {
-              text: 'Den Antrag reichen Sie schriftlich oder elektronisch mit den nötigen Unterlagen ein. Die Genehmigung kostet keine Gebühr. Sie erlischt, wenn nicht binnen zwei Jahren begonnen wird.',
+              text: 'Den Antrag reichen Sie schriftlich oder elektronisch mit den nötigen Unterlagen ein. Die Genehmigung selbst kostet keine Gebühr, die Kosten einer Baugenehmigung, die sie einschließt, bleiben. Sie erlischt, wenn nicht binnen zwei Jahren begonnen wird oder die Arbeit zwei Jahre ruht, und die Behörde kann die Frist verlängern.',
               belege: ['nds-dschg'],
             },
           ],
@@ -191,7 +197,7 @@ export const HANNOVER: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Eine neue Tür oder ein anderer Beschlag am Baudenkmal ist eine Veränderung, und in der Walderseestraße kann eine andere Haustür die Fassade ändern. Bestellen Sie in beiden Fällen erst, wenn die Genehmigung vorliegt, und beginnen Sie innerhalb der zwei Jahre, die sie gilt.',
+          text: 'Eine neue Tür oder ein anderer Beschlag am Baudenkmal ist eine Veränderung, und in der Walderseestraße kann eine andere Haustür die Fassade ändern. Bestellen Sie in beiden Fällen erst, wenn die Genehmigung vorliegt.',
         },
       ],
     },
@@ -201,7 +207,7 @@ export const HANNOVER: StadtHub = {
       teile: [
         {
           art: 'zahlen',
-          hinweis: 'Die Zahlen stammen aus Berichten von Stadt und Studentenwerk und zählen keine Bestellungen bei uns.',
+          hinweis: 'Die Zahlen stammen aus Berichten der Stadt und des Deutschen Studierendenwerks und zählen keine Bestellungen bei uns.',
           eintraege: [
             {
               art: 'hanova-wohnungen',
@@ -234,6 +240,15 @@ export const HANNOVER: StadtHub = {
     },
   ],
   belege: [
+    {
+      id: 'h-tab-anlage1',
+      titel: 'Technische Anschlussbedingungen für Brandmeldeanlagen, Anlage 1: Voraussetzungen zur Abnahme / Aufschaltung einer Brandmeldeanlage (BMA)',
+      herausgeber: 'Landeshauptstadt Hannover, Feuerwehr Hannover',
+      url: 'https://www.hannover.de/content/download/555959/file/TAB_2026_Anlage1_Voraussetzungen_Aufschaltung%20.pdf',
+      stand: 'TAB 2026',
+      abgerufen: '2026-12-12',
+      art: 'dokument',
+    },
     {
       id: 'h-tab-t01',
       titel: 'Technische Anschlussbedingungen für die Anschaltung von Brandmeldeanlagen, TAB/Merkblatt T-01',

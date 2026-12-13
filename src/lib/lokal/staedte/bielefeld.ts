@@ -36,7 +36,7 @@ export const BIELEFELD: StadtHub = {
     {
       id: 'schluesselsaetze-bielefeld',
       titel: 'Zwei Schlüsselsätze im Depot, Klasse 1 an der Zufahrt',
-      lead: 'Die Anschlussbedingungen für Brandmeldeanlagen der Stadt Bielefeld, Stand 03/2025, ersetzen die Fassung von 10/2023. Zur Schließtechnik sagen sie auf Seite 6 Folgendes.',
+      lead: 'Die Anschlussbedingungen für Brandmeldeanlagen der Stadt Bielefeld, Stand 03/2025, ersetzen die Fassung von 10/2023. Zur Schließtechnik stehen die Regeln auf den Seiten 5, 6 und 9.',
       teile: [
         {
           art: 'regeln',
@@ -44,41 +44,41 @@ export const BIELEFELD: StadtHub = {
             {
               fundstelle: 'Anschlussbedingungen 03/2025, Seite 6',
               geltung: 'Objektschlüssel',
-              text: 'Für Objektschlüssel dient ein Schlüsseldepot der Klasse 3. In der Regel liegen darin zwei Schlüsselsätze, jeder für sich mit einem Halbzylinder gesichert. Ein Satz hat höchstens drei Schlüssel.',
+              text: 'Für Objektschlüssel dient ein Schlüsseldepot der Klasse 3, das überwacht an der Brandmeldeanlage hängt. In der Regel liegen darin zwei Schlüsselsätze, jeder für sich mit einem Halbzylinder gesichert. Ein Satz hat höchstens drei Schlüssel.',
               belege: ['bi-anschlussbedingungen'],
             },
             {
               fundstelle: 'Anschlussbedingungen 03/2025, Seiten 6 und 9',
               geltung: 'Schlüsselzahl',
-              text: 'Standort, Ausführung und Zahl der Schlüssel legt das Feuerwehramt im Planungsgespräch fest. Vor der Abnahme muss diese Zahl nach der Checkliste vorliegen.',
+              text: 'Standort und Ausführung stimmen Sie im Planungsgespräch mit dem Feuerwehramt ab, die Zahl der Schlüssel legt es dort fest. Vor der Abnahme muss diese Zahl nach der Checkliste vorliegen.',
               belege: ['bi-anschlussbedingungen'],
             },
             {
               fundstelle: 'Anschlussbedingungen 03/2025, Seite 6',
               geltung: 'Tor und Schranke',
-              text: 'An Zufahrten kommt ein Depot der Klasse 1 mit einem Schlüssel für Tor oder Schranke zum Einsatz. Rohrdepots sind nicht zulässig. Sonderausführungen sind nach Rücksprache möglich.',
+              text: 'An Zufahrten kommt ein einfaches Depot der Klasse 1 mit einem Schlüssel für Tor oder Schranke zum Einsatz. Rohrdepots, bei denen der Schlüssel in einem Rohr steckt, sind nicht zulässig. Sonderausführungen sind nach Rücksprache möglich.',
               belege: ['bi-anschlussbedingungen'],
             },
             {
               fundstelle: 'Anschlussbedingungen 03/2025, Seite 5, Nr. 7',
               geltung: 'Laufkarten',
-              text: 'Türen, die sich mit dem Schlüssel aus dem Depot öffnen lassen, sind auf der Vorderseite der Laufkarte mit einem schwarzen Dreieck gekennzeichnet.',
+              text: 'Türen, die sich mit dem Schlüssel aus dem Depot öffnen lassen, tragen auf der Vorderseite der Laufkarte ein schwarzes Dreieck. Die Laufkarte zeigt der Feuerwehr den Weg zum Melder.',
               belege: ['bi-anschlussbedingungen'],
             },
           ],
-          hinweis: 'Zusammengefasst aus den Seiten 5, 6 und 9. Abweichungen stimmt das Feuerwehramt im Einzelfall ab.',
+          hinweis: 'Zusammengefasst aus den Seiten 5, 6 und 9. Abweichungen stimmt das Feuerwehramt nach Seite 8 im Einzelfall ab.',
         },
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Welche Türen das schwarze Dreieck bekommen, ergibt sich aus Ihrem Schließplan: Es sind die Türen, die der hinterlegte Schlüssel schließt. Legen Sie den Schließplan deshalb vor den Laufkarten fest, und bestellen Sie die Schlüssel für das Depot als zwei gleiche Sätze.',
+          text: 'Welche Türen das schwarze Dreieck bekommen, ergibt sich aus Ihrem Schließplan: Es sind die Türen, die der hinterlegte Schlüssel schließt. Legen Sie den Schließplan deshalb vor den Laufkarten fest, und bestellen Sie die Schlüssel für das Depot als zwei gleiche Sätze, sofern das Planungsgespräch nichts anderes festlegt.',
         },
       ],
     },
     {
       id: 'feuerwehrschliessung-bielefeld',
       titel: 'Feuerwehrschließung: Freigabe, Abnahme und Halbzylinder für 22,65 Euro',
-      lead: 'Depotschloss und Zylinder für die Feuerwehr bezieht in Bielefeld nicht der Betreiber selbst. Er beantragt die Freigabe, den Rest bringt die Feuerwehr zur Abnahme mit.',
+      lead: 'Das Umstellschloss für die Innentür des Depots und den Zylinder des Freischaltelements, des Schalters, mit dem die Feuerwehr das Depot öffnet, bestellen Sie selbst. Das geht nach Freigabe durch das Feuerwehramt beim Hersteller der Feuerwehrschließung. Geliefert wird an die Feuerwehr, die beides zur Abnahme mitbringt, ebenso ihre übrigen Halbzylinder.',
       teile: [
         {
           art: 'schritte',
@@ -86,7 +86,7 @@ export const BIELEFELD: StadtHub = {
           schritte: [
             {
               titel: 'Freigabe schriftlich beantragen',
-              text: 'Für die Bestellung beim Hersteller der Feuerwehrschließung holen Sie die Freigabe des Feuerwehramts ein. Es braucht Anschrift von Objekt und Auftraggeber, Kundennummer und Produktbezeichnung. Die Auftragsbestätigung des Herstellers an die Feuerwehr weiterzuleiten, wird empfohlen.',
+              text: 'Für die Bestellung beim Hersteller der Feuerwehrschließung holen Sie die Freigabe des Feuerwehramts ein. Es braucht Anschrift von Objekt und Auftraggeber, Kundennummer und Produktbezeichnung. Die Auftragsbestätigung des Herstellers an die Feuerwehr weiterzuleiten, empfehlen die Anschlussbedingungen, und die Checkliste führt es als Schritt vor der Freigabe.',
               belege: ['bi-anschlussbedingungen'],
             },
             {
@@ -96,7 +96,7 @@ export const BIELEFELD: StadtHub = {
             },
             {
               titel: 'Halbzylinder zählen und melden',
-              text: 'Halbzylinder für die Erstinformationsstelle, den Leiterhalter und den Doppelbodenheber bringt die Feuerwehr in der nötigen Zahl mit. Jeder kostet 22,65 Euro zum Selbstkostenpreis. Die Zahl teilen Sie dem Feuerwehramt vor der Abnahme mit.',
+              text: 'Halbzylinder für die Erstinformationsstelle, den Anlaufpunkt mit Bedienfeld und Laufkarten, für den Leiterhalter und den Doppelbodenheber bringt die Feuerwehr in der nötigen Zahl mit. Jeder kostet 22,65 Euro zum Selbstkostenpreis. Die Zahl teilen Sie dem Feuerwehramt vor der Abnahme mit. Die Abnahme selbst berechnet es zusätzlich nach Aufwand.',
               belege: ['bi-anschlussbedingungen'],
             },
           ],
@@ -124,7 +124,7 @@ export const BIELEFELD: StadtHub = {
     {
       id: 'denkmaltuer-bielefeld',
       titel: 'Tür am Bielefelder Baudenkmal: Beschläge gehören in den Antrag',
-      lead: 'Für jede Maßnahme an einem Denkmal ist in Bielefeld vor Beginn eine Erlaubnis nach dem Denkmalschutzgesetz nötig. Zuständig ist die Untere Denkmalbehörde im Bauamt.',
+      lead: 'Nach Angabe der Stadt Bielefeld braucht jede Maßnahme an einem Denkmal vor Beginn eine Erlaubnis nach dem Denkmalschutzgesetz. Zuständig ist die Untere Denkmalbehörde im Bauamt.',
       teile: [
         {
           art: 'absaetze',
@@ -138,7 +138,7 @@ export const BIELEFELD: StadtHub = {
               belege: ['bi-merkblatt-fenster-tueren'],
             },
             {
-              text: 'Das Antragsformular nennt eine Beschreibung der Maßnahme mit Materialangaben und Unternehmerangebot, ihre Begründung, Bestandspläne im Maßstab 1:100, Detailschnitte 1:20, einen Übersichtsplan mit den Eingriffsbereichen und Objektfotos. Was je Maßnahme dazukommt, stimmen Sie am besten früh mit der Behörde ab.',
+              text: 'Das Antragsformular nennt eine Beschreibung der Maßnahme mit Materialangaben und Unternehmerangebot, ihre Begründung und Objektfotos. Dazu kommen Bestandspläne im Maßstab 1:100, Detailschnitte 1:20 oder in einem anderen geeigneten Maßstab und ein Übersichtsplan mit den Eingriffsbereichen. Was je Maßnahme dazukommt, stimmen Sie am besten früh mit der Behörde ab.',
               belege: ['bi-erlaubnisantrag'],
             },
           ],
@@ -146,7 +146,7 @@ export const BIELEFELD: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Sitzt in der alten Haustür ein Kastenschloss ohne Profilzylinder, ändert der Umbau auf einen Zylinder Schloss und Beschlag. Fragen Sie vorher bei der Denkmalbehörde nach und legen Sie Fotos von Schloss, Drücker und Rosette mit den Maßen bei. Erst mit der Antwort wissen Sie, welche Zylinderlänge Sie bestellen.',
+          text: 'Unser Rat: Sitzt in der alten Haustür ein Kastenschloss ohne Profilzylinder, ändert der Umbau auf einen Zylinder Schloss und Beschlag. Stimmen Sie den Umbau vorher mit der Denkmalbehörde ab, beantragen Sie die Erlaubnis und legen Sie Fotos von Schloss, Drücker und Rosette mit den Maßen bei. Erst wenn Schloss und Beschlag feststehen, steht die Zylinderlänge fest.',
         },
         {
           art: 'zwischentitel',
@@ -160,7 +160,7 @@ export const BIELEFELD: StadtHub = {
               belege: ['bi-satzungen'],
             },
             {
-              text: 'Für Gebiete mit Erhaltungs- und Gestaltungssatzung erklärt die Stadt: Bauliche Änderung, Nutzungsänderung, Abbruch und Errichtung eines Gebäudes brauchen einen Antrag, auch wenn die Bauordnung das Vorhaben sonst freistellt. Geprüft werden die Erhaltungsziele und die gestalterischen Festsetzungen.',
+              text: 'Für Gebiete mit Erhaltungs- und Gestaltungssatzung erklärt die Stadt: Bauliche Änderung, Nutzungsänderung, Abbruch und Errichtung eines Gebäudes brauchen einen Antrag, auch wenn das Vorhaben nach der Bauordnung sonst genehmigungsfrei ist. Geprüft werden die Erhaltungsziele und die gestalterischen Festsetzungen.',
               belege: ['bi-satzungen'],
             },
           ],
@@ -197,7 +197,7 @@ export const BIELEFELD: StadtHub = {
     {
       id: 'auftrag-bielefeld',
       titel: 'Zylinder und Schlüsselsätze aus Bielefeld bestellen',
-      lead: 'Zwei gleiche Schlüsselsätze für das Depot, eine Schließanlage für die Wohnanlage oder Schlüssel nach Code: Shop und Anfrage stehen Ihnen aus Bielefeld offen.',
+      lead: 'Für eine Anlage mit Depot schicken Sie uns aus Bielefeld den Schließplan als Anfrage. Einzelne Zylinder oder Schlüssel nach Code legen Sie direkt in den Warenkorb.',
       teile: [{ art: 'wege' }, { art: 'ablauf' }],
     },
     {

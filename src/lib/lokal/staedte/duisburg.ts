@@ -18,7 +18,7 @@ export const DUISBURG: StadtHub = {
   stand: '2026-12-13',
   titel: 'Schließanlagen für Duisburg: Generalschließung, Feuerwehraufzug und Siedlung Bissingheim',
   kurzantwort:
-    'In Duisburg öffnet der Generalschlüssel Ihrer eigenen Anlage aus dem Feuerwehrdepot auch Bedienfeld und Anzeigetableau der Brandmeldeanlage, nur die Vorrangfahrt des Feuerwehraufzugs braucht eine getrennte Schließung. Halbzylinder Ihrer Generalschließung und ganze Anlagen schicken wir aus {werkstatt} nach Duisburg.',
+    'Der Generalschlüssel Ihrer eigenen Anlage öffnet in Duisburg aus dem Feuerwehrdepot auch Bedienfeld und Anzeigetableau, nicht aber Freischaltelement, Depotschloss und Feuerwehraufzug. Halbzylinder Ihrer Generalschließung und ganze Anlagen schicken wir aus {werkstatt} nach Duisburg.',
   informationsgewinn: [
     'Wo in Duisburg Halbzylinder der Generalschließung des Objekts sitzen müssen: im Depot, an Bedienfeld, Anzeigetableau und Gebäudefunkbedienfeld.',
     'Wie viele Schlüssel ins Depot dürfen, wie sie verbunden und beschriftet werden und was bei Änderungen der Schließanlage zu melden ist.',
@@ -36,52 +36,52 @@ export const DUISBURG: StadtHub = {
     {
       id: 'generalschliessung-duisburg',
       titel: 'Ihre Generalschließung im Depot und an der Bedienstelle',
-      lead: 'Die Bedingungen der Feuerwehr Duisburg für private Brandmeldeanlagen, Stand November 2019, verlangen ein Depot der Klasse 3, wenn der gewaltlose Zugang nicht anders gesichert ist. Anders als in vielen Städten schließt die Feuerwehr dort mit Ihrem eigenen Generalschlüssel weiter.',
+      lead: 'Die Bedingungen der Feuerwehr Duisburg für private Brandmeldeanlagen, Stand November 2019, verlangen ein Depot der Klasse 3, wenn der gewaltlose Zugang nicht anders gesichert ist. Das ist ein überwachtes Schlüsseldepot an der Brandmeldeanlage. Bedienfeld und Anzeigetableau öffnet die Feuerwehr dort mit Ihrem eigenen Generalschlüssel.',
       teile: [
         {
           art: 'regeln',
           regeln: [
             {
-              fundstelle: 'Bedingungen 11/2019, Ziffer 4.3 und Anhang A 2.5',
+              fundstelle: 'Bedingungen 11/2019, Anhang A 2.5 und Ziffer 4.3',
               geltung: 'Depot',
-              text: 'Ins Depot kommen mindestens zwei Profilhalbzylinder aus der Generalschließung des Objekts, die die hinterlegten Generalschlüssel aufnehmen und überwachen.',
+              text: 'Nach Anhang A 2.5 kommen ins Depot mindestens zwei Profilhalbzylinder aus der Generalschließung des Objekts, die die Generalschlüssel aufnehmen und überwachen. Ziffer 4.3 nennt dagegen einen Halbzylinder für einen Generalschlüssel.',
               belege: ['du-bedingungen-bma'],
             },
             {
               fundstelle: 'Bedingungen 11/2019, Ziffer 4.7',
               geltung: 'Bedienstelle',
-              text: 'Feuerwehr-Bedienfeld, Anzeigetableau und, falls vorhanden, Gebäudefunkbedienfeld müssen abschließbar sein. Jedes bekommt einen Halbzylinder aus der Generalschließung, damit der Generalschlüssel aus dem Depot sie öffnet.',
+              text: 'Feuerwehr-Bedienfeld, Anzeigetableau und, falls vorhanden, Gebäudefunkbedienfeld (das Bedienfeld für den Feuerwehrfunk im Gebäude) müssen abschließbar sein. Jedes bekommt einen Halbzylinder aus der Generalschließung, damit der Generalschlüssel aus dem Depot sie öffnet.',
               belege: ['du-bedingungen-bma'],
             },
             {
               fundstelle: 'Bedingungen 11/2019, Anhang A 4.1 bis A 4.3',
               geltung: 'Schlüssel',
-              text: 'Höchstens drei Schlüssel liegen im Depot. Mehrere Schlüssel sind mit dem überwachten so zu verbinden, dass sie sich nur durch Zerstören trennen lassen; die Plombe stellt der Betreiber. Jeder Schlüssel trägt einen Anhänger mit seinem Verwendungsbereich.',
+              text: 'Nach Anhang A 4.1 liegen höchstens drei Schlüssel im Depot. Mehrere Schlüssel sind mit dem überwachten so zu verbinden, dass sie sich nur durch Zerstören trennen lassen; die Plombe stellt der Betreiber. Jeder Schlüssel trägt einen Anhänger mit seinem Verwendungsbereich.',
               belege: ['du-bedingungen-bma'],
             },
             {
-              fundstelle: 'Bedingungen 11/2019, Anhang A 2.4, A 2.6 und A 8',
+              fundstelle: 'Bedingungen 11/2019, Anhang A 2.4, A 2.6 und A 8; Checkliste Nr. 5',
               geltung: 'Umstellschloss und Änderungen',
-              text: 'Das Umstellschloss der Innenklappe bestellt die Feuerwehr auf Kosten des Betreibers; einen Schlüssel dazu bekommt der Betreiber nicht. Ändert sich die Schließanlage so, dass die hinterlegten Schlüssel betroffen sind, ist das der Feuerwehr früh zu melden und ein Termin für den Tausch zu vereinbaren.',
-              belege: ['du-bedingungen-bma'],
+              text: 'Nach Anhang A 2.4 bestellt die Feuerwehr das Umstellschloss der Innenklappe auf Kosten des Betreibers und stellt es auf ihre eigene Schließung ein. Die Checkliste verlangt einen Nachweis über das bei der Fachfirma bestellte Schloss. Einen Schlüssel dazu bekommt der Betreiber nicht. Ändert sich die Schließanlage so, dass die hinterlegten Schlüssel betroffen sind, ist das der Feuerwehr früh zu melden und ein Termin für den Tausch zu vereinbaren.',
+              belege: ['du-bedingungen-bma', 'du-checkliste'],
             },
           ],
-          hinweis: 'Zusammengefasst aus den Bedingungen und ihrem Anhang A, der Vereinbarung über das Depot.',
+          hinweis: 'Zusammengefasst aus den Bedingungen, ihrem Anhang A, der Vereinbarung über das Depot, und der Checkliste zur Abnahme. Wo sie voneinander abweichen, steht es dabei.',
         },
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Planen Sie in Duisburg mindestens vier Halbzylinder Ihrer Generalschließung für die Feuerwehr ein: zwei für das Depot und je einen für Bedienfeld und Anzeigetableau. Gibt es ein Gebäudefunkbedienfeld, kommt ein fünfter hinzu. Alle schließen mit dem Generalschlüssel, der im Depot liegt.',
+          text: 'Klären Sie mit der Feuerwehr Duisburg, ob ein oder zwei Halbzylinder Ihrer Generalschließung ins Depot kommen und wer das Umstellschloss bestellt. Dazu kommt je ein Halbzylinder für Bedienfeld und Anzeigetableau, bei einem Gebäudefunkbedienfeld noch einer. Alle schließen mit dem Generalschlüssel, der im Depot liegt.',
         },
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Den Profilhalbzylinder mit Schließung der Feuerwehr Duisburg für das Freischaltelement bestellt die Feuerwehr auf Kosten des Betreibers; beantragt wird er mit einem eigenen Formular. Das Freischaltelement sitzt etwa drei Meter hoch über dem Depot, außerhalb des Handbereichs.',
+              text: 'Das Freischaltelement ist der Schalter, mit dem die Feuerwehr das Depot auch ohne Brandalarm entriegelt. Seinen Profilhalbzylinder mit Schließung der Feuerwehr Duisburg bestellt die Feuerwehr auf Kosten des Betreibers; beantragt wird er mit einem eigenen Formular. Das Freischaltelement sitzt etwa drei Meter hoch über dem Depot, außerhalb des Handbereichs.',
               belege: ['du-bedingungen-bma', 'du-antrag-profilzylinder'],
             },
             {
-              text: 'Nach der Checkliste der Feuerwehr müssen zur Abnahme die Objektschlüssel für das Depot doppelt vorliegen, höchstens drei je Bund. Die Checkliste geht drei Werktage vor dem Termin an die Feuerwehr.',
+              text: 'Nach der Checkliste der Feuerwehr müssen zur Abnahme die Objektschlüssel für das Depot doppelt vorliegen, höchstens drei je Bund. Neben der Grenze von drei Schlüsseln aus Anhang A 4.1 ist das nicht eindeutig, die Zahl der Sätze klären Sie deshalb vor der Bestellung. Die Checkliste geht drei Werktage vor dem Termin an die Feuerwehr.',
               belege: ['du-checkliste'],
             },
           ],
@@ -90,7 +90,7 @@ export const DUISBURG: StadtHub = {
     },
     {
       id: 'elektronischer-generalschluessel-duisburg',
-      titel: 'Elektronischer Feuerwehr-Generalschlüssel: einer, ohne Code, fünf Sekunden',
+      titel: 'Elektronischer Feuerwehr-Generalschlüssel: einer, ohne Code, mindestens fünf Sekunden',
       teile: [
         {
           art: 'schritte',
@@ -141,7 +141,7 @@ export const DUISBURG: StadtHub = {
             {
               fundstelle: 'Anhang A 5.1 bis A 5.6',
               geltung: 'Schlüsselschrank',
-              text: 'Braucht die Feuerwehr mehr als drei Schlüssel, kommt ein Schlüsselschrank an der Erstinformationsstelle dazu, nur zusammen mit einem Depot und mit Einverständnis des Sachversicherers. Der Schlüssel aus dem Depot öffnet die Türen bis dorthin und die allgemein zugänglichen Bereiche; jeder Bereichsschlüssel im Schrank passt auf alle Türen seines Bereichs.',
+              text: 'Die Erstinformationsstelle ist der Anlaufpunkt der Feuerwehr mit Bedienfeld und Laufkarten. Braucht die Feuerwehr mehr als drei Schlüssel, kommt dort ein Schlüsselschrank dazu, nur zusammen mit einem Depot und mit Einverständnis des Sachversicherers. Der Schlüssel aus dem Depot öffnet die Türen bis dorthin und die allgemein zugänglichen Bereiche; jeder Bereichsschlüssel im Schrank passt auf alle Türen seines Bereichs.',
               belege: ['du-bedingungen-bma'],
             },
             {
@@ -169,13 +169,13 @@ export const DUISBURG: StadtHub = {
     {
       id: 'denkmal-bissingheim-duisburg',
       titel: 'Erlaubnis am Denkmal und Haustüren in Bissingheim',
-      lead: 'In Duisburg ist jede Maßnahme an einem Baudenkmal erlaubnispflichtig, ebenso an baulichen Anlagen in Denkmalbereichen. Die Erlaubnis ist gebührenfrei.',
+      lead: 'Nach Angabe der Stadt Duisburg ist jede Maßnahme an einem Baudenkmal erlaubnispflichtig, ebenso an baulichen Anlagen in Denkmalbereichen. Die Erlaubnis ist gebührenfrei.',
       teile: [
         {
           art: 'absaetze',
           aussagen: [
             {
-              text: 'Den Antrag stellen Sie mit dem Vordruck der Stadt. Zum Ist-Zustand gehören Fotos, Bestandspläne im Maßstab 1:50 oder 1:20 und gegebenenfalls Schadenspläne, zum Soll-Zustand Zeichnungen im selben Maßstab. Dazu kommen Erläuterungen mit Materialangaben, etwa eine Leistungsbeschreibung oder ein Angebot.',
+              text: 'Den Antrag stellen Sie mit dem Vordruck der Stadt. Zum Ist-Zustand gehören Fotos, Bestandspläne im Maßstab 1:50, 1:20 oder einem anderen geeigneten Maßstab und gegebenenfalls Schadenspläne, zum Soll-Zustand Zeichnungen im selben Maßstab. Dazu kommen Erläuterungen mit Materialangaben, etwa eine Leistungsbeschreibung oder ein Angebot.',
               belege: ['du-denkmal-erlaubnis', 'du-denkmal-antrag'],
             },
             {
