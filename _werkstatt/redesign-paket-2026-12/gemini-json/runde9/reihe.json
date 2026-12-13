@@ -40,7 +40,7 @@
       "prompt_datei": "p/A04a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/A04a.txt",
       "zeichen": 5240,
-      "sha256_12": "bec4d8494c21",
+      "sha256_12": "6de494f35737",
       "suche": [
         "keys on key ring",
         "architectural model apartment building",
@@ -191,7 +191,7 @@
       "auftrag_id": "K29a",
       "bild_id": "K29",
       "titel": "Einsteckschloss für Buntbartschlüssel",
-      "ziel": "Shop: Artikelart einsteckschloss-fuer-buntbartschluessel",
+      "ziel": "Shop: Artikelart einsteckschloss-fuer-buntbartschluessel; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k29-einsteckschloss-buntbart.webp",
       "lieferdatei": "K29a.png",
       "alt_text": "Einsteckschloss mit Schlüsselloch für einen Buntbartschlüssel und ein Buntbartschlüssel davor (Symbolbild, KI-generiert)",
@@ -225,7 +225,7 @@
       "auftrag_id": "K30a",
       "bild_id": "K30",
       "titel": "Mehrfachverriegelung an der Türkante",
-      "ziel": "Shop: Artikelart mehrfachverriegelung",
+      "ziel": "Shop: Artikelart mehrfachverriegelung; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k30-mehrfachverriegelung.webp",
       "lieferdatei": "K30a.png",
       "alt_text": "Kante einer geöffneten Haustür mit langem Stulp, Hauptschloss und zwei Zusatzriegeln (Symbolbild, KI-generiert)",
@@ -258,7 +258,7 @@
       "auftrag_id": "K31a",
       "bild_id": "K31",
       "titel": "Querriegelschloss innen an der Haustür",
-      "ziel": "Shop: Artikelart querriegelschloss",
+      "ziel": "Shop: Artikelart querriegelschloss; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k31-querriegelschloss.webp",
       "lieferdatei": "K31a.png",
       "alt_text": "Querriegelschloss mit Stahlriegel quer über die Innenseite einer Haustür (Symbolbild, KI-generiert)",
@@ -292,7 +292,7 @@
       "auftrag_id": "K32a",
       "bild_id": "K32",
       "titel": "Kastenzusatzschloss innen an der Tür",
-      "ziel": "Shop: Artikelart kastenzusatzschloss",
+      "ziel": "Shop: Artikelart kastenzusatzschloss; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k32-kastenzusatzschloss.webp",
       "lieferdatei": "K32a.png",
       "alt_text": "Kastenzusatzschloss innen auf einer Wohnungstür mit Schließkasten am Rahmen (Symbolbild, KI-generiert)",
@@ -326,7 +326,7 @@
       "auftrag_id": "K33a",
       "bild_id": "K33",
       "titel": "Bandseitensicherung an der Türkante",
-      "ziel": "Shop: Artikelart bandseitensicherung",
+      "ziel": "Shop: Artikelart bandseitensicherung; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k33-bandseitensicherung.webp",
       "lieferdatei": "K33a.png",
       "alt_text": "Geöffnete Haustür mit zwei Stahlbolzen an der Bandseite und Gegenstücken im Rahmen (Symbolbild, KI-generiert)",
@@ -360,7 +360,7 @@
       "auftrag_id": "K34a",
       "bild_id": "K34",
       "titel": "Obenliegender Türschließer mit Gestänge",
-      "ziel": "Shop: Artikelart obenliegender-tuerschliesser",
+      "ziel": "Shop: Artikelart obenliegender-tuerschliesser; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k34-tuerschliesser-oben.webp",
       "lieferdatei": "K34a.png",
       "alt_text": "Türschließer oben auf einer weißen Tür mit Gestänge zum Rahmen (Symbolbild, KI-generiert)",
@@ -394,7 +394,7 @@
       "auftrag_id": "K35a",
       "bild_id": "K35",
       "titel": "Bodentürschließer unter einer Glastür",
-      "ziel": "Shop: Artikelart bodentuerschliesser",
+      "ziel": "Shop: Artikelart bodentuerschliesser; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k35-bodentuerschliesser.webp",
       "lieferdatei": "K35a.png",
       "alt_text": "Glastür mit Bodentürschließer, dessen Deckplatte bündig im Boden liegt (Symbolbild, KI-generiert)",
@@ -428,7 +428,7 @@
       "auftrag_id": "K36a",
       "bild_id": "K36",
       "titel": "Feststellanlage mit Haftmagnet",
-      "ziel": "Shop: Artikelart feststellanlage",
+      "ziel": "Shop: Artikelart feststellanlage; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k36-feststellanlage.webp",
       "lieferdatei": "K36a.png",
       "alt_text": "Offene graue Stahltür, die ein Haftmagnet an der Wand offen hält, mit Rauchmelder an der Decke (Symbolbild, KI-generiert)",
@@ -462,7 +462,7 @@
       "auftrag_id": "K37a",
       "bild_id": "K37",
       "titel": "Paniktürverschluss mit Stange",
-      "ziel": "Shop: Artikelart paniktuerverschluss-mit-stange",
+      "ziel": "Shop: Artikelart paniktuerverschluss-mit-stange; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k37-panikstange.webp",
       "lieferdatei": "K37a.png",
       "alt_text": "Innenseite einer grauen Stahltür mit waagerechter Panikstange (Symbolbild, KI-generiert)",
@@ -495,7 +495,7 @@
       "auftrag_id": "K38a",
       "bild_id": "K38",
       "titel": "Notausgangsverschluss mit Stoßplatte",
-      "ziel": "Shop: Artikelart notausgangsverschluss",
+      "ziel": "Shop: Artikelart notausgangsverschluss; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k38-notausgang-stossplatte.webp",
       "lieferdatei": "K38a.png",
       "alt_text": "Innenseite einer Tür mit Stoßplatte für den Notausgang (Symbolbild, KI-generiert)",
@@ -528,7 +528,7 @@
       "auftrag_id": "K39a",
       "bild_id": "K39",
       "titel": "Auslöseelement einer Fluchttüranlage",
-      "ziel": "Shop: Artikelart elektrisch-gesteuerte-fluchttueranlage",
+      "ziel": "Shop: Artikelart elektrisch-gesteuerte-fluchttueranlage; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k39-fluchttueranlage.webp",
       "lieferdatei": "K39a.png",
       "alt_text": "Fluchttür mit grünem Auslöseelement an der Wand daneben (Symbolbild, KI-generiert)",
@@ -561,7 +561,7 @@
       "auftrag_id": "K40a",
       "bild_id": "K40",
       "titel": "Wechselgarnitur mit Knauf und Drücker",
-      "ziel": "Shop: Artikelart wechselgarnitur",
+      "ziel": "Shop: Artikelart wechselgarnitur; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k40-wechselgarnitur.webp",
       "lieferdatei": "K40a.png",
       "alt_text": "Wechselgarnitur aus Edelstahl mit festem Knauf und Drücker auf Rosetten (Symbolbild, KI-generiert)",
@@ -595,7 +595,7 @@
       "auftrag_id": "K41a",
       "bild_id": "K41",
       "titel": "Schutzbeschlag mit Knauf",
-      "ziel": "Shop: Artikelart schutzbeschlag",
+      "ziel": "Shop: Artikelart schutzbeschlag; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k41-schutzbeschlag.webp",
       "lieferdatei": "K41a.png",
       "alt_text": "Schutzbeschlag aus Edelstahl mit Knauf und offener Zylinderöffnung (Symbolbild, KI-generiert)",
@@ -629,7 +629,7 @@
       "auftrag_id": "K42a",
       "bild_id": "K42",
       "titel": "Elektronischer Türbeschlag",
-      "ziel": "Shop: Artikelart elektronischer-tuerbeschlag",
+      "ziel": "Shop: Artikelart elektronischer-tuerbeschlag; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k42-elektronischer-beschlag.webp",
       "lieferdatei": "K42a.png",
       "alt_text": "Elektronischer Langschildbeschlag mit Drücker und dunklem Lesefeld (Symbolbild, KI-generiert)",
@@ -662,7 +662,7 @@
       "auftrag_id": "K43a",
       "bild_id": "K43",
       "titel": "Motorschloss",
-      "ziel": "Shop: Artikelart motorschloss",
+      "ziel": "Shop: Artikelart motorschloss; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k43-motorschloss.webp",
       "lieferdatei": "K43a.png",
       "alt_text": "Einsteckschloss mit eingebautem Motor und Kabel (Symbolbild, KI-generiert)",
@@ -696,7 +696,7 @@
       "auftrag_id": "K44a",
       "bild_id": "K44",
       "titel": "Elektrischer Türöffner",
-      "ziel": "Shop: Artikelart elektrischer-tueroeffner",
+      "ziel": "Shop: Artikelart elektrischer-tueroeffner; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen",
       "datei_final": "src/bilder/kategorien/sm24-k44-tueroeffner.webp",
       "lieferdatei": "K44a.png",
       "alt_text": "Elektrischer Türöffner mit beweglicher Falle und zwei Anschlussdrähten (Symbolbild, KI-generiert)",
@@ -736,7 +736,7 @@
       "seitenverhaeltnis": "4:3",
       "regler": "4:3",
       "weissgrund": true,
-      "pruefen": "Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, sonst nichts auf der Front; genau ein Schlüssel",
+      "pruefen": "Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, darunter nur ein kleiner Schieber; genau ein Schlüssel",
       "korrektur_erlaubt": [
         "KS-SCHRIFT",
         "KS-WEISS",
@@ -945,8 +945,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E01a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E01a.txt",
-      "zeichen": 3857,
-      "sha256_12": "4cfb44f19c20",
+      "zeichen": 3851,
+      "sha256_12": "fbad5f61415d",
       "suche": [
         "house key on white",
         "key flat lay",
@@ -955,7 +955,7 @@
       "vorlage_zeigt": "einzelner Zylinderschlüssel flach von oben",
       "prompt_datei_ohne": "p/E01a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E01a-ohne.txt",
-      "zeichen_mit_vorlage": 4235
+      "zeichen_mit_vorlage": 4229
     },
     {
       "nr": 29,
@@ -979,8 +979,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E02a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E02a.txt",
-      "zeichen": 3846,
-      "sha256_12": "09819e2bd08f",
+      "zeichen": 3840,
+      "sha256_12": "ad94c2f80278",
       "suche": [
         "key close up",
         "house key macro"
@@ -988,7 +988,7 @@
       "vorlage_zeigt": "Zylinderschlüssel in Nahaufnahme",
       "prompt_datei_ohne": "p/E02a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E02a-ohne.txt",
-      "zeichen_mit_vorlage": 4224
+      "zeichen_mit_vorlage": 4218
     },
     {
       "nr": 30,
@@ -999,11 +999,11 @@
       "ziel": "Anleitung schluessel-richtig-fotografieren, Schritt 4: content/tutorials.json steps[3].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e03-schluessel-schritt4.webp",
       "lieferdatei": "E03a.png",
-      "alt_text": "Zeichnung: Blick von vorn auf die Spitze eines Zylinderschlüssels mit erkennbarem Profil, gehalten von einer Hand (KI-generiert)",
+      "alt_text": "Zeichnung: Blick von vorn auf die Spitze eines angelehnten Zylinderschlüssels mit erkennbarem Profil (KI-generiert)",
       "seitenverhaeltnis": "1:1",
       "regler": "1:1",
       "weissgrund": true,
-      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; eine Hand mit fünf Fingern",
+      "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Schlüssel angelehnt, Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; keine Hand",
       "korrektur_erlaubt": [
         "KS-SCHRIFT",
         "KS-WEISS",
@@ -1013,8 +1013,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E03a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E03a.txt",
-      "zeichen": 4042,
-      "sha256_12": "8459f8e04b86",
+      "zeichen": 3919,
+      "sha256_12": "8a629f90aa33",
       "suche": [
         "key tip macro",
         "key blade close up"
@@ -1022,18 +1022,18 @@
       "vorlage_zeigt": "Schlüsselspitze oder Schlüsselbart in Nahaufnahme",
       "prompt_datei_ohne": "p/E03a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E03a-ohne.txt",
-      "zeichen_mit_vorlage": 4420
+      "zeichen_mit_vorlage": 4297
     },
     {
       "nr": 31,
       "teil": 4,
       "auftrag_id": "E04a",
       "bild_id": "E04",
-      "titel": "Zeichnung: Autoschlüssel von vorn",
+      "titel": "Zeichnung: Autoschlüssel, Tastenseite von oben",
       "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 2: content/tutorials.json steps[1].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e04-autoschluessel-schritt2.webp",
       "lieferdatei": "E04a.png",
-      "alt_text": "Zeichnung: Klappschlüssel eines Autos von vorn mit Tastenseite und ausgeklapptem Bart (KI-generiert)",
+      "alt_text": "Zeichnung: Klappschlüssel eines Autos mit Tastenseite von oben und ausgeklapptem Bart (KI-generiert)",
       "seitenverhaeltnis": "16:9",
       "regler": "16:9",
       "weissgrund": true,
@@ -1049,8 +1049,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E04a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E04a.txt",
-      "zeichen": 3824,
-      "sha256_12": "bbe17144cdf5",
+      "zeichen": 3818,
+      "sha256_12": "a606f679a7fe",
       "suche": [
         "car key",
         "flip car key"
@@ -1058,14 +1058,14 @@
       "vorlage_zeigt": "Klappschlüssel eines Autos von der Tastenseite",
       "prompt_datei_ohne": "p/E04a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E04a-ohne.txt",
-      "zeichen_mit_vorlage": 4202
+      "zeichen_mit_vorlage": 4196
     },
     {
       "nr": 32,
       "teil": 4,
       "auftrag_id": "E05a",
       "bild_id": "E05",
-      "titel": "Zeichnung: Autoschlüssel von hinten",
+      "titel": "Zeichnung: Autoschlüssel, Rückseite von oben",
       "ziel": "Anleitung autoschluessel-richtig-fotografieren, Schritt 3: content/tutorials.json steps[2].image (Bindung beim Einlesen, Ordner src/bilder/beispiele neu)",
       "datei_final": "src/bilder/beispiele/sm24-e05-autoschluessel-schritt3.webp",
       "lieferdatei": "E05a.png",
@@ -1076,15 +1076,14 @@
       "pruefen": "Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, kein Logo, keine Buchstaben",
       "korrektur_erlaubt": [
         "KS-WEISS",
-        "KS-BART",
         "KS-AUFLAGE",
         "KS-PERSON"
       ],
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E05a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E05a.txt",
-      "zeichen": 3847,
-      "sha256_12": "c08b4f6af16f",
+      "zeichen": 3858,
+      "sha256_12": "179c6d0e9c15",
       "suche": [
         "car key back",
         "car remote key"
@@ -1092,7 +1091,7 @@
       "vorlage_zeigt": "Autoschlüssel von hinten",
       "prompt_datei_ohne": "p/E05a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E05a-ohne.txt",
-      "zeichen_mit_vorlage": 4225
+      "zeichen_mit_vorlage": 4236
     },
     {
       "nr": 33,
@@ -1118,8 +1117,8 @@
       "grundlage": "neu (A-162)",
       "prompt_datei": "p/E06a.txt",
       "prompt_url": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E06a.txt",
-      "zeichen": 4045,
-      "sha256_12": "4cc5a17f3a11",
+      "zeichen": 4039,
+      "sha256_12": "c47b2147d9b8",
       "suche": [
         "car key blade",
         "flip key blade close up"
@@ -1127,7 +1126,7 @@
       "vorlage_zeigt": "ausgeklappter Bart eines Autoschlüssels in Nahaufnahme",
       "prompt_datei_ohne": "p/E06a-ohne.txt",
       "prompt_url_ohne": "https://raw.githubusercontent.com/umutcantezgel-cpu/schluesselmacher24/refs/heads/main/_werkstatt/redesign-paket-2026-12/gemini-json/runde9/p/E06a-ohne.txt",
-      "zeichen_mit_vorlage": 4423
+      "zeichen_mit_vorlage": 4417
     }
   ]
 }

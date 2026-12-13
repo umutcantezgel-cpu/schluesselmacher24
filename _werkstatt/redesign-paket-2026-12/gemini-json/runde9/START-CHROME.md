@@ -86,7 +86,10 @@ Bei F01a und F02a gehört ein weicher Schatten direkt unter dem Fahrzeug zum Bil
 du an den WEISS-Satz, ebenfalls wörtlich, diesen Satz an:
 `Keep the soft shadow directly under the vehicle; everything else around the vehicle is pure white.`
 
-Bei E03a und E06a gehört die gezeichnete Hand zum Motiv. Dort hängst du an den PERSON-Satz, ebenfalls wörtlich, diesen Satz an:
+Bei allen anderen Zeilen mit W gehört ein weicher Kontaktschatten direkt unter dem Motiv zum Bild. Dort hängst du an den WEISS-Satz, ebenfalls wörtlich, diesen Satz an:
+`Keep the soft contact shadow directly beneath the objects; everything else around them is pure white.`
+
+Bei E06a gehört die gezeichnete Hand zum Motiv. Dort hängst du an den PERSON-Satz, ebenfalls wörtlich, diesen Satz an:
 `Keep the hand or hands exactly as they are.`
 
 Kein Korrektursatz, sondern gleich der zweite Versuch: falsches Motiv, falscher Blickwinkel, falsche Anzahl, Marke
@@ -129,7 +132,7 @@ Von oben nach unten abarbeiten. Suchbegriffe nacheinander versuchen, bis eine Vo
 | 19 | K42a | 4:3 | W | Elektronischer Türbeschlag | electronic door handle · smart lock handle | elektronischer Türbeschlag mit Lesefeld | Langschild mit Drücker und glattem dunklem Lesefeld, keine Tasten, keine Anzeige | SCHRIFT, WEISS, AUFLAGE |
 | 20 | K43a | 4:3 | W | Motorschloss | mortise lock · door lock case · Einsteckschloss | Einsteckschloss mit Stulp, Falle und Riegel | Schlosskasten mit Stulp, Falle und Riegel, Kabel mit Stecker aus dem Kasten | SCHRIFT, WEISS, AUFLAGE |
 | 21 | K44a | 4:3 | W | Elektrischer Türöffner | electric door strike · door strike plate | elektrischer Türöffner oder Schließblech | kleiner Kasten mit Fallenklappe, Lappenblech, zwei Drähte | SCHRIFT, WEISS, AUFLAGE |
-| 22 | K27b | 4:3 | W | Schlüsseltresor mit Zahlenrädern | key safe wall · key lock box · Schlüsseltresor | Schlüsseltresor mit Zahlenrädern an einer Wand | Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, sonst nichts auf der Front; genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
+| 22 | K27b | 4:3 | W | Schlüsseltresor mit Zahlenrädern | key safe wall · key lock box · Schlüsseltresor | Schlüsseltresor mit Zahlenrädern an einer Wand | Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, darunter nur ein kleiner Schieber; genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
 | | **Teil 3** | | | Shop: Bilder der fünf Rubriken ohne Kategoriebild | | | | |
 | 23 | K45a | 1:1 | W | Einsteckschlösser und Mehrfachverriegelungen | mortise lock · door lock case | Einsteckschloss mit Stulp | ein Einsteckschloss mit Zylinderloch und ein langer Stulp mit Zusatzriegeln | SCHRIFT, WEISS, AUFLAGE |
 | 24 | K46a | 1:1 | W | Zusatzschlösser und Fenstersicherungen | rim lock door · window lock key | aufgesetztes Türschloss oder Fensterschloss | ein weißer Schlosskasten mit Knauf und ein kleines Fensterschloss, genau ein Schlüssel | SCHRIFT, WEISS, AUFLAGE |
@@ -139,7 +142,7 @@ Von oben nach unten abarbeiten. Suchbegriffe nacheinander versuchen, bis eine Vo
 | | **Teil 4** | | | Anleitungen: Zeichnungen zu den Foto-Schritten (G-45: gezeichnet, bis Fotos des Inhabers da sind) | | | | |
 | 28 | E01a | 4:3 | W | Zeichnung: Schlüssel flach von oben | house key on white · key flat lay · Schlüssel | einzelner Zylinderschlüssel flach von oben | Zeichnung (Tusche, Bleistift, Aquarell); ganzer Schlüssel von oben, Reide und Bart vollständig und deutlich | SCHRIFT, WEISS, AUFLAGE, PERSON |
 | 29 | E02a | 4:3 | W | Zeichnung: Schlüssel gewendet mit Prägung | key close up · house key macro | Zylinderschlüssel in Nahaufnahme | Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, keine Buchstaben, kein Logo | WEISS, AUFLAGE, PERSON |
-| 30 | E03a | 1:1 | W | Zeichnung: Schlüsselspitze von vorn | key tip macro · key blade close up | Schlüsselspitze oder Schlüsselbart in Nahaufnahme | Zeichnung (Tusche, Bleistift, Aquarell); Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; eine Hand mit fünf Fingern | SCHRIFT, WEISS, AUFLAGE, PERSON |
-| 31 | E04a | 16:9 | W | Zeichnung: Autoschlüssel von vorn | car key · flip car key | Klappschlüssel eines Autos von der Tastenseite | Zeichnung (Tusche, Bleistift, Aquarell); Tastenseite ganz und deutlich, Tasten glatt ohne Symbole, Bart ausgeklappt | TASTEN, SCHRIFT, WEISS, BART, AUFLAGE, PERSON |
-| 32 | E05a | 16:9 | W | Zeichnung: Autoschlüssel von hinten | car key back · car remote key | Autoschlüssel von hinten | Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, kein Logo, keine Buchstaben | WEISS, BART, AUFLAGE, PERSON |
+| 30 | E03a | 1:1 | W | Zeichnung: Schlüsselspitze von vorn | key tip macro · key blade close up | Schlüsselspitze oder Schlüsselbart in Nahaufnahme | Zeichnung (Tusche, Bleistift, Aquarell); Schlüssel angelehnt, Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; keine Hand | SCHRIFT, WEISS, AUFLAGE, PERSON |
+| 31 | E04a | 16:9 | W | Zeichnung: Autoschlüssel, Tastenseite von oben | car key · flip car key | Klappschlüssel eines Autos von der Tastenseite | Zeichnung (Tusche, Bleistift, Aquarell); Tastenseite ganz und deutlich, Tasten glatt ohne Symbole, Bart ausgeklappt | TASTEN, SCHRIFT, WEISS, BART, AUFLAGE, PERSON |
+| 32 | E05a | 16:9 | W | Zeichnung: Autoschlüssel, Rückseite von oben | car key back · car remote key | Autoschlüssel von hinten | Zeichnung (Tusche, Bleistift, Aquarell); Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, kein Logo, keine Buchstaben | WEISS, AUFLAGE, PERSON |
 | 33 | E06a | 4:3 | W | Zeichnung: Autoschlüssel-Spitze von vorn | car key blade · flip key blade close up | ausgeklappter Bart eines Autoschlüssels in Nahaufnahme | Zeichnung (Tusche, Bleistift, Aquarell); Spitze zeigt zum Betrachter, Profil der Fräsung deutlich; eine Hand mit fünf Fingern | SCHRIFT, WEISS, BART, AUFLAGE, PERSON |

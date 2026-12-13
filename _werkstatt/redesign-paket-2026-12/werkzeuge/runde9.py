@@ -62,7 +62,9 @@ def mit_vorlage(prompt: dict) -> str:
 def zeilen() -> list[dict]:
     r6z = {z["id"]: z for z in r6.zeilen()}
     liste = [dict(r6z[i], teil=1) for i in ("A04a", "F01a", "F02a", "L32a", "L36b")]
-    liste += [dict(z, teil=2, grundlage=f"{z['grundlage']}; ersetzt Runde 8") for z in r8.zeilen()]
+    liste += [dict(z, teil=2, grundlage=f"{z['grundlage']}; ersetzt Runde 8",
+                   ziel=f"{z['ziel']}; beim Einlesen den Slug aus BILD_FOLGT_RUNDE_8 in src/lib/festartikel.test.ts nehmen")
+              for z in r8.zeilen()]
     liste += [dict(z) for z in NEU]
     for nr, z in enumerate(liste, 1):
         z["nr"] = nr
@@ -126,7 +128,11 @@ def start_chrome(liste: list[dict]) -> str:
         "10. **Teil 4 ist gezeichnet:** E01a bis E06a sind Zeichnungen mit Tusche, Bleistift und Aquarell auf weißem "
         "Papier wie die Aufgaben-Kachel A04a, nie ein Foto.\n\nIm Zweifel gilt ein Bild als nicht bestanden.")
     pruefung = pruefung.replace(" (DE-H1 also 16:9 oder 21:9)", "")
-    korrektur = korrektur.replace("Bei R10a gehört die Hand zum Motiv.", "Bei E03a und E06a gehört die gezeichnete Hand zum Motiv.")
+    korrektur = korrektur.replace(
+        "Bei R10a gehört die Hand zum Motiv.",
+        "Bei allen anderen Zeilen mit W gehört ein weicher Kontaktschatten direkt unter dem Motiv zum Bild. Dort hängst du "
+        "an den WEISS-Satz, ebenfalls wörtlich, diesen Satz an:\n`Keep the soft contact shadow directly beneath the "
+        "objects; everything else around them is pure white.`\n\nBei E06a gehört die gezeichnete Hand zum Motiv.")
     korrektur = "\n".join(z for z in korrektur.split("\n") if not z.startswith("| LAGE |"))
     k = [
         f"# Bilder erzeugen · Runde 9 mit Vorlage aus dem Netz (Fassung 1, Stand {STAND})", "",

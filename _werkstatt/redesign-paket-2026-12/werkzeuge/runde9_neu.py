@@ -9,7 +9,7 @@ RAD_SCHUTZ = ("The number wheels are seen at an angle so that only their knurled
               "character on them is readable.")
 # G-45: Bis Fotos des Inhabers da sind, zeigt eine Zeichnung den Aufbau, ohne Fotos vorzutäuschen. Stil wie A04a.
 ZEICHNUNG_QUALI = ["Precise, believable proportions and mechanical detail as in a good technical catalogue "
-                   "illustration; refined ink linework and a clean grey watercolour wash, no photographic gloss."]
+                   "illustration; refined ink linework and a clean grey watercolour wash with a matt paper look."]
 _A04 = next(z for z in r6.zeilen() if z["id"] == "A04a")["prompt"]
 
 
@@ -38,7 +38,7 @@ def zeichnung(nr, slug, schritt, titel, alt, pruefen, korrektur, *, scene, criti
         "critical_details": critical + ["The key is a plain generic key: its bow has no keyhole-shaped cut-out and no "
                                         "shape that resembles a known car or lock brand."],
         "camera": camera,
-        "composition": ["The key fills about two thirds of the frame with a calm even margin; nothing important is cut off."],
+        "composition": ["The key fills almost the whole frame with a small even margin; nothing important is cut off."],
         "background": "Pure white paper background, soft grey contact shadow directly beneath, no cast shadow, no props.",
         "lighting": ["Shading as if the light came from the upper left, only by pencil hatching and a light grey wash."],
         "colour_palette": "Almost monochrome grey and silver; black plastic as a darker grey wash.",
@@ -90,7 +90,7 @@ NEU = [
           "in content/festartikel.json setzen und beide aus OHNE_SYMBOLBILD in src/lib/festartikel.test.ts nehmen",
           "src/bilder/kategorien/sm24-k27-schluesseltresor.webp",
           "Schlüsseltresor mit vier gerändelten Zahlenrädern und geschlossener Front, davor ein Schlüssel (Symbolbild)",
-          "Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, sonst nichts auf der Front; genau ein Schlüssel",
+          "Zahlenräder gerändelt und klar zu sehen, keine lesbare Ziffer, darunter nur ein kleiner Schieber; genau ein Schlüssel",
           ["SCHRIFT", "WEISS", "AUFLAGE"], K27, True,
           "Nachbestellung nach A-132 und MA-84 (a): Rändelräder sichtbar, Ziffern nicht lesbar"),
     rubrik(45, "einsteckschloesser", "Einsteckschlösser und Mehrfachverriegelungen",
@@ -158,16 +158,16 @@ NEU = [
               camera=["Viewpoint straight from above, slightly closer than for a full view."], verhaeltnis="4:3",
               ziffern=True),
     zeichnung(3, "schluessel-richtig-fotografieren", 4, "Schlüsselspitze von vorn",
-              "Blick von vorn auf die Spitze eines Zylinderschlüssels mit erkennbarem Profil, gehalten von einer Hand",
-              "Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; eine Hand mit fünf Fingern",
+              "Blick von vorn auf die Spitze eines angelehnten Zylinderschlüssels mit erkennbarem Profil",
+              "Schlüssel angelehnt, Spitze zeigt zum Betrachter, Profilquerschnitt deutlich; keine Hand",
               ["SCHRIFT", "WEISS", "AUFLAGE", "PERSON"],
-              scene=["One drawn hand holds a cylinder key by its bow so that the tip of the blade points straight at the "
-                     "viewer; the wavy cross-section of the key profile is the clear centre of the drawing."],
+              scene=["One cylinder key leans upright against a small plain white block so that the tip of the blade points "
+                     "straight at the viewer; the wavy cross-section of the key profile is the clear centre of the drawing."],
               critical=["The profile cross-section of the blade is the clear centre of the drawing.", "Exactly one key."],
-              must=["the key tip seen end-on", "the profile cross-section"], checks=["Profile clear.", "Five fingers."],
-              camera=["Close viewpoint straight along the blade."], verhaeltnis="1:1", hand=True),
-    zeichnung(4, "autoschluessel-richtig-fotografieren", 2, "Autoschlüssel von vorn",
-              "Klappschlüssel eines Autos von vorn mit Tastenseite und ausgeklapptem Bart",
+              must=["the key tip seen end-on", "the profile cross-section"], checks=["Profile clear.", "Key leans, no hand."],
+              camera=["Close viewpoint straight along the blade."], verhaeltnis="1:1"),
+    zeichnung(4, "autoschluessel-richtig-fotografieren", 2, "Autoschlüssel, Tastenseite von oben",
+              "Klappschlüssel eines Autos mit Tastenseite von oben und ausgeklapptem Bart",
               "Tastenseite ganz und deutlich, Tasten glatt ohne Symbole, Bart ausgeklappt",
               ["TASTEN", "SCHRIFT", "WEISS", "BART", "AUFLAGE", "PERSON"],
               scene=["One black flip car key with its metal blade folded out lies flat, button side up, drawn straight from "
@@ -175,14 +175,14 @@ NEU = [
               critical=["Three plain smooth buttons without symbols; the blade shows a milled track.", "Exactly one key."],
               must=["one car key, button side up", "folded-out blade"], checks=["Whole key in frame.", "Buttons blank."],
               camera=["Viewpoint straight from above."], verhaeltnis="16:9"),
-    zeichnung(5, "autoschluessel-richtig-fotografieren", 3, "Autoschlüssel von hinten",
+    zeichnung(5, "autoschluessel-richtig-fotografieren", 3, "Autoschlüssel, Rückseite von oben",
               "Rückseite eines Autoschlüssels mit eingeprägter Nummer auf dem Gehäuse",
               "Rückseite, eingeprägte fünfstellige Nummer gut zu sehen, kein Logo, keine Buchstaben",
-              ["WEISS", "BART", "AUFLAGE", "PERSON"],
+              ["WEISS", "AUFLAGE", "PERSON"],
               scene=["The same kind of black flip car key, turned over, lies flat, drawn straight from above; on the back of "
-                     "the housing a short five-digit number is embossed into the plastic and clearly drawn."],
-              critical=["The embossed mark consists of exactly five digits, no letters, no logo.", "Exactly one key."],
-              must=["the back of one car key", "an embossed five-digit number on the housing"],
+                     "the housing a short five-digit number is pressed into the plastic as a debossed mark and clearly drawn."],
+              critical=["The debossed mark consists of exactly five digits, no letters, no logo.", "Exactly one key."],
+              must=["the back of one car key", "a debossed five-digit number on the housing"],
               checks=["Digits drawn clearly.", "No logo."], camera=["Viewpoint straight from above."], verhaeltnis="16:9",
               ziffern=True),
     zeichnung(6, "autoschluessel-richtig-fotografieren", 4, "Autoschlüssel-Spitze von vorn",

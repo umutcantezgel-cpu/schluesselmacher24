@@ -2124,3 +2124,10 @@ kopiert sie und lässt Gemini daraus eine eigene Variation erzeugen.
 - Nicht übernommen: „Reide“ im Alt-Text von E02a sei falsch. Die Reide ist der Griff des Schlüssels (englisch bow),
   passt also zum Prompt. Die gekürzte Klassenspalte und die zwei gleichen Kontaktzeilen betreffen nur die
   Erhebungsliste im Arbeitsordner, nicht das Paket.
+- Nachprüfung (Workflow, Haiku-Nachprüfer und Haiku-Gegenprüfer): die zehn Sollpunkte der ersten Runde erfüllt bis auf
+  das verneinte „photographic“ im Qualitätsfeld der Zeichnungen (jetzt „matt paper look“); acht neue Befunde, sieben
+  bestätigt und behoben: Kontaktschatten bleibt beim WEISS-Satz für alle W-Zeilen, K29a bis K44a nennen das Entfernen
+  aus `BILD_FOLGT_RUNDE_8`, K27b-Prüfwort mit Schieber, E04a und E05a „von oben“ wie der Anleitungstext, E05a ohne
+  BART, E05a „debossed“ passend zu „eingeprägt“, E03a angelehnt ohne Hand wie Schritt 4 („aufstellen oder anlehnen“),
+  Schlüssel füllt das Bild fast ganz wie Schritt 2. Nicht übernommen: Hinweis „Abgelöst“ nach der Überschrift statt
+  in Zeile 1 (gewollt) und erneut „Reide“ (Griff, nicht Schaft).
