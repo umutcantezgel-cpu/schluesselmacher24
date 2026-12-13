@@ -821,5 +821,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "karlsruhe",
+    "slug": "karlsruhe",
+    "city": "Karlsruhe",
+    "state": "Baden-Württemberg",
+    "gemeindeschluessel": "08212000",
+    "localIntro": "Nach Karlsruhe liefern wir Schließanlagen, Halbzylinder und Schlüssel nach Code aus unserer Werkstatt. Die Seite ordnet die Anschlussbedingungen der Branddirektion Karlsruhe für Depot, Schlüsselsätze und Sabotagealarm ein und erklärt, was die Satzungen für Durlach und den Gutenbergplatz zu Türen sagen. Vor Ort sind wir in Karlsruhe nicht tätig.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Karlsruhe: Sabotagealarm am Depot",
+      "description": "Was ein Sabotagealarm am Karlsruher Depot auslöst, wann ein zweites Depot ans Tor kommt und warum jeder Schlüsselsatz bei jedem Tausch neu verbunden wird.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Einsatzgebiete"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

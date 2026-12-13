@@ -18,6 +18,7 @@ import { ESSEN } from './essen';
 import { FRANKFURT_AM_MAIN } from './frankfurt-am-main';
 import { HAMBURG } from './hamburg';
 import { HANNOVER } from './hannover';
+import { KARLSRUHE } from './karlsruhe';
 import { KOELN } from './koeln';
 import { LEIPZIG } from './leipzig';
 import { MAINZ } from './mainz';
@@ -52,6 +53,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   BIELEFELD,
   MANNHEIM,
   MUENSTER,
+  KARLSRUHE,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
