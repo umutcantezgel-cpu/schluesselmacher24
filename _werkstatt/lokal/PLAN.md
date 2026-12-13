@@ -40,8 +40,9 @@ Für deutsche Großstädte (ab 100.000 Einwohnern laut Gemeindeverzeichnis, derz
 - Welle 8 (Oberhausen, Rostock, Potsdam): fertig; Rostock und Oberhausen gegengeprüft, Potsdam (L-044) in Gegenprüfung. Kassel und Hagen zurückgestellt (L-042).
 - Welle 9 (Saarbrücken, Mülheim an der Ruhr, Hamm, Oldenburg): alle vier geschrieben, Gegenprüfung für Saarbrücken, Mülheim und Hamm eingearbeitet. Ludwigshafen am Rhein zurückgestellt (L-045).
 - Welle 10 (Leverkusen, Osnabrück): beide geschrieben, Gegenprüfung mit Oldenburg eingearbeitet. Herne (L-046), Solingen (L-047) und Darmstadt (L-048) zurückgestellt.
-- Welle 11 (Regensburg, Paderborn, Heidelberg, Neuss): Regensburg, Paderborn und Heidelberg geschrieben und in Gegenprüfung, Neuss in Arbeit. Ingolstadt zurückgestellt (L-049).
-- Welle 12 (Pforzheim, Heilbronn): recherchiert. Fürth (L-050), Offenbach am Main (L-051) und Würzburg (L-052) zurückgestellt.
+- Welle 11 (Regensburg, Paderborn, Heidelberg, Neuss): alle vier geschrieben, Gegenprüfung für Regensburg, Paderborn und Heidelberg eingearbeitet, Neuss in der Gegenprüfung mit Welle 12. Ingolstadt zurückgestellt (L-049).
+- Welle 12 (Pforzheim, Heilbronn): beide geschrieben, in Gegenprüfung. Fürth (L-050), Offenbach am Main (L-051) und Würzburg (L-052) zurückgestellt.
+- Welle 13 (Göttingen, Ulm, Wolfsburg, Reutlingen, Bremerhaven): in Recherche.
 - Danach weiter in Wellen zu fünf bis zu allen 79 Großstädten (L-018), Reihenfolge nach Einwohnern.
 
 ## Reihenfolge der übrigen Städte (nach Einwohnern im Gemeindeverzeichnis, Wellen zu fünf)
