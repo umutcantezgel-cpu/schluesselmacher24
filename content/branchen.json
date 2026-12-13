@@ -20,7 +20,7 @@
       },
       {
         "titel": "Tür zwischen Treppenhaus und Keller",
-        "text": "Nach der Musterbauordnung feuerhemmend, rauchdicht und selbstschließend. Sie muss von selbst zufallen können; ein Keil im Spalt verhindert das."
+        "text": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen feuerhemmend, rauchdicht und selbstschließend. Sie müssen von selbst zufallen; ein Keil im Spalt verhindert das."
       },
       {
         "titel": "Gemeinschaftsräume",
@@ -128,7 +128,7 @@
       },
       {
         "question": "Darf die Kellertür offen stehen, damit Mieter Fahrräder hinaustragen können?",
-        "answer": "Nach der Musterbauordnung ist die Tür zwischen Treppenhaus und Keller selbstschließend. Soll sie offen stehen, braucht es eine Feststellanlage. Sie hebt die Feststellung etwa bei Brandalarm auf, damit die Tür schließt. Was in Ihrem Land gilt, klärt die Bauaufsicht."
+        "answer": "Nach der Musterbauordnung sind Türen aus dem notwendigen Treppenraum zu Kellergeschossen selbstschließend. Eine Vorrichtung, die eine solche Tür offen hält, ist Teil einer Feststellanlage; die gibt die Tür zum Beispiel bei Brandalarm frei, damit sie schließt. Ob und wie die Tür bei Ihnen offen stehen darf, klärt die Bauaufsicht."
       }
     ]
   },
@@ -316,7 +316,7 @@
       },
       {
         "titel": "Gruppen- und Schlafräume",
-        "text": "Türen ohne Quetsch- und Scherstellen, mit Klemmschutz an der Bandseite."
+        "text": "Wo an Türen Quetsch- oder Scherstellen sind, wird Klemmschutz angebracht. An den Nebenschließkanten darf es keine Quetsch- oder Scherstellen geben."
       },
       {
         "titel": "Türen im Fluchtweg",
@@ -572,7 +572,7 @@
       "Fotos der heutigen Zimmertüren und Beschläge"
     ],
     "pruefliste": [
-      "Zahl der Gastbetten geprüft: ab 13 gelten die Beherbergungsvorschriften des Landes",
+      "Zahl der Gastbetten geprüft: ab 13 Gastbetten setzt die Muster-Verordnung an; welche Fassung im Land gilt, klärt die Bauaufsicht",
       "In jedem Gästezimmer hängen Rettungswegplan und Verhaltenshinweise",
       "Notausgänge lassen sich von innen ohne Schlüssel öffnen",
       "Notausgangstüren öffnen nach außen, keine Schiebe- oder Karusselltür im reinen Notausgang",
@@ -624,7 +624,7 @@
       },
       {
         "titel": "Flure",
-        "text": "Rauchschutztüren teilen lange Flure in Abschnitte, schließen von selbst und sind nicht abschließbar."
+        "text": "Rauchschutztüren teilen lange Flure in Abschnitte. Sie schließen von selbst und sind nach der Musterbauordnung nicht abschließbar."
       },
       {
         "titel": "Personal, Technik und Lager",
@@ -733,7 +733,7 @@
     ],
     "pruefliste": [
       "Türen im Fluchtweg lassen sich ohne Schlüssel, Karte oder Code öffnen",
-      "Elektrische Verriegelungen haben einen Notöffnungstaster und geben bei Stromausfall frei",
+      "Elektrische Verriegelungen an Fluchttüren lassen sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei",
       "Rauchschutztüren im Flur schließen von selbst und sind nicht abschließbar",
       "Vor jeder Tür, die Bewohner am Verlassen hindert: rechtlich geklärt, ob eine Genehmigung des Betreuungsgerichts nötig ist",
       "Betäubungsmittel im zertifizierten Wertschutzschrank, Widerstandsgrad 0 oder höher",
@@ -752,7 +752,7 @@
       },
       {
         "question": "Gilt die neue BfArM-Richtlinie auch für unseren alten Schrank?",
-        "answer": "Die Richtlinie gilt seit dem 1. Oktober 2026. Sicherungen, die vorher fertig waren, haben nach der Richtlinie Bestandsschutz."
+        "answer": "Die Richtlinie liegt in der Fassung 10/2026 vor. Sicherungen, die vor dem 1. Oktober 2026 fertig waren, haben nach der Richtlinie Bestandsschutz."
       }
     ]
   },
@@ -760,7 +760,7 @@
     "slug": "kliniken",
     "name": "Kliniken und Krankenhäuser",
     "titel": "Türen und Zutritt für Kliniken",
-    "lead": "Eine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik. Fluchtwege und Rauchabschnitte gelten überall. Wir ordnen die Türen nach Bereichen und Gruppen.",
+    "lead": "Eine Klinik hat viele Bereiche mit eigenen Regeln: Stationen, Funktionsbereiche, Apotheke, Technik. Fluchtwege müssen überall frei bleiben, und notwendige Flure teilt die Musterbauordnung in Rauchabschnitte. Wir ordnen die Türen nach Bereichen und Gruppen.",
     "karte": "Stationen, Rauchabschnitte, Betäubungsmittel und psychiatrische Bereiche. Was für elektrisch verriegelte Fluchttüren gilt.",
     "meta": {
       "title": "Türen und Zutritt für Kliniken und Krankenhäuser",
@@ -777,7 +777,7 @@
       },
       {
         "titel": "Elektrisch verriegelte Fluchttüren",
-        "text": "Mit Notöffnungstaster, und bei Stromausfall geben sie von selbst frei."
+        "text": "Nach der ASR A2.3 lassen sie sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei."
       },
       {
         "titel": "Psychiatrische Bereiche",
@@ -785,7 +785,7 @@
       },
       {
         "titel": "Flure",
-        "text": "Rauchschutztüren teilen sie in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst und sind nicht abschließbar."
+        "text": "Nach der Musterbauordnung teilen Rauchschutztüren sie in Abschnitte, die nicht länger als 30 m sein sollen. Sie schließen von selbst und sind nicht abschließbar."
       },
       {
         "titel": "Technik, Lager und Archiv",
@@ -896,12 +896,12 @@
     "pruefliste": [
       "Türen im Fluchtweg lassen sich ohne Schlüssel, Karte oder Code öffnen",
       "Mechanisch verschlossene Fluchttüren entriegeln über den Drücker, etwa mit Panikschloss",
-      "Elektrische Verriegelungen haben einen Notöffnungstaster und geben bei Stromausfall frei",
+      "Elektrische Verriegelungen an Fluchttüren lassen sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei",
       "Abweichungen in psychiatrischen Bereichen in der Gefährdungsbeurteilung festgelegt",
       "Rauchschutztüren schließen von selbst und sind nicht abschließbar",
       "Betäubungsmittel auf Station im zertifizierten Wertschutzschrank, Schlüssel nach Verteilerplan",
       "Gruppen und Bereiche im Berechtigungsplan festgelegt",
-      "Verlorene Karten werden sofort gesperrt"
+      "Verlorene Karten lassen sich sperren"
     ],
     "fragen": [
       {
@@ -1054,7 +1054,7 @@
     ],
     "pruefliste": [
       "Fluchtwege und Notausgänge frei, keine Ware und keine Paletten davor",
-      "Fluchtwege führen auf kurzem Weg ins Freie und sind dauerhaft gekennzeichnet",
+      "Fluchtwege führen auf möglichst kurzem Weg ins Freie oder in einen gesicherten Bereich und sind dauerhaft gekennzeichnet",
       "Notausgänge lassen sich von innen ohne Schlüssel öffnen, solange Personal da ist",
       "Notausgangstüren öffnen nach außen",
       "Räumung für Menschen, die sich nicht selbst retten können, organisatorisch geregelt",
@@ -1275,7 +1275,7 @@
       },
       {
         "titel": "Flure",
-        "text": "In größeren Einheiten teilen Rauchschutztüren die Flure, sie schließen von selbst und sind nicht abschließbar."
+        "text": "Nach der Musterbauordnung teilen nicht abschließbare, rauchdichte und selbstschließende Türen notwendige Flure in Rauchabschnitte; maßgeblich ist das Landesrecht."
       }
     ],
     "pflichten": [
@@ -1376,7 +1376,7 @@
       "Fluchtwege und Notausgänge ständig frei",
       "Fluchttüren lassen sich ohne Schlüssel, Karte oder Code öffnen",
       "Mechanisch verschlossene Fluchttüren entriegeln über den Drücker, etwa mit Panikschloss",
-      "Elektrische Verriegelungen haben einen Notöffnungstaster und geben bei Stromausfall frei",
+      "Elektrische Verriegelungen an Fluchttüren lassen sich über einen Notöffnungstaster freigeben und geben bei Stromausfall von selbst frei",
       "Archiv und Personalakten nur für den zuständigen Kreis",
       "Serverraum nur für IT und Haustechnik",
       "Bei elektronischem Zutritt: Zugriff auf Zutrittsdaten und Speicherdauer geregelt",
