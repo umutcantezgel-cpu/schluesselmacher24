@@ -1,8 +1,8 @@
 # Missionsstatus · Portal, Kundenservice, Branchen und Sortiment
 
-WARTET · Abnahme 8/12; offen Z-04 (MA-88 bis MA-90), Z-05 (MA-34), Z-09 (MA-91 Messart), Z-12 (Sitzung Lokal ohne Bereit-Meldung) · M2 (L1) · Aufgaben 36/39 · Abnahme 8/12 · blockiert 2
+WARTET · Abschluss 13.12. (A-161): Abnahme 8/12; offen Z-04 (MA-88 bis MA-90), Z-05 (MA-34), Z-09 (MA-91), Z-12 (Lokal); nur mit dem Inhaber lösbar · M2 (L1) · Aufgaben 36/39 · Abnahme 8/12 · blockiert 2
 
-Stand 2026-12-13 05:39 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
+Stand 2026-12-13 08:44 UTC · Branch claude/charming-heisenberg-q4ocfc · Protokoll v2.1
 
 ## Meilensteine
 

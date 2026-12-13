@@ -2037,3 +2037,17 @@ Form folgenreicher Einträge: Ziel → drei Wege → Bewertung (Nordstern, Beleg
 - Sichtbarer Text nur auf den 14 erwarteten Seiten geändert (neun Kundenservice-, fünf Portalseiten): der Satz „Wir antworten persönlich.“ entfällt, die Widerrufsfrage trägt die Einschränkung der Belehrung, der Shop-Nachweis die Sicherungskarte. Startseite, /shop, /schluessel-einschicken und /autoschluessel mit gleichem Markup.
 - Produktion bei 390 und 1440 px: kein seitliches Scrollen, Zeichnungen DE-10 und DE-05 an ihrem Platz. Das Register-Skript steht nur im HTML von /warenkorb; auf den anderen Seiten holt es erst der Spätlader nach 2,5 s im Leerlauf (Vorladen des Warenkorbs, D-044), also nach dem ersten Bildschirm.
 
+## A-161 · Abschluss auf Auftrag „Alles finalisieren und live schalten“ (2026-12-13 09:50, Orchestrator)
+
+- Anlass: Auftrag des Nutzers vom 13.12. 09:37.
+- Entscheidung: Die Mission endet im Zustand „wartet“, nicht „abgeschlossen“. `mc.py state done` lehnt ab, solange
+  Kriterien der Stufen 1 und 2 offen sind (Z-04, Z-05, Z-09, Z-12). Keines davon wird zur Ausnahme umgedeutet, weil
+  jedes eine Angabe des Inhabers (MA-34, MA-88 bis MA-91) oder die Bereit-Meldung der Sitzung „Lokal“ braucht.
+- Entscheidung: Der Anker `.claude/rules/mission.md` entfällt (Kern XY, Missionsende). `mc.py uninstall` läuft nicht:
+  Es gibt keine `.mission/.installiert.json`, keinen Block in `CLAUDE.md` und keine Hooks in `.claude/settings.json`;
+  ein Lauf schriebe die Einstellungen nur neu (G10).
+- Entscheidung: „Live schalten“ heißt Livegang 49 mit dem Schaufenster-Schalter an. Der volle Betrieb (Schalter aus)
+  nähme echte Bestellungen, Zahlungen und Mails an und braucht vorher die Punkte aus `docs/LIVEGANG.md` „Was nicht
+  technisch ist“. Das entscheidet der Inhaber (MA-23, G5, G9, R10).
+- `docs/BERICHT.md` hat den Endstand mit „Was „live“ heute heißt“, `.mission/UEBERGABE.md` die Übergabe.
+- Code unverändert seit A-160 (volle Prüfung dort grün); dieser Commit ändert nur Akten, Bericht und den Anker.

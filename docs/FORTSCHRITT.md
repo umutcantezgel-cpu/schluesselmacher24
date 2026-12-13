@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 48 ist live (A-160); Abnahme 8 von 12 belegt; der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 49 mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -13,7 +13,8 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. Mission „Portal und Sortiment“: docs/BERICHT.md, Rest nur mit Antworten des Inhabers (M2).
+1. Nichts ohne den Inhaber: Endstand in `docs/BERICHT.md`, Übergabe in `.mission/UEBERGABE.md`; der Missionsanker
+   ist entfernt (A-161). Mit seinen Antworten auf MA-34, MA-88 bis MA-91 geht es hier weiter.
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 
 ## Für dich
@@ -37,6 +38,9 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · A-161: Abschluss auf Auftrag „Alles finalisieren und live schalten“. Entscheidung: Zustand „wartet“
+  statt „abgeschlossen“, weil Z-04, Z-05, Z-09 und Z-12 den Inhaber brauchen; Anker `.claude/rules/mission.md` entfernt;
+  Livegang 49 mit Schaufenster, den vollen Betrieb schaltet der Inhaber (MA-23).
 - 2026-12-13 · Livegang 48: main auf 76d05142, lauf.sh gegen Livegang 47 ohne Abweichung außer den 14 gewollten
   Textstellen; 244 Seiten 200, Nebendomains 308; Produktion bei 390 und 1440 px geprüft.
 - 2026-12-13 · A-160: Z-03 belegt: 227 Kundenservice-Aussagen mit Quelle (`.mission/RECHERCHE-Z03.md`), drei Stellen
