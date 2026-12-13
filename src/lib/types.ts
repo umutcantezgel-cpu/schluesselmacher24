@@ -578,6 +578,8 @@ export interface CodeLine {
   gpsr?: ProductSafetyInfo;
   /** Letzte Änderung im Backend (für die Sitemap); fehlt bei Inhalten aus `content/`. */
   updatedAt?: string;
+  /** Anlage im Backend (Sortierung „Neueste zuerst“, M3-T03); fehlt bei Inhalten aus `content/`. */
+  createdAt?: string;
 }
 
 /* ---------- Standardartikel (Shop) -------------------------------------- */

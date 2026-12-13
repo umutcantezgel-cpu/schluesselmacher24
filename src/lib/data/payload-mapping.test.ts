@@ -32,7 +32,7 @@ describe('Übersetzung Payload ↔ Seite', () => {
     lines.forEach((line, index) => {
       const doc = gespeichert(m.codeLineZuPayload(line), index + 1);
       const back = m.codeLineZuSeite(doc as never);
-      const expected = { ...line, updatedAt: STAND };
+      const expected = { ...line, updatedAt: STAND, createdAt: STAND };
       if (!expected.bulkPrices?.length) delete expected.bulkPrices;
       expect(back, line.id).toEqual(expected);
     });
@@ -139,7 +139,7 @@ describe('Übersetzung Payload ↔ Seite', () => {
 
     const [line] = await read('codeLines');
     const mitProfil = { ...line, profile: 'Profil A', codeSeries: 'Serie 100-200' };
-    expect(m.codeLineZuSeite(gespeichert(m.codeLineZuPayload(mitProfil), 1) as never)).toEqual({ ...mitProfil, updatedAt: STAND });
+    expect(m.codeLineZuSeite(gespeichert(m.codeLineZuPayload(mitProfil), 1) as never)).toEqual({ ...mitProfil, updatedAt: STAND, createdAt: STAND });
   });
 
   it('Sperrtage behalten ihr Datum', async () => {
@@ -294,7 +294,7 @@ describe('Übersetzung Payload ↔ Seite', () => {
     const gpsr = { manufacturerName: 'Beispiel GmbH', manufacturerAddress: 'Musterweg 1\n12345 Musterstadt', productId: 'ZY-01' };
     const line = { ...lines[0], gpsr };
     if (!line.bulkPrices?.length) delete line.bulkPrices;
-    expect(m.codeLineZuSeite(gespeichert(m.codeLineZuPayload(line), 1) as never)).toEqual({ ...line, updatedAt: STAND });
+    expect(m.codeLineZuSeite(gespeichert(m.codeLineZuPayload(line), 1) as never)).toEqual({ ...line, updatedAt: STAND, createdAt: STAND });
     const article = { ...articles[0], gpsr: { manufacturerEmail: 'info@example.org', safetyNotes: 'Nicht für Kinder.' } };
     expect(m.standardartikelZuSeite(gespeichert(m.standardartikelZuPayload(article), 1) as never)).toEqual(article);
     const katalog = { ...catalog, gpsr: { manufacturerWebsite: 'https://example.org' } };
@@ -443,7 +443,7 @@ describe('Shop-Grundlage (FA-SHOP-01)', () => {
       kategorie: { id: 3, kennung: 'schluessel-nach-code', slug: 'schluessel-nach-code' },
       herstellerAuswahl: { id: 4, kennung: 'test-hersteller', slug: 'test-hersteller', name: 'Testhersteller' },
     }, 1);
-    expect(m.codeLineZuSeite(doc as never)).toEqual({ ...voll, updatedAt: STAND });
+    expect(m.codeLineZuSeite(doc as never)).toEqual({ ...voll, updatedAt: STAND, createdAt: STAND });
 
     // Ohne Verweise bleiben die Felder leer; lieferbar ist der Normalfall und wird nicht eigens geführt.
     const schlicht = m.codeLineZuPayload(line);

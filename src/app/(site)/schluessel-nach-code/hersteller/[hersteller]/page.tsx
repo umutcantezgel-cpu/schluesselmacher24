@@ -2,17 +2,20 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { getCodeLines, getHersteller } from '@/lib/data';
+import { getCodeLines, getHersteller, getRubrik } from '@/lib/data';
 import { codelinieIndexierbar, gepflegt, herstellerMitSeite, herstellerPfad } from '@/lib/codelinie';
-import { gruppenKopfzeile, herstellerTexte } from '@/lib/codelinie-texte';
+import { gruppeLieferbar, gruppenKopfzeile, herstellerTexte } from '@/lib/codelinie-texte';
 import { codeAnfragePfad } from '@/lib/wege/code-anfrage';
 import { PageHeader } from '@/components/layout/page-header';
+import { RubrikAblaufAbschnitt } from '@/components/rubrik/rubrik-ablauf';
 import { Section, SectionHeading } from '@/components/layout/section';
 import { PreisHinweis } from '@/components/recht/preis-hinweis';
 import { JsonLd, pageGraphSchema } from '@/components/seo/json-ld';
 import { GlyphPfeilRechts } from '@/components/visual/glyphen/pfeil-rechts';
 
+import { anfrageAblauf } from '../../ablauf';
 import { HerstellerMarke } from '../../hersteller-marke';
+import { HerstellerWeg } from '../../hersteller-weg';
 import { LinienListe } from '../../linien-liste';
 import { shopDaten } from '../../shop-daten';
 
@@ -57,7 +60,11 @@ export default async function HerstellerPage(props: HerstellerPageProps) {
   const { hersteller: adresse } = await props.params;
   const geladen = await laden(adresse);
   if (!geladen) notFound();
-  const { eintrag, hersteller, texte } = geladen;
+  const { eintrag, hersteller, texte, lines, settings, ratgeber } = geladen;
+  // Bestellweg wie auf der Übersicht (M3-T04): Kaufschritte nur mit lieferbarem Produkt, sonst die Anfrage.
+  const rubrik = await getRubrik('schluessel-nach-code');
+  const direktkauf = gruppeLieferbar(eintrag.lines);
+  const ablaufRubrik = direktkauf || !rubrik ? rubrik : { id: rubrik.id, ablauf: anfrageAblauf(rubrik) };
 
   const pfad = herstellerPfad(eintrag.adresse);
   const crumbs = [
@@ -113,6 +120,10 @@ export default async function HerstellerPage(props: HerstellerPageProps) {
           </Link>
         </p>
       </Section>
+
+      {/* Fundstelle des Codes und Berechtigungsnachweis (M3-T04, R13), dann der Bestellweg */}
+      <HerstellerWeg name={eintrag.name} lines={eintrag.lines} kontext={{ alle: lines, versand: settings.shipping, ratgeber }} />
+      <RubrikAblaufAbschnitt rubrik={ablaufRubrik} titel={direktkauf ? 'Vom Code zum fertigen Schlüssel' : 'Vom Code zur Anfrage'} />
 
       <Section tone="muted" tight>
         <nav aria-label="Weitere Hersteller">

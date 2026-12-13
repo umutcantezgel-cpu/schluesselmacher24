@@ -357,6 +357,112 @@
       "status": "todo",
       "evidence": "",
       "notes": ""
+    },
+    {
+      "id": "M3-T01",
+      "milestone": "M3",
+      "title": "Herstellerkacheln über der Liste",
+      "dod": "Oben auf /schluessel-nach-code je Hersteller mit eigener Seite eine Kachel mit Name, Zahl der Linien und Link; ohne echte Linien nichts (A-046)",
+      "verify": "vitest mit Testdaten; Browser 390/1440",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M2-T06"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Herstellerkacheln über der Liste",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.644229
+    },
+    {
+      "id": "M3-T02",
+      "milestone": "M3",
+      "title": "Schlüsselkacheln wie eine Galerie, Liste bleibt",
+      "dod": "Ansicht Kacheln (Bild, Name, Hersteller, Preis oder „Preis auf Anfrage“, Verfügbarkeit) und Ansicht Liste (Bestand mit Kauf in der Zeile); Wahl ohne JavaScript-Fehler",
+      "verify": "vitest mit Testdaten; Browser 390/1440; axe",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M3-T01"
+      ],
+      "parallel": false,
+      "size": "M",
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Galerie je Hersteller neben der Liste",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.7526364
+    },
+    {
+      "id": "M3-T03",
+      "milestone": "M3",
+      "title": "Sortieren",
+      "dod": "Sortierung Empfohlen (nach Hersteller und System, FA-11-04), Name A bis Z, Hersteller A bis Z, Neueste zuerst (createdAt aus dem Backend, ohne Datum stabil)",
+      "verify": "vitest",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M3-T02"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Empfohlen, Name, Hersteller, Neueste (createdAt)",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.8585517
+    },
+    {
+      "id": "M3-T04",
+      "milestone": "M3",
+      "title": "Herstellerseite vervollständigen",
+      "dod": "Herstellerseite nennt wo der Code steht (codeHint/codeLocationImage der Linien), Systeme, Berechtigungsnachweis (R13) und Bestellweg",
+      "verify": "vitest; Browser",
+      "model": "opus",
+      "serves": [
+        "Z-05"
+      ],
+      "depends_on": [
+        "M3-T01"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "done",
+      "evidence": "A-152; vitest 13 Dateien/132 Tests, tsc 0, ESLint 0, Build 0, Browser Vorschau mit erfundenen Linien 390/1440 ohne Mangel: Fundstelle, Nachweis R13, Bestellweg auf der Herstellerseite",
+      "notes": "",
+      "done_at": "2026-12-13 00:49 UTC",
+      "done_ts": 1797122954.9592896
+    },
+    {
+      "id": "M3-T05",
+      "milestone": "M3",
+      "title": "Prüfkette und Livegang",
+      "dod": "tsc, ESLint, Unit, Build, Browser, axe; Livegang geprüft; Produktion unverändert ohne echte Linien",
+      "verify": "Skill verify; livegang/lauf.sh",
+      "model": "opus",
+      "serves": [
+        "Z-05",
+        "Z-09"
+      ],
+      "depends_on": [
+        "M3-T02",
+        "M3-T03",
+        "M3-T04"
+      ],
+      "parallel": false,
+      "size": "S",
+      "status": "todo",
+      "evidence": "",
+      "notes": ""
     }
   ]
 }

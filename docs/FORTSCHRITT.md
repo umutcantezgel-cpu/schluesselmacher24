@@ -1,6 +1,6 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Livegang 40 ist live (Anleitungen A-146, Ratgeber A-147, Festartikel-Begriffe A-148); M2 läuft, A-149
-(Herstellerangaben) liegt auf dem Branch. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Livegang 41 ist live (Herstellerangaben A-149, Faktenprüfung A-150); M2 wartet auf MA-89/MA-90, M3
+(Schlüssel nach Code) läuft. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -14,9 +14,10 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. Z6 (M2): M2-T07 (Slop-Prüfung, Textgleichheit, Livegang 41 mit A-149). T03, T05 und T06 sind erledigt. T02 ist
-   für BKS und BURG-WÄCHTER erledigt und wartet für ABUS auf Datenblätter (MA-90). T04 wartet auf Praxisangaben (MA-89).
-2. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
+1. M3 (Schlüssel nach Code): T01 Herstellerkacheln, T02 Galerie neben der Liste, T03 Sortieren, T04 Herstellerseite,
+   T05 Prüfkette und Livegang. Sichtbar wird M3 erst mit echten Linien (A-046, MA-34).
+2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
+3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
 4. Z7: Funktionsliste-Werkzeug (A-138).
 
@@ -41,6 +42,8 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Herstellerseite (BKS 359 bis 448 Wörter). abus.com lehnt den Abruf ab: MA-90. Entscheidung: Ultracode ist an;
   Fakten, die nicht am Rohtext prüfbar waren, gelten nur bei zwei gleichen, unabhängigen Auslesen (Workflow, Haiku).
 - 2026-12-13 · Livegang 40 (0d6be9c9: A-146 bis A-148) live und geprüft.
+- 2026-12-13 · Livegang 41 (594adf82: A-149, A-150) live und geprüft; lauf.sh 0, Stichprobe 5 von 5.
+- 2026-12-13 · A-152 M3: Herstellerkacheln, Galerie neben der Liste, Sortieren, Herstellerseite mit Fundstelle, Nachweis und Bestellweg. Entscheidung: sichtbar erst mit echten Linien (A-046, MA-34); „Neueste zuerst“ nur mit Anlagedatum aus dem Backend.
 - 2026-12-13 · A-148 (M2-T02, Teil 1): Festartikel zeigen die Fachbegriffe, die ihr Text selbst nennt. Normen
   bewusst nicht (R4). Herstellerangaben folgen.
 - 2026-12-13 · A-147 (M2-T03): alle acht Ratgeber mit belegter Vertiefung (41 Abschnitte, jede Zahl mit Quelle

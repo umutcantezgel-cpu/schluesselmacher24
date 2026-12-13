@@ -188,3 +188,62 @@ export function LinienKaufInhalt({ line, zusatz }: { line: CodeLine; zusatz?: Re
     </>
   );
 }
+
+/** Klassen der Galeriekachel (M3-T02): die ganze Kachel ist der Link, Rand wie die Herstellerkacheln. */
+export const LINIEN_KACHEL_KLASSE =
+  'group flex h-full flex-col gap-3 rounded-karte border border-border bg-surface p-3 transition-colors duration-quick ease-standard zeiger:hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4';
+
+/**
+ * Inhalt einer Galeriekachel (M3-T02): Produktfoto oder ruhige Fläche mit dem Fach-Glyphen, Hersteller und
+ * System, Titel, Codeformat; unten Preis „je Stück“ oder die Verfügbarkeit wie in der Kaufzeile (R9).
+ */
+export function LinienKachelInhalt({ line, hersteller, zusatz }: { line: CodeLine; hersteller?: string; zusatz?: ReactNode }) {
+  const verfuegbarkeit = verfuegbarkeitVon(line);
+  const foto = line.productImage.bild?.url ? { ...line.productImage.bild, alt: '' } : undefined;
+  const system = gepflegt(line.system);
+  const herkunft = [hersteller, system && `System ${system}`].filter(Boolean).join(' · ');
+  return (
+    <>
+      <span aria-hidden className="block">
+        {foto ? (
+          <Bildrahmen
+            foto={foto}
+            ratio="4/3"
+            einpassen="contain"
+            radius="bild"
+            className="bg-surface-muted"
+            sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw"
+          />
+        ) : (
+          <span className="flex aspect-[4/3] w-full items-center justify-center rounded-bild bg-surface-muted text-foreground-subtle">
+            <GlyphSchluessel size={32} />
+          </span>
+        )}
+      </span>
+      <span className="block min-w-0 flex-1">
+        {herkunft && <span className="block text-caption text-foreground-muted [overflow-wrap:anywhere]">{herkunft}</span>}
+        <span className="mt-1 block text-small font-semibold leading-snug text-foreground transition-colors duration-quick ease-standard [overflow-wrap:anywhere] hyphens-auto group-hover:text-accent">
+          {codelinienTitel(line)}
+        </span>
+        <span className="mt-1 block font-mono text-caption text-foreground-muted [overflow-wrap:anywhere]">
+          {line.codeFormatLabel}
+          {zusatz}
+        </span>
+      </span>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border pt-3">
+        {verfuegbarkeit === 'lieferbar' ? (
+          <span className="block">
+            <span className="whitespace-nowrap text-body font-bold tabular-nums text-foreground">{formatCents(line.priceCents)}</span>{' '}
+            <span className="text-caption text-foreground-muted">je Stück</span>
+          </span>
+        ) : (
+          <KaufVerfuegbarkeit wert={verfuegbarkeit} />
+        )}
+        <GlyphPfeilRechts
+          size={16}
+          className="hidden shrink-0 text-accent transition-transform duration-quick ease-standard bewegt:zeiger:group-hover:translate-x-1 sm:block"
+        />
+      </div>
+    </>
+  );
+}
