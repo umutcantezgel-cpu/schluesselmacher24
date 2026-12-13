@@ -245,7 +245,7 @@ export const AUGSBURG: StadtHub = {
     },
     {
       id: 'versand-augsburg',
-      titel: 'Von Lechhausen bis Göggingen: Versand aus {werkstatt}',
+      titel: 'Versand nach Augsburg und unsere Werkstatt',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],

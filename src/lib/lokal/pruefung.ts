@@ -116,6 +116,9 @@ export function hubGruende(hub: StadtHub, alle: readonly StadtHub[], ortsnamen: 
       if (teil.art === 'tabelle' && teil.zeilen.some((zeile) => zeile.zellen.length !== teil.spalten.length)) {
         gruende.push(`Tabelle „${teil.titel}“: Zeile mit falscher Spaltenzahl.`);
       }
+      if (teil.art === 'regeln' && new Set(teil.regeln.map((regel) => `${regel.fundstelle}|${regel.geltung}`)).size !== teil.regeln.length) {
+        gruende.push(`Abschnitt „${abschnitt.titel}“: zwei Regeln mit gleicher Fundstelle und Geltung.`);
+      }
       if (teil.art === 'verweis' && LEISTUNGSSEITEN_VOR_ORT.test(teil.href) && !(teil.erklaerung && /vor Ort/.test(teil.erklaerung) && /\bnicht\b/.test(teil.erklaerung))) {
         gruende.push(`Verweis „${teil.text}“ führt auf eine Seite mit Arbeiten vor Ort, ohne zu sagen, dass es sie hier nicht gibt (R9).`);
       }

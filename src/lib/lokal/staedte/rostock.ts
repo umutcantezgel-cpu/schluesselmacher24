@@ -307,7 +307,7 @@ export const ROSTOCK: StadtHub = {
     },
     {
       id: 'versand-rostock',
-      titel: 'Lieferung nach Rostock und Warnemünde aus {werkstatt}',
+      titel: 'Versandwege nach Rostock',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],

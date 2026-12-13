@@ -17,7 +17,7 @@ export const BRAUNSCHWEIG: StadtHub = {
   slug: 'braunschweig',
   gemeindeschluessel: '03101000',
   stand: '2026-12-13',
-  titel: 'Schließanlagen für Braunschweig: Feuerwehrschließung, Depot und Denkmalantrag',
+  titel: 'Schließanlagen für Braunschweig: der Weg des Feuerwehrzylinders, das FSD 3 und der Denkmalantrag',
   kurzantwort:
     'In Braunschweig gehen die Zylinder der Feuerwehrschließung nur an die Feuerwehr, und beim Abbau der Brandmeldeanlage zieht sie sie wieder ein. Zylinder Ihrer Objektschließung und Schlüsselsätze für das Depot schicken wir aus {werkstatt} nach Braunschweig, Nachschlüssel einer bestehenden Anlage nur gegen Ihre Sicherungskarte.',
   informationsgewinn: [
@@ -55,11 +55,11 @@ export const BRAUNSCHWEIG: StadtHub = {
             },
             {
               titel: 'Einbau durch eine Errichterfirma',
-              text: 'Den Einbau übernimmt eine Errichterfirma. Feuerwehrzylinder sitzen unter anderem im Depot, im Freischaltelement, im Bedienfeld, im Anzeigetableau, in Schlüsselschränken sowie an Leitersicherung und Umstellschloss des FSD 3.',
+              text: 'Den Einbau übernimmt eine Errichterfirma. Feuerwehrzylinder sitzen unter anderem im Schlüsseldepot der Klasse 3, kurz FSD 3, und im Freischaltelement daneben, über das die Feuerwehr das Depot entriegelt. Dazu kommen Bedienfeld, Anzeigetableau, Feuerwehr-Schlüsselschränke, die Sicherung der Leiter und das Umstellschloss des Depots.',
               belege: ['bs-ab'],
             },
             {
-              titel: 'Schlüsseltausch anmelden',
+              titel: 'Tausch Ihrer Objektschlüssel im Depot',
               text: 'Für Aktualität und Funktion der Schlüssel im Depot ist der Eigentümer verantwortlich. Einen Termin zum Schlüsseltausch stimmt er mindestens zwei Wochen vorher mit der Feuerwehr ab.',
               belege: ['bs-ab'],
             },
@@ -82,7 +82,7 @@ export const BRAUNSCHWEIG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'kasten',
-          text: 'Unser Rat: Planen Sie den Feuerwehrzylinder in Braunschweig getrennt von Ihrer Schließanlage. Er kommt weder von uns noch direkt vom Lieferanten zu Ihnen, sondern über Freigabe und Ortstermin der Feuerwehr. Legen Sie diesen Termin früh fest.',
+          text: 'Unser Rat: Planen Sie den Feuerwehrzylinder in Braunschweig getrennt von Ihrer Schließanlage. Er kommt weder von uns noch direkt vom Lieferanten zu Ihnen, sondern über Freigabe und Ortstermin der Feuerwehr. Stimmen Sie den Ortstermin früh mit der Feuerwehr ab.',
         },
       ],
     },
@@ -143,7 +143,7 @@ export const BRAUNSCHWEIG: StadtHub = {
         {
           art: 'einschaetzung',
           form: 'folge',
-          text: 'Plant ein Haus in Braunschweig eine elektronische Anlage mit Karten, sollte es für das Depot ein kleineres passives Medium vorsehen, etwa einen Transponder im Schlüsselformat. Ob er auf einen Steckplatz passt, klärt das Planungsgespräch.',
+          text: 'Plant ein Haus in Braunschweig eine elektronische Anlage mit Karten, sollte es für das Depot ein kleineres passives Medium vorsehen, etwa einen Transponder im Schlüsselformat. Klären Sie im Planungsgespräch auch, wie der Steckplatz über einen Zylinder Ihrer Objektschließung überwacht wird.',
         },
         {
           art: 'verweis',
@@ -170,13 +170,13 @@ export const BRAUNSCHWEIG: StadtHub = {
             {
               fundstelle: 'AB BMA Kap. 2.4',
               geltung: 'Inhalt des FIBS',
-              text: 'Im FIBS liegen ein Handfeuermelder-Schlüssel und Werkzeug zum Öffnen von Zwischendecken oder Zwischenböden, etwa ein Dreikant. Beides ist gekennzeichnet.',
+              text: 'Im FIBS liegt ein Handfeuermelder-Schlüssel, dazu bei Bedarf gekennzeichnetes Werkzeug zum Öffnen von Zwischendecken oder Zwischenböden, etwa ein Dreikant.',
               belege: ['bs-ab'],
             },
             {
               fundstelle: 'AB BMA Kap. 2.10',
               geltung: 'Hilfsmittel für verdeckte Melder',
-              text: 'Heber für Bodenplatten, Leitern zu Zwischendecken und weiteres Werkzeug liegen an einem mit der Feuerwehr abgesprochenen Ort. Er trägt ein Schild nach DIN 4066, ist mit einer Feuerwehrschließung gesichert und auf den Laufkarten eingezeichnet.',
+              text: 'Heber für Bodenplatten, Leitern zu Zwischendecken und weiteres Werkzeug liegen an einem mit der Feuerwehr abgesprochenen Ort. Die Hilfsmittel tragen ein Schild nach DIN 4066 und sind mit einer Feuerwehrschließung gesichert. Ihren Standort zeigen die Laufkarten, die Pläne der Feuerwehr mit dem Weg zum ausgelösten Melder.',
               belege: ['bs-ab'],
             },
           ],
@@ -206,7 +206,7 @@ export const BRAUNSCHWEIG: StadtHub = {
               belege: ['bs-denkmal'],
             },
             {
-              text: 'Ebenso unverzichtbar sind beschriftete Farbfotos des Istzustands. Dazu kommen ein Lageplan im Maßstab 1:500 oder 1:1000 und vermaßte Zeichnungen, in denen Bestand schwarz, Abbruch gelb und Neubau rot erscheinen.',
+              text: 'Ebenso unverzichtbar sind beschriftete Farbfotos des Istzustands. Je nach Maßnahme gehören ein Lageplan im Maßstab 1:500 oder 1:1000 und vermaßte Zeichnungen dazu, in denen Bestand schwarz, Abbruch gelb und Neubau rot erscheinen.',
               belege: ['bs-denkmal'],
             },
             {
@@ -214,7 +214,7 @@ export const BRAUNSCHWEIG: StadtHub = {
               belege: ['bs-denkmal'],
             },
             {
-              text: 'Unter Frage 7 will die Stadt wissen, ob es Vorgespräche mit Denkmalbehörde, Bauaufsicht oder Feuerwehr gab, wann und mit wem. Gefragt wird auch, ob die Heimatpflegerin oder der Heimatpfleger im Stadtbezirk beteiligt war.',
+              text: 'Unter Punkt 7, Sonstige Angaben, will die Stadt wissen, ob es Vorgespräche mit Denkmalbehörde, Bauaufsicht oder Feuerwehr gab, wann und mit wem. Gefragt wird auch, ob die Heimatpflegerin oder der Heimatpfleger im Stadtbezirk beteiligt war.',
               belege: ['bs-denkmal'],
             },
             {
@@ -241,10 +241,10 @@ export const BRAUNSCHWEIG: StadtHub = {
             {
               art: 'wohnungen',
               zahl: '7.581',
-              einheit: 'Mietwohnungen der städtischen Nibelungen-Wohnbau, Stichtag 31.12.2024',
+              einheit: 'Mietwohnungen der städtischen Nibelungen-Wohnbau laut Geschäftsbericht 2024',
               text: 'Dazu kommen nach dem Geschäftsbericht 1.644 Garagen und Einstellplätze.',
               belege: ['bs-nwb'],
-              folge: 'Ein Wohnungswechsel klärt sich leichter, wenn feststeht, wie viele Schlüssel ausgegeben sind. Fehlt einer, ist der Zylinder der Wohnungstür schneller getauscht als die ganze Anlage.',
+              folge: 'Wer viele Wohnungen vermietet, braucht einen Schließplan, der jede Schlüsselausgabe festhält. Bei einem Auszug ist dann schnell klar, welche Schlüssel zurückkommen müssen.',
             },
             {
               art: 'studierende',
@@ -257,7 +257,7 @@ export const BRAUNSCHWEIG: StadtHub = {
               art: 'wohnheimplaetze',
               zahl: '2.086',
               einheit: 'Wohnheimplätze des Studierendenwerks OstNiedersachsen in Braunschweig, Berichtsjahr 2024',
-              text: 'Sie verteilen sich auf elf Häuser. Die Auslastung lag je Haus zwischen 91,9 und 99,7 Prozent.',
+              text: 'Sie verteilen sich auf elf Wohnheime. Die Auslastung lag je Haus zwischen 91,9 und 99,7 Prozent.',
               belege: ['bs-stw'],
               folge: 'Für Wohnheime dieser Größe lohnt eine Anlage, deren Zimmerzylinder sich einzeln nach Code nachbestellen lassen.',
             },
@@ -273,7 +273,7 @@ export const BRAUNSCHWEIG: StadtHub = {
     },
     {
       id: 'versand-braunschweig',
-      titel: 'Vom Magniviertel bis Wenden: Versand aus {werkstatt}',
+      titel: 'Lieferweg nach Braunschweig',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],
@@ -301,7 +301,7 @@ export const BRAUNSCHWEIG: StadtHub = {
       titel: 'Geschäftsbericht 2024',
       herausgeber: 'Nibelungen-Wohnbau-GmbH Braunschweig',
       url: 'https://www.nibelungen-wohnbau.de/assets/downloads/GB_Niwo_2024_Komplett02_Screen_kleiner.pdf',
-      stand: 'Stichtag 31.12.2024',
+      stand: 'Berichtsjahr 2024',
       abgerufen: '2026-12-13',
       art: 'dokument',
     },

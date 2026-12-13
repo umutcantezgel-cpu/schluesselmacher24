@@ -304,7 +304,7 @@ export const MUENSTER: StadtHub = {
     },
     {
       id: 'versand-muenster',
-      titel: 'Vom Kreuzviertel bis Hiltrup: Lieferung aus {werkstatt}',
+      titel: 'Lieferung nach Münster',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],

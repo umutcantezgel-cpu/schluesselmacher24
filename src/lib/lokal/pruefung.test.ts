@@ -113,6 +113,14 @@ describe('die Prüfung schlägt an', () => {
     expect(hubGruende(hub, [hub])).toContain('Tabelle „Probe“: Zeile mit falscher Spaltenzahl.');
   });
 
+  it('bei zwei Regeln mit gleicher Fundstelle und Geltung (doppelter Listenschlüssel)', () => {
+    const hub = kopie((h) => {
+      const regel = { fundstelle: 'Ziffer 1', geltung: 'Probe', text: 'Probe.', belege: [h.belege[0].id] };
+      h.abschnitte[0].teile.push({ art: 'regeln', regeln: [regel, { ...regel }], hinweis: 'Probe.' });
+    });
+    expect(hubGruende(hub, [hub])).toContain(`Abschnitt „${hub.abschnitte[0].titel}“: zwei Regeln mit gleicher Fundstelle und Geltung.`);
+  });
+
   it('bei einem Verweis auf eine Seite mit Arbeiten vor Ort ohne Hinweis, dass es sie hier nicht gibt', () => {
     const ohne = kopie((h) => {
       h.abschnitte[0].teile.push({ art: 'verweis', href: '/tuer-und-schliesstechnik/tuerschliesser', text: 'Probe' });

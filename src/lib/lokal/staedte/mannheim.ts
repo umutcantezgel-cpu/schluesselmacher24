@@ -266,7 +266,7 @@ export const MANNHEIM: StadtHub = {
     },
     {
       id: 'versand-mannheim',
-      titel: 'In die Quadrate und alle Stadtteile: Versand aus {werkstatt}',
+      titel: 'Zustellung nach Mannheim aus {werkstatt}',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],

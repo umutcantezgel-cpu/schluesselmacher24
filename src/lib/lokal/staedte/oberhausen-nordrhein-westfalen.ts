@@ -338,7 +338,7 @@ export const OBERHAUSEN_NORDRHEIN_WESTFALEN: StadtHub = {
     },
     {
       id: 'versand-oberhausen',
-      titel: 'Nach Sterkrade, Osterfeld oder Alt-Oberhausen: Versand aus {werkstatt}',
+      titel: 'Versand nach Oberhausen',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],

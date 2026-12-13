@@ -259,7 +259,7 @@ function TeilAnzeige({ teil, kontext }: { teil: Teil; kontext: Kontext }) {
         <>
           <ul className="border-t border-border">
             {teil.regeln.map((regel) => (
-              <li key={regel.fundstelle} className="border-b border-border py-5">
+              <li key={`${regel.fundstelle}|${regel.geltung}`} className="border-b border-border py-5">
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-body font-semibold text-foreground">{regel.fundstelle}</span>
                   <span className="text-caption font-semibold text-foreground-muted">{regel.geltung}</span>

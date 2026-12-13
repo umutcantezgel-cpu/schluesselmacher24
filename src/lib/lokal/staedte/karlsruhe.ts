@@ -265,7 +265,7 @@ export const KARLSRUHE: StadtHub = {
     },
     {
       id: 'versand-karlsruhe',
-      titel: 'Von der Fächerstadt bis Durlach: Paket aus {werkstatt}',
+      titel: 'Pakete nach Karlsruhe, Werkstatt in {werkstatt}',
       teile: [{ art: 'versandarten' }, { art: 'werkstatt' }],
     },
   ],
