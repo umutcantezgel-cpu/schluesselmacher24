@@ -2046,5 +2046,40 @@
       ]
     },
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "kaiserslautern",
+    "slug": "kaiserslautern",
+    "city": "Kaiserslautern",
+    "state": "Rheinland-Pfalz",
+    "gemeindeschluessel": "07312000",
+    "localIntro": "Zylinder, Objektschlüssel und ganze Schließanlagen für Kaiserslautern fertigen wir in unserer Werkstatt und schicken sie per Paket, Nachschlüssel einer Anlage nur gegen ihre Sicherungskarte. Die Seite erklärt, was Aufschaltung und jährliche Prüfung eines Schlüsselkastens kosten und wann die Feuerwehr fürs Öffnen einer Tür eine Gebühr erhebt. Dazu kommen der Bestand der Bau AG und drei Gestaltungssatzungen. In Kaiserslautern arbeiten wir nicht vor Ort.",
+    "localFacts": [],
+    "servicesOffered": [
+      "schliessanlagen",
+      "gleichschliessende-zylinder",
+      "schluessel-nach-code",
+      "elektronische-zutrittsloesungen"
+    ],
+    "onSiteRadiusKm": 0,
+    "seo": {
+      "title": "Kaiserslautern: Schlüsselkasten",
+      "description": "Was Aufschaltung und jährliche Prüfung eines Schlüsselkastens in Kaiserslautern kosten, wie oft bei der Bau AG Mieter wechseln und was Satzungen regeln.",
+      "internalLinks": [
+        {
+          "href": "/schliessanlagen",
+          "label": "Schließanlagen"
+        },
+        {
+          "href": "/schluessel-nach-code",
+          "label": "Schlüssel nach Code"
+        },
+        {
+          "href": "/standorte",
+          "label": "Alle Städte"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]
