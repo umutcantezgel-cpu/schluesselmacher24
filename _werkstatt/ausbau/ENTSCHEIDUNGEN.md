@@ -2446,3 +2446,26 @@ Normenübersicht (eine Fassung, R1). Zugeordnet wird nur, was Gegenstand, Artike
   geleerte WhatsApp-Nummer wieder eingetragen; jetzt ergänzt er sie nur ein einziges Mal (Vermerk
   `sm24:seed-einmal:einstellungen.firma.whatsapp`). (c) „Gespeicherte Daten löschen“ widerruft die Einwilligung jetzt vor
   dem Leeren der Cache Storage, damit ein Fehler dort die Messung nicht weiterlaufen lässt.
+
+## Livegang 56 und Prüfung der Deploy-Bereitschaft (2026-12-13 23:50, Orchestrator, A-170)
+- Livegang 56: main per Fast-Forward auf a0223348 (A-167, A-168, A-169 mit Gegenprüfung, Go-Live-Nachtrag). Grundlinie
+  23:14, Auslieferung 23:24. `lauf.sh`: 244 Seiten 200, Messwerte ohne Abweichung (Beträge, Register-IDs, noindex,
+  Beispiele 404), sichtbarer Text auf 244 von 245 Seiten gleich, anders nur /ki-berater (neuer Erklärtext, gewollt);
+  sonst nur Skriptdateien des Beraters und die WhatsApp-Nummer in der Nutzlast. robots.txt gleich, fünf Nebendomains 308.
+  Browser in der Produktion (14 Ansichten, 390 und 1440 px): Berater rechts und WhatsApp-Knopf auf jeder Seite, 0 Mängel;
+  der Seed hat die Nummer beim Deploy einmal ergänzt. Vercel lesend: Deployment READY, keine Laufzeitfehler in 24 h.
+- Prüfung der Deploy-Bereitschaft (drei Haiku-Prüfer, je ein Widerleger; 11 bestätigt, 2 widerlegt):
+  - Produktion: alle acht Sicherheitskopfzeilen aus `next.config.ts` kommen wortgleich an (CSP, HSTS mit preload,
+    nosniff, Referrer-Policy, Permissions-Policy, COOP, X-Frame-Options, X-Permitted-Cross-Domain-Policies), kein
+    X-Powered-By, keine Quellkarten (403), no-referrer auf Schlüsselseiten, keine Cookies.
+  - `Access-Control-Allow-Origin: *` auf HTML kommt von der Plattform, nicht aus dem Code; ohne Cookies und
+    Anmeldedaten liest eine fremde Seite damit nur, was ohnehin öffentlich ist. Entscheidung: so lassen.
+  - `Cross-Origin-Resource-Policy` fehlt. Entscheidung: nicht setzen; es schützt nur Ressourcen, die per no-cors
+    eingebunden werden, und brächte für öffentliche Bilder und Skripte nichts.
+  - `security.txt` fehlt: Meldeadresse und Gültigkeit sind Firmenangaben, daher Frage MA-95 (c) mit fertigem Vorschlag.
+  - Akten: Stand-Köpfe auf Livegang 56, Tabelle der Go-Live-Liste als Stand 17:52 gekennzeichnet, Standardannahmen zu
+    MA-95 ergänzt, ungenauer USA-Satz der Modell-Einwilligung (MA-80) und die zwei fehlenden Speicher der Cookie-Seite
+    (MA-94) in „Für dich“ genannt.
+  - Variablen: `PARTNERMODELL_B` und `SM24_VIDEOS` mit Freigabebedingung in `.env.example`; Mess-ID, Search-Console-Tag,
+    Partner- und Videoschalter als optionale Variablen in der Go-Live-Liste.
+

@@ -1,5 +1,5 @@
 # Fortschritt – SCHLÜSSELMACHER24
-Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 49 (8a262bc1) live mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
+Stand: Mission abgeschlossen im Zustand „wartet“ (A-161); Livegang 56 (a0223348, 13.12. 23:24) live mit Schaufenster; Abnahme 8 von 12, der Rest wartet auf MA-34, MA-88 bis MA-91 und die Sitzung „Lokal“. · Branch: `claude/charming-heisenberg-q4ocfc` · Ziele: `docs/ziele.json`
 
 ## Auftrag
 Kernabsicht: schluesselmacher24.de auf dem Bestand zum klarsten Schlüsseldienst online machen. Jeder Weg endet
@@ -35,7 +35,10 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   Hinweis neu. Für die Cookie-Seite liegen Textentwürfe in MA-94 (Liste der Speicher, Dauer, Schalter). Fragen in MA-95:
   Soll das ganze Team Beträge in Vorgängen sehen, und wie viele Widerrufsbestätigungen je Empfänger und Tag? Hinweis:
   Leerst du die WhatsApp-Nummer in der Verwaltung, bleibt der Knopf aus; der Seed trägt sie nur ein einziges Mal ein.
-  Standardannahme: zwölf Monate, Texte unverändert bis zu deiner Freigabe.
+  Bis zur Freigabe fehlen auf der Cookie-Seite zwei Speicherungen (Bewegungsschalter, Dateien des KI-Modells), und die
+  Einwilligung zum Modell nennt beide Anbieter „in den USA“, was für Hugging Face ungenau ist (MA-80).
+  Standardannahme: zwölf Monate; Texte unverändert bis zu deiner Freigabe; das Team sieht Beträge in Vorgängen wie
+  heute; Widerrufsbestätigungen bleiben je Absender gebremst (5 in 10 Minuten), ohne Grenze je Empfänger.
 - **MA-79 bis MA-90** in `_werkstatt/ausbau/MENSCHEN.md`. Es geht um Herstellerartikel, die
   Datenschutzerklärung für Berater und Fristen, die Messregel, die Türöffnung, die PZ88-Zusatzschlüssel,
   den Schlüsseltresor, offene PRs, das Menü „Mehr“, Text für acht dünne Leistungsseiten, Praxisangaben für fünf Anleitungen und Datenblätter für sieben

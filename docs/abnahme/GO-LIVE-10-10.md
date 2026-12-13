@@ -1,10 +1,11 @@
 # Go-Live-Liste und Vorher/Nachher · Auftrag „10/10“ (13.12.2026)
 
-Stand: 13.12.2026, 18:20 MEZ, nach Livegang 52 (A-164). Die Schritte für die Dienste stehen ausführlich in
+Stand: 13.12.2026, 23:50 MEZ, nach Livegang 56 (main auf a0223348; Liste zuerst nach Livegang 52, A-164). Die Schritte für die Dienste stehen ausführlich in
 [`docs/LIVEGANG.md`](../LIVEGANG.md). Diese Liste nennt nur, was für den vollen Betrieb noch fehlt, in dieser
 Reihenfolge.
 
-Nachtrag 13.12.2026, 23:40 MEZ (A-166 bis A-169): Der KI-Berater steht auf jeder Seite rechts und antwortet frei im
+Nachtrag 13.12.2026, 23:40 MEZ (A-165 bis A-169, Livegang 54 bis 56): Das lokale Modell des Beraters lädt erst nach
+Einwilligung (A-165). Der KI-Berater steht auf jeder Seite rechts und antwortet frei im
 Gespräch, jeder Satz geprüft (A-167). Die Einwilligung gilt zwölf Monate und fragt dann neu (A-168). Backend-Passwörter
 brauchen 12 Zeichen, der Statusabruf ist je Adresse begrenzt, Seiten mit Zugangsschlüssel senden keinen Referer
 (A-169). Prüfungen dazu: tsc 0, ESLint 0, Unit 484 Dateien mit 8.404 Tests, Build 393 Seiten, Browser ohne Mangel. Neu
@@ -15,6 +16,8 @@ MA-95 (Beträge im Team, Grenze für Widerrufsmails).
 
 „–“ heißt: zu Beginn des Auftrags nicht gemessen. Die Vorher-Werte stammen aus dem letzten Lauf vor dem Auftrag;
 die Zeit steht in der Spalte Beleg, wo sie vom Kopf abweicht.
+
+Die Tabelle zeigt den Stand von 17:52; die Prüfzahlen danach stehen im Nachtrag oben.
 
 | Messgröße | Vorher (13.12., 16:42) | Nachher (13.12., 17:52) | Beleg |
 |---|---|---|---|
@@ -95,6 +98,9 @@ doppelt gegen das Build-Limit.
   `PAYMENT_METHODS`. Ohne `PAYMENT_PROVIDER` bleibt die Zahlung aus.
 - Betrieb: `NEXT_PUBLIC_SITE_URL` und `NEXT_PUBLIC_SERVER_URL` (beide auf die Hauptadresse, Domainrichtung wie in
   `docs/LIVEGANG.md` Abschnitt 1), `CRON_SECRET`, Domain im Projekt (Schritt 5.3).
+- Optional, erst nach Freigabe (leer lassen ändert nichts): `NEXT_PUBLIC_GA_MEASUREMENT_ID` (Statistik; erst dann
+  erscheint der Cookie-Hinweis, Texte MA-94), `GOOGLE_SITE_VERIFICATION` (Search Console per Meta-Tag),
+  `PARTNERMODELL_B=aktiv` (Partnerweg, MA-36), `SM24_VIDEOS=an` (Videos, MA-63). Alle stehen in `.env.example`.
 
 ### 4. Freigaben des Inhabers
 
@@ -105,6 +111,8 @@ doppelt gegen das Build-Limit.
 - Entwürfe zur Prüfung in `_werkstatt/ausbau/MENSCHEN.md`: MA-80 (KI-Berater und Modell-Download), MA-92 (WhatsApp),
   MA-94 (Cookie-Seite: Liste der Speicher, zwölf Monate, Schalter), MA-95 (Beträge im Team, Widerrufsmails).
 - Stripe: Das Konto nimmt noch keine Zahlungen an, weil Pflichtangaben im Dashboard fehlen (MA-93); im Code fehlt nichts.
+- Einwilligung zum Modell-Download: Der Satz „Beide Anbieter sitzen in den USA“ ist ungenau (MA-80, Nachtrag A-165);
+  den Wortlaut legt der Inhaber fest, bis dahin bleibt er.
 
 ### 5. Schalter und erster Deploy
 
