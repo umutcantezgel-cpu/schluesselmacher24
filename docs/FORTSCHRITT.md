@@ -13,7 +13,7 @@ Das öffentliche Repo bekommt nichts Internes, Internes liegt in `_werkstatt/aus
 bearbeitet eine andere Sitzung, darum dort nichts ändern.
 
 ## Als Nächstes
-1. M6 (Portaltiefe): Livegang 45 und Tor M6; danach docs/BERICHT.md zur Mission.
+1. Mission „Portal und Sortiment“: docs/BERICHT.md, Rest nur mit Antworten des Inhabers (M2).
 2. Z6 (M2): T02 wartet für ABUS auf Datenblätter (MA-90), T04 auf Praxisangaben (MA-89); T07 schließt danach.
 3. Z5: Signaturmomente (Schlüsselprofil als Linie, inszenierte Ladebewegung, Momente GE097–GE100) bei
    reduzierter Bewegung ruhig.
@@ -37,6 +37,7 @@ bearbeitet eine andere Sitzung, darum dort nichts ändern.
   083, 086, 088, 091, 096). Standardannahme: Es geht ohne sie weiter.
 
 ## Logbuch
+- 2026-12-13 · Livegang 45: main auf 65821eee, lauf.sh gegen Livegang 44 ohne Abweichung, Sitemap 237 Adressen, Stichprobe 8 von 8. Tor M6 bestanden.
 - 2026-12-13 · A-156 (M6): Lexikon 126 Begriffe, Anleitungen als getaggte PDFs mit Seite „Dokumente“, 32 neue
   Ratgeber (zusammen 40, eigener Anteil 52 bis 81 %), Beitragsfotos aus dem Bildregister, Fachbegriffe je Ratgeber
   nur ohne Wiederholung des Beitrags (29 Ratgeber). Onpage-Median 822 Wörter, 125 von 237 Seiten ab 800.

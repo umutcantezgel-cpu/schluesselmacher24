@@ -75,8 +75,9 @@
         "Z-10",
         "Z-11"
       ],
-      "status": "open",
-      "gate": ""
+      "status": "done",
+      "gate": "2026-12-13 03:59 UTC · Livegang 45 (65821eee) live und geprüft: Lexikon 126, Dokumente 17 PDFs, 40 Ratgeber, Onpage-Median 822 (125 von 237 ab 800), Prüfkette grün",
+      "gate_ts": 1797134398.8183305
     },
     {
       "id": "M7",
@@ -906,9 +907,11 @@
       ],
       "parallel": false,
       "size": "M",
-      "status": "todo",
-      "evidence": "",
-      "notes": ""
+      "status": "done",
+      "evidence": "Livegang 45: main 40397105→65821eee, lauf.sh gegen LG44 0/0/0, robots gleich, 5 Domains 308; Stichprobe 8 von 8 (Ratgeber 40 Karten/40 Bilder, Block, Lexikon 126, Dokumente 17 PDFs, Sitemap 237 mit 40 Ratgebern)",
+      "notes": "",
+      "done_at": "2026-12-13 03:59 UTC",
+      "done_ts": 1797134396.8568225
     }
   ]
 }
