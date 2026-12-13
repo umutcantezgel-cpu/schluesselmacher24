@@ -40,6 +40,7 @@ import { HAMM_NORDRHEIN_WESTFALEN } from './hamm-nordrhein-westfalen';
 import { OLDENBURG_OLDB } from './oldenburg-oldb';
 import { LEVERKUSEN } from './leverkusen';
 import { OSNABRUECK } from './osnabrueck';
+import { REGENSBURG } from './regensburg';
 import { STUTTGART } from './stuttgart';
 import { WIESBADEN } from './wiesbaden';
 import { WUPPERTAL } from './wuppertal';
@@ -82,6 +83,7 @@ export const STADT_HUBS: readonly StadtHub[] = [
   OLDENBURG_OLDB,
   LEVERKUSEN,
   OSNABRUECK,
+  REGENSBURG,
 ];
 
 /** Hub zur Adresse einer Ortsseite, sonst null. */
